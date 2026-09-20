@@ -37,7 +37,7 @@ STEP 2 — MULTI-AGENT RUN (concurrency niyom, KHUB IMPORTANT)
 - Ekbare max 4 ta agent parallel chalao (GfG rate limit ar context er jonno). Ekta shesh hole
   porerta start koro, jotokkhon na shob chapter shesh.
 - Sub-agent-ra GIT COMMAND CHALABE NA (add/commit/push — kichui na). Parallel git = index.lock
-  conflict. Commit shudhu tumi (orchestrator) korbe, sequentially.
+  conflict. Commit shudhu tumi (orchestrator) korbe, ar SHUDHU shobar shesh (STEP 5).
 - Sub-agent-ra onno chapter-er hand-note, CLAUDE.md, written-answers, mcq-answers kono file EDIT
   korbe na.
 
@@ -65,19 +65,30 @@ Ei check script diye chalao (nije likhe nao):
 - ## heading shudhu topic-er (details-e ### only). IT chapter-e mermaid + GfG source line protita topic-e ache (non-IT chapter-e GfG source line thakbe na).
 - TOC anchor gulo real heading-er sathe mele.
 Check fail korle SEI agent-ke SendMessage diye bolo ki thik korte hobe (ba nije fix koro).
-Pass korle commit:
+Pass korle oi chapter-ke "verified" mark koro. ABHI COMMIT/PUSH KORBE NA — kono chapter-er
+por-i na. Shob kichu file-e-i thakuk (working tree-te), git-e na.
+
+STEP 5 — COMMIT ar PUSH (SHOBAR SHESH, ekbar-i)
+Shudhu tokhon-i commit/push korbe jokhon written-answers/ ar mcq-answers/ theke SHOB chapter
+(skip-list bade) lekha shesh ar verify pass. Er age kono commit ba push na.
+1. Age dekho: STEP 1-er chapter list-er protita chapter-er hand-note/<chapter>.md ache
+   ar verified. Kono chapter incomplete/fail/pending thakle commit KORBE NA — amake bolo
+   kon chapter baki, ami bolle tobei commit korbe (ba shudhu verified gulo commit korbe,
+   ami jodi shei kotha bole thaki).
+2. Tarpor protita verified chapter-er jonno alada commit, ek ek kore (sequentially):
    git add hand-note/<chapter>.md
    git commit -m "hand-note/<chapter>.md" -m "Committed by Daihan"
-(protita chapter alada commit; Claude/AI reference kichu na; Co-Authored-By dibe na.)
-Shob chapter commit hole EKBAR git push koro.
+   (Claude/AI reference kichu na; Co-Authored-By dibe na; prompts/ ba onno file add korbe na.)
+3. Shob commit hole EKBAR git push koro. git status clean (prompts/ untracked bade) check koro.
 
-STEP 5 — FINAL REPORT (amake)
+STEP 6 — FINAL REPORT (amake)
 Table: chapter | topics (A, B) | MCQ | Written | excluded stray | fetch-blocked page | verify pass/fail.
 Sathe: kon chapter skip holo ar keno, kon chapter-e kono manual decision lagbe.
 
 MAIN RULE-gulo (bhule jeo na)
 - Ek file, ek agent. Shared file-e concurrent write kokhono na.
-- Git shudhu orchestrator, ekta ekta kore.
+- Git shudhu orchestrator. Commit + push EKDOM SHOBAR SHESH (shob chapter lekha ar verify hole pore),
+  beche beche na, chapter-er por chapter commit-o na.
 - IT chapter: GfG theke ashol fetch, own knowledge-er upor nirbhor na. NON-IT (math, gk, bangla): GfG na, nijer knowledge. ~70% depth; first-year university
   level sohoj English (details prompts/hand-note-prompt.md-e).
 - Kono agent jodi context/limit-e atke jay, oi chapter-ke "incomplete" mark koro, commit korbe

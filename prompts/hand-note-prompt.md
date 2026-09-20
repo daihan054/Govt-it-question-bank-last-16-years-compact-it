@@ -127,7 +127,7 @@ COMMIT (CLAUDE.md RULE 2)
 - Claude/AI-er kono reference thakbe na (Co-Authored-By, Generated with... kichu na).
 - Push kore dao.
 - Multi-agent run-e (hand-note-multi-agent-prompt.md) worker COMMIT/PUSH KORBE NA;
-  shudhu orchestrator commit korbe.
+  shudhu orchestrator commit korbe, ar SHOB chapter lekha shesh hole ekdom shesh-e.
 
 FINAL REPLY-te bolbe (shotti kotha)
 - Koyta topic (A, B), MCQ/Written total, koyta stray baad gelo (ki ki).
