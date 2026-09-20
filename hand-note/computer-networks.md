@@ -68,48 +68,108 @@ Source: `written-answers/computer-networks.md` and `mcq-answers/computer-network
 
 ## Subnetting, CIDR & VLSM (22, 83)
 
-**What is it?** Think of a big building split into flats. A big network is split into smaller networks called *subnets*. Each subnet is easier to manage, faster, and safer.
+### What is subnetting?
+Subnetting means dividing one large IP network into smaller logical networks called **subnets**. Each subnet behaves like a separate network. Devices inside one subnet talk directly. Devices in different subnets need a **router**.
 
-**Key ideas**
-- An IPv4 address has 32 bits. Some bits name the **network**, the rest name the **host**.
-- The **subnet mask** shows which bits are network bits. `/26` means the first 26 bits are network bits (mask `255.255.255.192`).
-- **CIDR** (Classless Inter-Domain Routing) writes the mask as a slash number, like `192.168.1.0/24`. It ignores the old A/B/C classes.
-- **VLSM** (Variable Length Subnet Mask) lets each subnet have a different size, so no addresses are wasted.
+### Why do we need it?
+Take a company with a Class C block `192.168.1.0/24` (256 addresses) and three departments.
+- **Without subnetting:** all departments sit in one flat network. Only about 80 of the 256 addresses are really used, so many are wasted. Every broadcast reaches every device. Any department can reach any other department.
+- **With subnetting:** the block is cut into three smaller networks, each sized for its department. Traffic stays inside the department, which improves speed. The departments are isolated, which improves security. Free space is left for growth.
 
-**The 5-step method (works for every question)**
-1. Find host bits: `host bits = 32 − prefix`.
-2. Total addresses = `2^host bits`. Usable hosts = `2^host bits − 2`.
-3. Block size = `256 − (the interesting octet of the mask)`.
-4. Network address = the multiple of the block size at or below the given IP.
-5. Broadcast = next network address − 1. Usable range = network + 1 … broadcast − 1.
-
-**Example:** `192.168.1.50/28`. Host bits = 4, block size = 16. Networks go 0, 16, 32, 48… so the network is `192.168.1.48`, broadcast `192.168.1.63`, usable `.49 – .62` (14 hosts).
-
-**Quick table**
-
-| Prefix | Mask (last octet) | Block size | Usable hosts |
+| Department | Devices | Addresses given | Subnet |
 |---|---|---|---|
-| /24 | 0 | 256 | 254 |
-| /25 | 128 | 128 | 126 |
-| /26 | 192 | 64 | 62 |
-| /27 | 224 | 32 | 30 |
-| /28 | 240 | 16 | 14 |
-| /29 | 248 | 8 | 6 |
-| /30 | 252 | 4 | 2 |
+| Sales | 20 | 32 | 192.168.1.0/27 |
+| HR | 10 | 16 | 192.168.1.32/28 |
+| IT | 50 | 64 | 192.168.1.64/26 |
 
-**VLSM rule:** sort departments from largest to smallest. Give the largest subnet first, then the next one starting right after it.
+### Basic ideas you must know
+- An IPv4 address has **32 bits**, written as four octets (example `192.168.1.1`). It has a **network part** and a **host part**.
+- Classful split: Class A = 8 network bits / 24 host bits, Class B = 16 / 16, Class C = 24 / 8.
+- A **subnet mask** is a 32-bit number. Its **1s mark the network part** and its **0s mark the host part**. Default masks: Class A `255.0.0.0`, Class B `255.255.0.0`, Class C `255.255.255.0`.
+- **CIDR notation** writes the mask as `/n`, where n is the number of network bits. `/24` = `255.255.255.0`. This is shorter and it ignores classes.
+- **Finding the network address:** do a bitwise **AND** between the IP address and the mask. Example: `200.1.2.20` AND `255.255.255.192` = `200.1.2.0`.
 
-**GfG extras:** subnets created = `2^n` (n = borrowed bits); hosts per subnet = `2^m − 2` (m = host bits left). Example table from GfG: Sales 20 devices → `/27`, HR 10 → `/28`, IT 50 → `/26`. Downsides of subnetting: two addresses lost per subnet (network ID + broadcast), more planning work, more equipment cost. VLSM's downsides: complex planning and risk of configuration mistakes.
+### How subnetting works (step by step)
+Take a host bit or bits and use them as **subnet bits**. The network bits stay the same.
+Example: Class C network `193.1.2.0`, we want 2 subnets. Borrow 1 host bit.
+- Subnet 1 (bit = 0): `193.1.2.0` to `193.1.2.127`. Network ID `193.1.2.0`, broadcast `193.1.2.127`, usable hosts 126.
+- Subnet 2 (bit = 1): `193.1.2.128` to `193.1.2.255`. Network ID `193.1.2.128`, broadcast `193.1.2.255`, usable hosts 126.
+- Mask for both: `255.255.255.128` (`/25`).
+
+### Formulas
+- Number of subnets = `2^n` (n = borrowed bits). 2 subnets need 1 bit, 4 need 2 bits, 8 need 3 bits.
+- Usable hosts per subnet = `2^h − 2` (h = host bits left). We remove the **network address** (all host bits 0) and the **broadcast address** (all host bits 1).
+- More subnets means fewer hosts per subnet. Splitting `/24` (254 hosts) into two `/25` gives 126 + 126 = 252 usable hosts, because two more addresses are lost.
+
+### Quick reference table
+
+| Mask | CIDR | Subnets | Usable hosts | Block size |
+|---|---|---|---|---|
+| 255.255.255.0 | /24 | 1 | 254 | 256 |
+| 255.255.255.128 | /25 | 2 | 126 | 128 |
+| 255.255.255.192 | /26 | 4 | 62 | 64 |
+| 255.255.255.224 | /27 | 8 | 30 | 32 |
+| 255.255.255.240 | /28 | 16 | 14 | 16 |
+| 255.255.255.248 | /29 | 32 | 6 | 8 |
+| 255.255.255.252 | /30 | 64 | 2 | 4 |
+
+### Exam recipe for "find network, broadcast and hosts"
+1. Find host bits: `32 − prefix`.
+2. Block size = `2^host bits` (or `256 − mask octet`).
+3. List the multiples of the block size. The network address is the multiple at or just below the given IP.
+4. Broadcast = next network − 1. Usable range = network + 1 to broadcast − 1.
+Example: `192.168.1.50/28` → block 16 → network `192.168.1.48`, broadcast `192.168.1.63`, hosts `.49` to `.62` (14 hosts).
+
+Worked examples from GfG for host counting:
+- `9.1.5.31` is Class A. Mask `255.0.0.0`. AND gives network `9.0.0.0`. Host bits 24, so usable hosts `2^24 − 2 = 16,777,214`. Broadcast `9.255.255.255`.
+- `201.20.30.40` is Class C. Mask `255.255.255.0`. Network `201.20.30.0`. Hosts `2^8 − 2 = 254`. Broadcast `201.20.30.255`.
+
+### Advantages of subnetting
+- **Better security:** departments are isolated (HR data is hidden from Sales).
+- **Less broadcast traffic** and better performance. Important subnets (like video conferencing) can get priority.
+- **Easier management:** small networks are simpler to monitor and fix.
+- **Efficient use** of IP addresses.
+
+### Disadvantages
+- Two addresses are lost in every subnet (network and broadcast).
+- More equipment (routers, switches) means more cost.
+- Planning, documentation and routing become more complex.
+
+### VLSM (Variable Length Subnet Mask)
+**Problem with fixed-length subnetting (FLSM):** all subnets have the same size. If one department needs 10 addresses and another needs 50, both get 254. A lot is wasted.
+**VLSM** allows subnets of different sizes inside the same network. A small mask (like `/25`) gives many hosts; a large mask (like `/29`) gives few hosts.
+
+**VLSM method**
+1. Work out the number of hosts each subnet needs.
+2. Sort the needs from largest to smallest.
+3. Give the largest requirement first, using the smallest prefix that fits. The next subnet starts right after the previous one ends.
+
+**Full GfG example:** block `192.168.1.0/24`
+
+| Department | Hosts needed | Prefix | Subnet | Usable range | Broadcast |
+|---|---|---|---|---|---|
+| Sales & Purchase | 120 | /25 (126) | 192.168.1.0 | .1 – .126 | .127 |
+| Development | 50 | /26 (62) | 192.168.1.128 | .129 – .190 | .191 |
+| Accounts | 26 | /27 (30) | 192.168.1.192 | .193 – .222 | .223 |
+| Management | 5 | /29 (6) | 192.168.1.224 | .225 – .230 | .231 |
+
+`/28` could also hold 5 hosts, but `/29` wastes less. With VLSM only 222 usable addresses are used. FLSM would give 254 × 4 = 1,016 addresses, so VLSM saves about 78%.
+
+**VLSM advantages:** efficient use of IPs, flexible design, easy growth, less broadcast, very important for public IPs.
+**VLSM disadvantages:** needs careful planning and skill, more configuration and documentation, risk of IP conflicts if done wrongly, old hardware or protocols may not support it, needs trained staff.
+
+**Subnetting vs supernetting:** subnetting splits one network into many. Supernetting (route aggregation) joins many small networks into one bigger block to keep routing tables small.
 
 ```mermaid
 flowchart LR
-  A["192.168.1.0/24 (256 addresses)"] --> B["Subnet A /25 (126 hosts)"]
-  A --> C["Subnet B /26 (62 hosts)"]
-  A --> D["Free space /26 (for future)"]
+  A["192.168.1.0/24 (256 addresses)"] --> B["Sales /25 (126 hosts)"]
+  A --> C["Development /26 (62 hosts)"]
+  A --> D["Accounts /27 (30 hosts)"]
+  A --> E["Management /29 (6 hosts)"]
 ```
-The big block is cut into pieces of different sizes. The largest need is served first, and what is left stays free.
+The big block is cut into pieces of different sizes. The biggest need is served first and each next block starts where the last one ended.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/introduction-to-subnetting/; https://www.geeksforgeeks.org/computer-networks/introduction-of-variable-length-subnet-mask-vlsm/*
+*Source (GfG): introduction-to-subnetting, introduction-of-variable-length-subnet-mask-vlsm, how-to-calculate-number-of-host-in-a-subnet, role-of-subnet-mask — https://www.geeksforgeeks.org/computer-networks/introduction-to-subnetting/*
 
 **Previous MCQ questions:**
 - **You are given the IP address 192.168.10.100/26. Answer the following question.** *[National Skills Development Authority – NSDA Post: Assistant Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:100 GK:60, T:40 [bitbox it book 378]]*
@@ -222,46 +282,64 @@ The big block is cut into pieces of different sizes. The largest need is served 
 
 ## Networking Devices (Hub, Switch, Router, Bridge, Gateway, Modem) (30, 18)
 
-**What is it?** Network devices are the boxes that connect computers and pass data between them.
+### What are network devices?
+Network devices are physical appliances that let computers on a network communicate. They work at different **OSI layers**. Together they extend coverage, cut congestion, improve security and speed, and solve signal-loss problems.
 
-| Device | Layer | What it does |
-|---|---|---|
-| Repeater | 1 (Physical) | Cleans and boosts a weak signal to reach farther |
-| Hub | 1 | Sends incoming data to **all** ports. Dumb, one collision domain |
-| Bridge | 2 (Data Link) | Joins two LAN segments and filters by MAC address. Few ports |
-| Switch | 2 | A smart multi-port bridge. Learns MAC addresses, sends data only to the right port |
-| Router | 3 (Network) | Connects different networks and picks the best path by IP address |
-| Gateway | 4–7 | Connects networks that use *different protocols* (a translator) |
-| Modem | 1 | Converts digital data ↔ analog signal for phone/cable lines |
-| NIC | 1–2 | The card that gives a computer its network port and MAC address |
-| Access Point | 2 | Lets wireless devices join a wired LAN |
+### Layer 1 – Physical layer devices
+- **Repeater:** receives a weak signal (attenuated over a long cable), **amplifies it and re-sends it**. Used to extend Wi-Fi or push Ethernet beyond its normal 100 m limit.
+- **Hub:** a central connection point of a LAN. It takes a signal on one port and **blindly broadcasts it to all other ports**. It does not know who the receiver is. This gives collisions, poor security and wasted bandwidth. A hub is a **multiport repeater** and is now **obsolete** (replaced by switches). All ports share **one collision domain**.
+- **Modem (Modulator-Demodulator):** converts digital data from the computer to analog signals for telephone/cable lines (**modulation**) and back (**demodulation**). It links your home network to the ISP through telephone, cable or fibre.
 
-**Two important domains**
-- **Collision domain:** a group of devices whose messages can crash into each other. A hub has **one** collision domain for all ports. A switch gives **each port** its own. So a 12-port switch makes 12 collision domains.
-- **Broadcast domain:** the group that hears a broadcast message. Switches and hubs keep one broadcast domain. **Routers (and VLANs) break it.**
+### Layer 2 – Data Link layer devices
+- **Switch:** a fast device that connects computers, printers and servers in a LAN. It **learns the MAC address of every connected device** (stored in a MAC table) and sends data **only to the port of the destination**. It is a **multiport bridge with buffers**. Result: fewer collisions, more speed and security. **Each switch port is its own collision domain.**
+- **Bridge:** joins two LAN segments and **filters traffic by MAC address**, keeping local traffic local. Few ports. Mostly replaced by switches.
+- **Access Point (AP):** lets Wi-Fi devices join a wired network. It only gives Wi-Fi signal. It **does not route or hand out IP addresses**.
+- **NIC (Network Interface Card):** the card in a computer that connects it to the network and holds its MAC address.
 
-**Hub vs Switch vs Router (exam favourite)**
-- Hub: shares bandwidth, sends to everyone, no intelligence.
-- Switch: uses a MAC table, sends only to the target, full-duplex, faster.
-- Router: uses IP addresses and routing tables, links different networks, blocks broadcasts.
+### Layer 3 – Network layer devices
+- **Router:** connects different networks using **IP addresses**. It keeps a **routing table** and picks the best path. It **stops broadcast traffic**, so it separates broadcast domains. It needs at least two networks to connect. Used in LAN, MAN and WAN.
+- **Brouter (bridging router):** works at Layer 2 and 3. It **routes** known protocols like TCP/IP and **bridges** unknown or legacy ones. Rarely used now.
 
-**Router vs Gateway:** a router forwards packets between similar networks. A gateway converts protocols between different types of networks. In home use, the "default gateway" is just the router's LAN address.
+### Layers 4–7 – higher devices
+- **Gateway:** an entry/exit point between two networks that use **different protocols**. It translates data so both sides understand. Examples: connecting a TCP/IP network to an old mainframe, or turning private LAN requests into public Internet requests. Also called a *protocol converter*.
+- **Firewall:** hardware, software or both that **monitors and controls traffic by security rules**. It can be a physical box at the network edge or software on one PC/server. It tracks active connections.
+- **Proxy server:** stands between users and the Internet; hides user IPs, caches pages, filters websites.
 
-**Proxy server:** sits between users and the Internet. It hides user IPs, caches pages and can filter websites.
+### Hub vs Switch vs Router (very common question)
 
-**GfG extras:** a **brouter** works at Layer 2 and 3: it routes known protocols like TCP/IP and bridges the rest (rarely used now). A **firewall** watches traffic by security rules and can be hardware, software or both. A repeater is used, for example, to stretch Ethernet beyond 100 m. An access point does not route or hand out IPs. Hubs are obsolete and switches replaced them.
+| Point | Hub | Switch | Router |
+|---|---|---|---|
+| OSI layer | 1 (Physical) | 2 (Data Link) | 3 (Network) |
+| Works on | Broadcast (all ports) | MAC address | IP address |
+| Function | Multiport repeater; signal at one port appears on all | Sends only to the intended device | Reads packet headers, finds best path |
+| Intelligence | Not intelligent | Intelligent | Most intelligent |
+| Networks needed | One | One | At least two |
+| Cost | Cheapest | Medium | Most expensive |
+| Speed (GfG) | 10–100 Mbps | 10–100 Mbps | 1–100 Mbps |
+| Used in | LAN | LAN | LAN, MAN, WAN |
+| Collision domain | One for all ports | One per port | One per interface |
+| Broadcast domain | One | One (unless VLAN) | Separated |
+
+### Other exam comparisons
+- **Switch vs Bridge:** a switch has many ports, does hardware switching, and is faster; a bridge has few ports.
+- **Router vs Gateway:** a router moves packets between similar IP networks. A gateway translates between different protocol types. The "default gateway" of a PC is usually the router.
+- **Collision domain:** devices whose frames can collide. A 12-port switch creates 12 collision domains. **Broadcast domain:** devices that hear each other's broadcasts. Only routers (or VLANs) split it.
+- **Firewall vs gateway:** the firewall filters for security; the gateway converts protocols.
+
+### Benefits of network devices (GfG)
+1. Enable communication by sending and receiving data. 2. Give efficient and secure connections. 3. Improve performance by managing traffic. 4. Extend coverage and fix attenuation.
 
 ```mermaid
 flowchart LR
-  PC1["PC 1"] --> SW["Switch"]
+  PC1["PC 1"] --> SW["Switch (Layer 2)"]
   PC2["PC 2"] --> SW
-  SW --> R["Router"]
+  SW --> R["Router (Layer 3)"]
   R --> M["Modem"]
-  M --> I["Internet"]
+  M --> I["Internet / ISP"]
 ```
-PCs in the same LAN talk through the switch. Anything going outside passes through the router and then the modem to the Internet.
+PCs in one LAN talk through the switch by MAC address. Traffic to another network goes to the router, then through the modem to the ISP.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/network-devices-hub-repeater-bridge-switch-router-gateways/*
+*Source (GfG): network-devices-hub-repeater-bridge-switch-router-gateways, difference-between-hub-switch-and-router — https://www.geeksforgeeks.org/computer-networks/network-devices-hub-repeater-bridge-switch-router-gateways/*
 
 **Previous MCQ questions:**
 - **What is the primary function of a Repeater in a computer network?** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 217]]*
@@ -317,48 +395,76 @@ PCs in the same LAN talk through the switch. Anything going outside passes throu
 
 ## IPv4 Addressing (Classes, Private/Public, Loopback) (16, 31)
 
-**What is it?** An IP address is the "home address" of a device on a network. IPv4 uses 32 bits, written as four numbers (0–255) separated by dots, like `192.168.1.10`. In total there are about 4.3 billion addresses.
+### What is an IP address?
+An IP address is a unique number that identifies a device on a network. IPv4 uses **32 bits**. It is written in **dotted decimal notation**: four octets, each 0–255, separated by dots (example `192.168.1.15`). Leading zeros are not allowed (`054` is wrong, `54` is right). It can also be written in hexadecimal, but this is rare.
+Every address has two parts:
+- **Network ID** – identifies the network.
+- **Host ID** – identifies the device inside that network.
 
-**Classes (old system)**
+### Classful addressing (used 1981–1993)
+The 32-bit space was divided into five fixed classes. The first few bits tell the class.
 
-| Class | First octet | Default mask | Private range |
-|---|---|---|---|
-| A | 1 – 126 | 255.0.0.0 (/8) | 10.0.0.0 – 10.255.255.255 |
-| B | 128 – 191 | 255.255.0.0 (/16) | 172.16.0.0 – 172.31.255.255 |
-| C | 192 – 223 | 255.255.255.0 (/24) | 192.168.0.0 – 192.168.255.255 |
-| D | 224 – 239 | — | Multicast |
-| E | 240 – 255 | — | Research / reserved |
+| Class | Leading bits | Range | Default mask | Network bits / host bits | Networks | Usable hosts per network |
+|---|---|---|---|---|---|---|
+| A | 0 | 0.0.0.0 – 127.255.255.255 | 255.0.0.0 | 8 / 24 | 127 (GfG) | 2²⁴ − 2 = 16,777,214 |
+| B | 10 | 128.0.0.0 – 191.255.255.255 | 255.255.0.0 | 16 / 16 | 2¹⁴ = 16,384 | 2¹⁶ − 2 = 65,534 |
+| C | 110 | 192.0.0.0 – 223.255.255.255 | 255.255.255.0 | 24 / 8 | 2²¹ = 2,097,152 | 2⁸ − 2 = 254 |
+| D | 1110 | 224.0.0.0 – 239.255.255.255 | none | no split | – | Multicast (28-bit group ID) |
+| E | 1111 | 240.0.0.0 – 255.255.255.255 | none | no split | – | Experimental / research |
 
-- Class A: 127 network numbers on GfG's table (0 and 127 are reserved, so 126 are normally used), 16,777,214 hosts each. Class B: 16,384 networks, 65,534 hosts each. Class C: about 2 million networks, 254 hosts each.
-- Trick to remember the start bits: A = `0`, B = `10`, C = `110`, D = `1110`.
+Notes: In practice Class A's first octet is used as 1–126, because `0` and `127` are reserved. Class D and E have no network/host split and no subnet mask.
 
-**Public vs private**
-- **Public** IPs work on the Internet and are unique in the world.
-- **Private** IPs (ranges above) work only inside a home or office. Routers use NAT to let them reach the Internet.
+### Rules for IDs
+- Host ID must be unique in its network. It cannot be all 0s (that is the **network address**) and cannot be all 1s (that is the **broadcast address**).
+- Network ID cannot start with 127 and cannot be all 0s or all 1s.
+- The first address of a block is the network address; the last is the broadcast address.
 
-**Special addresses**
-- `127.0.0.1` — **loopback** (also called *localhost*). A computer talks to itself. `ping 127.0.0.1` tests the TCP/IP software. The whole `127.0.0.0/8` block is reserved.
-- `0.0.0.0` — "this host / unknown" address.
-- `255.255.255.255` — **limited broadcast** (only the local network).
-- Host part all `1`s — **directed broadcast**. Host part all `0`s — **network address**.
-- `169.254.x.x` — **APIPA**, self-assigned when DHCP fails.
+### Limits of classful addressing
+The system was rigid. A company needing 300 hosts had to take a whole Class B (65,534 addresses), wasting tens of thousands. This caused **IP wastage** and **routing inefficiency**, so CIDR replaced it. The one advantage was speed: a router could see the class from the first bits.
 
-**Classful vs classless:** classful means the mask is fixed by the class. Classless (CIDR) lets you pick any mask, which wastes fewer addresses.
+### Private and public IP addresses
+**Private IPs** work inside a local network only and are **not routable on the Internet**. A router or NAT gives them to devices. IANA reserved three ranges:
+- Class A: `10.0.0.0 – 10.255.255.255` (about 16.7 million addresses, large enterprises)
+- Class B: `172.16.0.0 – 172.31.255.255` (about 1 million, medium organisations)
+- Class C: `192.168.0.0 – 192.168.255.255` (65,536, homes and small offices)
+IPv6 uses **Unique Local Addresses** `fc00::/7` (`fd00::/8` for local use).
 
-**Static vs dynamic IP:** a static IP is typed in by hand and never changes (good for servers). A dynamic IP is given by DHCP and can change.
+**Why use private IPs?** They save scarce public IPs, keep internal traffic hidden and secure, let devices talk without Internet, and allow easy growth. Since they cannot reach the Internet, **NAT** translates them to a public IP (this adds some processing delay).
 
-**GfG extras:** classful addressing was used from 1981 to 1993 and then replaced by CIDR because fixed classes wasted addresses. The whole loopback block is `127.0.0.0 – 127.255.255.255`; `127.0.0.1` and `127.15.90.69` answer a ping, but `127.0.0.0` and `127.255.255.255` do not. The IPv6 loopback is `::1`. Link-local is `169.254.0.0/16`.
+| Point | Public IP | Private IP |
+|---|---|---|
+| Access | Global | Local only |
+| Given by | ISP | Router / NAT |
+| Unique? | Unique in the world | Can repeat in different networks |
+| Purpose | Identify on the Internet | Identify inside a LAN |
+
+Advantages of private IPs: more security, lower cost, flexible control, scalable. Disadvantages: not reachable from outside, NAT overhead and latency, harder management in big distributed networks, trouble with services that need public IPs.
+
+### Other types of IP addresses
+- **Static IP:** fixed, changes only when the admin changes it (good for servers).
+- **Dynamic IP:** given by a DHCP server, can change from time to time.
+- **Dedicated IP:** one IP for one website. **Shared IP:** many websites share one IP (cheaper).
+- By delivery: **Unicast** (one to one), **Broadcast** (one to all, `255.255.255.255`), **Multicast** (one to a group, Class D), **Anycast** (to the nearest of several).
+
+### Special addresses
+- **Loopback `127.0.0.0 – 127.255.255.255`.** The most used is `127.0.0.1` (**localhost**). Data sent here never leaves the computer. Uses: testing the TCP/IP stack, troubleshooting, local software testing, router setup (BGP/OSPF loopback interfaces). `ping 127.0.0.1` and `ping 127.15.90.69` succeed, but `127.0.0.0` (network) and `127.255.255.255` (broadcast) do not. IPv6 loopback is `::1`.
+- **Link-local `169.254.0.0 – 169.254.255.255` (APIPA):** self-assigned when DHCP is not available. IPv6 link-local is `fe80::/10`.
+- **`0.0.0.0/8`:** "this network", used when a device is starting.
+- **`255.255.255.255`:** limited broadcast. **Directed broadcast:** host part all 1s of a network.
+
+### IPv4 vs IPv6 in short
+IPv4: 32 bits, decimal, about 4.3 billion addresses, IPsec optional. IPv6: 128 bits, hexadecimal, about 340 undecillion addresses, IPsec built in. (See the IPv6 topic.)
 
 ```mermaid
 flowchart TD
-  IP["IPv4 address, 32 bits"] --> N["Network part"]
-  IP --> H["Host part"]
-  N --> C["Class A / B / C decides the split"]
-  H --> S["All 0s = network, all 1s = broadcast"]
+  IP["IPv4 address (32 bits)"] --> N["Network ID"]
+  IP --> H["Host ID"]
+  N --> C["Class A, B, C decides how many bits"]
+  H --> S["All 0s = network address, all 1s = broadcast"]
 ```
-The address has two parts. The class (or CIDR mask) decides where the line between them falls.
+The class (or the CIDR mask) decides where the line between network and host falls.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/introduction-of-classful-ip-addressing/; https://www.geeksforgeeks.org/computer-networks/what-is-a-loopback-address/; https://www.geeksforgeeks.org/computer-networks/private-ip-addresses-in-networking/*
+*Source (GfG): introduction-of-classful-ip-addressing, private-ip-addresses-in-networking, what-is-a-loopback-address, structure-and-types-of-ip-address — https://www.geeksforgeeks.org/computer-networks/introduction-of-classful-ip-addressing/*
 
 **Previous MCQ questions:**
 - **Which of the following defines the addressing capabilities of the networking?** *[Combined Bank Senior Officer (IT) 2018 compact it 223 (ET: DU)]*
@@ -413,28 +519,84 @@ The address has two parts. The class (or CIDR mask) decides where the line betwe
 
 ## OSI Model (8, 31)
 
-**What is it?** OSI (Open Systems Interconnection) is a 7-layer plan that explains how data travels from one computer to another. It was made by ISO. Each layer does one job and talks only to the layer above and below it.
+### What is the OSI model?
+OSI (**Open Systems Interconnection**) is a conceptual framework made by **ISO**. It explains how data moves across a network using **seven layers**. Each layer has one clear job and talks only to the layers above and below it. Because of this, we can design, build and troubleshoot networks one layer at a time, and different vendors' systems stay compatible.
+**Memory trick (top to bottom):** *All People Seem To Need Data Processing* = Application, Presentation, Session, Transport, Network, Data Link, Physical.
+Layers 1–3 are called **network support (lower) layers**, layers 5–7 **user support (upper) layers**, and layer 4 links the two groups.
 
-**Memory trick (top to bottom):** *All People Seem To Need Data Processing.*
-Application, Presentation, Session, Transport, Network, Data Link, Physical.
+### Layer 1 – Physical
+Sends **raw bits** over the medium and turns received signals back into bits.
+- Bit synchronization (clock), bit rate (bps).
+- Defines physical topology (bus, star, mesh) and transmission mode (simplex, half-duplex, full-duplex).
+- **PDU:** bits. **Protocols/standards:** USB, SONET/SDH. **Devices:** hub, repeater, modem, cables. No sublayers.
 
-| # | Layer | Job | PDU (data unit) | Examples |
+### Layer 2 – Data Link
+Reliable **node-to-node** delivery on the same link.
+- **Framing:** puts network-layer packets into frames with start/stop marks.
+- **Hardware (MAC) addressing:** adds sender/receiver MAC in the frame header.
+- **Error control:** detects damaged/lost frames and retransmits. **Flow control:** matches sender speed to receiver speed. **Access control:** decides who sends when the channel is shared.
+- **PDU:** frame. **Protocols:** Ethernet, PPP, PPTP. **Devices:** switch, bridge.
+- **Two sublayers:** **LLC** (Logical Link Control – flow and error control, talks to upper layer) and **MAC** (Media Access Control – medium access and hardware address).
+
+### Layer 3 – Network
+Moves data **between different networks**.
+- **Logical addressing:** adds source and destination **IP addresses**.
+- **Routing:** picks the best path from source to destination.
+- **Internetworking:** links different networks.
+- **PDU:** packet. **Protocols:** IP, ICMP, IGMP, OSPF. **Devices:** router (and Layer-3 switch).
+
+### Layer 4 – Transport
+**End-to-end delivery of the whole message**, to the right application.
+- **Service-point (port) addressing:** port numbers (e.g. 80 for web) deliver data to the correct process.
+- **Segmentation and reassembly:** big messages are split into segments with sequence numbers and rebuilt at the destination.
+- **Reliability:** **TCP** is connection-oriented (handshake, acknowledgements, error checking). **UDP** is connectionless (fast, no guarantee).
+- Also does flow control and error control end to end.
+- **PDU:** segment (TCP) / datagram (UDP). **Protocols:** TCP, UDP, SCTP.
+
+### Layer 5 – Session
+The **dialog manager**: opens, maintains and closes the session between applications.
+- Authentication and security of the session.
+- **Synchronization:** inserts **checkpoints** so a failed transfer can resume from the last checkpoint.
+- **Dialog control:** decides half-duplex or full-duplex.
+- **PDU:** data. **Protocol example:** RPC.
+
+### Layer 6 – Presentation
+The **translation layer**: makes sure data can be understood by the receiver.
+- **Translation:** converts between different data formats (e.g. ASCII/EBCDIC).
+- **Encryption/decryption:** plaintext ↔ ciphertext (TLS/SSL).
+- **Compression:** reduces bits to send.
+- Handles media formats such as JPEG, MPEG, GIF.
+- **PDU:** data. **Protocols:** TLS/SSL, MIME.
+
+### Layer 7 – Application
+The **direct interface between the user's software and the network**.
+- Uses high-level protocols: HTTP/HTTPS (web), SMTP (email), FTP (files), DNS (names), DHCP.
+- **Network virtual terminal:** log in to a remote host as if you were there. **File transfer and management.** **Directory services.**
+- **PDU:** data.
+
+### Summary table
+
+| # | Layer | PDU | Key job | Example |
 |---|---|---|---|---|
-| 7 | Application | Gives network services to the user | Data | HTTP, FTP, SMTP, DNS |
-| 6 | Presentation | Translates, compresses, encrypts | Data | SSL/TLS, JPEG, ASCII |
-| 5 | Session | Starts, keeps and ends a conversation | Data | NetBIOS, RPC |
-| 4 | Transport | End-to-end delivery, error and flow control | Segment (TCP) / Datagram (UDP) | TCP, UDP |
-| 3 | Network | Logical (IP) addressing and routing | Packet | IP, ICMP, Router |
-| 2 | Data Link | Physical (MAC) addressing, framing, error detection | Frame | Ethernet, Switch, Bridge |
-| 1 | Physical | Sends raw bits on the wire | Bit | Cables, Hub, Repeater |
+| 7 | Application | Data | Network services to user | HTTP, SMTP, FTP, DNS |
+| 6 | Presentation | Data | Translate, encrypt, compress | TLS/SSL, JPEG |
+| 5 | Session | Data | Start, keep, end sessions | RPC |
+| 4 | Transport | Segment / Datagram | End-to-end delivery | TCP, UDP |
+| 3 | Network | Packet | IP addressing and routing | IP, ICMP, router |
+| 2 | Data Link | Frame | MAC addressing, framing | Ethernet, switch |
+| 1 | Physical | Bits | Send bits on the medium | Cables, hub |
 
-**Points examiners like**
-- Layers 1–3 are the *network support* layers; layers 5–7 are *user support* layers; layer 4 links them.
-- Sending: data goes *down* the stack and each layer adds a header (**encapsulation**). Receiving: it goes *up* and headers are removed (**decapsulation**).
-- Router = Layer 3. Switch = Layer 2. Hub = Layer 1. Firewall (packet filter) = Layer 3/4.
-- Flow control works at Layers 2 and 4. End-to-end encryption is done at Presentation/Transport layers.
+### Encapsulation and decapsulation
+At the **sender**, data goes **down** the stack and each layer adds its header: Transport makes **segments**, Network makes **packets**, Data Link makes **frames** (header + trailer), Physical sends **bits**. At the **receiver**, data goes **up** and each layer removes its header (decapsulation).
 
-**GfG extras:** protocol examples per layer — Physical: USB, SONET/SDH, hubs, repeaters, modems. Data Link: Ethernet, PPP, switches, bridges. Network: IP, ICMP, IGMP, OSPF, routers. Transport: TCP, UDP, SCTP. Session: RPC. Presentation: TLS/SSL, MIME. Application: FTP, SMTP, DNS, DHCP, HTTP/HTTPS.
+### Example: sending an email
+1. Application: you write and send the mail in Gmail/Outlook. 2. Presentation: data is formatted/encrypted. 3. Session: a connection is opened. 4. Transport: split into segments with sequence numbers and error checks. 5. Network: packets get IP addresses and routes. 6. Data Link: frames get MAC addresses and CRC. 7. Physical: bits travel as electrical/optical/radio signals. The receiver reverses the steps.
+
+### Facts often asked
+- Router = Layer 3; switch = Layer 2; hub = Layer 1; packet-filter firewall = Layer 3/4.
+- Flow control works at Layers 2 and 4. Congestion control is at Layer 4 (TCP) and Layer 3.
+- End-to-end encryption is typically at the Presentation (or Transport) layer.
+- Layer that links user-support and network-support layers = Transport (Layer 4).
 
 ```mermaid
 flowchart TD
@@ -445,9 +607,9 @@ flowchart TD
   L3 --> L2["2 Data Link"]
   L2 --> L1["1 Physical"]
 ```
-Data starts at the top on the sender's side and goes down to the wire. On the receiver's side, it climbs back up.
+On the sender's side data moves down the stack to the wire. On the receiver's side it moves back up.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/*
+*Source (GfG): open-systems-interconnection-model-osi — https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/*
 
 **Previous MCQ questions:**
 - **How many layers are there in the software part of networking framework?** *[Combined Bank Senior Officer (IT) 2018 compact it 223 (ET: DU)]*
@@ -494,42 +656,58 @@ Data starts at the top on the sender's side and goes down to the wire. On the re
 
 ## Bandwidth, Data Rate, Delay & Noise (Nyquist, Shannon) (13, 26)
 
-**What is it?** These ideas tell us *how fast* and *how much* data a link can carry and *how long* it takes.
-
-**Basic terms**
-- **Bandwidth:** the width of the frequency range (Hz) or the maximum bits per second (bps) of a link.
-- **Throughput:** the *actual* data rate you get. It is always less than or equal to bandwidth.
-- **Latency (delay)** = propagation + transmission + queuing + processing.
-  - Propagation time = distance ÷ speed of signal.
+### Basic terms
+- **Bandwidth:** the range of frequencies a channel can carry (in Hz). In networking it is also used for the maximum bits per second.
+- **Bit rate:** how many bits are sent per second (bps).
+- **Baud rate:** signal changes per second. `Bit rate = baud rate × bits per symbol`.
+- **Throughput:** the *actual* data rate achieved. It is always at or below the bandwidth.
+- **Latency (delay)** = propagation + transmission + queuing + processing delay.
+  - Propagation time = distance ÷ signal speed.
   - Transmission time = message size ÷ bandwidth.
-- **Bit rate** = bits per second. **Baud rate** = signal changes per second. `Bit rate = baud rate × bits per symbol`.
-- **Signal-to-noise ratio (SNR)** = signal power ÷ noise power. In decibels: `SNR(dB) = 10 log10(SNR)`.
+- **Noise:** unwanted energy (thermal, crosstalk, impulse) that spoils the signal. Other impairments: **attenuation** (loss of strength) and **distortion** (change of shape).
+- **SNR (signal-to-noise ratio)** = signal power ÷ noise power. In decibels: `SNR(dB) = 10 × log10(SNR)`. Example: SNR 1000 → 30 dB. To reverse: `SNR = 10^(dB/10)`.
+- Units: 1 Kbps = 10³ bps, 1 Mbps = 10⁶ bps, 1 Gbps = 10⁹ bps, 1 byte = 8 bits.
 
-**Two famous formulas**
+### Noiseless channel – Nyquist bit rate
+A perfect channel still has a limit because of its bandwidth.
+`Bit rate = 2 × Bandwidth × log2(L)` bits/sec, where L = number of signal levels.
+- The data rate grows with the number of levels but cannot exceed twice the bandwidth (per level).
+- **Example 1:** bandwidth 3000 Hz, 2 levels → `2 × 3000 × log2(2)` = **6000 bps**.
+- **Example 2:** we need 265 kbps over 20 kHz. `265,000 = 2 × 20,000 × log2(L)` → `log2(L) = 6.625` → `L ≈ 98.7`. So about 99 levels are needed (in practice 128).
+- Advantages (in theory): highest data rate, no errors, low delay. Disadvantages: it exists only in theory (every real channel has noise), it is expensive and impractical.
 
-| Law | Channel | Formula |
+### Noisy channel – Shannon capacity
+Real channels have noise, so the limit is lower.
+`Capacity = Bandwidth × log2(1 + SNR)` bits/sec (SNR as a plain ratio, not dB).
+- **Example 1:** telephone line, 3000 Hz, SNR = 3162 → `3000 × log2(3163) = 3000 × 11.62` = **34,860 bps**.
+- **Example 2:** SNR = 36 dB, bandwidth 2 MHz. `SNR = 10^3.6 = 3981`. `C = 2×10⁶ × log2(3982)` ≈ **24 Mbps**.
+- **Real case:** ADSL with 1 MHz bandwidth and 40 dB SNR (about 10 km) gets at most about **13 Mbps**, however clever the modulation is.
+- Capacity depends on the signal power because SNR = signal power ÷ noise power. Shannon gives only the *upper limit*; it does not tell you how to reach it.
+- Advantages: realistic, works for long distance, error-correction can be used. Disadvantages: lower rate, extra error-correction overhead, signal quality drops with interference.
+
+### Nyquist vs Shannon
+
+| Point | Nyquist (noiseless) | Shannon (noisy) |
 |---|---|---|
-| Nyquist | Noiseless | `C = 2 × B × log2(L)` (B = bandwidth, L = signal levels) |
-| Shannon | Noisy | `C = B × log2(1 + SNR)` |
+| Formula | `2 B log2(L)` | `B log2(1 + SNR)` |
+| Maximum rate | Higher (ideal) | Lower (real) |
+| Uses | Signal levels | SNR |
+| Practicality | Theory | Real world |
 
-- Nyquist example: B = 3000 Hz, 2 levels → C = 2×3000×1 = 6000 bps.
-- Shannon example: B = 1 MHz, SNR = 63 → C = 1,000,000 × log2(64) = 6 Mbps.
-- Use Nyquist to find how many *levels* you need. Use Shannon to find the *upper limit* however many levels you use.
+**How to use them together:** Shannon gives the highest possible rate for the channel. Nyquist tells how many signal levels you need to get near that rate.
 
-**Noise and distortion:** noise is unwanted signal (thermal, crosstalk, impulse). Attenuation is loss of strength. Distortion changes the shape of the signal.
-
-**Useful conversions:** 1 Kbps = 1000 bps, 1 Mbps = 10⁶ bps, 1 Gbps = 10⁹ bps. 1 byte = 8 bits.
-
-**GfG worked examples:** Nyquist: 3000 Hz, 2 levels → 6000 bps. To send 265 kbps over 20 kHz you need `log2(L) = 6.625`, so about 98.7 levels (round up to 128). Shannon: 3000 Hz with SNR 3162 → about 34,860 bps. Shannon: SNR 36 dB (= 3981) over 2 MHz → about 24 Mbps. Always convert dB to a plain ratio first: `SNR = 10^(dB/10)`.
+### Delay examples
+- A 2.5 kB message on a 1 Gbps link over 12,000 km at `2.4×10⁸` m/s: transmission time = `(2500×8) / 10⁹` = 20 µs; propagation time = `12,000,000 / 2.4×10⁸` = 50 ms. Total ≈ 50.02 ms. For long distances propagation dominates.
+- **Serial link efficiency:** with 8 data bits + 1 parity + 2 stop + 1 start = 12 bits, efficiency = 8/12 = 66.7%.
 
 ```mermaid
 flowchart LR
-  S["Sender"] -->|"Transmission time"| L["Link"]
-  L -->|"Propagation time"| R["Receiver"]
+  S["Sender"] -->|"Transmission time = size / bandwidth"| L["Link"]
+  L -->|"Propagation time = distance / speed"| R["Receiver"]
 ```
-Transmission time is how long it takes to push all bits onto the link. Propagation time is how long one bit takes to travel across it.
+Transmission time is how long it takes to push all bits onto the link. Propagation time is how long one bit takes to cross it.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/maximum-data-rate-channel-capacity-for-noiseless-and-noisy-channels/*
+*Source (GfG): maximum-data-rate-channel-capacity-for-noiseless-and-noisy-channels — https://www.geeksforgeeks.org/computer-networks/maximum-data-rate-channel-capacity-for-noiseless-and-noisy-channels/*
 
 **Previous MCQ questions:**
 - **In a network, the response and transit time is used to assess-** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*
@@ -576,36 +754,86 @@ Transmission time is how long it takes to push all bits onto the link. Propagati
 
 ## Routing & Routing Protocols (12, 18)
 
-**What is it?** Routing is choosing the best path for a packet to travel from source to destination. A **router** does this job at Layer 3. It keeps a **routing table** with network, next hop and cost.
+### What is routing?
+Routing is the process of **choosing the best path** for data to travel across one or more networks. A **router** does this at **Layer 3** of the OSI model. It looks at the destination IP address and picks the most suitable path. A router does three jobs: **forward** packets between networks, **read** the destination address, and **select** the best route.
 
-**Static vs dynamic**
-- **Static routing:** the admin types the routes by hand. Simple, secure, no CPU use. But it does not adjust when a link fails. Good for small networks.
-- **Dynamic routing:** routers learn routes automatically using a routing protocol and react to failures. Good for big networks.
+### How routing works (step by step)
+1. A device starts sending data.
+2. The message is broken into **packets**. Each packet carries the destination IP in its header.
+3. Each router looks up its **routing table** to find the best path.
+4. Packets pass through routers one **hop** at a time. If a packet exceeds the maximum hop limit it is dropped (this stops endless loops).
+5. At the destination, packets are reassembled and checked for errors.
 
-**Two families**
-- **IGP (Interior Gateway Protocol):** works *inside* one Autonomous System (AS). Examples: RIP, OSPF, EIGRP.
-- **EGP (Exterior Gateway Protocol):** works *between* Autonomous Systems. Example: **BGP**.
+### Routing table
+A routing table is a list kept by every router: destination network, next hop, outgoing interface and cost (metric). The router uses it to find "the best and shortest path". **Routing** builds the table (control plane); **forwarding** uses it to send each packet (data plane).
 
-An **Autonomous System (AS)** is a group of networks under one administration, like one ISP.
+### Types of routing
+- **Static routing:** the admin types every route by hand. Non-adaptive. Full control, simple, no extra CPU or bandwidth, good for small networks. But it cannot react to a failed link and becomes hard and less secure as the network grows.
+- **Dynamic routing:** routers learn routes automatically using a routing protocol and update them when the network changes (adaptive). Good for large networks. Costs extra CPU and bandwidth and gives the admin less control.
+- **Default routing:** used **when no other route matches**. Packets go to a default gateway using the route `0.0.0.0/0`. Best for a network with one exit. A wrong default route can make some destinations unreachable.
 
-**Distance vector vs link state**
+### Routing metrics (how the "best" path is judged)
+- **Hop count** – number of routers crossed. **Bandwidth** – prefer high capacity links. **Delay** – time from source to destination. **Load** – prefer less busy paths. **Reliability** – prefer stable links.
 
-| Point | Distance Vector | Link State |
+### Classification of routing algorithms
+- **Adaptive (dynamic):** change decisions when topology or traffic changes. Types: *isolated* (a node decides alone), *centralized* (one node knows everything; single point of failure), *distributed* (a node learns from neighbours).
+- **Non-adaptive (static):** routes fixed at boot. Examples: **flooding** (send on every line except the one it came from; use hop counts to stop loops) and **random walk**.
+- **Distance vector:** each router keeps a table of distance and direction to every node and shares it with neighbours. Uses the **Bellman-Ford** algorithm. Can form routing loops.
+- **Link state:** each router builds a complete map of the network and shares it with all others. Uses **Dijkstra's** shortest-path algorithm. Supports VLSM.
+
+### Two families of protocols
+- **IGP (Interior Gateway Protocol)** – inside one **Autonomous System (AS)**: RIP, OSPF, EIGRP, IS-IS.
+- **EGP (Exterior Gateway Protocol)** – between autonomous systems: **BGP**. An AS is a group of networks under one administration (e.g. one ISP).
+
+### RIP (Routing Information Protocol)
+- **Distance vector**, metric = **hop count**. Each router = 1 hop. **Maximum 15 hops; 16 = unreachable.**
+- Sends the **entire routing table every 30 seconds** to neighbours. Works at Layer 3, uses **UDP (port 520)**.
+- **Timers:** update 30 s, invalid 180 s, hold-down 180 s, flush 240 s.
+- Versions: **RIPv1** (1988) – broadcast, classful, no authentication. **RIPv2** (1993) – multicast (`224.0.0.9`), classless, authentication. **RIPng** (1997) – for IPv6, multicast.
+- Problems: slow convergence, **count-to-infinity**, small networks only. Fixes: **split horizon, route poisoning, hold-down timers**.
+
+### OSPF (Open Shortest Path First)
+- **Link state**, uses **Dijkstra**. Metric = **cost** (based on bandwidth). No hop limit.
+- Builds three tables: **neighbour table, topology table, routing table**. Networks are split into **areas** (backbone area 0) so it scales.
+- Sends only *changes*, uses multicast `224.0.0.5` and `224.0.0.6`, runs directly over IP (protocol 89). Faster convergence, lower bandwidth use, but needs more CPU and memory.
+
+### EIGRP
+Cisco's **hybrid** protocol: mixes distance vector and link state. Metric uses bandwidth and delay (and optionally load and reliability).
+
+### BGP (Border Gateway Protocol)
+- The **exterior gateway protocol** of the Internet, a **path-vector** protocol. Each AS needs at least one BGP router that peers with routers of other ASes. Uses **TCP port 179**.
+- **eBGP** = between different ASes. **iBGP** = inside the same AS.
+- **Route selection attributes:** Weight (Cisco only, higher is better), **AS-Path** (shorter is better), Local Preference (higher is better), Next Hop.
+
+### RIP vs OSPF (GfG table)
+
+| Point | RIP | OSPF |
 |---|---|---|
-| Idea | "Routing by rumour": shares its table with neighbours | Every router learns the full map |
-| Algorithm | Bellman-Ford | Dijkstra (SPF) |
-| Examples | RIP, EIGRP (advanced) | OSPF, IS-IS |
-| Problem | Count-to-infinity, slow to converge | Needs more CPU and memory |
+| Full name | Routing Information Protocol | Open Shortest Path First |
+| Type | Distance vector | Link state |
+| Algorithm | Bellman-Ford | Dijkstra |
+| Metric | Hop count | Bandwidth (cost) |
+| Maximum hops | 15 | No limit |
+| Administrative distance | 120 | 110 |
+| Transport | UDP | IP |
+| Multicast address | 224.0.0.9 | 224.0.0.5 and 224.0.0.6 |
+| Updates | Whole table every 30 s | Only changes |
+| Convergence | Slow | Fast |
+| Bandwidth use | Higher | Lower |
+| Best for | Small networks | Large networks |
 
-**Key protocols**
-- **RIP:** metric = hop count, max 15 hops (16 = unreachable), updates every 30 s.
-- **OSPF:** metric = cost (based on bandwidth), uses areas, converges fast, runs on IP protocol 89.
-- **EIGRP:** Cisco's protocol. Metric uses bandwidth and delay (and optionally load, reliability).
-- **BGP:** path-vector protocol of the Internet. Uses TCP port 179 and the **AS-path** to choose routes.
+### Distance vector vs link state
 
-**Routing vs forwarding:** routing *builds* the table (control plane). Forwarding *uses* the table to move each packet (data plane).
+| Point | Distance vector | Link state |
+|---|---|---|
+| Knowledge | Neighbours only ("routing by rumour") | Whole topology |
+| Algorithm | Bellman-Ford | Dijkstra |
+| Loops | Possible (count-to-infinity) | Rare |
+| Resources | Low | High |
+| Examples | RIP | OSPF, IS-IS |
 
-**GfG extras:** protocols are grouped as **distance vector** (RIP, counts hops, simple but slow to converge), **link state** (OSPF, keeps a neighbor table, topology table and routing table, converges fast but uses more resources) and **hybrid** (EIGRP, mixes both). RIP suits small networks; OSPF suits large ones. BGP is the only exterior gateway protocol in use.
+### Advantages and disadvantages of routing
+Advantages: sends data by the best path, automatic algorithms cut admin work, scalable, load balancing lowers loss. Disadvantages: static routing does not scale or adapt; dynamic routing uses bandwidth and CPU; a bad default route breaks delivery.
 
 ```mermaid
 flowchart LR
@@ -615,9 +843,9 @@ flowchart LR
   R2 --> S["Server"]
   R3 -.-> S
 ```
-R1 checks its routing table and sends the packet along the cheapest path. If R2 fails, a dynamic protocol switches to the backup via R3.
+R1 checks its routing table and sends the packet on the cheapest path. If R2 fails, a dynamic protocol switches to the backup through R3.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/classes-of-routing-protocols/; https://www.geeksforgeeks.org/computer-networks/what-is-routing/*
+*Source (GfG): what-is-routing, routing-information-protocol-rip, difference-between-rip-and-ospf, classification-of-routing-algorithms, border-gateway-protocol-bgp — https://www.geeksforgeeks.org/computer-networks/what-is-routing/*
 
 **Previous MCQ questions:**
 - **An Ethernet LAN using the OSPF protocol with five attached routers can be called a _______ network.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 105 (ET: N/A)]*
@@ -655,53 +883,74 @@ R1 checks its routing table and sends the packet along the cheapest path. If R2 
 
 ## Transmission Media & Cabling (14, 15)
 
-**What is it?** Transmission media is the path that carries signals from sender to receiver.
+### What is transmission media?
+Transmission media is the **physical path** that carries signals from a sender to a receiver. When choosing media we look at distance, speed, interference and cost. There are two groups: **guided** (wired) and **unguided** (wireless).
 
-**Two big groups**
-- **Guided (wired):** signal follows a cable. Twisted pair, coaxial, optical fiber.
-- **Unguided (wireless):** signal travels through air or space. Radio, microwave, infrared, satellite.
+### Guided media (wired)
+Signals are confined to a fixed cable path. This gives more control and better security.
 
-| Medium | Speed / distance | Notes |
-|---|---|---|
-| UTP (Cat5e) | 100 Mbps–1 Gbps, 100 m | Cheap, common LAN cable, RJ-45 connector |
-| STP | Same, less noise | Has a metal shield, costs more |
-| Coaxial | Up to 10 Mbps (LAN), 185–500 m | BNC connector, used in cable TV, old Ethernet |
-| Fiber | Gbps to Tbps, km | Light pulses, no interference |
+### 1. Twisted pair cable
+Two insulated copper wires **twisted together** in a spiral. One carries the signal, the other acts as ground reference. **Why twist?** In one twist wire A is near the noise source and B is far; in the next twist it is reversed. So noise hits both wires equally and cancels out. This reduces EMI (electromagnetic interference) and crosstalk.
+- **UTP (Unshielded Twisted Pair):** no metal shield. **Pros:** cheapest, light, flexible, easy to install, widely used in Ethernet LANs and telephone lines. **Cons:** limited to about **100 m**, more affected by noise, lower bandwidth. Uses the **RJ-45** connector. UTP has 7 categories (Cat 1–7). Common: **Cat5** = 100 Mbps, **Cat5e / Cat6** = 1 Gbps, **Cat6a** = 10 Gbps.
+- **STP (Shielded Twisted Pair):** has a metal foil or copper braid shield. **Pros:** much less EMI and crosstalk, better at high speed, good for noisy places like industry. **Cons:** costs more, bulkier, harder to install.
+- Uses: telephone, DSL, LANs.
 
-**Why are wires twisted?** Twisting cancels electromagnetic noise (crosstalk) between the pair.
+### 2. Coaxial cable
+A **central copper conductor**, a dielectric (insulating) layer, a **metal shield** and an outer jacket.
+- Supports **baseband and broadband**, higher bandwidth than twisted pair, strong noise shielding, allows FDM.
+- **Cons:** costs more than twisted pair, bulkier, needs proper grounding, can be tapped.
+- Types: RG59, RG6. Connector: **BNC**. Uses: cable TV, broadband, CCTV, old Ethernet (10Base2 / 10Base5).
 
-**Cat cables:** Cat5 = 100 Mbps, Cat5e/Cat6 = 1 Gbps (Cat6 up to 10 Gbps for short runs), Cat6a = 10 Gbps.
+### 3. Optical fibre cable
+Sends data as **light pulses** through a glass or plastic core using **total internal reflection**. Structure: core, cladding (lower refractive index), coating/jacket.
+- **Pros:** very high bandwidth, low attenuation (long distance), immune to EMI, light and thin, no corrosion, very secure.
+- **Cons:** costly, hard to install and splice, more fragile.
+- Types: **single-mode** and **multimode**. Uses: Internet backbone, undersea cables, medical endoscopy, defence.
 
-**Ethernet naming (older standards)**
-- `10Base5` = 10 Mbps, baseband, 500 m (thick coax).
-- `10Base2` = 10 Mbps, baseband, 185 m (thin coax, BNC).
-- `10BaseT` = 10 Mbps, twisted pair, 100 m.
-- `10BaseF` = 10 Mbps over fiber.
-- **IEEE 802.3** is the Ethernet standard.
+### Comparison table (GfG)
 
-**Cable types by use**
-- **Straight-through:** connects *different* devices (PC ↔ switch).
-- **Crossover:** connects *similar* devices (PC ↔ PC, switch ↔ switch).
-- **Rollover/console:** connects a PC's COM port to a router's console port.
+| Point | Twisted pair | Coaxial | Optical fibre |
+|---|---|---|---|
+| Signal | Electrical | Electrical | Light |
+| Made of | Insulated copper pair | Conductor + insulation + shield | Glass/plastic fibre |
+| Installation | Easy | Fairly easy | Difficult |
+| Bandwidth / data rate | Low | Moderately high | Very high |
+| Attenuation | Very high | Low | Very low |
+| EMI | Affected | Reduced | None |
+| Noise immunity | Low | Higher | Highest |
+| Cost | Very low | Moderate | Expensive |
+| Repeater spacing | 2–10 km | 1–10 km | 10–100 km |
+| Security | Not guaranteed | Not guaranteed | Guaranteed |
 
-**Baseband vs broadband:** baseband uses the whole cable for one digital signal. Broadband splits the cable into channels and can carry many signals at once.
+### Unguided media (wireless)
+Signals travel through air or space as electromagnetic waves. Good for broadcast, less secure.
+- **Radio waves:** 3 kHz – 300 GHz. **Omnidirectional**, pass through walls, long range. Types: shortwave (AM), VHF (FM/TV), UHF (TV, mobile). Uses: radio, TV, cordless phones. Cons: low security, some bands need a licence.
+- **Microwaves:** 1 GHz – 300 GHz. **Line-of-sight** (antennas must face each other), highly directional. Cheaper than laying cable, good across rough terrain or sea. Cons: hurt by rain and fog, blocked by obstacles, needs encryption. Uses: mobile, satellite, TV, radar.
+- **Infrared:** 300 GHz – 400 THz. Line-of-sight, cannot pass walls, short range, high security, low cost, unlicensed. Uses: remote controls, keyboards, printers.
 
-**Line of sight:** microwave and satellite links need a clear straight path between antennas.
+### Ethernet cable names and cable types
+- `10Base5` = 10 Mbps baseband, 500 m (thick coax). `10Base2` = 10 Mbps, 185 m (thin coax). `10BaseT` = 10 Mbps twisted pair, 100 m. `10BaseF` = fibre. Standard: **IEEE 802.3**.
+- **Straight-through** cable: joins *different* devices (PC ↔ switch). **Crossover:** joins *similar* devices (PC ↔ PC, switch ↔ switch). **Rollover/console:** PC COM port ↔ router console port.
+- **Baseband** = one digital signal uses the whole cable. **Broadband** = many signals share the cable using different channels.
 
-**GfG extras:** UTP is the cheapest guided medium but attenuates over distance; STP has a metal shield, costs more and is bulkier. Coaxial cable supports both baseband and broadband, and is used for cable TV and CCTV. Wireless bands: radio 3 kHz–300 GHz (omnidirectional, passes through walls), microwave 1–300 GHz (line of sight, hurt by weather), infrared 300 GHz–400 THz (short range, cannot pass obstacles).
+### Transmission impairments
+- **Attenuation:** signal loses strength (fix with repeaters/amplifiers). **Distortion:** signal shape changes because frequencies travel at different speeds. **Noise:** unwanted signals corrupt data.
+- Engineers judge media by **bandwidth**, **impairments** and **interference**.
 
 ```mermaid
 flowchart TD
-  M["Transmission Media"] --> G["Guided"]
-  M --> U["Unguided"]
-  G --> TP["Twisted pair"]
+  M["Transmission Media"] --> G["Guided (wired)"]
+  M --> U["Unguided (wireless)"]
+  G --> TP["Twisted pair: UTP, STP"]
   G --> CX["Coaxial"]
-  G --> FB["Optical fiber"]
-  U --> RD["Radio / Microwave / Satellite"]
+  G --> FB["Optical fibre"]
+  U --> RD["Radio waves"]
+  U --> MW["Microwaves"]
+  U --> IR["Infrared"]
 ```
 Wired media guide the signal along a cable. Wireless media send it through open space.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/types-transmission-media/*
+*Source (GfG): types-transmission-media, twisted-pair-cable, difference-between-twisted-pair-cable-co-axial-cable-and-optical-fiber-cable — https://www.geeksforgeeks.org/computer-networks/types-transmission-media/*
 
 **Previous MCQ questions:**
 - **A path for carrying signals between a source and a destination is known as-** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 206 (ET: AUST)], [Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 248 (ET: N/A)], [Probashi Kallyan Bank Assistant Programmer: 2019 compact it 216 (ET: AUST)]*
@@ -738,40 +987,60 @@ Wired media guide the signal along a cable. Wireless media send it through open 
 
 ## Networking Basics, Internet & Protocols (11, 16)
 
-**What is it?** A **computer network** is a group of computers and devices linked together to share data, files, printers and Internet access.
+### What is a computer network?
+A computer network is a **collection of interconnected devices that communicate to exchange data and resources**. It gives us services like email, file sharing and Internet access. Devices follow agreed rules so that information travels accurately, quickly and securely.
 
-**Key terms**
-- **Node:** any device on a network (PC, printer, router).
-- **Link:** the connection between two nodes.
-- **Protocol:** a set of rules for communication, like a common language. Examples: TCP, IP, HTTP.
-- **Bandwidth:** how much data a link can carry per second.
-- **Latency:** the delay for data to arrive.
-- **Backbone:** the high-speed main cable/link that joins smaller networks.
-- **Internetworking:** joining many networks. The **Internet** is the biggest one.
-- **ISP:** the company that gives you Internet access.
-- **WWW:** the system of web pages linked with hyperlinks. It is not the same as the Internet.
-- **URL:** the address of a web page, e.g. `https://example.com/page`.
-- **Web server:** a computer that stores websites and sends pages when asked.
+### Core components
+- **Nodes:** the devices on the network (computers, servers, phones, printers, routers). Each node has a unique **IP address**.
+- **Links:** the connections between nodes. Wired (Ethernet, fibre) or wireless (Wi-Fi, radio).
+- **Protocols:** the standard rules of communication. They define how packets are formatted, sent, received and acknowledged.
 
-**Why use a network?** Share resources, save cost, fast communication, central backup. **Demerits:** security risks, setup cost, one failure can affect many.
+### Network architectures
+- **Client-server:** servers control resources and clients ask for them. Central control, but depends on the server.
+- **Peer-to-peer (P2P):** no central control; each device is both client and server.
 
-**Types of transmission**
-- **Unicast:** one to one. **Broadcast:** one to all. **Multicast:** one to a chosen group.
+### Topologies and media
+Topology is the physical or logical arrangement of the network (bus, ring, star, mesh, tree, hybrid). Media carry the data: wired (Ethernet cable, fibre) for reliability and speed; wireless (Wi-Fi, radio) for mobility.
 
-**Short history:** ARPANET (1969) was the first packet-switched network and the parent of the Internet. TCP/IP was adopted on 1 January 1983.
+### Key devices (short)
+Router (connects networks, uses IP), switch (connects devices in a LAN, sends only to the target), hub (broadcasts to all), bridge (joins two segments by MAC), gateway (translates between protocols), access point (adds wireless), modem (digital ↔ analog), firewall (blocks unwanted traffic by rules). See the Devices topic for detail.
 
-**Network performance depends on:** bandwidth, latency, traffic load, number of hops, hardware quality, errors and protocol overhead.
+### How a network works
+Data is broken into small **packets**. Switches and routers forward packets along the best path. Security tools watch the traffic and allow or deny it by rules.
 
-**Full forms often asked:** DHCP = Dynamic Host Configuration Protocol; ARP = Address Resolution Protocol; DNS = Domain Name System; NAT = Network Address Translation; MAC = Media Access Control; HTTPS = Hypertext Transfer Protocol Secure; SSL = Secure Sockets Layer; bps = bits per second; NIC = Network Interface Card.
+### Goals / advantages of networking
+- **Resource sharing** (files, printers, software). **Internet and cloud access.** **Cost saving** through shared infrastructure. **Reliability** through backup paths. **Scalability** (easy to add devices). **Security and control** (login, access limits, monitoring).
+- Disadvantages: security risks, setup cost, a failure can affect many users.
+
+### Basic terms (from GfG and exam lists)
+- **Node:** any device on a network. **Host:** a computer that gives or uses services. **Client:** requests information. **Server:** provides information.
+- **Protocol:** set of rules and standards for communication (TCP/IP, HTTP, FTP).
+- **Router / Switch / Firewall:** as above. **DNS:** translates names to IP addresses. **DHCP:** gives IP settings automatically. **IP address:** unique numeric ID of a device. **TCP/IP:** the protocol suite of the Internet.
+- **LAN:** small area (home, office). **WAN:** large area. **VPN:** secure connection over a public network.
+- **Bandwidth:** capacity of a link. **Latency:** delay. **Backbone:** the high-speed main link joining smaller networks. **ISP:** the company that gives Internet access. **URL:** address of a web page (`https://example.com/page`). **WWW:** the system of linked web pages (not the same as the Internet). **Web server:** stores websites and sends pages on request.
+- **Unicast** = one to one, **broadcast** = one to all, **multicast** = one to a chosen group.
+- **Internetworking** = joining many networks; the **Internet** is the biggest.
+
+### Short history
+**ARPANET (1969)** was the first packet-switched network and the ancestor of the Internet. TCP/IP was adopted on 1 January 1983.
+
+### Factors that affect network performance
+Bandwidth, latency, traffic load, number of hops, hardware quality, errors and retransmissions, protocol overhead.
+
+### Common full forms
+DHCP – Dynamic Host Configuration Protocol; ARP – Address Resolution Protocol; DNS – Domain Name System; NAT – Network Address Translation; MAC – Media Access Control; HTTPS – Hypertext Transfer Protocol Secure; SSL – Secure Sockets Layer; NIC – Network Interface Card; bps – bits per second.
+
+### Related models
+The **OSI model** has 7 layers; the **TCP/IP model** has 4 layers. Other advanced topics: network security, QoS, wireless standards.
 
 ```mermaid
 flowchart LR
-  A["Computer A"] -->|"Protocol rules"| M["Medium (cable or air)"]
-  M -->|"Protocol rules"| B["Computer B"]
+  A["Computer A (node)"] -->|"Link + protocol rules"| B["Switch / Router"]
+  B -->|"Link + protocol rules"| C["Computer B (node)"]
 ```
-Both sides follow the same protocol so they understand each other, whatever the medium is.
+Two nodes talk through links and network devices, and both follow the same protocol so they understand each other.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/basics-computer-networking/; https://www.geeksforgeeks.org/computer-networks/introduction-to-basic-networking-terminology/*
+*Source (GfG): basics-computer-networking, introduction-to-basic-networking-terminology — https://www.geeksforgeeks.org/computer-networks/basics-computer-networking/*
 
 **Previous MCQ questions:**
 - **Set of rules is called _____** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*
@@ -806,44 +1075,63 @@ Both sides follow the same protocol so they understand each other, whatever the 
 
 ## Email Protocols (SMTP, POP3, IMAP) (16, 11)
 
-**What is it?** Email is a message sent over the Internet from one mailbox to another. Different protocols handle *sending* and *receiving*.
+### What is email delivery?
+An email travels from the sender's computer to the receiver's mailbox. Different protocols do the *sending* and the *receiving*. An email address is `username@domain`; the `@` symbol must be present (in `abc@xxx.bd`, `xxx.bd` is the mail domain).
 
-**Email address:** `username@domain`. The `@` symbol is a must. In `abc@xxx.bd`, `xxx.bd` is the domain (the mail server's name).
+### Components of the email system
+- **MUA (Mail User Agent):** the client program to write and read mail (Outlook, Gmail).
+- **MSA (Mail Submission Agent):** accepts mail from the MUA and hands it to an MTA.
+- **MTA (Mail Transfer Agent):** software that moves mail from one system to another using SMTP.
+- **MDA (Mail Delivery Agent):** puts the mail into the user's mailbox on the local server.
 
-| Protocol | Job | Port |
-|---|---|---|
-| **SMTP** (Simple Mail Transfer Protocol) | *Sends* mail (client → server, server → server) | 25 (587 for secure submission) |
-| **POP3** (Post Office Protocol v3) | *Receives* mail. Downloads it and usually deletes it from the server | 110 (995 secure) |
-| **IMAP** (Internet Message Access Protocol) | *Receives* mail. Keeps it on the server and syncs many devices | 143 (993 secure) |
+### SMTP – Simple Mail Transfer Protocol
+An **application-layer** protocol used to **send** email from client to server and between servers. It uses a **TCP** connection.
+- **Ports:** 25 (server-to-server relay; often blocked by ISPs), **587** (secure submission with TLS – recommended), 465 (old SMTPS), 2525 (alternative).
+- **Commands:** `HELO` (identify sender host), `MAIL FROM` (sender), `RCPT TO` (recipient), `DATA` (start of message), `QUIT` (close), plus `RSET` (abort) and `VRFY` (verify user).
+- **Steps:** 1) user writes mail in the MUA; 2) it goes to the MTA; 3) the sender's MTA opens a TCP connection to the receiver's MTA; 4) commands and data are exchanged on port 25; 5) mail may pass through relays or gateways; 6) the receiver's MTA stores it in the mailbox; 7) the receiver's MUA downloads it by POP3 or IMAP.
+- **Flow:** User → MUA → MSA → sender MTA → relays → receiver MTA → MDA → mailbox → receiver MUA → user.
+- **Advantages:** reliable delivery, supports bulk mail and many recipients, cheap, can track mail. **Disadvantages:** firewalls often block port 25, security weaknesses, very simple protocol, **7-bit ASCII only** (needs MIME for attachments), long messages may be rejected, many hops can delay delivery, spam vulnerable.
+- SMTP only *pushes* mail out. It does not store mail.
 
-**Easy memory:** SMTP = **S**end. POP3/IMAP = **P**ick up.
+### POP3 – Post Office Protocol version 3
+Used to **retrieve** mail on **one device**. It **downloads mail and usually deletes it from the server**. Works offline after download and uses little Internet time. **Cons:** no server-side search, mail on one device only, no sync. Commands: `LOGIN`, `STAT`, `LIST`, `RETR`, `DELE`, `RSET`, `QUIT`. Port **110** (995 secure).
 
-**POP3 vs IMAP**
-- POP3: download-and-delete, works offline, one device.
-- IMAP: mail stays on server, folders sync everywhere, good for phone + laptop.
+### IMAP – Internet Message Access Protocol
+Used to **access and manage mail on the server**. Mail **stays on the server** and folders sync across all your devices. You can **search** mail, create several mailboxes, and several clients can connect at once. **Cons:** needs Internet, uses more server storage. Commands: `LOGIN`, `CREATE`, `DELETE`, `RENAME`, `SELECT`, `EXAMINE`, `LOGOUT`. Port **143** (993 secure).
 
-**CC and BCC**
-- **TO:** main receiver. **CC (Carbon Copy):** others get a copy and everyone can see them. **BCC (Blind Carbon Copy):** receiver gets a copy but the name is hidden from all others.
+### SMTP vs POP3 vs IMAP
 
-**MIME:** SMTP only sends plain text. MIME (Multipurpose Internet Mail Extensions) lets email carry pictures, songs and files by encoding them as text.
+| Point | SMTP | POP3 | IMAP |
+|---|---|---|---|
+| Purpose | Send mail | Download mail | Access/manage mail on server |
+| Port (plain / secure) | 25 / 465, 587 | 110 / 995 | 143 / 993 |
+| Stores mail? | No (transfer only) | Downloads to device, usually deletes from server | Keeps on server |
+| Multi-device sync | – | No | Yes |
+| Offline reading | – | Yes | Limited |
+| Strength | Reliable, standard | Simple, saves server space | Folders, real-time sync |
+| Weakness | Outgoing only, spam | Single device | Needs Internet, more storage |
 
-**Layer:** email protocols work at the **Application** layer. SMTP uses TCP.
+**Easy memory:** SMTP = **S**end. POP3 / IMAP = **P**ick up.
 
-**GfG extras:** SMTP commands include `HELO`, `MAIL FROM`, `RCPT TO` and `DATA`, and it reports delivery errors. POP3 commands: `LOGIN`, `STAT`, `LIST`, `RETR`, `DELE`, `QUIT`; it offers no server-side search. IMAP can search mail and keep many mailboxes, and several clients can use it at once.
+### CC and BCC
+**TO** = main receiver. **CC (Carbon Copy)** = extra receivers, everyone can see them. **BCC (Blind Carbon Copy)** = a hidden receiver; the others cannot see that name.
+
+### MIME
+SMTP carries plain 7-bit text. **MIME (Multipurpose Internet Mail Extensions)** encodes pictures, sound and files as text so they can travel in email. (In an email with text, a picture and a song, MIME labels each part.)
 
 ```mermaid
 sequenceDiagram
-  participant S as Sender client
-  participant SM as Sender mail server
-  participant RM as Receiver mail server
-  participant R as Receiver client
+  participant S as Sender (MUA)
+  participant SM as Sender mail server (MTA)
+  participant RM as Receiver mail server (MTA)
+  participant R as Receiver (MUA)
   S->>SM: SMTP send
-  SM->>RM: SMTP relay
+  SM->>RM: SMTP relay (port 25)
   R->>RM: POP3 or IMAP fetch
 ```
 The sender pushes mail out with SMTP. The receiver pulls mail in with POP3 or IMAP.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/email-protocols/; https://www.geeksforgeeks.org/computer-networks/imap-vs-pop3-vs-smtp/*
+*Source (GfG): simple-mail-transfer-protocol-smtp, email-protocols, imap-vs-pop3-vs-smtp — https://www.geeksforgeeks.org/computer-networks/simple-mail-transfer-protocol-smtp/*
 
 **Previous MCQ questions:**
 - **An email address has a user name, the @ symbol and the ________ computer's Name** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*
@@ -878,49 +1166,82 @@ The sender pushes mail out with SMTP. The receiver pulls mail in with POP3 or IM
 
 ## TCP & UDP (Transport Layer) (7, 19)
 
-**What is it?** The Transport layer moves data between *programs* on two computers. Two main protocols do this: TCP and UDP. They use **port numbers** to find the right program.
+### Role of the Transport layer
+TCP and UDP are the two main **transport layer** protocols, in both the OSI and TCP/IP models. They give **end-to-end communication between applications** using **port numbers** (16-bit). They differ in reliability, speed and use.
+
+### TCP – Transmission Control Protocol
+A **connection-oriented, reliable** protocol. A connection is set up before data is sent, and it guarantees ordered, accurate delivery. It adds overhead, so it is slower.
+
+**TCP services**
+1. **Process-to-process communication** using 16-bit port numbers.
+2. **Stream delivery:** data is a continuous stream of bytes, cut into segments.
+3. **Full-duplex:** both sides send at the same time.
+4. **Connection-oriented:** three phases – connection setup, data exchange, termination.
+5. **Reliability:** checksums, acknowledgements, retransmission, sequencing, congestion control.
+6. **Multiplexing:** many connections share one link using different ports.
+
+**TCP segment header (20–60 bytes)**
+
+| Field | Size | Purpose |
+|---|---|---|
+| Source port | 16 bits | Sender's application |
+| Destination port | 16 bits | Receiver's application |
+| Sequence number | 32 bits | Position of the first byte in this segment |
+| Acknowledgement number | 32 bits | Next byte expected |
+| Header length (HLEN) | 4 bits | Header size in 32-bit words (5–15) |
+| Control flags | 6 bits | URG, ACK, PSH, RST, SYN, FIN |
+| Window size | 16 bits | Sender's buffer space (flow control) |
+| Checksum | 16 bits | Error detection (compulsory) |
+| Urgent pointer | 16 bits | Where urgent data ends |
+
+### TCP 3-way handshake (opens a connection)
+1. **SYN:** client → server. SYN flag = 1, sends its initial sequence number (e.g. `seq = 1000`).
+2. **SYN-ACK:** server → client. SYN and ACK set. Sends its own number (`seq = 5000`) and acknowledges the client (`ack = 1001`, which is client's seq + 1).
+3. **ACK:** client → server. `seq = 1001`, `ack = 5001`. The connection is now **ESTABLISHED**.
+**Why three steps?** Both sides must agree on starting sequence numbers before any data flows. **Closing** uses four steps with FIN and ACK.
+
+### UDP – User Datagram Protocol
+A **lightweight, connectionless** protocol. It sends data and "forgets" it. No handshake, no delivery guarantee, no ordering, no retransmission, no flow or congestion control. Error checking is left to higher layers.
+**UDP header = fixed 8 bytes:** source port (16), destination port (16), length (16), checksum (16; optional in IPv4).
+- **Features:** fast, small overhead, supports broadcast and multicast.
+- **Used by:** DNS, DHCP, VoIP, streaming, RIP, NTP, online games.
+- **Disadvantages:** may lose or reorder data, no error correction, open to UDP-flood DDoS attacks.
+
+### TCP vs UDP (GfG comparison)
 
 | Point | TCP | UDP |
 |---|---|---|
-| Full form | Transmission Control Protocol | User Datagram Protocol |
-| Connection | Connection-oriented (handshake first) | Connectionless |
-| Reliability | Reliable: acknowledgements, retransmission | Not reliable, no guarantee |
-| Order | Delivers in order | May arrive out of order |
-| Speed | Slower (more overhead) | Faster (8-byte header) |
-| Flow/congestion control | Yes | No |
-| Used for | Web, email, file transfer | Video/voice streaming, DNS, DHCP, games |
+| Connection | Connection-oriented (3-way handshake) | Connectionless |
+| Delivery | Guaranteed, with ACKs | No guarantee, no ACK |
+| Ordering | In order | Not ensured |
+| Error handling | Retransmits lost packets | No retransmission |
+| Flow / congestion control | Yes | No |
+| Speed | Slower | Faster |
+| Header | 20–60 bytes (variable) | 8 bytes (fixed) |
+| Data treatment | Byte stream, needs reassembly | Independent messages |
+| Broadcast / multicast | Not supported | Supported |
+| Examples | HTTP, HTTPS, FTP, SMTP | DNS, DHCP, VoIP, streaming |
 
-**Rule of thumb:** need every byte correct → TCP. Need speed and can lose a bit → UDP. A live video stream uses UDP.
+**Rule of thumb:** need every byte correct → TCP. Need speed and can lose a little → UDP. A live video stream uses UDP. DNS mainly uses UDP (port 53) because a query and answer are small; it uses TCP for big answers and zone transfers.
 
-**TCP 3-way handshake (to open a connection)**
-1. **SYN** — client says "I want to talk, my sequence number is x".
-2. **SYN-ACK** — server says "OK, I got it, here is my number y".
-3. **ACK** — client confirms. Now data can flow.
-
-**Closing:** four steps using FIN and ACK.
-
-**Other TCP features**
-- **Segmentation:** big data is cut into segments, each with a sequence number.
-- **Flow control:** the *sliding window* stops a fast sender from flooding a slow receiver.
-- **Congestion control:** slow start and congestion avoidance reduce speed when the network is crowded.
-- **Multiplexing:** many apps share one IP using different ports.
-
-**Both** work at layer 4. TCP data unit = *segment*. UDP data unit = *datagram*.
-
-**GfG extras:** TCP header is 20–60 bytes (variable); UDP header is a fixed 8 bytes. TCP treats data as a continuous byte stream; UDP treats each message on its own. Handshake numbers, as GfG shows: client SYN `seq=1000` → server SYN-ACK `seq=5000, ack=1001` → client ACK `seq=1001, ack=5001`. Each side adds 1 to the other's sequence number.
+### Extra points for exams
+- Data unit: TCP = **segment**, UDP = **datagram**.
+- Sockets = IP address + port number (e.g. `192.168.1.5:80`).
+- Congestion control in TCP: slow start, congestion avoidance, fast retransmit. Flow control: sliding window.
+- Segmentation example: a client sending 4000 bytes over TCP splits it into segments (limited by MSS) each with a sequence number.
 
 ```mermaid
 sequenceDiagram
   participant C as Client
   participant S as Server
-  C->>S: SYN (seq = x)
-  S->>C: SYN-ACK (seq = y, ack = x+1)
-  C->>S: ACK (ack = y+1)
-  Note over C,S: Connection established
+  C->>S: SYN (seq = 1000)
+  S->>C: SYN-ACK (seq = 5000, ack = 1001)
+  C->>S: ACK (seq = 1001, ack = 5001)
+  Note over C,S: Connection ESTABLISHED
 ```
 Three messages set up a reliable channel before any real data is sent.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/differences-between-tcp-and-udp/; https://www.geeksforgeeks.org/tcp-3-way-handshake-process/*
+*Source (GfG): differences-between-tcp-and-udp, tcp-3-way-handshake-process, services-and-segment-structure-in-tcp, user-datagram-protocol-udp — https://www.geeksforgeeks.org/computer-networks/differences-between-tcp-and-udp/*
 
 **Previous MCQ questions:**
 - **Handshaking procedure takes place in ________.** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 179 (ET: N/A)]*
@@ -954,51 +1275,86 @@ Three messages set up a reliable channel before any real data is sent.
 
 ## IPv6 Addressing (13, 13)
 
-**What is it?** IPv6 is the newer Internet address system. IPv4 has only about 4.3 billion addresses, and they ran out. IPv6 has 128-bit addresses, which gives about 3.4 × 10³⁸ addresses.
+### What is IPv6 and why do we need it?
+IPv6 is the next-generation Internet Protocol. IPv4 has only 32-bit addresses (about 4.29 billion), and they are running out because so many devices (computers, phones, IoT sensors, smart-home devices) now need an address. IPv6 uses **128-bit addresses**, about **3.4 × 10³⁸ (340 undecillion)** addresses. It was designed to work alongside IPv4.
 
-**Format:** eight groups of four hex digits separated by colons.
-`2001:0db8:0000:0000:0000:ff00:0042:8329`
+### Address format
+An IPv6 address is **eight groups of four hexadecimal digits**, separated by colons. Each group is 16 bits. Example: `3001:0da8:75a3:0000:0000:8a2e:0370:7334`.
+**Structure:** the first 64 bits are the **network part** and the last 64 bits are the **Interface ID (host part)**.
+- **Global routing prefix (48 bits):** identifies the network. Given by ISPs and regional registries.
+- **Subnet ID (16 bits):** used inside an organisation to make subnets.
+- **Interface/Host ID (64 bits):** identifies the device.
+Prefix notation: `/64` means the first 64 bits are the network.
 
-**Shortening rules**
-1. Remove leading zeros in each group: `0db8` → `db8`.
-2. Replace *one* run of all-zero groups with `::`.
-Result: `2001:db8::ff00:42:8329`.
+### Shortening (compression) rules
+1. Remove **leading zeros** in each group: `0001` → `1`, `0092` → `92`.
+2. Replace **one** run of consecutive all-zero groups with `::`. It can be used **only once** per address. If there are several zero runs, replace the longest one.
+Examples: `1111:2222:3333:0000:0000:1000:ffee:0001` → `1111:2222:3333::1000:ffee:1`. `1a2b:0000:0000:0000:0000:0000:0000:0002` → `1a2b::2`.
 
-**IPv4 vs IPv6**
+### Types of IPv6 addresses
+- **Unicast:** identifies **one interface**. A packet sent to it reaches only that interface.
+  - **Global unicast** (`2000::/3`): public Internet addresses.
+  - **Link-local** (`fe80::/10`): valid only on the local link; every IPv6 interface has one.
+  - **Unique local** (`fc00::/7`): private addresses, like IPv4 private ranges.
+  - **Loopback:** `::1`.
+- **Multicast** (`ff00::/8`): identifies a **group** of interfaces; used only as a destination. Good for streaming to many receivers at once.
+- **Anycast:** the same address is given to several devices; the packet goes to the **nearest** one.
+- **No broadcast in IPv6.** Multicast replaces it.
+
+### IPv6 header (fixed 40 bytes, 8 fields)
+
+| Field | Size | Purpose |
+|---|---|---|
+| Version | 4 bits | Always 6 |
+| Traffic class | 8 bits | Priority / QoS |
+| Flow label | 20 bits | Marks packets of the same flow for special handling |
+| Payload length | 16 bits | Size of payload (0–65,535 bytes) |
+| Next header | 8 bits | Says what follows (extension header or TCP/UDP) |
+| Hop limit | 8 bits | Like TTL; max routers a packet may cross |
+| Source address | 128 bits | Sender |
+| Destination address | 128 bits | Receiver |
+
+**Extension headers** (zero or more, in a fixed order): Hop-by-Hop Options, Routing, Fragment, Destination Options, Authentication (AH), Encapsulating Security Payload (ESP).
+
+### Key features
+- Hexadecimal, colon notation. **Automatic address configuration** and renumbering. **No header checksum** (upper layers and the link layer check errors). **Multicast instead of broadcast.** **Prefix aggregation** makes routing simpler. **IPsec is built in.**
+- Auto-configuration: **SLAAC** (stateless: the host builds its address from the router's prefix + its own interface ID, often EUI-64 from the MAC), **DHCPv6** (stateless gives only extra info like DNS; stateful gives the full address), or manual.
+
+### IPv4 vs IPv6 (GfG table)
 
 | Point | IPv4 | IPv6 |
 |---|---|---|
-| Size | 32 bits | 128 bits |
-| Written as | Decimal, dots | Hex, colons |
-| Header | Variable (20–60 bytes) | Fixed 40 bytes |
-| NAT | Needed | Not needed (plenty of addresses) |
-| Security | Optional IPsec | IPsec built in |
-| Broadcast | Yes | No (uses multicast) |
-| Configuration | Manual or DHCP | SLAAC or DHCPv6 |
+| Address size | 32 bits | 128 bits |
+| Notation | Decimal, dots (`192.168.0.1`) | Hex, colons (`2001:db8::1`) |
+| Address space | About 4.3 billion | Huge |
+| Configuration | Manual or DHCP | SLAAC, DHCPv6 or manual |
+| Connectivity | End-to-end broken by NAT | End-to-end restored, **no NAT needed** |
+| IPsec | Optional | Built in |
+| Fragmentation | By sender and routers | Only by the sender |
+| Flow label | Not supported | Flow Label field |
+| Header checksum | Yes | No |
+| Communication | Unicast, broadcast, multicast | Unicast, multicast, anycast (no broadcast) |
+| Header size | Variable 20–60 bytes | Fixed 40 bytes |
+| Classes | A, B, C, D, E | No classes |
+| Subnetting | VLSM | Prefix-based |
 
-**Address types**
-- **Unicast:** one device. **Multicast:** a group (`ff00::/8`). **Anycast:** the nearest of several devices. IPv6 has **no broadcast**.
-- **Link-local:** starts with `fe80::/10`. Works only on the local link. Every IPv6 interface has one.
-- **Global unicast:** starts with `2000::/3`. Public Internet addresses.
-- **Loopback:** `::1`.
+**Why NAT is not needed in IPv6:** there are so many addresses that every device can have its own public address.
 
-**Auto-configuration**
-- **SLAAC (stateless):** the host builds its own address from the router's prefix plus its interface ID (often based on the MAC address, EUI-64).
-- **Stateless DHCPv6:** gives only extra info like DNS. **Stateful DHCPv6:** gives the full address too.
+### Advantages
+Large address space, better security (IPsec built in), efficient multicast, simpler routing through aggregation, self-configuration, better reliability.
 
-**Transition:** *tunneling* wraps an IPv6 packet inside IPv4. *Dual stack* runs both together.
-
-**GfG extras:** about 340 undecillion addresses. The first 64 bits are the network part (48-bit global routing prefix + 16-bit subnet ID). The last 64 bits are the interface ID. The IPv6 header has no checksum. Multicast addresses are used only as destinations.
+### Disadvantages / challenges
+IPv4 and IPv6 **cannot talk to each other directly**. IPv6 cannot run on IPv4-only hardware. The migration is slow and costly. Transition methods: **dual stack** (run both), **tunneling** (IPv6 packet inside an IPv4 packet), **translation** (NAT64).
 
 ```mermaid
 flowchart LR
-  H["Host"] -->|"Router advertisement (prefix)"| R["Router"]
+  H["Host"] -->|"Router Advertisement (network prefix)"| R["Router"]
   R --> H
-  H --> A["Builds own IPv6 address (SLAAC)"]
+  H --> A["Builds its own IPv6 address (prefix + interface ID)"]
 ```
-The router announces the network prefix. The host adds its own interface ID and gets a full address without a server.
+The router announces the network prefix. The host adds its own 64-bit interface ID and gets a full address without a DHCP server (SLAAC).
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/what-is-ipv6/; https://www.geeksforgeeks.org/computer-networks/ipv6-addressing-format-and-conventions/*
+*Source (GfG): what-is-ipv6, ipv6-addressing-format-and-conventions, differences-between-ipv4-and-ipv6, internet-protocol-version-6-ipv6-header — https://www.geeksforgeeks.org/computer-networks/what-is-ipv6/*
 
 **Previous MCQ questions:**
 - **How long is an IPv6 address?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*
@@ -1032,42 +1388,70 @@ The router announces the network prefix. The host adds its own interface ID and 
 
 ## DHCP & APIPA (10, 13)
 
-**What is it?** **DHCP** (Dynamic Host Configuration Protocol) hands out network settings to devices automatically. Without it, someone would have to type an IP address on every device by hand.
+### What is DHCP?
+**DHCP (Dynamic Host Configuration Protocol)** automatically gives IP addresses and other settings (subnet mask, default gateway, DNS server) to devices. Without it, an administrator would type these settings on every device by hand. DHCP works at the **Application layer** and uses **UDP**: **port 67 for the server, port 68 for the client**.
 
-**What it gives:** IP address, subnet mask, default gateway, DNS server address and a *lease time* (how long the address is yours).
+### Components
+- **DHCP server:** holds the pool of IP addresses and hands them out.
+- **DHCP client:** any device (PC, phone, printer, IoT) that asks for settings.
+- **DHCP relay:** forwards requests and replies between clients and a server that is on a different subnet.
+- **IP address pool (scope):** the range of addresses available. Some can be **excluded or reserved** (for servers, printers).
+- **Lease:** the time an address is valid. The client must **renew** it before it expires.
+- **DHCP options:** extra parameters such as DNS servers, domain name, NTP servers.
+- **Default gateway:** lets clients reach other networks.
 
-**Why use it?** No manual typing, no duplicate IPs, easy to manage. The downside of manual (static) IPs: mistakes, conflicts and much work.
+### The DORA process (4 messages)
+1. **Discover:** a new device broadcasts "is there a DHCP server?" It broadcasts because it does not know any server yet. Sent when the device boots or connects without a valid IP.
+2. **Offer:** a server replies with an available IP (in the `yiaddr` field) and options (mask, gateway, DNS, lease time), plus its own server ID.
+3. **Request:** the client picks one offer and asks that server to allocate it. This message also tells other servers to release their offered IPs.
+4. **Acknowledge (ACK):** the chosen server confirms and gives the full configuration. Only now can the client use the address.
 
-**The DORA process**
-1. **Discover** — the new device shouts "Is there a DHCP server?" (broadcast).
-2. **Offer** — the server replies "You can use this IP".
-3. **Request** — the device says "I will take that one" (still broadcast).
-4. **Acknowledge** — the server confirms. The lease starts.
+### Other DHCP messages
+- **NAK:** server says the requested IP is invalid (outside scope, already used, or client moved network).
+- **Decline:** client says the offered IP is already in use (found using an ARP probe).
+- **Release:** client returns its IP before the lease ends.
+- **Inform:** a device with a static IP asks only for options like DNS.
 
-**Facts to remember**
-- Uses **UDP**. Server port **67**, client port **68**.
-- The Discover message is a **broadcast**.
-- A **DHCP scope** is the pool of addresses the server can give. Some addresses are **reserved/excluded** for servers and printers.
-- A **DHCP relay** forwards requests when the server is on another network.
-- DHCP works at the Application layer.
+### Packet fields (a few important ones)
+Transaction ID (32 bits, matches requests and replies), Your IP address (`yiaddr`), Server IP address, Gateway IP address (the **relay agent's** IP), Client hardware address (MAC), Hardware length (6 for Ethernet), Server name, Options.
 
-**APIPA (Automatic Private IP Addressing)**
-If no DHCP server answers, Windows gives itself an address in `169.254.0.0/16`. Such a device can talk only to others on the same local network, not to the Internet. Seeing `169.254.x.x` usually means "DHCP is not working".
+### Extra features
+**Failover** (two servers share leases), **dynamic DNS updates** (A/PTR records updated automatically), **audit logging** of lease events.
 
-**Two networks with the same DHCP range:** when two offices using `192.168.0.0/24` are joined, IP conflicts happen. Fix by using different ranges or subnets.
+### Advantages and disadvantages
+- Advantages: no manual typing, no duplicate IPs, easy management, efficient use of addresses, fast setup.
+- Disadvantages: less predictable addresses, needs a DHCP server, **no built-in authentication**.
+- **Attacks:** *DHCP starvation* (flood requests with fake MACs to use up the pool) and *rogue DHCP server* (a fake server gives wrong gateway/DNS). **Defences:** DHCP snooping on switches (accept replies only from trusted ports), port security or rate limiting, IP/MAC filtering and log monitoring.
+
+### DHCP vs static IP
+
+| Point | DHCP | Static IP |
+|---|---|---|
+| Assignment | Automatic, dynamic | Manual, fixed |
+| Duration | Temporary (lease) | Permanent |
+| Effort | Low | High |
+| Address | Can change | Always the same |
+| Best for | Laptops, phones, general office | Servers, printers, routers |
+| Problems | Less predictable, needs a server | Manual errors, address waste, more admin work |
+
+### APIPA (Automatic Private IP Addressing)
+If no DHCP server answers, Windows gives itself an address in **`169.254.0.0/16`**. Such a device can talk only to devices on the same local link, not to the Internet. Seeing `169.254.x.x` normally means "DHCP is not working". If two offices with the same DHCP range (e.g. `192.168.0.0/24`) are joined, IP conflicts appear; fix it by using different ranges.
+
+### DHCP vs DNS
+DHCP gives IP settings to a device. DNS turns names into IPs. Both are Application layer services and both use UDP.
 
 ```mermaid
 sequenceDiagram
   participant C as Client
   participant S as DHCP Server
   C->>S: DISCOVER (broadcast)
-  S->>C: OFFER (IP and lease)
-  C->>S: REQUEST
-  S->>C: ACK
+  S->>C: OFFER (IP + options + lease)
+  C->>S: REQUEST (I choose this offer)
+  S->>C: ACK (IP is yours)
 ```
-The four messages spell DORA. After the ACK, the device can use the IP until the lease ends.
+The four messages spell DORA. After the ACK the device uses the IP until the lease ends, then renews it.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/dynamic-host-configuration-protocol-dhcp/*
+*Source (GfG): dynamic-host-configuration-protocol-dhcp, dynamic-host-configuration-protocol-dhcp-vs-static-ip-assignment — https://www.geeksforgeeks.org/computer-networks/dynamic-host-configuration-protocol-dhcp/*
 
 **Previous MCQ questions:**
 - **Which protocol assigns IP address to the client connected in the internet?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 45 (ET: N/A)]*
@@ -1098,28 +1482,59 @@ The four messages spell DORA. After the ACK, the device can use the IP until the
 
 ## Multiplexing (FDM, TDM, WDM) (5, 17)
 
-**What is it?** Multiplexing lets many signals share one link at the same time. A **MUX** joins the signals at the sender and a **DEMUX** splits them at the receiver. It saves cable cost.
+### What is multiplexing?
+Multiplexing **combines many signals into one signal over a shared medium**. A **MUX** joins them at the sender and a **DEMUX** separates them at the receiver. It uses the bandwidth well and increases capacity.
+Uses: telephone (many calls on one line), Internet (many users at once), satellite (many signals on one transponder bandwidth).
 
-**Types**
-- **FDM (Frequency Division Multiplexing):** each signal gets its own *frequency band*. All send at the same time. Used in radio and TV. Needs **guard bands** between channels.
-  - Example: 5 channels of 100 kHz + 4 guard bands of 10 kHz → `500 + 40 = 540 kHz`.
-- **TDM (Time Division Multiplexing):** each signal gets its own *time slot*, one after another. Used for digital signals.
-  - **Synchronous TDM:** fixed slots even if a user has nothing to send.
-  - **Statistical TDM:** slots are given only to active users, so it wastes less.
-- **WDM (Wavelength Division Multiplexing):** FDM for light. Different colours (wavelengths) share one fiber. **DWDM** packs many colours very closely.
-- **CDM/CDMA:** every signal uses a unique code and all share the same time and frequency.
+### 1. FDM – Frequency Division Multiplexing
+- The bandwidth of the medium is divided into many **frequency channels**. Each signal gets its own frequency band. All signals travel **at the same time**.
+- **Guard bands** (unused strips) separate the channels to stop crosstalk.
+- Used with **analog** signals: AM/FM radio, TV broadcasting, first-generation mobile phones.
+- Advantages: no time synchronisation needed, efficient bandwidth use, low cost. Disadvantages: limited number of signals, prone to interference, complex frequency assignment.
+- **Example:** 5 channels of 100 kHz each with 4 guard bands of 10 kHz → total = 500 + 40 = **540 kHz**.
 
-**TDM math (very common)**
-- Frame = one slot from every input. Frame rate = number of frames per second.
-- `Output bit rate = slots per frame × bits per slot × frames per second`.
-- Example: 4000 frames/s, 8 bits/slot → 32 kbps for one channel.
-- **T-1 carrier:** 24 voice channels × 8 bits + 1 framing bit = 193 bits per frame. 8000 frames per second → `193 × 8000 = 1.544 Mbps`.
+### 2. TDM – Time Division Multiplexing
+- All signals use the **same frequency but at different times**. Each connection gets a **time slot**. Slots from all inputs form a **frame**.
+- **Synchronous TDM:** every input has a fixed slot in every frame, even if it has no data. So slots go empty and capacity is wasted. Needs **synchronisation bits** at the start of each frame. Used for digitised voice.
+- **Statistical (asynchronous) TDM:** the output frame is filled only with data that exists. No empty slots, so channel capacity is fully used. Each slot must carry the **address** of its data.
+- Advantages: high capacity, simple to implement. Disadvantages: can waste bandwidth (synchronous), costs, timing jitter.
+- **TDM maths:** `output rate = slots per frame × bits per slot × frames per second`. Example: 4000 frames/s and 8 bits per slot → 32 kbps for one input.
+- **T-1 carrier:** 24 voice channels × 8 bits + 1 framing bit = **193 bits per frame**; 8000 frames/s → `193 × 8000 = 1.544 Mbps`.
 
-**TDM vs TDMA:** TDM is done at one place (a multiplexer). TDMA is a multiple-access method where different *users* in different places share a channel by time slots (used in GSM).
+### 3. WDM – Wavelength Division Multiplexing
+- The **optical version of FDM**. Many light signals with different **wavelengths (colours)** share one optical fibre. At the receiver a demultiplexer splits them again.
+- Used in telecom, cable TV, ISPs and data centres.
+- **DWDM (Dense WDM):** about **80 channels**, spacing **0.8 nm or less**, very high capacity. **CWDM (Coarse WDM):** up to about **18 channels**, spacing **20 nm**, cheaper.
+- **WDM vs TDM:** WDM gives higher data rates, uses less power, needs simpler equipment and can be upgraded easily.
 
-**FDM vs TDM:** FDM = analog signals, shared frequency, parallel. TDM = digital signals, shared time, one after another.
+### 4. CDM / CDMA – Code Division
+Every signal has a unique code and all signals use the same time and frequency (used in CDMA phones, see Spread Spectrum topic).
 
-**GfG extras:** Synchronous TDM adds sync bits to every frame; statistical TDM adds an address for each piece of data. **DWDM** carries up to about 80 channels with 0.8 nm spacing; **CWDM** carries up to about 18 channels with 20 nm spacing. WDM gives higher data rates and needs less equipment than TDM.
+### FDM vs TDM vs WDM (GfG table)
+
+| Point | FDM | TDM | WDM |
+|---|---|---|---|
+| Full name | Frequency Division Multiplexing | Time Division Multiplexing | Wavelength Division Multiplexing |
+| Signal type | Analog (needs guard band) | Digital and analog | Optical |
+| Sharing by | Frequency band | Time slot | Light wavelength |
+| Timing | All at once | One after another | All at once |
+| Used in | Radio, TV | GSM, SDH | Long-distance high-capacity fibre |
+
+### FDMA vs TDMA vs CDMA (multiple access)
+These share a channel among **different users** in different places (mobile phones).
+
+| Point | FDMA | TDMA | CDMA |
+|---|---|---|---|
+| Shares | Frequency bands | Time slots | Codes (both time and frequency) |
+| Data rate | Low | Medium | High |
+| Synchronisation | Not required | Required | Not required |
+| Signal | Continuous | Burst | Digital |
+| Flexibility | Limited | Moderate | High |
+
+**TDM vs TDMA:** TDM combines signals at one place (a multiplexer). TDMA lets separate users share a channel by time slots (used in GSM).
+
+### Challenges of multiplexing
+Synchronisation of streams, extra latency, signal loss over long distance (needs repeaters), and complex resource allocation.
 
 ```mermaid
 flowchart LR
@@ -1131,9 +1546,9 @@ flowchart LR
   D --> Y["Output 2"]
   D --> Z["Output 3"]
 ```
-Three inputs travel over one shared link and are separated again at the far end.
+Three inputs share one link and are separated again at the far end.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/types-of-multiplexing-in-data-communications/*
+*Source (GfG): types-of-multiplexing-in-data-communications, frequency-division-and-time-division-multiplexing, difference-between-fdmtdm-and-wdm, difference-between-fdma-tdma-and-cdma — https://www.geeksforgeeks.org/computer-networks/types-of-multiplexing-in-data-communications/*
 
 **Previous MCQ questions:**
 - **A device that allows one of several analog or digital input signals which are to be selected and transmits input that is selected into a single medium is called-** *[Probashi Kallyan Bank Programmer: 2019 compact it 213 (ET: AUST)]*
@@ -1163,47 +1578,79 @@ Three inputs travel over one shared link and are separated again at the far end.
 
 ## Wi-Fi, Bluetooth & WiMAX (14, 7)
 
-**What is it?** These are the wireless technologies for short and medium distances.
+### Wi-Fi
+**Wi-Fi** is wireless networking that lets devices communicate without cables. It is defined by the **IEEE 802.11** family of standards and works by sending data over radio bands. (Wi-Fi is a brand name of the Wi-Fi Alliance; it is often read as "Wireless Fidelity".)
 
-| Technology | Standard | Range | Speed | Used for |
+**Frequency bands**
+- **2.4 GHz:** longest range, lower speed, more interference (microwave ovens, Bluetooth).
+- **5 GHz:** much higher speed, less interference, shorter range.
+- **6 GHz** (Wi-Fi 6E and later): faster, lower delay, many more channels (59+), good for AR/VR.
+Single-band routers use one band; dual-band use 2.4 + 5 GHz; tri-band add 6 GHz.
+
+**IEEE 802.11 standards**
+
+| Standard | Year | Band | Max speed | Wi-Fi name |
 |---|---|---|---|---|
-| **Bluetooth** | IEEE 802.15.1 | ~10 m (WPAN) | 1–3 Mbps (v2), more in newer | Headsets, mouse, phone-to-phone |
-| **Wi-Fi** | IEEE 802.11 | ~30–100 m (WLAN) | 11 Mbps (b) up to Gbps (ax) | Home and office wireless LAN |
-| **WiMAX** | IEEE 802.16 | Up to ~50 km (WMAN) | Up to 75 Mbps | Wireless broadband for towns |
-| Cellular | 3GPP | Kilometres | Mbps–Gbps | Mobile phones |
+| 802.11 | 1997 | 2.4 GHz | 2 Mbps | – |
+| 802.11a | 1999 | 5 GHz | 54 Mbps | – |
+| 802.11b | 1999 | 2.4 GHz | 11 Mbps | – |
+| 802.11g | 2003 | 2.4 GHz | 54 Mbps | – |
+| 802.11n | 2009 | 2.4 and 5 GHz | up to 600 Mbps | Wi-Fi 4 |
+| 802.11ac | 2014 | 5 GHz | up to 6.9 Gbps | Wi-Fi 5 |
+| 802.11ax | 2019 | 2.4 and 5 GHz | up to 9.6 Gbps | Wi-Fi 6 |
+| 802.11ax (6E) | 2021 | + 6 GHz | 9.6 Gbps | Wi-Fi 6E |
+| 802.11be | 2024 | 2.4, 5, 6 GHz | up to 46 Gbps | Wi-Fi 7 |
 
-**Order by range (short → long):** Bluetooth → Wi-Fi → WiMAX → Cellular.
+802.11b was more successful than 802.11a although slower. 802.11n introduced dual-band.
 
-**Wi-Fi standards (know the speeds)**
+**802.11 architecture**
+- **BSS (Basic Service Set):** a group of stations around an **Access Point (AP)**.
+  - *Infrastructure BSS:* stations talk through the AP (which bridges to the wired network).
+  - *Independent BSS (ad hoc):* stations talk directly with no AP.
+- **ESS (Extended Service Set):** several BSSs joined by a **distribution system** (wired backbone). Users can **roam** between APs.
+- **Access point:** connects the wireless medium to the wired system; works at Layer 2. A **hotspot** is a place with an AP giving Internet.
+- The MAC layer offers services such as association, authentication, distribution, integration and privacy.
+- **CSMA/CA** (collision *avoidance*) is used because a wireless device cannot listen while sending. Wired Ethernet uses CSMA/CD.
 
-| Standard | Band | Max speed |
+### Bluetooth
+Short-range wireless for personal devices (headsets, keyboards, mouse, phone pairing). Standard **IEEE 802.15.1**, band **2.400–2.483 GHz**, modulation **GFSK**, range about **10 m** (a personal area network), speed about 2.1 Mbps (older versions), low power.
+
+### Bluetooth vs Wi-Fi (GfG)
+
+| Point | Bluetooth | Wi-Fi |
 |---|---|---|
-| 802.11 (1997, legacy) | 2.4 GHz | 2 Mbps |
-| 802.11b | 2.4 GHz | 11 Mbps |
-| 802.11a | 5 GHz | 54 Mbps |
-| 802.11g | 2.4 GHz | 54 Mbps |
-| 802.11n | 2.4 / 5 GHz | 600 Mbps |
-| 802.11ac | 5 GHz | up to 6.9 Gbps |
-| 802.11ax (Wi-Fi 6) | 2.4 / 5 GHz | ~9.6 Gbps |
+| Standard | IEEE 802.15.1 | IEEE 802.11 |
+| Range | About 10 m | About 100 m |
+| Speed | 2.1 Mbps | Up to 600 Mbps (older figure) |
+| Frequency | 2.400–2.483 GHz | 2.4 GHz and 5 GHz |
+| Security | Lower | Better (WPA2/WPA3) |
+| Power | Low | High |
+| Use | Pairing personal devices | Internet and networking |
+| Modulation | GFSK | OFDM, QAM |
+| Devices | Few connections | Many devices |
+| Needs | Bluetooth adapter | Router + adapter |
 
-- Wi-Fi is a *brand name* of the Wi-Fi Alliance for wireless LAN products (sometimes read as "Wireless Fidelity").
-- **Access Point (AP):** connects wireless devices to the wired network. It works at Layer 2. A **hotspot** is a place where an AP gives Internet access.
-- **Infrastructure mode:** devices talk through an AP. **Ad hoc mode:** devices talk directly to each other with no AP.
-- **CSMA/CA** (Collision *Avoidance*) is used in Wi-Fi. Wireless devices cannot listen while sending, so they avoid collisions instead of detecting them. Wired Ethernet uses CSMA/CD.
-- **MU-MIMO / beamforming** helps keep Wi-Fi fast for many users.
+### WiMAX
+**WiMAX (Worldwide Interoperability for Microwave Access)** is based on **IEEE 802.16**. It is called "Wi-Fi on steroids" because it gives more speed and coverage. It is a **MAN** technology.
+- **Range up to 50 km**, **speed up to 70–75 Mbps**, works even without line of sight.
+- **Layers:** *Physical* (frequency, sync, encoding; uses QPSK, 16-QAM, 64-QAM), *MAC* (point-to-multipoint, based on CSMA/CA), *Convergence* (converts upper-layer data units to MAC units).
+- **Advantages:** wide coverage (good for rural areas), high rates, scalable, international standard, cost-effective. **Limitations:** meant for fixed or nomadic use, not fast mobility; interference, eavesdropping and jamming risks; few devices; poor penetration through obstacles.
+- **Uses:** broadband access, wireless backhaul, public safety, smart grids, telemedicine, VoIP, video surveillance.
+- **Comparison (short → long range):** Bluetooth → Wi-Fi → WiMAX → cellular.
 
-**GfG extras:** 2.4 GHz has longer range but more interference (microwave ovens, Bluetooth). 5 GHz is faster but reaches less far. WiMAX is meant for fixed or nomadic use, not fast-moving mobile use, and its MAC layer uses point-to-multipoint communication. Bluetooth is based on IEEE 802.15.1.
+### Wi-Fi vs WiMAX
+Wi-Fi: 802.11, WLAN, about 30–100 m, best mobility and huge device support. WiMAX: 802.16, WMAN, up to 50 km, fixed/nomadic, fewer devices.
 
 ```mermaid
 flowchart LR
-  L["Laptop"] -.->|"Radio"| AP["Access Point"]
+  L["Laptop"] -.->|"Radio"| AP["Access Point (BSS)"]
   P["Phone"] -.->|"Radio"| AP
-  AP --> SW["Wired LAN / Router"]
-  SW --> I["Internet"]
+  AP --> DS["Distribution system / wired LAN"]
+  DS --> I["Internet"]
 ```
-Wireless devices reach the Access Point by radio. The AP then joins them to the wired network and the Internet.
+Wireless devices reach the Access Point by radio. The AP joins them to the wired network and the Internet.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/wi-fi-standards-explained/; https://www.geeksforgeeks.org/computer-networks/wimax-in-computer-network/; https://www.geeksforgeeks.org/difference-between-bluetooth-and-wi-fi/*
+*Source (GfG): wi-fi-standards-explained, wimax-in-computer-network, difference-between-bluetooth-and-wi-fi, ieee-802-11-architecture — https://www.geeksforgeeks.org/computer-networks/wi-fi-standards-explained/*
 
 **Previous MCQ questions:**
 - **Wi-Fi stands for the Wireless ________** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*
@@ -1232,45 +1679,79 @@ Wireless devices reach the Access Point by radio. The AP then joins them to the 
 
 ## DNS (Domain Name System) (6, 14)
 
-**What is it?** DNS is the Internet's phone book. People remember names like `google.com`. Computers need IP addresses like `142.250.x.x`. DNS converts the name into the IP address. This is called **name resolution**.
+### What is DNS?
+DNS is the **phone book of the Internet**. People remember names like `google.com`; computers need IP addresses. DNS **translates a domain name into the IP address** of the server that hosts the site. This is called **name resolution**. It uses **port 53**, mainly **UDP** (small queries and answers), and **TCP** for large answers and zone transfers.
 
-**Structure:** DNS names form a tree. Read a name from right to left.
-`www.example.com.` → root (`.`) → top-level domain (`com`) → second-level domain (`example`) → host (`www`).
+### Hierarchy (five levels)
+Read a name from right to left. Example `www.example.com.`
+1. **Root (`.`)** – the starting point.
+2. **Top-Level Domain (TLD)** – `.com`, `.org`, `.net`, `.edu` or a country code like `.bd`.
+3. **Second-level domain** – the registered name (`example`).
+4. **Subdomain** – `www`, `mail`, `blog`.
+5. **Hostname** – a specific server or device.
 ICANN controls the domain system of the world.
 
-**Main parts**
-- **DNS client / resolver:** the program on your device that asks the question.
-- **Recursive resolver:** a server (often your ISP's) that does the hard work of finding the answer.
-- **Root server:** knows who runs each top-level domain.
-- **TLD server:** knows who runs each domain under `.com`, `.bd`, etc.
-- **Authoritative server:** holds the real record for the domain.
-- **DNS cache:** stores earlier answers so the next lookup is quick. An answer from cache is an **unauthoritative** answer.
+### Types of domains
+- **gTLD (generic):** `.com`, `.org`, `.net`; not tied to a country.
+- **ccTLD (country code):** `.in`, `.us`, `.uk`, `.jp`, `.bd`; managed by national authorities.
+- **Reverse DNS domains:** `in-addr.arpa` (IPv4) and `ip6.arpa` (IPv6).
 
-**Common record types**
+### DNS servers
+- **DNS resolver (recursive resolver):** usually run by the ISP; does the work for the client.
+- **Root server:** knows which servers handle each TLD.
+- **TLD server:** knows the authoritative server for each domain in that TLD.
+- **Authoritative server:** holds the real records and returns the IP address.
+A **DNS client** is called a **resolver**. A DNS server stores records like A, AAAA, MX, CNAME, NS, PTR.
 
-| Record | Meaning |
-|---|---|
-| A | Name → IPv4 address |
-| AAAA | Name → IPv6 address |
-| CNAME | One name is an alias for another |
-| MX | Mail server for the domain |
-| NS | Name server of the domain |
-| PTR | IP address → name (reverse lookup) |
+### Resolution steps (DNS lookup)
+1. The user types a domain name in the browser.
+2. The browser, OS (and router) **cache** is checked, then the hosts file.
+3. If not found, the request goes to the **DNS resolver** (usually the ISP).
+4. The resolver asks a **root server**, which points to the correct **TLD server**.
+5. The TLD server points to the domain's **authoritative server**.
+6. The authoritative server returns the **IP address**.
+7. The resolver sends the IP back to the browser (and caches it).
+8. The browser connects to the web server and the page loads.
 
-**Forward vs reverse lookup:** forward = name → IP. Reverse = IP → name.
+### Query types
+- **Recursive:** the resolver does the full lookup and returns the final IP or an error.
+- **Iterative:** a server returns the best answer it has or a **referral** to another server; the resolver keeps asking.
+- **Non-recursive:** the answer is already in cache and is returned at once.
 
-**Transport and port:** DNS uses **port 53**. It uses **UDP** for normal small queries because it is fast and needs no handshake. It uses **TCP** for big answers and zone transfers. So DNS uses both.
+### Caching and TTL
+Caching keeps earlier answers so the next lookup is fast and load on servers is smaller. **TTL (Time To Live)**, in seconds, says how long a record may stay in cache. After TTL ends a new lookup is done. An answer coming from cache is **non-authoritative**.
 
-**Useful commands:** `nslookup example.com` or `dig example.com`.
+### DNS record types
 
-**Iterative resolution steps:** browser cache → OS cache → resolver → root → TLD → authoritative → answer comes back and is cached.
+| Record | Meaning | Example |
+|---|---|---|
+| **A** | Name → IPv4 address | `example.com → 104.26.10.228` |
+| **AAAA** | Name → IPv6 address | `example.com → 2506:4700:20::681a:bc6` |
+| **CNAME** | Alias of another name | `marketing.geeksforgeeks.org → marketing.shopify.com` |
+| **MX** | Mail server of the domain (with priority; lower = first) | – |
+| **NS** | Authoritative name server | – |
+| **PTR** | IP → name (reverse lookup) | – |
+| **TXT** | Any text: spam prevention (authorised senders), domain ownership proof | – |
+| **SOA** | Start of authority: zone information | – |
 
-**GfG extras:** DNS has five levels: root (`.`), top-level domain, second-level domain, subdomain (`www`, `mail`) and host. Query types: **recursive** (resolver does all the work), **iterative** (server gives a referral) and **non-recursive** (answered straight from cache). Records also include **TXT** (verification data). Reverse lookup uses `in-addr.arpa` (IPv4) and `ip6.arpa` (IPv6). Each record has a **TTL** that says how long it may stay cached.
+### Forward and reverse lookup
+- **Forward lookup:** name → IP (`nslookup example.com`).
+- **Reverse lookup:** IP → name, using PTR records. Useful in troubleshooting and for **email security** (checking sender authenticity, reducing spam).
+
+### Advantages
+Caching speeds up lookups; load is spread over many servers; scales to the whole Internet; the hierarchical naming is well organised.
+### Limitations
+Cached data can be outdated for a while; DNS can be attacked (spoofing, cache poisoning). Dynamic DNS updates records automatically when an IP changes.
+
+### Related exam questions
+- "How does a browser get an IP from a URL?" → steps above.
+- "TCP/IP is used in DNS" → DNS uses UDP normally, TCP for big transfers, so it uses both.
+- "DNS server vs cache" → the server holds authoritative records; the cache holds temporary copies of earlier answers.
 
 ```mermaid
 sequenceDiagram
   participant B as Browser
-  participant R as Resolver
+  participant R as Resolver (ISP)
   participant Root as Root server
   participant T as TLD server
   participant A as Authoritative server
@@ -1283,9 +1764,9 @@ sequenceDiagram
   A->>R: 93.184.x.x
   R->>B: 93.184.x.x
 ```
-The resolver walks down the tree, asking one level at a time, and gives the final IP to the browser.
+The resolver walks down the tree, asking one level at a time, and returns the final IP to the browser.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/*
+*Source (GfG): domain-name-system-dns-in-application-layer, details-on-dns, working-of-domain-name-system-dns-server — https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/*
 
 **Previous MCQ questions:**
 - **Who is controlling "Domain" in the world?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*
@@ -1313,48 +1794,60 @@ The resolver walks down the tree, asking one level at a time, and gives the fina
 
 ## Data Communication Basics & Transmission Modes (4, 16)
 
-**What is it?** Data communication is the exchange of data between two devices over a medium.
+### What is data communication?
+Data communication is **transferring data between two or more devices, systems or places over a transmission medium**. It powers email, video calls and Internet services.
 
-**Five components**
-1. **Message:** the data (text, image, video).
-2. **Sender:** the device that sends it.
-3. **Receiver:** the device that gets it.
-4. **Transmission medium:** the path (cable, air).
-5. **Protocol:** the rules both sides follow.
-(The three major parts of a system are sometimes given as *source, transmission system, destination*.)
+### Five components
+1. **Message:** the information (text, audio, video, image).
+2. **Sender:** the device that sends (computer, phone, camera).
+3. **Receiver:** the device that gets the message (computer, telephone, workstation).
+4. **Transmission medium:** the physical or wireless path between them.
+5. **Protocol:** the set of rules both sides follow so the data format is understood (e.g. TCP/IP).
+Good data communication should give correct **delivery**, **accuracy**, **timeliness** and low **jitter** (variation in delay). A simple system model can also be drawn as *source → transmission system → destination*.
 
-**Direction of transmission (modes)**
+### Channels
+- **Guided (wired):** twisted pair (UTP/STP), coaxial cable, optical fibre.
+- **Unguided (wireless):** microwave, radio waves, infrared.
 
-| Mode | Direction | Example |
-|---|---|---|
-| **Simplex** | One way only | Keyboard → computer, radio, TV |
-| **Half-duplex** | Both ways, but *one at a time* | Walkie-talkie |
-| **Full-duplex** | Both ways *at the same time* | Telephone, modern Ethernet |
+### Transmission modes (direction of data flow)
+**Simplex** – one direction only. One device sends and the other only receives. Example: keyboard → computer, radio and TV broadcast.
+- Pros: simple and cheap, uses the full bandwidth. Cons: no feedback or error report, cannot confirm delivery, unsuitable for interactive systems.
 
-**Parallel vs serial**
-- **Parallel:** many bits move together on many wires. Fast but only for short distances (computer ↔ printer, inside the PC).
-- **Serial:** bits move one after another on one wire. Used for long distances (USB, Ethernet). Serial can be **synchronous** or **asynchronous**.
+**Half-duplex** – both directions, but **one at a time** on a shared channel. Example: walkie-talkie.
+- Pros: cheaper than full-duplex, uses one channel well. Cons: cannot send and receive together, waiting delays, performance drops with heavy traffic, collisions possible if control fails.
 
-**Asynchronous vs synchronous**
-- **Asynchronous:** sends one byte at a time with a *start bit* and *stop bit(s)*. No shared clock. Cheap, but adds overhead. Example: keyboard.
-  - Overhead example: 8 data bits + 1 start + 1 parity + 2 stop = 12 bits per byte, so 8/12 = 66.7 % efficiency.
-  - Problems: extra bits, slow, gaps between bytes, timing errors if clocks drift.
-- **Synchronous:** sends a big block of bytes with a shared clock and no gaps. Faster and more efficient. Example: computer-to-computer links.
+**Full-duplex** – both directions **at the same time**, using separate channels or divided bandwidth. Example: telephone network, modern Ethernet.
+- Pros: fastest, no waiting, good for interactive use. Cons: costs more, needs more complex hardware and more bandwidth.
 
-**Analog vs digital signals:** analog is a smooth wave. Digital is on/off pulses (0 and 1).
+| Point | Simplex | Half-duplex | Full-duplex |
+|---|---|---|---|
+| Direction | One way | Two way, alternating | Two way, together |
+| Channels | One | One shared | Separate or divided |
+| Send and receive at once | No | No | Yes |
+| Cost | Lowest | Medium | Highest |
+| Speed | Slowest | Medium | Fastest |
+| Error feedback | None | Possible | Possible |
+| Example | Broadcast, keyboard | Walkie-talkie | Telephone |
 
-**Communication impairments:** attenuation (loss of strength), distortion (shape changes), noise (unwanted signal).
+### Parallel vs serial transmission
+- **Parallel:** many bits move together on many wires. Fast, but only for short distances (inside a PC, to a printer).
+- **Serial:** bits move one after another on one wire. Used for long distances (USB, Ethernet). Serial can be *synchronous* or *asynchronous*.
 
-**GfG extras:** simplex has no error feedback and cannot confirm delivery. Half-duplex is cheap but slows down under heavy traffic because devices take turns. Full-duplex is faster but needs separate channels, more hardware and more bandwidth.
+### Asynchronous vs synchronous transmission
+- **Asynchronous:** sends one byte at a time, each with a **start bit and stop bit(s)**. No shared clock. Cheap, but the extra bits add overhead. Example: keyboard. *Efficiency example:* 8 data bits + 1 start + 1 parity + 2 stop = 12 bits, so 8/12 = 66.7% efficient. *Problems:* overhead, slower, gaps between bytes, timing errors if clocks drift. *Solution:* use synchronous transmission or add a clock signal.
+- **Synchronous:** sends a large block of bytes with a shared clock and no gaps. Faster and more efficient. Example: links between computers.
+
+### Analog and digital signals
+An analog signal is a smooth continuous wave; a digital signal has discrete on/off levels (0 and 1). Signals suffer **attenuation** (loss of strength), **distortion** (shape change) and **noise**.
 
 ```mermaid
 flowchart LR
-  S["Sender"] -->|"Message over medium"| R["Receiver"]
-  R -->|"Reply (full duplex)"| S
+  S["Sender"] -->|"Message over medium (following protocol)"| R["Receiver"]
+  R -->|"Reply (full duplex only)"| S
 ```
 In full-duplex both arrows work together. In half-duplex only one works at a time. In simplex only the top arrow exists.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/transmission-modes-computer-networks/*
+*Source (GfG): transmission-modes-computer-networks, data-communication-definition-components-types-channels — https://www.geeksforgeeks.org/computer-networks/transmission-modes-computer-networks/*
 
 **Previous MCQ questions:**
 - **Communication between a computer and a keyboard involves ______ transmission.** *[NPCBL Executive Trainee (Software) 2023 compact it 39 (ET: N/A)]*
@@ -1382,51 +1875,68 @@ In full-duplex both arrows work together. In half-duplex only one works at a tim
 
 ## Optical Fiber Communication (6, 14)
 
-**What is it?** An optical fiber is a hair-thin glass (or plastic) strand that carries data as **pulses of light**. It gives the highest speed and the longest distance of all cables.
+### What is an optical fibre?
+An optical fibre is a thin strand of glass or plastic that carries data as **pulses of light**. A laser or LED turns data into light; the light travels through the core, bouncing off the cladding; a photodetector at the far end turns it back into electrical data. It gives very high speed with little signal loss.
 
-**Structure (inside out)**
-1. **Core** — the glass centre where light travels.
-2. **Cladding** — glass around the core with a *lower* refractive index.
-3. **Buffer/coating and jacket** — plastic layers for protection.
+### Structure (inside to outside)
+1. **Core:** the central path for light, made of transparent dielectric material (about 5–100 µm across).
+2. **Cladding:** a layer around the core with a **lower refractive index**. It keeps light inside the core by **total internal reflection**.
+3. **Buffer coating:** a plastic layer (about 250–300 µm, silicone rubber) that protects the fibre. Then a jacket.
 
-**Working principle: Total Internal Reflection.** Light going from the denser core toward the less dense cladding at a shallow angle bounces back into the core instead of leaking out. It zig-zags down the fiber.
+### Working principle: total internal reflection
+When light going through the denser core meets the cladding at an angle **greater than the critical angle**, it is reflected back into the core instead of escaping. It zig-zags down the fibre. The critical angle depends on the refractive indices of core and cladding.
 
-**Types**
+### Types
+**By mode of transmission**
+- **Single-mode fibre (SMF):** only one light path (mode). Very thin core (about 9 µm; GfG also says ~5 µm). Laser light source. Very low dispersion, so **long distance**, telecom and cable TV. Wavelengths 1310 nm and 1550 nm. Bandwidth up to about 100,000 GHz. Costlier (transceivers 1.5–5 × more).
+- **Multimode fibre (MMF):** many light paths at once. Larger core (50 or 62.5 µm). LED (or laser) source. **Modal dispersion** (rays with different path lengths arrive at different times) limits bandwidth and distance, so it suits **short distance / LANs** and security systems. Wavelengths 850 nm and 1300 nm. Cheaper.
+
+**By refractive index**
+- **Step-index:** constant refractive index in the core; light reflects sharply at the boundary.
+- **Graded-index:** the refractive index falls gradually from centre to edge, so rays bend smoothly and arrive closer together (less dispersion).
+
+**By material:** glass fibre, or plastic optical fibre (PMMA core).
+
+### Single-mode vs multimode
 
 | Point | Single-mode | Multimode |
 |---|---|---|
-| Core size | ~9 µm (very thin) | 50 or 62.5 µm |
-| Light source | Laser | LED |
-| Distance | Very long (tens of km) | Short (up to ~2 km) |
+| Core size | ~9 µm | 50 µm or more |
+| Light source | Laser | LED (or laser) |
+| Dispersion | Very low | High (modal) |
+| Distance | Long | Short |
+| Bandwidth | Very high | Lower |
 | Cost | Higher | Lower |
-| Best for | Long-distance, submarine links | LAN, campus |
+| Use | Telecom, undersea, CATV | LAN, campus, security systems |
 
-**Advantages:** huge bandwidth, low loss, immune to electrical noise, thin and light, secure (hard to tap).
-**Disadvantages:** costly, fragile, needs skilled installation (splicing), one-way light sources need converters.
+### Advantages
+- **Huge bandwidth** (higher than copper). **Long distance** with low power loss. **Immune to EMI.** **Small and light** (about 4.5 times smaller than copper). **Very secure** – hard to tap, produces no electromagnetic energy. **Resists chemicals**, flexible. Can be **cheaper** than copper over long runs. Light is the fastest signal.
 
-**Problems in fiber**
-- **Attenuation:** the signal weakens with distance (measured in dB/km).
-- **Dispersion:** the pulse spreads out and overlaps with the next one.
-- Fix: use *repeaters* or *optical amplifiers* (EDFA), better fiber, and the right wavelength.
-- Best low-loss windows: **850 nm, 1310 nm, 1550 nm**.
+### Disadvantages
+- High installation cost (needs special test equipment). **Fragile** – glass breaks if bent too much. **Splicing is delicate** – a bad joint hurts the signal. Easily cut during construction work.
 
-**Link power budget (common calculation)**
-`Received power = Transmit power − (fiber loss × length) − connector losses − splice losses`
-Example: 0 dBm − (0.2 dB/km × 50 km) − 2 dB = −12 dBm.
-**3 dB** means the power is cut to half (or doubled if +3 dB).
+### Problems inside a fibre
+- **Attenuation:** the signal weakens with distance (measured in dB/km). Causes: absorption, scattering, bending. **Fix:** amplifiers/repeaters (e.g. EDFA), good fibre, right wavelength. Low-loss windows: **850 nm, 1310 nm, 1550 nm**.
+- **Dispersion:** pulses spread out and overlap. **Fix:** single-mode fibre, graded-index fibre.
 
-**Submarine cables:** used between countries instead of satellites because fiber gives much more bandwidth, less delay and lower cost per bit. Damage comes from ship anchors, fishing, earthquakes and sharks.
+### Power budget calculation (common exam type)
+`Received power = Transmit power − (fibre loss per km × length) − connector losses − splice losses`.
+Example: 0 dBm − (0.2 dB/km × 50 km) − 2 dB = −12 dBm. **3 dB** means power is halved (−3 dB) or doubled (+3 dB).
 
-**GfG extras:** single-mode fiber usually runs at 1310 nm and 1550 nm, multimode at 850 nm and 1300 nm. Single-mode bandwidth can reach 100,000 GHz, but its transceivers cost 1.5–5 times more. Multimode is the choice for LANs and security systems; single-mode for telecom and cable TV. Multimode cores are 50 µm or larger; single-mode about 9 µm.
+### Submarine cables
+Fibre is used under the sea instead of satellites because it has far more bandwidth, less delay and lower cost per bit. Damage comes from anchors, fishing, earthquakes and sharks.
+
+### Uses
+Computer networking, Internet backbone, TV, military, medical endoscopy and illumination, undersea communication.
 
 ```mermaid
 flowchart LR
-  T["Transmitter (laser or LED)"] --> F["Fiber: core + cladding"]
-  F --> RX["Receiver (photodiode)"]
+  T["Transmitter (laser or LED)"] --> F["Fibre: core + cladding"]
+  F --> RX["Receiver (photodetector)"]
 ```
-Electrical data becomes light at the transmitter. The fiber guides the light. The receiver turns it back into electrical data.
+Electrical data becomes light at the transmitter, the fibre guides the light, and the receiver turns it back into electrical data.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/single-mode-vs-multimode-fiber-cable/; https://www.geeksforgeeks.org/computer-networks/optical-fibre-cable/*
+*Source (GfG): fiber-optics-and-types, modes-of-propagation-in-optical-fiber, single-mode-vs-multimode-fiber-cable, advantages-and-disadvantages-of-fibre-optic-cable — https://www.geeksforgeeks.org/computer-networks/fiber-optics-and-types/*
 
 **Previous MCQ questions:**
 - **অপটিক্যাল ফাইবারে আলোর কোন ঘটনাটি ঘটে?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
@@ -1454,37 +1964,41 @@ Electrical data becomes light at the transmitter. The fiber guides the light. Th
 
 ## Signals & Modulation (AM, FM, ASK, FSK, PSK, QAM) (6, 13)
 
-**What is it?** Modulation means changing a carrier wave to carry information. The signal that holds the information is the *message*. The steady wave that carries it is the *carrier*. Decoding it back is called **demodulation**.
+### What is modulation?
+Modulation is the process of **changing a carrier wave to carry information**. The **carrier** has no information itself, only its own amplitude, frequency and phase. The **message (modulating) signal** is put into the carrier by changing one of these. Getting the message back is **demodulation**.
 
-**Why modulate?** To use small antennas, send over long distance, allow many users (multiplexing), and cut noise.
+### Why do we need it?
+- **Smaller antennas:** the antenna should be about one-tenth of the wavelength. Very low-frequency signals (below 5 kHz) would need huge antennas. Modulation raises the frequency so antennas are small.
+- **Longer wireless range** without cables and lower infrastructure cost.
+- **Less interference**, better reception quality.
+- **Multiplexing:** many signals can share one channel using different carriers.
+- **Bandwidth adjustment.**
+Used in Wi-Fi, FM radio, mobile phones.
 
-**Analog modulation (analog message)**
-- **AM (Amplitude Modulation):** changes the carrier's *height*. Simple, but noisy. Used in AM radio.
-- **FM (Frequency Modulation):** changes the carrier's *frequency*. Less noise and better quality. Used in FM radio. AM is often preferred for long distance; FM for quality.
-- **PM (Phase Modulation):** changes the phase.
+### Analog modulation (analog message on analog carrier)
+- **AM (Amplitude Modulation):** only the amplitude of the carrier changes; frequency and phase stay fixed. Bandwidth = `2 × fm` (twice the message frequency). Simple (uses a multiplier) but more affected by noise. Used in AM radio; often chosen for long distance.
+- **FM (Frequency Modulation):** only the frequency changes. Narrowband FM bandwidth ≈ `2 × maximum modulation frequency`; wideband FM needs much more. Made with a VCO (voltage-controlled oscillator). Better noise immunity and quality (FM radio).
+- **PM (Phase Modulation):** only the phase changes. Bandwidth `2(h + 1)fm` (h = modulation index).
+- **AM vs FM:** AM is simple with narrow bandwidth but noisy; FM is less noisy and better quality but needs more bandwidth.
 
-**Digital modulation (digital message)**
+### Digital modulation (digital data on an analog carrier)
+- **ASK (Amplitude Shift Keying):** each symbol gets a different amplitude. Binary ASK: logic 1 = 12 V, logic 0 = 0 V (example). Simple and clear, but weak against amplitude distortion, and sudden amplitude changes waste bandwidth.
+- **FSK (Frequency Shift Keying):** each symbol gets a different frequency (e.g. 1 = 50 MHz, 0 = 25 MHz). Robust against amplitude noise, but needs wider bandwidth and phase jumps spread the spectrum.
+- **PSK (Phase Shift Keying):** each symbol gets a different phase. **BPSK** uses two phases (e.g. 0° and 180°) = 1 bit per symbol. **QPSK** uses four phases = 2 bits per symbol. Good bandwidth efficiency and noise immunity, but the receiver is complex and needs **coherent detection** (a phase reference); phase errors cause bit errors.
+- **QAM (Quadrature Amplitude Modulation):** a mix of **ASK and PSK**. It puts two signals on two carriers that are 90° apart (orthogonal), so two message signals share one channel. It gives high data rate, good noise immunity and low error probability. Downsides: complex receiver, coherent demodulation, needs linear amplifiers that use more power. Used in Wi-Fi (256-QAM in Wi-Fi 5; 1024-QAM in Wi-Fi 6), cable modems and LTE.
 
-| Type | What changes | Note |
-|---|---|---|
-| **ASK** | Amplitude | Simple, weak against noise |
-| **FSK** | Frequency | Better against noise |
-| **PSK** | Phase | Efficient. BPSK = 2 phases (1 bit/symbol). QPSK = 4 phases (2 bits/symbol) |
-| **QAM** | Amplitude + phase | 16-QAM = 4 bits/symbol. 64-QAM = 6 bits/symbol |
+### M-ary schemes and bits per symbol
+In **M-ary** modulation `log2(M)` bits are sent together per symbol. `bits per symbol = log2(number of states)`. Examples: 16-ary = 4 bits, 64-QAM = 6 bits, 256-QAM = 8 bits. **Bit rate = baud rate × bits per symbol.** Example: 1000 baud with 16-QAM = 4000 bps. A 12 Mbps signal using QPSK (2 bits/symbol) has a symbol rate of 6 Mbaud, so bandwidth is about 6 MHz.
+The **constellation diagram** shows each symbol as a dot. More dots mean more bits per symbol but more errors in noise.
 
-**Bits per symbol:** `bits per symbol = log2(number of states)`. So 16-QAM has 4 bits per symbol.
-**Baud vs bit rate:** bit rate = baud × bits per symbol. If baud rate = 1000 with 16-QAM, bit rate = 4000 bps.
-**Bandwidth of QPSK:** for a 12 Mbps signal with QPSK (2 bits per symbol), symbol rate = 6 Mbaud, so bandwidth ≈ 6 MHz.
+### Advantages and disadvantages of digital modulation
+Advantages: more noise resistance, easier encryption and compression, error detection/correction possible, higher capacity (with TDMA). Disadvantages: needs ADC/DAC circuits (more cost), tight synchronisation, uses more power than pulse modulation.
 
-**Constellation diagram:** a graph that shows each symbol as a dot. More dots = more bits per symbol but easier to get errors in noise.
-
-**Baseband vs passband:** baseband signals start near 0 Hz (low-pass channel). Passband signals sit around a carrier frequency (band-pass channel).
-
-**Coherent detection:** PSK needs the receiver to know the carrier's exact phase, so the receiver makes a copy of the carrier.
-**Homodyne / heterodyne:** homodyne mixes with a carrier of the *same* frequency. Heterodyne shifts to an *intermediate* frequency first.
-**Phase example:** an offset of 1/6 cycle = 60°.
-
-**GfG extras:** M-ary versions send `log2(M)` bits per symbol (16-ary ASK = 4 bits). ASK is simple but weak against amplitude distortion. FSK resists amplitude noise but needs wider bandwidth. PSK uses bandwidth well but needs a harder receiver. QAM = ASK + PSK together; it gives high data rate but needs coherent detection.
+### Baseband, passband, detection
+- **Baseband:** signal near 0 Hz (low-pass channel). **Passband:** signal around a carrier (band-pass channel).
+- **Homodyne** detection mixes with a carrier of the same frequency; **heterodyne** first shifts to an intermediate frequency.
+- Phase example: an offset of 1/6 cycle = 60°.
+- **Line coding** is different from modulation: line coding maps digital data to a digital signal; modulation maps data onto an analog carrier.
 
 ```mermaid
 flowchart LR
@@ -1494,9 +2008,9 @@ flowchart LR
   CH --> DEM["Demodulator"]
   DEM --> O["Recovered message"]
 ```
-The modulator mixes message and carrier. The demodulator at the far end pulls the original message out again.
+The modulator mixes the message with the carrier. The demodulator at the far end pulls the original message out again.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/electronics-engineering/digital-modulation-techniques/; https://www.geeksforgeeks.org/quadrature-amplitude-modulation/*
+*Source (GfG): what-is-modulation, digital-modulation-techniques, analog-to-analog-conversion-modulation, quadrature-amplitude-modulation — https://www.geeksforgeeks.org/what-is-modulation/*
 
 **Previous MCQ questions:**
 - **Which of the following modulation is used in data communication?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*
@@ -1523,44 +2037,60 @@ The modulator mixes message and carrier. The demodulator at the far end pulls th
 
 ## Port Numbers & Sockets (9, 9)
 
-**What is it?** An IP address finds the *computer*. A **port number** finds the *program* on that computer. It is a 16-bit number (0–65535). Think of the IP as the building address and the port as the flat number.
+### What is a port?
+An IP address finds the **computer**. A **port number** finds the **program (application/service)** on that computer. Ports work at the **Transport layer** with TCP and UDP, so many applications can use the network at the same time without mixing up their data. Port numbers are **16-bit**: **0 to 65,535**.
+**Analogy:** IP address = building address, port = flat number.
 
-**Socket** = IP address + port number, e.g. `192.168.1.5:80`. A programming interface for network apps is also called a socket (Winsock on Windows).
+### Port ranges
 
-**Port ranges**
-- **Well-known:** 0 – 1023 (system services).
-- **Registered:** 1024 – 49151 (vendor apps, e.g. Oracle DB).
-- **Dynamic/private:** 49152 – 65535 (temporary client ports).
+| Category | Range | Use |
+|---|---|---|
+| Well-known ports | 0 – 1023 | Standard services (HTTP, FTP, SSH), allocated by IANA to server services |
+| Registered ports | 1024 – 49151 | Specific applications (MySQL 3306, SQL Server 1433, Oracle 1521) |
+| Dynamic / private | 49152 – 65535 | Temporary client connections |
 
-**Well-known ports (must memorise)**
+### Socket
+**IP address + port number (+ protocol) = socket**, e.g. `192.168.1.5:80`. The socket identifies one end of a connection. A programming interface for network programs is also called a socket (Winsock on Windows). A connection is uniquely identified by the client socket and the server socket.
+
+### Client and server ports
+A server listens on a fixed well-known port (e.g. 80). The client picks a random high port (e.g. 51234). Example: a server on port 1223 is on a *registered* port.
+
+### Port vs IP address
+- IP address: identifies the **device** on the network.
+- Port number: identifies the **service/application** on that device.
+
+### Well-known ports to memorise
 
 | Port | Service | Transport |
 |---|---|---|
-| 20, 21 | FTP (data, control) | TCP |
-| 22 | SSH | TCP |
+| 20 / 21 | FTP (data / control) | TCP |
+| 22 | SSH (secure shell, also SCP/SFTP) | TCP |
 | 23 | Telnet | TCP |
 | 25 | SMTP | TCP |
 | 53 | DNS | UDP and TCP |
-| 67, 68 | DHCP (server, client) | UDP |
+| 67 / 68 | DHCP (server / client) | UDP |
 | 69 | TFTP | UDP |
 | 80 | HTTP | TCP |
 | 110 | POP3 | TCP |
 | 123 | NTP | UDP |
 | 143 | IMAP | TCP |
-| 161, 162 | SNMP | UDP |
+| 161 / 162 | SNMP | UDP |
 | 179 | BGP | TCP |
-| 443 | HTTPS | TCP |
-| 1521 | Oracle DB | TCP |
+| 443 | HTTPS (HTTP over SSL/TLS) | TCP |
+| 636 | LDAP over SSL | TCP |
+| 1433 | Microsoft SQL Server | TCP |
+| 1521 | Oracle database | TCP |
 | 3306 | MySQL | TCP |
-| 3389 | RDP | TCP |
+| 3389 | RDP (remote desktop) | TCP |
+| 8080 | Alternative HTTP / web servers | TCP |
 
-**Services that use both TCP and UDP:** DNS (53) is the classic answer. VoIP signalling (SIP, 5060) also uses both.
+### Services that use both TCP and UDP
+**DNS (53)** is the classic answer: UDP for normal small queries, TCP for large responses and zone transfers. VoIP signalling (SIP, 5060) also uses both. TCP and UDP keep separate port tables, so `TCP 53` and `UDP 53` are different doors.
 
-**Why have two protocols on one port number?** TCP and UDP keep separate port tables, so `TCP 53` and `UDP 53` are different doors to the same service.
-
-**Client and server ports:** a server listens on a fixed port (e.g. 80). The client picks a random high port (e.g. 51234). A server on port 1223 would be a *registered* port.
-
-**GfG extras:** registered-port examples: MySQL `3306`, SQL Server `1433`. Also `636` = LDAP over SSL and `69` = TFTP (UDP). GfG's table lists FTP data 20, FTP control 21, SSH 22, Telnet 23, SMTP 25, DNS 53, HTTP 80, POP3 110, IMAP 143, HTTPS 443.
+### Common exam questions
+- Default port of HTTP = 80, HTTPS = 443, FTP = 21, SMTP = 25, DNS = 53, POP3 = 110, IMAP = 143, SSH = 22, Telnet = 23, Oracle = 1521.
+- "Full form and port of SSH, FTP, SMTP, DNS, IMAP" – use the table.
+- The combination of IP address and port number is called a **socket**.
 
 ```mermaid
 flowchart LR
@@ -1568,7 +2098,7 @@ flowchart LR
 ```
 The client's random port plus IP and the server's fixed port plus IP together make one unique connection.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/50-common-ports-you-should-know/; https://www.geeksforgeeks.org/computer-networks/what-is-ports-in-networking/*
+*Source (GfG): what-is-ports-in-networking, 50-common-ports-you-should-know, tcp-ip-ports-and-its-applications — https://www.geeksforgeeks.org/computer-networks/what-is-ports-in-networking/*
 
 **Previous MCQ questions:**
 - **The combination of an IP address and a port number is known as ____.** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 79 (ET: N/A)]*
@@ -1594,45 +2124,67 @@ The client's random port plus IP and the server's fixed port plus IP together ma
 
 ## Network Types (PAN, LAN, MAN, WAN, Intranet, Extranet) (8, 10)
 
-**What is it?** Networks are grouped by the *area* they cover.
+### Classification by area covered
 
-| Type | Area | Example | Speed |
+**PAN – Personal Area Network**
+- Range: **under 10 m** (1–10 m). Connects personal devices around one person: phone, tablet, laptop, earbuds. Uses Bluetooth, NFC, infrared.
+- Pros: no cables, low energy. Cons: very small coverage, low bandwidth, interference.
+
+**LAN – Local Area Network**
+- Range: **up to ~2 km**: a home, office, building or small campus. Speed **100–1000 Mbps** today (older 4–16 Mbps). Uses Ethernet (twisted pair, coax) or Wi-Fi, connected by a switch with private IP addressing.
+- Pros: fast transfer, easy setup, shares printers/scanners/files. Cons: small area, limited scaling, congestion when overused.
+
+**CAN – Campus Area Network**
+- Interconnects several LANs across a campus or nearby buildings under one management. Uses Ethernet and fibre.
+
+**MAN – Metropolitan Area Network**
+- Range: **5–50 km**: a city or between nearby cities. Uses fibre, microwave, Metro Ethernet. Can work as an ISP network. Standard: **DQDB (Distributed Queue Dual Bus, IEEE 802.6)**.
+- Pros: faster than a WAN over a city. Cons: expensive setup, congestion, lower fault tolerance and security.
+- Example: two branches of a company **in the same city** → MAN.
+
+**WAN – Wide Area Network**
+- Range: **above 50 km**: countries and continents. Uses telephone lines, radio waves, satellites, leased lines. The **Internet** is the largest WAN. Can be private (a bank's network) or public.
+- Pros: global reach, remote resource access. Cons: costly, slower than LAN, weaker fault tolerance.
+- Example: branches in **different cities** → WAN.
+
+| Type | Area | Speed | Example |
 |---|---|---|---|
-| **PAN** (Personal Area Network) | Under 10 m, one person | Phone + earbuds via Bluetooth | Low |
-| **LAN** (Local Area Network) | Up to ~2 km: a room, building or campus | Office, school lab | High (100–1000 Mbps today) |
-| **CAN** (Campus Area Network) | Several nearby buildings | University | High |
-| **MAN** (Metropolitan Area Network) | 5–50 km: a city | Cable TV network, two branches in one city | Medium |
-| **WAN** (Wide Area Network) | Above 50 km: country or world | The Internet, bank branches across the country | Lower, uses leased lines |
+| PAN | < 10 m | Low | Phone + Bluetooth earbuds |
+| LAN | up to 2 km | High | Office, school lab |
+| MAN | 5–50 km | Medium | City cable network |
+| WAN | > 50 km | Lower | The Internet |
 
-**Which one to use?** Two branches of a company in the *same city* → **MAN**. Branches in *different cities* → **WAN**. One office → **LAN**.
+### Classification by communication style
+- **Point-to-point:** a dedicated link between two devices (low delay, not scalable). **Multipoint:** many devices share one channel (cheap, can congest). **Broadcast:** one sender, many receivers (e.g. Ethernet, wireless LAN).
 
-**MAN standard:** **DQDB** (Distributed Queue Dual Bus, IEEE 802.6) is a MAN standard.
+### Classification by ownership
+- **Private network:** owned by one person or organisation, restricted access (office LAN, corporate intranet). **Public network:** owned by service providers or government, open access (Internet, public Wi-Fi, cellular). **Hybrid network:** a mix (corporate network connected to the Internet, enterprise cloud, banking platforms).
 
-**Internet, Intranet, Extranet**
-- **Internet:** the public network of networks. Open to all.
-- **Intranet:** a *private* network of an organisation using Internet technology. Only staff can use it.
-- **Extranet:** an intranet that a company *shares* with chosen outsiders such as suppliers or partners.
-- **VPN (Virtual Private Network):** a private network built over the public Internet using encryption. "A private network based on a public network."
+### Internet, Intranet and Extranet
 
-**Public vs private network:** a public network is open to everyone (Internet). A private network is limited to an owner (company LAN).
+| Point | Internet | Intranet | Extranet |
+|---|---|---|---|
+| Access | Public, open to all | Private, employees only | Restricted: employees + authorised outsiders |
+| Scope | Worldwide | Inside one organisation | Organisation + chosen partners |
+| Purpose | Global communication | Internal collaboration | Secure work with suppliers, partners, clients |
+| Security | Needs protection | Organisation's controls | Extra access control, encryption, authentication |
+| Owner | No single owner | The organisation | Organisation(s) involved |
+| Example | Public websites | Employee portal | Supplier portal |
 
-**Access network:** the last-mile connection between the user and the ISP. Examples: DSL (phone line), cable, fiber-to-the-home, Wi-Fi, mobile data.
-
-**Choosing a network for a small office:** a wired/wireless LAN with a switch and router is enough. For Internet access from the office, add a router and modem.
-
-**Hybrid network:** a mix of different topologies or models joined together.
-
-**GfG extras:** PAN suits phones, tablets and PCs over Bluetooth; it is cheap and wireless but has small coverage. LAN gives fast transfer, easy setup and shared peripherals, but covers a small area. MAN costs more to set up and has limited fault tolerance. WAN gives global reach but costs more and is slower.
+- **VPN (Virtual Private Network):** a private network built over the public Internet using encryption ("a private network based on a public network").
+- **Access network:** the last-mile link from the user to the ISP (DSL, cable, fibre-to-home, Wi-Fi, mobile data).
+- **Hybrid network** can also mean a mix of topologies/models.
+- Choosing for a small office: a wired/wireless LAN with a switch, router and modem is enough.
 
 ```mermaid
 flowchart TD
   PAN["PAN (metres)"] --> LAN["LAN (building)"]
   LAN --> MAN["MAN (city)"]
-  MAN --> WAN["WAN (country/world)"]
+  MAN --> WAN["WAN (country / world)"]
 ```
-Each step is bigger in area than the one before it. The Internet is the largest WAN.
+Each step covers a larger area than the one before. The Internet is the biggest WAN.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/types-of-area-networks-lan-man-and-wan/; https://www.geeksforgeeks.org/difference-between-internet-intranet-and-extranet/*
+*Source (GfG): types-of-area-networks-lan-man-and-wan, types-of-computer-networks, difference-between-internet-intranet-and-extranet — https://www.geeksforgeeks.org/computer-networks/types-of-area-networks-lan-man-and-wan/*
 
 **Previous MCQ questions:**
 - **What type of network provides access to the regional service providers and typically span distances greater than 100 miles?** *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*
@@ -1658,29 +2210,56 @@ Each step is bigger in area than the one before it. The Internet is the largest 
 
 ## Data Link Layer, Flow Control & Congestion Control (6, 12)
 
-**What is it?** The Data Link layer (Layer 2) moves data between two devices on the *same* network. Its jobs: **framing**, **physical (MAC) addressing**, **error detection**, **flow control** and **media access control**.
+### The Data Link layer (Layer 2)
+It moves data between devices on the **same link/LAN**. It cannot route across networks. It "organises raw bits from the physical layer into **frames**".
 
-**Frame:** the Data Link PDU. It has a *header* (addresses), the *data* and a *trailer* (error check like CRC/FCS). The trailer is at the end because the check value can only be computed after all data is known.
+**Services**
+- **Framing:** adds a header and trailer to a packet to make a frame.
+- **Addressing:** uses **MAC addresses** to find devices on the local link.
+- **Error control:** *detection* by parity, checksum and **CRC**; *correction* by **ARQ** (Stop-and-Wait, Go-Back-N, Selective Repeat) or **forward error correction** (Hamming code, Reed-Solomon).
+- **Flow control:** Stop-and-Wait or Sliding Window.
+- **Access control:** decides who may send on a shared medium (**CSMA/CD** for wired Ethernet, **CSMA/CA** for Wi-Fi).
 
+**Sublayers:** **LLC** (Logical Link Control – flow and error control, links to upper layer) and **MAC** (Media Access Control – medium access, hardware address).
+
+**Frame:** header (addresses) + data + trailer (error check, FCS). The trailer is at the end because the check value can only be calculated once all data is known.
 **Ethernet (IEEE 802.3) frame:** Preamble (7 bytes) · SFD (1) · Destination MAC (6) · Source MAC (6) · Type/Length (2) · Data (46–1500) · FCS (4).
 
-**Flow control:** stops a fast sender from flooding a slow receiver. Works at Layer 2 and Layer 4.
-- **Stop-and-Wait:** send one frame, wait for ACK, then send the next. Simple but slow.
-  - Efficiency = `1 / (1 + 2a)` where `a = propagation time ÷ transmission time`.
-- **Sliding Window:** send many frames before waiting for an ACK. Types: Go-Back-N and Selective Repeat.
-- **Piggybacking:** the receiver attaches its ACK to its own data frame going back, so it needs fewer separate ACK frames.
+### Flow control
+Flow control **controls the speed of sending so the receiver is not overwhelmed**. Goals: stop **buffer overflow**, match speeds, keep the system stable, share resources fairly. It works at the Data Link layer and the Transport layer.
 
-**Flow control vs congestion control**
-- Flow control: between *one sender and one receiver* (stops overflow at the receiver).
-- Congestion control: for the *whole network* (stops overload in routers). TCP does it at Layer 4 using slow start, congestion avoidance and fast retransmit. Solutions: traffic shaping, leaky/token bucket, choke packets, load shedding.
+**Stop-and-Wait**
+- Sender sends **one frame** and waits for an **ACK**. If no ACK comes before the **timeout**, it resends.
+- Uses sequence numbers **0 and 1** to avoid duplicates. Cases: lost data → timer resends; lost ACK → resend after timeout; delayed ACK → sequence numbers prevent confusion.
+- Efficiency: one frame per round-trip time (RTT). `Efficiency = 1 / (1 + 2a)`, where `a = propagation time / transmission time`.
+- Pros: simple, reliable, fine for LANs. Cons: poor use of the link, bad for satellite/high-delay links.
 
-**Media access (MAC sublayer)**
-- **CSMA/CD:** used in wired Ethernet. Listen, send, and if a collision is detected, stop and retry after a random wait.
-- **CSMA/CA:** used in Wi-Fi. Avoids collisions using waiting and acknowledgements.
+**Sliding Window**
+- Sender may send **many frames** before waiting for ACKs. It keeps a **window** of unacknowledged frames and slides it forward as ACKs arrive. Keeps the pipe full.
+- Types: **Go-Back-N** (resend from the lost frame onward) and **Selective Repeat** (resend only the lost frame).
+- Pros: much better use of bandwidth. Cons: more memory and complexity. TCP uses it.
 
-**Sync protocols:** BSC, HDLC and SDLC are synchronous data-link protocols. PPP is used for dial-up and point-to-point links.
+| Point | Stop-and-Wait | Sliding Window |
+|---|---|---|
+| Frames sent before ACK | One | Many |
+| Efficiency | Low | High |
+| Implementation | Simple | Complex |
+| Resources | Small | More |
 
-**STP note:** Spanning Tree Protocol stops loops in switched networks (see the Future section).
+**Piggybacking:** the receiver attaches its ACK to a data frame it is sending back, so fewer separate ACK frames are needed.
+
+### Congestion control
+**Congestion** happens when too much data is sent at once, causing delay, packet loss or even network collapse (like a traffic jam). **Congestion control** = techniques to **prevent, detect and manage** it. Benefits: stability, less delay and loss, higher throughput, fair sharing.
+- **Flow control vs congestion control:** flow control is between one sender and one receiver; congestion control protects the **whole network**.
+- **Leaky bucket:** packets queue in a bucket and leave at a **fixed rate**; overflow is dropped. Simple but rigid and wastes bandwidth when traffic is bursty.
+- **Token bucket:** tokens are made at a fixed rate; a packet can leave only if it takes a token. It **allows bursts** while keeping the average rate, so it is more flexible and loses fewer packets.
+- Other methods: choke packets, load shedding, traffic shaping, RED (random early detection). **TCP** does congestion control with slow start, congestion avoidance and fast retransmit (Transport layer).
+- Congestion control is mainly a **Network/Transport layer** job.
+
+### Other things asked here
+- **Synchronous data link protocols:** BSC, HDLC, SDLC. **PPP** is used for dial-up and point-to-point links.
+- **CSMA/CD vs CSMA/CA:** CD detects a collision after it happens (wired Ethernet, IEEE 802.3). CA tries to avoid it using waiting and acknowledgements (wireless, IEEE 802.11).
+- **Unit of Data Link layer** = frame.
 
 ```mermaid
 sequenceDiagram
@@ -1691,9 +2270,9 @@ sequenceDiagram
   S->>R: Frame 1
   R->>S: ACK 0
 ```
-In Stop-and-Wait, every frame waits for its acknowledgement before the next one leaves.
+In Stop-and-Wait every frame waits for its acknowledgement before the next one is sent.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/flow-control-in-data-link-layer/; https://www.geeksforgeeks.org/computer-networks/stop-and-wait-arq/*
+*Source (GfG): flow-control-in-data-link-layer, data-link-layer-services, stop-and-wait-arq, congestion-control-in-computer-networks — https://www.geeksforgeeks.org/computer-networks/flow-control-in-data-link-layer/*
 
 **Previous MCQ questions:**
 - **Which of the following is not standard synchronous communication protocol?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*
@@ -1719,49 +2298,63 @@ In Stop-and-Wait, every frame waits for its acknowledgement before the next one 
 
 ## Cellular Networks (GSM, GPRS, LTE, 4G, 5G) (8, 9)
 
-**What is it?** A cellular network splits an area into hexagon-shaped **cells**. Each cell has a **base station** with an antenna. Nearby cells use different frequencies, and far cells can *reuse* the same ones. This lets millions of phones share limited radio space.
+### Cellular concept
+A cellular network divides an area into **cells**. Each cell has a **base station** (like a Wi-Fi access point but bigger) that connects to a **Mobile Switching Centre (MSC)**. The MSC handles call set-up and mobility and links to wide-area networks. Cells are drawn as **hexagons** because a hexagon is close to a circle and tiles the area well.
+- **Frequency reuse:** neighbouring cells use different frequencies; far-apart cells can **reuse** the same ones. This lets millions of users share limited spectrum. Co-channel reuse ratio: `DL / RL = √(3N)` (N = cluster size).
+- **Cell sizes:** femto (a few metres), pico (tens of metres), micro (hundreds of metres), macro (several km), mega (hundreds of km, satellite).
+- Sharing methods: **FDMA/TDMA** (split spectrum into frequency channels then time slots) or **CDMA** (all cells reuse the whole spectrum).
 
-**Main parts**
-- **Mobile Station (MS):** your phone.
-- **Base Transceiver Station (BTS / eNodeB in LTE):** the tower.
-- **Base Station Controller (BSC):** manages many BTSs.
-- **Mobile Switching Centre (MSC):** connects calls, like a telephone exchange.
-- **Core network:** in LTE it has MME, S-GW, P-GW. In GPRS, **SGSN** serves the mobile and **GGSN** connects to the outside Internet.
+### Main parts
+- **Mobile Station (MS)** = phone + SIM. **BTS** (Base Transceiver Station, the tower; "eNodeB" in LTE). **BSC** (Base Station Controller, manages many BTSs).
+- **MSC** connects calls. **HLR** (home database of subscribers), **VLR** (database of visiting subscribers' locations), **AUC** (authentication), **EIR** (allowed/banned devices), **OMC** (operation and maintenance).
+- In GPRS data: **SGSN** (serves the mobile) and **GGSN** (gateway to the outside Internet).
 
-**Generations**
+### GSM
+- **GSM** = Global System for Mobile Communications (2G). Bands: **850, 900, 1800, 1900 MHz**. Uses **FDMA + TDMA**: 200 kHz channels each divided into **8 time slots**; 124 frequency channels. Modulation **GMSK**.
+- Features: international roaming, clear voice, SIM-based security (authentication, encryption), SMS. Limits: poor coverage in remote areas, congestion at peak time, slow data, eavesdropping risk. Still used for IoT.
+- Architecture blocks: MS, BSS (BTS + BSC), NSS (MSC, HLR, VLR, AUC, EIR), OSS.
 
-| Gen | Key tech | Main feature |
+### Generations
+
+| Gen | Technology | Main feature |
 |---|---|---|
 | 1G | AMPS | Analog voice |
 | 2G | GSM, CDMA | Digital voice, SMS |
 | 2.5G | GPRS (General Packet Radio Service) | Packet data |
-| 3G | UMTS, HSPA | Mobile Internet, video call |
-| 4G | LTE (Long Term Evolution), **LTE-Advanced** | All-IP, high speed (100 Mbps – 1 Gbps) |
-| 5G | NR (New Radio) | Very fast (Gbps), very low delay, many devices |
+| 3G | UMTS, HSPA | Mobile Internet, video calls |
+| 4G | **LTE (Long Term Evolution)**, LTE-Advanced | All-IP, high speed |
+| 5G | NR (New Radio) | Very high speed, very low delay |
 
-**Handoff (handover):** moving an ongoing call from one cell to the next without dropping it.
-- **Hard handoff:** break the old link first, then make the new one.
-- **Soft handoff:** connect to two base stations at once, then drop the old one (used in CDMA).
+**GSM vs LTE (GfG):** GSM = 2G/3G, voice + data, FDMA/TDMA, modulation GMSK, slow data, MIMO 2×2. LTE = 4G, high-speed data (about 100 Mbps down and 50 Mbps up), access by **OFDMA (downlink) and SC-FDMA (uplink)**, modulation QPSK/16-QAM/64-QAM, MIMO 4×4 or 8×8. LTE core (EPC): eNodeB, MME (mobility management), S-GW/P-GW (user data).
 
-**Call drop:** a call cut off in the middle. Causes: weak signal, congestion, failed handoff, interference, poor coverage.
+### 5G
+- Peak speed up to **20 Gbps**, average above 100 Mbps (4G max about 1 Gbps). Uses OFDM, **C-RAN** (cloud RAN) and a **software-based, cloud-built core**.
+- Core functions (service-based architecture): **UDM/UDR** (user data), **AUSF** (authentication), **PCF** (policy), **NRF** (function directory), **NSSF** (network slicing), **NWDAF** (analytics).
+- Supports IoT, voice and non-voice services. 5G first launched commercially in 2019 (South Korea, USA).
+- Downsides: higher cost, more towers (short-range mmWave), battery drain, limited coverage at first.
 
-**Call Setup Success Rate:** the ratio of successful calls to all call attempts.
+### Handoff (handover)
+**Handoff** = moving an ongoing call or data session from one base station to another as the user moves. The MSC notices signal strength falling in the old cell and rising in the new one, then moves the call to a new channel.
+- **Hard handoff:** *break before make* – the old link is dropped, then the new one is made. Cheaper, one channel, used in TDM/FDM (GSM). Small possible delay.
+- **Soft handoff:** *make before break* – the phone is linked to two or more base stations at once. Better quality and lower delay but costs more; works only in **CDMA**-type networks, **not GSM or LTE**.
+- **Delayed handoff:** no base station is free to accept the call, so it continues until the signal is too weak (may drop).
+- **Mobile-assisted handoff:** the phone helps choose a better cell (GSM/TDMA).
 
-**5G downsides:** higher cost, more towers needed (short range mmWave), battery drain and limited coverage at first. 5G first launched commercially in South Korea and the USA in 2019.
-
-**Group SMS** is a one-to-many message. **Mobile phones use radio waves** (microwaves) as the medium.
-
-**GfG extras on handoff:** *Hard* = break before make (cheap, used in TDM/FDM systems). *Soft* = make before break (better quality and lower latency, but only in CDMA-type networks, not GSM or LTE). *Delayed* = no base station is free, so the call may drop. *Mobile-assisted* = the phone helps the network find a better cell (GSM). The MSC watches signal strength and moves the call. 5G core is software-based and cloud-built, with functions such as UDM, AUSF, PCF, NRF and NSSF (slice manager).
+### Other terms
+- **Call drop:** a call cut off midway. Causes: weak signal, congestion, failed handoff, interference, poor coverage.
+- **Call setup success rate:** successful calls ÷ all call attempts.
+- **Group SMS:** one message to many receivers. Mobile phones use radio (microwave) as the medium.
+- **VSAT:** small satellite dish terminal (see Satellite topic).
 
 ```mermaid
 flowchart LR
-  P["Mobile phone"] -.-> B["Base station (tower)"]
-  B --> C["Controller / MSC"]
-  C --> PS["Phone network / Internet"]
+  P["Mobile phone"] -.->|"Radio"| B["Base station (BTS / eNodeB)"]
+  B --> C["BSC / MSC"]
+  C --> N["Phone network / Internet"]
 ```
 The phone talks by radio to the nearest tower. The core network then connects the call or data to the wider world.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/handoff-in-cellular-telecommunications/; https://www.geeksforgeeks.org/computer-networks/5g-network-architecture/; https://www.geeksforgeeks.org/cellular-networks/*
+*Source (GfG): cellular-networks, gsm-in-wireless-communication, difference-between-gsm-and-lte, handoff-in-cellular-telecommunications, 5g-network-architecture — https://www.geeksforgeeks.org/cellular-networks/*
 
 **Previous MCQ questions:**
 - **The ration of number of successful calls to the number of all call attempts is known as:** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*
@@ -1786,46 +2379,72 @@ The phone talks by radio to the nearest tower. The core network then connects th
 
 ## MAC Address, ARP, RARP & ICMP (5, 11)
 
-**What is it?** Each device has two addresses. The **MAC address** is the *hardware* address burned into the network card. The **IP address** is the *logical* address given by the network.
+### MAC address vs IP address
+Every device has two addresses: a **MAC (hardware/physical) address** on the network card and an **IP (logical/software) address**.
 
 | Point | MAC address | IP address |
 |---|---|---|
 | Size | 48 bits (6 bytes), hex | 32 bits (IPv4) or 128 bits (IPv6) |
 | Example | `00:1A:2B:3C:4D:5E` | `192.168.1.10` |
 | Layer | Data Link (2) | Network (3) |
-| Set by | Manufacturer | Admin or DHCP |
-| Changes? | Fixed (usually) | Changes when you change network |
+| Given by | Manufacturer | Admin or DHCP |
+| Changes? | Fixed | Changes with the network |
 | Works | Inside one LAN | Across networks |
 
-- First 24 bits = **OUI** (manufacturer). Last 24 bits = device number.
-- MAC types: **unicast**, **multicast**, **broadcast** (`FF:FF:FF:FF:FF:FF`). The lowest bit of the first byte is `1` for multicast.
-- When a packet crosses a router, the **IP stays the same** but the **MAC changes** at each hop. That is why a router's next-hop address is a MAC.
-- Two IPs can map to the same MAC (for example on one NIC). Both would receive frames sent to that MAC.
+- The first 24 bits = **OUI** (manufacturer), the last 24 = device number. Types: unicast, multicast, broadcast (`FF:FF:FF:FF:FF:FF`).
+- When a packet crosses routers, the **IP stays the same** but the **MAC changes at each hop**.
 
-**ARP (Address Resolution Protocol):** finds the **MAC address when you know the IP**.
-1. Host broadcasts: "Who has 192.168.1.5? Tell me."
-2. The owner replies (unicast) with its MAC.
-3. The result is saved in the **ARP cache** (`arp -a` shows it).
+### ARP – Address Resolution Protocol
+**ARP maps an IPv4 address to a MAC address on a local network** so frames can be delivered. It works between the Network and Data Link layers (RFC 826).
 
-**RARP (Reverse ARP):** finds the **IP when you know the MAC**. It is old and replaced by BOOTP and DHCP.
+**How ARP works**
+1. The host first checks its **ARP cache** (a table of recent IP→MAC pairs). If found, it sends straight away.
+2. If not found, it **broadcasts an ARP request**: "Who has IP x.x.x.x?"
+3. Every device on the LAN receives it and compares the IP with its own.
+4. Only the owner sends a **unicast ARP reply** with its MAC.
+5. The sender saves the pair in its cache. Entries **time out** so stale data is removed.
 
-**ICMP (Internet Control Message Protocol):** a Layer 3 helper that sends *error and status messages*. Examples: "Destination unreachable" (network unknown), "Time exceeded" (TTL = 0), "Echo request/reply" (used by `ping`).
+**ARP packet fields:** Hardware type (2 bytes; Ethernet = 1), Protocol type (2 bytes; IPv4 = 0x0800), Hardware length (6) and Protocol length (4), Operation (1 = request, 2 = reply), Sender MAC and IP, Target MAC and IP (unknown in a request).
+**Cache entry types:** static (added manually) and dynamic (learned automatically). Command: `arp -a`.
 
-**Command tools:** `ping` uses ICMP. `tracert` uses ICMP/TTL. `arp -a` shows the ARP table.
+**Types of ARP**
+- **Proxy ARP:** a router answers on behalf of a host in another network, giving its own MAC.
+- **Gratuitous ARP:** a device announces its own IP–MAC pair without being asked. Detects duplicate IPs and updates caches (used at start-up or failover).
+- **Inverse ARP:** finds an IP from a link address in non-broadcast networks (Frame Relay, ATM).
+- **RARP:** see below.
 
-**GfG extras:** ARP packet fields: hardware type (`1` = Ethernet), protocol type (`0x0800` = IPv4), address sizes (6 and 4 bytes), operation (`1` = request, `2` = reply), plus sender and target MAC/IP. Cache entries expire after a timeout. Variants: **proxy ARP** (router answers for a remote host), **gratuitous ARP** (a device announces itself and catches duplicate IPs), **inverse ARP**, and **RARP** (obsolete, replaced by BOOTP and DHCP).
+**Advantages:** automatic, needs no configuration, caching cuts traffic, adapts to change, works with Ethernet. **Disadvantages:** broadcast overhead, cache timeout issues, works only inside one broadcast domain, has **no authentication** so it can be attacked (**ARP spoofing**). Too much proxy ARP complicates troubleshooting.
+
+### RARP – Reverse ARP
+RARP finds an **IP address when only the MAC is known**. It was made for **diskless workstations** that boot without stored settings.
+1. Client broadcasts a RARP request with its MAC. 2. A RARP server looks in its MAC→IP table. 3. It replies with the IP. 4. The client configures itself.
+Packet format is like ARP, but Operation = **3 (request)** and **4 (reply)**. Limits: needs a RARP server on each network, no subnet or router support, no security. It is **obsolete**, replaced by **BOOTP** and **DHCP**.
+
+| Point | ARP | RARP |
+|---|---|---|
+| Function | IP → MAC | MAC → IP |
+| Use | Get a MAC from an IP | Get an IP from a MAC |
+| Status | Widely used (RFC 826) | Obsolete (RFC 903) |
+
+### ICMP – Internet Control Message Protocol
+ICMP is a Layer-3 helper protocol for **error reporting and network diagnostics**. It is connectionless and its messages travel inside IP datagrams.
+- **Error messages:** Destination Unreachable (e.g. network unknown), Time Exceeded (TTL reached 0), Redirect, Source Quench, Parameter Problem.
+- **Query messages:** Echo Request / Echo Reply (used by `ping`), etc.
+- `ping` and `tracert` rely on ICMP.
+- **IGMP** (Internet Group Management Protocol) lets hosts join and leave **multicast** groups (Class D addresses).
+- **IP** itself is connectionless and does not guarantee delivery; TCP adds reliability.
 
 ```mermaid
 sequenceDiagram
   participant A as Host A
-  participant All as All hosts
+  participant All as All hosts on the LAN
   participant B as Host B
-  A->>All: ARP request (broadcast): who has IP B?
+  A->>All: ARP request (broadcast): who has IP of B?
   B->>A: ARP reply (unicast): my MAC is xx
 ```
-Only the owner of the asked IP answers. Host A then saves that MAC and sends frames directly.
+Only the owner of the asked IP answers. Host A saves that MAC and then sends frames directly.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/arp-protocol/; https://www.geeksforgeeks.org/computer-networks/network-layer-protocols/*
+*Source (GfG): arp-protocol, what-is-rarp, network-layer-protocols — https://www.geeksforgeeks.org/computer-networks/arp-protocol/*
 
 **Previous MCQ questions:**
 - **When a host on network A sends a message to a host on network B, which address does the router look at?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 24 (ET: BIBM)]*
@@ -1849,41 +2468,65 @@ Only the owner of the asked IP answers. Host A then saves that MAC and sends fra
 
 ## TCP/IP Model (3, 13)
 
-**What is it?** The TCP/IP model is the real-world rule set of the Internet. It was made by the US Department of Defense (DoD). It has **4 layers** (some books show 5 by splitting the bottom one).
+### What is the TCP/IP model?
+TCP/IP is a **four-layer** framework that explains how data is communicated between devices using standard protocols. It is the base of the Internet, standardised by **RFC 1122**, and was developed for **ARPANET** (US Department of Defense, so it is also called the **DoD model** or **Internet protocol suite**). Books sometimes draw it with **five layers** by splitting Physical from Data Link.
 
-| Layer | Job | Protocols | PDU |
-|---|---|---|---|
-| Application | Talks to the user's program (covers OSI layers 5–7) | HTTP, HTTPS, FTP, SMTP, DNS, DHCP, Telnet, SSH | Data |
-| Transport | End-to-end delivery | TCP, UDP | Segment / Datagram |
-| Internet | Addressing and routing | IP, ICMP, ARP, IGMP | Packet |
-| Network Access (Link) | Sends bits on the local medium (covers OSI layers 1–2) | Ethernet, Wi-Fi, PPP | Frame / Bit |
+### Layer 1 – Application
+The top layer, the bridge between user programs and the network. Covers the jobs of OSI layers 5–7.
+- Functions: supports user applications (browser, email client, file sharing), formats data so both sides understand, provides **encryption** for secure communication, manages **sessions**.
+- Protocols: **HTTP/HTTPS, FTP, SMTP, POP3, IMAP, DNS, Telnet** (also DHCP, SSH).
 
-**Five-layer (hybrid) view:** Application, Transport, Network, Data Link, Physical.
+### Layer 2 – Transport
+End-to-end communication: reliable and efficient delivery.
+- Splits big messages into segments and reassembles them, controls data flow, uses **port numbers** so many applications share the network.
+- **TCP:** checks errors with checksums, resends lost or bad data, needs a connection first. Used for web, downloads, email.
+- **UDP:** checks errors but does not recover; packets may arrive out of order. Used for live video, gaming, VoIP.
 
-**Encapsulation:** as data goes down, each layer adds its header:
-Data → **Segment** (add TCP header) → **Packet** (add IP header) → **Frame** (add MAC header and trailer) → **Bits**.
+### Layer 3 – Internet (Network)
+Addressing and routing between networks.
+- Assigns **IP addresses**, finds the best path, **fragments** big packets and reassembles them.
+- Protocols: **IP, ICMP, ARP** (also IGMP).
 
-**Devices per layer:** Router → Internet layer. Switch → Network Access layer. Gateway/firewall → upper layers.
+### Layer 4 – Network Access (Link)
+Manages the physical transmission. Covers OSI layers 1–2.
+- Sends raw bits over Ethernet cable, fibre or Wi-Fi; organises data into **frames**; detects errors with checksum or CRC; identifies devices with **hardware (MAC) addresses**; controls access to a shared medium to avoid collisions.
+- Technologies: **Ethernet, Wi-Fi, PPP.**
 
-**Which layer are these in?** Email (SMTP, POP3, IMAP) → Application. TCP/UDP → Transport. IP → Internet. HTTPS → Application (secured by TLS).
+### PDU names
 
-**HTTPS:** HTTP + TLS/SSL encryption, port 443. It gives privacy, integrity and proof of who runs the website.
+| Layer | PDU |
+|---|---|
+| Application | Message / data |
+| Transport | Segment (TCP) / Datagram (UDP) |
+| Internet | Packet |
+| Network Access | Frame (then bits) |
 
-**Not a valid TCP/IP layer:** Session and Presentation. Those are OSI-only.
+### How it works (encapsulation)
+**Sending:** Application creates data → Transport adds a TCP/UDP header (segments) → Internet adds an IP header (packets) → Network Access adds a frame header/trailer and sends bits.
+**Receiving:** Network Access checks the frame for errors → Internet unpacks the packet and checks the IP → Transport rebuilds the message (TCP fixes missing data) → Application shows it to the user.
 
-**Number of layers:** TCP/IP = 4 (Internet protocol suite). OSI = 7.
+### Layer-by-layer facts
+- Router → Internet layer. Switch → Network Access layer. Gateway/firewall → upper layers.
+- Email protocols (SMTP, POP3, IMAP) → Application layer.
+- **HTTPS** = HTTP + TLS/SSL encryption on port 443: privacy, integrity and proof of who runs the site.
+- **Not a TCP/IP layer:** Session and Presentation (they belong to OSI).
+- TCP/IP has **4** layers (Internet protocol suite); OSI has **7**.
 
-**GfG extras:** advantages — used everywhere, works on any platform, scales well. Disadvantages — complex, weak built-in security, TCP checking adds overhead, and it was not designed for real-time audio/video. Textbooks often draw it with 5 layers by splitting Physical from Data Link.
+### Advantages
+Foundation of the Internet, platform independent, dependable (TCP), scalable from a LAN to the world, **open standard** not controlled by one company.
+
+### Disadvantages
+Hard to learn all the protocols, **loose layer boundaries**, TCP overhead, weak built-in security (TLS/SSL had to be added), not originally built for real-time audio/video.
 
 ```mermaid
 flowchart TD
   A["Application: HTTP, DNS, SMTP"] --> T["Transport: TCP, UDP"]
-  T --> I["Internet: IP, ICMP"]
+  T --> I["Internet: IP, ICMP, ARP"]
   I --> N["Network Access: Ethernet, Wi-Fi"]
 ```
 Data starts at the Application layer and each lower layer adds its own header before the bits reach the wire.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/tcp-ip-model/*
+*Source (GfG): tcp-ip-model — https://www.geeksforgeeks.org/computer-networks/tcp-ip-model/*
 
 **Previous MCQ questions:**
 - **How many layer internet protocol suites?** *[Combined Bank Maintenance Engineer 2018 compact it 226 (ET: N/A)]*
@@ -1907,28 +2550,61 @@ Data starts at the Application layer and each lower layer adds its own header be
 
 ## Network Topologies (2, 14)
 
-**What is it?** Topology is the *layout* of how devices in a network are connected. **Physical topology** = the real cable layout. **Logical topology** = how data actually flows.
+### What is topology?
+Network topology is **how devices (nodes) and connections (links) are arranged**. **Physical topology** = the real layout of devices and cables. **Logical topology** = how data actually flows, which may differ.
 
-| Topology | How it looks | Good | Bad |
-|---|---|---|---|
-| **Bus** | All devices on one shared main cable (backbone) | Cheap, needs little cable | If the main cable breaks, the whole network fails. Slow with many users |
-| **Ring** | Each device joins two neighbours, forming a loop | Orderly data flow (token passing) | One break can stop the ring (dual ring helps) |
-| **Star** | All devices connect to a central hub/switch | Easy to add or remove a device, one cable failure hits only one device | The central device is a single point of failure. More cable |
-| **Mesh** | Every device links to every other | Very reliable, no traffic jams | Costly, hard to set up |
-| **Tree** | Stars joined in a hierarchy | Good for big networks | If the root fails, sub-trees are cut off |
-| **Hybrid** | A mix of two or more | Flexible | Complex |
+### 1. Point-to-point
+Two devices joined directly by a dedicated link. Example: two routers linked directly. Pros: fast, secure, simple, no collisions. Cons: not scalable, link failure stops communication.
 
-**Cable formulas (n devices)**
-- Bus: `n` drop lines + 1 backbone.
-- Star: `n` links.
-- Ring: `n` links.
-- Full mesh: `n(n−1)/2` links, and each device needs `n−1` ports. Example: 10 devices → 45 links.
+### 2. Bus
+All devices share **one main cable (backbone)**. Data travels along it and every device sees it, but only the addressed one takes it. Example: old Ethernet on coaxial cable.
+- Pros: least cable, cheap for small networks, simple. Cons: backbone break stops the whole network, hard to troubleshoot, cable length limit, many collisions, slows down as devices are added.
 
-**Key facts**
-- If one node fails and the *whole network breaks*, that topology is **Bus** (in a broken backbone) or **Ring** (single ring).
-- In a Star LAN the central controller is called a **hub** (or switch).
-- **Bus vs Ring:** Ring gives every device equal access with no collisions. Bus is cheaper to build. Ring is generally better for performance under heavy load.
-- Factors for choosing a topology: cost, cable length, reliability, ease of adding devices, speed and troubleshooting.
+### 3. Ring
+Each device connects to **exactly two others**, forming a closed loop with data moving in a fixed direction. Token-passing systems (**Token Ring**) let devices take turns.
+- Pros: orderly transmission, no collisions with a token, equal access, good under steady load. Cons: one link or device failure can stop the ring, hard to troubleshoot, adding devices disturbs the ring, latency grows with devices.
+
+### 4. Star
+All devices connect to a **central switch (or hub)**. All communication passes through it. Example: office LAN.
+- Pros: easy to add/remove devices, central management, one cable failure affects only that device, easy fault finding. Cons: the central device is a **single point of failure**, more cable, higher cost.
+- In a star LAN the central controller is called the **hub (or switch)**.
+
+### 5. Mesh
+Every device is linked to several others by separate links. Data can take different paths. Example: wireless home/office mesh.
+- **Full mesh:** each node links to all others (each node has `N − 1` links). **Partial mesh:** only some nodes are interlinked.
+- Pros: very reliable, fault tolerant, no single point of failure, secure. Cons: expensive, lots of cable, hard to set up and manage.
+
+### 6. Tree
+A hierarchy of star networks joined to a backbone; combines bus and star features (parent–child branches). Example: a large organisation whose departments have their own segments joined to a main network.
+- Pros: scalable, easy branch expansion, easy to manage segments. Cons: backbone/root failure affects many, more cable, complex.
+
+### 7. Hybrid
+A mix of two or more topologies. Example: a university with star networks inside buildings joined by another topology between buildings.
+- Pros: flexible, scalable, customisable. Cons: complex and costly.
+
+### 8. Daisy chain
+Devices connected one after another in a line. Easy and cheap, but one failure breaks the chain and performance drops as devices are added.
+
+### Comparison
+
+| Topology | Cost | Reliability | Scalability | Complexity |
+|---|---|---|---|---|
+| Bus | Lowest | Low | Low | Low |
+| Ring | Medium | Low–medium | Low | Medium |
+| Star | Medium | Good (except centre) | Moderate | Low |
+| Mesh | Highest | Highest | Good | High |
+| Tree | Medium | Medium | Very good | Medium |
+| Hybrid | Varies | Varies | Very good | High |
+
+### Cable-length formulas (n devices)
+- Full mesh links = `n(n − 1) / 2`; each device needs `n − 1` ports. Example: 10 devices → 45 links.
+- Star: `n` links. Ring: `n` links. Bus: `n` drop lines + 1 backbone.
+
+### Exam points
+- If one node failure breaks the whole network → **bus** (backbone break) or **ring** (single ring).
+- **Bus vs ring:** ring gives every device equal access with no collisions (good under load); bus is cheaper to build.
+- Factors for choosing a topology: cost, cable length, reliability, ease of adding devices, speed, ease of troubleshooting.
+- A **Personal Area Network** is the smallest network (see Network Types).
 
 ```mermaid
 flowchart TD
@@ -1939,7 +2615,7 @@ flowchart TD
 ```
 This is a star topology. Each PC has its own cable to the switch, so a broken cable affects only that one PC.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/types-of-network-topology/*
+*Source (GfG): types-of-network-topology, network-topology — https://www.geeksforgeeks.org/computer-networks/types-of-network-topology/*
 
 **Previous MCQ questions:**
 - **Whole network will break if node is defect in which network topology?** *[Bangladesh Bank Assistant Programmer 2016 compact it 245 (ET: N/A)]*
@@ -1963,42 +2639,74 @@ This is a star topology. Each PC has its own cable to the switch, so a broken ca
 
 ## Web & File Transfer Protocols (HTTP, HTTPS, FTP, Telnet, SSH) (13, 2)
 
-**What is it?** These Application-layer protocols let you browse websites, move files and control far-away computers.
+These are **Application-layer** protocols. Application-layer protocols are the rules used by software applications to exchange data across a network (OSI and TCP/IP).
 
-| Protocol | Full form | Port | Job |
-|---|---|---|---|
-| **HTTP** | Hypertext Transfer Protocol | 80 | Loads web pages. Not encrypted |
-| **HTTPS** | HTTP Secure | 443 | HTTP plus TLS/SSL encryption |
-| **FTP** | File Transfer Protocol | 21 (control), 20 (data) | Upload and download files |
-| **TFTP** | Trivial FTP | 69 (UDP) | Tiny, simple file transfer |
-| **Telnet** | Teletype Network | 23 | Remote text login. Not encrypted |
-| **SSH** | Secure Shell | 22 | Secure remote login and file copy |
-
-**HTTP basics**
-- The browser sends a **request** (GET, POST, PUT, DELETE). The server sends a **response** with a status code: `200 OK`, `404 Not Found`, `500 Server Error`.
-- HTTP is *stateless*: each request is separate. Cookies help remember users.
+### HTTP – HyperText Transfer Protocol
+The backbone of the World Wide Web. It governs how **browsers (clients)** and **web servers** exchange text, images and multimedia. Port **80**, uses one TCP connection.
+- **Stateless:** each request is independent; the server keeps no memory of earlier requests. Cookies are used to remember users.
+- **Text-based** messages, **client-server** model, **request–response** cycle.
 - **URL** = protocol + domain + path, e.g. `https://example.com/index.html`.
 
-**HTTPS**: uses TLS (older name SSL = Secure Sockets Layer). It gives *encryption*, *integrity* and *authentication* through a digital certificate. It is used for secure browsing, banking and shopping.
+**HTTP methods:** `GET` (read data), `POST` (send data / create), `PUT` (create or fully replace), `PATCH` (partial update), `DELETE` (remove), `HEAD` (headers only), `OPTIONS` (list supported methods), `TRACE` (echo for debugging), `CONNECT` (open a tunnel, e.g. for HTTPS through a proxy).
 
-**FTP:** the site that offers files is often called an **FTP site**. FTP uses **two connections**: a control connection (commands) and a data connection (files). Passive mode is often needed behind a firewall. **SFTP/FTPS** are the secure versions.
+**How a page loads:** the browser sends a request (method, URL, headers, optional body). The server processes it and replies with a **status code**, headers and a body (HTML, CSS, image, JavaScript, JSON). The browser then asks for every extra resource the page needs.
 
-**Remote access:** Telnet works but sends everything, including passwords, as plain text. **SSH** encrypts it and replaced Telnet. **RDP** (port 3389) gives a full remote desktop.
+**Status code classes:** `1xx` informational, `2xx` success (`200 OK`), `3xx` redirection, `4xx` client error (`404 Not Found`), `5xx` server error (`500 Internal Server Error`).
 
-**Web caching:** a cache saves copies of popular pages closer to users. Benefit: faster loading and less Internet traffic. Proxy servers and CDNs do this.
+**Versions:** 0.9 (1991), 1.0 (1996, RFC 1945), 1.1 (1997–99, RFC 2068/2616), 2.0 (2015, RFC 7540), 3.0 (2022, over QUIC, RFC 9114).
+**Advantages:** works on any OS, works with many protocols, efficient. **Disadvantages:** data is unencrypted, weak for large or many transfers, needs extra tools to keep state, no built-in security.
 
-**Layer:** all of these are at the Application layer and use TCP (except TFTP).
+### HTTPS
+HTTP over **TLS/SSL**. Encrypts data, so it protects against eavesdropping and man-in-the-middle attacks. Port **443**. It gives **privacy** (encryption), **integrity** (no tampering) and **authentication** (certificate proves the site's identity). Used for banking, shopping, login pages. SSL = Secure Sockets Layer (TLS is its successor).
+
+### FTP – File Transfer Protocol
+An Internet standard for **uploading and downloading files** between computers. It is both a protocol and a program. It uses **two TCP connections**: **port 21 = control** (commands) and **port 20 = data** (files). Needs a **username and password**. The site that offers files is called an **FTP site**. Command: `ftp machinename`. **Passive mode** helps through firewalls; **SFTP/FTPS** are secure versions. Data is sent in plain text in normal FTP.
+- **TFTP (Trivial FTP):** a simplified FTP for quick transfers **without authentication**, port **69**, UDP.
+
+### HTTP vs FTP
+
+| Point | HTTP | FTP |
+|---|---|---|
+| Purpose | Transfer web pages to browsers | Upload/download files |
+| Ports | TCP 80 | TCP 20 and 21 |
+| Connections | One (data) | Two (control + data) |
+| Login | Not required | Required |
+| Best for | Small files | Large files |
+| State | Stateless | Keeps state |
+| Encryption | No (plain text) | No (plain text) |
+
+### Telnet
+**Telnet** = remote login and terminal emulation on port **23**. Lets you use a far-away server as if you sat in front of it (`telnet RemoteServer`). It sends everything, **including passwords, in plain text**, so it is unsafe and now replaced by SSH.
+
+### SSH – Secure Shell
+Secure remote login, command execution and file transfer on port **22**. All traffic is **encrypted** (confidentiality and integrity). Uses password or **public/private key** authentication. Supports **SCP** and **SFTP**. Used for secure administration of servers and network devices.
+
+### SSH vs Telnet
+
+| Point | SSH | Telnet |
+|---|---|---|
+| Security | Encrypted | Plain text (eavesdropping possible) |
+| Authentication | Strong (password or keys) | Basic |
+| Port | 22 | 23 |
+| File transfer | SCP, SFTP | None |
+| Status | Modern standard | Obsolete |
+
+### Other Application-layer protocols (GfG list)
+SMTP (25, 587), POP3 (110), DNS (53), DHCP (67/68), SNMP (161/162), NFS (2049, mount remote files as local), LPD (515, printer sharing), IRC (6667, chat), MIME (email attachments), NNTP (119, newsgroups), LDAP (389 / 636, directory services), NTP (123, clock sync), MQTT (1883 / 8883, IoT messaging), SIP (5060 / 5061, VoIP sessions), X Window (6000+). **Remote desktop:** RDP on 3389.
+
+### Web caching
+A **cache** keeps copies of popular web pages closer to the user. Benefits: faster loading and less Internet traffic. Proxy servers and CDNs do this.
 
 ```mermaid
 sequenceDiagram
   participant B as Browser
   participant S as Web server
-  B->>S: GET /index.html
-  S->>B: 200 OK + page
+  B->>S: GET /index.html (HTTP request)
+  S->>B: 200 OK + page (HTTP response)
 ```
-The browser asks for a page and the server answers with a status code and the content.
+The browser asks for a page and the server replies with a status code and the content.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/protocols-application-layer/; https://www.geeksforgeeks.org/difference-ssh-telnet/*
+*Source (GfG): protocols-application-layer, what-is-http, difference-between-ftp-and-http, difference-ssh-telnet — https://www.geeksforgeeks.org/computer-networks/protocols-application-layer/*
 
 **Previous MCQ questions:**
 - **FTP site are often called ________** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 199 (ET: IBA)]*
@@ -2021,49 +2729,72 @@ The browser asks for a page and the server answers with a status code and the co
 
 ## NAT & PAT (0, 15)
 
-**What is it?** **NAT (Network Address Translation)** changes the private IP addresses of your inside devices into a public IP address when packets go to the Internet. It changes them back on the way in. It runs on a router or firewall.
+### What is NAT?
+**NAT (Network Address Translation)** lets many devices in a **private network** reach the Internet using **one (or a few) public IP address(es)**. It is done by a router or firewall at the network border, and it translates **local (private) IPs into global (public) IPs** and back.
 
-**Why do we need NAT?**
-- IPv4 addresses are running out. Many devices can share one public IP.
-- It hides the internal network, so it adds a little security.
-- You can change ISP without renumbering the inside network.
+### Why is it needed?
+IPv4 has only 2³² (about 4.3 billion) addresses, not enough for all devices. NAT lets many devices **share** public addresses, so it slows the exhaustion of the IPv4 pool. It also **hides the internal network** and gives some privacy and security.
 
-**Private ranges** that NAT usually translates: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`.
+### How NAT works
+1. A private device sends a packet to the Internet. It reaches the NAT router.
+2. The router **replaces the private source IP with its public IP** (and assigns a unique port) and records the mapping in the **NAT table**.
+3. The Internet server replies to the public IP and port.
+4. The router looks in the NAT table, **replaces the public IP and port with the original private IP**, and forwards the packet to the right device.
+The private IPs stay hidden from the Internet.
 
-**Types**
+**Translation table example (public IP `203.0.113.5`)**
 
-| Type | How it works |
+| Inside local (private) | Inside global (public) |
 |---|---|
-| **Static NAT** | One private IP ↔ one fixed public IP (one-to-one). Good for servers |
-| **Dynamic NAT** | Private IPs take a public IP from a *pool*, first come first served |
-| **PAT (Port Address Translation)** / NAT overload | Many private IPs share *one* public IP. Different **port numbers** tell them apart. Most homes use this |
+| 192.168.1.10 : port 80 | 203.0.113.5 : 5001 |
+| 192.168.1.11 : port 443 | 203.0.113.5 : 5002 |
+| 192.168.1.12 : port 443 | 203.0.113.5 : 5003 |
 
-**NAT terms (Cisco)**: Inside local (private IP of an inside host), Inside global (its public IP), Outside global (public IP of the outside host).
+### NAT terminology
+- **Inside addresses** belong to your internal network (translated by NAT). **Outside addresses** belong to external networks. *Inside local* = private address of an inside host. *Inside global* = its public address. *Outside global* = public address of the outside host.
+- Private ranges usually translated: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`.
 
-**Translation table example**
+### Types of NAT
+1. **Static NAT:** **one-to-one** fixed mapping of a private IP to a public IP. Simple and predictable; good for servers that must be reachable from outside (web hosting). But it needs one public IP per device.
+2. **Dynamic NAT:** private IPs are mapped to public IPs taken from a **pool**, temporarily, when needed. If the pool is empty, **new requests are denied**. Good when the number of users is predictable.
+3. **PAT (Port Address Translation) / NAT Overload:** **many private IPs share one public IP**, told apart by **port numbers**. The most common and the cheapest; supports thousands of users on one address.
 
-| Inside local | Inside global |
-|---|---|
-| 192.168.1.10:1025 | 203.0.113.5:50001 |
-| 192.168.1.11:1025 | 203.0.113.5:50002 |
+### PAT in three steps
+1. **Port assignment:** each new session gets a unique source port chosen from a pool; private IP + port identify the session.
+2. **Translation table:** the router records private IP:port ↔ public IP:port.
+3. **Dynamic port allocation:** ports are picked from the pool to avoid conflicts.
+PAT benefits: efficient use of one IP, added security (ports are hard to predict), cost saving, simple management.
 
-**Advantages:** saves public IPs, adds privacy, easy to set up. **Disadvantages:** slows the router, breaks end-to-end connection, hard for some apps (VoIP, P2P), makes tracing harder.
+### NAT vs PAT
 
-**IPv6 and NAT:** IPv6 has so many addresses that NAT is **not needed**.
+| Point | NAT | PAT |
+|---|---|---|
+| Meaning | Translate private IP → public IP | Translate using IP **and port** |
+| Relationship | Broad category | A special kind of NAT |
+| Types | Static, dynamic, overload | Static and overloaded |
+| Public IPs used | One per host (static) or a pool | One for many hosts |
 
-**Full form:** NAT = Network Address Translation. The connection between public IP and private IP is called NAT.
+### Advantages
+Saves public IPv4 addresses, lets many devices share one IP, hides internal addresses and topology (privacy), rejects unsolicited incoming packets, reduces routing table size.
+### Disadvantages
+Breaks end-to-end connectivity, trouble for VoIP, gaming and peer-to-peer apps, processing overhead on the router, harder tracing, and packets are dropped when the pool is used up.
 
-**GfG extras:** NAT rejects unsolicited incoming packets, which hides the inside network. If the pool of public addresses runs out, packets are dropped. NAT also adds processing work on the router.
+### IPv6 and NAT
+IPv6 has so many addresses that NAT is **not needed**.
+
+### Related exam facts
+- The connection between a public IP and a private IP is called **NAT**.
+- NAT works at the Network layer on a router/firewall; PAT also uses Transport-layer port numbers.
 
 ```mermaid
 flowchart LR
-  P1["PC 192.168.1.10"] --> R["NAT Router"]
+  P1["PC 192.168.1.10"] --> R["NAT router"]
   P2["PC 192.168.1.11"] --> R
   R -->|"Public IP 203.0.113.5"| I["Internet"]
 ```
-Two PCs with private IPs go out through one router and share the router's single public IP.
+Two PCs with private IPs go out through one router and share the router's single public IP. Port numbers keep their traffic separate.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/types-of-network-address-translation-nat/; https://www.geeksforgeeks.org/computer-networks/network-address-translation-nat/*
+*Source (GfG): network-address-translation-nat, types-of-network-address-translation-nat, difference-between-network-address-translation-nat-and-port-address-translation-pat, advanced-nat-techniques-port-address-translation — https://www.geeksforgeeks.org/computer-networks/network-address-translation-nat/*
 
 **Previous Written questions:**
 - **Network Address Translation (NAT) maps internal networks to the public internet.**
@@ -2084,37 +2815,63 @@ Two PCs with private IPs go out through one router and share the router's single
 
 ## WAN, Telephony & VoIP (SONET, ATM, PSTN, IPTV) (9, 5)
 
-**What is it?** WAN technologies connect networks over long distances, and telephony technologies carry voice.
+### WAN technologies
+A WAN connects networks over long distances. Older/typical WAN technologies: **SONET/SDH, ATM, Frame Relay, MPLS, leased lines, packet over SONET (PoS)**.
 
-**Key technologies**
-- **PSTN (Public Switched Telephone Network):** the old telephone system, uses circuit switching. A voice channel of about 3.1 kHz bandwidth can carry data using modems at up to about 33.6–56 kbps.
-- **SONET/SDH:** high-speed optical standards that carry many channels in time-division frames. SONET is American (OC-1 = 51.84 Mbps). SDH is the international version (STM-1 = 155.52 Mbps).
-- **ATM (Asynchronous Transfer Mode):** sends data in fixed **53-byte cells** (5 bytes header + 48 bytes data). It is fast and good for mixed voice and data.
-- **WDM:** many light wavelengths share one fiber.
-- **ISDN, DSL:** digital services over telephone wires. **HFC** networks use a cable modem and a **CMTS** (Cable Modem Termination System) at the distribution hub.
+### SONET (Synchronous Optical Network)
+A standard digital protocol from **Bellcore** (standardised by **ANSI**) to send large amounts of data over **optical fibre** over long distances. It carries many digital streams at once using lasers or LEDs. Mainly used in **North America**.
+- **Network elements:** STS multiplexer (electrical → optical and multiplexing), STS demultiplexer (optical → electrical), **regenerator** (repeater), **add/drop multiplexer** (insert or remove signals).
+- **Connections:** *section* (between neighbouring devices), *line* (between adjacent multiplexers), *path* (end to end).
+- **Four layers:** **Photonic** (physical; light = 1, no light = 0), **Section**, **Line**, **Path**.
+- **Speeds:** basic unit **OC-1 = 51.84 Mbps**; then OC-3, OC-12, OC-48, OC-192.
+- Advantages: long distance, low EMI, high rates, large bandwidth. Disadvantages: few compatible standards, extra multiplexing needed, high overhead, weak management for DWDM.
 
-**VoIP (Voice over IP):** voice is sent as IP packets over the Internet. Protocols: **SIP** (call setup), **H.323**, **RTP** (carries the voice). Needs low delay, low **jitter** (delay variation) and low packet loss. Equipment: IP phone, VoIP gateway, softswitch/PBX, router. **IP telephony** is the same idea.
+### SONET vs SDH
 
-**IPTV:** television sent as IP packets, with a set-top box. Unlike ordinary Internet video, the operator controls the quality.
+| Point | SONET | SDH |
+|---|---|---|
+| Full form | Synchronous Optical Network | Synchronous Digital Hierarchy |
+| Developed by | ANSI | ITU-T |
+| Basic unit | OC-1 | STM-1 (155.52 Mbps) |
+| Transport overhead | 9×3 = 27 bytes | 9×9 = 81 bytes |
+| Modes | Synchronous only | Synchronous and asynchronous |
+| Used in | North America | Europe and rest of the world |
 
-**Bangladesh terms (BTRC exams)**
-- **IIG** — Internet International Gateway. **IGW** — International Gateway (for voice). **ICX** — Interconnection Exchange. **BTCL / submarine cable** links to the world.
+### ATM (Asynchronous Transfer Mode)
+An **ITU-T** standard. Sends all types of traffic (data, voice, video) in small **fixed-size cells**. Connection-oriented cell switching.
+- **Cell = 53 bytes = 5-byte header + 48-byte payload.**
+- **UNI header** (user–network interface, has a Generic Flow Control field). **NNI header** (between switches, has a 12-bit VPI).
+- **Virtual Path (VPC)** = a bundle of **Virtual Channels (VCC)**, identified by **VPI / VCI**.
+- **Layers:** AAL (ATM Adaptation Layer, makes 48-byte payloads), ATM layer (switching, multiplexing, congestion control), Physical layer.
+- Gives end-to-end quality of service for constant and variable rate traffic. Uses 20-byte NSAP addresses for signalling.
 
-**IPoE vs PPPoE:** *PPPoE* (PPP over Ethernet) needs a login and password each time and the ISP counts each session. *IPoE* (IP over Ethernet) gets its IP straight from DHCP with no login. It is simpler and faster to set up.
+### VoIP – Voice over Internet Protocol
+VoIP sends **voice as digital data packets over the Internet** instead of phone lines.
+- **How it works:** voice → converted to digital signals → sent as packets over broadband → if a normal phone number is called, converted back to analog before reaching it. Calls can start from a PC, smartphone or VoIP phone; also at Wi-Fi hotspots.
+- **Needs:** high-speed Internet, a VoIP phone or adapter (or PC with microphone and software).
+- **Advantages:** cheap long-distance and international calls, extra features (call forwarding, voicemail-to-email, video), no separate phone line. **Disadvantages:** fails in a power cut without backup, emergency-call problems, audio delay, variable quality.
+- **VoIP vs traditional phone:** VoIP = digital, needs Internet, cheaper long distance, more features; traditional = analog, works in power cuts, direct emergency access.
+- **Protocols:** **SIP** (Session Initiation Protocol – sets up, changes and ends sessions; ports 5060/5061), **H.323** (ITU standard that lets telephones on the public phone network talk to computers on the Internet). **RTP** carries the voice, **RTCP** controls it.
+- **H.323 parts:** *Terminal* (end device), *Gateway* (connects Internet and telephone network, translates H.323 ↔ PSTN), *Gatekeeper* (controls terminals in a zone), *MCU* (multi-party conferencing). Protocols: G.711/G.723.1 (compression), H.245 (negotiate compression), Q.931 (call set-up and release), H.225 (talk to the gatekeeper).
+- Voice quality depends on **delay, jitter** (delay variation) and packet loss. **IP telephony** means the same idea.
 
-**DTMF:** the tones you hear when you dial a phone key; each key is a pair of frequencies (e.g. 697 Hz + 1477 Hz = key "3").
-
-**WAN uses:** leased lines, MPLS, Metro Ethernet, VPN over the Internet.
+### Other terms asked in exams (not from GfG; standard telecom knowledge)
+- **PSTN:** the old circuit-switched telephone network. A voice channel of about 3.1 kHz bandwidth carries data through a modem at up to about 33.6–56 kbps.
+- **DTMF:** the dial tones; each key is a pair of frequencies (e.g. 697 Hz + 1477 Hz = key "3").
+- **HFC network:** hybrid fibre-coax cable TV network; a **CMTS** (Cable Modem Termination System) at the hub connects cable modems.
+- **IPTV:** television delivered as IP packets to a set-top box; the operator controls the quality.
+- **IPoE vs PPPoE:** PPPoE needs a username/password for each session; IPoE gets its IP directly by DHCP without login.
+- **Bangladesh terms:** **IIG** (Internet International Gateway), **IGW** (International Gateway for voice), **ICX** (Interconnection Exchange).
 
 ```mermaid
 flowchart LR
   H["Head Office LAN"] --> R1["Router"]
-  R1 -->|"WAN link (leased line, fiber)"| R2["Router"]
+  R1 -->|"WAN link (SONET / MPLS / leased line)"| R2["Router"]
   R2 --> B["Branch Office LAN"]
 ```
 Two LANs in different cities are joined by routers over a WAN link.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/synchronous-optical-network-sonet/; https://www.geeksforgeeks.org/computer-networks/asynchronous-transfer-mode-atm-in-computer-network/*
+*Source (GfG): synchronous-optical-network-sonet, difference-between-sonet-and-sdh, asynchronous-transfer-mode-atm-in-computer-network, voice-over-internet-protocol-voip, internet-telephony-protocol-h-323 — https://www.geeksforgeeks.org/computer-networks/synchronous-optical-network-sonet/*
 
 **Previous MCQ questions:**
 - **What is the acceptance value of dividing point between the wonder and jitter?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 201 (ET: IBA)]*
@@ -2136,34 +2893,46 @@ Two LANs in different cities are joined by routers over a WAN link.
 
 ## PCM & Sampling (4, 7)
 
-**What is it?** **PCM (Pulse Code Modulation)** turns an *analog* signal (like your voice) into a *digital* stream of 0s and 1s.
+### Analog to digital conversion
+**PCM (Pulse Code Modulation)** is the most common way to turn an **analog signal into digital data**. It uses 4, 8 or 16 bits per sample and needs an encoder and a decoder at the two ends (a **codec**). It has three stages.
 
-**Three steps**
-1. **Sampling:** measure the signal's height many times per second.
-2. **Quantization:** round each measured value to the nearest of a fixed set of levels.
-3. **Encoding:** write each level as a binary number (a code word).
+**1. Sampling** – measure the signal at regular time intervals.
+- *Ideal sampling:* instantaneous pulses (theory only). *Natural sampling:* pulses of finite width. *Flat-top sampling:* the top of each pulse is kept constant (most common).
+- **Nyquist theorem:** the sampling rate must be **at least twice the highest frequency** of the signal: `fs ≥ 2 × fm`. The minimum rate is the **Nyquist rate**; the time between samples at that rate is the **Nyquist interval** (`1 / fs`).
+- Example: CD audio has frequencies up to 20 kHz, so it must be sampled at at least **40,000 Hz**. Voice up to 4 kHz needs **8,000 samples/s**. A bandpass signal of bandwidth B needs at least 2B.
+- **Aliasing:** if you sample too slowly, high frequencies appear as false low frequencies (noise, distortion, data loss). Prevent it with an **anti-aliasing low-pass filter**.
 
-**Nyquist sampling theorem:** to rebuild the signal perfectly, sample at **at least twice the highest frequency**.
-`f_s ≥ 2 × f_max`
-- Voice up to 4 kHz → sample at 8,000 samples/s.
-- Bandpass signal of bandwidth B → sample at least at `2B`.
-- **Nyquist interval** = 1 / Nyquist rate.
+**2. Quantization** – round each sample to one of a fixed set of levels. The amplitude range (Vmax to Vmin) is split into `L` zones of height `d = (Vmax − Vmin) / L`. Rounding causes **quantization error/noise** (at most `d/2`).
 
-**Bit rate:** `bit rate = sampling rate × bits per sample`.
-Voice: 8000 × 8 = **64 kbps** (one digital voice channel, called DS0).
-`Number of levels = 2^n` where n = bits per sample. An 8-bit sample gives 256 levels.
+**3. Encoding** – write each level as an `n`-bit binary code, `n = log2(L)`. An 8-bit sample gives `L = 256` levels.
 
-**Quantization noise (SNR):** `SNR(dB) ≈ 6.02 n + 1.76`. More bits = less noise.
-With step size Δ, the maximum error is Δ/2.
+### Useful formulas
+- **Bit rate = sampling rate × bits per sample.** Voice: 8000 × 8 = **64 kbps** (one digital voice channel, DS0).
+- **Quantization SNR:** `SNR(dB) ≈ 6.02 n + 1.76`. More bits = less noise.
 
-**Related methods**
-- **PAM (Pulse Amplitude Modulation):** sample heights make pulses. It is analog, the first step before PCM.
-- **Delta Modulation (DM):** sends only 1 bit per sample, telling whether the signal went up or down compared to the last step. Simple but has *slope overload* and *granular noise*.
-- **Codec (coder-decoder):** the device that does digitizing (A/D) and back (D/A).
+### PAM – Pulse Amplitude Modulation
+The amplitude of a train of pulses is changed in line with the analog signal. It is the **first step** (sampling) before quantization.
+- **Steps:** sampling (at Nyquist rate) → quantization → modulation → transmission → reception → reconstruction with a low-pass filter.
+- Types: **flat-top PAM** (constant amplitude over the pulse; used in telecom) and **natural PAM** (follows the wave; simpler but noisier). By pulses: single-pulse (SPAM) and double-pulse (DPAM, better against noise).
+- Advantages: simple circuits, works with digital systems. Disadvantages: sensitive to amplitude noise, needs big bandwidth, needs synchronisation.
+- Uses: DSL modems, fibre communication, ECG signals.
 
-**Aliasing:** if you sample too slowly, high frequencies appear as false low frequencies. An anti-aliasing filter helps.
+### Delta Modulation (DM)
+Sends only **1 bit per sample**: `1` if the signal went up compared to the last step, `0` if it went down, making a staircase approximation. Simple, low bandwidth. Problems: **slope-overload distortion** (signal changes too fast) and **granular noise**. **Adaptive delta modulation** changes the step size – large steps on steep slopes, small steps on gentle ones.
 
-**GfG extras:** three sampling styles — *ideal* (theory only), *natural* (finite-width pulses), *flat-top* (most common). Quantization splits the range into `L` zones of height `d = (Vmax − Vmin) / L`. Number of bits per sample: `n = log2(L)`. **Adaptive delta modulation** changes the step size: big steps on steep slopes, small steps on gentle ones.
+### PCM vs DM (GfG)
+
+| Point | PCM | DM |
+|---|---|---|
+| Bits per sample | 4, 8 or 16 | 1 |
+| Bandwidth | Highest | Lowest |
+| Implementation | Complex, costly | Simple, cheap |
+| SNR | Good | Poor |
+| Feedback | None | Present in transmitter |
+| Quality | High (audio/video) | Lower (speech) |
+| Main problem | Quantization error | Slope overload |
+
+**Codec (coder-decoder):** the device that digitises (A/D) and converts back (D/A).
 
 ```mermaid
 flowchart LR
@@ -2172,9 +2941,9 @@ flowchart LR
   Q --> E["Encoding"]
   E --> D["Digital bits"]
 ```
-The smooth wave is measured, rounded and then written as binary, giving a digital stream.
+The smooth wave is measured, rounded to levels, and written as binary numbers.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/analog-to-digital-conversion; https://www.geeksforgeeks.org/computer-networks/difference-between-pulse-code-modulation-pcm-and-delta-modulation-dm/*
+*Source (GfG): analog-to-digital-conversion, difference-between-pulse-code-modulation-pcm-and-delta-modulation-dm, pulse-amplitude-modulation, nyquist-sampling-theorem — https://www.geeksforgeeks.org/analog-to-digital-conversion*
 
 **Previous MCQ questions:**
 - **The technique that is used to digitize analog signal by a codec is called-** *[BPSC Assistant Maintenance Engineer 2019 compact it 191 (ET: N/A)]*
@@ -2193,49 +2962,53 @@ The smooth wave is measured, rounded and then written as binary, giving a digita
 
 ## Network Troubleshooting Commands (7, 2)
 
-**What is it?** When the network fails, a few command-line tools help you find the problem step by step.
+### The main tools
 
 | Command | What it does |
 |---|---|
-| `ping` | Checks if a host is reachable. Uses **ICMP** echo request/reply. Shows the round-trip time |
-| `ipconfig` (Windows) / `ifconfig` or `ip a` (Linux) | Shows your IP, mask and gateway |
-| `ipconfig /all` | Also shows MAC address, DHCP and DNS info |
-| `tracert` (Windows) / `traceroute` (Linux) | Shows the *path* (each router hop) to a destination |
-| `nslookup` / `dig` | Tests DNS: gives the IP of a name |
-| `netstat` | Lists active connections and listening ports (use `-an`) |
+| `ping` | **P**acket **I**nternet **G**roper. Sends **ICMP echo requests** and waits for replies to test whether a host is reachable. Shows success, **round-trip time (ms)** and **packet-loss %**. "100% loss" = unreachable |
+| `ipconfig` (Windows) / `ifconfig`, `ip a` (Linux) | Shows IPv4 address, subnet mask and default gateway |
+| `ipconfig /all` | Adds MAC (physical) address, IPv6, DHCP and DNS server details |
+| `tracert` (Windows) / `traceroute` (Linux) | Shows the **path** to a destination, hop by hop (up to 30 hops), with the time for each hop. A timeout means a router did not answer. Uses ICMP/TTL |
+| `pathping` | Combines ping and traceroute: sends packets to every router on the path and shows **loss per hop** |
+| `nslookup` / `dig` | Queries **DNS**: gives the IP for a name (and the name for an IP) |
+| `netstat` | Shows active **connections and ports** (`-n`, `-a`, `-b`, `-f`) |
 | `arp -a` | Shows the ARP table (IP ↔ MAC) |
-| `pathping` | Ping + traceroute combined |
+| `systeminfo` | Shows system and network card details |
 
-**Check in this order (bottom to top)**
-1. **Cable and link light** — is the cable plugged in? A brand-new workstation that cannot talk should first have its *physical connection* checked.
-2. **IP settings** — is the IP and mask correct? Did DHCP work (avoid `169.254.x.x`)?
-3. **Ping `127.0.0.1`** — tests the TCP/IP software on your own PC (loopback).
-4. **Ping your own IP** — tests your network card settings.
-5. **Ping the default gateway** — tests the local network.
-6. **Ping a remote IP** (e.g. `8.8.8.8`) — tests the Internet path.
-7. **Ping a name** (e.g. `google.com`) — if this fails but step 6 works, the problem is **DNS**.
+**Ping vs tracert vs pathping:** ping checks reachability only; tracert shows every router and its delay; pathping shows performance and loss per router. All three rely on ICMP.
 
-**Examples**
-- A host cannot reach the Google server → first try `ping google.com` or `nslookup`, then `tracert`.
-- To find the router's MAC → `arp -a`.
-- To see which connections are established → `netstat`.
-- To check whether a web server is up → `ping` it or use `telnet server 80`.
+### Troubleshooting steps (bottom to top)
+1. **Cable and link light:** is it plugged in? For a new workstation that cannot talk on an Ethernet LAN, check the **physical connection** first.
+2. **IP settings:** correct IP, mask, gateway? Did DHCP work (avoid `169.254.x.x`)?
+3. **`ping 127.0.0.1`** – tests the TCP/IP software on your own PC (loopback).
+4. **Ping your own IP** – tests your network card configuration.
+5. **Ping the default gateway** – tests the local network.
+6. **Ping a remote IP** (e.g. `8.8.8.8`) – tests the path to the Internet.
+7. **Ping a name** (e.g. `google.com`) – if this fails but step 6 works, the problem is **DNS**.
 
-**Loopback plug:** a small connector that sends a port's own signal back to it. It tests whether the port itself works.
-
-**GfG extras:** `ping` = *Packet Internet Groper*; it shows success, round-trip time (ms) and packet-loss percentage. `tracert` lists each router hop and its time; a timeout means that router did not answer. `pathping` mixes both and shows loss for every hop. All three depend on ICMP.
+### Typical exam questions
+- Host cannot reach Google → `ping google.com`, `nslookup google.com`, then `tracert`.
+- To find the **MAC address of a router** → `arp -a` (after pinging it).
+- To list **established connections** → `netstat`.
+- To see the **destination path** → `tracert`.
+- To check if a **web server is up** → ping it or use `telnet server 80`.
+- To list destination **MAC addresses** → the ARP table.
+- Loading a new Cisco IOS on a router is done with a copy/TFTP command (`copy tftp flash`).
+- **Loopback plug:** a small connector that sends a port's own signal back to itself to test the port.
+- `ping` **uses the ICMP protocol**.
 
 ```mermaid
 flowchart TD
   A["Check cable and lights"] --> B["ipconfig: IP OK?"]
   B --> C["ping 127.0.0.1"]
-  C --> D["ping gateway"]
+  C --> D["ping default gateway"]
   D --> E["ping 8.8.8.8"]
   E --> F["ping google.com (DNS test)"]
 ```
 Test from the closest thing to the farthest. The first step that fails shows where the problem is.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/network-troubleshooting-techniques/; https://www.geeksforgeeks.org/computer-networks/networking-commands-for-troubleshooting-windows/*
+*Source (GfG): network-troubleshooting-techniques, networking-commands-for-troubleshooting-windows — https://www.geeksforgeeks.org/computer-networks/network-troubleshooting-techniques/*
 
 **Previous MCQ questions:**
 - **A workstation has just been installed on an Ethernet LAN, but cannot communicate with the network. What should you check first?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)]*
@@ -2252,32 +3025,60 @@ Test from the closest thing to the farthest. The first step that fails shows whe
 
 ## Error Detection (Parity, Checksum, CRC) (3, 6)
 
-**What is it?** While data travels, noise can flip bits (a 0 becomes 1). Error detection adds extra bits so the receiver can notice this.
+### Why do errors happen?
+Noise can flip bits while data travels. Error detection adds extra bits so the receiver can notice a problem.
+- **Single-bit error:** only one bit changes. **Burst error:** a group of consecutive bits changes.
+- **Detection** finds an error; **correction** fixes it (Hamming code, ARQ resend).
 
-**Error types:** **single-bit error** (one bit flips) and **burst error** (a group of bits flips).
+### 1. Simple parity check
+Add one **parity bit** to the message.
+- **Even parity:** total number of 1s must be even. Data `1011000` has three 1s (odd) → add `1` → `10110001`.
+- **Odd parity:** total number of 1s must be odd.
+- Receiver counts the 1s. A wrong count means an error.
+- Detects **all single-bit and all odd-number-of-bit errors**, but **fails when an even number of bits flip** (the count stays right).
 
-**Methods**
+### 2. Two-dimensional parity
+Parity is computed for every **row and every column**. It can find **and locate** a single wrong bit, so it can correct it. Some multi-bit patterns still escape.
 
-| Method | Idea | Strength |
+### 3. Checksum
+Used by upper-layer protocols (**IP, TCP, UDP** headers).
+**Sender:** split data into `n`-bit units (often 16) → add them with **1's complement addition** (wrap the carry around) → complement the sum → this is the checksum → send data + checksum.
+**Receiver:** add all units **including** the checksum → if the result is all 1s (its complement is all 0s), the data is accepted.
+**Example:** data `10101001` and `00111001`. Sum = `11100010`. Checksum (complement) = `00011101`. Receiver: `10101001 + 00111001 + 00011101 = 11111111` → complement `00000000` → **no error**.
+**Weakness:** if two errors cancel out in the sum, they go undetected. It cannot correct errors.
+
+### 4. CRC – Cyclic Redundancy Check
+Based on **binary (modulo-2) division**, not addition. Very strong: detects single-bit, multi-bit and **burst errors** (up to the length of the polynomial), and all odd numbers of errors when the polynomial has the right form. Used in **Ethernet (CRC-32), HDLC, USB, hard disks, Wi-Fi**.
+
+**Sender steps**
+1. Choose a **generator polynomial**, e.g. `x⁴ + x² + 1` = divisor `10101` (order 4, so the divisor has 5 bits).
+2. Append **4 zeros** (order = number of appended zeros) to the data. Data `10101011` → `101010110000`.
+3. Divide by the divisor using **modulo-2 (XOR) division**. Keep the remainder (4 bits).
+4. **Replace the appended zeros with the remainder** and send the frame.
+
+**Receiver steps:** divide the received frame by the same divisor. **Remainder 0 → accept.** Non-zero → error, ask for resend.
+
+**Small example:** message `11001001`, polynomial `x³ + 1` = `1001`. Append 3 zeros → `11001001000`, divide by `1001`, and send message + 3-bit remainder.
+The "binary division check" method used in networks is the **CRC**.
+
+### Checksum vs CRC (GfG)
+
+| Point | Checksum | CRC |
 |---|---|---|
-| **Parity bit** | Add 1 bit to make the count of 1s even (even parity) or odd (odd parity) | Finds all *odd* numbers of bit errors. Misses even numbers |
-| **Checksum** | Add up the data words, invert the sum. Receiver re-adds and checks | Used in IP, TCP, UDP headers. Moderate |
-| **CRC** (Cyclic Redundancy Check) | Divide the data by a *generator polynomial* using binary (XOR) division. The remainder is sent as check bits | Very strong. Finds burst errors. Used in Ethernet (CRC-32) |
+| Method | Simple addition | Polynomial (binary) division |
+| Accuracy | Low; can miss errors that cancel | High; catches burst and multi-bit errors |
+| Complexity / speed | Simple, fast | More complex, slower |
+| Overhead | Small | Slightly higher |
+| Used in | IPv4, UDP, TCP | Ethernet, USB, hard drives, wireless |
+| Reliability | Lower | High |
 
-**Parity example:** data `1011001` has four 1s. For even parity, add `0` → `10110010`. If it arrives as `10110000`, the count of 1s is odd → error found.
+### Comparison of all three
 
-**CRC steps**
-1. Choose a generator, e.g. `x³ + 1` = `1001` (degree 3).
-2. Append 3 zeros to the data. Data `11001001` → `11001001000`.
-3. Divide by `1001` using XOR. Take the remainder (3 bits).
-4. Replace the appended zeros with the remainder. Send it.
-5. Receiver divides the whole thing. **Remainder 0 = no error.**
-
-**Detection vs correction:** detection only says "there is an error". **Correction** (like Hamming code) finds and fixes it. Otherwise the receiver asks for a resend (**ARQ**).
-
-**Name:** CRC = Cyclic Redundancy Check. The technique used for "binary division check" is **CRC**.
-
-**GfG extras:** **Two-dimensional parity** checks rows and columns, so it can *find and fix* a single wrong bit. **Checksum** adds data segments with 1's complement arithmetic; the receiver adds again and expects all 1s. It cannot correct errors and can miss errors that cancel out. CRC steps: append `k−1` zeros, divide (modulo-2) by the generator, use the remainder as the CRC and send data + CRC. CRC is used in Ethernet, HDLC and USB.
+| Method | Idea | Finds | Misses |
+|---|---|---|---|
+| Parity | One extra bit | Odd number of bit errors | Even number of bit errors |
+| Checksum | Sum of data | Most simple errors | Errors that cancel out |
+| CRC | Remainder of division | Burst and multi-bit errors | Very rare patterns |
 
 ```mermaid
 flowchart LR
@@ -2289,7 +3090,7 @@ flowchart LR
 ```
 The receiver repeats the same division. A zero remainder means the data most likely arrived intact.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/error-detection-in-computer-networks/*
+*Source (GfG): error-detection-in-computer-networks, error-detection-code-checksum, error-detection-codes-parity-bit-method, how-does-crc-in-a-frame-determine-if-data-is-intact, difference-between-checksum-and-crc — https://www.geeksforgeeks.org/computer-networks/error-detection-in-computer-networks/*
 
 **Previous MCQ questions:**
 - **Full meaning of CRC is-** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*
@@ -2306,21 +3107,26 @@ The receiver repeats the same division. A zero remainder means the data most lik
 
 ## OSI vs TCP/IP Comparison (0, 8)
 
-**What is it?** Both models describe how networks talk, but they were built for different reasons. OSI is a *reference* (a teaching guide). TCP/IP is the *working* model of the Internet.
+### Two models, two purposes
+- **OSI model:** made by **ISO** as a conceptual **reference** framework with **7 layers**. It was developed before the Internet became widespread. Mainly used for teaching and for thinking about networks.
+- **TCP/IP model:** developed by the **US Department of Defense** for **ARPANET**, from the practical need to build the Internet. It defines real protocols. It is the **actual protocol stack** of the Internet. GfG's comparison page draws it with **5 layers** (Physical, Data Link, Network, Transport, Application); the classic version has 4.
 
-| Point | OSI Model | TCP/IP Model |
+### Comparison table
+
+| Point | OSI | TCP/IP |
 |---|---|---|
 | Layers | 7 | 4 (or 5) |
-| Made by | ISO | US DoD (ARPANET) |
-| Approach | Model first, protocols later | Protocols first, model later |
-| Session & Presentation | Separate layers | Merged into Application |
-| Data Link & Physical | Two layers | One layer (Network Access) |
-| Reliability at Network layer | Supports both connectionless and connection-oriented | Connectionless (IP) only |
-| Reliability at Transport layer | Connection-oriented only | Both (TCP and UDP) |
-| Use | Teaching and reference | Real Internet |
-| Strictness | Strict layer boundaries | Flexible |
+| Developed by | ISO | US DoD (ARPANET) |
+| Approach | Model first, protocols later; **conceptual**, no specific protocols | Protocols first, model later; **defines protocols** (TCP, UDP, IP, HTTP) |
+| Layer independence | Each layer strictly independent with clear interfaces | Layers more integrated, less rigid boundaries |
+| Session layer | Separate | Merged into Application |
+| Presentation layer | Separate | Merged into Application |
+| Data Link + Physical | Two layers | One layer (Network Access) |
+| Network layer | Connectionless and connection-oriented services | Connectionless (IP) only |
+| Transport layer | Connection-oriented only | Both TCP and UDP |
+| Practical use | Theory, teaching, reference | The Internet |
 
-**Layer mapping**
+### Layer mapping
 
 | OSI | TCP/IP |
 |---|---|
@@ -2329,15 +3135,17 @@ The receiver repeats the same division. A zero remainder means the data most lik
 | Network | Internet |
 | Data Link, Physical | Network Access |
 
-**Data names (PDU) from top to bottom:** Data → Segment → Packet → Frame → Bits.
+The top three OSI layers fold into one TCP/IP Application layer; the bottom two fold into one Network Access layer.
 
-**Other names:** the TCP/IP model is also called the **DoD model** or **Internet protocol suite**.
+### Data units from top to bottom
+Data → **Segment** (Transport) → **Packet** (Network/Internet) → **Frame** (Data Link) → **Bits** (Physical).
 
-**Common points:** both are layered, both have Application, Transport and Network-type layers, and both use packet switching.
-
-**Why is TCP/IP more popular?** It is simple, was proven by ARPANET, and every real Internet device supports it.
-
-**GfG extras:** OSI is layered strictly and is only a framework; TCP/IP defines real protocols (TCP, UDP, IP, HTTP). OSI was written before the Internet spread; TCP/IP grew from the practical need of ARPANET. GfG's comparison table draws TCP/IP with five layers (Physical, Data Link, Network, Transport, Application).
+### Other names and facts
+- TCP/IP is also called the **DoD model** or **Internet protocol suite**.
+- **Common points:** both are layered, both have application, transport and network-type layers, both use packet switching.
+- **Why TCP/IP won:** simple, proven on ARPANET, open standard, every real device supports it.
+- **Number of layers:** OSI = 7, TCP/IP = 4 (or 5).
+- Relationship between data, segment, packet, frame: application data is cut into segments, each segment is placed in a packet, each packet is placed in a frame.
 
 ```mermaid
 flowchart LR
@@ -2360,7 +3168,7 @@ flowchart LR
 ```
 Seven OSI layers fold into four TCP/IP layers. The top three OSI layers become one, and the bottom two become one.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/difference-between-osi-model-and-tcp-ip-model/*
+*Source (GfG): difference-between-osi-model-and-tcp-ip-model, tcp-ip-model — https://www.geeksforgeeks.org/computer-networks/difference-between-osi-model-and-tcp-ip-model/*
 
 **Previous Written questions:**
 - **Differentiate between OSI Model and TCP/IP Model. Draw the diagram of 4 Layers of TCP/IP Model including the main function of each layer and related protocols. List some basic functions performed at MAC layer.** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
@@ -2374,34 +3182,43 @@ Seven OSI layers fold into four TCP/IP layers. The top three OSI layers become o
 
 ## Switching (Circuit vs Packet) (3, 5)
 
-**What is it?** Switching decides how data finds its way through the network from sender to receiver.
+### Why switching?
+Switching decides how data finds its way from sender to receiver through the network. There are three main kinds.
 
-**Three main types**
-- **Circuit switching:** a dedicated path is set up *before* data flows and stays reserved for the whole call. Example: the old telephone system.
-- **Packet switching:** data is cut into **packets**. Each packet travels on its own and shares links with other users. Example: the Internet.
-  - **Datagram approach:** each packet is routed separately, may arrive out of order.
-  - **Virtual circuit approach:** a path is set up first, and all packets follow it.
-- **Message switching:** the whole message is stored at each node and then forwarded (**store and forward**). Delivery can be delayed because each node must store the entire message first.
+### Circuit switching
+A **dedicated path (circuit)** is built between sender and receiver **before** data flows and stays reserved for the whole conversation. Used in traditional **telephone networks** and dial-up. It works at the **physical layer**.
+- **Three phases:** 1) **Circuit establishment** through several switching centres, 2) **Data transfer**, 3) **Circuit disconnection** (all links released).
+- Bandwidth is divided into pieces; the **delay is constant**.
+- Uses **FDM** or **TDM** multiplexing switches (TDM suits long links with heavy traffic).
+- Advantages: guaranteed bandwidth, predictable speed, no delay after set-up, reliable, supports QoS, good for **real-time voice/video**. Disadvantages: wastes bandwidth when idle, poor scalability, breaks if the path fails, expensive, unsuitable for bursty data.
 
-**Circuit vs packet**
+### Packet switching
+Data is split into **packets**, each with a header (control info) and payload. Packets travel independently by possibly different routes using **store-and-forward**; no path is reserved. This is how the **Internet** works. It works at the Data Link and Network layers.
+- **Datagram approach (connectionless):** each packet is routed on its own with full addressing; may arrive out of order; upper layers handle reliability.
+- **Virtual-circuit approach (connection-oriented):** a logical path is set up first (setup, data transfer, tear-down); packets follow it in order. Examples: X.25, Frame Relay, ATM, MPLS.
+- **Delays:** transmission, propagation, queuing, processing. `End-to-end delay = processing + queuing + transmission + propagation`.
+- Advantages: efficient bandwidth sharing, low cost, scalable, fault tolerant (re-routing), detects missing packets. Disadvantages: unordered delivery (needs sequence numbers), variable delay, weak QoS, possible loss when congested, not ideal for real-time voice.
+
+### Message switching
+The **whole message** is sent as one unit; each node **stores the entire message and then forwards it** (**store and forward**). Good for email, fax, telex. Advantages: reduces congestion by buffering, shares channels, allows priorities. Disadvantages: **delay**, needs big storage at nodes, cannot be used for real-time traffic.
+
+### Circuit vs packet switching (GfG)
 
 | Point | Circuit switching | Packet switching |
 |---|---|---|
-| Path | Dedicated | Shared |
-| Setup | Needed | Not needed (datagram) |
-| Delay | Constant, low | Variable |
-| Bandwidth use | Wasteful (idle time reserved) | Efficient |
-| Reliability | Fixed path, breaks if a node fails | Can re-route |
-| Best for | Voice | Data, Internet |
-| Congestion | At setup time | During transfer |
+| Set-up | Needed: establish, transfer, release | Not needed (datagram) |
+| Path knowledge | Whole path known | Only destination known |
+| Processing | Source system only | Source and all intermediate nodes |
+| Delay | Uniform | Non-uniform |
+| Resources | Reserved for the call | Shared |
+| Reliability | More reliable | Less reliable |
+| Layer | Physical | Data link and network |
+| Best for | Voice, real time | Data, Internet |
+| Bandwidth use | Wasteful when idle | Efficient |
 
-**Why packet switching for the Internet?** Data is *bursty* (short bursts with silence between). Packet switching lets many users share links efficiently, adapts to failures, and costs less. It suits digital data.
-
+**Why packet switching for the Internet?** Data is bursty (short bursts, long silence). Packet switching lets many users share links, adapts to failures and costs less.
 **First WAN packet-switching network with distributed control:** **ARPANET**.
-
-**Direct connection sender ↔ receiver:** circuit switching gives a direct connection so data can be sent without delay once the circuit exists.
-
-**GfG extras:** circuit switching has three phases — set-up, data transfer and release; it works at the physical layer and is more reliable, but wastes idle bandwidth. Packet switching works at the Data Link and Network layers, shares bandwidth, scales well and is cheaper, but adds delay variation and gives weak QoS guarantees. Message switching cannot be used for real-time traffic.
+**"Delivery delayed because data must be stored at each node"** = message switching / store-and-forward.
 
 ```mermaid
 flowchart LR
@@ -2411,9 +3228,9 @@ flowchart LR
   N1 -.-> N3["Switch 3"]
   N3 -.-> N2
 ```
-In circuit switching, only the solid path is reserved. In packet switching, packets may also take the dotted path.
+In circuit switching only the solid path is reserved. In packet switching packets may also take the dotted path.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/difference-between-circuit-switching-and-packet-switching/*
+*Source (GfG): difference-between-circuit-switching-and-packet-switching, circuit-switching-in-computer-network, packet-switching-and-delays-in-computer-network, message-switching-techniques — https://www.geeksforgeeks.org/computer-networks/difference-between-circuit-switching-and-packet-switching/*
 
 **Previous MCQ questions:**
 - **In which type of circuit switching, delivery of data is delayed because data must be stored and retrieved from RAM.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 102 (ET: N/A)]*
@@ -2429,38 +3246,49 @@ In circuit switching, only the solid path is reserved. In packet switching, pack
 
 ## IP Packet Fragmentation & Tunneling (2, 4)
 
-**What is it?** Each network link has a limit on how big a packet can be. This is the **MTU** (Maximum Transmission Unit). Ethernet's MTU is **1500 bytes**. If an IP packet is bigger than the next link's MTU, it must be split into smaller pieces. This is **fragmentation**.
+### MTU and why fragmentation is needed
+**MTU (Maximum Transmission Unit)** is the largest amount of data a network can carry in one packet, in bytes. **Ethernet MTU = 1500 bytes** (WAN links can be 9000+). An IPv4 datagram can be up to **65,535 bytes**, so it may be bigger than the MTU of a link on its path. Then it must be split into smaller pieces. This is **fragmentation**. **Path MTU discovery** finds the smallest MTU on the path to avoid fragmenting.
+(Also: **MSS** is the largest TCP data segment, related to the MTU.)
 
-**IPv4 fragment fields**
-- **Identification:** same for all fragments of one packet.
-- **Flags:** *MF* (More Fragments) = 1 for all but the last. *DF* (Don't Fragment).
-- **Fragment offset:** where this piece belongs, counted in units of **8 bytes**.
-- **Total length:** length of this fragment.
-- **Reassembly** is done only at the **final destination**.
+### IPv4 header fields used
+- **Identification (16 bits):** same number in all fragments of one datagram.
+- **Flags (3 bits):** **DF** (Do not Fragment): if 1 and the packet is too big, it is **dropped** and an **ICMP error** is sent. **MF** (More Fragments): 1 for every fragment except the last (0).
+- **Fragment offset (13 bits):** position of the fragment's data in the original datagram, in units of **8 bytes**.
+- Total length: size of this fragment.
 
-**Example:** A 3000-byte packet (20-byte header + 2980 data) passes a link with MTU 1500. Each fragment can hold 1480 data bytes (a multiple of 8).
-- Fragment 1: 1480 data, offset 0, MF = 1.
-- Fragment 2: 1480 data, offset 185, MF = 1.
-- Fragment 3: 20 data, offset 370, MF = 0.
+### Reassembly
+Only the **destination host** puts the fragments back together, matching them by Identification and ordering them by offset.
 
-**Why fragment?** Different links have different MTUs (Ethernet 1500, Token Ring larger). **Problem:** more overhead, more work for routers, and if one fragment is lost the entire packet is resent.
+### Worked example (GfG)
+A 4000-byte datagram is fragmented into three pieces:
+- Fragment 1: bytes 0–1399, **offset 0**, MF = 1.
+- Fragment 2: bytes 1400–2799, **offset 1400 / 8 = 175**, MF = 1.
+- Fragment 3: bytes 2800–3999, **offset 2800 / 8 = 350**, MF = 0.
+**Another example:** 3000-byte packet (20-byte header + 2980 data) over MTU 1500. Each fragment can carry 1480 data bytes (a multiple of 8): offsets 0, 185, 370; MF = 1, 1, 0 (last has 20 data bytes).
+For a small packet, e.g. a 22-byte packet over a network with a tiny MTU, split the data part so each piece plus a header fits.
 
-**Types of fragmentation**
+### Types of fragmentation
 - **Transparent:** the next router re-joins the fragments, so later networks see one packet.
-- **Non-transparent:** fragments travel on separately and are joined only at the destination (this is how IP works).
+- **Non-transparent:** fragments travel on separately and are joined only at the destination. **IP uses this**.
 
-**Tunneling:** wrapping one packet *inside another* so it can cross a network that does not understand it.
-- Example: an IPv6 packet inside an IPv4 packet to cross an IPv4-only network.
-- Used in VPNs (GRE, IPsec, L2TP).
-- The tunnel entry adds an outer header. The tunnel exit removes it.
+### Disadvantages
+Extra load on routers, lower efficiency, **losing one fragment means resending the whole packet**, out-of-order arrival, and it disturbs firewalls and NAT. Excess small packets also waste bandwidth.
 
-**TTL:** every router reduces the packet's Time To Live by 1. At 0 the packet is dropped and ICMP "Time Exceeded" is sent.
+### Tunneling
+**Tunneling** wraps one packet **inside another** so it can cross a network that does not understand it.
+- Example: an **IPv6 packet inside an IPv4 packet** to cross an IPv4-only network.
+- Used in VPNs (GRE, IPsec, L2TP). The tunnel entry adds an outer header; the tunnel exit removes it.
+- Tunnels add overhead (e.g. EoIP at least 42 bytes), so the MTU should be set to avoid extra fragmentation.
 
-**GfG extras:** an IPv4 datagram can be up to 65,535 bytes. Header fields: identification (16 bits), flags (3 bits: DF and MF) and fragment offset (13 bits, in 8-byte units). If DF = 1 and the packet is too big, it is dropped and an ICMP error is sent. GfG example: a 4000-byte datagram is split into pieces of bytes 0–1399 (offset 0), 1400–2799 (offset 175) and 2800–3999 (offset 350). Fragmentation also disturbs firewalls and NAT.
+### TTL and ICMP
+Every router reduces the packet's **TTL** by 1. At 0 the packet is dropped and ICMP "Time Exceeded" is sent. Example question: a packet crossing two routers loses 2 from its TTL.
+
+### Packets and layers
+A packet visits the **network layer at every router and at both hosts**, and the **data link layer at every hop** (each link re-frames it). For source S → router R → destination D: the network layer is visited 3 times and the data link layer 4 times (2 at hosts + 2 at the router).
 
 ```mermaid
 flowchart LR
-  P["3000-byte packet"] --> R["Router (MTU 1500)"]
+  P["4000-byte datagram"] --> R["Router (MTU 1500)"]
   R --> F1["Fragment 1"]
   R --> F2["Fragment 2"]
   R --> F3["Fragment 3"]
@@ -2470,7 +3298,7 @@ flowchart LR
 ```
 The router cuts the big packet into pieces that fit the next link. The destination puts the pieces back together.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/fragmentation-network-layer/*
+*Source (GfG): fragmentation-network-layer, what-is-mtumaximum-transmission-unit, how-mtu-and-mss-affect-networks — https://www.geeksforgeeks.org/computer-networks/fragmentation-network-layer/*
 
 **Previous MCQ questions:**
 - **In the diagram shown below. L1 is an Ethernet LAN and L2 is a Token-Ring LAN. An IP packet originates from sender S and traverses to R, as shown. The link within each ISP, and across two ISPs, are all point to point optical links. The initial value of TTL is 32. The maximum possible value of TTL field when R receives the datagram is-** *[Rupali Bank Ltd…
@@ -2484,33 +3312,42 @@ The router cuts the big packet into pieces that fit the next link. The destinati
 
 ## Satellite Communication (2, 4)
 
-**What is it?** A satellite orbits the Earth and relays radio signals between ground stations. It can cover a huge area, including places where cables are hard to lay.
+### What is it?
+A satellite orbits the Earth and **relays radio signals between ground stations**. It can cover a huge area, including places where cables are hard to lay.
+**Working:** ground station → **uplink** (higher frequency) → satellite **transponder** (receives, amplifies, changes frequency) → **downlink** (lower frequency) → another ground station. Frequencies are in the gigahertz range.
 
-**Working:** ground station → **uplink** → satellite (a **transponder** receives and re-sends on a different frequency) → **downlink** → another ground station.
+### Orbit types (GfG)
 
-**Orbit types**
-
-| Orbit | Height | Delay | Use |
+| Orbit | Altitude | Orbital period | Notes |
 |---|---|---|---|
-| **LEO** (Low Earth Orbit) | 500–1200 km | Very low | Starlink, imaging, some phones |
-| **MEO** (Medium Earth Orbit) | 2000–35,786 km | Medium | GPS, navigation |
-| **GEO** (Geostationary) | ~35,786 km | High (~250 ms one way) | TV broadcast, weather. Looks fixed in the sky |
+| **LEO** (Low Earth Orbit) | 500–1,200 km | 95–120 minutes | Speed 20,000–25,000 km/h; short delay; gives global coverage with many satellites. Sub-types: little LEOs (< 1 GHz), big LEOs (1–3 GHz), broadband LEOs |
+| **MEO** (Medium Earth Orbit) | about 2,000–35,786 km (GfG page: 5,000–12,000 km) | 6–8 hours | **GPS** (about 24 satellites near 18,000 km) for navigation, positioning and timing |
+| **GEO** (Geostationary) | ~35,786 km (about 36,000 km) | 24 hours | Looks **fixed** in the sky; huge coverage; **at least 3 satellites cover the Earth**; used for TV/radio broadcast; long delay (~250 ms one way) |
 
-**Fact:** three GEO satellites can cover almost the whole Earth (each covers about one third).
+### Satellite systems
+- **Iridium:** 66 satellites in 6 orbits at 750 km; handheld phones; satellites talk to each other (inter-satellite links).
+- **Globalstar:** 48 satellites in 6 polar orbits at about 1,400 km; relays through ground stations.
+- **Teledesic:** planned 288 satellites at 1,350 km as "Internet in the sky"; suspended in 2002 for financial reasons.
 
-**Active vs passive satellites**
-- **Active:** has a transponder and power. It receives, amplifies and re-sends the signal. All modern satellites are active.
-- **Passive:** only *reflects* the signal, like a mirror (early Echo balloon).
+### Network elements
+**ISL** (inter-satellite link), **UML** (user mobile link: phone ↔ satellite), **GWL** (gateway link: satellite ↔ Earth station).
 
-**Frequency bands:** C band (4/6 GHz), Ku band (12/14 GHz), Ka band (20/30 GHz). The range 1–30 GHz is called the **microwave** range. Higher bands give more bandwidth but suffer more in heavy rain (*rain fade*).
+### Active vs passive satellites
+- **Active:** has a transponder and power; receives, amplifies and re-sends the signal. All modern satellites.
+- **Passive:** only **reflects** the signal like a mirror (early Echo balloon).
 
-**VSAT (Very Small Aperture Terminal):** a small satellite dish used by banks, ATMs and remote offices for two-way data.
+### Frequency bands
+C band (4/6 GHz), Ku band (12/14 GHz), Ka band (20/30 GHz). The 1–30 GHz range is the **microwave** range. Higher bands give more bandwidth but suffer more **rain fade**.
 
-**Disadvantages:** high delay (especially GEO), high cost, weather effects, needs line of sight to the sky.
+### VSAT
+**Very Small Aperture Terminal:** a small satellite dish for two-way data at banks, ATMs and remote offices.
 
-**Fiber vs satellite for submarine links:** fiber has far more bandwidth, less delay and lower cost. That is why undersea cables carry most international traffic.
+### Advantages and disadvantages
+Advantages: wide coverage, reaches remote areas, fast to deploy for broadcast. Disadvantages: high delay (especially GEO), high cost, weather effects, needs a clear line to the sky.
 
-**GfG extras:** LEO satellites fly at about 500–1200 km, take 95–120 minutes per orbit, and have short delay, low power loss and cheaper launch. MEO runs from 2,000 to 35,786 km; GPS is the standard example. A GEO satellite orbits at 35,786 km with a period equal to Earth's rotation, so it looks fixed in the sky and covers a huge area.
+### Fibre vs satellite for submarine links
+Fibre has far more bandwidth, less delay and lower cost per bit, so undersea fibre cables carry most international traffic.
+**How does a mobile phone work with satellites?** Most mobile networks use towers; only special satellite phones talk to satellites directly.
 
 ```mermaid
 flowchart LR
@@ -2519,7 +3356,7 @@ flowchart LR
 ```
 The ground station sends up on one frequency. The satellite changes the frequency and sends it back down to another station.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/global-mobile-satellite-system/*
+*Source (GfG): global-mobile-satellite-system — https://www.geeksforgeeks.org/computer-networks/global-mobile-satellite-system/*
 
 **Previous MCQ questions:**
 - **VSAT বলতে বুঝায়?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*
@@ -2533,31 +3370,49 @@ The ground station sends up on one frequency. The satellite changes the frequenc
 
 ## Client-Server, Peer-to-Peer & RPC (5, 0)
 
-**What is it?** These are the two main ways applications share work over a network.
+### Client-server model
+A network architecture where **clients send requests** for resources or services and **servers process them and reply**.
+- **Client:** a device or program that asks (Chrome, Firefox, Gmail, Outlook). The client program **starts the conversation, sends requests and shows the results**.
+- **Server:** a system that stores resources, manages data and answers requests (Apache, Nginx, mail server, database server). It **listens continuously** and can serve many clients at once.
+- Flow: Client → Request → Server → Processing → Response → Client.
+- **Centralised management** gives better security and consistency.
+- Uses: web browsing, email, online banking, social media, cloud storage, database applications.
 
-**Client-Server model**
-- **Server:** a powerful program or computer that *provides* a service (web server, file server, database server). It waits for requests.
-- **Client:** a program that *asks* for the service. A web browser is a client.
-- Examples: web browsing, email, banking apps, a database cluster's front-end.
-- Good: central control, easy backup and security. Bad: if the server goes down, service stops; the server can get overloaded.
+**Tiers**
+- **2-tier:** client talks directly to the server (server does processing and storage). Good for small apps; hard to scale.
+- **3-tier:** presentation layer (client UI), application layer (business logic), data layer (database). The client never touches the database directly, which is more secure and scalable.
 
-**Peer-to-Peer (P2P) model**
-- Every computer is both client and server. There is no central server.
-- Examples: BitTorrent, and **Skype** (early Skype used a P2P architecture for conversations).
-- Good: no single point of failure, cheap. Bad: harder to secure and manage.
+**Advantages:** central data management, better security, many users at once, consistent data, easy maintenance (updates on the server). **Limitations:** server is a single point of failure, bottlenecks under heavy load, high infrastructure cost, needs a network, scaling needs load balancing, replication and backup.
+**Cluster:** a group of servers acting as one; a client-server cluster uses a **load balancer** to share requests.
 
-| Point | Client-Server | Peer-to-Peer |
+### Peer-to-peer (P2P)
+No central server. **Every node is both client and server** and shares resources directly. Examples: BitTorrent, and **Skype** (early Skype used a P2P architecture for conversations).
+- Advantages: cheaper, more capacity as nodes join, no single point of failure. Disadvantages: hard to secure and manage, prone to denial-of-service, less stable as it grows.
+
+### Client-server vs peer-to-peer (GfG)
+
+| Point | Client-server | Peer-to-peer |
 |---|---|---|
-| Control | Central server | Shared by all |
+| Roles | Differentiated: specific servers and clients | Not differentiated |
+| Focus | Sharing information | Connectivity |
+| Data storage | Centralised on server | Distributed on peers |
+| Service | Server answers requests | All nodes request and respond |
 | Cost | Higher | Lower |
-| Security | Easier | Harder |
-| Failure risk | Server is a single point | Spread out |
+| Stability | More stable | Less stable as it grows |
+| Best size | Small and large networks | Under 10 computers |
 
-**Client program job:** in a client-server system, the client program *starts* the conversation, sends requests, and shows the results to the user.
-
-**RPC (Remote Procedure Call):** lets a program call a function that runs on *another* computer as if it were local. On the client side, RPC provides a **stub** (a small stand-in function), a separate one for each remote procedure. The stub packs the data, sends it, waits and returns the reply.
-
-**Cluster:** a group of computers working as one system. In a client-server cluster a **load balancer** shares requests among the servers.
+### RPC – Remote Procedure Call
+A protocol that lets a program **run a function on another computer as if it were local**.
+1. The client calls a **local stub** function (looks like a normal call).
+2. The client stub **marshals** (packs) the arguments into bytes.
+3. The request goes over the network (TCP/UDP).
+4. The server stub **unmarshals** (unpacks) the arguments.
+5. The real procedure runs on the server.
+6. The result returns through the same steps in reverse.
+RPC gives the client **a stub for each remote procedure** (a separate one for each procedure).
+**Types:** synchronous (client waits), asynchronous, one-way (fire and forget), callback, batch.
+**Advantages:** simple to use, modular, reusable, hides network complexity. **Drawbacks:** error handling and timeouts, latency, marshalling overhead, security needs.
+Sockets and Winsock are programming interfaces for network software.
 
 ```mermaid
 flowchart LR
@@ -2566,9 +3421,9 @@ flowchart LR
   C3["Client 3"] --> S
   S --> DB["Database"]
 ```
-Many clients send requests to one server. The server answers each and may use a database behind the scenes.
+Many clients send requests to one server. The server answers each one and may use a database behind the scenes.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/what-is-rpc-mechanism-in-distributed-system/*
+*Source (GfG): client-server-model, difference-between-client-server-and-peer-to-peer-network, what-is-rpc-mechanism-in-distributed-system — https://www.geeksforgeeks.org/client-server-model/*
 
 **Previous MCQ questions:**
 - **RPC provides a(an) ________ on the client side, a separate one for each remote procedure.** *[Combined 3 Bank Assistant Programmer 2018 compact it 229 (ET: N/A)]*
@@ -2579,35 +3434,58 @@ Many clients send requests to one server. The server answers each and may use a 
 
 ## SNMP & Network Management (4, 0)
 
-**What is it?** **SNMP (Simple Network Management Protocol)** lets an administrator watch and control network devices such as routers, switches and servers from one place. It works at the Application layer, uses **UDP ports 161 and 162**.
+### What is SNMP?
+**SNMP (Simple Network Management Protocol)** is an Internet-standard, **application-layer** protocol for **managing and monitoring network devices** (routers, switches, servers, printers, firewalls, load balancers) in IP networks. Administrators use it to watch performance, find faults and configure remote devices. It uses **UDP ports 161 (agent) and 162 (traps)**.
 
-**Parts**
-- **Manager (NMS):** the management station (the admin's software).
-- **Agent:** small software inside each device that answers the manager.
-- **MIB (Management Information Base):** a database of device values (traffic, CPU, status). Each item has an **OID**.
+### Components
+- **SNMP Manager (NMS – Network Management Station):** the central system that monitors the network and sends commands to agents.
+- **SNMP Agent:** software on each managed device. It keeps a database of information about the device and answers the manager.
+- **MIB (Management Information Base):** a database (tree) of the resources to manage, made of objects/variables, each with an **OID**. Eight standard MIB groups: System, Interface, Address Translation, IP, UDP, EGP, ICMP, TCP.
 
-**Operations**
-- `GET` — read a value. `SET` — change a value. `TRAP` / `INFORM` — the device sends an alarm on its own.
+### Operations (messages)
+- **GetRequest:** read a value from the agent.
+- **GetNextRequest:** read the next value in a table (when the index is unknown).
+- **SetRequest:** change a value on the agent.
+- **Response:** the reply (also confirms a change).
+- **Trap:** an **unsolicited** alarm the agent sends when a fault happens.
+- **InformRequest:** (from SNMPv2c) a trap that is acknowledged.
 
-**Versions:** v1 (basic), v2c (better, still weak security), **v3** (adds encryption and authentication).
+### Versions
 
-**What it is used for:** watch bandwidth use, find which employee or device uses most traffic, catch failures, and raise alerts. Related tools are **NetFlow/sFlow** (show who is using bandwidth) and **Syslog** (logs).
+| Version | Security | Notes |
+|---|---|---|
+| SNMPv1 | Community strings (like passwords), UDP only | Simple, weak security |
+| SNMPv2c | Community strings, UDP (TCP optional) | Better MIB structure, adds Inform |
+| SNMPv3 | MD5/SHA authentication and DES encryption | Most secure, allows remote configuration |
 
-**Warning:** polling many devices very often, or heavy SNMP traffic, can overload the CPU of a managed device. SNMP is the protocol that can cause CPU overload on a managed device.
+### Advantages
+Easy to implement, agents are widely available, low overhead, extensible, effective manager–agent model.
+### Disadvantages
+Poor scalability, heavy polling traffic, not object-oriented, no standard control definitions, many proprietary MIB extensions. **Too much polling can overload the CPU of a managed device** (a classic exam question).
 
-**SNMP vs SMTP:** SNMP = *management*; SMTP = *sending email*. **Managed switch:** a switch that can be configured and monitored (SNMP, VLANs, port settings). An **unmanaged switch** works out of the box with no control.
+### What it is used for
+Watching bandwidth, finding which user or device uses the most traffic, catching failures early, raising alerts. Related tools: **NetFlow / sFlow** (traffic statistics), **Syslog** (event logs).
 
-**Network management areas (FCAPS):** Fault, Configuration, Accounting, Performance, Security.
+### FCAPS – five areas of network management (ISO)
+1. **Fault management:** log, detect and respond to faults (link, host or router failure). SNMP helps.
+2. **Configuration management:** track devices and their hardware/software settings.
+3. **Accounting management:** specify, log and control user/device access to resources (quotas, usage charging).
+4. **Performance management:** measure, report and control utilisation and throughput of routers and links. SNMP is central.
+5. **Security management:** control access to network resources by policy (key distribution, firewalls).
+
+### Extra points
+- **Managed switch:** a switch that can be configured and monitored (SNMP, VLANs, port settings). An **unmanaged switch** just works with no control.
+- **SNMP vs SMTP:** SNMP = network management; SMTP = sending email.
 
 ```mermaid
 flowchart LR
-  M["SNMP Manager (NMS)"] -->|"GET / SET"| A["Agent in router or switch"]
+  M["SNMP Manager (NMS)"] -->|"GetRequest / SetRequest"| A["Agent in router or switch"]
   A -->|"Response / Trap"| M
   A --- MIB["MIB database"]
 ```
-The manager asks; the agent answers using the MIB. The agent can also raise a trap by itself when something goes wrong.
+The manager asks and the agent answers from its MIB. The agent can also send a trap by itself when something goes wrong.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/simple-network-management-protocol-snmp/*
+*Source (GfG): simple-network-management-protocol-snmp, areas-of-network-management — https://www.geeksforgeeks.org/computer-networks/simple-network-management-protocol-snmp/*
 
 **Previous MCQ questions:**
 - **Which of the standard protocol for network management features?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 206 (ET: AUST)]*
@@ -2617,41 +3495,54 @@ The manager asks; the agent answers using the MIB. The agent can also raise a tr
 
 ## IoT & mmWave (0, 3)
 
-**What is it?** **IoT (Internet of Things)** means everyday objects — sensors, lights, meters, cars, watches — that connect to the Internet and share data without human help.
+### What is IoT?
+The **Internet of Things** is a network of **physical objects embedded with sensors, software and communication technology** that exchange data automatically without human help. It extends Internet connectivity from computers to everyday devices, machines and systems.
 
-**Basic components of IoT**
-1. **Sensors/devices** collect data (temperature, motion).
-2. **Connectivity** sends it (Wi-Fi, Bluetooth, Zigbee, LoRa, cellular).
-3. **Data processing** (cloud or edge) analyses it.
-4. **User interface** shows it or lets you control the device (app, dashboard).
+### Basic components
+1. **IoT devices ("things")**: physical objects that can sense (appliances, machines, vehicles, wearables).
+2. **Sensors and actuators:** sensors collect data (temperature, humidity, motion, sound, pressure, gas, infrared, ultrasonic distance, light, images, gyroscope); actuators turn electrical signals into action (switch on/off, run motors, valves).
+3. **Embedded processing units:** microcontrollers that run the device logic.
+4. **Connectivity modules:** Wi-Fi, Bluetooth, Zigbee, LoRaWAN, cellular, LPWAN.
+5. **IoT gateways:** collect data from many devices, translate protocols and send it to the cloud/edge.
+6. **Cloud or edge platforms:** store and analyse data. **User interface:** dashboards and mobile apps.
 
-**Examples:** smart home, smart meters, farming sensors, wearable health trackers, smart cities.
+### How IoT works (four stages)
+1) Devices **sense** the environment and send the data. 2) The data is **analysed** and rules decide a response. 3) **Actuators act** (motor, switch). 4) The system learns from outside information and improves.
 
-**mmWave (millimetre wave):** radio waves in the **30–300 GHz** range (wavelength 1–10 mm). 5G uses parts of it (24–100 GHz).
-- **Pros:** huge bandwidth, very high speed (multi-Gbps), very low delay.
-- **Cons:** short range, easily blocked by walls, rain and even leaves, so it needs many small cells.
+### IoT architecture (four layers)
+- **Sensing (perception) layer:** sensors, actuators, microcontrollers, RFID tags. Collects raw data and sends it up by wired or wireless links.
+- **Network layer:** carries the data securely to processing platforms; routing, addressing. Technologies: Wi-Fi, Bluetooth, Zigbee, LoRaWAN, Ethernet, satellite, routers and switches.
+- **Data-processing layer:** cleans and formats data, finds patterns and anomalies, stores history. Components: IoT cloud platforms, data lakes/warehouses, stream processing, machine learning. Output: alerts and automation rules.
+- **Application layer:** dashboards, web/mobile apps to monitor and control devices remotely.
 
-**Use of mmWave in IoT**
-- Fast data for dense sensors in factories and smart cities.
-- Precise **radar sensing** (detect motion, gestures, vital signs, distance).
-- Wireless backhaul for small cells.
-- Low interference because it is high-frequency and beams are narrow.
-- Combined with **beamforming** antennas to point signals at devices.
+### Protocols and technologies
+MQTT (publish/subscribe), CoAP (light web-like protocol over UDP), HTTP, TCP/UDP, IPv6 with **6LoWPAN**; RFID and NFC for identification; wireless sensor networks; cloud and big data; **edge and fog computing** (process data near the source to cut delay).
 
-**Challenges:** line-of-sight need, high hardware cost, power use, security of huge numbers of devices.
+### Applications
+Smart homes, smart cities (traffic, waste, lighting), healthcare (remote vital-sign monitoring), industrial IoT (predictive maintenance), agriculture (soil and irrigation), transport and logistics (vehicle tracking).
 
-**GfG extras:** IoT architecture has four layers: sensing, network, data processing and application. Main components: things with sensors and actuators, embedded processors, connectivity modules (Wi-Fi, Bluetooth, cellular, LPWAN) and gateways that translate protocols and forward data to the cloud or edge.
+### Advantages
+Automation and efficiency, real-time monitoring, resource optimisation, data-driven decisions, less downtime.
+### Disadvantages
+Large **attack surface** (weak security, botnets), privacy concerns, dependence on Internet/cloud, interoperability problems between vendors, hard to manage updates, batteries and device life cycles.
+
+### mmWave (millimetre wave) and IoT
+mmWave is radio in the **30–300 GHz** range (wavelength 1–10 mm); 5G uses parts of it (about 24–100 GHz).
+- **Pros:** huge bandwidth, multi-Gbps speed, very low delay.
+- **Cons:** short range, blocked easily by walls, rain and even leaves, so many small cells are needed.
+- **Uses for IoT:** fast data for dense sensors in factories and cities, precise **radar sensing** (motion, gestures, distance, vital signs), wireless backhaul for small cells, narrow beams with little interference (using **beamforming**).
+- **Challenges:** line-of-sight need, hardware cost and power use, securing huge numbers of devices.
 
 ```mermaid
 flowchart LR
-  S["Sensor"] --> G["Gateway"]
-  G --> C["Cloud"]
-  C --> U["User app"]
+  S["Sensor (sensing layer)"] --> G["Gateway (network layer)"]
+  G --> C["Cloud (processing layer)"]
+  C --> U["User app (application layer)"]
   U --> A["Actuator (control)"]
 ```
 A sensor sends data through a gateway to the cloud. The user sees it and can send a command back to a device.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/introduction-to-internet-of-things-iot-set-1/; https://www.geeksforgeeks.org/computer-networks/architecture-of-internet-of-things-iot/*
+*Source (GfG): introduction-to-internet-of-things-iot-set-1, architecture-of-internet-of-things-iot — https://www.geeksforgeeks.org/computer-networks/introduction-to-internet-of-things-iot-set-1/*
 
 **Previous Written questions:**
 - **What is the use of mmWave in IoT?** *[Bangladesh Oil Gas Mineral Corporation (PetroBangla) Assistant Manager (CSE/IT) 31.06.2024 compact it 1454 (ET: BUET)]*
@@ -2660,42 +3551,57 @@ A sensor sends data through a gateway to the cloud. The user sees it and can sen
 
 ## Spread Spectrum & CDMA (0, 3)
 
-**What is it?** **Spread spectrum** spreads a signal over a much wider bandwidth than it needs. This makes it harder to jam, harder to spy on and better against interference. It was first developed for the military.
+### Spread spectrum
+**Spread spectrum** is a wireless technique that **spreads a signal over a much wider bandwidth than it really needs**. It was first developed for the military.
+**Why use it:** more resistance to interference and **jamming**, better privacy and security (hard to intercept), immunity to **multipath** distortion, and it allows many users to share a band.
 
-**Two main techniques**
+### FHSS – Frequency Hopping Spread Spectrum
+The transmitter **rapidly changes its carrier frequency** among many channels. A **pseudo-random code** (known to both ends) chooses the frequency for each hop; a frequency synthesiser makes the carrier.
+- Pros: synchronisation not affected by distance, higher processing gain, less affected by multipath fading, resistant to narrow-band interference. Cons: needs very wide bandwidth (GHz), complex and costly synthesisers.
+- Speed: low, **up to about 3 Mbps**. Modulation: multilevel FSK.
+- Uses: **Bluetooth**, military links, walkie-talkies, WLANs, remote controls.
 
-| Point | **FHSS** (Frequency Hopping) | **DSSS** (Direct Sequence) |
+### DSSS – Direct Sequence Spread Spectrum
+Each data bit is **replaced by `n` bits called chips** using a spreading code (a pseudo-random sequence). The **chip rate** is higher than the data rate (about 11 times in wireless LANs). The data is multiplied by the code to make the spread signal; the receiver multiplies by the same code to recover the data.
+- Pros: best resistance to jamming, better noise performance than FHSS, low interference to others. Cons: lower processing gain than FHSS, synchronisation depends on distance, more affected by multipath fading.
+- Speed: high, **up to about 11 Mbps**. Modulation: BPSK.
+- Uses: **GPS**, **CDMA cellular**, satellite links, wireless sensor networks, 802.11b.
+- **Processing gain** = spread bandwidth ÷ original bandwidth.
+
+### FHSS vs DSSS (GfG)
+
+| Point | FHSS | DSSS |
 |---|---|---|
-| Idea | Carrier *hops* between many frequencies in a secret pattern | Each data bit is multiplied by a fast *chip code*, spreading the signal |
-| Bandwidth use | Uses many narrow channels, one at a time | Uses one wide channel all the time |
-| Used in | Bluetooth, early Wi-Fi | CDMA phones, GPS, 802.11b |
-| Strength | Good against narrow-band interference | Good against noise and gives high resistance to jamming |
+| Idea | Carrier hops in a fixed pattern (hopset) | Signal spread by a chip code |
+| Band | Narrow carrier that switches channels | One wide band |
+| Interference resistance | Higher (hopping makes interception hard) | Lower (wide band) |
+| Multipath fading | Less affected | More affected |
+| Speed | Up to 3 Mbps | Up to 11 Mbps |
+| Modulation | Multilevel FSK | BPSK |
+| Bandwidth efficiency | Generally more efficient | Less efficient |
+| Used in | Bluetooth, military, WLAN | GPS, CDMA, satellite |
 
-**CDMA (Code Division Multiple Access):** many users transmit *at the same time on the same frequency*. Each user has a unique code (like people talking different languages in one room). The receiver uses the matching code to pick out its own signal.
+### CDMA – Code Division Multiple Access
+In CDMA **all stations transmit at the same time over the entire frequency band**. Each user has a **unique code sequence** (like people speaking different languages in one room). The receiver uses the matching code to pick its own signal out.
+- **Compared with FDMA (GfG):** FDMA shares only bandwidth (bands per user, guard bands, low capacity, no codes). CDMA shares bandwidth and time using codewords, supports variable rates easily, has large capacity and is more flexible, but has the near-far problem.
+- **CDMA vs FDMA vs TDMA:** FDMA = frequency slices, TDMA = time slices (needs sync), CDMA = codes (no sync needed, high data rate). CDMA is dominant in modern cellular systems for its capacity.
 
-**Processing gain** = the spread bandwidth ÷ the original bandwidth.
-
-**Limitations of CDMA**
-- **Near-far problem:** a nearby user's strong signal drowns a far user's.
-- **Self-interference:** capacity drops when many users share the codes (need power control).
-- Needs accurate synchronisation and complex hardware.
-- Soft capacity: more users mean worse quality for all.
-- Wide bandwidth is needed.
-
-**Multiple access methods:** FDMA (frequency slices), TDMA (time slices), CDMA (codes).
-
-**GfG extras:** FHSS changes carrier frequency in a pseudo-random pattern known to both ends. DSSS replaces each data bit with `n` chips; the chip rate is the speed of those chips. DSSS handles noise better and supports about 11 Mbps; FHSS supports about 3 Mbps. CDMA gives every user the same band but a different code, and commonly uses DSSS.
+### Limitations of CDMA
+- **Near-far problem:** a nearby user's strong signal drowns a far user's, so careful **power control** is needed.
+- **Complex** hardware and infrastructure.
+- Needs **precise synchronisation**, hard in mobile environments.
+- Soft capacity: more users mean poorer quality for all; wide bandwidth needed.
 
 ```mermaid
 flowchart LR
   D["Data bits"] --> X["Multiply by chip code"]
   X --> W["Wide-band signal"]
-  W --> R["Receiver applies same code"]
+  W --> R["Receiver applies the same code"]
   R --> O["Original data"]
 ```
-The code spreads the signal wide. Only the receiver with the same code can squeeze it back into the original data.
+The code spreads the signal wide. Only a receiver with the same code can squeeze it back into the original data.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/what-is-spread-spectrum/; https://www.geeksforgeeks.org/computer-networks/fhss-vs-dsss/*
+*Source (GfG): what-is-spread-spectrum, fhss-vs-dsss, difference-between-fdma-and-cdma — https://www.geeksforgeeks.org/computer-networks/what-is-spread-spectrum/*
 
 **Previous Written questions:**
 - **What are the limitaions of CDMA?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 675 (ET: N/A)]*
@@ -2704,42 +3610,53 @@ The code spreads the signal wide. Only the receiver with the same code can squee
 
 ## Line Coding & Digital Encoding (1, 2)
 
-**What is it?** Line coding turns digital data (1s and 0s) into a *digital signal* (voltage levels) that can travel on a wire.
+### What is line coding?
+**Line coding is converting digital data into a digital signal** (voltage levels) so it can travel on a wire and the receiver can get the original bits back.
 
-**Goals of a good line code:** no DC component, self-synchronization (clock can be found from the signal), low bandwidth, error detection and noise resistance.
+**Good line code goals:** no DC component, **self-synchronisation** (receiver can find the clock), low bandwidth, error detection, noise resistance. Poor codes suffer from **DC component** and **loss of synchronisation** in long runs of identical bits.
 
-**Main types**
+### Three categories
+**1. Unipolar** – one voltage level. Bit 1 = positive voltage, bit 0 = zero (idle). Problems: DC component and sync loss when the signal stays constant.
 
-| Code | Rule |
-|---|---|
-| **Unipolar NRZ** | 1 = positive voltage, 0 = zero voltage |
-| **NRZ-L** | 1 = one level (e.g. high), 0 = the other level (low). Level = bit |
-| **NRZ-I** | A 1 = *change* of level, a 0 = no change |
-| **RZ** | Signal returns to zero in the middle of each bit |
-| **Manchester** | 0 = high-to-low mid-bit, 1 = low-to-high mid-bit (IEEE 802.3 style). Transition in every bit gives synchronisation |
-| **Differential Manchester** | Always a mid-bit transition. A 0 = also change at start, a 1 = no change at start (Token Ring) |
-| **AMI (Bipolar)** | 0 = zero, 1 = alternating + and − voltage |
+**2. Polar** – two voltage levels (positive and negative); less DC problem.
+- **NRZ-L (Non-Return to Zero – Level):** the **level** gives the bit (e.g. high = 1, low = 0).
+- **NRZ-I (Inverted):** a **transition at the start** of the bit = 1; no transition = 0.
+- **RZ (Return to Zero):** three levels; the signal **returns to zero in the middle** of every bit.
+- **Manchester:** a **mid-bit transition** in every bit. **Low-to-high = 1, high-to-low = 0.** Gives good synchronisation. Used in **IEEE 802.3 Ethernet**. Also used in RFID and NFC. Needs twice the bandwidth of NRZ.
+- **Differential Manchester:** always a mid-bit transition; the bit is decided by the **start of the bit: a transition = 0, no transition = 1**. Used in **IEEE 802.5 Token Ring**; robust against polarity reversal, needs more bandwidth.
 
-**Example:** the string `01001110` in **NRZ-L** (1 = high, 0 = low): low, high, low, low, high, high, high, low.
+**3. Bipolar** – three levels (positive, negative, zero).
+- **AMI (Alternate Mark Inversion):** 0 = zero volts; **1s alternate between positive and negative** voltage, which stops DC build-up.
 
-**Trade-offs:** Manchester is easy to sync but needs *twice* the bandwidth of NRZ. NRZ has long runs of the same bit that lose synchronization.
+### Manchester vs Differential Manchester (GfG)
 
-**Line coding vs modulation:** line coding = digital data → digital signal. Modulation = data → analog carrier wave.
+| Point | Manchester | Differential Manchester |
+|---|---|---|
+| Bit rule | Low→high = 1; high→low = 0 | No transition at start = 1; transition at start = 0 |
+| Synchronisation | Excellent | Slightly less effective |
+| Bandwidth | One mid-bit transition (maybe one at the end) | At least one transition per bit; more bandwidth |
+| Standard | IEEE 802.3 (Ethernet) | IEEE 802.5 (Token Ring) |
 
-**Block coding (4B/5B, 8B/10B):** a helper step that adds extra bits to guarantee enough transitions.
+### Example
+The bit string `01001110` in **NRZ-L** (1 = high, 0 = low): low, high, low, low, high, high, high, low. In **Manchester**, each bit has a mid-bit change, so 0 = high→low and 1 = low→high.
 
-**GfG extras:** NRZ keeps the level steady for the whole bit, so a long run of equal bits loses synchronization. NRZ-I: a transition at the *start* of the bit means 1. Manchester: low-to-high in mid-bit = 1, high-to-low = 0. Differential Manchester: a transition at the start = 0, none = 1. AMI: 0 = zero volts; every 1 flips between positive and negative.
+### Trade-offs
+NRZ is simple but a long run of the same bit loses sync. Manchester is easy to sync but uses twice the bandwidth. AMI avoids DC but a run of zeros can lose sync (fixed by scrambling B8ZS/HDB3, not in GfG).
+**Block coding** (4B/5B, 8B/10B) is a helper step that adds extra bits so there are enough transitions.
+
+### Line coding vs modulation
+Line coding: digital data → digital signal (baseband). Modulation: data → analog carrier wave.
 
 ```mermaid
 flowchart LR
   D["Digital data 01001110"] --> E["Line encoder"]
-  E --> S["Voltage signal on wire"]
+  E --> S["Voltage signal on the wire"]
   S --> DEC["Line decoder"]
   DEC --> O["Digital data"]
 ```
 The encoder maps bits to voltage levels. The decoder at the other end maps the voltages back to bits.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/digital-to-digital-conversion-in-computer-network/; https://www.geeksforgeeks.org/computer-networks/manchester-encoding-in-computer-network/*
+*Source (GfG): digital-to-digital-conversion-in-computer-network, difference-between-manchester-and-differential-manchester-encoding — https://www.geeksforgeeks.org/computer-networks/digital-to-digital-conversion-in-computer-network/*
 
 **Previous MCQ questions:**
 - **A line coding scheme of digital to digital conversion in given below. What is the name of this line coding technique?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 151 (ET: DU)]*
@@ -2750,40 +3667,60 @@ The encoder maps bits to voltage levels. The decoder at the other end maps the v
 
 ## VLAN (1, 2)
 
-**What is it?** A **VLAN (Virtual LAN)** splits one physical switch into several *separate logical networks*. Devices in different VLANs cannot talk to each other directly, even if they plug into the same switch.
+### What is a VLAN?
+A **VLAN (Virtual LAN)** splits one physical switch (or network) into several **separate logical networks**. It is defined by **IEEE 802.1Q** and works at **Layer 2**. Devices in different VLANs cannot talk directly even when plugged into the same switch. Grouping is done in software, without changing cables.
 
-**Why use VLANs?**
-- Isolate departments (HR, Finance, IT) for **security**.
-- Reduce **broadcast traffic** (each VLAN is its own broadcast domain).
-- Easy management: move users by changing a setting, not cables.
-- Save cost: one switch serves many groups.
+### Why use VLANs?
+- **Security:** isolate departments (HR, Finance, IT).
+- **Less broadcast traffic:** each VLAN is its **own broadcast domain**.
+- **Easy management:** move a user by changing a setting, not cables.
+- **Lower cost:** one switch serves many groups.
+- Flexibility: users of one VLAN can sit in different places.
 
-**Types**
-- **Static VLAN (port-based):** the admin assigns each *port* to a VLAN by hand.
-- **Dynamic VLAN:** the VLAN is chosen automatically from the device's MAC address or user login (using a VMPS or RADIUS server).
+### Types of VLAN (GfG)
+- **Default VLAN:** all ports start in it (VLAN 1 on most switches). It cannot be renamed or deleted.
+- **Data VLAN:** carries only user-generated traffic.
+- **Voice VLAN:** high priority for VoIP, for good quality and low latency.
+- **Management VLAN:** for switch administration (monitoring, logging).
+- **Native VLAN:** used on **802.1Q trunk** ports; untagged frames arriving on the trunk go here.
+- **Port-based (static) VLAN:** the admin assigns each **port** to a VLAN by hand.
+- **Dynamic VLAN:** the VLAN is chosen automatically from the device's **MAC address** or user login (VMPS/RADIUS).
+- **Tagged VLAN:** many VLANs share one port by tagging frames with a VLAN ID.
+- **Protocol-based VLAN:** the VLAN is chosen from Layer-3 protocol information (rare).
 
-**Key terms**
-- **Access port:** belongs to one VLAN (for a PC).
-- **Trunk port:** carries traffic for *many* VLANs between switches. It uses **IEEE 802.1Q tagging**, which adds a 4-byte VLAN tag to each frame.
-- **VLAN ID:** 1 – 4094.
-- **Inter-VLAN routing:** for VLANs to talk, you need a router ("router-on-a-stick") or a Layer 3 switch.
+### Ports and trunking
+- **Access port:** belongs to **one** VLAN (used for a PC).
+- **Trunk port:** carries traffic of **many** VLANs between switches, using **IEEE 802.1Q tagging**.
+- **802.1Q:** inserts a **4-byte tag** into the frame and recomputes the FCS; supports up to **4,096 VLANs** (IDs 1–4094). Cisco's older tagging was **ISL**. **VTP** (VLAN Trunking Protocol, Cisco) shares the VLAN list between switches.
 
-**VLAN vs subnet:** a VLAN is a *Layer 2* idea (broadcast domain). A subnet is a *Layer 3* idea (IP range). Usually one VLAN maps to one subnet (e.g. VLAN 10 ↔ 192.168.10.0/24).
+### Inter-VLAN routing
+VLANs cannot reach each other without Layer-3 help: a **router ("router-on-a-stick")** or a **Layer-3 switch**.
 
-**Components needed to create VLANs:** a *managed switch* (an unmanaged switch cannot do VLANs).
+### VLAN vs subnet (GfG)
 
-**GfG extras:** IEEE 802.1Q inserts a 4-byte tag and recomputes the FCS; it supports up to 4,096 VLAN IDs. The **native VLAN** (VLAN 1 by default) carries untagged frames on a trunk. **VTP** (VLAN Trunking Protocol, Cisco) shares VLAN lists between switches. **ISL** is Cisco's older trunk tagging.
+| Point | VLAN | Subnet |
+|---|---|---|
+| Layer | 2 (Data Link) | 3 (Network) |
+| Works with | MAC addresses / switch ports | IP addresses |
+| Configured | On the switch, by port | By IP address and mask |
+| Broadcast domain | Each VLAN has its own | Subnetting shrinks the domain |
+| Location | Can span physical areas | Set by IP assignment |
+| Between them | Needs router / L3 switch | Needs a router |
+Usually one VLAN maps to one subnet (e.g. VLAN 10 ↔ `192.168.10.0/24`).
+
+### To create VLANs you need
+A **managed switch** (an unmanaged switch cannot do VLANs).
 
 ```mermaid
 flowchart TD
   SW["Managed switch"] --> V10["VLAN 10: HR"]
   SW --> V20["VLAN 20: Finance"]
   SW --> V30["VLAN 30: IT"]
-  R["Router / L3 switch"] -.->|"Inter-VLAN routing"| SW
+  R["Router / Layer-3 switch"] -.->|"Inter-VLAN routing"| SW
 ```
 One switch, three separate logical networks. Only the router can pass traffic between them.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/virtual-lan-vlan/; https://www.geeksforgeeks.org/inter-switch-link-isl-ieee-802-1q/*
+*Source (GfG): types-of-virtual-lan-vlan, difference-between-vlan-and-subnet (the main virtual-lan-vlan page could not be fetched; also inter-switch-link-isl-ieee-802-1q seen in search) — https://www.geeksforgeeks.org/computer-networks/types-of-virtual-lan-vlan/*
 
 **Previous MCQ questions:**
 - **Which of the following network components would be used to create VLANs?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*
@@ -2794,33 +3731,44 @@ One switch, three separate logical networks. Only the router can pass traffic be
 
 ## Firewall & Network Security (1, 1)
 
-**What is it?** A **firewall** is a security guard between two networks (e.g. your LAN and the Internet). It allows or blocks traffic based on rules.
+### What is a firewall?
+A **firewall** is a network security system, available as **hardware or software**, that **monitors and controls incoming and outgoing traffic based on predefined rules**. It acts as a digital gatekeeper between a trusted network (your LAN) and an untrusted one (the Internet).
+For every packet it can: **Accept** (allow), **Reject** (block and send an error back) or **Drop** (block silently).
 
-**Types**
-- **Packet-filtering firewall:** checks each packet's IP address, port and protocol. Works at OSI **Layer 3/4** (Network/Transport). Basic and fast.
-- **Stateful inspection firewall:** remembers the state of each connection, so it allows replies to requests you made.
-- **Proxy/application firewall:** works at Layer 7 and understands HTTP, FTP, etc.
-- **Next-Generation Firewall (NGFW):** adds deep packet inspection, intrusion prevention and app control.
+### How it works
+Every packet is compared with the security rules (an **ACL – Access Control List**). Matching traffic passes; suspicious or blacklisted traffic is blocked. Blocked or unusual traffic is **logged** and serious threats can raise alerts.
+**Default policy:** since you cannot write a rule for everything, the firewall needs a default action for unmatched traffic. Best practice: **drop or reject by default, allow only what is needed.**
+Rule example: `allow tcp any → 192.168.1.10 port 443`, then `deny all`.
 
-**Rule example (ACL):** `allow tcp any → 192.168.1.10 port 443`; `deny all`. Default best practice is *deny everything, then allow only what is needed*.
+### Types by filtering method (GfG)
 
-**Firewall vs gateway**
-- **Firewall:** filters traffic for security.
-- **Gateway:** connects *different* networks or protocols and translates between them. A device can be both, but the jobs are different.
+| Type | How it works | Layer | Pros | Cons |
+|---|---|---|---|---|
+| **Packet-filtering** | Checks IP, port and protocol of each packet alone | Network (3) | Very fast, light | Does not inspect data inside, limited threat detection |
+| **Stateful inspection** | Tracks active connections in a **state table** and decides with context | Transport (3–4) | More secure, remembers past traffic | Uses more resources, cannot see application threats |
+| **Proxy (application-level)** | Acts as a **middleman** between user and server; inspects application data; hides the internal network | Application (7) | Deepest filtering, hides internal details | Slower, complex |
+| **Circuit-level gateway** | Validates session set-up (e.g. TCP handshake) without inspecting data | Session (5) | Low overhead | Does not see threats inside packets |
+| **Next-generation firewall (NGFW)** | Combines several methods: intrusion prevention, malware detection, can inspect encrypted traffic | Layers 3–7 | Very strong | Can slow the network, costly |
+| **Web application firewall (WAF)** | Protects web apps from application-layer attacks | 7 | Stops web attacks | Web only |
 
-**Hardware vs software firewall:** a hardware firewall protects the whole network. A software firewall protects one computer.
+**A stateless packet filter** checks each packet alone (fast); **a stateful firewall** (Layers 3 and 4) remembers connection details and spots forged packets.
 
-**DMZ (Demilitarised Zone):** a middle network where public servers (web, mail) sit, so if they are hacked the inner LAN stays safe.
+### Types by placement and form
+- **Network (perimeter) firewall:** protects the whole network at its boundary. **Host-based firewall:** installed on one computer or server. **Internal / distributed firewalls** protect segments or many locations.
+- **Hardware firewall:** a box at the network entry point. **Software firewall:** a program on one machine.
 
-**Cyber threats by OSI layer (examples)**
-- Application: SQL injection, phishing. Presentation: SSL stripping.
-- Session: session hijacking. Transport: SYN flood, port scanning.
-- Network: IP spoofing, ping flood. Data Link: MAC flooding, ARP spoofing.
-- Physical: cable tapping, jamming.
+### Benefits
+Blocks unauthorised access, stops viruses and phishing before they arrive, protects sensitive data, enforces policies (workplace or parental controls), helps spot suspicious internal activity.
+### Limits
+Bad rules can block legitimate work; needs regular updates; cannot stop everything, especially threats hidden in encrypted traffic or application flaws. Complex rule sets are hard to manage.
 
-**SSL/TLS:** protocol that encrypts connections at the Transport/Application boundary; the base of HTTPS.
+### Firewall vs gateway
+Firewall filters traffic for **security**. A gateway connects **different networks/protocols** and translates. One device can do both, but the jobs differ.
 
-**GfG extras:** a *stateless* packet filter checks each packet alone and is very fast. A *stateful* firewall works at Layers 3–4, records connection details (IPs, ports) and spots forged packets. A *proxy firewall* works at the Application layer and can inspect every layer, giving the most secure type of connection.
+### DMZ and threats by OSI layer
+- **DMZ (demilitarised zone):** a middle network where public servers (web, mail) sit, so if they are hacked the inner LAN stays safe.
+- Threat examples by layer: Application – SQL injection, phishing; Presentation – SSL stripping; Session – hijacking; Transport – SYN flood, port scan; Network – IP spoofing, ping flood; Data Link – MAC flooding, ARP spoofing; Physical – cable tapping, jamming.
+- **SSL/TLS:** encrypts connections and is the base of HTTPS. A packet-filtering firewall works at OSI layer 3/4.
 
 ```mermaid
 flowchart LR
@@ -2828,9 +3776,9 @@ flowchart LR
   F --> D["DMZ: web, mail servers"]
   F --> L["Inner LAN"]
 ```
-Every packet from the Internet meets the firewall rules first. Public servers sit in the DMZ, and the private LAN is kept behind.
+Every packet from the Internet meets the firewall rules first. Public servers sit in the DMZ and the private LAN is kept behind.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/introduction-of-firewall-in-computer-network/; https://www.geeksforgeeks.org/computer-networks/types-of-network-firewall/*
+*Source (GfG): introduction-of-firewall-in-computer-network, types-of-network-firewall — https://www.geeksforgeeks.org/computer-networks/introduction-of-firewall-in-computer-network/*
 
 **Previous MCQ questions:**
 - **In Which layer basic packet filtering firewall works of OSI model?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*
@@ -2840,149 +3788,186 @@ Every packet from the Internet meets the firewall rules first. Public servers si
 
 ## Software Defined Networking (SDN) (0, 1)
 
-**What is it?** In a normal network every router and switch has its own brain (control plane) and its own muscle (data plane). **SDN (Software Defined Networking)** separates them. One central **controller** (the brain) tells simple switches (the muscle) what to do.
+### What is SDN?
+**SDN (Software Defined Networking)** is a network management approach that uses **software-based controllers to control network behaviour centrally and dynamically**. It **separates the control plane from the data plane**. Switches become simple forwarding elements that follow the controller's instructions.
 
-**Three layers**
-1. **Application layer:** apps such as load balancers, firewalls or routing logic that use the network.
-2. **Control layer:** the **SDN controller** (e.g. OpenDaylight, ONOS). It has a global view of the network.
-3. **Infrastructure layer:** switches and routers that just forward packets.
+### Control plane vs data plane
+- **Control plane** = the brain. Decides **routing paths and policies** and keeps a **global view** of the network. In SDN this lives in the central **controller**.
+- **Data plane** = the muscle. **Forwards packets** according to given rules and has only a local view. In SDN the switches only forward.
+- In a **traditional network** both planes are inside every device.
 
-**Interfaces**
-- **Northbound API:** controller ↔ applications (usually REST).
-- **Southbound API:** controller ↔ switches. The best known is **OpenFlow**.
+### Three-layer architecture
+1. **Application layer:** network apps such as traffic control, firewall, load balancing, intrusion detection, monitoring. They set policy through **northbound APIs**.
+2. **Control layer:** the **SDN controller** (e.g. OpenDaylight, ONOS). Translates application needs into forwarding rules and knows the whole topology.
+3. **Infrastructure layer:** physical and virtual switches/routers (the data plane).
 
-**How OpenFlow works:** each switch has a **flow table** (match → action). If a packet matches a rule, the action is done (forward, drop, modify). If it does not, the switch asks the controller and the controller installs a new rule.
+### APIs
+- **Northbound API:** applications ↔ controller. Usually **REST**.
+- **Southbound API:** controller ↔ switches. **OpenFlow** is the best known: it lets the controller program the **flow tables** of switches directly.
+- **OpenFlow flow table:** each entry is *match → action*. If a packet matches, the action is applied (forward, drop, modify). If not, the switch asks the controller, which installs a new rule.
 
-**Benefits:** central control and easy management, fast changes from software, better use of links, easy automation, lower cost using simple hardware.
-**Drawbacks:** the controller is a single point of failure and a security target, new skills needed, latency to reach the controller.
+### SDN implementation models
+- **Open SDN:** standard protocols like OpenFlow, vendor-neutral. **API-based SDN:** REST, gRPC or NETCONF. **Overlay SDN:** virtual networks over existing hardware using **VXLAN, NVGRE or GRE**. **Hybrid SDN:** mix of traditional and SDN devices for gradual migration.
 
-**Traditional vs SDN**
+### SDN vs traditional network
 
 | Point | Traditional | SDN |
 |---|---|---|
-| Control | In each device | Centralised controller |
-| Config | Device by device | One place, by software |
-| Flexibility | Low | High |
+| Control | In every device | Central controller |
+| Configuration | Device by device (CLI) | Automated, central (APIs) |
+| Scalability | Limited by devices | Central control of many devices |
+| New services | Hardware upgrades | Software deployment, cheaper |
+| Vendors | Hard interoperability | Vendor-neutral protocols |
+| Fault recovery | Slow, per device | Controller reroutes traffic quickly |
+
+### Advantages
+Centralised control and consistent policy, **automation** (fewer manual errors), **programmability**, flexibility, better scalability, lower cost with commodity hardware, quick fault handling, faster innovation.
+### Challenges
+The **controller is a single point of failure** (needs redundancy), can be a bottleneck, and is a **security target**; migration from old networks is complex; needs new skills.
+
+### Use cases
+Data centres (dynamic provisioning), cloud networking (multi-tenant virtual networks), traffic management (real-time load balancing), network virtualisation, centralised security policy.
+
+**SDN vs NFV:** SDN separates control from forwarding. **NFV** runs network functions (firewall, router) as software. They work well together.
 
 ```mermaid
 flowchart TD
-  APP["Applications"] -->|"Northbound API"| C["SDN Controller"]
+  APP["Applications"] -->|"Northbound API (REST)"| C["SDN Controller"]
   C -->|"Southbound API (OpenFlow)"| S1["Switch 1"]
   C --> S2["Switch 2"]
   C --> S3["Switch 3"]
 ```
 The controller decides. The switches only carry out its rules.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/software-defined-networking/; https://www.geeksforgeeks.org/computer-networks/architecture-of-software-defined-networks-sdn/*
+*Source (GfG): software-defined-networking, architecture-of-software-defined-networks-sdn — https://www.geeksforgeeks.org/computer-networks/software-defined-networking/*
 
 **Previous Written questions:**
 - **What is SDN?** *[IDRA Assistant Network Administrator 2022 compact it 727 (ET: N/A)]*
 
 ## First-Hop Redundancy (VRRP & HSRP) (0, 1)
 
-**What is it?** Hosts in a LAN use one **default gateway** (router) to reach the outside. If that router dies, everyone loses the Internet. **First-hop redundancy protocols** solve this by letting two or more routers share *one virtual IP address*. If the main router fails, the backup takes over at once.
+### Why is it needed?
+Hosts in a LAN use one **default gateway** (a router). If that router fails, all hosts lose access outside the LAN. **First-Hop Redundancy Protocols (FHRP)** remove this **single point of failure**. Two or more routers share a **virtual IP address and a virtual MAC address**. Hosts use the virtual IP as their gateway, so if one router dies another takes over automatically and the hosts do not change any setting.
 
-**VRRP (Virtual Router Redundancy Protocol)**
-- Open standard (IETF, RFC 5798). Works on any vendor's routers.
-- One router is **Master** (active). The others are **Backups**.
-- The group shares a **virtual IP** and a virtual MAC. Hosts use the virtual IP as their gateway.
-- The Master sends **advertisements** (multicast `224.0.0.18`) regularly. If a Backup stops hearing them, it becomes the new Master.
-- The router with the **highest priority** (0–255, default 100) is Master.
+### HSRP – Hot Standby Router Protocol
+- **Cisco proprietary** (RFC 2281), UDP port **1985**.
+- Roles: one **Active** router forwards traffic; one **Standby** router is ready to take over; other routers are in **Listen** state.
+- Hello messages go to multicast **224.0.0.2** every **3 s** (hold time 10 s).
+- **Election:** highest priority (1–255, default 100), then highest interface IP. Preemption is **off by default**.
+- Virtual MAC: `0000.0c07.acXX`.
 
-**HSRP (Hot Standby Router Protocol)**
-- Cisco's own protocol. Works like VRRP with **Active** and **Standby** routers.
-- Uses multicast `224.0.0.2` (v1) with hello packets.
+### VRRP – Virtual Router Redundancy Protocol
+- **Open standard** (RFC 5798). IP **protocol number 112**, multicast **224.0.0.18**.
+- Roles: one **Master** router forwards traffic; all others are **Backup**.
+- The Master sends **advertisements every 1 second**; if backups stop hearing them, a Backup becomes Master.
+- **Election:** highest priority (1–255, default 100), then highest IP. **Preemption is on by default.**
+- The virtual IP can even be the same as a router's real IP. VRRPv2 is IPv4 only; VRRPv3 supports IPv4 and IPv6.
+- Virtual MAC: `0000.5e00.01XX`.
 
-**GLBP** (Cisco) also shares the load between routers.
+### GLBP – Gateway Load Balancing Protocol
+- Cisco proprietary, port 3222, multicast **224.0.0.102**, hello every 3 s.
+- Unlike HSRP and VRRP it does **real load balancing**: all routers in the group can forward traffic (up to 4 **AVFs – Active Virtual Forwarders**). The **AVG (Active Virtual Gateway)** answers ARP requests and gives each AVF its own virtual MAC, so hosts spread over several routers.
+- Load-balancing schemes: round-robin, weighted, host-dependent.
 
-| Point | VRRP | HSRP |
-|---|---|---|
-| Owner | Open standard | Cisco proprietary |
-| Main router | Master | Active |
-| Backup | Backup | Standby |
+### HSRP vs VRRP vs GLBP
 
-**Benefit:** high availability. There is no need to change the gateway setting on any PC when a router fails.
+| Point | HSRP | VRRP | GLBP |
+|---|---|---|---|
+| Standard | Cisco proprietary | Open (RFC 5798) | Cisco proprietary |
+| Roles | Active / Standby | Master / Backup | AVG / AVF / AVS |
+| Multicast | 224.0.0.2 | 224.0.0.18 | 224.0.0.102 |
+| Default preemption | Disabled | Enabled | Disabled |
+| Active forwarders | 1 | 1 | Up to 4 |
+| Load balancing | No | No | Yes |
+| Hello timer | 3 s | 1 s | 3 s |
+| Virtual IP | Separate address | Can equal a real IP | Separate address |
 
-**GfG extras:** VRRP is a network-layer protocol with **IP protocol number 112**. HSRP and GLBP are Cisco-only; VRRP is an open standard. GLBP also shares traffic among the routers. HSRP allows one active router at a time and any number of standby routers.
+**Benefit:** high availability. No PC needs a new gateway setting when a router fails.
 
 ```mermaid
 flowchart TD
   PC["PCs (gateway = virtual IP)"] --> V["Virtual IP 192.168.1.1"]
-  V --> M["Router A (Master)"]
-  V -.-> B["Router B (Backup)"]
+  V --> M["Router A (Master / Active)"]
+  V -.-> B["Router B (Backup / Standby)"]
   M --> I["Internet"]
   B -.-> I
 ```
 PCs always use the virtual IP. Router B silently takes over if Router A stops answering.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/firsthop-redundancy-protocol/; https://www.geeksforgeeks.org/computer-networks/hsrp-vs-vrrp-vs-glbp-protocols/*
+*Source (GfG): firsthop-redundancy-protocol, hsrp-vs-vrrp-vs-glbp-protocols — https://www.geeksforgeeks.org/computer-networks/firsthop-redundancy-protocol/*
 
 **Previous Written questions:**
 - **State the network protocol of VRRP?** *[DESCO Sub-Assistant Engineer 20.06.2025 compact it 1359 (ET: BUET)]*
 
 ## IPv4 to IPv6 Transition Mechanisms (0, 0)
 
-**What is it?** The world cannot switch to IPv6 in one day. Many networks still run IPv4 only. **Transition mechanisms** let IPv4 and IPv6 live together while the change happens.
+### The problem
+IPv4 and IPv6 **cannot talk to each other directly**, and IPv6 cannot run on IPv4-only hardware. The world cannot switch in one day, so **transition mechanisms** let both live together while networks migrate.
 
-**Three main approaches**
-1. **Dual stack:** each device runs *both* IPv4 and IPv6 at the same time. It uses whichever the other side supports. Simple, but needs both address types.
-2. **Tunneling:** an IPv6 packet is placed *inside* an IPv4 packet to cross an IPv4-only network.
-   - **Manual tunnels (6in4)**, **6to4**, **Teredo** (through NAT), **ISATAP**, **GRE**.
-3. **Translation:** a device converts between IPv4 and IPv6.
-   - **NAT64** with **DNS64:** lets IPv6-only clients reach IPv4 servers.
-   - **NAT-PT** (older, obsolete). **464XLAT:** used on mobile networks.
+### 1. Dual stack
+A device or router runs **both IPv4 and IPv6 at the same time**. A router interface can hold both an IPv4 and an IPv6 address. The host uses whichever version the other side supports.
+- Pros: devices keep their original IP addresses, direct communication with both kinds of hosts, little disruption. Cons: needs dual-capable routers, more complex configuration, needs both address types.
 
-**Header difference to remember:** IPv6 header is a fixed 40 bytes and has no checksum or fragmentation by routers.
+### 2. Tunneling
+**Encapsulating** packets of one version inside packets of the other (usually **IPv6 inside IPv4**) so they can cross an incompatible network. The tunnel entry adds an outer IPv4 header; the exit removes it.
+- Pros: isolated IPv6 networks can communicate across IPv4, uses existing infrastructure. Cons: extra overhead and processing delay.
+- **6to4:** forwards IPv6 over an IPv4 network **without manual tunnel configuration**. 6to4 routers automatically encapsulate and use the prefix **`2002::/16`**. Simple, but needs public IPv4 addresses and struggles with NAT.
+- **Teredo:** gives IPv6 connectivity to hosts **behind an IPv4 NAT**. It wraps IPv6 packets in **UDP** packets; a **Teredo server** helps set up the tunnel and a **Teredo relay** routes the traffic. Good for home networks.
+- **ISATAP (Intra-Site Automatic Tunnel Addressing Protocol):** IPv6-in-IPv4 tunnels **inside one organisation**, letting hosts talk to both IPv6 and IPv4 devices through an ISATAP router. Not for communication between organisations.
+- Also: manual tunnels (6in4) and **GRE** tunnels.
 
-**Comparison**
+### 3. Translation (NAT-PT)
+**NAT Protocol Translation** removes the header of one IP version and adds the other, so each end thinks the other uses its own version. Newer versions: **NAT64 with DNS64** (lets IPv6-only clients reach IPv4 servers) and **464XLAT** (common on mobile networks).
+- Pros: communication without dual stack, networks need little awareness. Cons: header changes can break some applications, needs dedicated translators in the path.
+
+### Comparison
 
 | Method | Idea | Use case |
 |---|---|---|
-| Dual stack | Run both | Preferred when possible |
+| Dual stack | Run both protocols | Best when possible |
 | Tunneling | Wrap IPv6 in IPv4 | Cross IPv4-only links |
-| Translation | Convert packets | IPv6-only ↔ IPv4-only |
+| Translation | Convert packets | IPv6-only ↔ IPv4-only hosts |
 
-**Why it may come in exams:** IPv6 has 13 MCQs and 13 written questions, and one MCQ already asks about encapsulating IPv4 in IPv6 ("tunneling"). A deeper question on transition methods is likely.
+### Useful IPv6 facts for this topic
+IPv6 header: fixed 40 bytes, no checksum, fragmentation only by the sender. IPv6 has 128-bit addresses and needs no NAT. One past MCQ asked for the name of IPv4 packets encapsulated in IPv6 (tunneling).
 
-**GfG extras:** GfG lists dual stack, tunneling (6to4, Teredo for hosts behind an IPv4 NAT, ISATAP inside one organization) and translation (NAT-PT). GRE tunnels can carry the traffic too.
+**Why it may come in exams:** IPv6 already has 13 MCQ and 13 written questions, so the next step is asking *how* the two versions coexist.
 
 ```mermaid
 flowchart LR
   A["IPv6 host"] --> R1["Tunnel entry router"]
-  R1 -->|"IPv6 packet inside IPv4 packet"| I["IPv4-only network"]
+  R1 -->|"IPv6 packet inside an IPv4 packet"| I["IPv4-only network"]
   I --> R2["Tunnel exit router"]
   R2 --> B["IPv6 host"]
 ```
 The IPv6 packet rides inside an IPv4 wrapper across the old network and is unwrapped at the other side.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/transition-from-ipv4-to-ipv6-address/; https://www.geeksforgeeks.org/ipv6-transition-mechanisms/*
+*Source (GfG): transition-from-ipv4-to-ipv6-address, ipv6-transition-mechanisms — https://www.geeksforgeeks.org/transition-from-ipv4-to-ipv6-address/*
 
 ## Network Virtualization & Cloud Networking (0, 0)
 
-**What is it?** **Virtualization** means creating *software versions* of hardware. In networking it means running switches, routers and firewalls as software on ordinary servers, and running many separate virtual networks on the same physical one.
+(Two GfG pages for this topic, *network-functions-virtualization* and *network-virtualization-in-cloud-computing*, could not be opened in full because the fetch was blocked. This note uses the GfG search-result summaries of those pages plus the SDN, VLAN and VPN pages that were read in full.)
 
-**Key ideas**
-- **Virtual machine (VM):** a software computer on a physical host, managed by a **hypervisor** (VMware, KVM, Hyper-V).
-- **Virtual switch (vSwitch):** a software switch that links VMs inside one host.
-- **VXLAN / overlay networks:** wrap Layer 2 frames in UDP packets so virtual networks can stretch across a data center.
-- **NFV (Network Functions Virtualization):** run functions like firewall, router, load balancer as software (VNFs) instead of separate boxes.
-- **VLAN** is a simple older form of network virtualization.
+### What is network virtualization?
+**Network virtualization abstracts networking functions from the underlying hardware**, so **many virtual networks can run on one shared physical network**. Each virtual network behaves as if it had its own switches, routers and firewalls. It is the base of **virtualisation in cloud computing**.
 
-**Cloud models**
-- **IaaS** (raw servers/network), **PaaS** (platform to run apps), **SaaS** (finished apps like Gmail).
-- **Public, private and hybrid cloud.**
+### Key ideas
+- **Virtual machine (VM):** a software computer on a physical host, managed by a **hypervisor** (VMware, KVM, Hyper-V). Containers (Docker, Kubernetes) have their own virtual networks too.
+- **Virtual switch (vSwitch):** software switch connecting the VMs inside one host.
+- **VLAN, VPN** are simple older forms of network virtualisation (a VLAN splits a switch; a VPN builds a private network over a public one).
+- **VXLAN (Virtual Extensible LAN):** wraps Ethernet frames in **UDP** packets and adds a **24-bit segment ID** (about **16 million** networks, versus the 4,096 VLAN limit). It stretches Layer-2 networks across a Layer-3 data centre and separates tenants. Related tunnels: **NVGRE, GRE**.
+- **NFV (Network Functions Virtualization):** run functions such as **routing, switching, firewalls, load balancers, VPNs and intrusion detection as software (VNFs)** on standard servers instead of separate hardware boxes. Three parts: the **virtualised infrastructure** (compute, storage, network, using hypervisors or containers), the **VNFs**, and **management and orchestration**.
+- **SDN vs NFV:** SDN separates control from forwarding. NFV moves the network *functions* to software. They complement each other.
 
-**Cloud networking parts:** **VPC** (Virtual Private Cloud — your own private network inside a public cloud), subnets, security groups (virtual firewalls), virtual routers, gateways, load balancers and **VPN or direct links** to on-premises offices.
+### Cloud networking
+- **Cloud models:** IaaS (raw servers/network), PaaS (platform to run apps), SaaS (finished apps like Gmail); public, private and hybrid clouds.
+- Parts: **VPC** (Virtual Private Cloud – your private network inside a public cloud), subnets, security groups (virtual firewalls), virtual routers, gateways, load balancers, and VPN or direct links to on-premises offices.
+- Uses tunnelling protocols (VXLAN, NVGRE, GRE) to link virtual switches for **multi-tenant** data centres.
 
-**Containers (Docker/Kubernetes)** have their own virtual networks too.
+### Benefits and risks
+Benefits: quick set-up, lower hardware cost, easy scaling, isolation between customers. Risks: misconfiguration, VM escape, attacks through shared hosts, complexity.
 
-**SDN vs NFV:** SDN separates control from forwarding. NFV moves the network *functions* to software. They work well together.
-
-**Benefits:** fast setup, lower hardware cost, easy scaling, isolation between customers. **Risks:** VM escape, misconfiguration, shared-host attacks.
-
-**Why it may come in exams:** cloud, virtualization and SDN are now in the syllabus of bank and BCC IT jobs. Only "What is SDN?" has appeared so far.
-
-**GfG extras:** NFV has three parts: virtualized infrastructure (compute, storage, network), the VNFs, and management/orchestration. **VXLAN** wraps Ethernet frames in UDP packets and adds a 24-bit segment ID, giving about 16 million networks instead of the 4,096 VLAN limit. Related tunnels: NVGRE and GRE.
+**Why it may come in exams:** cloud, virtualisation and SDN are in newer IT syllabi; so far only "What is SDN?" has appeared.
 
 ```mermaid
 flowchart TD
@@ -2990,65 +3975,117 @@ flowchart TD
   HV --> V1["VM 1"]
   HV --> V2["VM 2"]
   HV --> VS["Virtual switch"]
-  VS --> NIC["Physical NIC to network"]
+  VS --> NIC["Physical network card to the real network"]
 ```
-One real server hosts many VMs. A virtual switch links them and connects them to the real network.
+One real server hosts many VMs. A virtual switch links them to each other and to the real network.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/network-functions-virtualization/; https://www.geeksforgeeks.org/computer-networks/network-virtualization-in-cloud-computing/*
+*Source (GfG, partly from search summaries): network-functions-virtualization, network-virtualization-in-cloud-computing, vxlan-vs-nvgre-whats-the-difference — https://www.geeksforgeeks.org/computer-networks/network-functions-virtualization/*
 
 ## VPN & IPsec (0, 0)
 
-**What is it?** A **VPN (Virtual Private Network)** builds a secure, private "tunnel" across the public Internet. Data inside the tunnel is *encrypted*, so outsiders cannot read it. It lets a worker at home use the office network safely, or joins two branch offices.
+### What is a VPN?
+A **Virtual Private Network** creates an **encrypted tunnel** between your device and a VPN server over the Internet, so traffic travels privately and your real IP is hidden.
 
-**Types**
-- **Remote-access VPN:** one user ↔ company network (a laptop with VPN software).
-- **Site-to-site VPN:** office LAN ↔ office LAN through routers/firewalls.
+### How it works (five steps)
+1. **Connection:** the client software authenticates the user and starts a secure session with the VPN server.
+2. **Encryption:** outgoing data is encrypted so eavesdroppers (ISPs, attackers on public Wi-Fi) cannot read it.
+3. **Tunneling:** the encrypted data moves through the tunnel to the VPN server, which uses **its own public IP**, hiding yours.
+4. **Decryption and forwarding:** the server decrypts and sends the data to the target website; replies return through the tunnel.
+5. **Protection:** you get confidentiality, integrity (no tampering) and some anonymity.
 
-**IPsec (Internet Protocol Security)** is the most common VPN suite. It works at Layer 3.
-- **AH (Authentication Header):** proves who sent the packet and that it was not changed. No encryption.
-- **ESP (Encapsulating Security Payload):** encrypts the data *and* can authenticate.
-- **IKE:** the protocol that sets up keys between the two ends.
-- **Modes:** *Transport mode* protects only the data part. *Tunnel mode* wraps and protects the entire original packet (used in VPNs).
+### Types
+- **Remote-access VPN:** one user ↔ company network (remote workers).
+- **Site-to-site VPN:** links two networks (head office ↔ branch) through gateways.
+- **Mobile VPN:** stays connected while a phone switches between Wi-Fi and cellular.
+- **MPLS VPN:** a provider-managed business VPN with traffic priority, usually **without encryption** by default.
 
-**Other VPN protocols:** SSL/TLS VPN (works through a web browser), **OpenVPN**, **WireGuard**, **L2TP/IPsec**, **PPTP** (old and weak), **GRE** (tunnel only, no encryption).
+### VPN protocols
+- **PPTP:** old, fast but weak security. **L2TP/IPsec:** stronger, but double encapsulation reduces speed. **OpenVPN:** open source, SSL/TLS, UDP or TCP, AES-256 or ChaCha20. **IKEv2/IPsec:** fast and reconnects quickly (good for mobiles), supports perfect forward secrecy. **WireGuard:** modern, light, fast. **SSTP:** Microsoft, tunnels over SSL/TLS on TCP **443** so it passes most firewalls. **GRE:** a tunnel without encryption.
 
-**Three goals (CIA):** Confidentiality (encryption), Integrity (no change), Authentication (right person).
+### IPsec (IP Security)
+A set of protocols that protects data on an IP network. It works at the **Network layer**. It authenticates, encrypts and checks integrity.
+- **AH (Authentication Header):** authentication and integrity, **no encryption**.
+- **ESP (Encapsulating Security Payload):** integrity, **encryption**, authentication and anti-replay.
+- **IKE (Internet Key Exchange):** sets up the **Security Association (SA)** and swaps keys. An SA is the agreed set of security parameters.
 
-**Why it may come in exams:** tunneling and "private network on a public network" already appear in questions. The next step is asking how a VPN or IPsec works.
+**Tunnel mode vs transport mode**
 
-**GfG extras:** IPsec setup has two phases. *Phase 1* uses IKE to build a secure channel and swap keys. *Phase 2* (Quick Mode) agrees the Security Associations (SA) that decide how data is protected. **Tunnel mode** encrypts the whole original packet (site-to-site); **transport mode** protects only the data (host-to-host).
+| Point | Tunnel mode | Transport mode |
+|---|---|---|
+| Protects | The **entire original IP packet** (header + data) | Only the **payload** |
+| Header | New outer IP header added | Original header stays |
+| Use | Site-to-site VPN | Host-to-host |
+| IP addresses | Hidden | Visible |
+
+**Working steps:** 1) devices start and negotiate security; 2) IKE creates and shares keys; 3) AH/ESP protect the data; 4) protected data flows in the tunnel; 5) the connection closes.
+**IKE phases:** *Phase 1* builds the IKE tunnel (Main mode – six messages, more secure; Aggressive mode – three messages, faster but less secure). *Phase 2* (Quick mode) negotiates the IPsec SAs and the mode used for the data.
+
+**IPsec pros:** strong cryptography, open standard with wide vendor support, scales well. **Cons:** complex set-up, compatibility problems, encryption slows traffic, needs careful key management, protects only traffic configured for IPsec.
+
+### VPN advantages and disadvantages
+Advantages: privacy, safety on public Wi-Fi, bypass of geo-blocks, less ISP throttling, secure remote work. Disadvantages: slower speed, provider quality varies (weak encryption or logging), some sites block VPNs, complex enterprise set-up, cost of good services.
+The three security goals (**CIA**): Confidentiality, Integrity, Authentication.
+
+**Why it may come in exams:** tunneling and "private network on a public network" already appear in questions; the next step is how a VPN or IPsec works.
 
 ```mermaid
 flowchart LR
-  U["Remote user"] -->|"Encrypted tunnel over Internet"| G["VPN gateway"]
+  U["Remote user"] -->|"Encrypted tunnel over the Internet"| G["VPN gateway"]
   G --> L["Company LAN"]
 ```
-The user's traffic is wrapped and encrypted, travels over the open Internet, and is unwrapped at the company gateway.
+The user's traffic is wrapped and encrypted, crosses the open Internet, and is unwrapped at the company gateway.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/ip-security-ipsec/; https://www.geeksforgeeks.org/computer-networks/what-is-vpn-how-it-works-types-of-vpn/*
+*Source (GfG): what-is-vpn-how-it-works-types-of-vpn, ip-security-ipsec — https://www.geeksforgeeks.org/computer-networks/what-is-vpn-how-it-works-types-of-vpn/*
 
 ## Wireless Security (WEP, WPA2, WPA3) (0, 0)
 
-**What is it?** Wireless signals travel through the air, so anyone nearby can capture them. Wi-Fi security protects the network with **encryption** and **authentication**.
+### Why wireless needs security
+Wi-Fi signals travel through the air, so anyone nearby can capture them. Wi-Fi security uses **encryption** and **authentication**.
 
-| Standard | Year | Encryption | Status |
-|---|---|---|---|
-| **WEP** | 1997 | RC4 with weak 24-bit IV | Broken. Cracked in minutes. Never use |
-| **WPA** | 2003 | TKIP | Better, but old |
-| **WPA2** | 2004 | **AES-CCMP** | Strong. Most common |
-| **WPA3** | 2018 | AES + **SAE** handshake | Strongest. Stops offline password guessing |
+### WEP – Wired Equivalent Privacy
+- Introduced in **1999** (GfG), one of the first Wi-Fi security standards. Uses the **RC4 stream cipher** with a **40-bit or 104-bit key** plus a **24-bit initialisation vector**. Integrity check: **CRC-32**. Authentication: open system or shared key.
+- **Broken:** a 2001 disclosure showed serious design flaws (weak IV, no key management, no replay protection). **Deprecated. Never use it.**
 
-**Modes**
-- **Personal (PSK):** everyone shares one password. For homes.
-- **Enterprise (802.1X):** each user has their own login checked by a **RADIUS** server. For companies.
+### WPA – Wi-Fi Protected Access
+- Made by the **Wi-Fi Alliance** in **2003** (with 802.11i) to replace WEP. Uses **RC4 with TKIP** (Temporal Key Integrity Protocol) and 256-bit keys; **keys change for every packet** (dynamic keying).
+- Adds a **Message Integrity Check (MIC)**, **replay protection** (sequence counter), authentication by **EAP**, **WPA-PSK** or **WPA-Enterprise**, and a **4-way handshake** for key management.
 
-**Common attacks:** eavesdropping, **evil twin** (fake access point with a real-looking name), **deauthentication** attack, **KRACK** (WPA2 handshake attack), password cracking (dictionary), rogue access points.
+### WEP vs WPA (GfG)
 
-**Good practices:** use WPA2/WPA3, long random passphrase, turn off WPS, change default router password, hide or rename SSID (a small help), update firmware, use guest network for visitors, MAC filtering (weak help only).
+| Point | WEP | WPA |
+|---|---|---|
+| Introduced | 1999 | 2003 |
+| Encryption | RC4 | RC4 / TKIP (later AES) |
+| Key size | 40 or 104 bits | 256 bits |
+| Integrity | CRC-32 | MIC |
+| Key management | None | 4-way handshake |
+| Replay attacks | Not protected | Protected |
+| Status | Deprecated | Current standard (then WPA2/3) |
 
-**Why it may come in exams:** Wi-Fi, Bluetooth and mobile networks are among the most repeated topics, but questions so far ask only about speed, range and definitions, not security.
+### WPA2
+Uses **AES (with CCMP)** for encryption and a **4-way handshake** for authentication. Widely supported, but the **KRACK** attack exposed a weakness in the handshake.
 
-**GfG extras:** WEP uses the RC4 stream cipher with 40-bit or 104-bit keys; a 2001 disclosure showed it was broken. WPA came in 2003 with 802.11i and added message-integrity checks. WPA2 adds AES-CCMP and pre-shared keys. WPA3 was announced in January 2018 and uses GCMP.
+### WPA3 (announced January 2018)
+- **SAE (Simultaneous Authentication of Equals):** a stronger handshake than WPA2's 4-way handshake.
+- **Individualised encryption:** each device gets its own keys.
+- **Forward secrecy:** even if a key is broken later, **past traffic cannot be decrypted**.
+- **Dictionary-attack protection:** detects and blocks repeated wrong password attempts.
+- **Wi-Fi Easy Connect** for easier provisioning. Uses GCMP. Needs updated hardware.
+
+| Point | WPA3 | WPA2 |
+|---|---|---|
+| Encryption | Individualised per device | AES |
+| Authentication | SAE | 4-way handshake |
+| Security | Resists modern attacks | Vulnerable (e.g. KRACK) |
+| Status | Gradual adoption | Widely deployed |
+
+### Modes
+**Personal (PSK):** one shared password (homes). **Enterprise (802.1X):** each user has an own login checked by a **RADIUS** server (companies).
+
+### Common attacks and good practice
+Attacks: eavesdropping, **evil twin** (fake access point), deauthentication attack, KRACK, dictionary/password cracking, rogue access points. Practice: use WPA2/WPA3 with a long passphrase, turn off WPS, change default router passwords, update firmware, use a guest network, MAC filtering (weak help only).
+
+**Why it may come in exams:** Wi-Fi questions are common but so far ask only about speed, range and definitions, not security.
 
 ```mermaid
 sequenceDiagram
@@ -3059,32 +4096,45 @@ sequenceDiagram
   C->>AP: Password proof (handshake)
   AP->>C: Keys agreed, encrypted link starts
 ```
-After the handshake, both sides hold the same key and all data over the air is encrypted.
+After the handshake both sides hold the same key and all data over the air is encrypted.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/difference-between-wep-and-wpa/; https://www.geeksforgeeks.org/computer-networks/what-is-wpa3-vs-wpa2/*
+*Source (GfG): difference-between-wep-and-wpa, what-is-wpa3-vs-wpa2 — https://www.geeksforgeeks.org/computer-networks/difference-between-wep-and-wpa/*
 
 ## Spanning Tree Protocol (STP) (0, 0)
 
-**What is it?** If you connect switches in a loop (for backup), a broadcast frame can circle forever. This is a **broadcast storm** and can crash the network. **STP (Spanning Tree Protocol, IEEE 802.1D)** keeps the backup links but *blocks* some ports so that the network has no loops. If a working link fails, a blocked port opens.
+### The problem
+When switches are joined with **redundant links** for backup, frames can circle forever. A **broadcast frame** multiplies and eats all bandwidth. This is a **broadcast storm** and can crash the network.
 
-**How it works**
-1. Switches elect one **Root Bridge** — the switch with the *lowest Bridge ID* (priority + MAC address).
-2. Every other switch finds its **best path (lowest cost) to the root**. The port on that path is the **Root Port**.
-3. On each segment, one port is the **Designated Port** (forwards traffic).
-4. All other ports go to **Blocking** state.
+### What STP does
+**STP (Spanning Tree Protocol, IEEE 802.1D)** keeps the redundant links but puts some switch ports in **blocking state** so the network becomes a loop-free **tree**. If an active link fails, STP recalculates and unblocks a port. (The word "Bridge" is still used because STP came before switches.)
 
-**Port states:** Blocking → Listening → Learning → Forwarding (plus Disabled). Old STP takes 30–50 seconds to converge.
+### Key terms
+- **Bridge ID (BID):** 8 bytes = **2-byte priority + 6-byte MAC address**. Lowest BID wins. If priorities tie, the lower MAC wins.
+- **Path cost:** a number per link based on speed; **faster link = lower cost**.
+- **BPDU (Bridge Protocol Data Unit):** the message switches exchange; the usual one is the **Hello BPDU**, carrying cost and BID.
 
-**Versions**
-- **STP** (802.1D): slow.
-- **RSTP** (802.1w, Rapid STP): converges in a few seconds.
-- **MSTP** (802.1s): one tree for many VLANs. **PVST+**: Cisco, one tree per VLAN.
+### How STP works (three steps)
+1. **Elect the root bridge:** every switch first thinks it is the root; the one with the **lowest BID** wins. **All ports on the root switch forward.**
+2. **Choose root ports:** every other switch picks its **root port** = the port with the **lowest path cost to the root**. It forwards.
+3. **Choose designated ports:** on each segment the switch with the lowest root cost gets the **designated port**, which forwards. **All remaining working ports are blocked** (alternate ports).
 
-**Related tools:** **BPDU** = the messages switches send to build the tree. **PortFast** = skip the delay on ports with PCs. **BPDU Guard** = shut a port if it hears a BPDU.
+### Port states
+**Blocking → Listening → Learning → Forwarding** (and Disabled). Classic STP needs up to about 30–50 seconds to converge (GfG: up to 32 s).
 
-**Why it may come in exams:** loops, redundancy and switch topics are common. STP has already appeared as a passing mention in one question about congestion, so a direct question is plausible.
+### Types of STP (GfG)
 
-**GfG extras:** the **Bridge ID is 8 bytes** (2-byte priority + 6-byte base MAC); lowest ID wins, and a tie on priority is broken by the lower MAC. Every port on the root bridge is a designated port. An **alternate port** is a backup that stays in blocking state.
+| Protocol | Standard | Root bridges | Speed | Load balancing |
+|---|---|---|---|---|
+| STP | IEEE 802.1D | 1 per network | Slowest | No |
+| RSTP (Rapid) | IEEE 802.1w | 1 per network | Fast | No |
+| PVST+ | Cisco | 1 per VLAN | Slow (~50 s) | Yes |
+| RPVST+ | Cisco (802.1w based) | 1 per VLAN | Fast | Yes |
+| MSTP | IEEE 802.1s | 1 per VLAN group | Fast | Yes |
+
+Pros/cons: classic STP is light and widely supported but has no load balancing; RSTP recovers faster but needs more CPU; PVST+/RPVST+ optimise each VLAN but need more resources and are Cisco-only; MSTP groups VLANs (fewer instances) but is harder to set up.
+**Helpers:** **PortFast** (skip the delay on ports with PCs), **BPDU Guard** (shut a port that hears a BPDU).
+
+**Why it may come in exams:** loops, redundancy and switch topics are common; STP appeared as a passing mention in one congestion question, so a direct question is plausible.
 
 ```mermaid
 flowchart TD
@@ -3092,33 +4142,46 @@ flowchart TD
   R --> B["SW3 (forwarding)"]
   A -.->|"Blocked port"| B
 ```
-The link between SW2 and SW3 would make a loop, so STP blocks one end of it. It wakes up only if another link fails.
+The link between SW2 and SW3 would make a loop, so STP blocks one end. It opens again only if another link fails.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/root-bridge-election-in-spanning-tree-protocol/; https://www.geeksforgeeks.org/computer-networks/spanning-tree-port-states/*
+*Source (GfG): working-of-spanning-tree-protocol-stp, types-of-spanning-tree-protocol-stp — https://www.geeksforgeeks.org/working-of-spanning-tree-protocol-stp/*
 
 ## Quality of Service (QoS) & Traffic Shaping (0, 0)
 
-**What is it?** Networks carry many kinds of traffic at once. A voice call needs low delay. A file download needs speed. **QoS (Quality of Service)** gives important traffic priority, so calls do not break up when someone downloads a big file.
+### Why QoS?
+Networks carry many kinds of traffic at once. A voice call needs low delay; a file download needs speed. **QoS (Quality of Service)** is a management technique that **prioritises important traffic** so latency-sensitive applications (VoIP, video streaming, gaming) stay reliable.
+**QoS measures:** bandwidth, delay (latency), **jitter** (variation of delay) and packet loss.
 
-**QoS measures**
-- **Bandwidth**, **delay (latency)**, **jitter** (change in delay), **packet loss**.
+### Congestion and traffic shaping
+**Congestion** = too much data at once causing delay, loss or collapse. **Traffic shaping** controls the **amount and rate** of traffic sent into the network. The two main shaping techniques are the leaky bucket and the token bucket.
 
-**Traffic needs**
-- Voice/video: low delay, low jitter, some loss is OK.
-- Email/file transfer: no loss, delay is not important.
+### Leaky bucket
+Data enters a fixed-size buffer (bucket) and is released at a **constant rate**. Excess is discarded when the bucket overflows. It turns bursty input into a smooth output.
+- **Steps (variable-size packets):** at every clock tick set a counter to the capacity; while the counter is bigger than the next packet, send it and subtract its size; wait for the next tick.
+- **Example:** capacity 1000 with packets 200, 400, 450: send 200 (800 left), send 400 (400 left); 400 < 450 so wait for the next tick.
+- Pros: smooth predictable flow, simple. Cons: handles bursts badly, loses packets when full, **wastes bandwidth** when traffic is low.
+- Used in router traffic shaping, QoS bandwidth control, VoIP, streaming, ATM networks.
 
-**Tools**
-- **Classification and marking:** label packets with a class (DSCP field in the IP header, or CoS in Ethernet).
-- **Queuing:** FIFO, priority queuing, **weighted fair queuing**, **Low Latency Queuing** (a strict-priority queue for voice).
-- **Traffic shaping:** smooth bursts by *buffering* excess packets. **Policing:** drops or re-marks excess.
-- **Leaky bucket:** output at a steady rate, whatever the input. **Token bucket:** allows short bursts up to a limit.
+### Token bucket
+**Tokens are added at a constant rate `r`** up to a maximum `B`. A packet can be sent only if a token is available (it uses one). During idle time tokens pile up, so a **burst** can be sent quickly, then the rate falls back to `r`.
+- **Example:** `r = 5 Mbps`, `B = 10 MB`: the sender can burst up to 10 MB immediately, then continues at 5 Mbps.
+- Pros: allows bursts while keeping the average rate under control, tunable, widely used in QoS. Cons: does not guarantee zero loss under heavy congestion; needs careful tuning.
+
+| Point | Leaky bucket | Token bucket |
+|---|---|---|
+| Output | Constant rate | Allows bursts |
+| When full | Discards packets | Delays or drops if no tokens |
+| Flexibility | Rigid | Flexible |
+
+### Other QoS tools
+- **Classification and marking:** label packets with a class (DSCP in the IP header, CoS in Ethernet).
+- **Queuing:** FIFO, priority queuing, weighted fair queuing, low-latency queuing (strict priority for voice).
+- **Policing:** drops or re-marks traffic above a limit (shaping buffers it instead).
 - **Congestion avoidance:** **RED** (Random Early Detection) drops a few packets early to warn TCP.
+- **Models:** best effort (no guarantee), **IntServ** (reserve resources per flow with RSVP), **DiffServ** (class-based, scalable).
+- Voice/video need low delay and jitter; email and file transfer need no loss but can wait.
 
-**Models:** **Best effort** (no guarantee), **IntServ** (reserve per flow using RSVP), **DiffServ** (class-based, scalable).
-
-**Why it may come in exams:** delay, jitter, VoIP and congestion control questions already appear. QoS is the next logical step.
-
-**GfG extras:** *Leaky bucket* releases packets at a fixed rate through a FIFO buffer and drops overflow. *Token bucket* fills a bucket with tokens at a fixed rate and lets bursts go out while the average stays within the limit; it is the more flexible one.
+**Why it may come in exams:** delay, jitter, VoIP and congestion-control questions already appear.
 
 ```mermaid
 flowchart LR
@@ -3129,110 +4192,140 @@ flowchart LR
   Q2 --> S
   S --> O["Outgoing link"]
 ```
-Voice packets are sorted into a fast queue and served first. Normal data waits its turn.
+Voice packets go into a fast queue and are served first. Normal data waits its turn.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/leaky-bucket-algorithm/; https://www.geeksforgeeks.org/token-bucket-algorithm/*
+*Source (GfG): leaky-bucket-algorithm, token-bucket-algorithm, congestion-control-in-computer-networks — https://www.geeksforgeeks.org/computer-networks/leaky-bucket-algorithm/*
 
 ## 5G Architecture, Network Slicing & Edge Computing (0, 0)
 
-**What is it?** 5G is more than a faster 4G. It is a flexible network that serves three very different needs.
+### 5G basics
+5G is more than a faster 4G. GfG quotes **peak speeds up to 20 Gbps** and average speeds above 100 Mbps (4G max about 1 Gbps), with latency as low as about 1 ms. It uses **OFDM**, **C-RAN** (cloud radio access network) and a **software-based, cloud-built core**.
 
-**Three service types**
-- **eMBB (enhanced Mobile Broadband):** very high speed for video and downloads (GfG quotes peak speeds up to 20 Gbps and average speeds above 100 Mbps, against 4G's 1 Gbps maximum).
-- **URLLC (Ultra-Reliable Low-Latency Communication):** about 1 ms delay. For self-driving cars, remote surgery, factory robots.
-- **mMTC (massive Machine-Type Communication):** up to 1 million devices per km². For IoT sensors.
+### Core network functions (service-based architecture)
+**UDM/UDR** (user data), **AUSF** (authentication), **PCF** (policy rules), **NRF** (directory to find functions), **NSSF** (manages network slicing), **NWDAF** (analytics). Other parts: **UE** (phone), **gNB** (5G base station), **NG-RAN** (radio network), **AMF** (access and mobility), **SMF** (sessions), **UPF** (user data path). **NSA** mode runs 5G radio on a 4G core; **SA** mode is full 5G.
 
-**Key technologies**
-- **New spectrum:** low band (wide coverage), mid band (balance), and **mmWave** (very fast, short range).
-- **Massive MIMO and beamforming:** many antennas that aim signals at each user.
-- **Small cells:** many tiny base stations for dense areas.
-- **Network slicing:** one physical network is cut into several *virtual networks* (slices), each tuned for a purpose (a slice for hospitals, a slice for video, a slice for IoT).
-- **Edge computing (MEC):** small data centers near the towers so data does not travel to a far cloud. This cuts delay.
-- **Cloud-native core (5GC):** runs as software using NFV and SDN ideas.
+### Network slicing
+A **single physical network is divided into several virtual slices**, each tuned for specific **bandwidth, latency and reliability**.
+**How it works (three phases):**
+1. **Slice creation and planning:** decide the purpose and needs (bandwidth, latency, reliability, security).
+2. **Resource allocation:** assign compute, spectrum and virtual network functions to each slice.
+3. **Isolation and independent management:** each slice has its own control and management, so a problem in one slice does not hurt the others.
 
-**Architecture parts:** UE (phone), **gNB** (5G base station), **NG-RAN** (radio network) and **5G Core** with functions like AMF (access and mobility), SMF (sessions), UPF (user data path).
+**Three slice categories**
+- **eMBB (enhanced Mobile Broadband):** very high data rates, stable fast Internet – HD video, VR, cloud services.
+- **URLLC (Ultra-Reliable Low-Latency Communication):** extremely low delay and high reliability – autonomous cars, industrial automation, remote surgery, telemedicine.
+- **mMTC (massive Machine-Type Communication):** a huge number of IoT devices at once – smart cities, smart farming.
 
-**Modes:** **NSA** (Non-Standalone: 5G radio on the 4G core) and **SA** (Standalone: full 5G).
+**Use cases:** smart-city traffic control and lighting, autonomous vehicles (dedicated low-latency resources), Industry 4.0 smart factories.
+**Benefits:** customised resources, better QoS, **multi-tenant** sharing with secure isolation, lower cost, dynamic scaling, contained security incidents.
+**Challenges:** operational complexity and extra signalling, resource competition between slices, interoperability and isolation risks, high upfront investment.
 
-**Compared to 4G:** speed 10–100× faster, latency ~10 ms → ~1 ms, device density ~10× more.
+### Edge computing (MEC)
+**Multi-access Edge Computing** puts computing **close to the user or tower** instead of a far-away cloud. It processes data near where it is created, giving ultra-low latency for critical and interactive applications.
 
-**Why it may come in exams:** 5G already appears in MCQ and written questions (launch year, disadvantages, 4G vs 5G). Slicing and edge computing are the modern next-level questions.
+### Other 5G technologies
+New spectrum (low, mid and **mmWave** bands), **massive MIMO and beamforming**, and many **small cells**.
 
-**GfG extras:** network slicing splits one physical network into several virtual slices, each tuned for bandwidth, latency or reliability. Multi-access Edge Computing (MEC) puts computing near the user for ultra-low delay. GfG's 5G overview quotes speeds up to 10–12 Gbps and latency as low as 1 ms.
+**Why it may come in exams:** 5G already appears in MCQ and written questions (launch year, disadvantages, 4G vs 5G); slicing and edge computing are the next-level questions.
 
 ```mermaid
 flowchart TD
   U["Devices (phone, car, sensor)"] --> G["gNB base station"]
   G --> E["Edge computing (MEC)"]
   G --> C["5G Core"]
-  C --> S1["Slice: video"]
-  C --> S2["Slice: IoT"]
-  C --> S3["Slice: critical (URLLC)"]
+  C --> S1["Slice: eMBB (video)"]
+  C --> S2["Slice: mMTC (IoT)"]
+  C --> S3["Slice: URLLC (critical)"]
 ```
-The same core network is split into slices, each tuned to a different need. Edge servers near the tower cut the delay.
+The same core network is cut into slices, each tuned to a different need. Edge servers near the tower cut the delay.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/network-slicing-in-5g-networks/; https://www.geeksforgeeks.org/computer-networks/5g-network-architecture/*
+*Source (GfG): network-slicing-in-5g-networks, 5g-network-architecture — https://www.geeksforgeeks.org/computer-networks/network-slicing-in-5g-networks/*
 
 ## MPLS (Multiprotocol Label Switching) (0, 0)
 
-**What is it?** In normal IP routing, every router reads the destination IP and searches a big table. **MPLS** speeds this up. The first router puts a short **label** on the packet. Later routers just read the label and swap it. No slow IP lookups. MPLS is called a "Layer 2.5" protocol because it sits between Layer 2 and Layer 3.
+### What is MPLS?
+**MPLS** is a modern packet-forwarding method. Instead of making each router search a big Layer-3 routing table for every packet, MPLS gives packets a **short fixed-length label** and routers forward by the label. Labels create **pre-defined paths** through the network, which gives faster delivery, better QoS, easier traffic engineering and VPN support. MPLS sits **between Layer 2 and Layer 3**, so it is called a **"Layer 2.5" protocol**. It is "multi-protocol" because it can carry many network protocols.
 
-**Terms**
-- **LER (Label Edge Router):** at the edge. Adds (push) or removes (pop) the label.
-- **LSR (Label Switch Router):** in the middle. Swaps labels.
-- **LSP (Label Switched Path):** the one-way path a labelled packet follows.
-- **FEC (Forwarding Equivalence Class):** a group of packets that get the same treatment.
-- **LDP:** protocol that shares labels between routers.
-- **Label:** 20 bits, in a 32-bit shim header (label, class of service, bottom-of-stack, TTL).
+### MPLS header (32 bits)
+Inserted between the Layer-2 and Layer-3 headers:
+- **Label (20 bits):** the identifier for forwarding (0 to 2²⁰ − 1).
+- **EXP (3 bits):** used for QoS/priority.
+- **S – Bottom of Stack (1 bit):** 1 means this is the last label. Labels can be **stacked** for hierarchical routing.
+- **TTL (8 bits):** decremented at each hop; stops endless loops.
 
-**Uses**
-- **Fast forwarding** and **traffic engineering** (steer traffic away from busy links).
-- **MPLS VPN:** ISPs sell private business networks, keeping customers apart.
-- **QoS** support for voice and video.
-- Fast reroute if a link breaks.
+### Router types
+- **CE (Customer Edge) router:** at the customer's border, talks to the provider.
+- **PE (Provider Edge) router:** at the edge of the provider network; **adds and removes labels**.
+- **LSR (Label Switch Router):** inside the core; understands and switches labels. **Ingress LSR** = entry, **Intermediate LSR** = core, **Egress LSR** = exit.
+- Other terms: **LSP** (Label Switched Path – the one-way path a packet follows), **FEC** (Forwarding Equivalence Class – packets treated alike), **LFIB** (label forwarding table).
 
-**MPLS vs Internet VPN:** MPLS is private, stable and comes with guaranteed service but costs more. An Internet VPN is cheaper but has no guarantee.
+### Three label operations
+- **Push:** add a label. **Swap:** replace a label with a new one. **Pop:** remove the label.
 
-**Why it may come in exams:** WAN technologies (SONET, ATM, WDM, VoIP) are already asked. MPLS is the modern WAN core and is a natural addition.
+### Forwarding process
+1. **Ingress (Push):** the CE sends an IP packet to the PE (ingress LSR); the PE picks a label from the destination and adds the MPLS header.
+2. **Core (Swap):** intermediate LSRs look only at the label in their **LFIB**, swap it, and forward.
+3. **Egress (Pop):** the egress PE removes the header and hands the original IP packet to the destination CE.
+Labels are shared between routers using the **Label Distribution Protocol (LDP)**.
 
-**GfG extras:** the MPLS header is 32 bits, placed between the Layer 2 and Layer 3 headers. Actions: **push** (add), **pop** (remove) and **swap** (replace) a label. The Provider Edge (PE) router adds and removes labels; the Label Switch Router (LSR) in the core only swaps them.
+### MPLS VPN
+MPLS separates customers' traffic with separate **label-switched paths**, similar to a VPN but **without encryption**. A normal VPN encrypts data; MPLS isolates it by paths.
+
+### Advantages
+Faster label-based forwarding, supports multiple protocols, **traffic engineering** (steer traffic away from busy links), QoS, scalable Layer-3 VPNs, loop prevention by TTL, fast reroute.
+### Disadvantages
+Higher cost than plain IP routing, complex configuration and management, weaker security than an encrypted VPN, not suitable for small networks.
+
+**MPLS vs Internet VPN:** MPLS is private, stable, with guaranteed service but costs more; an Internet VPN is cheaper with no guarantee.
+
+**Why it may come in exams:** WAN technologies (SONET, ATM, WDM, VoIP) are already asked; MPLS is the modern WAN core.
 
 ```mermaid
 flowchart LR
-  A["Source"] --> E1["LER: push label 20"]
+  A["Source"] --> E1["Ingress PE: push label 20"]
   E1 --> L1["LSR: swap 20 to 35"]
   L1 --> L2["LSR: swap 35 to 47"]
-  L2 --> E2["LER: pop label"]
+  L2 --> E2["Egress PE: pop label"]
   E2 --> B["Destination"]
 ```
 The label is added once at the entrance, swapped at each hop and removed at the exit.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/multi-protocol-label-switching-mpls/*
+*Source (GfG): multi-protocol-label-switching-mpls — https://www.geeksforgeeks.org/computer-networks/multi-protocol-label-switching-mpls/*
 
 ## Load Balancing, Proxy & CDN (0, 0)
 
-**What is it?** Popular websites cannot run on one server. These tools share work across many servers and bring content closer to users.
+### Load balancer
+A **load balancer** is a networking device or software that **distributes incoming traffic among several servers**. Goals: **high availability**, efficient use of servers and high performance. It prevents one server from overloading and crashing.
+- **Algorithms:** round robin (take turns), least connections, IP hash, weighted.
+- **Layer 4 balancer:** uses IP and port. **Layer 7 balancer:** reads HTTP content (URL, cookies).
+- **Health checks:** stop sending traffic to a dead server. Also does SSL termination.
+- Examples: HAProxy, AWS ELB, F5 BIG-IP. Used in clouds, data centres and large web applications.
 
-**Load balancer:** sits in front of a group of servers and spreads incoming requests among them.
-- **Methods:** round robin (take turns), least connections, IP hash, weighted.
-- **Layer 4 balancer:** uses IP and port. **Layer 7 balancer:** reads the HTTP content (URL, cookies).
-- **Health checks:** it stops sending traffic to a dead server.
-- **Benefits:** speed, no single point of failure, easy scaling.
+### Reverse proxy
+A **reverse proxy** sits between clients and **back-end servers** and forwards requests by rules. Uses: **security** (filters malicious traffic, hides servers), **caching** static content (images, CSS, JavaScript), **SSL/TLS termination**, performance.
+A **forward proxy** sits in front of *users*: hides user IPs, caches pages, filters websites.
 
-**Proxy server**
-- **Forward proxy:** sits in front of *users*. Hides their IPs, caches pages, filters sites.
-- **Reverse proxy:** sits in front of *servers*. Protects them, balances load, handles SSL.
-- **Transparent proxy:** users do not know it is there.
+| Point | Reverse proxy | Load balancer |
+|---|---|---|
+| Main goal | Security, performance, caching | Traffic distribution, high availability |
+| Caching | Yes | Usually no |
+| SSL termination | Yes | Yes |
+| Request handling | Routes to the right server | Spreads over many servers |
+| Examples | Apache HTTP Server, HAProxy | HAProxy, AWS ELB, F5 BIG-IP |
 
-**CDN (Content Delivery Network):** a worldwide network of **edge servers** that keep copies of popular files (images, videos, scripts). A user is served from the *nearest* edge server. This makes pages faster, saves bandwidth and helps handle attacks (DDoS). Examples: Cloudflare, Akamai.
+### CDN – Content Delivery Network
+A **CDN** is a **distributed network of servers** that improves speed, availability, scalability and reliability of content delivery. **Edge servers** near users cache and serve content.
+**How it works:** 1) user requests content; 2) the CDN finds the user's location; 3) the request goes to the **nearest edge server**; 4) if cached there, it is delivered at once; 5) if not, the edge server fetches it from the **origin server**, stores it and delivers it; 6) later requests are served from the cache.
+- **Components:** edge servers, origin servers, distribution nodes, a control plane (caching, routing, balancing).
+- **Benefits:** faster delivery, better performance, scalability for traffic spikes, redundancy, lower bandwidth cost, security (DDoS protection, encryption).
+- **Types:** public (Cloudflare, Akamai, CloudFront), private (Google Cloud CDN, Netflix Open Connect), P2P, hybrid; **push** CDNs (content uploaded in advance) and **pull** CDNs (fetched on demand).
+- Users: Netflix, YouTube, Amazon, games, software downloads. **Drawbacks:** cost, need for expertise, careful security set-up.
+- A load balancer works at the application/network layer; a CDN works at the content layer.
 
-**Web caching:** the same idea at a smaller scale. Store a copy so you do not fetch it again.
+### Web caching and clustering
+**Web caching** stores a copy of popular pages closer to the user (proxy servers and CDNs do this). **Clustering** = a group of servers acting as one system for speed or backup.
 
-**Clustering:** a group of servers working as one system for speed or backup.
-
-**Why it may come in exams:** proxy servers, web caching and clustering have already appeared as one-liners. These topics tie them together.
-
-**GfG extras:** a load balancer spreads incoming traffic among servers for high availability and best use of servers. A reverse proxy takes requests for the back-end servers and forwards them by rule. A CDN caches content on edge servers close to users to cut delay. A load balancer works at the application or network layer; a CDN works at the content layer.
+**Why it may come in exams:** proxy servers, web caching and clustering have already appeared as one-liners.
 
 ```mermaid
 flowchart LR
@@ -3243,31 +4336,28 @@ flowchart LR
 ```
 The balancer hands each request to a healthy server so no single server is overloaded.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/system-design/reverse-proxy-vs-load-balancer/; https://www.geeksforgeeks.org/computer-networks/what-is-a-reverse-proxy/*
+*Source (GfG): reverse-proxy-vs-load-balancer, what-is-content-delivery-networkcdn-in-system-design, what-is-a-reverse-proxy — https://www.geeksforgeeks.org/system-design/reverse-proxy-vs-load-balancer/*
 
 ## Link Aggregation (LACP) & Switch Port Security (0, 0)
 
-**What is it?** Two useful switch features: joining links for more speed, and locking ports for safety.
+### Link aggregation and LACP
+**LACP (Link Aggregation Control Protocol)** is an **IEEE standard** (802.3ad / 802.1AX) that **combines several physical Ethernet links into one logical link**. It raises bandwidth and reliability, and the group looks like a single interface.
+- **LAG (Link Aggregation Group):** the logical bundle. LACP supports **up to 16 interfaces per group, with a maximum of 8 active** links; the others are **standby**.
+- **Modes:** **Active** – the device starts negotiation by sending **LACPDUs**. **Passive** – it only replies; a bundle forms only if the other side is active.
+- **Load balancing:** traffic is spread over the links by **hashing** MAC, IP or transport-layer information (per packet, flow or socket). One single flow still uses one link.
+- **Benefits:** more capacity (four 1 Gbps links ≈ 4 Gbps), **automatic failover** if a link fails, simpler management, cheaper than buying a faster single link. STP sees the bundle as one link, so nothing is blocked.
+- **LACP vs PAgP:** LACP is the **open IEEE standard**; **PAgP** is Cisco's own. **EtherChannel** is Cisco's name for link aggregation.
+- Works across layers: physical links (L1), MAC and framing (L2), hashing for distribution.
 
-**Link aggregation (EtherChannel / bonding)**
-- Joins 2–8 physical links into one **logical link**. Example: four 1 Gbps links act like about 4 Gbps.
-- **Benefits:** more bandwidth, and if one link fails, the rest keep working. STP sees it as one link so nothing is blocked.
-- **LACP (Link Aggregation Control Protocol, IEEE 802.3ad/802.1AX):** the open standard that sets it up automatically. **PAgP** is Cisco's own.
-- Traffic is split by hashing MAC/IP addresses, so one single flow still uses only one link.
-
-**Port security (switch security)**
-- **Limit MAC addresses** per port (e.g. max 2). More than that triggers an action.
-- **Violation modes:** protect (drop), restrict (drop + log), **shutdown** (port goes down).
+### Switch port security
+Features that protect a switch's ports:
+- **Limit MAC addresses per port** (e.g. max 2) and set a penalty when exceeded: *protect* (drop), *restrict* (drop + log) or *shutdown* (port goes down).
 - **Sticky MAC:** the switch learns and remembers the first MAC addresses.
-- **DHCP snooping:** allows DHCP replies only from trusted ports (stops rogue DHCP servers).
-- **Dynamic ARP Inspection:** stops ARP spoofing.
-- **802.1X:** login before the port is allowed to work.
+- **DHCP snooping:** allow DHCP replies only from trusted ports (stops rogue DHCP servers). **Dynamic ARP Inspection:** stops ARP spoofing.
+- **802.1X:** users must log in before the port works.
+- These stop MAC flooding, ARP spoofing, rogue DHCP servers and unauthorised devices.
 
-**Attacks these stop:** MAC flooding, ARP spoofing, rogue DHCP servers, unplugged-and-replaced devices.
-
-**Why it may come in exams:** switches, MAC addresses, ARP, VLANs and managed switches appear repeatedly, so security and aggregation on switches are natural follow-ups.
-
-**GfG extras:** LACP joins several full-duplex Ethernet links into one logical interface (a LAG) and supports up to 8 active links, with extra links kept on standby. LACP modes are *active* and *passive*. **PAgP** is Cisco-only, LACP is the IEEE open standard. Port security limits how many MAC addresses a port may learn and sets a penalty when the limit is broken.
+**Why it may come in exams:** switches, MAC addresses, ARP, VLANs and managed switches appear repeatedly.
 
 ```mermaid
 flowchart LR
@@ -3275,78 +4365,104 @@ flowchart LR
   A ==>|"Link 2"| B
   A ==>|"Link 3"| B
 ```
-Three cables are bundled into one logical link. Traffic is shared among them and continues if one cable fails.
+Three cables are bundled into one logical link. Traffic is shared between them and continues if one cable fails.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/link-aggregation-control-protocol/; https://www.geeksforgeeks.org/computer-networks/etherchannel-in-computer-network/*
+*Source (GfG): link-aggregation-control-protocol (etherchannel-in-computer-network and lacp-vs-pagp seen in search) — https://www.geeksforgeeks.org/computer-networks/link-aggregation-control-protocol/*
 
 ## IoT Protocols (MQTT, CoAP, Zigbee, LoRa) (0, 0)
 
-**What is it?** Tiny IoT devices have little power, memory and bandwidth. Normal protocols like HTTP are too heavy, so special light protocols are used.
+### Why special protocols?
+Small IoT devices have little power, memory and bandwidth, so heavy protocols like plain HTTP are not ideal. Lightweight protocols are used, e.g. **MQTT, CoAP, ZigBee, HTTP and FTP**.
 
-**Application protocols**
-- **MQTT (Message Queuing Telemetry Transport):** *publish/subscribe* model. Devices **publish** messages to a **topic** on a central **broker**. Others **subscribe** to that topic. Runs on TCP, ports 1883 / 8883 (TLS). Tiny header, very popular.
-- **CoAP (Constrained Application Protocol):** like a light HTTP over **UDP** (port 5683). Uses GET, POST, PUT, DELETE. Good for very small sensors.
-- **HTTP/REST:** used when devices are stronger.
+### MQTT – Message Queuing Telemetry Transport
+A communications protocol for IoT devices with **high latency and limited bandwidth**. It is **TCP-based** and uses **publish/subscribe**.
+- **Publisher** sends a message to a **topic**; **subscriber(s)** receive messages from topics they are interested in. They never talk directly; everything goes through a central **broker**.
+- **Broker:** receives messages, filters them by topic and delivers them; it can keep sessions and undelivered messages so subscribers get them after a reconnect.
+- **Topics** are UTF-8 strings with slashes, e.g. `home/kitchen/table`. Wildcards: `+` (one level) and `#` (many levels).
+- **QoS levels:** 0 = at most once, 1 = at least once, 2 = exactly once.
+- Features: retained messages, **Last Will and Testament**, TLS security. Ports **1883** (plain) and **8883** (TLS). Fixed header only **2 bytes**.
+- Pros: light, low power, one-to-many / many-to-one / many-to-many. Cons: slower than CoAP, needs external TLS for encryption, harder to scale globally.
 
-**Wireless links for IoT**
+### CoAP – Constrained Application Protocol
+Introduced by the **IETF in 2014**. A **web-like, HTTP-style** application protocol for constrained devices, working over **UDP** (port **5683**). Uses request/response with GET, POST, PUT, DELETE. RESTful, 4-byte header.
+
+### CoAP vs MQTT (GfG)
+
+| Point | CoAP | MQTT |
+|---|---|---|
+| Model | Request–response | Publish–subscribe |
+| Messaging | Asynchronous and synchronous | Asynchronous only |
+| Transport | UDP | TCP |
+| Header | 4 bytes | 2 bytes |
+| RESTful | Yes | No |
+| Persistence | Not supported | Supported |
+| Communication | One-to-one | Many-to-many |
+| LAN effectiveness | Excellent | Low |
+
+### Wireless links for IoT
 
 | Technology | Range | Speed | Power | Use |
 |---|---|---|---|---|
-| **Bluetooth Low Energy (BLE)** | ~10–100 m | 1–2 Mbps | Very low | Wearables |
-| **Zigbee** (IEEE 802.15.4) | 10–100 m, **mesh** | 250 kbps | Very low | Smart home, lighting |
-| **Z-Wave** | ~30 m mesh | 100 kbps | Low | Home automation |
-| **LoRa / LoRaWAN** | 2–15 km | 0.3–50 kbps | Very low | Farming, smart meters |
-| **NB-IoT / LTE-M** | Cellular | up to ~1 Mbps | Low | City sensors, tracking |
-| **Wi-Fi** | ~50 m | High | Higher | Cameras, appliances |
+| Bluetooth Low Energy | 10–100 m | 1–2 Mbps | Very low | Wearables |
+| Zigbee (IEEE 802.15.4, mesh) | 10–100 m | 250 kbps | Very low | Smart home, lighting |
+| Z-Wave | ~30 m mesh | 100 kbps | Low | Home automation |
+| LoRa / LoRaWAN | 2–15 km | 0.3–50 kbps | Very low | Farming, smart meters |
+| NB-IoT / LTE-M | Cellular | up to ~1 Mbps | Low | City sensors, tracking |
+| Wi-Fi | ~50 m | High | Higher | Cameras, appliances |
 
-**IPv6 and 6LoWPAN:** IoT needs billions of addresses. **6LoWPAN** squeezes IPv6 into tiny 802.15.4 packets.
+**IPv6 and 6LoWPAN:** IoT needs billions of addresses; **6LoWPAN** squeezes IPv6 into tiny 802.15.4 packets.
+**Security issues:** weak default passwords, no updates, botnets (e.g. Mirai). Use encryption, strong logins and updates.
 
-**Security issues:** weak default passwords, no updates, botnets (e.g. Mirai). Use encryption, strong login and updates.
-
-**Why it may come in exams:** IoT and mmWave already appear in written questions ("What is IoT?", "components of IoT"). Protocol-level questions are the next depth level.
-
-**GfG extras:** MQTT is TCP-based with publish/subscribe and suits low-bandwidth, low-power devices. CoAP is a web-like request/response protocol that can run over UDP; the IETF introduced it in 2014. Zigbee is a low-power, low-cost wireless technology.
+**Why it may come in exams:** IoT already appears in written questions ("What is IoT?", "components of IoT"); protocol-level questions are the next depth level.
 
 ```mermaid
 flowchart LR
   P["Sensor (publisher)"] -->|"publish topic: temp"| B["MQTT broker"]
   B -->|"deliver"| S["App (subscriber)"]
 ```
-Sensors do not talk to apps directly. They send to the broker, which forwards messages to everyone who subscribed to that topic.
+Sensors do not talk to apps directly. They send to the broker, which forwards each message to everyone who subscribed to that topic.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/difference-between-coap-and-mqtt-protocols/*
+*Source (GfG): introduction-of-message-queue-telemetry-transport-protocol-mqtt, difference-between-coap-and-mqtt-protocols — https://www.geeksforgeeks.org/computer-networks/difference-between-coap-and-mqtt-protocols/*
 
 ## Wireshark & Packet Analysis (0, 0)
 
-**What is it?** **Wireshark** is a free tool that *captures* the packets on a network and shows what is inside them. A network engineer uses it to find problems and to learn how protocols work. Capturing packets is also called **sniffing**.
+### What is Wireshark?
+**Wireshark** is a network **protocol analyzer**. It **captures the packets travelling on a network and shows what is inside them**, like an X-ray machine for network communication. It helps you understand traffic flow, find problems and study protocols. Capturing packets is also called **sniffing**. It is free, open source and runs on Windows, macOS and Linux.
 
-**What you see**
-- Every packet in time order, with source and destination.
-- Each layer's header: Ethernet (MACs) → IP (addresses) → TCP/UDP (ports) → application data.
-- The **TCP 3-way handshake**, DNS queries, DHCP DORA, ARP requests, HTTP requests.
+### How capturing works
+The network card is put into **promiscuous mode**, so it sees **all packets on the network segment**, not only those addressed to your PC. Captures are saved as **`.pcap` or `.pcapng`** files (Npcap is used on modern Windows). To start, select an interface and click the shark-fin icon.
 
-**Useful features**
-- **Capture filters** (limit what is recorded) and **display filters** (limit what you see), e.g. `ip.addr == 192.168.1.5`, `tcp.port == 80`, `dns`, `http`.
-- **Follow TCP Stream:** shows the whole conversation in order.
-- **Statistics:** protocol hierarchy, conversations, I/O graph.
+### Interface (three panes)
+- **Packet List pane:** one line per packet (time, source, destination, protocol, info).
+- **Packet Details pane:** a **layer-by-layer breakdown** of the selected packet (Ethernet → IP → TCP/UDP → application).
+- **Packet Bytes pane:** the raw **hex and ASCII**.
+You can see source and destination addresses (IPv4/IPv6), ports and protocol names.
 
-**Uses:** find slow links, find retransmissions and errors, catch a device that floods the network, check that security works (e.g. see whether passwords go in plain text over HTTP or Telnet), teach protocols.
+### Filters
+- **Capture filters:** limit what is **recorded**. Syntax: `host 192.168.1.5`, `net 10.0.0.0/8`, `port 80`, combined with `and`, `or`, `not`.
+- **Display filters:** limit what is **shown** after capture without changing the capture, e.g. `tcp.port == 80 or udp.port == 53`, `ip.addr == 192.168.1.5`, `dns`, `http`.
+- Useful views: **Follow TCP Stream** (see a whole conversation), statistics (protocol hierarchy, conversations, I/O graph).
 
-**Related tools:** **tcpdump** (command line), **NetFlow/sFlow** (traffic statistics), **SNMP monitors** (Nagios, Zabbix), **nmap** (port scan).
+### What you can see
+The **TCP 3-way handshake**, DNS queries and replies, DHCP DORA, ARP requests and replies, HTTP requests.
 
-**Ethics:** capture only networks you own or have permission to test. Sniffing others' traffic is illegal.
+### Uses
+Diagnosing network or Wi-Fi problems, finding retransmissions and slow links, spotting unusual or malicious traffic, security investigations and forensics, **testing and debugging network applications**, teaching how protocols work. It can show whether passwords travel in plain text over HTTP or Telnet.
+**Plugins** can add support for new protocols and custom statistics.
 
-**Why it may come in exams:** many questions ask about handshakes, headers, DNS and DHCP. Wireshark is the tool that shows all of them and fits practical-style IT questions.
+### Related tools
+`tcpdump` (command line), NetFlow/sFlow (traffic statistics), SNMP monitors, `nmap` (port scanning).
+**Ethics:** capture only networks you own or have permission to test; sniffing others' traffic is illegal.
 
-**GfG extras:** Wireshark puts the network card in **promiscuous mode** so it sees all packets on the segment, not only those for your PC. Captures are saved as `.pcap` or `.pcapng` files. Capture filters cut down what is recorded; display filters cut down what is shown. It runs on Windows, macOS and Linux.
+**Why it may come in exams:** many questions ask about handshakes, headers, DNS and DHCP, which Wireshark shows directly.
 
 ```mermaid
 flowchart LR
   N["Network traffic"] --> NIC["Network card in promiscuous mode"]
-  NIC --> W["Wireshark capture"]
+  NIC --> W["Wireshark capture (.pcap)"]
   W --> F["Filter and decode by layer"]
   F --> A["Analysis"]
 ```
-The tool copies packets from the wire, applies filters and decodes each layer so a human can read it.
+The tool copies packets from the wire, applies filters and decodes each layer so a person can read it.
 
-*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/wireshark-packet-capturing-and-analyzing/*
+*Source (GfG): wireshark-packet-capturing-and-analyzing — https://www.geeksforgeeks.org/computer-networks/wireshark-packet-capturing-and-analyzing/*
