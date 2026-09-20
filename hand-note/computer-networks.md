@@ -99,6 +99,8 @@ Source: `written-answers/computer-networks.md` and `mcq-answers/computer-network
 
 **VLSM rule:** sort departments from largest to smallest. Give the largest subnet first, then the next one starting right after it.
 
+**GfG extras:** subnets created = `2^n` (n = borrowed bits); hosts per subnet = `2^m − 2` (m = host bits left). Example table from GfG: Sales 20 devices → `/27`, HR 10 → `/28`, IT 50 → `/26`. Downsides of subnetting: two addresses lost per subnet (network ID + broadcast), more planning work, more equipment cost. VLSM's downsides: complex planning and risk of configuration mistakes.
+
 ```mermaid
 flowchart LR
   A["192.168.1.0/24 (256 addresses)"] --> B["Subnet A /25 (126 hosts)"]
@@ -106,6 +108,8 @@ flowchart LR
   A --> D["Free space /26 (for future)"]
 ```
 The big block is cut into pieces of different sizes. The largest need is served first, and what is left stays free.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/introduction-to-subnetting/; https://www.geeksforgeeks.org/computer-networks/introduction-of-variable-length-subnet-mask-vlsm/*
 
 **Previous MCQ questions:**
 - **You are given the IP address 192.168.10.100/26. Answer the following question.** *[National Skills Development Authority – NSDA Post: Assistant Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:100 GK:60, T:40 [bitbox it book 378]]*
@@ -245,6 +249,8 @@ The big block is cut into pieces of different sizes. The largest need is served 
 
 **Proxy server:** sits between users and the Internet. It hides user IPs, caches pages and can filter websites.
 
+**GfG extras:** a **brouter** works at Layer 2 and 3: it routes known protocols like TCP/IP and bridges the rest (rarely used now). A **firewall** watches traffic by security rules and can be hardware, software or both. A repeater is used, for example, to stretch Ethernet beyond 100 m. An access point does not route or hand out IPs. Hubs are obsolete and switches replaced them.
+
 ```mermaid
 flowchart LR
   PC1["PC 1"] --> SW["Switch"]
@@ -254,6 +260,8 @@ flowchart LR
   M --> I["Internet"]
 ```
 PCs in the same LAN talk through the switch. Anything going outside passes through the router and then the modem to the Internet.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/network-devices-hub-repeater-bridge-switch-router-gateways/*
 
 **Previous MCQ questions:**
 - **What is the primary function of a Repeater in a computer network?** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 217]]*
@@ -321,7 +329,7 @@ PCs in the same LAN talk through the switch. Anything going outside passes throu
 | D | 224 – 239 | — | Multicast |
 | E | 240 – 255 | — | Research / reserved |
 
-- Class A: 126 networks, about 16.7 million hosts each. Class B: 16,384 networks, 65,534 hosts each. Class C: about 2 million networks, 254 hosts each.
+- Class A: 127 network numbers on GfG's table (0 and 127 are reserved, so 126 are normally used), 16,777,214 hosts each. Class B: 16,384 networks, 65,534 hosts each. Class C: about 2 million networks, 254 hosts each.
 - Trick to remember the start bits: A = `0`, B = `10`, C = `110`, D = `1110`.
 
 **Public vs private**
@@ -339,6 +347,8 @@ PCs in the same LAN talk through the switch. Anything going outside passes throu
 
 **Static vs dynamic IP:** a static IP is typed in by hand and never changes (good for servers). A dynamic IP is given by DHCP and can change.
 
+**GfG extras:** classful addressing was used from 1981 to 1993 and then replaced by CIDR because fixed classes wasted addresses. The whole loopback block is `127.0.0.0 – 127.255.255.255`; `127.0.0.1` and `127.15.90.69` answer a ping, but `127.0.0.0` and `127.255.255.255` do not. The IPv6 loopback is `::1`. Link-local is `169.254.0.0/16`.
+
 ```mermaid
 flowchart TD
   IP["IPv4 address, 32 bits"] --> N["Network part"]
@@ -347,6 +357,8 @@ flowchart TD
   H --> S["All 0s = network, all 1s = broadcast"]
 ```
 The address has two parts. The class (or CIDR mask) decides where the line between them falls.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/introduction-of-classful-ip-addressing/; https://www.geeksforgeeks.org/computer-networks/what-is-a-loopback-address/; https://www.geeksforgeeks.org/computer-networks/private-ip-addresses-in-networking/*
 
 **Previous MCQ questions:**
 - **Which of the following defines the addressing capabilities of the networking?** *[Combined Bank Senior Officer (IT) 2018 compact it 223 (ET: DU)]*
@@ -422,6 +434,8 @@ Application, Presentation, Session, Transport, Network, Data Link, Physical.
 - Router = Layer 3. Switch = Layer 2. Hub = Layer 1. Firewall (packet filter) = Layer 3/4.
 - Flow control works at Layers 2 and 4. End-to-end encryption is done at Presentation/Transport layers.
 
+**GfG extras:** protocol examples per layer — Physical: USB, SONET/SDH, hubs, repeaters, modems. Data Link: Ethernet, PPP, switches, bridges. Network: IP, ICMP, IGMP, OSPF, routers. Transport: TCP, UDP, SCTP. Session: RPC. Presentation: TLS/SSL, MIME. Application: FTP, SMTP, DNS, DHCP, HTTP/HTTPS.
+
 ```mermaid
 flowchart TD
   L7["7 Application"] --> L6["6 Presentation"]
@@ -432,6 +446,8 @@ flowchart TD
   L2 --> L1["1 Physical"]
 ```
 Data starts at the top on the sender's side and goes down to the wire. On the receiver's side, it climbs back up.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/*
 
 **Previous MCQ questions:**
 - **How many layers are there in the software part of networking framework?** *[Combined Bank Senior Officer (IT) 2018 compact it 223 (ET: DU)]*
@@ -504,12 +520,16 @@ Data starts at the top on the sender's side and goes down to the wire. On the re
 
 **Useful conversions:** 1 Kbps = 1000 bps, 1 Mbps = 10⁶ bps, 1 Gbps = 10⁹ bps. 1 byte = 8 bits.
 
+**GfG worked examples:** Nyquist: 3000 Hz, 2 levels → 6000 bps. To send 265 kbps over 20 kHz you need `log2(L) = 6.625`, so about 98.7 levels (round up to 128). Shannon: 3000 Hz with SNR 3162 → about 34,860 bps. Shannon: SNR 36 dB (= 3981) over 2 MHz → about 24 Mbps. Always convert dB to a plain ratio first: `SNR = 10^(dB/10)`.
+
 ```mermaid
 flowchart LR
   S["Sender"] -->|"Transmission time"| L["Link"]
   L -->|"Propagation time"| R["Receiver"]
 ```
 Transmission time is how long it takes to push all bits onto the link. Propagation time is how long one bit takes to travel across it.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/maximum-data-rate-channel-capacity-for-noiseless-and-noisy-channels/*
 
 **Previous MCQ questions:**
 - **In a network, the response and transit time is used to assess-** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*
@@ -585,6 +605,8 @@ An **Autonomous System (AS)** is a group of networks under one administration, l
 
 **Routing vs forwarding:** routing *builds* the table (control plane). Forwarding *uses* the table to move each packet (data plane).
 
+**GfG extras:** protocols are grouped as **distance vector** (RIP, counts hops, simple but slow to converge), **link state** (OSPF, keeps a neighbor table, topology table and routing table, converges fast but uses more resources) and **hybrid** (EIGRP, mixes both). RIP suits small networks; OSPF suits large ones. BGP is the only exterior gateway protocol in use.
+
 ```mermaid
 flowchart LR
   PC["PC 1"] --> R1["Router R1"]
@@ -594,6 +616,8 @@ flowchart LR
   R3 -.-> S
 ```
 R1 checks its routing table and sends the packet along the cheapest path. If R2 fails, a dynamic protocol switches to the backup via R3.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/classes-of-routing-protocols/; https://www.geeksforgeeks.org/computer-networks/what-is-routing/*
 
 **Previous MCQ questions:**
 - **An Ethernet LAN using the OSPF protocol with five attached routers can be called a _______ network.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 105 (ET: N/A)]*
@@ -664,6 +688,8 @@ R1 checks its routing table and sends the packet along the cheapest path. If R2 
 
 **Line of sight:** microwave and satellite links need a clear straight path between antennas.
 
+**GfG extras:** UTP is the cheapest guided medium but attenuates over distance; STP has a metal shield, costs more and is bulkier. Coaxial cable supports both baseband and broadband, and is used for cable TV and CCTV. Wireless bands: radio 3 kHz–300 GHz (omnidirectional, passes through walls), microwave 1–300 GHz (line of sight, hurt by weather), infrared 300 GHz–400 THz (short range, cannot pass obstacles).
+
 ```mermaid
 flowchart TD
   M["Transmission Media"] --> G["Guided"]
@@ -674,6 +700,8 @@ flowchart TD
   U --> RD["Radio / Microwave / Satellite"]
 ```
 Wired media guide the signal along a cable. Wireless media send it through open space.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/types-transmission-media/*
 
 **Previous MCQ questions:**
 - **A path for carrying signals between a source and a destination is known as-** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 206 (ET: AUST)], [Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 248 (ET: N/A)], [Probashi Kallyan Bank Assistant Programmer: 2019 compact it 216 (ET: AUST)]*
@@ -743,6 +771,8 @@ flowchart LR
 ```
 Both sides follow the same protocol so they understand each other, whatever the medium is.
 
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/basics-computer-networking/; https://www.geeksforgeeks.org/computer-networks/introduction-to-basic-networking-terminology/*
+
 **Previous MCQ questions:**
 - **Set of rules is called _____** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*
 - **ARPANET stands for-** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
@@ -799,6 +829,8 @@ Both sides follow the same protocol so they understand each other, whatever the 
 
 **Layer:** email protocols work at the **Application** layer. SMTP uses TCP.
 
+**GfG extras:** SMTP commands include `HELO`, `MAIL FROM`, `RCPT TO` and `DATA`, and it reports delivery errors. POP3 commands: `LOGIN`, `STAT`, `LIST`, `RETR`, `DELE`, `QUIT`; it offers no server-side search. IMAP can search mail and keep many mailboxes, and several clients can use it at once.
+
 ```mermaid
 sequenceDiagram
   participant S as Sender client
@@ -810,6 +842,8 @@ sequenceDiagram
   R->>RM: POP3 or IMAP fetch
 ```
 The sender pushes mail out with SMTP. The receiver pulls mail in with POP3 or IMAP.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/email-protocols/; https://www.geeksforgeeks.org/computer-networks/imap-vs-pop3-vs-smtp/*
 
 **Previous MCQ questions:**
 - **An email address has a user name, the @ symbol and the ________ computer's Name** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*
@@ -873,6 +907,8 @@ The sender pushes mail out with SMTP. The receiver pulls mail in with POP3 or IM
 
 **Both** work at layer 4. TCP data unit = *segment*. UDP data unit = *datagram*.
 
+**GfG extras:** TCP header is 20–60 bytes (variable); UDP header is a fixed 8 bytes. TCP treats data as a continuous byte stream; UDP treats each message on its own. Handshake numbers, as GfG shows: client SYN `seq=1000` → server SYN-ACK `seq=5000, ack=1001` → client ACK `seq=1001, ack=5001`. Each side adds 1 to the other's sequence number.
+
 ```mermaid
 sequenceDiagram
   participant C as Client
@@ -883,6 +919,8 @@ sequenceDiagram
   Note over C,S: Connection established
 ```
 Three messages set up a reliable channel before any real data is sent.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/differences-between-tcp-and-udp/; https://www.geeksforgeeks.org/tcp-3-way-handshake-process/*
 
 **Previous MCQ questions:**
 - **Handshaking procedure takes place in ________.** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 179 (ET: N/A)]*
@@ -950,6 +988,8 @@ Result: `2001:db8::ff00:42:8329`.
 
 **Transition:** *tunneling* wraps an IPv6 packet inside IPv4. *Dual stack* runs both together.
 
+**GfG extras:** about 340 undecillion addresses. The first 64 bits are the network part (48-bit global routing prefix + 16-bit subnet ID). The last 64 bits are the interface ID. The IPv6 header has no checksum. Multicast addresses are used only as destinations.
+
 ```mermaid
 flowchart LR
   H["Host"] -->|"Router advertisement (prefix)"| R["Router"]
@@ -957,6 +997,8 @@ flowchart LR
   H --> A["Builds own IPv6 address (SLAAC)"]
 ```
 The router announces the network prefix. The host adds its own interface ID and gets a full address without a server.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/what-is-ipv6/; https://www.geeksforgeeks.org/computer-networks/ipv6-addressing-format-and-conventions/*
 
 **Previous MCQ questions:**
 - **How long is an IPv6 address?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*
@@ -1025,6 +1067,8 @@ sequenceDiagram
 ```
 The four messages spell DORA. After the ACK, the device can use the IP until the lease ends.
 
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/dynamic-host-configuration-protocol-dhcp/*
+
 **Previous MCQ questions:**
 - **Which protocol assigns IP address to the client connected in the internet?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 45 (ET: N/A)]*
 - **DHCP is–** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 130 (ET: N/A)]*
@@ -1075,6 +1119,8 @@ The four messages spell DORA. After the ACK, the device can use the IP until the
 
 **FDM vs TDM:** FDM = analog signals, shared frequency, parallel. TDM = digital signals, shared time, one after another.
 
+**GfG extras:** Synchronous TDM adds sync bits to every frame; statistical TDM adds an address for each piece of data. **DWDM** carries up to about 80 channels with 0.8 nm spacing; **CWDM** carries up to about 18 channels with 20 nm spacing. WDM gives higher data rates and needs less equipment than TDM.
+
 ```mermaid
 flowchart LR
   A["Input 1"] --> M["MUX"]
@@ -1086,6 +1132,8 @@ flowchart LR
   D --> Z["Output 3"]
 ```
 Three inputs travel over one shared link and are separated again at the far end.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/types-of-multiplexing-in-data-communications/*
 
 **Previous MCQ questions:**
 - **A device that allows one of several analog or digital input signals which are to be selected and transmits input that is selected into a single medium is called-** *[Probashi Kallyan Bank Programmer: 2019 compact it 213 (ET: AUST)]*
@@ -1121,7 +1169,7 @@ Three inputs travel over one shared link and are separated again at the far end.
 |---|---|---|---|---|
 | **Bluetooth** | IEEE 802.15.1 | ~10 m (WPAN) | 1–3 Mbps (v2), more in newer | Headsets, mouse, phone-to-phone |
 | **Wi-Fi** | IEEE 802.11 | ~30–100 m (WLAN) | 11 Mbps (b) up to Gbps (ax) | Home and office wireless LAN |
-| **WiMAX** | IEEE 802.16 | Up to ~50 km (WMAN) | Up to ~70 Mbps | Wireless broadband for towns |
+| **WiMAX** | IEEE 802.16 | Up to ~50 km (WMAN) | Up to 75 Mbps | Wireless broadband for towns |
 | Cellular | 3GPP | Kilometres | Mbps–Gbps | Mobile phones |
 
 **Order by range (short → long):** Bluetooth → Wi-Fi → WiMAX → Cellular.
@@ -1130,11 +1178,12 @@ Three inputs travel over one shared link and are separated again at the far end.
 
 | Standard | Band | Max speed |
 |---|---|---|
+| 802.11 (1997, legacy) | 2.4 GHz | 2 Mbps |
 | 802.11b | 2.4 GHz | 11 Mbps |
 | 802.11a | 5 GHz | 54 Mbps |
 | 802.11g | 2.4 GHz | 54 Mbps |
 | 802.11n | 2.4 / 5 GHz | 600 Mbps |
-| 802.11ac | 5 GHz | ~1.3 Gbps+ |
+| 802.11ac | 5 GHz | up to 6.9 Gbps |
 | 802.11ax (Wi-Fi 6) | 2.4 / 5 GHz | ~9.6 Gbps |
 
 - Wi-Fi is a *brand name* of the Wi-Fi Alliance for wireless LAN products (sometimes read as "Wireless Fidelity").
@@ -1142,6 +1191,8 @@ Three inputs travel over one shared link and are separated again at the far end.
 - **Infrastructure mode:** devices talk through an AP. **Ad hoc mode:** devices talk directly to each other with no AP.
 - **CSMA/CA** (Collision *Avoidance*) is used in Wi-Fi. Wireless devices cannot listen while sending, so they avoid collisions instead of detecting them. Wired Ethernet uses CSMA/CD.
 - **MU-MIMO / beamforming** helps keep Wi-Fi fast for many users.
+
+**GfG extras:** 2.4 GHz has longer range but more interference (microwave ovens, Bluetooth). 5 GHz is faster but reaches less far. WiMAX is meant for fixed or nomadic use, not fast-moving mobile use, and its MAC layer uses point-to-multipoint communication. Bluetooth is based on IEEE 802.15.1.
 
 ```mermaid
 flowchart LR
@@ -1151,6 +1202,8 @@ flowchart LR
   SW --> I["Internet"]
 ```
 Wireless devices reach the Access Point by radio. The AP then joins them to the wired network and the Internet.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/wi-fi-standards-explained/; https://www.geeksforgeeks.org/computer-networks/wimax-in-computer-network/; https://www.geeksforgeeks.org/difference-between-bluetooth-and-wi-fi/*
 
 **Previous MCQ questions:**
 - **Wi-Fi stands for the Wireless ________** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*
@@ -1212,6 +1265,8 @@ ICANN controls the domain system of the world.
 
 **Iterative resolution steps:** browser cache → OS cache → resolver → root → TLD → authoritative → answer comes back and is cached.
 
+**GfG extras:** DNS has five levels: root (`.`), top-level domain, second-level domain, subdomain (`www`, `mail`) and host. Query types: **recursive** (resolver does all the work), **iterative** (server gives a referral) and **non-recursive** (answered straight from cache). Records also include **TXT** (verification data). Reverse lookup uses `in-addr.arpa` (IPv4) and `ip6.arpa` (IPv6). Each record has a **TTL** that says how long it may stay cached.
+
 ```mermaid
 sequenceDiagram
   participant B as Browser
@@ -1229,6 +1284,8 @@ sequenceDiagram
   R->>B: 93.184.x.x
 ```
 The resolver walks down the tree, asking one level at a time, and gives the final IP to the browser.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/*
 
 **Previous MCQ questions:**
 - **Who is controlling "Domain" in the world?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*
@@ -1288,12 +1345,16 @@ The resolver walks down the tree, asking one level at a time, and gives the fina
 
 **Communication impairments:** attenuation (loss of strength), distortion (shape changes), noise (unwanted signal).
 
+**GfG extras:** simplex has no error feedback and cannot confirm delivery. Half-duplex is cheap but slows down under heavy traffic because devices take turns. Full-duplex is faster but needs separate channels, more hardware and more bandwidth.
+
 ```mermaid
 flowchart LR
   S["Sender"] -->|"Message over medium"| R["Receiver"]
   R -->|"Reply (full duplex)"| S
 ```
 In full-duplex both arrows work together. In half-duplex only one works at a time. In simplex only the top arrow exists.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/transmission-modes-computer-networks/*
 
 **Previous MCQ questions:**
 - **Communication between a computer and a keyboard involves ______ transmission.** *[NPCBL Executive Trainee (Software) 2023 compact it 39 (ET: N/A)]*
@@ -1356,12 +1417,16 @@ Example: 0 dBm − (0.2 dB/km × 50 km) − 2 dB = −12 dBm.
 
 **Submarine cables:** used between countries instead of satellites because fiber gives much more bandwidth, less delay and lower cost per bit. Damage comes from ship anchors, fishing, earthquakes and sharks.
 
+**GfG extras:** single-mode fiber usually runs at 1310 nm and 1550 nm, multimode at 850 nm and 1300 nm. Single-mode bandwidth can reach 100,000 GHz, but its transceivers cost 1.5–5 times more. Multimode is the choice for LANs and security systems; single-mode for telecom and cable TV. Multimode cores are 50 µm or larger; single-mode about 9 µm.
+
 ```mermaid
 flowchart LR
   T["Transmitter (laser or LED)"] --> F["Fiber: core + cladding"]
   F --> RX["Receiver (photodiode)"]
 ```
 Electrical data becomes light at the transmitter. The fiber guides the light. The receiver turns it back into electrical data.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/single-mode-vs-multimode-fiber-cable/; https://www.geeksforgeeks.org/computer-networks/optical-fibre-cable/*
 
 **Previous MCQ questions:**
 - **অপটিক্যাল ফাইবারে আলোর কোন ঘটনাটি ঘটে?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
@@ -1419,6 +1484,8 @@ Electrical data becomes light at the transmitter. The fiber guides the light. Th
 **Homodyne / heterodyne:** homodyne mixes with a carrier of the *same* frequency. Heterodyne shifts to an *intermediate* frequency first.
 **Phase example:** an offset of 1/6 cycle = 60°.
 
+**GfG extras:** M-ary versions send `log2(M)` bits per symbol (16-ary ASK = 4 bits). ASK is simple but weak against amplitude distortion. FSK resists amplitude noise but needs wider bandwidth. PSK uses bandwidth well but needs a harder receiver. QAM = ASK + PSK together; it gives high data rate but needs coherent detection.
+
 ```mermaid
 flowchart LR
   M["Message signal"] --> MOD["Modulator"]
@@ -1428,6 +1495,8 @@ flowchart LR
   DEM --> O["Recovered message"]
 ```
 The modulator mixes message and carrier. The demodulator at the far end pulls the original message out again.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/electronics-engineering/digital-modulation-techniques/; https://www.geeksforgeeks.org/quadrature-amplitude-modulation/*
 
 **Previous MCQ questions:**
 - **Which of the following modulation is used in data communication?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*
@@ -1491,11 +1560,15 @@ The modulator mixes message and carrier. The demodulator at the far end pulls th
 
 **Client and server ports:** a server listens on a fixed port (e.g. 80). The client picks a random high port (e.g. 51234). A server on port 1223 would be a *registered* port.
 
+**GfG extras:** registered-port examples: MySQL `3306`, SQL Server `1433`. Also `636` = LDAP over SSL and `69` = TFTP (UDP). GfG's table lists FTP data 20, FTP control 21, SSH 22, Telnet 23, SMTP 25, DNS 53, HTTP 80, POP3 110, IMAP 143, HTTPS 443.
+
 ```mermaid
 flowchart LR
   C["Client 10.0.0.5 : 51234"] -->|"TCP"| S["Server 203.0.113.9 : 443"]
 ```
 The client's random port plus IP and the server's fixed port plus IP together make one unique connection.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/50-common-ports-you-should-know/; https://www.geeksforgeeks.org/computer-networks/what-is-ports-in-networking/*
 
 **Previous MCQ questions:**
 - **The combination of an IP address and a port number is known as ____.** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 79 (ET: N/A)]*
@@ -1525,11 +1598,11 @@ The client's random port plus IP and the server's fixed port plus IP together ma
 
 | Type | Area | Example | Speed |
 |---|---|---|---|
-| **PAN** (Personal Area Network) | 1–10 m, one person | Phone + earbuds via Bluetooth | Low |
-| **LAN** (Local Area Network) | A room, building or campus | Office, school lab | High (100 Mbps – 10 Gbps) |
+| **PAN** (Personal Area Network) | Under 10 m, one person | Phone + earbuds via Bluetooth | Low |
+| **LAN** (Local Area Network) | Up to ~2 km: a room, building or campus | Office, school lab | High (100–1000 Mbps today) |
 | **CAN** (Campus Area Network) | Several nearby buildings | University | High |
-| **MAN** (Metropolitan Area Network) | A city | Cable TV network, two branches in one city | Medium |
-| **WAN** (Wide Area Network) | Country or world | The Internet, bank branches across the country | Lower, uses leased lines |
+| **MAN** (Metropolitan Area Network) | 5–50 km: a city | Cable TV network, two branches in one city | Medium |
+| **WAN** (Wide Area Network) | Above 50 km: country or world | The Internet, bank branches across the country | Lower, uses leased lines |
 
 **Which one to use?** Two branches of a company in the *same city* → **MAN**. Branches in *different cities* → **WAN**. One office → **LAN**.
 
@@ -1549,6 +1622,8 @@ The client's random port plus IP and the server's fixed port plus IP together ma
 
 **Hybrid network:** a mix of different topologies or models joined together.
 
+**GfG extras:** PAN suits phones, tablets and PCs over Bluetooth; it is cheap and wireless but has small coverage. LAN gives fast transfer, easy setup and shared peripherals, but covers a small area. MAN costs more to set up and has limited fault tolerance. WAN gives global reach but costs more and is slower.
+
 ```mermaid
 flowchart TD
   PAN["PAN (metres)"] --> LAN["LAN (building)"]
@@ -1556,6 +1631,8 @@ flowchart TD
   MAN --> WAN["WAN (country/world)"]
 ```
 Each step is bigger in area than the one before it. The Internet is the largest WAN.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/types-of-area-networks-lan-man-and-wan/; https://www.geeksforgeeks.org/difference-between-internet-intranet-and-extranet/*
 
 **Previous MCQ questions:**
 - **What type of network provides access to the regional service providers and typically span distances greater than 100 miles?** *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*
@@ -1616,6 +1693,8 @@ sequenceDiagram
 ```
 In Stop-and-Wait, every frame waits for its acknowledgement before the next one leaves.
 
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/flow-control-in-data-link-layer/; https://www.geeksforgeeks.org/computer-networks/stop-and-wait-arq/*
+
 **Previous MCQ questions:**
 - **Which of the following is not standard synchronous communication protocol?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*
 - **Which of the following is not a standard synchronous communication protocol?** *[Probashi Kallyan Bank Assistant Programmer: 2019 compact it 217 (ET: AUST)]*
@@ -1672,6 +1751,8 @@ In Stop-and-Wait, every frame waits for its acknowledgement before the next one 
 
 **Group SMS** is a one-to-many message. **Mobile phones use radio waves** (microwaves) as the medium.
 
+**GfG extras on handoff:** *Hard* = break before make (cheap, used in TDM/FDM systems). *Soft* = make before break (better quality and lower latency, but only in CDMA-type networks, not GSM or LTE). *Delayed* = no base station is free, so the call may drop. *Mobile-assisted* = the phone helps the network find a better cell (GSM). The MSC watches signal strength and moves the call. 5G core is software-based and cloud-built, with functions such as UDM, AUSF, PCF, NRF and NSSF (slice manager).
+
 ```mermaid
 flowchart LR
   P["Mobile phone"] -.-> B["Base station (tower)"]
@@ -1679,6 +1760,8 @@ flowchart LR
   C --> PS["Phone network / Internet"]
 ```
 The phone talks by radio to the nearest tower. The core network then connects the call or data to the wider world.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/handoff-in-cellular-telecommunications/; https://www.geeksforgeeks.org/computer-networks/5g-network-architecture/; https://www.geeksforgeeks.org/cellular-networks/*
 
 **Previous MCQ questions:**
 - **The ration of number of successful calls to the number of all call attempts is known as:** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*
@@ -1730,6 +1813,8 @@ The phone talks by radio to the nearest tower. The core network then connects th
 
 **Command tools:** `ping` uses ICMP. `tracert` uses ICMP/TTL. `arp -a` shows the ARP table.
 
+**GfG extras:** ARP packet fields: hardware type (`1` = Ethernet), protocol type (`0x0800` = IPv4), address sizes (6 and 4 bytes), operation (`1` = request, `2` = reply), plus sender and target MAC/IP. Cache entries expire after a timeout. Variants: **proxy ARP** (router answers for a remote host), **gratuitous ARP** (a device announces itself and catches duplicate IPs), **inverse ARP**, and **RARP** (obsolete, replaced by BOOTP and DHCP).
+
 ```mermaid
 sequenceDiagram
   participant A as Host A
@@ -1739,6 +1824,8 @@ sequenceDiagram
   B->>A: ARP reply (unicast): my MAC is xx
 ```
 Only the owner of the asked IP answers. Host A then saves that MAC and sends frames directly.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/arp-protocol/; https://www.geeksforgeeks.org/computer-networks/network-layer-protocols/*
 
 **Previous MCQ questions:**
 - **When a host on network A sends a message to a host on network B, which address does the router look at?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 24 (ET: BIBM)]*
@@ -1786,6 +1873,8 @@ Data → **Segment** (add TCP header) → **Packet** (add IP header) → **Frame
 
 **Number of layers:** TCP/IP = 4 (Internet protocol suite). OSI = 7.
 
+**GfG extras:** advantages — used everywhere, works on any platform, scales well. Disadvantages — complex, weak built-in security, TCP checking adds overhead, and it was not designed for real-time audio/video. Textbooks often draw it with 5 layers by splitting Physical from Data Link.
+
 ```mermaid
 flowchart TD
   A["Application: HTTP, DNS, SMTP"] --> T["Transport: TCP, UDP"]
@@ -1793,6 +1882,8 @@ flowchart TD
   I --> N["Network Access: Ethernet, Wi-Fi"]
 ```
 Data starts at the Application layer and each lower layer adds its own header before the bits reach the wire.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/tcp-ip-model/*
 
 **Previous MCQ questions:**
 - **How many layer internet protocol suites?** *[Combined Bank Maintenance Engineer 2018 compact it 226 (ET: N/A)]*
@@ -1847,6 +1938,8 @@ flowchart TD
   SW --- D["PC 4"]
 ```
 This is a star topology. Each PC has its own cable to the switch, so a broken cable affects only that one PC.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/types-of-network-topology/*
 
 **Previous MCQ questions:**
 - **Whole network will break if node is defect in which network topology?** *[Bangladesh Bank Assistant Programmer 2016 compact it 245 (ET: N/A)]*
@@ -1905,6 +1998,8 @@ sequenceDiagram
 ```
 The browser asks for a page and the server answers with a status code and the content.
 
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/protocols-application-layer/; https://www.geeksforgeeks.org/difference-ssh-telnet/*
+
 **Previous MCQ questions:**
 - **FTP site are often called ________** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 199 (ET: IBA)]*
 - **Which of these is the default port number when using HTTPS?[ HTTPS ব্যবহারের সময় ডিফল্ট পোর্ট নম্বর কোনটি? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 502]]*
@@ -1958,6 +2053,8 @@ The browser asks for a page and the server answers with a status code and the co
 
 **Full form:** NAT = Network Address Translation. The connection between public IP and private IP is called NAT.
 
+**GfG extras:** NAT rejects unsolicited incoming packets, which hides the inside network. If the pool of public addresses runs out, packets are dropped. NAT also adds processing work on the router.
+
 ```mermaid
 flowchart LR
   P1["PC 192.168.1.10"] --> R["NAT Router"]
@@ -1965,6 +2062,8 @@ flowchart LR
   R -->|"Public IP 203.0.113.5"| I["Internet"]
 ```
 Two PCs with private IPs go out through one router and share the router's single public IP.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/types-of-network-address-translation-nat/; https://www.geeksforgeeks.org/computer-networks/network-address-translation-nat/*
 
 **Previous Written questions:**
 - **Network Address Translation (NAT) maps internal networks to the public internet.**
@@ -2015,6 +2114,8 @@ flowchart LR
 ```
 Two LANs in different cities are joined by routers over a WAN link.
 
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/synchronous-optical-network-sonet/; https://www.geeksforgeeks.org/computer-networks/asynchronous-transfer-mode-atm-in-computer-network/*
+
 **Previous MCQ questions:**
 - **What is the acceptance value of dividing point between the wonder and jitter?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 201 (ET: IBA)]*
 - **If the voice channel is free in PSTN then what would be the maximum data rate supported by 3.1 KHz bandwidth of voice channel?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 201 (ET: IBA)]*
@@ -2062,6 +2163,8 @@ With step size Δ, the maximum error is Δ/2.
 
 **Aliasing:** if you sample too slowly, high frequencies appear as false low frequencies. An anti-aliasing filter helps.
 
+**GfG extras:** three sampling styles — *ideal* (theory only), *natural* (finite-width pulses), *flat-top* (most common). Quantization splits the range into `L` zones of height `d = (Vmax − Vmin) / L`. Number of bits per sample: `n = log2(L)`. **Adaptive delta modulation** changes the step size: big steps on steep slopes, small steps on gentle ones.
+
 ```mermaid
 flowchart LR
   A["Analog signal"] --> S["Sampling"]
@@ -2070,6 +2173,8 @@ flowchart LR
   E --> D["Digital bits"]
 ```
 The smooth wave is measured, rounded and then written as binary, giving a digital stream.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/analog-to-digital-conversion; https://www.geeksforgeeks.org/computer-networks/difference-between-pulse-code-modulation-pcm-and-delta-modulation-dm/*
 
 **Previous MCQ questions:**
 - **The technique that is used to digitize analog signal by a codec is called-** *[BPSC Assistant Maintenance Engineer 2019 compact it 191 (ET: N/A)]*
@@ -2118,6 +2223,8 @@ The smooth wave is measured, rounded and then written as binary, giving a digita
 
 **Loopback plug:** a small connector that sends a port's own signal back to it. It tests whether the port itself works.
 
+**GfG extras:** `ping` = *Packet Internet Groper*; it shows success, round-trip time (ms) and packet-loss percentage. `tracert` lists each router hop and its time; a timeout means that router did not answer. `pathping` mixes both and shows loss for every hop. All three depend on ICMP.
+
 ```mermaid
 flowchart TD
   A["Check cable and lights"] --> B["ipconfig: IP OK?"]
@@ -2127,6 +2234,8 @@ flowchart TD
   E --> F["ping google.com (DNS test)"]
 ```
 Test from the closest thing to the farthest. The first step that fails shows where the problem is.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/network-troubleshooting-techniques/; https://www.geeksforgeeks.org/computer-networks/networking-commands-for-troubleshooting-windows/*
 
 **Previous MCQ questions:**
 - **A workstation has just been installed on an Ethernet LAN, but cannot communicate with the network. What should you check first?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)]*
@@ -2168,6 +2277,8 @@ Test from the closest thing to the farthest. The first step that fails shows whe
 
 **Name:** CRC = Cyclic Redundancy Check. The technique used for "binary division check" is **CRC**.
 
+**GfG extras:** **Two-dimensional parity** checks rows and columns, so it can *find and fix* a single wrong bit. **Checksum** adds data segments with 1's complement arithmetic; the receiver adds again and expects all 1s. It cannot correct errors and can miss errors that cancel out. CRC steps: append `k−1` zeros, divide (modulo-2) by the generator, use the remainder as the CRC and send data + CRC. CRC is used in Ethernet, HDLC and USB.
+
 ```mermaid
 flowchart LR
   D["Data"] --> G["Sender adds check bits (CRC)"]
@@ -2177,6 +2288,8 @@ flowchart LR
   V -->|"Remainder not 0"| ER["Reject / resend"]
 ```
 The receiver repeats the same division. A zero remainder means the data most likely arrived intact.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/error-detection-in-computer-networks/*
 
 **Previous MCQ questions:**
 - **Full meaning of CRC is-** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*
@@ -2224,6 +2337,8 @@ The receiver repeats the same division. A zero remainder means the data most lik
 
 **Why is TCP/IP more popular?** It is simple, was proven by ARPANET, and every real Internet device supports it.
 
+**GfG extras:** OSI is layered strictly and is only a framework; TCP/IP defines real protocols (TCP, UDP, IP, HTTP). OSI was written before the Internet spread; TCP/IP grew from the practical need of ARPANET. GfG's comparison table draws TCP/IP with five layers (Physical, Data Link, Network, Transport, Application).
+
 ```mermaid
 flowchart LR
   subgraph OSI
@@ -2244,6 +2359,8 @@ flowchart LR
   O2 --- T1
 ```
 Seven OSI layers fold into four TCP/IP layers. The top three OSI layers become one, and the bottom two become one.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/difference-between-osi-model-and-tcp-ip-model/*
 
 **Previous Written questions:**
 - **Differentiate between OSI Model and TCP/IP Model. Draw the diagram of 4 Layers of TCP/IP Model including the main function of each layer and related protocols. List some basic functions performed at MAC layer.** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
@@ -2284,6 +2401,8 @@ Seven OSI layers fold into four TCP/IP layers. The top three OSI layers become o
 
 **Direct connection sender ↔ receiver:** circuit switching gives a direct connection so data can be sent without delay once the circuit exists.
 
+**GfG extras:** circuit switching has three phases — set-up, data transfer and release; it works at the physical layer and is more reliable, but wastes idle bandwidth. Packet switching works at the Data Link and Network layers, shares bandwidth, scales well and is cheaper, but adds delay variation and gives weak QoS guarantees. Message switching cannot be used for real-time traffic.
+
 ```mermaid
 flowchart LR
   A["Sender"] --> N1["Switch 1"]
@@ -2293,6 +2412,8 @@ flowchart LR
   N3 -.-> N2
 ```
 In circuit switching, only the solid path is reserved. In packet switching, packets may also take the dotted path.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/difference-between-circuit-switching-and-packet-switching/*
 
 **Previous MCQ questions:**
 - **In which type of circuit switching, delivery of data is delayed because data must be stored and retrieved from RAM.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 102 (ET: N/A)]*
@@ -2335,6 +2456,8 @@ In circuit switching, only the solid path is reserved. In packet switching, pack
 
 **TTL:** every router reduces the packet's Time To Live by 1. At 0 the packet is dropped and ICMP "Time Exceeded" is sent.
 
+**GfG extras:** an IPv4 datagram can be up to 65,535 bytes. Header fields: identification (16 bits), flags (3 bits: DF and MF) and fragment offset (13 bits, in 8-byte units). If DF = 1 and the packet is too big, it is dropped and an ICMP error is sent. GfG example: a 4000-byte datagram is split into pieces of bytes 0–1399 (offset 0), 1400–2799 (offset 175) and 2800–3999 (offset 350). Fragmentation also disturbs firewalls and NAT.
+
 ```mermaid
 flowchart LR
   P["3000-byte packet"] --> R["Router (MTU 1500)"]
@@ -2346,6 +2469,8 @@ flowchart LR
   F3 --> D
 ```
 The router cuts the big packet into pieces that fit the next link. The destination puts the pieces back together.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/fragmentation-network-layer/*
 
 **Previous MCQ questions:**
 - **In the diagram shown below. L1 is an Ethernet LAN and L2 is a Token-Ring LAN. An IP packet originates from sender S and traverses to R, as shown. The link within each ISP, and across two ISPs, are all point to point optical links. The initial value of TTL is 32. The maximum possible value of TTL field when R receives the datagram is-** *[Rupali Bank Ltd…
@@ -2367,7 +2492,7 @@ The router cuts the big packet into pieces that fit the next link. The destinati
 
 | Orbit | Height | Delay | Use |
 |---|---|---|---|
-| **LEO** (Low Earth Orbit) | 500–2000 km | Very low | Starlink, imaging, some phones |
+| **LEO** (Low Earth Orbit) | 500–1200 km | Very low | Starlink, imaging, some phones |
 | **MEO** (Medium Earth Orbit) | 2000–35,786 km | Medium | GPS, navigation |
 | **GEO** (Geostationary) | ~35,786 km | High (~250 ms one way) | TV broadcast, weather. Looks fixed in the sky |
 
@@ -2385,12 +2510,16 @@ The router cuts the big packet into pieces that fit the next link. The destinati
 
 **Fiber vs satellite for submarine links:** fiber has far more bandwidth, less delay and lower cost. That is why undersea cables carry most international traffic.
 
+**GfG extras:** LEO satellites fly at about 500–1200 km, take 95–120 minutes per orbit, and have short delay, low power loss and cheaper launch. MEO runs from 2,000 to 35,786 km; GPS is the standard example. A GEO satellite orbits at 35,786 km with a period equal to Earth's rotation, so it looks fixed in the sky and covers a huge area.
+
 ```mermaid
 flowchart LR
   G1["Ground station A"] -->|"Uplink"| SAT["Satellite transponder"]
   SAT -->|"Downlink"| G2["Ground station B"]
 ```
 The ground station sends up on one frequency. The satellite changes the frequency and sends it back down to another station.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/global-mobile-satellite-system/*
 
 **Previous MCQ questions:**
 - **VSAT বলতে বুঝায়?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*
@@ -2439,6 +2568,8 @@ flowchart LR
 ```
 Many clients send requests to one server. The server answers each and may use a database behind the scenes.
 
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/what-is-rpc-mechanism-in-distributed-system/*
+
 **Previous MCQ questions:**
 - **RPC provides a(an) ________ on the client side, a separate one for each remote procedure.** *[Combined 3 Bank Assistant Programmer 2018 compact it 229 (ET: N/A)]*
 - **Which of the following is an example of a client server model?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*
@@ -2476,6 +2607,8 @@ flowchart LR
 ```
 The manager asks; the agent answers using the MIB. The agent can also raise a trap by itself when something goes wrong.
 
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/simple-network-management-protocol-snmp/*
+
 **Previous MCQ questions:**
 - **Which of the standard protocol for network management features?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 206 (ET: AUST)]*
 - **Which of the standard protocol for network management features?** *[Probashi Kallyan Bank Assistant Programmer: 2019 compact it 216 (ET: AUST)], [Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*
@@ -2507,6 +2640,8 @@ The manager asks; the agent answers using the MIB. The agent can also raise a tr
 
 **Challenges:** line-of-sight need, high hardware cost, power use, security of huge numbers of devices.
 
+**GfG extras:** IoT architecture has four layers: sensing, network, data processing and application. Main components: things with sensors and actuators, embedded processors, connectivity modules (Wi-Fi, Bluetooth, cellular, LPWAN) and gateways that translate protocols and forward data to the cloud or edge.
+
 ```mermaid
 flowchart LR
   S["Sensor"] --> G["Gateway"]
@@ -2515,6 +2650,8 @@ flowchart LR
   U --> A["Actuator (control)"]
 ```
 A sensor sends data through a gateway to the cloud. The user sees it and can send a command back to a device.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/introduction-to-internet-of-things-iot-set-1/; https://www.geeksforgeeks.org/computer-networks/architecture-of-internet-of-things-iot/*
 
 **Previous Written questions:**
 - **What is the use of mmWave in IoT?** *[Bangladesh Oil Gas Mineral Corporation (PetroBangla) Assistant Manager (CSE/IT) 31.06.2024 compact it 1454 (ET: BUET)]*
@@ -2547,6 +2684,8 @@ A sensor sends data through a gateway to the cloud. The user sees it and can sen
 
 **Multiple access methods:** FDMA (frequency slices), TDMA (time slices), CDMA (codes).
 
+**GfG extras:** FHSS changes carrier frequency in a pseudo-random pattern known to both ends. DSSS replaces each data bit with `n` chips; the chip rate is the speed of those chips. DSSS handles noise better and supports about 11 Mbps; FHSS supports about 3 Mbps. CDMA gives every user the same band but a different code, and commonly uses DSSS.
+
 ```mermaid
 flowchart LR
   D["Data bits"] --> X["Multiply by chip code"]
@@ -2555,6 +2694,8 @@ flowchart LR
   R --> O["Original data"]
 ```
 The code spreads the signal wide. Only the receiver with the same code can squeeze it back into the original data.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/what-is-spread-spectrum/; https://www.geeksforgeeks.org/computer-networks/fhss-vs-dsss/*
 
 **Previous Written questions:**
 - **What are the limitaions of CDMA?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 675 (ET: N/A)]*
@@ -2587,6 +2728,8 @@ The code spreads the signal wide. Only the receiver with the same code can squee
 
 **Block coding (4B/5B, 8B/10B):** a helper step that adds extra bits to guarantee enough transitions.
 
+**GfG extras:** NRZ keeps the level steady for the whole bit, so a long run of equal bits loses synchronization. NRZ-I: a transition at the *start* of the bit means 1. Manchester: low-to-high in mid-bit = 1, high-to-low = 0. Differential Manchester: a transition at the start = 0, none = 1. AMI: 0 = zero volts; every 1 flips between positive and negative.
+
 ```mermaid
 flowchart LR
   D["Digital data 01001110"] --> E["Line encoder"]
@@ -2595,6 +2738,8 @@ flowchart LR
   DEC --> O["Digital data"]
 ```
 The encoder maps bits to voltage levels. The decoder at the other end maps the voltages back to bits.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/digital-to-digital-conversion-in-computer-network/; https://www.geeksforgeeks.org/computer-networks/manchester-encoding-in-computer-network/*
 
 **Previous MCQ questions:**
 - **A line coding scheme of digital to digital conversion in given below. What is the name of this line coding technique?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 151 (ET: DU)]*
@@ -2627,6 +2772,8 @@ The encoder maps bits to voltage levels. The decoder at the other end maps the v
 
 **Components needed to create VLANs:** a *managed switch* (an unmanaged switch cannot do VLANs).
 
+**GfG extras:** IEEE 802.1Q inserts a 4-byte tag and recomputes the FCS; it supports up to 4,096 VLAN IDs. The **native VLAN** (VLAN 1 by default) carries untagged frames on a trunk. **VTP** (VLAN Trunking Protocol, Cisco) shares VLAN lists between switches. **ISL** is Cisco's older trunk tagging.
+
 ```mermaid
 flowchart TD
   SW["Managed switch"] --> V10["VLAN 10: HR"]
@@ -2635,6 +2782,8 @@ flowchart TD
   R["Router / L3 switch"] -.->|"Inter-VLAN routing"| SW
 ```
 One switch, three separate logical networks. Only the router can pass traffic between them.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/virtual-lan-vlan/; https://www.geeksforgeeks.org/inter-switch-link-isl-ieee-802-1q/*
 
 **Previous MCQ questions:**
 - **Which of the following network components would be used to create VLANs?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*
@@ -2671,6 +2820,8 @@ One switch, three separate logical networks. Only the router can pass traffic be
 
 **SSL/TLS:** protocol that encrypts connections at the Transport/Application boundary; the base of HTTPS.
 
+**GfG extras:** a *stateless* packet filter checks each packet alone and is very fast. A *stateful* firewall works at Layers 3–4, records connection details (IPs, ports) and spots forged packets. A *proxy firewall* works at the Application layer and can inspect every layer, giving the most secure type of connection.
+
 ```mermaid
 flowchart LR
   I["Internet"] --> F["Firewall (rules)"]
@@ -2678,6 +2829,8 @@ flowchart LR
   F --> L["Inner LAN"]
 ```
 Every packet from the Internet meets the firewall rules first. Public servers sit in the DMZ, and the private LAN is kept behind.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/introduction-of-firewall-in-computer-network/; https://www.geeksforgeeks.org/computer-networks/types-of-network-firewall/*
 
 **Previous MCQ questions:**
 - **In Which layer basic packet filtering firewall works of OSI model?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*
@@ -2720,6 +2873,8 @@ flowchart TD
 ```
 The controller decides. The switches only carry out its rules.
 
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/software-defined-networking/; https://www.geeksforgeeks.org/computer-networks/architecture-of-software-defined-networks-sdn/*
+
 **Previous Written questions:**
 - **What is SDN?** *[IDRA Assistant Network Administrator 2022 compact it 727 (ET: N/A)]*
 
@@ -2748,6 +2903,8 @@ The controller decides. The switches only carry out its rules.
 
 **Benefit:** high availability. There is no need to change the gateway setting on any PC when a router fails.
 
+**GfG extras:** VRRP is a network-layer protocol with **IP protocol number 112**. HSRP and GLBP are Cisco-only; VRRP is an open standard. GLBP also shares traffic among the routers. HSRP allows one active router at a time and any number of standby routers.
+
 ```mermaid
 flowchart TD
   PC["PCs (gateway = virtual IP)"] --> V["Virtual IP 192.168.1.1"]
@@ -2757,6 +2914,8 @@ flowchart TD
   B -.-> I
 ```
 PCs always use the virtual IP. Router B silently takes over if Router A stops answering.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/firsthop-redundancy-protocol/; https://www.geeksforgeeks.org/computer-networks/hsrp-vs-vrrp-vs-glbp-protocols/*
 
 **Previous Written questions:**
 - **State the network protocol of VRRP?** *[DESCO Sub-Assistant Engineer 20.06.2025 compact it 1359 (ET: BUET)]*
@@ -2785,6 +2944,8 @@ PCs always use the virtual IP. Router B silently takes over if Router A stops an
 
 **Why it may come in exams:** IPv6 has 13 MCQs and 13 written questions, and one MCQ already asks about encapsulating IPv4 in IPv6 ("tunneling"). A deeper question on transition methods is likely.
 
+**GfG extras:** GfG lists dual stack, tunneling (6to4, Teredo for hosts behind an IPv4 NAT, ISATAP inside one organization) and translation (NAT-PT). GRE tunnels can carry the traffic too.
+
 ```mermaid
 flowchart LR
   A["IPv6 host"] --> R1["Tunnel entry router"]
@@ -2793,6 +2954,8 @@ flowchart LR
   R2 --> B["IPv6 host"]
 ```
 The IPv6 packet rides inside an IPv4 wrapper across the old network and is unwrapped at the other side.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/transition-from-ipv4-to-ipv6-address/; https://www.geeksforgeeks.org/ipv6-transition-mechanisms/*
 
 ## Network Virtualization & Cloud Networking (0, 0)
 
@@ -2819,6 +2982,8 @@ The IPv6 packet rides inside an IPv4 wrapper across the old network and is unwra
 
 **Why it may come in exams:** cloud, virtualization and SDN are now in the syllabus of bank and BCC IT jobs. Only "What is SDN?" has appeared so far.
 
+**GfG extras:** NFV has three parts: virtualized infrastructure (compute, storage, network), the VNFs, and management/orchestration. **VXLAN** wraps Ethernet frames in UDP packets and adds a 24-bit segment ID, giving about 16 million networks instead of the 4,096 VLAN limit. Related tunnels: NVGRE and GRE.
+
 ```mermaid
 flowchart TD
   H["Physical server"] --> HV["Hypervisor"]
@@ -2828,6 +2993,8 @@ flowchart TD
   VS --> NIC["Physical NIC to network"]
 ```
 One real server hosts many VMs. A virtual switch links them and connects them to the real network.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/network-functions-virtualization/; https://www.geeksforgeeks.org/computer-networks/network-virtualization-in-cloud-computing/*
 
 ## VPN & IPsec (0, 0)
 
@@ -2849,12 +3016,16 @@ One real server hosts many VMs. A virtual switch links them and connects them to
 
 **Why it may come in exams:** tunneling and "private network on a public network" already appear in questions. The next step is asking how a VPN or IPsec works.
 
+**GfG extras:** IPsec setup has two phases. *Phase 1* uses IKE to build a secure channel and swap keys. *Phase 2* (Quick Mode) agrees the Security Associations (SA) that decide how data is protected. **Tunnel mode** encrypts the whole original packet (site-to-site); **transport mode** protects only the data (host-to-host).
+
 ```mermaid
 flowchart LR
   U["Remote user"] -->|"Encrypted tunnel over Internet"| G["VPN gateway"]
   G --> L["Company LAN"]
 ```
 The user's traffic is wrapped and encrypted, travels over the open Internet, and is unwrapped at the company gateway.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/ip-security-ipsec/; https://www.geeksforgeeks.org/computer-networks/what-is-vpn-how-it-works-types-of-vpn/*
 
 ## Wireless Security (WEP, WPA2, WPA3) (0, 0)
 
@@ -2877,6 +3048,8 @@ The user's traffic is wrapped and encrypted, travels over the open Internet, and
 
 **Why it may come in exams:** Wi-Fi, Bluetooth and mobile networks are among the most repeated topics, but questions so far ask only about speed, range and definitions, not security.
 
+**GfG extras:** WEP uses the RC4 stream cipher with 40-bit or 104-bit keys; a 2001 disclosure showed it was broken. WPA came in 2003 with 802.11i and added message-integrity checks. WPA2 adds AES-CCMP and pre-shared keys. WPA3 was announced in January 2018 and uses GCMP.
+
 ```mermaid
 sequenceDiagram
   participant C as Client
@@ -2887,6 +3060,8 @@ sequenceDiagram
   AP->>C: Keys agreed, encrypted link starts
 ```
 After the handshake, both sides hold the same key and all data over the air is encrypted.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/difference-between-wep-and-wpa/; https://www.geeksforgeeks.org/computer-networks/what-is-wpa3-vs-wpa2/*
 
 ## Spanning Tree Protocol (STP) (0, 0)
 
@@ -2909,6 +3084,8 @@ After the handshake, both sides hold the same key and all data over the air is e
 
 **Why it may come in exams:** loops, redundancy and switch topics are common. STP has already appeared as a passing mention in one question about congestion, so a direct question is plausible.
 
+**GfG extras:** the **Bridge ID is 8 bytes** (2-byte priority + 6-byte base MAC); lowest ID wins, and a tie on priority is broken by the lower MAC. Every port on the root bridge is a designated port. An **alternate port** is a backup that stays in blocking state.
+
 ```mermaid
 flowchart TD
   R["Root Bridge (SW1)"] --> A["SW2 (forwarding)"]
@@ -2916,6 +3093,8 @@ flowchart TD
   A -.->|"Blocked port"| B
 ```
 The link between SW2 and SW3 would make a loop, so STP blocks one end of it. It wakes up only if another link fails.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/root-bridge-election-in-spanning-tree-protocol/; https://www.geeksforgeeks.org/computer-networks/spanning-tree-port-states/*
 
 ## Quality of Service (QoS) & Traffic Shaping (0, 0)
 
@@ -2939,6 +3118,8 @@ The link between SW2 and SW3 would make a loop, so STP blocks one end of it. It 
 
 **Why it may come in exams:** delay, jitter, VoIP and congestion control questions already appear. QoS is the next logical step.
 
+**GfG extras:** *Leaky bucket* releases packets at a fixed rate through a FIFO buffer and drops overflow. *Token bucket* fills a bucket with tokens at a fixed rate and lets bursts go out while the average stays within the limit; it is the more flexible one.
+
 ```mermaid
 flowchart LR
   P["Incoming packets"] --> C["Classifier: mark DSCP"]
@@ -2950,12 +3131,14 @@ flowchart LR
 ```
 Voice packets are sorted into a fast queue and served first. Normal data waits its turn.
 
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/leaky-bucket-algorithm/; https://www.geeksforgeeks.org/token-bucket-algorithm/*
+
 ## 5G Architecture, Network Slicing & Edge Computing (0, 0)
 
 **What is it?** 5G is more than a faster 4G. It is a flexible network that serves three very different needs.
 
 **Three service types**
-- **eMBB (enhanced Mobile Broadband):** very high speed for video and downloads (up to ~10 Gbps in theory).
+- **eMBB (enhanced Mobile Broadband):** very high speed for video and downloads (GfG quotes peak speeds up to 20 Gbps and average speeds above 100 Mbps, against 4G's 1 Gbps maximum).
 - **URLLC (Ultra-Reliable Low-Latency Communication):** about 1 ms delay. For self-driving cars, remote surgery, factory robots.
 - **mMTC (massive Machine-Type Communication):** up to 1 million devices per km². For IoT sensors.
 
@@ -2975,6 +3158,8 @@ Voice packets are sorted into a fast queue and served first. Normal data waits i
 
 **Why it may come in exams:** 5G already appears in MCQ and written questions (launch year, disadvantages, 4G vs 5G). Slicing and edge computing are the modern next-level questions.
 
+**GfG extras:** network slicing splits one physical network into several virtual slices, each tuned for bandwidth, latency or reliability. Multi-access Edge Computing (MEC) puts computing near the user for ultra-low delay. GfG's 5G overview quotes speeds up to 10–12 Gbps and latency as low as 1 ms.
+
 ```mermaid
 flowchart TD
   U["Devices (phone, car, sensor)"] --> G["gNB base station"]
@@ -2985,6 +3170,8 @@ flowchart TD
   C --> S3["Slice: critical (URLLC)"]
 ```
 The same core network is split into slices, each tuned to a different need. Edge servers near the tower cut the delay.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/network-slicing-in-5g-networks/; https://www.geeksforgeeks.org/computer-networks/5g-network-architecture/*
 
 ## MPLS (Multiprotocol Label Switching) (0, 0)
 
@@ -3008,6 +3195,8 @@ The same core network is split into slices, each tuned to a different need. Edge
 
 **Why it may come in exams:** WAN technologies (SONET, ATM, WDM, VoIP) are already asked. MPLS is the modern WAN core and is a natural addition.
 
+**GfG extras:** the MPLS header is 32 bits, placed between the Layer 2 and Layer 3 headers. Actions: **push** (add), **pop** (remove) and **swap** (replace) a label. The Provider Edge (PE) router adds and removes labels; the Label Switch Router (LSR) in the core only swaps them.
+
 ```mermaid
 flowchart LR
   A["Source"] --> E1["LER: push label 20"]
@@ -3017,6 +3206,8 @@ flowchart LR
   E2 --> B["Destination"]
 ```
 The label is added once at the entrance, swapped at each hop and removed at the exit.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/multi-protocol-label-switching-mpls/*
 
 ## Load Balancing, Proxy & CDN (0, 0)
 
@@ -3041,6 +3232,8 @@ The label is added once at the entrance, swapped at each hop and removed at the 
 
 **Why it may come in exams:** proxy servers, web caching and clustering have already appeared as one-liners. These topics tie them together.
 
+**GfG extras:** a load balancer spreads incoming traffic among servers for high availability and best use of servers. A reverse proxy takes requests for the back-end servers and forwards them by rule. A CDN caches content on edge servers close to users to cut delay. A load balancer works at the application or network layer; a CDN works at the content layer.
+
 ```mermaid
 flowchart LR
   U["Users"] --> LB["Load balancer"]
@@ -3049,6 +3242,8 @@ flowchart LR
   LB --> S3["Server 3"]
 ```
 The balancer hands each request to a healthy server so no single server is overloaded.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/system-design/reverse-proxy-vs-load-balancer/; https://www.geeksforgeeks.org/computer-networks/what-is-a-reverse-proxy/*
 
 ## Link Aggregation (LACP) & Switch Port Security (0, 0)
 
@@ -3072,6 +3267,8 @@ The balancer hands each request to a healthy server so no single server is overl
 
 **Why it may come in exams:** switches, MAC addresses, ARP, VLANs and managed switches appear repeatedly, so security and aggregation on switches are natural follow-ups.
 
+**GfG extras:** LACP joins several full-duplex Ethernet links into one logical interface (a LAG) and supports up to 8 active links, with extra links kept on standby. LACP modes are *active* and *passive*. **PAgP** is Cisco-only, LACP is the IEEE open standard. Port security limits how many MAC addresses a port may learn and sets a penalty when the limit is broken.
+
 ```mermaid
 flowchart LR
   A["Switch A"] ==>|"Link 1"| B["Switch B"]
@@ -3079,6 +3276,8 @@ flowchart LR
   A ==>|"Link 3"| B
 ```
 Three cables are bundled into one logical link. Traffic is shared among them and continues if one cable fails.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/link-aggregation-control-protocol/; https://www.geeksforgeeks.org/computer-networks/etherchannel-in-computer-network/*
 
 ## IoT Protocols (MQTT, CoAP, Zigbee, LoRa) (0, 0)
 
@@ -3106,12 +3305,16 @@ Three cables are bundled into one logical link. Traffic is shared among them and
 
 **Why it may come in exams:** IoT and mmWave already appear in written questions ("What is IoT?", "components of IoT"). Protocol-level questions are the next depth level.
 
+**GfG extras:** MQTT is TCP-based with publish/subscribe and suits low-bandwidth, low-power devices. CoAP is a web-like request/response protocol that can run over UDP; the IETF introduced it in 2014. Zigbee is a low-power, low-cost wireless technology.
+
 ```mermaid
 flowchart LR
   P["Sensor (publisher)"] -->|"publish topic: temp"| B["MQTT broker"]
   B -->|"deliver"| S["App (subscriber)"]
 ```
 Sensors do not talk to apps directly. They send to the broker, which forwards messages to everyone who subscribed to that topic.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/difference-between-coap-and-mqtt-protocols/*
 
 ## Wireshark & Packet Analysis (0, 0)
 
@@ -3135,6 +3338,8 @@ Sensors do not talk to apps directly. They send to the broker, which forwards me
 
 **Why it may come in exams:** many questions ask about handshakes, headers, DNS and DHCP. Wireshark is the tool that shows all of them and fits practical-style IT questions.
 
+**GfG extras:** Wireshark puts the network card in **promiscuous mode** so it sees all packets on the segment, not only those for your PC. Captures are saved as `.pcap` or `.pcapng` files. Capture filters cut down what is recorded; display filters cut down what is shown. It runs on Windows, macOS and Linux.
+
 ```mermaid
 flowchart LR
   N["Network traffic"] --> NIC["Network card in promiscuous mode"]
@@ -3143,3 +3348,5 @@ flowchart LR
   F --> A["Analysis"]
 ```
 The tool copies packets from the wire, applies filters and decodes each layer so a human can read it.
+
+*GfG pages consulted: https://www.geeksforgeeks.org/computer-networks/wireshark-packet-capturing-and-analyzing/*
