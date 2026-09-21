@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 12 topics · 54 questions
+**Table of Contents** — 11 topics · 50 questions
 
 | # | Topic | Questions |
 |---|---|---|
@@ -9,12 +9,11 @@
 | 4 | [Database (DBMS & SQL) (7)](#database-dbms--sql-7) | 7 |
 | 5 | [Computer Networks (6)](#computer-networks-6) | 6 |
 | 6 | [Computer Network Security (5)](#computer-network-security-5) | 5 |
-| 7 | [Software Engineering (4)](#software-engineering-4) | 4 |
-| 8 | [Object-Oriented Programming (3)](#object-oriented-programming-3) | 3 |
-| 9 | [AI & Machine Learning (3)](#ai--machine-learning-3) | 3 |
+| 7 | [AI & Machine Learning (3)](#ai--machine-learning-3) | 3 |
+| 8 | [Software Engineering (2)](#software-engineering-2) | 2 |
+| 9 | [Object-Oriented Programming (2)](#object-oriented-programming-2) | 2 |
 | 10 | [Digital Logic Design (1)](#digital-logic-design-1) | 1 |
 | 11 | [Operating System (1)](#operating-system-1) | 1 |
-| 12 | [Mathematics (1)](#mathematics-1) | 1 |
 
 <!-- TOC END -->
 
@@ -115,11 +114,7 @@ Source: Cloud IT Online Batch 13/14 — Assignment for written exam.
 
 2. **You are designing a database for a Library. Explain the relationship between a "Book" table and a "Borrower" table. Is it 1-to-1, 1-to-Many, or Many-to-Many? Justify your answer.**
 
-3. **Assuming an Employees table with the structure: employee_id, employee_name, department_id, and salary.**
-   **a. To find the total number of employees in each department.**
-   **b. To calculate the average salary across all employees in the organization.**
-
-4. **Suppose that we have a relational database with the following tables. Underlined attributes represent primary keys:**
+3. **Suppose that we have a relational database with the following tables. Underlined attributes represent primary keys:**
 
    * Movies (mid, title, year)
    * People (pid, name)
@@ -127,7 +122,7 @@ Source: Cloud IT Online Batch 13/14 — Assignment for written exam.
    * HasRole (pid, mid, role)
    * HasGenre (gid, mid)
 
-   **Write an SQL query to return the number of movies that are romantic comedies.**
+4. **Write an SQL query to return the number of movies that are romantic comedies.**
 
 5. **What is the full meaning of SQL? List of the aggregate function. Write SQL Query of a table and its output.**
 
@@ -161,48 +156,6 @@ Source: Cloud IT Online Batch 13/14 — Assignment for written exam.
 
 5. **Difference between spoofing and sniffing.**
 
-## Software Engineering (4)
-
-1. **Assume a banking application wants to add a fingerprint system for their App. Write one functional requirement and one security requirement.**
-
-2. **What is Version Control (e.g., Git)? Explain the specific difference between "Committing" code and "Pushing" code.**
-
-3. **Which system did you build for a real-life software project? What problems you faced during that time and how to solve this?**
-
-4. **Given the following values, compute function point when all complexity adjustment factor (CAF) and weighting factors are average:**
-
-   * User Input = 50
-   * User Output = 40
-   * User Inquiries = 35
-   * User Files = 6
-   * External Interface = 4
-
-## Object-Oriented Programming (3)
-
-1. **Explain the concept of Inheritance in Object-Oriented Programming. Name and briefly describe three common types of inheritance used in OOP.**
-
-2. **Consider the following Java code:**
-
-   ```java
-   public class Class A {
-     public void m1() {}
-     public void m2(int i) {}
-     public void m3(int i) {}
-     public static void m4(int i) {}
-   }
-
-   public class Class B extends Class A {
-     public static void m1(int i) {}
-     public void m2(int i) {}
-     public void m3(String s) {}
-     public static void m4(int i) {}
-   }
-   ```
-
-   **Mention which of the methods overload, override, and hide superclass methods. What about the remaining method?**
-
-3. **What is Polymorphism? Discuss about different types of Polymorphism with example?**
-
 ## AI & Machine Learning (3)
 
 1. **Suppose your dataset has missing values and noise. How would you preprocess it?**
@@ -211,6 +164,18 @@ Source: Cloud IT Online Batch 13/14 — Assignment for written exam.
 
 3. **Compare and contrast the three fundamental paradigms of Machine Learning: Supervised Learning, Unsupervised Learning, and Reinforcement Learning.**
 
+## Software Engineering (2)
+
+1. **Assume a banking application wants to add a fingerprint system for their App. Write one functional requirement and one security requirement.**
+
+2. **What is Version Control (e.g., Git)? Explain the specific difference between "Committing" code and "Pushing" code.**
+
+## Object-Oriented Programming (2)
+
+1. **Explain the concept of Inheritance in Object-Oriented Programming. Name and briefly describe three common types of inheritance used in OOP.**
+
+2. **What is Polymorphism? Discuss about different types of Polymorphism with example?**
+
 ## Digital Logic Design (1)
 
 1. **What is a Universal Gate? Prove that the NAND Gate is a Universal Gate.**
@@ -218,7 +183,3 @@ Source: Cloud IT Online Batch 13/14 — Assignment for written exam.
 ## Operating System (1)
 
 1. **What is Multithreading programming? Why is multithreading used in programming?**
-
-## Mathematics (1)
-
-1. **A rectangle and a square have the same area. The square has a perimeter of 32 meters. The width of the rectangle is 4 meters. Find the length of the rectangle (in meters).**

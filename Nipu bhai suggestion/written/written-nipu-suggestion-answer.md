@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 12 topics · 54 questions
+**Table of Contents** — 11 topics · 50 questions
 
 | # | Topic | Questions |
 |---|---|---|
@@ -9,12 +9,11 @@
 | 4 | [Database (DBMS & SQL) (7)](#database-dbms--sql-7) | 7 |
 | 5 | [Computer Networks (6)](#computer-networks-6) | 6 |
 | 6 | [Computer Network Security (5)](#computer-network-security-5) | 5 |
-| 7 | [Software Engineering (4)](#software-engineering-4) | 4 |
-| 8 | [Object-Oriented Programming (3)](#object-oriented-programming-3) | 3 |
-| 9 | [AI & Machine Learning (3)](#ai--machine-learning-3) | 3 |
+| 7 | [AI & Machine Learning (3)](#ai--machine-learning-3) | 3 |
+| 8 | [Software Engineering (2)](#software-engineering-2) | 2 |
+| 9 | [Object-Oriented Programming (2)](#object-oriented-programming-2) | 2 |
 | 10 | [Digital Logic Design (1)](#digital-logic-design-1) | 1 |
 | 11 | [Operating System (1)](#operating-system-1) | 1 |
-| 12 | [Mathematics (1)](#mathematics-1) | 1 |
 
 <!-- TOC END -->
 
@@ -919,43 +918,7 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    - The M:N relation becomes two 1:M relations — Book to Borrows, and Borrower to Borrows.
    - A useful distinction: if the library tracks each physical copy separately, then Book (title) to Copy is 1:M, and the loan is really between Copy and Borrower. At any single moment one copy is with at most one borrower, but over time it is still many-to-many.
 
-3. **Assuming an Employees table with the structure: employee_id, employee_name, department_id, and salary.**
-   **a. To find the total number of employees in each department.**
-   **b. To calculate the average salary across all employees in the organization.**
-
-   Answer: The table is Employees(employee_id, employee_name, department_id, salary).
-
-   a. Total number of employees in each department
-   ```sql
-   SELECT department_id,
-          COUNT(*) AS total_employees
-   FROM Employees
-   GROUP BY department_id;
-   ```
-
-   - `GROUP BY department_id` puts all rows of one department into a single group, and `COUNT(*)` counts the rows in each group.
-   - `COUNT(*)` counts every row; `COUNT(employee_id)` would skip NULL ids, which cannot happen for a primary key, so both give the same result here.
-   - To show the department name as well, join with the Departments table and group by both columns.
-
-   b. Average salary across all employees in the organization
-   ```sql
-   SELECT AVG(salary) AS average_salary
-   FROM Employees;
-   ```
-
-   - There is no GROUP BY, so the whole table is one group and a single row is returned.
-   - `AVG` ignores NULL salaries. To treat them as zero, use `AVG(COALESCE(salary, 0))`.
-
-   Sample output
-   ```
-   (a) department_id | total_employees        (b) average_salary
-       -------------+----------------            --------------
-                 10 |              5                   45200.00
-                 20 |              8
-                 30 |              3
-   ```
-
-4. **Suppose that we have a relational database with the following tables. Underlined attributes represent primary keys:**
+3. **Suppose that we have a relational database with the following tables. Underlined attributes represent primary keys:**
 
    * Movies (mid, title, year)
    * People (pid, name)
@@ -963,7 +926,16 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    * HasRole (pid, mid, role)
    * HasGenre (gid, mid)
 
-   **Write an SQL query to return the number of movies that are romantic comedies.**
+   Answer: The schema has three entity tables and two relationship tables.
+
+   - Movies(mid, title, year) stores one row per film, with mid as the primary key.
+   - People(pid, name) stores actors, directors and crew, with pid as the primary key.
+   - Genres(gid, genre) stores the list of genres such as Romance, Comedy or Drama.
+   - HasRole(pid, mid, role) links a person to a movie and records what they did in it. Its primary key is the pair (pid, mid, role), and pid and mid are foreign keys, so People to Movies is many-to-many.
+   - HasGenre(gid, mid) links a genre to a movie. Its primary key is the pair (gid, mid), so a movie can carry several genres and a genre covers many movies — again many-to-many.
+   - The two link tables are junction tables. They exist because a relational database cannot store a many-to-many relationship directly, so it is split into two one-to-many relationships.
+
+4. **Write an SQL query to return the number of movies that are romantic comedies.**
 
    Answer: A romantic comedy is a movie that has both the genre 'Romance' and the genre 'Comedy'. A movie must appear with both genres, so one row of HasGenre is not enough — the two genre rows must be combined and then counted per movie.
 
@@ -1439,249 +1411,6 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    - Example of spoofing: an attacker sends ARP replies claiming that the gateway's IP belongs to the attacker's MAC address, so all traffic passes through the attacker's machine.
    - The two are often combined — ARP spoofing is used first to redirect traffic, and sniffing then reads it. That combination is exactly a man-in-the-middle attack.
 
-## Software Engineering (4)
-
-1. **Assume a banking application wants to add a fingerprint system for their App. Write one functional requirement and one security requirement.**
-
-   Answer: A functional requirement says what the system must do. A security requirement says how the system must protect itself and its data.
-
-   Functional requirement
-   - FR-01: The app shall allow a registered customer to log in using a fingerprint recorded on the device. On a successful match the app shall open the account dashboard within 3 seconds. After 3 consecutive failed fingerprint attempts the app shall fall back to PIN or password login and shall lock fingerprint login for 30 minutes.
-
-   Security requirement
-   - SR-01: The app shall never store, transmit or log the raw fingerprint image. Matching shall be performed inside the device's secure hardware (Android Keystore / iOS Secure Enclave), and only the pass-or-fail result and a signed token shall be returned to the app. The token shall be sent to the bank server over TLS 1.2 or higher and shall expire within 5 minutes.
-
-   Why they are written this way
-   - The functional requirement is testable — a tester can measure the 3 seconds, the 3 attempts and the fallback.
-   - The security requirement states a control, not a feature, and it follows the rule that biometric data must never leave the device. Bangladesh Bank's ICT Security Guideline and PCI-DSS both require this kind of control for a banking app.
-   - Related non-functional requirements would cover performance, usability and availability.
-
-2. **What is Version Control (e.g., Git)? Explain the specific difference between "Committing" code and "Pushing" code.**
-
-   Answer: A version control system records every change made to a set of files, so any old version can be brought back and several people can work on the same project without overwriting each other.
-
-   What it gives a team
-   - Full history of who changed what and when.
-   - The ability to go back to any earlier working version.
-   - Branching, so a new feature is developed without breaking the main code, then merged.
-   - A central shared copy that the whole team works against.
-   - Git is a `distributed` VCS — every developer has a complete copy of the repository, so most work is done offline.
-
-   Commit vs push
-   ```
-   Working Directory --git add--> Staging Area --git commit--> Local Repository
-                                                                     |
-                                                                 git push
-                                                                     v
-                                                            Remote Repository
-                                                              (GitHub / GitLab)
-   ```
-
-   | Point | git commit | git push |
-   |---|---|---|
-   | Where the change goes | Local repository, on your own machine | Remote repository on the server |
-   | Internet needed | No | Yes |
-   | Who can see it | Only you | The whole team |
-   | Undo | Easy — reset or amend | Hard — history is already shared |
-   | Scope | Saves one snapshot with a message | Uploads all unpushed commits |
-
-   - Committing is like saving a checkpoint in your own copy of the work. You can commit ten times on a plane with no network.
-   - Pushing is publishing those saved checkpoints to the shared server so teammates can pull them.
-   - So every push sends commits, but a commit does nothing for the team until it is pushed.
-
-3. **Which system did you build for a real-life software project? What problems you faced during that time and how to solve this?**
-
-   Answer: This is an experience question, so the answer must name a concrete system, one or two real problems, and the fix. A sample answer follows; a candidate should substitute their own project.
-
-   The system
-   - An online Library Management System for a college, built with PHP (Laravel) and MySQL, with roles for student, librarian and admin. Main features were book search, issue and return, automatic fine calculation, and monthly reports.
-
-   Problem 1 — the same book was issued twice
-   - Cause: two librarians clicked issue at the same moment. Both requests read `copies_available = 1`, both passed the check, and both wrote the update, so the count went negative. This is a lost update caused by a race condition.
-   - Solution: wrapped the issue operation in a database transaction and used `SELECT ... FOR UPDATE` to lock the row, so the second request waited for the first to commit. A CHECK constraint on `copies_available >= 0` was added as a safety net.
-
-   Problem 2 — report pages became very slow
-   - Cause: the monthly report loaded loans and then queried the member table once per loan — the classic N+1 query problem. About 3,000 queries per page.
-   - Solution: replaced the loop with a single JOIN and used eager loading, then added an index on `loan(issue_date)` and `loan(member_id)`. Page load dropped from about 12 seconds to under 1 second.
-
-   What was learned
-   - Test with realistic data volume, not five sample rows.
-   - Read the query log before optimising — the slow part was not where it was assumed to be.
-   - Use transactions for any operation that reads a value and then writes based on it.
-
-4. **Given the following values, compute function point when all complexity adjustment factor (CAF) and weighting factors are average:**
-
-   * User Input = 50
-   * User Output = 40
-   * User Inquiries = 35
-   * User Files = 6
-   * External Interface = 4
-
-   Answer: Function Point analysis measures software size from the user's point of view, independent of the programming language. It is computed in two steps — first the Unadjusted Function Point (UFP), then the adjustment.
-
-   Step 1 — Unadjusted Function Points, using the average weights
-   ```
-   Component              Count   Average weight   Product
-   ---------------------------------------------------------
-   User Input (EI)          50    x     4       =    200
-   User Output (EO)         40    x     5       =    200
-   User Inquiries (EQ)      35    x     4       =    140
-   User Files (ILF)          6    x    10       =     60
-   External Interface (EIF)  4    x     7       =     28
-   ---------------------------------------------------------
-                                       UFP      =    628
-   ```
-
-   Step 2 — Complexity Adjustment Factor
-   - There are 14 general system characteristics (Fi), each rated 0 to 5. "Average" means each is rated 3.
-   - Sum of Fi = 14 × 3 = 42.
-   ```
-   CAF = 0.65 + 0.01 x (sum of Fi)
-       = 0.65 + 0.01 x 42
-       = 0.65 + 0.42
-       = 1.07
-   ```
-
-   Step 3 — Function Point
-   ```
-   FP = UFP x CAF
-      = 628 x 1.07
-      = 671.96
-      ~ 672 function points
-   ```
-
-   - Answer: FP = 671.96, about 672.
-   - The average weights used are the standard ones: EI = 4, EO = 5, EQ = 4, ILF = 10, EIF = 7.
-   - CAF always lies between 0.65 (all factors 0) and 1.35 (all factors 5), so the adjustment can change the size by ±35%.
-
-## Object-Oriented Programming (3)
-
-1. **Explain the concept of Inheritance in Object-Oriented Programming. Name and briefly describe three common types of inheritance used in OOP.**
-
-   Answer: Inheritance lets a new class take the properties and methods of an existing class. The existing class is the parent (base or super) class and the new one is the child (derived or sub) class. It models an `is-a` relationship — a Car is a Vehicle.
-
-   Why it is used
-   - Code reuse — common code is written once in the parent and shared by every child.
-   - Extensibility — a child adds its own members without touching the parent.
-   - It enables runtime polymorphism, because a child object can be referred to by a parent reference and can override parent behaviour.
-
-   Three common types
-
-   Single inheritance — one child derives from one parent.
-   ```
-   Vehicle
-      |
-     Car
-   ```
-   - The simplest form. Car gets `start()` and `stop()` from Vehicle and adds `openBoot()`.
-
-   Multilevel inheritance — a child becomes the parent of another class, forming a chain.
-   ```
-   Vehicle
-      |
-     Car
-      |
-   SportsCar
-   ```
-   - SportsCar inherits from Car, which inherits from Vehicle, so SportsCar has the members of both.
-
-   Hierarchical inheritance — several children derive from one parent.
-   ```
-        Vehicle
-        /  |   \
-      Car Bus  Truck
-   ```
-   - All three share Vehicle's code but each adds its own behaviour.
-
-   Other types worth naming
-   - Multiple inheritance — one child with two parents. C++ supports it; Java does not, to avoid the `diamond problem`, and uses interfaces instead.
-   - Hybrid inheritance — a combination of the above.
-
-   ```java
-   class Vehicle {
-       void start() { System.out.println("Vehicle starts"); }
-   }
-   class Car extends Vehicle {
-       void openBoot() { System.out.println("Boot opened"); }
-   }
-   ```
-
-2. **Consider the following Java code:**
-
-   ```java
-   public class Class A {
-     public void m1() {}
-     public void m2(int i) {}
-     public void m3(int i) {}
-     public static void m4(int i) {}
-   }
-
-   public class Class B extends Class A {
-     public static void m1(int i) {}
-     public void m2(int i) {}
-     public void m3(String s) {}
-     public static void m4(int i) {}
-   }
-   ```
-
-   **Mention which of the methods overload, override, and hide superclass methods. What about the remaining method?**
-
-   Answer: Three rules decide the answer. Overriding needs the same signature with both methods non-static. Hiding needs the same signature with both methods static. Any difference in the parameter list makes it overloading instead.
-
-   | Method in B | Method in A | Relationship | Reason |
-   |---|---|---|---|
-   | `static void m1(int i)` | `void m1()` | Overloads | Parameter lists differ — `()` against `(int)` — so it is a new method that merely shares the name |
-   | `void m2(int i)` | `void m2(int i)` | Overrides | Same signature, both instance methods |
-   | `void m3(String s)` | `void m3(int i)` | Overloads | Same name but the parameter type differs, `String` against `int` |
-   | `static void m4(int i)` | `static void m4(int i)` | Hides | Same signature and both are static, so the subclass version hides the superclass version |
-
-   The remaining method
-   - `m1` is the one that is neither an override nor a hide. It cannot override, because overriding requires the same parameter list and because a static method never overrides an instance method. It cannot hide for the same reason. Since only the name matches, it is simply an overload, and class B ends up with two usable methods named m1 — the inherited `m1()` and its own `m1(int)`.
-   - Note that if `m1` in B had been declared as `static void m1()` — the same signature as A's instance method — the code would not compile at all. Java forbids a static method from hiding an instance method.
-
-   Override against hide, in one line
-   - Overriding is resolved at runtime by the object's actual type, so a `Vehicle v = new Car()` call runs Car's version. Hiding is resolved at compile time by the reference type, so a static call runs the version of the class named in the reference.
-
-   - Small correction on the given code: `public class Class A` is not valid Java. It should be `public class A` and `public class B extends A`.
-
-3. **What is Polymorphism? Discuss about different types of Polymorphism with example?**
-
-   Answer: Polymorphism means "many forms". It lets the same method name behave differently depending on the object or the arguments. It is one of the four pillars of OOP, along with encapsulation, inheritance and abstraction.
-
-   Compile-time polymorphism (static binding, early binding)
-   - Achieved by `method overloading` — several methods share a name but differ in the number or type of parameters. The compiler picks the right one from the arguments.
-   - Operator overloading in C++ is the other example.
-
-   ```java
-   class Calculator {
-       int add(int a, int b)          { return a + b; }
-       double add(double a, double b) { return a + b; }
-       int add(int a, int b, int c)   { return a + b + c; }
-   }
-   // add(2,3) -> 5     add(2.5,3.5) -> 6.0     add(1,2,3) -> 6
-   ```
-
-   Runtime polymorphism (dynamic binding, late binding)
-   - Achieved by `method overriding` — a child class gives its own version of a parent method. Which version runs is decided at runtime from the actual object, not from the reference type.
-
-   ```java
-   class Shape  { void draw() { System.out.println("Drawing a shape"); } }
-   class Circle extends Shape { void draw() { System.out.println("Drawing a circle"); } }
-   class Square extends Shape { void draw() { System.out.println("Drawing a square"); } }
-
-   Shape s = new Circle();
-   s.draw();          // prints "Drawing a circle" - decided at runtime
-   ```
-
-   | Point | Compile-time | Runtime |
-   |---|---|---|
-   | Achieved by | Overloading | Overriding |
-   | Binding | Early, at compile time | Late, at run time |
-   | Inheritance needed | No | Yes |
-   | Speed | Faster | Slightly slower, uses a virtual table |
-
-   - Why it matters: a single line such as `for (Shape s : shapes) s.draw();` works for every shape that exists today and for any new shape added tomorrow, without changing that loop. That is the open-closed principle in practice.
-
 ## AI & Machine Learning (3)
 
 1. **Suppose your dataset has missing values and noise. How would you preprocess it?**
@@ -1761,6 +1490,146 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    ```
 
    - Semi-supervised learning sits between the first two, using a small labelled set with a large unlabelled one. Self-supervised learning, which creates its own labels from the data, is what large language models are trained with.
+
+## Software Engineering (2)
+
+1. **Assume a banking application wants to add a fingerprint system for their App. Write one functional requirement and one security requirement.**
+
+   Answer: A functional requirement says what the system must do. A security requirement says how the system must protect itself and its data.
+
+   Functional requirement
+   - FR-01: The app shall allow a registered customer to log in using a fingerprint recorded on the device. On a successful match the app shall open the account dashboard within 3 seconds. After 3 consecutive failed fingerprint attempts the app shall fall back to PIN or password login and shall lock fingerprint login for 30 minutes.
+
+   Security requirement
+   - SR-01: The app shall never store, transmit or log the raw fingerprint image. Matching shall be performed inside the device's secure hardware (Android Keystore / iOS Secure Enclave), and only the pass-or-fail result and a signed token shall be returned to the app. The token shall be sent to the bank server over TLS 1.2 or higher and shall expire within 5 minutes.
+
+   Why they are written this way
+   - The functional requirement is testable — a tester can measure the 3 seconds, the 3 attempts and the fallback.
+   - The security requirement states a control, not a feature, and it follows the rule that biometric data must never leave the device. Bangladesh Bank's ICT Security Guideline and PCI-DSS both require this kind of control for a banking app.
+   - Related non-functional requirements would cover performance, usability and availability.
+
+2. **What is Version Control (e.g., Git)? Explain the specific difference between "Committing" code and "Pushing" code.**
+
+   Answer: A version control system records every change made to a set of files, so any old version can be brought back and several people can work on the same project without overwriting each other.
+
+   What it gives a team
+   - Full history of who changed what and when.
+   - The ability to go back to any earlier working version.
+   - Branching, so a new feature is developed without breaking the main code, then merged.
+   - A central shared copy that the whole team works against.
+   - Git is a `distributed` VCS — every developer has a complete copy of the repository, so most work is done offline.
+
+   Commit vs push
+   ```
+   Working Directory --git add--> Staging Area --git commit--> Local Repository
+                                                                     |
+                                                                 git push
+                                                                     v
+                                                            Remote Repository
+                                                              (GitHub / GitLab)
+   ```
+
+   | Point | git commit | git push |
+   |---|---|---|
+   | Where the change goes | Local repository, on your own machine | Remote repository on the server |
+   | Internet needed | No | Yes |
+   | Who can see it | Only you | The whole team |
+   | Undo | Easy — reset or amend | Hard — history is already shared |
+   | Scope | Saves one snapshot with a message | Uploads all unpushed commits |
+
+   - Committing is like saving a checkpoint in your own copy of the work. You can commit ten times on a plane with no network.
+   - Pushing is publishing those saved checkpoints to the shared server so teammates can pull them.
+   - So every push sends commits, but a commit does nothing for the team until it is pushed.
+
+## Object-Oriented Programming (2)
+
+1. **Explain the concept of Inheritance in Object-Oriented Programming. Name and briefly describe three common types of inheritance used in OOP.**
+
+   Answer: Inheritance lets a new class take the properties and methods of an existing class. The existing class is the parent (base or super) class and the new one is the child (derived or sub) class. It models an `is-a` relationship — a Car is a Vehicle.
+
+   Why it is used
+   - Code reuse — common code is written once in the parent and shared by every child.
+   - Extensibility — a child adds its own members without touching the parent.
+   - It enables runtime polymorphism, because a child object can be referred to by a parent reference and can override parent behaviour.
+
+   Three common types
+
+   Single inheritance — one child derives from one parent.
+   ```
+   Vehicle
+      |
+     Car
+   ```
+   - The simplest form. Car gets `start()` and `stop()` from Vehicle and adds `openBoot()`.
+
+   Multilevel inheritance — a child becomes the parent of another class, forming a chain.
+   ```
+   Vehicle
+      |
+     Car
+      |
+   SportsCar
+   ```
+   - SportsCar inherits from Car, which inherits from Vehicle, so SportsCar has the members of both.
+
+   Hierarchical inheritance — several children derive from one parent.
+   ```
+        Vehicle
+        /  |   \
+      Car Bus  Truck
+   ```
+   - All three share Vehicle's code but each adds its own behaviour.
+
+   Other types worth naming
+   - Multiple inheritance — one child with two parents. C++ supports it; Java does not, to avoid the `diamond problem`, and uses interfaces instead.
+   - Hybrid inheritance — a combination of the above.
+
+   ```java
+   class Vehicle {
+       void start() { System.out.println("Vehicle starts"); }
+   }
+   class Car extends Vehicle {
+       void openBoot() { System.out.println("Boot opened"); }
+   }
+   ```
+
+2. **What is Polymorphism? Discuss about different types of Polymorphism with example?**
+
+   Answer: Polymorphism means "many forms". It lets the same method name behave differently depending on the object or the arguments. It is one of the four pillars of OOP, along with encapsulation, inheritance and abstraction.
+
+   Compile-time polymorphism (static binding, early binding)
+   - Achieved by `method overloading` — several methods share a name but differ in the number or type of parameters. The compiler picks the right one from the arguments.
+   - Operator overloading in C++ is the other example.
+
+   ```java
+   class Calculator {
+       int add(int a, int b)          { return a + b; }
+       double add(double a, double b) { return a + b; }
+       int add(int a, int b, int c)   { return a + b + c; }
+   }
+   // add(2,3) -> 5     add(2.5,3.5) -> 6.0     add(1,2,3) -> 6
+   ```
+
+   Runtime polymorphism (dynamic binding, late binding)
+   - Achieved by `method overriding` — a child class gives its own version of a parent method. Which version runs is decided at runtime from the actual object, not from the reference type.
+
+   ```java
+   class Shape  { void draw() { System.out.println("Drawing a shape"); } }
+   class Circle extends Shape { void draw() { System.out.println("Drawing a circle"); } }
+   class Square extends Shape { void draw() { System.out.println("Drawing a square"); } }
+
+   Shape s = new Circle();
+   s.draw();          // prints "Drawing a circle" - decided at runtime
+   ```
+
+   | Point | Compile-time | Runtime |
+   |---|---|---|
+   | Achieved by | Overloading | Overriding |
+   | Binding | Early, at compile time | Late, at run time |
+   | Inheritance needed | No | Yes |
+   | Speed | Faster | Slightly slower, uses a virtual table |
+
+   - Why it matters: a single line such as `for (Shape s : shapes) s.draw();` works for every shape that exists today and for any new shape added tomorrow, without changing that loop. That is the open-closed principle in practice.
 
 ## Digital Logic Design (1)
 
@@ -1847,47 +1716,3 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    - One thread crashing can bring the whole process down, since the address space is shared.
 
    - Examples: a browser with one thread per tab, a media player decoding audio and video on separate threads, and a database server handling many client connections at once.
-
-## Mathematics (1)
-
-1. **A rectangle and a square have the same area. The square has a perimeter of 32 meters. The width of the rectangle is 4 meters. Find the length of the rectangle (in meters).**
-
-   Answer:
-
-   Given
-   ```
-   Perimeter of square      = 32 m
-   Width of rectangle       = 4 m
-   Area of rectangle        = Area of square
-   ```
-
-   Step 1 — find the side of the square
-   ```
-   Perimeter = 4 x side
-          32 = 4 x side
-        side = 32 / 4 = 8 m
-   ```
-
-   Step 2 — find the area of the square
-   ```
-   Area = side x side = 8 x 8 = 64 square metres
-   ```
-
-   Step 3 — the rectangle has the same area
-   ```
-   Area of rectangle = 64 square metres
-   ```
-
-   Step 4 — find the length
-   ```
-   Area   = length x width
-     64   = length x 4
-   length = 64 / 4 = 16 m
-   ```
-
-   Final answer: the length of the rectangle is 16 metres.
-
-   Check
-   ```
-   Rectangle area = 16 x 4 = 64  =  square area 64  OK
-   ```
