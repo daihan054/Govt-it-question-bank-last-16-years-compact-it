@@ -1,12 +1,27 @@
 ## hand note prompt — ONE CHAPTER (worker spec)
 
-SUBJECT = <chapter>   (jemon: data-structure)
+SUBJECT = ai-and-ml   (IT chapter — GfG-based, RULE 1 projojjo)
 
 TASK
-written-answers/<chapter>.md ar mcq-answers/<chapter>.md ke ekta "chapter" hisebe dhore,
-ekta hand-note banate hobe: hand-note/<chapter>.md
-(hand-note/computer-networks.md already ache — SEITA-I REFERENCE. Age oita pore nao,
+"written-answers/ai-and-ml.md" ar "mcq-answers/ai-and-ml.md" ke ekta "chapter" hisebe dhore,
+ekta hand-note banate hobe: "hand-note/ai-and-ml.md"
+("hand-note/computer-networks.md" already ache — SEITA-I REFERENCE. Age oita pore nao,
 format, depth, style hubhu oi-rokom hobe. Oi file er kono kichu edit korbe na.)
+
+CHAPTER-SPECIFIC NOTE (ai-and-ml)
+- mcq file-e prai shob question genuine AI/ML concept (~18). written file-e kintu
+  "Artificial Intelligence & Machine Learning" section-e onek stray question ache
+  (cybersecurity, math/aptitude, essay/composition, database, GK, modulation ityadi).
+  Section-er nam-er upor bharosha na kore protita question nijer chokhe dekho;
+  genuine AI/ML na hole BAAD dao (RULE 3).
+- Written-er onno section gulo (jemon Expert Systems, Neural Networks, Search etc.)
+  real AI/ML topic hole unify koro.
+- Topic-er example: Supervised/Unsupervised/Reinforcement Learning, Regression,
+  Classification, Overfitting/Underfitting, Neural Networks, Expert Systems, AI Search,
+  Evaluation Metrics, Clustering, NLP/Computer Vision — file dekhe ashol list banao.
+- GROUP B: ML/AI-er emon topic jegulo ekhono question-e ashe ni kintu ashte pare
+  (jemon Decision Tree, SVM, K-Means, Gradient Descent, Bias-Variance, CNN/RNN,
+  Generative AI/LLM) — question pattern dekhe nije decide koro.
 Onno kono file touch korbe na. written-answers/ ar mcq-answers/ er kono question/answer/
 heading/count change hobe na — shudhu PORA hobe.
 
@@ -83,7 +98,9 @@ kono/prai question ashe ni, kintu question pattern dekhe ashar shombhabona ache
 Protita B topic-e ekhon-o 0,0 — question list thakbe na. B-r details-o GfG theke, same depth.
 
 RULE 5 — OUTPUT FORMAT (exact)
-File-er shurute TOC:
+File-er shurute TOC. TOC-te GROUP A-r topic gulo combined count (mcq + written)
+DESCENDING order-e thakbe (beshi question-wala topic sobar upore, tie hole stable).
+Section gulo-o file-e TOC-er ekoi order-e thakbe:
   # TOPIC which has previous year questions
   1. [Topic (mcq, written)](#anchor)
   ...
@@ -92,7 +109,8 @@ File-er shurute TOC:
 Tarpor GROUP A section:
   ## <Topic> (<mcq>, <written>)
   <details ...>
-  **Previous MCQ questions:**
+  *Source (GfG): page-names — URL*
+  **Previous MCQ questions:**   (topic-er SHESHE, source line-er pore)
   - <question ta hubhu, first line, exam tag shoho, plain text, hyperlink na>
   **Previous Written questions:**
   - ...
