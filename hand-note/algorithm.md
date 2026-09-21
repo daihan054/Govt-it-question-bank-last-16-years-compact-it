@@ -1,0 +1,2208 @@
+# Algorithm — Hand Note
+
+Source: `written-answers/algorithm.md` and `mcq-answers/algorithm.md`. Counts are written as **(MCQ count, Written count)**.
+
+# TOPIC which has previous year questions
+
+1. [Binary Search (11, 12)](#binary-search-11-12)
+2. [BFS & DFS (Graph Traversal) (2, 15)](#bfs--dfs-graph-traversal-2-15)
+3. [Algorithm Complexity & Asymptotic Notation (Time, Space, Big-O) (3, 14)](#algorithm-complexity--asymptotic-notation-time-space-big-o-3-14)
+4. [Bubble, Selection & Insertion Sort (4, 12)](#bubble-selection--insertion-sort-4-12)
+5. [Sorting Algorithms Overview (Complexity, Stability, In-place, Choosing) (10, 4)](#sorting-algorithms-overview-complexity-stability-in-place-choosing-10-4)
+6. [Shortest Path (Dijkstra, Bellman-Ford, Floyd-Warshall) (4, 10)](#shortest-path-dijkstra-bellman-ford-floyd-warshall-4-10)
+7. [Dynamic Programming (Memoization, Tabulation, Fibonacci, Kadane) (6, 6)](#dynamic-programming-memoization-tabulation-fibonacci-kadane-6-6)
+8. [Merge Sort (2, 9)](#merge-sort-2-9)
+9. [Graph Basics & Terminology (Types, Eulerian, Bipartite, Tree) (4, 7)](#graph-basics--terminology-types-eulerian-bipartite-tree-4-7)
+10. [Quick Sort (2, 8)](#quick-sort-2-8)
+11. [Greedy Algorithms (Activity Selection, Fractional Knapsack) (0, 9)](#greedy-algorithms-activity-selection-fractional-knapsack-0-9)
+12. [Linear Search & Hashing-based Search (6, 2)](#linear-search--hashing-based-search-6-2)
+13. [Divide & Conquer (incl. Matrix Multiplication, Strassen) (4, 4)](#divide--conquer-incl-matrix-multiplication-strassen-4-4)
+14. [Minimum Spanning Tree (Kruskal & Prim) (1, 6)](#minimum-spanning-tree-kruskal--prim-1-6)
+15. [Algorithm Definition & Basics (5, 1)](#algorithm-definition--basics-5-1)
+16. [Heap Sort & Binary Heap (0, 5)](#heap-sort--binary-heap-0-5)
+17. [Graph Representation (Adjacency Matrix vs List) (1, 4)](#graph-representation-adjacency-matrix-vs-list-1-4)
+18. [Greedy vs Dynamic Programming vs Divide & Conquer (Comparison) (0, 5)](#greedy-vs-dynamic-programming-vs-divide--conquer-comparison-0-5)
+19. [Topological Sort & Cycle Detection (2, 2)](#topological-sort--cycle-detection-2-2)
+20. [Huffman Coding (Data Compression) (2, 1)](#huffman-coding-data-compression-2-1)
+21. [Recurrence Relations (Substitution & Recursion Tree) (0, 2)](#recurrence-relations-substitution--recursion-tree-0-2)
+22. [NP-Hard, NP-Complete & Reduction (1, 1)](#np-hard-np-complete--reduction-1-1)
+23. [Radix Sort (0, 1)](#radix-sort-0-1)
+
+# TOPIC which may come in future exam
+
+1. [Master Theorem (Solving Divide & Conquer Recurrences)](#master-theorem-solving-divide--conquer-recurrences-0-0)
+2. [0/1 Knapsack & Longest Common Subsequence (Classic DP)](#01-knapsack--longest-common-subsequence-classic-dp-0-0)
+3. [Backtracking (N-Queens, Sudoku, Rat in a Maze)](#backtracking-n-queens-sudoku-rat-in-a-maze-0-0)
+4. [Disjoint Set (Union-Find)](#disjoint-set-union-find-0-0)
+5. [Tower of Hanoi & Recursion](#tower-of-hanoi--recursion-0-0)
+6. [Counting Sort & Bucket Sort](#counting-sort--bucket-sort-0-0)
+7. [Jump Search & Interpolation Search](#jump-search--interpolation-search-0-0)
+8. [String Matching (Naive & KMP)](#string-matching-naive--kmp-0-0)
+9. [Branch and Bound](#branch-and-bound-0-0)
+10. [Floyd–Warshall & Johnson (All-Pairs Shortest Path)](#floydwarshall--johnson-all-pairs-shortest-path-0-0)
+
+---
+
+## Binary Search (11, 12)
+
+### Idea
+Binary search finds a target in a **sorted** array by repeatedly **halving** the search range. Compare the target with the **middle** item. If equal, done. If the target is smaller, search the left half. If larger, search the right half.
+
+### Required conditions
+1. The data must be **sorted**.
+2. Any element must be reachable in **constant time** (random access, like an array). So it does **not** suit a plain linked list.
+- The question "which is **not** a required condition?" → a mechanism to **insert or delete** elements is **not** needed. Binary search only reads the list. It needs sorted data and direct access to the middle element.
+
+### Algorithm (iterative)
+```
+BinarySearch(A, low, high, x)
+  while low <= high
+    mid = low + (high - low) / 2
+    if A[mid] == x : return mid
+    else if x < A[mid] : high = mid - 1
+    else low = mid + 1
+  return -1
+```
+### Recursive pseudocode `binarySearch(array, target, low, high)`
+```
+binarySearch(array, target, low, high)
+  if low > high : return -1
+  mid = (low + high) / 2
+  if array[mid] == target : return mid
+  if target < array[mid] : return binarySearch(array, target, low, mid-1)
+  return binarySearch(array, target, mid+1, high)
+```
+
+### Worked example
+Array `[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]`, target 23.
+- low=0, high=9 → mid=4 (16) → 23 > 16 → low=5
+- low=5, high=9 → mid=7 (56) → 23 < 56 → high=6
+- low=5, high=6 → mid=5 (23) → **found at index 5**. Only 3 comparisons.
+
+### Complexity
+| Case | Time |
+|---|---|
+| Best | O(1) (middle item is the target) |
+| Average | **O(log n)** |
+| Worst | **O(log n)** |
+- Space: iterative **O(1)**, recursive **O(log n)** (call stack).
+- **Recurrence:** `T(n) = T(n/2) + O(1)` → `T(n) = O(log n)`. Each step throws away half the items, so after k steps `n/2^k = 1`, so `k = log₂ n`.
+- **1 million items:** `log₂(1,000,000) ≈ 19.9` → **about 20 comparisons** in the worst case. (Linear search may need 1,000,000.)
+- Average comparisons for a list of n items is about `log₂ n`.
+
+### Which search for one million sorted integers? (asked twice)
+**Binary search.** The array is sorted and random access is available. It needs ~20 comparisons and O(1) space. Linear search is O(n) and hashing needs extra memory and a build step.
+
+### Linear vs binary search
+| Point | Linear | Binary |
+|---|---|---|
+| Data order | Any | **Sorted** |
+| Time (worst) | O(n) | **O(log n)** |
+| Best time | O(1) | O(1) |
+| Extra structure | None | Random access (array) |
+| Linked list | Works | Poor |
+| Code | Very simple | Slightly harder |
+| Best for | Small / unsorted data | Large sorted data |
+
+### Other facts often asked
+- For a sorted array of distinct items, **delete an element is not O(1)**: the items after it must shift, which costs O(n). Reading the i-th smallest/largest by index is O(1). Searching by value is O(log n).
+- **Majority element check (more than n/2 times) in a sorted array:** such an element must sit at index `n/2`. Take `A[n/2]`, then use binary search to find its first and last position. Total **Θ(log n)** comparisons. (Written by me, not from GfG.)
+- Sorted by the search key (student number) is the arrangement suited to binary search.
+- Uses: database indexes (B-trees), `git bisect`, IP routing tables, square root, rotated-array search.
+- Other search: **jump search** and **interpolation search** are in the "future" topics.
+
+```mermaid
+flowchart TD
+  A["Sorted array, low and high"] --> B["mid = middle index"]
+  B --> C{"Compare target with A[mid]"}
+  C -->|"equal"| D["Found"]
+  C -->|"target smaller"| E["Search left half"]
+  C -->|"target larger"| F["Search right half"]
+  E --> B
+  F --> B
+```
+Each comparison removes half of the remaining items.
+
+*Source (GfG): binary-search (and search summary of complexity-analysis-of-binary-search). The 1-million calculation, the sample trace and the majority-element hint are worked out by me (not from GfG).*
+
+**Previous MCQ questions:**
+- **Which of the following is not the required condition for a binary search algorithm?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*
+- **In binary search, what is the average number of comparison required for search an element in a list is the element number is–** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*
+- **The Average-case Time Complexity of the binary search algorithm is-** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 104 (ET: N/A)]*
+- **The binary search algorithm is used to search for a given item when items are sorted. If the number of items is 1 million, which of the following is the closest to the maximum number of comparisons required to find the item.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 105 (ET: N/A)]*
+- **Suppose you searching student data using student number as the key. Which of following arrangement of the student data is suited for binary search?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 85 (ET: N/A)], [Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 183 (ET: N/A)]*
+- **Which of the following operations is not O(1) for an array of sorted data. You may assume that array elements are distinct.** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 88 (ET: N/A)]*
+- **The minimum number of comparisons required to determine if an integer appears more than n/2 times in a sorted array of n integers is-** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 89 (ET: N/A)]*
+- **The complexity of Binary search algorithm is-** *[Combined Bank Senior Officer (IT) 2018 compact it 221 (ET: DU)], [Probashi Kallyan Bank Assistant Programmer 2018 compact it 235 (ET: N/A)]*
+- **The time complexity of binary search is -----** *[Combined 3 Bank Assistant Programmer 2018 compact it 229 (ET: N/A)]*
+- **Binary search worst time complexity is-** *[DESCO Assistant Engineer (CSE) 2016 compact it 256 (ET: N/A)]*
+- **For s sorted linear array, which is the fastest algorithm to find the location?** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)]*
+
+**Previous Written questions:**
+- **An array contains one million sorted integers. Which searching algorithm would you choose to find a given element? Justify your answer.** [SO IT 25-07-2026]
+- **Write down the Pseudo Code for recursive binary search algorithm. Use the following function definition: binarySearch(array, target, low, high).** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1338 (ET: N/A)]*
+- **What is the complexity of Binary algorithm?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+- **6.14 An array contains one million sorted integers. Which searching algorithm would you choose to find a given element? Justify your answer.** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
+- **Explain Algorithm of Binary search.** *[BEPZA Programmer 03.11.2023 compact it 562 (ET: N/A)]*
+- **Binary search using recursive function.** *[Teletalk Assistant Manager (IT) 2023 compact it 466 (ET: N/A)]*
+- **(খ) Linear Search এবং Binary Search এর মধ্যে পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 605 (ET: N/A)]*
+- **Write a C/C++ program for binary search.** *[Petrobangla Assistant Manager (IT) 16.09.2022 compact it 712 (ET: BUET)]*
+- **(a) Write a program in C/C++/Java to perform binary search on a list of integer members.** *[BPSC Workshop Maintenance Engineer (CSE) 2021 compact it 791 (ET: N/A)]*
+- **যে কোন একটা array নাও, সেই array থেকে একটি সংখ্যার binary search করার step গুলো লিখ এবং এর time complexity কত হবে তা বের কর।** *[DPDC ( Technical part) JAM (ICT) 2020 compact it 973-974 (ET: BUET)]*
+- **(খ) Binary Search কিভাবে করা হয়? উদাহরণসহ দেখান।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1087 (ET: N/A)]*
+- **You are given a sorted array of integers. Write an algorithm using Binary Search to search for a given key element in the array. If the element is found, return its index; otherwise, return -1.** *[ICB Asset Management Company Ltd Assistant Programmer; Date: 01 January 2024 Exam taker: FBS, DU; Marks: Non:50 Tech:50 [bitbox it book 319]]*
+
+## BFS & DFS (Graph Traversal) (2, 15)
+
+### Breadth First Search (BFS)
+- Explore **level by level**. Visit the source, then all its neighbours, then their neighbours. Nodes are visited in **increasing distance** from the source.
+- Uses a **Queue** (FIFO). A `visited` array stops repeats.
+- **Steps:**
+  1. Mark the source visited and enqueue it.
+  2. While the queue is not empty: dequeue `u`, process `u`.
+  3. For each unvisited neighbour of `u`: mark visited and enqueue.
+- For a disconnected graph, start BFS again from every unvisited vertex.
+
+### Depth First Search (DFS)
+- Go **as deep as possible** along one branch, then **backtrack**.
+- Uses a **Stack** (or recursion). Works like tree **preorder**.
+- **Steps:** mark `u` visited and process it → for each unvisited neighbour `v`, call DFS(v) → when there is none, go back.
+- Example (GfG): edges 0-1, 0-2, 1-2, 2-3, 2-4. DFS from 0 gives **0, 1, 2, 3, 4**.
+- The order depends on how neighbours are listed. A graph can have several valid DFS orders.
+
+### Traversal of a binary tree
+- BFS = **level order** (root, then level 1 left to right, …). DFS = **preorder** (root, left, right) in the usual tree version. With alphabetical ordering rule: when a node has many neighbours, take them in alphabetical order.
+- Example tree A → (B, C), B → (D, E), C → (F). BFS: A B C D E F. DFS (preorder): A B D E C F.
+
+### Complexity
+| | BFS | DFS |
+|---|---|---|
+| Time | **O(V + E)** (adjacency list) | **O(V + E)** |
+| Space | O(V) (queue) | O(V) (stack / recursion depth) |
+| Adjacency matrix | O(V²) | O(V²) |
+
+### BFS vs DFS (very common)
+| Point | BFS | DFS |
+|---|---|---|
+| Data structure | **Queue** | **Stack / recursion** |
+| Order | Level by level (FIFO) | Deep first, then backtrack (LIFO) |
+| Tree built | Level by level | Sub-tree by sub-tree |
+| Shortest path (unweighted) | **Yes** | No |
+| Memory | Can be large (widest level) | Usually smaller (only the current path) |
+| Best when | Answer is near the source | Answer is far / deep, or exploring all paths |
+| Uses | Shortest path, bipartite check, network broadcast, level order | Cycle detection, topological sort, connected components, SCC, mazes |
+- **Which is faster?** Both are O(V+E). In practice BFS is faster if the goal is near; DFS if it is deep. **Which needs more memory?** Usually **BFS** (it stores a whole level). In the MCQ "which search algorithm requires less memory?" the answer is **DFS**.
+- **Why DFS can be better than BFS:** it uses less memory on wide graphs, is simple by recursion, and suits problems that need a full path or backtracking (cycles, topological order, connected components).
+
+### DFS limitations and fixes
+- **Deep or infinite branches** can cause **stack overflow** or endless search. Fix: **depth-limited DFS** or **iterative deepening**, or use an explicit stack.
+- Does **not** guarantee the shortest path. Fix: use BFS (or Dijkstra for weights).
+- Can revisit nodes in cyclic graphs. Fix: keep a `visited` array.
+- Result depends on neighbour order.
+
+### BFS cost with branching factor (worked)
+Branching factor b = 4, goal at depth d = 5.
+- Nodes generated up to depth 5: `1 + 4 + 4² + 4³ + 4⁴ + 4⁵ = (4⁶ − 1)/3 = 1365`.
+- **Time complexity O(b^d) = O(4⁵) ≈ 1024** (order), exact worst count 1365 nodes.
+- **Space complexity O(b^d)** (the frontier holds about 4⁵ = 1024 nodes).
+- At 10,000 nodes per second: `1365 / 10000 ≈ 0.14 second`. (Written by me, not from GfG. The general "BFS = O(V+E)" formula is from GfG.)
+
+### Cycle detection with DFS (short)
+- **Directed graph:** keep `visited[]` and `recStack[]`. If DFS meets a vertex already in the current recursion stack, there is a **back edge → cycle**. See the "Topological Sort & Cycle Detection" topic.
+
+```mermaid
+flowchart LR
+  S["Start vertex"] --> B["BFS: queue, level by level"]
+  S --> D["DFS: stack, deep then backtrack"]
+  B --> B1["Shortest path in unweighted graph"]
+  D --> D1["Cycles, topological sort, components"]
+```
+Same start, two strategies. Pick BFS for nearest answers and DFS for structure problems.
+
+*Source (GfG): breadth-first-search-or-bfs-for-a-graph, depth-first-search-or-dfs-for-a-graph, difference-between-bfs-and-dfs — https://www.geeksforgeeks.org/dsa/difference-between-bfs-and-dfs/. The BFS branching-factor calculation, the sample tree and the DFS fixes (depth-limited, iterative deepening) are (not from GfG).*
+
+**Previous MCQ questions:**
+- **Which of the following search algorithm requires less memory?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 44 (ET: N/A)]*
+- **To implement Dijkstra's shortest path algorithm on unweighted graphs so that it runs in linear time, the data structure to be used is-** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 86 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Why DFS better than BFS, Explain?** *[DPDC Assistant Engineer (CSE) 17.10.2025 compact it 1453 (ET: N/A)]*
+- **What are the BFS and DFS value for the Binary tree from the following figure?** *[BIWTA Assistant Engineer (CSE) 24.02.2023 compact it 459 (ET: BUET)]*
+- **What are BFS and DFS for Binary Tree?** *[BAPEX Assistant General Manager (ICT) 20.01.2023 compact it 464 (ET: BUET)]*
+- **(খ) BFS ও DFS এর পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 604 (ET: N/A)]*
+- **অথবা, (ক) BFS অ্যালগরিদম উদাহরণসহ ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 622 (ET: N/A)]*
+- **(খ) Node A থেকে শুরু করে নিম্নোক্ত গ্রাফটির DFS Traversal লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 622 (ET: N/A)]*
+- **Difference between depth first and breadth first search.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 682 (ET: N/A)]*
+- **(b) What are the main limitation of Depth First Search (DFS)? Is there any way to solve these issues?** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (CSE) 13.09.2022 compact it 687 (ET: N/A)]*
+- **DFS complexity (Approximate)** *[Telephone Shilpa Sangstha Ltd. (TSS) Assistant Programmer 2022 compact it 718 (ET: N/A)]*
+- **Follow alphabetical ordering while considering the order of nodes traversed. (Find BFS and DFS)** *[Titas Gas Assistant Engineer (CSE) 2021 compact it 823 (ET: BUET)]*
+- **True false (DFS/ Directed graph related) [হুবহু প্রশ্ন সংগ্রহ করা সম্ভব হয়নি]** *[RAKUB Maintenance Engineer (PO) 05.10.2021 compact it 858 (ET: N/A)]*
+- **Draw BFS and DFS tree starting node A-** *[BGDCL (Bakhrabad Gas) Assistant Engineer (CSE) 19.11.2021 compact it 878 (ET: BUET)]*
+- **(c) Between Depths first search (DFS) and Breath first search (BFS). Which one is faster? Which one requires more memory?** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 887 (ET: N/A)]*
+- **Find the time and space complexity of BFS which has branch 4 branch and the target at level 5? If cpu can explore 10000 nodes per second find the time required and if the memory 1KB find the required memory.** *[NRCC Assistant Programmer 2021 compact it 931 (ET: N/A)]*
+- **Run the BFS algorithm from vertex 1 and draw the BFS tree.** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1033-1034 (ET: BUET)]*
+
+## Algorithm Complexity & Asymptotic Notation (Time, Space, Big-O) (3, 14)
+
+### What is complexity?
+The **complexity of an algorithm** tells how much **time** (time complexity) and **memory** (space complexity) it needs as the **input size n** grows. It counts **how many times statements run**, not seconds (real time depends on the machine).
+- **Time complexity:** number of basic steps as a function of n.
+- **Space complexity:** extra memory used (variables, arrays, recursion stack).
+- Two main measures of efficiency = **time and space**.
+- Types by case: **best**, **average**, **worst** case.
+
+### Factors that affect complexity (the "describe factors" question)
+1. **Input size n** (main factor).
+2. **Nature of the input** (sorted, reverse, random: quick sort O(n log n) on random data, O(n²) on sorted data with a bad pivot).
+3. **Algorithm design** (loops, recursion, data structure used).
+4. **Data structure used.**
+5. **Machine and language** (speed, compiler) – affect actual time but not the growth rate.
+6. **Memory available / cache.**
+
+### Asymptotic notations
+| Notation | Meaning | Bound | Used for |
+|---|---|---|---|
+| **Big-O  O(g)** | `f(n) ≤ c·g(n)` for large n | **Upper bound** | **Worst case** |
+| **Big-Omega  Ω(g)** | `f(n) ≥ c·g(n)` | **Lower bound** | **Best case** |
+| **Big-Theta  Θ(g)** | `c1·g(n) ≤ f(n) ≤ c2·g(n)` | **Tight (both) bound** | Exact growth / average case |
+- **Θ in asymptotic evaluation represents the tight (exact) bound** (both upper and lower).
+- How to get Θ: **drop the low-order terms and constants**. `3n² + 5n + 2 → Θ(n²)`.
+- Properties: reflexive, transitive, Θ is symmetric, `f = O(g)` and `f = Ω(g)` together mean `f = Θ(g)`.
+- Insertion sort: best Θ(n), worst Θ(n²). Big-O simply says O(n²).
+- **Order of growth (small → big):** `1 < log n < n < n log n < n² < n³ < 2ⁿ < n!`.
+
+### How to find the complexity of code
+| Code pattern | Time |
+|---|---|
+| Statements without loops | O(1) |
+| Loop `for i in 1..n` | O(n) |
+| Two nested loops both to n | **O(n²)** |
+| Three nested loops both to n | **O(n³)** |
+| Loop where `i` doubles or halves (`i = i*2`) | **O(log n)** |
+| Loop over N with inner loop over M | **O(N·M)** |
+| Two loops one after another | O(n) + O(n) = O(n) (add, keep the largest) |
+| Recursive call halving input, one call | O(log n) |
+| Recursive call on n−1 with 2 calls | O(2ⁿ) |
+- **Space:** counts extra memory. A few variables → O(1). An extra array of size n → O(n). Recursion depth d → O(d) stack.
+
+### Worked code questions
+- `for(i<n) for(j<n) for(k<n) count++;` → three nested loops → **time O(n³)**, **space O(1)**.
+- `for i in N: for j in M:` (two nested loops) → **time O(N·M)**, **space O(1)**.
+- **findDuplicates(arr, n)** with `for i in 0..n-1, for j in i+1..n-1, if arr[i]==arr[j] print` → inner loop runs (n−1)+(n−2)+…+1 = `n(n−1)/2` times → **time O(n²)**, **space O(1)** (only i, j).
+- **Write an algorithm with O(log n)** complexity: **binary search**, or a loop like `i = 1; while (i < n) { i = i * 2; }` (runs log₂ n times).
+- **Complexity of algorithms:** Bubble sort O(n²), Quick sort O(n log n) avg / O(n²) worst, Merge sort O(n log n), Binary search O(log n), DFS O(V+E), BFS O(V+E). (For the "best, worst of binary search, quick sort, DFS": Binary: O(1) / O(log n). Quick: O(n log n) / O(n²). DFS: O(V+E) both.)
+- **`O(N²)` for a data-structure/algorithm:** typical examples are bubble/selection/insertion sort and nested-loop pair checks (the exam sentence was cut off).
+- **Worst-case complexity of Bubble, Quick, Merge:** O(n²), O(n²), O(n log n).
+
+### Categories of complexity
+Constant O(1), logarithmic O(log n), linear O(n), linearithmic O(n log n), quadratic O(n²), cubic O(n³), exponential O(2ⁿ), factorial O(n!).
+
+```mermaid
+flowchart LR
+  A["Algorithm"] --> B["Time complexity"]
+  A --> C["Space complexity"]
+  B --> D["Best: Omega"]
+  B --> E["Average: Theta"]
+  B --> F["Worst: Big-O"]
+```
+Complexity is measured for time and space, and each is given for best, average and worst case.
+
+*Source (GfG): types-of-asymptotic-notations-in-complexity-analysis-of-algorithms, understanding-time-complexity-simple-examples (fetched page was short: only O(1), O(n), O(log n) examples) — https://www.geeksforgeeks.org/dsa/types-of-asymptotic-notations-in-complexity-analysis-of-algorithms/. The loop-pattern table, code answers, factors list and space rules are (not from GfG).*
+
+**Previous MCQ questions:**
+- **The time taken by NP-class sorting algorithm is-** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*
+- **The \Theta notation in asymptotic evaluation represents—** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)]*
+- **Two main measures for the efficiency of an algorithm are?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 235 (ET: N/A)]*
+
+**Previous Written questions:**
+- **(a) Algorithm এর Computational Complexity এর মধ্যে পার্থক্য**
+- **Analyze the following C function and determine its Big O Time Complexity and Space Complexity. Explain your reasoning.** *[Dhaka Power Distribution Company (DPDC) Post: Junior Assistant Manager Exam Taker: BUET Date: 27.06.2025 [bitbox it book 83-84]]*
+- **Analyze the time and space complexity of the following code:**
+- **What is complexity of Algorithm? Categorize complexity of Algorihm.** *[BKSP Assistant Programmer 13.07.2024 compact it 1458 (ET: N/A)]*
+- **(ক) Algorithm-এর Computational Complexity এর সংজ্ঞা লিখুন।** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
+- **Including Time and Space complexity....** *[RAKUB Assistant Network System Engineer 03.11.2023 compact it 553 (ET: BIBM)]*
+- **What is complexity? Find the Complexity from code and explain.** *[NPCBL Executive Trainee (Software) 26.05.2023 compact it 501 (ET: IBA)]*
+- **What is Big O and Big Omega?** *[Bangladesh Livestock Research Institute Assistant Maintenance Engineer 20.05.2023 compact it 498 (ET: N/A)]*
+- **(খ) অ্যালগরিদমের complexity বলতে কী বোঝায়? কয়েকটি Sorting algorithm এর complexity উল্লেখ করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 606 (ET: N/A)]*
+- **Find out Best case, Worst case complexity of Binary search, Quick sort, Depth First Search.** *[RPGCL Assistant Manager (ICT) 2022 compact it 653 (ET: BUET)]*
+- **Data structure: Complexity O(N^2). [Full question collect সম্ভব হয় নি]** *[RAKUB Programmer (PO) 12.10.2021 compact it 853 (ET: N/A)]*
+- **There are no well-defined standards for writing algorithms. Efficiency of an algorithm depends on several factors. Similarly, complexity of an algorithm also depends of several factors. Describe the algorithm complexity factors.** *[Sonali & Janata Bank Officer (IT) 2020 compact it 983-984 (ET: DU)]* *[Bangladesh Bank Recruitment Test 2020 (ET: N/A)]*
+- **Write an algorithm which complexity is O(logn).** *[DESCO Sub-Assistant Engineer (CSE) 2019 compact it 1122 (ET: BUET)]*
+- **Find time and space complexity like below pseudo code.** *[Bangladesh Bank Assistant Programmer 2016 compact it 1266 (ET: N/A)]*
+
+## Bubble, Selection & Insertion Sort (4, 12)
+
+### Bubble sort
+- Repeatedly compare **adjacent** items and swap if they are in the wrong order. After pass 1 the **largest** item is at the end. After k passes the k largest are in place.
+- Optimisation: keep a `swapped` flag. If a full pass has no swap, stop. This gives **O(n) best case**.
+- **Algorithm:**
+```
+for i = 0 to n-2
+  swapped = false
+  for j = 0 to n-2-i
+    if A[j] > A[j+1] : swap(A[j], A[j+1]); swapped = true
+  if swapped == false : break
+```
+- Time: best O(n) (with flag), average and worst **O(n²)**. Space **O(1)**. Stable, in-place.
+- **Worked example (swap count):** `5, 8, 3, 6, 2` (ascending)
+  - Pass 1: (8,3) swap → 5,3,8,6,2; (8,6) swap → 5,3,6,8,2; (8,2) swap → 5,3,6,2,8. Swaps: 3
+  - Pass 2: (5,3) swap → 3,5,6,2,8; (6,2) swap → 3,5,2,6,8. Swaps: 2
+  - Pass 3: (5,2) swap → 3,2,5,6,8. Swaps: 1
+  - Pass 4: (3,2) swap → 2,3,5,6,8. Swaps: 1
+  - **Total swaps = 7** (equal to the number of inversions).
+- Good: simple, no extra memory, stable. Bad: very slow for big data, mostly used for teaching.
+
+### Selection sort
+- Find the **minimum** of the unsorted part and swap it to the front. Repeat.
+- **Algorithm:**
+```
+for i = 0 to n-2
+  min = i
+  for j = i+1 to n-1
+    if A[j] < A[min] : min = j
+  swap(A[i], A[min])
+```
+- Time: **O(n²) in all cases** (best, average, worst). Space O(1). **Not stable**. Only **n−1 swaps**.
+- **Worked example:** `45, 72, 80, 65, 84, 52, 37` (ascending)
+  - Pass 1: min 37 ↔ 45 → 37, 72, 80, 65, 84, 52, 45
+  - Pass 2: min 45 ↔ 72 → 37, 45, 80, 65, 84, 52, 72
+  - Pass 3: min 52 ↔ 80 → 37, 45, 52, 65, 84, 80, 72
+  - Pass 4: min 65 already there
+  - Pass 5: min 72 ↔ 84 → 37, 45, 52, 65, 72, 80, 84
+  - Pass 6: 80 in place → **37, 45, 52, 65, 72, 80, 84**
+  - For **descending** order (the Bangla question asks for marks from high to low) pick the **maximum** each time: 84, 80, 72, 65, 52, 45, 37.
+
+### Insertion sort
+- Like sorting playing cards in your hand. The left part is sorted. Take the next item and **insert** it at the right place by shifting bigger items right.
+- **Algorithm:**
+```
+for i = 1 to n-1
+  key = A[i]; j = i-1
+  while j >= 0 and A[j] > key : A[j+1] = A[j]; j = j-1
+  A[j+1] = key
+```
+- Time: best **O(n)** (already sorted), average and worst **O(n²)**. Space O(1). Stable, in-place, **adaptive, online**.
+- **Worked example:** `14, 33, 27, 10, 35, 19, 48, 44`
+  - Insert 33 → 14, 33
+  - Insert 27 → 14, 27, 33
+  - Insert 10 → 10, 14, 27, 33
+  - Insert 35 → 10, 14, 27, 33, 35
+  - Insert 19 → 10, 14, 19, 27, 33, 35
+  - Insert 48 → 10, 14, 19, 27, 33, 35, 48
+  - Insert 44 → **10, 14, 19, 27, 33, 35, 44, 48**
+- Used inside hybrid sorts (IntroSort, TimSort) and bucket sort. Best for small or nearly sorted lists.
+
+### Side-by-side
+| Point | Bubble | Selection | Insertion |
+|---|---|---|---|
+| Idea | Swap neighbours | Pick minimum | Insert into sorted part |
+| Best | O(n) | O(n²) | O(n) |
+| Worst | O(n²) | O(n²) | O(n²) |
+| Stable | Yes | No | Yes |
+| Swaps | Many | Fewest (n−1) | Shifts |
+| Adaptive | Yes | No | Yes |
+| Speed in test of 10,000 random ints (GfG) | slowest (0.13 s) | 0.035 s | fastest (0.018 s) |
+
+```mermaid
+flowchart LR
+  A["Unsorted array"] --> B["Bubble: swap neighbours"]
+  A --> C["Selection: pick min, swap to front"]
+  A --> D["Insertion: insert into sorted part"]
+  B --> E["Sorted"]
+  C --> E
+  D --> E
+```
+All three are simple O(n²) sorts. They differ in how they move items.
+
+*Source (GfG): bubble-sort-algorithm, insertion-sort-algorithm, comparison-among-bubble-sort-selection-sort-and-insertion-sort, analysis-of-different-sorting-techniques — https://www.geeksforgeeks.org/dsa/bubble-sort-algorithm/. The selection-sort pseudocode and my step-by-step traces of the exam arrays are worked out by me (not from GfG).*
+
+**Previous MCQ questions:**
+- **Which is correct characteristic of Selection Sort?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)]*
+- **The complexity of Bubble short algorithm is-** *[Combined Bank Maintenance Engineer 2018 compact it 225 (ET: N/A)], [Probashi Kallyan Bank Assistant Programmer: 2019 compact it 217 (ET: AUST)]*
+- **Bubble sort algorithm sorts n data items using?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 235 (ET: N/A)]*
+- **The complexity of Bubble sort algorithm is-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 248 (ET: N/A)]*
+
+**Previous Written questions:**
+- **(b) Write down the selection sort algorithm. Find out the best case, average case, and worst case time completely.** *[Cadet College (Combined) Lecturer ICT 11.05.2025 compact it 1448 (ET: N/A)]*
+- **Sort the following array using Insertion sort. 14, 33, 27, 10, 35, 19, 48, 44.** *[BREB Assistant Programmer (AP) 21.02.2025 compact it 1334 (ET: N/A)]*
+- **(খ) Bubble sort algorithm ব্যবহার করে নিচের সংখ্যাগুলো sort করুন। প্রতিটি ধাপ প্রদর্শন করতে হবে।** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
+- **How many member of swapping is needed to sort the number sequence 5, 8, 3, 6, 2 in ascending order using bubble sort.** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 672 (ET: N/A)]*
+- **(i) Bubble sort Algorithm লিখুন। এ অ্যালগরিদমটির Time Complexity বের করুন।** *[BPSC Assistant Programmer (Ministry of Commerce) 2021 compact it 783 (ET: N/A)]*
+- **Insertion sort is a simple sorting algorithm. Write a program to sort some given numbers using insertion sort algorithm.** *[Sonali & Janata Bank Officer (IT) 2020 compact it 989-990 (ET: DU)]* *[Bangladesh Bank Recruitment Test 2020 (ET: N/A)]*
+- **Bubble Sort কীভাবে কাজ করে উদাহরণসহ বুঝিয়ে লিখুন?** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1021 (ET: N/A)]*
+- **Selection Sort টেকনিক ব্যবহার করে নিম্নোক্ত ডাটা গুলোকে সর্টিং করুন। 45, 72, 80, 65, 84, 52, 37** *[NWPGCL Assistant Manager(ICT) 2020 compact it 1039-1040 (ET: DPI)]*
+- **(গ) উদাহরনসহ Bubble sort algorithm লিখুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1076-1077 (ET: N/A)]*
+- **(ক) নিম্নের সংখ্যাগুলোকে ঊর্ধ্বক্রমানুসারে সাজানোর জন্য Bubble Sort কিভাবে কাজ করবে তা ধাপে ধাপে প্রদর্শন করুন। 5, 8, 3, 6, 2** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1087 (ET: N/A)]*
+- **(ক) Selection sort পদ্ধতির Algorithm লিখুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1087-1088 (ET: N/A)]*
+- **(খ) ৭ জন ছাত্রের পরীক্ষার প্রাপ্ত Marks দেওয়া আছে: 45, 72, 80, 65, 84, 52, 37 Selection short ব্যবহার করে নম্বরগুলো নিম্নক্রমানুযায়ী সাজানোর প্রক্রিয়া ধাপে ধাপে লিখুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1088 (ET: N/A)]*
+
+## Sorting Algorithms Overview (Complexity, Stability, In-place, Choosing) (10, 4)
+
+### What is sorting?
+Sorting means arranging data in order (ascending or descending). Sorting algorithms are grouped as **comparison-based** (compare two items) and **non-comparison** (count or use digits: Counting, Radix, Bucket).
+
+### Master complexity table (learn this!)
+| Algorithm | Best | Average | Worst | Extra space | Stable? | In-place? |
+|---|---|---|---|---|---|---|
+| Bubble | O(n) | O(n²) | O(n²) | O(1) | Yes | Yes |
+| Selection | O(n²) | O(n²) | O(n²) | O(1) | No | Yes |
+| Insertion | O(n) | O(n²) | O(n²) | O(1) | Yes | Yes |
+| Merge | O(n log n) | O(n log n) | O(n log n) | O(n) | Yes | No |
+| Quick | O(n log n) | O(n log n) | **O(n²)** | O(log n) | No | Yes |
+| Heap | O(n log n) | O(n log n) | O(n log n) | O(1) | No | Yes |
+| Radix | O(nk) | O(nk) | O(nk) | O(n+k) | Yes | No |
+| Counting | O(n+k) | O(n+k) | O(n+k) | O(k) | Yes | No |
+| Bucket | O(n+k) | O(n+k) | O(n²) | O(n) | Yes | No |
+- Bubble and insertion get O(n) best case only when the array is already sorted (bubble needs the "swapped" flag).
+
+### Key definitions
+- **Stable sort:** equal keys keep their original order. Bubble, Insertion, Merge (and Counting, Radix) are stable. Selection, Quick, Heap are **not**.
+  - Selection sort example: `[4, 4, 1, 3]` → swapping 1 with the first 4 puts the two 4s in a new order.
+- **In-place sort:** uses no (or only O(1)/O(log n)) extra array. Merge sort is **not** in-place, it needs an extra array.
+- **Online sort:** can sort while data keeps arriving. Only **Insertion sort** is online.
+- **Adaptive:** faster when data is nearly sorted (Bubble with flag, Insertion).
+- **Inversion:** a pair `i < j` with `A[i] > A[j]`. The **maximum inversions** happen when the array is **reverse (descending) sorted**: `n(n−1)/2`. A sorted array has 0 inversions. Insertion sort's running time is about `n + inversions`.
+
+### Which sort should I choose? (exam favourites)
+| Situation | Best choice | Why |
+|---|---|---|
+| Nearly sorted / already sorted data (`1,2,3,8,15,10`) | **Insertion sort** | About O(n); Quick sort degrades to O(n²) |
+| All elements equal | **Insertion sort** | O(n) |
+| Unknown data, need guaranteed speed and stability | **Merge sort** | Always O(n log n) |
+| Random linked list, fastest | **Merge sort** | Needs no random access, no extra array for lists |
+| Very little extra memory, many items | **Heap sort** (or Quick) | In-place, O(1) extra |
+| 1 GB data but only 100 MB RAM | **External merge sort** | Sort 100 MB chunks, write them out, then merge the sorted chunks |
+| Least dependent on initial order | **Merge / Heap sort** | Same time for every input |
+| Small integers in a small range | **Counting / Radix** | Linear time |
+| Slowest of the usual set | **Bubble sort** (O(n²), many swaps) | |
+- "Fastest" in practice on random data: **Quick sort** (average O(n log n), small constants, cache-friendly). Merge sort is guaranteed. Radix is linear for fixed-length keys.
+- Selection sort makes only **O(n) swaps** (minimum writes). Insertion sort does fewer comparisons than selection in practice.
+- Merge sort is a **divide and conquer** sort. Quick sort is also divide and conquer (and can be seen as a randomised algorithm when the pivot is random). Its **randomised** version still has worst case O(n²) (very unlikely).
+
+### Passes and swaps
+- Bubble, Selection, Insertion all take up to **n−1 passes**. Merge sort has about **log n** levels.
+- Bubble sort swaps = number of inversions.
+
+### Time complexity from a recurrence
+- Merge sort `T(n) = 2T(n/2) + n` → `O(n log n)`. Quick sort worst case `T(n) = T(n−1) + n` → `O(n²)`.
+
+```mermaid
+flowchart TD
+  S["Sorting"] --> C["Comparison based"]
+  S --> N["Non-comparison"]
+  C --> C1["O(n²): Bubble, Selection, Insertion"]
+  C --> C2["O(n log n): Merge, Quick, Heap"]
+  N --> N1["Counting, Radix, Bucket"]
+```
+Simple sorts are O(n²). Divide-and-conquer or heap sorts are O(n log n). Counting, radix and bucket avoid comparisons.
+
+*Source (GfG): analysis-of-different-sorting-techniques, comparison-among-bubble-sort-selection-sort-and-insertion-sort — https://www.geeksforgeeks.org/dsa/analysis-of-different-sorting-techniques/. The external-sort recipe and the maximum-inversion formula `n(n−1)/2` are (not from GfG).*
+
+**Previous MCQ questions:**
+- **Which of the following sorting algorithms can be used to sort a random linked list with minimum time complexity?** *[Combined Bank Officer (IT) 04.10.2024 compact it 15 (ET: BIBM)], [Combined Bank Assistant Programmer 09.02.2024 compact it 20 (ET: BIBM)]*
+- **Which of the following sort algorithms has execution time that is least dependent on initial ordering of the input?** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*
+- **If we have a very small amount of additional memory, but a large number of items to sort, which of the following sorting algorithm should we use?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 44 (ET: N/A)]*
+- **Which of the following is not an in-place algorithm?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 87 (ET: N/A)]*
+- **An inversion in a an array A[] is a pair (A[i], A[j] such that A[i]>A[j} and i<j. An array will have maximum number of inversions if it is-** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 87 (ET: N/A)]*
+- **Given a sequence, S= {1, 2, 3, 8, 15, 10}; which of the following algorithms will be the fasted to sort this sequence in ascending order?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 153 (ET: DU)]*
+- **কোন Algorithm টি দ্রুত sorting করে?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 188 (ET: N/A)]*
+- **Which of the following is not a stable sorting algorithm in its typical implementation?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 204 (ET: AUST)]*
+- **You have to sort 1GB of data with only 100MB of available main memory. Which sorting technique will be more appropriate?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 204 (ET: AUST)]*
+- **Which is the slowest algorithm?** *[Bangladesh Bank Assistant Programmer 2016 compact it 244 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Write the Best case, worst case and average case time complexity for the following sorting algorithms.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1365 (ET: BUET)]*
+- **Fastest sorting algorithms?** *[BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
+- **Bubble sort, Quick sort and Merge sort algorithm এর Worst case complexity নির্ণয় কর।** *[BTCL Junior Assistant Manager 2022 compact it 640 (ET: BUET)]*
+- **Describe four types sorting algorithm with example.** *[Combined Bank Senior Officer (IT/ICT) 2019 compact it 1114-1115 (ET: DU)]*
+
+## Shortest Path (Dijkstra, Bellman-Ford, Floyd-Warshall) (4, 10)
+
+### Choosing an algorithm (exam favourite)
+| Graph | Use | Time |
+|---|---|---|
+| **Unweighted** | **BFS** (queue) | O(V + E) |
+| Weighted, **non-negative** weights, single source | **Dijkstra** | O(E log V) (with a heap) |
+| Weighted, **negative** edges allowed, single source | **Bellman–Ford** | O(V · E) |
+| **All pairs** | **Floyd–Warshall** | O(V³), space O(V²) |
+| DAG | Topological order | O(V + E) |
+| With a heuristic | A\* | O(E log V) |
+- "Most efficient shortest path between two nodes in an undirected weighted graph" → **Dijkstra**.
+- "Dijkstra in **linear** time on an **unweighted** graph" → use a **Queue** (that is BFS).
+
+### Dijkstra's algorithm (greedy)
+1. Set `dist[source] = 0`, all other `dist = ∞`. No vertex is finalised yet.
+2. Pick the **unfinished vertex `u` with the smallest `dist`**. Mark it finalised.
+3. **Relax** every edge `(u, v)`: if `dist[u] + w(u,v) < dist[v]`, set `dist[v] = dist[u] + w(u,v)`.
+4. Repeat until all vertices are finalised (or the target is finalised).
+- Uses a **priority queue** (min-heap). Time `O(E log V)`, space O(V).
+- **Fails with negative edges** because a finalised vertex is never revisited, but a negative edge later could give a shorter path.
+- **Own small example:** vertices A, B, C, D. Edges A-B 4, A-C 1, C-B 2, B-D 5, C-D 8. From A: dist A=0. Pick A: B=4, C=1. Pick C(1): B=min(4, 1+2=3)=3, D=9. Pick B(3): D=min(9, 3+5=8)=8. Pick D. Shortest A→D = **8** via A-C-B-D.
+- **Write-the-steps template for "pathfinding robot / substations" questions:** model places as vertices and roads as weighted edges → run Dijkstra → read the path back with a `parent[]` array.
+
+### Bellman–Ford algorithm
+1. `dist[source] = 0`, others `∞`.
+2. **Relax all edges V−1 times:** if `dist[u] + w < dist[v]` then update.
+3. **Extra V-th pass:** if any edge still relaxes → there is a **negative-weight cycle**.
+- **Why V−1 passes?** A shortest path has at most V−1 edges.
+- Time O(V·E), space O(V). Handles negative edges. Slower than Dijkstra.
+- **Example (GfG):** V=5, edges 0→1 (5), 1→2 (1), 1→3 (2), 2→4 (1), 4→3 (−1), src 0 → distances `[0, 5, 6, 6, 7]`.
+- **Negative cycle example (GfG):** edges 0→1 (4), 1→2 (−6), 2→3 (5), 3→1 (−2). Cycle 1→2→3→1 has weight −6+5−2 = **−3** → negative cycle, no shortest path.
+
+### How to determine if a weighted graph has a negative cycle?
+Run **Bellman–Ford**. If a **V-th round** can still reduce any distance, there is a negative cycle reachable from the source. (For all pairs: after **Floyd–Warshall**, any `dist[i][i] < 0` shows a negative cycle — not from GfG.)
+**Single-source shortest path with a negative cycle:** if a negative cycle is reachable, the shortest path is **not defined** (it keeps getting smaller: −∞). Bellman–Ford reports this instead of giving a path.
+- In the MCQ with options 0, 4, −5, −∞ the given answer is **−5**. That graph has a negative edge but no reachable negative cycle. **−∞** would be right only if a negative cycle is reachable from the source.
+
+### Floyd–Warshall (all pairs, dynamic programming)
+1. Start with the distance matrix of the graph.
+2. For each vertex `k` as an **intermediate** vertex: for every pair `(i, j)`: if `dist[i][k] + dist[k][j] < dist[i][j]`, update.
+3. Time **O(V³)**, space O(V²).
+- It is a **Dynamic Programming** algorithm (answer to "which technique finds all-pairs shortest distances?").
+- Best stored as an **Adjacency Matrix** (answer to the representation MCQ).
+- Cannot be used to detect cycles in an undirected graph.
+
+### Comparison
+| Point | Dijkstra | Bellman-Ford | Floyd-Warshall |
+|---|---|---|---|
+| Source | Single | Single | All pairs |
+| Negative edges | No | Yes | Yes |
+| Negative cycle detect | No | Yes | Yes (diagonal < 0) |
+| Time | O(E log V) | O(VE) | O(V³) |
+| Style | Greedy | DP / relaxation | DP |
+
+### Uses
+GPS and maps, network routing (OSPF uses Dijkstra), flight planning, power-transmission cost between substations, robot pathfinding.
+
+```mermaid
+flowchart TD
+  A["Need shortest path"] --> B{"Weighted?"}
+  B -->|"No"| C["BFS"]
+  B -->|"Yes"| D{"Negative edges?"}
+  D -->|"No"| E["Dijkstra"]
+  D -->|"Yes"| F["Bellman-Ford"]
+  A --> G["All pairs: Floyd-Warshall"]
+```
+Pick the algorithm by whether the graph is weighted and whether it has negative edges.
+
+*Source (GfG): shortest-path-algorithms-a-complete-guide, bellman-ford-algorithm-dp-23, why-does-dijkstras-algorithm-fail-on-negative-weights (search summary) — https://www.geeksforgeeks.org/dsa/shortest-path-algorithms-a-complete-guide/. My Dijkstra numeric example, the diagonal negative-cycle check and the "−∞" note are (not from GfG).*
+
+**Previous MCQ questions:**
+- **Which of the following data structures is more suitable for graph representation in Floyd Warshall Algorithm?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 84 (ET: N/A)]*
+- **In the following graph, determine the cost of the shortest path between node 1 to node 4.** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 85 (ET: N/A)]*
+- **In the following graph, determine the cost of the shortest path between node 1 to node 4** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 167 (ET: N/A)]*
+- **Which algorithm will be the most efficient to find out the shortest path between two given nodes in an undirected weighted graph?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 156 (ET: DU)]*
+
+**Previous Written questions:**
+- **A pathfinding robot is searching for shortest path. Which algorithm you will select? Why? Write the steps how your chosen algorithm works.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1365 (ET: BUET)]*
+- **Shortest path বের করা : Dijkstra's Algorithm** *[BTCL - JAM ( Technical) 05.04.2024 compact it 383 (ET: BUET)]*
+- **Find the shortest path from following graph starts from:** *[BPDB Assistant Engineer (CSE) 10.05.2024 compact it 394 (ET: BUET)]*
+- **How to find single source shortest path from negative weighted cycle. Justify and how you find it is negative weighted graph.** *[Petrobangla Assistant Manager (IT) 16.09.2022 compact it 713 (ET: BUET)]*
+- **Shortest path algorithm (Djikstra's algorithm)** *[BPDB Assistant Engineer (CSE) 2021 compact it 817 (ET: BUET)]*
+- **Several substations of SGFL Company exist in different places of the city. You have to travel from one substation to another. Write an algorithm to travel using the shortest path between two substations for SGFL Company.** *[SGFL Assistant General Engineer 2021 compact it 935-936 (ET: BUET)]*
+- **Shortest Path Algorithm.** *[Janata Bank Assistant System Administrator 2021 compact it 940 (ET: N/A)]*
+- **How to Determine the weighted graph has negative cycle?** *[Combined 4 Banks Assistant Programmer 2020 compact it 1006-1007 (ET: DU)]*
+- **নিচের Graph থেকে যে কোন একটি algorithm ব্যবহার করে sortest path বের করার পদ্ধতি ব্যাখ্যা কর।** *[Sundharban Gas Assistant Programmer 2020 compact it 1048 (ET: N/A)]*
+- **S1, S2, S3, S4, S5 are five nodes and a value on lines denotes the cost to transmit power. (i) Draw a graph to find the shortest path to transmit power. (ii) Calculates the average cost.** *[NESCO Assistant Manager (MIS & ICT) 2018 compact it 1177 (ET: N/A)]*
+
+## Dynamic Programming (Memoization, Tabulation, Fibonacci, Kadane) (6, 6)
+
+### What is Dynamic Programming (DP)?
+DP is a technique to **speed up recursive solutions** where the same sub-problems repeat. **Store the answer of each sub-problem once** and reuse it. It turns many exponential algorithms into polynomial ones.
+
+### When can we use DP? (two properties)
+1. **Optimal substructure:** the best answer of the big problem is built from best answers of smaller problems.
+2. **Overlapping sub-problems:** the same sub-problems are needed again and again (Fibonacci needs F(n−2) many times).
+- **Principle of optimality:** "an optimal solution's sub-solutions are also optimal". It is what separates DP from plain greedy: DP checks all choices and combines sub-answers, greedy commits to one choice.
+
+### Two ways
+| | **Memoization (top-down)** | **Tabulation (bottom-up)** |
+|---|---|---|
+| Style | Recursion + a memo table | Loops filling a table |
+| Start from | The main problem | Smallest sub-problems |
+| Solves | Only needed sub-problems | Usually all sub-problems |
+| Overhead | Recursion stack | No recursion |
+| Easier to write | Yes (add a cache to recursion) | Needs the order of filling |
+- MCQ: "which technique uses memoization?" → **Dynamic programming**. "An algorithm that uses previous step results to calculate" → **Dynamic programming**.
+- **Space-optimised** version: keep only the last few values → O(1) space for Fibonacci.
+
+### Fibonacci by DP
+`F(0)=0, F(1)=1, F(n)=F(n−1)+F(n−2)`
+```
+FibDP(n)             // tabulation
+  dp[0] = 0; dp[1] = 1
+  for i = 2 to n : dp[i] = dp[i-1] + dp[i-2]
+  return dp[n]
+```
+| Method | Time | Space |
+|---|---|---|
+| Plain recursion | **O(2ⁿ)** | O(n) stack |
+| Memoization | **O(n)** | O(n) table + O(n) stack |
+| Tabulation | **O(n)** | O(n) |
+| Space-optimised (3 variables) | O(n) | **O(1)** |
+
+### Classic DP problems
+| Problem | Idea |
+|---|---|
+| **0/1 Knapsack** | Take or skip each item; `dp[i][w]` |
+| **LCS** (longest common subsequence) | Compare two strings |
+| **Edit distance** | Min changes to turn one string into another |
+| Longest increasing subsequence | Best increasing order |
+| **Floyd–Warshall** | All-pairs shortest paths |
+| **Matrix-chain multiplication** | Best bracket order |
+| **Maximum subarray (Kadane)** | Best contiguous sum |
+- **Answer to "name of algorithm for (a) Matrix multiplication (b) Knapsack":** (a) **Matrix-chain multiplication (DP)** (or Strassen's for the fast method), (b) **0/1 Knapsack (DP)** / Fractional knapsack (Greedy).
+- Not DP: **Dijkstra, Kruskal, Prim** are **greedy**. (MCQ "DP is used to solve: Dijkstra / Kruskal / Prim / none" → **none of these**.)
+
+### Maximum subarray (Kadane's algorithm)
+- At each index: `currentMax = max(A[i], currentMax + A[i])`, `maxSoFar = max(maxSoFar, currentMax)`. One pass, **O(n) time, O(1) space**.
+- For `A = [−2, 1, −3, −1, 2, 1, −5, 4]`: currentMax goes −2, 1, −2, −1, 2, 3, −2, 4 → **maximum subarray sum = 4** (subarray `[4]`). (My working, not from GfG.)
+
+### Time and space of the DP Fibonacci algorithm
+See the table: **O(n) time**, **O(n) space** (or O(1) when optimised).
+
+### Advantages / disadvantages
+- Good: no repeated work, gives an **optimal** answer, changes exponential into polynomial time.
+- Bad: needs extra memory for tables, design of the recurrence is hard, useless if sub-problems do not overlap.
+
+### DP vs Divide & Conquer (short)
+D&C sub-problems are **independent** (no repeat). DP sub-problems **overlap**, so results are stored. See the "Greedy vs DP vs D&C" topic for the full table.
+
+```mermaid
+flowchart TD
+  P["Big problem"] --> S["Break into overlapping sub-problems"]
+  S --> M["Memoization: recursion + cache"]
+  S --> T["Tabulation: fill table bottom-up"]
+  M --> A["Answer"]
+  T --> A
+```
+Both DP styles solve each sub-problem only once.
+
+*Source (GfG): introduction-to-dynamic-programming-data-structures-and-algorithm-tutorials, tabulation-vs-memoization — https://www.geeksforgeeks.org/dsa/introduction-to-dynamic-programming-data-structures-and-algorithm-tutorials/. The Kadane trace, matrix-chain answer and the "principle of optimality" wording are (not from GfG).*
+
+**Previous MCQ questions:**
+- **Which of the following is an example of dynamic programming approach?** *[NPCBL Executive Trainee (Software) 2023 compact it 39 (ET: N/A)]*
+- **Which one of the following algorithm design techniques is used in finding all pairs of shortest distances in a graph?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 28 (ET: BIBM)]*
+- **Which algorithm used in memorization?** *[BREB Assistant Programmer 2023 compact it 31 (ET: N/A)]*
+- **Which of the following technique uses memorizations?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*
+- **An algorithm which is use previous step for calculation-** *[Combined 3 Bank Assistant Programmer 2018 compact it 230 (ET: N/A)]*
+- **Dynamic programming approach is used to solve-** *[DESCO Assistant Engineer (CSE) 2016 compact it 256 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Write the name of Algorithm: (a) Matrix multiplication (b) Knapsack is _____** *[NWPGCL Assistant Engineer (IT) 03.12.2021 compact it 879-880 (ET: BUET)]*
+- **A communication link is established from Cox’s Bazar to Kuakata through a sequence of stations M_1, M_2, M_3, \dots, M_n. Each location can have at most one repeater, and the distance between consecutive locations is given by P_i > 0. For reliable communication, two selected repeater stations must be at least K kilometers apart. Using Dynamic Programming, determine the maximum number of repeaters that can be installed while maintaining the required minimum distance between any two selected stations.** [BSCCPL AME 21-08-2026 (BUET)]
+- **What is Dynamic programming? Explain with example.** *[Dhaka Mass Transit Company Limited (DMTCL) Assistant Engineer (ICT) 27.01.2023 compact it 474 (ET: N/A)]*
+- **The maximum subarray is the task of finding a contiguous subarray with the largest sum within a given one dimentional array of numbers. Suppose the array is: A: [-2, 1, -3, -1, 2, 1, -5, 4]** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 448 (ET: BUET)]*
+- **Write down the Algorithm for determining Fibonacci number through dynamic programming.** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 665 (ET: N/A)]*
+- **What will be the time and space complexity of the above algorithm?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 665 (ET: N/A)]*
+
+## Merge Sort (2, 9)
+
+### Idea
+Merge sort uses **divide and conquer**:
+1. **Divide:** split the array into two halves until each part has 1 element.
+2. **Conquer:** each half is sorted by the same method (a 1-element array is already sorted).
+3. **Merge:** join two sorted halves into one sorted array.
+
+### Merging two sorted lists in linear time
+```
+merge(L, R)
+  i = j = 0; result = []
+  while i < len(L) and j < len(R)
+    if L[i] <= R[j] : append L[i]; i++
+    else            : append R[j]; j++
+  append the rest of L or R
+```
+- Every step puts **one** item into the result and moves one pointer forward. Total steps ≤ n1 + n2, so merging is **O(n)**. Each element is looked at once.
+
+### Worked examples
+- `[38, 27, 43, 10]` → split `[38, 27] [43, 10]` → `[38] [27] [43] [10]` → merge `[27, 38] [10, 43]` → `[10, 27, 38, 43]`.
+- `12, 45, 23, 6, 80, 20` → split `[12,45,23] [6,80,20]` → sort halves `[12,23,45] [6,20,80]` → merge → **6, 12, 20, 23, 45, 80**.
+- `5, 1, 6, 3, 7, 2, 8, 4` → split `[5,1,6,3] [7,2,8,4]` → `[5,1] [6,3] [7,2] [8,4]` → sorted pairs `[1,5] [3,6] [2,7] [4,8]` → merge `[1,3,5,6] [2,4,7,8]` → **1, 2, 3, 4, 5, 6, 7, 8**.
+
+### Recurrence and complexity
+- `T(n) = 2T(n/2) + n`. **Why?** Two recursive calls, each on n/2 items (`2T(n/2)`), plus the merge which costs linear time `n`.
+- The recursion tree has **log₂ n levels**, each level costs n → **O(n log n)**.
+- Best = average = worst = **O(n log n)**. Space **O(n)** (extra array). **Stable. Not in-place.**
+- Good: guaranteed speed, stable, easy to parallelise, good for linked lists and **external sorting** (huge files), used in Python/Java (TimSort).
+- Bad: needs O(n) extra memory, usually slower than quick sort in memory.
+
+### Quick sort vs Merge sort (very common question)
+| Point | Quick sort | Merge sort |
+|---|---|---|
+| Strategy | Partition around a pivot, then sort parts | Split in halves, sort, then merge |
+| Where the work is | In the divide step (partition) | In the combine step (merge) |
+| Best / average time | O(n log n) | O(n log n) |
+| **Worst time** | **O(n²)** | **O(n log n)** |
+| Extra space | O(log n) (in-place) | **O(n)** |
+| Stable | No | Yes |
+| Speed in practice | Usually faster (cache friendly) | Slightly slower |
+| Best for | Arrays in memory | Linked lists, external sorting, stability needed |
+
+### Merge sort vs Heap sort
+| Point | Merge | Heap |
+|---|---|---|
+| Time | O(n log n) always | O(n log n) always |
+| Space | O(n) | O(1) |
+| Stable | Yes | No |
+| Uses | Merge of sorted halves | Binary heap |
+| Cache | Good | Poor |
+
+```mermaid
+flowchart TD
+  A["38 27 43 10"] --> B["38 27"]
+  A --> C["43 10"]
+  B --> D["27 38"]
+  C --> E["10 43"]
+  D --> F["10 27 38 43"]
+  E --> F
+```
+The array is split down to single items, then sorted pairs are merged back up.
+
+*Source (GfG): merge-sort, analysis-of-different-sorting-techniques — https://www.geeksforgeeks.org/dsa/merge-sort/. The merge pseudocode, the "why linear" argument and the `1..8` trace are written by me (not from GfG). Quick vs Merge and Merge vs Heap tables combine GfG facts.*
+
+**Previous MCQ questions:**
+- **What is the complexity of Merge sort?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*
+- **Which is correct for Merge sort–** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 130 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Sort this array using merge sort 12, 45, 23, 6, 80, 20.** *[DPDC Assistant Engineer (CSE) 17.10.2025 compact it 1453 (ET: N/A)]*
+- **Write a liner algorithm two sorted item merge. Why this algorithm takes O(n) time complexity?** *[Sylhet Gas Field Limited (SGFL) Assistant Engineer (IT) 2023 compact it 591 (ET: BUET)]*
+- **(a) The complexity of merge sort is T(n) = 2T\left(\frac{n}{2}\right) + n. Explain how the above equation is derived?** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 479 (ET: N/A)]*
+- **Sort the following data using merge sort. Also mention best and worst case of the algorithm.** *[BIWTA Assistant Engineer (CSE) 24.02.2023 compact it 459 (ET: BUET)]*
+- **(a) Compaire and contrast between Quick sort and Merge sort in terms of their time and space complexity.** *[BPSC Workshop Maintenance Engineer (CSE) 2021 compact it 793 (ET: N/A)]*
+- **Analize and compare the Quick-sort and Merge-sort algorithms in term of their time and space complexity.** *[BPSC Assistant Programmer (Ministry of Health) 2021 compact it 915 (ET: N/A)]*
+- **(a) Write down the Merge sort algorithm. What is the time complexity of this algorithm?** *[BPSC Assistant Programmer (CSE) 2019 compact it 1125-1127 (ET: N/A)]*
+- **Marge sort Algorithm ব্যবহার করে নিম্নের Data গুলো sorting করুন। [3, 13, 25, 7, 15, 2, 5, 35]** *[NPCBL Junior Technical Engineer 2019 compact it 1148 (ET: BUET)]*
+- **Apply the Merge Sort algorithm using the divide and conquer approach to sort the following list of numbers: 5, 1, 6, 3, 7, 2, 8, and 4.** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 438]]*
+
+## Graph Basics & Terminology (Types, Eulerian, Bipartite, Tree) (4, 7)
+
+### What is a graph?
+A graph `G = (V, E)` has a set of **vertices (nodes)** `V` and a set of **edges (links)** `E`. Example: V = {a,b,c,d,e,f}, E = {ab, af, bc, cd, de, ef}.
+
+### Basic terms
+| Term | Meaning |
+|---|---|
+| **Degree** of a vertex | Number of **edges incident to (touching)** the vertex. (In a digraph: in-degree + out-degree.) |
+| Loop | An edge that starts and ends at the same vertex |
+| Multiple (parallel) edges | Two or more edges between the same pair |
+| Path | Sequence of vertices joined by edges |
+| Cycle | Closed path (starts and ends at the same vertex) |
+| Connected graph | There is a path between every pair of vertices |
+| Adjacent vertices | Joined by an edge |
+
+### Types of graphs
+| Type | Idea |
+|---|---|
+| Simple graph | No loops and no parallel edges |
+| Undirected / Directed | Edges have no direction / have direction |
+| Weighted | Each edge has a cost |
+| Null graph | Vertices but no edges |
+| **Complete graph Kₙ** | Every vertex is joined to every other vertex |
+| Bipartite | Vertices split into two sets. Edges go **only between** the sets |
+| Cycle graph | Every vertex has exactly two neighbours, one closed loop |
+| **Tree** | **Connected and acyclic** |
+| DAG | Directed graph with no cycle |
+
+### Important formulas
+- **Complete graph Kₙ has `n(n−1)/2` edges.** K₅ → 5×4/2 = **10** edges.
+- **Handshaking rule:** sum of all degrees = `2 × (number of edges)` (not from GfG).
+- **A tree with n vertices has exactly `n−1` edges.** Proof idea: a tree is connected and has no cycle. Remove a leaf again and again. Each removal deletes one vertex and one edge. One vertex is left with 0 edges, so edges = n − 1. Adding any extra edge creates a cycle.
+- **Adjacency matrix of a simple graph:** at most `n(n−1)` non-zero entries (no loops, so the diagonal is 0; every ordered pair may be 1). See "Graph Representation".
+- **Number of spanning trees of Kₙ = nⁿ⁻²** (Cayley's formula, not from GfG). K₄ has 4² = **16**, so a complete graph with 4 equal-weight edges can have up to **16** minimum spanning trees.
+
+### Connectivity terms
+- **Strongly connected (directed graph):** there is a directed path from **every vertex to every other vertex**. A **strongly connected component (SCC)** is a maximal such part.
+- **Weakly connected:** connected if you ignore edge directions.
+- MCQ note: "a graph having an edge from each vertex to every other vertex" is called a **complete graph**. In the given options (Tightly / Strongly / Weakly / Loosely connected) the accepted answer is **Strongly connected**.
+
+### Euler and Hamilton
+- **Eulerian path:** a path that uses **every edge exactly once**. **Eulerian circuit:** same, but it ends where it started.
+- **Conditions for an undirected graph (necessary and sufficient):**
+  - All vertices with non-zero degree are in **one connected component**, and
+  - **Eulerian circuit:** **every vertex has even degree.**
+  - **Eulerian path (not circuit):** **exactly two vertices have odd degree** (the path starts at one and ends at the other).
+  - More than two odd-degree vertices → no Eulerian path.
+- Why: when a walk passes through a middle vertex it must enter and leave, using edges in pairs, so middle vertices need even degree.
+- Checking is easy: O(V+E) (count degrees + DFS for connectivity).
+- **Semi-Eulerian graph:** has an Euler path but no Euler circuit.
+- **Hamiltonian path/cycle:** visits every **vertex** exactly once. Finding it is **NP-complete** (hard). Eulerian is about edges, Hamiltonian is about vertices.
+
+### Other terms asked
+- **Bipartite graph:** 2-colourable. It has **no odd cycle**. Can be tested with BFS colouring.
+- **Chromatic number:** the **smallest number of colours** needed to colour the vertices so that no two adjacent vertices share a colour. Bipartite graph → 2 (if it has an edge).
+- **Clique:** a set of vertices in which **every two are adjacent** (a complete subgraph).
+- **DAG:** contains **no back edge**. (A back edge points to an ancestor in DFS and creates a cycle.)
+- **Graph isomorphism:** two graphs are isomorphic if a one-to-one vertex mapping keeps adjacency. Quick checks: same number of vertices, same number of edges, same **degree sequence**, same cycle lengths. If any check fails, they are **not** isomorphic. (Not from GfG.)
+- Statement checks from the True/False questions: "A DAG contains a back edge" → **False**. "DFS finds shortest path in an unweighted graph" → **False** (use BFS). "Unique path even when weights differ" is not guaranteed.
+
+### Uses of graphs
+Social networks (people = vertices), maps and routes, computer networks, dependency graphs, recommendation systems.
+
+```mermaid
+flowchart TD
+  G["Graph (V, E)"] --> U["Undirected"]
+  G --> D["Directed"]
+  G --> W["Weighted"]
+  U --> T["Tree: connected + acyclic"]
+  U --> K["Complete graph Kn"]
+  D --> DAG["DAG: no cycle"]
+```
+A graph can be undirected, directed or weighted. Trees and complete graphs are special undirected graphs. DAGs are special directed graphs.
+
+*Source (GfG): fundamentals-of-graph-theory, eulerian-path-and-circuit — https://www.geeksforgeeks.org/maths/fundamentals-of-graph-theory/. Handshake rule, Cayley's formula, chromatic number, clique, bipartite/isomorphism checks and the tree-edge proof are (not from GfG).*
+
+**Previous MCQ questions:**
+- **What is the number of edges in a complete graph with 5 nodes?** *[NPCBL Executive Trainee (Software) 2023 compact it 39 (ET: N/A)]*
+- **Which of the following statements is/are TRUE for an undirected graph?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 87 (ET: N/A)]*
+- **A graph having an edge from each vertex to every other vertex is called:** *[Combined 3 Bank Assistant Programmer 2018 compact it 233 (ET: N/A)]*
+- **The degree of any vertex of a graph is:** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 261 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Determine whether the following pair of graphs are isomorphic, and justify your answer in one sentence.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1419 (ET: E-Zone)]*
+- **(b) Define the following terms- (i) Chromatic number (ii) Bipartite Graph (iii) Clique** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 488 (ET: N/A)]*
+- **(খ) দেখান যে, n সংখ্যক vertex এর একটি tree এর ঠিক n-1 সংখ্যক edge আছে।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 623 (ET: N/A)]*
+- **(b) Define Eulerian path. What are the necessary and sufficient conditions for the Eulerian path? Expalin.** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (CSE) 13.09.2022 compact it 690 (ET: N/A)]*
+- **(c) What is a strongly connected graph?** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 895 (ET: N/A)]*
+- **True False with explanation about Graph related (Two).** *[Sonali Bank Ltd. Officer IT 2021 compact it 910 (ET: N/A)]*
+- **State whether the following are True or False:** *[6 Banks & Financial Institutions Assistant Programmer 2021 (ET: N/A)]*
+
+## Quick Sort (2, 8)
+
+### Idea
+Quick sort is a **divide and conquer** sort. Pick a **pivot**, put smaller items on its left and bigger items on its right (**partition**). Then sort the two sides in the same way. After partition the pivot is in its **final sorted position**.
+
+### Steps
+1. Choose a pivot (first, last, random or median).
+2. **Partition:** rearrange so `left < pivot ≤ right`.
+3. Recursively sort the left part and the right part.
+4. Stop when a part has 0 or 1 items.
+
+### Partition methods
+- **Naive:** copies to a temp array (O(n) extra space).
+- **Lomuto:** one index `i` tracks the smaller-item boundary; swap smaller items to it. Simple.
+- **Hoare:** two pointers from both ends. Fastest in practice.
+- All partitions take **O(n)**.
+
+### Pseudocode (recursive, Lomuto)
+```
+QuickSort(A, low, high)
+  if low < high
+    p = Partition(A, low, high)
+    QuickSort(A, low, p-1)
+    QuickSort(A, p+1, high)
+
+Partition(A, low, high)
+  pivot = A[high]; i = low - 1
+  for j = low to high-1
+    if A[j] <= pivot : i++; swap(A[i], A[j])
+  swap(A[i+1], A[high]); return i+1
+```
+
+### Worked example: `10, 7, 8, 9, 1, 5` (pivot = last element 5)
+- Scan: 10>5, 7>5, 8>5, 9>5, 1≤5 → swap with first slot → `1, 7, 8, 9, 10, 5`. Then put pivot in place → `1, 5, 8, 9, 10, 7`.
+- Pivot 5 is fixed. Left `[1]` is done. Right `[8, 9, 10, 7]` (pivot 7) → `7, 9, 10, 8` → then `[9,10,8]` (pivot 8) → `8, 10, 9` … and so on.
+- Result: **1, 5, 7, 8, 9, 10**.
+
+### Time complexity
+| Case | Time | When |
+|---|---|---|
+| Best | O(n log n) | Pivot splits the array into two equal halves: `T(n) = 2T(n/2) + n` |
+| Average | O(n log n) | Reasonably balanced splits (even 1/5 : 4/5 gives `T(n) = T(n/5) + T(4n/5) + cn` = O(n log n)) |
+| **Worst** | **O(n²)** | Pivot is always the smallest or largest: `T(n) = T(n−1) + n` |
+- **Space:** best O(log n) (balanced recursion), worst **O(n)** (skewed recursion stack).
+
+### Why is the worst case O(n²)? (with example)
+- Take the pivot as the **first (or last) element** and an array that is **already sorted**, e.g. `1, 2, 3, 4, 5`.
+- Pivot 1 splits into `[]` and `[2,3,4,5]` (n−1 items). Next pivot 2 splits into `[]` and `[3,4,5]`, and so on.
+- Splits are 0 : n−1 every time. Work per level: n, n−1, n−2, … 1 → sum = `n(n+1)/2` = **O(n²)**. Recursion depth n.
+- The same happens for **reverse sorted** arrays (`5,4,3,2,1` with the largest as pivot) and arrays with **all equal** elements.
+- So "all elements are sorted / reverse sorted and the first element is pivot" → **O(n²)**.
+
+### How to avoid the worst case
+- **Random pivot**, **middle element**, or **median-of-three** (median of first, middle, last).
+- Tail-call optimisation makes the stack O(log n) (not from GfG page I read: it appeared in search results).
+
+### Advantages / disadvantages
+- Good: very fast on average, in-place, cache-friendly, used in library sort functions.
+- Bad: O(n²) worst case, **not stable**, poor on tiny arrays, result depends on the pivot.
+- Uses: sorting big in-memory arrays, quickselect (k-th smallest), database sorting.
+- **Randomised quicksort:** pivot chosen randomly. Expected time O(n log n). **Worst case is still O(n²)** but very unlikely.
+
+```mermaid
+flowchart TD
+  A["Array"] --> B["Pick pivot"]
+  B --> C["Partition: smaller left, larger right"]
+  C --> D["Sort left part"]
+  C --> E["Sort right part"]
+  D --> F["Sorted array"]
+  E --> F
+```
+The pivot lands in its final place. The two sides are then sorted the same way.
+
+*Source (GfG): quick-sort-algorithm, when-does-the-worst-case-of-quicksort-occur, analysis-of-different-sorting-techniques — https://www.geeksforgeeks.org/dsa/quick-sort-algorithm/. The pseudocode, the `n(n+1)/2` sum and the trace are written by me (not from GfG).*
+
+**Previous MCQ questions:**
+- **Randomized quicksort is an extension of quicksort where the pivot is chosen randomly. What is the worst-case complexity of sorting n numbers using randomized quicksort?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 204 (ET: AUST)]*
+- **Quicksort can be categorized as:** *[Combined 3 Bank Assistant Programmer 2018 compact it 231 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Explain the **QuickSort** algorithm with an example. Analyze its best-case, average-case, and worst-case time complexities.** *[Officer (IT) 31 Jul 2026 bscs 03 (ET: N/A)]*
+- **Explain the Quick Sort algorithm with a suitable example. Under what conditions does Quick Sort exhibit its worst-case time complexity, and why does this situation occur?** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1420 (ET: E-Zone)]*
+- **What is the worst-case time and space complexity of quicksort? Briefly explain how this worst-case behavior can occur.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 428 (ET: BIBM)]*
+- **Why Quick sort worst complexity in O(n^2)? Explain with example.** *[BKSP Assistant Programmer 13.07.2024 compact it 1458 (ET: N/A)]*
+- **In a quicksort algorithm taking the first element as a pivot element. Now Analyze the time complexity of the quicksort algorithm when all services of the quicks sort algorithm are already sorted.** *[Bangladesh Oil Gas Mineral Corporation (PetroBangla) Assistant Manager (CSE/IT) 31.06.2024 compact it 1455 (ET: BUET)]*
+- **Write down the pseudocode of quick sort algorithm through recursive algorithm. Express the arrange complexity off this algorithm.** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 667 (ET: N/A)]*
+- **(a) How the quick sort is implemented? What is the complexity of quick sort?** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 892, 895 (ET: N/A)]*
+- **Explain the Quick Sort algorithm with a suitable example. What is the worst-case time complexity, and in which scenario does it occur?** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 220]]*
+
+## Greedy Algorithms (Activity Selection, Fractional Knapsack) (0, 9)
+
+### What is a greedy algorithm?
+A greedy algorithm builds the solution **piece by piece**, always choosing the option that looks **best right now**. It never goes back to change a choice.
+
+### It works only if the problem has
+1. **Greedy-choice property:** the best local choice can be part of a global optimum.
+2. **Optimal substructure.**
+
+### Does greedy always give the optimal answer? **No.**
+- It is optimal **only when the greedy-choice property holds**.
+- **Coin-change counter example (GfG):** coins {18, 1, 10}, make 20. Greedy takes 18 + 1 + 1 = **3 coins**, but 10 + 10 = **2 coins** is optimal.
+- **0/1 knapsack:** greedy by ratio can fail. Fractional knapsack: greedy is optimal.
+- Greedy is optimal for: fractional knapsack, activity selection, Huffman coding, Kruskal, Prim, Dijkstra (non-negative), coin change with "standard" coin systems.
+- Greedy also gives **approximate** answers for NP-hard problems like TSP.
+
+### Fractional knapsack
+- **Problem:** items with value and weight, a bag with capacity W. **Items may be broken** (fractions allowed). Maximise total value.
+- **Greedy rule:** highest **value/weight ratio** first.
+- **Steps:** (1) compute ratio for each item, (2) sort by ratio descending, (3) take whole items while they fit, (4) take a **fraction** of the next item to fill the bag.
+- **Example (GfG):** values 60, 100, 120; weights 10, 20, 30; capacity 50. Ratios 6, 5, 4. Take item 1 (60, cap 40 left), item 2 (100, cap 20 left), then **20/30 of item 3** → 80. **Total = 240.**
+- Time **O(n log n)** (sorting), space O(n).
+- Why not "smallest weight first" or "highest value first"? Both can be wrong (example: values [10,10,10,100], weights [10,10,10,30], capacity 30 → best is the single 100-value item).
+
+**Worked question 1 (table):** Items 1–5, values 20, 15, 12, 14, 20; weights 4, 3, 2, 2, 5; capacity 25.
+- Ratios: 5.0, 5.0, 6.0, 7.0, 4.0. Total weight of all items = 4+3+2+2+5 = 16, which is less than 25. So **all items fit** and no fraction is needed.
+- (i) Maximum weight that can be placed = **16** (9 units of the bag stay empty). Total value = 20+15+12+14+20 = **81**.
+- (ii) Order of placing (highest ratio first): **Item 4 (7.0) → Item 3 (6.0) → Item 1 (5.0) → Item 2 (5.0) → Item 5 (4.0)**. Items 1 and 2 tie at 5.0, so either can come first.
+
+**Worked question 2 (table):** values 18, 2.5, 12, 14, 20; weights 4, 3, 1, 2, 5. The capacity is missing in the question, so assume capacity = 10.
+- Ratios: 4.5, 0.83, 12, 7, 4. Sorted: Item 3 (12), Item 4 (7), Item 1 (4.5), Item 5 (4), Item 2 (0.83).
+- Fill: item 3 (weight 1, left 9, value 12) → item 4 (weight 2, left 7, value 14) → item 1 (weight 4, left 3, value 18) → **3/5 of item 5** (weight 3, left 0, value 12).
+- Total value = 12 + 14 + 18 + 12 = **56**, total weight = 10.
+- Trap: the first part of that exam question is about vector vs raster graphics (off-topic). Only the knapsack part is in this note.
+
+**Cost difference: greedy vs optimal (incomplete question):** for **fractional** knapsack greedy by ratio **is optimal**, so the difference is **0**. For **0/1** knapsack greedy can be lower than the DP optimum. Example: values [60, 100, 120], weights [10, 20, 30], capacity 50. Greedy by ratio takes items 1 and 2 (weight 30, value 160, item 3 does not fit whole). The DP optimum takes items 2 and 3 (weight 50, value 220). Difference = 220 − 160 = **60**. (My working; the "greedy works for fractional" reason is from GfG.)
+
+### Activity selection problem
+- **Problem:** given activities with start `s[]` and finish `f[]`, choose the **maximum number of non-overlapping activities**. Same as: **serve the maximum customers** with time slots [start, end], or **maximum number of non-overlapping jobs** from start time `n[]` and duration `d[]` (finish = start + duration).
+- **Greedy rule:** always pick the activity that **finishes earliest**. It leaves the most room for the rest.
+- **Steps:** (1) sort by finish time, (2) pick the first, (3) go through the rest and pick each one whose **start ≥ last picked finish**, (4) count.
+- **Example (GfG):** start = [1,3,0,5,8,5], finish = [2,4,6,7,9,9]. After sorting by finish: (1,2), (3,4), (0,6), (5,7), (8,9), (5,9). Pick (1,2), (3,4), (5,7), (8,9) → **4 activities**.
+- Time **O(n log n)** (sorting), space O(n). A brute-force check of all subsets is 2ⁿ.
+```
+MaxActivities(start[], end[], n)
+  sort activities by end time
+  count = 1; last = end[0]
+  for i = 1 to n-1
+    if start[i] >= last : count++; last = end[i]
+  return count
+```
+
+### Other greedy examples
+Huffman coding, Kruskal, Prim, Dijkstra, job sequencing.
+
+### Two problems solvable by greedy (for the Bangla question)
+1. **Fractional knapsack.** 2. **Activity selection** (or Huffman coding, MST).
+
+### Good and bad
+- Good: simple, fast, easy to code.
+- Bad: may not give the best answer; cannot reconsider earlier choices.
+
+```mermaid
+flowchart LR
+  A["Sort by greedy rule"] --> B["Pick best local choice"]
+  B --> C{"Feasible?"}
+  C -->|"Yes"| D["Add to solution"]
+  C -->|"No"| E["Skip"]
+  D --> F{"More items?"}
+  E --> F
+  F -->|"Yes"| B
+  F -->|"No"| G["Answer"]
+```
+Sort by a rule, then keep taking the best choice that still fits.
+
+*Source (GfG): introduction-to-greedy-algorithm-data-structures-and-algorithm-tutorials, fractional-knapsack-problem, activity-selection-problem-greedy-algo-1 — https://www.geeksforgeeks.org/dsa/introduction-to-greedy-algorithm-data-structures-and-algorithm-tutorials/. The table-based knapsack answers, the customer/job mapping and pseudocode are my working (not from GfG).*
+
+**Previous Written questions:**
+- **(b) Does greedy algorithm always achieve optimal solution? If not, when does greedy approach achieve optimal solution?** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 485 (ET: N/A)]*
+- **Greedy algorithm উদাহরণসহ ব্যাখ্যা করুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1080 (ET: N/A)]*
+- **(খ) Greedy Algorithm কাকে বলে? দুটি এমন সমস্যা বর্ণনা করুন যা Greedy Algorithm দিয়ে সমাধান করা যায়।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1088 (ET: N/A)]*
+- **(a) Vector এবং Raster graphics এর মধ্যে প্রধান পার্থক্য গুলি লেখ।**
+- **(খ) নিচের সারণীটি বিবেচনা করুন:** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
+- **BPDB can provide service one customer at a time. BPDB want to provide service multiple customers at same time. If n number of customer at a time requesting for service with the time slot [start, end]. If two customers requesting for the same time slot then only one customer can receive the service. Write an algorithm such that BPDB can provide service maximum number of customer at a time.** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 453 (ET: BUET)]*
+- **Given n jobs starting time n[] and duration d[], print maximum number of jobs that don't overlap between each other.** *[6 Banks & Financial Institutions Assistant Programmer 2021 compact it 834 (ET: N/A)]*
+- **You are given a set of activities with their starting time s[] and finishing time f[].** *[RAKUB Programmer (PO) 12.10.2021 compact it 852 (ET: N/A)]*
+- **What is the difference between the cost increased in the greedy algorithm and the optimal cost? Show your calculation. [Full question collect সম্ভব হয় নি]** *[RAKUB Programmer (PO) 12.10.2021 compact it 853 (ET: N/A)]*
+
+## Linear Search & Hashing-based Search (6, 2)
+
+### Linear search (sequential search)
+- Check each element **one by one** from the start until the target is found or the list ends. Return the index, or −1 if absent.
+- **Algorithm:**
+```
+LinearSearch(A, n, x)
+  for i = 0 to n-1
+    if A[i] == x : return i
+  return -1
+```
+- **Time:** best **O(1)** (target is first), average **O(n)**, worst **O(n)** (last or absent). **Space O(1).**
+- **Average comparisons in a successful search:** about **(n + 1)/2** (roughly n/2).
+
+### When to use linear search (advantages over binary search)
+- Works on **unsorted** data. **No sorting or preprocessing** needed.
+- Works on any data type and on **linked lists** (no random access needed).
+- Very simple to code and understand.
+- Better for **small lists**, or a search done only once.
+- Uses **no extra memory** (O(1)), the least memory of the common searches.
+- Disadvantage: slow for big data, O(n).
+
+### Names
+Linear search is also called **sequential search**.
+
+### Hashing: O(1) search
+- A **hash table** maps a key to an array index by a **hash function**, so lookup takes **O(1) on average**. This is the answer to "which searching can take O(1) time?" (Hashing).
+- Worst case is O(n) when many keys collide. (Hash collisions and their handling are in the data-structure chapter; this line is not from the GfG pages I read.)
+
+| Search | Data must be sorted? | Time |
+|---|---|---|
+| Linear | No | O(n) |
+| Binary | Yes | O(log n) |
+| Hashing | No | O(1) average |
+
+### Second highest element in an array (linear scan idea)
+- Keep `max` and `second`. Scan once: if `A[i] > max` then `second = max; max = A[i]`; else if `A[i] > second` and `A[i] != max` then `second = A[i]`. Time O(n). (See "Algorithm Basics" topic for the full answer.)
+
+```mermaid
+flowchart LR
+  A["Start at index 0"] --> B{"A[i] equals target?"}
+  B -->|"Yes"| C["Return i"]
+  B -->|"No"| D["i = i + 1"]
+  D --> E{"End of list?"}
+  E -->|"No"| B
+  E -->|"Yes"| F["Return -1"]
+```
+Check every item in order. Stop at the first match or at the end.
+
+*Source (GfG): linear-search (and search summary of what-is-linear-search-useful-for). Hashing O(1) and the average-comparisons value (n+1)/2 are (not from GfG).*
+
+**Previous MCQ questions:**
+- **What are the advantages of Linear Search over Binary Search?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxii (ET: DU)]*
+- **Linear search is also called _____** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 8 (ET: BIBM)]*
+- **What is the worst case time complexity of linear search algorithm?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 55 (ET: N/A)]*
+- **Which searching algorithm can take O (1) time to find a data from a list?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*
+- **The average number of key comparisons done in a successful sequential search in a list of length n, it is-** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 204 (ET: AUST)]*
+- **When the linear search used?** *[Combined 3 Bank Assistant Programmer 2018 compact it 233 (ET: N/A)]*
+
+**Previous Written questions:**
+- **(ক) Linear Search অ্যালগরিদম কী? এই অ্যালগরিদম এর best case এবং wrose case complexity বর্ণনা করুন।** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 772 (ET: N/A)]*
+- **(ক) Liner search কী? উহার সুবিধা ও অসুবিধা গুলো লিখুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1088-1089 (ET: N/A)]*
+
+## Divide & Conquer (incl. Matrix Multiplication, Strassen) (4, 4)
+
+### Definition
+Divide and Conquer (D&C) solves a problem by **dividing** it into smaller **independent** sub-problems, **solving** each (usually by recursion), and **combining** the answers.
+
+### Three steps
+1. **Divide:** split the problem into smaller parts (stop at a **base case**).
+2. **Conquer:** solve each part. A tiny part is solved directly.
+3. **Combine (merge):** join the small answers into the answer of the whole problem.
+- Merge sort: divide = split in halves, combine = merge (real work). Quick sort: divide = partition (real work), combine = nothing much.
+
+### General recurrence
+`T(n) = a·T(n/b) + f(n)` where `a` = number of sub-problems, `n/b` = size of each, `f(n)` = cost to divide and combine. (Solved by Master theorem: see the "Master Theorem" topic.)
+
+### Classic D&C algorithms
+| Algorithm | Recurrence | Time |
+|---|---|---|
+| **Merge sort** | 2T(n/2) + n | O(n log n) |
+| **Quick sort** | T(k) + T(n−k−1) + n | O(n log n) avg, O(n²) worst |
+| **Binary search** | T(n/2) + 1 | O(log n) |
+| Strassen matrix multiplication | 7T(n/2) + n² | O(n^2.81) |
+| Karatsuba (big number multiply) | 3T(n/2) + n | O(n^1.59) |
+| Closest pair of points | 2T(n/2) + n | O(n log n) |
+| FFT (Cooley-Tukey) | 2T(n/2) + n | O(n log n) |
+| Tower of Hanoi (recursion) | 2T(n−1) + 1 | O(2ⁿ) |
+- MCQ answers: "Quick sort is an example of" → **Divide and conquer**. "Which sort is divide and conquer?" → Merge sort and Quick sort. "Which of these belongs to the algorithm paradigm?" → Merge sort (D&C paradigm).
+
+### Matrix multiplication
+**Normal method:** 3 nested loops → `O(n³)`.
+```
+for i in 0..n-1: for j in 0..n-1: C[i][j]=0; for k in 0..n-1: C[i][j] += A[i][k]*B[k][j]
+```
+**D&C method:** split each `n×n` matrix into four `n/2 × n/2` blocks.
+```
+C11 = A11·B11 + A12·B21      C12 = A11·B12 + A12·B22
+C21 = A21·B11 + A22·B21      C22 = A21·B12 + A22·B22
+```
+- That needs **8** block multiplications: `T(n) = 8T(n/2) + O(n²)` → still **O(n³)**.
+
+**Strassen's method** uses only **7** multiplications:
+- `P1 = A11(B12−B22)`, `P2 = (A11+A12)B22`, `P3 = (A21+A22)B11`, `P4 = A22(B21−B11)`, `P5 = (A11+A22)(B11+B22)`, `P6 = (A12−A22)(B21+B22)`, `P7 = (A11−A21)(B11+B12)`
+- `C11 = P5+P4−P2+P6`, `C12 = P1+P2`, `C21 = P3+P4`, `C22 = P5+P1−P3−P7`
+- `T(n) = 7T(n/2) + O(n²)` → **O(n^log₂7) ≈ O(n^2.81)**.
+- Good: faster for very large matrices. Bad: big constants, more memory, complex, not good for small matrices. Non-power-of-2 sizes are padded with zeros.
+
+### "Two 16×16 matrices, but the processor supports only 8×8"
+1. Split A and B into four 8×8 blocks each (A11, A12, A21, A22 and B11, …).
+2. Compute each 8×8 product with the hardware (8 block multiplications, or 7 with Strassen).
+3. **Add** the 8×8 results as in the formulas above to build the four 8×8 blocks of C.
+4. Place the four blocks together to get the 16×16 result.
+- Cost: 8 block products + 4 block additions (normal D&C).
+
+### Advantages and disadvantages
+- Good: solves hard problems simply (Tower of Hanoi), gives fast algorithms (merge/quick sort, FFT), **easy to run in parallel**, cache friendly.
+- Bad: recursion overhead, extra memory for sub-results, poor when sub-problems **overlap** (use dynamic programming then).
+
+### One problem that D&C solves (for "describe one problem")
+Sorting `[38, 27, 43, 10]` with merge sort: divide into `[38,27]` and `[43,10]`, sort each, merge into `[10,27,38,43]`.
+
+```mermaid
+flowchart TD
+  P["Problem of size n"] --> A["Sub-problem 1 (n/2)"]
+  P --> B["Sub-problem 2 (n/2)"]
+  A --> C["Solve recursively"]
+  B --> D["Solve recursively"]
+  C --> E["Combine answers"]
+  D --> E
+  E --> R["Solution"]
+```
+Split, solve the pieces, then combine.
+
+*Source (GfG): introduction-to-divide-and-conquer-algorithm, strassens-matrix-multiplication-algorithm-implementation — https://www.geeksforgeeks.org/dsa/introduction-to-divide-and-conquer-algorithm/. The 16×16 → 8×8 walk-through is (not from GfG).*
+
+**Previous MCQ questions:**
+- **Which of the following sorting algorithms is a divide and conquer algorithm?** *[NPCBL Executive Trainee (Software) 2023 compact it 41 (ET: N/A)]*
+- **Which of the following belongs to the algorithm paradigm?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 26 (ET: BIBM)]*
+- **Quick sort algorithm is an example of –** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*
+- **Divide and Conquer method is used in-** *[DESCO Assistant Engineer (CSE) 2016 compact it 256 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Which short uses divide and conquer technique?** *[BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
+- **You have given two 16 \times 16 metrics but your processor support 8 \times 8 matrices how can you multiply write algorithm?** *[BGDCL Assistant Manager (CSE) 15.03.2024 compact it 378 (ET: BUET)]*
+- **(খ) Divide and Conquer technique কী? একটি সমস্যা বর্ণনা করুন যা Divide and Conquer Technique এ সমাধান করা যায়।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1089 (ET: N/A)]*
+- **Write an algorithm for matrix multiplication.** *[WZPDCL Assistant Engineer (CSE) 2019 compact it 1151 (ET: KUET)]*
+
+## Minimum Spanning Tree (Kruskal & Prim) (1, 6)
+
+### What is an MST?
+A **spanning tree** of a connected, weighted, **undirected** graph connects **all V vertices** with **V−1 edges and no cycle**. The **minimum spanning tree (MST)** is the spanning tree with the **smallest total weight**. Both Kruskal and Prim are **greedy** algorithms. They do not work as-is on directed graphs.
+- A graph with all distinct weights has a **unique** MST. With equal weights there can be many MSTs (K₄ with equal weights can have up to 16).
+
+### Kruskal's algorithm (edge based)
+1. **Sort all edges** by weight (smallest first).
+2. Take the next smallest edge. If it **does not form a cycle** with the edges already chosen, **add** it. Otherwise skip it.
+3. Stop when **V−1 edges** are chosen.
+- Cycle check uses **Disjoint Set (Union-Find)**: an edge is added only if its two ends are in **different sets**; then union the sets.
+- **Time O(E log E)** (= O(E log V)), space O(E + V). Good for **sparse** graphs.
+- **Worked example (GfG):** edges (0,1)=10, (1,3)=15, (2,3)=4, (2,0)=6, (0,3)=5.
+  - Sorted: (2,3)=4, (0,3)=5, (2,0)=6, (0,1)=10, (1,3)=15.
+  - Take (2,3)=4 ✓. Take (0,3)=5 ✓. Take (2,0)=6 ✗ (2,3,0 already connected → cycle). Take (0,1)=10 ✓. Now 3 edges = V−1 → stop.
+  - **MST cost = 4 + 5 + 10 = 19.**
+- **Exam recipe** when a graph is drawn: (1) list all edges with weights, (2) sort them, (3) pick edges, writing "cycle → reject" where needed, (4) add weights, (5) check you have V−1 edges.
+
+### Prim's algorithm (vertex based)
+1. Start from **any vertex**. Keep a set of vertices already in the tree.
+2. Repeatedly choose the **cheapest edge that joins a vertex in the tree to a vertex outside**. Add that vertex.
+3. Stop when all vertices are in the tree.
+- Uses `key[]` values and an `mstSet`. Based on the **cut property** (the lightest edge crossing any cut is in some MST).
+- Time: **O(V²)** with an adjacency matrix. **O((E+V) log V)** with a min-heap and adjacency list. Good for **dense** graphs.
+- Bad: heap needs extra memory; the start vertex can change which (equal-cost) tree you get.
+
+### Prim vs Kruskal
+| Point | Prim | Kruskal |
+|---|---|---|
+| Grows | One tree from a start vertex | A forest of trees that merge |
+| Picks | Cheapest edge leaving the tree | Cheapest edge overall (no cycle) |
+| Needs | Priority queue | Sorting + Union-Find |
+| Best for | Dense graphs | Sparse graphs |
+| Time | O(E log V) | O(E log E) |
+| Works on disconnected graph? | Needs a start; covers one component | Gives a spanning forest |
+
+### Uses
+Network design (cables, roads, pipelines, power lines), clustering, approximation for TSP.
+
+```mermaid
+flowchart LR
+  A["Sort edges by weight"] --> B["Pick smallest edge"]
+  B --> C{"Forms a cycle?"}
+  C -->|"Yes"| D["Reject"]
+  C -->|"No"| E["Add to MST"]
+  D --> F{"V-1 edges?"}
+  E --> F
+  F -->|"No"| B
+  F -->|"Yes"| G["MST done"]
+```
+Kruskal keeps adding the cheapest safe edge until the tree has V−1 edges.
+
+*Source (GfG): kruskals-minimum-spanning-tree-algorithm-greedy-algo-2, prims-minimum-spanning-tree-mst-greedy-algo-5, difference-between-prims-and-kruskals-algorithm-for-mst (search summary) — https://www.geeksforgeeks.org/dsa/kruskals-minimum-spanning-tree-algorithm-greedy-algo-2/. The exam recipe and "up to 16 MSTs" note are (not from GfG).*
+
+**Previous MCQ questions:**
+- **Suppose you have a complete undirected graph with 4 nodes. What is the maximum number of Minimum Spanning Tree (MST) you can form?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)], [Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 180 (ET: N/A)]*
+
+**Previous Written questions:**
+- **(a) Apply the Kruskal's algorithm for the following graph to find out the cost of the minimum spanning Tree (MST).** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1356 (ET: N/A)]*
+- **Find the minimum spanning tree:** *[DESCO Assistant Engineer (CSE) 10.09.2022 compact it 700 (ET: BUET)]*
+- **Find the Minimum Spanning Tree of the following graph using Kruskal's algorithm.** *[RAKUB Programmer (PO) 12.10.2021 compact it 847-849 (ET: N/A)]*
+- **Find out minimum spanning tree from a given graph using krushkal algorithm.** *[Sonali Bank Ltd. Officer IT 2021 compact it 908 (ET: N/A)]*
+- **Consider the following graph: Now find the minimum spanning tree using Kruskal's algorithm.** *[BAUST Assistant Programmer 2021 compact it 920 (ET: N/A)]*
+- **(a) Apply the Krushkal's algorithm for the following graph to find out the cost of the Minimum Spanning Tree (MST).** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 67]]*
+
+## Algorithm Definition & Basics (5, 1)
+
+### What is an algorithm?
+An **algorithm** is a **finite, step-by-step set of well-defined instructions** to solve a problem or do a computation. The MCQ "the step-by-step instructions that solve a problem are called?" → **Algorithm**. Also the "sequence of steps which a computer follows" is a **program/algorithm** (the answer is algorithm).
+
+### Properties (characteristics)
+- **Input:** zero or more inputs. **Output:** at least one output.
+- **Definiteness:** each step is clear and unambiguous.
+- **Finiteness:** it stops after a finite number of steps.
+- **Effectiveness:** each step is simple enough to be carried out.
+(These five properties are the standard textbook list; the GfG page gives only "finite, well-defined steps" — (not from GfG).)
+
+### Why algorithms matter
+Solve complex problems efficiently, make work faster and dependable, let computers do repeated tasks, and can be reused.
+
+### Two main measures of efficiency
+**Time complexity** and **Space complexity** (MCQ answer).
+
+### Kinds (classification by problem)
+Searching, sorting, recursive, string, divide and conquer, greedy, dynamic programming, backtracking, graph, tree, mathematical, bit manipulation.
+
+### Design paradigms (by method)
+| Paradigm | Idea | Examples |
+|---|---|---|
+| **Brute force** | Try everything | Linear search, TSP by checking all tours |
+| **Greedy** | Best local choice each step | Kruskal, Prim, Huffman, Dijkstra, activity selection |
+| **Divide & conquer** | Split → solve → combine | Merge/quick sort, binary search |
+| **Dynamic programming** | Store answers of overlapping sub-problems | Fibonacci, LCS, 0/1 knapsack, Floyd-Warshall |
+| **Backtracking** | Build step by step, undo on dead end | N-Queens, Sudoku |
+| **Branch and bound** | State-space tree with bounds and pruning | 0/1 knapsack, TSP |
+| Randomised | Uses random choices | Randomised quick sort |
+- **Travelling Salesperson Problem (TSP)** is a classic **NP-hard** problem (MCQ answer NP-Hard). It can be attacked by dynamic programming, branch and bound, or greedy approximation.
+- **Algorithms that need recursion:** D&C and backtracking are naturally recursive (an explicit stack can replace recursion, but the recursive structure remains).
+
+### Example: second highest element of an n-element array (single pass)
+```
+SecondHighest(A, n)
+  max = -infinity; second = -infinity
+  for i = 0 to n-1
+    if A[i] > max         : second = max; max = A[i]
+    else if A[i] > second and A[i] != max : second = A[i]
+  return second
+```
+- One scan → time **O(n)**, space **O(1)**. (Sorting first would cost O(n log n).)
+- Example `[12, 35, 1, 10, 34, 1]`: max=35, second=34.
+
+### Pseudocode vs flowchart
+There is no fixed standard for writing algorithms. You may use plain English, **pseudocode** or a **flowchart**. Flowchart symbols: oval (start/end), rectangle (process), parallelogram (input/output), diamond (decision), arrows (flow).
+
+```mermaid
+flowchart TD
+  P["Problem"] --> A["Algorithm: finite ordered steps"]
+  A --> I["Input"]
+  A --> O["Output"]
+  A --> F["Finite, definite, effective"]
+  A --> M["Measured by time and space"]
+```
+An algorithm turns an input into an output using clear, finite steps. It is judged by time and space.
+
+*Source (GfG): introduction-to-algorithms (what-is-an-algorithm), algorithms-design-techniques (search summary) — https://www.geeksforgeeks.org/dsa/introduction-to-algorithms/. The five properties, the design-paradigm table details, the second-highest algorithm and flowchart symbols are (not from GfG).*
+
+**Previous MCQ questions:**
+- **Which of the following algorithms can not be designed without recursion?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 46 (ET: N/A)]*
+- **The step-by-step instruction that solve a problem is called:** *[BREB Assistant Junior Engineer (IT) 2019 compact it 217 (ET: N/A)]*
+- **The step by step instruction that solved a problem are called ________.** *[Combined Bank Maintenance Engineer 2018 compact it 228 (ET: N/A)]*
+- **The step by step instructions that solve a problem are called?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 247 (ET: N/A)]*
+- **What is the name given to the sequence of steps which a computer follows?** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What is algorithm? Write down the algorithm to find out the second highest element in an n-element array.** *[ICT Ministry Assistant Programmer 2017 compact it 1236 (ET: N/A)]*
+
+## Heap Sort & Binary Heap (0, 5)
+
+### Binary heap
+- A **complete binary tree** (all levels full except maybe the last, filled left to right) stored in an **array**.
+- **Max heap:** parent ≥ children, root is the **largest**. **Min heap:** parent ≤ children, root is the **smallest**.
+- For index `i` (0-based): parent `(i−1)/2`, left child `2i+1`, right child `2i+2`.
+
+| Operation | Steps | Time |
+|---|---|---|
+| **Insert** | Add at the end, then **bubble up** (swap with parent while it breaks the rule) | O(log n) |
+| **Extract min/max** | Remove root, put the last item at the root, **heapify down** | O(log n) |
+| Decrease key | Change value, bubble up | O(log n) |
+| Delete key | Decrease to −∞, extract | O(log n) |
+| **Build heap** from array | Heapify from index `n/2 − 1` down to 0 | **O(n)** |
+- Uses: heap sort, **priority queue**, Dijkstra, Prim, Huffman, k-th largest.
+
+### Heap sort
+1. **Build a max heap** from the array.
+2. Swap the root (largest) with the last item. Reduce the heap size by 1.
+3. **Heapify** the root down.
+4. Repeat until size is 1.
+- It is an improved **selection sort** (the max is found quickly by the heap).
+- Time **O(n log n)** in every case. Space O(1) (iterative heapify). **In-place, not stable.** About 2–3× slower than good quick sort in practice, poor cache use.
+
+### Worked example: build a max heap from `44, 30, 50, 22, 60, 55, 70, 55`
+Array (index 0..7). Start heapify at index `n/2−1 = 3`.
+- Index 3 (22): child 55 (index 7) bigger → swap → `44, 30, 50, 55, 60, 55, 70, 22`
+- Index 2 (50): children 55, 70 → swap with 70 → `44, 30, 70, 55, 60, 55, 50, 22`
+- Index 1 (30): children 55, 60 → swap with 60 → `44, 60, 70, 55, 30, 55, 50, 22`
+- Index 0 (44): children 60, 70 → swap with 70 → `70, 60, 44, 55, 30, 55, 50, 22`; then 44 (index 2) vs children 55, 50 → swap with 55 → `70, 60, 55, 55, 30, 44, 50, 22`
+- **Max heap:** `[70, 60, 55, 55, 30, 44, 50, 22]`.
+
+### Build a min heap from `12, 29, 33, 56, 66, 99, 100, 344`
+The numbers are already in **increasing order**, and a sorted array is a valid min heap (each parent is smaller than its children). Tree: 12 → (29, 33); 29 → (56, 66); 33 → (99, 100); 56 → (344). **No swaps** are needed when inserting them in this order.
+
+### Insert into a max heap (procedure to estimate cost)
+1. Put the new item at the next free leaf (end of the array), O(1).
+2. Compare with its parent. If bigger, swap. Repeat upward.
+3. It moves at most the **height of the tree = log₂ n** levels → **O(log n)**.
+
+### Heap sort vs merge sort
+Both O(n log n). Heap sort uses O(1) space but is unstable. Merge sort is stable but needs O(n) space.
+
+```mermaid
+flowchart LR
+  A["Array"] --> B["Build max heap"]
+  B --> C["Swap root with last item"]
+  C --> D["Heapify root"]
+  D --> E{"Heap size > 1?"}
+  E -->|"Yes"| C
+  E -->|"No"| F["Sorted"]
+```
+The biggest item is repeatedly moved to the end. Then the heap is repaired.
+
+*Source (GfG): heap-sort, binary-heap — https://www.geeksforgeeks.org/dsa/heap-sort/. My step-by-step heap traces for the exam data are worked out by me (not from GfG).*
+
+**Previous Written questions:**
+- **(b) Difference between Heap Sort and Merge Sort.** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 885 (ET: N/A)]*
+- **(ক) Heap sort কিভাবে কাজ করে? উদাহরণসহ দেখান।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1088 (ET: N/A)]*
+- **(b) What is heap sort? Build a heap tree from the following list of numbers: [44, 30, 50, 22, 60, 55, 70, 55].** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 67]]*
+- **Construction of Min Heap: Given Value 12, 29, 33, 56, 66, 99, 100, and 344** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1321 (ET: DU)]*
+- **Describe, and estimate the costs of, a procedure to insert a new item into an existing binary max-heap.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 427 (ET: BIBM)]*
+
+## Graph Representation (Adjacency Matrix vs List) (1, 4)
+
+### Ways to store a graph
+1. **Adjacency matrix:** a `V × V` 2D array. `adj[i][j] = 1` if there is an edge from `i` to `j` (or the weight; 0/∞ if none). For an undirected graph it is **symmetric**.
+2. **Adjacency list:** an array of lists. The list at index `i` holds all neighbours of vertex `i`.
+3. **Incidence matrix:** `V × E` matrix showing which vertex touches which edge.
+
+### Example: undirected graph with vertices A, B, C, D and edges A-B, A-C, B-C, C-D
+Adjacency matrix:
+
+| | A | B | C | D |
+|---|---|---|---|---|
+| **A** | 0 | 1 | 1 | 0 |
+| **B** | 1 | 0 | 1 | 0 |
+| **C** | 1 | 1 | 0 | 1 |
+| **D** | 0 | 0 | 1 | 0 |
+
+Adjacency list:
+
+| Vertex | Neighbours |
+|---|---|
+| A | B, C |
+| B | A, C |
+| C | A, B, D |
+| D | C |
+
+### Complete binary tree with 7 vertices (numbered 1 to 7 level by level)
+- **Adjacency list:** 1 → 2, 3 | 2 → 1, 4, 5 | 3 → 1, 6, 7 | 4 → 2 | 5 → 2 | 6 → 3 | 7 → 3 (undirected).
+- **Equivalent adjacency matrix (7×7, symmetric):** rows 1..7 with 1 at (1,2),(1,3),(2,4),(2,5),(3,6),(3,7) and their mirror positions. There are **6 edges**, so **12 ones** in total in the undirected matrix (or 6 ones if directed parent→child).
+
+### Comparison
+| Point | Adjacency matrix | Adjacency list |
+|---|---|---|
+| Space | **O(V²)** | **O(V + E)** |
+| Check edge (u,v) | **O(1)** | O(degree of u) |
+| List all neighbours of u | O(V) | **O(degree of u)** |
+| Add an edge | O(1) | O(1) |
+| Add a vertex | O(V²) (rebuild) | **O(1)** |
+| Remove an edge | O(1) | O(degree) |
+| BFS / DFS time | O(V²) | **O(V + E)** |
+| Best for | **Dense** graphs, many "is there an edge?" queries, Floyd–Warshall | **Sparse** graphs, traversals, low memory |
+
+### "Problem solved more efficiently in list vs matrix"
+- **List is better for:** traversal (BFS/DFS), finding all neighbours, sparse graphs, adding vertices, memory saving.
+- **Matrix is better for:** checking if an edge exists in O(1), dense graphs, Floyd–Warshall, simple edge add/remove.
+- A **simple graph** has at most `n(n−1)` non-zero entries in the adjacency matrix (n(n−1)/2 edges × 2 for undirected).
+- Both can store weights (put the weight instead of 1).
+
+```mermaid
+flowchart LR
+  G["Graph"] --> M["Adjacency matrix: V x V"]
+  G --> L["Adjacency list: array of lists"]
+  M --> M1["Fast edge check, big memory"]
+  L --> L1["Compact, fast traversal"]
+```
+Choose the matrix for dense graphs and edge queries. Choose the list for sparse graphs and traversals.
+
+*Source (GfG): comparison-between-adjacency-list-and-adjacency-matrix-representation-of-graph, fundamentals-of-graph-theory, graph-and-its-representations (search summary) — https://www.geeksforgeeks.org/dsa/comparison-between-adjacency-list-and-adjacency-matrix-representation-of-graph/. The 7-vertex complete-binary-tree conversion is written by me (not from GfG).*
+
+**Previous MCQ questions:**
+- **What is the maximum number of possible nonzero values in an adjacency matrix of a simple graph with n vertices?** *[NPCBL Executive Trainee (Software) 2023 compact it 38 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Problem solved more efficiently in adjacency list representation then adjacency matrix representation and problem solved more effective in adjacency matrix adjacency list.** *[Combined Bank Assistant Programmer 09.06.2023 compact it 495 (ET: N/A)]*
+- **Given an adjacency list representation for a complete binary tree on 7 vertices. Given an equivalent adjacency matrix representation. Assume that vertices are numbered from 1 to 7 as in a binary heap.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 437 (ET: BIBM)]*
+- **(b) How a graph can be represented? Explain with example.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1125-1127 (ET: N/A)]*
+- **নিম্নে উল্লেখিত Graph- এর Adjacency Metrix এবং Adjacency List বের করুন।** *[NPCBL Junior Technical Engineer 2019 compact it 1148-1149 (ET: BUET)]*
+
+## Greedy vs Dynamic Programming vs Divide & Conquer (Comparison) (0, 5)
+
+### Short definitions
+- **Greedy:** pick the best local option at every step. No going back.
+- **Divide & Conquer:** split into **independent** sub-problems, solve, combine.
+- **Dynamic Programming:** split into **overlapping** sub-problems, **store** results, build the optimum.
+- **Relation of DP and D&C:** both break a problem into smaller sub-problems and combine answers. **The difference:** D&C sub-problems are independent and may be solved again and again if they repeat; DP notices that sub-problems **overlap** and solves each **once** (memoization / tabulation). So DP is like "D&C + memory".
+
+### Big comparison table
+| Point | Greedy | Divide & Conquer | Dynamic Programming |
+|---|---|---|---|
+| Idea | Best local choice | Divide, conquer, combine | Solve overlapping sub-problems once |
+| Sub-problems | One path only | **Independent** | **Overlapping** |
+| Optimal answer? | **Not always** | Not guaranteed (depends) | **Always optimal** |
+| Recomputation | Never goes back | May repeat sub-problems | **Stores** results, no repeat |
+| Approach | Top-down, iterative | Top-down, recursive | Bottom-up (or memoised top-down) |
+| Speed | Fastest | Medium | Slower, uses more memory |
+| Typical time | O(n log n) / O(n) | O(n log n) / O(n²) | O(n²) / O(n³) |
+| Space | Small | Some (stack) | More (table) |
+| Examples | Huffman, Kruskal, Prim, Dijkstra, Fractional knapsack, Activity selection | Merge sort, Quick sort, Binary search, Strassen | Fibonacci, LCS, 0/1 Knapsack, Floyd–Warshall, Matrix-chain |
+
+### Greedy vs DP (most asked)
+- **Principle of optimality** (DP): the optimal solution of the whole problem contains optimal solutions of its sub-problems, and DP **tries all choices** to combine them. Greedy makes **one irreversible choice** and trusts the greedy-choice property. That is why DP is always right and greedy is only right for special problems.
+- **When does greedy give the optimal solution?** When the problem has the **greedy-choice property + optimal substructure**, e.g. fractional knapsack, activity selection, Huffman coding, MST, Dijkstra with non-negative weights. It fails for 0/1 knapsack and coin change with odd coins.
+- **Fractional vs 0/1 knapsack:** fractional → greedy. 0/1 → DP.
+
+### Difference in one line each (for the Bangla "Greedy Method ও Dynamic Algorithm" question)
+- Greedy: local best, fast, may be wrong. DP: all possibilities via stored sub-answers, always correct, slower.
+- D&C vs DP: independent vs overlapping sub-problems.
+
+### Question: "Both D&C and DP solve by breaking into smaller instances. What is the difference?"
+Answer: D&C solves each sub-problem separately and does not remember answers. If sub-problems repeat it wastes time. DP remembers each sub-problem answer in a table, so it works when sub-problems overlap.
+
+```mermaid
+flowchart TD
+  P["Optimisation / recursive problem"] --> Q{"Sub-problems overlap?"}
+  Q -->|"Yes"| DP["Dynamic Programming"]
+  Q -->|"No"| R{"Greedy choice property?"}
+  R -->|"Yes"| G["Greedy"]
+  R -->|"No"| D["Divide and Conquer"]
+```
+A rough guide to choosing a paradigm.
+
+*Source (GfG): comparison-among-greedy-divide-and-conquer-and-dynamic-programming-algorithm, greedy-approach-vs-dynamic-programming (search summary) — https://www.geeksforgeeks.org/dsa/comparison-among-greedy-divide-and-conquer-and-dynamic-programming-algorithm/. The decision flowchart and the one-line answers are (not from GfG).*
+
+**Previous Written questions:**
+- **State the Principle of Optimality in Dynamic Programming. How does it distinguish Dynamic Programming from Greedy Algorithms?** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1420 (ET: E-Zone)]*
+- **(খ) Greedy Method ও Dynamic Algorithm এর মধ্যে পার্থক্য লিখুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 411 (ET: N/A)]*
+- **Write down the difference between Divide and Conquer and Dynamic Programming.** *[WZPGCL Assistant Engineer (CSE) 27.05.2023 compact it 505 (ET: N/A)]*
+- **(a) How does dynamic programming relate with divide and conquer approach?** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 484 (ET: N/A)]*
+- **Both the algorithm the Divide and Conquer and Dynamic Programming solve a problem by breaking it into smaller problem instances and by solving them. What are the difference between there two techniques?** *[BCC Assistant Programmer 12.02.2021 compact it 813 (ET: BUET)]*
+
+## Topological Sort & Cycle Detection (2, 2)
+
+### Topological sort
+- **Definition:** a linear order of the vertices of a **directed acyclic graph (DAG)** such that for **every edge `u → v`, `u` comes before `v`**.
+- **Only for DAGs.** It cannot be applied to:
+  - a graph with a **cycle** (the order is impossible, e.g. u→v→w→u), or
+  - an **undirected** graph (each edge is both u→v and v→u).
+- The order is **not unique**. Many valid orders can exist.
+- Exam answer for "In which graph can topological sort be applied?" → **Directed Acyclic Graph (DAG)**.
+
+### Method 1: DFS-based
+1. Run DFS.
+2. When a vertex has **finished** all its neighbours, push it on a stack.
+3. Pop the stack. That order is the topological order.
+
+### Method 2: Kahn's algorithm (BFS-based, uses in-degree)
+1. Compute the **in-degree** (number of incoming edges) of every vertex.
+2. Put all vertices with in-degree 0 in a queue.
+3. Remove a vertex, add it to the result, and **decrease** the in-degree of its neighbours. Enqueue those that reach 0.
+4. Repeat until the queue is empty.
+- **Example (GfG):** edges 0→1, 1→2, 3→2, 3→4. In-degree 0: vertices 0 and 3. One valid order: **0, 3, 1, 4, 2**.
+- Time **O(V + E)**, space O(V).
+
+### Uses
+Task scheduling, course prerequisites, build systems and dependency resolution, deadlock detection.
+
+### Cycle detection in a directed graph
+**Method A: DFS with recursion stack**
+1. Keep `visited[]` (ever visited) and `recStack[]` (on the current DFS path).
+2. Mark node visited and put it in `recStack`.
+3. For each neighbour: if it is in `recStack` → **cycle found** (a back edge). If not visited, recurse.
+4. After all neighbours, remove the node from `recStack`.
+- Why two arrays: a node may be visited in an earlier branch but is **not on the current path**, and that alone is not a cycle.
+- Time **O(V + E)**, space O(V).
+
+**Method B: Kahn's algorithm**
+- Run Kahn's. If the number of processed vertices is **less than V**, the leftover vertices lie in a cycle. If equal to V, there is **no cycle**.
+
+### Algorithm to detect a cycle in a directed graph (write this in the exam)
+```
+hasCycle(graph)
+  for each vertex v: visited[v] = false; recStack[v] = false
+  for each vertex v
+    if not visited[v] and dfs(v) : return true
+  return false
+
+dfs(u)
+  visited[u] = true; recStack[u] = true
+  for each neighbour w of u
+    if not visited[w] and dfs(w) : return true
+    else if recStack[w] : return true
+  recStack[u] = false
+  return false
+```
+
+### Cycle detection in an undirected graph
+Which techniques **can** detect a cycle in an undirected graph? **BFS, DFS, and Disjoint Set (Union-Find)** (Kruskal uses union-find for the same). **Floyd–Warshall cannot** (it finds all-pairs shortest paths). This is the answer to the MCQ. In DFS, a cycle exists if you meet an already visited vertex that is **not the parent** (not from GfG page I read).
+
+### Directed vs undirected
+| | Directed | Undirected |
+|---|---|---|
+| Test | Back edge to a vertex on the DFS stack, or Kahn count < V | Visited neighbour that is not the parent, or union-find sees both ends in one set |
+
+```mermaid
+flowchart TD
+  A["DAG"] --> B["Compute in-degrees"]
+  B --> C["Queue vertices with in-degree 0"]
+  C --> D["Remove vertex, lower neighbours' in-degree"]
+  D --> E{"Queue empty?"}
+  E -->|"No"| D
+  E -->|"Yes"| F["Order found (or cycle if not all processed)"]
+```
+Kahn's algorithm repeatedly removes vertices that have no remaining dependencies.
+
+*Source (GfG): topological-sorting, detect-cycle-in-a-graph, detect-cycle-in-directed-graph-using-topological-sort (search summary) — https://www.geeksforgeeks.org/dsa/topological-sorting/. The undirected-cycle rule and the pseudocode are (not from GfG).*
+
+**Previous MCQ questions:**
+- **In which of the following graphs can we apply topological sort?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 46 (ET: N/A)]*
+- **Which of the following techniques/algorithms cannot be used to detect cycles in an undirected and unweighted graph?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 179 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Write an Algorithm to detect a cycle in a directed graph.** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1336 (ET: N/A)]*
+- **Topological sorting for Directed Acyclic Graph (DAG) is a linear ordering of vertices such that for every directed edge u v, vertex u comes before v in the ordering. Topological Sorting for a graph is not possible if the graph is not a DAG. Now write a C/C++ Program with the following Input and Output. Input: 5 2, 5 0, 4 0, 4 1, 2 3, 3 1 Output: 5 4 2 3 1 0** *[6 Banks & Financial Institutions Assistant Programmer 2021 compact it 831-833 (ET: N/A)]*
+
+## Huffman Coding (Data Compression) (2, 1)
+
+### What is Huffman coding?
+A **lossless data compression** method. It gives **shorter binary codes to frequent characters** and **longer codes to rare characters**. It is a **greedy** algorithm. The MCQ answer for "popular data compression technique" is **Huffman coding** (not checksum, alpha-beta or red-black tree).
+
+### Prefix code
+No code is a **prefix** of another code. So the bit stream can be decoded **without ambiguity**. (With codes {0, 1, 00, 01}, the string "0001" could mean many things.)
+
+### Algorithm
+1. Make a **leaf node** for every character with its frequency. Put them in a **min-heap** (priority queue).
+2. Remove the **two nodes with the smallest frequency**.
+3. Make a new **internal node** whose frequency = the **sum**. The two removed nodes become its children.
+4. Insert the new node back into the heap.
+5. Repeat 2–4 until **one node** remains (the root).
+6. **Assign codes:** walk from the root, **0 for left**, **1 for right**. The path to a leaf is its code.
+
+### Worked example (GfG)
+Characters a, b, c, d, e, f with frequencies 5, 9, 12, 13, 16, 45.
+- a5 + b9 = 14 → c12 + d13 = 25 → 14 + e16 = 30 → 25 + 30 = 55 → f45 + 55 = 100 (root).
+- Codes: **f = 0, c = 100, d = 101, a = 1100, b = 1101, e = 111**.
+
+### Worked example: word "CONNECTION"
+- Letter counts: C = 2, O = 2, N = 3, E = 1, T = 1, I = 1 (10 letters).
+- Merge: E1 + T1 = **2**. I1 + C2 = **3**. O2 + (ET)2 = **4**. N3 + (IC)3 = **6**. 4 + 6 = **10** (root).
+- Codes (0 = left, 1 = right): **O = 00, E = 010, T = 011, N = 10, I = 110, C = 111**.
+- Encoded length = N 3×2 + O 2×2 + E 1×3 + T 1×3 + I 1×3 + C 2×3 = **25 bits**. Fixed 8-bit ASCII needs 10 × 8 = **80 bits**.
+- If ties are broken differently the codes change but the **total (25 bits)** stays the same. (My working, not from GfG.)
+
+### Complexity
+- **Time O(n log n)** (n = number of distinct characters, heap operations). Space O(n).
+- MCQ answer: "time complexity of Huffman coding" → **O(n log n)**.
+
+### Uses
+Fax and text, **ZIP / GZIP / PKZIP**, image and audio (**JPEG, PNG, MP3**) codecs.
+
+### Good and bad
+- Good: optimal prefix code, simple, big saving when frequencies are uneven.
+- Bad: needs frequency count first, header/tree must be sent, gives no gain when all frequencies are equal.
+
+```mermaid
+flowchart TD
+  A["Frequencies of characters"] --> B["Min-heap of leaves"]
+  B --> C["Take two smallest nodes"]
+  C --> D["Merge into a parent (sum)"]
+  D --> E{"One node left?"}
+  E -->|"No"| C
+  E -->|"Yes"| F["Read codes: left 0, right 1"]
+```
+The two rarest symbols are merged again and again. Rare symbols end up deep, so they get long codes.
+
+*Source (GfG): huffman-coding-greedy-algo-3 — https://www.geeksforgeeks.org/dsa/huffman-coding-greedy-algo-3/. The CONNECTION worked example is my working (not from GfG).*
+
+**Previous MCQ questions:**
+- **Which of the following techniques is popular for Data Compression?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 156 (ET: DU)]*
+- **What is time complexity of Huffman coding?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 207 (ET: AUST)]*
+
+**Previous Written questions:**
+- **Huffman encoding draw huffman tree. Given word “CONNECTION”.** *[NPCBL Executive Trainee (IT) 2022 compact it 645 (ET: BUET)]*
+
+## Recurrence Relations (Substitution & Recursion Tree) (0, 2)
+
+### What is a recurrence?
+A recurrence relation defines a value in terms of **smaller values**. In algorithms it gives the running time of a **recursive** algorithm: `T(n) = (calls on smaller inputs) + (extra work)`.
+
+### Where the merge sort recurrence comes from
+`T(n) = 2T(n/2) + n`
+- `2T(n/2)`: two recursive calls, each sorting half the array.
+- `n`: the cost to **merge** two sorted halves (linear).
+- Base: `T(1) = Θ(1)`.
+
+### Common recurrences
+| Algorithm | Recurrence | Solution |
+|---|---|---|
+| Merge sort | T(n) = 2T(n/2) + n | Θ(n log n) |
+| **Binary search** | T(n) = T(n/2) + 1 | Θ(log n) |
+| Linear recursion | T(n) = T(n−1) + n | O(n²) |
+| Fibonacci (plain) | F(n) = F(n−1) + F(n−2) | Exponential |
+| Tower of Hanoi | H(n) = 2H(n−1) + 1 | O(2ⁿ) |
+| Quick sort (worst) | T(n) = T(n−1) + n | O(n²) |
+
+### Method 1: Substitution (expand, then prove)
+Guess the answer and prove it by induction, or expand step by step.
+
+**Binary search:** `T(n) = T(n/2) + 1`
+- `T(n) = T(n/4) + 2 = T(n/8) + 3 = … = T(n/2^k) + k`.
+- Stop when `n/2^k = 1` → `k = log₂ n`. So `T(n) = T(1) + log₂ n = O(log n)`.
+
+**The given problem:** `T(n) = 3T(n−1) + 2`, `T(1) = 1`.
+- Add 1 to both sides: `T(n) + 1 = 3T(n−1) + 3 = 3(T(n−1) + 1)`.
+- Let `U(n) = T(n) + 1`. Then `U(n) = 3U(n−1)` and `U(1) = 2`.
+- So `U(n) = 2 · 3^(n−1)`, hence **`T(n) = 2·3^(n−1) − 1`**, which is **Θ(3ⁿ)** (exponential).
+- Check: T(2) = 3·1 + 2 = 5, and 2·3¹ − 1 = 5 ✓.
+
+### Method 2: Recursion tree
+- Draw the tree of calls. Compute the cost of **each level**. Add all levels.
+- For `T(n) = 2T(n/2) + n`: level 0 costs n; level 1 has 2 nodes of n/2 = n; every level costs n; there are `log₂ n + 1` levels → **n log n**.
+
+### Method 3: Master theorem (see the "Master Theorem" topic)
+For `T(n) = aT(n/b) + f(n)`.
+
+### Exam tips
+- Always show: recurrence → expansion or tree → closed form → big-O.
+- Write the base case.
+
+```mermaid
+flowchart TD
+  A["T(n) = 2T(n/2) + n"] --> B["Level 0: cost n"]
+  A --> C["Level 1: 2 nodes, total n"]
+  A --> D["Level 2: 4 nodes, total n"]
+  B --> E["log n levels x n = n log n"]
+  C --> E
+  D --> E
+```
+Each level of the recursion tree costs n. There are log n levels.
+
+*Source (GfG): recurrence-relations-a-complete-guide, substitution-method-to-solve-recurrence-relations and recursion-tree-method pages (search summaries) — https://www.geeksforgeeks.org/dsa/recurrence-relations-a-complete-guide/. The full solution of T(n)=3T(n−1)+2 and the binary-search expansion are my working (not from GfG).*
+
+**Previous Written questions:**
+- **Recurrence equation of binary search and solve it.** *[Petrobangla Assistant Manager (IT) 16.09.2022 compact it 714 (ET: BUET)]*
+- **Solve the recurrence relation: T(n) = 3T(n-1) + 2, T(1) = 1.** *[BPSC Assistant Programmer (Ministry of Health) 2021 compact it 915 (ET: N/A)]*
+
+## NP-Hard, NP-Complete & Reduction (1, 1)
+
+### Complexity classes
+| Class | Meaning |
+|---|---|
+| **P** | Problems **solved** in polynomial time (efficient). Sorting, shortest path, MST. |
+| **NP** | Problems whose solution can be **verified in polynomial time** (or solved in polynomial time by a non-deterministic machine). |
+| **NP-Hard** | At least as hard as every problem in NP: **every NP problem reduces to it** in polynomial time. It **need not be in NP**. |
+| **NP-Complete** | **In NP** and **NP-hard**. The hardest problems in NP. |
+- **NP-Complete = NP ∩ NP-Hard.** All NP-complete problems are NP-hard, but **not** all NP-hard problems are NP-complete.
+- If **any** NP-complete problem is solved in polynomial time, **every** NP problem can be (that would give P = NP; it is still open).
+- NP-completeness is defined for **decision problems** (yes/no).
+- Examples: **SAT** (first NP-complete problem, by Cook), Hamiltonian cycle, graph 3-colouring, subset sum, clique. **Travelling Salesperson Problem (TSP)** is **NP-hard**.
+- Sorting is in **P** (the odd MCQ "NP-class sorting" is a badly worded item; the key marks O(n²)).
+
+### Polynomial-time reduction: "A reduces to B"
+- **Meaning:** we can turn any instance of problem A into an instance of problem B **in polynomial time**, so an algorithm for B also solves A. Write `A ≤p B`.
+- **Which is better/easier?** If **A reduces to B**, then **A is not harder than B**. B is at least as hard as A. If B has a fast (polynomial) algorithm then A also has one. So **A is the "better" (easier) problem**, and B is the harder one.
+- Use: to prove a new problem L is **NP-complete**, (1) show L is in NP and (2) **reduce a known NP-complete problem to L** in polynomial time (transitivity).
+- Also useful in coding: reduce a new problem to a library function that is already solved.
+
+### Why it matters
+Helps decide whether to look for an exact fast algorithm (P) or use heuristics/approximation (NP-hard), e.g. greedy or branch and bound for TSP.
+
+```mermaid
+flowchart TD
+  P["P: solvable fast"] --> NP["NP: verifiable fast"]
+  NP --> NPC["NP-Complete: in NP and NP-Hard"]
+  NPH["NP-Hard: at least as hard as all NP"] --> NPC
+  NPH --> T["Examples: TSP optimisation, Halting"]
+```
+P sits inside NP. NP-complete problems are the overlap of NP and NP-hard.
+
+*Source (GfG): introduction-to-np-completeness, types-of-complexity-classes-p-np-conp-np-hard-and-np-complete (search summary) — https://www.geeksforgeeks.org/dsa/introduction-to-np-completeness/. The "A reduces to B, which is better" explanation and the note that TSP is NP-hard are (not from GfG page I read: the fetched page did not detail TSP).*
+
+**Previous MCQ questions:**
+- **Travelling Salesperson Problem is an example of-** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 45 (ET: N/A)]*
+
+**Previous Written questions:**
+- **A reduces to B Polynomial time. Which is better and why?** *[Titas Gas Assistant Engineer (CSE) 24.05.2024 compact it 418 (ET: BUET)]*
+
+## Radix Sort (0, 1)
+
+### Idea
+Radix sort is a **non-comparison** sort. It sorts numbers **digit by digit**, from the **least significant digit (LSD)** to the most significant. Each digit pass uses a **stable** sort (usually counting sort), so the earlier order is kept for equal digits.
+
+### Steps
+1. Find the number of digits `d` of the largest number.
+2. For each digit place (units, tens, hundreds, …) do a stable sort by that digit.
+3. After the last pass the array is sorted.
+
+### Worked example (from the question): `608, 5, 768, 298, 576, 975, 90, 80` (max has 3 digits → 3 passes)
+| Pass | Sort by | Result |
+|---|---|---|
+| 1 | Units | 90, 80, 5, 975, 576, 608, 768, 298 |
+| 2 | Tens | 5, 608, 768, 975, 576, 80, 90, 298 |
+| 3 | Hundreds | **5, 80, 90, 298, 576, 608, 768, 975** |
+- Check pass 1: units digits are 8,5,8,8,6,5,0,0. Order by digit: 0 → (90, 80); 5 → (5, 975); 6 → 576; 8 → (608, 768, 298). Equal digits keep input order (stable).
+
+### Complexity
+- Time **O(d · (n + b))** where `d` = number of digits, `n` = items, `b` = base (10 for decimal). For fixed `d` it is **linear** O(n).
+- Space **O(n + b)**. **Stable.** Not in-place.
+- Because it never compares two items, the `n log n` lower bound of comparison sorts does not apply.
+
+### Good and bad
+- Good: linear time for fixed-length integers/strings, beats quick/merge on big suitable data.
+- Bad: needs fixed-length keys, extra memory, poor for floats and short lists.
+- Uses: sorting large sets of integers, fixed-length strings, dates.
+
+```mermaid
+flowchart LR
+  A["Input numbers"] --> B["Sort by units digit (stable)"]
+  B --> C["Sort by tens digit (stable)"]
+  C --> D["Sort by hundreds digit (stable)"]
+  D --> E["Sorted"]
+```
+One stable pass per digit place, from the right to the left.
+
+*Source (GfG): radix-sort — https://www.geeksforgeeks.org/dsa/radix-sort/. The trace for the exam array is worked out by me (not from GfG).*
+
+**Previous Written questions:**
+- **Sorting the value with radix sort: 608, 5, 768, 298, 576, 975, 90, 80** *[DESCO Assistant Engineer (CSE) 2019 compact it 1117-1118 (ET: BUET)]*
+
+## Master Theorem (Solving Divide & Conquer Recurrences) (0, 0)
+
+**Why it may come:** the paper already asks for the merge sort recurrence `T(n) = 2T(n/2) + n` and to "solve the recurrence". The Master theorem is the fastest way to solve such divide-and-conquer recurrences.
+
+### Form
+`T(n) = a·T(n/b) + f(n)`, with `a ≥ 1`, `b > 1`. Compare `f(n)` with `n^(log_b a)`.
+
+### Three cases (GfG form, `c` is the power of n in f(n))
+| Case | Condition | Result |
+|---|---|---|
+| 1 | `f(n) = O(n^c)` with `c < log_b a` (the leaves dominate) | `T(n) = Θ(n^(log_b a))` |
+| 2 | `f(n) = Θ(n^c)` with `c = log_b a` (balanced) | `T(n) = Θ(n^c · log n)` |
+| 3 | `f(n) = Ω(n^c)` with `c > log_b a` (the root dominates) | `T(n) = Θ(f(n))` |
+(For case 3 a regularity condition `a·f(n/b) ≤ k·f(n)`, `k<1` is also required — not from the GfG text I read.)
+
+### Examples
+| Recurrence | a, b, f(n) | log_b a | Case | Answer |
+|---|---|---|---|---|
+| Merge sort `2T(n/2) + n` | 2, 2, n | 1 | 2 (c = 1) | **Θ(n log n)** |
+| Binary search `T(n/2) + 1` | 1, 2, 1 | 0 | 2 (c = 0) | **Θ(log n)** |
+| Strassen `7T(n/2) + n²` | 7, 2, n² | 2.81 | 1 (c = 2 < 2.81) | **Θ(n^2.81)** |
+| Naive matrix D&C `8T(n/2) + n²` | 8, 2, n² | 3 | 1 | Θ(n³) |
+| `T(n) = 2T(n/2) + n²` | 2, 2, n² | 1 | 3 (c = 2 > 1) | Θ(n²) |
+
+### Not solvable by the Master theorem
+- `T(n) = T(n−1) + n` (not `n/b`). Use substitution or a recursion tree (result O(n²)).
+- `T(n) = 3T(n−1) + 2` (subtract, not divide).
+- When `f(n)` is not a polynomial (like n/log n) the plain theorem may fail.
+
+### Steps to use it in an exam
+1. Read a, b and f(n). 2. Compute `n^(log_b a)`. 3. Compare with f(n). 4. Pick the case. 5. Write Θ.
+
+```mermaid
+flowchart TD
+  R["T(n) = aT(n/b) + f(n)"] --> C["Compute n^(log_b a)"]
+  C --> Q{"Compare with f(n)"}
+  Q -->|"f smaller"| A["Case 1: Theta(n^(log_b a))"]
+  Q -->|"f equal"| B["Case 2: Theta(f(n) log n)"]
+  Q -->|"f bigger"| D["Case 3: Theta(f(n))"]
+```
+The bigger of the "leaf work" and the "root work" decides the answer. If equal, multiply by log n.
+
+*Source (GfG): recurrence-relations-a-complete-guide, analysis-algorithm-set-4-master-method-solving-recurrences (fetched page only introduced the theorem; cases taken from the recurrence-relations page) — https://www.geeksforgeeks.org/dsa/recurrence-relations-a-complete-guide/. The examples table and the case-3 regularity note are (not from GfG).*
+
+## 0/1 Knapsack & Longest Common Subsequence (Classic DP) (0, 0)
+
+**Why it may come:** the paper asks "Write the name of the algorithm: knapsack", "Greedy vs DP" and Fibonacci DP. The next classic DP problems are 0/1 knapsack and LCS.
+
+### 0/1 Knapsack
+- Items have value and weight. The bag has capacity W. Each item is **taken whole or not at all**. Maximise value.
+- **Recursive choice:** `knap(W, n) = max( val[n−1] + knap(W − wt[n−1], n−1),  knap(W, n−1) )`. Base: n = 0 or W = 0 → 0.
+- **Tabulation:** `dp[i][j]` = best value using the first `i` items with capacity `j`.
+  - Do not take item i: `dp[i][j] = dp[i−1][j]`
+  - Take item i (if `wt ≤ j`): `dp[i][j] = val + dp[i−1][j − wt]`
+  - Take the maximum. `dp[0][j] = 0`.
+- **Example (GfG):** W = 4, values [1, 2, 3], weights [4, 5, 1] → table last row `0 3 3 3 3` → answer **3**.
+| Approach | Time | Space |
+|---|---|---|
+| Plain recursion | O(2ⁿ) | O(n) |
+| Memoization | O(n·W) | O(n·W) |
+| Tabulation | O(n·W) | O(n·W) |
+| Space-optimised (1-D array, loop capacity backwards) | O(n·W) | **O(W)** |
+- Fractional knapsack is greedy. **0/1 knapsack needs DP** (greedy by ratio can fail).
+
+### Longest Common Subsequence (LCS)
+- A **subsequence** keeps the order but need not be next to each other. A string of length n has **2ⁿ** subsequences. LCS is the longest one that appears in **both** strings.
+- Examples: `"ABC"` and `"ACD"` → `"AC"` (2). `"AGGTAB"` and `"GXTXAYB"` → `"GTAB"` (4).
+- **Recurrence:** if `s1[i−1] == s2[j−1]`: `dp[i][j] = dp[i−1][j−1] + 1`. Else `dp[i][j] = max(dp[i−1][j], dp[i][j−1])`. First row/column are 0.
+- Time **O(m·n)**, space O(m·n) (or O(n) with two rows). Plain recursion is O(2^min(m,n)).
+- Uses: `diff` tools, Git version comparison, DNA comparison. Related: edit distance, longest palindromic subsequence.
+
+```mermaid
+flowchart TD
+  A["Item i, capacity j"] --> B{"Weight fits?"}
+  B -->|"No"| C["dp[i][j] = dp[i-1][j]"]
+  B -->|"Yes"| D["max(skip, take)"]
+  D --> E["dp[i][j] = max(dp[i-1][j], val + dp[i-1][j-wt])"]
+```
+For each item you choose the better of "skip" and "take".
+
+*Source (GfG): 0-1-knapsack-problem-dp-10, longest-common-subsequence-dp-4 — https://www.geeksforgeeks.org/dsa/0-1-knapsack-problem-dp-10/*
+
+## Backtracking (N-Queens, Sudoku, Rat in a Maze) (0, 0)
+
+**Why it may come:** the paper has the design paradigms question ("which algorithm cannot be designed without recursion?"). Backtracking is the next standard paradigm after greedy and DP.
+
+### Definition
+Backtracking builds a solution **step by step**. If a partial choice leads to a **dead end**, it **undoes** (backtracks) and tries another choice.
+
+### General steps
+1. Pick a starting choice. 2. Extend it with the next choice. 3. If it is a full valid solution, return it. 4. If it breaks a rule, **undo** and try the next option. 5. Stop when a solution is found or all options are tried.
+
+### Backtracking vs brute force
+Brute force tries **every** possibility. Backtracking **prunes** (cuts) a branch as soon as a rule is broken, so it checks far fewer cases.
+
+### Classic problems
+| Problem | Idea |
+|---|---|
+| **N-Queens** | Place N queens so none attack each other. Place one per row, undo if a column/diagonal clashes |
+| **Sudoku** | Try digits in empty cells, undo when a row/column/box rule breaks |
+| **Rat in a maze** | Move in 4 directions, back up at a wall |
+| Knight's tour | Visit every square once |
+| Subset sum, permutations, Hamiltonian cycle | Try and undo |
+
+### Good and bad
+- Good: finds a solution if one exists, works for constraint problems, systematic.
+- Bad: **exponential** time in the worst case, slow for big search spaces.
+
+### Uses
+Puzzle solving, maze navigation, scheduling, generating permutations and combinations.
+
+```mermaid
+flowchart TD
+  A["Choose an option"] --> B{"Valid so far?"}
+  B -->|"No"| C["Undo (backtrack)"]
+  B -->|"Yes"| D{"Solution complete?"}
+  D -->|"Yes"| E["Done"]
+  D -->|"No"| A
+  C --> A
+```
+Try, check, and undo when the choice breaks a rule.
+
+*Source (GfG): backtracking-algorithms — https://www.geeksforgeeks.org/dsa/backtracking-algorithms/*
+
+## Disjoint Set (Union-Find) (0, 0)
+
+**Why it may come:** the paper's MCQ lists "Disjoint Set Data Structure" as a cycle-detection method and Kruskal questions appear many times. Union-Find is the engine inside Kruskal.
+
+### Idea
+Two sets are **disjoint** if they share no element. The structure keeps many disjoint sets and supports two operations:
+- **`find(x)`**: return the **representative (root)** of the set that has `x`. (Follow `parent[]` until `parent[i] == i`.)
+- **`union(x, y)`**: merge the two sets by making one root the parent of the other.
+
+### Basic version problem
+Trees can become like a **linked list**, so operations take O(n) in the worst case.
+
+### Two optimisations
+1. **Path compression** (in `find`): after finding the root, point every node on the path **directly to the root**. This flattens the tree.
+2. **Union by rank (or size):** attach the **shorter** tree under the **taller** one. If ranks are equal, pick one and add 1 to its rank.
+- With both: amortised time **O(α(n))** per operation, where α is the **inverse Ackermann function** (almost constant). Space O(n).
+
+```
+find(i):  if parent[i] != i : parent[i] = find(parent[i]) ; return parent[i]
+union(x,y): rx=find(x); ry=find(y); if rx==ry return
+            attach lower rank root under higher rank root
+```
+
+### Example (GfG)
+Five people 0–4. union(0,2), union(4,2), union(3,1). Is 4 a friend of 0? → same root → **yes**. Is 1 a friend of 0? → different roots → **no**.
+
+### Uses
+- **Kruskal's MST** (add an edge only if both ends are in different sets).
+- **Cycle detection in an undirected graph** (if both ends already share a set, the edge makes a cycle).
+- Connected components, image processing, network connectivity.
+
+```mermaid
+flowchart LR
+  A["union(x, y)"] --> B["find(x)"]
+  A --> C["find(y)"]
+  B --> D{"Same root?"}
+  C --> D
+  D -->|"Yes"| E["Already same set (cycle)"]
+  D -->|"No"| F["Attach one root under the other"]
+```
+Union-Find answers "are these two in the same group?" very fast.
+
+*Source (GfG): introduction-to-disjoint-set-data-structure-or-union-find-algorithm (page gave only basics), union-by-rank-and-path-compression-in-union-find-algorithm — https://www.geeksforgeeks.org/dsa/union-by-rank-and-path-compression-in-union-find-algorithm/*
+
+## Tower of Hanoi & Recursion (0, 0)
+
+**Why it may come:** the paper asks recursive binary search and "algorithms that cannot be designed without recursion". Tower of Hanoi is the classic recursion example and the recurrence `2T(n−1)+1` is on the recurrence list.
+
+### Problem
+Three rods A, B, C and `n` disks of different sizes on rod A (largest at the bottom). Move all disks to rod C.
+**Rules:** move one disk at a time; only the top disk can be moved; **never put a larger disk on a smaller one**.
+
+### Recursive idea (3 steps)
+1. Move the top **n−1 disks** from source to the **helper** rod (using the destination).
+2. Move the **largest disk** from source to destination.
+3. Move the **n−1 disks** from the helper to the destination (using the source).
+
+```
+Hanoi(n, from, to, aux)
+  if n == 1 : print "move disk 1 from", from, "to", to ; return
+  Hanoi(n-1, from, aux, to)
+  print "move disk n from", from, "to", to
+  Hanoi(n-1, aux, to, from)
+```
+
+### Example: 3 disks (A → C)
+1. Disk 1: A→C  2. Disk 2: A→B  3. Disk 1: C→B  4. Disk 3: A→C  5. Disk 1: B→A  6. Disk 2: B→C  7. Disk 1: A→C. **Total 7 moves = 2³ − 1.**
+
+### Complexity
+- Moves: `2ⁿ − 1`. Recurrence `T(n) = 2T(n−1) + 1` → **O(2ⁿ)** time (exponential). Space **O(n)** (recursion depth).
+- Each disk has two "states" it passes through, which gives the exponent.
+
+### Recursion basics (for related questions)
+- Every recursive function needs a **base case** and a **recursive case** that moves toward the base case.
+- Recursion uses the call stack: depth `d` costs O(d) space.
+- Examples: factorial, Fibonacci, binary search, tree traversals, merge sort.
+
+```mermaid
+flowchart TD
+  A["Hanoi(n, A, C, B)"] --> B["Hanoi(n-1, A, B, C)"]
+  A --> C["Move disk n: A to C"]
+  A --> D["Hanoi(n-1, B, C, A)"]
+```
+Move n−1 disks aside, move the biggest disk, then bring the n−1 disks back on top.
+
+*Source (GfG): c-program-for-tower-of-hanoi (Tower of Hanoi Algorithm), time-complexity-analysis-tower-hanoi-recursion (search summary), recurrence-relations-a-complete-guide — https://www.geeksforgeeks.org/dsa/c-program-for-tower-of-hanoi/. The "recursion basics" bullets are (not from GfG).*
+
+## Counting Sort & Bucket Sort (0, 0)
+
+**Why it may come:** radix sort is asked already and it uses counting sort inside. Linear-time non-comparison sorts are a natural next question.
+
+### Counting sort
+- A **non-comparison** sort for integers in a **small range**. It counts how many times each value appears.
+- **Steps:**
+  1. Make a `count[]` array of size `max+1`, all zeros.
+  2. Count each value: `count[A[i]]++`.
+  3. Make **prefix sums** (`count[i] += count[i−1]`). Each entry now says "how many items are ≤ i".
+  4. Go through the input from **right to left**; put `A[i]` at `output[count[A[i]] − 1]` and decrease the count. (Right-to-left plus prefix sums makes it **stable**.)
+- **Example:** `[2, 5, 3, 0, 2, 3, 0, 3]` → counts `[2,0,2,3,0,1]` → prefix sums `[2,2,4,7,7,8]` → sorted `[0,0,2,2,3,3,3,5]`.
+- Time **O(N + M)** (N = items, M = range), space O(N + M). **Stable, not in-place.**
+- Good when the range M is about the same as N. Bad when M is huge, and it cannot sort decimals.
+- Uses: grades, dates, subroutine of **radix sort**, bucket sort.
+
+### Bucket sort
+- Spread items into **buckets** by value range, sort each bucket (often insertion sort), join the buckets.
+- Time O(n + k) best/average, **O(n²) worst** (all items fall in one bucket). Space O(n). Stable.
+
+| | Counting | Radix | Bucket |
+|---|---|---|---|
+| Time | O(n+k) | O(d(n+b)) | O(n+k), worst O(n²) |
+| Works on | Small-range integers | Fixed-length keys | Uniform data |
+
+```mermaid
+flowchart LR
+  A["Input"] --> B["Count frequencies"]
+  B --> C["Prefix sums"]
+  C --> D["Place items right to left"]
+  D --> E["Sorted output"]
+```
+Counting sort never compares two items. It uses the value as an index.
+
+*Source (GfG): counting-sort, analysis-of-different-sorting-techniques (for bucket sort) — https://www.geeksforgeeks.org/dsa/counting-sort/*
+
+## Jump Search & Interpolation Search (0, 0)
+
+**Why it may come:** many searching questions are asked (linear vs binary). Jump and interpolation search are the usual "other searching algorithms" for sorted arrays.
+
+### Jump search
+- Works on a **sorted** array. **Jump ahead in fixed steps** of size `m`, then do a **linear search** in the last block.
+- **Best step size: `m = √n`.** Worst comparisons = `n/m + m − 1`, smallest when `m = √n`.
+- Steps: jump `0, m, 2m …` until `arr[km] ≥ x` (or the end). Go back one block and scan linearly.
+- Example: `[0,1,1,2,3,5,8,13,21,34,55,89,144,233,377,610]`, find 55, step 4: jump 0→4→8→12 (144 > 55) → scan from index 8 → found at **index 10**.
+- Time **O(√n)**, space O(1). Order of speed: **linear < jump < binary**.
+- Good when going backward is costly (only one back-step needed).
+
+### Interpolation search
+- For **sorted, uniformly spread** data. It **guesses** where the target lies, like looking up a name in a phone book.
+- **Position formula:** `pos = lo + [(x − arr[lo]) × (hi − lo)] / (arr[hi] − arr[lo])`. If x is near `arr[hi]`, pos is near `hi`.
+- Steps: compute pos; if `arr[pos] == x` done; if `x < arr[pos]` search left; else right; repeat.
+- Time: **average O(log log n)**, **worst O(n)** (skewed data). Space O(1).
+- Better than binary search only when values are **uniformly distributed**.
+
+| Search | Needs sorted? | Time |
+|---|---|---|
+| Linear | No | O(n) |
+| Jump | Yes | O(√n) |
+| Binary | Yes | O(log n) |
+| Interpolation | Yes (uniform) | O(log log n) avg, O(n) worst |
+
+```mermaid
+flowchart TD
+  A["Sorted array"] --> B["Jump search: blocks of sqrt(n)"]
+  A --> C["Interpolation: estimate position"]
+  A --> D["Binary: middle every time"]
+```
+All three use the sorted order to skip items. They differ in how they choose the next probe.
+
+*Source (GfG): jump-search, interpolation-search — https://www.geeksforgeeks.org/dsa/jump-search/*
+
+## String Matching (Naive & KMP) (0, 0)
+
+**Why it may come:** "string" is one of the common algorithm families. KMP is the standard pattern-matching algorithm after searching topics.
+
+### Problem
+Find all positions where a **pattern** occurs inside a **text**. Example: text `abcab`, pattern `ab` → indices 0 and 3.
+
+### Naive method
+Slide the pattern over the text and compare at every position. Worst case **O(n·m)** (e.g. text `AAAAAAAB`, pattern `AAAAB`).
+
+### KMP (Knuth–Morris–Pratt)
+- After a mismatch, KMP **does not restart** comparing from scratch. It uses what it already matched.
+- **LPS array** (longest proper prefix which is also a suffix) is built from the **pattern** first. `lps[i]` = length of the longest proper prefix of `pat[0..i]` that is also a suffix of it.
+  - Pattern `aabaaac` → LPS `[0, 1, 0, 1, 2, 2, 0]`.
+  - Pattern `AAAA` → `[0, 1, 2, 3]`. Pattern `ABCDE` → `[0, 0, 0, 0, 0]`.
+- **Search:** two pointers `i` (text) and `j` (pattern).
+  - Match → `i++`, `j++`. Full match → record start, set `j = lps[j−1]`.
+  - Mismatch: if `j > 0`, set `j = lps[j−1]` (do **not** move `i` back); else `i++`.
+- Time **O(n + m)**, space **O(m)** for the LPS array.
+- Uses: text-editor search, plagiarism check, DNA matching, spam detection.
+
+```mermaid
+flowchart LR
+  P["Pattern"] --> L["Build LPS array"]
+  T["Text"] --> S["Scan text with two pointers"]
+  L --> S
+  S --> M["On mismatch: jump using LPS, never back up in text"]
+```
+KMP pre-computes how far the pattern can safely shift, so the text is scanned only once.
+
+*Source (GfG): kmp-algorithm-for-pattern-searching — https://www.geeksforgeeks.org/dsa/kmp-algorithm-for-pattern-searching/*
+
+## Branch and Bound (0, 0)
+
+**Why it may come:** the paper lists TSP and NP-hard problems. Branch and bound is the standard exact method for TSP and 0/1 knapsack.
+
+### Definition
+Branch and bound finds the **optimal solution** of combinatorial / discrete optimisation problems by exploring a **state-space tree** and **cutting off** branches that cannot be better than the best solution found so far.
+
+### Three parts
+- **Branching:** split the problem into smaller sub-problems (children in the tree).
+- **Bounding:** for each node compute an **upper or lower bound** on the best answer inside it.
+- **Pruning:** if the bound is worse than the best known solution, **discard** the node.
+
+### Types
+| Type | Order of exploring |
+|---|---|
+| **FIFO** | Queue, breadth-first |
+| **LIFO** | Stack, depth-first |
+| **Least Cost** | Expand the node with the best (lowest) cost bound first |
+
+### Problems solved
+0/1 Knapsack, Travelling Salesman Problem, job assignment/scheduling, 8-puzzle, N-Queens.
+
+### Branch and bound vs backtracking
+Backtracking only checks rule violations (feasibility). Branch and bound also uses a **bound on the objective** and the **best-known value** to prune, so it is used for **optimisation**.
+
+### Good and bad
+- Good: does not explore all nodes, finds the optimum, avoids repeated nodes.
+- Bad: can still take exponential time and memory on large problems.
+
+```mermaid
+flowchart TD
+  R["Root: whole problem"] --> B1["Branch: sub-problem 1"]
+  R --> B2["Branch: sub-problem 2"]
+  B1 --> C1{"Bound better than best?"}
+  B2 --> C2{"Bound better than best?"}
+  C1 -->|"No"| P1["Prune"]
+  C2 -->|"Yes"| E["Expand further"]
+```
+Only branches that could beat the current best are explored.
+
+*Source (GfG): introduction-to-branch-and-bound-data-structures-and-algorithms-tutorial — https://www.geeksforgeeks.org/dsa/introduction-to-branch-and-bound-data-structures-and-algorithms-tutorial/*
+
+## Floyd–Warshall & Johnson (All-Pairs Shortest Path) (0, 0)
+
+**Why it may come:** the MCQs ask "which technique finds all-pairs shortest distances" and "which data structure suits Floyd–Warshall". A full question on the algorithm is the natural next step.
+
+### Problem
+Find the shortest distance between **every pair** of vertices (not just from one source). Weights may be negative but there must be **no negative cycle**.
+
+### Floyd–Warshall (dynamic programming)
+1. Start with matrix `dist[i][j]` = edge weight (0 on the diagonal, ∞ if no edge).
+2. For each vertex `k` (as an **intermediate** vertex), for every pair `(i, j)`:
+   `if dist[i][k] + dist[k][j] < dist[i][j] then dist[i][j] = dist[i][k] + dist[k][j]`.
+3. After all k, `dist` holds all shortest distances.
+```
+for k in 0..V-1
+  for i in 0..V-1
+    for j in 0..V-1
+      dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])
+```
+- Time **O(V³)**, space **O(V²)**. Uses an **adjacency matrix**.
+- Negative cycle check: if any `dist[i][i] < 0` after the run (not from GfG).
+
+### Own small example
+Vertices 1, 2, 3. Edges: 1→2 = 3, 2→3 = 2, 1→3 = 8.
+- Start: d(1,2)=3, d(2,3)=2, d(1,3)=8.
+- k = 2: d(1,3) = min(8, d(1,2) + d(2,3) = 5) = **5**.
+- Result: 1→3 costs 5 (through vertex 2).
+
+### Johnson's algorithm
+Another all-pairs method for **sparse** graphs. It re-weights edges (using Bellman–Ford) so that Dijkstra can be run from every vertex. Time `O(V² log V + V·E)`, space O(V²) (from the GfG comparison table).
+
+### Choosing
+| Need | Use |
+|---|---|
+| One source, non-negative | Dijkstra |
+| One source, negative edges | Bellman–Ford |
+| All pairs, dense graph | Floyd–Warshall O(V³) |
+| All pairs, sparse graph | Johnson |
+
+```mermaid
+flowchart TD
+  A["Distance matrix"] --> B["Pick intermediate vertex k"]
+  B --> C["For every pair (i, j)"]
+  C --> D{"dist[i][k] + dist[k][j] < dist[i][j]?"}
+  D -->|"Yes"| E["Update dist[i][j]"]
+  D -->|"No"| F["Keep"]
+```
+Try each vertex as a "stop-over" and keep any shorter route.
+
+*Source (GfG): shortest-path-algorithms-a-complete-guide — https://www.geeksforgeeks.org/dsa/shortest-path-algorithms-a-complete-guide/. The 3-vertex example and negative-cycle check are (not from GfG).*
