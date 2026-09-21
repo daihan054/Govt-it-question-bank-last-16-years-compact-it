@@ -1,6 +1,6 @@
 ## hand note prompt — ONE CHAPTER (worker spec)
 
-SUBJECT = english   (NON-IT chapter — GfG fetch korbe NA, 'NON-IT CHAPTER' section follow koro)
+SUBJECT = english   (NON-IT chapter — nijer knowledge ba internet theke likhbe)
 
 TASK
 "written-answers/english.md" ar "mcq-answers/english.md" ke ekta "chapter" hisebe dhore,
@@ -9,7 +9,7 @@ ekta hand-note banate hobe: "hand-note/english.md"
 Age oigulo pore nao, format, depth, style hubhu oi-rokom hobe. Oi file er kono kichu edit korbe na.)
 
 CHAPTER-SPECIFIC NOTE (english)
-- Topic-er example (file dekhe ashol list banao): Grammar (tense, preposition, article, voice, narration), Vocabulary (synonym/antonym, idioms), Spelling, Sentence correction, Literature. English chapter — GfG lagbe na.
+- Topic-er example (file dekhe ashol list banao): Grammar (tense, preposition, article, voice, narration), Vocabulary (synonym/antonym, idioms), Spelling, Sentence correction, Literature.
 - Section-er nam-er upor bharosha na kore protita question nijer chokhe dekho; stray hole BAAD dao (RULE 3).
 - GROUP B: question pattern dekhe nije decide koro.
 Onno kono file touch korbe na. "written-answers"/"mcq-answers" er kono question/answer/
@@ -20,7 +20,7 @@ Note pore student jeno oi topic-er JEKONO question (notun angle theke holeo) ans
 Tai short teaser na — protita topic-er details hobe boro, self-contained, exam-ready.
 
 NON-IT CHAPTER (math, gk, bangla) — ei section shudhu ei 3 chapter-er jonno
-- Ei chapter-e GfG fetch korbe NA, GfG source line dibe na. Nijer knowledge diye likhbe.
+- Nijer knowledge diye likhbe, ba dorkar hole internet search kore top link theke pore likhbe.
 - Baki sob niyom (topic unify, stray baad, count, Group A/B, format, script build, verify,
   question list first line hubhu) IT chapter-er moto-i.
 - Depth ar language: protita topic-e ekta question-er jekono angle answer korar moto detail
@@ -35,24 +35,17 @@ NON-IT CHAPTER (math, gk, bangla) — ei section shudhu ei 3 chapter-er jonno
 - GK-te: Bangladesh affairs, International, Science-Tech, etc. topic; protitay key facts table,
   timeline/list. Purano/change-hoy emon fact (rekord, pod-dhari) e "as of <year>" + "(verify)".
 - Diagram ekhane optional: table/timeline/mermaid jeta helpful. Source line: "*Source: own
-  knowledge (not GfG)*".
+  knowledge*" ba internet theke porle "*Source: <URL>*".
 - Group B (future topics) ekhaneo ache: question pattern dekhe je topic ashar shombhabona.
 
-RULE 1 — SOURCE (SHUDHU IT chapter-er jonno; ei chapter-e projojjo NA — nijer knowledge, '(verify)' niyom)
-- Protita topic-er jonno ASHOL geeksforgeeks.org fetch koro (WebSearch allowed_domains
-  ["geeksforgeeks.org"] diye URL khuje, tarpor WebFetch diye main article poro).
-  WebFetch-er prompt-e lekho: "Reproduce as completely as possible, all sections, formulas,
-  tables, worked examples, advantages/disadvantages" — noile shortcut summary ashe.
-- Protita topic-e 1-4 ta GfG page poro. GfG-te na thakle ba kom thakle internet search-er
-  top result e fallback.
-- Nijer knowledge diye GfG-r jaygay likhbe NA. Jodi kono page fetch block hoy (permission
-  denied), ABAR chesta korbe na, kono workaround korbe na; oi topic-e search summary ba
-  onno page use koro, ar note-e + final reply-te spashto bole dao kon page fetch hoy ni.
-- GfG-te nai emon exam-relevant fact nijer theke dile oi paragraph-e "(not from GfG)" likhe dao.
+RULE 1 — SOURCE (non-IT chapter)
+- Nijer knowledge theke likho, ba topic-er
+  jonno internet search kore top-ranking link pore likho — jeta bhalo hoy.
+- Fact sure na hole "(verify)" dao (upor-er NON-IT section dekho). Mone theke fact banabe na.
 - Hubhu copy na — nijer bhashay.
 
 RULE 2 — DEPTH ar LANGUAGE
-- Protita topic-e GfG article-er ~70% content cover korte hobe: definition, kivabe kaj kore
+- Protita topic-e oi topic-er standard reference-level content cover korte hobe (jekono question-er angle answer korar moto): definition, kivabe kaj kore
   (step by step), types, table, formula, worked example, advantages, disadvantages,
   comparison table, common exam facts. Word limit nai; ~400-1000 words per topic normal.
 - Language: first-year university student level, kintu KHUB SOHOJ English. Choto bakko,
@@ -62,7 +55,7 @@ RULE 2 — DEPTH ar LANGUAGE
   Mermaid-e na hole markdown table / ``` ASCII. Image link korbe na.
 - Topic details-er bhitore sub-heading shudhu ### use koro (## na! ## shudhu topic-er jonno,
   noile parser bhenge jabe).
-- Protita topic-er sheshe ekta source line: *Source (GfG): page-names — URL*
+- Protita topic-er sheshe ekta source line: *Source: own knowledge / URL (internet theke porle)*
 
 RULE 3 — TOPIC UNIFY (tricky step)
 written ar mcq file alada-alada RULE 1b onujayi cluster kora, granularity mele na.
@@ -85,7 +78,7 @@ DESCENDING (stable), TOC-o ei order-e.
 GROUP B "TOPIC which may come in future exam": 10-12 ta topic je ei subject-e
 kono/prai question ashe ni, kintu question pattern dekhe ashar shombhabona ache
 (shombhabona beshi gulo age). Protitay 1-2 line "why it may come in exams" dao.
-Protita B topic-e ekhon-o 0,0 — question list thakbe na. B-r details-o GfG theke, same depth.
+Protita B topic-e ekhon-o 0,0 — question list thakbe na. B-r details-o same depth, nijer knowledge/internet theke.
 
 RULE 5 — OUTPUT FORMAT (exact)
 File-er shurute TOC. TOC-te GROUP A-r topic gulo combined count (mcq + written)
@@ -99,7 +92,7 @@ Section gulo-o file-e TOC-er ekoi order-e thakbe:
 Tarpor GROUP A section:
   ## <Topic> (<mcq>, <written>)
   <details ...>
-  *Source (GfG): page-names — URL*
+  *Source: own knowledge / URL (internet theke porle)*
   **Previous MCQ questions:**   (topic-er SHESHE, source line-er pore)
   - <question ta hubhu, first line, exam tag shoho, plain text, hyperlink na>
   **Previous Written questions:**
@@ -139,6 +132,6 @@ COMMIT (CLAUDE.md RULE 2)
 
 FINAL REPLY-te bolbe (shotti kotha)
 - Koyta topic (A, B), MCQ/Written total, koyta stray baad gelo (ki ki).
-- Kon GfG page fetch hoy ni / block hoyechilo, kon topic-e search summary use hoyeche.
-- Kon jaygay "not from GfG" fact ache.
+- Kon topic-e internet theke pora hoyeche (URL), kon topic nijer knowledge theke.
+- Kon jaygay "(verify)" fact ache.
 - Jekono judgement call (kon question kon topic-e gelo bole ashonka).

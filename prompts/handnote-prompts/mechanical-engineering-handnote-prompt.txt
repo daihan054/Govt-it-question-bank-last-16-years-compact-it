@@ -1,6 +1,6 @@
 ## hand note prompt — ONE CHAPTER (worker spec)
 
-SUBJECT = mechanical-engineering   (NON-IT chapter — GfG fetch korbe NA, 'NON-IT CHAPTER' section follow koro)
+SUBJECT = mechanical-engineering   (IT chapter — GfG-based, RULE 1 projojjo)
 
 TASK
 Ei chapter-er file SHUDHU "mcq-answers"-e ache ("written-answers"-e nai).
@@ -10,7 +10,7 @@ Shob topic-er (mcq_count, written_count) e written_count = 0 hobe.
 Age oigulo pore nao, format, depth, style hubhu oi-rokom hobe. Oi file er kono kichu edit korbe na.)
 
 CHAPTER-SPECIFIC NOTE (mechanical-engineering)
-- Topic-er example (file dekhe ashol list banao): Thermodynamics, Heat transfer, Fluid mechanics, Strength of materials, Manufacturing/machining, Engineering drawing. Ei chapter-e kono GfG source nai — nijer knowledge (RULE non-IT).
+- Topic-er example (file dekhe ashol list banao): Thermodynamics, Heat transfer, Fluid mechanics, Strength of materials, Manufacturing/machining, Engineering drawing. Engineering topic — GfG-te na thakle internet search-er top result use koro.
 - Section-er nam-er upor bharosha na kore protita question nijer chokhe dekho; stray hole BAAD dao (RULE 3).
 - GROUP B: question pattern dekhe nije decide koro.
 Onno kono file touch korbe na. "written-answers"/"mcq-answers" er kono question/answer/
@@ -20,26 +20,7 @@ GOAL
 Note pore student jeno oi topic-er JEKONO question (notun angle theke holeo) answer korte pare.
 Tai short teaser na — protita topic-er details hobe boro, self-contained, exam-ready.
 
-NON-IT CHAPTER (math, gk, bangla) — ei section shudhu ei 3 chapter-er jonno
-- Ei chapter-e GfG fetch korbe NA, GfG source line dibe na. Nijer knowledge diye likhbe.
-- Baki sob niyom (topic unify, stray baad, count, Group A/B, format, script build, verify,
-  question list first line hubhu) IT chapter-er moto-i.
-- Depth ar language: protita topic-e ekta question-er jekono angle answer korar moto detail
-  (rule, formula, shortcut, worked example, table, exception, common trap). Sohoj bhasha.
-  Bhasha: question jei bhashay (Bangla chapter-e Bangla, GK/Math-e English + proyojone Bangla term),
-  ekdom sohoj.
-- Fact sure na hole (date, name, number, statistic — GK-te beshi risk) likhe dao "(verify)".
-  Mone theke fact banabe na. Sure hole "verify" dibe na.
-- Math-e: protita topic-e formula + step-by-step solved example + shortcut/trick + common mistake.
-- Bangla-te: grammar rule / sahityo (lekhok-boi-shal) / bhasha-andolon ityadi topic, protitay
-  rule, udahoron, exception.
-- GK-te: Bangladesh affairs, International, Science-Tech, etc. topic; protitay key facts table,
-  timeline/list. Purano/change-hoy emon fact (rekord, pod-dhari) e "as of <year>" + "(verify)".
-- Diagram ekhane optional: table/timeline/mermaid jeta helpful. Source line: "*Source: own
-  knowledge (not GfG)*".
-- Group B (future topics) ekhaneo ache: question pattern dekhe je topic ashar shombhabona.
-
-RULE 1 — SOURCE (SHUDHU IT chapter-er jonno; ei chapter-e projojjo NA — nijer knowledge, '(verify)' niyom)
+RULE 1 — SOURCE (IT chapter; shob-cheye important)
 - Protita topic-er jonno ASHOL geeksforgeeks.org fetch koro (WebSearch allowed_domains
   ["geeksforgeeks.org"] diye URL khuje, tarpor WebFetch diye main article poro).
   WebFetch-er prompt-e lekho: "Reproduce as completely as possible, all sections, formulas,
