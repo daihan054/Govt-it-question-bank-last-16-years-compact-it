@@ -438,7 +438,15 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    - `j * j <= i` is used instead of `j <= sqrt(i)` to avoid a floating-point call inside the loop.
    - Time complexity is O(n√n). For a large n, the Sieve of Eratosthenes is better at O(n log log n).
 
-6. **Write a Program Floyd's triangle n=5.**
+6. **Write a Program Floyd's triangle n=5:**
+
+   ```text
+   1
+   0 1
+   1 0 1
+   0 1 0 1
+   1 0 1 0 1
+   ```
 
    Answer: The pattern asked for is the 0-1 triangle. Row i has i numbers, and the value alternates: a cell is 1 when (row + column) is even, otherwise 0. So every row starts with 1 for an odd row and 0 for an even row.
 
@@ -469,7 +477,11 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    - Note: the classic Floyd's triangle prints consecutive natural numbers (1 / 2 3 / 4 5 6 / …). The triangle printed in the question is the 0-1 variant, so that is what the program produces.
    - For the classic version, keep a counter starting at 1 and print `num++` inside the inner loop.
 
-7. **Write a C Program Find sum of the series: 1+2+4+7+11+…….+N**
+7. **Write a C Program Find sum of the series:**
+
+   ```text
+   1+2+4+7+11+…….+N
+   ```
 
    Answer: Look at the differences first — 2−1 = 1, 4−2 = 2, 7−4 = 3, 11−7 = 4. The gap grows by one each time, so the nth term is
 
@@ -504,7 +516,23 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    - Check by formula: T(5) = 1 + 5×4/2 = 11, which matches.
    - Closed form for the sum of n terms: S(n) = n + (n³ − n)/6. For n = 5, S = 5 + 120/6 = 25. ✓
 
-8. **Output find out from recursion.**
+8. **Output find out from recursion:**
+
+   ```c
+   #include <stdio.h>
+
+   void fun(int x) {
+     if(x < 0) return;
+     printf("%d\n", x--);
+     fun(--x);
+     printf("%d\n", x);
+   }
+
+   int main() {
+     fun(5);
+     return 0;
+   }
+   ```
 
    Answer: Two points decide the output. `printf("%d\n", x--)` prints the current x and then decreases it, and `fun(--x)` decreases x first and then passes the new value. So each call drops x by 2 before recursing.
 
@@ -808,7 +836,12 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
 
 ## Database (DBMS & SQL) (7)
 
-1. **Concurrent transaction schedule with 2PL and Strict 2PL.**
+1. **Consider a concurrent transaction schedule involving two data items, X and Y.**
+
+   * T1: Read(X), Write(X), Read(Y), Write(Y)
+   * T2: Read(Y), Write(Y), Read(X), Write(X)
+
+   **Describe how the standard 2PL protocol treats these transactions. Contrast with Strict 2PL.**
 
    Answer: Two-Phase Locking (2PL) is a concurrency control protocol that guarantees a conflict-serializable schedule. Every transaction runs in two phases and never takes a new lock after releasing its first one.
 
@@ -845,7 +878,7 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
 
    - For T1 and T2 the deadlock happens under both versions, because the conflict is in the lock request order, not in the release policy. Strict 2PL only removes the cascading-rollback problem. Most commercial systems use Strict or Rigorous 2PL for exactly that reason.
 
-2. **Library database — relationship between "Book" and "Borrower".**
+2. **You are designing a database for a Library. Explain the relationship between a "Book" table and a "Borrower" table. Is it 1-to-1, 1-to-Many, or Many-to-Many? Justify your answer.**
 
    Answer: The relationship is `Many-to-Many (M:N)`.
 
@@ -886,7 +919,9 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    - The M:N relation becomes two 1:M relations — Book to Borrows, and Borrower to Borrows.
    - A useful distinction: if the library tracks each physical copy separately, then Book (title) to Copy is 1:M, and the loan is really between Copy and Borrower. At any single moment one copy is with at most one borrower, but over time it is still many-to-many.
 
-3. **Employees table queries.**
+3. **Assuming an Employees table with the structure: employee_id, employee_name, department_id, and salary.**
+   **a. To find the total number of employees in each department.**
+   **b. To calculate the average salary across all employees in the organization.**
 
    Answer: The table is Employees(employee_id, employee_name, department_id, salary).
 
@@ -920,7 +955,15 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
                  30 |              3
    ```
 
-4. **Movies database — SQL query for the number of romantic comedies.**
+4. **Suppose that we have a relational database with the following tables. Underlined attributes represent primary keys:**
+
+   * Movies (mid, title, year)
+   * People (pid, name)
+   * Genres (gid, genre)
+   * HasRole (pid, mid, role)
+   * HasGenre (gid, mid)
+
+   **Write an SQL query to return the number of movies that are romantic comedies.**
 
    Answer: A romantic comedy is a movie that has both the genre 'Romance' and the genre 'Comedy'. A movie must appear with both genres, so one row of HasGenre is not enough — the two genre rows must be combined and then counted per movie.
 
@@ -1232,7 +1275,7 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    - The number of CRC bits is always one less than the number of divisor bits.
    - CRC is used in Ethernet (CRC-32), HDLC and USB, because it detects all single-bit errors, all double-bit errors and any burst error shorter than the divisor.
 
-5. **Which layer of the OSI model is suitable for end-to-end encryption, considering development time, software maintainability, and development cost?**
+5. **In order to prevent that, the company decided to add end-to-end encryption techniques. Which layer of the OSI model is suitable to work in, considering parameters like development time, software maintainability, and development cost? Give reasons for your concepts.**
 
    Answer: The `Application layer (Layer 7)` is the suitable choice, using the presentation-layer services (Layer 6) that libraries such as TLS provide.
 
@@ -1300,7 +1343,7 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    - Investigate the breach, rotate every other credential on the host, and use OCSP stapling and short certificate lifetimes to limit the window.
    - Store future private keys in an HSM or a key-management service so the key cannot be copied off the machine.
 
-2. **A & B two frames in a browser loaded from different origins — why is it reasonable to allow A to navigate B based on the display area?**
+2. **A & B two frames in a browser loaded from different origins. Why is it a reasonable security policy to allow A to navigate B to another origin based only on whether the display area of A contains dis-pare of B and A has the control over area.**
 
    Answer: The policy asks when one frame may load a new URL into another frame. The rule described is: A may navigate B if A's display area contains B's display area, and A controls that area. This is reasonable because it grants A no power it did not already have.
 
@@ -1359,7 +1402,7 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    - The fix is to authenticate the exchange: sign the DH public values with a digital signature backed by a certificate from a trusted CA, as TLS does. Station-to-Station protocol, or a pre-shared password as in PAKE, works too.
    - Certificate validation in the browser is exactly this defence, which is why ignoring a certificate warning reopens the attack.
 
-4. **Preserving confidentiality, integrity, and availability is a restatement of the concern over falsification, masquerade, and denial of service. Explain how the first three concepts relate to the last four.**
+4. **Preserving confidentiality, integrity, and availability of data is a restatement of the concern over falsification, masquerade, and denial of service. Explain how the first three concepts relate to the last four.**
 
    Answer: The CIA triad states what must be protected. The threat terms name what goes wrong when each one fails. The fourth threat, which the question counts in "the last four", is `disclosure` — the loss that matches confidentiality.
 
@@ -1466,7 +1509,13 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    - Read the query log before optimising — the slow part was not where it was assumed to be.
    - Use transactions for any operation that reads a value and then writes based on it.
 
-4. **Given the values, compute function point when all complexity adjustment factor (CAF) and weighting factors are average.**
+4. **Given the following values, compute function point when all complexity adjustment factor (CAF) and weighting factors are average:**
+
+   * User Input = 50
+   * User Output = 40
+   * User Inquiries = 35
+   * User Files = 6
+   * External Interface = 4
 
    Answer: Function Point analysis measures software size from the user's point of view, independent of the programming language. It is computed in two steps — first the Unadjusted Function Point (UFP), then the adjustment.
 
@@ -1557,7 +1606,25 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    }
    ```
 
-2. **Java code — which methods overload, override, and hide superclass methods?**
+2. **Consider the following Java code:**
+
+   ```java
+   public class Class A {
+     public void m1() {}
+     public void m2(int i) {}
+     public void m3(int i) {}
+     public static void m4(int i) {}
+   }
+
+   public class Class B extends Class A {
+     public static void m1(int i) {}
+     public void m2(int i) {}
+     public void m3(String s) {}
+     public static void m4(int i) {}
+   }
+   ```
+
+   **Mention which of the methods overload, override, and hide superclass methods. What about the remaining method?**
 
    Answer: Three rules decide the answer. Overriding needs the same signature with both methods non-static. Hiding needs the same signature with both methods static. Any difference in the parameter list makes it overloading instead.
 
@@ -1641,7 +1708,7 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    - Encode categorical values (one-hot or label encoding), then scale numeric features (standardisation or min-max), and only then split into train and test.
    - Important: fit the imputer and the scaler on the training set only, then apply to the test set. Fitting on the whole dataset leaks information and gives a falsely high score.
 
-2. **Why can a heuristic (like A* search) be faster than a blind search (like BFS), even if it doesn't guarantee the absolute shortest path in all cases?**
+2. **Construct a logical argument explaining why a heuristic (like A search) can be faster than a blind search (like BFS), even if it doesn't guarantee the absolute shortest path in all cases.**
 
    Answer: A blind search has no idea where the goal is, so it expands nodes in every direction equally. A heuristic search has an estimate of the remaining distance, so it spends its effort in the direction of the goal.
 
@@ -1669,7 +1736,7 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
 
    - Conclusion: a heuristic replaces exhaustive exploration with informed exploration. For many real problems — route planning, games, robotics — a good path found in milliseconds is worth far more than a guaranteed shortest path found in minutes.
 
-3. **Compare and contrast the three fundamental paradigms of Machine Learning: Supervised, Unsupervised, and Reinforcement Learning.**
+3. **Compare and contrast the three fundamental paradigms of Machine Learning: Supervised Learning, Unsupervised Learning, and Reinforcement Learning.**
 
    Answer: The three differ in what kind of data they learn from and what signal tells them whether they are right.
 
