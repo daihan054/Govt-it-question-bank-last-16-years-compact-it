@@ -1,0 +1,2115 @@
+# Computer Fundamental — Hand Note
+
+Source: `written-answers/computer-fundamental.md` and `mcq-answers/computer-fundamental.md`. Counts are written as **(MCQ count, Written count)**.
+
+# TOPIC which has previous year questions
+
+1. [Computer Acronyms & Full Forms (12, 30)](#computer-acronyms--full-forms-12-30)
+2. [Input & Output Devices (Keyboard, Monitor, Printer, Scanner, OCR/OMR/MICR) (19, 10)](#input--output-devices-keyboard-monitor-printer-scanner-ocromrmicr-19-10)
+3. [Computer History, Generations & Inventors (15, 13)](#computer-history-generations--inventors-15-13)
+4. [Programming Languages & Language Translators (14, 3)](#programming-languages--language-translators-14-3)
+5. [System Software vs Application Software, OS & Utilities (11, 5)](#system-software-vs-application-software-os--utilities-11-5)
+6. [Internet, Web, Browsers, Search Engines & File Formats (13, 2)](#internet-web-browsers-search-engines--file-formats-13-2)
+7. [Data Center Infrastructure & Server Hardware (0, 15)](#data-center-infrastructure--server-hardware-0-15)
+8. [Blockchain Technology (6, 8)](#blockchain-technology-6-8)
+9. [Computer System: Components, Types & Characteristics (5, 8)](#computer-system-components-types--characteristics-5-8)
+10. [Data Units, Number Codes & Data vs Information (Bit, Byte, ASCII, Unicode) (8, 5)](#data-units-number-codes--data-vs-information-bit-byte-ascii-unicode-8-5)
+11. [BIOS, UEFI, CMOS & the Boot Process (5, 8)](#bios-uefi-cmos--the-boot-process-5-8)
+12. [CPU Registers, Memory & Storage (RAM, ROM, Cache, Optical Disc) (8, 3)](#cpu-registers-memory--storage-ram-rom-cache-optical-disc-8-3)
+13. [Motherboard, Ports, Buses & Expansion Cards (10, 1)](#motherboard-ports-buses--expansion-cards-10-1)
+14. [E-Government, Digital Bangladesh & Bangladesh ICT Facts (3, 8)](#e-government-digital-bangladesh--bangladesh-ict-facts-3-8)
+15. [4th Industrial Revolution, AI, IoT, RFID, AR/VR, Quantum & Web 3.0 (3, 8)](#4th-industrial-revolution-ai-iot-rfid-arvr-quantum--web-30-3-8)
+16. [Application Software & Productivity Tools (Word, Excel, DTP, Graphics) (1, 7)](#application-software--productivity-tools-word-excel-dtp-graphics-1-7)
+17. [Hardware Performance, Troubleshooting & Maintenance (5, 2)](#hardware-performance-troubleshooting--maintenance-5-2)
+18. [E-Commerce, E-Business & F-Commerce (0, 7)](#e-commerce-e-business--f-commerce-0-7)
+19. [Keyboard Shortcuts, Function Keys & User Interfaces (CLI vs GUI) (6, 1)](#keyboard-shortcuts-function-keys--user-interfaces-cli-vs-gui-6-1)
+20. [ICT in Society: Copyright, Multimedia, GIS, Ergonomics & Viral Content (3, 3)](#ict-in-society-copyright-multimedia-gis-ergonomics--viral-content-3-3)
+21. [Information Systems: MIS, DSS, TPS & ERP (0, 4)](#information-systems-mis-dss-tps--erp-0-4)
+22. [Digital Banking, Electronic Payment Systems & Banking Software (0, 4)](#digital-banking-electronic-payment-systems--banking-software-0-4)
+
+# TOPIC which may come in future exam
+
+1. [Operating System: Functions & Types](#operating-system-functions--types-0-0)
+2. [Number Systems & Conversions (Binary, Octal, Decimal, Hexadecimal)](#number-systems--conversions-binary-octal-decimal-hexadecimal-0-0)
+3. [Computer Virus, Malware & Antivirus](#computer-virus-malware--antivirus-0-0)
+4. [Cache Memory & Memory Hierarchy](#cache-memory--memory-hierarchy-0-0)
+5. [RAID (Redundant Array of Independent Disks)](#raid-redundant-array-of-independent-disks-0-0)
+6. [File Systems (FAT32, exFAT, NTFS) & File Management](#file-systems-fat32-exfat-ntfs--file-management-0-0)
+7. [Computer Network Basics: PAN, LAN, MAN, WAN & Topologies](#computer-network-basics-pan-lan-man-wan--topologies-0-0)
+8. [Digital Signature, Certificate & Basic Encryption](#digital-signature-certificate--basic-encryption-0-0)
+9. [Big Data](#big-data-0-0)
+10. [Cloud Computing Basics](#cloud-computing-basics-0-0)
+
+---
+
+## Computer Acronyms & Full Forms (12, 30)
+
+### How to study acronyms
+- Full-form questions are the **most repeated** type in this chapter. Group them by area (network, hardware, files, software) and revise the groups.
+- Full forms marked **(GfG)** are in the GfG list. Others are **(not from GfG)** — added because the question bank asks them.
+
+### Networking & Internet
+| Short | Full form | Note |
+|---|---|---|
+| **HTTP** (GfG) | HyperText Transfer Protocol | Web page transfer |
+| **HTTPS** (not from GfG) | HyperText Transfer Protocol Secure | HTTP over SSL/TLS |
+| **SMTP** (GfG) | Simple Mail Transfer Protocol | **Sends** email |
+| **POP3** (not from GfG) | Post Office Protocol version 3 | **Receives** email |
+| **FTP** (GfG) | File Transfer Protocol | Upload/download files |
+| **DNS** (GfG) | Domain Name System | Domain name → IP |
+| **DHCP** (not from GfG) | Dynamic Host Configuration Protocol | Gives IP addresses automatically |
+| **TCP / UDP** (GfG) | Transmission Control Protocol / User Datagram Protocol | Reliable / fast transport |
+| **TCP/IP** | Transmission Control Protocol / Internet Protocol | Internet protocol suite |
+| **IP** (GfG) | Internet Protocol | Addressing |
+| **ICMP** (not from GfG) | Internet Control Message Protocol | Error messages, ping |
+| **ARP** (not from GfG) | Address Resolution Protocol | IP → MAC |
+| **NAT** (not from GfG) | Network Address Translation | Private IP → public IP |
+| **MAC** (GfG) | Media Access Control | Hardware address |
+| **RIP / OSPF** (not from GfG) | Routing Information Protocol / Open Shortest Path First | Routing protocols |
+| **CSMA** (not from GfG) | Carrier Sense Multiple Access | Ethernet access method |
+| **URL** (GfG) | Uniform Resource Locator | Web address |
+| **WWW** (GfG) | World Wide Web | |
+| **ISP / LAN / WAN** (GfG) | Internet Service Provider / Local / Wide Area Network | |
+| **VoIP** (not from GfG) | Voice over Internet Protocol | Calls over the internet |
+| **VSAT** (not from GfG) | Very Small Aperture Terminal | Satellite dish link |
+| **WiMAX** (not from GfG) | Worldwide Interoperability for Microwave Access | Wireless broadband (IEEE 802.16) |
+| **LTE** (not from GfG) | Long Term Evolution | 4G standard |
+| **GPS** (not from GfG) | Global Positioning System | Satellite location |
+| **BTRC** (not from GfG) | Bangladesh Telecommunication Regulatory Commission | |
+| **DoS** (not from GfG) | Denial of Service | Attack that blocks service |
+| **IoT** | Internet of Things | Connected devices |
+
+### Hardware & Memory
+| Short | Full form |
+|---|---|
+| **CPU / ALU** (GfG) | Central Processing Unit / Arithmetic and Logic Unit |
+| **BIOS** (GfG) | Basic Input Output System |
+| **RAM / ROM** (GfG) | Random Access Memory / Read Only Memory |
+| **PROM** (not from GfG) | Programmable Read Only Memory |
+| **HDD** (GfG) | Hard Disc Drive |
+| **USB** (GfG) | Universal Serial Bus |
+| **DVD** (GfG) | Digital Versatile Disc |
+| **LCD** (GfG) | Liquid Crystal Display |
+| **VGA / EGA** (not from GfG) | Video Graphics Array / Enhanced Graphics Adapter |
+| **ATM** (not from GfG) | Automated Teller Machine |
+| **OCR** (GfG) | Optical Character Reader/Recognition |
+| **MICR** (GfG) | Magnetic Ink Character Reader |
+| **SCSI / DIP** (not from GfG) | Small Computer System Interface / Dual Inline Package |
+| **RAID** (not from GfG) | Redundant Array of Independent (Inexpensive) Disks |
+| **MODEM** (GfG) | Modulator and Demodulator |
+
+### Files, Software & Data
+| Short | Full form |
+|---|---|
+| **ASCII** (GfG) | American Standard Code for Information Interchange |
+| **JPEG / PNG / GIF / PDF** (GfG) | Joint Photographic Experts Group / Portable Network Graphics / Graphics Interchange Format / Portable Document Format |
+| **MIME** (not from GfG) | Multipurpose Internet Mail Extensions |
+| **XML / HTML / SQL** (GfG) | Extensible Markup Language / HyperText Markup Language / Structured Query Language |
+| **DBMS / RDBMS** (GfG) | Database Management System / Relational DBMS |
+| **NTFS** (GfG) | New Technology File System |
+| **API / GUI** (GfG) | Application Programming Interface / Graphical User Interface |
+| **COBOL** (GfG) | Common Business Oriented Language |
+| **FORTRAN** (GfG) | Formula Translation |
+| **LRU** (not from GfG) | Least Recently Used (cache replacement rule) |
+| **CPM** (not from GfG) | Critical Path Method |
+| **CODASYL** (not from GfG) | Conference on Data Systems Languages |
+| **MOOC** (not from GfG) | Massive Open Online Course |
+| **ICM / VRF** (not from GfG, from the bank answers) | Cisco Intelligent Contact Management / Virtual Routing and Forwarding |
+
+### Special cases
+- **VIRUS:** virus is not a true acronym. The popular back-formed expansion is "Vital Information Resources Under Siege" (not from GfG).
+- **WiFi:** a trademark term, often explained as "Wireless Fidelity" (not from GfG).
+- Unclear terms in questions: ITSQN, ACNS, PoSQL, TEST SYNC — meaning is unclear from the question text; check the source exam (verify). GARP is often Generic Attribute Registration Protocol (verify).
+
+### Question-style answers
+- **API, GUI, RAID, LRU table:** GUI = visual interface with windows/icons; RAID = many disks as one for speed/safety; API = rules that let programs talk to each other; LRU = replace the block unused for the longest time.
+- **SMTP vs POP3:** SMTP sends mail; POP3 downloads mail to the client.
+- **URL, FTP, ASCII, BIOS (short explanation):** URL = address of a web resource; FTP = protocol to move files between computers; ASCII = 7-bit code for 128 characters; BIOS = start-up firmware.
+
+### Memory tricks
+- Protocol ending **P** = protocol (HTTP, FTP, SMTP). Words that end **Unit / Drive / Disc** = hardware.
+- CODASYL is asked 3 times as an MCQ. Answer: Conference on Data Systems Languages.
+
+```mermaid
+flowchart TD
+  A["Acronyms"] --> N["Network: HTTP, SMTP, DHCP, DNS"]
+  A --> H["Hardware: CPU, RAM, BIOS, USB"]
+  A --> F["Files: JPEG, PNG, ASCII"]
+  A --> S["Software: API, GUI, SQL"]
+```
+Study in groups. Most exam full forms fall into these four groups.
+
+*Source (GfG): Computer Related Terms Abbreviations (A to Z) — https://www.geeksforgeeks.org/ssc-banking/computer-related-terms-abbreviations/. The page https://www.geeksforgeeks.org/important-computer-abbreviations-for-bank-exams/ returned 404 and was not read. Entries marked "not from GfG" are added from general knowledge and the question bank.*
+
+**Previous MCQ questions:**
+- **CMP এর পূর্ণ অভিব্যক্তি হলো-** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*
+- **What is the full name of LCD?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 219 (ET: N/A)]*
+- **MIRC Means-** *[BPSC Assistant Maintenance Engineer 2019 compact it 193 (ET: N/A)]*
+- **An acronym for Conference/Committee on Data Systems Languages is?** *[Combined Bank Maintenance Engineer 2018 compact it 227 (ET: N/A)]*
+- **An acronym for Conference/Committee on Data Systems Languages is?** *[Sonali Bank Limited Assistant Programmer 2016 compact it 252 (ET: N/A)]*
+- **An acronym for conference of Data systems languages is –** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 249 (ET: N/A)]*
+- **What is the full meaning of SQL?** *[BREB Assistant General Manager (IT) 2016 compact it 253 (ET: N/A)]*
+- **OCR Stands for ________** *[BREB Assistant General Manager (IT) 2016 compact it 255 (ET: N/A)]*
+- **What is TEST SYNC?** *[Pubali Bank Limited Officer (IT) 2012 compact it 269 (ET: N/A)]*
+- **What is the full form ICM?** *[Pubali Bank Limited Officer (IT) 2012 compact it 269 (ET: N/A)]*
+- **Cisco IOS firewall is aware of VRF. What is the full from of VRF?** *[Pubali Bank Limited Officer (IT) 2012 compact it 269 (ET: N/A)]*
+- **DIP stands for ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+
+**Previous Written questions:**
+- **সব প্রশ্নের উত্তর দিতে হবে। ব্র্যাকেটে সংক্ষেপান এবং বিস্তারিত সূচক সংক্ষেপের সংক্ষেপের রূপ বিশ্লেষণ কি?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
+- **নিজের উল্লেখিত সূত্রের নাম রূপ (RAIN, FRAME, NAME, HEART) বিশ্লেষণ করুন।** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
+- **Write the full meaning: HTTP, DVD, and SMTP?** *[BREB Assistant Programmer (AP) 21.02.2025 compact it 1335 (ET: N/A)]*
+- **Provide the full form of the following terms: HTTP, SMTP, ASCII, DHCP, ICMP.** *[BBA Assistant Maintenance Engineer 12.07.2025 compact it 1432 (ET: BUET)]*
+- **MOOC stands for __________.** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+- **Write down the full form of VIRUS?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+- **Write full form of NAT, DHCP, MAC and TCP-IP** *[NSDA Assistant Maintenance Engineer 11.05.2024 compact it 384 (ET: N/A)]*
+- **Write short note : SMTP, RIP, RDBMS, ITSQN** *[Sheikh Kamal IT Training & Incubation Center Assistant Programmer/Instructor 04.08.2023 compact it 599 (ET: N/A)]*
+- **Write down the Meaning: MIME, PNG, JPGE, OSPF** *[Sheikh Hasina National Institute of Youth Development Instructor ICT 20.05.2023 compact it 507 (ET: N/A)]*
+- **Full meaning of : HTTPs** *[EGCB Sub-Divisional Engineer (ICT) 28.01.2023 compact it 563 (ET: BUET)]*
+- **Here some idea in computer architecture. You fill the idea part of the table which describe the best? GUI, RAID, API, LRU** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 453 (ET: BUET)]*
+- **১৬. পূর্ণরূপ লিখুন: HTTP, POP, ATM, PROM** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 670 (ET: N/A)]*
+- **Write down the full meaning of SMTP?** *[BARC Data Entry Officer 10.09.2022 compact it 703 (ET: N/A)]*
+- **Write short answer on the following: (a) Plaintext (b) HTTP (c) Gateway used in \underline{\phantom{\text{Network}}} layer. (d) VIRUS full form (e) Who is the father of Computer? (f) What is Cyber security? (g) What is Malware? (h) Write the IEEE standards WiFi and WiMax. (i) Write two HTML empty tag.** *[CAAB Assistant Maintenance Engineer (AME) 2022 compact it 724 (ET: N/A)]*
+- **Write full form: DHCP, POP3, VSAT and LCD.** *[IDRA Assistant Network Administrator 2022 compact it 728 (ET: N/A)]*
+- **পূর্ণরূপ লিখুন: BTRC, MICR, SMTP, Virus, Wimax.** *[BPSC Computer Operator 2021 compact it 780 (ET: N/A)]*
+- **Meaning of the GPS system? (a) Global Pointing System (b) Global Positioning System (c) Global Partion System (d) None** *[BCC Assistant Programmer 12.02.2021 compact it 812 (ET: BUET)]*
+- **Write the full form of: VIRUS, BIOS, DoS attack, OSPF, DVD, WiFi.** *[BCC CA Monitoring System Project 2021 compact it 830 (ET: N/A)]*
+- **Write down the full meaning: DHCP, ICMP, ACNS, GARP.** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 842 (ET: N/A)]*
+- **Write the full form: TCP/IP, DHCP, XML, PoSQL, CSMA** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 920 (ET: N/A)]*
+- **What does COBOL stand for?** *[BSEC Assistant Director (MIS) 2021 compact it 938 (ET: IBA)]*
+- **JPEG and RAID full form কি?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 943-944 (ET: N/A)]*
+- **VGA, EGA এর পূর্ণ নাম লিখ।** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 944 (ET: N/A)]*
+- **পূর্ণরূপ লিখ: (a) LTE (b) IOT (c) RDBMS (d) FORTRAN** *[PGCL Sub Assistant Engineer (CSE) 2021 compact it 947-948 (ET: BUET)]*
+- **Write down the full meaning: (i) DNS (ii) TCP (iii) FTP (iv) ARP (v) UDP** *[PGCB Sub-Assistant Engineer (CSE) 2020 compact it 1045-1046 (ET: BUET)]*
+- **Answer the following question** *[NWPGCL Assistant Engineer (CSE) 2019 compact it 1154 (ET: RUET)]*
+- **Short question:** *[BINA Assistant Programmer 2019 compact it 1154 (ET: IBA)]*
+- **Write the full form of following topics:** *[Palli Sanchay Bank Assistant Programmer 2018 compact it 1168 (ET: N/A)]*
+- **Explain URL, FTP, ASCII and BIOS** *[Multiple Ministry Assistant Programmer 2017 compact it 1229-1230 (ET: N/A)]*
+- **Explain URL, VOIP and Broadband.** *[Bangladesh Bank Assistant Maintenance Engineer 2016 compact it 1264 (ET: N/A)]*
+
+## Input & Output Devices (Keyboard, Monitor, Printer, Scanner, OCR/OMR/MICR) (19, 10)
+
+### Input vs output
+- **Input device:** sends data or signals **to** the computer (keyboard, mouse, scanner). **Output device:** shows results **from** the computer (monitor, printer).
+- **Data is entered through an input device** (MCQ). **Keyboard** = input device (also called a **transducer**: it changes key presses into electrical signals). **Monitor** and **printer** = output. **Monitor = VDU** (Visual Display Unit). "Not an input device": monitor.
+- **Both input and output:** touchscreen, external hard drive, USB drive. A **touch screen** is an input/output device.
+- **Two optical input devices:** OCR, OMR, barcode reader, scanner.
+
+### Input devices
+| Group | Devices |
+|---|---|
+| Keyboard | 84/101/104/108 keys; keys: typing, numeric, control, function (F1–F12), special |
+| Pointing | Mouse, joystick, trackball, light pen |
+| Scanning | Scanner, **OCR, OMR, MICR**, barcode reader |
+| Audio / video | Microphone, webcam, digitizer |
+- **Modifier keys** (Shift, Ctrl, Alt) change what other keys do.
+
+### Scanning and recognition devices
+| Device | Reads | Use |
+|---|---|---|
+| **OCR** (Optical Character Recognition) | Printed text as **characters** | Turns a scanned page into **editable text** (MCQ: "translate dots into text" = OCR) |
+| **OMR** (Optical Mark Recognition) | **Pencil/pen marks** in bubbles | Exam answer sheets, surveys |
+| **MICR** (Magnetic Ink Character Recognition) | Magnetic ink characters | Bank **cheques** |
+| **Barcode reader** | Bars | Shops, inventory |
+- **OCR vs OMR (written):** OCR reads actual text (complex, can store text; first used 1914); OMR reads marked positions (simple, higher accuracy; needs timing tracks).
+- **OMR vs MICR (written):** OMR reads any ink mark on forms; MICR reads only special magnetic-ink characters on cheques (used in banks; harder to forge; special fonts CMC-7/E-13B).
+- **MICR code has** bank/branch code, account number, cheque number, transaction code; **not** a country code (MCQ).
+- **How OCR works:** scan → make black-and-white image → find dark areas → detect characters → recognise by pattern/feature matching. Weak on handwriting; used in mobile banking cheques, plates.
+- **Barcode reader emits light (MCQ):** black bars absorb light, white bars reflect; sensor turns the reflection into a signal that is decoded. 1D (ISBN) and 2D (QR) codes.
+
+### Output devices
+| Device | Notes |
+|---|---|
+| **Monitor** | CRT, LCD, LED, OLED, plasma |
+| **Printer** | Impact (dot matrix) and non-impact (inkjet, laser) |
+| **Plotter** | Large vector drawings; "produces the **best quality graphics**" for engineering drawings (MCQ: Plotter) |
+| **Speaker, projector, headphone** | Sound / large display |
+- **Plotter is an output device** using pens (written).
+
+### Monitors
+| Type | How it works |
+|---|---|
+| **CRT** | **Electron beam** hits phosphor (MCQ); bulky; flicker |
+| **LCD** | Liquid crystals + backlight; slim, low power |
+| **LED** | LCD with LED backlight |
+| **Plasma** | Gas lit by a **grid of electrodes** (MCQ) |
+| **Active matrix (TFT)** | Each pixel has a transistor → **TFT** technology (MCQ) |
+- **Laptops** commonly use **flat panel displays** (MCQ).
+- **Refresh rate** is measured in **Hz**; an image should be refreshed at least **60 times/second** (MCQ). Higher Hz = smoother.
+- **Pixel** = smallest dot of an image. **Resolution** = number of pixels **width × height** (e.g. 1920 × 1080). More pixels = sharper. Pixel number 130 alone is not a resolution; **PPI** (pixels per inch) is pixel density. (Explanation of the "130" item is from the bank's answer.)
+- **What to check when buying a monitor (written):** size, resolution, panel type (LED/IPS), refresh rate, response time, ports (HDMI/VGA), eye comfort, price.
+- **Graphics card:** a card that renders images and video and sends them to the monitor (has its own GPU).
+
+### Printers
+- **Impact** (touches paper): **dot matrix** – print head with 9–24 **pins**, **ribbon**, **platen**. Noisy, can print carbon copies (multi-part forms). **Main parts of dot matrix printer (written):** print head (pins), ribbon, platen, carriage.
+- **Non-impact:** **inkjet** (sprays liquid ink), **laser** (laser + drum + toner; fast, high quality).
+- **Printer resolution** is measured in **DPI (dots per inch)** (MCQ). **Toner cartridges** are the easiest computer component to recycle (MCQ answer).
+
+| Point | Dot matrix | Inkjet | Laser |
+|---|---|---|---|
+| Type | Impact | Non-impact | Non-impact |
+| Quality | Low | Good colour | High |
+| Speed | Slow, noisy | Medium | Fast |
+
+```mermaid
+flowchart LR
+  IN["Input: keyboard, scanner, OCR"] --> CPU["CPU"]
+  CPU --> OUT["Output: monitor, printer, plotter"]
+  IO["Input/Output: touchscreen, USB drive"] <--> CPU
+```
+Input devices send data in, output devices show results, and some devices do both.
+
+*Source (GfG): Input and Output Devices; What is a Monitor; Difference between CRT and LCD; Types of Printers; Difference between OMR and MICR; Difference between OMR and OCR; What is OCR; What is a Barcode Reader — https://www.geeksforgeeks.org/computer-science-fundamentals/input-and-output-devices/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/what-is-a-monitor/ ; https://www.geeksforgeeks.org/difference-between-crt-and-lcd/ ; https://www.geeksforgeeks.org/computer-organization-architecture/types-of-printers/ ; https://www.geeksforgeeks.org/difference-between-omr-and-micr/ ; https://www.geeksforgeeks.org/techtips/difference-between-omr-and-ocr/ ; https://www.geeksforgeeks.org/what-is-optical-character-recognition-ocr/ ; https://www.geeksforgeeks.org/what-is-a-barcode-reader/. TFT, plasma electrodes, 60 Hz refresh, DPI, MICR code contents and toner recycling are not from GfG (from the question bank).*
+
+**Previous MCQ questions:**
+- **কোনটি আউটপুট ডিভাইস?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*
+- **নিচের কোনটি ইনপুট ডিভাইস নয়?** *[BCIC Assistant Programmer 2022 compact it 61 (ET: BUET)]*
+- **কি-বোর্ড একটি-** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 135 (ET: N/A)]*
+- **Which one is output device?** *[BREB Assistant Enforcement Coordinator 2021 compact it 140 (ET: N/A)]*
+- **Data are entered into a computer through;** *[BREB Assistant Enforcement Coordinator 2021 compact it 140 (ET: N/A)]*
+- **কম্পিউটার মনিটরকে আরও বলা হয়-** *[BPSC Senior Instructor (MEW) 2021 compact it 144 (ET: N/A)]*
+- **Which one is not contained in MICR code?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 158 (ET: N/A)]*
+- **The job of ________ is to translate the array of dots into text.** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 162 (ET: N/A)]*
+- **A barcode reader emits ________.** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 162 (ET: N/A)]*
+- **In a plasma display, gas is electrified by grid of ________.** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 162 (ET: N/A)]*
+- **Active matrix displays use ________ Technology.** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 199 (ET: IBA)]*
+- **Portable computer এ কোন ধরনের Monitor সচরাচর ব্যবহৃত হয়?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*
+- **Which of the following produces the best quality graphics reproduction?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*
+- **What type of device is computer keyboard?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 243 (ET: N/A)]*
+- **To convert paper into an editable document, a scanner would employ ________ technology.** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 261 (ET: N/A)]*
+- **The resolution of a printer is measured in ________.** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)]*
+- **CRT monitor produce image by ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+- **Monitor image is refreshed at least ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+- **Which type of Software can translate scanned text into text that one can edit?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 199 (ET: IBA)]*
+
+**Previous Written questions:**
+- **What is OCR? Write down the difference between OCR and OMR.** *[NPCBL Junior Assistant Manager (ICT) 2022 compact it 642 (ET: BUET)]*
+- **What do understand by the resolution of computer screen?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 676 (ET: N/A)]*
+- **Pixel number 130 হলে রেজুলেশন কত হবে?** *[BARC Data Entry Officer 10.09.2022 compact it 703 (ET: N/A)]*
+- **Plotter কোন ধরনের Device?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
+- **পিক্সেল ও রেজ্যুলেশন কি ব্যাখ্যা করুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 827 (ET: N/A)]*
+- **গ্রাফিক্স কার্ড কি?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 944 (ET: N/A)]*
+- **ডট মেট্রিক্স প্রিন্টারের মূল উপাদান কি?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 944 (ET: N/A)]*
+- **Touch Screen কি জাতীয় ডিভাইস?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 945 (ET: N/A)]*
+- **Suppose you are entering data into computer but facing some problem with your monitor. You need to buy a new monitor. What factor should you consider in case of monitor?** *[Bangladesh Bank Assistant Maintenance Engineer 2016 compact it 1263 (ET: N/A)]*
+- **Distinguish between OMR and MICR.** *[Bangladesh Bank Assistant Maintenance Engineer 2016 compact it 1263 (ET: N/A)]*
+
+## Computer History, Generations & Inventors (15, 13)
+
+### Before electronic computers
+| Device | Year | Person | Fact |
+|---|---|---|---|
+| **Abacus** | ~4000 BCE (GfG) | China | First calculating device |
+| **Napier's Bones** | 1617 | John Napier | Multiplication rods |
+| **Pascaline** | 1642–44 | Blaise Pascal | Add and subtract |
+| **Stepped Reckoner** | 1673 | Leibniz | All four operations |
+| **Difference Engine** | 1820s | **Charles Babbage** | Polynomials |
+| **Analytical Engine** | 1830s | **Charles Babbage** | First general-purpose design → "Father of the Computer" |
+| **First algorithm** | 1840s | **Ada Lovelace** | **First programmer** |
+| **Tabulating machine** | 1890 | Herman Hollerith | Punch cards; US Census; led to IBM |
+| **Mark I** | 1944 | IBM + Harvard | First programmable digital computer (GfG) |
+| **ENIAC** | 1945 | Eckert and Mauchly | **First general-purpose electronic computer** |
+| **UNIVAC I** | 1951 | Eckert and Mauchly | First commercially successful computer |
+| **IBM System/360** | 1964 | IBM | Compatible mainframe family |
+| **Apple II / IBM PC / Macintosh** | 1977 / 1981 / 1984 | | PC era; Macintosh introduced GUI |
+
+- **ENIAC** weighed about 30 tons (GfG). Question bank: ENIAC stored **20 numbers** in memory; **EDSAC** used **mercury delay-line** memory; **IBM 650** was the most popular first-generation machine (not from GfG).
+- **Charles Babbage** = Father of the Computer. Alan Turing = father of modern computing/AI; von Neumann is also credited (bank answer, not from GfG).
+
+### Five generations
+| Gen | Years | Technology | Language / features | Examples |
+|---|---|---|---|---|
+| **1st** | 1940–56 | **Vacuum tubes** | Machine & assembly; punch cards; huge, hot, unreliable | ENIAC, EDVAC, UNIVAC 1 |
+| **2nd** | 1956–63 | **Transistors** | FORTRAN, COBOL, ALGOL; magnetic core memory | IBM 7090, PDP-8 |
+| **3rd** | 1964–71 | **Integrated circuits (IC)** | BASIC; OS and multitasking; minicomputers | IBM 360/370, PDP-11 |
+| **4th** | 1971–now | **Microprocessor (LSI/VLSI)** | PCs, networks, semiconductor RAM/ROM | IBM PC, Apple II, Macintosh |
+| **5th** | 1980–now | **AI, ULSI** | Natural language, voice recognition, parallel processing | Laptops, smartphones |
+
+- **Intel 4004** (1971) put the CPU on one chip → **microprocessor first used in the 4th generation** (MCQ answer).
+- **VLSI** chips start in the **4th generation** (written question).
+- **Base of 5th generation:** Artificial Intelligence (ULSI technology).
+- "In which year were chips (ICs) first used?" — the bank answer is **1964** (start of the third generation; GfG dates gen 3 as 1965–71, so treat as ~mid-1960s) (verify).
+
+### Other "who / when" facts (from question bank; not from GfG)
+| Question | Answer |
+|---|---|
+| World's first programming language (high-level, implemented) | **FORTRAN** (1957, John Backus, IBM); earlier, unimplemented: Plankalkül (Konrad Zuse) |
+| First artificial satellite | **Sputnik, 1957** |
+| WWW inventor | **Tim Berners-Lee** (1989 proposal / 1990 first browser) |
+| First search engine | **Archie** (GfG, 1990) |
+| First web browser | WorldWideWeb (1990, Tim Berners-Lee); first graphical browser **Mosaic (1993)** (GfG) |
+| QWERTY keyboard | **Christopher Latham Sholes** |
+| Chess computer by IBM | **Deep Blue** |
+| "Copy and Paste" | **Larry Tesler** (Xerox PARC) |
+| Internet start | **1969 ARPANET**; TCP/IP switch **1 Jan 1983** |
+| Gmail launched | **2004** (1 April) |
+| Facebook founder | **Mark Zuckerberg** (2004) |
+| Bangla font/keyboard (Bijoy) | **Mustafa Jabbar (1988)**; earlier **Shahid Lipi** (Saif ud Doula, 1985) |
+| "The Big Blue" | **IBM** |
+| Windows codename "Longhorn" | **Windows Vista** |
+| World's most powerful supercomputer (as of June 2026, per bank answer) | LineShine, China (verify — changes every year) |
+
+```mermaid
+flowchart LR
+  G1["1st: Vacuum tube"] --> G2["2nd: Transistor"]
+  G2 --> G3["3rd: IC"]
+  G3 --> G4["4th: Microprocessor VLSI"]
+  G4 --> G5["5th: AI ULSI"]
+```
+Each generation makes computers smaller, faster and cheaper. Remember the four keywords: tube, transistor, IC, microprocessor.
+
+*Source (GfG): History of Computers; Generations of Computers – Computer Fundamentals; Computer: Definition, History, Types; search summary for Search Engine History — https://www.geeksforgeeks.org/computer-science-fundamentals/history-of-computers/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/generations-of-computers-computer-fundamentals/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer/ ; https://www.geeksforgeeks.org/software-engineering/search-engine/. The "who/when" table and machine details marked above are not from GfG.*
+
+**Previous MCQ questions:**
+- **Which one is the first high level programming language?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 20 (ET: BIBM)], [Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 160 (ET: N/A)]*
+- **EDSAC কম্পিউটার এ ডাটা সংরক্ষণের জন্য কি ধরণের মেমরি ব্যবহার হত?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 120 (ET: N/A)]*
+- **In which year were chips used inside the computer for the first time?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 107 (ET: N/A)]*
+- **Which was the world's first electronic computer?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+- **WWW (World Wide Web) এর জনক কে?** *[BPSC Senior Instructor (MEW) 2021 compact it 142 (ET: N/A)]*
+- **English scientist ________ invented the World Wide Web in 1989.** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 150 (ET: DU)]*
+- **Who is known as the first computer programmer?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 152 (ET: DU)]*
+- **________ was a chess-playing computer developed by IBM?** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
+- **When was first artificial satellite established?** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
+- **Who invented QWERTY keyboard?** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 238 (ET: N/A)]*
+- **Microprocessor is used first in which generation computers?** *[DESCO Assistant Engineer (CSE) 2016 compact it 257 (ET: N/A)]*
+- **How many numbers could ENIAC store in its internal memory?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 240 (ET: N/A)]*
+- **Which of the following is not true?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 242 (ET: N/A)]*
+- **Which was the most popular first-generation computer?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 242 (ET: N/A)]*
+- **Who among the following is associated with the invention of computer?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 269 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What is the base of 5th generation Computer?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
+- **কম্পিউটার প্রজন্ম বলতে কী বোঝায়? কম্পিউটারের বিভিন্ন প্রজন্মের বৈশিষ্ট্য বর্ণনা করুন।** *[18th NTRCA Assistant Teacher (ICT) 12.07.2024 compact it 405 (ET: N/A)]*
+- **What is first programming language?** *[BARC Data Entry Officer 10.09.2022 compact it 703 (ET: N/A)]*
+- **বিশ্বের সবচেয়ে শক্তিশালী সুপার কম্পিউটারের নাম কী?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
+- **“Copy and Paste” এর উদ্ভাবক কে?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
+- **Internet চালু হয় কত সালে?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
+- **আধুনিক Computer এর জনক কাকে বলা হয়?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
+- **Bangla font এর উদ্ভাবক কে?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
+- **Which year gmail is started? (a) 1998 (b) 1988 (c) 2004 (d) 2021** *[BCC Assistant Programmer 12.02.2021 compact it 812 (ET: BUET)]*
+- **Facebook এর জনক কে?** *[DMLC Assistant Teacher (ICT) 2021 compact it 826 (ET: N/A)]*
+- **Which It company nickname is “The Big Blue”?** *[BSEC Assistant Director (MIS) 2021 compact it 938 (ET: IBA)]*
+- **Whose codename was Longhorn?** *[BSEC Assistant Director (MIS) 2021 compact it 938 (ET: IBA)]*
+- **১৭. কোন প্রজন্মের কম্পিউটারে VLSI (Very Large Scale Integration) চিপ ব্যবহার শুরু হয়?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
+
+## Programming Languages & Language Translators (14, 3)
+
+### Three types of computer languages
+| Type | Meaning | Translator | Example |
+|---|---|---|---|
+| **Machine language** | 0s and 1s | None (**directly understood**) | Binary code |
+| **Assembly language** | Mnemonics (ADD, MOV) | **Assembler** | x86, ARM asm |
+| **High-level language** | English-like | **Compiler / interpreter** | C, Java, Python |
+- **The only language a digital computer understands = machine language** (MCQ, asked many times). **Object code** = machine-language file that tells the CPU what to do.
+- MCQ: "three main types of computer languages" = **machine, assembly, high-level**.
+- **Low-level** = machine + assembly (close to hardware; machine-dependent). **High-level** = portable, readable.
+
+### High-level vs low-level (written)
+| Point | Low level (assembly) | High level |
+|---|---|---|
+| Machine dependent | Yes | No (portable) |
+| Uses | Mnemonics | English words |
+| Hardware control | Direct | Limited |
+| Speed | Faster, compact | Slower, larger |
+| Translator | Assembler | Compiler/interpreter |
+| Ease | Hard | Easy |
+| Examples | 8086 asm | C, Python, Java |
+
+### Language processors
+- **Compiler:** translates the **entire program** to machine code (MCQ: "converts an entire program into machine language" = **compiler**). **Interpreter:** line by line. **Assembler:** assembly → machine code.
+- **Source code** = the program text a programmer writes = a **list of commands** (MCQ).
+- Translators fail when the program has a **syntax error** (MCQ). All languages need you to follow rules of **syntax**.
+- **Standard C compilers:** GCC, Clang, MSVC; "CodeBlocks C Compiler" is not a compiler (Code::Blocks is an IDE) (MCQ answer).
+- **Not a programming language (MCQ): Tesla.** **Language for websites:** **HTML** (markup).
+
+### Platform-independent software (written)
+- Runs on any OS/hardware without change. **Java** compiles to **bytecode** run by the **JVM**, so "write once, run anywhere". Others: Python scripts, web apps in browsers, HTML/JS. (Bytecode/JVM part is not from GfG.)
+
+### Which language to learn Android (MCQ)?
+- **Java** (also Kotlin). iOS is an OS, not a language.
+
+### First language
+- **FORTRAN** is generally called the first high-level language (1957).
+
+```mermaid
+flowchart TD
+  H["High-level code"] --> C["Compiler / Interpreter"]
+  A["Assembly code"] --> AS["Assembler"]
+  C --> M["Machine code"]
+  AS --> M
+  M --> CPU["CPU runs it"]
+```
+Everything must end as machine code before the CPU can run it.
+
+*Source (GfG): Language Processors: Assembler, Compiler and Interpreter; Introduction to Programming Languages; Difference between Assembly Language and High Level Language — https://www.geeksforgeeks.org/computer-science-fundamentals/language-processors-assembler-compiler-and-interpreter/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/introduction-to-programming-languages/ ; https://www.geeksforgeeks.org/difference-between-assembly-language-and-high-level-language/. Java bytecode/JVM, Android language and the MCQ-specific items are not from GfG.*
+
+**Previous MCQ questions:**
+- **Which language is directly understood by the Computer without translating?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 57 (ET: N/A)]*
+- **A computer program that converts an entire program into machine language is called a/an:** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 58 (ET: N/A)]*
+- **Which of the following language does not need any translation?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 159 (ET: N/A)]*
+- **A ________ translate file of program source code into machine language.** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 161 (ET: N/A)]*
+- **All programming languages require users to follow certain rules of ________.** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 162 (ET: N/A)]*
+- **Object code is the ________ language file that tells the CPU what to do.** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 163 (ET: N/A)]*
+- **Which of the following is not standard compiler of C programming language?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 155 (ET: DU)]*
+- **Which is not a programming language below?** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
+- **Language compilers and interpreters does not translate statements correctly when they have____** *[Probashi Kallyan Bank Programmer: 2019 compact it 214 (ET: AUST)]*
+- **The only language understood by a digital computer is called ________** *[Probashi Kallyan Bank Assistant Programmer: 2019 compact it 215 (ET: AUST)]*
+- **Source code is a(an) ________.** *[Combined Bank Senior Officer (IT) 2018 compact it 222 (ET: DU)]*
+- **The only language understood by a digital computer is called-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 249 (ET: N/A)]*
+- **Which language is used to build website?** *[BREB Assistant General Manager (IT) 2016 compact it 255 (ET: N/A)]*
+- **What are the three main types of computer languages?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 259 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What is platform independent software discuss with example?** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 514 (ET: MIST)]*
+- **Difference between High level languages and low level language with some example?** *[SPCB Sub-Assistant Programmer 2022 compact it 739 (ET: N/A)]*
+- **Which language help you to learn android programming? (a) C (b) C++ (c) Java (d) IOS** *[BCC Assistant Programmer 12.02.2021 compact it 812 (ET: BUET)]*
+
+## System Software vs Application Software, OS & Utilities (11, 5)
+
+### Software
+- **Software** = programs (instructions) that make hardware do work. Hardware = physical parts; software = you cannot touch it. **"Consists of instructions that control the computer" = Programs** (MCQ).
+- **Hardware vs software (written):** hardware = physical devices (keyboard, CPU); software = programs. Hardware is useless without software and vice versa.
+
+### System software
+- Manages and controls hardware and gives a platform to other programs. MCQ: "programs that help the computer manage its tasks and devices" = **system software**.
+| Type | Job | Examples |
+|---|---|---|
+| **Operating System** | Manages CPU, memory, files, devices | Windows, Linux, macOS |
+| **Language processors** | Translate code | Compiler, interpreter, assembler |
+| **Device drivers** | Talk to devices | Printer driver |
+| **Utility software** | Maintain the system | Antivirus, disk cleanup, backup, compression |
+| **Firmware** | Software in hardware chips | BIOS; **firmware drives microprocessor-based systems** (MCQ) |
+- **Most widely used OS (MCQ): Windows.**
+- **Not application software (MCQ): Red Hat Linux** (it is an OS = system software). **Not an OS (MCQ): Oracle** (a database product).
+- **Uninstall** a program to remove it from a PC.
+
+### Application software
+- Helps users do **specific tasks**. **General purpose:** MS Word, Excel, PowerPoint, browsers. **Customized:** railway/airline reservation, bank software.
+- **Macros** let users **customize programs** (MCQ) — e.g. automate work in Word/Excel.
+- **Game engine (MCQ):** software framework to build games; a **Hex editor** is not a game engine; a **closure** (programming concept) is not needed in a game engine.
+
+### System vs application (exam table)
+| Point | System software | Application software |
+|---|---|---|
+| Purpose | Runs hardware, platform | User tasks |
+| Written in | C, C++, assembly | Java, Python, C# … |
+| Runs | From boot to shutdown | When user opens it |
+| Depends on | Independent | Needs system software |
+| User interaction | Little | High |
+| Examples | OS, drivers, utilities | Word, Chrome, VLC |
+
+### System software vs utility
+| Point | System software | Utility software |
+|---|---|---|
+| Need | **Essential** | Optional |
+| Purpose | Run the system | Extra tools to maintain it |
+| Example | OS | Antivirus (Avast), Disk Cleanup |
+
+### Operating system in one look
+- Functions: **process**, **memory**, **file**, **device** management and **security**. (See the OS topic in the future list.)
+
+```mermaid
+flowchart TD
+  U["User"] --> A["Application software"]
+  A --> S["System software: OS, drivers"]
+  S --> H["Hardware"]
+```
+Users work with apps. Apps work through system software. System software controls the hardware.
+
+*Source (GfG): Software and Its Types; System Software vs Application Software; Difference between System Software and Utility Software; Functions of Operating System — https://www.geeksforgeeks.org/computer-science-fundamentals/software-and-its-types/ ; https://www.geeksforgeeks.org/operating-systems/difference-between-system-software-and-application-software/ ; https://www.geeksforgeeks.org/difference-between-system-software-and-utility-software/ ; https://www.geeksforgeeks.org/operating-systems/functions-of-operating-system/. The MCQ specifics (Windows most used, Oracle not an OS, macros, game engine, hardware vs software note) are not from GfG.*
+
+**Previous MCQ questions:**
+- **Type of software which is designed for users to customize programs is-** *[Probashi Kallyan Bank Programmer: 2019 compact it 209 (ET: AUST)]*
+- **Consist of Instructions that control the computers ________.** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 199 (ET: IBA)]*
+- **To remove a program from your computer you can it,** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 199 (ET: IBA)]*
+- **সর্বাধিক ব্যবহৃত Operating system কোনটি?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*
+- **Some program exists for computers use to help it manage it task and devices, which are called-** *[BPSC Assistant Maintenance Engineer 2019 compact it 191 (ET: N/A)]*
+- **Which one of the following is not required in a game engine?** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 239 (ET: N/A)]*
+- **All of the following are considered gaming engine except-** *[Combined Bank Senior Officer (IT) 2018 compact it 224 (ET: DU)]*
+- **Which is not Application software?** *[DESCO Assistant Engineer (CSE) 2016 compact it 257 (ET: N/A)]*
+- **Which is not application software?** *[BREB Assistant General Manager (IT) 2016 compact it 253 (ET: N/A)]*
+- **Which one is not operating system software?** *[BREB Assistant General Manager (IT) 2016 compact it 254 (ET: N/A)]*
+- **The software used to drive microprocessor based systems is called ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What is the difference between System Software and Application Software?** *[NPCBL Junior Assistant Manager (ICT) 2022 compact it 642 (ET: BUET)], [Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
+- **Software বলতে কী বোঝেন? উদাহরণসহ System Software and Application Software -এর সংক্ষিপ্ত বর্ণনা দিন?** *[41th BCS 2021 compact it 881 (ET: N/A)]*
+- **Differentiate between system software and application software.** *[Multiple Ministry Assistant Programmer 2017 compact it 1228-1229 (ET: N/A)]*
+- **Define system software and application software with three examples of each.** *[Bangladesh Bank Assistant Maintenance Engineer 2016 compact it 1263 (ET: N/A)]*
+- **b) What are the main differences between software and hardware? Discuss with examples.** *[Ministry of Finance Programmer 2013 compact it 1271 (ET: N/A)]*
+
+## Internet, Web, Browsers, Search Engines & File Formats (13, 2)
+
+### Web browser
+- **Browser** = software to open and view web pages. **Examples:** Chrome, Firefox, Edge, Safari, Opera, Brave. **Not a browser (MCQ): Facebook, Windows (OS), Internet Explorer is a browser (not a social network).**
+- **Text-based browser:** **Lynx** (MCQ). First graphical browser: **Mosaic (1993)**; Netscape 1994; Internet Explorer 1995.
+- **How a browser works:** you type a URL → browser asks **DNS** for the IP → sends **HTTP/HTTPS** request → server sends HTML/CSS/JS → browser draws the page. **Cookies** store small user data.
+- Browser parts: user interface, browser engine, rendering engine, networking.
+- **Bangladeshi search engine "Pipilika"** (MCQ says "a Bangladeshi Browser"; it is really a Bangla **search engine**) (verify).
+
+### Search engine
+- Software that **finds** pages for a keyword. **Steps:** **crawl** (bots follow links) → **index** (store keywords) → **rank** (order by relevance) → show results (SERP).
+- **Examples:** Google, Bing, Yahoo, DuckDuckGo, **Baidu** (MCQ: Baidu = search engine). **First search engine: Archie (1990)**. Not a search engine: **Windows**. Not a type of web search engine: **Portal**.
+- Search engine vs browser:
+| Point | Search engine | Browser |
+|---|---|---|
+| Purpose | Find information | Open web pages |
+| Install? | No (runs on a site) | Yes |
+| Examples | Google, Bing | Chrome, Firefox |
+| Needs the other? | Needs a browser | Works via URL |
+
+### File formats
+| Kind | Extensions |
+|---|---|
+| **Image** | **.jpg/.jpeg** (lossy photos), **.png** (lossless), **.gif** (256 colours, animation), .bmp, .tif, .svg |
+| **Video** | .mp4, **.avi**, .mov, .wmv, .mpg, **MPEG-2** (used for **HDTV**, MCQ) |
+| **Audio** | .mp3, .wav, .aac, .wma |
+| **Document** | .doc/.docx, .txt, .pdf |
+| **Web** | .html, .css, .asp |
+| **Archive** | .zip, .rar, .tar |
+- **Image extension MCQ:** .jpg. **Not an image extension:** .avi (video). **Not a video format:** JPG.
+- **Written: "Which is an image file extension?"** → the option among jpg/jpeg/png/gif/bmp.
+
+### Short notes (written, "any 5")
+| Term | One-line answer |
+|---|---|
+| Search engine | Finds web pages by keywords |
+| Operating system | Manages hardware/software; gives an interface |
+| Website | A collection of web pages under one domain |
+| Computer memory | Stores data/instructions (RAM, ROM, disk) |
+| ASCII code | 7-bit character code |
+| OCR and OMR | Text recognition / mark recognition |
+
+```mermaid
+flowchart LR
+  U["User types URL / keyword"] --> B["Browser"]
+  B --> D["DNS"]
+  D --> S["Web server"]
+  S --> B
+  B --> P["Page shown"]
+```
+The browser asks DNS for the address, the server replies, and the browser shows the page.
+
+*Source (GfG): Web Browser; Search Engine; Search Engine vs Web Browser; File Formats with Types and Extensions — https://www.geeksforgeeks.org/computer-networks/web-browser/ ; https://www.geeksforgeeks.org/software-engineering/search-engine/ ; https://www.geeksforgeeks.org/techtips/difference-between-search-engine-and-web-browser/ ; https://www.geeksforgeeks.org/techtips/list-of-file-formats/. Lynx, Pipilika, MPEG-2 for HDTV, "Portal", and the short-note one-liners are not from GfG.*
+
+**Previous MCQ questions:**
+- **নিচের কোনটি Browser নয়?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*
+- **নিচের কোনটি image ফাইলের extension হিসাবে ব্যবহৃত হয়?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 61 (ET: BUET)]*
+- **Which of the following file format is not a Video file format?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 52 (ET: N/A)]*
+- **Which one of the following is not a web browser?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*
+- **কোনটি ইমেজ ফাইল এক্সটেনশন নয়?** *[BCIC Assistant Programmer 2022 compact it 61 (ET: BUET)]*
+- **Which one of the following is not a search engine?** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 76 (ET: N/A)]*
+- **Which one is the text based web browser?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 177 (ET: N/A)]*
+- **Which one is a Web Browser?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 217 (ET: N/A)]*
+- **Baidu is one kind of -** *[BPSC Assistant Maintenance Engineer 2019 compact it 191 (ET: N/A)]*
+- **Which one of the following is not a type of Web search engine?** *[Combined Bank Maintenance Engineer 2018 compact it 227 (ET: N/A)], [Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 249 (ET: N/A)]*
+- **Which video File format is used for HDTV?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 251 (ET: N/A)]*
+- **Which one is the first search engine?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 20 (ET: BIBM)]*
+- **কোনটি Social media network নয়?** *[BPSC Assistant Network Engineer 2019 compact it 197 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Image file এর extension নিচের কোনটি?** *[BTCL Junior Assistant Manager 2022 compact it 640 (ET: BUET)]*
+- **c) Enter annotation (any 5)** *[Ministry of Finance Programmer 2013 compact it 1273 (ET: N/A)]*
+
+## Data Center Infrastructure & Server Hardware (0, 15)
+
+### What is a data center?
+- A **secure facility** that houses **servers, storage and network equipment** with power, cooling and security. Types: **enterprise, cloud, colocation, managed.**
+- **Elements/components (written):**
+| Component | Role |
+|---|---|
+| **Servers, storage, network** | The IT load |
+| **Racks/cabinets, cabling** | Hold and connect equipment |
+| **Power:** utility feed, **UPS**, **generator**, PDUs | Keep running always |
+| **Cooling:** CRAC/chillers, hot/cold aisle | Remove heat |
+| **Security:** fences, CCTV, biometric, fire suppression | Protect |
+| **Monitoring: DCIM** | Watch power, cooling, space |
+- Modern network design is **spine-leaf** (GfG).
+
+### Factors for a banking data center (written)
+- **Availability/redundancy** (Tier III/IV), **security** (physical + cyber), **disaster recovery site**, power and cooling capacity, **compliance** (central bank), scalability, location (safe from flood), network links, monitoring, staff skills. (bank answer)
+
+### National Data Center
+- The government's central data centre that hosts government applications and data for many ministries (**Bangladesh National Data Center**, at BCC/Kaliakair Hi-Tech Park) (not from GfG; verify).
+
+### Tiers (written; not from GfG — Uptime Institute)
+| Feature | Tier I | Tier II | Tier III | Tier IV |
+|---|---|---|---|---|
+| Availability | 99.671% | 99.741% | 99.982% | 99.995% |
+| Downtime/year | ~28.8 h | ~22 h | ~1.6 h | ~26 min |
+| Redundancy | None | Partial (N+1 parts) | N+1, **concurrently maintainable** | 2N+1, **fault tolerant** |
+
+### UPS (written)
+| Point | **Online UPS** | **Offline (standby) UPS** |
+|---|---|---|
+| Normal path | Always via inverter (**double conversion**) | Mains straight to load |
+| Transfer time | **Zero** | 4–10 ms |
+| Power quality | Very clean | Basic |
+| Cost | High | Low |
+| Use | Data centres, servers | Home PCs |
+- **UPS** = uninterruptible power supply: battery + inverter that keeps power during a cut for minutes to an hour (GfG). UPS vs SMPS: SMPS converts AC to DC; UPS gives backup.
+
+### Generator choice for cooling (written; bank answer)
+- **Diesel standby generator** is preferred: widely available fuel, long runtime, quick start, moderate cost. Natural gas is cheaper to run but needs pipeline; petrol is not suited to long use.
+
+### DCIM, dynamic capacity, energy efficiency
+- **DCIM** = Data Center Infrastructure Management: software that watches **power, cooling, space and assets** and links them with IT equipment. (Note: the GfG page found for "DCIM" is about phone camera folders; the meaning here is from the bank's answer.)
+- **Dynamic capacity provisioning:** add/remove servers, VMs, storage automatically as load changes; saves energy and cost, avoids overload.
+- **Energy-efficiency challenges:** cooling cost, old equipment, low utilisation, power density, monitoring gaps, cost of green upgrades. Key measure **PUE** (power usage effectiveness). (bank answer)
+
+### Server hardware and maintenance
+| Topic | Points |
+|---|---|
+| **Key components (written)** | Multi-core **CPU**, **ECC RAM**, **disks (SAS/SATA/SSD) with RAID**, redundant **power supplies**, **NIC**, cooling, motherboard/BMC (remote management) |
+| **Before buying a server** | Workload, CPU/RAM/storage need, growth, RAID and redundancy, warranty/support, power and cooling, form factor (rack), price, vendor reputation |
+| **SAS vs SATA** | SAS = enterprise, **faster (12 Gb/s+)**, higher RPM, higher reliability, 24/7, costly. SATA = consumer, 6 Gb/s, cheaper, larger. **SAS is better for servers.** |
+| **Maintenance best practices** | Clean dust, monitor temperature/health, apply **security patches**, firmware updates, backups, test failover, log checks |
+| **Server problem scenario (written)** | Check power/network → logs and monitoring → replace failed part (hot-swap) → restore from backup → fail over → root cause and prevention |
+- **SAN vs NAS:** SAN = block-level dedicated network for big enterprises; NAS = file-level over LAN for small offices.
+
+```mermaid
+flowchart TD
+  U["Utility power"] --> UPS["UPS + batteries"]
+  G["Generator"] --> UPS
+  UPS --> R["Racks: servers, storage, network"]
+  C["Cooling"] --> R
+  D["DCIM monitors all"] --> R
+```
+Power and cooling protect the racks, and DCIM watches everything.
+
+*Source (GfG): Core Components of Data Center Infrastructure and Facilities; Difference Between SMPS and UPS; Difference between SAN and NAS; Difference between IDE and SATA; What is SCSI (SAS mention); Computer Hardware — https://www.geeksforgeeks.org/computer-networks/core-components-of-data-center-infrastructure-and-facilities/ ; https://www.geeksforgeeks.org/electronics-engineering/difference-between-smps-and-ups/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-storage-area-network-san-and-network-attached-storage-nas/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-ide-and-sata/ ; https://www.geeksforgeeks.org/computer-networks/what-is-small-computer-system-interface-scsi/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer-hardware/. GfG has no page on data-center tiers or online vs offline UPS, and its "What is DCIM" page (https://www.geeksforgeeks.org/techtips/what-is-dcim/) is about phone camera images; those parts, the SAS-vs-SATA numbers, server buying/maintenance lists and generator advice are not from GfG (taken from the question bank).*
+
+**Previous Written questions:**
+- **To maintain a data center cooling system sometimes where you need a DC generator. Which type of generator do you prefer based on fuel type generator type, cost, energy, and budget?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 305 (ET: BIBM)]*
+- **Describe the most important factors of data center for banking organization.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 557 (ET: BIBM)]*
+- **What are the challenges in optimizing energy efficiency of data centers? Explain!** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 442 (ET: BIBM)]*
+- **What do you mean by national data center?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 677 (ET: N/A)]*
+- **What is DCIM in a data center?** *[BDCCL Assistant Manager (Cloud) 14.10.2022 compact it 745 (ET: N/A)]*
+- **What do you mean by TIERing data center? Difference between data center TIER standards with illustrative figures.** *[BDCCL Assistant Manager (Cloud) 14.10.2022 compact it 750 (ET: N/A)]*
+- **What do you mean by dynamic capacity provisioning? Why it is essential for data center?** *[BDCCL Assistant Manager (Cloud) 14.10.2022 compact it 751 (ET: N/A)]*
+- **Write down the element of data center.** *[BREB Assistant Hardware & Network Engineer 2019 compact it 1125 (ET: BREB)]*
+- **Write down difference between Online UPS and Offline UPS.** *[Dutch Bangla Bank Assistant Network/Hardware Engineer 2019 compact it 1159-1160 (ET: BUET)]*
+- **Explain the component of Data Center.** *[Agrani Bank Ltd. Senior Officer (IT) 2017 compact it 1222-1223 (ET: N/A)]*
+- **What should be checked before buying servers?** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 318 (ET: N/A)]*
+- **Scenario based descriptive question for server related problem ( How do you handle those problem for your company )** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 529 (ET: MIST)]*
+- **What are the key hardware components that make up a typical server, and how do they contribute to its overall performance and functionality?** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 537 (ET: MIST)]*
+- **Discuss server maintenance best practices, including routine tasks like cleaning, monitoring, and applying security patches. How do these practices contribute to server longevity and performance?** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 540 (ET: MIST)]*
+- **Difference between SAS and SATA. Which one is best server?** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 565 (ET: N/A)]*
+
+## Blockchain Technology (6, 8)
+
+### What is blockchain?
+- A **shared, distributed digital ledger** that records transactions in **blocks** linked in a **chain**. Records are **almost impossible to change** once written.
+- **MCQ: a "distributed ledger on a peer-to-peer network" is called a Blockchain.** A **bundle of transactions = a block.**
+
+### Structure
+| Part | Meaning |
+|---|---|
+| **Block** | Group of transactions + timestamp + own **hash** + **previous block's hash** |
+| **Hash** | Fixed-length "fingerprint" of data (SHA-256 → 256 bits) |
+| **Node** | A computer holding a copy of the ledger; **miners** validate blocks |
+| **Consensus** | Rule for agreeing: **Proof of Work**, **Proof of Stake** |
+| **Smart contract** | Self-running code that acts when conditions are met |
+
+### How it works
+1. Someone makes a **transaction**.
+2. Nodes **verify** it through consensus.
+3. Verified transactions are put in a **block** with a hash.
+4. The block is **linked** to the previous block by its hash.
+5. Every node **updates its copy** of the ledger.
+
+### Why it is secure
+- **Decentralised:** no single owner or server; copies on many computers.
+- **Immutable:** changing one block changes its hash and **breaks the chain**; an attacker would need over **51%** of the network.
+- **Cryptography:** hashes and public/private keys.
+- **Transparent:** all nodes see the same data.
+- **Data cannot be modified** — MCQ answer: "it cannot be modified" (edits are only new blocks).
+- **Not blockchain-related (MCQ): a centralised social network.** Related: peer-to-peer digital currency, peer-to-peer social network, distributed ledger.
+- **Smallest unit of Bitcoin: satoshi** (MCQ; 1 BTC = 100,000,000 satoshis) (not from GfG).
+
+### Benefits (top five)
+1. No middlemen, lower cost. 2. Strong security. 3. Transparency. 4. Fast settlement. 5. Trust without a central authority.
+- **Traditional vs digital banking (written):** see the digital banking topic; blockchain enables peer-to-peer, no-bank money transfer.
+
+### Drawbacks
+- **Scalability**, **energy use** in mining, complexity, unclear laws, no common standards.
+
+### Uses
+- Banking/KYC, supply chain, healthcare, government records, aviation, IoT, digital identity.
+
+### Related short notes (written)
+- **Digital signature:** created with the sender's private key, checked with public key; gives authenticity, integrity, non-repudiation. **Cloud computing:** using servers/storage/software over the internet on pay-as-you-go. **IoT:** see emerging technology topic.
+
+```mermaid
+flowchart LR
+  B1["Block 1: hash A"] --> B2["Block 2: prev = A, hash B"]
+  B2 --> B3["Block 3: prev = B, hash C"]
+  B3 --> B4["Block 4 ..."]
+```
+Each block stores the hash of the block before it, so changing an old block breaks every later block.
+
+*Source (GfG): Introduction to Blockchain Technology; Blockchain – Block Hashing; Digital Signatures and Certificates — https://www.geeksforgeeks.org/ethical-hacking/blockchain-technology-introduction/ ; https://www.geeksforgeeks.org/computer-networks/blockchain-block-hashing/ ; https://www.geeksforgeeks.org/computer-networks/digital-signatures-certificates/. The Block Hashing page did not describe previous hash, nonce or mining, so those points come from the introduction page. Satoshi fact and MCQ wording are not from GfG.*
+
+**Previous MCQ questions:**
+- **What does a block in a Blockchain?** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*
+- **What is a distributed ledger on a peer-to-peer network called?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*
+- **In which way blockchain data can be modifued?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*
+- **Which of the following is not in connection with blockchain technology?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 47 (ET: N/A)]*
+- **Smallest unit of bit coin is called:** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 173 (ET: N/A)]*
+- **In a block chain, a bundle of transaction is called:** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 173 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What is Blockchain technology? How it works?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 324 (ET: BIBM)]*
+- **What is blockchain technology? Why it is more secure( Such type)** *[NPCBL Executive Trainee (Software) 26.05.2023 compact it 500 (ET: IBA)]*
+- **Write about Blockchain.** *[WZPGCL Assistant Engineer (CSE) 27.05.2023 compact it 506 (ET: N/A)]*
+- **What is Blockchain? How does work it? Mention 5 top benefits of blockchain. Write down the difference between Traditional banking and Digital banking.** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 513 (ET: MIST)]*
+- **A distributive ledger in a peer-to-peer network is called?** *[BCC Assistant Programmer 11.11.2023 compact it 544 (ET: N/A)]*
+- **(a) Write short note on (i) Blockchain technology (ii) Cloud Computing** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (CSE) 13.09.2022 compact it 691 (ET: N/A)]*
+- **Write short notes on the following: (a) Digital Signature (b) Cloud Computing (c) Block Chain (d) TOT** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (ICT) 13.09.2022 compact it 696 (ET: N/A)]*
+- **Write short note on the folloing topics** *[BPSC Assistant Programmer (ICT) 2019 compact it 1144-1145 (ET: N/A)]*
+
+## Computer System: Components, Types & Characteristics (5, 8)
+
+### What is a computer?
+- A computer is an **electronic device** that takes **input**, **processes** it using programs, gives **output** and **stores** data.
+- **Four key functions (MCQ):** **input, processing, output, storage**.
+- **Computer vs computer system (written):** a *computer* is the machine (hardware). A *computer system* is the machine **plus** software, data, users and procedures that work together. (not from GfG)
+
+### Components
+| Unit | Job | Examples |
+|---|---|---|
+| **Input unit** | Sends data into computer in binary form | Keyboard, mouse, scanner |
+| **CPU** | Brain: fetch → decode → execute → store | ALU, CU, registers |
+| **Memory unit** | Holds data and instructions | RAM, ROM |
+| **Output unit** | Shows results | Monitor, printer |
+| **Storage** | Permanent data | HDD, SSD |
+| **Bus** | Connects parts | Data, address, control bus |
+- **CPU parts:** **ALU** (calculations, logic), **Control Unit** (directs everything), **registers** (tiny fast memory).
+- Basic components asked in MCQ: "CPU, ______" → **Main memory and I/O devices**.
+
+### Factors that affect performance (3 to name)
+- **Processor speed** (GHz), **RAM size and speed**, **storage type** (SSD is faster than HDD). Also cache and GPU. (See the hardware performance topic.)
+
+### Characteristics of a computer
+| Trait | Meaning |
+|---|---|
+| Speed | Millions of calculations per second |
+| Accuracy | Very few errors |
+| Diligence | Never tired |
+| Versatility | Many kinds of tasks |
+| Storage | Holds large data |
+| Automation / multitasking | Runs many programs |
+- **IQ of a computer = 0** (MCQ and written). A computer cannot think; it only follows instructions (GIGO — garbage in, garbage out). (bank answer, not from GfG)
+
+### Types of computers
+**By size**
+| Type | Points | Examples |
+|---|---|---|
+| Supercomputer | Fastest; billions of calculations per second; costly | IBM Blue Gene, Cray XT5 |
+| Mainframe | Thousands of users; reliable | IBM Z series |
+| Minicomputer | Mid-range, hundreds of users | DEC VAX |
+| Microcomputer | Personal use | PC, laptop, tablet, smartphone |
+| Embedded | Inside a device | Microwave, car system |
+
+**By function/data**
+| Type | Data | Note |
+|---|---|---|
+| **Analog** | Continuous (voltage) | Speedometer, thermometer; less accurate |
+| **Digital** | Binary 0/1 | Most computers; accurate, fast |
+| **Hybrid** | Both | Hospital monitors |
+- Analog computers are **not better in speed**; digital ones are faster and more accurate (MCQ). Analog is sometimes better at real-time continuous simulation.
+**By purpose:** general-purpose (PC) vs special-purpose (ATM, calculator).
+**By model / other:** workstation, server. "AT computer" is a PC model class (MCQ answer: AT Computers).
+**By data handling:** batch, real-time, online processing.
+
+### Microcomputer components (written)
+- System unit (CPU, RAM, motherboard, PSU), storage, input devices, output devices, and operating system.
+
+### Digital vs analog table
+| Aspect | Analog | Digital |
+|---|---|---|
+| Data | Continuous | Discrete |
+| Speed | Slower | Faster |
+| Accuracy | Lower | Higher |
+| Memory | Limited | Large |
+
+```mermaid
+flowchart LR
+  I["Input"] --> C["CPU: ALU + CU + Registers"]
+  C --> O["Output"]
+  C <--> M["Memory"]
+  M <--> S["Storage"]
+```
+Input goes to the CPU, memory feeds it, and results go to output or storage.
+
+*Source (GfG): Components of Computer; Computer: Definition, History, Types; Classification of Computers; Difference between Analog and Digital Computer — https://www.geeksforgeeks.org/computer-organization-architecture/computer-and-its-components/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/classification-of-computers/ ; https://www.geeksforgeeks.org/difference-between-analog-computer-and-digital-computer/. IQ = 0 and "computer vs computer system" are not from GfG.*
+
+**Previous MCQ questions:**
+- **একটি কম্পিউটারের আইকিউ কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
+- **On which aspect the analog computers are better than digital?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 240 (ET: N/A)]*
+- **Which of the following is a class of computers based on model?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*
+- **CPU, ________ are the basic components of a computer system.** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 261 (ET: N/A)]*
+- **What are the four key functions of a computer system?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 269 (ET: N/A)]*
+
+**Previous Written questions:**
+- **(ক) “Computer” এবং “Computer System' এই দুটি term এর মধ্যে পার্থক্য কি?** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 703 (ET: N/A)]*
+- **Computer এর IQ কত?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
+- **(ক) আকার আকৃতি ও ক্ষমতার ভিত্তিতে Digital Computer-এর প্রকারভেদ আলোচনা করুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1066-1067 (ET: N/A)]*
+- **What are the characteristics and elements of a computer system?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 1277-1278 (ET: N/A)]*
+- **Name and define the components of a computer system. Mention two optical input devices.** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 663 (ET: N/A)]*
+- **What are the components of a Micro computer system?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 670 (ET: N/A)]*
+- **(খ) Computer System এর Components গুলির সংক্ষিপ্ত বর্ণনাসহ লিখুন।** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 704 (ET: N/A)]*
+- **(ক) কম্পিউটার সিস্টেমের কর্মক্ষমতার উপর প্রভাব রাখতে সক্ষম এরূপ ৩টি Component এর সংক্ষিপ্ত বর্ণনা দিন।** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 704 (ET: N/A)]*
+
+## Data Units, Number Codes & Data vs Information (Bit, Byte, ASCII, Unicode) (8, 5)
+
+### Bit and byte
+- **Bit** = smallest unit of data (0 or 1). **Nibble** = 4 bits. **Byte** = **8 bits**, stores one character (256 combinations).
+- **Word length** of a modern PC = **64 bits** (MCQ).
+
+### Storage units
+| Unit | Binary value (1024) | Decimal value (1000) |
+|---|---|---|
+| KB | 1,024 bytes | 1,000 |
+| MB | 1,048,576 | 1,000,000 |
+| GB | 1,073,741,824 | 10⁹ |
+| TB | 1,099,511,627,776 (2⁴⁰) | 10¹² |
+| PB, EB, ZB, YB | 2⁵⁰, 2⁶⁰, 2⁷⁰, 2⁸⁰ | 10¹⁵… |
+- Order small → large: bit < byte < KB < MB < GB < TB < PB.
+- **1 TB = 2⁴⁰ bytes ≈ 1.1 trillion bytes** (binary); **1 TB = 1000 GB** in the decimal system (MCQ answer). "1 GB = 1e+9 B" in decimal.
+- Smallest in a list (MCQ): Gigabyte (compared to TB, PB…).
+- 1 byte per second = 8 bits per second (GfG).
+
+### Example: 1 million characters in ASCII
+- ASCII = 1 byte/character → 1,000,000 bytes → ÷ 1,048,576 = **≈ 0.954 MB** (using binary MB); ≈ 1 MB if decimal.
+
+### ASCII
+- **American Standard Code for Information Interchange** (1963). **7-bit** code = **128** characters (0–127); often stored in 8 bits.
+- Example: space = 32, `A` = 65, `a` = 97, `0` = 48 (65/97/48 not from GfG). MCQ: "code for interchange of information between terminals" = **ASCII**.
+
+### Unicode
+- A universal standard giving **every character in every language** a unique code. Now **over 149,000 characters**, 150+ scripts, emoji.
+- Encodings: **UTF-8** (1–4 bytes; ASCII-compatible; used on 90%+ of websites; **most common** — MCQ), **UTF-16** (2–4 bytes; Windows, Java), **UTF-32** (fixed 4 bytes).
+- **How many bits in Unicode?** In exam options the answer is **16 bits** (original design gives 65,536 characters). Modern Unicode has 1,114,112 code points (17 planes × 65,536) (not from GfG).
+- ASCII is a **subset** of Unicode (first 128 characters same).
+
+### ASCII vs Unicode
+| Point | ASCII | Unicode |
+|---|---|---|
+| Size | 7-bit, 128 chars | 149,000+ chars |
+| Languages | English only | All languages (Bangla too) |
+| Encodings | one | UTF-8/16/32 |
+
+### Data vs information
+| Point | Data | Information |
+|---|---|---|
+| Meaning | Raw facts | Processed data with meaning |
+| Example | 72, 68, 75 | "Average temp = 71.7" |
+| Use | Input | Helps decisions |
+| Unit | Bits, bytes | Meaningful units |
+- **Data types (GfG):** quantitative (numbers) and qualitative (opinions). "Which is not a form of data" MCQ — think text, number, image, sound are forms.
+
+```mermaid
+flowchart LR
+  B["Bit"] --> N["Nibble 4 bits"]
+  N --> BY["Byte 8 bits"]
+  BY --> KB["KB"]
+  KB --> MB["MB"]
+  MB --> GB["GB"]
+  GB --> TB["TB"]
+```
+Each step up is 1024 times bigger in the binary system.
+
+*Source (GfG): Understanding file sizes (Bytes, KB, MB, GB, TB…); ASCII vs Unicode; Unicode – UTF-8, UTF-16 and UTF-32; Difference between Information and Data — https://www.geeksforgeeks.org/computer-science-fundamentals/understanding-file-sizes-bytes-kb-mb-gb-tb-pb-eb-zb-yb/ ; https://www.geeksforgeeks.org/operating-systems/ascii-vs-unicode/ ; https://www.geeksforgeeks.org/computer-organization-architecture/what-is-unicode/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-information-and-data/. The 16-bit exam answer, the ASCII code values and the 64-bit word length are not from GfG.*
+
+**Previous MCQ questions:**
+- **Which of the following is the most commonly used encoding standard of Unicode?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 46 (ET: N/A)]*
+- **How many bits are there in Unicode?** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
+- **1 Terabyte ________ gigabyte in the decimal system?** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
+- **Which of the following is the smallest size in the list?** *[Combined Bank Senior Officer (IT) 2018 compact it 223 (ET: DU)]*
+- **Which of the following is not a form of data?** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 243 (ET: N/A)]*
+- **Which is equivalent is 1GB?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 261 (ET: N/A)]*
+- **This is the smallest unit of data in a computer ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+- **The computer code of the interchange of information between terminals is—** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 243 (ET: N/A)]*
+
+**Previous Written questions:**
+- **1TB = কত বাইট?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 944 (ET: N/A)], [BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+- **Difference between Data and Information.** *[SPCB Sub-Assistant Programmer 2022 compact it 739 (ET: N/A)]*
+- **Unicode এর মাধ্যমে সম্ভাব্য কতগুলো চিহ্নকে নির্দিষ্ট করা যায়?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
+- **How many bit is use of Unicode digit? (a) 8 (b) 16 (c) 20 (d) 24** *[BCC Assistant Programmer 12.02.2021 compact it 811 (ET: BUET)]*
+- **You have created a file containing 1 million characters. Suppose you want to save the file in ASCII format. How much memory space in MB in needed to store the file?** *[Bangladesh Bank Assistant Maintenance Engineer 2016 compact it 1264 (ET: N/A)]*
+
+## BIOS, UEFI, CMOS & the Boot Process (5, 8)
+
+### What is BIOS?
+- **BIOS = Basic Input/Output System.** It is **firmware** stored on a **ROM/EEPROM chip** on the motherboard. It runs first when you switch on the computer. (MCQ: BIOS is **firmware**; the wrong statement about BIOS is "provides storage".)
+- **Jobs:** start and test hardware, load drivers for keyboard/monitor/mouse, and find and start the **OS boot loader**.
+- **First instructions on boot** come from **ROM BIOS** (MCQ).
+
+### POST and the boot process
+1. **Power on** – power supply feeds motherboard.
+2. **BIOS/UEFI starts and runs POST** (Power-On Self-Test): checks RAM, CPU, video, disks. Errors are shown or given as **beeps**.
+3. **Boot loader** is found (MBR on the first sector; or EFI partition on GPT).
+4. **Kernel** loads into RAM.
+5. **System services** start; login screen appears.
+6. **Desktop** loads.
+- **Single beep** on start-up = hardware OK. **No beep** → check the **power supply** first (MCQ answer).
+- **Shadowing:** BIOS copied from ROM to RAM for speed.
+- **Explain BIOS in a server / effect on booting (written):** the server BIOS sets boot order, RAID and memory settings, and remote management. A wrong setting or old BIOS can stop booting or hurt hardware detection, so BIOS is updated during maintenance. (Server point is not from GfG.)
+
+### CMOS and CMOS battery
+- **CMOS** is a small **RAM chip** that stores date, time and BIOS settings. A **CMOS battery** (coin cell **CR2032, 3 V**, life ~**5 years**) keeps it powered when the PC is off.
+- If it dies: date/time resets (e.g. to **1 January 1990**).
+- **Clear CMOS password** (MCQ): **remove the BIOS/CMOS battery** (or use the jumper).
+- **BIOS vs CMOS:** BIOS = program (in ROM); CMOS = memory that holds the settings. Changing boot order changes **CMOS settings**, and BIOS reads them.
+
+### BIOS vs UEFI
+| Point | BIOS | UEFI |
+|---|---|---|
+| Year | 1981 | 2002 |
+| Mode | 16-bit | 32/64-bit |
+| Interface | Text, keyboard | Graphical, mouse |
+| Disk | MBR; **2 TB** max; 4 partitions | GPT; up to 18 EB; 128 partitions |
+| Security | Basic | **Secure Boot** |
+| Speed | Slower boot | Faster boot |
+- **EFI** is the older name of the interface UEFI is based on. **Boot loader** = small program that loads the OS (GRUB, Windows Boot Manager). **Firmware** = permanent software in hardware (BIOS is one). (Boot loader vs firmware line is partly not from GfG.)
+- **Performance of CMOS battery (written):** a weak battery causes wrong time and lost settings; it usually lasts about 5 years.
+
+```mermaid
+flowchart LR
+  P["Power on"] --> B["BIOS / UEFI"]
+  B --> POST["POST"]
+  POST --> BL["Boot loader"]
+  BL --> K["OS kernel"]
+  K --> D["Desktop"]
+```
+Firmware checks the hardware first. Only then does the OS take over.
+
+*Source (GfG): Introduction of BIOS; BIOS vs UEFI; What is the need of CMOS battery; What Happens When We Turn on Computer — https://www.geeksforgeeks.org/introduction-of-basic-input-output-system-bios/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-basic-input-output-system-bios-and-unified-extensible-firmware-interface-uefi/ ; https://www.geeksforgeeks.org/blogs/what-is-the-need-of-cmos-battery-in-computers/ ; https://www.geeksforgeeks.org/operating-systems/what-happens-when-we-turn-on-computer/. The clearing-CMOS method, beep answers and server-BIOS effect are not from GfG.*
+
+**Previous MCQ questions:**
+- **BIOS দিয়ে কি বোঝানো হয়?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*
+- **How can you clear CMOS password?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*
+- **Which one is wrong statement for BIOS of a computer?** *[Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 181 (ET: N/A)], [Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 130 (ET: N/A)]*
+- **BIOS কী** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 187 (ET: N/A)]*
+- **From what location are the 1st computer instructions available on boot up?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 269 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Performance of CMOS battery?** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1450 (ET: N/A)]*
+- **(c) Explain the rule of BIOS (Basic Input Output System) in the boot process of a PC. Describe the steps involved in booting a computer from power on to loading operating system.** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1356 (ET: N/A)]*
+- **Explain BIOS in Server. How does affect booting configuration in Hardware maintenance.** *[RAKUB Assistant Network System Engineer 03.11.2023 compact it 552 (ET: BIBM)]*
+- **What is BIOS?** *[EGCB Sub-Divisional Engineer (ICT) 28.01.2023 compact it 563 (ET: BUET)]*
+- **What is BIOS?** *[BARC Data Entry Officer 10.09.2022 compact it 703 (ET: N/A)]*
+- **What is the difference between UEFI and BIOS?** *[CAAB Assistant Maintenance Engineer (AME) 2022 compact it 724 (ET: N/A)]*
+- **Write the difference between BIOS and CMOS?** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 922 (ET: N/A)]*
+- **Difference between BIOS and EFI also BOOT loader and firmware.** *[DESCO Sub-Assistant Engineer (CSE) 2019 compact it 1120 (ET: BUET)]*
+
+## CPU Registers, Memory & Storage (RAM, ROM, Cache, Optical Disc) (8, 3)
+
+### Memory types
+| Level | Type | Volatile? | Speed |
+|---|---|---|---|
+| 1 | **Registers** (in CPU) | Yes | Fastest |
+| 2 | **Cache** (L1, L2, L3) | Yes | Very fast |
+| 3 | **Main memory: RAM** | **Yes** | Fast |
+| 3 | **ROM** | **No** | Fast |
+| 4 | **Secondary: HDD, SSD, optical, tape** | No | Slower |
+- **Primary memory** = RAM, ROM, cache, registers. **Secondary** = permanent large storage.
+- **Non-volatile** (MCQ): **ROM** keeps data without power. RAM loses data.
+- MCQ "which is not a form of memory": **instruction opcode** (it is part of an instruction).
+
+### RAM
+- Holds programs being run. **SRAM**: flip-flops, no refresh, fast, costly (cache). **DRAM**: capacitors, needs refresh, cheaper (main memory).
+- More RAM → **fewer page faults** (less swapping to disk) → better performance (MCQ).
+
+### ROM types
+| Type | Feature |
+|---|---|
+| **MROM** | Programmed at factory, fixed |
+| **PROM** | User writes once |
+| **EPROM** | Erased with **UV light** |
+| **EEPROM** | Erased **electrically**, byte by byte |
+
+### Registers (written: "What is register? common registers?")
+- A **register** is a very small, very fast memory **inside the CPU** that holds data or instructions being used now.
+| Register | Job |
+|---|---|
+| **Program Counter (PC)** | Address of the **next instruction** (MCQ answer) |
+| **Instruction Register (IR)** | Instruction being executed |
+| **Memory Address Register (MAR)** | Address to read/write |
+| **Memory Data Register (MDR)** | Data going to/from memory |
+| **Accumulator (AC)** | Holds results of ALU |
+| **General purpose (R0…Rn)** | Temporary data |
+| **Stack Pointer, Flag/Status register** | Stack top; flags like zero/carry |
+- Typical sizes 32 or 64 bits.
+
+### Matching (written)
+- **RAM:** volatile main memory. **ROM:** non-volatile, boot firmware. **Cache:** fast SRAM near the CPU. **CPU:** executes instructions.
+- Short notes asked with these: **Primary key** and **Foreign key** (database terms): primary key uniquely identifies a row; foreign key links to another table's primary key. (not from GfG)
+
+### Secondary and optical storage
+- **Optical disc** stores data as tiny pits read by a **laser** (MCQ: CD uses **laser**; laser beams give pinpoint precision).
+| Disc | Capacity | Laser |
+|---|---|---|
+| **CD** | ~700 MB | Red |
+| **DVD** | 4.7–17 GB | Red |
+| **Blu-ray** | 25–128 GB | **Blue-violet (405 nm)** |
+- Variants: **-ROM** read only, **-R** write once, **-RW** rewritable. Three optical storage names: **CD, DVD, Blu-ray**.
+- Other secondary: HDD (magnetic, GB–TB), **SSD** (flash, no moving parts, faster), USB drive, tape (sequential backup).
+
+```mermaid
+flowchart TD
+  R["Registers"] --> C["Cache"]
+  C --> RAM["RAM"]
+  RAM --> D["Disk / SSD"]
+  D --> T["Tape / Cloud"]
+```
+Higher in the picture = faster, smaller and costlier. Lower = slower, bigger and cheaper.
+
+*Source (GfG): Primary Memory; Computer Memory; Different Classes of CPU Registers; Optical Storage Systems; What is a Storage Device — https://www.geeksforgeeks.org/computer-science-fundamentals/primary-memory/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/ ; https://www.geeksforgeeks.org/computer-organization-architecture/different-classes-of-cpu-registers/ ; https://www.geeksforgeeks.org/computer-organization-architecture/optical-storage-systems/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/what-is-a-storage-device-definition-types-examples/. The primary/foreign key notes and "fewer page faults" reasoning are not from GfG.*
+
+**Previous MCQ questions:**
+- **Which technology is used in Compact Disk (CD)?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 55 (ET: N/A)]*
+- **What is the word length of a personal computer?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 137 (ET: N/A)]*
+- **Which technology has made possible to pinpoint precision to the optical storage?** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
+- **In a CPU, which of the following is a special register that contains the address of the next instruction to be fetched? [ CPU-তে কোনটি এমন একটি বিশেষ রেজিস্টার যা পরবর্তী যে instructionটি fetch করা হবে তার ঠিকানা (address) সংরক্ষণ করে?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 213]]*
+- **Which of the following is a non-volatile memory? [ নিচের কোনটি নন-ভোলাটাইল (Non-volatile) মেমোরি? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 350]]*
+- **c) তিনটি Optical Storage এর নাম লিখুন** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 450]]*
+- **Out of all the following, which one isn’t a form of memory?[ নিচের কোনটি মেমোরির একটি রূপ নয়? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 501]]*
+- **An increase in a computer’s RAM leads to a typical improvement in performance because—[ RAM বাড়ালে সাধারণত পারফরম্যান্স কেন বাড়ে? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 501]]*
+
+**Previous Written questions:**
+- **(b) What is register? What are the common register found in a basic computer?** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1356 (ET: N/A)]*
+- **Write short notes on: (i) RAM (ii) ROM (iii) Primary key (iv) Foreign key (v) Data** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 671 (ET: N/A)]*
+- **Question: Matching with Definition** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 437]]*
+
+## Motherboard, Ports, Buses & Expansion Cards (10, 1)
+
+### Motherboard
+- The **main circuit board** that joins CPU, RAM, storage and cards, and supplies power.
+- **Parts:** CPU socket, RAM slots, expansion slots (PCI/PCIe/AGP), chipset (**northbridge** = CPU/RAM/graphics; **southbridge** = I/O, USB, SATA, BIOS), power connector, BIOS chip, CMOS battery, heat sink.
+- **Form factors:** AT (old), **ATX** (305 × 244 mm), micro-ATX, mini-ITX etc.
+- **MPSU** (main power supply unit) controls/supplies power to the motherboard (MCQ answer).
+
+### Expansion slots and cards
+- **Expansion cards** (video, sound, network, modem) are inserted into **expansion slots on the motherboard** (MCQ: "slots of CPU/motherboard").
+| Slot | Note |
+|---|---|
+| **ISA** | Oldest |
+| **PCI** | Common in the past |
+| **AGP** | For **graphics cards** (MCQ: best for a video card is AGP in the old options) |
+| **PCIe** | Current standard; lanes x1…x16 |
+
+### Ports
+| Port | Use |
+|---|---|
+| **Serial** | Sends **1 bit at a time**; DB-9; modems, controllers |
+| **Parallel** | **8 bits** at once; DB-25; printers |
+| **USB** | Universal; keyboards, drives; power too |
+| **PS/2** | Old keyboard/mouse |
+| **VGA / DVI / HDMI / DisplayPort** | Video (VGA analog; HDMI audio + video) |
+| **Ethernet (RJ-45)** | Network cable |
+| **Audio jacks** | Speaker, mic |
+| **MIDI** | Connect **electronic music instruments** (MCQ) |
+- **USB has three main generations/specifications** (MCQ answer: three) — USB 1.x, 2.0, 3.x. (Count is the bank's answer; USB4/USB-C also exist; verify.)
+- **Serial vs parallel port (written):**
+| Point | Serial | Parallel |
+|---|---|---|
+| Bits | 1 at a time | Many together |
+| Wires | Fewer | More |
+| Speed | Lower (but good for long distance) | Higher for short distance |
+| Cable length | Long | Short (< 2 m) |
+| Uses | Modems, security cameras | Printers, drives |
+| Connector | DB-9 | DB-25 |
+
+### Interfaces
+- **SCSI** (Small Computer System Interface) is pronounced **"scuzzy"** (MCQ). It connects disks, tape drives, scanners. SCSI is a **fast** interface (one MCQ says the fastest is SCSI). **SAS** (serial attached SCSI) supports 65,535 devices.
+- **IDE vs SATA:** IDE (1986, parallel) is slower; **SATA** (2003, serial) supports hot-plug and thin cables.
+- **IRQ 1** is assigned to the **keyboard** (MCQ; IRQ = interrupt request line).
+- **Modem** converts **digital data to analog signals** and back (MCQ).
+
+### Power supply
+| Point | AT | ATX |
+|---|---|---|
+| Connectors | **Two 6-pin (P8 & P9)** | One 20/24-pin |
+| On/off | Manual switch | Software controlled |
+| Power | < 250 W | > 300 W |
+| Made by | IBM (1984) | Intel (1995) |
+- MCQ answer: **AT supplies use P8 & P9 connectors.**
+
+```mermaid
+flowchart TD
+  MB["Motherboard"] --> CPU["CPU socket"]
+  MB --> RAM["RAM slots"]
+  MB --> EX["Expansion slots (PCIe)"]
+  MB --> P["Ports: USB, HDMI, LAN"]
+  MB --> PW["Power connector"]
+```
+Everything plugs into the motherboard, which passes data and power between the parts.
+
+*Source (GfG): Motherboard; Expansion Slot in Computer; Types of Computer Ports; Difference between Serial Port and Parallel Port; What is SCSI; Difference between IDE and SATA; Difference between AT and ATX Power Supply — https://www.geeksforgeeks.org/computer-organization-architecture/what-is-a-motherboard/ ; https://www.geeksforgeeks.org/computer-organization-architecture/expansion-slot-in-computer/ ; https://www.geeksforgeeks.org/computer-organization-architecture/types-of-computer-ports/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-serial-port-and-parallel-ports/ ; https://www.geeksforgeeks.org/computer-networks/what-is-small-computer-system-interface-scsi/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-ide-and-sata/ ; https://www.geeksforgeeks.org/difference-between-at-and-atx-power-supply/. MIDI, IRQ 1, MPSU, modem, USB generation count and "fastest interface" are not from GfG (question-bank answers).*
+
+**Previous MCQ questions:**
+- **The Expansion cards are inserted into ______ in a computer.** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*
+- **How many generations are an available of USB specifications?** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
+- **Small computer system interface (SCSI) is pronounced as ________?** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
+- **Which device converts the computer's digital data into analog signals?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 199 (ET: IBA)]*
+- **You can connect an electronic instrument to your computer via the ________ port.** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*
+- **Which is the best choice for specification for a video card?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 269 (ET: N/A)]*
+- **IRQ1 is commonly assigned to ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 269 (ET: N/A)]*
+- **What is different between AT & ATX power supplies?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+- **What type of interface has the fastest data transfer?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+- **মাদার বোর্ডে কোনটি 'বিদ্যুৎ নিয়ন্ত্রণ' করে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*
+
+**Previous Written questions:**
+- **Write down the difference between Serial Port and Parallel Port.** *[DESCO Sub-Assistant Engineer 20.05.2023 compact it 581 (ET: DESCO)]*
+
+## E-Government, Digital Bangladesh & Bangladesh ICT Facts (3, 8)
+
+### E-governance / e-government
+- **E-Governance** = using **ICT** to give government services, share information and join separate systems. Stakeholders: government, citizens, businesses.
+| Type | Meaning | Example |
+|---|---|---|
+| **G2C** | Government → Citizen | NID, e-passport, birth registration |
+| **G2B** | Government ↔ Business | e-tender, e-TIN, VAT online |
+| **G2G** | Between departments | Shared databases |
+| **G2E** | Government → Employee | Leave, salary, training |
+- **Advantages:** faster and cheaper service, transparency, less corruption, more revenue. **Disadvantages:** unequal internet access, trust and security issues.
+
+### Digital Bangladesh and Smart Bangladesh
+- **Smart Bangladesh (MCQ): Smart Citizen → Smart Government → Smart Economy → Smart Society.**
+- **How e-government follows the Digital Bangladesh vision (written):** offer services online through the **National Portal**, **Union Digital Centres**, digital payment (bKash, Nagad), NID database, e-file, e-procurement. (bank answer, not from GfG)
+- **Factors needed:** ICT infrastructure (broadband, fibre, power), affordable internet and devices, **digital literacy**, skilled staff, laws and cyber security, political will, funding, data centre. (bank answer)
+
+### Government entities and initiatives (bank answers, not from GfG)
+| Entity | Initiative |
+|---|---|
+| **a2i** (Aspire to Innovate, ICT Division) | Union Digital Centres, National Portal |
+| NID Wing, Election Commission | National ID, online services |
+| Immigration & Passports | e-Passport |
+| NBR | e-TIN, online VAT/returns |
+| CPTU | **e-GP portal: eprocure.gov.bd** (MCQ answer) |
+| **BPSC** | Online application, exam and result system |
+| Health | Shastho Batayon 16263, Surokkha (vaccine), telemedicine, DHIS2 |
+| Education | Online admission, e-book, Muktopaath, online classes |
+
+### BREB and Fourth Industrial Revolution services (written)
+- Bangladesh Rural Electrification Board examples: **prepaid/smart meters**, **online billing and mobile payment**, mobile app and complaint line, SCADA/automation, online new-connection application. (bank answer)
+
+### Other Bangladesh ICT facts (bank answers; verify)
+| Question | Answer |
+|---|---|
+| Bangladesh Computer Council (BCC) established | **1990** (Act No. IX of 1990) |
+| ICT Division started activity | 4 December 2011 (moved under Posts, Telecom and IT Ministry in 2014) |
+| First live video share app | **Bioscope** (Grameenphone, 2016) |
+| Pipilika | Bangla **search engine** (MCQ answer wording "Bangladeshi Browser") |
+
+```mermaid
+flowchart LR
+  G["Government"] --> P["Portal / App / Union Digital Centre"]
+  P --> C["Citizen"]
+  P --> B["Business"]
+  G --> E["Employee"]
+```
+E-government connects the state with citizens (G2C), business (G2B), other offices (G2G) and staff (G2E).
+
+*Source (GfG): E-Governance — https://www.geeksforgeeks.org/computer-networks/e-governance/. All Bangladesh-specific facts (Smart Bangladesh, BCC year, a2i, e-GP, BREB, BPSC, health/education services, Bioscope, Pipilika) are not from GfG; they come from the question bank's answers and should be checked.*
+
+**Previous MCQ questions:**
+- **What is Smart Bangladesh?** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 29 (ET: BUET)]*
+- **What is pipilika form www.pipilika.com?** *[BREB Assistant General Manager (IT) 2016 compact it 253 (ET: N/A)]*
+- **Which one is government base procurement website in Bangladesh?** *[BREB Assistant General Manager (IT) 2016 compact it 254 (ET: N/A)]*
+
+**Previous Written questions:**
+- **BCC establishment year.** *[Bangladesh Computer Council (BCC) Post: AP/Technical Writer (TW), ANE Marks: 80; Date: 18 Oct 2025 [bitbox it book 238]]*
+- **ICT কার্যালয় কবে শুরু?** *[Bangladesh Computer Council (BCC) Post: AP/Technical Writer (TW), ANE Marks: 80; Date: 18 Oct 2025 [bitbox it book 238]]*
+- **১৪. বাংলাদেশের প্রথম ভিডিও লাইভ শেয়ারিং অ্যাপস কোনটি?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
+- **বর্তমান যুগ চতুর্থ শিল্প বিপ্লবের যুগ। BREB ও সেই যুগের সাথে তালমিলিয়ে চলছে, মানুষের দ্বারপ্রান্তে বিদ্যুৎ সেবা পৌছে দেওয়ার জন্য। BREB এর এমন ৫টি পরিকল্পনা বা উদ্যোগ লিখুন।** *[BREB Junior Assistant Manager (ICT) 2021 compact it 949 (ET: N/A)]*
+- **a) What is E-Government? How can E-Government be implemented through the vision of Digital Bangladesh?** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1031 (ET: N/A)]*
+- **b) List some factors that are needed to implement Digital Bangladesh.** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1031 (ET: N/A)]*
+- **c) Mention some government entities that have taken E-Government initiatives. What initiatives are taken by the Bangladesh Public Service Commission?** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1031 (ET: N/A)]*
+- **d) State the E-Government initiatives taken in health and education sectors of Bangladesh?** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1031 (ET: N/A)]*
+
+## 4th Industrial Revolution, AI, IoT, RFID, AR/VR, Quantum & Web 3.0 (3, 8)
+
+### Fourth Industrial Revolution (IR 4.0)
+- **Industrial revolutions:** 1st steam, 2nd electricity/mass production, 3rd computers/automation, **4th = smart, connected systems** (AI, IoT, big data, robotics, cloud, blockchain).
+- **IR 4.0 components (written):** **AI/ML, IoT, big data/analytics, cloud computing, robotics/automation, 3D printing, blockchain, 5G, AR/VR, cyber security.** (Component list is the bank answer + GfG trends page; a definition line is the writer's.)
+- **Four lines on IR 4.0:** it joins the physical, digital and biological worlds; machines talk to each other and to people; work becomes smart and automated; jobs change, skills like coding and data become key.
+
+### AI and automation in banking (written)
+- **Impact:** chatbots, fraud detection, credit scoring, faster loan checks, personalised service, lower cost. **Risks:** job change, bias, cyber risk, privacy.
+- **Strategies for banks:** train staff, invest in secure data systems, start with small AI pilots, follow central-bank rules, protect customer data. (bank answer summary)
+
+### Internet of Things (IoT)
+- **IoT** = physical objects with **sensors, software and network links** that share data over the internet **without human action**.
+- **Steps:** sensors collect → network sends → cloud/edge processes → **actuators** act → user watches on an app.
+- **4 layers:** perception (sensors, actuators, **RFID/NFC**) → network → processing → application.
+- **Uses:** smart home, smart city, health wearables, farms, factories, logistics. **Risks:** security, privacy, standards.
+
+### RFID (written)
+- **RFID** identifies objects by **radio waves** without contact or line of sight. **3 parts:** **tag** (chip + antenna), **reader**, **back-end database**.
+- **Working:** reader sends radio signal → tag powers up and replies with its ID → reader passes ID to system → system looks up details.
+- **Uses:** supply chain (track goods) and **toll collection** (tag on vehicle is read at the gate, account charged automatically). (Use cases are from the bank's answer.)
+
+### Virtual Reality (VR) and Augmented Reality (AR)
+| Point | VR | AR |
+|---|---|---|
+| Idea | Fully **virtual** world | **Digital layer on real** world |
+| Image type | **Three-dimensional** (MCQ) | Overlay of images/data |
+| Device | VR headset | Phone, smart glasses (HoloLens) |
+| Example | VR games, training | Pokémon GO, IKEA app |
+- MCQ: **AR = Augmented Reality**. VR image = 3D.
+- **How AR works:** camera + computer vision + tracking place digital objects in your view.
+
+### Quantum computing
+- Uses **qubits** which can be **0, 1 or both (superposition)** and can be **entangled**.
+- **Importance:** very fast for some problems — **drug design, cryptography breaking, optimisation, chemistry**.
+- **Disadvantages:** **noise/decoherence**, hard to scale, error correction, high cost, extreme cooling.
+| | Classical | Quantum |
+|---|---|---|
+| Unit | Bit (0/1) | Qubit |
+| Superposition | No | Yes |
+| Entanglement | No | Yes |
+- **Molecular-scale computer:** **DNA / molecular computer** (Leonard Adleman, 1994) (bank answer, not from GfG).
+
+### Web 3.0 (written)
+- **Web 3.0** = decentralised web built on **blockchain**, smart contracts and AI; users **own** their data; no middlemen. Web 1.0 read-only; Web 2.0 read-write (social media); Web 3.0 read-write-**own**.
+
+### Disruptive technology (MCQ)
+- 3D printing, IoT and robotics are disruptive; an **executive dashboard** is not.
+
+```mermaid
+flowchart TD
+  IR["Industry 4.0"] --> AI["AI / ML"]
+  IR --> IOT["IoT + RFID"]
+  IR --> BD["Big data + Cloud"]
+  IR --> RB["Robotics + 3D printing"]
+  IR --> BC["Blockchain + Web 3.0"]
+```
+Industry 4.0 is a bundle of smart technologies that work together.
+
+*Source (GfG): Introduction to IoT; Introduction to Quantum Computing; Difference Between Web 1.0, Web 2.0 and Web 3.0; Immersive technologies – Augmented Reality; Top 25 New Technology Trends — https://www.geeksforgeeks.org/computer-networks/introduction-to-internet-of-things-iot-set-1/ ; https://www.geeksforgeeks.org/blogs/introduction-quantum-computing/ ; https://www.geeksforgeeks.org/blogs/web-1-0-web-2-0-and-web-3-0-with-their-difference/ ; https://geeksforgeeks.org/immersive-technologies-augmented-reality ; https://www.geeksforgeeks.org/blogs/top-new-technology-trends/. GfG has no direct page on the 4th Industrial Revolution (search returned unrelated results); the IR 4.0 lines, AI-in-banking points, RFID tag/reader steps, DNA computer and disruptive-technology answer are not from GfG.*
+
+**Previous MCQ questions:**
+- **Which one is not an example of disruptive technology?** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 238 (ET: N/A)]*
+- **AR refers to which of the following environment—** *[Combined Bank Senior Officer (IT) 2018 compact it 223 (ET: DU)]*
+- **What kind of image is created in virtual reality?** *[BREB Assistant General Manager (IT) 2016 compact it 255 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Web 3.0 কোন প্রযুক্তির সঙ্গে সম্পর্কিত?** *[Bangladesh Computer Council (BCC) Post: AP/Technical Writer (TW), ANE Marks: 80; Date: 18 Oct 2025 [bitbox it book 239]]*
+- **Discuss the impact of Artificial Intelligence and Automation on the banking sector of Bangladesh. What strategies should financial institutions adopt to balance technological advancement and employment?** [SO IT 25-07-2026]
+- **(ক) IR 4.0 বলতে কি বুঝায়? IR 4.0 এর গুরুত্বপূর্ণ উপাদানগুলো লিখুন।** *[BPSC Assistant Programmer (ICT Ministry) 2021 compact it 766 (ET: N/A)]*
+- **৯. চতুর্থ শিল্প বিপ্লব কি? ইহার সম্পর্কে ৪ লাইন লিখুন।** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 943 (ET: N/A)]*
+- **RFID has huge applications in business, especially in supply chain management and toll collection system. Show the basic working principle of RFID in brief.** *[Sonali & Janata Bank Officer (IT) 2020 compact it 987-988 (ET: DU)]* *[Bangladesh Bank Recruitment Test 2020 (ET: N/A)]*
+- **কোয়ান্টাম কম্পিউটিং কি? এর গুরুত্ব এবং অসুবিধাগুলো কি কি? সংক্ষেপে আলোচনা করুন।** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
+- **What is the name of molecular scale computer?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1462 (ET: N/A)]*
+- **Virtual Reality বলতে কি বুঝায় ব্যাখ্যা করুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 826 (ET: N/A)]*
+
+## Application Software & Productivity Tools (Word, Excel, DTP, Graphics) (1, 7)
+
+### Common application software
+| Type | Examples |
+|---|---|
+| Word processor | MS Word |
+| Spreadsheet | **MS Excel**, Google Sheets, LibreOffice Calc |
+| Presentation | PowerPoint |
+| Accounting | Tally, spreadsheet (MCQ/written: use a **spreadsheet** for calculations/accounts) |
+| DTP | Adobe PageMaker/InDesign, MS Publisher |
+| Graphics | **Adobe Photoshop, Illustrator, CorelDRAW, GIMP** |
+
+### Spreadsheet basics
+- A **worksheet** is a **grid of rows and columns**; the box where a row meets a column is a **cell** (written: "the many-boxed table in a spreadsheet is called a **worksheet**"). Bangla term: ঘরবিশিষ্ট ছক = worksheet; each box = cell.
+- Excel worksheet has **1,048,576 rows** and **16,384 columns (A to XFD)**. Cell address = column + row (B3). **Formula bar** shows the cell content; **Name box** shows the address.
+- Common functions: `SUM`, `AVERAGE`, `COUNT`, `MAX`, `MIN`, `TODAY`.
+- **IF function:** `=IF(condition, value_if_true, value_if_false)`.
+  - Example for the written question (take A1, B1, C1 and put the result in D1). Here the rule is chosen by the writer, **not from GfG:** `=IF(A1+B1>C1, A1+B1, C1)` in D1. If the exact rule is given in the exam, replace the condition.
+  - `AND`/`OR` inside IF: `=IF(AND(A2>90,B2>90),"A1 Grade","Fail")`.
+  - Nested IF: `=IF(B2>=60,"1st",IF(B2>=30,"2nd",IF(B2>=10,"3rd","Fail")))`.
+- **Macro** = recorded steps to repeat a task; used in Word/Excel for **automation and time saving** (fill-in-the-blank answer). **Run command to open Word:** press `Win+R`, type `winword`, press Enter (not from GfG).
+
+### Desktop publishing (DTP)
+- DTP software lays out **text, graphics, headlines and photos** on pages for print or screen. MCQ: "laying out a document with text, graphics, headlines and photographs" = **Desktop Publishing**.
+- Features: page layout, columns, headers/footers, WYSIWYG. Types: layout based (InDesign, Publisher) and graphics based (Photoshop).
+- **Advantages:** saves time and cost, better look. **Disadvantages:** costly, needs skill.
+
+### Graphics software (written: four names)
+- Raster (pixels): **Photoshop, GIMP**. Vector (lines/shapes): **Illustrator, CorelDRAW, Inkscape**. Others: 3D – Maya/3ds Max; video – Premiere.
+- **Vector** images do not lose quality when scaled; **raster** do.
+
+### Bangla email software (written)
+- Emails in Bangla are typed with a Bangla keyboard/font such as **Bijoy** or **Avro** (Avro Keyboard) inside any email client/webmail (not from GfG). Avro is free; Bijoy is the older standard.
+
+### LOGO (written)
+- **LOGO** is a **programming language** (turtle graphics) used to teach children programming. (not from GfG)
+
+```mermaid
+flowchart LR
+  A["Application software"] --> W["Word processor"]
+  A --> X["Spreadsheet"]
+  A --> D["DTP"]
+  A --> G["Graphics: raster + vector"]
+```
+Pick the right tool: text (Word), numbers (Excel), page layout (DTP), pictures (graphics).
+
+*Source (GfG): Introduction to Excel Spreadsheet; Excel IF function With Examples; Desktop Publishing Software (DTP); What is Graphics Software — https://www.geeksforgeeks.org/excel/introduction-to-excel-spreadsheet/ ; https://www.geeksforgeeks.org/excel/excel-if-function-with-examples/ ; https://www.geeksforgeeks.org/desktop-publishing-software-dtp/ ; https://www.geeksforgeeks.org/computer-graphics/what-is-graphics-software/. The D1 formula, Win+R method, Bangla email software note and LOGO note are not from GfG. The DTP page did not name specific DTP products (PageMaker/InDesign/Publisher are from search-result text).*
+
+**Previous MCQ questions:**
+- **The process of laying out a document with text, graphics, headlines and photographs is involved in:** *[BPSC Assistant Maintenance Engineer 2019 compact it 194 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Computer এ হিসাব কার্যক্রম করার জন্য কোন Software টি ব্যবহৃত হয়?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
+- **Spreed sheet program এ অসংখ্য ঘর বিশিষ্ট ছককে কি বলে?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
+- **LOGO কি ধরনের প্রোগ্রাম?** *[DMLC Assistant Teacher (ICT) 2021 compact it 826 (ET: N/A)]*
+- **MS-Excell এর IF Function ব্যবহার করে A1, B1, C1 থেকে ডাটা বের করে D1 এর মধ্যে রাখার ফাংশন লিখ।** *[PGCB Sub-Assistant Engineer (CSE) 30.09.2021 compact it 867 (ET: BUET)]*
+- **১৫. বাংলায় ই-মেইল করার সফটওয়্যারের নাম কি?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
+- **Graphics Design এর চারটি Software এর নাম লিখ।** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 944 (ET: N/A)]*
+- **Fill in the blank: (i) Run command to MS word open করবেন কিভাবে _____? (ii) MS Word, Excel, Spreadsheet Macro ব্যবহার করা হয় _____ সুবিধার জন্য। (iii) Spreadsheet এর একেকটা ঘরকে _____ বলে? (iv) Storage device এর মূল folder এর নাম _____? (v) Database এর data file গুলোর তালিকাকে _____ বলা হয়?** *[DPDC ( Technical part) JAM (ICT) 2020 compact it 975 (ET: BUET)]*
+
+## Hardware Performance, Troubleshooting & Maintenance (5, 2)
+
+### Factors that affect processing speed (written)
+| Factor | Why |
+|---|---|
+| **Processor (CPU) speed & cores** | More GHz/cores = more instructions per second |
+| **RAM size and speed** | Less swapping to disk |
+| **Cache** | Fast access to frequent data |
+| **Storage type** | SSD is much faster than HDD |
+| **Graphics card / GPU** | Graphics and video work |
+| **Software and background programs** | Too many startup apps slow the PC |
+| **Heat** | Overheating makes CPU slow itself down |
+- **Formulas (GfG):** Performance = 1 / Execution time; Execution time = Instruction count × CPI ÷ clock rate.
+- **Improve performance:** delete temporary files, run Disk Cleanup, disable startup apps, uninstall unused programs, **add RAM**, **replace HDD with SSD**.
+
+### Laptop overheating (written)
+- **Causes:** blocked vents, dust, blocked fan, soft surfaces (bed), heavy apps, old thermal paste. Best temperature range ~10–35 °C.
+- **Fixes:** use on a **hard flat surface** or cooling pad, **clean vents and fan**, close heavy programs (Task Manager, Ctrl+Shift+Esc), disable startup apps, lower power settings, keep drivers/BIOS updated. If hardware fault → technician.
+
+### Troubleshooting (MCQ answers)
+| Situation | First step |
+|---|---|
+| Faulty monitor | **Check its connections** (cable/power) |
+| No beep at start-up | Check the **power supply** |
+| Protect hard-drive data | **Regular backup** |
+| "Simplifying PC configuration" | Disabling some drivers/unneeded items |
+| Environmental recycling | **Toner cartridges** are easiest to recycle |
+
+### Backup basics
+- Keep copies on **another device or cloud**. **3-2-1 rule:** 3 copies, 2 media types, 1 off-site. (not from GfG)
+- **Good practices:** antivirus, surge protector/UPS, safe shutdown, regular cleaning.
+
+```mermaid
+flowchart LR
+  S["Slow / hot PC"] --> C["Check software: startup apps, temp files"]
+  C --> H["Check hardware: dust, fan, RAM"]
+  H --> U["Upgrade: RAM / SSD"]
+  U --> B["Backup regularly"]
+```
+Fix software first, then hardware. Always back up before big changes.
+
+*Source (GfG): How to Improve Performance of PC/Laptop; How to Keep Your PC Cool; Performance of Computer in Computer Organization — https://www.geeksforgeeks.org/how-to-improve-performance-of-pc-laptop/ ; https://www.geeksforgeeks.org/techtips/10-ways-to-keep-your-pc-cool/ ; https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-performance-of-computer/. The troubleshooting MCQ answers and the 3-2-1 rule (this page) are not from GfG.*
+
+**Previous MCQ questions:**
+- **What is the best way to protect your hard drive data?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*
+- **Which would you do first when troubleshooting a faulty monitor?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)]*
+- **Most PCs give a single beep on boot up to indicate that the hardware is ok. If you do not get any beep, then what will be the first thing to check?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 131 (ET: N/A)]*
+- **Which is the easiest component to environmentally recycle?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 218 (ET: N/A)]*
+- **Simplifying the PC configuration means ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 271 (ET: N/A)]*
+
+**Previous Written questions:**
+- **(d) Mention and discuss some fectors that affect the processing speed a computer.** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1024-1025 (ET: N/A)]*
+- **How to solve laptop overheating problem?** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1034 (ET: BUET)]*
+
+## E-Commerce, E-Business & F-Commerce (0, 7)
+
+### E-commerce
+- **E-commerce** = buying and selling goods and services **over the internet** using electronic platforms and digital payment.
+- **Features:** product catalogue, shopping cart, payment processing, shipping/order tracking, customer accounts, analytics, mobile design.
+
+### Types (models)
+| Type | Between | Example |
+|---|---|---|
+| **B2B** | Business ↔ Business (~80% of transactions) | Supplier to manufacturer |
+| **B2C** | Business → Consumer | Daraz, Amazon |
+| **C2C** | Consumer ↔ Consumer | OLX, eBay, Bikroy |
+| **C2B** | Consumer → Business | Freelancers |
+| **B2G / G2B / G2C** | Business/Government/Citizen | e-tender, licences |
+| **Intra-B** | Inside a firm (intranet) | HR, inventory |
+- **Four e-commerce sites (written; Bangladesh):** Daraz, Chaldal, Rokomari, Pickaboo (also Bikroy, AjkerDeal); international: Amazon, eBay, Alibaba. (site names are bank answers, not from GfG.)
+
+### Advantages / disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| 24/7 access, no distance limit | Security threats, fraud, phishing |
+| Lower cost than shops | Cannot touch/inspect product |
+| Many payment options | Needs internet |
+| Digital records | Late/wrong delivery |
+
+### E-commerce vs e-business (written)
+| Point | E-commerce | E-business |
+|---|---|---|
+| Scope | Buying/selling online | **All** business work online (buy/sell + inventory, HR, accounting, production) |
+| Network | Internet | Internet + intranet + extranet |
+| Parties | Customers | Customers, employees, partners |
+- **Self-service strategy to increase market share:** customers search, order, pay and track by themselves 24/7, so the business needs fewer staff, serves more customers, cuts cost and can lower price. (not from GfG)
+
+### F-commerce (written)
+- **F-commerce** = selling through **Facebook** pages/groups/Messenger; **e-commerce** = own website or marketplace app.
+| Point | E-commerce | F-commerce |
+|---|---|---|
+| Platform | Website/app | Facebook pages, groups |
+| Payment | Online gateways | Often cash on delivery, bKash |
+| Set-up | Costly | Very cheap, quick |
+| Trust | Formal policies | Depends on seller reviews |
+- **Social impact of women-run F-commerce:** more **income and independence** for women, work from home, **entrepreneurship**, lower poverty, better family decision power; risks: fraud complaints, weak legal protection. (not from GfG)
+
+### Business planning: traditional vs "sense and respond" (written)
+- **Traditional:** make a forecast, produce in bulk, push to market ("make and sell"). **Sense and respond:** watch real customer demand and respond fast ("sense and respond") using online data. (not from GfG)
+
+### Internet in business, legacy systems, intranet (written)
+- **Advantages of internet:** global market, low cost communication, online sales, faster service, online recruitment, information research.
+- **Legacy system in an intranet:** the old system is wrapped with an interface (gateway/API/web front end) so users reach its data from the **company intranet** through a browser. (not from GfG)
+
+```mermaid
+flowchart LR
+  C["Customer"] --> W["Website / App / Facebook page"]
+  W --> P["Payment gateway"]
+  P --> B["Bank"]
+  W --> D["Delivery"]
+  D --> C
+```
+The customer orders on a platform, pays through a gateway, and receives the goods.
+
+*Source (GfG): E-commerce; Types of E-commerce; Scope of e-Business (B2B | B2C | C2C | Intra B-Commerce) — https://www.geeksforgeeks.org/computer-networks/e-commerce/ ; https://www.geeksforgeeks.org/business-studies/types-of-e-commerce/ ; https://www.geeksforgeeks.org/business-studies/scope-of-e-business-b2b-commerce-b2c-commercec2c-commerceintra-b-commerce/. F-commerce, self-service, sense-and-respond, legacy/intranet and Bangladeshi site lists are not from GfG.*
+
+**Previous Written questions:**
+- **E-commerce ভিত্তিক ৪টি সাইটের নাম লিখুন?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
+- **E-commerce and F-commerce -এর মধ্যে পার্থক্য লিখুন। নারী গোষ্ঠী দ্বারা পরিচালিত F-Commerce -এর সামাজিক প্রভাব সম্বন্ধে লিখুন।** *[41th BCS 2021 compact it 883 (ET: N/A)]*
+- **(ii) E-Commerce কী? E-Commerce-এর প্রকারভেদ উল্লেখ করুন। Search engine কী? এর কয়েকটি উদাহরণ দিন।** *[BPSC Assistant Network Engineer 2020 compact it 956, 958 (ET: N/A)]*
+- **(a) Differentiate between e-commerce and e-business. How does e-commerce exploit self-serviced strategy to increase the market share?** *[BPSC Assistant Programmer (CSE) 2019 compact it 1127-1129 (ET: N/A)]*
+- **(b) Distinguish between traditional business planning assumption and today’s sense and response strategy.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1127-1129 (ET: N/A)]*
+- **(c) Write down the advantages of using internet in business organization. How is legacy system included in intranet of an organization?** *[BPSC Assistant Programmer (CSE) 2019 compact it 1127-1129 (ET: N/A)]*
+- **What is E-Commerce? What are the types of E-commerce?** *[NESCO Assistant Manager (MIS & ICT) 2018 compact it 1177 (ET: N/A)]*
+
+## Keyboard Shortcuts, Function Keys & User Interfaces (CLI vs GUI) (6, 1)
+
+### Function keys
+| Key | Windows / general | Word / Excel |
+|---|---|---|
+| **F1** | **Help** (MCQ answer, in all applications) | Help |
+| F2 | Rename | |
+| F3 | Search | |
+| F4 | **Alt+F4** closes app | |
+| F5 | Refresh | |
+| F7 | | Spell/grammar check (the "spell check" key) |
+| **F8** | Safe mode at boot | Press **3 times = selects a sentence** in Word (MCQ answer); once = extend selection, twice = word (Word feature; not on the GfG page) |
+| F11 | Full screen | |
+| F12 | | Save As |
+
+### Common shortcuts
+| Shortcut | Action |
+|---|---|
+| **Ctrl + C / V / X** | Copy / Paste / Cut |
+| **Ctrl + Z / Y** | Undo / Redo |
+| **Ctrl + W** | **Close current tab/window/document** (MCQ, asked twice) |
+| Ctrl + T | New browser tab |
+| Ctrl + Shift + T | Reopen closed tab |
+| Ctrl + Shift + N | Incognito window |
+| Ctrl + Shift + Esc | Task Manager |
+| Alt + Tab | Switch apps |
+| Win + D / Win + L | Show desktop / Lock PC |
+| **Delete** | **Deletes the character to the right of the cursor** (MCQ; Backspace deletes to the left) |
+- **Modifier keys:** **Shift, Ctrl, Alt** (and Windows/Command). They change what another key does (MCQ answer: Shift).
+- **Replace in Excel:** Ctrl + H (Find and Replace) (asked in the short questions; not on the GfG page).
+
+### User interfaces: CLI vs GUI
+- **CLI (Command Line Interface):** you **type text commands** in a terminal (Command Prompt, PowerShell, Bash). Examples: `dir`, `cd`, `copy`, `del`, `chkdsk`. Powerful for **servers, scripting and automation**.
+- **GUI (Graphical User Interface):** **windows, icons, menus, pointer (mouse)**. Easy for beginners.
+| Point | CLI | GUI |
+|---|---|---|
+| Input | Keyboard commands | Mouse + keyboard |
+| Ease | Must learn commands | Intuitive |
+| Resources | Low memory/CPU | More memory |
+| Speed (expert) | Faster | Slower |
+| Errors | Typing mistakes fail | Menus reduce mistakes |
+| Automation | Scripts, very good | Limited |
+| Example | Bash, cmd | Windows desktop |
+- **How CLI works:** you type a command → the **shell** reads it → runs the program → prints the result. Shell = program that lets you use the OS (Bash, PowerShell).
+- **Features:** command history, scripting, piping.
+- **How to open:** Windows: `Win+S`, type `cmd`; Linux: `Ctrl+Alt+T`; macOS: Terminal.
+
+```mermaid
+flowchart LR
+  U["User"] --> C["CLI: type commands"]
+  U --> G["GUI: click icons"]
+  C --> S["Shell"]
+  G --> S
+  S --> OS["Operating system"]
+```
+Both interfaces send your request to the operating system through a shell.
+
+*Source (GfG): What Are Function Keys (F1–F12); 500+ Keyboard Shortcuts List; Difference between CLI and GUI; Command Line Interface — https://www.geeksforgeeks.org/computer-organization-architecture/function-keys-on-keyboard/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer-shortcut-keys/ ; https://www.geeksforgeeks.org/operating-systems/difference-between-cli-and-gui/ ; https://www.geeksforgeeks.org/operating-systems/what-is-command-line-interface-cli/. The F8×3 Word behaviour, Delete key meaning and Ctrl+H are not from GfG.*
+
+**Previous MCQ questions:**
+- **Which one is the modifier key of the keyboard?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 159 (ET: N/A)]*
+- **Which one is used to close running document?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 218 (ET: N/A)]*
+- **Which of the following keyboard shortcuts is commonly used to close a tab in most web browsers?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 8 (ET: BIBM)]*
+- **Which operation dose F1 key perform for all types of application?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 20 (ET: BIBM)], [Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 160 (ET: N/A)]*
+- **কি-বোর্ডের Del বাটন চাপলে কি হয়?** *[BREB Assistant Programmer 2023 compact it 33 (ET: N/A)]*
+- **In the keyboard of a computer processing F8 Key for three times selects?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 125 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What is CLI?** *[DESCO Sub-Assistant Engineer 20.06.2025 compact it 1358 (ET: BUET)]*
+
+## ICT in Society: Copyright, Multimedia, GIS, Ergonomics & Viral Content (3, 3)
+
+### Copyright (written)
+- **Copyright** = legal right that gives the **creator** of an original work (book, music, film, **software**) the **exclusive right** to copy, share and adapt it for a limited time.
+- **Four IP rights:** **copyright, patent, trademark, trade secret.**
+- **Need (written):** protects creators' income, encourages new work, stops piracy/illegal copying, gives legal defence, supports the creative and software industry.
+- **Bangladesh:** Copyright Act 2000 (amended 2005); protection generally life of author + 60 years (bank answer, not from GfG; verify).
+
+### Multimedia (MCQ)
+- **Multimedia = graphics, text, sound, video and animation combined** (MCQ answer).
+- **Components:** text, graphics, audio (MP3, WAV, MIDI), video (15–30 frames/s), animation. **Linear** (no user control) vs **non-linear/interactive**.
+- Uses: education, entertainment, business, science, engineering.
+
+### GIS (MCQ)
+- **GIS** = Geographic Information System: collects, stores, analyses and **shows location (spatial) data**. **Components:** hardware, software (ArcGIS, QGIS), data (raster, vector), people, methods.
+- In mapping, the computer's main task is **data retrieving and drawing** (the bank's answer; storage and visualisation also matter).
+- Uses: urban planning, disaster management, agriculture, navigation.
+
+### Ergonomics (MCQ)
+- **Ergonomics = the study of how people work with tools/workspaces** so design fits the body and reduces strain. Computer workstation tips: monitor at eye level, adjustable chair, keyboard at elbow height, breaks. (GfG search result gave workstation ergonomics only in summary.)
+
+### Viral video (written)
+- A **viral video** spreads very fast across social media and messaging without paid push. Three advantages (bank answer): **huge free reach, low-cost marketing/brand awareness, community engagement** (also can spread a message or raise funds).
+- Why videos go viral: emotion, short hook, relatability, easy sharing, algorithm boost.
+
+### Post-COVID challenges and ICT (written; bank answer)
+- **Challenges:** job loss, learning loss, health system stress, small-business collapse, digital divide, mental health.
+- **ICT support:** online education, telemedicine, e-commerce, digital payment, remote work, e-government services, data-driven planning.
+
+```mermaid
+flowchart TD
+  I["ICT in society"] --> C["Copyright: protects creators"]
+  I --> M["Multimedia: mixed media"]
+  I --> G["GIS: map data"]
+  I --> E["Ergonomics: safe design"]
+  I --> V["Viral content"]
+```
+These are small but frequent ICT-awareness topics.
+
+*Source (GfG): Intellectual Property Rights; What is Multimedia; Geographical Information System (GIS) and its Components — https://www.geeksforgeeks.org/intellectual-property-rights/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/what-is-multimedia/ ; https://www.geeksforgeeks.org/social-science/geographical-information-system-gis-and-its-components/. For ergonomics only a GfG search-result summary was used (no fetched page). Bangladesh copyright law details, viral video and post-COVID points are from the question bank, not GfG.*
+
+**Previous MCQ questions:**
+- **Which one of the following process is the main task for the computer in mapping the geographical data?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*
+- **The study of the way people work with tools is called.** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 161 (ET: N/A)]*
+- **Information, a combination of graphics, text, sound, video and animation is called-** *[BPSC Assistant Maintenance Engineer 2019 compact it 194 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What do you mean by viral video? List three advantages of viral vedio.** *[BPSC (Ministry of Home Affairs) Assistant Engineer 17.05.2022 compact it 637 (ET: N/A)]*
+- **Describe in Bangali or English on the post COVID-19 social challenge that Bangladesh may can front end the way ICT can support to overcome them.** *[BTRC Assistant Director (Technical) 2021 compact it 809 (ET: IBA)]*
+- **Copyright আইন কি? এর প্রয়োজনীয়তা ব্যাখ্যা করুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 826 (ET: N/A)]*
+
+## Information Systems: MIS, DSS, TPS & ERP (0, 4)
+
+### What is an information system?
+- A set of **connected parts** (people, hardware, software, data, procedures) that **collect, process, store and share information** to support decisions.
+
+### Types
+| System | What it does | Users | Examples |
+|---|---|---|---|
+| **TPS** – Transaction Processing System | Records **daily transactions**, updates records | Operational staff | Billing, payroll, stock control |
+| **MIS** – Management Information System | Turns TPS data into **summary reports** | Middle managers | Sales reports, HR reports |
+| **DSS** – Decision Support System | Interactive tools and models for **semi-structured/unstructured** decisions | Analysts, managers | Financial planning, **bank loan management** |
+| **Expert system** | AI knowledge base + inference; acts like an expert | Specialists | Medical diagnosis |
+- MIS report types: summary, on-demand, ad-hoc, **exception** reports.
+
+### MIS vs DSS (exam table)
+| Parameter | MIS | DSS |
+|---|---|---|
+| Main task | Find information needs | Build tools for decision making |
+| Focus | **Efficiency** | **Effectiveness** |
+| Database | Corporate database | Special database |
+| Emphasis | Storage / reporting | **Manipulation / analysis** |
+| Use | **Control** | Planning, decision making |
+| Data access | Indirect | Direct for managers |
+| Built by | Vendors/IT specialists | Users (with specialists) |
+
+### TPS vs DSS (written)
+| Point | TPS | DSS |
+|---|---|---|
+| Purpose | Process routine transactions | Support decisions |
+| Data | Detailed, current | Analysed, historic + models |
+| Users | Clerks, operators | Managers/analysts |
+| Structure | Structured, repetitive | Semi/unstructured problems |
+| Output | Records, receipts | What-if results, forecasts |
+
+### Role of MIS in banking (written)
+- Gives managers **timely reports** on deposits, loans, defaults and branch performance; helps **risk control**, **regulatory reporting** (to central bank), customer analysis and budgeting; links branches through one database. (Banking role is the writer's application, not from GfG.)
+
+### ERP (Enterprise Resource Planning)
+- **ERP** = one integrated software for **finance, HR, supply chain, manufacturing, CRM and projects**, sharing one **central database**. Examples: SAP, Oracle, Microsoft Dynamics.
+- **Benefits:** less duplicate data, real-time information, lower IT cost, automation.
+- **ERP implementation challenges (written):**
+  - **High cost** and long time.
+  - **Complex customisation** (best ERP fits only ~80–85% of needs; gap analysis).
+  - **Change resistance** from staff; training needs.
+  - **Skill shortage**; integration with old systems.
+  - **Data security** risk from one central store; **vendor lock-in**.
+- **ERP vs CRM:** ERP joins internal processes; CRM manages customer contact.
+
+```mermaid
+flowchart TD
+  T["TPS: daily transactions"] --> M["MIS: reports"]
+  M --> D["DSS: analysis and models"]
+  D --> E["Executive decisions"]
+```
+Data flows upward: transactions become reports, then analysis, then decisions.
+
+*Source (GfG): Types Of Information System; Difference between MIS and DSS; Introduction to ERP; search summary for ERP implementation challenges — https://www.geeksforgeeks.org/types-of-information-system/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-management-information-system-mis-and-decision-support-system-dss/ ; https://www.geeksforgeeks.org/software-engineering/introduction-to-erp/ ; https://www.geeksforgeeks.org/software-engineering/erp-implementation-life-cycle/ (gap-analysis and 80–85% point from search summary, page not fetched). The TPS-vs-DSS table and banking role are the writer's own, not from GfG.*
+
+**Previous Written questions:**
+- **Comparison between MIS and DSS. What is the roles of MIS in Banking sector?** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 872 (ET: N/A)]*
+- **What is ERP? Write down the Implementation Challenges of ERP?** *[BREB Junior Assistant Manager (ICT) 2021 compact it 948 (ET: N/A)]*
+- **What is DSS? Write the difference between MIS and DSS.** *[NWPGCL Assistant Engineer (CSE) 2019 compact it 1152 (ET: RUET)]*
+- **Compare between TPS and DSS.** *[Sonali & Janata Bank Senior Officer (IT/ICT) 2018 compact it 1165-1166 (ET: N/A)]*
+
+## Digital Banking, Electronic Payment Systems & Banking Software (0, 4)
+
+### Digital / electronic banking
+- **E-banking** = banking through electronic channels instead of paper and branch visits.
+- **Types:** **internet/online banking, mobile banking, ATM, direct deposit, EFT (electronic funds transfer), electronic bill payment, online investing**; also cards, wallets, POS.
+
+### Digital vs traditional banking (written)
+| Point | Traditional | Digital |
+|---|---|---|
+| Access | Branch hours | 24/7 anywhere |
+| Cost | Higher | Lower per transaction |
+| Speed | Slow | Instant |
+| Paper | Much | Little |
+| Personal touch | High | Low |
+| Risk | Cash/branch | Cyber fraud, phishing |
+
+### How digital banking promotes financial inclusion
+- Reaches **rural/underserved people** without branches (mobile banking, agent banking), lets people with small balances open accounts, gives safe savings and payment tools, cuts travel cost, and brings women and small businesses into the formal system.
+
+### Electronic Payment System (EPS) (written)
+- **EPS** = moving money from **payer to payee electronically** without cash or cheque.
+- **Parties:** customer, merchant, **issuing bank**, **acquiring bank**, **payment gateway**.
+- **Flow of an online card payment:** customer pays on the merchant site → gateway collects details → sent to bank → bank checks balance and approves → merchant accepts → bank settles with the gateway and merchant → confirmation shown. (gateway steps: GfG)
+```
+Customer -> Merchant site -> Payment gateway -> Issuing bank
+   ^                                                |
+   +----------- approval / receipt <----------------+
+```
+- **Five types of EPS:** (1) **Credit/debit cards**, (2) **Mobile financial services / wallets** (bKash, Nagad, Rocket), (3) **Internet/net banking and EFT**, (4) **Payment gateways / online payment**, (5) **UPI/QR and POS**; also e-cheque, e-cash, ATM. (Bangladesh examples are not from GfG; UPI is a GfG example from India.)
+- **Security of gateways:** SSL/TLS, **PCI DSS**, tokenization, AVS, 3-D Secure.
+
+### Banking software and features (written)
+- **Software in Bangladesh (bank answer, not from GfG):** Flora Bank, Temenos T24, Finacle, Oracle FLEXCUBE, BankUltimus, local core-banking suites.
+- **Essential features:** security (encryption, MFA), high availability, real-time processing, audit trail, regulatory reporting, integration (ATM, POS, mobile), scalability, easy UI, backup/disaster recovery.
+- **Ten innovative uses of ICT in online banking (bank answer):** mobile app, QR payment, e-KYC, chatbot, biometric login, instant fund transfer, online loan application, card controls, AI fraud detection, open APIs/fintech.
+
+### Cashless payment types (GfG)
+- **Mobile banking, digital banking, payment gateways (PayPal, Paytm, RazorPay), UPI, digital wallets, Point of Sale (PoS).**
+
+```mermaid
+flowchart LR
+  C["Customer"] --> M["Merchant"]
+  M --> G["Payment gateway"]
+  G --> I["Issuing bank"]
+  I --> G
+  G --> A["Acquiring bank"]
+  A --> M
+```
+The gateway carries the request to the customer's bank and brings back approval.
+
+*Source (GfG): Electronic Banking (e-Banking); Payment Gateway; What is Cashless Payment System — https://www.geeksforgeeks.org/finance/electronic-banking-e-banking-types-features-advantages/ ; https://www.geeksforgeeks.org/blogs/payment-gateway/ ; https://www.geeksforgeeks.org/blogs/what-is-cashless-payment-system/. Bangladesh-specific software/EPS types and the ten ICT innovations come from the question bank, not GfG.*
+
+**Previous Written questions:**
+- **Describe the transformative power of ICT with ten innovative applications for the online banking system.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 304 (ET: BIBM)]*
+- **Make a list of banking software used in Bangladesh. List the essential features for successful Banking Software and Apps.** *[Sonali & Janata Bank Officer (IT) 2020 compact it 986-987 (ET: DU)]* *[Bangladesh Bank Recruitment Test 2020 (ET: N/A)]*
+- **What is digital banking and how does it differ from traditional banking? How can digital banking promote financial inclusion?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 554 (ET: BIBM)]*
+- **(a) Define Electronic Payment System (EPS) with necessary diagram. Name 5 types of EPS.** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 486 (ET: N/A)]*
+
+## Operating System: Functions & Types (0, 0)
+
+**Why it may come in exams:** Software-types questions already ask "which is an OS?" and "most used OS". The next natural question is "what does an OS do?" and "types of OS".
+
+### What is an OS?
+- Software that sits **between the user/apps and the hardware** and manages resources. Examples: Windows, Linux, macOS, Android.
+
+### Functions
+| Function | What it does |
+|---|---|
+| **Process management** | Create, schedule (Round Robin, Priority), stop programs; handle deadlock |
+| **Memory management** | Allocate/free RAM, protect programs, **virtual memory** |
+| **File management** | Create, read, write, delete files; folders; permissions |
+| **Device management** | Drivers, buffering, **spooling** (print queue) |
+| **Security/protection** | Login (authentication), access control |
+| Others | Performance monitoring, error logging, job accounting |
+
+### Types
+| Type | Idea | Example |
+|---|---|---|
+| **Batch** | Jobs grouped, run without user | Payroll, billing |
+| **Multiprogramming** | Many programs in memory to keep CPU busy | Banking servers |
+| **Time-sharing (multitasking)** | Each task gets a small **time slice** | Windows, Unix |
+| **Multiprocessing** | Two or more CPUs | Linux, macOS |
+| **Distributed** | Many computers act as one | LOCUS, Amoeba |
+| **Network OS** | Server manages users/files | Windows Server |
+| **Real-time** | Strict time limits (hard/soft) | Robots, medical imaging |
+| **Mobile** | Phones, touch | Android, iOS |
+
+```mermaid
+flowchart TD
+  U["User + Apps"] --> OS["Operating System"]
+  OS --> P["Process"]
+  OS --> M["Memory"]
+  OS --> F["Files"]
+  OS --> D["Devices"]
+  OS --> H["Hardware"]
+```
+The OS is the manager of the computer. Every request goes through it.
+
+*Source (GfG): Functions of Operating System; Types of Operating Systems; Introduction to Operating System (search summary) — https://www.geeksforgeeks.org/operating-systems/functions-of-operating-system/ ; https://www.geeksforgeeks.org/operating-systems/types-of-operating-systems/*
+
+## Number Systems & Conversions (Binary, Octal, Decimal, Hexadecimal) (0, 0)
+
+**Why it may come in exams:** One written item asks "(11111110)₂ = ?" and others ask data units and character codes. Number-system conversion is the standard next question.
+
+### The four systems
+| System | Base | Digits |
+|---|---|---|
+| Binary | 2 | 0, 1 |
+| Octal | 8 | 0–7 |
+| Decimal | 10 | 0–9 |
+| Hexadecimal | 16 | 0–9, A–F |
+
+### Conversion methods
+| From → To | Method |
+|---|---|
+| **Decimal → Binary** | Divide by 2, write remainders, read **bottom to top**. Fraction: multiply by 2, take integer part. |
+| **Binary → Decimal** | Multiply each bit by 2ⁿ (from right, n = 0) and add. |
+| **Decimal → Octal / Hex** | Divide by 8 / 16, read remainders bottom to top |
+| **Binary → Octal** | Group bits in **3s** from the right |
+| **Binary → Hex** | Group bits in **4s** from the right |
+| **Octal / Hex → Binary** | Replace each digit by 3 / 4 bits |
+
+### Worked examples (GfG)
+- (10.25)₁₀ = (1010.01)₂ = (12.2)₈ = (A.4)₁₆.
+- (1010.01)₂ → 8 + 2 + 0.25 = **10.25**.
+- (111101101)₂ → 111 101 101 = **(755)₈**.
+- (1111011011)₂ → 0011 1101 1011 = **(3DB)₁₆**.
+- **(3A)₁₆** = 0011 1010.
+- Quick check: **(11111110)₂ = 128+64+32+16+8+4+2 = 254** (worked by the writer, not from GfG).
+
+### Hex ↔ binary table
+| Hex | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bin | 0000 | 0001 | 0010 | 0011 | 0100 | 0101 | 0110 | 0111 | 1000 | 1001 | 1010 | 1011 | 1100 | 1101 | 1110 | 1111 |
+
+```mermaid
+flowchart LR
+  D["Decimal"] -->|divide by 2| B["Binary"]
+  B -->|group 3 bits| O["Octal"]
+  B -->|group 4 bits| H["Hexadecimal"]
+  B -->|multiply by powers of 2| D
+```
+Binary is the base language. Octal and hex are short forms of it.
+
+*Source (GfG): Base Conversions for Number System — https://www.geeksforgeeks.org/digital-logic/number-system-and-base-conversions/. The 254 check is the writer's own.*
+
+## Computer Virus, Malware & Antivirus (0, 0)
+
+**Why it may come in exams:** "Full form of VIRUS" and "What is malware?" were asked in the chapter. Types of virus and protection are the natural follow-ups.
+
+### Virus
+- A **virus** is malicious software that **copies itself by attaching to other programs/files** and spreads when the file is run.
+- **Damage:** deletes/corrupts files, slows the PC, steals keystrokes, uses memory and bandwidth.
+- **Spread by:** email attachments, pirated software, free downloads, infected USB/websites.
+
+### Types of virus
+| Type | Note |
+|---|---|
+| Boot sector | Infects the start-up sector |
+| File virus | Attaches to program files |
+| Macro virus | Hides in Word/Excel macros |
+| Email virus | Runs via attachment |
+| Polymorphic | Changes form to avoid detection |
+| Stealth, encrypted, multipartite, resident, direct-action, browser hijacker | Other types |
+
+### Malware types
+| Malware | What it does |
+|---|---|
+| **Virus** | Copies itself into files |
+| **Worm** | Spreads by itself over a network |
+| **Trojan** | Fake useful program that opens a back door |
+| **Ransomware** | Locks files and asks for money (WannaCry) |
+| **Spyware** | Secretly watches you |
+| **Adware** | Unwanted ads |
+| **Botnet** | Network of hijacked machines |
+- **Malware** = any harmful software. Virus is one kind of malware.
+- Famous: Morris worm 1988, ILOVEYOU 2000, Stuxnet 2010, WannaCry 2017.
+
+### Protection
+- Install and update **antivirus**; update OS; do not open unknown attachments; strong passwords; **backups**; download from official sites; disable auto-run on USB.
+- **Antivirus** scans files against a database of known malware and blocks/removes them.
+
+```mermaid
+flowchart TD
+  M["Malware"] --> V["Virus"]
+  M --> W["Worm"]
+  M --> T["Trojan"]
+  M --> R["Ransomware"]
+  M --> S["Spyware / Adware"]
+```
+Virus is only one member of the malware family.
+
+*Source (GfG): What is a Computer Virus; Malware and its Types — https://www.geeksforgeeks.org/ethical-hacking/what-is-a-computer-virus/ ; https://www.geeksforgeeks.org/ethical-hacking/malware-and-its-types/*
+
+## Cache Memory & Memory Hierarchy (0, 0)
+
+**Why it may come in exams:** Memory questions (RAM, ROM, registers) already appear. Cache and the hierarchy come next; "LRU" appears in the acronym list.
+
+### Cache memory
+- A **small, very fast memory between the CPU and RAM** that keeps copies of **frequently used data**.
+- Works because of **locality**: **temporal** (recently used data is used again) and **spatial** (nearby data is used next).
+- **Levels:** L1 (in CPU, fastest, smallest), L2, L3.
+
+### Hierarchy
+| Level | Memory | Speed | Size |
+|---|---|---|---|
+| 1 | Registers | Fastest | Smallest |
+| 2 | Cache | Very fast | Small |
+| 3 | RAM | Fast | Medium |
+| 4 | Disk/SSD | Slow | Large |
+
+### Hit and miss
+- **Hit:** data found in cache. **Miss:** not found; fetch from RAM.
+- **Hit ratio = hits ÷ (hits + misses)**; **miss ratio = 1 − hit ratio.**
+- Example: 90 hits, 10 misses → hit ratio 0.9.
+
+### Mapping
+| Method | Idea |
+|---|---|
+| **Direct** | Each memory block has **one fixed** cache line: line = block mod lines |
+| **Fully associative** | Block can go **anywhere**; search all tags |
+| **Set associative** | Block goes to a **set**; any line inside the set |
+- Replacement: **LRU** (Least Recently Used) removes the block unused for longest.
+- **Advantages:** faster than RAM, lower access time. **Disadvantages:** costly, small, volatile.
+
+```mermaid
+flowchart LR
+  CPU["CPU"] --> C["Cache"]
+  C -->|hit| CPU
+  C -->|miss| RAM["RAM"]
+  RAM --> C
+```
+The CPU checks cache first. If the data is missing, it is fetched from RAM and kept in cache.
+
+*Source (GfG): Cache Memory in Computer Organization; Computer Memory — https://www.geeksforgeeks.org/computer-organization-architecture/cache-memory-in-computer-organization/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/. The numeric hit-ratio example is the writer's own.*
+
+## RAID (Redundant Array of Independent Disks) (0, 0)
+
+**Why it may come in exams:** "RAID" is asked as an acronym (W15, W46) and in server questions. RAID levels are the normal next question.
+
+### Idea
+- **RAID** joins **several disks** as one to get **speed, safety or both**.
+- Techniques: **striping** (split data across disks), **mirroring** (copy), **parity** (extra data to rebuild lost disk).
+
+### Levels
+| Level | Method | Fault tolerance | Usable capacity | Min disks |
+|---|---|---|---|---|
+| **RAID 0** | Striping | **None** | N × B (all) | 2 |
+| **RAID 1** | Mirroring | Up to N/2 | 50% | 2 |
+| RAID 3/4 | Striping + dedicated parity | 1 disk | (N−1) × B | 3 |
+| **RAID 5** | Striping + **distributed parity** | **1 disk** | (N−1) × B | 3 |
+| RAID 6 | Double parity | 2 disks | (N−2) × B | 4 |
+| **RAID 10** | Mirror + stripe | 1 per pair | 50% | 4 |
+- **RAID 0:** fastest but one failure loses everything. **RAID 1:** safe but half the space. **RAID 5:** good balance. **RAID 10:** speed + safety, costly (databases).
+- **Controllers:** hardware, software, firmware ("fake RAID").
+- Parity uses **XOR**.
+
+```mermaid
+flowchart TD
+  R["RAID"] --> S["Striping: RAID 0"]
+  R --> M["Mirroring: RAID 1"]
+  R --> P["Parity: RAID 5, 6"]
+  R --> N["Nested: RAID 10, 50"]
+```
+More redundancy means less usable space and more safety.
+
+*Source (GfG): RAID (Redundant Arrays of Independent Disks) — https://www.geeksforgeeks.org/dbms/raid-redundant-arrays-of-independent-disks/*
+
+## File Systems (FAT32, exFAT, NTFS) & File Management (0, 0)
+
+**Why it may come in exams:** "NTFS" full form is asked, and file extensions/formats appear in MCQs. File systems are the next step.
+
+### What is a file system?
+- The method an OS uses to **name, store and find files** on a disk.
+
+### Comparison
+| Point | **FAT32** | **exFAT** | **NTFS** |
+|---|---|---|---|
+| Year | 1996 | 2006 | 1993 (Windows NT) |
+| Max file size | **4 GB** | Very large (no practical limit) | Very large |
+| Security / permissions | No | Basic | **Yes** (permissions, encryption) |
+| Journaling | No | No | **Yes** (recovery) |
+| Compatibility | Almost everything | Good | Windows best; macOS read-only |
+| Use | Small USB, SD cards, cameras | Large USB/SD (>32 GB) | Windows system drives |
+- **NTFS = New Technology File System** (default since Windows XP).
+- **Other terms:** file extension (.txt, .jpg), folder/directory, file attributes, path.
+
+```mermaid
+flowchart LR
+  A["Old / small drives"] --> F["FAT32"]
+  F --> E["exFAT: big files, portable"]
+  F --> N["NTFS: secure, Windows"]
+```
+Pick FAT32 for maximum compatibility, exFAT for big portable files, NTFS for Windows security.
+
+*Source (GfG): Difference Between FAT32, exFAT, and NTFS File System — https://www.geeksforgeeks.org/blogs/difference-between-fat32-exfat-and-ntfs-file-system/*
+
+## Computer Network Basics: PAN, LAN, MAN, WAN & Topologies (0, 0)
+
+**Why it may come in exams:** Network-style items (topologies, layers, IP class) appear in this chapter even though they belong to another subject; basic network types are a common short question.
+
+### Types by size
+| Type | Range | Note |
+|---|---|---|
+| **PAN** | < 10 m | Bluetooth, phone ↔ earbuds |
+| **LAN** | up to ~2 km | Home, office, school; fast, cheap |
+| **MAN** | 5–50 km | City; can act as ISP |
+| **WAN** | > 50 km | Countries; the **Internet** is a WAN |
+- LAN uses switches/routers; WAN uses telephone lines, radio, satellite.
+
+### Topologies
+| Topology | Shape | Note |
+|---|---|---|
+| **Bus** | One backbone cable | Cheap; backbone failure stops all |
+| **Star** | All to a central switch | Easy; centre fails = all down |
+| **Ring** | Each to 2 neighbours | Token passing |
+| **Mesh** | Many links between nodes | Reliable, costly |
+| **Tree** | Star + bus hierarchy | Scalable |
+| **Hybrid** | Mix | Large networks |
+
+```mermaid
+flowchart TD
+  S["Switch"] --> A["PC 1"]
+  S --> B["PC 2"]
+  S --> C["PC 3"]
+  S --> D["Printer"]
+```
+This is a star topology: every device connects to one central switch.
+
+*Source (GfG): Types of Network – PAN, LAN, WAN and MAN; Types of Network Topology — https://www.geeksforgeeks.org/computer-networks/types-of-area-networks-lan-man-and-wan/ ; https://www.geeksforgeeks.org/computer-networks/types-of-network-topology/. The topology page had no advantages/disadvantages list; the short remarks are the writer's.*
+
+## Digital Signature, Certificate & Basic Encryption (0, 0)
+
+**Why it may come in exams:** "Plaintext" and "Digital Signature" appeared in short-note questions in this chapter.
+
+### Encryption basics
+- **Plaintext:** readable original message. **Ciphertext:** scrambled message. **Encryption** makes ciphertext; **decryption** reverses it.
+- **Symmetric:** **same key** both ways; fast. **Asymmetric:** **public + private key**.
+
+### Digital signature
+- Proves **authenticity, integrity and non-repudiation** of a message.
+- **Steps:**
+  1. Sender makes a **hash (message digest)** of the message.
+  2. Sender **encrypts the digest with the private key** → this is the signature.
+  3. Message + signature are sent.
+  4. Receiver **decrypts the signature with the public key** and makes a new hash.
+  5. If both hashes match → genuine and unchanged.
+- Only the **hash** is encrypted because it is short and fast.
+
+### Digital certificate
+- An electronic ID issued by a **Certificate Authority (CA)** that binds a **public key** to a person/site (standard **X.509**). Contains name, serial number, validity, public key, CA signature.
+
+| Point | Digital signature | Digital certificate |
+|---|---|---|
+| Purpose | Verify a message | Verify an identity |
+| Made by | Sender (private key) | CA |
+| Standard | DSS | X.509 |
+
+```mermaid
+flowchart LR
+  M["Message"] --> H["Hash"]
+  H --> E["Encrypt with private key"]
+  E --> S["Signature"]
+  S --> V["Verify with public key"]
+```
+The signature is a hash locked with the private key. Anyone with the public key can check it.
+
+*Source (GfG): Digital Signatures and Certificates — https://www.geeksforgeeks.org/computer-networks/digital-signatures-certificates/*
+
+## Big Data (0, 0)
+
+**Why it may come in exams:** Data vs information, databases and blockchain are already in the chapter. "What is big data? 5 V's" is a very common IT-exam short question.
+
+### What is Big Data?
+- Data that is **too large, fast and varied** for normal tools. Types: **structured** (tables), **semi-structured** (JSON, XML), **unstructured** (text, images, video).
+
+### 5 V's
+| V | Meaning |
+|---|---|
+| **Volume** | Huge size (TB → PB) |
+| **Velocity** | Speed of creation and processing |
+| **Variety** | Many formats |
+| **Veracity** | Trustworthiness / quality |
+| **Value** | Useful insight |
+- Extra: Variability, Visualization.
+
+### How it works
+1. **Integrate** data (apps, sensors, logs). 2. **Store** (data lake, **Hadoop HDFS**, Amazon S3). 3. **Analyse and visualise** (Spark, Python, Tableau/Power BI).
+- **Tools:** Hadoop, Spark, Kafka, Hive, NoSQL (MongoDB, Cassandra).
+- **Uses:** retail recommendations, fraud detection, healthcare, route optimisation.
+- **Benefits:** better decisions, faster innovation, personalised service.
+
+```mermaid
+flowchart LR
+  S["Sources: apps, sensors, web"] --> I["Integrate"]
+  I --> ST["Store: HDFS / S3"]
+  ST --> A["Analyse: Spark"]
+  A --> V["Visualise: dashboards"]
+```
+Big data goes from many sources to storage, analysis and finally decisions.
+
+*Source (GfG): What is Big Data? — https://www.geeksforgeeks.org/big-data/what-is-big-data/*
+
+## Cloud Computing Basics (0, 0)
+
+**Why it may come in exams:** Cloud services (SaaS, PaaS, IaaS), Google Docs and Dropbox appear in software and ICT questions; a standard basics question is likely.
+
+### Definition
+- **Cloud computing** = using servers, storage, databases and software **over the internet**, and paying only for what you use (**pay-as-you-go**).
+
+### Five features
+- **On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.**
+
+### Service models
+| Model | You get | Example |
+|---|---|---|
+| **IaaS** | Virtual machines, storage | AWS EC2 |
+| **PaaS** | Platform to build apps | Heroku, App Engine |
+| **SaaS** | Ready software | **Google Docs**, Gmail, Dropbox |
+
+### Deployment models
+- **Public**, **private**, **hybrid**, **multi-cloud**.
+
+### Benefits and risks
+| Benefits | Risks |
+|---|---|
+| Low upfront cost, easy scaling, access anywhere | Security/privacy, internet needed, vendor lock-in |
+
+```mermaid
+flowchart TD
+  C["Cloud"] --> I["IaaS: hardware"]
+  C --> P["PaaS: platform"]
+  C --> S["SaaS: apps"]
+```
+Each layer gives less work to the user and more to the provider.
+
+*Source (GfG): Introduction to Cloud Computing — https://www.geeksforgeeks.org/cloud-computing/cloud-computing/ (read earlier in this session)*
