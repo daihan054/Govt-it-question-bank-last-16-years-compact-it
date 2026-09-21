@@ -1,0 +1,4 @@
+দুই folder-এ শুধু একটা করে file অমিল:
+
+শুধু "written-answers"-এ: image-processing.md
+শুধু "mcq-answers"-এ: mechanical-engineering.md
