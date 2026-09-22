@@ -12,7 +12,7 @@ consumed prompt `.txt` file deleted, and the deletion + this file's update are c
 | dld | done | 231/236 questions used (5 excluded: sentence correction, business scenario, tree traversal, BST insertion x2) |
 | electrical-and-electronics | done | 151/155 questions used (4 excluded: memory hierarchy calc, 3x Mechanical Engineering) |
 | english | done | 396/399 questions used (3 excluded: Victory Day date, RAM full form, SQL SELECT clause — all GK/CS strays inside MCQ's own "Off-topic/Misplaced" bucket) |
-| gk | pending | |
+| gk | in-progress | |
 | image-processing | pending | |
 | math | pending | |
 | mechanical-engineering | pending | |
