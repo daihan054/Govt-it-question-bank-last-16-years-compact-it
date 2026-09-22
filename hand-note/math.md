@@ -1,0 +1,4213 @@
+# Math — Hand Note
+
+Source: `written-answers/math.md` and `mcq-answers/math.md`. Counts are written as **(MCQ count, Written count)**.
+
+# TOPIC which has previous year questions
+
+1. [Algebra — Equations, Identities & Factorization (22, 8)](#algebra--equations-identities--factorization-22-8)
+2. [Geometry & Mensuration (19, 9)](#geometry--mensuration-19-9)
+3. [Percentage, Profit & Loss (18, 9)](#percentage-profit--loss-18-9)
+4. [Set Theory & Venn Diagrams (9, 7)](#set-theory--venn-diagrams-9-7)
+5. [Average & Age Problems (9, 5)](#average--age-problems-9-5)
+6. [Number Theory — Primes, GCD, LCM & Divisibility (7, 4)](#number-theory--primes-gcd-lcm--divisibility-7-4)
+7. [Permutation & Combination (5, 6)](#permutation--combination-5-6)
+8. [Propositional Logic, Truth Tables & Predicate Logic (1, 10)](#propositional-logic-truth-tables--predicate-logic-1-10)
+9. [Indices, Surds & Logarithms (7, 3)](#indices-surds--logarithms-7-3)
+10. [Simple & Compound Interest (5, 5)](#simple--compound-interest-5-5)
+11. [Number Series, Sequences & Progressions (7, 3)](#number-series-sequences--progressions-7-3)
+12. [Speed, Time, Distance, Trains & Boats (6, 4)](#speed-time-distance-trains--boats-6-4)
+13. [Analytical Reasoning, Puzzles & Magic Squares (5, 4)](#analytical-reasoning-puzzles--magic-squares-5-4)
+14. [Ratio, Proportion & Mixtures (6, 3)](#ratio-proportion--mixtures-6-3)
+15. [Trigonometry & Heights and Distances (7, 0)](#trigonometry--heights-and-distances-7-0)
+16. [Time & Work, Pipes & Cisterns (6, 1)](#time--work-pipes--cisterns-6-1)
+17. [Probability (4, 3)](#probability-4-3)
+18. [Number System, Fractions & Decimals (3, 2)](#number-system-fractions--decimals-3-2)
+19. [Functions, Matrices & Vectors (4, 0)](#functions-matrices--vectors-4-0)
+20. [Numerical Methods, Root Finding & Optimization (2, 2)](#numerical-methods-root-finding--optimization-2-2)
+21. [Clock Angles & Angular Measure (4, 0)](#clock-angles--angular-measure-4-0)
+22. [Calculus — Differentiation & Integration (1, 2)](#calculus--differentiation--integration-1-2)
+23. [Coordinate Geometry & Straight Lines (2, 1)](#coordinate-geometry--straight-lines-2-1)
+24. [Mixed Formula Recap (Comprehensive Exam Sets) (1, 2)](#mixed-formula-recap-comprehensive-exam-sets-1-2)
+25. [Mathematical Induction & Recurrence Relations (0, 3)](#mathematical-induction--recurrence-relations-0-3)
+26. [Statistics — Mean, Median & Mode (1, 1)](#statistics--mean-median--mode-1-1)
+
+# TOPIC which may come in future exam
+
+1. [Number Base Conversion (Binary, Octal, Hexadecimal)](#number-base-conversion-binary-octal-hexadecimal-0-0)
+2. [Standard Deviation, Variance & Dispersion](#standard-deviation-variance--dispersion-0-0)
+3. [Data Interpretation (Tables, Charts & Graphs)](#data-interpretation-tables-charts--graphs-0-0)
+4. [Calendar Problems (Odd Days & Day of the Week)](#calendar-problems-odd-days--day-of-the-week-0-0)
+5. [Partnership & Profit Sharing](#partnership--profit-sharing-0-0)
+6. [Counting Principles — Pigeonhole & Inclusion–Exclusion](#counting-principles--pigeonhole--inclusionexclusion-0-0)
+7. [Relations, Functions & Mappings (Discrete Math)](#relations-functions--mappings-discrete-math-0-0)
+8. [Graph Theory Basics (Euler, Hamiltonian & Trees)](#graph-theory-basics-euler-hamiltonian--trees-0-0)
+9. [Boolean Algebra & De Morgan's Laws](#boolean-algebra--de-morgans-laws-0-0)
+10. [Complex Numbers](#complex-numbers-0-0)
+11. [Data Sufficiency](#data-sufficiency-0-0)
+12. [Differential Equations & Applications of Derivatives](#differential-equations--applications-of-derivatives-0-0)
+
+---
+
+## Algebra — Equations, Identities & Factorization (22, 8)
+
+### Core identities (memorise these)
+```
+   (a + b)^2 = a^2 + 2ab + b^2
+   (a - b)^2 = a^2 - 2ab + b^2
+   a^2 - b^2 = (a + b)(a - b)
+   (a + b)^2 - (a - b)^2 = 4ab
+   (a + b)^2 + (a - b)^2 = 2(a^2 + b^2)
+   (a + b)^3 = a^3 + 3ab(a + b) + b^3
+   a^3 + b^3 = (a + b)(a^2 - ab + b^2)
+   a^3 - b^3 = (a - b)(a^2 + ab + b^2)
+   a^3 + b^3 + c^3 - 3abc = (a+b+c)(a^2+b^2+c^2-ab-bc-ca)
+```
+
+### The `x + 1/x` family — asked almost every year
+```
+   x^2 + 1/x^2 = (x + 1/x)^2 - 2
+   x^2 + 1/x^2 = (x - 1/x)^2 + 2
+   (x + 1/x)^2 - (x - 1/x)^2 = 4
+   x^3 + 1/x^3 = (x + 1/x)^3 - 3(x + 1/x)
+   x^3 - 1/x^3 = (x - 1/x)^3 + 3(x - 1/x)
+```
+
+**Worked example.** `x + 1/x = 4`, find `x^2 + 1/x^2`.
+```
+   x^2 + 1/x^2 = 4^2 - 2 = 16 - 2 = 14
+```
+**Worked example.** `x + 1/x = sqrt(3)`, find `x^3 + 1/x^3`.
+```
+   = (sqrt3)^3 - 3(sqrt3) = 3sqrt3 - 3sqrt3 = 0
+```
+
+### Sum–product problems
+If `x + y = s` and `xy = p`:
+```
+   x^2 + y^2 = s^2 - 2p
+   (x - y)^2 = s^2 - 4p
+   x^3 + y^3 = s^3 - 3ps
+```
+**Example.** `x + y = 7`, `xy = 10` → `(x-y)^2 = 49 - 40 = 9`.
+
+### Difference of squares shortcut
+`a^2 - b^2 = 108` and `a - b = 6` → `(a+b) = 108/6 = 18`. Never solve for `a` and `b` separately; divide.
+
+### Quadratic equation
+```
+   ax^2 + bx + c = 0     ->     x = [ -b +- sqrt(b^2 - 4ac) ] / 2a
+
+   Sum of roots     = -b/a
+   Product of roots =  c/a
+   Discriminant D = b^2 - 4ac
+      D > 0 -> two real distinct roots
+      D = 0 -> two equal real roots
+      D < 0 -> no real root (complex roots)
+```
+
+**Minimum / maximum of a quadratic.** For `y = ax^2 + bx + c`:
+- `a > 0` → the curve opens up → there is a **minimum** at `x = -b/2a`.
+- `a < 0` → opens down → there is a **maximum**.
+
+**Example.** Minimum of `x^2 - 4x + 5`. Complete the square: `(x-2)^2 + 1`. A square is never negative, so the minimum is **1** (at x = 2).
+
+### Factor theorem and remainder theorem
+- **Remainder theorem:** the remainder when `f(x)` is divided by `(x - a)` is `f(a)`.
+- **Factor theorem:** `(x - a)` is a factor if and only if `f(a) = 0`.
+
+**Example.** For what `a` is `3x^2 + ax + a + 3` divisible by `x + 2`?
+```
+   Put x = -2:  3(4) + a(-2) + a + 3 = 0
+                12 - 2a + a + 3 = 0
+                15 - a = 0   ->   a = 15
+```
+
+### Word problems — the fixed method
+```
+   1. Name the unknown with a letter (let width = w)
+   2. Turn every sentence into one equation
+   3. Solve
+   4. Put the answer back into the original sentence to check
+```
+**Example.** Carpeting a 20 m long floor costs Tk 7500. If the width were 4 m less it would cost Tk 6000. Find the width.
+Cost is proportional to area, and the length is the same, so cost ∝ width:
+```
+   7500 / 6000 = w / (w - 4)
+   5 / 4 = w / (w - 4)
+   5w - 20 = 4w   ->   w = 20 m
+```
+
+```mermaid
+flowchart LR
+    A["Word problem"] --> B["Let unknown = x"]
+    B --> C["Write equations"]
+    C --> D["Use an identity if possible"]
+    D --> E["Solve"]
+    E --> F["Check in the original sentence"]
+```
+Most exam algebra is one identity plus one equation — spotting the identity is the whole trick.
+
+### Common mistakes
+- Writing `(a+b)^2 = a^2 + b^2`. Wrong — the `2ab` is missing.
+- Forgetting that `(x - y)^2` can be found without finding `x` and `y`.
+- Cancelling a variable that might be zero (`x^2 = x` gives `x = 0` **and** `x = 1`, not just `x = 1`).
+- In inequalities, multiplying by a negative number without flipping the sign.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **২০ মিটার দৈর্ঘ্যের একটি মেঝেতে কার্পেট বিছাতে ৭৫০০ টাকা খরচ হয়। যদি প্রস্থ ৪ মিটার কম হতো, তাহলে ৬০০০ টাকা খরচ হতো। মেঝেটির প্রস্থ কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
+- **দুটি ধনাত্মক সংখ্যার পার্থক্য ৬। এদের বর্গের পার্থক্য ১০৮। সংখ্যা দুইটির যোগফল কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
+- **If \frac{x}{y} = \frac{1}{3}, then the value of (x^2 + y^2)/(x^2 - y^2) is-** *[Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)]*
+- **In a T-20 cricket match, the number of boundaries scored was twice the number of over boundaries by a team. The team took 22 single runs, no two or three runs and could not score from 38 deliveries. How many runs did the team score?** *[Combined Bank Officer (IT) 04.10.2024 compact it 11 (ET: BIBM)]*, *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 496]]*
+- **x+y = 7, xy = 10, (x-y)^2 এর মান কত?** *[BREB Assistant Programmer 2023 compact it 33 (ET: N/A)]*
+- **Given, x is a real number. What is the minimim value of x^2-4x+5?** *[RPGCL Assistant Engineer 2022 compact it 37 (ET: MIST)]*
+- **A fraction becomes 1/3 when 1 is subtracted from the numerator and it becomes 1/4 when 8 is added to its denominator. Find the fraction.** *[BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)]*
+- **If 5x+4y=22, 3x+3y-21, what is the value of x and y?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*
+- **If 3x+5y =14 and x-y = 6 then what is the average of x and y?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*
+- **If a = \sqrt{3} + \sqrt{2} then value of a^3 + \frac{1}{a^3} = ?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*
+- **Factorize a^3 - 70a - 6** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*
+- **A leading library charges c cents for the first week that a book is loaned and f cents for each day over one week. What is the cost for taking out a book for days, where d is greater than 7?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*
+- **The product of two positive numbers is p. If each of the numbers is increased by 2, the new product is how much greater than twice the sum of the two original numbers?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 108 (ET: N/A)]*
+- **If a, b and c are 3 consecutive integers and a>b>c, which of the following has the maximum value?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 108 (ET: N/A)]*
+- **If x^3 < x^2 < x then the value of x could be** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 109 (ET: N/A)]*
+- **x+y=535, x+4y=4, what is the value of 4x² + 20xy + 16y²?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 123 (ET: N/A)]*
+- **If a² - b² = 20, a+b= 5, What is the value of a-b?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 123 (ET: N/A)]*
+- **What is the value of a, if 3x² + ax + a + 3 is divisible by x+2?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+- **A vegetable cart sells a potato for $0.24 and a tomato for $0.76. Fred bought 12 vegetables in total. He only bought potatoes and tomatoes. If Fred paid $ 6.52 total, how many potatoes did he buy?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+- **The factors of 4x⁴ + 1 is-** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+- **If, xy = 5, xy = 6, then x+y=?** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*
+- **The solution of equations x-y=2 and x+y=4;** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*
+
+**Previous Written questions:**
+- **২০ মিটার দৈর্ঘ্যের একটি মেঝেতে কার্পেট বিছাতে ৭৫০০ টাকা খরচ হয়। যদি প্রস্থ ৪ মিটার কম হতো, তাহলে ৬০০০ টাকা খরচ হতো। মেঝাটির প্রস্থ কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1368 (ET: BUET)]*
+- **A man could buy a certain number of notebooks for Rs.300. If each notebook cost is Rs.5 more, he could have bought 10 notebooks less for the same amount. Find the price of each notebook?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 559 (ET: BIBM)]*
+- **Students of a class are made to stand in rows. If students are extra in each row, then there would be 2 rows less. If four students are less in each row, then there would be 4 more rows. What is the number of students in the class?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 439 (ET: BIBM)]*
+- **দুইটি সংখ্যার যোগফল ১১২০ এবং বিয়োগফল বড় সংখ্যাটির ২/৩ অংশ। সংখ্যা দুইটি কত?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
+- **If x is an Integer and x + \frac{1}{x} = \frac{17}{4}, then value of x - \frac{1}{x} = ?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 439 (ET: BIBM)]*
+- **x + y = 7 এবং xy = 10 হলে এর মান কত?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
+- **২. x + \frac{1}{x} = 4 হলে, x^2 + \frac{1}{x^2} এর মান কত?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 943 (ET: N/A)]*
+- **২. x + \frac{1}{x} = \sqrt{3} হলে x^3 + \frac{1}{x^3} এর মান কত?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
+
+## Geometry & Mensuration (19, 9)
+
+### Angles and lines
+```
+   Straight angle       = 180 degrees
+   Right angle          =  90 degrees
+   Acute  < 90   Obtuse 90-180   Reflex 180-360
+   Angles on a straight line add to 180
+   Angles around a point add to 360
+```
+An angle of **181°** is more than a straight angle, so it is a **reflex angle**.
+
+### Triangle
+```
+   Sum of interior angles = 180
+   Exterior angle = sum of the two opposite interior angles
+   Sum of any two sides > the third side
+   Pythagoras (right triangle):  hyp^2 = base^2 + height^2
+
+   Area = 1/2 x base x height
+   Hero's formula: Area = sqrt( s(s-a)(s-b)(s-c) ),  s = (a+b+c)/2
+   Equilateral: Area = (sqrt3/4) a^2 ,  Height = (sqrt3/2) a
+   Isosceles right triangle with hypotenuse h: Area = h^2 / 4
+```
+**Example.** Isosceles right triangle, hypotenuse 12 cm. Area = `12^2 / 4 = 36` sq cm.
+**Example.** Right triangle, hypotenuse 10, one side 6 → other side = `sqrt(100-36) = 8`. (The 3-4-5, 5-12-13, 8-15-17, 7-24-25 triples save time.)
+
+### Polygons
+```
+   Sum of interior angles of an n-sided polygon = (n - 2) x 180
+   Sum of EXTERIOR angles of ANY polygon       = 360   (always!)
+   Each interior angle of a regular n-gon      = (n-2)180 / n
+```
+A hexagon's exterior angles add to **360°** — the number of sides does not matter.
+
+### Quadrilaterals
+| Shape | Area | Perimeter |
+|---|---|---|
+| Square (side a) | `a^2` | `4a` |
+| Rectangle (l × b) | `l x b` | `2(l + b)` |
+| Parallelogram | `base x height` | `2(a + b)` |
+| Rhombus (diagonals d1, d2) | `1/2 x d1 x d2` | `4a` |
+| Trapezium | `1/2 x (sum of parallel sides) x height` | sum of sides |
+
+- A **cyclic quadrilateral** has opposite angles adding to **180°**. So if one angle is 80°, the opposite is **100°**.
+- The only **cyclic parallelogram** is a **rectangle** (a square is a special rectangle) — because opposite angles of a parallelogram are equal, and equal angles summing to 180 makes each 90.
+
+### Circle
+```
+   Circumference = 2 pi r = pi d
+   Area          = pi r^2
+   Arc length    = (theta/360) x 2 pi r
+   Sector area   = (theta/360) x pi r^2
+```
+**Example.** Circumference 22 cm → `2 pi r = 22` → `r = 22/(2 x 22/7) = 3.5` → Area = `(22/7)(3.5)^2 = 38.5` sq cm.
+
+**Two circles replaced by one of the same area:**
+```
+   r_new^2 = r1^2 + r2^2
+   Diameters 16 and 12 -> radii 8 and 6 -> r_new = sqrt(64+36) = 10 m
+```
+This is just Pythagoras in disguise.
+
+### Percentage change in area — a favourite trap
+If every length is multiplied by `k`, the area is multiplied by `k^2`.
+```
+   Radius increased by 100%  -> r becomes 2r -> area becomes 4x -> increase = 300%
+   Side increased by 10%     -> area becomes 1.21x -> increase = 21%
+```
+
+### Solids (quick list)
+```
+   Cube:     V = a^3            Surface = 6a^2
+   Cuboid:   V = l b h          Surface = 2(lb + bh + hl)
+   Cylinder: V = pi r^2 h       Curved surface = 2 pi r h
+   Cone:     V = 1/3 pi r^2 h   Curved surface = pi r l
+   Sphere:   V = 4/3 pi r^3     Surface = 4 pi r^2
+   Prism:    V = area of base x height
+```
+**Example.** A prism has a right-triangle base with sides `a` and `2a`, height 10 mm, volume 40 mm³.
+```
+   V = (1/2)(a)(2a)(10) = 10a^2 = 40  ->  a = 2 mm, so the sides are 2 and 4 mm
+```
+
+```mermaid
+flowchart LR
+    G["Geometry question"] --> A["Is it 2-D?"]
+    A -->|"Yes"| B["Triangle / quad / circle formula"]
+    A -->|"No"| C["Solid: volume or surface area"]
+    B --> D["Check: right angle? use Pythagoras"]
+    B --> E["Check: percentage change? area scales by k^2"]
+```
+Almost every geometry MCQ is one formula plus one of these two checks.
+
+### Common mistakes
+- Using the **diameter** where the formula wants the **radius**.
+- Thinking a 10% rise in side gives a 10% rise in area (it gives 21%).
+- Forgetting that exterior angles always total 360°, whatever the polygon.
+- Mixing units — convert everything to one unit first.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **একটি ষড়ভুজের বাহুগুলোকে একই দিকে বর্ধিত করলে উৎপন্ন বহিঃস্থ কোণসমূহের সমষ্টি কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
+- **Two small circular parks of diameter 16 meter and 12 meter are to be replaced by a bigger circular park. What would be the radius of this new park, if the new park has to occupy the same space as the two small parks?** *[Combined Bank Officer (IT) 04.10.2024 compact it 11 (ET: BIBM)]*
+- **The area of a rectangle R with width 4 feet is equal to the area of a square S, which has a perimeter of 24 feet. The perimeter of the rectangle R is-** *[Combined Bank Officer (IT) 04.10.2024 compact it 11 (ET: BIBM)]*
+- **The area of a square is three-fifths the area of a rectangle. The length of the rectangle is 25 cm and its breadth is 10 cm less than its length. What is the perimeter of the square?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 19 (ET: BIBM)]*
+- **If the radius is increased by 100% then by how much will the area of circle be increased?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 27 (ET: BIBM)]*
+- **ত্রিভুজের তিন বাহুর দৈর্ঘ্য যথাক্রমে a,b এবং c** *[BPSC Instructor 31.10.2022 compact it 65 (ET: N/A)]*
+- **একটি কোণের পরিমাপ ১৮১° হলে তাকে কি কোণ বলে?** *[BPSC Instructor 31.10.2022 compact it 65 (ET: N/A)]*
+- **কোনটি ত্রিমাত্রিক বস্তু?** *[BPSC Instructor 31.10.2022 compact it 66 (ET: N/A)]*
+- **বৃত্তস্থ সামান্তরিক কোনটি?** *[BPSC Instructor 31.10.2022 compact it 67 (ET: N/A)]*
+- **Find the area of a circle whose circumference is 22\text{ cm}?** *[BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)]*
+- **The triangular base of a prism is a right triangle of sides a and b =2a. The height h of the prism is equal to 10mm and its volume is equal to 40 mm³. What will be the lengths of the sides a and b of the triangle?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*
+- **The hypotenuse of a right triangle is 2 centimeters more than the longer side of the triangle. The shorter side of the triangle is 7 centimeters less than the longer side. Find the length of the hypotenuse.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 110 (ET: N/A)]*
+- **A ladder against a wall that tis perpendicular to the ground. If the bottom of the ladder is 4m away from the bottom of the wall, while the tip of the ladders is at a height of 3m, what is the length of the ladder?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+- **When base is 12 inch and height is 8inch of a triangle, its area?** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*
+- **What is the perimeter of a square, if its area is 400sq-m?** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*
+- **The area of a square is three-fifths the area of a rectangle. The length of the rectangle is 25 cm and its breadth is 10 cm. What is the perimeter of the square? [ একটি বর্গক্ষেত্রের ক্ষেত্রফল একটি আয়তক্ষেত্রের ক্ষেত্রফলের তিন-পঞ্চমাংশ। আয়তক্ষেত্রটির দৈর্ঘ্য ২৫ সেমি এবং প্রস্থ ১০ সেমি হলে বর্গক্ষেত্রটির পরিসীমা কত? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 345]]*
+- **সমকোণী ত্রিভুজের অতিভুজ 10 অপর বাহুদ্বয়ের একটি 6 হলে, অপরটি কত?** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 448]]*
+- **Two small circular parks of diameter 16 meter and 12 meter are to be replaced by a bigger circular park. What would be the radius of this new park, if the new park has to occupy the same space as the two small parks? [ দুইটি ছোট বৃত্তাকার পার্কের ব্যাসার্ধ 16m এবং 12m। এই দুটি পার্ক মিলিয়ে নতুন বড় পার্ক বানালে নতুন পার্কের ব্যাসার্ধ কত হবে? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 497]]*
+- **The area of a rectangle R with width 4 feet is equal to the area of a square S, which has a perimeter of 24 feet. The perimeter of the rectangle R is— [ একটি আয়তক্ষেত্র R যার প্রস্থ 4 ft, এটি একটি বর্গক্ষেত্র S এর সমান এলাকা যার পরিধি 24 ft। আয়তক্ষেত্র R এর পরিধি কত? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 497]]*
+
+**Previous Written questions:**
+- **Math : Geometry** *[Combined Bank Assistant Programmer 09.02.2024 compact it 299 (ET: BIBM)]*
+- **In the figure, ABCD is a rectangle. The area of quadrilateral EBFD is one-half the area of the rectangle ABCD. Which one of the following is the value of AD?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 312 (ET: BIBM)]*
+- **Two sides of a plot 32m and 24m and the angle between them a perfect right angle. The other two sides measure 25m each and the other three angles are not right angles. What is the area of the plot?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 559 (ET: BIBM)]*
+- **In the given figure, PQT is a right triangle then what is the area of square QRST.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 439 (ET: BIBM)]*
+- **AD is the longest side of the triangle ABD shown in the figure, what is the length of longest side of \Delta\text{ABC}?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 447 (ET: BIBM)]*
+- **একটি সমদ্বিবাহু সমকোণী ত্রিভুজের অতিভুজ ১২ সেমি হলে, ত্রিভুজটির ক্ষেত্রফল কত বর্গ সেমি?** *[BARC Data Entry Officer 10.09.2022 compact it 703 (ET: N/A)]*
+- **বৃত্তস্থ চতুর্ভুজের একটি কোণ ৮০° হলে তার বিপরীত কোণের মান কত?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
+- **কোন বর্গক্ষেত্রের ক্ষেত্রফল ১০০ বর্গমিটার। এর বাহুর দৈর্ঘ্য ১০% বৃদ্ধি পেলে এর ক্ষেত্রফলের শতকরা বৃদ্ধির হার কত?** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 923 (ET: N/A)]*
+- **৫. সমকোণী ত্রিভুজের সমকোণ সংলগ্ন দুই বাহুর মান ৩ এবং ৪ হলে। ইহার অতিভুজ এর মান কত?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 943 (ET: N/A)]*
+
+## Percentage, Profit & Loss (18, 9)
+
+### Percentage basics
+```
+   x% of N = (x/100) x N
+   What % is a of b ?  = (a/b) x 100
+   Increase from a to b = ((b - a)/a) x 100
+```
+**Example.** 3% of 0.07 = `0.03 x 0.07 = 0.0021`.
+**Example.** 37% of a number minus 37 equals 37 → `0.37x = 74` → `x = 200`.
+
+### The "remaining part" method
+When several percentages are taken away, work with what is **left**.
+**Example.** Mr X spends 30%, 20% and 10% of his salary; Tk 12,000 is left.
+```
+   Left = 100 - (30 + 20 + 10) = 40%
+   40% = 12000   ->   total = 12000 x 100/40 = Tk 30,000
+```
+**Example.** 25% to wife, 45% to son, the rest Tk 72,000 to daughter.
+```
+   Rest = 100 - 70 = 30%  ->  total = 72000 x 100/30 = Tk 2,40,000
+```
+
+### Price rise and consumption cut — the standard formula
+If price rises by `r%` and total spending must stay the same, consumption must fall by:
+```
+   reduction % = ( r / (100 + r) ) x 100
+```
+**Example.** Price rises 25% → `25/125 x 100 = 20%` cut.
+**Example.** Price rises 20% → `20/120 x 100 = 16 2/3 %` cut.
+
+The reverse (price falls by `r%`, consumption can rise): `r/(100 - r) x 100`.
+
+### Profit and loss
+```
+   Profit  = SP - CP            Loss = CP - SP
+   Profit% = (Profit / CP) x 100        (ALWAYS on cost price)
+   SP = CP x (100 + profit%) / 100
+   CP = SP x 100 / (100 + profit%)
+```
+**Example.** A pen sold at Tk 55 gives 10% profit. `CP = 55 x 100/110 = Tk 50`.
+**Example.** A radio sold at Tk 1950 at 25% loss. `CP = 1950 x 100/75 = 2600`. For 30% profit, `SP = 2600 x 1.30 = Tk 3380`.
+
+### The "buy x for a taka, sell y for a taka" shortcut
+```
+   Profit % = ( (buy rate) - (sell rate) ) / (sell rate) x 100
+              using items per taka
+```
+**Example.** Buy 5 for Tk 4, sell 4 for Tk 5.
+```
+   CP of 1 = 4/5 = 0.8 ,  SP of 1 = 5/4 = 1.25
+   Profit% = (1.25 - 0.8)/0.8 x 100 = 56.25%
+```
+**Example.** Buy 25 lemons for Tk 100, sell 20 for Tk 100.
+```
+   CP of 1 = 4, SP of 1 = 5  ->  profit = 25%
+```
+
+### Equal profit% and loss% at two prices
+If the profit% at SP₁ equals the loss% at SP₂, then
+```
+   CP = (SP1 + SP2) / 2
+```
+**Example.** 1920 and 1280 → `CP = 1600`. For 25% profit, sell at `1600 x 1.25 = Tk 2000`.
+
+### Marked price and discount
+```
+   SP = MP x (100 - discount%) / 100
+   SP = CP x (100 + profit%)  / 100
+```
+**Example.** 20% profit after a 20% discount. Take CP = 100 → SP = 120. Then `MP x 0.8 = 120` → `MP = 150` → marked **50% above cost**.
+
+### Successive percentage change
+```
+   Net change = a + b + (ab/100)          (a, b in %, use minus for a fall)
+```
+**Example.** +20% then −20% → `20 - 20 - 400/100 = -4%` — a net 4% **loss**, not zero.
+
+```mermaid
+flowchart LR
+    P["Profit / loss question"] --> C["Fix CP = 100"]
+    C --> D["Apply profit% to get SP"]
+    D --> E["Apply discount% to get MP"]
+    E --> F["Read off the answer as a percentage"]
+```
+Assuming CP = 100 turns almost every profit–loss word problem into simple arithmetic.
+
+### Common mistakes
+- Taking profit% on the **selling** price. It is always on the **cost** price unless stated otherwise.
+- Adding a 20% rise and a 20% fall and getting 0.
+- In "price up r%, cut consumption", dividing by 100 instead of by (100 + r).
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **One dozen eggs and ten pounds of apples are currently of the same price. If the price of a dozen eggs rises by 10% and that of apples rises by 2% how much more will it cost to buy a dozen of eggs and ten pounds of apples?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 108 (ET: N/A)]*
+- **There are n students in a school. If r % among the students are 12 years or younger, which of the following expressions represents the number of students who are older than 12?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 109 (ET: N/A)]*
+- **Mr. X uses 30% of his salary for one expense, 20% for another, and 10% for another. His remaining amount is 12,000 Taka. What is his total salary?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*
+- **কোন সংখ্যার ৩৭% থেকে ৩৭ বিয়োগ করলে বিয়োগফল ৩৭ হয়?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
+- **A man bought some eggs of which 10% are rotten. He gives 80% of the remainder to his neighbors. Now he is left with 36 eggs. How many eggs he bought?** *[Combined Bank Officer (IT) 04.10.2024 compact it 11 (ET: BIBM)]*
+- **৪ টাকায় ৫ টি করে কিনে ৫ টাকায় ৪ টি করে বিক্রি করলে শতকরা কত লাভ হবে?** *[BREB Assistant Programmer 2023 compact it 33 (ET: N/A)]*
+- **যদি তেলের মূল্য ২৫% বৃদ্ধি পায় তবে তেলের ব্যবহার শতকরা কত কমালে তেল বাবদ খরচ বৃদ্ধি পাবে না?** *[BREB Assistant Programmer 2023 compact it 33 (ET: N/A)]*
+- **A tank is 40% full. If 16 liters of water is added to the tank, it becomes 4/5 full. The capacity of the tank is:** *[Petrobangla; Assistant Engineer 16/12/2022 compact it 72 (ET: N/A)]*
+- **১০০ টাকায় ১২টি কলা ক্রয় করে, ১২০ টাকায় ১০টি কলা বিক্রয় করলে শতকরা লাভ হবে?** *[BDCCL; Assistant Manager (Cloud) 14/10/2022 compact it 74 (ET: N/A)]*
+- **Alom sold a radio at the cost of 1950 taka at a loss of 25%. At what cost will he have to sell it to get a profit of 30%?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*
+- **The loss is 30% when 10 lemons are sold per taka. How many lemons are to be sold per taka to make a profit of 40%?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*
+- **A lamp is manufactured to sell for $35.00, which yields a profit of 25% of cost. If the profit is to be reduced to 15% of cost, what will be the new retail price of the lamp?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*
+- **A manufacturer sells three products i.e. A, B and C Product A costs 200 and sells for 250. Product B costs 150 and sells for 180, product C costs 1000 and sells for 110. On which product, he has maximum percentage of profit?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*
+- **A wholesaler sells goods to a retailer at a profit of 20%. The retailer sells to the customer, who pays 80% more than the cost of the wholesaler. What is the retailer's profit?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 109 (ET: N/A)]*
+- **Ahmed sold a t-shirt for TK. 810, and gain 8%. How much did he purchase it for?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 123 (ET: N/A)]*
+- **A restaurant makes 20% profit after selling a set menu at a discount of 20%. What is the percentage increase of marked price?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 123 (ET: N/A)]*
+- **If a pen is sold at taka 55 it makes a profit of 10%. What is its purchase cost?** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*
+- **What is 3% of 0.07?** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*
+
+**Previous Written questions:**
+- **১০০ টাকার ২৫টি করে লেবু ক্রয় করে ১০০ টাকায় ২০টি করে লেবু বিক্রি করলে শতকরা কত লাভ হবে?** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 597 (ET: N/A)]*
+- **জনাব রহিম তার সম্পদের ২৫% স্ত্রীকে, ৪৫% ছেলেকে এবং অবশিষ্ট ৭২০০০ টাকা মেয়েকে দিলেন। তার সম্পদের মোট মূল কত?** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 597 (ET: N/A)]*
+- **A scored 30% marks and failed by 15 marks. B scored 40% marks and obtained 35 marks more than those required to pass. The pass percentage is?** *[BARC Programmer 04.08.2023 compact it 598 (ET: N/A)]*
+- **A basketball team has won 15 games and lost 9. If these games represent 16\frac{2}{3}\% of the games to be played, then how many more games must the team win to average 75% for the season?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 439 (ET: BIBM)]*
+- **The percentage profit earned by selling an artical for Tk. 1920 is equal to the percentage loss incurred by selling the same artical for Tk. 1280. At what price should the artical be sold to make 25\% profit?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 447 (ET: BIBM)]*
+- **আগে যে টাকায় ৭ লিটার সয়াবিন তেল পাওয়া যেত, এখন সে টাকায় ৫ লিটার সয়াবিন তেল পাওয়া যায়। সয়াবিন তেলের দাম শতকরা কত ভাগ বৃদ্ধি পেল?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
+- **০.০২৫ এর শতকরা ১ অংশ কত?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
+- **৩. চিনির মূল্য ২০% বৃদ্ধির পাওয়ার পর চিনির ব্যবহার শতকরা কত কমালে মোট খরচের কোনো পরিবর্তন হবে না।** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 943 (ET: N/A)]*
+- **মিঃ কবির সাহেব তার স্ত্রীকে ৫৮%, ছেলেকে ১২% সম্পত্তি দান করেন। দান করার পর তার কাছে অবশিষ্ট সম্পত্তির পরিমাণ ৭২,০০০ টাকা। তার মোট সম্পত্তির পরিমান কত?** *[BREB Junior Assistant Manager (ICT) 2021 compact it 949 (ET: N/A)]*
+
+## Set Theory & Venn Diagrams (9, 7)
+
+### Basic terms
+- **Set** — a well-defined collection of distinct objects. `A = {1, 2, 3}`.
+- **Subset** `A ⊆ B` — every element of A is in B.
+- **Proper subset** `A ⊂ B` — A is a subset of B but A ≠ B.
+- **Power set** `P(A)` — the set of **all** subsets of A, including `∅` and A itself. If `n(A) = n`, then `n(P(A)) = 2^n`, and the number of **proper** subsets is `2^n − 1`.
+- **Disjoint sets** — two sets whose **intersection** is the empty set.
+- **Universal set** `U` — everything under discussion. **Complement** `A'` = `U − A`.
+
+**Example.** `A = {1,2,3}` → `P(A)` has `2^3 = 8` members: `{}, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}`.
+
+### Operations
+```
+   A U B  (union)         : in A or B or both
+   A n B  (intersection)  : in both
+   A - B  (difference)    : in A but not in B
+   A' = U - A             : not in A
+```
+**Example.** `A = {1,2,3}`, `B = {1,2,5}` → `A − B = {3}`.
+
+### The counting formulas — the heart of exam questions
+```
+   Two sets:
+     n(A U B) = n(A) + n(B) - n(A n B)
+     Neither  = Total - n(A U B)
+
+   Three sets:
+     n(AUBUC) = n(A)+n(B)+n(C) - n(AnB) - n(BnC) - n(CnA) + n(AnBnC)
+```
+
+**Example.** `n(A) = 20`, `n(B) = 30`, `n(A∪B) = 40`. Then
+```
+   n(A n B) = 20 + 30 - 40 = 10
+```
+**Example.** Of 100 students, 90 passed Bangla, 85 Maths, 80 both. Passed at least one = `90 + 85 − 80 = 95`, so **5 failed both**.
+
+**Example.** 52% failed Bangla, 42% failed English, 17% failed both.
+```
+   Failed at least one = 52 + 42 - 17 = 77%
+   Passed both = 100 - 77 = 23%
+```
+**Example.** 72% and 40%, both 30% → union = 82% → neither = **18%**.
+
+**Example.** In a class of 24, half take higher maths (12), one third take physics (8), one quarter take both (6).
+```
+   At least one = 12 + 8 - 6 = 14   ->   neither = 24 - 14 = 10
+```
+
+### Building sets from the three pieces
+`A − B`, `B − A` and `A ∩ B` together describe everything.
+```
+   A = (A - B) U (A n B)
+   B = (B - A) U (A n B)
+```
+**Example.** `A−B = {1,5,7,8}`, `B−A = {2,10}`, `A∩B = {3,6,9}`.
+```
+   A = {1,3,5,6,7,8,9}      B = {2,3,6,9,10}
+```
+
+### Maximum and minimum of a union
+```
+   n(A U B) is MAXIMUM when the sets are disjoint   -> n(A) + n(B)
+   n(A U B) is MINIMUM when the smaller sits inside -> max(n(A), n(B))
+```
+**Example.** `n(A) = 4`, `n(B) = 8` → minimum 8, maximum 12.
+
+### Counting with divisibility (inclusion–exclusion)
+**Example.** How many numbers from 1 to 100 are divisible by **neither** 3 nor 4?
+```
+   by 3      : floor(100/3)  = 33
+   by 4      : floor(100/4)  = 25
+   by 12     : floor(100/12) =  8
+   by 3 or 4 : 33 + 25 - 8   = 50
+   neither   : 100 - 50      = 50
+```
+
+### Set laws
+```
+   Commutative : A U B = B U A
+   Associative : (A U B) U C = A U (B U C)
+   Distributive: A U (B n C) = (A U B) n (A U C)
+   De Morgan   : (A U B)' = A' n B'     (A n B)' = A' U B'
+```
+A **membership table** proves these: make a column for each region, write 1 if the element belongs, and check both sides give the same column.
+
+```mermaid
+flowchart LR
+    Q["Word problem with two groups"] --> T["Write n(A), n(B), n(A n B)"]
+    T --> U["n(AUB) = n(A) + n(B) - n(AnB)"]
+    U --> N["Neither = Total - n(AUB)"]
+    N --> R["Answer"]
+```
+Nearly every set question in these papers is this one chain, in some order.
+
+### Common mistakes
+- Forgetting to subtract the intersection, so the overlap is counted twice.
+- Reading "both" as "only one of them".
+- Confusing "neither" (outside the union) with "only A" (`n(A) − n(A∩B)`).
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **In a class of 24 students, one half of the student take higher math & one third take physics and one fourth take both. How many take neither?** *[Petrobangla; Assistant Engineer 16/12/2022 compact it 72 (ET: N/A)]*
+- **একটি পরীক্ষায় ৫২% শিক্ষার্থী বাংলায় এবং ৪২% শিক্ষার্থী ইংরেজীতে অকৃতকার্য হয়। উভয় বিষয়ে অকৃতকার্য শিক্ষার্থী ১৭% হলে উভয় বিষয়ে কৃতকার্য শিক্ষার্থী?** *[BDCCL; Assistant Manager (Cloud) 14/10/2022 compact it 74 (ET: N/A)]*
+- **Two sets are called disjoint if their ______ is an empty set.** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*
+- **Of 100 students 90 passed in Bangla, 85 in Mathematics and 80 in both subjects. How many students fasted in both subjects?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*
+- **In a Group of 15, 7 can speak Spanish, 8 can speak French and 3 can speak neither. What fraction of the group can speak both French and Spanish?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*
+- **In a room of 36 people, 20 players play chess while 28 players play poker. How many players pay both?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+- **If A= {1,2,3} and B= {1,2,5} then A-B=?** *[Combined Bank Senior Officer (IT) 2018 compact it 221 (ET: DU)]*
+- **If A has 4 elements and B has 8 elements, then the minimum and maximum number of elements is A \cup B respectively?** *[Combined 3 Bank Assistant Programmer 2018 compact it 229 (ET: N/A)]*
+- **Two sets are called disjoint if the ________ is an empty set.** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 259 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Given, n(A) = 20, n(B) = 30 and n(A \cup B) = 40 what is n(A \cap B)?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1452 (ET: N/A)]*
+- **Math: Set related (72%, 40% and both 30%)** *[Combined Bank Assistant Programmer 09.02.2024 compact it 299 (ET: BIBM)]*
+- **Find the sets X and Y if X \cup Y = \{1, 2, 3, 5, 6, 8, 9, 10\}, X \cap Y = \{1, 5\} and Y - X = \{2, 6, 9, 10\}.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 419 (ET: BIBM)]*
+- **১ থেকে ১০০ পর্যন্ত কয়টি সংখ্যা রয়েছে যা ৩ ও ৪ দ্বারা বিভাজ্য নয়?** *[BTCL - JAM ( Technical) 05.04.2024 compact it 382 (ET: BUET)]*
+- **(ক) Set, Power set এবং Proper set কী? Membership table এর মাধ্যমে প্রমাণ করুন যে, A \cup (B \cap C) = (\bar{C} \cup \bar{B}) \cap \bar{A}. এখানে A, B, C এগুলো Sets.** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 779 (ET: N/A)]*
+- **(খ) যদি A-B = \{1, 5, 7, 8\}, B-A = \{2, 10\} এবং A \cap B = \{3, 6, 9\} হয়, তবে A, B Set এর মান কত?** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 779 (ET: N/A)]*
+- **(a) Out of ten families, six families have dogs, four have cats and two have neither cats nor dogs. Find the number of families that have both cats and dogs?** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 806 (ET: N/A)]*
+
+## Average & Age Problems (9, 5)
+
+### Average basics
+```
+   Average = (sum of all values) / (number of values)
+   Sum     = Average x Count
+```
+That second line is the one that solves most problems — convert every average into a **total** first.
+
+**Example.** Average of 1 to 49.
+For consecutive numbers the average is the **middle** value: `(1 + 49)/2 = 25`.
+
+**Example.** Average of the numbers 1 to 30 → `(1+30)/2 = 15.5`.
+
+### Evenly spaced numbers
+For any arithmetic sequence (consecutive numbers, consecutive even numbers, etc.):
+```
+   Average = (first + last) / 2 = the middle term
+```
+**Example.** Seven consecutive even numbers with average 62 → the middle (4th) is 62, so the numbers are 56, 58, 60, **62**, 64, 66, 68.
+The first is 56 and the sixth is 66.
+```
+   One fourth of twice their total = (1/4) x 2 x (56 + 66) = (1/2)(122) = 61
+```
+
+### Change in average
+```
+   New average = (old sum + new value) / (old count + 1)
+```
+**Example.** A batsman averages 44.5 in 10 innings. What must he score in the 11th to average 50?
+```
+   Old sum  = 10 x 44.5 = 445
+   New sum  = 11 x 50   = 550
+   Required = 550 - 445 = 105 runs
+```
+**Shortcut:** he must make up the shortfall for the old innings plus the new target:
+`(50 − 44.5) × 10 + 50 = 55 + 50 = 105`.
+
+### Overlapping averages
+**Example.** Average temperature of the first 4 days of a week is 40.2°C, of the last 4 days is 41.3°C, of the whole week is 40.6°C. Find the 4th day.
+```
+   First 4 + Last 4 counts the 4th day TWICE.
+   4(40.2) + 4(41.3) - 7(40.6) = 160.8 + 165.2 - 284.2 = 41.8 C
+```
+
+### Two-number average
+If the average of two numbers is `m` and one of them is `x`, the other is `2m − x`.
+**Example.** Average is `xy`, one number is `x` → other = `2xy − x`.
+
+### Age problems — the two rules
+```
+   1. Everyone ages at the same rate: add t to every age for "t years later",
+      subtract t for "t years ago".
+   2. Turn each sentence into one equation.
+```
+**Example.** Father 36, son 16. How many years ago was father 3× the son?
+```
+   36 - t = 3(16 - t)
+   36 - t = 48 - 3t
+   2t = 12  ->  t = 6 years ago
+```
+**Example.** Father's present age is 3× the son's; 5 years ago it was 4×.
+```
+   f = 3s  and  f - 5 = 4(s - 5)
+   3s - 5 = 4s - 20  ->  s = 15, f = 45
+```
+**Example.** 5 years ago father : son = 5 : 1; 2 years later father will be 3× son.
+```
+   Let ages 5 years ago be 5x and x.
+   Now: 5x+5 and x+5. In 2 more years: 5x+7 and x+7.
+   5x + 7 = 3(x + 7)  ->  2x = 14  ->  x = 7
+   Present ages 40 and 12  ->  ratio 10 : 3
+```
+
+### Average of a group when one member changes
+**Example.** The average age of father + 3 sons is 2.5 years more than that of mother + 3 sons. The father is 50.
+```
+   The 3 sons cancel out. The difference of the two totals = 4 x 2.5 = 10
+   So father - mother = 10  ->  mother = 40 years
+```
+This "the common members cancel" idea is the fastest route in every mixed-group question.
+
+```mermaid
+flowchart LR
+    A["Average given"] --> B["Convert to a TOTAL: sum = avg x count"]
+    B --> C["Add or remove members"]
+    C --> D["Divide again for the new average"]
+    E["Age problem"] --> F["Add or subtract the same t from everyone"]
+    F --> G["One equation per sentence"]
+```
+Averages are handled through totals; ages are handled by shifting everyone equally.
+
+### Common mistakes
+- Averaging two averages directly when the group sizes differ. Use totals, or weight them.
+- Forgetting that "t years ago" changes **both** ages, not just one.
+- Averaging speeds by adding and halving — that only works if the **times** are equal, not the distances.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **The total number obtained by a student in Physics, Chemistry and Mathematics together is 120 more than the marks obtained by him in Chemistry. What is the average mark obtained by him in Physics and Mathematics together?** *[Combined Bank Officer (IT) 04.10.2024 compact it 11 (ET: BIBM)]*
+- **The father's age is 36 and the son's age is 16. How many years ago was the father's age three times the son's age?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*
+- **মাতা ও তিন পুত্রের বয়সের গড় অপেক্ষা পিতা ও তিন পুত্রের বয়সের গড় ২.৫ বছর বেশি। পিতার বয়স ৫০ বছর হলে মাতার বয়স কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
+- **The average temperature for the first 4-days of a week is 40.2° C and that of the last 4-days is 41.3° C. If the average temperature for the whole week is 40.6° C, then temperature on the fourth day is-** *[Combined Bank Officer (IT) 04.10.2024 compact it 11 (ET: BIBM)]*
+- **M is older than N but younger than O. If m, n and o are the ages of M, N and O respectively, then which of the following is true?** *[Combined Bank Officer (IT) 04.10.2024 compact it 11 (ET: BIBM)]*
+- **If age is P times then y after 6 years x age is 17 then find the age of y with respect to p.** *[BDCCL; Assistant Manager (Cloud) 14/10/2022 compact it 73 (ET: N/A)]*
+- **5 years ago the ration of father's age to son's age was 5:1 and 2 years later father's age will be 3 times his son's age. What is the ration of their present age?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+- **তিন বছর আগে স্বামী, স্ত্রী ও তাদের সন্তানের গড় বয়স ছিল ২৭ বছর এবং পাঁচ বছর আগে স্ত্রী ও সন্তানের গড় বয়স ছিল ২০ বছর। স্বামীর বর্তমান বয়স কত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+- **M is older than N but younger than O. If m, n and o are the ages of M, N and O respectively, then which of the following is true? [ M বয়সে N থেকে বড়, O থেকে ছোট। M, N, O-এর বয়স m, n, o। কোনটি সঠিক? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 497]]*
+
+**Previous Written questions:**
+- **পিতার বর্তমান বয়স পুত্রের বয়সের ৩ গুণ। ৫ বছর আগে পিতার বয়স পুত্রের বয়সের ৪ গুণ ছিল। পিতা ও পুত্রের বর্তমান বয়স কত?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
+- **What is the Average of 1 to 49 numbers?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1462 (ET: N/A)]*
+- **If the average of seven consecutive even numbers is 62, then the one-fourth of twice of total of first and sixth number is?** *[BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
+- **৩. একজনন ক্রিকেটারের 10 ইনিংসে রানের গড় 44.5. 11 তম ইনিংসে কত রান করে আউট হলে, সব ইনিংস মিলিয়ে তার রানের গড় 50 হবে?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
+- **৫. দুইটি সংখ্যার গড় xy. একটি সংখ্যা x হলে অপর সংখ্যাটি কি?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
+
+## Number Theory — Primes, GCD, LCM & Divisibility (7, 4)
+
+### Prime numbers
+- A **prime** has exactly two factors: 1 and itself.
+- **1 is not prime** and **2 is the only even prime**.
+```
+   Primes 1 to 30 : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29   -> 10 primes
+   Primes 1 to 10 : 2, 3, 5, 7                           ->  4 primes
+   Primes 1 to 50 : 15 primes      Primes 1 to 100 : 25 primes
+```
+**Example.** Primes between 60 and 80: 61, 67, 71, 73, 79. Largest − smallest = `79 − 61 = 18`.
+
+**To test if n is prime:** try dividing by every prime up to `sqrt(n)`. For 97, `sqrt(97) ≈ 9.8`, so test 2, 3, 5, 7 only.
+
+### Divisibility rules
+| Divisor | Rule |
+|---|---|
+| 2 | Last digit even |
+| 3 | Digit sum divisible by 3 |
+| 4 | Last two digits divisible by 4 |
+| 5 | Last digit 0 or 5 |
+| 6 | Divisible by 2 **and** 3 |
+| 8 | Last three digits divisible by 8 |
+| 9 | Digit sum divisible by 9 |
+| 11 | (Sum of odd-place digits) − (sum of even-place digits) divisible by 11 |
+
+### GCD (গ.সা.গু) and LCM (ল.সা.গু)
+```
+   GCD x LCM = product of the two numbers        (for TWO numbers only)
+```
+**Example.** GCD = 11, LCM = 7700, one number = 275. Other = `11 × 7700 / 275 = 308`.
+**Example.** GCD = 12, LCM = 288, one number = 96. Other = `12 × 288 / 96 = 36`.
+**Example.** GCD = 12 and LCM = 15 → product = `12 × 15 = 180`.
+
+> Note: the GCD must divide the LCM. "GCD 12, LCM 15" is not actually possible for real numbers, but the exam wants the product formula applied. Answer with the formula and, if asked to comment, say the pair is inconsistent.
+
+**Euclid's algorithm for GCD:**
+```
+   gcd(a, b) = gcd(b, a mod b), stopping when the remainder is 0
+   gcd(48, 18) -> gcd(18, 12) -> gcd(12, 6) -> gcd(6, 0) = 6
+```
+
+### Remainder problems
+**Example.** Smallest number that leaves remainder 1 when divided by 3, 5 and 6.
+```
+   LCM(3, 5, 6) = 30   ->   answer = 30 + 1 = 31
+```
+General rule: if the remainder is the **same** `r` every time, the answer is `LCM + r`.
+
+**Example.** How many positive integers below 10,000 are multiples of both 8 and 18?
+```
+   LCM(8, 18) = 72
+   floor(9999 / 72) = 138
+```
+
+### Nested division
+**Example.** 3 divides `a` giving quotient `b` remainder 2; 3 divides `b` giving quotient 2 remainder 1.
+```
+   b = 3(2) + 1 = 7
+   a = 3(7) + 2 = 23
+```
+Always work from the **inside out** — find `b` first.
+
+### Numbers of digits
+```
+   Smallest 2-digit number = 10    Largest 2-digit number = 99
+   Smallest 3-digit number = 100   Largest 3-digit number = 999
+   Difference for 3 digits = 999 - 100 = 899
+```
+
+```mermaid
+flowchart LR
+    A["Divisibility / remainder question"] --> B["Same remainder each time?"]
+    B -->|"Yes"| C["Answer = LCM + r"]
+    B -->|"No"| D["Set up n = dq + r and solve"]
+    E["Two numbers"] --> F["GCD x LCM = product"]
+```
+Almost every number-theory MCQ is either the LCM rule or the GCD×LCM product rule.
+
+### Common mistakes
+- Counting 1 as prime, or forgetting 2 is prime.
+- Using `GCD × LCM = product` for **three** numbers — it only holds for two.
+- Writing "smallest 3-digit number = 001". It is 100.
+- Forgetting that the GCD always divides both numbers **and** the LCM.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **The number 3 divides ‘a’ with a result of ‘b’ and a remainder of 2. The number 3 divides ‘b’ with a result of 2 and a remainder of 1. What is the value of ‘a’? [ ৩ দিয়ে ‘a’-কে ভাগ করলে ভাগফল হয় ‘b’ এবং ভাগশেষ ২। ৩ দিয়ে ‘b’-কে ভাগ করলে ভাগফল ২ এবং ভাগশেষ ১। ‘a’ এর মান কত? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 345]]*
+- **The number 3 divides 'a' with a result of 'b' and a reminder of 2. The number 3 divides 'b' with a result of 2 and 'a' reminder of 1. What is the value of 'a'?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 19 (ET: BIBM)]*
+- **A prime number is a number that is divisible only by itself and 1. Which of the following is not a prime number?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 19 (ET: BIBM)], [Combined 4 Bank Assistant Programmer (AP) 2020 compact it 153 (ET: DU)]*
+- **৬০ থেকে ৮০ এর মধ্যে বৃহত্তর ও ক্ষুদ্রতম মৌলিক সংখ্যার অন্তর কত?** *[BREB Assistant Programmer 2023 compact it 33 (ET: N/A)]*
+- **How many positive integers less than ten thousand are multiples of both eight and eighteen?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+- **The H.S.F and L.C.M of two number are 12 and 288 respectively. If one of the numbers is 96, find the other.** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+- **How many prime numbers are there from 1 to 10?** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*
+
+**Previous Written questions:**
+- **দুইটি সংখ্যার গ.সা.গু. ১১ এবং ল.সা.গু. ৭৭০০। একটি সংখ্যা ২৭৫ হলে অপর সংখ্যাটি কত?** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 597 (ET: N/A)]*
+- **কোন ক্ষুদ্রতম সংখ্যাকে ৩, ৫ এবং ৬ দ্বারা ভাগ করলে ভাগশেষ ১ হবে?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
+- **৪. দুইটি সংখ্যার গ. সা. গু ও ল. সা. গু যথাক্রমে ১২ ও ১৫। সংখ্যা দুইটির গুনফল কত?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 943 (ET: N/A)]*
+- **১. ১ থেকে ৩০ পর্যন্ত মৌলিক সংখ্যা কয়টি ও কি কি?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
+
+## Permutation & Combination (5, 6)
+
+### The difference in one line
+- **Permutation** — order **matters** (arrangement, sajano).
+- **Combination** — order does **not** matter (selection, bachai).
+
+```
+   nPr = n! / (n - r)!
+   nCr = n! / ( r! (n - r)! )
+   nPr = nCr x r!
+   nCr = nC(n-r)          nC0 = nCn = 1
+   0! = 1
+```
+
+### Counting principles
+- **Multiplication rule (AND):** if one job can be done in `m` ways and then another in `n` ways, together `m × n` ways.
+- **Addition rule (OR):** if a job can be done in `m` ways **or** `n` ways (never both), total `m + n` ways.
+
+### Arranging letters of a word
+```
+   All letters distinct          : n!
+   Some letters repeat           : n! / (p! q! ...)
+   A group must stay TOGETHER    : treat the group as one block,
+                                   then multiply by the arrangements inside it
+```
+**Example.** DIGITAL — 7 letters, vowels I, I, A must stay together.
+```
+   DIGITAL has I twice.
+   Block (IIA) + the 4 consonants D, G, T, L  = 5 units -> 5! = 120
+   Inside the block: 3 letters with I twice -> 3!/2! = 3
+   Total = 120 x 3 = 360
+```
+**Example.** CARBON — vowels A, O must sit in **odd** positions.
+```
+   6 letters, positions 1..6, odd positions are 1, 3, 5 (three of them)
+   Place 2 vowels in 3 odd places: 3P2 = 6
+   Place 4 consonants in the remaining 4 places: 4! = 24
+   Total = 6 x 24 = 144
+```
+**Example.** PROBLEMS with P first and S last.
+```
+   P and S are fixed. The middle 6 letters R,O,B,L,E,M are all different.
+   6! = 720 words
+```
+
+### Selection problems
+**Example.** Choose 5 men from 7 and 2 women from 3.
+```
+   7C5 x 3C2 = 21 x 3 = 63
+```
+**Example.** From 10 books choose 4, but 2 particular books must always be left out.
+```
+   Only 8 books are available -> 8C4 = 70
+```
+**Example.** Bit strings of length 4 with exactly two 1s.
+```
+   Choose which 2 of the 4 positions hold the 1s: 4C2 = 6
+```
+
+### "At least one" — use the complement
+```
+   At least one = Total - none
+```
+**Example.** 6 hospitals and 4 police stations; choose 4 stations with **at least one hospital**.
+```
+   Total ways        = 10C4 = 210
+   No hospital (all 4 from police) = 4C4 = 1
+   At least one hospital = 210 - 1 = 209
+```
+
+### Handshake problems
+Every handshake needs 2 people and order does not matter:
+```
+   Handshakes among n people = nC2 = n(n-1)/2
+   10 people -> 10 x 9 / 2 = 45
+```
+The same formula counts lines through n points, matches in a round-robin league, and connections in a fully linked network.
+
+### Identical objects
+Distributing **identical** objects is a combination, not a permutation.
+**Example.** 3 identical green shirts and 3 identical red shirts to 6 different people, one each.
+```
+   Choose which 3 people get green: 6C3 = 20
+   The other 3 automatically get red.
+   Total = 20
+```
+
+### Circular arrangements
+```
+   n distinct objects in a circle = (n - 1)!
+   If clockwise and anticlockwise count as the same = (n - 1)! / 2
+```
+
+```mermaid
+flowchart LR
+    Q["Counting question"] --> O["Does the ORDER matter?"]
+    O -->|"Yes"| P["Permutation: nPr, n!"]
+    O -->|"No"| C["Combination: nCr"]
+    P --> T["Group together? -> block method"]
+    C --> A["At least one? -> total minus none"]
+```
+Deciding "order or not" first removes almost all the confusion.
+
+### Common mistakes
+- Using `nPr` for a committee. A committee has no order — use `nCr`.
+- Forgetting to divide by the factorials of repeated letters.
+- In "at least one" problems, trying to add up cases instead of subtracting the single "none" case.
+- Forgetting the internal arrangement of a block in "must stay together" questions.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **In how many ways can a group of 5 men and 2 women be made out of a total of 7 men and 3 women? [ ৭ জন পুরুষ এবং ৩ জন মহিলার মধ্য থেকে ৫ জন পুরুষ ও ২ জন মহিলার একটি দল কতভাবে গঠন করা যাবে? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 345]]*
+- **In how many ways can a group of 5 men and 2 women be made out of a total of 7 men and 3 women?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 19 (ET: BIBM)]*
+- **১০ টি বইয়ের মধ্যে ৪টি বই কত প্রকারে বাছাই করা যায়, যাতে নির্দিষ্ট দুইটি বই সর্বদা বাদ থাকে?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 147 (ET: IBA)]*
+- **DIGITAL শব্দটি বর্ণগুলিকে কত প্রকারে সাজানো যায় যাতে স্বরবর্ণগুলি একত্রে থাকে?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*
+- **How many bits string of length 4 bit possible such that they contain 2 ones and 2 zeros?** *[Combined 3 Bank Assistant Programmer 2018 compact it 229 (ET: N/A)]*
+
+**Previous Written questions:**
+- **CARBON word permutations that vowel must occupy odd positions?** *[BCIC Assistant Programmer 14.02.2025 compact it 1329 (ET: BUET)]*
+- **PROBLEMS শব্দটির P ও S কে প্রথমে এবং শেষে যথাক্রমে রেখে কতগুলো শব্দ গঠন করা যায়?** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+- **In how many ways you can distribute 3 identical green shirt and 3 identical red shirt among 6 individual persons.** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+- **Suppose we have 6 hospital and 4 police station. Need to select a 4 stations for interrupted power supply. How many ways can we select where at least one hospital on the uninterrupted power supply list?** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 454 (ET: BUET)]*
+- **Reliability, Permutation related math. (প্রশ্ন সংগ্রহ করা সম্ভব হয়নি)** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1038 (ET: BUET)]*
+- **If 10 people meet each other and each shakes hands only once with each of the others, how many handshakes will there be?** *[Pubali Bank Ltd. Senior Officer (SD) 2018 compact it 1173 (ET: N/A)]*
+
+## Propositional Logic, Truth Tables & Predicate Logic (1, 10)
+
+### Propositions and connectives
+A **proposition** is a sentence that is either **true** or **false**, never both. "4 is odd" is a proposition. "Close the door" is not.
+
+| Name | Symbol | Read as | True when |
+|---|---|---|---|
+| Negation | `¬p` | not p | p is false |
+| Conjunction | `p ∧ q` | p and q | both are true |
+| Disjunction | `p ∨ q` | p or q | at least one is true |
+| Implication | `p → q` | if p then q | **false only when p is true and q is false** |
+| Biconditional | `p ↔ q` | p if and only if q | both have the same value |
+| XOR | `p ⊕ q` | p or q but not both | values differ |
+
+```
+   p   q  | p^q  pvq  p->q  p<->q
+   T   T  |  T    T     T     T
+   T   F  |  F    T     F     F
+   F   T  |  F    T     T     F
+   F   F  |  F    F     T     T
+```
+
+### Three kinds of formula
+- **Tautology** — true in **every** row. Example: `p ∨ ¬p`.
+- **Contradiction** — false in every row. Example: `p ∧ ¬p`.
+- **Contingency** — true in some rows, false in others.
+
+**Example.** Show `(p ∧ q) → (p ∨ q)` is a tautology.
+```
+   p   q | p^q | pvq | (p^q) -> (pvq)
+   T   T |  T  |  T  |  T
+   T   F |  F  |  T  |  T
+   F   T |  F  |  T  |  T
+   F   F |  F  |  F  |  T      <- F -> F is TRUE
+```
+All rows true → tautology. **Reasoning shortcut:** whenever `p ∧ q` is true, `p ∨ q` must also be true, so the implication can never fail.
+
+### Simplifying expressions
+**Example.** `p ∧ (¬p ∨ q)`.
+```
+   Distribute: (p ^ ¬p) v (p ^ q) = F v (p ^ q) = p ^ q
+```
+**Example.** `¬(¬q ∧ (¬p ∨ q)) ∨ ¬p`.
+```
+   Inside : ¬q ^ (¬p v q) = (¬q ^ ¬p) v (¬q ^ q) = (¬p ^ ¬q) v F = ¬p ^ ¬q
+   Negate : ¬(¬p ^ ¬q) = p v q            (De Morgan)
+   Whole  : (p v q) v ¬p = (p v ¬p) v q = T v q = TRUE  -> a tautology
+```
+
+### Key logical equivalences
+```
+   p -> q        = ¬p v q                    (very important)
+   ¬(p -> q)     = p ^ ¬q
+   p <-> q       = (p -> q) ^ (q -> p)
+   p <-> q       = (p ^ q) v (¬p ^ ¬q)
+   Contrapositive: p -> q = ¬q -> ¬p         (always equivalent)
+   Converse      : q -> p                    (NOT equivalent)
+   Inverse       : ¬p -> ¬q                  (NOT equivalent)
+
+   De Morgan : ¬(p ^ q) = ¬p v ¬q     ¬(p v q) = ¬p ^ ¬q
+   Double negation : ¬¬p = p
+   Distributive : p ^ (q v r) = (p ^ q) v (p ^ r)
+```
+
+**Example.** Negate "4 is odd **or** −9 is positive".
+```
+   ¬(p v q) = ¬p ^ ¬q
+   = "4 is not odd AND -9 is not positive"
+```
+
+**Example.** Show `p ↔ q` and `(p ∧ q) ∨ (¬p ∧ ¬q)` are logically equivalent.
+```
+   p   q | p<->q | p^q | ¬p^¬q | (p^q) v (¬p^¬q)
+   T   T |   T   |  T  |   F   |       T
+   T   F |   F   |  F  |   F   |       F
+   F   T |   F   |  F  |   F   |       F
+   F   F |   T   |  F  |   T   |       T
+```
+The two columns match in every row → equivalent.
+
+### Predicate logic
+Propositional logic cannot look **inside** a sentence. Predicate logic can.
+- A **predicate** `P(x)` is a statement about a variable: `P(x)` = "x is a parent".
+- **Quantifiers:**
+  - `∀x P(x)` — **universal**: "for all x, P(x)".
+  - `∃x P(x)` — **existential**: "there exists an x with P(x)".
+
+**Example.** "If someone is female and is a parent, then this person is someone's mother."
+```
+   ∀x [ ( F(x) ^ P(x) ) -> ∃y M(x, y) ]
+
+   F(x)    : x is female
+   P(x)    : x is a parent
+   M(x, y) : x is the mother of y
+```
+
+**Negating quantifiers:**
+```
+   ¬∀x P(x) = ∃x ¬P(x)
+   ¬∃x P(x) = ∀x ¬P(x)
+```
+
+| Point | Propositional logic | Predicate logic |
+|---|---|---|
+| Smallest unit | A whole statement (p, q) | Predicate + object `P(x)` |
+| Variables | None | Yes |
+| Quantifiers | None | `∀` and `∃` |
+| Power | Limited | Can express "all", "some" |
+| Example | `p → q` | `∀x (Man(x) → Mortal(x))` |
+
+```mermaid
+flowchart LR
+    S["Statement"] --> P["Propositional: p, q and connectives"]
+    P --> T["Truth table: 2^n rows"]
+    T --> R["All T = tautology, all F = contradiction"]
+    S --> Q["Predicate: P(x) with for-all / there-exists"]
+```
+A truth table with `2^n` rows settles any propositional question; quantifiers are needed only when the sentence talks about "all" or "some".
+
+### Common mistakes
+- Thinking `F → F` is false. It is **true**; an implication fails only for `T → F`.
+- Confusing the converse with the contrapositive. Only the contrapositive is equivalent.
+- Negating `∀` into `∀ ¬` instead of `∃ ¬`.
+- Drawing fewer than `2^n` rows in a truth table.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **Which of the following statements is the negation of the statements “4 is odd or -9 is positive”?** *[Combined Bank Senior Officer (IT) 2018 compact it 220 (ET: DU)]*
+
+**Previous Written questions:**
+- **Express the following statement as a logical expression, “If someone is female and is a parent, then this person is someone's mother”.** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 664 (ET: N/A)]*
+- **(ক) p \land (\neg p \lor q) - logical expression টির জন্য Truth table প্রস্তুত করুন। যেখানে p, q- Boolean variable.** *[BPSC Sub-Assistant Maintenance Engineer 13.10.2022 compact it 706 (ET: N/A)]*
+- **(খ) দেখাও যে, (p \land q) \rightarrow (p \lor q) is a tautology.** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 774 (ET: N/A)]*
+- **(c) Using truth table finds which of the following implications are equivalent to p \to (p \lor \neg(p \land q)) is a contradiction.** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 890 (ET: N/A)]*
+- **(ii) Propositional logic ও Predicate Logic উদাহরণসহ বর্ণনা করুন।** *[BPSC Assistant Network Engineer 2020 compact it 952-953 (ET: N/A)]*
+- **Propositional Logic and Predicate Logic উদাহরণসহ বুঝিয়ে লিখুন?** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1020 (ET: N/A)]*
+- **(খ) দেখান যে, p ↔ q এবং (p ∧ q) ∨ (¬p ∧ ¬q) logically equivalent.** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
+- **(d) Simplify the following expression: $\neg(\neg q \land (\neg p \lor q)) \lor \neg p$.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1132-1134 (ET: N/A)]*
+- **What is tautology? Write an example of a tautology.** *[WZPDCL Assistant Engineer (CSE) 2019 compact it 1150 (ET: KUET)]*
+- **What is tautology? A statement like $[(A \rightarrow B) \land A] \rightarrow A$ was given and said to prove it is a tautology by using truth table.** *[Bangladesh Bank Assistant Programmer 2016 compact it 1264 (ET: N/A)]*
+
+## Indices, Surds & Logarithms (7, 3)
+
+### Laws of indices
+```
+   a^m x a^n = a^(m+n)          a^m / a^n = a^(m-n)
+   (a^m)^n   = a^(mn)           (ab)^n = a^n b^n
+   a^0 = 1  (a not 0)           a^(-n) = 1 / a^n
+   a^(1/n) = nth root of a      a^(m/n) = (nth root of a)^m
+```
+
+**Example.** `3^20 + 3^20 + 3^20 = 3 × 3^20 = 3^21`.
+**Example.** `2^30 + 2^30 + 2^30 + 2^30 = 4 × 2^30 = 2^2 × 2^30 = 2^32`.
+> The trick: adding `k` copies of `a^n` gives `k · a^n` — convert `k` into a power of the same base.
+
+**Example.** `32^(x+y) = 16^(x+y)`.
+```
+   2^(5(x+y)) = 2^(4(x+y))
+   5(x+y) = 4(x+y)  ->  x + y = 0
+```
+**Example.** `M^0 + cube-root(8) + log_5(125) + (0100)^2 + 5`
+```
+   = 1 + 2 + 3 + 10000 + 5 = 10011
+```
+
+### Surds (মূলদ–অমূলদ)
+```
+   sqrt(a) x sqrt(b) = sqrt(ab)
+   sqrt(a) / sqrt(b) = sqrt(a/b)
+   (sqrt a)^2 = a
+```
+**Rationalising the denominator** — multiply top and bottom by the conjugate:
+```
+   1 / (a + sqrt b)  ->  multiply by (a - sqrt b)
+   (2 + sqrt3)/(2 - sqrt3) x (2 + sqrt3)/(2 + sqrt3)
+     = (2 + sqrt3)^2 / (4 - 3) = 7 + 4sqrt3
+```
+
+**Example.** `4(√6+√2)/(√6−√2) − (2+√3)/(2−√3)`.
+```
+   First term : multiply by (sqrt6 + sqrt2)/(sqrt6 + sqrt2)
+      = 4 (sqrt6 + sqrt2)^2 / (6 - 2) = (8 + 4sqrt12)/4 x ...
+      (sqrt6+sqrt2)^2 = 8 + 4sqrt3 ,  denominator = 4
+      = 4(8 + 4sqrt3)/4 = 8 + 4sqrt3
+   Second term = 7 + 4sqrt3
+   Difference  = (8 + 4sqrt3) - (7 + 4sqrt3) = 1
+```
+
+**Square roots of negatives.** `sqrt(-4) = 2i`, so
+```
+   sqrt(-4) x sqrt(-4) = 2i x 2i = 4i^2 = -4
+```
+> Warning: `sqrt(a)·sqrt(b) = sqrt(ab)` is **only valid for non-negative a and b**. Writing `sqrt(-4)·sqrt(-4) = sqrt(16) = 4` is the classic trap; the answer is **−4**.
+
+### Logarithms
+```
+   log_a(x) = y   means   a^y = x
+
+   log(mn)    = log m + log n
+   log(m/n)   = log m - log n
+   log(m^k)   = k log m
+   log_a(a)   = 1        log_a(1) = 0
+   Base change : log_a(x) = log_b(x) / log_b(a)
+   log_a(x)   = 1 / log_x(a)
+```
+
+**Example.** `log_3(1/81)`.
+```
+   1/81 = 3^(-4)   ->   log_3(3^-4) = -4
+```
+**Example.** `log 2 = a`, `log 5 = b`. Find `log 50`.
+```
+   50 = 2 x 5^2   ->   log 50 = log 2 + 2 log 5 = a + 2b
+   (Or: log 50 = log 100 - log 2 = 2 - a, since a + b = 1.)
+```
+**Example.** `log_4 x = 12`. Find `log_2 (x/4)`.
+```
+   x = 4^12 = 2^24
+   log_2(x/4) = log_2(2^24 / 2^2) = log_2(2^22) = 22
+```
+
+```mermaid
+flowchart LR
+    E["Index / log expression"] --> B["Write everything to the SAME base"]
+    B --> L["Apply the law: add for x, subtract for /"]
+    L --> S["Simplify to a single power"]
+    S --> A["Read off the answer"]
+```
+Getting every term onto a common base is the single move that solves nearly all of these.
+
+### Common mistakes
+- `log(m + n) = log m + log n` — **wrong**. The rule is for a product, not a sum.
+- `a^m + a^n = a^(m+n)` — wrong. Addition is not multiplication.
+- Applying `sqrt(a)·sqrt(b) = sqrt(ab)` to negative numbers.
+- Forgetting that `a^0 = 1` for any non-zero `a`, including a whole bracket raised to 0.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **3^{20}+3^{20}+3^{20}=?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 23 (ET: BIBM)]*
+- **32^{x+y} = 16^{x+y}, what is the value x?** *[Petrobangla; Assistant Engineer 16/12/2022 compact it 73 (ET: N/A)]*
+- **\sqrt{-4} \times \sqrt{-4} = কত?** *[BTRC Assistant Director (Technical) 2022 compact it 65 (ET: MIST)]*
+- **If \log_4(x)=12 then find \log_2(4/x)** *[BDCCL; Assistant Manager (Cloud) 14/10/2022 compact it 73 (ET: N/A)]*
+- **2^{30}+2^{30}+2^{30}+2^{30}= কত?** *[BDCCL; Assistant Manager (Cloud) 14/10/2022 compact it 74 (ET: N/A)]*
+- **If \log_4 x = 12, then \log_2 \frac{x}{4} = ?** *[BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)]*
+- **If \log 2 = a and \log 5 = b, then \log 50 =?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 135 (ET: N/A)]*
+
+**Previous Written questions:**
+- **\frac{4(\sqrt{6}+\sqrt{2})}{\sqrt{6}-\sqrt{2}} - \frac{2+\sqrt{3}}{2-\sqrt{3}} = ?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 447 (ET: BIBM)]*
+- **\log_3 \frac{1}{81} এর মান কত?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
+- **M^0 + \sqrt[3]{8} + \text{Logs}_5{125} + (0100)^2 + 5** *[BREB Junior Assistant Manager (ICT) 2021 compact it 949 (ET: N/A)]*
+
+## Simple & Compound Interest (5, 5)
+
+### Simple interest
+```
+   I = P x r x t                (r as a decimal)   or   I = Pnr/100 (r as %)
+   A = P + I = P(1 + rt)
+
+   P = principal (mula/asol),  r = rate per year,  t = time in years
+```
+Simple interest is the **same amount every year**, because it is always worked out on the original principal.
+
+**Example.** Tk 300 for 4 years plus Tk 500 for 5 years gives Tk 148 total interest at the same rate. Find the rate.
+```
+   300 x 4 x r + 500 x 5 x r = 148
+   1200r + 2500r = 148
+   3700r = 148  ->  r = 0.04 = 4%
+```
+
+**Example.** Borrowed for 120 days; the bank charged Tk 360 at 6% per year.
+```
+   t = 120/360 year = 1/3 year   (banks often use a 360-day year)
+   360 = P x 0.06 x (1/3) = 0.02 P
+   P = Tk 18,000
+```
+> If a 365-day year is used, `t = 120/365` and `P ≈ Tk 18,250`. State the convention you use.
+
+**Example.** A sum grows to Tk 10,000 in 5 years and Tk 12,000 in 10 years at simple interest.
+```
+   Interest for the second 5 years = 12000 - 10000 = 2000
+   So interest for the first 5 years is also 2000
+   Principal = 10000 - 2000 = Tk 8,000
+```
+This "equal blocks" idea is the fastest way to handle two-amount simple-interest questions.
+
+**Example.** 12% per year; Tk 200 earns Tk 96 interest in how many years?
+```
+   96 = 200 x 0.12 x t = 24t   ->   t = 4 years
+```
+
+### Compound interest
+```
+   A  = P (1 + r)^t                  compounded yearly
+   CI = A - P = P[(1 + r)^t - 1]
+
+   Compounded n times a year :  A = P (1 + r/n)^(nt)
+```
+**Example.** P = 10,000, r = 10%, t = 3 years.
+```
+   SI = 10000 x 0.10 x 3 = Tk 3,000
+   CI = 10000(1.1)^3 - 10000 = 13310 - 10000 = Tk 3,310
+```
+
+### Difference between CI and SI
+```
+   For 2 years :  CI - SI = P r^2
+   For 3 years :  CI - SI = P r^2 (3 + r)
+```
+**Example.** P = 10,000, r = 10%, 2 years → difference = `10000 × 0.01 = Tk 100`. Check: `2100 − 2000 = 100`. ✓
+
+### Mixed SI and CI
+**Example.** A father splits his property between sons A and B. A invests at 8% compound, B at 10% simple. After 2 years both amounts are equal (say each gets `x` and `y`).
+```
+   x(1.08)^2 = y(1 + 0.10 x 2)
+   1.1664 x = 1.2 y     ->     x/y = 1.2 / 1.1664 = 1.0288
+```
+So A must receive about **2.88% more** than B.
+
+### Population growth — the same formula
+Population growth uses the compound formula, with the growth rate written as a fraction.
+**Example.** A country of 80 lakh has 30 births per 1000 people per year. Population after 3 years?
+```
+   r = 30/1000 = 0.03
+   P = 80,00,000 x (1.03)^3 = 80,00,000 x 1.092727 = 87,41,816 (approx)
+```
+> This counts births only. If a death rate is also given, use the **net** rate (births − deaths).
+
+### Splitting a loan at two rates
+**Example.** A person borrows at 4% and at 6%; total loan `L` and total interest `I` are given.
+```
+   Let the 4% part be x, so the 6% part is (L - x).
+   0.04x + 0.06(L - x) = I
+   -0.02x = I - 0.06L    ->    x = (0.06L - I) / 0.02
+```
+This single equation solves every "two rates, one total" question.
+
+```mermaid
+flowchart LR
+    Q["Interest question"] --> S["Is interest paid on the ORIGINAL amount only?"]
+    S -->|"Yes"| A["Simple: I = Prt"]
+    S -->|"No"| B["Compound: A = P(1+r)^t"]
+    A --> C["Interest is equal every year"]
+    B --> D["Interest grows every year"]
+```
+Deciding simple vs compound first is the only real decision in these questions.
+
+### Common mistakes
+- Using `r = 6` instead of `r = 0.06` in the formula (or mixing the two forms).
+- Forgetting to convert days or months into **years**.
+- Reporting the amount `A` when the question asked for the interest `I`, or the reverse.
+- Using the yearly formula when interest compounds half-yearly — then `r` halves and `t` doubles.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **৮০ লক্ষ জনসংখ্যার একটি দেশে প্রতি হাজারে ৩০ জন মানুষ জন্মগ্রহণ করে। ৩ বছর পর দেশটির মোট জনসংখ্যা কত হবে?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
+- **A man borrowed some money for 120 days. He asked the banker for the money and the banker charged Tk.360 interest @6% per annum. What was the amount heborrowed?** *[Combined Bank Officer (IT) 04.10.2024 compact it 11 (ET: BIBM)]*
+- **কোন আসল ৫ বছরে সরল সুদে বৃদ্ধি পেয়ে ১০,০০০ টাকা এবং ১০ বছরে বৃদ্ধি পেয়ে ১২,০০০ টাকা হবে?** *[BDCCL; Assistant Manager (Cloud) 14/10/2022 compact it 74 (ET: N/A)]*
+- **১২% এর মুনাফা ২০০ টাকার মুনাফা ৯৬ টাকা হয় কত বছরে?** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 448]]*
+- **A man borrowed some money for 120 days. He asked the banker for the money and the banker charged Tk. 360 interest @ 6% per annum. What is the amount he borrowed?[ একজন ব্যক্তি ১২০ দিনের জন্য কিছু টাকা ধার নিলেন। ব্যাংক 6% বার্ষিক হারে 360 টাকা সুদ চার্জ করল। তিনি কত টাকা ধার নিয়েছিলেন? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 496]]*
+
+**Previous Written questions:**
+- **৮০ লক্ষ জনসংখ্যার একটি দেশে প্রতি হাজারে ৩০ জন মানুষ জন্মগ্রহণ করে। ৩ বছর পর দেশটির মোট জনসংখ্যা কত হবে?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1368 (ET: BUET)]*
+- **একজন ৪% ও ৬% সুদে দুটি ঋণ নিয়েছে। মোট ঋণ এবং মোট সুদের মান দেওয়া আছে। ৪% ও ৬% হারে নেওয়া ঋণের পরিমাণ কত ছিল? [সম্পূর্ণ প্রশ্ন সংগ্রহ করা সম্ভব হয়নি]** *[Bangladesh Computer Council (BCC) Post: AP/Technical Writer (TW), ANE Marks: 80; Date: 18 Oct 2025 [bitbox it book 239]]*
+- **Math: Interest realated** *[Combined Bank Assistant Programmer 09.02.2024 compact it 299 (ET: BIBM)]*
+- **A father has divided his property between his two sons A and B. A invests the amount at a compound profit of 8\% p.a. B invests the amount of 10\% p.a. simple profit. At the end of 2 years, the profit received by B is Taka 1336 more than the interest received by A. Find A's share in the fathers property of Taka 25000.** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 446 (ET: BIBM)]*
+- **৪. একই হার সুদে ৩০০ টাকার ৪ বছরের সুদ এবং ৫০০ টাকার ৫ বছরের সুদ একতে ১৪৮ টাকা হলে, শতকনা বার্ষিক সুদের হার কত?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 946 (ET: N/A)]*
+
+## Number Series, Sequences & Progressions (7, 3)
+
+### Arithmetic progression (AP)
+A sequence where each term is the previous one plus a fixed **common difference** `d`.
+```
+   nth term :  a_n = a + (n - 1)d
+   Sum      :  S_n = (n/2)[ 2a + (n - 1)d ]
+            :  S_n = (n/2)(first + last)
+   Number of terms : n = (last - first)/d + 1
+```
+
+**Example.** In 5, 8, 11, 14, … which term is 383?
+```
+   a = 5, d = 3
+   383 = 5 + (n-1)3  ->  378 = 3(n-1)  ->  n = 127th term
+```
+**Example.** How many terms in 5, 8, 11, …, 50?
+```
+   n = (50 - 5)/3 + 1 = 15 + 1 = 16 terms
+```
+**Example.** `9 + 7 + 5 + …` sums to −144. Find `n`.
+```
+   a = 9, d = -2
+   -144 = (n/2)[18 + (n-1)(-2)] = (n/2)(20 - 2n) = n(10 - n)
+   n^2 - 10n - 144 = 0  ->  (n - 18)(n + 8) = 0  ->  n = 18
+```
+
+### Standard sums (memorise)
+```
+   1 + 2 + 3 + ... + n          = n(n + 1) / 2
+   1 + 3 + 5 + ... (first n odd) = n^2
+   2 + 4 + 6 + ... (first n even)= n(n + 1)
+   1^2 + 2^2 + ... + n^2        = n(n+1)(2n+1) / 6
+   1^3 + 2^3 + ... + n^3        = [ n(n+1)/2 ]^2
+```
+**Example.** Sum of the first `n` odd natural numbers = **n²**. (1=1, 1+3=4, 1+3+5=9 …)
+**Example.** `1 + 2 + … + 30 = 30 × 31 / 2 = 465`.
+**Example.** `1² + 2² + … + 7² = 7 × 8 × 15 / 6 = 140`.
+**Example.** Six family members pay their membership numbers 1 to 6 → `6 × 7 / 2 = 21`.
+
+**Example.** `99 + 98 + 97 + … + 40`.
+```
+   Sum(1..99) - Sum(1..39) = 4950 - 780 = 4170
+   Or: n = 99 - 40 + 1 = 60 terms, S = (60/2)(99 + 40) = 30 x 139 = 4170
+```
+
+### Geometric progression (GP)
+Each term is the previous one **multiplied** by a fixed ratio `r`.
+```
+   nth term : a_n = a r^(n-1)
+   Sum      : S_n = a(r^n - 1)/(r - 1)   for r != 1
+   Infinite sum (|r| < 1) : S = a / (1 - r)
+```
+
+### The "trees along a road" pattern
+Objects planted at equal gaps along a line:
+```
+   number of gaps = number of objects - 1
+```
+**Example.** 201 trees on a 2 km road → 200 gaps → gap = `2000/200 = 10 m`.
+On a 50 km road with the same gap: `50000/10 = 5000` gaps → **5001 trees**.
+
+### Spotting the pattern in a series MCQ
+```
+   1. Take the differences between consecutive terms.
+      Constant difference        -> AP
+   2. Take the ratios.
+      Constant ratio             -> GP
+   3. Second differences constant -> quadratic (n^2 type)
+   4. Check for squares, cubes, primes, alternate patterns
+```
+
+```mermaid
+flowchart LR
+    S["Series"] --> D["Find the differences"]
+    D -->|"Constant"| AP["AP: a + (n-1)d"]
+    D -->|"Not constant"| R["Find the ratios"]
+    R -->|"Constant"| GP["GP: a r^(n-1)"]
+    R -->|"Not constant"| Q["Check squares, cubes, primes"]
+```
+Differences first, ratios second — that order identifies almost every exam series.
+
+### Common mistakes
+- Using `n` as the last term instead of the position. In `a + (n−1)d`, `n` is the **position**.
+- Counting objects instead of gaps in "trees / poles / fence" problems.
+- Forgetting `+1` in `n = (last − first)/d + 1`.
+- Using the AP sum formula on a GP.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **প্রথম n সংখ্যক বিজোড় স্বাভাবিক সংখ্যার সমষ্টি কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
+- **১ থেকে ৩০ পর্যন্ত সংখ্যাসমূহের যোগফল কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
+- **1^2 + 2^2 + 3^2 + ................ + 7^2 ধারাটির সমষ্টি কত?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 9 (ET: BIBM)]*
+- **On a2 km road, a total of 201 trees are planted on the side of the road at equal distances. How many such trees will be planted on a 50 km road such that the distance between two consecutive trees is the same as that of the consecutive trees on the 2 km road?** *[Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)]*
+- **Of the series 5+8+11+14 ________ which term is 383?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*
+- **If each of the six members of a family gives money as per their membership number, then what will be the total amount?** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*
+- **In the given AP series find the number of items 5,8,11,14,17,20, .......,50** *[Combined 3 Bank Assistant Programmer 2018 compact it 229 (ET: N/A)]*
+
+**Previous Written questions:**
+- **প্রথম ক সংখ্যক বিজোড় স্বাভাবিক সংখ্যার সমষ্টি কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1368 (ET: BUET)]*
+- **9+7+5+.......ধারাটির যোগফল -১৪৪ হলে, n = কত?** *[BARC Data Entry Officer 10.09.2022 compact it 703 (ET: N/A)]*
+- **৯৯ + ৯৮ + ৯৭ + ------+৪০ = কত?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
+
+## Speed, Time, Distance, Trains & Boats (6, 4)
+
+### The base formula
+```
+   Distance = Speed x Time        Speed = Distance / Time       Time = Distance / Speed
+
+   km/h  ->  m/s  :  multiply by 5/18
+   m/s   ->  km/h :  multiply by 18/5
+```
+
+### Average speed
+```
+   Average speed = TOTAL distance / TOTAL time
+```
+**Never** average the two speeds directly. For equal distances at speeds `u` and `v`:
+```
+   Average speed = 2uv / (u + v)          (harmonic mean)
+```
+**Example.** 300 km at 100 km/h one way; the average for the whole trip is 120 km/h. Find the return speed.
+```
+   Total distance = 600 km,  total time = 600/120 = 5 h
+   Time out = 300/100 = 3 h   ->   time back = 2 h
+   Return speed = 300/2 = 150 km/h
+```
+
+### Trains
+A train must cover its **own length** as well as the object's length.
+```
+   Passing a pole / man         : distance = length of train
+   Passing a platform or bridge : distance = train + platform
+```
+**Example.** Train 170 m long at 63 km/h crosses a bridge in 30 s.
+```
+   63 km/h = 63 x 5/18 = 17.5 m/s
+   Distance = 17.5 x 30 = 525 m
+   Bridge = 525 - 170 = 355 m
+```
+**Example.** Train 220 m at 45 km/h crossing a 260 m tunnel.
+```
+   45 km/h = 12.5 m/s ,  distance = 220 + 260 = 480 m
+   Time = 480 / 12.5 = 38.4 s
+```
+
+### Relative speed
+```
+   Same direction     : relative speed = u - v
+   Opposite direction : relative speed = u + v
+```
+**Example.** Two trucks 300 km apart move towards each other; A does 50 km/h and B does 50 km/h (equal speeds).
+```
+   Relative speed = 100 km/h   ->   time = 300/100 = 3 hours
+```
+> If only A's speed is given, the question is incomplete — say so and state the formula `t = 300/(50 + v)`.
+
+### Boats and streams
+```
+   Downstream speed (stream helping) : D = b + s
+   Upstream speed   (against stream) : U = b - s
+
+   Boat speed in still water : b = (D + U)/2
+   Stream speed              : s = (D - U)/2
+```
+**Example.** A man rows at 5 km/h in still water and 3.5 km/h against the current.
+```
+   s = 5 - 3.5 = 1.5 km/h
+   Downstream = 5 + 1.5 = 6.5 km/h
+```
+**Example.** Boat covers 143 km upstream in 13 h and downstream in 11 h.
+```
+   U = 143/13 = 11 km/h ,  D = 143/11 = 13 km/h
+   b = (13 + 11)/2 = 12 km/h ,  s = (13 - 11)/2 = 1 km/h
+```
+**Example.** Boat 15 km/h, stream 5 km/h, travel 30 km and return.
+```
+   Down = 20 km/h -> 30/20 = 1.5 h
+   Up   = 10 km/h -> 30/10 = 3.0 h
+   Total = 4.5 hours
+```
+**Example.** A boat goes 15 km upstream and 22 km downstream in 5 hours. With `b` and `s` unknown this gives one equation in two unknowns:
+```
+   15/(b - s) + 22/(b + s) = 5
+```
+A second condition is needed for a unique answer — if the paper gives only this, state the equation and any assumption you make.
+
+### Late departure problems
+**Example.** A plane starts 30 minutes late for a 1500 km trip and must still arrive on time by raising its speed by `x` km/h.
+```
+   1500/v - 1500/(v + x) = 1/2
+```
+Solve this single equation for whichever quantity is unknown.
+
+```mermaid
+flowchart LR
+    Q["Motion question"] --> T["Train? add both lengths"]
+    Q --> B["Boat? use b+s and b-s"]
+    Q --> R["Two movers? use relative speed"]
+    T --> F["d = s x t, in consistent units"]
+    B --> F
+    R --> F
+```
+Convert units first, then pick the right distance — that is where most marks are lost.
+
+### Common mistakes
+- Averaging two speeds by adding and halving (only correct when the **times** are equal).
+- Forgetting the train's own length when it crosses a bridge.
+- Mixing km/h with metres and seconds.
+- Swapping upstream and downstream.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **If a man rows at 5km/hr in still water and 3.5 km/hr against the current, find his rate along the current.** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*
+- **A train went 300 km from city X to city Y at an average speed of 100 km/h. At what speed did it travel on the way back if its average speed for the whole trip was 120 km/h.** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*
+- **A boat sailing against a stream of river takes 6 hours to travel 24 kms, while sailing with the stream it takes 4 hours to travel the same distance. What is the speed of the stream?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*
+- **Length of a train is 170 meters and speed of train is 63 km/hour. This train can pass a bridge in 30 seconds, then find the length of the bridge.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 109 (ET: N/A)]*
+- **Two trucks 300 km away are travelling towards each other with a constant speed. Truck A is moving at a constant speed of 50 km/h. How long does it take for them to meet?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 123 (ET: N/A)]*
+- **A train 220 m long is moving at 45km/h. The time taken by the train to cross a tunnel 260m long. Is** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+
+**Previous Written questions:**
+- **A boat travels 15 km upstream and 22 km downstream in 5 hr. find out the speed of the stream.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 312 (ET: BIBM)]*
+- **A boat covers 143 km upstream in 13 hours and the same distance downstream in 11 hours. What is the speed (in km/hr) of the boat in still (without stream) water?** *[BARC Programmer 04.08.2023 compact it 597 (ET: N/A)]*
+- **An aeroplane started 30 minutes later than the scheduled time from a place 1500 km away from its destination. To reach the destination at the scheduled time the pilot had to increase the speed by 250 km/h. What was the speed of the aeroplane per hour during the journey?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 559 (ET: BIBM)]*
+- **নৌকার গতিবেগ ঘন্টায় ১৫কিমি ও স্রোতের গতিবেগ ঘন্টায় ৫কিমি। ৩০কিমি গিয়ে ফিরে আসতে মোট সময় কত?** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 923 (ET: N/A)]*
+
+## Analytical Reasoning, Puzzles & Magic Squares (5, 4)
+
+### Direction sense
+Draw the path on paper. North is up, east is right. Cancel opposite movements, then use Pythagoras for the straight-line distance.
+**Example.** 5 m north, 3 m east, 2 m south.
+```
+   North-south : 5 - 2 = 3 m north
+   East-west   : 3 m east
+   Distance = sqrt(3^2 + 3^2) = 3 sqrt2 = 4.24 m (approx)
+```
+
+### Weighing puzzles (balance scale)
+A balance gives **three** outcomes (left heavier, right heavier, equal), so each weighing splits the items into 3 groups.
+```
+   With k weighings you can find the odd item among up to 3^k items
+   3^1 = 3, 3^2 = 9, 3^3 = 27
+```
+**Example.** 8 balls, one heavier. `3^2 = 9 ≥ 8`, so **2 weighings** are enough.
+```
+   Weighing 1 : 3 vs 3
+       balanced -> the heavy ball is in the remaining 2
+       unbalanced -> it is in the heavier group of 3
+   Weighing 2 : compare 1 vs 1 from that group of 2 or 3
+```
+
+### Syllogism
+A **syllogism** draws a conclusion from two given statements.
+```
+   All birds have beaks.        (major premise)
+   All sparrows are birds.      (minor premise)
+   Therefore all sparrows have beaks.   (conclusion)
+```
+Use Venn circles: draw the premises, then check whether the conclusion **must** follow. A conclusion that is merely *possible* is not valid.
+
+Common invalid pattern (converse error):
+```
+   All A are B.  ->  does NOT give  All B are A.
+```
+
+### Verbal analogy
+Find the **relationship** in the first pair, then match it.
+```
+   OATH : PROMISE
+   An oath IS a formal kind of promise  ->  "a type of" relationship
+   Look for a pair where the first word is a formal version of the second.
+```
+Common relationship types: synonym, antonym, part–whole, tool–user, cause–effect, degree (warm : hot).
+
+### Order and ranking
+Write the given comparisons as one chain.
+**Example.** M is older than N but younger than O.
+```
+   N < M < O        (in age)
+   So: n < m < o
+```
+Anything not implied by the chain is unknown — do not assume it.
+
+### Circular seating
+```
+   1. Draw the circle and mark the seats.
+   2. Fix ONE person first (the one with the most information).
+   3. "Two seats to the right" means two seats clockwise as seen from the centre.
+   4. Fill in only what is forced; keep alternatives in a small list.
+```
+With 7 people A–G and rules such as "D sits two seats right of A", start by placing A, place D, then apply each remaining rule in turn.
+
+### Knights and knaves
+A classic logic puzzle:
+- **Knights** always tell the truth.
+- **Knaves** always lie.
+
+Method: assume a person is a knight, follow the consequences, and see whether anything contradicts. If it does, the person is a knave.
+```
+   A says: "I am a knave."
+   If A is a knight, the sentence is true, so A is a knave - contradiction.
+   If A is a knave, the sentence is false, so A is not a knave - contradiction.
+   -> No inhabitant can say this. The statement is impossible.
+```
+The useful general result: nobody on the island can truthfully or falsely claim to be a knave.
+
+### Magic squares
+A **magic square** of order `n` holds the numbers `1` to `n²`, and every row, column and main diagonal adds to the same **magic constant**.
+```
+   Magic constant = n (n^2 + 1) / 2
+
+   n = 3 -> 3(9+1)/2 = 15
+   n = 4 -> 4(16+1)/2 = 34
+```
+The 3×3 magic square (magic number **15**), with 5 always at the centre:
+```
+       +---+---+---+
+       | 2 | 7 | 6 |
+       +---+---+---+
+       | 9 | 5 | 1 |
+       +---+---+---+
+       | 4 | 3 | 8 |
+       +---+---+---+
+```
+
+### Number-placement puzzles
+**Example.** Place 1–9 on a triangle so that each side adds to 17.
+```
+   1. Each CORNER belongs to two sides, so corners are counted twice.
+   2. Sum of all three sides = 45 + (sum of corners) = 3 x 17 = 51
+   3. So the corners must add to 51 - 45 = 6  ->  corners are 1, 2, 3
+   4. Fill each side with the remaining numbers so it totals 17.
+      Example side: 1, 5, 8, 3  (1+5+8+3 = 17)
+```
+The "corners counted twice" idea solves every puzzle of this family.
+
+```mermaid
+flowchart LR
+    P["Puzzle"] --> D["Draw it: path, circle, grid"]
+    D --> F["Fix the most constrained item first"]
+    F --> A["Apply each condition one at a time"]
+    A --> C["Check the answer against EVERY condition"]
+```
+Drawing and fixing the most-constrained element first turns reasoning puzzles into bookkeeping.
+
+### Common mistakes
+- Assuming extra information that the puzzle never stated.
+- In syllogisms, accepting a conclusion that is only possible, not forced.
+- Mixing up left and right in circular seating (decide the viewpoint once and stick to it).
+- Forgetting that corners are double-counted in border-sum puzzles.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **তিন ক্রমের ম্যাজিক বর্গে ম্যাজিক সংখ্যা কোনটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
+- **A went 5 meters to the north, then 3 meters to the east, and then 2 meters to the south. What is the distance from A's starting point to his final position?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*
+- **There are 8 balls, and one of them is heavier than the other 7, which are of the same weight. How many weddings are required to guarantee finding the heavier ball?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*
+- **All birds have beaks, and all sparrows are birds, so all sparrows must have beaks. **Ans: Syllogism**** *[EGCB Assistant Engineer (ICT) 2022 compact it 72 (ET: BUET)]*
+- **Which of the following resembles OATH: PROMISE? [ নিচের কোনটি OATH : PROMISE-এর মতো সম্পর্ক প্রকাশ করে? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 493]]*
+
+**Previous Written questions:**
+- **তিন ক্রমের ম্যাজিক সংখ্যা কোনটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1368 (ET: BUET)]*
+- **A, B, C, D, E, F, G are sitting in a circular arrangement. Each of them wears caps of either red, blue, or green color. Conditions are (i) D sits two seats right of A. A is wearing green cap (ii) C sits two seats left of B. C is wearing blue cap (iii) E sits in between F and G. E is wearing red cap (iv) No two person sitting next to each other can have same color cap Find the cap color of everyone.** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+- **Explain knight knave problem.** *[Teletalk Assistant Manager (IT) 2023 compact it 465 (ET: N/A)]*
+- **Suppose You've [1-9] ordering number, put the appropriate number below this figure such as each side have 17 up.** *[Pubali Bank Ltd. Senior Officer (SD) 2018 compact it 1174 (ET: N/A)]*
+
+## Ratio, Proportion & Mixtures (6, 3)
+
+### Ratio basics
+```
+   a : b  means  a/b.  Multiplying or dividing BOTH parts by the same
+   non-zero number does not change the ratio.
+
+   If a : b = 2 : 3, write a = 2k and b = 3k.
+```
+Introducing `k` is the single most useful move in ratio questions.
+
+**Example.** Three boys have marbles in the ratio 19 : 5 : 3, and the smallest share is 9.
+```
+   3k = 9  ->  k = 3
+   Largest = 19k = 57 marbles
+```
+**Example.** Male : female = 13 : 19 in a class of 224 people, which also includes 1 teacher, 1 administrator and 30 evaluators.
+```
+   Students = 224 - 32 = 192
+   13k + 19k = 192  ->  32k = 192  ->  k = 6
+   Males = 78, females = 114
+```
+
+### Proportion
+```
+   a : b = c : d      means      a d = b c      (cross multiplication)
+   Third proportional to a and b : b^2 / a
+   Mean proportional between a and b : sqrt(ab)
+```
+
+### Mixtures — the milk-and-water type
+Track the **quantity of each part**, not the ratio, while things are being added.
+**Example.** 64 litres of milk and water in the ratio 5 : 3. How much water must be added to make it 3 : 5?
+```
+   Milk  = 64 x 5/8 = 40 L        Water = 64 x 3/8 = 24 L
+   Milk does not change. We need milk : water = 3 : 5.
+   40 / (24 + x) = 3/5
+   200 = 72 + 3x   ->   x = 42.67 L  (approximately 42.7 litres)
+```
+> Check it: 40 : 66.67 = 3 : 5. ✔
+
+**Example.** Three jars with milk : water = 1:2, 2:3 and 3:4 are poured into one jar (equal volumes, say 1 unit each).
+```
+   Milk  = 1/3 + 2/5 + 3/7 = 35/105 + 42/105 + 45/105 = 122/105
+   Water = 2/3 + 3/5 + 4/7 = 70/105 + 63/105 + 60/105 = 193/105
+   Ratio = 122 : 193
+```
+> If the jars are not equal in size, weight each fraction by its volume.
+
+### Rule of alligation
+Used when two things of different "strength" are mixed to a target strength:
+```
+       Cheaper (c)              Dearer (d)
+              \                  /
+               \                /
+                 Mean price (m)
+               /                \
+     (d - m)  /                  \  (m - c)
+
+   Quantity of cheaper : Quantity of dearer = (d - m) : (m - c)
+```
+This works for price, purity, percentage of milk, or marks — anything measured per unit.
+
+### Gold purity (karat)
+```
+   Purity % = (Karat / 24) x 100        24K = 100% pure
+
+   22K = 22/24 = 91.67%   ->  gold : alloy = 11 : 1
+   18K = 18/24 = 75.00%   ->  gold : alloy =  3 : 1
+```
+To mix two purities into a target, apply alligation with karat values.
+
+### Equivalence problems
+**Example.** One quart of milk fills either 3 large tumblers or 5 small ones.
+```
+   3 large = 5 small  ->  1 large = 5/3 small
+   So 1 large tumbler's milk fills 5/3 small tumblers.
+```
+**Example.** Equal amounts of water make one jar 1/4 full and another 1/3 full.
+```
+   Let the water be W.
+   Jar A capacity = 4W (the one that is 1/4 full) - the LARGER jar
+   Jar B capacity = 3W (1/3 full)               - the SMALLER jar
+   Water in the smaller jar as a fraction of the larger jar = W / 4W = 1/4
+```
+
+### Adding to change a ratio
+**Example.** White : red : green = 2 : 3 : 5. Six more green marbles make it 2 : 3 : 7.
+```
+   White and red do not change, so their parts stay 2k and 3k.
+   Green: 5k + 6 = 7k    ->    2k = 6    ->    k = 3
+   White = 2k = 6 marbles
+```
+The key: the **unchanged** parts keep the same multiplier `k`.
+
+```mermaid
+flowchart LR
+    R["Ratio a : b"] --> K["Write a = 2k, b = 3k"]
+    K --> C["Something added or removed?"]
+    C -->|"Yes"| U["Keep the UNCHANGED part fixed, solve for k"]
+    C -->|"No"| T["Use the total to find k"]
+    U --> A["Answer"]
+    T --> A
+```
+Turning a ratio into `k` converts every such question into one linear equation.
+
+### Common mistakes
+- Adding ratios directly: 1:2 plus 2:3 is **not** 3:5. Convert to actual quantities first.
+- Forgetting that adding water changes the total but not the milk.
+- Using the ratio parts as if they were the real numbers.
+- In alligation, subtracting in the wrong order (the cheaper side takes `d − m`).
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **The ratio of milk and water in 64 liters of a mixture is 5:3. What amount of water is added to make the ratio 3:5?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*
+- **Three boys have marbles in the ration of 19:5:3. If the boy with the least number has 9 marbles, how many marbles does the boy with the highest number have?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*
+- **In distributing milk at a summer camp, it is found that a quart of milk will fill wither 3 large glass tumblers or 5 small glass tumblers. How many small glass tumblers can be filled with one large glass tumbler?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*
+- **A jar contains white, red and green marbles in the ratios 2:3:5 Six more green marbles are added to the jars, and then the ratio becomes 2:3:7. How many white marbles are there in the jar?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 108 (ET: N/A)]*
+- **Equal amounts of water were poured into two empty jars of different capacities, which made one jar 1/4 full and the other jar 1/3 full. If the water in the jar with the lesser capacity is then poured into the jar with the greater capacity, what fraction of the larger jar will be filled with water?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 110 (ET: N/A)]*
+- **The ratio of male students to female students in a class is 13 to 19. If there are 224 people in the class, including one teacher, one administrator, and thirty evaluators, how many people in the class are male students?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Math : Gold purity** *[Combined Bank Assistant Programmer 09.02.2024 compact it 299 (ET: BIBM)]*
+- **In the group of boys and girls, 4 of girls and 13 of boys are 12 years younger. If the members are girls from total members then what would be the strongest group between 12 years younger or more?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 312 (ET: BIBM)]*
+- **In the three jars, milk and water are mixed with the ratio 1:2, 2:3, and 3:4. If all are mixed into one jar, what will be the ratio of milk and water?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 312 (ET: BIBM)]*
+
+## Trigonometry & Heights and Distances (7, 0)
+
+### Basic ratios
+For a right triangle with angle A:
+```
+   sin A = opposite / hypotenuse
+   cos A = adjacent / hypotenuse
+   tan A = opposite / adjacent = sin A / cos A
+
+   cosec A = 1/sin A     sec A = 1/cos A     cot A = 1/tan A
+```
+Memory aid: **SOH-CAH-TOA**.
+
+### Standard values
+| Angle | 0° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|
+| sin | 0 | 1/2 | 1/√2 | √3/2 | 1 |
+| cos | 1 | √3/2 | 1/√2 | 1/2 | 0 |
+| tan | 0 | 1/√3 | 1 | √3 | ∞ |
+
+### Key identities
+```
+   sin^2 A + cos^2 A = 1
+   1 + tan^2 A = sec^2 A        ->   sec^2 A - tan^2 A = 1
+   1 + cot^2 A = cosec^2 A
+
+   sin(90 - A) = cos A          cos(90 - A) = sin A
+   tan(90 - A) = cot A
+```
+
+**Example.** `sec A + tan A = 5/2`. Find `sec A − tan A`.
+```
+   (sec A + tan A)(sec A - tan A) = sec^2 A - tan^2 A = 1
+   So  sec A - tan A = 1 / (5/2) = 2/5
+```
+This "product equals 1" trick appears constantly.
+
+**Example.** `tan A = 5/12`. Find `sin A`.
+```
+   Opposite = 5, adjacent = 12  ->  hypotenuse = sqrt(25 + 144) = 13
+   sin A = 5/13
+```
+(The 5-12-13 triple saves the square root.)
+
+**Example.** `sin A + cos A = sin B + cos B`. What is `A + B`?
+```
+   The function sin x + cos x = sqrt2 sin(x + 45) is symmetric about 45 degrees.
+   So either A = B, or A and B are placed symmetrically about 45 degrees,
+   which gives  A + B = 90 degrees.
+```
+
+**Example.** `6 sin⁻¹(x² − 6x + 8.5) = π`.
+```
+   sin^-1( ... ) = pi/6   ->   x^2 - 6x + 8.5 = sin(pi/6) = 1/2
+   x^2 - 6x + 8 = 0   ->   (x - 2)(x - 4) = 0   ->   x = 2 or 4
+```
+
+### Heights and distances
+- **Angle of elevation** — you look **up** from the horizontal.
+- **Angle of depression** — you look **down** from the horizontal.
+
+```
+   tan(angle) = height / horizontal distance
+```
+**Example.** A pole 6 m high casts a shadow of `2√3` m. Find the sun's elevation.
+```
+   tan(theta) = 6 / (2 sqrt3) = 3/sqrt3 = sqrt3
+   theta = 60 degrees
+```
+**Example.** A billboard 40 m away is seen at an elevation of 30°.
+```
+   height = 40 x tan 30 = 40/sqrt3 = 23.09 m (approx)
+```
+(Add the observer's eye height if the question gives it.)
+
+### Broken pole problems
+When a pole breaks but stays attached, the broken part becomes the **hypotenuse**.
+**Example.** A 48 m pole breaks and the top touches the ground at 30°.
+```
+   Let the standing part be h, the broken (slanted) part be L.
+   h + L = 48
+   sin 30 = h / L   ->   h = L/2   ->   L = 2h
+   h + 2h = 48   ->   h = 16 m
+```
+So it broke at **16 m** above the ground.
+
+### Ladder problems
+A ladder against a wall makes a right triangle with the ground.
+**Example.** Foot 4 m from the wall, top at 3 m height.
+```
+   Ladder length = sqrt(4^2 + 3^2) = 5 m
+```
+
+```mermaid
+flowchart LR
+    Q["Height / distance question"] --> D["Draw the right triangle"]
+    D --> M["Mark the angle, the height and the base"]
+    M --> T["Use tan if base and height; sin/cos if hypotenuse"]
+    T --> A["Substitute the standard value"]
+```
+Drawing the triangle and labelling which side is which decides the ratio for you.
+
+### Common mistakes
+- Mixing up elevation and depression (they are equal in size but measured from different points).
+- Using `sin` where the problem gives the base, not the hypotenuse.
+- Forgetting that a broken pole's slanted piece is the hypotenuse, so the **total** length is `h + L`.
+- Writing `sin²A` as `sin(A²)`. They are different.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **If 6\sin^{-1}(x^2-6x+8.5) = \pi, then the value of x is ______ ?** *[BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)]*
+- **A pole 6\text{m} high casts a shadow 2\sqrt{3}\text{ m} long on the ground, they find the angle of elevation of sun.** *[BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)]*
+- **You are looking at a billboard 40m away with an angle of elevation of 30⁰. At what height is the billboard?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+- **\sec A + \tan A = 5/2 হলে \sec A - \tan A = ?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
+- **একটি ৪৮ মিটার লম্বা খুঁটি ভেঙ্গে সম্পূর্ণভাবে বিচ্ছিন্ন না হয়ে ভূমির সাথে 30^\circ কোন উৎপন্ন করে। খুঁটিটি কত উচুতে ভেঙ্গে ছিল?** *[BREB Assistant Programmer 2023 compact it 33 (ET: N/A)]*
+- **\tan A = 5/12 হলে, \sin A এর মান কত?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*
+- **\sin A + \cos A = \sin B + \cos B এবং A + B = ?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*
+
+## Time & Work, Pipes & Cisterns (6, 1)
+
+### The rate idea
+Never think in "days". Think in **work per day**.
+```
+   If A finishes a job in x days, A's rate = 1/x of the job per day.
+   Rates ADD when people work together.
+
+   Together : 1/x + 1/y = (x + y)/xy   ->   time = xy / (x + y)
+```
+**Example.** A pipe fills a tank in 4 h, another in 6 h.
+```
+   Together = 4 x 6 / (4 + 6) = 24/10 = 2.4 hours = 2 h 24 min
+```
+
+### The LCM method (fastest for exams)
+Set total work = LCM of the given times, then every rate is a whole number.
+**Example.** Machine A fills in 5 h, B in 10 h, C empties in 20 h. All three open.
+```
+   Total work = LCM(5, 10, 20) = 20 units
+   A = 20/5 = +4 units/h
+   B = 20/10 = +2 units/h
+   C = 20/20 = -1 unit/h   (emptying, so negative)
+   Net = 4 + 2 - 1 = 5 units/h
+   Time = 20 / 5 = 4 hours
+```
+
+### Men–days (inverse proportion)
+More workers → fewer days. `Men × Days = constant`.
+```
+   M1 x D1 = M2 x D2
+```
+**Example.** 12 people finish a job in 9 days. How long for 18 people?
+```
+   12 x 9 = 18 x D   ->   D = 6 days
+```
+**Example.** Two workers tile a floor in 2 h 30 min. With 3 more workers (5 in total):
+```
+   2 x 2.5 = 5 x D   ->   D = 1 hour
+```
+The floor's size (20 ft × 35 ft) is extra information that is not needed.
+
+**Full form with efficiency:**
+```
+   (M1 x D1 x H1) / W1 = (M2 x D2 x H2) / W2
+   M = men, D = days, H = hours per day, W = amount of work
+```
+
+### Men and boys of different efficiency
+Set up two equations and solve for the two rates.
+**Example.** 6 men + 8 boys finish in 10 days; 26 men + 48 boys finish in 2 days. How long for 15 men + 20 boys?
+```
+   Let one man do m per day and one boy b per day. Total work = 1.
+   10(6m + 8b) = 1      ->  60m + 80b = 1
+    2(26m + 48b) = 1    ->  52m + 96b = 1
+
+   Subtract: 8m - 16b = 0  ->  m = 2b   (one man = two boys)
+   Put back: 60(2b) + 80b = 1  ->  200b = 1  ->  b = 1/200, m = 1/100
+
+   15 men + 20 boys = 15/100 + 20/200 = 0.15 + 0.10 = 0.25 per day
+   Time = 1 / 0.25 = 4 days
+```
+
+### Different efficiencies given as a ratio
+**Example.** 12 men take 24 days; 12 women take 12 days. All 24 work together.
+```
+   Men's rate   = 1/24 per day (for the group of 12)
+   Women's rate = 1/12 per day (for the group of 12)
+   Together = 1/24 + 1/12 = 3/24 = 1/8
+   Time = 8 days
+```
+
+### The climbing-pole puzzle
+An object that goes up `a` and slips back `b` each cycle.
+**Example.** A monkey climbs 4 ft in one minute and slips 1 ft the next, on a 22 ft pole.
+```
+   Net gain per 2 minutes = 3 ft
+   Careful: once it can REACH the top in an up-minute, it does not slip back.
+   After 12 minutes (6 cycles) it is at 18 ft.
+   In minute 13 it climbs 4 ft -> 22 ft, the top. Done.
+   Answer: 13 minutes
+```
+The whole trick is the **last climb**, which never slips.
+
+```mermaid
+flowchart LR
+    W["Work question"] --> R["Convert every time into a RATE"]
+    R --> L["Or set total work = LCM of the times"]
+    L --> N["Add rates (subtract for an emptying pipe)"]
+    N --> T["Time = total work / net rate"]
+```
+Rates add; times do not. That one sentence prevents most errors here.
+
+### Common mistakes
+- Adding the days (4 h + 6 h = 10 h). Add the **rates**, not the times.
+- Forgetting that an outlet pipe has a **negative** rate.
+- In the slipping-pole puzzle, applying the slip after the final climb.
+- Using direct proportion for men and days — it is **inverse**.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **A pipe can fill a tank in 4 hours, and another pipe can fill it in 6 hours. How much time will they take to fill the tank together?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*
+- **একটি বানর তৈলাক্ত বাঁশ বেয়ে ১ মিনিটে ৪ ফুট উঠে, পরের মিনিটে ১ ফুট নামে। এক ক্ষেত্রে ২২ ফুট লম্বা বাঁশের শীর্ষে পৌঁছাতে কত সময় লাগবে?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
+- **A floor with dimension of 20 feet to 35 feet is needed to be tiled. Two workers can tile that floor in 2 hours and 30 minutes. If they are joined by three other workers of similar ability. How many hours will it take to tile the floor?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 118 (ET: N/A)]*
+- **It takes 5 hours to fill a container using machine A. The same container can be filled suing Machin B in 10 hours. When the container is full, Machine C can fully empty the container in 20 containers how long will it take for the container to be completely filled?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 123 (ET: N/A)]*
+- **If 12 men work on a particular task. it takes them 24 days to complete it. On the other hand, 12 women can complete the same task in 12 days. How many days it takes if the 12 men and 12 women cooperated with each other to finish to finish the same task?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 123 (ET: N/A)]*
+- **যদি ৬ জন পুরুষ ও ৮ জন ছেলে একটি কাজ ১০ দিনে শেষ করতে পারে, এবং ২৬ জন পুরুষ ও ৪৮ জন ছেলে সেই একই কাজ ২ দিনে শেষ করতে পারে, তবে ১৫ জন পুরুষ ও ২০ জন ছেলে ঐ কাজ কত দিনে শেষ করতে পারবে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+
+**Previous Written questions:**
+- **১২ জন লোক একটি কাজ ৯ দিনে করতে পারে। একই হারে কাজ করলে ১৮ জনে কাজটি কত দিনে করতে পারবে?** *[BWMRI Assistant Maintenance Engineer 2022 compact it 736 (ET: N/A)]*
+
+## Probability (4, 3)
+
+### Definition
+```
+   P(E) = (number of favourable outcomes) / (total number of outcomes)
+
+   0 <= P(E) <= 1
+   P(impossible) = 0      P(certain) = 1
+   P(not E) = 1 - P(E)
+```
+The complement rule `P(not E) = 1 − P(E)` is the fastest route for "at least one" questions.
+
+### Addition and multiplication rules
+```
+   P(A or B)  = P(A) + P(B) - P(A and B)
+   Mutually exclusive (cannot both happen): P(A or B) = P(A) + P(B)
+
+   P(A and B) = P(A) x P(B)               if independent
+   P(A and B) = P(A) x P(B | A)           in general
+
+   Conditional : P(B | A) = P(A and B) / P(A)
+```
+
+**Example.** `P(A) = 0.6`, `P(B) = 0.4`, `P(B|A) = 0.2`.
+```
+   P(A and B) = P(A) x P(B|A) = 0.6 x 0.2 = 0.12
+   P(A or B)  = 0.6 + 0.4 - 0.12 = 0.88
+```
+
+### Dice
+Two dice → `6 × 6 = 36` equally likely outcomes.
+```
+   Sum :   2  3  4  5  6  7  8  9 10 11 12
+   Ways:   1  2  3  4  5  6  5  4  3  2  1
+```
+**Example.** P(sum = 7) = `6/36 = 1/6`. The most likely sum is always **7**.
+**Example.** P(sum = 6) = `5/36`. The five ways are (1,5)(2,4)(3,3)(4,2)(5,1).
+
+**Example.** One die: P(odd **or** less than 4).
+```
+   Odd        = {1, 3, 5}
+   Less than 4 = {1, 2, 3}
+   Union      = {1, 2, 3, 5}  ->  4/6 = 2/3
+```
+Notice the overlap {1, 3} must not be counted twice.
+
+### Selection without replacement
+**Example.** 4 boys and 4 girls; pick 2 at random. P(both girls)?
+```
+   Total ways = 8C2 = 28
+   Both girls = 4C2 = 6
+   P = 6/28 = 3/14
+```
+**Sequential view (same answer):** `4/8 × 3/7 = 12/56 = 3/14`. The denominator drops because one person is already taken.
+
+### Binary / bit-string probability
+Each bit is 0 or 1 with probability 1/2, independently.
+**Example.** A random 10-bit number — P(all bits are 1)?
+```
+   (1/2)^10 = 1/1024
+```
+Equivalently: 1 favourable string out of `2^10 = 1024`.
+
+### Two-stage problems (the bag-selection type)
+**Example.** 6 Assistant Directors each bring a bag; only half of the 4 Deputy Directors bring one. A bag is picked at random — what is the chance it belongs to an AD?
+```
+   Bags from ADs = 6
+   Bags from DDs = 4 x 1/2 = 2
+   Total bags = 8
+   P(AD's bag) = 6/8 = 3/4
+```
+The key is to count **bags**, not people.
+
+### Bayes' theorem (for "given that" reversals)
+```
+   P(A | B) = P(B | A) P(A) / P(B)
+```
+Use it when the question gives you the effect and asks for the probability of the cause.
+
+```mermaid
+flowchart LR
+    Q["Probability question"] --> C["Count total outcomes"]
+    C --> F["Count favourable outcomes"]
+    F --> D["Divide"]
+    Q --> A["'At least one'? use 1 - P(none)"]
+    Q --> W["Without replacement? denominator shrinks"]
+```
+Counting correctly is the whole job; the division is trivial.
+
+### Common mistakes
+- Adding probabilities of events that can happen together, without subtracting the overlap.
+- Treating draws **without** replacement as independent.
+- Forgetting that the 36 dice outcomes are ordered, so (2,4) and (4,2) are different.
+- Giving an answer greater than 1.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **In a class there are 4 boys and 4 girls. Two students are selected at random, what is the probability that both will be girls?** *[Petrobangla; Assistant Engineer 16/12/2022 compact it 73 (ET: N/A)]*
+- **If P(A) = 0.6, P(B) = 0.4, P(B/A) = 0.2 then find P(A \cup B) = ?** *[BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)]*
+- **What is the probability of getting a sum of six if two dices are thrown at one?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+- **A fair six-sided die is rolled. Find the probability of getting an odd number or a number less than 4.** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 124 (ET: N/A)]*
+
+**Previous Written questions:**
+- **(b)** In Bangladesh Bank, there are 6 Assistant Directors (ADs) and 4 Deputy Directors (DDs). Each AD brings a bag, while only half of the DDs bring a bag. If a bag is selected at random from all the bags, what is the probability that the chosen bag belongs to a Deputy Director (DD)? *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1324 (ET: DU)]*
+- **If you throw two unbiased dice (each with six sides) together, what is the probability that the sum of two upward faces will be 7? Explain your answer.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 421 (ET: BIBM)]*
+- **10-bits number taken randomly, find the probability that all the bits are 1.** *[Bangladesh Bank Assistant Programmer 2019 compact it 1155 (ET: DU)]*
+
+## Number System, Fractions & Decimals (3, 2)
+
+### Types of numbers
+```
+   Natural numbers  N : 1, 2, 3, ...        (some books include 0)
+   Whole numbers      : 0, 1, 2, 3, ...
+   Integers         Z : ..., -2, -1, 0, 1, 2, ...
+   Rational         Q : can be written a/b with b != 0 (includes 0.5, 1/3, 7)
+   Irrational         : cannot - sqrt2, pi, e
+   Real             R : rational + irrational
+   Complex          C : a + bi
+```
+
+### Digit facts
+```
+   Smallest 1-digit natural number = 1     Largest = 9
+   Smallest 2-digit number = 10            Largest = 99
+   Smallest 3-digit number = 100           Largest = 999
+   Largest 3-digit - smallest 3-digit = 999 - 100 = 899
+```
+
+### Decimal arithmetic
+Count the decimal places in the factors; the product has the sum of those places.
+**Example.** `0.1 × 0.01 + 1`.
+```
+   0.1 x 0.01 = 0.001        (1 place + 2 places = 3 places)
+   0.001 + 1 = 1.001
+```
+**Example.** 1% of 0.025.
+```
+   0.025 x 1/100 = 0.00025
+```
+
+### Comparing fractions — which is smallest?
+Three reliable methods:
+```
+   1. Cross multiply two at a time:
+      a/b vs c/d  ->  compare  a x d  with  b x c
+   2. Convert all to decimals.
+   3. Same numerator: the one with the BIGGEST denominator is smallest.
+      Same denominator: the one with the SMALLEST numerator is smallest.
+```
+**Example.** Compare 3/7 and 4/9 → `3 × 9 = 27` vs `7 × 4 = 28`. Since 27 < 28, **3/7 is smaller**.
+
+### Unit conversion
+```
+   Length : 1 m = 100 cm = 1000 mm ,  1 km = 1000 m
+   Area   : 1 m^2 = 10,000 cm^2         (100^2)
+   Volume : 1 m^3 = 10^6 cm^3           (100^3)
+
+   So  1 cm^3 = 10^-6 m^3 = 0.000001 m^3
+```
+The rule: for **area** square the linear factor, for **volume** cube it. This is the single most common conversion mistake.
+
+```
+   Mass   : 1 kg = 1000 g ,  1 tonne = 1000 kg
+   Volume : 1 litre = 1000 cm^3 = 1000 ml ,  1 m^3 = 1000 litres
+   Time   : 1 hour = 3600 s
+```
+
+### Fractions, decimals and percentages
+| Fraction | Decimal | Percent |
+|---|---|---|
+| 1/2 | 0.5 | 50% |
+| 1/3 | 0.333… | 33⅓% |
+| 1/4 | 0.25 | 25% |
+| 1/5 | 0.2 | 20% |
+| 1/6 | 0.1667 | 16⅔% |
+| 1/8 | 0.125 | 12.5% |
+| 3/4 | 0.75 | 75% |
+| 2/3 | 0.667 | 66⅔% |
+
+Learning this table makes percentage questions much faster — `16⅔%` is simply `1/6`.
+
+### Order of operations
+```
+   BODMAS : Brackets, Order (powers/roots), Division, Multiplication,
+            Addition, Subtraction
+```
+Multiplication and division rank equally, left to right; so do addition and subtraction.
+
+```mermaid
+flowchart LR
+    N["Number"] --> R["Rational? a/b form"]
+    R -->|"Yes"| D["Terminating or recurring decimal"]
+    R -->|"No"| I["Irrational: sqrt2, pi"]
+    N --> U["Unit change? square for area, cube for volume"]
+```
+Classifying the number and fixing the units first removes most of the difficulty.
+
+### Common mistakes
+- Writing `1 m³ = 100 cm³`. It is `10^6 cm³`.
+- Counting 0 as a natural number when the question means counting numbers.
+- Misplacing the decimal point when multiplying.
+- Doing addition before multiplication in a mixed expression.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **0.1 \times 0.01 + 1 = ?** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*
+- **1\text{ cm}^3 কত \text{m}^3 এর সমান?** *[BPSC Instructor 31.10.2022 compact it 66 (ET: N/A)]*
+- **Which one is the smallest?** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What is the largest two-digit natural number (a part of the number system, which includes all positive integers from 1 to infinity)?** *[BCC Assistant Programmer 11.11.2023 compact it 547 (ET: N/A)]*
+- **১. তিন অংকের বৃহত্তম সংখ্যা ও ক্ষুদ্রতম সংখ্যার পার্থক্য কত?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 943 (ET: N/A)]*
+
+## Functions, Matrices & Vectors (4, 0)
+
+### Functions
+A **function** `f` assigns exactly one output to each input.
+- **Domain** — the set of all allowed **inputs** (x-values).
+- **Codomain** — the set the outputs are drawn from.
+- **Range** — the set of values actually produced.
+
+```
+   f(x) = 1/x        : domain = all real x except 0
+   f(x) = sqrt(x)    : domain = x >= 0
+   f(x) = x^2        : domain = all reals, range = y >= 0
+```
+So "domain of a function" is **the set of input values for which the function is defined**.
+
+**Types:**
+- **One-to-one (injective)** — different inputs give different outputs.
+- **Onto (surjective)** — every element of the codomain is hit.
+- **Bijective** — both; only a bijection has an inverse.
+
+### Matrices
+A **matrix** is a rectangular array of numbers, written `m × n` (rows × columns).
+
+```
+   Addition : same size only, element by element
+   Multiplication A(m x n) x B(n x p) = C(m x p)
+       -- the inner dimensions must match
+   AB is generally NOT equal to BA
+```
+
+**Determinant of a 2 × 2 matrix:**
+```
+   A = [ a  b ]        det(A) = ad - bc
+       [ c  d ]
+```
+
+**Singular matrix** — a square matrix with `det = 0`. It has **no inverse**.
+**Example.** For what `k` is `[[k, 8], [4, 2k]]` singular?
+```
+   det = k(2k) - 8(4) = 2k^2 - 32 = 0
+   k^2 = 16   ->   k = 4 or k = -4
+```
+
+**Special matrices:**
+| Name | Condition |
+|---|---|
+| Identity `I` | 1 on the diagonal, 0 elsewhere; `AI = A` |
+| Symmetric | `A^T = A` |
+| Skew-symmetric | `A^T = −A` |
+| Singular | `det(A) = 0` |
+| **Idempotent** | `A² = A` |
+| Involutory | `A² = I` |
+| Nilpotent | `A^k = 0` for some k |
+| Orthogonal | `A^T A = I` |
+
+**Example.** A square matrix with `A² = A` is called **idempotent**.
+
+**Inverse of a 2 × 2 matrix:**
+```
+   A^-1 = (1/det A) [  d  -b ]
+                    [ -c   a ]
+```
+
+### Vectors
+A vector has both **magnitude** and **direction**, written `a = x i + y j + z k`.
+
+**Dot (scalar) product** — gives a **number**:
+```
+   a . b = a1 b1 + a2 b2 + a3 b3 = |a| |b| cos(theta)
+   Perpendicular vectors  ->  a . b = 0
+```
+**Example.** `(5i + j − 3k) · (3i − 4j + 7k)`.
+```
+   = 5(3) + 1(-4) + (-3)(7)
+   = 15 - 4 - 21 = -10
+```
+
+**Cross (vector) product** — gives a **vector** perpendicular to both:
+```
+   |a x b| = |a| |b| sin(theta)
+   Parallel vectors  ->  a x b = 0
+```
+
+**Magnitude:**
+```
+   |a| = sqrt(x^2 + y^2 + z^2)
+```
+
+```mermaid
+flowchart LR
+    M["Square matrix A"] --> D["Compute det(A)"]
+    D -->|"det = 0"| S["Singular: no inverse"]
+    D -->|"det != 0"| I["Invertible: A^-1 exists"]
+    V["Two vectors"] --> P["Dot product -> a number"]
+    V --> C["Cross product -> a vector"]
+```
+For a matrix the determinant decides everything; for vectors, "dot gives a number, cross gives a vector" is the whole distinction.
+
+### Common mistakes
+- Multiplying matrices of mismatched sizes, or assuming `AB = BA`.
+- Writing the dot product as a vector. It is a **scalar**.
+- Forgetting the minus signs in the 2×2 inverse formula.
+- Thinking a singular matrix is one full of zeros — it only needs `det = 0`.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **Value for k, for which A = \begin{bmatrix} k & 8 \\ 4 & 2k \end{bmatrix} is a singular matrix is---?** *[BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)]*
+- **The scalar product of 5\hat{i}+\hat{j}-3\hat{k} and 3\hat{i}-4\hat{j}+7\hat{k} is ______ ?** *[BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)]*
+- **If for a square matrix A, A^2 = A then such a matrix known as-** *[Combined 3 Bank Assistant Programmer 2018 compact it 229 (ET: N/A)]*
+- **Domain of a function is-** *[Combined 3 Bank Assistant Programmer 2018 compact it 230 (ET: N/A)]*
+
+## Numerical Methods, Root Finding & Optimization (2, 2)
+
+### Why numerical methods
+Many equations cannot be solved exactly. Numerical methods find the root step by step, to any accuracy you want.
+
+**Methods for finding a root of `f(x) = 0`:**
+1. **Bisection method**
+2. **False position (Regula Falsi)**
+3. **Newton–Raphson method**
+4. **Secant method**
+5. **Fixed-point iteration**
+
+### Bisection method
+Needs two starting points `a` and `b` with `f(a)` and `f(b)` of **opposite signs** — then a root must lie between them.
+```
+   1. Check f(a) x f(b) < 0
+   2. Take the midpoint  c = (a + b)/2
+   3. If f(a) x f(c) < 0, the root is in [a, c], so set b = c
+      Otherwise the root is in [c, b], so set a = c
+   4. Repeat until |b - a| is smaller than the required accuracy
+```
+It is **slow but always works** (guaranteed convergence), and the error halves each step:
+```
+   error after n steps = (b - a) / 2^n
+```
+
+**Worked example.** Find a root of `x² − 3 = 0` in [1, 2].
+```
+   f(1) = -2  (negative)      f(2) = 1  (positive)   -> a root is inside
+
+   step 1 : c = 1.5   , f = -0.75  -> same sign as f(1) -> a = 1.5
+   step 2 : c = 1.75  , f =  0.0625 -> opposite -> b = 1.75
+   step 3 : c = 1.625 , f = -0.3594 -> a = 1.625
+   step 4 : c = 1.6875, f = -0.1523 -> a = 1.6875
+   step 5 : c = 1.71875, f = -0.0459 -> a = 1.71875
+   ...converging to  sqrt(3) = 1.7320508...
+```
+
+### Newton–Raphson method
+```
+   x_(n+1) = x_n - f(x_n) / f'(x_n)
+```
+Fast — it has **quadratic convergence**, which means the number of correct digits roughly **doubles** at every iteration. So `k` iterations give about `2^k` times the starting accuracy in digit terms.
+
+For a square root, `f(x) = x² − N` gives the famous formula:
+```
+   x_(n+1) = (1/2)( x_n + N / x_n )
+```
+**Example.** `√3` starting from `x₀ = 2`:
+```
+   x1 = (2 + 1.5)/2     = 1.75
+   x2 = (1.75 + 1.7143)/2 = 1.732143
+   x3 = 1.7320508...      -> already 8 correct digits
+```
+Weakness: it needs the derivative, and it fails or diverges if `f'(x)` is near zero or the starting guess is poor.
+
+### Comparison
+| Method | Needs | Speed | Always converges? |
+|---|---|---|---|
+| Bisection | Two points bracketing the root | Slow (linear) | Yes |
+| False position | Two bracketing points | Medium | Yes |
+| Newton–Raphson | One point + derivative | Very fast (quadratic) | No |
+| Secant | Two points, no derivative | Fast | No |
+
+### Simplex method (linear programming)
+The simplex method maximises or minimises a linear objective subject to linear constraints. It moves from corner to corner of the feasible region until no improvement is possible.
+
+Reading the table at any iteration, with `Δⱼ = Zⱼ − Cⱼ`:
+```
+   Some Delta_j < 0                 -> the solution can still be improved
+   All  Delta_j >= 0                -> optimal solution reached
+   Delta_j = 0 for a NON-BASIC var  -> the solution is optimal but NOT unique;
+                                       there are ALTERNATIVE optimal solutions
+```
+That last line is the standard exam point: a zero `Δⱼ` on a non-basic variable means that variable can enter the basis without changing the objective value, so **multiple optimal solutions** exist.
+
+```mermaid
+flowchart LR
+    E["f(x) = 0"] --> B["Bracket a root: f(a).f(b) < 0"]
+    B --> M["Bisection: halve the interval"]
+    E --> N["Newton-Raphson: x - f/f'"]
+    M --> S["Slow but safe"]
+    N --> F["Fast but can diverge"]
+```
+Bisection trades speed for safety; Newton–Raphson trades safety for speed.
+
+### Common mistakes
+- Starting bisection without checking that the signs differ.
+- Forgetting that Newton–Raphson needs `f'(x)`, not `f(x)`, in the denominator.
+- Rounding too early — keep extra digits until the final answer.
+- Reading `Δⱼ = 0` on a **basic** variable as an alternative optimum; it must be a **non-basic** variable.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **At any iteration of simplex method, if \Delta_j\ (Z_j - C_j) corresponding to any non-basic variable X_j is obtained as zero, the solution under the test is-** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*
+- **K iteration by Newton-Raphson of a following square root of a number increases accuracy in number of digits?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 234 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Determine the root of the given equation x^2 - 3 = 0 for x \in [1, 2]** *[BIWTA Assistant Engineer (CSE) 24.02.2023 compact it 458 (ET: BUET)]*
+- **(ক) কোন একটি সমীকরণের মূল নির্ণয়ের জন্য নিউমেরিক্যাল এনালাইসিসে ব্যবহৃত বিভিন্ন পদ্ধতির নাম লিখুন এবং বাইসেকশান পদ্ধতি ব্যবহার করে সমীকরণটির মূল নির্ণয়ের পদ্ধতি ব্যাখ্যা করুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1073 (ET: N/A)]*
+
+## Clock Angles & Angular Measure (4, 0)
+
+### The basic numbers
+```
+   A full circle          = 360 degrees
+   The dial has 12 hours  -> each hour mark = 360/12 = 30 degrees
+   The dial has 60 minutes -> each minute mark = 360/60 = 6 degrees
+
+   Minute hand : 360 degrees in 60 minutes  =  6 degrees per minute
+   Hour hand   : 360 degrees in 12 hours    =  0.5 degrees per minute
+   Relative speed of minute over hour = 6 - 0.5 = 5.5 degrees per minute
+```
+
+### The angle formula
+```
+   Angle = | 30 H - 5.5 M |
+
+   H = hour reading, M = minutes past the hour
+   If the result is more than 180, take  360 - result.
+```
+
+**Example.** At exactly 4 o'clock (H = 4, M = 0):
+```
+   Angle = |30(4) - 5.5(0)| = 120 degrees
+```
+**Example.** At 6:30 (H = 6, M = 30):
+```
+   Angle = |30(6) - 5.5(30)| = |180 - 165| = 15 degrees
+```
+Note the trap: at 6:30 the hour hand is **not** on 6 — it has moved half way to 7. Beginners answer 180°, which is wrong; the answer is **15°**.
+
+**Example.** At 3:20:
+```
+   Angle = |30(3) - 5.5(20)| = |90 - 110| = 20 degrees
+```
+
+### Standard clock situations
+```
+   Hands together (0 degrees)  : 11 times in 12 hours (22 times a day)
+   Hands opposite (180 degrees): 11 times in 12 hours (22 times a day)
+   Hands at right angles       : 22 times in 12 hours (44 times a day)
+
+   The hands overlap every 720/11 = 65 5/11 minutes
+```
+The reason there are 11, not 12, overlaps is that between 11 and 12 o'clock the hands meet only at 12.
+
+### Time for a given angle
+Rearranging the formula:
+```
+   M = ( 30H -+ Angle ) / 5.5
+```
+**Example.** After 4 o'clock, when are the hands at 90°?
+```
+   M = (120 - 90)/5.5 = 5.45 min   ->  about 4:05:27
+   M = (120 + 90)/5.5 = 38.18 min  ->  about 4:38:11
+```
+
+### Angular measure in general
+The same idea applies to any rotating object.
+```
+   1 revolution = 360 degrees = 2 pi radians
+   Degrees = revolutions x 360
+```
+**Example.** A wheel turns 90 times per minute. How many degrees per second?
+```
+   90 revolutions / 60 seconds = 1.5 revolutions per second
+   1.5 x 360 = 540 degrees per second
+```
+
+**Degrees and radians:**
+```
+   180 degrees = pi radians
+   1 radian    = 180/pi = 57.3 degrees (approx)
+   Arc length  = r x theta   (theta in radians)
+```
+
+```mermaid
+flowchart LR
+    T["Time H:M"] --> H["Hour hand = 30H + 0.5M"]
+    T --> N["Minute hand = 6M"]
+    H --> D["Angle = difference"]
+    N --> D
+    D --> C["If > 180, use 360 - angle"]
+```
+The hour hand keeps moving during the hour — remembering that solves almost every clock question.
+
+### Common mistakes
+- Treating the hour hand as fixed on the hour mark.
+- Forgetting to convert a result above 180° into the smaller angle.
+- Saying the hands overlap 12 times in 12 hours (it is 11).
+- Mixing up degrees per minute for the two hands (6 vs 0.5).
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **একটি গাড়ির ঢাকা প্রতি মিনিটে ৯০ বার ঘুরলে ১ সেকেন্ডে কত ডিগ্রি ঘুরবে?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
+- **সাড়ে ছয়টার সময় ঘণ্টা ও মিনিটের কাঁটার মধ্যে ক্ষুদ্রতম কোণের পরিমাণ কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
+- **ঘড়িতে এখন ৪ টা বাজে, ঘণ্টার কাটা ও মিনিটের কাটার মধ্যকার কোণ কত? ১২০ ডিগ্রি** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*
+- **ঘড়িতে এখন ৪ টা বাজে, ঘণ্টার কাঁটা ও মিনিটের কাঁটার মধ্যকার কোণ কত?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*
+
+## Calculus — Differentiation & Integration (1, 2)
+
+### Differentiation basics
+The derivative `f'(x)` is the **rate of change**, or the slope of the tangent.
+```
+   d/dx (x^n)    = n x^(n-1)
+   d/dx (c)      = 0
+   d/dx (e^x)    = e^x
+   d/dx (ln x)   = 1/x
+   d/dx (sin x)  = cos x
+   d/dx (cos x)  = -sin x
+   d/dx (tan x)  = sec^2 x
+
+   Product rule : (uv)'   = u'v + uv'
+   Quotient rule: (u/v)'  = (u'v - uv') / v^2
+   Chain rule   : d/dx f(g(x)) = f'(g(x)) . g'(x)
+```
+
+### Increasing or decreasing
+```
+   f'(x) > 0 everywhere  ->  the function is strictly INCREASING
+   f'(x) < 0 everywhere  ->  strictly DECREASING
+   f'(x) = 0             ->  a stationary point (max, min or inflection)
+```
+**Example.** Is `f(x) = x + cos x` increasing or decreasing?
+```
+   f'(x) = 1 - sin x
+   sin x never exceeds 1, so 1 - sin x >= 0 for every x.
+   It equals 0 only at isolated points (x = pi/2 + 2kpi).
+   -> f is an INCREASING function (monotonically increasing).
+```
+
+### Maxima and minima
+```
+   1. Solve f'(x) = 0 to find the critical points
+   2. f''(x) > 0  ->  minimum
+      f''(x) < 0  ->  maximum
+```
+
+### Integration basics
+```
+   ∫ x^n dx = x^(n+1)/(n+1) + C      (n != -1)
+   ∫ 1/x dx = ln|x| + C
+   ∫ e^x dx = e^x + C
+   ∫ sin x dx = -cos x + C
+   ∫ cos x dx =  sin x + C
+```
+Definite integral:
+```
+   ∫ from a to b of f(x) dx = F(b) - F(a)      where F' = f
+   No "+ C" is needed for a definite integral.
+```
+
+**Worked example.** `∫₀² (2x² + 3x) dx`.
+```
+   Antiderivative F(x) = 2x^3/3 + 3x^2/2
+
+   F(2) = 2(8)/3 + 3(4)/2 = 16/3 + 6 = 34/3
+   F(0) = 0
+
+   Answer = 34/3 = 11.333...
+```
+
+### Integration by parts
+```
+   ∫ u dv = uv - ∫ v du
+```
+Choose `u` by **LIATE**: Logarithmic, Inverse trig, Algebraic, Trigonometric, Exponential — the one earlier in the list becomes `u`.
+
+**Worked example.** `∫ eˣ cos x dx`.
+This needs parts **twice** and then a rearrangement.
+```
+   Let I = ∫ e^x cos x dx
+
+   Step 1: u = cos x, dv = e^x dx
+       I = e^x cos x + ∫ e^x sin x dx
+
+   Step 2: for ∫ e^x sin x dx, take u = sin x, dv = e^x dx
+       ∫ e^x sin x dx = e^x sin x - ∫ e^x cos x dx = e^x sin x - I
+
+   Substitute back:
+       I = e^x cos x + e^x sin x - I
+      2I = e^x (sin x + cos x)
+       I = (e^x / 2)(sin x + cos x) + C
+```
+This "bring I to the other side" trick is worth memorising — the same pattern handles `∫ eˣ sin x dx`.
+
+### Useful integration results
+```
+   ∫ e^(ax) sin(bx) dx = e^(ax)(a sin bx - b cos bx)/(a^2 + b^2) + C
+   ∫ e^(ax) cos(bx) dx = e^(ax)(a cos bx + b sin bx)/(a^2 + b^2) + C
+```
+Checking the worked example with `a = b = 1` gives `eˣ(cos x + sin x)/2`. ✔
+
+### Area under a curve
+```
+   Area between the curve y = f(x) and the x-axis from a to b = ∫ f(x) dx
+```
+If the curve dips below the axis, split the integral at the crossing points and take the absolute value of each piece, otherwise the parts cancel.
+
+```mermaid
+flowchart LR
+    F["Function f(x)"] --> D["Differentiate: rate of change / slope"]
+    F --> I["Integrate: area / total"]
+    D --> M["f' = 0 gives max and min"]
+    I --> A["Definite: F(b) - F(a)"]
+    I --> P["Product of two types? integrate by parts"]
+```
+Differentiation breaks a total into a rate; integration builds a rate back into a total.
+
+### Common mistakes
+- Forgetting `+ C` in an indefinite integral.
+- Applying `x^(n+1)/(n+1)` when `n = −1` — that case gives `ln|x|`.
+- Substituting the limits in the wrong order (it is `F(b) − F(a)`).
+- Stopping after one round of integration by parts when the problem needs two.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **The function f(x)=x+\cos x is ______ ?** *[BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)]*
+
+**Previous Written questions:**
+- **(a)** $\int_0^2 (2x^2+3x)dx$ *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1324 (ET: DU)]*
+- **Solve the problem: \int e^x \cos x\,dx** *[BREB Assistant General Manager (IT) 2021 compact it 935 (ET: N/A)]*
+
+## Coordinate Geometry & Straight Lines (2, 1)
+
+### Points
+```
+   Distance between (x1,y1) and (x2,y2) = sqrt( (x2-x1)^2 + (y2-y1)^2 )
+
+   Midpoint = ( (x1+x2)/2 , (y1+y2)/2 )
+
+   Section formula (divides in m : n internally):
+       ( (m x2 + n x1)/(m+n) , (m y2 + n y1)/(m+n) )
+```
+
+**Centroid of a triangle** — the average of the three vertices:
+```
+   G = ( (x1+x2+x3)/3 , (y1+y2+y3)/3 )
+```
+**Example.** Vertices (0,0), (1,4), (−7,8).
+```
+   G = ( (0+1-7)/3 , (0+4+8)/3 ) = ( -6/3 , 12/3 ) = (-2, 4)
+```
+For a uniform thin plate, the centroid is also the centre of mass.
+
+**Area of a triangle from its vertices:**
+```
+   Area = (1/2) | x1(y2-y3) + x2(y3-y1) + x3(y1-y2) |
+```
+
+### Straight lines
+```
+   Slope through two points : m = (y2 - y1)/(x2 - x1)
+   Slope-intercept form     : y = mx + c
+   Point-slope form         : y - y1 = m(x - x1)
+   General form             : Ax + By + C = 0,  slope = -A/B
+
+   Parallel lines      : same slope, m1 = m2
+   Perpendicular lines : m1 x m2 = -1
+```
+
+**Distance from a point to a line:**
+```
+   d = | A x0 + B y0 + C | / sqrt(A^2 + B^2)
+```
+
+**Distance between two PARALLEL lines** `Ax + By + C₁ = 0` and `Ax + By + C₂ = 0`:
+```
+   d = | C1 - C2 | / sqrt(A^2 + B^2)
+```
+**Example.** `8x + 6y = 17` and `8x + 6y − 37 = 0`.
+```
+   Write both in the same form:
+       8x + 6y - 17 = 0    and    8x + 6y - 37 = 0
+   d = |-17 - (-37)| / sqrt(64 + 36) = 20 / 10 = 2 units
+```
+> The coefficients of `x` and `y` must be **identical** before you subtract the constants. If they are not, multiply one equation through first.
+
+### Circles
+```
+   Centre (0,0), radius r      :  x^2 + y^2 = r^2
+   Centre (h,k), radius r      :  (x-h)^2 + (y-k)^2 = r^2
+   General form                :  x^2 + y^2 + 2gx + 2fy + c = 0
+       centre = (-g, -f)      radius = sqrt(g^2 + f^2 - c)
+```
+
+**Tangent to a circle at a point on it.** For the circle `x² + y² = r²` at the point `(x₁, y₁)`:
+```
+   x x1 + y y1 = r^2
+```
+For the general circle `x² + y² + 2gx + 2fy + c = 0` at `(x₁, y₁)`:
+```
+   x x1 + y y1 + g(x + x1) + f(y + y1) + c = 0
+```
+**Rule of thumb ("T = 0" rule):** replace `x²` by `x·x₁`, `y²` by `y·y₁`, `2x` by `(x + x₁)`, `2y` by `(y + y₁)`, and leave the constant.
+
+**Alternative route:** the tangent is perpendicular to the radius. Find the slope of the radius from the centre to `(x₁, y₁)`, take the negative reciprocal, and use the point-slope form.
+
+**Example.** Tangent to `x² + y² = 25` at (3, 4):
+```
+   3x + 4y = 25
+```
+Check: the radius from (0,0) to (3,4) has slope 4/3, so the tangent's slope is −3/4. From `3x + 4y = 25`, slope = −3/4. ✔
+
+```mermaid
+flowchart LR
+    P["Two points"] --> D["Distance formula"]
+    P --> S["Slope m"]
+    S --> L["Line: y - y1 = m(x - x1)"]
+    L --> Q["Perpendicular? m1 x m2 = -1"]
+    C["Circle equation"] --> T["Tangent at a point: use the T = 0 rule"]
+```
+Coordinate geometry converts a picture into algebra; picking the right formula is the only real step.
+
+### Common mistakes
+- Using the point-to-line distance formula without first writing the line as `Ax + By + C = 0`.
+- Subtracting constants of two parallel lines whose coefficients are not yet matched.
+- Reading the centre of `x² + y² + 2gx + 2fy + c = 0` as `(g, f)` instead of `(−g, −f)`.
+- Forgetting that a vertical line has an undefined slope, so `m₁m₂ = −1` does not apply.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **With reference to a 2 dimensional coordinate system, the vertices of a uniform and thin triangular pate are given by (0,0), (1,4) and (-7, 8) points. The centroid of the plate is-** *[RPGCL Assistant Engineer 2022 compact it 37 (ET: MIST)]*
+- **What is the distance between the line 8x+6y=17 and 8x+6y-37=0?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 201 (ET: IBA)]*
+
+**Previous Written questions:**
+- **একটি বৃত্তের সমীকরণ দেয়া ছিল এবং একটি বিন্দুতে স্পর্শক এর সমীকরণ চাওয়া হয়েছিল** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 402 (ET: BUET)]*
+
+## Mixed Formula Recap (Comprehensive Exam Sets) (1, 2)
+
+### Why this topic exists
+Some papers do not name a topic at all. They simply say "Math: 15 marks" or "5 mathematical questions", and then set three to five unrelated problems drawn from across the syllabus. The questions in this section are of that kind. The right preparation is a single sheet holding the formula from every area, so that whatever comes can be started immediately.
+
+### Arithmetic, profit and interest
+```
+   Profit% = (SP - CP)/CP x 100          SP = CP(1 + p%)
+   SP = MP (1 - discount%)
+   Simple interest   : I = P n r
+   Compound interest : A = P (1 + r)^n
+   Price up r%, keep spending same -> cut use by r/(100+r) x 100
+```
+
+### Time, work and speed
+```
+   A in x days, B in y days -> together xy/(x+y) days
+   M1 D1 = M2 D2                       (more men, fewer days)
+   Distance = Speed x Time
+   Average speed for equal distances = 2uv/(u+v)
+   Boat : downstream = b + s , upstream = b - s
+   km/h to m/s : multiply by 5/18
+```
+
+### Algebra, indices and sets
+```
+   a^2 - b^2 = (a+b)(a-b)
+   x^2 + 1/x^2 = (x + 1/x)^2 - 2
+   Quadratic root : x = [-b +- sqrt(b^2-4ac)] / 2a
+   a^m . a^n = a^(m+n)     log(mn) = log m + log n
+   n(A U B) = n(A) + n(B) - n(A n B)
+   Neither = Total - n(A U B)
+```
+
+### Geometry and mensuration
+```
+   Right triangle : h^2 = b^2 + p^2 ,  Area = 1/2 b h
+   Equilateral    : Area = (sqrt3/4) a^2
+   Hero's formula : Area = sqrt(s(s-a)(s-b)(s-c)) , s = (a+b+c)/2
+   Rectangle      : Area = l b ,  Perimeter = 2(l+b)
+   Circle         : Area = pi r^2 ,  Circumference = 2 pi r
+   Cyclic quadrilateral : opposite angles add to 180
+   Scale all lengths by k -> area scales by k^2, volume by k^3
+```
+
+### Permutation, combination and probability
+```
+   nPr = n!/(n-r)!        nCr = n!/(r!(n-r)!)
+   Letters with repeats : n!/(p! q!)
+   Handshakes among n people = nC2
+   P(E) = favourable / total          P(not E) = 1 - P(E)
+   At least one = 1 - P(none)
+```
+
+### Averages and mixtures
+```
+   Sum = Average x Count
+   Weighted average = (n1 a1 + n2 a2)/(n1 + n2)
+   Alligation : cheaper : dearer = (d - m) : (m - c)
+   Gold purity % = Karat/24 x 100
+```
+
+### Two worked pieces from these papers
+**1. If `xᵃ = yᵇ = zᶜ` and `xyz = 1`, find `ab + bc + ca`.**
+```
+   Let x^a = y^b = z^c = k
+   Then x = k^(1/a), y = k^(1/b), z = k^(1/c)
+   xyz = k^(1/a + 1/b + 1/c) = 1 = k^0
+   So  1/a + 1/b + 1/c = 0
+   Multiply by abc :  bc + ca + ab = 0
+```
+**Answer: 0.**
+
+**2. A circle has radius 2 cm. Find the area of the square inscribed in it.**
+```
+   The square's diagonal is the circle's diameter = 4 cm
+   Side = diagonal / sqrt2 = 4/sqrt2 = 2 sqrt2
+   Area = (2 sqrt2)^2 = 8 sq cm
+```
+
+```mermaid
+flowchart LR
+    P["Unnamed math paper"] --> S["Scan all questions first"]
+    S --> E["Solve the easy, certain ones"]
+    E --> H["Return to the harder ones"]
+    H --> C["Check units and re-read what was asked"]
+```
+In a mixed paper, marks come from finishing the certain questions first — never start at question 1 by default.
+
+### Exam strategy for these sets
+- Read every part before writing. Do the shortest one first.
+- Write the formula on the script before substituting — many papers give partial marks for the correct formula.
+- Keep the units with the numbers so a unit slip is visible.
+- Re-read the final line of the question: it often asks for the **rate**, the **other** number, or the **remaining** amount, not the quantity you just calculated.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **Math: 15 marks** *[Bangladesh Institute of Development Studies Programmer; Date: 06 July, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [bitbox it book 486]]*
+
+**Previous Written questions:**
+- **৫ টা ম্যাথ সংক্রান্ত প্রশ্নাবলি।** *[BRiCM Assistant Maintenance Engineer 24.02.2024 compact it 405 (ET: N/A)]*
+- **Math: 3 \times 5 = 15 Marks** *[BSEC Assistant Director (MIS) 2021 compact it 938 (ET: IBA)]*
+
+## Mathematical Induction & Recurrence Relations (0, 3)
+
+### Mathematical induction
+A proof method for statements about every natural number `n`.
+```
+   Step 1 (Base case)      : show the statement is true for n = 1
+                             (or for the smallest n in the claim)
+   Step 2 (Inductive hyp.) : assume it is true for n = k
+   Step 3 (Inductive step) : prove it is then true for n = k + 1
+   Conclusion              : true for all n
+```
+Picture a row of dominoes: the base case knocks the first one over, the inductive step guarantees each one knocks over the next.
+
+**Worked example 1.** Prove `1 + 2 + 3 + … + n = n(n+1)/2`.
+```
+   Base : n = 1  ->  LHS = 1 ,  RHS = 1(2)/2 = 1.  True.
+
+   Assume : 1 + 2 + ... + k = k(k+1)/2
+
+   Step   : add (k+1) to both sides
+       1 + 2 + ... + k + (k+1) = k(k+1)/2 + (k+1)
+                               = (k+1)[ k/2 + 1 ]
+                               = (k+1)(k+2)/2
+
+   This is exactly the formula with n = k+1.  Proved.
+```
+
+**Worked example 2.** Prove `3ⁿ − 1` is a multiple of 2 for `n ≥ 1`.
+```
+   Base : n = 1  ->  3 - 1 = 2, a multiple of 2.  True.
+
+   Assume : 3^k - 1 = 2m for some integer m,  so 3^k = 2m + 1
+
+   Step   : 3^(k+1) - 1 = 3 . 3^k - 1
+                        = 3(2m + 1) - 1
+                        = 6m + 3 - 1
+                        = 6m + 2
+                        = 2(3m + 1)
+
+   That is a multiple of 2.  Proved.
+```
+The technique in step 3 is always the same: write the `(k+1)` case so that the `k` case appears inside it, then substitute the assumption.
+
+### Recurrence relations
+A **recurrence relation** defines each term from earlier terms, plus **initial conditions** to start it off.
+```
+   Fibonacci : a_n = a_(n-1) + a_(n-2) ,  a_1 = 1, a_2 = 1
+   Factorial : a_n = n . a_(n-1)       ,  a_0 = 1
+   Tower of Hanoi : a_n = 2 a_(n-1) + 1 , a_1 = 1   ->  a_n = 2^n - 1
+```
+
+**Worked example.** Find a recurrence for the number of bit strings of length `n` with **no two consecutive 0s**.
+
+Think about the **last bit**:
+```
+   If the string ends in 1 : the first n-1 bits can be any valid string
+                             of length n-1          -> a_(n-1) ways
+   If the string ends in 0 : the bit before it MUST be 1, and the first
+                             n-2 bits are any valid string of length n-2
+                                                    -> a_(n-2) ways
+
+   Therefore   a_n = a_(n-1) + a_(n-2)
+```
+**Initial conditions:**
+```
+   n = 1 : strings are 0, 1          ->  a_1 = 2
+   n = 2 : strings are 01, 10, 11    ->  a_2 = 3   (00 is not allowed)
+```
+So the counts are 2, 3, 5, 8, 13, … — the **Fibonacci numbers**, shifted.
+
+### Solving a linear recurrence
+For `a_n = c₁a_(n−1) + c₂a_(n−2)`:
+```
+   1. Write the characteristic equation : r^2 = c1 r + c2
+   2. Solve for the roots r1, r2
+   3. Distinct roots : a_n = A r1^n + B r2^n
+      Equal roots    : a_n = (A + Bn) r^n
+   4. Use the initial conditions to find A and B
+```
+
+```mermaid
+flowchart LR
+    I["Claim about all n"] --> B["Base case n = 1"]
+    B --> H["Assume true for n = k"]
+    H --> S["Prove for n = k+1"]
+    S --> C["True for all n"]
+    R["Counting problem"] --> L["Look at the LAST item"]
+    L --> E["Write a_n from a_(n-1), a_(n-2)"]
+```
+Induction proves a formula; a recurrence discovers one by looking at the last element.
+
+### Common mistakes
+- Skipping the base case, or checking it for the wrong starting value.
+- "Proving" the `k+1` case without ever using the assumption — that is not induction.
+- Giving a recurrence with no initial conditions. The relation alone does not define the sequence.
+- Using `a₁ = 1, a₂ = 2` for the bit-string problem out of habit; count the actual strings.
+
+*Source: own knowledge*
+
+**Previous Written questions:**
+- **Find a recurrence relation and give initial conditions for the number of bit strings of length n that do not have two consecutive 0s.** *[Sylhet Gas Field Limited (SGFL) Assistant Engineer (IT) 2023 compact it 592 (ET: BUET)]*
+- **(b) Using mathematical induction, show that 3^n-1 is multiple of 2 for n>=1.** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 806 (ET: N/A)]*
+- **Proved that $1+2+3+4+\dots\dots\dots\dots+n = \frac{n(n+1)}{2}$** *[DESCO Sub-Assistant Engineer (CSE) 2019 compact it 1121 (ET: BUET)]*
+
+## Statistics — Mean, Median & Mode (1, 1)
+
+### The three averages
+```
+   MEAN   = sum of all values / number of values
+   MEDIAN = the middle value after sorting
+            odd count  -> the single middle value
+            even count -> the average of the two middle values
+   MODE   = the value that occurs most often
+            (no repeat -> no mode; two winners -> bimodal)
+```
+
+**Worked example.** Data: 24, 24, 23, 25, 28, 30, 22, 12.
+```
+   Sorted : 12, 22, 23, 24, 24, 25, 28, 30      (8 values)
+
+   Mean   = (12+22+23+24+24+25+28+30) / 8 = 188 / 8 = 23.5
+   Median = average of the 4th and 5th = (24 + 24)/2 = 24
+   Mode   = 24   (it appears twice, everything else once)
+```
+
+### The empirical relation
+For a moderately skewed distribution:
+```
+   Mode = 3 x Median - 2 x Mean
+
+   Rearranged :  Median = (Mode + 2 x Mean) / 3
+```
+**Example.** Mode = 7, Mean = 8.
+```
+   Median = (7 + 2 x 8)/3 = 23/3 = 7.67
+```
+
+### Which average to use
+| Situation | Best average | Why |
+|---|---|---|
+| Data is symmetric, no outliers | Mean | Uses every value |
+| Data has extreme outliers (income, house price) | Median | Not dragged by extremes |
+| Data is categories (shoe size, favourite colour) | Mode | Mean has no meaning |
+
+A single huge value ruins the mean but barely moves the median — that is why income is always reported as a median.
+
+### Measures of spread
+```
+   Range    = maximum - minimum
+   Variance sigma^2 = sum( (x - mean)^2 ) / n
+   Standard deviation sigma = sqrt(variance)
+```
+For the data above, range = `30 − 12 = 18`.
+
+### Other positional measures
+```
+   Quartiles : Q1 (25%), Q2 = median (50%), Q3 (75%)
+   Interquartile range IQR = Q3 - Q1
+```
+The IQR describes the middle half of the data and ignores outliers entirely.
+
+### Grouped data
+```
+   Mean = sum(f x x) / sum(f)      f = frequency, x = class midpoint
+```
+
+```mermaid
+flowchart LR
+    D["Data set"] --> S["Sort it"]
+    S --> ME["Mean: add and divide"]
+    S --> MD["Median: middle value"]
+    S --> MO["Mode: most frequent"]
+    MD --> O["Outliers present? prefer the median"]
+```
+Sorting first makes the median and mode immediate and prevents most slips.
+
+### Common mistakes
+- Finding the median without sorting the data first.
+- With an even count, picking one middle value instead of averaging the two.
+- Saying there is "no mode" when two values tie — that is **bimodal**.
+- Mixing up the empirical relation; the mode has the coefficient 3, the mean 2.
+
+*Source: own knowledge*
+
+**Previous MCQ questions:**
+- **The mode and mean is given by 7 and 8 respectively. Then the median is:** *[BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)]*
+
+**Previous Written questions:**
+- **(b) Find out the mean, median, mode from the following sequence: 24, 24, 23, 25, 28, 30, 22, 12.** *[Bangladesh Submarine Cables PLC (BSCPLC) Assistant Manager (Engineering) 13.12.2024 compact it 433 (ET: BUET)]*
+
+## Number Base Conversion (Binary, Octal, Hexadecimal) (0, 0)
+
+**Why it may come:** this is a government **IT** exam, and base conversion sits on the border of maths and computer fundamentals. The paper already asks about bit strings and `2^n` type indices, so a direct "convert 1011 to decimal" or "add two binary numbers" question is very likely.
+
+### The bases
+| Base | Name | Digits used |
+|---|---|---|
+| 2 | Binary | 0, 1 |
+| 8 | Octal | 0–7 |
+| 10 | Decimal | 0–9 |
+| 16 | Hexadecimal | 0–9, A–F (A=10 … F=15) |
+
+### Any base → decimal
+Multiply each digit by its place value and add.
+```
+   (1011)_2  = 1x2^3 + 0x2^2 + 1x2^1 + 1x2^0 = 8 + 0 + 2 + 1 = 11
+   (237)_8   = 2x64 + 3x8 + 7 = 128 + 24 + 7 = 159
+   (2AF)_16  = 2x256 + 10x16 + 15 = 512 + 160 + 15 = 687
+```
+For fractions the places continue as `2^-1, 2^-2, …`:
+```
+   (101.101)_2 = 4 + 0 + 1 + 0.5 + 0 + 0.125 = 5.625
+```
+
+### Decimal → any base
+Divide repeatedly and read the remainders **upward**.
+```
+   45 to binary:
+      45 / 2 = 22  r 1
+      22 / 2 = 11  r 0
+      11 / 2 =  5  r 1
+       5 / 2 =  2  r 1
+       2 / 2 =  1  r 0
+       1 / 2 =  0  r 1
+   Read upward: 101101
+```
+For the fractional part, multiply by the base repeatedly and read the integer parts **downward**:
+```
+   0.625 to binary:  0.625x2 = 1.25 -> 1
+                     0.25 x2 = 0.5  -> 0
+                     0.5  x2 = 1.0  -> 1     =>  0.101
+```
+
+### Binary ↔ octal ↔ hexadecimal (the fast route)
+Never go through decimal. Group the bits.
+```
+   Binary -> Octal : group in 3s from the right
+   Binary -> Hex   : group in 4s from the right
+
+   110101110  ->  110 101 110  ->  (656)_8
+   110101110  ->  0001 1010 1110  ->  (1AE)_16
+```
+
+### Binary arithmetic
+```
+   0+0 = 0 ,  0+1 = 1 ,  1+0 = 1 ,  1+1 = 10 (write 0, carry 1)
+
+       1011   (11)
+     + 1101   (13)
+     ------
+      11000   (24)
+```
+
+### Signed numbers
+```
+   1's complement : flip every bit
+   2's complement : flip every bit, then add 1
+
+   +5 in 8 bits :  0000 0101
+   -5 in 8 bits :  1111 1011   (2's complement)
+
+   Range of an n-bit 2's-complement number : -2^(n-1) to 2^(n-1) - 1
+   8 bits -> -128 to +127
+```
+Subtraction is done by adding the 2's complement, which is why computers need only an adder.
+
+### Counting facts worth remembering
+```
+   n bits      -> 2^n different values
+   2^10 = 1024 (1 K)    2^20 = 1 M    2^30 = 1 G
+   1 byte = 8 bits ,  1 nibble = 4 bits
+   1 hex digit = 4 bits ,  1 octal digit = 3 bits
+```
+
+```mermaid
+flowchart LR
+    D["Decimal"] -->|"divide by base, read remainders up"| B["Binary"]
+    B -->|"multiply place values"| D
+    B -->|"group 3 bits"| O["Octal"]
+    B -->|"group 4 bits"| H["Hex"]
+```
+Binary is the hub — convert into binary first, then regroup the bits.
+
+### Common mistakes
+- Reading the division remainders downward instead of upward.
+- Grouping bits from the **left**; grouping must start from the right.
+- Forgetting to pad the leftmost group with zeros (`110` → `0110` for hex).
+- Using digits 8 or 9 in an octal number.
+
+*Source: own knowledge*
+
+## Standard Deviation, Variance & Dispersion (0, 0)
+
+**Why it may come:** the paper has already asked for mean, median and mode. Standard deviation is the natural next question, and it also appears in the statistics sections of bank IT papers and in data-science style questions.
+
+### Why spread matters
+Two data sets can have the **same mean** and be completely different.
+```
+   A : 49, 50, 51        mean = 50, values are tightly packed
+   B : 10, 50, 90        mean = 50, values are widely spread
+```
+A measure of **dispersion** describes that difference.
+
+### The measures
+```
+   Range = maximum - minimum
+
+   Mean deviation = sum | x - mean | / n
+
+   Variance (population)  sigma^2 = sum (x - mean)^2 / n
+   Variance (sample)      s^2     = sum (x - mean)^2 / (n - 1)
+
+   Standard deviation = sqrt(variance)
+
+   Coefficient of variation CV = (sigma / mean) x 100 %
+```
+The sample version divides by `n − 1` (Bessel's correction) because a sample underestimates the true spread.
+
+### Worked example
+Data: 2, 4, 4, 4, 5, 5, 7, 9.
+```
+   n = 8,  sum = 40,  mean = 5
+
+   deviations : -3, -1, -1, -1, 0, 0, 2, 4
+   squares    :  9,  1,  1,  1, 0, 0, 4, 16   -> total 32
+
+   Population variance = 32 / 8 = 4
+   Standard deviation  = sqrt(4) = 2
+   Coefficient of variation = 2/5 x 100 = 40%
+```
+
+### The shortcut formula
+```
+   sigma^2 = ( sum x^2 ) / n  -  (mean)^2
+```
+Using the same data: `Σx² = 4+16+16+16+25+25+49+81 = 232`.
+```
+   232/8 - 25 = 29 - 25 = 4     (same answer, less work)
+```
+Use this whenever the mean is not a whole number.
+
+### Properties worth memorising
+| Change to the data | Effect on mean | Effect on SD |
+|---|---|---|
+| Add `c` to every value | Mean increases by `c` | **Unchanged** |
+| Multiply every value by `c` | Mean multiplied by `c` | SD multiplied by `|c|` |
+| All values identical | Mean = that value | **SD = 0** |
+
+Adding a constant shifts the whole data set but does not stretch it, so the spread cannot change. This is a favourite MCQ.
+
+### Normal distribution — the empirical rule
+For roughly bell-shaped data:
+```
+   about 68% of values lie within  1 SD of the mean
+   about 95% within  2 SD
+   about 99.7% within 3 SD
+```
+
+### Comparing two groups
+Use the **coefficient of variation**, not the raw SD, when the means differ.
+```
+   Group A : mean 50, SD 5   -> CV = 10%
+   Group B : mean 200, SD 10 -> CV = 5%
+   Group B is MORE consistent, even though its SD is larger.
+```
+
+```mermaid
+flowchart LR
+    D["Data"] --> M["Mean"]
+    M --> V["Deviations x - mean"]
+    V --> S["Square and average -> variance"]
+    S --> SD["Square root -> standard deviation"]
+    SD --> CV["Divide by mean -> coefficient of variation"]
+```
+Deviation, square, average, root — the four steps never change.
+
+### Common mistakes
+- Forgetting the square root at the end, and reporting the variance as the SD.
+- Dividing by `n` when the question says "sample" (use `n − 1`).
+- Thinking SD changes when a constant is added to every value.
+- Comparing SDs of two groups with very different means, instead of comparing CVs.
+
+*Source: own knowledge*
+
+## Data Interpretation (Tables, Charts & Graphs) (0, 0)
+
+**Why it may come:** every bank recruitment paper (BIBM, ANZA, IBA) carries a data-interpretation set, and this bank's papers are largely bank-exam papers. It is pure percentage-and-ratio work dressed up as a table, so it is high scoring once the method is fixed.
+
+### What a DI question set looks like
+A table, bar chart, line graph or pie chart is given, followed by 4–5 questions: totals, percentages, ratios, averages, growth rates and "by how much more".
+
+### The method
+```
+   1. Read the TITLE and the UNITS first (lakh? crore? thousand?)
+   2. Read what each row and each column means
+   3. Do NOT calculate anything until you read the question
+   4. Answer question by question, using only the cells you need
+   5. Approximate where the options are far apart
+```
+Most time is lost by computing every cell in advance. Never do that.
+
+### Worked example
+Sales of a company (Tk in lakh):
+
+| Year | Product A | Product B | Total |
+|---|---|---|---|
+| 2022 | 120 | 80 | 200 |
+| 2023 | 150 | 90 | 240 |
+| 2024 | 180 | 120 | 300 |
+
+**(i) Percentage growth in total sales from 2022 to 2024**
+```
+   (300 - 200)/200 x 100 = 50%
+```
+**(ii) Ratio of A to B in 2024**
+```
+   180 : 120 = 3 : 2
+```
+**(iii) Average yearly sales of Product A**
+```
+   (120 + 150 + 180)/3 = 150 lakh
+```
+**(iv) In which year was B's share of the total the highest?**
+```
+   2022 : 80/200  = 40%
+   2023 : 90/240  = 37.5%
+   2024 : 120/300 = 40%
+   -> 2022 and 2024 tie at 40%
+```
+
+### Pie charts
+```
+   Each sector's angle = (value / total) x 360 degrees
+   Each sector's percent = (value / total) x 100
+
+   1% of the pie = 3.6 degrees
+   So a 90 degree sector is 25% of the total.
+```
+Convert degrees to percent immediately — that single step makes every pie question a percentage question.
+
+### Growth and change
+```
+   Percentage change = (new - old)/old x 100
+   Percentage point change = new% - old%      (a DIFFERENT thing)
+
+   CAGR = [ (final/initial)^(1/n) - 1 ] x 100
+```
+If a share rises from 20% to 25%, that is a **5 percentage point** rise but a **25% increase**. Examiners test this difference often.
+
+### Speed tricks
+```
+   Fraction shortcuts : 1/8 = 12.5%   1/6 = 16.67%   1/3 = 33.33%
+   To find 15% : take 10% then add half of it
+   Comparing two fractions a/b and c/d : compare a.d with b.c
+   For "approximately", round to 2 significant figures first
+```
+
+```mermaid
+flowchart LR
+    C["Chart or table"] --> U["Check the units and the title"]
+    U --> Q["Read ONE question"]
+    Q --> P["Pick only the needed cells"]
+    P --> A["Percentage / ratio / average"]
+    A --> N["Next question"]
+```
+Reading the units first and computing only on demand is what turns DI into easy marks.
+
+### Common mistakes
+- Missing the unit (answering 300 when the table is in lakh and the options are in crore).
+- Confusing percentage change with percentage-point change.
+- Calculating the whole table before reading the questions.
+- Using the wrong base year for growth — the denominator is always the **old** value.
+
+*Source: own knowledge*
+
+## Calendar Problems (Odd Days & Day of the Week) (0, 0)
+
+**Why it may come:** the paper already contains clock-angle questions. Calendar questions are the twin of clock questions in every reasoning syllabus, and they need only one concept — odd days.
+
+### The idea of odd days
+A week has 7 days. Only the **remainder after dividing by 7** matters. That remainder is called the number of **odd days**.
+```
+   Ordinary year = 365 days = 52 weeks + 1  ->  1 odd day
+   Leap year     = 366 days = 52 weeks + 2  ->  2 odd days
+```
+
+### Leap year rule
+```
+   Divisible by 4          -> leap year
+   BUT divisible by 100    -> not a leap year
+   UNLESS divisible by 400 -> leap year after all
+
+   1900 : divisible by 100, not by 400  -> NOT a leap year
+   2000 : divisible by 400              -> leap year
+   2024 : divisible by 4                -> leap year
+```
+
+### Odd days in a century
+```
+   100 years = 76 ordinary + 24 leap = 76 + 48 = 124 days = 17 weeks + 5
+      -> 100 years have 5 odd days
+      -> 200 years -> 3 odd days
+      -> 300 years -> 1 odd day
+      -> 400 years -> 0 odd days
+```
+The calendar repeats exactly every **400 years**.
+
+### Odd days in each month
+```
+   Jan 3, Feb 0 (1 in a leap year), Mar 3, Apr 2, May 3, Jun 2,
+   Jul 3, Aug 3, Sep 2, Oct 3, Nov 2, Dec 3
+```
+(31 days → 3 odd days, 30 days → 2, 28 days → 0.)
+
+### Day codes
+```
+   0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday,
+   4 = Thursday, 5 = Friday, 6 = Saturday
+```
+
+### Worked example — what day was 15 August 1947?
+```
+   Break it up:  1600 years + 300 years + 46 years + days up to 15 Aug 1947
+
+   1600 years -> 0 odd days   (a multiple of 400)
+    300 years -> 1 odd day
+     46 years -> among 1901..1946 there are 11 leap years and 35 ordinary
+                 = 11 x 2 + 35 x 1 = 57 -> 57 mod 7 = 1 odd day
+   1947 up to 15 Aug :
+        Jan 31 + Feb 28 + Mar 31 + Apr 30 + May 31 + Jun 30 + Jul 31 + 15
+      = 227 days -> 227 mod 7 = 3 odd days
+
+   Total = 0 + 1 + 1 + 3 = 5  ->  FRIDAY
+```
+15 August 1947 was indeed a Friday.
+
+### Shortcut for "same date, different year"
+```
+   Next year is 1 day later (2 days later if February 29 falls in between)
+```
+**Example.** If 1 March 2023 is a Wednesday, then 1 March 2024 is a **Friday** (2024 is a leap year and 29 February falls between the two dates).
+
+### Repeating calendars
+```
+   An ordinary year's calendar repeats after 6, 11 or 11 years
+   A leap year's calendar repeats after 28 years
+```
+
+```mermaid
+flowchart LR
+    D["A date"] --> C["Count years -> odd days"]
+    C --> M["Add month odd days"]
+    M --> Y["Add the day of the month"]
+    Y --> R["Take the total mod 7"]
+    R --> W["0=Sun, 1=Mon, ... 6=Sat"]
+```
+Everything reduces to one remainder — that is the whole subject.
+
+### Common mistakes
+- Treating 1900 as a leap year. It is not.
+- Forgetting the extra day for February in a leap year when the target date is **after** February.
+- Counting the leap years in a range incorrectly — count multiples of 4 **within** the range only.
+- Mixing up the day codes (many books start from Monday = 0; state your convention).
+
+*Source: own knowledge*
+
+## Partnership & Profit Sharing (0, 0)
+
+**Why it may come:** the paper already carries ratio, percentage and profit questions from bank exams. Partnership is the standard bank-exam combination of all three, and it appears in almost every arithmetic syllabus.
+
+### The basic rule
+Profit is shared in the ratio of **capital × time**.
+```
+   Profit ratio = (C1 x T1) : (C2 x T2) : (C3 x T3)
+```
+If everyone invests for the **same** time, this reduces to the ratio of the capitals.
+
+### Types of partner
+- **Active (working) partner** — runs the business; often gets a salary or a fixed share first, and the rest is divided by capital.
+- **Sleeping (dormant) partner** — only invests money.
+
+### Worked example 1 — same time
+A invests Tk 40,000, B invests Tk 60,000, both for one year. Profit is Tk 25,000.
+```
+   Ratio = 40000 : 60000 = 2 : 3
+   A gets 25000 x 2/5 = Tk 10,000
+   B gets 25000 x 3/5 = Tk 15,000
+```
+
+### Worked example 2 — different times
+A invests Tk 30,000 for 12 months; B joins later with Tk 45,000 for only 8 months. Profit Tk 34,000.
+```
+   A : 30000 x 12 = 3,60,000
+   B : 45000 x  8 = 3,60,000
+   Ratio = 1 : 1   ->   each gets Tk 17,000
+```
+B's larger capital is exactly cancelled by his shorter time. This is the classic trap.
+
+### Worked example 3 — capital withdrawn part way
+A puts in Tk 20,000; after 6 months he withdraws Tk 5,000. B puts in Tk 25,000 for the whole year.
+```
+   A : 20000 x 6 + 15000 x 6 = 120000 + 90000 = 2,10,000
+   B : 25000 x 12 = 3,00,000
+   Ratio = 210 : 300 = 7 : 10
+```
+Whenever the capital changes, split the year into blocks and add the `capital × months` of each block.
+
+### Worked example 4 — working partner's salary
+A and B invest Tk 50,000 each. A also manages the business and gets 20% of the profit as salary; the rest is split by capital. Total profit Tk 60,000.
+```
+   A's salary = 20% of 60000 = Tk 12,000
+   Remaining  = Tk 48,000, split 1:1 -> Tk 24,000 each
+   A total = 12000 + 24000 = Tk 36,000
+   B total = Tk 24,000
+```
+
+### Finding a missing investment
+**Example.** A invests Tk 24,000. B joins after 4 months. At the end of the year profits are shared 3 : 2. Find B's capital.
+```
+   A : 24000 x 12 = 2,88,000
+   B : x x 8 = 8x
+   288000 / 8x = 3/2
+   576000 = 24x   ->   x = Tk 24,000
+```
+
+### Comparison with simple interest
+| Point | Partnership | Simple interest |
+|---|---|---|
+| Quantity shared | Profit | Interest |
+| Key product | Capital × Time | Principal × Rate × Time |
+| Rate | Same for all partners | Given per year |
+| Result | A ratio | An amount |
+
+```mermaid
+flowchart LR
+    P["Each partner"] --> M["Capital x Months"]
+    M --> R["Form the ratio"]
+    R --> S["Salary or bonus taken out first?"]
+    S --> D["Divide the remaining profit by the ratio"]
+```
+Capital times months, then share — nothing else is needed.
+
+### Common mistakes
+- Sharing by capital alone when the investment periods differ.
+- Forgetting to split the year into blocks when someone adds or withdraws money.
+- Dividing the **whole** profit by the ratio when a working partner's salary should come out first.
+- Using months for one partner and years for another — pick one unit.
+
+*Source: own knowledge*
+
+## Counting Principles — Pigeonhole & Inclusion–Exclusion (0, 0)
+
+**Why it may come:** the paper already has permutation, combination and set questions, and it is an IT paper where discrete mathematics is part of the syllabus. Pigeonhole and inclusion–exclusion are the two standard "prove/count" questions of that chapter.
+
+### The pigeonhole principle
+```
+   If n + 1 objects are put into n boxes, at least one box holds
+   two or more objects.
+
+   Generalised : if N objects go into k boxes, some box holds at least
+                 ceil(N / k) objects.
+```
+Simple to state, surprisingly powerful.
+
+**Example 1.** Among any 13 people, at least two were born in the same month.
+```
+   13 people, 12 months  ->  ceil(13/12) = 2
+```
+**Example 2.** In a group of 367 people, two share a birthday (366 possible dates including 29 February).
+
+**Example 3.** A drawer holds 10 black and 10 white socks in the dark. How many must you take to be sure of a matching pair?
+```
+   2 colours = 2 boxes.  Taking 3 socks forces two of one colour.
+   Answer: 3
+```
+**Example 4.** How many must you take to be sure of a **black** pair?
+```
+   Worst case: all 10 white first, then 2 black.  Answer: 12
+```
+Always ask "what is the **worst** case?" — that is how these are solved.
+
+**Example 5.** Any 5 points inside a 2×2 square include two points at most `√2` apart.
+```
+   Split the square into four 1x1 cells. Five points, four cells
+   -> two points share a cell -> their distance is at most the
+   cell's diagonal = sqrt2.
+```
+
+### Inclusion–exclusion
+```
+   Two sets :
+     |A U B| = |A| + |B| - |A n B|
+
+   Three sets :
+     |AUBUC| = |A|+|B|+|C| - |AnB| - |BnC| - |CnA| + |AnBnC|
+
+   General : add the singles, subtract the pairs, add the triples,
+             subtract the quadruples, and so on - signs alternate.
+```
+
+**Worked example.** How many numbers from 1 to 1000 are divisible by 2, 3 or 5?
+```
+   by 2  : 500      by 3 : 333      by 5 : 200
+   by 6  : 166      by 10: 100      by 15: 66
+   by 30 : 33
+
+   |AUBUC| = 500 + 333 + 200 - 166 - 100 - 66 + 33 = 734
+   Divisible by none = 1000 - 734 = 266
+```
+
+**Derangements** (nothing in its own place) come from the same principle:
+```
+   D_n = n! [ 1 - 1/1! + 1/2! - 1/3! + ... + (-1)^n / n! ]
+
+   D_1 = 0 , D_2 = 1 , D_3 = 2 , D_4 = 9 , D_5 = 44
+```
+**Example.** 4 letters into 4 addressed envelopes, none correct → **9 ways**.
+
+### Distributing identical objects
+```
+   n identical objects into r distinct boxes, empty boxes allowed:
+       C(n + r - 1, r - 1)
+
+   With every box getting at least one:
+       C(n - 1, r - 1)
+```
+**Example.** 10 identical chocolates among 4 children, each getting at least one:
+```
+   C(9, 3) = 84
+```
+
+```mermaid
+flowchart LR
+    Q["Counting question"] --> P["Guarantee wanted? -> pigeonhole, worst case"]
+    Q --> O["Overlapping groups? -> inclusion-exclusion"]
+    Q --> I["Identical objects? -> stars and bars"]
+    P --> A["Answer"]
+    O --> A
+    I --> A
+```
+The wording tells you the tool: "must be", "at least", "guarantee" → pigeonhole; "or", "either", "neither" → inclusion–exclusion.
+
+### Common mistakes
+- In pigeonhole problems, taking the best case instead of the **worst** case.
+- Forgetting the `+1` — `n` objects in `n` boxes guarantees nothing.
+- Getting the signs wrong in three-set inclusion–exclusion (subtract pairs, **add** the triple back).
+- Using `C(n+r−1, r−1)` when the objects are actually distinct.
+
+*Source: own knowledge*
+
+## Relations, Functions & Mappings (Discrete Math) (0, 0)
+
+**Why it may come:** the paper already asks "what is the domain of a function" and carries a full set-theory and logic section. Relations — reflexive, symmetric, transitive, equivalence — are the next chapter of the same book and a standard short question.
+
+### Cartesian product and relation
+```
+   A x B = { (a, b) : a in A, b in B }
+   |A x B| = |A| x |B|
+
+   A RELATION R from A to B is any subset of A x B.
+   Number of relations from A to B = 2^(|A| x |B|)
+```
+**Example.** `A = {1,2}`, `B = {x,y}` → `A × B` has 4 pairs → `2⁴ = 16` possible relations.
+
+### Properties of a relation on a set A
+| Property | Condition | Plain meaning |
+|---|---|---|
+| **Reflexive** | `(a,a) ∈ R` for every a | everything relates to itself |
+| **Symmetric** | `(a,b) ∈ R → (b,a) ∈ R` | the relation works both ways |
+| **Antisymmetric** | `(a,b)` and `(b,a)` both in R → `a = b` | both ways only for equals |
+| **Transitive** | `(a,b)` and `(b,c)` in R → `(a,c)` in R | chains carry through |
+
+```
+   "is equal to"        : reflexive, symmetric, transitive
+   "is less than"       : not reflexive, not symmetric, transitive
+   "is less or equal"   : reflexive, antisymmetric, transitive
+   "is a sibling of"    : symmetric, transitive, NOT reflexive
+   "is divisible by"    : reflexive, antisymmetric, transitive
+```
+
+### Two important kinds
+- **Equivalence relation** — reflexive **and** symmetric **and** transitive. It cuts the set into disjoint **equivalence classes**. Example: "has the same remainder mod 3" splits the integers into three classes.
+- **Partial order** — reflexive, antisymmetric, transitive. Example: `≤` on numbers, or `⊆` on sets. Drawn as a **Hasse diagram**.
+
+### Functions
+A **function** is a special relation: every element of the domain is mapped to **exactly one** element.
+```
+   Injective (one-to-one) : different inputs -> different outputs
+   Surjective (onto)      : every element of the codomain is used
+   Bijective              : both. Only a bijection has an inverse.
+```
+**Counting functions from A (m elements) to B (n elements):**
+```
+   Total functions   = n^m
+   Injective (m<=n)  = n! / (n - m)!  = nPm
+   Bijective (m=n)   = n!
+```
+
+### Composition and inverse
+```
+   (g o f)(x) = g( f(x) )         -- apply f first
+   (f o g) is generally NOT (g o f)
+
+   If f is a bijection,  f^-1( f(x) ) = x
+```
+**Example.** `f(x) = 2x + 3`. Then
+```
+   y = 2x + 3  ->  x = (y - 3)/2   ->   f^-1(x) = (x - 3)/2
+```
+
+### Domain and range reminders
+```
+   f(x) = 1/(x - 2)  : domain = all reals except 2
+   f(x) = sqrt(x - 1): domain = x >= 1 ,  range = y >= 0
+   f(x) = x^2        : domain = all reals, range = y >= 0
+                       (not injective: f(2) = f(-2) = 4)
+```
+
+```mermaid
+flowchart LR
+    R["Relation on a set"] --> A["Reflexive?"]
+    A --> B["Symmetric?"]
+    B --> C["Transitive?"]
+    C -->|"all three"| E["Equivalence relation"]
+    B -->|"antisymmetric instead"| P["Partial order"]
+```
+Test the three properties in order — that single check answers most relation questions.
+
+### Common mistakes
+- Confusing symmetric with antisymmetric. They are not opposites; `=` is both.
+- Calling a relation reflexive when only *some* elements relate to themselves. It must be **all**.
+- Reading `(g ∘ f)` as "g first". The **inner** function acts first.
+- Saying `x²` has an inverse over all reals — it must be restricted to `x ≥ 0` first.
+
+*Source: own knowledge*
+
+## Graph Theory Basics (Euler, Hamiltonian & Trees) (0, 0)
+
+**Why it may come:** this is an IT exam with a discrete-mathematics section, and the paper already contains recurrence relations and logic. Graph theory shares that chapter, and "difference between Euler and Hamiltonian path" or "how many edges in a tree" are standard one-mark questions.
+
+### Basic terms
+- **Graph** `G = (V, E)` — a set of **vertices** and a set of **edges**.
+- **Degree** of a vertex — the number of edges touching it. A loop counts twice.
+- **Simple graph** — no loops, no repeated edges.
+- **Path** — a walk with no repeated vertex. **Cycle** — a path that returns to its start.
+- **Connected graph** — there is a path between every pair of vertices.
+
+### Handshaking theorem
+```
+   Sum of all degrees = 2 x (number of edges)
+```
+Because every edge adds 1 to each of its two endpoints. Two immediate results:
+- The sum of degrees is always **even**.
+- The number of **odd-degree** vertices is always **even**.
+
+**Example.** A graph has 6 vertices each of degree 3. Edges = `(6 × 3)/2 = 9`.
+
+### Special graphs
+```
+   Complete graph K_n  : every pair joined.  Edges = n(n-1)/2 = nC2
+   Bipartite graph     : vertices split into two sets, edges only across
+   Regular graph       : every vertex has the same degree
+   Tree                : connected with NO cycle
+```
+
+### Trees
+```
+   A tree with n vertices has exactly (n - 1) edges.
+   There is exactly ONE path between any two vertices.
+   Adding any edge creates a cycle; removing any edge disconnects it.
+
+   A binary tree of height h has at most 2^(h+1) - 1 nodes.
+```
+
+### Euler vs Hamiltonian — the classic comparison
+| | **Euler** | **Hamiltonian** |
+|---|---|---|
+| Covers | Every **edge** exactly once | Every **vertex** exactly once |
+| Circuit condition | Connected **and every vertex has even degree** | No simple necessary-and-sufficient rule known |
+| Path condition | Connected and **exactly 0 or 2** odd-degree vertices | No simple rule |
+| Checking | Easy — just count degrees | Hard (NP-complete) |
+
+```
+   Euler CIRCUIT exists : all vertices even degree
+   Euler PATH  exists   : exactly 2 vertices of odd degree
+                          (start and finish at those two)
+```
+The famous **Königsberg bridge problem** had four vertices all of odd degree, so no Euler path exists — this is where graph theory began.
+
+**Dirac's condition (sufficient, not necessary)** for a Hamiltonian cycle: if `n ≥ 3` and every vertex has degree `≥ n/2`, a Hamiltonian cycle exists.
+
+### Representing a graph
+```
+   Adjacency matrix : n x n, entry 1 if an edge exists.
+                      Space O(n^2). Fast edge lookup.
+   Adjacency list   : each vertex keeps a list of neighbours.
+                      Space O(V + E). Better for sparse graphs.
+```
+
+### Other standard facts
+```
+   Planar graph (drawable with no crossings):
+       Euler's formula   V - E + F = 2
+   Chromatic number : fewest colours so that no two joined
+                      vertices share a colour.
+   Four colour theorem : every planar map needs at most 4 colours.
+   Bipartite graph  <-> no odd-length cycle  <-> 2-colourable
+```
+
+```mermaid
+flowchart LR
+    G["Graph"] --> D["Count the degrees"]
+    D --> E["All even? -> Euler circuit"]
+    D --> P["Exactly 2 odd? -> Euler path"]
+    G --> C["No cycle and connected? -> Tree, n-1 edges"]
+    G --> H["Every vertex once? -> Hamiltonian (hard to test)"]
+```
+Counting degrees answers every Euler question instantly; Hamiltonian questions have no such shortcut.
+
+### Common mistakes
+- Swapping Euler and Hamiltonian. **E**uler = **E**dges is the memory hook.
+- Forgetting that a loop adds **2** to a vertex's degree.
+- Saying a tree with `n` vertices has `n` edges. It has `n − 1`.
+- Assuming Dirac's condition is necessary — a Hamiltonian cycle can exist without it.
+
+*Source: own knowledge*
+
+## Boolean Algebra & De Morgan's Laws (0, 0)
+
+**Why it may come:** the paper already carries truth tables, tautologies and De Morgan's laws in the propositional-logic section, and this is an IT exam where digital-logic simplification appears regularly. A "simplify this Boolean expression" question is a short, high-value item.
+
+### The connection to logic
+Boolean algebra is the same subject as propositional logic, written with different symbols.
+```
+   Logic          Boolean        Gate
+   p ^ q     ->   A . B  (AND)   AND
+   p v q     ->   A + B  (OR)    OR
+   ¬p        ->   A'     (NOT)   NOT
+   TRUE      ->   1
+   FALSE     ->   0
+```
+
+### The laws
+```
+   Identity      : A + 0 = A          A . 1 = A
+   Null          : A + 1 = 1          A . 0 = 0
+   Idempotent    : A + A = A          A . A = A
+   Complement    : A + A' = 1         A . A' = 0
+   Double neg.   : (A')' = A
+   Commutative   : A + B = B + A      A . B = B . A
+   Associative   : (A+B)+C = A+(B+C)
+   Distributive  : A(B + C) = AB + AC
+                   A + BC = (A + B)(A + C)     <- only true in Boolean algebra
+   Absorption    : A + AB = A         A(A + B) = A
+   Redundancy    : A + A'B = A + B    A(A' + B) = AB
+
+   DE MORGAN     : (A + B)' = A' . B'
+                   (A . B)' = A' + B'
+```
+De Morgan's laws in words: **break the bar, change the sign**.
+
+### Worked simplification
+```
+   F = AB + A(B + C) + B(B + C)
+
+     = AB + AB + AC + BB + BC          (distribute)
+     = AB + AC + B + BC                (AB+AB = AB ; BB = B)
+     = AB + AC + B                     (B + BC = B, absorption)
+     = B + AC                          (B + AB = B, absorption)
+
+   F = B + AC
+```
+From 3 terms and 6 literals down to 2 terms and 3 literals — that is the whole point of simplification.
+
+**Another one, using redundancy:**
+```
+   F = A'B + A          =  A + B        (redundancy law)
+   F = (A + B)(A + B')  =  A + BB' = A + 0 = A
+```
+
+### Canonical forms
+```
+   SOP (Sum of Products) : F = A'B + AB'      -- minterms, where F = 1
+   POS (Product of Sums) : F = (A + B)(A' + B')  -- maxterms, where F = 0
+```
+Every function can be written in either form. SOP is read straight off the 1-rows of a truth table.
+
+### Karnaugh map (K-map)
+A visual way to simplify up to 4 or 5 variables.
+```
+   1. Draw the map in GRAY CODE order (00, 01, 11, 10) so that
+      neighbouring cells differ in exactly one bit
+   2. Enter a 1 in each cell where the function is 1
+   3. Group the 1s in blocks of 1, 2, 4, 8 - as LARGE as possible
+   4. Groups may overlap and may wrap around the edges
+   5. Write one product term per group, dropping the variable
+      that changes inside the group
+```
+
+### Universal gates
+**NAND** and **NOR** are called universal gates because any circuit can be built from either one alone.
+```
+   NOT from NAND  : A NAND A
+   AND from NAND  : (A NAND B) NAND (A NAND B)
+   OR  from NAND  : (A NAND A) NAND (B NAND B)
+```
+This matters in hardware because a chip needs only one gate type to be fabricated.
+
+### XOR
+```
+   A XOR B = A'B + AB'          true when the inputs DIFFER
+   A XOR A = 0        A XOR 0 = A        A XOR 1 = A'
+```
+XOR is the basis of parity checking, binary addition and simple encryption.
+
+```mermaid
+flowchart LR
+    E["Boolean expression"] --> D["Apply De Morgan to remove bars"]
+    D --> X["Expand with the distributive law"]
+    X --> A["Absorb: A + AB = A"]
+    A --> R["Minimal form"]
+    E --> K["Or: draw a K-map and group the 1s"]
+```
+Algebraic laws and the K-map reach the same minimal expression — the K-map is faster and less error-prone by hand.
+
+### Common mistakes
+- Writing `(A + B)' = A' + B'`. De Morgan **flips** the operator: it is `A'·B'`.
+- Using `A + BC = (A+B)(A+C)` in ordinary algebra, where it is false. It holds only in Boolean algebra.
+- Making K-map groups of 3 or 6. Group sizes must be powers of 2.
+- Forgetting that K-map edges wrap around, so corner cells are neighbours.
+
+*Source: own knowledge*
+
+## Complex Numbers (0, 0)
+
+**Why it may come:** the paper already contains `√(−4) × √(−4)`, which is a complex-number trap. A direct question on `i`, on the modulus, or on the powers of `i` is a small step further and fits the algebra section.
+
+### The imaginary unit
+```
+   i = sqrt(-1)       so       i^2 = -1
+```
+A **complex number** is `z = a + bi`, where `a` is the **real part** and `b` the **imaginary part**.
+
+### Powers of i — a cycle of 4
+```
+   i^1 = i     i^2 = -1     i^3 = -i     i^4 = 1
+   Then it repeats.
+
+   To find i^n : take n mod 4
+      i^50 : 50 mod 4 = 2  ->  i^50 = -1
+      i^2024 : 2024 mod 4 = 0 -> i^2024 = 1
+```
+
+### The square-root trap
+The rule `√a · √b = √(ab)` holds **only when a and b are non-negative**.
+```
+   WRONG : sqrt(-4) x sqrt(-4) = sqrt(16) = 4
+   RIGHT : sqrt(-4) = 2i ,  so  2i x 2i = 4 i^2 = -4
+```
+Always convert to `i` form **first**, then multiply. This is the single most-tested point about complex numbers.
+
+### Arithmetic
+```
+   Addition    : (a+bi) + (c+di) = (a+c) + (b+d)i
+   Subtraction : (a+bi) - (c+di) = (a-c) + (b-d)i
+   Multiplication : (a+bi)(c+di) = (ac - bd) + (ad + bc)i
+```
+**Example.** `(3 + 2i)(1 − 4i) = 3 − 12i + 2i − 8i² = 3 − 10i + 8 = 11 − 10i`.
+
+### Conjugate and division
+```
+   Conjugate of z = a + bi  is  z* = a - bi
+
+   z . z* = a^2 + b^2   (always a real number)
+```
+To divide, multiply top and bottom by the conjugate of the denominator:
+```
+   (3 + 2i)/(1 + i) = (3 + 2i)(1 - i) / (1 + i)(1 - i)
+                    = (3 - 3i + 2i + 2) / (1 + 1)
+                    = (5 - i)/2 = 2.5 - 0.5i
+```
+
+### Modulus and argument
+```
+   Modulus  |z| = sqrt(a^2 + b^2)       -- the distance from the origin
+   Argument arg(z) = arctan(b/a)        -- the angle from the positive x-axis
+
+   Polar form      : z = r(cos t + i sin t)
+   Exponential form: z = r e^(it)
+```
+**Example.** `z = 3 + 4i` → `|z| = 5`, `arg(z) = arctan(4/3) ≈ 53.13°`.
+
+**De Moivre's theorem:**
+```
+   [ r(cos t + i sin t) ]^n = r^n ( cos nt + i sin nt )
+```
+This makes high powers easy — raise the modulus, multiply the angle.
+
+### Complex roots of a quadratic
+When `D = b² − 4ac < 0`, the two roots are complex conjugates.
+```
+   x^2 + 2x + 5 = 0
+   x = [ -2 +- sqrt(4 - 20) ] / 2 = [ -2 +- 4i ] / 2 = -1 +- 2i
+```
+For a quadratic with **real** coefficients, complex roots always come in conjugate pairs.
+
+### The Argand diagram
+Plot `a` on the x-axis and `b` on the y-axis. Then:
+- Adding complex numbers is vector addition.
+- Multiplying by `i` **rotates** the point 90° anticlockwise.
+- `|z₁ − z₂|` is the distance between the two points.
+
+```mermaid
+flowchart LR
+    Z["z = a + bi"] --> R["Real part a"]
+    Z --> I["Imaginary part b"]
+    Z --> M["Modulus = sqrt(a^2 + b^2)"]
+    Z --> C["Conjugate = a - bi"]
+    C --> D["Use it to divide"]
+```
+Every operation is ordinary algebra with the single extra rule `i² = −1`.
+
+### Common mistakes
+- Applying `√a·√b = √(ab)` to negative numbers.
+- Writing `i² = 1`. It is `−1`.
+- Forgetting that `i⁴ = 1`, and computing high powers the long way.
+- Leaving `i` in a denominator instead of multiplying by the conjugate.
+
+*Source: own knowledge*
+
+## Data Sufficiency (0, 0)
+
+**Why it may come:** data sufficiency is a fixed section in IBA, BIBM and ANZA bank papers, and several exams in this bank are set by exactly those bodies. It uses the same arithmetic already in the paper, but tests whether you can judge when a question is answerable.
+
+### The format
+A question is given, followed by two statements labelled (1) and (2). You must decide **whether the statements are enough** — you are **not** asked for the number itself.
+
+The standard five options:
+```
+   A : Statement (1) ALONE is sufficient, but (2) alone is not.
+   B : Statement (2) ALONE is sufficient, but (1) alone is not.
+   C : BOTH together are sufficient, but neither alone is.
+   D : EACH statement alone is sufficient.
+   E : Both together are still NOT sufficient.
+```
+
+### The method
+```
+   1. Read the question and note exactly WHAT is asked.
+   2. Test statement (1) ALONE. Forget (2) completely.
+   3. Test statement (2) ALONE. Forget (1) completely.
+   4. Only if both fail alone, test them TOGETHER.
+   5. Stop as soon as you know the answer - never compute the value.
+```
+Step 2 and step 3 must be independent. Carrying information from (1) into (2) is the single biggest error in this section.
+
+### Worked example 1
+**What is the value of x?**
+```
+   (1) x^2 = 16
+   (2) x > 0
+```
+```
+   (1) alone : x = 4 or x = -4   -> two answers -> NOT sufficient
+   (2) alone : x could be anything positive -> NOT sufficient
+   Together  : x = 4  -> sufficient
+   Answer : C
+```
+
+### Worked example 2
+**Is n an even integer?**
+```
+   (1) n is divisible by 4
+   (2) n = 2k for some integer k
+```
+```
+   (1) alone : divisible by 4 -> certainly even -> SUFFICIENT
+   (2) alone : n = 2k -> even by definition     -> SUFFICIENT
+   Answer : D
+```
+
+### Worked example 3
+**What is the area of the rectangle?**
+```
+   (1) The perimeter is 20 cm
+   (2) The length is twice the breadth
+```
+```
+   (1) alone : 4x6 = 24 or 5x5 = 25 - different areas -> NOT sufficient
+   (2) alone : no actual size at all -> NOT sufficient
+   Together  : 2(2b + b) = 20 -> b = 10/3, l = 20/3, area fixed
+             -> SUFFICIENT
+   Answer : C
+```
+
+### A "yes/no" question is sufficient if the answer is ALWAYS yes or ALWAYS no
+```
+   Is x > 5 ?
+   (1) x > 10   ->  always YES  -> sufficient
+   (2) x > 3    ->  sometimes yes, sometimes no -> NOT sufficient
+```
+A statement that reliably gives "no" is just as sufficient as one that gives "yes".
+
+### Traps to watch
+- **Square roots** — `x² = 9` gives two values unless a sign is fixed.
+- **Averages** — an average does not fix the individual values.
+- **Ratios without a total** — `3 : 2` does not tell you the actual numbers.
+- **Statements that repeat each other** — if (2) only restates (1), the answer cannot be C.
+- **Extra knowledge** — never use a real-world fact that the question did not give.
+
+```mermaid
+flowchart LR
+    Q["Question + two statements"] --> S1["Test (1) alone"]
+    S1 --> S2["Test (2) alone"]
+    S2 --> B["Both alone sufficient? -> D"]
+    S2 --> O["Only one works? -> A or B"]
+    S2 --> T["Neither alone -> test together -> C or E"]
+```
+Judge sufficiency, never compute the answer — that is what saves the time this section is designed to test.
+
+### Common mistakes
+- Solving for the actual value instead of judging sufficiency.
+- Letting statement (1) influence the test of statement (2).
+- Forgetting the negative root, so a statement looks sufficient when it is not.
+- Choosing C out of caution when each statement alone already works (the answer is D).
+
+*Source: own knowledge*
+
+## Differential Equations & Applications of Derivatives (0, 0)
+
+**Why it may come:** the paper already contains definite integration and integration by parts, and asks whether `x + cos x` is increasing. Maxima–minima and a first-order differential equation are the standard next questions in the same calculus section of engineering-post papers.
+
+### Applications of the derivative
+```
+   f'(x) = slope of the tangent = rate of change
+   f'(x) > 0 -> increasing        f'(x) < 0 -> decreasing
+   f'(x) = 0 -> stationary point
+   f''(x) > 0 -> minimum          f''(x) < 0 -> maximum
+   f''(x) = 0 and sign changes -> point of inflection
+```
+
+**Worked maxima–minima example.** A rectangular field is fenced on three sides with 100 m of fence (one side is a wall). Find the largest possible area.
+```
+   Let the two equal sides be x and the third be y.
+   2x + y = 100   ->   y = 100 - 2x
+   Area A = x y = x(100 - 2x) = 100x - 2x^2
+
+   A' = 100 - 4x = 0   ->   x = 25
+   A'' = -4 < 0        ->   maximum
+
+   y = 50 , Area = 25 x 50 = 1250 square metres
+```
+The pattern: write the quantity to be maximised as a function of **one** variable, differentiate, set to zero.
+
+**Rate-of-change example.** A balloon's radius grows at 2 cm/s. How fast does the volume grow when `r = 10` cm?
+```
+   V = (4/3) pi r^3
+   dV/dt = 4 pi r^2 . dr/dt = 4 pi (100)(2) = 800 pi cm^3/s
+```
+
+### What a differential equation is
+An equation containing a derivative.
+```
+   Order  = the highest derivative present
+   Degree = the power of that highest derivative (after clearing
+            radicals and fractions)
+
+   dy/dx + 3y = 6            order 1, degree 1
+   (d2y/dx2)^3 + y = 0       order 2, degree 3
+```
+
+### Variables separable
+The simplest type: get all the `y` terms on one side and all the `x` terms on the other, then integrate.
+```
+   dy/dx = f(x) g(y)   ->   dy/g(y) = f(x) dx
+```
+**Example.** `dy/dx = 2xy`.
+```
+   dy/y = 2x dx
+   ln|y| = x^2 + C
+   y = A e^(x^2)
+```
+
+### Linear first-order equations
+```
+   dy/dx + P(x) y = Q(x)
+
+   Integrating factor  IF = e^( integral of P dx )
+   Solution : y . IF = integral of ( Q . IF ) dx + C
+```
+**Example.** `dy/dx + 2y = 6`.
+```
+   P = 2  ->  IF = e^(2x)
+   y e^(2x) = integral of 6 e^(2x) dx = 3 e^(2x) + C
+   y = 3 + C e^(-2x)
+```
+As `x` grows, `y` settles at 3 — the steady state.
+
+### Growth and decay
+```
+   dN/dt = k N        ->       N = N0 e^(kt)
+
+   k > 0 : growth (population, compound interest, bacteria)
+   k < 0 : decay  (radioactive decay, cooling, depreciation)
+
+   Half-life : t = ln 2 / |k|
+```
+This one equation covers population growth, radioactive decay, Newton's law of cooling and continuously compounded interest — which is why it appears so often.
+
+### Homogeneous second-order equations
+```
+   a y'' + b y' + c y = 0
+   Auxiliary equation : a m^2 + b m + c = 0
+
+   Real distinct roots m1, m2 : y = A e^(m1 x) + B e^(m2 x)
+   Equal roots m              : y = (A + Bx) e^(mx)
+   Complex roots p +- qi      : y = e^(px)( A cos qx + B sin qx )
+```
+
+```mermaid
+flowchart LR
+    D["Differential equation"] --> S["Can the variables separate?"]
+    S -->|"Yes"| I["Integrate both sides"]
+    S -->|"No"| L["Linear form y' + Py = Q?"]
+    L --> F["Integrating factor e^(int P dx)"]
+    F --> A["Solve for y"]
+```
+Separable first, integrating factor second — those two methods cover almost every first-order equation in these papers.
+
+### Common mistakes
+- Forgetting the constant of integration, so the general solution is lost.
+- Confusing order with degree.
+- Computing the integrating factor as `e^(∫Q dx)` instead of `e^(∫P dx)`.
+- In maxima–minima problems, leaving two variables in the function instead of substituting the constraint first.
+
+*Source: own knowledge*
