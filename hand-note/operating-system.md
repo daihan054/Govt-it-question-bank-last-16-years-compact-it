@@ -1,0 +1,1649 @@
+# Operating System — Hand Note
+
+Source: `written-answers/operating-system.md` and `mcq-answers/operating-system.md`. Counts are written as **(MCQ count, Written count)**.
+
+# TOPIC which has previous year questions
+
+1. [Linux/Unix Commands & Shell Administration (10, 48)](#linuxunix-commands--shell-administration-10-48)
+2. [CPU Scheduling Algorithms (11, 32)](#cpu-scheduling-algorithms-11-32)
+3. [OS Concepts & System Software (16, 24)](#os-concepts--system-software-16-24)
+4. [Deadlock & Resource Allocation (6, 25)](#deadlock--resource-allocation-6-25)
+5. [Virtual Memory & Page Replacement (Thrashing) (10, 17)](#virtual-memory--page-replacement-thrashing-10-17)
+6. [Process Management & Process States (11, 14)](#process-management--process-states-11-14)
+7. [Memory Management & Paging (3, 17)](#memory-management--paging-3-17)
+8. [Concurrency, Threads & Multithreading (0, 12)](#concurrency-threads--multithreading-0-12)
+9. [File Systems & Disk Management (4, 7)](#file-systems--disk-management-4-7)
+10. [Process Synchronization (Semaphores & Critical Section) (2, 4)](#process-synchronization-semaphores--critical-section-2-4)
+11. [Windows & System Administration (0, 5)](#windows--system-administration-0-5)
+
+# TOPIC which may come in future exam
+
+1. [Disk Scheduling Algorithms](#disk-scheduling-algorithms-0-0)
+2. [I/O Systems & Device Management (Buffering & Spooling)](#io-systems--device-management-buffering--spooling-0-0)
+3. [Real-Time Operating Systems (RTOS)](#real-time-operating-systems-rtos-0-0)
+4. [Distributed Operating Systems](#distributed-operating-systems-0-0)
+5. [Mobile Operating Systems (Android & iOS)](#mobile-operating-systems-android--ios-0-0)
+6. [System Calls & Interrupts](#system-calls--interrupts-0-0)
+7. [Virtualization & Hypervisors](#virtualization--hypervisors-0-0)
+8. [Containerization (Docker & Containers)](#containerization-docker--containers-0-0)
+9. [OS Security & Access Control](#os-security--access-control-0-0)
+10. [Shell Scripting & Automation](#shell-scripting--automation-0-0)
+
+---
+
+## Linux/Unix Commands & Shell Administration (10, 48)
+
+Linux/Unix command questions are the single biggest slice of this bank's OS chapter, and the most practical: they ask you to *write* the exact command for a task, not just describe it.
+
+### File and directory commands
+
+```
+ls           list files                    ls -la     list ALL (incl. hidden), long format
+pwd          print working directory       cd <dir>   change directory
+mkdir <dir>  make a new directory          rmdir      remove an EMPTY directory
+cp <a> <b>   copy a file/folder            cp -r      copy a folder AND its contents
+mv <a> <b>   move OR rename                rm <f>     remove (delete) a file
+rm -r <dir>  remove a folder recursively   ln -s      create a symbolic link
+```
+
+### Viewing and searching file content
+
+```
+cat <f>          print the whole file
+head -n 10 <f>    first 10 lines            tail -n 10 <f>   last 10 lines
+tail -f <f>       keep showing NEW lines as a log file grows (continuously updating)
+grep "text" <f>   search for a pattern inside a file
+wc <f>            word/line/character count -> wc -lw counts lines AND words
+```
+
+### Permissions and ownership
+
+```
+chmod <mode> <f>    change permission -   chmod 755 file    (owner rwx, group/others r-x)
+                                            chmod a+rx file   (add read+execute for ALL)
+chown user:group <f>  change owner and group
+```
+```
+Permission string:  -rwxr-xr--
+                       ^ owner  ^ group  ^ others
+                       r=read w=write x=execute
+```
+- The **three user categories** on a Linux file are **owner, group, and others** (everyone else).
+
+### Process, network and system info commands
+
+```
+ps            list running processes        top / htop   live CPU/memory/process view
+kill <pid>    stop a process by its ID       df -h        disk usage, human-readable
+free -h       show RAM and swap usage        du -sh <dir> size of a directory
+ifconfig / ip addr   show the IP address     ping <host>  test network connectivity
+traceroute <host>    show the path packets take to reach a site
+netstat / ss   show active network connections
+```
+
+### Scheduling and shell scripting
+
+```
+crontab -e     edit a user's scheduled ("cron") jobs, to run a command at fixed
+               times/intervals
+at             run a command ONCE at a specified future time
+```
+```bash
+#!/bin/bash
+# a simple loop script - adds a line to the top of every .txt file
+for f in *.txt; do
+    { echo "This is my file"; cat "$f"; } > temp && mv temp "$f"
+done
+```
+
+### What bash and the kernel each are
+
+```
+Kernel  : the CORE of the OS - talks directly to the hardware, manages
+          processes/memory/devices
+Shell   : the PROGRAM that reads what you type and asks the kernel to do it
+          (bash is the most common Linux shell)
+```
+- The **shell is a user-facing interpreter on top of the kernel** — it is *not* the kernel itself, and a system can have several different shells (bash, zsh, sh) all talking to the same one kernel.
+
+```mermaid
+flowchart LR
+    U[User types a command] --> S[Shell - e.g. bash]
+    S -->|system call| K[Kernel]
+    K --> H[Hardware]
+```
+The shell is the middleman: it turns what you type into the low-level requests the kernel actually understands.
+
+*Source (GfG): Linux Commands Cheat Sheet: Beginner to Advanced, Basic Linux Commands — https://www.geeksforgeeks.org/linux-unix/linux-commands-cheat-sheet/, https://www.geeksforgeeks.org/linux-unix/basic-linux-commands/*
+
+**Previous MCQ questions:**
+- **A job which is schedule to run periodically at fixed times or intervals is known as-** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 99 (ET: N/A)]*
+- **User passwords in Linux are stored as-** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 100 (ET: N/A)]*
+- **Which of the following Linux command has incorrect syntax?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*
+- **What is the maximum size of a file allowed in Linux with the following data Block Size = 4KB, inode data pointer size = 4 byte?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*
+- **Which UNIX/Linux command is used to make all files and sub-directories in the directory "progs" executable by all users?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 107 (ET: N/A)]*
+- **USER150, USER153 can do certain tasks and USER151, USER152 can also do certain tasks as depicted in the picture. For this reason, two ________ have been created.** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 179 (ET: N/A)]*
+- **In UNIX, the login prompt can be changed by changing the content of the file-** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*
+- **Which of the following UNIX commands allows scheduling a program to be executed at specifies time?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*
+- **What command is used to remove files UNIX?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 218 (ET: N/A)]*
+- **You need to determine whether IP information has been assigned to your Windows NT. Which utility should you use?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 250 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Write Linux command:** *[Islami Bank PLC Senior Officer (Network/System) 14.03.2025 compact it 1331 (ET: BUET)]*
+- **Write a Linux command to count the total number of characters and words from the first 10 lines of a file named "wasacustomers.txt".** *[Dhaka WASA Assistant Maintenance Engineer (Network) 04.07.2025 compact it 1437 (ET: BUET)]*
+- **Linux command:** *[DESCO Sub-Assistant Engineer 20.06.2025 compact it 1361 (ET: BUET)], [GTCL Assistant Engineer (CSE) 2022 compact it 685 (ET: BUET)], [PGCB Sub-Assistant Engineer (CSE) 2020 compact it 1046 (ET: BUET)]*
+- **Write Linux command:** *[BCIC Assistant Programmer 14.02.2025 compact it 1324 (ET: BUET)]*
+- **ফাইল Rename করার Linux কমান্ড কি?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+- **Which file is need by init to get the default run level?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1452 (ET: N/A)]*
+- **Show last 10 lines of log file which is continuously updating in Linux command?** *[Titas Gas Assistant Engineer (CSE) 24.05.2024 compact it 417 (ET: BUET)]*
+- **Linux Command in ownership and group permission.** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 567 (ET: N/A)]*
+- **UNIX command with example: File move, Change Directory and search from a specific line.** *[NPCBL Executive Trainee (Software) 26.05.2023 compact it 500 (ET: IBA)]*
+- **Write appropriate linux command:**
+- **Write Linux command to find out the following question:** *[BTCL Assistant Manager (Technical) 2023 compact it 592 (ET: BUET)]*
+- **Write down the names of the three users who can access a file on directory on Linux.** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 447 (ET: BUET)]*
+- **You need to find the total number of linux of the .c and .h file in the current directory formulas the linux commands to display this......... (Approximate)** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 448 (ET: BUET)]*
+- **Find the possible path to know how data on the internet treavels from your mechine to the site www.bicic.gov.bd. Write down the necessary command to accomplish this.** *[BICIC Assistant Programmer 2022 compact it 633 (ET: BUET)]*
+- **You want to run some specific commands at some price schedules time. Which command will have to be used for this.** *[BICIC Assistant Programmer 2022 compact it 633 (ET: BUET)]*
+- **Linux Command লিখ:** *[BTCL Junior Assistant Manager 2022 compact it 640 (ET: BUET)]*
+- **UNIX command (directory listing with hidden files).** *[Sonali & Janata Bank Ltd. Assistant Database Administrator 2022 compact it 662 (ET: N/A)]*
+- **Difference between below 3 linux command: cd, cd usr/desk/home, cd/user/desk/home** *[EGCB Assistant Engineer (CSE) 2022 compact it 717 (ET: BUET)]*
+- **Linux Command: Write down the linux command: All hidden flies, remove a file, permission of a file, search for a string.** *[Water Supply and Sewerage Authority (WASA); Assistant Programmer 25.11.2022 compact it 763 (ET: N/A)], [MGMCL Assistant Manager (ICT) 20.05.2022 compact it 651 (ET: BUET)]*
+- **(b) Write Linux commands to: (i) Make a directory named PSC (ii) Copy a directory with all its Contents into a directory name/home/admin.** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 799 (ET: N/A)]*
+- **In Linux, History is a very useful command to show you all of the last commands that have been recently used. Grep is a Linux command-line tool used to search for a string of characters in a specified file. Write grep and history command to find previous commands in Linux.** *[BCC Assistant Programmer 12.02.2021 compact it 813 (ET: BUET)]*
+- **Write down a shell script program that would add the line “This is my file” at the top of each file having the extention ‘txt’ in the current directory. Note that all the other contents of the .txt file(s) would remain unchanged and start from the second line.** *[BPDB Assistant Engineer (CSE) 2021 compact it 818 (ET: BUET)]*
+- **Write the following UNIX command with example: (a) ls (b) grep (c) ssh** *[BITAC Assistant Maintenance Engineer (ICT) 2021 compact it 820 (ET: BUET)]*
+- **(a) Check if the website of ‘TGTDCL’. (b) How to create folder in sub-directory?** *[Titas Gas Assistant Engineer (CSE) 2021 compact it 823 (ET: BUET)]*
+- **Write a Linux command to revoke permission from no user but owner from a file “jdcl.txt”.** *[JGTDSL Assistant Engineer (CSE) 08.10.2021 compact it 859 (ET: N/A)]*
+- **Linux এর ক্ষেত্রে User Creation এর কমান্ড লিখ?** *[PGCB Sub-Assistant Engineer (CSE) 30.09.2021 compact it 866 (ET: BUET)]*
+- **Write Linux command for following question: a) Create a file apscl.txt in current location. b) Given permission to all read write and execute to the file apscl.txt c) Read first 7 lines from apscl.txt file d) Delete the file apscl.txt** *[APSCL Assistant Engineer (ICT/MIS) 12.11.2021 compact it 867-868 (ET: BUET)]*
+- **How do you define bash?** *[BGDCL (Bakhrabad Gas) Assistant Engineer (CSE) 19.11.2021 compact it 875 (ET: BUET)]*
+- **Linux Command: Write a code for listing home directory files with all details and human readable size got to Home directory, list directory files with 10-15 are display only 10^{\text{th}} to 15^{\text{th}} lines of words of them. Write the instructions in a way that they execute together and shows the result.** *[BGDCL (Bakhrabad Gas) Assistant Engineer (CSE) 19.11.2021 compact it 878 (ET: BUET)]*
+- **(i) Linux command for showing all files including the hidden files inside the home directory.** *[NESCO Assistant Manager (ICT) 2021 compact it 907 (ET: BUET)]*
+- **(ii) Linux command for showing page size, disk space in a human-readable format.** *[NESCO Assistant Manager (ICT) 2021 compact it 907 (ET: BUET)]*
+- **A home directory called SGFL exists on your computer. Write a Linux command to create a link called “SGFL-Link” in the home directory.** *[SGFL Assistant General Engineer 2021 compact it 937 (ET: BUET)]*
+- **Write Shell command which make a folder name ‘A’ with read permission access only.** *[Janata Bank Assistant System Administrator 2021 compact it 938 (ET: N/A)]*
+- **Write Shell command which copy folder ‘A’ all information into folder ‘P’. Folder ‘A’ and folder ‘P’s parent folder is same.** *[Janata Bank Assistant System Administrator 2021 compact it 938-939 (ET: N/A)]*
+- **৩. লিনাক্স এর প্রিন্ট কমান্ডটি লিখ?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 941 (ET: N/A)]*
+- **৬. ফোল্ডার রিমুভ করার জন্য নিচেরর কোনটি লিনাক্স কমান্ড হিসেবে ব্যবহৃত হয়?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 941 (ET: N/A)]*
+- **৭. ফাইল কপি করার জন্য লিনাক্স কমান্ড কোনটি?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 941 (ET: N/A)]*
+- **ফাইল কপি করার লিনাক্স/ইউনিক্স কমান্ড কি?** *[BPSC Ministry of Women and Children Affairs Computer Trainer 2021 compact it 944 (ET: N/A)]*
+- **২. নেটওয়ার্ক কানেক্টিভিটি টেস্ট করার জন্য লিনাক্স কমান্ড লিখ।** *[PGCL Sub Assistant Engineer (CSE) 2021 compact it 946 (ET: BUET)]*
+- **৩. IP Address বের করার জন্য লিনাক্স কমান্ড লিখ।** *[PGCL Sub Assistant Engineer (CSE) 2021 compact it 946 (ET: BUET)]*
+- **Write down Linux command: i. Display current directory folder and file. ii. Create a folder name “DPDC”. iii. Remove a file like as “DPDC2”. iv. A file name is “myFile”; Rename the file name to “DPDC2.txt”. v. Give permission to a file so that anyone can read, write and executive that file.** *[DPDC ( Technical part) JAM (ICT) 2020 compact it 975 (ET: BUET)]*
+- **A bash shell script using for loop to give output of given pattern:** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1035 (ET: BUET)]*
+- **Answer the following linux command:** *[DESCO Assistant Engineer (CSE) 2019 compact it 1119 (ET: BUET)]*
+- **Write Linux command: (i) File permission (ii) Remove file or folder (iii) Show IP address** *[DESCO Sub-Assistant Engineer (CSE) 2019 compact it 1119 (ET: BUET)]*
+- **Linux এ file তৈরির জন্য কি কি Command ব্যবহৃত হয়? পূর্ণ Command লিখ।** *[NPCBL Junior Technical Engineer 2019 compact it 1149 (ET: BUET)]*
+- **A question on Linux file permission commands:** *[BPDB Assistant Engineer (CSE) 2018 compact it 1214 (ET: N/A)]*
+- **Linux Command:** *[BTCL Assistant Manager (Technical) 2017 compact it 1255-1256 (ET: N/A)]*
+- **Answer the following Linux Command.** *[BR-Powergen Post: Assistant Engineer Date: 29 March, 2024 Exam Taker: BUET Marks: GK:60; Written: 5\*8=40 [bitbox it book 386]]*
+
+## CPU Scheduling Algorithms (11, 32)
+
+**CPU scheduling** is how the OS decides which process in the **ready queue** gets the CPU next. The goal is to keep the CPU as busy as possible while being fair and responsive.
+
+### Key timing terms
+
+```
+Arrival time (AT)     : when the process enters the ready queue
+Burst time (BT)        : how long the process actually needs the CPU
+Completion time (CT)    : when the process finishes
+Turnaround time (TAT)   = Completion time - Arrival time
+Waiting time (WT)        = Turnaround time - Burst time
+Response time            = time of FIRST response - Arrival time
+```
+
+### The main algorithms
+
+```
+FCFS (First Come First Served)
+    Non-preemptive. Runs processes strictly in arrival order.
+    Simple, but a long process at the front makes everyone else wait
+    (the "convoy effect").
+
+SJF (Shortest Job First)
+    Runs the SHORTEST burst-time process next. Gives the lowest possible
+    average waiting time -- but needs to know burst times in ADVANCE,
+    which is rarely possible in practice, and can STARVE long processes.
+    Preemptive version = Shortest Remaining Time First (SRTF).
+
+Priority Scheduling
+    Runs the HIGHEST-priority process next. Can be preemptive or
+    non-preemptive. Risk: STARVATION of low-priority processes -- fixed
+    by AGING (slowly raising a waiting process's priority over time).
+
+Round Robin (RR)
+    Each process gets a fixed TIME QUANTUM, then is moved to the back of
+    the queue if not finished. Always preemptive. Fair, and gives good
+    RESPONSE TIME for interactive/multi-user systems, but a very small
+    quantum wastes time on context switching, and a very large quantum
+    behaves just like FCFS.
+```
+
+### Worked example (FCFS vs SJF)
+
+```
+Process  AT  BT
+P1       0   15
+P2       0   2
+P3       0   4
+P4       0   2
+P5       0   8
+
+FCFS (order P1,P2,P3,P4,P5): average waiting time = 15.2 ms
+SJF  (order P2,P4,P3,P5,P1): average waiting time = 6 ms
+```
+SJF gives a lower average waiting time here because the short jobs (P2, P4) no longer wait behind the long job P1.
+
+### Drawing a Gantt chart, step by step
+
+```
+1. List each process with arrival + burst time
+2. Pick the scheduling rule (FCFS/SJF/RR/Priority) and decide the ORDER
+3. Draw a timeline bar for each process in that order (a Gantt chart)
+4. Read off each process's Completion Time from the chart
+5. TAT = CT - AT,  WT = TAT - BT for every process
+6. Average = sum / number of processes
+```
+
+| Algorithm | Preemptive? | Best for | Main weakness |
+|---|---|---|---|
+| FCFS | No | Simplicity | Convoy effect |
+| SJF/SRTF | Can be either | Lowest avg. waiting time | Needs future burst time; starvation |
+| Priority | Can be either | Urgent tasks first | Starvation (fixed by aging) |
+| Round Robin | Always | Interactive/time-sharing systems | Quantum size is a trade-off |
+
+```mermaid
+flowchart LR
+    R[Ready Queue] --> S{Scheduler}
+    S -->|FCFS| P1[Run in arrival order]
+    S -->|SJF| P2[Run shortest burst first]
+    S -->|RR| P3[Run one time slice each, rotate]
+```
+Every scheduling algorithm is really just a different rule for picking the *next* process out of the same ready queue.
+
+*Source (GfG): CPU Scheduling in Operating Systems, CPU Scheduling Criteria — https://www.geeksforgeeks.org/operating-systems/cpu-scheduling-in-operating-systems/, https://www.geeksforgeeks.org/operating-systems/cpu-scheduling-criteria/*
+
+**Previous MCQ questions:**
+- **Which of the following scheduling algorithm is non preemptive?** *[NPCBL Executive Trainee (Software) 2023 compact it 37 (ET: N/A)]*
+- **Time during which a job is processed by the Computer is:** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*
+- **Which of the following Process scheduling algorithm is highly improbable to be implemented?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 107 (ET: N/A)]*
+- **What is the disadvantage of multithreading?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 165 (ET: N/A)]*
+- **The time needs from the process arrival to the completion of that process is called** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 165 (ET: N/A)]*
+- **Which of the following process scheduling algorithm may lead to starvation?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 206 (ET: AUST)]*
+- **The scheduling queue is generally stored as-** *[BPSC Assistant Maintenance Engineer 2019 compact it 193 (ET: N/A)]*
+- **What is long term scheduling?** *[Combined 3 Bank Assistant Programmer 2018 compact it 230 (ET: N/A)]*
+- **When there is a large logical address space, the best way of paging would be ________.** *[Combined 3 Bank Assistant Programmer 2018 compact it 231 (ET: N/A)]*
+- **What is the mounting of file system?** *[Combined 3 Bank Assistant Programmer 2018 compact it 231 (ET: N/A)]*
+- **The interval from the time of submission of a process to the time of completion is termed is ________.** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 259 (ET: N/A)]*
+
+**Previous Written questions:**
+- **A CPU scheduling algorithm must choose a process from the ready queue to execute.** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
+- **Five jobs A, B, C, D, and E arrive at a compute center at approximately the same time. Their estimated running times are 10, 6, 2, 4, and 8 minutes, respectively. Their (externally defined) priorities are 3, 5, 2, 1, and 4, respectively, with 5 being the highest priority. For each of the following scheduling algorithms, determine the mean process turnaround time. (Ignore process switching overhead.) (a) Round-robin (quantum = 2 minutes), (b) Priority scheduling, (c) First-come, first-served (run in order 10, 6, 2, 4, 8), (d) Shortest job first.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1421 (ET: E-Zone)]*
+- **Process CPU burst and Priority given. Calculate Average Waiting time using (i) Preemptive Priority (ii) Non Preemptive priority.** *[DPDC Assistant Engineer (CSE) 17.10.2025 compact it 1453 (ET: N/A)]*
+- **Calculate Average Waiting time using (i) FCFS (ii) SJF and (iii) RR (Quantum = 2) for the following:** *[BCC Assistant Programmer 18.10.2025 compact it 1443 (ET: BCC)]*
+- **(a) Consider the following set of process with the length of CPU burst given in milliseconds-** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1351 (ET: N/A)]*
+- **a) Define CPU Scheduling. Draw Gantt charts and find average waiting time for: i) FCFS, ii) SJF (Non-preemptive), iii) Preemptive Priority.** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1344 (ET: N/A)]*
+- **Process burst time and priority given. Draw Gantt chart and find average waiting time for preemptive priority scheduling.** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1339 (ET: N/A)]*
+- **Shortest job scheduling (SJF) is a __________.** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+- **Round-robin scheduling (RR) is a __________.** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+- **(a) FCFS and SJF Scheduling. (b) Find AWT and ATAT.** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 316 (ET: N/A)]*
+- **Advantages of CPU Scheduling Algorithm.** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1460 (ET: N/A)]*
+- **What type of RR Scheduling Algorithm: Preemtive/ Non-Preemtive?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
+- **(গ) নিচের সারণীটি দেখুন:** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
+- **Consider the following six processes each having its own unique processing time and arrival time.**
+- **Find average turnaround time and average waiting time using round robin and FCFS algorithm?**
+- **Starvation in SJF, Starvation free scheduling algorithm name. (Question not clear)** *[RPGCL Assistant Manager (ICT) 2022 compact it 654 (ET: BUET)]*
+- **Consider the processes P1, P2, P3, P4 given in the below table, arrives for execution in the same order, with Arrival Time 0, and given Burst Time, let's find the average waiting time using the FCFS scheduling algorithm.** *[RAKUB Maintenance Engineer (PO) 05.10.2021 compact it 856 (ET: N/A)]*
+- **Job arrival time and execution time of Operating system tasks table is given, find out- (i) Average waiting time for FCFS (ii) Preemptive SJF (iii) Round Robin (Quantum time: 3) scheduling algorithm** *[Rupali Bank Limited Assistant Network Engineer (ANE) 2021 compact it 925 (ET: CTI)]*
+- **Calculate The Average Waiting Time of SJF scheduling algorithm.** *[Janata Bank Assistant System Administrator 2021 compact it 940 (ET: N/A)]*
+- **(a) Define FCFS, SJF and RR algorithm (Quantum=20).** *[National University Assistant Programmer 2020 compact it 977-978 (ET: DU)]*
+- **(b) Turnaround time of FCFS and SJF** *[National University Assistant Programmer 2020 compact it 978 (ET: DU)]*
+- **Operating system (OS) scheduling is the key concept of multiprogramming. List and briefly define the major types of OS scheduling.** *[Sonali & Janata Bank Officer (IT) 2020 compact it 985-986 (ET: DU)]* *[Bangladesh Bank Recruitment Test 2020 (ET: N/A)]*
+- **(c) Explain the following Scheduling algorithm: (i) Round Robin (ii) FCFS (iii) Priority scheduling** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1026 (ET: N/A)]*
+- **Calculate the average waiting time and total turn around time in: (i) Non Preemptive SJF (ii) Preemptive SJF** *[Sundharban Gas Assistant Programmer 2020 compact it 1047 (ET: N/A)]*
+- **What is turnaround time of a process? Difference between FAT32 and NTFS?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 1279 (ET: N/A)]*
+- **Write various types of CPU scheduling. Describes a CPU scheduling method which has best performance.** *[ICB Asset Management Company Ltd Assistant Programmer; Date: 01 January 2024 Exam taker: FBS, DU; Marks: Non:50 Tech:50 [bitbox it book 320]]*
+- **A system has three processes with the following arrival times and CPU burst times:** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
+- **(a) নিচের গুলোর Distributed-GPT control and computing এর কার্যকারিতা লিখুন: (b) Clock cycle কী? একটি প্রসেসরের clock speed 3.5 GHz বলতে কী বোঝায়? (c) নিচের সারণীটি দেখুুন:** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
+- **Consider the set of 3 processes whose arrival time and burst time are given below- If the CPU scheduling policy is round robin with time quantum=2, finds out the completion time, turnaround time, waiting time, and response time** *[Cadet College (Combined) Lecturer ICT 11.05.2025 compact it 1447 (ET: N/A)]*
+- **There are 3 tasks P1, P2, and P3. Apply the round-robin scheduling algorithm with quantum size-20 to schedule the tasks in a single core machine. Calculate the turnaround time for each task.** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1338 (ET: N/A)]*
+- **Calculate the average waiting time.** *[BCIC Assistant Programmer 14.02.2025 compact it 1328 (ET: BUET)]*
+- **(খ) CPU Scheduling কী? যে যে কারণে CPU Scheduling করতে হয় সেগুলো লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 624 (ET: N/A)]*
+
+## OS Concepts & System Software (16, 24)
+
+An **Operating System (OS)** is the software that manages a computer's hardware and software resources and acts as the middleman between the user/applications and the hardware.
+
+### Core functions
+
+```
+Process management  : creating, scheduling and terminating processes
+Memory management     : allocating and tracking RAM for every running program
+File management        : organising how data is stored, named and accessed
+Device management       : controlling how the computer talks to hardware via drivers
+Security               : controlling who/what can access which resources
+```
+
+### The kernel, and micro vs macro (monolithic) kernels
+
+```
+Kernel : the CORE of the OS, running with full hardware privileges, handling
+         process/memory/device management and system calls
+```
+```
+Monolithic (macro) kernel : the ENTIRE OS (file system, drivers, memory
+     manager...) runs together in kernel space -> fast, but a bug in any
+     part can crash the whole system (Linux)
+Microkernel                : only the bare minimum (IPC, basic scheduling,
+     memory) runs in kernel space; drivers and file systems run as separate
+     USER-space processes -> more stable/modular, but slower due to the
+     extra message-passing overhead (QNX, early Windows NT design)
+```
+
+### Types of operating systems
+
+```
+Batch OS         : groups similar jobs and runs them one after another,
+                    with no direct user interaction
+Time-sharing OS   : rapidly switches between many users' processes, so each
+                    feels like they have the machine to themselves
+Real-time OS      : must respond to events within a strict DEADLINE
+Distributed OS     : many independent computers appear as ONE system
+Network OS          : runs on a server, manages shared files/printers/users
+                    for a network
+```
+
+### Multiprogramming, multitasking, multiprocessing
+
+```
+Multiprogramming  : several programs are kept in memory at once, so the CPU
+                     switches to another job whenever one is waiting on I/O
+                     -- this is what makes a SINGLE CPU look busy all the time
+Multitasking       : the user-facing version of multiprogramming, with FAST
+                     switching so it feels like several programs run "at once"
+Multiprocessing     : uses MORE THAN ONE physical CPU/core to genuinely run
+                     tasks in parallel
+```
+
+### Context switching
+
+Saving the state (registers, program counter) of the process currently using the CPU, and loading the saved state of the next process — this is what lets the CPU jump between processes.
+```
+Process A running -> interrupt/time-quantum expires -> SAVE A's state in
+its PCB -> LOAD B's state from its PCB -> Process B running
+```
+
+| Point | Batch | Time-sharing | Real-time |
+|---|---|---|---|
+| User interaction | None | High (multiple users) | Deadline-driven |
+| Goal | Throughput | Fairness/response | Guaranteed timing |
+| Example use | Payroll processing | A university's shared server | Airbag control, flight systems |
+
+```mermaid
+flowchart TD
+    OS[Operating System] --> PM[Process Management]
+    OS --> MM[Memory Management]
+    OS --> FM[File Management]
+    OS --> DM[Device Management]
+```
+Every OS, whatever its type, is built around these same core management jobs — the type only changes *how* it prioritises and schedules them.
+
+*Source (GfG): Introduction to Operating System, Functions of Operating System, Types of Operating Systems — https://www.geeksforgeeks.org/operating-systems/introduction-of-operating-system-set-1/, https://www.geeksforgeeks.org/operating-systems/functions-of-operating-system/, https://www.geeksforgeeks.org/operating-systems/types-of-operating-systems/*
+
+**Previous MCQ questions:**
+- **The ______ system may manage a high degree of interaction between processes and is very useful for high speed and real-time processing.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*
+- **Which one is an embedded operating system?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 52 (ET: N/A)]*
+- **Which initial program is called at the starting of a computer?** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 81 (ET: N/A)]*
+- **What is the mean of the Booting in the system?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 137 (ET: N/A)]*
+- **What is LINUX?** *[BREB Assistant Enforcement Coordinator 2021 compact it 140 (ET: N/A)]*
+- **Where is the Boot strapping program stored?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 160 (ET: N/A)]*
+- **Which one of the first 64-bit operating system?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 161 (ET: N/A)]*
+- **In a computer, folder opening is denied by which of the following names?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 161 (ET: N/A)]*
+- **Which of the following contains configuration information of a window?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 163 (ET: N/A)]*
+- **Who preside the interface between a process and the OS?** *[BPSC Assistant Maintenance Engineer 2019 compact it 193 (ET: N/A)]*
+- **Which O/S is recommended for real time system?** *[Combined Bank Maintenance Engineer 2018 compact it 227 (ET: N/A)]*
+- **Which OS is recommended for real time systems?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 247 (ET: N/A)]*
+- **Which one loads first when you boot up your Computer?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 247 (ET: N/A)]*
+- **Generally what type of server OS is chosen, where security concern is a great issue?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 248 (ET: N/A)]*
+- **The command password issued without an argument with change the password of –** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 248 (ET: N/A)]*
+- **Multiprogramming systems ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Difference Between Firmware and OS.** *[BEPRC Assistant Programmer 08.08.2026 (ET: N/A)]*
+- **Define: Socket, Kernel, Process, Program, Multiprogramming, Context Switching; Explain Preemptive Priority Scheduling algorithm with illustration; Explain LRU and NRU Page Replacement algorithm.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 302 (ET: BIBM)]*
+- **Explain how can multiprogramming be achieved on a uniprocessor system?** *[BGDCL Assistant Manager (CSE) 15.03.2024 compact it 379 (ET: BUET)]*
+- **Write the difference between shell and kernel?** *[Bangladesh Oil Gas Mineral Corporation (PetroBangla) Assistant Manager (CSE/IT) 31.06.2024 compact it 1454 (ET: BUET)]*
+- **DOS কী? অপারেটিং সিস্টেমের কাজ ও প্রকারভেদ ব্যাখ্যা করুন।** *[18th NTRCA Assistant Teacher (ICT) 12.07.2024 compact it 407 (ET: N/A)]*
+- **Write down the difference between Multitasking and Multiprocessing.** *[DESCO Sub-Assistant Engineer 20.05.2023 compact it 581 (ET: DESCO)]*
+- **(b) What is the difference between micro kernel and macro kernel in the context of OS?** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 490 (ET: N/A)]*
+- **অথবা, (ক) Blocking এবং Buffering OS এর পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 610 (ET: N/A)]*
+- **(গ) Real Time System বলতে কী বোঝায় ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 625 (ET: N/A)]*
+- **Explain context switching in Operating System.** *[MGMCL Assistant Manager (ICT) 20.05.2022 compact it 649 (ET: BUET)]*
+- **Which Operating system is considered as an Open source?** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
+- **What is kernel? Write down the objectives of kernel.** *[SPCB Sub-Assistant Programmer 2022 compact it 740 (ET: N/A)]*
+- **IBM প্রতিষ্ঠান কর্তৃক কোন Operating System প্রস্তুত করা হয়?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
+- **Explain: Kernel, Cache, Virtual Memory and RAID.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 872-873 (ET: N/A)]*
+- **(a) Briefly describe the function that measure the efficiency of an operating system.** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1025 (ET: N/A)]*
+- **What is the difference between micro kernel and macro kernel? What are the sub components of I/O manager in Windows NT?** *[Bangladesh Bank Assistant Maintenance Engineer 2019 compact it 1052-1053 (ET: BUET)]*
+- **What is operating System? What are the main components of operating System?** *[Bangladesh Competition Commission Programmer 2019 compact it 1059 (ET: DU)]*
+- **(গ) Operating System-এর সংগঠন সহ কাজ উল্লেখ করুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1067-1068 (ET: N/A)]*
+- **(খ) Time shearing operating system and Real time operating system-এর মধ্যে পার্থক্য লিখুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1072 (ET: N/A)]*
+- **(ক) মাল্টি প্রোগ্রামিং অপারেটিং সিস্টেম কী? সচিত্র বর্ণনা করুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1092 (ET: N/A)]*
+- **Discuss the Operating System architecture and how it works?** *[BINA Assistant Programmer 2019 compact it 1155 (ET: IBA)]*
+- **Difference between Multiprocessing and Multitasking.** *[Palli Sanchay Bank Assistant Database Administrator 2018 compact it 1169 (ET: N/A)]*
+- **Difference between Multitasking and Multiprogramming.** *[NWPGCL Assistant Engineer (CSE) 2018 compact it 1213 (ET: N/A)]*
+- **Explain the functionalities of operating system.** *[ICT Ministry Assistant Programmer 2017 compact it 1239-1240 (ET: N/A)]*
+
+## Deadlock & Resource Allocation (6, 25)
+
+A **deadlock** is a situation where a group of processes are each waiting for a resource that another process in the same group is holding, so **none of them can ever proceed**.
+
+### The four necessary conditions (Coffman conditions)
+
+All four must hold **at the same time** for a deadlock to be possible.
+```
+1. Mutual Exclusion   : a resource can be held by only ONE process at a time
+2. Hold and Wait       : a process holds one resource while WAITING for another
+3. No Preemption        : a resource cannot be forcibly taken away; it must
+                         be released voluntarily
+4. Circular Wait         : P1 waits for a resource held by P2, P2 waits for
+                         one held by P3, ... , which waits for one held by P1
+```
+- Breaking **any one** of these four conditions prevents deadlock — this is the basis of **deadlock prevention**.
+
+### Handling strategies
+
+```
+Prevention   : design the system so one of the 4 conditions can NEVER hold
+Avoidance     : allow all 4 conditions, but check EVERY request in advance
+              and refuse any that could lead to an unsafe state (Banker's
+              Algorithm)
+Detection & Recovery : let deadlock happen, detect it (e.g. with a
+              resource-allocation graph cycle check), then recover by
+              killing/rolling back a process
+Ignore (Ostrich algorithm) : do nothing -- what most general-purpose OSes
+              (Linux, Windows) actually do, since deadlocks are rare enough
+              that prevention/avoidance overhead isn't worth paying always
+```
+
+### Banker's Algorithm — worked concept
+
+A **deadlock avoidance** algorithm: before granting a resource request, it checks whether the resulting state is still **safe** (some order exists in which every process can still finish).
+```
+Need[i] = Max[i] - Allocation[i]      for each process i
+
+A request is granted ONLY IF:
+   1. Request <= Need[i]        (the process isn't asking for more than
+                                  it declared it might need)
+   2. Request <= Available       (enough of the resource is actually free)
+   3. The resulting state is still SAFE (some finish-order exists)
+```
+```
+Safe sequence example: <P1, P3, P4, P0, P2> means running the processes in
+that order, each one finishing and releasing its resources, never runs out
+of any resource for the next one in line.
+```
+
+### A quick "is deadlock possible" check
+
+```
+For N processes, each needing at most M units of a resource, with R total
+units available:
+
+Deadlock is IMPOSSIBLE if:  R >= N(M-1) + 1
+```
+```
+Example: 6 identical resources, each process needs at most 2.
+    6 >= N(2-1)+1  =>  N <= 5   -- up to 5 processes are ALWAYS safe.
+    Only with 6 processes each holding 1 and wanting 1 more can deadlock occur.
+```
+
+```mermaid
+flowchart LR
+    P1[Process 1] -->|waits for| R2[Resource held by P2]
+    P2[Process 2] -->|waits for| R3[Resource held by P3]
+    P3[Process 3] -->|waits for| R1[Resource held by P1]
+```
+A closed loop like this — where every process is waiting on the next — is exactly the circular-wait condition, and it is this cycle that a resource-allocation graph is drawn to detect.
+
+*Source (GfG): Conditions for Deadlock in Operating System, Banker's Algorithm in Operating System — https://www.geeksforgeeks.org/conditions-for-deadlock-in-operating-system/, https://www.geeksforgeeks.org/bankers-algorithm-in-operating-system-2/*
+
+**Previous MCQ questions:**
+- **A system has 6 identical resources and N processes competing for them. Each process can request at most 2 resources. Which one of the following values of N could lead to a deadlock?** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*
+- **Which one of the following is the deadlock avoidance algorithm?** *[NPCBL Executive Trainee (Software) 2023 compact it 40 (ET: N/A)]*
+- **Which of the following is not a deadlock handling strategy?** *[NPCBL Executive Trainee (Software) 2023 compact it 41 (ET: N/A)]*
+- **A system has 12 magnetic tape drives and 3 processes: PO, PI, and P2. Process PO requires 10 tape drives, P1 requires 4 and P2 requires 9 tape drives. The current allocation tape drives of processes P0, PI and P2 is 5, 2, 2, respectively. Which of the following sequence is a safe sequence?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 126 (ET: N/A)]*
+- **A computer system has 6 type drives and each process may need 3 type drives. What is the maximum number of processes than is guaranteed to be deadlock free?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 164 (ET: N/A)]*
+- **The request and release of resources are-** *[BPSC Assistant Maintenance Engineer 2019 compact it 194 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What is Deadlock? Given a scenery and find out the process is face deadlock sitiation?** *[IFIC Bank Officer IT 2025 compact it 1448 (ET: IFIC)]*
+- **The four conditions that are necessary for a resource deadlock to occur are mutual exclusion, hold and wait, no preemption and circular wait. Give an example to show that these conditions are not sufficient for a resource deadlock to occur.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1364 (ET: BUET)]*
+- **(a) Define operating system. Why resource allocation graph used for deadlock detection?** *[Cadet College (Combined) Lecturer ICT 11.05.2025 compact it 1446 (ET: N/A)]*
+- **What is Deadlock? Write Conditions for Deadlock and also write Deadlock.** *[BUET Assistant Programmer 21.06.2025 compact it 1434 (ET: BUET)]*
+- **Banker's Algorithm: 5 processes P_0 through P_4; 3 resource types A (10 instances), B (5 instances), and C (7 instances). (a) Need matrix (b) Safe state or Unsafe. Snapshot at time T_0.** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1321 (ET: DU)]*
+- **(a) Explain Circular wait deadlock.** *[Titas Gas Assistant Engineer (CSE) 24.05.2024 compact it 415 (ET: BUET)]*
+- **Give the necessary conditions for deadlock to occur. Is it possible to have deadlock involving only a single process? Explain your answer.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 422 (ET: BIBM)]*
+- **Deadlock এর চারটি শর্ত লিখ।** *[BTCL - JAM ( Technical) 05.04.2024 compact it 381 (ET: BUET)]*
+- **What is deadlock? Draw its diagram.** *[BKSP Assistant Programmer 13.07.2024 compact it 1457 (ET: N/A)]*
+- **(ক) Deadlock কী? Deadlock Handling করার বিভিন্ন উপায়সমূহ আলোচনা করুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 413 (ET: N/A)]*
+- **What are the four necessary condition of deadlock in an operating system?** *[Milk Vita Assistant Manager (CSE/MIS) 2023 compact it 472 (ET: N/A)]*
+- **(a) What is deadlock in operating system (OS)? What are the four necessary and sufficient conditions behind deadlock?** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 490 (ET: N/A)]*
+- **(b) A system has P processes each needing a maximum of m resources and a total of r resources available. Which conditions must hold to make the system deadlock free?** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 492 (ET: N/A)]*
+- **Name and define characteristics properties of the Deadlock situation in a computer system.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 677 (ET: N/A)]*
+- **(b) What are the conditions for deadlock situations? Explain briefly.** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (CSE) 13.09.2022 compact it 688 (ET: N/A)]*
+- **Banker's Algorithm: 5 processes P_0 through P_4; 3 resource types A (10 instances), B (5 instances), and C (7 instances). Snapshot at time T_0. Check that Request ≤ Available. Executing safety algorithm shows that sequence ⟨P_1, P_3, P_4, P_0, P_2⟩ satisfies safety requirement.** *[RAKUB Maintenance Engineer (PO) 05.10.2021 compact it 855 (ET: N/A)]*
+- **(a) What is Artificial Intelligence (AI)? What are the necessary conditions for a deadlock in an operating system?** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 890 (ET: N/A)]*
+- **What is Deadlock? Explain two situations where deadlock condition occurs.** *[Janata Bank Assistant System Administrator 2021 compact it 938 (ET: N/A)]*
+- **A, B two resources. Two processes (P1 and P2) share these resources. When a process request for a resources, if that resource is free then it will be allocated with that resources. If the resources are not free then the process will halt. Now the scenario is:** *[DPDC ( Technical part) JAM (ICT) 2020 compact it 973 (ET: BUET)]*
+- **What is Operating Systems Deadlock? কীভাবে Deadlock দূর করা যায়?** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1019 (ET: N/A)]*
+- **(d) Define Deadlock. Write down the necessary conditions for deadlock.** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1026 (ET: N/A)]*
+- **Four condition of deadlock in Operating System. Suppose, n processes, P_1, P_2...P_n share m identical resource units which can be reserved and released one at a time. The maximum resources request of process P_i is S_i, where S_i>0. Which one is sufficient condition for ensuring that deadlock doesn't occur?** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1036 (ET: BUET)]*
+- **(b) What are the conditions for a deadlock situation?** *[BPSC Assistant Programmer (CSE) 2019 compact it 1130 (ET: N/A)]*
+- **Describe three basic techniques that exist to control deadlocks in databases. (05)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 312-313]]*
+- **What are the four necessary conditions for a deadlock to occur?** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 439]]*
+
+## Virtual Memory & Page Replacement (Thrashing) (10, 17)
+
+**Virtual memory** lets a program behave as though it has more memory than the computer actually has, by keeping only the pages currently needed in RAM and leaving the rest on disk.
+
+### Page faults and page replacement
+
+A **page fault** occurs when a program references a page that is **not currently in RAM**, forcing the OS to fetch it from disk. If RAM is full, the OS must first **evict** (replace) some existing page.
+
+```
+FIFO (First-In-First-Out)
+    Evicts the OLDEST page in memory, regardless of how often it's used.
+    Simple, but suffers BELADY'S ANOMALY -- adding MORE frames can
+    sometimes INCREASE the number of page faults, which is counter-intuitive.
+
+LRU (Least Recently Used)
+    Evicts the page that hasn't been used for the LONGEST time. Performs
+    much better than FIFO in practice, and does NOT suffer Belady's
+    anomaly, but is more expensive to track exactly.
+
+Optimal
+    Evicts the page that WON'T BE USED for the longest time in the FUTURE.
+    Gives the fewest possible faults -- but is IMPOSSIBLE to implement for
+    real, since the OS cannot see the future; used only as a theoretical
+    benchmark to judge other algorithms against.
+```
+
+### Worked example — counting page faults
+
+```
+Reference string: 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1
+3 frames, all initially empty
+
+FIFO   : evict the OLDEST loaded page each time it must replace one
+LRU     : evict whichever of the 3 resident pages was used LONGEST ago
+Optimal : evict whichever resident page is needed FURTHEST in the future
+          (or never again)
+
+-> counted by stepping through the string one reference at a time,
+   marking a FAULT whenever the page isn't already in one of the 3 frames
+```
+
+### Thrashing
+
+**Thrashing** happens when the CPU spends *more time* swapping pages in and out than actually running programs — a system in this state can have very high CPU "busy" readings while getting almost no real work done.
+
+```
+Cause : too many processes competing for too little RAM, so each process's
+        "working set" (the pages it actively needs right now) keeps getting
+        evicted before it's used again -> constant page faults -> constant
+        disk I/O -> almost no CPU time left for real computation
+```
+```
+Symptom graph:
+   CPU utilisation
+        |        __
+        |       /  \
+        |      /    \___________
+        |_____/                  (thrashing begins here -- utilisation
+        +-------------------->    COLLAPSES as more processes are added)
+              degree of multiprogramming
+```
+- Fix: reduce the number of running processes (lower the degree of multiprogramming), or give each process a properly-sized **working set** of frames using the **working-set model**.
+
+| Point | Virtual memory | Physical (main) memory |
+|---|---|---|
+| Location | Partly on disk (swap) | RAM chips |
+| Size | Can exceed physical RAM | Fixed, limited |
+| Speed | Slower (disk-backed) | Fast |
+| Purpose | Let programs bigger than RAM run | Actual working storage |
+
+```mermaid
+flowchart LR
+    P[Process references a page] --> C{In RAM?}
+    C -->|Yes - hit| Use[Use it directly]
+    C -->|No - PAGE FAULT| F[Fetch from disk, evict a page if full]
+    F --> Use
+```
+Every reference either hits directly in RAM, or triggers the whole fetch-and-possibly-evict cycle that page replacement algorithms are designed to make as cheap as possible.
+
+*Source (GfG): Page Replacement Algorithms in Operating Systems, Belady's Anomaly in Page Replacement Algorithms — https://www.geeksforgeeks.org/operating-systems/page-replacement-algorithms-in-operating-systems/, https://www.geeksforgeeks.org/operating-systems/beladys-anomaly-in-page-replacement-algorithms/*
+
+**Previous MCQ questions:**
+- **Which of the following page replacement algorithms suffers from Belady’s anomaly?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 8 (ET: BIBM)]*
+- **What is the relationship between Paging and Virtual memory?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 45 (ET: N/A)]*
+- **Consider a virtual memory system with FIFO page replacement policy. For an arbitrary page access pattern, increasing the number of page frames in main memory will–** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*
+- **Applying the LRU page replacement to the reference string 1 2 4 5 2 1 2 4. The main memory can accommodate pages and it already has pages and 2. Pape I came in before page 2 How many page faults will court?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 128 (ET: N/A)]*
+- **Consider a virtual memory system where three pages are allocated for real memory. If the page replacement algorithm used is FIFO, how many page replacements take place for the access sequence: 1, 3, 2, 1, 4, 5, 2, 3, 4, 5?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 90 (ET: N/A)]*
+- **Virtual memory located on:** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 171 (ET: N/A)]*
+- **Virtually memory হিসেবে RAM এর পাশাপাশি কোনটি ব্যবহার হয়?** *[BPSC Assistant Network Engineer 2019 compact it 196 (ET: N/A)]*
+- **Memory management scheme by which a computer stores and retrieves data from secondary storage for use in main memory is-** *[Combined Bank Senior Officer (IT) 2018 compact it 223 (ET: DU)]*
+- **Swap space exists in ---** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 260 (ET: N/A)]*
+- **A page fault occurs ________** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What is Thrashing? How does it impact CPU performance and system efficiency?** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 228]]*
+- **Consider the following page reference string: 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1. Assuming a system with 3 page frames initially empty, calculate the number of page faults using the following page replacement algorithms: (i) FIFO (First-In, First-Out), (ii) LRU (Least Recently Used), and (iii) Optimal Page Replacement.** *[BSCCPL AME 21-08-2026 (BUET)]*
+- **Explain the concept of thrashing in an operating system, describing how it occurs in a demand-paged virtual memory system and how it impacts CPU utilization and overall system performance.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1422 (ET: E-Zone)]*
+- **a) Write about notes on i) Virtual memory, and ii) Cache memory.** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1343 (ET: N/A)]*
+- **Consider a reference string 4,7,6,1,2,7,2 the number of frames in the memory is 3. Using page Replacement Algorithm (LRU), find the number of page fault.** *[BPDB Assistant Engineer (CSE) 10.05.2024 compact it 391 (ET: BUET)]*
+- **Why virtual memory needed?** *[Dhaka Mass Transit Company Limited (DMTCL) Assistant Engineer (ICT) 27.01.2023 compact it 477 (ET: N/A)]*
+- **Consider page reference string 1, 3, 0, 3, 5, 6, 3 with 3 page frames. Find the number of page faults.** *[Combined Bank Assistant Programmer 09.06.2023 compact it 493 (ET: N/A)]*
+- **Difference between physical memory and virtual memory, also describe the advantages and disadvantages of virtual memory.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 553 (ET: BIBM)]*
+- **(c) Define paging and trashing in the context of OS.** *[BPSC (Multiple Ministry) Assistant Programmer (ICT) 19.07.2023 compact it 490 (ET: N/A)]*
+- **What is page fault in computing systems? What does it occur?** *[BICIC Assistant Programmer 2022 compact it 632 (ET: BUET)]*
+- **Write short note on Virtual Memory and Cache memory.** *[SPCB Sub-Assistant Programmer 2022 compact it 738 (ET: N/A)]*
+- **(ii) Virtual Memory এর প্রয়োজনীয়তা কি ব্যাখ্যা করুন।** *[BPSC Assistant Programmer (Ministry of Commerce) 2021 compact it 786 (ET: N/A)]*
+- **A system uses 3 page frames for storing process pages in main memory. It uses the Least Recently Used (LRU) page replacement policy. Assume that all the page frames are initially empty. What is the total number of page faults that will occur while processing the page reference string given below? 4, 7, 6, 1, 7, 6, 1, 2, 7, 2.** *[BPDB Assistant Engineer (CSE) 2021 compact it 817 (ET: BUET)]*
+- **Briefly explain the concept of ‘Thrashing’ in terms of OS.** *[Titas Gas Assistant Engineer (CSE) 2021 compact it 822 (ET: BUET)]*
+- **(a) What do you mean by virtual memory?** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 895 (ET: N/A)]*
+- **A system uses 8 page frames to store process pages in main memory. It uses the minimum page replacement policy. Assume that all page frames are initially blank. 64 separate pages were inserted and then the pages were inserted in reverse order. How many pages will be miss?** *[SGFL Assistant General Engineer 2021 compact it 936 (ET: BUET)]*
+- **(খ) Virtual Memory বলতে কী বোঝায়? এর কার্যপদ্ধতি সংক্ষেপে বর্ণনা করুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1093 (ET: N/A)]*
+
+## Process Management & Process States (11, 14)
+
+A **process** is a program that is actually running — it has its own memory, its own set of resources, and moves through a well-defined sequence of states during its life.
+
+### The five process states
+
+```
+New         : the process is being created
+Ready        : loaded into memory, waiting only for the CPU to become free
+Running      : the CPU is currently executing this process's instructions
+Waiting/Blocked : cannot continue -- waiting for an event (e.g. I/O to finish)
+Terminated    : execution has completed, and the OS is cleaning it up
+```
+```mermaid
+stateDiagram-v2
+    [*] --> New
+    New --> Ready
+    Ready --> Running : scheduler dispatches
+    Running --> Ready : time quantum expires
+    Running --> Waiting : I/O or event wait
+    Waiting --> Ready : I/O completes
+    Running --> Terminated
+    Terminated --> [*]
+```
+"Sleep" and "Old" are **not** real process states — a common exam trap.
+
+### The Process Control Block (PCB)
+
+A data structure the OS keeps **one per process**, holding everything needed to manage and later resume it.
+```
+Process ID (PID)         : unique identifier
+Process state              : new/ready/running/waiting/terminated
+Program Counter (PC)        : address of the NEXT instruction to execute
+CPU registers                : saved register values
+Memory management info        : page tables, base/limit registers
+Scheduling information         : priority, scheduling queue pointers
+Open file list, I/O status list
+```
+- The PCB is exactly what a **context switch** saves and restores — switching processes means saving the running one's registers/PC into its PCB, then loading the next one's PCB values back into the CPU.
+
+### Process vs Thread — a frequent comparison
+
+| Point | Process | Thread |
+|---|---|---|
+| Definition | An independent program in execution | The smallest unit of execution WITHIN a process |
+| Memory | Its own separate address space | Shares its process's memory with sibling threads |
+| Creation cost | Heavier (new memory space) | Lighter (reuses existing memory) |
+| Communication | Needs inter-process communication (IPC) | Fast, via shared memory |
+| Crash impact | Isolated — one crash doesn't affect others | A bad thread can crash the whole process |
+
+```mermaid
+flowchart LR
+    Nw[New] --> Rd[Ready]
+    Rd -->|dispatch| Rn[Running]
+    Rn -->|I/O wait| Wt[Waiting]
+    Wt -->|I/O done| Rd
+    Rn -->|quantum ends| Rd
+    Rn --> Tm[Terminated]
+```
+A process spends its whole life moving between these states, and the PCB is simply the OS's running record of exactly where in that cycle each process currently is.
+
+*Source (GfG): States of a Process in Operating Systems, Process Control Block in OS — https://www.geeksforgeeks.org/operating-systems/states-of-a-process-in-operating-systems/, https://www.geeksforgeeks.org/operating-systems/process-control-block-in-os/*
+
+**Previous MCQ questions:**
+- **A process needs I/O operations, it switches to _____** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
+- **In Unix operating system, which system call is used for creating a new process?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 126 (ET: N/A)]*
+- **Which one of the following statements is true with respect to Printer Daemon process?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 103 (ET: N/A)]*
+- **Which is not the state of a process in an Operating System?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 166 (ET: N/A)]*
+- **The maximum number of processes that can be in ready state in computer system with n CPU's is—** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 204 (ET: AUST)]*
+- **In UNIX, processes that have finished execution but have not yet had their status collected are known as-** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*
+- **A common representation of process scheduling is -** *[BPSC Assistant Maintenance Engineer 2019 compact it 192 (ET: N/A)]*
+- **To execute a program, an OS creates a number of ________, each one for, running a different program.** *[BPSC Assistant Maintenance Engineer 2019 compact it 194 (ET: N/A)]*
+- **Multi-Threaded programs are-** *[Combined 3 Bank Assistant Programmer 2018 compact it 230 (ET: N/A)]*
+- **The main program in an operating system is called:** *[Combined 3 Bank Assistant Programmer 2018 compact it 232 (ET: N/A)]*
+- **Which of the following is not the state of a process in process Control Block (PCB)?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 260 (ET: N/A)]*
+
+**Previous Written questions:**
+- **(b) What is process? Describe different states of a process.** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1352 (ET: N/A)]*
+- **(c) Define context switch with proper example.** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1352 (ET: N/A)]*
+- **(খ) Process কী? বিভিন্ন ধরনের Process state এর কাজ বর্ণনা করুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 414 (ET: N/A)]*
+- **Explain the process state.** *[EGCB Sub-Divisional Engineer (ICT) 28.01.2023 compact it 563 (ET: BUET)]*
+- **(ক) Process কী? একটি Process এর বিভিন্ন ধাপগুলো লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 623 (ET: N/A)]*
+- **অথবা, (ক) Process Control Block (PCB) কী? এটি একটি Process সংক্রান্ত যে যে তথ্য রাখে সেগুলো লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 624 (ET: N/A)]*
+- **Write down the name of four information stored in PCB (Process Control Block).** *[RPGCL Assistant Manager (ICT) 2022 compact it 653 (ET: BUET)]*
+- **Operating System এর Process state diagram অঙ্কন করুন?** *[DESCO Sub-Assistant Engineer (CSE) 16.09.2022 compact it 698 (ET: DPI)]*
+- **(i) Operating System এর Process State Transition Diagram আঁকুন ও ব্যাখ্যা করুন।** *[BPSC Assistant Programmer (Ministry of Commerce) 2021 compact it 786 (ET: N/A)]*
+- **Operating System এর ক্ষেত্রে নিম্নোক্ত Process State গুলো ব্যবহার করে State Diagram অংকন করুন। [New, ready, Wait, Run, Terminated]** *[NWPGCL Assistant Manager(ICT) 2020 compact it 1040 (ET: DPI)]*
+- **(c) What are the difference between process and threads?** *[BPSC Assistant Programmer (CSE) 2019 compact it 1130 (ET: N/A)]*
+- **(b) What are the difference between process and thread?** *[BPSC Assistant Programmer (ICT) 2019 compact it 1139 (ET: N/A)]*
+- **(b) What is process? Describe different states of a process.** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 72-73]]*
+- **What are the five states of a process in an operating system?** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 439]]*
+
+## Memory Management & Paging (3, 17)
+
+**Memory management** is how the OS allocates, tracks and protects the RAM shared among many running processes.
+
+### Paging
+
+Divides a process's **logical (virtual) address space** into fixed-size **pages**, and physical RAM into equal-sized **frames**. A **page table** maps each page to whichever frame currently holds it.
+```
+Logical address = Page Number + Offset
+
+Number of pages = logical address space / page size
+Offset bits      = log2(page size)
+Page number bits = total address bits - offset bits
+```
+
+### Worked example
+
+```
+16-bit logical address, page size 1 KB (2^10 bytes)
+
+Logical address space = 2^16 bytes
+Number of pages = 2^16 / 2^10 = 2^6 = 64 pages
+
+Offset bits      = log2(2^10) = 10 bits
+Page number bits = 16 - 10 = 6 bits     (check: 2^6 = 64 pages, matches)
+```
+- **Page sizes are always a power of 2** because that makes splitting an address into "page number" and "offset" a trivial bit operation (just slice the binary address), instead of needing actual division.
+
+### Segmentation
+
+Divides a program into **variable-size, logical** chunks — code, data, stack, each matching a natural unit of the program — rather than fixed-size pages.
+
+| Point | Paging | Segmentation |
+|---|---|---|
+| Block size | Fixed | Variable |
+| Decided by | Hardware (fixed size) | The programmer/compiler (logical units) |
+| Matches program structure | No | Yes |
+| Fragmentation | Internal (wasted space inside the last page) | External (gaps between segments) |
+| Address form | Page number + offset | Segment number + offset |
+
+### Fragmentation
+
+```
+Internal fragmentation  : wasted space INSIDE an allocated block (e.g. a
+                           process needs 1.2 pages but is given 2 whole ones
+                           — 0.8 of a page is wasted but unusable by anyone else)
+External fragmentation   : wasted space BETWEEN allocated blocks — free
+                           memory exists in total, but it's too scattered/
+                           small in any one piece to satisfy a new request
+```
+
+### Swapping
+
+Moving an entire process **out** of main memory to disk (and back in later) to free up RAM for other processes — a coarser-grained relative of paging.
+
+```mermaid
+flowchart LR
+    L["Logical address<br/>(page # + offset)"] --> PT[Page Table]
+    PT --> F["Physical address<br/>(frame # + offset)"]
+```
+The page table's whole job is this one lookup — translating the page number a process thinks it's using into the real frame number where that data actually lives in RAM.
+
+*Source (GfG): Paging vs. Segmentation, Memory Management in Operating System — https://www.geeksforgeeks.org/operating-systems/difference-between-paging-and-segmentation/, https://www.geeksforgeeks.org/operating-systems/memory-management-in-operating-system/*
+
+**Previous MCQ questions:**
+- **To keep track of how many frames have been allocated, how many are there, and how many are available, operating system maintain a—** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*
+- **Logical Memory is broken into blocks of the same size called-** *[NPCBL Executive Trainee (Software) 2023 compact it 38 (ET: N/A)]*
+- **A CPU generates 32-bit virtual addresses. The page size is 4 KB. The processor has a translation look-aside buffer (TLB) which can hold a total of 128 page table entries and is 4-way set associative. The minimum size of the TLB tag is:** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 24 (ET: BIBM)]*
+
+**Previous Written questions:**
+- **A system uses 16 bit logical address and a page size of 1 KB.**
+- **Consider a logical address space of 512 pages, each of 2-KB page size, mapped onto a physical memory containing 128 frames.**
+- **(a) Consider a computer system with the following specifications:** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1351 (ET: N/A)]*
+- **Compare “Paging” and “Segmentation” memory management technique?** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1340 (ET: N/A)]*
+- **The __________ swaps process in and out of the memory.** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+- **Difference between Paging and Segmentation.** *[BTCL - JAM ( Technical) 05.04.2024 compact it 383 (ET: BUET)]*
+- **(ক) Swapping কী? Internal এবং External Fragmentation এর মধ্যে পার্থক্য লিখুন।** *[18th NTRCA - College Lecturer (ICT) 13.07.2024 compact it 414 (ET: N/A)]*
+- **Find out total number of pages, when page size 4KB and address space 32 bit.** *[Sylhet Gas Field Limited (SGFL) Assistant Engineer (IT) 2023 compact it 588 (ET: BUET)]*
+- **(ক) Paging এবং Segmentation এর পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 609 (ET: N/A)]*
+- **(খ) Operating System-এর Memory hierarchy সচিত্র বর্ণনা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 611 (ET: N/A)]*
+- **(খ) Internal এবং External fragmentation এর মধ্যে পার্থক্য লিখুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 623 (ET: N/A)]*
+- **(a) What is demand paging?** *[BITAC Assistant Maintenance Engineer (ICT) 2021 compact it 821 (ET: BUET)]*
+- **In the given example, let us assume the jobs and the memory requirements as the following: Job1=90k, Job2=20k, Job3=50k, Job4=200k. Let the free pace memory allocation blocks are: Block1=50k, Block2=100k, Block3=90k, Block4=200k, Block5=50k.** *[Janata Bank Assistant System Administrator 2021 compact it 939-940 (ET: N/A)]*
+- **(ক) অপারেটিং সিস্টেম এর ক্ষেত্রে Swapping কী? কোন ক্ষেত্রে এটি ব্যবহৃত হয় লিখুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1094 (ET: N/A)]*
+- **(a) What do you mean by page table for memory management? Explain with example.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1129 (ET: N/A)]*
+- **Why page are sizes always powers of 2?** *[BCC-4TDC Assistant Programmer 2019 compact it 1161 (ET: BCC)]*
+- **(a) Consider a computer system with the following specifications: 2+2=4** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 72]]*
+
+## Concurrency, Threads & Multithreading (0, 12)
+
+A **thread** is the smallest unit of execution *within* a process — several threads inside one process share that process's memory and resources, unlike separate processes which each get their own.
+
+### Multithreading vs Multitasking vs Multiprocessing
+
+```
+Multithreading   : ONE process runs several threads, sharing its memory,
+                    to do multiple things "at once" within that one program
+Multitasking      : the OS switches between several SEPARATE programs fast
+                    enough that they all appear to run simultaneously
+Multiprocessing    : more than one PHYSICAL CPU/core genuinely runs tasks
+                    in parallel
+```
+
+### Why multithreading is used
+
+```
+Faster communication   : threads share memory directly, so no slow
+                          inter-process communication (IPC) is needed
+Responsiveness           : one thread can keep the UI responsive while
+                          another does heavy work in the background
+Resource sharing          : lighter than spawning a whole new process --
+                          cheaper to create and destroy
+Better CPU utilisation      : one thread can run while another waits on I/O
+```
+
+### The thread life cycle
+
+```
+New -> Runnable -> Running -> (Blocked/Waiting) -> Terminated (Dead)
+```
+Similar in shape to the process life cycle, but all within one process's boundary.
+
+### The main risk: synchronization problems
+
+Because threads **share memory**, two threads changing the same data at the same time can corrupt it — this is exactly why multithreaded programs are more prone to **race conditions and deadlocks** than single-threaded ones.
+
+### Process vs Thread, revisited
+
+| Point | Process | Thread |
+|---|---|---|
+| Memory | Separate address space | Shared with sibling threads |
+| Creation | Heavier, slower | Lightweight, fast |
+| Communication | IPC (slow) | Shared memory (fast) |
+| Isolation | Strong — one crash doesn't affect others | Weak — a bad thread can crash the whole process |
+| Context switch cost | Higher | Lower |
+
+```mermaid
+flowchart TD
+    P[One Process] --> T1[Thread 1]
+    P --> T2[Thread 2]
+    P --> T3[Thread 3]
+    T1 -.shares memory.-> T2
+    T2 -.shares memory.-> T3
+```
+All three threads live inside the same process and can see the same data directly — which is exactly what makes multithreading both fast and risky at the same time.
+
+*Source (GfG): Difference between Process and Thread, Multithreading in OS – Different Models — https://www.geeksforgeeks.org/operating-systems/difference-between-process-and-thread/, https://www.geeksforgeeks.org/operating-systems/multithreading-in-operating-system/*
+
+**Previous Written questions:**
+- **Multi-threaded processing and distributed computing have become essential.** *[Combined Bank Officer (IT) 03.01.2026 debug it (ET: N/A)]*
+- **What is Multithreading programming? Why Multithreading used in programming?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 296 (ET: BIBM)]*
+- **What is Multithreading System?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1460 (ET: N/A)]*
+- **What is the output of the following code?** *[BAERA Assistant Engineer (CSE) 2023 compact it 574 (ET: BUET)]*
+- **অথবা, (ক) Thread এর সংজ্ঞা দিন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 619 (ET: N/A)]*
+- **Write down the thread life cycle.** *[BDCCL Assistant Manager (Cyber Security) 14.10.2022 compact it 755 (ET: N/A)]*
+- **What is Multi-threading and multi-tasking? Difference between Multi-threading and Multi-tasking?** *[RAKUB Maintenance Engineer (PO) 05.10.2021 compact it 854 (ET: N/A)]*
+- **(c) What is thread? Give some benefits of multi-threaded programming.** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 889-890 (ET: N/A)]*
+- **(d) Differentiate between thread and process.** *[BPSC (Security Services Division) Assistant Maintenance Engineer 15.12.2021 compact it 891 (ET: N/A)]*
+- **What is multitasking and multithreading? What are the advantage threads over process?** *[Bangladesh Competition Commission Programmer 2019 compact it 1060 (ET: DU)]*
+- **Define thread cancellation, target thread. Enumerate the different RAID level.** *[Sonali & Janata Bank Officer (IT/ICT) 2019 compact it 1106-1107 (ET: AUST)]*
+- **Why is multithreading used in programming? Explain the advantages of using multithreads in software development.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 354]]*
+
+## File Systems & Disk Management (4, 7)
+
+A **file system** decides how data is named, stored, organised and retrieved on a storage device.
+
+### The inode
+
+On Unix/Linux file systems, an **inode** is the metadata record for a file: its size, permissions, timestamps and — crucially — **pointers to the actual data blocks** on disk. About 1% of a disk is typically reserved for inodes when a file system is created.
+```
+inode  ->  owner, permissions, size, timestamps
+       ->  direct block pointers   (a handful, straight to data)
+       ->  indirect block pointer   (points to a block FULL of more pointers)
+       ->  double/triple indirect    (pointers to blocks of pointers, for
+                                       very large files)
+```
+
+### File allocation methods
+
+```
+Contiguous  : a file occupies a single unbroken RUN of blocks
+              Fast (few disk seeks); but hard to grow a file, and causes
+              external fragmentation over time
+Linked       : each block holds a POINTER to the next block of the same file
+              No external fragmentation; but slow random access (must walk
+              the chain from the start every time)
+Indexed       : a separate INDEX BLOCK lists all the data blocks of a file
+              Supports fast random access; the index block itself is
+              overhead, and very large files need multi-level indexes
+```
+
+### NTFS vs FAT32
+
+```
+FAT32 : older, simple, max FILE size 4 GB, widely compatible across OSes
+NTFS   : modern Windows file system - journaling (crash recovery), file
+         permissions/encryption, no practical 4 GB file-size limit
+```
+
+### Direct vs Random (Indexed) file access
+
+```
+Sequential access  : read records IN ORDER, from the start (like a tape)
+Direct/Random access : jump STRAIGHT to any record, using its key/index --
+                       needed for databases and anything requiring instant
+                       lookup
+```
+
+### Disk I/O utilisation — a worked example
+
+```
+Average 50 I/O requests/second, each takes 10 ms to serve
+
+Utilisation = requests/sec x time per request
+            = 50 x 0.010 s = 0.5 = 50%
+```
+
+| Point | Contiguous | Linked | Indexed |
+|---|---|---|---|
+| Random access | Fast | Slow | Fast |
+| Fragmentation risk | External | None | Index block overhead |
+| Growing a file | Hard | Easy | Easy |
+
+```mermaid
+flowchart LR
+    F[File] --> I[Inode - metadata + block pointers]
+    I --> B1[Data Block 1]
+    I --> B2[Data Block 2]
+    I --> B3["Indirect block -> more pointers"]
+```
+The inode never stores the file's actual content — only the metadata and the map of exactly where that content physically sits on the disk.
+
+*Source (GfG): Inode in Operating System, File Allocation Methods — https://www.geeksforgeeks.org/operating-systems/inode-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/file-allocation-methods/*
+
+**Previous MCQ questions:**
+- **A system has two IDE hard drives that are each divided into primary and extended partitions, which drive letter is assigned to the primary partition of the second drive?** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 42 (ET: N/A)]*
+- **Which of the following is not a true statement?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 131 (ET: N/A)]*
+- **Which of the following file name extension suggests that the file is backup of another file?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+- **"INI" extension refers usually what kind of file?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 270 (ET: N/A)]*
+
+**Previous Written questions:**
+- **NTFS stands for __________?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1462 (ET: N/A)]*
+- **(খ) Unix file system এর প্রকারভেদ বর্ণনা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 610 (ET: N/A)]*
+- **কোন ড্রাইভে ‘My Document’ রাখা হয় এবং NTFS কী?** *[BPSC Computer Operator 2021 compact it 780 (ET: N/A)]*
+- **A file system with 300 GB uses a file descriptor with 8 direct block address, 1 indirect block address and 1 doubly indirect block address. The size of each disk block is 128 Bytes and the size of each disk block address is 8 Bytes. The maximum possible file size in this file system.** *[BAUST Assistant Programmer 2021 compact it 917 (ET: N/A)]*
+- **(খ) Direct or Random Access File-প্রক্রিয়াকরণ চিত্রসহ বর্ণনা করুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1095 (ET: N/A)]*
+- **(a) An I/O system with a simple disk gets an average 50 I/O requests per second and average time for a disk to serve an I/O request is 10ms. Calculate the utilization of I/O system.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1134-1136 (ET: N/A)]*
+- **Explain inode data structures in Linux OS.** *[Agrani Bank Ltd. Senior Officer (IT) 2017 compact it 1220-1221 (ET: N/A)]*
+
+## Process Synchronization (Semaphores & Critical Section) (2, 4)
+
+**Process synchronization** coordinates multiple processes/threads that share data, so they don't interfere with each other and corrupt it.
+
+### The critical section problem
+
+The **critical section** is the part of a program where shared resources (a variable, a file, a data structure) are accessed. If two processes are inside their critical sections for the *same* resource at once, a **race condition** can corrupt the data.
+```
+Requirements for a correct solution:
+   Mutual exclusion  : only ONE process may be in its critical section
+                        at a time
+   Progress           : a process not in its critical section cannot
+                        block others from entering theirs
+   Bounded waiting     : a process must not wait FOREVER to enter
+```
+
+### Semaphores
+
+An **integer variable**, accessed only through two **atomic** operations, used to control access to shared resources.
+```
+wait() (also called P or down)  : decrements the semaphore; if it goes
+                                    below 0, the calling process BLOCKS
+signal() (also called V or up)   : increments the semaphore, waking one
+                                    waiting process if any are blocked
+```
+```
+Binary semaphore : only 0 or 1 -- used for MUTUAL EXCLUSION (like a lock)
+Counting semaphore : any integer -- used to manage a POOL of N identical
+                     resources
+```
+
+### Worked example
+
+```
+A counting semaphore starts at 10.
+6 wait() operations, then 4 signal() operations are performed.
+
+Value = 10 - 6 + 4 = 8
+```
+
+### Race condition — why synchronization matters
+
+```
+Two threads both read a shared counter = 5
+Thread A computes 5+1=6 and writes it back
+Thread B (using the STALE value 5 it read earlier) computes 5+1=6 and
+    writes it back too
+Final value = 6, NOT 7 -- one increment was silently LOST
+```
+This is a **race condition**: the final result depends on the unpredictable *timing* of the two threads, and it is exactly what mutual exclusion (a lock, or a binary semaphore) is used to prevent.
+
+| Tool | Purpose |
+|---|---|
+| Critical section | The code that must not run in two places at once |
+| Mutex/binary semaphore | Enforces mutual exclusion — a simple lock |
+| Counting semaphore | Manages access to a pool of N resources |
+
+```mermaid
+flowchart LR
+    T1[Thread 1] -->|wait| S{Semaphore}
+    T2[Thread 2] -->|wait| S
+    S -->|only one admitted| CS[Critical Section]
+    CS -->|signal| S
+```
+The semaphore acts as a gatekeeper: whichever thread's `wait()` succeeds gets into the critical section, and every other thread is held back until that one calls `signal()`.
+
+*Source (GfG): Semaphores in Process Synchronization, Critical Section in Synchronization — https://www.geeksforgeeks.org/operating-systems/semaphores-in-process-synchronization/, https://www.geeksforgeeks.org/operating-systems/critical-section-in-synchronization/*
+
+**Previous MCQ questions:**
+- **A counting semaphore was initialized to 10. Then 6 wait operations and 4 signal operations were completed on this semaphore. The resulting value of the semaphore is___** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*
+- **A critical section is a program segment-** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*
+
+**Previous Written questions:**
+- **Two independent applications running concurrently attempt to update the same file located at the same file location. Both applications may read and modify the file at nearly the same time, creating a possibility of race conditions, lost updates, or inconsistent data. What type of consistency problem can occur in this situation, and which synchronization technique(s) should be used to ensure that only one application can safely update the file at a time? Explain the mechanism and justify the most appropriate solution.** *[BSCCPL AME 21-08-2026 (BUET)]*
+- **What is Semaphore? How would you improve performance when using semaphores?** *[WZPGCL Assistant Engineer (CSE) 27.05.2023 compact it 504 (ET: N/A)]*
+- **(গ) Process Synchronization এর ক্ষেত্রে Race condition ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (ICT): 2023 compact it 624 (ET: N/A)]*
+- **(ক) Critical Section Problem কী? ইহা কীভাবে সমাধান করা যায়?** *[Software Assistant Programmer 13.10.2022 compact it 710 (ET: N/A)]*
+
+## Windows & System Administration (0, 5)
+
+Alongside Linux, this bank also tests practical Windows-specific system administration knowledge.
+
+### The Windows booting process
+
+```
+1. Power-On Self-Test (POST) : firmware checks CPU, RAM, storage are OK
+2. Boot device selection       : firmware picks which drive to boot from
+3. Bootloader loads              : reads the Windows boot manager
+4. Kernel initialisation          : the Windows kernel loads into memory
+5. System services start           : drivers and background services launch
+6. Login screen / desktop           : the user can now log in
+```
+
+### Domain vs Workgroup
+
+```
+Workgroup : a small, PEER-TO-PEER group of computers, each managing its
+            OWN local user accounts -- simple, but does not scale
+Domain     : a CENTRALISED network managed by a server (a Domain
+            Controller running Active Directory) -- one place to manage
+            every user account, password policy and permission for the
+            whole organisation
+```
+
+### Active Directory
+
+A Windows service that centrally stores and manages information about users, computers and resources on a network, letting an administrator manage logins, permissions and policies from one place, instead of configuring every machine by hand. It is recommended once an organisation has enough users/computers that per-machine account management becomes impractical (commonly cited around tens of users across multiple departments).
+
+### Useful Windows command-line tools
+
+```
+ipconfig      : show this machine's IP address, subnet mask, gateway
+                (the Windows equivalent of Linux's ifconfig/ip addr)
+ping <host>    : test connectivity to another machine
+tracert <host>  : show the path packets take to reach a destination
+```
+
+| Point | Workgroup | Domain |
+|---|---|---|
+| Management | Per-machine, local | Centralised (Active Directory) |
+| Scale | Small (a handful of PCs) | Large organisations |
+| User accounts | Separate on each machine | One shared account works everywhere |
+| Administration effort | Higher, as it grows | Lower, once set up |
+
+```mermaid
+flowchart TD
+    DC[Domain Controller - Active Directory] --> U1[User account]
+    DC --> U2[Permissions & policy]
+    U1 --> PC1[PC 1]
+    U1 --> PC2[PC 2]
+    U1 --> PC3[PC 3]
+```
+One central account, managed once on the Domain Controller, controls what that same user can do on every machine in the domain.
+
+*Source (GfG): What Happens When We Turn on Computer?, Booting and Dual Booting of Operating System — https://www.geeksforgeeks.org/operating-systems/what-happens-when-we-turn-on-computer/, https://www.geeksforgeeks.org/operating-systems/booting-and-dual-booting-of-operating-system/*
+
+**Previous Written questions:**
+- **How to check the IP address in the Windows Command Prompt?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+- **Assume that an office has three departments and each department has 50 to 70 employees who are using computers with Windows operating systems... (a) What is Active Directory? Do you need an Active Directory for such an office? If yes, briefly explain its use under this circumstance.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 323 (ET: BIBM)]*
+- **Describe the booting process in windows system.** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 565 (ET: N/A)]*
+- **১৯. বর্তমানে উইন্ডোজ অপারেটিং সিস্টেম এর কত তম ভার্সন বাজারজাত করা হয়েছে?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
+- **What is main difference between Domain and Workgroup?** *[Bangladesh Bank Assistant Programmer 2016 compact it 1265 (ET: N/A)]*
+
+## Disk Scheduling Algorithms (0, 0)
+
+Since this bank already tests file systems and disk I/O utilization calculations, disk scheduling — how the OS orders competing requests to a mechanical hard disk's read/write head — is a natural, closely related next topic.
+
+### Why disk scheduling matters
+
+Moving the disk head (**seek time**) is by far the slowest part of a disk access, so the OS tries to order pending requests to **minimise total head movement**.
+
+### The main algorithms
+
+```
+FCFS  : services requests in the order they ARRIVE. Simple and fair, but
+        can cause a lot of unnecessary back-and-forth head movement.
+
+SSTF (Shortest Seek Time First)
+      : always services whichever request is CLOSEST to the head's current
+        position. Lower average seek time than FCFS, but a request far
+        from the busy area can be STARVED indefinitely.
+
+SCAN (the "elevator" algorithm)
+      : the head sweeps in ONE direction, servicing every request along
+        the way, all the way to the end of the disk, then REVERSES and
+        sweeps back. Behaves like a lift, never skipping a floor with a
+        waiting request.
+
+C-SCAN (Circular SCAN)
+      : like SCAN, but after reaching one end it jumps straight BACK to
+        the start without servicing on the return trip, then sweeps
+        forward again -- gives a more UNIFORM wait time across all
+        requests than plain SCAN.
+
+LOOK / C-LOOK
+      : like SCAN/C-SCAN, but the head only goes as far as the LAST
+        request in each direction, instead of always travelling all the
+        way to the physical end of the disk.
+```
+
+### Worked example (SSTF)
+
+```
+Head starts at track 50. Pending requests: 82, 170, 43, 140, 24, 16, 190
+
+SSTF always jumps to the CLOSEST remaining request:
+50 -> 43 -> 24 -> 16 -> 82 -> 140 -> 170 -> 190
+(each hop picks whichever remaining number is nearest to the current one)
+```
+
+| Algorithm | Starvation risk | Head movement pattern |
+|---|---|---|
+| FCFS | No | Can be very erratic |
+| SSTF | Yes | Always nearest first |
+| SCAN | No | One direction, then reverse |
+| C-SCAN | No | One direction always, jump back |
+
+```mermaid
+flowchart LR
+    H[Disk head] -->|SCAN sweeps one way| E1[End of disk]
+    E1 -->|reverses| E2[Back across all tracks]
+```
+SCAN's elevator-like sweep is what keeps any one request from waiting an unbounded amount of time, unlike SSTF's purely "nearest first" greedy approach.
+
+*Source (GfG): Disk Scheduling Algorithms — https://www.geeksforgeeks.org/operating-systems/disk-scheduling-algorithms/*
+
+## I/O Systems & Device Management (Buffering & Spooling) (0, 0)
+
+This bank's Process Management topic already touches on I/O-bound processes moving to the Waiting state; how the OS actually manages I/O devices efficiently is a natural, plausible next question.
+
+### Buffering
+
+A **buffer** is a temporary memory area used to hold data while it moves between a device and a program, smoothing out the speed mismatch between a fast CPU and a slow device (disk, network, printer).
+```
+Single buffering  : one buffer -- the CPU must wait while it fills/empties
+Double buffering    : TWO buffers -- one is being filled while the other
+                      is being processed, so the CPU rarely has to wait
+```
+
+### Spooling (Simultaneous Peripheral Operations On-Line)
+
+Used for devices that can only serve **one job at a time** (like a printer). Each job's output is written to a disk queue first, and the device works through that queue on its own — so a program does not have to wait for the slow device directly.
+```
+Program -> writes to a SPOOL (disk queue) -> printer reads from the spool,
+one job at a time, in the background
+```
+
+| Point | Buffering | Spooling |
+|---|---|---|
+| Purpose | Smooths a SPEED mismatch between producer/consumer | Manages a device only ONE job can use at a time |
+| Storage | Usually in memory | On disk |
+| Example | Reading a file while the next chunk loads | A print queue |
+
+### Device management
+
+```
+Device driver  : the software translating generic OS calls into the
+                 specific commands a particular piece of hardware understands
+DMA (Direct Memory Access) : lets a device transfer data straight to/from
+                 memory WITHOUT the CPU copying every byte itself, freeing
+                 the CPU for other work during large transfers
+```
+
+```mermaid
+flowchart LR
+    P1[Print job 1] --> Sp[Spool - disk queue]
+    P2[Print job 2] --> Sp
+    P3[Print job 3] --> Sp
+    Sp -->|one at a time| Pr[Printer]
+```
+Every program finishes "printing" instantly as far as it's concerned — the actual slow work of feeding the printer happens later, out of the program's way.
+
+*Source (GfG): Spooling in Operating System, I/O buffering and its Various Techniques — https://www.geeksforgeeks.org/operating-systems/spooling-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/i-o-buffering-and-its-various-techniques/*
+
+## Real-Time Operating Systems (RTOS) (0, 0)
+
+Since this bank's OS Concepts topic already briefly names real-time systems as a type of OS, a dedicated deeper question on RTOS is a plausible, commonly asked next step.
+
+### What makes an RTOS different
+
+A **Real-Time Operating System** must respond to events within a **guaranteed, predictable deadline** — being fast on average is not enough; being **late even once** can be a failure.
+
+### Hard vs Soft real-time
+
+```
+Hard real-time  : missing a deadline is a total system FAILURE
+                  (airbag deployment, flight control, pacemakers)
+Soft real-time   : missing a deadline degrades quality but the system
+                  keeps working (video streaming, online gaming)
+```
+
+### Key design requirements
+
+```
+Preemptive, priority-based scheduling  : a higher-priority task can always
+     interrupt a lower-priority one immediately
+Minimal, predictable overhead           : context switches and interrupt
+     handling must take a bounded, KNOWN amount of time
+Deterministic behaviour                  : the same input must always take
+     the same (bounded) time -- unlike a general-purpose OS, which is
+     optimised for average throughput, not worst-case timing
+```
+
+| Point | General-purpose OS (Windows/Linux desktop) | RTOS |
+|---|---|---|
+| Goal | Good average throughput | Guaranteed worst-case timing |
+| Scheduling | Fairness-focused | Strict priority, preemptive |
+| Missing a "deadline" | Just feels sluggish | Can be a safety failure (hard RT) |
+| Examples | Windows, standard Linux | VxWorks, FreeRTOS, QNX, RT-Linux |
+
+```mermaid
+flowchart LR
+    E[External event] -->|must respond within deadline| RTOS
+    RTOS -->|preempts lower priority| T[Highest-priority task runs]
+```
+An RTOS is built entirely around that one guarantee: whatever else is running, the highest-priority, most time-critical task gets the CPU immediately.
+
+*Source (GfG): Real Time Operating System (RTOS) — https://www.geeksforgeeks.org/operating-systems/real-time-operating-system-rtos/*
+
+## Distributed Operating Systems (0, 0)
+
+This bank's OS Concepts topic already lists "distributed OS" as one type among several; a dedicated question on how it actually works is a plausible next step.
+
+### What it is
+
+A **Distributed Operating System** manages a group of **independent, networked computers** but presents them to the user as though they were **one single system** — the user does not need to know or care which physical machine is actually doing the work.
+
+### Key features
+
+```
+Resource sharing   : files, processors and storage across the whole network
+                     can be used as if local
+Transparency         : hides WHERE a resource physically is, or that a
+                     process migrated between machines, from the user
+Fault tolerance       : if one node fails, the system can often keep working
+                     using the remaining nodes
+Scalability            : new machines can usually be added to grow capacity
+```
+
+### Distributed vs Parallel systems — a common confusion
+
+```
+Parallel system      : many processors SHARE memory and work TOGETHER on
+                       one problem (tightly coupled, e.g. inside one machine)
+Distributed system     : many INDEPENDENT computers, each with their own
+                       memory, connected by a network (loosely coupled)
+```
+
+| Point | Centralised OS | Distributed OS |
+|---|---|---|
+| Hardware | One machine | Many independent machines |
+| Failure impact | Total system failure | Other nodes can often continue |
+| User's view | Sees one machine | Sees one machine (illusion) |
+| Examples | Windows, standard Linux | LOCUS, MICROS |
+
+```mermaid
+flowchart TD
+    U[User] --> V["Single system view (illusion)"]
+    V --> N1[Node 1]
+    V --> N2[Node 2]
+    V --> N3[Node 3]
+```
+The whole point of a distributed OS is that this "single system" box is a carefully maintained illusion — underneath it, several independent machines are doing the real work.
+
+*Source (GfG): What is a Distributed Operating System? — https://www.geeksforgeeks.org/operating-systems/what-is-a-distributed-operating-system/*
+
+## Mobile Operating Systems (Android & iOS) (0, 0)
+
+Since this bank already asks general "types of OS" and Windows-specific questions, mobile operating systems — which every candidate uses daily — are a plausible, practical next topic.
+
+### Android architecture
+
+```
+Linux Kernel        : the base layer, handling memory, process and device
+                       management, just like desktop Linux
+Hardware Abstraction Layer (HAL) : a standard interface between hardware
+                       and the rest of Android, so apps don't need to know
+                       the exact chip/hardware they're running on
+Android Runtime (ART) : runs the compiled app code (Java/Kotlin -> bytecode)
+Application Framework   : the APIs apps are built on (Activity Manager,
+                       Notification Manager, etc.)
+Applications             : the apps themselves
+```
+
+### iOS architecture
+
+```
+Core OS layer       : Darwin, a UNIX-like (BSD-based) kernel
+Core Services layer   : fundamental services (networking, location...)
+Media layer            : graphics, audio, video frameworks
+Cocoa Touch layer       : the UI framework apps are actually built with
+```
+
+### Android vs iOS
+
+| Point | Android | iOS |
+|---|---|---|
+| Kernel base | Linux | Darwin (BSD-based) |
+| Openness | Open-source, many manufacturers | Closed, only Apple hardware |
+| App language | Kotlin/Java (compiled by ART) | Swift/Objective-C |
+| Customisation | High | Limited, more controlled |
+| Security model | More open, more variation across devices | More restrictive, generally considered more secure |
+
+```mermaid
+flowchart TD
+    App[Applications] --> FW[Application Framework]
+    FW --> ART[Android Runtime]
+    ART --> HAL[Hardware Abstraction Layer]
+    HAL --> K[Linux Kernel]
+```
+Android is layered exactly like desktop Linux at its base, with mobile-specific layers (HAL, ART, the app framework) built on top to suit phones and tablets.
+
+*Source (GfG): Android Architecture, Architecture of IOS Operating System — https://www.geeksforgeeks.org/android/android-architecture/, https://www.geeksforgeeks.org/operating-systems/architecture-of-ios-operating-system/*
+
+## System Calls & Interrupts (0, 0)
+
+Since this bank's Deadlock and Process Synchronization topics already mention system calls in passing (e.g. resource requests going through them), a dedicated question on system calls and interrupts is a plausible next step.
+
+### System calls
+
+A **system call** is the controlled entry point a user-level program uses to ask the kernel for a privileged service — reading a file, allocating memory, creating a process.
+```
+User program -> system call (e.g. fork(), read(), write()) -> CPU switches
+   from USER MODE to KERNEL MODE -> kernel performs the privileged
+   operation -> control returns to the program, back in user mode
+```
+
+### Interrupts
+
+A signal that makes the CPU **immediately stop** what it's doing and jump to special code (an **interrupt handler**) to deal with the event, then resume where it left off.
+```
+Hardware interrupt  : raised by a physical device (keyboard press, disk
+                      transfer complete, timer)
+Software interrupt (trap) : raised by a program itself, usually to REQUEST
+                      a system call -- this is exactly the mechanism that
+                      switches the CPU from user mode into kernel mode
+```
+
+### How they connect
+
+Many system calls are implemented using a software interrupt: calling `fork()` in code internally triggers a trap, which switches the CPU to kernel mode and runs the OS's fork-handling code, before returning control to the program.
+
+| Point | Interrupt | System call |
+|---|---|---|
+| Triggered by | Hardware device, or the CPU itself (trap) | A running program, deliberately |
+| Purpose | React to an external/internal EVENT | REQUEST an OS service |
+| Timing | Can happen at any moment | Only when the program's code calls one |
+
+```mermaid
+flowchart LR
+    U[User program] -->|system call| T[Software interrupt / trap]
+    T --> M[Switch to kernel mode]
+    M --> K[Kernel performs the service]
+    K --> R[Return to user mode]
+```
+Whether the interrupt comes from hardware or from a program's own system call, the CPU's response is the same shape: stop, handle it in a privileged mode, then resume.
+
+*Source (GfG): Traps and System Calls in Operating System (OS), Interrupt In Operating System — https://www.geeksforgeeks.org/traps-and-system-calls-in-operating-system-os/, https://www.geeksforgeeks.org/operating-systems/interrupts/*
+
+## Virtualization & Hypervisors (0, 0)
+
+Since virtual memory and RAID are already covered in this bank, virtualization — running one or more complete "virtual computers" on top of real hardware — is a plausible, increasingly common next topic given how standard cloud computing has become.
+
+### What a hypervisor does
+
+A **hypervisor** creates and manages **virtual machines (VMs)**, each of which behaves like a complete, independent computer with its own (virtual) CPU, memory and storage, all sharing the same physical hardware underneath.
+
+### Type 1 vs Type 2 hypervisors
+
+```
+Type 1 (bare-metal)   : runs DIRECTLY on the hardware, with no host OS
+                        underneath it -- faster and more secure, since there
+                        is no extra OS layer to go through
+                        Examples: VMware ESXi, Microsoft Hyper-V, Xen, KVM
+                        Used by: enterprise data centres, cloud providers
+
+Type 2 (hosted)        : runs AS AN APPLICATION on top of a normal host OS
+                        (Windows/macOS/Linux) -- easier to install and use,
+                        but slower since it goes through the host OS
+                        Examples: VirtualBox, VMware Workstation
+                        Used by: personal desktops, development/testing
+```
+
+| Point | Type 1 | Type 2 |
+|---|---|---|
+| Runs on | Bare hardware | A host operating system |
+| Performance | Higher | Lower (extra OS layer) |
+| Setup complexity | Higher | Lower — just install an app |
+| Typical use | Data centres, cloud | Personal dev/test machines |
+
+```mermaid
+flowchart TD
+    H1[Hardware] --> T1[Type 1 Hypervisor]
+    T1 --> VM1[VM 1]
+    T1 --> VM2[VM 2]
+    H2[Hardware] --> OS[Host OS]
+    OS --> T2[Type 2 Hypervisor - an app]
+    T2 --> VM3[VM 3]
+```
+The single difference that matters most is whether there is a full host operating system sitting between the hypervisor and the real hardware.
+
+*Source (GfG): What is a Hypervisor? — https://www.geeksforgeeks.org/cloud-computing/what-is-a-hypervisor/*
+
+## Containerization (Docker & Containers) (0, 0)
+
+Since virtualization is a plausible next topic in this bank, containerization — the lighter-weight modern alternative — is a natural companion question, especially given how standard Docker has become in software deployment.
+
+### Containers vs Virtual Machines
+
+```
+Virtual Machine : each VM runs its OWN full operating system on top of a
+                  hypervisor -- strong isolation, but heavy (each VM needs
+                  its own OS, taking gigabytes and minutes to boot)
+
+Container        : shares the HOST's kernel, but keeps each app isolated
+                  in its own "user space" -- much lighter (megabytes,
+                  starts in milliseconds), but slightly weaker isolation
+                  since they all share one underlying kernel
+```
+```
+VM boot sequence   :  BIOS -> Bootloader -> full Kernel -> Services -> App
+                       (minutes)
+Container startup   :  Container engine starts the app directly, using the
+                       ALREADY-RUNNING host kernel     (milliseconds)
+```
+
+### Why containers are popular
+
+```
+Lightweight    : far smaller than a VM image, since there's no separate OS
+Fast startup     : milliseconds instead of minutes
+Portable          : "works on my machine" becomes "works everywhere," since
+                  the container packages the app with all its dependencies
+High density        : many more containers than VMs can run on one host,
+                  since there's no hypervisor/guest-OS overhead
+```
+
+| Point | Virtual Machine | Container |
+|---|---|---|
+| Isolation unit | Full OS | Process, sharing host kernel |
+| Size | Gigabytes | Megabytes |
+| Boot time | Minutes | Milliseconds |
+| Isolation strength | Stronger | Slightly weaker (shared kernel) |
+| Best for | Running different OSes, strong isolation | Microservices, fast deployment |
+
+```mermaid
+flowchart TD
+    K[Host OS Kernel] --> C1[Container 1 - App A]
+    K --> C2[Container 2 - App B]
+    K --> C3[Container 3 - App C]
+```
+All three containers share exactly one kernel underneath them — that shared kernel is precisely what makes containers so much lighter than virtual machines, each of which would need its own full OS.
+
+*Source (GfG): Difference between Virtual Machines and Containers — https://www.geeksforgeeks.org/operating-systems/difference-between-virtual-machines-and-containers/*
+
+## OS Security & Access Control (0, 0)
+
+Given this bank's heavy focus on Linux file permissions (chmod, chown, the owner/group/others model), a dedicated question on the broader OS security and access-control concepts behind those commands is a plausible next step.
+
+### Authentication vs Authorization
+
+```
+Authentication  : verifying WHO you are (password, biometric, smart card)
+Authorization    : deciding WHAT you're allowed to do, once your identity
+                  is confirmed (read this file? install software?)
+```
+
+### Access control models
+
+```
+DAC  (Discretionary Access Control) : the resource's OWNER decides who
+     gets access -- this is exactly what Linux's chmod/chown implement
+MAC   (Mandatory Access Control)     : a SYSTEM-WIDE policy decides access,
+     which even the owner cannot override -- used where security must be
+     centrally enforced (SELinux)
+RBAC   (Role-Based Access Control)    : permissions are granted to ROLES
+     (e.g. "Manager"), and users get access by being assigned a role
+ABAC    (Attribute-Based Access Control) : access depends on ATTRIBUTES of
+     the user/resource/context (department, time of day, location...)
+```
+
+### System protection mechanisms
+
+```
+Access Control List (ACL)  : a list, attached to a resource, of exactly
+     who/what may access it and how
+Encryption                    : scrambles data so it is unreadable without
+     the correct key, protecting it even if access control is bypassed
+Principle of least privilege    : give every user/process only the MINIMUM
+     access it actually needs, nothing more
+```
+
+| Model | Who decides access | Typical use |
+|---|---|---|
+| DAC | The resource's owner | Everyday Linux file permissions |
+| MAC | A fixed system-wide policy | High-security systems (SELinux) |
+| RBAC | Role assignment | Corporate/enterprise systems |
+
+```mermaid
+flowchart LR
+    U[User] -->|1. Authenticate| A[Verify identity]
+    A -->|2. Authorize| P[Check permissions]
+    P -->|allowed| R[Access granted to resource]
+```
+Authentication answers "who are you," and only after that succeeds does authorization decide "what are you allowed to touch" — the two steps are always separate, even when they happen in one login prompt.
+
+*Source (GfG): Operating System Security, Protection in OS : Domain of Protection, Association, Authentication — https://www.geeksforgeeks.org/operating-systems/operating-system-security/, https://www.geeksforgeeks.org/operating-systems/protection-in-os-domain-of-protection-association-authentication/*
+
+## Shell Scripting & Automation (0, 0)
+
+Given how heavily this bank already tests individual Linux commands, a dedicated question on combining those commands into a reusable shell script is a very plausible, practical next step.
+
+### What a shell script is
+
+A plain text file containing a sequence of shell commands, saved and run as one program — used to automate repetitive command-line tasks instead of typing them one by one every time.
+
+### The shebang line
+
+```bash
+#!/bin/bash
+```
+The very first line of a script, telling the system exactly which interpreter (here, bash) should run the rest of the file.
+
+### Core building blocks
+
+```bash
+name="Rahim"                    # VARIABLE - no spaces around =
+echo "Hello, $name"              # use it with a $ prefix
+
+read -p "Enter your age: " age   # INPUT from the user
+
+if [ "$age" -ge 18 ]; then       # CONDITIONAL
+    echo "Adult"
+else
+    echo "Minor"
+fi
+
+for f in *.txt; do               # LOOP over every .txt file
+    echo "Processing $f"
+done
+
+greet() {                        # FUNCTION
+    echo "Hi, $1"
+}
+greet "Karim"
+```
+
+### Making a script runnable
+
+```
+chmod +x script.sh      # give it EXECUTE permission
+./script.sh              # run it
+```
+
+| Concept | Purpose |
+|---|---|
+| Shebang (`#!/bin/bash`) | Names the interpreter to run the script |
+| Variable | Stores and reuses a value |
+| Loop (`for`, `while`) | Repeats an action over a list of items |
+| Conditional (`if`) | Branches based on a test |
+| Function | Groups reusable commands under one name |
+
+```mermaid
+flowchart LR
+    S[script.sh text file] -->|chmod +x| E[Executable]
+    E -->|./script.sh| R[Shell reads and runs each line in order]
+```
+A shell script is nothing more than the same commands you'd type by hand, saved once and replayed automatically every time the script is run.
+
+*Source (GfG): Bash Scripting Fundamentals, Introduction to Linux Shell and Shell Scripting — https://www.geeksforgeeks.org/linux-unix/bash-scripting-introduction-to-bash-and-bash-scripting/, https://www.geeksforgeeks.org/linux-unix/introduction-linux-shell-shell-scripting/*
