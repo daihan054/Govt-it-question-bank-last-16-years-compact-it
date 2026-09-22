@@ -11,7 +11,7 @@ consumed prompt `.txt` file deleted, and the deletion + this file's update are c
 | data-structure | skipped | prompt file was deleted by the user before processing; no hand-note produced |
 | dld | done | 231/236 questions used (5 excluded: sentence correction, business scenario, tree traversal, BST insertion x2) |
 | electrical-and-electronics | done | 151/155 questions used (4 excluded: memory hierarchy calc, 3x Mechanical Engineering) |
-| english | pending | |
+| english | in-progress | |
 | gk | pending | |
 | image-processing | pending | |
 | math | pending | |
