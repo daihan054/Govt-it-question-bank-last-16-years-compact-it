@@ -18,7 +18,7 @@ consumed prompt `.txt` file deleted, and the deletion + this file's update are c
 | mechanical-engineering | done | 36/38 questions used (2 excluded: first search engine trivia, Bangla language-movement quote — both stray, inside mcq's own "Off-topic/Misplaced" bucket); no written-answers file exists for this chapter, so all Written counts are 0 |
 | microprocessor-and-computer-architecture | done | 218/221 questions used (3 excluded: USB 3.0 speed trivia, i7-9700K core/thread trivia, semiconductor chip-manufacturing trivia — all inside MCQ's own "Off-topic/Misplaced" buckets); 17 Group A + 10 Group B topics |
 | ms-office | done | 20/24 questions used (4 excluded: Linux/Unix commands, system-software classification trivia, English romantic-poet question, English spelling question — all inside MCQ's own "MS Office & Shortcuts" bucket but genuinely off-subject); small chapter, 5 Group A + 11 Group B topics |
-| oop | pending | |
+| oop | done | 225/228 questions used (3 excluded: ratio/pass-fail math-aptitude questions x2, an English essay on "Objectives of Education" — all inside written's own "Math & Aptitude Problems"/"General English Essay" buckets); 10 Group A + 11 Group B topics |
 | operating-system | pending | |
 | programming-languages | pending | |
 | software-engineering | pending | |
