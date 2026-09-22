@@ -13,7 +13,7 @@ consumed prompt `.txt` file deleted, and the deletion + this file's update are c
 | electrical-and-electronics | done | 151/155 questions used (4 excluded: memory hierarchy calc, 3x Mechanical Engineering) |
 | english | done | 396/399 questions used (3 excluded: Victory Day date, RAM full form, SQL SELECT clause — all GK/CS strays inside MCQ's own "Off-topic/Misplaced" bucket) |
 | gk | done | 660/769 questions used (109 excluded: mcq's own Off-topic buckets — 71 CS/IT, 13 Bangla, 10 Math, 7 English, 7 more CS/Bangla/AI strays under International Affairs, 1 digital-logic identity under Bangladesh Affairs) |
-| image-processing | in-progress | |
+| image-processing | done | 7/7 questions used (0 excluded); no mcq-answers file, so all MCQ counts are 0 |
 | math | pending | |
 | mechanical-engineering | pending | |
 | microprocessor-and-computer-architecture | pending | prompt carries the "fully read both files first" addition (same as electrical-and-electronics) |
