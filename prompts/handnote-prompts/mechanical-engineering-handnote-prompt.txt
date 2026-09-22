@@ -6,6 +6,7 @@ TASK
 Ei chapter-er file SHUDHU "mcq-answers"-e ache ("written-answers"-e nai).
 "mcq-answers/mechanical-engineering.md" ke ekta "chapter" hisebe dhore ekta hand-note banate hobe: "hand-note/mechanical-engineering.md"
 Shob topic-er (mcq_count, written_count) e written_count = 0 hobe.
+Age oi file-ta SHURU THEKE SHESH PORJONTO PURA Read koro — tarpor RULE 3 onujayi ashol topic list banao.
 ("hand-note/computer-networks.md" ar "hand-note/ai-and-ml.md" already ache — SEGULO-I REFERENCE.
 Age oigulo pore nao, format, depth, style hubhu oi-rokom hobe. Oi file er kono kichu edit korbe na.)
 

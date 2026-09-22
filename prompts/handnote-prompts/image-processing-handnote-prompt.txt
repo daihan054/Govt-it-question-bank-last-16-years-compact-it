@@ -6,6 +6,7 @@ TASK
 Ei chapter-er file SHUDHU "written-answers"-e ache ("mcq-answers"-e nai).
 "written-answers/image-processing.md" ke ekta "chapter" hisebe dhore ekta hand-note banate hobe: "hand-note/image-processing.md"
 Shob topic-er (mcq_count, written_count) e mcq_count = 0 hobe.
+Age oi file-ta SHURU THEKE SHESH PORJONTO PURA Read koro — tarpor RULE 3 onujayi ashol topic list banao.
 ("hand-note/computer-networks.md" ar "hand-note/ai-and-ml.md" already ache — SEGULO-I REFERENCE.
 Age oigulo pore nao, format, depth, style hubhu oi-rokom hobe. Oi file er kono kichu edit korbe na.)
 
