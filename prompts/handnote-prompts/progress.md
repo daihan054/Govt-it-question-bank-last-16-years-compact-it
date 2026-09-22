@@ -16,7 +16,7 @@ consumed prompt `.txt` file deleted, and the deletion + this file's update are c
 | image-processing | done | 7/7 questions used (0 excluded); no mcq-answers file, so all MCQ counts are 0 |
 | math | done | 258/283 questions used (25 excluded: 6 CS/DSA/OS, 4 Computer Architecture, 3 Networking, 3 Security/Web/MS-Office, 2 GK, 1 SE testing, 1 DB metadata, 1 SE cohesion, 1 Physics, 1 Bangla, 2 memory-order) |
 | mechanical-engineering | done | 36/38 questions used (2 excluded: first search engine trivia, Bangla language-movement quote — both stray, inside mcq's own "Off-topic/Misplaced" bucket); no written-answers file exists for this chapter, so all Written counts are 0 |
-| microprocessor-and-computer-architecture | pending | prompt carries the "fully read both files first" addition (same as electrical-and-electronics) |
+| microprocessor-and-computer-architecture | in-progress | prompt carries the "fully read both files first" addition (same as electrical-and-electronics) |
 | ms-office | pending | |
 | oop | pending | |
 | operating-system | pending | |
