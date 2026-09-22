@@ -1,25 +1,4 @@
 ## answer prompt
-New add kora protita question er answer lekha.
-
-Question count HARDCODE korbe na. Koyta question ache seta shobshomoy ei file
-theke dekhe nibe (eta update hote thake):
-    all-questions/written/suggestion/written-question-count.md
-
-═══════════════════════════════════════════════════════════════════
-0. WORKSPACE SETUP (kaj shuru korar AGE — ekbar)
-═══════════════════════════════════════════════════════════════════
-- Project root-e ekta folder banao:  written-answers/
-- all-questions/written/ -er SHOBGULA .md file (suggestion/ shoho)
-  written-answers/ -e COPY koro. File-er nam ohoto rakho.
-
-      mkdir -p written-answers
-      cp -R all-questions/written/. written-answers/
-
-- Answer SHUDHU written-answers/ -er copy-te lekhba.
-- all-questions/written/ -er original file KOKHONO edit korba na —
-  oita question-er source of truth, oita ohoto thakbe.
-- Copy ekbar-i hobe. Kaj majhe thamle, abar cp diye overwrite korba NA
-  (age lekha answer muche jabe). Kono file missing thakle SHUDHU sei file copy koro.
 
 ═══════════════════════════════════════════════════════════════════
 ROLE / AUDIENCE
@@ -54,7 +33,7 @@ LIKHBE NA:
 ═══════════════════════════════════════════════════════════════════
 1. ANSWER LENGTH — LIMITED SPACE (GURUTTOPURNO)
 ═══════════════════════════════════════════════════════════════════
-Main exam e A4 size er paper dey, ekta IT question answer korte max 1 page dey. Abar 1 page e 2ta question o thake 2 ta question er majhe fixed faka jayga thake, oi faka jayga te answer lekha lage. So answer etho details e lekhar shujug nei, to the point koth likhte hobe. Shudhu non it er khetre Focus writing e 2 page dey. Mane answer lekhar jonno fixed space. Oi A4 size er paper er leading and top e 1 inch er daag tana thake. Arekta constraint protita question answer korte average 5.5 minutes time paoa jay, so answer length emon hobe jate 5 minutes e likhe cover kora jay.
+Main exam e A4 size er paper dey, ekta IT question answer korte max 1 page dey. Abar 1 page e 2ta question o thake 2 ta question er majhe fixed faka jayga thake, oi faka jayga te answer lekha lage. So answer etho details e lekhar shujug nei, to the point koth likhte hobe. Shudhu non it er khetre Focus writing e 2 page dey. Mane answer lekhar jonno fixed space. Oi A4 size er paper er leading and top e 1 inch er daag tana thake. Arekta constraint protita question answer korte average 5.5 minutes time paoa jay, so answer length emon hobe jate 5.5 minutes e likhe cover kora jay.
 
 JA BADD DIBE (jayga bachanor jonno):
 - Bhumika ar background — "X is very important in modern computing" type line.
