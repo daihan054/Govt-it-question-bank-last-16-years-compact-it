@@ -1017,7 +1017,7 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
    - Each router floods a Link State Advertisement describing its own links and their costs.
    - All routers store these in an identical Link State Database, so everyone in an area sees the same map.
    - Each router runs the SPF algorithm on that map with itself as the root and builds its routing table.
-   - Cost comes from bandwidth: cost = reference bandwidth ÷ interface bandwidth, so a faster link costs less. <!-- verify -->
+   - Cost comes from bandwidth: cost = reference bandwidth ÷ interface bandwidth, with a default reference of 100 Mbps, so a faster link costs less. OSPF runs directly over IP as protocol number 89.
 
    How a packet is delivered
    - The host compares the destination IP with its own subnet mask. If the destination is on another network, the packet goes to the default gateway.
@@ -1192,7 +1192,7 @@ Model answers for: Cloud IT Online Batch 13/14 — Assignment for written exam.
 
    Why the containment condition is needed
    - If B is drawn outside A's area, A does not control those pixels. Letting A navigate B there would let a malicious page silently replace content the user believes belongs to another site. That is the frame navigation attack, used for phishing.
-   - Older browsers used a permissive policy where any frame could navigate any other, which was unsafe. Browsers settled on the descendant policy, where a frame may navigate only its own descendants, which is the containment rule described here. <!-- verify -->
+   - Older browsers used a permissive policy where any frame could navigate any other, which was unsafe. Browsers settled on the descendant policy, where a frame may navigate only its own descendants. It is the least restrictive rule that still respects `pixel delegation`, which is the containment idea described here.
 
 3. **Describe a man-in-the-middle attack on the Diffie-Hellman key exchange protocol in which the adversary generates two public key pairs for the attack.**
 
