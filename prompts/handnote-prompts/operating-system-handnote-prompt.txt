@@ -6,8 +6,6 @@ TASK
 "written-answers/operating-system.md" ar "mcq-answers/operating-system.md" ke ekta "chapter" hisebe dhore,
 ekta hand-note banate hobe: "hand-note/operating-system.md"
 Age duita file-i (written-answers ar mcq-answers) SHURU THEKE SHESH PORJONTO PURA Read koro — tarpor RULE 3 onujayi ashol topic list banao.
-("hand-note/computer-networks.md" ar "hand-note/ai-and-ml.md" already ache — SEGULO-I REFERENCE.
-Age oigulo pore nao, format, depth, style hubhu oi-rokom hobe. Oi file er kono kichu edit korbe na.)
 
 CHAPTER-SPECIFIC NOTE (operating-system)
 - Topic-er example (file dekhe ashol list banao): Process & Scheduling, Deadlock, Memory management/Paging/Virtual memory, File systems, Synchronization, Linux commands, Threads.

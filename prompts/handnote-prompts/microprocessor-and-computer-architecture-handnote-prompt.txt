@@ -6,8 +6,6 @@ TASK
 "written-answers/microprocessor-and-computer-architecture.md" ar "mcq-answers/microprocessor-and-computer-architecture.md" ke ekta "chapter" hisebe dhore,
 ekta hand-note banate hobe: "hand-note/microprocessor-and-computer-architecture.md"
 Age duita file-i (written-answers ar mcq-answers) SHURU THEKE SHESH PORJONTO PURA Read koro — tarpor RULE 3 onujayi ashol topic list banao.
-("hand-note/computer-networks.md" ar "hand-note/ai-and-ml.md" already ache — SEGULO-I REFERENCE.
-Age oigulo pore nao, format, depth, style hubhu oi-rokom hobe. Oi file er kono kichu edit korbe na.)
 
 CHAPTER-SPECIFIC NOTE (microprocessor-and-computer-architecture)
 - Topic-er example (file dekhe ashol list banao): Microprocessor basics, 8086, Registers, Buses, Memory hierarchy/Cache, RISC vs CISC, Storage/RAID, Assembly, GPU. Stray question baad dao.

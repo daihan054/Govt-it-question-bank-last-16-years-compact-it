@@ -6,8 +6,6 @@ TASK
 "written-answers/oop.md" ar "mcq-answers/oop.md" ke ekta "chapter" hisebe dhore,
 ekta hand-note banate hobe: "hand-note/oop.md"
 Age duita file-i (written-answers ar mcq-answers) SHURU THEKE SHESH PORJONTO PURA Read koro — tarpor RULE 3 onujayi ashol topic list banao.
-("hand-note/computer-networks.md" ar "hand-note/ai-and-ml.md" already ache — SEGULO-I REFERENCE.
-Age oigulo pore nao, format, depth, style hubhu oi-rokom hobe. Oi file er kono kichu edit korbe na.)
 
 CHAPTER-SPECIFIC NOTE (oop)
 - Topic-er example (file dekhe ashol list banao): Class/Object, Inheritance, Polymorphism, Encapsulation, Abstraction, Constructors/Destructors, Exception handling, Java (JVM/JDK/JRE). Java coding exercise gulo concept-e assign koro.

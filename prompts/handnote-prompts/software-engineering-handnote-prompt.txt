@@ -6,8 +6,6 @@ TASK
 "written-answers/software-engineering.md" ar "mcq-answers/software-engineering.md" ke ekta "chapter" hisebe dhore,
 ekta hand-note banate hobe: "hand-note/software-engineering.md"
 Age duita file-i (written-answers ar mcq-answers) SHURU THEKE SHESH PORJONTO PURA Read koro — tarpor RULE 3 onujayi ashol topic list banao.
-("hand-note/computer-networks.md" ar "hand-note/ai-and-ml.md" already ache — SEGULO-I REFERENCE.
-Age oigulo pore nao, format, depth, style hubhu oi-rokom hobe. Oi file er kono kichu edit korbe na.)
 
 CHAPTER-SPECIFIC NOTE (software-engineering)
 - Topic-er example (file dekhe ashol list banao): SDLC models, Testing, Requirements, Design (coupling/cohesion), Design patterns, Project management, Version control, Metrics.

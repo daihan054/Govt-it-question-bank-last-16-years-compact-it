@@ -6,8 +6,6 @@ TASK
 "written-answers/programming-languages.md" ar "mcq-answers/programming-languages.md" ke ekta "chapter" hisebe dhore,
 ekta hand-note banate hobe: "hand-note/programming-languages.md"
 Age duita file-i (written-answers ar mcq-answers) SHURU THEKE SHESH PORJONTO PURA Read koro — tarpor RULE 3 onujayi ashol topic list banao.
-("hand-note/computer-networks.md" ar "hand-note/ai-and-ml.md" already ache — SEGULO-I REFERENCE.
-Age oigulo pore nao, format, depth, style hubhu oi-rokom hobe. Oi file er kono kichu edit korbe na.)
 
 CHAPTER-SPECIFIC NOTE (programming-languages)
 - Topic-er example (file dekhe ashol list banao): Python, Visual Basic/.NET, Mobile & Android development, Language basics. Stray (SDG, RSA, English grammar) baad dao.
