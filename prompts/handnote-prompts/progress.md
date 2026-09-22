@@ -1,0 +1,25 @@
+# Hand-note queue — progress tracker
+
+Tracks `prompts/handnote-prompts/*.txt` worker-spec processing. A subject is only marked
+**done** after its `hand-note/<subject>.md` is committed **and pushed**; only then is the
+consumed prompt `.txt` file deleted, and the deletion + this file's update are committed together.
+
+| Subject | Status | Notes |
+|---|---|---|
+| c-programming | done | 404/413 questions used (9 excluded: PHP/DB, Java, OOP, BST DSA, JS, subnet mask, GK, RL) |
+| database | done | 529/531 questions used (2 excluded: data logger/call-center, RFID) |
+| data-structure | skipped | prompt file was deleted by the user before processing; no hand-note produced |
+| dld | done | 231/236 questions used (5 excluded: sentence correction, business scenario, tree traversal, BST insertion x2) |
+| electrical-and-electronics | done | 151/155 questions used (4 excluded: memory hierarchy calc, 3x Mechanical Engineering) |
+| english | pending | |
+| gk | pending | |
+| image-processing | pending | |
+| math | pending | |
+| mechanical-engineering | pending | |
+| microprocessor-and-computer-architecture | pending | prompt carries the "fully read both files first" addition (same as electrical-and-electronics) |
+| ms-office | pending | |
+| oop | pending | |
+| operating-system | pending | |
+| programming-languages | pending | |
+| software-engineering | pending | |
+| web-technology | pending | |
