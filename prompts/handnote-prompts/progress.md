@@ -19,7 +19,7 @@ consumed prompt `.txt` file deleted, and the deletion + this file's update are c
 | microprocessor-and-computer-architecture | done | 218/221 questions used (3 excluded: USB 3.0 speed trivia, i7-9700K core/thread trivia, semiconductor chip-manufacturing trivia — all inside MCQ's own "Off-topic/Misplaced" buckets); 17 Group A + 10 Group B topics |
 | ms-office | done | 20/24 questions used (4 excluded: Linux/Unix commands, system-software classification trivia, English romantic-poet question, English spelling question — all inside MCQ's own "MS Office & Shortcuts" bucket but genuinely off-subject); small chapter, 5 Group A + 11 Group B topics |
 | oop | done | 225/228 questions used (3 excluded: ratio/pass-fail math-aptitude questions x2, an English essay on "Objectives of Education" — all inside written's own "Math & Aptitude Problems"/"General English Essay" buckets); 10 Group A + 11 Group B topics |
-| operating-system | pending | |
+| operating-system | done | 278/283 questions used (5 excluded: microcontroller-vs-microprocessor/GHz-comparison/32-vs-64-bit+i3-i5-i7 x3 — all microprocessor-chapter topics inside written's own "Hardware & Microprocessor Comparisons" sub-theme; a software-engineering-challenges question inside written's own "Software Engineering Challenges" sub-theme; a digital-logic jet-aircraft warning-light circuit question pasted inside MCQ's "Process Management & Scheduling" bucket); 11 Group A + 10 Group B topics |
 | programming-languages | pending | |
 | software-engineering | pending | |
 | web-technology | pending | |
