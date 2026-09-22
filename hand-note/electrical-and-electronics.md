@@ -1,0 +1,1139 @@
+# Electrical and Electronics — Hand Note
+
+Source: `written-answers/electrical-and-electronics.md` and `mcq-answers/electrical-and-electronics.md`. Counts are written as **(MCQ count, Written count)**.
+
+# TOPIC which has previous year questions
+
+1. [Circuit Analysis & Network Theorems (Thevenin, Norton, Superposition) (17, 7)](#circuit-analysis--network-theorems-thevenin-norton-superposition-17-7)
+2. [Transformers & Electrical Machines (Motors & Generators) (19, 2)](#transformers--electrical-machines-motors--generators-19-2)
+3. [Diodes & Rectifiers (PN Junction, Zener, LED) (15, 6)](#diodes--rectifiers-pn-junction-zener-led-15-6)
+4. [Transistors (BJT & FET) (12, 9)](#transistors-bjt--fet-12-9)
+5. [Signals & Waveforms (14, 1)](#signals--waveforms-14-1)
+6. [Power Systems & Generation (Transmission & Distribution) (13, 1)](#power-systems--generation-transmission--distribution-13-1)
+7. [Passive Components (R, L, C & Materials) (10, 1)](#passive-components-r-l-c--materials-10-1)
+8. [Operational Amplifiers (Op-Amp) (6, 2)](#operational-amplifiers-op-amp-6-2)
+9. [Protection Devices (Fuse, MCB, MCCB, Relay, Circuit Breaker) (4, 2)](#protection-devices-fuse-mcb-mccb-relay-circuit-breaker-4-2)
+10. [DAC & ADC (Digital-Analog Conversion) (0, 4)](#dac--adc-digital-analog-conversion-0-4)
+11. [AC Circuits & Power Analysis (RLC, Power Factor) (2, 2)](#ac-circuits--power-analysis-rlc-power-factor-2-2)
+12. [Sensor Circuits & Automated Control Systems (0, 2)](#sensor-circuits--automated-control-systems-0-2)
+
+# TOPIC which may come in future exam
+
+1. [Electrical Safety, Earthing & Shock Protection](#electrical-safety-earthing--shock-protection-0-0)
+2. [Battery Types & Charging](#battery-types--charging-0-0)
+3. [DC Motor Types, Starters & Speed Control](#dc-motor-types-starters--speed-control-0-0)
+4. [Power Factor Correction & Improvement Methods](#power-factor-correction--improvement-methods-0-0)
+5. [Filters (Passive & Active, LPF/HPF/BPF/BSF)](#filters-passive--active-lpfhpfbpfbsf-0-0)
+6. [Oscillators (RC, LC, Crystal)](#oscillators-rc-lc-crystal-0-0)
+7. [Three-Phase Systems (Star & Delta Connections)](#three-phase-systems-star--delta-connections-0-0)
+8. [Electrical Measuring Instruments (Ammeter, Voltmeter, Wattmeter)](#electrical-measuring-instruments-ammeter-voltmeter-wattmeter-0-0)
+9. [Renewable Energy & Solar PV Systems](#renewable-energy--solar-pv-systems-0-0)
+10. [UPS, Inverters & Backup Power Systems](#ups-inverters--backup-power-systems-0-0)
+
+---
+
+## Circuit Analysis & Network Theorems (Thevenin, Norton, Superposition) (17, 7)
+
+### What is network analysis?
+- **Network analysis** means finding unknown values (voltage, current, power) in a circuit made of resistors, sources and other components. The basic tools are **Ohm's Law**, **Kirchhoff's Laws**, and simplification **theorems**.
+- Key words: a **node** is a point where two or more components meet; a **branch** connects two nodes; a **mesh/loop** is a closed path with no smaller loop inside it.
+- **Active elements** (voltage source, current source) supply energy. **Passive elements** (resistor, inductor, capacitor) only consume or store it.
+
+```mermaid
+flowchart TD
+    A[Network Analysis] --> B[Ohm's Law]
+    A --> C[Kirchhoff's Laws KCL/KVL]
+    A --> D[Superposition Theorem]
+    A --> E[Thevenin's Theorem]
+    A --> F[Norton's Theorem]
+```
+
+### Ohm's Law
+- Statement: voltage across a conductor is directly proportional to current through it, at constant temperature.
+- Formula: **V = I × R**
+- Example: R = 500 Ω, V = 10 V → I = 10/500 = **0.02 A**.
+
+### Kirchhoff's Laws
+- **KCL (Current Law)**: total current entering a node equals total current leaving it — Σi = 0. Based on conservation of charge.
+- **KVL (Voltage Law)**: the algebraic sum of voltages around any closed loop is zero — Σv = 0. Based on conservation of energy.
+- Worked example (KVL): going around a loop, Vs + 10 − 20 − 50 + 30 = 0 → **Vs = 30 V**.
+
+### Superposition Theorem
+- In a linear circuit with **more than one independent source**, the response (current/voltage) in any branch = algebraic sum of the responses caused by **each source acting alone** (all other voltage sources shorted, all other current sources opened).
+- Steps: (1) deactivate all but one source, (2) find the response, (3) repeat for every source, (4) add all responses algebraically.
+- Worked example: V₁ (voltage source alone) = 2 V; V₂ (current source alone) = 8 V → total V = 2 + 8 = **10 V**.
+- Limitation: only valid for **linear** circuits, fails for non-linear elements (diodes, transistors in non-linear region).
+
+### Thevenin's Theorem
+- Statement: any linear two-terminal circuit can be replaced by one voltage source **V_th** in series with one resistance **R_th**, connected to the load.
+- Steps: (1) remove the load, (2) find open-circuit voltage across the open terminals = V_th, (3) deactivate all sources (short voltage sources, open current sources) and find resistance seen from the terminals = R_th, (4) redraw as V_th in series with R_th and reconnect the load.
+- Worked example: V_th = 40 V, R_th = 8 Ω, load R_L = 2 Ω → I_L = 40/(8+2) = **4 A**.
+
+### Norton's Theorem
+- Statement: "dual" of Thevenin's theorem — any linear two-terminal circuit can be replaced by one current source **I_N** in **parallel** with one resistance **R_N**.
+- Steps: (1) short the load terminals and find the short-circuit current = I_N, (2) deactivate all sources and find resistance seen from terminals = R_N (this always equals R_th), (3) redraw as I_N parallel with R_N.
+- Relation between the two theorems: I_N = V_th / R_th, and R_N = R_th.
+- Worked example: I_N = 2 A, R_N = 4.5 Ω, load R_L = 1.5 Ω → I_L = I_N × R_N/(R_N+R_L) = 2 × 4.5/6 = **1.5 A**.
+
+### Comparison table
+| Theorem | Equivalent form | Best used for |
+|---|---|---|
+| Superposition | sum of individual-source responses | circuits with 2+ independent sources |
+| Thevenin | single V source + series R | finding current/voltage across **one** changing load |
+| Norton | single I source + parallel R | same as Thevenin, current-source form |
+
+### Advantages / disadvantages
+- **Advantages**: simplify a complex network to a single source + resistor before studying one branch; help predict circuit behaviour and design power/load matching.
+- **Disadvantages**: only apply to **linear** circuits; results are ideal-case and can be inaccurate for real, non-linear circuits; get harder to apply as circuits grow very large.
+
+*Source (GfG): Network Analysis in Electric Circuits, Norton's Theorem — https://www.geeksforgeeks.org/electrical-engineering/network-analysis-in-electric-circuits/ , https://www.geeksforgeeks.org/nortons-theorem/*
+
+**Previous MCQ questions:**
+- **In the given circuit, resistors of 10$\Omega$, 20$\Omega$, and 30$\Omega$ are connected in parallel, and a voltage source of 60V is applied across them. What is the equivalent current flowing from the voltage source?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
+- **Two resistors R1 and R2 are connected in parallel with R1 < R2. Choose all correct answers below. The total resistance of the combination below is: ______.** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 23 (ET: BIBM)]*
+- **একটি ঘরে ব্যবহৃত বৈদ্যুতিক যন্ত্রপাতি কিভাবে লাগানো থাকে?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*
+- **The total charge entering a terminal is given by q=5t\sin 4\mu t\text{ mC}. What is the current at t=0.5\text{ S}?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 52 (ET: N/A)]*
+- **A certain amount of water is boiled by inserting a current carrying resistor in water. The heat energy required to boil the water is 99kJ. The current taken by the resistor is 5A at 220V. What is the time required to boil water?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 53 (ET: N/A)]*
+- **Bulbs in street lighting are connected in ______.** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 57 (ET: N/A)]*
+- **কোন পরিবাহীর তারের ব্যাস দ্বিগুণ এবং দৈর্ঘ্য চারগুণ করা হলে উহার রোধ কত হবে?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 70 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 34 (ET: BUET)]*
+- **A circuit has two different voltage sources that are connected in a series-opposing form. If the sources are rated at 6V and 9V, what is the total source voltage?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 102 (ET: N/A)]*
+- **একটি বাল্বে 60W-220V লেখা থাকলে তার রোধ কত ওহম?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*
+- **33 (ohm) resistor সার্কিটে 2amp তড়িৎপ্রবাহ চালিত হলে রেজিস্টারের ভোল্টেজ কত?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*
+- **বর্তনীতে তড়িৎ প্রবাহে সৃষ্টি করে কোনটি?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*
+- **১০০ ওয়াটের একটি বৈদ্যুতিক বাতি প্রতিদিন ৭ ঘণ্টা জ্বললে ২০২০ সালের ফেব্রুয়ারী মাসে কত তড়িৎ শক্তি খরচ হবে?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*
+- **১০০ ওয়াট ও ২০০ ভোল্ট বিশিষ্ট একটি বাতির রোধ কত?** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*
+- **A wire resistance is 12 ohms. If it is divided into two parts and the parts are then connected in a parallel combination what will be resistance?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 202 (ET: IBA)]*
+- **The concept of which Superposition theorem is based on-** *[BPSC Assistant Maintenance Engineer 2019 compact it 190 (ET: N/A)]*
+- **A load is connected to a network. At the terminal to which the load is connected, R_{\text{th}}=10 and V_{\text{th}}=40\text{V}. The maximum possible power supplied to the load is-** *[BPSC Assistant Maintenance Engineer 2019 compact it 191 (ET: N/A)]*
+- **A power system is providing 200\text{ V ac at }25\text{ A}. The phase angle between current and voltage is 25^\circ. What is the power consumed by the system?** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Find the Norton equivalent circuit for a DC power supply that has a 30 V terminal voltage when delivering 400mA and a 28V terminal voltage. When delivering 600mA.** *[Dhaka WASA Assistant Maintenance Engineer (Network) 04.07.2025 compact it 1436 (ET: BUET)]*
+- **Find R and I from a circuit.** *[Petrobangla Assistant Manager (IT) 16.09.2022 compact it 714 (ET: BUET)]*
+- **Find the Value of I.** *[BMA Signal Assistant Engineer (Computer) 2021 compact it 933 (ET: BUET)]*
+- **নিচের সার্কিটের মোট রেজিস্ট্যান্স বের করে, I_3 এর কারেন্ট বের কর।** *[BREB Junior Assistant Manager (ICT) 2021 compact it 949 (ET: N/A)]*
+- **EEE related 3 math question.** *[BREB Assistant General Manager (IT) 2021 compact it 935 (ET: N/A)]*
+- **Find current across 2 \Omega resistor using Thevenin Theorem:** *[Titas Gas Assistant Engineer (CSE) 24.05.2024 compact it 417 (ET: BUET)]*
+- **Find the Value of I_{ab} using Norton's Theorem.** *[BMA Signal Assistant Engineer (Computer) 2021 compact it 933 (ET: BUET)]*
+
+## Transformers & Electrical Machines (Motors & Generators) (19, 2)
+
+### What is a transformer?
+- A **transformer** is a static (no moving parts) AC device that transfers electrical energy from one circuit to another at the **same frequency**, but can change the **voltage level**. It works by **mutual induction** (Faraday's Law) between a primary and a secondary winding sharing one magnetic core.
+
+```mermaid
+flowchart LR
+    A[AC Primary Winding] -->|magnetic flux| B[Iron Core]
+    B --> C[Secondary Winding]
+    C --> D[Step-up: Vs > Vp]
+    C --> E[Step-down: Vs < Vp]
+```
+
+### EMF equation and turn ratio
+- E₁ = −N₁(dΦ/dt), E₂ = −N₂(dΦ/dt) → **E₁/E₂ = N₁/N₂**
+- **Turn ratio K = N₂/N₁ = V₂/V₁ = I₁/I₂** (ideal transformer, equal input/output power).
+- Step-up: N₂ > N₁ so V₂ > V₁. Step-down: N₂ < N₁ so V₂ < V₁.
+- Worked example: Vp = 120 V, turn ratio = 10 → Vs = 120 × 10 = **1200 V**.
+- Worked example: primary turns N₁ = 1000, output 10 kW at Vs = 1000 V → Is = 10 A → N₂ = (Ip/Is)×N₁; with Ip = 8 A, N₂ = (8/10)×1000 = **800 turns**.
+
+### Transformer parts
+| Part | Job |
+|---|---|
+| Core (laminated steel) | low-resistance path for flux, laminated to cut eddy-current loss |
+| Windings (copper) | primary (input) and secondary (output) coils |
+| Insulation | keeps primary/secondary separate |
+| Tank + oil | protection + cooling + insulation (oil-filled types) |
+| Breather | keeps moisture out of the oil |
+
+### Efficiency and losses
+- η = Output Power / Input Power = Output / (Output + Losses).
+- **Copper loss** (I²R heating in windings) and **core/iron loss** (hysteresis + eddy current in the core) are the two main losses.
+- **Flux leakage**: fixed by tighter winding and better core shape. **Eddy current**: fixed by laminating the core. **Hysteresis**: fixed by choosing low-hysteresis core material.
+
+### Electrical machines: motors and generators
+- **Electric machine** = device converting electrical ⇄ mechanical energy.
+- **Motor**: electrical energy → mechanical energy (rotation). A current-carrying rotor coil placed in a magnetic field feels a force and turns.
+- **Generator**: mechanical energy → electrical energy, using electromagnetic induction (a coil rotating in a magnetic field induces EMF).
+- Both share: **stator** (stationary part) and **rotor** (rotating part); DC machines additionally use a **commutator** and **brushes**.
+
+| Machine type | Power source | Example use |
+|---|---|---|
+| DC motor/generator | direct current | robotics, old power plants |
+| AC motor/generator (induction, synchronous) | alternating current | industrial drives, modern power plants |
+
+### Advantages / disadvantages of electric machines
+- **Advantages**: high efficiency, low running cost, precise speed/torque control, low maintenance (fewer moving parts than engines).
+- **Disadvantages**: high upfront cost, depends on stable power supply, complex machines need trained operators.
+
+*Source (GfG): Transformer – Definition, Types, Working Principle, Equations & Examples, Types of Electric Machines — https://www.geeksforgeeks.org/physics/transformer/ , https://www.geeksforgeeks.org/electrical-engineering/types-of-electric-machines/*
+
+**Previous MCQ questions:**
+- **In a step down transformer, there is a change of 15A in the load current. This results in changing of supply current of -** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 47 (ET: N/A)]*
+- **The emf generated in a DC generator is directly proportional to-** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 47 (ET: N/A)]*
+- **For successful operation of two single phase transformers connected in parallel, the most essential condition is that them** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 48 (ET: N/A)]*
+- **The applied voltage of a certain transformer is increased by 50%, while the frequency is reduced by 50%. The Maximum core flux density will.** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 49 (ET: N/A)]*
+- **ট্রান্সফরমারের কোন উইন্ডিং এ বেশি প্যাঁচ থাকে? সেকন্ডারি উইন্ডিং** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*
+- **ট্রান্সফরমারের কোন উইন্ডিং এ বেশি প্যাঁচ থাকে?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*
+- **নিম্নের কোনটি কমানোর জন্য ট্রান্সফরমারের কোর লেমিনেটিং করা হয়?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)], [BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*
+- **Y-Y Connection এ neutral করা হয় কেন?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 135 (ET: N/A)]*
+- **Efficiency এবং power factor বাড়ালে induction motor Gi speed কি হবে?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*
+- **Stator winding single phase motor 97 PETIT RT?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*
+- **Synchronous motor run in What type of power factor at under excitation** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*
+- **What will be speed if pole no is increased in alternator?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*
+- **Which device converts mechanical energy into electrical energy?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 175 (ET: N/A)]*
+- **A transformer transforms ________.** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)]*
+- **A 4-pole 50Hz induction motor running at 1300 rpm. The speed of stator magnetic field with respect to rotor is ______.** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 53 (ET: N/A)]*
+- **The speed of a DC shunt motor is required to be more than full load speed. This is possible by-** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 46 (ET: N/A)]*
+- **The ordinary efficiency of a given transformer is maximum when-** *[BPSC Assistant Maintenance Engineer 2019 compact it 189 (ET: N/A)]*
+- **If two generators are running in parallel and field of one of the generators is weakened too much then it will-** *[BPSC Assistant Maintenance Engineer 2019 compact it 191 (ET: N/A)]*
+- **The sole purpose of a commutator in a DC generator is to-** *[BPSC Assistant Maintenance Engineer 2019 compact it 193 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Which Transformer is used in computer?** *[BRiCM Assistant Maintenance Engineer 24.02.2024 compact it 404 (ET: N/A)]*
+- **A 3phase 12 pole alternator running at 500 rpm supplying power to an 8 pole induction motor. If ship is 3% what is the full load speed of the motor?** *[Bangladesh Bank Assistant Maintenance Engineer 2019 compact it 1054 (ET: BUET)]*
+
+## Diodes & Rectifiers (PN Junction, Zener, LED) (15, 6)
+
+### PN junction diode
+- A **PN junction diode** is a two-terminal semiconductor made by joining **p-type** and **n-type** material. It conducts current mainly in **one direction**.
+- **Zero bias**: no external voltage; a small built-in potential barrier (depletion region) stops current.
+- **Forward bias**: p-side to (+), n-side to (−). The barrier shrinks; current flows easily once the barrier is overcome (~0.7 V silicon, ~0.3 V germanium).
+- **Reverse bias**: p-side to (−), n-side to (+). The barrier widens; almost no current flows (only a tiny leakage current) until **breakdown voltage**.
+
+```mermaid
+flowchart LR
+    A[PN Junction Diode] --> B[Zero Bias: barrier blocks current]
+    A --> C[Forward Bias: conducts]
+    A --> D[Reverse Bias: blocks, tiny leakage]
+    D --> E[Breakdown Voltage]
+```
+
+### V-I characteristic (three zones)
+1. Zero bias — no current.
+2. Forward bias — current rises slowly, then steeply once barrier voltage is crossed.
+3. Reverse bias — tiny reverse-saturation current until breakdown.
+
+### Rectifiers (Diode application: AC → DC)
+- A **rectifier** converts AC to DC using one or more diodes.
+- **Half-wave rectifier**: single diode; only one half-cycle of AC passes; the other half is blocked (output = 0). Simple but has high ripple.
+- **Full-wave rectifier / bridge rectifier**: uses 2 or 4 diodes so **both** half-cycles contribute to the output; smoother DC than half-wave.
+
+| Formula | Meaning |
+|---|---|
+| PIV = Vm | Peak Inverse Voltage the diode must withstand |
+| Vout = Vp/π − Vd | average output of half-wave rectifier |
+| Ripple Factor γ = √[(Vrms/Vavg)² − 1] | measure of AC "ripple" left in the DC output |
+| η = (Pout/Pin) × 100 | rectifier efficiency |
+
+- Worked example (half-wave): Pout = 15 W, Pin = 40 W → η = (15/40)×100 = **37.5%**.
+- **Adding a filter capacitor** across the load smooths the output further, reducing ripple.
+
+### Other important diode types (exam facts)
+| Type | Special property | Common use |
+|---|---|---|
+| Zener diode | operated in reverse breakdown at a fixed voltage | voltage regulation |
+| LED (Light Emitting Diode) | forward-biased, emits light | indicators, displays |
+| Schottky diode | very low forward voltage drop | high-speed switching/rectification |
+
+### Advantages / disadvantages
+- **Half-wave**: simple, cheap, but low efficiency (~40.6% max) and high ripple.
+- **Full-wave/bridge**: higher efficiency (~81.2% max), lower ripple, but needs more diodes.
+
+*Source (GfG): PN Junction Diode, Half Wave Rectifier — https://www.geeksforgeeks.org/physics/p-n-junction-diode/ , https://www.geeksforgeeks.org/electronics-engineering/half-wave-rectifier/*
+
+**Previous MCQ questions:**
+- **একটি ডায়োডের সাংকেতিক চিত্রে দেখানো তীর চিহ্নটি কী নির্দেশ করে?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*
+- **একটি ডায়োডে ডিপলেশন লেয়ার কখন তৈরি হয়?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*
+- **ব্রেকডাউন ঘটলে জিনার ডায়োডের ক্ষেত্রে কোনটি প্রায় অপরিবর্তিত থাকে?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*
+- **ফুল-ওয়েভ রেক্টিফায়ারের কর্মদক্ষতা কত?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*
+- **নিম্নের কোনটি চার লেয়ার বিশিষ্ট ডিভাইস?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)], [BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*
+- **নিচের কোন ইলেকট্রনিক্স যন্ত্র AC থেকে DC তৈরি করতে পারে?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*
+- **ট্রানজিস্টরের সাথে ডায়াড বা রেজিস্টর এবং ক্যাপাসিটর দিয়ে তৈরি পূর্ণাঙ্গ সার্কিটকে কী বলে?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*
+- **সিলিকনের সাথে কোন পদার্থ যোগ করলে তা p-টাইপে পরিণত হয়?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*
+- **Which type of capacitance form in forward bias.** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*
+- **When there is no forbidden region between the conductance band and valence band, the substance is called.** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 202 (ET: IBA)]*
+- **At absolute zero temperature, a semiconductor behaves as a/an-** *[BPSC Assistant Maintenance Engineer 2019 compact it 191 (ET: N/A)]*
+- **What is the Work of a Rectifier?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xviii (ET: DU)]*
+- **Zener diode is a _____ conducting device.** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
+- **What should be true for a Zener Diode?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
+- **Which device is need to converts AC to DC?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxii (ET: DU)]*
+
+**Previous Written questions:**
+- **What is the name of AC current to DC current?** *[BRiCM Assistant Maintenance Engineer 24.02.2024 compact it 404 (ET: N/A)]*
+- **How to AC converted into DC?** *[Ministry of Land Assistant Maintenance Engineer 2023 compact it 595 (ET: N/A)]*
+- **Explain the working principle of a PN junction diode. Draw its symbol and describe the difference between forward bias and reverse bias.** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
+- **Determine the current passing through a 10\text{ k}\Omega resistor. Assume a forward voltage drop of 0.75\text{ V} across the diode.** *[Dhaka WASA Assistant Maintenance Engineer (Network) 04.07.2025 compact it 1439 (ET: BUET)]*
+- **What is Diode and Inductor?** *[Bangladesh Livestock Research Institute Assistant Maintenance Engineer 20.05.2023 compact it 498 (ET: N/A)]*
+- **How does LED differ from Laser Diod? What are the function of Diode?** *[BTRC Assistant Director (Technical) 2021 compact it 808 (ET: IBA)]*
+
+## Transistors (BJT & FET) (12, 9)
+
+### BJT (Bipolar Junction Transistor)
+- A **BJT** is a 3-terminal, 2-junction semiconductor device: **Emitter (E)**, **Base (B, thin & lightly doped)**, **Collector (C)**. It comes in **NPN** and **PNP** types.
+- Core rule: **I_C = β × I_B** — a small base current controls a much larger collector current (current-controlled device).
+
+```mermaid
+flowchart TD
+    A[BJT Regions] --> B[Active: amplifier, BE fwd / CB rev]
+    A --> C[Saturation: switch ON, both fwd]
+    A --> D[Cut-off: switch OFF, both rev]
+```
+
+### BJT operating regions
+| Region | Junction bias | Use |
+|---|---|---|
+| Active | Base-Emitter forward, Collector-Base reverse | amplification |
+| Saturation | both junctions forward | transistor fully ON (switch) |
+| Cut-off | both junctions reverse | transistor fully OFF (switch) |
+
+### BJT configurations
+| Configuration | Input/Output/Ground | Voltage gain | Current gain | Phase shift |
+|---|---|---|---|---|
+| Common Emitter (CE) | Base/Collector/Emitter | Medium | Medium (β) | 180° |
+| Common Base (CB) | Emitter/Collector/Base | High | Low (α) | 0° |
+| Common Collector (CC) | Base/Emitter/Collector | Low (~1) | High | 0° |
+
+### FET (Field Effect Transistor)
+- A **FET** is a **voltage-controlled** device with terminals **Gate (G), Drain (D), Source (S)**. The gate voltage creates an electric field that controls current flow in the channel — no gate current flows (very high input impedance).
+- **JFET**: PN-junction gate on a doped silicon bar; pinches the channel off as gate voltage increases.
+- **MOSFET**: gate is insulated from the channel by an oxide layer; can work in **depletion mode** (conducts at zero gate voltage, gate voltage reduces current) or **enhancement mode** (needs gate voltage to start conducting).
+
+### FET operating regions
+| Region | Condition | Behaviour |
+|---|---|---|
+| Ohmic | VDS < pinch-off | acts as voltage-controlled resistor |
+| Saturation | VDS > (VGS−VP) | constant current, used for amplification |
+| Cut-off | VGS < pinch-off voltage | current = 0, device OFF |
+
+### BJT vs FET — comparison table
+| Feature | BJT | FET |
+|---|---|---|
+| Control | Current-controlled | Voltage-controlled |
+| Input impedance | Low | High |
+| Noise | Higher | Lower |
+| Terminals | Emitter, Base, Collector | Source, Gate, Drain |
+| Speed / size | Larger, higher gain-bandwidth | Smaller, good for low power |
+
+### Advantages / disadvantages
+- **BJT**: high gain and good high-frequency performance, but more noise and lower switching speed than FET.
+- **FET**: very high input impedance and low power/noise, but generally lower gain-bandwidth than BJT.
+
+*Source (GfG): Bipolar Junction Transistor – Types, Construction and Operation, FET Transistor – Definition, Working, Types and Applications — https://www.geeksforgeeks.org/electronics-engineering/bipolar-junction-transistor/ , https://www.geeksforgeeks.org/electrical-engineering/fet-transistor/*
+
+**Previous MCQ questions:**
+- **Which configuration of Bipolar Junction Transistor is known as voltage follower?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 55 (ET: N/A)]*
+- **Generally, the gain of a transistor amplifier falls at high frequency due to the** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 47 (ET: N/A)]*
+- **জাংশন ফিল্ড ইফেক্ট ট্রানজিস্টর- কারেন্ট নিয়ন্ত্রিত** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*
+- **বাইপোলার জংশন ট্রানজিস্টরের-** *[BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*
+- **জংশন ফিল্ড ইফেক্ট ট্রানজিস্টর-** *[BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*
+- **ইমিটার ফলোয়ার ব্যবহারের প্রধান উদ্দেশ্য কি?-** *[BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)], [BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*
+- **ট্রানজিস্টরের সার্কিট সঠিকভাবে বায়াসিং করা না হলে-** *[BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)], [BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*
+- **n-p-n ট্রানজিস্টরে 'P' অংশটি কী?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*
+- **Active region এ BJT এর base-emitter and base collector কোন bias এ থাকে?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*
+- **For an n-channel enhancement type MOSFET, if the source is connected at a higher potential than that of the bulk (i.e. V_{SB} > 0), the threshold voltage V_T of the MOSFET will-** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*
+- **In common base circuit of a transistor, current amplification factor is 0.95. Calculate the emitter current if base current is 0.2mA.** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 202 (ET: IBA)]*
+- **The common collector amplifier is also known as ________.** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What does BJT stand for?** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1450 (ET: N/A)]*
+- **How many terminals does a BJT have?** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1450 (ET: N/A)]*
+- **In an NPN transistor, the current flows from _____** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1450 (ET: N/A)]*
+- **Which BJT configuration gives maximum voltage gain?** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1450 (ET: N/A)]*
+- **Collector current (Ic) is related to base current (Ib) by _____** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1450 (ET: N/A)]*
+- **N-Channel MOS operating in the linear region. Calculate the current passing through the channel of the transistor. Given: \mu_n C_{ox} (W/L) = 1.3\text{ mA/V}^2, V_{GS} = 2.5\text{ V}, V_t = 0.95\text{ V}. Assume reasonable values for missing parameters if necessary.** *[Dhaka WASA Assistant Maintenance Engineer (Network) 04.07.2025 compact it 1439 (ET: BUET)]*
+- **Describe cut off, saturation and active region of operation of a transistor with diagram. Explain the working principal of ab n-channel JFET with various values of V_{GS} and V_{DS}.** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 445 (ET: BIBM)]*
+- **(a) Draw and explain the operation of NMOS transistor.** *[BPSC (Ministry of Home Affairs) Senior Computer Operator (CSE) 13.09.2022 compact it 688 (ET: N/A)]*
+- **ইমিটার কারেন্টের মান 1 Amp, কালেক্টর কারেন্ট 0.95 A হলে বেইস (Base) কারেন্টের মান কত? একটি চিত্র দেওয়া ছিল!!** *[BREB Junior Assistant Manager (ICT) 2021 compact it 949 (ET: N/A)]*
+
+## Signals & Waveforms (14, 1)
+
+### What is a signal?
+- A **signal** is a physical quantity (like voltage or current) that **varies with time** and carries information.
+- Three main characteristics: **Amplitude** (maximum displacement from the axis), **Frequency** (cycles per second), **Time period** (duration of one cycle).
+
+```mermaid
+flowchart TD
+    A[Signal] --> B[Analog: continuous values]
+    A --> C[Digital: only 2 values]
+    A --> D[Periodic: repeats]
+    A --> E[Aperiodic: does not repeat]
+    A --> F[Deterministic: predictable]
+    A --> G[Random: unpredictable]
+```
+
+### Main classifications
+| Basis | Types | Meaning |
+|---|---|---|
+| Value | Analog vs Digital | continuous range vs finite set of values (0/1) |
+| Time nature | Continuous-time vs Discrete-time | defined at every instant vs only at fixed instants |
+| Repetition | Periodic vs Aperiodic | repeats with fixed frequency vs does not repeat |
+| Predictability | Deterministic vs Random | fixed known pattern vs cannot be exactly predicted |
+| Symmetry | Even f(t) = f(-t) vs Odd f(t) = -f(-t) | symmetric about y-axis (e.g. cosine) vs symmetric about origin (e.g. sine) |
+
+### Common periodic waveforms
+- **Sine wave**, **square wave**, **triangular wave**, **sawtooth wave** — these are the standard shapes seen in exam diagrams and signal generators.
+
+### Operations performed on signals
+| Operation | What it does |
+|---|---|
+| Amplification | increases signal strength |
+| Attenuation | decreases amplitude (loss during travel) |
+| Modulation | changes a carrier's properties to carry information over distance |
+| Encoding | applies a special code for security/compactness |
+| Decoding | recovers the original signal from an encoded one |
+
+### Advantages / disadvantages
+- **Advantages**: signals allow very fast (near light-speed) communication; can convert easily between analog and digital forms.
+- **Disadvantages**: signals lose strength over distance (**attenuation**) and can pick up **noise**/interference, causing information loss.
+
+### Applications
+- Telecommunication, radar and satellite systems, medical instruments (ECG), broadcasting (TV/radio).
+
+*Source (GfG): What are the Different Types of Signals? — https://www.geeksforgeeks.org/electrical-engineering/what-are-the-different-types-of-signals/*
+
+**Previous MCQ questions:**
+- **একটি সূষম সাইন তরঙ্গের পিক-টু-পিক ভোল্টেজ ২০ ভোল্ট হলে-** *[BDCCL Assistant Manager (Transmission) 2022 compact it 70 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 34 (ET: BUET)]*
+- **একটি তরঙ্গের পিরিয়ড ১০ মিলি সেকেন্ড হলে এটির ফ্রিকুয়েন্সি কত?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 70 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 34 (ET: BUET)]*
+- **Minimum SNR PC a pulg?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 135 (ET: N/A)]*
+- **The transfer function of an LTI system is given as \frac{1}{s+2}. What is the value of its impulse response at t=0?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 52 (ET: N/A)]*
+- **A loss-less transmission line has L=8.5\text{ nH/m} and C=300\text{ pF/m}. What is the characteristic impedance of the line?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 52 (ET: N/A)]*
+- **A voltage source supplies a signal of constant amplitude from 0 to 40kHz to a RC filter (low-pass). The load resistor experiences the maximum voltage at ______.** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 53 (ET: N/A)]*
+- **Which of the following statement holds true for the divergence of electric and magnetic flux densities?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 45 (ET: N/A)]*
+- **অ্যাম্প্লিচিউড মডুলেশনে কি ঘটে?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 70 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 34 (ET: BUET)]*
+- **ঢাকা বেতার কেন্দ্র মিডিয়াম ওয়েভে 630Hz এ অনুষ্ঠান সম্প্রচার করে। রেডিও তরঙ্গে বেগ 3 \times 10^8\text{ ms}^{-1} হলে তরঙ্গ। দৈর্ঘ্য কত হবে?** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 148 (ET: IBA)]*
+- **What is the output power in watts of the following three-stage system?** *[Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 186 (ET: N/A)]*
+- **সিগন্যালের পারস্পরিক রূপান্তর করে-** *[BREB Assistant Junior Engineer (IT) 2019 compact it 218 (ET: N/A)]*
+- **একটি ওয়েভ এক সাইকেল এ যে দূরত্ব অতিক্রম করে তাকে বলে-** *[BREB Assistant Junior Engineer (IT) 2019 compact it 219 (ET: N/A)]*
+- **The unit-impulse response of a system is given by c(t) = 0.5e^{-0.5t}. Its transformer function is-** *[BPSC Assistant Maintenance Engineer 2019 compact it 190 (ET: N/A)]*
+- **A filter having a single continuous transmission band with neither the upper nor the lower cutoff frequencies is zero or infinite is called-** *[BPSC Assistant Maintenance Engineer 2019 compact it 190 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Audio Frequency ও Radio Frequency এর মধ্যেকার পার্থক্য লিখুন। ১০ ওহমের ১০টি ট্রানজিস্টর কোন সিরিজে সংযুক্ত হলে তাতে রেজিস্ট্যান্স কত হবে?** *[BTRC Sub-Assistant Director (Technical) 2021 compact it 810 (ET: IBA)]*
+
+## Power Systems & Generation (Transmission & Distribution) (13, 1)
+
+### The three stages of a power system
+- **Generation**: power plants (thermal, hydro, nuclear, etc.) produce electricity, typically at 11–35 kV.
+- **Transmission**: step-up transformers raise voltage to very high levels (230 kV and above) for long-distance travel — high voltage means **lower current for the same power**, which cuts I²R transmission loss.
+- **Distribution**: step-down substations reduce voltage in stages until it reaches safe levels for consumers (400 V three-phase / 230 V single-phase typical).
+
+```mermaid
+flowchart LR
+    A[Power Plant: Generation 11-35kV] -->|Step-Up Transformer| B[Transmission Lines 230kV+]
+    B -->|Step-Down Transformer| C[Substation]
+    C -->|Distribution Feeders| D[Consumers 230/400V]
+```
+
+### Why high voltage for transmission?
+- Power P = V × I. For the same P, a higher V means a smaller I, and I²R loss shrinks fast since it depends on the **square** of current. This is the main reason transmission uses very high voltages.
+
+### Distribution system classification
+| Basis | Types |
+|---|---|
+| Current type | AC distribution (standard, easy to transform) vs DC distribution (lower loss, needs conversion equipment) |
+| Voltage stage | Primary distribution (11–33 kV) vs Secondary distribution (400 V / 230 V, direct to consumer) |
+| Construction | Overhead (cheap, weather-exposed) vs Underground (costly, weather-safe, better looking) |
+| Connection layout | Radial (single path, simple, less reliable) vs Ring Main (loop, more reliable) vs Interconnected (multiple substations, most reliable) |
+
+### Key components
+| Component | Function |
+|---|---|
+| Substation | receives high-voltage power and steps it down |
+| Feeder | carries power from substation towards consumers |
+| Switchgear | circuit breakers/switches that control and protect the flow |
+| Distribution transformer | final step-down to consumer-usable voltage |
+
+### Advantages / disadvantages
+- **Radial system**: simple and cheap, but a single fault can cut power to everyone downstream (low reliability).
+- **Ring main system**: power can reach a point from two directions, so a fault in one section does not cut supply — costs more to build.
+
+*Source (GfG): Distribution Systems in Power System — https://www.geeksforgeeks.org/electrical-engineering/distribution-systems-in-power-system/*
+
+**Previous MCQ questions:**
+- **DC current invented by ______.** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 29 (ET: BUET)]*
+- **Condition of electricity transmission is-** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 46 (ET: N/A)]*
+- **Impedance and capacitance of a transmission line depend upon-** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 47 (ET: N/A)]*
+- **The affected parameter by shunt capacitance are ______** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 48 (ET: N/A)]*
+- **কোনো সাইকেলকে কম্বাইন্ড সাইকেলে রূপান্তর করতে নিচের কোনটির প্রয়োজন হয়?** *[EGCB Sub-Assistant Engineer (ICT) 2022 compact it 64 (ET: BUET)]*
+- **নিউক্লিয়ার পাওয়ার প্লান্টের পাওয়ার ট্রান্সমিশনের জন্য সর্বোচ্চ কত ট্রান্সমিশন ভোল্টেজ ব্যবহার করা হবে?** *[EGCB Sub-Assistant Engineer (ICT) 2022 compact it 64 (ET: BUET)]*
+- **নিউক্লিয়ার পাওয়ার প্লান্টের পাওয়ার ইউনিটের আয়ুষ্কাল কত?** *[EGCB Sub-Assistant Engineer (ICT) 2022 compact it 64 (ET: BUET)]*
+- **নিউক্লিয়ার পাওয়ার প্ল্যান্টের পাওয়ার ট্রান্সমিশনের জন্য সর্বোচ্চ ট্রান্সমিশন ভোল্টেজ কত? **Ans: 400KB**** *[EGCB Assistant Engineer (ICT) 2022 compact it 72 (ET: BUET)]*
+- **নিউক্লিয়ার পাওয়ার প্ল্যান্টের “পাওয়ার ইউনিট” এর আয়ুষ্কাল কত বছর? **Ans: 50 Year**** *[EGCB Assistant Engineer (ICT) 2022 compact it 72 (ET: BUET)]*
+- **কোনো সাইকেলকে কম্বাইন্ড সাইকেলে রূপান্তর করতে নিচের কোন টারবাইনের প্রয়োজন হয়? **Ans: গ্যাস টারবাইন**** *[EGCB Assistant Engineer (ICT) 2022 compact it 72 (ET: BUET)]*
+- **তাপ শক্তিকে যান্ত্রিক শক্তিতে রূপান্তর করা হয় কীভাবে?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*
+- **A nuclear power plant is invariably used as a ______ plant.** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 55 (ET: N/A)]*
+- **In a 3-phase power measurement by two-wattmeters method, both wattmeters have identical reading. The power factor of the load is ______.** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*
+
+**Previous Written questions:**
+- **BREB power transmission interrupt related.** *[BREB Assistant General Manager (IT) 2021 compact it 935 (ET: N/A)]*
+
+## Passive Components (R, L, C & Materials) (10, 1)
+
+### What makes a component "passive"?
+- A **passive component** does not need an external power supply to do its basic job, and it cannot **amplify** a signal — it can only **resist, store, or release** electrical energy.
+- **Active components** (transistors, diodes) need external power and can amplify/generate signals.
+
+```mermaid
+flowchart TD
+    A[Passive Components] --> B[Resistor: limits current]
+    A --> C[Capacitor: stores electric field energy]
+    A --> D[Inductor: stores magnetic field energy]
+    A --> E[Transformer: transfers power, changes voltage]
+```
+
+### The four core passive components
+| Component | Stores/does | Formula | Typical use |
+|---|---|---|---|
+| Resistor | limits current, converts energy to heat | V = I × R | current limiting, biasing |
+| Capacitor | stores energy in an **electric field** | I(t) = C·dV/dt | filtering, timing, energy storage |
+| Inductor | stores energy in a **magnetic field** | V(t) = L·di/dt | ripple reduction, RF chokes, resonance |
+| Transformer | transfers power between two coils, changes voltage | I₁/I₂ = N₂/N₁ | voltage step-up/down |
+
+### Active vs passive — comparison table
+| Aspect | Active | Passive |
+|---|---|---|
+| External power | Needed | Not needed |
+| Power gain | Can provide | Cannot provide |
+| Role | Produces/controls energy | Stores/dissipates energy |
+| Examples | Transistor, diode, IC | Resistor, capacitor, inductor |
+
+### Advantages / disadvantages
+- **Advantages**: simple, cheap, reliable, need no power supply, provide isolation and energy storage.
+- **Disadvantages**: cannot amplify signals, offer limited control over a circuit's behaviour compared to active devices.
+
+*Source (GfG): Passive Components for Electrical Circuits – Properties, Working & Types — https://www.geeksforgeeks.org/electrical-engineering/passive-components/*
+
+**Previous MCQ questions:**
+- **What does inductance depend on?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
+- **কোন পদার্থ দিয়ে ইনসুলেটর তৈরি করা হয়?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*
+- **১ পিকো ফ্যারাডে = কত ফ্যারাডে?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 70 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 34 (ET: BUET)]*
+- **পাইজোইলেক্ট্রিক ইফেক্টও কারণ কি?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 70 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 34 (ET: BUET)]*
+- **ইন্ডাক্টরের ইন্ডাক্টেন্স নিম্নের কোনটির উপর নির্ভর করেনা?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 70 (ET: N/A)]*
+- **নিচের কোন সেলটি শুষ্ক কিন্তু পুনরায় চার্জযোগ্য?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*
+- **দুইটি সমান্তরাল পরিবাহী কে কোন অপরিবাহী দ্বারা পৃথক করা হলে তাকে কি বলে?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*
+- **ইন্ডাক্টরের ইন্ডাক্টেন্স নিম্নের কোনটির উপর নির্ভর করে না?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 34 (ET: BUET)]*
+- **নিচের কোন সেলটি শুষ্ক কিন্তু পুনরায় চার্জযোগ্য?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 34 (ET: BUET)]*
+- **কোন ধরনের ম্যাটেরিয়ালের Permeability স্পেস এর তুলনায় কম?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What is the difference between battery and capacitor?** *[Bangladesh Bank Assistant Maintenance Engineer 2017 compact it 1226 (ET: N/A)]*
+
+## Operational Amplifiers (Op-Amp) (6, 2)
+
+### What is an op-amp?
+- An **operational amplifier (op-amp)** is a high-gain voltage amplifier with **two inputs** — inverting (−) and non-inverting (+) — and **one output**.
+- **Ideal op-amp** properties: infinite open-loop gain, infinite input impedance (no input current), zero output impedance, infinite bandwidth, infinite CMRR.
+
+```mermaid
+flowchart TD
+    A[Op-Amp] --> B[Open Loop: no feedback, huge gain]
+    A --> C[Closed Loop: negative feedback]
+    C --> D[Inverting Amplifier]
+    C --> E[Non-Inverting Amplifier]
+    C --> F[Voltage Follower/Buffer]
+```
+
+### Open loop vs closed loop
+- **Open loop**: no feedback path; gain is theoretically infinite (practically very large), so the op-amp is only useful as a **comparator** here.
+- **Closed loop**: a part of the output is fed back to the inverting input (**negative feedback**). This controls and reduces the gain to a **predictable, stable** value — used for real amplification.
+
+### Standard configurations & gain formulas (basic, standard EE formulas — not from GfG page but widely used exam facts)
+| Configuration | Gain formula | Note |
+|---|---|---|
+| Inverting amplifier | Vout = −(Rf/Rin)·Vin | output is inverted (180° phase) |
+| Non-inverting amplifier | Vout = (1 + Rf/Rin)·Vin | output in phase with input |
+| Voltage follower/buffer | Vout = Vin (gain = 1) | used for impedance matching, no inversion |
+| Summing amplifier | Vout = −Rf·(V1/R1 + V2/R2 + …) | adds multiple inputs, inverted |
+| Difference amplifier | Vout = (Rf/R1)·(V2 − V1) | amplifies the difference of two inputs |
+
+### Key terminologies
+| Term | Meaning |
+|---|---|
+| Slew Rate (SR) | max rate output voltage can change, in V/µs |
+| Input Offset Voltage | small voltage needed to make output zero when both inputs are equal |
+| Input Bias Current | average of the two input currents |
+| CMRR | ratio of differential gain to common-mode gain — higher is better (rejects noise common to both inputs) |
+| SVRR | how much offset voltage changes when supply voltage changes |
+
+### Advantages / disadvantages
+- **Advantages**: very high gain, flexible (can add, subtract, integrate, differentiate signals), stable in closed loop.
+- **Disadvantages**: real op-amps have finite bandwidth and slew rate, small offset errors, and need a dual/split power supply for many designs.
+
+*Source (GfG): Operational Amplifier (op-amp) in Digital Electronics — https://www.geeksforgeeks.org/digital-logic/operational-amplifier-op-amp-in-digital-electronics/*
+
+**Previous MCQ questions:**
+- **When a step signal input is applying to an-amp integrator, the output will be-** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 47 (ET: N/A)]*
+- **Which of the following amplifier is used in a digital to analog coverter circuit?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 48 (ET: N/A)]*
+- **নন-ইনভারটিং অপারেশনাল অ্যাম্প্লিফায়ারের ইনপুট রেজিস্টেন্স ১০ কিলো ওহম এবং ফিডব্যাক রেজিস্টেন্স ২০ কিলো ওহম হলে ক্লোজড-লুপ গেইন কত?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 70 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 34 (ET: BUET)]*
+- **Op-amp এর ক্ষেত্রে কোনটি সত্য?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*
+- **With zero volts on both inputs, what is the ideal output of an Operational Amplifier?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 174 (ET: N/A)]*
+- **Negative feedback in an amplifier ________.** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Assuming Ideal Op Amps, Find The Voltage Gain V_o/V_i of the following circuit.** *[BTCL Assistant Manager (Technical) 2021 compact it 764 (ET: BUET)]*
+- **একটি Operational Amplifier এর প্রধান বৈশিষ্ট কী কী? AC Power কিভাবে DC পাওয়ারে রূপান্তরিত হয়?** *[BTRC Sub-Assistant Director (Technical) 2021 compact it 809 (ET: IBA)]*
+
+## Protection Devices (Fuse, MCB, MCCB, Relay, Circuit Breaker) (4, 2)
+
+### Fuse vs circuit breaker
+- A **fuse** is a thin wire that **melts and breaks** the circuit when current exceeds a safe value — it must be **replaced** after it blows.
+- A **circuit breaker** is a switch that **automatically opens** on overcurrent/short-circuit, and can be **reset/reclosed** without replacing any part.
+
+```mermaid
+flowchart TD
+    A[Protection Devices] --> B[Fuse: one-time, melts]
+    A --> C[MCB: low voltage, resettable]
+    A --> D[RCCB: detects earth leakage]
+    A --> E[ACB/VCB/SF6 CB: medium-high voltage]
+```
+
+### Circuit breaker types
+| Type | Voltage range | Arc-quenching medium | Key feature |
+|---|---|---|---|
+| MCB (Miniature CB) | Low (230/400 V) | Air | compact, resettable, home/office use |
+| RCCB (Residual Current CB) | Low | Air | trips on earth-leakage current (as low as mA) — protects against shock |
+| ACB (Air CB) | < 450 V | Air | 800 A–10 kA, fast re-closing |
+| Oil CB | Medium-High | Transformer oil | oldest type, oil both insulates and quenches arc |
+| VCB (Vacuum CB) | Medium | Vacuum | almost maintenance-free, long life |
+| SF6 CB | Extra High (up to 800 kV) | SF6 gas | best arc-quenching, used for the highest voltages |
+
+### How arc quenching works (concept)
+- When contacts of a breaker separate under load, the current tries to keep flowing through the ionised air/gas gap, forming an **arc**. The breaker's medium (air, oil, vacuum, or SF6 gas) is designed to cool and stretch this arc quickly so it extinguishes.
+
+### Comparison: Fuse vs MCB
+| Aspect | Fuse | MCB |
+|---|---|---|
+| Reusable? | No (must replace) | Yes (reset switch) |
+| Response | melts on overcurrent | trips (opens) on overcurrent |
+| Cost | very low | higher |
+| Precision | less precise | can be calibrated more precisely |
+
+### Advantages / disadvantages
+- **Fuse**: cheap and simple, but slow to replace and less precise.
+- **MCB**: reusable and fast, but costs more and limited breaking capacity compared to ACB/VCB/SF6 breakers.
+- **SF6 breaker**: excellent for very high voltage, but expensive and needs gas-leak monitoring.
+
+*Source (GfG): Types of Circuit Breakers – Working, Applications, Advantages, Limitations — https://www.geeksforgeeks.org/electrical-engineering/types-of-circuit-breakers/*
+
+**Previous MCQ questions:**
+- **The rating of fuse is expressed as ______** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 52 (ET: N/A)]*
+- **The use of a high speed circuit breaker-** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 43 (ET: N/A)]*
+- **_______ helps prevent power surges.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 101 (ET: N/A)]*
+- **For the protection of transformer, harmonic restraint is used to guard against ______.** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 53 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Differentiate between a Fuse and a Miniature Circuit Breaker (MCB). Which one is more suitable for modern office electrical installations and why?** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
+- **Write down the function of Relay, Fuse and Circuit Breaker.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 874 (ET: N/A)]*
+
+## DAC & ADC (Digital-Analog Conversion) (0, 4)
+
+### Why convert between analog and digital?
+- Real-world quantities (sound, temperature, light) are **analog** (continuous). Computers only understand **digital** (discrete 0/1) data. **ADC** (Analog-to-Digital Converter) and **DAC** (Digital-to-Analog Converter) bridge the two worlds.
+
+```mermaid
+flowchart LR
+    A[Analog Signal] -->|ADC| B[Digital Data]
+    B -->|Processing| C[Digital System]
+    C -->|DAC| D[Analog Signal Output]
+```
+
+### Resolution
+- **Resolution** = number of discrete steps a converter can represent, set by the number of bits **n**: total levels = 2ⁿ.
+- Step size = (Vmax − Vmin) / 2ⁿ.
+- Worked example: 8-bit ADC/DAC, Vref = 5 V → 2⁸ = 256 levels → resolution = 5/255 ≈ **19.6 mV** per step. A 10-bit converter gives a finer step (~4.9 mV) — more bits = finer resolution.
+
+### ADC — three steps of Pulse Code Modulation (PCM)
+| Step | What happens |
+|---|---|
+| Sampling | measure the signal at regular intervals; **Nyquist rule**: sampling rate Fs ≥ 2 × highest frequency in the signal |
+| Quantization | round each sample to the nearest of 2ⁿ discrete levels; introduces small "quantization error" |
+| Encoding | convert each quantized level into an n-bit binary code |
+
+### Types of ADC (exam-relevant)
+| Type | Idea | Speed | Best for |
+|---|---|---|---|
+| Counter-type (digital ramp) | counts up until internal DAC output matches input | slow | simple, low-cost, accurate |
+| Flash ADC | compares input to all levels at once (many comparators) | very fast | high-speed applications |
+| Successive Approximation (SAR) | binary search, halving the range each step | medium | general-purpose, common in microcontrollers |
+
+- **Counter-type ADC conversion time** = (2ⁿ − 1) × Tc, where Tc = clock period — worst case when the count must go all the way to full scale.
+
+### Delta modulation (simplified alternative to PCM)
+- Instead of sending the full sample value, it sends **1 bit per sample**: 1 if the signal increased since the last step, 0 if it decreased, building a "staircase" approximation.
+- **Adaptive Delta Modulation (ADM)** improves this further by using bigger steps for steep signal changes and smaller steps for gentle changes.
+
+### Advantages / disadvantages
+- **Counter-type ADC**: simple, accurate, but slow — unsuitable for fast-changing signals.
+- **Flash ADC**: very fast, but needs many comparators (expensive, high power) for high resolution.
+
+*Source (GfG): Analog to Digital Conversion, Counter-Type Analog-to-Digital Converter (ADC) — https://www.geeksforgeeks.org/digital-logic/analog-to-digital-conversion/ , https://www.geeksforgeeks.org/digital-logic/counter-type-analog-to-digital-converter-adc/*
+
+**Previous Written questions:**
+- **You are required to convert a 12-bit digital number to an analogue voltage over the voltage range of 0 to 3.3V with a Digital-to-Analogue Converter (DAC). What is the resolution of the analogue output?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 419 (ET: BIBM)]*
+- **An 8 bit (Analog to Digital Converter) = 2.56v. Let the minimum analog voltage = 0v. Calculate binary data output if analog input=1.7** *[BPDB Assistant Engineer (CSE) 10.05.2024 compact it 391 (ET: BUET)]*
+- **Draw an ADC converter circuit which convert an analog signal to digital signal.** *[Petrobangla Assistant Manager (IT) 16.09.2022 compact it 714 (ET: BUET)]*
+- **(ক) A/D Converter দ্বারা কিভাবে একটি Analog signal Digital signal এ রূপান্তরিত করা হয়। ডায়াগ্রাম সহ লিখুন।** *[BPSC Sub-Assistant Engineer (Ministry of Food) 2021 compact it 776 (ET: N/A)]*
+
+## AC Circuits & Power Analysis (RLC, Power Factor) (2, 2)
+
+### AC basics
+- AC voltage/current alternate direction periodically: **v = V₀sin(ωt)**, **i = I₀sin(ωt)**, where ω = 2πf.
+- **RMS value** = V₀/√2 — the "effective" DC-equivalent value of an AC quantity.
+
+```mermaid
+flowchart TD
+    A[AC Circuit Elements] --> B[Resistor R: no phase shift]
+    A --> C[Inductor L: current lags voltage 90°]
+    A --> D[Capacitor C: current leads voltage 90°]
+    B --> E[RLC Circuit: combined phase angle phi]
+    C --> E
+    D --> E
+```
+
+### Reactance and impedance
+| Quantity | Formula | Meaning |
+|---|---|---|
+| Inductive reactance | XL = 2πfL | inductor's "resistance" to AC, grows with frequency |
+| Capacitive reactance | XC = 1/(2πfC) | capacitor's "resistance" to AC, shrinks with frequency |
+| Impedance (RLC series) | Z = √[R² + (XL−XC)²] | total opposition to AC current |
+| Phase angle | φ = tan⁻¹[(XL−XC)/R] | angle between voltage and current |
+
+### Power in AC circuits
+- **Real/Active power**: P = VI cos φ (watts) — the power actually doing useful work.
+- **Reactive power**: Q = VI sin φ (VAR) — power that oscillates between source and L/C, does no net work.
+- **Apparent power**: S = VI (VA); power triangle relation: **S² = P² + Q²**.
+- **Power factor**: PF = cos φ = P/S. Range 0 (purely reactive) to 1 (purely resistive).
+
+### Worked examples
+- P = 300 W, S = 600 VA → PF = 300/600 = **0.5**.
+- P = 12 W, Q = 5 VAR → S = √(12²+5²) = 13 VA → PF = 12/13 = **0.923**.
+- At **resonance** (XL = XC), φ = 0, so PF = 1 and power transfer is maximum.
+
+### AC vs DC — quick comparison
+| Aspect | AC | DC |
+|---|---|---|
+| Direction | alternates periodically | one direction |
+| Long-distance loss | low (can step up voltage) | high |
+| Transformer use | yes, easy voltage change | no |
+| Common source | AC generator/alternator | battery |
+
+### Advantages / disadvantages
+- **Advantages of AC**: easy voltage transformation, low transmission loss, easy generation.
+- **Disadvantages of AC**: skin effect at high frequency, cannot directly charge DC devices, more hazardous handling voltage regulation.
+
+*Source (GfG): AC Circuits, Power Factor - AC circuit | Types, Analysis & Power Consumption — https://www.geeksforgeeks.org/ac-circuits/ , https://www.geeksforgeeks.org/power-factor-in-ac-circuit/*
+
+**Previous MCQ questions:**
+- **পাওয়ার ফ্যাক্টর কি?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*
+- **The fact that the conductor carries more current on the surface of core is known as-** *[BPSC Assistant Maintenance Engineer 2019 compact it 191 (ET: N/A)]*
+
+**Previous Written questions:**
+- **A two-element series circuit has an average power of 940\text{W} and a power factor of 0.707 (leading). Determine the circuit elements if the applied voltage is V = 99\cos(600t + 30^\circ)\text{V}.** *[Dhaka WASA Assistant Maintenance Engineer (Network) 04.07.2025 compact it 1439 (ET: BUET)]*
+- **RLC সার্কিট কী? বৈদ্যুতিক সার্কিটে ট্রানজিস্টরের ভূমিকা কী?** *[BTRC Sub-Assistant Director (Technical) 2021 compact it 809-810 (ET: IBA)]*
+
+## Sensor Circuits & Automated Control Systems (0, 2)
+
+### What is a sensor?
+- A **sensor** detects a change in the physical environment (light, heat, pressure, motion, gas, etc.) and converts it into a machine-readable electrical signal.
+- **Active sensors** generate their own signal energy (e.g. ultrasonic, LiDAR). **Passive sensors** only detect existing energy (e.g. LDR, thermometer, PIR).
+
+```mermaid
+flowchart LR
+    A[Physical Change] --> B[Sensor]
+    B --> C[Electrical Signal]
+    C --> D[Controller e.g. Arduino/Microcontroller]
+    D --> E[Actuator e.g. Relay, Motor, LED]
+```
+
+### Key sensor terms
+| Term | Meaning |
+|---|---|
+| Resolution | smallest change the sensor can detect |
+| Sensitivity | how strongly output responds to a small input change |
+| Deviation/Error | difference between measured and true value |
+
+### Common sensor types (exam-relevant)
+| Sensor | Principle | Typical use |
+|---|---|---|
+| LDR (photoresistor) | resistance falls as light increases | automatic street lights, light meters |
+| Temperature sensor (thermocouple/RTD/thermistor) | resistance or voltage changes with temperature | thermostats, industrial monitoring |
+| Gas sensor (e.g. MQ-series) | resistance changes on contact with target gas | leak detection, air-quality monitors |
+| IR sensor | emitter + receiver pair detects reflected/blocked infrared light | obstacle detection, proximity |
+| Ultrasonic sensor | measures echo time of sound pulses; Distance = (Speed × Time)/2 | distance measurement, parking sensors |
+
+### A simple automated control loop
+- A **sensor** reads the environment → a **microcontroller** (e.g. Arduino) reads the sensor value and decides → an **actuator** (relay, motor, LED) acts on that decision. Example: LDR-based streetlight — when the LDR resistance is high (dark), the controller switches the relay ON to power the light; in daylight (low resistance) it switches OFF.
+
+### Advantages / disadvantages
+- **Advantages**: automation reduces manual work, improves consistency/safety, enables real-time monitoring.
+- **Disadvantages**: sensors can be costly, consume power (a concern for battery/IoT devices), and their accuracy is affected by temperature/humidity/ageing.
+
+*Source (GfG): Sensors in Electrical Engineering — https://www.geeksforgeeks.org/electronics-engineering/sensors-in-electrical-engineering/*
+
+**Previous Written questions:**
+- **Design and implement an automated street light control system. The system should ensure that the street lights remain off during the presence of sunlight and automatically turn on in the absence of sunlight (i.e., during nighttime or low ambient light conditions).** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1365 (ET: BUET)]*
+- **Which signal a sensor could to send the signal to microcontroller if the sensor finds any gas leakage point?** *[JGTDSL Assistant Engineer (CSE) 08.10.2021 compact it 861 (ET: N/A)]*
+
+## Electrical Safety, Earthing & Shock Protection (0, 0)
+
+**Why it may come in exams:** earthing/grounding is a classic safety topic in electrical job exams (BREB, PGCB, PDB, REB-type IT/electrical posts often quiz basic safety); it is closely related to the Protection Devices topic already seen above.
+
+### What is earthing?
+- **Earthing (grounding)** connects the non-current-carrying metal parts of equipment (or a circuit's neutral) to the **earth**, through a low-resistance path, so that any fault current flows safely into the ground instead of through a person.
+
+```mermaid
+flowchart TD
+    A[Earthing] --> B[Neutral/System Earthing]
+    A --> C[Equipment Earthing]
+    C --> D[Pipe Earthing]
+    C --> E[Plate Earthing]
+    C --> F[Strip Earthing]
+```
+
+### Types of earthing
+| Type | Method |
+|---|---|
+| Pipe earthing | galvanized steel pipe buried vertically in soil |
+| Plate earthing | metal plate (copper/iron) buried at a set depth |
+| Strip earthing | horizontal metal strip, used in industrial/transmission areas |
+| Neutral earthing | system neutral connected to earth |
+| Equipment earthing | metal body/casing of equipment connected to earth |
+
+### Earthing vs Neutral (common exam confusion)
+| Aspect | Earth wire | Neutral wire |
+|---|---|---|
+| Normal current | none (except during a fault) | carries the operating current |
+| Purpose | safety — drains fault current away from people | completes the operating circuit |
+
+### Advantages / disadvantages
+- **Advantages**: prevents electric shock and fire from leakage current, protects against lightning and surges, reduces electrical noise.
+- **Disadvantages**: earthing conductors corrode over time (resistance increases), poor installation gives false sense of safety, needs periodic testing (soil resistivity test).
+
+*Source (GfG): Earthing – Types, Components, Testing and Maintenance — https://www.geeksforgeeks.org/electrical-engineering/earthing/*
+
+## Battery Types & Charging (0, 0)
+
+**Why it may come in exams:** batteries appear across many chapters (UPS/inverter, embedded systems, IoT devices) and basic chemistry-of-batteries questions are a common general-electrical exam pattern.
+
+### What is a battery?
+- A **battery** produces electrical energy from a chemical (redox) reaction between a **cathode** (positive, gains electrons) and an **anode** (negative, loses electrons), separated by an **electrolyte**.
+
+```mermaid
+flowchart LR
+    A[Battery] --> B[Primary Cell: non-rechargeable]
+    A --> C[Secondary Cell: rechargeable]
+    C --> D[Lead-Acid]
+    C --> E[Lithium-Ion]
+    C --> F[Nickel-Cadmium]
+```
+
+### Primary vs secondary cells
+| Aspect | Primary (non-rechargeable) | Secondary (rechargeable) |
+|---|---|---|
+| Reuse | single use only | can recharge many times |
+| Examples | alkaline cell, zinc-carbon | lead-acid, Li-ion, NiCd |
+| Typical voltage | ~1.5 V | varies: Li-ion 3.7 V, NiCd 1.2 V, Lead-acid 2.1 V/cell |
+| Best for | low-drain, long shelf-life devices | high-drain, repeat-use devices (phones, EVs, UPS) |
+
+### Key battery terms
+| Term | Meaning |
+|---|---|
+| Voltage | potential difference between terminals |
+| Capacity | charge storage, measured in Ah/mAh |
+| Energy density | energy stored per unit weight/volume |
+
+### Advantages / disadvantages
+- **Primary cells**: ready to use, long shelf life, but cannot be recharged and cause more waste.
+- **Secondary cells**: reusable and cost-effective long-term, but higher upfront cost and finite charge cycles (capacity fades over time).
+
+*Source (GfG): What is Battery and its Types? — https://www.geeksforgeeks.org/what-is-a-battery-and-its-types/*
+
+## DC Motor Types, Starters & Speed Control (0, 0)
+
+**Why it may come in exams:** DC motors and their starters are a standard electrical-machines topic, and a natural extension of the Transformers & Machines topic already asked about in past papers.
+
+### DC motor types (by field-winding connection)
+| Type | Field winding | Key trait |
+|---|---|---|
+| Series motor | in series with armature | very high starting torque (used for trains, cranes) |
+| Shunt motor | in parallel with armature | near-constant speed under varying load |
+| Compound motor | mix of series + shunt | balances torque and speed regulation |
+| Permanent Magnet DC motor | permanent magnet instead of winding | simple, used in small appliances |
+
+```mermaid
+flowchart TD
+    A[DC Motor Starter] --> B[Purpose: limit high starting current]
+    B --> C[3-Point Starter: L, A, F terminals]
+    B --> D[4-Point Starter: separate NVC branch]
+    C --> E[Studs cut resistance as motor speeds up]
+```
+
+### Why a starter is needed
+- At start, back-EMF (Eb) = 0, so starting current Ia = E/Ra is dangerously large (armature resistance Ra is very small). A **starter** adds resistance in series with the armature at start, then gradually removes it as the motor speeds up (and back-EMF rises), using a handle moving across resistance "studs".
+
+### 3-point vs 4-point starter
+| Feature | 3-Point Starter | 4-Point Starter |
+|---|---|---|
+| Terminals | L, A, F | L, A, F, plus separate NVC line |
+| No-Volt Coil (NVC) | in series with field | connected independently of field |
+| Best for | fixed-speed shunt/compound motors | motors needing field-speed control |
+
+### Protective parts of a starter
+- **No-Volt Release (NVC)**: an electromagnet that holds the handle in RUN position; if supply fails, it demagnetizes and a spring pulls the handle back to OFF, cutting power automatically.
+- **Over-Load Release (OLR)**: trips (short-circuits the NVC) if current exceeds a safe limit, disconnecting the motor to prevent damage.
+
+### Advantages / disadvantages
+- **Series motor**: excellent starting torque, but speed can become dangerously high with no load ("runs away") — must never be started unloaded.
+- **Shunt motor**: stable speed, but lower starting torque than series motor.
+
+*Source (GfG): 3 Point Starter – Construction, Working and Applications — https://www.geeksforgeeks.org/electrical-engineering/3-point-starter/*
+
+## Power Factor Correction & Improvement Methods (0, 0)
+
+**Why it may come in exams:** this directly extends the AC Circuits & Power Analysis topic (power factor definition already asked) into its practical fix, a common follow-up exam angle.
+
+### Why correct power factor?
+- Since Real Power P = VI cos φ, a **low power factor** means more current I is needed to deliver the same real power — this increases **I²R losses** and requires larger (costlier) cables and transformers. Correcting (raising) the power factor towards 1 reduces current for the same useful power.
+
+```mermaid
+flowchart TD
+    A[Low Power Factor lagging] --> B[Add Capacitor in parallel]
+    B --> C[Capacitor supplies leading current]
+    C --> D[Cancels lagging reactive current]
+    D --> E[Power Factor closer to 1]
+```
+
+### Methods of power factor improvement
+| Method | How it works | Trade-off |
+|---|---|---|
+| Static capacitor | connected in parallel with inductive load, supplies leading current | low loss, cheap, but needs manual/automatic switching as load changes |
+| Synchronous condenser | over-excited synchronous motor run at no load, acts like a variable capacitor | very reliable, long life, but expensive |
+| Phase advancer | AC exciter mounted on an induction motor shaft | good for motor-heavy plants, uneconomical for small motors (<~150 kW) |
+
+### Worked example
+- Connected load = 500 kW; improving PF from 0.85 to 0.95 reduces apparent power S from 588.24 kVA to 526.32 kVA — this directly lowers the kVA-based electricity demand charge.
+
+### Advantages / disadvantages
+- **Advantages**: lower electricity bills (many utilities penalise low PF), smaller/cheaper cabling and transformers for the same load, less voltage drop.
+- **Disadvantages**: capacitor banks need upfront investment and maintenance; **over-correction** (too much capacitance) can push PF leading and cause voltage rise/instability.
+
+*Source (GfG): Power Factor Improvement – Definition, Derivations and Methods — https://www.geeksforgeeks.org/electrical-engineering/power-factor-improvement/*
+
+## Filters (Passive & Active, LPF/HPF/BPF/BSF) (0, 0)
+
+**Why it may come in exams:** filters connect directly to two already-tested topics (Op-Amp and Passive Components: R, L, C), making them a natural "next" exam question once those basics are known.
+
+### What is a filter circuit?
+- A **filter** is a circuit that lets some **frequencies** of a signal pass through while blocking others, built from R, L, C (passive) or op-amps + R, C (active).
+
+```mermaid
+flowchart LR
+    A[Filter Circuit] --> B[Low-Pass: passes low f, blocks high f]
+    A --> C[High-Pass: passes high f, blocks low f]
+    A --> D[Band-Pass: passes a range]
+    A --> E[Band-Stop/Notch: blocks a range]
+```
+
+### Four basic filter types
+| Filter | Passes | Blocks |
+|---|---|---|
+| Low-Pass (LPF) | frequencies below cutoff fc | frequencies above fc |
+| High-Pass (HPF) | frequencies above fc | frequencies below fc |
+| Band-Pass (BPF) | a range between two cutoff frequencies | everything outside that range |
+| Band-Stop/Notch (BSF) | everything except a narrow band | one specific unwanted frequency band |
+
+### Passive vs active filters
+| Aspect | Passive filter | Active filter |
+|---|---|---|
+| Components | R, L, C only | R, C + op-amp |
+| Needs power supply | No | Yes |
+| Can amplify | No | Yes (gain in addition to filtering) |
+| Cost | cheap, simple | more complex, more expensive |
+
+### Advantages / disadvantages
+- **Advantages**: remove unwanted noise, smooth power-supply ripple, shape audio/RF signals for a specific frequency band.
+- **Disadvantages**: real components have tolerances (imperfect cutoff), sharper filters need more complex circuits and can cause phase delay/ringing.
+
+*Source (GfG): Filter Circuit – Components, Types, Characteristics, Applications — https://www.geeksforgeeks.org/electrical-engineering/filter-circuit/*
+
+## Oscillators (RC, LC, Crystal) (0, 0)
+
+**Why it may come in exams:** oscillators are the natural companion topic to Op-Amps and Transistors (both already tested), since real oscillator circuits are built from exactly those components.
+
+### What is an oscillator?
+- An **oscillator** is a circuit that generates a continuous, repeating waveform (sine, square, etc.) **without needing an external input signal** — it converts DC power into an AC waveform of a set frequency, using **positive feedback**.
+
+```mermaid
+flowchart LR
+    A[DC Power] --> B[Amplifier]
+    B --> C[Output Signal]
+    C -->|Feedback Network beta| B
+    B --> D[Barkhausen Criterion: loop gain = 1, phase = 0/360 deg]
+```
+
+### Barkhausen Criterion (the rule every oscillator must satisfy)
+1. The **total phase shift** around the feedback loop must be **0° or 360°**.
+2. The **loop gain** (amplifier gain × feedback fraction, Aβ) must equal **exactly 1**.
+- If Aβ < 1: oscillations die out. If Aβ > 1: oscillations grow (and then get clipped/distorted). Only Aβ = 1 gives a **stable, continuous** oscillation.
+
+### Common oscillator types
+| Type | Frequency-setting elements | Note |
+|---|---|---|
+| RC Phase-Shift Oscillator | 3 RC sections (60° each) + transistor (180°) = 360° total | audio-frequency range |
+| Hartley Oscillator | inductor(s) + capacitor (LC) | classic radio-frequency oscillator |
+| Colpitts Oscillator | capacitive voltage divider + inductor (LC) | common in RF circuits |
+| Wien Bridge Oscillator | R-C bridge network + op-amp | popular audio sine-wave source |
+| Crystal Oscillator | quartz crystal | very stable/precise frequency (clocks, watches) |
+
+### Advantages / disadvantages
+- **RC oscillators**: simple, good for low/audio frequencies, but less frequency-stable.
+- **LC oscillators**: good for radio frequencies, more stable than RC.
+- **Crystal oscillators**: extremely accurate and stable, but limited to a fixed frequency and costlier.
+
+*Source (GfG): What is Oscillator – Electronic Oscillator Circuit — https://www.geeksforgeeks.org/electronics-engineering/what-is-oscillator-electronic-oscillator-circuit/*
+
+## Three-Phase Systems (Star & Delta Connections) (0, 0)
+
+**Why it may come in exams:** three-phase power is the backbone of real power systems (already a tested topic — Power Systems & Generation), and star/delta connection is the standard next-level question in that area.
+
+### Star (Y) vs Delta (Δ) connection
+- **Star connection**: 4-wire system (3 phase + 1 neutral); has a common **neutral/star point**.
+- **Delta connection**: 3-wire system (3 phase only); no neutral; wires form a closed triangle.
+
+```mermaid
+flowchart LR
+    A[Three-Phase System] --> B[Star/Y Connection: 4-wire, has neutral]
+    A --> C[Delta Connection: 3-wire, no neutral]
+    B --> D[Line V = root3 x Phase V]
+    C --> E[Line I = root3 x Phase I]
+```
+
+### Voltage/current relations
+| Connection | Line Voltage | Line Current |
+|---|---|---|
+| Star (Y) | VL = √3 × VP | IL = IP |
+| Delta (Δ) | VL = VP | IL = √3 × IP |
+
+### Star ↔ Delta resistance conversion (for circuit simplification)
+- Delta → Star: RA = (RAB×RCA)/(RAB+RBC+RCA), and similarly for RB, RC.
+- Star → Delta: RAB = RA + RB + (RA×RB)/RC, and similarly for RBC, RCA.
+
+### When each is used
+| Connection | Typical use |
+|---|---|
+| Star | long-distance power transmission (less insulation needed, handles unbalanced load well) |
+| Delta | short-distance distribution, high-torque motor windings, generator windings |
+
+### Advantages / disadvantages
+- **Star**: good for unbalanced loads and long distances, but each winding only sees phase voltage (lower per-winding stress).
+- **Delta**: simple, no neutral needed, but cannot supply single-phase loads directly and load balancing is harder.
+
+*Source (GfG): Star and Delta Connection – Conversions and Solved Examples — https://www.geeksforgeeks.org/electronics-engineering/star-and-delta-connection/*
+
+## Electrical Measuring Instruments (Ammeter, Voltmeter, Wattmeter) (0, 0)
+
+**Why it may come in exams:** every electrical exam eventually tests "how do you measure X" — these three instruments are the most basic and most likely to appear once circuit-theory basics (already tested) are known.
+
+### The three basic instruments
+| Instrument | Measures | Connected | Unit |
+|---|---|---|---|
+| Ammeter | current | in **series** with the circuit | Ampere (A) |
+| Voltmeter | potential difference (voltage) | in **parallel** across two points | Volt (V) |
+| Wattmeter | electric power | current coil in series + potential/voltage coil in parallel | Watt (W) |
+
+```mermaid
+flowchart TD
+    A[Measuring Instruments] --> B[Ammeter: series, low resistance]
+    A --> C[Voltmeter: parallel, high resistance]
+    A --> D[Wattmeter: Current Coil + Potential Coil]
+```
+
+### Wattmeter working (dynamometer type)
+- A wattmeter has a **Current Coil (CC)**, in series with the load (carries load current), and a **Potential Coil (PC)**, in parallel with the load (proportional to load voltage). The interaction of their magnetic fields produces a **torque proportional to power (P = VI cos φ)**, moving the pointer.
+
+### Analog vs digital instruments
+| Aspect | Analog | Digital |
+|---|---|---|
+| Display | pointer + scale | numeric display |
+| Precision | lower | higher |
+| Extra features | none | data logging, communication interfaces |
+
+### Advantages / disadvantages
+- **Advantages**: give direct, real-time readings for troubleshooting and monitoring; digital versions add logging/precision.
+- **Disadvantages**: adding an ammeter/voltmeter into a circuit slightly changes the circuit itself (ammeter should have near-zero resistance, voltmeter near-infinite) — a non-ideal meter introduces measurement error.
+
+*Source (GfG): Wattmeter – Definition, Types, Working and Properties — https://www.geeksforgeeks.org/electronics-engineering/wattmeter/*
+
+## Renewable Energy & Solar PV Systems (0, 0)
+
+**Why it may come in exams:** renewable energy/solar is an increasingly common current-affairs-meets-technical topic in Bangladeshi government exams, and connects directly to the Diodes topic (a solar cell is a PN-junction device).
+
+### How a solar PV cell works
+- A **solar cell** is a **PN-junction diode** that generates current when light hits it. Photons striking the junction create **electron-hole pairs**; the junction's built-in field separates them, pushing electrons to the n-side and holes to the p-side, producing a voltage (**photovoltaic effect**).
+
+```mermaid
+flowchart LR
+    A[Sunlight Photons] --> B[PN Junction Solar Cell]
+    B --> C[DC Electricity]
+    C --> D[Charge Controller]
+    D --> E[Battery Bank]
+    C --> F[Inverter: DC to AC]
+    F --> G[AC Load / Grid]
+```
+
+### Main components of a solar PV system
+| Component | Role |
+|---|---|
+| Solar panel (PV module) | converts sunlight to DC electricity |
+| Charge controller | regulates battery charging, prevents overcharge |
+| Battery bank | stores excess energy for night/cloudy use |
+| Inverter | converts DC to AC for normal appliances/grid |
+
+### Types of solar energy technology
+| Type | Idea |
+|---|---|
+| Photovoltaic (PV) | direct sunlight → electricity via semiconductor cells |
+| Solar thermal | sunlight → heat (e.g. water heating) |
+| Concentrated Solar Power (CSP) | mirrors focus sunlight to heat fluid, drive a turbine; can store heat for later use |
+| Building-Integrated PV (BIPV) | PV panels built into roofs/walls/windows |
+
+### Advantages / disadvantages
+- **Advantages**: clean, renewable, no fuel cost, good for remote areas without grid access, low maintenance once installed.
+- **Disadvantages**: output depends on sunlight (intermittent — none at night, low on cloudy days), high upfront installation cost, needs batteries to store energy for low-sun periods.
+
+*Source (GfG): Solar Energy – Types, Working Principles and Block Diagram — https://www.geeksforgeeks.org/electrical-engineering/solar-energy/*
+
+## UPS, Inverters & Backup Power Systems (0, 0)
+
+**Why it may come in exams:** UPS/inverter is one of the most practical, everyday IT-office electrical devices, and a natural extension once DC/AC conversion basics (DAC/ADC, diodes/rectifiers) are already tested.
+
+### What is a UPS?
+- A **UPS (Uninterruptible Power Supply)** keeps connected equipment powered during a mains failure, using a battery plus an **inverter** to convert the battery's DC into usable AC — with no (or near-zero) break in supply.
+
+```mermaid
+flowchart LR
+    A[AC Mains] --> B[Rectifier: AC to DC]
+    B --> C[Battery: stores DC]
+    C --> D[Inverter: DC to AC]
+    D --> E[Load: e.g. Computer]
+    A -.bypass when mains OK.-> E
+```
+
+### Inverter output waveform types
+| Type | Waveform quality | Cost | Best for |
+|---|---|---|---|
+| Square wave | rough rectangular wave | cheapest | basic, non-sensitive loads |
+| Modified sine wave | stepped approximation of a sine wave | medium | most household appliances |
+| Pure sine wave | smooth, matches grid AC quality | most expensive | sensitive electronics, medical equipment |
+
+### Inverter classification by DC source connection
+| Type | Idea | Used for |
+|---|---|---|
+| Voltage Source Inverter (VSI) | DC source acts as constant voltage; output controlled by PWM | UPS, renewable energy, motor drives (most common) |
+| Current Source Inverter (CSI) | DC source acts as constant current (via inductor) | large industrial motor drives |
+
+### Advantages / disadvantages
+- **Advantages**: protects against data loss/equipment damage during power cuts, pure sine wave types are safe for all electronics.
+- **Disadvantages**: battery backup time is limited, batteries need periodic replacement/maintenance, pure sine wave UPS costs significantly more than square/modified-sine types.
+
+*Source (GfG): Types of Inverters — https://www.geeksforgeeks.org/electrical-engineering/types-of-inverters/*
