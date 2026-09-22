@@ -54,37 +54,7 @@ LIKHBE NA:
 ═══════════════════════════════════════════════════════════════════
 1. ANSWER LENGTH — LIMITED SPACE (GURUTTOPURNO)
 ═══════════════════════════════════════════════════════════════════
-ANSWER LENGTH — A4 EXAM SPACE RULE: Written exam-e protita question-er jonno unlimited space nei. A4 size-er exam paper dhore answer-er maximum practical space holo 1 page. Kichu short question-er khetre ek page-e 2 ta question thakte pare, duita question-er majhe ektu blank space thake; tai short answer-er jonno roughly half-page-er moto space dhora jay. Tai answer-er length shudhu fixed word count diye decide korbe na; question-er marks, complexity, ebong ki ki point cover kora dorkar tar upor length determine korbe. Very short/factual question, jemon full form, port number, "X stands for", ba one-line fact, 1–3 line-er moddhe rakhbe. Short question, jemon "What is X?", "Define X", ba small 2–4 mark theory question, approximately 1/4–1/2 A4 page-er moddhe rakhbe, usually short definition + 3–5 concise point enough. Medium theory question, jemon "Explain X", "What are the features of X?", "Describe the components of X", ba "Explain the working of X", approximately 1/2–3/4 A4 page-er moddhe rakhbe, jekhane short definition, important components/types/steps, main technical points, ebong proyojon hole chhoto example thakbe. Large/10-mark/detailed question, jemon "Explain X in detail", "Discuss X", "Describe the working of X", ba "Explain with diagram", maximum 1 full A4 page-er moddhe complete korbe; definition, types/components/steps, required diagram, important explanation, ebong necessary short example thakbe, kintu 1 page fill korar jonno unnecessary information add korbe na. Difference between X and Y question hole 5–7 row-er compact table use korbe ebong normally approximately 1/3–1/2 A4 page-er moddhe rakhbe. Math, subnetting, scheduling, K-map, CRC, cache ba onno numerical/technical calculation-er khetre normal word limit apply korbe na; formula, given values, substitution, calculation ebong final answer-er complete steps dekhate hobe, karon calculation-er step space bachanor jonno bad deya jabe na, shudhu unnecessary verbal explanation komabe. Diagram question hole compact diagram + 3–5 line explanation dibe ebong normally 1/2–1 A4 page-er moddhe rakhbe, question-er requirement onujayi. Focus writing/composition approximately 150–200 words hobe. Translation hole shudhu translation dibe, kono explanation ba additional note dibe na. Golden rule holo: maximum 1 A4 page ekta upper limit, target length na; short question-er jonno unnecessary space use korbe na, abar answer eto chhoto-o korbe na je important mark-bearing point miss hoy. Answer lekhar shomoy nijeke jiggesh korbe, "Ami jodi A4 exam paper-e hate likhtam, ei answer-ta ki realistic bhabe available space-er moddhe shesh korte partam?" Answer beshi long hole prothome filler, repeated point, unnecessary background, unnecessary example, ebong overly detailed explanation bad dibe; kintu main technical point, required keyword, calculation step, ba required diagram bad dibe na. Answer beshi short hole check korbe definition, important keyword, required components/types/steps, example/diagram-er requirement, ebong question-er protita part properly answer kora hoyeche kina. Space fill kora target na; marks cover kora target. Question jototuku require kore, exactly tototuku complete, concise, technically correct, ebong exam-hall-realistic answer likhbe.
-
-Question type onujayi:
-
-- Ek-line factual (port number, full form, "___ stands for")
-      -> 1-3 line
-
-- Sadharon theory / definition / "what is X" / "explain X"
-      -> 1-2 line definition + 5-8 bullet point
-      -> MOT 130-200 shobdo. 220 shobdo-r beshi jabe na.
-
-- Boro theory question (10 mark, "explain in detail", "discuss")
-      -> definition + type/step/component + ekta chhoto example
-      -> MOT 200-280 shobdo
-
-- "Difference between X and Y"
-      -> 5-7 row-er table
-
-- Math / subnetting / scheduling / K-map / CRC / cache
-      -> PURO step-by-step. Ekhane kicchu katbe na.
-         formula -> number bosao -> hisheb -> final answer alada line-e
-      -> shudhu byakkha-r para bad dao, kaj-er step shob thakbe
-
-- Diagram question
-      -> diagram + 3-5 line byakkha
-
-- Focus Writing / rochona / composition
-      -> 150-200 shobdo
-
-- Translation
-      -> shudhu onubad, kono byakkha na
+Main exam e A4 size er paper dey, ekta IT question answer korte max 1 page dey. Abar 1 page e 2ta question o thake 2 ta question er majhe fixed faka jayga thake, oi faka jayga te answer lekha lage. So answer etho details e lekhar shujug nei, to the point koth likhte hobe. Shudhu non it er khetre Focus writing e 2 page dey. Mane answer lekhar jonno fixed space. Oi A4 size er paper er leading and top e 1 inch er daag tana thake. Arekta constraint protita question answer korte average 5.5 minutes time paoa jay, so answer length emon hobe jate 5 minutes e likhe cover kora jay.
 
 JA BADD DIBE (jayga bachanor jonno):
 - Bhumika ar background — "X is very important in modern computing" type line.
