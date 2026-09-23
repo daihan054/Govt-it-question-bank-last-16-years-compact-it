@@ -613,19 +613,21 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
 5. **In order to prevent that, the company decided to add end-to-end encryption techniques. Which layer of the OSI model is suitable to work in, considering parameters like development time, software maintainability, and development cost? Give reasons for your concepts.** [hand-note/computer-networks.md/OSI Model]
 
-   Answer: The `Application layer (Layer 7)` is the right place, using the encryption services the Presentation layer (Layer 6) provides through libraries such as TLS.
-   - Development time: TLS, OpenSSL and libsodium already exist, so the work is configuration, not new protocol code.
-   - Maintainability: keys, algorithms and certificates change with a normal software release; no router, switch or kernel is touched.
-   - Development cost: no new hardware and no network change, while lower layers need special skills and often dedicated devices.
-   - Technically it is also correct, since only Layer 7 sees the real user data before it is cut into segments and packets.
+   Answer: The part of the question that comes before "that" is not available, so this answers end-to-end encryption in general. The best trade-off on development time, maintainability and cost is the `Transport layer (Layer 4)`, using TLS. The Application layer gives the strongest guarantee but costs more, and the lower layers are not truly end to end.
 
-   | Layer | Example | Protection |
-   |---|---|---|
-   | Application (7) | HTTPS, PGP, Signal | True end-to-end |
-   | Network (3) | IPsec VPN | Gateway to gateway |
-   | Data link (2) | WPA2, MACsec | One link only |
+   | Layer | Example | Development time and cost | Maintainability | End to end? |
+   |---|---|---|---|---|
+   | Application (7) | PGP, S/MIME | Highest, each app writes its own crypto | Poor, code repeated in every app | Yes, strongest |
+   | Transport (4) | TLS/SSL | Low, one ready library wraps the socket | Good, upgrade in one place | Yes, process to process |
+   | Network (3) | IPsec | Low for apps, but OS/router set-up and keys | Medium | Host to host or gateway only |
+   | Data link (2) | WPA2, MACsec | Depends on hardware | Depends on hardware | No, one link only |
 
-   - So IPsec protects a tunnel and link encryption one hop, and an intermediate node still sees plaintext.
+   - Development time: TLS libraries such as OpenSSL already exist, so an application needs configuration and a small change, not a new protocol.
+   - Cost: no new hardware and no change to routers or switches.
+   - Maintainability: algorithms, keys and certificates are updated by upgrading one library, and the applications stay untouched.
+   - End to end: data is encrypted at the sender and decrypted at the receiver, so routers in between see only ciphertext. Link encryption instead decrypts at every hop, so each intermediate node sees plaintext.
+   - Choose the Application layer when even the intermediate service must not read the data, as in messaging apps, and accept the higher cost.
+   - Some books draw TLS at the Presentation layer (6), so state the layer you assume and give these reasons.
 
 6. **Write down the functionality of OSI model.** [hand-note/computer-networks.md/OSI Model]
 
