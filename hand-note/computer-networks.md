@@ -598,6 +598,23 @@ At the **sender**, data goes **down** the stack and each layer adds its header: 
 - End-to-end encryption is typically at the Presentation (or Transport) layer.
 - Layer that links user-support and network-support layers = Transport (Layer 4).
 
+### Where should end-to-end encryption be placed? (exam favourite)
+
+**End-to-end encryption** means the data is encrypted at the sending host and decrypted only at the receiving host, so routers and switches in between see only ciphertext. **Link encryption** is different: it decrypts and re-encrypts at every hop, so the message is plaintext inside each intermediate node. The layer you choose decides the cost and effort:
+
+| Layer | Example | Development time and cost | Maintainability | Really end-to-end? |
+|---|---|---|---|---|
+| Application (7) | PGP, S/MIME, messaging-app encryption | Highest — each application writes its own crypto and key handling | Poor — the same crypto code is repeated in every app | Yes, strongest — only the two endpoints hold the keys |
+| Transport (4) — TLS/SSL | HTTPS | Low — one ready-made library wraps the socket, so each app needs a small change | Good — upgrade or fix the library in one place | Yes, process to process |
+| Network (3) — IPsec | VPN | Low for the app (transparent), but needs OS/router configuration and key setup | Medium — configuration per host or gateway | Host to host, or only gateway to gateway (tunnel) |
+| Data link (2) / Physical (1) | WPA2, MACsec | Depends on hardware | Depends on hardware | No — protects one link only |
+
+- For a company that wants end-to-end protection with low development time, low cost and easy maintenance, the usual answer is the **Transport layer (TLS)**. Choose the **Application layer** when even the intermediate service must not read the data (for example messaging apps), and accept the higher cost.
+- SSL/TLS is used between a browser and a server; IPsec is used between two routers (site-to-site VPN) or a firewall and a host (remote-access VPN).
+- Some books draw TLS at the Presentation layer (6) and others at the Transport layer (4), so state which layer you assume and give the reasons.
+
+*Source (GfG): What is E2EE (End to End Encryption)?, IP Security (IPSec), Difference between IPSec and SSL — https://www.geeksforgeeks.org/computer-networks/what-is-e2eeend-to-end-encryption/, https://www.geeksforgeeks.org/computer-networks/ip-security-ipsec/, https://www.geeksforgeeks.org/difference-between-ipsec-and-ssl/. The layer-by-layer cost and maintainability comparison is my own reasoning (not from GfG).*
+
 ```mermaid
 flowchart TD
   L7["7 Application"] --> L6["6 Presentation"]
