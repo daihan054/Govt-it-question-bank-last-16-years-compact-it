@@ -27,7 +27,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
 ## Data Structures (8)
 
-1. **In a B+ tree, each node can have a maximum of 4 child pointers (order m = 4). From height 0 to height 2 (where height 0 is the root), what is the maximum number of keys that can be stored across all nodes in the tree?**
+1. **In a B+ tree, each node can have a maximum of 4 child pointers (order m = 4). From height 0 to height 2 (where height 0 is the root), what is the maximum number of keys that can be stored across all nodes in the tree?** [hand-note/data-structure.md/B+ tree]
 
    Answer: In a B+ tree of order m a node holds at most m child pointers and m − 1 keys. With m = 4 a node holds 3 keys, and height h holds 4^h nodes.
    ```
@@ -38,7 +38,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    ```
    - Answer 63. Formula: m^(h+1) − 1 = 4³ − 1 = 63.
 
-2. **You have two stacks. Explain the logic required to implement a Queue (FIFO) using only these two stacks.**
+2. **You have two stacks. Explain the logic required to implement a Queue (FIFO) using only these two stacks.** [hand-note/data-structure.md/Queue]
 
    Answer: Pouring one stack into another reverses the order, which turns LIFO into FIFO. Use `inStack` for arrivals and `outStack` for departures.
    - enqueue(x): push x on `inStack`.
@@ -52,7 +52,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    ```
    - enqueue O(1); dequeue O(n) worst case but O(1) amortised.
 
-3. **Problem solved more efficiently in adjacency list representation then adjacency matrix representation and problem solved more effective in adjacency matrix adjacency list.**
+3. **Problem solved more efficiently in adjacency list representation then adjacency matrix representation and problem solved more effective in adjacency matrix adjacency list.** [hand-note/algorithm.md/Graph Representation]
 
    Answer: Both store the same graph but answer different questions cheaply.
 
@@ -66,7 +66,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - List wins for BFS, DFS, Dijkstra, topological sort, cycle detection and Kruskal's MST — all scan only real edges.
    - Matrix wins for repeated O(1) edge queries, Floyd-Warshall, and counting paths of length k by A^k.
 
-4. **Consider a hash table of size 13 strong entities with integer keys. Suppose the hash function is h(k) = k mod 13. Insert in the given order entries with keys 10, 3, 6, 16, 17, 19, 10, 3, 6, 16, 17, 19 into the hash table using linear probing to resolve collisions. Show all the work.**
+4. **Consider a hash table of size 13 strong entities with integer keys. Suppose the hash function is h(k) = k mod 13. Insert in the given order entries with keys 10, 3, 6, 16, 17, 19, 10, 3, 6, 16, 17, 19 into the hash table using linear probing to resolve collisions. Show all the work.** [hand-note/data-structure.md/Hashing]
 
    Answer: Slots 0 to 12; on a collision try (h(k) + i) mod 13. Homes: h(10)=10, h(3)=3, h(6)=6, h(16)=3, h(17)=4, h(19)=6.
 
@@ -84,7 +84,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Load factor 12/13 ≈ 0.92. Long probes show `primary clustering`.
    - Quadratic probing or double hashing avoids that clustering.
 
-5. **Given an adjacency list representation for a complete binary tree on 7 vertices, give the equivalent adjacency matrix representation. Assume that vertices are numbered from 1 to 7 as in a binary heap.**
+5. **Given an adjacency list representation for a complete binary tree on 7 vertices, give the equivalent adjacency matrix representation. Assume that vertices are numbered from 1 to 7 as in a binary heap.** [hand-note/algorithm.md/Graph Representation]
 
    Answer: Children of i are 2i and 2i + 1, giving edges (1,2) (1,3) (2,4) (2,5) (3,6) (3,7). List: 1→2,3; 2→1,4,5; 3→1,6,7; 4→2; 5→2; 6→3; 7→3.
    ```
@@ -99,7 +99,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    ```
    - Symmetric, zero diagonal; 12 ones for 6 edges in 49 cells — why a tree is kept as a list.
 
-6. **Linked list, doubly linked list and circular linked list explains with diagram.**
+6. **Linked list, doubly linked list and circular linked list explains with diagram.** [hand-note/data-structure.md/Linked List]
 
    Answer: A linked list keeps elements in separate nodes, each holding data and a pointer to the next, so insertion needs no shifting.
    ```
@@ -113,7 +113,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Circular: no NULL end, so traversal stops by watching for the head.
    - Uses: stack; browser back and forward, LRU cache; round-robin scheduling.
 
-7. **Difference between Stack and Queue. Write about 2 problems solved by stack and queue.**
+7. **Difference between Stack and Queue. Write about 2 problems solved by stack and queue.** [hand-note/data-structure.md/Stack]
 
    Answer: Both are linear structures, differing in which element leaves first.
 
@@ -129,7 +129,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Queue 1 — BFS: the queue holds the frontier, giving the shortest path in an unweighted graph.
    - Queue 2 — CPU and printer scheduling, in arrival order.
 
-8. **What is Hash function? Describe it.**
+8. **What is Hash function? Describe it.** [hand-note/data-structure.md/Hashing]
 
    Answer: A hash function turns a key of any size into a fixed-size integer used as an array index, so `index = h(key)`.
    - The position is computed, not searched, so operations take O(1) on average.
@@ -143,7 +143,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
 ## Programming & Problem Solving (8)
 
-1. **Draw or describe a Flowchart to determine the largest of three distinct numbers (A, B, C).**
+1. **Draw or describe a Flowchart to determine the largest of three distinct numbers (A, B, C).** [hand-note/c-programming.md/Algorithms, Flowcharts & Pseudocode]
 
    Answer: Compare A with B first, then compare the winner with C. Two comparisons are enough for three distinct numbers.
    ```mermaid
@@ -160,7 +160,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Oval is start and stop, parallelogram is input and output, diamond is a decision.
    - The numbers are distinct, so equality is not handled; otherwise use `>=`.
 
-2. **Write a function to find the smallest element from an array.**
+2. **Write a function to find the smallest element from an array.** [hand-note/c-programming.md/Arrays]
 
    Answer: Take the first element as the smallest, then scan the rest once and replace it whenever a smaller value appears.
    ```c
@@ -176,7 +176,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Starting from `a[0]` matters, since starting from 0 fails on all-negative data.
    - The caller must ensure n > 0.
 
-3. **Given two integers A and B as input, write a program to compute the least common multiple (LCM) of A and B.**
+3. **Given two integers A and B as input, write a program to compute the least common multiple (LCM) of A and B.** [hand-note/math.md/Number Theory — GCD & LCM]
 
    Answer: Use LCM(a, b) × GCD(a, b) = a × b, taking the GCD from the Euclidean algorithm.
    ```c
@@ -190,7 +190,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Time O(log(min(a, b))).
    - `(a / gcd) * b` is used instead of `(a * b) / gcd`, because a × b can overflow.
 
-4. **Write a code in C/C++ that will output the 2nd largest number. (If N ≥ 1)**
+4. **Write a code in C/C++ that will output the 2nd largest number. (If N ≥ 1)** [hand-note/c-programming.md/Arrays]
 
    Answer: Scan once keeping the largest and second largest so far, so no sorting is needed and the cost stays O(n).
    ```c
@@ -206,7 +206,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - The `a[i] != first` test stops a repeated maximum becoming the second largest.
    - If N = 1, or all values are equal, there is no second largest.
 
-5. **Write a Program Prime number print from 1 to n.**
+5. **Write a Program Prime number print from 1 to n.** [hand-note/math.md/Number Theory — Primes]
 
    Answer: A prime is greater than 1 with no divisor but 1 and itself. Testing divisors up to √i is enough, as a larger factor has a matching smaller one.
    ```c
@@ -221,7 +221,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - The loop starts at 2, since 1 is not prime, and `j * j <= i` avoids calling sqrt().
    - Time O(n√n); for large n the Sieve of Eratosthenes is better at O(n log log n).
 
-6. **Write a Program Floyd's triangle n=5:**
+6. **Write a Program Floyd's triangle n=5:** [hand-note/c-programming.md/Loops & Control Statements]
 
    Answer: The pattern asked for is the 0-1 triangle: row i holds i numbers, and a cell is 1 when (row + column) is even.
    ```c
@@ -238,7 +238,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    ```
    - Note: classic Floyd's triangle prints consecutive numbers (1 / 2 3 / 4 5 6); the question shows the 0-1 variant.
 
-7. **Write a C Program Find sum of the series:**
+7. **Write a C Program Find sum of the series:** [hand-note/c-programming.md/Loops & Control Statements]
 
    Answer: The differences are 1, 2, 3, 4 — the gap grows by one each time, so T(n) = 1 + n(n−1)/2.
    ```c
@@ -255,7 +255,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Check: T(5) = 1 + (5 × 4)/2 = 11, which matches.
    - Closed form: S(n) = n + (n³ − n)/6, so S(5) = 5 + 20 = 25.
 
-8. **Output find out from recursion:**
+8. **Output find out from recursion:** [hand-note/c-programming.md/Recursion + Operators]
 
    Answer: `printf("%d\n", x--)` prints x then decreases it, while `fun(--x)` decreases x first and then passes it, so x drops by 2 before each call.
    ```
@@ -273,7 +273,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
 ## Algorithms (7)
 
-1. **Compare BFS & DFS with examples.**
+1. **Compare BFS & DFS with examples.** [hand-note/algorithm.md/BFS & DFS]
 
    Answer: Both visit every vertex once. BFS walks all nodes on one level before the next using a queue; DFS goes deep along a branch before backtracking using a stack.
    ```
@@ -293,7 +293,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - BFS is used for shortest paths, bipartite checking and web crawling.
    - DFS is used for cycle detection, topological sort and maze backtracking.
 
-2. **Explain the time complexity of merge sort. Best, Average, Worst.**
+2. **Explain the time complexity of merge sort. Best, Average, Worst.** [hand-note/algorithm.md/Sorting Algorithms Overview]
 
    Answer: Merge sort splits the array in half, sorts each half recursively, then merges. Its recurrence is `T(n) = 2T(n/2) + O(n)`.
    ```
@@ -310,7 +310,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Space is O(n) for the temporary array, its main drawback against quick sort.
    - It is stable, and the usual choice for external sorting and linked lists.
 
-3. **Describe step-by-step how Binary Search locates a target value in a sorted array. Why does it fail if the array is unsorted?**
+3. **Describe step-by-step how Binary Search locates a target value in a sorted array. Why does it fail if the array is unsorted?** [hand-note/algorithm.md/Binary Search]
 
    Answer: Binary search halves the search space each time, comparing the target with the middle element and discarding the half that cannot hold it.
    - Set `low = 0`, `high = n − 1`, then `mid = low + (high − low)/2`.
@@ -325,7 +325,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Time O(log n), space O(1). `low + (high−low)/2` avoids integer overflow.
    - It fails when unsorted because the method assumes everything left of mid is smaller. Without that, discarding half can throw away the target — searching 16 in `16, 5, 8, 2, 12` moves right and never finds it.
 
-4. **Explain the logic of "Bubble Sort". Why is it considered inefficient for large datasets compared to Merge Sort?**
+4. **Explain the logic of "Bubble Sort". Why is it considered inefficient for large datasets compared to Merge Sort?** [hand-note/algorithm.md/Sorting Algorithms Overview]
 
    Answer: Bubble sort repeatedly swaps adjacent elements that are out of order, so each pass bubbles the largest remaining element to the end.
    - Compare arr[j] and arr[j+1]; swap if the left is larger; repeat to the end.
@@ -343,7 +343,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - For n = 1,000,000 that is about 10¹² operations against 2 × 10⁷ — some 50,000 times more work.
    - A swap also moves an element one position, while a merge moves it a long way at once.
 
-5. **How to Determine the weighted graph has negative cycle?**
+5. **How to Determine the weighted graph has negative cycle?** [hand-note/algorithm.md/Shortest Path]
 
    Answer: A negative cycle is a cycle whose weights total below zero, so going round again keeps lowering the cost and shortest paths stop being defined. Bellman-Ford detects it.
    - Set dist[source] = 0 and dist[v] = ∞, then relax every edge V − 1 times: if dist[u] + w < dist[v], update dist[v].
@@ -357,7 +357,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Floyd-Warshall is the alternative: any dist[i][i] < 0 means vertex i is on a negative cycle, at O(V³).
    - Dijkstra cannot be used, as it finalises a vertex on first visit and a negative edge can improve it later.
 
-6. **X is an integer stream of N numbers. You have to select 2 data P and Q such that A≤(P+Q)≤B. Write an algorithm / pseudocode / C program to find how many ways you can select P & The time complexity must be O(NlogN).**
+6. **X is an integer stream of N numbers. You have to select 2 data P and Q such that A≤(P+Q)≤B. Write an algorithm / pseudocode / C program to find how many ways you can select P & The time complexity must be O(NlogN).** [hand-note/algorithm.md/Two Pointer Technique]
 
    Answer: Checking every pair costs O(N²). Sort once, then two-pointer twice: pairs with sum ≤ B minus pairs with sum ≤ A − 1.
    ```
@@ -373,7 +373,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - X = 1,3,5,7 with A=6, B=10: 5 − 1 = 4 pairs — (1,5) (1,7) (3,5) (3,7).
    - Total O(N log N) for the sort plus O(N) per scan, with O(1) extra space.
 
-7. **Solve Fibonacci series using dynamic programming.**
+7. **Solve Fibonacci series using dynamic programming.** [hand-note/algorithm.md/Dynamic Programming]
 
    Answer: Plain recursion recomputes the same values — fib(5) calls fib(3) twice — costing O(2ⁿ). DP stores each result once and brings it to O(n).
    ```c
@@ -394,7 +394,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    * T1: Read(X), Write(X), Read(Y), Write(Y)
    * T2: Read(Y), Write(Y), Read(X), Write(X)
 
-   **Describe how the standard 2PL protocol treats these transactions. Contrast with Strict 2PL.**
+   **Describe how the standard 2PL protocol treats these transactions. Contrast with Strict 2PL.** [hand-note/database.md/Transactions & Concurrency Control]
 
    Answer: 2PL gives each transaction a growing phase that only takes locks and a shrinking phase that only releases them. It guarantees a conflict-serializable schedule.
    - T1 locks and writes X while T2 locks and writes Y; T1 then asks for Y and T2 for X, so both wait — a `deadlock`.
@@ -409,7 +409,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
    - Here the deadlock happens under both, since the conflict is in the lock order, not the release policy. Strict 2PL only removes the cascading rollback, which is why real systems use it.
 
-2. **You are designing a database for a Library. Explain the relationship between a "Book" table and a "Borrower" table. Is it 1-to-1, 1-to-Many, or Many-to-Many? Justify your answer.**
+2. **You are designing a database for a Library. Explain the relationship between a "Book" table and a "Borrower" table. Is it 1-to-1, 1-to-Many, or Many-to-Many? Justify your answer.** [hand-note/database.md/ER Diagram & Database Design]
 
    Answer: The relationship is `Many-to-Many (M:N)`.
    - One borrower borrows many books over time, and one book title is borrowed by many different borrowers one after another, so both sides are "many".
@@ -424,7 +424,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - So the M:N becomes two 1:M relations — Book to Borrows, and Borrower to Borrows.
    - If each physical copy is tracked, Book to Copy is 1:M and the loan is between Copy and Borrower, but over time it is still M:N.
 
-3. **Suppose that we have a relational database with the following tables. Underlined attributes represent primary keys:**
+3. **Suppose that we have a relational database with the following tables. Underlined attributes represent primary keys:** [hand-note/database.md/ER Diagram & Database Design]
 
    * Movies (mid, title, year)
    * People (pid, name)
@@ -441,7 +441,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - HasGenre(gid, mid) links a genre to a movie, keyed by (gid, mid), also many-to-many.
    - Both are junction tables, since a relational database cannot store M:N directly; each splits it into two one-to-many relations.
 
-4. **Write an SQL query to return the number of movies that are romantic comedies.**
+4. **Write an SQL query to return the number of movies that are romantic comedies.** [hand-note/database.md/SQL SELECT Queries]
 
    Answer: A romantic comedy carries both 'Romance' and 'Comedy', so the two genre rows must be grouped per movie and counted.
    ```sql
@@ -457,7 +457,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - `HAVING COUNT(DISTINCT g.genre) = 2` keeps only movies having both, not just one.
    - The outer COUNT(*) then counts those movies.
 
-5. **What is the full meaning of SQL? List of the aggregate function. Write SQL Query of a table and its output.**
+5. **What is the full meaning of SQL? List of the aggregate function. Write SQL Query of a table and its output.** [hand-note/database.md/SQL SELECT Queries]
 
    Answer: SQL stands for `Structured Query Language`, the standard language for storing, reading and managing data in a relational database.
    - Aggregate functions take many rows and return one value: COUNT(), SUM(), AVG(), MAX(), MIN().
@@ -474,7 +474,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    ```
    - WHERE filters rows before grouping and HAVING filters groups after aggregation, so an aggregate can never appear in WHERE.
 
-6. **Draw the ER diagram of the Library management system.**
+6. **Draw the ER diagram of the Library management system.** [hand-note/database.md/ER Diagram & Database Design]
 
    Answer: The entities are Member, Book, Author, Publisher and Staff. A loan is many-to-many between member and book, so it becomes its own table.
    ```mermaid
@@ -490,7 +490,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Book to Publisher is M:1; Book to Author is M:N, needing a Book_Author bridge table.
    - Loan to Fine is 1:0..1, as a fine exists only when a book returns late.
 
-7. **Discuss about different types of relations in DBMS.**
+7. **Discuss about different types of relations in DBMS.** [hand-note/database.md/ER Diagram & Database Design]
 
    Answer: A relationship shows how rows of one table link to rows of another, and its type is set by the cardinality of each side.
    - One-to-One (1:1) — one row in A matches exactly one in B, such as Employee and Passport, built with a UNIQUE foreign key.
@@ -502,7 +502,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
 ## Computer Networks (6)
 
-1. **Compare between TCP and UDP: their connection, reliability, speed. One real-life use case of UDP.**
+1. **Compare between TCP and UDP: their connection, reliability, speed. One real-life use case of UDP.** [hand-note/computer-networks.md/TCP & UDP]
 
    Answer: Both are transport layer protocols. TCP is connection-oriented and reliable, UDP is connectionless and fast.
 
@@ -519,7 +519,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    ```
    - Real-life UDP use: a live video call on Zoom or WhatsApp. Resending a lost packet is useless, since that moment of speech has already passed, and the delay would break the conversation.
 
-2. **Apply the concept of IP addressing and routing to explain how packets are delivered across networks using Open Shortest Path First (OSPF) at the network layer.**
+2. **Apply the concept of IP addressing and routing to explain how packets are delivered across networks using Open Shortest Path First (OSPF) at the network layer.** [hand-note/computer-networks.md/Routing & Routing Protocols]
 
    Answer: OSPF is a link-state interior gateway protocol. Every router learns the whole map, then computes shortest paths itself with Dijkstra's algorithm.
    - Routers exchange Hello packets, become neighbours, and form an adjacency through Down, Init, Two-Way, ExStart, Exchange, Loading and Full.
@@ -531,7 +531,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Source and destination IP never change — only the MAC addresses are rewritten and TTL drops by one.
    - Areas with area 0 as the backbone keep the database small; OSPF is classless and supports VLSM.
 
-3. **Explain the logic of a "Checksum". How is it used to verify data integrity during file transfer?**
+3. **Explain the logic of a "Checksum". How is it used to verify data integrity during file transfer?** [hand-note/computer-networks.md/Error Detection]
 
    Answer: A checksum is a small value computed from a block of data, sent with it, and recomputed by the receiver. A difference means the data changed.
    - Sender: split the data into k segments of m bits, add them with one's complement addition, wrap any carry back in, then take the one's complement of the sum.
@@ -544,7 +544,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Limit: two changes can cancel out during addition, so CRC is stronger for burst errors.
    - It is not a security control either, since an attacker can recompute it; only an HMAC or signature stops tampering.
 
-4. **CRC is a redundancy error technique used to determine the error. Suppose the original data is 11100 and the divisor is 1001.**
+4. **CRC is a redundancy error technique used to determine the error. Suppose the original data is 11100 and the divisor is 1001.** [hand-note/computer-networks.md/Error Detection]
 
    Answer: CRC divides the data by the divisor using modulo-2 division, which is XOR with no borrow, and the remainder becomes the CRC bits.
    - The divisor has 4 bits, so append 4 − 1 = 3 zeros: dividend = `11100000`.
@@ -559,7 +559,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - The receiver divides it by 1001 again; remainder 000 means accepted, non-zero means reject and resend.
    - CRC bits are always one fewer than the divisor bits. Used in Ethernet, HDLC and USB.
 
-5. **In order to prevent that, the company decided to add end-to-end encryption techniques. Which layer of the OSI model is suitable to work in, considering parameters like development time, software maintainability, and development cost? Give reasons for your concepts.**
+5. **In order to prevent that, the company decided to add end-to-end encryption techniques. Which layer of the OSI model is suitable to work in, considering parameters like development time, software maintainability, and development cost? Give reasons for your concepts.** [hand-note/computer-networks.md/OSI Model]
 
    Answer: The `Application layer (Layer 7)` is the right place, using the encryption services the Presentation layer (Layer 6) provides through libraries such as TLS.
    - Development time: TLS, OpenSSL and libsodium already exist, so the work is configuration, not new protocol code.
@@ -575,7 +575,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
    - So IPsec protects a tunnel and link encryption one hop, and an intermediate node still sees plaintext.
 
-6. **Write down the functionality of OSI model.**
+6. **Write down the functionality of OSI model.** [hand-note/computer-networks.md/OSI Model]
 
    Answer: OSI is a seven-layer ISO reference model describing how data moves between two computers, each layer doing one job for the layer above.
    ```
@@ -595,7 +595,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
 ## Computer Network Security (5)
 
-1. **Attacker steals private key of website that uses transport layer security and remains undetected. What can be done with a private key?**
+1. **Attacker steals private key of website that uses transport layer security and remains undetected. What can be done with a private key?** [hand-note/computer-network-security.md/SSL-TLS]
 
    Answer: The private key proves the server's identity, and in older TLS setups it also protects the session keys.
    - Impersonate the website — present the real certificate, pass the handshake, and show a valid padlock.
@@ -607,7 +607,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Response: revoke the certificate through the CA so it appears in the CRL and OCSP.
    - Then issue a new key pair and certificate, rotate other credentials, and keep future keys in an HSM.
 
-2. **A & B two frames in a browser loaded from different origins. Why is it a reasonable security policy to allow A to navigate B to another origin based only on whether the display area of A contains dis-pare of B and A has the control over area.**
+2. **A & B two frames in a browser loaded from different origins. Why is it a reasonable security policy to allow A to navigate B to another origin based only on whether the display area of A contains dis-pare of B and A has the control over area.** [hand-note/web-technology.md/Web Security & Same-Origin Policy]
 
    Answer: The rule is reasonable because it gives A no power it did not already hold.
    - A frame already controls every pixel inside its own display area.
@@ -617,7 +617,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - The containment condition is necessary: if B sits outside A's area, A does not own those pixels, and navigating B there would let a malicious page replace another site's content — the frame navigation attack used for phishing.
    - Browsers settled on the descendant policy, where a frame may navigate only its descendants. It is the least restrictive rule that still respects `pixel delegation`.
 
-3. **Describe a man-in-the-middle attack on the Diffie-Hellman key exchange protocol in which the adversary generates two public key pairs for the attack.**
+3. **Describe a man-in-the-middle attack on the Diffie-Hellman key exchange protocol in which the adversary generates two public key pairs for the attack.** [hand-note/computer-network-security.md/Public-Key Cryptography]
 
    Answer: Diffie-Hellman agrees a shared secret over an open channel but never proves who is at the other end, and that gap is the attack.
    - Normally Alice sends A = g^a mod p, Bob sends B = g^b mod p, and both compute g^(ab) mod p.
@@ -631,7 +631,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - The root cause is the lack of authentication — a received g^x carries no proof of sender.
    - The fix is to sign the DH values with a certificate-backed signature, as TLS does.
 
-4. **Preserving confidentiality, integrity, and availability of data is a restatement of the concern over falsification, masquerade, and denial of service. Explain how the first three concepts relate to the last four.**
+4. **Preserving confidentiality, integrity, and availability of data is a restatement of the concern over falsification, masquerade, and denial of service. Explain how the first three concepts relate to the last four.** [hand-note/computer-network-security.md/CIA Triad]
 
    Answer: The CIA triad states what must be protected; the threat terms name what happens when each fails. The fourth threat is `disclosure`, matching confidentiality.
 
@@ -647,7 +647,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Availability fails as denial of service — a DoS or DDoS attack. Redundancy, backups and rate limiting preserve it.
    - Masquerade cuts across all three: an attacker who impersonates a user inherits that identity's rights and can then read secrets, change records or lock others out — which is why authentication underpins the triad.
 
-5. **Difference between spoofing and sniffing.**
+5. **Difference between spoofing and sniffing.** [hand-note/computer-network-security.md/Network Attacks]
 
    Answer: Sniffing is passive — the attacker only listens. Spoofing is active — the attacker pretends to be someone else.
 
@@ -665,7 +665,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
 ## AI & Machine Learning (3)
 
-1. **Suppose your dataset has missing values and noise. How would you preprocess it?**
+1. **Suppose your dataset has missing values and noise. How would you preprocess it?** [hand-note/ai-and-ml.md/Feature Engineering & Data Preprocessing]
 
    Answer: Preprocessing comes before training, because a model learns whatever is wrong in the data.
    - Check why values are missing: MCAR is random and safe to fill, MAR depends on other columns, MNAR depends on the missing value itself.
@@ -677,7 +677,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Remove duplicate rows and fix labels such as "Dhaka", "dhaka" and "DHK".
    - Finally encode categories, scale numbers, then split; fit the imputer and scaler on the training set only, or information leaks.
 
-2. **Construct a logical argument explaining why a heuristic (like A search) can be faster than a blind search (like BFS), even if it doesn't guarantee the absolute shortest path in all cases.**
+2. **Construct a logical argument explaining why a heuristic (like A search) can be faster than a blind search (like BFS), even if it doesn't guarantee the absolute shortest path in all cases.** [hand-note/ai-and-ml.md/AI Search & Game Playing]
 
    Answer: A blind search does not know where the goal is, so it expands nodes equally in every direction; a heuristic search spends its effort towards the goal.
    - BFS expands every node at depth d before any at depth d + 1, which is O(b^d) nodes — a full circle around the start.
@@ -687,7 +687,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - If h overestimates, A* runs faster still but may miss the shortest path; greedy best-first, using h alone, is the extreme case.
    - For route planning and games a good path in milliseconds beats a guaranteed shortest path in minutes.
 
-3. **Compare and contrast the three fundamental paradigms of Machine Learning: Supervised Learning, Unsupervised Learning, and Reinforcement Learning.**
+3. **Compare and contrast the three fundamental paradigms of Machine Learning: Supervised Learning, Unsupervised Learning, and Reinforcement Learning.** [hand-note/ai-and-ml.md/Supervised, Unsupervised & Reinforcement Learning]
 
    Answer: The three differ in what data they learn from and what signal tells them whether they are right.
 
@@ -706,7 +706,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
 ## Software Engineering (2)
 
-1. **Assume a banking application wants to add a fingerprint system for their App. Write one functional requirement and one security requirement.**
+1. **Assume a banking application wants to add a fingerprint system for their App. Write one functional requirement and one security requirement.** [hand-note/software-engineering.md/Software Requirements Engineering]
 
    Answer: A functional requirement says what the system must do; a security requirement is non-functional and says how it must protect itself.
    - FR-01: The app shall let a registered customer log in with a fingerprint stored on the device, opening the dashboard within 3 seconds of a match. After 3 failed attempts it shall fall back to PIN and lock fingerprint login for 30 minutes.
@@ -715,7 +715,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - The security one states a control, not a feature, and follows the rule that biometric data never leaves the device.
    - A vague line such as "the app should be secure" cannot be tested and earns no marks.
 
-2. **What is Version Control (e.g., Git)? Explain the specific difference between "Committing" code and "Pushing" code.**
+2. **What is Version Control (e.g., Git)? Explain the specific difference between "Committing" code and "Pushing" code.** [hand-note/software-engineering.md/Version Control]
 
    Answer: A version control system records every change to a set of files, so any old version can be restored and many people can work together without overwriting each other.
    - It gives a full history of who changed what, the ability to return to any version, and branching.
@@ -736,7 +736,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
 ## Object-Oriented Programming (2)
 
-1. **Explain the concept of Inheritance in Object-Oriented Programming. Name and briefly describe three common types of inheritance used in OOP.**
+1. **Explain the concept of Inheritance in Object-Oriented Programming. Name and briefly describe three common types of inheritance used in OOP.** [hand-note/oop.md/Inheritance]
 
    Answer: Inheritance lets a new class take the properties and methods of an existing one, modelling an is-a relationship since a Car is a Vehicle.
    - It gives code reuse, since common code sits once in the parent, and extensibility, since a child adds members without touching the parent.
@@ -750,7 +750,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Hierarchical — several children from one parent, each adding its own behaviour.
    - Multiple inheritance is allowed in C++ but not with Java classes, because of the diamond problem; Java uses interfaces.
 
-2. **What is Polymorphism? Discuss about different types of Polymorphism with example?**
+2. **What is Polymorphism? Discuss about different types of Polymorphism with example?** [hand-note/oop.md/Polymorphism]
 
    Answer: Polymorphism means "many forms" — one entity behaving differently by object or by arguments. It is one of the four pillars of OOP.
    - Compile-time (static) polymorphism comes from method overloading, where methods share a name but differ in parameters, and the compiler picks one. This is early binding.
@@ -766,7 +766,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
 ## Digital Logic Design (1)
 
-1. **What is a Universal Gate? Prove that the NAND Gate is a Universal Gate.**
+1. **What is a Universal Gate? Prove that the NAND Gate is a Universal Gate.** [hand-note/dld.md/Logic Gates & Universal Gates]
 
    Answer: A universal gate can build every other logic gate on its own. NAND and NOR are the two universal gates, and a whole circuit made of one gate type is cheaper to manufacture.
    - NAND output is 0 only when both inputs are 1, and 1 in the other three cases.
@@ -782,7 +782,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
 ## Operating System (1)
 
-1. **What is Multithreading programming? Why is multithreading used in programming?**
+1. **What is Multithreading programming? Why is multithreading used in programming?** [hand-note/operating-system.md/Multithreading]
 
    Answer: A thread is the smallest unit of execution inside a process, often called a lightweight process. Multithreading runs several threads in one process; they share its code, data and files, while each keeps its own stack, registers and program counter.
    - Responsiveness — a long job runs in the background while the interface keeps answering the user.
