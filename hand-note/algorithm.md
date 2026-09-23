@@ -40,6 +40,7 @@ Source: `all-previous-year-answer/written-answers/algorithm.md` and `all-previou
 8. [String Matching (Naive & KMP)](#string-matching-naive--kmp-0-0)
 9. [Branch and Bound](#branch-and-bound-0-0)
 10. [Floyd–Warshall & Johnson (All-Pairs Shortest Path)](#floydwarshall--johnson-all-pairs-shortest-path-0-0)
+11. [Two Pointer Technique](#two-pointer-technique-0-0)
 
 ---
 
@@ -2206,3 +2207,61 @@ flowchart TD
 Try each vertex as a "stop-over" and keep any shorter route.
 
 *Source (GfG): shortest-path-algorithms-a-complete-guide — https://www.geeksforgeeks.org/dsa/shortest-path-algorithms-a-complete-guide/. The 3-vertex example and negative-cycle check are (not from GfG).*
+
+## Two Pointer Technique (0, 0)
+
+### What is the Two Pointer technique?
+A technique that uses **two index variables ("pointers")** to scan through an array, list or string — instead of one — so that many problems that would naturally need a **nested loop (O(n²))** can be solved in a **single pass (O(n))** after the data is sorted.
+
+### Two main patterns
+```
+Opposite-direction pointers  : one pointer starts at the LEFT end, the
+    other at the RIGHT end, and they move towards each other
+    -> used for problems like "find a pair with a given sum" in a
+    SORTED array
+Same-direction pointers        : both pointers start together (or nearby)
+    and move FORWARD, one usually leading the other
+    -> used for sliding-window-style problems (longest substring, etc.)
+```
+
+### Opposite-direction example: pairs with sum in a range [A, B]
+Given a sorted array, count how many pairs `(i, j)` have `A ≤ X[i] + X[j] ≤ B`. A brute-force check of every pair costs O(N²). The two-pointer trick brings it to **O(N log N)** (dominated by the initial sort):
+```
+sort the array first                                  — O(N log N)
+
+atMost(limit):                     // count pairs with sum <= limit
+    count = 0; i = 0; j = N - 1
+    while i < j:
+        if X[i] + X[j] <= limit:
+            count += (j - i)   // X[i] paired with EVERY element up to j
+                                // all also satisfy the sum, since sorted
+            i += 1
+        else:
+            j -= 1
+    return count
+
+answer = atMost(B) - atMost(A - 1)     // pairs with sum <= B, minus
+                                        // pairs with sum <= A-1
+```
+**Why `count += (j - i)` is valid:** because the array is sorted, if `X[i] + X[j] <= limit`, then `X[i]` paired with *any* element between `i+1` and `j` also sums to no more than `limit` (they're all ≤ `X[j]`) — so all `(j - i)` of those pairs can be counted at once, without checking each one individually.
+```
+Example: X = [1, 3, 5, 7], A = 6, B = 10
+atMost(10): pairs summing <= 10 -> (1,3)(1,5)(1,7)(3,5)(3,7) = 5
+atMost(5):  pairs summing <= 5  -> (1,3) = 1
+answer = 5 - 1 = 4 pairs: (1,5) (1,7) (3,5) (3,7)
+```
+
+### Why it beats the nested-loop approach
+A nested loop checks every one of the `N(N-1)/2` pairs individually — O(N²). The two-pointer sweep only ever moves `i` forward or `j` backward, so together they take at most `N` steps total across the whole pass — O(N) after the O(N log N) sort, so the *overall* complexity is **O(N log N)**, dominated by sorting rather than by the pair-scanning itself.
+
+### Other classic two-pointer problems
+Two Sum in a sorted array, Three Sum / Four Sum (fix one or two elements, two-pointer the rest), Trapping Rain Water, removing duplicates from a sorted array in place, checking if a string is a palindrome.
+
+```mermaid
+flowchart LR
+    L["left pointer i"] -->|"sum too small: i++"| M["move toward right"]
+    R["right pointer j"] -->|"sum too large: j--"| N["move toward left"]
+```
+When the current pair's sum is too small, only moving `i` right can increase it (since the array is sorted); when too large, only moving `j` left can decrease it — this is exactly what lets both pointers together sweep the whole array in one linear pass.
+
+*Source (GfG): Two Pointers Technique, When should I use two pointer approach? — https://www.geeksforgeeks.org/dsa/two-pointers-technique/, https://www.geeksforgeeks.org/dsa/when-should-i-use-two-pointer-approach/. The A≤(P+Q)≤B worked example and its `atMost(B) - atMost(A-1)` trick are my own working (not from GfG), applying the general GfG technique to this specific exam question.*
