@@ -2,9 +2,10 @@
 
 **ভিত্তি:** [`all-previous-year-question/`](../../all-previous-year-question/)-এর ৫০টি `.md` ফাইল সম্পূর্ণ পড়া হয়েছে — ৫,৯১০টি প্রশ্ন, ৩৫০টি আলাদা পরীক্ষা, ২০১১–২০২৬। লিখিত অংশে ৩,১৬৮টি প্রশ্ন (IT ২,৬২৩ + General ৫৪৫)। বাংলাদেশ ব্যাংকের ১১টি পরীক্ষার **১৩৪টি লিখিত রেকর্ড**।
 
-**দুইটা মূল রেফারেন্স প্রশ্নপত্র:**
+**তিনটা মূল রেফারেন্স প্রশ্নপত্র:**
 1. `Bangladesh Bank Assistant Director (ICT) 07.02.2025 (ET: DU)` — মার্জ হওয়া পদের একমাত্র পরীক্ষা, **১১টি লিখিত প্রশ্ন**।
 2. `Bangladesh Bank Senior Officer (IT), Grade-9 2024` — **২৪টি প্রশ্ন**, যার **২২-এর মধ্যে ২০টি** `SO IT 25-07-2026`-এ হুবহু পুনর্ব্যবহৃত হয়েছে।
+3. `Rupali Bank Limited Assistant Network Engineer (ANE) 2021 (ET: CTI)` — **১৩টি লিখিত প্রশ্ন**, ভাণ্ডারে CTI-র একমাত্র পরীক্ষা। **২০২৬-এর প্রশ্নকর্তা CTI হতে পারে ধরে এই শিটটা আপডেট করা হয়েছে** — নিচের "CTI ফ্যাক্টর" অংশ দেখুন।
 
 **মার্ক ডিস্ট্রিবিউশন:** লিখিত ২ ঘণ্টায় ২০০ = **IT ১৫০ + Math ২০ + English ৩০**। MCQ পাশ না করলে খাতা দেখা হয় না; লিখিত + ভাইভাই চূড়ান্ত নির্বাচন ঠিক করে।
 
@@ -18,7 +19,46 @@
 | ★★ | আছে, কিন্তু ঘনত্ব কম |
 | ★ | বিরল — সময় থাকলে দেখবেন |
 
-`AD'25` = BB Assistant Director (ICT) 07.02.2025 · `SO'24` = BB Senior Officer (IT) Grade-9 2024 · `(১০৯)` = ঐ সাবটপিকে মোট প্রশ্ন
+`AD'25` = BB Assistant Director (ICT) 07.02.2025 · `SO'24` = BB Senior Officer (IT) Grade-9 2024 · `CTI'21` = Rupali Bank ANE 2021 (ET: CTI) · `(১০৯)` = ঐ সাবটপিকে মোট প্রশ্ন
+
+**CTI-র নিয়ম:** যে সাবটপিকে `CTI'21` লেখা আছে, তার স্টার আগের চেয়ে এক ধাপ উপরে তোলা হয়েছে (সর্বোচ্চ ★★★★★)। কারণ ২০২৬-এর প্রশ্নকর্তা CTI হলে ওরা যে ধাঁচের প্রশ্ন আগে করেছে, সেই ধাঁচ আবার আসার সম্ভাবনা বেশি।
+
+---
+
+## CTI ফ্যাক্টর — প্রশ্নকর্তা CTI হলে কী বদলায়
+
+**আগে সৎ কথাটা:** CTI-র ডেটা মাত্র **একটা পরীক্ষা, ১৩টা প্রশ্ন**, আর সেটা Network Engineer পদের। এটা ধাঁচের ইঙ্গিত, প্রমাণ নয়। তাই BB-র নিজের প্যাটার্ন (AD'25, SO'24-এর পুনরাবৃত্তি) বাদ দেওয়া হয়নি — CTI-র ইঙ্গিত তার **ওপর** বসানো হয়েছে। MCQ-তে CTI-র কোনো রেকর্ড নেই।
+
+### CTI'21-এর ১৩টা প্রশ্ন, এই শিটের কোন সাবটপিকে পড়ে
+
+| # | CTI'21-এর প্রশ্ন | ধরন | এই শিটের সাবটপিক | স্টার পরিবর্তন |
+|---|---|---|---|---|
+| ১ | IPv4 string দিলে তার class দেখানোর C/C++/Java কোড | কোড লেখা | C — String Manipulation / Basic Programs | ★★★ → ★★★★ |
+| ২ | বাংলা রচনা: স্বল্পোন্নত থেকে উন্নয়নশীল দেশে বাংলাদেশের যাত্রা | রচনা | বাংলা — Focus Writing | ★★★ → ★★★★ |
+| ৩ | English: Confront the Rumors of Social Media | রচনা | ইংরেজি — Focus Writing | আগে থেকেই ★★★★★ |
+| ৪ | Disk pack (16 surface, 128 track, 256 sector, 512 B): capacity, formatted space, transfer rate | হিসাব | Microprocessor — Secondary Storage | ★★★ → ★★★★ |
+| ৫ | FCFS / Preemptive SJF / Round Robin (quantum 3) — average waiting time | হিসাব + Gantt | OS — CPU Scheduling | আগে থেকেই ★★★★★ |
+| ৬ | Preorder + Inorder থেকে binary tree আঁকা, `sumNodes(Node* root)` লেখা | আঁকা + কোড | Data Structure — Tree | আগে থেকেই ★★★★★ |
+| ৭ | VLSM: 192.168.0.0/20, ৪ বিভাগ (2000/1000/6000/8000 host), প্রথম-শেষ IP, mask | হিসাব | Networks — Subnetting | আগে থেকেই ★★★★★ |
+| ৮ | 5G-র অসুবিধা (খরচ, ব্যাটারি, অবকাঠামো) | তত্ত্ব | Networks — Wireless & IoT | ★★ → ★★★ |
+| ৯ | TDM channel-এ ২টা ফাইল (৫০০০০০ bit) পাঠাতে সময় | হিসাব | Networks — Multiplexing & Bandwidth | ★★★★ → ★★★★★ |
+| ১০ | Employee/Leave/Holiday টেবিল: mapping cardinality, leave count query, HR-এ ৫+ ছুটির query | SQL + তত্ত্ব | Database — SQL Queries + Relational Model | Relational Model ★★★ → ★★★★ |
+| ১১ | ফুটবল গেমের ER diagram আঁকা | আঁকা | Database — ER Diagram | ★★★★ → ★★★★★ |
+| ১২ | ঐ ER diagram থেকে টেবিলে রূপান্তর | আঁকা | Database — ER Diagram | (১১-এর সাথে) |
+| ১৩ | 7-segment display, 2-to-4 line decoder/de-multiplexer সার্কিট | সার্কিট আঁকা | DLD — Combinational Circuits | ★★★★ → ★★★★★ |
+
+### CTI-র প্রশ্নের ধাঁচ (শিক্ষক হিসেবে যা দেখছি)
+
+1. **প্রায় সবই "করো", "লেখো" নয়।** ১৩টার মধ্যে সংজ্ঞা/পার্থক্য ধাঁচের তত্ত্ব মাত্র **১টা** (5G)। বাকি ২টা রচনা আর **১০টা হিসাব, আঁকা, কোড বা query**। BB-র নিজের প্যাটার্নেও (AD'25) এটা মেলে — Banker's, normalization, firewall ডায়াগ্রাম, truth table, heap — সবই "করে দেখাও"।
+2. **দৃশ্যপট দেওয়া থাকে, সংখ্যা দেওয়া থাকে।** একটা IP block, একটা টেবিল, একটা disk-এর মাপ। মুখস্থ উত্তর চলে না; প্রক্রিয়াটা হাতে করে অভ্যাস করতে হয়।
+3. **বেশিরভাগ প্রশ্ন ভেঙে (i)(ii)(iii) বা (a)(b)(c) হয়** (OS, Disk, Database, ER)। এক ধাপ ভুল হলে পরের ধাপে carry হয়, তাই পার্শিয়াল মার্কের জন্য প্রতিটা ধাপ আলাদা করে লিখতে হবে।
+4. **প্রায় সব IT বিষয় থেকে ১টা করে, Networks আর Database থেকে বেশি।** ১১টা IT সারির মধ্যে Networks ৩টা (VLSM, 5G, TDM), Database ৩টা (SQL, ER, ER→টেবিল), বাকি ৫টা আলাদা ৫ বিষয় (C, Microprocessor, OS, Data Structure, DLD)। মানে **একটা বিষয় পুরোপুরি বাদ দেওয়া ঝুঁকির**।
+5. **কোড কাগজে লিখতে হয়।** IPv4 class আর `sumNodes` — দুটোই "syntax ঠিক আছে কি না compiler দেখে দেবে না" ধরনের। হাতে লেখা অভ্যাস দরকার।
+6. **এই পত্রে Security, Software Engineering, OOP, Algorithm, Cloud, Web-এর কোনো প্রশ্ন নেই।** কিন্তু ১৩টা প্রশ্নের একটা পত্র থেকে "আসবে না" বলা যায় না। এগুলো BB-র নিজের প্যাটার্নে ★★★★★ (Firewall/DMZ, Hashing vs Encryption, Testing), তাই আমার পরামর্শ: **এগুলো ছাড়বেন না, শুধু CTI-র হিসাব-ধাঁচের বিষয়গুলোর পরে রাখুন।**
+
+### একটা সতর্কতা — CTI-র VLSM প্রশ্নে একটা ফাঁদ আছে
+
+প্রশ্নে `192.168.0.0/20` দেওয়া, কিন্তু চার বিভাগের মোট প্রয়োজন **৮১৯২ + ৮১৯২ + ২০৪৮ + ১০২৪ = ১৯,৪৫৬ address**, আর /20 ব্লকে আছে মাত্র **৪০৯৬**। মানে দেওয়া ব্লকে প্রশ্নটাই মেলে না। পরীক্ষায় এমন হলে: প্রথমেই লিখুন "/20-তে ২^১২ = ৪০৯৬ address, লাগবে ১৯,৪৫৬ — তাই ন্যূনতম /17 লাগবে", তারপর /17 ধরে বড় ব্লক আগে বসিয়ে হিসাব করুন। এই যাচাই-করা ধাপটার জন্যই নম্বর আছে। বিস্তারিত উত্তর: `all-previous-year-answer/written-answers/computer-networks.md` (প্রশ্ন ৫৫)।
 
 ---
 
@@ -26,11 +66,11 @@
 
 | Topic | ★ | Subtopic | ★ | প্রমাণ |
 |---|---|---|---|---|
-| **Computer Networks** | ★★★★★ | Subnetting & IP Addressing — network/broadcast/mask/usable range, VLSM | ★★★★★ | **(১০৯) পুরো ভাণ্ডারের সর্ববৃহৎ** · SO'24 → '২৬ · BB AME'17 · এক প্রশ্ন ৪ পরীক্ষায় |
+| **Computer Networks** | ★★★★★ | Subnetting & IP Addressing — network/broadcast/mask/usable range, VLSM | ★★★★★ | **(১০৯) পুরো ভাণ্ডারের সর্ববৃহৎ** · SO'24 → '২৬ · **CTI'21** (VLSM, ৪ বিভাগ) · BB AME'17 · এক প্রশ্ন ৪ পরীক্ষায় |
 | | | Email Architecture — SMTP/POP3/IMAP, mail-এর ধাপ | ★★★★★ | **AD'25** · (১০) · BB AME'17 |
 | | | Error Detection & Data Communication — total latency, CRC, throughput | ★★★★★ | **AD'25** (latency) · (১৪) · BB AME'23 |
 | | | OSI & TCP/IP Reference Model — layer/function/protocol/device টেবিল | ★★★★★ | (৫২) · BB AP'23 · BB AP'19 |
-| | | Multiplexing & Bandwidth — TDM/FDM/WDM, guard band | ★★★★ | (১৮) · **SO'24 → '২৬** · TDMA math ৩ পরীক্ষায় |
+| | | Multiplexing & Bandwidth — TDM/FDM/WDM, guard band | ★★★★★ | (১৮) · **SO'24 → '২৬** · **CTI'21** (TDM-এ ফাইল পাঠানোর সময়) · TDMA math ৩ পরীক্ষায় |
 | | | Transport Layer (TCP & UDP) — ৩-way handshake | ★★★★ | (১৭) · BB'20 · ৩ পরীক্ষায় হুবহু |
 | | | Data Rate & Channel Capacity — Nyquist, Shannon, SNR | ★★★★ | (১৬) · BB AME'23 ×২ |
 | | | Application Layer (DNS, DHCP, HTTPS) — troubleshooting | ★★★★ | (২২) · BB AME'17 |
@@ -46,19 +86,19 @@
 | | | Routing Protocols — static/dynamic, distance vector vs link state, OSPF/BGP | ★★★ | (১৮) |
 | | | Communication System & Transmission Modes — simplex/half/full duplex | ★★★ | (১৭) |
 | | | Digital Modulation — BPSK/QPSK/QAM constellation | ★★ | (১০) |
-| | | Wireless & IoT — Wi-Fi/WiMAX/LTE/5G | ★★ | (১৯) |
+| | | Wireless & IoT — Wi-Fi/WiMAX/LTE/5G — সুবিধা-অসুবিধা | ★★★ | (১৯) · **CTI'21** (5G-র অসুবিধা) |
 | | | PCM & Signal Processing | ★★ | (৬) |
 | | | Well-Known Port Numbers | ★★ | (৬) · ৩ পরীক্ষায় হুবহু |
 | | | Switching (circuit vs packet) · WAN (SONET/ATM/WDM) · Fragmentation · Satellite · CDMA · Line coding · ARP · VLAN · VRRP | ★★ | প্রত্যেকটি (১)–(৫) |
-| **Database** | ★★★★★ | SQL Queries — GROUP BY aggregation, join, গড়ের বেশি, n-তম সর্বোচ্চ | ★★★★★ | **(৮৭)** · **SO'24 → '২৬** · BB AP'23 · BB AP'16 · BB'20 |
+| **Database** | ★★★★★ | SQL Queries — GROUP BY aggregation, join, গড়ের বেশি, n-তম সর্বোচ্চ | ★★★★★ | **(৮৭)** · **SO'24 → '২৬** · **CTI'21** (leave count, HAVING ≥ ৫) · BB AP'23 · BB AP'16 · BB'20 |
 | | | Normalization & Database Design — ব্যাংক schema, 1NF→BCNF | ★★★★★ | **AD'25** · (২১) |
 | | | Keys in DBMS — primary/candidate/super/foreign | ★★★★★ | (৩৪) · BB AP'23 · BB AP'16 |
-| | | ER Diagram & Database Design — দৃশ্যপট → ERD → টেবিল | ★★★★ | (২৫) · ২ পরীক্ষায় হুবহু |
+| | | ER Diagram & Database Design — দৃশ্যপট → ERD → টেবিল | ★★★★★ | (২৫) · **CTI'21** (ফুটবল ERD + টেবিলে রূপান্তর, ২ ধাপ) · ২ পরীক্ষায় হুবহু |
 | | | Transaction Management & ACID | ★★★★ | (১৪) |
 | | | SQL Commands (DDL/DML/DCL/TCL) | ★★★★ | (১৮) · **BB Recruitment Test'20** |
 | | | Indexing & Query Optimization (B-Tree, B+ Tree) | ★★★ | (১০) |
 | | | DBMS Architecture & Features — 3-tier, DBA-র কাজ, view | ★★★ | (২৬) · BB AP'19 |
-| | | Relational Data Model — weak entity, cardinality, integrity | ★★★ | (১৪) · BB AP'16 |
+| | | Relational Data Model — weak entity, cardinality, integrity | ★★★★ | (১৪) · **CTI'21** (mapping cardinality) · BB AP'16 |
 | | | Database Backup & Disaster Recovery — incremental vs differential | ★★★ | (৮) |
 | | | Data Warehousing, Data Mining & BI | ★★★ | (৯) |
 | | | PL/SQL & Database Triggers | ★★ | (৭) |
@@ -68,12 +108,12 @@
 | | | Output Tracing & Control Flow | ★★★★ | (৫৭) · ২ পরীক্ষায় হুবহু |
 | | | Recursion & Functions — factorial, digit sum, call by value/reference | ★★★★ | (৩৮) · **BB Recruitment Test'20** · ২ পরীক্ষায় হুবহু |
 | | | Operators, Data Types & Language Concepts — `++i` vs `i++`, structure vs array | ★★★ | (২৫) |
-| | | String Manipulation — palindrome, reverse, case conversion | ★★★ | (১৪) |
+| | | String Manipulation — palindrome, reverse, case conversion, string parse করে সিদ্ধান্ত | ★★★★ | (১৪) · **CTI'21** (IPv4 string থেকে class) |
 | | | Flowcharts & Algorithms | ★★★ | (১৬) |
 | | | Pointers — malloc/calloc, array vs pointer | ★★★ | (৪) |
 | | | File Handling | ★★ | (৪) |
 | **Operating System** | ★★★★★ | Deadlock & Resource Allocation — **Banker's Algorithm**, ৪ শর্ত | ★★★★★ | **AD'25** · (২৩) · RAKUB'21-এ একই instance |
-| | | CPU Scheduling — FCFS/SJF/Priority/RR, Gantt, AWT, ATAT | ★★★★★ | (২৫)+(৬) · সমগোত্রীয় BPSC AD(ICT)'25 · BB AME'11 |
+| | | CPU Scheduling — FCFS/SJF/Priority/RR, Gantt, AWT, ATAT | ★★★★★ | (২৫)+(৬) · **CTI'21** (FCFS + Preemptive SJF + RR q=3 এক প্রশ্নে) · সমগোত্রীয় BPSC AD(ICT)'25 · BB AME'11 |
 | | | Linux / Unix Commands & Administration | ★★★★ | **(৪৭) OS-র সর্ববৃহৎ** |
 | | | Virtual Memory & Page Replacement — FIFO/LRU/Optimal, thrashing | ★★★★ | (১৬) |
 | | | Memory Management & Paging — paging vs segmentation, page table size | ★★★★ | (১৬) · সমগোত্রীয় BPSC AD(ICT)'25 |
@@ -106,7 +146,7 @@
 | **DLD (ডিজিটাল লজিক)** | ★★★★ | Logic Gates & Universal Gates — **expression → truth table**, NAND/NOR universality | ★★★★★ | **AD'25** · **(৩৩) সর্ববৃহৎ** · BB AME'19 · BB AME'11 |
 | | | Karnaugh Map (K-Map) — minimal SOP, loop এঁকে | ★★★★★ | **SO'24 → '২৬** · (১৯) · ২টা instance ২ পরীক্ষায় |
 | | | Boolean Algebra & De Morgan's Theorem | ★★★★ | (১৯) |
-| | | Combinational Circuits — half/full adder, MUX, decoder, 7-segment | ★★★★ | (২৩) |
+| | | Combinational Circuits — half/full adder, MUX, decoder, 7-segment | ★★★★★ | (২৩) · **CTI'21** (7-segment + 2-to-4 decoder/DEMUX) |
 | | | Number Systems & Base Conversions | ★★★★ | (২৬) · **BB Recruitment Test'20** · BB AP'19 |
 | | | Sequential Circuits — latch vs flip-flop, counter, register | ★★★ | (১৭) · **BB AME'17** · ২ পরীক্ষায় হুবহু |
 | | | 2's Complement & Binary Arithmetic — BCD addition | ★★★ | (৪) |
@@ -118,7 +158,7 @@
 | | | RAID Architecture — level 0/1/5, ব্যাংকের জন্য কোনটা | ★★★★ | (১৫) · ২ পরীক্ষায় হুবহু |
 | | | Microprocessor Architecture — 8086, flag register, bus, ALU/CU, GPU | ★★★★ | **(৩৫) সর্ববৃহৎ** · BB AME'11 |
 | | | Assembly Language & Addressing Modes | ★★★ | (৮) · **BB AME'17** · BB AME'11 |
-| | | Secondary Storage (HDD vs SSD) — disk capacity, transfer rate math | ★★★ | (১০) |
+| | | Secondary Storage (HDD vs SSD) — disk capacity, transfer rate math | ★★★★ | (১০) · **CTI'21** (disk pack: capacity, formatted space, transfer rate) |
 | | | CPU Performance — clock cycle, MIPS, execution time | ★★★ | (৬) |
 | | | RISC vs CISC · Multi-core & hyper-threading | ★★★ | (৪)+(৫) |
 | **Algorithm** | ★★★★ | Heap & Priority Queue — **min/max heap নির্মাণ, heapify** | ★★★★★ | **AD'25** · (২)+(৮ data-structure-এ) |
@@ -139,7 +179,7 @@
 | | | Constructors & Destructors — copy constructor, static/dynamic binding | ★★★ | (৮) |
 | | | Exception Handling — throw vs throws, try/catch/finally | ★★ | (৪) |
 | | | Friend Function · Interface vs Abstract class | ★★ | (৩)+(২) |
-| **Data Structure** | ★★★★ | Tree — দুই traversal থেকে গাছ, height/node সংখ্যা | ★★★★★ | **(২৭) সর্ববৃহৎ** · **SO'24 → '২৬** (tree পরিভাষা) |
+| **Data Structure** | ★★★★ | Tree — দুই traversal থেকে গাছ, height/node সংখ্যা | ★★★★★ | **(২৭) সর্ববৃহৎ** · **SO'24 → '২৬** (tree পরিভাষা) · **CTI'21** (preorder+inorder → গাছ + `sumNodes()` কোড) |
 | | | Stack — infix/prefix/postfix, balanced parenthesis | ★★★★ | (২০) · **BB AP'16** |
 | | | Queue — circular vs linear queue | ★★★★ | (৬) · **SO'24 → '২৬** · **BB Recruitment Test'20** |
 | | | Priority Queues & Heaps | ★★★★ | (৮) · AD'25-এর min heap এখানেই |
@@ -197,14 +237,14 @@
 | | | Basic Arithmetic & Average · Ratio · Speed-Time-Distance | ★★★ | (১১)+(৪)+(৪) |
 | | | Permutations & Combinations | ★★★ | (৬) |
 | | | Recurrence Relation & Induction · Numerical Methods · Analytical Reasoning | ★★ | প্রত্যেকটি (২)–(৩) |
-| **ইংরেজি (৩০ নম্বর)** | ★★★★★ | Focus Writing — ব্যাংকিং/প্রযুক্তি/জাতীয় উন্নয়ন টপিক | ★★★★★ | **AD'25** · **(৩৭) সর্ববৃহৎ** · SO'24 · BB AP'23 · BB'20 |
+| **ইংরেজি (৩০ নম্বর)** | ★★★★★ | Focus Writing — ব্যাংকিং/প্রযুক্তি/জাতীয় উন্নয়ন টপিক | ★★★★★ | **AD'25** · **(৩৭) সর্ববৃহৎ** · SO'24 · **CTI'21** (social media-র গুজব) · BB AP'23 · BB'20 |
 | | | Translation (বাংলা → ইংরেজি) | ★★★★★ | **AD'25** · (১৮) · SO'24 · BB AP'23 · BB'20 |
 | | | English Grammar — right form of verb, preposition, voice, narration, correction | ★★★★ | (২৯) |
 | | | Idioms & Phrases — অর্থসহ বাক্য গঠন | ★★★ | (৯) |
 | | | Reading Comprehension | ★★★ | (৫) |
 | | | Letter & Application Writing | ★★★ | (৬) |
 | | | Vocabulary & Antonyms | ★★ | (৭) |
-| **বাংলা** | ★★ | Focus Writing (বাংলা রচনা) | ★★★ | (২৫) · **SO'24** · **BB Recruitment Test'20** |
+| **বাংলা** | ★★ | Focus Writing (বাংলা রচনা) | ★★★★ | (২৫) · **SO'24** · **BB Recruitment Test'20** · **CTI'21** (বাংলাদেশের উন্নয়ন যাত্রা) |
 | | | Translation (ইংরেজি → বাংলা) | ★★★ | (১৯) · **SO'24** · **BB'20** · **BB AP'23** |
 | | | ব্যাকরণ ও সাহিত্য — সমাস, সন্ধি, কারক, বাগধারা | ★★ | (৬১) · AD'25-এ **০টি**; মার্ক বিভাজনে বাংলা আলাদা সেকশন নেই |
 | | | সারমর্ম · পত্র লিখন · এক কথায় প্রকাশ | ★★ | (৬)+(৭)+(৫) |
@@ -284,8 +324,47 @@
 | ৪৯ | **8086 addressing mode / assembly instruction** | (৮); **BB AME'17** (8086 addressing mode) · **BB AME'11** (8086 vs 8088, flag) | ★★★ |
 | ৫০ | **Latch vs Flip-flop** | **BB AME'17**; SPCBL'21-এ হুবহু | ★★★ |
 
+### ঘ. CTI-র ধাঁচ — প্রশ্নকর্তা CTI হলে অতিরিক্ত যা আসতে পারে
+
+*(এগুলো CTI'21-এর ১৩ প্রশ্ন থেকে। একটা পত্রের ডেটা, তাই স্টার সাবধানে দেওয়া। যেখানে BB-র নিজের প্যাটার্নের সাথেও মিলেছে, সেখানে আলাদা করে লেখা আছে।)*
+
+| # | যা আসতে পারে | কেন | ★ |
+|---|---|---|---|
+| ৫১ | **তিন algorithm, এক টেবিল, এক প্রশ্নে** — FCFS + **Preemptive SJF (SRTF)** + Round Robin (quantum দেওয়া) — Gantt chart ও average waiting time | CTI'21 হুবহু এই তিনটা একসাথে চেয়েছে; #২৮-এর সাথে মেলে। **Preemptive SJF-এ students সবচেয়ে বেশি ভুল করে**, কারণ প্রতিটা নতুন arrival-এ running process-এর *remaining* time-এর সাথে তুলনা করতে হয়। *(ভাণ্ডারে এই প্রশ্নের process টেবিলটা ছাপা নেই; উত্তরে একটা নমুনা টেবিল ধরে পদ্ধতি দেখানো হয়েছে — `all-previous-year-answer/written-answers/operating-system.md`, প্রশ্ন ১৮।)* | ★★★★ |
+| ৫২ | **VLSM, বড় ব্লক আগে, দেওয়া prefix যথেষ্ট কি না যাচাই** | CTI'21 (/20-তে ১৯,৪৫৬ address লাগে, আছে ৪০৯৬); #১২-এর সাথে মেলে। আগে size-check, তারপর allocate | ★★★★★ |
+| ৫৩ | **Disk হিসাব** — surface × track × sector × byte = capacity; sector-প্রতি overhead বাদ দিয়ে formatted space; rpm থেকে transfer rate | CTI'21। সূত্র ছোট, কিন্তু ইউনিট (B → KB → MB) রূপান্তরে ভুল হয় | ★★★★ |
+| ৫৪ | **TDM-এ ফাইল পাঠানোর মোট সময়** — slot, channel bit rate, delay দেওয়া | CTI'21; TDMA math ৩ পরীক্ষায় হুবহু (#২১-এর সাথে মেলে) | ★★★★ |
+| ৫৫ | **Preorder + Inorder → গাছ আঁকো, তারপর একটা recursive function লেখো** (`sumNodes`, height, leaf গোনা) | CTI'21; #২০-এর সাথে মেলে। শুধু গাছ আঁকা শিখলে অর্ধেক, function-টা লেখাও অভ্যাস করুন | ★★★★★ |
+| ৫৬ | **তিন টেবিল, তিন query** — প্রতি employee-র ছুটির সংখ্যা (`GROUP BY` + `JOIN`), বিভাগ ফিল্টার + `HAVING COUNT(*) >= ৫`, আর টেবিলদুটোর mapping cardinality (1:1 / 1:N / M:N) | CTI'21; #১৩-এর সাথে মেলে। **Employee আর Holiday-র মধ্যে সরাসরি কোনো যোগসূত্র (foreign key) নেই** — বাড়তি নম্বরের জন্য লিখুন: ধারণাগতভাবে M:N, আর সংযোগ হতে পারে শুধু `Leave.date` ↔ `Holiday.Date`-এর মাধ্যমে (`all-previous-year-answer/written-answers/database.md`, প্রশ্ন ৪৭) | ★★★★ |
+| ৫৭ | **দৃশ্যপট থেকে ER diagram, তারপর টেবিল** — Game/Team/Referee/Player/Stadium/Match ধাঁচের ৫–৬ entity | CTI'21; #৪৫-এর সাথে মেলে; Janata Bank ASA'21-এও একই ERD। **দুই ধাপই আলাদা নম্বরের** | ★★★★ |
+| ৫৮ | **7-segment display** (BCD → a–g) ও **2-to-4 decoder/DEMUX** | CTI'21। শুধু truth table নয়, **সার্কিট আঁকাও** লাগবে | ★★★ |
+| ৫৯ | **C কোড: string parse করে সিদ্ধান্ত** — IPv4 string থেকে প্রথম octet বের করে class A/B/C/D/E বলা | CTI'21। `sscanf`/`atoi`/manual parse, তারপর range check (১–১২৬ A, ১২৮–১৯১ B, ১৯২–২২৩ C, ২২৪–২৩৯ D, ২৪০+ E; ১২৭ loopback) | ★★★ |
+| ৬০ | **5G-র সুবিধা-অসুবিধা** (খরচ, ব্যাটারি, অবকাঠামো, range) | CTI'21। এটাই CTI-র একমাত্র "লেখো" ধরনের প্রশ্ন, তাই ৫–৬ পয়েন্টে গুছিয়ে রাখলেই হয় | ★★★ |
+| ৬১ | **বাংলা রচনা — বাংলাদেশের উন্নয়ন/অর্থনীতি বিষয়ক একটা** | CTI'21 একটা বাংলা রচনা দিয়েছে; কিন্তু AD'25-এ বাংলা ০টি, আর মার্ক বিভাজনে বাংলা আলাদা নেই। **ইনসিওরেন্স হিসেবে** একটা রচনা তৈরি রাখুন, বেশি সময় দেবেন না | ★★★ |
+
+---
+
+## শিক্ষকের পড়ার ক্রম — CTI ধরে নিয়ে
+
+**নিয়ম একটাই:** CTI-র প্রশ্ন "করে দেখাও" ধরনের। তাই পড়ার সময়ের সবচেয়ে বড় অংশ যাবে **কলম-কাগজে অনুশীলনে**, বই পড়ায় নয়। নিচের শতকরা ভাগ আমার প্রস্তাব, ডেটা থেকে গোনা নয়।
+
+| ধাপ | সময়ের ভাগ | কী করবেন | কেন আগে |
+|---|---|---|---|
+| **১. হিসাব ও আঁকা — BB আর CTI দুই মতেই আসে** | ~৪০% | VLSM/Subnetting · CPU scheduling (FCFS, SJF, **SRTF**, RR) · Banker's Algorithm · Tree (দুই traversal → গাছ) · SQL + ER + cardinality · K-map / truth table / decoder · latency, TDM, disk capacity হিসাব · min/max heap | এগুলো দুই প্রশ্নকর্তার ধাঁচেই আছে; একবার প্রক্রিয়া ধরলে নম্বর নিশ্চিত |
+| **২. BB-র নিজের ★★★★★ তত্ত্ব** | ~২৫% | Firewall/DMZ ডায়াগ্রাম · Email/SMTP/POP3/IMAP · Hashing vs Encryption · Unit vs Integration testing · Cache miss ও direct-mapped · Pipelining hazard · Normalization | CTI ছাড়া BB নিজেই এগুলো বারবার দিয়েছে (AD'25, SO'24 → '২৬) |
+| **৩. হাতে কোড লেখা** | ~২০% | C: prime/factorial/Fibonacci, **string parse (IPv4 class)**, recursion · `sumNodes`-ধাঁচের tree function · Java static + recursion output · ব্যাংক অ্যাকাউন্ট class | CTI'21-এর দুটো কোড প্রশ্ন; কাগজে লেখা compiler ছাড়া হয় |
+| **৪. General — ইংরেজি ৩০, Math ২০, বাংলা** | ~১৫% | English essay (banking/technology/social media) + অনুবাদ · Probability + Integration · একটা বাংলা রচনা (ইনসিওরেন্স) · Banking GK-র সংক্ষিপ্ত রূপ | নম্বর নিশ্চিত, কিন্তু তৈরি করতে সময় কম লাগে |
+
+### উত্তরপত্র লেখার অভ্যাস (CTI-ধাঁচের জন্য)
+
+1. **প্রতিটা ধাপ আলাদা লাইনে লিখুন** — (i), (ii), (iii)। শেষ উত্তর ভুল হলেও ধাপের নম্বর পাওয়া যায়।
+2. **আগে যাচাই, তারপর হিসাব।** দেওয়া ডেটা ঠিক আছে কি না দেখুন (VLSM-এর /20 ফাঁদ)। ভুল থাকলে সেটা লিখে ধরে নেওয়া মানটা বলুন।
+3. **আঁকা হলে পরিষ্কার লেবেল।** ER-এ primary key underline, cardinality চিহ্ন; tree-তে প্রতিটা node; সার্কিটে input/output নাম।
+4. **কোডে সব লাইনে যুক্তি স্পষ্ট**, ছোট comment সহ। Class/tree প্রশ্নে function signature আগে লিখে শুরু করুন।
+5. **সময়:** ১১টা প্রশ্নে ২ ঘণ্টা, মানে গড়ে ~১০ মিনিট। হিসাবের প্রশ্নে আটকে গেলে পরেরটায় যান, ফিরে এসে শেষ করুন।
+
 ---
 
 ## যাচাইকরণ নোট
 
-সব স্টার, সংখ্যা আর পরীক্ষার নাম `all-previous-year-question/`-এর ভেতরের আসল exam tag থেকে গোনা — কোনোটাই অনুমান করা নয়। Prediction অংশটা ঐতিহাসিক প্যাটার্ন থেকে করা পূর্বাভাস, নিশ্চয়তা নয়।
+সব স্টার, সংখ্যা আর পরীক্ষার নাম `all-previous-year-question/`-এর ভেতরের আসল exam tag থেকে গোনা — কোনোটাই অনুমান করা নয়। CTI অংশটা ১৩টা প্রশ্নের (`ET: CTI` tag) ওপর দাঁড়ানো; ভাণ্ডারে CTI-র আর কোনো পরীক্ষা নেই। **CTI-র নাম বা পূর্ণরূপ ভাণ্ডারে কোথাও লেখা নেই**, তাই এখানে শুধু tag-টাই ব্যবহার করা হয়েছে। Prediction অংশটা ঐতিহাসিক প্যাটার্ন থেকে করা পূর্বাভাস, নিশ্চয়তা নয়।
