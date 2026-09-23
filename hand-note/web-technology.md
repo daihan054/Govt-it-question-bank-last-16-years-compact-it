@@ -814,7 +814,34 @@ flowchart LR
 ```
 The Same-Origin Policy's default is always "no" — CORS is simply the server's way of explicitly saying "yes, but only for these specific trusted origins."
 
-*Source (GfG): What is Same Origin Policy (SOP)?, Understanding CORS and Resolving CORS Errors — https://www.geeksforgeeks.org/what-is-same-origin-policy-sop/, https://www.geeksforgeeks.org/web-tech/understanding-cors-and-resolving-cors-errors/*
+### Clickjacking and frame-navigation policy
+
+**Clickjacking (UI redressing):** an attacker hides a malicious page (or a specific button on it) behind — or inside — an invisible frame layered over a legitimate-looking page, tricking the user into clicking something they never intended to click.
+```
+Defences (GfG):
+    X-Frame-Options header   : tells the browser whether the page is
+                              allowed to be rendered inside a frame/iframe
+                              at all (e.g. DENY, SAMEORIGIN)
+    Content-Security-Policy    : the frame-ancestors directive names
+                              exactly which origins may embed this page
+    Frame-busting scripts         : older client-side JS tricks to detect
+                              and escape being framed (fragile, largely
+                              replaced by the header-based defences above)
+```
+
+**Frame-navigation policy (not from GfG — a browser security-course concept explaining WHY a specific SOP rule is safe, not itself a GfG page):** browsers must also decide when one frame (A) is allowed to **navigate** (redirect) another frame (B) to a new URL — not just read its content. The rule browsers settled on is the **descendant policy**: a frame may navigate another frame only if that frame is its own descendant (nested inside it).
+- **Why this specific rule is safe:** frame A already fully controls every pixel inside the on-screen area it owns. So if frame B is drawn *inside* the region that A owns on the page, A could already remove B entirely and draw its own replacement content in that exact same space — the user would see no difference either way. Letting A also navigate B (instead of replacing it) therefore grants A no *new* power it didn't already have — this is sometimes called **"pixel delegation."**
+- **Why it must be restricted to descendants:** if B sits **outside** the area A visually owns, A has no legitimate claim over those pixels — letting A navigate a same-page sibling or an unrelated top-level frame would let a malicious page silently replace another, unrelated site's content the user is looking at, which is exactly the **frame-navigation / clickjacking-style phishing attack** this policy exists to prevent.
+
+```mermaid
+flowchart TD
+    A["Frame A"] -->|"owns this screen area"| B["Frame B, nested inside A"]
+    A -->|"allowed to navigate B (descendant)"| B
+    A -.->|"NOT allowed to navigate an unrelated frame C"| C["Frame C, outside A's area"]
+```
+A frame may only navigate frames it visually contains — never a sibling or unrelated frame elsewhere on the page.
+
+*Source (GfG): What is Same Origin Policy (SOP)?, Understanding CORS and Resolving CORS Errors, Clickjacking / UI Redressing — https://www.geeksforgeeks.org/what-is-same-origin-policy-sop/, https://www.geeksforgeeks.org/web-tech/understanding-cors-and-resolving-cors-errors/, https://www.geeksforgeeks.org/ethical-hacking/clickjacking-ui-redressing/. The descendant frame-navigation policy and "pixel delegation" reasoning are (not from GfG) — a browser-security-course explanation of why that specific navigation rule is safe.*
 
 **Previous Written questions:**
 - **A & B two frames in a browser loaded from different origins. Why is it a reasonable security policy to allow A to navigate B to another origin base only on whether the display area of A contains dis-pare of B and A has the control over area.** *[Combined Bank Assistant Programmer 09.06.2023 compact it 494 (ET: N/A)]*
