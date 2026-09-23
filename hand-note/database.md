@@ -524,7 +524,51 @@ An entity (Student) links to another entity (Course) through a relationship (Enr
 ### Steps to draw an ER diagram
 1. Identify entities → draw rectangles. 2. Identify relationships → draw diamonds. 3. Attach attributes with ovals. 4. Underline the primary key. 5. Remove redundant entities/relationships. 6. Review for clarity.
 
-*Source (GfG): Introduction of ER Model, Generalization, Specialization and Aggregation in ER Model — https://www.geeksforgeeks.org/dbms/introduction-of-er-model/ , https://www.geeksforgeeks.org/dbms/generalization-specialization-and-aggregation-in-er-model/*
+### Converting an ER diagram into relational tables (mapping rules)
+
+An ER diagram is only a **conceptual** design — it must be converted into actual tables before it can be built in a real RDBMS. The conversion rule depends entirely on the relationship's **cardinality**:
+
+```
+1:1 (One-to-One)  : the foreign key can go on EITHER side (whichever side
+                    has total/mandatory participation is the safer choice)
+                    -> sometimes the two entities can even be merged into
+                    ONE table
+1:M (One-to-Many)   : the foreign key goes on the "MANY" side, pointing
+                    back to the "one" side's primary key
+                    -> no separate relationship table is needed
+M:N (Many-to-Many)    : a relational table CANNOT store M:N directly, so
+                    a brand-new JUNCTION table (also called a bridge or
+                    associative table) is created
+```
+
+**Why M:N specifically needs a junction table:** a normal table's foreign-key column can only point to **one** row on the other side. But in an M:N relationship, one row on each side must connect to **many** rows on the other side — a single FK column cannot express that in either direction, so the relationship itself is pulled out into its own table.
+
+```
+Junction table's primary key = the TWO foreign keys TOGETHER (a composite
+key), one pointing to each of the two original entities' primary keys.
+It may also carry attributes that describe the relationship itself
+(e.g. issue_date, quantity, grade).
+```
+
+**Worked example — Student and Course (M:N):**
+```
+STUDENT (student_id PK, name)
+COURSE  (course_id  PK, title)
+ENROLLMENT (student_id FK, course_id FK, grade,
+            PRIMARY KEY (student_id, course_id))
+```
+One M:N relationship becomes **two** 1:M relationships once the junction table exists: Student → Enrollment is 1:M, and Course → Enrollment is 1:M.
+
+- This is exactly why the minimum number of tables needed for an ER diagram with just 2 entities and 1 M:N relationship between them is **3** (the two entity tables plus the junction table) — while a 1:M relationship between the same two entities would need only **2** tables.
+
+```mermaid
+flowchart LR
+    S["Student (M side)"] -->|1| E["Enrollment (junction table)\nstudent_id FK, course_id FK"]
+    C["Course (M side)"] -->|1| E
+```
+A junction table sits in the middle and is on the "many" (foreign-key) side of two separate 1:M relationships — one to each original entity — which together recreate the original M:N relationship.
+
+*Source (GfG): Introduction of ER Model, Mapping from ER Model to Relational Model, Generalization, Specialization and Aggregation in ER Model — https://www.geeksforgeeks.org/dbms/introduction-of-er-model/, https://www.geeksforgeeks.org/dbms/mapping-from-er-model-to-relational-model/, https://www.geeksforgeeks.org/dbms/generalization-specialization-and-aggregation-in-er-model/*
 
 **Previous MCQ questions:**
 - **Assume that in a table named “student” the cgpa is calculated using the all course’s gpa. What kind of attribute cgpa is?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 168 (ET: N/A)]*
