@@ -246,6 +246,50 @@ a.sound();          // "Bhow" - decided at RUNTIME by the real object
 
 - Memory aid: **overloading changes the parameters; overriding changes the body.**
 
+### Overload vs override vs hide (static methods)
+
+When a subclass declares a method with the same **name** as an inherited method, exactly one of three things happens. Decide by comparing the **parameter list** first, then whether the methods are `static`:
+
+```
+Same name, DIFFERENT parameter list        -> OVERLOAD  (a new, extra method;
+                                              neither hides nor overrides)
+Same name, SAME parameters, both instance    -> OVERRIDE  (run-time polymorphism)
+Same name, SAME parameters, both static        -> HIDE      (no polymorphism;
+                                              the reference type decides at
+                                              compile time)
+Same signature, one static and one instance       -> COMPILE ERROR
+                                              (an instance method cannot override
+                                              a static one; a static method
+                                              cannot hide an instance one)
+```
+- **Static methods cannot be overridden.** Re-declaring a static method with the same signature is called **method hiding**, because there is no run-time polymorphism. For a hidden static method the method that runs depends on the **reference type**; for an overridden instance method it depends on the **actual object**.
+- Static methods **can** be overloaded like any other method.
+- A subclass may overload an inherited method (even changing static to instance or the reverse) as long as the parameter list differs.
+
+```java
+class A {
+    public void m1() {}            // instance, no parameter
+    public void m2(int i) {}       // instance
+    public void m3(int i) {}       // instance
+    public static void m4(int i) {}// static
+}
+class B extends A {
+    public static void m1(int i) {} // different parameters      -> OVERLOAD
+    public void m2(int i) {}        // same signature, instance  -> OVERRIDE
+    public void m3(String s) {}     // different parameter type  -> OVERLOAD
+    public static void m4(int i) {} // same signature, static    -> HIDE
+}
+```
+
+| Method in B | Compared with A | Result |
+|---|---|---|
+| `m1(int)` (static) | `m1()` has no parameter | **Overload** |
+| `m2(int)` | `m2(int)` identical, both instance | **Override** |
+| `m3(String)` | `m3(int)` has a different parameter type | **Overload** |
+| `m4(int)` (static) | `m4(int)` identical, both static | **Hide** |
+
+Only `m2` overrides and only `m4` hides. The remaining methods, `m1` and `m3`, overload. (GfG rule: an overloaded method in a subclass is a new method of its own, so it neither hides nor overrides the superclass method.)
+
 ### Virtual functions (C++) — what makes overriding work
 
 In C++, a base-class method must be declared `virtual` for a call through a base pointer to be resolved at run time; without it, the base version runs even for a derived object. Java makes every non-static, non-final method virtual automatically.
@@ -273,7 +317,7 @@ flowchart LR
 ```
 The compiler resolves overloading purely from what it sees in the source code; overriding is only resolved once the program is actually running and the real object is known.
 
-*Source (GfG): Overloading vs Overriding in Java, Polymorphism in Java — https://www.geeksforgeeks.org/java/difference-between-method-overloading-and-method-overriding-in-java/, https://www.geeksforgeeks.org/java/polymorphism-in-java/*
+*Source (GfG): Overloading vs Overriding in Java, Polymorphism in Java, Can we Overload or Override static methods in java?, Method Hiding in Java — https://www.geeksforgeeks.org/java/difference-between-method-overloading-and-method-overriding-in-java/, https://www.geeksforgeeks.org/java/polymorphism-in-java/, https://www.geeksforgeeks.org/java/can-we-overload-or-override-static-methods-in-java/, https://www.geeksforgeeks.org/java/method-hiding-in-java/. The m1–m4 classification table is my own working (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the following operators should be preferred to overload as a global function rather than a member method?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxii (ET: DU)]*
