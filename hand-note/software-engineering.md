@@ -744,7 +744,21 @@ flowchart TD
 ```
 Whatever the team's shape, someone must own the schedule and risk (the Project Manager) and someone must own *what* gets built and in what order (the Product Owner) — these are always separate concerns.
 
-*Source (GfG): Software Project Team Organization, Software Development Team Structure — https://www.geeksforgeeks.org/software-engineering/software-project-team-organization/, https://www.geeksforgeeks.org/software-engineering/software-development-team-structure/*
+### Common problems in a real software project, and how to solve them
+
+Interview-style questions such as "which system did you build, what problems did you face, and how did you solve them?" are answered by naming the project honestly and then giving **problem → cause → fix** pairs. The problems below are the ones GfG lists as the usual causes of project trouble:
+
+| Problem | Why it happens | Usual fix |
+|---|---|---|
+| **Scope creep** | Requirements keep growing without a matching change in budget or schedule | Write the scope and objectives down at the start; put every change through a formal **change-control** process that stakeholders approve |
+| **Missed deadlines** | Poor time estimates, unrealistic deadlines, scope creep, resource shortage | Do a feasibility and budget study first, negotiate deadlines, track progress with project-management software, and adjust the plan early |
+| **Poor communication** | Team members misunderstand each other or the client | Regular stand-ups and status updates, shared documentation, open channels to all stakeholders |
+| **Resource constraints** | Not enough people, tools or equipment | Prioritise features, plan resources early, reduce scope if needed |
+| **Risks (schedule, budget, technical, operational)** | Bad estimation, complex technology, unclear requirements | Identify and rank risks early, keep a risk log, prepare a fallback plan |
+
+An honest answer names one real project you worked on (for example a library management system, an inventory system or a student result system), states your own role, and gives two or three of these problems with the fix you actually used.
+
+*Source (GfG): Software Project Team Organization, Software Development Team Structure, What Is Scope Creep in Project Management?, What Causes Project Delay & How to Avoid Them?, 12 Project Management Challenges and How To Solve Them?, Common Types of Risk in Project Management — https://www.geeksforgeeks.org/software-engineering/software-project-team-organization/, https://www.geeksforgeeks.org/software-engineering/software-development-team-structure/, https://www.geeksforgeeks.org/business-studies/what-is-scope-creep-in-project-management/, https://www.geeksforgeeks.org/software-engineering/what-causes-project-delay-how-to-avoid-them/, https://www.geeksforgeeks.org/software-engineering/12-project-management-challenges-and-how-to-solve-them/, https://www.geeksforgeeks.org/software-engineering/common-types-of-risk-in-project-management/. The closing advice about naming a real project is (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the following is a project scheduling method that can be applied to software development?** *[Probashi Kallyan Bank Assistant Programmer: 2019 compact it 216 (ET: AUST)]*
@@ -878,6 +892,37 @@ Function Points = UFP x Complexity Adjustment Factor (CAF)
 ```
 - Advantage: **language/technology independent**, so it can be estimated early and compared fairly across different tech stacks.
 - Disadvantage: time-consuming and requires skill to apply consistently.
+
+**Weighting factors** — each of the five counts is multiplied by a weight that depends on how complex those items are (low / average / high):
+
+| Measurement parameter | Low | Average | High |
+|---|---|---|---|
+| External Inputs (EI) — user input | 3 | 4 | 6 |
+| External Outputs (EO) — user output | 4 | 5 | 7 |
+| External Inquiries (EQ) — user inquiry | 3 | 4 | 6 |
+| Internal Logical Files (ILF) — user files | 7 | 10 | 15 |
+| External Interface Files (EIF) — external interface | 5 | 7 | 10 |
+
+**Complexity Adjustment Factor (CAF)** — 14 general system characteristics (data communication, performance, reusability, ease of installation, and so on) are each rated from **0 to 5**. Let `Σfi` be the sum of the 14 ratings, so `Σfi` ranges from 0 to 70.
+```
+CAF = 0.65 + 0.01 x Σfi            (CAF therefore ranges from 0.65 to 1.35)
+FP  = UFP x CAF
+```
+"All factors average" means every rating is the middle value 3, so `Σfi = 14 x 3 = 42` and `CAF = 0.65 + 0.01 x 42 = 1.07`.
+
+**Worked example (exam question) — average weights, all factors average:**
+User Input = 50, User Output = 40, User Inquiries = 35, User Files = 6, External Interface = 4.
+```
+EI  : 50 x 4  = 200
+EO  : 40 x 5  = 200
+EQ  : 35 x 4  = 140
+ILF :  6 x 10 =  60
+EIF :  4 x 7  =  28
+UFP (count total)     = 628
+CAF                   = 0.65 + 0.01 x 42 = 1.07
+FP  = 628 x 1.07      = 671.96  ≈ 672 function points
+```
+(The weight table, the CAF formula and the method are from GfG. The arithmetic for this particular question is my own working.)
 
 ### COCOMO — Constructive Cost Model
 
