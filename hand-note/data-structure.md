@@ -617,7 +617,29 @@ flowchart LR
 ```
 A queue's two ends have fixed roles — insertion only happens at the rear and removal only at the front — which is the opposite of a stack, where both operations happen at the same end.
 
-*Source (GfG): Queue Data Structure, Different Types of Queues and its Applications, Basic Operations for Queue Data Structure — https://www.geeksforgeeks.org/dsa/queue-data-structure/, https://www.geeksforgeeks.org/dsa/different-types-of-queues-and-its-applications/*
+### Implementing a Queue using two Stacks
+
+A Queue (FIFO) can be built entirely out of two Stacks (LIFO), even though the two orderings are opposites — the trick is that **pouring one stack into another reverses the order**, turning LIFO back into FIFO. Call the two stacks `inStack` (holds arrivals) and `outStack` (holds departures).
+```
+enqueue(x) : always just push x onto inStack                    — O(1)
+dequeue()  : if outStack is empty, pour every element of inStack
+             into outStack one by one (this reverses their order),
+             then pop from outStack
+             if outStack already has elements, just pop directly
+             from it — never pour mid-way, or the order breaks
+```
+**Why pouring fixes the order:** the oldest element was pushed onto `inStack` first, so it sits at the very *bottom* of `inStack`. Popping everything off `inStack` and pushing it onto `outStack` reverses that order, so the oldest element ends up on *top* of `outStack` — exactly where a queue needs it, ready to be dequeued first.
+```
+enqueue 1, 3, 5:              dequeue (pour once):
+|5|                            | |     -> pop 1 first (oldest, FIFO)
+|3|              pour          | |3|
+|1|    ------->                | |5|
+inStack                     outStack (order reversed)
+```
+- **Amortised cost:** `enqueue` is always O(1). A single `dequeue` can cost O(n) in the worst case (a full pour), but each element is only ever poured **once** in its lifetime — so averaged over many operations, `dequeue` is also **O(1) amortised**.
+- The minimum number of stacks needed to implement a queue this way is **two**.
+
+*Source (GfG): Queue Data Structure, Different Types of Queues and its Applications, Implement Queue using Stacks — https://www.geeksforgeeks.org/dsa/queue-data-structure/, https://www.geeksforgeeks.org/dsa/different-types-of-queues-and-its-applications/, https://www.geeksforgeeks.org/dsa/queue-using-stacks/*
 
 **Previous MCQ questions:**
 - **The minimum number of stacks needed to implement a queue is** *[Combined Bank Officer (IT) 04.10.2024 compact it 15 (ET: BIBM)]*
@@ -815,6 +837,34 @@ B+ Tree  : data is stored ONLY in the LEAF nodes; internal nodes hold
 
 Because B+ Tree leaves are linked together in a chain, a **range query** ("give me all records between X and Y") only needs to find X once and then walk forward — this is the main reason most real databases use B+ Trees rather than plain B-Trees.
 
+### Order, keys per node, and how many keys fit by height
+
+The **order (m)** of a B/B+ Tree is the maximum number of **child pointers** a single node may have.
+```
+max child pointers per node = m           (the order)
+max keys per node            = m - 1       (one fewer key than pointers)
+```
+Because every node (except the root) tries to have as many children as allowed, a **full** tree of order `m` grows very fast with height:
+```
+height 0 (root)     :  m^0 = 1   node   x (m-1) keys
+height 1              :  m^1 = m   nodes  x (m-1) keys
+height 2                :  m^2       nodes  x (m-1) keys
+...
+height h                  :  m^h       nodes  x (m-1) keys
+```
+Summing every level from height 0 up to height `h` gives a geometric series, which simplifies to a clean formula:
+```
+max total keys (height 0 to h) = m^(h+1) - 1
+```
+**Worked example — order m = 4, height 0 to 2:**
+```
+height 0 : 4^0 =  1 node  x 3 keys =  3
+height 1 : 4^1 =  4 nodes x 3 keys = 12
+height 2 : 4^2 = 16 nodes x 3 keys = 48
+                                Total = 63 keys
+```
+Check with the formula: `m^(h+1) - 1 = 4³ - 1 = 64 - 1 = 63` — matches. This max-keys-per-node and max-nodes-per-level relationship is exactly what lets a B-Tree/B+ Tree stay so **shallow** even with millions of keys, which is the whole reason it needs so few disk reads.
+
 ```mermaid
 flowchart TD
     Root["Root: 30 | 60"] --> C1["< 30"]
@@ -822,7 +872,7 @@ flowchart TD
     Root --> C3["> 60"]
 ```
 
-*Source (GfG): Introduction of B+ Tree, Difference between B tree and B+ tree — https://www.geeksforgeeks.org/dbms/introduction-of-b-tree/, https://www.geeksforgeeks.org/dsa/difference-between-b-tree-and-b-tree/*
+*Source (GfG): Introduction of B+ Tree, Difference between B tree and B+ tree, Introduction of B Tree — https://www.geeksforgeeks.org/dbms/introduction-of-b-tree/, https://www.geeksforgeeks.org/dsa/difference-between-b-tree-and-b-tree/, https://www.geeksforgeeks.org/dsa/introduction-of-b-tree-2/. The height-by-height keys-summation table and worked example are my own working (not from GfG), built directly from GfG's "max keys = order - 1" fact.*
 
 ## Trie (Prefix Tree) (0, 0)
 
