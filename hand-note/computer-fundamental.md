@@ -1,6 +1,6 @@
 # Computer Fundamental — Hand Note
 
-Source: `written-answers/computer-fundamental.md` and `mcq-answers/computer-fundamental.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/computer-fundamental.md` and `all-previous-year-answer/mcq-answers/computer-fundamental.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

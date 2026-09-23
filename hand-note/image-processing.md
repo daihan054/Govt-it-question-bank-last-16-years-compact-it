@@ -1,6 +1,6 @@
 # Image Processing — Hand Note
 
-Source: `written-answers/image-processing.md`. This chapter has no `mcq-answers/` file, so every MCQ count is 0. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/image-processing.md`. This chapter has no `all-previous-year-answer/mcq-answers/` file, so every MCQ count is 0. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

@@ -1,6 +1,6 @@
 # Microprocessor & Computer Architecture — Hand Note
 
-Source: `written-answers/microprocessor-and-computer-architecture.md` and `mcq-answers/microprocessor-and-computer-architecture.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/microprocessor-and-computer-architecture.md` and `all-previous-year-answer/mcq-answers/microprocessor-and-computer-architecture.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

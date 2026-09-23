@@ -1,6 +1,6 @@
 # Math — Hand Note
 
-Source: `written-answers/math.md` and `mcq-answers/math.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/math.md` and `all-previous-year-answer/mcq-answers/math.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

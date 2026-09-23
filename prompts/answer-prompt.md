@@ -272,13 +272,13 @@ DUITAI. Kono file skip na.
 SUB_TOPIC_COUNT HARDCODE korbe na. Kaj shuru korar age ei command diye
 count-report theke ber koro:
 
-    grep -c "^| | " all-questions/written/suggestion/written-question-count.md
+    grep -c "^| | " all-previous-year-question/written/suggestion/written-question-count.md
 
 (Ei muhurte: 243 — IT 210 + General 33.)
 
 Cross-check (duita number ek hote hobe, na hole count-report stale):
 
-    grep -c "^## " written-answers/*.md   # shob file-er jog, kicchu baad na
+    grep -c "^## " all-previous-year-answer/written-answers/*.md   # shob file-er jog, kicchu baad na
 
 LOOP:
 
@@ -337,13 +337,13 @@ NIYOM:
 RESUME (session bhenge gele ba abar shuru korle):
 - PROGRESS.md poro -> kon file, kon section porjonto hoyeche ber koro.
 - Sekhan theke abar loop chalu koro. Age kora section abar likhbe na.
-- PROGRESS.md na thakle: written-answers/ -e jei section-e "Answer:" nai,
+- PROGRESS.md na thakle: all-previous-year-answer/written-answers/ -e jei section-e "Answer:" nai,
   seta theke shuru.
 
 COUNT NIYE (CLAUDE.md RULE 1):
 - Answer lekhay question count BADLAY NA. Tai TOC / heading count / section order
   regenerate korar dorkar NAI.
-- Kintu commit-er age check koro: written-answers/ -er protita file-er question
+- Kintu commit-er age check koro: all-previous-year-answer/written-answers/ -er protita file-er question
   count age jemon chilo ekhono temoni ache (answer-er "-" bullet line ke
   question hisebe gona jay na — question mane `^\d+\.\s`, ar answer indented).
 - Count mile na mane tumi bhul kore question line bhenge felecho — thik koro.

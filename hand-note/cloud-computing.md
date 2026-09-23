@@ -1,6 +1,6 @@
 # Cloud Computing — Hand Note
 
-Source: `written-answers/cloud-computing.md` and `mcq-answers/cloud-computing.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/cloud-computing.md` and `all-previous-year-answer/mcq-answers/cloud-computing.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

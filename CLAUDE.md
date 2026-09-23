@@ -171,7 +171,7 @@ for fn in sorted(os.listdir(sys.argv[1])):
 
 # RULE 1b — Theory clustering within subtopics
 
-`all-questions/written/*.md`, `written-answers/*.md`, `all-questions/mcq/*.md` and `mcq-answers/*.md` additionally group the questions **inside** each `## Subtopic (N)` section by underlying theory/topic, using `### Theory (M)` sub-headings — e.g. inside `## OSI & TCP/IP Reference Model (57)`, the OSI-model questions live under `### OSI Model (30)` and the TCP/IP questions under `### TCP/IP Model (27)`.
+`all-previous-year-question/written/*.md`, `all-previous-year-answer/written-answers/*.md`, `all-previous-year-question/mcq/*.md` and `all-previous-year-answer/mcq-answers/*.md` additionally group the questions **inside** each `## Subtopic (N)` section by underlying theory/topic, using `### Theory (M)` sub-headings — e.g. inside `## OSI & TCP/IP Reference Model (57)`, the OSI-model questions live under `### OSI Model (30)` and the TCP/IP questions under `### TCP/IP Model (27)`.
 
 - **Only split a subtopic that actually mixes more than one distinct theme.** A subtopic whose questions are already one coherent theme is left flat — no `###` heading is added just to restate the subtopic's own name.
 - **A question belongs to exactly one theory — never duplicated.** If a question's content genuinely spans more than one theme, put it under whichever single theory fits best; do not split one question or list it twice.
@@ -194,8 +194,8 @@ for fn in sorted(os.listdir(sys.argv[1])):
   ```
 
   A subtopic with no split is just its own bullet, with no nested lines beneath it.
-- The written/ questions-only file and its written-answers/ counterpart (same for mcq/ and mcq-answers/) use the **identical** theory grouping and order, since they cover the same questions.
-- `all-theories-with-previous-questions-attached/` is a **separate, unrelated structure** (deep theory notes, not a reorganization of the question bank) — it is kept in sync with the *content* of written-answers/mcq-answers when that content changes, but it does not follow this subtopic→theory clustering.
+- The written/ questions-only file and its all-previous-year-answer/written-answers/ counterpart (same for mcq/ and all-previous-year-answer/mcq-answers/) use the **identical** theory grouping and order, since they cover the same questions.
+- `all-theories-with-previous-questions-attached/` is a **separate, unrelated structure** (deep theory notes, not a reorganization of the question bank) — it is kept in sync with the *content* of all-previous-year-answer/written-answers or all-previous-year-answer/mcq-answers when that content changes, but it does not follow this subtopic→theory clustering.
 
 ---
 

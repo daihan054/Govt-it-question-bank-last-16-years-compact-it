@@ -1,6 +1,6 @@
 # English — Hand Note
 
-Source: `written-answers/english.md` and `mcq-answers/english.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/english.md` and `all-previous-year-answer/mcq-answers/english.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

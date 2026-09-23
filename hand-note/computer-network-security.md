@@ -1,6 +1,6 @@
 # Computer Network Security — Hand Note
 
-Source: `written-answers/computer-network-security.md` and `mcq-answers/computer-network-security.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/computer-network-security.md` and `all-previous-year-answer/mcq-answers/computer-network-security.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 
@@ -1321,7 +1321,7 @@ Bangladesh's main cyber law changed step by step; each law replaced or reformed 
 ### Copyright note
 - Copyright Act protects original works of authorship, intellectual property and software (MCQ answer "All").
 
-*Source (GfG): none — this topic is NOT from GfG; Bangladesh law and CII facts come from the answer files in this repository (`written-answers` and `mcq-answers`), which themselves carry a "verify" note on the CII count. No GfG page was searched or fetched for this topic because GfG has none.*
+*Source (GfG): none — this topic is NOT from GfG; Bangladesh law and CII facts come from the answer files in this repository (`all-previous-year-answer/written-answers` and `all-previous-year-answer/mcq-answers`), which themselves carry a "verify" note on the CII count. No GfG page was searched or fetched for this topic because GfG has none.*
 
 **Previous MCQ questions:**
 - **Which of the following protected by copyright ACT?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 22 (ET: BIBM)]*

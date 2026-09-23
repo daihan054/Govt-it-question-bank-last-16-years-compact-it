@@ -1,6 +1,6 @@
 # AI & Machine Learning — Hand Note
 
-Source: `written-answers/ai-and-ml.md` and `mcq-answers/ai-and-ml.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/ai-and-ml.md` and `all-previous-year-answer/mcq-answers/ai-and-ml.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

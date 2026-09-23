@@ -1,6 +1,6 @@
 # OOP — Hand Note
 
-Source: `written-answers/oop.md` and `mcq-answers/oop.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/oop.md` and `all-previous-year-answer/mcq-answers/oop.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

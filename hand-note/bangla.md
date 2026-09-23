@@ -1,6 +1,6 @@
 # বাংলা — Hand Note
 
-Source: `written-answers/bangla.md` and `mcq-answers/bangla.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/bangla.md` and `all-previous-year-answer/mcq-answers/bangla.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

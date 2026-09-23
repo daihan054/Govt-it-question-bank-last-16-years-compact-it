@@ -1,6 +1,6 @@
 # DLD (Digital Logic Design) — Hand Note
 
-Source: `written-answers/dld.md` and `mcq-answers/dld.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/dld.md` and `all-previous-year-answer/mcq-answers/dld.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

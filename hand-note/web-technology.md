@@ -1,6 +1,6 @@
 # Web Technology — Hand Note
 
-Source: `written-answers/web-technology.md` and `mcq-answers/web-technology.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/web-technology.md` and `all-previous-year-answer/mcq-answers/web-technology.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

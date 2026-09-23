@@ -1,6 +1,6 @@
 # Mechanical Engineering — Hand Note
 
-Source: `mcq-answers/mechanical-engineering.md` (no written-answers file exists for this chapter — all Written counts are 0). Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/mcq-answers/mechanical-engineering.md` (no all-previous-year-answer/written-answers file exists for this chapter — all Written counts are 0). Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

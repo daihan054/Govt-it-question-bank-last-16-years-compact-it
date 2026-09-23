@@ -1,6 +1,6 @@
 # Data Structure — Hand Note
 
-Source: `written-answers/data-structure.md` and `mcq-answers/data-structure.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/data-structure.md` and `all-previous-year-answer/mcq-answers/data-structure.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

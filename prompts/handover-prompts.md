@@ -1,4 +1,4 @@
-# Handover prompt — written-answers trimming pass
+# Handover prompt — all-previous-year-answer/written-answers trimming pass
 
 Paste everything below this line into a fresh Claude Code session. This runs on a **different
 machine** than the one that did the trimming, so the repo path is different too — use `~` below,
@@ -13,11 +13,11 @@ Repo: `~/Govt-it-question-bank-last-16-years-compact-it` (git, main branch)
 This is a Bangladeshi govt/bank IT exam question bank. In a real exam, a student gets ~5
 minutes and at most one A4 page (minus margins) to handwrite each written-answer — sometimes 2
 medium answers share a page, sometimes 1 long answer fills a page, never more. A prior session
-audited `written-answers/*.md` (3,422 questions across 24 files) and found many answers were far
+audited `all-previous-year-answer/written-answers/*.md` (3,422 questions across 24 files) and found many answers were far
 longer than what's realistically handwritable, then ran a multi-agent trimming pass.
 
 **That trimming work is DONE and already COMMITTED + PUSHED** to `main` as commit
-`6f3d484dade0198df0a96b6940f3e4b68b0dbe54` ("written-answers: trim over-long answers to fit exam
+`6f3d484dade0198df0a96b6940f3e4b68b0dbe54` ("all-previous-year-answer/written-answers: trim over-long answers to fit exam
 page/time constraints") — **run `git pull` first thing** to get it onto this machine. Your job
 is a **QA pass + safety audit + one follow-up commit** for anything your QA pass changes — not a
 fresh trimming job, and not expected to be the only commit for this whole effort (the trimming
@@ -30,12 +30,12 @@ Two commit hashes matter for this task, and it's worth actually looking at both 
 anything, so you internalize the exact editing pattern already used rather than reinventing it:
 
 - **`4478647ea92fc578bf5db44007b90bc6135c49cf`** — the baseline, i.e. the state of
-  `written-answers/` right before any trimming happened. This is what "safety audit" step 3 below
+  `all-previous-year-answer/written-answers/` right before any trimming happened. This is what "safety audit" step 3 below
   diffs against.
 - **`6f3d484dade0198df0a96b6940f3e4b68b0dbe54`** — the trimming commit itself, applied on top of
   that baseline.
 
-Run `git show 6f3d484dade0198df0a96b6940f3e4b68b0dbe54 -- written-answers/oop.md` (or any of the
+Run `git show 6f3d484dade0198df0a96b6940f3e4b68b0dbe54 -- all-previous-year-answer/written-answers/oop.md` (or any of the
 other 19 files) to see real before/after examples of the pattern: prose sentences and redundant
 bullet points removed or condensed, while every table, mermaid block, ASCII diagram, and code
 fence is left byte-for-byte untouched. That diff IS the pattern — match its style and scope in
@@ -43,7 +43,7 @@ your own QA-pass edits (step 2 below), don't introduce a different editing style
 
 ## What was actually done (so you know exactly where things stand)
 
-**24 total files in `written-answers/`. 4 were never touched because they never needed it** —
+**24 total files in `all-previous-year-answer/written-answers/`. 4 were never touched because they never needed it** —
 their answers were already naturally short (well under the 380-word cap) from the original
 audit: `english.md` (avg 73 words), `math.md` (avg 83), `gk.md` (avg 26), `ms-office.md` (avg
 318, only 1 question). Nothing to do with these 4 files.
@@ -112,7 +112,7 @@ these 14, since that's a structural/content-loss check, not a word-count check.
   those are cheaper to handwrite than equivalent prose, so they're always kept; only the
   surrounding prose gets trimmed.
 - NEVER touch: question text, the exam citation bracket `*[Exam Name Date compact it 123]*`,
-  question numbers, any `##` / `###` heading, the TOC, or any file outside `written-answers/`.
+  question numbers, any `##` / `###` heading, the TOC, or any file outside `all-previous-year-answer/written-answers/`.
 - NEVER invent new technical facts or change the actual correct answer/conclusion — only
   compress existing correct content. If unsure whether a cut is safe, leave it.
 - Bengali text: never retype from memory — only delete/keep existing verbatim blocks, or copy
@@ -123,7 +123,7 @@ these 14, since that's a structural/content-loss check, not a word-count check.
 ```python
 # -*- coding: utf-8 -*-
 """
-list_long_answers.py <written-answers/file.md> [threshold=380]
+list_long_answers.py <all-previous-year-answer/written-answers/file.md> [threshold=380]
 Lists every question whose ANSWER text (from the "Answer:" marker to the end of that numbered
 block, excluding fenced code/diagram content) exceeds the word-count threshold, skipping
 anything under a "Focus Writing"/"Letter & Application Writing"/"পত্র লিখন" heading (2-page
@@ -208,7 +208,7 @@ for line_no, wc, q in results:
 
 1. `git pull` to get commit `6f3d484` onto this machine. Then run `git log -1` and
    `git show --stat 6f3d484` to confirm it's there and touched exactly the 20 files listed above
-   under "what was done" (all under `written-answers/`), nothing else.
+   under "what was done" (all under `all-previous-year-answer/written-answers/`), nothing else.
 
 2. **QA pass — use multiple agents in parallel to go faster**, the same way the original
    trimming pass was done: split the 14 files with remaining flagged answers into a few disjoint
@@ -232,7 +232,7 @@ for line_no, wc, q in results:
      confirm it's even (no orphaned fence — a prior agent caught itself introducing exactly this
      bug once, so check carefully).
    - Diagram/content sanity: compare mermaid-block count (` ```mermaid `) and total fenced-block
-     count per file between `git show <baseline>:written-answers/<file>.md` and the current
+     count per file between `git show <baseline>:all-previous-year-answer/written-answers/<file>.md` and the current
      working-tree file, where `<baseline>` is commit `4478647ea92fc578bf5db44007b90bc6135c49cf`
      (the commit right before this whole trimming pass started — confirm this is still an
      ancestor of HEAD). A count that dropped is not automatically wrong (some agents deliberately
@@ -250,7 +250,7 @@ for line_no, wc, q in results:
    - Commit body must say exactly "Committed by Daihan" — no Claude/AI reference anywhere in the
      commit message (this overrides any default attribution behavior).
    - Suggested command:
-     `git add written-answers/*.md && git commit -m "written-answers: QA pass on remaining over-long answers" -m "Committed by Daihan"`
+     `git add all-previous-year-answer/written-answers/*.md && git commit -m "all-previous-year-answer/written-answers: QA pass on remaining over-long answers" -m "Committed by Daihan"`
      (confirm via `git status`/`git diff --stat` first that only the files you actually touched
      in the QA pass are staged — do not `git add -A` blindly).
    - Then `git push`.

@@ -1,6 +1,6 @@
 # Operating System — Hand Note
 
-Source: `written-answers/operating-system.md` and `mcq-answers/operating-system.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/operating-system.md` and `all-previous-year-answer/mcq-answers/operating-system.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

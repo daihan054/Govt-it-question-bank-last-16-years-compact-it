@@ -1,6 +1,6 @@
 # GK (General Knowledge) — Hand Note
 
-Source: `written-answers/gk.md` and `mcq-answers/gk.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/gk.md` and `all-previous-year-answer/mcq-answers/gk.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

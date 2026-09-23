@@ -1,6 +1,6 @@
 # C Programming — Hand Note
 
-Source: `written-answers/c-programming.md` and `mcq-answers/c-programming.md`. Counts are written as **(MCQ count, Written count)**.
+Source: `all-previous-year-answer/written-answers/c-programming.md` and `all-previous-year-answer/mcq-answers/c-programming.md`. Counts are written as **(MCQ count, Written count)**.
 
 # TOPIC which has previous year questions
 

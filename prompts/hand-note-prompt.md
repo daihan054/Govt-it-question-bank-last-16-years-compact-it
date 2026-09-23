@@ -3,7 +3,7 @@
 SUBJECT = ai-and-ml   (IT chapter — GfG-based, RULE 1 projojjo)
 
 TASK
-"written-answers/ai-and-ml.md" ar "mcq-answers/ai-and-ml.md" ke ekta "chapter" hisebe dhore,
+"all-previous-year-answer/written-answers/ai-and-ml.md" ar "all-previous-year-answer/mcq-answers/ai-and-ml.md" ke ekta "chapter" hisebe dhore,
 ekta hand-note banate hobe: "hand-note/ai-and-ml.md"
 ("hand-note/computer-networks.md" already ache — SEITA-I REFERENCE. Age oita pore nao,
 format, depth, style hubhu oi-rokom hobe. Oi file er kono kichu edit korbe na.)
@@ -22,7 +22,7 @@ CHAPTER-SPECIFIC NOTE (ai-and-ml)
 - GROUP B: ML/AI-er emon topic jegulo ekhono question-e ashe ni kintu ashte pare
   (jemon Decision Tree, SVM, K-Means, Gradient Descent, Bias-Variance, CNN/RNN,
   Generative AI/LLM) — question pattern dekhe nije decide koro.
-Onno kono file touch korbe na. written-answers/ ar mcq-answers/ er kono question/answer/
+Onno kono file touch korbe na. all-previous-year-answer/written-answers/ ar all-previous-year-answer/mcq-answers/ er kono question/answer/
 heading/count change hobe na — shudhu PORA hobe.
 
 GOAL

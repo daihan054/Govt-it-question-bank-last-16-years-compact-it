@@ -1,11 +1,11 @@
 # Theory Clustering Progress
 
 Tracks the subtopic → theory grouping decisions for the RULE 1b task in CLAUDE.md, so the
-identical grouping can be replayed across `all-questions/written/`, `written-answers/`,
-`all-questions/mcq/` and `mcq-answers/` without re-deriving it each time.
+identical grouping can be replayed across `all-previous-year-question/written/`, `all-previous-year-answer/written-answers/`,
+`all-previous-year-question/mcq/` and `all-previous-year-answer/mcq-answers/` without re-deriving it each time.
 
-Order of work (per user instruction): 1) all-questions/written  2) written-answers
-3) all-questions/mcq  4) mcq-answers  5) all-theories-with-previous-questions-attached
+Order of work (per user instruction): 1) all-previous-year-question/written  2) all-previous-year-answer/written-answers
+3) all-previous-year-question/mcq  4) all-previous-year-answer/mcq-answers  5) all-theories-with-previous-questions-attached
 (step 5 is a content-sync check only, NOT a clustering task).
 
 Workflow per subtopic: extract question blocks by exact byte slice from source (never retype
@@ -17,12 +17,12 @@ Reusable scripts live in the scratchpad dir: `cluster_lib.py`, `rebuild_toc.py`,
 `find_dup_ranges2.py` (from an earlier task, may still be useful).
 
 Status legend: DONE = subtopic reorganized + TOC rebuilt + verified + committed (in
-all-questions/written/ so far). NO SPLIT = subtopic is already single-theme, left flat.
+all-previous-year-question/written/ so far). NO SPLIT = subtopic is already single-theme, left flat.
 PENDING = split decided (by analysis agent) but not yet applied to any file.
 
-## Folder 1: all-questions/written/ — ALL 24 FILES DONE ✓
+## Folder 1: all-previous-year-question/written/ — ALL 24 FILES DONE ✓
 
-Every file in `all-questions/written/` has been reorganized (or confirmed to need no change),
+Every file in `all-previous-year-question/written/` has been reorganized (or confirmed to need no change),
 TOC rebuilt to nested bullet format, content-multiset verified against git HEAD before each
 change, anchors verified, and committed+pushed individually:
 ai-and-ml.md, algorithm.md, bangla.md, c-programming.md (no split needed), cloud-computing.md
@@ -33,9 +33,9 @@ split needed), math.md, microprocessor-and-computer-architecture.md, ms-office.m
 needed), oop.md, operating-system.md, programming-languages.md, software-engineering.md,
 web-technology.md.
 
-## Folder 2: written-answers/ — ALL 24 FILES DONE ✓
+## Folder 2: all-previous-year-answer/written-answers/ — ALL 24 FILES DONE ✓
 
-Replayed the identical Folder-1 groupings onto every written-answers/*.md file (18 files
+Replayed the identical Folder-1 groupings onto every all-previous-year-answer/written-answers/*.md file (18 files
 actually needed the split applied; the other 6 — c-programming.md, cloud-computing.md,
 compiler-and-toc.md, english.md, image-processing.md, ms-office.md — needed zero changes since
 every one of their subtopics was NO SPLIT in Folder 1 too).
@@ -52,11 +52,11 @@ and thread the returned preamble into `build_section(..., preamble=preamble)` go
 default (allow_preamble=False) now raises loudly instead of silently dropping content, which is a
 useful safety net but should not be relied on in place of the content-multiset check.
 
-NEXT STEP: Folder 3 (all-questions/mcq/) — this needs a FRESH clustering analysis (different
+NEXT STEP: Folder 3 (all-previous-year-question/mcq/) — this needs a FRESH clustering analysis (different
 file, different subtopic structure from written/). Same method: per-file, per-subtopic, decide
 NO SPLIT vs SPLIT with theme names + original question numbers, then apply with
 extract_blocks/build_section + rebuild_toc.py, verifying content-multiset match every time.
-After mcq/ is fully done, replay its exact grouping onto mcq-answers/ (Folder 4), the same way
+After mcq/ is fully done, replay its exact grouping onto all-previous-year-answer/mcq-answers/ (Folder 4), the same way
 Folder 1's plan was replayed onto Folder 2.
 
 ---
@@ -348,16 +348,16 @@ NOTE: theme names with Bengali text must be copied byte-exact from the source fi
 
 ---
 
-## Folder 2: written-answers/ — NOT STARTED (replay Folder 1's exact grouping per file once that file is done in Folder 1)
+## Folder 2: all-previous-year-answer/written-answers/ — NOT STARTED (replay Folder 1's exact grouping per file once that file is done in Folder 1)
 
-## Folder 3: all-questions/mcq/ — ALL 24 FILES DONE ✓
-## Folder 4: mcq-answers/ — ALL 24 FILES DONE ✓ (replayed identically, per-file, alongside Folder 3 instead of as a separate pass)
+## Folder 3: all-previous-year-question/mcq/ — ALL 24 FILES DONE ✓
+## Folder 4: all-previous-year-answer/mcq-answers/ — ALL 24 FILES DONE ✓ (replayed identically, per-file, alongside Folder 3 instead of as a separate pass)
 
-Every file in `all-questions/mcq/` has been reorganized (or confirmed NO SPLIT), and the
-identical plan replayed onto its `mcq-answers/` counterpart, verified (content-multiset +
+Every file in `all-previous-year-question/mcq/` has been reorganized (or confirmed NO SPLIT), and the
+identical plan replayed onto its `all-previous-year-answer/mcq-answers/` counterpart, verified (content-multiset +
 anchors) and committed+pushed separately per file per folder.
 
-### Files done in mcq/ + mcq-answers/ (group D applied, then fresh analysis for the rest):
+### Files done in mcq/ + all-previous-year-answer/mcq-answers/ (group D applied, then fresh analysis for the rest):
 - ms-office.md — DONE: MS Office & Shortcuts (4) SPLIT: General Computer & OS Knowledge (2): 1,2;
   English Language & Literature (2): 3,4. All other subtopics NO SPLIT.
 - oop.md — DONE: Polymorphism & Overloading (16) SPLIT: Polymorphism & Overloading (13):
@@ -498,15 +498,15 @@ transcript for this session; the summaries above are sufficient to re-derive int
 needed, and the actual grouping is now permanently encoded in the committed files themselves.
 
 Post-completion audit (this session): ran a full content-multiset check (verify.py) for every
-one of these 18 files in both folders, plus check_anchors.py across all 48 mcq/mcq-answers
+one of these 18 files in both folders, plus check_anchors.py across all 48 mcq/all-previous-year-answer/mcq-answers
 files. First pass used commit beafceb as the "before" baseline and flagged an answer+explanation
-in mcq-answers/dld.md (Q3, "digital circuit shown in the figure") as a suspicious new addition —
-that was WRONG: beafceb (2026-09-14) predates the entire separate mcq-answers answer-writing
+in all-previous-year-answer/mcq-answers/dld.md (Q3, "digital circuit shown in the figure") as a suspicious new addition —
+that was WRONG: beafceb (2026-09-14) predates the entire separate all-previous-year-answer/mcq-answers answer-writing
 pipeline that ran between beafceb and e02aea6 (2026-09-16 23:34, the actual commit right before
 clustering started), so of course beafceb didn't have it yet. Commit 3cf3fed wrongly deleted
 that legitimate, previously-authored answer. Caught when the user asked for a full diff against
 the true pre-task commit e02aea6 instead — re-ran verify.py for all 70 changed question-bank
-files (written/, written-answers/, all-questions/mcq/, mcq-answers/) between e02aea6 and current
+files (written/, all-previous-year-answer/written-answers/, all-previous-year-question/mcq/, all-previous-year-answer/mcq-answers/) between e02aea6 and current
 HEAD, which surfaced exactly this one real discrepancy. Fixed by restoring the answer+explanation
 in commit 7689949 (question sits in an unsplit "Combinational Circuits (MUX, Decoder)" section
 so its position/numbering was unaffected by clustering). Re-ran the same 70-file audit against
@@ -515,7 +515,7 @@ audit, use the commit immediately preceding the task's own first commit — not 
 commit happened to be HEAD at conversation start, since unrelated work can land in between.
 
 Known cosmetic-only issue NOT fixed (needs your explicit go-ahead since fixing it means
-rewriting shared git history): one commit from tonight (computer-fundamental.md, all-questions/
+rewriting shared git history): one commit from tonight (computer-fundamental.md, all-previous-year-question/
 mcq/, from the parallel run) has a stray `Co-Authored-By: Claude Sonnet 5` trailer, which
 violates RULE 2. No other commit has this. Content is fine; only that one commit message is
 non-compliant. Left as-is pending your decision (a rebase+force-push would be needed to fix it,
@@ -528,6 +528,6 @@ content-correct-but-mislabeled (one case) or cleanly reverted+reapplied (another
 content was lost in either incident; verified by the audit above. Future large parallel passes
 in this repo should either use separate worktrees per agent, or serialize git commit/push.
 
-## Folder 5: all-theories-with-previous-questions-attached/ — check only if written-answers/mcq-answers content changed (NOT a clustering task; not yet checked for this Folder 3/4 pass — mcq-answers/ content itself wasn't edited, only reorganized, so no sync should be needed, but worth a spot check)
+## Folder 5: all-theories-with-previous-questions-attached/ — check only if all-previous-year-answer/written-answers or all-previous-year-answer/mcq-answers content changed (NOT a clustering task; not yet checked for this Folder 3/4 pass — all-previous-year-answer/mcq-answers/ content itself wasn't edited, only reorganized, so no sync should be needed, but worth a spot check)
 
 ## ALL FOLDERS DONE — task complete as of this session (2026-09-17)
