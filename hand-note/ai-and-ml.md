@@ -1483,6 +1483,58 @@ Clean data → transform → extract → select → iterate.
 ### Common techniques
 **One-hot encoding** (category → binary columns), **binning**, **feature splitting**, text pre-processing (stop-words, stemming, vectorising). Handling **missing values** is also part of preprocessing.
 
+### Handling missing values (the three types)
+
+Before fixing missing data, first work out **why** it is missing — the right fix depends entirely on the pattern:
+```
+MCAR (Missing Completely At Random)  : the missingness has NOTHING to do
+    with any variable, observed or not — pure chance. Safest case: almost
+    any imputation method works without introducing bias.
+MAR (Missing At Random)                : the missingness depends on
+    ANOTHER observed column, but not on the missing value itself
+    e.g. younger survey respondents are more likely to skip a question
+    -> age (observed) explains the pattern, not the hidden answer itself
+MNAR (Missing Not At Random)             : the missingness depends on the
+    MISSING VALUE itself
+    e.g. high-income people are less likely to report their income
+    -> the hardest case; plain imputation can seriously bias the result
+```
+
+### Fixing missing values
+
+```
+Deletion             : drop the ROW if only a few rows are affected, or
+                       drop the whole COLUMN if most of it is empty —
+                       simple, but throws away data (best only for MCAR
+                       with a small missing proportion)
+Mean/Median imputation : fill numeric gaps with the column's mean or
+                       median — MEDIAN is safer, since outliers pull the
+                       mean away from a "typical" value
+Mode imputation          : fill categorical gaps with the most frequent
+                       category
+Forward-fill/interpolation : for time-series data, carry the last known
+                       value forward, or estimate a point between two
+                       known values
+KNN / regression imputation  : predict the missing value from other,
+                       similar rows — more accurate than mean/median,
+                       but slower and more complex
+```
+
+### Fixing noise (bad/extreme values)
+
+```
+Outlier detection   : the IQR rule (values far below Q1 or above Q3) or
+                     a Z-score above ~3 flags likely errors or extremes
+Binning               : replace each value with its BIN's mean/median,
+                     smoothing out small random fluctuations
+Log transform           : compresses very large values, reducing the
+                     effect of extreme outliers on the whole distribution
+```
+
+### A critical leakage rule
+
+Any imputer or scaler must be **fit only on the training data**, then applied unchanged to the validation/test data. Fitting it on the whole dataset (train + test combined) lets information from the test set leak into training, giving an overly optimistic — and wrong — accuracy estimate.
+
 ```mermaid
 flowchart LR
   R["Raw data"] --> C["Clean"]
@@ -1492,7 +1544,7 @@ flowchart LR
 ```
 Good features make a simple model strong.
 
-*Source (GfG): what-is-feature-engineering, ml-understanding-data-processing (search summary) — https://www.geeksforgeeks.org/machine-learning/what-is-feature-engineering/*
+*Source (GfG): what-is-feature-engineering, Handling Missing Values in Machine Learning, Types of Missing Data in Machine Learning (search summary) — https://www.geeksforgeeks.org/machine-learning/what-is-feature-engineering/, https://www.geeksforgeeks.org/data-analysis/handling-missing-values-machine-learning/, https://www.geeksforgeeks.org/machine-learning/types-of-missing-data-in-machine-learning/*
 
 ## AI Ethics, Bias & Fairness (0, 0)
 
