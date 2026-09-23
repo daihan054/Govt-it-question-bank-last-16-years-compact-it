@@ -8,7 +8,7 @@ consumed prompt `.txt` file deleted, and the deletion + this file's update are c
 |---|---|---|
 | c-programming | done | 404/413 questions used (9 excluded: PHP/DB, Java, OOP, BST DSA, JS, subnet mask, GK, RL) |
 | database | done | 529/531 questions used (2 excluded: data logger/call-center, RFID) |
-| data-structure | pending | prompt file recreated after being deleted before processing; queued again |
+| data-structure | done | 193/197 questions used (4 excluded: 2 OOP-content questions misfiled under written's own "Tree Data Structures" sub-theme, an HTML question and an OS multiprocessing question both inside MCQ's own "Off-topic/Misplaced" bucket); Stack vs Queue and Array vs Linked List comparison sub-themes merged into stack/linked_list per chapter note; 8 Group A + 10 Group B topics |
 | dld | done | 231/236 questions used (5 excluded: sentence correction, business scenario, tree traversal, BST insertion x2) |
 | electrical-and-electronics | done | 151/155 questions used (4 excluded: memory hierarchy calc, 3x Mechanical Engineering) |
 | english | done | 396/399 questions used (3 excluded: Victory Day date, RAM full form, SQL SELECT clause — all GK/CS strays inside MCQ's own "Off-topic/Misplaced" bucket) |
