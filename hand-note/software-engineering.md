@@ -1007,7 +1007,23 @@ Commit          : a saved snapshot of changes, with a message describing them
 Branch            : an independent line of development, for working on a
                     feature without disturbing the main code
 Merge               : combining changes from one branch back into another
+Push                  : uploads LOCAL commits to a REMOTE repository, so
+                    other people can see and pull them
 ```
+
+### Committing vs Pushing
+
+`git commit` saves a checkpoint **only inside your own local repository** — no internet connection is needed, and no one else can see it yet. `git push` then **uploads** those local commits to a shared remote repository (like GitHub), making them visible to the rest of the team.
+```
+Working Directory --add--> Staging --commit--> Local Repo --push--> Remote Repo
+```
+
+| Point | git commit | git push |
+|---|---|---|
+| Lands in | Local repository (your machine) | Remote repository (shared server) |
+| Internet needed? | No | Yes |
+| Who sees the change? | Only you | The whole team |
+- A developer can `commit` many times **offline** to build up a history, but none of those commits reach the team until a `push` is run — **every push sends commits, but a commit by itself does nothing for the team until it is pushed.**
 
 ### Resolving a conflict in Git
 
@@ -1057,7 +1073,7 @@ flowchart LR
 ```
 A branch lets a developer experiment freely without touching the main line of history, until they're ready to merge their finished work back in.
 
-*Source (GfG): What Is Git Version Control?, Version Control Systems — https://www.geeksforgeeks.org/git/what-is-git-version-control/, https://www.geeksforgeeks.org/git/version-control-systems/*
+*Source (GfG): What Is Git Version Control?, Version Control Systems, Difference Between "git commit" and "git push" — https://www.geeksforgeeks.org/git/what-is-git-version-control/, https://www.geeksforgeeks.org/git/version-control-systems/, https://www.geeksforgeeks.org/git/difference-between-git-commit-and-git-push/*
 
 **Previous MCQ questions:**
 - **Which of the following is an appropriate category of system maintenance performed for the purpose of modifying the system to cope with changes in the software environment?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 113 (ET: N/A)]*
