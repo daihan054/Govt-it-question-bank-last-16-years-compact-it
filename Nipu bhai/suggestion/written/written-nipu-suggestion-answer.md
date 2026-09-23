@@ -1,19 +1,20 @@
 <!-- TOC START -->
-**Table of Contents** — 11 topics · 50 questions
+**Table of Contents** — 12 topics · 55 questions
 
 | # | Topic | Questions |
 |---|---|---|
 | 1 | [Data Structures (8)](#data-structures-8) | 8 |
 | 2 | [Programming & Problem Solving (8)](#programming--problem-solving-8) | 8 |
-| 3 | [Algorithms (7)](#algorithms-7) | 7 |
-| 4 | [Database (DBMS & SQL) (7)](#database-dbms--sql-7) | 7 |
+| 3 | [Database (DBMS & SQL) (8)](#database-dbms--sql-8) | 8 |
+| 4 | [Algorithms (7)](#algorithms-7) | 7 |
 | 5 | [Computer Networks (6)](#computer-networks-6) | 6 |
 | 6 | [Computer Network Security (5)](#computer-network-security-5) | 5 |
-| 7 | [AI & Machine Learning (3)](#ai--machine-learning-3) | 3 |
-| 8 | [Software Engineering (2)](#software-engineering-2) | 2 |
-| 9 | [Object-Oriented Programming (2)](#object-oriented-programming-2) | 2 |
+| 7 | [Software Engineering (4)](#software-engineering-4) | 4 |
+| 8 | [AI & Machine Learning (3)](#ai--machine-learning-3) | 3 |
+| 9 | [Object-Oriented Programming (3)](#object-oriented-programming-3) | 3 |
 | 10 | [Digital Logic Design (1)](#digital-logic-design-1) | 1 |
 | 11 | [Operating System (1)](#operating-system-1) | 1 |
+| 12 | [Mathematics (1)](#mathematics-1) | 1 |
 
 <!-- TOC END -->
 
@@ -223,6 +224,14 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
 6. **Write a Program Floyd's triangle n=5:** [hand-note/c-programming.md/Loops & Control Statements]
 
+   ```text
+   1
+   0 1
+   1 0 1
+   0 1 0 1
+   1 0 1 0 1
+   ```
+
    Answer: The pattern asked for is the 0-1 triangle: row i holds i numbers, and a cell is 1 when (row + column) is even.
    ```c
    for (int i = 1; i <= 5; i++) {
@@ -240,22 +249,44 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
 
 7. **Write a C Program Find sum of the series:** [hand-note/c-programming.md/Loops & Control Statements]
 
-   Answer: The differences are 1, 2, 3, 4 — the gap grows by one each time, so T(n) = 1 + n(n−1)/2.
+   ```text
+   1+2+4+7+11+…….+N
+   ```
+
+   Answer: Each term is the previous term plus a gap that grows by one: 1, then +1 gives 2, +2 gives 4, +3 gives 7, +4 gives 11. Here N is the last term, not the number of terms, so keep adding while the term is at most N.
    ```c
-   int n, term = 1, sum = 0;
-   scanf("%d", &n);                     /* n = number of terms */
-   for (int i = 1; i <= n; i++) {
+   int N, term = 1, gap = 1, sum = 0;
+   scanf("%d", &N);                     /* N = last term, e.g. 11 */
+   while (term <= N) {
        printf("%d ", term);
        sum += term;
-       term += i;                       /* gap grows +1, +2, +3 */
+       term += gap;                     /* next term */
+       gap++;                           /* gap grows 1, 2, 3, ... */
    }
    printf("\nSum = %d\n", sum);
-   /* n = 5 -> 1 2 4 7 11, Sum = 25 */
+   /* N = 11 -> 1 2 4 7 11, Sum = 25 */
    ```
-   - Check: T(5) = 1 + (5 × 4)/2 = 11, which matches.
-   - Closed form: S(n) = n + (n³ − n)/6, so S(5) = 5 + 20 = 25.
+   - If N is not itself a term (for example N = 10), the loop stops at the last term not above N: 1 2 4 7, Sum = 14.
+   - The k-th term is T(k) = 1 + k(k−1)/2, so T(5) = 1 + 10 = 11, which matches.
+   - The sum of the first k terms is k + (k³ − k)/6, so for k = 5 it is 5 + 20 = 25.
 
 8. **Output find out from recursion:** [hand-note/c-programming.md/Recursion + Operators]
+
+   ```c
+   #include <stdio.h>
+
+   void fun(int x) {
+     if(x < 0) return;
+     printf("%d\n", x--);
+     fun(--x);
+     printf("%d\n", x);
+   }
+
+   int main() {
+     fun(5);
+     return 0;
+   }
+   ```
 
    Answer: `printf("%d\n", x--)` prints x then decreases it, while `fun(--x)` decreases x first and then passes it, so x drops by 2 before each call.
    ```
@@ -270,6 +301,140 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    ```
    - Each level prints twice, going down and coming back, except the last call.
    - `x` is a separate local copy per call, so the second print shows that call's own x.
+
+## Database (DBMS & SQL) (8)
+
+1. **Consider a concurrent transaction schedule involving two data items, X and Y.**
+
+   * T1: Read(X), Write(X), Read(Y), Write(Y)
+   * T2: Read(Y), Write(Y), Read(X), Write(X)
+
+   **Describe how the standard 2PL protocol treats these transactions. Contrast with Strict 2PL.** [hand-note/database.md/Transactions & Concurrency Control]
+
+   Answer: 2PL gives each transaction a growing phase that only takes locks and a shrinking phase that only releases them. It guarantees a conflict-serializable schedule.
+   - T1 locks and writes X while T2 locks and writes Y; T1 then asks for Y and T2 for X, so both wait — a `deadlock`.
+   - 2PL does not prevent deadlock, so the DBMS detects it with a wait-for graph and aborts one transaction.
+   - Basic 2PL may release a lock before commit, so an abort forces others to roll back — a `cascading rollback` from a dirty read.
+
+   | Point | Basic 2PL | Strict 2PL |
+   |---|---|---|
+   | Write locks released | In the shrinking phase | Only at commit or abort |
+   | Cascading rollback | Possible | Not possible |
+   | Deadlock possible | Yes | Yes |
+
+   - Here the deadlock happens under both, since the conflict is in the lock order, not the release policy. Strict 2PL only removes the cascading rollback, which is why real systems use it.
+
+2. **You are designing a database for a Library. Explain the relationship between a "Book" table and a "Borrower" table. Is it 1-to-1, 1-to-Many, or Many-to-Many? Justify your answer.** [hand-note/database.md/ER Diagram & Database Design]
+
+   Answer: The relationship is `Many-to-Many (M:N)`.
+   - One borrower borrows many books over time, and one book title is borrowed by many different borrowers one after another, so both sides are "many".
+   - A relational database cannot hold M:N directly, so a junction table `Borrows` is created.
+   - It carries both primary keys as foreign keys plus the attributes of the relationship — issue date, due date, return date.
+   ```
+   BOOK (book_id PK) --1---M-- BORROWS --M---1-- BORROWER (borrower_id PK)
+         title, author           loan_id PK           name, phone
+                                 book_id FK, borrower_id FK
+                                 issue_date, due_date, return_date
+   ```
+   - So the M:N becomes two 1:M relations — Book to Borrows, and Borrower to Borrows.
+   - If each physical copy is tracked, Book to Copy is 1:M and the loan is between Copy and Borrower, but over time it is still M:N.
+
+3. **Suppose that we have a relational database with the following tables. Underlined attributes represent primary keys:** [hand-note/database.md/ER Diagram & Database Design]
+
+   * Movies (mid, title, year)
+   * People (pid, name)
+   * Genres (gid, genre)
+   * HasRole (pid, mid, role)
+   * HasGenre (gid, mid)
+
+   Answer: The schema has three entity tables and two relationship tables.
+   - Movies(mid, title, year) holds one row per film, keyed by mid.
+   - People(pid, name) holds actors, directors and crew, keyed by pid.
+   - Genres(gid, genre) holds the genre list, keyed by gid.
+   - HasRole(pid, mid, role) links a person to a movie and records what they did in it, keyed by (pid, mid, role) with pid and mid as foreign keys.
+   - So People to Movies is many-to-many — one person acts in many films, one film has many people.
+   - HasGenre(gid, mid) links a genre to a movie, keyed by (gid, mid), also many-to-many.
+   - Both are junction tables, since a relational database cannot store M:N directly; each splits it into two one-to-many relations.
+
+4. **Write an SQL query to return the number of movies that are romantic comedies.** [hand-note/database.md/SQL SELECT Queries]
+
+   Answer: A romantic comedy carries both 'Romance' and 'Comedy', so the two genre rows must be grouped per movie and counted.
+   ```sql
+   SELECT COUNT(*) AS romantic_comedies
+   FROM ( SELECT hg.mid
+          FROM HasGenre hg JOIN Genres g ON g.gid = hg.gid
+          WHERE g.genre IN ('Romance', 'Comedy')
+          GROUP BY hg.mid
+          HAVING COUNT(DISTINCT g.genre) = 2 ) AS rc;
+   ```
+   - The join attaches the genre name, and WHERE keeps only the two genres wanted.
+   - `GROUP BY hg.mid` collects one movie's genre rows together.
+   - `HAVING COUNT(DISTINCT g.genre) = 2` keeps only movies having both, not just one.
+   - The outer COUNT(*) then counts those movies.
+
+5. **What is the full meaning of SQL? List of the aggregate function. Write SQL Query of a table and its output.** [hand-note/database.md/SQL SELECT Queries]
+
+   Answer: SQL stands for `Structured Query Language`, the standard language for storing, reading and managing data in a relational database.
+   - Aggregate functions take many rows and return one value: COUNT(), SUM(), AVG(), MAX(), MIN().
+   - All ignore NULL except `COUNT(*)`, which counts every row.
+   ```sql
+   SELECT dept, COUNT(*) AS total, SUM(salary) AS total_sal, AVG(salary) AS avg_sal
+   FROM Employee GROUP BY dept ORDER BY avg_sal DESC;
+
+   dept  | total | total_sal | avg_sal
+   ------+-------+-----------+---------
+   IT    |     2 |    110000 |   55000
+   Sales |     1 |     55000 |   55000
+   HR    |     2 |     85000 |   42500
+   ```
+   - WHERE filters rows before grouping and HAVING filters groups after aggregation, so an aggregate can never appear in WHERE.
+
+6. **Draw the ER diagram of the Library management system.** [hand-note/database.md/ER Diagram & Database Design]
+
+   Answer: The entities are Member, Book, Author, Publisher and Staff. A loan is many-to-many between member and book, so it becomes its own table.
+   ```mermaid
+   erDiagram
+       MEMBER ||--o{ LOAN : borrows
+       BOOK ||--o{ LOAN : "is issued in"
+       BOOK }o--|| PUBLISHER : "published by"
+       BOOK }o--o{ AUTHOR : "written by"
+       STAFF ||--o{ LOAN : issues
+       LOAN ||--o| FINE : incurs
+   ```
+   - Member to Loan and Book to Loan are both 1:M, so Member to Book is M:N with LOAN as the junction table.
+   - Book to Publisher is M:1; Book to Author is M:N, needing a Book_Author bridge table.
+   - Loan to Fine is 1:0..1, as a fine exists only when a book returns late.
+
+7. **Discuss about different types of relations in DBMS.** [hand-note/database.md/ER Diagram & Database Design]
+
+   Answer: A relationship shows how rows of one table link to rows of another, and its type is set by the cardinality of each side.
+   - One-to-One (1:1) — one row in A matches exactly one in B, such as Employee and Passport, built with a UNIQUE foreign key.
+   - One-to-Many (1:M) — the commonest, such as one Department with many Employees; the foreign key goes on the "many" side.
+   - Many-to-One (M:1) — the same relationship seen from the other direction.
+   - Many-to-Many (M:N) — many on both sides, such as Students and Courses; it needs a junction table such as Enrollment(student_id, course_id, grade), which splits it into two 1:M relations.
+   - Self-referencing (unary) — a table relates to itself, such as Employee holding manager_id.
+   - Participation: total means every row must take part, partial means it may not.
+
+8. **Assuming an Employees table with the structure: employee_id, employee_name, department_id, and salary.**
+
+   * a. To find the total number of employees in each department.
+   * b. To calculate the average salary across all employees in the organization. [hand-note/database.md/SQL SELECT Queries]
+
+   Answer: Part a needs GROUP BY with COUNT, and part b needs AVG over the whole table.
+   ```sql
+   -- a. total number of employees in each department
+   SELECT department_id, COUNT(*) AS total_employees
+   FROM Employees
+   GROUP BY department_id;
+
+   -- b. average salary across all employees
+   SELECT AVG(salary) AS average_salary
+   FROM Employees;
+   ```
+   - `GROUP BY department_id` puts the rows with the same department into one group, and `COUNT(*)` counts the rows in each group, giving one output row per department.
+   - Part b has no GROUP BY, so all rows form one group and AVG returns a single value.
+   - AVG ignores NULL salaries, while `COUNT(*)` counts every row.
+   - Employees with a NULL department_id fall into one group of their own.
 
 ## Algorithms (7)
 
@@ -386,119 +551,6 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    ```
    - Memoization (top-down) and tabulation (bottom-up) are both O(n) time and O(n) space; keeping only the last two values makes it O(1) space.
    - Both DP conditions hold: overlapping subproblems, and optimal substructure from fib(n−1) and fib(n−2).
-
-## Database (DBMS & SQL) (7)
-
-1. **Consider a concurrent transaction schedule involving two data items, X and Y.**
-
-   * T1: Read(X), Write(X), Read(Y), Write(Y)
-   * T2: Read(Y), Write(Y), Read(X), Write(X)
-
-   **Describe how the standard 2PL protocol treats these transactions. Contrast with Strict 2PL.** [hand-note/database.md/Transactions & Concurrency Control]
-
-   Answer: 2PL gives each transaction a growing phase that only takes locks and a shrinking phase that only releases them. It guarantees a conflict-serializable schedule.
-   - T1 locks and writes X while T2 locks and writes Y; T1 then asks for Y and T2 for X, so both wait — a `deadlock`.
-   - 2PL does not prevent deadlock, so the DBMS detects it with a wait-for graph and aborts one transaction.
-   - Basic 2PL may release a lock before commit, so an abort forces others to roll back — a `cascading rollback` from a dirty read.
-
-   | Point | Basic 2PL | Strict 2PL |
-   |---|---|---|
-   | Write locks released | In the shrinking phase | Only at commit or abort |
-   | Cascading rollback | Possible | Not possible |
-   | Deadlock possible | Yes | Yes |
-
-   - Here the deadlock happens under both, since the conflict is in the lock order, not the release policy. Strict 2PL only removes the cascading rollback, which is why real systems use it.
-
-2. **You are designing a database for a Library. Explain the relationship between a "Book" table and a "Borrower" table. Is it 1-to-1, 1-to-Many, or Many-to-Many? Justify your answer.** [hand-note/database.md/ER Diagram & Database Design]
-
-   Answer: The relationship is `Many-to-Many (M:N)`.
-   - One borrower borrows many books over time, and one book title is borrowed by many different borrowers one after another, so both sides are "many".
-   - A relational database cannot hold M:N directly, so a junction table `Borrows` is created.
-   - It carries both primary keys as foreign keys plus the attributes of the relationship — issue date, due date, return date.
-   ```
-   BOOK (book_id PK) --1---M-- BORROWS --M---1-- BORROWER (borrower_id PK)
-         title, author           loan_id PK           name, phone
-                                 book_id FK, borrower_id FK
-                                 issue_date, due_date, return_date
-   ```
-   - So the M:N becomes two 1:M relations — Book to Borrows, and Borrower to Borrows.
-   - If each physical copy is tracked, Book to Copy is 1:M and the loan is between Copy and Borrower, but over time it is still M:N.
-
-3. **Suppose that we have a relational database with the following tables. Underlined attributes represent primary keys:** [hand-note/database.md/ER Diagram & Database Design]
-
-   * Movies (mid, title, year)
-   * People (pid, name)
-   * Genres (gid, genre)
-   * HasRole (pid, mid, role)
-   * HasGenre (gid, mid)
-
-   Answer: The schema has three entity tables and two relationship tables.
-   - Movies(mid, title, year) holds one row per film, keyed by mid.
-   - People(pid, name) holds actors, directors and crew, keyed by pid.
-   - Genres(gid, genre) holds the genre list, keyed by gid.
-   - HasRole(pid, mid, role) links a person to a movie and records what they did in it, keyed by (pid, mid, role) with pid and mid as foreign keys.
-   - So People to Movies is many-to-many — one person acts in many films, one film has many people.
-   - HasGenre(gid, mid) links a genre to a movie, keyed by (gid, mid), also many-to-many.
-   - Both are junction tables, since a relational database cannot store M:N directly; each splits it into two one-to-many relations.
-
-4. **Write an SQL query to return the number of movies that are romantic comedies.** [hand-note/database.md/SQL SELECT Queries]
-
-   Answer: A romantic comedy carries both 'Romance' and 'Comedy', so the two genre rows must be grouped per movie and counted.
-   ```sql
-   SELECT COUNT(*) AS romantic_comedies
-   FROM ( SELECT hg.mid
-          FROM HasGenre hg JOIN Genres g ON g.gid = hg.gid
-          WHERE g.genre IN ('Romance', 'Comedy')
-          GROUP BY hg.mid
-          HAVING COUNT(DISTINCT g.genre) = 2 ) AS rc;
-   ```
-   - The join attaches the genre name, and WHERE keeps only the two genres wanted.
-   - `GROUP BY hg.mid` collects one movie's genre rows together.
-   - `HAVING COUNT(DISTINCT g.genre) = 2` keeps only movies having both, not just one.
-   - The outer COUNT(*) then counts those movies.
-
-5. **What is the full meaning of SQL? List of the aggregate function. Write SQL Query of a table and its output.** [hand-note/database.md/SQL SELECT Queries]
-
-   Answer: SQL stands for `Structured Query Language`, the standard language for storing, reading and managing data in a relational database.
-   - Aggregate functions take many rows and return one value: COUNT(), SUM(), AVG(), MAX(), MIN().
-   - All ignore NULL except `COUNT(*)`, which counts every row.
-   ```sql
-   SELECT dept, COUNT(*) AS total, SUM(salary) AS total_sal, AVG(salary) AS avg_sal
-   FROM Employee GROUP BY dept ORDER BY avg_sal DESC;
-
-   dept  | total | total_sal | avg_sal
-   ------+-------+-----------+---------
-   IT    |     2 |    110000 |   55000
-   Sales |     1 |     55000 |   55000
-   HR    |     2 |     85000 |   42500
-   ```
-   - WHERE filters rows before grouping and HAVING filters groups after aggregation, so an aggregate can never appear in WHERE.
-
-6. **Draw the ER diagram of the Library management system.** [hand-note/database.md/ER Diagram & Database Design]
-
-   Answer: The entities are Member, Book, Author, Publisher and Staff. A loan is many-to-many between member and book, so it becomes its own table.
-   ```mermaid
-   erDiagram
-       MEMBER ||--o{ LOAN : borrows
-       BOOK ||--o{ LOAN : "is issued in"
-       BOOK }o--|| PUBLISHER : "published by"
-       BOOK }o--o{ AUTHOR : "written by"
-       STAFF ||--o{ LOAN : issues
-       LOAN ||--o| FINE : incurs
-   ```
-   - Member to Loan and Book to Loan are both 1:M, so Member to Book is M:N with LOAN as the junction table.
-   - Book to Publisher is M:1; Book to Author is M:N, needing a Book_Author bridge table.
-   - Loan to Fine is 1:0..1, as a fine exists only when a book returns late.
-
-7. **Discuss about different types of relations in DBMS.** [hand-note/database.md/ER Diagram & Database Design]
-
-   Answer: A relationship shows how rows of one table link to rows of another, and its type is set by the cardinality of each side.
-   - One-to-One (1:1) — one row in A matches exactly one in B, such as Employee and Passport, built with a UNIQUE foreign key.
-   - One-to-Many (1:M) — the commonest, such as one Department with many Employees; the foreign key goes on the "many" side.
-   - Many-to-One (M:1) — the same relationship seen from the other direction.
-   - Many-to-Many (M:N) — many on both sides, such as Students and Courses; it needs a junction table such as Enrollment(student_id, course_id, grade), which splits it into two 1:M relations.
-   - Self-referencing (unary) — a table relates to itself, such as Employee holding manager_id.
-   - Participation: total means every row must take part, partial means it may not.
 
 ## Computer Networks (6)
 
@@ -663,6 +715,69 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Spoofing example: ARP replies claim the gateway's IP belongs to the attacker's MAC, so traffic passes through the attacker.
    - The two combine — ARP spoofing redirects traffic and sniffing then reads it, making a man-in-the-middle attack.
 
+## Software Engineering (4)
+
+1. **Assume a banking application wants to add a fingerprint system for their App. Write one functional requirement and one security requirement.** [hand-note/software-engineering.md/Software Requirements Engineering]
+
+   Answer: A functional requirement says what the system must do; a security requirement is non-functional and says how it must protect itself.
+   - FR-01: The app shall let a registered customer log in with a fingerprint stored on the device, opening the dashboard within 3 seconds of a match. After 3 failed attempts it shall fall back to PIN and lock fingerprint login for 30 minutes.
+   - SR-01: The app shall never store, transmit or log the raw fingerprint image. Matching shall run in the device's secure hardware — Android Keystore or iOS Secure Enclave — and only a pass-or-fail result with a signed token shall reach the app, sent over TLS 1.2 or higher and expiring within 5 minutes.
+   - Both are testable: a tester can measure the 3 seconds, the 3 attempts and the lockout.
+   - The security one states a control, not a feature, and follows the rule that biometric data never leaves the device.
+   - A vague line such as "the app should be secure" cannot be tested and earns no marks.
+
+2. **What is Version Control (e.g., Git)? Explain the specific difference between "Committing" code and "Pushing" code.** [hand-note/software-engineering.md/Version Control]
+
+   Answer: A version control system records every change to a set of files, so any old version can be restored and many people can work together without overwriting each other.
+   - It gives a full history of who changed what, the ability to return to any version, and branching.
+   - Git is distributed, so every developer holds a complete repository copy and most work needs no network.
+   ```
+   Working Directory --add--> Staging --commit--> Local Repo --push--> Remote Repo
+   ```
+
+   | Point | git commit | git push |
+   |---|---|---|
+   | Lands in | Local repository | Remote repository |
+   | Internet needed | No | Yes |
+   | Who sees it | Only you | The whole team |
+
+   - Committing is a checkpoint in your own copy, so you can commit ten times offline.
+   - Pushing publishes those commits so teammates can pull them.
+   - Every push sends commits, but a commit does nothing for the team until it is pushed.
+
+3. **Which system did you build for a real-life software project? What problems you faced during that time and how to solve this?** [hand-note/software-engineering.md/Software Project Management & Team Organization]
+
+   Answer: This is a personal question, so name a real project you worked on. The example below is only a template, so replace the system, your role and the problems with your own.
+   - System: a Library Management System (web app with a database) built by a team of four. State your role, for example backend developer.
+   - Problem 1 — scope creep: the client kept adding features after the plan was fixed. Fix: write the scope down at the start and route every change through a formal change-control approval.
+   - Problem 2 — missed deadline: the first estimates were too optimistic. Fix: split the work into small tasks, track progress weekly, and drop or postpone low-priority features early.
+   - Problem 3 — bad or duplicate data: the same book or member was entered twice. Fix: add primary keys, unique constraints and input validation in the database.
+   - Problem 4 — poor communication in the team: two people changed the same code. Fix: daily stand-up meetings and Git branches with code review before merging.
+   - Close with the result: what the system does and what you learned.
+
+4. **Given the following values, compute function point when all complexity adjustment factor (CAF) and weighting factors are average:**
+
+   * User Input = 50
+   * User Output = 40
+   * User Inquiries = 35
+   * User Files = 6
+   * External Interface = 4 [hand-note/software-engineering.md/Software Cost Estimation & Build vs Buy Decisions]
+
+   Answer: Function points measure a system's size by counting five kinds of items and giving each an average weight. That total is then multiplied by the Complexity Adjustment Factor.
+
+   | Parameter | Count | Average weight | Result |
+   |---|---|---|---|
+   | External Inputs (User Input) | 50 | 4 | 200 |
+   | External Outputs (User Output) | 40 | 5 | 200 |
+   | External Inquiries (User Inquiries) | 35 | 4 | 140 |
+   | Internal Logical Files (User Files) | 6 | 10 | 60 |
+   | External Interface Files | 4 | 7 | 28 |
+   | **Count total (UFP)** | | | **628** |
+
+   - CAF = 0.65 + 0.01 x Σfi. There are 14 general characteristics rated 0 to 5, and "all average" means each is 3.
+   - Σfi = 14 x 3 = 42, so CAF = 0.65 + 0.42 = 1.07.
+   - FP = UFP x CAF = 628 x 1.07 = 671.96, which is about 672 function points.
+
 ## AI & Machine Learning (3)
 
 1. **Suppose your dataset has missing values and noise. How would you preprocess it?** [hand-note/ai-and-ml.md/Feature Engineering & Data Preprocessing]
@@ -704,37 +819,7 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Unsupervised gets only inputs and finds patterns itself, so it is less accurate but handles large data.
    - Reinforcement learns by trial and error, balancing exploration against exploitation, and the delayed reward makes credit assignment the hard part.
 
-## Software Engineering (2)
-
-1. **Assume a banking application wants to add a fingerprint system for their App. Write one functional requirement and one security requirement.** [hand-note/software-engineering.md/Software Requirements Engineering]
-
-   Answer: A functional requirement says what the system must do; a security requirement is non-functional and says how it must protect itself.
-   - FR-01: The app shall let a registered customer log in with a fingerprint stored on the device, opening the dashboard within 3 seconds of a match. After 3 failed attempts it shall fall back to PIN and lock fingerprint login for 30 minutes.
-   - SR-01: The app shall never store, transmit or log the raw fingerprint image. Matching shall run in the device's secure hardware — Android Keystore or iOS Secure Enclave — and only a pass-or-fail result with a signed token shall reach the app, sent over TLS 1.2 or higher and expiring within 5 minutes.
-   - Both are testable: a tester can measure the 3 seconds, the 3 attempts and the lockout.
-   - The security one states a control, not a feature, and follows the rule that biometric data never leaves the device.
-   - A vague line such as "the app should be secure" cannot be tested and earns no marks.
-
-2. **What is Version Control (e.g., Git)? Explain the specific difference between "Committing" code and "Pushing" code.** [hand-note/software-engineering.md/Version Control]
-
-   Answer: A version control system records every change to a set of files, so any old version can be restored and many people can work together without overwriting each other.
-   - It gives a full history of who changed what, the ability to return to any version, and branching.
-   - Git is distributed, so every developer holds a complete repository copy and most work needs no network.
-   ```
-   Working Directory --add--> Staging --commit--> Local Repo --push--> Remote Repo
-   ```
-
-   | Point | git commit | git push |
-   |---|---|---|
-   | Lands in | Local repository | Remote repository |
-   | Internet needed | No | Yes |
-   | Who sees it | Only you | The whole team |
-
-   - Committing is a checkpoint in your own copy, so you can commit ten times offline.
-   - Pushing publishes those commits so teammates can pull them.
-   - Every push sends commits, but a commit does nothing for the team until it is pushed.
-
-## Object-Oriented Programming (2)
+## Object-Oriented Programming (3)
 
 1. **Explain the concept of Inheritance in Object-Oriented Programming. Name and briefly describe three common types of inheritance used in OOP.** [hand-note/oop.md/Inheritance]
 
@@ -764,6 +849,40 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Overloading needs no inheritance; overriding does. Operator overloading in C++ is another compile-time example.
    - Why it matters: `for (Shape s : shapes) s.draw();` works for any shape added later without changing the loop.
 
+3. **Consider the following Java code:**
+
+   ```java
+   public class Class A {
+     public void m1() {}
+     public void m2(int i) {}
+     public void m3(int i) {}
+     public static void m4(int i) {}
+   }
+   public class Class B extends Class A {
+     public static void m1(int i) {}
+     public void m2(int i) {}
+     public void m3(String s) {}
+     public static void m4(int i) {}
+   }
+   ```
+
+   **Mention which of the methods overload, override, and hide superclass methods. What about the remaining method?** [hand-note/oop.md/Polymorphism]
+
+   Answer: Compare each method of B with the method of the same name in A. First check the parameter list, then whether the method is static. The code writes `Class A` and `Class B`; read them as the classes A and B.
+
+   | Method in B | Compared with A | Result |
+   |---|---|---|
+   | `m1(int)` static | A has `m1()` with no parameter | Overload |
+   | `m2(int)` | A has `m2(int)`, both instance | Override |
+   | `m3(String)` | A has `m3(int)`, different type | Overload |
+   | `m4(int)` static | A has `m4(int)`, both static | Hide |
+
+   - Override: same signature, instance methods, and the object decides which one runs at run time (`m2`).
+   - Hide: same signature, both static, so there is no polymorphism and the reference type decides at compile time (`m4`).
+   - Overload: a different parameter list, so it is a new method that neither overrides nor hides anything (`m1` and `m3`).
+   - The remaining method after override (`m2`) and hide (`m4`) is an overload: `m1` and `m3` overload.
+   - A static method cannot hide an instance method, and an instance method cannot override a static one, so `static m1()` in B would not compile.
+
 ## Digital Logic Design (1)
 
 1. **What is a Universal Gate? Prove that the NAND Gate is a Universal Gate.** [hand-note/dld.md/Logic Gates & Universal Gates]
@@ -791,3 +910,18 @@ Every answer is sized to be written by hand in about 5 minutes on an A4 script w
    - Economy — creating a thread is far cheaper than a process, and switching is faster as the memory map stays.
    - Problems: race conditions needing mutexes, deadlock, timing-dependent bugs that are hard to debug, and one thread crashing kills the process.
    - Examples: a browser tab per thread, a media player decoding audio and video, a database server.
+
+## Mathematics (1)
+
+1. **A rectangle and a square have the same area. The square has a perimeter of 32 meters. The width of the rectangle is 4 meters. Find the length of the rectangle (in meters).** [hand-note/math.md/Geometry & Mensuration]
+
+   Answer: The rectangle and the square have the same area, so find the square's area first and divide it by the rectangle's width.
+   - Perimeter of a square = 4 x side, so side = 32 / 4 = 8 m.
+   - Area of the square = 8 x 8 = 64 m².
+   - Area of the rectangle = length x width = 64, and the width is 4 m, so length = 64 / 4 = 16 m.
+   ```
+   square    : 4a = 32   -> a = 8   -> area = 8 x 8 = 64
+   rectangle : l x 4 = 64            -> l = 16
+   ```
+   - Answer: 16 meters. Check: 16 x 4 = 64, so the areas match.
+   - The rectangle's perimeter would then be 2(16 + 4) = 40 m.
