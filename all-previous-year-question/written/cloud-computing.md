@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 9 subtopics · 38 questions
+**Table of Contents** — 9 subtopics · 39 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
@@ -7,7 +7,7 @@
 | 2 | [Virtualization & Containers (VM vs Container)](#virtualization--containers-vm-vs-container-8) | 8 |
 | 3 | [Cloud Storage & Fundamentals](#cloud-storage--fundamentals-6) | 6 |
 | 4 | [Cluster, Grid & Distributed Computing](#cluster-grid--distributed-computing-4) | 4 |
-| 5 | [Scalability (Horizontal & Vertical Scaling)](#scalability-horizontal--vertical-scaling-2) | 2 |
+| 5 | [Scalability (Horizontal & Vertical Scaling)](#scalability-horizontal--vertical-scaling-3) | 3 |
 | 6 | [Edge Computing & Fog Computing](#edge-computing--fog-computing-2) | 2 |
 | 7 | [Virtualization & Resource Allocation](#virtualization--resource-allocation-1) | 1 |
 | 8 | [High Availability & System Redundancy](#high-availability--system-redundancy-1) | 1 |
@@ -95,11 +95,13 @@ A submarine cable connects Bangladesh to an international data center. At the ca
 
 4. **(খ) Distributed processing কী? উহার বৈশিষ্ট্য ও সুবিধাগুলো লিখুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1094 (ET: N/A)]*
 
-## Scalability (Horizontal & Vertical Scaling) (2)
+## Scalability (Horizontal & Vertical Scaling) (3)
 
 1. **Server rack digram to draw horizontal and vertical scalling.** *[RPGCL Assistant Manager (ICT) 2022 compact it 655 (ET: BUET)]*
 
 2. **Difference between elasticity and scalability of resources in the cloud.** *[BDCCL Assistant Manager (Cloud) 14.10.2022 compact it 749 (ET: N/A)]*
+
+3. **Suppose ICB's server traffic increases from 10,000 to 50,000 hits, but ICB does not migrate to the cloud. Discuss the possible consequences from both the business and technical perspectives.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
 ## Edge Computing & Fog Computing (2)
 
