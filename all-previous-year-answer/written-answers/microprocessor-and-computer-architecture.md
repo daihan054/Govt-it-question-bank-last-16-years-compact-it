@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 11 subtopics · 136 questions
+**Table of Contents** — 11 subtopics · 137 questions
 
 - [Microprocessor Architecture & Functions (36)](#microprocessor-architecture--functions-36)
   - [Microprocessor Definition & Functions (4)](#microprocessor-definition--functions-4)
@@ -12,7 +12,7 @@
   - [8086/8088 Architecture (2)](#80868088-architecture-2)
   - [I/O & Peripheral Interfacing (DMA, PPI, SPI) (3)](#io--peripheral-interfacing-dma-ppi-spi-3)
   - [Cache Memory (1)](#cache-memory-1)
-- [Memory Hierarchy & Storage (26)](#memory-hierarchy--storage-26)
+- [Memory Hierarchy & Storage (27)](#memory-hierarchy--storage-27)
 - [RAID Architecture & Storage (15)](#raid-architecture--storage-15)
 - [Cache Memory (14)](#cache-memory-14)
 - [Secondary Storage (HDD vs SSD) (10)](#secondary-storage-hdd-vs-ssd-10)
@@ -2105,7 +2105,7 @@ Answer:
       2. Capacity Miss: Cache cannot contain all blocks needed during execution.
       3. Conflict Miss (Collision): Multiple memory blocks map to the exact same cache set in direct-mapped or set-associative caches.
 
-## Memory Hierarchy & Storage (26)
+## Memory Hierarchy & Storage (27)
 
 1. **Compare RAM, ROM, cache memory, and secondary storage in terms of speed and usage.** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
 
@@ -3262,6 +3262,22 @@ Answer: `ROM` holds permanent firmware — non-volatile and normally read only. 
     | Purpose | Permanent instructions | Temporary working storage |
 
     - How they cooperate at start-up: RAM is empty when the power comes on, so the CPU begins fetching instructions from `ROM`. The BIOS there tests the hardware and loads the operating system from disk into `RAM`, and from that moment the machine runs out of RAM.
+
+27. **The CPU is fast, but the RAM is slow, causing the CPU to wait for memory access and resulting in slow response time.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+   * **a.** To improve response time, should the CPU or RAM be upgraded? Explain.
+   * **b.** If the RAM speed is doubled, will the memory latency be reduced by half? Explain.
+
+    Answer:
+
+    a) Upgrade RAM, not the CPU:
+    - The slow part here is memory access, not instruction execution, so this is a memory bottleneck (the CPU-memory speed gap).
+    - Making the CPU faster does not help — a faster CPU just reaches the next memory request sooner and ends up waiting even longer for the same slow RAM.
+    - Upgrading RAM (higher clock speed, lower latency, more bandwidth) or adding a larger/faster cache directly cuts the wait time, so it gives the real improvement in response time.
+
+    b) No, latency does not simply become half:
+    - RAM latency has more than one part — the memory chip's own access time, the memory controller/bus delay, and fixed overheads like row activation and command timing.
+    - Doubling the clock speed only shrinks the clock-cycle-dependent part; the fixed, non-frequency-dependent delays stay the same.
+    - So doubling RAM speed improves latency, but by less than half in practice — the exact gain depends on how much of the total delay was actually clock-speed dependent.
 
 ## RAID Architecture & Storage (15)
 

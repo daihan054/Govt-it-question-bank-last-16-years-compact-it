@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 300 questions
+**Table of Contents** — 10 subtopics · 301 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
@@ -8,7 +8,7 @@
 | 3 | [Recursion & Functions](#recursion--functions-39) | 39 |
 | 4 | [Operators, Data Types & Language Concepts](#operators-data-types--language-concepts-25) | 25 |
 | 5 | [Flowcharts & Algorithms](#flowcharts--algorithms-16) | 16 |
-| 6 | [String Manipulation & Algorithms](#string-manipulation--algorithms-15) | 15 |
+| 6 | [String Manipulation & Algorithms](#string-manipulation--algorithms-16) | 16 |
 | 7 | [Formula-Based Series (Practice)](#formula-based-series-practice-5) | 5 |
 | 8 | [File Handling](#file-handling-4) | 4 |
 | 9 | [Pointers](#pointers-4) | 4 |
@@ -1454,7 +1454,7 @@ int main() {
 
 16. **Draw flowchart to input five positive numbers and sort them is ascending order.** *[Combined 3 Banks Assistant Programmer 2018 compact it 1199 (ET: N/A)]*
 
-## String Manipulation & Algorithms (15)
+## String Manipulation & Algorithms (16)
 
 1. **Write a C or Java program to convert string to integer without using any built-in function.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1362 (ET: BUET)]*
 
@@ -1492,6 +1492,8 @@ int main() {
 | str1=x str2=x^2 | No |
 
 15. **String - Find frequency of each character.** *[Huo Academy Coding Practice Set habib collection 60 (ET: N/A)]*
+
+16. **Write a function that takes a string as input and changes each alphabetic character to the next character. Non-alphabetic characters should remain unchanged while maintaining case sensitivity. Also mention the time complexity of your solution.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
 ## Formula-Based Series (Practice) (5)
 

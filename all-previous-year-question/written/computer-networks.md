@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 33 subtopics · 545 questions
+**Table of Contents** — 33 subtopics · 546 questions
 
-- [Subnetting & IP Addressing (119)](#subnetting--ip-addressing-119)
-  - [Subnetting & CIDR Calculations (80)](#subnetting--cidr-calculations-80)
+- [Subnetting & IP Addressing (120)](#subnetting--ip-addressing-120)
+  - [Subnetting & CIDR Calculations (81)](#subnetting--cidr-calculations-81)
   - [IP Address Classes & Public/Private Ranges (28)](#ip-address-classes--publicprivate-ranges-28)
   - [IP Addressing Fundamentals & Special Addresses (11)](#ip-addressing-fundamentals--special-addresses-11)
 - [OSI & TCP/IP Reference Model (57)](#osi--tcpip-reference-model-57)
@@ -58,9 +58,9 @@
 
 ---
 
-## Subnetting & IP Addressing (119)
+## Subnetting & IP Addressing (120)
 
-### Subnetting & CIDR Calculations (80)
+### Subnetting & CIDR Calculations (81)
 
 1. An organization is granted the IPv4 network block 14.24.74.0/24 and needs to segment it into two subnets: Subnet A (requires 120 addresses) and Subnet B (requires 60 addresses). Allocating sequentially from the requirement first to maximize remaining address space, state only the Network Address (with its CIDR mask) and the Broadcast Address for both subnets. [SO IT 25-07-2026]
 
@@ -260,6 +260,8 @@
 
 80. **Given an IP address: 212.15.180.0/24 and wants to divide into 16 subnet.** *[Financial Reporting Council Bangladesh Assistant Programmer; Date: 10 May, 2024 Exam taker: FRCB; Marks: Non:60 Tech:40 [compact it 401]]*
 a) What will be the subnet mask and how many hosts belongs to every subnet. b) What is the first and last address of first and last subnet address?
+
+81. **A /22 network is to be divided into five subnets for five departments with host requirements of 250, 250, 125, 120, and 60. Determine the network address, subnet mask, and usable host range for each subnet.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
 ### IP Address Classes & Public/Private Ranges (28)
 

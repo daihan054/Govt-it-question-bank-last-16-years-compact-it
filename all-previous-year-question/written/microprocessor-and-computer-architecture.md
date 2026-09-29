@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 11 subtopics · 136 questions
+**Table of Contents** — 11 subtopics · 137 questions
 
 - [Microprocessor Architecture & Functions (36)](#microprocessor-architecture--functions-36)
   - [Microprocessor Definition & Functions (4)](#microprocessor-definition--functions-4)
@@ -12,7 +12,7 @@
   - [8086/8088 Architecture (2)](#80868088-architecture-2)
   - [I/O & Peripheral Interfacing (DMA, PPI, SPI) (3)](#io--peripheral-interfacing-dma-ppi-spi-3)
   - [Cache Memory (1)](#cache-memory-1)
-- [Memory Hierarchy & Storage (26)](#memory-hierarchy--storage-26)
+- [Memory Hierarchy & Storage (27)](#memory-hierarchy--storage-27)
 - [RAID Architecture & Storage (15)](#raid-architecture--storage-15)
 - [Cache Memory (14)](#cache-memory-14)
 - [Secondary Storage (HDD vs SSD) (10)](#secondary-storage-hdd-vs-ssd-10)
@@ -130,7 +130,7 @@
 1. **(d) What is cache memory? Explain the concepts of cache memory.** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 73-74]]*
 (i) Cache hit and (ii) Cache miss.
 
-## Memory Hierarchy & Storage (26)
+## Memory Hierarchy & Storage (27)
 
 1. Compare RAM, ROM, cache memory, and secondary storage in terms of speed and usage. *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
 
@@ -183,6 +183,10 @@
 25. **Write the Memory faster access time memory in top and lowest access time memory is below from the following memory: [Cache Memory, Register Memory, Main Memory, Magnetic Tapes and Magnetic Disks.]** *[NWPGCL Assistant Engineer (CSE) 2019 compact it 1153 (ET: RUET)]*
 
 26. **Difference between ROM and RAM.** *[ICT Ministry Assistant Programmer 2017 compact it 1240-1241 (ET: N/A)]*
+
+27. **The CPU is fast, but the RAM is slow, causing the CPU to wait for memory access and resulting in slow response time.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+   * **a.** To improve response time, should the CPU or RAM be upgraded? Explain.
+   * **b.** If the RAM speed is doubled, will the memory latency be reduced by half? Explain.
 
 ## RAID Architecture & Storage (15)
 

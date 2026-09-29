@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 9 subtopics · 38 questions
+**Table of Contents** — 9 subtopics · 39 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
@@ -7,7 +7,7 @@
 | 2 | [Virtualization & Containers (VM vs Container)](#virtualization--containers-vm-vs-container-8) | 8 |
 | 3 | [Cloud Storage & Fundamentals](#cloud-storage--fundamentals-6) | 6 |
 | 4 | [Cluster, Grid & Distributed Computing](#cluster-grid--distributed-computing-4) | 4 |
-| 5 | [Scalability (Horizontal & Vertical Scaling)](#scalability-horizontal--vertical-scaling-2) | 2 |
+| 5 | [Scalability (Horizontal & Vertical Scaling)](#scalability-horizontal--vertical-scaling-3) | 3 |
 | 6 | [Edge Computing & Fog Computing](#edge-computing--fog-computing-2) | 2 |
 | 7 | [Virtualization & Resource Allocation](#virtualization--resource-allocation-1) | 1 |
 | 8 | [High Availability & System Redundancy](#high-availability--system-redundancy-1) | 1 |
@@ -803,7 +803,7 @@ Answer: Distributed processing means dividing a computing task among several com
    - Keeping data consistent across nodes is difficult — the CAP theorem forces a trade-off between consistency and availability.
    - Security is harder, because data travels over the network and there are more points to protect.
 
-## Scalability (Horizontal & Vertical Scaling) (2)
+## Scalability (Horizontal & Vertical Scaling) (3)
 
 1. **Server rack digram to draw horizontal and vertical scalling.** *[RPGCL Assistant Manager (ICT) 2022 compact it 655 (ET: BUET)]*
 
@@ -876,6 +876,21 @@ Answer: Both describe growth of capacity, but scalability is about long-term CAP
 
    - Relationship: elasticity requires scalability. A system must be scalable before it can be made elastic, but a scalable system is not automatically elastic.
    - AWS Auto Scaling Groups, Azure Virtual Machine Scale Sets and Kubernetes Horizontal Pod Autoscaler are elasticity mechanisms.
+
+3. **Suppose ICB's server traffic increases from 10,000 to 50,000 hits, but ICB does not migrate to the cloud. Discuss the possible consequences from both the business and technical perspectives.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+
+    Answer: On-premises servers are sized for a fixed capacity, so a 5x jump in traffic with no cloud elasticity to fall back on hits both the business and the technical side hard.
+
+    Business perspective
+    - Investors could face slow order placement or failed trades during peak trading hours, which means lost trading opportunities, unhappy clients and reputational damage for ICB.
+    - Buying and setting up new on-premises servers takes weeks to months of procurement, unlike cloud servers that scale in minutes — so ICB loses business while it waits.
+    - Downtime during high-traffic periods can also invite regulatory scrutiny, since ICB deals directly with securities trading.
+
+    Technical perspective
+    - Fixed hardware gets overloaded — CPU, RAM and network bandwidth run out, causing high latency, timeouts and possible server crashes.
+    - No auto-scaling exists on-premises, so the system cannot add capacity on its own the way a cloud platform does.
+    - The database layer also feels the load — more concurrent connections and queries can exhaust the connection pool and slow down every request.
+    - A sudden, large traffic spike is also harder to tell apart from a DDoS attack without cloud-based traffic filtering, adding a security risk on top of the performance problem.
 
 ## Edge Computing & Fog Computing (2)
 

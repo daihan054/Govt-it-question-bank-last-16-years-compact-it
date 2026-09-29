@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 97 questions
+**Table of Contents** — 15 subtopics · 99 questions
 
 - [Arithmetic & Algebra Problems (17)](#arithmetic--algebra-problems-17)
   - [Word Problems (Linear Equations, Ages, Population, Loans) (7)](#word-problems-linear-equations-ages-population-loans-7)
@@ -17,14 +17,14 @@
   - [Number Series (1)](#number-series-1)
 - [Geometry & Coordinate Geometry (10)](#geometry--coordinate-geometry-10)
 - [Permutations & Combinations (6)](#permutations--combinations-6)
+- [Probability & Statistics (5)](#probability--statistics-5)
+  - [Probability (4)](#probability-4)
+  - [Statistics (Mean, Median, Mode) (1)](#statistics-mean-median-mode-1)
+- [Propositional Logic & Logical Equivalence (5)](#propositional-logic--logical-equivalence-5)
 - [Ratio, Proportion & Mixtures (4)](#ratio-proportion--mixtures-4)
   - [Ratio, Proportion & Mixtures (3)](#ratio-proportion--mixtures-3)
   - [Time & Work (1)](#time--work-1)
 - [Speed, Time, Distance & Boats (4)](#speed-time-distance--boats-4)
-- [Probability & Statistics (4)](#probability--statistics-4)
-  - [Probability (3)](#probability-3)
-  - [Statistics (Mean, Median, Mode) (1)](#statistics-mean-median-mode-1)
-- [Propositional Logic & Logical Equivalence (4)](#propositional-logic--logical-equivalence-4)
 - [Discrete Mathematics & Recurrence Relations (3)](#discrete-mathematics--recurrence-relations-3)
   - [Recurrence Relations (1)](#recurrence-relations-1)
   - [Mathematical Induction (2)](#mathematical-induction-2)
@@ -801,6 +801,146 @@ Answer:
      $$\text{Total handshakes} = \frac{10 \times (10 - 1)}{2} = \frac{10 \times 9}{2} = 45$$
    - Answer: 45
 
+## Probability & Statistics (5)
+
+### Probability (4)
+
+1. **(b)** In Bangladesh Bank, there are 6 Assistant Directors (ADs) and 4 Deputy Directors (DDs). Each AD brings a bag, while only half of the DDs bring a bag. If a bag is selected at random from all the bags, what is the probability that the chosen bag belongs to a Deputy Director (DD)? *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1324 (ET: DU)]*
+
+Answer:
+   - Bags brought by ADs $= 6 \times 1 = 6\text{ bags}$
+   - Bags brought by DDs $= 4 \times \frac{1}{2} = 2\text{ bags}$
+   - Total number of bags $= 6 + 2 = 8\text{ bags}$
+   - Probability that a randomly selected bag belongs to a DD:
+     $$P(\text{DD bag}) = \frac{\text{Bags from DDs}}{\text{Total bags}} = \frac{2}{8} = \frac{1}{4} = 0.25$$
+   - Answer: $\frac{1}{4}$ (or $25\%$)
+
+2. **If you throw two unbiased dice (each with six sides) together, what is the probability that the sum of two upward faces will be 7? Explain your answer.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 421 (ET: BIBM)]*
+
+Answer:
+   - Total possible sample space outcomes for throwing two dice $= 6 \times 6 = 36$.
+   - Favorable outcomes where the sum of two faces is $7$:
+     $$E = \{(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)\}$$
+   - Number of favorable outcomes $n(E) = 6$.
+   - Probability:
+     $$P(\text{Sum} = 7) = \frac{n(E)}{n(S)} = \frac{6}{36} = \frac{1}{6}$$
+   - Answer: $\frac{1}{6}$
+
+3. **10-bits number taken randomly, find the probability that all the bits are 1.** *[Bangladesh Bank Assistant Programmer 2019 compact it 1155 (ET: DU)]*
+
+Answer:
+   - Total possible 10-bit binary combinations $= 2^{10} = 1024$.
+   - Favorable outcome (the exact sequence $1111111111$) $= 1$.
+   - Probability:
+     $$P(\text{all bits 1}) = \left(\frac{1}{2}\right)^{10} = \frac{1}{1024} \approx 0.000977$$
+   - Answer: $\frac{1}{1024}$
+
+4. **Server X handles 60% of the traffic and has a 2% failure rate. Server Y handles 40% of the traffic and has a 5% failure rate.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+a. Find the probability of total failure. b. Find the probability that a failed request belongs to Server Y.
+
+Answer:
+   - Given: $P(X) = 0.6$, $P(\text{Fail}|X) = 0.02$, $P(Y) = 0.4$, $P(\text{Fail}|Y) = 0.05$
+
+   a) Total probability of failure (Total Probability Theorem):
+     $$P(\text{Fail}) = P(X)P(\text{Fail}|X) + P(Y)P(\text{Fail}|Y) = (0.6)(0.02) + (0.4)(0.05) = 0.012 + 0.02 = 0.032$$
+   - Answer: $0.032$ (or $3.2\%$)
+
+   b) Probability a failed request came from Server Y (Bayes' Theorem):
+     $$P(Y|\text{Fail}) = \frac{P(Y)P(\text{Fail}|Y)}{P(\text{Fail})} = \frac{0.02}{0.032} = 0.625$$
+   - Answer: $0.625$ (or $62.5\%$)
+
+### Statistics (Mean, Median, Mode) (1)
+
+1. **(b) Find out the mean, median, mode from the following sequence: 24, 24, 23, 25, 28, 30, 22, 12.** *[Bangladesh Submarine Cables PLC (BSCPLC) Assistant Manager (Engineering) 13.12.2024 compact it 433 (ET: BUET)]*
+
+Answer:
+   - Total number of items $n = 8$.
+   - Ascending order: $12, 22, 23, 24, 24, 25, 28, 30$
+   - Mean ($\bar{x}$):
+     $$\bar{x} = \frac{\sum x}{n} = \frac{12 + 22 + 23 + 24 + 24 + 25 + 28 + 30}{8} = \frac{188}{8} = 23.5$$
+   - Median:
+     - Average of $\left(\frac{n}{2}\right)^{\text{th}}$ and $\left(\frac{n}{2} + 1\right)^{\text{th}}$ terms ($4^{\text{th}}$ and $5^{\text{th}}$ terms):
+     $$\text{Median} = \frac{24 + 24}{2} = 24$$
+   - Mode:
+     - The value with maximum frequency is $24$ (occurs 2 times).
+     $$\text{Mode} = 24$$
+   - Answer: $\text{Mean} = 23.5, \text{Median} = 24, \text{Mode} = 24$
+
+## Propositional Logic & Logical Equivalence (5)
+
+1. **(খ) দেখান যে, p ↔ q এবং (p ∧ q) ∨ (¬p ∧ ¬q) logically equivalent.** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
+
+Answer:
+   - সত্যক সারণী (Truth Table) তৈরি করে পাই:
+
+     | $p$ | $q$ | $p \leftrightarrow q$ | $p \land q$ | $\neg p$ | $\neg q$ | $\neg p \land \neg q$ | $(p \land q) \lor (\neg p \land \neg q)$ |
+     |---|---|---|---|---|---|---|---|
+     | T | T | T | T | F | F | F | T |
+     | T | F | F | F | F | T | F | F |
+     | F | T | F | F | T | F | F | F |
+     | F | F | T | F | T | T | T | T |
+
+   - যেহেতু $p \leftrightarrow q$ এবং $(p \land q) \lor (\neg p \land \neg q)$ কলাম দুটির প্রতি সারির মান হুবহু একই, তাই তারা Logically Equivalent। (দেখানো হলো)
+
+2. **(d) Simplify the following expression: $\neg(\neg q \land (\neg p \lor q)) \lor \neg p$.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1132-1134 (ET: N/A)]*
+
+Answer:
+   - Step 1: Apply De Morgan's Law to the negated term:
+     $$\neg(\neg q \land (\neg p \lor q)) \equiv \neg(\neg q) \lor \neg(\neg p \lor q) \equiv q \lor (p \land \neg q)$$
+   - Step 2: Simplify $q \lor (p \land \neg q)$ using Distributive Law:
+     $$q \lor (p \land \neg q) \equiv (q \lor p) \land (q \lor \neg q) \equiv (p \lor q) \land T \equiv p \lor q$$
+   - Step 3: Combine with the outer $\lor \neg p$:
+     $$(p \lor q) \lor \neg p \equiv (p \lor \neg p) \lor q \equiv T \lor q \equiv T$$
+   - The expression simplifies to $T$ (True / Tautology).
+   - Answer: $T$
+
+3. **What is tautology? Write an example of a tautology.** *[WZPDCL Assistant Engineer (CSE) 2019 compact it 1150 (ET: KUET)]*
+
+Answer:
+   - Definition: A tautology is a compound propositional formula that is always true for all possible truth values of its constituent variables.
+   - Example: $p \lor \neg p$ (Law of Excluded Middle).
+   - Truth Table:
+
+     | $p$ | $\neg p$ | $p \lor \neg p$ |
+     |---|---|---|
+     | T | F | T |
+     | F | T | T |
+
+   - Since the output is $T$ in all cases, $p \lor \neg p$ is a tautology.
+
+4. **What is tautology? A statement like $[(A \rightarrow B) \land A] \rightarrow A$ was given and said to prove it is a tautology by using truth table.** *[Bangladesh Bank Assistant Programmer 2016 compact it 1264 (ET: N/A)]*
+
+Answer:
+   - A tautology is a formula in propositional logic that evaluates to True under every possible truth assignment.
+   - Truth Table for $[(A \rightarrow B) \land A] \rightarrow A$:
+
+     | $A$ | $B$ | $A \rightarrow B$ | $(A \rightarrow B) \land A$ | $[(A \rightarrow B) \land A] \rightarrow A$ |
+     |---|---|---|---|---|
+     | T | T | T | T | T |
+     | T | F | F | F | T |
+     | F | T | T | F | T |
+     | F | F | T | F | T |
+
+   - The last column yields True ($T$) for all truth value combinations. Hence, the statement is a tautology.
+
+5. **Given a propositional logic expression, determine whether it is a tautology, contradiction, or contingency. Show the result using a truth table.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+
+Answer:
+   - Method: build the truth table for the expression over every combination of T/F for its variables, then look at the final column.
+     - Tautology: the final column is T in every row.
+     - Contradiction: the final column is F in every row.
+     - Contingency: the final column has a mix of T and F.
+   - Example truth table showing all three cases:
+
+     | $p$ | $q$ | $p \lor \neg p$ (tautology) | $p \land \neg p$ (contradiction) | $p \lor q$ (contingency) |
+     |---|---|---|---|---|
+     | T | T | T | F | T |
+     | T | F | T | F | T |
+     | F | T | T | F | T |
+     | F | F | T | F | F |
+
+   - $p \lor \neg p$ is a tautology because it is always $T$; $p \land \neg p$ is a contradiction because it is always $F$; $p \lor q$ is a contingency because it is $T$ for some rows and $F$ for others.
+
 ## Ratio, Proportion & Mixtures (4)
 
 ### Ratio, Proportion & Mixtures (3)
@@ -917,114 +1057,6 @@ Answer:
      $$t_2 = \frac{30}{10} = 3\text{ ঘণ্টা}$$
    - মোট সময় $= t_1 + t_2 = 1.5 + 3 = 4.5\text{ ঘণ্টা}$ (বা ৪ ঘণ্টা ৩০ মিনিট)
    - উত্তর: 4.5 ঘণ্টা
-
-## Probability & Statistics (4)
-
-### Probability (3)
-
-1. **(b)** In Bangladesh Bank, there are 6 Assistant Directors (ADs) and 4 Deputy Directors (DDs). Each AD brings a bag, while only half of the DDs bring a bag. If a bag is selected at random from all the bags, what is the probability that the chosen bag belongs to a Deputy Director (DD)? *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1324 (ET: DU)]*
-
-Answer:
-   - Bags brought by ADs $= 6 \times 1 = 6\text{ bags}$
-   - Bags brought by DDs $= 4 \times \frac{1}{2} = 2\text{ bags}$
-   - Total number of bags $= 6 + 2 = 8\text{ bags}$
-   - Probability that a randomly selected bag belongs to a DD:
-     $$P(\text{DD bag}) = \frac{\text{Bags from DDs}}{\text{Total bags}} = \frac{2}{8} = \frac{1}{4} = 0.25$$
-   - Answer: $\frac{1}{4}$ (or $25\%$)
-
-2. **If you throw two unbiased dice (each with six sides) together, what is the probability that the sum of two upward faces will be 7? Explain your answer.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 421 (ET: BIBM)]*
-
-Answer:
-   - Total possible sample space outcomes for throwing two dice $= 6 \times 6 = 36$.
-   - Favorable outcomes where the sum of two faces is $7$:
-     $$E = \{(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)\}$$
-   - Number of favorable outcomes $n(E) = 6$.
-   - Probability:
-     $$P(\text{Sum} = 7) = \frac{n(E)}{n(S)} = \frac{6}{36} = \frac{1}{6}$$
-   - Answer: $\frac{1}{6}$
-
-3. **10-bits number taken randomly, find the probability that all the bits are 1.** *[Bangladesh Bank Assistant Programmer 2019 compact it 1155 (ET: DU)]*
-
-Answer:
-   - Total possible 10-bit binary combinations $= 2^{10} = 1024$.
-   - Favorable outcome (the exact sequence $1111111111$) $= 1$.
-   - Probability:
-     $$P(\text{all bits 1}) = \left(\frac{1}{2}\right)^{10} = \frac{1}{1024} \approx 0.000977$$
-   - Answer: $\frac{1}{1024}$
-
-### Statistics (Mean, Median, Mode) (1)
-
-1. **(b) Find out the mean, median, mode from the following sequence: 24, 24, 23, 25, 28, 30, 22, 12.** *[Bangladesh Submarine Cables PLC (BSCPLC) Assistant Manager (Engineering) 13.12.2024 compact it 433 (ET: BUET)]*
-
-Answer:
-   - Total number of items $n = 8$.
-   - Ascending order: $12, 22, 23, 24, 24, 25, 28, 30$
-   - Mean ($\bar{x}$):
-     $$\bar{x} = \frac{\sum x}{n} = \frac{12 + 22 + 23 + 24 + 24 + 25 + 28 + 30}{8} = \frac{188}{8} = 23.5$$
-   - Median:
-     - Average of $\left(\frac{n}{2}\right)^{\text{th}}$ and $\left(\frac{n}{2} + 1\right)^{\text{th}}$ terms ($4^{\text{th}}$ and $5^{\text{th}}$ terms):
-     $$\text{Median} = \frac{24 + 24}{2} = 24$$
-   - Mode:
-     - The value with maximum frequency is $24$ (occurs 2 times).
-     $$\text{Mode} = 24$$
-   - Answer: $\text{Mean} = 23.5, \text{Median} = 24, \text{Mode} = 24$
-
-## Propositional Logic & Logical Equivalence (4)
-
-1. **(খ) দেখান যে, p ↔ q এবং (p ∧ q) ∨ (¬p ∧ ¬q) logically equivalent.** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
-
-Answer:
-   - সত্যক সারণী (Truth Table) তৈরি করে পাই:
-
-     | $p$ | $q$ | $p \leftrightarrow q$ | $p \land q$ | $\neg p$ | $\neg q$ | $\neg p \land \neg q$ | $(p \land q) \lor (\neg p \land \neg q)$ |
-     |---|---|---|---|---|---|---|---|
-     | T | T | T | T | F | F | F | T |
-     | T | F | F | F | F | T | F | F |
-     | F | T | F | F | T | F | F | F |
-     | F | F | T | F | T | T | T | T |
-
-   - যেহেতু $p \leftrightarrow q$ এবং $(p \land q) \lor (\neg p \land \neg q)$ কলাম দুটির প্রতি সারির মান হুবহু একই, তাই তারা Logically Equivalent। (দেখানো হলো)
-
-2. **(d) Simplify the following expression: $\neg(\neg q \land (\neg p \lor q)) \lor \neg p$.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1132-1134 (ET: N/A)]*
-
-Answer:
-   - Step 1: Apply De Morgan's Law to the negated term:
-     $$\neg(\neg q \land (\neg p \lor q)) \equiv \neg(\neg q) \lor \neg(\neg p \lor q) \equiv q \lor (p \land \neg q)$$
-   - Step 2: Simplify $q \lor (p \land \neg q)$ using Distributive Law:
-     $$q \lor (p \land \neg q) \equiv (q \lor p) \land (q \lor \neg q) \equiv (p \lor q) \land T \equiv p \lor q$$
-   - Step 3: Combine with the outer $\lor \neg p$:
-     $$(p \lor q) \lor \neg p \equiv (p \lor \neg p) \lor q \equiv T \lor q \equiv T$$
-   - The expression simplifies to $T$ (True / Tautology).
-   - Answer: $T$
-
-3. **What is tautology? Write an example of a tautology.** *[WZPDCL Assistant Engineer (CSE) 2019 compact it 1150 (ET: KUET)]*
-
-Answer:
-   - Definition: A tautology is a compound propositional formula that is always true for all possible truth values of its constituent variables.
-   - Example: $p \lor \neg p$ (Law of Excluded Middle).
-   - Truth Table:
-
-     | $p$ | $\neg p$ | $p \lor \neg p$ |
-     |---|---|---|
-     | T | F | T |
-     | F | T | T |
-
-   - Since the output is $T$ in all cases, $p \lor \neg p$ is a tautology.
-
-4. **What is tautology? A statement like $[(A \rightarrow B) \land A] \rightarrow A$ was given and said to prove it is a tautology by using truth table.** *[Bangladesh Bank Assistant Programmer 2016 compact it 1264 (ET: N/A)]*
-
-Answer:
-   - A tautology is a formula in propositional logic that evaluates to True under every possible truth assignment.
-   - Truth Table for $[(A \rightarrow B) \land A] \rightarrow A$:
-
-     | $A$ | $B$ | $A \rightarrow B$ | $(A \rightarrow B) \land A$ | $[(A \rightarrow B) \land A] \rightarrow A$ |
-     |---|---|---|---|---|
-     | T | T | T | T | T |
-     | T | F | F | F | T |
-     | F | T | T | F | T |
-     | F | F | T | F | T |
-
-   - The last column yields True ($T$) for all truth value combinations. Hence, the statement is a tautology.
 
 ## Discrete Mathematics & Recurrence Relations (3)
 

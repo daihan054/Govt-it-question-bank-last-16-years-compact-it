@@ -1,10 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 198 questions
+**Table of Contents** — 15 subtopics · 199 questions
 
-- [Social Engineering & Cyber Attacks (32)](#social-engineering--cyber-attacks-32)
+- [Social Engineering & Cyber Attacks (33)](#social-engineering--cyber-attacks-33)
   - [Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (19)](#network--infrastructure-attacks-mitm-spoofing-dosddos-macdnsdhcp-attacks-19)
   - [Social Engineering Attacks (Phishing & Pharming) (4)](#social-engineering-attacks-phishing--pharming-4)
-  - [Cyber Attack Overview & Classification (9)](#cyber-attack-overview--classification-9)
+  - [Cyber Attack Overview & Classification (10)](#cyber-attack-overview--classification-10)
 - [Cryptography (31)](#cryptography-31)
 - [Firewalls & Network Defense (20)](#firewalls--network-defense-20)
 - [Malware & Security Threats (20)](#malware--security-threats-20)
@@ -31,7 +31,7 @@
 
 ---
 
-## Social Engineering & Cyber Attacks (32)
+## Social Engineering & Cyber Attacks (33)
 
 ### Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (19)
 
@@ -83,7 +83,7 @@
 
 4. **Phishing attack এর মাধ্যমে কীভাবে attack করা হয়। উহার কারণে কি ক্ষতি হতে পারে?** *[NESCO Junior Assistant Manager (ICT) 2021 compact it 913 (ET: BUET)]*
 
-### Cyber Attack Overview & Classification (9)
+### Cyber Attack Overview & Classification (10)
 
 1. **Let you procure a microfinance application and host it in your office's data centre. What kind of cyber-security threats should you be aware of and what steps would you take to mitigate the threats?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 332 (ET: BIBM)]*
 
@@ -102,6 +102,8 @@
 8. **Write down ten name of different attack through internet.** *[Sonali & Janata Bank Officer (IT/ICT) 2019 compact it 1105-1106 (ET: AUST)]*, *[Probashi Kallyan Bank Programmer 2019 compact it 1158 (ET: AUST)]*
 
 9. **Write down the name of different attack through internet.** *[Combined Bank (HBFC and BKB) Assistant Programmer 2018 compact it 1162 (ET: N/A)]*, *[Bangladesh Development Bank Senior Officer (IT) 2017 compact it 1219 (ET: N/A)]*
+
+10. **Why is a Zero-Day Attack dangerous for ICB? Mention two reasons.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
 ## Cryptography (31)
 
