@@ -1,16 +1,16 @@
 # Written Question Count (Last 16 Years)
 
 Category and subcategory wise question count from every written paper in the [`written/`](../) folder.
-Sorted by count, highest first. Total **3418** questions.
+Sorted by count, highest first. Total **3429** questions.
 
 ## IT questions
 
-Total: **2855** questions.
+Total: **2861** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
-| **Computer Networks** | **— all subcategories —** | **545** |
-| | Subnetting & IP Addressing | 119 |
+| **Computer Networks** | **— all subcategories —** | **546** |
+| | Subnetting & IP Addressing | 120 |
 | | OSI & TCP/IP Reference Model | 57 |
 | | Networking Fundamentals & Terminology | 32 |
 | | Networking Devices | 24 |
@@ -43,8 +43,8 @@ Total: **2855** questions.
 | | Address Resolution (ARP & RARP) | 2 |
 | | VLANs & Subnetting Comparison | 2 |
 | | High Availability & Redundancy Protocols (VRRP, HSRP) | 1 |
-| **Database** | **— all subcategories —** | **305** |
-| | SQL Queries | 95 |
+| **Database** | **— all subcategories —** | **306** |
+| | SQL Queries | 96 |
 | | Keys in DBMS | 34 |
 | | DBMS Architecture & Features | 26 |
 | | ER Diagram & Database Design | 25 |
@@ -64,13 +64,13 @@ Total: **2855** questions.
 | | Relational Keys (Candidate, Super, Primary, Foreign Key) | 1 |
 | | Indexing in DBMS | 1 |
 | | Keys, Constraints & Database Objects | 0 |
-| **C Programming** | **— all subcategories —** | **300** |
+| **C Programming** | **— all subcategories —** | **301** |
 | | Basic Programs & Control Statements | 134 |
 | | Output Tracing & Control Flow | 57 |
 | | Recursion & Functions | 39 |
 | | Operators, Data Types & Language Concepts | 25 |
 | | Flowcharts & Algorithms | 16 |
-| | String Manipulation & Algorithms | 15 |
+| | String Manipulation & Algorithms | 16 |
 | | Formula-Based Series (Practice) | 5 |
 | | File Handling | 4 |
 | | Pointers | 4 |
@@ -102,8 +102,8 @@ Total: **2855** questions.
 | | Process Synchronization & Concurrency | 4 |
 | | Deadlock & Concurrency Control | 2 |
 | | Linux, Shell & System Commands | 0 |
-| **Computer & Network Security** | **— all subcategories —** | **198** |
-| | Social Engineering & Cyber Attacks | 32 |
+| **Computer & Network Security** | **— all subcategories —** | **199** |
+| | Social Engineering & Cyber Attacks | 33 |
 | | Cryptography | 31 |
 | | Firewalls & Network Defense | 20 |
 | | Malware & Security Threats | 20 |
@@ -161,9 +161,9 @@ Total: **2855** questions.
 | | Heap & Priority Queue | 2 |
 | | Huffman Coding & Data Compression | 1 |
 | | NP-Completeness & Complexity Reduction | 1 |
-| **Microprocessor & Computer Architecture** | **— all subcategories —** | **136** |
+| **Microprocessor & Computer Architecture** | **— all subcategories —** | **137** |
 | | Microprocessor Architecture & Functions | 36 |
-| | Memory Hierarchy & Storage | 26 |
+| | Memory Hierarchy & Storage | 27 |
 | | RAID Architecture & Storage | 15 |
 | | Cache Memory | 14 |
 | | Secondary Storage (HDD vs SSD) | 10 |
@@ -226,12 +226,12 @@ Total: **2855** questions.
 | | Sensor Circuits & Automated Control Systems | 2 |
 | | Circuit Theorems (Thevenin, Norton, Superposition) | 2 |
 | | Electrical Machines (Motors & Alternators) | 1 |
-| **Cloud Computing** | **— all subcategories —** | **38** |
+| **Cloud Computing** | **— all subcategories —** | **39** |
 | | Cloud Service Models | 13 |
 | | Virtualization & Containers (VM vs Container) | 8 |
 | | Cloud Storage & Fundamentals | 6 |
 | | Cluster, Grid & Distributed Computing | 4 |
-| | Scalability (Horizontal & Vertical Scaling) | 2 |
+| | Scalability (Horizontal & Vertical Scaling) | 3 |
 | | Edge Computing & Fog Computing | 2 |
 | | Virtualization & Resource Allocation | 1 |
 | | High Availability & System Redundancy | 1 |
@@ -257,7 +257,7 @@ Total: **2855** questions.
 
 ## General Questions
 
-Total: **563** questions.
+Total: **568** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
@@ -273,26 +273,26 @@ Total: **563** questions.
 | | পত্র লিখন | 7 |
 | | সারমর্ম / সারাংশ | 6 |
 | | এক কথায় প্রকাশ (One Word Substitution) | 5 |
-| **English** | **— all subcategories —** | **113** |
-| | Focus Writing | 37 |
+| **English** | **— all subcategories —** | **116** |
+| | Focus Writing | 39 |
 | | English Grammar | 29 |
-| | Translation | 19 |
+| | Translation | 20 |
 | | Idioms & Phrases | 9 |
 | | English Vocabulary & Antonyms | 7 |
 | | Letter & Application Writing | 6 |
 | | Reading Comprehension | 5 |
 | | English Literature & Authors | 1 |
-| **Math** | **— all subcategories —** | **97** |
+| **Math** | **— all subcategories —** | **99** |
 | | Arithmetic & Algebra Problems | 17 |
 | | Set Theory & Discrete Math | 13 |
 | | Percentage, Profit & Loss, Simple & Compound Interest | 12 |
 | | Basic Arithmetic & Average | 11 |
 | | Geometry & Coordinate Geometry | 10 |
 | | Permutations & Combinations | 6 |
+| | Probability & Statistics | 5 |
+| | Propositional Logic & Logical Equivalence | 5 |
 | | Ratio, Proportion & Mixtures | 4 |
 | | Speed, Time, Distance & Boats | 4 |
-| | Probability & Statistics | 4 |
-| | Propositional Logic & Logical Equivalence | 4 |
 | | Discrete Mathematics & Recurrence Relations | 3 |
 | | Analytical Ability & Logical Reasoning | 3 |
 | | Calculus & Integration | 2 |
