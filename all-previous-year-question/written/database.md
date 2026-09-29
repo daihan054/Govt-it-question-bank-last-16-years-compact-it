@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 20 subtopics · 305 questions
+**Table of Contents** — 20 subtopics · 306 questions
 
-- [SQL Queries (95)](#sql-queries-95)
-  - [SQL Query Writing Practice (82)](#sql-query-writing-practice-82)
+- [SQL Queries (96)](#sql-queries-96)
+  - [SQL Query Writing Practice (83)](#sql-query-writing-practice-83)
   - [SQL Output Analysis & Query Tracing (8)](#sql-output-analysis--query-tracing-8)
   - [Views, DDL & Relational Algebra Concepts (5)](#views-ddl--relational-algebra-concepts-5)
 - [Keys in DBMS (34)](#keys-in-dbms-34)
@@ -35,9 +35,9 @@
 
 ---
 
-## SQL Queries (95)
+## SQL Queries (96)
 
-### SQL Query Writing Practice (82)
+### SQL Query Writing Practice (83)
 
 1. Consider the following relation: **Employee(EmpID, Name, Department, Salary)**. Write an SQL query to retrieve the **Department**, the **total number of employees**, and the **average salary** for each department. The output should display one record for each department. [SO IT 25-07-2026]
 
@@ -401,6 +401,9 @@ monetary_value
 DECIMAL
 
 i) Find first name of all customer whose order type is as ‘B’ on March 15, 2024. ii) Find total sum of monetary money of order between March 01, 2024 and march 15, 2024.
+
+83. **Given the Student and Course tables:** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+a. Find student information. b. Find the courses and the number of students where enrollment is less than or equal to 30.
 
 ### SQL Output Analysis & Query Tracing (8)
 
