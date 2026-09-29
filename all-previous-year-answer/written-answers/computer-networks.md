@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 33 subtopics · 545 questions
+**Table of Contents** — 33 subtopics · 546 questions
 
-- [Subnetting & IP Addressing (119)](#subnetting--ip-addressing-119)
-  - [Subnetting & CIDR Calculations (80)](#subnetting--cidr-calculations-80)
+- [Subnetting & IP Addressing (120)](#subnetting--ip-addressing-120)
+  - [Subnetting & CIDR Calculations (81)](#subnetting--cidr-calculations-81)
   - [IP Address Classes & Public/Private Ranges (28)](#ip-address-classes--publicprivate-ranges-28)
   - [IP Addressing Fundamentals & Special Addresses (11)](#ip-addressing-fundamentals--special-addresses-11)
 - [OSI & TCP/IP Reference Model (57)](#osi--tcpip-reference-model-57)
@@ -58,9 +58,9 @@
 
 ---
 
-## Subnetting & IP Addressing (119)
+## Subnetting & IP Addressing (120)
 
-### Subnetting & CIDR Calculations (80)
+### Subnetting & CIDR Calculations (81)
 
 1. **An organization is granted the IPv4 network block 14.24.74.0/24 and needs to segment it into two subnets: Subnet A (requires 120 addresses) and Subnet B (requires 60 addresses). Allocating sequentially from the requirement first to maximize remaining address space, state only the Network Address (with its CIDR mask) and the Broadcast Address for both subnets.** [SO IT 25-07-2026]
 
@@ -1679,6 +1679,23 @@ Answer:
      - Network Address (First address): 212.15.180.240
      - Broadcast Address (Last address): 212.15.180.255
      - (Usable Host Range: 212.15.180.241 – 212.15.180.254)
+
+81. **A /22 network is to be divided into five subnets for five departments with host requirements of 250, 250, 125, 120, and 60. Determine the network address, subnet mask, and usable host range for each subnet.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+
+    Answer:
+    - This is a VLSM (Variable Length Subnet Mask) problem — the departments need different host counts, so a plain equal-size /22 split will not fit them well.
+    - List departments biggest host need first, then give each one just enough host bits to cover its need plus 2 (network + broadcast address).
+    - Base block used: 192.168.0.0/22 (192.168.0.0 – 192.168.3.255, 1024 addresses total).
+
+    | Dept | Hosts needed | Host bits | Mask | Network Address | Usable Host Range | Broadcast |
+    |---|---|---|---|---|---|---|
+    | A | 250 | 8 ($2^8-2=254$) | /24 (255.255.255.0) | 192.168.0.0 | 192.168.0.1 – 192.168.0.254 | 192.168.0.255 |
+    | B | 250 | 8 | /24 (255.255.255.0) | 192.168.1.0 | 192.168.1.1 – 192.168.1.254 | 192.168.1.255 |
+    | C | 125 | 7 ($2^7-2=126$) | /25 (255.255.255.128) | 192.168.2.0 | 192.168.2.1 – 192.168.2.126 | 192.168.2.127 |
+    | D | 120 | 7 | /25 (255.255.255.128) | 192.168.2.128 | 192.168.2.129 – 192.168.2.254 | 192.168.2.255 |
+    | E | 60 | 6 ($2^6-2=62$) | /26 (255.255.255.192) | 192.168.3.0 | 192.168.3.1 – 192.168.3.62 | 192.168.3.63 |
+
+    - Addresses used = 256 + 256 + 128 + 128 + 64 = 832, leaving 192 addresses (192.168.3.64/26 and 192.168.3.128/25) spare for future growth.
 
 ### IP Address Classes & Public/Private Ranges (28)
 
