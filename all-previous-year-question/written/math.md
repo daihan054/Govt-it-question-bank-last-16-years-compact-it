@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 97 questions
+**Table of Contents** — 15 subtopics · 99 questions
 
 - [Arithmetic & Algebra Problems (17)](#arithmetic--algebra-problems-17)
   - [Word Problems (Linear Equations, Ages, Population, Loans) (7)](#word-problems-linear-equations-ages-population-loans-7)
@@ -17,14 +17,14 @@
   - [Number Series (1)](#number-series-1)
 - [Geometry & Coordinate Geometry (10)](#geometry--coordinate-geometry-10)
 - [Permutations & Combinations (6)](#permutations--combinations-6)
+- [Probability & Statistics (5)](#probability--statistics-5)
+  - [Probability (4)](#probability-4)
+  - [Statistics (Mean, Median, Mode) (1)](#statistics-mean-median-mode-1)
+- [Propositional Logic & Logical Equivalence (5)](#propositional-logic--logical-equivalence-5)
 - [Ratio, Proportion & Mixtures (4)](#ratio-proportion--mixtures-4)
   - [Ratio, Proportion & Mixtures (3)](#ratio-proportion--mixtures-3)
   - [Time & Work (1)](#time--work-1)
 - [Speed, Time, Distance & Boats (4)](#speed-time-distance--boats-4)
-- [Probability & Statistics (4)](#probability--statistics-4)
-  - [Probability (3)](#probability-3)
-  - [Statistics (Mean, Median, Mode) (1)](#statistics-mean-median-mode-1)
-- [Propositional Logic & Logical Equivalence (4)](#propositional-logic--logical-equivalence-4)
 - [Discrete Mathematics & Recurrence Relations (3)](#discrete-mathematics--recurrence-relations-3)
   - [Recurrence Relations (1)](#recurrence-relations-1)
   - [Mathematical Induction (2)](#mathematical-induction-2)
@@ -207,6 +207,35 @@
 
 6. **If 10 people meet each other and each shakes hands only once with each of the others, how many handshakes will there be?** *[Pubali Bank Ltd. Senior Officer (SD) 2018 compact it 1173 (ET: N/A)]*
 
+## Probability & Statistics (5)
+
+### Probability (4)
+
+1. **(b)** In Bangladesh Bank, there are 6 Assistant Directors (ADs) and 4 Deputy Directors (DDs). Each AD brings a bag, while only half of the DDs bring a bag. If a bag is selected at random from all the bags, what is the probability that the chosen bag belongs to a Deputy Director (DD)? *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1324 (ET: DU)]*
+
+2. **If you throw two unbiased dice (each with six sides) together, what is the probability that the sum of two upward faces will be 7? Explain your answer.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 421 (ET: BIBM)]*
+
+3. **10-bits number taken randomly, find the probability that all the bits are 1.** *[Bangladesh Bank Assistant Programmer 2019 compact it 1155 (ET: DU)]*
+
+4. **Server X handles 60% of the traffic and has a 2% failure rate. Server Y handles 40% of the traffic and has a 5% failure rate.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+a. Find the probability of total failure. b. Find the probability that a failed request belongs to Server Y.
+
+### Statistics (Mean, Median, Mode) (1)
+
+1. **(b) Find out the mean, median, mode from the following sequence: 24, 24, 23, 25, 28, 30, 22, 12.** *[Bangladesh Submarine Cables PLC (BSCPLC) Assistant Manager (Engineering) 13.12.2024 compact it 433 (ET: BUET)]*
+
+## Propositional Logic & Logical Equivalence (5)
+
+1. **(খ) দেখান যে, p ↔ q এবং (p ∧ q) ∨ (¬p ∧ ¬q) logically equivalent.** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
+
+2. **(d) Simplify the following expression: $\neg(\neg q \land (\neg p \lor q)) \lor \neg p$.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1132-1134 (ET: N/A)]*
+
+3. **What is tautology? Write an example of a tautology.** *[WZPDCL Assistant Engineer (CSE) 2019 compact it 1150 (ET: KUET)]*
+
+4. **What is tautology? A statement like $[(A \rightarrow B) \land A] \rightarrow A$ was given and said to prove it is a tautology by using truth table.** *[Bangladesh Bank Assistant Programmer 2016 compact it 1264 (ET: N/A)]*
+
+5. **Given a propositional logic expression, determine whether it is a tautology, contradiction, or contingency. Show the result using a truth table.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+
 ## Ratio, Proportion & Mixtures (4)
 
 ### Ratio, Proportion & Mixtures (3)
@@ -230,30 +259,6 @@
 3. **An aeroplane started 30 minutes later than the scheduled time from a place 1500 km away from its destination. To reach the destination at the scheduled time the pilot had to increase the speed by 250 km/h. What was the speed of the aeroplane per hour during the journey?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 559 (ET: BIBM)]*
 
 4. **নৌকার গতিবেগ ঘন্টায় ১৫কিমি ও স্রোতের গতিবেগ ঘন্টায় ৫কিমি। ৩০কিমি গিয়ে ফিরে আসতে মোট সময় কত?** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 923 (ET: N/A)]*
-
-## Probability & Statistics (4)
-
-### Probability (3)
-
-1. **(b)** In Bangladesh Bank, there are 6 Assistant Directors (ADs) and 4 Deputy Directors (DDs). Each AD brings a bag, while only half of the DDs bring a bag. If a bag is selected at random from all the bags, what is the probability that the chosen bag belongs to a Deputy Director (DD)? *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1324 (ET: DU)]*
-
-2. **If you throw two unbiased dice (each with six sides) together, what is the probability that the sum of two upward faces will be 7? Explain your answer.** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 421 (ET: BIBM)]*
-
-3. **10-bits number taken randomly, find the probability that all the bits are 1.** *[Bangladesh Bank Assistant Programmer 2019 compact it 1155 (ET: DU)]*
-
-### Statistics (Mean, Median, Mode) (1)
-
-1. **(b) Find out the mean, median, mode from the following sequence: 24, 24, 23, 25, 28, 30, 22, 12.** *[Bangladesh Submarine Cables PLC (BSCPLC) Assistant Manager (Engineering) 13.12.2024 compact it 433 (ET: BUET)]*
-
-## Propositional Logic & Logical Equivalence (4)
-
-1. **(খ) দেখান যে, p ↔ q এবং (p ∧ q) ∨ (¬p ∧ ¬q) logically equivalent.** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
-
-2. **(d) Simplify the following expression: $\neg(\neg q \land (\neg p \lor q)) \lor \neg p$.** *[BPSC Assistant Programmer (CSE) 2019 compact it 1132-1134 (ET: N/A)]*
-
-3. **What is tautology? Write an example of a tautology.** *[WZPDCL Assistant Engineer (CSE) 2019 compact it 1150 (ET: KUET)]*
-
-4. **What is tautology? A statement like $[(A \rightarrow B) \land A] \rightarrow A$ was given and said to prove it is a tautology by using truth table.** *[Bangladesh Bank Assistant Programmer 2016 compact it 1264 (ET: N/A)]*
 
 ## Discrete Mathematics & Recurrence Relations (3)
 
