@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 300 questions
+**Table of Contents** — 10 subtopics · 301 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
@@ -8,7 +8,7 @@
 | 3 | [Recursion & Functions](#recursion--functions-39) | 39 |
 | 4 | [Operators, Data Types & Language Concepts](#operators-data-types--language-concepts-25) | 25 |
 | 5 | [Flowcharts & Algorithms](#flowcharts--algorithms-16) | 16 |
-| 6 | [String Manipulation & Algorithms](#string-manipulation--algorithms-15) | 15 |
+| 6 | [String Manipulation & Algorithms](#string-manipulation--algorithms-16) | 16 |
 | 7 | [Formula-Based Series (Practice)](#formula-based-series-practice-5) | 5 |
 | 8 | [File Handling](#file-handling-4) | 4 |
 | 9 | [Pointers](#pointers-4) | 4 |
@@ -10018,7 +10018,7 @@ Answer: Bubble sort is used, since it is the easiest to draw as a flowchart.
     - Example: `5 2 9 1 7` becomes `1 2 5 7 9`.
     - Time complexity `O(n²)`, space `O(1)`.
 
-## String Manipulation & Algorithms (15)
+## String Manipulation & Algorithms (16)
 
 1. **Write a C or Java program to convert string to integer without using any built-in function.** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1362 (ET: BUET)]*
 
@@ -10594,6 +10594,32 @@ Answer:
    - The cast `(unsigned char)` matters. `char` is signed on most compilers, so a byte above 127 becomes negative and `freq[-56]++` writes outside the array — undefined behaviour.
    - Printing in index order gives the characters sorted alphabetically for free.
    - To make the count case-insensitive, fold the case first with `tolower(str[i])` from `<ctype.h>`.
+
+16. **Write a function that takes a string as input and changes each alphabetic character to the next character. Non-alphabetic characters should remain unchanged while maintaining case sensitivity. Also mention the time complexity of your solution.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+
+    Answer:
+    ```c
+    void shiftChars(char *str) {
+        for (int i = 0; str[i] != '\0'; i++) {
+            char c = str[i];
+            if (c >= 'a' && c <= 'z')
+                str[i] = (c == 'z') ? 'a' : c + 1;
+            else if (c >= 'A' && c <= 'Z')
+                str[i] = (c == 'Z') ? 'A' : c + 1;
+            // non-alphabetic characters are left as they are
+        }
+    }
+    ```
+
+    Sample run
+    ```
+    Input:  Hello, World! 2025
+    Output: Ifmmp, Xpsme! 2025
+    ```
+
+    - Walk the string once. If the character is a lowercase or uppercase letter, move it to the next letter in that same case; digits, spaces and punctuation are copied through unchanged.
+    - `z` wraps back to `a`, and `Z` wraps back to `A`, so the shift stays inside the alphabet instead of running into the next symbol in the ASCII table.
+    - Time complexity: O(n), one pass over the string of length n. Space complexity: O(1) extra, since the shift is done in place.
 
 ## Formula-Based Series (Practice) (5)
 
