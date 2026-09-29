@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 20 subtopics · 306 questions
+**Table of Contents** — 20 subtopics · 307 questions
 
-- [SQL Queries (95)](#sql-queries-95)
-  - [SQL Query Writing Practice (82)](#sql-query-writing-practice-82)
+- [SQL Queries (96)](#sql-queries-96)
+  - [SQL Query Writing Practice (83)](#sql-query-writing-practice-83)
   - [SQL Output Analysis & Query Tracing (8)](#sql-output-analysis--query-tracing-8)
   - [Views, DDL & Relational Algebra Concepts (5)](#views-ddl--relational-algebra-concepts-5)
 - [Keys in DBMS (34)](#keys-in-dbms-34)
@@ -35,9 +35,9 @@
 
 ---
 
-## SQL Queries (95)
+## SQL Queries (96)
 
-### SQL Query Writing Practice (82)
+### SQL Query Writing Practice (83)
 
 1. **Consider the following relation: **Employee(EmpID, Name, Department, Salary)**. Write an SQL query to retrieve the **Department**, the **total number of employees**, and the **average salary** for each department. The output should display one record for each department.** [SO IT 25-07-2026]
 
@@ -5898,6 +5898,26 @@ Answer:
     SELECT SUM(monetary_value) AS total_monetary_amount
     FROM "Order"
     WHERE order_date BETWEEN '2024-03-01' AND '2024-03-15';
+    ```
+
+83. **Given the Student and Course tables:** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+a. Find student information. b. Find the courses and the number of students where enrollment is less than or equal to 30.
+
+    Answer:
+    - Assumed schema: Student(student_id, name, course_id) and Course(course_id, course_name). <!-- verify -->
+
+    a) Student information:
+    ```sql
+    SELECT * FROM Student;
+    ```
+
+    b) Courses with 30 or fewer enrolled students:
+    ```sql
+    SELECT c.course_id, c.course_name, COUNT(s.student_id) AS enrollment
+    FROM Course c
+    JOIN Student s ON s.course_id = c.course_id
+    GROUP BY c.course_id, c.course_name
+    HAVING COUNT(s.student_id) <= 30;
     ```
 
 ### SQL Output Analysis & Query Tracing (8)
