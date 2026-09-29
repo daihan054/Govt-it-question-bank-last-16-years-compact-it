@@ -1,10 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 198 questions
+**Table of Contents** — 15 subtopics · 199 questions
 
-- [Social Engineering & Cyber Attacks (32)](#social-engineering--cyber-attacks-32)
+- [Social Engineering & Cyber Attacks (33)](#social-engineering--cyber-attacks-33)
   - [Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (19)](#network--infrastructure-attacks-mitm-spoofing-dosddos-macdnsdhcp-attacks-19)
   - [Social Engineering Attacks (Phishing & Pharming) (4)](#social-engineering-attacks-phishing--pharming-4)
-  - [Cyber Attack Overview & Classification (9)](#cyber-attack-overview--classification-9)
+  - [Cyber Attack Overview & Classification (10)](#cyber-attack-overview--classification-10)
 - [Cryptography (31)](#cryptography-31)
 - [Firewalls & Network Defense (20)](#firewalls--network-defense-20)
 - [Malware & Security Threats (20)](#malware--security-threats-20)
@@ -31,7 +31,7 @@
 
 ---
 
-## Social Engineering & Cyber Attacks (32)
+## Social Engineering & Cyber Attacks (33)
 
 ### Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (19)
 
@@ -732,7 +732,7 @@ Answer:
     Prevention
     - Multi-factor authentication, staff awareness training with simulated phishing, email filtering with SPF/DKIM/DMARC, verifying any payment request through a second channel, and never sharing an OTP or PIN with anyone.
 
-### Cyber Attack Overview & Classification (9)
+### Cyber Attack Overview & Classification (10)
 
 1. **Let you procure a microfinance application and host it in your office's data centre. What kind of cyber-security threats should you be aware of and what steps would you take to mitigate the threats?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 332 (ET: BIBM)]*
 
@@ -998,6 +998,12 @@ Answer: Internet attacks grouped by type.
 
     Other
     - Zero-day exploit, supply chain attack, insider threat, drive-by download, buffer overflow, advanced persistent threat (APT).
+
+10. **Why is a Zero-Day Attack dangerous for ICB? Mention two reasons.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+
+    Answer: A zero-day attack exploits a software vulnerability that the vendor does not know about yet, so no patch or fix exists for it when the attack happens.
+    - No defense is ready: signature-based antivirus, IDS/IPS and firewalls only catch known attack patterns, so a zero-day slips past them undetected until the vendor releases a patch — giving attackers a free window to act.
+    - Direct financial and trust damage: ICB's trading platform handles live buy/sell orders and client financial data, so a successful zero-day could steal sensitive trading information, tamper with transactions, or take the system offline during market hours — causing monetary loss, regulatory trouble and loss of client confidence.
 
 ## Cryptography (31)
 
