@@ -1,11 +1,11 @@
 <!-- TOC START -->
-**Table of Contents** — 8 subtopics · 113 questions
+**Table of Contents** — 8 subtopics · 116 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Focus Writing](#focus-writing-37) | 37 |
+| 1 | [Focus Writing](#focus-writing-39) | 39 |
 | 2 | [English Grammar](#english-grammar-29) | 29 |
-| 3 | [Translation](#translation-19) | 19 |
+| 3 | [Translation](#translation-20) | 20 |
 | 4 | [Idioms & Phrases](#idioms--phrases-9) | 9 |
 | 5 | [English Vocabulary & Antonyms](#english-vocabulary--antonyms-7) | 7 |
 | 6 | [Letter & Application Writing](#letter--application-writing-6) | 6 |
@@ -16,7 +16,7 @@
 
 ---
 
-## Focus Writing (37)
+## Focus Writing (39)
 
 1. **Focus Writing in English: "The Role of Sustainable Banking in Achieving the UN Sustainable Development Goals (SDGs) in Bangladesh."** *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
 
@@ -348,6 +348,25 @@ Answer: Information and Communication Technology (ICT) has fundamentally revolut
     - Fraud Detection: Advanced analytics and AI algorithms detect suspicious account activity and mitigate fraud in real time.
     ICT has made banking faster, highly secure, cost-effective, and inclusive.
 
+38. **Discuss the effects of transitioning to a renewable energy-based economy on the economy and the environment. Also discuss the challenges of this transition.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+
+    Answer: Moving from fossil fuels to renewable sources like solar, wind, and hydro reshapes both the economy and the environment.
+    - Economic effect: new jobs open up in solar panel manufacturing, wind farm maintenance, and green construction, while the country's fuel import bill drops.
+    - Environmental effect: carbon emissions, air pollution, and dependence on depleting fossil reserves fall sharply, slowing climate change.
+    - Challenge — high upfront cost: solar and wind plants need large initial investment before they pay off.
+    - Challenge — intermittency: the sun does not shine and the wind does not blow all the time, so storage (batteries) or backup power is needed.
+    - Challenge — job transition: coal and gas sector workers need retraining for the new green jobs, or unemployment can rise in the short term.
+    A well-planned renewable transition brings long-term economic and environmental gain, but it needs careful handling of the upfront cost and workforce shift.
+
+39. **Discuss the opportunities, employment prospects, and side effects of social media.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
+
+    Answer: Social media platforms like Facebook, YouTube, and LinkedIn have grown into a major economic and social force.
+    - Opportunities: businesses reach customers directly through targeted ads, and individuals build personal brands or sell products without needing a physical shop.
+    - Employment prospects: roles such as social media manager, content creator, digital marketer, and influencer did not exist a decade ago and now support many careers.
+    - Side effects: excessive use is linked to anxiety, poor sleep, and reduced attention span, especially among young users.
+    - Side effects: misinformation and fake news spread quickly, and personal data privacy is often at risk.
+    Social media creates real economic opportunity, but its mental health and misinformation risks need active management by both users and platforms.
+
 ## English Grammar (29)
 
 1. **Answer the following questions.** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1463 (ET: N/A)], [ENGLISH, Subject Code: 102, Marks: 40 - Passport Office Assistant Programmer 2024 (ET: N/A)]*
@@ -584,7 +603,7 @@ Answer: by
 
 Answer: import
 
-## Translation (19)
+## Translation (20)
 
 1. **Translate the following passage into English:**
 "এক কুখ্যাত চোর একটি আঙুর ক্ষেতের পাশ দিয়ে যাচ্ছিল। উঁচুতে ঝুলানো আঙুর দেখে সে তা খাওয়ার চেষ্টা করল, কিন্তু বারবার চেষ্টা করেও ব্যর্থ হলো। অবশেষে সে হতাশ হয়ে চলে গেল। যাওয়ার সময় বলল, আঙুরগুলো আসলেও টক।" *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
@@ -699,6 +718,8 @@ Answer:
 19. **Translate into English: "আমি কাজটি অবশ্যই করায় নিব।"** *[Bangladesh Computer Council (BCC) Post: AP/Technical Writer (TW), ANE Marks: 80; Date: 18 Oct 2025 [bitbox it book 238]]*
 
 Answer: "I will definitely get the work done." (Or: "I must get the work done.")
+
+20. **a. Translate the passage on 21st February from Bengali to English.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
 ## Idioms & Phrases (9)
 
