@@ -51,18 +51,19 @@ Source: `all-previous-year-answer/written-answers/computer-networks.md` and `all
 
 # TOPIC which may come in future exam
 
-1. [IPv4 to IPv6 Transition Mechanisms](#ipv4-to-ipv6-transition-mechanisms-0-0)
-2. [Network Virtualization & Cloud Networking](#network-virtualization--cloud-networking-0-0)
-3. [VPN & IPsec](#vpn--ipsec-0-0)
-4. [Wireless Security (WEP, WPA2, WPA3)](#wireless-security-wep-wpa2-wpa3-0-0)
-5. [Spanning Tree Protocol (STP)](#spanning-tree-protocol-stp-0-0)
-6. [Quality of Service (QoS) & Traffic Shaping](#quality-of-service-qos--traffic-shaping-0-0)
-7. [5G Architecture, Network Slicing & Edge Computing](#5g-architecture-network-slicing--edge-computing-0-0)
-8. [MPLS (Multiprotocol Label Switching)](#mpls-multiprotocol-label-switching-0-0)
-9. [Load Balancing, Proxy & CDN](#load-balancing-proxy--cdn-0-0)
-10. [Link Aggregation (LACP) & Switch Port Security](#link-aggregation-lacp--switch-port-security-0-0)
-11. [IoT Protocols (MQTT, CoAP, Zigbee, LoRa)](#iot-protocols-mqtt-coap-zigbee-lora-0-0)
-12. [Wireshark & Packet Analysis](#wireshark--packet-analysis-0-0)
+1. [Network Design (Hierarchical Model, Redundancy & High Availability)](#network-design-hierarchical-model-redundancy--high-availability-0-0)
+2. [IPv4 to IPv6 Transition Mechanisms](#ipv4-to-ipv6-transition-mechanisms-0-0)
+3. [Network Virtualization & Cloud Networking](#network-virtualization--cloud-networking-0-0)
+4. [VPN & IPsec](#vpn--ipsec-0-0)
+5. [Wireless Security (WEP, WPA2, WPA3)](#wireless-security-wep-wpa2-wpa3-0-0)
+6. [Spanning Tree Protocol (STP)](#spanning-tree-protocol-stp-0-0)
+7. [Quality of Service (QoS) & Traffic Shaping](#quality-of-service-qos--traffic-shaping-0-0)
+8. [5G Architecture, Network Slicing & Edge Computing](#5g-architecture-network-slicing--edge-computing-0-0)
+9. [MPLS (Multiprotocol Label Switching)](#mpls-multiprotocol-label-switching-0-0)
+10. [Load Balancing, Proxy & CDN](#load-balancing-proxy--cdn-0-0)
+11. [Link Aggregation (LACP) & Switch Port Security](#link-aggregation-lacp--switch-port-security-0-0)
+12. [IoT Protocols (MQTT, CoAP, Zigbee, LoRa)](#iot-protocols-mqtt-coap-zigbee-lora-0-0)
+13. [Wireshark & Packet Analysis](#wireshark--packet-analysis-0-0)
 
 ---
 
@@ -3915,6 +3916,55 @@ PCs always use the virtual IP. Router B silently takes over if Router A stops an
 
 **Previous Written questions:**
 - **State the network protocol of VRRP?** *[DESCO Sub-Assistant Engineer 20.06.2025 compact it 1359 (ET: BUET)]*
+## Network Design (Hierarchical Model, Redundancy & High Availability) (0, 0)
+
+**Why it may come in exams:** the syllabus already asks Subnetting, VLSM, Routing and Topologies one by one — "network designing" is the natural combined question that ties all of them together (design a campus/office network, or explain how to make one reliable). Several banks (Bangladesh Bank, combined bank exams) like scenario-style design questions.
+
+### What network design means
+- Network design is the process of **placing devices and links** in a network so it follows structured engineering principles: **hierarchy**, **modularity**, **resiliency**, and **flexibility**.
+- Old, flat designs (every device plugged into a shared hub/switch) become hard to manage as the network grows — broadcast traffic and unwanted traffic are hard to control or filter. A **hierarchical design** breaks the network into layers so each layer has one clear job, which makes the whole network easier to plan, secure, and expand.
+
+### The 3-layer hierarchical model
+| Layer | Job | Typical features |
+|---|---|---|
+| **Access layer** | Where end-user devices (PC, printer, phone) connect to the network — the network's "edge" | Layer 2 switching, port security, QoS, ARP inspection |
+| **Distribution layer** | The boundary between access and core; aggregates traffic from many access switches | Routing (OSPF/EIGRP), access control lists (policy-based filtering), redundancy, load balancing |
+| **Core layer** | The network's backbone — moves traffic between distribution blocks as fast as possible | High-speed switching only; avoids heavy security/filtering work so it stays fast; built for reliability and fault tolerance |
+
+```mermaid
+flowchart TD
+    Core["Core Layer — high-speed backbone"]
+    D1["Distribution Layer — routing, ACL, redundancy"]
+    D2["Distribution Layer — routing, ACL, redundancy"]
+    A1["Access Layer — end-user switches"]
+    A2["Access Layer — end-user switches"]
+    Core --> D1
+    Core --> D2
+    D1 --> A1
+    D2 --> A2
+```
+
+- **Collapsed core (2-tier design):** for a small office/branch, the distribution and core layers are merged into a single device. This is cheaper and simpler while keeping most of the benefits of the full 3-tier design — common in small-scale enterprise design questions.
+
+### Redundancy and high availability
+- **High Availability (HA)** means the network keeps serving users without going down. It is measured as: `Availability = (Minutes in month − Downtime minutes) × 100 / Minutes in month`.
+- **Redundancy** means adding backup paths, devices, or resources so one failure does not bring the network down. Four common types:
+
+| Redundancy type | Protects against |
+|---|---|
+| **Power redundancy** | Power supply/electricity failure |
+| **Data redundancy** | Data loss (backups/secondary storage) |
+| **Geographic redundancy** | A disaster at one site (network spans multiple locations) |
+| **Pathway redundancy** | A single link/route failing (multiple alternate paths exist) |
+
+- **Design principles that support HA:**
+  - **Load balancing** — spread traffic across multiple servers/links (Round Robin, Source-IP Hash, Least Connections).
+  - **Failover** — a standby device automatically takes over the instant the active one fails, with no manual action needed.
+  - **Redundancy protocols by layer** — Layer 1/2 uses Link Aggregation (LACP) and Spanning Tree Protocol (STP/RSTP) so backup links don't cause loops; Layer 3 uses First-Hop Redundancy Protocols like HSRP and dynamic routing (OSPF, EIGRP, BGP) so a router failure doesn't strand a subnet.
+  - **Security in the design** — firewalls at the boundary, secured Wi-Fi, and controlled device access are part of the design, not an afterthought.
+  - **Regular testing** — failover and load tests, plus documentation, so the redundancy actually works when it is needed.
+
+*Source (GfG): Hierarchical Network Design, Network Design Principles for High Availability and Redundancy — https://www.geeksforgeeks.org/computer-networks/hierarchical-network-design/ , https://www.geeksforgeeks.org/network-design-principles-for-high-availability-and-redundancy/*
 
 ## IPv4 to IPv6 Transition Mechanisms (0, 0)
 
