@@ -1,7 +1,7 @@
 # Focus Writing — September 2026
 
 <!-- TOC START -->
-**Table of Contents** — 21 topics
+**Table of Contents** — 22 topics
 
 1. [১. কূটনৈতিক অর্থনীতিতে বাংলাদেশের অভিযাত্রা](#১-কূটনৈতিক-অর্থনীতিতে-বাংলাদেশের-অভিযাত্রা)
 2. [২. গিগ ইকোনমি: বাংলাদেশের কর্মসংস্থানের নতুন দিগন্ত](#২-গিগ-ইকোনমি-বাংলাদেশের-কর্মসংস্থানের-নতুন-দিগন্ত)
@@ -24,6 +24,7 @@
 19. [১৯. The Potential of Bangla QR in Reducing Cash Dependency](#১৯-the-potential-of-bangla-qr-in-reducing-cash-dependency)
 20. [২০. মক্কা চুক্তি: সম্ভাবনার নতুন দিগন্ত](#২০-মক্কা-চুক্তি-সম্ভাবনার-নতুন-দিগন্ত)
 21. [২১. ট্রিলিয়ন ডলারের অর্থনীতিতে বাংলাদেশের সম্ভাবনা ও প্রস্তুতি](#২১-ট্রিলিয়ন-ডলারের-অর্থনীতিতে-বাংলাদেশের-সম্ভাবনা-ও-প্রস্তুতি)
+22. [২২. 3R Strategy: Recovery, Restoration and Reconstruction of Bangladesh](#২২-3r-strategy-recovery-restoration-and-reconstruction-of-bangladesh)
 
 <!-- TOC END -->
 
@@ -1203,3 +1204,81 @@ Bangla QR is a powerful tool for financial inclusion. It not only makes banking 
 
 ### ৯. উপসংহার
 কেয়ার ইকোনমি শুধু একটি সামাজিক প্রয়োজন নয়, এটি বাংলাদেশের জন্য ট্রিলিয়ন ডলারের অর্থনীতির একটি বিরাট সম্ভাবনা। সঠিক পরিকল্পনা, দক্ষ জনবল, উপযুক্ত নীতি ও সচেতনতার মাধ্যমে বাংলাদেশ এই খাতে সামনে এগিয়ে যেতে পারে এবং টেকসই অর্থনৈতিক প্রবৃদ্ধি অর্জন করতে সক্ষম হবে।
+
+---
+
+## ২২. 3R Strategy: Recovery, Restoration and Reconstruction of Bangladesh
+
+> "Reform is not a one-time event, it is a continuous process." — Dr. Muhammad Yunus
+
+### Introduction
+The 3R strategy is Bangladesh's structured approach to rebuild the economy and build a resilient future. It focuses on recovery, restoration and reconstruction in a phased manner.
+
+### 1. What is the 3R Strategy (Bangladesh's context)?
+The Government of Bangladesh's Five-Year Strategic Framework for Reform and Development (2026–2031), published by the General Economics Division (GED), Bangladesh Planning Commission, defines the 3R strategy as follows:
+
+| Phase | Period |
+|---|---|
+| Recovery | Year 1 (July 2026 – June 2027) |
+| Restoration | Years 1–3 (July 2026 – June 2029) |
+| Reconstruction | Years 3–5 (July 2029 – June 2031) |
+
+### 2. Meaning and Objectives
+
+**Recovery**
+- **Meaning:** Early phase of stabilizing the economy and restoring confidence.
+- **Objectives:**
+  - Macroeconomic stabilization
+  - Restoring confidence
+  - Urgent institutional and economic repair
+
+**Restoration**
+- **Meaning:** Rebuilding key systems and strengthening the economy's foundation.
+- **Objectives:**
+  - Strengthening institutions
+  - Banking and financial-sector reform
+  - Social protection
+  - Agriculture and rural economy
+  - Digital transformation
+  - Public investment management
+
+**Reconstruction**
+- **Meaning:** Long-term structural transformation for sustainable development.
+- **Objectives:**
+  - Resilient infrastructure
+  - Human capital development
+  - Productive employment
+  - Inclusive and sustainable growth
+
+\* This 3R strategy is different from the environmental Reduce – Reuse – Recycle 3R.
+
+### 3. Relevance to Bangladesh
+- Helps restore economic stability after recent shocks.
+- Supports sustainable and inclusive growth.
+- Strengthens institutional capacity and governance.
+- Builds resilience to climate change and natural disasters.
+- Creates employment and reduces poverty.
+- Aligns with the country's Vision 2041 and SDGs.
+
+### 4. Key Implementation Challenges
+- Fiscal and external sector vulnerabilities (e.g., high debt, pressure on reserves).
+- Weak institutional capacity and coordination issues.
+- Banking and financial sector weaknesses (e.g., NPLs, liquidity risk).
+- Infrastructure and energy constraints.
+- Skills gap and low productivity.
+- Climate change and increasing natural disaster risks.
+
+### 5. Way Forward
+- Maintain macroeconomic stability and prudent fiscal management.
+- Accelerate banking sector reform and improve governance.
+- Invest in resilient infrastructure and green economy.
+- Strengthen human capital through quality education and skills development.
+- Promote private sector participation and boost employment.
+- Ensure effective monitoring and coordination among ministries and agencies.
+
+### 6. Conclusion
+The 3R strategy is a timely and necessary framework for Bangladesh's long-term development. Successful implementation will depend on strong institutions, effective coordination and sustained commitment from all stakeholders. It can help Bangladesh build a more resilient, inclusive and prosperous future.
+
+**Note:** This 3R strategy (Recovery, Restoration, Reconstruction) is the Government of Bangladesh's Five-Year Strategic Framework for Reform and Development (2026–2031), published by the General Economics Division (GED), Bangladesh Planning Commission.
+
+*(Updated: September 2026)*
