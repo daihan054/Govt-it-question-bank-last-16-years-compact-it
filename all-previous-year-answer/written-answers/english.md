@@ -20,352 +20,941 @@
 
 1. **Focus Writing in English: "The Role of Sustainable Banking in Achieving the UN Sustainable Development Goals (SDGs) in Bangladesh."** *[Officer (IT) 31 Jul 2026 bscs 01 (ET: N/A)]*
 
-Answer: Sustainable banking refers to integrating environmental, social, and governance (ESG) criteria into banking operations and credit decisions. In Bangladesh, sustainable banking plays a critical role in realizing the UN Sustainable Development Goals (SDGs).
-   - Green Financing (SDG 7 & 13): Banks fund renewable energy projects, effluent treatment plants (ETP), and energy-efficient brick kilns, combating climate change.
-   - Financial Inclusion (SDG 1 & 8): Agent banking, MFS, and microcredit direct funds to rural farmers and women entrepreneurs, reducing poverty and fostering decent work.
-   - Sustainable Agriculture (SDG 2): Dedicated agricultural loans and climate-resilient farming credit support food security.
-   - Policy Framework: Bangladesh Bank's Sustainable Finance Policy mandates that banks allocate a minimum of 5% of their total term loan disbursement to direct green finance.
-   By directing capital toward eco-friendly initiatives and underserved populations, sustainable banking drives inclusive, long-term economic growth in Bangladesh.
+   Answer: Sustainable Banking and the SDGs in Bangladesh
+
+   Introduction  
+   Sustainable banking means adding environmental, social and governance (ESG) checks to every lending and investment decision. Banks finance most of Bangladesh's economy, so their choices can speed up or slow down progress on the UN Sustainable Development Goals (SDGs).
+
+   Present Situation
+   - Bangladesh Bank introduced the Green Banking Policy in 2011 and later issued the Sustainable Finance Policy and Taxonomy.
+   - Banks now finance solar energy, effluent treatment plants (ETP), green factories and energy-saving brick kilns.
+   - Agent banking and mobile financial services (MFS) take banking to rural people.
+   - Banks report their green and sustainable finance data to the central bank.
+
+   How Banks Help Achieve the SDGs
+
+   | SDG | Role of banks |
+   |---|---|
+   | SDG 1 and 8: No Poverty, Decent Work | Microcredit and SME loans for rural people and young entrepreneurs |
+   | SDG 2: Zero Hunger | Low-cost loans for agriculture and climate-smart farming |
+   | SDG 5: Gender Equality | Special loans and refinance schemes for women entrepreneurs |
+   | SDG 7 and 13: Clean Energy, Climate Action | Finance for solar, biogas, ETP and green industry |
+   | SDG 9: Industry and Innovation | Long-term loans for green factories and digital infrastructure |
+
+   Challenges
+   - Many bankers lack ESG and climate-risk skills.
+   - Some banks only label loans as "green" without real impact (greenwashing).
+   - High non-performing loans (NPL) reduce banks' power to lend for new green projects.
+   - Reliable environmental data is hard to find.
+
+   Way Forward
+   - Train bank staff in ESG and climate-risk assessment.
+   - Make green-loan reporting open and audit it regularly.
+   - Give cheaper refinance and tax benefits for green projects.
+   - Link bank lending with national plans like Vision 2041 and the Delta Plan 2100.
+
+   Conclusion  
+   Sustainable banking turns money into a tool for development. If banks put their capital into green and inclusive projects, Bangladesh can move faster toward the SDGs.
+
+   ★ Green finance today, a sustainable Bangladesh tomorrow.
 
 2. **Write an essay on “Digital Citizenship on Social Media” using the following hints:** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1463 (ET: N/A)], [ENGLISH, Subject Code: 102, Marks: 40 - Passport Office Assistant Programmer 2024 (ET: N/A)]*
 *[Introduction- Concept of Digital citizenship- Benefits of social media- Challenges and risks- Online ethics and responsible behavior- Combating fake news and misinformation- Role of digital literacy and awareness- Conclusion]*
 
-   Answer:
-   Introduction: As social media platforms become central to human interaction, the concept of digital citizenship has gained paramount importance.
-   Concept of Digital Citizenship: Digital citizenship refers to the responsible, ethical, and safe use of digital technology and internet platforms.
-   Benefits of Social Media: Social media enables rapid knowledge sharing, global connectivity, community mobilization, and business expansion.
-   Challenges and Risks: Major challenges include cyberbullying, data privacy breaches, identity theft, hate speech, and internet addiction.
-   Online Ethics and Responsible Behavior: Users must respect intellectual property, maintain civil discourse, safeguard personal data, and protect others' privacy.
-   Combating Fake News and Misinformation: Users should verify sources, cross-check facts with official outlets, and avoid sharing unverified sensational content.
-   Role of Digital Literacy and Awareness: Educational institutions and media campaigns must cultivate critical thinking to help individuals evaluate online content safely.
-   Conclusion: Practicing sound digital citizenship ensures a constructive, safe, and democratic online environment for everyone.
+   Answer: Digital Citizenship on Social Media
+
+   Introduction  
+   Social media is now a main place where people talk, learn and work. So the idea of digital citizenship, which means using the internet in a safe, honest and responsible way, matters more than ever.
+
+   Concept of Digital Citizenship  
+   A digital citizen knows their rights and duties online. They respect others, protect their own data and follow the law while using digital tools.
+
+   Benefits of Social Media
+   - People share knowledge and stay connected across the world.
+   - Small businesses and F-commerce sellers reach customers at low cost.
+   - Social groups can raise funds and organise help quickly during a crisis.
+
+   Challenges and Risks
+   - Cyberbullying, hate speech and online harassment.
+   - Data theft, identity theft and online fraud.
+   - Addiction and loss of study or work time.
+
+   Online Ethics and Responsible Behavior
+   - Respect others' opinions and avoid abusive language.
+   - Do not copy or share content without permission.
+   - Keep passwords and personal information private.
+
+   Combating Fake News and Misinformation  
+   Check the source before sharing. Compare a story with trusted news outlets and use fact-checking platforms. Do not share shocking posts that you have not verified.
+
+   Role of Digital Literacy and Awareness  
+   Schools, media and families should teach people how to judge online content and use privacy settings. Digital literacy is the best defence against rumours and scams.
+
+   Conclusion  
+   Good digital citizens make social media safe and useful for everyone. Responsible behaviour online builds a peaceful and informed society.
 
 3. **(e) Write a short paragraph arguing for or against the statement "AI will eventually replace human workers in most professions."** *[NPCBL Sub Assistant Engineer: Cyber Security Analyst Date: 11 July 2026 (ET: N/A)]*
 
-Answer: The assertion that artificial intelligence (AI) will completely replace human workers in most professions overlooks the collaborative nature of technological progress. While AI excels at automating repetitive tasks, analyzing large datasets, and optimizing workflows, it lacks uniquely human attributes such as emotional intelligence, ethical judgment, contextual empathy, and creative problem-solving. In fields like healthcare, education, law, and engineering design, AI acts as an augmentative tool that enhances productivity rather than a wholesale replacement for human expertise. History shows that automation shifts the nature of work and creates new job categories rather than destroying employment entirely. Therefore, AI will transform professions through human-AI collaboration rather than entirely replacing human workers.
+   Answer: The claim that AI will replace human workers in most professions is too strong. AI is very good at repetitive tasks, fast data analysis and pattern finding. But it cannot match human empathy, ethical judgement and creative thinking, which doctors, teachers, lawyers and engineers use every day. History also shows that new technology removes some jobs but creates new ones, just as computers created software engineers and data analysts. So the future is likely to be teamwork between humans and AI, where AI does the routine work and people make the decisions that need care and judgement. Therefore, AI will reshape professions, but it will not replace most human workers.
 
 4. **Paragraph on: Three Zero theory** *[BREB Assistant Programmer (AP) 21.02.2025 compact it 1336 (ET: N/A)]*
 
-Answer: The "Three Zero Theory," formulated by Nobel Laureate Professor Muhammad Yunus, presents a visionary blueprint for creating a sustainable and equitable world. It envisions achieving:
-   - Zero Poverty: Eliminating poverty by unleashing human entrepreneurship through microfinance, social business, and financial inclusion rather than relying on charity.
-   - Zero Unemployment: Transforming youth and job-seekers into entrepreneurs and wealth-creators by providing capital, mentorship, and technology.
-   - Zero Net Carbon Emissions: Combatting climate change through green technology, renewable energy, and circular economic models.
-   The theory argues that the traditional profit-maximizing economic system causes inequality and environmental destruction. By prioritizing social businesses—enterprises designed to solve human problems rather than generate private profit—the Three Zero model provides a practical roadmap for global sustainability.
+   Answer: The Three Zero theory is the idea of Nobel Peace Prize winner Professor Muhammad Yunus, explained in his book A World of Three Zeros (2017). It aims at a world with zero poverty, zero unemployment and zero net carbon emission. Yunus says the present economic system makes the rich richer because it is built only for profit. He offers social business as the answer. A social business solves a human problem, such as poverty or poor health, and puts its profit back into the business instead of paying it to owners. He also wants young people to become job creators, not job seekers, with the help of small loans and technology. The model grew out of Grameen Bank's experience in Bangladesh and shows how business can serve people and the planet together.
 
 5. **Write an essay on "Corruption in the ICT Sector in Bangladesh" using the hints given below: [Hints: Introduction- Types of corruption- Causes of corruption- Effects of corruption-Remedies- Conclusion]** *[BPSC (Ministry of Power, Energy & Mineral Resources) Assistant Director (ICT) (CS/CSE) 29.05.2025 compact it 1357 (ET: N/A)]*
 
-Answer:
-   Introduction: The Information and Communication Technology (ICT) sector is pivotal for national modernization, yet corruption within this domain poses severe threats to development.
-   Types of Corruption: Common forms include inflated procurement budgets for hardware and software, vendor favoritism in tenders, substandard infrastructure delivery, and software licensing irregularities.
-   Causes of Corruption: Lack of technical expertise among auditing authorities, weak procurement oversight, bureaucratic opacity, and absence of stringent accountability fuel corrupt practices.
-   Effects of Corruption: It leads to the wastage of public funds, delays in national digital initiatives, vulnerable cybersecurity systems, and reduced public trust in digital governance.
-   Remedies: Implementing end-to-end e-Government Procurement (e-GP), conducting independent third-party technical audits, enforcing strict penalties, and fostering open data transparency are essential measures.
-   Conclusion: Eliminating corruption in ICT is imperative to build a secure, efficient, and truly transparent digital ecosystem.
+   Answer: Corruption in the ICT Sector in Bangladesh
+
+   Introduction  
+   The ICT sector drives digital services, e-governance and economic growth in Bangladesh. But corruption in this sector wastes public money and slows national progress.
+
+   Types of Corruption
+   - Inflated costs in buying hardware and software.
+   - Favouritism to certain vendors in tenders.
+   - Poor-quality equipment and unfinished projects.
+   - Illegal use of software licenses and public data.
+
+   Causes of Corruption
+   - Weak monitoring of procurement.
+   - Few technical experts in audit and oversight teams.
+   - Lack of transparency and accountability.
+   - Political and bureaucratic influence.
+
+   Effects of Corruption
+   - Public funds are wasted and digital projects get delayed.
+   - Weak systems become easy targets for cyber attacks.
+   - People lose trust in digital government services.
+
+   Remedies
+   - Use e-GP (electronic government procurement) for every tender.
+   - Do independent technical audits of big ICT projects.
+   - Give strict punishment and protect whistleblowers.
+   - Publish project costs and progress as open data.
+
+   Conclusion  
+   A clean ICT sector is needed for a secure and transparent Smart Bangladesh. Strong rules, technology-based monitoring and honest leadership can end corruption in this sector.
 
 6. **Write an essay on 'The Internet' using the hints given below:** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1348 (ET: N/A)]*
    *[Hints: What internet is- Great Communication tool-Various uses-Storehouse of information-Impact of the internet on our daily life- Social impact- Changing life- Uses and abuses- Conclusion.]*
 
-   Answer:
-   What Internet Is: The Internet is a global network of interconnected computers communicating via standardized protocols (TCP/IP).
-   Great Communication Tool: It connects billions worldwide through instant messaging, video conferencing, and email, eliminating geographical boundaries.
-   Various Uses: The Internet powers online banking, e-commerce, tele-medicine, digital entertainment, research, and automated governance.
-   Storehouse of Information: Search engines and digital repositories provide instant access to vast global knowledge, transforming education.
-   Impact on Daily Life & Changing Life: Routine activities like shopping, bill payments, and remote working are now seamless and fast.
-   Social Impact: It enables virtual communities, collaborative movements, and public awareness campaigns across societies.
-   Uses and Abuses: While offering immense utility, excessive usage causes cyber crimes, data privacy risks, digital addiction, and misinformation spread.
-   Conclusion: The Internet is an indispensable tool for human progress when used with caution, ethics, and digital literacy.
+   Answer: The Internet
+
+   What the Internet Is  
+   The Internet is a worldwide network of connected computers that talk to each other using common rules called protocols, such as TCP/IP.
+
+   Great Communication Tool  
+   Email, messaging apps and video calls let people talk instantly, even across continents.
+
+   Various Uses  
+   People use it for online banking, shopping, learning, health advice, entertainment and government services.
+
+   Storehouse of Information  
+   Search engines and digital libraries give quick access to books, news and research on almost every subject.
+
+   Impact of the Internet on Our Daily Life  
+   Paying bills, booking tickets and working from home now take minutes instead of hours.
+
+   Social Impact  
+   People form online communities, raise awareness and organise help in emergencies through the internet.
+
+   Changing Life  
+   It has created new jobs such as freelancing, online business and app development, and has changed how we study and work.
+
+   Uses and Abuses  
+   It helps in education and business. But misuse leads to cyber crime, fake news, privacy loss and addiction.
+
+   Conclusion  
+   The Internet is a powerful tool for progress. Used with care, ethics and digital literacy, it can make life better for everyone.
 
 7. **Write short note on:** "The role of AI and machine language mitigate challenges of cyber attack on banking system" 100 to 150 Words. *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1324 (ET: DU)]*
 
-Answer: Artificial Intelligence (AI) and Machine Learning (ML) have become indispensable for strengthening cybersecurity within the banking sector. Modern banks handle massive volumes of financial transactions, making manual monitoring impossible.
-   - Real-Time Anomaly Detection: ML algorithms establish baseline user behaviors and instantly flag suspicious patterns, such as unusual fund transfers or geographic anomalies.
-   - Automated Threat Response: AI systems automatically isolate compromised endpoints, block malicious IPs, and mitigate Distributed Denial of Service (DDoS) attacks within milliseconds.
-   - Fraud Prevention & Biometrics: Advanced AI models power adaptive multi-factor authentication, facial recognition, and anti-phishing filters.
-   - Predictive Threat Intelligence: AI continuously analyzes global threat feeds to patch vulnerabilities before attackers exploit them.
-   By converting reactive security into proactive defense, AI and ML safeguard banking infrastructure and preserve customer trust.
+   Answer: Banks handle millions of transactions every day, so humans alone cannot spot every cyber attack. Artificial Intelligence (AI) and Machine Learning (ML) help by learning what normal customer behaviour looks like. When a transfer looks strange, for example an unusual amount, time or location, the system flags or blocks it within seconds. AI also reads network traffic to catch malware, phishing and DDoS attacks early, and it can isolate an infected device automatically. Biometric login and face recognition add stronger identity checks. The theft of USD 81 million from Bangladesh Bank's account in 2016 shows how costly a late response can be. With real-time monitoring and threat prediction, AI and ML help banks prevent attacks instead of only reacting to them. But they work best together with trained staff and strong security rules.
+
+   (Word count: about 133)
 
 8. **Roadside tree plantation in reducing noise pollution.** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 312 (ET: N/A)]*
 
-Answer: Rapid urbanization and heavy vehicular traffic have made noise pollution a severe environmental hazard in urban areas. Roadside tree plantation acts as an effective natural noise barrier through a process known as acoustic attenuation.
-   - Absorption and Scattering: Leaves, branches, twigs, and rough tree bark absorb and scatter sound waves, reducing the amplitude of acoustic vibrations.
-   - Dense Canopy Effect: Planting dense, multi-layered belts of evergreen trees with broad leaves along highways significantly dampens vehicle engine noise, horn sounds, and tire friction.
-   - Soil Absorption: Tree roots and organic soil litter around roadside trees create porous ground surfaces that absorb low-frequency sound waves.
-   - Secondary Benefits: Beyond acoustic mitigation, roadside greenery lowers ambient temperatures, captures particulate air pollutants, and enhances urban aesthetics.
-   Strategic selection of native, bushy tree species along arterial roads is an eco-friendly and cost-effective method to combat urban noise pollution.
+   Answer: Roadside Tree Plantation in Reducing Noise Pollution
+
+   Introduction  
+   Fast urbanisation and heavy traffic have made noise pollution a serious problem in Bangladeshi cities. Planting trees along roads is a natural and low-cost way to reduce it.
+
+   How Trees Reduce Noise
+   - Leaves, branches and rough bark absorb and scatter sound waves.
+   - A thick belt of evergreen trees weakens engine and horn noise before it reaches homes.
+   - Soft soil and plant cover under trees absorb low-frequency sound.
+
+   Other Benefits
+   - Trees give shade and lower the temperature of the road.
+   - They catch dust and absorb carbon dioxide, so the air gets cleaner.
+   - They make the city greener and more beautiful.
+
+   Challenges
+   - Narrow roads leave very little space for planting.
+   - Trees are often cut for road widening.
+   - Poor care and wrong species choice reduce the benefit.
+
+   Way Forward
+   - Plant dense, native, broad-leaved trees in several rows where space allows.
+   - Include tree belts in every road and highway plan.
+   - Enforce the Noise Pollution (Control) Rules, 2006 together with plantation.
+   - Involve local communities in caring for the trees.
+
+   Conclusion  
+   Roadside trees are a simple, eco-friendly shield against noise. Careful planning and regular care can make our cities quieter and healthier.
+
+   ★ Trees on our roads, peace in our ears.
 
 9. **Write an essay on 'Modern Technology and Its Effect on Student Academic Achievements' within 150 (+/- 10% ) words.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 322 (ET: BIBM)]*
 
-Answer: Modern technology has fundamentally reshaped education and student academic performance. Digital tools such as online learning platforms, multimedia simulations, and digital libraries provide students with instant access to high-quality learning resources beyond physical classrooms.
-   - Enhanced Understanding: Interactive simulations, recorded video lectures, and AI-driven personalized tutoring help students master complex concepts at their own pace.
-   - Collaboration: Cloud-based platforms facilitate group projects, peer discussions, and seamless assignment submissions.
-   - Negative Effects: Unrestricted access to social media, online gaming, and digital distractions can reduce attention spans and impair study routines. Plagiarism and over-reliance on automated tools also threaten original critical thinking.
-   In conclusion, modern technology positively impacts academic achievement when combined with disciplined study habits, proper digital literacy, and effective teacher guidance.
+   Answer: Modern technology has changed how students learn. Online platforms, video lectures, digital libraries and learning apps give students quick access to good study material beyond the classroom. Interactive simulations help them understand hard topics, and cloud tools make group work and assignment submission easy. Teachers can also track progress through apps and give quick feedback, and online quizzes show students their weak areas. Technology allows students in remote areas to learn from good teachers through platforms like Muktopaath. But it has a bad side too. Social media, games and videos distract students, reduce their attention and waste study time. Copying from the internet and depending too much on AI tools can also weaken original thinking. Parents should therefore guide children on screen time. So technology improves academic results only when students use it with discipline, digital literacy and guidance from teachers.
+
+   (Word count: about 141)
 
 10. **Write a short composition "The Role of computer on education system in Bangladesh".** *[Combined Bank Assistant Programmer 09.02.2024 compact it 299 (ET: BIBM)]*
 
-Answer: Computers have transformed the educational landscape in Bangladesh, making learning more accessible, interactive, and aligned with modern global standards.
-    - Smart Classrooms & Multimedia: Multimedia projectors and computers simplify complex scientific and mathematical topics through audio-visual demonstrations in schools and colleges.
-    - Distance & Online Learning: Platforms like Muktopaath, virtual university portals, and e-books provide remote learners across rural areas with equal educational opportunities.
-    - Administrative Efficiency: Computers streamline student enrollment, digital record-keeping, examination result processing, and scholarship disbursements.
-    - Skill Development: Computer education in curricula equips students with essential programming, data analysis, and digital literacy skills required for the modern job market.
-    Continued government initiatives such as Sheikh Russel Digital Labs are bridging the digital divide and building a knowledge-based Smart Bangladesh.
+    Answer: The Role of Computers in the Education System of Bangladesh
+
+    Introduction  
+    Computers have made learning easier, faster and more interesting in Bangladesh. They are now an important part of modern education.
+
+    Role in Learning and Teaching
+    - Multimedia classrooms use computers and projectors to explain hard topics with pictures and videos.
+    - Online platforms like Muktopaath and e-books give lessons to students in distant areas.
+    - Students learn programming and digital skills that are needed in today's job market.
+
+    Role in Administration
+    - Admission, attendance and exam results are managed digitally.
+    - Digital records reduce paperwork, errors and delays.
+
+    Challenges
+    - Many rural schools lack computers, electricity and internet.
+    - Teachers need more training in using technology.
+
+    Way Forward
+    - Set up computer labs in all schools and colleges.
+    - Train teachers in digital teaching methods.
+    - Provide cheap internet and devices for students.
+
+    Conclusion  
+    Computers can build a skilled, knowledge-based generation. Proper use of them in every classroom will support Smart Bangladesh.
+
+    ★ Computers in every classroom, a skilled generation for tomorrow.
 
 11. **Focus in English: “Impacts of air pollution on human health” within 150 (+-10%) word.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 312 (ET: BIBM)]*
 
-Answer: Air pollution has emerged as one of the most critical public health crises globally, especially in developing urban centers. Toxic pollutants such as particulate matter (PM2.5 and PM10), carbon monoxide, sulfur dioxide, and nitrogen oxides enter the human body through inhalation.
-    - Respiratory Diseases: Chronic exposure causes bronchitis, asthma, chronic obstructive pulmonary disease (COPD), and increases the risk of lung cancer.
-    - Cardiovascular Disorders: Fine particulate matter enters the bloodstream, causing vascular inflammation, arterial stiffness, heart attacks, and strokes.
-    - Vulnerable Groups: Children, the elderly, and pregnant women suffer the most, with children experiencing impaired lung development and cognitive deficits.
-    - Systemic Damage: Long-term exposure also leads to skin disorders, eye irritation, and immune system degradation.
-    Reducing industrial emissions, enforcing vehicular standards, and expanding urban green spaces are vital to protect human health.
+    Answer: Air pollution is a major health risk in Bangladesh, and Dhaka often ranks among the most polluted cities in the world during winter. Harmful particles like PM2.5 and PM10, along with gases such as carbon monoxide and sulfur dioxide, enter the body through breathing. They cause asthma, bronchitis and other lung diseases, and long-term exposure raises the risk of lung cancer. Fine particles can enter the blood and lead to heart attacks and strokes. Children, the elderly and pregnant women suffer the most, and polluted air can slow lung growth in children. It also causes eye irritation, skin problems and a weaker immune system. Brick kilns, construction dust, old vehicles and open waste burning are the main sources. To protect health, we must control factory and vehicle smoke, stop open burning of waste, and plant more trees.
+
+    (Word count: about 137)
 
 12. **Focus Writing in English** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 431 (ET: BIBM)]*
 
-Answer:
-    Digital Transformation in Bangladesh's Banking Sector:
-    Bangladesh's banking sector is undergoing rapid digital transformation, driven by technological adoption and regulatory support from Bangladesh Bank.
-    - Core Banking Systems (CBS): Centralized CBS enables real-time transaction processing, automated ledger management, and branchless inter-bank operations.
-    - Alternative Delivery Channels (ADC): Internet banking, mobile apps, ATMs, and POS terminals allow customers to access 24/7 banking services without visiting physical branches.
-    - Payment Infrastructure: National Payment Switch Bangladesh (NPSB), Real-Time Gross Settlement (RTGS), and the Bangla QR code have reduced transaction latency and cost.
-    - Financial Inclusion: Agent banking and Mobile Financial Services (MFS) have integrated millions of unbanked rural citizens into the formal financial ecosystem.
-    - Cybersecurity Challenges: As digital banking expands, strengthening cybersecurity frameworks, implementing AI-driven fraud detection, and enhancing customer awareness remain critical priorities.
+    Answer: The question has no topic. A sample answer on a likely topic is given.
+
+    Digital Transformation in Bangladesh's Banking Sector
+
+    Introduction  
+    Digital transformation means using technology to change how banks work and serve customers. Bangladesh Bank has supported this change over the last decade, and banks are moving fast from paper-based branches to digital services.
+
+    Present Situation
+    - Core Banking Systems (CBS) allow real-time transactions between branches.
+    - Internet banking, mobile apps, ATMs and POS terminals give 24/7 service.
+    - BEFTN, RTGS, NPSB and Bangla QR make payments faster and cheaper.
+    - Agent banking and mobile financial services (MFS) bring unbanked people into the formal system.
+
+    Importance
+    - Banking becomes faster, cheaper and available anywhere.
+    - Records are clear, so fraud and corruption are easier to catch.
+    - More people get access to financial services.
+
+    Challenges
+    - Cyber attacks and online fraud.
+    - Low digital literacy among rural and elderly customers.
+    - Old systems that do not work well with new technology.
+    - Shortage of skilled IT staff.
+
+    Way Forward
+    - Invest in cyber security and 24/7 security monitoring.
+    - Teach customers about safe digital banking.
+    - Train bank staff in new technology.
+    - Keep rules flexible so that fintech can grow safely.
+
+    Conclusion  
+    Digital banking is the base of a cashless and Smart Bangladesh. With strong security and awareness, it can make finance faster, safer and more inclusive.
+
+    ★ Smart banking today, a cashless Bangladesh tomorrow.
 
 13. **Focus Writing in English: The Importance of Digital Literacy in Expanding Cashless Transactions in Bangladesh: Discuss how digital skills influence financial inclusion, the adoption of digital payment systems, and the challenges of building a cashless economy.** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
 
-Answer: Digital literacy is the cornerstone of transitioning to a cashless economy in Bangladesh. Without adequate digital understanding, modern payment infrastructures cannot achieve their full potential.
-    - Driving Financial Inclusion: Digital literacy empowers rural populations, small merchants, and women to confidently open mobile wallets, access digital microloans, and receive remittances.
-    - Accelerating Payment Adoption: Knowledge of smartphone apps, USSD menus, Bangla QR, and MFS interfaces drives daily adoption for utility bill payments, merchant purchases, and transport ticketing.
-    - Mitigating Cybersecurity Risks: Financially literate users can recognize phishing attempts, safeguard PINs/OTPs, and avoid fraudulent schemes, building systemic trust.
-    - Challenges: Key challenges include widespread fear of technology among elderly and rural citizens, cyber fraud risks, device costs, and sporadic internet connectivity.
-    Targeted digital literacy campaigns and simplified user interfaces are essential to realize Bangladesh Bank's "Cashless Bangladesh" vision.
+    Answer: Digital Literacy and the Cashless Economy of Bangladesh
+
+    Introduction  
+    Digital literacy is the ability to use digital devices and services safely and wisely. A cashless economy cannot grow unless people know how to use digital payment tools with confidence.
+
+    Present Situation
+    - Mobile financial services (MFS), Bangla QR, cards and internet banking are growing in Bangladesh.
+    - Many people still prefer cash because they do not trust or understand digital tools.
+
+    How Digital Skills Help
+    - Financial inclusion: People who can use smartphone apps open mobile wallets, receive remittance and take small loans easily.
+    - Payment adoption: Knowing how to use USSD, apps and QR codes helps people pay bills, shop and buy tickets digitally.
+    - Safety: Digitally literate users can spot phishing and protect their PIN and OTP.
+
+    Challenges
+    - Fear of technology among elderly and rural people.
+    - Cyber fraud and fake messages.
+    - Cost of smartphones and weak internet in remote areas.
+    - Few merchants accept digital payment.
+
+    Way Forward
+    - Run digital literacy campaigns in villages, schools and markets.
+    - Make payment apps simple and available in Bangla.
+    - Lower transaction charges and improve network coverage.
+    - Strengthen cyber security and customer support.
+
+    Conclusion  
+    Digital literacy is the key to a cashless Bangladesh. When people can use digital money safely, the economy becomes more open, fast and inclusive.
+
+    ★ Digital skills first, cashless economy next.
 
 14. **The role of ICT in education sector** *[Sonali & Janata Bank Officer (IT) 14.10.2023 compact it 529 (ET: MIST)]*
 
-Answer: Information and Communication Technology (ICT) has revolutionized the education sector by enhancing pedagogical methods and expanding access to knowledge.
-    - Interactive Learning: Digital classrooms utilizing multimedia content, 3D animations, and virtual labs transform abstract concepts into intuitive learning experiences.
-    - Democratization of Education: Massive Open Online Courses (MOOCs), digital repositories, and video lectures allow students across rural and urban areas to access quality education uniformly.
-    - Administrative Optimization: Educational management information systems (EMIS) automate student registration, fee processing, grading, and performance analytics.
-    - Collaborative Environment: Cloud platforms and virtual workspaces enable real-time collaboration between teachers, students, and global academic communities.
-    ICT bridges socioeconomic disparities, fostering a modern, skill-oriented workforce.
+    Answer: The Role of ICT in the Education Sector
+
+    Introduction  
+    Information and Communication Technology (ICT) means computers, the internet and digital tools used to share information. ICT is changing education from textbook-based teaching to interactive and flexible learning.
+
+    Role of ICT
+    - Smart learning: Multimedia lessons, animations and virtual labs make difficult topics easy to understand.
+    - Wider access: Online courses, video lectures and digital libraries reach students in remote areas.
+    - Better administration: Digital systems handle admission, fees, attendance and results.
+    - Teamwork: Cloud tools let teachers and students work together in real time.
+    - Distance education: Open universities and online platforms let working people continue study.
+
+    Challenges
+    - Lack of devices, electricity and internet in rural schools.
+    - Teachers with low digital skills.
+    - Risk of cyber crime and misuse of social media.
+
+    Way Forward
+    - Provide digital devices and cheap internet to schools.
+    - Train teachers in ICT-based teaching.
+    - Develop quality digital content in Bangla.
+    - Teach students safe and ethical use of technology.
+
+    Conclusion  
+    ICT can make education equal, modern and skill-based. Better infrastructure and teacher training will help Bangladesh build a skilled workforce for Smart Bangladesh.
+
+    ★ Better learning through technology, a better future for all.
 
 15. **Write an essay on 'Women's Empowerment and Gender Equality in Bangladesh' within 200 (+/- 10%) words.** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
 
-Answer: Women's empowerment and gender equality are vital pillars of Bangladesh's socioeconomic advancement. Over the past few decades, the country has achieved remarkable progress in closing the gender gap across multiple sectors.
-    - Educational Parity: Targeted initiatives like female student stipends and free secondary schooling have eliminated gender disparity in primary and secondary school enrollment.
-    - Economic Participation: The Ready-Made Garments (RMG) sector employs millions of women, granting them financial independence. Microfinance and dedicated SME loans have enabled rural women to become successful entrepreneurs.
-    - Political and Administrative Leadership: Bangladesh has seen prominent female leadership at the highest state levels, alongside reserved seats in local government bodies and increasing female recruitment in civil service and armed forces.
-    - Health and Social Indicators: Significant declines in maternal mortality and increases in female life expectancy reflect targeted health interventions.
-    - Remaining Challenges: Child marriage, gender-based violence, wage disparities, and social conservatism still persist.
-    Strengthening legal protection, ensuring workplace safety, and expanding digital skills among women will solidify gender equality and sustain national development.
+    Answer: Women's empowerment and gender equality are essential for the progress of Bangladesh, which has done well in this area in the last few decades. Girls' enrolment in primary and secondary school has increased because of stipends and free education for girls. Women now work in large numbers in the ready-made garment (RMG) sector, which gives them income and independence. Microfinance and SME loans have helped rural women to start small businesses. Women also hold reserved seats in parliament and local government, and they work in the civil service, police and armed forces. The country has had women at the highest level of government for many years. Laws such as the Child Marriage Restraint Act, 2017 aim to protect girls, but they need stronger enforcement. Digital skills and freelancing now open new doors for women at home. Health indicators like maternal mortality have improved as well. But child marriage, violence against women, unequal pay and conservative attitudes still hold many women back. To solve this, the country must enforce laws strictly, make workplaces safe and give women digital and technical skills. When women move forward equally, the whole nation moves forward.
+
+    (Word count: about 190)
 
 16. **Essay on "Digital Financial Literacy"** *[Combined Bank Assistant Programmer 09.06.2023 compact it 497 (ET: N/A)]*
 
-Answer: Digital Financial Literacy (DFL) combines financial knowledge with digital skills, enabling individuals to use digital financial services (DFS) effectively and safely.
-    - Core Components: DFL involves understanding mobile wallets, internet banking, electronic fund transfers (EFT), ATM operations, and digital credit.
-    - Security and Fraud Prevention: A digitally literate user understands the necessity of safeguarding PINs, passwords, and OTPs, recognizing phishing links and fraudulent lottery messages.
-    - Economic Empowerment: DFL enables small entrepreneurs, gig workers, and rural households to track cash flows, save securely, and access institutional credit without intermediaries.
-    - National Importance: For Bangladesh's journey toward a cashless society, widespread DFL is essential to reduce cash dependency, prevent cyber exploitation, and ensure inclusive economic growth.
+    Answer: Digital Financial Literacy
+
+    Introduction  
+    Digital Financial Literacy (DFL) means knowing how to use digital financial services safely and wisely. It joins basic money knowledge with digital skills.
+
+    Key Elements
+    - Using mobile wallets, internet banking, ATMs and electronic fund transfer.
+    - Keeping PIN, password and OTP private.
+    - Spotting phishing links, fake prize messages and online fraud.
+    - Managing savings, credit and spending through digital tools.
+
+    Importance
+    - Small entrepreneurs, farmers and gig workers can save and borrow without middlemen.
+    - Customers face less risk of cyber fraud.
+    - It helps reduce cash dependency and supports financial inclusion.
+
+    Way Forward
+    - Teach DFL in schools, colleges and rural areas.
+    - Run awareness campaigns through banks, MFS providers and media.
+    - Use simple apps in Bangla.
+
+    Conclusion  
+    Digital financial literacy is necessary for a cashless and inclusive Bangladesh. People who understand digital money are safer and can earn and save better.
+
+    ★ Know digital money, use digital money, stay safe.
 
 17. **Focus writing in English: Metro Rail Equal Opportunity** *[Combined Bank Assistant Maintenance Engineer/ Assistant Hardware Engineer 23.11.2023 compact it 559 (ET: BIBM)]*
 
-Answer: The Dhaka Metro Rail (MRT Line-6) represents not only a technological milestone in urban transportation but also a benchmark for social inclusivity and equal opportunity.
-    - Accessibility for Persons with Disabilities: Stations and trains are equipped with tactile floor tiles for the visually impaired, braille signages, low-height ticket counters, and dedicated wheelchair spaces in coaches.
-    - Women-Friendly Infrastructure: Designated coaches for women and separate security screening provide a safe and harassment-free commuting environment.
-    - Economic Equalizer: By providing fast, reliable, and affordable transit between suburban and commercial hubs, it allows workers, students, and professionals of all economic classes equal access to economic opportunities.
-    - Reduced Travel Inequality: By cutting travel time across the capital from hours to minutes, Metro Rail enhances daily productivity and equal access to urban life.
+    Answer: Dhaka Metro Rail and Equal Opportunity
+
+    Introduction  
+    Dhaka Metro Rail (MRT Line-6) started running in December 2022 and is a big step toward modern city transport. Besides saving time, it also gives equal chances to people of different groups to travel and work.
+
+    Equal Opportunity for All
+    - Persons with disabilities: Stations have lifts, tactile paths for people with visual impairment and space for wheelchairs.
+    - Women: A coach is kept for women, which gives them safe and comfortable travel.
+    - Economic classes: Fast and fairly priced travel lets workers, students and office staff reach jobs and schools easily.
+    - Daily productivity: Long traffic jams are replaced by short, predictable trips, so everyone gets more time.
+
+    Challenges
+    - Limited coverage, as only one line is running.
+    - Crowd at peak hours and lack of feeder transport.
+    - Fares and station access may still be hard for very poor people.
+
+    Way Forward
+    - Extend the metro network and connect it with buses and rickshaws.
+    - Keep facilities for people with disabilities well maintained.
+    - Keep fares affordable and ticketing simple.
+
+    Conclusion  
+    Metro Rail shows how transport can be modern and fair at the same time. Wider coverage and inclusive design will make city life better for all.
+
+    ★ One city, one metro, equal chances for everyone.
 
 18. **Write a composition: E-commerce in Bangladesh** *[BREB Assistant Programmer 18.02.2023 (ET: N/A)]*
 
-Answer: E-commerce in Bangladesh has experienced exponential growth, driven by nationwide 4G internet expansion, widespread smartphone penetration, and mature Mobile Financial Services (MFS).
-    - Growth Drivers: Platforms like Daraz, Chaldal, and numerous F-commerce (Facebook-based) micro-enterprises deliver groceries, electronics, and clothing directly to consumers.
-    - Digital Payment Integration: Payment gateways supporting MFS (bKash, Nagad), credit cards, and cash-on-delivery (COD) have made online transactions accessible.
-    - Rural Market Integration: E-commerce connects rural artisans and agricultural producers directly to urban consumers, eliminating middlemen.
-    - Challenges: Logistical delays in last-mile delivery, counterfeit products, and consumer mistrust during fraudulent incidents remain major hurdles.
-    Enforcing strict regulatory standards and consumer protection laws will ensure sustainable growth for Bangladesh's e-commerce ecosystem.
+    Answer: E-commerce in Bangladesh
+
+    Introduction  
+    E-commerce means buying and selling goods and services over the internet. It has grown fast in Bangladesh because of cheaper smartphones, wider internet and mobile payment.
+
+    Present Situation
+    - Platforms like Daraz and Chaldal sell goods directly to customers.
+    - Thousands of small sellers do F-commerce (business on Facebook pages).
+    - bKash, Nagad, cards and cash on delivery (COD) make online payment easy.
+    - Rural producers can now sell to city customers without middlemen.
+
+    Importance
+    - It creates jobs for young people, women and entrepreneurs.
+    - It saves customers' time and gives more product choices.
+    - It supports the digital economy and Smart Bangladesh.
+
+    Challenges
+    - Late delivery and high delivery cost.
+    - Fake or low-quality products.
+    - Online fraud and lack of customer trust.
+    - Weak consumer protection rules.
+
+    Way Forward
+    - Enforce the Digital Commerce Operation Guidelines and consumer rights.
+    - Improve logistics and delivery networks.
+    - Secure online payment and solve complaints quickly.
+    - Train small sellers in digital business skills.
+
+    Conclusion  
+    E-commerce is an engine for jobs and growth. With trust, good logistics and clear rules, it can become a main part of the national economy.
+
+    ★ Click, order, deliver: growing Bangladesh online.
 
 19. **Growing use to technology in the Financial Service Industry.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 439 (ET: BIBM)]*
 
-Answer: The financial service industry is undergoing a digital revolution driven by fintech innovations and automated systems.
-    - Automation & Efficiency: Core Banking Systems (CBS) automate back-office operations, reducing transaction processing time and human error.
-    - Mobile Financial Services & Agent Banking: Platforms have decentralized banking, bringing unbanked populations into the formal financial fold.
-    - AI & Big Data: Financial institutions employ AI for algorithmic trading, customer credit scoring, automated chatbots, and real-time fraud monitoring.
-    - Blockchain & Security: Distributed ledger technology ensures transparent cross-border payments and tamper-proof auditing trails.
-    Technology has made financial services faster, cheaper, and universally accessible.
+    Answer: Growing Use of Technology in the Financial Service Industry
+
+    Introduction  
+    Financial services such as banking, insurance and payments now depend heavily on technology. Fintech has changed how people save, pay, borrow and invest.
+
+    Technology in Use
+    - Automation: Core Banking Systems (CBS) process transactions faster and reduce human error.
+    - Mobile Financial Services (MFS) and agent banking: Banking reaches people who live far from branches.
+    - Artificial intelligence (AI) and big data: Used for credit scoring, chatbots and fraud detection.
+    - Blockchain: Gives secure and transparent records for payments and trade.
+    - Digital payment systems: BEFTN, RTGS, NPSB and Bangla QR make transfers quick.
+
+    Benefits
+    - Services are faster, cheaper and open 24/7.
+    - More people join the formal financial system.
+    - Fraud and manual mistakes are reduced.
+
+    Challenges
+    - Cyber attacks and data theft.
+    - Lack of digital skills among users and staff.
+    - Old systems and high cost of new technology.
+
+    Way Forward
+    - Strengthen cyber security and data protection laws.
+    - Train staff and customers in digital finance.
+    - Support safe fintech innovation through clear rules.
+
+    Conclusion  
+    Technology has made financial services faster, cheaper and more inclusive. Safe use of it will keep the industry strong and trusted.
+
+    ★ Technology in finance means faster, cheaper and safer services.
 
 20. **Focus English (Harm of durg)** *[Sonali & Janata Bank Ltd. Assistant Database Administrator 2022 compact it 663 (ET: N/A)]*
 
-Answer: Drug addiction is a devastating social affliction that causes irreparable damage to individuals, families, and society as a whole.
-    - Physical and Mental Toll: Illicit substances destroy vital organs including the liver, kidneys, and brain. They trigger severe psychological disorders like paranoia, depression, and hallucinations.
-    - Social and Family Breakdown: Substance abuse leads to domestic violence, financial ruin, and marital dissolution, isolating the addict from society.
-    - Rise in Crime: Addicts often resort to theft, robbery, extortion, and violent crimes to finance their substance habits.
-    - Economic Burden: It deprives the nation of productive youth workforce and imposes heavy healthcare costs.
-    Combating drug abuse requires strict border enforcement, rehabilitation centers, and extensive social awareness campaigns.
+    Answer: Harm of Drugs
+
+    Introduction  
+    Drug abuse means using illegal or harmful substances against medical advice. It is a deadly social problem that destroys young people, who are the future of a country.
+
+    Harmful Effects
+    - Health: Drugs damage the brain, liver, heart and kidneys, and cause depression and mental illness.
+    - Family: Addiction breaks families, causes quarrels and drains family savings.
+    - Society: Addicts often turn to theft, robbery and violence to buy drugs.
+    - Economy: The country loses working-age youth and spends heavily on treatment.
+    - Disease: Sharing needles spreads HIV and hepatitis.
+
+    Present Situation  
+    Drugs like yaba and heroin enter Bangladesh through borders and reach students and young workers. The Department of Narcotics Control and law enforcement agencies fight the trade under the Narcotics Control Act, 2018.
+
+    Way Forward
+    - Tighten border control and punish drug dealers strictly.
+    - Set up more treatment and rehabilitation centres.
+    - Run awareness programs in schools, families and mosques.
+    - Give young people sports, jobs and healthy entertainment.
+
+    Conclusion  
+    Drug abuse can be stopped only by joint effort of family, society and government. A drug-free youth is the base of a strong nation.
+
+    ★ Say no to drugs, say yes to life.
 
 21. **Write an essay on any one of the following using the hints given below: a) Technical Education. [Hints: Introduction — What technical education is — importance — Role of the government — Conclusion.] b) Environment Pollution. [Hints: Introduction — What environment polluton is — Sources of pollution — Effects on environment — impacts of human health — How to prevent the pollution — Conclusion.]** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (CSE) 2022 compact it 668 (ET: N/A)]*
 
-Answer:
-    Technical Education:
-    Introduction: In an era dominated by industrialization and technology, technical education is the cornerstone of economic self-reliance.
-    What Technical Education Is: It is practical, skill-oriented training in engineering, computing, mechanics, and vocational trades designed to produce skilled manpower.
-    Importance: Unlike conventional general education, technical education equips individuals with hands-on skills, directly reducing unemployment and promoting self-employment and entrepreneurship.
-    Role of the Government: The government is establishing polytechnic institutes in every district, modernizing technical curricula, and providing stipends to vocational students.
-    Conclusion: Prioritizing technical education is essential to transform Bangladesh's massive population into a skilled human resource pool.
+    Answer: Technical Education (any one topic is required; this answer takes topic a)
+
+    Introduction  
+    In an age of technology and industry, a country needs skilled people more than only degree holders. Technical education is the key to building such skilled people.
+
+    What Technical Education Is  
+    It is practical training in engineering, computer, mechanics and other trades that prepares learners for a specific job.
+
+    Importance
+    - It gives hands-on skills that industries need.
+    - It reduces unemployment and encourages self-employment.
+    - Skilled workers earn higher wages at home and abroad.
+    - It supports industrialisation and exports.
+
+    Role of the Government
+    - Setting up polytechnic institutes and technical schools in districts.
+    - Updating the curriculum with industry needs.
+    - Providing stipends to students and training teachers.
+    - Running skill programs through bodies like the National Skills Development Authority (NSDA).
+
+    Conclusion  
+    Technical education can turn a large population into a skilled workforce. With strong government support and industry links, it will drive the economic growth of Bangladesh.
 
 22. **Write an essay on safe Environment/ [Hints : Introduction – relation between life and environment – actions taken by the government to protect environment – individual actions to ensure safe environment – conclusion]** *[Software Assistant Programmer 13.10.2022 compact it 711 (ET: N/A)]*
 
-Answer:
-    Safe Environment:
-    Introduction: A safe and healthy environment is a fundamental prerequisite for the survival and well-being of all living beings on Earth.
-    Relation Between Life and Environment: Human life depends completely on the environment for clean air, drinking water, fertile soil, and food resources. Any disruption in ecological balance threatens human existence.
-    Actions Taken by the Government: The government has banned polythene bags, mandated Effluent Treatment Plants (ETP) in industries, expanded forest reserves, and promoted renewable energy.
-    Individual Actions: Citizens must plant trees, reduce single-use plastics, conserve water and electricity, and ensure proper waste disposal.
-    Conclusion: Protecting the environment is a collective responsibility to secure a habitable planet for future generations.
+    Answer: Safe Environment
+
+    Introduction  
+    A safe environment means clean air, pure water and healthy soil. It is the first condition for a healthy and happy life.
+
+    Relation Between Life and Environment  
+    Humans depend on the environment for air, water, food and shelter. If the balance of nature is broken by pollution, deforestation or climate change, human life itself comes under threat.
+
+    Actions Taken by the Government
+    - Banned polythene shopping bags and some harmful products.
+    - Made effluent treatment plants (ETP) necessary for industries.
+    - Declared protected forests and ecologically critical areas.
+    - Promoted solar energy and tree plantation.
+
+    Individual Actions to Ensure a Safe Environment
+    - Plant and protect trees.
+    - Avoid plastic and reduce waste.
+    - Save water and electricity.
+    - Throw waste in the right place and use public transport when possible.
+
+    Conclusion  
+    Protecting the environment is everyone's duty. If each person does their part, we can leave a safe and green planet for future generations.
 
 23. **Write brief paragraph on “Patience is the mother of success.”** *[BOF Assistant Programmer 2022 compact it 735 (ET: MIST)]*
 
-Answer: The proverb "Patience is the mother of success" encapsulates the truth that meaningful achievements require time, steadfast perseverance, and emotional endurance. No enduring success is accomplished overnight; every great scientific discovery, artistic masterpiece, or business empire is the result of continuous effort in the face of repeated setbacks. Impatience leads to rushed decisions, reckless mistakes, and premature surrender during adversity. In contrast, patience enables individuals to learn from failures, refine their skills, and maintain focus on long-term objectives. As the saying goes, great oaks take years to grow; similarly, patience nurtures perseverance, turning obstacles into stepping stones toward ultimate triumph.
+    Answer: Patience is the mother of success because no great achievement comes overnight. A scientist may fail hundreds of times before a discovery, and a student must study for years before a good result. People who lose patience give up at the first failure or make rushed and wrong decisions. But patient people learn from their mistakes, keep trying and wait for the right time. The proverb "slow and steady wins the race" teaches the same lesson. So patience, together with hard work and a clear goal, turns every obstacle into a step toward success.
 
 24. **Write an eassy on the “Role of Telecommunications in supporting economic and business activities during three Covid-19 pandemic situations.”** *[BTRC Sub-Assistant Director (Technical) 2021 compact it 811 (ET: IBA)]*
 
-Answer: During the unprecedented disruptions of the COVID-19 pandemic, the telecommunications sector served as the economic lifeline of the nation.
-    - Business Continuity & Remote Work: High-speed mobile and broadband internet enabled corporate enterprises to adopt work-from-home (WFH) models, video conferencing (Zoom, Teams), and collaborative cloud tools without halting operations.
-    - E-Commerce & Essential Delivery: Telecommunications powered online grocery shopping, pharmacy deliveries, and contactless logistics during strict lockdowns.
-    - Financial Transactions: Mobile Financial Services (bKash, Nagad) processed emergency payrolls, government cash assistance, and utility payments digitally.
-    - Healthcare and Education: Telemedicine platforms and virtual classrooms ensured uninterrupted healthcare consultation and remote student education.
-    Telecommunications proved that robust digital infrastructure is crucial for national economic resilience.
+    Answer: Role of Telecommunications in Supporting Economic and Business Activities During COVID-19
+
+    Introduction  
+    When COVID-19 closed offices, schools and markets in 2020, telecommunications became the lifeline of the economy. Mobile and broadband networks kept people and businesses connected.
+
+    Role During the Pandemic
+    - Remote work: Mobile data and broadband let offices run through work from home, video calls and cloud tools.
+    - E-commerce and delivery: Online shopping and home delivery of food, groceries and medicine continued.
+    - Mobile financial services (MFS): bKash, Nagad and others carried out payments, salaries and government cash help without physical contact.
+    - Education and health: Online classes and telemedicine services such as the 16263 hotline kept learning and treatment going.
+    - Information: People got health advice and updates through SMS and websites.
+
+    Challenges
+    - Slow internet and high data cost in rural areas.
+    - Many people lacked devices.
+    - Rise in online fraud and false news.
+
+    Way Forward
+    - Expand broadband to every village at lower cost.
+    - Keep networks safe and strong during crises.
+    - Increase digital skills among small businesses.
+
+    Conclusion  
+    The pandemic proved that a strong telecom network is needed for economic safety. Better coverage and low cost will make the country ready for future crises.
+
+    ★ Strong networks, strong economy, even in crisis.
 
 25. **English Focus: Bhasan Char- A Safe Home for Rohingya Refugees.** *[6 Banks & Financial Institutions Assistant Programmer 2021 compact it 837 (ET: N/A)]*
 
-Answer: Bhasan Char, an island in the Bay of Bengal, was developed by the Government of Bangladesh to provide safe, planned, and dignified accommodation for displaced Rohingya refugees.
-    - Modern Infrastructure: Built under the Ashrayan-3 project by the Bangladesh Navy, the island features multi-storied concrete housing, cyclone shelters, solar power, and medical clinics.
-    - Decongestion: Relocating refugees from the overcrowded and landslide-prone camps in Cox's Bazar has significantly improved sanitation and living conditions.
-    - Livelihood Opportunities: The island offers designated areas for agriculture, cattle rearing, and fish farming, fostering community self-reliance.
-    - Safety Measures: Comprehensive flood embankments protect the island against cyclonic surges.
-    Bhasan Char exemplifies Bangladesh's humanitarian commitment to refugee welfare.
+    Answer: Bhasan Char: A Safe Home for Rohingya Refugees
+
+    Introduction  
+    Bhasan Char is an island in the Bay of Bengal under Hatiya upazila of Noakhali. More than a million Rohingya have taken shelter in Cox's Bazar, most of them after the 2017 violence in Myanmar. To ease the pressure, the government developed Bhasan Char as a planned home for some of them.
+
+    Facilities on the Island
+    - Concrete housing blocks and cluster villages built by the Bangladesh Navy under the Ashrayan-3 project.
+    - Cyclone shelters and an embankment to protect against tidal surges.
+    - Hospitals, schools, mosques and markets.
+    - Solar power, clean water and sanitation.
+    - Space for farming, fishing and livestock to help refugees earn a living.
+
+    Why It Matters
+    - It reduces overcrowding and the risk of landslides in Cox's Bazar camps.
+    - It gives refugees better living space and safety.
+    - It shows Bangladesh's humanitarian role.
+
+    Concerns
+    - The island is remote and exposed to cyclones.
+    - Rights groups ask that every move should be voluntary.
+    - Limited livelihood chances can keep refugees dependent on aid.
+
+    Way Forward
+    - Keep all relocation voluntary and open to monitoring.
+    - Expand education, skills training and jobs on the island.
+    - Continue diplomatic effort for safe and dignified return of Rohingya to Myanmar.
+
+    Conclusion  
+    Bhasan Char is a short-term shelter, not a final answer to the crisis. The real solution is safe return of the Rohingya to their homeland.
+
+    ★ Safe shelter for now, safe return for the future.
 
 26. **Composition: English** *[RAKUB Network System Engineer (PO) 10.10.2021 compact it 844 (ET: N/A)]*
 
-Answer:
-    Cybersecurity Challenges in Modern Financial Infrastructure:
-    As banking networks undergo rapid digital transformation, cybersecurity has emerged as the foremost challenge for financial institutions.
-    - Threat Landscape: Modern banks face sophisticated threats including ransomware, phishing campaigns, Advanced Persistent Threats (APTs), and distributed denial-of-service (DDoS) attacks.
-    - Layered Defense Strategy: Securing financial networks requires implementing multi-factor authentication, end-to-end encryption, Next-Generation Firewalls (NGFW), and Intrusion Prevention Systems (IPS).
-    - Continuous Monitoring: Establishing 24/7 Security Operations Centers (SOC) enables real-time log monitoring and rapid incident containment.
-    - Human Element: Regular employee awareness training minimizes risks associated with social engineering and phishing emails.
-    Building a resilient cybersecurity posture is essential to protect financial assets and maintain public trust.
+    Answer: The question has no topic. A sample answer on a likely topic is given.
+
+    Cybersecurity Challenges in Modern Financial Infrastructure
+
+    Introduction  
+    Banks, mobile wallets and payment systems now work online all day. This makes them useful targets for hackers, so cyber security is the first challenge of modern finance.
+
+    Main Threats
+    - Phishing and social engineering to steal passwords and OTP.
+    - Ransomware that locks bank data until money is paid.
+    - Distributed denial-of-service (DDoS) attacks that stop online services.
+    - Advanced persistent threats (APT) where hackers stay hidden for a long time.
+    - Insider fraud by careless or dishonest staff.
+
+    Example  
+    In 2016, hackers stole USD 81 million from Bangladesh Bank's account at the Federal Reserve Bank of New York through the SWIFT system. The case warned all banks to protect their systems better.
+
+    Defence Measures
+    - Multi-factor authentication and strong encryption.
+    - Firewalls, intrusion prevention systems and regular software updates.
+    - A 24/7 Security Operations Centre (SOC) to watch for attacks.
+    - Regular staff training and customer awareness.
+
+    Conclusion  
+    Cyber security is not a one-time job; it needs constant care. A strong security culture protects money and the trust of customers.
+
+    ★ Secure systems build trusted finance.
 
 27. **Write a composition: Edge Computing** *[RAKUB Programmer (PO) 12.10.2021 compact it 854 (ET: N/A)]*
 
-Answer: Edge computing is a distributed computing paradigm that brings computation, data storage, and analytics closer to the location where data is produced (the "edge"), rather than relying solely on centralized cloud servers.
-    - Latency Reduction: Processing data locally eliminates round-trip transmission delays, enabling real-time decision-making for time-critical applications.
-    - Bandwidth Optimization: By filtering and aggregating data locally, only relevant insights are transmitted to the cloud, significantly conserving network bandwidth.
-    - Key Use Cases: Edge computing powers autonomous vehicles, Industrial Internet of Things (IIoT), smart grids, and augmented reality (AR) systems.
-    - Enhanced Security: Storing sensitive data on local nodes reduces the risk of interception during network transit.
-    Edge computing complements cloud computing by providing rapid, scalable, and decentralized data processing.
+    Answer: Edge Computing
+
+    Introduction  
+    Edge computing means processing data near the place where it is created, such as a sensor, a camera or a local server, instead of sending everything to a distant cloud.
+
+    How It Works  
+    Devices at the "edge" collect data. A nearby edge server analyses it at once and sends only the useful result to the cloud.
+
+    Edge vs Cloud
+
+    | Point | Edge computing | Cloud computing |
+    |---|---|---|
+    | Data processing | Near the source | In a distant data centre |
+    | Delay (latency) | Very low | Higher |
+    | Bandwidth use | Low | High |
+
+    Benefits
+    - Real-time response for time-critical tasks.
+    - Saves internet bandwidth and cost.
+    - Keeps sensitive data closer to its source, so there is less risk during transfer.
+    - Works even when the internet is slow or down.
+
+    Uses
+    - Self-driving cars and smart traffic systems.
+    - Industrial IoT and smart factories.
+    - Smart grids and smart cities.
+    - Healthcare monitoring and augmented reality.
+
+    Challenges
+    - Many small devices are hard to secure and manage.
+    - Setup cost is high.
+
+    Conclusion  
+    Edge computing does not replace the cloud; it works with it. It makes digital services faster and smarter, which is useful for Smart Bangladesh.
+
+    ★ Closer data, faster decisions.
 
 28. **Write a composition: “Block chain technology”** *[RAKUB Maintenance Engineer (PO) 05.10.2021 compact it 858 (ET: N/A)]*
 
-Answer: Blockchain is a decentralized, distributed ledger technology that securely records transactions across a peer-to-peer network in cryptographically linked blocks.
-    - Core Characteristics:
-      - Decentralization: No central authority controls the ledger; transactions are validated through network consensus (e.g., Proof of Work, Proof of Stake).
-      - Immutability: Once a block is written and chained using cryptographic hashes, its records cannot be altered or deleted.
-      - Transparency: Every participant on the network possesses an identical copy of the verified ledger.
-    - Practical Applications: Beyond cryptocurrencies, blockchain is widely adopted in supply chain tracking, smart contracts, land registry, voting systems, and cross-border bank settlements.
-    Blockchain ensures unprecedented trust, security, and integrity in digital transactions.
+    Answer: Blockchain Technology
+
+    Introduction  
+    Blockchain is a digital record book shared across many computers. Data is stored in blocks that are linked in a chain using cryptographic hashes, so no one can change it secretly.
+
+    Key Features
+    - Decentralised: No single authority controls it; the network agrees on each record through a consensus method such as Proof of Work or Proof of Stake.
+    - Immutable: Once a block is added, its data cannot be altered or deleted.
+    - Transparent: All members can see the same verified ledger.
+    - Secure: Cryptography protects every transaction.
+
+    Uses
+    - Cryptocurrency such as Bitcoin.
+    - Cross-border payment and trade finance.
+    - Supply chain tracking.
+    - Smart contracts, land records and digital identity.
+
+    Challenges
+    - High energy use in some systems.
+    - Slow speed when many users join.
+    - Unclear laws and high setup cost.
+    - Lack of skilled people.
+
+    Conclusion  
+    Blockchain brings trust, safety and openness to digital transactions. With proper rules and skills, Bangladesh can use it in banking, land management and public services.
+
+    ★ Trust built by technology: blockchain for a transparent future.
 
 29. **Write a Composition in English: “Social Media Platform” are now the greatest threat to Democracy.** *[BGDCL (Bakhrabad Gas) Assistant Engineer (CSE) 19.11.2021 compact it 875 (ET: BUET)]*
 
-Answer: While social media platforms initially promised democratic empowerment and free speech, algorithmic amplification of extremist content has turned them into significant threats to democratic integrity.
-    - Echo Chambers & Polarization: Algorithmic feeds prioritize provocative content to maximize engagement, trapping users in ideological echo chambers that erode civil discourse.
-    - Disinformation & Election Manipulation: Malicious actors deploy coordinated bot networks, deepfakes, and targeted micro-propaganda to influence voter behavior and spread falsehoods during elections.
-    - Erosion of Free Press: Algorithmic aggregation undermines traditional journalism while elevating unverified sensationalism.
-    - Combating the Threat: Protecting democratic values requires robust regulatory oversight, algorithmic transparency, and nationwide digital literacy campaigns.
+    Answer: Social media was welcomed as a tool for free speech and democracy. But today many people say it is a threat to democracy.
+
+    Arguments That It Is a Threat
+    - Echo chambers: Algorithms show content that people already like, which divides society into groups.
+    - Fake news and manipulation: Bots, deepfakes and false propaganda can mislead voters during elections.
+    - Hate speech: Online abuse can spread hatred and violence quickly.
+    - Weak press: Free news is replaced by sensational posts that are not checked.
+
+    Arguments That It Supports Democracy
+    - Citizens can speak out, ask questions and hold leaders accountable.
+    - Social media helps people organise peaceful movements and share news quickly.
+
+    Example  
+    During elections in many countries, false stories on Facebook have been used to mislead voters, while the same platform has also been used to share verified news.
+
+    My Opinion  
+    Social media is not a threat by itself; its misuse is. So we need clear rules, algorithm transparency, fact-checking and digital literacy to protect democracy.
 
 30. **English focus: Telecommunication in Developing Economic sector.** *[Sonali Bank Ltd. Officer IT 2021 compact it 910 (ET: N/A)]*
 
-Answer: Telecommunications is the fundamental infrastructure backbone driving modern economic growth in developing nations.
-    - Commercial Expansion: Reliable mobile networks and high-speed broadband connect rural producers directly with national and global markets, bypassing exploitative intermediaries.
-    - Financial Empowerment: Telecommunications enables mobile financial services (MFS), allowing millions of unbanked citizens to make transfers, save money, and access credit.
-    - Public Service Delivery: E-governance, digital tax filing, and telemedicine deliver essential government and health services efficiently to remote areas.
-    - Employment Generation: The telecom sector creates direct employment and fuels indirect gig-economy jobs in ride-sharing, e-commerce, and freelance outsourcing.
-    Investing in telecom infrastructure accelerates economic productivity and fosters inclusive national growth.
+    Answer: Telecommunication in the Economic Development of Developing Countries
+
+    Introduction  
+    Telecommunication means sending information over a distance through phones, internet and networks. It is the base of modern economic growth, especially in developing countries.
+
+    Economic Role
+    - Trade: Mobile networks link farmers and small producers with markets and remove middlemen.
+    - Financial inclusion: Mobile financial services help millions without bank accounts to send money, save and borrow.
+    - Public services: E-governance, online tax payment and telemedicine reach remote areas.
+    - Jobs: The sector creates direct jobs and supports freelancing, e-commerce and ride-sharing.
+    - Business: Companies reach customers and manage work through the internet.
+
+    Challenges
+    - High cost of data and devices.
+    - Weak network in remote areas.
+    - Cyber security risks.
+
+    Way Forward
+    - Expand broadband and 4G/5G coverage.
+    - Keep data cost low.
+    - Strengthen network security and data protection.
+
+    Conclusion  
+    Telecom infrastructure speeds up growth and makes it more inclusive. Investing in it is investing in the nation's future.
+
+    ★ Connected people, growing economy.
 
 31. **Write a short note on “Digital Bangladesh”** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 923 (ET: N/A)]*
 
-Answer: "Digital Bangladesh" was a visionary national development initiative launched in 2008 to transform Bangladesh into a technologically advanced, knowledge-based economy.
-    - Four Key Pillars: Human resource development, connecting citizens through affordable internet, digital governance, and promoting the IT industry.
-    - Key Achievements: Nationwide optical fiber connectivity down to Union levels, launch of the Bangabandhu Satellite-1, expansion of 4G networks, and creation of thousands of Union Digital Centers (UDCs).
-    - Digital Services: Introduction of e-passports, online birth registration, e-GP procurement, and Mobile Financial Services (MFS) revolutionized daily public interactions.
-    Digital Bangladesh has laid the robust technological foundation now transitioning into the vision of "Smart Bangladesh."
+    Answer: "Digital Bangladesh" was a national development vision announced in 2008 to make Bangladesh a technology-based and knowledge-based country. It had four pillars: developing human resources, connecting citizens through the internet, using digital services in government and promoting the IT industry. Over the years, optical fibre reached the union level, thousands of Union Digital Centres started giving services, and the Bangabandhu Satellite-1 was launched in 2018. People got e-passport, online birth registration, e-GP tendering and mobile financial services. These steps helped common people save time and cost. This vision has now grown into the idea of Smart Bangladesh, which aims at smart citizens, economy, government and society.
 
 32. **English: Confront the Rumors of Social Media.** *[Rupali Bank Limited Assistant Network Engineer (ANE) 2021 compact it 930 (ET: CTI)]*
 
-Answer: The unchecked propagation of rumors and disinformation on social media poses grave risks to social harmony, public safety, and communal peace.
-    - Mechanisms of Rumor Spread: Sensationalized headlines, manipulated images, and misleading video clips spread rapidly due to algorithmic amplification and uncritical sharing.
-    - Verification Before Sharing: Users must practice digital responsibility by cross-checking controversial news with authentic mainstream media and official government sources before sharing.
-    - Fact-Checking Tools: Leveraging reverse image searches and dedicated fact-checking platforms helps identify manipulated digital content.
-    - Legal & Institutional Measures: Enforcing cybercrime legislation and running awareness campaigns are essential to deter malicious actors.
-    Cultivating critical digital literacy is the ultimate defense against online rumors.
+    Answer: Confronting Rumours on Social Media
+
+    Introduction  
+    A rumour is unverified information that spreads from person to person. On social media, rumours spread in minutes and can cause fear, hatred and even violence.
+
+    Why Rumours Spread
+    - Shocking headlines and edited pictures or videos attract attention.
+    - Algorithms push popular posts to more people.
+    - People share before checking the facts.
+
+    Effects
+    - Social unrest and attacks on innocent people.
+    - Panic in the market and damage to businesses.
+    - Loss of trust in real news and in institutions.
+
+    How to Confront Rumours
+    - Check the source and compare with trusted news and official statements before sharing.
+    - Use reverse image search and fact-checking platforms such as Rumor Scanner.
+    - Report false posts to the platform.
+    - Enforce cyber laws against those who spread rumours on purpose.
+    - Teach media and digital literacy in schools.
+
+    Conclusion  
+    Everyone must take responsibility for what they share. A habit of verifying before sharing is the best defence against rumours.
+
+    ★ Think before you share.
 
 33. **Some people may think that long-term imprisonment is helpful in reducing crime, and some people think that there are other options to reduce crime. Discuss both vies and your opinion with an example?** *[BSEC Assistant Director (MIS) 2021 compact it 938 (ET: IBA)]*
 
-Answer: The debate on crime reduction centers between punitive deterrence (long-term imprisonment) and rehabilitative prevention.
-    - Arguments for Long-term Imprisonment: Proponents argue that harsh, extended prison sentences deter potential criminals and keep dangerous offenders physically isolated from society, ensuring public safety.
-    - Arguments for Alternative Options: Critics contend that prisons often serve as schools for crime without addressing root causes like poverty, unemployment, and lack of education. Alternatives like community service, vocational rehabilitation, and restorative justice help offenders reintegrate productively.
-    - Example & Opinion: Countries like Norway, which emphasize rehabilitation over punitive confinement, maintain significantly lower recidivism rates (around 20%) compared to punitive systems (over 60%). In my view, while heinous crimes warrant strict incarceration, holistic crime reduction requires addressing socioeconomic inequalities and prioritizing rehabilitation.
+    Answer: Some people believe that long prison sentences reduce crime, while others think that other methods work better.
+
+    View 1: Long-Term Imprisonment
+    - Strict punishment warns others and may stop them from committing crime.
+    - Dangerous criminals are kept away from society, so people stay safe.
+    - Victims and families feel that justice is done.
+
+    View 2: Other Options
+    - Prison often turns small offenders into hardened criminals.
+    - Crime comes from poverty, unemployment and lack of education, and prison does not solve these.
+    - Alternatives like community service, skill training and counselling help offenders return to normal life.
+
+    Example  
+    Norway focuses on rehabilitation and has a low rate of repeat offenders, about 20 percent, which is much lower than in many countries that stress long sentences. <!-- verify -->
+
+    My Opinion  
+    I think serious crimes such as murder and terrorism need strict prison terms, but for most offenders rehabilitation works better. A balanced system that also fixes poverty and unemployment can reduce crime in the long run.
 
 34. **Write an Essay: Climate change Impact in Bangladesh.** *[Janata Bank Assistant System Administrator 2021 compact it 940 (ET: N/A)]*
 
-Answer: Bangladesh is widely recognized as one of the most vulnerable nations to the catastrophic impacts of global climate change due to its low-lying deltaic geography and high population density.
-    - Rising Sea Levels & Salinity: Rising sea levels in the coastal belt contaminate freshwater sources and agricultural lands with salinity, devastating crop yields.
-    - Extreme Weather Events: Increased frequency of severe cyclones, tidal surges, and unseasonal flash floods destroy rural infrastructure and displace communities.
-    - Climate Refugees: Riverbank erosion and coastal inundation force thousands of rural families to migrate into overcrowded urban slums every year.
-    - Adaptation Initiatives: The Bangladesh Delta Plan 2100, cyclone shelters, and saline-tolerant crop varieties represent essential national adaptation strategies.
+    Answer: Climate Change Impact in Bangladesh
+
+    Introduction  
+    Climate change means a long-term change in weather patterns caused mainly by greenhouse gases. Bangladesh produces very little of these gases, yet it is among the countries most at risk because it is low-lying, flat and densely populated.
+
+    Main Impacts
+    - Sea-level rise and salinity: Salt water enters rivers and farmland in the south, which harms crops, drinking water and fish farms.
+    - Cyclones and floods: Storms like Sidr (2007) and Amphan (2020), tidal surges and floods damage homes, roads and crops.
+    - Riverbank erosion: Families lose land and move to cities, so slums grow.
+    - Heat and drought: Extreme heat and uneven rainfall reduce harvests and affect health.
+    - Economy: Agriculture, fisheries and the poor suffer the most.
+
+    What Bangladesh Is Doing
+    - Cyclone shelters and early warning systems.
+    - Salt-tolerant and flood-tolerant crop varieties.
+    - Bangladesh Delta Plan 2100 and the Mujib Climate Prosperity Plan.
+
+    Way Forward
+    - Strengthen embankments and coastal green belts.
+    - Get more climate finance and technology from rich countries.
+    - Use clean energy and plant more trees.
+    - Make local people aware and ready for disasters.
+
+    Conclusion  
+    Bangladesh cannot stop climate change alone, but it can adapt. Strong planning and global support will save lives and livelihoods.
+
+    ★ Adapt today, survive tomorrow: Bangladesh against climate change.
 
 35. **Write a paragraph on “Post-corona Green Recovery Plans and Progress in Bangladesh” in English.** *[Bangladesh Bank Recruitment Test 2020 (ET: N/A)]*
 
-Answer: The economic disruption caused by the COVID-19 pandemic highlighted the imperative for a "Green Recovery"—an economic resurgence strategy that integrates environmental sustainability with economic revitalization.
-    - Green Financing & Stimulus: Bangladesh Bank introduced dedicated refinancing schemes and credit quotas for eco-friendly textile industries, solar irrigation pumps, and green brick manufacturing.
-    - Renewable Energy Expansion: The government accelerated solar power integration into national grids and promoted rooftop solar net-metering systems.
-    - Climate Resilience: Programs under the Mujib Climate Prosperity Plan focus on restoring degraded ecosystems, expanding coastal mangrove afforestation, and promoting climate-resilient agriculture.
-    Prioritizing green investments ensures sustainable economic resilience against future global shocks.
+    Answer: The COVID-19 pandemic showed that recovery should not harm the environment, which led to the idea of "green recovery". In Bangladesh, Bangladesh Bank gave refinance and loan facilities to promote green industries such as eco-friendly textile factories, solar irrigation pumps and green brick kilns. The government has also pushed rooftop solar and other renewable energy to cut fossil-fuel use. At the same time, the Mujib Climate Prosperity Plan aims to restore ecosystems, protect coasts and support climate-resilient farming. Progress is steady but slow, because green technology is costly and awareness is low. If green finance and clean energy continue to grow, Bangladesh can rebuild its economy and protect nature together.
 
 36. **Write a paragraph on “Importance of Information Technology” in the economic development of Bangladesh.** *[Combined Bank Senior Officer (IT/ICT) 2019 compact it 1116 (ET: DU)]*
 
-Answer: Information Technology (IT) has become a primary catalyst for Bangladesh's economic transformation, driving productivity, efficiency, and employment across all sectors.
-    - IT Export & Freelancing: Bangladesh has emerged as a major global hub for software development and online freelancing, generating valuable foreign remittance.
-    - Financial Technology (Fintech): Mobile Financial Services (MFS) and agent banking have brought millions into the formal banking system, accelerating capital velocity.
-    - E-Governance: Automated services such as e-GP, online tax filing, and digital utility payments minimize bureaucratic friction and eliminate rent-seeking corruption.
-    - Job Creation: The expansion of e-commerce, ride-sharing, and telecommunications provides vast direct and indirect employment for youth.
-    Information technology is the bedrock of Bangladesh's transition toward a high-income knowledge economy.
+    Answer: Information Technology (IT) is a major driver of Bangladesh's economic growth. Software and IT services are exported, and thousands of young people earn foreign currency through freelancing. According to recent estimates, about 12 to 15 lakh people are linked with the gig economy, and freelancing brought in around Tk 8,600 crore in 2022-23. Mobile financial services and agent banking have brought millions into the financial system. E-governance services like e-GP and online tax filing save time, cost and corruption. IT also created jobs in e-commerce, ride-sharing and telecom. With skilled people and good infrastructure, IT can lead Bangladesh toward a knowledge-based, high-income economy.
 
 37. **Focus Writing: Impact of ICT in Banking.** *[Combined Bank (HBFC and BKB) Assistant Programmer 2018 compact it 1165 (ET: N/A)]*
 
-Answer: Information and Communication Technology (ICT) has fundamentally revolutionized the banking sector, converting traditional paper-based branch banking into seamless, real-time digital services.
-    - 24/7 Accessibility: Internet banking, mobile banking apps, ATMs, and POS terminals allow customers to perform banking transactions anytime and anywhere.
-    - Operational Efficiency: Centralized Core Banking Solutions (CBS) automate ledger reconciliation, loan processing, and audit trails, drastically cutting operational overhead.
-    - Electronic Clearing: Systems like BACPS, BEFTN, and RTGS facilitate instant interbank fund transfers and check clearings.
-    - Fraud Detection: Advanced analytics and AI algorithms detect suspicious account activity and mitigate fraud in real time.
-    ICT has made banking faster, highly secure, cost-effective, and inclusive.
+    Answer: Impact of ICT in Banking
+
+    Introduction  
+    Information and Communication Technology (ICT) has changed banking from paper-based branch work to fast digital service.
+
+    Major Impacts
+    - 24/7 access: Internet banking, mobile apps, ATMs and POS let customers bank anytime and anywhere.
+    - Efficiency: Core Banking Solutions (CBS) automate accounts, loans and records, which cuts cost and time.
+    - Fast payments: BEFTN, RTGS, NPSB and Bangla QR move money between banks quickly.
+    - Fraud control: Data analysis and AI spot unusual transactions.
+    - Inclusion: Mobile financial services and agent banking reach people in villages.
+
+    Challenges
+    - Cyber attacks and online fraud.
+    - Low digital skills among customers.
+    - High cost of technology and system failures.
+
+    Way Forward
+    - Invest in cyber security and backup systems.
+    - Train staff and customers.
+    - Update laws on data protection and digital payments.
+
+    Conclusion  
+    ICT has made banking faster, safer and more open to all. Careful use of it will keep customer trust and speed up national growth.
+
+    ★ ICT in banking: faster, safer and for everyone.
 
 38. **Discuss the effects of transitioning to a renewable energy-based economy on the economy and the environment. Also discuss the challenges of this transition.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
-    Answer: Moving from fossil fuels to renewable sources like solar, wind, and hydro reshapes both the economy and the environment.
-    - Economic effect: new jobs open up in solar panel manufacturing, wind farm maintenance, and green construction, while the country's fuel import bill drops.
-    - Environmental effect: carbon emissions, air pollution, and dependence on depleting fossil reserves fall sharply, slowing climate change.
-    - Challenge — high upfront cost: solar and wind plants need large initial investment before they pay off.
-    - Challenge — intermittency: the sun does not shine and the wind does not blow all the time, so storage (batteries) or backup power is needed.
-    - Challenge — job transition: coal and gas sector workers need retraining for the new green jobs, or unemployment can rise in the short term.
-    A well-planned renewable transition brings long-term economic and environmental gain, but it needs careful handling of the upfront cost and workforce shift.
+    Answer: Moving From Fossil Fuels to Renewable Energy
+
+    Introduction  
+    A renewable-energy-based economy depends on sources like solar, wind and hydro power instead of coal, oil and gas. It changes both the economy and the environment.
+
+    Effects on the Economy
+    - New jobs in solar panel making, wind farms and green construction.
+    - Lower fuel import bill and less pressure on foreign currency reserves.
+    - Stable energy cost in the long run.
+
+    Effects on the Environment
+    - Less carbon emission and air pollution.
+    - Slower climate change.
+    - Less dependence on fuel that will run out.
+
+    Challenges
+    - High starting cost for solar and wind plants.
+    - Power is not steady because the sun and wind change, so batteries or backup power are needed.
+    - Workers in coal and gas need new skills, or short-term unemployment may rise.
+    - Land is needed for large solar and wind projects.
+
+    Way Forward
+    - Offer loans and tax benefits for renewable projects.
+    - Invest in energy storage and grid upgrade.
+    - Train workers for green jobs.
+
+    Conclusion  
+    A well-planned move to renewable energy gives long-term gain for both the economy and nature. The cost and job change need careful management.
+
+    ★ Clean energy, green economy, secure future.
 
 39. **Discuss the opportunities, employment prospects, and side effects of social media.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
-    Answer: Social media platforms like Facebook, YouTube, and LinkedIn have grown into a major economic and social force.
-    - Opportunities: businesses reach customers directly through targeted ads, and individuals build personal brands or sell products without needing a physical shop.
-    - Employment prospects: roles such as social media manager, content creator, digital marketer, and influencer did not exist a decade ago and now support many careers.
-    - Side effects: excessive use is linked to anxiety, poor sleep, and reduced attention span, especially among young users.
-    - Side effects: misinformation and fake news spread quickly, and personal data privacy is often at risk.
-    Social media creates real economic opportunity, but its mental health and misinformation risks need active management by both users and platforms.
+    Answer: Opportunities, Employment Prospects and Side Effects of Social Media
+
+    Introduction  
+    Social media platforms like Facebook, YouTube and LinkedIn have become a big social and economic force in Bangladesh.
+
+    Opportunities
+    - Businesses reach customers directly through low-cost, targeted ads.
+    - Individuals can build a name, share skills and sell products without a shop.
+    - Social media spreads knowledge, news and awareness quickly.
+
+    Employment Prospects
+    - New jobs such as social media manager, content creator, digital marketer and video editor.
+    - Freelancing and F-commerce give income to many young people and women.
+
+    Side Effects
+    - Too much use causes anxiety, poor sleep and low attention among young users.
+    - Fake news and hate speech spread fast.
+    - Personal data can be stolen and misused.
+    - Cyberbullying harms mental health.
+
+    Way Forward
+    - Use social media with time limits and clear purpose.
+    - Verify news before sharing.
+    - Teach digital literacy and strengthen data protection rules.
+
+    Conclusion  
+    Social media gives real economic and social opportunity, but its harms need active control by users, parents and platforms.
+
+    ★ Use social media wisely, gain more and lose less.
 
 ## English Grammar (29)
 
