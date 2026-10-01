@@ -1,0 +1,233 @@
+FOCUS WRITING PROMPT
+====================
+
+TASK
+`all-previous-year-answer/written-answers/bangla.md` ar `english.md` -er "Focus Writing" question-gulor answer
+COMPLETE REWRITE koro — `hand-note/recent-focus-writing/focus-writing.md`-er style-e.
+
+- Bangla file-er answer shob Bangla-te. English file-er answer shob English-e. Banglish kothao na.
+- Purono answer-er shobdo bodlabe na. Question ta notun kore bhebe, nicher skeleton-e saajiye likho.
+- Question line, exam tag, question-er hint/italic line KOKHONO change korbe na. Shudhu "Answer:" block replace hobe.
+
+
+=====================================================================
+STEP 1 — AGE SHIKHO: focus-writing.md theke ki shikhlam
+=====================================================================
+focus-writing.md-te 22-ta focus writing ache (Bangla 20-ta + English 2-ta). Shob-gulor common pattern:
+
+(1) SKELETON — protita lekha ek-i dhaape chole:
+      Introduction (ভূমিকা)  ->  Present situation + Key facts (বর্তমান চিত্র)
+      ->  Importance / Opportunities (গুরুত্ব / সম্ভাবনা)  ->  Challenges (চ্যালেঞ্জ)
+      ->  Way forward (করণীয়)  ->  Conclusion (উপসংহার)  ->  ek line-er closing slogan
+    Topic onujayi section-er naam bodlay (কারণ, প্রভাব, উদ্যোগ, তুলনা, কীভাবে কাজ করে), kintu
+    ভূমিকা age, উপসংহার shesh-e — eta kokhono nodchor hoy na.
+
+(2) INTRODUCTION — 2-4 ta bakko. Prothome topic-er definition ba context, tarpor "keno ekhon
+    gurutter" (shomoy-er proyojon), shesh bakko-e Bangladesh-er shathe link.
+
+(3) FACTS — shob cheye boro shikha: protita lekha-e kichu SHOMOY-VITTIK, MUKHOSTHO-JOGGO fact thake:
+      - shaal / ortho-bochhor ("২০২৩-২৪ অর্থবছরে ৪৮.৩৫ বিলিয়ন ডলার")
+      - protishthaner naam / niti ("Sustainable Finance Policy", "GED, Planning Commission", "Bangla QR")
+      - shonkhya / shotangsho, ba chhoto table (বছর-ভিত্তিক data, তুলনা)
+      - "সূত্র:" line (EPB, BPDB, FAO...) — table-er niche
+    Fact kom hole bhalo, kintu ZERO fact hole lekha "generic" mone hoy. Examiner fact-e mark dey.
+
+(4) BULLET > PARAGRAPH — challenge, way forward, benefit shob SHORT bullet: ek bullet = ek idea =
+    ek full sentence (8-18 shobdo). Bullet-gulo nijei complete bakko, fragment na.
+    Way forward bullet shuru hoy kaj-er shobdo diye ("...করতে হবে", "...নিশ্চিত করা", "...বাড়ানো").
+
+(5) TABLE — jekhane number/tulona ache (ortho-bochhor wise data, A vs B, 3-ta criteria) shekhane
+    chhoto table. Table-er niche ek line "সূত্র:".
+
+(6) BANGLADESH LINK — protita lekha-e Bangladesh-er prekkhapot: Vision 2041, Smart Bangladesh, SDG,
+    Bangladesh Bank, Delta Plan, LDC graduation ityadi (jetuku topic-er shathe thik khay).
+
+(7) CONCLUSION — 2-3 bakko. Notun fact na. "Tai ..." diye shesh-e ekta call-to-action ba
+    forward-looking bakko ("সঠিক নীতি, সচেতনতা ও সম্মিলিত প্রচেষ্টাই ...").
+
+(8) CLOSING LINE — shesh-e ek line-er slogan, jemon:
+      ★ সময় + সংস্কার + বিনিয়োগ + উদ্ভাবন = সফল এলডিসি উত্তরণ ★
+    English-e: "Better Writing, Brighter Future." dhoroner ek line.
+
+(9) TONE — shohoj, shojash, mapa bhasha. Boro boro compound bakko, onurupa alankar, "ইনশাআল্লাহ"
+    ityadi bhab-uchchhash NA. Ek shobdo-e ek bhab. Prothom puroshe/neutral voice ("we" noy).
+
+(10) LENGTH — 8-9 section, protita 3-6 bullet; shob mile ~250-400 shobdo (10 mark).
+    Short-note/paragraph hole ek paragraph (neeche Template B).
+
+
+=====================================================================
+STEP 2 — SCOPE
+=====================================================================
+bangla.md  : "## Focus Writing" -> "### Essay & Composition Writing" er shob question (29-ta).
+             "### General Knowledge (Bangladesh Facts)", "### Reading Comprehension",
+             "### Translation" TOUCH KORBE NA.
+english.md : "## Focus Writing" er shob question (39-ta).
+Baki shob section (Grammar, Translation, Letter...) TOUCH KORBE NA.
+
+Heading, TOC, question number, count — kichui bodlabe na (shudhu "Answer:" block bodlabe).
+
+
+=====================================================================
+STEP 3 — QUESTION-ER DHORON ONUJAYI TEMPLATE
+=====================================================================
+Prothome dekho question ki chay, tarpor template bachho:
+
+TEMPLATE A — Essay / composition / "Write an essay on X" / "রচনা লিখুন" (default, 5+ mark, word-limit nai)
+    Introduction
+    Present Situation / Key Facts        (fact thakle chhoto table)
+    Importance / Opportunities
+    Challenges
+    Way Forward
+    Conclusion
+    ★ closing line
+  - Topic-er shathe jei section thik khay shei section ke rakho. Jodi topic-e "problem" nai
+    (e.g. "বঙ্গবন্ধু", "বিজ্ঞানমনস্কতা") tahole Challenges-er jaygay "অন্তরায" ba "বর্তমান সংকট" lekho.
+  - Compound topic-e (X: সম্ভাবনা, বাধা ও উত্তরণ) — question-er hint-er shobgulo section rakhbe.
+
+TEMPLATE B — Paragraph / short note / "অনুচ্ছেদ" / "within N words" / 3-4 mark
+    - Heading NAI. Ek-i paragraph (word-limit bhalo hole 1-3 chhoto paragraph).
+    - Structure bhetore: topic sentence -> 3-4 supporting point (fact shoho) -> closing sentence.
+    - "N (+/-10%) words" hole shesh-e plain line: "(Word count: about N)" / "(শব্দসংখ্যা: প্রায় N)".
+    - "N-ti bakko" hole thik N-ta bakko; shesh-e "(বাক্যসংখ্যা: N)".
+    - Bullet, table, ★ line — kichui na.
+
+TEMPLATE C — Hint-given essay ("using the hints", "Hints: Introduction — ... — Conclusion")
+    - Hint-er protita shobdo ekta section heading hobe, HUBHU SHEI KRAM-E.
+    - Section-e 2-3 bakko ba 2-3 bullet. Hint-er baire section jog korbe na.
+    - ★ line optional (na dileo hobe).
+
+TEMPLATE D — "Discuss both views", "argue for or against", "মতামত দিন", "Social media is a threat to democracy"
+    Introduction (issue + stance ek bakko-e)
+    Arguments For / Arguments Against (duto-i, shoman gurutto)
+    Example (ekta concrete — desh ba protishthan-er naam)
+    My Opinion / Conclusion (spasto stance)
+    - 3-mark "মতামত" hole Template B-r moto ek paragraph-e: stance -> 2-3 karon -> shomadhan.
+
+TEMPLATE E — Incomplete question ("Focus Writing in Bangla" — kono topic nai, ba shudhu hint)
+    - Prothom line-e plain note: "প্রশ্নে বিষয় অসম্পূর্ণ; একটি সম্ভাব্য বিষয়ে নমুনা দেওয়া হলো।"
+    - Tarpor ekti SAMBHABYA topic bachho (bank-er exam-e jeta beshi ashe, ba focus-writing.md-te ache)
+      ar oi topic-e Template A-te lekho. Question-er hint thakle shei hint-er onujayi.
+
+"Any one of the following" hole shudhu EKTI topic-e full answer dao (shohoj/beshi-ashe-emon-ta).
+Baki topic-er jonno shesh-e ek-ek line outline dite paro (khub chhoto), tar beshi na.
+
+
+=====================================================================
+STEP 4 — FACT / DATA RULES  (shob cheye jaruri)
+=====================================================================
+- Source of truth: `hand-note/recent-focus-writing/focus-writing.md` (Sept 2026 edition).
+  Topic mile gele oi file-er fact/table/shaal bebohar koro (RMG export, remittance, LDC,
+  Bangla QR, bank-sector NPL, energy mix, 3R strategy, gig economy, Green banking ityadi).
+- Fact "banano" jabe na. Shonkhya/shaal/niti-er naam shudhu tokhon dibe jokhon:
+      (a) focus-writing.md-te ache, ba
+      (b) tumi 100% nishchit (jemon: Padma Bridge, 1971, UN SDG, Bangladesh Bank 2016 reserve heist = USD 81 million).
+- Nishchit na hole: shonkhya bad dao, gunagoto (qualitative) bhabe lekho — ba line-er sheshe <!-- verify --> rakho.
+- focus-writing.md-er kichu table-e shonkhya internally ulta-palta (e.g. remittance growth % match kore na).
+  Growth % nijei hishab kore dekho (Python-e check). Match na korle % lekhoi na, shudhu mul shonkhya dao.
+- Hater-lekha chhobi theke neoa "অস্পষ্ট" bole mark kora number (pie chart, bar chart) KOKHONO answer-e debe na.
+- Shaal mix korbe na (2023-24 vs 2024-25). Table-e protita row-er shaal/ortho-bochhor alada.
+- "Table-er niche source" line: "সূত্র: ..." / "Source: ..." — shudhu jodi source-er naam nishchit.
+
+
+=====================================================================
+STEP 5 — WRITING STYLE
+=====================================================================
+Bangla:
+  - Shohoj, pramito cholito bhasha. Choto bakko (10-20 shobdo). Ek bakko-e ek idea.
+  - Technical/proper naam English-e thakte pare prothombar bracket-e: মোবাইল ফিন্যান্সিয়াল সার্ভিস (MFS).
+  - Bangla shongkhya (১, ২, ৩) — table, shaal, shonkhya shobkhetre.
+English:
+  - Easy first-year-university English. Choto bakko. use (not utilise), help (not facilitate),
+    but (not however), so (not therefore) — rewrite-prompt.md-er moto.
+  - "We" / "you" na — neutral voice ("Bangladesh needs to ...", "The government should ...").
+  - Introduction-e definition ek line-e, shohoj kore.
+Duto-i:
+  - Bhumika-r punorabritti ba question copy na. "In conclusion", "To sum up", "এক কথায়" filler na.
+  - "As an expert", "I think" (Template D chara) na.
+  - Bullet-e lomba semicolon-joda bakko na.
+  - Ek-i point duibar (bullet + paragraph-e) lekhbe na. Section-gulo overlap korbe na.
+
+
+=====================================================================
+STEP 6 — OUTPUT FORMAT (exact)
+=====================================================================
+    1. **Question text** *[exam tag]*
+
+       Answer: <prothom bakko / title>
+
+       Introduction
+       <2-4 bakko>
+
+       Challenges
+       - ek bakko
+       - ek bakko
+
+       ★ closing line
+
+INDENT:
+  - Question number 1-9   -> "Answer:" line ar tar niche shob line 3 SPACE indent.
+  - Question number 10+   -> 4 SPACE indent.
+  - Shob sub-heading ar bullet shei indent-er upore. Nested bullet 2 extra space.
+BOLD:
+  - SHUDHU question-text bold. Answer-e KOTHAO bold na ("Answer:" shobdo-o bold na).
+  - Backtick shudhu code / IP-er jonno. Keyword-er upor backtick lagabe na.
+HEADINGS:
+  - Section heading plain text line (alada line-e, niche bullet/paragraph). "1." "২." diye number DIBE NA
+    — markdown e eta nested list hoye jay, ar CLAUDE.md-er question-count regex-o confuse hote pare.
+  - Heading-er pore colon dao na ("Introduction", "ভূমিকা").
+BULLET:
+  - "-" diye. Table: age ekta blank line, table-er pore ekta blank line. Table-o answer-er indent-e.
+  - Table SHUDHU jekhane shonkhya/tulona ache; zor kore table banabe na.
+TITLE:
+  - "Answer:" er pore question-er topic-er ek line shirshak (ba prothom bakko) — Template B-te
+    shirshak lagbe na, shorashori paragraph.
+
+
+=====================================================================
+STEP 7 — LENGTH GUIDE
+=====================================================================
+  Template A (10 mark)     250-400 shobdo
+  Template A (5-7 mark)    150-250 shobdo (bullet kom, table nai)
+  Template B 3-mark        60-100 shobdo
+  Template B "N words"     N +/- 10%  (shobdo gune dekho — Python-e)
+  Template C               question-er shobdo-limit thakle seta; na hole 150-250 shobdo
+  Template D               200-300 shobdo
+
+Exam hall-e kolom diye 15-20 minute-e lekha jay emon rakho.
+
+
+=====================================================================
+STEP 8 — EDGE CASES
+=====================================================================
+- Question-er bhetor nijer table / code / option thakle seta change korbe na.
+- Question line-er niche alada italic hint line thakle (e.g. *[Hints: Introduction- ...]*) seta ager moto-i thakbe.
+- Bangla file-er answer English-e likhbe na; English file-er answer Bangla-te na.
+- 100% nishchit na hole line-er sheshe <!-- verify --> rakho.
+- Question-er boundary-r baire jabe na: question jodi shudhu "pros of X" chay, cons-er section jog korbe na.
+
+
+=====================================================================
+STEP 9 — VERIFY  (commit-er age)
+=====================================================================
+- Heading count (Focus Writing (N)) == asol question count; question number/exam tag/hint line obikrito.
+- Bangla file-e shudhu Essay & Composition section-er answer bodleche; GK / Reading / Translation obikrito.
+- Protita answer-er indent thik (3 for Q1-9, 4 for Q10+). Answer-e kono ** bold nai.
+- Code fence balanced (``` shonkhya jor).
+- Template B "N words" question-gulor shobdo-shonkhya limit-er moddhe (Python diye gune).
+- Shaal/shonkhya/niti-r naam focus-writing.md-er shathe mile; mila na hole <!-- verify -->.
+- `git diff --stat` — shudhu duto file (bangla.md, english.md) bodleche; Answer chhara onno line bodleni
+  (question line, tag, hint line unchanged — diff dekhe nao).
+
+
+=====================================================================
+STEP 10 — COMMIT
+=====================================================================
+- Bangla ar English alada commit. Prompt file nijer commit.
+- Commit message : "<file path>"
+- Commit body    : "Committed by Daihan"
+- Claude / AI-er KONO reference thakbe na (Co-Authored-By dibe na).
+- Push koro.
+
+  git commit -m "all-previous-year-answer/written-answers/bangla.md" -m "Committed by Daihan"
+  git push
