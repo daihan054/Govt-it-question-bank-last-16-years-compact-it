@@ -1096,6 +1096,19 @@ All three are simple O(n²) sorts. They differ in how they move items.
 
 ### What is sorting?
 Sorting means arranging data in order (ascending or descending). Sorting algorithms are grouped as **comparison-based** (compare two items) and **non-comparison** (count or use digits: Counting, Radix, Bucket).
+- **Why sort?** Sorted data makes searching (binary search), finding duplicates, finding median/min/max, merging lists and printing reports easy.
+- **Real-life analogy:** arranging exam scripts by roll number before entering marks, or arranging playing cards in your hand.
+
+### Classification (GfG)
+| Basis | Group 1 | Group 2 |
+|---|---|---|
+| How order is decided | **Comparison-based:** Bubble, Insertion, Selection, Merge, Heap, Quick | **Non-comparison:** Radix, Counting, Bucket |
+| Extra memory | **In-place:** Bubble, Selection, Insertion, Quick, Heap | **Out-of-place:** Merge (extra array); all non-comparison sorts |
+| Equal keys | **Stable:** Bubble, Insertion, Merge, Counting, Radix, Bucket | **Unstable:** Selection, Quick, Heap, Shell |
+| Data arrival | **Online:** Insertion only | **Offline:** all others |
+| Where data lives | **Internal:** all data in RAM | **External:** data on disk (external merge sort) |
+| Method | **Iterative / simple:** Bubble, Selection, Insertion | **Divide & conquer:** Merge, Quick |
+- **Lower bound fact (not from GfG):** any comparison-based sort needs **Ω(n log n)** comparisons in the worst case. Only non-comparison sorts (counting, radix, bucket) can be linear, and only for special data (small integer range, fixed-length keys).
 
 ### Master complexity table (learn this!)
 | Algorithm | Best | Average | Worst | Extra space | Stable? | In-place? |
@@ -1110,14 +1123,30 @@ Sorting means arranging data in order (ascending or descending). Sorting algorit
 | Counting | O(n+k) | O(n+k) | O(n+k) | O(k) | Yes | No |
 | Bucket | O(n+k) | O(n+k) | O(n²) | O(n) | Yes | No |
 - Bubble and insertion get O(n) best case only when the array is already sorted (bubble needs the "swapped" flag).
+- k = number of digits (radix) or range of values (counting, bucket). GfG writes best as Ω, average as Θ and worst as O in this table.
+
+### Passes and stability table (GfG)
+| Algorithm | Efficiency | Passes | Stability |
+|---|---|---|---|
+| Bubble | O(n²) | n−1 | Stable |
+| Selection | O(n²) | n−1 | Unstable |
+| Insertion | O(n) to O(n²) | n−1 | Stable |
+| Quick | O(n log n) to O(n²) | log n to n−1 | Unstable |
+| Merge | O(n log n) | log n | Stable |
+| Shell | O(n) to O(n²) | log n | Unstable |
+| Radix | O(n) | number of digits | Stable |
 
 ### Key definitions
 - **Stable sort:** equal keys keep their original order. Bubble, Insertion, Merge (and Counting, Radix) are stable. Selection, Quick, Heap are **not**.
   - Selection sort example: `[4, 4, 1, 3]` → swapping 1 with the first 4 puts the two 4s in a new order.
+  - **Why it matters (GfG):** sorting records like (Dave, A), (Alice, B), (Ken, A), (Eric, B), (Carol, A) by section. If they were first sorted by name, a **stable** sort by section gives (Carol, A), (Dave, A), (Ken, A), (Alice, B), (Eric, B) — names stay alphabetical inside each section. An unstable sort may give (Eric, B) before (Alice, B).
+  - For plain integers stability does not matter; it matters for **key–value records**.
+  - Any unstable comparison sort can be made stable by adding the **original position** as a tie-breaker (costs about O(n) extra space) (GfG).
 - **In-place sort:** uses no (or only O(1)/O(log n)) extra array. Merge sort is **not** in-place, it needs an extra array.
 - **Online sort:** can sort while data keeps arriving. Only **Insertion sort** is online.
 - **Adaptive:** faster when data is nearly sorted (Bubble with flag, Insertion).
 - **Inversion:** a pair `i < j` with `A[i] > A[j]`. The **maximum inversions** happen when the array is **reverse (descending) sorted**: `n(n−1)/2`. A sorted array has 0 inversions. Insertion sort's running time is about `n + inversions`.
+  - Example: `[5, 4, 3, 2, 1]` has 5·4/2 = **10** inversions; `[1, 2, 3, 8, 15, 10]` has only **1** inversion (15, 10).
 
 ### Which sort should I choose? (exam favourites)
 | Situation | Best choice | Why |
@@ -1131,9 +1160,25 @@ Sorting means arranging data in order (ascending or descending). Sorting algorit
 | Least dependent on initial order | **Merge / Heap sort** | Same time for every input |
 | Small integers in a small range | **Counting / Radix** | Linear time |
 | Slowest of the usual set | **Bubble sort** (O(n²), many swaps) | |
+| Memory writes are costly | **Selection sort** | At most n−1 swaps |
+| Data arrives as a stream | **Insertion sort** | Online |
 - "Fastest" in practice on random data: **Quick sort** (average O(n log n), small constants, cache-friendly). Merge sort is guaranteed. Radix is linear for fixed-length keys.
 - Selection sort makes only **O(n) swaps** (minimum writes). Insertion sort does fewer comparisons than selection in practice.
 - Merge sort is a **divide and conquer** sort. Quick sort is also divide and conquer (and can be seen as a randomised algorithm when the pivot is random). Its **randomised** version still has worst case O(n²) (very unlikely).
+
+### External merge sort — worked example (1 GB data, 100 MB RAM)
+1. Read 100 MB of data into RAM, sort it with an internal sort (quick/heap sort), write it to disk as **run 1**.
+2. Repeat → 10 sorted runs of 100 MB each.
+3. **k-way merge:** open all 10 runs, keep a small buffer (≈ 9 MB) per run plus an output buffer, repeatedly pick the smallest front item (a min-heap of 10 items helps) and write it to the output file.
+4. Result: one sorted 1 GB file, each item read and written about twice. (not from GfG)
+
+### Describe four sorting algorithms with example (DU written)
+Use one short array `[29, 10, 14, 37, 13]` for all four.
+1. **Bubble sort** — swap neighbours; pass 1 → `10, 14, 29, 13, 37` (largest at end); repeat → `10, 13, 14, 29, 37`. O(n²), stable.
+2. **Selection sort** — pick minimum and swap to front; pass 1 swaps 10 and 29 → `10, 29, 14, 37, 13`; pass 2 swaps 13 and 29 → `10, 13, 14, 37, 29`; … → sorted. O(n²), not stable.
+3. **Insertion sort** — insert each item into the sorted left part: `[29]` → `[10, 29]` → `[10, 14, 29]` → `[10, 14, 29, 37]` → `[10, 13, 14, 29, 37]`. O(n²), best O(n).
+4. **Merge sort** — split `[29, 10]` `[14, 37, 13]` → sort halves `[10, 29]` `[13, 14, 37]` → merge `[10, 13, 14, 29, 37]`. O(n log n), stable, O(n) space.
+(Quick sort can replace any of them: pivot 13 → `[10] 13 [29, 14, 37]` → recurse.) (traces not from GfG)
 
 ### Passes and swaps
 - Bubble, Selection, Insertion all take up to **n−1 passes**. Merge sort has about **log n** levels.
@@ -1141,6 +1186,8 @@ Sorting means arranging data in order (ascending or descending). Sorting algorit
 
 ### Time complexity from a recurrence
 - Merge sort `T(n) = 2T(n/2) + n` → `O(n log n)`. Quick sort worst case `T(n) = T(n−1) + n` → `O(n²)`.
+- Quick sort best/average `T(n) = 2T(n/2) + n` → O(n log n) (balanced pivot).
+- Heap sort: build heap O(n) + n deletions × O(log n) → O(n log n).
 
 ```mermaid
 flowchart TD
@@ -1152,7 +1199,38 @@ flowchart TD
 ```
 Simple sorts are O(n²). Divide-and-conquer or heap sorts are O(n log n). Counting, radix and bucket avoid comparisons.
 
-*Source (GfG): analysis-of-different-sorting-techniques, comparison-among-bubble-sort-selection-sort-and-insertion-sort — https://www.geeksforgeeks.org/dsa/analysis-of-different-sorting-techniques/. The external-sort recipe and the maximum-inversion formula `n(n−1)/2` are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- **Not in-place** (comparison sorts) → **Merge sort**.
+- **Not stable** → **Selection, Quick, Heap** (and Shell).
+- **Only online sort** → **Insertion sort**.
+- Maximum inversions → array in **reverse (descending) order**, count n(n−1)/2.
+- Quick sort worst case **O(n²)** (sorted/reverse input with first/last pivot); merge and heap are **O(n log n) always**.
+- Least dependent on input order → **Merge sort** (also heap sort; selection sort's time is also input-independent at O(n²)).
+- Linked list, minimum time → **Merge sort**.
+- Small extra memory, many items → **Heap sort**.
+- 1 GB data, 100 MB RAM → **external (merge) sort**.
+- Fastest in general practice → **Quick sort**; slowest → **Bubble sort**.
+- Nearly sorted `{1, 2, 3, 8, 15, 10}` → **Insertion sort**.
+- Comparison sorts cannot beat **Ω(n log n)** worst case; counting sort is O(n + k).
+- Merge sort space O(n); quick sort O(log n) stack; heap sort O(1).
+- Radix sort uses a **stable** sort (counting sort) per digit.
+
+### How to answer the previous questions
+- **Random linked list, minimum time** → Merge sort.
+- **Least dependent on initial ordering** → Merge sort.
+- **Very small extra memory, many items** → Heap sort.
+- **Not an in-place algorithm** → Merge sort.
+- **Maximum inversions** → reverse (descending) sorted array.
+- **S = {1, 2, 3, 8, 15, 10}, fastest** → Insertion sort (nearly sorted, 1 inversion).
+- **"কোন Algorithm দ্রুত sorting করে?" / "Fastest sorting algorithm?"** → Quick sort in practice (average O(n log n)); mention merge/heap guarantee O(n log n) and counting/radix linear for small integer keys.
+- **Not stable in typical implementation** → Quick sort / Heap sort / Selection sort (whichever is in the options).
+- **1 GB with 100 MB RAM** → External merge sort (explain the 4 steps for written).
+- **Slowest algorithm** → Bubble sort.
+- **Best/worst/average of given sorting algorithms (DPDC)** → copy rows from the master table.
+- **Worst case of bubble, quick, merge (BTCL)** → O(n²), O(n²), O(n log n).
+- **Describe four types of sorting with example** → the four-algorithm section above.
+
+*Source (GfG): analysis-of-different-sorting-techniques, comparison-among-bubble-sort-selection-sort-and-insertion-sort — https://www.geeksforgeeks.org/dsa/analysis-of-different-sorting-techniques/. The external-sort recipe and the maximum-inversion formula `n(n−1)/2` are (not from GfG).* Additional GfG page: https://www.geeksforgeeks.org/dsa/stable-and-unstable-sorting-algorithms/ (student-record stability example, making unstable sorts stable). Classification table rows on internal/external, Ω(n log n) lower bound, four-algorithm traces: not from GfG.
 
 **Previous MCQ questions:**
 - **Which of the following sorting algorithms can be used to sort a random linked list with minimum time complexity?** *[Combined Bank Officer (IT) 04.10.2024 compact it 15 (ET: BIBM)], [Combined Bank Assistant Programmer 09.02.2024 compact it 20 (ET: BIBM)]*
@@ -1174,6 +1252,16 @@ Simple sorts are O(n²). Divide-and-conquer or heap sorts are O(n log n). Counti
 
 ## Shortest Path (Dijkstra, Bellman-Ford, Floyd-Warshall) (4, 10)
 
+### What is the shortest path problem?
+- A **weighted graph** has a number (weight/cost) on every edge — distance, time, money, power loss.
+- **Shortest path** from u to v = the path whose **total weight is smallest** (not the one with fewest edges, unless the graph is unweighted).
+- **Variants:**
+  - **Single-source:** from one source to every other vertex (Dijkstra, Bellman-Ford, BFS).
+  - **Single-pair:** from one source to one target (run single-source and stop at the target; A\*).
+  - **All-pairs:** between every pair (Floyd-Warshall, Johnson, or Dijkstra from every vertex).
+- **Real-life analogy:** Google Maps choosing the fastest road route; a router choosing the cheapest path for a packet.
+- **Relaxation** (the heart of all these algorithms): for an edge u → v with weight w, **if `dist[u] + w < dist[v]` then `dist[v] = dist[u] + w`** and set `parent[v] = u`. "Can I reach v cheaper by going through u?"
+
 ### Choosing an algorithm (exam favourite)
 | Graph | Use | Time |
 |---|---|---|
@@ -1192,9 +1280,62 @@ Simple sorts are O(n²). Divide-and-conquer or heap sorts are O(n log n). Counti
 3. **Relax** every edge `(u, v)`: if `dist[u] + w(u,v) < dist[v]`, set `dist[v] = dist[u] + w(u,v)`.
 4. Repeat until all vertices are finalised (or the target is finalised).
 - Uses a **priority queue** (min-heap). Time `O(E log V)`, space O(V).
+- GfG time detail: heap version **O((V + E) log V)**; simple **array** version **O(V²)** (better for dense graphs where E ≈ V²).
 - **Fails with negative edges** because a finalised vertex is never revisited, but a negative edge later could give a shorter path.
+  - GfG wording: Dijkstra "assumes that once a vertex u is picked from the priority queue … its shortest distance is finalized — it will never change in the future."
+  - Tiny counter-example (not from GfG): A→B 2, A→C 3, C→B −2. Dijkstra finalises B = 2, but the true shortest A→C→B = 1.
 - **Own small example:** vertices A, B, C, D. Edges A-B 4, A-C 1, C-B 2, B-D 5, C-D 8. From A: dist A=0. Pick A: B=4, C=1. Pick C(1): B=min(4, 1+2=3)=3, D=9. Pick B(3): D=min(9, 3+5=8)=8. Pick D. Shortest A→D = **8** via A-C-B-D.
 - **Write-the-steps template for "pathfinding robot / substations" questions:** model places as vertices and roads as weighted edges → run Dijkstra → read the path back with a `parent[]` array.
+
+**Worked example 2 (GfG graph) — full distance table.** Edges 0→1 (4), 0→2 (8), 1→2 (3), 1→4 (6), 2→3 (2), 3→4 (10); source 0.
+
+| Step | Picked (finalised) | d[0] | d[1] | d[2] | d[3] | d[4] |
+|---|---|---|---|---|---|---|
+| init | — | 0 | ∞ | ∞ | ∞ | ∞ |
+| 1 | 0 | **0** | 4 | 8 | ∞ | ∞ |
+| 2 | 1 (4) | 0 | **4** | min(8, 4+3)=7 | ∞ | 4+6=10 |
+| 3 | 2 (7) | 0 | 4 | **7** | 7+2=9 | 10 |
+| 4 | 3 (9) | 0 | 4 | 7 | **9** | min(10, 19)=10 |
+| 5 | 4 (10) | 0 | 4 | 7 | 9 | **10** |
+
+**Answer:** `[0, 4, 7, 9, 10]`. Paths: 0→1 = 4; 0→1→2 = 7; 0→1→2→3 = 9; 0→1→4 = 10.
+
+**C program — Dijkstra with an adjacency matrix (O(V²) array version):**
+```c
+#include <stdio.h>
+#include <limits.h>
+#define V 5
+
+int minDist(int dist[], int done[]) {            /* pick smallest unfinished */
+    int min = INT_MAX, idx = -1;
+    for (int v = 0; v < V; v++)
+        if (!done[v] && dist[v] < min) { min = dist[v]; idx = v; }
+    return idx;
+}
+
+void dijkstra(int g[V][V], int src) {
+    int dist[V], done[V];
+    for (int i = 0; i < V; i++) { dist[i] = INT_MAX; done[i] = 0; }
+    dist[src] = 0;
+    for (int c = 0; c < V - 1; c++) {
+        int u = minDist(dist, done);
+        done[u] = 1;                              /* finalise u */
+        for (int v = 0; v < V; v++)               /* relax u's edges */
+            if (!done[v] && g[u][v] && dist[u] != INT_MAX
+                && dist[u] + g[u][v] < dist[v])
+                dist[v] = dist[u] + g[u][v];
+    }
+    for (int i = 0; i < V; i++) printf("%d %d\n", i, dist[i]);
+}
+
+int main(void) {
+    int g[V][V] = { {0,4,8,0,0}, {0,0,3,0,6}, {0,0,0,2,0},
+                    {0,0,0,0,10}, {0,0,0,0,0} };
+    dijkstra(g, 0);
+    return 0;
+}
+```
+**Output:** `0 0`, `1 4`, `2 7`, `3 9`, `4 10` (one per line). A `0` in the matrix means "no edge".
 
 ### Bellman–Ford algorithm
 1. `dist[source] = 0`, others `∞`.
@@ -1203,11 +1344,25 @@ Simple sorts are O(n²). Divide-and-conquer or heap sorts are O(n log n). Counti
 - **Why V−1 passes?** A shortest path has at most V−1 edges.
 - Time O(V·E), space O(V). Handles negative edges. Slower than Dijkstra.
 - **Example (GfG):** V=5, edges 0→1 (5), 1→2 (1), 1→3 (2), 2→4 (1), 4→3 (−1), src 0 → distances `[0, 5, 6, 6, 7]`.
+  - Iteration 1: d[1] = 5. Iteration 2: d[2] = 6 (and d[3] = 7 via 1→3). Iteration 3: d[4] = 7, then d[3] = min(7, 7 − 1) = 6.
 - **Negative cycle example (GfG):** edges 0→1 (4), 1→2 (−6), 2→3 (5), 3→1 (−2). Cycle 1→2→3→1 has weight −6+5−2 = **−3** → negative cycle, no shortest path.
+- **Pseudocode:**
+```
+BellmanFord(V, edges, src)
+  for each v: dist[v] = INF ;  dist[src] = 0
+  repeat V-1 times:
+     for each edge (u, v, w):
+        if dist[u] != INF and dist[u] + w < dist[v]: dist[v] = dist[u] + w
+  for each edge (u, v, w):                 // V-th check
+     if dist[u] != INF and dist[u] + w < dist[v]: report "negative cycle"
+  return dist
+```
 
 ### How to determine if a weighted graph has a negative cycle?
 Run **Bellman–Ford**. If a **V-th round** can still reduce any distance, there is a negative cycle reachable from the source. (For all pairs: after **Floyd–Warshall**, any `dist[i][i] < 0` shows a negative cycle — not from GfG.)
 **Single-source shortest path with a negative cycle:** if a negative cycle is reachable, the shortest path is **not defined** (it keeps getting smaller: −∞). Bellman–Ford reports this instead of giving a path.
+- GfG: "with each traversal of the cycle shortest path keeps decreasing", so no shortest path exists.
+- **Justification to write (Petrobangla):** (1) Dijkstra cannot be used — it finalises vertices greedily and never revisits; (2) Bellman-Ford relaxes all edges V−1 times, which is enough because a simple shortest path has ≤ V−1 edges; (3) if a V-th pass still improves some distance, a path with ≥ V edges is cheaper, so it must repeat a vertex → a cycle with negative total weight; (4) vertices reachable from that cycle get distance −∞; others get normal values.
 - In the MCQ with options 0, 4, −5, −∞ the given answer is **−5**. That graph has a negative edge but no reachable negative cycle. **−∞** would be right only if a negative cycle is reachable from the source.
 
 ### Floyd–Warshall (all pairs, dynamic programming)
@@ -1217,15 +1372,31 @@ Run **Bellman–Ford**. If a **V-th round** can still reduce any distance, there
 - It is a **Dynamic Programming** algorithm (answer to "which technique finds all-pairs shortest distances?").
 - Best stored as an **Adjacency Matrix** (answer to the representation MCQ).
 - Cannot be used to detect cycles in an undirected graph.
+- Formula: `D_k[i][j] = min( D_{k-1}[i][j], D_{k-1}[i][k] + D_{k-1}[k][j] )`. Full worked example is in the "Floyd–Warshall & Johnson" topic.
 
 ### Comparison
-| Point | Dijkstra | Bellman-Ford | Floyd-Warshall |
-|---|---|---|---|
-| Source | Single | Single | All pairs |
-| Negative edges | No | Yes | Yes |
-| Negative cycle detect | No | Yes | Yes (diagonal < 0) |
-| Time | O(E log V) | O(VE) | O(V³) |
-| Style | Greedy | DP / relaxation | DP |
+| Point | BFS | Dijkstra | Bellman-Ford | Floyd-Warshall |
+|---|---|---|---|---|
+| Source | Single | Single | Single | All pairs |
+| Weights | Unweighted | Non-negative | Any | Any |
+| Negative edges | — | No | Yes | Yes |
+| Negative cycle detect | — | No | Yes | Yes (diagonal < 0) |
+| Time | O(V+E) | O(E log V) / O(V²) | O(VE) | O(V³) |
+| Space | O(V) | O(V) | O(V) | O(V²) |
+| Style | Level order | Greedy | DP / relaxation | DP |
+| Data structure | Queue | Min-heap (priority queue) | Edge list | Adjacency matrix |
+
+### Worked example 3 — power transmission between substations (NESCO style)
+Substations S1…S5, costs: S1-S2 2, S1-S3 6, S2-S3 3, S2-S4 8, S3-S4 2, S3-S5 7, S4-S5 3 (numbers assumed for practice).
+- Dijkstra from S1: S1=0 → S2=2, S3=6 → pick S2: S3=min(6, 5)=5, S4=10 → pick S3(5): S4=min(10, 7)=7, S5=12 → pick S4(7): S5=min(12, 10)=10 → pick S5.
+- Shortest costs from S1: S2 = 2, S3 = 5, S4 = 7, S5 = 10. Path to S5: S1-S2-S3-S4-S5.
+- **Average cost** from S1 to the other four = (2 + 5 + 7 + 10) / 4 = **6**.
+- If the question means "connect all substations with minimum cable" it is an **MST** problem (Kruskal/Prim), not shortest path — say this in one line. (Example not from GfG.)
+
+### Advantages, disadvantages, applications (GfG)
+- **Dijkstra +:** fast with a heap on sparse graphs; optimal answer for non-negative weights; one run gives all destinations. **−:** no negative edges; O(V²) with array on dense graphs; not for all pairs directly.
+- **Bellman-Ford +:** negative edges; detects negative cycles; simple edge-list code. **−:** slower O(VE).
+- **Applications:** GPS navigation and maps, network routing protocols (OSPF uses Dijkstra; RIP uses the Bellman-Ford / distance-vector idea), social networks, game pathfinding, telecom optimisation, flight planning, power transmission, robot motion.
 
 ### Uses
 GPS and maps, network routing (OSPF uses Dijkstra), flight planning, power-transmission cost between substations, robot pathfinding.
@@ -1241,7 +1412,33 @@ flowchart TD
 ```
 Pick the algorithm by whether the graph is weighted and whether it has negative edges.
 
-*Source (GfG): shortest-path-algorithms-a-complete-guide, bellman-ford-algorithm-dp-23, why-does-dijkstras-algorithm-fail-on-negative-weights (search summary) — https://www.geeksforgeeks.org/dsa/shortest-path-algorithms-a-complete-guide/. My Dijkstra numeric example, the diagonal negative-cycle check and the "−∞" note are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Floyd-Warshall graph representation → **Adjacency matrix**; technique → **Dynamic Programming**; time **O(V³)**.
+- Dijkstra → **greedy**, **min-priority queue**, fails on **negative edges**.
+- Dijkstra time: **O(V²)** array, **O((V+E) log V)** binary heap.
+- Bellman-Ford: **V−1** relaxation rounds; V-th round detects a **negative cycle**; time **O(VE)**.
+- Unweighted shortest path → **BFS**; Dijkstra on unweighted graph in linear time → **Queue**.
+- Negative cycle reachable → shortest path is **undefined (−∞)**.
+- Negative **edge** alone does not make shortest paths undefined — only a negative **cycle** does.
+- Shortest path is not the same as the **minimum spanning tree**.
+- OSPF uses **Dijkstra** (link-state); RIP uses **Bellman-Ford** (distance-vector).
+- A\* = Dijkstra + heuristic; it is used in games and robots.
+- Shortest path in a DAG → topological order + relaxation, **O(V + E)**, works even with negative edges.
+
+### How to answer the previous questions
+- **Floyd-Warshall representation** → Adjacency matrix.
+- **Cost of shortest path node 1 → 4 (figure)** → run Dijkstra (or Bellman-Ford if a negative edge appears) with a distance table like worked example 2; the recorded answer for the 6-Banks figure is **−5** (negative edge, no negative cycle).
+- **Most efficient between two nodes, undirected weighted** → Dijkstra.
+- **Pathfinding robot (DPDC)** → choose Dijkstra (or A\* with a distance heuristic) because weights are non-negative; write the 4 Dijkstra steps + complexity.
+- **"Find shortest path from the graph" / "Dijkstra's algorithm" (BTCL, BPDB)** → steps + distance table + final path read from parent[].
+- **Single-source shortest path with negative weighted cycle (Petrobangla)** → Bellman-Ford + the 4-point justification.
+- **Substations / SGFL algorithm** → model as a weighted graph, write Dijkstra pseudocode/C code, return path via parent[].
+- **"Shortest path algorithm" (general)** → definition, variants, the choosing table, Dijkstra steps.
+- **How to determine negative cycle** → Bellman-Ford V-th pass; or Floyd-Warshall dist[i][i] < 0.
+- **"Any one algorithm to find the shortest path" (Sundarban Gas)** → Dijkstra with full table.
+- **NESCO S1..S5, average cost** → worked example 3 method: shortest costs from source, then average = sum / count.
+
+*Source (GfG): shortest-path-algorithms-a-complete-guide, bellman-ford-algorithm-dp-23, why-does-dijkstras-algorithm-fail-on-negative-weights (search summary) — https://www.geeksforgeeks.org/dsa/shortest-path-algorithms-a-complete-guide/. My Dijkstra numeric example, the diagonal negative-cycle check and the "−∞" note are (not from GfG).* Additional GfG pages: https://www.geeksforgeeks.org/dsa/dijkstras-shortest-path-algorithm-greedy-algo-7/ , https://www.geeksforgeeks.org/dsa/bellman-ford-algorithm-dp-23/ . C matrix code, negative-edge counter-example, substation example, OSPF/RIP and A\* notes: not from GfG.
 
 **Previous MCQ questions:**
 - **Which of the following data structures is more suitable for graph representation in Floyd Warshall Algorithm?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 84 (ET: N/A)]*
@@ -1265,11 +1462,21 @@ Pick the algorithm by whether the graph is weighted and whether it has negative 
 
 ### What is Dynamic Programming (DP)?
 DP is a technique to **speed up recursive solutions** where the same sub-problems repeat. **Store the answer of each sub-problem once** and reuse it. It turns many exponential algorithms into polynomial ones.
+- GfG: DP "optimizes recursive solutions when same subproblems are called again".
+- **Real-life analogy:** someone asks you 1+1+1+1+1+1 = ? You count: 6. They add one more "+1". You do not recount — you remember 6 and say 7. That memory is DP.
+- The word "programming" here means **planning with a table**, not writing code (not from GfG).
 
 ### When can we use DP? (two properties)
 1. **Optimal substructure:** the best answer of the big problem is built from best answers of smaller problems.
 2. **Overlapping sub-problems:** the same sub-problems are needed again and again (Fibonacci needs F(n−2) many times).
 - **Principle of optimality:** "an optimal solution's sub-solutions are also optimal". It is what separates DP from plain greedy: DP checks all choices and combines sub-answers, greedy commits to one choice.
+- If sub-problems **do not overlap** (e.g. merge sort), storing them gives no gain → that is plain **divide and conquer**.
+
+### How to solve a DP problem (GfG 4 steps, exam-friendly form)
+1. **Identify sub-problems** — define the state, e.g. `dp[i]` = answer for the first i items.
+2. **Write the recurrence** — how `dp[i]` comes from smaller states (e.g. `dp[i] = dp[i−1] + dp[i−2]`).
+3. **Store solutions** — memo table (top-down) or fill a table in order (bottom-up); set base cases.
+4. **Build the final answer** — read `dp[n]` (or the max over the table). Each sub-problem is solved exactly once.
 
 ### Two ways
 | | **Memoization (top-down)** | **Tabulation (bottom-up)** |
@@ -1281,6 +1488,7 @@ DP is a technique to **speed up recursive solutions** where the same sub-problem
 | Easier to write | Yes (add a cache to recursion) | Needs the order of filling |
 - MCQ: "which technique uses memoization?" → **Dynamic programming**. "An algorithm that uses previous step results to calculate" → **Dynamic programming**.
 - **Space-optimised** version: keep only the last few values → O(1) space for Fibonacci.
+- Spelling note: it is **memoization** (from "memo"), not "memorization" — exam papers often misspell it.
 
 ### Fibonacci by DP
 `F(0)=0, F(1)=1, F(n)=F(n−1)+F(n−2)`
@@ -1297,22 +1505,110 @@ FibDP(n)             // tabulation
 | Tabulation | **O(n)** | O(n) |
 | Space-optimised (3 variables) | O(n) | **O(1)** |
 
+**Why plain recursion is O(2ⁿ):** fib(5) calls fib(4) and fib(3); fib(4) again calls fib(3) … fib(3) is computed 2 times, fib(2) 3 times, fib(1) 5 times. The call tree roughly doubles each level.
+
+```
+               fib(5)
+            /         \
+        fib(4)        fib(3)   <- repeated
+        /    \        /    \
+    fib(3)  fib(2) fib(2) fib(1)
+    /   \
+ fib(2) fib(1)
+```
+
+**C code — all three DP styles:**
+```c
+#include <stdio.h>
+int memo[100];
+
+int fibMemo(int n) {                 /* top-down */
+    if (n <= 1) return n;
+    if (memo[n] != -1) return memo[n];          /* already solved   */
+    return memo[n] = fibMemo(n - 1) + fibMemo(n - 2);
+}
+
+int fibTab(int n) {                  /* bottom-up */
+    int dp[100];
+    dp[0] = 0; dp[1] = 1;
+    for (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
+    return dp[n];
+}
+
+int fibOpt(int n) {                  /* O(1) space */
+    if (n <= 1) return n;
+    int a = 0, b = 1, c;
+    for (int i = 2; i <= n; i++) { c = a + b; a = b; b = c; }
+    return b;
+}
+
+int main(void) {
+    for (int i = 0; i < 100; i++) memo[i] = -1;
+    printf("%d %d %d\n", fibMemo(10), fibTab(10), fibOpt(10));   /* 55 55 55 */
+    return 0;
+}
+```
+Table for n = 7: `dp = [0, 1, 1, 2, 3, 5, 8, 13]` → F(7) = 13.
+
 ### Classic DP problems
 | Problem | Idea |
 |---|---|
 | **0/1 Knapsack** | Take or skip each item; `dp[i][w]` |
 | **LCS** (longest common subsequence) | Compare two strings |
-| **Edit distance** | Min changes to turn one string into another |
+| **Edit distance** | Min changes to turn one string into another ("Did you mean?") |
 | Longest increasing subsequence | Best increasing order |
 | **Floyd–Warshall** | All-pairs shortest paths |
+| **Bellman–Ford** | Single-source shortest path with negative edges |
 | **Matrix-chain multiplication** | Best bracket order |
 | **Maximum subarray (Kadane)** | Best contiguous sum |
+| Coin change, rod cutting | Count / maximise ways |
 - **Answer to "name of algorithm for (a) Matrix multiplication (b) Knapsack":** (a) **Matrix-chain multiplication (DP)** (or Strassen's for the fast method), (b) **0/1 Knapsack (DP)** / Fractional knapsack (Greedy).
 - Not DP: **Dijkstra, Kruskal, Prim** are **greedy**. (MCQ "DP is used to solve: Dijkstra / Kruskal / Prim / none" → **none of these**.)
+- Real-world (GfG): inventory control, job scheduling, resource allocation, sequence alignment (DNA), file comparison (`diff` uses LCS).
 
 ### Maximum subarray (Kadane's algorithm)
 - At each index: `currentMax = max(A[i], currentMax + A[i])`, `maxSoFar = max(maxSoFar, currentMax)`. One pass, **O(n) time, O(1) space**.
+- GfG idea: "for each element, find the maximum sum among all subarrays ending at that element" — either **extend** the previous subarray or **start fresh** at A[i].
+- Naive way: two nested loops over all start/end pairs → **O(n²)**.
 - For `A = [−2, 1, −3, −1, 2, 1, −5, 4]`: currentMax goes −2, 1, −2, −1, 2, 3, −2, 4 → **maximum subarray sum = 4** (subarray `[4]`). (My working, not from GfG.)
+
+| i | A[i] | currentMax = max(A[i], prev + A[i]) | maxSoFar |
+|---|---|---|---|
+| 0 | −2 | −2 | −2 |
+| 1 | 1 | max(1, −1) = 1 | 1 |
+| 2 | −3 | max(−3, −2) = −2 | 1 |
+| 3 | −1 | max(−1, −3) = −1 | 1 |
+| 4 | 2 | max(2, 1) = 2 | 2 |
+| 5 | 1 | max(1, 3) = 3 | 3 |
+| 6 | −5 | max(−5, −2) = −2 | 3 |
+| 7 | 4 | max(4, 2) = 4 | **4** |
+
+Note: `[2, 1]` = 3 is the second best; `[4]` alone gives 4.
+
+**GfG example:** `[2, 3, −8, 7, −1, 2, 3]` → maxEnding: 2, 5, −3, 7, 6, 8, 11 → answer **11** (subarray `[7, −1, 2, 3]`).
+
+**C code (GfG):**
+```c
+int maxSubarraySum(int arr[], int size) {
+    int res = arr[0], maxEnding = arr[0];
+    for (int i = 1; i < size; i++) {
+        maxEnding = (maxEnding + arr[i] > arr[i]) ? maxEnding + arr[i] : arr[i];
+        res = (res > maxEnding) ? res : maxEnding;
+    }
+    return res;
+}
+```
+To also print the subarray, remember `start` when you restart (`maxEnding = arr[i]`) and save `start`/`i` whenever `res` improves (not from GfG).
+
+### DP word problem — repeaters between Cox's Bazar and Kuakata (BUET style)
+Stations M₁ … Mₙ in a line; gap between Mᵢ₋₁ and Mᵢ is Pᵢ > 0; two chosen repeaters must be ≥ K km apart. Maximise the number of repeaters. (Solution worked out by me, not from GfG.)
+1. **Positions:** `x₁ = 0`, `xᵢ = xᵢ₋₁ + Pᵢ` (prefix sums).
+2. **State:** `dp[i]` = maximum repeaters among M₁…Mᵢ (Mᵢ may or may not be used).
+3. **Recurrence:** let `j` = the last station with `xᵢ − xⱼ ≥ K` (0 if none). Then
+   `dp[i] = max( dp[i−1],  1 + dp[j] )` — skip Mᵢ, or put a repeater at Mᵢ and add the best answer that ends far enough before it.
+4. **Base:** `dp[0] = 0`. **Answer:** `dp[n]`.
+5. **Complexity:** finding j by a moving pointer (positions increase) → **O(n)** time, O(n) space (O(n log n) with binary search, O(n²) with a plain inner loop).
+- **Tiny example:** gaps → positions 0, 3, 5, 9, 12, K = 4. dp: M₁ → 1; M₂ (3 < 4) → max(1, 1+0) = 1; M₃ (x=5, j = M₁) → max(1, 1+1) = 2; M₄ (x=9, j = M₃) → max(2, 1+2) = 3; M₅ (x=12, last station with x ≤ 12−4 = 8 is M₃) → max(3, 1+2) = 3. **Answer 3** (e.g. M₁, M₃, M₄).
 
 ### Time and space of the DP Fibonacci algorithm
 See the table: **O(n) time**, **O(n) space** (or O(1) when optimised).
@@ -1321,8 +1617,14 @@ See the table: **O(n) time**, **O(n) space** (or O(1) when optimised).
 - Good: no repeated work, gives an **optimal** answer, changes exponential into polynomial time.
 - Bad: needs extra memory for tables, design of the recurrence is hard, useless if sub-problems do not overlap.
 
-### DP vs Divide & Conquer (short)
+### DP vs Divide & Conquer vs Greedy (short)
 D&C sub-problems are **independent** (no repeat). DP sub-problems **overlap**, so results are stored. See the "Greedy vs DP vs D&C" topic for the full table.
+
+| Point | DP | Greedy | Divide & Conquer |
+|---|---|---|---|
+| Sub-problems | Overlapping | One choice each step | Independent |
+| Optimal? | Always (if properties hold) | Only for some problems | Yes (exact) |
+| Example | 0/1 knapsack, LCS, Floyd-Warshall | Dijkstra, Prim, Kruskal, fractional knapsack | Merge sort, quick sort, binary search |
 
 ```mermaid
 flowchart TD
@@ -1334,7 +1636,33 @@ flowchart TD
 ```
 Both DP styles solve each sub-problem only once.
 
-*Source (GfG): introduction-to-dynamic-programming-data-structures-and-algorithm-tutorials, tabulation-vs-memoization — https://www.geeksforgeeks.org/dsa/introduction-to-dynamic-programming-data-structures-and-algorithm-tutorials/. The Kadane trace, matrix-chain answer and the "principle of optimality" wording are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Technique that uses **memoization** → **Dynamic Programming**.
+- Algorithm that uses results of **previous steps** → **Dynamic Programming**.
+- All-pairs shortest path design technique → **Dynamic Programming** (Floyd-Warshall).
+- Dijkstra, Prim, Kruskal → **greedy**, not DP.
+- Two DP properties → **optimal substructure + overlapping sub-problems**.
+- Memoization = **top-down**; tabulation = **bottom-up**.
+- Recursive Fibonacci **O(2ⁿ)** → DP **O(n)**; space-optimised **O(1)** space.
+- Kadane's algorithm: **O(n)** time, **O(1)** space.
+- 0/1 knapsack → **DP**; fractional knapsack → **greedy**.
+- 0/1 knapsack DP time **O(n·W)**; LCS **O(m·n)**; matrix-chain **O(n³)**.
+- Bellman-Ford is also counted as a DP algorithm.
+- Merge sort is D&C, **not** DP (no overlapping sub-problems).
+
+### How to answer the previous questions
+- **"Example of dynamic programming approach"** → pick Floyd-Warshall / 0/1 knapsack / LCS / Fibonacci with memo (whichever is listed).
+- **"All pairs shortest distances — technique"** → Dynamic Programming.
+- **"Which algorithm/technique uses memoization"** → Dynamic Programming.
+- **"Algorithm which uses previous step"** → Dynamic Programming.
+- **"DP is used to solve: Dijkstra/Kruskal/Prim/none"** → none of these (all greedy).
+- **Name the algorithm: matrix multiplication, knapsack** → Matrix-chain multiplication (DP) / Strassen; 0/1 knapsack (DP) or fractional (greedy).
+- **Repeater stations, at least K apart, maximise (BUET)** → the 5-step DP above: prefix positions, dp[i] = max(dp[i−1], 1 + dp[j]), O(n).
+- **"What is DP? Explain with example"** → definition + 2 properties + Fibonacci recursion tree vs table.
+- **Maximum subarray for [−2, 1, −3, −1, 2, 1, −5, 4]** → Kadane table → **4**.
+- **DP algorithm for Fibonacci + time/space** → tabulation pseudocode; O(n) time, O(n) space (O(1) optimised).
+
+*Source (GfG): introduction-to-dynamic-programming-data-structures-and-algorithm-tutorials, tabulation-vs-memoization — https://www.geeksforgeeks.org/dsa/introduction-to-dynamic-programming-data-structures-and-algorithm-tutorials/. The Kadane trace, matrix-chain answer and the "principle of optimality" wording are (not from GfG).* Additional GfG page: https://www.geeksforgeeks.org/dsa/largest-sum-contiguous-subarray/ (Kadane idea, C code, [2, 3, −8, 7, −1, 2, 3] example). The repeater DP, recursion-tree picture, analogy and complexity of knapsack/LCS/matrix-chain: not from GfG.
 
 **Previous MCQ questions:**
 - **Which of the following is an example of dynamic programming approach?** *[NPCBL Executive Trainee (Software) 2023 compact it 39 (ET: N/A)]*
