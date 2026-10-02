@@ -2601,6 +2601,8 @@ Sort by a rule, then keep taking the best choice that still fits.
 
 ### Linear search (sequential search)
 - Check each element **one by one** from the start until the target is found or the list ends. Return the index, or −1 if absent.
+- GfG: "a sequential search technique that iterates through all array elements to find a target value."
+- **Real-life analogy:** looking for your friend's name in an **unsorted** attendance sheet. You read name 1, name 2, name 3 … until you find it or reach the bottom.
 - **Algorithm:**
 ```
 LinearSearch(A, n, x)
@@ -2611,6 +2613,61 @@ LinearSearch(A, n, x)
 - **Time:** best **O(1)** (target is first), average **O(n)**, worst **O(n)** (last or absent). **Space O(1).**
 - **Average comparisons in a successful search:** about **(n + 1)/2** (roughly n/2).
 
+### Step by step (GfG)
+1. Start at the first element.
+2. Compare the current element with the target (key).
+3. If they match → return the current index.
+4. If not → move to the next element.
+5. Repeat until found or the array ends.
+6. Not found → return −1.
+
+**Worked example (GfG):** array `[10, 50, 30, 70, 80, 20, 90, 40]`, key = 30.
+| Index | Element | = 30? |
+|---|---|---|
+| 0 | 10 | no |
+| 1 | 50 | no |
+| 2 | 30 | **yes → return 2** |
+- 3 comparisons. Searching 25 (absent) would need all **8** comparisons and return −1.
+
+### C code
+```c
+#include <stdio.h>
+
+int linearSearch(int arr[], int n, int x) {
+    for (int i = 0; i < n; i++)      /* visit every element in order */
+        if (arr[i] == x)             /* match found                  */
+            return i;                /* return its index             */
+    return -1;                       /* reached the end: not present */
+}
+
+int main(void) {
+    int a[] = {10, 50, 30, 70, 80, 20, 90, 40};
+    printf("%d\n", linearSearch(a, 8, 30));   /* 2  */
+    printf("%d\n", linearSearch(a, 8, 25));   /* -1 */
+    return 0;
+}
+```
+
+### Complexity analysis (why (n + 1)/2?)
+| Case | Comparisons | Time | When |
+|---|---|---|---|
+| Best | 1 | **O(1)** | key at index 0 |
+| Average (successful) | (n + 1)/2 | **O(n)** | key equally likely at any position |
+| Worst | n | **O(n)** | key at last place or absent |
+| Space | – | **O(1)** | only the loop variable |
+
+**Derivation (not from GfG):** if the key is equally likely to be at position 1, 2, …, n, the comparisons needed are 1, 2, …, n.
+```
+Average = (1 + 2 + ... + n) / n = [n(n + 1)/2] / n = (n + 1)/2
+```
+- Example: n = 9 → average = 10/2 = **5 comparisons**.
+- Unsuccessful search always takes **n** comparisons.
+
+### Sentinel linear search (GfG)
+- Idea: put the key itself at the **end** of the array (the "sentinel"). Now the loop is sure to stop, so it does **not** need the `i < n` boundary check each time.
+- Steps: save the last element → write the key there → loop `while (arr[i] != key) i++` → restore the last element → if `i < n-1` or the saved last element equals the key, it is found, else −1.
+- Still **O(n)** time, O(1) space; it only saves one comparison per step (GfG: about N + 2 comparisons in the worst case vs about 2N checks in normal search, counting the bound checks).
+
 ### When to use linear search (advantages over binary search)
 - Works on **unsorted** data. **No sorting or preprocessing** needed.
 - Works on any data type and on **linked lists** (no random access needed).
@@ -2619,12 +2676,42 @@ LinearSearch(A, n, x)
 - Uses **no extra memory** (O(1)), the least memory of the common searches.
 - Disadvantage: slow for big data, O(n).
 
+| Advantages (GfG) | Disadvantages (GfG) |
+|---|---|
+| Simple to understand and code | Inefficient for large data sets |
+| Works on unsorted arrays | Slower than binary search on sorted arrays |
+| Suitable for linked lists | Must check every element in the worst case |
+| No extra space | – |
+- **Applications (GfG):** searching unsorted arrays/lists, searching linked lists (no direct indexing), small data sets, teaching.
+
 ### Names
 Linear search is also called **sequential search**.
+
+### Linear search vs binary search
+| Point | Linear search | Binary search |
+|---|---|---|
+| Data must be sorted? | **No** | **Yes** |
+| Method | Check one by one | Halve the range each step |
+| Best | O(1) | O(1) |
+| Worst | **O(n)** | **O(log n)** |
+| Works on linked list? | Yes (natural) | Not efficiently (no random access) |
+| n = 1,000,000 worst comparisons | 1,000,000 | about 20 |
+| Code | Very simple | A bit tricky (mid, bounds) |
 
 ### Hashing: O(1) search
 - A **hash table** maps a key to an array index by a **hash function**, so lookup takes **O(1) on average**. This is the answer to "which searching can take O(1) time?" (Hashing).
 - Worst case is O(n) when many keys collide. (Hash collisions and their handling are in the data-structure chapter; this line is not from the GfG pages I read.)
+- GfG: "Hashing involves mapping data to a specific index in a hash table (an array of items) using a hash function." Example hash function: **`H(x) = x % 10`** maps any number to 0–9.
+- GfG: "we can achieve all three operations (search, insert and delete) in **O(1) time on average**."
+- **Collision** = two keys get the same index. Handled by **separate chaining** (a linked list at each slot) or **open addressing** (find another empty slot: linear probing, quadratic probing, double hashing).
+
+**Worked example (my own):** table size 10, `H(x) = x % 10`, insert 23, 45, 61, 33.
+| Index | 0 | 1 | 2 | 3 | 4 | 5 | … |
+|---|---|---|---|---|---|---|---|
+| Chaining | – | 61 | – | 23 → 33 | – | 45 | |
+- Search 45 → H(45) = 5 → look at slot 5 only → found in **1 step** (O(1)).
+- Search 33 → slot 3 → walk the chain 23 → 33 → 2 steps (collision cost).
+- If every key fell into the same slot, search would degrade to **O(n)**.
 
 | Search | Data must be sorted? | Time |
 |---|---|---|
@@ -2646,7 +2733,29 @@ flowchart LR
 ```
 Check every item in order. Stop at the first match or at the end.
 
-*Source (GfG): linear-search (and search summary of what-is-linear-search-useful-for). Hashing O(1) and the average-comparisons value (n+1)/2 are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Linear search = **sequential search**.
+- Worst case → **O(n)**; best → **O(1)**; space → **O(1)**.
+- Average comparisons (successful) → **(n + 1)/2**; unsuccessful → **n**.
+- Linear search needs **no sorted data**; binary search **needs sorted** data.
+- Best search for a **linked list** / **unsorted** data → linear search.
+- Search in **O(1)** (average) → **hashing**.
+- Hashing worst case → **O(n)** (all keys collide).
+- Binary search worst → O(log n) — about 20 comparisons for a million items.
+- Sentinel search removes the **boundary check**, but is still O(n).
+- Linear search is an example of **brute force**, not divide and conquer.
+
+### How to answer the previous questions
+- **"Advantages of linear search over binary search"** → works on unsorted data, no sorting needed, works on linked lists, simple, O(1) space, good for small lists.
+- **"Linear search is also called"** → **sequential search**.
+- **"Worst-case time of linear search"** → **O(n)**.
+- **"Which search can take O(1) time?"** → **hashing** (hash table lookup, average case).
+- **"Average comparisons in a successful sequential search of length n"** → **(n + 1)/2** (derivation above).
+- **"When is linear search used?"** → unsorted / small data, linked lists, one-time search.
+- **"Linear Search অ্যালগরিদম কী? best ও worst case"** → definition + 6 steps + pseudocode; best O(1) (first item), worst O(n) (last / absent).
+- **"Linear search কী? সুবিধা ও অসুবিধা"** → definition + the advantages/disadvantages table.
+
+*Source (GfG): linear-search (and search summary of what-is-linear-search-useful-for). Hashing O(1) and the average-comparisons value (n+1)/2 are (not from GfG).* Additional GfG pages: https://www.geeksforgeeks.org/dsa/linear-search/ (steps, worked example, advantages/disadvantages, applications), https://www.geeksforgeeks.org/dsa/sentinel-linear-search/, https://www.geeksforgeeks.org/dsa/hashing-data-structure/ (H(x) = x % 10, O(1) average, chaining / open addressing). The (n + 1)/2 derivation, chaining example table and linear vs binary table are (not from GfG).
 
 **Previous MCQ questions:**
 - **What are the advantages of Linear Search over Binary Search?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxii (ET: DU)]*
@@ -2664,6 +2773,9 @@ Check every item in order. Stop at the first match or at the end.
 
 ### Definition
 Divide and Conquer (D&C) solves a problem by **dividing** it into smaller **independent** sub-problems, **solving** each (usually by recursion), and **combining** the answers.
+- GfG: "a problem-solving technique used to solve problems by dividing the main problem into subproblems, solving them individually and then merging them to find solution to the original problem."
+- **Real-life analogy:** a head teacher must check 400 exam scripts. She gives 100 to each of 4 teachers (divide), each teacher checks his pile (conquer), then she adds up the 4 mark sheets (combine).
+- **Algorithm paradigm** = a general design method. The main paradigms are **divide and conquer, greedy, dynamic programming, backtracking, branch and bound, brute force**.
 
 ### Three steps
 1. **Divide:** split the problem into smaller parts (stop at a **base case**).
@@ -2671,8 +2783,19 @@ Divide and Conquer (D&C) solves a problem by **dividing** it into smaller **inde
 3. **Combine (merge):** join the small answers into the answer of the whole problem.
 - Merge sort: divide = split in halves, combine = merge (real work). Quick sort: divide = partition (real work), combine = nothing much.
 
+**Generic pseudocode (not from GfG):**
+```
+DAC(P)
+  if P is small enough            // base case
+      return SOLVE_DIRECTLY(P)
+  divide P into P1, P2, ..., Pa   // a sub-problems, each of size n/b
+  for each Pi : Si = DAC(Pi)      // conquer (recursion)
+  return COMBINE(S1, ..., Sa)     // merge the answers
+```
+
 ### General recurrence
 `T(n) = a·T(n/b) + f(n)` where `a` = number of sub-problems, `n/b` = size of each, `f(n)` = cost to divide and combine. (Solved by Master theorem: see the "Master Theorem" topic.)
+- Example readings: merge sort a = 2, b = 2, f(n) = n → O(n log n). Binary search a = 1, b = 2, f(n) = 1 → O(log n).
 
 ### Classic D&C algorithms
 | Algorithm | Recurrence | Time |
@@ -2685,25 +2808,80 @@ Divide and Conquer (D&C) solves a problem by **dividing** it into smaller **inde
 | Closest pair of points | 2T(n/2) + n | O(n log n) |
 | FFT (Cooley-Tukey) | 2T(n/2) + n | O(n log n) |
 | Tower of Hanoi (recursion) | 2T(n−1) + 1 | O(2ⁿ) |
+| Power function xⁿ (fast exponent) | T(n/2) + 1 | O(log n) |
+| Max and min of an array | 2T(n/2) + 2 | O(n), about 3n/2 − 2 comparisons |
 - MCQ answers: "Quick sort is an example of" → **Divide and conquer**. "Which sort is divide and conquer?" → Merge sort and Quick sort. "Which of these belongs to the algorithm paradigm?" → Merge sort (D&C paradigm).
+- **Not D&C:** bubble, selection, insertion sort (incremental / brute force); heap sort (uses a heap); Dijkstra, Prim (greedy).
+
+### Worked D&C example: power function (not from GfG page text)
+`power(x, n)`: if n = 0 return 1; `half = power(x, n/2)`; if n even return half·half else return x·half·half.
+- 2¹⁰ → power(2,5) → power(2,2) → power(2,1) → power(2,0) = 1 → 2 → 4 → 32 → 1024. Only **5 calls** instead of 10 multiplications → **O(log n)**.
 
 ### Matrix multiplication
 **Normal method:** 3 nested loops → `O(n³)`.
 ```
 for i in 0..n-1: for j in 0..n-1: C[i][j]=0; for k in 0..n-1: C[i][j] += A[i][k]*B[k][j]
 ```
+- GfG: `C[i][j] = Σ A[i][k] × B[k][j]` for k = 0..m−1. For an n×m matrix times an m×q matrix: time **O(n·m·q)**, space O(n·q).
+- Rule: A (n×m) × B (m×q) is possible only if the **columns of A = rows of B**; the result is **n×q**.
+
+**C code — normal matrix multiplication (written answer "write an algorithm for matrix multiplication"):**
+```c
+#include <stdio.h>
+#define N 2
+
+void multiply(int A[N][N], int B[N][N], int C[N][N]) {
+    for (int i = 0; i < N; i++)            /* each row of A      */
+        for (int j = 0; j < N; j++) {      /* each column of B   */
+            C[i][j] = 0;
+            for (int k = 0; k < N; k++)    /* dot product        */
+                C[i][j] += A[i][k] * B[k][j];
+        }
+}
+
+int main(void) {
+    int A[N][N] = {{1, 2}, {3, 4}}, B[N][N] = {{5, 6}, {7, 8}}, C[N][N];
+    multiply(A, B, C);
+    printf("%d %d\n%d %d\n", C[0][0], C[0][1], C[1][0], C[1][1]);
+    return 0;   /* prints: 19 22 / 43 50 */
+}
+```
+- Check: C[0][0] = 1·5 + 2·7 = 19; C[0][1] = 1·6 + 2·8 = 22; C[1][0] = 3·5 + 4·7 = 43; C[1][1] = 3·6 + 4·8 = 50.
+- Count: n³ multiplications and n³ − n² additions → **O(n³)**.
+
 **D&C method:** split each `n×n` matrix into four `n/2 × n/2` blocks.
 ```
 C11 = A11·B11 + A12·B21      C12 = A11·B12 + A12·B22
 C21 = A21·B11 + A22·B21      C22 = A21·B12 + A22·B22
 ```
 - That needs **8** block multiplications: `T(n) = 8T(n/2) + O(n²)` → still **O(n³)**.
+- GfG note: the plain D&C version has the **same complexity as the naive method**; it only frames the work as sub-problems.
 
 **Strassen's method** uses only **7** multiplications:
 - `P1 = A11(B12−B22)`, `P2 = (A11+A12)B22`, `P3 = (A21+A22)B11`, `P4 = A22(B21−B11)`, `P5 = (A11+A22)(B11+B22)`, `P6 = (A12−A22)(B21+B22)`, `P7 = (A11−A21)(B11+B12)`
 - `C11 = P5+P4−P2+P6`, `C12 = P1+P2`, `C21 = P3+P4`, `C22 = P5+P1−P3−P7`
 - `T(n) = 7T(n/2) + O(n²)` → **O(n^log₂7) ≈ O(n^2.81)**.
 - Good: faster for very large matrices. Bad: big constants, more memory, complex, not good for small matrices. Non-power-of-2 sizes are padded with zeros.
+- GfG writes the same 7 products with other names (M1 = (A11+A22)(B11+B22) = our P5, M2 = (A21+A22)B11 = P3, M3 = A11(B12−B22) = P1, M4 = A22(B21−B11) = P4, M5 = (A11+A12)B22 = P2, M6 = (A21−A11)(B11+B12) = −P7, M7 = (A12−A22)(B21+B22) = P6), with C11 = M1+M4−M5+M7, C12 = M3+M5, C21 = M2+M4, C22 = M1−M2+M3+M6. Both sets are correct.
+
+**Strassen numeric check (my working):** A = [[1,2],[3,4]], B = [[5,6],[7,8]] (each block is a 1×1 number).
+| Product | Value |
+|---|---|
+| P1 = 1·(6−8) | −2 |
+| P2 = (1+2)·8 | 24 |
+| P3 = (3+4)·5 | 35 |
+| P4 = 4·(7−5) | 8 |
+| P5 = (1+4)·(5+8) | 65 |
+| P6 = (2−4)·(7+8) | −30 |
+| P7 = (1−3)·(5+6) | −22 |
+- C11 = 65 + 8 − 24 − 30 = **19**, C12 = −2 + 24 = **22**, C21 = 35 + 8 = **43**, C22 = 65 − 2 − 35 + 22 = **50** → same as the normal method, with 7 multiplications instead of 8.
+
+| Method | Multiplications per level | Recurrence | Time |
+|---|---|---|---|
+| Naive loops | – | – | O(n³) |
+| Simple D&C | 8 | 8T(n/2) + n² | O(n³) |
+| Strassen | **7** | 7T(n/2) + n² | **O(n^2.807)** |
+- GfG: "Strassen's Method is often not preferred in practice due to its high constant factors" — the naive method is faster for normal sizes; Strassen also suffers floating-point error build-up and is poor for sparse matrices.
 
 ### "Two 16×16 matrices, but the processor supports only 8×8"
 1. Split A and B into four 8×8 blocks each (A11, A12, A21, A22 and B11, …).
@@ -2712,12 +2890,36 @@ C21 = A21·B11 + A22·B21      C22 = A21·B12 + A22·B22
 4. Place the four blocks together to get the 16×16 result.
 - Cost: 8 block products + 4 block additions (normal D&C).
 
+**Algorithm form (not from GfG):**
+```
+BLOCK-MULTIPLY-16(A, B)            // A, B are 16x16
+  split A into A11 A12 A21 A22     // each 8x8: rows/cols 0-7 and 8-15
+  split B into B11 B12 B21 B22
+  C11 = MUL8(A11,B11) + MUL8(A12,B21)
+  C12 = MUL8(A11,B12) + MUL8(A12,B22)
+  C21 = MUL8(A21,B11) + MUL8(A22,B21)
+  C22 = MUL8(A21,B12) + MUL8(A22,B22)
+  return [ C11 C12 ; C21 C22 ]     // join into 16x16
+// MUL8 = the processor's 8x8 multiply; '+' = 8x8 matrix addition (64 adds)
+```
+- With Strassen: 7 calls to MUL8 and 18 block additions/subtractions.
+
 ### Advantages and disadvantages
 - Good: solves hard problems simply (Tower of Hanoi), gives fast algorithms (merge/quick sort, FFT), **easy to run in parallel**, cache friendly.
 - Bad: recursion overhead, extra memory for sub-results, poor when sub-problems **overlap** (use dynamic programming then).
+- GfG extra: hard to implement when the way to divide the problem is complex; memory for intermediate results with big data.
+
+### D&C vs DP vs Greedy (short)
+| Point | Divide & conquer | Dynamic programming | Greedy |
+|---|---|---|---|
+| Sub-problems | **Independent** | **Overlapping** (stored) | One choice at a time |
+| Direction | Top-down recursion | Bottom-up table or memo | Step by step |
+| Examples | Merge sort, quick sort, binary search, Strassen | Fibonacci, 0/1 knapsack, LCS | Prim, Kruskal, Dijkstra |
+- GfG: "Use Divide and Conquer for independent subproblems. When subproblems overlap, employ Dynamic Programming instead."
 
 ### One problem that D&C solves (for "describe one problem")
 Sorting `[38, 27, 43, 10]` with merge sort: divide into `[38,27]` and `[43,10]`, sort each, merge into `[10,27,38,43]`.
+- Another good one: **binary search** for 23 in `[2, 5, 8, 12, 16, 23, 38]` → mid 12 → right half → mid 23 → found in 2 steps.
 
 ```mermaid
 flowchart TD
@@ -2731,7 +2933,29 @@ flowchart TD
 ```
 Split, solve the pieces, then combine.
 
-*Source (GfG): introduction-to-divide-and-conquer-algorithm, strassens-matrix-multiplication-algorithm-implementation — https://www.geeksforgeeks.org/dsa/introduction-to-divide-and-conquer-algorithm/. The 16×16 → 8×8 walk-through is (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Quick sort, merge sort, binary search → **divide and conquer**.
+- D&C three steps → **divide, conquer, combine**.
+- D&C recurrence form → **T(n) = aT(n/b) + f(n)**.
+- Sub-problems in D&C are **independent**; overlapping → DP.
+- Strassen → **7** multiplications, **O(n^2.81)** (log₂7 ≈ 2.807); normal → 8, O(n³).
+- Naive matrix multiply of n×m by m×q → **O(n·m·q)**.
+- Karatsuba → 3 multiplications, **O(n^1.585)**.
+- Binary search recurrence T(n) = T(n/2) + 1 → O(log n).
+- Bubble/insertion/selection sort are **not** D&C.
+- Strassen needs **square, power-of-2** size (pad with zeros otherwise).
+- D&C is naturally **parallel** (sub-problems on different processors).
+
+### How to answer the previous questions
+- **"Which sorting algorithm is divide and conquer?" / "Which short uses D&C?"** → **merge sort** (and quick sort).
+- **"Which belongs to the algorithm paradigm?"** → merge sort (D&C); paradigms = D&C, greedy, DP, backtracking.
+- **"Quick sort is an example of"** → **divide and conquer**.
+- **"D&C method is used in"** → merge sort, quick sort, binary search, Strassen, FFT, closest pair.
+- **"Two 16×16 matrices, processor only 8×8 — write the algorithm"** → BLOCK-MULTIPLY-16 above (4 blocks each, 8 MUL8 + 4 additions, or 7 with Strassen).
+- **"D&C technique কী? একটি সমস্যা বর্ণনা"** → definition + 3 steps + merge sort (or binary search) example.
+- **"Write an algorithm for matrix multiplication"** → triple-loop pseudocode / C code + O(n³); mention Strassen O(n^2.81) for extra marks.
+
+*Source (GfG): introduction-to-divide-and-conquer-algorithm, strassens-matrix-multiplication-algorithm-implementation — https://www.geeksforgeeks.org/dsa/introduction-to-divide-and-conquer-algorithm/. The 16×16 → 8×8 walk-through is (not from GfG).* Additional GfG page: https://www.geeksforgeeks.org/dsa/strassens-matrix-multiplication/ (naive O(n·m·q), M1–M7 form, padding, practical drawbacks). The generic pseudocode, power-function trace, C matrix code, numeric Strassen check, BLOCK-MULTIPLY-16 pseudocode and max-min/Karatsuba facts are (not from GfG).
 
 **Previous MCQ questions:**
 - **Which of the following sorting algorithms is a divide and conquer algorithm?** *[NPCBL Executive Trainee (Software) 2023 compact it 41 (ET: N/A)]*
@@ -2750,6 +2974,21 @@ Split, solve the pieces, then combine.
 ### What is an MST?
 A **spanning tree** of a connected, weighted, **undirected** graph connects **all V vertices** with **V−1 edges and no cycle**. The **minimum spanning tree (MST)** is the spanning tree with the **smallest total weight**. Both Kruskal and Prim are **greedy** algorithms. They do not work as-is on directed graphs.
 - A graph with all distinct weights has a **unique** MST. With equal weights there can be many MSTs (K₄ with equal weights can have up to 16).
+- GfG: "A minimum spanning tree (MST) or minimum weight spanning tree for a weighted, connected, and undirected graph is a spanning tree (no cycles and connects all vertices) that has minimum weight."
+- **Real-life analogy:** a power company must connect 6 villages with cable. Any cable plan that reaches every village with no loop is a spanning tree. The **cheapest** such plan is the MST.
+
+### Key properties (exam facts)
+| Property | Meaning |
+|---|---|
+| Edges in a spanning tree | Exactly **V − 1** |
+| Cycle | None (adding any extra edge makes exactly one cycle) |
+| Number of spanning trees of Kₙ | **nⁿ⁻²** (Cayley) — K₄ → **16** (not from GfG) |
+| Unique MST | Guaranteed when all edge weights are **distinct** |
+| Cut property | The lightest edge crossing any cut is in some MST (GfG, Prim page) |
+| Cycle property | The heaviest edge on any cycle is not in the MST (if unique) (not from GfG) |
+| Disconnected graph | No spanning tree; Kruskal gives a **minimum spanning forest** |
+
+**Why "maximum MSTs of complete graph with 4 nodes" = 16:** if all 6 edges of K₄ have the **same weight**, every spanning tree has the same total weight, so every one of the 4⁴⁻² = **16** spanning trees is an MST.
 
 ### Kruskal's algorithm (edge based)
 1. **Sort all edges** by weight (smallest first).
@@ -2762,6 +3001,70 @@ A **spanning tree** of a connected, weighted, **undirected** graph connects **al
   - Take (2,3)=4 ✓. Take (0,3)=5 ✓. Take (2,0)=6 ✗ (2,3,0 already connected → cycle). Take (0,1)=10 ✓. Now 3 edges = V−1 → stop.
   - **MST cost = 4 + 5 + 10 = 19.**
 - **Exam recipe** when a graph is drawn: (1) list all edges with weights, (2) sort them, (3) pick edges, writing "cycle → reject" where needed, (4) add weights, (5) check you have V−1 edges.
+- GfG time breakdown: sorting O(E log E) + find/union for each edge O(E log V) → **O(E log E)**; since E ≤ V², log E ≤ 2 log V, so O(E log E) = O(E log V).
+
+**Bigger worked example (6 vertices, my own graph):**
+Vertices A, B, C, D, E, F. Edges (weight): A-B 4, A-C 4, B-C 2, C-D 3, C-E 2, C-F 4, D-F 3, E-F 3.
+```
+    A
+   / \
+  4   4
+ /     \
+B---2---C
+      / | \
+     3  2  4
+    /   |   \
+   D    E    F
+   D-F = 3,  E-F = 3   (edges along the bottom)
+```
+| Step | Edge (sorted) | Weight | Sets before | Action |
+|---|---|---|---|---|
+| 1 | B-C | 2 | all separate | **take** |
+| 2 | C-E | 2 | {B,C} | **take** |
+| 3 | C-D | 3 | {B,C,E} | **take** |
+| 4 | D-F | 3 | {B,C,D,E} | **take** |
+| 5 | E-F | 3 | E and F both in {B,C,D,E,F} | **reject (cycle)** |
+| 6 | A-B | 4 | A alone | **take** → 5 edges = V − 1, stop |
+- **MST = {B-C, C-E, C-D, D-F, A-B}, cost = 2 + 2 + 3 + 3 + 4 = 14.**
+
+**Kruskal in C (union-find, based on GfG's DSU idea):**
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct { int u, v, w; } Edge;
+int parent[100], rnk[100];
+
+int find(int x) {                         /* with path compression */
+    if (parent[x] != x) parent[x] = find(parent[x]);
+    return parent[x];
+}
+void unite(int a, int b) {                /* union by rank */
+    a = find(a); b = find(b);
+    if (rnk[a] < rnk[b]) { int t = a; a = b; b = t; }
+    parent[b] = a;
+    if (rnk[a] == rnk[b]) rnk[a]++;
+}
+int cmp(const void *x, const void *y) { return ((Edge*)x)->w - ((Edge*)y)->w; }
+
+int kruskal(Edge e[], int V, int E) {
+    qsort(e, E, sizeof(Edge), cmp);        /* 1. sort edges        */
+    for (int i = 0; i < V; i++) { parent[i] = i; rnk[i] = 0; }
+    int cost = 0, taken = 0;
+    for (int i = 0; i < E && taken < V - 1; i++)
+        if (find(e[i].u) != find(e[i].v)) {/* 2. no cycle?          */
+            unite(e[i].u, e[i].v);
+            cost += e[i].w; taken++;
+        }
+    return cost;                           /* 3. V-1 edges chosen   */
+}
+
+int main(void) {
+    Edge e[] = {{0,1,10},{1,3,15},{2,3,4},{2,0,6},{0,3,5}};
+    printf("%d\n", kruskal(e, 4, 5));      /* 19 (GfG example) */
+    return 0;
+}
+```
 
 ### Prim's algorithm (vertex based)
 1. Start from **any vertex**. Keep a set of vertices already in the tree.
@@ -2770,6 +3073,23 @@ A **spanning tree** of a connected, weighted, **undirected** graph connects **al
 - Uses `key[]` values and an `mstSet`. Based on the **cut property** (the lightest edge crossing any cut is in some MST).
 - Time: **O(V²)** with an adjacency matrix. **O((E+V) log V)** with a min-heap and adjacency list. Good for **dense** graphs.
 - Bad: heap needs extra memory; the start vertex can change which (equal-cost) tree you get.
+
+**GfG key-array method:**
+1. `key[start] = 0`, every other `key = ∞`; `mstSet` empty; `parent[start] = −1`.
+2. Pick the vertex u **not in mstSet** with the **smallest key**; add it to mstSet.
+3. For every neighbour v of u not in mstSet: if `w(u,v) < key[v]` then `key[v] = w(u,v)`, `parent[v] = u`.
+4. Repeat until all V vertices are in mstSet. The MST edges are (parent[v], v).
+- GfG sample output for its 5-vertex graph: edges 0-1 (2), 1-2 (3), 0-3 (6), 1-4 (5) → total 16.
+
+**Prim on the same 6-vertex graph, start at A (my working):**
+| Step | Tree so far | Cheapest edge leaving the tree | Add |
+|---|---|---|---|
+| 1 | {A} | A-B 4 (tie with A-C 4) | B |
+| 2 | {A, B} | B-C 2 | C |
+| 3 | {A, B, C} | C-E 2 | E |
+| 4 | {A, B, C, E} | C-D 3 (tie with E-F 3) | D |
+| 5 | {A, B, C, D, E} | D-F 3 (tie with E-F 3) | F |
+- Cost = 4 + 2 + 2 + 3 + 3 = **14** — same total as Kruskal (the edge set may differ only among ties).
 
 ### Prim vs Kruskal
 | Point | Prim | Kruskal |
@@ -2780,6 +3100,14 @@ A **spanning tree** of a connected, weighted, **undirected** graph connects **al
 | Best for | Dense graphs | Sparse graphs |
 | Time | O(E log V) | O(E log E) |
 | Works on disconnected graph? | Needs a start; covers one component | Gives a spanning forest |
+| Partial result is always | A connected tree | Possibly a forest (several pieces) |
+
+### MST vs shortest path tree (common confusion)
+| Point | MST (Prim/Kruskal) | Shortest path tree (Dijkstra) |
+|---|---|---|
+| Minimises | **Total** weight of all chosen edges | Distance **from one source** to each vertex |
+| Source vertex matters? | No (same total) | Yes |
+| Graph | Undirected | Directed or undirected |
 
 ### Uses
 Network design (cables, roads, pipelines, power lines), clustering, approximation for TSP.
@@ -2797,7 +3125,24 @@ flowchart LR
 ```
 Kruskal keeps adding the cheapest safe edge until the tree has V−1 edges.
 
-*Source (GfG): kruskals-minimum-spanning-tree-algorithm-greedy-algo-2, prims-minimum-spanning-tree-mst-greedy-algo-5, difference-between-prims-and-kruskals-algorithm-for-mst (search summary) — https://www.geeksforgeeks.org/dsa/kruskals-minimum-spanning-tree-algorithm-greedy-algo-2/. The exam recipe and "up to 16 MSTs" note are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- MST edges = **V − 1**; total weight is minimum; **no cycle**.
+- Kruskal and Prim are **greedy** (not DP, not D&C).
+- Kruskal → sort edges + **union-find**; **O(E log E)**; best for **sparse** graphs.
+- Prim → key array / **min-heap**; **O(V²)** matrix, **O(E log V)** heap; best for **dense** graphs.
+- Max number of MSTs of K₄ (equal weights) → **16** (nⁿ⁻²).
+- All weights distinct → MST is **unique**.
+- MST is for **undirected** graphs (directed version = arborescence, other algorithm).
+- MST ≠ shortest-path tree.
+- Kruskal rejects an edge when both ends have the **same find() root** (cycle).
+- Negative edge weights are fine for MST (unlike Dijkstra) (not from GfG).
+
+### How to answer the previous questions
+- **"Complete undirected graph with 4 nodes — max number of MSTs?"** → 4⁴⁻² = **16** (when all weights are equal).
+- **"Apply Kruskal on the graph; find MST cost" (BPSC, DESCO, RAKUB, Sonali, BAUST)** → follow the 5-step recipe; draw the sorted-edge table with take/reject columns (as in the 6-vertex example), list chosen edges, add the weights, check V − 1 edges, then redraw the tree.
+- **"Find the MST" (method not named)** → Kruskal table (easiest to show); optionally confirm with Prim (same cost).
+
+*Source (GfG): kruskals-minimum-spanning-tree-algorithm-greedy-algo-2, prims-minimum-spanning-tree-mst-greedy-algo-5, difference-between-prims-and-kruskals-algorithm-for-mst (search summary) — https://www.geeksforgeeks.org/dsa/kruskals-minimum-spanning-tree-algorithm-greedy-algo-2/. The exam recipe and "up to 16 MSTs" note are (not from GfG).* Additional GfG page: https://www.geeksforgeeks.org/dsa/prims-minimum-spanning-tree-mst-greedy-algo-5/ (key/mstSet steps, cut property, sample output, complexities, pros/cons). The 6-vertex graph, both trace tables, the C Kruskal code layout, cycle property, MST vs SPT table and negative-weight note are (not from GfG).
 
 **Previous MCQ questions:**
 - **Suppose you have a complete undirected graph with 4 nodes. What is the maximum number of Minimum Spanning Tree (MST) you can form?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)], [Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 180 (ET: N/A)]*
