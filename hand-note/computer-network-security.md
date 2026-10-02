@@ -1077,26 +1077,99 @@ $stmt->execute();                                // input can never change the S
 ## Cryptography Basics (Encryption, Symmetric/Asymmetric, Ciphers, DES/AES) (5, 19)
 
 ### What is cryptography?
-- **Cryptography** turns readable data into unreadable form so only the right person can read it.
+- **Simple idea:** cryptography is the science of **locking a message** so that only the right person can unlock and read it.
+- **Technical definition (GfG):** cryptography is a mathematical science that turns readable data (**plaintext**) into unreadable data (**ciphertext**) using an **algorithm** and a **key**, to stop unauthorized access.
+- **Real-life analogy:** you put a letter in a box and lock it. The lock design = algorithm, the key = key. Anyone can see the box (ciphertext), but only the key holder can open it.
 - It gives **confidentiality, integrity, authentication and non-repudiation**.
-- **Plaintext** = original message. **Ciphertext** = coded message. **Key** = secret value used by the algorithm. **Encryption** = plaintext → ciphertext. **Decryption** = ciphertext → plaintext.
+
+| Term | Meaning | Example |
+|---|---|---|
+| **Plaintext** | Original readable message | `HELLO` |
+| **Ciphertext** | Scrambled, unreadable message | `KHOOR` |
+| **Key** | Secret value that controls the algorithm | shift = 3 |
+| **Cipher / algorithm** | The rule used to encrypt/decrypt | Caesar, AES, RSA |
+| **Encryption** | Plaintext → ciphertext | `E(K, P) = C` |
+| **Decryption** | Ciphertext → plaintext | `D(K, C) = P` |
+| **Cryptanalysis** | Breaking ciphers without the key (not from GfG) | brute force |
 
 ```mermaid
 flowchart LR
-    A[Plaintext] -->|Encrypt with key| B[Ciphertext]
-    B -->|Decrypt with key| C[Plaintext]
+    A["Plaintext"] -->|"Encrypt with key"| B["Ciphertext"]
+    B -->|"Decrypt with key"| C["Plaintext"]
 ```
 The diagram shows the two-way process; the key controls both steps.
 
-### Working steps
-1. Write the plaintext. 2. Choose an algorithm (AES, RSA…). 3. Apply a key. 4. Encrypt. 5. Send ciphertext. 6. Decrypt with the correct key. 7. Use a hash to check integrity.
-
-### Three families
-| Family | Keys | Examples |
+#### Plaintext vs ciphertext (NTRCA favourite)
+| Point | Plaintext | Ciphertext |
 |---|---|---|
-| Symmetric | One shared key | DES, 3DES, AES, Blowfish, RC4 |
-| Asymmetric | Public + private key | RSA, ECC, Diffie-Hellman, ElGamal, DSA |
-| Hash | No key | MD5, SHA-1, SHA-256 |
+| Readable? | Yes, by anyone | No, looks random |
+| Stage | Input of encryption / output of decryption | Output of encryption / input of decryption |
+| Safe to send on open network? | No | Yes (if algorithm and key are strong) |
+| Example | `ATTACK AT DAWN` | `DWWDFN DW GDZQ` (Caesar, shift 3) |
+
+### Features of cryptography (GfG)
+| Feature | Meaning |
+|---|---|
+| Confidentiality | Only the intended receiver can read the data |
+| Integrity | Data cannot be changed without being detected |
+| Authentication | Sender and receiver identities are confirmed |
+| Non-repudiation | Sender cannot later deny sending the message |
+| Adaptability | Evolves against new threats |
+| Interoperability | Works across different systems |
+
+### How cryptography works (7 steps, GfG)
+1. Write the **plaintext** (e.g. "Hello").
+2. Choose an **algorithm** (AES, RSA, SHA-256).
+3. Apply a **key**.
+4. **Encrypt** → ciphertext (GfG example: "Hello" → "jknnq").
+5. **Send or store** the ciphertext safely.
+6. Receiver **decrypts** with the correct key → "Hello".
+7. Use a **hash** to check that nothing changed (integrity).
+
+### Role of encryption in security
+- **Data in transit:** HTTPS/TLS, VPN, Wi-Fi (WPA2 uses AES) — a sniffer sees only ciphertext.
+- **Data at rest:** disk/file/database encryption — a stolen laptop or DB dump is useless without the key.
+- **Authentication & signatures:** private-key operations prove identity (digital signature).
+- **Compliance & trust:** banks must encrypt card and customer data.
+- Encryption **does not** stop DoS (availability) — it protects confidentiality.
+
+### Three families (types of cryptography)
+| Family | Keys | Examples | Main job |
+|---|---|---|---|
+| **Symmetric (secret-key)** | One shared key | DES, 3DES, AES, Blowfish, RC4 | Fast bulk encryption |
+| **Asymmetric (public-key)** | Public + private key pair | RSA, ECC, Diffie-Hellman, ElGamal, DSA | Key exchange, signatures |
+| **Hash function** | No key | MD5 (128-bit), SHA-1 (160-bit), SHA-256 (256-bit) | Integrity, password storage |
+
+#### 1. Symmetric key cryptography
+- Same key encrypts and decrypts: `P = D(K, E(K, P))`.
+- **Fast and simple**, good for large files, disks, VPN tunnels.
+- **Problem:** the key must be shared secretly first (key distribution problem). For n users, each pair needs a key → **n(n−1)/2 keys** (not from GfG). Example: 10 users → 10 × 9 / 2 = 45 keys.
+- "Write two symmetric algorithms" → **AES and DES** (also 3DES, Blowfish, RC4).
+
+#### 2. Asymmetric key cryptography
+- Two keys: **public key** (shared with everyone) and **private key** (kept secret): `P = D(Kd, E(Ke, P))`.
+- Encrypt with receiver's **public** key → only receiver's **private** key decrypts → confidentiality.
+- Sign with sender's **private** key → anyone verifies with sender's **public** key → authentication + non-repudiation.
+- n users need only **2n keys** (one pair each; not from GfG). Example: 10 users → 20 keys.
+
+**RSA worked example (GfG):**
+| Step | Calculation | Result |
+|---|---|---|
+| Choose primes | p = 3, q = 11 | — |
+| n | 3 × 11 | 33 |
+| φ(n) | (3−1)(11−1) | 20 |
+| Choose e | 1 < e < 20, gcd(e, 20) = 1 | 7 |
+| Find d | (d × 7) mod 20 = 1 | 3 |
+| Public / private key | (7, 33) / (3, 33) | — |
+| Encrypt M = 4 | C = 4^7 mod 33 | **31** |
+| Decrypt | M = 31^3 mod 33 (31² mod 33 = 4; 4 × 31 = 124 mod 33 = 4) | **4** |
+
+- **ECC** gives the same strength as RSA with much **smaller keys**; curve `y² = x³ + ax + b mod p`; used in phones, IoT, TLS, Bitcoin.
+
+#### 3. Hash functions
+- Turn input of any length into a **fixed-length digest**; one-way, no key.
+- MD5 = **128-bit** (32 hex chars), SHA-1 = **160-bit** (NSA, NIST 1995), SHA-256 = **256-bit** (SHA-2 family). MD6 by Ron Rivest (2008).
+- Example (GfG): SHA-256("geeksforgeeks") = `f8d59362da74ffe8...fced78`.
 
 ### Symmetric vs asymmetric
 | Feature | Symmetric | Asymmetric |
@@ -1107,16 +1180,109 @@ The diagram shows the two-way process; the key controls both steps.
 | Key length | 128 / 256 bits | 2048 bits or more |
 | Security features | Confidentiality | Confidentiality + authenticity + non-repudiation |
 | Key sharing | Must share secret safely | Public key can be open |
+| Keys for n users | n(n−1)/2 | 2n |
 | Use | Files, VPN, database | TLS, signatures, secure email |
+| Examples | DES, 3DES, AES, RC4, Blowfish | RSA, ECC, DH, ElGamal, DSA |
 - Formula (GfG): symmetric `P = D(K, E(K, P))`; asymmetric `P = D(Kd, E(Ke, P))`.
 - **Hybrid approach:** asymmetric encryption exchanges a **symmetric session key**, then symmetric encryption protects the data (HTTPS/TLS).
 
-### Classical ciphers
-- **Substitution:** replace letters (Caesar, simple substitution, Vigenère).
-- **Transposition:** move letter positions (Rail Fence, columnar).
-- **Caesar cipher:** shift each letter by a fixed number. `E(x) = (x + n) mod 26`, `D(x) = (x − n) mod 26`. Example: HELLO with shift 3 = **KHOOR**. Only 26 keys → easy brute force.
-- **Vigenère cipher:** polyalphabetic; the keyword repeats. `Ei = (Pi + Ki) mod 26`, `Di = (Ei − Ki + 26) mod 26`. Example: GEEKSFORGEEKS with key AYUSH → **GCYCZFMLYLEIM**.
-- To solve a Vigenère MCQ: repeat the key under the text, add letter numbers (A=0…Z=25) mod 26.
+**Example to write in an answer:** Alice wants to send "PAY 500" to Bob.
+- Symmetric: Alice and Bob already share key K. Alice sends `AES(K, "PAY 500")`. Bob decrypts with the same K.
+- Asymmetric: Alice gets Bob's public key, sends `RSA(Bob_public, "PAY 500")`. Only Bob's private key opens it.
+
+### Types of ciphers
+| Basis | Types | Example |
+|---|---|---|
+| How letters change | **Substitution** (replace) | Caesar, Vigenère, Atbash, ROT13 |
+| | **Transposition** (reorder) | Rail Fence, columnar |
+| How much data at a time | **Block cipher** (fixed blocks) | DES (64-bit), AES (128-bit) |
+| | **Stream cipher** (bit/byte at a time, not from GfG) | RC4 |
+| Number of alphabets | **Monoalphabetic** | Caesar |
+| | **Polyalphabetic** | Vigenère |
+| Keys | Symmetric / asymmetric | AES / RSA |
+
+#### Classical ciphers (GfG table)
+| Cipher | Idea |
+|---|---|
+| Caesar | Shift every letter by a fixed number |
+| Vigenère | Keyword decides the shift for each letter |
+| Atbash | Reverse alphabet (A↔Z, B↔Y) |
+| ROT13 | Caesar with shift 13 (applying it twice gives back the text) |
+| Rail Fence | Write in zig-zag rows, read row by row (transposition) |
+
+#### Caesar / shift cipher
+- Key K is an integer **0 to 25**. Letters A=0 … Z=25.
+- **Encrypt:** `E(x) = (x + K) mod 26`. **Decrypt:** `D(x) = (x − K) mod 26` (add 26 if negative).
+- **Worked example 1:** HELLO, K = 3 → H(7)+3=10=K, E(4)+3=7=H, L(11)+3=14=O, L→O, O(14)+3=17=R → **KHOOR**.
+- **Worked example 2 (decrypt with wrap-around):** ciphertext `C`, K = 5 → (2 − 5) = −3 → −3 + 26 = 23 = **X**.
+- Weak: only 26 possible keys → brute force in seconds; letter frequency also reveals it.
+
+```c
+/* Caesar shift cipher in C (uppercase only) */
+#include <stdio.h>
+int main(void) {
+    char s[] = "HELLO";
+    int k = 3, i;
+    for (i = 0; s[i]; i++)
+        s[i] = (s[i] - 'A' + k) % 26 + 'A';      /* encrypt */
+    printf("%s\n", s);                            /* KHOOR */
+    for (i = 0; s[i]; i++)
+        s[i] = (s[i] - 'A' - k + 26) % 26 + 'A'; /* decrypt */
+    printf("%s\n", s);                            /* HELLO */
+    return 0;
+}
+```
+- Line by line: `s[i] - 'A'` makes a number 0–25; `+ k` shifts; `% 26` wraps Z back to A; `+ 'A'` turns it into a letter again. The `+ 26` in decrypt avoids negative numbers. Output: `KHOOR` then `HELLO`. (Code is not from GfG.)
+
+#### Vigenère cipher (polyalphabetic)
+- Repeat the keyword under the plaintext. `Ei = (Pi + Ki) mod 26`, `Di = (Ei − Ki + 26) mod 26`.
+- GfG example: GEEKSFORGEEKS with key AYUSH → **GCYCZFMLYLEIM**.
+- **Worked example (exam question): plaintext `mypassword`, key `stream`**
+
+| Plain | m | y | p | a | s | s | w | o | r | d |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P value | 12 | 24 | 15 | 0 | 18 | 18 | 22 | 14 | 17 | 3 |
+| Key | s | t | r | e | a | m | s | t | r | e |
+| K value | 18 | 19 | 17 | 4 | 0 | 12 | 18 | 19 | 17 | 4 |
+| (P+K) mod 26 | 4 | 17 | 6 | 4 | 18 | 4 | 14 | 7 | 8 | 7 |
+| Cipher | e | r | g | e | s | e | o | h | i | h |
+
+- Answer: **ERGESEOHIH** (calculated with the GfG formula).
+
+### DES (Data Encryption Standard) — high-level method
+- Symmetric **block cipher**, **64-bit block**, **64-bit key of which 56 bits are used** (every 8th bit = parity), **16 rounds**, each round uses a **48-bit subkey**, **Feistel structure**.
+
+```mermaid
+flowchart TD
+    A["64-bit plaintext"] --> B["Initial Permutation IP"]
+    B --> C["Split into L0 and R0, 32 bits each"]
+    C --> D["16 Feistel rounds with subkeys K1 to K16"]
+    D --> E["32-bit swap"]
+    E --> F["Final Permutation, IP inverse"]
+    F --> G["64-bit ciphertext"]
+    K["64-bit key"] --> K1["PC-1: drop parity bits, 56 bits"]
+    K1 --> K2["Left shift + PC-2: 48-bit subkey per round"]
+    K2 --> D
+```
+
+**Steps (GfG):**
+1. **Initial Permutation (IP)** rearranges the 64 bits (first output bit = input bit 58).
+2. Split into **left (32)** and **right (32)** halves.
+3. **Key schedule:** PC-1 drops the 8 parity bits → 56 bits → two 28-bit halves; each round left-shift by 1 (rounds 1, 2, 9, 16) or by 2 (others); **PC-2** picks 48 bits = round key.
+4. **Each round (function F):** expansion E-box 32 → 48 bits → **XOR** with the 48-bit key → **8 S-boxes** (6 bits in, 4 bits out, 48 → 32) → **P-box** permutation.
+5. Round equations: `Li = Ri−1`, `Ri = Li−1 XOR F(Ri−1, Ki)`.
+6. After 16 rounds swap halves and apply **inverse IP** → ciphertext.
+7. **Decryption** = same steps, subkeys in **reverse order (K16 → K1)**.
+- S-box lookup: for 6 bits `101010`, outer bits `10` = row 2, inner bits `0101` = column 5.
+- GfG test vector: plaintext `123456ABCD132536`, key `AABB09182736CCDD` → ciphertext `C0B7A8D05F3A829C`.
+- Weakness: 56-bit key is brute-forceable, small 64-bit block; replaced by AES. **3DES** = DES applied three times (encrypt-decrypt-encrypt) for a longer effective key.
+- DES uses **confusion** (substitution, S-box) and **diffusion** (permutation, P-box).
+
+### AES (Advanced Encryption Standard)
+- NIST standard (2001), Rijndael by Rijmen & Daemen. **128-bit block** (4×4 byte "state" grid).
+- Key 128 / 192 / 256 bits → **10 / 12 / 14 rounds**.
+- Each round: **SubBytes** (S-box) → **ShiftRows** (rows shifted 0, 1, 2, 3) → **MixColumns** (skipped in the last round) → **AddRoundKey** (XOR).
+- Decryption uses the inverse steps in reverse order. Used in Wi-Fi, VPN, disk/file encryption, databases, password protection.
 
 ### DES vs AES
 | Aspect | DES | AES |
@@ -1128,19 +1294,92 @@ The diagram shows the two-way process; the key controls both steps.
 | Rounds | 16 | 10 / 12 / 14 |
 | Structure | Feistel network | Substitution-permutation |
 | Security | Weak, deprecated | Strong, world standard |
-- DES round work: expansion, XOR with round key, substitution, permutation (high-level: split block in 2 halves, work on each). **3DES** repeats DES for extra safety.
+- DES round work: expansion, XOR with round key, substitution, permutation. **3DES** repeats DES for extra safety.
 - AES round work: byte substitution, shift rows, mix columns, add round key.
 
+### Encryption vs hashing vs digital signature
+| Point | Encryption | Hashing | Digital signature |
+|---|---|---|---|
+| Goal | Confidentiality | Integrity | Authentication + integrity + non-repudiation |
+| Reversible? | Yes (with key) | No (one-way) | Verified, not "decrypted to read" |
+| Key | Secret key or public/private | None | Signer's **private** key; verify with **public** key |
+| Output size | About the same as input | Fixed (e.g. 256 bits) | Fixed-size signature |
+| Examples | AES, RSA | MD5, SHA-256 | RSA signature, DSA, ECDSA |
+| Cyber use | HTTPS, VPN, disk | Password storage, file checksum | Software signing, e-documents, certificates |
+- Digital signature = **hash the message, then encrypt the hash with the sender's private key**.
+
 ### Encoding vs encryption
-- **Encoding** (Base64, ASCII) changes format only. It is **not security** and needs no key. That is why the MCQ "transformation of a message into encoded form" is **encoding**, while security uses encryption.
+- **Encoding** (Base64, ASCII) changes format only. It is **not security** and needs no key. That is why the MCQ "transformation of a message into an encoded form" is **encoding**, while security uses encryption.
 
 ### Steganography
-- Hides a secret message **inside an ordinary file** (image, audio) so nobody knows a secret exists. The GfG cryptography page only mentions it briefly (details not from GfG).
+- Hides a secret message **inside an ordinary, non-secret file** (image, audio, video, text) so nobody knows a secret exists; extracted at the destination (GfG).
+- Types (GfG): **image (LSB)**, text, audio, video, metadata (EXIF). Tools: Steghide, zsteg, ExifTool, binwalk.
+- Cryptography hides the **meaning**; steganography hides the **existence** of the message. They are often used together.
+
+### Factors for cryptographic strength
+- **Key length** (longer key → more brute-force work; 2^56 for DES vs 2^128 for AES-128).
+- **Algorithm strength** — public, well-studied, no known shortcut attack.
+- **Key secrecy and key management** — safe generation, storage, distribution, rotation.
+- **Randomness** of keys and IVs.
+- **Confusion and diffusion** (enough rounds).
+- **Block size** (64-bit blocks are weaker on large data — GfG DES disadvantages).
+- Correct **implementation** (no side channels, no hard-coded keys).
+(This list is mostly not from GfG; the key length, rounds and block-size facts are from the GfG DES/AES pages.)
+
+### Designing a secure transmission (multi-path) protocol
+1. Do a **key exchange** first (Diffie-Hellman / receiver's public key) to agree on a session key.
+2. **Encrypt** the whole message with AES using that session key.
+3. **Split** the ciphertext into packets (or use secret sharing so k of n parts are needed).
+4. Add a **sequence number** and an **HMAC / hash** to every packet.
+5. Send packets over **different routes** (multipath routing, different VPN tunnels).
+6. Receiver checks each HMAC, reorders by sequence number, joins, decrypts.
+7. An attacker on one path gets only part of the ciphertext → cannot decrypt. (Design is not from GfG.)
 
 ### Uses
-- Password storage, HTTPS, digital currency, e-signatures, bank login, end-to-end chat encryption.
+- Password storage, HTTPS, digital currency, e-signatures, bank login, end-to-end chat encryption (WhatsApp, Signal).
 
-*Source (GfG): Cryptography and its types, Symmetric vs asymmetric encryption, What is cipher, Caesar cipher, Vigenère cipher, AES vs DES, Hashing vs encryption — https://www.geeksforgeeks.org/computer-networks/cryptography-and-its-types/ , https://www.geeksforgeeks.org/computer-networks/difference-between-symmetric-and-asymmetric-key-encryption/ , https://www.geeksforgeeks.org/computer-networks/what-is-cipher/ , https://www.geeksforgeeks.org/caesar-cipher-in-cryptography/ , https://www.geeksforgeeks.org/dsa/vigenere-cipher/ , https://www.geeksforgeeks.org/computer-networks/difference-between-aes-and-des-ciphers/ , https://www.geeksforgeeks.org/computer-networks/difference-between-hashing-and-encryption/. Steganography details and the Base64/encoding exam link are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- DES: 64-bit block, **56-bit** effective key, **16** rounds, 48-bit subkeys, 8 S-boxes, Feistel.
+- AES: 128-bit block, 128/192/256 key, **10/12/14** rounds; no MixColumns in the last round.
+- MD5 = 128 bits, SHA-1 = 160 bits, SHA-256 = 256 bits; a hash uses **no key**.
+- RSA, Diffie-Hellman, ECC, DSA = asymmetric; AES, DES, 3DES, RC4, Blowfish = symmetric; MD5/SHA = hash.
+- Diffie-Hellman is for **key exchange**, not for encrypting data directly.
+- Caesar key range 0–25; ROT13 is Caesar with 13.
+- Vigenère = **polyalphabetic** substitution; Caesar = **monoalphabetic**.
+- Transposition changes **position**, substitution changes **letters**.
+- Encoding (Base64) is not encryption.
+- Hiding data inside an image = **steganography**.
+- Symmetric needs n(n−1)/2 keys; asymmetric needs 2n keys.
+- A "false about cryptography" option usually says something like "asymmetric is faster" or "hashing is reversible".
+- Encryption alone does not give **availability**.
+
+### How to answer the previous questions
+- **Hiding data in an ordinary file** → steganography.
+- **Which one is an encryption function** → pick the reversible keyed function (AES/RSA, `E(K,P)`); MD5/SHA are hash functions, not encryption.
+- **False statement about cryptography** → check each option against the features table and the symmetric/asymmetric table.
+- **Vigenère `mypassword` + `stream`** → worked table: **ERGESEOHIH**.
+- **Transformation into encoded form** → encoding.
+- **Encryption and decryption with example / what is encryption, types, role** → definition, terms table, flow diagram, symmetric + asymmetric + hash types, Caesar example, "Role of encryption" bullets.
+- **Encryption vs hashing vs digital signature** → the three-column table + uses.
+- **Symmetric vs asymmetric with example** → comparison table + Alice/Bob example; examples AES/DES vs RSA/ECC.
+- **Types of ciphers + factors for strength** → "Types of ciphers" table + strength list.
+- **Draw public-key encryption using a hash function** → sender computes H(M), appends it, encrypts M‖H(M) with the receiver's public key; receiver decrypts with the private key and recomputes the hash to compare.
+- **E-commerce transaction diagram** → customer browser → HTTPS/TLS → merchant server → payment gateway → card network/bank → approval back; TLS hybrid encryption protects each hop (not from GfG).
+- **High-level method of DES** → the DES diagram + 7 steps.
+- **Identify the type: MD5, AES, RSA, Diffie-Hellman** → hash; symmetric block cipher; asymmetric encryption/signature; asymmetric key-exchange.
+- **Plaintext vs ciphertext** → the comparison table.
+- **Two symmetric algorithms** → AES, DES.
+- **Caesar/shift cipher encrypt & decrypt** → formulas + KHOOR example + wrap-around example + C code.
+- **Cox's Bazar → Kuakata scenario:**
+  - (a)/(e) **No digital signature**: only the receiver's public key Ku is used and the hash is not signed. To add one: compute H(M), encrypt H(M) with Cox's Bazar private key Kc⁻¹ (= signature), send `E_Ku(M ‖ Sig)`; Kuakata decrypts with Ku⁻¹, verifies Sig with Kc and compares hashes.
+  - (b) Attack = **interception + blocking** → an active man-in-the-middle causing **interruption / denial of service** (attack on **availability**).
+  - (c) Origin cannot be proved (anyone can encrypt with the public Ku); use signatures, certificates or mutual TLS. Trace the attacker with IDS logs and route/packet tracing.
+  - (d)/(g) Manage: acknowledgements + timeouts + retransmission, multiple/redundant paths, VPN/IPsec tunnel, IDS/IPS, digital signatures + timestamps/nonces against replay.
+  - (f) Provided: **confidentiality** (plus integrity against accidental change). Not provided: authentication, non-repudiation, availability (message blocked).
+  - (h) Diagram: `M → H(M) → M‖H‖routing → encrypt with Ku → [attacker blocks] → Kuakata → decrypt with Ku⁻¹ → verify hash`.
+- **Secure multi-path transmission protocol** → the 7-step design above.
+
+*Source (GfG): Cryptography and its types, Symmetric vs asymmetric encryption, What is cipher, Caesar cipher, Vigenère cipher, AES vs DES, Hashing vs encryption, DES, AES — https://www.geeksforgeeks.org/computer-networks/cryptography-and-its-types/ , https://www.geeksforgeeks.org/computer-networks/difference-between-symmetric-and-asymmetric-key-encryption/ , https://www.geeksforgeeks.org/computer-networks/what-is-cipher/ , https://www.geeksforgeeks.org/caesar-cipher-in-cryptography/ , https://www.geeksforgeeks.org/dsa/vigenere-cipher/ , https://www.geeksforgeeks.org/computer-networks/difference-between-aes-and-des-ciphers/ , https://www.geeksforgeeks.org/computer-networks/difference-between-hashing-and-encryption/ , https://www.geeksforgeeks.org/computer-networks/data-encryption-standard-des-set-1/ , https://www.geeksforgeeks.org/computer-networks/advanced-encryption-standard-aes/. The C code, key-count formulas, strength-factor list, multipath design, e-commerce flow and scenario analysis are (not from GfG).*
 
 **Previous MCQ questions:**
 - **________ is the technique of hiding secret data within an ordinary, non-secret, file or message in order to avoid detection; the secret data is then extracted at its destination.** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 178 (ET: N/A)]*
@@ -1173,47 +1412,88 @@ The diagram shows the two-way process; the key controls both steps.
 ## SSL/TLS, HTTPS, Secure Protocols (SSH, SFTP, SCP, 802.1x) (10, 12)
 
 ### What is SSL/TLS?
-- **SSL (Secure Sockets Layer)** is a security protocol that **encrypts data** between two devices. Made by Netscape (1995). **TLS (Transport Layer Security)** is its newer, secure version. "SSL" is still used as a common name.
+- **Simple idea:** SSL/TLS builds a **private, locked tunnel** between your browser and a website, so nobody in the middle can read or change the data.
+- **SSL (Secure Sockets Layer)** is an Internet security protocol that **encrypts data** between two devices. Made by **Netscape (1995)**. **TLS (Transport Layer Security)** is its newer, secure version, standardised by the **IETF**. People still say "SSL" as a common name.
 - **Full forms:** SSL = Secure Sockets Layer, TLS = Transport Layer Security (the question spells it "TSL" by mistake).
-- Three jobs: **encryption**, **authentication** (handshake checks server and maybe client), **data integrity** (detects changes).
+- **Where it sits:** between the application layer (HTTP, SMTP, FTP) and the transport layer (TCP). HTTP + TLS = HTTPS (not from GfG wording).
+- **Real-life analogy:** sending a letter in a sealed, tamper-proof envelope whose seal shows the sender's ID card (certificate).
+
+#### The three main operations (MCQ: "main operation of SSL/TLS")
+| Job | Meaning | How |
+|---|---|---|
+| **Encryption** | Data becomes unreadable to outsiders | Symmetric session key (AES) |
+| **Authentication** | Proves the server (and maybe the client) is real | Digital certificate signed by a CA, checked in the handshake |
+| **Data integrity** | Detects any change on the way | MAC / digital signatures |
+- So the correct option for "main operation" is usually **all of the above** (encryption + authentication + integrity).
 
 ```mermaid
 flowchart LR
-    A[Client Hello] --> B[Server Hello + Certificate]
-    B --> C[Key exchange]
-    C --> D[Session keys created]
-    D --> E[Encrypted data exchange]
+    A["Client Hello"] --> B["Server Hello + Certificate"]
+    B --> C["Key exchange"]
+    C --> D["Session keys created"]
+    D --> E["Encrypted data exchange"]
 ```
 The handshake ends with both sides sharing a symmetric session key.
 
-### SSL protocols (layers)
-- **Record Protocol:** splits data, adds authentication code, encrypts it, adds SSL header.
-- **Handshake Protocol:** hello messages, server certificate/key, client certificate/key, change cipher spec.
-- **Change Cipher Spec:** 1-byte message that activates the agreed parameters.
-- **Alert Protocol:** warning (non-critical) or fatal (critical) alerts.
+### SSL protocols (layers inside SSL)
+| Sub-protocol | Job |
+|---|---|
+| **Record Protocol** | Splits (fragments) data, adds a **MAC**, encrypts it, adds the SSL header — gives confidentiality + integrity |
+| **Handshake Protocol** | Hello messages, server certificate/key, client certificate/key, change cipher spec — sets up the session |
+| **Change Cipher Spec** | A **1-byte** message that switches on the agreed cipher parameters |
+| **Alert Protocol** | Level 1 = **warning** (non-critical, e.g. expired certificate); Level 2 = **fatal** (connection closed) |
+
+#### Handshake in 4 phases (GfG)
+1. **Phase 1:** client and server exchange hello packets → agree protocol version, session ID, cipher suite.
+2. **Phase 2:** server sends its **certificate** and server-key-exchange, ends with server hello done.
+3. **Phase 3:** client replies with its certificate (if asked) and client-key-exchange.
+4. **Phase 4:** **Change Cipher Spec** is sent, checks are done, handshake ends.
 
 ### Versions
 | Version | Year | Note |
 |---|---|---|
-| SSL 2 | 1995 | First |
+| SSL 1 | — | Never released |
+| SSL 2 | 1995 | First public release |
 | SSL 3 | 1996 | Last SSL version (MCQ: "SSL's final version was SSL 4.0" is the **false** statement; there was never SSL 4.0) |
 | TLS 1.0 | 1999 | SSL's successor |
+| TLS 1.1 | 2006 | Small fixes |
 | TLS 1.2 | 2008 | Widely used |
-| TLS 1.3 | 2018 | Modern |
+| TLS 1.3 | 2018 | Modern, faster, uses ECDHE |
 
 ### TLS handshake (6 steps)
-1. **ClientHello** – supported ciphers. 2. **ServerHello** – chosen cipher + certificate. 3. **Authentication** – client checks the certificate. 4. **Key exchange** – premaster/shared secret. 5. **Session keys** created. 6. **Secure communication**.
-- **Key exchange types:** RSA (no forward secrecy), Diffie-Hellman, **ECDHE** (forward secrecy with temporary keys).
-- **Cipher suite** = key exchange + bulk encryption + message authentication algorithms.
-- Failures: expired/invalid certificate, version mismatch, no common cipher suite.
-- **Certificates:** DV, OV, EV validation; single, wildcard, multi-domain.
+1. **ClientHello** – client lists the TLS versions and cipher suites it supports.
+2. **ServerHello** – server picks a cipher suite and sends its **digital certificate**.
+3. **Authentication** – client checks the certificate (trusted CA, valid date, right domain).
+4. **Key exchange** – both sides agree on a premaster/shared secret.
+5. **Session keys** – both compute the same **symmetric session key**.
+6. **Secure communication** – all data is encrypted with the session key.
+- **Key exchange types:** **RSA** (client encrypts premaster secret with server's public key; **no forward secrecy**), **Diffie-Hellman** (both compute the key, nothing sent directly), **ECDHE** (temporary/ephemeral keys → **forward secrecy**, used in TLS 1.3).
+- **Cipher suite** = key exchange + bulk encryption + message authentication algorithms (e.g. ECDHE + AES-GCM + SHA-256).
+- Why both asymmetric and symmetric? Asymmetric is slow but solves key sharing; symmetric is fast for bulk data → **hybrid**.
+- **Handshake failures:** expired/invalid certificate, version mismatch, no common cipher suite.
+
+#### Handshake components (GfG)
+| Component | Function |
+|---|---|
+| Client | Device starting the connection (browser) |
+| Server | Machine hosting the site/service |
+| Digital certificate | Issued by a CA to prove the server's identity |
+| Cipher suite | Set of algorithms both agree on |
+| Session key | Symmetric key that encrypts the actual data |
+
+### SSL certificates
+- Features: encryption, authentication, integrity, non-repudiation, public-key cryptography, session resumption.
+- **Types:** single-domain, **wildcard** (`*.example.com` covers sub-domains), multi-domain (SAN).
+- **Validation levels:** **DV** (domain ownership only), **OV** (organisation checked), **EV** (strict checks; highest trust).
 
 ### SSL vs TLS
 | | SSL | TLS |
 |---|---|---|
-| Owner | Netscape | IETF |
+| Developer | Netscape | IETF |
 | Status | Deprecated, insecure | Current standard |
 | Versions | 2.0, 3.0 | 1.0–1.3 |
+| Security | Weaker algorithms | Stronger, better MAC (HMAC), forward secrecy |
+| Use today | None (name survives) | HTTPS, secure APIs, SMTPS/IMAPS/POP3S |
 
 ### HTTP vs HTTPS
 | Feature | HTTP | HTTPS |
@@ -1221,12 +1501,78 @@ The handshake ends with both sides sharing a symmetric session key.
 | Data | Plain text | Encrypted (TLS/SSL) |
 | Port | **80** | **443** |
 | Indicator | "Not secure" | Padlock |
+| Certificate | Not needed | Needed (from a CA) |
+| Layer of security | None | TLS below HTTP |
+| Speed | Slightly faster | Tiny extra cost for the handshake |
 | Use | Public non-sensitive pages | Login, payment |
 | Full form | HyperText Transfer Protocol | HyperText Transfer Protocol **Secure** |
 - HTTPS advantages: protects data in transit, defends MITM/phishing, gives trust and better SEO. Disadvantages: certificate cost, extra CPU work, caching limits, misconfiguration.
 - **Least secure** protocol among choices = HTTP. HTTPS is secure and works with a certificate from a CA.
-- If an attacker steals a site's **private key** and stays unseen, they can **decrypt captured traffic** (especially without forward secrecy) and **impersonate the site** (this reasoning is not from GfG; forward secrecy is from GfG's ECDHE point).
-- Public CA and IP addresses (bank answer, not from GfG): a public CA can issue a certificate only for a **public (routable) IP**, never for a **private** one. Private ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. So 1.1.1.1, 8.8.4.1, 8.8.8.8 = Yes; 192.168.10.2, 172.16.8.1, 10.0.0.1 = No.
+
+#### How HTTPS protects a website (block diagram)
+```
+ Browser                                   Web server
+ -------                                   ----------
+ 1. https://bank.com  ------ ClientHello ----->
+                      <---- ServerHello + Certificate (public key, signed by CA)
+ 2. Check certificate with CA list in browser
+ 3. Key exchange (ECDHE)  <------------------>  both get the same session key
+ 4. GET /login  ===== AES-encrypted tunnel =====>  decrypt, process
+                <===== encrypted response =======
+ Attacker on Wi-Fi sees only random bytes; any change breaks the MAC.
+```
+- Protection gained: **confidentiality** (sniffer cannot read passwords), **integrity** (no silent change), **server authentication** (fake site has no valid certificate).
+
+### If the private key is stolen
+- If an attacker steals a site's **private key** and stays unseen, they can **decrypt captured traffic** (especially sessions that used RSA key exchange, i.e. without forward secrecy) and **impersonate the site** in a MITM attack, because they can now complete the handshake as the real server. Fix: **revoke** the certificate, issue a new key pair, use ECDHE (forward secrecy), store keys in an HSM. (Reasoning not from GfG; forward secrecy point is from GfG's ECDHE note.)
+
+### Public CA and IP addresses (bank answer, not from GfG)
+- A public CA can issue a certificate only for a **public (routable) IP**, never for a **private** one. Private ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.
+- So 1.1.1.1, 8.8.4.1, 8.8.8.8 = **Yes**; 192.168.10.2, 172.16.8.1, 10.0.0.1 = **No**.
+
+### SSH (Secure Shell)
+- Secure protocol to **log in to a remote computer, run commands and transfer files** over an insecure network. Default port **TCP 22** (can be changed).
+- Uses all three crypto tools: **asymmetric** (public/private key for authentication and key exchange), **symmetric** (session encryption), **hashing** (integrity).
+- Protects against IP spoofing, IP source routing, DNS spoofing and connection hijacking.
+- Supports file transfer through **SCP** and **SFTP**.
+- **Clients:** Linux/macOS built-in `ssh`; Windows **PuTTY**; Android JuiceSSH.
+
+```bash
+sudo apt install openssh-server        # install SSH server (Ubuntu)
+ssh admin@192.168.1.10                 # log in to remote host on port 22
+ssh -p 2222 admin@192.168.1.10         # use a custom port
+ssh-keygen -t ed25519                  # make a key pair for key-based login
+scp report.pdf admin@192.168.1.10:/tmp/   # secure copy a file
+sftp admin@192.168.1.10                # interactive secure file transfer
+```
+- Line by line: install server; connect as user `admin`; `-p` changes the port; `ssh-keygen` creates a public/private key pair (public key goes to the server's `~/.ssh/authorized_keys`); `scp` copies over SSH; `sftp` opens a secure FTP-like shell. (Commands partly from GfG SSH/Telnet page; scp/sftp/keygen lines not from GfG.)
+
+#### SSH vs Telnet (GfG)
+| Feature | SSH | Telnet |
+|---|---|---|
+| Security | Encrypted, confidentiality + integrity | Plain text, easy to sniff |
+| Authentication | Password or public key | Basic, unencrypted |
+| Default port | **22** | **23** |
+| File transfer | SCP / SFTP | None |
+| Status | Modern standard | Obsolete |
+
+### SFTP, SCP, FTP, FTPS
+- **SFTP** (SSH File Transfer Protocol) — encrypts **all data and commands**, runs over SSH, port **22**, adds a **MAC to every packet**, supports password or public-key login. Clients: WinSCP, FileZilla, Cyberduck.
+- SFTP advantages: fast for large files in one session, strong security, server identity check. Disadvantages: setup complexity (key management), misconfiguration risk.
+
+| Protocol | Secure? | Runs over | Port | Note |
+|---|---|---|---|---|
+| FTP | No (plain text) | TCP | 20/21 | Passwords visible |
+| TFTP | No | UDP | 69 | No login at all (not from GfG) |
+| FTPS | Yes | FTP + TLS | 990/21 | (not from GfG) |
+| **SFTP** | Yes | SSH | 22 | File manager features |
+| **SCP** | Yes | SSH | 22 | Simple fast copy (not from GfG) |
+
+### IEEE 802.1X — port-based authentication
+- A **port-based network access control** standard that uses **EAP** (Extensible Authentication Protocol).
+- **Three parties:** **Supplicant** (laptop/phone asking to join), **Authenticator** (switch or wireless AP/WLAN controller), **Authentication server** (usually **RADIUS**).
+- Steps: device plugs in → switch port is **unauthorized** (only 802.1X/EAP traffic allowed) → supplicant sends credentials/certificate → authenticator forwards to RADIUS → if valid, port becomes **authorized** and normal traffic flows.
+- EAP variants: LEAP, EAP-FAST, PEAP, **EAP-TLS** (certificate-based, strongest). Used by WPA2/WPA3-**Enterprise**.
 
 ### Secure protocols (bank MCQ facts, not from GfG)
 | Need | Answer |
@@ -1236,10 +1582,64 @@ The handshake ends with both sides sharing a symmetric session key.
 | Most secure for router config copy | **SCP** |
 | Port-based authentication | **IEEE 802.1x** |
 | Secure email in transit | **TLS** |
-| Network-level encryption | IPsec (HTTPS is application level) |
+| Network-level encryption | **IPsec** (HTTPS/TLS is above the network layer) |
+| Secure web | HTTPS (443) |
+| Secure remote access to whole network | VPN (IPsec / SSL VPN) |
 - Secure client to a remote server: an **SSH client** (e.g. PuTTY, OpenSSH), port 22. Telnet (port 23) sends passwords in plain text.
 
-*Source (GfG): Secure Socket Layer, HTTP vs HTTPS, SSL/TLS handshake — https://www.geeksforgeeks.org/computer-networks/secure-socket-layer-ssl/ , https://www.geeksforgeeks.org/computer-networks/difference-between-http-and-https-2/ , https://www.geeksforgeeks.org/computer-networks/what-is-ssl-tls-handshake/. The secure-protocol table, private-key-theft reasoning and public-CA/IP note are (not from GfG).*
+#### Secure protocol ↔ insecure protocol (quick map, not from GfG)
+| Insecure | Secure replacement |
+|---|---|
+| HTTP (80) | HTTPS (443) |
+| Telnet (23) | SSH (22) |
+| FTP (21) | SFTP (22) / FTPS (990) |
+| SMTP (25) | SMTPS (465) / STARTTLS (587) |
+| POP3 (110) | POP3S (995) |
+| IMAP (143) | IMAPS (993) |
+| LDAP (389) | LDAPS (636) |
+| SNMPv1/v2 | SNMPv3 |
+
+### Securing client ↔ database communication
+1. Turn on **TLS/SSL** in the database server (e.g. MySQL `require_secure_transport=ON`, SQL Server "Force Encryption") with a CA-signed certificate.
+2. Client connects with **SSL mode = verify-full / verify-ca** so it checks the server certificate.
+3. Optionally use **client certificates** (mutual TLS).
+4. Put the DB in a private subnet; allow only the app server IP in the **firewall**; or use an **SSH tunnel / VPN**.
+5. Use least-privilege DB accounts, strong passwords, and audit logging.
+(Steps are not from GfG.)
+
+### Common exam traps & quick MCQ facts
+- SSL by **Netscape**, TLS by **IETF**; there is **no SSL 4.0**.
+- HTTPS port **443**, HTTP **80**, SSH/SFTP/SCP **22**, Telnet **23**, FTP **20/21**.
+- HTTPS = HyperText Transfer Protocol **Secure**.
+- SSL/TLS main jobs: encryption + authentication + integrity.
+- Change Cipher Spec message is **1 byte**.
+- Alert level 1 = warning, level 2 = fatal.
+- Record protocol = fragment + MAC + encrypt + header.
+- RSA key exchange has **no forward secrecy**; **ECDHE** gives forward secrecy.
+- TLS uses **asymmetric** for the handshake, **symmetric** for the data.
+- **IPsec** = network-layer encryption; TLS = transport/session level.
+- **802.1X** = port-based authentication: supplicant, authenticator, authentication server (RADIUS).
+- Public CAs do not sign certificates for private IPs (10.x, 172.16–31.x, 192.168.x).
+- EV certificate = strongest validation; wildcard covers sub-domains.
+
+### How to answer the previous questions
+- **False statement about SSL** → look for "SSL 4.0" or "SSL is not deprecated" style options.
+- **Main operation of SSL/TLS** → encryption, authentication, integrity (all of the above).
+- **Least strong security protocol** → HTTP (or Telnet/FTP if those are the options).
+- **Network-level encryption protocol** → IPsec.
+- **What does HTTPS mean** → HyperText Transfer Protocol Secure (HTTP over TLS, port 443).
+- **Secure file transfer** → SFTP; **port authentication standard** → IEEE 802.1X; **secure Telnet** → SSH; **most secure for device configs** → SCP; **secure connection method** → SSH/HTTPS/SFTP type option.
+- **What is SSL / SSL, TLS, HTTPS** → definition, three jobs, four sub-protocols, handshake, versions table, SSL vs TLS, HTTP vs HTTPS.
+- **Which client to connect securely to a remote server** → SSH client (PuTTY/OpenSSH) on port 22.
+- **Secure client ↔ database communication** → the 5-step list above.
+- **HTTP vs HTTPS / which is more secure (Bangla)** → comparison table; HTTPS is better because of TLS encryption + certificate.
+- **Stolen private key, undetected** → decrypt recorded traffic (no forward secrecy) and impersonate the site; fix with revoke + new key + ECDHE.
+- **Full form SSL / TSL** → Secure Sockets Layer / Transport Layer Security.
+- **Which IP can get a public CA SSL certificate** → public IP = Yes, private IP = No.
+- **How HTTPS protects a website (block diagram)** → the ASCII block diagram + three protections.
+- **Threat vs vulnerability vs risk + SSL and TLS** → threat/vulnerability/risk from the Cyber Crime topic, then SSL vs TLS table here.
+
+*Source (GfG): Secure Socket Layer, HTTP vs HTTPS, SSL/TLS handshake, SSH vs Telnet, SFTP, SSH command, Wireless security (802.1X/EAP) — https://www.geeksforgeeks.org/computer-networks/secure-socket-layer-ssl/ , https://www.geeksforgeeks.org/computer-networks/difference-between-http-and-https-2/ , https://www.geeksforgeeks.org/computer-networks/what-is-ssl-tls-handshake/ , https://www.geeksforgeeks.org/computer-networks/difference-ssh-telnet/ , https://www.geeksforgeeks.org/computer-networks/sftp-file-transfer-protocol/ , https://www.geeksforgeeks.org/linux-unix/ssh-command-in-linux-with-examples/ , https://www.geeksforgeeks.org/computer-networks/wireless-security-set-1/. The secure-protocol tables, port map, DB-connection steps, private-key-theft reasoning, public-CA/IP note, FTPS/SCP/TFTP details and the RADIUS port-state details are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the following statements is false with respect to SSL?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 101 (ET: N/A)]*
@@ -1270,65 +1670,179 @@ The handshake ends with both sides sharing a symmetric session key.
 ## Cyber Crime, Cyber Threats, Vulnerability & Cyber Ethics (4, 11)
 
 ### Cyber crime
-- **Cyber crime** = illegal activity using computers, networks or digital technology to steal data, cheat, disrupt systems or spread malware.
-- Hard to catch because of **cross-border networks and anonymous tools** (VPN/proxy).
+- **Simple idea:** a crime where a **computer or the Internet is the weapon, the target, or both**.
+- **Definition (GfG):** cyber crime = illegal activity using computers, networks or digital technology to **steal data, commit fraud, disrupt systems or spread malware**.
+- **Real-life analogy:** a normal thief breaks a lock; a cyber thief breaks a password. The bank vault becomes a database.
+- Hard to catch because of **cross-border networks and anonymous tools** (VPN/proxy), under-reporting and weak laws.
 
 ```mermaid
 flowchart TD
-    A[Cyber crime] --> B[Attacks on systems]
-    A --> C[Traditional crime by network]
-    B --> D[Malware, DoS, Phishing, Botnet]
-    C --> E[Fraud, Stalking, Extortion, Espionage]
+    A["Cyber crime"] --> B["Attacks on systems and networks"]
+    A --> C["Traditional crime done through the Internet"]
+    B --> D["Malware, DoS/DDoS, Phishing, Botnet, Exploits"]
+    C --> E["Fraud, Stalking, Extortion, Terrorism, Espionage"]
 ```
 The two branches separate crimes against computers from ordinary crimes done through computers.
 
-### Types (GfG)
-| Category | Examples |
+### Types of cyber crime (GfG)
+#### A. Attacks on computer systems and networks
+| Type | Short meaning | Example |
+|---|---|---|
+| Malware attack | Virus, worm, Trojan, ransomware damage or steal | WannaCry encrypts files |
+| DoS / DDoS | Flood a server so real users cannot use it | Botnet floods a bank website |
+| Phishing | Fake mail/site steals passwords | "Your account is locked, click here" |
+| Botnet | Army of infected devices controlled together | Mirai IoT botnet |
+| Exploit | Use a software bug to break in | Unpatched server taken over |
+
+#### B. Internet-facilitated traditional crimes
+| Type | Short meaning |
 |---|---|
-| Attacks on computers/networks | Malware, DoS/DDoS, phishing, botnets, exploits |
-| Network-enabled crimes | Cyber terrorism, extortion, warfare, internet fraud, cyberstalking, financial fraud, cyber espionage |
+| Cyber terrorism | Attacks on infrastructure (power, water) to create fear |
+| Cyber extortion | Ransomware / threats to leak data unless paid |
+| Cyber warfare | State-sponsored attacks on another country |
+| Internet fraud | Online scams, fake shops, lottery scams |
+| Cyberstalking / harassment | Repeated online threats or tracking |
+| Financial fraud | Card fraud, mobile-banking fraud |
+| Corporate espionage | Stealing business secrets |
+
+#### Extra names for "write 8 cyber crimes" (not from GfG)
+- Hacking, identity theft, credit-card fraud, cyberbullying, child pornography, software piracy, online defamation, spamming, email spoofing, salami attack, data diddling, logic bomb.
 
 ### Challenges and impact
-- Low awareness, anonymous attackers, under-reporting, advanced attacks, weak laws and small penalties.
-- **Impact:** money loss, data breach, downtime, reputation damage, lawsuits, fines.
+- **Challenges (GfG):** low awareness, criminal anonymity (VPN/proxy), under-reporting, advanced attack methods, weak enforcement and penalties.
+- **Impact:** money loss, data breach, downtime, reputation damage, legal/compliance fines, loss of customer trust.
 
-### Prevention
-- Strong passwords, updated antivirus, **2FA**, regular updates, avoid public Wi-Fi/use VPN, be careful with email links.
-- **Reporting:** contact local police, keep logs, screenshots, emails and transaction records as evidence. (In Bangladesh — not from GfG — cases go through the police cyber units and the BTRC/ICT Division agencies.)
+### How to prevent cyber crime (steps)
+| # | Step | Why |
+|---|---|---|
+| 1 | Strong, unique passwords | Stops guessing and reuse attacks |
+| 2 | Updated antivirus | Detects malware |
+| 3 | **MFA / 2FA** | Stolen password alone is not enough |
+| 4 | Regular patches and updates | Closes known vulnerabilities |
+| 5 | Encrypted connection on public Wi-Fi (VPN/HTTPS) | Stops sniffing |
+| 6 | Care with email links and attachments | Stops phishing and malware |
+| 7 | Backups (offline) | Recovery from ransomware (not from GfG) |
+| 8 | Awareness training | Humans are the weakest link (not from GfG) |
+| 9 | Firewall + IDS/IPS | Blocks and detects attacks (not from GfG) |
+| 10 | Strong cyber laws and quick reporting | Deterrence (not from GfG) |
+- **Reporting:** contact law enforcement with saved evidence (logs, screenshots, emails, transaction records). GfG examples: FBI IC3 (USA), Europol (EU). In Bangladesh (not from GfG) cases go to police cyber units (CID/CTTC cyber crime units) and are handled under the Cyber Security / Cyber Protection law; BGD e-GOV CIRT handles incidents.
 
 ### Cyber space and cyber threats
-- **Cyber space** = the online world of networks, computers and data (definition not from GfG).
-- Common threats: malware, phishing, ransomware, DDoS, SQL injection, insider threat, IoT, cloud, mobile attacks, third-party risk.
-- **Cyber security important because** it keeps CIA of data, blocks losses and protects trust (GfG).
+- **Cyber space** = the online world of networks, computers, devices and data where people communicate and do business (definition not from GfG).
+- **Cyber security threat (GfG):** an action by an attacker with bad intent to steal data, cause damage or disrupt systems.
+
+#### Top 10 cyber threats (GfG 2025 list) with prevention
+| # | Threat | Prevention |
+|---|---|---|
+| 1 | Phishing | Email filtering, MFA, awareness training |
+| 2 | Social engineering (75%+ of targeted attacks start by email) | Training, Zero Trust, behaviour analytics |
+| 3 | SQL injection | Parameterised queries, WAF, pen testing |
+| 4 | Cloud vulnerabilities | Encryption, identity management, CASB |
+| 5 | IoT attacks | Segment IoT networks, monitoring |
+| 6 | Poor data management | DLP, backups, access control |
+| 7 | DDoS | DDoS detection, IPS, rate limiting |
+| 8 | Ransomware (avg. 21 days downtime) | Offline backups, detection tools |
+| 9 | Mobile device attacks | MDM, endpoint protection, encryption |
+| 10 | Third-party / supply-chain | Vendor assessments, access controls |
+- Also insider threats, zero-day exploits, MITM, password attacks.
+
+### Why is cyber security important?
+- Keeps **CIA** (confidentiality, integrity, availability) of data.
+- Prevents money loss and downtime; protects customer trust and reputation.
+- Needed for laws and regulations (e.g. bank guidelines).
+- Society now runs on digital services (banking, power, health) → attacks hurt everyone.
+
+#### Cyber security measures (answer list)
+- **Technical:** firewall, IDS/IPS, antivirus/EDR, encryption, MFA, patching, backups, WAF, network segmentation, SIEM monitoring.
+- **Organisational:** security policy, least privilege, training, incident-response plan, audits, vendor checks.
+- **Physical:** locked server rooms, CCTV, access cards.
 
 ### Threat, vulnerability, risk, exploit
-| Term | Meaning |
-|---|---|
-| **Threat** | Anything that can cause harm (malware, DDoS, insider, fire) |
-| **Vulnerability** | A **weakness** (bug, weak password, missing patch, open port) |
-| **Exploit** | Code/technique that abuses a vulnerability |
-| **Risk** | Chance a threat uses a vulnerability × damage |
+| Term | Meaning (GfG) | Examples |
+|---|---|---|
+| **Threat** | Any entity, event or condition that can damage systems | Malware, DDoS, insider, fire, flood |
+| **Vulnerability** | A **weakness** in software, hardware, network, OS or process | Buffer overflow, default password, open port, missing patch |
+| **Exploit** | Code/technique that **abuses** a vulnerability | Crafted request, SQLi payload |
+| **Risk** | Chance that a threat exploits a vulnerability **and** the damage | "High risk of data theft" |
 - **Formula (GfG): Risk = Likelihood × Impact.**
-- Risk levels: low, medium, high, critical.
-- Example: outdated web server (vulnerability) + attackers scanning (threat) + crafted request (exploit) = risk of full server control.
+- **Worked example 1:** likelihood 4 (out of 5), impact 5 → risk score **20** = critical. **Worked example 2:** likelihood 2, impact 3 → **6** = low/medium. (Numbers not from GfG; formula is.)
+- Risk levels: **low** (hard to exploit, small impact), **medium**, **high** (easy, big impact), **critical** (public, reliable exploit, severe).
+- **Types of vulnerability (GfG):** software (SQLi, XSS, buffer overflow), configuration (default credentials, open ports), OS (missing updates), network (unencrypted protocols, weak Wi-Fi).
+- **Types of exploit:** remote, local, privilege escalation, web-app, memory-corruption.
+- **Example A:** outdated web server (vulnerability) + attackers scanning (threat) + crafted request (exploit) = risk of full server control.
+- **Example B:** weak password without MFA (vulnerability) + brute-force bot (threat) + automated logins (exploit) = risk of email takeover.
+
+```
+ Threat ---uses---> Exploit ---abuses---> Vulnerability ===> Risk (Likelihood x Impact)
+```
 
 ### Ethical hacking and hat colours
-- Hacking a system **with permission only to find bugs** = **ethical hacking**; the person is a **white-hat hacker** (MCQ).
+- Hacking a system **with permission only to find bugs** = **ethical hacking**; the person is a **white-hat hacker** (MCQ). "Hackers who find bugs and vulnerabilities" = white hat / ethical hackers (bug bounty hunters).
+- Black hat = criminal; grey hat = no permission but no bad intent (details in the Phishing & Hackers topic).
 
 ### Insider risk (bank question)
-- Employees can cause fraud through misuse, weak passwords, phishing clicks. Agree with the statement and justify: many breaches begin with staff mistakes or misuse; controls = least privilege, logging, training, separation of duties (justification not from GfG).
+- Statement: "Employees cause the most risk of fraud and computer compromise." → **Agree (mostly).**
+- Justify: staff already have **access and trust**; mistakes (weak passwords, phishing clicks, misconfiguration) and misuse (fraud, data theft) bypass the firewall; GfG lists **insider threats** (privilege misuse, data leakage, credential sharing) as a main threat type.
+- Controls: least privilege, **separation of duties**, maker-checker in banking, logging and audit, job rotation, mandatory leave, DLP, training, quick revoke on exit (controls not from GfG).
 
 ### Cyber threat intelligence (CTI)
-- A database of current threats with **IoCs** (bad IPs, domains, file hashes), **TTPs**, exploited vulnerabilities and attacker profiles. Corporate use: block known-bad indicators, tune firewall/IDS, prioritise patches (not from GfG; from the bank answer).
+- A database/feed of current threats: **IoCs** (bad IPs, domains, URLs, file hashes), **TTPs** (attacker methods, e.g. MITRE ATT&CK), exploited vulnerabilities and attacker profiles.
+- Corporate use: block known-bad indicators on firewall/proxy/email gateway, feed the SIEM/IDS to raise alerts, prioritise patching of actively exploited CVEs, faster incident response. (Not from GfG; from the bank answer.)
 
-### Cyber ethics and other MCQ facts (not from GfG)
-- **Cyber ethics** = studying moral conduct in the digital world.
+### Cyber ethics
+- **Cyber ethics (GfG)** = moral principles that guide people and organisations in using IT responsibly, legally and respectfully. MCQ: "investigating moral conduct concerning the digital media landscape" = **cyber ethics**.
+| Principle | Example (GfG) |
+|---|---|
+| Privacy | Strong privacy settings on social media |
+| Integrity | Bank transaction records cannot be changed without authorisation |
+| Accountability | Employee actions on the network are logged and audited |
+| Security | Antivirus blocks malware |
+| Access | Accessible websites for people with disabilities |
+| Digital responsibility | Give credit when using others' content |
+- Ethical issues: cyberbullying, digital piracy, privacy violations, identity theft, misinformation.
+- Benefits: trust, data protection, fewer legal risks, better digital citizenship.
+
+### Other MCQ facts (not from GfG)
 - **Copyright** protects original works, intellectual property and software.
-- **Cyberchondria** = excessive health anxiety from online searching.
-- **Bangladesh Bank heist (Feb 2016):** the bank hired **World Informatix Cyber Security** (bank answer).
-- **Banking security measures (essay):** encryption, MFA/OTP, fraud monitoring, firewalls, secure apps, staff training.
+- **Cyberchondria** = excessive health anxiety caused by searching symptoms online.
+- **Bangladesh Bank heist (Feb 2016):** about US$81 million stolen via fake SWIFT messages; the governor engaged **World Informatix Cyber Security** (bank answer) for incident response.
 
-*Source (GfG): Cyber crime, Threat vulnerability risk and exploit, White/Gray/Black hat hackers, Cybersecurity threats — https://www.geeksforgeeks.org/cyber-crime/ , https://www.geeksforgeeks.org/computer-networks/threat-vulnerability-risk-and-exploit/ , https://www.geeksforgeeks.org/computer-networks/what-are-white-hat-gray-hat-and-black-hat-hackers/ , https://www.geeksforgeeks.org/blogs/cybersecurity-threats/. Cyber ethics, copyright, cyberchondria, CTI database, Bangladesh Bank heist firm and insider-risk reasoning are (not from GfG).*
+### Banking security measures (essay outline, not from GfG)
+1. **Strong authentication:** MFA/OTP, biometrics, device binding.
+2. **Encryption:** TLS for all channels, encrypted databases and backups, HSM for card keys.
+3. **Fraud monitoring:** real-time transaction analytics, limits, alerts by SMS.
+4. **Network defence:** firewall, DMZ, IDS/IPS, WAF, segmentation, DDoS protection.
+5. **Secure apps:** secure coding, pen tests, code signing, session timeout.
+6. **People and process:** staff training, maker-checker, least privilege, audit logs, incident response, compliance with Bangladesh Bank ICT guideline.
+
+### Common exam traps & quick MCQ facts
+- Vulnerability = **weakness**; threat = **danger**; exploit = **tool/method**; risk = **probability × impact**.
+- White hat = permission; black hat = criminal; grey hat = in-between.
+- Cyber ethics = moral conduct in digital world.
+- Cyberchondria is about online health searching, not a malware.
+- Insider threat is often the largest risk because insiders bypass perimeter defences.
+- IoC = Indicator of Compromise (hash, IP, domain).
+- DDoS attacks **availability**; data theft attacks **confidentiality**; tampering attacks **integrity**.
+- Botnet = network of infected "zombie" machines.
+- Cyber terrorism targets critical infrastructure to cause fear.
+- Bangladesh Bank heist used the **SWIFT** network (Feb 2016).
+
+### How to answer the previous questions
+- **Bangladesh Bank heist responder** → World Informatix Cyber Security.
+- **Moral conduct in digital media** → cyber ethics (+ principles table).
+- **Hackers who find bugs / hacking only to find bugs** → white-hat (ethical) hacker / ethical hacking.
+- **Reason for cyberchondria** → excessive online searching about health symptoms.
+- **Banking security measures essay** → 6-point outline above.
+- **Types of cyber crime (Bangla)** → two categories + both tables; end with prevention.
+- **Why cyber security, threats, measures** → "Why important" + top-10 threat table + measures list.
+- **What is cybercrime + prevention steps (Bangla)** → definition + prevention table.
+- **What is cyber space + threats / write cyber security threats** → cyber-space definition + top-10 list.
+- **What is vulnerability** → GfG definition + four types + example.
+- **CTI database + corporate use** → CTI section.
+- **8 cyber crimes + 6 ways to stop them** → table A + table B + extra list; 6 ways from the prevention table.
+- **Employees cause most risk – agree?** → insider-risk section (agree + justification + controls).
+
+*Source (GfG): Cyber crime, Threat vulnerability risk and exploit, White/Gray/Black hat hackers, Cybersecurity threats 2025, Cyberethics — https://www.geeksforgeeks.org/cyber-crime/ , https://www.geeksforgeeks.org/computer-networks/threat-vulnerability-risk-and-exploit/ , https://www.geeksforgeeks.org/computer-networks/what-are-white-hat-gray-hat-and-black-hat-hackers/ , https://www.geeksforgeeks.org/blogs/cybersecurity-threats/ , https://www.geeksforgeeks.org/computer-networks/what-is-cyberethics/. Copyright, cyberchondria, CTI database, Bangladesh Bank heist details, Bangladesh reporting bodies, extra crime names, banking-security outline, numeric risk examples and insider controls are (not from GfG).*
 
 **Previous MCQ questions:**
 - **The Bangladesh Bank robbery, also known as the Bangladesh bank cyber heist, was a theft that took place in February 2016. The governor of the central bank engaged ________ to lead the security incident response, vulnerability assessment and remediation.** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 178 (ET: N/A)]*
@@ -1351,49 +1865,169 @@ The two branches separate crimes against computers from ordinary crimes done thr
 
 ## Authentication, 2FA/MFA, Passwords & LDAP (2, 12)
 
-### Authentication vs authorization
-- **Authentication** = "Who are you?" (prove identity). **Authorization** = "What can you do?" (permissions). Access control combines both; **audit** records what happened.
+### What is authentication?
+- **Simple idea:** authentication answers **"Who are you?"** — the system checks that you really are the person you claim to be.
+- **Real-life analogy:** a bank teller asks for your NID card (proof) before giving money. Showing the card = authentication; the teller checking how much you may withdraw = authorization.
+- **Authentication** = prove identity. **Authorization** = "What can you do?" (permissions). **Accounting/Audit** = record what you did. Together = **AAA**.
+
+| Point | Authentication | Authorization |
+|---|---|---|
+| Question | Who are you? | What are you allowed to do? |
+| Comes | First | After authentication |
+| Uses | Password, OTP, fingerprint, certificate | Permissions, roles, ACL |
+| Visible to user? | Yes (login screen) | Mostly no |
+| Example | Login to internet banking | Can view balance but not approve loans |
 
 ```mermaid
 flowchart LR
-    A[User enters password] --> B[Server checks]
-    B --> C[Second factor: OTP / biometric]
-    C --> D[Server validates]
-    D --> E[Access granted]
+    A["User enters password"] --> B["Server checks password"]
+    B --> C["Second factor: OTP or biometric"]
+    C --> D["Server validates"]
+    D --> E["Access granted"]
 ```
 The steps show two-factor login: first a password, then a second proof.
 
-### Three factor types
+### Authentication factors
+#### Three classic factor types (the "globally recognised" categories)
 | Factor | Meaning | Examples |
 |---|---|---|
-| Knowledge | Something you **know** | Password, PIN |
-| Possession | Something you **have** | Phone, token, smart card |
-| Inherence | Something you **are** | Fingerprint, face, iris |
-- Extra factors (GfG 2FA page): **location** and **time**.
-- **2FA** uses exactly two different factors. **MFA** uses two or more.
+| **Knowledge** | Something you **know** | Password, PIN, security question |
+| **Possession** | Something you **have** | Phone (OTP), hardware token, smart card |
+| **Inherence** | Something you **are** | Fingerprint, face, iris, voice |
+#### Five pillars (GfG 2FA page) = the three above + two more
+| Extra factor | Meaning | Example |
+|---|---|---|
+| **Location** | Where you log in from | IP address / GPS must be inside Bangladesh |
+| **Time** | When you log in | Login allowed only 9 am–5 pm |
 
-### How 2FA works (5 steps)
-1. User enters username + password. 2. System asks for the second factor. 3. Server creates a time-limited code (e.g. 6-digit **OTP**, 30–60 seconds). 4. User enters the OTP / uses a key / gives biometric. 5. Server validates and grants access.
-- Bank example: after a money transfer request, the bank sends an **OTP by SMS or email**; without it the transfer fails.
+### Single-factor vs 2FA vs MFA
+| Type | Factors | Example |
+|---|---|---|
+| Single-factor (SFA) | 1 | Password only |
+| **2FA** | Exactly 2 **different** factors | Password + SMS OTP |
+| **MFA** | 2 or more different factors | Password + OTP + fingerprint |
+- **Trap:** password + PIN is **not** 2FA — both are "something you know" (same factor). Two different **categories** are needed.
 
-### 2FA/MFA methods
-- SMS or email OTP, authenticator apps (Google Authenticator), hardware tokens, fingerprint/face/iris, YubiKey, smart cards, FIDO2 keys, push approvals, Windows Hello.
+### How 2FA works (5 steps, GfG)
+1. User enters **username + password** (knowledge).
+2. System asks for the **second factor**.
+3. Server creates a **time-limited code** (6-digit **OTP**, valid 30–60 seconds) or push request.
+4. User enters the OTP / taps the security key / gives a biometric.
+5. Server **validates both factors** and grants access.
+
+#### Worked example — bank transfer with 2FA
+- Rahim logs into the bank app with password `******` (factor 1).
+- He orders a transfer of 20,000 Tk. The bank sends OTP `482915` by SMS to his registered phone (factor 2, possession).
+- He types the OTP within 60 seconds → transfer done. A hacker who stole only the password cannot finish because he does not have Rahim's phone.
+
+#### How a TOTP code is made (authenticator apps, not from GfG)
+```
+ shared secret K (set once by QR code)   +   T = floor(current_unix_time / 30)
+                 \                               /
+                  ----->  HMAC-SHA1(K, T)  ------
+                                |
+                     truncate -> 6-digit code (changes every 30 s)
+```
+- Phone and server both know K and the time, so both compute the same code without sending it over the network.
+
+### 2FA / MFA methods
+| Category | Methods |
+|---|---|
+| Possession | SMS OTP, email OTP, authenticator apps (Google/Microsoft Authenticator, Authy), hardware tokens, push approval |
+| Inherence | Fingerprint, Face ID, iris/retina, voice |
+| Physical tokens | **YubiKey** (USB/NFC), smart cards, **FIDO2** security keys |
+- Real examples (GfG): **Google** (SMS, voice call, Authenticator app, trusted devices), **Apple** (iCloud code on a new device), **Epic Games** (app or email for Fortnite).
 
 ### Advantages and problems
-- **Good:** much safer than password only (Microsoft: blocks 99.9% of automated attacks); defends phishing, password leaks, credential stuffing.
-- **Problems:** SMS can be hijacked (number porting), lost phone/token, longer login, setup effort, email-based reset can bypass 2FA.
-- Real examples: Google, Epic Games, Apple.
-- MCQ: "concurrent two-factor identity verification" in a biometric system (bank answer: facial identity and facial movement).
+- **Good:** much safer than password only (Microsoft: 2FA blocks **99.9%** of automated attacks); defends phishing, password leaks, credential stuffing, brute force.
+- **Problems (GfG):** SMS can be hijacked by **SIM swapping** (number porting); lost/stolen phone; tokens compromised at the manufacturer; email-based account reset can bypass 2FA; slower login; setup effort.
+- Best practices (GfG): don't rely on email resets; prefer app/hardware keys over SMS; use different 2FA methods for different accounts.
+
+### Biometric "concurrent two-factor" (MCQ)
+- "Concurrent two-factor identity verification" in a biometric system checks **two biometric things at the same time** — bank answer: **facial identity and facial movement** (liveness check, e.g. blink/smile so a photo cannot fool it).
+
+### Making online banking more secure without biometrics (strategy answer)
+1. **App-based TOTP or push approval** instead of SMS OTP (stops SIM-swap).
+2. **Hardware token / FIDO2 key** for corporate and high-value users.
+3. **Device binding**: transactions allowed only from a registered device; new device needs extra verification.
+4. **Transaction signing**: OTP tied to the amount and beneficiary account.
+5. **Risk-based / adaptive authentication**: unusual location, time, or amount → step-up check or hold (location + time factors).
+6. **Limits & cooling period** for new beneficiaries; SMS/email alerts for every transaction.
+7. **Strong password policy**, account lockout after failed attempts, CAPTCHA.
+8. **TLS everywhere**, certificate pinning in the app, session timeout.
+9. **Fraud analytics** monitoring and customer awareness against phishing.
+(Strategy list is not from GfG; location/time factors are from GfG.)
+
+### How 2FA and digital signature protect data (Bangla question)
+- **2FA** protects **access**: even if a password leaks, the attacker lacks the second factor → **authentication** strengthened.
+- **Digital signature** protects the **data itself**: sender hashes the data and signs the hash with the private key; receiver verifies with the public key → **integrity, authentication of origin, non-repudiation**.
+- Together: only the right person logs in (2FA) and every document/transaction they send cannot be changed or denied (signature).
 
 ### Passwords
-- A **password** is a special set of characters linked to a user ID (MCQ).
-- Best practice: long, mixed, not reused. **Store a hash of the password, not the password** (GfG salted-hashing search summary: add a random **salt** before hashing).
-- The method used to protect passwords (Bangla question) is **salted hashing** (bank answer): store `salt + Hash(password + salt)`; hashing is one-way, so a stolen database does not reveal passwords.
+- A **password** is a **special set of characters** that the computer associates with a specific user ID (MCQ).
+- Good password: 12+ characters, upper + lower + digits + symbols, not a dictionary word, not reused; change if leaked; use a password manager (not from GfG).
+- Password attacks: brute force, dictionary, credential stuffing, phishing, keylogging, **lookup/rainbow tables** on stolen hashes.
 
-### LDAP
-- **LDAP = Lightweight Directory Access Protocol** (full-form question). It runs on TCP/IP, reads directory data (e.g. Active Directory) and stores usernames/passwords in one central place so many apps can check users. (Details from GfG search summary only.)
+### Salted password hashing (password protection method)
+- **Never store the plain password.** Store a **hash**, and add a **salt** first.
+- **Salt (GfG):** a cryptographically secure **random string** added to the password **before hashing**, stored **alongside** the hash.
+- **Why:** unsalted hashes fall to **lookup-table (rainbow-table) attacks** — the attacker pre-computes hashes of common passwords. With a unique random salt per user, every hash is unique, so tables are useless and two users with the same password get different hashes.
+- Use slow algorithms like **bcrypt** (adds computing cost to each guess) or SHA-512 with salt; salt must be random (not static) and long.
 
-*Source (GfG): Two-factor authentication, Multi-factor authentication, Access control and its types — https://www.geeksforgeeks.org/ethical-hacking/how-does-two-factor-authentication-2fa-work/ , https://www.geeksforgeeks.org/computer-networks/multifactor-authentication/ , https://www.geeksforgeeks.org/ethical-hacking/access-control-and-its-types/. Salted password hashing and LDAP use GfG search summaries only (pages not fetched): https://www.geeksforgeeks.org/what-is-salted-password-hashing/ , https://www.geeksforgeeks.org/lightweight-directory-access-protocol-ldap/*
+#### Worked example (not from GfG)
+| User | Password | Salt | Stored value |
+|---|---|---|---|
+| A | `dhaka123` | `x9Q2` | `x9Q2 : SHA256("dhaka123x9Q2")` |
+| B | `dhaka123` | `L7pe` | `L7pe : SHA256("dhaka123L7pe")` |
+- Same password, different stored hashes. **Login check:** read the salt, compute `hash(entered + salt)`, compare with the stored hash.
+
+```php
+<?php
+// store
+$hash = password_hash($_POST['pass'], PASSWORD_BCRYPT); // bcrypt + random salt inside
+// verify at login
+if (password_verify($_POST['pass'], $hash)) { echo "Login OK"; }
+?>
+```
+- `password_hash` creates a random salt and a bcrypt hash in one string; `password_verify` re-hashes the typed password with that salt and compares. (Code not from GfG.)
+
+### LDAP (Lightweight Directory Access Protocol)
+- **Full form:** **Lightweight Directory Access Protocol.**
+- An Internet protocol on **TCP/IP** used to **access information in directories** — mainly **Active Directory**. Default port **389**, LDAPS **636** (ports not from GfG).
+- **Directory** = hierarchical collection of objects (users, computers, printers) with attributes; like a phone book for the network.
+- **Models (GfG):** Information model (entries with attributes), **Naming model** (tree = **DIT**, each entry has a unique **Distinguished Name, DN**, e.g. `cn=Rahim,ou=IT,dc=bank,dc=com`), Functional model (query, update, authentication operations), Security model (**BIND**).
+- **Operations:** authentication — **BIND/UNBIND**, Abandon; query — Search, Compare; update — Add, Delete, Modify.
+- **Use for authentication:** many apps (email, VPN, Wi-Fi, intranet) ask the one LDAP server to check the username/password → **single central account** (single sign-on style).
+- Advantages: one central data store used by many clients; supports many apps. Disadvantage: poor for relational-database style operations.
+
+### Other authentication methods (quick list, not from GfG)
+- **Certificate-based** (X.509, smart card), **token-based** (JWT, OAuth tokens), **Kerberos** tickets, **biometric**, **passwordless** (FIDO2/passkeys), **SSO**.
+
+### Common exam traps & quick MCQ facts
+- Three factor types: **know / have / are**; GfG adds **location** and **time**.
+- 2FA = two **different** factor categories; password + PIN is still single-factor.
+- OTP = One-Time Password; usually **6 digits**, valid **30–60 s**.
+- Microsoft: 2FA blocks **99.9%** of automated attacks.
+- SIM swapping defeats SMS OTP.
+- Salt is **random**, stored **with** the hash; defeats rainbow tables.
+- Hashing is one-way; encryption is two-way — store passwords **hashed**.
+- LDAP = Lightweight Directory Access Protocol (port 389; LDAPS 636).
+- LDAP BIND = authentication operation; DN = unique entry name.
+- Authentication comes **before** authorization.
+- Password = "special set of characters associated with a user ID".
+
+### How to answer the previous questions
+- **Concurrent two-factor biometric** → facial identity + facial movement (liveness).
+- **Special set of characters with user ID** → password.
+- **Define MFA + list the three categories** → definition + knowledge/possession/inherence table.
+- **How 2FA and digital signature protect data (Bangla)** → the 2FA + digital-signature section.
+- **What is 2FA, describe/define with example; how does 2FA work** → definition, 5-step process, bank worked example, methods.
+- **Secure online banking beyond OTP** → the 9-point strategy.
+- **What is authentication + 2FA short note (Bangla/English)** → authentication definition + authentication vs authorization table + 2FA section.
+- **Full form of LDAP** → Lightweight Directory Access Protocol.
+- **Method used to protect passwords (Bangla)** → salted hashing (bcrypt), with the worked table.
+
+*Source (GfG): Two-factor authentication, Multi-factor authentication, Access control and its types, LDAP, Salted password hashing — https://www.geeksforgeeks.org/ethical-hacking/how-does-two-factor-authentication-2fa-work/ , https://www.geeksforgeeks.org/computer-networks/multifactor-authentication/ , https://www.geeksforgeeks.org/ethical-hacking/access-control-and-its-types/ , https://www.geeksforgeeks.org/lightweight-directory-access-protocol-ldap/ , https://www.geeksforgeeks.org/what-is-salted-password-hashing/. The TOTP diagram, banking strategy list, PHP code, salt table, LDAP ports, password tips and other-methods list are (not from GfG).*
 
 **Previous MCQ questions:**
 - **“Concurrent two-factor identity verification” is a biometric identification system that would requires ________.** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 125 (ET: N/A)]*
