@@ -1771,36 +1771,147 @@ ALTER TABLE Student ADD CONSTRAINT chk_cgpa CHECK (cgpa BETWEEN 0 AND 4);
 
 ### Why normalize?
 - **Normalization** organises a database into smaller, well-structured tables to **reduce redundancy** and **prevent anomalies** (insertion, update and deletion problems) caused by repeated data.
+- GfG calls normal forms "a set of progressive rules (design checkpoints)". Each higher form is stricter, and a higher form automatically satisfies all the lower ones.
 - It is based on **functional dependency**: `X → Y` means knowing the value of `X` tells you the value of `Y`.
+- **Real-life analogy:** a messy notebook where you write a friend's phone number on every page you mention them. If the number changes, you must fix every page — miss one and the notebook "lies". Normalization keeps the number in **one** place (a contacts page) and only refers to it elsewhere.
 
 ```mermaid
 flowchart TD
-    A[1NF: atomic values] --> B[2NF: no partial dependency]
-    B --> C[3NF: no transitive dependency]
-    C --> D[BCNF: every determinant is a key]
+    U["Unnormalized table (repeating groups)"] --> A["1NF: atomic values"]
+    A --> B["2NF: no partial dependency"]
+    B --> C["3NF: no transitive dependency"]
+    C --> D["BCNF: every determinant is a super key"]
+    D --> E4["4NF: no multivalued dependency"]
+    E4 --> F5["5NF: no join dependency"]
 ```
 Each normal form is **stricter** than the one before it — a table in 3NF is automatically in 2NF and 1NF too.
 
+### The three anomalies (the "why" behind normalization)
+Take one un-normalized table `StudentCourse(StudentID, StudentName, CourseID, CourseName, Instructor)`:
+
+| Anomaly | What goes wrong | Example |
+|---|---|---|
+| **Insertion anomaly** | You cannot insert some data without other unrelated data | Cannot add a new course until at least one student enrols |
+| **Update anomaly** | Same fact stored many times; updating one copy leaves the others wrong (inconsistency) | Instructor of CSE101 changes; 50 rows must be updated |
+| **Deletion anomaly** | Deleting one fact accidentally deletes another | Last student of a course leaves → course info is lost too |
+
+- "Repeated data" (redundancy) lives in an **un-normalized / poorly normalized** table; redundancy is the root cause of all three anomalies.
+
 ### Functional dependency
-- `X → Y`: **X is the determinant, Y is the dependent.** For every value of X there is exactly one value of Y.
+- `X → Y`: **X is the determinant, Y is the dependent.** Two rows with the same X value must have the same Y value.
 - Example table `Students(StudentID, StudentName, StudentAge)`: `StudentID → StudentName` and `StudentID → StudentAge` hold, but `StudentName → StudentAge` does **not** (two students can share a name but have different ages).
-- **Partial dependency**: a non-key attribute depends on only **part** of a composite key.
-- **Transitive dependency**: `A → B` and `B → C`, so indirectly `A → C`, where B is not a key.
+
+| StudentID | StudentName | StudentAge |
+|---|---|---|
+| 101 | Rahul | 23 |
+| 102 | Ankit | 22 |
+| 105 | Ankit | 23 |
+- "Ankit" appears with ages 22 and 23 → `StudentName → StudentAge` fails.
+
+#### Types of functional dependency
+| Type | Meaning | Example |
+|---|---|---|
+| **Trivial** | Y is a subset of X, so it always holds | `{E-ID, E-NAME} → E-ID` |
+| **Non-trivial** | Y is not a subset of X | `E-ID → E-NAME` |
+| **Full (fully functional)** | Y depends on the whole of X, not on any proper part | `(StudentID, CourseID) → Grade` |
+| **Partial** | A non-key attribute depends on only **part** of a composite key | `(StudentID, CourseID)` key, but `StudentID → StudentName` |
+| **Transitive** | `A → B` and `B → C`, so indirectly `A → C`, where B is not a key | `EmpID → DeptID → DeptName` |
+| **Multivalued** | `X →→ Y`: one X gives a *set* of Y values independent of other columns | `Student →→ Hobby` (used in 4NF) |
+
+#### Armstrong's axioms (inference rules)
+Used to derive new FDs from given ones. They are **sound** (never produce a wrong FD) and **complete** (can produce every implied FD, i.e. the closure F⁺).
+
+| Rule | Statement |
+|---|---|
+| Reflexivity | If `Y ⊆ X` then `X → Y` (trivial FD) |
+| Augmentation | If `X → Y` then `XZ → YZ` |
+| Transitivity | If `X → Y` and `Y → Z` then `X → Z` |
+| Union (derived) | If `X → Y` and `X → Z` then `X → YZ` |
+| Decomposition (derived) | If `X → YZ` then `X → Y` and `X → Z` |
+| Pseudo-transitivity (derived) | If `X → Y` and `YZ → W` then `XZ → W` |
+| Composition (derived) | If `A → B` and `X → Y` then `AX → BY` |
+
+- So "If A determines both B and C" → `A → BC` (union), and also `A → B`, `A → C` (decomposition).
+- **Not** valid: from `AB → C` you can **not** conclude `A → C` or `B → C`. (Left side cannot be split — a classic "which is not true" option.)
+
+#### Attribute closure X⁺ (to test an FD or find keys)
+Steps:
+1. Start with `S = X`.
+2. For every FD `L → R`, if all of L is inside S, add R to S.
+3. Repeat until nothing new is added. The final S is `X⁺`.
+- `X → Y` is implied **iff** `Y ⊆ X⁺`.
+- X is a **super key** iff `X⁺` = all attributes; a **minimal** such X is a **candidate key**.
+
+**Worked example 1 (GfG):** R(A,B,C,D,E), F = {AB→C, B→D, C→E, D→A}. Find B⁺.
+
+| Closure so far | FD used |
+|---|---|
+| {B} | start |
+| {B, D} | B → D |
+| {B, D, A} | D → A |
+| {B, D, A, C} | AB → C |
+| {A, B, C, D, E} | C → E |
+- B⁺ = all attributes → **B is a candidate key**.
+
+**Worked example 2 (exam question):** R(A,B,C,D,E), F = {A→B, A→C, CD→E, B→D, E→A}. Which FD is **not** implied?
+- `CD⁺` = {C,D} → E → A → B ⇒ {A,B,C,D,E} so `CD → AC` is implied.
+- `BC⁺` = {B,C} → D → (CD) E → A ⇒ all, so `BC → CD` is implied.
+- `AC⁺` = all (A gives B, C; B gives D; CD gives E), so `AC → BC` is implied.
+- `BD⁺` = {B, D} only (no FD starts with B or D alone except B→D) → C is missing, so **`BD → CD` is NOT implied**.
 
 ### The normal forms
 | Form | Rule | Fixes |
 |---|---|---|
-| **1NF** | Every column holds a single, **atomic** (indivisible) value; no repeating groups | Multi-valued cells, e.g. one "Phone Numbers" cell with several numbers |
+| **1NF** | Every column holds a single, **atomic** (indivisible) value; no repeating groups; rows unique; column names distinct | Multi-valued cells, e.g. one "Phone Numbers" cell with several numbers; **composite attribute split into individual attributes** |
 | **2NF** | 1NF + every non-key attribute depends on the **whole** primary key, not part of it | Partial dependency (only relevant when the key is composite) |
 | **3NF** | 2NF + no non-key attribute depends on **another non-key** attribute | Transitive dependency |
-| **BCNF** | For every functional dependency `X → Y`, **X must be a super key** | Stricter version of 3NF; fixes cases 3NF misses |
+| **BCNF** | For every non-trivial functional dependency `X → Y`, **X must be a super key** | Stricter version of 3NF; fixes cases 3NF misses |
+| **4NF** | BCNF + no multivalued dependency | Independent multi-valued facts in one table |
+| **5NF** | 4NF + no join dependency | Table can't be split further without losing information |
 - **BCNF is stricter than 3NF**: every relation in BCNF is in 3NF, but a relation can satisfy 3NF and still break BCNF when a determinant is not a candidate key.
+- Formal 3NF test (not from GfG page, standard textbook): for every FD `X → A`, either X is a super key **or** A is a **prime attribute** (part of some candidate key). BCNF removes the "or A is prime" escape.
+- In practice **3NF** (sometimes BCNF) is considered **adequate** for normal relational database design.
 
-### Worked example
-`StudentCourse(StudentID, CourseID, StudentName, Instructor)` with key `(StudentID, CourseID)`:
+### Worked example — step-by-step normalization
+**Start (un-normalized):**
+
+| StudentID | StudentName | CourseID | Instructor | Phones |
+|---|---|---|---|---|
+| 1 | Rina | C1 | Karim | 017.., 018.. |
+| 1 | Rina | C2 | Hasan | 017.., 018.. |
+| 2 | Tamim | C1 | Karim | 019.. |
+
+**Step 1 → 1NF:** the `Phones` cell has two values. Move phones to `StudentPhone(StudentID, Phone)` (one phone per row). Now every cell is atomic.
+
+**Step 2 → 2NF:** key of `StudentCourse(StudentID, CourseID, StudentName, Instructor)` is `(StudentID, CourseID)`.
 - `StudentID → StudentName` is a **partial** dependency (StudentName depends on only part of the key) → violates 2NF.
 - Fix: split into `Student(StudentID, StudentName)` and `Enrollment(StudentID, CourseID, Instructor)`.
-- If `CourseID → Instructor` (Instructor depends on Course, a non-key attribute) that is a **transitive** dependency → violates 3NF; split Instructor into its own `Course(CourseID, Instructor)` table.
+
+**Step 3 → 3NF:** if `CourseID → Instructor` (Instructor depends on Course, not on the whole enrollment) — move it to its own `Course(CourseID, Instructor)` table. The same idea applies to a classic transitive chain like `Employee(EmpID, DeptID, DeptName)`: `EmpID → DeptID → DeptName` → split into `Employee(EmpID, DeptID)` + `Department(DeptID, DeptName)`.
+
+**Final tables:** `Student(StudentID, StudentName)`, `StudentPhone(StudentID, Phone)`, `Course(CourseID, Instructor)`, `Enrollment(StudentID, CourseID)`.
+
+### "BCNF is stricter than 3NF" — classic example
+`Teaching(Student, Subject, Teacher)` with FDs: `(Student, Subject) → Teacher` and `Teacher → Subject` (each teacher teaches one subject).
+- Candidate keys: `(Student, Subject)` and `(Student, Teacher)`. So Student, Subject and Teacher are all **prime**.
+- `Teacher → Subject`: Teacher is not a super key, but Subject is prime → **3NF holds**.
+- BCNF needs Teacher to be a super key → **BCNF fails**.
+- Fix: decompose into `(Teacher, Subject)` and `(Student, Teacher)`. (Example: not from GfG.)
+
+### 2NF vs 3NF vs BCNF
+| Point | 2NF | 3NF | BCNF |
+|---|---|---|---|
+| Removes | Partial dependency | Transitive dependency | Any FD whose left side is not a super key |
+| Needs composite key to matter? | Yes | No | No |
+| Prerequisite | 1NF | 2NF | 3NF |
+| Always dependency-preserving? | Yes | Yes | Not always |
+
+### Normalization vs denormalization
+| Normalization | Denormalization |
+|---|---|
+| Splits tables, removes redundancy | Merges tables, adds controlled redundancy |
+| Best for OLTP (banking, transactions) | Best for read-heavy reporting / data warehouses |
+| More JOINs, more integrity | Fewer JOINs, faster reads |
 
 ### Advantages and disadvantages of normalization
 | Advantages | Disadvantages |
@@ -1808,9 +1919,40 @@ Each normal form is **stricter** than the one before it — a table in 3NF is au
 | Less redundant data, less storage | More tables → more `JOIN`s needed |
 | Prevents insert/update/delete anomalies | Complex queries can run slower |
 | Easier, safer updates (change data in one place only) | Over-normalizing can hurt performance on read-heavy systems |
+| Better consistency and integrity; easier schema change | Harder to manage very large schemas |
 - **Normalization** suits transactional systems (banking); **denormalization** (deliberately allowing some redundancy) suits read-heavy reporting/data-warehouse systems for speed.
 
-*Source (GfG): Normal Forms in DBMS, Functional Dependency in DBMS — https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/ , https://www.geeksforgeeks.org/dbms/what-is-functional-dependency-in-dbms/*
+### Common exam traps & quick MCQ facts
+- Order: **1NF → 2NF → 3NF → BCNF → 4NF → 5NF**; BCNF is also called **3.5NF**.
+- Partial dependency removed by **2NF**; transitive dependency removed by **3NF**; multivalued by **4NF**; join dependency by **5NF**.
+- "All determinants are candidate keys" = **BCNF**.
+- Composite / multi-valued attribute broken into atomic values = **1NF**.
+- 3NF is "based on" **transitive dependency**; 2NF on **full functional dependency**.
+- A table with a **single-column primary key** that is in 1NF is automatically in **2NF**.
+- Normalization is based on **functional dependency** (used in 2NF, 3NF and BCNF).
+- `AB → C` does **not** imply `A → C`; but `A → BC` **does** imply `A → B` and `A → C`.
+- Trivial FD: right side ⊆ left side.
+- Armstrong's axioms: reflexivity, augmentation, transitivity — sound and complete.
+- 3NF decomposition is always lossless **and** dependency-preserving; BCNF is lossless but may lose dependencies.
+- Logical database design output = the **logical schema** (relations/tables); normalization is applied at the logical design step.
+- Normalization reduces redundancy; it does **not** speed up every query (more joins).
+
+### How to answer the previous questions
+- **"What is normalization / why needed / purpose?"** → definition + three anomalies table + benefits list; mention 1NF–BCNF briefly.
+- **"Types of normalization"** → list 1NF, 2NF, 3NF, BCNF, 4NF, 5NF with one-line rule each (normal forms table).
+- **"Explain 1NF and 2NF / 2NF vs 3NF with examples"** → use the StudentCourse step-by-step example; give the 2NF vs 3NF table.
+- **"Write shortly about 3NF"** → 2NF + no transitive dependency; Employee/Department example.
+- **"BCNF is stricter than 3NF"** → definitions + Teaching(Student, Subject, Teacher) example.
+- **Which NF removes partial / transitive dependency? determinants are candidate keys?** → 2NF / 3NF / BCNF.
+- **"A determines B and C, then…"** → `A → BC`, `A → B`, `A → C` (union/decomposition).
+- **"Which FD is not implied?" / "Write Yes or No for each FD" on R(A,B,C,D,E)** → compute the left side's closure for each option; if right side ⊆ closure → Yes, else No (see worked example 2).
+- **"Table violates which NF?"** → check atomic values (1NF), partial dependency on composite key (2NF), non-key → non-key (3NF), non-super-key determinant (BCNF).
+- **"Repeated data exist at…"** → un-normalized / poorly normalized tables; redundancy causes anomalies.
+- **"Remove inconsistency / partial dependency — which technique?"** → normalization (2NF for partial dependency).
+- **"Explain composite key with normalization"** → composite key = key of 2+ columns, e.g. (StudentID, CourseID); 2NF is about partial dependency on such a key.
+- **Bank schema / ER + normalize** → identify FDs, find candidate keys with closure, decompose to 3NF, then draw tables/ER.
+
+*Source (GfG): Normal Forms in DBMS, Functional Dependency in DBMS, Armstrong's Axioms in Functional Dependency, Finding Attribute Closure and Candidate Keys — https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/ , https://www.geeksforgeeks.org/dbms/what-is-functional-dependency-in-dbms/ , https://www.geeksforgeeks.org/dbms/armstrongs-axioms-in-functional-dependency-in-dbms/ , https://www.geeksforgeeks.org/dbms/finding-attribute-closure-and-candidate-keys-using-functional-dependencies/*
 
 **Previous MCQ questions:**
 - **Which statement is not true for functional dependency?** *[Coaching Exam: BB AD (ICT) EXAM TWO]*
@@ -1862,57 +2004,159 @@ Each normal form is **stricter** than the one before it — a table in 3NF is au
 ### What is a transaction?
 - A **transaction** is a group of database operations treated as **one single unit of work** — either **all** of them succeed, or **none** of them take effect.
 - Classic example: transferring money — deduct from Account A, add to Account B — both steps must happen together.
+- **Analogy:** buying from a shop — you pay **and** you get the item. If the shop takes your money but gives no item, the deal is broken. A transaction makes sure the "deal" is complete or cancelled.
+- Basic operations inside a transaction: **Read(X)** (bring X from disk to memory buffer), **Write(X)** (write the changed X back), then **Commit** or **Rollback (Abort)**.
 
+**Example — transfer 100 Tk from A to B:**
+```
+T1:
+1. Read(A)          -- A = 500
+2. A := A - 100     -- A = 400
+3. Write(A)
+4. Read(B)          -- B = 200
+5. B := B + 100     -- B = 300
+6. Write(B)
+7. Commit
+```
+- Total before = 500 + 200 = 700; total after = 400 + 300 = 700 → consistent.
+- If power fails after step 3, A has lost 100 but B never got it → atomicity says **roll back** step 3.
+
+### Transaction states
 ```mermaid
 flowchart LR
-    A[Active] --> B[Partially Committed]
-    B --> C[Committed]
-    A --> D[Failed]
+    A["Active"] --> B["Partially Committed"]
+    B --> C["Committed"]
+    A --> D["Failed"]
     B --> D
-    D --> E[Aborted]
-    C --> F[Terminated]
+    D --> E["Aborted"]
+    C --> F["Terminated"]
     E --> F
 ```
 
-### ACID properties
-| Property | Meaning |
-|---|---|
-| **Atomicity** | All-or-nothing — if any step fails, everything already done is rolled back |
-| **Consistency** | The database moves from one **valid** state to another valid state; all constraints (keys, etc.) still hold |
-| **Isolation** | Concurrent transactions do not see each other's **unfinished** work |
-| **Durability** | Once **committed**, changes survive even a crash right afterwards |
-- Who is responsible: Atomicity → Transaction Manager; Consistency → the application/programmer; Isolation → Concurrency Control Manager; Durability → Recovery system.
-- Isolation problems it prevents: **dirty read** (reading uncommitted data), **non-repeatable read** (data changes between two reads in the same transaction), **phantom read** (new rows appear during the transaction).
-
-### Transaction states
 | State | Meaning |
 |---|---|
-| **Active** | Executing; reads/writes happen, kept in a buffer |
-| **Partially Committed** | All operations done, but not yet permanently saved |
-| **Committed** | Saved to the database **permanently** |
-| **Failed** | An error stopped it; recovery system steps in |
-| **Aborted** | Rolled back to its state before it began, or restarted |
+| **Active** | First state; executing; reads/writes happen, kept in a memory buffer |
+| **Partially Committed** | All operations done (last statement executed), but changes still only in main memory, not yet permanently saved |
+| **Committed** | All operations + Commit succeeded; saved to the database **permanently** |
+| **Failed** | An error stopped normal execution; recovery system steps in |
+| **Aborted** | Rolled back to its state before it began; then either **restarted** or **killed** |
 | **Terminated** | The final state — either committed or aborted, nothing more to do |
+- "A transaction that completes its execution successfully is said to be **committed**."
+- "How many states/process?" → **6 states** in GfG's list (Active, Partially Committed, Committed, Failed, Aborted, Terminated). Many textbooks list 5 (without Terminated).
 
-### Rollback / Roll forward / Commit
-- **COMMIT** saves all changes of the current transaction permanently.
-- **ROLLBACK** undoes all changes of the current transaction, restoring the previous state.
-- **Roll forward** (used in recovery) **re-applies** the changes of a transaction that had already committed, from the log, after a crash.
+### ACID properties
+| Property | Meaning | Who is responsible (GfG) |
+|---|---|---|
+| **Atomicity** | All-or-nothing — if any step fails, everything already done is rolled back | Transaction Manager |
+| **Consistency** | The database moves from one **valid** state to another valid state; all constraints (keys, etc.) still hold | Application programmer |
+| **Isolation** | Concurrent transactions do not see each other's **unfinished** work; result is as if they ran one by one | Concurrency Control Manager |
+| **Durability** | Once **committed**, changes survive even a crash right afterwards (stored in non-volatile memory) | Recovery Manager |
+
+Explanation with the bank example:
+- **Atomicity** — "A transferred but B never received" is exactly what atomicity prevents (rollback the debit).
+- **Consistency** — sum of A + B stays 700; a rule like "balance ≥ 0" or a foreign key must never be broken.
+- **Isolation** — while T moves 50 Tk from X (500→450) to Y (500→550), another transaction T'' reading X + Y must not see 450 + 500 = 950 (a half-done value).
+- **Durability** — after the "Transfer successful" message, a crash must not undo it; the log is used to redo it.
+
+Isolation problems it prevents: **dirty read** (reading uncommitted data), **non-repeatable read** (data changes between two reads in the same transaction), **phantom read** (new rows appear during the transaction).
+
+### Concurrency problems (what goes wrong without control)
+| Problem | What happens |
+|---|---|
+| **Lost update** | T1 and T2 both read X = 100; T1 writes 150, T2 writes 80 — T1's update is overwritten (lost) |
+| **Dirty read / temporary update** | T2 reads a value written by T1, then T1 fails and rolls back — T2 used a value that never "existed" |
+| **Incorrect summary** | One transaction sums many rows while another is updating them — the total is wrong |
+| **Unrepeatable read** | T1 reads X twice and gets different values because T2 updated X in between |
+| **Phantom read** | T1 runs the same query twice and new rows (inserted by T2) appear |
+
+### Isolation levels (SQL standard)
+| Isolation level | Dirty read | Non-repeatable read | Phantom read |
+|---|---|---|---|
+| Read Uncommitted | Allowed | Allowed | Allowed |
+| Read Committed | Prevented | Allowed | Allowed |
+| Repeatable Read | Prevented | Prevented | Allowed |
+| Serializable | Prevented | Prevented | Prevented |
+- Higher level = more consistency but less concurrency (slower). Serializable = as if each transaction ran alone.
+- In Oracle, `SET TRANSACTION` is used at the start of a transaction to set it **READ ONLY** or **READ WRITE**, set its **isolation level** (`SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;`), or assign a rollback segment (not from GfG).
+
+### Ending a transaction: COMMIT, ROLLBACK, SAVEPOINT, roll forward
+```sql
+START TRANSACTION;               -- or BEGIN; Oracle starts one implicitly
+UPDATE account SET bal = bal - 100 WHERE id = 'A';
+SAVEPOINT s1;                    -- a bookmark inside the transaction
+UPDATE account SET bal = bal + 100 WHERE id = 'B';
+ROLLBACK TO s1;                  -- undo only the work after s1
+COMMIT;                          -- make the remaining work permanent
+```
+| Statement | Function |
+|---|---|
+| **COMMIT** | Ends the transaction and saves all its changes **permanently** |
+| **ROLLBACK** | Ends the transaction and **undoes** all its changes → database goes back to the **last committed state** |
+| **SAVEPOINT name** | Marks a point so you can do a partial `ROLLBACK TO name` (does not end the transaction) |
+- **COMMIT** and **ROLLBACK** are the two SQL statements that end a transaction (TCL commands).
+- **Roll back** = undo (use the "before" images in the log). **Roll forward** = redo: after a crash, the recovery system **re-applies** the logged changes of transactions that had already committed, so durability is kept.
+- A **committed** transaction can **not** be rolled back with ROLLBACK. To reverse it you run a new **compensating transaction** (or use features such as Oracle Flashback) (not from GfG).
+- In Oracle Forms, the packaged procedure that makes form data permanent in the database is **COMMIT_FORM** (not from GfG).
+
+### Types of failure (why recovery is needed)
+| Failure | Example |
+|---|---|
+| Transaction failure | Logical error (divide by zero, constraint violation) or system error (deadlock victim) |
+| System crash | Power cut, OS crash — main memory lost, disk safe |
+| Disk (media) failure | Head crash, disk corruption — data on disk lost; needs backup |
 
 ### Concurrency control & locking
-- Multiple transactions running **at the same time** can conflict; **concurrency control** stops that from corrupting data.
-- **Shared lock (S)** — read-only, several transactions can hold it together. **Exclusive lock (X)** — read+write, only one transaction may hold it, and no other lock (shared or exclusive) can coexist with it.
+- Multiple transactions running **at the same time** can conflict; **concurrency control** (handled by the **concurrency control manager / lock manager**) stops that from corrupting data and keeps the schedule **serializable**.
+- **Shared lock (S)** — read-only lock, several transactions can hold it together. **Exclusive lock (X)** — read+write lock, only one transaction may hold it, and **no other lock** (shared or exclusive) can coexist with it. So the lock that "locks the item from access of any type" is the **exclusive lock**.
+
 | Requested | Shared held | Exclusive held |
 |---|---|---|
 | Shared | OK | Wait |
 | Exclusive | Wait | Wait |
-- **Two-Phase Locking (2PL)**: a **Growing phase** (only acquire locks, never release) followed by a **Shrinking phase** (only release locks, never acquire) — guarantees safe, serializable schedules.
-- **Strict 2PL**: exclusive locks are held until the transaction **commits**, avoiding cascading rollbacks.
+
+#### Lock-based protocols
+| Protocol | Idea |
+|---|---|
+| Simplistic | Lock before each operation, unlock after; does not stop deadlocks |
+| Pre-claiming | Ask for **all** locks before starting; if all granted run, else wait — avoids deadlock, lowers concurrency |
+| **Two-Phase Locking (2PL)** | **Growing phase** (only acquire locks, never release) then **Shrinking phase** (only release, never acquire) — guarantees **conflict-serializable** schedules |
+| **Strict 2PL** | 2PL + all **exclusive** locks held until the transaction **commits/aborts** → avoids **cascading rollbacks** |
+| **Rigorous 2PL** | 2PL + **all** locks (S and X) held until commit |
+| Conservative 2PL | Like pre-claiming: take all locks at the start → deadlock-free |
+- Problems of locking: **deadlock** (circular wait) and **starvation** (a transaction waiting for an X-lock keeps losing to new S-lock requests).
+- Other techniques: **timestamp ordering**, **optimistic (validation)**, **multiversion (MVCC)** — see the Group B deadlock/timestamp topic.
 
 ### Deadlock (brief)
 - A **deadlock** happens when transactions wait for each other's locks in a **cycle**, e.g. T1 holds X and wants Y, while T2 holds Y and wants X — both wait forever. (See the Group B "Deadlock" topic for detection/prevention.)
+- Prevention in a database: lock all items in a fixed order; pre-claim locks; use **wait-die / wound-wait** timestamps; use lock **timeouts**; keep transactions short. Detection: build a **wait-for graph**; a cycle = deadlock → abort a **victim** and roll it back.
 
-*Source (GfG): ACID Properties in DBMS, Transaction States in DBMS, Lock Based Concurrency Control Protocol in DBMS — https://www.geeksforgeeks.org/dbms/acid-properties-in-dbms/ , https://www.geeksforgeeks.org/dbms/transaction-states-in-dbms/ , https://www.geeksforgeeks.org/dbms/lock-based-concurrency-control-protocol-in-dbms/*
+### Common exam traps & quick MCQ facts
+- ACID = **Atomicity, Consistency, Isolation, Durability**. "Concurrency", "Deadlock", "Integrity" are **not** ACID letters.
+- **D** in ACID = **Durability** — committed changes persist after system failure.
+- "Guaranteed to complete or never started" = **Atomicity**.
+- "A to B transfer but not received by B" = violation of **Atomicity**.
+- What makes transactions processed reliably = **ACID properties**.
+- **ROLLBACK** restores the database to the **last committed state**; it undoes changes of the **current (uncommitted) transaction**.
+- Exclusive lock = **write lock**, blocks all other access; shared lock = **read lock**, allows only reads.
+- Strict 2PL: exclusive locks released **only after commit/abort**.
+- 2PL guarantees serializability but **not** freedom from deadlock.
+- Read Uncommitted is the only level that allows **dirty reads**; Serializable is the **highest** level.
+- Consistency is the job of the **programmer**; atomicity → transaction manager; isolation → concurrency-control manager; durability → recovery manager.
+- Locking = the technology used to **prevent logical contradictions** when many transactions update the same data.
+
+### How to answer the previous questions
+- **"Explain / describe ACID properties" (most frequent)** → define each with the bank-transfer example, plus the responsibility table; end with "together they ensure reliability and integrity".
+- **"ACID-based case study"** → map each failure in the case to the property it breaks (half transfer → atomicity, negative balance → consistency, two tellers see half values → isolation, lost after crash → durability).
+- **"What is a transaction? / how many processes or states?"** → definition + Read/Write/Commit + state diagram with 6 states.
+- **"Rollback and roll forward"** → rollback = undo uncommitted work using before-images; roll forward = redo committed work from log after crash.
+- **"SQL statements that end a transaction"** → COMMIT and ROLLBACK with functions (+ SAVEPOINT as helper).
+- **MCQs on lock types / 2PL / strict 2PL / shared lock** → use the lock table and protocol table.
+- **"Which component controls simultaneous transactions?"** → concurrency control manager (lock manager).
+- **"Can you rollback a committed transaction?"** → no; only by a compensating transaction or flashback/backup restore.
+- **"Failure to a system"** → transaction failure, system crash, disk failure.
+- **"When does deadlock occur and how to prevent it?"** → circular wait on locks; prevention list above.
+
+*Source (GfG): ACID Properties in DBMS, Transaction States in DBMS, Lock Based Concurrency Control Protocol in DBMS, Transaction Isolation Levels in DBMS, Concurrency problems in DBMS Transactions — https://www.geeksforgeeks.org/dbms/acid-properties-in-dbms/ , https://www.geeksforgeeks.org/dbms/transaction-states-in-dbms/ , https://www.geeksforgeeks.org/dbms/lock-based-concurrency-control-protocol-in-dbms/ , https://www.geeksforgeeks.org/dbms/transaction-isolation-levels-dbms/ , https://www.geeksforgeeks.org/dbms/concurrency-problems-in-dbms-transactions/*
 
 **Previous MCQ questions:**
 - **A transaction for which all committed changes are permanent is called ________** *[Bangladesh Bank Assistant Programmer 2011 compact it 273 (ET: N/A)]*
@@ -1958,57 +2202,154 @@ flowchart LR
 ## Relational Model & Relational Algebra (18, 3)
 
 ### The relational model
-- Data is organised into **relations** (tables): rows = **tuples**, columns = **attributes**.
+- Proposed by **E. F. Codd (1970)**. Data is organised into **relations** (tables): rows = **tuples**, columns = **attributes**.
 - A **relation schema** names the relation and lists its attributes, e.g. `STUDENT(ROLL_NO, NAME, AGE)`.
+- It is based on **set theory** and **predicate logic** — a relation is a *set* of tuples, so (in theory) there are no duplicate rows and row order does not matter.
+- **Analogy:** an Excel sheet with strict rules — every column has a fixed type, every cell has one value, and one column (the key) never repeats.
 
 ```mermaid
 flowchart LR
-    A[Relation Schema: structure] --> B[Relation Instance: actual rows now]
-    B --> C[Tuple: one row]
-    B --> D[Attribute: one column]
+    A["Relation Schema: structure"] --> B["Relation Instance: actual rows now"]
+    B --> C["Tuple: one row"]
+    B --> D["Attribute: one column"]
 ```
 
 ### Key terminology
 | Term | Meaning |
 |---|---|
-| **Tuple** | A single row — one record |
-| **Attribute** | A column — one field |
-| **Domain** | The set of legal values an attribute may take |
-| **Degree** | Number of **attributes (columns)** in a relation |
+| **Relation** | A table |
+| **Tuple** | A single row — one record (represents one entity instance) |
+| **Attribute / field** | A column — one property of the entity |
+| **Domain** | The set of legal (atomic) values an attribute may take, e.g. Age ∈ 0–150 |
+| **Degree (arity)** | Number of **attributes (columns)** in a relation |
 | **Cardinality** | Number of **tuples (rows)** in a relation |
+| **Relation Schema** | Name + attribute list (the design; changes rarely) |
 | **Relation Instance** | The actual data in the table **right now** — changes over time |
 | **NULL** | An unknown or unavailable value |
 
+Example `STUDENT`:
+
+| ROLL_NO | NAME | ADDRESS | AGE |
+|---|---|---|---|
+| 1 | Ram | Delhi | 18 |
+| 2 | Ramesh | Gurgaon | 18 |
+| 3 | Sujit | Rohtak | 20 |
+- Degree = **4**, cardinality = **3**. `(1, Ram, Delhi, 18)` is one tuple.
+
+#### Properties of a relation (true for every tuple/table)
+- Each cell holds one **atomic** value.
+- Each tuple is **unique** (no two rows fully identical).
+- Order of rows and order of columns does **not** matter.
+- Each attribute has a distinct name; all values in a column come from the same domain.
+
 ### Constraints
-- **Domain constraint**: every attribute value must come from its defined domain/type.
+- **Domain constraint**: every attribute value must be atomic and come from its defined domain/type (INT, CHAR, DATE, MONEY…). E.g. an attribute `interest NUMBER(5,2)` can hold at most 5 digits with 2 after the decimal point (999.99) (not from GfG).
 - **Key/entity integrity**: the primary key must be **unique** and **never NULL**.
 - **Referential integrity**: a foreign key must match an existing primary key value (or be NULL).
+- Keys used: primary, candidate, super, foreign, composite (see the Keys topic).
+- If attribute A has distinct values **but contains NULL**, A can **not** be the primary key (PK forbids NULL). Also, from one instance alone you can never prove a key — keys come from the schema's rules, not from sample data.
+
+### Codd's rules (selected)
+- Rule 1 (information rule): all information is stored as values in **tables**.
+- Rule 2 (guaranteed access): every value is reachable by **table name + primary key + column name**.
+- Rule 5: the RDBMS must have a comprehensive language (SQL) for all queries.
+- Codd gave **12 rules (13 counting Rule 0)** in total (not from GfG).
 
 ### Relational algebra — the six basic operators
-| Operator | Symbol | Job |
-|---|---|---|
-| Selection | σ (sigma) | Pick **rows** matching a condition |
-| Projection | π (pi) | Pick **columns**; removes duplicate rows by default |
-| Union | ∪ | Combine rows of two **union-compatible** relations (same columns/types) |
-| Set Difference | − | Rows in the first relation but **not** in the second |
-| Cartesian Product | × | Pair **every** row of one relation with **every** row of the other |
-| Rename | ρ (rho) | Give a relation or attribute a new name |
-- **Union-compatible** means both relations have the same number of columns with matching types.
-- **Cartesian product** of a 3-row and a 4-row relation gives **3 × 4 = 12 rows**.
+Relational algebra is a **procedural** query language: a set of operations that take **one or two relations as input and return a relation as output** (closure property). SQL is built on it.
+
+| Operator | Symbol | Unary / Binary | Job |
+|---|---|---|---|
+| Selection | σ (sigma) | Unary | Pick **rows** matching a condition |
+| Projection | π (pi) | Unary | Pick **columns**; removes duplicate rows by default |
+| Rename | ρ (rho) | Unary | Give a relation or attribute a new name |
+| Union | ∪ | Binary | Combine rows of two **union-compatible** relations (same columns/types) |
+| Set Difference | − | Binary | Rows in the first relation but **not** in the second |
+| Cartesian Product | × | Binary | Pair **every** row of one relation with **every** row of the other |
+- **Unary** = works on one relation (σ, π, ρ). Everything else (∪, −, ×, ∩, ⋈, ÷) is **binary** — so "which is not unary?" → Union / Join / Product / Difference.
+- **Union-compatible** means both relations have the same number of columns with matching types (domains).
+- **Cartesian product** of an m-row and an n-row relation gives **m × n rows**, and degree = degree(R) + degree(S). 3-row × 4-row = **12 rows**; R(A,B) × S(C,D) has 4 columns.
+- Union, intersection and difference come from **set theory** — "SET concept is used in relational algebra (and SQL)".
 
 ### Derived operators
-- **Intersection (∩)**: rows common to both relations.
-- **Join**: combines related rows from two relations based on a matching condition — includes **equi-join** (equality match), **natural join** (auto-matches same-named columns, keeps the shared column once), and the outer joins (left/right/full).
+- **Intersection (∩)**: rows common to both relations. `R ∩ S = R − (R − S)`.
+- **Join (⋈)**: combines related rows from two relations based on a matching condition — includes **conditional (theta) join**, **equi-join** (equality match), **natural join** (auto-matches same-named columns, keeps the shared column once), and the outer joins (left/right/full, unmatched side filled with NULL). Join = σ applied on ×.
 - **Division (÷)**: used for "for all" style queries — e.g. find students enrolled in **every** course in a given course list.
 
-### Relational calculus
-- A **non-procedural** alternative to relational algebra: it states **what** result is wanted, not the step-by-step **how**.
-- Two forms: **Tuple Relational Calculus (TRC)** and **Domain Relational Calculus (DRC)**.
-
-### Worked example (Selection & Projection)
-Given `R(A,B,C)` with rows (1,2,4),(2,2,3),(3,2,3),(4,3,4):
+### Worked examples
+**1. Selection & Projection.** Given `R(A,B,C)` with rows (1,2,4),(2,2,3),(3,2,3),(4,3,4):
 - `σ(C>3)(R)` keeps only rows where C>3 → (1,2,4) and (4,3,4).
-- `π(B,C)(R)` keeps only columns B,C, dropping duplicates → (2,4),(2,3),(3,4).
+- `π(B,C)(R)` keeps only columns B,C, dropping duplicates → (2,4),(2,3),(3,4). (Row (2,3) appeared twice but is kept once.)
+
+**2. Set operations.** FRENCH = {Ram, Mohan, Vivek, Geeta}, GERMAN = {Vivek, Geeta, Shyam, Rohan}:
+
+| Expression | Result |
+|---|---|
+| FRENCH ∪ GERMAN | Ram, Mohan, Vivek, Geeta, Shyam, Rohan |
+| FRENCH − GERMAN | Ram, Mohan |
+| FRENCH ∩ GERMAN | Vivek, Geeta |
+
+**3. Cartesian product.** A has 3 rows (Ram, Sona, Kim), B has 2 rows (1-DS, 2-DBMS) → A × B has 3 × 2 = **6 rows** and all 5 columns (Name, Age, Sex, ID, Course).
+
+**4. Division.** Student_Course = {(101,C1),(101,C2),(102,C1),(103,C1),(103,C2)}, Course = {C1, C2} → Student_Course ÷ Course = **{101, 103}** (they took all courses).
+
+**5. Rename.** `ρ(D/B)(R)` renames column B to D.
+
+**6. Writing a query.** "Names of students older than 18": `π NAME (σ AGE > 18 (STUDENT))` → SQL `SELECT DISTINCT NAME FROM STUDENT WHERE AGE > 18;` → Sujit.
+
+### Relational algebra vs relational calculus
+| Relational algebra | Relational calculus |
+|---|---|
+| **Procedural** — says **how** (sequence of operations) | **Non-procedural** — says **what** result is wanted |
+| Operators σ, π, ∪, −, ×, ρ | Formulas with variables and ∃, ∀ |
+| Basis of query execution plans | Basis of SQL's declarative style |
+- Two forms of calculus: **Tuple Relational Calculus (TRC)** — variables range over tuples, e.g. `{t | t ∈ STUDENT ∧ t.AGE > 18}`; **Domain Relational Calculus (DRC)** — variables range over attribute values.
+- Both are **relationally complete** — equal power to relational algebra (not from GfG).
+
+### Types of relations / relationships (written question)
+- **Relationship types between tables:** one-to-one (1:1, Person–Passport), one-to-many (1:N, Department–Employee), many-to-many (M:N, Student–Course, needs a junction table).
+- **Kinds of relations (tables):** base relation (stored table), **view** (virtual/derived relation), temporary/intermediate result relation, snapshot (materialized view) (not from GfG).
+
+### Relational model vs other data models
+| Model | Structure | Note |
+|---|---|---|
+| Flat file | One single table/file | Simple; useful for small, single-table data like a contact list |
+| Hierarchical | Tree (parent–child) | Only 1:N; e.g. IBM IMS |
+| Network | Graph of records (owner–member sets) | Supports M:N, but complex pointers |
+| **Relational** | Tables + keys | Simple, flexible, SQL, data independence |
+
+### Advantages and disadvantages of the relational model
+| Advantages | Disadvantages |
+|---|---|
+| Simple, user-friendly tabular design | Performance degrades on very large databases |
+| Flexible structure; easy to add tables/columns | Struggles with hierarchical/complex nested data |
+| Data integrity through keys and constraints | Normalization creates many tables and complex joins |
+| Logical and physical data independence | Needs powerful hardware for big workloads |
+| Powerful standard query language (SQL), secure | Object/multimedia data fits poorly (not from GfG) |
+
+### Common exam traps & quick MCQ facts
+- **Tuple = row**, **attribute = column = field**, **relation = table**, **domain = set of possible values**.
+- **Degree = number of columns**; **cardinality = number of rows**.
+- `−` (set difference) finds tuples in one relation but not the other.
+- Union needs **union-compatible** ("similarly structured") relations.
+- Cartesian product produces a relation having attributes of **both** R1 and R2; rows = m × n.
+- Relational algebra = **procedural** language; relational calculus = **non-procedural**.
+- Unary operators: **σ, π, ρ** only.
+- Projection removes **duplicates**; selection never changes the number of columns.
+- Primary key cannot be NULL; a foreign key may be NULL.
+- Relational model was proposed by **E. F. Codd** at IBM in 1970.
+- An **entity** is a real-world object (student, customer, bank account) — not an attribute (name, age).
+
+### How to answer the previous questions
+- **Definition MCQs (tuple, field, row, domain, degree, entity)** → use the terminology table.
+- **Operator MCQs (difference, union, product, "set of operations returning a relation", SET concept)** → relational algebra table; "operations that take relations and return a relation" = **relational algebra**.
+- **Cartesian product row count** → m × n (3 × 4 = 12).
+- **"Which is not unary?"** → anything other than σ, π, ρ (e.g. Union, Join).
+- **NULL in distinct A** → A cannot be primary key; keys can't be concluded from an instance.
+- **"What is the degree of relation?"** → number of attributes, with STUDENT example (degree 4).
+- **"Types of relations"** → 1:1, 1:N, M:N with examples (+ base table vs view).
+- **"Relational model — advantages/disadvantages compared to others"** → definition + comparison table with hierarchical/network/flat file + pros/cons table.
+- **"Flat file DB most useful for"** → small, simple, single-table data.
 
 *Source (GfG): Relational Model in DBMS, Introduction to Relational Algebra in DBMS — https://www.geeksforgeeks.org/dbms/relational-model-in-dbms/ , https://www.geeksforgeeks.org/dbms/introduction-of-relational-algebra-in-dbms/*
 
@@ -2041,17 +2382,54 @@ Given `R(A,B,C)` with rows (1,2,4),(2,2,3),(3,2,3),(4,3,4):
 
 ### What is an index?
 - An **index** is a data structure that speeds up finding rows, the same way a book's index helps find a topic without reading every page — without it, the DBMS must scan the whole table (a **full table scan**).
-- Cost: an index **speeds up reads**, but **slows down writes** slightly (the index itself must be updated too) and uses extra storage.
+- An index stores **copies of the search-key column values** plus **pointers** to the actual rows (record or block address).
+
+| Search key | Data reference (pointer) |
+|---|---|
+| 101 | block 7, row 2 |
+| 102 | block 3, row 5 |
+- Cost: an index **speeds up reads** (`SELECT`, `WHERE`, `JOIN`, `ORDER BY`), but **slows down writes** slightly (the index itself must be updated too) and uses extra storage.
 
 ```mermaid
 flowchart TD
-    A[Root node: keys only] --> B[Internal node: keys only]
-    A --> C[Internal node: keys only]
-    B --> D[Leaf: data + next-leaf pointer]
-    B --> E[Leaf: data + next-leaf pointer]
-    C --> F[Leaf: data + next-leaf pointer]
+    A["Root node: keys only"] --> B["Internal node: keys only"]
+    A --> C["Internal node: keys only"]
+    B --> D["Leaf: data + next-leaf pointer"]
+    B --> E["Leaf: data + next-leaf pointer"]
+    C --> F["Leaf: data + next-leaf pointer"]
 ```
 B+ Trees keep all actual data in the **leaves**, which are linked together for fast range scans.
+
+### How an index improves query performance
+1. Without an index: `SELECT * FROM emp WHERE emp_id = 5000;` on 1,000,000 rows → read every block (≈ n comparisons).
+2. With a B+ tree index: start at the **root**, compare keys, go down 3–4 levels to the **leaf**, follow the pointer → only a few disk reads (≈ log n).
+3. Fewer **disk I/Os** = faster query. Sorted index also helps `ORDER BY`, `GROUP BY`, `MIN/MAX` and **joins** (the inner table is probed by index).
+- **Index tuning** = choosing the right indexes for the real workload: add indexes on columns used in `WHERE`/`JOIN`/`ORDER BY`, use composite (multi-column) or covering indexes, drop unused/duplicate indexes, rebuild fragmented ones, and check the execution plan (not from GfG).
+
+### Types of index
+| Type | Description |
+|---|---|
+| **Dense index** | One index entry for **every** search-key value (every record) — fast, more space |
+| **Sparse index** | Entries for only **some** records (e.g. first record of each block); find the block, then scan sequentially — less space |
+| **Primary index** | Built on the **primary key** of a file that is physically sorted on that key; one entry per block (usually sparse) |
+| **Clustered (clustering) index** | Data rows are **physically stored in the order** of the index key (often a non-primary key); only **one** per table |
+| **Secondary / non-clustered index** | Separate structure pointing to rows; table is **not** reordered; many per table; usually dense |
+| **Multilevel index** | Index on the index — the large index is split into smaller blocks so the outer level fits in main memory (B+ tree is a dynamic multilevel index) |
+| **Unique index** | No duplicate key values; DBMS creates one **automatically** for a PRIMARY KEY / UNIQUE constraint |
+| **Hash index** | Uses a hash function to map a key to a bucket |
+
+#### Index attributes (how to judge an index)
+Access types (exact value or range), access time, insertion time, deletion time, and **space overhead**.
+
+### SQL commands
+```sql
+CREATE INDEX idx_emp_name ON employee (name);           -- normal (non-unique) index
+CREATE UNIQUE INDEX idx_emp_email ON employee (email);  -- no duplicates allowed
+CREATE INDEX idx_emp_dept_sal ON employee (dept_id, salary);  -- composite index
+DROP INDEX idx_emp_name;                                -- syntax varies by DBMS
+```
+- `CREATE INDEX` builds an index on one or more columns of an **existing table**; it does not change the table's data. A table can have many indexes.
+- When you declare `PRIMARY KEY`, the database server **automatically creates a unique index** on it.
 
 ### B-Tree vs B+ Tree
 | Aspect | B-Tree | B+ Tree |
@@ -2059,14 +2437,39 @@ B+ Trees keep all actual data in the **leaves**, which are linked together for f
 | Where is data stored? | Any node (internal or leaf) | **Only leaf** nodes |
 | Internal nodes | Hold keys **and** data | Hold **only keys**, for navigation |
 | Leaf nodes linked? | No | **Yes** — a linked list, great for range queries |
-| Duplicate keys | Usually not allowed | Allowed in leaves |
+| Duplicate keys | Usually not allowed | Allowed in leaves (keys repeat in internal nodes) |
+| Fan-out / order | Lower | Higher (more keys per node → shorter tree) |
 | Best for | General in-memory structures | Database indexes, file systems |
 - Because B+ Tree leaves are linked, a **range query** (`WHERE age BETWEEN 20 AND 30`) can jump to the first matching leaf and then just walk the linked list — no need to revisit internal nodes.
 
-### How indexing works
-1. Search starts at the **root**. 2. Compare the search key with keys in the node to choose the right child. 3. Repeat down to a **leaf**. 4. The leaf holds the key plus a **pointer to the actual row** on disk.
-- **Insertion**: find the correct leaf, insert in sorted order; if the node overflows, **split** it and push the middle key up.
+#### B+ tree node rules (order n)
+- Internal node: `<P1, K1, P2, K2, …, Pc-1, Kc-1, Pc>` — at most **n pointers**, so at most **n − 1 keys**; at least ⌈n/2⌉ pointers (root at least 2).
+- Leaf node: `<K1,D1>, …, <Kc-1,Dc-1>, Pnext` — at most **n − 1** keys, at least ⌈(n−1)/2⌉; all leaves at the **same level** (balanced).
+
+### How indexing works (B+ tree operations)
+1. Search starts at the **root**. 2. Compare the search key with keys in the node to choose the right child. 3. Repeat down to a **leaf**. 4. The leaf holds the key plus a **pointer to the actual row** on disk (or "record not found").
+- **Insertion**: find the correct leaf, insert in sorted order; if the node overflows, **split** it and push the middle key up (for a leaf the key is **copied** up; for an internal node it is **moved** up).
 - **Deletion**: remove the key from its leaf; if underfull, **borrow** from a sibling or **merge** nodes.
+
+#### Worked example — build a B+ tree on emp_id with n = 4
+n = 4 → max 4 pointers, **max 3 keys** per node. Insert emp_id: 10, 20, 30, 40, 50, 60, 70, 80.
+
+| Step | Action | Tree after step |
+|---|---|---|
+| 10, 20, 30 | Fit in one leaf | `[10 20 30]` |
+| 40 | Leaf overflows (4 keys) → split into `[10 20]` and `[30 40]`, copy 30 up | root `[30]`; leaves `[10 20] → [30 40]` |
+| 50 | Goes to right leaf | leaves `[10 20] → [30 40 50]` |
+| 60 | Overflow → `[30 40]` `[50 60]`, copy 50 up | root `[30 50]` |
+| 70 | Right leaf | `[50 60 70]` |
+| 80 | Overflow → `[50 60]` `[70 80]`, copy 70 up | root `[30 50 70]` |
+
+```
+                 [ 30 | 50 | 70 ]
+         /          |        |         \
+   [10 20] -> [30 40] -> [50 60] -> [70 80]   (leaves linked; each key points to its employee row)
+```
+- Search 60: root → 60 ≥ 50 and < 70 → third leaf → found. Range 25–55: go to leaf `[30 40]`, then walk right to `[50 60]`.
+- (Example built using GfG insertion rules; the key list is our own.)
 
 ### Indexing vs hashing
 | | Indexing (B+ Tree) | Hashing |
@@ -2074,20 +2477,65 @@ B+ Trees keep all actual data in the **leaves**, which are linked together for f
 | Good for | Range queries (`>`, `<`, `BETWEEN`), sorted output | Exact-match lookups (`=`) |
 | Order preserved? | Yes | No |
 | Structure | Balanced tree | Hash table with buckets |
+| Lookup cost | O(log n) | O(1) on average |
+
+#### Hashing methods (how a hash table is used in a database)
+- **Hash function** `h(key)` (e.g. `key mod number_of_buckets`) gives the **bucket** address where the record is stored; to find the record, compute `h(key)` again and go straight there.
+- **Static hashing** — fixed number of buckets; good when the record count is stable; degrades as data grows.
+- **Dynamic / extendible hashing** — buckets split and a directory (with global depth) grows on demand.
+- **Collision (overflow) handling:** **chaining** / open hashing (linked list of records in the bucket); **open addressing** / closed hashing — linear probing, quadratic probing, double hashing.
+- Example: 4 buckets, h(k) = k mod 4. Keys 13, 22, 17 → 13 mod 4 = 1, 22 mod 4 = 2, 17 mod 4 = 1 → collision with 13 → chain 17 after 13 in bucket 1.
+
+### File organization (related MCQ)
+- **Cluster file organization**: related records of **different relations** (e.g. a department and its employees) are stored in the **same block** to make joins fast (not from GfG pages fetched here).
+- Other organizations: heap (unordered), sequential (sorted), hash.
 
 ### Sorting vs indexing
-- **Sorting** physically rearranges the rows in order — one sort order at a time, and expensive to redo often.
-- **Indexing** keeps a separate, extra structure pointing to the rows — the table itself stays in its original order, and **several indexes** (on different columns) can exist at once.
+| Sorting | Indexing |
+|---|---|
+| Physically rearranges the rows in order | Keeps a separate structure pointing to rows |
+| Only **one** order at a time | **Several** indexes on different columns at once |
+| Expensive to redo after every insert | Index updated incrementally |
+| No extra structure | Extra storage needed |
 
 ### Advantages and disadvantages
 | Advantages | Disadvantages |
 |---|---|
-| Much faster searches and range queries | Extra disk space used |
-| Faster `JOIN`s and `ORDER BY` | Slower `INSERT`/`UPDATE`/`DELETE` (index must update too) |
-| Enforces uniqueness (unique index) | Too many indexes can hurt write-heavy workloads |
-- **Does indexing always help?** No — on a **small table**, or on a column with very **few distinct values** (like a gender column), an index adds overhead without much benefit, and the optimizer may ignore it anyway.
+| Much faster searches and range queries; fewer disk I/Os | Extra disk space used |
+| Faster `JOIN`s, sorting and `ORDER BY` | Slower `INSERT`/`UPDATE`/`DELETE` (index must update too) |
+| Enforces uniqueness (unique index) | Needs maintenance (rebuild, statistics) |
+| Speed stays good as the table grows | Too many indexes can hurt write-heavy workloads |
+- **Does indexing always help?** No — on a **small table**, or on a column with very **few distinct values** (like a gender column), on queries that read most of the table, or on write-heavy tables, an index adds overhead without much benefit, and the optimizer may ignore it anyway.
 
-*Source (GfG): Introduction of B+ Tree — https://www.geeksforgeeks.org/dbms/introduction-of-b-tree/*
+### Primary key, foreign key and index — relationship
+- **Primary key** uniquely identifies a row → the DBMS automatically builds a **unique index** on it.
+- **Foreign key** references another table's primary key → indexing the FK column speeds up joins and parent-row deletes.
+- So keys define **correctness rules**; indexes provide **speed**; PK = constraint + automatic index.
+
+### Common exam traps & quick MCQ facts
+- Index speeds up **data retrieval (SELECT / search)**, not insertion.
+- Only **one clustered index** per table; many non-clustered.
+- Dense = entry per record; sparse = entry per block.
+- B+ tree: data only in leaves; leaves linked → best for **range queries**.
+- Hashing is best for **equality** search; poor for range search.
+- PRIMARY KEY / UNIQUE constraint → **unique index created automatically**.
+- Cluster file organization stores related records of different tables in the **same block**.
+- B+ tree of order n: max n pointers, n − 1 keys per node.
+- Multilevel index exists because a big single-level index doesn't fit in memory.
+- Indexes add storage and maintenance overhead — never "always faster".
+
+### How to answer the previous questions
+- **"What is indexing / purpose / usages / functionality?"** → definition + book analogy + how-it-improves steps + advantages.
+- **"How indexing improves query performance / index tuning"** → full scan vs log n tree search, fewer disk I/Os; tuning list.
+- **"Types of index" (Bangla too)** → types table: dense, sparse, primary, clustered, secondary, multilevel.
+- **"Indexing and hashing methods"** → index types + hashing methods (static, dynamic, chaining, probing) + comparison table.
+- **"How hashtable is used in database?"** → hash function → bucket; mod example; collision handling.
+- **"Construct a B+ tree with n=4"** → state max 3 keys/node, insert keys in order, split and copy middle key up; draw final tree like the worked example.
+- **"Sorting vs indexing"** → comparison table.
+- **"PK, FK and indexing relationship; does indexing always make apps faster?"** → relationship section + "no" with reasons.
+- **MCQs (CREATE INDEX, auto-created index, cluster organization, index speeds up)** → SQL section and traps list.
+
+*Source (GfG): Introduction of B+ Tree, Indexing in Databases, Hashing in DBMS — https://www.geeksforgeeks.org/dbms/introduction-of-b-tree/ , https://www.geeksforgeeks.org/dbms/indexing-in-databases-set-1/ , https://www.geeksforgeeks.org/dbms/hashing-in-dbms/*
 
 **Previous MCQ questions:**
 - **Which of the following statements about indexes is TRUE?** *[Coaching Exam: BB AD (ICT) EXAM TWO]*
