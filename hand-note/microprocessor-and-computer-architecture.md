@@ -2200,6 +2200,10 @@ The microprocessor needs everything else wired in separately; the microcontrolle
 
 **Pipelining** splits the execution of an instruction into several stages and overlaps consecutive instructions, so a different instruction occupies each stage at the same moment — like a factory assembly line. This lets a new instruction *finish* every clock cycle, even though each instruction still takes several cycles to pass all the way through.
 
+GfG: *"Pipelining is a mechanism used to improve system performance in which tasks are executed in an overlapping manner."* The pipe is divided into **stages (segments)**; between stages, **buffers called pipeline (interface) registers** hold the intermediate results. All stages move forward together on a **common clock**.
+
+Real-life analogy: washing clothes. Washer → dryer → folding. While load 1 is in the dryer, load 2 is already in the washer. Each load still needs all three steps, but a finished load comes out much more often.
+
 ### The classic 5-stage pipeline
 
 ```
@@ -2212,12 +2216,77 @@ I4                | IF | ID | EX |MEM | WB |
                        ^ from here, one instruction completes every cycle
 ```
 
+| Stage | What happens (GfG) |
+|---|---|
+| **IF** – Instruction Fetch | Fetch the instruction from memory using the Program Counter |
+| **ID** – Instruction Decode | Decode the opcode and read the register operands |
+| **EX** – Execute | ALU does the arithmetic/logic or computes an address |
+| **MEM** – Memory Access | Load/store reads or writes data memory |
+| **WB** – Write Back | Write the result back to the register file |
+
+- These are also the **5 stages of the DLX pipeline** (DLX is the teaching RISC processor of Hennessy & Patterson; same as MIPS) (not from GfG).
+- A simpler **4-stage pipeline** is often taught as: **Fetch (FI) → Decode (DI/DA) → Execute (EX) → Write/Store result (WO)** — or FI, DA (decode + calculate address), FO (fetch operand), EX (not from GfG).
+
+### Single-cycle vs multi-cycle vs pipelined (why modern CPUs pipeline)
+
+| Design | How it works | Clock period | Problem |
+|---|---|---|---|
+| Single-cycle | Every instruction finishes in ONE long cycle | Set by the **slowest** instruction (e.g. load) | Fast instructions waste time; low clock rate |
+| Multi-cycle | Each instruction takes several short cycles, one stage per cycle, no overlap | Set by the slowest **stage** | Only one instruction in flight; hardware idle |
+| Pipelined | Multi-cycle stages **plus overlap** | Slowest stage + latch delay | Hazards must be handled |
+
+Why pipelining wins (GfG benefits):
+- **Increased throughput** — many instructions in progress at once.
+- **Efficient resource utilisation** — every unit is busy almost every cycle.
+- **Higher clock frequency** — each stage does less work, so the clock can be faster.
+- Single-cycle must stretch its clock to fit the slowest instruction; pipelining makes the clock as short as one stage.
+
+### Performance formulas (GfG)
+
+Let **k** = number of stages, **n** = number of instructions, **Tp** = time of one clock cycle (one stage).
+
+| Quantity | Formula |
+|---|---|
+| Time, non-pipelined | ET_non = n × k × Tp |
+| Time, pipelined | ET_pipe = (k + n − 1) × Tp |
+| Speed-up | S = (n × k) / (k + n − 1) → approaches **k** when n >> k |
+| Efficiency | E = S / k |
+| Throughput | n / [(k + n − 1) × Tp] |
+| Latency of one instruction | k × Tp |
+| Ideal CPI (large n) | 1 |
+
 - **Speed-up** ≈ number of pipeline stages, for a long enough program: `Speed-up = (n × k) / (k + n − 1)`, which approaches `k` (the stage count) as the number of instructions `n` grows large.
 - Pipelining raises **throughput** (instructions finished per second), not the time any *single* instruction takes to finish.
+- GfG: a 4-stage pipeline running 2 instructions takes 8 cycles without overlap but only **5 cycles** with overlap (4 + 2 − 1).
+
+#### Worked example 1 — cycles and speed-up
+
+A 5-stage pipeline runs 100 instructions; each stage = 10 ns.
+1. Pipelined time = (5 + 100 − 1) × 10 = 104 × 10 = **1040 ns**.
+2. Non-pipelined time = 100 × 5 × 10 = **5000 ns**.
+3. Speed-up = 5000 / 1040 ≈ **4.81** (close to k = 5).
+4. Efficiency = 4.81 / 5 ≈ **96%**. Throughput = 100 / 1040 ns ≈ 96 million instructions/s.
+
+#### Worked example 2 — unequal stages
+
+Stages take 60, 50, 90 and 80 ns; latch delay 10 ns. Pipeline clock = max stage + latch = 90 + 10 = **100 ns**.
+- 1000 instructions pipelined: (4 + 1000 − 1) × 100 = 100,300 ns.
+- Non-pipelined: each instruction = 60+50+90+80 = 280 ns → 280,000 ns.
+- Speed-up = 280,000 / 100,300 ≈ **2.79** (not 4, because the stages are unbalanced) (not from GfG).
+
+#### Worked example 3 — "fetch and execute cycle" with a 2-stage pipeline
+
+Fetch = 1 cycle, execute = 1 cycle, 6 instructions.
+```
+Cycle:   1    2    3    4    5    6    7
+Fetch:  I1   I2   I3   I4   I5   I6
+Exec:        I1   I2   I3   I4   I5   I6
+```
+Total = k + n − 1 = 2 + 6 − 1 = **7 cycles** (non-pipelined: 12 cycles). This is the classic **fetch–execute overlap (instruction prefetch)** used by the 8086's BIU/EU (not from GfG).
 
 ### Pipeline hazards
 
-A **hazard** is anything that stops the next instruction from starting exactly on time, forcing a **stall** (a wasted "bubble" cycle).
+A **hazard** is anything that stops the next instruction from starting exactly on time, forcing a **stall** (a wasted "bubble" cycle). GfG: *"any condition that causes a pipeline to stall or operate inefficiently."*
 
 ```
 1. Structural hazard  : two instructions need the SAME hardware unit at once
@@ -2248,18 +2317,105 @@ A **hazard** is anything that stops the next instruction from starting exactly o
 | Data | Result not ready yet | Forwarding, or a stall |
 | Control | Branch outcome unknown | Branch prediction, pipeline flush |
 
+#### Structural hazard (resource conflict) — GfG example
+
+In clock cycle 4, I1 is in MEM (loading data) while I4 is in IF (fetching its instruction) from the **same memory**. Only one can use it, so I4 stalls. Conflicting resources: ALU, memory, registers, buses. **Fix:** duplicate resources / split memory into **instruction memory and data memory** (Harvard style, separate I-cache and D-cache).
+
+#### Data hazard — the three dependency types (GfG)
+
+| Type | Also called | Meaning | Example |
+|---|---|---|---|
+| **RAW** (Read After Write) | True dependency | Later instruction reads what an earlier one writes | `ADD R1,R2,R3` then `SUB R4,R1,R5` |
+| **WAR** (Write After Read) | Anti-dependency | Later instruction writes a register an earlier one still reads | `SUB R4,R1,R5` then `ADD R1,R2,R3` |
+| **WAW** (Write After Write) | Output dependency | Both write the same register; order must be kept | `ADD R1,..` then `MUL R1,..` |
+
+- **RAR (Read After Read) is NOT a hazard** — reading twice changes nothing.
+- Fixes (GfG): **forwarding / bypassing**, **pipeline interlocks** (hardware detects and inserts stalls), **instruction scheduling** by the compiler. WAR/WAW are removed by **register renaming** (not from GfG).
+
+#### Control (branch) hazard — GfG example
+
+```
+BEQ R1, R2, LABEL
+ADD R3, R4, R5     ; already fetched
+SUB R6, R7, R8     ; already fetched
+```
+If the branch is taken, ADD and SUB were fetched by mistake and must be **flushed**. Causes: conditional branches, jumps, calls/returns. Fixes: **branch prediction**, **delayed branching** (delay slot), **Branch Target Buffer (BTB)**, **speculative execution**.
+
 Deeper pipelines can reach higher clock speeds, but a wrong branch guess then wastes more cycles — which is why very deep pipelines (like the Pentium 4's 31 stages) were eventually abandoned in favour of shorter, better-balanced ones.
+
+#### Effect of stalls on speed-up (not from GfG)
+
+Speed-up with stalls = pipeline depth / (1 + average stall cycles per instruction).
+Example: 5 stages, 20% instructions are branches with 2-cycle penalty → stalls/instr = 0.2 × 2 = 0.4 → speed-up = 5 / 1.4 ≈ **3.57**.
+
+### Superscalar, VLIW and related ideas
+
+- **Superscalar** (GfG): the processor has **multiple execution units** and **issues more than one instruction per clock cycle** → throughput > 1 instruction per cycle (CPI < 1).
+- **"Pentium has a superscalar architecture"** means: the 1993 Pentium had **two integer pipelines (U and V pipes)** and could issue **two simple integer instructions in the same clock cycle** (GfG: multi-issue limited to two simple integer instructions).
+- Superscalar features (GfG): multiple instruction issue, decoupled dataflow scheduling, speculative execution, out-of-order execution, precise interrupts.
+- **VLIW** — the compiler packs several operations into one very long instruction word (GfG has a VLIW article).
+- **Superpipelining** — more, shorter stages to raise the clock (not from GfG).
+
+### Opcode and operand (machine code)
+
+- **Opcode** = the part of the instruction that says *what to do* (ADD, MOV, JMP).
+- **Operand** = the data or the address the operation works on (register, memory address, immediate value).
+- `ADD R1, R2, R3` → opcode = ADD, operands = R1, R2, R3.
+
+### Multiprocessor vs multicomputer & cache coherence (asked together)
+
+| Point | Multiprocessor | Multicomputer |
+|---|---|---|
+| Memory | **Shared** common memory | Each node has **private** memory |
+| Communication | Through shared variables | **Message passing** over a network |
+| Coupling | Tightly coupled | Loosely coupled |
+| Example | Multi-core PC, SMP server | Cluster, grid (not from GfG) |
+
+- **Shared memory**: all processors read/write one address space; each has its own cache, so copies can disagree → **cache coherence problem**.
+- **Two schemes to keep coherence** (not from GfG here; see Cache topic): **write-invalidate** (a write invalidates other copies — MESI) and **write-update / write-broadcast** (a write sends the new value to all copies).
+- **Snooping cache**: every cache controller **watches (snoops) the shared bus**; when it sees a write to a block it holds, it invalidates or updates its copy. Good for bus-based systems; large systems use **directory-based** coherence instead.
 
 ```mermaid
 flowchart LR
-    IF[Fetch] --> ID[Decode]
-    ID --> EX[Execute]
-    EX --> MEM[Memory]
-    MEM --> WB[Write Back]
+    IF["Fetch"] --> ID["Decode"]
+    ID --> EX["Execute"]
+    EX --> MEM["Memory"]
+    MEM --> WB["Write Back"]
 ```
 Each stage hands its work to the next while starting on a new instruction itself, which is exactly what lets throughput rise even though each instruction's own journey stays the same length.
 
-*Source (GfG): Basics of Pipelining, Pipeline Hazards — https://www.geeksforgeeks.org/computer-organization-architecture/basics-of-pipelining/, https://www.geeksforgeeks.org/computer-organization-architecture/pipeline-hazards/*
+### Advantages and disadvantages
+
+- **Advantages:** higher throughput, better hardware use, faster clock, CPI close to 1.
+- **Disadvantages:** hazards and stalls, more complex control, pipeline registers add delay, latency of one instruction does not drop (may even rise), branch mispredictions cost more in deep pipelines.
+
+### Common exam traps & quick MCQ facts
+
+- The three hazards: **structural, data, control**. Anything else (e.g. "memory hazard", "cache hazard", "logical hazard") is **not** a pipeline hazard.
+- RAR is not a hazard; RAW is the true dependency.
+- Ideal speed-up of a k-stage pipeline = **k**.
+- Pipelined time = (k + n − 1) cycles.
+- Pipelining improves **throughput**, not single-instruction latency.
+- Forwarding = bypassing; a load followed by its use still needs 1 stall (load-use hazard).
+- Pipeline clock = slowest stage (+ latch delay).
+- Separate I-cache and D-cache remove the memory structural hazard.
+- Superscalar → CPI < 1 (more than one instruction per cycle).
+- DLX/MIPS 5 stages: IF, ID, EX, MEM, WB.
+
+### How to answer the previous questions
+
+- **"Which is not a pipeline hazard?"** → pick the option that is not structural, data or control.
+- **Why multi-stage pipelines beat single-cycle** → single-cycle clock = slowest instruction; pipeline clock = one stage; overlap gives ~k× throughput; use the comparison table and Example 1.
+- **Stages of a multi-cycle datapath / DLX pipeline; what is a data hazard** → list IF, ID, EX, MEM, WB with the stage table; define RAW/WAR/WAW with the ADD/SUB example and give forwarding/stall.
+- **What is pipelining; explain 4 stages** → definition + analogy + the 4-stage list (fetch, decode, execute, write-back) + timing diagram.
+- **Multiprocessor vs multicomputer, shared memory, two cache-coherence schemes** → the comparison table + write-invalidate vs write-update.
+- **How is computer architecture characterised** → by its instruction set (ISA), organisation (pipelining, cache, buses) and hardware/implementation; performance by CPI, clock rate, throughput (not from GfG).
+- **"Pentium is superscalar" meaning** → two pipes (U, V), issues two instructions per clock.
+- **Calculate fetch and execute cycles using a pipeline** → use k + n − 1 (Example 3) and compare with n × k.
+- **Opcode vs operand; snooping cache** → the opcode/operand section + snooping bullet.
+- **Fill in the gaps RISC or CISC** → pipelining is easier in RISC (fixed-length, single-cycle instructions); see the RISC vs CISC topic.
+
+*Source (GfG): Basics of Pipelining, Pipeline Hazards, Execution and Throughput (Pipelining Set 1), Superscalar Architecture, What is Pentium? — https://www.geeksforgeeks.org/computer-organization-architecture/basics-of-pipelining/, https://www.geeksforgeeks.org/computer-organization-architecture/pipeline-hazards/, https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-pipelining-set-1-execution-stages-and-throughput/, https://www.geeksforgeeks.org/computer-organization-architecture/superscalar-architecture/, https://www.geeksforgeeks.org/computer-organization-architecture/what-is-pentium/*
 
 **Previous MCQ questions:**
 - **Which is not pipeline hazard?** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 173 (ET: N/A)]*
@@ -2279,6 +2435,8 @@ Each stage hands its work to the next while starting on a new instruction itself
 
 The **instruction cycle** is the repeating sequence of steps a CPU follows to carry out one instruction, happening millions or billions of times a second.
 
+GfG: the instruction cycle is *"the basic operational process of a computer's CPU, referring to the sequence of steps it follows to fetch, decode, and execute each machine-level instruction."* Analogy: a cook reads the next line of a recipe (fetch), understands it (decode), and does it (execute) — then moves to the next line.
+
 ```
 1. FETCH   : PC's address goes to MAR -> memory sends the instruction back
              via MDR -> it is placed in the IR -> PC is incremented
@@ -2286,6 +2444,60 @@ The **instruction cycle** is the repeating sequence of steps a CPU follows to ca
              operation and the operands
 3. EXECUTE : the ALU (or memory, or control flow) actually carries it out
 ```
+
+### Registers used in the instruction cycle (GfG)
+
+| Register | Full form | Job |
+|---|---|---|
+| **PC** | Program Counter | Holds the address of the **next** instruction; auto-increments after each fetch |
+| **IR** | Instruction Register | Holds the instruction currently being executed |
+| **MAR** | Memory Address Register | Holds the address being read/written |
+| **MDR** (MBR) | Memory Data (Buffer) Register | Holds the data/instruction just read or to be written |
+
+### Fetch cycle step by step (GfG)
+
+1. Copy PC to MAR — `MAR ← PC`
+2. Send a **read** signal to memory (control bus).
+3. Memory puts the instruction into MDR — `MDR ← M[MAR]`
+4. Copy MDR to IR — `IR ← MDR`
+5. Increment PC — `PC ← PC + 1`
+
+GfG example: the instruction at address 100 is loaded into IR, then PC becomes 101.
+
+### Decode and execute (GfG)
+
+- **Decode:** the Control Unit examines the opcode, decides the operation type, and identifies the operands/registers. Example: "LOAD 500" means *load data from address 500*.
+- **Execute:** the actual work — ALU arithmetic/logic, data transfer, or a change of control flow (jump). Example: move Memory[500] into the Accumulator.
+
+### Full instruction cycle with indirect and interrupt (not from GfG)
+
+```
+      +--> FETCH --> DECODE --> (indirect address? -> INDIRECT cycle: fetch operand address)
+      |                                   |
+      |                               EXECUTE
+      |                                   |
+      +------- no interrupt <---- INTERRUPT check ---- interrupt pending?
+                                          |                 yes
+                                          v
+                        save PC on stack, load ISR address (INTERRUPT cycle)
+```
+- **Machine cycle** = one bus operation (memory read, memory write, I/O read…); an instruction cycle = one or more machine cycles.
+- **T-state** = one clock period; a machine cycle = several T-states (e.g. 8085 opcode fetch = 4 T-states).
+
+### Clock, clock cycle and GHz
+
+- The **clock** is a crystal oscillator that produces a regular square wave; every CPU action is synchronised to its ticks.
+- One **clock cycle** = one tick = time from one rising edge to the next.
+- **Clock cycle time T = 1 / frequency.**
+- **"Speed 3.5 GHz"** means the clock ticks **3.5 × 10^9 times per second**, so one cycle = 1 / 3.5×10^9 ≈ **0.286 ns**. It does NOT mean 3.5 billion instructions per second — that also depends on CPI and the number of cores.
+
+| Frequency | Cycle time |
+|---|---|
+| 1 MHz | 1 µs |
+| 100 MHz | 10 ns |
+| 1 GHz | 1 ns |
+| 2 GHz | 0.5 ns |
+| 3.5 GHz | 0.286 ns |
 
 ### The CPU performance equation
 
@@ -2301,6 +2513,8 @@ Clock Cycle Time   : 1 / clock frequency
 ```
 - Improving *any one* of these three terms improves performance — instruction count depends on the compiler/ISA, CPI on the microarchitecture and memory system, and cycle time on the manufacturing/circuit technology.
 
+**CPI (GfG):** *"the average number of clock cycles a processor takes to execute one instruction."* **CPI = total clock cycles / total instructions.** Lower CPI = more efficient. Weighted CPI for an instruction mix = Σ (fraction_i × cycles_i).
+
 ### Worked example
 
 ```
@@ -2315,6 +2529,30 @@ Execution time = 3.7e9 / 2e9 = 1.85 seconds
 MIPS = Instruction Count / (time x 10^6) = 1e9 / 1.85e6 = ~540 MIPS
 ```
 
+#### Worked example 2 — MIPS from an instruction mix (700 MHz)
+
+Clock = 700 MHz; instruction types need 4, 8 and 10 clocks; they appear 30%, 60%, 10%.
+1. CPI = 0.30×4 + 0.60×8 + 0.10×10 = 1.2 + 4.8 + 1.0 = **7**
+2. MIPS = f / (CPI × 10^6) = 700 × 10^6 / (7 × 10^6) = **100 MIPS**
+
+#### Worked example 3 — which computer is faster?
+
+Computer A: 3.2 GHz, CPI = 2.0. Computer B: 2.4 GHz, CPI = 1.2. Same program (same instruction count I).
+1. Time_A = I × 2.0 / 3.2 GHz = **0.625 I ns**
+2. Time_B = I × 1.2 / 2.4 GHz = **0.5 I ns**
+3. B is faster; speed-up = 0.625 / 0.5 = **1.25 times faster** (25% faster).
+
+Trick: a higher GHz does not guarantee more speed — compare **f / CPI** (instructions per ns): A = 1.6, B = 2.0.
+
+#### Worked example 4 — GfG processor comparison
+
+| Processor | Clock | CPI | Instructions | CPU time |
+|---|---|---|---|---|
+| A | 2 GHz | 2 | 10^6 | (10^6 × 2) / (2×10^9) = 1 ms |
+| B | 3 GHz | 3 | 10^6 | (10^6 × 3) / (3×10^9) = 1 ms |
+
+Same time even though B has the higher clock. GfG simple examples: 2000 cycles / 1000 instructions → CPI = 2; mix of 400×1 + 300×2 + 300×3 = 1900 cycles / 1000 → CPI = 1.9.
+
 ### Related formulas
 
 ```
@@ -2326,15 +2564,59 @@ Amdahl's law : Speed-up = 1 / [ (1-P) + P/S ]
 ```
 **Amdahl's Law** matters because it shows a hard ceiling: even an *infinite* speed-up of 60% of a program only gives a 2.5x overall speed-up — the untouched 40% limits everything.
 
+Amdahl example: 80% of a program is made 4× faster → speed-up = 1 / (0.2 + 0.8/4) = 1 / 0.4 = **2.5×**.
+
+Other measures (not from GfG): **IPC = 1 / CPI**; **MFLOPS** = floating-point operations per second / 10^6; **Performance = 1 / execution time**; "X is n times faster than Y" → n = Time_Y / Time_X.
+
+### Factors that decide microprocessor speed
+
+| Factor | Effect |
+|---|---|
+| Clock speed (GHz) | More cycles per second |
+| CPI / IPC (GfG: instruction mix, processor design) | Fewer cycles per instruction = faster |
+| Word length / data bus width | More bits per operation |
+| Address bus width | More memory reachable |
+| Cache size and levels (GfG: memory hierarchy) | Fewer slow RAM accesses |
+| Number of cores and threads | More work in parallel |
+| Pipelining / superscalar | Overlap and multiple issue lower CPI |
+| Branch prediction (GfG) | Fewer pipeline flushes |
+| Instruction set (RISC/CISC) and compiler | Changes instruction count |
+| RAM speed, FSB / bus speed | Feeds data faster |
+
+GfG also lists modern challenges that raise real CPI above ideal: pipeline hazards, branch mispredictions, instruction-cache misses, ILP limits and resource contention. **Ideal CPI = 1** for a fully pipelined processor; real CPI is higher.
+
 ```mermaid
 flowchart LR
-    F[Fetch] --> D[Decode]
-    D --> E[Execute]
-    E -->|next instruction| F
+    F["Fetch"] --> D["Decode"]
+    D --> E["Execute"]
+    E -->|"next instruction"| F
 ```
 This fetch-decode-execute loop is the CPU's basic heartbeat, and CPU performance is fundamentally about doing this loop faster, or doing more useful work per loop.
 
-*Source (GfG): Primary Instruction Cycles, Cycles Per Instruction (CPI) — https://www.geeksforgeeks.org/computer-organization-architecture/different-instruction-cycles/, https://www.geeksforgeeks.org/computer-organization-architecture/cycles-per-instruction-cpi/*
+### Common exam traps & quick MCQ facts
+
+- The processor reading an instruction from memory = **fetch** (fetch cycle).
+- CPU fetches the instruction according to the value of the **Program Counter (PC)**.
+- The fetched instruction goes into the **IR**; the address goes through the **MAR**.
+- CPU time = IC × CPI / f. MIPS = f(MHz) / CPI.
+- Higher GHz alone does not mean faster; compare f / CPI.
+- 1 GHz → 1 ns cycle; 2 GHz → 0.5 ns.
+- CPI weighted average uses the **percentages** as weights.
+- Amdahl's law limits speed-up by the part that is not improved.
+- IPC is the inverse of CPI.
+- Ideal pipelined CPI = 1; superscalar CPI < 1.
+
+### How to answer the previous questions
+
+- **MIPS with 700 MHz and 4/8/10 clocks at 30/60/10%** → Example 2: CPI = 7, **100 MIPS**.
+- **"Processor reads an instruction from memory"** → fetch. **"CPU fetches according to the value of…"** → Program Counter.
+- **CPU cycle maths / 1 billion instructions at 2 GHz** → main worked example: CPI 3.7, **1.85 s**.
+- **"Operating system math: 700 MHz"** → same as Example 2.
+- **Clock cycle; meaning of 3.5 GHz** → clock section: 3.5 billion ticks per second, cycle = 0.286 ns.
+- **Computer A (3.2 GHz, CPI 2) vs B (2.4 GHz, CPI 1.2)** → Example 3: B is 1.25× faster.
+- **Factors of microprocessor speed** → the factor table (clock, CPI, word length, cache, cores, pipelining, bus).
+
+*Source (GfG): Primary Instruction Cycles, Cycles Per Instruction (CPI) — https://www.geeksforgeeks.org/computer-organization-architecture/different-instruction-cycles/, https://www.geeksforgeeks.org/computer-organization-architecture/cycles-per-instruction-cpi/ (interrupt/indirect cycle diagram, T-states and MIPS/Amdahl examples follow standard textbook formulas: not from GfG)*
 
 **Previous MCQ questions:**
 - **Suppose, the operating clock frequency of a typical CPU is 700 MHz and the number of clocks required for execution of three different instruction types are 4, 8, and 10. If the corresponding appearance rate of the instructions are 30%, 60% and 10%, respectively, how many MIPS does this CPU perform?** *[Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 186 (ET: N/A)]*
@@ -2353,13 +2635,37 @@ This fetch-decode-execute loop is the CPU's basic heartbeat, and CPU performance
 
 A **core** is a real, physical processing unit on the chip, complete with its own ALU, registers and (usually) L1 cache. A **multi-core** processor packs several of these onto one chip so it can genuinely run several programs at the exact same instant.
 
+GfG: *"A processor that has more than one core is called a Multicore Processor while one with a single core is called Unicore Processor or Uniprocessor."* Each core reads and executes instructions independently. Analogy: one kitchen (chip) with several cooks (cores) — each cook can make a different dish at the same time.
+
 ```
 Single-core -> Dual-core -> Quad-core -> Octa-core ...
 ```
 
+### Why multi-core happened
+
+- Raising clock speed beyond ~4 GHz made chips too hot and power-hungry (the "power wall") (not from GfG).
+- So designers put **more cores** on one die instead of making one core faster.
+- GfG advantages: cores on one die give **better cache coherency**, are **energy efficient** (more performance per watt) and create **less bus traffic** than separate chips.
+- GfG disadvantages: a dual-core gives only about **60–80%** more speed, not 2×; old OSs/software use only one core; software must be written for parallelism.
+
+### Multicore vs multiprocessor (GfG)
+
+A **multiprocessor system** = *"two or more processors or CPUs present in same computer, sharing system bus, memory and I/O."*
+
+| Aspect | Multicore | Multiprocessor |
+|---|---|---|
+| Architecture | Many cores inside **one** CPU chip | Two or more **separate** CPU chips |
+| Program execution | Runs a single program faster | Runs multiple programs faster |
+| Reliability | Less (one chip) | More — one CPU failing does not stop others |
+| Traffic | Lower | Higher (chips talk over the bus) |
+| Configuration | None needed | Needs some configuration |
+| Cost | Cheaper | More expensive |
+
 ### Hyper-Threading (Simultaneous Multithreading)
 
 **Hyper-Threading** is Intel's technology that makes *one* physical core present itself to the OS as *two* logical processors, interleaving two threads on the same hardware.
+
+GfG: Hyper-Threading lets *"a single physical processor function as two separate processors"*; each thread behaves like a **logical CPU**. The generic name is **SMT (Simultaneous Multi-Threading)**; AMD also uses SMT (not from GfG).
 
 ```
 +----------------------------------------+
@@ -2372,6 +2678,19 @@ Single-core -> Dual-core -> Quad-core -> Octa-core ...
 - Why it helps: a thread often *stalls* (waiting on a cache miss or a mispredicted branch), leaving the core's hardware idle — Hyper-Threading fills those idle slots with the other thread's work.
 - Typical gain: about **20–30%**, not 100%, because the two threads still share one core's real hardware.
 
+How it works, step by step:
+1. The core keeps **two copies of the architectural state** (registers, program counter, flags).
+2. The OS sees **two logical processors** and schedules two threads on them.
+3. Both threads feed instructions into the **same** execution units, caches and pipeline.
+4. When thread 1 waits (e.g. for memory), thread 2's instructions use the free units.
+
+Uses of Hyper-Threading (GfG advantages):
+- **Multitasking** — more processes run at once.
+- **Better resource utilisation** — execution units stay busy.
+- **Responsiveness** — lower response time for the user.
+
+Disadvantages (GfG): **resource contention** (both threads fight for cache and units) and shared-resource delays; some workloads even get slower (not from GfG). Check support: **"Threads per core > 1"** (e.g. in `lscpu`).
+
 | Point | Physical core | Logical (HT) thread |
 |---|---|---|
 | Hardware | Real, duplicated | Only register state duplicated |
@@ -2379,6 +2698,20 @@ Single-core -> Dual-core -> Quad-core -> Octa-core ...
 | Performance gain | Nearly linear per core | ~20–30% |
 
 "2 cores, 4 threads" means 2 real cores, each running 2 threads via Hyper-Threading — genuine parallelism from the cores, extra scheduling flexibility from the threads.
+
+#### Core vs thread
+
+| Core | Thread (hardware thread) |
+|---|---|
+| Physical hardware unit | Virtual / logical unit (GfG) |
+| Has its own ALU, registers, L1 cache | Shares the core's units |
+| Adds real parallel computing power | Uses idle time of a core |
+| Count fixed by chip design | Usually 2 per core with HT/SMT |
+| Example: quad-core = 4 cores | Quad-core with HT = 8 threads |
+
+GfG formula: **logical processors = cores × threads per core** — dual-core with HT = 4 threads; octa-core with HT = 16 threads.
+
+Note: a *software thread* (OS concept) is a unit of execution inside a process; a *hardware thread* is a logical CPU that can run one software thread at a time. "Core vs thread in networking" questions really mean this CPU core vs thread difference.
 
 ### Processor generations (Intel Core tiers)
 
@@ -2395,16 +2728,71 @@ i7 - 13   700   K
      +------------- generation (13 = 13th gen)
 ```
 
+#### Reading model numbers — examples (not from GfG)
+
+| Model | Generation | Meaning |
+|---|---|---|
+| i7-7700 | **7th** (Kaby Lake) | Desktop |
+| i5-8250U | 8th (Kaby Lake R) | **U = ultra-low power** laptop (15 W) |
+| i7-8650U | 8th | U = low-power mobile |
+| i7-1065G7 | **10th (Ice Lake)** | G7 = graphics level; Ice Lake = 10 nm laptop chips |
+| i9-13900K | 13th (Raptor Lake) | K = unlocked for overclocking |
+
+Common suffixes: **K** = unlocked, **F** = no integrated graphics, **U** = ultra-low power, **H/HK** = high-performance mobile, **T** = power-optimised desktop, **Y** = extremely low power, **G1–G7** = integrated graphics tier.
+
+Intel code names by generation (not from GfG): 1st Nehalem/Westmere, 2nd Sandy Bridge, 3rd Ivy Bridge, 4th Haswell, 5th Broadwell, 6th Skylake, **7th Kaby Lake**, 8th/9th Coffee Lake, **10th Comet Lake / Ice Lake**, 11th Tiger Lake / Rocket Lake, 12th Alder Lake, 13th Raptor Lake.
+
+#### Core i5 vs Core i7 — hardware differences (not from GfG)
+
+| Point | Core i5 | Core i7 |
+|---|---|---|
+| Cores/threads (same gen) | Fewer; HT often off on desktop parts of some gens | More; Hyper-Threading usually on |
+| L3 (smart) cache | Smaller | Larger |
+| Turbo clock | Lower | Higher |
+| Integrated GPU | Usually same or slightly lower | Same or better |
+| Price / power | Lower | Higher |
+| Use | Office, general use | Heavy multitasking, editing, gaming |
+
+### Multi-core related terms
+
+- **SMP (Symmetric Multiprocessing)** — all cores are equal and share memory; the OS can run any task on any core.
+- **Heterogeneous cores (big.LITTLE / P-cores + E-cores)** — fast performance cores plus small efficient cores (Intel 12th gen, ARM phones) (not from GfG).
+- **Concurrency vs parallelism** — concurrency = tasks *interleave* on one core; parallelism = tasks *really run at the same time* on many cores.
+
 ```mermaid
 flowchart LR
-    C1[Core 1] --> T1[Thread 1]
-    C1 --> T2[Thread 2]
-    C2[Core 2] --> T3[Thread 3]
-    C2 --> T4[Thread 4]
+    C1["Core 1"] --> T1["Thread 1"]
+    C1 --> T2["Thread 2"]
+    C2["Core 2"] --> T3["Thread 3"]
+    C2 --> T4["Thread 4"]
 ```
 Two physical cores, each split into two logical threads by Hyper-Threading — four threads the OS can schedule work onto, but only two cores' worth of real execution hardware underneath.
 
-*Source (GfG): What is Hyper-Threading?, Difference between MultiCore and MultiProcessor System — https://www.geeksforgeeks.org/operating-systems/what-is-hyper-threading/, https://www.geeksforgeeks.org/operating-systems/difference-between-multicore-and-multiprocessor-system/*
+### Common exam traps & quick MCQ facts
+
+- Hyper-Threading is **Intel's** name for SMT; 1 core → 2 logical processors.
+- HT gives about 20–30% more, not double.
+- Logical CPUs = cores × threads per core (2 cores × 2 = 4 threads).
+- A core is physical; a thread is logical/virtual.
+- 7th gen Intel example: **i7-7700 / i5-7200U (Kaby Lake)**.
+- **Ice Lake** = Intel **10th-generation** (10 nm) Core mobile processors.
+- In i7-8650U, **U = Ultra-low power** (mobile).
+- K = unlocked; F = no integrated GPU; H = high performance mobile.
+- Dual-core ≈ 60–80% faster than single-core, not 100%.
+- Multiprocessor is more reliable; multicore is cheaper.
+
+### How to answer the previous questions
+
+- **"Which one is a 7th-generation Intel processor?"** → the model whose number starts with 7 after the tier, e.g. Core i7-7700 / i5-7xxx.
+- **"Ice Lake is the code name for…"** → Intel 10th-generation Core (10 nm, mainly laptop) processors.
+- **"In i7-8650U, U means"** → Ultra-low power (mobile/laptop).
+- **Core vs thread** → the core vs thread table + "cores × threads per core".
+- **Core i5 vs i7 hardware difference** → the i5 vs i7 table (cores/threads, HT, cache, turbo).
+- **What is Hyper-Threading and its use** → definition, the 4 "how it works" steps, uses (multitasking, utilisation, responsiveness).
+- **"2 cores and 4 threads"** → 2 physical cores, each with HT giving 2 logical threads = 4 logical processors.
+- **Example of a Core i7 generation processor** → i7-7700 (7th gen), i7-8650U (8th), i7-10510U (10th), i7-13700K (13th).
+
+*Source (GfG): What is Hyper-Threading?, Difference between MultiCore and MultiProcessor System, What are Threads in Computer Processor or CPU? — https://www.geeksforgeeks.org/operating-systems/what-is-hyper-threading/, https://www.geeksforgeeks.org/operating-systems/difference-between-multicore-and-multiprocessor-system/, https://www.geeksforgeeks.org/operating-systems/what-are-threads-in-computer-processor-or-cpu/ (Intel model-number suffixes, code names and i5 vs i7 table: not from GfG)*
 
 **Previous MCQ questions:**
 - **Which one is the 7$^{th}$ Generation intel processor?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 158 (ET: N/A)]*
