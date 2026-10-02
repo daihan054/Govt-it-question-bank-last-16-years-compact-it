@@ -3866,6 +3866,12 @@ Two events with non-zero probability cannot be both mutually exclusive and indep
 
 ## Number System, Fractions & Decimals (3, 2)
 
+### What this topic is about
+- The **number system (সংখ্যা পদ্ধতি)** is the family tree of numbers: natural, whole, integer, rational, irrational, real and complex.
+- **Fractions (ভগ্নাংশ)** and **decimals (দশমিক)** are two ways of writing parts of a whole: 1/4 = 0.25.
+- Exams ask quick things: smallest/largest numbers with a given number of digits, decimal multiplication, comparing fractions, unit conversion, and BODMAS simplification.
+- Real-life analogy: money. Tk 2.50 is a decimal, "half a taka" is a fraction, and 50 poisa is the same value in a smaller unit.
+
 ### Types of numbers
 ```
    Natural numbers  N : 1, 2, 3, ...        (some books include 0)
@@ -3876,6 +3882,22 @@ Two events with non-zero probability cannot be both mutually exclusive and indep
    Real             R : rational + irrational
    Complex          C : a + bi
 ```
+Nesting: `N ⊂ W ⊂ Z ⊂ Q ⊂ R ⊂ C`. Every natural number is also an integer, a rational and a real number.
+
+Other families exams use:
+| Type | Meaning | Examples |
+|---|---|---|
+| Even | divisible by 2 | 0, 2, 4, 6 |
+| Odd | not divisible by 2 | 1, 3, 5 |
+| Prime | exactly two factors (1 and itself) | 2, 3, 5, 7, 11 |
+| Composite | more than two factors | 4, 6, 8, 9 |
+| Co-prime | HCF = 1 | (8, 15) |
+| Perfect square | n × n | 1, 4, 9, 16, 25 |
+| Perfect number | sum of proper factors = number | 6, 28, 496 |
+
+- 1 is **neither prime nor composite**. 2 is the only even prime. 0 is even.
+- Rational numbers give **terminating** (0.25) or **recurring** (0.333…) decimals. Irrational numbers give non-terminating, non-recurring decimals (π = 3.14159…).
+- A fraction `a/b` in lowest terms terminates only if `b` has no prime factor other than 2 and 5 (1/8 terminates, 1/6 recurs).
 
 ### Digit facts
 ```
@@ -3883,18 +3905,33 @@ Two events with non-zero probability cannot be both mutually exclusive and indep
    Smallest 2-digit number = 10            Largest = 99
    Smallest 3-digit number = 100           Largest = 999
    Largest 3-digit - smallest 3-digit = 999 - 100 = 899
+   How many n-digit numbers?  9 x 10^(n-1)   (2-digit: 90, 3-digit: 900)
 ```
+- Largest 3-digit number with **different digits** = 987; smallest = 102.
+- Place value vs face value: in 5**7**34, the face value of 7 is 7, its place value is 700.
 
 ### Decimal arithmetic
 Count the decimal places in the factors; the product has the sum of those places.
-**Example.** `0.1 × 0.01 + 1`.
+**Example 1.** `0.1 × 0.01 + 1`.
 ```
    0.1 x 0.01 = 0.001        (1 place + 2 places = 3 places)
    0.001 + 1 = 1.001
 ```
-**Example.** 1% of 0.025.
+Note the BODMAS order: multiply first, then add.
+
+**Example 2.** 1% of 0.025.
 ```
    0.025 x 1/100 = 0.00025
+```
+**Division of decimals:** make the divisor a whole number by shifting both decimal points the same way: `0.36 ÷ 0.012 = 360 ÷ 12 = 30`.
+
+**Recurring decimal to fraction:**
+```
+   0.333... = 3/9 = 1/3
+   0.1212... = 12/99 = 4/33
+   0.1666... (only 6 repeats) = (16 - 1)/90 = 15/90 = 1/6
+   Rule: (all digits - non-repeating digits) / (one 9 per repeating digit,
+          then one 0 per non-repeating digit after the point)
 ```
 
 ### Comparing fractions — which is smallest?
@@ -3906,7 +3943,23 @@ Three reliable methods:
    3. Same numerator: the one with the BIGGEST denominator is smallest.
       Same denominator: the one with the SMALLEST numerator is smallest.
 ```
-**Example.** Compare 3/7 and 4/9 → `3 × 9 = 27` vs `7 × 4 = 28`. Since 27 < 28, **3/7 is smaller**.
+**Example 3.** Compare 3/7 and 4/9 → `3 × 9 = 27` vs `7 × 4 = 28`. Since 27 < 28, **3/7 is smaller**.
+
+**Example 4 (list of options).** Which is smallest: 2/3, 3/5, 5/8, 7/11?
+```
+   Decimals: 0.667, 0.600, 0.625, 0.636   ->  3/5 is the smallest
+```
+- Shortcut: for fractions just below 1 (like 2/3, 3/4, 4/5), the one whose gap to 1 is biggest is smallest: 2/3 < 3/4 < 4/5.
+- Negative numbers flip it: −1/2 is smaller than −1/3.
+
+### Fraction arithmetic
+```
+   a/b + c/d = (ad + bc) / bd           (or use the LCM of b and d)
+   a/b x c/d = ac / bd
+   a/b ÷ c/d = a/b x d/c                 (flip and multiply)
+   Mixed number: 2 3/4 = (2 x 4 + 3)/4 = 11/4
+```
+Types: **proper** (numerator < denominator, 3/5), **improper** (7/4), **mixed** (1 3/4), **unit** (1/n), **equivalent** (1/2 = 2/4).
 
 ### Unit conversion
 ```
@@ -3919,10 +3972,13 @@ Three reliable methods:
 The rule: for **area** square the linear factor, for **volume** cube it. This is the single most common conversion mistake.
 
 ```
-   Mass   : 1 kg = 1000 g ,  1 tonne = 1000 kg
+   Mass   : 1 kg = 1000 g ,  1 tonne = 1000 kg ,  1 quintal = 100 kg
    Volume : 1 litre = 1000 cm^3 = 1000 ml ,  1 m^3 = 1000 litres
    Time   : 1 hour = 3600 s
+   Land (Bangladesh, approx): 1 acre = 100 decimal (shotangsho) = 43,560 sq ft;
+                             1 hectare = 2.47 acres (verify local units)
 ```
+**Example 5.** 1 cm³ in m³: `1 cm = 0.01 m`, so `1 cm³ = (0.01)³ = 0.000001 m³ = 10⁻⁶ m³`.
 
 ### Fractions, decimals and percentages
 | Fraction | Decimal | Percent |
@@ -3932,7 +3988,10 @@ The rule: for **area** square the linear factor, for **volume** cube it. This is
 | 1/4 | 0.25 | 25% |
 | 1/5 | 0.2 | 20% |
 | 1/6 | 0.1667 | 16⅔% |
+| 1/7 | 0.1429 | 14 2/7 % |
 | 1/8 | 0.125 | 12.5% |
+| 1/9 | 0.111… | 11 1/9 % |
+| 1/10 | 0.1 | 10% |
 | 3/4 | 0.75 | 75% |
 | 2/3 | 0.667 | 66⅔% |
 
@@ -3944,6 +4003,8 @@ Learning this table makes percentage questions much faster — `16⅔%` is simpl
             Addition, Subtraction
 ```
 Multiplication and division rank equally, left to right; so do addition and subtraction.
+**Example 6.** `8 + 4 × 3 − 6 ÷ 2 = 8 + 12 − 3 = 17` (not 33).
+Brackets order: `( )` first, then `{ }`, then `[ ]`; a bar (vinculum) over numbers is solved before everything.
 
 ```mermaid
 flowchart LR
@@ -3959,6 +4020,27 @@ Classifying the number and fixing the units first removes most of the difficulty
 - Counting 0 as a natural number when the question means counting numbers.
 - Misplacing the decimal point when multiplying.
 - Doing addition before multiplication in a mixed expression.
+- Calling 1 a prime number.
+- Thinking 22/7 is π (it is only an approximation; π is irrational).
+
+### Common exam traps & quick MCQ facts
+- `0.1 × 0.01 + 1 =` **1.001**.
+- `1 cm³ =` **10⁻⁶ m³**; `1 m² = 10⁴ cm²`.
+- Largest 2-digit natural number = **99**; smallest = 10.
+- 999 − 100 = **899** (largest minus smallest 3-digit).
+- Number of 3-digit numbers = 900.
+- Smallest prime = 2; smallest composite = 4; smallest natural = 1; smallest whole = 0.
+- √2, π, e are irrational; 0.5, 1/3, −7 are rational.
+- 0.999… = 1.
+- Product of a non-zero rational and an irrational is irrational.
+- Same numerator → bigger denominator means smaller fraction.
+
+### How to answer the previous questions
+- **`0.1 × 0.01 + 1`:** multiply first (0.001), then add → **1.001**.
+- **1 cm³ কত m³:** `(1/100)³ =` **10⁻⁶ m³ (0.000001 m³)**.
+- **Which one is the smallest? (fractions/decimals):** convert to decimals or cross-multiply in pairs; same numerator → largest denominator wins as smallest.
+- **Largest two-digit natural number:** **99** (natural numbers start at 1; two-digit range 10–99).
+- **তিন অংকের বৃহত্তম ও ক্ষুদ্রতম সংখ্যার পার্থক্য:** `999 − 100 =` **899**.
 
 *Source: own knowledge*
 
@@ -3973,32 +4055,65 @@ Classifying the number and fixing the units first removes most of the difficulty
 
 ## Functions, Matrices & Vectors (4, 0)
 
+### What this topic is about
+- A **function (ফাংশন)** is a machine: put in an input `x`, get exactly one output `f(x)`.
+- A **matrix (ম্যাট্রিক্স)** is a rectangular table of numbers, used to solve linear equations and in computer graphics.
+- A **vector (ভেক্টর)** is a quantity with both size (magnitude) and direction, such as velocity or force.
+- Real-life analogy: a vending machine is a function (button → one item); a marks sheet is a matrix (students × subjects); a push of 10 N towards north is a vector.
+
 ### Functions
 A **function** `f` assigns exactly one output to each input.
 - **Domain** — the set of all allowed **inputs** (x-values).
 - **Codomain** — the set the outputs are drawn from.
-- **Range** — the set of values actually produced.
+- **Range** — the set of values actually produced (range ⊆ codomain).
 
 ```
    f(x) = 1/x        : domain = all real x except 0
    f(x) = sqrt(x)    : domain = x >= 0
    f(x) = x^2        : domain = all reals, range = y >= 0
+   f(x) = log x      : domain = x > 0
+   f(x) = 1/(x - 2)  : domain = all reals except 2
 ```
 So "domain of a function" is **the set of input values for which the function is defined**.
 
+How to find a domain (step by step):
+1. Remove values that make a **denominator zero**.
+2. Keep only values that make what is under an **even root ≥ 0**.
+3. Keep only values that make the inside of a **log > 0**.
+
 **Types:**
-- **One-to-one (injective)** — different inputs give different outputs.
+- **One-to-one (injective)** — different inputs give different outputs (`f(x) = 2x`).
 - **Onto (surjective)** — every element of the codomain is hit.
 - **Bijective** — both; only a bijection has an inverse.
+- **Many-to-one** — two inputs share an output (`x²`: 2 and −2 both give 4). Still a function.
+- **One-to-many** is **not** a function.
+
+**Composition and inverse:**
+```
+   (f o g)(x) = f(g(x))      usually f(g(x)) != g(f(x))
+   Inverse: swap x and y, solve for y.
+   f(x) = 2x + 3  ->  y = 2x + 3  ->  x = (y - 3)/2  ->  f^-1(x) = (x - 3)/2
+```
+**Example 1.** `f(x) = x² + 1`, `g(x) = 2x`. Then `f(g(3)) = f(6) = 37`, but `g(f(3)) = g(10) = 20`.
+
+- **Even function:** `f(−x) = f(x)` (x², cos x). **Odd function:** `f(−x) = −f(x)` (x³, sin x).
 
 ### Matrices
 A **matrix** is a rectangular array of numbers, written `m × n` (rows × columns).
 
 ```
    Addition : same size only, element by element
+   Scalar multiplication : multiply every element
    Multiplication A(m x n) x B(n x p) = C(m x p)
        -- the inner dimensions must match
+       -- C(i, j) = row i of A  dot  column j of B
    AB is generally NOT equal to BA
+   Transpose A^T : rows become columns
+```
+**Example 2 (multiplication).**
+```
+   [1 2]   [5 6]   [1x5 + 2x7   1x6 + 2x8]   [19 22]
+   [3 4] x [7 8] = [3x5 + 4x7   3x6 + 4x8] = [43 50]
 ```
 
 **Determinant of a 2 × 2 matrix:**
@@ -4006,9 +4121,16 @@ A **matrix** is a rectangular array of numbers, written `m × n` (rows × column
    A = [ a  b ]        det(A) = ad - bc
        [ c  d ]
 ```
+**Determinant of a 3 × 3 matrix** (expand along the first row):
+```
+   | a b c |
+   | d e f | = a(ei - fh) - b(di - fg) + c(dh - eg)
+   | g h i |
+```
+Properties: swapping two rows changes the sign; two equal rows → det = 0; `det(AB) = det(A) det(B)`; `det(A^T) = det(A)`; `det(kA) = kⁿ det(A)` for an `n × n` matrix.
 
 **Singular matrix** — a square matrix with `det = 0`. It has **no inverse**.
-**Example.** For what `k` is `[[k, 8], [4, 2k]]` singular?
+**Example 3 (singular, find k).** For what `k` is `[[k, 8], [4, 2k]]` singular?
 ```
    det = k(2k) - 8(4) = 2k^2 - 32 = 0
    k^2 = 16   ->   k = 4 or k = -4
@@ -4017,63 +4139,125 @@ A **matrix** is a rectangular array of numbers, written `m × n` (rows × column
 **Special matrices:**
 | Name | Condition |
 |---|---|
+| Square | rows = columns |
+| Diagonal | non-zero only on the main diagonal |
 | Identity `I` | 1 on the diagonal, 0 elsewhere; `AI = A` |
+| Zero / null | all elements 0 |
 | Symmetric | `A^T = A` |
-| Skew-symmetric | `A^T = −A` |
+| Skew-symmetric | `A^T = −A` (diagonal must be 0) |
 | Singular | `det(A) = 0` |
 | **Idempotent** | `A² = A` |
 | Involutory | `A² = I` |
 | Nilpotent | `A^k = 0` for some k |
 | Orthogonal | `A^T A = I` |
+| Upper triangular | all entries below the diagonal are 0 |
 
-**Example.** A square matrix with `A² = A` is called **idempotent**.
+**Example 4.** A square matrix with `A² = A` is called **idempotent** (e.g. the identity matrix and the zero matrix are idempotent).
 
 **Inverse of a 2 × 2 matrix:**
 ```
    A^-1 = (1/det A) [  d  -b ]
                     [ -c   a ]
+   Swap a and d, change the signs of b and c, divide by det.
+```
+Example: `A = [[4, 7], [2, 6]]`, det = 24 − 14 = 10 → `A⁻¹ = (1/10)[[6, −7], [−2, 4]]`.
+
+**Rank:** the number of linearly independent rows (or columns). A non-singular `n × n` matrix has rank `n`.
+
+**Solving equations (Cramer's rule, 2 variables):**
+```
+   a1 x + b1 y = c1
+   a2 x + b2 y = c2
+   D = a1 b2 - a2 b1,  Dx = c1 b2 - c2 b1,  Dy = a1 c2 - a2 c1
+   x = Dx / D,  y = Dy / D        (D = 0 -> no unique solution)
 ```
 
 ### Vectors
-A vector has both **magnitude** and **direction**, written `a = x i + y j + z k`.
+A vector has both **magnitude** and **direction**, written `a = x i + y j + z k` (`i, j, k` are unit vectors along the x, y, z axes).
+- **Scalar** = only size (mass, time, speed, temperature). **Vector** = size + direction (velocity, force, displacement).
+
+**Magnitude and unit vector:**
+```
+   |a| = sqrt(x^2 + y^2 + z^2)
+   Unit vector in the direction of a = a / |a|
+```
+Example: `a = 3i + 4j` → `|a| = 5`, unit vector = `(3/5)i + (4/5)j`.
 
 **Dot (scalar) product** — gives a **number**:
 ```
    a . b = a1 b1 + a2 b2 + a3 b3 = |a| |b| cos(theta)
    Perpendicular vectors  ->  a . b = 0
+   i.i = j.j = k.k = 1      i.j = j.k = k.i = 0
 ```
-**Example.** `(5i + j − 3k) · (3i − 4j + 7k)`.
+**Example 5 (scalar product).** `(5i + j − 3k) · (3i − 4j + 7k)`.
 ```
    = 5(3) + 1(-4) + (-3)(7)
    = 15 - 4 - 21 = -10
+```
+A negative dot product means the angle between them is more than 90°.
+
+**Example 6 (angle between vectors).** `a = i + j`, `b = i`.
+```
+   a.b = 1,  |a| = sqrt2,  |b| = 1
+   cos(theta) = 1/sqrt2  ->  theta = 45 degrees
 ```
 
 **Cross (vector) product** — gives a **vector** perpendicular to both:
 ```
    |a x b| = |a| |b| sin(theta)
    Parallel vectors  ->  a x b = 0
+   i x j = k,  j x k = i,  k x i = j     (reverse order -> minus sign)
+   a x b = -(b x a)
+             | i   j   k  |
+   a x b =   | a1  a2  a3 |
+             | b1  b2  b3 |
 ```
-
-**Magnitude:**
-```
-   |a| = sqrt(x^2 + y^2 + z^2)
-```
+- `|a × b|` = area of the parallelogram made by `a` and `b`; half of it = triangle area.
 
 ```mermaid
 flowchart LR
     M["Square matrix A"] --> D["Compute det(A)"]
     D -->|"det = 0"| S["Singular: no inverse"]
     D -->|"det != 0"| I["Invertible: A^-1 exists"]
-    V["Two vectors"] --> P["Dot product -> a number"]
-    V --> C["Cross product -> a vector"]
+    V["Two vectors"] --> P["Dot product gives a number"]
+    V --> C["Cross product gives a vector"]
 ```
 For a matrix the determinant decides everything; for vectors, "dot gives a number, cross gives a vector" is the whole distinction.
+
+### Dot vs cross product
+| | Dot product | Cross product |
+|---|---|---|
+| Result | scalar (number) | vector |
+| Formula | `|a||b| cos θ` | `|a||b| sin θ` (direction by right-hand rule) |
+| Zero when | perpendicular | parallel |
+| Order | `a·b = b·a` | `a×b = −b×a` |
+| Use | angle, work done | area, torque |
 
 ### Common mistakes
 - Multiplying matrices of mismatched sizes, or assuming `AB = BA`.
 - Writing the dot product as a vector. It is a **scalar**.
 - Forgetting the minus signs in the 2×2 inverse formula.
 - Thinking a singular matrix is one full of zeros — it only needs `det = 0`.
+- Mixing up domain (inputs) with range (outputs).
+- Forgetting the negative root (`k² = 16` gives k = ±4).
+
+### Common exam traps & quick MCQ facts
+- Domain = set of allowed **inputs**; range = set of actual outputs.
+- `A² = A` → **idempotent**; `A² = I` → involutory; `Aᵏ = 0` → nilpotent.
+- Singular ⇔ `det = 0` ⇔ no inverse.
+- `[[k, 8], [4, 2k]]` singular → **k = ±4**.
+- `(5i + j − 3k)·(3i − 4j + 7k) =` **−10**.
+- `(AB)ᵀ = BᵀAᵀ`; `(AB)⁻¹ = B⁻¹A⁻¹`.
+- An `m × n` matrix has `mn` elements.
+- `i × i = 0`, `i · i = 1`.
+- Perpendicular → dot = 0; parallel → cross = 0.
+- Only bijective functions have inverses.
+
+### How to answer the previous questions
+- **k for which `[[k, 8], [4, 2k]]` is singular:** set `2k² − 32 = 0` → **k = ±4**.
+- **Scalar product of `5i + j − 3k` and `3i − 4j + 7k`:** multiply matching components and add → **−10**.
+- **Square matrix with `A² = A`:** **idempotent matrix**.
+- **Domain of a function is:** the **set of all input values (x) for which the function is defined**.
 
 *Source: own knowledge*
 
@@ -4085,15 +4269,26 @@ For a matrix the determinant decides everything; for vectors, "dot gives a numbe
 
 ## Numerical Methods, Root Finding & Optimization (2, 2)
 
+### What this topic is about
+- **Numerical methods (নিউমেরিক্যাল মেথড)** find approximate answers step by step when an exact formula is impossible or too hard (e.g. `x³ − x − 1 = 0`, `x = cos x`).
+- A **root** of `f(x) = 0` is a value of `x` that makes `f(x)` zero — where the graph cuts the x-axis.
+- **Optimization** (here: linear programming and the simplex method) finds the best value (maximum profit, minimum cost) under limits.
+- Real-life analogy: guessing a number between 1 and 100 by asking "higher or lower?" — each answer halves the range. That is exactly the bisection method.
+
 ### Why numerical methods
 Many equations cannot be solved exactly. Numerical methods find the root step by step, to any accuracy you want.
+- **Iteration** = repeating the same rule, each time using the last answer.
+- **Convergence** = the answers get closer and closer to the true root.
+- **Tolerance** = how close is "close enough" (e.g. 0.001).
+- **Intermediate Value Theorem:** if `f` is continuous and `f(a)`, `f(b)` have opposite signs, at least one root lies between `a` and `b`. This is the foundation of bracketing methods.
 
-**Methods for finding a root of `f(x) = 0`:**
-1. **Bisection method**
-2. **False position (Regula Falsi)**
-3. **Newton–Raphson method**
-4. **Secant method**
-5. **Fixed-point iteration**
+**Methods for finding a root of `f(x) = 0` (names often asked):**
+1. **Bisection method** (interval halving) — bracketing
+2. **False position (Regula Falsi)** — bracketing
+3. **Newton–Raphson method** — open, uses the derivative
+4. **Secant method** — open, no derivative
+5. **Fixed-point (simple) iteration** — rewrite as `x = g(x)`
+6. Graphical method and Muller's method (less common)
 
 ### Bisection method
 Needs two starting points `a` and `b` with `f(a)` and `f(b)` of **opposite signs** — then a root must lie between them.
@@ -4102,62 +4297,114 @@ Needs two starting points `a` and `b` with `f(a)` and `f(b)` of **opposite signs
    2. Take the midpoint  c = (a + b)/2
    3. If f(a) x f(c) < 0, the root is in [a, c], so set b = c
       Otherwise the root is in [c, b], so set a = c
+      (If f(c) = 0 exactly, c is the root - stop.)
    4. Repeat until |b - a| is smaller than the required accuracy
 ```
 It is **slow but always works** (guaranteed convergence), and the error halves each step:
 ```
-   error after n steps = (b - a) / 2^n
+   error after n steps <= (b - a) / 2^n
+   steps needed for accuracy e :  n >= log2( (b - a) / e )
 ```
+Example: interval length 1, accuracy 0.001 → `2ⁿ ≥ 1000` → **n = 10** steps.
 
-**Worked example.** Find a root of `x² − 3 = 0` in [1, 2].
+**Worked example 1 (written question).** Find a root of `x² − 3 = 0` in [1, 2].
 ```
    f(1) = -2  (negative)      f(2) = 1  (positive)   -> a root is inside
 
-   step 1 : c = 1.5   , f = -0.75  -> same sign as f(1) -> a = 1.5
-   step 2 : c = 1.75  , f =  0.0625 -> opposite -> b = 1.75
-   step 3 : c = 1.625 , f = -0.3594 -> a = 1.625
-   step 4 : c = 1.6875, f = -0.1523 -> a = 1.6875
-   step 5 : c = 1.71875, f = -0.0459 -> a = 1.71875
+   step   a        b        c = mid    f(c)       new interval
+   1      1        2        1.5       -0.75       [1.5, 2]
+   2      1.5      2        1.75      +0.0625     [1.5, 1.75]
+   3      1.5      1.75     1.625     -0.3594     [1.625, 1.75]
+   4      1.625    1.75     1.6875    -0.1523     [1.6875, 1.75]
+   5      1.6875   1.75     1.71875   -0.0459     [1.71875, 1.75]
+   6      1.71875  1.75     1.734375  +0.0081     [1.71875, 1.734375]
+   7      1.71875  1.734375 1.7265625 -0.0190     [1.7265625, 1.734375]
    ...converging to  sqrt(3) = 1.7320508...
 ```
+Answer: root ≈ **1.732** (true value √3).
+
+How to explain it in a written answer (বাইসেকশান পদ্ধতি): state the condition `f(a)f(b) < 0`, the midpoint rule, the interval-replacement rule, the stopping rule, then show 4–6 rows of the table.
+
+### False position (Regula Falsi)
+Instead of the midpoint, use the point where the straight line joining `(a, f(a))` and `(b, f(b))` cuts the x-axis:
+```
+   c = ( a f(b) - b f(a) ) / ( f(b) - f(a) )
+```
+**Example 2.** `x² − 3` on [1, 2]: `c = (1×1 − 2×(−2))/(1 − (−2)) = 5/3 = 1.667`; f(1.667) = −0.222 → new interval [1.667, 2]. Faster than bisection here.
 
 ### Newton–Raphson method
 ```
    x_(n+1) = x_n - f(x_n) / f'(x_n)
+      x_n    = current guess
+      f(x_n) = function value at the guess
+      f'(x_n)= slope (derivative) at the guess
 ```
-Fast — it has **quadratic convergence**, which means the number of correct digits roughly **doubles** at every iteration. So `k` iterations give about `2^k` times the starting accuracy in digit terms.
+Idea: draw the tangent at the current point and slide down it to where it meets the x-axis.
+
+Fast — it has **quadratic convergence**, which means the number of correct digits roughly **doubles** at every iteration. So after `k` iterations the number of correct digits is multiplied by about `2^k`.
 
 For a square root, `f(x) = x² − N` gives the famous formula:
 ```
    x_(n+1) = (1/2)( x_n + N / x_n )
 ```
-**Example.** `√3` starting from `x₀ = 2`:
+**Example 3.** `√3` starting from `x₀ = 2`:
 ```
-   x1 = (2 + 1.5)/2     = 1.75
+   x1 = (2 + 1.5)/2       = 1.75
    x2 = (1.75 + 1.7143)/2 = 1.732143
-   x3 = 1.7320508...      -> already 8 correct digits
+   x3 = 1.7320508...      -> already about 8 correct digits
+   correct digits roughly: 1 -> 2 -> 4 -> 8  (doubling)
+```
+**Example 4 (non-square-root).** `f(x) = x³ − 2x − 5`, `x₀ = 2`.
+```
+   f(2) = 8 - 4 - 5 = -1,   f'(x) = 3x^2 - 2,  f'(2) = 10
+   x1 = 2 - (-1)/10 = 2.1
+   f(2.1) = 9.261 - 4.2 - 5 = 0.061,  f'(2.1) = 11.23
+   x2 = 2.1 - 0.061/11.23 = 2.0946
 ```
 Weakness: it needs the derivative, and it fails or diverges if `f'(x)` is near zero or the starting guess is poor.
 
+### Secant and fixed-point (short)
+```
+   Secant : x_(n+1) = x_n - f(x_n) (x_n - x_(n-1)) / ( f(x_n) - f(x_(n-1)) )
+            (Newton-Raphson with the derivative replaced by a slope of two points)
+   Fixed point : rewrite f(x) = 0 as x = g(x), then x_(n+1) = g(x_n)
+                 converges if |g'(x)| < 1 near the root
+```
+
 ### Comparison
-| Method | Needs | Speed | Always converges? |
+| Method | Needs | Speed (order) | Always converges? |
 |---|---|---|---|
-| Bisection | Two points bracketing the root | Slow (linear) | Yes |
-| False position | Two bracketing points | Medium | Yes |
-| Newton–Raphson | One point + derivative | Very fast (quadratic) | No |
-| Secant | Two points, no derivative | Fast | No |
+| Bisection | Two points bracketing the root | Slow (linear, order 1) | Yes |
+| False position | Two bracketing points | Medium (linear, usually faster) | Yes |
+| Newton–Raphson | One point + derivative | Very fast (quadratic, order 2) | No |
+| Secant | Two points, no derivative | Fast (about 1.62) | No |
+| Fixed-point | `x = g(x)` form | Linear | Only if `|g'| < 1` |
 
 ### Simplex method (linear programming)
-The simplex method maximises or minimises a linear objective subject to linear constraints. It moves from corner to corner of the feasible region until no improvement is possible.
+**Linear programming (LP):** maximise or minimise a linear **objective function** (e.g. `Z = 3x + 5y`) subject to linear **constraints** (`x + y ≤ 4`, `x, y ≥ 0`).
+- The **feasible region** is the area that satisfies all constraints. The optimum is always at a **corner (vertex)**.
+- **Graphical method** (2 variables): draw the constraints, find the corners, evaluate `Z` at each, pick the best.
+- **Simplex method** (any number of variables, by G. B. Dantzig, 1947): moves from corner to corner of the feasible region until no improvement is possible.
+- **Slack variable** is added to a `≤` constraint, **surplus** is subtracted from a `≥` constraint, **artificial** variables are used in Big-M / two-phase methods.
+- **Basic variables** are those currently in the solution; **non-basic** variables are set to zero.
 
-Reading the table at any iteration, with `Δⱼ = Zⱼ − Cⱼ`:
+Reading the table at any iteration (maximisation), with `Δⱼ = Zⱼ − Cⱼ`:
 ```
    Some Delta_j < 0                 -> the solution can still be improved
+                                       (most negative Delta_j enters the basis)
    All  Delta_j >= 0                -> optimal solution reached
    Delta_j = 0 for a NON-BASIC var  -> the solution is optimal but NOT unique;
                                        there are ALTERNATIVE optimal solutions
+   Entering column with no positive entry -> UNBOUNDED solution
+   Artificial variable still positive at the end -> INFEASIBLE problem
 ```
-That last line is the standard exam point: a zero `Δⱼ` on a non-basic variable means that variable can enter the basis without changing the objective value, so **multiple optimal solutions** exist.
+That `Δⱼ = 0` line is the standard exam point: a zero `Δⱼ` on a non-basic variable means that variable can enter the basis without changing the objective value, so **multiple (alternative) optimal solutions** exist.
+
+**Example 5 (graphical LP).** Maximise `Z = 3x + 2y` subject to `x + y ≤ 4`, `x ≤ 3`, `x, y ≥ 0`.
+```
+   Corners: (0,0) Z=0 ; (3,0) Z=9 ; (3,1) Z=11 ; (0,4) Z=8
+   Maximum Z = 11 at x = 3, y = 1
+```
 
 ```mermaid
 flowchart LR
@@ -4169,11 +4416,34 @@ flowchart LR
 ```
 Bisection trades speed for safety; Newton–Raphson trades safety for speed.
 
+### Errors (short)
+- **Absolute error** = |true − approximate|. **Relative error** = absolute error / |true|. **Percentage error** = relative × 100.
+- **Round-off error** comes from limited digits; **truncation error** comes from stopping an infinite process early.
+
 ### Common mistakes
 - Starting bisection without checking that the signs differ.
 - Forgetting that Newton–Raphson needs `f'(x)`, not `f(x)`, in the denominator.
 - Rounding too early — keep extra digits until the final answer.
 - Reading `Δⱼ = 0` on a **basic** variable as an alternative optimum; it must be a **non-basic** variable.
+- Replacing the wrong end of the interval in bisection (keep the half where the sign changes).
+
+### Common exam traps & quick MCQ facts
+- Bisection always converges; it is the slowest of the common methods.
+- Bisection error after n steps ≤ (b − a)/2ⁿ.
+- Newton–Raphson: order 2 (quadratic); digits roughly **double** each iteration.
+- Newton's square-root formula: `x_(n+1) = (x_n + N/x_n)/2`.
+- Secant order ≈ 1.618; needs no derivative.
+- Regula falsi = method of false position.
+- Simplex: `Δⱼ = 0` for a non-basic variable → **alternative (multiple) optimal solutions**.
+- All `Δⱼ ≥ 0` (maximisation) → optimal.
+- LP optimum lies at a corner point of the feasible region.
+- Simplex method was developed by George Dantzig (1947).
+
+### How to answer the previous questions
+- **Simplex: `Δⱼ` = 0 for a non-basic variable:** the solution is **optimal but not unique — alternative optimal solutions exist**.
+- **k Newton–Raphson iterations for a square root — accuracy:** quadratic convergence → correct digits roughly **double each iteration** (about `2ᵏ` times the starting digits).
+- **Root of `x² − 3 = 0` in [1, 2]:** show `f(1) < 0 < f(2)`, then a bisection table (or Newton from x₀ = 2) → **x ≈ 1.732**.
+- **মূল নির্ণয়ের পদ্ধতির নাম ও বাইসেকশান পদ্ধতি ব্যাখ্যা:** list Bisection, False position, Newton–Raphson, Secant, Fixed-point iteration; then explain bisection's 4 steps, error formula, and a short worked table.
 
 *Source: own knowledge*
 
@@ -4187,6 +4457,11 @@ Bisection trades speed for safety; Newton–Raphson trades safety for speed.
 
 ## Clock Angles & Angular Measure (4, 0)
 
+### What this topic is about
+- **Clock problems (ঘড়ির সমস্যা)** ask the angle between the hour hand and the minute hand at a given time, or the time when they make a given angle.
+- **Angular measure** is the general idea of measuring turning in degrees or radians — used for wheels, fans and gears too.
+- Real-life analogy: a race on a circular track. The minute hand is the fast runner, the hour hand is the slow runner. How far apart they are is the angle.
+
 ### The basic numbers
 ```
    A full circle          = 360 degrees
@@ -4195,7 +4470,16 @@ Bisection trades speed for safety; Newton–Raphson trades safety for speed.
 
    Minute hand : 360 degrees in 60 minutes  =  6 degrees per minute
    Hour hand   : 360 degrees in 12 hours    =  0.5 degrees per minute
+                 (= 30 degrees per hour)
    Relative speed of minute over hour = 6 - 0.5 = 5.5 degrees per minute
+   Second hand : 6 degrees per second (360 degrees per minute)
+```
+
+### Position of each hand (measured clockwise from 12)
+```
+   Hour hand position   = 30H + 0.5M     degrees
+   Minute hand position = 6M             degrees
+      H = hour on the dial (12 counts as 0), M = minutes past the hour
 ```
 
 ### The angle formula
@@ -4203,63 +4487,90 @@ Bisection trades speed for safety; Newton–Raphson trades safety for speed.
    Angle = | 30 H - 5.5 M |
 
    H = hour reading, M = minutes past the hour
-   If the result is more than 180, take  360 - result.
+   If the result is more than 180, take  360 - result  (the smaller angle).
+   The two angles always add up to 360 (smaller + reflex).
 ```
+How it comes: `(30H + 0.5M) − 6M = 30H − 5.5M`.
 
-**Example.** At exactly 4 o'clock (H = 4, M = 0):
+**Example 1 (whole hour).** At exactly 4 o'clock (H = 4, M = 0):
 ```
    Angle = |30(4) - 5.5(0)| = 120 degrees
 ```
-**Example.** At 6:30 (H = 6, M = 30):
+Shortcut at an exact hour: angle = 30 × H (if > 180, use 360 − it). 4 o'clock = 120°, 9 o'clock = 270° → **90°**.
+
+**Example 2 (half past — the classic trap).** At 6:30 (H = 6, M = 30):
 ```
    Angle = |30(6) - 5.5(30)| = |180 - 165| = 15 degrees
 ```
-Note the trap: at 6:30 the hour hand is **not** on 6 — it has moved half way to 7. Beginners answer 180°, which is wrong; the answer is **15°**.
+Note the trap: at 6:30 the hour hand is **not** on 6 — it has moved half way to 7 (15° past 6). Beginners answer 0° or 180°; the answer is **15°** (সাড়ে ছয়টায় ক্ষুদ্রতম কোণ ১৫°).
 
-**Example.** At 3:20:
+**Example 3.** At 3:20:
 ```
    Angle = |30(3) - 5.5(20)| = |90 - 110| = 20 degrees
 ```
+
+**Example 4 (needs the 360 rule).** At 10:10:
+```
+   Angle = |300 - 55| = 245  ->  smaller angle = 360 - 245 = 115 degrees
+```
+
+**Example 5 (with seconds).** At 2:15:30 → M = 15.5: `|60 − 85.25| = 25.25°`.
 
 ### Standard clock situations
 ```
    Hands together (0 degrees)  : 11 times in 12 hours (22 times a day)
    Hands opposite (180 degrees): 11 times in 12 hours (22 times a day)
    Hands at right angles       : 22 times in 12 hours (44 times a day)
+   Hands in a straight line (0 or 180): 22 times in 12 hours (44 a day)
 
    The hands overlap every 720/11 = 65 5/11 minutes
 ```
 The reason there are 11, not 12, overlaps is that between 11 and 12 o'clock the hands meet only at 12.
+- Hands coincide between 3 and 4 at `M = 30×3/5.5 = 16 4/11` minutes past 3.
 
 ### Time for a given angle
 Rearranging the formula:
 ```
-   M = ( 30H -+ Angle ) / 5.5
+   M = ( 30H -+ Angle ) / 5.5   =  (2/11)(30H -+ Angle)
+   Use both signs; keep answers between 0 and 60.
 ```
-**Example.** After 4 o'clock, when are the hands at 90°?
+**Example 6.** After 4 o'clock, when are the hands at 90°?
 ```
    M = (120 - 90)/5.5 = 5.45 min   ->  about 4:05:27
    M = (120 + 90)/5.5 = 38.18 min  ->  about 4:38:11
 ```
+
+### Faulty clocks (gaining / losing time)
+- A clock that gains 5 minutes per hour shows 65 minutes for every 60 true minutes. True time = shown time × 60/65.
+- A correct clock shows the hands together every 65 5/11 min; if they meet every 64 min, the clock is **gaining** time (verify the direction with the formula: gain per day = (720/11 − 64)/64 × 1440 minutes).
 
 ### Angular measure in general
 The same idea applies to any rotating object.
 ```
    1 revolution = 360 degrees = 2 pi radians
    Degrees = revolutions x 360
+   rpm = revolutions per minute ;  rps = rpm / 60
+   Angular speed (degrees/s) = rps x 360
+   Angular speed (rad/s)     = omega = 2 pi x rps
 ```
-**Example.** A wheel turns 90 times per minute. How many degrees per second?
+**Example 7 (wheel).** A wheel turns 90 times per minute. How many degrees per second?
 ```
    90 revolutions / 60 seconds = 1.5 revolutions per second
    1.5 x 360 = 540 degrees per second
+   (in radians: 1.5 x 2pi = 3pi rad/s)
 ```
+**Example 8 (distance by a wheel).** A wheel of radius 35 cm makes 100 turns. Distance = `100 × 2πr = 100 × 2 × 22/7 × 35 = 22,000 cm = 220 m`.
 
 **Degrees and radians:**
 ```
    180 degrees = pi radians
    1 radian    = 180/pi = 57.3 degrees (approx)
+   degrees -> radians : multiply by pi/180
+   radians -> degrees : multiply by 180/pi
    Arc length  = r x theta   (theta in radians)
+   Sector area = (1/2) r^2 theta
 ```
+Other units: 1 degree = 60 minutes (′), 1 minute = 60 seconds (″). A **grade (gon)**: right angle = 100 grades.
 
 ```mermaid
 flowchart LR
@@ -4267,15 +4578,41 @@ flowchart LR
     T --> N["Minute hand = 6M"]
     H --> D["Angle = difference"]
     N --> D
-    D --> C["If > 180, use 360 - angle"]
+    D --> C["If more than 180, use 360 minus angle"]
 ```
 The hour hand keeps moving during the hour — remembering that solves almost every clock question.
+
+### Quick angle table (exact hours)
+| Time | Angle | Time | Angle |
+|---|---|---|---|
+| 1:00 | 30° | 7:00 | 150° |
+| 2:00 | 60° | 8:00 | 120° |
+| 3:00 | 90° | 9:00 | 90° |
+| 4:00 | 120° | 10:00 | 60° |
+| 5:00 | 150° | 11:00 | 30° |
+| 6:00 | 180° | 12:00 | 0° |
 
 ### Common mistakes
 - Treating the hour hand as fixed on the hour mark.
 - Forgetting to convert a result above 180° into the smaller angle.
 - Saying the hands overlap 12 times in 12 hours (it is 11).
 - Mixing up degrees per minute for the two hands (6 vs 0.5).
+- In wheel questions, forgetting to convert per minute to per second.
+
+### Common exam traps & quick MCQ facts
+- Minute hand 6°/min; hour hand 0.5°/min; relative 5.5°/min.
+- 4:00 → **120°**; 6:30 → **15°**; 3:00 → 90°; 3:30 → 75°; 12:30 → 165°.
+- Hands overlap 11 times in 12 h, 22 times a day.
+- Right angle 44 times a day.
+- Overlap interval = 65 5/11 minutes.
+- 90 rpm = 1.5 rps = **540°/s**.
+- π rad = 180°, 1 rad ≈ 57.3°.
+- Hour hand turns 30° per hour, 720° per day.
+
+### How to answer the previous questions
+- **চাকা প্রতি মিনিটে ৯০ বার ঘুরলে ১ সেকেন্ডে কত ডিগ্রি:** `90/60 = 1.5` rps × 360 → **540°**.
+- **সাড়ে ছয়টায় ক্ষুদ্রতম কোণ:** `|180 − 165| =` **15°**.
+- **৪টায় দুই কাঁটার কোণ (both versions):** `30 × 4 =` **120°**.
 
 *Source: own knowledge*
 
