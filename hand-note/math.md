@@ -2709,31 +2709,81 @@ Convert units first, then pick the right distance — that is where most marks a
 
 ## Analytical Reasoning, Puzzles & Magic Squares (5, 4)
 
+### What this topic is about
+- **Analytical reasoning** = solving a problem using only the given facts and careful logic, not formulas.
+- Exams mix several small families: direction sense, weighing (balance) puzzles, syllogism, verbal analogy, order and ranking, seating arrangement, knights and knaves, magic squares and number-placement puzzles.
+- Real-life analogy: a detective. He writes every clue down, fixes what is certain first, and throws away every possibility that breaks a clue.
+- Golden rule for all of them: **draw it**. A picture (path, circle, grid, Venn) turns a confusing paragraph into simple bookkeeping.
+
+### General method (works for every puzzle)
+1. Read the whole question once; list every condition as a short line (`D = A + 2`, `E between F and G`).
+2. Draw the frame: a compass, a circle of seats, a row, a grid or Venn circles.
+3. Fix the **most constrained** item first (the person named in most clues, the corner that appears in two sides).
+4. Apply the other conditions one by one. Write alternatives as Case 1 / Case 2 when a clue allows two places.
+5. Delete any case that breaks a condition.
+6. Check the final answer against **every** condition again.
+
+```mermaid
+flowchart LR
+    P["Puzzle"] --> D["Draw it: path, circle, grid"]
+    D --> F["Fix the most constrained item first"]
+    F --> A["Apply each condition one at a time"]
+    A --> C["Check the answer against EVERY condition"]
+```
+Drawing and fixing the most-constrained element first turns reasoning puzzles into bookkeeping.
+
 ### Direction sense
 Draw the path on paper. North is up, east is right. Cancel opposite movements, then use Pythagoras for the straight-line distance.
-**Example.** 5 m north, 3 m east, 2 m south.
+```
+              N
+              |
+        W ----+---- E
+              |
+              S
+   Turning RIGHT from North -> East, from East -> South,
+           from South -> West, from West -> North (clockwise)
+   Turning LEFT is anticlockwise.
+   NE, NW, SE, SW sit exactly halfway (45 degrees) between two main directions.
+```
+**Example 1.** 5 m north, 3 m east, 2 m south.
 ```
    North-south : 5 - 2 = 3 m north
    East-west   : 3 m east
    Distance = sqrt(3^2 + 3^2) = 3 sqrt2 = 4.24 m (approx)
+   Direction from start: North-East
 ```
+**Example 2.** A man walks 10 km east, turns left and walks 6 km, turns left again and walks 18 km. Where is he?
+```
+   East 10, then left = North 6, then left = West 18
+   East-west : 10 - 18 = 8 km West
+   North     : 6 km
+   Distance = sqrt(8^2 + 6^2) = sqrt(100) = 10 km, towards North-West
+```
+- Shadow trick: in the **morning** the sun is in the east, so shadows fall to the **west**; in the evening shadows fall to the east.
 
 ### Weighing puzzles (balance scale)
 A balance gives **three** outcomes (left heavier, right heavier, equal), so each weighing splits the items into 3 groups.
 ```
    With k weighings you can find the odd item among up to 3^k items
-   3^1 = 3, 3^2 = 9, 3^3 = 27
+   (when you already know the odd one is HEAVIER, or already know it is LIGHTER)
+   3^1 = 3, 3^2 = 9, 3^3 = 27, 3^4 = 81
+
+   Minimum weighings = smallest k with 3^k >= n
 ```
-**Example.** 8 balls, one heavier. `3^2 = 9 ≥ 8`, so **2 weighings** are enough.
+**Example 3.** 8 balls, one heavier. `3^2 = 9 ≥ 8`, so **2 weighings** are enough.
 ```
-   Weighing 1 : 3 vs 3
-       balanced -> the heavy ball is in the remaining 2
+   Weighing 1 : 3 vs 3   (2 kept aside)
+       balanced   -> the heavy ball is in the remaining 2
        unbalanced -> it is in the heavier group of 3
    Weighing 2 : compare 1 vs 1 from that group of 2 or 3
+       (with 3 balls: weigh 1 vs 1; if equal, the third is heavy)
 ```
+- Common wrong answer: **3** weighings (by halving 8 → 4 → 2 → 1). Halving ignores the "equal" outcome.
+- 9 balls, one heavy → still **2**. 27 balls → **3**.
+- Famous 12-coin problem (odd coin may be heavier OR lighter, and you must say which): **3** weighings (verify the general formula `(3^k − 3)/2 ≥ n` for the "unknown heavier/lighter" case).
 
 ### Syllogism
-A **syllogism** draws a conclusion from two given statements.
+A **syllogism** draws a conclusion from two given statements (premises).
 ```
    All birds have beaks.        (major premise)
    All sparrows are birds.      (minor premise)
@@ -2741,59 +2791,137 @@ A **syllogism** draws a conclusion from two given statements.
 ```
 Use Venn circles: draw the premises, then check whether the conclusion **must** follow. A conclusion that is merely *possible* is not valid.
 
+| Statement | Venn picture | Valid conversion |
+|---|---|---|
+| All A are B | circle A fully inside B | Some B are A |
+| No A is B | A and B do not touch | No B is A |
+| Some A are B | circles overlap | Some B are A |
+| Some A are not B | part of A outside B | no conversion |
+
+Rules of thumb:
+- All + All → All (`All A are B, All B are C → All A are C`).
+- All + No → No (`All A are B, No B is C → No A is C`).
+- Some + All → Some (`Some A are B, All B are C → Some A are C`).
+- Two "Some" premises → **no definite conclusion**.
+- Two negative premises → no definite conclusion.
+
 Common invalid pattern (converse error):
 ```
    All A are B.  ->  does NOT give  All B are A.
+   (All sparrows are birds, but not all birds are sparrows.)
 ```
+- Other reasoning words exams use: **deduction** (general rule → particular case, like the bird example), **induction** (many particular cases → general rule), **analogy** (similar relation), **fallacy** (an error in reasoning).
 
 ### Verbal analogy
-Find the **relationship** in the first pair, then match it.
+Find the **relationship** in the first pair, make a sentence of it, then test each option with the same sentence.
 ```
    OATH : PROMISE
-   An oath IS a formal kind of promise  ->  "a type of" relationship
-   Look for a pair where the first word is a formal version of the second.
+   Sentence: "An oath is a solemn (formal, serious) kind of promise."
+   Look for a pair where the first word is a stronger / more formal version of the second.
+   Good fits: VOW : PLEDGE, DECREE : ORDER, ROAR : SOUND (verify against the actual options)
 ```
-Common relationship types: synonym, antonym, part–whole, tool–user, cause–effect, degree (warm : hot).
+Common relationship types:
+
+| Type | Example |
+|---|---|
+| Synonym | big : large |
+| Antonym | hot : cold |
+| Part – whole | page : book |
+| Worker – tool | carpenter : saw |
+| Cause – effect | virus : disease |
+| Degree / intensity | warm : hot, like : love |
+| Type of | sparrow : bird |
+| Product – raw material | bread : flour |
+| Young one | cow : calf |
+
+Trap: the order matters. If the stem is `part : whole`, an option `whole : part` is wrong.
 
 ### Order and ranking
 Write the given comparisons as one chain.
-**Example.** M is older than N but younger than O.
+**Example 4.** M is older than N but younger than O.
 ```
    N < M < O        (in age)
    So: n < m < o
 ```
 Anything not implied by the chain is unknown — do not assume it.
 
-### Circular seating
+Rank formulas (row of people):
+```
+   Total = (rank from left) + (rank from right) - 1
+   Rank from right = Total - rank from left + 1
+```
+Example: Rahim is 7th from the left and 12th from the right → total = 7 + 12 − 1 = **18**.
+
+### Seating arrangement
+**Linear (row):** decide which way the people face. Facing north → their right is your right (east).
+
+**Circular (facing centre):**
 ```
    1. Draw the circle and mark the seats.
    2. Fix ONE person first (the one with the most information).
-   3. "Two seats to the right" means two seats clockwise as seen from the centre.
-   4. Fill in only what is forced; keep alternatives in a small list.
+   3. Facing the centre: "right" = anticlockwise, "left" = clockwise
+      (as seen from above). Decide the convention once and keep it.
+   4. "Two seats to the right" means skip one seat.
+   5. Fill in only what is forced; keep alternatives as Case 1 / Case 2.
 ```
-With 7 people A–G and rules such as "D sits two seats right of A", start by placing A, place D, then apply each remaining rule in turn.
+- With `n` people around a round table, the number of different arrangements is `(n − 1)!` (only relative position matters).
+
+**Worked example (the PGCB cap puzzle).** A–G sit in a circle; colours red/blue/green; A green, C blue, E red; D two seats right of A; C two seats left of B; E between F and G; neighbours never share a colour.
+```
+   Number the seats 0..6 going one way round. Put A at 0, so D is at 2.
+   Free seats: 1, 3, 4, 5, 6 for B, C, E, F, G.
+   F-E-G need three seats in a row  ->  {3,4,5} or {4,5,6}.
+   Seat 1 must then hold B or C.
+     Case 1: C = 1, B = 3, and F/E/G = 4,5,6 (E at 5)
+     Case 2: B = 1, C = 6, and F/E/G = 3,4,5 (E at 4)
+   Now colour with the rule "neighbours differ":
+     Case 1 order: A(g) C(b) D  B  F/G  E(r)  G/F
+       seat 6 sits between E(red) and A(green) -> must be BLUE
+       D sits between C(blue) and B -> green or red, and so on.
+```
+- Seven seats in a circle with 3 colours leave more than one valid colouring with only these clues, so write the case table, apply "neighbours differ" to each seat, and state every forced colour (for example the person between E and A must wear **blue**). If the exam version had an extra clue, it decides the remaining seats (verify the original wording).
+- Note: an odd circle (7 seats) can never be coloured with only 2 colours, which is why a third colour is needed.
 
 ### Knights and knaves
-A classic logic puzzle:
+A classic logic puzzle (made famous by Raymond Smullyan):
 - **Knights** always tell the truth.
 - **Knaves** always lie.
 
-Method: assume a person is a knight, follow the consequences, and see whether anything contradicts. If it does, the person is a knave.
+Method: assume a person is a knight, follow the consequences, and see whether anything contradicts. If it does, the person is a knave. Then check the other case too.
 ```
    A says: "I am a knave."
    If A is a knight, the sentence is true, so A is a knave - contradiction.
    If A is a knave, the sentence is false, so A is not a knave - contradiction.
    -> No inhabitant can say this. The statement is impossible.
 ```
-The useful general result: nobody on the island can truthfully or falsely claim to be a knave.
+**Example 5.** A says: "We are both knaves." What are A and B?
+```
+   Suppose A is a knight -> statement true -> A is a knave. Contradiction.
+   So A is a knave -> statement false -> NOT both knaves.
+   A is a knave, so B must be a KNIGHT.
+   Answer: A = knave, B = knight.
+```
+**Example 6.** A says: "B is a knave." B says: "A and I are the same type."
+```
+   Try A knight -> B is a knave -> B's statement is a lie -> A and B differ. Consistent.
+   Try A knave  -> B is a knight -> B's statement true -> A and B same. But A knave, B knight. Contradiction.
+   Answer: A = knight, B = knave.
+```
+- Truth-table link: knight/knave puzzles are propositional logic. Let `p` = "A is a knight"; then "A says S" means `p ↔ S`.
+- The useful general result: nobody on the island can say "I am a knave". Anybody can say "I am a knight".
 
 ### Magic squares
-A **magic square** of order `n` holds the numbers `1` to `n²`, and every row, column and main diagonal adds to the same **magic constant**.
+A **magic square** of order `n` holds the numbers `1` to `n²` once each, and every row, column and main diagonal adds to the same **magic constant** (magic number, ম্যাজিক সংখ্যা).
 ```
-   Magic constant = n (n^2 + 1) / 2
+   Magic constant M = n (n^2 + 1) / 2
+      n   = order (number of rows = number of columns)
+      n^2 = how many numbers are used (1 to n^2)
+   Why: total of 1..n^2 = n^2(n^2+1)/2, shared equally by n rows.
 
-   n = 3 -> 3(9+1)/2 = 15
+   n = 3 -> 3(9+1)/2  = 15
    n = 4 -> 4(16+1)/2 = 34
+   n = 5 -> 5(25+1)/2 = 65
+   n = 6 -> 6(36+1)/2 = 111
 ```
 The 3×3 magic square (magic number **15**), with 5 always at the centre:
 ```
@@ -2805,32 +2933,78 @@ The 3×3 magic square (magic number **15**), with 5 always at the centre:
        | 4 | 3 | 8 |
        +---+---+---+
 ```
+- Centre of a 3×3 square = middle number = `(n² + 1)/2` = 5. Even numbers sit in the corners, odd numbers on the edges.
+- Siamese (de la Loubère) method for odd `n`: put 1 in the middle of the top row; move one up and one right (wrapping around); if that cell is full, move one down instead.
+- No magic square of order 2 exists.
+- If the square uses other numbers (e.g. a starting number `a` and step `d`), magic constant = (sum of all entries) / n.
 
 ### Number-placement puzzles
-**Example.** Place 1–9 on a triangle so that each side adds to 17.
+**Example 7.** Place 1–9 on a triangle (4 numbers per side, corners shared) so that each side adds to 17.
 ```
    1. Each CORNER belongs to two sides, so corners are counted twice.
    2. Sum of all three sides = 45 + (sum of corners) = 3 x 17 = 51
    3. So the corners must add to 51 - 45 = 6  ->  corners are 1, 2, 3
-   4. Fill each side with the remaining numbers so it totals 17.
-      Example side: 1, 5, 8, 3  (1+5+8+3 = 17)
+   4. Middle pairs needed:
+        side with corners 1 and 3 : 17 - 4 = 13
+        side with corners 1 and 2 : 17 - 3 = 14
+        side with corners 2 and 3 : 17 - 5 = 12
+      from the numbers 4..9 (sum 39 = 13 + 14 + 12, good)
+   5. 13 = 4 + 9,  14 = 6 + 8,  12 = 5 + 7
 ```
-The "corners counted twice" idea solves every puzzle of this family.
+```
+                1
+              4   6
+            9       8
+          3   7   5   2
 
-```mermaid
-flowchart LR
-    P["Puzzle"] --> D["Draw it: path, circle, grid"]
-    D --> F["Fix the most constrained item first"]
-    F --> A["Apply each condition one at a time"]
-    A --> C["Check the answer against EVERY condition"]
+   Side 1-4-9-3 = 17,  side 1-6-8-2 = 17,  side 3-7-5-2 = 17
 ```
-Drawing and fixing the most-constrained element first turns reasoning puzzles into bookkeeping.
+The "corners counted twice" idea solves every puzzle of this family (same for 1–6 with side sum 9, 10, 11 or 12).
+
+### Comparison: which tool for which puzzle
+| Puzzle family | Key tool | Typical trap |
+|---|---|---|
+| Direction | cancel opposites + Pythagoras | turning left/right wrongly |
+| Weighing | groups of 3, `3^k ≥ n` | halving instead of thirds |
+| Syllogism | Venn circles | accepting a "possible" conclusion |
+| Analogy | make a sentence of the relation | reversed order |
+| Ranking | one chain, `L + R − 1` | assuming unknown order |
+| Seating | fix one, then cases | left/right in a circle |
+| Knights/knaves | assume and look for contradiction | checking only one case |
+| Magic square | `n(n²+1)/2` | using `n²` instead of `n` in the formula |
+| Number placement | corners counted twice | trying random numbers |
 
 ### Common mistakes
 - Assuming extra information that the puzzle never stated.
 - In syllogisms, accepting a conclusion that is only possible, not forced.
 - Mixing up left and right in circular seating (decide the viewpoint once and stick to it).
 - Forgetting that corners are double-counted in border-sum puzzles.
+- Weighing puzzles: dividing into 2 groups instead of 3.
+- Magic constant for n = 3 written as 45 (that is the total of all nine numbers, not one row).
+
+### Common exam traps & quick MCQ facts
+- Magic constant of order 3 = **15**, order 4 = **34**, order 5 = **65**.
+- Centre of the 3×3 magic square is always **5**.
+- 8 balls, one heavier → **2** weighings; 9 balls → 2; 27 balls → 3.
+- "All birds have beaks; all sparrows are birds; so sparrows have beaks" is a **syllogism** (deductive reasoning).
+- 5 N, 3 E, 2 S → distance **3√2 ≈ 4.24 m**.
+- Round table with n people → `(n − 1)!` arrangements.
+- Total in a row = left rank + right rank − 1.
+- A statement "I am a knave" can be said by **nobody**.
+- Two "Some" premises give no valid conclusion.
+- OATH : PROMISE = a solemn/formal kind of something (degree relation).
+- 1–9 triangle, side 17 → corners 1, 2, 3.
+- Morning shadow points west.
+
+### How to answer the previous questions
+- **তিন ক্রমের ম্যাজিক বর্গে ম্যাজিক সংখ্যা (MCQ and written):** `M = n(n²+1)/2 = 3×10/2 =` **15**; draw the 2-7-6 / 9-5-1 / 4-3-8 square as proof in the written version.
+- **5 m N, 3 m E, 2 m S – distance:** net 3 m N and 3 m E → `√18 =` **3√2 ≈ 4.24 m**.
+- **8 balls, one heavier – weighings:** `3² = 9 ≥ 8` → **2**; show the 3-3-2 split.
+- **Birds/beaks/sparrows – name the reasoning:** **Syllogism** (deductive).
+- **OATH : PROMISE analogy:** relation = "a solemn, formal form of"; choose the option with the same relation and same order (e.g. VOW : PLEDGE type) (verify against the given options).
+- **Seven people in a circle with coloured caps:** fix A, place D two seats away, build Case 1 / Case 2 for B–C and F–E–G, then colour seat by seat with "neighbours differ"; state the forced colours and the remaining alternatives.
+- **Explain knight–knave problem:** define knights (always truth) and knaves (always lie), give the assume-and-contradict method and one worked example (A says "We are both knaves" → A knave, B knight).
+- **1–9 on a triangle, each side 17:** corners = 51 − 45 = 6 → 1, 2, 3; sides 1-4-9-3, 1-6-8-2, 3-7-5-2.
 
 *Source: own knowledge*
 
@@ -2849,37 +3023,67 @@ Drawing and fixing the most-constrained element first turns reasoning puzzles in
 
 ## Ratio, Proportion & Mixtures (6, 3)
 
+### What this topic is about
+- A **ratio (অনুপাত)** compares two quantities of the same kind by division: "for every 2 boys there are 3 girls" is boys : girls = 2 : 3.
+- A **proportion (সমানুপাত)** says two ratios are equal: `2 : 3 = 4 : 6`.
+- A **mixture (মিশ্রণ)** question asks what happens to a ratio when liquids, metals or groups are combined, added or removed.
+- Real-life analogy: a tea recipe of 1 cup milk to 3 cups water. Double the pot → 2 cups milk to 6 cups water; the taste (ratio) is the same.
+- A ratio has **no unit**, and both parts must be in the same unit before comparing (convert 1 kg : 250 g to 1000 : 250 = 4 : 1).
+
 ### Ratio basics
 ```
    a : b  means  a/b.  Multiplying or dividing BOTH parts by the same
    non-zero number does not change the ratio.
 
    If a : b = 2 : 3, write a = 2k and b = 3k.
+      k = the "multiplier" (how many times the ratio was scaled up)
 ```
 Introducing `k` is the single most useful move in ratio questions.
 
-**Example.** Three boys have marbles in the ratio 19 : 5 : 3, and the smallest share is 9.
+How to solve any ratio question (step by step):
+1. Write each quantity as (ratio part) × `k`.
+2. Use the extra fact (total, difference, one known share, a change) to make **one equation** in `k`.
+3. Solve for `k`, then multiply back.
+
+Useful conversions:
+```
+   Share of a in a total T when a : b = m : n   ->   a = T x m/(m+n)
+   Combining a:b and b:c  ->  make the common term b equal
+      a:b = 2:3, b:c = 4:5  ->  a:b = 8:12, b:c = 12:15  ->  a:b:c = 8:12:15
+   Compound ratio of a:b and c:d  =  ac : bd
+   Duplicate ratio of a:b = a^2 : b^2        Sub-duplicate = sqrt(a) : sqrt(b)
+   Inverse ratio of a:b = b:a  (= 1/a : 1/b)
+```
+
+**Example 1 (one share known).** Three boys have marbles in the ratio 19 : 5 : 3, and the smallest share is 9.
 ```
    3k = 9  ->  k = 3
    Largest = 19k = 57 marbles
 ```
-**Example.** Male : female = 13 : 19 in a class of 224 people, which also includes 1 teacher, 1 administrator and 30 evaluators.
+**Example 2 (total known, with extra people).** Male : female = 13 : 19 in a class of 224 people, which also includes 1 teacher, 1 administrator and 30 evaluators.
 ```
    Students = 224 - 32 = 192
    13k + 19k = 192  ->  32k = 192  ->  k = 6
    Males = 78, females = 114
 ```
+Trap: using 224 directly gives `224/32 = 7` and males = 91 — wrong, because the non-students are not part of the ratio.
 
 ### Proportion
 ```
    a : b = c : d      means      a d = b c      (cross multiplication)
-   Third proportional to a and b : b^2 / a
-   Mean proportional between a and b : sqrt(ab)
+      a, d = extremes        b, c = means
+   Fourth proportional to a, b, c : d = bc / a
+   Third proportional to a and b : b^2 / a      (a : b = b : x)
+   Mean proportional between a and b : sqrt(ab) (a : x = x : b)
 ```
+- **Direct proportion:** one goes up, the other goes up at the same rate (more pens → more cost). `y = kx`.
+- **Inverse proportion:** one goes up, the other goes down (more workers → fewer days). `xy = k`.
+- Example: mean proportional of 4 and 9 = √36 = **6**; third proportional to 4 and 6 = 36/4 = **9**.
 
 ### Mixtures — the milk-and-water type
 Track the **quantity of each part**, not the ratio, while things are being added.
-**Example.** 64 litres of milk and water in the ratio 5 : 3. How much water must be added to make it 3 : 5?
+
+**Example 3 (water added to change the ratio).** 64 litres of milk and water in the ratio 5 : 3. How much water must be added to make it 3 : 5?
 ```
    Milk  = 64 x 5/8 = 40 L        Water = 64 x 3/8 = 24 L
    Milk does not change. We need milk : water = 3 : 5.
@@ -2888,13 +3092,21 @@ Track the **quantity of each part**, not the ratio, while things are being added
 ```
 > Check it: 40 : 66.67 = 3 : 5. ✔
 
-**Example.** Three jars with milk : water = 1:2, 2:3 and 3:4 are poured into one jar (equal volumes, say 1 unit each).
+**Example 4 (combining several jars).** Three jars with milk : water = 1:2, 2:3 and 3:4 are poured into one jar (equal volumes, say 1 unit each).
 ```
+   Fraction of milk in each jar = part/(sum of parts)
    Milk  = 1/3 + 2/5 + 3/7 = 35/105 + 42/105 + 45/105 = 122/105
    Water = 2/3 + 3/5 + 4/7 = 70/105 + 63/105 + 60/105 = 193/105
    Ratio = 122 : 193
 ```
 > If the jars are not equal in size, weight each fraction by its volume.
+> Check: 122 + 193 = 315 = 3 x 105, i.e. 3 jars in total. ✔
+
+**Replacement formula (remove and refill).** A container holds `x` litres of pure liquid. `y` litres are taken out and replaced by water, `n` times.
+```
+   Pure liquid left = x (1 - y/x)^n
+```
+Example: 40 L milk, 4 L removed and replaced by water, 2 times → `40 × (36/40)² = 40 × 0.81 = 32.4 L` milk.
 
 ### Rule of alligation
 Used when two things of different "strength" are mixed to a target strength:
@@ -2910,37 +3122,60 @@ Used when two things of different "strength" are mixed to a target strength:
 ```
 This works for price, purity, percentage of milk, or marks — anything measured per unit.
 
+**Example 5.** Rice at Tk 60/kg and Tk 75/kg is mixed to sell at Tk 66/kg (no profit). Ratio?
+```
+   cheaper 60, dearer 75, mean 66
+   cheaper : dearer = (75 - 66) : (66 - 60) = 9 : 6 = 3 : 2
+```
+
 ### Gold purity (karat)
 ```
    Purity % = (Karat / 24) x 100        24K = 100% pure
+      Karat = parts of pure gold out of 24 parts
 
    22K = 22/24 = 91.67%   ->  gold : alloy = 11 : 1
+   21K = 21/24 = 87.5%    ->  gold : alloy =  7 : 1
    18K = 18/24 = 75.00%   ->  gold : alloy =  3 : 1
+   14K = 14/24 = 58.33%
 ```
 To mix two purities into a target, apply alligation with karat values.
 
+**Example 6 (gold purity).** How many grams of 24K gold must be mixed with 30 g of 18K gold to get 22K gold?
+```
+   Alligation:  18K (cheaper)  and  24K (dearer), mean 22K
+   18K : 24K = (24 - 22) : (22 - 18) = 2 : 4 = 1 : 2
+   30 g of 18K -> 24K needed = 30 x 2 = 60 g
+   Check: pure gold = 30 x 18/24 + 60 = 22.5 + 60 = 82.5 g out of 90 g
+          82.5/90 x 24 = 22K  ✔
+```
+**Example 7.** A 22K ornament weighs 12 g. How much pure gold is in it? `12 × 22/24 =` **11 g** (1 g is alloy, usually copper/silver).
+
 ### Equivalence problems
-**Example.** One quart of milk fills either 3 large tumblers or 5 small ones.
+**Example 8.** One quart of milk fills either 3 large tumblers or 5 small ones.
 ```
    3 large = 5 small  ->  1 large = 5/3 small
-   So 1 large tumbler's milk fills 5/3 small tumblers.
+   So 1 large tumbler's milk fills 5/3 = 1 2/3 small tumblers.
 ```
-**Example.** Equal amounts of water make one jar 1/4 full and another 1/3 full.
+**Example 9.** Equal amounts of water make one jar 1/4 full and another 1/3 full.
 ```
    Let the water be W.
    Jar A capacity = 4W (the one that is 1/4 full) - the LARGER jar
    Jar B capacity = 3W (1/3 full)               - the SMALLER jar
-   Water in the smaller jar as a fraction of the larger jar = W / 4W = 1/4
+   Pour the smaller jar into the larger: larger now holds W + W = 2W
+   Fraction of the larger jar filled = 2W / 4W = 1/2
 ```
+> Read carefully: the larger jar already had W of water, so the answer is **1/2**. If a question asks only "what fraction does the poured water fill", it is 1/4.
 
 ### Adding to change a ratio
-**Example.** White : red : green = 2 : 3 : 5. Six more green marbles make it 2 : 3 : 7.
+**Example 10.** White : red : green = 2 : 3 : 5. Six more green marbles make it 2 : 3 : 7.
 ```
    White and red do not change, so their parts stay 2k and 3k.
    Green: 5k + 6 = 7k    ->    2k = 6    ->    k = 3
    White = 2k = 6 marbles
 ```
 The key: the **unchanged** parts keep the same multiplier `k`.
+
+**Group-comparison type (boys and girls).** When a question gives "a out of the girls and b out of the boys" have some property, convert each to a fraction or a count, add, and compare the two groups (with the property vs without). Always write: total with property = (girls × their fraction) + (boys × their fraction), and compare with the remaining total.
 
 ```mermaid
 flowchart LR
@@ -2953,11 +3188,47 @@ flowchart LR
 ```
 Turning a ratio into `k` converts every such question into one linear equation.
 
+### Ratio vs proportion vs fraction
+| Idea | Meaning | Example |
+|---|---|---|
+| Ratio | compares two quantities | 2 : 3 |
+| Fraction | part of one whole | 2/5 of the class |
+| Proportion | two equal ratios | 2 : 3 = 6 : 9 |
+| Percentage | ratio with 100 as base | 40% = 2 : 5 of the whole |
+
+Link: if boys : girls = 2 : 3, then boys are 2/5 of the class (not 2/3).
+
 ### Common mistakes
 - Adding ratios directly: 1:2 plus 2:3 is **not** 3:5. Convert to actual quantities first.
 - Forgetting that adding water changes the total but not the milk.
 - Using the ratio parts as if they were the real numbers.
 - In alligation, subtracting in the wrong order (the cheaper side takes `d − m`).
+- Turning 2 : 3 into the fraction 2/3 of the whole (it is 2/5).
+- Including people who are not in the ratio (teacher, evaluators) in the total.
+
+### Common exam traps & quick MCQ facts
+- `a : b = 2 : 3` → `a = 2k, b = 3k`.
+- Share = Total × part / (sum of parts).
+- 24K = 100% pure; 22K = 91.67%; 18K = 75%.
+- 22K gold : alloy = 11 : 1.
+- Mean proportional of a and b = √(ab); third proportional = b²/a.
+- Alligation: cheaper : dearer = (d − m) : (m − c).
+- Replacement: pure left = x(1 − y/x)ⁿ.
+- Ratio has no unit; convert units first.
+- 64 L at 5:3 → 40 L milk, 24 L water.
+- In "add something" problems, the unchanged items keep their `k`.
+- Duplicate ratio of 2 : 3 = 4 : 9.
+
+### How to answer the previous questions
+- **64 L milk : water = 5 : 3, add water to get 3 : 5:** milk 40, water 24; `40/(24+x) = 3/5` → **x ≈ 42.67 L**.
+- **Marbles 19 : 5 : 3, least has 9:** k = 3 → highest = **57**.
+- **A quart fills 3 large or 5 small tumblers:** 1 large = **5/3 (1⅔) small** tumblers.
+- **White : red : green 2:3:5, +6 green → 2:3:7:** 2k = 6 → k = 3 → white = **6**.
+- **Equal water makes jars 1/4 and 1/3 full, pour smaller into larger:** larger = 4W, final water 2W → **1/2** of the larger jar.
+- **Male : female 13 : 19, 224 people incl. 32 staff:** students 192 → k = 6 → males **78**.
+- **Gold purity (written):** state `purity = karat/24 × 100%`, give 22K = 91.67%, then solve the mixing part by alligation (as in Example 6).
+- **Boys/girls group comparison (12 years younger):** convert each group's given part to counts, add, and compare "younger" vs "older" totals; answer which group is larger with the numbers.
+- **Three jars 1:2, 2:3, 3:4 mixed:** milk fractions 1/3 + 2/5 + 3/7, water 2/3 + 3/5 + 4/7 → **122 : 193** (equal-volume jars).
 
 *Source: own knowledge*
 
@@ -2976,6 +3247,26 @@ Turning a ratio into `k` converts every such question into one linear equation.
 
 ## Trigonometry & Heights and Distances (7, 0)
 
+### What this topic is about
+- **Trigonometry (ত্রিকোণমিতি)** studies the relation between the **angles** and the **sides** of a triangle, mainly a right-angled triangle.
+- **Heights and distances** is its practical use: finding the height of a tower, a pole or a billboard without climbing it, just by measuring an angle and a distance.
+- Real-life analogy: you stand 40 m from a building and tilt your head up 30° to see the top. Those two numbers are enough to know the building's height.
+
+### Parts of a right triangle
+```
+                    C
+                   /|
+       hypotenuse / |  opposite (perpendicular, লম্ব)
+                 /  |
+                /A__|B
+                adjacent (base, ভূমি)
+
+   Hypotenuse (অতিভুজ) = the longest side, opposite the 90-degree angle
+   Opposite  = the side facing angle A
+   Adjacent  = the side touching angle A (not the hypotenuse)
+   Pythagoras: hypotenuse^2 = opposite^2 + adjacent^2
+```
+
 ### Basic ratios
 For a right triangle with angle A:
 ```
@@ -2986,72 +3277,130 @@ For a right triangle with angle A:
    cosec A = 1/sin A     sec A = 1/cos A     cot A = 1/tan A
 ```
 Memory aid: **SOH-CAH-TOA**.
+- `sin` and `cos` are never more than 1 (because the hypotenuse is the longest side). `tan` can be any value.
+- Useful Pythagorean triples: 3-4-5, 5-12-13, 8-15-17, 7-24-25, 6-8-10.
 
 ### Standard values
 | Angle | 0° | 30° | 45° | 60° | 90° |
 |---|---|---|---|---|---|
 | sin | 0 | 1/2 | 1/√2 | √3/2 | 1 |
 | cos | 1 | √3/2 | 1/√2 | 1/2 | 0 |
-| tan | 0 | 1/√3 | 1 | √3 | ∞ |
+| tan | 0 | 1/√3 | 1 | √3 | ∞ (undefined) |
+
+Memory trick for sin: write `√0/2, √1/2, √2/2, √3/2, √4/2` → 0, 1/2, 1/√2, √3/2, 1. cos is the same list backwards.
+
+Decimals worth remembering: `√3 ≈ 1.732`, `1/√3 ≈ 0.577`, `√2 ≈ 1.414`, `1/√2 ≈ 0.707`.
+
+### Signs in the four quadrants (ASTC)
+```
+        II  (90-180)   |   I  (0-90)
+        Sin positive    |   All positive
+       ----------------+----------------
+        III (180-270)  |   IV (270-360)
+        Tan positive    |   Cos positive
+   Memory: "All Students Take Coffee"
+```
+Example: `sin 150° = sin(180° − 30°) = +1/2`; `cos 120° = −1/2`.
+
+### Radians
+```
+   pi radians = 180 degrees        1 radian = 57.3 degrees (approx)
+   pi/6 = 30,  pi/4 = 45,  pi/3 = 60,  pi/2 = 90
+```
 
 ### Key identities
 ```
    sin^2 A + cos^2 A = 1
    1 + tan^2 A = sec^2 A        ->   sec^2 A - tan^2 A = 1
-   1 + cot^2 A = cosec^2 A
+   1 + cot^2 A = cosec^2 A      ->   cosec^2 A - cot^2 A = 1
 
    sin(90 - A) = cos A          cos(90 - A) = sin A
-   tan(90 - A) = cot A
+   tan(90 - A) = cot A          sec(90 - A) = cosec A
+
+   sin 2A = 2 sin A cos A
+   cos 2A = cos^2 A - sin^2 A = 1 - 2 sin^2 A = 2 cos^2 A - 1
+   sin(A + B) = sin A cos B + cos A sin B
+   cos(A + B) = cos A cos B - sin A sin B
 ```
 
-**Example.** `sec A + tan A = 5/2`. Find `sec A − tan A`.
+### Inverse trigonometric functions
+- `sin⁻¹x` means "the angle whose sine is x". Its value lies between −π/2 and π/2, and `x` must be between −1 and 1.
+- `sin⁻¹(1/2) = π/6`, `cos⁻¹(1/2) = π/3`, `tan⁻¹(1) = π/4`.
+- `sin⁻¹x + cos⁻¹x = π/2`.
+
+### Worked examples (different question styles)
+
+**Example 1 (product-equals-one trick).** `sec A + tan A = 5/2`. Find `sec A − tan A`.
 ```
    (sec A + tan A)(sec A - tan A) = sec^2 A - tan^2 A = 1
    So  sec A - tan A = 1 / (5/2) = 2/5
 ```
-This "product equals 1" trick appears constantly.
+This "product equals 1" trick appears constantly. The same works for `cosec A + cot A`.
+Bonus: adding the two equations gives `2 sec A = 5/2 + 2/5 = 29/10`, so `sec A = 29/20`.
 
-**Example.** `tan A = 5/12`. Find `sin A`.
+**Example 2 (one ratio given, find another).** `tan A = 5/12`. Find `sin A`.
 ```
    Opposite = 5, adjacent = 12  ->  hypotenuse = sqrt(25 + 144) = 13
-   sin A = 5/13
+   sin A = 5/13      cos A = 12/13
 ```
 (The 5-12-13 triple saves the square root.)
 
-**Example.** `sin A + cos A = sin B + cos B`. What is `A + B`?
+**Example 3 (symmetry type).** `sin A + cos A = sin B + cos B` (with A ≠ B, both acute). What is `A + B`?
 ```
-   The function sin x + cos x = sqrt2 sin(x + 45) is symmetric about 45 degrees.
-   So either A = B, or A and B are placed symmetrically about 45 degrees,
-   which gives  A + B = 90 degrees.
+   sin x + cos x = sqrt2 sin(x + 45)
+   sqrt2 sin(A + 45) = sqrt2 sin(B + 45)
+   Two different angles with the same sine add to 180:
+   (A + 45) + (B + 45) = 180   ->   A + B = 90 degrees
 ```
+Quick check: A = 30°, B = 60° → `1/2 + √3/2` on both sides ✔.
 
-**Example.** `6 sin⁻¹(x² − 6x + 8.5) = π`.
+**Example 4 (inverse trig equation).** `6 sin⁻¹(x² − 6x + 8.5) = π`.
 ```
    sin^-1( ... ) = pi/6   ->   x^2 - 6x + 8.5 = sin(pi/6) = 1/2
    x^2 - 6x + 8 = 0   ->   (x - 2)(x - 4) = 0   ->   x = 2 or 4
 ```
 
+**Example 5 (simplify).** Find the value of `sin²30° + cos²60° + tan²45°`.
+```
+   = (1/2)^2 + (1/2)^2 + 1^2 = 1/4 + 1/4 + 1 = 3/2
+```
+
 ### Heights and distances
-- **Angle of elevation** — you look **up** from the horizontal.
-- **Angle of depression** — you look **down** from the horizontal.
+- **Angle of elevation (উন্নতি কোণ)** — you look **up** from the horizontal.
+- **Angle of depression (অবনতি কোণ)** — you look **down** from the horizontal.
+- The angle of elevation of B seen from A **equals** the angle of depression of A seen from B (alternate angles).
 
 ```
    tan(angle) = height / horizontal distance
+   height = distance x tan(angle)
+   distance = height / tan(angle)
 ```
-**Example.** A pole 6 m high casts a shadow of `2√3` m. Find the sun's elevation.
+**Example 6 (find the angle).** A pole 6 m high casts a shadow of `2√3` m. Find the sun's elevation.
 ```
    tan(theta) = 6 / (2 sqrt3) = 3/sqrt3 = sqrt3
    theta = 60 degrees
 ```
-**Example.** A billboard 40 m away is seen at an elevation of 30°.
+Shortcut: if the shadow equals the height, the angle is 45°; if the shadow is √3 × height, the angle is 30°.
+
+**Example 7 (find the height).** A billboard 40 m away is seen at an elevation of 30°.
 ```
    height = 40 x tan 30 = 40/sqrt3 = 23.09 m (approx)
 ```
 (Add the observer's eye height if the question gives it.)
 
+**Example 8 (two angles, one tower).** From a point the top of a tower is at 30°; walking 20 m closer, it is at 60°. Height?
+```
+   Let height h, near distance x.
+   tan 60 = h/x         ->  h = x sqrt3
+   tan 30 = h/(x + 20)  ->  h = (x + 20)/sqrt3
+   x sqrt3 = (x + 20)/sqrt3  ->  3x = x + 20  ->  x = 10
+   h = 10 sqrt3 = 17.32 m
+```
+Shortcut for 30° and 60°: the walked distance equals the hypotenuse of the near triangle, so `h = d × √3/2 = 20 × 0.866 = 17.32 m`.
+
 ### Broken pole problems
 When a pole breaks but stays attached, the broken part becomes the **hypotenuse**.
-**Example.** A 48 m pole breaks and the top touches the ground at 30°.
+**Example 9.** A 48 m pole breaks and the top touches the ground at 30°.
 ```
    Let the standing part be h, the broken (slanted) part be L.
    h + L = 48
@@ -3059,13 +3408,15 @@ When a pole breaks but stays attached, the broken part becomes the **hypotenuse*
    h + 2h = 48   ->   h = 16 m
 ```
 So it broke at **16 m** above the ground.
+General shortcut at 30°: standing part = total/3. At 45°: standing part `h`, broken part `h√2`, so `h = total/(1 + √2)`. At 60°: `h = L√3/2`.
 
 ### Ladder problems
 A ladder against a wall makes a right triangle with the ground.
-**Example.** Foot 4 m from the wall, top at 3 m height.
+**Example 10.** Foot 4 m from the wall, top at 3 m height.
 ```
    Ladder length = sqrt(4^2 + 3^2) = 5 m
 ```
+A 10 m ladder making 60° with the ground reaches `10 sin 60 = 5√3 ≈ 8.66 m` up the wall, and its foot is `10 cos 60 = 5 m` away.
 
 ```mermaid
 flowchart LR
@@ -3076,11 +3427,43 @@ flowchart LR
 ```
 Drawing the triangle and labelling which side is which decides the ratio for you.
 
+### Which ratio to use
+| You know / need | Use |
+|---|---|
+| height and horizontal distance | tan |
+| height and slanted length (ladder, broken pole, kite string) | sin |
+| horizontal distance and slanted length | cos |
+| two angles from two points | two tan equations |
+
 ### Common mistakes
 - Mixing up elevation and depression (they are equal in size but measured from different points).
 - Using `sin` where the problem gives the base, not the hypotenuse.
 - Forgetting that a broken pole's slanted piece is the hypotenuse, so the **total** length is `h + L`.
 - Writing `sin²A` as `sin(A²)`. They are different.
+- Using degrees in one place and radians in another (π means 180° only when it is an angle).
+- Forgetting the observer's height when the question says "a man 1.5 m tall".
+
+### Common exam traps & quick MCQ facts
+- `sin 30 = cos 60 = 1/2`; `tan 45 = 1`; `tan 60 = √3`.
+- `sec²A − tan²A = 1`, so `(sec A + tan A)(sec A − tan A) = 1`.
+- `sin²A + cos²A = 1` for every angle.
+- Maximum value of `sin A` and `cos A` is 1; maximum of `sin A + cos A` is √2.
+- `tan 90°` is undefined.
+- Shadow = height → sun at **45°**.
+- Broken pole at 30° → breaks at **one-third** of the total height.
+- π radians = 180°.
+- `sin(90° − A) = cos A`, so `sin 40° = cos 50°`.
+- 5-12-13 triangle: `tan = 5/12 → sin = 5/13, cos = 12/13`.
+- Angle of elevation from A to B = angle of depression from B to A.
+
+### How to answer the previous questions
+- **`6 sin⁻¹(x² − 6x + 8.5) = π`:** divide by 6, take sine → `x² − 6x + 8 = 0` → **x = 2 or 4**.
+- **6 m pole, shadow 2√3 m, sun's elevation:** `tan θ = 6/(2√3) = √3` → **60°**.
+- **Billboard 40 m away at 30°:** `40 tan 30 = 40/√3 ≈` **23.09 m**.
+- **`sec A + tan A = 5/2` → `sec A − tan A`:** product is 1 → **2/5**.
+- **৪৮ মিটার খুঁটি ভেঙে ভূমির সাথে 30° কোণ:** `h + 2h = 48` → **16 m** উচ্চতায় ভেঙেছিল.
+- **`tan A = 5/12` → `sin A`:** 5-12-13 triangle → **5/13**.
+- **`sin A + cos A = sin B + cos B` → A + B:** symmetric about 45° → **90°** (when A ≠ B).
 
 *Source: own knowledge*
 
@@ -3095,6 +3478,11 @@ Drawing the triangle and labelling which side is which decides the ratio for you
 
 ## Time & Work, Pipes & Cisterns (6, 1)
 
+### What this topic is about
+- **Time and work (সময় ও কাজ)** asks how long a job takes when one or more people (or machines) work at known speeds.
+- **Pipes and cisterns (নল ও চৌবাচ্চা)** is the same idea with water: inlet pipes fill a tank (positive work), outlet pipes or leaks empty it (negative work).
+- Real-life analogy: if you paint 1 wall per hour and your friend paints 2 walls per hour, together you paint 3 walls per hour. **Speeds (rates) add**; hours do not.
+
 ### The rate idea
 Never think in "days". Think in **work per day**.
 ```
@@ -3102,15 +3490,26 @@ Never think in "days". Think in **work per day**.
    Rates ADD when people work together.
 
    Together : 1/x + 1/y = (x + y)/xy   ->   time = xy / (x + y)
+      x, y = time each one takes ALONE
 ```
-**Example.** A pipe fills a tank in 4 h, another in 6 h.
+- Three people: time together = `1 / (1/x + 1/y + 1/z)`.
+- Work done in `t` days = rate × `t`. Work left = 1 − work done.
+- If A is twice as efficient as B, A takes **half** the time of B (efficiency ∝ 1/time).
+
+**Example 1 (two pipes together).** A pipe fills a tank in 4 h, another in 6 h.
 ```
    Together = 4 x 6 / (4 + 6) = 24/10 = 2.4 hours = 2 h 24 min
 ```
+Check by LCM: tank = 12 units, rates 3 + 2 = 5 units/h → 12/5 = 2.4 h ✔.
 
 ### The LCM method (fastest for exams)
 Set total work = LCM of the given times, then every rate is a whole number.
-**Example.** Machine A fills in 5 h, B in 10 h, C empties in 20 h. All three open.
+1. Total work = LCM of all the times.
+2. Each rate = total ÷ own time (negative for an emptying pipe).
+3. Net rate = sum of rates.
+4. Time = total ÷ net rate.
+
+**Example 2 (fill and empty together).** Machine A fills in 5 h, B in 10 h, C empties in 20 h. All three open.
 ```
    Total work = LCM(5, 10, 20) = 20 units
    A = 20/5 = +4 units/h
@@ -3120,16 +3519,29 @@ Set total work = LCM of the given times, then every rate is a whole number.
    Time = 20 / 5 = 4 hours
 ```
 
+**Example 3 (one leaves midway).** A can do a job in 10 days, B in 15 days. They start together, but A leaves after 3 days. When is the job finished?
+```
+   Work = LCM(10, 15) = 30 units;  A = 3/day, B = 2/day
+   3 days together = 3 x 5 = 15 units  -> 15 units left
+   B alone: 15 / 2 = 7.5 days
+   Total time = 3 + 7.5 = 10.5 days
+```
+
+**Leak formula.** A pipe fills in `a` hours, but with a leak it takes `b` hours (b > a). Leak alone empties the full tank in `ab/(b − a)` hours.
+Example: fills in 6 h, with leak 8 h → leak empties in `48/2 = 24 h`.
+
 ### Men–days (inverse proportion)
 More workers → fewer days. `Men × Days = constant`.
 ```
    M1 x D1 = M2 x D2
 ```
-**Example.** 12 people finish a job in 9 days. How long for 18 people?
+**Example 4 (written, Bangla).** ১২ জন লোক একটি কাজ ৯ দিনে করে। ১৮ জনে কত দিনে করবে?
 ```
-   12 x 9 = 18 x D   ->   D = 6 days
+   12 x 9 = 18 x D   ->   D = 108/18 = 6 days
 ```
-**Example.** Two workers tile a floor in 2 h 30 min. With 3 more workers (5 in total):
+Sense-check: more men → fewer days (9 → 6) ✔.
+
+**Example 5 (extra info to ignore).** Two workers tile a floor in 2 h 30 min. With 3 more workers (5 in total):
 ```
    2 x 2.5 = 5 x D   ->   D = 1 hour
 ```
@@ -3140,10 +3552,14 @@ The floor's size (20 ft × 35 ft) is extra information that is not needed.
    (M1 x D1 x H1) / W1 = (M2 x D2 x H2) / W2
    M = men, D = days, H = hours per day, W = amount of work
 ```
+Example: 10 men working 8 h/day build 40 m of wall in 6 days. How many days for 12 men, 10 h/day, 60 m?
+```
+   (10 x 6 x 8)/40 = (12 x D x 10)/60  ->  12 = 2D  ->  D = 6 days
+```
 
 ### Men and boys of different efficiency
 Set up two equations and solve for the two rates.
-**Example.** 6 men + 8 boys finish in 10 days; 26 men + 48 boys finish in 2 days. How long for 15 men + 20 boys?
+**Example 6.** 6 men + 8 boys finish in 10 days; 26 men + 48 boys finish in 2 days. How long for 15 men + 20 boys?
 ```
    Let one man do m per day and one boy b per day. Total work = 1.
    10(6m + 8b) = 1      ->  60m + 80b = 1
@@ -3155,19 +3571,21 @@ Set up two equations and solve for the two rates.
    15 men + 20 boys = 15/100 + 20/200 = 0.15 + 0.10 = 0.25 per day
    Time = 1 / 0.25 = 4 days
 ```
+Shortcut: after finding 1 man = 2 boys, convert everything to boys: 6m + 8b = 20 boys need 10 days → 200 boy-days. 15m + 20b = 50 boys → 200/50 = **4 days**.
 
-### Different efficiencies given as a ratio
-**Example.** 12 men take 24 days; 12 women take 12 days. All 24 work together.
+### Different efficiencies given as groups
+**Example 7.** 12 men take 24 days; 12 women take 12 days. All 24 work together.
 ```
    Men's rate   = 1/24 per day (for the group of 12)
    Women's rate = 1/12 per day (for the group of 12)
    Together = 1/24 + 1/12 = 3/24 = 1/8
    Time = 8 days
 ```
+Trap: the answer is **not** the average of 24 and 12 (18), and not 24 × 12 / 36.
 
 ### The climbing-pole puzzle
 An object that goes up `a` and slips back `b` each cycle.
-**Example.** A monkey climbs 4 ft in one minute and slips 1 ft the next, on a 22 ft pole.
+**Example 8.** A monkey climbs 4 ft in one minute and slips 1 ft the next, on a 22 ft pole.
 ```
    Net gain per 2 minutes = 3 ft
    Careful: once it can REACH the top in an up-minute, it does not slip back.
@@ -3175,7 +3593,13 @@ An object that goes up `a` and slips back `b` each cycle.
    In minute 13 it climbs 4 ft -> 22 ft, the top. Done.
    Answer: 13 minutes
 ```
-The whole trick is the **last climb**, which never slips.
+General method:
+```
+   Height to cover before the last climb = H - a = 22 - 4 = 18 ft
+   Cycles needed = 18 / (a - b) = 18 / 3 = 6 cycles = 12 minutes
+   Add the last climb: 12 + 1 = 13 minutes
+```
+The whole trick is the **last climb**, which never slips. Naive answer `22/3 × 2 ≈ 15` is wrong.
 
 ```mermaid
 flowchart LR
@@ -3186,11 +3610,45 @@ flowchart LR
 ```
 Rates add; times do not. That one sentence prevents most errors here.
 
+### Work vs speed-distance (same maths)
+| Time & work | Speed, time, distance |
+|---|---|
+| Work = rate × time | Distance = speed × time |
+| Rate = 1/(time alone) | Speed = distance/time |
+| Working together → add rates | Moving towards each other → add speeds |
+| Outlet pipe → subtract rate | Upstream → subtract stream |
+
+### Wages
+Wages are shared in the ratio of **work done** (= rate × days worked), not the ratio of days.
+Example: A (10 days) and B (15 days) finish together and get Tk 5000 → rates 3 : 2 → A gets 3000, B gets 2000.
+
 ### Common mistakes
 - Adding the days (4 h + 6 h = 10 h). Add the **rates**, not the times.
 - Forgetting that an outlet pipe has a **negative** rate.
 - In the slipping-pole puzzle, applying the slip after the final climb.
 - Using direct proportion for men and days — it is **inverse**.
+- Forgetting to convert 2 h 30 min to 2.5 h.
+- Using extra data (floor area) that the question does not need.
+
+### Common exam traps & quick MCQ facts
+- Together time = `xy/(x + y)`; 4 h and 6 h → **2.4 h (2 h 24 min)**.
+- 5 h, 10 h fill and 20 h empty → **4 h**.
+- `M1D1 = M2D2`; 12 men 9 days → 18 men **6 days**.
+- 12 men 24 days + 12 women 12 days → **8 days** together.
+- Twice as efficient = half the time.
+- If both pipes are equal (each `x` hours), together = `x/2`.
+- Inlet `x` hours, outlet `y` hours (y > x), both open → fills in `xy/(y − x)`.
+- Wages follow work done.
+- Climbing pole: subtract the last climb first.
+
+### How to answer the previous questions
+- **Pipes fill in 4 h and 6 h, together:** `24/10 =` **2.4 h = 2 h 24 min**.
+- **Monkey 4 ft up, 1 ft down, 22 ft pole:** `(22 − 4)/3 = 6` cycles = 12 min, plus 1 → **13 minutes**.
+- **2 workers tile in 2.5 h; 5 workers:** `2 × 2.5 = 5 × D` → **1 hour** (floor size is not needed).
+- **A 5 h, B 10 h fill, C 20 h empties:** LCM 20, net 4 + 2 − 1 = 5 → **4 hours**.
+- **12 men 24 days, 12 women 12 days, together:** `1/24 + 1/12 = 1/8` → **8 days**.
+- **৬ পুরুষ + ৮ ছেলে ১০ দিন, ২৬ পুরুষ + ৪৮ ছেলে ২ দিন → ১৫ পুরুষ + ২০ ছেলে:** 1 man = 2 boys → **৪ দিন**.
+- **১২ জন ৯ দিন → ১৮ জন (written):** `12 × 9 = 18 × D` → **৬ দিন**; write the inverse-proportion reason.
 
 *Source: own knowledge*
 
@@ -3207,15 +3665,41 @@ Rates add; times do not. That one sentence prevents most errors here.
 
 ## Probability (4, 3)
 
+### What this topic is about
+- **Probability (সম্ভাবনা)** measures how likely an event is, as a number from 0 (impossible) to 1 (certain).
+- An **experiment** is any action with uncertain result (tossing a coin, rolling a die). The set of all possible results is the **sample space** `S`. An **event** `E` is any group of results we care about.
+- Real-life analogy: a weather report saying "70% chance of rain" means P(rain) = 0.7.
+- Probability = careful **counting**. If you count the total and the favourable cases correctly, the division is trivial.
+
 ### Definition
 ```
    P(E) = (number of favourable outcomes) / (total number of outcomes)
+          (valid when all outcomes are equally likely)
 
    0 <= P(E) <= 1
    P(impossible) = 0      P(certain) = 1
    P(not E) = 1 - P(E)
 ```
 The complement rule `P(not E) = 1 − P(E)` is the fastest route for "at least one" questions.
+- Odds in favour of E = favourable : unfavourable. If P(E) = 1/4, odds in favour = 1 : 3.
+
+### Key terms
+| Term | Meaning | Example |
+|---|---|---|
+| Sample space | all outcomes | coin: {H, T}; die: {1..6} |
+| Equally likely | each outcome has the same chance | a fair die |
+| Mutually exclusive | cannot happen together | getting 2 and 5 on one die |
+| Exhaustive | together cover the whole sample space | odd or even |
+| Independent | one does not change the other | two different coin tosses |
+| Dependent | first result changes the second | drawing cards without replacement |
+| Complement | "not E" | not a six = {1..5} |
+
+Sizes of common sample spaces:
+```
+   1 coin: 2      2 coins: 4      3 coins: 8      n coins: 2^n
+   1 die : 6      2 dice : 36     3 dice : 216    n dice : 6^n
+   Deck of cards: 52 (4 suits x 13), 26 red, 26 black, 12 face cards, 4 aces
+```
 
 ### Addition and multiplication rules
 ```
@@ -3226,13 +3710,24 @@ The complement rule `P(not E) = 1 − P(E)` is the fastest route for "at least o
    P(A and B) = P(A) x P(B | A)           in general
 
    Conditional : P(B | A) = P(A and B) / P(A)
+      P(B | A) = probability of B GIVEN that A has happened
 ```
+- "or" → add (and subtract the overlap). "and" → multiply.
+- `P(A ∪ B)` = A or B; `P(A ∩ B)` = A and B.
 
-**Example.** `P(A) = 0.6`, `P(B) = 0.4`, `P(B|A) = 0.2`.
+**Example 1 (rules with conditional).** `P(A) = 0.6`, `P(B) = 0.4`, `P(B|A) = 0.2`.
 ```
    P(A and B) = P(A) x P(B|A) = 0.6 x 0.2 = 0.12
    P(A or B)  = 0.6 + 0.4 - 0.12 = 0.88
 ```
+
+### Coins
+**Example.** Three coins. P(at least one head)?
+```
+   P(no head) = P(TTT) = 1/8
+   P(at least one head) = 1 - 1/8 = 7/8
+```
+P(exactly 2 heads in 3 tosses) = `3C2 / 8 = 3/8`.
 
 ### Dice
 Two dice → `6 × 6 = 36` equally likely outcomes.
@@ -3240,65 +3735,121 @@ Two dice → `6 × 6 = 36` equally likely outcomes.
    Sum :   2  3  4  5  6  7  8  9 10 11 12
    Ways:   1  2  3  4  5  6  5  4  3  2  1
 ```
-**Example.** P(sum = 7) = `6/36 = 1/6`. The most likely sum is always **7**.
-**Example.** P(sum = 6) = `5/36`. The five ways are (1,5)(2,4)(3,3)(4,2)(5,1).
+- Ways for sum `s` (2 ≤ s ≤ 7) = `s − 1`; for 8 ≤ s ≤ 12 it is `13 − s`.
 
-**Example.** One die: P(odd **or** less than 4).
+**Example 2 (sum of 7, written with explanation).** P(sum = 7) = `6/36 = 1/6`. The six ways are (1,6)(2,5)(3,4)(4,3)(5,2)(6,1). The most likely sum is always **7**.
+
+**Example 3.** P(sum = 6) = `5/36`. The five ways are (1,5)(2,4)(3,3)(4,2)(5,1).
+
+**Example 4 (overlap, one die).** One die: P(odd **or** less than 4).
 ```
    Odd        = {1, 3, 5}
    Less than 4 = {1, 2, 3}
    Union      = {1, 2, 3, 5}  ->  4/6 = 2/3
+   By formula : 3/6 + 3/6 - 2/6 = 4/6 = 2/3
 ```
 Notice the overlap {1, 3} must not be counted twice.
 
+- P(doublet with two dice) = 6/36 = 1/6. P(sum > 10) = 3/36 = 1/12.
+
 ### Selection without replacement
-**Example.** 4 boys and 4 girls; pick 2 at random. P(both girls)?
+**Example 5.** 4 boys and 4 girls; pick 2 at random. P(both girls)?
 ```
    Total ways = 8C2 = 28
    Both girls = 4C2 = 6
    P = 6/28 = 3/14
 ```
 **Sequential view (same answer):** `4/8 × 3/7 = 12/56 = 3/14`. The denominator drops because one person is already taken.
+- With replacement it would be `4/8 × 4/8 = 1/4`.
+- P(one boy and one girl) = `(4C1 × 4C1)/28 = 16/28 = 4/7`.
 
 ### Binary / bit-string probability
 Each bit is 0 or 1 with probability 1/2, independently.
-**Example.** A random 10-bit number — P(all bits are 1)?
+**Example 6.** A random 10-bit number — P(all bits are 1)?
 ```
    (1/2)^10 = 1/1024
 ```
 Equivalently: 1 favourable string out of `2^10 = 1024`.
+- P(exactly k ones in n bits) = `nCk / 2^n`. Example: exactly 5 ones in 10 bits = 252/1024.
+- P(at least one 0) = 1 − 1/1024 = 1023/1024.
 
 ### Two-stage problems (the bag-selection type)
-**Example.** 6 Assistant Directors each bring a bag; only half of the 4 Deputy Directors bring one. A bag is picked at random — what is the chance it belongs to an AD?
+**Example 7.** 6 Assistant Directors each bring a bag; only half of the 4 Deputy Directors bring one. A bag is picked at random — whose is it likely to be?
 ```
    Bags from ADs = 6
    Bags from DDs = 4 x 1/2 = 2
    Total bags = 8
-   P(AD's bag) = 6/8 = 3/4
+   P(DD's bag) = 2/8 = 1/4         P(AD's bag) = 6/8 = 3/4
 ```
-The key is to count **bags**, not people.
+The key is to count **bags**, not people. The written question asks for the **Deputy Director** → answer **1/4**.
 
 ### Bayes' theorem (for "given that" reversals)
 ```
    P(A | B) = P(B | A) P(A) / P(B)
+   P(B) = P(B|A)P(A) + P(B|not A)P(not A)     (total probability)
 ```
 Use it when the question gives you the effect and asks for the probability of the cause.
+**Example 8.** Machine X makes 60% of bulbs (2% defective), machine Y 40% (5% defective). A bulb is defective. P(it came from Y)?
+```
+   P(D) = 0.6 x 0.02 + 0.4 x 0.05 = 0.012 + 0.020 = 0.032
+   P(Y | D) = 0.020 / 0.032 = 0.625 = 5/8
+```
+
+### Expected value (short)
+```
+   E(X) = sum of (value x its probability)
+   Fair die: E = (1+2+3+4+5+6)/6 = 3.5
+```
 
 ```mermaid
 flowchart LR
     Q["Probability question"] --> C["Count total outcomes"]
     C --> F["Count favourable outcomes"]
     F --> D["Divide"]
-    Q --> A["'At least one'? use 1 - P(none)"]
+    Q --> A["At least one? use 1 - P(none)"]
     Q --> W["Without replacement? denominator shrinks"]
 ```
 Counting correctly is the whole job; the division is trivial.
+
+### Mutually exclusive vs independent
+| | Mutually exclusive | Independent |
+|---|---|---|
+| Meaning | cannot happen together | one does not affect the other |
+| P(A and B) | 0 | P(A) × P(B) |
+| P(A or B) | P(A) + P(B) | P(A) + P(B) − P(A)P(B) |
+| Example | 2 and 5 on one roll | head on coin 1, head on coin 2 |
+
+Two events with non-zero probability cannot be both mutually exclusive and independent.
 
 ### Common mistakes
 - Adding probabilities of events that can happen together, without subtracting the overlap.
 - Treating draws **without** replacement as independent.
 - Forgetting that the 36 dice outcomes are ordered, so (2,4) and (4,2) are different.
-- Giving an answer greater than 1.
+- Giving an answer greater than 1 (or negative) — always a sign of a counting error.
+- Counting people instead of the items actually chosen (bags).
+- Writing "sum of 6" as 6/36 (it is 5/36).
+
+### Common exam traps & quick MCQ facts
+- Two dice: total 36; P(sum 7) = **1/6**; P(sum 6) = **5/36**; P(sum 12) = 1/36.
+- Most likely sum of two dice = **7**.
+- Three coins: 8 outcomes; P(at least one head) = 7/8.
+- P(odd or < 4 on a die) = **2/3**.
+- 4 boys + 4 girls, choose 2 both girls = **3/14**.
+- 10-bit all ones = **1/1024**.
+- `P(A ∪ B) = P(A) + P(B) − P(A ∩ B)`.
+- `P(A ∩ B) = P(A) P(B|A)`.
+- Probability of a sure event = 1, impossible = 0.
+- Deck: P(king) = 4/52 = 1/13; P(red card) = 1/2.
+- "At least one" → 1 − P(none).
+
+### How to answer the previous questions
+- **4 boys, 4 girls, both chosen are girls:** `4C2/8C2 = 6/28 =` **3/14**.
+- **P(A)=0.6, P(B)=0.4, P(B|A)=0.2 → P(A ∪ B):** `P(A∩B) = 0.12` → `0.6 + 0.4 − 0.12 =` **0.88**.
+- **Sum of six with two dice:** 5 ways out of 36 → **5/36**.
+- **Odd or less than 4 on one die:** {1,2,3,5} → **2/3**.
+- **Bangladesh Bank bags (6 ADs, half of 4 DDs bring bags) → P(DD's bag):** bags 6 + 2 = 8 → **2/8 = 1/4**.
+- **Sum 7 with two dice, explain (written):** list the 36 outcomes as a 6×6 grid, mark the diagonal (1,6)…(6,1) → **6/36 = 1/6**.
+- **10-bit number, all bits 1:** `(1/2)^10 =` **1/1024**.
 
 *Source: own knowledge*
 
