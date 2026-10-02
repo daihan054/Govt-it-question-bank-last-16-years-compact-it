@@ -3311,50 +3311,240 @@ printf("%d %s %d", marks[1], s.name, s.age);  // 75 Rahim 21
 ## File Handling in C (fopen, fread/fwrite, fseek) (0, 4)
 
 ### Why file handling
+- **Simple idea:** variables live in RAM, so they disappear when the program ends. A **file** lives on the disk, so its data stays. File handling is how a program saves and loads that data.
+- **GfG definition:** "File handling in C is the process in which we create, open, read, write, and close operations on a file."
+- **Real-life analogy:** a notebook. You open it, read or write, and close it. If you forget to close it properly, some notes may not be saved.
 - File handling lets a C program **create, open, read, write and close** files, so data survives after the program ends (unlike variables, which are lost when the program closes).
-- Main functions: `fopen()`, `fclose()`, `fread()`, `fwrite()`, `fprintf()`, `fscanf()`, `fseek()`, `fgets()`, `fputs()`.
+- Main functions: `fopen()`, `fclose()`, `fread()`, `fwrite()`, `fprintf()`, `fscanf()`, `fseek()`, `fgets()`, `fputs()`. All are in **`<stdio.h>`**.
+- Every open file is handled through a **file pointer** of type `FILE *`.
 
 ```mermaid
 flowchart LR
-    A[fopen: open file] --> B[Read: fscanf/fgets/fread]
-    A --> C[Write: fprintf/fputs/fwrite]
-    B --> D[fclose: close file]
+    A["fopen: open file"] --> B["Read: fscanf/fgets/fread"]
+    A --> C["Write: fprintf/fputs/fwrite"]
+    B --> D["fclose: close file"]
     C --> D
 ```
 Every file operation follows the same pattern: open → work with it → close.
 
+### Steps of file handling
+1. Declare a file pointer: `FILE *fptr;`
+2. Open the file: `fptr = fopen("file.txt", "w");`
+3. Check for failure: `if (fptr == NULL) { ... }`
+4. Read or write using file functions.
+5. Close it: `fclose(fptr);`
+
+### Types of files
+| Text file | Binary file |
+|---|---|
+| Stores data as human-readable characters (`.txt`) | Stores data as raw bytes (0s and 1s) (`.bin`) |
+| Modes without `b`: `r`, `w`, `a`, `r+`, `w+`, `a+` | Modes with `b`: `rb`, `wb`, `ab`, `rb+`, `wb+`, `ab+` |
+| Functions: `fprintf`, `fscanf`, `fputs`, `fgets`, `fputc`, `fgetc` | Functions: `fwrite`, `fread` |
+| Open in any text editor | Not readable in an editor |
+| Good for simple text | Better for structures and arrays (exact copy of memory) |
+
 ### Opening a file
 - `FILE *fopen(const char *filename, const char *mode);` — returns a **file pointer** on success, or `NULL` if the file could not be opened. **Always check for `NULL`** before using the pointer.
-- `fopen()` can also **create** a file if it does not already exist (depending on the mode).
+- `filename` can be a plain name (same folder) or a full path.
+- `fopen()` can also **create** a file if it does not already exist — with modes `w`, `w+`, `wb`, `wb+`, `a`, `a+`, `ab`, `ab+`.
 
-### File access modes
-| Mode | Meaning |
-|---|---|
-| `r` | Read (text); fails if the file does not exist |
-| `w` | Write (text); overwrites if the file exists, creates it if not |
-| `a` | Append (text); adds to the end, creates the file if not present |
-| `rb`, `wb`, `ab` | Same as above, but for **binary** files |
-| `r+`, `w+`, `a+` | Read **and** write combined (text) |
-| `rb+`, `wb+`, `ab+` | Read and write combined (binary) |
+### File access modes (GfG)
+| Mode | Meaning | If file does not exist |
+|---|---|---|
+| `r` | Read (text) | Returns NULL |
+| `w` | Write (text); **erases** old content | Creates it |
+| `a` | Append (text); adds to the end | Creates it |
+| `r+` | Read and write (text) | Returns NULL |
+| `w+` | Read and write (text); erases old content | Creates it |
+| `a+` | Read and append (text) | Creates it |
+| `rb`, `wb`, `ab` | Same as above, but **binary** | same rules |
+| `rb+`, `wb+`, `ab+` | Read and write combined (binary) | same rules |
 
-### Reading and writing
+### Reading and writing functions
 | Job | Text functions | Binary functions |
 |---|---|---|
-| Write | `fprintf()`, `fputs()`, `fputc()` | `fwrite()` |
-| Read | `fscanf()`, `fgets()`, `fgetc()` | `fread()` |
+| Write | `fprintf()` formatted, `fputs()` a string, `fputc()`/`putc()` a char, `putw()` an int | `fwrite()` |
+| Read | `fscanf()` formatted, `fgets()` a line, `fgetc()`/`getc()` a char, `getw()` an int | `fread()` |
 - `fgets()` reads a whole **line**, including spaces, which is why it is preferred over `fscanf("%s",...)` for reading text with spaces.
 - `fwrite()`/`fread()` need the element **size** and **count** as extra parameters, since binary data has no natural "end of word" marker like text does.
 
-### Moving around in a file
-- `fseek(file_pointer, offset, position)` — jumps to a specific byte position in the file.
-- `ftell(file_pointer)` — returns the **current** position of the file pointer.
-- `rewind(file_pointer)` — resets the file pointer back to the **very start** of the file.
+#### Example 1 — write a line to a text file (GfG)
+```c
+#include <stdio.h>
+int main() {
+    FILE *fptr;
+    char data[50] = "GeeksforGeeks-A Computer Science Portal for Geeks";
+    fptr = fopen("file.txt", "w");          // create / overwrite
+    if (fptr == NULL) { printf("The file is not opened."); return 1; }
+    fputs(data, fptr);                      // write the string
+    fputs("\n", fptr);
+    fclose(fptr);
+    printf("Data successfully written in file file.txt\n");
+    return 0;
+}
+```
+
+#### Example 2 — read the file line by line (GfG)
+```c
+FILE *fptr = fopen("file.txt", "r");
+char data[50];
+if (fptr == NULL) printf("file.txt file failed to open.");
+else {
+    while (fgets(data, 50, fptr) != NULL)   // NULL at end of file
+        printf("%s", data);
+    fclose(fptr);
+}
+// Output: GeeksforGeeks-A Computer Science Portal for Geeks
+```
+
+#### Example 3 — binary write and read of a structure (GfG)
+```c
+struct threeNum { int n1, n2, n3; };
+struct threeNum num = {1, 5, 6};
+FILE *fptr = fopen("binaryFile.bin", "wb");
+int flag = fwrite(&num, sizeof(struct threeNum), 1, fptr);   // returns items written
+fclose(fptr);
+
+fptr = fopen("binaryFile.bin", "rb");
+fread(&num, sizeof(struct threeNum), 1, fptr);
+printf("n1: %d\tn2: %d\tn3: %d\n", num.n1, num.n2, num.n3); // n1: 1  n2: 5  n3: 6
+fclose(fptr);
+```
+- `fwrite(ptr, size, nmemb, fp)` and `fread(ptr, size, nmemb, fp)`: `ptr` = memory block, `size` = bytes per item, `nmemb` = number of items, `fp` = file pointer. Both **return the number of items** written/read.
+
+#### Example 4 — read formatted records and compute totals
+File `accounts.txt` (one record per line: `accountNo type balance`):
+```
+1001 saving 25000
+1002 current 40000
+1003 saving 78000
+1006 saving 92000
+```
+```c
+#include <stdio.h>
+#include <string.h>
+int main(void) {
+    FILE *fp = fopen("accounts.txt", "r");
+    int acc; char type[20]; double bal, total = 0, high = -1, second = -1;
+    if (fp == NULL) { printf("Cannot open file\n"); return 1; }
+    while (fscanf(fp, "%d %s %lf", &acc, type, &bal) == 3) {   // 3 fields read
+        if (strcmp(type, "saving") == 0) {
+            total += bal;
+            if (bal > high) { second = high; high = bal; }
+            else if (bal > second && bal != high) second = bal;
+        }
+    }
+    fclose(fp);
+    printf("Total=%.0f Highest=%.0f Second=%.0f\n", total, high, second);
+    return 0;
+}
+// Output: Total=195000 Highest=92000 Second=78000
+```
+- `fscanf` returns how many fields it filled; the loop stops at end of file.
+- Highest and second highest are found in **one pass** (O(n)), no sorting needed.
+
+### EOF (End Of File)
+- GfG: "The getc() and some other file reading functions return EOF (End Of File) when they reach the end of the file while reading."
+- `EOF` is a macro (usually `-1`). `fgets` returns `NULL` at the end; `feof(fp)` returns non-zero once the end has been reached.
+- After any read, the file pointer moves automatically to just after the last character read.
+```c
+int ch;
+while ((ch = fgetc(fp)) != EOF)   // ch must be int, not char
+    putchar(ch);
+```
+
+### Moving around in a file (random access)
+- `fseek(file_pointer, offset, position)` — jumps to a specific byte position. `offset` can be positive or negative.
+- `position` (origin) has three constants:
+
+| Constant | Value | Counts from |
+|---|---|---|
+| `SEEK_SET` | 0 | Beginning of file |
+| `SEEK_CUR` | 1 | Current position |
+| `SEEK_END` | 2 | End of file |
+
+- `ftell(file_pointer)` — returns the **current** position of the file pointer (bytes from the start).
+- `rewind(file_pointer)` — resets the file pointer back to the **very start** of the file (same as `fseek(fp, 0, SEEK_SET)`).
+- GfG example: `fseek(fptr, -6, SEEK_END); fputs("GeeksforGeeks", fptr);` overwrites starting 6 bytes before the end.
+- Trick to get file size: `fseek(fp, 0, SEEK_END); long size = ftell(fp);`
 
 ### Closing a file
 - `fclose(file_pointer);` **must** be called after finishing with a file — it flushes any buffered data to disk, releases the file, and returns `0` on success or `EOF` on failure.
 - Forgetting `fclose()` can lose buffered data that was never actually written to disk.
 
-*Source (GfG): File Handling in C — https://www.geeksforgeeks.org/c/basics-file-handling-c/*
+### Other useful file functions
+| Function | Job |
+|---|---|
+| `feof(fp)` | True when end of file reached |
+| `ferror(fp)` | True if a read/write error happened |
+| `fflush(fp)` | Force buffered output to disk |
+| `remove("a.txt")` | Delete a file |
+| `rename("a.txt", "b.txt")` | Rename a file |
+
+### Same idea in Python (asked in this bank)
+- `open(filename, mode)` — default mode `'r'`. `with open(...) as f:` closes the file automatically, even if an error happens.
+- `f.read()` = whole file, `f.readline()` = one line, `f.readlines()` = list of all lines (readline/readlines not from GfG page fetched).
+- Properties: `f.name`, `f.mode`, `f.closed`. Missing file raises `FileNotFoundError`.
+
+**First 10 lines, sorted:**
+```python
+def first_ten_sorted(filename):
+    try:
+        with open(filename, 'r') as f:
+            lines = f.readlines()[:10]          # first 10 lines
+    except FileNotFoundError:
+        print("File not found:", filename)
+        return []
+    lines = [line.rstrip('\n') for line in lines]
+    lines.sort()                                # alphabetical order
+    for line in lines:
+        print(line)
+    return lines
+```
+
+**Change `.jpeg` to `.png` (rename vs real conversion):**
+```python
+import os
+from PIL import Image
+def jpeg_to_png(folder, filename):
+    name, ext = os.path.splitext(filename)
+    if ext.lower() not in ('.jpeg', '.jpg'):
+        return None
+    old_path = os.path.join(folder, filename)
+    new_path = os.path.join(folder, name + '.png')
+    Image.open(old_path).save(new_path, 'PNG')   # real conversion
+    # os.rename(old_path, new_path) would only change the name, not the format
+    return new_path
+```
+(Python Pillow/os code: not from GfG.)
+
+### Advantages of file handling
+- **Data persistence** — data stays after the program ends.
+- **Reusability** — saved data can be read again by many programs.
+- **Large data** — files can hold far more than memory.
+- **Portability** — files can be copied to other computers.
+
+### Common exam traps & quick MCQ facts
+- File functions are declared in **`<stdio.h>`**; file pointer type is **`FILE *`**.
+- `fopen` returns **NULL** on failure — always check.
+- `"w"` **erases** an existing file; `"a"` keeps content and writes at the end.
+- `"r"` on a missing file → NULL; `"w"`/`"a"` create the file.
+- Add **`b`** for binary: `rb`, `wb`, `ab`.
+- `fseek` origins: **SEEK_SET = 0, SEEK_CUR = 1, SEEK_END = 2**.
+- `ftell` = current position; `rewind` = go to start.
+- `fread`/`fwrite` take **4 arguments** and return the **number of items**, not bytes.
+- `fgets` stops at newline or `n-1` chars and keeps the `\n`; returns NULL at end.
+- `EOF` is usually **-1**; store `fgetc` result in an **int**.
+- `fclose` returns **0** on success.
+- Python `with open(...)` auto-closes the file.
+
+### How to answer the previous questions
+- **"Top 5 C file management functions":** `fopen()`, `fclose()`, `fprintf()`/`fputs()`, `fscanf()`/`fgets()`, `fread()`/`fwrite()` (also `fseek()`) — give a one-line purpose and syntax for each, plus the modes table.
+- **Python function: filename → first 10 lines ordered:** `with open`, `readlines()[:10]`, strip, `sort()`, print (code above).
+- **`accounts.txt` total, highest, second highest saving balance:** state the assumed file format, then Example 4 — `fopen` + NULL check, `fscanf` loop, `strcmp` for "saving", one-pass top-two logic, `fclose`.
+- **Python: `.jpeg` → `.png`:** `os.path.splitext` + either `os.rename` (name only) or Pillow `Image.open().save(..., 'PNG')` (real conversion); explain the difference.
+
+*Source (GfG): File Handling in C, File Handling in Python — https://www.geeksforgeeks.org/c/basics-file-handling-c/ , https://www.geeksforgeeks.org/python/file-handling-python/*
 
 **Previous Written questions:**
 - **Name Top C 5 File Management Function Name.** *[BEPRC Assistant Programmer 08.08.2026 (ET: N/A)]*
@@ -3367,86 +3557,413 @@ Every file operation follows the same pattern: open → work with it → close.
 **Why it may come:** Pointers and Functions are both already very frequent in this bank, and combining the two into "a pointer that stores a function's address" is the natural next-level question once basic pointers are mastered.
 
 ### What is a function pointer?
-- A **function pointer** stores the **address of a function**, instead of the address of a normal variable.
-- Declaration: `return_type (*pointer_name)(parameter_types);` — the **parentheses around the name are essential**; without them, the compiler reads it as a function declaration instead of a pointer variable.
+- **Simple idea:** a function's machine code also sits somewhere in memory, so it also has an address. A **function pointer** is a variable that remembers that address, so you can call the function **through the pointer**.
+- **GfG definition:** a function pointer "stores the address of a function, enabling indirect function calls", which gives "dynamic function selection" — commonly used for callbacks and event handling.
+- **Real-life analogy:** a TV remote button that you can re-program. Pressing the same button can run "volume up" today and "channel change" tomorrow, depending on what you stored in it.
+- Declaration: `return_type (*pointer_name)(parameter_types);` — the **parentheses around the name are essential**; without them, `int *f(int, int);` declares a **function that returns an `int*`**, not a pointer variable.
 
 ```mermaid
 flowchart LR
-    A[Function pointer] -->|holds address of| B[add function]
-    A -->|can be reassigned to| C[subtract function]
-    D[Caller] -->|calls through the pointer| A
+    A["Function pointer"] -->|"holds address of"| B["add function"]
+    A -->|"can be reassigned to"| C["subtract function"]
+    D["Caller"] -->|"calls through the pointer"| A
 ```
 The pointer can be pointed at any function with a **matching signature**, and the caller does not need to know which one until run time.
 
-### Declaring and using
+### Reading the declaration (very common MCQ style)
+| Declaration | Meaning |
+|---|---|
+| `int (*fp)(int, int);` | `fp` is a pointer to a function taking two `int`s and returning `int` |
+| `int *fp(int, int);` | `fp` is a **function** that returns `int*` (not a pointer variable) |
+| `void (*fp)();` | Pointer to a function that takes nothing useful and returns nothing |
+| `int (*ops[4])(int, int);` | **Array of 4** function pointers |
+| `int (*a)[10];` | Pointer to an **array** of 10 ints (not a function pointer) |
+| `typedef int (*Op)(int, int);` | `Op` becomes a type name for this function-pointer type |
+
+### Declaring and using — step by step
+1. Write a normal function: `int add(int a, int b) { return a + b; }`
+2. Declare a pointer with the same signature: `int (*fptr)(int, int);`
+3. Store the address: `fptr = &add;` or simply `fptr = add;` (function name alone already means its address).
+4. Call through it: `fptr(10, 5)` or `(*fptr)(10, 5)` — both work.
+
 ```c
+#include <stdio.h>
 int add(int a, int b) { return a + b; }
-int (*fptr)(int, int);   // declare
-fptr = &add;              // or simply: fptr = add;
-printf("%d", fptr(10, 5));  // calls add(10, 5) → 15
+int main() {
+    int (*fptr)(int, int);   // declare
+    fptr = &add;             // or simply: fptr = add;
+    printf("%d", fptr(10, 5));  // calls add(10, 5) -> 15
+    return 0;
+}
 ```
-- A function pointer must match the **exact signature** (return type + parameter types) of the function it points to.
-- It **cannot** do pointer arithmetic (like `fptr++`) the way a data pointer can, since it points to code, not to an array of things.
+Output: `15`
+
+### Properties (GfG)
+- Points to **code** memory, not data.
+- Must match the **exact signature** (return type + parameter types) of the function it points to.
+- One pointer can point to **different functions** that share the same signature.
+- It **cannot** do pointer arithmetic (like `fptr++`) the way a data pointer can.
+- Can be stored in arrays to build **function tables**.
 
 ### Callback functions
-- A **callback** is a function passed as an **argument** to another function, which then calls it back at the right moment.
+- **GfG definition:** a callback is "a function that is passed as an argument to another code, which is expected to call back (execute) the argument at a given time." In C callbacks are built **with function pointers**.
+- **How a callback works (GfG, 4 steps):**
+  1. Define the callback function.
+  2. Declare a function pointer that matches its signature.
+  3. Pass the pointer as an argument to another function.
+  4. That function invokes the callback through the pointer.
+
 ```c
+#include <stdio.h>
+void A() { printf("I am function A"); }
 void B(void (*ptr)()) { (*ptr)(); }   // B calls whatever function is passed to it
+int main() {
+    void (*ptr)() = &A;
+    B(ptr);                            // Output: I am function A
+    return 0;
+}
 ```
-- **Uses**: custom sort comparison logic (like the standard `qsort()`), event-driven programming (reacting to a button click), and letting library code call user-supplied logic without knowing it in advance.
+
+#### Callback example — choose the bigger number (GfG)
+```c
+int comp(int a, int b) { return (a > b) ? a : b; }
+void Max(int (*callback)(int, int), int x, int y) {
+    int res = callback(x, y);
+    printf("Given Numbers: %d, %d\n", x, y);
+    printf("%d is greater", res);
+}
+int main() { Max(comp, 7, 10); }
+// Given Numbers: 7, 10
+// 10 is greater
+```
+
+#### Calculator with callbacks (GfG)
+```c
+int add(int a, int b) { return a + b; }
+int subtract(int a, int b) { return a - b; }
+void calc(int a, int b, int (*op)(int, int)) { printf("%d\n", op(a, b)); }
+int main() {
+    calc(10, 5, add);        // 15
+    calc(10, 5, subtract);   // 5
+}
+```
+- `calc` does not know which operation it runs; the **caller decides** by passing a function.
 
 ### Arrays of function pointers
-- Multiple related functions can be stored in one array and picked by index — handy for building a simple "menu" of operations (add/subtract/multiply/divide) selected by a switch or an index instead of a long if-else chain.
+- Multiple related functions can be stored in one array and picked by index — handy for building a simple "menu" of operations selected by an index instead of a long if-else / switch chain.
 ```c
-int (*ops[])(int, int) = {add, sub, mul, divide};
-ops[0](x, y);   // calls add(x, y)
+int add(int a, int b) { return a + b; }
+int sub(int a, int b) { return a - b; }
+int mul(int a, int b) { return a * b; }
+int divd(int a, int b) { return (b != 0) ? a / b : -1; }
+int main() {
+    int (*farr[])(int, int) = {add, sub, mul, divd};
+    int x = 10, y = 5;
+    printf("Sum: %d\n", farr[0](x, y));        // Sum: 15
+    printf("Difference: %d\n", farr[1](x, y)); // Difference: 5
+    printf("Product: %d\n", farr[2](x, y));    // Product: 50
+    printf("Divide: %d", farr[3](x, y));       // Divide: 2
+}
 ```
 
-*Source (GfG): Function Pointer in C, Callbacks in C — https://www.geeksforgeeks.org/c/function-pointer-in-c/ , https://www.geeksforgeeks.org/c/callbacks-in-c/*
+### Function pointers inside a structure (OOP-like C, GfG)
+- A `struct` can hold function pointers, which **imitates member functions** (methods) of C++ classes.
+```c
+typedef struct Rect {
+    int w, h;
+    void (*set)(struct Rect*, int, int);
+    int  (*area)(struct Rect*);
+} Rect;
+int  area(Rect *r) { return r->w * r->h; }
+void set(Rect *r, int w, int h) { r->w = w; r->h = h; }
+int main() {
+    Rect r;  r.set = set;  r.area = area;
+    r.set(&r, 10, 5);
+    printf("Rectangle Area: %d", r.area(&r));   // Rectangle Area: 50
+}
+```
+
+### Library use: qsort() with a comparator callback
+- `qsort(array, count, size, compare);` — in **`<stdlib.h>`**, returns nothing (`void`).
+- `compare` is a function pointer: `int compare(const void *a, const void *b)`.
+- Comparator rule: return **negative** if a comes first, **0** if equal, **positive** if a comes after.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+int comp(const void *a, const void *b) {
+    int x = *(const int *)a, y = *(const int *)b;   // cast void* first
+    if (x < y) return -1;
+    if (x > y) return 1;
+    return 0;
+}
+int main() {
+    int arr[] = {5, 2, 3, 1, 4};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    qsort(arr, n, sizeof(arr[0]), comp);
+    for (int i = 0; i < n; i++) printf("%d ", arr[i]);   // 1 2 3 4 5
+}
+```
+- For **descending** order just swap the `return -1` and `return 1`.
+- GfG warns: avoid `return x - y;` in comparators — it can overflow for extreme values.
+
+### Direct call vs call through a function pointer
+| Point | Direct call `add(2,3)` | Through pointer `fp(2,3)` |
+|---|---|---|
+| Which function | Fixed at compile time | Chosen at run time |
+| Flexibility | Low | High (callbacks, tables, plug-ins) |
+| Readability | Very easy | Harder (declaration syntax) |
+| Speed | Slightly faster | One extra indirection (not from GfG) |
+
+### Data pointer vs function pointer
+| Point | Data pointer (`int *p`) | Function pointer (`int (*f)(int)`) |
+|---|---|---|
+| Points to | A variable / data | Executable code |
+| Dereference | `*p` gives the value | `(*f)(x)` or `f(x)` calls the function |
+| Arithmetic | `p++` allowed | Not allowed |
+| `malloc` / `free` | Yes | No |
+
+### Applications
+- **Callbacks** — event handlers (button click), signal handlers.
+- **Sorting** — custom comparators for `qsort()` / `bsearch()`.
+- **Asynchronous operations** — notify when a task is finished.
+- **Function tables / menus** — calculator, state machines, command dispatchers.
+- **Plug-in or driver design** — library calls user-supplied logic without knowing it in advance.
+- **OOP in C** — function pointers inside structs act like methods.
+
+### Common exam traps & quick MCQ facts
+- Syntax: `return_type (*name)(params);` — brackets around `*name` are mandatory.
+- `int *f(int);` = function returning `int*`; `int (*f)(int);` = pointer to function.
+- `fp = add;` and `fp = &add;` are the same; `fp(2,3)` and `(*fp)(2,3)` are the same.
+- Signature (return type + parameter types) must match.
+- No arithmetic (`fp++`) on function pointers.
+- A callback is implemented using a **function pointer**.
+- `qsort` is in `<stdlib.h>`; its comparator takes two `const void *`.
+- Comparator returns negative / zero / positive.
+- Array of function pointers: `int (*farr[])(int, int) = {add, sub};` → `farr[1](10,5)` = 5.
+- `typedef` makes function-pointer types readable.
+
+### How to answer the previous questions
+No previous question in this bank yet; likely patterns and how to answer them:
+- **"What is a function pointer? Write syntax and example":** definition + syntax + `add` example with output 15.
+- **"What is a callback function?":** GfG definition + the 4 steps + `A`/`B` example.
+- **"Output" with `farr[i](x, y)`:** find which function sits at index `i`, then compute.
+- **"Decode the declaration":** use the reading-the-declaration table.
+- **"Use of function pointers":** list the applications above (qsort, events, menus).
+
+*Source (GfG): Function Pointer in C, Callbacks in C, qsort() Function in C — https://www.geeksforgeeks.org/c/function-pointer-in-c/ , https://www.geeksforgeeks.org/c/callbacks-in-c/ , https://www.geeksforgeeks.org/c/qsort-function-in-c/*
 
 ## Preprocessor Directives & Macros (#define, #include, conditional compilation) (0, 0)
 
-**Why it may come:** `#define` macro pitfalls already showed up in this bank's output-tracing questions (e.g. `#define x 9+2/4*3...`); a dedicated preprocessor topic is a natural follow-up.
+**Why it may come:** `#define` macro pitfalls already showed up in this bank's output-tracing questions (e.g. `#define x 9+2/4*3...`, `#define max(a,b) (a>b?a:b)` with `max(i++, ++j)`); a dedicated preprocessor topic is a natural follow-up.
 
 ### What is the preprocessor?
-- The **preprocessor** runs **before** actual compilation, handling anything that starts with `#`. It expands macros, pulls in header files, and can include/exclude code blocks.
+- **Simple idea:** before the compiler reads your program, a helper program goes through it like "find and replace" in a word processor. That helper is the **preprocessor**.
+- **GfG definition:** "Preprocessors are programs that process C source code before compilation. They perform tasks such as expanding macros, including header files, and handling conditional compilation."
+- Every line starting with **`#`** is a **preprocessor directive**. Directives do **not** end with a semicolon.
+- It is the **first stage** of building a C program.
 
 ```mermaid
 flowchart LR
-    A[Source code with # directives] --> B[Preprocessor]
-    B --> C[Expanded source, no # left]
-    C --> D[Compiler]
+    A["Source code with # directives (.c)"] --> B["Preprocessor"]
+    B --> C["Expanded source, no # left (.i)"]
+    C --> D["Compiler (.s / .o)"]
+    D --> E["Linker (executable)"]
 ```
-The preprocessor is a **text substitution** stage — it does not understand C syntax the way the compiler does.
+The preprocessor is a **text substitution** stage — it does not understand C syntax or types the way the compiler does.
 
-### Four kinds of directives
+### Main kinds of directives
 | Directive | Job |
 |---|---|
 | `#define` / `#undef` | Create or remove a macro (constant or code snippet) |
 | `#include` | Insert the contents of another file |
 | `#if` / `#ifdef` / `#ifndef` / `#elif` / `#else` / `#endif` | **Conditional compilation** — include/exclude code based on a condition |
-| `#pragma`, `#error`, `#line` | Compiler-specific hints, forced error messages, line-number overrides |
+| `#pragma` | Compiler-specific instructions (warnings, alignment, optimisation) |
+| `#error` | Stop compilation with a custom error message |
+| `#line` | Change the line number / file name the compiler reports |
 
 ### Macros
-- `#define LIMIT 5` replaces every later use of `LIMIT` with `5`, **before** compilation — no semicolon at the end of a `#define`.
-- **Function-like macros** take arguments: `#define AREA(l, b) (l * b)`. Because this is pure **text substitution**, macro arguments with side effects (like `i++`) can be evaluated **more than once**, giving surprising results — this is the classic trap in exam output-tracing questions.
-- Predefined macros: `__FILE__`, `__LINE__`, `__DATE__`, `__TIME__`.
+- **Object-like macro** (a named constant): `#define LIMIT 5` replaces every later use of `LIMIT` with `5`, **before** compilation — no semicolon at the end of a `#define`.
+```c
+#include <stdio.h>
+#define LIMIT 5
+int main() {
+    for (int i = 0; i < LIMIT; i++)
+        printf("%d \n", i);      // 0 1 2 3 4 (one per line)
+    return 0;
+}
+```
+- **Function-like macro** (takes arguments): `#define AREA(l, b) (l * b)` → `AREA(10, 5)` becomes `(10 * 5)` = **50**.
+- A function-like macro expands only when its name is followed by `(`.
+- **`#undef`** removes a macro; after that the name is unknown (or can be reused as a normal variable).
+```c
+#define LIMIT 1000
+printf("%d", LIMIT);   // 1000
+#undef LIMIT
+int LIMIT = 1001;
+printf("%d", LIMIT);   // 1001
+```
+
+### The big trap: text substitution, not evaluation
+Macro arguments are **not evaluated first**; the text is pasted as-is. Operator precedence then decides the result.
+
+**Worked example 1 — missing brackets (GfG)**
+```c
+#define MULTIPLY(a, b) a * b
+MULTIPLY(2 + 3, 3 + 5)   // becomes 2 + 3 * 3 + 5 = 2 + 9 + 5 = 16, not 40
+#define MULTIPLY2(a, b) (a) * (b)
+MULTIPLY2(2 + 3, 3 + 5)  // (2 + 3) * (3 + 5) = 40
+```
+
+**Worked example 2 — CUBE (GfG)**
+```c
+#define CUBE(b) b*b*b
+CUBE(1+2)        // 1+2*1+2*1+2 = 1+2+2+2 = 7   (wrong)
+#define CUBE2(b) (b)*(b)*(b)
+CUBE2(1+2)       // (1+2)*(1+2)*(1+2) = 27      (right)
+```
+
+**Worked example 3 — division around the macro**
+```c
+#define square(x) x*x
+int r = 36 / square(6);   // 36 / 6 * 6 = 6 * 6 = 36  (not 1)
+```
+- Fix: `#define square(x) ((x)*(x))` → `36 / ((6)*(6))` = 1. GfG shows an `inline` function gives the correct 1.
+
+**Worked example 4 — side effect with `++` (this bank, DESCO)**
+```c
+#define max(a,b) (a>b?a:b)
+int i = 1, j = 2, k = 0;
+k = max(i++, ++j);        // (i++ > ++j ? i++ : ++j)
+```
+| Step | What happens | i | j |
+|---|---|---|---|
+| `i++ > ++j` | compare 1 > 3 → false; i becomes 2, j becomes 3 | 2 | 3 |
+| false branch `++j` | j becomes 4, value 4 | 2 | 4 |
+- `k = 4`. A real function `max(i++, ++j)` would return 3 — the macro evaluated `++j` **twice**.
+
+**Worked example 5 — constant expression macro**
+```c
+#define x 9+2/4*3
+printf("%d", x * 2);   // 9 + 2/4*3*2 = 9 + 0*3*2 = 9 + 0 = 9
+```
+- `2/4` is integer division = 0, and `*2` sticks to the last term, not to the whole "x".
+
+**Rule:** put brackets around **every parameter** and around the **whole body**: `#define SQR(x) ((x)*(x))`. Even then, arguments with side effects (`i++`) can run more than once.
+
+### Special macro operators (GfG)
+| Operator | Name | Example | Result |
+|---|---|---|---|
+| `#` | Stringizing | `#define get(a) #a` → `get(GeeksQuiz)` | `"GeeksQuiz"` |
+| `##` | Token pasting | `#define merge(a, b) a##b` → `merge(12, 34)` | `1234` |
+| `\` | Line continuation | multi-line macro body | one long macro |
+
+```c
+#define PRINT(i, limit)        \
+    while (i < limit) {        \
+        printf("GeeksQuiz ");  \
+        i++;                   \
+    }
+```
+
+### Predefined macros
+| Macro | Gives |
+|---|---|
+| `__FILE__` | Current file name (string) |
+| `__LINE__` | Current line number (int) |
+| `__DATE__` | Compile date "Mmm dd yyyy" |
+| `__TIME__` | Compile time "hh:mm:ss" |
+| `__STDC__` | 1 if compiler follows ANSI/ISO C (not from GfG) |
 
 ### File inclusion
 - `#include <file>` — searches the compiler's **standard system directories** first (for library headers like `stdio.h`).
-- `#include "file"` — searches the **current source directory** first (for the programmer's own headers).
+- `#include "file"` — searches the **current source directory** first, then system directories (for the programmer's own headers).
+- The whole file text is pasted at that line.
 
 ### Conditional compilation
 ```c
+#include <stdio.h>
+#define PI 3.14159
+int main() {
 #ifdef PI
     printf("PI is defined\n");
+#elif defined(SQUARE)
+    printf("Square is defined\n");
 #else
-    printf("PI is not defined\n");
+    #error "Neither PI nor SQUARE is defined"
+#endif
+
+#ifndef SQUARE
+    printf("Square is not defined");
+#else
+    printf("Square is defined");
+#endif
+    return 0;
+}
+```
+Output:
+```
+PI is defined
+Square is not defined
+```
+- Uses: turning debug code on/off (`#if VERBOSE >= 2`), platform-specific code, and **include guards**.
+
+#### Include guard (prevents double inclusion of a header)
+```c
+/* myheader.h */
+#ifndef MYHEADER_H
+#define MYHEADER_H
+int add(int, int);
 #endif
 ```
-- Useful for turning debug code on/off, or writing code that only compiles on certain platforms.
+- Second `#include "myheader.h"` finds `MYHEADER_H` already defined and skips the body. (`#pragma once` does the same on most compilers.)
 
-*Source (GfG): C Preprocessors — https://www.geeksforgeeks.org/c/cc-preprocessors/*
+### Macro vs Function (GfG table)
+| Aspect | Macro | Function |
+|---|---|---|
+| Processed | By preprocessor, before compilation | Compiled; runs at run time |
+| Type checking | None | Strict |
+| Code length | Grows each time it is used (copied) | One copy only |
+| Speed | Faster (no call overhead) | Slower (call/return overhead) |
+| Errors | Hard to detect/debug | Compiler reports errors |
+| Side effects | Possible (`i++` twice) | None |
+| Best for | Small, repeated code | Larger logic |
+- Modern advice (GfG): prefer **inline functions** and **`const` variables** over macros.
+
+### `#define` vs `const`
+| `#define PI 3.14` | `const float PI = 3.14;` |
+|---|---|
+| Text replacement, no type | Real typed variable |
+| No memory reserved | Has memory and an address |
+| No scope (file-wide after definition) | Follows normal scope rules |
+| No semicolon | Needs a semicolon |
+
+### Advantages / disadvantages of macros
+- **Advantages:** no call overhead, generic (works with any type), easy constants, conditional compilation.
+- **Disadvantages:** no type checking, side effects, code bloat, hard to debug, namespace pollution.
+
+### Common exam traps & quick MCQ facts
+- Directives start with `#` and have **no semicolon**.
+- The preprocessor runs **before** the compiler; output is pure C with no `#` lines.
+- `#include <>` = system directories; `#include ""` = current directory first.
+- Macro arguments are **not evaluated** before substitution → precedence traps.
+- `#define SQR(x) x*x` → `SQR(2+3)` = 2+3*2+3 = **11**, not 25.
+- `#` = stringizing; `##` = token pasting.
+- `#undef` removes a macro.
+- `#ifdef X` ≡ `#if defined(X)`; `#ifndef` is used for include guards.
+- `#error` stops compilation with a message.
+- Predefined: `__FILE__`, `__LINE__`, `__DATE__`, `__TIME__`.
+- Macros are faster but unsafe; inline functions are the safer replacement.
+
+### How to answer the previous questions
+No question in this topic's own list yet; likely patterns and how to answer them:
+- **"Output of a macro program":** expand the text **exactly**, then apply precedence (worked examples 1–5). Watch for `++` repeated in the expansion.
+- **"What is a preprocessor? Types of directives":** GfG definition + the directives table + one example each.
+- **"Macro vs function":** the GfG table (type checking, speed, size, side effects).
+- **"`#include <>` vs `""`":** search order difference.
+- **"What is conditional compilation / include guard?":** `#ifdef ... #endif` example + header guard.
+
+*Source (GfG): C Preprocessors, Macros vs Functions, Interesting Facts about Macros and Preprocessors in C — https://www.geeksforgeeks.org/c/cc-preprocessors/ , https://www.geeksforgeeks.org/cpp/macros-vs-functions/ , https://www.geeksforgeeks.org/c/interesting-facts-preprocessors-c/*
 
 ## typedef & Enumerations (enum) (0, 0)
 
