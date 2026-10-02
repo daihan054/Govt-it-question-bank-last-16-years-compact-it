@@ -1119,6 +1119,12 @@ Nearly every set question in these papers is this one chain, in some order.
 
 ## Average & Age Problems (9, 5)
 
+### What this topic is about
+- **Average (গড়)** = one single number that represents a group. It is the "fair share" value: if everybody had the same amount, how much would each get?
+- Technical name: **arithmetic mean**.
+- **Age problems** are word problems about present, past and future ages. They are really linear equations in disguise.
+- Real-life analogy: 4 friends spend Tk 100, 200, 300 and 400 on a trip. Total 1000; fair share = 1000/4 = Tk 250 each. That fair share is the average.
+
 ### Average basics
 ```
    Average = (sum of all values) / (number of values)
@@ -1131,6 +1137,15 @@ For consecutive numbers the average is the **middle** value: `(1 + 49)/2 = 25`.
 
 **Example.** Average of the numbers 1 to 30 → `(1+30)/2 = 15.5`.
 
+**Useful ready-made averages**
+| Set | Average |
+|---|---|
+| First n natural numbers (1..n) | `(n + 1)/2` |
+| First n even numbers (2, 4, ..., 2n) | `n + 1` |
+| First n odd numbers (1, 3, ..., 2n−1) | `n` |
+| Squares of first n natural numbers | `(n + 1)(2n + 1)/6` |
+| Cubes of first n natural numbers | `n(n + 1)^2 / 4` |
+
 ### Evenly spaced numbers
 For any arithmetic sequence (consecutive numbers, consecutive even numbers, etc.):
 ```
@@ -1141,6 +1156,14 @@ The first is 56 and the sixth is 66.
 ```
    One fourth of twice their total = (1/4) x 2 x (56 + 66) = (1/2)(122) = 61
 ```
+
+### Weighted average (groups of different sizes)
+```
+   Combined average = (n1·a1 + n2·a2 + ...) / (n1 + n2 + ...)
+```
+Symbols: `n1, n2` = sizes of the groups; `a1, a2` = their averages.
+
+**Example.** 30 boys average 60 marks, 20 girls average 70. Class average = `(30·60 + 20·70)/50 = (1800 + 1400)/50 = 64` (not 65!).
 
 ### Change in average
 ```
@@ -1155,6 +1178,10 @@ The first is 56 and the sixth is 66.
 **Shortcut:** he must make up the shortfall for the old innings plus the new target:
 `(50 − 44.5) × 10 + 50 = 55 + 50 = 105`.
 
+**Replacement shortcut.** When one member of a group of n is replaced and the average rises by d:
+`new member = old member + n × d`.
+Example: 8 men, one aged 40 is replaced, average rises by 2 → new man = `40 + 16 = 56`.
+
 ### Overlapping averages
 **Example.** Average temperature of the first 4 days of a week is 40.2°C, of the last 4 days is 41.3°C, of the whole week is 40.6°C. Find the 4th day.
 ```
@@ -1162,9 +1189,22 @@ The first is 56 and the sixth is 66.
    4(40.2) + 4(41.3) - 7(40.6) = 160.8 + 165.2 - 284.2 = 41.8 C
 ```
 
+### Hidden-subject average (sum trick)
+**Example.** Physics + Chemistry + Maths = Chemistry + 120. Average of Physics and Maths?
+```
+   P + C + M = C + 120   ->   P + M = 120   ->   average = 120/2 = 60
+```
+
 ### Two-number average
 If the average of two numbers is `m` and one of them is `x`, the other is `2m − x`.
 **Example.** Average is `xy`, one number is `x` → other = `2xy − x`.
+
+### Average speed (special case)
+```
+   Same distance at speeds a and b:  average speed = 2ab / (a + b)   (harmonic mean)
+   Same time at speeds a and b:      average speed = (a + b) / 2
+```
+Example: 60 km/h going, 40 km/h returning → `2·60·40/100 = 48 km/h`, not 50.
 
 ### Age problems — the two rules
 ```
@@ -1172,12 +1212,18 @@ If the average of two numbers is `m` and one of them is `x`, the other is `2m �
       subtract t for "t years ago".
    2. Turn each sentence into one equation.
 ```
+Useful facts:
+- The **difference** between two people's ages never changes.
+- A group of k people: after t years the **total** age rises by `k·t`, the **average** rises by `t`.
+
 **Example.** Father 36, son 16. How many years ago was father 3× the son?
 ```
    36 - t = 3(16 - t)
    36 - t = 48 - 3t
    2t = 12  ->  t = 6 years ago
 ```
+Check: 6 years ago father 30, son 10 → 30 = 3 × 10 ✓.
+
 **Example.** Father's present age is 3× the son's; 5 years ago it was 4×.
 ```
    f = 3s  and  f - 5 = 4(s - 5)
@@ -1190,6 +1236,12 @@ If the average of two numbers is `m` and one of them is `x`, the other is `2m �
    5x + 7 = 3(x + 7)  ->  2x = 14  ->  x = 7
    Present ages 40 and 12  ->  ratio 10 : 3
 ```
+**Example (family average with time shift).** 3 years ago the average age of husband, wife and child was 27. 5 years ago the average of wife and child was 20. Husband's present age?
+```
+   3 years ago total = 3 x 27 = 81   ->  now total = 81 + 3·3 = 90
+   5 years ago (wife + child) = 2 x 20 = 40  ->  now = 40 + 2·5 = 50
+   Husband = 90 - 50 = 40 years
+```
 
 ### Average of a group when one member changes
 **Example.** The average age of father + 3 sons is 2.5 years more than that of mother + 3 sons. The father is 50.
@@ -1198,6 +1250,9 @@ If the average of two numbers is `m` and one of them is `x`, the other is `2m �
    So father - mother = 10  ->  mother = 40 years
 ```
 This "the common members cancel" idea is the fastest route in every mixed-group question.
+
+### Ordering / inequality age questions
+"M is older than N but younger than O" → `n < m < o`, i.e. **o > m > n**. Translate each phrase into `<` or `>` and chain them. Any option that breaks the chain is false.
 
 ```mermaid
 flowchart LR
@@ -1213,6 +1268,35 @@ Averages are handled through totals; ages are handled by shifting everyone equal
 - Averaging two averages directly when the group sizes differ. Use totals, or weight them.
 - Forgetting that "t years ago" changes **both** ages, not just one.
 - Averaging speeds by adding and halving — that only works if the **times** are equal, not the distances.
+- In family-total problems, adding t only once instead of `t × number of people`.
+- In overlapping averages, forgetting the middle day is counted twice.
+
+### Common exam traps & quick MCQ facts
+- Average of 1..n = `(n + 1)/2`; 1..49 → 25.
+- Average of consecutive numbers = middle term.
+- If every value increases by k, the average increases by k.
+- If every value is multiplied by k, the average is multiplied by k.
+- Age difference stays constant forever.
+- After t years, the average age of a group rises by exactly t.
+- Required score = new avg × new count − old total.
+- Average of a and b is m → other number = `2m − a`.
+- Equal distances → harmonic mean `2ab/(a+b)`.
+- Ratio of ages changes with time; difference does not.
+
+### How to answer the previous questions
+- **P + C + M = C + 120 → average of P and M:** **60**.
+- **Father 36, son 16 → when 3×:** **6 years ago**.
+- **পিতা ও ৩ পুত্রের গড় ২.৫ বেশি, পিতা ৫০:** sons cancel, difference 10 → মাতা **40 বছর**.
+- **First 4 days 40.2, last 4 days 41.3, week 40.6:** 4th day **41.8°C**.
+- **M older than N, younger than O:** **o > m > n**.
+- **"If age is P times ... after 6 years ... 17" (garbled wording):** set present ages as unknowns, write one equation per sentence (e.g. `x = P·y`, `x + 6 = 17`), and solve for y in terms of P (e.g. `y = 11/P`) (verify the exact wording).
+- **5 years ago 5:1, 2 years later 3×:** present **40 and 12 → 10 : 3**.
+- **স্বামী-স্ত্রী-সন্তান গড় ২৭ (৩ বছর আগে), স্ত্রী-সন্তান গড় ২০ (৫ বছর আগে):** স্বামী **40 বছর**.
+- **পিতা = ৩ × পুত্র, ৫ বছর আগে ৪ গুণ:** **45 and 15**.
+- **Average of 1 to 49:** **25**.
+- **Seven consecutive even numbers, average 62:** **61**.
+- **10 innings avg 44.5 → 11th innings for avg 50:** **105 runs**.
+- **Average of two numbers is xy, one is x:** **2xy − x**.
 
 *Source: own knowledge*
 
@@ -1236,17 +1320,47 @@ Averages are handled through totals; ages are handled by shifting everyone equal
 
 ## Number Theory — Primes, GCD, LCM & Divisibility (7, 4)
 
+### What this topic is about
+- **Number theory** studies whole numbers (integers): which numbers divide which, primes, common factors and common multiples.
+- **Factor (গুণনীয়ক / উৎপাদক)** of n = a number that divides n with no remainder. Factors of 12: 1, 2, 3, 4, 6, 12.
+- **Multiple (গুণিতক)** of n = n × (any whole number). Multiples of 4: 4, 8, 12, 16, ...
+- **GCD / HCF (গ.সা.গু)** = the **greatest** common factor. **LCM (ল.সা.গু)** = the **least** common multiple.
+- Real-life analogy: GCD = the biggest tile size that fits two room lengths exactly; LCM = the first time two buses with different schedules leave the station together again.
+
+### Kinds of numbers (quick glossary)
+| Term | Meaning | Example |
+|---|---|---|
+| Natural numbers | 1, 2, 3, ... | 7 |
+| Whole numbers | 0, 1, 2, ... | 0 |
+| Integers | ..., −2, −1, 0, 1, 2, ... | −5 |
+| Prime (মৌলিক) | exactly 2 factors | 2, 3, 5, 7 |
+| Composite (যৌগিক) | more than 2 factors | 4, 6, 9 |
+| Co-prime | GCD = 1 | 8 and 15 |
+| Twin primes | primes differing by 2 | (11, 13) |
+| Perfect number | sum of proper factors = itself | 6, 28 |
+
 ### Prime numbers
 - A **prime** has exactly two factors: 1 and itself.
-- **1 is not prime** and **2 is the only even prime**.
+- **1 is not prime** (only one factor) and **not composite** either.
+- **2 is the only even prime**. Every other even number is divisible by 2.
 ```
    Primes 1 to 30 : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29   -> 10 primes
    Primes 1 to 10 : 2, 3, 5, 7                           ->  4 primes
    Primes 1 to 50 : 15 primes      Primes 1 to 100 : 25 primes
+   Primes 31-100  : 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97
 ```
 **Example.** Primes between 60 and 80: 61, 67, 71, 73, 79. Largest − smallest = `79 − 61 = 18`.
 
-**To test if n is prime:** try dividing by every prime up to `sqrt(n)`. For 97, `sqrt(97) ≈ 9.8`, so test 2, 3, 5, 7 only.
+**To test if n is prime:** try dividing by every prime up to `sqrt(n)`. For 97, `sqrt(97) ≈ 9.8`, so test 2, 3, 5, 7 only — none divides, so 97 is prime.
+**"Which is not prime?" trap numbers:** 51 (= 3 × 17), 57 (= 3 × 19), 87 (= 3 × 29), 91 (= 7 × 13), 119 (= 7 × 17), 1. They *look* prime but are not.
+
+### Prime factorisation and number of factors
+```
+   n = p^a × q^b × r^c     (p, q, r are primes; a, b, c their powers)
+   Number of factors      = (a + 1)(b + 1)(c + 1)
+   Sum of factors         = [(p^(a+1) - 1)/(p - 1)] × [(q^(b+1) - 1)/(q - 1)] × ...
+```
+**Example.** `72 = 2^3 × 3^2` → number of factors = `(3+1)(2+1) = 12`.
 
 ### Divisibility rules
 | Divisor | Rule |
@@ -1258,9 +1372,24 @@ Averages are handled through totals; ages are handled by shifting everyone equal
 | 6 | Divisible by 2 **and** 3 |
 | 8 | Last three digits divisible by 8 |
 | 9 | Digit sum divisible by 9 |
+| 10 | Last digit 0 |
 | 11 | (Sum of odd-place digits) − (sum of even-place digits) divisible by 11 |
+| 12 | Divisible by 3 **and** 4 |
+
+**Example.** Is 918,082 divisible by 11? Odd places (from right) 2+0+1+... — take digits 9 1 8 0 8 2: (2 + 0 + 1) − (8 + 8 + 9) = 3 − 25 = −22 → divisible by 11 ✓.
 
 ### GCD (গ.সা.গু) and LCM (ল.সা.গু)
+How to find them by prime factorisation:
+1. Factorise each number into primes.
+2. **GCD** = product of common primes with the **smallest** power.
+3. **LCM** = product of all primes with the **largest** power.
+
+```
+   96  = 2^5 × 3
+   36  = 2^2 × 3^2
+   GCD = 2^2 × 3   = 12
+   LCM = 2^5 × 3^2 = 288
+```
 ```
    GCD x LCM = product of the two numbers        (for TWO numbers only)
 ```
@@ -1275,21 +1404,29 @@ Averages are handled through totals; ages are handled by shifting everyone equal
    gcd(a, b) = gcd(b, a mod b), stopping when the remainder is 0
    gcd(48, 18) -> gcd(18, 12) -> gcd(12, 6) -> gcd(6, 0) = 6
 ```
+**Fractions:** `HCF of fractions = HCF of numerators / LCM of denominators`; `LCM of fractions = LCM of numerators / HCF of denominators`.
 
 ### Remainder problems
 **Example.** Smallest number that leaves remainder 1 when divided by 3, 5 and 6.
 ```
    LCM(3, 5, 6) = 30   ->   answer = 30 + 1 = 31
 ```
-General rule: if the remainder is the **same** `r` every time, the answer is `LCM + r`.
+General rule: if the remainder is the **same** `r` every time, the answer is `LCM + r`. (The trivial value 1 also leaves remainder 1, but exams expect the smallest number greater than the divisors, i.e. 31.)
+
+**Different remainders, same gap:** divided by 4, 5, 6 leaves 3, 4, 5 (each is divisor − 1) → answer = `LCM − 1 = 60 − 1 = 59`.
+
+**Greatest number dividing a, b, c leaving the same remainder** = GCD of the differences `(b − a), (c − b)`.
 
 **Example.** How many positive integers below 10,000 are multiples of both 8 and 18?
 ```
-   LCM(8, 18) = 72
+   LCM(8, 18) = 72        (8 = 2^3, 18 = 2 × 3^2 -> 2^3 × 3^2)
    floor(9999 / 72) = 138
 ```
 
-### Nested division
+### Division algorithm & nested division
+```
+   Dividend = Divisor × Quotient + Remainder,   0 <= Remainder < Divisor
+```
 **Example.** 3 divides `a` giving quotient `b` remainder 2; 3 divides `b` giving quotient 2 remainder 1.
 ```
    b = 3(2) + 1 = 7
@@ -1297,11 +1434,20 @@ General rule: if the remainder is the **same** `r` every time, the answer is `LC
 ```
 Always work from the **inside out** — find `b` first.
 
+### Unit (last) digit tricks
+- Last digit of a product depends only on the last digits.
+- Powers of 2 cycle 2, 4, 8, 6; of 3 cycle 3, 9, 7, 1; of 7 cycle 7, 9, 3, 1; 0, 1, 5, 6 never change.
+- Example: last digit of `7^23`: 23 mod 4 = 3 → third in cycle → **3**.
+
+### Even / odd rules
+`even ± even = even`, `odd ± odd = even`, `even ± odd = odd`, `odd × odd = odd`, anything × even = even.
+
 ### Numbers of digits
 ```
    Smallest 2-digit number = 10    Largest 2-digit number = 99
    Smallest 3-digit number = 100   Largest 3-digit number = 999
    Difference for 3 digits = 999 - 100 = 899
+   Count of n-digit numbers = 9 × 10^(n-1)    (3-digit: 900)
 ```
 
 ```mermaid
@@ -1318,6 +1464,32 @@ Almost every number-theory MCQ is either the LCM rule or the GCD×LCM product ru
 - Using `GCD × LCM = product` for **three** numbers — it only holds for two.
 - Writing "smallest 3-digit number = 001". It is 100.
 - Forgetting that the GCD always divides both numbers **and** the LCM.
+- "Multiples of both 8 and 18" — using `8 × 18 = 144` instead of the LCM 72.
+- Including the upper limit when the question says "less than".
+
+### Common exam traps & quick MCQ facts
+- 1 is neither prime nor composite.
+- 2 is the only even prime; 25 primes below 100; 10 primes up to 30; 4 primes up to 10.
+- 91 = 7 × 13 is NOT prime (favourite trap).
+- GCD of two co-prime numbers = 1, and then LCM = their product.
+- GCD always divides LCM.
+- Number of factors of `p^a q^b` = `(a+1)(b+1)`.
+- A number divisible by 9 is always divisible by 3 (not the reverse).
+- Count of multiples of k up to N = `floor(N/k)`.
+- Same remainder r → answer `LCM + r`; remainder = divisor − 1 each time → `LCM − 1`.
+- Primes between 60 and 80: 61, 67, 71, 73, 79.
+
+### How to answer the previous questions
+- **3 divides a → quotient b, rem 2; 3 divides b → quotient 2, rem 1:** `b = 7`, `a = 23`.
+- **Which is not a prime?** Test each option with primes up to its square root; watch 1, 51, 57, 87, 91.
+- **৬০ থেকে ৮০ এর মধ্যে বৃহত্তম ও ক্ষুদ্রতম মৌলিক সংখ্যার অন্তর:** `79 − 61` = **18**.
+- **Multiples of both 8 and 18 below 10,000:** LCM 72 → **138**.
+- **HCF 12, LCM 288, one number 96:** **36**.
+- **Primes from 1 to 10:** **4** (2, 3, 5, 7).
+- **গ.সা.গু ১১, ল.সা.গু ৭৭০০, একটি ২৭৫:** **308**.
+- **৩, ৫, ৬ দ্বারা ভাগ করলে ভাগশেষ ১:** **31**.
+- **গ.সা.গু ১২, ল.সা.গু ১৫ → গুণফল:** **180** (formula; note the pair is inconsistent).
+- **১ থেকে ৩০ পর্যন্ত মৌলিক সংখ্যা:** **10 টি** — 2, 3, 5, 7, 11, 13, 17, 19, 23, 29.
 
 *Source: own knowledge*
 
@@ -1338,21 +1510,40 @@ Almost every number-theory MCQ is either the LCM rule or the GCD×LCM product ru
 
 ## Permutation & Combination (5, 6)
 
+### What this topic is about
+- This topic is about **counting ways** without listing every case one by one.
+- Real-life analogy: choosing 3 friends to invite is a **combination** (who comes matters, not the order). Giving them gold, silver and bronze medals is a **permutation** (who gets which position matters).
+
 ### The difference in one line
-- **Permutation** — order **matters** (arrangement, sajano).
-- **Combination** — order does **not** matter (selection, bachai).
+- **Permutation (বিন্যাস)** — order **matters** (arrangement, sajano).
+- **Combination (সমাবেশ)** — order does **not** matter (selection, bachai).
 
 ```
    nPr = n! / (n - r)!
    nCr = n! / ( r! (n - r)! )
    nPr = nCr x r!
    nCr = nC(n-r)          nC0 = nCn = 1
+   nC1 = n                nCr + nC(r-1) = (n+1)Cr      (Pascal's rule)
    0! = 1
 ```
+Symbols: `n` = total number of different objects; `r` = how many we pick / arrange; `n!` (n factorial) = `n × (n−1) × ... × 2 × 1`.
+
+**Factorials to remember**
+| n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| n! | 1 | 1 | 2 | 6 | 24 | 120 | 720 | 5040 | 40320 |
+
+**Quick nCr values:** `4C2 = 6`, `5C2 = 10`, `6C3 = 20`, `7C5 = 7C2 = 21`, `8C4 = 70`, `10C2 = 45`, `10C4 = 210`.
+
+**Fast way to compute nCr:** multiply r numbers downward from n, divide by r!.
+`8C3 = (8 × 7 × 6)/(3 × 2 × 1) = 56`.
 
 ### Counting principles
 - **Multiplication rule (AND):** if one job can be done in `m` ways and then another in `n` ways, together `m × n` ways.
 - **Addition rule (OR):** if a job can be done in `m` ways **or** `n` ways (never both), total `m + n` ways.
+
+**Example (AND).** 3 shirts and 4 trousers → `3 × 4 = 12` outfits.
+**Example (OR).** Travel by 3 buses or 2 trains → `3 + 2 = 5` ways.
 
 ### Arranging letters of a word
 ```
@@ -1360,7 +1551,10 @@ Almost every number-theory MCQ is either the LCM rule or the GCD×LCM product ru
    Some letters repeat           : n! / (p! q! ...)
    A group must stay TOGETHER    : treat the group as one block,
                                    then multiply by the arrangements inside it
+   Group NEVER together          : total - together
 ```
+`p, q` = how many times each repeated letter appears.
+
 **Example.** DIGITAL — 7 letters, vowels I, I, A must stay together.
 ```
    DIGITAL has I twice.
@@ -1368,6 +1562,8 @@ Almost every number-theory MCQ is either the LCM rule or the GCD×LCM product ru
    Inside the block: 3 letters with I twice -> 3!/2! = 3
    Total = 120 x 3 = 360
 ```
+(All arrangements of DIGITAL = `7!/2! = 2520`; so vowels **not** all together = `2520 − 360 = 2160`.)
+
 **Example.** CARBON — vowels A, O must sit in **odd** positions.
 ```
    6 letters, positions 1..6, odd positions are 1, 3, 5 (three of them)
@@ -1380,6 +1576,13 @@ Almost every number-theory MCQ is either the LCM rule or the GCD×LCM product ru
    P and S are fixed. The middle 6 letters R,O,B,L,E,M are all different.
    6! = 720 words
 ```
+**Example (repeated letters).** Arrangements of BANANA = `6!/(3! 2!) = 720/12 = 60` (A three times, N twice).
+
+### Forming numbers from digits
+- Digits 1-5, 3-digit numbers, **no repetition**: `5 × 4 × 3 = 60`.
+- **With repetition** allowed: `5 × 5 × 5 = 125`.
+- If 0 is among the digits, the first place cannot be 0: digits 0-4, 3-digit, no repetition → `4 × 4 × 3 = 48`.
+- Even numbers: fix the last digit first (it must be even), then fill the rest.
 
 ### Selection problems
 **Example.** Choose 5 men from 7 and 2 women from 3.
@@ -1390,10 +1593,14 @@ Almost every number-theory MCQ is either the LCM rule or the GCD×LCM product ru
 ```
    Only 8 books are available -> 8C4 = 70
 ```
+(If 2 particular books must always be **included**, choose the other 2 from 8: `8C2 = 28`.)
+
 **Example.** Bit strings of length 4 with exactly two 1s.
 ```
    Choose which 2 of the 4 positions hold the 1s: 4C2 = 6
+   (0011, 0101, 0110, 1001, 1010, 1100)
 ```
+Total bit strings of length n = `2^n`; with exactly k ones = `nCk`.
 
 ### "At least one" — use the complement
 ```
@@ -1405,6 +1612,7 @@ Almost every number-theory MCQ is either the LCM rule or the GCD×LCM product ru
    No hospital (all 4 from police) = 4C4 = 1
    At least one hospital = 210 - 1 = 209
 ```
+Direct check: `6C1·4C3 + 6C2·4C2 + 6C3·4C1 + 6C4·4C0 = 24 + 90 + 80 + 15 = 209` ✓.
 
 ### Handshake problems
 Every handshake needs 2 people and order does not matter:
@@ -1413,6 +1621,8 @@ Every handshake needs 2 people and order does not matter:
    10 people -> 10 x 9 / 2 = 45
 ```
 The same formula counts lines through n points, matches in a round-robin league, and connections in a fully linked network.
+- Diagonals of an n-gon = `nC2 − n`.
+- Triangles from n points (no 3 collinear) = `nC3`.
 
 ### Identical objects
 Distributing **identical** objects is a combination, not a permutation.
@@ -1422,12 +1632,24 @@ Distributing **identical** objects is a combination, not a permutation.
    The other 3 automatically get red.
    Total = 20
 ```
+Same as arranging GGGRRR: `6!/(3! 3!) = 20`.
+
+**Identical items into boxes (stars and bars):** n identical items into r different boxes (empty allowed) = `(n + r − 1)C(r − 1)`.
 
 ### Circular arrangements
 ```
    n distinct objects in a circle = (n - 1)!
-   If clockwise and anticlockwise count as the same = (n - 1)! / 2
+   If clockwise and anticlockwise count as the same = (n - 1)! / 2   (necklace, garland)
 ```
+Example: 5 people round a table → `4! = 24`.
+
+### Reliability (often asked with counting by BUET)
+A system of independent parts, each working with probability R:
+```
+   Series   (all must work):       R_sys = R1 × R2 × ... × Rn
+   Parallel (at least one works):  R_sys = 1 - (1 - R1)(1 - R2)...(1 - Rn)
+```
+Example: two parts with R = 0.9. Series → 0.81. Parallel → `1 − 0.1 × 0.1 = 0.99`. "At least one works" is the same complement idea as above.
 
 ```mermaid
 flowchart LR
@@ -1439,11 +1661,46 @@ flowchart LR
 ```
 Deciding "order or not" first removes almost all the confusion.
 
+### Permutation vs combination — comparison
+| Point | Permutation | Combination |
+|---|---|---|
+| Order | matters | does not matter |
+| Key words | arrange, order, word, number, rank, seat | choose, select, team, committee, group |
+| Formula | `n!/(n−r)!` | `n!/(r!(n−r)!)` |
+| Size | bigger | smaller (divided by r!) |
+| Example (ABC, pick 2) | AB, BA, AC, CA, BC, CB = 6 | AB, AC, BC = 3 |
+
 ### Common mistakes
 - Using `nPr` for a committee. A committee has no order — use `nCr`.
 - Forgetting to divide by the factorials of repeated letters.
 - In "at least one" problems, trying to add up cases instead of subtracting the single "none" case.
 - Forgetting the internal arrangement of a block in "must stay together" questions.
+- Letting 0 stand in the first place of a number.
+- Treating identical shirts as different (giving `6!` instead of 20).
+
+### Common exam traps & quick MCQ facts
+- `0! = 1`, `nC0 = 1`, `nCn = 1`, `nC1 = n`.
+- `nCr = nC(n−r)`, so `10C8 = 10C2 = 45`.
+- n people in a circle → `(n−1)!`.
+- Handshakes / matches / lines → `nC2`.
+- Words from a word with repeated letters → divide by repeats' factorials.
+- MISSISSIPPI → `11!/(4! 4! 2!) = 34650`.
+- Bit strings of length 4 with two 1s → 6.
+- "At least one" → total minus none.
+- Book left out → reduce n; book always in → reduce both n and r.
+- `nPn = n!`.
+
+### How to answer the previous questions
+- **5 men from 7 and 2 women from 3:** `7C5 × 3C2` = **63**.
+- **১০টি বইয়ের মধ্যে ৪টি, নির্দিষ্ট ২টি সর্বদা বাদ:** `8C4` = **70**.
+- **DIGITAL, স্বরবর্ণ একত্রে:** `5! × 3!/2!` = **360**.
+- **Bit strings of length 4 with two 1s:** `4C2` = **6**.
+- **CARBON, vowels in odd positions:** `3P2 × 4!` = **144**.
+- **PROBLEMS with P first, S last:** `6!` = **720**.
+- **3 identical green + 3 identical red shirts to 6 people:** `6C3` = **20**.
+- **6 hospitals + 4 police stations, choose 4, at least one hospital:** `10C4 − 4C4` = **209**.
+- **Reliability / permutation (unknown question):** use series `R1·R2` and parallel `1 − (1−R1)(1−R2)`; for counting use the order test.
+- **10 people, handshakes:** `10C2` = **45**.
 
 *Source: own knowledge*
 
@@ -1464,8 +1721,14 @@ Deciding "order or not" first removes almost all the confusion.
 
 ## Propositional Logic, Truth Tables & Predicate Logic (1, 10)
 
+### What this topic is about
+- **Logic** is the maths of true/false reasoning. It is the base of digital circuits, programming `if` conditions, database queries and AI.
+- **Propositional logic** works with whole sentences (p, q) joined by words like *and, or, not, if-then*.
+- **Predicate logic** goes inside the sentence: it talks about objects (x, y), their properties `P(x)` and the words **all** / **some**.
+- Real-life analogy: "If it rains, I take an umbrella" is a rule `p → q`. The only way I break the rule is when it rains and I do **not** take the umbrella.
+
 ### Propositions and connectives
-A **proposition** is a sentence that is either **true** or **false**, never both. "4 is odd" is a proposition. "Close the door" is not.
+A **proposition** is a sentence that is either **true** or **false**, never both. "4 is odd" is a proposition (false). "Close the door" is not (it is a command). "x + 2 = 5" is not, until x is known (it is a predicate).
 
 | Name | Symbol | Read as | True when |
 |---|---|---|---|
@@ -1477,17 +1740,37 @@ A **proposition** is a sentence that is either **true** or **false**, never both
 | XOR | `p ⊕ q` | p or q but not both | values differ |
 
 ```
-   p   q  | p^q  pvq  p->q  p<->q
-   T   T  |  T    T     T     T
-   T   F  |  F    T     F     F
-   F   T  |  F    T     T     F
-   F   F  |  F    F     T     T
+   p   q  | p^q  pvq  p->q  p<->q  p(+)q
+   T   T  |  T    T     T     T      F
+   T   F  |  F    T     F     F      T
+   F   T  |  F    T     T     F      T
+   F   F  |  F    F     T     T      F
 ```
+In implication `p → q`: p is the **hypothesis / antecedent**, q is the **conclusion / consequent**. English forms: "if p then q", "p only if q", "q whenever p", "p is sufficient for q", "q is necessary for p".
+
+**Operator precedence (highest first):** `¬`, `∧`, `∨`, `→`, `↔`.
+
+### How to build a truth table (step by step)
+1. Count the variables n → the table has `2^n` rows (2 vars → 4 rows, 3 vars → 8 rows).
+2. Fill the first variable column half T / half F, the next alternating in quarters, and so on.
+3. Add one column per sub-expression, innermost brackets first.
+4. Fill the final column. Read the result: all T → tautology; all F → contradiction; mixed → contingency.
+
+**Example — truth table of `p ∧ (¬p ∨ q)`.**
+```
+   p   q | ¬p | ¬p v q | p ^ (¬p v q)
+   T   T |  F |   T    |     T
+   T   F |  F |   F    |     F
+   F   T |  T |   T    |     F
+   F   F |  T |   T    |     F
+```
+The final column equals `p ∧ q` (true only in row 1) — a **contingency**.
 
 ### Three kinds of formula
 - **Tautology** — true in **every** row. Example: `p ∨ ¬p`.
 - **Contradiction** — false in every row. Example: `p ∧ ¬p`.
-- **Contingency** — true in some rows, false in others.
+- **Contingency** — true in some rows, false in others. Example: `p → q`.
+- A formula is **satisfiable** if at least one row is true (tautologies and contingencies are satisfiable).
 
 **Example.** Show `(p ∧ q) → (p ∨ q)` is a tautology.
 ```
@@ -1498,6 +1781,27 @@ A **proposition** is a sentence that is either **true** or **false**, never both
    F   F |  F  |  F  |  T      <- F -> F is TRUE
 ```
 All rows true → tautology. **Reasoning shortcut:** whenever `p ∧ q` is true, `p ∨ q` must also be true, so the implication can never fail.
+
+**Example.** Prove `[(A → B) ∧ A] → A` is a tautology.
+```
+   A   B | A->B | (A->B)^A | [(A->B)^A] -> A
+   T   T |  T   |    T     |       T
+   T   F |  F   |    F     |       T
+   F   T |  T   |    F     |       T
+   F   F |  T   |    F     |       T
+```
+All T → tautology. (Logic: "X ∧ A → A" is always true, because if the left side is true, A is true.)
+The famous one is **modus ponens**: `[(A → B) ∧ A] → B` — also a tautology (check: the only row with left side T is A = T, B = T).
+
+**Example.** Check `p → (p ∨ ¬(p ∧ q))`.
+```
+   p   q | p^q | ¬(p^q) | p v ¬(p^q) | p -> (...)
+   T   T |  T  |   F    |     T      |    T
+   T   F |  F  |   T    |     T      |    T
+   F   T |  F  |   T    |     T      |    T
+   F   F |  F  |   T    |     T      |    T
+```
+Every row is T → it is a **tautology, not a contradiction**. (The question wording asks "is it a contradiction?" — the table proves it is not.) Shortcut: `p → (p ∨ anything)` is always true.
 
 ### Simplifying expressions
 **Example.** `p ∧ (¬p ∨ q)`.
@@ -1519,11 +1823,15 @@ All rows true → tautology. **Reasoning shortcut:** whenever `p ∧ q` is true,
    p <-> q       = (p ^ q) v (¬p ^ ¬q)
    Contrapositive: p -> q = ¬q -> ¬p         (always equivalent)
    Converse      : q -> p                    (NOT equivalent)
-   Inverse       : ¬p -> ¬q                  (NOT equivalent)
+   Inverse       : ¬p -> ¬q                  (NOT equivalent; equals the converse)
 
    De Morgan : ¬(p ^ q) = ¬p v ¬q     ¬(p v q) = ¬p ^ ¬q
    Double negation : ¬¬p = p
    Distributive : p ^ (q v r) = (p ^ q) v (p ^ r)
+   Absorption   : p v (p ^ q) = p      p ^ (p v q) = p
+   Identity     : p ^ T = p,  p v F = p
+   Domination   : p v T = T,  p ^ F = F
+   Negation laws: p v ¬p = T,  p ^ ¬p = F
 ```
 
 **Example.** Negate "4 is odd **or** −9 is positive".
@@ -1531,6 +1839,7 @@ All rows true → tautology. **Reasoning shortcut:** whenever `p ∧ q` is true,
    ¬(p v q) = ¬p ^ ¬q
    = "4 is not odd AND -9 is not positive"
 ```
+(In MCQ the answer reads like "4 is even and −9 is negative/not positive".)
 
 **Example.** Show `p ↔ q` and `(p ∧ q) ∨ (¬p ∧ ¬q)` are logically equivalent.
 ```
@@ -1542,12 +1851,24 @@ All rows true → tautology. **Reasoning shortcut:** whenever `p ∧ q` is true,
 ```
 The two columns match in every row → equivalent.
 
+### Rules of inference (quick list)
+| Rule | Form |
+|---|---|
+| Modus ponens | p, p → q ⊢ q |
+| Modus tollens | ¬q, p → q ⊢ ¬p |
+| Hypothetical syllogism | p → q, q → r ⊢ p → r |
+| Disjunctive syllogism | p ∨ q, ¬p ⊢ q |
+| Addition | p ⊢ p ∨ q |
+| Simplification | p ∧ q ⊢ p |
+
 ### Predicate logic
 Propositional logic cannot look **inside** a sentence. Predicate logic can.
 - A **predicate** `P(x)` is a statement about a variable: `P(x)` = "x is a parent".
+- **Domain (universe of discourse)** = the set of values x can take (e.g. all people).
 - **Quantifiers:**
-  - `∀x P(x)` — **universal**: "for all x, P(x)".
-  - `∃x P(x)` — **existential**: "there exists an x with P(x)".
+  - `∀x P(x)` — **universal**: "for all x, P(x)". True only if P is true for every x.
+  - `∃x P(x)` — **existential**: "there exists an x with P(x)". True if at least one x works.
+- Pattern: "All A are B" → `∀x (A(x) → B(x))`; "Some A are B" → `∃x (A(x) ∧ B(x))`.
 
 **Example.** "If someone is female and is a parent, then this person is someone's mother."
 ```
@@ -1557,11 +1878,12 @@ Propositional logic cannot look **inside** a sentence. Predicate logic can.
    P(x)    : x is a parent
    M(x, y) : x is the mother of y
 ```
+Read it as: for every person x, if x is female and x is a parent, then there is some y such that x is the mother of y.
 
 **Negating quantifiers:**
 ```
-   ¬∀x P(x) = ∃x ¬P(x)
-   ¬∃x P(x) = ∀x ¬P(x)
+   ¬∀x P(x) = ∃x ¬P(x)      "not everyone passed" = "someone failed"
+   ¬∃x P(x) = ∀x ¬P(x)      "nobody cheated"     = "everyone did not cheat"
 ```
 
 | Point | Propositional logic | Predicate logic |
@@ -1571,6 +1893,8 @@ Propositional logic cannot look **inside** a sentence. Predicate logic can.
 | Quantifiers | None | `∀` and `∃` |
 | Power | Limited | Can express "all", "some" |
 | Example | `p → q` | `∀x (Man(x) → Mortal(x))` |
+
+**Classic example to write in exams.** "All men are mortal. Socrates is a man. So Socrates is mortal." Propositional logic sees three unrelated letters p, q, r and cannot prove r. Predicate logic writes `∀x (Man(x) → Mortal(x))`, `Man(Socrates)` and derives `Mortal(Socrates)`.
 
 ```mermaid
 flowchart LR
@@ -1586,6 +1910,32 @@ A truth table with `2^n` rows settles any propositional question; quantifiers ar
 - Confusing the converse with the contrapositive. Only the contrapositive is equivalent.
 - Negating `∀` into `∀ ¬` instead of `∃ ¬`.
 - Drawing fewer than `2^n` rows in a truth table.
+- Negating "p or q" as "¬p or ¬q" (must become **and**).
+- Using `∧` with `∀` ("∀x (Man(x) ∧ Mortal(x))" wrongly says everything is a man).
+
+### Common exam traps & quick MCQ facts
+- `p → q` is false in exactly one row (T, F).
+- `p → q ≡ ¬p ∨ q ≡ ¬q → ¬p`.
+- `¬(p → q) ≡ p ∧ ¬q`.
+- `p ∨ ¬p` is the standard tautology; `p ∧ ¬p` the standard contradiction.
+- n variables → `2^n` rows; 3 variables → 8 rows.
+- Converse and inverse are equivalent to each other, not to the original.
+- `p ↔ q` is true when both sides are the same; XOR is its negation.
+- `¬∀ = ∃¬`, `¬∃ = ∀¬`.
+- "p only if q" means `p → q`.
+- `p → (p ∨ q)` and `(p ∧ q) → p` are always tautologies.
+
+### How to answer the previous questions
+- **Negation of "4 is odd or −9 is positive":** De Morgan → **"4 is not odd and −9 is not positive"**.
+- **"If someone is female and is a parent, then this person is someone's mother":** `∀x [(F(x) ∧ P(x)) → ∃y M(x, y)]`, define F, P, M.
+- **Truth table of p ∧ (¬p ∨ q):** 4-row table above; simplifies to `p ∧ q` (contingency).
+- **Show (p ∧ q) → (p ∨ q) is a tautology:** 4-row table, last column all T.
+- **p → (p ∨ ¬(p ∧ q)) — contradiction?** Table shows all T → it is a **tautology**, so not a contradiction.
+- **Propositional vs predicate logic with examples:** definitions + comparison table + Socrates example.
+- **p ↔ q ≡ (p ∧ q) ∨ (¬p ∧ ¬q):** 4-row table, columns match.
+- **Simplify ¬(¬q ∧ (¬p ∨ q)) ∨ ¬p:** → `p ∨ q ∨ ¬p` → **T (tautology)**.
+- **What is a tautology? Give an example:** always-true formula; `p ∨ ¬p` or `(p ∧ q) → p`.
+- **Prove [(A → B) ∧ A] → A is a tautology:** 4-row table above, all T.
 
 *Source: own knowledge*
 
