@@ -2,3 +2,6 @@
 done 1 Subnetting, CIDR & VLSM (22, 83)
 done 2 Networking Devices (Hub, Switch, Router, Bridge, Gateway, Modem) (30, 18)
 done 3 IPv4 Addressing (Classes, Private/Public, Loopback) (16, 31)
+done 4 OSI Model (8, 31)
+done 5 Bandwidth, Data Rate, Delay & Noise (Nyquist, Shannon) (13, 26)
+done 6 Routing & Routing Protocols (12, 18)

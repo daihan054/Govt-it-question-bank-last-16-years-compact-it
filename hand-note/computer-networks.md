@@ -1069,28 +1069,41 @@ The class (or the CIDR mask) decides where the line between network and host fal
 ### What is the OSI model?
 OSI (**Open Systems Interconnection**) is a conceptual framework made by **ISO**. It explains how data moves across a network using **seven layers**. Each layer has one clear job and talks only to the layers above and below it. Because of this, we can design, build and troubleshoot networks one layer at a time, and different vendors' systems stay compatible.
 **Memory trick (top to bottom):** *All People Seem To Need Data Processing* = Application, Presentation, Session, Transport, Network, Data Link, Physical.
+**Bottom to top:** *Please Do Not Throw Sausage Pizza Away* = Physical, Data Link, Network, Transport, Session, Presentation, Application.
 Layers 1–3 are called **network support (lower) layers**, layers 5–7 **user support (upper) layers**, and layer 4 links the two groups.
+
+**Key facts:** developed by ISO (standard ISO 7498, published 1984 — not from GfG); it is a **reference model** (a guide), while the **TCP/IP model** is what the Internet actually runs on.
+
+**Real-life analogy:** sending a letter through a company. The manager writes it (Application), a secretary translates and seals it (Presentation), the receptionist arranges the call/meeting (Session), the dispatch desk splits a big parcel into numbered boxes (Transport), the courier picks the road (Network), the local van moves it house to house (Data Link), and the road itself carries the van (Physical).
+
+**Why the layered approach? (functionality of the OSI model)**
+- Breaks a big, complex problem into **7 small, simple jobs**.
+- **Standardization:** vendors build to the same interfaces, so devices from different companies work together (interoperability).
+- **Modularity:** change one layer (e.g., copper → fibre) without changing others.
+- **Troubleshooting:** check layer by layer (cable → MAC → IP → port → app).
+- **Teaching/design tool:** gives common names (frame, packet, segment).
 
 ### Layer 1 – Physical
 Sends **raw bits** over the medium and turns received signals back into bits.
 - Bit synchronization (clock), bit rate (bps).
 - Defines physical topology (bus, star, mesh) and transmission mode (simplex, half-duplex, full-duplex).
-- **PDU:** bits. **Protocols/standards:** USB, SONET/SDH. **Devices:** hub, repeater, modem, cables. No sublayers.
+- Defines connectors, voltages, pin layouts, cable types, frequencies (electrical and mechanical specification).
+- **PDU:** bits. **Protocols/standards:** USB, SONET/SDH, RS-232, DSL, 10BASE-T. **Devices:** hub, repeater, modem, cables. No sublayers.
 
 ### Layer 2 – Data Link
 Reliable **node-to-node** delivery on the same link.
-- **Framing:** puts network-layer packets into frames with start/stop marks.
+- **Framing:** puts network-layer packets into frames with start/stop marks. It is the layer that turns the **bit stream into frames**.
 - **Hardware (MAC) addressing:** adds sender/receiver MAC in the frame header.
-- **Error control:** detects damaged/lost frames and retransmits. **Flow control:** matches sender speed to receiver speed. **Access control:** decides who sends when the channel is shared.
-- **PDU:** frame. **Protocols:** Ethernet, PPP, PPTP. **Devices:** switch, bridge.
+- **Error control:** detects damaged/lost frames and retransmits (CRC in the trailer). **Flow control:** matches sender speed to receiver speed. **Access control:** decides who sends when the channel is shared (CSMA/CD, CSMA/CA).
+- **PDU:** frame. **Protocols:** Ethernet, PPP, PPTP, HDLC, Frame Relay, ARP (often placed at 2/3). **Devices:** switch, bridge, NIC, access point.
 - **Two sublayers:** **LLC** (Logical Link Control – flow and error control, talks to upper layer) and **MAC** (Media Access Control – medium access and hardware address).
 
 ### Layer 3 – Network
 Moves data **between different networks**.
 - **Logical addressing:** adds source and destination **IP addresses**.
-- **Routing:** picks the best path from source to destination.
-- **Internetworking:** links different networks.
-- **PDU:** packet. **Protocols:** IP, ICMP, IGMP, OSPF. **Devices:** router (and Layer-3 switch).
+- **Routing:** picks the best path from source to destination (handles routing of data across segments/networks).
+- **Internetworking:** links different networks; also fragmentation of packets.
+- **PDU:** packet. **Protocols:** IP, ICMP, IGMP, OSPF, RIP, IPsec. **Devices:** router (and Layer-3 switch).
 
 ### Layer 4 – Transport
 **End-to-end delivery of the whole message**, to the right application.
@@ -1099,13 +1112,14 @@ Moves data **between different networks**.
 - **Reliability:** **TCP** is connection-oriented (handshake, acknowledgements, error checking). **UDP** is connectionless (fast, no guarantee).
 - Also does flow control and error control end to end.
 - **PDU:** segment (TCP) / datagram (UDP). **Protocols:** TCP, UDP, SCTP.
+- Called the **heart of the OSI model**; it links the network-support layers with the user-support layers.
 
 ### Layer 5 – Session
 The **dialog manager**: opens, maintains and closes the session between applications.
 - Authentication and security of the session.
 - **Synchronization:** inserts **checkpoints** so a failed transfer can resume from the last checkpoint.
 - **Dialog control:** decides half-duplex or full-duplex.
-- **PDU:** data. **Protocol example:** RPC.
+- **PDU:** data. **Protocol example:** RPC, NetBIOS, PPTP session setup, SQL sessions.
 
 ### Layer 6 – Presentation
 The **translation layer**: makes sure data can be understood by the receiver.
@@ -1114,12 +1128,14 @@ The **translation layer**: makes sure data can be understood by the receiver.
 - **Compression:** reduces bits to send.
 - Handles media formats such as JPEG, MPEG, GIF.
 - **PDU:** data. **Protocols:** TLS/SSL, MIME.
+- Also called the **syntax layer**.
 
 ### Layer 7 – Application
-The **direct interface between the user's software and the network**.
-- Uses high-level protocols: HTTP/HTTPS (web), SMTP (email), FTP (files), DNS (names), DHCP.
-- **Network virtual terminal:** log in to a remote host as if you were there. **File transfer and management.** **Directory services.**
-- **PDU:** data.
+The **direct interface between the user's software and the network**. It is the layer that "determines the interface of the system with the user".
+- Uses high-level protocols: HTTP/HTTPS (web), SMTP (email), FTP (files), DNS (names), DHCP, Telnet, SNMP, POP3, IMAP.
+- **Network virtual terminal:** log in to a remote host as if you were there. **File transfer and management.** **Directory services.** Mail services.
+- **PDU:** data (in the Internet/TCP-IP stack the application-layer PDU is called a **message**).
+- Note: the application layer is not the user app itself (Chrome, Outlook); it is the protocol the app uses.
 
 ### Summary table
 
@@ -1133,11 +1149,81 @@ The **direct interface between the user's software and the network**.
 | 2 | Data Link | Frame | MAC addressing, framing | Ethernet, switch |
 | 1 | Physical | Bits | Send bits on the medium | Cables, hub |
 
+### Protocols, devices and addresses at each layer (fill-up table answer)
+
+| Protocol / item | Layer | | Device | Layer |
+|---|---|---|---|---|
+| HTTP, FTP, SMTP, DNS, DHCP, Telnet, SNMP | 7 Application | | Gateway | 4–7 (all) |
+| SSL/TLS, JPEG, MPEG, ASCII | 6 Presentation | | Firewall (packet filter) | 3–4 |
+| RPC, NetBIOS | 5 Session | | Router | 3 |
+| TCP, UDP, SCTP | 4 Transport | | Switch, bridge, NIC | 2 |
+| IP, ICMP, IGMP, OSPF, RIP, IPsec | 3 Network | | Hub, repeater, modem | 1 |
+| Ethernet, PPP, HDLC, ARP | 2 Data Link | | | |
+| RS-232, USB, DSL, cables | 1 Physical | | | |
+
+| Address type | Layer |
+|---|---|
+| Physical (MAC) address | 2 |
+| Logical (IP) address | 3 |
+| Port (service-point) address | 4 |
+| Specific (URL/email) address | 7 |
+
+### What is a PDU?
+**PDU (Protocol Data Unit)** = the unit of data handled at one layer, **including that layer's header** (and trailer). As data goes down, each layer wraps the PDU of the layer above (that inner PDU is called its **SDU — Service Data Unit**).
+
+| Layer | PDU name |
+|---|---|
+| Application / Presentation / Session | Data (message) |
+| Transport | Segment (TCP) / Datagram (UDP) |
+| Network | Packet (IP datagram) |
+| Data Link | Frame |
+| Physical | Bits |
+
 ### Encapsulation and decapsulation
 At the **sender**, data goes **down** the stack and each layer adds its header: Transport makes **segments**, Network makes **packets**, Data Link makes **frames** (header + trailer), Physical sends **bits**. At the **receiver**, data goes **up** and each layer removes its header (decapsulation).
 
+```
+Sender (down)                                         Receiver (up)
+L7  [DATA]                                            remove nothing -> DATA
+L4  [TCP hdr | DATA]                    = segment     remove TCP hdr
+L3  [IP hdr | TCP hdr | DATA]           = packet      remove IP hdr
+L2  [MAC hdr | IP | TCP | DATA | FCS]   = frame       check FCS, remove MAC hdr
+L1  0101100111010...                    = bits        rebuild frame from bits
+```
+Only the data link layer adds a **trailer** (FCS/CRC). Each layer on one host talks **logically** to the same layer on the other host (peer-to-peer communication).
+
+### How two computers exchange information using OSI (step by step)
+1. **Application:** you write and send the mail in Gmail/Outlook (SMTP).
+2. **Presentation:** data is formatted, compressed and encrypted.
+3. **Session:** a session is opened with the server and checkpoints are set.
+4. **Transport:** split into segments with sequence numbers, ports and error checks.
+5. **Network:** packets get source/destination IP addresses and a route.
+6. **Data Link:** frames get MAC addresses and CRC.
+7. **Physical:** bits travel as electrical/optical/radio signals.
+The receiver reverses the steps (Physical → Application).
+Intermediate devices only go up to the layer they need: a **switch** opens the frame (L2), a **router** opens the packet (L3).
+
 ### Example: sending an email
 1. Application: you write and send the mail in Gmail/Outlook. 2. Presentation: data is formatted/encrypted. 3. Session: a connection is opened. 4. Transport: split into segments with sequence numbers and error checks. 5. Network: packets get IP addresses and routes. 6. Data Link: frames get MAC addresses and CRC. 7. Physical: bits travel as electrical/optical/radio signals. The receiver reverses the steps.
+
+### Layers important for data transfer vs user interaction
+- **Data transfer (network support):** Physical, Data Link, Network (and Transport for end-to-end reliability). Mostly in hardware/OS (NIC, drivers, kernel).
+- **User interaction (user support):** Session, Presentation, Application. Mostly in application software.
+- The lower layers (1–2) live in hardware/firmware; the upper layers are software, which is why some books call layers 3–7 (or 4–7) the "software part" of the networking framework (not from GfG).
+
+### Cyber threats at each layer (exam: "one threat per layer")
+
+| Layer | Example threat | Defence |
+|---|---|---|
+| 7 Application | SQL injection, XSS, HTTP flood, malware | WAF, input validation |
+| 6 Presentation | SSL stripping, weak encryption, malformed data | Strong TLS |
+| 5 Session | Session hijacking, cookie theft | Secure tokens, timeouts |
+| 4 Transport | **SYN flood**, UDP flood, TCP connection exhaustion | SYN cookies, firewall |
+| 3 Network | IP spoofing, **Smurf / ICMP flood**, IP fragmentation attack, MITM | ACLs, IPsec |
+| 2 Data Link | **MAC flooding, ARP poisoning**, VLAN hopping | Port security, DAI |
+| 1 Physical | Wire-tapping, device tampering, jamming, cable cut | Locks, CCTV, shielding |
+
+(GfG lists SYN/UDP floods at Layer 4, Smurf/ICMP floods and fragmentation at Layer 3, injection and XSS at Layer 7, and MAC flooding/ARP poisoning and tampering at the lower layers.)
 
 ### Facts often asked
 - Router = Layer 3; switch = Layer 2; hub = Layer 1; packet-filter firewall = Layer 3/4.
@@ -1173,7 +1259,59 @@ flowchart TD
 ```
 On the sender's side data moves down the stack to the wire. On the receiver's side it moves back up.
 
-*Source (GfG): open-systems-interconnection-model-osi — https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/*
+```mermaid
+flowchart LR
+  subgraph A["Host A"]
+    A7["7-5 App/Pres/Sess"] --> A4["4 Transport"] --> A3["3 Network"] --> A2["2 Data Link"] --> A1["1 Physical"]
+  end
+  subgraph R["Router"]
+    R1["1 Physical"] --> R2["2 Data Link"] --> R3["3 Network"] --> R2b["2 Data Link"] --> R1b["1 Physical"]
+  end
+  subgraph B["Host B"]
+    B1["1 Physical"] --> B2["2 Data Link"] --> B3["3 Network"] --> B4["4 Transport"] --> B7["7-5 App/Pres/Sess"]
+  end
+  A1 --> R1
+  R1b --> B1
+```
+A router only climbs up to Layer 3 to read the IP address; the end hosts use all seven layers.
+
+### Advantages and disadvantages of the OSI model
+**Advantages:** clear separation of jobs; vendor-neutral standard; supports both connection-oriented and connectionless services; easy troubleshooting; good teaching model; layers can change independently.
+**Disadvantages:** only theoretical (no real protocol suite fully follows it); session and presentation layers are thin, while data link and network are heavy; some functions repeat in many layers (error control at 2 and 4); it came after TCP/IP was already popular (not from GfG).
+
+### Common exam traps & quick MCQ facts
+- OSI has **7 layers**; TCP/IP has 4 (or 5 in some books).
+- OSI was made by **ISO**, not IEEE or IETF.
+- **End-to-end (process-to-process) delivery** → Transport. **Hop-to-hop (node-to-node)** → Data Link. **Host-to-host across networks / routing** → Network.
+- **Bit stream to frames** → Data Link. **Bits on wire** → Physical.
+- **Encryption, compression, translation** → Presentation. **Checkpoints / dialog control** → Session.
+- **User interface to network** → Application.
+- Data Link sublayers: **LLC** (upper) and **MAC** (lower).
+- Only the Data Link layer adds a **trailer**.
+- Network support layers = **1, 2, 3**; user support layers = **5, 6, 7**; link = **4**.
+- Transport PDU = segment; Network PDU = packet; Data Link PDU = frame.
+- Router at Layer 3; Layer-3 switch also at 3; bridge at 2; repeater at 1; gateway can be at all layers.
+- TLS is drawn at Layer 6 in GfG's table, though it runs above TCP.
+
+### How to answer the previous questions
+- **"How many layers in OSI / in the networking framework"** → 7 (Physical to Application). If asked about the "software part", explain that the upper layers are implemented in software while layers 1–2 are hardware/firmware.
+- **"PDU of the application layer in the Internet stack"** → message (data). **"What is PDU"** → definition + PDU table.
+- **"Major function of transport layer" / "best explains layer 4" / "end-to-end delivery of entire message"** → Transport: end-to-end delivery, port addressing, segmentation, flow and error control.
+- **"Which layer is the user interface"** → Application.
+- **"Which layer handles routing across segments" / "Router is in which layer"** → Network (Layer 3).
+- **Written: "Name the layers (top-down / bottom-up / write OSI model)"** → list with the memory tricks; draw the stack diagram.
+- **Written: "Functions of each layer with examples / protocols for every layer"** → use the per-layer sections + protocol table.
+- **Written: "What is the role of all the layers together / functionality of OSI"** → "Why the layered approach" bullets.
+- **Written: "OSI layers + one cyber threat at three layers"** → cyber-threat table (e.g., SYN flood at L4, ARP poisoning at L2, SQL injection at L7).
+- **Written: "Layer linking network support and user support layers"** → Transport (Layer 4). **"Numbers of network support and user support layers"** → network support = 1–3, user support = 5–7.
+- **Written: "Which layer for end-to-end encryption considering development time, maintainability, cost"** → Transport (TLS) with the reasons in the E2EE table; mention Application layer as the strongest but costliest.
+- **Written: "How two computers exchange information using OSI" / "draw hierarchy when data is transmitted or received"** → step list + encapsulation ASCII + two-host mermaid diagram.
+- **Written: "Which layers are important for data transfer and user interaction"** → see that section.
+- **Written: "Name the layer that turns bit stream into frames"** → Data Link.
+- **Written: "Fill up the protocol table by layer"** → protocol/device table.
+- **Written: "Describe the first two layers"** → Physical and Data Link sections.
+
+*Source (GfG): open-systems-interconnection-model-osi — https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/ ; https://www.geeksforgeeks.org/computer-networks/what-is-ddosdistributed-denial-of-service/ (layer-wise attack names)*
 
 **Previous MCQ questions:**
 - **How many layers are there in the software part of networking framework?** *[Combined Bank Senior Officer (IT) 2018 compact it 223 (ET: DU)]*
@@ -1231,23 +1369,103 @@ On the sender's side data moves down the stack to the wire. On the receiver's si
 - **Noise:** unwanted energy (thermal, crosstalk, impulse) that spoils the signal. Other impairments: **attenuation** (loss of strength) and **distortion** (change of shape).
 - **SNR (signal-to-noise ratio)** = signal power ÷ noise power. In decibels: `SNR(dB) = 10 × log10(SNR)`. Example: SNR 1000 → 30 dB. To reverse: `SNR = 10^(dB/10)`.
 - Units: 1 Kbps = 10³ bps, 1 Mbps = 10⁶ bps, 1 Gbps = 10⁹ bps, 1 byte = 8 bits.
+- **bps** = **bits per second**; **Bps** (capital B) = bytes per second.
+
+### Bandwidth in two senses (GfG)
+**Bandwidth** means "the amount of data that can be sent in a fixed time" — it is the **capacity** of the pipe, not the speed of the water.
+
+| Bandwidth in Hertz | Bandwidth in bits per second |
+|---|---|
+| Range of frequencies in a composite signal or that a channel can pass | Number of bits per second a channel/link can carry |
+| Example: telephone line 4 kHz (voice 300–3300 Hz) | Example: Fast Ethernet 100 Mbps |
+| Used for analog signals | Used for digital links |
+
+An increase in bandwidth in Hz means an increase in bandwidth in bps (they are linked by Nyquist/Shannon).
+
+### Network performance parameters (GfG)
+Network performance is measured by **bandwidth, latency (delay), bandwidth-delay product, throughput and jitter**. "Response time and transit time" are used to assess the **performance** of a network (reliability is assessed by failure frequency, security by protection from attacks).
+
+**1. Throughput** — "the number of messages successfully transmitted per unit time". Bandwidth is the potential; throughput is the actual.
+- GfG example: a 10 Mbps network passes 12,000 frames per minute, each 10,000 bits → throughput = `12,000 × 10,000 / 60 = 2 Mbps` (one fifth of the bandwidth).
+- Highway analogy: a road built for 200 cars per minute (bandwidth) but only 150 move (throughput).
+
+| Point | Bandwidth | Throughput |
+|---|---|---|
+| Meaning | Maximum possible data rate (capacity) | Actual data rate achieved |
+| Nature | Theoretical, potential | Practical, measured |
+| Affected by | Medium, hardware | Congestion, errors, protocol overhead, latency |
+| Relation | Always ≥ throughput | Always ≤ bandwidth |
+| Unit | Hz or bps | bps |
+
+**2. Latency (delay)** — total time from the first bit leaving the source until the last bit arrives.
+`Latency = Propagation time + Transmission time + Queuing time + Processing delay`
+
+| Delay | Formula / meaning | Depends on |
+|---|---|---|
+| **Transmission delay** | `message size (bits) ÷ bandwidth (bps)` — time to push all bits onto the link | Packet size, bandwidth |
+| **Propagation delay** | `distance ÷ propagation speed` — time for one bit to travel the link | Distance, medium (light ≈ 2×10⁸ m/s in cable/fibre, 3×10⁸ in air) |
+| **Queuing delay** | Time waiting in router buffers | Traffic load (variable) |
+| **Processing delay** | Time for a router to read the header and decide the route | Router speed, protocol |
+
+**3. Bandwidth-delay product** = `bandwidth × delay` = the number of bits that fill the link at one time.
+- GfG: 1 bps × 5 s = 5 bits; 3 bps × 5 s = 15 bits.
+- For a full-duplex link where the sender waits for an acknowledgment, the burst size = `2 × bandwidth × delay`.
+
+**4. Jitter** — "packet delay variance": different packets get different delays. Bad for audio/video (clicks, flickering, frozen video). Causes: congestion, EMI, crosstalk. Fix: **jitter buffer**, stable routes, QoS.
+
+### Factors that affect network performance
+- **Bandwidth** of links and **number of users** (load).
+- **Latency, jitter, packet loss** and **congestion**.
+- **Transmission medium** (copper vs fibre vs wireless) and distance.
+- **Network infrastructure** (routers, switches, IP addressing, wireless protocols) and topology.
+- **Hardware** (CPU, buffer memory) and **software / applications** (heavy or badly written apps).
+- **Network issues** such as hardware faults and loopholes.
+- **Security** features (scanning, encryption) use bandwidth and CPU.
+- (Classic book criteria: number of users, type of medium, hardware, software.)
+
+### Transmission impairments (GfG)
+A signal at the end of a medium is not the same as at the start. Three causes:
+1. **Attenuation** — loss of energy with distance. Fix: amplifier (analog) or repeater (digital).
+   `Attenuation (dB) = 10 log10(P2 / P1)` (power) or `20 log10(V2 / V1)` (voltage). A negative value means loss.
+   Example: power falls from 10 mW to 5 mW → `10 log10(0.5) = −3 dB` (signal lost half its power).
+2. **Distortion** — the signal changes shape because different frequency components travel at different speeds (phase shift).
+3. **Noise** — unwanted signals:
+   - **Thermal** (random motion of electrons), **induced** (motors, appliances), **crosstalk** (one wire affects another), **impulse** (spikes from lightning, power lines).
+- **SNR** compares the signal to the noise. Noiseless ideal: SNR = ∞ (never reached in real life).
+
+**Analog vs digital under impairments:** digital is better. A digital repeater **regenerates** clean 0/1 pulses, so noise does not add up over distance; an analog amplifier boosts the noise too. Digital also allows error detection/correction, encryption and easy multiplexing.
 
 ### Noiseless channel – Nyquist bit rate
 A perfect channel still has a limit because of its bandwidth.
 `Bit rate = 2 × Bandwidth × log2(L)` bits/sec, where L = number of signal levels.
+- Nyquist proved that a low-pass signal can be fully rebuilt from **2 × bandwidth samples per second**.
 - The data rate grows with the number of levels but cannot exceed twice the bandwidth (per level).
 - **Example 1:** bandwidth 3000 Hz, 2 levels → `2 × 3000 × log2(2)` = **6000 bps**.
 - **Example 2:** we need 265 kbps over 20 kHz. `265,000 = 2 × 20,000 × log2(L)` → `log2(L) = 6.625` → `L ≈ 98.7`. So about 99 levels are needed (in practice 128).
+- **Example 3:** bandwidth 200 kHz, 4 levels → `2 × 200,000 × log2(4) = 2 × 200,000 × 2` = **800 kbps**.
+- **Example 4:** "We can sample 12 million times/s; four-level signals give 2 bits per sample → 24 Mbps." This means bandwidth = 6 MHz (2 × 6 MHz = 12 M samples/s) and `12 × 10⁶ × 2 = 24 Mbps`.
 - Advantages (in theory): highest data rate, no errors, low delay. Disadvantages: it exists only in theory (every real channel has noise), it is expensive and impractical.
+
+### Nyquist sampling theorem (for analog → digital)
+- Sampling rate must be at least **2 × highest frequency** (`fs ≥ 2 fmax`).
+- **Example:** spectrum bandwidth 500 Hz, highest frequency 600 Hz → sampling rate = `2 × 600` = **1200 samples/s** (we use the highest frequency, not the bandwidth).
 
 ### Noisy channel – Shannon capacity
 Real channels have noise, so the limit is lower.
 `Capacity = Bandwidth × log2(1 + SNR)` bits/sec (SNR as a plain ratio, not dB).
 - **Example 1:** telephone line, 3000 Hz, SNR = 3162 → `3000 × log2(3163) = 3000 × 11.62` = **34,860 bps**.
 - **Example 2:** SNR = 36 dB, bandwidth 2 MHz. `SNR = 10^3.6 = 3981`. `C = 2×10⁶ × log2(3982)` ≈ **24 Mbps**.
+- **Example 3:** bandwidth 1 MHz, SNR = 63 → `10⁶ × log2(64) = 10⁶ × 6` = **6 Mbps**.
+- **Example 4 (dB first):** teleprinter, 300 Hz, SNR = 3 dB → `SNR = 10^0.3 ≈ 2` → `C = 300 × log2(3) = 300 × 1.585` ≈ **475 bps**.
+- **Example 5:** extremely noisy channel, SNR ≈ 0 → `C = B × log2(1 + 0) = B × 0` = **0** (no data can pass, whatever the bandwidth).
 - **Real case:** ADSL with 1 MHz bandwidth and 40 dB SNR (about 10 km) gets at most about **13 Mbps**, however clever the modulation is.
 - Capacity depends on the signal power because SNR = signal power ÷ noise power. Shannon gives only the *upper limit*; it does not tell you how to reach it.
 - Advantages: realistic, works for long distance, error-correction can be used. Disadvantages: lower rate, extra error-correction overhead, signal quality drops with interference.
+
+### SNR from powers (worked example)
+Signal 10 mW, noise 1 µW:
+- `SNR = 10 × 10⁻³ / 1 × 10⁻⁶ = 10,000`.
+- `SNR(dB) = 10 log10(10,000) = 10 × 4 = 40 dB`.
 
 ### Nyquist vs Shannon
 
@@ -1259,10 +1477,38 @@ Real channels have noise, so the limit is lower.
 | Practicality | Theory | Real world |
 
 **How to use them together:** Shannon gives the highest possible rate for the channel. Nyquist tells how many signal levels you need to get near that rate.
+Example (Forouzan style): B = 1 MHz, SNR = 63 → Shannon 6 Mbps; choose 4 Mbps for safety; Nyquist `4 Mbps = 2 × 1 MHz × log2(L)` → L = 4 levels.
+
+### Bit rate, baud rate and data-size problems
+
+| Problem | Calculation | Answer |
+|---|---|---|
+| Baud 1000, 16-QAM (16 = 2⁴ → 4 bits/symbol) | `1000 × 4` | **4000 bps** |
+| Download 100 pages/s, 24 lines × 80 chars, 8 bits/char | `100 × 24 × 80 × 8` | **1,536,000 bps ≈ 1.536 Mbps** |
+| Digitized TV: 480 × 500 pixels, 32 intensities (5 bits), 30 pictures/s | `480 × 500 × 5 × 30` | **36,000,000 bps = 36 Mbps** |
+| Serial: 8 data + 1 parity + 2 stop + 1 start = 12 bits/char, 300 char/s | `12 × 300` | **3600 baud** (efficiency 8/12 = 66.7%) |
+| 10 Mbps link, average packet 1500 bytes | `10×10⁶ ÷ (1500 × 8)` | **≈ 833 packets/s** max arrival rate |
+| Voice 128 kbps into packets of P data bytes + 5-byte header | fill time = `8P ÷ 128,000` s; overhead = `5 ÷ (P + 5)` | e.g., P = 1500 → 93.75 ms packetization delay; small P → large overhead share |
+
+**Unit conversion to bit/s** (decimal units):
+- 50 Mb/s = 50 × 10⁶ = **50,000,000 bit/s**
+- 10 KB/s = 10 × 10³ × 8 = **80,000 bit/s** (81,920 if K = 1024)
+- 20 MB/s = 20 × 10⁶ × 8 = **160,000,000 bit/s**
+- 10 Kb/s = **10,000 bit/s**
+Rule: lower-case **b** = bit, upper-case **B** = byte (× 8).
 
 ### Delay examples
-- A 2.5 kB message on a 1 Gbps link over 12,000 km at `2.4×10⁸` m/s: transmission time = `(2500×8) / 10⁹` = 20 µs; propagation time = `12,000,000 / 2.4×10⁸` = 50 ms. Total ≈ 50.02 ms. For long distances propagation dominates.
+- A 2.5 kB message on a 1 Gbps link over 12,000 km at `2.4×10⁸` m/s: transmission time = `(2500×8) / 10⁹` = 20 µs; propagation time = `12,000,000 / 2.4×10⁸` = 50 ms. Total ≈ 50.02 ms. For long distances propagation dominates. (GfG uses 2.5 KB = 2560 bytes → transmission 0.020 ms; same answer.)
 - **Serial link efficiency:** with 8 data bits + 1 parity + 2 stop + 1 start = 12 bits, efficiency = 8/12 = 66.7%.
+- **Satellite:** 50 Mbps, round-trip propagation 500 ms, 1000-bit frame. One-way propagation = 250 ms; transmission = `1000 / 50×10⁶` = 0.02 ms. Time to receive = **≈ 250.02 ms**.
+- **Total latency, 3 kB over 300 km, 1 Gbps, 2×10⁸ m/s, queuing 5 ms:** propagation = `300,000 / 2×10⁸` = 1.5 ms; transmission = `3000 × 8 / 10⁹` = 0.024 ms; queuing = 5 ms. One-way latency = 1.5 + 0.024 + 5 = **6.524 ms**. (If the question wants the given RTT of 50 ms added for the reply/handshake, add it: 56.524 ms — state your assumption.)
+
+### Power budget problem (Shannon + dB)
+"Bandwidth 200 kHz, path loss 60 dB, noise −100 dBm/Hz, required rate 40 kb/s. Find transmit power."
+1. Shannon: `40,000 = 200,000 × log2(1 + SNR)` → `log2(1 + SNR) = 0.2` → `SNR = 2^0.2 − 1 = 0.149` → `10 log10(0.149) ≈ −8.3 dB`.
+2. Noise power = −100 dBm/Hz + `10 log10(200,000)` (= 53 dB) = **−47 dBm**.
+3. Required received power = −47 + (−8.3) = **−55.3 dBm**.
+4. Transmit power = received + path loss = −55.3 + 60 = **+4.7 dBm ≈ 3 mW** (not from GfG — standard dB method).
 
 ```mermaid
 flowchart LR
@@ -1271,7 +1517,51 @@ flowchart LR
 ```
 Transmission time is how long it takes to push all bits onto the link. Propagation time is how long one bit takes to cross it.
 
-*Source (GfG): maximum-data-rate-channel-capacity-for-noiseless-and-noisy-channels — https://www.geeksforgeeks.org/computer-networks/maximum-data-rate-channel-capacity-for-noiseless-and-noisy-channels/*
+### Common exam traps & quick MCQ facts
+- Shannon uses SNR as a **ratio**; convert dB first: `SNR = 10^(dB/10)` (3 dB ≈ 2, 10 dB = 10, 20 dB = 100, 30 dB = 1000).
+- Nyquist uses **levels L**; bits per level = `log2 L` (4 levels = 2 bits, 16 = 4 bits, 64 = 6 bits).
+- SNR = 0 → capacity = 0.
+- Sampling rate uses the **highest frequency** (`2 × fmax`), not the bandwidth.
+- Transmission delay depends on **size and bandwidth**; propagation delay depends on **distance and speed** — not on packet size.
+- `bps` = bits per second; `Bps` = bytes per second.
+- 16-QAM = 4 bits/baud; 64-QAM = 6 bits/baud; QPSK = 2 bits/baud.
+- Throughput ≤ bandwidth always.
+- Response time and transit time measure **performance**.
+- Telephone voice band: 300–3400 Hz (about 3–4 kHz). Classic voice-band data rate keys: 9600 bps (older books); dial-up modems peak at 56 kbps (not from GfG).
+- Jitter = variation in delay; latency = the delay itself.
+- Attenuation in dB is negative for loss; amplifiers give positive gain.
+
+### How to answer the previous questions
+- **"Response and transit time are used to assess"** → network performance.
+- **"bps stands for"** → bits per second.
+- **"Sampling rate, bandwidth 500 Hz, highest 600 Hz"** → 1200 samples/s.
+- **"Required bit rate for 100 pages/s (24 × 80 × 8)"** → 1.536 Mbps.
+- **"Propagation (and transmission) time for 2.5 KB, 1 Gbps, 12,000 km"** → 50 ms and 0.02 ms.
+- **"Max data rate, 200 kHz, four levels"** → 800 kbps (Nyquist).
+- **"50 Mbps satellite, 500 ms RTT, 1000-bit frame"** → ≈ 250.02 ms.
+- **"SNR almost zero, bandwidth B"** → capacity 0.
+- **"1 MHz, SNR 63"** → 6 Mbps.
+- **"Max speed of voice band"** → see traps (usual key 9600 bps; 56 kbps for modern modems).
+- **Written: "Define propagation and transmission delay"** → delay table with formulas.
+- **Written: "Factors affecting performance"** → factors list.
+- **Written: "What is bandwidth" / "bandwidth vs throughput" / "define bandwidth and throughput"** → bandwidth section + comparison table.
+- **Written: "Main impairments; analog vs digital which is better"** → attenuation, distortion, noise; digital better (regeneration, error control).
+- **Written: "Nyquist math" / "265 kbps over 20 kHz levels" / "3 kHz two levels"** → Nyquist examples (≈ 99 → 128 levels; 6000 bps).
+- **Written: "Digitized TV source rate"** → 36 Mbps.
+- **Written: "Small packet overhead, P bytes + 5-byte header, 128 kbps voice"** → packetization delay `8P/128000` s; overhead fraction `5/(P+5)`.
+- **Written: "SNR and SNR_dB for 10 mW and 1 µW"** → 10,000 and 40 dB.
+- **Written: "Telephone line 3000 Hz, SNR 3162 capacity"** → 34,860 bps.
+- **Written: "Transmit power for 40 kb/s, 200 kHz, 60 dB loss, −100 dBm/Hz"** → power budget method, ≈ +4.7 dBm.
+- **Written: "Convert 50 Mb/s, 10 KB/s, 20 MB/s, 10 Kb/s to bit/s"** → unit conversion list.
+- **Written: "Teleprinter 300 Hz, 3 dB"** → ≈ 475 bps.
+- **Written: "12 million samples/s, four-level, 24 Mbps"** → explain with Nyquist (B = 6 MHz, 2 bits/sample).
+- **Written: "Serial 8 data + parity + 2 stop, 300 char/s"** → 3600 baud (with start bit).
+- **Written: "Baud 1000 with 16-QAM"** → 4000 bps.
+- **Written: "10 Mbps, 1500-byte packets, max arrival rate"** → ≈ 833 packets/s.
+- **Written: "Total latency 3 KB, 300 km, 1 Gbps, queuing 5 ms"** → 6.524 ms (state RTT assumption).
+- **Generic "data communication math"** → identify which formula: levels → Nyquist, SNR → Shannon, distance → propagation, size → transmission, symbols → baud.
+
+*Source (GfG): maximum-data-rate-channel-capacity-for-noiseless-and-noisy-channels — https://www.geeksforgeeks.org/computer-networks/maximum-data-rate-channel-capacity-for-noiseless-and-noisy-channels/ ; https://www.geeksforgeeks.org/computer-networks/performance-of-a-network/ ; https://www.geeksforgeeks.org/computer-networks/transmission-impairment-in-data-communication/*
 
 **Previous MCQ questions:**
 - **In a network, the response and transit time is used to assess-** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*
@@ -1321,6 +1611,10 @@ Transmission time is how long it takes to push all bits onto the link. Propagati
 ### What is routing?
 Routing is the process of **choosing the best path** for data to travel across one or more networks. A **router** does this at **Layer 3** of the OSI model. It looks at the destination IP address and picks the most suitable path. A router does three jobs: **forward** packets between networks, **read** the destination address, and **select** the best route.
 
+**Analogy:** Google Maps for packets. The routing protocol is the map service that keeps learning road conditions; the routing table is the list of directions; forwarding is actually driving the car to the next junction.
+
+Routing is the **major issue of the network layer** (Layer 3) — that is where path selection happens.
+
 ### How routing works (step by step)
 1. A device starts sending data.
 2. The message is broken into **packets**. Each packet carries the destination IP in its header.
@@ -1328,26 +1622,130 @@ Routing is the process of **choosing the best path** for data to travel across o
 4. Packets pass through routers one **hop** at a time. If a packet exceeds the maximum hop limit it is dropped (this stops endless loops).
 5. At the destination, packets are reassembled and checked for errors.
 
+A router makes its decision only from the **destination IP address** and its routing table — it does not care whether the packet carries web data or SQL Server database logs.
+
 ### Routing table
 A routing table is a list kept by every router: destination network, next hop, outgoing interface and cost (metric). The router uses it to find "the best and shortest path". **Routing** builds the table (control plane); **forwarding** uses it to send each packet (data plane).
 
+```
+Destination      Mask             Next hop       Interface  Metric
+192.168.1.0      255.255.255.0    directly conn. Gi0/0      0
+10.0.0.0         255.0.0.0        172.16.1.2     Se0/0/0    2
+10.1.0.0         255.255.0.0      172.16.2.2     Se0/0/1    1
+0.0.0.0          0.0.0.0          203.0.113.1    Gi0/1      -   (default route)
+```
+**Lookup rule — longest prefix match:** a packet for `10.1.5.9` matches both `10.0.0.0/8` and `10.1.0.0/16`; the router picks **/16** (more specific) → `Se0/0/1`. A packet for `8.8.8.8` matches only `0.0.0.0/0` → default route.
+
+**Exam method for "Consider the routing table at an IP router; which interface for address X?"**
+1. Convert each entry to a prefix (network + mask).
+2. AND the destination address with each mask; compare with the network column.
+3. Among all matches choose the **longest mask**; if nothing matches use the default entry.
+
+### Routing vs forwarding
+
+| Point | Routing | Forwarding |
+|---|---|---|
+| Meaning | Deciding the paths and building the routing table | Moving each arriving packet to the right output interface |
+| Plane | Control plane | Data plane |
+| Done by | Routing protocols (RIP, OSPF, BGP) / admin | Router hardware/software lookup per packet |
+| Time scale | Seconds/minutes (when topology changes) | Nanoseconds (every packet) |
+| Analogy | Planning the route on a map | Turning at the junction |
+
+### Net-specific vs host-specific routing
+- **Host-specific:** one table entry for each destination host (`/32`).
+- **Net-specific:** one entry for a whole network.
+- **Advantages of net-specific:** much **smaller routing table**, **faster search**, less memory and fewer updates. Host-specific is used only when the admin wants special control over one host (security, testing, a special path).
+Other techniques: **next-hop method** (store only the next hop, not the full path) and **default method** (one default entry).
+
 ### Types of routing
-- **Static routing:** the admin types every route by hand. Non-adaptive. Full control, simple, no extra CPU or bandwidth, good for small networks. But it cannot react to a failed link and becomes hard and less secure as the network grows.
+- **Static routing:** the admin types every route by hand. Non-adaptive. Full control, simple, no extra CPU or bandwidth, good for small networks. But it cannot react to a failed link and becomes hard and less secure as the network grows. A routing table maintained **manually** = static routing table.
 - **Dynamic routing:** routers learn routes automatically using a routing protocol and update them when the network changes (adaptive). Good for large networks. Costs extra CPU and bandwidth and gives the admin less control.
 - **Default routing:** used **when no other route matches**. Packets go to a default gateway using the route `0.0.0.0/0`. Best for a network with one exit. A wrong default route can make some destinations unreachable.
 
+| Point | Static routing | Dynamic routing |
+|---|---|---|
+| Route entry | Manual by admin | Automatic by protocol |
+| Adapts to failure | No | Yes |
+| CPU / bandwidth use | None | Uses both |
+| Security | High (nothing advertised) | Lower (updates can be spoofed) |
+| Complexity for big networks | Very hard | Easy |
+| Admin distance (Cisco) | 1 | RIP 120, OSPF 110, EIGRP 90 |
+| Best for | Small, stub networks | Large, changing networks |
+| Examples | `ip route` command | RIP, OSPF, EIGRP, BGP |
+
+### Static route configuration (not from GfG)
+Topology: `PC1 (192.168.2.10) — R1 — 10.0.0.0/30 — R0 — PC0`. R0 must reach PC1's LAN `192.168.2.0/24` through R1 (`10.0.0.2`).
+```
+! Cisco (R0)
+R0(config)# ip route 192.168.2.0 255.255.255.0 10.0.0.2
+R0(config)# ip route 0.0.0.0 0.0.0.0 10.0.0.2        ! optional default route
+R0# show ip route                                      ! verify: S 192.168.2.0/24 [1/0] via 10.0.0.2
+
+# Huawei (R0)
+[R0] ip route-static 192.168.2.0 24 10.0.0.2
+
+# Juniper (R0)
+set routing-options static route 192.168.2.0/24 next-hop 10.0.0.2
+```
+- `ip route <destination network> <mask> <next-hop IP or exit interface>`.
+- `[1/0]` = administrative distance 1, metric 0. R1 also needs a return route to PC0's LAN.
+
 ### Routing metrics (how the "best" path is judged)
-- **Hop count** – number of routers crossed. **Bandwidth** – prefer high capacity links. **Delay** – time from source to destination. **Load** – prefer less busy paths. **Reliability** – prefer stable links.
+- **Hop count** – number of routers crossed. **Bandwidth** – prefer high capacity links. **Delay** – time from source to destination. **Load** – prefer less busy paths. **Reliability** – prefer stable links. Also **cost** (OSPF) and **MTU**.
 
 ### Classification of routing algorithms
 - **Adaptive (dynamic):** change decisions when topology or traffic changes. Types: *isolated* (a node decides alone), *centralized* (one node knows everything; single point of failure), *distributed* (a node learns from neighbours).
 - **Non-adaptive (static):** routes fixed at boot. Examples: **flooding** (send on every line except the one it came from; use hop counts to stop loops) and **random walk**.
 - **Distance vector:** each router keeps a table of distance and direction to every node and shares it with neighbours. Uses the **Bellman-Ford** algorithm. Can form routing loops.
 - **Link state:** each router builds a complete map of the network and shares it with all others. Uses **Dijkstra's** shortest-path algorithm. Supports VLSM.
+- **Path vector:** each route carries the full list of ASes it passes (BGP).
+- **Ad hoc (MANET) routing:** for wireless networks without fixed routers (AODV, DSR, OLSR). **Benefit:** no infrastructure needed, quick setup for disaster/military/temporary networks, nodes act as routers and routes adapt as devices move (not from GfG).
+
+### Distance Vector Routing in detail (GfG)
+- Each router keeps a table with the distance (cost/hops) to **every** other router, and shares it **only with its neighbours**, **periodically** (and when something changes).
+- **Initialization:** distance to itself = 0, distance to all others = ∞ (only direct neighbours are known).
+- **Bellman-Ford equation:**
+  `Dx(y) = min over all neighbours v { c(x, v) + Dv(y) }`
+  - `Dx(y)` = least cost from x to y; `c(x, v)` = cost of the link x→v; `Dv(y)` = neighbour v's advertised cost to y.
+
+**Worked example (first round):** links A–B = 1, B–C = 2, A–C = 5, C–D = 1.
+
+Initial tables (only own links known):
+
+| From \ To | A | B | C | D |
+|---|---|---|---|---|
+| A | 0 | 1 | 5 | ∞ |
+| B | 1 | 0 | 2 | ∞ |
+| C | 5 | 2 | 0 | 1 |
+| D | ∞ | ∞ | 1 | 0 |
+
+After A receives B's and C's vectors (1st update):
+- A→C = min(5 direct, 1 + B→C 2 = 3) = **3 via B**.
+- A→D = min(1 + B→D ∞, 5 + C→D 1 = 6) = **6 via C** (after one more round it becomes 1 + 2 + 1 = 4 via B).
+- New A table: A 0, B 1 (B), C 3 (B), D 6 (C).
+The process repeats until no table changes (**convergence**).
+
+**DVR advantages:** finds shortest paths, works in LAN/MAN/WAN, simple, low resources.
+**DVR disadvantages:** slow convergence, **count-to-infinity**, periodic updates waste bandwidth, poor scalability.
+
+**Count-to-infinity:** when a link fails, two routers keep telling each other a wrong, slowly increasing distance (1, 2, 3, … 16). Fixes: **split horizon** (do not advertise a route back to the neighbour you learned it from), **route poisoning** (advertise the dead route with metric 16/∞), **hold-down timers**, poison reverse.
 
 ### Two families of protocols
-- **IGP (Interior Gateway Protocol)** – inside one **Autonomous System (AS)**: RIP, OSPF, EIGRP, IS-IS.
-- **EGP (Exterior Gateway Protocol)** – between autonomous systems: **BGP**. An AS is a group of networks under one administration (e.g. one ISP).
+- **IGP (Interior Gateway Protocol)** – inside one **Autonomous System (AS)**: RIP, OSPF, EIGRP, IS-IS. These are **intra-domain** routing protocols.
+- **EGP (Exterior Gateway Protocol)** – between autonomous systems: **BGP**. An AS is a group of networks under one administration (e.g. one ISP). These are **inter-domain** protocols.
+- **Autonomous System:** a set of routers and networks run by **one organization with one routing policy**, identified by an **AS number** (ASN, 16-bit or 32-bit, e.g., AS 65000 private). Example: a whole ISP or a big bank.
+
+```mermaid
+flowchart LR
+  subgraph AS1["AS 100 (ISP-1) - IGP: OSPF"]
+    A1["R1"] --- A2["R2"]
+  end
+  subgraph AS2["AS 200 (ISP-2) - IGP: RIP/EIGRP"]
+    B1["R3"] --- B2["R4"]
+  end
+  A2 ==>|"eBGP (EGP)"| B1
+```
+Inside each AS an IGP finds paths; between ASes BGP exchanges reachability.
 
 ### RIP (Routing Information Protocol)
 - **Distance vector**, metric = **hop count**. Each router = 1 hop. **Maximum 15 hops; 16 = unreachable.**
@@ -1360,14 +1758,43 @@ A routing table is a list kept by every router: destination network, next hop, o
 - **Link state**, uses **Dijkstra**. Metric = **cost** (based on bandwidth). No hop limit.
 - Builds three tables: **neighbour table, topology table, routing table**. Networks are split into **areas** (backbone area 0) so it scales.
 - Sends only *changes*, uses multicast `224.0.0.5` and `224.0.0.6`, runs directly over IP (protocol 89). Faster convergence, lower bandwidth use, but needs more CPU and memory.
+- **Cost formula (Cisco):** `cost = reference bandwidth (100 Mbps) ÷ interface bandwidth`. FastEthernet 100 Mbps → 1; 10 Mbps Ethernet → 10; T1 1.544 Mbps → 64 (not from GfG).
+- **How OSPF works:** 1. send **Hello** packets to find neighbours (every 10 s on Ethernet); 2. elect **DR/BDR** on multi-access LANs; 3. exchange **LSAs** (link-state advertisements) to build an identical **LSDB**; 4. run **Dijkstra (SPF)** to build the shortest-path tree; 5. put best routes in the routing table; 6. send updates only when a link changes.
+- **OSPF network types (Forouzan):** point-to-point, **transient** (a LAN like Ethernet with several routers attached — needs a DR), stub (only one router), virtual link. So "an Ethernet LAN running OSPF with five attached routers" is a **transient network**.
 
-### EIGRP
+### EIGRP (Enhanced Interior Gateway Routing Protocol)
 Cisco's **hybrid** protocol: mixes distance vector and link state. Metric uses bandwidth and delay (and optionally load and reliability).
+- Algorithm: **DUAL** (Diffusing Update Algorithm) — fast convergence with loop-free backup routes (feasible successors).
+- IP protocol **88**; multicast `224.0.0.10`; Hello every 5 s, hold/dead 15 s.
+- Admin distance: internal **90**, external **170**, summary 5.
+- Supports VLSM/CIDR, partial updates, and **unequal-cost load balancing**.
+- Neighbours need same AS number, same K values, same subnet, same authentication.
+
+**EIGRP composite metric (cost calculation):**
+`Metric = 256 × [ K1 × BW + (K2 × BW)/(256 − Load) + K3 × Delay ] × [ K5 / (Reliability + K4) ]`
+- `BW = 10⁷ ÷ (minimum bandwidth on the path in kbps)`; `Delay = (sum of interface delays in µs) ÷ 10`.
+- Default K values: **K1 = 1, K2 = 0, K3 = 1, K4 = 0, K5 = 0** (if K5 = 0, the last bracket is ignored) → **`Metric = 256 × (BW + Delay)`**.
+- K1 = bandwidth, K2 = load, K3 = delay, K4 = reliability, K5 = MTU.
+- **Example:** slowest link 1544 kbps (T1), total delay 20,100 µs → BW = 10⁷/1544 = 6476; Delay = 20,100/10 = 2010 → Metric = 256 × (6476 + 2010) = 256 × 8486 = **2,172,416** (formula not from GfG).
 
 ### BGP (Border Gateway Protocol)
 - The **exterior gateway protocol** of the Internet, a **path-vector** protocol. Each AS needs at least one BGP router that peers with routers of other ASes. Uses **TCP port 179**.
 - **eBGP** = between different ASes. **iBGP** = inside the same AS.
 - **Route selection attributes:** Weight (Cisco only, higher is better), **AS-Path** (shorter is better), Local Preference (higher is better), Next Hop.
+- GfG features: inter-AS routing, path information in advertisements, **policy support**, TCP-based, CIDR support, authentication with passwords, multihoming, very slow convergence (compared with OSPF).
+- BGP peers: 1. open a TCP session and authenticate, 2. send reachability information (positive or negative), 3. keep checking that peer and link are alive (keepalives).
+- **AS_PATH** is the attribute that lists the ASes on the route; it prevents loops (a router rejects a route containing its own AS) — so "the protocol that uses AS-path to build its table" is **BGP**.
+
+**BGP best-path selection order (Cisco, not from GfG):**
+1. Highest **Weight** (Cisco local).
+2. Highest **LOCAL_PREF**.
+3. Locally originated route.
+4. Shortest **AS_PATH**.
+5. Lowest **ORIGIN** type (IGP `i` < EGP `e` < incomplete `?`).
+6. Lowest **MED**.
+7. eBGP over iBGP.
+8. Lowest IGP cost to next hop, then oldest route, then lowest router ID.
+**How to use it:** go down the list; at the first attribute where the paths differ, the better value wins and you stop. Example: paths P1 (LP 100, AS_PATH 3 ASes), P2 (LP 200, AS_PATH 5 ASes) → P2 wins at step 2 even though its AS_PATH is longer.
 
 ### RIP vs OSPF (GfG table)
 
@@ -1386,15 +1813,29 @@ Cisco's **hybrid** protocol: mixes distance vector and link state. Metric uses b
 | Bandwidth use | Higher | Lower |
 | Best for | Small networks | Large networks |
 
+### Protocol summary (algorithm names)
+
+| Protocol | Type | Algorithm | Metric | Transport | AD |
+|---|---|---|---|---|---|
+| RIP | Distance vector (IGP) | Bellman-Ford | Hop count | UDP 520 | 120 |
+| OSPF | Link state (IGP) | Dijkstra (SPF) | Cost (bandwidth) | IP proto 89 | 110 |
+| EIGRP | Hybrid / advanced DV (IGP) | DUAL | Bandwidth + delay | IP proto 88 | 90 |
+| IS-IS | Link state (IGP) | Dijkstra | Cost | Runs on Layer 2 (CLNS) | 115 |
+| BGP | Path vector (EGP) | Best-path attributes | AS_PATH, policies | TCP 179 | eBGP 20 / iBGP 200 |
+
 ### Distance vector vs link state
 
 | Point | Distance vector | Link state |
 |---|---|---|
 | Knowledge | Neighbours only ("routing by rumour") | Whole topology |
 | Algorithm | Bellman-Ford | Dijkstra |
+| What is shared | Whole routing table | Only link-state information (LSAs) |
+| Shared with | Neighbours only | All routers in the area (flooding) |
+| Update | Periodic (e.g., every 30 s) | Triggered (on change) |
+| Convergence | Slow | Fast |
 | Loops | Possible (count-to-infinity) | Rare |
-| Resources | Low | High |
-| Examples | RIP | OSPF, IS-IS |
+| Resources | Low | High (CPU, memory) |
+| Examples | RIP, IGRP | OSPF, IS-IS |
 
 ### Advantages and disadvantages of routing
 Advantages: sends data by the best path, automatic algorithms cut admin work, scalable, load balancing lowers loss. Disadvantages: static routing does not scale or adapt; dynamic routing uses bandwidth and CPU; a bad default route breaks delivery.
@@ -1409,7 +1850,45 @@ flowchart LR
 ```
 R1 checks its routing table and sends the packet on the cheapest path. If R2 fails, a dynamic protocol switches to the backup through R3.
 
-*Source (GfG): what-is-routing, routing-information-protocol-rip, difference-between-rip-and-ospf, classification-of-routing-algorithms, border-gateway-protocol-bgp — https://www.geeksforgeeks.org/computer-networks/what-is-routing/*
+### Common exam traps & quick MCQ facts
+- Dijkstra → **OSPF** (and IS-IS). Bellman-Ford → **RIP**. DUAL → **EIGRP**. Path vector → **BGP**.
+- Count-to-infinity → **distance vector** routing (RIP).
+- RIP max hops = 15; 16 = infinity. RIP update = 30 s.
+- OSPF metric = **cost** (bandwidth). RIP metric = hop count.
+- BGP = **Border Gateway Protocol**, exterior / inter-domain / path vector, TCP 179.
+- Intra-domain pair = **RIP and OSPF**. Inter-domain = BGP.
+- Distance-vector tables are updated **periodically** by exchanging info with **neighbours**.
+- Static route admin distance = 1; directly connected = 0.
+- OSPF backbone = **area 0**. OSPF multicast 224.0.0.5 (all routers) and 224.0.0.6 (DR/BDR).
+- EIGRP default K values: K1 = K3 = 1, others 0.
+- Longest prefix match decides between overlapping routes.
+- Routing = control plane; forwarding = data plane.
+
+### How to answer the previous questions
+- **"Ethernet LAN using OSPF with five routers is a ___ network"** → transient network.
+- **"Pair of intra-domain routing protocols" / "pair of routing protocols"** → RIP and OSPF (any two IGPs).
+- **"Count-to-infinity occurs in"** → distance vector routing.
+- **"DV tables are updated"** → periodically, by exchanging tables with neighbours.
+- **"Routing protocol using Dijkstra"** → OSPF.
+- **"Routing is the major issue for"** → the network layer.
+- **"Metric for OSPF"** → cost (bandwidth).
+- **"Routing table maintained manually"** → static.
+- **"How the router decides for SQL server logs"** → by the destination IP address in its routing table (longest prefix match), like any other packet.
+- **"Uses AS-path to build the table" / "BGP is ___ protocol" / "BGP stands for"** → BGP; exterior (path-vector) protocol; Border Gateway Protocol.
+- **Written: "BGP best path from a table of LOCAL_PREF, AS_PATH, ORIGIN, MED"** → apply the selection order step by step and stop at the first difference.
+- **Written: "Static route configuration R0 → PC1"** → `ip route` command block (Cisco/Huawei/Juniper).
+- **Written: "What is OSPF"** → OSPF section + how-it-works steps.
+- **Written: "What is routing, types, benefit of ad hoc routing, shortest path algorithm"** → definition, static/dynamic/default, ad hoc benefits, Dijkstra.
+- **Written: "Routing vs forwarding; net-specific vs host-specific"** → both comparison sections.
+- **Written: "Routing table at an IP router — which interface"** → longest prefix match method.
+- **Written: "Define distance vector and link state" / "difference"** → definitions + DV vs LS table.
+- **Written: "Static vs dynamic routing and advantages"** → static vs dynamic table.
+- **Written: "Algorithm of RIP, OSPF, EIGRP"** → Bellman-Ford, Dijkstra, DUAL.
+- **Written: "What is an autonomous system"** → AS definition + ASN + IGP/EGP split.
+- **Written: "EIGRP cost formula"** → composite metric with default K values + example.
+- **Written: "Distance vector tables of each node for the first round"** → initial table + one Bellman-Ford update as in the worked example.
+
+*Source (GfG): what-is-routing, routing-information-protocol-rip, difference-between-rip-and-ospf, classification-of-routing-algorithms, border-gateway-protocol-bgp — https://www.geeksforgeeks.org/computer-networks/what-is-routing/ ; https://www.geeksforgeeks.org/computer-networks/distance-vector-routing-dvr-protocol/ ; https://www.geeksforgeeks.org/computer-networks/border-gateway-protocol-bgp/ ; https://www.geeksforgeeks.org/computer-networks/eigrp-fundamentals/*
 
 **Previous MCQ questions:**
 - **An Ethernet LAN using the OSPF protocol with five attached routers can be called a _______ network.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 105 (ET: N/A)]*
