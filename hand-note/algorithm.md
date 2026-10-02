@@ -1682,11 +1682,31 @@ Both DP styles solve each sub-problem only once.
 
 ## Merge Sort (2, 9)
 
-### Idea
+### What is merge sort?
+- **Simple idea:** cut the list into two halves, sort each half, then **merge** (zip together) the two sorted halves.
+- **Technical term:** merge sort is a **comparison-based, stable, divide and conquer** sorting algorithm. GfG: "Merge sort is a popular sorting algorithm known for its efficiency and stability. It follows the Divide and Conquer approach."
+- **Real-life analogy:** two teachers each hold a pile of exam scripts already sorted by roll number. To make one sorted pile, they look only at the **top** script of each pile, take the smaller roll, and repeat. They never need to look deep into the piles. That "look at the two tops" step is the **merge**.
+
+### Idea (three phases)
 Merge sort uses **divide and conquer**:
 1. **Divide:** split the array into two halves until each part has 1 element.
 2. **Conquer:** each half is sorted by the same method (a 1-element array is already sorted).
 3. **Merge:** join two sorted halves into one sorted array.
+
+- The **real work is done in the merge (combine) step.** The divide step only computes `mid = (left + right) / 2`.
+- In quick sort it is the opposite: the work is in the partition (divide) step.
+
+### Step-by-step algorithm
+```
+MERGE-SORT(A, left, right)
+1. if left >= right : return            // 0 or 1 element -> already sorted
+2. mid = floor((left + right) / 2)
+3. MERGE-SORT(A, left, mid)             // sort left half
+4. MERGE-SORT(A, mid + 1, right)        // sort right half
+5. MERGE(A, left, mid, right)           // join the two sorted halves
+```
+- First call: `MERGE-SORT(A, 0, n-1)`.
+- Recursion stops at the **base case** (one element).
 
 ### Merging two sorted lists in linear time
 ```
@@ -1698,30 +1718,174 @@ merge(L, R)
   append the rest of L or R
 ```
 - Every step puts **one** item into the result and moves one pointer forward. Total steps ≤ n1 + n2, so merging is **O(n)**. Each element is looked at once.
+- **Why exactly O(n)? (written-answer form)**
+  1. Each comparison writes exactly one element to the output.
+  2. A pointer (i or j) only moves forward, never back.
+  3. The output has n1 + n2 = n places, so at most **n − 1 comparisons** and **n copies** happen.
+  4. Work = c·n → **O(n)** (linear). Extra space for the output = O(n).
+- `L[i] <= R[j]` (with `<=`, not `<`) takes the **left** item first when equal → this is what makes merge sort **stable**.
+
+**Merge trace:** L = [1, 5, 9], R = [2, 3, 10]
+
+| Step | Compare | Taken | Result so far |
+|---|---|---|---|
+| 1 | 1 vs 2 | 1 | [1] |
+| 2 | 5 vs 2 | 2 | [1, 2] |
+| 3 | 5 vs 3 | 3 | [1, 2, 3] |
+| 4 | 5 vs 10 | 5 | [1, 2, 3, 5] |
+| 5 | 9 vs 10 | 9 | [1, 2, 3, 5, 9] |
+| 6 | L empty | copy 10 | [1, 2, 3, 5, 9, 10] |
+
+5 comparisons for 6 items → linear.
+
+### C code (based on the GfG merge / mergeSort functions)
+```c
+#include <stdio.h>
+
+void merge(int arr[], int left, int mid, int right) {
+    int n1 = mid - left + 1, n2 = right - mid;
+    int L[n1], R[n2];                       /* temporary arrays: O(n) space */
+    for (int i = 0; i < n1; i++) L[i] = arr[left + i];
+    for (int j = 0; j < n2; j++) R[j] = arr[mid + 1 + j];
+
+    int i = 0, j = 0, k = left;
+    while (i < n1 && j < n2) {              /* pick the smaller front item */
+        if (L[i] <= R[j]) arr[k++] = L[i++];
+        else              arr[k++] = R[j++];
+    }
+    while (i < n1) arr[k++] = L[i++];       /* copy leftovers of L */
+    while (j < n2) arr[k++] = R[j++];       /* copy leftovers of R */
+}
+
+void mergeSort(int arr[], int left, int right) {
+    if (left < right) {
+        int mid = left + (right - left) / 2;  /* avoids overflow */
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
+        merge(arr, left, mid, right);
+    }
+}
+
+int main(void) {
+    int a[] = {38, 27, 43, 10};
+    mergeSort(a, 0, 3);
+    for (int i = 0; i < 4; i++) printf("%d ", a[i]);   /* 10 27 38 43 */
+    return 0;
+}
+```
+Line by line:
+- `n1`, `n2` = sizes of the left part `[left..mid]` and right part `[mid+1..right]`.
+- Copy both parts into `L` and `R` (this copy is why merge sort is **not in-place**).
+- The main `while` picks the smaller front item; the last two loops copy whatever is left.
+- `mergeSort` calls itself on both halves, then merges. **Output:** `10 27 38 43`.
 
 ### Worked examples
 - `[38, 27, 43, 10]` → split `[38, 27] [43, 10]` → `[38] [27] [43] [10]` → merge `[27, 38] [10, 43]` → `[10, 27, 38, 43]`.
 - `12, 45, 23, 6, 80, 20` → split `[12,45,23] [6,80,20]` → sort halves `[12,23,45] [6,20,80]` → merge → **6, 12, 20, 23, 45, 80**.
 - `5, 1, 6, 3, 7, 2, 8, 4` → split `[5,1,6,3] [7,2,8,4]` → `[5,1] [6,3] [7,2] [8,4]` → sorted pairs `[1,5] [3,6] [2,7] [4,8]` → merge `[1,3,5,6] [2,4,7,8]` → **1, 2, 3, 4, 5, 6, 7, 8**.
 
+**Full tree for `12, 45, 23, 6, 80, 20` (6 items, odd halves)** (trace written by me, not from GfG):
+```
+Divide:
+              [12 45 23 6 80 20]
+             /                  \
+       [12 45 23]            [6 80 20]
+        /     \               /     \
+    [12 45]   [23]        [6 80]   [20]
+     /   \                 /   \
+  [12]  [45]             [6]  [80]
+
+Merge (bottom-up):
+  [12] + [45]        -> [12 45]
+  [12 45] + [23]     -> [12 23 45]
+  [6] + [80]         -> [6 80]
+  [6 80] + [20]      -> [6 20 80]
+  [12 23 45] + [6 20 80] -> [6 12 20 23 45 80]
+```
+
+**Example `[3, 13, 25, 7, 15, 2, 5, 35]` (NPCBL question)** (trace written by me, not from GfG):
+| Level | Pieces |
+|---|---|
+| Divide 1 | [3 13 25 7] [15 2 5 35] |
+| Divide 2 | [3 13] [25 7] [15 2] [5 35] |
+| Divide 3 | [3] [13] [25] [7] [15] [2] [5] [35] |
+| Merge 1 | [3 13] [7 25] [2 15] [5 35] |
+| Merge 2 | [3 7 13 25] [2 5 15 35] |
+| Merge 3 | **[2 3 5 7 13 15 25 35]** |
+
+- n = 8 → log₂8 = **3 levels** of merging. Each level touches all 8 items.
+
 ### Recurrence and complexity
 - `T(n) = 2T(n/2) + n`. **Why?** Two recursive calls, each on n/2 items (`2T(n/2)`), plus the merge which costs linear time `n`.
+- GfG form: `T(n) = Θ(1)` if n = 1; `T(n) = 2T(n/2) + Θ(n)` if n > 1.
+  - `T(n)` = time to sort n items; `2T(n/2)` = two half-size sorts; `Θ(n)` = merge cost (divide is only O(1)).
 - The recursion tree has **log₂ n levels**, each level costs n → **O(n log n)**.
+
+**Deriving the solution (substitution, take n = 2ᵏ)** (not from GfG):
+```
+T(n) = 2T(n/2) + n
+     = 2[2T(n/4) + n/2] + n   = 4T(n/4) + 2n
+     = 4[2T(n/8) + n/4] + 2n  = 8T(n/8) + 3n
+     ...
+     = 2^k T(n/2^k) + k·n
+put 2^k = n  (k = log2 n):
+     = n·T(1) + n·log2 n  = O(n log n)
+```
+- **Master theorem check:** a = 2, b = 2, f(n) = n, n^(log_b a) = n¹ → case 2 → **Θ(n log n)**.
+
+**Recursion tree picture:**
+```
+level 0:            n                      cost n
+level 1:      n/2       n/2                cost n
+level 2:   n/4 n/4   n/4 n/4               cost n
+ ...                                       ...
+level log n:  1 1 1 ... 1  (n leaves)      cost n
+Total = n x (log2 n + 1) = O(n log n)
+```
+
+| Case | Time | When |
+|---|---|---|
+| Best | **O(n log n)** | already sorted (still splits and merges everything) |
+| Average | **O(n log n)** | random order |
+| Worst | **O(n log n)** | reverse sorted |
+| Auxiliary space | **O(n)** | temporary arrays for merging (+ O(log n) stack) |
+
 - Best = average = worst = **O(n log n)**. Space **O(n)** (extra array). **Stable. Not in-place.**
-- Good: guaranteed speed, stable, easy to parallelise, good for linked lists and **external sorting** (huge files), used in Python/Java (TimSort).
-- Bad: needs O(n) extra memory, usually slower than quick sort in memory.
+- Number of comparisons for n items is at most about `n log₂ n` (not from GfG).
+
+### Variants
+- **Top-down (recursive)** merge sort — the version above.
+- **Bottom-up (iterative)** merge sort — no recursion; merge runs of size 1, then 2, then 4 … until size ≥ n (GfG lists it as a variant).
+- **External merge sort** — data too big for RAM: sort chunks that fit in memory, write them to disk, then merge the chunks (k-way merge).
+- **TimSort** — hybrid of merge sort + insertion sort; GfG: "Its variation TimSort is used in Python, Java Android and Swift".
+- **Merge sort on a linked list** — needs **no extra array** (just relink nodes), which is why it is the preferred sort for linked lists.
+
+### Advantages / disadvantages / applications (GfG)
+| Advantages | Disadvantages |
+|---|---|
+| **Stable** — keeps order of equal items | **Not in-place** — needs O(n) extra memory |
+| **Guaranteed O(n log n)** even in the worst case | Usually **slower than quick sort** in RAM (less cache friendly) |
+| Simple divide and conquer design | Does full work even if input already sorted |
+| **Naturally parallel** — halves are independent | Recursion overhead for small arrays |
+
+**Applications:** sorting large data sets and **external sorting**, **inversion counting**, "count smaller elements on the right", **sorting linked lists**, union/intersection of sorted arrays, parallel sorting.
 
 ### Quick sort vs Merge sort (very common question)
 | Point | Quick sort | Merge sort |
 |---|---|---|
 | Strategy | Partition around a pivot, then sort parts | Split in halves, sort, then merge |
 | Where the work is | In the divide step (partition) | In the combine step (merge) |
+| Division of array | Any ratio (depends on pivot) | Always at the middle (n/2) |
 | Best / average time | O(n log n) | O(n log n) |
 | **Worst time** | **O(n²)** | **O(n log n)** |
 | Extra space | O(log n) (in-place) | **O(n)** |
 | Stable | No | Yes |
 | Speed in practice | Usually faster (cache friendly) | Slightly slower |
+| Locality of reference | Good | Poor |
+| Recursion | Tail recursive (can be optimised) | Not tail recursive |
 | Best for | Arrays in memory | Linked lists, external sorting, stability needed |
+
+GfG summary: quick sort is usually faster but can fall to O(n²); merge sort "sacrifices memory for predictable performance".
 
 ### Merge sort vs Heap sort
 | Point | Merge | Heap |
@@ -1743,7 +1907,31 @@ flowchart TD
 ```
 The array is split down to single items, then sorted pairs are merged back up.
 
-*Source (GfG): merge-sort, analysis-of-different-sorting-techniques — https://www.geeksforgeeks.org/dsa/merge-sort/. The merge pseudocode, the "why linear" argument and the `1..8` trace are written by me (not from GfG). Quick vs Merge and Merge vs Heap tables combine GfG facts.*
+### Common exam traps & quick MCQ facts
+- Merge sort complexity → **O(n log n)** in best, average **and** worst case.
+- Recurrence → **T(n) = 2T(n/2) + n** (or + Θ(n)).
+- Design technique → **divide and conquer**.
+- Extra space → **O(n)**; therefore **not in-place**.
+- **Stable** → yes (because of `<=` in merge).
+- Merging two sorted lists of sizes m and n → **O(m + n)** time, at most m + n − 1 comparisons.
+- Best sort for **linked lists** and **external sorting** → merge sort.
+- Number of levels in the recursion → **log₂ n** (8 items → 3 levels).
+- Merge sort does **not** become faster on sorted input (unlike insertion sort's O(n)).
+- Worst case of quick sort is O(n²), of merge sort O(n log n) — classic "which is correct" MCQ.
+- Python's `sorted()` / Java object sort use **TimSort**, a merge sort hybrid.
+- Merge sort is **not** dynamic programming — the halves do not overlap.
+
+### How to answer the previous questions
+- **"Complexity of merge sort?"** → O(n log n) (all cases); space O(n).
+- **"Which is correct for merge sort?"** → pick the option saying stable / O(n log n) worst case / divide and conquer / needs extra O(n) space; reject "in-place" or "O(n²) worst".
+- **"Sort 12, 45, 23, 6, 80, 20" / "[3, 13, 25, 7, 15, 2, 5, 35]" / "5, 1, 6, 3, 7, 2, 8, 4"** → draw the divide tree down to single items, then show merge levels (use the traces above); final answers 6 12 20 23 45 80; 2 3 5 7 13 15 25 35; 1 2 3 4 5 6 7 8.
+- **"Sort … and mention best and worst case"** → trace + table: best = worst = O(n log n).
+- **"Write a linear algorithm to merge two sorted lists; why O(n)?"** → the merge pseudocode + 4-point argument (each step outputs one item, pointers only move forward, ≤ n − 1 comparisons).
+- **"Explain how T(n) = 2T(n/2) + n is derived"** → 2 sub-problems of size n/2 + linear merge (divide O(1)); then substitution → n log n.
+- **"Compare quick sort and merge sort (time and space)"** → the comparison table: worst O(n²) vs O(n log n); space O(log n) vs O(n); stable no vs yes.
+- **"Write the merge sort algorithm and its time complexity"** → MERGE-SORT pseudocode + merge function (or the C code) + O(n log n).
+
+*Source (GfG): merge-sort, analysis-of-different-sorting-techniques — https://www.geeksforgeeks.org/dsa/merge-sort/. The merge pseudocode, the "why linear" argument and the `1..8` trace are written by me (not from GfG). Quick vs Merge and Merge vs Heap tables combine GfG facts.* Additional GfG page: https://www.geeksforgeeks.org/dsa/quick-sort-vs-merge-sort/ (division ratio, locality, tail recursion, linked lists). The substitution derivation, the [3, 13, …] and [12, 45, …] traces, the merge trace table and the comparison count are (not from GfG).
 
 **Previous MCQ questions:**
 - **What is the complexity of Merge sort?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*
@@ -1764,6 +1952,9 @@ The array is split down to single items, then sorted pairs are merged back up.
 
 ### What is a graph?
 A graph `G = (V, E)` has a set of **vertices (nodes)** `V` and a set of **edges (links)** `E`. Example: V = {a,b,c,d,e,f}, E = {ab, af, bc, cd, de, ef}.
+- GfG: "A graph is a mathematical structure used to model pairwise relations between objects."
+- **Real-life analogy:** a road map. Cities are vertices, roads are edges. A one-way road is a **directed** edge; the road length is a **weight**.
+- `|V|` = number of vertices (often n), `|E|` = number of edges (often m or e).
 
 ### Basic terms
 | Term | Meaning |
@@ -1775,6 +1966,13 @@ A graph `G = (V, E)` has a set of **vertices (nodes)** `V` and a set of **edges 
 | Cycle | Closed path (starts and ends at the same vertex) |
 | Connected graph | There is a path between every pair of vertices |
 | Adjacent vertices | Joined by an edge |
+| Subgraph | Graph made from a subset of the vertices and edges |
+| Isolated vertex | Degree 0 |
+| Pendant (leaf) vertex | Degree 1 |
+| Walk / trail | Walk: any sequence of edges (repeats allowed). Trail: no edge repeated (not from GfG) |
+
+- **Degree details:** a **loop adds 2** to the degree of its vertex (not from GfG). In a directed graph, **in-degree** = edges coming in, **out-degree** = edges going out.
+- Degree example for V = {a..f}, E = {ab, af, bc, cd, de, ef}: every vertex has degree 2 → it is a **cycle graph C₆** (a 2-regular graph). Sum of degrees = 12 = 2 × 6 edges.
 
 ### Types of graphs
 | Type | Idea |
@@ -1783,23 +1981,42 @@ A graph `G = (V, E)` has a set of **vertices (nodes)** `V` and a set of **edges 
 | Undirected / Directed | Edges have no direction / have direction |
 | Weighted | Each edge has a cost |
 | Null graph | Vertices but no edges |
+| Trivial graph | A single vertex and no edge (GfG) |
 | **Complete graph Kₙ** | Every vertex is joined to every other vertex |
 | Bipartite | Vertices split into two sets. Edges go **only between** the sets |
+| Complete bipartite K(m,n) | Every vertex of one set joined to every vertex of the other → m·n edges |
+| Regular (k-regular) | Every vertex has the same degree k (GfG) |
 | Cycle graph | Every vertex has exactly two neighbours, one closed loop |
 | **Tree** | **Connected and acyclic** |
 | DAG | Directed graph with no cycle |
+| Biconnected | Stays connected after removing any one vertex (GfG) |
+| Multigraph | Parallel edges allowed |
 
 ### Important formulas
 - **Complete graph Kₙ has `n(n−1)/2` edges.** K₅ → 5×4/2 = **10** edges.
 - **Handshaking rule:** sum of all degrees = `2 × (number of edges)` (not from GfG).
+  - Consequence: the **number of odd-degree vertices is always even**.
+  - Example: 4 vertices with degrees 3, 3, 2, 2 → sum 10 → **5 edges**.
+  - Directed graph: sum of in-degrees = sum of out-degrees = |E|.
 - **A tree with n vertices has exactly `n−1` edges.** Proof idea: a tree is connected and has no cycle. Remove a leaf again and again. Each removal deletes one vertex and one edge. One vertex is left with 0 edges, so edges = n − 1. Adding any extra edge creates a cycle.
 - **Adjacency matrix of a simple graph:** at most `n(n−1)` non-zero entries (no loops, so the diagonal is 0; every ordered pair may be 1). See "Graph Representation".
 - **Number of spanning trees of Kₙ = nⁿ⁻²** (Cayley's formula, not from GfG). K₄ has 4² = **16**, so a complete graph with 4 equal-weight edges can have up to **16** minimum spanning trees.
+- Each vertex of Kₙ has degree **n − 1**; maximum edges in a simple directed graph = **n(n − 1)** (not from GfG).
+
+### Proof: a tree with n vertices has n − 1 edges (written answer, by induction) (not from GfG)
+1. **Base:** n = 1 → one vertex, 0 edges = 1 − 1. True.
+2. **Hypothesis:** every tree with k vertices has k − 1 edges.
+3. **Step:** take a tree T with k + 1 vertices. A finite tree with ≥ 2 vertices has at least one **leaf** (degree 1) — follow a longest path; its end must be a leaf, otherwise there is a cycle or a longer path.
+4. Remove that leaf and its single edge. What is left is still connected and acyclic → a tree with k vertices → it has k − 1 edges (by hypothesis).
+5. Put the leaf back: edges = (k − 1) + 1 = **k** = (k + 1) − 1. Proved.
 
 ### Connectivity terms
 - **Strongly connected (directed graph):** there is a directed path from **every vertex to every other vertex**. A **strongly connected component (SCC)** is a maximal such part.
 - **Weakly connected:** connected if you ignore edge directions.
 - MCQ note: "a graph having an edge from each vertex to every other vertex" is called a **complete graph**. In the given options (Tightly / Strongly / Weakly / Loosely connected) the accepted answer is **Strongly connected**.
+- Example (my own): A→B, B→C, C→A is strongly connected (you can go round the cycle). A→B, B→C only is **weakly** connected (no way back from C to A).
+- **Vertex connectivity** = minimum number of vertices whose removal disconnects the graph; **edge connectivity** = same for edges (GfG search summary).
+- SCCs are found by **Kosaraju's** or **Tarjan's** algorithm in O(V + E) (not from GfG).
 
 ### Euler and Hamilton
 - **Eulerian path:** a path that uses **every edge exactly once**. **Eulerian circuit:** same, but it ends where it started.
@@ -1808,21 +2025,62 @@ A graph `G = (V, E)` has a set of **vertices (nodes)** `V` and a set of **edges 
   - **Eulerian circuit:** **every vertex has even degree.**
   - **Eulerian path (not circuit):** **exactly two vertices have odd degree** (the path starts at one and ends at the other).
   - More than two odd-degree vertices → no Eulerian path.
-- Why: when a walk passes through a middle vertex it must enter and leave, using edges in pairs, so middle vertices need even degree.
+- Why: when a walk passes through a middle vertex it must enter and leave, using edges in pairs, so middle vertices need even degree. GfG: "whenever we enter a vertex (except start and end), we must also leave it. So all intermediate vertices must have even degree."
 - Checking is easy: O(V+E) (count degrees + DFS for connectivity).
 - **Semi-Eulerian graph:** has an Euler path but no Euler circuit.
 - **Hamiltonian path/cycle:** visits every **vertex** exactly once. Finding it is **NP-complete** (hard). Eulerian is about edges, Hamiltonian is about vertices.
 
+**GfG check algorithm (returns 2 / 1 / 0):**
+1. Build an adjacency list.
+2. Run DFS from the first vertex with non-zero degree.
+3. If some non-zero-degree vertex is not visited → **0** (neither).
+4. Count odd-degree vertices: 0 → **2 (Euler circuit)**, 2 → **1 (Euler path)**, more than 2 → **0**.
+- Time **O(V + E)**, space O(V + E).
+- **Directed graph** version (not from GfG page I read): circuit if in-degree = out-degree for every vertex and the graph is strongly connected (on non-zero-degree vertices); path if exactly one vertex has out − in = 1 (start) and one has in − out = 1 (end).
+
+**Worked example (Königsberg bridges, not from GfG):** 4 land areas with degrees 3, 3, 3, 5 → **4 odd vertices** → no Euler path and no Euler circuit. That is why the famous "cross each of the 7 bridges once" walk is impossible.
+
+| Point | Eulerian | Hamiltonian |
+|---|---|---|
+| Visits | Every **edge** exactly once | Every **vertex** exactly once |
+| Easy test? | Yes — degrees + connectivity, O(V + E) | No simple test — NP-complete |
+| Circuit condition | All degrees even, connected | No simple condition |
+
 ### Other terms asked
 - **Bipartite graph:** 2-colourable. It has **no odd cycle**. Can be tested with BFS colouring.
 - **Chromatic number:** the **smallest number of colours** needed to colour the vertices so that no two adjacent vertices share a colour. Bipartite graph → 2 (if it has an edge).
-- **Clique:** a set of vertices in which **every two are adjacent** (a complete subgraph).
+- **Clique:** a set of vertices in which **every two are adjacent** (a complete subgraph). **Clique number ω(G)** = size of the largest clique.
 - **DAG:** contains **no back edge**. (A back edge points to an ancestor in DFS and creates a cycle.)
-- **Graph isomorphism:** two graphs are isomorphic if a one-to-one vertex mapping keeps adjacency. Quick checks: same number of vertices, same number of edges, same **degree sequence**, same cycle lengths. If any check fails, they are **not** isomorphic. (Not from GfG.)
+- **Graph isomorphism:** two graphs are isomorphic if a one-to-one vertex mapping keeps adjacency. Quick checks: same number of vertices, same number of edges, same **degree sequence**, same cycle lengths. If any check fails, they are **not** isomorphic. (Not from GfG.) GfG search summary: an isomorphism is "a bijection between the vertex sets of two graphs that preserves the adjacency relationship".
 - Statement checks from the True/False questions: "A DAG contains a back edge" → **False**. "DFS finds shortest path in an unweighted graph" → **False** (use BFS). "Unique path even when weights differ" is not guaranteed.
 
+**Chromatic numbers of standard graphs (GfG table):**
+| Graph | χ(G) |
+|---|---|
+| Graph with no edges | 1 |
+| Complete graph Kₙ | **n** |
+| Cycle, even length | 2 |
+| Cycle, odd length | **3** |
+| Bipartite (with an edge), tree, star | **2** |
+| Wheel, even number of vertices | 3 |
+| Wheel, odd number of vertices | 4 |
+| Any planar graph | **≤ 4** (Four Colour Theorem) |
+- **Lower bound:** χ(G) ≥ ω(G) (size of the largest clique). **Upper bound (Brooks):** χ(G) ≤ maximum degree, except complete graphs and odd cycles.
+- Finding χ(G) exactly is hard: greedy colouring O(V + E) is fast but not always optimal; backtracking is exact but exponential (GfG).
+- Applications of colouring (GfG): map colouring, exam/time-table scheduling, **register allocation** in compilers.
+
+**Isomorphism check — worked example (not from GfG):**
+| Check | Graph G1 | Graph G2 | Same? |
+|---|---|---|---|
+| Vertices | 5 | 5 | yes |
+| Edges | 6 | 6 | yes |
+| Degree sequence | 3,3,2,2,2 | 3,3,3,2,1 | **no** |
+→ **Not isomorphic**, because the degree sequences differ ("one-sentence justification" style). If all checks pass, give an explicit mapping, e.g. `a→1, b→3, c→2 …`, and show each edge maps to an edge.
+
+**Bipartite test by BFS colouring (not from GfG page I read in full):** colour the start vertex red; colour all its neighbours blue; continue level by level. If an edge ever joins two same-coloured vertices → **not bipartite** (odd cycle found). Time O(V + E).
+
 ### Uses of graphs
-Social networks (people = vertices), maps and routes, computer networks, dependency graphs, recommendation systems.
+Social networks (people = vertices), maps and routes, computer networks, dependency graphs, recommendation systems. GfG also lists operating systems (resource graphs), compiler design, biological networks and the web graph used by search engines.
 
 ```mermaid
 flowchart TD
@@ -1835,7 +2093,32 @@ flowchart TD
 ```
 A graph can be undirected, directed or weighted. Trees and complete graphs are special undirected graphs. DAGs are special directed graphs.
 
-*Source (GfG): fundamentals-of-graph-theory, eulerian-path-and-circuit — https://www.geeksforgeeks.org/maths/fundamentals-of-graph-theory/. Handshake rule, Cayley's formula, chromatic number, clique, bipartite/isomorphism checks and the tree-edge proof are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Edges in Kₙ → **n(n − 1)/2** (K₅ = 10, K₆ = 15, K₁₀ = 45).
+- Degree of a vertex → number of **edges incident** on it (a loop counts 2).
+- Sum of degrees = **2|E|**; number of odd-degree vertices is **always even** (true for every undirected graph).
+- Tree with n vertices → **n − 1** edges; connected + acyclic; exactly **one path** between any two vertices.
+- Euler circuit → **all degrees even**; Euler path → **0 or 2 odd vertices**.
+- Hamiltonian cycle problem → **NP-complete**; Euler check → **O(V + E)**.
+- Bipartite ⇔ **no odd-length cycle** ⇔ 2-colourable.
+- χ(Kₙ) = n; χ(odd cycle) = 3; χ(tree) = 2; planar ≤ 4.
+- Strongly connected → directed path **both ways** between every pair.
+- Number of spanning trees of Kₙ → **nⁿ⁻²** (Cayley).
+- DAG → no back edge; shortest path in an unweighted graph → **BFS**, not DFS.
+
+### How to answer the previous questions
+- **"Number of edges in a complete graph with 5 nodes"** → 5 × 4 / 2 = **10**.
+- **"Which statements are TRUE for an undirected graph?"** → sum of degrees is even (= 2|E|) and the number of odd-degree vertices is even — both true.
+- **"Edge from each vertex to every other vertex is called"** → complete graph (from the given options: **strongly connected**).
+- **"Degree of any vertex is"** → the number of edges incident on the vertex.
+- **"Are these two graphs isomorphic? justify in one sentence"** → compare vertex count, edge count and degree sequence; if any differs → "not isomorphic because …"; if all match, give a vertex mapping that preserves every edge.
+- **"Define chromatic number, bipartite graph, clique"** → the three definitions + one example each (K₃ needs 3 colours; even cycle is bipartite; triangle is a clique of size 3).
+- **"Show a tree with n vertices has n − 1 edges"** → leaf-removal or induction proof above.
+- **"Define Eulerian path; necessary and sufficient conditions"** → definition + (connected non-zero-degree part) + (0 or 2 odd vertices) + the enter/leave reason.
+- **"What is a strongly connected graph?"** → directed path from every vertex to every other; example A→B→C→A; contrast with weakly connected.
+- **True/False on graphs** → DAG has back edge (F); DFS gives shortest path in unweighted graph (F, BFS does); tree has n − 1 edges (T); sum of degrees odd (F).
+
+*Source (GfG): fundamentals-of-graph-theory, eulerian-path-and-circuit — https://www.geeksforgeeks.org/maths/fundamentals-of-graph-theory/. Handshake rule, Cayley's formula, chromatic number, clique, bipartite/isomorphism checks and the tree-edge proof are (not from GfG).* Additional GfG pages: https://www.geeksforgeeks.org/dsa/eulerian-path-and-circuit/ (check algorithm, 2/1/0 return, O(V+E)), https://www.geeksforgeeks.org/dsa/chromatic-number-of-a-graph-graph-colouring/ (chromatic number table, clique bound, Brooks, applications), https://www.geeksforgeeks.org/maths/mathematics-graph-theory-basics-set-1/ (regular, biconnected, complete bipartite). The induction proof, Königsberg example, isomorphism table, directed Euler rule, loop-counts-2 and the trees' degree example are (not from GfG).
 
 **Previous MCQ questions:**
 - **What is the number of edges in a complete graph with 5 nodes?** *[NPCBL Executive Trainee (Software) 2023 compact it 39 (ET: N/A)]*
@@ -1856,18 +2139,41 @@ A graph can be undirected, directed or weighted. Trees and complete graphs are s
 
 ### Idea
 Quick sort is a **divide and conquer** sort. Pick a **pivot**, put smaller items on its left and bigger items on its right (**partition**). Then sort the two sides in the same way. After partition the pivot is in its **final sorted position**.
+- GfG definition: QuickSort "picks an element as a pivot and partitions the given array around the picked pivot" so the pivot lands in its correct sorted place.
+- **Real-life analogy:** a teacher lines up students by height. She picks one student (the pivot), sends everyone shorter to the left and everyone taller to the right. That student is now standing in the exact right spot. Then she repeats the same thing for the left group and the right group.
+- **Category (MCQ):** quick sort = **divide and conquer**, **comparison-based**, **in-place**, **not stable**, **internal** sort.
 
 ### Steps
 1. Choose a pivot (first, last, random or median).
 2. **Partition:** rearrange so `left < pivot ≤ right`.
 3. Recursively sort the left part and the right part.
 4. Stop when a part has 0 or 1 items.
+- Divide = partition (all real work), conquer = two recursive calls, **combine = nothing** (the array is already in order once both sides are sorted).
+
+### Pivot selection strategies (GfG)
+| Strategy | Note |
+|---|---|
+| **First / last element** | Simplest. But on an **already sorted** (or reverse sorted) array it gives the **worst case O(n²)**. |
+| **Random element** | Preferred. No fixed input can force the worst case every time. |
+| **Median element** | Best split in theory (always halves); finding the true median costs extra, so rarely used. |
+| **Median-of-three** | Median of first, middle, last — a cheap approximation of the median (not from GfG page). |
 
 ### Partition methods
 - **Naive:** copies to a temp array (O(n) extra space).
 - **Lomuto:** one index `i` tracks the smaller-item boundary; swap smaller items to it. Simple.
 - **Hoare:** two pointers from both ends. Fastest in practice.
 - All partitions take **O(n)**.
+
+| Aspect (GfG) | Hoare | Lomuto |
+|---|---|---|
+| Pivot usually | First element | Last element |
+| Pointers | Two, from both ends towards each other | Two, both from the left |
+| Swaps | About **3× fewer** | More |
+| Ease | Harder | Easier to write |
+| Pivot at returned index? | **Not guaranteed** | **Yes**, fixed there |
+| Many equal values | Handles well | Degrades |
+| Time / extra space | O(n) / O(1) | O(n) / O(1) |
+- Both are **unstable** and both degrade to **O(n²)** on sorted input with a bad pivot.
 
 ### Pseudocode (recursive, Lomuto)
 ```
@@ -1884,10 +2190,80 @@ Partition(A, low, high)
   swap(A[i+1], A[high]); return i+1
 ```
 
+**Hoare partition (GfG pseudocode, pivot = first element):**
+```
+partition(arr[], lo, hi)
+   pivot = arr[lo]
+   i = lo - 1 ; j = hi + 1
+   loop forever
+      do i = i + 1 while arr[i] < pivot
+      do j = j - 1 while arr[j] > pivot
+      if i >= j then return j
+      swap arr[i] with arr[j]
+// recursion is then on (lo..p) and (p+1..hi)
+```
+
+### C code (GfG Lomuto version)
+```c
+#include <stdio.h>
+
+void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+
+int partition(int arr[], int low, int high) {
+    int pivot = arr[high];          /* last element as pivot          */
+    int i = low - 1;                /* end of the "smaller" region    */
+    for (int j = low; j <= high - 1; j++) {
+        if (arr[j] < pivot) {       /* smaller item found             */
+            i++;
+            swap(&arr[i], &arr[j]); /* move it into the smaller region*/
+        }
+    }
+    swap(&arr[i + 1], &arr[high]);  /* put pivot right after region   */
+    return i + 1;                   /* pivot's final index            */
+}
+
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pi = partition(arr, low, high);
+        quickSort(arr, low, pi - 1);    /* left of pivot  */
+        quickSort(arr, pi + 1, high);   /* right of pivot */
+    }
+}
+
+int main(void) {
+    int a[] = {10, 7, 8, 9, 1, 5};
+    quickSort(a, 0, 5);
+    for (int i = 0; i < 6; i++) printf("%d ", a[i]);   /* 1 5 7 8 9 10 */
+    return 0;
+}
+```
+- `i` marks the last position of the "less than pivot" region; `j` scans every other element once → partition is **O(n)**.
+- After the loop, the pivot is swapped to `i + 1`, its final position. **Output (GfG):** `1 5 7 8 9 10`.
+
 ### Worked example: `10, 7, 8, 9, 1, 5` (pivot = last element 5)
 - Scan: 10>5, 7>5, 8>5, 9>5, 1≤5 → swap with first slot → `1, 7, 8, 9, 10, 5`. Then put pivot in place → `1, 5, 8, 9, 10, 7`.
 - Pivot 5 is fixed. Left `[1]` is done. Right `[8, 9, 10, 7]` (pivot 7) → `7, 9, 10, 8` → then `[9,10,8]` (pivot 8) → `8, 10, 9` … and so on.
 - Result: **1, 5, 7, 8, 9, 10**.
+
+**Full Lomuto trace of the first partition** (my trace, not from GfG):
+| j | A[j] | A[j] < 5? | i | Array after step |
+|---|---|---|---|---|
+| start | – | – | −1 | 10 7 8 9 1 5 |
+| 0 | 10 | no | −1 | 10 7 8 9 1 5 |
+| 1 | 7 | no | −1 | 10 7 8 9 1 5 |
+| 2 | 8 | no | −1 | 10 7 8 9 1 5 |
+| 3 | 9 | no | −1 | 10 7 8 9 1 5 |
+| 4 | 1 | **yes** | 0 | **1** 7 8 9 **10** 5 |
+| final | swap A[1], A[5] | | | 1 **5** 8 9 10 7 |
+
+### Second example (first element as pivot, hand method) (not from GfG)
+Array `35, 33, 42, 10, 14, 19, 27, 44`, pivot = 35.
+1. Smaller than 35: 33, 10, 14, 19, 27. Larger: 42, 44.
+2. After partition: `[33 10 14 19 27] 35 [42 44]` → 35 is in its final place (index 5).
+3. Left part, pivot 33 → `[10 14 19 27] 33`. Then pivot 10 → `10 [14 19 27]` … (already sorted part → skewed splits).
+4. Right part `[42 44]`, pivot 42 → `42 [44]`.
+5. Result: **10 14 19 27 33 35 42 44**.
+- Notice step 3: the left part was already sorted, so each pivot (first element) split it as 0 : rest — a small taste of the worst case.
 
 ### Time complexity
 | Case | Time | When |
@@ -1896,6 +2272,17 @@ Partition(A, low, high)
 | Average | O(n log n) | Reasonably balanced splits (even 1/5 : 4/5 gives `T(n) = T(n/5) + T(4n/5) + cn` = O(n log n)) |
 | **Worst** | **O(n²)** | Pivot is always the smallest or largest: `T(n) = T(n−1) + n` |
 - **Space:** best O(log n) (balanced recursion), worst **O(n)** (skewed recursion stack).
+- GfG notation: best **Ω(n log n)**, average **θ(n log n)**, worst **O(n²)**.
+
+**Solving the recurrences** (not from GfG):
+```
+Best:  T(n) = 2T(n/2) + n   -> log2 n levels x n work = O(n log n)
+Worst: T(n) = T(n-1) + n
+            = T(n-2) + (n-1) + n
+            = ...
+            = 1 + 2 + ... + n = n(n+1)/2 = O(n^2)
+```
+- Average case: expected number of comparisons ≈ **1.39 n log₂ n** (≈ 2n ln n) (not from GfG).
 
 ### Why is the worst case O(n²)? (with example)
 - Take the pivot as the **first (or last) element** and an array that is **already sorted**, e.g. `1, 2, 3, 4, 5`.
@@ -1904,15 +2291,43 @@ Partition(A, low, high)
 - The same happens for **reverse sorted** arrays (`5,4,3,2,1` with the largest as pivot) and arrays with **all equal** elements.
 - So "all elements are sorted / reverse sorted and the first element is pivot" → **O(n²)**.
 
+**Comparison count table for sorted `1 2 3 4 5`, first-element pivot** (my working):
+| Call | Sub-array | Pivot | Comparisons | Split |
+|---|---|---|---|---|
+| 1 | 1 2 3 4 5 | 1 | 4 | [] , [2 3 4 5] |
+| 2 | 2 3 4 5 | 2 | 3 | [] , [3 4 5] |
+| 3 | 3 4 5 | 3 | 2 | [] , [4 5] |
+| 4 | 4 5 | 4 | 1 | [] , [5] |
+| Total | | | **10 = 5·4/2** | depth 4 ≈ n |
+- In general (n−1) + (n−2) + … + 1 = **n(n−1)/2 → O(n²)** comparisons, and stack depth **O(n)** → worst space **O(n)**.
+
 ### How to avoid the worst case
 - **Random pivot**, **middle element**, or **median-of-three** (median of first, middle, last).
-- Tail-call optimisation makes the stack O(log n) (not from GfG page I read: it appeared in search results).
+- Tail-call optimisation makes the stack O(log n) (not from GfG page I read: it appeared in search results). GfG: quick sort is "tail recursive and hence all the tail call optimization can be done".
+- For tiny sub-arrays (say < 10 items) switch to insertion sort (not from GfG).
+
+### Randomised quick sort
+- Pivot chosen **randomly** (or swap a random element to the end, then Lomuto).
+- **Expected** time O(n log n) for **every** input.
+- **Worst case is still O(n²)** — bad luck can still pick the min/max every time, but the chance is tiny.
 
 ### Advantages / disadvantages
 - Good: very fast on average, in-place, cache-friendly, used in library sort functions.
 - Bad: O(n²) worst case, **not stable**, poor on tiny arrays, result depends on the pivot.
 - Uses: sorting big in-memory arrays, quickselect (k-th smallest), database sorting.
 - **Randomised quicksort:** pivot chosen randomly. Expected time O(n log n). **Worst case is still O(n²)** but very unlikely.
+- GfG extra points: "**Cache friendly** as we work on the same array to sort and do not copy data to any auxiliary array"; used in **C++ `std::sort`** and **Java `Arrays.sort` for primitives**; preprocessing for binary search / two pointers; convex hull; "inefficient for small datasets"; "vulnerable to already sorted data".
+
+### Quick sort vs merge sort vs heap sort
+| Point | Quick | Merge | Heap |
+|---|---|---|---|
+| Best | O(n log n) | O(n log n) | O(n log n) |
+| Average | O(n log n) | O(n log n) | O(n log n) |
+| Worst | **O(n²)** | O(n log n) | O(n log n) |
+| Extra space | O(log n) stack | O(n) | O(1) |
+| Stable | No | Yes | No |
+| In-place | Yes | No | Yes |
+| Work done in | Divide (partition) | Combine (merge) | Heapify |
 
 ```mermaid
 flowchart TD
@@ -1925,7 +2340,31 @@ flowchart TD
 ```
 The pivot lands in its final place. The two sides are then sorted the same way.
 
-*Source (GfG): quick-sort-algorithm, when-does-the-worst-case-of-quicksort-occur, analysis-of-different-sorting-techniques — https://www.geeksforgeeks.org/dsa/quick-sort-algorithm/. The pseudocode, the `n(n+1)/2` sum and the trace are written by me (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Quick sort category → **divide and conquer** (not greedy, not DP).
+- Worst case → **O(n²)**; best/average → **O(n log n)**.
+- **Randomised** quick sort worst case → still **O(n²)** (expected O(n log n)).
+- Worst case happens when the pivot is always the **smallest or largest** → sorted / reverse-sorted input with first/last pivot, or all equal keys.
+- Worst-case recurrence `T(n) = T(n−1) + n`; best `T(n) = 2T(n/2) + n`.
+- Worst-case comparisons **n(n−1)/2**.
+- Space: **O(log n)** average stack, **O(n)** worst stack.
+- Partition time → **O(n)** for naive, Lomuto and Hoare.
+- Lomuto uses the **last** element as pivot; Hoare usually the **first**.
+- Quick sort is **in-place** but **not stable**.
+- Combine step of quick sort does **nothing**; merge sort's divide step does almost nothing.
+- Quickselect (k-th smallest) average **O(n)** — uses the same partition.
+
+### How to answer the previous questions
+- **"Randomised quicksort worst-case complexity?"** → **O(n²)** (only the expected time is O(n log n)).
+- **"Quicksort can be categorised as"** → **divide and conquer** (in-place, unstable, comparison sort).
+- **"Explain quick sort with an example; analyse best, average, worst"** → definition + 4 steps + the `10 7 8 9 1 5` Lomuto trace table + the time table with the three recurrences.
+- **"Under what conditions is the worst case, and why?"** → pivot is always min/max (sorted / reverse sorted with first/last pivot, all equal) → splits 0 : n−1 → `T(n) = T(n−1) + n` → n(n+1)/2.
+- **"Worst-case time and space"** → **O(n²)** time, **O(n)** stack space (skewed recursion), with the `1 2 3 4 5` table.
+- **"First element pivot, already sorted input — analyse"** → comparisons (n−1) + (n−2) + … + 1 = n(n−1)/2 = **O(n²)**, depth n.
+- **"Recursive pseudocode + average complexity"** → QuickSort + Partition pseudocode above; average **O(n log n)**.
+- **"How is quick sort implemented? complexity?"** → pivot choice + Lomuto/Hoare partition + recursion (C code); O(n log n) average, O(n²) worst.
+
+*Source (GfG): quick-sort-algorithm, when-does-the-worst-case-of-quicksort-occur, analysis-of-different-sorting-techniques — https://www.geeksforgeeks.org/dsa/quick-sort-algorithm/. The pseudocode, the `n(n+1)/2` sum and the trace are written by me (not from GfG).* Additional GfG page: https://www.geeksforgeeks.org/dsa/hoares-vs-lomuto-partition-scheme-quicksort/ (Hoare pseudocode, Hoare vs Lomuto table). The Lomuto trace table, the 35-pivot example, the comparison-count table, the 1.39 n log n fact and the 3-way comparison table are (not from GfG).
 
 **Previous MCQ questions:**
 - **Randomized quicksort is an extension of quicksort where the pivot is chosen randomly. What is the worst-case complexity of sorting n numbers using randomized quicksort?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 204 (ET: AUST)]*
@@ -1945,10 +2384,27 @@ The pivot lands in its final place. The two sides are then sorted the same way.
 
 ### What is a greedy algorithm?
 A greedy algorithm builds the solution **piece by piece**, always choosing the option that looks **best right now**. It never goes back to change a choice.
+- GfG: it "builds up a solution piece by piece, always choosing the next piece that offers the most obvious and immediate benefit."
+- **Real-life analogy:** giving change at a shop. To return 39 taka with notes 10, 5, 2, 1 you first give the biggest note that fits (10, 10, 10 → 9 left), then 5 (4 left), then 2, 2. You always grab the biggest note possible and you never take a note back.
+- The choice is **local** (best for this step only). The hope is that many good local choices give a good **global** answer.
 
 ### It works only if the problem has
-1. **Greedy-choice property:** the best local choice can be part of a global optimum.
-2. **Optimal substructure.**
+1. **Greedy-choice property:** the best local choice can be part of a global optimum. (GfG: "The optimal solution can be constructed by making the best local choice at each step.")
+2. **Optimal substructure:** (GfG) "The optimal solution to the problem contains the optimal solutions to its sub-problems."
+
+### How a greedy algorithm works (GfG 5 steps)
+1. Start from the initial state of the problem.
+2. Look at all options available **at this moment**.
+3. Pick the **most advantageous** option, without thinking about the future.
+4. Move to the new state; it becomes the start for the next step.
+5. Repeat until the goal is reached or no more progress is possible.
+- In practice step 0 is usually **"sort the items by the greedy rule"** (ratio, finish time, weight, frequency …) → that is why most greedy algorithms cost **O(n log n)**.
+
+### Coin change example (GfG)
+- Coins {1, 2, 5, 10}, amount **39**.
+- GfG rule: take the largest coin ≤ remaining amount, subtract, repeat; move to a smaller coin when the big one no longer fits.
+- Walk: 10 → 29 left, 10 → 19, 10 → 9; 5 → 4; 2 → 2; 2 → 0. So 10+10+10+5+2+2 = 39 → **6 coins** (GfG's answer is also 6 coins).
+- For this "standard" coin system greedy is optimal.
 
 ### Does greedy always give the optimal answer? **No.**
 - It is optimal **only when the greedy-choice property holds**.
@@ -1956,14 +2412,53 @@ A greedy algorithm builds the solution **piece by piece**, always choosing the o
 - **0/1 knapsack:** greedy by ratio can fail. Fractional knapsack: greedy is optimal.
 - Greedy is optimal for: fractional knapsack, activity selection, Huffman coding, Kruskal, Prim, Dijkstra (non-negative), coin change with "standard" coin systems.
 - Greedy also gives **approximate** answers for NP-hard problems like TSP.
+- **Exam answer template — "When does greedy achieve the optimal solution?"**
+  1. When the problem has the **greedy-choice property** (a locally best choice is safe).
+  2. And **optimal substructure** (after the choice, the rest is a smaller instance of the same problem).
+  3. This is usually shown by an **exchange argument**: take any optimal solution, swap its first choice with the greedy choice, and show it does not get worse (not from GfG).
+  4. If either property fails (0/1 knapsack, odd coin sets, longest path) → use **dynamic programming**.
 
 ### Fractional knapsack
 - **Problem:** items with value and weight, a bag with capacity W. **Items may be broken** (fractions allowed). Maximise total value.
 - **Greedy rule:** highest **value/weight ratio** first.
 - **Steps:** (1) compute ratio for each item, (2) sort by ratio descending, (3) take whole items while they fit, (4) take a **fraction** of the next item to fill the bag.
 - **Example (GfG):** values 60, 100, 120; weights 10, 20, 30; capacity 50. Ratios 6, 5, 4. Take item 1 (60, cap 40 left), item 2 (100, cap 20 left), then **20/30 of item 3** → 80. **Total = 240.**
+- **Example 2 (GfG):** value [500], weight [30], capacity 10 → take 10/30 of it → **166.667**.
 - Time **O(n log n)** (sorting), space O(n).
-- Why not "smallest weight first" or "highest value first"? Both can be wrong (example: values [10,10,10,100], weights [10,10,10,30], capacity 30 → best is the single 100-value item).
+- Why not "smallest weight first" or "highest value first"? Both can be wrong (example: values [10,10,10,100], weights [10,10,10,30], capacity 30 → best is the single 100-value item). GfG also shows "highest value first" failing: values [10,10,10,20], weights [10,10,10,30], capacity 30 → picks 20, but three 10s give **30**.
+
+**Code (C, based on GfG's Python version):**
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct { double val, wt; } Item;
+
+int cmp(const void *a, const void *b) {            /* sort by ratio, high first */
+    double r1 = ((Item*)a)->val / ((Item*)a)->wt;
+    double r2 = ((Item*)b)->val / ((Item*)b)->wt;
+    return (r1 < r2) - (r1 > r2);
+}
+
+double fractionalKnapsack(Item it[], int n, double cap) {
+    qsort(it, n, sizeof(Item), cmp);
+    double res = 0.0;
+    for (int i = 0; i < n && cap > 0; i++) {
+        if (it[i].wt <= cap) {                      /* whole item fits     */
+            res += it[i].val;  cap -= it[i].wt;
+        } else {                                    /* take a fraction     */
+            res += it[i].val / it[i].wt * cap;  cap = 0;
+        }
+    }
+    return res;
+}
+
+int main(void) {
+    Item it[] = {{60,10},{100,20},{120,30}};
+    printf("%.1f\n", fractionalKnapsack(it, 3, 50));   /* 240.0 */
+    return 0;
+}
+```
 
 **Worked question 1 (table):** Items 1–5, values 20, 15, 12, 14, 20; weights 4, 3, 2, 2, 5; capacity 25.
 - Ratios: 5.0, 5.0, 6.0, 7.0, 4.0. Total weight of all items = 4+3+2+2+5 = 16, which is less than 25. So **all items fit** and no fraction is needed.
@@ -1976,14 +2471,25 @@ A greedy algorithm builds the solution **piece by piece**, always choosing the o
 - Total value = 12 + 14 + 18 + 12 = **56**, total weight = 10.
 - Trap: the first part of that exam question is about vector vs raster graphics (off-topic). Only the knapsack part is in this note.
 
+| Item (sorted) | Ratio | Weight taken | Value added | Capacity left |
+|---|---|---|---|---|
+| 3 | 12 | 1 | 12 | 9 |
+| 4 | 7 | 2 | 14 | 7 |
+| 1 | 4.5 | 4 | 18 | 3 |
+| 5 | 4 | 3 of 5 | 20 × 3/5 = 12 | 0 |
+| 2 | 0.83 | 0 | 0 | 0 |
+| **Total** | | **10** | **56** | |
+
 **Cost difference: greedy vs optimal (incomplete question):** for **fractional** knapsack greedy by ratio **is optimal**, so the difference is **0**. For **0/1** knapsack greedy can be lower than the DP optimum. Example: values [60, 100, 120], weights [10, 20, 30], capacity 50. Greedy by ratio takes items 1 and 2 (weight 30, value 160, item 3 does not fit whole). The DP optimum takes items 2 and 3 (weight 50, value 220). Difference = 220 − 160 = **60**. (My working; the "greedy works for fractional" reason is from GfG.)
+- Same style for coins {18, 10, 1}, amount 20: greedy cost 3 coins, optimal 2 → difference **1 coin**.
 
 ### Activity selection problem
 - **Problem:** given activities with start `s[]` and finish `f[]`, choose the **maximum number of non-overlapping activities**. Same as: **serve the maximum customers** with time slots [start, end], or **maximum number of non-overlapping jobs** from start time `n[]` and duration `d[]` (finish = start + duration).
-- **Greedy rule:** always pick the activity that **finishes earliest**. It leaves the most room for the rest.
+- **Greedy rule:** always pick the activity that **finishes earliest**. It leaves the most room for the rest. GfG: "Whenever multiple activities overlap, we should pick the one that finishes earliest, because finishing sooner leaves the most room to schedule upcoming activities."
 - **Steps:** (1) sort by finish time, (2) pick the first, (3) go through the rest and pick each one whose **start ≥ last picked finish**, (4) count.
 - **Example (GfG):** start = [1,3,0,5,8,5], finish = [2,4,6,7,9,9]. After sorting by finish: (1,2), (3,4), (0,6), (5,7), (8,9), (5,9). Pick (1,2), (3,4), (5,7), (8,9) → **4 activities**.
 - Time **O(n log n)** (sorting), space O(n). A brute-force check of all subsets is 2ⁿ.
+- Note: GfG's code uses a strict `start > last finish` test (an activity may not start at the exact moment the previous one ends). Many textbooks use `>=`. State your assumption in the exam.
 ```
 MaxActivities(start[], end[], n)
   sort activities by end time
@@ -1993,15 +2499,57 @@ MaxActivities(start[], end[], n)
   return count
 ```
 
+**Trace of the GfG example:**
+| Sorted (s, f) | start > last finish? | Chosen? | last finish |
+|---|---|---|---|
+| (1, 2) | first | yes | 2 |
+| (3, 4) | 3 > 2 | yes | 4 |
+| (0, 6) | 0 > 4? no | no | 4 |
+| (5, 7) | 5 > 4 | yes | 7 |
+| (8, 9) | 8 > 7 | yes | 9 |
+| (5, 9) | 5 > 9? no | no | 9 |
+Answer **4**.
+
+**Jobs with start n[] and duration d[] (6 Banks question):** compute `finish[i] = n[i] + d[i]`, then run the same algorithm. Example (my own): n = [1, 2, 4, 6], d = [3, 1, 3, 2] → finish = [4, 3, 7, 8] → sorted by finish: (2,3), (1,4), (4,7), (6,8) → pick (2,3), (4,7) → **2 jobs** (my working, not from GfG).
+
+**Activity selection approaches (GfG):**
+| Approach | Time | Space |
+|---|---|---|
+| Try all subsets | O(2ⁿ) | O(n) |
+| Greedy after sorting by finish | **O(n log n)** | O(n) |
+| Min-heap (priority queue) on finish time | O(n log n) | O(n) |
+
 ### Other greedy examples
 Huffman coding, Kruskal, Prim, Dijkstra, job sequencing.
+
+| Problem | Greedy rule | Time |
+|---|---|---|
+| Fractional knapsack | max value/weight ratio | O(n log n) |
+| Activity selection | earliest finish time | O(n log n) |
+| Huffman coding | merge two lowest frequencies | O(n log n) |
+| Kruskal MST | cheapest edge that makes no cycle | O(E log E) |
+| Prim MST | cheapest edge leaving the tree | O(E log V) |
+| Dijkstra | nearest unvisited vertex | O((V + E) log V) |
+| Job sequencing with deadlines | highest profit first, latest free slot | O(n²) simple |
+| Coin change (standard coins) | largest coin that fits | O(n) |
 
 ### Two problems solvable by greedy (for the Bangla question)
 1. **Fractional knapsack.** 2. **Activity selection** (or Huffman coding, MST).
 
+### Greedy vs dynamic programming (short)
+| Point | Greedy | Dynamic programming |
+|---|---|---|
+| Choice | One local choice, never changed | Tries all choices, keeps the best |
+| Optimal? | Only with greedy-choice property | Always (with optimal substructure + overlap) |
+| Speed | Faster, less memory | Slower, uses a table |
+| Example | Fractional knapsack, Dijkstra | 0/1 knapsack, Bellman-Ford |
+- GfG: "Greedy Algorithms are typically preferred over Dynamic Programming for the problems where both are applied" (e.g. Dijkstra vs Bellman-Ford).
+
 ### Good and bad
 - Good: simple, fast, easy to code.
 - Bad: may not give the best answer; cannot reconsider earlier choices.
+- GfG limits: cannot look ahead; choices are irrevocable; does badly when the immediate gain does not match the global goal.
+- **Applications (GfG):** network routing and spanning trees, compression (Huffman), scheduling, resource allocation, path finding.
 
 ```mermaid
 flowchart LR
@@ -2016,7 +2564,27 @@ flowchart LR
 ```
 Sort by a rule, then keep taking the best choice that still fits.
 
-*Source (GfG): introduction-to-greedy-algorithm-data-structures-and-algorithm-tutorials, fractional-knapsack-problem, activity-selection-problem-greedy-algo-1 — https://www.geeksforgeeks.org/dsa/introduction-to-greedy-algorithm-data-structures-and-algorithm-tutorials/. The table-based knapsack answers, the customer/job mapping and pseudocode are my working (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Greedy = **locally optimal** choice at each step, **no backtracking**.
+- Two required properties → **greedy-choice property + optimal substructure**.
+- Fractional knapsack → greedy (**optimal**); 0/1 knapsack → **DP** (greedy may fail).
+- Fractional knapsack rule → **value/weight ratio, descending**; time **O(n log n)**.
+- Activity selection rule → **earliest finish time** (not earliest start, not shortest duration).
+- Activity selection brute force O(2ⁿ) → greedy O(n log n).
+- Dijkstra, Prim, Kruskal, Huffman → **greedy**; Floyd-Warshall, Bellman-Ford → **DP**.
+- Coins {18, 10, 1} for 20 → greedy 3 coins, optimal 2 → greedy is **not always optimal**.
+- Greedy gives only an **approximation** for NP-hard problems such as TSP.
+- GfG fractional answer for values 60/100/120, weights 10/20/30, W = 50 → **240**; 0/1 answer → **220**.
+
+### How to answer the previous questions
+- **"Does greedy always achieve optimal? When does it?"** → No (coin {18,10,1} example); optimal when greedy-choice property + optimal substructure hold (fractional knapsack, activity selection, MST, Huffman).
+- **"Greedy algorithm উদাহরণসহ ব্যাখ্যা"** → definition + 5 steps + one full example (fractional knapsack 240 or activity selection 4).
+- **"Greedy কাকে বলে? দুটি সমস্যা"** → definition; fractional knapsack and activity selection (each with its greedy rule).
+- **Knapsack table questions (passport office)** → compute ratios, sort, fill, show the fill table (answers 16/81 and order 4-3-1-2-5; or 56 with capacity 10).
+- **BPDB customers [start, end] / jobs with start + duration / activities s[], f[]** → activity selection: (finish = start + duration), sort by finish, pick if start ≥ last finish; O(n log n); give the trace table.
+- **"Difference between greedy cost and optimal cost"** → fractional: 0; 0/1 knapsack example: 220 − 160 = 60 (or coin example: 1 coin).
+
+*Source (GfG): introduction-to-greedy-algorithm-data-structures-and-algorithm-tutorials, fractional-knapsack-problem, activity-selection-problem-greedy-algo-1 — https://www.geeksforgeeks.org/dsa/introduction-to-greedy-algorithm-data-structures-and-algorithm-tutorials/. The table-based knapsack answers, the customer/job mapping and pseudocode are my working (not from GfG).* Additional GfG pages: https://www.geeksforgeeks.org/dsa/fractional-knapsack-problem/ (second example, "highest value first" failure, code), https://www.geeksforgeeks.org/dsa/activity-selection-problem-greedy-algo-1/ (approach table, strict start > finish test, min-heap approach). The C knapsack code, the jobs example, the exchange-argument line and the greedy-problems time table are (not from GfG).
 
 **Previous Written questions:**
 - **(b) Does greedy algorithm always achieve optimal solution? If not, when does greedy approach achieve optimal solution?** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 485 (ET: N/A)]*
