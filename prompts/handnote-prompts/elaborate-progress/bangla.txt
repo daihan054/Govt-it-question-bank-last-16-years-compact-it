@@ -1,1 +1,6 @@
 # bangla — 35 topics. One line per finished topic: done <topic#> <heading>
+done 1 সমার্থক, বিপরীত শব্দ ও শব্দার্থ (24, 10)
+done 2 রচনা / প্রবন্ধ / Focus Writing (0, 29)
+done 3 অনুবাদ ও পারিভাষিক শব্দ (Translation) (4, 22)
+done 4 সন্ধি ও সন্ধি বিচ্ছেদ (17, 5)
+done 5 সমাস (17, 5)
