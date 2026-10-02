@@ -1956,13 +1956,22 @@ A truth table with `2^n` rows settles any propositional question; quantifiers ar
 
 ## Indices, Surds & Logarithms (7, 3)
 
+### What this topic is about
+- **Index / power / exponent (সূচক):** `a^n` means a multiplied by itself n times. `2^5 = 2 × 2 × 2 × 2 × 2 = 32`. Here `a` = **base**, `n` = **index / exponent**.
+- **Surd (করণী):** a root that cannot be written as an exact fraction, e.g. `sqrt2`, `sqrt3`, `cube-root 5`. `sqrt4 = 2` is not a surd.
+- **Logarithm (লগারিদম):** the reverse of a power. `log_2 32 = 5` because `2^5 = 32`. It answers: "to what power must I raise the base to get this number?"
+- Real-life analogy: a power asks "if I double money 5 times, how much do I get?" A log asks "how many doublings did it take to reach 32 times?"
+
 ### Laws of indices
 ```
    a^m x a^n = a^(m+n)          a^m / a^n = a^(m-n)
    (a^m)^n   = a^(mn)           (ab)^n = a^n b^n
+   (a/b)^n   = a^n / b^n
    a^0 = 1  (a not 0)           a^(-n) = 1 / a^n
    a^(1/n) = nth root of a      a^(m/n) = (nth root of a)^m
+   If a^x = a^y (a > 0, a ≠ 1) then x = y
 ```
+Symbols: `a, b` = bases (non-zero), `m, n` = indices (any real numbers).
 
 **Example.** `3^20 + 3^20 + 3^20 = 3 × 3^20 = 3^21`.
 **Example.** `2^30 + 2^30 + 2^30 + 2^30 = 4 × 2^30 = 2^2 × 2^30 = 2^32`.
@@ -1971,18 +1980,29 @@ A truth table with `2^n` rows settles any propositional question; quantifiers ar
 **Example.** `32^(x+y) = 16^(x+y)`.
 ```
    2^(5(x+y)) = 2^(4(x+y))
-   5(x+y) = 4(x+y)  ->  x + y = 0
+   5(x+y) = 4(x+y)  ->  x + y = 0   ->  x = -y
 ```
+(Any power is 1 only when the index is 0, because 32 ≠ 16.)
+
+**Example (solve for x).** `2^(x+3) = 32`.
+```
+   32 = 2^5   ->   x + 3 = 5   ->   x = 2
+```
+**Example (fractional index).** `27^(2/3) = (cube-root 27)^2 = 3^2 = 9`; `16^(-3/4) = 1/(fourth-root 16)^3 = 1/8`.
+
 **Example.** `M^0 + cube-root(8) + log_5(125) + (0100)^2 + 5`
 ```
    = 1 + 2 + 3 + 10000 + 5 = 10011
 ```
+(If `0100` is read as a **binary** number = 4, then `(0100)^2 = 16` and the total is `1 + 2 + 3 + 16 + 5 = 27` (verify which reading the paper meant). In normal decimal, a leading 0 does nothing, so 100² = 10000.)
 
 ### Surds (মূলদ–অমূলদ)
 ```
-   sqrt(a) x sqrt(b) = sqrt(ab)
+   sqrt(a) x sqrt(b) = sqrt(ab)          (a, b >= 0)
    sqrt(a) / sqrt(b) = sqrt(a/b)
    (sqrt a)^2 = a
+   m sqrt a + n sqrt a = (m + n) sqrt a  (only LIKE surds add)
+   sqrt(a^2 b) = a sqrt b                e.g. sqrt12 = 2 sqrt3, sqrt50 = 5 sqrt2
 ```
 **Rationalising the denominator** — multiply top and bottom by the conjugate:
 ```
@@ -1990,16 +2010,21 @@ A truth table with `2^n` rows settles any propositional question; quantifiers ar
    (2 + sqrt3)/(2 - sqrt3) x (2 + sqrt3)/(2 + sqrt3)
      = (2 + sqrt3)^2 / (4 - 3) = 7 + 4sqrt3
 ```
+Why it works: `(x + y)(x − y) = x² − y²`, and squaring removes the root.
 
 **Example.** `4(√6+√2)/(√6−√2) − (2+√3)/(2−√3)`.
 ```
-   First term : multiply by (sqrt6 + sqrt2)/(sqrt6 + sqrt2)
-      = 4 (sqrt6 + sqrt2)^2 / (6 - 2) = (8 + 4sqrt12)/4 x ...
-      (sqrt6+sqrt2)^2 = 8 + 4sqrt3 ,  denominator = 4
-      = 4(8 + 4sqrt3)/4 = 8 + 4sqrt3
+   First term : multiply top and bottom by (sqrt6 + sqrt2)
+      numerator   (sqrt6+sqrt2)^2 = 6 + 2 + 2sqrt12 = 8 + 4sqrt3
+      denominator (sqrt6)^2 - (sqrt2)^2 = 6 - 2 = 4
+      first term = 4 × (8 + 4sqrt3)/4 = 8 + 4sqrt3
    Second term = 7 + 4sqrt3
    Difference  = (8 + 4sqrt3) - (7 + 4sqrt3) = 1
 ```
+
+**Square root of a surd expression.** `sqrt(7 + 4sqrt3)`: find two numbers with sum 7 and product 12 (because `4sqrt3 = 2sqrt12`) → 4 and 3 → `sqrt4 + sqrt3 = 2 + sqrt3`.
+
+**Comparing surds.** Which is bigger, `cube-root 4` or `sqrt 3`? Raise both to the LCM power 6: `4^2 = 16` vs `3^3 = 27` → `sqrt3` is bigger.
 
 **Square roots of negatives.** `sqrt(-4) = 2i`, so
 ```
@@ -2009,15 +2034,20 @@ A truth table with `2^n` rows settles any propositional question; quantifiers ar
 
 ### Logarithms
 ```
-   log_a(x) = y   means   a^y = x
+   log_a(x) = y   means   a^y = x        (a > 0, a ≠ 1, x > 0)
 
    log(mn)    = log m + log n
    log(m/n)   = log m - log n
    log(m^k)   = k log m
    log_a(a)   = 1        log_a(1) = 0
+   a^(log_a x) = x
    Base change : log_a(x) = log_b(x) / log_b(a)
    log_a(x)   = 1 / log_x(a)
+   log_(a^k)(x) = (1/k) log_a(x)
 ```
+Symbols: `a` = base; `x` = the number; `log` with no base = base 10 (common log); `ln` = base e ≈ 2.718 (natural log).
+
+**Handy values:** `log 2 ≈ 0.3010`, `log 3 ≈ 0.4771`, `log 5 ≈ 0.6990`, `log 10 = 1`, `log 1 = 0`, `log 2 + log 5 = 1`.
 
 **Example.** `log_3(1/81)`.
 ```
@@ -2033,6 +2063,11 @@ A truth table with `2^n` rows settles any propositional question; quantifiers ar
    x = 4^12 = 2^24
    log_2(x/4) = log_2(2^24 / 2^2) = log_2(2^22) = 22
 ```
+**Example (reversed fraction).** Same data, find `log_2 (4/x)`:
+```
+   log_2(4/x) = log_2(2^2 / 2^24) = log_2(2^-22) = -22
+```
+**Number of digits using log.** Digits in `2^100` = `floor(100 × 0.3010) + 1 = 30 + 1 = 31`.
 
 ```mermaid
 flowchart LR
@@ -2043,11 +2078,46 @@ flowchart LR
 ```
 Getting every term onto a common base is the single move that solves nearly all of these.
 
+### Comparison: index vs log
+| Point | Index form | Log form |
+|---|---|---|
+| Statement | `2^5 = 32` | `log_2 32 = 5` |
+| Multiply numbers | add indices | add logs |
+| Divide numbers | subtract indices | subtract logs |
+| Power of power | multiply indices | bring index to the front |
+
 ### Common mistakes
 - `log(m + n) = log m + log n` — **wrong**. The rule is for a product, not a sum.
 - `a^m + a^n = a^(m+n)` — wrong. Addition is not multiplication.
 - Applying `sqrt(a)·sqrt(b) = sqrt(ab)` to negative numbers.
 - Forgetting that `a^0 = 1` for any non-zero `a`, including a whole bracket raised to 0.
+- Writing `sqrt2 + sqrt3 = sqrt5` (unlike surds do not add).
+- Mixing `log_2(x/4)` and `log_2(4/x)` — they differ only in sign.
+- Taking log of 0 or a negative number (undefined).
+
+### Common exam traps & quick MCQ facts
+- `a^0 = 1`; `0^0` is undefined.
+- `k` copies of `a^n` = `k·a^n`; `3 · 3^20 = 3^21`, `4 · 2^30 = 2^32`.
+- `sqrt(-4) × sqrt(-4) = -4`, not 4. `i^2 = -1`.
+- `log_a 1 = 0`, `log_a a = 1`.
+- `log 2 + log 5 = log 10 = 1`.
+- `log_3(1/81) = -4`; `log_5 125 = 3`; `log_2 1024 = 10`.
+- Conjugate of `a + sqrt b` is `a − sqrt b`.
+- `(2 + sqrt3)(2 − sqrt3) = 1`, so they are reciprocals.
+- `sqrt(7 + 4sqrt3) = 2 + sqrt3`.
+- `log_4 x = 12` → `x = 2^24`.
+
+### How to answer the previous questions
+- **3^20 + 3^20 + 3^20:** **3^21**.
+- **32^(x+y) = 16^(x+y), value of x:** `x + y = 0` → **x = −y** (if y is 0 then x = 0).
+- **√−4 × √−4:** `2i × 2i` = **−4**.
+- **log₄x = 12 → log₂(4/x):** **−22**.
+- **2^30 + 2^30 + 2^30 + 2^30:** **2^32**.
+- **log₄x = 12 → log₂(x/4):** **22**.
+- **log 2 = a, log 5 = b → log 50:** **a + 2b** (= 2 − a).
+- **4(√6+√2)/(√6−√2) − (2+√3)/(2−√3):** **1**.
+- **log₃(1/81):** **−4**.
+- **M⁰ + ∛8 + log₅125 + (0100)² + 5:** decimal reading **10011**; binary reading 27 (verify).
 
 *Source: own knowledge*
 
@@ -2067,6 +2137,14 @@ Getting every term onto a common base is the single move that solves nearly all 
 
 ## Simple & Compound Interest (5, 5)
 
+### What this topic is about
+- **Interest (সুদ / মুনাফা)** = the extra money paid for using someone else's money for some time.
+- **Principal (আসল, P)** = the money borrowed or deposited.
+- **Amount (সুদাসল / সবৃদ্ধিমূল, A)** = principal + interest.
+- **Simple interest (সরল সুদ):** interest is calculated only on the original principal, so it is the same every year.
+- **Compound interest (চক্রবৃদ্ধি সুদ):** each year's interest is added to the principal, and next year's interest is calculated on the bigger amount — "interest on interest".
+- Real-life analogy: simple interest is a fixed salary; compound interest is a salary that grows by a percentage each year.
+
 ### Simple interest
 ```
    I = P x r x t                (r as a decimal)   or   I = Pnr/100 (r as %)
@@ -2075,6 +2153,11 @@ Getting every term onto a common base is the single move that solves nearly all 
    P = principal (mula/asol),  r = rate per year,  t = time in years
 ```
 Simple interest is the **same amount every year**, because it is always worked out on the original principal.
+
+Rearranged forms (memorise):
+```
+   P = I / (r t)      r = I / (P t)      t = I / (P r)
+```
 
 **Example.** Tk 300 for 4 years plus Tk 500 for 5 years gives Tk 148 total interest at the same rate. Find the rate.
 ```
@@ -2089,13 +2172,14 @@ Simple interest is the **same amount every year**, because it is always worked o
    360 = P x 0.06 x (1/3) = 0.02 P
    P = Tk 18,000
 ```
-> If a 365-day year is used, `t = 120/365` and `P ≈ Tk 18,250`. State the convention you use.
+> If a 365-day year is used, `t = 120/365` and `P ≈ Tk 18,250`. State the convention you use. MCQ options usually contain 18,000.
 
 **Example.** A sum grows to Tk 10,000 in 5 years and Tk 12,000 in 10 years at simple interest.
 ```
    Interest for the second 5 years = 12000 - 10000 = 2000
    So interest for the first 5 years is also 2000
    Principal = 10000 - 2000 = Tk 8,000
+   Rate = 2000 / (8000 x 5) = 5% per year
 ```
 This "equal blocks" idea is the fastest way to handle two-amount simple-interest questions.
 
@@ -2104,18 +2188,28 @@ This "equal blocks" idea is the fastest way to handle two-amount simple-interest
    96 = 200 x 0.12 x t = 24t   ->   t = 4 years
 ```
 
+**Doubling under SI.** A sum doubles when I = P, i.e. `rt = 1`. At 8% it doubles in `100/8 = 12.5` years.
+
 ### Compound interest
 ```
    A  = P (1 + r)^t                  compounded yearly
    CI = A - P = P[(1 + r)^t - 1]
 
    Compounded n times a year :  A = P (1 + r/n)^(nt)
+   Half-yearly : rate r/2, periods 2t      Quarterly : rate r/4, periods 4t
 ```
+Symbols: `n` = number of compounding periods per year; other symbols as above.
+
 **Example.** P = 10,000, r = 10%, t = 3 years.
 ```
    SI = 10000 x 0.10 x 3 = Tk 3,000
    CI = 10000(1.1)^3 - 10000 = 13310 - 10000 = Tk 3,310
 ```
+Year by year: 10000 → 11000 → 12100 → 13310 (interest 1000, 1100, 1210 — it grows).
+
+**Handy powers:** `1.1^2 = 1.21`, `1.1^3 = 1.331`, `1.05^2 = 1.1025`, `1.08^2 = 1.1664`, `1.03^3 = 1.092727`, `1.2^2 = 1.44`.
+
+**Rule of 72 (approximate doubling time under CI):** years ≈ `72 / rate%`. At 8% → about 9 years.
 
 ### Difference between CI and SI
 ```
@@ -2124,8 +2218,29 @@ This "equal blocks" idea is the fastest way to handle two-amount simple-interest
 ```
 **Example.** P = 10,000, r = 10%, 2 years → difference = `10000 × 0.01 = Tk 100`. Check: `2100 − 2000 = 100`. ✓
 
+### SI vs CI — comparison
+| Point | Simple interest | Compound interest |
+|---|---|---|
+| Interest is on | original principal only | principal + earlier interest |
+| Yearly interest | same every year | grows every year |
+| Formula | `P r t` | `P[(1 + r)^t − 1]` |
+| Growth shape | straight line | curve (exponential) |
+| 1st year | equal to CI | equal to SI |
+| Used for | short loans, bank 120-day loans | savings, FDR, population |
+
 ### Mixed SI and CI
-**Example.** A father splits his property between sons A and B. A invests at 8% compound, B at 10% simple. After 2 years both amounts are equal (say each gets `x` and `y`).
+**Example (BB question).** A father divides Tk 25,000 between sons A and B. A invests at 8% compound, B at 10% simple. After 2 years B's interest is Tk 1,336 more than A's. Find A's share.
+```
+   Let A's share = x,  B's share = 25000 - x
+   A's CI (2 yrs) = x[(1.08)^2 - 1] = 0.1664 x
+   B's SI (2 yrs) = (25000 - x) × 0.10 × 2 = 0.2(25000 - x) = 5000 - 0.2x
+   (5000 - 0.2x) - 0.1664x = 1336
+   5000 - 0.3664x = 1336  ->  0.3664x = 3664  ->  x = 10,000
+   A's share = Tk 10,000, B's share = Tk 15,000
+```
+Check: A's CI = 1664, B's SI = 3000, difference 1336 ✓.
+
+**Variant (equal amounts).** If instead both final **amounts** are equal:
 ```
    x(1.08)^2 = y(1 + 0.10 x 2)
    1.1664 x = 1.2 y     ->     x/y = 1.2 / 1.1664 = 1.0288
@@ -2140,6 +2255,7 @@ Population growth uses the compound formula, with the growth rate written as a f
    P = 80,00,000 x (1.03)^3 = 80,00,000 x 1.092727 = 87,41,816 (approx)
 ```
 > This counts births only. If a death rate is also given, use the **net** rate (births − deaths).
+Decrease (depreciation) uses `(1 − r)^t`: a machine worth Tk 1,00,000 losing 10% a year is worth `1,00,000 × 0.9^2 = 81,000` after 2 years.
 
 ### Splitting a loan at two rates
 **Example.** A person borrows at 4% and at 6%; total loan `L` and total interest `I` are given.
@@ -2147,6 +2263,11 @@ Population growth uses the compound formula, with the growth rate written as a f
    Let the 4% part be x, so the 6% part is (L - x).
    0.04x + 0.06(L - x) = I
    -0.02x = I - 0.06L    ->    x = (0.06L - I) / 0.02
+```
+Numeric example: L = Tk 10,000, yearly interest I = Tk 520.
+```
+   x = (600 - 520) / 0.02 = 4,000 at 4%   ->   6,000 at 6%
+   Check: 160 + 360 = 520 ✓
 ```
 This single equation solves every "two rates, one total" question.
 
@@ -2162,9 +2283,33 @@ Deciding simple vs compound first is the only real decision in these questions.
 
 ### Common mistakes
 - Using `r = 6` instead of `r = 0.06` in the formula (or mixing the two forms).
-- Forgetting to convert days or months into **years**.
+- Forgetting to convert days or months into **years** (120 days = 1/3 year with 360 days; 8 months = 2/3 year).
 - Reporting the amount `A` when the question asked for the interest `I`, or the reverse.
 - Using the yearly formula when interest compounds half-yearly — then `r` halves and `t` doubles.
+- Reading "profit received" as the final amount.
+- Applying CI to population but forgetting to subtract the death rate when given.
+
+### Common exam traps & quick MCQ facts
+- For 1 year (yearly compounding) CI = SI.
+- CI − SI for 2 years = `P r²`.
+- SI doubles a sum when `r × t = 100` (in %).
+- Rule of 72 for CI doubling time.
+- `1.08² = 1.1664`, `1.1³ = 1.331`, `1.03³ ≈ 1.0927`.
+- Equal-gap amounts under SI → each gap is the same interest.
+- 120 days at 6% → factor 0.02 (360-day year).
+- Population growth and depreciation use the CI formula with `+r` or `−r`.
+- Interest "per annum" (p.a.) = per year.
+- Half-yearly compounding always gives a bit more than yearly.
+
+### How to answer the previous questions
+- **৮০ লক্ষ জনসংখ্যা, প্রতি হাজারে ৩০ জন জন্ম, ৩ বছর পর:** `80,00,000 × 1.03³` ≈ **87,41,816**.
+- **120 days, Tk 360 interest at 6%:** **Tk 18,000** (360-day year).
+- **৫ বছরে ১০,০০০ ও ১০ বছরে ১২,০০০ (সরল সুদ):** আসল **Tk 8,000** (rate 5%).
+- **১২% হারে ২০০ টাকার মুনাফা ৯৬ টাকা:** **4 years**.
+- **৪% ও ৬% দুটি ঋণ, মোট ঋণ ও মোট সুদ দেওয়া:** `x = (0.06L − I)/0.02` at 4%, rest at 6%.
+- **"Interest related" (unknown):** decide SI or CI, write the formula, solve for the unknown.
+- **Father's Tk 25,000, A 8% CI, B 10% SI, B's profit 1336 more:** A's share **Tk 10,000**.
+- **৩০০ টাকার ৪ বছর + ৫০০ টাকার ৫ বছর সুদ = ১৪৮:** **4%**.
 
 *Source: own knowledge*
 
@@ -2184,14 +2329,27 @@ Deciding simple vs compound first is the only real decision in these questions.
 
 ## Number Series, Sequences & Progressions (7, 3)
 
-### Arithmetic progression (AP)
+### What this topic is about
+- A **sequence (অনুক্রম)** is a list of numbers that follow a rule: 2, 4, 6, 8, ...
+- A **series (ধারা)** is the **sum** of a sequence: 2 + 4 + 6 + 8 + ...
+- A **progression** is a sequence with a simple fixed rule: add the same number (AP) or multiply by the same number (GP).
+- Real-life analogy: saving Tk 100 more every month (100, 200, 300, ...) is an AP; a bacteria colony doubling every hour (1, 2, 4, 8, ...) is a GP.
+
+### Arithmetic progression (AP / সমান্তর ধারা)
 A sequence where each term is the previous one plus a fixed **common difference** `d`.
 ```
    nth term :  a_n = a + (n - 1)d
    Sum      :  S_n = (n/2)[ 2a + (n - 1)d ]
             :  S_n = (n/2)(first + last)
    Number of terms : n = (last - first)/d + 1
+   d = (any term) - (term before it)
 ```
+Symbols: `a` = first term, `d` = common difference, `n` = **position / number of terms**, `a_n` = nth term, `S_n` = sum of the first n terms.
+
+**Useful AP facts**
+- Middle term of three numbers in AP: `b = (a + c)/2` (arithmetic mean).
+- Three numbers in AP: take them as `a − d, a, a + d` (sum = 3a).
+- Average of an AP = (first + last)/2.
 
 **Example.** In 5, 8, 11, 14, … which term is 383?
 ```
@@ -2208,6 +2366,9 @@ A sequence where each term is the previous one plus a fixed **common difference*
    -144 = (n/2)[18 + (n-1)(-2)] = (n/2)(20 - 2n) = n(10 - n)
    n^2 - 10n - 144 = 0  ->  (n - 18)(n + 8) = 0  ->  n = 18
 ```
+(n = −8 is rejected because the number of terms cannot be negative.)
+
+**Example (find the 20th term).** 3, 7, 11, ... → `a_20 = 3 + 19 × 4 = 79`.
 
 ### Standard sums (memorise)
 ```
@@ -2217,9 +2378,12 @@ A sequence where each term is the previous one plus a fixed **common difference*
    1^2 + 2^2 + ... + n^2        = n(n+1)(2n+1) / 6
    1^3 + 2^3 + ... + n^3        = [ n(n+1)/2 ]^2
 ```
-**Example.** Sum of the first `n` odd natural numbers = **n²**. (1=1, 1+3=4, 1+3+5=9 …)
+**Example.** Sum of the first `n` odd natural numbers = **n²**. (1=1, 1+3=4, 1+3+5=9 …) In Bangla: প্রথম n (বা ক) সংখ্যক বিজোড় স্বাভাবিক সংখ্যার সমষ্টি = **n²** (বা ক²).
+Proof by AP: `a = 1`, `d = 2`, `S = (n/2)[2 + (n−1)2] = (n/2)(2n) = n²`.
+
 **Example.** `1 + 2 + … + 30 = 30 × 31 / 2 = 465`.
 **Example.** `1² + 2² + … + 7² = 7 × 8 × 15 / 6 = 140`.
+**Example.** `1³ + 2³ + ... + 5³ = (5 × 6/2)² = 15² = 225`.
 **Example.** Six family members pay their membership numbers 1 to 6 → `6 × 7 / 2 = 21`.
 
 **Example.** `99 + 98 + 97 + … + 40`.
@@ -2228,18 +2392,35 @@ A sequence where each term is the previous one plus a fixed **common difference*
    Or: n = 99 - 40 + 1 = 60 terms, S = (60/2)(99 + 40) = 30 x 139 = 4170
 ```
 
-### Geometric progression (GP)
+### Geometric progression (GP / গুণোত্তর ধারা)
 Each term is the previous one **multiplied** by a fixed ratio `r`.
 ```
    nth term : a_n = a r^(n-1)
    Sum      : S_n = a(r^n - 1)/(r - 1)   for r != 1
    Infinite sum (|r| < 1) : S = a / (1 - r)
+   Geometric mean of a and c : b = sqrt(ac)
 ```
+Symbols: `a` = first term, `r` = common ratio = (any term) ÷ (term before it).
+
+**Example.** 3, 6, 12, ... → 8th term = `3 × 2^7 = 384`; sum of 8 terms = `3(2^8 − 1)/(2 − 1) = 765`.
+**Example (infinite).** `1 + 1/2 + 1/4 + ... = 1/(1 − 1/2) = 2`.
+**Example (recurring decimal).** `0.333... = 3/10 + 3/100 + ... = (3/10)/(1 − 1/10) = 1/3`.
+
+### AP vs GP — comparison
+| Point | AP | GP |
+|---|---|---|
+| Rule | add `d` | multiply by `r` |
+| nth term | `a + (n−1)d` | `a r^(n−1)` |
+| Sum | `(n/2)(first + last)` | `a(r^n − 1)/(r − 1)` |
+| Mean of neighbours | arithmetic mean `(a+c)/2` | geometric mean `sqrt(ac)` |
+| Example | 2, 5, 8, 11 | 2, 6, 18, 54 |
+| Grows | linearly | exponentially |
 
 ### The "trees along a road" pattern
 Objects planted at equal gaps along a line:
 ```
-   number of gaps = number of objects - 1
+   number of gaps = number of objects - 1     (open line, both ends planted)
+   number of gaps = number of objects         (closed loop, e.g. around a field)
 ```
 **Example.** 201 trees on a 2 km road → 200 gaps → gap = `2000/200 = 10 m`.
 On a 50 km road with the same gap: `50000/10 = 5000` gaps → **5001 trees**.
@@ -2253,6 +2434,16 @@ On a 50 km road with the same gap: `50000/10 = 5000` gaps → **5001 trees**.
    3. Second differences constant -> quadratic (n^2 type)
    4. Check for squares, cubes, primes, alternate patterns
 ```
+Common "missing number" patterns:
+| Series | Rule | Next |
+|---|---|---|
+| 2, 6, 12, 20, 30 | `n(n+1)` | 42 |
+| 1, 4, 9, 16, 25 | squares | 36 |
+| 1, 8, 27, 64 | cubes | 125 |
+| 2, 3, 5, 7, 11 | primes | 13 |
+| 1, 1, 2, 3, 5, 8 | Fibonacci (add last two) | 13 |
+| 3, 5, 9, 17, 33 | `×2 − 1` | 65 |
+| 1, 3, 2, 6, 3, 9 | two series alternate | 4 |
 
 ```mermaid
 flowchart LR
@@ -2269,6 +2460,30 @@ Differences first, ratios second — that order identifies almost every exam ser
 - Counting objects instead of gaps in "trees / poles / fence" problems.
 - Forgetting `+1` in `n = (last − first)/d + 1`.
 - Using the AP sum formula on a GP.
+- Sign error when `d` is negative (9, 7, 5 → d = −2).
+- Forgetting that "first n odd numbers" sum to n², not `n(n+1)/2`.
+
+### Common exam traps & quick MCQ facts
+- Sum 1..n = `n(n+1)/2`; 1..30 = 465; 1..100 = 5050.
+- Sum of first n odd numbers = `n²`; first n even = `n(n+1)`.
+- Sum of squares 1..7 = 140; 1..10 = 385.
+- Sum of cubes = (sum of numbers)².
+- Number of terms = `(last − first)/d + 1`.
+- Infinite GP converges only if `|r| < 1`.
+- 201 trees → 200 gaps.
+- AM ≥ GM for positive numbers.
+- In an AP, the sum of terms equidistant from both ends is constant.
+
+### How to answer the previous questions
+- **প্রথম n (বা ক) সংখ্যক বিজোড় স্বাভাবিক সংখ্যার সমষ্টি:** **n²** (ক²).
+- **১ থেকে ৩০ পর্যন্ত যোগফল:** **465**.
+- **1² + 2² + ... + 7²:** **140**.
+- **201 trees on 2 km → trees on 50 km:** gap 10 m → **5001 trees**.
+- **5 + 8 + 11 + 14 ... which term is 383:** **127th**.
+- **Six members pay 1 to 6:** **21**.
+- **Number of terms in 5, 8, ..., 50:** **16**.
+- **9 + 7 + 5 + ... = −144, n:** **18**.
+- **৯৯ + ৯৮ + ... + ৪০:** **4170**.
 
 *Source: own knowledge*
 
@@ -2288,6 +2503,12 @@ Differences first, ratios second — that order identifies almost every exam ser
 
 ## Speed, Time, Distance, Trains & Boats (6, 4)
 
+### What this topic is about
+- **Speed (গতিবেগ)** tells how fast something moves = distance covered per unit time.
+- **Distance (দূরত্ব)** = how far; **time (সময়)** = how long.
+- Special versions of the same idea: **trains** (the train itself has length), **boats** (the river current helps or fights), **relative speed** (two moving objects).
+- Real-life analogy: a bus at 60 km/h covers 60 km in 1 hour, 30 km in half an hour. Double the time → double the distance.
+
 ### The base formula
 ```
    Distance = Speed x Time        Speed = Distance / Time       Time = Distance / Speed
@@ -2295,6 +2516,14 @@ Differences first, ratios second — that order identifies almost every exam ser
    km/h  ->  m/s  :  multiply by 5/18
    m/s   ->  km/h :  multiply by 18/5
 ```
+Why 5/18: 1 km/h = 1000 m / 3600 s = 5/18 m/s.
+
+**Quick conversions:** 18 km/h = 5 m/s, 36 km/h = 10 m/s, 45 km/h = 12.5 m/s, 54 km/h = 15 m/s, 72 km/h = 20 m/s, 90 km/h = 25 m/s.
+
+**Proportion facts (use them to skip algebra):**
+- Same time → distance ∝ speed.
+- Same distance → time ∝ 1/speed (speed ratio 3:4 → time ratio 4:3).
+- Same speed → distance ∝ time.
 
 ### Average speed
 ```
@@ -2310,12 +2539,14 @@ Differences first, ratios second — that order identifies almost every exam ser
    Time out = 300/100 = 3 h   ->   time back = 2 h
    Return speed = 300/2 = 150 km/h
 ```
+Check with the formula: `2·100·150/250 = 120` ✓.
 
 ### Trains
 A train must cover its **own length** as well as the object's length.
 ```
-   Passing a pole / man         : distance = length of train
-   Passing a platform or bridge : distance = train + platform
+   Passing a pole / man / signal post : distance = length of train
+   Passing a platform, bridge, tunnel : distance = train + platform
+   Two trains passing each other      : distance = L1 + L2, speed = relative speed
 ```
 **Example.** Train 170 m long at 63 km/h crosses a bridge in 30 s.
 ```
@@ -2328,17 +2559,25 @@ A train must cover its **own length** as well as the object's length.
    45 km/h = 12.5 m/s ,  distance = 220 + 260 = 480 m
    Time = 480 / 12.5 = 38.4 s
 ```
+**Example (two trains).** Trains of 100 m and 150 m run in opposite directions at 40 and 50 km/h.
+```
+   Relative speed = 90 km/h = 25 m/s,  distance = 250 m
+   Time to cross each other = 250/25 = 10 s
+```
 
 ### Relative speed
 ```
    Same direction     : relative speed = u - v
    Opposite direction : relative speed = u + v
+   Time to meet       = gap / relative speed
 ```
 **Example.** Two trucks 300 km apart move towards each other; A does 50 km/h and B does 50 km/h (equal speeds).
 ```
    Relative speed = 100 km/h   ->   time = 300/100 = 3 hours
 ```
-> If only A's speed is given, the question is incomplete — say so and state the formula `t = 300/(50 + v)`.
+> If only A's speed is given, the question is incomplete — say so and state the formula `t = 300/(50 + v)`. "Constant speed" for both with equal speeds is the usual intended reading → **3 hours** (verify the options).
+
+**Example (chase).** A thief runs at 8 km/h; a police officer starts 1 km behind at 10 km/h. Time to catch = `1/(10 − 8) = 0.5 h`.
 
 ### Boats and streams
 ```
@@ -2348,10 +2587,17 @@ A train must cover its **own length** as well as the object's length.
    Boat speed in still water : b = (D + U)/2
    Stream speed              : s = (D - U)/2
 ```
+Symbols: `b` = speed of boat in still water, `s` = speed of stream (current), `D` = downstream speed, `U` = upstream speed.
+
 **Example.** A man rows at 5 km/h in still water and 3.5 km/h against the current.
 ```
    s = 5 - 3.5 = 1.5 km/h
    Downstream = 5 + 1.5 = 6.5 km/h
+```
+**Example.** 24 km upstream in 6 h, downstream in 4 h.
+```
+   U = 24/6 = 4 km/h,  D = 24/4 = 6 km/h
+   s = (6 - 4)/2 = 1 km/h,  b = 5 km/h
 ```
 **Example.** Boat covers 143 km upstream in 13 h and downstream in 11 h.
 ```
@@ -2368,14 +2614,31 @@ A train must cover its **own length** as well as the object's length.
 ```
    15/(b - s) + 22/(b + s) = 5
 ```
-A second condition is needed for a unique answer — if the paper gives only this, state the equation and any assumption you make.
+A second condition is needed for a unique answer — if the paper gives only this, state the equation and any assumption you make. This is half of the classic question "30 km up + 44 km down in 10 h; 40 km up + 55 km down in 13 h", whose answer is `U = 5`, `D = 11` → `b = 8`, **s = 3 km/h**. Check: `15/5 + 22/11 = 3 + 2 = 5` ✓ (verify the missing second condition).
+
+Solving the two-equation version: let `p = 1/U`, `q = 1/D`.
+```
+   30p + 44q = 10
+   40p + 55q = 13
+   Multiply 1st by 4, 2nd by 3:  120p + 176q = 40 ; 120p + 165q = 39
+   Subtract: 11q = 1 -> q = 1/11 -> D = 11
+   30p = 10 - 4 = 6 -> p = 1/5 -> U = 5
+```
 
 ### Late departure problems
-**Example.** A plane starts 30 minutes late for a 1500 km trip and must still arrive on time by raising its speed by `x` km/h.
+**Example.** A plane starts 30 minutes late for a 1500 km trip and must still arrive on time by raising its speed by 250 km/h.
 ```
-   1500/v - 1500/(v + x) = 1/2
+   Let usual speed = v.
+   1500/v - 1500/(v + 250) = 1/2
+   1500 × 250 × 2 = v(v + 250)
+   v^2 + 250v - 750000 = 0
+   (v + 1000)(v - 750) = 0  ->  v = 750 km/h
 ```
-Solve this single equation for whichever quantity is unknown.
+Usual (scheduled) speed = **750 km/h**; speed actually flown during the journey = 750 + 250 = **1000 km/h**. Read which one the question asks. Check: 1500/750 = 2 h, 1500/1000 = 1.5 h, difference 0.5 h ✓.
+
+### Circular track
+- Two runners on a circular track of length L, speeds u and v.
+- Same direction: they meet every `L/(u − v)`; opposite direction: every `L/(u + v)`.
 
 ```mermaid
 flowchart LR
@@ -2388,11 +2651,45 @@ flowchart LR
 ```
 Convert units first, then pick the right distance — that is where most marks are lost.
 
+### Comparison of situations
+| Situation | Distance to use | Speed to use |
+|---|---|---|
+| Train passes pole | train length | train speed |
+| Train passes platform | train + platform | train speed |
+| Two trains, opposite | sum of lengths | `u + v` |
+| Two trains, same direction | sum of lengths | `u − v` |
+| Boat downstream | given | `b + s` |
+| Boat upstream | given | `b − s` |
+
 ### Common mistakes
 - Averaging two speeds by adding and halving (only correct when the **times** are equal).
 - Forgetting the train's own length when it crosses a bridge.
 - Mixing km/h with metres and seconds.
 - Swapping upstream and downstream.
+- Writing 30 minutes as 30 instead of 1/2 hour.
+- Giving the usual speed when the question asks the increased speed (or the reverse).
+
+### Common exam traps & quick MCQ facts
+- km/h × 5/18 = m/s; 63 km/h = 17.5 m/s; 45 km/h = 12.5 m/s.
+- Equal distances → average speed `2uv/(u+v)`.
+- Still-water speed = average of D and U; stream = half their difference.
+- Opposite directions → add speeds; same direction → subtract.
+- Train + bridge distance includes the train length.
+- If speed ratio is a:b, time ratio is b:a (same distance).
+- 100 km/h one way, 150 km/h back → average 120 km/h.
+- "Against the current" = upstream.
+
+### How to answer the previous questions
+- **Rows 5 km/h still, 3.5 km/h against current → along current:** **6.5 km/h**.
+- **300 km at 100 km/h, whole-trip average 120:** return **150 km/h**.
+- **24 km against stream in 6 h, with stream in 4 h → stream speed:** **1 km/h**.
+- **170 m train at 63 km/h passes bridge in 30 s:** bridge **355 m**.
+- **Trucks 300 km apart, 50 km/h each, towards each other:** **3 hours** (formula `300/(50 + v)` if B's speed differs).
+- **220 m train at 45 km/h through 260 m tunnel:** **38.4 s**.
+- **15 km up + 22 km down in 5 h → stream speed:** equation `15/(b−s) + 22/(b+s) = 5`; with the classic second condition → **3 km/h** (verify).
+- **143 km up in 13 h, down in 11 h → still water speed:** **12 km/h**.
+- **Plane 30 min late, 1500 km, speed +250:** usual **750 km/h**, actual flight **1000 km/h**.
+- **নৌকা ১৫, স্রোত ৫, ৩০ কিমি গিয়ে ফিরে আসা:** **4.5 ঘণ্টা**.
 
 *Source: own knowledge*
 
