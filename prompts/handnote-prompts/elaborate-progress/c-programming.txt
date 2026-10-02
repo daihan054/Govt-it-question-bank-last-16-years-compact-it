@@ -1,1 +1,5 @@
 # c-programming — 22 topics. One line per finished topic: done <topic#> <heading>
+done 1 Loops & Control Statements (for, while, do-while, if-else, switch, break/continue) (22, 110)
+done 2 Output Tracing & Control Flow (36, 57)
+done 3 Operators, Data Types, Precedence & Type Conversion (44, 32)
+done 4 Arrays & Multidimensional Arrays (1D, 2D matrices) (9, 49)

@@ -36,7 +36,9 @@ Source: `all-previous-year-answer/written-answers/c-programming.md` and `all-pre
 
 ### Why loops exist
 - A **loop** repeats a block of code while a condition stays true, so we do not write the same statement again and again.
-- C gives three loops: **for**, **while**, **do-while**. It also gives **if-else** and **switch** to choose between paths.
+- Real-life analogy: a teacher calls roll numbers 1 to 60. She does not write 60 separate instructions; she says "call the next number until 60 is reached". That is a loop.
+- C gives three loops: **for**, **while**, **do-while**. It also gives **if-else** and **switch** to choose between paths, and **break / continue / goto** to change the normal flow.
+- Loops + decisions are the base of **structured programming** (sequence, selection, iteration). Iteration = repetition = looping.
 
 ```mermaid
 flowchart TD
@@ -48,39 +50,158 @@ flowchart TD
 ```
 The diagram splits loops by *when* the condition is checked, plus the two jump statements that change loop flow.
 
+### Control statements at a glance
+| Group | Statements | Job |
+|---|---|---|
+| Selection (decision) | `if`, `if-else`, `else if` ladder, nested `if`, `switch`, `?:` | Choose one path |
+| Iteration (loop) | `for`, `while`, `do-while` | Repeat a block |
+| Jump | `break`, `continue`, `goto`, `return` | Jump out / skip / go to a label |
+
 ### for loop
 - **Entry-controlled**: the condition is checked **before** the body runs.
 - Syntax: `for (initialization; condition; update) { body }`.
 - Parts: **initialization** (runs once), **condition** (checked every round), **update** (runs after each round).
 - Example: `for (i = 1; i <= 5; i++) printf("%d ", i);` → prints `1 2 3 4 5`.
 
+**How a for loop runs (step by step):**
+1. Initialization runs **once** (`i = 1`).
+2. Condition is tested (`i <= 5`). If false → leave the loop.
+3. Body runs.
+4. Update runs (`i++`).
+5. Go back to step 2.
+
+```
+   init
+    |
+    v
+ +-> condition --false--> exit
+ |      | true
+ |      v
+ |     body
+ |      |
+ +---- update
+```
+
+- All three parts are **optional**: `for(;;)` is legal and is an infinite loop (the empty condition is treated as true).
+- Several variables are allowed with the comma operator: `for (i = 0, j = 10; i < j; i++, j--)`.
+- A semicolon right after the header makes an **empty body**: `for(i=0;i<5;i++);` runs 5 times doing nothing, then the next line runs once (classic trap).
+- Invalid forms (MCQ "which for loop is invalid?"): using commas instead of semicolons (`for(i=0, i<5, i++)`), or only one semicolon (`for(i=0; i<5)`). The header must always have **exactly two semicolons**.
+
 ### while loop
 - Also **entry-controlled**. Initialization and update are written separately, outside the loop.
 - Syntax: `while (condition) { body }`.
-- Good when the number of repeats is not known in advance (e.g. read until a special input).
+- Good when the number of repeats is not known in advance (e.g. read until a special input, or until a number becomes 0 while extracting digits).
+
+```c
+#include <stdio.h>
+int main() {
+    int i = 0;
+    while (i <= 5) {      /* condition checked first */
+        printf("%d ", i + 1);
+        i++;              /* update, written by us   */
+    }
+    return 0;
+}
+```
+Output: `1 2 3 4 5 6` (i goes 0..5, that is 6 rounds; `i+1` is printed).
 
 ### do-while loop
-- **Exit-controlled**: the condition is checked **after** the body runs, so the body always runs **at least once**.
-- Syntax: `do { body } while (condition);`
-- Classic use: menu-driven programs, where the menu must show at least one time.
+- **Exit-controlled** (post-tested): the condition is checked **after** the body runs, so the body always runs **at least once**.
+- Syntax: `do { body } while (condition);` — note the **semicolon** after `while(...)`.
+- Classic use: menu-driven programs, where the menu must show at least one time; input validation ("ask again until the input is valid").
+
+```c
+#include <stdio.h>
+#include <stdbool.h>
+int main() {
+    bool c = false;
+    do {
+        printf("This is loop body.");
+    } while (c);      /* false, but body already ran once */
+    return 0;
+}
+```
+Output: `This is loop body.` — printed once even though the condition is false.
 
 ### for vs while vs do-while
 | Point | for | while | do-while |
 |---|---|---|---|
 | Condition checked | Before | Before | After |
+| Type | Entry-controlled / pre-test | Entry-controlled / pre-test | Exit-controlled / post-test |
 | Runs at least once? | No | No | **Yes** |
+| Semicolon after condition | No | No | **Yes** `while(c);` |
+| Init / update place | Inside header | Outside | Outside |
 | Best for | Known repeat count | Unknown repeat count | Menu / validate-input style |
+
+**Converting for → while (asked as "write the equivalent while loop"):**
+```c
+/* for version */
+for (i = 1; i <= n; i++) sum += i;
+
+/* while version */
+i = 1;               /* init moves above      */
+while (i <= n) {     /* condition stays       */
+    sum += i;
+    i++;             /* update moves to end   */
+}
+```
+
+### Counting iterations (MCQ "how many times will the loop run?")
+- `for (i = a; i < b; i++)` runs **b − a** times.
+- `for (i = a; i <= b; i++)` runs **b − a + 1** times.
+- `for (i = 0; i < n; i++)` gives indexes 0..n−1; the **same range** is `for (i = n-1; i >= 0; i--)` (only order changes). `for(i=1;i<=n;i++)` gives 1..n — a different range.
+- Step of 2: `for (i = 0; i < 10; i += 2)` → 0,2,4,6,8 → 5 times.
+- Doubling: `for (i = 1; i < n; i *= 2)` → about log2(n) times.
 
 ### Nested loops
 - A loop **inside** another loop. The inner loop finishes completely for every single round of the outer loop.
+- Total rounds = outer count × inner count (for rectangle shapes). Example: outer 3, inner 2 → 6 prints.
 - Used for patterns, matrices, and multiplication-table style problems. Example: printing a number triangle uses an outer loop for rows and an inner loop for columns in that row.
+
+```c
+for (int i = 0; i < 3; i++)
+    for (int j = 0; j < 2; j++)
+        printf("i = %d, j = %d\n", i, j);
+```
+Output: `i=0,j=0`, `i=0,j=1`, `i=1,j=0`, `i=1,j=1`, `i=2,j=0`, `i=2,j=1` (6 lines).
+
+**Floyd's triangle (n = 5 rows)** — a common written question:
+```c
+int n = 5, k = 1;
+for (int i = 1; i <= n; i++) {          /* rows            */
+    for (int j = 1; j <= i; j++)        /* i numbers in row i */
+        printf("%d ", k++);
+    printf("\n");
+}
+```
+Output:
+```
+1
+2 3
+4 5 6
+7 8 9 10
+11 12 13 14 15
+```
 
 ### Infinite loops
 - A loop whose condition never becomes false: `for(;;)`, `while(1)`, `do{...}while(1)`.
 - Common **accidental** infinite loop: forgetting to update the loop variable, or using an `unsigned int` that can never go below 0 (so `while(u > 0)` after `u--` never stops at 0 the way a signed int would — it wraps around to a huge positive number instead).
+- With `int i = 0;` → `while(i = 0)` is **not** infinite (assignment gives 0 = false, body never runs), but `while(i = 1)` and `while(i == 0)` (without changing i) are infinite.
+- How to stop `for(;;)`: use **break** (or `return`, `exit()`, `goto` to a label outside).
 
 ### if-else and switch
 - **if-else** tests a condition and picks one branch; **else if** chains test several conditions in order.
+- Format:
+```c
+if (condition) {
+    /* runs when condition is true (non-zero) */
+} else {
+    /* runs when condition is false (zero)    */
+}
+```
+- In C, any **non-zero** value is true and **0** is false. So `if(-1)` is true.
+- **Nested if**: an if inside another if. A dangling `else` always matches the **nearest unmatched if**.
+- **Ternary operator** `cond ? x : y` is a short if-else. Example: `max = (a > b) ? a : b;`
 - **switch** picks one branch out of many based on **one integer/character value**:
 ```
 switch (expression) {
@@ -90,8 +211,51 @@ switch (expression) {
 }
 ```
 - **break** ends the switch after a matching case; without it, execution **falls through** into the next case(s).
-- A switch expression must be an **int or char** type — using a `float` in a switch is a compile error (a common trick question).
-- **default** runs when no case matches; it is optional.
+- A switch expression must be an **int or char** type — using a `float` in a switch is a compile error (a common trick question). Strings (`char*`) and ranges also cannot be checked.
+- **default** runs when no case matches; it is optional and can be written anywhere (usually last).
+- Case labels must be **constant** and **unique** (`case x:` with a variable is an error; duplicate `case 2:` is an error).
+
+**How switch works (GfG steps):**
+1. The switch expression is evaluated.
+2. Its value is compared with each case label.
+3. On a match, that case's code runs.
+4. If no case matches, `default` runs (if present).
+5. On `break`, control leaves the switch.
+6. Without `break`, execution continues into the following cases (fall-through).
+
+**Fall-through example:**
+```c
+int var = 2;
+switch (var) {
+    case 1: printf("Case 1\n");
+    case 2: printf("Case 2\n");
+    case 3: printf("Case 3\n");
+    case 4: printf("Case 4");
+}
+```
+Output: `Case 2`, `Case 3`, `Case 4` (starts at the match, runs everything below).
+
+**Converting if-else to switch (vowel check):**
+```c
+/* if (ch=='A' || ch=='E' || ch=='I' || ch=='O' || ch=='U') */
+switch (ch) {
+    case 'A': case 'E': case 'I': case 'O': case 'U':
+        printf("Vowel");      /* fall-through groups many labels */
+        break;
+    default:
+        printf("Consonant");
+}
+```
+
+### if-else vs switch
+| Point | if-else | switch |
+|---|---|---|
+| Tests | Any condition (`>`, `<`, `&&`, ranges, float) | Only equality with constant int/char values |
+| Data types | int, float, double, char, pointers | int, char, enum only |
+| Many fixed choices | Long ladder, harder to read | Cleaner, often faster (jump table) |
+| Fall-through | No | Yes, if `break` is missing |
+
+- **Can every if-else become a switch?** **No.** Range checks (`if (marks >= 80)`), float comparisons and compound conditions (`a > b && c < d`) cannot be written as plain case labels. But every switch **can** be written as an if-else ladder.
 
 ### break vs continue
 | Aspect | break | continue |
@@ -99,13 +263,139 @@ switch (expression) {
 | Effect | Exits the **whole** loop (or switch) immediately | Skips the rest of *this* round, jumps to the next round |
 | Works in switch? | Yes | **No** — continue only works inside a loop |
 | Works in for/while/do-while? | Yes | Yes |
+| In nested loops | Leaves only the **innermost** loop | Affects only the innermost loop |
 - Example: in a loop `for(i=0;i<5;i++)`, `break` at `i==3` gives output `0 1 2`; `continue` at `i==3` gives `0 1 2 4` (3 is skipped, loop still finishes).
+- **goto** jumps to a label: `goto skip; ... skip: printf("...");`. It works, but it makes code hard to read, so structured programming avoids it.
+- In a `for` loop, `continue` jumps to the **update** part; in `while`/`do-while`, it jumps to the **condition**.
+
+### Ready-made loop programs (most asked)
+**1. Even or odd**
+```c
+if (n % 2 == 0) printf("Even"); else printf("Odd");
+```
+**2. Leap year** — divisible by 400, or divisible by 4 but not by 100.
+```c
+if ((y % 400 == 0) || (y % 4 == 0 && y % 100 != 0)) printf("Leap year");
+else printf("Not leap year");
+```
+**3. Prime numbers from 1 to n**
+```c
+for (int num = 2; num <= n; num++) {
+    int isPrime = 1;
+    for (int d = 2; d * d <= num; d++)   /* test up to square root */
+        if (num % d == 0) { isPrime = 0; break; }
+    if (isPrime) printf("%d ", num);
+}
+```
+For n = 20 the output is `2 3 5 7 11 13 17 19`.
+
+**4. Factorial** — `long f = 1; for (i = 1; i <= n; i++) f *= i;` → 5! = 120.
+
+**5. Fibonacci (first 10 terms)**
+```c
+int a = 0, b = 1, c;
+for (int i = 1; i <= 10; i++) {
+    printf("%d ", a);
+    c = a + b; a = b; b = c;
+}
+```
+Output: `0 1 1 2 3 5 8 13 21 34`.
+
+**6. Reverse a number / sum of digits / palindrome / Armstrong** — all use the digit-peeling loop:
+```c
+int n = 1234, rev = 0, sum = 0, d;
+while (n > 0) {
+    d = n % 10;          /* last digit        */
+    rev = rev * 10 + d;  /* build reverse     */
+    sum += d;            /* add digit         */
+    n /= 10;             /* drop last digit   */
+}
+/* rev = 4321, sum = 10 */
+```
+- Palindrome: compare `rev` with the original number (1221 → 1221 → palindrome; 3456 → 6543 → not).
+- Armstrong (3-digit): sum of cubes of digits equals the number (153 = 1+125+27).
+- Sum of digits until single digit (12345 → 15 → 6): repeat the loop while `sum > 9`, or use the shortcut `1 + (n - 1) % 9` for n > 0.
+
+**7. GCD/HCF and LCM** (Euclid):
+```c
+int a = 12, b = 18, x = a, y = b, t;
+while (y != 0) { t = y; y = x % y; x = t; }
+/* gcd = x = 6, lcm = a*b/gcd = 36 */
+```
+**8. Swap without third variable**: `a = a + b; b = a - b; a = a - b;` (or `a ^= b; b ^= a; a ^= b;`).
+
+**9. Series sums** — keep a running term:
+- `1 + 2 + ... + n` → `sum += i` (or formula n(n+1)/2; for 100 → 5050).
+- `1² + 2² + ... + n²` → `sum += i*i` (formula n(n+1)(2n+1)/6).
+- `1³ + ... + n³` → (n(n+1)/2)².
+- `1 + 1/2 + ... + 1/n` → `sum += 1.0 / i` (use `1.0`, not `1`, to avoid integer division).
+- `1 + 2 + 4 + 7 + 11 + ...` → the gap grows by 1: `term += i` each round.
+- `e^x = 1 + x/1! + x²/2! + ...` → `term = term * x / i; sum += term;`
+- `x − x³/3! + x⁵/5! − ...` (sin x) → `term = -term * x * x / ((2*i) * (2*i + 1));`
+- AP sum = n/2 × (2a + (n−1)d); GP sum = a(rⁿ − 1)/(r − 1) for r ≠ 1.
+
+**10. Quadratic equation ax² + bx + c = 0**
+```c
+double d = b*b - 4*a*c;
+if (d > 0)       { r1 = (-b + sqrt(d)) / (2*a); r2 = (-b - sqrt(d)) / (2*a); }
+else if (d == 0) { r1 = r2 = -b / (2.0*a); }
+else             { printf("Imaginary roots"); }
+```
+(include `<math.h>`; link with `-lm` on Linux).
+
+### Advantages and disadvantages of loops
+| Advantages | Disadvantages / risks |
+|---|---|
+| Less code, no repetition | Wrong condition → infinite loop |
+| Easy to change the repeat count | Off-by-one errors (`<` vs `<=`) |
+| Works with arrays, files, input streams | Deep nesting is slow (O(n²), O(n³)) and hard to read |
+
+### Common exam traps & quick MCQ facts
+- Control statement that runs **at least once** → **do-while** (exit-controlled).
+- Loop best for **menu selection** → **do-while**.
+- Keyword that skips the rest of a round and goes to the next → **continue**.
+- Keyword that exits a loop immediately (C-তে loop থেকে তৎক্ষণাৎ বের হওয়া) → **break**.
+- `for(;;)` is infinite; stop it with **break** (or return/exit/goto).
+- `switch` cannot test **float, double, strings or ranges**; only int, char, enum constants.
+- `continue` cannot be used inside a `switch` alone (only inside a loop).
+- Missing `break` in switch → **fall-through**.
+- `for(i=0;i<n;i++)` and `for(i=n-1;i>=0;i--)` cover the **same index range** 0..n−1.
+- A `;` right after `for(...)` or `while(...)` creates an empty loop body.
+- `scanf` needs `&` for int/float/char variables, but **not** for a char array (string) like `char name[20]` — the array name is already an address.
+- `c = c ? c = 2 : a = 0;` with a=2, c=1 → c is true, so `c = 2` runs; final **a = 2, c = 2** (some compilers reject it as an lvalue error; the intended answer is a=2, c=2).
+- Examples of iteration in C: `for`, `while`, `do-while` (not `if`/`switch`).
+- Keywords of structured programming: **sequence, selection (if/switch), iteration (for/while/do-while)**; `goto` is avoided.
+- Separate `if` statements (not `else if`) can make **more than one** message print.
 
 ### Common exam patterns in this bank
 - "Write a program to..." questions that print numbers, sums, prime numbers, factorials, Fibonacci, reverse a number, or a triangle pattern are almost always solved with a `for` or `while` loop plus an `if` for a condition (like checking divisibility for primes).
 - **Independent if-statements vs if-else-if**: if a program uses several separate `if` statements (not `else if`), **more than one branch can run**, which surprises students expecting only one message to print.
 
-*Source (GfG): Loops in C, Switch statement in C, Difference between break and continue statement in C — https://www.geeksforgeeks.org/c/c-loops/ , https://www.geeksforgeeks.org/c/c-switch-statement/ , https://www.geeksforgeeks.org/c/difference-between-break-and-continue-statement-in-c/*
+### How to answer the previous questions
+- **"Find output / how many times will the loop iterate?"** — make a trace table (i, condition, output) round by round; use the b − a (+1) rule; watch for `;` after the header and missing `break`.
+- **"Which for loop statement is invalid?"** — pick the one that does not have exactly two semicolons in the header.
+- **"Which for loop has the same index range as for(i=0;i<n;i++)?"** — `for(i=n-1;i>=0;i--)` (0..n−1 in reverse).
+- **"Which is not an infinite loop (int i=0)?"** — the one whose condition becomes 0, e.g. `while(i = 0)` or a loop that updates i towards the limit.
+- **do-while statements / runs at least once / menu selection** — do-while, exit-controlled, needs `;` at the end.
+- **continue / break / terminate for(;;)** — continue skips to the next round; break leaves the loop; `for(;;)` ends with break.
+- **What cannot be checked in switch-case?** — float/double values, strings, ranges.
+- **c=c? c=2:a=0;** — evaluate the condition first; only the chosen branch runs → a=2, c=2.
+- **scanf without '&'** — a string / char array.
+- **Keywords of structured programming / example of iteration** — sequence, selection, iteration; for/while/do-while.
+- **while vs do-while difference / syntax** — use the comparison table above and write both syntaxes.
+- **Explain different forms of looping statements** — define for, while, do-while with syntax, flow diagram, one example each, and the comparison table; mention nested and infinite loops.
+- **Convert if-else to switch / can all if-else be switch?** — use the vowel example; answer "No" for ranges/floats/compound conditions.
+- **if-else format + series 1+3+5+...+n** — write the if-else syntax, then `for(i=1;i<=n;i+=2) sum+=i;`.
+- **Even/odd, leap year, largest of 3 or 4 numbers, second largest of 3** — use if-else ladders (`max = a; if(b>max) max=b; ...`); for second largest, compare pairwise and keep the middle value.
+- **Prime check / primes 1..n / first 100 primes / count primes** — nested loop with divisor test up to √n and a counter.
+- **Factorial, Fibonacci, GCD, LCM, reverse, sum of digits, digit occurrence, palindrome, Armstrong, perfect number** — use the ready-made programs above (perfect: sum of proper divisors `for(d=1;d<n;d++) if(n%d==0) s+=d;` equals n, e.g. 6, 28).
+- **Series sums (e^x, sin x, 1/n, squares, cubes, alternating ± n², n×(2n+1), 1/(i(i+1)), i/i!, 1+(1+2)+..., AP, GP, 1!+2!+...)** — loop with a running `term` and `sum`; use `double` and `1.0` for fractions; for alternating sign multiply by −1 each round.
+- **Quadratic equation, circle area/perimeter, line length, polygon interior angle, weekly pay, tax slabs, meter-unit filter** — read inputs, apply formula (`area = 3.1416*r*r`, `len = sqrt((x2-x1)²+(y2-y1)²)`, interior angle = (n−2)×180/n → 140° for n = 9, pay = wage×hours + overtime×1.5×wage), use if-else for slabs.
+- **Pattern printing (Floyd's triangle, 1234 → pattern, star pyramids)** — outer loop for rows, inner loop for columns; for a digit pattern, convert the number with `%10` and `/10` or print prefixes of it.
+- **Data types in C / formatted I/O / %d meaning** — see the Operators & Data Types and Standard I/O topics; `%d` prints/reads a signed decimal int, `scanf` takes input from the keyboard.
+- **Complexity of a loop program** — single loop O(n), nested loops O(n²), halving/doubling loops O(log n).
+
+*Source (GfG): Loops in C, Switch statement in C, Difference between break and continue statement in C, do...while loop in C — https://www.geeksforgeeks.org/c/c-loops/ , https://www.geeksforgeeks.org/c/c-switch-statement/ , https://www.geeksforgeeks.org/c/difference-between-break-and-continue-statement-in-c/ , https://www.geeksforgeeks.org/c/c-do-while-loop/*
 
 **Previous MCQ questions:**
 - **Find Output:** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xviii (ET: DU)]*
@@ -248,6 +538,7 @@ switch (expression) {
 ### What "output tracing" means
 - These questions do not test one concept — they give a short C program and ask **"what does this print?"**. To answer, you read the code exactly like the compiler does: line by line, applying C's exact rules for precedence, evaluation order, and type conversion.
 - Most mistakes come from **assuming** how C behaves instead of **checking the rule**. The sub-sections below cover the rules that trip students up most often in this exam bank.
+- Analogy: you are a "human CPU". You keep a small notebook (a **trace table**) with one column per variable and update it after every statement.
 
 ```mermaid
 flowchart TD
@@ -257,6 +548,32 @@ flowchart TD
     D --> E["Update variables in the exact order the operators run"]
     E --> F["Write down what printf/cout actually prints"]
 ```
+
+### Step-by-step method for any "find the output" question
+1. **Check for errors first.** Missing `;`, undeclared variable, `case` with a variable, `float` in switch, `const` changed → the answer is "compile error", not an output.
+2. **Write a trace table**: one column per variable, one row per step / loop round.
+3. **Expand each expression** with precedence, then evaluate left to right where the rule says so.
+4. **Watch the format specifier**: `%d` prints int, `%c` prints a character, `%f` prints 6 decimals (`2.500000`), `%x` prints hex, `%o` octal, `%u` unsigned.
+5. **Write the exact printed text**, including spaces and `\n`. If the code has a `printf` with no `\n`, numbers join together (`123`).
+6. In a written exam, **show each step** (the examiner asks "show each steps").
+
+**Worked trace example (digit loop, input 1221):**
+```c
+int n = 1221, r = 0, t = n;
+while (n > 0) {
+    r = r * 10 + n % 10;
+    n = n / 10;
+}
+if (r == t) printf("Palindrome"); else printf("Not palindrome");
+```
+| Round | n % 10 | r | n after `/10` |
+|---|---|---|---|
+| 1 | 1 | 1 | 122 |
+| 2 | 2 | 12 | 12 |
+| 3 | 2 | 122 | 1 |
+| 4 | 1 | 1221 | 0 (stop) |
+
+Output: `Palindrome`. For input 3456 → r = 6543 ≠ 3456 → `Not palindrome`.
 
 ### Operator precedence and associativity
 - **Precedence** decides which operator runs first when different operators are mixed in one expression. **Associativity** decides the direction (left-to-right or right-to-left) when two operators in the expression have the *same* precedence.
@@ -278,8 +595,26 @@ int exp = 100 + 200/10 - 3*10;  // 90  — (200/10)=20 and (3*10)=30 happen firs
   ```c
   int a;
   a = 1, 2, 3;   // a = 1  (the assignment binds tighter than the comma here)
+  a = (1, 2, 3); // a = 3  (brackets force the comma first; last value wins)
   ```
 - Associativity only fixes the *order operators combine*, **not** the order function calls or operands are evaluated. `f1() + f2()` does not guarantee `f1()` runs before `f2()` — that order is compiler-dependent and is a classic trick question.
+
+### Sequence points and undefined behaviour
+- A **sequence point** is a point where all side effects of earlier code are finished and no side effect of later code has started.
+- Sequence points exist: at the end of a full expression (`;`), after the first operand of `&&`, `||`, `?:` and the comma operator, at `return`, and in the controlling expression of `if`, `switch`, `while`, `do-while` and each part of `for`.
+- Changing the same variable twice between two sequence points is **undefined behaviour (UB)**. Example from GfG: `int i = 8; int p = i++ * i++;` may give 64, 72 or something else.
+- `f1() + f2()` where both print → output may be "GeeksforGeeks" or "forGeeksGeeks". But `f1() && f2()`, `(f1(), f2())` and `f1() ? f2() : 3` **guarantee** f1 runs first.
+- In an MCQ, if one option says "compiler dependent / undefined", it is usually the correct one for `i++ + ++i` style code.
+
+### Short-circuit evaluation (very common trap)
+- `&&` stops as soon as the left side is **false** (0); `||` stops as soon as the left side is **true** (non-zero).
+```c
+int i = 0, j = 5;
+if (i && j++) { }       /* i is 0, so j++ never runs   */
+printf("%d", j);        /* prints 5                    */
+int k = (j > 1) || (i++);
+printf("%d %d", k, i);  /* prints 1 0 — i++ skipped    */
+```
 
 ### Pre-increment vs post-increment (and decrement)
 - `++x` (**pre/prefix**) increments **first**, then the new value is used in the expression.
@@ -294,6 +629,14 @@ int exp = 100 + 200/10 - 3*10;  // 90  — (200/10)=20 and (3*10)=30 happen firs
 | `x--` (post-decrement) | use `x`, then `x = x - 1;` | `printf("%d", x--);` → prints `5` (x becomes 4 after) |
 
 - Postfix `++`/`--` (as a postfix operator) sits at a **higher** precedence level than prefix `++`/`--` (which is grouped with the other unary operators), and the two directions of associativity differ — this is why mixing them in one expression (`i++ + ++i`) is undefined behaviour and should never appear as "correct" output in a real compiler, even though some textbooks still ask it.
+- Safe worked example (each statement has only one change):
+```c
+int a = 5, b;
+b = a++;      /* b = 5, a = 6 */
+b = ++a;      /* a = 7, b = 7 */
+b = a-- + 2;  /* b = 9, a = 6 */
+printf("%d %d", a, b);   /* 6 9 */
+```
 
 ### Implicit type conversion (type promotion)
 - When an expression mixes different data types, the compiler **automatically converts** the lower-ranked type to the higher-ranked type before doing the operation, so no information is lost mid-calculation. This is called **implicit conversion** or **type promotion**.
@@ -312,6 +655,37 @@ int a[10];
 printf("%lu", sizeof(a)); // 40   — sizeof(int)=4, 10 elements => 40 bytes
 ```
 - **Demotion gotchas**: assigning a value bigger than a `short`/`char` can hold gives an **unpredictable** result (only the low-order bits survive); converting `float`/`double` to `int` always **truncates towards zero**, it never rounds.
+- `5 / 2` = `2` (both int), but `5 / 2.0` = `2.5` and `(float)5 / 2` = `2.5`. `float x = 5 / 2;` stores `2.0` because the division is done in int first.
+- Comparing `float` with a double literal: `float f = 0.1; if (f == 0.1)` is **false**, because `0.1` is a double and the float copy lost precision.
+
+### printf / scanf return values
+- `printf` **returns the number of characters printed** (negative on error). `printf("%d", printf("CODING"));` prints `CODING6`.
+- Nested: `printf("%d", printf("%d", 1234));` → inner prints `1234` and returns 4 → final output `12344`.
+- `scanf` **returns the number of inputs read successfully** (or `EOF` on failure before the first one).
+
+### Errors you may be asked to name
+| Error type | When found | Example |
+|---|---|---|
+| **Syntax error** (compile-time) | Compiler, while translating | Missing `;`, missing brace, undeclared variable, `while(.)` |
+| **Semantic error** | Compiler | `a + b = c;` → "lvalue required" |
+| **Linker error** | Linking stage | Writing `Main()` instead of `main()` → "undefined reference to main" |
+| **Run-time error** | While the program executes | Division by zero, accessing invalid memory, infinite recursion (stack overflow) |
+| **Logical error** | Program runs but gives wrong output | `for(i=0;i<3;i++);` — semicolon makes the loop body empty |
+
+- "Error due to violation of a programming (grammar) rule" → **syntax error**.
+- "Error generated when the program is being executed" → **run-time error**.
+- Pseudocode example of a run-time error: `read a, b; c = a / b; print c` — runs fine until the user enters `b = 0`, then it crashes.
+
+### Recursive function tracing
+- Expand the calls like a tree, then add the results while coming back.
+```c
+int fun(int x, int y) {
+    if (y == 0) return 0;
+    return x + fun(x, y - 1);
+}
+/* fun(4,3) = 4 + fun(4,2) = 4 + 4 + fun(4,1) = 4+4+4+fun(4,0) = 12 */
+```
+- So this `fun` does **multiplication by repeated addition** (x*y). A version with `x * fun(x, y-1)` and base `return 1` computes **x to the power y** (4³ = 64). Always check the base case and the operator to say "what does the function do?".
 
 ### Other classic control-flow traps in this bank
 - **`=` vs `==`**: `if (x = 0)` *assigns* 0 to `x` (which is false, so the block never runs) instead of *comparing*. This compiles without error in C, which is what makes it dangerous.
@@ -332,8 +706,56 @@ printf("%lu", sizeof(a)); // 40   — sizeof(int)=4, 10 elements => 40 bytes
       printf("%d", i);       // runs ONCE, prints 5
   ```
 - **Integer division truncates towards zero**, and `%` takes the sign of the left operand: `5/2` is `2`, `-5/2` is `-2` (not `-3`), `-5%2` is `-1`.
+- **Double decrement skips zero** (GfG set 1): `for(n=7; n!=0; n--) printf("n = %d", n--);` → n goes 7, 5, 3, 1, −1 ... never 0 → **infinite loop**.
+- **continue in do-while** jumps to the condition: with `while(false)` the body runs only once.
+- **Macro replacement happens before compiling**: `#define SQ(x) x*x` then `SQ(2+3)` → `2+3*2+3` = 11, not 25.
+- **Static variables keep their value** between calls; local `auto` variables are re-created each call.
+- **Uninitialised local variables** hold garbage; global and static ones start at 0.
+- **sizeof on a type is fixed**: with 4-byte int, `sizeof(int)` = 4, `sizeof(char)` = 1, `sizeof(double)` = 8, `sizeof(arr)/sizeof(arr[0])` = number of elements.
+- **Character arithmetic**: `'A' + 1` = 66, `printf("%c", 'a' - 32)` = `A`.
+- **Shift tricks**: `x << 1` = x × 2, `x >> 1` = x / 2 (for positive x). `printf("%x", -1 << 1)` → `fffffffe` on 32-bit int.
 
-*Source (GfG): Operator Precedence and Associativity in C, Increment and Decrement Operators in C, Implicit Type Conversion in C with Examples — https://www.geeksforgeeks.org/c/operator-precedence-and-associativity-in-c/ , https://www.geeksforgeeks.org/c/increment-and-decrement-operators-in-c/ , https://www.geeksforgeeks.org/c/implicit-type-conversion-in-c-with-examples/*
+### Comparison: compile-time vs run-time vs logical error
+| Point | Compile-time | Run-time | Logical |
+|---|---|---|---|
+| Program compiles? | No | Yes | Yes |
+| Program runs? | No | Starts, then crashes/aborts | Yes, fully |
+| Output | None | Partial / error message | Wrong answer |
+| Found by | Compiler | OS / runtime | Programmer testing |
+
+### Common exam traps & quick MCQ facts
+- `10 + 20 * 30` = 610; `100 / 5 % 2` = 0.
+- `c > b > a` with 10, 20, 30 is **false** (0).
+- `a = 1, 2, 3;` gives a = 1; `a = (1, 2, 3);` gives a = 3.
+- `printf` returns the **count of characters** printed; `scanf` returns the **count of items** read.
+- `i++ * i++` and `i++ + ++i` → **undefined / compiler dependent**.
+- `&&` and `||` are **short-circuit** — the right side may never run.
+- `float` → `int` cast **truncates** (3.7 → 3, −3.7 → −3).
+- `5/2` = 2; `-5/2` = −2; `-5 % 2` = −1; `5 % -2` = 1.
+- `%f` prints 6 digits after the point by default (`2.500000`).
+- A `;` after `for(...)` or `if(...)` makes an empty body.
+- `if(x = 5)` is always true (assigns 5); `if(x = 0)` is always false.
+- Error from breaking a language rule = **syntax error**; error during execution = **run-time error**.
+- `Main()` instead of `main()` gives a **linker** error.
+- Division by zero (integer) = **run-time** error.
+
+### How to answer the previous questions
+- **"Find output / what will be the output / determine output"** (MCQ and written) — follow the 6-step method; make a trace table; check errors, precedence, ++/--, integer division, format specifiers and missing `\n`.
+- **"Assume int is 4 bytes, predict the output"** — it is a `sizeof` or pointer-arithmetic question; multiply element count × 4 (or move the pointer by 4 bytes per step).
+- **"How many times will the loop iterate?" / "Which for loop is invalid?"** — see the Loops topic (b − a rule, two semicolons rule, double-decrement trap).
+- **"Consider fun(x, y) ... value of fun(4,3)?" / "What does the function do?"** — expand the recursion tree and name the operation (multiply, power, sum of digits, GCD, etc.).
+- **"Which type of error is generated when the program is executed?"** → run-time error. **"Error due to violation of programming rule"** → syntax (compile-time) error.
+- **"What will happen if this program is compiled and executed?"** — check first for compile errors (e.g. changing a `const`, using `continue` in switch, float in switch) before tracing.
+- **"Using pseudocode give an example of a run-time error"** — division by a user-entered zero, array index out of range, or opening a missing file then reading it.
+- **"Find the error / find the mistake and correct it / correct the errors and write the output"** — scan for missing `;`, wrong `&` in scanf, `=` vs `==`, wrong format specifier, missing `break`, undeclared variable, wrong `main` signature; rewrite the fixed lines, then trace.
+- **"Fill in the gap and find output"** — decide what statement makes the program logically correct (often the update `i++` or `n = n/10`), then trace.
+- **"Explain the while part step by step for input 1221 and 3456"** — use the digit trace table above (palindrome / reverse logic).
+- **"f(arr, 2), f(arr, 3), ... with arr[] = {0,1,1,0,1,1,0,1}"** — trace the function separately for each n; usually it counts or sums the first n elements (e.g. count of 1s in the first n items: 1, 2, 3, 5).
+- **"Write the function for which the output is 1 for that input"** — design a small function with an `if` that returns 1 for the given condition (e.g. palindrome check returning 1/0).
+- **"Output in C and Java"** — same rules for arithmetic, but Java has fixed sizes, no pointers, and `i = i++` behaves in a defined way in Java (value stays the same).
+- **Python output question** — same tracing method; remember `//` is integer division, `/` gives float, and `print` adds a newline.
+
+*Source (GfG): Operator Precedence and Associativity in C, Increment and Decrement Operators in C, Implicit Type Conversion in C with Examples, Errors in C/C++, Sequence Points in C, Return values of printf() and scanf(), Output of C Programs Set 1 — https://www.geeksforgeeks.org/c/operator-precedence-and-associativity-in-c/ , https://www.geeksforgeeks.org/c/increment-and-decrement-operators-in-c/ , https://www.geeksforgeeks.org/c/implicit-type-conversion-in-c-with-examples/ , https://www.geeksforgeeks.org/c/errors-in-cc/ , https://www.geeksforgeeks.org/c/sequence-points-in-c-set-1/ , https://www.geeksforgeeks.org/c/return-values-of-printf-and-scanf-in-c-cpp/ , https://www.geeksforgeeks.org/c/output-of-a-program-set-1/*
 
 **Previous MCQ questions:**
 - **Find Output:** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xviii (ET: DU)]*
@@ -434,11 +856,40 @@ printf("%lu", sizeof(a)); // 40   — sizeof(int)=4, 10 elements => 40 bytes
 
 ## Operators, Data Types, Precedence & Type Conversion (44, 32)
 
+### What kind of language is C?
+- C is a **general-purpose, procedural (structured), compiled** language, made by **Dennis Ritchie** at Bell Labs (1972) to write the UNIX operating system.
+- It is often called a **middle-level language**: it has high-level features (functions, loops) and low-level features (pointers, bitwise operators, direct memory access).
+- C is **case-sensitive**: `sum`, `Sum` and `SUM` are three different names.
+
+### Identifiers, keywords and variables
+- An **identifier** is a name you give to a variable, function, array, struct, etc.
+- Rules (GfG):
+  1. Only letters (A–Z, a–z), digits (0–9) and underscore `_` are allowed.
+  2. The **first character** must be a letter or `_` (never a digit).
+  3. No spaces and no special symbols (`$`, `#`, `-`, `@`, `.`).
+  4. A **keyword** cannot be used as an identifier.
+  5. Identifiers are case-sensitive.
+
+| Name | Valid? | Why |
+|---|---|---|
+| `total_sum` | Yes | letters + underscore |
+| `_count` | Yes | may start with `_` |
+| `num1` | Yes | digit not first |
+| `1num` | **No** | starts with a digit |
+| `my-var` | **No** | `-` not allowed |
+| `my var` | **No** | space |
+| `int` / `float` | **No** | keyword |
+| `$amount` | **No** (standard C) | `$` not allowed (not from GfG: some compilers accept it as an extension) |
+
+- **Keywords** are reserved words with fixed meaning. ANSI C (C89) has **32 keywords**: `auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while` (not from GfG: list).
+- **Not keywords** (common MCQ distractors): `main`, `printf`, `scanf`, `include`, `define`, `NULL`, `string`, `boolean`, `then`, `function`, `cin`, `cout`. (`#include` and `#define` are preprocessor directives, `printf` is a library function.)
+- **Hungarian notation**: a naming style where a prefix shows the **data type** of a variable, e.g. `iCount` (int), `szName` (zero-terminated string), `bFlag` (boolean). It is used to **indicate the type of a variable in its name** (not from GfG).
+
 ### Data types in C
 - A **data type** tells the compiler how much memory a variable needs and what values it can hold.
 - **Primitive types**: `int` (4 bytes, whole numbers), `char` (1 byte, one character), `float` (4 bytes, decimals), `double` (8 bytes, high-precision decimals), `void` (no value).
 - **Derived types**: arrays, pointers, functions — built from the primitive types.
-- **User-defined types**: `struct`, `union`, `enum`.
+- **User-defined types**: `struct`, `union`, `enum` (also `typedef` names).
 - `sizeof()` returns the size of a type or variable in bytes, e.g. `sizeof(int)` is usually 4.
 
 ```mermaid
@@ -449,6 +900,35 @@ flowchart TD
 ```
 Every C variable belongs to one of these three families.
 
+**Size, range and format specifier (typical 32/64-bit compiler, GfG table):**
+| Type | Size | Range | Format |
+|---|---|---|---|
+| `char` | 1 byte | −128 to 127 | `%c` |
+| `unsigned char` | 1 byte | 0 to 255 | `%c` |
+| `short` | 2 bytes | −32,768 to 32,767 | `%hd` |
+| `int` | 4 bytes | −2,147,483,648 to 2,147,483,647 | `%d` / `%i` |
+| `unsigned int` | 4 bytes | 0 to 4,294,967,295 | `%u` |
+| `long long` | 8 bytes | about ±9.2 × 10¹⁸ | `%lld` |
+| `float` | 4 bytes | 3.4e−38 to 3.4e+38 (≈ 6–7 digits precision) | `%f` |
+| `double` | 8 bytes | 1.7e−308 to 1.7e+308 (≈ 15 digits) | `%lf` (scanf) / `%f` or `%lf` (printf) |
+| `long double` | 10–16 bytes | larger | `%Lf` |
+| `void` | — | no value | — |
+
+**Range formula** for an n-bit signed integer (two's complement):
+- Minimum = −2ⁿ⁻¹, Maximum = 2ⁿ⁻¹ − 1. Unsigned: 0 to 2ⁿ − 1.
+- Worked example 1 (32-bit signed int): min = −2³¹ = **−2,147,483,648**, max = 2³¹ − 1 = **2,147,483,647**.
+- Worked example 2 (16-bit int, old Turbo C): min = −2¹⁵ = −32,768, max = 2¹⁵ − 1 = **32,767**. So the value **32678 cannot be stored** in a 16-bit `int` (it is larger than 32767; it would overflow to a negative number). On a modern 32-bit `int` it **can** be stored. Safe choice: `long` or `unsigned int`.
+- Worked example 3 (8-bit char): −2⁷ = −128 to 2⁷ − 1 = 127; unsigned char 0 to 255.
+- **Modifiers** `short`, `long`, `signed`, `unsigned` change the size/range of the basic types.
+
+### NULL vs void
+| Point | `NULL` | `void` |
+|---|---|---|
+| What it is | A **macro / value**: a null pointer constant (usually `((void*)0)`) | A **data type** meaning "no type / no value" |
+| Used for | Saying "this pointer points nowhere" | Function returning nothing (`void f()`), no parameters (`int f(void)`), generic pointer (`void *p`) |
+| Example | `int *p = NULL;` | `void display(void);` |
+| Has a value? | Yes (0 address) | No |
+
 ### Six operator groups
 | Group | Examples | Job |
 |---|---|---|
@@ -458,8 +938,34 @@ Every C variable belongs to one of these three families.
 | Bitwise | `& \| ^ ~ << >>` | Work on individual bits |
 | Assignment | `= += -= *= /= %=` | Store a value into a variable |
 | Special | `sizeof`, `,` (comma), `?:` (ternary), `.`/`->`, cast `(type)`, `&`/`*` | Misc jobs |
-- **Ternary operator**: `condition ? value_if_true : value_if_false` — a short one-line if-else.
+- **Ternary operator**: `condition ? value_if_true : value_if_false` — a short one-line if-else. It is the operator that can **replace `if`** in C.
 - **Comma operator**: evaluates left side, throws it away, returns the right side's value.
+
+**GfG worked results with a = 25, b = 5:**
+| Expression | Result | Why |
+|---|---|---|
+| `a / b`, `a % b` | 5, 0 | integer division, remainder |
+| `a > b`, `a == b` | 1, 0 | relational gives 1/0 |
+| `a && b`, `!a` | 1, 0 | non-zero is true |
+| `a & b` | 1 | 11001 & 00101 = 00001 |
+| `a \| b` | 29 | 11001 \| 00101 = 11101 |
+| `a ^ b` | 28 | 11001 ^ 00101 = 11100 |
+| `~a` | −26 | ~x = −(x+1) |
+| `a << b` | 800 | 25 × 2⁵ |
+| `a >> b` | 0 | 25 / 32 = 0 |
+| `(10 < 5) ? 10 : 20` | 20 | condition false |
+
+**Logical vs bitwise (often confused):**
+| Point | Logical `&&` `\|\|` `!` | Bitwise `&` `\|` `~` |
+|---|---|---|
+| Works on | Whole value as true/false | Each bit |
+| Result | 0 or 1 | Any integer |
+| Short-circuit | Yes | No |
+| `5 && 2` vs `5 & 2` | 1 | 0 (101 & 010) |
+
+- **Set / reset a bit**: set bit k → `x | (1 << k)` (OR); reset (clear) bit k → `x & ~(1 << k)` (AND); toggle → `x ^ (1 << k)` (XOR).
+- **Ways to increase c by 1**: `c++`, `++c`, `c += 1`, `c = c + 1`. These do **not** change c: `c + 1;` (value thrown away), `c == c + 1`.
+- `if (x == 0) x = 1; else x = 0;` (x is 0 or 1) is equivalent to `x = 1 - x;` or `x = !x;` or `x = (x == 0) ? 1 : 0;`.
 
 ### Operator precedence and associativity
 - **Precedence** decides which operator runs first when many appear together. **Associativity** decides the order when two operators have the **same** precedence (left-to-right or right-to-left).
@@ -467,6 +973,19 @@ Every C variable belongs to one of these three families.
 - Example: `100 / 5 % 2` = `(100/5) % 2` = `20 % 2` = `0`, because `/` and `%` have equal precedence and go left-to-right.
 - Rough order (high → low): `() [] . ->` → unary `++ -- ! ~ (type) * & sizeof` → `* / %` → `+ -` → `<< >>` → `< <= > >=` → `== !=` → `&` → `^` → `|` → `&&` → `||` → `?:` → `= += -= ...` → `,`.
 - C has **no chained comparison**: `c > b > a` does **not** mean `(c>b) && (b>a)` like in Python; it evaluates `(c>b)` first (giving 0 or 1) and then compares that 0/1 with `a`.
+- **Hierarchy of arithmetic operations** (MCQ answer): `/ * %` first (same level, left to right), then `+ -`, then `=`. So the "correct hierarchy" option is **`/ * % + - =`** (brackets `()` are evaluated before all).
+
+**Worked example — full evaluation order:**
+```c
+int a = 2, b = 3, c = 4, r;
+r = a + b * c - 10 / 5 % 3;
+/* step 1: b*c = 12        (* / % left to right)
+   step 2: 10/5 = 2
+   step 3: 2 % 3 = 2
+   step 4: a + 12 = 14     (+ - left to right)
+   step 5: 14 - 2 = 12
+   step 6: r = 12          (assignment last)  */
+```
 
 ### Type conversion (implicit vs explicit)
 | Type | Who does it | When | Risk |
@@ -476,10 +995,48 @@ Every C variable belongs to one of these three families.
 - Implicit conversion usually **promotes** a smaller type to a larger one (`int` + `float` → both become `float`) to avoid losing data during the calculation.
 - Explicit example: `float n = 7.9; int m = (int)n;` gives `m = 7` (truncated, not rounded).
 - Classic exam trap: `float p=10.5; int a = 5*p+5.0;` — the whole right side is computed as `float` (`57.5`), and **only the final assignment to the int `a` truncates it to `57`**.
+- A floating constant like `1.414` is a **double** by default. Best way to make it a float: write the suffix **`1.414f`** (or `(float)1.414`).
+- Rounding 9.87 **up to 10** → `ceil(9.87)` (from `<math.h>`); `floor(9.87)` = 9; `round(9.87)` = 10; `(int)9.87` = 9.
+
+### sizeof operator details
+- `sizeof` is an **operator** (not a function) and is evaluated at **compile time**.
+- `sizeof c + 1` → `(sizeof c) + 1`, because `sizeof` binds tighter than `+`. If `c` is a `char`, this is 1 + 1 = **2**.
+- `sizeof(c + 1)` → size of the **type of the expression** `c + 1`. `char + int` promotes to `int`, so it is **4**.
+- `sizeof(i++)` does **not** run `i++`; `i` stays the same.
 
 ### Escape sequences
 - Backslash sequences inside string/char literals represent characters that cannot be typed directly: `\n` newline, `\t` tab, `\\` backslash, `\0` null character, `\xhh` a character by its hex code.
 - `\n` and `\0` are the most used in exam code.
+
+| Escape | Meaning |
+|---|---|
+| `\n` | New line |
+| `\t` | Horizontal tab |
+| `\b` | **Backspace** (moves cursor one place back) |
+| `\r` | Carriage return (cursor to line start) |
+| `\a` | Alert / bell |
+| `\'` `\"` `\\` | Single quote, double quote, backslash |
+| `\0` | Null character (end of string) |
+
+### ++i vs i++ (written favourite)
+| Point | `++i` (pre-increment) | `i++` (post-increment) |
+|---|---|---|
+| When value changes | Before use | After use |
+| Value of expression | New value | Old value |
+| Example (i = 5) | `x = ++i;` → x = 6, i = 6 | `x = i++;` → x = 5, i = 6 |
+| Alone as a statement | Same effect as `i++` | Same effect as `++i` |
+
+### Types of programming errors (coding mistakes)
+- **Syntax / compile-time error**: breaks the language grammar (missing `;`). "Violation of programming rule" = syntax error.
+- **Run-time error**: happens while executing (divide by zero, invalid memory).
+- **Logical error**: program runs but gives wrong result (`if (x = 100)` instead of `if (x == 100)` — it assigns 100, so the condition is **always true**).
+- **Linker error**: function body not found (`Main` vs `main`).
+- **Semantic error**: meaningless statement (`a + b = c;`).
+- **Debugging** = finding and removing these errors.
+
+### Correct declarations (MCQ "which declaration is correct?")
+- `int x = 10;` ✔, `int a, b = 5;` ✔, `float f = 3.5f;` ✔, `char c = 'A';` ✔, `char s[] = "hi";` ✔.
+- `int 2x;` ✘ (starts with digit), `int x y;` ✘ (missing comma), `char c = "A";` ✘ (string into char), `int float;` ✘ (keyword).
 
 ### Common exam gotchas (evaluation order & undefined behaviour)
 - `i++` (postfix) returns the **old** value, then increments; `++i` (prefix) increments **first**, then returns the new value.
@@ -487,7 +1044,50 @@ Every C variable belongs to one of these three families.
 - The order in which `printf`'s arguments are evaluated is **also unspecified** by the C standard.
 - `sizeof(i++)` does **not** actually evaluate `i++` — `sizeof` only looks at the type, so `i` stays unchanged.
 
-*Source (GfG): Operators in C, Operator precedence and associativity in C, Data types in C, Type conversion in C — https://www.geeksforgeeks.org/c/operators-in-c/ , https://www.geeksforgeeks.org/c/operator-precedence-and-associativity-in-c/ , https://www.geeksforgeeks.org/c/data-types-in-c/ , https://www.geeksforgeeks.org/c/type-conversion-c/. Escape-sequence details are lightly documented on GfG; the exam-trap bullet points are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- 32-bit signed int: min **−2,147,483,648** (−2³¹), max **2,147,483,647** (2³¹ − 1).
+- Format specifier for double: **`%lf`**; long double `%Lf`; unsigned `%u`; hex `%x`; octal `%o`.
+- `\b` = backspace; `\a` = bell; `\0` = null.
+- Logical operators: `&&`, `||`, `!` only. `&`, `|`, `^` are **bitwise**, not logical.
+- Operator that can replace `if`: the **ternary `?:`**.
+- Not a derived type: `int`, `char`, `float`, `struct`/`union`/`enum` (those are primitive or user-defined). Derived = array, pointer, function.
+- "Not a kind of data type" options: things like `class`/`string`/`boolean` in plain C.
+- Invalid variable name: starts with digit, has space/`-`/special symbol, or is a keyword.
+- `printf`, `main`, `scanf` are **not keywords**.
+- `1.414` is a double; `1.414f` is a float.
+- Set a bit: `|`; reset a bit: `&` (with `~` mask).
+- `if (x = 100)` → assignment, always true (logical error); correct is `==`.
+- `sizeof` is an operator evaluated at compile time.
+- Integer division: `7/2 = 3`; `7.0/2 = 3.5`; `7 % 3 = 1`.
+
+### How to answer the previous questions
+- **Output / find the correct output / given output (MCQ and written)** — apply precedence, integer division, implicit conversion and ++/-- rules; trace step by step (see Output Tracing topic for the method).
+- **"Assume int is 4 bytes, predict the output"** — `sizeof(int)` = 4; arrays: count × 4; pointer arithmetic moves by 4.
+- **Errors: during execution / violation of programming rule / types of errors / coding mistakes with examples** — run-time, syntax; list syntax, run-time, logical, linker, semantic with one example each.
+- **Hierarchy / precedence of arithmetic operators / correct order of evaluation** — `() → * / % → + - → =`; same level goes left to right.
+- **Min/max of 32-bit signed int** — −2³¹ and 2³¹ − 1.
+- **Invalid variable name / not a valid identifier / correct declaration** — apply the 5 identifier rules.
+- **What type of language is C?** — procedural, structured, middle-level, compiled.
+- **Which is not a keyword / which keyword is used in C** — check the 32-keyword list.
+- **What can replace "if"?** — the conditional (ternary) operator `?:`.
+- **Convert 1.414 to float** — `1.414f`. **Format for double** — `%lf`. **9.87 to 10** — `ceil()`.
+- **Hungarian notation** — prefix in a variable name that shows its data type.
+- **Not a derived data type / not a kind of data type** — derived are array, pointer, function; `int` is primitive.
+- **if(x==0) x=1; else x=0; equivalent** — `x = 1 - x;` (or `x = !x;`).
+- **Set and reset a bit** — `|` and `&`.
+- **Logical operator / not a logical operator** — `&&`, `||`, `!` are logical; `&`, `|`, `^`, `~` are not.
+- **Will not increase c by 1** — `c + 1;` (result not stored) or `c = c` style options.
+- **Escape sequence \b** — backspace.
+- **Error in `if (x=100) cout<<...`** — `=` assigns, so it is always true; use `==`.
+- **sizeof c+1 vs sizeof(c+1)** — 2 vs 4 for a char c (see sizeof section).
+- **Null vs void** — use the NULL vs void table.
+- **Can int store 32678?** — not in a 16-bit int (max 32767); yes in a 32-bit int.
+- **++i vs i++ / increment-decrement process** — use the table with x = ++i / x = i++ example.
+- **Default data types / data types with examples** — list int, char, float, double, void with size, range, format and a one-line declaration each, plus derived and user-defined groups.
+- **Nested if** — an if inside another if; `else` matches the nearest unmatched if.
+- **Output in C and Java** — same precedence rules; Java int is always 32-bit and `char` is 2 bytes.
+
+*Source (GfG): Operators in C, Operator precedence and associativity in C, Data types in C, Type conversion in C, Identifiers in C, Errors in C/C++ — https://www.geeksforgeeks.org/c/operators-in-c/ , https://www.geeksforgeeks.org/c/operator-precedence-and-associativity-in-c/ , https://www.geeksforgeeks.org/c/data-types-in-c/ , https://www.geeksforgeeks.org/c/type-conversion-c/ , https://www.geeksforgeeks.org/c/c-identifiers/ , https://www.geeksforgeeks.org/c/errors-in-cc/. Escape-sequence details are lightly documented on GfG; the exam-trap bullet points, keyword list, Hungarian notation and ceil/floor notes are (not from GfG).*
 
 **Previous MCQ questions:**
 - **What will be the output of the following C code?** *[Combined Bank Officer (IT) 04.10.2024 compact it 16 (ET: BIBM)]*
@@ -573,6 +1173,7 @@ Every C variable belongs to one of these three families.
 
 ### What is an array?
 - An **array** is a fixed-size group of elements of the **same data type**, stored in **contiguous** (side-by-side) memory.
+- Real-life analogy: a row of numbered post boxes. All boxes are the same size, they stand side by side, and you open one by its number.
 - Indexing starts at **0**, so the first element is `arr[0]` and the last is `arr[size-1]`.
 - Declaration: `data_type array_name[size];` — e.g. `int arr[5];`.
 - Initialization: `int arr[5] = {2, 4, 8, 12, 16};`. An **uninitialized local array holds garbage**; a static/global array defaults to 0.
@@ -586,33 +1187,228 @@ flowchart LR
 ```
 All elements sit one after another in memory, which is why index-based access is instant (random access).
 
+**Memory picture of `int arr[5] = {2,4,8,12,16};` (base address 1000, 4-byte int):**
+```
+index :   0      1      2      3      4
+value :   2      4      8     12     16
+addr  : 1000   1004   1008   1012   1016
+```
+- Address of `arr[i]` = **base + i × size_of_element**. So `arr[3]` is at 1000 + 3 × 4 = 1012.
+- The smallest index (0 in C) is called the **lower bound**; the largest (n−1) is the **upper bound**. Number of elements = UB − LB + 1.
+
+### Ways to declare and initialize (MCQ "which is correct?")
+| Form | Valid? | Result |
+|---|---|---|
+| `int a[5];` | Yes | 5 garbage values (local) |
+| `int a[5] = {1, 2, 3, 4, 5};` | Yes | all set |
+| `int a[5] = {1, 2};` | Yes | `{1, 2, 0, 0, 0}` — rest become 0 |
+| `int a[5] = {0};` | Yes | all zeros |
+| `int a[] = {10, 20, 30};` | Yes | size taken as 3 |
+| `int a[];` | **No** | error: array size missing |
+| `int a[3] = {1, 2, 3, 4};` | **No** (warning/error) | too many initializers |
+| `int a(5);` / `int a{5};` (C) | **No** | wrong brackets |
+| `int n = 5; int a[n];` | Yes in C99 (VLA), not in C89 | variable-length array |
+
+- **Array declared without size and without initializer** → compile error ("array size missing"). With an initializer list, the compiler counts the elements and fixes the size.
+
 ### Basic operations
 - **Access**: `array_name[index]`. Going outside the valid range is **undefined behaviour** (garbage value or a crash), not an error C catches for you.
 - **Update**: `array_name[index] = value;`
 - **Traversal**: visit every element with a loop.
 - **Size**: `sizeof(array) / sizeof(array[0])` gives the element count (only works while the array is still in scope, not once it has decayed to a pointer in a function).
+- **Access method** of an array = **random (direct) access** by index, in O(1) time. (A linked list, by contrast, needs sequential access.)
+
+**Worked size examples (4-byte int):**
+- `int array[15];` → 15 × 4 = **60 bytes**.
+- `int arr[10][20];` → 200 elements × 4 = **800 bytes** (GfG).
+- `char s[25];` → 25 bytes; `double d[8];` → 64 bytes.
+
+**Simple program — forward and reverse traversal:**
+```c
+#include <stdio.h>
+int main() {
+    int arr[] = {2, 4, 8, 12, 16};
+    int n = sizeof(arr) / sizeof(arr[0]);   /* 20 / 4 = 5 */
+    for (int i = 0; i < n; i++)  printf("%d ", arr[i]);   /* 2 4 8 12 16 */
+    printf("\n");
+    for (int i = n - 1; i >= 0; i--) printf("%d ", arr[i]); /* 16 12 8 4 2 */
+    return 0;
+}
+```
 
 ### Passing arrays to functions
 - In C, arrays are **always passed as pointers** — the function receives the address of the first element, not a copy of the whole array.
 - Consequence: **changes made inside the function affect the original array** (unlike passing a plain `int`, which is copied).
 - A function declared as `void f(int arr[], int n)` is treated by the compiler exactly like `void f(int *arr, int n)`.
+- Because the size is lost, **always pass `n` as a second parameter**.
+- Array name `arr` = `&arr[0]`, and `arr[i]` = `*(arr + i)`.
+
+```c
+int findMin(int arr[], int n) {     /* returns the minimum value */
+    int min = arr[0];
+    for (int i = 1; i < n; i++)
+        if (arr[i] < min) min = arr[i];
+    return min;
+}
+```
 
 ### Multidimensional arrays (2D, 3D)
-- A **2D array** stores rows and columns: `type arr[m][n];` (m rows, n columns).
+- A **2D array** stores rows and columns: `type arr[m][n];` (m rows, n columns). 2D arrays are also called **matrices** (or tables).
 - Initialization: `int arr[3][4] = {{0,1,2,3},{4,5,6,7},{8,9,10,11}};` or as one flat list — the compiler fills it row by row.
+- The **first dimension may be left out** when initializing (`int a[][3] = {...}`), but the **column size is mandatory**.
 - Access: `arr[i][j]` — row `i`, column `j`.
 - Traversal needs **two nested loops** — outer loop for rows, inner loop for columns.
-- **Memory layout**: C stores multidimensional arrays in **row-major order** — the whole first row, then the whole second row, and so on, in one contiguous block.
+- **Memory layout**: C stores multidimensional arrays in **row-major order** — the whole first row, then the whole second row, and so on, in one contiguous block. (Fortran/MATLAB use column-major.)
 - **3D arrays** (`type arr[x][m][n];`) add a third "layer" index: `arr[depth][row][col]`, and need **three nested loops** to traverse.
 - Total elements = product of all the dimension sizes; total memory = elements × size of one element.
 - When passing a multidimensional array to a function, **every dimension except the first must be given**, e.g. `void f(int arr[][3], int rows)`.
+
+**Address formula (row-major, 0-based):**
+- `addr(a[i][j]) = base + (i × n + j) × w`, where n = number of columns, w = bytes per element.
+- Column-major: `addr(a[i][j]) = base + (j × m + i) × w`, where m = number of rows (not from GfG: formulas).
+- Worked example: `int a[3][4]`, base 2000, w = 4. `a[2][1]` → (2 × 4 + 1) × 4 = 36 → **2036**.
+- Worked example (column-major, same array): (1 × 3 + 2) × 4 = 20 → 2020.
+
+```
+int a[2][3] = {{1,2,3},{4,5,6}};
+row-major memory: 1 2 3 | 4 5 6
+                  row 0   row 1
+```
+
+### Ready-made array programs
+**1. Maximum / minimum / second largest**
+```c
+int max = a[0], second = INT_MIN;          /* <limits.h> */
+for (int i = 1; i < n; i++) {
+    if (a[i] > max)      { second = max; max = a[i]; }
+    else if (a[i] > second && a[i] != max) second = a[i];
+}
+```
+**2. Average, and above/below average**
+```c
+float sum = 0;
+for (i = 0; i < n; i++) sum += marks[i];
+float avg = sum / n;
+for (i = 0; i < n; i++)
+    printf("%d %s\n", marks[i], marks[i] >= avg ? "above" : "below");
+```
+**3. Reverse an array in place** — swap `a[i]` with `a[n-1-i]` for `i < n/2`.
+
+**4. Frequency count / remove duplicates**
+```c
+for (i = 0; i < n; i++) {           /* remove duplicates */
+    for (j = i + 1; j < n; ) {
+        if (a[i] == a[j]) {          /* shift left */
+            for (k = j; k < n - 1; k++) a[k] = a[k + 1];
+            n--;
+        } else j++;
+    }
+}
+```
+**5. Missing number (1..10 with one replaced by 0)** — expected sum = n(n+1)/2 = 55; missing = 55 − (sum of array). Put that value where the 0 is.
+
+**6. Equilibrium index** — total = sum of all; walk left to right keeping `left`; at index i, `right = total - left - a[i]`; if `left == right` return i; then `left += a[i]`. Return −1 if none. Example `{-7, 1, 5, 2, -4, 3, 0}` → index 3.
+
+**7. kth largest / kth smallest** — sort the array (selection or bubble sort), then return `a[n-k]` (kth largest) or `a[k-1]` (kth smallest).
+
+**8. Selection sort (ascending)**
+```c
+for (i = 0; i < n - 1; i++) {
+    int m = i;
+    for (j = i + 1; j < n; j++) if (a[j] < a[m]) m = j;
+    int t = a[i]; a[i] = a[m]; a[m] = t;
+}
+```
+For names (A–Z), use `strcmp` and `strcpy` on a `char names[N][30]` array instead of `<` and `=`.
+
+**9. All pairs `{4,5},{4,6},...`** — `for(i=0;i<n;i++) for(j=i+1;j<n;j++) printf("{%d,%d} ", a[i], a[j]);` → n(n−1)/2 pairs (6 pairs for 4 items).
+
+**10. Common elements of two arrays** — nested loop, print when `a[i] == b[j]`, count them.
+
+**11. Mountain check in a range [L, R]** — walk up while increasing, then walk down while decreasing; if you reach R it is a mountain.
+
+**12. Pairs with A ≤ P+Q ≤ B in O(n log n)** — sort, then for each i use binary search (or two pointers) to count j > i with sum in range.
+
+### Matrix programs
+```c
+/* sum of rows and columns of m x n matrix */
+for (i = 0; i < m; i++) {
+    int rs = 0;
+    for (j = 0; j < n; j++) rs += a[i][j];
+    printf("Row %d sum = %d\n", i, rs);
+}
+for (j = 0; j < n; j++) {
+    int cs = 0;
+    for (i = 0; i < m; i++) cs += a[i][j];
+    printf("Col %d sum = %d\n", j, cs);
+}
+```
+| Task | Key line |
+|---|---|
+| Sum of two matrices (same m × n only) | `c[i][j] = a[i][j] + b[i][j];` |
+| Product (A is m×n, B is n×p) | `c[i][j] += a[i][k] * b[k][j];` (3 loops); invalid if A's columns ≠ B's rows |
+| Transpose | `t[j][i] = a[i][j];` |
+| Main diagonal sum | `if (i == j) s += a[i][i];` |
+| Anti-diagonal sum | `s += a[i][n-1-i];` |
+| Identity check | `a[i][j]` must be 1 when `i == j`, 0 otherwise |
+| Best 3 of 4 CT marks | row sum − row minimum |
+
+- **Different dimensions** — before adding, check `m1 == m2 && n1 == n2`; before multiplying, check `n1 == m2`; else print "not possible".
+
+**Worked example — v[i][j] = i − j (1 ≤ i, j ≤ n):** every pair (i, j) has a mirror (j, i) with value j − i, so they cancel. Sum = **0**.
+
+### Array vs linked list (quick comparison)
+| Point | Array | Linked list |
+|---|---|---|
+| Memory | Contiguous | Scattered nodes with pointers |
+| Size | Fixed at compile time | Grows/shrinks at run time |
+| Access | Random, O(1) | Sequential, O(n) |
+| Insert/delete in middle | O(n) shifting | O(1) after finding the node |
+
+### Advantages and disadvantages of arrays
+- **Advantages**: fast random access, simple to use with loops, good cache use, easy to sort and search.
+- **Disadvantages**: fixed size, wasted memory if over-sized, costly insert/delete, all elements must be the same type, no bound checking in C.
 
 ### Common exam program patterns
 - Find max/min/second-largest in an array, sum/average, reverse an array, remove duplicates, frequency count, search a value, find the equilibrium index, replace/rotate elements — all are **single-loop or double-nested-loop** traversals.
 - Matrix problems: sum of two matrices, transpose, identity check, sum of diagonal, sum of a row/column — all use **nested loops** over `arr[i][j]`.
 - Sorting (like bubble sort) shown as a function taking `arr[]` and `n` demonstrates that **the function changes the caller's array directly**, because arrays decay to pointers when passed.
 
-*Source (GfG): Arrays in C, Multidimensional Arrays in C - 2D and 3D Arrays — https://www.geeksforgeeks.org/c/c-arrays/ , https://www.geeksforgeeks.org/c/multidimensional-arrays-in-c/*
+### Common exam traps & quick MCQ facts
+- 7th element of `arr` → **`arr[6]`** (0-based).
+- `int number[] = {10,20,30,40,50}; number[3]` → **40**.
+- `int array[15]` with 4-byte int → **60 bytes**.
+- 2D arrays are also called **matrices**.
+- Smallest array index is the **lower bound** (0 in C).
+- Access method of an array → **random / direct access**.
+- `int a[5] = {1,2};` → remaining elements are **0**.
+- Local array without initializer → **garbage**; global/static → **0**.
+- `int a[];` alone → **compile error**.
+- C does **no bound checking**; `a[10]` on a size-10 array is undefined behaviour.
+- In a 2D parameter, the **column size** must be given.
+- C uses **row-major** storage.
+- `sizeof(arr)/sizeof(arr[0])` fails inside a function (gives pointer size / element size).
+- Sum of `v[i][j] = i − j` over an n × n grid = **0**.
+
+### How to answer the previous questions
+- **Output of array code** — draw the array as a boxed row with indexes; update boxes as statements run; remember 0-based indexing and out-of-range = garbage.
+- **Access 7th element / number[3] / size of int array[15]** — index = position − 1; size = count × 4.
+- **Correct initialization / declared without size** — use the declaration table.
+- **Access methodology / 2D array name / smallest index** — random access; matrices; lower bound.
+- **v[i,j] = i − j sum** — 0 by symmetry.
+- **Max / min / biggest of 10 / max price of 20 items / most significant number / function returning minimum** — single loop keeping a running max/min; write it as a function `int findMin(int a[], int n)` when asked.
+- **Second largest / kth largest / kth smallest** — second-largest loop above, or sort then index.
+- **Restore lost number replaced by 0 / replace 0s** — sum formula n(n+1)/2 minus array sum.
+- **Numbers divisible by 3 / average of numbers divisible by 5** — loop with `if (a[i] % 3 == 0)`; keep sum and count, avg = sum / count (guard count = 0).
+- **Average, above/below average, GPA/total marks, smaller/larger/average of 5 numbers** — one pass for sum, second pass to compare with average; GPA via if-else grade slabs.
+- **Reverse print (বিপরীত দিক থেকে print)** — loop from n−1 down to 0.
+- **Delete duplicates / frequency count / common elements** — nested loops (shift-left for delete, counter for frequency).
+- **Equilibrium index, mountain sequence, all pairs, P+Q range count** — use the patterns 6, 11, 9, 12 above.
+- **Sort student list / selection sort A–Z** — selection sort; for strings use `strcmp`/`strcpy`.
+- **Matrix: sum of rows and columns, diagonal, anti-diagonal of product, transpose, identity, sum of two matrices, different dimensions, best 3 of 4 CT marks, print a matrix with for loop** — use the matrix table; always check dimensions first.
+- **Prime numbers 1 to 100** — nested loop prime check (see Loops topic).
+
+*Source (GfG): Arrays in C, Multidimensional Arrays in C - 2D and 3D Arrays — https://www.geeksforgeeks.org/c/c-arrays/ , https://www.geeksforgeeks.org/c/multidimensional-arrays-in-c/ (address formulas, lower bound, ready-made algorithms: not from GfG)*
 
 **Previous MCQ questions:**
 - **What will be the output of the following C code?** *[Combined Bank Officer (IT) 04.10.2024 compact it 17 (ET: BIBM)]*
