@@ -2747,6 +2747,43 @@ Good design keeps every module focused on doing one thing well internally, while
 
 Before committing resources, an organisation must estimate **how much** a software project will cost, and decide **how** to obtain the software.
 
+GfG: "Software Cost Estimation is a systematic process used to forecast the amount of effort (person-hours or person-months), duration (calendar time), and financial cost required to develop, deploy, and maintain a software product."
+
+**Real-life analogy:** before building a house you get a quotation — how many bricks, how many workers, how many months. Software cost estimation is the quotation for software, and "build vs buy" is the choice between building your own house or buying a ready flat.
+
+### Why estimate cost?
+
+- **Resource planning** — how many developers, tools, servers.
+- **Feasibility** — can it be done within time and budget?
+- **Budget planning** for stakeholders.
+- **Risk minimisation** — spot cost risks early.
+- **Scheduling** — realistic timelines.
+- Basis for **contract negotiation** with the client.
+
+### What drives the cost (key components)
+
+| Component | Effect on cost |
+|---|---|
+| Project size | Measured in **LOC/KLOC** or **Function Points**; bigger = costlier |
+| Complexity | More complex = more time and expertise |
+| Technology and tools | Licences, platforms, special hardware |
+| Risk and uncertainty | Unclear requirements, new technology, new team |
+| Duration | Total time for design, coding, testing, deployment |
+| Team size and skill | Labour cost; skilled people are faster but cost more |
+
+### Estimation techniques
+
+| Technique | How it works |
+|---|---|
+| Expert judgment | Experienced people give an estimate from intuition |
+| Analogous estimation | Use data from a similar past project |
+| Top-down | Estimate the total, then split among components |
+| Bottom-up | Estimate each module, then add them up |
+| COCOMO | Mathematical model from KLOC |
+| Function Point Analysis | Size from delivered user functionality |
+
+Estimation process (GfG): initial assessment → risk and trade-off analysis → start cost modelling → develop the estimate → justify and document it.
+
 ### Build vs Buy vs Modify
 
 ```
@@ -2764,6 +2801,48 @@ Decision factors : time available, budget, how UNIQUE the requirements
      compliance needs
 ```
 
+| Aspect | Custom (build) | Off-the-shelf (buy) | Open-source modification (not from GfG) |
+|---|---|---|---|
+| Fit | Exactly your process | Generic, for many users | Good after customising |
+| Up-front cost | High | Low (licence) | Low licence, medium development |
+| Time to deploy | Long | Quick | Medium |
+| Control | Full | Vendor controls roadmap | Full source access |
+| Maintenance | Your team | Vendor updates | Your team / community |
+| Security | Tailored | Standard | Depends on your review |
+| Risk | Project may fail/overrun | Vendor lock-in, recurring fees | Needs skilled staff; licence terms (e.g. GPL) |
+
+**When to choose (GfG):** custom — unique workflows, complex needs, competitive advantage. Off-the-shelf — standard business functions, urgent need, tight budget.
+
+### The make/buy decision tree (expected cost)
+
+When there are several options with uncertain outcomes, draw a **decision tree**: each option branches into possible outcomes with a **probability** and a **cost**. Then:
+
+```
+Expected cost (option) = Σ (path probability × estimated path cost)
+Choose the option with the LOWEST expected cost (other factors equal).
+```
+
+Classic textbook example (Pressman; numbers not from GfG):
+
+| Option | Outcomes (probability → cost) | Expected cost |
+|---|---|---|
+| **Build** | simple 0.30 → $380K; difficult 0.70 → $450K | 0.3×380 + 0.7×450 = **$429K** |
+| **Reuse** | minor changes 0.40 → $275K; major changes 0.60 → (simple 0.20 → $310K, complex 0.80 → $490K) | 0.4×275 + 0.6×(0.2×310 + 0.8×490) = 110 + 272.4 = **$382.4K** |
+| **Buy** | minor changes 0.70 → $210K; major changes 0.30 → $400K | 0.7×210 + 0.3×400 = **$267K** |
+| **Contract** | no changes 0.60 → $350K; with changes 0.40 → $500K | 0.6×350 + 0.4×500 = **$410K** |
+
+Lowest expected cost = **Buy ($267K)**. But also weigh delivery date, support, licence, and how well the product fits.
+
+```mermaid
+flowchart LR
+    D{"Make or buy?"} --> B1["Build"]
+    D --> B2["Reuse"]
+    D --> B3["Buy and modify"]
+    D --> B4["Contract out"]
+    B1 --> R1["simple 0.3: 380K / difficult 0.7: 450K"]
+    B3 --> R3["minor 0.7: 210K / major 0.3: 400K"]
+```
+
 ### Function Point Analysis (FPA)
 
 Estimates a system's **size and complexity** by counting its functional building blocks — independent of which programming language will be used.
@@ -2777,6 +2856,10 @@ Function Points = UFP x Complexity Adjustment Factor (CAF)
 ```
 - Advantage: **language/technology independent**, so it can be estimated early and compared fairly across different tech stacks.
 - Disadvantage: time-consuming and requires skill to apply consistently.
+
+The five counts fall into two groups (GfG):
+- **Transactional functions:** External Input (EI — data coming in), External Output (EO — data/reports going out), External Inquiry (EQ — input-output pair for retrieval).
+- **Data functions:** Internal Logical File (ILF — data kept inside the application), External Interface File (EIF — data kept by another system).
 
 **Weighting factors** — each of the five counts is multiplied by a weight that depends on how complex those items are (low / average / high):
 
@@ -2795,6 +2878,10 @@ FP  = UFP x CAF
 ```
 "All factors average" means every rating is the middle value 3, so `Σfi = 14 x 3 = 42` and `CAF = 0.65 + 0.01 x 42 = 1.07`.
 
+**The 14 value adjustment factors (general system characteristics)** — full list (not from GfG): data communications, distributed data processing, performance, heavily used configuration, transaction rate, online data entry, end-user efficiency, online update, complex processing, reusability, installation ease, operational ease, multiple sites, facilitate change.
+
+Rating scale for each factor: 0 = no influence, 1 = incidental, 2 = moderate, 3 = average, 4 = significant, 5 = essential (not from GfG).
+
 **Worked example (exam question) — average weights, all factors average:**
 User Input = 50, User Output = 40, User Inquiries = 35, User Files = 6, External Interface = 4.
 ```
@@ -2809,9 +2896,20 @@ FP  = 628 x 1.07      = 671.96  ≈ 672 function points
 ```
 (The weight table, the CAF formula and the method are from GfG. The arithmetic for this particular question is my own working.)
 
+**Worked example 2 (GfG's counts):** EI = 32, EO = 60, EQ = 24, ILF = 8, EIF = 2, average weights.
+```
+32x4 = 128,  60x5 = 300,  24x4 = 96,  8x10 = 80,  2x7 = 14
+Count total = 618
+If all 14 factors are average: FP = 618 x 1.07 = 661.26
+If Σfi = 0 (no influence)     : FP = 618 x 0.65 = 401.7
+If Σfi = 70 (all essential)   : FP = 618 x 1.35 = 834.3
+```
+
+**FPA advantages:** technology-independent, better effort estimates, common language for technical and non-technical people, finds scope changes early. **Disadvantages:** subjective (depends on the analyst), needs detailed requirements, needs training, takes time.
+
 ### COCOMO — Constructive Cost Model
 
-Estimates **effort** (in person-months) from the project's size, measured in **KLOC** (thousands of lines of code).
+Estimates **effort** (in person-months) from the project's size, measured in **KLOC** (thousands of lines of code). Proposed by **Barry Boehm** (1981) (not from GfG).
 ```
 Basic COCOMO :  Effort = a x (KLOC)^b     (a, b depend on project type:
                                             organic, semi-detached, embedded)
@@ -2821,6 +2919,35 @@ Organic       : small, familiar, simple projects
 Semi-detached  : medium size/complexity, mixed team experience
 Embedded        : complex, tightly constrained (hardware, tight deadlines)
 ```
+
+| Aspect | Organic | Semi-detached | Embedded |
+|---|---|---|---|
+| Size (GfG) | 2–50 KLOC | 50–300 KLOC | 300+ KLOC |
+| Complexity | Low | Medium | High |
+| Example | Payroll system | System interfacing | Flight control software |
+
+**Basic COCOMO formulas and constants:**
+```
+Effort  E    = a x (KLOC)^b        person-months
+Time    Tdev = c x (E)^d           months
+Persons      = E / Tdev
+```
+
+| Type | a | b | c | d |
+|---|---|---|---|---|
+| Organic | 2.4 | 1.05 | 2.5 | 0.38 |
+| Semi-detached | 3.0 | 1.12 | 2.5 | 0.35 |
+| Embedded | 3.6 | 1.20 | 2.5 | 0.32 |
+
+**Example (GfG, 400 KLOC):** organic ≈ 1,295 PM, semi-detached ≈ 2,462 PM, embedded ≈ 4,772 PM; development time ≈ 38 months in each case. Organic: persons ≈ 1295 / 38 ≈ 34.
+
+**Example 2 (32 KLOC, organic):** E = 2.4 × 32^1.05 ≈ 2.4 × 38.06 ≈ **91.3 PM**; Tdev = 2.5 × 91.3^0.38 ≈ 2.5 × 5.56 ≈ **13.9 months**; persons ≈ 91.3 / 13.9 ≈ **6.6 ≈ 7 people**.
+
+**Intermediate COCOMO:** E = a × (KLOC)^b × **EAF**, where EAF (Effort Adjustment Factor) comes from **15 cost drivers** in four groups — product (reliability, database size, complexity), hardware (run-time performance, memory, VM volatility, turnaround time), personnel (analyst capability, SE capability, application experience, VM experience, language experience), project (tools, methods, schedule). Constants a = 3.2 / 3.0 / 2.8 for organic / semi-detached / embedded.
+
+**Detailed COCOMO:** splits the software into modules and applies cost drivers phase by phase for higher accuracy.
+
+COCOMO limitation: assumes size is the main driver of cost and ignores individual productivity differences.
 
 ### Software pricing factors
 
@@ -2832,15 +2959,39 @@ Support and maintenance costs
 Risk and complexity of the project
 ```
 
+GfG pricing factors also include: **customer perception** of value (quality, brand), **market demand**, **distribution channel** (direct sale vs reseller mark-up), and **maintenance effort** (larger, more complex, frequently changing systems cost more to maintain). Sommerville's textbook list adds market opportunity, cost-estimate uncertainty, contractual terms, requirements volatility and financial health of the company (not from GfG).
+
 ```mermaid
 flowchart LR
-    D{Build, Buy, or Modify?} --> B1[Build: full control, slow, costly]
-    D --> B2[Buy: fast, may not fit]
-    D --> B3[Modify: middle ground]
+    D{"Build, Buy, or Modify?"} --> B1["Build: full control, slow, costly"]
+    D --> B2["Buy: fast, may not fit"]
+    D --> B3["Modify: middle ground"]
 ```
 The same decision — build, buy or modify — trades control and fit against speed and cost, and the right answer depends entirely on how unique the organisation's actual needs really are.
 
-*Source (GfG): Functional Point (FP) Analysis - Software Engineering, COCOMO Model - Software Engineering — https://www.geeksforgeeks.org/software-engineering/software-engineering-functional-point-fp-analysis/, https://www.geeksforgeeks.org/software-engineering/software-engineering-cocomo-model/*
+### Common exam traps & quick MCQ facts
+
+- FP is **language-independent**; LOC is language-dependent.
+- FP formula: **FP = UFP × [0.65 + 0.01 × Σfi]**; 14 factors, each 0–5.
+- CAF range **0.65 – 1.35**; all average → **1.07**.
+- Average weights: EI 4, EO 5, EQ 4, ILF 10, EIF 7.
+- Value adjustment factors include data communications, distributed processing, performance, transaction rate, reusability, installation ease, multiple sites, facilitate change.
+- COCOMO = **Constructive Cost Model**, by Barry Boehm; input = **KLOC**; output = person-months.
+- Basic COCOMO organic: a = 2.4, b = 1.05; embedded b = 1.20 (largest exponent).
+- Intermediate COCOMO uses **15 cost drivers** → EAF.
+- Payroll = organic; flight control = embedded.
+- Decision tree → choose the **lowest expected cost**.
+- Bottom-up = estimate parts then add; top-down = total then split.
+
+### How to answer the previous questions
+
+- **Value adjustment factors (MCQ):** pick the options from the 14-factor list (data communications, performance, reusability, etc.).
+- **CEO choosing ERP — buy, build, or open-source modification:** compare the three in the table (fit, cost, time, control, maintenance, risk), then recommend: buy a proven ERP if processes are standard and time is short; build if processes are unique and budget allows; open-source modification (e.g. Odoo/ERPNext) if in-house skill exists and licence cost must be low. Justify with time, budget, skills, security.
+- **Compute FP with average weights and CAF:** multiply counts by average weights, add for UFP, multiply by 1.07 (as in worked example 1).
+- **Build / reuse / buy-and-modify decision tree:** draw the tree, put probability × cost on each path, compute expected cost per option, pick the lowest (as in the Pressman table).
+- **Software pricing factors:** development cost, market opportunity/demand, competitor prices, licensing model, support and maintenance, risk/uncertainty, contractual terms, requirements volatility, customer perception.
+
+*Source (GfG): Functional Point (FP) Analysis - Software Engineering, COCOMO Model - Software Engineering, Software Cost Estimation, What is Custom Software Development?, What is Product Pricing? Objectives, Types, and Factors, Cost and efforts of software maintenance — https://www.geeksforgeeks.org/software-engineering/software-engineering-functional-point-fp-analysis/, https://www.geeksforgeeks.org/software-engineering/software-engineering-cocomo-model/, https://www.geeksforgeeks.org/software-engineering/software-cost-estimation/, https://www.geeksforgeeks.org/software-engineering/what-is-custom-software-development/, https://www.geeksforgeeks.org/software-engineering/what-is-product-pricing-objectives-types-and-factors/, https://www.geeksforgeeks.org/software-engineering/cost-and-efforts-of-software-maintenance/. The decision-tree numbers, the full 14-factor list, the rating scale and Sommerville's pricing list are (not from GfG).*
 
 **Previous MCQ questions:**
 - **In software development, value adjustment factors include the following among others:** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*
@@ -2855,6 +3006,17 @@ The same decision — build, buy or modify — trades control and fit against sp
 
 **IT governance** ensures technology decisions support the organisation's goals; **risk management** identifies and controls what could go wrong along the way.
 
+**Simple picture:** IT governance is the "rule book and steering wheel" of IT in a bank; risk management is the "seat belt and airbag"; an IT audit is the "fitness check" done by an independent person to see whether the rules and safety devices actually work.
+
+### Key definitions
+
+- **IT governance** — the leadership, structures and processes that make sure IT supports business goals, uses resources responsibly and manages risk (definition: not from GfG).
+- **IT audit** — GfG: "the process of assessing a company's IT systems, infrastructure, and procedures to ensure they are reliable, secure, and in compliance with all applicable laws and standards."
+  - **Internal audit** — done by the company's own staff.
+  - **External audit** — done by an independent firm.
+- **Risk** — GfG says a risk has two features: **uncertainty** (it may or may not happen) and **loss** (damage if it happens).
+- **Risk management** — "a systematic process of recognizing, evaluating, and handling threats or risks that have an effect on the finances, capital and overall operations of an organization."
+
 ### Policy, Guideline, Procedure — a common confusion
 
 ```
@@ -2867,9 +3029,34 @@ Procedure      : the exact, STEP-BY-STEP instructions to comply with a
              e.g. "To encrypt a new database: 1) ... 2) ... 3) ..."
 ```
 
+| Point | Policy | Standard (not from GfG) | Guideline | Procedure |
+|---|---|---|---|---|
+| Level | Highest, strategic | Tactical | Advisory | Operational |
+| Mandatory? | Yes | Yes | No (recommended) | Yes |
+| Answers | What and why | Which specific rule/technology | Best way (suggested) | How, step by step |
+| Approved by | Senior management/board | IT management | IT/security team | Department |
+| Changes | Rarely | Sometimes | Often | Often |
+
+GfG's related distinctions: policies are general and flexible statements that guide thinking; **rules** are rigid "must / must not" statements; **procedures** are the routine sequence of steps; a **method** is narrower — one step of a procedure.
+
 ### Why an auditor focuses on control as a system
 
 An auditor examines **controls** — the checks and safeguards built into a process — because a single strong control can fail, but a well-designed *system* of controls (multiple, overlapping checks) still catches problems even if one control fails.
+
+More reasons (not from GfG):
+- An auditor cannot check every transaction; if the **control system** is reliable, the output it produces can be trusted (testing controls is cheaper than testing all data).
+- Controls work together — e.g. access control + segregation of duties + logging + review. Judging one alone gives a wrong picture.
+- Weak links (a missing review step) are found only when the whole chain is examined.
+
+**Types of internal controls (not from GfG):**
+
+| Control type | Purpose | Example |
+|---|---|---|
+| Preventive | Stop a problem before it happens | Password, firewall, maker-checker approval |
+| Detective | Find a problem after it happens | Audit log review, IDS, reconciliation |
+| Corrective | Fix the problem and its cause | Backup restore, patching, incident response |
+
+GfG also stresses **IT General Controls (ITGCs)** — controls over system development, change management, access control and IT operations — and **segregation of duties** (no single person can both make and approve a transaction).
 
 ### Types of risk an auditor faces
 
@@ -2880,6 +3067,27 @@ Operational risk      : day-to-day processes fail (system downtime, a
 Compliance risk         : the organisation breaks a law or regulation
 Financial risk            : a decision leads to direct monetary loss
 ```
+
+**Audit risk model** — the classic exam answer for "risks an auditor faces" (not from GfG):
+
+| Audit risk | Meaning |
+|---|---|
+| **Inherent risk** | Risk of a material error that exists naturally, before any control (e.g. complex cash transactions) |
+| **Control risk** | Risk that the organisation's internal controls fail to prevent or detect the error |
+| **Detection risk** | Risk that the **auditor's own** procedures fail to detect the error |
+| **Business / engagement risk** | Risk to the auditor's reputation or of loss from the engagement itself |
+
+Audit Risk = Inherent risk × Control risk × Detection risk (not from GfG). The auditor controls only detection risk — by doing more testing when inherent and control risks are high.
+
+### Types of software risk (GfG)
+
+| Risk type | Description | Example |
+|---|---|---|
+| **Project risks** | Budget, schedule, staff, resources, customer | Schedule slippage, key developer leaves |
+| **Technical risks** | Design, implementation, testing, maintenance | Ambiguous specification, new technology fails |
+| **Business risks** | Product or market problems | Building a product no one wants, losing budget/commitment |
+
+Other ways to classify (common in exams): known, predictable and unpredictable risks; schedule, budget, operational and technical risks (GfG "Common Types of Risk in Project Management").
 
 ### The risk management process
 
@@ -2892,6 +3100,26 @@ Financial risk            : a decision leads to direct monetary loss
 5. Risk monitoring                : track risks throughout the project
 ```
 
+GfG's own version has four steps: **identification → analysis → planning (prevention, mitigation, contingency) → monitoring**.
+
+**Risk exposure (not from GfG):** RE = P × C, where P = probability of the risk and C = cost (loss) if it occurs.
+- Example 1: P = 0.6, C = $50,000 → RE = **$30,000**.
+- Example 2: risk A (0.2 × $100K = $20K) vs risk B (0.7 × $40K = $28K) → handle **B first**.
+
+**Risk response strategies (not from GfG):** avoid (change plan), mitigate/reduce (lower P or C), transfer (insurance, outsourcing, contract), accept (keep a contingency reserve). **RMMM** = Risk Mitigation, Monitoring and Management plan.
+
+### Risk analysis diagram (risk matrix)
+
+```
+                 IMPACT  ->
+              Low        Medium      High
+P   High  | Medium   |  High      | Critical |
+R   Med   | Low      |  Medium    | High     |
+O   Low   | Low      |  Low       | Medium   |
+B
+Plot every risk in a cell; handle Critical/High ones first.  (not from GfG)
+```
+
 ### IT audit frameworks
 
 ```
@@ -2901,16 +3129,64 @@ ISO 31000  : general principles/framework for enterprise risk management
 COSO ERM    : a five-component framework for enterprise risk management
 ```
 
+| Framework | Extra facts (GfG) |
+|---|---|
+| COSO ERM | 2004 (updated 2017); 20 principles in 5 components: governance and culture, strategy and objective-setting, performance, review and revision, information/communication and reporting |
+| ISO 31000 | 2009, revised 2018; principles for enterprise risk management; senior management involvement |
+| BS 31100 | British standard for applying ISO 31000 principles |
+| COBIT | Commonly used IT governance/audit framework (by ISACA — not from GfG) |
+
+### Scenario — auditing a bank's two payment gateways
+
+Possible scenarios/threats the auditor will check (GfG payment-gateway testing and e-commerce threat pages):
+- **Data security:** card data not encrypted, HTTP instead of HTTPS, weak tokenisation.
+- **Attacks:** SQL injection, brute-force login, phishing/spear-phishing of customers and staff.
+- **Fraud:** no fraud detection, missing OTP/2FA, duplicate or fake transactions.
+- **Availability:** one gateway down — is there failover to the other? Timeouts causing double debit.
+- **Reconciliation:** bank records vs gateway settlement reports do not match.
+- **Third-party risk:** gateway providers' SLA, certifications (e.g. PCI DSS — not from GfG), access rights given to vendor staff.
+- **Compliance:** central-bank rules, data-privacy laws, audit logs kept.
+
+### Advantages and limits of risk management (GfG)
+
+| Benefits | Limitations |
+|---|---|
+| Protects against loss; fewer unexpected costs | Too much focus can miss opportunities |
+| Better decisions | Can be costly and resource-intensive |
+| Regulatory compliance | Models may be too complex |
+| Resilience and reputation protection | False sense of security; depends on human judgment; some risks cannot be predicted |
+
 ```mermaid
 flowchart LR
-    I[Identify risks] --> A[Analyse likelihood & impact]
-    A --> P[Prioritise]
-    P --> M[Mitigate]
-    M --> Mo[Monitor continuously]
+    I["Identify risks"] --> A["Analyse likelihood and impact"]
+    A --> P["Prioritise"]
+    P --> M["Mitigate"]
+    M --> Mo["Monitor continuously"]
+    Mo -->|"new risks"| I
 ```
 Risk management is a cycle, not a one-time task — new risks appear and old ones change throughout a project's life, so monitoring feeds straight back into identifying risks again.
 
-*Source (GfG): Risk Management - Software Engineering, How to Become an IT Auditor? — https://www.geeksforgeeks.org/software-engineering/risk-management-software-engineering/, https://www.geeksforgeeks.org/gfg-academy/how-to-become-an-it-auditor/*
+### Common exam traps & quick MCQ facts
+
+- Policy = what (mandatory); procedure = how (step by step); guideline = recommended, not mandatory.
+- Risk has two characteristics: **uncertainty** and **loss**.
+- Software risk types (GfG): **project, technical, business**.
+- Risk exposure = **probability × loss**.
+- Audit risk components: **inherent, control, detection**; auditor controls only detection risk.
+- Preventive control stops, detective control finds, corrective control fixes.
+- **COBIT** = Control Objectives for Information and Related Technologies (IT governance).
+- **COSO ERM** has 5 components and 20 principles; **ISO 31000** = risk management standard.
+- Segregation of duties prevents one person from doing and approving the same transaction.
+- RMMM = Risk Mitigation, Monitoring and Management.
+
+### How to answer the previous questions
+
+- **Policy vs guideline vs procedure + control as a system + four risks:** give the comparison table with examples, the "control as a system" reasons, and four risks — either inherent/control/detection/business (audit-risk view) or strategic/operational/compliance/financial — each with one line and an example.
+- **Auditing two payment gateways — scenarios:** list the scenario bullets (security, attacks, fraud, availability/failover, reconciliation, third-party, compliance).
+- **Software risk কত প্রকার ও risk management process চিত্রসহ:** project, technical, business risks (+ known/predictable/unpredictable) and the cycle diagram identify → analyse → prioritise → mitigate → monitor.
+- **Draw risk analysis diagram:** draw the probability × impact risk matrix and/or the process cycle; mention RE = P × C.
+
+*Source (GfG): Risk Management - Software Engineering, How to Become an IT Auditor?, IT Auditor Interview Questions and Answers, Common Types of Risk in Project Management, Difference between Policies and Rules, Difference between Procedures and Rules, Difference between Procedures and Methods, Payment Gateway Testing with Example Test Cases, Different Types of Threat to E-Commerce — https://www.geeksforgeeks.org/software-engineering/risk-management-software-engineering/, https://www.geeksforgeeks.org/gfg-academy/how-to-become-an-it-auditor/, https://www.geeksforgeeks.org/interview-experiences/it-auditor-interview-questions-and-answers/, https://www.geeksforgeeks.org/software-engineering/common-types-of-risk-in-project-management/, https://www.geeksforgeeks.org/difference-between-policies-and-rules/, https://www.geeksforgeeks.org/business-studies/difference-between-procedures-and-rules/, https://www.geeksforgeeks.org/difference-between-procedures-and-methods/, https://www.geeksforgeeks.org/software-testing-payment-gateway-testing-with-example-test-cases/, https://geeksforgeeks.org/different-types-of-threat-to-e-commerce/. Audit-risk model, internal control types, risk exposure, response strategies, the risk matrix and the "Standard" column are (not from GfG).*
 
 **Previous Written questions:**
 - **Difference between: Policy, Guideline, Procedure; why auditor must focus on control as a system? Explain four types of risks auditor faces, Explain each of theme.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 310 (ET: BIBM)]*
@@ -2921,6 +3197,18 @@ Risk management is a cycle, not a one-time task — new risks appear and old one
 ## Version Control & Software Maintenance (1, 2)
 
 **Version control** tracks changes to source code over time; **software maintenance** is the work done on a system after it is first released.
+
+GfG: a Version Control System (VCS) is a tool that "track[s] and record[s] changes to the codebase, maintaining a structured project history". It lets many developers work together without overwriting each other's work.
+
+**Real-life analogy:** version control is like "Track changes + Save as version 1, 2, 3" in a Word file, but for a whole team. Software maintenance is like servicing a car after you buy it — fixing faults, fitting it for new roads, adding features and preventing future breakdowns.
+
+### Core VCS terms
+
+- **Repository** — storage holding all files, the full change history and metadata.
+- **Revision** — one saved version, identified by a unique ID (hash in Git, number in SVN).
+- **Commit** — a snapshot of changes at one point in time, with a message.
+- **Branch** — a separate copy/line of development for a feature or bug fix.
+- **Merge** — combining changes of one branch into another.
 
 ### Version control systems
 
@@ -2941,6 +3229,21 @@ Push                  : uploads LOCAL commits to a REMOTE repository, so
                     other people can see and pull them
 ```
 
+GfG lists **three types** of VCS:
+
+| Type | How it works | Pros | Cons | Examples |
+|---|---|---|---|---|
+| **Local VCS** | All versions on one computer | No server/internet needed | Only one user; disk failure loses all | RCS (not from GfG) |
+| **Centralized VCS** | One central server; checkout → change → commit directly to server | Team collaboration, visibility, access control | **Single point of failure**; server down = no collaboration | SVN, CVS |
+| **Distributed VCS** | Every developer has a full repository; commit locally, then push/pull | Works offline; every clone is a backup; fast | More concepts to learn | Git, Mercurial, Bazaar |
+
+**Popular tools (GfG):**
+- **Git** — distributed, created by **Linus Torvalds in 2005**; hosted on GitHub, GitLab, Bitbucket.
+- **Subversion (SVN)** — centralized.
+- **Mercurial** — distributed, simple and scalable.
+- **CVS (Concurrent Versions System)** — early centralized system (1990s).
+- **Bazaar** — distributed, by Canonical.
+
 ### Committing vs Pushing
 
 `git commit` saves a checkpoint **only inside your own local repository** — no internet connection is needed, and no one else can see it yet. `git push` then **uploads** those local commits to a shared remote repository (like GitHub), making them visible to the rest of the team.
@@ -2954,6 +3257,19 @@ Working Directory --add--> Staging --commit--> Local Repo --push--> Remote Repo
 | Internet needed? | No | Yes |
 | Who sees the change? | Only you | The whole team |
 - A developer can `commit` many times **offline** to build up a history, but none of those commits reach the team until a `push` is run — **every push sends commits, but a commit by itself does nothing for the team until it is pushed.**
+
+### Basic Git workflow (commands)
+
+```bash
+git clone https://github.com/team/app.git   # copy the remote repo to your PC
+git checkout -b feature-login               # create and switch to a new branch
+git add login.c                              # stage the changed file
+git commit -m "Add login form"               # save snapshot locally
+git pull                                     # fetch + merge others' changes
+git push origin feature-login               # upload your commits
+git merge feature-login                      # (on main) combine the branch
+```
+- `clone` = copy repo; `add` = put changes in the staging area; `commit` = local snapshot; `pull` = download and merge; `push` = upload; `merge` = join branches.
 
 ### Resolving a conflict in Git
 
@@ -2970,6 +3286,27 @@ A **conflict** happens when Git cannot automatically combine two changes to the 
 4. Stage the resolved file and complete the merge with a new commit
 ```
 
+**Worked example:**
+```bash
+$ git merge feature-x
+Auto-merging app.c
+CONFLICT (content): Merge conflict in app.c
+Automatic merge failed; fix conflicts and then commit the result.
+
+# open app.c, keep the right code, delete <<<<<<< ======= >>>>>>> lines
+$ git add app.c
+$ git commit -m "Resolve conflict in app.c"
+$ git push
+```
+- To cancel instead: `git merge --abort` restores the state before the merge (GfG).
+- Avoid conflicts: pull often, keep branches short-lived, communicate who edits which file (not from GfG).
+
+### Software maintenance
+
+GfG: "Software Maintenance is the process of updating and modifying software after it has been delivered to users."
+
+Main maintenance activities: bug fixing, enhancements, performance optimisation, porting/migration to new platforms, re-engineering, documentation.
+
 ### Software maintenance types (recap, applied)
 
 ```
@@ -2980,6 +3317,21 @@ Perfective       : improve performance or add a requested new feature
 Preventive         : restructure code now to reduce FUTURE maintenance cost
 ```
 
+| Type | Trigger | Example | Reactive or proactive |
+|---|---|---|---|
+| **Corrective** | A fault/bug found during use | Interest calculation gives wrong value; fix it | Reactive |
+| **Adaptive** | Environment changes — hardware, OS, third-party API, **government policy, business rules** | New VAT rule; move app to a new OS version | Reactive to environment |
+| **Perfective** | User feedback, new needs | Add a dark mode, speed up reports | Proactive improvement |
+| **Preventive** | Future problems | Refactor messy code, update documentation, add backups | Proactive |
+
+- Perfective maintenance usually takes the **largest share** of maintenance effort (about 50%), corrective the smallest share in many studies (not from GfG).
+
+**Why maintenance is needed (GfG):** correct faults, improve design, add enhancements, interface with other systems, support hardware/software/communication changes, migrate legacy software.
+
+**Challenges:** structure degrades with frequent changes, poor documentation, legacy code needs experts, complexity, changing requirements, low test coverage, staff shortage, high cost.
+
+**Advantages:** better quality, security patches, longer lifespan, less downtime, scalability. **Disadvantages:** costly and time-consuming, risk of new bugs (do regression testing), compatibility issues, technical debt builds up.
+
 ### Patch vs Upgrade
 
 ```
@@ -2989,21 +3341,48 @@ Upgrade    : moving to a NEWER, more substantial VERSION of the software,
            which may add features, change behaviour, or need more testing
 ```
 
-| Point | Patch | Upgrade |
-|---|---|---|
-| Scope | Small, targeted fix | Larger version change |
-| Risk | Lower | Higher — more testing needed |
-| Usually addresses | A bug or security hole | New features, major changes |
+| Point | Patch | Update | Upgrade |
+|---|---|---|---|
+| Meaning (GfG) | Code written to fix and update an application or file | Enhances parts of the same version (e.g. security updates, plug-in support) | Moves to a **newer version** with new/advanced features |
+| Size of change | Small, targeted | Minor | Major |
+| Version number | Same (maybe minor build) | Same | Changes (e.g. 10 → 11) |
+| Disk space | Small | Less | More |
+| Risk / testing | Low | Low–medium | High — more testing needed |
+| Cost | Usually free | Usually free | May be paid |
+
+**Patch types (GfG):** GDR — General Distribution Release (verified bug fixes); SDR — Security-only Distribution Release.
+**Patch management process:** identify vulnerabilities → plan → test compatibility → deploy with minimal disruption.
+
+**Semantic versioning (MAJOR.MINOR.PATCH, e.g. 2.4.1):** MAJOR = incompatible changes (upgrade), MINOR = new backward-compatible features, PATCH = bug fixes (GfG "Introduction to Semantic Versioning").
 
 ```mermaid
 flowchart LR
-    C1[Commit 1] --> C2[Commit 2]
-    C2 --> B[Branch - feature work]
-    B -->|merge| C3[Commit 3 - combined]
+    C1["Commit 1"] --> C2["Commit 2"]
+    C2 --> B["Branch - feature work"]
+    B -->|"merge"| C3["Commit 3 - combined"]
 ```
 A branch lets a developer experiment freely without touching the main line of history, until they're ready to merge their finished work back in.
 
-*Source (GfG): What Is Git Version Control?, Version Control Systems, Difference Between "git commit" and "git push" — https://www.geeksforgeeks.org/git/what-is-git-version-control/, https://www.geeksforgeeks.org/git/version-control-systems/, https://www.geeksforgeeks.org/git/difference-between-git-commit-and-git-push/*
+### Common exam traps & quick MCQ facts
+
+- Modify system to cope with **environment** change (OS, hardware, rules) → **adaptive** maintenance.
+- Bug fix → corrective; new feature/performance → perfective; avoid future problems → preventive.
+- Git is **distributed**; SVN and CVS are **centralized**.
+- Git creator: **Linus Torvalds, 2005**.
+- Centralized VCS weakness: **single point of failure**.
+- `commit` is local; `push` sends to remote; `pull` = fetch + merge.
+- Conflict markers: `<<<<<<<`, `=======`, `>>>>>>>`.
+- `git merge --abort` cancels a conflicting merge.
+- Upgrade changes the version; update/patch keeps it.
+- In semantic versioning the last number is the **patch** number.
+
+### How to answer the previous questions
+
+- **Maintenance to cope with changes in the software environment (MCQ):** **adaptive maintenance**.
+- **What is conflict in git and how to resolve it:** define conflict (same lines changed differently in two branches) → show markers → edit and keep correct code → `git add` → `git commit` → `git push`; mention `git merge --abort`.
+- **Difference between patch and upgrade:** use the patch/update/upgrade table (size, version change, risk, purpose) with examples (security patch vs Windows 10 → 11).
+
+*Source (GfG): What Is Git Version Control?, Version Control Systems, Difference Between "git commit" and "git push", Software Maintenance - Software Engineering, Handling Merge Conflicts in Git, Difference between Update and Upgrade, What is Patch Management?, Introduction to Semantic Versioning, Adaptive maintenance, Perfective Maintenance — https://www.geeksforgeeks.org/git/what-is-git-version-control/, https://www.geeksforgeeks.org/git/version-control-systems/, https://www.geeksforgeeks.org/git/difference-between-git-commit-and-git-push/, https://www.geeksforgeeks.org/software-engineering/software-engineering-software-maintenance/, https://www.geeksforgeeks.org/git/merge-conflicts-and-how-to-handle-them/, https://www.geeksforgeeks.org/operating-systems/difference-between-update-and-upgrade/, https://www.geeksforgeeks.org/ethical-hacking/what-is-patch-management/, https://www.geeksforgeeks.org/software-engineering/introduction-semantic-versioning/, https://www.geeksforgeeks.org/software-engineering/adaptive-maintenance-am-software-engineering/, https://www.geeksforgeeks.org/software-engineering/perfective-maintenance-software-engineering/. Maintenance share percentages, RCS example and conflict-avoidance tips are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the following is an appropriate category of system maintenance performed for the purpose of modifying the system to cope with changes in the software environment?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 113 (ET: N/A)]*
@@ -3015,6 +3394,12 @@ A branch lets a developer experiment freely without touching the main line of hi
 ## Data Flow Diagrams (DFD) (1, 2)
 
 A **Data Flow Diagram (DFD)** shows how data **moves** through a system — between external sources, internal processes, and storage — without describing the exact timing or control logic.
+
+GfG: "A Data Flow Diagram (DFD) is a graphical tool used to represent how data moves through a system." It shows inputs, outputs, data stores and the processes that transform data, and it is easy for both technical and non-technical people to read. A DFD focuses on **what** the system does with data, not **how** it is implemented.
+
+**Real-life analogy:** a map of a post office — letters (data) come in from customers (external entities), are sorted (processes), kept in bins (data stores) and delivered out. The map does not say at what time each step happens; it only shows where letters go.
+
+**Full form:** DFD = **Data Flow Diagram**. It is a tool of **structured analysis** (introduced by Larry Constantine / Yourdon and DeMarco — not from GfG).
 
 ### DFD symbols
 
@@ -3031,6 +3416,27 @@ A **Data Flow Diagram (DFD)** shows how data **moves** through a system — betw
                             a database table, a folder of documents)
 ```
 
+| Component | Yourdon–DeMarco symbol | Gane–Sarson symbol (not from GfG) | Purpose | Naming rule |
+|---|---|---|---|---|
+| Process | Circle (bubble) | Rounded rectangle | Turns input data into output data | Verb phrase: "Verify Login" |
+| Data flow | Arrow | Arrow | Moves data between elements | Noun: "Deposit slip" |
+| Data store | Two parallel lines | Open-ended rectangle | Keeps data for later use | Noun: "Account DB" |
+| External entity (terminator) | Rectangle | Shaded square | Outside source/sink | Noun: "Customer" |
+
+### Rules of drawing a DFD
+
+**Allowed flows (GfG):** entity → process, process → entity, process ↔ data store, process → process.
+
+**Not allowed:**
+- entity → entity directly (it is outside the system),
+- entity → data store directly (data must pass through a process),
+- data store → data store directly.
+
+Other rules (not from GfG):
+- Every process must have at least one input **and** one output (no "black hole" with only inputs, no "miracle" with only outputs).
+- Each process gets a number (1, 2, 3 … then 1.1, 1.2 at the next level).
+- **Balancing:** the inputs/outputs of a child diagram must match the parent process.
+
 ### DFD levels — increasing detail
 
 ```
@@ -3043,6 +3449,21 @@ Level 2 and deeper             : breaks each Level-1 process down further,
      as much detail as needed
 ```
 
+GfG example — payment system:
+- **Level 0:** "Payment System" as one bubble, customer and bank outside.
+- **Level 1:** payment processing, invoice generation, confirmation.
+- **Level 2:** payment processing → payment verification, funds deduction, transaction completion.
+- **Level 3:** the most detailed, with input/output of each step — used only for very complex systems.
+
+Another GfG example — railway reservation: Level 0 = whole system; Level 1 = Search Train, Book Ticket; Level 2 = Verify Availability, Calculate Fare.
+
+### Types of DFD
+
+| Type | Shows | Example |
+|---|---|---|
+| **Logical DFD** | Business processes and data movement, no technology | "Check balance", "Record deposit" |
+| **Physical DFD** | Actual implementation — hardware, software, files, databases, people | "Teller enters slip in CBS terminal; saved in Oracle table" |
+
 ### Worked example — opening a bank account
 
 ```
@@ -3054,21 +3475,77 @@ Level 2 and deeper             : breaks each Level-1 process down further,
 ```
 This traces exactly how data (the form, the approval, the deposit) flows between the applicant, the processes, and the stored account record.
 
+**Level 0 (context) for the same system:**
+```
+              application form, deposit
+[Customer] ----------------------------->  ( 0  Bank Account System )
+[Customer] <-----------------------------    account number, receipt
+[Manager ] ---- signature/approval ----->  ( 0  Bank Account System )
+```
+
+**Level 1 as a mermaid diagram:**
+
+```mermaid
+flowchart LR
+    C["Customer"] -->|"filled form"| P1(("1.0 Receive Application"))
+    P1 -->|"form"| P2(("2.0 Manager Approval"))
+    M["Manager"] -->|"signature"| P2
+    P2 -->|"approved form"| P3(("3.0 Open Account"))
+    P3 -->|"new record"| D1[("D1 Account Database")]
+    C -->|"deposit money"| P4(("4.0 Process Deposit"))
+    P4 -->|"update balance"| D1
+    P4 -->|"activation"| P5(("5.0 Activate Account"))
+    P5 -->|"account active notice"| C
+```
+
 | Point | DFD | Flowchart |
 |---|---|---|
 | Shows | Data movement | Control flow / sequence of steps |
 | Focus | WHAT data goes WHERE | The ORDER operations happen in |
 | Timing/branching shown | No | Yes |
 
+| Point | DFD | ER diagram (not from GfG) |
+|---|---|---|
+| Models | Movement of data through processes | Structure of stored data and relationships |
+| Used in | Process/function modelling | Database design |
+| Key symbols | Process, flow, store, entity | Entity, attribute, relationship |
+
 ```mermaid
 flowchart LR
-    E[External Entity] -->|data| P((Process))
-    P -->|data| D[(Data Store)]
-    P -->|result| E2[External Entity]
+    E["External Entity"] -->|"data"| P(("Process"))
+    P -->|"data"| D[("Data Store")]
+    P -->|"result"| E2["External Entity"]
 ```
 A DFD deliberately leaves out timing and decision logic — it answers only "where does this piece of data come from, and where does it go next."
 
-*Source (GfG): What is DFD (Data Flow Diagram), Levels in Data Flow Diagrams (DFD) — https://www.geeksforgeeks.org/software-engineering/what-is-dfddata-flow-diagram/, https://www.geeksforgeeks.org/software-engineering/levels-in-data-flow-diagrams-dfd/*
+### Advantages and disadvantages (GfG)
+
+| Advantages | Disadvantages |
+|---|---|
+| Clear picture of how data flows | Takes long to draw for big systems |
+| Easy for all stakeholders to understand | Does not show control flow, timing or UI |
+| Breaks the system down step by step | Must be updated often; can become outdated |
+| Helps analysis, design, documentation and testing | Needs some diagramming skill |
+
+### Common exam traps & quick MCQ facts
+
+- DFD = **Data Flow Diagram**.
+- Level 0 DFD = **context diagram** — the whole system as **one** process.
+- Data store symbol = **two parallel lines** (open rectangle in Gane–Sarson).
+- Process = circle/bubble; external entity = rectangle (also called source/sink or terminator).
+- A DFD shows **no control flow, loops or timing** — that is a flowchart.
+- Data cannot flow directly between two data stores, two external entities, or entity ↔ store.
+- Balancing = child level keeps the same inputs/outputs as the parent.
+- Logical DFD = what the business does; physical DFD = how it is implemented.
+- Process names are verbs; flow/store/entity names are nouns.
+
+### How to answer the previous questions
+
+- **DFD stands for (MCQ):** Data Flow Diagram.
+- **DFD কী ও কী কী symbol:** definition + the four-symbol table (process, data flow, data store, external entity), mention levels.
+- **Bank account opening process as DFD:** draw Level 0 (customer, manager, "Bank Account System") and then the Level 1 diagram above: Receive Application → Manager Approval → Open Account → Account Database; Deposit → Activate Account → notice to customer. Label every arrow with the data.
+
+*Source (GfG): What is DFD (Data Flow Diagram), Levels in Data Flow Diagrams (DFD) — https://www.geeksforgeeks.org/software-engineering/what-is-dfddata-flow-diagram/, https://www.geeksforgeeks.org/software-engineering/levels-in-data-flow-diagrams-dfd/. Gane–Sarson symbols, black-hole/miracle and balancing rules, originators, and the DFD vs ER table are (not from GfG).*
 
 **Previous MCQ questions:**
 - **DFD stands for-** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 240 (ET: N/A)]*
