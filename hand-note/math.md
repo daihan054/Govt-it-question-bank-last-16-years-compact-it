@@ -5205,6 +5205,12 @@ In a mixed paper, marks come from finishing the certain questions first — neve
 
 ## Mathematical Induction & Recurrence Relations (0, 3)
 
+### What this topic is about
+- **Mathematical induction (গাণিতিক আরোহ)** is a method to **prove** that a statement is true for every natural number `n` (1, 2, 3, …) without checking infinitely many cases.
+- A **recurrence relation (পুনরাবৃত্ত সম্পর্ক)** defines each term of a sequence using earlier terms — e.g. "each Fibonacci number is the sum of the two before it".
+- They are two sides of one idea: a recurrence **builds** a sequence step by step; induction **proves** a fact about it step by step.
+- Both are core discrete-maths topics for CSE/IT posts because recursion in programs (factorial, Fibonacci, Tower of Hanoi, merge sort) is exactly a recurrence.
+
 ### Mathematical induction
 A proof method for statements about every natural number `n`.
 ```
@@ -5216,7 +5222,13 @@ A proof method for statements about every natural number `n`.
 ```
 Picture a row of dominoes: the base case knocks the first one over, the inductive step guarantees each one knocks over the next.
 
-**Worked example 1.** Prove `1 + 2 + 3 + … + n = n(n+1)/2`.
+Why both steps are needed:
+- Without the base case, nothing starts falling. (Example: "n = n + 1" passes the inductive step but is never true.)
+- Without the inductive step, only the first case is known.
+
+**Strong induction:** in step 2, assume the statement for **all** values 1, 2, …, k (not only k). Useful for recurrences that look back two or more steps.
+
+**Worked example 1 (sum formula).** Prove `1 + 2 + 3 + … + n = n(n+1)/2`.
 ```
    Base : n = 1  ->  LHS = 1 ,  RHS = 1(2)/2 = 1.  True.
 
@@ -5230,7 +5242,7 @@ Picture a row of dominoes: the base case knocks the first one over, the inductiv
    This is exactly the formula with n = k+1.  Proved.
 ```
 
-**Worked example 2.** Prove `3ⁿ − 1` is a multiple of 2 for `n ≥ 1`.
+**Worked example 2 (divisibility).** Prove `3ⁿ − 1` is a multiple of 2 for `n ≥ 1`.
 ```
    Base : n = 1  ->  3 - 1 = 2, a multiple of 2.  True.
 
@@ -5246,15 +5258,52 @@ Picture a row of dominoes: the base case knocks the first one over, the inductiv
 ```
 The technique in step 3 is always the same: write the `(k+1)` case so that the `k` case appears inside it, then substitute the assumption.
 
+**Worked example 3 (sum of odd numbers).** Prove `1 + 3 + 5 + … + (2n − 1) = n²`.
+```
+   Base : n = 1 -> 1 = 1^2.  True.
+   Assume : 1 + 3 + ... + (2k - 1) = k^2
+   Step   : add the next odd number (2k + 1)
+            k^2 + (2k + 1) = (k + 1)^2.  Proved.
+```
+
+**Worked example 4 (inequality).** Prove `2ⁿ > n` for all `n ≥ 1`.
+```
+   Base : 2^1 = 2 > 1.  True.
+   Assume : 2^k > k
+   Step   : 2^(k+1) = 2 . 2^k > 2k = k + k >= k + 1   (since k >= 1)
+            so 2^(k+1) > k + 1.  Proved.
+```
+
+Standard sum formulas (all provable by induction):
+```
+   1 + 2 + ... + n           = n(n+1)/2
+   1^2 + 2^2 + ... + n^2     = n(n+1)(2n+1)/6
+   1^3 + 2^3 + ... + n^3     = [n(n+1)/2]^2
+   1 + 3 + 5 + ... + (2n-1)  = n^2
+   1 + 2 + 4 + ... + 2^(n-1) = 2^n - 1
+```
+
+How to write an induction answer in the exam (layout):
+1. Let `P(n)` be the statement …
+2. **Basis:** show `P(1)` is true.
+3. **Inductive hypothesis:** assume `P(k)` is true for some `k ≥ 1`.
+4. **Inductive step:** show `P(k+1)` using the hypothesis (say clearly "by the hypothesis").
+5. **Conclusion:** "Hence by the principle of mathematical induction, `P(n)` is true for all `n ≥ 1`."
+
 ### Recurrence relations
 A **recurrence relation** defines each term from earlier terms, plus **initial conditions** to start it off.
 ```
    Fibonacci : a_n = a_(n-1) + a_(n-2) ,  a_1 = 1, a_2 = 1
    Factorial : a_n = n . a_(n-1)       ,  a_0 = 1
    Tower of Hanoi : a_n = 2 a_(n-1) + 1 , a_1 = 1   ->  a_n = 2^n - 1
+   Compound interest : A_n = 1.05 A_(n-1) , A_0 = P  ->  A_n = P(1.05)^n
+   Binary search time : T(n) = T(n/2) + 1  ->  O(log n)
+   Merge sort time    : T(n) = 2T(n/2) + n ->  O(n log n)
 ```
+- **Order** of a recurrence = how many steps back it looks (Fibonacci is order 2).
+- **Linear homogeneous** = each term is a constant multiple sum of earlier terms, nothing extra (Fibonacci). `+1` in Hanoi makes it **non-homogeneous**.
 
-**Worked example.** Find a recurrence for the number of bit strings of length `n` with **no two consecutive 0s**.
+**Worked example 5 (written question).** Find a recurrence for the number of bit strings of length `n` with **no two consecutive 0s**.
 
 Think about the **last bit**:
 ```
@@ -5264,14 +5313,24 @@ Think about the **last bit**:
                              n-2 bits are any valid string of length n-2
                                                     -> a_(n-2) ways
 
-   Therefore   a_n = a_(n-1) + a_(n-2)
+   Therefore   a_n = a_(n-1) + a_(n-2)      for n >= 3
 ```
 **Initial conditions:**
 ```
    n = 1 : strings are 0, 1          ->  a_1 = 2
    n = 2 : strings are 01, 10, 11    ->  a_2 = 3   (00 is not allowed)
 ```
-So the counts are 2, 3, 5, 8, 13, … — the **Fibonacci numbers**, shifted.
+So the counts are 2, 3, 5, 8, 13, … — the **Fibonacci numbers**, shifted (`a_n = F(n+2)`).
+Check `n = 3`: valid strings 010, 011, 101, 110, 111 → 5 ✔ (`3 + 2 = 5`).
+
+Similar classic: bit strings that **contain** two consecutive 0s = `2ⁿ − a_n`.
+
+**Worked example 6 (Tower of Hanoi).** Move `n` discs: move `n − 1` discs aside, move the biggest, move `n − 1` back on top.
+```
+   H_n = 2 H_(n-1) + 1,  H_1 = 1
+   H_2 = 3, H_3 = 7, H_4 = 15  ->  H_n = 2^n - 1
+   Proof by induction: H_(k+1) = 2(2^k - 1) + 1 = 2^(k+1) - 1.
+```
 
 ### Solving a linear recurrence
 For `a_n = c₁a_(n−1) + c₂a_(n−2)`:
@@ -5281,6 +5340,14 @@ For `a_n = c₁a_(n−1) + c₂a_(n−2)`:
    3. Distinct roots : a_n = A r1^n + B r2^n
       Equal roots    : a_n = (A + Bn) r^n
    4. Use the initial conditions to find A and B
+```
+**Example 7.** `a_n = 5a_(n−1) − 6a_(n−2)`, `a_0 = 1`, `a_1 = 4`.
+```
+   r^2 = 5r - 6  ->  r^2 - 5r + 6 = 0  ->  r = 2, 3
+   a_n = A 2^n + B 3^n
+   n = 0 : A + B = 1
+   n = 1 : 2A + 3B = 4   ->  B = 2, A = -1
+   a_n = 2 . 3^n - 2^n      (check a_2 = 18 - 4 = 14 = 5x4 - 6x1 ✔)
 ```
 
 ```mermaid
@@ -5294,11 +5361,37 @@ flowchart LR
 ```
 Induction proves a formula; a recurrence discovers one by looking at the last element.
 
+### Induction vs recursion vs iteration
+| Idea | What it does | Example |
+|---|---|---|
+| Recurrence relation | defines a term from earlier terms | `F(n) = F(n−1) + F(n−2)` |
+| Recursion (programming) | a function calls itself | `fact(n) = n * fact(n-1)` |
+| Iteration | a loop computes terms one by one | `for` loop for Fibonacci |
+| Induction | proves a statement for all n | prove `ΣF` formula |
+
+Base case in recursion ↔ base case in induction ↔ initial condition in a recurrence — the same idea three times.
+
 ### Common mistakes
 - Skipping the base case, or checking it for the wrong starting value.
 - "Proving" the `k+1` case without ever using the assumption — that is not induction.
 - Giving a recurrence with no initial conditions. The relation alone does not define the sequence.
 - Using `a₁ = 1, a₂ = 2` for the bit-string problem out of habit; count the actual strings.
+- Assuming what you must prove (writing `P(k+1)` as true at the start).
+
+### Common exam traps & quick MCQ facts
+- Induction has two parts: **basis** and **inductive step**.
+- `1 + 2 + … + n = n(n+1)/2`; sum of first n odd numbers = n².
+- Bit strings with no "00": 2, 3, 5, 8, … (`a_n = a_(n−1) + a_(n−2)`, `a₁ = 2`, `a₂ = 3`).
+- Tower of Hanoi minimum moves = `2ⁿ − 1` (3 discs → 7 moves).
+- Fibonacci: 1, 1, 2, 3, 5, 8, 13, 21, …
+- `3ⁿ − 1` is even for all n ≥ 1; `n³ − n` is divisible by 6.
+- Characteristic equation of `a_n = a_(n−1) + a_(n−2)` is `r² = r + 1`.
+- Merge sort recurrence `T(n) = 2T(n/2) + n` → `O(n log n)`.
+
+### How to answer the previous questions
+- **Recurrence for bit strings of length n with no two consecutive 0s:** case on the last bit → `a_n = a_(n−1) + a_(n−2)`, initial conditions **a₁ = 2, a₂ = 3**; mention the Fibonacci link.
+- **Induction: `3ⁿ − 1` is a multiple of 2:** base n = 1 gives 2; assume `3ᵏ = 2m + 1`; then `3ᵏ⁺¹ − 1 = 2(3m + 1)`; conclude.
+- **Prove `1 + 2 + … + n = n(n+1)/2`:** base n = 1; assume for k; add `(k+1)` to get `(k+1)(k+2)/2`; conclude with the induction principle.
 
 *Source: own knowledge*
 
@@ -5309,17 +5402,24 @@ Induction proves a formula; a recurrence discovers one by looking at the last el
 
 ## Statistics — Mean, Median & Mode (1, 1)
 
+### What this topic is about
+- **Statistics (পরিসংখ্যান)** collects, arranges and summarises data.
+- **Measures of central tendency (কেন্দ্রীয় প্রবণতা)** — mean (গড়), median (মধ্যমা) and mode (প্রচুরক) — give one number that represents the whole data set.
+- Real-life analogy: a class's "average mark" (mean), the mark of the student standing exactly in the middle of a sorted line (median), and the most common mark (mode).
+- Exams ask: compute all three from a list, use the empirical relation, and say which one suits a situation.
+
 ### The three averages
 ```
-   MEAN   = sum of all values / number of values
+   MEAN   = sum of all values / number of values        (x-bar = Σx / n)
    MEDIAN = the middle value after sorting
-            odd count  -> the single middle value
-            even count -> the average of the two middle values
+            odd count  -> the single middle value, position (n+1)/2
+            even count -> the average of the two middle values,
+                          positions n/2 and n/2 + 1
    MODE   = the value that occurs most often
-            (no repeat -> no mode; two winners -> bimodal)
+            (no repeat -> no mode; two winners -> bimodal; more -> multimodal)
 ```
 
-**Worked example.** Data: 24, 24, 23, 25, 28, 30, 22, 12.
+**Worked example 1 (written question).** Data: 24, 24, 23, 25, 28, 30, 22, 12.
 ```
    Sorted : 12, 22, 23, 24, 24, 25, 28, 30      (8 values)
 
@@ -5327,18 +5427,43 @@ Induction proves a formula; a recurrence discovers one by looking at the last el
    Median = average of the 4th and 5th = (24 + 24)/2 = 24
    Mode   = 24   (it appears twice, everything else once)
 ```
+Notice mean (23.5) < median (24): the low outlier 12 pulls the mean down.
+
+**Worked example 2 (odd count).** 7, 3, 9, 5, 3.
+```
+   Sorted : 3, 3, 5, 7, 9   (n = 5, middle position 3)
+   Mean = 27/5 = 5.4 ,  Median = 5 ,  Mode = 3
+```
+
+### Properties of the mean
+- Sum of deviations from the mean is always **zero**: `Σ(x − x̄) = 0`.
+- Add a constant `c` to every value → mean increases by `c` (median and mode too).
+- Multiply every value by `k` → mean is multiplied by `k`.
+- Combined mean of two groups: `(n₁x̄₁ + n₂x̄₂)/(n₁ + n₂)`.
+- **Weighted mean** = `Σ(w x)/Σw`.
+- Other means: geometric mean `(x₁x₂…xₙ)^(1/n)`, harmonic mean `n / Σ(1/x)`. For positive data **AM ≥ GM ≥ HM**.
 
 ### The empirical relation
-For a moderately skewed distribution:
+For a moderately skewed distribution (Karl Pearson's relation):
 ```
    Mode = 3 x Median - 2 x Mean
 
    Rearranged :  Median = (Mode + 2 x Mean) / 3
+                 Mean   = (3 x Median - Mode) / 2
+   Also written : Mean - Mode = 3 (Mean - Median)
 ```
-**Example.** Mode = 7, Mean = 8.
+**Example 3 (MCQ).** Mode = 7, Mean = 8.
 ```
-   Median = (7 + 2 x 8)/3 = 23/3 = 7.67
+   Median = (7 + 2 x 8)/3 = 23/3 = 7.67  (7 2/3)
 ```
+**Example 4.** Mean = 20, median = 18 → mode = `3 × 18 − 2 × 20 = 14`.
+
+### Skewness and the order of the averages
+| Shape | Order | Picture |
+|---|---|---|
+| Symmetric (normal) | mean = median = mode | bell, balanced |
+| Positively (right) skewed | mode < median < mean | long tail to the right (incomes) |
+| Negatively (left) skewed | mean < median < mode | long tail to the left (easy-exam marks) |
 
 ### Which average to use
 | Situation | Best average | Why |
@@ -5346,6 +5471,7 @@ For a moderately skewed distribution:
 | Data is symmetric, no outliers | Mean | Uses every value |
 | Data has extreme outliers (income, house price) | Median | Not dragged by extremes |
 | Data is categories (shoe size, favourite colour) | Mode | Mean has no meaning |
+| Open-ended classes ("60 and above") | Median | mean cannot be computed |
 
 A single huge value ruins the mean but barely moves the median — that is why income is always reported as a median.
 
@@ -5354,19 +5480,41 @@ A single huge value ruins the mean but barely moves the median — that is why i
    Range    = maximum - minimum
    Variance sigma^2 = sum( (x - mean)^2 ) / n
    Standard deviation sigma = sqrt(variance)
+   Coefficient of variation = sigma / mean x 100%
 ```
-For the data above, range = `30 − 12 = 18`.
+For the data above, range = `30 − 12 = 18`. (Full details in the Standard Deviation topic.)
 
 ### Other positional measures
 ```
    Quartiles : Q1 (25%), Q2 = median (50%), Q3 (75%)
    Interquartile range IQR = Q3 - Q1
+   Deciles divide into 10 parts, percentiles into 100
 ```
 The IQR describes the middle half of the data and ignores outliers entirely.
 
-### Grouped data
+### Grouped data (frequency table)
 ```
-   Mean = sum(f x x) / sum(f)      f = frequency, x = class midpoint
+   Mean   = sum(f x x) / sum(f)      f = frequency, x = class midpoint
+
+   Median = L + [ (N/2 - cf) / f ] x h
+      L  = lower boundary of the median class
+      N  = total frequency
+      cf = cumulative frequency BEFORE the median class
+      f  = frequency of the median class
+      h  = class width
+
+   Mode   = L + [ (f1 - f0) / (2 f1 - f0 - f2) ] x h
+      f1 = frequency of the modal class, f0 = class before, f2 = class after
+```
+**Example 5 (grouped).**
+```
+   Class   0-10  10-20  20-30  30-40
+   f        5     8      12     5        N = 30
+   Midpoint 5    15      25     35
+   Mean = (25 + 120 + 300 + 175)/30 = 620/30 = 20.67
+   Median class: N/2 = 15 -> cumulative 5, 13, 25 -> class 20-30
+   Median = 20 + (15 - 13)/12 x 10 = 20 + 1.67 = 21.67
+   Modal class 20-30: Mode = 20 + (12 - 8)/(24 - 8 - 5) x 10 = 20 + 3.64 = 23.64
 ```
 
 ```mermaid
@@ -5379,11 +5527,37 @@ flowchart LR
 ```
 Sorting first makes the median and mode immediate and prevents most slips.
 
+### Mean vs median vs mode
+| | Mean | Median | Mode |
+|---|---|---|---|
+| Uses all values | yes | no | no |
+| Affected by outliers | strongly | hardly | no |
+| Always exists | yes | yes | not always |
+| Unique | yes | yes | may be several |
+| Works for categories | no | no (unless ordered) | yes |
+| Found graphically by | — | ogive | histogram |
+
 ### Common mistakes
 - Finding the median without sorting the data first.
 - With an even count, picking one middle value instead of averaging the two.
 - Saying there is "no mode" when two values tie — that is **bimodal**.
-- Mixing up the empirical relation; the mode has the coefficient 3, the mean 2.
+- Mixing up the empirical relation; the mode has the coefficient 3 on the median and 2 on the mean (`Mode = 3Md − 2M`).
+- Dividing by the wrong count when a value repeats (count every occurrence).
+
+### Common exam traps & quick MCQ facts
+- Mode = 7, mean = 8 → median = **23/3 ≈ 7.67**.
+- `Mode = 3 Median − 2 Mean`.
+- 24, 24, 23, 25, 28, 30, 22, 12 → mean **23.5**, median **24**, mode **24**.
+- Symmetric distribution: mean = median = mode.
+- Median = second quartile = 50th percentile.
+- Sum of deviations from the mean = 0.
+- AM ≥ GM ≥ HM; for two numbers `GM² = AM × HM`.
+- Median is best for skewed data (income).
+- Mode is the only average for nominal (category) data.
+
+### How to answer the previous questions
+- **Mode 7, mean 8 → median:** `Median = (Mode + 2 Mean)/3 = 23/3 ≈` **7.67**.
+- **Mean, median, mode of 24, 24, 23, 25, 28, 30, 22, 12:** sort first; mean `188/8 =` **23.5**; median `(24 + 24)/2 =` **24**; mode **24**. Show the sorted list and the formulas in the written answer.
 
 *Source: own knowledge*
 
@@ -5397,13 +5571,38 @@ Sorting first makes the median and mode immediate and prevents most slips.
 
 **Why it may come:** this is a government **IT** exam, and base conversion sits on the border of maths and computer fundamentals. The paper already asks about bit strings and `2^n` type indices, so a direct "convert 1011 to decimal" or "add two binary numbers" question is very likely.
 
+### What this topic is about
+- A **number system** is a way to write numbers using a fixed set of digits. The **base (radix)** = how many different digits it uses.
+- Humans use **decimal** (base 10) because we have ten fingers. Computers use **binary** (base 2) because a circuit is either OFF (0) or ON (1).
+- **Octal** (base 8) and **hexadecimal** (base 16) are short-hand ways to write long binary strings (memory addresses, colour codes like `#FF0000`, MAC addresses).
+- Real-life analogy: a car odometer. In decimal each wheel goes 0–9 then rolls over; in binary each wheel goes only 0–1.
+
 ### The bases
-| Base | Name | Digits used |
-|---|---|---|
-| 2 | Binary | 0, 1 |
-| 8 | Octal | 0–7 |
-| 10 | Decimal | 0–9 |
-| 16 | Hexadecimal | 0–9, A–F (A=10 … F=15) |
+| Base | Name | Digits used | Example |
+|---|---|---|---|
+| 2 | Binary | 0, 1 | (1011)₂ |
+| 8 | Octal | 0–7 | (237)₈ |
+| 10 | Decimal | 0–9 | (159)₁₀ |
+| 16 | Hexadecimal | 0–9, A–F (A=10 … F=15) | (2AF)₁₆ |
+
+Place values (positional system): each place is the base raised to a power, starting from 0 on the right.
+```
+   Binary places : ... 128  64  32  16  8  4  2  1
+   Octal places  : ... 512  64   8   1
+   Hex places    : ... 4096 256  16  1
+```
+
+### Quick reference table (0–15)
+| Dec | Bin | Oct | Hex | Dec | Bin | Oct | Hex |
+|---|---|---|---|---|---|---|---|
+| 0 | 0000 | 0 | 0 | 8 | 1000 | 10 | 8 |
+| 1 | 0001 | 1 | 1 | 9 | 1001 | 11 | 9 |
+| 2 | 0010 | 2 | 2 | 10 | 1010 | 12 | A |
+| 3 | 0011 | 3 | 3 | 11 | 1011 | 13 | B |
+| 4 | 0100 | 4 | 4 | 12 | 1100 | 14 | C |
+| 5 | 0101 | 5 | 5 | 13 | 1101 | 15 | D |
+| 6 | 0110 | 6 | 6 | 14 | 1110 | 16 | E |
+| 7 | 0111 | 7 | 7 | 15 | 1111 | 17 | F |
 
 ### Any base → decimal
 Multiply each digit by its place value and add.
@@ -5418,7 +5617,7 @@ For fractions the places continue as `2^-1, 2^-2, …`:
 ```
 
 ### Decimal → any base
-Divide repeatedly and read the remainders **upward**.
+Divide repeatedly and read the remainders **upward** (last remainder = most significant digit).
 ```
    45 to binary:
       45 / 2 = 22  r 1
@@ -5429,12 +5628,20 @@ Divide repeatedly and read the remainders **upward**.
        1 / 2 =  0  r 1
    Read upward: 101101
 ```
+**Example (decimal → hex).** 687 to hex:
+```
+   687 / 16 = 42 r 15 (F)
+    42 / 16 =  2 r 10 (A)
+     2 / 16 =  0 r 2
+   Read upward: 2AF  ✔ (matches the earlier example)
+```
 For the fractional part, multiply by the base repeatedly and read the integer parts **downward**:
 ```
    0.625 to binary:  0.625x2 = 1.25 -> 1
                      0.25 x2 = 0.5  -> 0
                      0.5  x2 = 1.0  -> 1     =>  0.101
 ```
+Some fractions never end in binary: 0.1 (decimal) = 0.000110011… (that is why `0.1 + 0.2 ≠ 0.3` exactly in many programming languages).
 
 ### Binary ↔ octal ↔ hexadecimal (the fast route)
 Never go through decimal. Group the bits.
@@ -5445,19 +5652,35 @@ Never go through decimal. Group the bits.
    110101110  ->  110 101 110  ->  (656)_8
    110101110  ->  0001 1010 1110  ->  (1AE)_16
 ```
+Reverse: replace each octal digit by 3 bits, each hex digit by 4 bits.
+```
+   (7F)_16 -> 0111 1111 -> (1111111)_2 = 127
+   (57)_8  -> 101 111   -> (101111)_2 = 47
+   Octal -> Hex: go through binary.  (57)_8 = 101111 = 0010 1111 = (2F)_16
+```
+For fractions, group from the binary point outward: `0.1011 → 0.1011 (hex B)`, `0.101 1 → 0.101 100 → octal 0.54`.
 
 ### Binary arithmetic
 ```
-   0+0 = 0 ,  0+1 = 1 ,  1+0 = 1 ,  1+1 = 10 (write 0, carry 1)
+   Addition       : 0+0 = 0 ,  0+1 = 1 ,  1+1 = 10 (write 0, carry 1),  1+1+1 = 11
+   Subtraction    : 0-0 = 0 ,  1-0 = 1 ,  1-1 = 0 ,  0-1 = 1 (borrow 1)
+   Multiplication : like decimal, digits are only 0 or 1 (shift and add)
 
        1011   (11)
      + 1101   (13)
      ------
       11000   (24)
+
+       1101   (13)
+     -  110   (6)
+     ------
+        111   (7)
 ```
+Multiplying by 2 = shift left by one bit; dividing by 2 = shift right.
 
 ### Signed numbers
 ```
+   Sign-magnitude : first bit 0 = +, 1 = -, rest = size  (+5 = 0000 0101, -5 = 1000 0101)
    1's complement : flip every bit
    2's complement : flip every bit, then add 1
 
@@ -5466,8 +5689,17 @@ Never go through decimal. Group the bits.
 
    Range of an n-bit 2's-complement number : -2^(n-1) to 2^(n-1) - 1
    8 bits -> -128 to +127
+   Unsigned n bits : 0 to 2^n - 1   (8 bits -> 0 to 255)
 ```
 Subtraction is done by adding the 2's complement, which is why computers need only an adder.
+**Example.** `7 − 5` in 4 bits: `0111 + 1011 = 1 0010` → drop the carry → `0010 = 2` ✔.
+- 1's complement has two zeros (+0 and −0); 2's complement has only one zero.
+
+### Other codes (MCQ favourites)
+- **BCD (8421):** each decimal digit in 4 bits. 59 → `0101 1001` (not the binary of 59, which is 111011).
+- **Gray code:** consecutive numbers differ in one bit. Binary → Gray: first bit same, then XOR neighbouring bits (`1011 → 1110`).
+- **Excess-3:** BCD + 3 (5 → 1000).
+- **ASCII:** 7-bit code; 'A' = 65, 'a' = 97, '0' = 48.
 
 ### Counting facts worth remembering
 ```
@@ -5475,6 +5707,7 @@ Subtraction is done by adding the 2's complement, which is why computers need on
    2^10 = 1024 (1 K)    2^20 = 1 M    2^30 = 1 G
    1 byte = 8 bits ,  1 nibble = 4 bits
    1 hex digit = 4 bits ,  1 octal digit = 3 bits
+   Largest n-digit number in base b = b^n - 1   (3-digit octal: 511)
 ```
 
 ```mermaid
@@ -5486,11 +5719,35 @@ flowchart LR
 ```
 Binary is the hub — convert into binary first, then regroup the bits.
 
+### Base-x equation type
+**Example.** If `(25)_x = (21)_10`, find x: `2x + 5 = 21` → **x = 8**. Also check every digit is smaller than the base.
+
 ### Common mistakes
 - Reading the division remainders downward instead of upward.
-- Grouping bits from the **left**; grouping must start from the right.
+- Grouping bits from the **left**; grouping must start from the right (for whole numbers).
 - Forgetting to pad the leftmost group with zeros (`110` → `0110` for hex).
 - Using digits 8 or 9 in an octal number.
+- Confusing BCD with plain binary.
+- Forgetting the "+1" in 2's complement.
+
+### Common exam traps & quick MCQ facts
+- (1011)₂ = 11; (1111)₂ = 15; (11111111)₂ = 255.
+- (FF)₁₆ = 255; (10)₁₆ = 16; (10)₈ = 8.
+- 1 hex digit = 4 bits; 1 octal digit = 3 bits.
+- 8-bit 2's complement range: −128 to +127.
+- 2's complement of 0101 = 1011.
+- `1 + 1 = 10` in binary.
+- Base of hexadecimal = 16; it uses 16 symbols.
+- BCD of 25 = 0010 0101.
+- 0.1 (decimal) has no exact binary form.
+
+### How to answer the previous questions
+No question from this topic has appeared yet. Likely patterns and approach:
+- **Convert binary/octal/hex to decimal:** multiply each digit by its place value and add.
+- **Convert decimal to binary/hex:** repeated division, read remainders upward (fraction: repeated multiplication, read downward).
+- **Binary ↔ octal/hex:** group 3 or 4 bits from the right.
+- **Add/subtract binary numbers or find 2's complement:** use the rules above and check by converting to decimal.
+- **Find the base x:** expand both sides with place values and solve.
 
 *Source: own knowledge*
 
