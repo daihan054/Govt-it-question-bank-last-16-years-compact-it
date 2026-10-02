@@ -43,6 +43,9 @@ Source: `all-previous-year-answer/written-answers/database.md` and `all-previous
 - **SELECT** retrieves data from one or more tables and shows it as rows and columns.
 - Basic form: `SELECT column1, column2 FROM table_name WHERE condition;`
 - `SELECT *` gets every column; naming columns gets only those columns.
+- The **result of a SELECT is itself a table** (a relation / "result set"). That is why a SELECT can be put inside another SELECT (a subquery) or inside `FROM` (a derived table).
+- SELECT is a **DML** command (some books call it **DQL – Data Query Language**). It only **reads** data; it never changes the table.
+- **Real-life analogy:** a table is a big register book. `SELECT` is you asking a clerk: "From the *Employee* register (FROM), only look at Dhaka people (WHERE), make piles by department (GROUP BY), keep only piles bigger than 5 (HAVING), read out name and salary (SELECT), sorted by salary (ORDER BY)."
 
 ```mermaid
 flowchart TD
@@ -53,6 +56,20 @@ flowchart TD
     E --> F[ORDER BY: sort]
 ```
 This is the **logical order** a SELECT query is worked out in — not the order it is typed in.
+
+#### Written order vs execution order
+| Step | Order you **write** | Order SQL **executes** (logical) |
+|---|---|---|
+| 1 | `SELECT` | `FROM` (and `JOIN … ON`) |
+| 2 | `FROM` | `WHERE` |
+| 3 | `WHERE` | `GROUP BY` |
+| 4 | `GROUP BY` | `HAVING` |
+| 5 | `HAVING` | `SELECT` (+ `DISTINCT`) |
+| 6 | `ORDER BY` | `ORDER BY` |
+| 7 | `LIMIT` / `TOP` | `LIMIT` / `TOP` |
+
+- So the clause **executed first** is `FROM`. The clause that **must be present** to get data is `SELECT … FROM`.
+- Because `WHERE` runs before `SELECT`, a column alias made in `SELECT` cannot be used in `WHERE` — but it can be used in `ORDER BY`.
 
 ### Main clauses
 | Clause | Job |
@@ -65,8 +82,43 @@ This is the **logical order** a SELECT query is worked out in — not the order 
 | `DISTINCT` | Remove duplicate rows from the result |
 | `LIMIT` | Restrict the number of rows returned |
 
+- `ORDER BY` default is **ASC** (ascending). `ORDER BY salary DESC, name ASC` sorts by salary first, then by name for ties.
+- `LIMIT 3` (MySQL/PostgreSQL) = `TOP 3` (SQL Server) = `FETCH FIRST 3 ROWS ONLY` / `ROWNUM <= 3` (Oracle).
+- `DISTINCT` is the **qualifier/modifier/keyword** that removes duplicate rows from the output. `SELECT DISTINCT country FROM customers;`
+
+#### GfG examples of each clause
+```sql
+SELECT first_name, last_name FROM customers;          -- specific columns
+SELECT * FROM customers;                              -- all columns
+SELECT first_name FROM customers WHERE age = 21;      -- filter rows
+SELECT country, COUNT(*) AS customer_count
+FROM customers GROUP BY country;                      -- group + aggregate
+SELECT DISTINCT country FROM customers;               -- unique values
+SELECT country, COUNT(*) AS customer_count
+FROM customers GROUP BY country HAVING COUNT(*) >= 2; -- filter groups
+SELECT * FROM customers ORDER BY age DESC;            -- sort
+SELECT * FROM customers LIMIT 3;                      -- first 3 rows
+```
+
+### Operators used in WHERE
+| Kind | Operators | Example |
+|---|---|---|
+| Comparison | `=`, `<>` / `!=`, `>`, `<`, `>=`, `<=` | `salary >= 30000` |
+| Logical connectives | `AND`, `OR`, `NOT` | `city='Dhaka' AND salary>20000` |
+| Range | `BETWEEN a AND b` (both ends **included**) | `salary BETWEEN 25000 AND 50000` |
+| List | `IN (...)`, `NOT IN (...)` | `dept IN ('IT','HR')` |
+| Pattern | `LIKE`, `NOT LIKE` | `name LIKE 'A%'` |
+| NULL test | `IS NULL`, `IS NOT NULL` | `commission_pct IS NULL` |
+| Subquery | `EXISTS`, `ANY`/`SOME`, `ALL` | `salary > ALL (SELECT ...)` |
+
+- SQL logical connectives are only **AND, OR, NOT**. `XOR`/`NAND`/`IF` are **not** standard SQL connectives (MySQL has `XOR` as an extension, *not from GfG*).
+- When three or more `OR` conditions test the **same column**, use `IN` — it is shorter and easier: `WHERE dept='IT' OR dept='HR' OR dept='Admin'` = `WHERE dept IN ('IT','HR','Admin')`.
+- **NULL trap:** `WHERE salary = NULL` is **syntactically valid** but always returns **no rows**, because any comparison with NULL gives UNKNOWN. Always write `salary IS NULL`.
+- `SELECT NULL FROM EMPLOYEE;` is also valid — it prints one NULL per row.
+
 ### Aggregate functions
 - Aggregate functions take **many rows** and return **one value**. They ignore `NULL`s (except `COUNT(*)`).
+
 | Function | Meaning |
 |---|---|
 | `COUNT(*)` | Count all rows, `NULL`s included |
@@ -75,31 +127,253 @@ This is the **logical order** a SELECT query is worked out in — not the order 
 | `SUM(col)` | Total of non-NULL values |
 | `AVG(col)` | Average of non-NULL values |
 | `MIN(col)` / `MAX(col)` | Smallest / largest value |
+
 - Example: `SELECT department, AVG(salary) FROM Employee GROUP BY department HAVING AVG(salary) > 30000;` — average salary **per department**, keeping only departments whose average is above 30000.
+- The **five built-in aggregate functions** of SQL: **COUNT, SUM, AVG, MIN, MAX**. `SUM`, `AVG`, `MAX` are all members (subset) of **aggregate** functions.
+- Functions like `UPPER`, `LOWER`, `ROUND`, `SUBSTR`, `LENGTH`, `NOW` are **scalar (single-row) functions**, *not* aggregate. Typical "which is NOT an aggregate function?" answer: `UPPER()`, `ROUND()`, `MID()`, `TOTAL()`.
+- **Where can aggregates go?** In the `SELECT` list and in the `HAVING` clause (and `ORDER BY`). They **cannot** be used in the `WHERE` clause.
+- `AVG(col) = SUM(col) / COUNT(col)` — NULL rows are left out of both the top and the bottom.
+- `SUM(DISTINCT col)` and `AVG(DISTINCT col)` add/average only the unique values.
+
+#### Worked example 1 — aggregates with NULL
+Table `Employee`:
+
+| id | name | salary |
+|---|---|---|
+| 1 | Rafi | 20000 |
+| 2 | Mina | 30000 |
+| 3 | Joy | NULL |
+| 4 | Tuli | 30000 |
+
+| Query | Result | Why |
+|---|---|---|
+| `COUNT(*)` | 4 | all rows |
+| `COUNT(salary)` | 3 | NULL skipped |
+| `COUNT(DISTINCT salary)` | 2 | 20000, 30000 |
+| `SUM(salary)` | 80000 | 20000+30000+30000 |
+| `AVG(salary)` | 26666.67 | 80000 / 3 (not / 4) |
+| `MAX(salary)` / `MIN(salary)` | 30000 / 20000 | NULL ignored |
+
+### GROUP BY and HAVING
+- `GROUP BY col` puts all rows with the same value of `col` into one group. Every column in `SELECT` must be **either in GROUP BY or inside an aggregate**.
+- `HAVING` filters **groups**; `WHERE` filters **rows**.
+
+| Aspect | WHERE | HAVING |
+|---|---|---|
+| Timing | Before grouping/aggregation | After aggregation |
+| GROUP BY needed? | No | Normally used with GROUP BY |
+| Works on | Individual rows | Groups (aggregated values) |
+| Aggregate functions | Cannot contain | Can contain |
+| Statements | SELECT, UPDATE, DELETE | SELECT only |
+| Function type | Single-row (UPPER, LOWER) | Multi-row (SUM, COUNT) |
+
+#### Worked example 2 — department summary (most asked written question)
+`Employee(EmpID, Name, Department, Salary)` — show each department, number of employees and average salary.
+```sql
+SELECT Department,
+       COUNT(*)     AS Total_Employees,
+       AVG(Salary)  AS Avg_Salary
+FROM   Employee
+GROUP  BY Department;
+```
+- Line 1–3: the output columns; `AS` gives a nice column name.
+- `GROUP BY Department` → one output row per department.
+- Data: IT(40000, 60000), HR(30000) → output: `IT | 2 | 50000`, `HR | 1 | 30000`.
+- Add `HAVING AVG(Salary) > 42000` → only `IT` remains.
+
+#### Worked example 3 — WHERE + GROUP BY + HAVING together
+Sales(sales_id, salesman, region, sales_amount): regions with at least 5 sales and average sale above 50000, showing the biggest sale.
+```sql
+SELECT region, MAX(sales_amount) AS max_sale
+FROM   Sales
+WHERE  sales_amount > 0          -- row filter (runs first)
+GROUP  BY region
+HAVING COUNT(*) >= 5 AND AVG(sales_amount) > 50000;   -- group filter
+```
 
 ### Filtering with LIKE and wildcards
 - `WHERE name LIKE 'A%'` — starts with A. `'%A'` — ends with A. `'%A%'` — contains A. `_` matches exactly one character.
 - `LIKE` is for **pattern matching text**; `=` is for an **exact match**. Use `IN (...)` instead of many `OR`s: `WHERE dept IN ('IT','HR')`.
 
+| Wildcard | Meaning |
+|---|---|
+| `%` | zero or more characters |
+| `_` | exactly one character |
+| `[abc]` | any one character inside the brackets (SQL Server) |
+| `[a-f]` | any one character in the range (hyphen inside brackets) |
+
+| Pattern | Matches |
+|---|---|
+| `'a%'` | starts with a |
+| `'%a'` | ends with a |
+| `'a%t'` | starts with a and ends with t |
+| `'%wow%'` | contains wow anywhere |
+| `'_a%'` | a in the **second** position |
+| `'a__%'` | starts with a and has at least 3 characters |
+
+```sql
+SELECT * FROM student  WHERE name LIKE 'r%';      -- name starts with r
+SELECT * FROM Employee WHERE name LIKE 'A%Y';     -- starts with A and ends with Y
+SELECT * FROM Employee WHERE name LIKE '_a%';     -- 2nd letter is a
+SELECT * FROM supplier WHERE name NOT LIKE '%Co%';-- does not contain Co
+```
+- Case sensitivity of LIKE depends on the DBMS (MySQL is case-insensitive by default with normal collation; PostgreSQL `LIKE` is case-sensitive and `ILIKE` is not).
+
+**`=` vs `LIKE`**
+
+| `=` | `LIKE` |
+|---|---|
+| Exact match of the whole value | Pattern match with `%` and `_` |
+| `name = 'Rahim'` | `name LIKE 'Ra%'` |
+| Wildcards have no special meaning | `%` and `_` are wildcards |
+| Can use an index fully; faster | Leading `%` usually prevents index use |
+
 ### Subqueries
 - A **subquery** is a query written **inside** another query, in the `WHERE`, `FROM` or `HAVING` clause.
+
 | Type | Returns | Used with |
 |---|---|---|
 | Single-row | Exactly one value | `=`, `>`, `<` |
 | Multi-row | Many values | `IN`, `ANY`, `ALL` |
 | Correlated | Depends on the outer query's current row; runs once per outer row | `EXISTS`, comparisons |
+
 - **Second-highest salary** (classic exam query, subquery style): `SELECT MAX(salary) FROM Employee WHERE salary < (SELECT MAX(salary) FROM Employee);`
 - **Employees earning more than their department's average** (correlated subquery): `SELECT * FROM Employee e WHERE salary > (SELECT AVG(salary) FROM Employee WHERE department = e.department);`
 - A subquery in the `FROM` clause acts like a small temporary table (also called a **derived table**).
+- **How a subquery runs (non-correlated):** 1) inner query runs once, 2) its result is plugged into the outer query, 3) outer query runs. **Correlated:** inner query re-runs for every outer row (slower on big tables).
+- Subqueries also work inside `UPDATE`, `DELETE` and `INSERT`.
+
+| Operator | Meaning | Example |
+|---|---|---|
+| `IN` | equal to any value in the list | `dept_id IN (SELECT dept_id FROM Dept WHERE city='Dhaka')` |
+| `> ANY` / `> SOME` | greater than **at least one** value (> the minimum) | salary greater than *some* CSE instructor |
+| `> ALL` | greater than **every** value (> the maximum) | salary greater than all CSE instructors |
+| `EXISTS` | true if the subquery returns at least one row | customers who have an order |
+
+#### Nth highest value — four methods
+```sql
+-- (a) 2nd highest, subquery
+SELECT MAX(salary) FROM Employee
+WHERE salary < (SELECT MAX(salary) FROM Employee);
+
+-- (b) Nth highest, LIMIT/OFFSET (MySQL): skip N-1, take 1
+SELECT DISTINCT salary FROM Employee
+ORDER BY salary DESC LIMIT 1 OFFSET 1;      -- N = 2
+
+-- (c) Nth highest, correlated COUNT(DISTINCT)
+SELECT DISTINCT salary FROM Employee e1
+WHERE 2-1 = (SELECT COUNT(DISTINCT salary)
+             FROM Employee e2 WHERE e2.salary > e1.salary);
+
+-- (d) Nth highest, DENSE_RANK
+SELECT * FROM (SELECT name, salary,
+        DENSE_RANK() OVER (ORDER BY salary DESC) AS r
+        FROM Employee) t
+WHERE r = 2;
+```
+- Data salaries 9000, 7000, 7000, 5000 → 2nd highest = **7000** by all four methods (DISTINCT / DENSE_RANK handle the tie).
 
 ### Finding duplicates
 - `SELECT name, COUNT(*) FROM Employee GROUP BY name HAVING COUNT(*) > 1;` — names that appear more than once.
 - `SELECT DISTINCT name FROM Employee;` removes duplicate rows from the **output**, but does not delete them from the table.
+- **Delete duplicates but keep one copy** (keep the smallest id):
+```sql
+DELETE FROM Employee
+WHERE id NOT IN (SELECT MIN(id) FROM Employee GROUP BY name);
+```
+(MySQL needs the subquery wrapped in a derived table: `SELECT * FROM (SELECT MIN(id) ...) t` — *not from GfG*.)
 
 ### Common exam query patterns in this bank
 - Second/Nth highest value, duplicate rows, department-wise average/max, top 10%/N% rows, employees earning more than their manager, common values between two tables — all built from `SELECT` + `WHERE`/`HAVING` + a subquery or `GROUP BY`.
 
-*Source (GfG): SQL SELECT Query, SQL Aggregate functions, SQL Subquery — https://www.geeksforgeeks.org/sql/sql-select-query/ , https://www.geeksforgeeks.org/sql/aggregate-functions-in-sql/ , https://www.geeksforgeeks.org/sql/sql-subquery/*
+| Question asks | Query skeleton |
+|---|---|
+| Employees earning more than average | `WHERE salary > (SELECT AVG(salary) FROM Employee)` |
+| Highest salary in each department | `SELECT dept_id, name, salary FROM Employee e WHERE salary = (SELECT MAX(salary) FROM Employee WHERE dept_id = e.dept_id)` |
+| Dept name + average salary (2 tables) | `SELECT d.dept_name, AVG(e.salary) FROM Employee e JOIN Department d ON e.dept_id=d.dept_id GROUP BY d.dept_name` |
+| Salary greater than manager | `SELECT e.name FROM Employee e JOIN Employee m ON e.manager_id=m.emp_id WHERE e.salary > m.salary` (self join) |
+| Same salary, different job | `SELECT a.name FROM Emp a JOIN Emp b ON a.salary=b.salary AND a.job<>b.job` |
+| Even ids | `WHERE MOD(id,2)=0` (or `id % 2 = 0`) |
+| Top 10% rows | `SELECT TOP 10 PERCENT * FROM grade ORDER BY gpa DESC` (SQL Server) |
+| Uncommon names of two tables | `(SELECT name FROM A EXCEPT SELECT name FROM B) UNION (SELECT name FROM B EXCEPT SELECT name FROM A)` |
+| Company payroll < 100000 | `SELECT cname FROM Works GROUP BY cname HAVING SUM(salary) < 100000` |
+| Give 10% raise | `UPDATE Works SET salary = salary*1.10 WHERE cname='First Century Bank'` |
+| Joined between two years | `WHERE hire_date BETWEEN '2002-01-01' AND '2005-12-31'` |
+| Round salary to thousands | `ROUND(salary, -3)` |
+| First letter capital | `INITCAP(first_name)` (Oracle) |
+
+#### Worked example 4 — customer total over 5000 (3 tables)
+`Customer(customerID, name)`, `Accounts(accountID, customerID)`, `Orders(orderID, accountID, orderAmount)`
+```sql
+SELECT c.customerID, c.name, SUM(o.orderAmount) AS total_amount
+FROM   Customer c
+JOIN   Accounts a ON a.customerID = c.customerID
+JOIN   Orders   o ON o.accountID  = a.accountID
+GROUP  BY c.customerID, c.name
+HAVING SUM(o.orderAmount) > 5000;
+```
+- Joins connect customer → account → order. `GROUP BY` makes one row per customer. `HAVING` keeps totals above 5000 (cannot use `WHERE` because it is an aggregate).
+
+#### Worked example 5 — CASE inside UPDATE
+```sql
+UPDATE Employee
+SET salary = CASE WHEN dept='IT' THEN salary*1.10
+                  WHEN dept='HR' THEN salary*1.05
+                  ELSE salary END;
+```
+- Advantage of `CASE` in update: **different rows get different new values in a single statement / single table scan**, instead of writing many separate UPDATE statements.
+
+### SQL query processing steps
+```mermaid
+flowchart LR
+    Q[SQL query] --> P[Parsing & translation]
+    P --> O[Optimization]
+    O --> E[Evaluation / Execution]
+    E --> R[Result]
+```
+- Steps: **parsing & translation → optimization → evaluation (execution plan run)**. Things like "compilation to machine code" or "normalization" are **not** steps of query processing.
+
+### Common exam traps & quick MCQ facts
+- Clause executed **first**: `FROM`. Clause executed last: `ORDER BY` (then LIMIT).
+- Clause required to get data: `SELECT` (with `FROM`).
+- Sorting rows: `ORDER BY` (default ASC). Grouping rows: `GROUP BY`.
+- Remove duplicate rows from output: `DISTINCT`.
+- Five built-in aggregate functions: `COUNT, SUM, AVG, MIN, MAX`.
+- Aggregates allowed in `SELECT` list and `HAVING`; **not allowed in `WHERE`**.
+- `COUNT(*)` counts NULLs; `COUNT(col)` does not.
+- `= NULL` is valid syntax but useless — use `IS NULL`.
+- `BETWEEN 10 AND 20` includes 10 and 20.
+- Result of a SELECT is a **table (relation)**.
+- Many ORs on one column → use `IN`.
+- `%` = any number of characters, `_` = exactly one.
+- Logical connectives in SQL: AND, OR, NOT only.
+- DML = query + insert + delete + update tuples. Insert a value: `INSERT INTO Persons (LastName) VALUES ('Olsen');`
+- `> ANY` = greater than the minimum; `> ALL` = greater than the maximum.
+
+### How to answer the previous questions
+- **Which clause runs first / is required / sorts / groups / removes duplicates?** → FROM / SELECT…FROM / ORDER BY / GROUP BY / DISTINCT.
+- **Ability to query, insert, delete, modify tuples** → DML (Data Manipulation Language).
+- **Second / Nth highest mark or salary** → `MAX(...) WHERE x < (SELECT MAX(x) ...)` or `LIMIT 1 OFFSET N-1` or `DENSE_RANK()`; show one method and mention the tie case.
+- **Many AND/OR conditions** → use `IN` (and `BETWEEN` for ranges).
+- **Names starting with 'r' / starting A ending Y / 2nd letter a** → `LIKE 'r%'`, `LIKE 'A%Y'`, `LIKE '_a%'`.
+- **Five built-in functions / which is NOT aggregate / SUM-AVG-MAX belong to?** → COUNT, SUM, AVG, MIN, MAX; scalar functions are not aggregate; they are aggregate functions.
+- **Aggregates usable in ___ but not in ___** → SELECT list / HAVING; not WHERE.
+- **Which statements are syntactically valid (= NULL etc.)** → all five are valid syntax; `= NULL` just returns no rows.
+- **Comparison operator / database comparison** → `=, <>, >, <, >=, <=` (and `BETWEEN`, `LIKE`, `IN`).
+- **Advantage of CASE in UPDATE** → many conditional changes in one statement.
+- **Department-wise count/avg/max, dept name with avg (2 tables)** → `JOIN` + `GROUP BY` (Worked example 2 and the pattern table).
+- **Total > 5000 / avg > 2000 / payroll < 100000 / at least 5 leaves** → `GROUP BY` + `HAVING` (Worked examples 3, 4).
+- **Duplicates: show / remove** → `GROUP BY name HAVING COUNT(*) > 1`; delete with `NOT IN (SELECT MIN(id) … GROUP BY name)`; `DISTINCT` only hides them.
+- **More than average / highest in each department / lower than overall average dept** → single-row subquery or correlated subquery.
+- **Salary greater than manager / manager's region same / report to manager 'abc'** → self join `Employee e JOIN Employee m ON e.manager_id = m.emp_id`.
+- **Salary > some/all CSE instructor** → `> ANY` / `> ALL` subquery.
+- **Top 10% / even numbers / uncommon names / round / initcap / between years** → see the pattern table.
+- **Copy parent table to child table splitting one column into 3** → `INSERT INTO Child(c1,c2,c3) SELECT SUBSTR(col,1,3), SUBSTR(col,4,3), SUBSTR(col,7) FROM Parent;` (`INSERT … SELECT` pattern).
+- **`=` vs `LIKE` for string matching** → use the `=` vs `LIKE` table with one example each.
+- **Full form of SQL** → Structured Query Language.
+- **Steps of query processing (which is not)** → parsing, optimization, evaluation; anything else is the wrong option.
+
+*Source (GfG): SQL SELECT Query, SQL Aggregate functions, SQL Subquery — https://www.geeksforgeeks.org/sql/sql-select-query/ , https://www.geeksforgeeks.org/sql/aggregate-functions-in-sql/ , https://www.geeksforgeeks.org/sql/sql-subquery/ , https://www.geeksforgeeks.org/sql/difference-between-where-and-having-clause-in-sql/ , https://www.geeksforgeeks.org/sql/sql-like/ , https://www.geeksforgeeks.org/sql/find-nth-highest-salary-table/*
 
 **Previous MCQ questions:**
 - **Which clause is executed first in an SQL query?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
@@ -220,9 +494,14 @@ This is the **logical order** a SELECT query is worked out in — not the order 
 
 ## DBMS Fundamentals, Architecture & Data Independence (46, 26)
 
-### What is a DBMS?
+### What is a database and a DBMS?
+- A **database** is an organised collection of related data, stored so that it can be found, updated and shared easily. Example: a bank's customer, account and transaction records.
 - A **DBMS (Database Management System)** is software that stores, manages and retrieves data in an organised way, sitting between the raw database and the users/applications.
 - It replaces older **file-based systems**, which suffered from data redundancy, inconsistency, poor security, no multi-user support and no proper backup/recovery.
+- **Database + DBMS software = database system.**
+- **Real-life analogy:** the database is the library's books; the DBMS is the librarian who knows where every book is, who may borrow it, and keeps a record of every change.
+- Examples of DBMS: **MySQL, Oracle, PostgreSQL, SQL Server, MS Access, IBM DB2, SQLite, MongoDB (NoSQL)**. MS Word / Excel / Windows are **not** DBMS.
+- **MS Access is an RDBMS** (desktop, 1-tier). **FoxPro** is an older xBase-family DBMS from Microsoft that uses `.dbf` files and its own procedural language; Access uses the Jet/ACE engine, a GUI, forms/reports and SQL (*comparison not from GfG*).
 
 ```mermaid
 flowchart TD
@@ -232,6 +511,36 @@ flowchart TD
     B --> E[Internal Level: physical storage]
 ```
 The DBMS sits between people and the physical data, offering three separated "views" of it.
+
+### Key capabilities / characteristics of a DBMS
+- Create, update and query databases efficiently (through SQL).
+- Keep **data integrity** (accuracy and correctness) and **consistency** with constraints.
+- **Security**: users get only the access rights they need (authorization, GRANT/REVOKE).
+- **Reduce data redundancy** through central control (redundancy is a problem, **not** a characteristic).
+- **Concurrent multi-user access** with transaction management (ACID).
+- **Backup and recovery** after crashes.
+- **Data independence** — programs keep working when storage or structure changes.
+- Stores **metadata** (data about data) in a **data dictionary / system catalog**.
+
+### File system vs DBMS (why store data in a DBMS?)
+| Problem in file system | Impact | How DBMS solves it |
+|---|---|---|
+| Data redundancy | Same data copied in many files | Central storage, normalization |
+| Inconsistency | Copies disagree after an update | One copy + constraints |
+| Difficult access | Need a new program for each new query | SQL ad-hoc queries |
+| Poor security | No fine-grained access control | Users, roles, privileges |
+| No multi-user support | Two users overwrite each other | Concurrency control, locking |
+| No backup/recovery | Data lost after a crash | Logs, backup, recovery manager |
+| Integrity problems | Rules hidden in program code | Constraints (PK, FK, CHECK) |
+| Data isolation | Data scattered in different formats | One uniform model (tables) |
+
+- **Data integrity problems are mainly caused by data redundancy** — the same fact stored in many places gets updated in one place but not the others.
+
+### Disadvantages of DBMS
+- High cost of software, hardware and trained staff.
+- Complex to design and manage; needs a DBA.
+- Central failure point — if the DB server fails, every application stops (unless replicated).
+- For a tiny, single-user job a plain file may be simpler and faster.
 
 ### Six parts of a DBMS-based system
 | Part | Role |
@@ -243,6 +552,31 @@ The DBMS sits between people and the physical data, offering three separated "vi
 | Database access language | DDL (CREATE/ALTER/DROP), DML (INSERT/UPDATE/DELETE) |
 | People | DBA, developers, end users |
 
+- **Internal software components** of a DBMS engine: **query processor** (parser, optimizer), **storage manager** (buffer manager, file manager, transaction manager), **database engine**, **indexing engine**, **data dictionary**. A **database table** is data, **not** a DBMS component.
+
+### Database languages
+| Language | Purpose | Commands |
+|---|---|---|
+| DDL – Data Definition | Define/change structure (schema) | CREATE, ALTER, DROP, TRUNCATE |
+| DML – Data Manipulation | Insert/change/delete data | INSERT, UPDATE, DELETE, MERGE |
+| DQL – Data Query | Read data | SELECT |
+| DCL – Data Control | Access rights | GRANT, REVOKE |
+| TCL – Transaction Control | Manage transactions | COMMIT, ROLLBACK, SAVEPOINT |
+- "Which one is a database language?" → **DDL and DML (both)**. SQL itself is the standard database language.
+
+### Schema vs instance, data model, metadata
+| Term | Meaning | Analogy |
+|---|---|---|
+| **Schema** | The overall **design/structure** of the database (table names, columns, types, constraints). Changes rarely. | Blueprint of a house |
+| **Instance (state / snapshot)** | The **data stored at a particular moment**. Changes often. | People living in the house today |
+| **Data model** | A collection of conceptual tools to describe data, relationships, semantics and constraints (relational, ER, object, hierarchical, network). | The drawing method |
+| **Metadata** | Data about data — e.g. column `salary` is `DECIMAL(10,2)`, NOT NULL. | Labels on folders |
+| **Data dictionary / system catalog** | Special file/tables that store the metadata. | Index card cabinet |
+
+- **Dangling tuple:** a tuple in one relation that has no matching tuple in a related relation (e.g. an `Orders` row whose `customer_id` is not in `Customer`), so it "hangs" and is lost in a natural join (*not from GfG*).
+- **Descriptive attribute:** an attribute that belongs to a **relationship**, not to an entity — e.g. `grade` on the *Enrolls* relationship between Student and Course (*not from GfG*).
+- **Smallest unit of a database:** a **field (data item / attribute value)**; fields → record → table/file → database (bit/byte are the smallest units of storage, not of a database).
+
 ### The Three-Schema (ANSI-SPARC) Architecture
 | Level | Also called | What it shows |
 |---|---|---|
@@ -250,17 +584,101 @@ The DBMS sits between people and the physical data, offering three separated "vi
 | **Conceptual** | Logical level | The **whole community view** — tables, relationships, all logical structure |
 | **Internal** | Physical level | How data is **actually stored** on disk — files, indexes |
 - Goal: separate **what** users see from **how** it is stored, so each level can change without breaking the others.
+- The level of abstraction that specifies **what data are stored and the relationships among them** is the **logical (conceptual) level**.
+- Mappings: **external/conceptual mapping** gives logical data independence; **conceptual/internal mapping** gives physical data independence.
+
+```
+  User 1 view   User 2 view   User 3 view      <- External level (many)
+        \            |            /
+         ---- external/conceptual mapping ----
+                     |
+          Conceptual schema (one)               <- Conceptual level
+                     |
+         ---- conceptual/internal mapping ----
+                     |
+          Internal schema (one)                 <- Internal level
+                     |
+               Stored database (disk)
+```
 
 ### Data independence
 - **Data independence** = changing the schema at one level does **not** force a change at another level.
+
 | Type | Change made | Does the level above notice? |
 |---|---|---|
 | **Physical** | Move files, add an index, change hardware (internal level) | No — conceptual/external stay the same (easier to achieve) |
 | **Logical** | Add/remove a table column (conceptual level) | No — external views/applications stay the same (harder to achieve) |
 
+- Physical examples (GfG): relocating data files, creating indexes, switching storage media, compressing files.
+- Logical examples (GfG): adding a column, adding a new relationship, merging tables into a view.
+- **Why important:** less maintenance (apps need no rewrite), more flexibility, long-term scalability.
+- **Logical independence is harder** because application programs depend much more on the logical structure than on storage.
+
+### DBMS architecture: 1-tier, 2-tier, 3-tier
+```mermaid
+flowchart LR
+    subgraph T1[1-tier]
+      U1[User + App + DB on one PC]
+    end
+    subgraph T2[2-tier]
+      C2[Client: UI + application logic] -->|ODBC/JDBC| S2[(DB server)]
+    end
+    subgraph T3[3-tier]
+      C3[Client: UI] --> A3[Application server: business logic] --> S3[(DB server)]
+    end
+```
+| | 1-tier | 2-tier (client/server) | 3-tier |
+|---|---|---|---|
+| Layout | Client, server, DB on the same machine | Client app talks **directly** to DB server | Client → **application server** → DB server |
+| Example | MS Access, Excel | Library management system | E-commerce site / web apps |
+| Advantages | Simple, cheap, easy | Fast access, low cost, easy deployment | Scalable, secure, data integrity |
+| Disadvantages | Single user, poor security, no sharing | Poor scalability, security risk, tight coupling | Complex, slower, costlier |
+
+- In **2-tier**, the **client (host) side** runs the user interface **and** the application program; the server only manages data.
+- The three **application logic components** are **presentation logic, processing (business) logic and data storage logic** — in 3-tier each gets its own tier.
+- **Centralized system:** one computer holds the DB and does all processing; users connect via dumb terminals. **Client–server system:** clients send requests over a network to a server that runs the DBMS and returns results.
+
 ### Database Administrator (DBA)
 - The **DBA** manages the whole database: creates/maintains schemas, controls access and security, tunes performance, plans backup/recovery, and coordinates with developers.
 - **Data Administrator** vs **Database Administrator**: the data administrator manages the organisation's **data as a resource/policy** (what data means, who owns it); the DBA manages the **technical DBMS system** running it.
+
+| DBA duty | Example task |
+|---|---|
+| Schema definition | Create tables, constraints (`CREATE TABLE`) |
+| Storage structure & access method | Tablespaces, indexes |
+| Schema & physical modification | `ALTER TABLE`, reorganize storage |
+| Granting authorization | `GRANT SELECT ON emp TO user1` |
+| Routine maintenance | Backups, monitoring disk/swap space, patching |
+| Performance tuning | Index tuning, query plans, memory |
+| Recovery | Restore after crash |
+| User coordination / liaison | Help developers and end users |
+
+- **Not a DBA function:** query processing (the DBMS engine does it automatically), writing end-user forms.
+- **Database engineer** roles: design schemas, write optimized SQL/stored procedures, build ETL pipelines, tune and scale databases (*not from GfG*).
+- Linux command to see **swap space**: `swapon -s` (also `free -m`) (*not from GfG*).
+
+### DBMS-provided vs application-provided security
+| | DBMS-provided | Application-provided |
+|---|---|---|
+| Where | Inside DBMS (users, roles, GRANT, views, encryption) | Inside the program code |
+| Advantage | Central, applies to every app and ad-hoc query; hard to bypass | Very fine-grained, business-specific rules |
+| Disadvantage | Coarse (table/column level), cannot know app context | Each app must repeat it; bypassed by direct DB access |
+(*not from GfG*)
+
+### Oracle architecture (asked in DBA exams)
+- **Oracle instance = memory structures (SGA) + background processes.** Database = the physical files.
+- **SGA (System Global Area)** — shared memory: database buffer cache, redo log buffer, shared pool, large pool, Java pool.
+- Background processes:
+
+| Process | Job |
+|---|---|
+| **DBWR** (Database Writer) | Writes data blocks from buffer cache to **data files** |
+| **LGWR** (Log Writer) | Writes redo entries from redo log buffer to **redo log files** |
+| **CKPT** (Checkpoint) | Updates checkpoint info in data files and control files |
+| **SMON** (System Monitor) | Instance recovery, maintenance |
+| **PMON** (Process Monitor) | Watches and cleans up other processes |
+- Files: **data files**, **redo log files**, **control files** (+ parameter and password files).
+- `DB_BLOCK_SIZE` is fixed when the DB is created → to change it you must **re-create the database**.
 
 ### Table vs View vs Materialized View
 | | Table | View | Materialized View |
@@ -269,11 +687,82 @@ The DBMS sits between people and the physical data, offering three separated "vi
 | Always up to date? | N/A | Yes, always live | No — needs a **refresh** |
 | Speed for big queries | Normal | Can be slow (re-runs the query) | Fast (pre-computed) |
 - A **view** simplifies a complex query, and can restrict which columns/rows a user is allowed to see.
+- Extra storage: view none; materialized view needs extra storage and refresh (maintenance) cost.
+- Use a **view** for security/simplicity with always-fresh data; use a **materialized view (Oracle "snapshot")** for reports, data warehouses and **data replication** to remote sites.
+```sql
+CREATE VIEW dhaka_emp AS
+  SELECT emp_id, name FROM Employee WHERE city = 'Dhaka';      -- virtual
+
+CREATE MATERIALIZED VIEW dept_total AS
+  SELECT dept_id, SUM(salary) AS total FROM Employee GROUP BY dept_id;  -- stored
+REFRESH MATERIALIZED VIEW dept_total;   -- PostgreSQL syntax
+```
 
 ### DBMS types (quick reference)
 - **RDBMS** (tables — MySQL, Oracle), **NoSQL** (flexible structures — MongoDB), **Hierarchical** (tree, one parent), **Network** (graph, many parents), **Object-Oriented** (objects), **Cloud-based** (hosted — Amazon RDS).
 
-*Source (GfG): Introduction of DBMS, The Three-Level ANSI-SPARC Architecture, What is Data Independence in DBMS — https://www.geeksforgeeks.org/dbms/introduction-of-dbms-database-management-system-set-1/ , https://www.geeksforgeeks.org/dbms/the-three-level-ansi-sparc-architecture/ , https://www.geeksforgeeks.org/dbms/what-is-data-independence-in-dbms/*
+| Type | Structure | Example |
+|---|---|---|
+| Hierarchical | Tree, one parent, many children | IBM IMS |
+| Network | Graph, many-to-many via records and sets | IDS, TurboIMAGE |
+| Relational (RDBMS) | Tables with keys, SQL | MySQL, Oracle, PostgreSQL, MS Access |
+| Object-oriented | Objects with complex types | ObjectDB, db4o |
+| NoSQL | Key-value, document, graph, column | MongoDB, Cassandra, DynamoDB |
+| Cloud | Hosted, on-demand | Amazon RDS, MongoDB Atlas, BigQuery |
+- Other classifications: by users (**single-user vs multi-user** — a multi-user DBMS supports many users concurrently), by location (**centralized vs distributed** — distributed gives modular growth, reliability), by use (OLTP vs OLAP).
+- **RDBMS** = DBMS based on Codd's relational model: data in tables, relationships by primary/foreign keys, SQL, integrity constraints.
+- Applications: banking, e-commerce, healthcare, education, social media, data science.
+
+### Old file-processing terms (asked in Probashi Kallyan Bank)
+| Term | Meaning |
+|---|---|
+| Master file | Permanent main data (e.g. customer balance) |
+| Transaction file | Day's changes used to **update** the master file |
+| Merging | Interleaving records of two files into one |
+| Range check | Checking values lie within allowed limits |
+| Encoding | Converting data into a form ready for processing |
+| Load file | Copying all records from permanent store to main store |
+- If master and transaction files are sorted in the **same key order**, updating takes **less time** (one sequential pass).
+- Parallel DB terms: **speedup** = same task in less time by adding parallelism; **scaleup** = bigger task in same time.
+
+### Common exam traps & quick MCQ facts
+- Data about data = **metadata**; stored in the **data dictionary / catalog**.
+- Data at one moment = **instance / snapshot**; overall design = **schema**.
+- Accuracy and correctness of data = **data integrity**.
+- Data integrity problems come from **data redundancy**.
+- Conceptual tools to describe data = **data model**.
+- **MS Access = RDBMS**; MS Word/Excel are not DBMS.
+- Physical independence is **easier** than logical independence.
+- Three ANSI-SPARC levels: **external (view), conceptual (logical), internal (physical)**.
+- Data confidentiality → **managing user access rights**.
+- Materialized view / snapshot → **data replication**, faster reports.
+- LGWR is a **background process** writing to **redo log files**.
+- Oracle instance = **SGA + background processes**.
+- Query processing is **not** a DBA job; creating forms is **not** a DBMS function.
+- Supports many users at once = **multi-user DBMS**.
+- Hypermedia database stores information bits as **nodes** (linked by links).
+
+### How to answer the previous questions
+- **What is a database / DBMS / RDBMS; importance; two advantages** → definition + 3–4 bullets from "Key capabilities"; RDBMS = tables + keys + SQL.
+- **DBMS characteristics / not a characteristic / not true / not a component** → use the capability list; redundancy, "weak security" and "database table" are the wrong ones.
+- **Advantages over file system / why database instead of file** → the file system vs DBMS table.
+- **Data about data / data dictionary / data directory** → metadata, stored in data dictionary.
+- **Level that specifies data and relationships; three-level architecture** → conceptual/logical level; draw the ASCII three-schema diagram.
+- **Data independence and its types** → definition + physical vs logical table + examples.
+- **DBA role / key person duties / functions of database administration / not a DBA function** → DBA duty table; query processing is not.
+- **Data Administrator vs DBA** → policy/business owner vs technical manager.
+- **Two-tier who controls UI and application; three application logic components; centralized vs client-server** → host (client) side; presentation, processing, storage; tier table + mermaid.
+- **Oracle questions (LGWR, instance, DB_BLOCK_SIZE, snapshots)** → Oracle architecture section.
+- **Table vs view; view vs materialized view; usage** → the comparison table + SQL example.
+- **Schema, dangling tuple, descriptive attribute; smallest unit** → schema vs instance table; field.
+- **DBMS classification / examples / MS Access / NoSQL example** → DBMS types table.
+- **DBMS vs application security** → the security table.
+- **Speedup / parallelism, distributed DB advantage** → speedup; modular growth.
+- **File processing MCQs (master, transaction, merging, range check, encoding, load file)** → the file-processing terms table.
+- **Linux swap space command** → `swapon -s` (or `free`).
+- **ODBC full form** → Open Database Connectivity.
+
+*Source (GfG): Introduction of DBMS, The Three-Level ANSI-SPARC Architecture, What is Data Independence in DBMS — https://www.geeksforgeeks.org/dbms/introduction-of-dbms-database-management-system-set-1/ , https://www.geeksforgeeks.org/dbms/the-three-level-ansi-sparc-architecture/ , https://www.geeksforgeeks.org/dbms/what-is-data-independence-in-dbms/ , https://www.geeksforgeeks.org/dbms/dbms-architecture-2-level-3-level/ , https://www.geeksforgeeks.org/dbms/oracle-architecture/ , https://www.geeksforgeeks.org/dbms/differences-between-views-and-materialized-views-in-sql/*
 
 **Previous MCQ questions:**
 - **Which one is database language?** *[BREB Assistant Junior Engineer (IT) 2019 compact it 219 (ET: N/A)]*
@@ -355,6 +844,8 @@ The DBMS sits between people and the physical data, offering three separated "vi
 
 ### Why keys matter
 - **Keys** are attributes (or sets of attributes) that make each row **uniquely identifiable**, keep data consistent, and let tables **link together**.
+- GfG lists four jobs of keys: **uniqueness**, **data integrity** (no duplicates), **efficient retrieval** (fast lookups and joins), **manageability** of large data.
+- **Real-life analogy:** in a class, many students may share the name "Rahim", but every student has a different **roll number**. The roll number is the key.
 
 ```mermaid
 flowchart TD
@@ -378,6 +869,53 @@ Every primary key is a candidate key, and every candidate key is a super key —
 | **Surrogate Key** | An artificial, system-generated key (like an auto-increment ID) with no real-world meaning, used when no natural key is convenient |
 - Relationship: **Primary key ⊂ Candidate key ⊂ Super key** (every smaller set is also a member of the larger idea).
 
+#### Each key with the GfG STUDENT example
+Tables: `STUDENT(STUD_NO, SNAME, ADDRESS, PHONE, EMAIL)` and `STUDENT_COURSE(STUD_NO, COURSE_NO, GRADE)`.
+
+| Key | Example | Note |
+|---|---|---|
+| Super key | {STUD_NO}, {STUD_NO, PHONE}, {STUD_NO, SNAME} | Extra attributes allowed |
+| Candidate key | {STUD_NO}, {PHONE} (if every phone is unique) | Minimal; at least one per table |
+| Primary key | STUD_NO | Chosen by the designer, NOT NULL |
+| Alternate key | PHONE | Candidate key that lost the election |
+| Foreign key | STUD_NO in STUDENT_COURSE → STUDENT.STUD_NO | Can repeat, can be NULL |
+| Composite key | {STUD_NO, COURSE_NO} in STUDENT_COURSE | Neither column is unique alone |
+| Partial key | Discriminator of a weak entity (e.g. dependent's name) | Unique only together with owner's key |
+| Secondary (search) key | SNAME | Used for searching/indexing, not unique |
+| Unique key | EMAIL | Unique, one NULL allowed |
+| Surrogate key | auto-increment `ID` | No real-world meaning |
+
+- **"Subset of a super key is a candidate key when"** → **no proper subset of it is a super key** (it is minimal).
+- **Primary key is selected from** the **candidate keys**.
+- The **key used to represent a relationship between tables** = **foreign key**.
+
+### SQL: declaring keys
+```sql
+CREATE TABLE Department (
+    dept_id   INT PRIMARY KEY,                 -- primary key
+    dept_name VARCHAR(50) UNIQUE NOT NULL      -- unique key (alternate key)
+);
+
+CREATE TABLE Employee (
+    emp_id   INT AUTO_INCREMENT,               -- surrogate key
+    nid      CHAR(17) UNIQUE,                  -- unique key, one NULL allowed
+    name     VARCHAR(100) NOT NULL,
+    dept_id  INT,
+    PRIMARY KEY (emp_id),
+    FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
+        ON DELETE SET NULL ON UPDATE CASCADE   -- referential action
+);
+
+CREATE TABLE Enroll (
+    stud_no   INT,
+    course_no VARCHAR(10),
+    grade     CHAR(2),
+    PRIMARY KEY (stud_no, course_no)           -- composite key
+);
+```
+- `PRIMARY KEY` = `UNIQUE` + `NOT NULL`. `FOREIGN KEY … REFERENCES` creates the link.
+- Inserting `Employee(dept_id = 99)` when department 99 does not exist → **error** (referential integrity violated).
+
 ### Primary key vs foreign key vs candidate key
 | Aspect | Primary Key | Foreign Key | Candidate Key |
 |---|---|---|---|
@@ -386,18 +924,135 @@ Every primary key is a candidate key, and every candidate key is a super key —
 | Role | Identifies rows in **its own** table | Links to **another** table | Could have been the primary key |
 | Count per table | Exactly one | Can be several | Can be several |
 
+### Primary key vs unique key (GfG)
+| Aspect | Primary Key | Unique Key |
+|---|---|---|
+| Purpose | Main row identifier | Prevents duplicates in other columns |
+| NULL | Not allowed | One NULL allowed |
+| Per table | Only one | Many |
+| Default index | Clustered | Non-clustered |
+| Auto-increment | Supported | Not supported |
+| Referenced by FK | Usually yes | Possible, less common |
+
+- The constraint that prevents **duplicate entries** in a column is the **UNIQUE** constraint (primary key also prevents them, plus forbids NULL).
+
+### Super key vs candidate key vs primary key
+| Super key | Candidate key | Primary key |
+|---|---|---|
+| Any set that uniquely identifies rows | Minimal super key | One chosen candidate key |
+| May have extra attributes | No extra attribute | No extra attribute |
+| Many per table | One or more | Exactly one |
+| {ID, Name} is a super key | {ID} is a candidate key | ID chosen as PK |
+
+**Super key vs unique key:** a super key is a *theoretical* idea (any identifying set, maybe with extra attributes, never NULL); a unique key is an *SQL constraint* put on one column/set, which allows one NULL.
+
+### Counting super keys (formula)
+- Formula: **number of super keys = 2^(n − k)** where **n** = number of attributes in the relation and **k** = number of attributes in the candidate key.
+- Why: the candidate key's k attributes must be present; each of the other n − k attributes can be "in" or "out" → 2^(n−k) ways.
+- **Maximum** super keys when every attribute alone is a key = **2^n − 1** (all non-empty subsets).
+- More than one candidate key → use **inclusion–exclusion**: |A ∪ B| = |A| + |B| − |A ∩ B|.
+
+#### Worked example 1 — one key
+R(E, F, G, H) with E as the key → n = 4, k = 1 → 2^(4−1) = **8** super keys: {E}, {E,F}, {E,G}, {E,H}, {E,F,G}, {E,F,H}, {E,G,H}, {E,F,G,H}.
+
+#### Worked example 2 — composite key
+R(A, B, C, D, E) with candidate key {A, B} → 2^(5−2) = **8** super keys.
+
+#### Worked example 3 — two candidate keys
+R(A, B, C, D) with candidate keys {A} and {B}:
+- From A: 2^3 = 8. From B: 2^3 = 8. Containing both A and B: 2^2 = 4.
+- Total = 8 + 8 − 4 = **12**.
+
+#### Worked example 4 — exam question (PGCB 2024)
+`Employee(NID, Company_ID, Name, Mobile)`; NID, Company_ID and Mobile are each unique.
+- **Candidate keys**: {NID}, {Company_ID}, {Mobile} → **3** (two examples: {NID}, {Mobile}).
+- Super keys by inclusion–exclusion with n = 4: 3·2^3 − 3·2^2 + 2^1 = 24 − 12 + 2 = **14**.
+- Check another way: 2^4 = 16 subsets; only {} and {Name} do not contain a key → 16 − 2 = 14. ✔
+- **Super keys** (listing): {NID}, {Company_ID}, {Mobile}, {NID, Name}, {NID, Company_ID}, ... (any set containing a unique attribute).
+- **Primary key**: whichever one the designer picks, commonly {NID}.
+
+#### Worked example 5 — candidate key from functional dependencies
+R(A, B, C, D), FDs: A → B, B → C, C → D.
+1. Find attributes never on the right side: **A** → A must be in every key.
+2. Closure A⁺ = {A, B, C, D} = all attributes → **A is a candidate key**.
+3. No other attribute can reach A → A is the **only** candidate key; super keys = 2^(4−1) = 8.
+- Rule: compute the **closure X⁺**; if X⁺ contains all attributes, X is a super key; if no proper subset of X does that, X is a candidate key.
+
 ### Referential integrity
 - **Referential integrity** means a foreign key value must either be **NULL** or match an existing primary-key value in the referenced table — you cannot point to a row that does not exist.
 - **Deleting a referenced row**: if other rows still point to it via a foreign key, the database either **blocks** the delete (`RESTRICT`), **deletes the children too** (`CASCADE`), or **sets the foreign key to NULL** (`SET NULL`), depending on the constraint defined.
 - **Integrity rules** overall: **entity integrity** (primary key cannot be NULL/duplicate) and **referential integrity** (foreign key must match a real row or be NULL).
 
-### Worked example
-`Employee(NID, Company_ID, Name, Mobile)` where every Mobile number is unique:
-- **Super keys**: {NID}, {Company_ID}, {Mobile}, {NID, Name}, {NID, Company_ID}, ... (any set containing a unique attribute).
-- **Candidate keys**: {NID}, {Company_ID}, {Mobile} — each alone is already unique and minimal.
-- **Primary key**: whichever one the designer picks, commonly {NID}.
+#### Worked example 6 — delete with referential integrity
+Department(10 'IT'), Employee(1, 'Rafi', dept_id 10).
+- `DELETE FROM Department WHERE dept_id = 10;`
+  - `ON DELETE RESTRICT / NO ACTION` (default) → **error**, delete refused.
+  - `ON DELETE CASCADE` → Department 10 **and** Rafi's row are deleted.
+  - `ON DELETE SET NULL` → Department deleted; Rafi's `dept_id` becomes NULL.
+- **How to impose it in design:** declare `FOREIGN KEY (dept_id) REFERENCES Department(dept_id)` and choose the ON DELETE / ON UPDATE action.
 
-*Source (GfG): Keys in Relational Model (candidate, super, primary, alternate, foreign) — https://www.geeksforgeeks.org/dbms/types-of-keys-in-relational-model-candidate-super-primary-alternate-and-foreign/*
+#### All integrity constraints
+| Constraint | Rule | SQL |
+|---|---|---|
+| Domain | Value must be of the column's type/range | data type, `CHECK (age >= 18)` |
+| Not null | Value must be present | `NOT NULL` |
+| Unique | No duplicates | `UNIQUE` |
+| Entity integrity | PK unique and not NULL | `PRIMARY KEY` |
+| Referential integrity | FK matches a PK or is NULL | `FOREIGN KEY … REFERENCES` |
+| Key constraint | No two tuples share a key value | `PRIMARY KEY` / `UNIQUE` |
+| Check / assertion | Any custom predicate | `CHECK`, `CREATE ASSERTION` |
+- "Positive" is **not** an SQL integrity constraint keyword.
+- Referential integrity is a form of **referential constraint** (enforced through foreign keys).
+- After normalization there are more tables and more foreign keys, so **checking referential integrity is a disadvantage (overhead) of normalization**.
+
+### Purpose / use of a foreign key
+- Links two tables (one-to-many, many-to-many through a junction table).
+- Stops "orphan" rows — an order cannot refer to a non-existent customer.
+- Lets you JOIN tables: `SELECT e.name, d.dept_name FROM Employee e JOIN Department d ON e.dept_id = d.dept_id;`
+- Used whenever a column must take its value **only from another table's key**.
+
+### Related DDL comparisons (asked with keys)
+| | DELETE | TRUNCATE | DROP |
+|---|---|---|---|
+| Type | DML | DDL | DDL |
+| Removes | Selected rows (`WHERE`) | All rows | Whole table (structure + data) |
+| Rollback | Yes | Usually no (auto-commit) | No |
+| Triggers fire | Yes | No | No |
+- **DROP vs PURGE (Oracle):** `DROP TABLE t` moves it to the **recycle bin** (can `FLASHBACK`); `DROP TABLE t PURGE` deletes it **permanently** (*not from GfG*).
+
+### Minimum cardinality fact
+- Each side of a relationship has a minimum cardinality of **0 (optional) or 1 (mandatory)** → 2 × 2 = **4 possible sets**.
+
+### Common exam traps & quick MCQ facts
+- Primary key = **unique + NOT NULL**; only **one** per table, but it may be composite.
+- Primary key is chosen **from candidate keys**; leftovers are **alternate keys**.
+- Candidate key = **minimal super key** (no proper subset is a super key).
+- Foreign key **can be NULL and can repeat**.
+- Unique key allows **one NULL** (SQL Server; Oracle/MySQL allow many NULLs — *not from GfG*) and many unique keys per table.
+- Super keys with one single-attribute key among n attributes = **2^(n−1)**; max = **2^n − 1**.
+- Key that links tables = **foreign key**; group of attributes uniquely identifying a row = **super key** (minimal one = candidate key).
+- Uniqueness in a table is ensured by **primary key / UNIQUE constraint**.
+- Integrity rules = **entity integrity + referential integrity** (+ domain).
+- `Student(ID, name, dept_name, tot_credit)` → primary key is **ID**.
+- Surrogate key = system-generated, meaningless ID.
+
+### How to answer the previous questions
+- **Define / differentiate primary, foreign, candidate, super, unique, composite keys** → definition table + the matching comparison table + one SQL example each.
+- **Primary key vs super key / super key vs candidate key** → the 3-column super/candidate/primary table; add "{ID, Name} is super, {ID} is candidate".
+- **Primary key vs unique key** → GfG PK vs UK table.
+- **Purpose of PK and FK with example / when FK is used** → Department–Employee SQL example and the "Purpose of FK" bullets.
+- **Find super keys / candidate keys from a table or FDs; count super keys** → formula 2^(n−k), inclusion–exclusion, worked examples 1–5.
+- **Referential integrity: what, how to impose, what happens on delete** → Worked example 6 (RESTRICT / CASCADE / SET NULL).
+- **Integrity rules** → entity + referential (+ domain) and the constraint table.
+- **Primary key selected from / must be / property** → candidate keys / unique / must be unique, not NULL.
+- **Which is not an integrity constraint** → "Positive".
+- **Constraint preventing duplicates** → UNIQUE.
+- **Minimum cardinality sets** → four.
+- **Delete vs Truncate, Drop vs Purge** → the DDL comparison table.
+- **Weak entity (asked with keys)** → entity without its own primary key, identified by owner's key + partial key (see ER topic).
+- **Horizontal scaling (asked with keys)** → adding more servers/machines instead of a bigger machine (*not from GfG*).
+
+*Source (GfG): Keys in Relational Model (candidate, super, primary, alternate, foreign) — https://www.geeksforgeeks.org/dbms/types-of-keys-in-relational-model-candidate-super-primary-alternate-and-foreign/ , https://www.geeksforgeeks.org/sql/difference-between-primary-key-and-unique-key/ , https://www.geeksforgeeks.org/dbms/number-of-possible-superkeys-in-dbms/*
 
 **Previous MCQ questions:**
 - **কোনটি দিয়ে Database Table এ uniqueness নিশ্চিত করা হয়?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 188 (ET: N/A)], [BPSC Assistant Network Engineer 2019 compact it 195 (ET: N/A)]*

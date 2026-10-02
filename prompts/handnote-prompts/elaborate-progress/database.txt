@@ -1,1 +1,4 @@
 # database — 27 topics. One line per finished topic: done <topic#> <heading>
+done 1 SQL SELECT Queries (Aggregate Functions, Subqueries, GROUP BY/HAVING, LIKE) (31, 82)
+done 2 DBMS Fundamentals, Architecture & Data Independence (46, 26)
+done 3 Keys in DBMS (Candidate, Super, Primary, Foreign, Composite, Unique) (16, 38)
