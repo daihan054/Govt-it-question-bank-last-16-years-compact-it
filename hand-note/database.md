@@ -2561,47 +2561,181 @@ n = 4 → max 4 pointers, **max 3 keys** per node. Insert emp_id: 10, 20, 30, 40
 
 ## Data Warehousing, OLAP vs OLTP & Data Mining (9, 9)
 
+### Big picture in one line
+- **Database (OLTP)** records what happens every second → **data warehouse** collects and cleans the history from many databases → **OLAP** slices it for reports → **data mining** digs out hidden patterns → **BI dashboards** show it to managers.
+
 ### Database vs Data Warehouse vs Data Mining
 | | Database (OLTP) | Data Warehouse (OLAP) | Data Mining |
 |---|---|---|---|
+| What it is | Store for current operational data | Central repository of integrated, historical data | A **process / technique** of finding patterns |
 | Purpose | Run day-to-day operations | Support analysis & decisions | Find hidden **patterns** in data |
 | Data | Current, detailed | Historical, summarised, from many sources | Large historical/warehouse data |
+| Operations | Insert, update, delete, read | Mostly read (load in batches) | Classification, clustering, association |
 | Example | ATM withdrawal record | Yearly sales trend report | "Customers who buy X also buy Y" |
+| Real bank example | Core banking system posting today's deposits | 10 years of deposits from all branches, ATM and mobile banking | Detecting fraud patterns or which customers are likely to take a loan |
 
 ```mermaid
 flowchart LR
-    A[OLTP systems] -->|Extract-Transform-Load| B[Data Warehouse]
-    B --> C[OLAP analysis]
-    B --> D[Data Mining]
+    A["OLTP systems"] -->|"Extract-Transform-Load"| B["Data Warehouse"]
+    B --> M["Data Marts"]
+    B --> C["OLAP analysis"]
+    B --> D["Data Mining"]
+    C --> R["BI reports and dashboards"]
+    D --> R
 ```
+
+### Data warehouse
+- **Definition (GfG):** collecting, integrating, storing and managing data from **multiple sources** in a **central repository** to give clean, consistent, timely data for decision-making. Term popularised by **Bill Inmon** (not from GfG).
+- **Why we need it:** operational databases are busy with transactions and hold only current data in many separate systems; managers need one place with **history** to see trends, without slowing down the live system.
+
+#### Four characteristics (Inmon's definition)
+| Characteristic | Meaning |
+|---|---|
+| **Subject-oriented** | Organised around business subjects (customer, sales, loans), not applications |
+| **Integrated** | Data from many sources converted to one consistent format (e.g. "M/F" vs "1/0") |
+| **Time-variant** | Keeps historical data (5–10 years) for trend analysis |
+| **Non-volatile** | Data is loaded and read, not updated/deleted in day-to-day work |
+
+#### Components / architecture
+1. **Data sources** — operational databases, files, external feeds.
+2. **ETL (Extract, Transform, Load)** — extract from sources, clean and transform into a common format, load into the warehouse. **Data cleaning** happens here.
+3. **Warehouse database** — the central store (often star schema).
+4. **Metadata** — "data about data": source, structure, meaning, refresh time.
+5. **Data marts** — **small logical units / subsets** of the warehouse for one department (e.g. a loan data mart).
+6. **OLAP tools** — multidimensional analysis.
+7. **End-user tools** — reporting, dashboards, BI tools.
+- Classic **three-tier architecture**: bottom tier = warehouse database server; middle tier = OLAP server; top tier = front-end query/report/mining tools (not from GfG page).
+
+```
+ Sources (core banking, ATM, cards, HR) --ETL--> [ Data Warehouse ] --> Data marts (Loans, Cards)
+                                                         |
+                                       OLAP server (middle tier)
+                                                         |
+                                Reports / dashboards / data mining (top tier)
+```
+
+#### Types of data warehouse
+Enterprise Data Warehouse (EDW), Operational Data Store (ODS), Data Mart, Cloud, Big Data, Virtual, Hybrid, Real-time.
+
+#### Advantages and disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Faster, smarter decision-making | High upfront cost |
+| One consistent, high-quality version of data | Needs skilled staff |
+| Historical trend analysis and forecasting | Long setup and integration time |
+| Takes analytical load off live OLTP systems; scalable | Complex data integration; data may be slightly out of date |
+
+### Data warehouse structure: fact table & dimension table
+- A **fact table** holds the measurable numbers (sales amount, quantity) plus foreign keys to dimension tables. It is large and grows fast.
+- **Dimension tables** hold the descriptive context (product, time, customer, location). They are smaller.
+- This layout is called a **star schema**: one fact table in the middle, dimension tables around it like points of a star. Relationship **dimension → fact is one-to-many** (one product appears in many sales rows).
+- **Snowflake schema**: dimension tables are further normalized into sub-tables. **Fact constellation (galaxy)**: several fact tables share dimensions (not from GfG page).
+
+**Example — bank star schema:**
+```
+            Dim_Time(time_id, day, month, quarter, year)
+                          |
+Dim_Branch(branch_id,  -- Fact_Transaction(time_id, branch_id, customer_id,
+ name, district)          product_id, amount, txn_count)  -- Dim_Customer(customer_id, name, segment)
+                          |
+            Dim_Product(product_id, type: savings/loan/card)
+```
+- Query example: "total deposit per district per quarter in 2025" = SUM(amount) from the fact table grouped by Dim_Branch.district and Dim_Time.quarter.
 
 ### OLTP vs OLAP
 | Aspect | OLTP | OLAP |
 |---|---|---|
 | Full name | Online Transaction Processing | Online Analytical Processing |
 | Transactions | Many, short (INSERT/UPDATE/DELETE) | Few, complex (aggregations) |
-| Normalization | Highly normalized (3NF) | Often **de-normalized** (star schema) |
+| Data | Current | Historical |
+| Normalization | Highly normalized (3NF, entity model) | Often **de-normalized** (star schema) |
 | Speed | Fast for single-record operations | Slower, but built for big aggregate queries |
+| Database size | Smaller (GB) | Bigger (TB) |
 | Users | Clerks, bank tellers, clients | Managers, analysts |
 - **Example (OLTP)**: an online ticket booking system processing many small seat-reservation transactions.
 - **Example (OLAP)**: comparing this month's sales to last month's, across all branches.
 
-### Data warehouse structure: fact table & dimension table
-- A **fact table** holds the measurable numbers (sales amount, quantity) plus foreign keys to dimension tables.
-- **Dimension tables** hold the descriptive context (product, time, customer, location).
-- This layout is called a **star schema**: one fact table in the middle, dimension tables around it like points of a star.
+#### OLAP operations on a data cube
+| Operation | What it does | Example |
+|---|---|---|
+| **Roll-up** | Summarise to a higher level | Month → Quarter, City → Country |
+| **Drill-down** | Go to more detail (opposite of roll-up) | 2024 → Q1 → January |
+| **Slice** | Fix **one** dimension to one value | Time = "Q1" |
+| **Dice** | Filter on **two or more** dimensions → sub-cube | Location ∈ {Dhaka, Ctg}, Time ∈ {Q1, Q2} |
+| **Pivot (rotate)** | Swap axes to see the data another way | Rows = product, columns = branch → reversed |
+- OLAP types: **ROLAP** (relational tables), **MOLAP** (multidimensional cube storage), **HOLAP** (hybrid).
 
 ### Data mining
-- **Data mining** = using intelligent methods to find useful **patterns** hidden in large amounts of data.
-- **Data cleaning** removes errors, duplicates and missing/inconsistent values **before** mining, so results are trustworthy.
-- **Stages of data mining** (typical pipeline): data cleaning → data integration → data selection → data transformation → mining → pattern evaluation → knowledge presentation.
-- **Big Data** characteristics (the "V"s): **Volume** (huge amount), **Velocity** (fast-arriving), **Variety** (many formats), plus commonly **Veracity** (trustworthiness) and **Value**.
+- **Data mining** = the essential step where **intelligent methods** are applied to find useful **patterns** hidden in large amounts of data (also called knowledge discovery).
+- **Data cleaning** removes errors, noise, duplicates and missing/inconsistent values **before** mining, so results are trustworthy.
+
+#### Stages of data mining (KDD process)
+1. **Data cleaning** — remove noise and inconsistent data.
+2. **Data integration** — combine multiple sources.
+3. **Data selection** — pick the data relevant to the task.
+4. **Data transformation** — normalize, aggregate, reduce into mining-ready form.
+5. **Data mining** — apply algorithms to extract patterns.
+6. **Pattern evaluation** — keep only interesting, useful patterns.
+7. **Knowledge presentation** — visualise/report the knowledge.
+(GfG's KDD page groups these into 5 stages: selection → cleaning/preprocessing → transformation/reduction → mining → evaluation/interpretation.)
+- **KDD vs data mining:** KDD is the whole discovery process; data mining is one step inside it.
+
+#### Data mining techniques
+| Technique | Example |
+|---|---|
+| Classification | Approve / reject a loan application |
+| Clustering | Group customers into segments |
+| Association rules | "Bread → butter" market-basket |
+| Regression / prediction | Forecast next month's deposits |
+| Anomaly (outlier) detection | Spot a fraudulent card transaction |
+
+### Database tuning (Bangla written question)
+- **Database tuning** = adjusting the database design, indexes, queries, memory/buffer settings and hardware so the database runs **faster and more efficiently** (e.g. adding an index, rewriting a slow query, partitioning a big table) (not from GfG).
+- **Database mining** = data mining applied to data stored in a database/warehouse to discover patterns.
+
+### Big Data
+- **Big Data** = data so large, fast or varied that normal databases and tools cannot store/process it efficiently.
+- Characteristics (the "V"s): **Volume** (huge amount), **Velocity** (fast-arriving), **Variety** (structured, semi-structured, unstructured — text, video, logs), plus commonly **Veracity** (trustworthiness) and **Value** (usefulness).
+- Tools: **Hadoop** (HDFS storage + MapReduce processing; written mainly in **Java**), Spark, NoSQL databases.
+- **Dark data** = data an organisation collects and stores but **never uses** for analysis or decisions (e.g. old logs, unused CCTV footage) (not from GfG).
 
 ### Business Intelligence (BI)
 - **BI** uses dashboards, reports and OLAP tools built on the warehouse to help managers make decisions — combining data from multiple source systems (sales, HR, finance) into one place.
-- Hadoop (a common big-data tool) is written mainly in **Java**.
+- BI reporting analyses are performed using **OLAP tools / reporting tools on a data warehouse**.
 
-*Source (GfG): Online Transaction Processing (OLTP) and Online Analytic Processing (OLAP) — https://www.geeksforgeeks.org/dbms/online-transaction-processing-oltp-and-online-analytic-processing-olap/. Data mining stage breakdown and Hadoop/Java fact are standard exam knowledge (not from GfG in this exact page).*
+#### Building a BI dashboard for a bank (written question)
+1. **Sources:** core banking (CBS), ATM/POS switch, mobile/internet banking, card system, loan system, HR, call-center CRM.
+2. **Capture & aggregate:** ETL jobs (nightly batch) or change-data-capture / streaming for near real-time → staging area → cleaning (fix codes, remove duplicates) → load into warehouse / branch-wise data marts.
+3. **Model:** star schema with fact tables (transactions, loans, deposits) and dimensions (time, branch, customer, product).
+4. **Analyse:** OLAP cubes, KPIs — deposit growth, NPL (non-performing loan) ratio, CASA ratio, ATM uptime, branch profitability.
+5. **Visualise:** tools like Power BI, Tableau, Oracle BI, Qlik (not from GfG); role-based dashboards with drill-down from head office → division → branch.
+6. **Govern:** metadata, data-quality checks, access control.
+
+### Common exam traps & quick MCQ facts
+- Data warehouse = **subject-oriented, integrated, time-variant, non-volatile**.
+- Data warehousing is used for **decision support / analysis (BI)**, not daily transactions.
+- Small departmental subsets of a warehouse = **data marts**.
+- ETL = **Extract, Transform, Load**; cleaning happens in the Transform stage.
+- Finding useful patterns in data = **data mining** (KDD).
+- Star schema: **fact table in centre**; dimension-to-fact is **one-to-many**.
+- OLTP → normalized, many short transactions; OLAP → de-normalized, few complex queries.
+- Roll-up ↔ drill-down are opposites; slice = 1 dimension, dice = 2+ dimensions.
+- Hadoop is written in **Java**.
+- Dark data = collected but unused data.
+- Metadata = data about data.
+
+### How to answer the previous questions
+- **"Differentiate database, data warehouse, data mining with real example"** → 3-column table + bank example row.
+- **"What is a data warehouse? why needed? advantages"** → definition, 4 characteristics, why-needed paragraph, advantages table.
+- **"Explain data warehouse with figure; fact and dimension tables with example"** → architecture ASCII figure + star schema example.
+- **"Data mining and data warehousing — relation and benefits"** → warehouse supplies clean integrated data, mining extracts patterns from it; benefits of both.
+- **"Stages of data mining"** → 7 KDD steps.
+- **"Big data and its characteristics"** → definition + 5 Vs + Hadoop.
+- **"Database tuning and database mining"** → the two short definitions.
+- **"BI dashboard for a bank / BI model scenario"** → 6-step bank BI pipeline.
+- **MCQs** → use the traps list (data cleaning, data marts, Hadoop, star schema 1:N, dark data, BI uses OLAP).
+
+*Source (GfG): Data Warehousing, Online Transaction Processing (OLTP) and Online Analytic Processing (OLAP), OLAP Operations in DBMS, KDD Process in Data Mining — https://www.geeksforgeeks.org/dbms/data-warehousing/ , https://www.geeksforgeeks.org/dbms/online-transaction-processing-oltp-and-online-analytic-processing-olap/ , https://www.geeksforgeeks.org/dbms/olap-operations-in-dbms/ , https://www.geeksforgeeks.org/dbms/kdd-process-in-data-mining/*
 
 **Previous MCQ questions:**
 - **Where is data warehousing used?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 22 (ET: BIBM)]*
@@ -2628,38 +2762,167 @@ flowchart LR
 ## SQL Query Output Tracing & Analysis (9, 8)
 
 ### What this topic tests
-- These questions give a table and one or more SQL statements, and ask **what result set comes out** — testing whether a student can mentally "run" a query step by step, in the same logical order it is actually evaluated: `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY`.
+- These questions give a table and one or more SQL statements, and ask **what result set comes out** — testing whether a student can mentally "run" a query step by step, in the same logical order it is actually evaluated: `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `DISTINCT` → `ORDER BY` → `LIMIT`.
+- GfG note: this is the **logical** order. The real execution plan is chosen by the **query optimizer**, but the result is always the same as if this order were followed.
 
 ```mermaid
 flowchart LR
-    A[Read table rows] --> B[Apply WHERE filter]
-    B --> C[GROUP BY if present]
-    C --> D[HAVING filter on groups]
-    D --> E[SELECT the listed columns]
-    E --> F[ORDER BY sorts last]
+    A["FROM / JOIN: read rows"] --> B["WHERE: filter rows"]
+    B --> C["GROUP BY: make groups"]
+    C --> D["HAVING: filter groups"]
+    D --> E["SELECT: pick columns"]
+    E --> F["DISTINCT"]
+    F --> G["ORDER BY then LIMIT"]
 ```
 
 ### How to trace a query by hand
 1. Start from the table(s) in `FROM`.
 2. Apply any `JOIN` — decide how many rows come out (inner join drops non-matches; outer joins keep them with `NULL`).
-3. Apply `WHERE` — remove rows that fail the condition.
-4. If `GROUP BY` is present, bundle rows sharing the same group value; then apply aggregate functions.
+3. Apply `WHERE` — remove rows that fail the condition. (Aggregates are **not** allowed here.)
+4. If `GROUP BY` is present, bundle rows sharing the same group value; then apply aggregate functions per group.
 5. Apply `HAVING` to remove whole groups that fail its condition.
-6. Only now pick the final columns listed in `SELECT`.
+6. Only now pick the final columns listed in `SELECT` (column aliases are created here, so `WHERE` cannot use them, but `ORDER BY` can).
 7. Apply `DISTINCT`/`ORDER BY`/`LIMIT` last.
+- **Tip:** write the intermediate table on paper after every step. Most mistakes come from skipping a step in your head.
+
+### Sample table used below — `Employee`
+| id | name | dept | salary | bonus |
+|---|---|---|---|---|
+| 1 | Asif | IT | 50000 | 5000 |
+| 2 | Bina | HR | 40000 | NULL |
+| 3 | Chitra | IT | 60000 | 2000 |
+| 4 | Dipu | Sales | 35000 | NULL |
+| 5 | Eva | HR | 45000 | 3000 |
+
+### Worked example 1 — WHERE + GROUP BY + HAVING + ORDER BY
+```sql
+SELECT dept, COUNT(*) AS n, AVG(salary) AS avg_sal
+FROM Employee
+WHERE salary > 36000
+GROUP BY dept
+HAVING COUNT(*) >= 2
+ORDER BY avg_sal DESC;
+```
+1. WHERE removes Dipu (35000) → 4 rows left.
+2. GROUP BY dept → IT {50000, 60000}, HR {40000, 45000}.
+3. HAVING COUNT(*) ≥ 2 → both groups stay.
+4. SELECT → IT: n = 2, avg = 55000; HR: n = 2, avg = 42500.
+5. ORDER BY avg DESC → **IT (2, 55000)** first, then **HR (2, 42500)**.
+
+### Worked example 2 — NULL and COUNT (the "largest value" type)
+| Query | Result | Why |
+|---|---|---|
+| `SELECT COUNT(*) FROM Employee;` | 5 | Counts rows, NULLs included |
+| `SELECT COUNT(bonus) FROM Employee;` | 3 | Ignores NULL bonuses |
+| `SELECT COUNT(DISTINCT dept) FROM Employee;` | 3 | IT, HR, Sales |
+| `SELECT SUM(bonus) FROM Employee;` | 10000 | NULLs skipped |
+| `SELECT AVG(bonus) FROM Employee;` | 3333.33 | 10000 / **3**, not / 5 |
+| `SELECT MAX(salary) FROM Employee;` | 60000 | |
+- To find "which statement gives the largest value", compute every option this way — remember `COUNT(*)` ≥ `COUNT(col)` ≥ `COUNT(DISTINCT col)`, and aggregates ignore NULL.
+
+### Worked example 3 — ANY / ALL on a UNIQUE, non-NULL column (classic MCQ)
+Table `Employee` has **10 rows** and a non-NULL, **UNIQUE** `salary` column.
+```sql
+SELECT * FROM Employee WHERE salary > ANY (SELECT salary FROM Employee);
+```
+- `> ANY` means "greater than **at least one**" = greater than the **minimum**. Every row except the lowest salary qualifies → **9 rows**.
+- `salary > ALL (SELECT salary …)` = greater than the **maximum** (including itself) → **0 rows**.
+- `salary >= ALL (…)` → only the maximum → **1 row**. `salary < ANY (…)` → everyone except the maximum → 9 rows.
+- `WHERE salary = <value>` on a UNIQUE column returns **at most one** row.
+
+### Worked example 4 — functions
+| Expression | Output | Rule |
+|---|---|---|
+| `ROUND(232.420, -2)` | **200** (SQL Server shows 200.000) | Negative position rounds to the **left** of the decimal point: nearest hundred |
+| `ROUND(13.134, -1)` | 10 | Nearest ten (GfG example) |
+| `ROUND(232.420, 1)` | 232.4 | One decimal place |
+| `ROUND(250, -3)` | 0 | Nearest thousand → 0 (250 < 500) |
+| `UPPER('dbms')` / `LENGTH('bank')` | DBMS / 4 | String functions |
+| `TIMESTAMPDIFF(YEAR, '1995-05-01', '2022-11-25')` | 27 | MySQL: whole years between two dates |
+- Example of a date-based trace: `SELECT name FROM Staff WHERE TIMESTAMPDIFF(YEAR, dob, CURDATE()) > 25;` → names of staff older than 25; count how many birth dates satisfy it (e.g. "returns total 3 rows").
+
+### Worked example 5 — subquery and LIKE
+```sql
+SELECT name FROM Employee
+WHERE salary > (SELECT AVG(salary) FROM Employee)   -- avg = 46000
+  AND name LIKE '%a';
+```
+- Inner query first: AVG = (50000+40000+60000+35000+45000)/5 = 46000.
+- Salary > 46000 → Asif, Chitra. Name ends with "a" → **Chitra**.
 
 ### Row-count questions (JOIN types)
 - For two tables with `m` and `n` rows: **Inner Join** returns only the matching pairs. **Left Outer Join** returns at least `m` rows (every left row, matched or padded with NULL). **Right Outer Join** returns at least `n` rows. **Full Outer Join** returns every row from both sides, matched where possible.
 - A **Cartesian Product / CROSS JOIN** with no matching condition returns `m × n` rows.
 
+**Worked example 6.** `A(id)` = {1, 2, 3, 4}, `B(id)` = {3, 4, 5, 6, 7}; join on `A.id = B.id` (keys unique):
+
+| Join | Rows | Detail |
+|---|---|---|
+| Inner | **2** | 3, 4 |
+| Left outer | **4** | 3, 4 matched + 1, 2 with NULL |
+| Right outer | **5** | 3, 4 matched + 5, 6, 7 with NULL |
+| Full outer | **7** | 2 matched + 2 left-only + 3 right-only |
+| Cross | **20** | 4 × 5 |
+- Formula when keys are unique: Inner = k (matches); Left = m; Right = n; Full = m + n − k.
+- If keys **repeat**, each match multiplies: a key appearing 2 times in A and 3 times in B gives **6** joined rows.
+
+### Worked example 7 — "write the query for this output" (reverse direction)
+Tables `Students(roll, name)` and `Marks(roll, subject, mark)`.
+- "Names of students with total mark above 150":
+```sql
+SELECT s.name, SUM(m.mark) AS total
+FROM Students s JOIN Marks m ON s.roll = m.roll
+GROUP BY s.name
+HAVING SUM(m.mark) > 150;
+```
+- "Students who have no marks entered": `SELECT s.name FROM Students s LEFT JOIN Marks m ON s.roll = m.roll WHERE m.roll IS NULL;`
+- Approach: look at the output columns (→ SELECT), the rows kept (→ WHERE/HAVING), and whether numbers are per group (→ GROUP BY).
+
+### Worked example 8 — a sequence of statements ("output after all queries")
+```sql
+CREATE TABLE t (x INT);
+INSERT INTO t VALUES (1), (2), (3);
+UPDATE t SET x = x * 10 WHERE x > 1;   -- rows: 1, 20, 30
+DELETE FROM t WHERE x = 20;            -- rows: 1, 30
+SELECT SUM(x) FROM t;                  -- 31
+```
+- Apply each statement to the table in order; keep a running copy of the table.
+- If a transaction is involved: changes after the last `COMMIT` that are followed by `ROLLBACK` disappear.
+
 ### Common exam gotchas in output tracing
 - `SELECT ROUND(232.420, -2)` — a **negative** rounding position rounds to the left of the decimal point (to the nearest hundred), not the right.
 - `WHERE column = value` on a **UNIQUE, non-NULL** column returns **at most one** row.
 - Comparing to `NULL` with `=` never matches — `WHERE col = NULL` returns **nothing**; the correct test is `IS NULL`.
+- Any arithmetic with NULL gives NULL: `salary + bonus` is NULL for Bina and Dipu (use `COALESCE(bonus, 0)`).
 - A `GROUP BY` query's `SELECT` list may only contain columns that are either **grouped on** or wrapped in an **aggregate function** — anything else is undefined/invalid in strict SQL.
+- `WHERE` cannot contain aggregates — `WHERE COUNT(*) > 2` is an error; use `HAVING`.
+- `NOT IN (subquery)` returns **no rows** if the subquery contains a NULL.
+- `DISTINCT` applies to the whole selected row, not just the first column.
+- `ORDER BY` without `ASC/DESC` sorts **ascending**; NULLs sort first or last depending on the DBMS.
+- `LIKE 'a%'` = starts with a; `'%a'` = ends with a; `'_a%'` = second letter a.
 - Read the query for what it **actually says**, not what it seems to intend — e.g. `SELECT * FROM t WHERE a > b > c` does not mean "a>b and b>c" the way it might in maths; each `SELECT`/`WHERE` still follows normal SQL evaluation rules for the DBMS in question.
 
-*Source (GfG): built on the same SELECT/aggregate/subquery mechanics as the SQL Queries topic — https://www.geeksforgeeks.org/sql/sql-select-query/ , https://www.geeksforgeeks.org/sql/aggregate-functions-in-sql/. The row-count-by-join-type table and the specific "gotcha" bullets are standard SQL exam facts, summarised here (not a separate GfG page fetched for this topic).*
+### Common exam traps & quick MCQ facts
+- Logical order: FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT.
+- `> ANY` = greater than the minimum; `> ALL` = greater than the maximum.
+- COUNT(*) counts NULL rows; COUNT(col) does not.
+- AVG ignores NULLs in both numerator and denominator.
+- ROUND(x, −n) rounds to tens/hundreds; result 0 if n exceeds the digits.
+- Cross join rows = m × n; full outer (unique keys) = m + n − matches.
+- A query that "does" something: describe it in plain English (e.g. "lists departments with more than 2 employees").
+
+### How to answer the previous questions
+- **"Table Employee has 10 records… UNIQUE salary… the SQL statement returns how many rows?"** → identify ANY/ALL/=; use worked example 3.
+- **"What does this query do?" / "Analyze the code"** → trace in logical order and write a one-sentence English meaning.
+- **ROUND(232.420, −2)** → 200 (200.000).
+- **"Find the output for the SQL statement on table Employee"** → write intermediate tables step by step (examples 1, 5).
+- **"Which SQL statement gives the largest value?"** → compute every aggregate; remember NULL rules (example 2).
+- **"How many rows for inner / left / right / full outer join?"** → count matches; use the table and formula in example 6.
+- **"Write the output of given queries and the queries for given outputs"** → examples 1–7 (forward and reverse).
+- **"Output after running all the following queries"** → apply statements one by one (example 8).
+- **"Loan Records… output" / timestampdiff staff question** → filter rows by the condition, then count/aggregate.
+
+*Source (GfG): Order of Execution of SQL Queries, Inner Join vs Outer Join, SQL Server ROUND() Function; built on the same SELECT/aggregate/subquery mechanics as the SQL Queries topic — https://www.geeksforgeeks.org/sql/order-of-execution-of-sql-queries/ , https://www.geeksforgeeks.org/dbms/inner-join-vs-outer-join/ , https://www.geeksforgeeks.org/sql/round-function-in-sql-2/ , https://www.geeksforgeeks.org/sql/sql-select-query/ , https://www.geeksforgeeks.org/sql/aggregate-functions-in-sql/. ANY/ALL row-count and NOT IN-with-NULL rules are standard SQL exam facts (not from GfG pages fetched here).*
 
 **Previous MCQ questions:**
 - **Table employee has 10 records. It has a non-NULL SALARY column which is also UNIQUE. The SQL statement:** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 27 (ET: BIBM)]*
@@ -2686,61 +2949,252 @@ flowchart LR
 
 ### What is PL/SQL?
 - **PL/SQL** (Procedural Language/SQL) is Oracle's extension of SQL that adds **procedural** features: variables, loops, conditions, and error handling, letting many SQL statements run together as one program block.
+- **Why it exists:** plain SQL can say *what* data you want, but it cannot say "for each customer, if balance > 1 lakh then add 5% interest, else add 3%". PL/SQL adds that programming logic **inside the database**.
+- The **PL/SQL engine runs inside the Oracle database engine**; a whole block is sent in **one request**, so network traffic is reduced.
+
+#### Features
+- Block structure; procedures, functions, **packages** (groups of related procedures/functions), triggers, cursors.
+- Variables, constants, `IF`, `CASE`, `LOOP`, `WHILE`, `FOR`.
+- **Exception handling** for run-time errors.
+- Reusable stored code → better performance and security.
 
 ```mermaid
 flowchart TD
-    A[DECLARE: variables, optional] --> B[BEGIN: main logic, required]
-    B --> C[EXCEPTION: error handling, optional]
-    C --> D[END]
+    A["DECLARE: variables, optional"] --> B["BEGIN: main logic, required"]
+    B --> C["EXCEPTION: error handling, optional"]
+    C --> D["END"]
 ```
 
 ### PL/SQL block structure
 ```
 DECLARE
-   -- variables, constants (optional)
+   -- variables, constants, cursors (optional)
 BEGIN
    -- SQL + procedural statements (required)
 EXCEPTION
    -- error handling (optional)
 END;
+/
 ```
-- `DBMS_OUTPUT.PUT_LINE(var);` prints output/debug messages.
+- `DBMS_OUTPUT.PUT_LINE(var);` prints output/**debug messages** (turn on with `SET SERVEROUTPUT ON`). This is how you "generate debugging output from PL/SQL".
 - Comments: `-- single line` or `/* multi line */`.
+- `/` on its own line runs the block in SQL*Plus.
+
+#### Example 1 — sum of two numbers (GfG)
+```sql
+SET SERVEROUTPUT ON;
+DECLARE
+    a INTEGER := &a;      -- & asks the user for a value
+    b INTEGER := &b;
+    c INTEGER;
+BEGIN
+    c := a + b;           -- := is assignment
+    DBMS_OUTPUT.PUT_LINE('Sum of ' || a || ' and ' || b || ' is = ' || c);   -- || joins strings
+END;
+/
+```
+Output for a = 2, b = 3: `Sum of 2 and 3 is = 5` then `PL/SQL procedure successfully completed.`
+
+#### Example 2 — highest paid employees into another table (written question)
+```sql
+CREATE TABLE HighestPaidEmp AS SELECT * FROM employee WHERE 1 = 0;  -- empty copy
+
+DECLARE
+    v_max employee.salary%TYPE;          -- same type as the salary column
+BEGIN
+    SELECT MAX(salary) INTO v_max FROM employee;           -- 1. find top salary
+    INSERT INTO HighestPaidEmp
+        SELECT * FROM employee WHERE salary = v_max;       -- 2. copy all who earn it
+    DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || ' employee(s) stored');  -- 3. implicit cursor count
+    COMMIT;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Employee table is empty');
+END;
+/
+```
+- `%TYPE` copies a column's data type; `SELECT … INTO` puts a single value into a variable; `SQL%ROWCOUNT` = rows affected by the last statement. (Program written for this note, not from GfG.)
+
+#### Example 3 — interest from a table (written question)
+`Account(acc_no, balance, rate)` — compute interest for each account:
+```sql
+-- pure SQL (high-level, set-based)
+SELECT acc_no, balance, rate, balance * rate / 100 AS interest FROM Account;
+
+-- PL/SQL with an explicit cursor (row by row)
+DECLARE
+    CURSOR c_acc IS SELECT acc_no, balance, rate FROM Account;
+    v_int NUMBER(12,2);
+BEGIN
+    FOR r IN c_acc LOOP                       -- cursor FOR loop opens, fetches, closes
+        v_int := r.balance * r.rate / 100;
+        DBMS_OUTPUT.PUT_LINE(r.acc_no || ' interest = ' || v_int);
+    END LOOP;
+END;
+/
+```
+For balance 10000 at 5% → `interest = 500`. (Not from GfG.)
 
 ### SQL vs PL/SQL
 | Aspect | SQL | PL/SQL |
 |---|---|---|
 | Type | Declarative (says **what** you want) | Procedural (says **how**, step by step) |
 | Runs | One statement at a time | A whole block of statements together |
-| Control flow | No loops/conditions | Has loops, `IF`, exception handling |
+| Control flow | No loops/conditions/variables | Has loops, `IF`, variables, exception handling |
+| Error handling | Limited | Full exception handling |
+| Network traffic | One round trip per statement | One round trip per block |
 | Use | Querying/updating data | Building complete stored programs |
 
 ### Triggers
-- A **trigger** is a block of code the database runs **automatically** when a specified event happens — the programmer never calls it directly.
-- Events: **DML** (`INSERT`, `UPDATE`, `DELETE`), **DDL** (`CREATE`, `ALTER`, `DROP`), or database events (`LOGON`, `STARTUP`).
-- Timing: **BEFORE** (runs before the change is applied — good for validating/adjusting data) or **AFTER** (runs once the change is done — good for logging/auditing).
+- A **trigger** is a block of code the database runs **automatically** when a specified event happens — the programmer never calls it directly. ("A statement executed automatically by the system as a side effect of a modification" = **trigger**.)
+- Events (GfG): **DML** (`INSERT`, `UPDATE`, `DELETE`), **DDL** (`CREATE`, `ALTER`, `DROP`), or database events (`LOGON`, `LOGOFF`, `STARTUP`, `SHUTDOWN`).
+- Timing: **BEFORE** (runs before the change is applied — good for validating/adjusting data), **AFTER** (runs once the change is done — good for logging/auditing), or **INSTEAD OF** (used on **views**, runs in place of the DML).
 - `FOR EACH ROW` makes it a **row-level** trigger (once per affected row); without it, it is a **statement-level** trigger (once per statement, no matter how many rows).
+
+#### Full syntax
+```sql
+CREATE OR REPLACE TRIGGER trigger_name
+{BEFORE | AFTER | INSTEAD OF}
+{INSERT | UPDATE [OF column] | DELETE}
+ON table_name
+[FOR EACH ROW]
+[WHEN (condition)]
+DECLARE
+   -- declarations
+BEGIN
+   -- action
+EXCEPTION
+   -- handlers
+END;
+/
+```
+
+#### Example 1 — copy each new row into an audit table (GfG)
 ```sql
 CREATE OR REPLACE TRIGGER before_insert
 BEFORE INSERT ON Geeks
 FOR EACH ROW
 BEGIN
-   INSERT INTO Affect(Id, Name) VALUES (:NEW.Id, :NEW.Name);
+   INSERT INTO Affect(Id, Name, Score) VALUES (:NEW.Id, :NEW.Name, :NEW.Score);
 END;
+/
+INSERT INTO Geeks VALUES (6, 'Arjun', 500);   -- Affect also gets (6, 'Arjun', 500)
 ```
-- `:NEW` refers to the row's value **after** the change; `:OLD` refers to it **before** the change (available in `UPDATE`/`DELETE` triggers).
+- `:NEW` refers to the row's value **after** the change; `:OLD` refers to it **before** the change.
 
-### Why use triggers
+| Event | :OLD available? | :NEW available? |
+|---|---|---|
+| INSERT | No (NULL) | Yes |
+| UPDATE | Yes | Yes |
+| DELETE | Yes | No (NULL) |
+- GfG also shows BEFORE DELETE / BEFORE UPDATE triggers saving `:OLD` values (keep a copy of deleted/old data) and AFTER UPDATE saving `:NEW` values.
+
+#### Example 2 — raise salary by 10% if salary > 30000 (PGCB question)
+```sql
+CREATE OR REPLACE TRIGGER trg_salary_increment
+BEFORE INSERT OR UPDATE OF salary ON Employee
+FOR EACH ROW
+WHEN (NEW.salary > 30000)          -- no colon inside WHEN
+BEGIN
+   :NEW.salary := :NEW.salary * 1.10;   -- change the value before it is saved
+END;
+/
+INSERT INTO Employee VALUES (101, 'Rafi', 10, 40000);   -- stored salary = 44000
+INSERT INTO Employee VALUES (102, 'Mita', 10, 25000);   -- stored salary = 25000
+```
+- Line by line: fires **before** the row is written, once **per row**, only when the new salary is above 30000, and modifies `:NEW.salary` so the stored value is 10% higher.
+- Why BEFORE + `:NEW` and not an `UPDATE Employee` inside the trigger? Updating the same table from its own row trigger causes the Oracle **mutating table** error (not from GfG).
+
+#### Applications / why use triggers
 - **Automation**: react to an event without extra application code.
-- **Data integrity**: enforce business rules (e.g. block a salary update that goes below zero).
+- **Data integrity**: enforce business rules (e.g. block a salary update that goes below zero) and referential integrity.
 - **Auditing**: log who changed what and when, automatically.
-- A trigger can be **enabled** or **disabled**; it is enabled by default when created.
+- **Derived values**: keep a total/stock column up to date; generate keys.
+- **Security**: block DML outside office hours.
+- A trigger can be **enabled** or **disabled** (`ALTER TRIGGER t DISABLE;`); it is enabled by default when created.
+- Limitation (GfG): triggers act on **new** data only; they don't change existing rows. Too many triggers make debugging hard and slow down DML.
 
-### Stored procedures, functions, cursors (brief)
-- A **procedure** is a named PL/SQL block that performs a task and may or may not return a value; a **function** always returns exactly one value and can be used inside an expression.
-- A **cursor** lets a program process a query's result **one row at a time**, useful when row-by-row logic (not a single set-based statement) is needed.
+### Stored procedures and functions
+- A **procedure** is a named PL/SQL block that performs a task and may or may not return a value (via OUT parameters); a **function** always returns exactly one value and can be used inside an expression or a SELECT.
+```sql
+CREATE OR REPLACE FUNCTION get_interest(p_bal NUMBER, p_rate NUMBER)
+RETURN NUMBER IS
+BEGIN
+   RETURN p_bal * p_rate / 100;
+END;
+/
+SELECT acc_no, get_interest(balance, rate) FROM Account;
+```
 
-*Source (GfG): PL/SQL Introduction, PL/SQL Triggers — https://www.geeksforgeeks.org/plsql/plsql-introduction/ , https://www.geeksforgeeks.org/plsql/plsql-triggers/*
+| Procedure | Function | Trigger |
+|---|---|---|
+| Called explicitly (`EXEC proc`) | Called in expressions/SELECT | Fired automatically by an event |
+| Returns 0 or more values via OUT params | Returns exactly one value | Returns nothing |
+| Can take parameters | Can take parameters | No parameters |
+
+### Cursors
+- A **cursor** is a pointer to a query's result set that lets a program process it **one row at a time**.
+- **Implicit cursor** — created automatically by Oracle for every DML and single-row SELECT; check it with `SQL%FOUND`, `SQL%NOTFOUND`, `SQL%ROWCOUNT`, `SQL%ISOPEN`.
+- **Explicit cursor** — declared by the programmer for a SELECT that returns many rows. Four steps: **DECLARE → OPEN → FETCH → CLOSE**.
+```sql
+DECLARE
+   CURSOR c IS SELECT name, salary FROM employee;
+   v_name employee.name%TYPE;  v_sal employee.salary%TYPE;
+BEGIN
+   OPEN c;
+   LOOP
+      FETCH c INTO v_name, v_sal;
+      EXIT WHEN c%NOTFOUND;
+      DBMS_OUTPUT.PUT_LINE(v_name || ' ' || v_sal);
+   END LOOP;
+   CLOSE c;
+END;
+/
+```
+- **COMMIT and cursors:** in standard SQL a COMMIT **closes open cursors** (unless declared `WITH HOLD`); in Oracle, a COMMIT releases the locks of a `FOR UPDATE` cursor, so further fetches from it fail (not from GfG).
+
+### Dynamic SQL
+- **Static (embedded) SQL**: statement text is fixed when the program is written — faster, checked at compile time.
+- **Dynamic SQL**: the SQL text is **built and executed at run time** (table/column names or filters not known in advance). Oracle: `EXECUTE IMMEDIATE`; SQL Server: `EXEC` / `sp_executesql`.
+```sql
+DECLARE
+   v_tab VARCHAR2(30) := 'EMPLOYEE';
+   v_cnt NUMBER;
+BEGIN
+   EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM ' || v_tab INTO v_cnt;
+   DBMS_OUTPUT.PUT_LINE(v_cnt);
+END;
+/
+```
+- Risk: building SQL from user input can cause **SQL injection** — use bind parameters.
+
+### Oracle utility packages (MCQ area, not from GfG)
+- **UTL_FILE** lets PL/SQL read/write OS text files: `FOPEN`, `IS_OPEN`, `GET_LINE`, `PUT`, `PUT_LINE`, `NEW_LINE`, `PUTF`, `FFLUSH`, `FCLOSE`, `FCLOSE_ALL`.
+- **DBMS_OUTPUT**: `PUT_LINE`, `ENABLE`, `GET_LINE`.
+- **GET_BLOCK_PROPERTY** (Oracle Forms built-in) returns information about a specified **block** property, e.g. current record, status, number of records.
+
+### Common exam traps & quick MCQ facts
+- PL/SQL block sections: **DECLARE (optional), BEGIN (mandatory), EXCEPTION (optional), END**.
+- Debug output: **DBMS_OUTPUT.PUT_LINE** (with SERVEROUTPUT ON).
+- Trigger events: **INSERT, UPDATE, DELETE** (+ DDL and LOGON/STARTUP events).
+- Trigger timing: **BEFORE, AFTER, INSTEAD OF** (INSTEAD OF for views).
+- Row-level = `FOR EACH ROW`; default = statement-level.
+- `:NEW` / `:OLD` pseudo-records; `:OLD` is NULL for INSERT.
+- A function must **RETURN** a value; a procedure need not.
+- Explicit cursor steps: declare, open, fetch, close; attributes %FOUND, %NOTFOUND, %ROWCOUNT, %ISOPEN.
+- `:=` is assignment, `||` is concatenation, `%TYPE` copies a column type.
+- Dynamic SQL in Oracle = `EXECUTE IMMEDIATE`.
+
+### How to answer the previous questions
+- **"Explain database trigger with example" / "purpose" / "application"** → definition, events, BEFORE/AFTER, row vs statement, syntax + Example 1, applications list.
+- **"Create a trigger to increment salary by 10% if > 30000"** → Example 2 with line-by-line explanation.
+- **"Define dynamic SQL and trigger with examples"** → dynamic SQL section + trigger example.
+- **"PL/SQL program for highest paid employees"** → Program Example 2.
+- **"Program with base and high-level language (SQL) to find interest rate"** → Example 3 (SQL query + PL/SQL cursor loop).
+- **MCQs on events, debugging output, automatic statement** → traps list.
+- **COMMIT on a cursor / GET_BLOCK / UTL_FILE** → cursor section and Oracle utility list.
+
+*Source (GfG): PL/SQL Introduction, PL/SQL Triggers, Cursors in PL/SQL, Dynamic SQL / Static vs Dynamic SQL — https://www.geeksforgeeks.org/plsql/plsql-introduction/ , https://www.geeksforgeeks.org/plsql/plsql-triggers/ , https://www.geeksforgeeks.org/sql/cursors-in-pl-sql/ , https://www.geeksforgeeks.org/sql/dynamic-sql/ , https://www.geeksforgeeks.org/sql/difference-static-dynamic-sql/*
 
 **Previous MCQ questions:**
 - **What are the different events in Triggers?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 113 (ET: N/A)]*
@@ -2764,13 +3218,36 @@ END;
 
 ### Why joins exist
 - A **join** combines rows from **two or more tables** using a related column (usually a foreign key matching a primary key), so data split across tables can be queried together.
+- **Why needed:** normalization splits data (students in one table, courses in another) to avoid redundancy. A join puts the pieces back together **only when you read** the data.
+- **Analogy:** two class lists — one with roll and name, one with roll and subject. To know "which name takes which subject", you match the roll numbers on both lists. That matching is a join.
+- "A data manipulation command that combines the records from one or more tables" = **JOIN**.
 
 ```mermaid
 flowchart LR
-    A[(Employee)] --- C{JOIN}
-    B[(Department)] --- C
-    C --> D[Combined result]
+    A["Employee table"] --> C{"JOIN on dept_id"}
+    B["Department table"] --> C
+    C --> D["Combined result"]
 ```
+
+### Sample tables used below
+**Student**
+
+| roll_no | name | age |
+|---|---|---|
+| 1 | Rahim | 20 |
+| 2 | Karim | 21 |
+| 3 | Sumi | 20 |
+| 4 | Nila | 22 |
+
+**StudentCourse**
+
+| course_id | roll_no |
+|---|---|
+| C1 | 1 |
+| C2 | 2 |
+| C1 | 2 |
+| C3 | 5 |
+- Roll 3 and 4 have no course; roll 5 in StudentCourse has no student row.
 
 ### Types of joins
 | Join | Returns |
@@ -2779,32 +3256,155 @@ flowchart LR
 | **LEFT (OUTER) JOIN** | All rows from the **left** table, plus matches from the right; unmatched right columns become `NULL` |
 | **RIGHT (OUTER) JOIN** | All rows from the **right** table, plus matches from the left; unmatched left columns become `NULL` |
 | **FULL (OUTER) JOIN** | All rows from **both** tables; unmatched side filled with `NULL` (MySQL has no native `FULL JOIN` — simulate with `LEFT JOIN UNION RIGHT JOIN`) |
-| **NATURAL JOIN** | Auto-joins on columns with the **same name and type** in both tables |
+| **NATURAL JOIN** | Auto-joins on columns with the **same name and type** in both tables; common column shown once |
 | **SELF JOIN** | A table joined with **itself**, using two aliases, to compare its own rows |
 | **CROSS JOIN** | Every row of one table paired with every row of the other (Cartesian product) — no matching condition |
+| **Equi join / theta join** | Join with `=` condition / with any comparison (`<`, `>`, `<>`) |
+
+### Each join, with output
+#### 1. INNER JOIN
+```sql
+SELECT s.name, sc.course_id
+FROM Student s
+INNER JOIN StudentCourse sc ON s.roll_no = sc.roll_no;
+```
+| name | course_id |
+|---|---|
+| Rahim | C1 |
+| Karim | C2 |
+| Karim | C1 |
+- **3 rows** — only rolls present in both tables (1 and 2; Karim twice because he has 2 courses).
+
+#### 2. LEFT OUTER JOIN
+```sql
+SELECT s.name, sc.course_id
+FROM Student s
+LEFT JOIN StudentCourse sc ON s.roll_no = sc.roll_no;
+```
+| name | course_id |
+|---|---|
+| Rahim | C1 |
+| Karim | C2 |
+| Karim | C1 |
+| Sumi | NULL |
+| Nila | NULL |
+- **5 rows** — every student; Sumi and Nila padded with NULL.
+
+#### 3. RIGHT OUTER JOIN
+Same query with `RIGHT JOIN` → the 3 matched rows + `(NULL, C3)` for roll 5 → **4 rows**.
+
+#### 4. FULL OUTER JOIN
+Matched 3 + left-only 2 (Sumi, Nila) + right-only 1 (C3) → **6 rows**.
+```sql
+-- MySQL workaround
+SELECT s.name, sc.course_id FROM Student s LEFT JOIN StudentCourse sc ON s.roll_no = sc.roll_no
+UNION
+SELECT s.name, sc.course_id FROM Student s RIGHT JOIN StudentCourse sc ON s.roll_no = sc.roll_no;
+```
+
+#### 5. NATURAL JOIN
+```sql
+SELECT name, course_id, age FROM Student NATURAL JOIN StudentCourse;
+```
+- Joins automatically on `roll_no` (the only same-named column) → same 3 rows as inner join, but `roll_no` appears **once**.
+- In relational algebra: natural join = **Cartesian product → selection (equal common columns) → projection (remove duplicate column)**.
+
+#### 6. CROSS JOIN
+`SELECT * FROM Student CROSS JOIN StudentCourse;` → 4 × 4 = **16 rows**.
+
+#### 7. SELF JOIN
+```sql
+SELECT e.employee_name AS employee, m.employee_name AS manager
+FROM Employees e
+JOIN Employees m ON e.manager_id = m.employee_id;
+```
+This finds each employee's manager **from within the same table**, by treating it as two separate copies (`e` and `m`) via aliases. GfG: a self join is **not a new join type** — it is any join of a table with itself using aliases.
+
+| employee_id | employee_name | manager_id |
+|---|---|---|
+| 1 | Zaman | NULL |
+| 2 | Lima | 1 |
+| 3 | Rony | 1 |
+Output: (Lima, Zaman), (Rony, Zaman). Use `LEFT JOIN` to also show Zaman with a NULL manager.
+- Uses: hierarchies (org chart, category–subcategory), comparing rows of the same table, finding duplicates.
+
+### Row-count summary for the example
+| Join | Rows |
+|---|---|
+| Inner | 3 |
+| Left outer | 5 |
+| Right outer | 4 |
+| Full outer | 6 |
+| Cross | 16 |
+
+### Inner join vs outer join
+| Aspect | Inner join | Outer join |
+|---|---|---|
+| Returns | Matching rows only | Matching + unmatched rows (NULL-padded) |
+| Types | One | Three (left, right, full) |
+| Data loss risk | High (non-matches dropped) | Low |
+| Speed | Faster | Slower on large data |
+
+### Natural join vs inner join
+| Natural join | Inner join |
+|---|---|
+| Condition chosen automatically (same column name + type) | Condition written explicitly in `ON` |
+| Common column appears once | Common column appears twice (`s.roll_no`, `sc.roll_no`) |
+| Risky if unrelated columns share a name | Full control |
 
 ### Syntax
 ```sql
 SELECT e.name, d.dept_name
 FROM Employee e
 INNER JOIN Department d ON e.dept_id = d.dept_id;
-```
 
-### Self join example
-```sql
-SELECT e.employee_name AS employee, m.employee_name AS manager
-FROM Employees e
-JOIN Employees m ON e.manager_id = m.employee_id;
+-- older (implicit) syntax, same result
+SELECT e.name, d.dept_name
+FROM Employee e, Department d
+WHERE e.dept_id = d.dept_id;
 ```
-This finds each employee's manager **from within the same table**, by treating it as two separate copies (`e` and `m`) via aliases.
 
 ### When to use which join
 - Want **only matching rows**? → `INNER JOIN`.
 - Want everything from one side even without a match (e.g. "list all employees, even ones with no assigned department")? → `LEFT JOIN` (or `RIGHT JOIN`, same idea reversed).
+- Want **all records from both** sides including non-matching → `FULL OUTER JOIN`.
 - Want a table compared with **itself** (employee–manager, category–subcategory)? → `SELF JOIN`.
-- **"No match between two tables"**, i.e. rows that exist on one side only → an **outer join** filtered with `WHERE other_table.key IS NULL`.
+- **"No match between two tables"**, i.e. rows that exist on one side only → an **outer join** filtered with `WHERE other_table.key IS NULL`:
+```sql
+SELECT s.name FROM Student s
+LEFT JOIN StudentCourse sc ON s.roll_no = sc.roll_no
+WHERE sc.roll_no IS NULL;          -- Sumi, Nila
+```
 
-*Source (GfG): SQL Joins (Inner, Left, Right and Full Join), SQL Self Join — https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/ , https://www.geeksforgeeks.org/sql/sql-self-join/*
+### Relationship cardinality (asked together with joins)
+| Type | Meaning | Example | How tables are linked |
+|---|---|---|---|
+| One-to-one (1:1) | One row ↔ one row | Person ↔ Passport | FK with UNIQUE constraint |
+| **One-to-many (1:N)** | One row in A ↔ many rows in B | Department → Employees | FK on the "many" side |
+| **Many-to-many (M:N)** | Many ↔ many | Students ↔ Courses | A third **junction table** (StudentCourse) with two FKs |
+- StudentCourse above is exactly the junction table of the Student–Course M:N relationship.
+
+### Common exam traps & quick MCQ facts
+- `JOIN` with no keyword = **INNER JOIN**.
+- Table joined with itself = **self join** (needs aliases).
+- Join that keeps rows without matching values = **outer join** (left/right/full).
+- Natural join = Cartesian product + selection + projection; common column once.
+- Cross join rows = m × n.
+- MySQL lacks FULL OUTER JOIN → LEFT UNION RIGHT.
+- Left join rows ≥ rows of the left table (if keys unique on the right, exactly equal).
+- Unmatched columns in outer joins show **NULL**.
+- M:N relationships need a junction (bridge) table.
+
+### How to answer the previous questions
+- **"Different types of join in SQL"** → types table + one-line example each.
+- **"What is inner join? syntax and example" / "JOIN and INNER JOIN procedure"** → definition, syntax, Student example with output; procedure: take each left row, compare with each right row on the condition, keep matches.
+- **"Left joining and inner joining"** → show both outputs side by side (3 vs 5 rows).
+- **"Define left/right/full outer join, one-to-many, many-to-many"** → join outputs + cardinality table.
+- **"Which join to include non-matching records / when no match between tables"** → outer join (full outer for both sides), `IS NULL` filter for only-unmatched rows.
+- **MCQ "natural join is equal to"** → Cartesian product + selection + projection.
+- **MCQ "table joined with itself"** → self join.
+
+*Source (GfG): SQL Joins (Inner, Left, Right and Full Join), SQL Self Join, Inner Join vs Outer Join, Difference between Natural join and Inner Join — https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/ , https://www.geeksforgeeks.org/sql/sql-self-join/ , https://www.geeksforgeeks.org/dbms/inner-join-vs-outer-join/ , https://www.geeksforgeeks.org/sql/difference-between-natural-join-and-inner-join-in-sql/*
 
 **Previous MCQ questions:**
 - **The natural join is equal to:** *[Coaching Exam: BB AD (ICT) EXAM TWO]*
