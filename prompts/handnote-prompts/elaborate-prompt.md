@@ -54,6 +54,15 @@ kore 2x). Must contain, jeta topic-e khate:
    jeno note-er content theke pawa jay — na gele content expand koro.
 - Sub-heading shudhu `###` / `####` (never `##` inside a topic).
 - Mermaid / table / ASCII diagram; image link na. Code fence always closed.
+- MERMAID SAFETY (GitHub "Unable to render rich display" error ekhan thekei ashe):
+  - Node id shudhu ASCII letter/digit (`A`, `n1`, `step2`); id hishebe `end`, `graph`, `style`,
+    `class`, `subgraph` na.
+  - Protita label double quote-e: `A["Stack (LIFO)"]`, `B{"x > 0?"}`, edge label `-->|"yes"|`.
+    Label-er bhitore `"` dorkar hole `#quot;` likho. Label-e `[ ] { } ( ) | < > ; # &` thakle quote chara chalabe na.
+  - Ek line-e ek statement; `;` diye line jora na. Bangla label-o quote-e.
+  - Flowchart-e `flowchart TD` / `flowchart LR` use koro; `sequenceDiagram`/`stateDiagram-v2`
+    hole oi diagram-er syntax mene choli (participant nam-e space thakle `participant A as "..."`).
+  - Shondeho hole mermaid bad diye markdown table ba ``` ASCII diagram dao.
 - Bullet/table beshi, wall of text na. Choto bakko.
 
 MECHANICS
