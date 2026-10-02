@@ -1993,6 +1993,17 @@ A typical design flow moves from the big picture (what the system must do) down 
 
 **Requirements engineering** is the process of discovering, documenting and managing exactly what a software system must do, before (and while) it is built.
 
+In GfG's words, requirements engineering is "the process of identifying, eliciting, analyzing, specifying, validating, and managing the needs and expectations of stakeholders for a software system".
+
+**Real-life analogy:** before a builder makes a house, the owner and the architect agree on how many rooms, where the kitchen goes and the budget. If this step is skipped, the house is built "wrong" and fixing it later is very costly. Requirements engineering is that agreement step for software.
+
+### What is a requirement? (IEEE 729 definition)
+
+According to IEEE standard 729, a requirement is:
+- a condition or capability needed by a user to solve a problem or achieve an objective;
+- a condition or capability that a system must meet to satisfy a contract, standard, specification or other formal document;
+- a documented representation of either of the above.
+
 ### Functional vs Non-functional requirements
 
 ```
@@ -2007,9 +2018,104 @@ Non-functional requirements   : HOW WELL the system must perform — its
          scalability, reliability
 ```
 
+### Types (classification) of software requirements
+
+GfG lists **three main types**:
+
+| Type | What it says | Example |
+|---|---|---|
+| **Functional** | What the software must do: inputs, operations, outputs. Also called *functional specifications*. Directly visible in the product. | Login with username/password; search products by name or category; generate a sales report for a date range |
+| **Non-functional** | How well the system does it: quality attributes and constraints | 1,000 transactions per second; 99.9% uptime; data encrypted in transit and storage; user-friendly UI |
+| **Domain** | Rules that come from the industry/domain (can be functional or non-functional) | Healthcare: HIPAA rules for patient data; Finance: GAAP reporting rules; E-commerce: support PayPal, Stripe, cards |
+
+**Non-functional attributes** to remember: portability, security, maintainability, reliability, scalability, performance, reusability, flexibility.
+
+Non-functional requirements are split into two groups:
+- **Execution qualities** — seen while the system runs (security, usability).
+- **Evolution qualities** — inside the static structure (testability, maintainability, extensibility, scalability).
+
+Constraint categories: interface, performance (response time, storage, security), operating, life-cycle (maintainability, portability) and economic constraints.
+
+**Other classifications** organisations use:
+- **User requirements** — what end users want, in plain language (from interviews/surveys).
+- **System requirements** — technical detail: architecture, hardware, software components, interfaces.
+- **Business requirements** — goals like revenue, market share, customer satisfaction.
+- **Regulatory requirements** — legal/compliance: privacy, security, accessibility.
+- **Interface requirements** — interaction with external systems, databases, web services.
+- **Design requirements** — architecture, data structures, algorithms.
+
+### Requirement types, by stakeholder view
+
+```
+Stakeholder requirements  : what the various people/groups involved
+                             actually want, before it is formalised
+Deployment requirements     : what environment/infrastructure the system
+                             must run in
+```
+
+### The requirements engineering process — 5 stages
+
+1. **Feasibility study** — is the project worth doing and possible at all?
+2. **Requirements elicitation** — gather the needs from stakeholders.
+3. **Requirements specification** — write them formally (the SRS), using models such as ER diagrams, DFDs, function decomposition diagrams (FDDs) and data dictionaries.
+4. **Requirements verification and validation (V&V)** — check the requirements are right.
+5. **Requirements management** — handle changes for the whole life of the project.
+
+```mermaid
+flowchart LR
+    F["1. Feasibility study"] --> E["2. Elicitation"]
+    E --> S["3. Specification (SRS)"]
+    S --> V["4. Verification and validation"]
+    V --> M["5. Requirements management"]
+    M -->|"change request"| E
+```
+
+### Feasibility analysis
+
+Carried out before requirements are finalised, to check the project is realistic:
+```
+Technical    : can it be built with available technology?
+Economic      : is the benefit worth the cost?
+Operational    : will the organisation actually be able to use it?
+Schedule        : can it be done in the time available?
+```
+
+GfG lists **eight** feasibility types in total:
+
+| Feasibility type | Key question |
+|---|---|
+| Technical | Do we have the hardware, software, technology and skilled team? Can it be maintained and upgraded? |
+| Operational | Will users accept it and can it be operated/maintained after deployment? |
+| Economic | Do benefits exceed costs (hardware, software, design, development, operation)? (cost–benefit analysis) |
+| Legal | Any legal barriers — data protection, licensing, copyright, patents, contracts? |
+| Schedule | Can it be finished before the deadline? |
+| Cultural and political | How will the organisation's culture and internal politics react? Any opposition? |
+| Market | Is the market willing and able to accept it? Competitors? |
+| Resource | Enough money, technology and trained people? |
+
+**Feasibility study process (4 steps):** information assessment → information collection → report writing → general information (summary of findings).
+
+**Why a feasibility study is needed:**
+- decides whether to **proceed, modify or abandon** the project before money is spent;
+- identifies **risk factors** early and allows risk mitigation planning;
+- checks the system meets organisational objectives, can be built with current technology and can integrate with existing systems;
+- narrows business alternatives and raises the chance of success.
+
+### Requirements elicitation techniques
+
+Elicitation is "the first step in the requirements engineering process" — finding out what the problem really is.
+- **Interviews** — one-to-one conversation with a stakeholder.
+- **Surveys / questionnaires** — written questions sent to many people.
+- **Focus groups** — small group discussion.
+- **Observation** — watch users in their real workplace.
+- **Prototyping** — build a working model and collect feedback.
+- Other tools: use cases, user stories, requirement workshops, mind mapping, role-playing.
+
 ### The Software Requirements Specification (SRS)
 
-The formal document that lays out every functional and non-functional requirement of the system.
+The formal document that lays out every functional and non-functional requirement of the system. It is prepared in the **requirements analysis / specification phase** of the SDLC — after the feasibility study and elicitation, and **before design** starts. It acts as the contract between customer and developer.
+
+Typical contents of an SRS: introduction (purpose, scope, definitions), overall description, functional requirements, non-functional requirements, interface requirements, constraints, and acceptance criteria. (Exact section list: not from GfG.)
 
 ```
 Qualities of a GOOD SRS:
@@ -2023,24 +2129,26 @@ Qualities of a GOOD SRS:
     Modifiable               : can be updated cleanly as things change
 ```
 
-### Requirement types, by stakeholder view
+GfG lists **12 characteristics** of a good SRS: correctness, completeness, consistency, unambiguousness, ranking for importance and stability, modifiability, verifiability, traceability, **design independence**, testability, customer understandability, right level of abstraction.
 
-```
-Stakeholder requirements  : what the various people/groups involved
-                             actually want, before it is formalised
-Deployment requirements     : what environment/infrastructure the system
-                             must run in
-```
+**What should NOT be in an SRS:**
+- **Implementation / design details** (which algorithm, which database table, which language) — the SRS says *what*, not *how*.
+- Vague, unverifiable statements such as "the system should be user-friendly".
+- Unnecessary or irrelevant information.
 
-### Feasibility analysis
+### Verification vs Validation of requirements
 
-Carried out before requirements are finalised, to check the project is realistic:
-```
-Technical    : can it be built with available technology?
-Economic      : is the benefit worth the cost?
-Operational    : will the organisation actually be able to use it?
-Schedule        : can it be done in the time available?
-```
+| Point | Verification | Validation |
+|---|---|---|
+| Question | "Are we building the product right?" | "Are we building the right product?" |
+| Checks | Requirements are consistent, complete, achievable | Requirements truly match what the customer needs |
+| Methods | Consistency/completeness checks | Reviews, buddy checks, prototypes, writing test cases |
+
+**Requirement validation** = checking that the documented requirements actually define the system the customer wants. Common techniques: requirement reviews, prototyping, test-case generation (if you cannot write a test for it, it is not a good requirement).
+
+### Requirements management
+
+Handles change throughout the life cycle: tracking and controlling changes (assess impact, approve/reject), version control of the documents, traceability (requirement ↔ design ↔ test), communication with stakeholders, monitoring and reporting. Good requirements management **prevents scope creep**.
 
 ### A worked example — requirement identification
 
@@ -2055,6 +2163,15 @@ Deployment requirement       : "must run on the company's existing AWS
                               cloud infrastructure"
 ```
 
+Fuller answer for the same question:
+
+| Item | Answer |
+|---|---|
+| Stakeholders | Mr. X (CEO), customers, sales/marketing staff, warehouse and delivery staff, admin, payment gateway provider, developers/testers |
+| Functional | Register/login; search and browse products; add to cart; checkout and online payment; order tracking; admin adds/edits products; invoice generation |
+| Non-functional | Page loads in under 2 s; 99.9% uptime; HTTPS and encrypted passwords; supports 5,000 concurrent users; mobile-friendly UI |
+| Deployment | Cloud web server + database server, HTTPS certificate, payment gateway integration, backup server, supported browsers |
+
 | Point | Functional | Non-functional |
 |---|---|---|
 | Describes | Features/behaviour | Quality/constraints |
@@ -2063,13 +2180,52 @@ Deployment requirement       : "must run on the company's existing AWS
 
 ```mermaid
 flowchart LR
-    S[Stakeholders] --> E[Elicit requirements]
+    S["Stakeholders"] --> E["Elicit requirements"]
     E --> D["Document as SRS"]
-    D --> V[Validate with stakeholders]
+    D --> V["Validate with stakeholders"]
 ```
 Requirements engineering is really this cycle repeated until the SRS accurately reflects what every stakeholder actually needs — not just what they first said.
 
-*Source (GfG): Functional and Non Functional Requirements, Parts of a SRS document - Software Engineering — https://www.geeksforgeeks.org/software-engineering/functional-vs-non-functional-requirements/, https://www.geeksforgeeks.org/software-engineering-parts-of-a-srs-document/*
+### Advantages and disadvantages of requirements engineering
+
+| Advantages | Disadvantages |
+|---|---|
+| Software meets stakeholder needs | Time-consuming and costly if poorly managed |
+| Problems found early, cheap to fix | Hard to capture every stakeholder's needs |
+| Better team–stakeholder communication | Changing requirements cause delays and extra cost |
+| Clear, unambiguous requirements; conflicts found before coding | Stakeholders may have conflicting priorities |
+| Helps deliver on time and on budget | Complex requirements need many resources |
+
+### Common exam traps & quick MCQ facts
+
+- Requirement checked by a cost-effective process → SRS is **verifiable**.
+- Only one interpretation → **unambiguous**; no conflicts → **consistent**; nothing missing → **complete**.
+- Each requirement linked to source, design, code and test → **traceable**.
+- SRS should **not** contain design/implementation details (design independence).
+- SRS is made in the **requirements analysis/specification** phase, before design.
+- SRS = **Software Requirements Specification**; IEEE requirement definition = **IEEE 729** (SRS template standard IEEE 830 — not from GfG).
+- Security, performance, reliability, usability → **non-functional**.
+- "System shall generate a monthly report" → **functional**.
+- HIPAA/GAAP style rules → **domain** requirements.
+- Elicitation is the **first** step of gathering requirements; feasibility study comes before it in the full process.
+- Economic feasibility = **cost–benefit analysis**.
+- Verification = built right; Validation = right product.
+- Requirements management controls change and prevents **scope creep**.
+
+### How to answer the previous questions
+
+- **SRS verifiable (MCQ):** answer "verifiable".
+- **Functional vs non-functional + requirement validation:** give the comparison table with an example each; define validation as checking that requirements reflect the customer's real needs, via reviews, prototyping and test-case generation.
+- **Which is not needed in SRS:** design/implementation details (or vague/irrelevant content).
+- **Contents to consider when setting up a new system:** feasibility (technical, economic, operational, legal, schedule), stakeholders, functional and non-functional requirements, hardware/software/deployment environment, budget, data migration, training and maintenance.
+- **Customer too busy to meet:** do not skip elicitation. Ask for a short meeting at his convenience or a nominated representative/key user; send a questionnaire/survey; observe the current work process; show a prototype for quick feedback; study existing documents; explain that wrong requirements cost much more later.
+- **কত প্রকার requirements (with examples):** functional, non-functional, domain (plus user/system/business if asked) — use the types table above.
+- **SRS কী / কোন ধাপে তৈরি হয়:** definition + good-SRS qualities; prepared in the requirements analysis/specification phase, after feasibility and elicitation, before design.
+- **XYZ e-commerce stakeholder/functional/non-functional/deployment:** use the fuller worked-example table.
+- **Feasibility Test কী ও প্রয়োজনীয়তা:** definition + "why needed" bullets (proceed/modify/abandon, risk, cost–benefit).
+- **Feasibility analysis-এর ধাপ:** the four-step process (assessment, collection, report writing, summary) and the types (technical, economic, operational, legal, schedule, etc.).
+
+*Source (GfG): Functional and Non Functional Requirements, Parts of a SRS document - Software Engineering, Requirements Engineering Process in Software Engineering, Classification of Software Requirements, Types of Feasibility Study in Software Project Development, Quality Characteristics of a good SRS — https://www.geeksforgeeks.org/software-engineering/functional-vs-non-functional-requirements/, https://www.geeksforgeeks.org/software-engineering-parts-of-a-srs-document/, https://www.geeksforgeeks.org/software-engineering/software-engineering-requirements-engineering-process/, https://www.geeksforgeeks.org/software-engineering/software-engineering-classification-of-software-requirements/, https://www.geeksforgeeks.org/software-engineering/types-of-feasibility-study-in-software-project-development/, https://www.geeksforgeeks.org/software-engineering/software-engineering-quality-characteristics-of-a-good-srs/*
 
 **Previous MCQ questions:**
 - **If every requirement can be checked by a cost-effective process, then software requirement specification (SRS) is called-** *[Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)]*
@@ -2090,6 +2246,55 @@ Requirements engineering is really this cycle repeated until the SRS accurately 
 
 **Software project management** covers planning, organising and leading a team to deliver a software project on time and within budget.
 
+GfG defines project management as "the discipline of planning, executing, and overseeing projects to achieve specific goals within defined constraints, such as time, budget, and resources".
+
+**Real-life analogy:** a wedding planner. The planner does not cook or decorate, but fixes the date, the budget, who does what and in what order, and handles problems on the day. A software project manager does the same for a software team.
+
+### The project management life cycle (5 phases)
+
+1. **Initiation** — business case (why do it, expected ROI), feasibility study, **project charter** (goals and objectives); ends with a kickoff meeting.
+2. **Planning** — schedule, budget, scope management plan, risk management plan, resource plan, stakeholder plan. Common tool: **Gantt chart**.
+3. **Execution** — do the planned work; reallocate resources, solve issues, manage change.
+4. **Monitoring and control** — runs alongside execution: track progress against schedule and budget, quality assurance, status reports.
+5. **Closure** — hand over deliverables, release resources, finalise documents, get sign-off.
+
+A shorter 4-stage view from GfG: feasibility study → project planning → project execution → project termination.
+
+```mermaid
+flowchart LR
+    I["Initiation"] --> P["Planning"]
+    P --> E["Execution"]
+    E --> C["Closure"]
+    M["Monitoring and control"] -.-> P
+    M -.-> E
+```
+
+### Areas (knowledge areas) of project management
+
+| Area | What it manages |
+|---|---|
+| Scope | Boundaries and deliverables (what is in / out) |
+| Time | Schedule and deadlines |
+| Cost | Budget estimation and expense tracking |
+| Quality | Meeting standards and expectations |
+| Risk | Identifying and handling possible problems |
+| Communication | Information flow to stakeholders |
+| Human resource | Team hiring, coordination, conflict resolution |
+| Procurement | Buying goods and services |
+
+**Triple constraint:** time, budget (cost) and resources/scope. Changing one affects the others — e.g. cutting the deadline needs more money or less scope.
+
+### Project management approaches (methodologies)
+
+| Approach | Idea in one line | Best for |
+|---|---|---|
+| **Waterfall** | Linear, sequential; collect all requirements at start, then phase by phase | Fixed, clear requirements |
+| **Agile** | Iterative short sprints, continuous feedback | Changing requirements |
+| **Scrum** | Agile framework with roles (Product Owner, Scrum Master, team) and ceremonies | Software/product development |
+| **Kanban** | Visual board with cards (To do / Doing / Done), smooth flow | Continuous work, support teams |
+| **Lean** | From manufacturing; remove waste, release a basic product (MVP) and improve | Efficiency-driven teams |
+| **Hybrid** | Mix of traditional and agile practices | Large organisations |
+
 ### Team structure types
 
 ```
@@ -2108,6 +2313,28 @@ Functional format    : specialists move between projects as needed, then
                       move to the next one
 ```
 
+GfG describes **five** team organisations in more detail:
+
+1. **Hierarchical** — tree of levels. People at the bottom know the detailed parts; people at the top see the whole project.
+   - Pros: limits communication paths, scales to large projects, suits hierarchical products.
+   - Cons: information gets distorted as it goes up; promoting good programmers into managers can lose good programmers and create poor managers.
+2. **Chief-programmer** — a small team built around one expert.
+   - Roles: **chief programmer** (plans, specifies, designs, ideally codes), **project assistant** (main technical helper), **project secretary** (administration), **specialists** (language, tools, components).
+   - Pros: central decisions, short communication lines, high productivity in small teams.
+   - Cons: whole project depends on one person; others may feel undervalued; only suits small teams.
+3. **Matrix** — people grouped by specialty (developers, testers, designers); managers coordinate tasks across projects.
+4. **Egoless** — programmers separate themselves from their product; goals decided by group consensus; leadership rotates by task; all work is openly reviewed. Risk: inexperienced members.
+5. **Democratic** — like egoless, but with one leader who coordinates and makes the final decision when consensus fails.
+   - Pros: everyone participates, peer learning, job satisfaction.
+   - Cons: high communication overhead, needs compatible personalities, weaker individual accountability.
+
+```
+Number of communication paths in a fully connected team of n people
+   = n(n - 1) / 2            (not from GfG)
+   n = 5  -> 10 paths,   n = 10 -> 45 paths
+This is why democratic/egoless teams are kept small.
+```
+
 ### Key roles
 
 ```
@@ -2119,6 +2346,8 @@ Scrum Master (Agile) : removes obstacles for the team, facilitates
                      ceremonies, is NOT the same as a traditional manager
 ```
 
+Other formal roles GfG lists: project sponsor, project coordinator, project analyst, project director, project officer.
+
 ### Project scheduling techniques
 
 ```
@@ -2129,6 +2358,41 @@ CPM (Critical Path Method)                    : finds the CRITICAL PATH —
      possible project completion time
 ```
 - Both are network-based scheduling methods, often used together in practice.
+- GfG expands PERT as **Project Evaluation and Review Technique** (many books say Program Evaluation and Review Technique — both mean the same).
+
+| Aspect | PERT | CPM |
+|---|---|---|
+| Full name | Project/Program Evaluation and Review Technique | Critical Path Method |
+| Activity time | Uncertain (unknown) | Certain (known) |
+| Orientation | Event-oriented | Activity-oriented |
+| Model | Probabilistic | Deterministic |
+| Focus | Meeting time targets | Time–cost trade-off |
+| Job nature | Non-repetitive | Repetitive |
+| Crashing | Not possible | Possible |
+| Dummy activities | Not used | Used |
+| Best for | Research and development | Construction |
+
+**PERT uses three time estimates** per task: optimistic (o), most likely (m), pessimistic (p). Expected time te = (o + 4m + p) / 6 (formula: not from GfG).
+- Example: o = 2, m = 4, p = 12 days → te = (2 + 16 + 12)/6 = 30/6 = **5 days**.
+
+**CPM formulas:** EF = ES + duration; LS = LF − duration; **Float (slack) = LS − ES = LF − EF**. Zero float ⇒ critical activity.
+
+**Worked CPM example (from GfG):**
+
+| Activity | Duration (weeks) | Depends on | ES | EF | LS | LF | Float |
+|---|---|---|---|---|---|---|---|
+| A | 6 | – | 0 | 6 | 2 | 8 | 2 |
+| B | 4 | – | 0 | 4 | 3 | 7 | 3 |
+| C | 3 | A | 6 | 9 | 8 | 11 | 2 |
+| D | 4 | B | 4 | 8 | 7 | 11 | 3 |
+| E | 3 | B | 4 | 7 | 7 | 10 | 3 |
+| F | 10 | – | 0 | 10 | 0 | 10 | **0** |
+| G | 3 | E, F | 10 | 13 | 10 | 13 | **0** |
+| H | 2 | C, D | 9 | 11 | 11 | 13 | 2 |
+
+Steps: forward pass (take the **max** EF of predecessors as ES) → backward pass (take the **min** LS of successors as LF) → float. Critical path = **Start → F → G → End**, project length = **13 weeks**.
+
+**Gantt chart vs PERT chart:** Gantt = horizontal bars against a calendar (simple, shows duration); PERT = network diagram (shows dependencies, three time estimates).
 
 ### Agile roles and artifacts
 
@@ -2140,6 +2404,8 @@ Product backlog : the full, prioritised LIST of everything that might be
 Sprint backlog   : the subset of the product backlog picked for the
                CURRENT sprint
 ```
+
+User story template: "As a **<type of user>**, I want **<goal>** so that **<reason>**." Example: "As a bank customer, I want to download my statement as PDF so that I can submit it for a visa." (not from GfG)
 
 ### Choosing a team structure — a worked example
 
@@ -2153,6 +2419,8 @@ requirements mean fast, decisive execution matters more than creative
 exploration.
 ```
 
+Why not democratic: the problem is not new, so the long group discussions are not needed, and a larger team makes the n(n−1)/2 communication paths too many. Why not a pure chief-programmer team: it suits only small teams, and this project is larger.
+
 | Point | Hierarchical | Democratic |
 |---|---|---|
 | Decision speed | Fast | Slower |
@@ -2161,13 +2429,32 @@ exploration.
 
 ```mermaid
 flowchart TD
-    PM[Project Manager] --> T1[Developer]
-    PM --> T2[Tester]
-    PM --> T3[Designer]
-    PO[Product Owner] --> B[Product Backlog]
-    B --> Sp[Sprint Backlog]
+    PM["Project Manager"] --> T1["Developer"]
+    PM --> T2["Tester"]
+    PM --> T3["Designer"]
+    PO["Product Owner"] --> B["Product Backlog"]
+    B --> Sp["Sprint Backlog"]
 ```
 Whatever the team's shape, someone must own the schedule and risk (the Project Manager) and someone must own *what* gets built and in what order (the Product Owner) — these are always separate concerns.
+
+### Qualities of a good team leader
+
+GfG's 10 qualities of a good leader:
+
+| Quality | Meaning |
+|---|---|
+| Knowledge | Knows the subject, principles and procedures of the field |
+| Integrity | Honest, high moral standards, a role model |
+| Vision | Sees the big picture — where the team is going |
+| Initiative | Grabs opportunities, brings new ideas |
+| Communication | Explains ideas and decisions clearly |
+| Motivation | Understands people's needs and motivates them |
+| Self-confidence | Boosts team morale |
+| Decisiveness | Takes the right decision at the right time |
+| Social skills | Friendly, helps with problems, wins loyalty |
+| Physical fitness / personality | Energy and presence |
+
+Extra for a software team lead (not from GfG): strong technical skill, code review ability, delegation, conflict handling, mentoring juniors.
 
 ### Common problems in a real software project, and how to solve them
 
@@ -2183,7 +2470,37 @@ Interview-style questions such as "which system did you build, what problems did
 
 An honest answer names one real project you worked on (for example a library management system, an inventory system or a student result system), states your own role, and gives two or three of these problems with the fix you actually used.
 
-*Source (GfG): Software Project Team Organization, Software Development Team Structure, What Is Scope Creep in Project Management?, What Causes Project Delay & How to Avoid Them?, 12 Project Management Challenges and How To Solve Them?, Common Types of Risk in Project Management — https://www.geeksforgeeks.org/software-engineering/software-project-team-organization/, https://www.geeksforgeeks.org/software-engineering/software-development-team-structure/, https://www.geeksforgeeks.org/business-studies/what-is-scope-creep-in-project-management/, https://www.geeksforgeeks.org/software-engineering/what-causes-project-delay-how-to-avoid-them/, https://www.geeksforgeeks.org/software-engineering/12-project-management-challenges-and-how-to-solve-them/, https://www.geeksforgeeks.org/software-engineering/common-types-of-risk-in-project-management/. The closing advice about naming a real project is (not from GfG).*
+### Project management tools
+
+Jira, Trello, Asana, Microsoft Project, monday.com, ClickUp, Zoho Projects, Smartsheet, Wrike.
+
+### Common exam traps & quick MCQ facts
+
+- Project scheduling methods for software: **PERT, CPM, Gantt chart** (MCQ answer is usually PERT/CPM).
+- Critical path = **longest** path in the network = **shortest** possible project duration.
+- Critical activities have **zero float/slack**.
+- PERT = **probabilistic**, event-oriented, three time estimates; CPM = **deterministic**, activity-oriented.
+- Crashing (adding resources to shorten time) is done in **CPM**.
+- Gantt chart = bar chart against time; it does not show dependencies well.
+- Chief-programmer team = centralised, small teams, single point of failure.
+- Egoless/democratic = decentralised, consensus, good for new/creative problems.
+- Matrix = staff report to two managers (functional + project).
+- Product backlog is owned by the **Product Owner**; Scrum Master is a facilitator, not a boss.
+- Triple constraint = time, cost, scope/resources.
+- Project charter is created in the **initiation** phase.
+
+### How to answer the previous questions
+
+- **Project scheduling method (MCQ):** PERT / CPM (Gantt also).
+- **সংগঠনিক নির্দেশক (organisational indicators/structure):** describe how a project team is organised — hierarchical, chief-programmer, matrix, egoless, democratic — and the indicators used to judge a project: schedule, cost/budget, quality, scope and risk status (indicator list: not from GfG).
+- **Real-life project, problems and solutions:** name one project and your role, then 2–3 rows from the problems table (scope creep → change control, deadline → re-planning, communication → stand-ups).
+- **Project management approaches:** list waterfall, agile, scrum, kanban, lean, hybrid with one line each; add the 5 life-cycle phases.
+- **User story and product backlog:** definitions + user-story template + example.
+- **Larger, similar project with clear requirements — team structure:** hierarchical (controlled/centralised) team, with the reasons given in the worked example.
+- **Qualification of a good team leader:** the 10-quality table + technical/mentoring skills.
+- **Pros and cons of a qualified candidate:** treat it as "strengths vs weaknesses of a candidate": pros — knowledge, experience, communication, leadership, decisiveness; cons — possible high salary demand, over-qualification leading to quick job change, rigid habits (not from GfG).
+
+*Source (GfG): Software Project Team Organization, Software Development Team Structure, What Is Scope Creep in Project Management?, What Causes Project Delay & How to Avoid Them?, 12 Project Management Challenges and How To Solve Them?, Common Types of Risk in Project Management, What is Project Management?, Difference Between PERT and CPM, Project Evaluation and Review Technique (PERT), Critical Path Method for Project Management, 10 Qualities of a Good Leader — https://www.geeksforgeeks.org/software-engineering/software-project-team-organization/, https://www.geeksforgeeks.org/software-engineering/software-development-team-structure/, https://www.geeksforgeeks.org/business-studies/what-is-scope-creep-in-project-management/, https://www.geeksforgeeks.org/software-engineering/what-causes-project-delay-how-to-avoid-them/, https://www.geeksforgeeks.org/software-engineering/12-project-management-challenges-and-how-to-solve-them/, https://www.geeksforgeeks.org/software-engineering/common-types-of-risk-in-project-management/, https://www.geeksforgeeks.org/software-engineering/what-is-project-management/, https://www.geeksforgeeks.org/software-engineering/difference-between-pert-and-cpm/, https://www.geeksforgeeks.org/project-evaluation-and-review-technique-pert/, https://www.geeksforgeeks.org/project-mgmt/software-engineering-critical-path-method/, https://www.geeksforgeeks.org/10-qualities-of-a-good-leader/. The closing advice about naming a real project, the PERT expected-time formula and the communication-path formula are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the following is a project scheduling method that can be applied to software development?** *[Probashi Kallyan Bank Assistant Programmer: 2019 compact it 216 (ET: AUST)]*
@@ -2201,6 +2518,10 @@ An honest answer names one real project you worked on (for example a library man
 
 **Coupling** and **cohesion** are the two core measures of how well a software system is divided into modules — and one of the most consistently tested pairs of terms in this bank.
 
+GfG: "Coupling and Cohesion are two key concepts in software engineering that are used to measure the quality of a software system's design."
+
+**Real-life analogy:** think of a kitchen. *Cohesion* — every drawer holds one kind of thing (all spoons in one drawer = high cohesion; spoons, batteries and socks in one drawer = low cohesion). *Coupling* — how much one cook needs another cook to do his job. If every cook keeps grabbing the other's knife, they are tightly coupled.
+
 ### Coupling — between modules
 
 The degree of **interdependence** between two different modules.
@@ -2209,6 +2530,27 @@ LOW coupling   : modules are largely INDEPENDENT — changing one rarely
                  breaks another (GOOD)
 HIGH coupling    : modules are tightly tangled together — a change in one
                  often breaks others (BAD)
+```
+
+Classic textbook phrasing (exam MCQ): coupling is a **qualitative measure** of the **number of connections between a "calling" and a "called" module** and the complexity of those connections. "Degree of interaction between two modules" = **coupling**.
+
+### Types of coupling (best → worst)
+
+| # | Type | What is shared | Example |
+|---|---|---|---|
+| 1 | **Data coupling** (best) | Only the needed data items, as parameters | `calcBill(units, rate)` |
+| 2 | **Stamp coupling** | A whole data structure/record, even if only part is used | Passing the whole `Student` record to print only the name |
+| 3 | **Control coupling** | A control flag that decides what the other module does | `process(data, flag)` where `flag` selects the logic; a sort function given a comparison function |
+| 4 | **External coupling** | An external format, protocol or device | Two modules both depend on a printer protocol or file format |
+| 5 | **Common coupling** | Shared **global** data | Many modules read/write the same global variable |
+| 6 | **Content coupling** (worst) | One module changes another's internal data or jumps into its code | Module A modifies a local variable of module B directly |
+
+GfG also lists newer kinds: temporal coupling (must run in a certain order/time), sequential coupling (output of one is input to next), communicational coupling (shared queue/database), functional, data-structured, interaction (methods of one class call another class) and component coupling (a class holds an instance variable of another class).
+
+```
+Memory trick for coupling (best -> worst):  D S C E C C
+   Data, Stamp, Control, External, Common, Content
+   "Don't Send Cats Every Cold Christmas"   (not from GfG)
 ```
 
 ### Cohesion — within a module
@@ -2221,12 +2563,45 @@ LOW cohesion      : the module does several unrelated things at once (BAD)
 ```
 - The design goal is always: **low coupling, high cohesion.**
 
+### Types of cohesion (best → worst)
+
+| # | Type | Elements are grouped because... | Example |
+|---|---|---|---|
+| 1 | **Functional** (best) | They all do one single well-defined task | `computeSquareRoot()` |
+| 2 | **Sequential** | Output of one element is input to the next | read → validate → format |
+| 3 | **Communicational** | They work on the same input/output data | Update a database record and print the same record |
+| 4 | **Procedural** | They follow a fixed order of execution | Calculate GPA, print record, calculate cumulative GPA |
+| 5 | **Temporal** | They run at the same time | System initialisation code |
+| 6 | **Logical** | Logically similar, but different jobs | Read input from tape, disk and network in one module |
+| 7 | **Coincidental** (worst) | No relation at all, just placed together | Print a line and reverse a string in the same module |
+
+GfG also mentions *informational* cohesion (grouped around one data structure) and *layer* cohesion (grouped by abstraction level).
+
+```
+Memory trick for cohesion (best -> worst):  F S C P T L C
+   Functional, Sequential, Communicational, Procedural,
+   Temporal, Logical, Coincidental          (not from GfG)
+```
+
 | Point | Coupling | Cohesion |
 |---|---|---|
 | Measures | Dependency BETWEEN modules | Focus WITHIN one module |
 | Ideal | Low | High |
 | High value means | Fragile, hard to change | (n/a — high is bad here) |
 | Low value means | (n/a — low is bad here) | Unfocused, doing too much |
+
+### Code example — high vs low coupling (Java-like, not from GfG)
+
+```java
+// HIGH (common) coupling: both classes use a global variable
+class Globals { static double rate; }
+class Billing { double bill(int units) { return units * Globals.rate; } }
+
+// LOW (data) coupling: only the needed values are passed
+class Billing2 { double bill(int units, double rate) { return units * rate; } }
+```
+- In the first version, if any module changes `Globals.rate`, `Billing` silently changes too.
+- In the second version, `Billing2` depends only on its parameters, so it is easy to test: `bill(10, 5.0)` returns `50.0`.
 
 ### Worked example — maximum cohesion calculation
 
@@ -2237,6 +2612,19 @@ connected to every other method:
 Connections = n(n-1)/2 = 10 x 9 / 2 = 45
 ```
 
+Second example: a class with 6 methods → 6 × 5 / 2 = **15** connections for maximum cohesion.
+
+### Advantages of low coupling and high cohesion
+
+| Low coupling gives | High cohesion gives |
+|---|---|
+| Better maintainability (change one module without breaking others) | Better readability (one clear purpose) |
+| More modularity and reuse; modules tested in isolation | Better error isolation |
+| Better scalability (add/remove modules easily) | Higher reliability |
+
+**Disadvantages of high coupling:** more complexity, less flexibility, less modularity and reuse.
+**Disadvantages of low cohesion:** code duplication, modules with no clear purpose, hard to understand.
+
 ### Modularization
 
 Breaking a system into separate, independent **modules**, each handling one well-defined responsibility.
@@ -2244,6 +2632,35 @@ Breaking a system into separate, independent **modules**, each handling one well
 Benefits: easier to understand, easier to test in isolation, easier to
 reuse, allows PARALLEL development by different people/teams
 ```
+
+GfG's advantages of modularization in more detail:
+1. **Understandability and maintainability** — each module is small and clear.
+2. **Reduced complexity** — a big problem becomes small sub-problems solved independently.
+3. **Independent development and testing** — errors do not spread from one module to the whole system.
+4. **Easy debugging** — look at one module instead of millions of lines.
+5. **Reusability** — reuse a module in another program.
+6. **Team collaboration** — fewer collisions when many people work in parallel.
+7. **Scalability** — add a feature by adding a new module.
+
+Good modular design = **low coupling + high cohesion + clear interfaces**.
+
+### Software interfaces and interface errors
+
+A module talks to another module through its **interface**. Common interface types (Sommerville classification, not from GfG):
+
+| Interface type | How modules communicate |
+|---|---|
+| Parameter interface | Data or function references are passed as parameters |
+| Shared-memory interface | A block of memory is shared by modules |
+| Procedural interface | A module offers a set of procedures that others call (e.g. an API, object methods) |
+| Message-passing interface | One module sends a message and receives a reply (client–server, OOP) |
+
+Interface error classes (not from GfG):
+- **Interface misuse** — calling a module wrongly, e.g. wrong parameter type or order, wrong number of parameters.
+- **Interface misunderstanding** — the caller assumes wrong behaviour, e.g. calling binary search on an unsorted array.
+- **Timing errors** — producer and consumer run at different speeds in shared-memory or message-passing systems, so out-of-date data is used.
+
+GfG notes that interface defects also appear as mismatches with databases, APIs or the operating system, and that **interface testing** checks that components communicate and exchange data correctly.
 
 ### Software quality metrics — ISO 9126
 
@@ -2257,19 +2674,62 @@ Maintainability             : how easy is it to fix or change?
 Portability                   : how easily can it move to another environment?
 ```
 
+| Characteristic | Sub-characteristics (GfG) |
+|---|---|
+| Functionality | Suitability, accuracy, interoperability, security, compliance |
+| Reliability | Maturity, fault tolerance, recoverability |
+| Usability | Understandability, learnability, operability, attractiveness |
+| Efficiency | Time behaviour, resource utilisation |
+| Maintainability | Analysability, changeability, stability, testability |
+| Portability | Adaptability, installability, co-existence, replaceability |
+
+- ISO 9126 has four parts: quality model, external metrics, internal metrics, quality-in-use metrics.
+- Quality-in-use: effectiveness, productivity, safety, satisfaction.
+- It was replaced by **ISO/IEC 25010:2011**, which adds security and compatibility as main characteristics.
+- Memory trick: **FRUEMP** (Functionality, Reliability, Usability, Efficiency, Maintainability, Portability) (not from GfG).
+
 ### Cyclomatic complexity
 
 A **white-box testing metric** counting the number of independent paths through a program's code — a higher number means more paths to test, and usually a harder-to-maintain function.
 
+- Formula (McCabe): **V(G) = E − N + 2P** (E = edges, N = nodes, P = connected components), or **V(G) = number of decision points + 1** (not from GfG).
+- Example: a function with 2 `if` statements → V(G) = 3 independent paths.
+
 ```mermaid
-flowchart TD
-    subgraph "High Cohesion, Low Coupling (GOOD)"
-    M1[Module A - one clear job] -.loose.-> M2[Module B - one clear job]
+flowchart LR
+    subgraph good ["High Cohesion, Low Coupling (GOOD)"]
+    M1["Module A - one clear job"] -.->|"loose"| M2["Module B - one clear job"]
     end
 ```
 Good design keeps every module focused on doing one thing well internally, while keeping the connections between different modules as thin and simple as possible.
 
-*Source (GfG): Coupling and Cohesion - Software Engineering, Module Coupling and Its Types — https://www.geeksforgeeks.org/software-engineering/software-engineering-coupling-and-cohesion/, https://www.geeksforgeeks.org/module-coupling-and-its-types/*
+### Common exam traps & quick MCQ facts
+
+- Good design = **low coupling, high cohesion** (never the reverse).
+- Degree of interaction/interdependence **between** modules = coupling; strength **within** a module = cohesion.
+- "Number of connections between calling and called module" = **coupling**.
+- Best coupling = **data**; worst = **content**.
+- Best cohesion = **functional**; worst = **coincidental**.
+- Shared global variable = **common** coupling; passing a flag = **control** coupling; passing a whole record = **stamp** coupling.
+- Things done at start-up together = **temporal** cohesion.
+- Max connections among n methods = **n(n−1)/2** (10 methods → 45).
+- ISO 9126 has **6** characteristics: functionality, reliability, usability, efficiency, maintainability, portability.
+- Fault tolerance and recoverability belong to **reliability**; testability belongs to **maintainability**.
+- ISO 9126 → replaced by **ISO/IEC 25010**.
+- Cyclomatic complexity is a **white-box** metric.
+
+### How to answer the previous questions
+
+- **10 methods, maximal cohesion:** 10 × 9 / 2 = **45** connections.
+- **Degree of interaction between two modules:** **coupling**.
+- **Qualitative measure of connections between calling and called module:** **coupling**.
+- **ISO 9126 quality factors:** functionality, reliability, usability, efficiency, maintainability, portability.
+- **Concepts of coupling and cohesion with example:** definitions + the two type tables + the Java code example + "low coupling, high cohesion" goal.
+- **Software design table matching:** match each term with its one-line meaning from the coupling/cohesion type tables (e.g. global data ↔ common coupling, flag ↔ control coupling, single task ↔ functional cohesion).
+- **Modularization কী ও সুবিধা:** definition + the 7 advantages list.
+- **Software interface কত প্রকার ও interfacing error:** four interface types (parameter, shared memory, procedural, message passing) and three error classes (misuse, misunderstanding, timing).
+
+*Source (GfG): Coupling and Cohesion - Software Engineering, Module Coupling and Its Types, Modularity and its Properties, ISO/IEC 9126 in Software Engineering, Types of Software Testing — https://www.geeksforgeeks.org/software-engineering/software-engineering-coupling-and-cohesion/, https://www.geeksforgeeks.org/module-coupling-and-its-types/, https://www.geeksforgeeks.org/software-engineering/modularity-and-its-properties/, https://www.geeksforgeeks.org/software-engineering/iso-iec-9126-in-software-engineering/, https://www.geeksforgeeks.org/software-testing/types-software-testing/. Interface types/error classes, memory tricks, the Java example and the cyclomatic formula are (not from GfG).*
 
 **Previous MCQ questions:**
 - **In a class definition with 10 methods, to make the class maximally cohesive number ofconnections required among the methods are-** *[Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)]*
