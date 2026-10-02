@@ -49,10 +49,27 @@ Source: `all-previous-year-answer/written-answers/algorithm.md` and `all-previou
 ### Idea
 Binary search finds a target in a **sorted** array by repeatedly **halving** the search range. Compare the target with the **middle** item. If equal, done. If the target is smaller, search the left half. If larger, search the right half.
 
+- **Simple definition:** "Look in the middle, throw away the half that cannot contain the answer, repeat."
+- **GfG definition:** Binary Search is a searching algorithm that works on a **sorted (or monotonic) search space**, repeatedly dividing it into halves to find a target value in **logarithmic time O(log N)**.
+- **Real-life analogy:** finding a word in a printed dictionary. You open near the middle, see the page is "M", your word starts with "D", so you ignore the right half and open the middle of the left half. You never read every page.
+- **Category:** it is a **Divide & Conquer** style algorithm (really "decrease and conquer" — only one half is kept). Also called **half-interval search** or **logarithmic search**.
+
 ### Required conditions
 1. The data must be **sorted**.
 2. Any element must be reachable in **constant time** (random access, like an array). So it does **not** suit a plain linked list.
 - The question "which is **not** a required condition?" → a mechanism to **insert or delete** elements is **not** needed. Binary search only reads the list. It needs sorted data and direct access to the middle element.
+- If the data is unsorted, you must sort first (O(n log n)). That is only worth it if you will search many times.
+
+### How it works — step by step
+1. Set `low = 0` and `high = n - 1` (the whole array is the search space).
+2. While `low <= high`:
+   1. Find the middle: `mid = low + (high - low) / 2`.
+   2. If `A[mid] == x` → return `mid` (found).
+   3. If `x < A[mid]` → the target can only be on the left, so set `high = mid - 1`.
+   4. If `x > A[mid]` → the target can only be on the right, so set `low = mid + 1`.
+3. If the loop ends (`low > high`), the search space is empty → return `-1` (not found).
+
+**Why `low + (high - low)/2` and not `(low + high)/2`?** Both give the same middle. But `low + high` can **overflow** a 32-bit int when both are very large. The first form never overflows. (Classic interview/written point.)
 
 ### Algorithm (iterative)
 ```
@@ -73,12 +90,87 @@ binarySearch(array, target, low, high)
   if target < array[mid] : return binarySearch(array, target, low, mid-1)
   return binarySearch(array, target, mid+1, high)
 ```
+- **Base case:** `low > high` → empty range → not found.
+- **Recursive case:** call itself on **one** half only. So there is only one recursive call per level.
 
-### Worked example
+### C program (iterative + recursive) — asked as "Write a C/C++ program for binary search"
+```c
+#include <stdio.h>
+
+/* Iterative version: O(log n) time, O(1) space */
+int binarySearch(int arr[], int n, int x) {
+    int low = 0, high = n - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;   /* safe middle */
+        if (arr[mid] == x) return mid;      /* found */
+        if (arr[mid] < x) low = mid + 1;    /* go right */
+        else high = mid - 1;                /* go left  */
+    }
+    return -1;                              /* not found */
+}
+
+/* Recursive version: O(log n) time, O(log n) stack space */
+int binarySearchRec(int arr[], int low, int high, int x) {
+    if (low > high) return -1;
+    int mid = low + (high - low) / 2;
+    if (arr[mid] == x) return mid;
+    if (arr[mid] > x) return binarySearchRec(arr, low, mid - 1, x);
+    return binarySearchRec(arr, mid + 1, high, x);
+}
+
+int main(void) {
+    int a[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+    int n = sizeof(a) / sizeof(a[0]);
+    printf("%d\n", binarySearch(a, n, 23));          /* 5  */
+    printf("%d\n", binarySearchRec(a, 0, n - 1, 7)); /* -1 */
+    return 0;
+}
+```
+**Output:**
+```
+5
+-1
+```
+Line by line: `low/high` mark the live range; `mid` is the probe; each `if` throws away half; returning `-1` is the "not found" signal the question asks for.
+
+### Java version (same logic)
+```java
+static int binarySearch(int[] a, int key) {
+    int low = 0, high = a.length - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (a[mid] == key) return mid;
+        else if (a[mid] < key) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}
+```
+Java also has a ready method: `Arrays.binarySearch(arr, key)` (array must be sorted) (not from GfG).
+
+### Worked example 1 — target found
 Array `[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]`, target 23.
 - low=0, high=9 → mid=4 (16) → 23 > 16 → low=5
 - low=5, high=9 → mid=7 (56) → 23 < 56 → high=6
 - low=5, high=6 → mid=5 (23) → **found at index 5**. Only 3 comparisons.
+
+### Worked example 2 — target not found
+Same array, target 40.
+| Step | low | high | mid | A[mid] | Decision |
+|---|---|---|---|---|---|
+| 1 | 0 | 9 | 4 | 16 | 40 > 16 → low = 5 |
+| 2 | 5 | 9 | 7 | 56 | 40 < 56 → high = 6 |
+| 3 | 5 | 6 | 5 | 23 | 40 > 23 → low = 6 |
+| 4 | 6 | 6 | 6 | 38 | 40 > 38 → low = 7 |
+| 5 | 7 | 6 | — | — | low > high → **return -1** |
+
+4 comparisons for a 10-item array: `⌊log₂ 10⌋ + 1 = 4`.
+
+### Worked example 3 — small array (DPDC style "take any array")
+Array `[10, 20, 30, 40, 50, 60, 70]` (n = 7), target 60.
+- low=0, high=6 → mid=3 (40) → 60 > 40 → low=4
+- low=4, high=6 → mid=5 (60) → **found at index 5** (2 comparisons).
+- Time complexity: O(log n); here at most `⌊log₂ 7⌋ + 1 = 3` comparisons.
 
 ### Complexity
 | Case | Time |
@@ -91,8 +183,31 @@ Array `[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]`, target 23.
 - **1 million items:** `log₂(1,000,000) ≈ 19.9` → **about 20 comparisons** in the worst case. (Linear search may need 1,000,000.)
 - Average comparisons for a list of n items is about `log₂ n`.
 
+**Average-case derivation (GfG):**
+- 1 element (index N/2) is found with 1 comparison.
+- 2 elements (N/4, 3N/4) need 2 comparisons.
+- 4 elements need 3 comparisons … in general **2^(x−1) elements need x comparisons**, x = 1 … log N.
+- Total comparisons ≈ `N × (log N − 1) + 1`; dividing by the number of cases (N + 1) gives ≈ **log N** → average **O(log N)**.
+
+**Quick table: maximum comparisons = ⌊log₂ n⌋ + 1**
+| n | Max comparisons (binary) | Linear (worst) |
+|---|---|---|
+| 10 | 4 | 10 |
+| 100 | 7 | 100 |
+| 1,000 | 10 | 1,000 |
+| 1,000,000 | 20 | 1,000,000 |
+| 1,000,000,000 | 30 | 1,000,000,000 |
+
+Memory trick: 2¹⁰ ≈ 1 thousand, 2²⁰ ≈ 1 million, 2³⁰ ≈ 1 billion.
+
 ### Which search for one million sorted integers? (asked twice)
 **Binary search.** The array is sorted and random access is available. It needs ~20 comparisons and O(1) space. Linear search is O(n) and hashing needs extra memory and a build step.
+
+Model justification (write in 4 points):
+1. Data is already **sorted** → binary search's precondition is met, no extra sorting cost.
+2. Array gives **O(1) random access** to the middle element.
+3. Worst case `⌈log₂ 10⁶⌉ = 20` comparisons vs 10⁶ for linear search — about **50,000 times fewer**.
+4. Needs only **O(1) extra memory** (iterative); a hash table would need O(n) extra space and build time.
 
 ### Linear vs binary search
 | Point | Linear | Binary |
@@ -103,7 +218,38 @@ Array `[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]`, target 23.
 | Extra structure | None | Random access (array) |
 | Linked list | Works | Poor |
 | Code | Very simple | Slightly harder |
+| Approach | Sequential, one by one | Divide & conquer (halving) |
 | Best for | Small / unsorted data | Large sorted data |
+
+### Binary search vs binary search tree (BST)
+| Point | Binary search (array) | BST search |
+|---|---|---|
+| Structure | Sorted array | Linked tree nodes |
+| Search | O(log n) always | O(log n) if balanced, **O(n) if skewed** |
+| Insert/delete | O(n) (shifting) | O(log n) if balanced |
+
+### Variants (often asked as "modify binary search")
+- **First / last occurrence:** when `A[mid] == x`, store `mid` and keep searching left (first) or right (last). Count of x = last − first + 1, all in O(log n).
+- **Lower bound / upper bound:** first index with value ≥ x / > x.
+- **Search in a rotated sorted array:** one half is always sorted; check which half and whether x lies in it.
+- **Binary search on the answer:** e.g. integer square root — search in range [0, n] for the largest m with m² ≤ n.
+- **Unbounded search:** size unknown → double the range (1, 2, 4, 8 …) until it passes x, then binary search inside (exponential search).
+
+### Advantages and disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Very fast: O(log n) | Needs **sorted** data |
+| Few comparisons even for huge data | Needs **random access** (bad for linked lists) |
+| O(1) extra space (iterative) | Inserting/deleting in a sorted array costs O(n) |
+| Simple to code | For very small arrays linear search can be just as good |
+
+### Applications (GfG list)
+- Searching sorted arrays; first/last occurrence; closest match.
+- **Database indexing** (B-trees).
+- **`git bisect`** — find the commit that introduced a bug.
+- **Network routing / IP lookup.**
+- File system and library searches; collision detection in games/graphics.
+- Machine-learning hyperparameter tuning; optimization problems (e.g. "aggressive cows"); square root; minimum in a rotated array.
 
 ### Other facts often asked
 - For a sorted array of distinct items, **delete an element is not O(1)**: the items after it must shift, which costs O(n). Reading the i-th smallest/largest by index is O(1). Searching by value is O(log n).
@@ -124,7 +270,38 @@ flowchart TD
 ```
 Each comparison removes half of the remaining items.
 
-*Source (GfG): binary-search (and search summary of complexity-analysis-of-binary-search). The 1-million calculation, the sample trace and the majority-element hint are worked out by me (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Binary search needs **sorted** data + **random access**; insert/delete support is **not** required.
+- Best case **O(1)**, average **O(log n)**, worst **O(log n)**.
+- Space: iterative **O(1)**, recursive **O(log n)**.
+- Recurrence `T(n) = T(n/2) + c` → **O(log n)**.
+- 1 million sorted items → about **20** comparisons (2²⁰ = 1,048,576).
+- Max comparisons = **⌊log₂ n⌋ + 1**.
+- On a **linked list** binary search loses its advantage (finding the middle is O(n)).
+- "Fastest algorithm to find a location in a sorted linear array" → **binary search**.
+- Data arrangement suited to binary search → **sorted by the search key**.
+- In a sorted array, **insert/delete is O(n)**, access by index O(1), search O(log n).
+- Integer appears more than n/2 times in a sorted array → **Θ(log n)** comparisons.
+- `mid = low + (high − low)/2` avoids integer **overflow**.
+- Binary search is a **divide and conquer** (decrease-and-conquer) technique.
+- Interpolation search can beat it (O(log log n)) only on **uniformly distributed** data.
+
+### How to answer the previous questions
+- **"Not a required condition"** → pick "insertion/deletion mechanism"; required = sorted + constant-time access.
+- **Average comparisons / average complexity / complexity / worst complexity** → all **O(log n)** (≈ log₂ n comparisons); best O(1).
+- **Max comparisons for 1 million items** → **20**.
+- **Arrangement for student-number search** → sorted by student number (the key).
+- **Not O(1) on a sorted array** → deleting (or inserting) an element.
+- **More than n/2 times check** → Θ(log n).
+- **Fastest for a sorted linear array** → binary search.
+- **Written: "one million sorted integers — which algorithm? justify"** → binary search + the 4-point justification above.
+- **Written: pseudocode / recursive function `binarySearch(array, target, low, high)`** → copy the recursive pseudocode; state base case and O(log n).
+- **Written: C/C++/Java program** → write the C (or Java) code above, show output, mention complexity.
+- **Written: explain / show steps with example / "take any array"** → write the step list, then a trace table like worked example 1 or 3, then "Time O(log n)".
+- **Written: Linear vs Binary difference (NTRCA)** → the comparison table (5-6 rows is enough).
+- **Written: return index or -1** → iterative code; `return -1` after the loop.
+
+*Source (GfG): binary-search (and search summary of complexity-analysis-of-binary-search). The 1-million calculation, the sample trace and the majority-element hint are worked out by me (not from GfG).* Additional GfG pages: https://www.geeksforgeeks.org/dsa/binary-search/ , https://www.geeksforgeeks.org/dsa/complexity-analysis-of-binary-search/ (overflow-safe mid, max-comparison table, Java `Arrays.binarySearch`, variants list wording: not from GfG).
 
 **Previous MCQ questions:**
 - **Which of the following is not the required condition for a binary search algorithm?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*
@@ -155,14 +332,24 @@ Each comparison removes half of the remaining items.
 
 ## BFS & DFS (Graph Traversal) (2, 15)
 
+### What is graph traversal?
+- **Traversal** = visiting every vertex of a graph (or tree) exactly once in a fixed, systematic order.
+- Two basic ways: **BFS (Breadth First Search)** and **DFS (Depth First Search)**.
+- **Real-life analogy:**
+  - BFS = ripples in water. A stone drops at the source; the ring of distance 1 is touched first, then distance 2, and so on.
+  - DFS = walking in a maze with your hand on the wall. You go down one corridor to the end, and only when it is a dead end do you walk back (backtrack) and try the next corridor.
+- Unlike a tree, a graph can have **cycles**, so both need a **`visited` array** — otherwise a node is processed again and again (infinite loop).
+
 ### Breadth First Search (BFS)
 - Explore **level by level**. Visit the source, then all its neighbours, then their neighbours. Nodes are visited in **increasing distance** from the source.
 - Uses a **Queue** (FIFO). A `visited` array stops repeats.
+- GfG: BFS is the base of other famous algorithms — **Dijkstra's shortest path, Kahn's topological sort, Prim's MST**.
 - **Steps:**
   1. Mark the source visited and enqueue it.
   2. While the queue is not empty: dequeue `u`, process `u`.
   3. For each unvisited neighbour of `u`: mark visited and enqueue.
 - For a disconnected graph, start BFS again from every unvisited vertex.
+- **Mark visited when you enqueue** (not when you dequeue). Otherwise one node can enter the queue twice.
 
 ### Depth First Search (DFS)
 - Go **as deep as possible** along one branch, then **backtrack**.
@@ -170,36 +357,147 @@ Each comparison removes half of the remaining items.
 - **Steps:** mark `u` visited and process it → for each unvisited neighbour `v`, call DFS(v) → when there is none, go back.
 - Example (GfG): edges 0-1, 0-2, 1-2, 2-3, 2-4. DFS from 0 gives **0, 1, 2, 3, 4**.
 - The order depends on how neighbours are listed. A graph can have several valid DFS orders.
+- For a disconnected graph, loop over all vertices and call DFS on each unvisited one (GfG).
+
+### Worked example 1 — BFS step by step (GfG graph)
+Adjacency list: `0:[1,2]  1:[0,2]  2:[0,1,3,4]  3:[2]  4:[2]`, source 0.
+
+| Step | Dequeue | Newly enqueued | Queue after | Output so far |
+|---|---|---|---|---|
+| 0 | — | 0 | [0] | — |
+| 1 | 0 | 1, 2 | [1, 2] | 0 |
+| 2 | 1 | (0, 2 already visited) | [2] | 0 1 |
+| 3 | 2 | 3, 4 | [3, 4] | 0 1 2 |
+| 4 | 3 | — | [4] | 0 1 2 3 |
+| 5 | 4 | — | [] | **0 1 2 3 4** |
+
+BFS tree: 0 → 1, 0 → 2, 2 → 3, 2 → 4. Levels: L0 = {0}, L1 = {1, 2}, L2 = {3, 4}.
+
+### Worked example 2 — BFS and DFS from A with alphabetical order
+Graph edges: A–B, A–C, B–D, B–E, C–E, C–F, E–F (undirected). Rule: take neighbours alphabetically.
+
+**BFS from A** (queue):
+- Visit A → enqueue B, C
+- Dequeue B → enqueue D, E
+- Dequeue C → enqueue F (E already visited)
+- Dequeue D, E, F → nothing new
+- **BFS order: A B C D E F.** BFS tree edges: A-B, A-C, B-D, B-E, C-F.
+
+**DFS from A** (recursion):
+- A → B (first neighbour) → D (first unvisited of B) → dead end, back to B → E → from E go to C (alphabetically C < F, C unvisited) → from C go to F → all done.
+- **DFS order: A B D E C F.** DFS tree edges: A-B, B-D, B-E, E-C, C-F.
+
+```
+BFS tree            DFS tree
+    A                  A
+   / \                 |
+  B   C                B
+ / \   \              / \
+D   E   F            D   E
+                          \
+                           C
+                            \
+                             F
+```
+(Graph and traces made by me for practice, not from GfG.)
 
 ### Traversal of a binary tree
 - BFS = **level order** (root, then level 1 left to right, …). DFS = **preorder** (root, left, right) in the usual tree version. With alphabetical ordering rule: when a node has many neighbours, take them in alphabetical order.
 - Example tree A → (B, C), B → (D, E), C → (F). BFS: A B C D E F. DFS (preorder): A B D E C F.
+- DFS on a tree has three classic forms: **preorder** (Root-L-R), **inorder** (L-Root-R), **postorder** (L-R-Root). If an exam just says "DFS of a binary tree", give **preorder** and you may also list in/post order for safety.
+
+### C code — BFS and DFS on an adjacency matrix
+```c
+#include <stdio.h>
+#define N 5
+int adj[N][N] = {          /* GfG graph: 0-1, 0-2, 1-2, 2-3, 2-4 */
+  {0,1,1,0,0},{1,0,1,0,0},{1,1,0,1,1},{0,0,1,0,0},{0,0,1,0,0}};
+int visited[N];
+
+void bfs(int s) {
+    int q[N], front = 0, rear = 0;
+    for (int i = 0; i < N; i++) visited[i] = 0;
+    visited[s] = 1; q[rear++] = s;          /* enqueue source      */
+    while (front < rear) {
+        int u = q[front++];                 /* dequeue             */
+        printf("%d ", u);
+        for (int v = 0; v < N; v++)
+            if (adj[u][v] && !visited[v]) { visited[v] = 1; q[rear++] = v; }
+    }
+}
+
+void dfs(int u) {                           /* recursive DFS       */
+    visited[u] = 1;
+    printf("%d ", u);
+    for (int v = 0; v < N; v++)
+        if (adj[u][v] && !visited[v]) dfs(v);
+}
+
+int main(void) {
+    bfs(0); printf("\n");
+    for (int i = 0; i < N; i++) visited[i] = 0;
+    dfs(0); printf("\n");
+    return 0;
+}
+```
+**Output:**
+```
+0 1 2 3 4
+0 1 2 3 4
+```
+(Same order here because the graph is small; on Worked example 2 they differ.) With an adjacency matrix the inner loop scans all N columns, so time becomes **O(V²)**.
 
 ### Complexity
 | | BFS | DFS |
 |---|---|---|
 | Time | **O(V + E)** (adjacency list) | **O(V + E)** |
-| Space | O(V) (queue) | O(V) (stack / recursion depth) |
+| Space | O(V) (queue) | O(V) (stack / recursion depth); GfG writes O(V + E) counting the graph |
 | Adjacency matrix | O(V²) | O(V²) |
+- Why O(V + E)? GfG: "each vertex and edge is processed only once" — each vertex is enqueued/visited once (V) and each adjacency list is scanned once (total E, or 2E for undirected).
+- **AI-search form (tree with branching factor b, depth d, max depth m):** BFS time & space O(b^d); DFS time O(b^m), space **O(b·m)** — this is why DFS needs less memory (not from GfG).
 
 ### BFS vs DFS (very common)
 | Point | BFS | DFS |
 |---|---|---|
+| Full form | Breadth First Search | Depth First Search |
 | Data structure | **Queue** | **Stack / recursion** |
 | Order | Level by level (FIFO) | Deep first, then backtrack (LIFO) |
 | Tree built | Level by level | Sub-tree by sub-tree |
 | Shortest path (unweighted) | **Yes** | No |
 | Memory | Can be large (widest level) | Usually smaller (only the current path) |
+| Complete (finds a solution if one exists, finite graph) | Yes | Yes on finite graph; can get lost on infinite depth |
+| Backtracking | Not used | Used |
 | Best when | Answer is near the source | Answer is far / deep, or exploring all paths |
-| Uses | Shortest path, bipartite check, network broadcast, level order | Cycle detection, topological sort, connected components, SCC, mazes |
+| Uses | Shortest path, bipartite check, network broadcast, level order, peer-to-peer, GPS neighbours, web crawler | Cycle detection, topological sort, connected components, SCC, mazes, puzzle solving |
 - **Which is faster?** Both are O(V+E). In practice BFS is faster if the goal is near; DFS if it is deep. **Which needs more memory?** Usually **BFS** (it stores a whole level). In the MCQ "which search algorithm requires less memory?" the answer is **DFS**.
 - **Why DFS can be better than BFS:** it uses less memory on wide graphs, is simple by recursion, and suits problems that need a full path or backtracking (cycles, topological order, connected components).
+
+### Applications (GfG)
+- **BFS:** shortest path in unweighted graphs, cycle detection, connected components, network routing / broadcasting, base of Dijkstra, Prim, Kahn.
+- **DFS:** topological sorting, cycle detection, connected components, path finding, strongly connected components (directed graphs).
+- **BFS limitations (GfG):** cannot handle weighted edges directly (use Dijkstra), needs the whole graph in memory.
+
+### Dijkstra on an unweighted graph in linear time
+- If every edge has weight 1, the priority queue of Dijkstra is not needed. Nodes come out in distance order anyway if we use a plain **queue** → this is exactly **BFS**, time O(V + E).
+- MCQ answer: **Queue**.
+
+### DFS edge types in a directed graph (for true/false questions)
+| Edge (u → v) | Meaning |
+|---|---|
+| Tree edge | v discovered first time from u (part of DFS tree) |
+| Back edge | v is an ancestor of u still on the stack → **cycle** |
+| Forward edge | v is a descendant of u but already visited |
+| Cross edge | v is in another finished branch / tree |
+- A directed graph is **acyclic (DAG) iff DFS finds no back edge**.
+- Undirected graph DFS has only tree and back edges.
+- In DFS, a vertex finishes (post-order time) after all its descendants; sorting by decreasing finish time gives a **topological order** of a DAG. (Edge-type table: not from GfG.)
 
 ### DFS limitations and fixes
 - **Deep or infinite branches** can cause **stack overflow** or endless search. Fix: **depth-limited DFS** or **iterative deepening**, or use an explicit stack.
 - Does **not** guarantee the shortest path. Fix: use BFS (or Dijkstra for weights).
 - Can revisit nodes in cyclic graphs. Fix: keep a `visited` array.
 - Result depends on neighbour order.
+- **Iterative Deepening DFS (IDDFS):** run DFS with depth limit 0, 1, 2, … until the goal is found. It gets BFS's shortest-path guarantee with DFS's small memory (not from GfG).
 
 ### BFS cost with branching factor (worked)
 Branching factor b = 4, goal at depth d = 5.
@@ -207,9 +505,11 @@ Branching factor b = 4, goal at depth d = 5.
 - **Time complexity O(b^d) = O(4⁵) ≈ 1024** (order), exact worst count 1365 nodes.
 - **Space complexity O(b^d)** (the frontier holds about 4⁵ = 1024 nodes).
 - At 10,000 nodes per second: `1365 / 10000 ≈ 0.14 second`. (Written by me, not from GfG. The general "BFS = O(V+E)" formula is from GfG.)
+- **Memory if each node needs 1 KB:** BFS keeps all generated nodes → `1365 × 1 KB ≈ 1365 KB ≈ 1.33 MB` (about 1 MB if you count only the 1024 frontier nodes) (not from GfG).
 
 ### Cycle detection with DFS (short)
 - **Directed graph:** keep `visited[]` and `recStack[]`. If DFS meets a vertex already in the current recursion stack, there is a **back edge → cycle**. See the "Topological Sort & Cycle Detection" topic.
+- **Undirected graph:** a visited neighbour that is **not the parent** means a cycle. BFS can also detect it the same way.
 
 ```mermaid
 flowchart LR
@@ -220,7 +520,37 @@ flowchart LR
 ```
 Same start, two strategies. Pick BFS for nearest answers and DFS for structure problems.
 
-*Source (GfG): breadth-first-search-or-bfs-for-a-graph, depth-first-search-or-dfs-for-a-graph, difference-between-bfs-and-dfs — https://www.geeksforgeeks.org/dsa/difference-between-bfs-and-dfs/. The BFS branching-factor calculation, the sample tree and the DFS fixes (depth-limited, iterative deepening) are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- BFS → **Queue**; DFS → **Stack** (or recursion).
+- Both run in **O(V + E)** with an adjacency list, **O(V²)** with a matrix.
+- BFS gives the **shortest path in an unweighted graph**; DFS does not.
+- Less memory → **DFS**; more memory → **BFS**.
+- Dijkstra on an unweighted graph in linear time → use a **Queue** (= BFS).
+- BFS of a tree = **level-order**; DFS of a tree = **preorder** (also in/post order).
+- A directed graph has a cycle **iff** DFS finds a **back edge**.
+- Topological sort uses **DFS** (or Kahn's BFS with in-degrees).
+- Multiple valid DFS/BFS orders exist; follow the given neighbour (alphabetical / numeric) order.
+- Disconnected graph → restart BFS/DFS from each unvisited vertex.
+- BFS is **level-order**; DFS uses **backtracking**.
+- AI search: BFS space O(b^d), DFS space O(b·m).
+- Prim, Dijkstra and Kahn are built on the BFS idea (GfG).
+
+### How to answer the previous questions
+- **"Which search algorithm requires less memory?"** → **DFS**.
+- **"Dijkstra on unweighted graphs in linear time, data structure?"** → **Queue** (BFS).
+- **"Why DFS better than BFS?"** → less memory (only current path), natural recursion/backtracking, needed for cycle detection, topological sort, SCC, maze; reaches deep goals quickly. Add that BFS is better for shortest path to be balanced.
+- **BFS / DFS value of a binary tree (figure)** → BFS = level order left-to-right; DFS = preorder (root-left-right). Write each order as a list.
+- **"What are BFS and DFS for a binary tree?"** → define both, data structure, order, one small example tree with both outputs.
+- **Difference BFS vs DFS (NTRCA, BPSC)** → the comparison table (6-8 rows).
+- **"Explain BFS with example" (NTRCA)** → definition, 3 steps, queue trace table like Worked example 1, complexity O(V+E).
+- **"DFS traversal from node A" / "Draw BFS and DFS tree from A" / "BFS from vertex 1, draw BFS tree" / alphabetical order** → do traces like Worked example 2: keep a queue (BFS) or stack (DFS), list visit order, then draw only the edges used to discover new nodes — that is the BFS/DFS tree.
+- **"Limitations of DFS and fixes"** → stack overflow / infinite depth → depth-limited DFS / IDDFS / explicit stack; no shortest path → BFS; revisits → visited array.
+- **"DFS complexity (approximate)"** → O(V + E) (list), O(V²) (matrix).
+- **"Which is faster? which needs more memory?"** → same O(V+E); BFS faster for near goals, DFS for deep; BFS needs more memory.
+- **BFS with branching factor 4, goal at level 5, 10,000 nodes/sec, 1 KB per node** → 1365 nodes, O(b^d), ≈ 0.14 s, ≈ 1.33 MB.
+- **True/false on DFS of a directed graph** → use the edge-type table: back edge ⇔ cycle; DAG ⇔ no back edge; topological order = decreasing finish time.
+
+*Source (GfG): breadth-first-search-or-bfs-for-a-graph, depth-first-search-or-dfs-for-a-graph, difference-between-bfs-and-dfs — https://www.geeksforgeeks.org/dsa/difference-between-bfs-and-dfs/. The BFS branching-factor calculation, the sample tree and the DFS fixes (depth-limited, iterative deepening) are (not from GfG).* Additional GfG pages: https://www.geeksforgeeks.org/dsa/breadth-first-search-or-bfs-for-a-graph/ , https://www.geeksforgeeks.org/dsa/depth-first-search-or-dfs-for-a-graph/ (C matrix code, alphabetical-order trace, edge types, memory calculation: not from GfG).
 
 **Previous MCQ questions:**
 - **Which of the following search algorithm requires less memory?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 44 (ET: N/A)]*
@@ -251,6 +581,13 @@ The **complexity of an algorithm** tells how much **time** (time complexity) and
 - **Space complexity:** extra memory used (variables, arrays, recursion stack).
 - Two main measures of efficiency = **time and space**.
 - Types by case: **best**, **average**, **worst** case.
+- **Computational complexity** (the NTRCA / Passport-office wording) = the amount of resources (time and memory) an algorithm needs, written as a function of the input size n. **Algorithm** = the step-by-step method; **computational complexity** = the cost of running that method. That is the "difference" asked.
+- **Real-life analogy:** finding a name in a phone book. Reading every page = linear time; opening in the middle each time = logarithmic time. Same task, different growth.
+
+### Why asymptotic analysis? (GfG)
+- Actual seconds depend on the computer, compiler and language. **Asymptotic notations** measure growth "without depending on machine-specific constants".
+- We look at **large n** only, so constants and small terms are ignored.
+- This lets us compare two algorithms fairly: an O(n log n) sort beats an O(n²) sort for large n on any machine.
 
 ### Factors that affect complexity (the "describe factors" question)
 1. **Input size n** (main factor).
@@ -259,6 +596,7 @@ The **complexity of an algorithm** tells how much **time** (time complexity) and
 4. **Data structure used.**
 5. **Machine and language** (speed, compiler) – affect actual time but not the growth rate.
 6. **Memory available / cache.**
+7. **Number of basic operations** per step (comparisons, swaps, arithmetic) and **recursion depth** (stack space).
 
 ### Asymptotic notations
 | Notation | Meaning | Bound | Used for |
@@ -266,24 +604,64 @@ The **complexity of an algorithm** tells how much **time** (time complexity) and
 | **Big-O  O(g)** | `f(n) ≤ c·g(n)` for large n | **Upper bound** | **Worst case** |
 | **Big-Omega  Ω(g)** | `f(n) ≥ c·g(n)` | **Lower bound** | **Best case** |
 | **Big-Theta  Θ(g)** | `c1·g(n) ≤ f(n) ≤ c2·g(n)` | **Tight (both) bound** | Exact growth / average case |
-- **Θ in asymptotic evaluation represents the tight (exact) bound** (both upper and lower).
+- **Θ in asymptotic evaluation represents the tight (exact) bound** (both upper and lower). GfG labels Θ as the **average case** notation, Big-O as **worst case** and Ω as **best case** — so in the MCQ "Θ represents—" choose **Average case** if "tight bound" is not an option.
 - How to get Θ: **drop the low-order terms and constants**. `3n² + 5n + 2 → Θ(n²)`.
 - Properties: reflexive, transitive, Θ is symmetric, `f = O(g)` and `f = Ω(g)` together mean `f = Θ(g)`.
 - Insertion sort: best Θ(n), worst Θ(n²). Big-O simply says O(n²).
 - **Order of growth (small → big):** `1 < log n < n < n log n < n² < n³ < 2ⁿ < n!`.
 
+### Formal definitions (GfG) — every symbol explained
+- **Big-O:** `O(g(n)) = { f(n) : there exist positive constants c and n₀ such that 0 ≤ f(n) ≤ c·g(n) for all n ≥ n₀ }`.
+  - `f(n)` = actual running time; `g(n)` = simple comparison function (n, n², log n…); `c` = a constant multiplier; `n₀` = the point after which the inequality always holds.
+- **Big-Omega:** `Ω(g(n)) = { f(n) : 0 ≤ c·g(n) ≤ f(n) for all n ≥ n₀ }`.
+- **Big-Theta:** `Θ(g(n)) = { f(n) : 0 ≤ c₁·g(n) ≤ f(n) ≤ c₂·g(n) for all n ≥ n₀ }`.
+- **Little-o** = strict upper bound (`<` instead of `≤`); **little-omega (ω)** = strict lower bound.
+
+**Worked proof 1:** show `f(n) = 3n + 2` is O(n).
+- Need `3n + 2 ≤ c·n`. Take c = 4: `3n + 2 ≤ 4n` ⇔ `2 ≤ n`. So with **c = 4, n₀ = 2** it holds → `3n + 2 = O(n)`.
+- Also `3n + 2 ≥ 3n` for all n ≥ 1 → Ω(n) with c = 3. Both hold → **Θ(n)**.
+
+**Worked proof 2:** show `f(n) = 2n² + 5n + 1` is Θ(n²).
+- Upper: for n ≥ 1, `2n² + 5n + 1 ≤ 2n² + 5n² + n² = 8n²` → c₂ = 8.
+- Lower: `2n² + 5n + 1 ≥ 2n²` → c₁ = 2. n₀ = 1. Hence Θ(n²).
+
+**GfG example sets:**
+| Functions | Θ class |
+|---|---|
+| 100, log(2000), 10⁴ | Θ(1) |
+| n/4, 2n + 3, n/100 + log n | Θ(n) |
+| n² + n, 2n², n² + log n | Θ(n²) |
+| 3n³ + 6n² + 6000 | Θ(n³) |
+
+### Properties (GfG)
+| Property | Rule | Example |
+|---|---|---|
+| General | f = O(g) ⇒ a·f = O(g) | 7(2n² + 5) is O(n²) |
+| Transitive | f = O(g), g = O(h) ⇒ f = O(h) | n = O(n²), n² = O(n³) ⇒ n = O(n³) |
+| Reflexive | f = O(f) | n² = O(n²) |
+| Symmetric (Θ only) | f = Θ(g) ⇔ g = Θ(f) | — |
+| Transpose symmetric (O and Ω) | f = O(g) ⇔ g = Ω(f) | n = O(n²) ⇒ n² = Ω(n) |
+| Sum | f + d = O(max(g, e)) | n + n² = O(n²) |
+| Product | f·d = O(g·e) | n · n² = O(n³) |
+
 ### How to find the complexity of code
+GfG 4-step method: (1) count how many times the loop runs, (2) count work per iteration, (3) write total as a function of n, (4) keep only the order of growth.
+
 | Code pattern | Time |
 |---|---|
 | Statements without loops | O(1) |
-| Loop `for i in 1..n` | O(n) |
+| Loop with a **constant** bound (`for i = 1..10`) | O(1) |
+| Loop `for i in 1..n` (or `i += c`) | O(n) |
 | Two nested loops both to n | **O(n²)** |
 | Three nested loops both to n | **O(n³)** |
-| Loop where `i` doubles or halves (`i = i*2`) | **O(log n)** |
+| Loop where `i` doubles or halves (`i = i*2`, `i = i/c`) | **O(log n)** |
+| Loop where `i = i^c` or `i = √i` | O(log log n) |
 | Loop over N with inner loop over M | **O(N·M)** |
-| Two loops one after another | O(n) + O(n) = O(n) (add, keep the largest) |
+| Two loops one after another | O(m) + O(n) = O(m + n) (if m = n, O(n)) |
+| Outer loop n, inner `j = 1; j < n; j *= 2` | O(n log n) |
 | Recursive call halving input, one call | O(log n) |
 | Recursive call on n−1 with 2 calls | O(2ⁿ) |
+- **If-else:** for worst case take the branch that costs more (GfG).
 - **Space:** counts extra memory. A few variables → O(1). An extra array of size n → O(n). Recursion depth d → O(d) stack.
 
 ### Worked code questions
@@ -295,8 +673,77 @@ The **complexity of an algorithm** tells how much **time** (time complexity) and
 - **`O(N²)` for a data-structure/algorithm:** typical examples are bubble/selection/insertion sort and nested-loop pair checks (the exam sentence was cut off).
 - **Worst-case complexity of Bubble, Quick, Merge:** O(n²), O(n²), O(n log n).
 
+**Worked example A — the DPDC function, explained in full**
+```c
+void findDuplicates(int arr[], int n) {
+    for (int i = 0; i < n; i++)            /* runs n times            */
+        for (int j = i + 1; j < n; j++)    /* runs n-i-1 times        */
+            if (arr[i] == arr[j])          /* O(1) work               */
+                printf("Duplicate found: %d\n", arr[i]);
+}
+```
+- i = 0 → inner runs n−1; i = 1 → n−2; … ; i = n−1 → 0.
+- Total = `(n−1) + (n−2) + … + 1 + 0 = n(n−1)/2 = (n² − n)/2`.
+- Drop constant ½ and lower term n → **O(n²)**. Best case is also Θ(n²) (loops always run fully).
+- Space: only `i`, `j` → **O(1)**. (`printf` output is not counted as extra memory.)
+
+**Worked example B — log loop inside a linear loop**
+```c
+for (i = 1; i <= n; i++)         /* n times          */
+    for (j = 1; j <= n; j *= 2)  /* log2 n + 1 times */
+        sum++;
+```
+Total ≈ n·log₂ n → **O(n log n)**, space O(1). (Example built by me, not from GfG.)
+
+**Worked example C — recursion**
+```c
+int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); }
+```
+- Recurrence `T(n) = T(n−1) + c` → **O(n)** time.
+- n stack frames are alive at the deepest point → **O(n)** space.
+
+**Worked example D — O(log n) algorithm (DESCO question)**
+```
+Algorithm PowerOfTwoCount(n)      // how many times can n be halved?
+1. count ← 0
+2. while n > 1 do
+3.     n ← n / 2
+4.     count ← count + 1
+5. return count
+```
+n is halved each pass, so after k passes n/2^k = 1 → k = log₂ n → **O(log n)**. Binary search is the standard answer too.
+
+### Best, average and worst case — meaning
+| Case | Meaning | Example (linear search for x) |
+|---|---|---|
+| Best | Input that needs the **fewest** steps | x is the first element → O(1) |
+| Average | Expected steps over all inputs | about n/2 comparisons → O(n) |
+| Worst | Input that needs the **most** steps | x is last or absent → O(n) |
+- Worst case is used most because it gives a **guarantee** (GfG: Big-O is "the most widely used" notation).
+
+### Complexity of common sorting algorithms (NTRCA "mention some")
+| Algorithm | Best | Average | Worst | Space |
+|---|---|---|---|---|
+| Bubble | O(n) | O(n²) | O(n²) | O(1) |
+| Selection | O(n²) | O(n²) | O(n²) | O(1) |
+| Insertion | O(n) | O(n²) | O(n²) | O(1) |
+| Merge | O(n log n) | O(n log n) | O(n log n) | O(n) |
+| Quick | O(n log n) | O(n log n) | O(n²) | O(log n) |
+| Heap | O(n log n) | O(n log n) | O(n log n) | O(1) |
+
 ### Categories of complexity
 Constant O(1), logarithmic O(log n), linear O(n), linearithmic O(n log n), quadratic O(n²), cubic O(n³), exponential O(2ⁿ), factorial O(n!).
+
+| Category | Example algorithm | n = 1000 approx. steps |
+|---|---|---|
+| O(1) | Array access by index | 1 |
+| O(log n) | Binary search | 10 |
+| O(n) | Linear search | 1,000 |
+| O(n log n) | Merge sort | 10,000 |
+| O(n²) | Bubble sort | 1,000,000 |
+| O(n³) | Naive matrix multiplication | 10⁹ |
+| O(2ⁿ) | Naive recursive Fibonacci, subsets | astronomically large |
+| O(n!) | Brute-force travelling salesman | even larger |
 
 ```mermaid
 flowchart LR
@@ -308,7 +755,43 @@ flowchart LR
 ```
 Complexity is measured for time and space, and each is given for best, average and worst case.
 
-*Source (GfG): types-of-asymptotic-notations-in-complexity-analysis-of-algorithms, understanding-time-complexity-simple-examples (fetched page was short: only O(1), O(n), O(log n) examples) — https://www.geeksforgeeks.org/dsa/types-of-asymptotic-notations-in-complexity-analysis-of-algorithms/. The loop-pattern table, code answers, factors list and space rules are (not from GfG).*
+### Time vs space complexity
+| Point | Time complexity | Space complexity |
+|---|---|---|
+| Measures | Number of steps | Extra memory |
+| Counted by | Loops, recursion calls | Variables, arrays, call stack |
+| Example (merge sort) | O(n log n) | O(n) |
+| Trade-off | Can be reduced by using more memory (memoization, hashing) | Can be reduced by recomputing |
+
+### Common exam traps & quick MCQ facts
+- Two main measures of efficiency → **time and space**.
+- Big-O = **upper bound / worst case**; Ω = **lower bound / best case**; Θ = **tight bound** (GfG and exam keys: **average case**).
+- Drop constants and lower terms: `5n³ + 100n² + 7 = O(n³)`.
+- Order: `1 < log n < √n < n < n log n < n² < n³ < 2ⁿ < n! < nⁿ`.
+- Nested loops multiply; consecutive loops add (keep the larger).
+- Loop variable multiplied/divided by a constant → **O(log n)**.
+- A loop with a fixed bound (like 10) is **O(1)**, not O(n).
+- Recursion adds **stack space** equal to its depth.
+- Sum `1 + 2 + … + n = n(n+1)/2 = O(n²)`.
+- "NP-class sorting algorithm time" (BIBM key) → **O(n²)** (odd wording; sorting is actually in P).
+- If f = O(g) and f = Ω(g) then f = Θ(g).
+- Base of log does not matter in Big-O: log₂ n and log₁₀ n differ by a constant.
+
+### How to answer the previous questions
+- **"NP-class sorting algorithm time"** → O(n²) (exam key).
+- **"Θ notation represents"** → tight bound; among best/base/average/worst choose **average case**.
+- **"Two main measures of efficiency"** → time and space.
+- **Algorithm vs computational complexity / define computational complexity** → definitions in the first section; algorithm = method, complexity = resources it uses as a function of n.
+- **Analyze given C function / code (DPDC, Bangladesh Bank, NPCBL)** → count iterations of each loop, multiply nested loops, add sequential loops, write the sum, drop constants; space = extra variables/arrays/stack. Use worked examples A–C as the model.
+- **"What is complexity? Categorize"** → definition + time/space + best/avg/worst + the category table.
+- **"What is Big O and Big Omega?"** → formal definitions + upper/lower bound + one proof (worked proof 1).
+- **"Complexity of some sorting algorithms"** → the sorting table.
+- **Best/worst of binary search, quick sort, DFS** → O(1)/O(log n); O(n log n)/O(n²); O(V+E)/O(V+E).
+- **"Complexity O(N²)" (partial question)** → explain nested loops and name bubble/selection/insertion sort.
+- **"Describe the algorithm complexity factors"** → the 7-point factor list.
+- **"Write an algorithm with O(log n)"** → worked example D or binary search, with the halving argument.
+
+*Source (GfG): types-of-asymptotic-notations-in-complexity-analysis-of-algorithms, understanding-time-complexity-simple-examples (fetched page was short: only O(1), O(n), O(log n) examples) — https://www.geeksforgeeks.org/dsa/types-of-asymptotic-notations-in-complexity-analysis-of-algorithms/. The loop-pattern table, code answers, factors list and space rules are (not from GfG).* Additional GfG page: https://www.geeksforgeeks.org/dsa/analysis-of-algorithms-set-4-analysis-of-loops/ (loop rules, O(log log n), consecutive loops, if-else rule). Worked proofs, examples B–D, n = 1000 table and time-vs-space table: not from GfG.
 
 **Previous MCQ questions:**
 - **The time taken by NP-class sorting algorithm is-** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*
@@ -333,8 +816,19 @@ Complexity is measured for time and space, and each is given for best, average a
 
 ## Bubble, Selection & Insertion Sort (4, 12)
 
+### Why learn these three?
+- They are the three **simple, comparison-based, in-place O(n²)** sorts. Every exam asks to trace one of them by hand.
+- **Sorting** = arranging items in ascending (small → big) or descending (big → small) order.
+- Terms used below:
+  - **Pass** = one full sweep of the outer loop.
+  - **In-place** = needs only O(1) extra memory.
+  - **Stable** = equal items keep their original relative order.
+  - **Adaptive** = runs faster when input is already (nearly) sorted.
+  - **Inversion** = a pair (i < j) with A[i] > A[j]. Number of inversions = how "unsorted" the array is.
+
 ### Bubble sort
 - Repeatedly compare **adjacent** items and swap if they are in the wrong order. After pass 1 the **largest** item is at the end. After k passes the k largest are in place.
+- Name: big items "bubble up" to the end like air bubbles rising in water.
 - Optimisation: keep a `swapped` flag. If a full pass has no swap, stop. This gives **O(n) best case**.
 - **Algorithm:**
 ```
@@ -345,6 +839,8 @@ for i = 0 to n-2
   if swapped == false : break
 ```
 - Time: best O(n) (with flag), average and worst **O(n²)**. Space **O(1)**. Stable, in-place.
+- **Number of comparisons (no flag):** `(n−1) + (n−2) + … + 1 = n(n−1)/2` → **O(n²) comparisons** (MCQ "Bubble sort sorts n items using O(n²) comparisons").
+- **Number of swaps** = number of inversions (0 when sorted, n(n−1)/2 when reverse sorted).
 - **Worked example (swap count):** `5, 8, 3, 6, 2` (ascending)
   - Pass 1: (8,3) swap → 5,3,8,6,2; (8,6) swap → 5,3,6,8,2; (8,2) swap → 5,3,6,2,8. Swaps: 3
   - Pass 2: (5,3) swap → 3,5,6,2,8; (6,2) swap → 3,5,2,6,8. Swaps: 2
@@ -353,8 +849,56 @@ for i = 0 to n-2
   - **Total swaps = 7** (equal to the number of inversions).
 - Good: simple, no extra memory, stable. Bad: very slow for big data, mostly used for teaching.
 
+**Full comparison-by-comparison trace of `5, 8, 3, 6, 2`** (use this format for "show every step"):
+
+| Pass | Compare | Swap? | Array after |
+|---|---|---|---|
+| 1 | 5,8 | No | 5 8 3 6 2 |
+| 1 | 8,3 | Yes | 5 3 8 6 2 |
+| 1 | 8,6 | Yes | 5 3 6 8 2 |
+| 1 | 8,2 | Yes | 5 3 6 2 **8** |
+| 2 | 5,3 | Yes | 3 5 6 2 8 |
+| 2 | 5,6 | No | 3 5 6 2 8 |
+| 2 | 6,2 | Yes | 3 5 2 **6 8** |
+| 3 | 3,5 | No | 3 5 2 6 8 |
+| 3 | 5,2 | Yes | 3 2 **5 6 8** |
+| 4 | 3,2 | Yes | **2 3 5 6 8** |
+
+10 comparisons = n(n−1)/2 = 5·4/2, 7 swaps. Inversion check: (5,3)(5,2)(8,3)(8,6)(8,2)(3,2)(6,2) = 7 ✓.
+
+**C program (GfG optimised version):**
+```c
+#include <stdio.h>
+#include <stdbool.h>
+
+void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+
+void bubbleSort(int arr[], int n) {
+    bool swapped;
+    for (int i = 0; i < n - 1; i++) {          /* n-1 passes            */
+        swapped = false;
+        for (int j = 0; j < n - i - 1; j++) {  /* last i items in place */
+            if (arr[j] > arr[j + 1]) {
+                swap(&arr[j], &arr[j + 1]);
+                swapped = true;
+            }
+        }
+        if (!swapped) break;                   /* already sorted: stop  */
+    }
+}
+
+int main(void) {
+    int a[] = {5, 8, 3, 6, 2}, n = 5;
+    bubbleSort(a, n);
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);   /* 2 3 5 6 8 */
+    return 0;
+}
+```
+**Time complexity derivation (BPSC "find time complexity"):** outer loop n−1 times, inner loop n−1−i times → total n(n−1)/2 comparisons → worst/average **O(n²)**. With the flag, a sorted input needs one pass of n−1 comparisons → best **O(n)**.
+
 ### Selection sort
 - Find the **minimum** of the unsorted part and swap it to the front. Repeat.
+- GfG: "repeatedly identifies the smallest (or largest) element from the unsorted portion and moves it to its correct position."
 - **Algorithm:**
 ```
 for i = 0 to n-2
@@ -364,6 +908,8 @@ for i = 0 to n-2
   swap(A[i], A[min])
 ```
 - Time: **O(n²) in all cases** (best, average, worst). Space O(1). **Not stable**. Only **n−1 swaps**.
+- Why O(n²) even when sorted? The inner loop must still scan the whole unsorted part to be sure it found the minimum: (n−1) + (n−2) + … + 1 = n(n−1)/2 comparisons **always**.
+- **Best / average / worst (Cadet College question):** best Θ(n²), average Θ(n²), worst Θ(n²); swaps O(n).
 - **Worked example:** `45, 72, 80, 65, 84, 52, 37` (ascending)
   - Pass 1: min 37 ↔ 45 → 37, 72, 80, 65, 84, 52, 45
   - Pass 2: min 45 ↔ 72 → 37, 45, 80, 65, 84, 52, 72
@@ -372,6 +918,33 @@ for i = 0 to n-2
   - Pass 5: min 72 ↔ 84 → 37, 45, 52, 65, 72, 80, 84
   - Pass 6: 80 in place → **37, 45, 52, 65, 72, 80, 84**
   - For **descending** order (the Bangla question asks for marks from high to low) pick the **maximum** each time: 84, 80, 72, 65, 52, 45, 37.
+
+**Descending trace of the same marks (NTRCA "নিম্নক্রমানুযায়ী"):**
+| Pass | Max of unsorted part | Swap with position | Array after |
+|---|---|---|---|
+| 1 | 84 | 45 (pos 0) | **84**, 72, 80, 65, 45, 52, 37 |
+| 2 | 80 | 72 (pos 1) | 84, **80**, 72, 65, 45, 52, 37 |
+| 3 | 72 | already at pos 2 | 84, 80, **72**, 65, 45, 52, 37 |
+| 4 | 65 | already at pos 3 | 84, 80, 72, **65**, 45, 52, 37 |
+| 5 | 52 | 45 (pos 4) | 84, 80, 72, 65, **52**, 45, 37 |
+| 6 | 45 | already at pos 5 | **84, 80, 72, 65, 52, 45, 37** |
+
+**C function (GfG):**
+```c
+void selectionSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int min_idx = i;                       /* assume first is min  */
+        for (int j = i + 1; j < n; j++)
+            if (arr[j] < arr[min_idx]) min_idx = j;
+        int temp = arr[i];                     /* one swap per pass    */
+        arr[i] = arr[min_idx];
+        arr[min_idx] = temp;
+    }
+}
+/* 64 25 12 22 11  ->  11 12 22 25 64 */
+```
+- **Why not stable?** Example `4a, 4b, 1`: pass 1 swaps 4a with 1 → `1, 4b, 4a`. The two 4s changed order (example not from GfG).
+- GfG pros: simple, in-place, **fewest swaps** → good when memory **writes are costly** (e.g. flash memory). It is the base idea of **heap sort**.
 
 ### Insertion sort
 - Like sorting playing cards in your hand. The left part is sorted. Take the next item and **insert** it at the right place by shifting bigger items right.
@@ -383,6 +956,7 @@ for i = 1 to n-1
   A[j+1] = key
 ```
 - Time: best **O(n)** (already sorted), average and worst **O(n²)**. Space O(1). Stable, in-place, **adaptive, online**.
+- Worst case = **reverse sorted** input (every key moves to the front). **Online** = it can sort items as they arrive one by one.
 - **Worked example:** `14, 33, 27, 10, 35, 19, 48, 44`
   - Insert 33 → 14, 33
   - Insert 27 → 14, 27, 33
@@ -393,15 +967,61 @@ for i = 1 to n-1
   - Insert 44 → **10, 14, 19, 27, 33, 35, 44, 48**
 - Used inside hybrid sorts (IntroSort, TimSort) and bucket sort. Best for small or nearly sorted lists.
 
+**Full array after every pass (BREB format):**
+| Pass (i) | key | Shifts | Array after pass |
+|---|---|---|---|
+| start | — | — | 14 33 27 10 35 19 48 44 |
+| 1 | 33 | 0 | 14 33 27 10 35 19 48 44 |
+| 2 | 27 | 1 (33) | 14 27 33 10 35 19 48 44 |
+| 3 | 10 | 3 (33, 27, 14) | 10 14 27 33 35 19 48 44 |
+| 4 | 35 | 0 | 10 14 27 33 35 19 48 44 |
+| 5 | 19 | 3 (35, 33, 27) | 10 14 19 27 33 35 48 44 |
+| 6 | 48 | 0 | 10 14 19 27 33 35 48 44 |
+| 7 | 44 | 1 (48) | **10 14 19 27 33 35 44 48** |
+
+**C program (GfG) — "Write a program to sort numbers using insertion sort":**
+```c
+#include <stdio.h>
+
+void insertionSort(int arr[], int n) {
+    for (int i = 1; i < n; ++i) {
+        int key = arr[i];          /* card to insert                    */
+        int j = i - 1;
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];   /* shift bigger item one step right  */
+            j = j - 1;
+        }
+        arr[j + 1] = key;          /* drop the card in the gap          */
+    }
+}
+
+void printArray(int arr[], int n) {
+    for (int i = 0; i < n; ++i) printf("%d ", arr[i]);
+    printf("\n");
+}
+
+int main(void) {
+    int arr[] = {12, 11, 13, 5, 6};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    insertionSort(arr, n);
+    printArray(arr, n);            /* Output: 5 6 11 12 13 */
+    return 0;
+}
+```
+
 ### Side-by-side
 | Point | Bubble | Selection | Insertion |
 |---|---|---|---|
 | Idea | Swap neighbours | Pick minimum | Insert into sorted part |
 | Best | O(n) | O(n²) | O(n) |
+| Average | O(n²) | O(n²) | O(n²) |
 | Worst | O(n²) | O(n²) | O(n²) |
+| Space | O(1) | O(1) | O(1) |
 | Stable | Yes | No | Yes |
+| In-place | Yes | Yes | Yes |
 | Swaps | Many | Fewest (n−1) | Shifts |
 | Adaptive | Yes | No | Yes |
+| Online | No | No | Yes |
 | Speed in test of 10,000 random ints (GfG) | slowest (0.13 s) | 0.035 s | fastest (0.018 s) |
 
 ```mermaid
@@ -415,7 +1035,42 @@ flowchart LR
 ```
 All three are simple O(n²) sorts. They differ in how they move items.
 
-*Source (GfG): bubble-sort-algorithm, insertion-sort-algorithm, comparison-among-bubble-sort-selection-sort-and-insertion-sort, analysis-of-different-sorting-techniques — https://www.geeksforgeeks.org/dsa/bubble-sort-algorithm/. The selection-sort pseudocode and my step-by-step traces of the exam arrays are worked out by me (not from GfG).*
+### Advantages, disadvantages, uses (GfG)
+| Sort | Advantages | Disadvantages | Use when |
+|---|---|---|---|
+| Bubble | Easiest to code, stable, no extra memory, detects sorted input | Slowest in practice, many swaps | Teaching, tiny or almost-sorted data |
+| Selection | Fewest swaps, in-place, simple | Always O(n²), not stable | Writes are expensive; small data |
+| Insertion | Stable, adaptive, online, fast on small/nearly sorted data | O(n²) on big random data | Small lists, nearly sorted lists, inside TimSort/IntroSort/bucket sort |
+
+### Common exam traps & quick MCQ facts
+- Bubble sort complexity → **O(n²)** (average/worst); best O(n) only with the swapped flag.
+- Bubble sort uses **O(n²) comparisons**: exactly n(n−1)/2 without the flag.
+- Selection sort correct characteristic → **time complexity O(n²)**; it **is** comparison-based and **is** in-place.
+- Selection sort is **O(n²) even on sorted input** and is **not stable**.
+- Selection sort makes the **minimum number of swaps** (at most n−1).
+- Insertion sort best case **O(n)** (sorted input); worst case reverse-sorted input.
+- Bubble and insertion are **stable**; selection is not.
+- Number of bubble-sort swaps = number of **inversions** (5, 8, 3, 6, 2 → 7).
+- After k bubble passes the **k largest** items are at the end; after k selection passes the **k smallest** are at the front.
+- All three need **O(1)** extra space.
+- Insertion sort is **online** and used inside **TimSort** and **IntroSort**.
+- Max passes needed by bubble sort = **n − 1**.
+
+### How to answer the previous questions
+- **"Correct characteristic of selection sort"** → Time complexity O(n²).
+- **"Complexity of bubble sort"** → O(n²) (best O(n) with flag).
+- **"Bubble sort sorts n items using?"** → O(n²) comparisons.
+- **Selection sort algorithm + best/avg/worst (Cadet College)** → pseudocode/C function + "all three cases Θ(n²) because the inner scan always runs fully; swaps O(n)".
+- **Insertion sort of 14, 33, 27, 10, 35, 19, 48, 44 (BREB)** → the per-pass table above.
+- **Bubble sort with every step (Passport, NTRCA 5,8,3,6,2)** → the comparison-by-comparison table; final 2 3 5 6 8.
+- **Number of swaps for 5, 8, 3, 6, 2** → **7**.
+- **Bubble sort algorithm + time complexity (BPSC)** → algorithm + the n(n−1)/2 derivation.
+- **Program for insertion sort (Sonali/Janata, Bangladesh Bank)** → the C program with output.
+- **"How does bubble sort work, with example" / "write bubble sort with example"** → definition, algorithm, one traced example, complexity, stable/in-place.
+- **Selection sort of 45, 72, 80, 65, 84, 52, 37 (NWPGCL ascending; NTRCA descending)** → ascending pass list or descending table above.
+- **"Write selection sort algorithm" (NTRCA)** → the pseudocode with min index and one swap per pass.
+
+*Source (GfG): bubble-sort-algorithm, insertion-sort-algorithm, comparison-among-bubble-sort-selection-sort-and-insertion-sort, analysis-of-different-sorting-techniques — https://www.geeksforgeeks.org/dsa/bubble-sort-algorithm/. The selection-sort pseudocode and my step-by-step traces of the exam arrays are worked out by me (not from GfG).* Additional GfG pages: https://www.geeksforgeeks.org/dsa/selection-sort-algorithm-2/ , https://www.geeksforgeeks.org/dsa/insertion-sort-algorithm/ (trace tables of exam arrays, stability counter-example, inversion check: not from GfG).
 
 **Previous MCQ questions:**
 - **Which is correct characteristic of Selection Sort?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)]*

@@ -1,1 +1,5 @@
 # algorithm — 34 topics. One line per finished topic: done <topic#> <heading>
+done 1 Binary Search (11, 12)
+done 2 BFS & DFS (Graph Traversal) (2, 15)
+done 3 Algorithm Complexity & Asymptotic Notation (Time, Space, Big-O) (3, 14)
+done 4 Bubble, Selection & Insertion Sort (4, 12)
