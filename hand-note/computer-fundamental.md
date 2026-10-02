@@ -1257,59 +1257,173 @@ The browser asks DNS for the address, the server replies, and the browser shows 
 
 ## Data Center Infrastructure & Server Hardware (0, 15)
 
-### What is a data center?
-- A **secure facility** that houses **servers, storage and network equipment** with power, cooling and security. Types: **enterprise, cloud, colocation, managed.**
-- **Elements/components (written):**
+### What is a data center? (start here)
+- **Simple idea:** a data center is a big, safe "home" for computers. Instead of keeping a server under a desk, a bank keeps hundreds of servers in one guarded room with backup power and air-conditioning.
+- **GfG definition:** "a facility/space of networked computers and associated components" that lets a business **organise, process, store and distribute** large amounts of data. Another GfG line: data centers "allow organizations to operate their websites or digital offerings **24/7**."
+- It holds **servers, storage, network equipment (routers, switches, firewalls)**, plus **power, cooling and security** systems.
+- **Analogy:** the servers are the "brain", the network is the "nerves", UPS/generator is the "heart", and cooling is the "air-conditioning that stops the body from overheating".
+
+#### Why data centers matter (GfG — five functions)
+1. **Infrastructure hosting** — gives the physical servers, storage and network that cloud/virtual services run on.
+2. **Scalability** — resources can grow or shrink with demand.
+3. **Reliability and high availability** — redundant parts and **failover** keep downtime and data loss low.
+4. **Security** — access control, encryption, intrusion detection, physical guards.
+5. **Efficiency and sustainability** — virtualization, automation and efficient cooling cut cost and energy.
+
+#### How a data center works (GfG)
+1. **Resource provisioning** — thousands of servers and disks are pooled and handed out on demand.
+2. **Virtualization** — many **virtual machines (VMs)** run on one physical server.
+3. **Service management** — the operator maintains the hardware so users focus on applications.
+4. **Data storage** — petabyte-scale storage with copies on several servers (durability).
+5. **Networking** — low-latency, high-throughput links.
+6. **Security** — layered physical + digital protection.
+
+### Types of data centers
+| Type (GfG) | Meaning | Example use |
+|---|---|---|
+| **Enterprise / corporate** | Built and owned by one company for its own IT (on-site or off-site) | A bank's own DC + DR site |
+| **Cloud** | Run by a cloud provider; many customers rent capacity | AWS, Azure, Google Cloud |
+| **Colocation (colo)** | One owner rents **space, power, cooling** to many companies who bring their own servers | Small firm rents a rack |
+| **Managed** | Provider owns and also **manages** the servers for the customer | Outsourced IT |
+| **Telecom** | Run by telecom operators; needs very high-speed connectivity | Mobile operator core |
+| **Hyperscale** | Huge DCs owned and run by the company itself | Google, Meta |
+| **Edge** | Small DCs placed **close to users** to cut latency | Video streaming, IoT |
+
+### Elements / components of a data center (written favourite)
 | Component | Role |
 |---|---|
-| **Servers, storage, network** | The IT load |
-| **Racks/cabinets, cabling** | Hold and connect equipment |
-| **Power:** utility feed, **UPS**, **generator**, PDUs | Keep running always |
-| **Cooling:** CRAC/chillers, hot/cold aisle | Remove heat |
-| **Security:** fences, CCTV, biometric, fire suppression | Protect |
-| **Monitoring: DCIM** | Watch power, cooling, space |
-- Modern network design is **spine-leaf** (GfG).
+| **Servers, storage, network** | The IT load — compute, keep and move data |
+| **Racks/cabinets, cabling** | Hold equipment; structured copper/fiber cabling connects it |
+| **Power:** utility feed, **UPS**, **generator**, **PDUs** (power distribution units) | Keep running 24/7; GfG: "data centers have a power backup 24/7" with multiple circuits |
+| **Cooling:** CRAC/CRAH units, chillers, **hot aisle / cold aisle** | Remove the heat that continuous operation produces |
+| **Physical security:** fences, CCTV, guards, ID card/biometric doors, fire suppression | Stop unauthorized people and disasters |
+| **Network/cyber security:** firewall, IDS/IPS, MFA, SIEM | Protect data (CIA triad) |
+| **Monitoring: DCIM** | Watch power, cooling, space and assets |
+- Modern network design is **spine-leaf** (GfG): big **spine** switches (distribution layer) connect to **leaf** switches (access layer). Every leaf links to every spine, so server-to-server (**east-west**) traffic takes a **predictable, short** path. The old 3-tier design was built for **north-south** traffic only and gave unpredictable delays.
 
-### Factors for a banking data center (written)
-- **Availability/redundancy** (Tier III/IV), **security** (physical + cyber), **disaster recovery site**, power and cooling capacity, **compliance** (central bank), scalability, location (safe from flood), network links, monitoring, staff skills. (bank answer)
+```
+        [Spine 1]        [Spine 2]
+         /   |   \        /   |   \
+   [Leaf A] [Leaf B] [Leaf C]   (every leaf -> every spine)
+     |  |     |  |     |  |
+   servers  servers  servers
+```
 
-### National Data Center
-- The government's central data centre that hosts government applications and data for many ministries (**Bangladesh National Data Center**, at BCC/Kaliakair Hi-Tech Park) (not from GfG; verify).
+### Data center security (GfG)
+- **Goal:** protect the **CIA triad** — Confidentiality, Integrity, Availability.
+- **Physical measures:** good **location** (away from busy roads, chemical plants, earthquake/flood zones), limited **access points** with ID card/passcode/**biometric**, **CCTV + guards**, **temperature control** (stops heat fires), **disaster preparedness** (backups for flood, fire, earthquake).
+- **Virtual measures:** **role-based (layered) access control**, **firewall + IDS/IPS**, **multi-factor authentication**, **SIEM** (Security Information and Event Management — constant monitoring), **vulnerability testing before deployment**.
 
-### Tiers (written; not from GfG — Uptime Institute)
+### Tiers of a data center (written)
+- **"Tiering"** = grading a data center by how much **redundancy** it has and therefore how much **downtime** it may suffer. The standard is from the **Uptime Institute** (not from GfG).
+- **GfG description:** Tier 1 = simplest, small businesses, **highest downtime**; Tier 2 = small businesses, some distributed resources; Tier 3 = **multiple power and cooling paths**, one fails the other covers, **~2 hours** downtime per year, maintenance without shutdown; Tier 4 = redundancy for everything, big businesses, **~30 minutes** downtime per year.
+
 | Feature | Tier I | Tier II | Tier III | Tier IV |
 |---|---|---|---|---|
 | Availability | 99.671% | 99.741% | 99.982% | 99.995% |
 | Downtime/year | ~28.8 h | ~22 h | ~1.6 h | ~26 min |
-| Redundancy | None | Partial (N+1 parts) | N+1, **concurrently maintainable** | 2N+1, **fault tolerant** |
+| Redundancy | None (N) | Partial (N+1 parts) | N+1, **concurrently maintainable** | 2N / 2N+1, **fault tolerant** |
+| Power/cooling paths | 1 | 1 | Multiple (1 active) | Multiple active |
+| Typical user | Small office | Small business | Banks, large firms | Stock exchange, very critical banking |
+(Percentages and N notation: not from GfG — Uptime Institute.)
 
-### UPS (written)
+#### Worked example — converting availability to downtime
+- Formula: **Downtime per year = (1 − availability) × 8,760 hours** (8,760 = 365 × 24).
+- **Tier I:** (1 − 0.99671) × 8760 = 0.00329 × 8760 ≈ **28.8 hours**.
+- **Tier III:** (1 − 0.99982) × 8760 = 0.00018 × 8760 ≈ **1.58 hours** (~95 minutes).
+- **Tier IV:** (1 − 0.99995) × 8760 = 0.00005 × 8760 = 0.438 h ≈ **26.3 minutes**.
+- Meaning of **N**: N = the number of units needed to carry the load. **N+1** = one spare. **2N** = a full duplicate set.
+
+### UPS, SMPS and power (written)
+- **UPS (GfG):** "maintains the power of connected equipment during power failure or voltage fluctuation" using a **rechargeable battery**; backup is usually **minutes to about one hour** — long enough for the **generator** to start.
+- **UPS parts (GfG):** **rectifier, batteries, inverter, bypass switch**.
+- **SMPS (GfG):** Switched Mode Power Supply — converts **AC to DC** efficiently with a switching regulator (**80–90% efficiency**), sits **inside** the computer cabinet; **no backup**.
+
+| Parameter (GfG) | UPS | SMPS |
+|---|---|---|
+| Job | Gives AC when mains fails | Converts AC to DC |
+| Backup | Yes (battery) | No |
+| Transformer | Low-frequency | High-frequency |
+| Placement | Outside cabinet | Inside cabinet |
+| Size / cost | Larger, costlier | Smaller, cheaper |
+| Key parts | Rectifier, battery, inverter, bypass switch | PWM oscillator, HF rectifier, MOSFET switch |
+
+- **UPS advantages (GfG):** power backup, voltage regulation, immediate transfer, protects from surges. **Disadvantages:** limited backup time, higher cost, bulky.
+
+#### Online UPS vs Offline UPS (written; not from GfG)
 | Point | **Online UPS** | **Offline (standby) UPS** |
 |---|---|---|
-| Normal path | Always via inverter (**double conversion**) | Mains straight to load |
-| Transfer time | **Zero** | 4–10 ms |
-| Power quality | Very clean | Basic |
+| Normal path | Always via inverter (**double conversion**: AC→DC→AC) | Mains goes straight to the load |
+| Transfer time | **Zero** | 4–10 ms (switch to battery) |
+| Power quality | Very clean, isolates spikes | Basic |
+| Efficiency | Lower (always converting) | Higher |
 | Cost | High | Low |
-| Use | Data centres, servers | Home PCs |
-- **UPS** = uninterruptible power supply: battery + inverter that keeps power during a cut for minutes to an hour (GfG). UPS vs SMPS: SMPS converts AC to DC; UPS gives backup.
+| Use | Data centres, servers, hospitals | Home PCs |
+- Middle type: **line-interactive UPS** (adds automatic voltage regulation) (not from GfG).
+
+```
+Online:   Mains -> Rectifier -> [Battery] -> Inverter -> Load   (always)
+Offline:  Mains --------------------------------------> Load   (normal)
+                  Battery -> Inverter --(switch 4-10 ms)--> Load (on failure)
+```
 
 ### Generator choice for cooling (written; bank answer)
-- **Diesel standby generator** is preferred: widely available fuel, long runtime, quick start, moderate cost. Natural gas is cheaper to run but needs pipeline; petrol is not suited to long use.
+- **Diesel standby generator** is the usual choice: fuel easy to store on site, long runtime, starts in ~10 s, moderate cost, high reliability.
+- **Natural gas** generator: cheaper fuel and cleaner, but needs a pipeline (supply can fail in disasters). **Petrol**: not suited to long, heavy loads. Choose kVA rating above cooling + IT load, add **ATS** (automatic transfer switch). (not from GfG)
 
-### DCIM, dynamic capacity, energy efficiency
-- **DCIM** = Data Center Infrastructure Management: software that watches **power, cooling, space and assets** and links them with IT equipment. (Note: the GfG page found for "DCIM" is about phone camera folders; the meaning here is from the bank's answer.)
-- **Dynamic capacity provisioning:** add/remove servers, VMs, storage automatically as load changes; saves energy and cost, avoids overload.
-- **Energy-efficiency challenges:** cooling cost, old equipment, low utilisation, power density, monitoring gaps, cost of green upgrades. Key measure **PUE** (power usage effectiveness). (bank answer)
+### DCIM, dynamic capacity and energy efficiency
+- **DCIM** = **Data Center Infrastructure Management**: software that monitors **power, cooling, space and assets** and links them with the IT equipment; gives dashboards, alerts and capacity planning. (Note: GfG's "What is DCIM" page is about phone camera folders; the meaning here is from the bank answer.)
+- **Dynamic capacity provisioning:** add/remove servers, VMs and storage **automatically as load changes** (like GfG's "resource provisioning" + scalability). **Why essential:** avoids overload at peak time, saves energy and money at low load, improves availability.
+- **Energy-efficiency challenges:** cooling eats a large share of power, old inefficient equipment, **low server utilisation**, high rack power density, monitoring gaps, cost of green upgrades. Solutions: virtualization (GfG), hot/cold aisle containment, free cooling, efficient UPS.
+- **PUE (Power Usage Effectiveness)** = Total facility power ÷ IT equipment power. Ideal = **1.0**. Example: facility 1,500 kW, IT 1,000 kW → PUE = **1.5** (not from GfG).
+
+### National Data Center (written)
+- The government's **central data centre** that hosts applications, websites and data for many ministries — avoids each ministry building its own. **Bangladesh National Data Center** is run by **BCC** (Bangladesh Computer Council); a Tier IV national DC is at **Bangabandhu Hi-Tech City, Kaliakair** (not from GfG; verify).
+
+### Factors for a banking data center (written)
+1. **Availability/redundancy** — at least Tier III; N+1 power/cooling.
+2. **Security** — physical + cyber (GfG measures above); **central bank (Bangladesh Bank) ICT guidelines** compliance.
+3. **Disaster recovery (DR) site** — in a different seismic/flood zone, with data replication (SAN replication — GfG).
+4. **Power and cooling capacity** with generator and UPS.
+5. **Scalability**, network links from multiple ISPs, **monitoring (DCIM)**, trained staff, cost.
 
 ### Server hardware and maintenance
 | Topic | Points |
 |---|---|
-| **Key components (written)** | Multi-core **CPU**, **ECC RAM**, **disks (SAS/SATA/SSD) with RAID**, redundant **power supplies**, **NIC**, cooling, motherboard/BMC (remote management) |
-| **Before buying a server** | Workload, CPU/RAM/storage need, growth, RAID and redundancy, warranty/support, power and cooling, form factor (rack), price, vendor reputation |
-| **SAS vs SATA** | SAS = enterprise, **faster (12 Gb/s+)**, higher RPM, higher reliability, 24/7, costly. SATA = consumer, 6 Gb/s, cheaper, larger. **SAS is better for servers.** |
-| **Maintenance best practices** | Clean dust, monitor temperature/health, apply **security patches**, firmware updates, backups, test failover, log checks |
-| **Server problem scenario (written)** | Check power/network → logs and monitoring → replace failed part (hot-swap) → restore from backup → fail over → root cause and prevention |
-- **SAN vs NAS:** SAN = block-level dedicated network for big enterprises; NAS = file-level over LAN for small offices.
+| **Key components (written)** | Multi-core **CPU** (processing), **ECC RAM** (corrects memory errors), **disks (SAS/SATA/SSD) with RAID** (speed + safety), **redundant hot-swap power supplies**, **NICs** (often 10/25 GbE), cooling fans, motherboard with **BMC/iLO/iDRAC** for remote management |
+| **Before buying a server** | Workload type, CPU/RAM/storage need, future growth, RAID and redundancy, form factor (**rack / tower / blade**), power and cooling, OS/virtualization support, warranty and support, vendor reputation, price |
+| **Maintenance best practices** | Clean dust, monitor temperature/health, apply **security patches**, firmware/BIOS updates, verify **backups**, test failover, read logs, replace failing disks early |
+| **Server problem scenario** | Check power/network → read logs and monitoring → isolate fault → replace failed part (hot-swap) → restore from backup / fail over → find root cause → document and prevent |
+
+#### SAS vs SATA (written)
+| Point | SAS (Serial Attached SCSI) | SATA (Serial ATA) |
+|---|---|---|
+| Market | Enterprise/server | Desktop/consumer |
+| Speed | 12 Gb/s (24 Gb/s SAS-4) | 6 Gb/s (SATA III) |
+| RPM (HDD) | 10k–15k | 5.4k–7.2k |
+| Duplex | Full duplex, dual port | Half duplex, single port |
+| Reliability | Built for 24/7 | Lower |
+| Cost / capacity | Costly, smaller | Cheap, larger |
+- **Answer: SAS is better for servers** (speed, dual-port redundancy, 24/7 reliability). (Numbers not from GfG.)
+
+#### SAN vs NAS (GfG)
+| Feature | SAN | NAS |
+|---|---|---|
+| What | Dedicated high-speed network linking servers to storage | File storage box on the LAN |
+| Data accessed by | **Disk block** | **File name + byte offset** |
+| File system managed by | Servers | NAS head unit |
+| Network | **Fibre Channel**, independent of LAN | TCP/IP LAN (CIFS/NFS) |
+| Latency / speed | Lower latency, high speed | Higher latency |
+| Cost / complexity | Expensive, complex | Cheap, simple |
+| Use | Large enterprise, DR replication | Small office, home, file sharing |
+
+### Cloud vs data center (GfG)
+| Aspect | Cloud | Data center |
+|---|---|---|
+| Nature | Virtual service | Physical facility |
+| Capital needed to scale | Less | Large |
+| Maintenance | Provider | Own staff |
+| Internet needed | Yes | Not necessarily |
 
 ```mermaid
 flowchart TD
@@ -1321,7 +1435,34 @@ flowchart TD
 ```
 Power and cooling protect the racks, and DCIM watches everything.
 
-*Source (GfG): Core Components of Data Center Infrastructure and Facilities; Difference Between SMPS and UPS; Difference between SAN and NAS; Difference between IDE and SATA; What is SCSI (SAS mention); Computer Hardware — https://www.geeksforgeeks.org/computer-networks/core-components-of-data-center-infrastructure-and-facilities/ ; https://www.geeksforgeeks.org/electronics-engineering/difference-between-smps-and-ups/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-storage-area-network-san-and-network-attached-storage-nas/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-ide-and-sata/ ; https://www.geeksforgeeks.org/computer-networks/what-is-small-computer-system-interface-scsi/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer-hardware/. GfG has no page on data-center tiers or online vs offline UPS, and its "What is DCIM" page (https://www.geeksforgeeks.org/techtips/what-is-dcim/) is about phone camera images; those parts, the SAS-vs-SATA numbers, server buying/maintenance lists and generator advice are not from GfG (taken from the question bank).*
+### Common exam traps & quick MCQ facts
+- **UPS** = Uninterruptible Power Supply; **SMPS** = Switched Mode Power Supply (AC→DC, no backup).
+- **Online UPS = zero transfer time**, double conversion; offline UPS switches in 4–10 ms.
+- **DCIM** = Data Center Infrastructure Management; **PUE** ideal = 1.0.
+- **Tier IV ≈ 99.995%** (~26 min/yr) and **fault tolerant**; **Tier III ≈ 99.982%** and **concurrently maintainable**.
+- **Tier I** has the highest downtime (~28.8 h/yr).
+- **SAN = block level**, Fibre Channel; **NAS = file level**, over LAN.
+- **SAS > SATA** for servers; SAS 12 Gb/s, SATA III 6 Gb/s.
+- **ECC RAM** = Error-Correcting Code memory (servers).
+- **Colocation** = you rent space/power/cooling and bring your own servers.
+- **Spine-leaf** is the modern DC network design (east-west traffic).
+- **PDU** = Power Distribution Unit; **CRAC** = Computer Room Air Conditioner; **ATS** = Automatic Transfer Switch.
+- **DR site** = Disaster Recovery site; **CIA** = Confidentiality, Integrity, Availability.
+
+### How to answer the previous questions
+- **Elements / components of a data center:** draw the components table (IT load, racks/cabling, power, cooling, security, DCIM) + the mermaid diagram; 1 line each.
+- **Important factors for a banking DC:** list the 5 factors (availability tier, security + Bangladesh Bank compliance, DR site, power/cooling, scalability/monitoring) with one line each.
+- **Energy-efficiency challenges:** cooling share, low utilisation, old equipment, density, cost; mention PUE formula and fixes (virtualization, containment).
+- **National data center:** central government DC hosting ministries' data; run by BCC; benefit = shared, secure, cheaper.
+- **What is DCIM:** expand the term; say it monitors power, cooling, space, assets; gives alerts and capacity planning.
+- **Tiering + difference of tiers:** define tiering, then the 4-tier table with availability/downtime/redundancy; add the downtime calculation as the "illustrative figure".
+- **Dynamic capacity provisioning:** automatic add/remove of resources as demand changes; essential for peak load, energy saving, cost.
+- **Online vs offline UPS:** the comparison table + ASCII path diagram.
+- **Generator choice:** diesel standby generator; reasons fuel storage, runtime, quick start, cost; compare gas and petrol briefly.
+- **Before buying servers / key components / maintenance / problem scenario:** use the server table rows; write as numbered steps.
+- **SAS vs SATA, best for server:** the table, conclude "SAS".
+
+*Source (GfG): Core Components of Data Center Infrastructure and Facilities; What is Data Center in Cloud Computing; What is Data Center Security; Difference Between Cloud and Data Center; Difference Between SMPS and UPS; Difference between SAN and NAS; Difference between IDE and SATA; What is SCSI (SAS mention); Computer Hardware — https://www.geeksforgeeks.org/computer-networks/core-components-of-data-center-infrastructure-and-facilities/ ; https://www.geeksforgeeks.org/cloud-computing/what-is-data-center-in-cloud-computing/ ; https://www.geeksforgeeks.org/what-is-data-center-security/ ; https://www.geeksforgeeks.org/difference-between-cloud-and-data-center/ ; https://www.geeksforgeeks.org/electronics-engineering/difference-between-smps-and-ups/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-storage-area-network-san-and-network-attached-storage-nas/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-ide-and-sata/ ; https://www.geeksforgeeks.org/computer-networks/what-is-small-computer-system-interface-scsi/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer-hardware/. GfG's "What is DCIM" page (https://www.geeksforgeeks.org/techtips/what-is-dcim/) is about phone camera images. Tier percentages, online vs offline UPS, PUE, SAS-vs-SATA numbers, server buying/maintenance lists, National Data Center and generator advice are not from GfG (taken from the question bank / Uptime Institute).*
 
 **Previous Written questions:**
 - **To maintain a data center cooling system sometimes where you need a DC generator. Which type of generator do you prefer based on fuel type generator type, cost, energy, and budget?** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 305 (ET: BIBM)]*
@@ -1342,57 +1483,169 @@ Power and cooling protect the racks, and DCIM watches everything.
 
 ## Blockchain Technology (6, 8)
 
-### What is blockchain?
-- A **shared, distributed digital ledger** that records transactions in **blocks** linked in a **chain**. Records are **almost impossible to change** once written.
-- **MCQ: a "distributed ledger on a peer-to-peer network" is called a Blockchain.** A **bundle of transactions = a block.**
+### What is blockchain? (start here)
+- **Simple idea:** imagine a notebook of money transfers. Instead of one bank keeping the notebook, **every member keeps the same copy**. A new page is added only when most members agree it is correct, and old pages can never be torn out. That shared, glued-together notebook is a blockchain.
+- **GfG definition:** "a shared, **immutable digital ledger**." Data is stored in **blocks**; each block holds transactions, a **timestamp** and a cryptographic **hash** that links it to the **previous block**, forming a chain.
+- **MCQ:** a "**distributed ledger on a peer-to-peer network**" is called a **Blockchain**. A **bundle of transactions = a block**.
+- **Ledger** = a record book of transactions. **Distributed** = copies on many computers. **Peer-to-peer (P2P)** = computers talk directly, no central server.
 
-### Structure
-| Part | Meaning |
+### Short history (GfG)
+| Year | Event |
 |---|---|
-| **Block** | Group of transactions + timestamp + own **hash** + **previous block's hash** |
-| **Hash** | Fixed-length "fingerprint" of data (SHA-256 → 256 bits) |
-| **Node** | A computer holding a copy of the ledger; **miners** validate blocks |
-| **Consensus** | Rule for agreeing: **Proof of Work**, **Proof of Stake** |
-| **Smart contract** | Self-running code that acts when conditions are met |
+| 1982 | **David Chaum** proposes a blockchain-like protocol |
+| 1991–92 | **Haber and Stornetta** build a cryptographically secured chain of blocks; **Merkle trees** added for efficiency |
+| 2008 | **Bitcoin white paper** (Satoshi Nakamoto) — first public decentralized blockchain (Bitcoin network launched 2009 — not from GfG) |
+| 2015 | **Ethereum** launches — **smart contracts** and dApps |
 
-### How it works
-1. Someone makes a **transaction**.
-2. Nodes **verify** it through consensus.
-3. Verified transactions are put in a **block** with a hash.
-4. The block is **linked** to the previous block by its hash.
-5. Every node **updates its copy** of the ledger.
+### Structure / key components (GfG)
+| Component | Meaning |
+|---|---|
+| **Distributed ledger** | Shared record on many computers; cannot be changed once added |
+| **Block** | Container of transactions + timestamp + own **hash** + **previous block's hash** |
+| **Hash** | Fixed-length "fingerprint" of data (Bitcoin uses **SHA-256** → 256-bit hash). Change one letter → completely different hash |
+| **Node** | A computer that stores the chain and validates transactions; **miners/validators** create blocks |
+| **Cryptography** | Hashes + **public/private key pairs** (digital signatures) |
+| **Consensus mechanism** | Rule for agreeing which block is valid: **Proof of Work**, **Proof of Stake** |
+| **Smart contract** | Self-running code that executes automatically when conditions are met |
 
-### Why it is secure
-- **Decentralised:** no single owner or server; copies on many computers.
-- **Immutable:** changing one block changes its hash and **breaks the chain**; an attacker would need over **51%** of the network.
-- **Cryptography:** hashes and public/private keys.
-- **Transparent:** all nodes see the same data.
-- **Data cannot be modified** — MCQ answer: "it cannot be modified" (edits are only new blocks).
-- **Not blockchain-related (MCQ): a centralised social network.** Related: peer-to-peer digital currency, peer-to-peer social network, distributed ledger.
-- **Smallest unit of Bitcoin: satoshi** (MCQ; 1 BTC = 100,000,000 satoshis) (not from GfG).
+```
++--------------------+    +--------------------+    +--------------------+
+| Block 1 (Genesis)  |    | Block 2            |    | Block 3            |
+| Data: Tx list      |    | Data: Tx list      |    | Data: Tx list      |
+| Prev hash: 0000    |<---| Prev hash: A1B2    |<---| Prev hash: C3D4    |
+| Hash: A1B2         |    | Hash: C3D4         |    | Hash: E5F6         |
++--------------------+    +--------------------+    +--------------------+
+```
+- The first block is called the **genesis block** (not from GfG).
 
-### Benefits (top five)
-1. No middlemen, lower cost. 2. Strong security. 3. Transparency. 4. Fast settlement. 5. Trust without a central authority.
-- **Traditional vs digital banking (written):** see the digital banking topic; blockchain enables peer-to-peer, no-bank money transfer.
-
-### Drawbacks
-- **Scalability**, **energy use** in mining, complexity, unclear laws, no common standards.
-
-### Uses
-- Banking/KYC, supply chain, healthcare, government records, aviation, IoT, digital identity.
-
-### Related short notes (written)
-- **Digital signature:** created with the sender's private key, checked with public key; gives authenticity, integrity, non-repudiation. **Cloud computing:** using servers/storage/software over the internet on pay-as-you-go. **IoT:** see emerging technology topic.
+### How blockchain works (step by step)
+1. A user starts a **transaction** (e.g. A sends 1 BTC to B), signed with A's **private key**.
+2. The transaction is **broadcast** to all nodes and waits in a pool.
+3. Nodes **verify** it (signature valid? enough balance?). GfG: "each transaction is verified by the majority."
+4. Verified transactions are grouped into a **block**; a miner/validator wins the right to add it through **consensus** (PoW puzzle or PoS stake).
+5. The block gets its **hash** and stores the **previous block's hash** → it is **linked** to the chain.
+6. Every node **updates its copy** of the ledger; the transaction is now permanent.
 
 ```mermaid
 flowchart LR
-  B1["Block 1: hash A"] --> B2["Block 2: prev = A, hash B"]
-  B2 --> B3["Block 3: prev = B, hash C"]
-  B3 --> B4["Block 4 ..."]
+  T["1. Transaction requested"] --> BR["2. Broadcast to P2P nodes"]
+  BR --> V["3. Nodes verify"]
+  V --> BL["4. Put in a new block"]
+  BL --> C["5. Consensus: PoW or PoS"]
+  C --> L["6. Block linked by hash"]
+  L --> U["7. All copies updated"]
 ```
-Each block stores the hash of the block before it, so changing an old block breaks every later block.
 
-*Source (GfG): Introduction to Blockchain Technology; Blockchain – Block Hashing; Digital Signatures and Certificates — https://www.geeksforgeeks.org/ethical-hacking/blockchain-technology-introduction/ ; https://www.geeksforgeeks.org/computer-networks/blockchain-block-hashing/ ; https://www.geeksforgeeks.org/computer-networks/digital-signatures-certificates/. The Block Hashing page did not describe previous hash, nonce or mining, so those points come from the introduction page. Satoshi fact and MCQ wording are not from GfG.*
+### Consensus: Proof of Work vs Proof of Stake (GfG)
+- **Proof of Work (PoW):** miners compete to solve a hard math puzzle using computing power; first solver adds the block and gets a **block reward**. Bitcoin uses PoW with **SHA-256**.
+- **Proof of Stake (PoS):** validators **lock (stake) coins**; the chance to validate depends on **how many coins** they stake (with coin-age or random selection). Dishonest validators lose their stake (**slashing**). First idea led to **Peercoin**; **Ethereum** moved to PoS.
+
+| Point | Proof of Work | Proof of Stake |
+|---|---|---|
+| Who adds block | Miner who solves the puzzle first | Validator chosen by stake |
+| Resource used | Computing power + electricity | Locked coins |
+| Energy | Very high | Low (no puzzle) |
+| Reward | Block reward (new coins) + fees | Transaction fees |
+| 51% attack needs | 51% of **computing power** | 51% of **all coins** (very costly) |
+| Example | Bitcoin | Ethereum (after Casper/Merge), Peercoin, Nxt |
+- PoS weaknesses (GfG): rich validators get richer (centralization risk), **"nothing at stake"** problem during forks, newer technology. Variants: delegated PoS, leased PoS, masternode PoS.
+
+### Types of blockchain (GfG)
+| Type | Who can join | Example | Note |
+|---|---|---|---|
+| **Public** (permissionless) | Anyone with internet | **Bitcoin, Ethereum** | Fully decentralized, transparent, slow, high energy |
+| **Private** (permissioned) | Only authorized members of one organization | **Hyperledger, Corda** | Fast, private, but more centralized |
+| **Hybrid** | Mix: some parts public, some private | **Ripple / XRP** | Customizable, selective publicity |
+| **Consortium** (federated) | Managed by **several organizations** together | **Tendermint, Multichain** | Good for a group of banks |
+
+### Why it is secure (written favourite)
+- **Decentralised:** no single owner or server; copies on many computers → no single point of failure.
+- **Immutable:** GfG — if someone changes data, its hash changes and no longer matches the "previous hash" stored in the next block, so the change is **rejected**.
+- **51% attack** is needed to cheat: control over half the network's power (PoW) or coins (PoS) — practically impossible on a large network.
+- **Cryptography:** SHA-256 hashes and public/private keys; every transaction is digitally signed.
+- **Transparent + consensus-based:** all nodes see the same data and must agree.
+- **MCQ: "In which way can blockchain data be modified?" → it cannot be modified**; corrections are made only by **adding a new transaction/block**.
+
+#### Worked example — why tampering fails
+1. Chain: Block 1 (hash A1B2) → Block 2 (prev A1B2, hash C3D4) → Block 3 (prev C3D4).
+2. Attacker changes "A pays B 5" to "A pays B 50" in Block 1.
+3. Block 1's hash becomes, say, 9F7E — but Block 2 still says prev = A1B2. **Mismatch.**
+4. To hide it, the attacker must recompute Block 2, Block 3 … and do it **faster than the rest of the network** and on more than half of all copies. Impossible in practice → tampering detected.
+
+### Five trust attributes (GfG)
+1. **Distributed** — real-time updates on all nodes, no central control.
+2. **Secure** — permissions + cryptography.
+3. **Transparent** — anyone in the network can verify.
+4. **Consensus-based** — participants must validate transactions.
+5. **Flexible** — smart contracts adapt to business processes.
+
+### Advantages / benefits ("top 5" written)
+1. **Decentralization** — no middlemen, lower cost.
+2. **Security** — cryptography resists hacking and fraud.
+3. **Transparency** — all parties see the same data.
+4. **Efficiency** — fast settlement (minutes, not days for cross-border).
+5. **Trust** — parties who do not know each other can trade safely.
+
+### Disadvantages (GfG)
+- **Scalability** problems, **high energy use** in mining, hard to adopt (complex), **unclear regulation**, **lack of standards**.
+
+### Applications (GfG examples)
+| Area | Example |
+|---|---|
+| Banking/finance | JP Morgan, Goldman Sachs, Citigroup; **Barclays for KYC**; **Visa for B2B payments** |
+| Supply chain | **Walmart** tracks food from farm to shop; DHL/Accenture track medicine |
+| Healthcare | Pfizer manages medicine inventory |
+| Aviation | Russian airlines secure passenger data; Winding Tree with Lufthansa, Air France |
+| Government | Dubai's blockchain city plans; land records, voting, digital identity |
+| Future | DeFi, digital identity, IoT security, smart contracts |
+
+### Cryptocurrency facts (MCQ)
+- **Bitcoin** — first cryptocurrency, created by **Satoshi Nakamoto** (2008 paper).
+- **Smallest unit of Bitcoin: satoshi**; **1 BTC = 100,000,000 (10^8) satoshis** (not from GfG).
+- **Ether (ETH)** = Ethereum's coin; smallest unit **wei** (not from GfG).
+- **Not blockchain-related (MCQ): a centralised social network.** Related: peer-to-peer digital currency, P2P social network, distributed ledger.
+
+### Traditional banking vs digital banking (written, asked with blockchain)
+| Point | Traditional banking | Digital banking |
+|---|---|---|
+| Access | Visit branch, office hours | Anytime, anywhere (app, internet) |
+| Channel | Counter, paper forms, cheques | Internet/mobile banking, ATM, cards, MFS |
+| Speed | Slow, manual | Fast, real-time (e.g. NPSB, RTGS) |
+| Cost | Higher (branches, staff) | Lower per transaction |
+| Record keeping | Central ledger of the bank | Central DB; blockchain enables **P2P, no-middleman** ledgers |
+| Risk | Physical theft, paperwork errors | Cyber attack, phishing |
+(not from GfG)
+
+### Related short notes (written)
+- **Digital signature:** made with the sender's **private key**, checked with the sender's **public key**; gives **authenticity, integrity, non-repudiation** (GfG).
+- **Cloud computing:** on-demand IT resources (servers, storage, software) over the internet with **pay-as-you-go** pricing; models IaaS, PaaS, SaaS.
+- **IoT (often typed "TOT"):** everyday devices with sensors connected to the internet (smart meter, smart home) — see the emerging technology topic.
+
+### Common exam traps & quick MCQ facts
+- Bundle of transactions = **block**; chain links via **previous block's hash**.
+- Distributed ledger on P2P network = **blockchain**.
+- Blockchain data **cannot be modified** (immutable) — only appended.
+- Bitcoin hash = **SHA-256**; Bitcoin consensus = **Proof of Work**.
+- Smallest Bitcoin unit = **satoshi** (10^-8 BTC).
+- First block = **genesis block**.
+- **51% attack** = controlling majority of power/stake.
+- Public example: **Bitcoin, Ethereum**; private: **Hyperledger, Corda**; consortium: **Tendermint, Multichain**; hybrid: **Ripple**.
+- **Smart contracts** became popular with **Ethereum (2015)**.
+- **Centralised** anything is NOT blockchain.
+- PoS punishment = **slashing**; PoS uses far less energy than PoW.
+
+### How to answer the previous questions
+- **What is a block / bundle of transactions called:** "a block — a group of transactions with timestamp, own hash and previous hash."
+- **Distributed ledger on P2P network:** "Blockchain."
+- **How blockchain data can be modified:** "It cannot be modified; changes only as a new block/transaction (immutability)."
+- **Not related to blockchain:** pick the **centralised** option.
+- **Smallest unit of Bitcoin:** "satoshi."
+- **What is blockchain, how it works:** definition + 6 steps + chain ASCII diagram.
+- **Why more secure:** decentralisation, hash linking (worked tampering example), 51% rule, cryptography, consensus.
+- **5 benefits + traditional vs digital banking:** list the 5 advantages, then the banking table.
+- **Short note on blockchain / cloud / digital signature / IoT:** 4–6 lines each from the sections above.
+
+*Source (GfG): Introduction to Blockchain Technology; Types of Blockchain; Proof of Stake (PoS) in Blockchain; Blockchain – Block Hashing; Digital Signatures and Certificates — https://www.geeksforgeeks.org/ethical-hacking/blockchain-technology-introduction/ ; https://www.geeksforgeeks.org/ethical-hacking/types-of-blockchain/ ; https://www.geeksforgeeks.org/computer-networks/proof-of-stake-pos-in-blockchain/ ; https://www.geeksforgeeks.org/computer-networks/blockchain-block-hashing/ ; https://www.geeksforgeeks.org/computer-networks/digital-signatures-certificates/. The GfG "Difference between PoW and PoS" page returned 404; the PoW vs PoS table is built from the PoS page and search summary. Satoshi/wei facts, genesis block, traditional vs digital banking table and MCQ wording are not from GfG.*
 
 **Previous MCQ questions:**
 - **What does a block in a Blockchain?** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*
@@ -1414,79 +1667,168 @@ Each block stores the hash of the block before it, so changing an old block brea
 
 ## Computer System: Components, Types & Characteristics (5, 8)
 
-### What is a computer?
-- A computer is an **electronic device** that takes **input**, **processes** it using programs, gives **output** and **stores** data.
-- **Four key functions (MCQ):** **input, processing, output, storage**.
-- **Computer vs computer system (written):** a *computer* is the machine (hardware). A *computer system* is the machine **plus** software, data, users and procedures that work together. (not from GfG)
-
-### Components
-| Unit | Job | Examples |
-|---|---|---|
-| **Input unit** | Sends data into computer in binary form | Keyboard, mouse, scanner |
-| **CPU** | Brain: fetch → decode → execute → store | ALU, CU, registers |
-| **Memory unit** | Holds data and instructions | RAM, ROM |
-| **Output unit** | Shows results | Monitor, printer |
-| **Storage** | Permanent data | HDD, SSD |
-| **Bus** | Connects parts | Data, address, control bus |
-- **CPU parts:** **ALU** (calculations, logic), **Control Unit** (directs everything), **registers** (tiny fast memory).
-- Basic components asked in MCQ: "CPU, ______" → **Main memory and I/O devices**.
-
-### Factors that affect performance (3 to name)
-- **Processor speed** (GHz), **RAM size and speed**, **storage type** (SSD is faster than HDD). Also cache and GPU. (See the hardware performance topic.)
-
-### Characteristics of a computer
-| Trait | Meaning |
-|---|---|
-| Speed | Millions of calculations per second |
-| Accuracy | Very few errors |
-| Diligence | Never tired |
-| Versatility | Many kinds of tasks |
-| Storage | Holds large data |
-| Automation / multitasking | Runs many programs |
-- **IQ of a computer = 0** (MCQ and written). A computer cannot think; it only follows instructions (GIGO — garbage in, garbage out). (bank answer, not from GfG)
-
-### Types of computers
-**By size**
-| Type | Points | Examples |
-|---|---|---|
-| Supercomputer | Fastest; billions of calculations per second; costly | IBM Blue Gene, Cray XT5 |
-| Mainframe | Thousands of users; reliable | IBM Z series |
-| Minicomputer | Mid-range, hundreds of users | DEC VAX |
-| Microcomputer | Personal use | PC, laptop, tablet, smartphone |
-| Embedded | Inside a device | Microwave, car system |
-
-**By function/data**
-| Type | Data | Note |
-|---|---|---|
-| **Analog** | Continuous (voltage) | Speedometer, thermometer; less accurate |
-| **Digital** | Binary 0/1 | Most computers; accurate, fast |
-| **Hybrid** | Both | Hospital monitors |
-- Analog computers are **not better in speed**; digital ones are faster and more accurate (MCQ). Analog is sometimes better at real-time continuous simulation.
-**By purpose:** general-purpose (PC) vs special-purpose (ATM, calculator).
-**By model / other:** workstation, server. "AT computer" is a PC model class (MCQ answer: AT Computers).
-**By data handling:** batch, real-time, online processing.
-
-### Microcomputer components (written)
-- System unit (CPU, RAM, motherboard, PSU), storage, input devices, output devices, and operating system.
-
-### Digital vs analog table
-| Aspect | Analog | Digital |
-|---|---|---|
-| Data | Continuous | Discrete |
-| Speed | Slower | Faster |
-| Accuracy | Lower | Higher |
-| Memory | Limited | Large |
+### What is a computer? (start here)
+- **Simple idea:** a computer is a machine that **takes data in, works on it by following instructions, gives a result and remembers it**. Like a very fast clerk who never gets tired but cannot think on its own.
+- **GfG definition:** "an electronic apparatus that **receives data**, **processes** it per instructions, generates meaningful **results**, and **retains** information for later access. It merges **hardware and software**."
+- **Four key functions (MCQ):** **Input → Processing → Output → Storage** (IPOS cycle).
+- The word "computer" comes from "compute" = to calculate.
 
 ```mermaid
 flowchart LR
-  I["Input"] --> C["CPU: ALU + CU + Registers"]
-  C --> O["Output"]
-  C <--> M["Memory"]
-  M <--> S["Storage"]
+  I["Input: data in"] --> P["Processing: CPU"]
+  P --> O["Output: result"]
+  P <--> S["Storage: save for later"]
 ```
-Input goes to the CPU, memory feeds it, and results go to output or storage.
 
-*Source (GfG): Components of Computer; Computer: Definition, History, Types; Classification of Computers; Difference between Analog and Digital Computer — https://www.geeksforgeeks.org/computer-organization-architecture/computer-and-its-components/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/classification-of-computers/ ; https://www.geeksforgeeks.org/difference-between-analog-computer-and-digital-computer/. IQ = 0 and "computer vs computer system" are not from GfG.*
+### Computer vs computer system (written)
+| Point | Computer | Computer system |
+|---|---|---|
+| Meaning | The **machine** itself (hardware box: CPU, memory, I/O) | Machine **plus** everything that makes it useful |
+| Elements | Hardware only | **Hardware + software + data + people (users) + procedures** (+ connectivity) |
+| Can work alone? | No — without software it does nothing | Yes — a complete working unit |
+| Example | A laptop just bought with no OS | A bank teller PC with Windows, banking software, data and a trained operator |
+(not from GfG)
+
+#### Five elements of a computer system (written "elements")
+1. **Hardware** — physical parts you can touch (CPU, keyboard, monitor).
+2. **Software** — programs that tell hardware what to do (OS, MS Word).
+3. **Data** — raw facts that are processed into information.
+4. **People / liveware** — users, operators, programmers.
+5. **Procedures** — rules and manuals for using the system.
+(not from GfG)
+
+### Components of a computer (GfG)
+| Unit | Job | Examples |
+|---|---|---|
+| **Input unit** | Takes data and commands from the user and turns them into **binary**; "connection point between operator and machine" | Keyboard, mouse, joystick, scanner |
+| **CPU** | "**Brain** of the computer" — controls all operations: fetch → decode → execute → store | ALU, CU, registers |
+| **Memory unit** | Holds data and instructions while a program runs | **RAM** (temporary, random access), ROM |
+| **Output unit** | Turns binary results into human-readable form | Monitor, printer, plotter |
+| **Storage** | Keeps data permanently | HDD, SSD, pen drive |
+| **Bus** | Wires that connect the parts | Data bus, address bus, control bus |
+
+#### CPU parts (GfG)
+- **ALU (Arithmetic Logic Unit):** arithmetic (+ − × ÷) and logical comparisons (>, <, =).
+- **CU (Control Unit):** "manages and organizes all computer functions"; controls data flow between CPU, memory and peripherals; decodes instructions and sends control signals. It **does not process data itself**.
+- **Registers:** tiny, very fast storage inside the CPU; e.g. **Accumulator (ACC)** holds values used by the ALU. Others: PC (program counter), IR (instruction register), MAR, MDR (not from GfG).
+- MCQ: "CPU, ______ are the basic components" → **Main memory and I/O devices** (input/output).
+
+#### Components of a microcomputer system (written)
+| Part | Contains |
+|---|---|
+| **System unit** | Motherboard, **microprocessor** (CPU on one chip), RAM, ROM/BIOS, power supply (SMPS), expansion cards |
+| **Storage** | HDD/SSD, optical drive, USB drive |
+| **Input devices** | Keyboard, mouse, webcam, scanner |
+| **Output devices** | Monitor, printer, speakers |
+| **Communication** | NIC/Wi-Fi, modem |
+| **Software** | OS (Windows/Linux) + application programs |
+- A **microcomputer** is built around a **microprocessor** — that is what "micro" means.
+
+#### Optical input devices (asked with components)
+- **Scanner, OCR** (Optical Character Recognition), **OMR** (Optical Mark Reader — MCQ answer sheets), **Barcode reader**, **optical mouse**, webcam/digital camera. Any two is enough. (not from GfG)
+
+### Factors that affect performance (3 components)
+| Component | Why it affects speed |
+|---|---|
+| **Processor (CPU)** | Clock speed (GHz), number of **cores**, cache size → more instructions per second |
+| **RAM** | More RAM = more programs open without slow disk swapping; faster RAM (DDR4/DDR5) feeds the CPU faster |
+| **Storage** | **SSD** is many times faster than HDD for boot and file loading |
+| Also | **Cache memory**, **GPU** (graphics), **bus speed**, motherboard chipset |
+
+### Characteristics of a computer (GfG + exam list)
+| Trait | Meaning |
+|---|---|
+| **Speed** | "Millions of calculations per second" (measured in MIPS, FLOPS) |
+| **Accuracy** | Follows the program exactly; errors come from humans (**GIGO** — garbage in, garbage out) |
+| **Diligence** | Never tired or bored; same precision on the millionth task |
+| **Versatility** | Does many kinds of jobs; multitasking |
+| **Storage / memory** | Keeps huge amounts of data and recalls it instantly |
+| **Automation** | Once started, runs the program without human help |
+| **Reliability** | Works for long hours without failure |
+| **No IQ / no feelings** | Cannot think or decide on its own |
+- **IQ of a computer = 0** (MCQ and written). A computer has no intelligence of its own; it only follows instructions. (bank answer, not from GfG)
+
+### Classification of computers (GfG — 5 bases)
+
+#### 1. By size
+| Type | Points | Examples |
+|---|---|---|
+| **Supercomputer** | Most powerful; "billions or even trillions of calculations per second"; weather, nuclear research | IBM Blue Gene, Cray XT5 (Fugaku, Frontier — not from GfG) |
+| **Mainframe** | Thousands of simultaneous users; transaction processing (banks, airlines) | IBM Z Series, Unisys ClearPath |
+| **Minicomputer** | Mid-range; hundreds of users | DEC VAX |
+| **Microcomputer** | Personal; small, affordable, user-friendly | Desktop, laptop, tablet, smartphone |
+| **Embedded** | Built inside another device; one fixed function | Smart TV, washing machine, car control |
+- Order of power: **Super > Mainframe > Mini > Micro**.
+- **Types of digital computer by size and capacity (written):** answer with this table — 2 lines each + example.
+
+#### 2. By functionality / data type
+| Type | Data | Examples |
+|---|---|---|
+| **Analog** | **Continuous** quantities (voltage, current, pressure) | Speedometer, thermometer, radar |
+| **Digital** | **Discrete** binary (0/1) | PC, smartphone, server |
+| **Hybrid** | Both | Hospital ICU monitor (ECG), industrial control |
+
+#### 3. By purpose
+- **General-purpose:** flexible, run many programs — PC, laptop, workstation.
+- **Special-purpose:** "a specific, limited set of functions" — calculator, ATM, gaming console, traffic controller.
+
+#### 4. By performance
+- **Workstation:** powerful single-user computer for CAD, video editing, research.
+- **Server:** serves other computers on a network 24/7 — web, file, database, e-mail servers.
+
+#### 5. By data handling
+- **Batch processing:** jobs collected and run later with no user interaction — payroll, **bank end-of-day**, billing.
+- **Real-time:** processed immediately with strict deadlines — air traffic control, autonomous cars.
+- **Online processing:** user input processed at once over a network — e-commerce, online banking, reservations.
+
+#### By model (MCQ)
+- Old IBM PC model classes: **XT** (eXtended Technology), **AT** (Advanced Technology), PS/2. MCQ "class of computers based on model" → **AT computers** (not from GfG).
+
+### Analog vs digital computer (GfG table)
+| Aspect | Analog | Digital |
+|---|---|---|
+| Data | Continuous | Discrete (0/1) |
+| Speed | Lower | Higher |
+| Accuracy | Less | More |
+| Memory | Limited | Large |
+| Reliability | Lower | Higher |
+| Programmable | No — special purpose | Yes — general purpose |
+| Power use | High | Low |
+| Output | Voltage signals, dials | Screen display |
+| Examples | Analog clock, thermometer | Laptop, digital watch, camera |
+- **Where is analog better? (MCQ)** — Not in speed, accuracy or memory overall. Analog does **real-time processing of continuous quantities** (e.g. solving differential equations / simulations instantly) — that is its strength (GfG: "real-time processing suitable for scientific simulations and control systems").
+
+### Advantages and limits of computers
+- **Advantages:** speed, accuracy, storage, automation, communication (internet), cost saving over time.
+- **Limits:** no IQ/common sense, depends on electricity, needs correct input (GIGO), health issues (eye strain), viruses and cyber crime. (not from GfG)
+
+### Common exam traps & quick MCQ facts
+- Four functions = **input, processing, output, storage**.
+- CPU = **ALU + CU + registers**; CU **controls**, ALU **calculates**.
+- Basic components = **CPU, main memory, I/O devices**.
+- **IQ of computer = 0**; GIGO = Garbage In, Garbage Out.
+- Fastest/most powerful = **supercomputer**; banks' central servers = **mainframe**.
+- Microcomputer = built on a **microprocessor**.
+- **Hybrid** = analog + digital (ICU monitor).
+- Analog = continuous; digital = discrete.
+- ATM / calculator = **special-purpose** computers.
+- Payroll / bank end-of-day = **batch** processing.
+- Computer system elements = **hardware, software, data, people, procedures**.
+
+### How to answer the previous questions
+- **IQ of a computer:** "Zero — it has no intelligence; it only follows instructions (GIGO)."
+- **Where analog is better:** real-time processing of continuous data / simulation.
+- **Class of computers based on model:** "AT computers" (XT, AT, PS/2).
+- **CPU, ___ basic components:** "main memory and input/output devices."
+- **Four key functions:** input, processing, output, storage — draw IPOS diagram.
+- **Computer vs computer system:** use the comparison table + 5 elements.
+- **Types of digital computer by size/capacity:** super, mainframe, mini, micro (+ embedded) with features and examples.
+- **Characteristics and elements:** characteristics table + 5 elements list.
+- **Components with definitions + two optical input devices:** components table (input, CPU, memory, output, storage) + "scanner and OMR/OCR".
+- **Components of a microcomputer:** system unit, storage, input, output, communication, software table.
+- **3 components that affect performance:** CPU, RAM, storage (SSD) with one reason each.
+
+*Source (GfG): Components of Computer; Computer: Definition, History, Types; Classification of Computers; Difference between Analog and Digital Computer — https://www.geeksforgeeks.org/computer-organization-architecture/computer-and-its-components/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/classification-of-computers/ ; https://www.geeksforgeeks.org/difference-between-analog-computer-and-digital-computer/. IQ = 0, "computer vs computer system", five elements, XT/AT model classes, optical input devices list and register names other than ACC are not from GfG.*
 
 **Previous MCQ questions:**
 - **একটি কম্পিউটারের আইকিউ কত?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*

@@ -5,3 +5,6 @@ done 3 Computer History, Generations & Inventors (15, 13)
 done 4 Programming Languages & Language Translators (14, 3)
 done 5 System Software vs Application Software, OS & Utilities (11, 5)
 done 6 Internet, Web, Browsers, Search Engines & File Formats (13, 2)
+done 7 Data Center Infrastructure & Server Hardware (0, 15)
+done 8 Blockchain Technology (6, 8) | NOTE: GfG PoW vs PoS page 404
+done 9 Computer System: Components, Types & Characteristics (5, 8)
