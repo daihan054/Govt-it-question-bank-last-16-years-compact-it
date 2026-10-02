@@ -2758,68 +2758,60 @@ The sender pushes mail out with SMTP. The receiver pulls mail in with POP3 or IM
 ## TCP & UDP (Transport Layer) (7, 19)
 
 ### Role of the Transport layer
-TCP and UDP are the two main **transport layer** protocols, in both the OSI and TCP/IP models. They give **end-to-end communication between applications** using **port numbers** (16-bit). They differ in reliability, speed and use.
+TCP and UDP are the two main **transport layer** protocols, in both the OSI (Layer 4) and TCP/IP models. They give **end-to-end (process-to-process) communication between applications** using **port numbers** (16-bit, 0–65535). The network layer (IP) only takes a packet from host to host; the transport layer takes the data to the **right program** on that host.
+
+**Analogy:** IP is the address of a building; the port number is the flat number; TCP is a registered courier that needs a signature for every parcel; UDP is dropping a leaflet in the letterbox — fast, but nobody confirms it arrived.
+
+So, *"Which pair is an example of transport layer protocols?"* → **TCP and UDP** (SCTP is a third one).
 
 ### TCP – Transmission Control Protocol
-A **connection-oriented, reliable** protocol. A connection is set up before data is sent, and it guarantees ordered, accurate delivery. It adds overhead, so it is slower.
+A **connection-oriented, reliable, byte-stream** protocol. A connection is set up before data is sent, and TCP guarantees **ordered, error-free, duplicate-free** delivery. It adds overhead, so it is slower than UDP. TCP's main job is to **turn an unreliable network (IP) into a reliable one**.
 
-**TCP services**
+**TCP services (the "six functions" — GfG)**
 1. **Process-to-process communication** using 16-bit port numbers.
-2. **Stream delivery:** data is a continuous stream of bytes, cut into segments.
+2. **Stream delivery:** data is a continuous stream of bytes, grouped into **segments**, each put inside an IP packet.
 3. **Full-duplex:** both sides send at the same time.
-4. **Connection-oriented:** three phases – connection setup, data exchange, termination.
+4. **Connection-oriented:** three phases – **connection setup, data transfer, termination**.
 5. **Reliability:** checksums, acknowledgements, retransmission, sequencing, congestion control.
-6. **Multiplexing:** many connections share one link using different ports.
+6. **Multiplexing:** many logical connections share one physical link using different ports.
 
-**TCP segment header (20–60 bytes)**
+**How TCP makes the network reliable (written answer)**
+| Problem in IP | TCP mechanism |
+|---|---|
+| Lost segments | **Acknowledgement (ACK) + retransmission timer**; if no ACK before timeout, resend |
+| Out-of-order arrival | **Sequence numbers** — receiver reorders bytes |
+| Duplicate segments | Sequence numbers let the receiver discard duplicates |
+| Corrupted bits | **Checksum** (mandatory) — bad segment is dropped, then retransmitted |
+| Fast sender, slow receiver | **Flow control** with the **sliding window** (window size field) |
+| Too much traffic in the network | **Congestion control** (slow start, congestion avoidance, fast retransmit) |
+| Both sides must agree to start | **3-way handshake** |
+
+### TCP segment header (20–60 bytes)
 
 | Field | Size | Purpose |
 |---|---|---|
 | Source port | 16 bits | Sender's application |
 | Destination port | 16 bits | Receiver's application |
-| Sequence number | 32 bits | Position of the first byte in this segment |
-| Acknowledgement number | 32 bits | Next byte expected |
-| Header length (HLEN) | 4 bits | Header size in 32-bit words (5–15) |
+| Sequence number | 32 bits | Number of the first byte in this segment |
+| Acknowledgement number | 32 bits | Next byte expected from the other side |
+| Header length (HLEN) | 4 bits | Header size in 4-byte words (5–15 → 20–60 bytes) |
+| Reserved | 6 bits (older texts) | For future use |
 | Control flags | 6 bits | URG, ACK, PSH, RST, SYN, FIN |
-| Window size | 16 bits | Sender's buffer space (flow control) |
+| Window size | 16 bits | Receiver buffer space (flow control) |
 | Checksum | 16 bits | Error detection (compulsory) |
-| Urgent pointer | 16 bits | Where urgent data ends |
+| Urgent pointer | 16 bits | Where urgent data ends (valid when URG = 1) |
+| Options | 0–40 bytes | MSS, window scale, timestamps, SACK |
+
+**Flags:** URG = urgent pointer valid; ACK = ack number valid; PSH = push data to the app now; RST = reset (abort) connection; SYN = synchronize sequence numbers (open); FIN = finish (close).
+
+**Byte numbering:** every byte has a number. The first number is random (ISN). If a segment carries bytes 1001–1500, seq = 1001 and the receiver replies ack = 1501 ("I expect byte 1501 next"). This is a **cumulative ACK**: ack = N means all bytes before N arrived.
 
 ### TCP 3-way handshake (opens a connection)
-1. **SYN:** client → server. SYN flag = 1, sends its initial sequence number (e.g. `seq = 1000`).
-2. **SYN-ACK:** server → client. SYN and ACK set. Sends its own number (`seq = 5000`) and acknowledges the client (`ack = 1001`, which is client's seq + 1).
-3. **ACK:** client → server. `seq = 1001`, `ack = 5001`. The connection is now **ESTABLISHED**.
-**Why three steps?** Both sides must agree on starting sequence numbers before any data flows. **Closing** uses four steps with FIN and ACK.
+1. **SYN:** client → server. SYN flag = 1, sends its initial sequence number (ISN), e.g. `seq = 1000`. Client state: SYN-SENT.
+2. **SYN-ACK:** server → client. SYN and ACK set. Sends its own ISN (`seq = 5000`) and acknowledges the client (`ack = 1001` = client seq + 1, because SYN consumes one sequence number). Server state: SYN-RECEIVED.
+3. **ACK:** client → server. `seq = 1001`, `ack = 5001`. The connection is now **ESTABLISHED** on both sides; data can flow.
 
-### UDP – User Datagram Protocol
-A **lightweight, connectionless** protocol. It sends data and "forgets" it. No handshake, no delivery guarantee, no ordering, no retransmission, no flow or congestion control. Error checking is left to higher layers.
-**UDP header = fixed 8 bytes:** source port (16), destination port (16), length (16), checksum (16; optional in IPv4).
-- **Features:** fast, small overhead, supports broadcast and multicast.
-- **Used by:** DNS, DHCP, VoIP, streaming, RIP, NTP, online games.
-- **Disadvantages:** may lose or reorder data, no error correction, open to UDP-flood DDoS attacks.
-
-### TCP vs UDP (GfG comparison)
-
-| Point | TCP | UDP |
-|---|---|---|
-| Connection | Connection-oriented (3-way handshake) | Connectionless |
-| Delivery | Guaranteed, with ACKs | No guarantee, no ACK |
-| Ordering | In order | Not ensured |
-| Error handling | Retransmits lost packets | No retransmission |
-| Flow / congestion control | Yes | No |
-| Speed | Slower | Faster |
-| Header | 20–60 bytes (variable) | 8 bytes (fixed) |
-| Data treatment | Byte stream, needs reassembly | Independent messages |
-| Broadcast / multicast | Not supported | Supported |
-| Examples | HTTP, HTTPS, FTP, SMTP | DNS, DHCP, VoIP, streaming |
-
-**Rule of thumb:** need every byte correct → TCP. Need speed and can lose a little → UDP. A live video stream uses UDP. DNS mainly uses UDP (port 53) because a query and answer are small; it uses TCP for big answers and zone transfers.
-
-### Extra points for exams
-- Data unit: TCP = **segment**, UDP = **datagram**.
-- Sockets = IP address + port number (e.g. `192.168.1.5:80`).
-- Congestion control in TCP: slow start, congestion avoidance, fast retransmit. Flow control: sliding window.
-- Segmentation example: a client sending 4000 bytes over TCP splits it into segments (limited by MSS) each with a sequence number.
+**Why three steps?** Both sides must announce and confirm their starting sequence numbers. Two steps would not let the server know its own ISN was received; three is the minimum. It also prevents an old, delayed SYN from opening a false connection.
 
 ```mermaid
 sequenceDiagram
@@ -2832,7 +2824,140 @@ sequenceDiagram
 ```
 Three messages set up a reliable channel before any real data is sent.
 
-*Source (GfG): differences-between-tcp-and-udp, tcp-3-way-handshake-process, services-and-segment-structure-in-tcp, user-datagram-protocol-udp — https://www.geeksforgeeks.org/computer-networks/differences-between-tcp-and-udp/*
+**ASCII version for a written paper:**
+```
+ Client                                   Server
+   |  ---- SYN, seq=x ------------------->  |   (LISTEN -> SYN-RCVD)
+   |  <--- SYN+ACK, seq=y, ack=x+1 -------  |
+   |  ---- ACK, seq=x+1, ack=y+1 -------->  |
+   |        ESTABLISHED  <=====>  ESTABLISHED
+```
+"Handshaking procedure takes place in" → the **transport layer** (TCP connection setup).
+
+### TCP connection termination (GfG)
+- **Graceful release (4 steps with FIN):** 1) client sends **FIN** → FIN_WAIT_1; 2) server sends **ACK** → client FIN_WAIT_2, server CLOSE_WAIT; 3) server finishes and sends its own **FIN** → LAST_ACK; 4) client sends **ACK** → TIME_WAIT (waits 2×MSL) → CLOSED; server → CLOSED.
+- **Abrupt release:** one side sends **RST** (invalid segment, connection does not exist, resource problem).
+
+### TCP flow control and error control
+- **Flow control:** receiver advertises a **window (rwnd)**; the sender may have at most that many unacknowledged bytes in flight (**sliding window**). Window 0 = stop.
+- **Error control:** checksum + ACK + timeout retransmission. **Fast retransmit:** 3 duplicate ACKs → resend the missing segment at once without waiting for the timer.
+- If a receiver "failed to receive all segments it should acknowledge", the sender **retransmits** the unacknowledged segments; to improve reliability the hosts can **reduce the window size** (send less before waiting for an ACK).
+
+### TCP congestion control (GfG)
+TCP keeps a **congestion window (cwnd)**. Sending window = min(rwnd, cwnd). Three phases:
+
+1. **Slow start** — cwnd starts at 1 MSS and **doubles every RTT** (exponential): 1, 2, 4, 8 … until it reaches the threshold **ssthresh**. After n RTTs, cwnd = 2^n.
+2. **Congestion avoidance** — after ssthresh, cwnd grows by **1 MSS per RTT** (linear, additive increase): i, i+1, i+2 …
+3. **Congestion detection** (multiplicative decrease):
+   - **Timeout** (strong congestion): ssthresh = cwnd / 2, **cwnd = 1**, go back to slow start (TCP Tahoe behaviour).
+   - **3 duplicate ACKs** (mild congestion): ssthresh = cwnd / 2, **cwnd = ssthresh**, continue congestion avoidance (fast recovery, TCP Reno).
+
+This is called **AIMD** (Additive Increase, Multiplicative Decrease).
+
+**Worked example (congestion window):** MSS = 1 KB, ssthresh = 16 KB, start cwnd = 1 KB.
+| RTT | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| cwnd (KB) | 1 | 2 | 4 | 8 | 16 | 17 | 18 | 19 |
+At RTT 4 cwnd reaches ssthresh → linear growth. If a **timeout** happens at cwnd = 20 KB → new ssthresh = 10 KB and cwnd = 1 KB (slow start again: 1, 2, 4, 8, 10, 11 …). If instead **3 duplicate ACKs** arrive at 20 KB → ssthresh = 10, cwnd = 10, then 11, 12 …
+
+### Worked example — TCP sequence numbers with cumulative ACK
+*Client sends 4000 bytes in 500-byte segments; first sequence number 3001; after 2500 bytes are delivered, 2 segments are lost.*
+
+| Segment | Bytes (sequence range) | Seq no. | Result | Cumulative ACK sent by server |
+|---|---|---|---|---|
+| 1 | 3001–3500 | 3001 | Received | 3501 |
+| 2 | 3501–4000 | 3501 | Received | 4001 |
+| 3 | 4001–4500 | 4001 | Received | 4501 |
+| 4 | 4501–5000 | 4501 | Received | 5001 |
+| 5 | 5001–5500 | 5001 | Received (2500 bytes done) | **5501** |
+| 6 | 5501–6000 | 5501 | **Lost** | – |
+| 7 | 6001–6500 | 6001 | **Lost** | – |
+| 8 | 6501–7000 | 6501 | Received out of order (buffered) | 5501 (duplicate ACK) |
+| 6 (resent) | 5501–6000 | 5501 | Received | 6001 |
+| 7 (resent) | 6001–6500 | 6001 | Received | **7001** (covers segment 8 too) |
+
+Steps: segments = 4000 / 500 = 8; seq of segment k = 3001 + 500(k − 1); last byte = 3001 + 4000 − 1 = 7000. With cumulative ACK the server keeps saying "5501" until the gap is filled; after the retransmissions one ACK of 7001 confirms everything.
+
+### UDP – User Datagram Protocol
+A **lightweight, connectionless** protocol: "fast, connectionless, lightweight communication with no handshake, no acknowledgements, and no retransmission" (GfG). Each message (**datagram**) is independent.
+
+**UDP header = fixed 8 bytes:**
+| Field | Size | Purpose |
+|---|---|---|
+| Source port | 16 bits | Sender's port |
+| Destination port | 16 bits | Receiver's port |
+| Length | 16 bits | Header + data length (min 8) |
+| Checksum | 16 bits | Error detection — optional in IPv4, mandatory in IPv6 |
+
+- A **pseudo header** (source IP, destination IP, protocol number 17, UDP length) is used only for checksum calculation; it is never sent.
+- **Is UDP reliable? No.** Why: no ACK so no delivery guarantee, no sequence numbers so no ordering, no retransmission of lost data, checksum only detects errors (and the bad datagram is just dropped), no flow or congestion control. Reliability, if needed, must be done by the application (e.g. QUIC, TFTP's own ACKs).
+- **Advantages:** very small overhead, no connection delay, good for real-time traffic, supports **broadcast and multicast**.
+- **Used by:** DNS (53), DHCP (67/68), TFTP (69), SNMP (161/162), RIP (520), NTP (123), VoIP, live video streaming, online games.
+- **Disadvantages:** may lose, duplicate or reorder data; vulnerable to **UDP-flood DDoS** (spoofed packets to random ports; mitigate with rate limiting, firewalls, IPS).
+
+### TCP vs UDP (GfG comparison)
+
+| Point | TCP | UDP |
+|---|---|---|
+| Connection | Connection-oriented (3-way handshake) | Connectionless |
+| Delivery | Guaranteed, with ACKs | No guarantee, no ACK |
+| Ordering | In order (sequence numbers) | Not ensured |
+| Error handling | Checksum (mandatory) + retransmission | Checksum (optional in IPv4), no retransmission |
+| Flow / congestion control | Yes | No |
+| Speed | Slower | Faster |
+| Header | 20–60 bytes (variable) | 8 bytes (fixed) |
+| Data unit | Segment (byte stream) | Datagram (message) |
+| Broadcast / multicast | Not supported | Supported |
+| Protocol number in IP | 6 | 17 |
+| Examples | HTTP, HTTPS, FTP, SMTP, POP3, IMAP, SSH, Telnet | DNS, DHCP, TFTP, SNMP, RIP, NTP, VoIP, streaming |
+
+**Services using both:** DNS (UDP for normal queries, TCP for big answers/zone transfer), some games and SIP.
+
+**Rule of thumb:** need every byte correct → TCP. Need speed and can lose a little → UDP.
+- **Live video stream → UDP**: a late frame is useless, so retransmitting it is pointless; UDP has no handshake delay and no retransmission stalls, and it supports multicast. A small loss only causes a tiny glitch. (Recorded video like YouTube on-demand normally uses TCP/HTTP.)
+- **"Avoid retransmitting lost packets"** → **UDP**.
+- **"Connection-oriented reliable service for sending messages"** → **TCP**.
+
+### Extra points for exams
+- Sockets = IP address + port number (e.g. `192.168.1.5:80`); a TCP connection is identified by the 4-tuple (src IP, src port, dst IP, dst port).
+- TCP = Transmission Control Protocol (not "Transfer"). UDP = User Datagram Protocol.
+- **Purpose of routers** (asked with congestion control): connect different networks and forward packets by best path using the destination IP — see Routing topic.
+- **Cat5 vs Cat6 (asked together):** Cat5 = 100 MHz, 100 Mbps; Cat5e = 100 MHz, 1 Gbps; Cat6 = 250 MHz, 1 Gbps (10 Gbps up to ~55 m), tighter twists and less crosstalk (GfG cable table).
+- **exFAT vs FAT32 vs NTFS (same question, not from GfG):** FAT32 — max file 4 GB, max volume 2 TB (Windows format), no permissions/journal, works everywhere; exFAT — for flash drives, very large files (16 EB), no journal, light; NTFS — Windows default, journaling, permissions, encryption, compression, max file 16 TB+.
+
+### Common exam traps & quick MCQ facts
+- TCP and UDP are **transport layer** (Layer 4) protocols.
+- TCP = connection-oriented, reliable; UDP = connectionless, unreliable, fast.
+- Header: TCP 20–60 bytes; UDP fixed **8 bytes**.
+- 3-way handshake = SYN → SYN-ACK → ACK; termination = FIN/ACK (4 segments) or RST.
+- SYN consumes one sequence number → ack = ISN + 1.
+- TCP checksum is mandatory; UDP checksum is optional in IPv4.
+- IP protocol numbers: TCP = 6, UDP = 17.
+- Slow start = exponential; congestion avoidance = linear; timeout → cwnd = 1.
+- Flow control uses the **window size** field (sliding window).
+- DNS, DHCP, TFTP, SNMP, RIP, NTP use **UDP**; HTTP, FTP, SMTP, Telnet, SSH use **TCP**.
+- UDP supports multicast/broadcast; TCP does not.
+- TCP data unit = segment; UDP = datagram.
+- Cumulative ACK number = next byte expected.
+
+### How to answer the previous questions
+- **"Handshaking procedure takes place in"** → transport layer (TCP 3-way handshake).
+- **"Receiver failed to receive all segments — how to improve reliability"** → sender retransmits unacknowledged segments; reduce the window size.
+- **"কোনটি UDP use করে?"** → DNS / DHCP / TFTP / SNMP (whichever is in the options).
+- **"Pair of transport layer protocols"** → TCP and UDP.
+- **"TCP দিয়ে কী বোঝায়"** → Transmission Control Protocol.
+- **"Connection-oriented reliable service"** → TCP. **"Avoid retransmitting lost packets"** → UDP.
+- **Written: "4000 bytes, 500-byte packets, first seq 3001, 2 packets lost, cumulative ACK table"** → the sequence-number worked example.
+- **Written: "Distinguish TCP and UDP" (+ name some protocols / services)** → TCP vs UDP table + example lists.
+- **Written: "Pictorial 3-way handshake / explain each step"** → mermaid or ASCII diagram + three numbered steps with seq/ack values.
+- **Written: "What is UDP; is it reliable; why"** → UDP section + "Is UDP reliable? No" list.
+- **Written: "Six basic functions of TCP" / "functions to make a network reliable"** → six services + reliability table.
+- **Written: "Purpose of routers; how congestion control works in TCP"** → router one-liner + three phases + worked cwnd example.
+- **Written: "Live video stream — which transport protocol and why"** → UDP, with the four reasons.
+- **Written: "What is TCP, how does it work"** → definition + handshake + data transfer with seq/ack + termination.
+- **Written: "TCP vs UDP + Cat5 vs Cat6 + exFAT/FAT32/NTFS"** → the three comparison blocks.
+
+*Source (GfG): differences-between-tcp-and-udp, tcp-3-way-handshake-process, services-and-segment-structure-in-tcp, user-datagram-protocol-udp, tcp-congestion-control, tcp-connection-termination — https://www.geeksforgeeks.org/computer-networks/differences-between-tcp-and-udp/ , https://www.geeksforgeeks.org/computer-networks/tcp-3-way-handshake-process/ , https://www.geeksforgeeks.org/computer-networks/services-and-segment-structure-in-tcp/ , https://www.geeksforgeeks.org/computer-networks/user-datagram-protocol-udp/ , https://www.geeksforgeeks.org/computer-networks/tcp-congestion-control/ , https://www.geeksforgeeks.org/computer-networks/tcp-connection-termination/*
 
 **Previous MCQ questions:**
 - **Handshaking procedure takes place in ________.** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 179 (ET: N/A)]*
@@ -2867,49 +2992,136 @@ Three messages set up a reliable channel before any real data is sent.
 ## IPv6 Addressing (13, 13)
 
 ### What is IPv6 and why do we need it?
-IPv6 is the next-generation Internet Protocol. IPv4 has only 32-bit addresses (about 4.29 billion), and they are running out because so many devices (computers, phones, IoT sensors, smart-home devices) now need an address. IPv6 uses **128-bit addresses**, about **3.4 × 10³⁸ (340 undecillion)** addresses. It was designed to work alongside IPv4.
+IPv6 (Internet Protocol version 6) is the upgraded Internet Protocol. IPv4 has only **32-bit** addresses (2³² ≈ **4.29 billion**), and they are running out because so many devices (computers, phones, IoT sensors, smart-home devices) now need an address. IPv6 uses **128-bit addresses**: 2¹²⁸ ≈ **3.4 × 10³⁸ (340 undecillion)** addresses. It was designed to work alongside IPv4 during a long transition.
+
+**Analogy:** IPv4 is a city where every phone number has 8 digits and the numbers have run out; IPv6 is the same city with 39-digit numbers — enough for every grain of sand.
+
+**MCQ answer for every "how long / how many bits is an IPv6 address"** → **128 bits (16 bytes)**. IPv4 = 32 bits (4 bytes).
 
 ### Address format
-An IPv6 address is **eight groups of four hexadecimal digits**, separated by colons. Each group is 16 bits. Example: `3001:0da8:75a3:0000:0000:8a2e:0370:7334`.
-**Structure:** the first 64 bits are the **network part** and the last 64 bits are the **Interface ID (host part)**.
-- **Global routing prefix (48 bits):** identifies the network. Given by ISPs and regional registries.
-- **Subnet ID (16 bits):** used inside an organisation to make subnets.
-- **Interface/Host ID (64 bits):** identifies the device.
-Prefix notation: `/64` means the first 64 bits are the network.
+An IPv6 address is **eight groups of four hexadecimal digits**, separated by colons. Each group = 16 bits (4 hex digits × 4 bits). 8 × 16 = 128 bits.
+Example: `2001:0db8:85a3:0000:0000:8a2e:0370:7334`.
+
+**Structure of a global unicast address (GfG):**
+
+| Part | Size | Who sets it |
+|---|---|---|
+| Global routing prefix | 48 bits | ISP / regional registry |
+| Subnet ID | 16 bits | The organisation (65,536 subnets) |
+| Interface ID (host part) | 64 bits | The device (SLAAC/EUI-64, DHCPv6, manual) |
+
+The first 64 bits are the **network prefix**; prefix notation `/64` means the first 64 bits are the network (like CIDR in IPv4).
 
 ### Shortening (compression) rules
-1. Remove **leading zeros** in each group: `0001` → `1`, `0092` → `92`.
-2. Replace **one** run of consecutive all-zero groups with `::`. It can be used **only once** per address. If there are several zero runs, replace the longest one.
-Examples: `1111:2222:3333:0000:0000:1000:ffee:0001` → `1111:2222:3333::1000:ffee:1`. `1a2b:0000:0000:0000:0000:0000:0000:0002` → `1a2b::2`.
+1. Remove **leading zeros** in each group: `0001` → `1`, `0092` → `92`, `0000` → `0`.
+2. Replace **one** run of consecutive all-zero groups with `::`. It can be used **only once** per address (otherwise you cannot tell how many zeros each `::` hides). If there are several zero runs, replace the longest one.
 
-### Types of IPv6 addresses
-- **Unicast:** identifies **one interface**. A packet sent to it reaches only that interface.
-  - **Global unicast** (`2000::/3`): public Internet addresses.
-  - **Link-local** (`fe80::/10`): valid only on the local link; every IPv6 interface has one.
-  - **Unique local** (`fc00::/7`): private addresses, like IPv4 private ranges.
-  - **Loopback:** `::1`.
-- **Multicast** (`ff00::/8`): identifies a **group** of interfaces; used only as a destination. Good for streaming to many receivers at once.
-- **Anycast:** the same address is given to several devices; the packet goes to the **nearest** one.
-- **No broadcast in IPv6.** Multicast replaces it.
+**Worked examples**
+1. `1111:2222:3333:0000:0000:1000:ffee:0001` → `1111:2222:3333::1000:ffee:1`.
+2. `1a2b:0000:0000:0000:0000:0000:0000:0002` → `1a2b::2`.
+3. `2001:0db8:0000:0000:0001:0000:0000:0001` → `2001:db8::1:0:0:1` (first, equal-length run replaced; only one `::`).
+4. Expand `fe80::1` → `fe80:0000:0000:0000:0000:0000:0000:0001` (8 groups − 2 written = 6 zero groups).
+5. Loopback `0:0:0:0:0:0:0:1` → `::1`; unspecified address all zeros → `::`.
+
+**Example answer for "write an example IPv6 address"** → `2001:db8:acad:1::10/64` (2001:db8::/32 is the documentation prefix).
+
+### Types of IPv6 addresses (addressing modes)
+IPv6 has three addressing methods: **unicast, multicast, anycast**. **Broadcast is not defined in IPv6** — multicast (e.g. "all nodes" `ff02::1`) replaces it. So *"IPv6 does not support which addressing mode?"* → **broadcast**.
+
+- **Unicast:** identifies **one interface**; a packet reaches only that interface.
+  - **Global unicast** (`2000::/3`, first bits `001`): public, routable on the Internet.
+  - **Link-local** (`fe80::/10`, first bits `1111 1110 10`): valid only on the local link (one LAN segment); **routers never forward** it. Every IPv6 interface creates one automatically; used for Neighbor Discovery, routing protocol neighbours, and as the default-gateway address.
+  - **Unique local** (`fc00::/7`, in practice `fd00::/8`): private, like IPv4 10.x / 192.168.x. (The old **site-local** `fec0::/10` is deprecated.)
+  - **Loopback:** `::1`. **Unspecified:** `::`.
+  - **IPv4-mapped:** `::ffff:w.x.y.z`; IPv4-compatible `::w.x.y.z` (old).
+- **Multicast** (`ff00::/8`, first byte `ff`): identifies a **group** of interfaces; a packet goes to all members. Used only as a destination. Examples: `ff02::1` all nodes on the link, `ff02::2` all routers, `ff02::1:ffXX:XXXX` solicited-node (used by DAD/ARP replacement). The 4-bit **scope** field: 2 = link, 5 = site, 8 = organisation, e = global.
+- **Anycast:** the same address is given to several devices; the packet goes to the **nearest** one (by routing distance). Used for DNS root servers and CDNs.
+
+| Prefix (first bits) | Type | Share of space |
+|---|---|---|
+| 001 | Global unicast | 1/8 |
+| 1111 1110 10 | Link-local unicast | 1/1024 |
+| 1111 1110 11 | Site-local (deprecated) | 1/1024 |
+| 1111 1111 | Multicast | 1/256 |
+
+### Unicast vs multicast at the MAC level (the BUET 4B:… / 4C:… question)
+Addresses like `4B:30:10:21:2A:1B` and `4C:20:1B:2E:08:E7` have **6 bytes (48 bits)** — that is the size of a **MAC address**, not an IPv6 address (an IPv6 address has 8 groups of 16 bits and would never be written as six 2-digit groups). The rule for unicast/multicast is the **least significant bit (I/G bit) of the first byte**:
+- `4B` = 0100 101**1** → last bit 1 → **multicast**.
+- `4C` = 0100 110**0** → last bit 0 → **unicast**.
+- **Broadcast** would be `FF:FF:FF:FF:FF:FF` (all ones) → **neither** is broadcast. Also, IPv6 itself has no broadcast at all; IPv6 multicast maps to MAC addresses starting `33:33:` (not from GfG).
+- In IPv6 proper, the test is simpler: an address starting with `ff` is multicast; everything else (except anycast, which looks like unicast) is unicast.
 
 ### IPv6 header (fixed 40 bytes, 8 fields)
 
 | Field | Size | Purpose |
 |---|---|---|
 | Version | 4 bits | Always 6 |
-| Traffic class | 8 bits | Priority / QoS |
-| Flow label | 20 bits | Marks packets of the same flow for special handling |
-| Payload length | 16 bits | Size of payload (0–65,535 bytes) |
-| Next header | 8 bits | Says what follows (extension header or TCP/UDP) |
-| Hop limit | 8 bits | Like TTL; max routers a packet may cross |
+| Traffic class | 8 bits | Priority / QoS (like IPv4 ToS) |
+| Flow label | 20 bits | Marks packets of the same flow (real-time audio/video) for special handling |
+| Payload length | 16 bits | Size of payload after the base header (0–65,535 bytes) |
+| Next header | 8 bits | What follows (an extension header or TCP = 6 / UDP = 17) |
+| Hop limit | 8 bits | Like IPv4 TTL; decremented by each router |
 | Source address | 128 bits | Sender |
 | Destination address | 128 bits | Receiver |
 
-**Extension headers** (zero or more, in a fixed order): Hop-by-Hop Options, Routing, Fragment, Destination Options, Authentication (AH), Encapsulating Security Payload (ESP).
+4 + 8 + 20 + 16 + 8 + 8 = 64 bits (8 bytes) + 2 × 16 bytes = **40 bytes**. So *"An IPv6 basic header is fixed as"* → **40 bytes**.
 
-### Key features
-- Hexadecimal, colon notation. **Automatic address configuration** and renumbering. **No header checksum** (upper layers and the link layer check errors). **Multicast instead of broadcast.** **Prefix aggregation** makes routing simpler. **IPsec is built in.**
-- Auto-configuration: **SLAAC** (stateless: the host builds its address from the router's prefix + its own interface ID, often EUI-64 from the MAC), **DHCPv6** (stateless gives only extra info like DNS; stateful gives the full address), or manual.
+**Removed from IPv4:** header checksum, header length (IHL), fragmentation fields (moved to an extension header), options (moved to extension headers).
+
+**Extension headers** (zero or more, in a recommended order): Hop-by-Hop Options, Routing, Fragment, Destination Options, Authentication (AH), Encapsulating Security Payload (ESP).
+
+### Key features (GfG)
+- **Large address space** — 128-bit.
+- **Better header format** — fixed base header, options moved out → faster router processing.
+- **New options / extensibility** through extension headers.
+- **Traffic Class and Flow Label** for multimedia and QoS.
+- **Built-in security** — IPsec (AH and ESP) is part of the design (mandatory to implement in the original standard).
+- **No header checksum** (upper layers and the link layer check errors).
+- **Multicast and anycast instead of broadcast.**
+- **Auto-configuration** (SLAAC) and easy renumbering.
+- **Fragmentation only by the sender** (uses Path MTU Discovery); routers never fragment.
+- **No NAT needed** — end-to-end connectivity restored.
+
+### Address auto-configuration: SLAAC vs DHCPv6
+An IPv6 host can get an address three ways: **manual**, **SLAAC (stateless)**, or **DHCPv6 (stateful)**.
+
+#### SLAAC — steps in the correct order (GfG)
+1. **Create a link-local address:** prefix `fe80::/64` + a 64-bit interface ID (from **EUI-64** or random).
+2. **Duplicate Address Detection (DAD):** send a **Neighbor Solicitation (NS)** for that address. If no **Neighbor Advertisement (NA)** comes back in time, the address is unique.
+3. **Router Solicitation (RS):** the host sends RS to the all-routers multicast **`ff02::2`** (instead of waiting for the periodic advertisement).
+4. **Router Advertisement (RA):** the router replies (to `ff02::1`) with the **prefix, prefix length, default gateway** (its link-local address) and flags.
+5. **Build the global unicast address:** prefix from RA + interface ID.
+6. **DAD again** on the new global address; then use it, with the router as default gateway.
+
+Purpose of each step: link-local gives the host a way to talk on the link at all; DAD prevents two devices using one address; RS/RA find the router and the network prefix; the final address lets the host reach the Internet.
+
+```mermaid
+sequenceDiagram
+  participant H as Host
+  participant R as Router
+  H->>H: Make link-local fe80::IID and run DAD (NS)
+  H->>R: Router Solicitation to ff02::2
+  R->>H: Router Advertisement (prefix, gateway, M/O flags)
+  H->>H: Global address = prefix + IID, DAD again
+```
+SLAAC needs no DHCP server: the router gives the prefix, the host builds the rest.
+
+#### EUI-64 worked example (GfG)
+MAC `FC:99:47:75:CE:E0` → split `FC:99:47` | `75:CE:E0` → insert `FF:FE` in the middle → `FC:99:47:FF:FE:75:CE:E0` → flip the **7th bit** (U/L bit) of the first byte: `FC` = 1111 11**0**0 → 1111 11**1**0 = `FE` → interface ID **`FE99:47FF:FE75:CEE0`**. With prefix `2001:db8:1:1::/64` the address is `2001:db8:1:1:fe99:47ff:fe75:cee0`.
+
+Second example: MAC `00:1A:2B:3C:4D:5E` → `00:1A:2B:FF:FE:3C:4D:5E` → `00` = 0000 0000 → 0000 0010 = `02` → interface ID `021A:2BFF:FE3C:4D5E` → link-local `fe80::21a:2bff:fe3c:4d5e`.
+
+#### DHCPv6 — stateful vs stateless
+**DHCPv6** = Dynamic Host Configuration Protocol for IPv6 (UDP ports **546 client / 547 server**; clients use multicast `ff02::1:2` — not from GfG). GfG notes that SLAAC alone does not standardise giving DNS servers, so organisations combine SLAAC with DHCP.
+
+| Point | Stateless DHCPv6 | Stateful DHCPv6 |
+|---|---|---|
+| Who gives the address | Host makes it with **SLAAC** | **DHCPv6 server** assigns it |
+| What DHCPv6 gives | Only extra info: DNS server, domain name, NTP | Full address + DNS + other options |
+| Server keeps a record (state) of who has which address? | No | **Yes** (lease table — "stateful") |
+| RA flags | **O = 1** (Other config), M = 0 | **M = 1** (Managed) |
+| Control / logging | Less | More (good for audit) |
+| Like IPv4 | — | Similar to normal IPv4 DHCP |
 
 ### IPv4 vs IPv6 (GfG table)
 
@@ -2917,7 +3129,7 @@ Examples: `1111:2222:3333:0000:0000:1000:ffee:0001` → `1111:2222:3333::1000:ff
 |---|---|---|
 | Address size | 32 bits | 128 bits |
 | Notation | Decimal, dots (`192.168.0.1`) | Hex, colons (`2001:db8::1`) |
-| Address space | About 4.3 billion | Huge |
+| Address space | About 4.3 billion | 3.4 × 10³⁸ |
 | Configuration | Manual or DHCP | SLAAC, DHCPv6 or manual |
 | Connectivity | End-to-end broken by NAT | End-to-end restored, **no NAT needed** |
 | IPsec | Optional | Built in |
@@ -2925,27 +3137,59 @@ Examples: `1111:2222:3333:0000:0000:1000:ffee:0001` → `1111:2222:3333::1000:ff
 | Flow label | Not supported | Flow Label field |
 | Header checksum | Yes | No |
 | Communication | Unicast, broadcast, multicast | Unicast, multicast, anycast (no broadcast) |
-| Header size | Variable 20–60 bytes | Fixed 40 bytes |
+| Header size | Variable 20–60 bytes, 12+ fields | Fixed 40 bytes, 8 fields |
 | Classes | A, B, C, D, E | No classes |
+| Address resolution | ARP (broadcast) | Neighbor Discovery (ICMPv6 multicast) |
+| Loopback | 127.0.0.1 | ::1 |
 | Subnetting | VLSM | Prefix-based |
 
-**Why NAT is not needed in IPv6:** there are so many addresses that every device can have its own public address.
+### Why is IPv6 considered more secure?
+- **IPsec (AH + ESP)** was built into the protocol design → authentication, integrity and encryption at the network layer for every application.
+- The huge address space makes **random scanning** of a subnet (2⁶⁴ hosts) practically impossible.
+- **Neighbor Discovery** can be protected with SEND (Secure Neighbor Discovery) instead of spoofable ARP (not from GfG).
+- End-to-end addressing allows true end-to-end encryption without NAT breaking it.
+
+### Why is NAT not needed in IPv6?
+NAT was invented because IPv4 addresses ran out. IPv6 has so many addresses (each /64 subnet alone has 2⁶⁴ ≈ 1.8 × 10¹⁹) that **every device can have its own public, globally unique address**. Firewalls give the security, so NAT's address-saving job disappears and true end-to-end connectivity is restored.
 
 ### Advantages
-Large address space, better security (IPsec built in), efficient multicast, simpler routing through aggregation, self-configuration, better reliability.
+Large address space, better security (IPsec built in), efficient multicast, simpler routing through prefix aggregation, self-configuration, faster router processing (fixed 40-byte header), better QoS with flow label, real-time data handling.
 
 ### Disadvantages / challenges
-IPv4 and IPv6 **cannot talk to each other directly**. IPv6 cannot run on IPv4-only hardware. The migration is slow and costly. Transition methods: **dual stack** (run both), **tunneling** (IPv6 packet inside an IPv4 packet), **translation** (NAT64).
+IPv4 and IPv6 **cannot talk to each other directly** (no backward compatibility). IPv6 cannot run on IPv4-only hardware. The migration is slow and costly. Transition methods: **dual stack** (run both), **tunneling** (an IPv6 packet carried inside an IPv4 packet, or the reverse — "IPv4 encapsulated in IPv6" is also **tunneling**), **translation** (NAT64/DNS64). See the IPv4-to-IPv6 Transition topic.
 
-```mermaid
-flowchart LR
-  H["Host"] -->|"Router Advertisement (network prefix)"| R["Router"]
-  R --> H
-  H --> A["Builds its own IPv6 address (prefix + interface ID)"]
-```
-The router announces the network prefix. The host adds its own 64-bit interface ID and gets a full address without a DHCP server (SLAAC).
+### Common exam traps & quick MCQ facts
+- IPv6 = **128 bits** = 16 bytes = 8 groups × 16 bits = 32 hex digits.
+- IPv6 base header = **40 bytes** fixed, 8 fields.
+- No **broadcast** in IPv6; it has unicast, multicast, anycast.
+- `::` only **once** in an address.
+- Loopback `::1`; link-local `fe80::/10`; multicast `ff00::/8`; global unicast `2000::/3`; unique local `fc00::/7`.
+- Routers do not forward link-local packets.
+- Hop Limit in IPv6 = TTL in IPv4. Flow label = 20 bits.
+- No header checksum in IPv6. Fragmentation only at the source.
+- IPv4 inside IPv6 (or IPv6 inside IPv4) = **tunneling**.
+- ARP is replaced by **Neighbor Discovery (ICMPv6)**.
+- SLAAC uses RS (to ff02::2) and RA; DAD uses NS/NA.
+- EUI-64: insert FFFE + flip 7th bit.
+- Stateful DHCPv6 = M flag; stateless = O flag.
+- "Not an advantage of IPv6" → anything claiming backward compatibility with IPv4, a header checksum or broadcast support.
 
-*Source (GfG): what-is-ipv6, ipv6-addressing-format-and-conventions, differences-between-ipv4-and-ipv6, internet-protocol-version-6-ipv6-header — https://www.geeksforgeeks.org/computer-networks/what-is-ipv6/*
+### How to answer the previous questions
+- **"How long / how many bits is an IPv6 address" (all versions, Bangla too)** → 128 bits.
+- **"IPv6 does not support which addressing mode"** → broadcast.
+- **"IPv4 encapsulated to IPv6 is known as"** → tunneling.
+- **"IPv6 basic header is fixed as"** → 40 bytes.
+- **"Which is not an advantage of IPv6 over IPv4"** → choose the false claim (e.g. backward compatibility / direct communication with IPv4).
+- **Written: "4B:30:10:21:2A:1B, 4C:20:1B:2E:08:E7 — unicast/multicast/broadcast"** → check LSB of the first byte: 4B multicast, 4C unicast; none broadcast (broadcast = all F, and IPv6 has no broadcast).
+- **Written: "Arrange SLAAC steps"** → the 6 ordered steps with purpose.
+- **Written: "IPv4 vs IPv6 and why IPv6 is more secure"** → comparison table + security list.
+- **Written: "Bits in IPv4/IPv6; why NAT is not needed in IPv6"** → 32/128 + the NAT paragraph.
+- **Written: "What is IP address; four differences IPv4 vs IPv6"** → IP address = unique logical address of an interface; pick 4 rows of the table (size, notation, header, broadcast/IPsec).
+- **Written: "Stateful vs stateless DHCPv6" / "What is DHCPv6"** → DHCPv6 definition + table.
+- **Written: "Explain link-local and multicast address"** → address-type section (fe80::/10, not routed; ff00::/8 groups, scopes, ff02::1/::2).
+- **Written: "How many bits for IPv6, write an example"** → 128 bits; `2001:db8:acad:1::10`.
+
+*Source (GfG): what-is-ipv6, internet-protocol-version-6-ipv6, ipv6-addressing-format-and-conventions, differences-between-ipv4-and-ipv6, internet-protocol-version-6-ipv6-header, what-is-ipv6-stateless-address-autoconfiguration, ipv6-eui-64-extended-unique-identifier, link-local-address — https://www.geeksforgeeks.org/computer-networks/what-is-ipv6/ , https://www.geeksforgeeks.org/computer-networks/internet-protocol-version-6-ipv6/ , https://www.geeksforgeeks.org/computer-networks/what-is-ipv6-stateless-address-autoconfiguration/ , https://www.geeksforgeeks.org/computer-networks/ipv6-eui-64-extended-unique-identifier/*
 
 **Previous MCQ questions:**
 - **How long is an IPv6 address?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*
@@ -2980,39 +3224,133 @@ The router announces the network prefix. The host adds its own 64-bit interface 
 ## DHCP & APIPA (10, 13)
 
 ### What is DHCP?
-**DHCP (Dynamic Host Configuration Protocol)** automatically gives IP addresses and other settings (subnet mask, default gateway, DNS server) to devices. Without it, an administrator would type these settings on every device by hand. DHCP works at the **Application layer** and uses **UDP**: **port 67 for the server, port 68 for the client**.
+**DHCP (Dynamic Host Configuration Protocol)** is a **client-server** protocol that **automatically gives IP addresses and other network settings** to devices. Without it, an administrator would type these settings on every device by hand.
 
-### Components
-- **DHCP server:** holds the pool of IP addresses and hands them out.
-- **DHCP client:** any device (PC, phone, printer, IoT) that asks for settings.
-- **DHCP relay:** forwards requests and replies between clients and a server that is on a different subnet.
-- **IP address pool (scope):** the range of addresses available. Some can be **excluded or reserved** (for servers, printers).
-- **Lease:** the time an address is valid. The client must **renew** it before it expires.
-- **DHCP options:** extra parameters such as DNS servers, domain name, NTP servers.
-- **Default gateway:** lets clients reach other networks.
+DHCP hands out four main things (GfG):
+1. A unique **IP address**.
+2. The **subnet mask** (which part is network, which is host).
+3. The **default gateway** (router IP to leave the local network).
+4. The **DNS server** address (to turn names into IPs).
+Plus extras such as lease time, domain name, NTP server.
+
+So the classic MCQ *"___ is a client-server program that provides an IP address, subnet mask, IP address of a router and IP address of a name server to a computer"* → **DHCP**.
+
+- Layer: **Application layer**. Transport: **UDP**. **Port 67 = server, port 68 = client.** (Answer to *"DHCP uses UDP port ___ for sending data to the server"* → **67**.)
+- DHCP grew out of the older **BOOTP** (Bootstrap Protocol) and uses the same ports and packet format (not from GfG).
+
+**Analogy:** a hotel reception. You arrive (Discover), the receptionist offers room 205 (Offer), you say "I'll take 205" (Request), and you get the key card for 3 nights (ACK + lease). When you leave early you hand the key back (Release).
+
+### Why is a DHCP server needed? (disadvantages of manual IP)
+Problems with manual (static) IP on every PC:
+- Time-consuming on hundreds of PCs; every change (new DNS, new gateway) must be repeated everywhere.
+- **Typing mistakes** → wrong mask/gateway → no connectivity.
+- **Duplicate IP conflicts** when two people pick the same address.
+- **Address waste** — addresses of retired or travelling laptops stay "used".
+- Hard for mobile users moving between networks.
+DHCP removes all of these: central management, no duplicates, address reuse through leases. That is why *"What can greatly reduce TCP/IP configuration problems?"* → **a DHCP server**.
+
+**Benefits of a dedicated DHCP server:** one central place to manage scopes, reservations and options; reliable (not dependent on a home router); logging/audit of who got which IP; can serve many subnets through relay agents; supports failover and dynamic DNS updates; better security (snooping, filtering).
+
+### Components (GfG)
+
+| Component | Function |
+|---|---|
+| DHCP server | Manages the service, keeps the IP pool, assigns addresses and settings |
+| DHCP client | Any device (PC, mobile, printer, IoT) asking for settings |
+| DHCP relay agent | Router/switch feature that forwards DHCP broadcasts to a server in another subnet (Cisco: `ip helper-address`) |
+| IP address pool (scope) | Range of addresses available; some **excluded** or **reserved** |
+| Lease | Time an address is valid; client must renew it |
+| DHCP options | Extra parameters: DNS, domain name, NTP servers |
+| Default gateway | Router IP for reaching other networks |
+| DNS servers | Addresses that resolve names to IPs |
+
+**Reservation:** a fixed IP inside the scope tied to a device's **MAC address** — the device still uses DHCP but always gets the same IP. Used for **printers, servers, network devices** (anything others must find at a known address). So *"a reserved set of IPs in a DHCP scope is commonly assigned to"* → **printers / servers**.
+
+### Three ways DHCP allocates addresses (not from GfG)
+- **Automatic (permanent):** server gives an address forever.
+- **Dynamic:** address given for a **lease** time, then reused — the normal method.
+- **Manual (reservation/static mapping):** admin binds MAC → IP.
 
 ### The DORA process (4 messages)
-1. **Discover:** a new device broadcasts "is there a DHCP server?" It broadcasts because it does not know any server yet. Sent when the device boots or connects without a valid IP.
-2. **Offer:** a server replies with an available IP (in the `yiaddr` field) and options (mask, gateway, DNS, lease time), plus its own server ID.
-3. **Request:** the client picks one offer and asks that server to allocate it. This message also tells other servers to release their offered IPs.
-4. **Acknowledge (ACK):** the chosen server confirms and gives the full configuration. Only now can the client use the address.
+1. **Discover:** a new device **broadcasts** "is there a DHCP server?". It broadcasts because it does not know any server yet and has no IP. Source IP `0.0.0.0`, destination `255.255.255.255`, UDP 68 → 67. So *"DHCP discover message is of which type?"* → **broadcast** (client → server).
+2. **Offer:** a server replies with an available IP (in the `yiaddr` field) and options (mask, gateway, DNS, lease time), plus its own **server identifier**. Broadcast or unicast.
+3. **Request:** the client picks one offer and **broadcasts** a request naming that server. This tells the chosen server to allocate it and tells **other servers to withdraw** their offers.
+4. **Acknowledge (ACK):** the chosen server confirms and gives the full configuration. Only now does the client use the address (it may first send an ARP probe to be sure nobody else has it).
 
-### Other DHCP messages
-- **NAK:** server says the requested IP is invalid (outside scope, already used, or client moved network).
-- **Decline:** client says the offered IP is already in use (found using an ARP probe).
-- **Release:** client returns its IP before the lease ends.
-- **Inform:** a device with a static IP asks only for options like DNS.
+```mermaid
+sequenceDiagram
+  participant C as Client (no IP)
+  participant S as DHCP Server
+  C->>S: DHCPDISCOVER (broadcast, 0.0.0.0 to 255.255.255.255)
+  S->>C: DHCPOFFER (IP + mask + gateway + DNS + lease)
+  C->>S: DHCPREQUEST (broadcast: I choose this server)
+  S->>C: DHCPACK (IP is yours for the lease time)
+  Note over C: Uses IP, renews at T1 = 50 percent of lease
+```
+The four messages spell **DORA**. After the ACK the device uses the IP until the lease ends, then renews it.
 
-### Packet fields (a few important ones)
-Transaction ID (32 bits, matches requests and replies), Your IP address (`yiaddr`), Server IP address, Gateway IP address (the **relay agent's** IP), Client hardware address (MAC), Hardware length (6 for Ethernet), Server name, Options.
+**Timing diagram (ASCII) for written answers**
+```
+Client (port 68)                      Server (port 67)
+  |---- DHCPDISCOVER (bcast) -------->|   t0
+  |<--- DHCPOFFER ---------------------|   t1
+  |---- DHCPREQUEST (bcast) --------->|   t2
+  |<--- DHCPACK -----------------------|   t3  -> IP bound, lease starts
+  |        ... 50% of lease (T1) ...   |
+  |---- DHCPREQUEST (unicast renew) ->|
+  |<--- DHCPACK (lease extended) ------|
+  |        ... at shutdown ...         |
+  |---- DHCPRELEASE ----------------->|
+```
 
-### Extra features
-**Failover** (two servers share leases), **dynamic DNS updates** (A/PTR records updated automatically), **audit logging** of lease events.
+### Lease renewal (not from GfG — standard RFC 2131 timers)
+- At **T1 = 50 %** of the lease the client **unicasts** a REQUEST to the same server to renew.
+- If no answer, at **T2 = 87.5 %** it **broadcasts** a REQUEST to any server (rebinding).
+- If the lease expires without renewal, the client must stop using the IP and start DORA again.
+- Example: lease = 8 days → renew at 4 days, rebind at 7 days.
+
+### Other DHCP messages (GfG)
+- **NAK:** server says the requested IP is invalid (outside scope, already used, or client moved to another network) → client restarts DORA.
+- **Decline:** client says the offered IP is already in use (found by an ARP probe / gratuitous ARP) → server marks it unavailable.
+- **Release:** client returns its IP before the lease ends (shutdown, `ipconfig /release`).
+- **Inform:** a device with a static IP asks only for options like DNS; server answers with ACK containing options only.
+
+### Packet fields (GfG)
+
+| Field | Size | Purpose |
+|---|---|---|
+| Hardware length | 8 bits | MAC length (6 for Ethernet) |
+| Hop count | 8 bits | Number of relay hops |
+| Transaction ID | 32 bits | Matches requests and replies |
+| Number of seconds | 16 bits | Time since client started |
+| Flags | 16 bits | Ask for a broadcast reply |
+| Client IP (`ciaddr`) | 4 bytes | Client's current IP (0 if none) |
+| Your IP (`yiaddr`) | 4 bytes | IP offered/assigned by the server |
+| Server IP (`siaddr`) | 4 bytes | Server's IP |
+| Gateway IP (`giaddr`) | 4 bytes | Relay agent's IP |
+| Client hardware address | 16 bytes | Client MAC |
+| Server name | 64 bytes | Optional host name |
+| Boot file name | 128 bytes | For diskless clients |
+| Options | Variable | Mask, router, DNS, lease time, message type … |
+
+### DHCP relay — server in another subnet
+DHCP Discover is a broadcast, and **routers do not forward broadcasts**. So a router interface is configured as a **relay agent**: it catches the broadcast, puts its own IP in `giaddr`, and **unicasts** it to the DHCP server. The server uses `giaddr` to pick the right scope.
+```
+interface GigabitEthernet0/1
+ ip helper-address 10.0.0.5      ! forward DHCP broadcasts to server 10.0.0.5
+```
+
+### Windows/Linux commands (not from GfG)
+- `ipconfig /all` — show IP, DHCP server, lease times. `ipconfig /release` — give the IP back. `ipconfig /renew` — run DORA again.
+- Linux: `dhclient -r` (release), `dhclient eth0` (request).
+
+### Extra features (GfG)
+**Failover** (two servers share leases; if one fails the other continues), **dynamic DNS updates** (A/PTR records updated automatically), **audit logging** of lease events.
 
 ### Advantages and disadvantages
-- Advantages: no manual typing, no duplicate IPs, easy management, efficient use of addresses, fast setup.
-- Disadvantages: less predictable addresses, needs a DHCP server, **no built-in authentication**.
-- **Attacks:** *DHCP starvation* (flood requests with fake MACs to use up the pool) and *rogue DHCP server* (a fake server gives wrong gateway/DNS). **Defences:** DHCP snooping on switches (accept replies only from trusted ports), port security or rate limiting, IP/MAC filtering and log monitoring.
+- **Advantages:** no manual typing, no duplicate IPs, central and easy management, efficient reuse of addresses, fast setup of new devices, easy mobility.
+- **Disadvantages:** addresses can change (bad for servers), the DHCP server is a single point of failure (unless failover), **no built-in authentication**.
+- **Attacks (GfG):** *DHCP starvation* (flood requests with fake MACs to use up the pool), *rogue DHCP server* (fake server gives wrong gateway/DNS), *man-in-the-middle* through an attacker-controlled gateway, *DNS misuse* (malicious DNS option for phishing). **Defences:** DHCP snooping on switches (accept server replies only on trusted ports), port security or rate limiting, IP/MAC filtering and log monitoring.
 
 ### DHCP vs static IP
 
@@ -3022,27 +3360,63 @@ Transaction ID (32 bits, matches requests and replies), Your IP address (`yiaddr
 | Duration | Temporary (lease) | Permanent |
 | Effort | Low | High |
 | Address | Can change | Always the same |
-| Best for | Laptops, phones, general office | Servers, printers, routers |
+| Errors / conflicts | Avoided by the server | Typing mistakes and duplicates possible |
+| Best for | Laptops, phones, general office PCs | Servers, printers, routers |
 | Problems | Less predictable, needs a server | Manual errors, address waste, more admin work |
 
 ### APIPA (Automatic Private IP Addressing)
-If no DHCP server answers, Windows gives itself an address in **`169.254.0.0/16`**. Such a device can talk only to devices on the same local link, not to the Internet. Seeing `169.254.x.x` normally means "DHCP is not working". If two offices with the same DHCP range (e.g. `192.168.0.0/24`) are joined, IP conflicts appear; fix it by using different ranges.
+**APIPA** is a Windows feature: if a device **cannot get an address from a DHCP server**, it gives **itself** an address from the **link-local** block that the IETF reserved: **`169.254.0.1 – 169.254.255.254`, mask `255.255.0.0` (/16)**.
 
-### DHCP vs DNS
-DHCP gives IP settings to a device. DNS turns names into IPs. Both are Application layer services and both use UDP.
+**How it works (GfG):**
+1. Device tries to contact a DHCP server.
+2. No server answers → APIPA activates.
+3. Device picks a random address in 169.254.x.x and uses **ARP** to check nobody else has it.
+4. It can now talk to other APIPA devices **on the same local link** only — **no default gateway, no Internet**.
+5. It keeps checking for a DHCP server **every 5 minutes**.
+6. When a DHCP server appears, DHCP replaces the APIPA address.
 
-```mermaid
-sequenceDiagram
-  participant C as Client
-  participant S as DHCP Server
-  C->>S: DISCOVER (broadcast)
-  S->>C: OFFER (IP + options + lease)
-  C->>S: REQUEST (I choose this offer)
-  S->>C: ACK (IP is yours)
-```
-The four messages spell DORA. After the ACK the device uses the IP until the lease ends, then renews it.
+- **Advantages:** DHCP backup, simple peer-to-peer local communication, no manual setup, **troubleshooting signal** — seeing `169.254.x.x` means "DHCP is not working".
+- **Disadvantages:** no gateway → no Internet or other subnets, may reduce performance, only for small/local use.
+- IPv6 equivalent: the always-present link-local address `fe80::/10`.
 
-*Source (GfG): dynamic-host-configuration-protocol-dhcp, dynamic-host-configuration-protocol-dhcp-vs-static-ip-assignment — https://www.geeksforgeeks.org/computer-networks/dynamic-host-configuration-protocol-dhcp/*
+### The "two offices both using 192.168.0.0/24" problem
+Two offices each used DHCP scope `192.168.0.0/24` (254 hosts). After merging into one network there are IP conflicts and too few addresses. The most cost-effective fix is **not new hardware** but **re-addressing**: e.g. **change the subnet mask to /23 (255.255.254.0)**, giving `192.168.0.0/23` = 510 hosts in one larger scope (or give each office its own different range such as 192.168.0.0/24 and 192.168.1.0/24 with routing). Update the DHCP scope accordingly.
+
+### DHCP vs DNS — two services needed to get online by name
+DHCP gives IP settings to a device; DNS turns names into IPs. Both are Application layer services and both use UDP (DHCP 67/68, DNS 53). *"Which two services are required for a dynamic IP and Internet access using domain names?"* → **DHCP and DNS**.
+
+### Common exam traps & quick MCQ facts
+- DHCP = **Dynamic Host Configuration Protocol**.
+- DHCP uses **UDP 67 (server) / 68 (client)**; application layer.
+- DORA = Discover, Offer, Request, Acknowledge.
+- **Discover is a broadcast** (0.0.0.0 → 255.255.255.255); Request is also broadcast during first allocation.
+- Server dynamically assigning IPs in a LAN = **DHCP server**.
+- Reserved addresses in a scope → printers, servers.
+- APIPA range = **169.254.0.0/16**; means DHCP failure; no gateway.
+- Relay agent puts its IP in **giaddr**; Cisco command `ip helper-address`.
+- Lease renew at **50 %** (T1), rebind at **87.5 %** (T2).
+- DHCP has no built-in authentication → starvation / rogue server attacks → **DHCP snooping**.
+- DHCP replaced BOOTP; for IPv6 → **DHCPv6** (ports 546/547).
+- `ipconfig /release` and `/renew` control the lease on Windows.
+
+### How to answer the previous questions
+- **"Protocol that assigns/dynamically assigns IP addresses" / "DHCP is–" / "DHCP means"** → DHCP, Dynamic Host Configuration Protocol.
+- **"Client-server program that provides IP, mask, router IP, name server IP"** → DHCP.
+- **"Server to dynamically assign IPs to PCs in a LAN"** (MCQ and written) → DHCP server.
+- **"What can greatly reduce TCP/IP configuration problems"** → DHCP server.
+- **"DHCP discover message type"** → broadcast.
+- **"Reserved IPs in a DHCP scope assigned to"** → printers/servers (devices needing a fixed address).
+- **"Two offices with 192.168.0.0/24 ran out of addresses"** → change mask to /23 (or re-address one office) — the cheap fix.
+- **Written: "What is DHCP / DHCP in networking / DHCP কী"** → definition + 4 things it gives + ports.
+- **Written: "How does DHCP work" / "message flow with timing diagram"** → DORA steps + mermaid + ASCII timing diagram + lease renewal.
+- **Written: "Short notes on DHCP and SMTP"** → DHCP summary here + SMTP from the Email topic.
+- **Written: "Two services for dynamic IP and domain names"** → DHCP and DNS.
+- **Written: "DHCP server and why needed" / "benefits of a dedicated DHCP server"** → "Why needed" and "benefits" lists (IPv6 benefits → IPv6 topic).
+- **Written: "What is APIPA"** → APIPA section.
+- **Written: "DHCP uses UDP port ___ for sending data to the server"** → 67.
+- **Written: "Disadvantages of manual IP; name dynamic IP protocol; how DHCP works"** → manual-IP problems + DHCP + DORA.
+
+*Source (GfG): dynamic-host-configuration-protocol-dhcp, dynamic-host-configuration-protocol-dhcp-vs-static-ip-assignment, what-is-apipa-automatic-private-ip-addressing — https://www.geeksforgeeks.org/computer-networks/dynamic-host-configuration-protocol-dhcp/ , https://www.geeksforgeeks.org/what-is-apipa-automatic-private-ip-addressing/*
 
 **Previous MCQ questions:**
 - **Which protocol assigns IP address to the client connected in the internet?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 45 (ET: N/A)]*
