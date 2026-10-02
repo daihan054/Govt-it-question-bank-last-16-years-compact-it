@@ -1524,6 +1524,25 @@ A request climbs down the levels only as far as it must, and the fetched data is
 
 **Assembly language** is a low-level, human-readable form of a processor's machine instructions — one assembly line usually becomes one machine instruction. An **addressing mode** is the rule an instruction uses to say *where* its operand actually is.
 
+GfG definition: *"Addressing modes specify how an instruction identifies the data, or operands."* They tell the CPU whether the operand is an immediate value, a register, or something stored in memory.
+
+### Machine code, mnemonics and the assembler
+
+Think of it like this: the CPU only understands numbers (binary). Humans cannot easily remember `10001011 11000011`, so we write a short word like `MOV` instead.
+
+| Point | Machine code | Mnemonic / assembly code |
+|---|---|---|
+| Form | Binary / hex numbers (e.g. `8B C3`) | Short English-like words (e.g. `MOV AX, BX`) |
+| Who reads it | CPU directly | Humans; must be translated first |
+| Translator needed | None | **Assembler** (MASM, NASM, TASM) |
+| Readability | Very hard | Easy |
+| Error-prone | Very | Less |
+| Portability | Tied to one CPU | Also tied to one CPU family |
+
+- A **mnemonic** is the short name of an operation: `MOV`, `ADD`, `JMP`. In `START: MOV AX, BX` → `START` is the **label**, `MOV` is the **mnemonic (opcode)**, `AX, BX` are the **operands**.
+- The **assembler** converts mnemonics into machine code (opcode bytes). The reverse tool is a **disassembler**.
+- Assembly is called a **second-generation language (2GL)**; machine code is **1GL** (not from GfG).
+
 ### Basic instruction format
 
 ```
@@ -1532,6 +1551,17 @@ A request climbs down the levels only as far as it must, and the fetched data is
 START:     MOV  AX, BX     ; copy BX into AX
 ```
 The **mnemonic** (MOV, ADD, JMP...) is the operation, the **operands** are what it works on, and text after `;` is a comment ignored by the assembler.
+
+### Common rules of 8086 assembly language
+
+1. One instruction per line: `label: mnemonic destination, source ; comment`.
+2. In two-operand instructions the **first operand is the destination**, the second is the **source** (`MOV AX, BX` means AX ← BX).
+3. **Both operands cannot be memory** — `MOV [1000H], [2000H]` is illegal; go through a register.
+4. **The destination can never be an immediate value** (GfG: "destination cannot be immediate").
+5. Both operands must be the **same size** (`MOV AX, BL` is illegal: 16-bit vs 8-bit).
+6. You cannot load an immediate value straight into a segment register (`MOV DS, 1000H` is illegal; use `MOV AX,1000H` then `MOV DS,AX`) and CS cannot be a destination of MOV (not from GfG).
+7. Hex numbers end with `H`; a hex number starting with a letter needs a leading 0 (`0A5H`) (not from GfG).
+8. Labels end with a colon; comments start with `;`.
 
 ### The 8086's addressing modes
 
@@ -1554,8 +1584,50 @@ The **mnemonic** (MOV, ADD, JMP...) is the operation, the **operands** are what 
                        MOV AX, [BX+SI+4]
 9. Implied      : the operand is understood, not written at all — e.g. CLC
 10. String      : uses SI/DI automatically for string instructions — MOVSB
+11. I/O mode    : port address for IN / OUT — IN AL, 45H
+12. Relative    : jump target = IP + 8/16-bit displacement — JNZ label
 ```
 - **Square brackets always mean "the contents of"** in 8086 assembly — `MOV AX, 1234H` loads the number itself (immediate), but `MOV AX, [1234H]` loads whatever is *stored at* address 1234H (direct). Forgetting the brackets is one of the most common beginner mistakes.
+
+#### Each mode in a little more detail (GfG)
+
+| Mode | Where the operand is | Effective address (EA) | GfG examples |
+|---|---|---|---|
+| Register | In a register | none (no memory) | `MOV AX, BX`, `XOR AX, DX`, `ADD AL, BL` |
+| Immediate | Inside the instruction (8 or 16-bit data) | none | `MOV AX, 2000`, `MOV CL, 0A`, `ADD AL, 45`, `AND AX, 0000` |
+| Direct (displacement) | Memory | EA = displacement in instruction | `MOV AX, [0500]` |
+| Register indirect | Memory | EA = BX, SI or DI | `MOV AX, [DI]`, `ADD AL, [BX]` |
+| Based | Memory | EA = BX/BP + displacement | `MOV AL, [BP+0100]` |
+| Indexed | Memory | EA = SI/DI + displacement | `MOV AX, [SI+2000]`, `MOV AL, [DI+3000]` |
+| Based indexed | Memory | EA = base + index | `MOV AX, [BX+SI]` |
+| Based indexed + displacement | Memory | EA = base + index + disp | `MOV AL, [SI+BP+2000]` |
+| String | Memory via SI/DI | SI, DI auto-inc/dec using Direction Flag | `MOVSB`, `MOVSW` |
+| I/O | I/O port | port number | `IN AL, 45`, `OUT 50, AL` |
+| Relative | Code | new IP = IP + displacement | `JNZ label` |
+
+- **Physical address = Segment × 10H + Effective address** (GfG writes "Segment address + Effective address"; the segment value is shifted left by 4 bits first).
+- Base registers = **BX, BP**; index registers = **SI, DI** (GfG).
+- `[BP]`-based addressing uses the **SS** segment by default; BX/SI/DI use **DS** (not from GfG).
+
+#### Worked example — finding the physical address
+
+Given DS = 2000H, BX = 0100H, SI = 0020H. Instruction: `MOV AX, [BX+SI+05H]` (based indexed with displacement).
+
+1. EA = BX + SI + disp = 0100H + 0020H + 0005H = **0125H**.
+2. Physical address = DS × 10H + EA = 20000H + 0125H = **20125H**.
+3. AX gets the 16-bit word stored at 20125H (low byte) and 20126H (high byte).
+
+#### Worked example — direct vs immediate vs register
+
+Memory location DS:1234H contains 5678H. BX = 0009H.
+
+| Instruction | Mode | AX after |
+|---|---|---|
+| `MOV AX, 1234H` | Immediate | 1234H (the number itself) |
+| `MOV AX, [1234H]` | Direct | 5678H (what is stored there) |
+| `MOV AX, BX` | Register | 0009H |
+
+Speed order: **Register ≈ Immediate (fastest, no memory access) > Direct / Indirect > Based-indexed with displacement (most address computation)**.
 
 ### Some common 8086 instructions
 
@@ -1571,19 +1643,122 @@ The **mnemonic** (MOV, ADD, JMP...) is the operation, the **operands** are what 
 | `XCHG` | Swap two operands' values |
 | `LOOP` | Decrement CX and jump back while CX ≠ 0 |
 
+#### Instructions asked by name in exams
+
+| Instruction | What it does (simple words) | Example |
+|---|---|---|
+| **ADC** D, S | D = D + S + CF (previous carry). Used to add numbers larger than 16 bits. | `ADC DX, BX` |
+| **SBB** D, S | D = D − S − CF (subtract with borrow) | `SBB AX, CX` |
+| **CMP** D, S | Computes D − S, **does not save the result**, only sets flags (ZF, CF, SF…) | `CMP AX, BX` |
+| **JBE** label | Jump if Below or Equal (unsigned): jumps when **CF = 1 OR ZF = 1**. Same as JNA. | `JBE NEXT` |
+| **TEST** D, S | Bitwise AND, result **not stored**, only flags change | `TEST AL, 01H` (is bit 0 set?) |
+| **XCHG** D, S | Swaps contents of two registers or register and memory | `XCHG AX, BX` |
+| **PUSH** S | SP ← SP − 2, then store S at top of stack | `PUSH DX` |
+| **POP** D | Copy top of stack into D, then SP ← SP + 2 | `POP AX` |
+| **PUSHF / POPF** | Push / pop the 16-bit **flag register** on the stack | `PUSHF` |
+| **JNZ** label | Jump if Not Zero (ZF = 0) | `JNZ LOOP1` |
+| **LDS** reg, mem | Load a 32-bit far pointer: reg ← word at mem, **DS** ← word at mem+2 | `LDS SI, [2000H]` |
+| **LES** reg, mem | Same as LDS but loads **ES** | `LES DI, [3000H]` |
+| **LEA** reg, mem | Load the **effective address (offset)**, not the data | `LEA SI, ARRAY` |
+| **CLD / STD** | Clear / set Direction Flag. DF = 0 → string ops **auto-increment** SI/DI | `CLD` |
+| **CLC / STC / CMC** | Clear / set / complement the carry flag | `STC` |
+| **CLI / STI** | Disable / enable maskable interrupts (IF flag) | `CLI` |
+| **LAHF / SAHF** | Load AH from low flag byte / store AH into flags | `LAHF` |
+| **XLAT** | AL ← [BX + AL] — table lookup | `XLAT` |
+| **LOOP** label | CX ← CX − 1; jump if CX ≠ 0 | `LOOP AGAIN` |
+| **HLT / NOP** | Halt the CPU / do nothing for one instruction | `HLT` |
+
+#### Conditional jumps (GfG table)
+
+| Jump | Condition | Used after comparing |
+|---|---|---|
+| JC / JNC | CF = 1 / CF = 0 | — |
+| JZ (JE) / JNZ (JNE) | ZF = 1 / ZF = 0 | equal / not equal |
+| JA / JNBE | CF = 0 AND ZF = 0 | unsigned above |
+| JAE / JNB | CF = 0 | unsigned above or equal |
+| JB / JNAE | CF = 1 | unsigned below (not from GfG table) |
+| JBE / JNA | CF = 1 OR ZF = 1 | unsigned below or equal |
+| JG / JNLE | ZF = 0 AND SF = OF | signed greater |
+| JGE / JNL | SF = OF | signed greater or equal |
+| JL / JNGE | SF ≠ OF | signed less |
+| JLE / JNG | ZF = 1 OR SF ≠ OF | signed less or equal |
+| JCXZ | CX = 0 | — |
+| LOOPE / LOOPZ | ZF = 1 AND CX ≠ 0 | — |
+
+Memory trick: **Above/Below = unsigned**, **Greater/Less = signed**.
+
+### Code example — adding two 32-bit numbers with ADC
+
+```
+MOV AX, 0FFFFH   ; low word of number 1
+MOV DX, 0001H    ; high word of number 1      -> number 1 = 0001FFFFH
+ADD AX, 0001H    ; low words: FFFF + 1 = 0000, CF = 1
+ADC DX, 0000H    ; high words: 0001 + 0000 + CF(1) = 0002
+; result DX:AX = 0002:0000H = 00020000H
+```
+Line by line: `ADD` produces a carry out of the low word; `ADC` adds that carry into the high word. Without ADC the answer would wrongly be 00010000H.
+
+### Code example — tracing a program fragment
+
+```
+MOV AX, 0005H    ; AX = 5
+MOV BX, 0003H    ; BX = 3
+CMP AX, BX       ; 5 - 3 = 2 -> ZF = 0, CF = 0 ; AX is still 5
+JBE SKIP         ; jump only if CF=1 or ZF=1 -> NOT taken
+XCHG AX, BX      ; AX = 3, BX = 5
+SKIP: PUSH AX    ; stack top = 3
+POP CX           ; CX = 3
+```
+Final: AX = 3, BX = 5, CX = 3. The trick: always track each register and each flag after every line; CMP never changes AX.
+
+### Advantages and disadvantages of many addressing modes (GfG)
+
+- **Advantages:** instructions become more versatile (registers, memory or immediate data); register and indexed modes make loops and array processing efficient; register addressing is fastest because there is no memory access.
+- **Disadvantages:** indirect and indexed modes make program logic harder to read and maintain; large displacements add memory overhead; modes are tied to a specific CPU, so code is not portable.
+
 Choosing the right addressing mode matters for speed: immediate and register modes need no memory access and are fastest, while modes that touch memory are slower but essential for working with arrays, records and pointers.
 
 ```mermaid
 flowchart LR
-    I[Instruction] --> M{Addressing mode}
-    M --> R[Register - fastest]
-    M --> Im[Immediate - constant in instruction]
-    M --> D[Direct/Indirect - one memory access]
-    M --> C[Based/Indexed - arrays & records]
+    I["Instruction"] --> M{"Addressing mode"}
+    M --> R["Register - fastest"]
+    M --> Im["Immediate - constant in instruction"]
+    M --> D["Direct or Indirect - one memory access"]
+    M --> C["Based or Indexed - arrays and records"]
 ```
 Each mode is suited to a different kind of data: constants, registers, single variables, or structured data like arrays.
 
-*Source (GfG): Addressing modes in 8086 microprocessor — https://www.geeksforgeeks.org/computer-organization-architecture/addressing-modes-8086-microprocessor/*
+### Common exam traps & quick MCQ facts
+
+- In `START: MOV AX, BX`, **MOV is the mnemonic (opcode)**; START is a label; AX, BX are operands.
+- "EA = constant + contents of a register" → **indexed / based (displacement) addressing mode**.
+- `MOV AX, 1234H` = **immediate**; `MOV AX, [1234H]` = **direct**; `MOV AX, BX` = **register**.
+- Destination can never be immediate; memory-to-memory MOV is not allowed.
+- **CMP** = SUB without storing; **TEST** = AND without storing.
+- **JBE** jumps if CF = 1 or ZF = 1 (unsigned).
+- **ADC** adds the carry flag too; **SBB** subtracts the borrow.
+- **CLD** makes DF = 0 → SI/DI increment in string instructions; **STD** makes them decrement.
+- **LDS** loads a register and **DS**; **LES** loads a register and **ES**; **LEA** loads only the offset.
+- **PUSHF** pushes the flag register; PUSH decreases SP by 2.
+- Base registers: BX, BP. Index registers: SI, DI.
+- Physical address = segment × 16 + offset (20-bit address, 1 MB space).
+- The assembler converts mnemonics to machine code.
+
+### How to answer the previous questions
+
+- **"In START: MOV AX, BX, MOV is…"** → the mnemonic / opcode (operation code).
+- **"EA = constant + contents of register" mode** → indexed (displacement) addressing; give `MOV AX, [SI+2000]`.
+- **"Which is immediate mode in 8086?"** → the option with a constant and no brackets, e.g. `MOV AX, 1234H`.
+- **"Consider the following program fragment…"** → trace register and flag values line by line like the traced example above.
+- **Mnemonic vs machine code** → use the comparison table; mention the assembler.
+- **Direct vs immediate vs register addressing** → definitions + the AX-after table + speed order.
+- **Difference between two instructions** (e.g. `MOV AX,1234H` vs `MOV AX,[1234H]`, or `LEA` vs `MOV`, `CMP` vs `SUB`) → state what each stores and where.
+- **ADC, CMP, JBE / ADC, XCHG, POP, JNZ / LDS, PUSHF, TEST, CLD** → one row each from the "asked by name" table, plus a one-line example.
+- **Four common rules of assembly language** → pick four from the rules list (destination first, no mem-to-mem, no immediate destination, same size). For "types of hazard" → structural, data and control hazards (see the Instruction Pipelining topic).
+- **Describe addressing modes of 8086** → list all modes with EA formula and example from the big table, plus the physical address worked example.
+- **Propagation vs transmission delay** (appears in this list) → propagation delay = distance / signal speed; transmission delay = packet size / bandwidth (not from GfG; see Computer Networks note).
+
+*Source (GfG): Addressing modes in 8086 microprocessor, 8086 Instruction Set, Program execution transfer instructions in 8086, Data transfer instructions in 8086 — https://www.geeksforgeeks.org/computer-organization-architecture/addressing-modes-8086-microprocessor/, https://www.geeksforgeeks.org/electronics-engineering/8086-instruction-set/, https://www.geeksforgeeks.org/program-execution-transfer-instructions-8086-microprocessor/, https://www.geeksforgeeks.org/data-transfer-instructions-8086-microprocessor/*
 
 **Previous MCQ questions:**
 - **START:MOV AX, BX একটি assembly language instruction এখানে MOV হলো-** *[BPSC Assistant Network Engineer 2019 compact it 195 (ET: N/A)]*
@@ -1606,6 +1781,15 @@ Each mode is suited to a different kind of data: constants, registers, single va
 
 A **bus** is the shared communication pathway — wires, circuits or cables — that links the CPU, memory and I/O devices, so data does not need a separate dedicated wire between every pair of components.
 
+Real-life analogy: a bus is like a city's main road. Every building (CPU, RAM, I/O) is connected to the same road, so you do not need a private road between every pair of buildings. GfG: a bus *"minimizes the connections needed for component interaction."*
+
+### Key characteristics (GfG)
+
+- Made of physical connections: wires, PCB tracks (circuits) or cables.
+- Connects the **CPU, memory and I/O devices**.
+- Simplifies data transfer and improves efficiency.
+- Only **one device can drive (send on) a shared bus at a time**; others listen (not from GfG).
+
 ### The three system buses
 
 ```
@@ -1627,13 +1811,83 @@ Control Bus  : carries control/timing signals — read, write, interrupt
 |---|---|---|---|
 | Address | One-way (CPU → memory/IO) | Memory locations | Max. addressable memory |
 | Data | Two-way | Actual data | Data moved per cycle |
-| Control | Both | Read/write/interrupt signals | — |
+| Control | Both (GfG: bidirectional; some lines one-way) | Read/write/interrupt signals | — |
 
 Together these three form the **system bus**, the main communication path between the processor and everything else.
+
+#### 1. Address bus — in detail
+
+- GfG: it *"transports memory addresses which the processor wants to access in order to read or write data."*
+- It flows **only from the CPU outward** (to memory / I/O) → unidirectional.
+- Capacity formula: **addressable locations = 2^n**, where n = number of address lines.
+
+| Address lines (n) | 2^n | Memory (byte-addressable) | Example CPU |
+|---|---|---|---|
+| 4 | 16 | 16 bytes | (GfG example) |
+| 16 | 65,536 | 64 KB | 8085 (8-bit CPU) |
+| 20 | 1,048,576 | 1 MB | 8086 / 8088 |
+| 24 | 16,777,216 | 16 MB | 80286 |
+| 32 | 4,294,967,296 | 4 GB | 80386 / 32-bit CPUs |
+
+(CPU examples: not from GfG.)
+
+**Worked example 1.** A CPU has 20 address lines. Max memory = 2^20 = 1,048,576 bytes = **1 MB**.
+
+**Worked example 2.** We need to address 256 KB of memory. 256 KB = 2^8 × 2^10 = 2^18 → **18 address lines**.
+
+**Worked example 3.** A memory chip is 4K × 8. Address lines = log2(4096) = **12**; data lines = **8**.
+
+#### 2. Data bus — in detail
+
+- GfG: it *"transfers instructions coming from or going to the processor"* — a two-way highway.
+- Width = number of bits moved at once. **The "n-bit processor" name usually comes from the data bus / register width**: 8085 = 8-bit data bus, 8086 = 16-bit data bus, 8088 = 8-bit external data bus.
+- Wider data bus → more data per cycle → higher bandwidth.
+
+**Bandwidth formula (not from GfG):** Bus bandwidth = bus width (bytes) × clock rate × transfers per clock.
+Example: 64-bit (8-byte) bus at 100 MHz, 1 transfer per clock → 8 × 100 M = **800 MB/s**.
+
+#### 3. Control bus — in detail
+
+Typical signals (not from GfG): `RD` (memory/IO read), `WR` (write), `IO/M` (memory or I/O), `ALE` (address latch enable), `INTR` / `INTA` (interrupt request / acknowledge), `HOLD` / `HLDA` (DMA bus request / grant), `READY`, `RESET`, `CLK`.
+
+### Connecting CPU with RAM, ROM and I/O through buses
+
+```
+            +-------------------- Address Bus (one-way) ------------------+
+            |                 |                  |                        |
+       +---------+       +---------+        +---------+              +---------+
+       |   CPU   |       |   ROM   |        |   RAM   |              |   I/O   |
+       +---------+       +---------+        +---------+              +---------+
+            |                 |                  |                        |
+            +================ Data Bus (two-way) =========================+
+            |                 |                  |                        |
+            +----------- Control Bus (RD, WR, IO/M, INTR...) --------------+
+```
+How a memory read works (step by step):
+1. CPU puts the address on the **address bus**.
+2. A decoder selects the right chip (ROM, RAM or an I/O port) from the high address bits (chip select).
+3. CPU activates **RD** (and IO/M) on the **control bus**.
+4. The selected chip places the data on the **data bus**.
+5. CPU latches the data; for a write, CPU puts data on the data bus and activates **WR** instead.
+
+### Types of buses by location / role (not from GfG)
+
+| Bus | Where | Notes |
+|---|---|---|
+| Internal (local / processor) bus | Inside the CPU chip | Links ALU, registers, control unit |
+| System bus / front-side bus (FSB) | CPU ↔ memory (chipset) | Address + data + control |
+| Backside bus | CPU ↔ cache | Very fast |
+| Expansion (I/O) bus | Motherboard ↔ add-on cards | ISA, PCI, PCIe, AGP |
+| External / peripheral bus | Computer ↔ external devices | USB, SCSI, SATA, FireWire |
+
+- **Serial bus** sends one bit at a time on one line (USB, SATA, PCIe lanes); **parallel bus** sends many bits at once on many lines (old PCI, IDE/PATA, printer port).
+- **Synchronous bus** uses a common clock; **asynchronous bus** uses handshaking signals.
 
 ### USB (Universal Serial Bus)
 
 USB is the industry-standard serial bus for connecting peripherals (keyboards, storage, phones) to a computer, replacing older serial and parallel ports. It was created in 1994-96 by a group of companies including Intel, Microsoft and IBM, and is largely **self-configuring** — the user does not set IRQs or addresses manually.
+
+GfG definition: *"Universal Serial Bus (USB) is an industry standard that establishes specifications for connectors, cables, and protocols for communication, connection, and power supply."*
 
 ```
 USB 1.1 : 12 Mbps
@@ -1642,6 +1896,46 @@ USB 3.0 : 5 Gbps  (SuperSpeed)
 USB 3.1 : 10 Gbps
 ```
 
+| Version (GfG) | Year | Speed | Power |
+|---|---|---|---|
+| USB 1.x | 1996 | 1.5–12 Mbps | 5 V, 500 mA (2.5 W) |
+| USB 2.0 | 2000 | 480 Mbps | 5 V, 500–900 mA |
+| USB 3.x | 2008+ | 5–40 Gbps (USB 3.2 up to 40 Gbps per GfG) | up to 20 V, 5 A (100 W) |
+
+**Connectors (GfG):** Mini USB (old cameras), Micro USB (6.85 × 1.8 mm, phones), **USB Type-C** (reversible — plugs in either way). All versions are backward compatible.
+
+#### Components of a USB bus (block diagram)
+
+```
+                 +----------------------+
+                 |   Host computer      |
+                 |  USB Host Controller |   <- only ONE host; it controls all traffic
+                 |      Root Hub        |
+                 +----------+-----------+
+                            |
+             +--------------+--------------+
+             |                             |
+        +---------+                   +---------+
+        |  Hub    |                   | Device  |  (function: mouse)
+        +---------+                   +---------+
+         |       |
+   +--------+ +--------+
+   | Device | | Device |   (functions: keyboard, flash drive)
+   +--------+ +--------+
+   Tiered-star topology: up to 127 devices, max 5 m cable per segment
+```
+- **Host / host controller** — the master; starts every transfer and assigns addresses (not from GfG).
+- **Root hub** — built into the host; gives the first ports (not from GfG).
+- **Hub** — expands one port into many; up to 7 tiers (not from GfG).
+- **Device (function)** — the peripheral. Inside it, **endpoints** are the data channels (IN endpoints send data to the host, OUT endpoints receive from it) and **interfaces** are groups of endpoints for one function (GfG, Android USB article).
+- **Cable** — 4 wires in USB 2.0: **VBUS (+5 V), D+, D−, GND** (data is sent differentially on D+/D−) (not from GfG).
+- **Transfer types:** control, bulk, interrupt, isochronous (not from GfG).
+
+#### USB advantages and limitations (GfG)
+
+- **Advantages:** self-configuring, **hot-pluggable** (plug/unplug without reboot), standard connectors, minimal user action, supplies power to the device.
+- **Limitations:** cable length max **5 m**; **master–slave protocol** — devices cannot talk to each other directly, only via the host; complex protocol; logo licensing fees.
+
 ### Other expansion buses
 
 ```
@@ -1649,18 +1943,46 @@ PCI / PCIe : connects graphics cards and other high-speed expansion cards
              to the motherboard — PCIe uses point-to-point serial "lanes"
 SCSI       : an older bus for connecting drives and other peripherals
 ```
+- **AGP (Accelerated Graphics Port)** — a dedicated bus for the graphics card (and so the monitor) in older PCs; replaced by **PCIe x16** (not from GfG).
+- **Southbridge** controls USB, SATA, PCI and BIOS connections; **northbridge** handled CPU–RAM–graphics (GfG, North bridge vs South bridge).
 
 ```mermaid
 flowchart LR
-    CPU --Address Bus--> MEM[Memory]
-    CPU <--Data Bus--> MEM
-    CPU --Control Bus--> MEM
-    CPU --Control Bus--> IO[I/O Devices]
-    CPU <--Data Bus--> IO
+    CPU["CPU"] -->|"Address Bus"| MEM["Memory"]
+    CPU <-->|"Data Bus"| MEM
+    CPU -->|"Control Bus"| MEM
+    CPU -->|"Control Bus"| IO["I/O Devices"]
+    CPU <-->|"Data Bus"| IO
 ```
 The address bus says *where*, the data bus carries *what*, and the control bus says *when and how* — all three must act together for a single memory access to complete.
 
-*Source (GfG): What is a Computer Bus?, What is USB (Universal Serial Bus)? — https://www.geeksforgeeks.org/computer-organization-architecture/what-is-a-computer-bus/, https://www.geeksforgeeks.org/computer-networks/universal-serial-bus-usb/*
+### Common exam traps & quick MCQ facts
+
+- Address bus is **unidirectional** (CPU → memory); data bus is **bidirectional**.
+- Communication path between microprocessor and memory / physical connection between CPU, memory and other parts = **bus (system bus)**.
+- "A single communication system that transfers data between major components inside a computer" = **bus**.
+- 8086 external address bus = **20 bits** (1 MB); data bus = 16 bits.
+- 8-bit microprocessor (8085) has a **16-bit address bus** (64 KB).
+- n address lines → 2^n locations; 2^10 = 1 K, 2^20 = 1 M, 2^30 = 1 G.
+- USB = **Universal Serial Bus**; USB 2.0 = 480 Mbps; USB 3.0 = 5 Gbps.
+- USB supports up to **127 devices**, is hot-pluggable, max cable 5 m.
+- Monitor/graphics card bus: **AGP** in old PCs, **PCIe** today (display cable itself: VGA/HDMI/DisplayPort).
+- Width of data bus decides word size moved per cycle; width of address bus decides memory size.
+- Control bus carries RD, WR, interrupt, clock signals.
+
+### How to answer the previous questions
+
+- **"The address bus flows in…"** → one direction (unidirectional), from CPU to memory/I/O.
+- **"Communication path / physical connection / single communication system between microprocessor, memory and other parts"** → bus (system bus).
+- **8086 external address bus width** → 20 bits. **Address bits for an 8-bit microprocessor** → 16 bits.
+- **USB stands for** → Universal Serial Bus.
+- **Bus used to connect the monitor (graphics) to CPU** → AGP (old) / PCIe; pick AGP if offered.
+- **"Maximum three words, complete the section"** (bus fill-in) → use short answers: "address bus", "data bus", "control bus", "unidirectional", "bidirectional".
+- **Buses in a microcomputer + connection of RAM, ROM, I/O** → draw the ASCII diagram, list the three buses with the table, and give the 5 read/write steps.
+- **System bus and its types with figure** → definition + three buses (detail sections) + mermaid/ASCII figure + width formulas.
+- **Components of a USB bus with block diagram** → host controller, root hub, hubs, devices (endpoints/interfaces), 4-wire cable; draw the tiered-star diagram.
+
+*Source (GfG): What is a Computer Bus?, What is USB (Universal Serial Bus)?, Understanding USB Communication in Android Apps, Difference between North bridge and South bridge — https://www.geeksforgeeks.org/computer-organization-architecture/what-is-a-computer-bus/, https://www.geeksforgeeks.org/computer-networks/universal-serial-bus-usb/, https://www.geeksforgeeks.org/android/understanding-usb-communication-in-android-apps/, https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-north-bridge-and-south-bridge/*
 
 **Previous MCQ questions:**
 - **The address bus flow in——** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 128 (ET: N/A)]*
@@ -1682,6 +2004,8 @@ The address bus says *where*, the data bus carries *what*, and the control bus s
 
 A **microprocessor** is a programmable chip that takes input, performs arithmetic/logic operations, and produces output — it is the CPU of a general-purpose computer, built as a single integrated circuit.
 
+GfG: *"A Microprocessor is a programmable device that takes in input, performs some arithmetic and logical operations over it and produces the desired output."* In simple words, it is a digital device on one chip that can **fetch** instructions from memory, **decode** them and **execute** them. Analogy: it is the "brain" of the computer, but a brain with no hands, eyes or notebook — memory and I/O must be attached from outside.
+
 ### What a microprocessor does
 
 ```
@@ -1691,9 +2015,91 @@ A **microprocessor** is a programmable chip that takes input, performs arithmeti
 ```
 It needs *external* support chips — RAM, ROM, I/O ports — to build a working computer around it.
 
+GfG lists three basic jobs:
+1. **Arithmetic & logic operations** — add, subtract, multiply, divide, AND/OR/compare (and floating point in modern chips) using the **ALU**.
+2. **Data movement** — moving data between registers and memory locations.
+3. **Control & decision making** — the **Program Counter (PC)** holds the address of the next instruction, so the processor can jump and take decisions (branches).
+
+### Basic components (block diagram)
+
+```
+                 +-------------------------------------------+
+                 |              MICROPROCESSOR               |
+                 |                                           |
+  Address Bus <--+--[ PC / SP / Address registers ]          |
+                 |            |                              |
+   Data Bus  <-->+--[ Register array: A, B, C, ... ]         |
+                 |            |                              |
+                 |     +-------------+     +-----------+     |
+                 |     |    ALU      |<--->|  Flags    |     |
+                 |     +-------------+     +-----------+     |
+                 |            |                              |
+                 |  [ Instruction Register + Decoder ]       |
+                 |            |                              |
+ Control Bus <-->+--[ Timing & Control Unit ] <-- Clock      |
+                 +-------------------------------------------+
+```
+
+| Component | Job |
+|---|---|
+| **ALU** (Arithmetic Logic Unit) | Does all arithmetic and logic operations |
+| **Register array** | Very fast tiny storage inside the chip (accumulator, general-purpose registers) |
+| **Accumulator** | Main register that holds one operand and the ALU result (8085: register A) (not from GfG) |
+| **Program Counter (PC)** | Address of the next instruction |
+| **Stack Pointer (SP)** | Address of the top of the stack (not from GfG) |
+| **Instruction Register + Decoder** | Holds the current instruction and decodes its opcode (not from GfG) |
+| **Flag register** | Status bits: Zero, Carry, Sign, Parity, Auxiliary carry, Overflow (not from GfG) |
+| **Timing & Control Unit** | Generates control signals and synchronises everything with the clock |
+| **Buses** | Address, data and control buses connect it to memory and I/O |
+
+### Basic terms (GfG)
+
+| Term | Meaning |
+|---|---|
+| Instruction set | Group of instructions the microprocessor can execute — the interface between hardware and software |
+| Bus | Carries data, address and control information |
+| IPC | Instructions executed per clock cycle |
+| Clock speed | Operations per second, measured in MHz or GHz |
+| Bandwidth | Number of bits processed in a single instruction |
+| Word length | Number of bits the processor handles at once (8, 16, 32, 64-bit) |
+| Data types | Binary, ASCII, signed and unsigned numbers |
+
+### Evolution / generations of microprocessors (GfG)
+
+| Generation | Word size | Years | Examples |
+|---|---|---|---|
+| 1st | 4-bit | 1971–72 | **Intel 4004** (first microprocessor, 1971), Rockwell PPS-4, Intel 8008 |
+| 2nd | 8-bit | 1973+ | Intel 8008/8080/**8085**, (8088 has 8-bit external bus) |
+| 3rd | 16-bit | 1978+ | **Intel 8086**, 80286 |
+| 4th | 32-bit | 1985+ | Intel 80386, 80486 |
+| 5th | 64-bit | 1995+ | Pentium Pro onward, Core 2, i3/i5/i7 |
+
+- GfG background: transistor invented in 1947 (Bell Labs); IC in 1958 (Jack Kilby, Texas Instruments); the first microprocessor (4004) came from **Intel** (INTegrated ELectronics).
+- Clock speed examples (GfG): 8086 = 4.7–10 MHz; 80386 = 16–33 MHz; Core i7 = 2.66–3.33 GHz.
+
+### Types of microprocessors (GfG)
+
+- **CISC** — one instruction can do many low-level operations; few registers. Examples: Intel 386/486, Pentium, Motorola 68000.
+- **RISC** — simple instructions, usually one clock cycle each, heavy pipelining, many registers. Examples: IBM RS6000, DEC Alpha, ARM.
+- **EPIC** — the compiler marks parallel instructions; instructions are packed in 128-bit bundles. Example: IA-64 (Itanium).
+- Others (not from GfG): **DSP** (digital signal processor), **ASIC** (application-specific), **co-processor** (e.g. 8087 maths co-processor).
+
+See the "RISC vs CISC Architecture" topic for the full comparison table.
+
+### How the invention of the microprocessor advanced ICT
+
+- Put a whole CPU on one cheap chip → **personal computers** became possible (Apple II, IBM PC) and computers moved from labs into homes and offices.
+- Huge fall in **size, cost and power**, and huge rise in speed (MHz → GHz, 4-bit → 64-bit).
+- Enabled **mobile phones, laptops, tablets, smart cards, ATMs**, digital switches in telecom, routers and modems (GfG applications: telecommunications).
+- Enabled the **Internet and networking** devices, digital banking, e-governance, multimedia.
+- **Embedded systems**: washing machines, microwave ovens, cars' ECUs, medical devices, industrial automation (GfG applications).
+- Basis of IoT, AI accelerators and cloud servers today (not from GfG).
+
 ### Microprocessor vs Microcontroller
 
 A **microcontroller** packs a processor core *together with* memory (RAM/ROM) and I/O ports on the *same* chip, purpose-built for one embedded control job rather than general computing.
+
+GfG: a microcontroller is *"a small computer on a single integrated circuit that is designed to control specific tasks"* — CPU + ROM/RAM + I/O ports + **timers** all on one chip.
 
 | Point | Microprocessor | Microcontroller |
 |---|---|---|
@@ -1705,22 +2111,76 @@ A **microcontroller** packs a processor core *together with* memory (RAM/ROM) an
 | Used in | Desktops, laptops, servers | Washing machines, cars, medical devices, IoT |
 | Examples | Intel Core, AMD Ryzen | Arduino (AVR), PIC, 8051 |
 
+#### Hardware-related differences (GfG table)
+
+| Aspect | Microprocessor | Microcontroller |
+|---|---|---|
+| Integration | CPU + external support chips | Highly integrated single chip |
+| Memory | External RAM/ROM needed | On-chip ROM/RAM |
+| I/O ports | Few | Many on-board ports |
+| Peripherals (timers, ADC, serial) | External | Built-in |
+| Clock speed | Typically > 1 GHz | Typically < 100 MHz |
+| Processing power | High | Lower |
+| Power consumption | High | Low (good for battery devices) |
+| Size of system | Larger | Small, compact |
+| System cost | High | Low |
+| Instruction set | More flexible / complex | Fixed, simple (often bit-manipulation instructions) |
+| Flexibility | Designer chooses amount of RAM/ROM/I/O | Fixed by the chip |
+
 - A microprocessor is chosen when the job needs real computing power and flexibility (a full OS, many programs). A microcontroller is chosen when the job is fixed and small (read a sensor, control a motor) and every extra cent and milliwatt matters.
+- GfG note: modern **SoC (System-on-Chip)** devices (phone chips) blur the line — many parts on one chip but still called processors.
+
+#### Components of a microcontroller (e.g. 8051) (not from GfG)
+
+```
+8-bit CPU + 4 KB ROM + 128 bytes RAM + 4 I/O ports (32 pins)
++ 2 timers/counters + 1 serial port (UART) + interrupt controller + oscillator
+```
 
 ```mermaid
 flowchart TD
-    subgraph Microprocessor
-    CPU1[CPU only]
+    subgraph MP["Microprocessor"]
+    CPU1["CPU only"]
     end
-    subgraph Microcontroller
-    CPU2[CPU] --- RAM2[RAM]
-    CPU2 --- ROM2[ROM]
-    CPU2 --- IO2[I/O ports]
+    subgraph MC["Microcontroller"]
+    CPU2["CPU"] --- RAM2["RAM"]
+    CPU2 --- ROM2["ROM"]
+    CPU2 --- IO2["I/O ports"]
+    CPU2 --- TM2["Timers"]
     end
 ```
 The microprocessor needs everything else wired in separately; the microcontroller already has it built in — the core trade-off between flexibility and integration.
 
-*Source (GfG): What's difference between Microcontroller (µC) and Microprocessor (µP)? — https://www.geeksforgeeks.org/electronics-engineering/whats-difference-between-microcontoller-%c2%b5c-and-microprocessor-%c2%b5p/*
+### Advantages and disadvantages
+
+| | Microprocessor | Microcontroller |
+|---|---|---|
+| Advantages | High speed, powerful, flexible, runs full OS and many programs | Cheap, low power, small, self-contained, reliable for one job |
+| Disadvantages | Needs many external chips, costly, more power and heat | Limited memory and speed, hard to upgrade, not general purpose |
+
+### Common exam traps & quick MCQ facts
+
+- "A hardware device capable of executing a sequence of instructions" = **microprocessor** (processor/CPU).
+- First microprocessor: **Intel 4004 (1971), 4-bit**.
+- 8085 = 8-bit; 8086 = 16-bit; 80386 = 32-bit.
+- Microcontroller = CPU + memory + I/O + timers on **one chip**.
+- Microcontroller → usually **Harvard** architecture; microprocessor → usually **Von Neumann**.
+- PC holds the address of the **next** instruction.
+- Word length = bits processed at once.
+- Clock speed unit = Hz (MHz/GHz); IPC = instructions per cycle.
+- 8051, PIC, AVR (Arduino) = microcontrollers; Intel Core, AMD Ryzen = microprocessors.
+- EPIC = Explicitly Parallel Instruction Computing (IA-64).
+
+### How to answer the previous questions
+
+- **"Hardware device capable of executing a sequence of instructions"** → microprocessor.
+- **What is a microprocessor / its work at a glance** → GfG definition + fetch-decode-execute + the three basic jobs (ALU, data movement, control).
+- **Basic components of a microprocessor** → block diagram + component table (ALU, registers, PC, SP, IR/decoder, flags, timing & control, buses).
+- **Microprocessor and ICT progress** → definition + "How the invention advanced ICT" bullets (PC revolution, mobile, internet, embedded systems).
+- **What is a microcontroller; µP vs µC (2 differences / hardware differences)** → definition + both comparison tables (memory on-chip, I/O ports, peripherals, power, cost, architecture).
+- **RISC vs CISC (asked together)** → short types list here + full table in "RISC vs CISC Architecture" topic.
+
+*Source (GfG): What's difference between Microcontroller (µC) and Microprocessor (µP)?, Introduction of Microprocessor, Evolution of Microprocessors — https://www.geeksforgeeks.org/electronics-engineering/whats-difference-between-microcontoller-%c2%b5c-and-microprocessor-%c2%b5p/, https://www.geeksforgeeks.org/electronics-engineering/introduction-of-microprocessor/, https://www.geeksforgeeks.org/computer-organization-architecture/evolution-of-microprocessors/*
 
 **Previous MCQ questions:**
 - **A hardware device that is capable of executing a sequence of instructions is known as:** *[BREB Assistant Junior Engineer (IT) 2019 compact it 217 (ET: N/A)]*
