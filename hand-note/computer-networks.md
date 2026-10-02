@@ -72,6 +72,8 @@ Source: `all-previous-year-answer/written-answers/computer-networks.md` and `all
 ### What is subnetting?
 Subnetting means dividing one large IP network into smaller logical networks called **subnets**. Each subnet behaves like a separate network. Devices inside one subnet talk directly. Devices in different subnets need a **router**.
 
+**Real-life analogy:** a big apartment building has one street address (the network). Inside, each flat has its own number (the subnet), and each room in a flat is a host. The postman (router) uses the building address first and the flat number next.
+
 ### Why do we need it?
 Take a company with a Class C block `192.168.1.0/24` (256 addresses) and three departments.
 - **Without subnetting:** all departments sit in one flat network. Only about 80 of the 256 addresses are really used, so many are wasted. Every broadcast reaches every device. Any department can reach any other department.
@@ -87,8 +89,25 @@ Take a company with a Class C block `192.168.1.0/24` (256 addresses) and three d
 - An IPv4 address has **32 bits**, written as four octets (example `192.168.1.1`). It has a **network part** and a **host part**.
 - Classful split: Class A = 8 network bits / 24 host bits, Class B = 16 / 16, Class C = 24 / 8.
 - A **subnet mask** is a 32-bit number. Its **1s mark the network part** and its **0s mark the host part**. Default masks: Class A `255.0.0.0`, Class B `255.255.0.0`, Class C `255.255.255.0`.
+- The 1s in a mask are always **contiguous** (all 1s first, then all 0s). So a valid mask octet can only be one of: `0, 128, 192, 224, 240, 248, 252, 254, 255`.
 - **CIDR notation** writes the mask as `/n`, where n is the number of network bits. `/24` = `255.255.255.0`. This is shorter and it ignores classes.
 - **Finding the network address:** do a bitwise **AND** between the IP address and the mask. Example: `200.1.2.20` AND `255.255.255.192` = `200.1.2.0`.
+- **Wildcard mask** = `255.255.255.255 − subnet mask` (the mask inverted). `/29` mask `255.255.255.248` → wildcard `0.0.0.7`. Used in Cisco ACLs and OSPF.
+
+### Mask octet values (memorize)
+
+| Bits set in octet | Binary | Decimal | Block size in that octet |
+|---|---|---|---|
+| 1 | 10000000 | 128 | 128 |
+| 2 | 11000000 | 192 | 64 |
+| 3 | 11100000 | 224 | 32 |
+| 4 | 11110000 | 240 | 16 |
+| 5 | 11111000 | 248 | 8 |
+| 6 | 11111100 | 252 | 4 |
+| 7 | 11111110 | 254 | 2 |
+| 8 | 11111111 | 255 | 1 |
+
+So `/20` = 8+8+4 → `255.255.240.0`; `/22` = `255.255.252.0`; `/23` = `255.255.254.0`; `/19` = `255.255.224.0`; `/27` = `255.255.255.224`.
 
 ### How subnetting works (step by step)
 Take a host bit or bits and use them as **subnet bits**. The network bits stay the same.
@@ -97,14 +116,31 @@ Example: Class C network `193.1.2.0`, we want 2 subnets. Borrow 1 host bit.
 - Subnet 2 (bit = 1): `193.1.2.128` to `193.1.2.255`. Network ID `193.1.2.128`, broadcast `193.1.2.255`, usable hosts 126.
 - Mask for both: `255.255.255.128` (`/25`).
 
+```
+IP  : 193.1.2.  1 | 0000000      <- 1 borrowed subnet bit, 7 host bits
+          network | sub | host
+Mask: 11111111.11111111.11111111.1 0000000  = /25
+```
+
 ### Formulas
-- Number of subnets = `2^n` (n = borrowed bits). 2 subnets need 1 bit, 4 need 2 bits, 8 need 3 bits.
-- Usable hosts per subnet = `2^h − 2` (h = host bits left). We remove the **network address** (all host bits 0) and the **broadcast address** (all host bits 1).
+
+| Quantity | Formula | Symbols |
+|---|---|---|
+| Number of subnets | `2^s` | s = borrowed (subnet) bits = new prefix − default prefix |
+| Total addresses per subnet (block size) | `2^h` | h = host bits = 32 − prefix |
+| Usable hosts per subnet | `2^h − 2` | minus network address and broadcast address |
+| Block size in the "interesting" octet | `256 − mask octet` | e.g. mask .224 → 32 |
+| Network ID (GfG equation) | `floor(host octet ÷ block) × block` | done in the interesting octet |
+| Broadcast | `network + block − 1` (or next network − 1) | |
+
+- 2 subnets need 1 bit, 4 need 2 bits, 8 need 3 bits, 10–16 need 4 bits, 17–32 need 5 bits.
+- We remove the **network address** (all host bits 0) and the **broadcast address** (all host bits 1).
 - More subnets means fewer hosts per subnet. Splitting `/24` (254 hosts) into two `/25` gives 126 + 126 = 252 usable hosts, because two more addresses are lost.
+- Exception: `/31` (point-to-point, RFC 3021) uses both addresses and `/32` is a single host route (not from GfG).
 
 ### Quick reference table
 
-| Mask | CIDR | Subnets | Usable hosts | Block size |
+| Mask | CIDR | Subnets (from a /24) | Usable hosts | Block size |
 |---|---|---|---|---|
 | 255.255.255.0 | /24 | 1 | 254 | 256 |
 | 255.255.255.128 | /25 | 2 | 126 | 128 |
@@ -114,27 +150,68 @@ Example: Class C network `193.1.2.0`, we want 2 subnets. Borrow 1 host bit.
 | 255.255.255.248 | /29 | 32 | 6 | 8 |
 | 255.255.255.252 | /30 | 64 | 2 | 4 |
 
+Bigger blocks (third octet):
+
+| CIDR | Mask | Total addresses | Usable hosts |
+|---|---|---|---|
+| /16 | 255.255.0.0 | 65,536 | 65,534 |
+| /19 | 255.255.224.0 | 8,192 | 8,190 |
+| /20 | 255.255.240.0 | 4,096 | 4,094 |
+| /21 | 255.255.248.0 | 2,048 | 2,046 |
+| /22 | 255.255.252.0 | 1,024 | 1,022 |
+| /23 | 255.255.254.0 | 512 | 510 |
+
 ### Exam recipe for "find network, broadcast and hosts"
 1. Find host bits: `32 − prefix`.
-2. Block size = `2^host bits` (or `256 − mask octet`).
-3. List the multiples of the block size. The network address is the multiple at or just below the given IP.
-4. Broadcast = next network − 1. Usable range = network + 1 to broadcast − 1.
+2. Block size = `2^host bits` (or `256 − mask octet`). Find the **interesting octet** (the octet where the mask is not 255 and not 0).
+3. List the multiples of the block size in that octet. The network address is the multiple at or just below the given IP. Octets after it become 0.
+4. Broadcast = next network − 1 (octets after the interesting one become 255). Usable range = network + 1 to broadcast − 1.
 Example: `192.168.1.50/28` → block 16 → network `192.168.1.48`, broadcast `192.168.1.63`, hosts `.49` to `.62` (14 hosts).
+
+**More GfG classless examples (equation method):**
+
+| Given | Calculation | Network | Broadcast | First host | Last host |
+|---|---|---|---|---|---|
+| 192.168.1.65/28 | 65 ÷ 16 = 4.06 → 4 × 16 = 64 | .64 | .79 | .65 | .78 |
+| 192.168.20.166/25 | 166 ÷ 128 = 1.29 → 128 | .128 | .255 | .129 | .254 |
+| 192.168.30.14/29 | 14 ÷ 8 = 1.75 → 8 | .8 | .15 | .9 | .14 |
+| 192.168.20.86/30 | 86 ÷ 4 = 21.5 → 84 | .84 | .87 | .85 | .86 |
+
+GfG also does a classful-B example: `172.16.0.0/25` → subnets `2^(25−16) = 512`, hosts `2^(32−25) − 2 = 126`. First subnet: `172.16.0.0`, hosts `.1`–`.126`, broadcast `172.16.0.127`.
 
 Worked examples from GfG for host counting:
 - `9.1.5.31` is Class A. Mask `255.0.0.0`. AND gives network `9.0.0.0`. Host bits 24, so usable hosts `2^24 − 2 = 16,777,214`. Broadcast `9.255.255.255`.
 - `201.20.30.40` is Class C. Mask `255.255.255.0`. Network `201.20.30.0`. Hosts `2^8 − 2 = 254`. Broadcast `201.20.30.255`.
 
-### Advantages of subnetting
-- **Better security:** departments are isolated (HR data is hidden from Sales).
-- **Less broadcast traffic** and better performance. Important subnets (like video conferencing) can get priority.
-- **Easier management:** small networks are simpler to monitor and fix.
-- **Efficient use** of IP addresses.
+### Worked example A — interesting octet is the 3rd octet
+**`172.16.128.123/22`**
+1. Host bits = 32 − 22 = 10 → total `2^10 = 1024`, usable **1022**.
+2. Mask: 8+8+6 → `255.255.252.0`. Interesting octet = 3rd, block = 256 − 252 = **4**.
+3. Multiples of 4 in 3rd octet: …124, **128**, 132… → network `172.16.128.0`.
+4. Broadcast = next network (`172.16.132.0`) − 1 = `172.16.131.255`.
+5. Usable: `172.16.128.1` – `172.16.131.254`.
 
-### Disadvantages
-- Two addresses are lost in every subnet (network and broadcast).
-- More equipment (routers, switches) means more cost.
-- Planning, documentation and routing become more complex.
+### Worked example B — divide into equal subnets
+**`10.10.0.0/16` into 8 equal subnets; find mask and the 3rd subnet's first/last host.**
+1. 8 = `2^3` → borrow 3 bits → new prefix `/19` → mask `255.255.224.0`.
+2. Block in 3rd octet = 256 − 224 = 32. Subnets: `10.10.0.0`, `10.10.32.0`, **`10.10.64.0`**, `10.10.96.0`, … `10.10.224.0`.
+3. 3rd subnet: network `10.10.64.0`, first host `10.10.64.1`, last host `10.10.95.254`, broadcast `10.10.95.255`. Each subnet has 8,190 usable hosts.
+
+### Worked example C — "requirement" questions (choose the mask)
+- **"Class C into max 14 subnets, each up to 14 hosts"** → need 4 subnet bits (16 subnets) and 4 host bits (`2^4 − 2 = 14`). Mask `255.255.255.240` (/28).
+- **"5 subnets, each at least 16 hosts" (classful)** → 3 bits give 8 subnets; 5 host bits give 30 hosts (4 host bits give only 14). Mask `255.255.255.224` (/27).
+- **"200 hosts"** → `2^8 − 2 = 254 ≥ 200`, `2^7 − 2 = 126` is too small → `/24`, `255.255.255.0`.
+- **"254 usable hosts"** → `/24`, `255.255.255.0`.
+- **"LANs with 5 to 26 hosts"** → biggest is 26 → need 5 host bits (30) → `255.255.255.224`.
+- **"Class A, 20 subnets, 260 hosts each; can 255.255.255.0 be used?"** → `/24` gives only 254 hosts < 260 → **No**. Use `/23` (`255.255.254.0`, 510 hosts; still gives `2^15` subnets).
+
+### Worked example D — classful "subnets and hosts" (borrowed from the default)
+- **`172.16.0.0/19`** (Class B, default /16): subnet bits = 3 → **8 subnets**; host bits = 13 → **8,190 hosts** each.
+- **`172.20.0.0/27`** (Class B): subnet bits = 11 → **2,048 subnets**; host bits = 5 → **30 hosts**.
+- **Class B with mask `255.255.248.0`**: host bits = 11 → **2,046 hosts**; subnet bits 5 → 32 subnets.
+- **`255.255.240.0` on Class B**: 4 subnet bits → 16 subnets, 12 host bits → 4,094 hosts.
+- **`255.224.0.0`**: first octet 255 only → **Class A** mask with 3 extra bits → **8 subnets** (`2^21 − 2` hosts each).
+- **`200.10.10.10/20`**: total addresses = `2^(32−20) = 4,096`.
 
 ### VLSM (Variable Length Subnet Mask)
 **Problem with fixed-length subnetting (FLSM):** all subnets have the same size. If one department needs 10 addresses and another needs 50, both get 254. A lot is wasted.
@@ -156,10 +233,22 @@ Worked examples from GfG for host counting:
 
 `/28` could also hold 5 hosts, but `/29` wastes less. With VLSM only 222 usable addresses are used. FLSM would give 254 × 4 = 1,016 addresses, so VLSM saves about 78%.
 
-**VLSM advantages:** efficient use of IPs, flexible design, easy growth, less broadcast, very important for public IPs.
-**VLSM disadvantages:** needs careful planning and skill, more configuration and documentation, risk of IP conflicts if done wrongly, old hardware or protocols may not support it, needs trained staff.
+**VLSM example 2 (exam):** `14.24.74.0/24`, Subnet A needs 120, Subnet B needs 60.
+- A: 120 → 7 host bits (126) → `14.24.74.0/25`, broadcast `14.24.74.127`.
+- B: 60 → 6 host bits (62) → `14.24.74.128/26`, broadcast `14.24.74.191`.
+- Free space left: `14.24.74.192/26`.
 
-**Subnetting vs supernetting:** subnetting splits one network into many. Supernetting (route aggregation) joins many small networks into one bigger block to keep routing tables small.
+**VLSM example 3 (large hosts):** A = 2000, B = 1000, C = 6000, D = 8000 hosts. Sorted: 8000, 6000, 2000, 1000. Note `192.168.0.0/20` has only 4,096 addresses, so it **cannot** hold 17,000 hosts; the exam answer assumes a big enough block such as `192.168.0.0/16` (not from GfG):
+
+| Dept | Hosts | Prefix (usable) | Network | First host | Last host | Mask |
+|---|---|---|---|---|---|---|
+| D | 8000 | /19 (8190) | 192.168.0.0 | 192.168.0.1 | 192.168.31.254 | 255.255.224.0 |
+| C | 6000 | /19 (8190) | 192.168.32.0 | 192.168.32.1 | 192.168.63.254 | 255.255.224.0 |
+| A | 2000 | /21 (2046) | 192.168.64.0 | 192.168.64.1 | 192.168.71.254 | 255.255.248.0 |
+| B | 1000 | /22 (1022) | 192.168.72.0 | 192.168.72.1 | 192.168.75.254 | 255.255.252.0 |
+
+**VLSM advantages:** efficient use of IPs, flexible design, easy growth, less broadcast, very important for public IPs.
+**VLSM disadvantages:** needs careful planning and skill, more configuration and documentation, risk of IP conflicts if done wrongly, old hardware or protocols may not support it, needs trained staff. VLSM needs a **classless routing protocol** that carries the mask (RIPv2, OSPF, EIGRP), not RIPv1.
 
 ```mermaid
 flowchart LR
@@ -170,7 +259,102 @@ flowchart LR
 ```
 The big block is cut into pieces of different sizes. The biggest need is served first and each next block starts where the last one ended.
 
-*Source (GfG): introduction-to-subnetting, introduction-of-variable-length-subnet-mask-vlsm, how-to-calculate-number-of-host-in-a-subnet, role-of-subnet-mask — https://www.geeksforgeeks.org/computer-networks/introduction-to-subnetting/*
+### CIDR (Classless Inter-Domain Routing)
+- CIDR is a method of IP address allocation and routing that gives addresses by **prefix length**, not by fixed class A/B/C. It was introduced because classful blocks wasted space (GfG: a Class B block wastes tens of thousands of hosts for a small organization; Class A is far too big; Class C is too small for a growing network).
+- Notation `a.b.c.d/n`.
+
+**Rules for a valid CIDR block (GfG):**
+1. All addresses must be **contiguous**.
+2. Block size must be a **power of 2**.
+3. The **first address must be divisible by the block size** (its last host bits are all 0).
+
+**GfG validation example:** Is `100.1.2.32` – `100.1.2.47` a valid block? 16 addresses (`2^4`) ✓, contiguous ✓, first IP last octet `00100000` → last 4 bits are 0 ✓ → **valid** (`100.1.2.32/28`).
+
+**Range → prefix example:** `10.12.2.0` to `10.12.3.255` = 512 addresses = `2^9` → prefix `32 − 9 = /23`; `10.12.2.0` is divisible (2 is even in 3rd octet) → **`10.12.2.0/23`**.
+
+**Longest prefix match:** when a router has several CIDR entries that match a destination, it chooses the entry with the **longest prefix** (most specific). Example: packet to `131.23.151.76`; table has `131.16.0.0/12`, `131.28.0.0/14`, `131.19.0.0/16`, `131.22.0.0/15`. Check each: `/12` → 131.16–131.31 ✓; `/14` → 131.28–131.31 ✗; `/16` → 131.19 only ✗; `/15` → 131.22–131.23 ✓. Longest matching = **/15** → that entry's interface is used.
+
+**CIDR advantages:** efficient IP usage, flexible allocation, route aggregation (faster routing), lower admin overhead.
+**CIDR disadvantages:** more complex to manage, old devices may not support it, firewall/ACL rules become harder.
+
+### Subnetting vs supernetting
+**Subnetting vs supernetting:** subnetting splits one network into many. Supernetting (route aggregation) joins many small networks into one bigger block to keep routing tables small.
+
+**Supernetting conditions (GfG):** networks must be contiguous, all of equal size (power of 2), and the first network ID must be exactly divisible by the total supernet size.
+**GfG example:** `200.1.0.0/24`, `200.1.1.0/24`, `200.1.2.0/24`, `200.1.3.0/24` → 4 blocks × 256 = 1024 = `2^10`; first address has its last 10 bits 0 → supernet **`200.1.0.0/22`**, mask `255.255.252.0`.
+
+| Point | Subnetting | Supernetting |
+|---|---|---|
+| Action | Divide one network | Combine many networks |
+| Mask bits | Increase (borrow host bits) | Decrease (borrow network bits) |
+| Mask used | Longer (e.g., /24 → /26) | Shorter (e.g., /24 → /22) |
+| Goal | Less broadcast, security, IP efficiency | Smaller routing table, faster lookup |
+| Also called | — | Route summarization / aggregation |
+
+| Point | FLSM | VLSM |
+|---|---|---|
+| Subnet sizes | All equal | Different |
+| Wastage | High | Low |
+| Routing protocol | Classful works (RIPv1) | Needs classless (RIPv2, OSPF, EIGRP) |
+| Planning | Simple | Complex |
+
+### Advantages of subnetting
+- **Better security:** departments are isolated (HR data is hidden from Sales).
+- **Less broadcast traffic** and better performance. Important subnets (like video conferencing) can get priority.
+- **Easier management:** small networks are simpler to monitor and fix.
+- **Efficient use** of IP addresses.
+
+### Disadvantages
+- Two addresses are lost in every subnet (network and broadcast).
+- More equipment (routers, switches) means more cost.
+- Planning, documentation and routing become more complex.
+
+### Router command for Internet access (Cisco, not from GfG)
+To let an inside network reach the ISP, the gateway router needs a **default route** (and usually NAT):
+```
+Router(config)# ip route 0.0.0.0 0.0.0.0 <ISP-next-hop-IP>
+Router(config)# ip route 0.0.0.0 0.0.0.0 Serial0/0/0
+```
+- Line 1: send every unknown destination (`0.0.0.0/0`) to the ISP's next-hop IP.
+- Line 2: same idea, but uses the exit interface instead of a next-hop IP.
+
+### Common exam traps & quick MCQ facts
+- Usable hosts = `2^h − 2`, not `2^h`. "How many addresses" means `2^h` (no minus 2).
+- `255.255.255.224` → **30** hosts; `.240` → 14; `.248` → 6; `.252` → 2 (used for point-to-point links).
+- `/30` = 2 usable hosts — the classic router-to-router link mask.
+- `/23` → 510 hosts, `/22` → 1022, `/21` → 2046, `/20` → 4094.
+- A host address can end in `.0` or `.255` in a `/23` or bigger block (e.g., `192.168.10.255` in `192.168.10.0/23` is a valid host).
+- Network address of `178.112.13.10/8` = `178.0.0.0` (CIDR overrides the class).
+- `172.16.66.0/21` → block 8 in 3rd octet → subnet `172.16.64.0`.
+- `192.168.7.1` and `192.168.8.1` are on the same subnet only with mask `255.255.240.0` (/20 covers `192.168.0.0`–`192.168.15.255`); /21 splits them (0–7 and 8–15).
+- Mask octets other than 0/128/192/224/240/248/252/254/255 are **invalid**.
+- Wildcard of `/26` = `0.0.0.63`.
+- VLSM needs classless routing protocols; RIPv1 and IGRP are classful.
+- Subnetting increases mask bits; supernetting decreases them.
+- Bit count for subnets: 10 subnets need 4 bits (`2^3 = 8` is not enough).
+- Network address = IP AND mask; broadcast = IP OR wildcard.
+
+### How to answer the previous questions
+- **"Given IP/prefix (or IP + mask), find network, broadcast, first/last host, mask, hosts"** (e.g., `192.168.10.100/26`, `102.168.1.50` + `.240`, `192.168.111.169/28`, `192.168.5.154/27`, `172.16.236.92/27`): use the exam recipe. Answers: `/26` → `192.168.10.64`–`.127`, hosts `.65`–`.126`; `.240` → `102.168.1.48`/`.63`; `/28` → `.160`/`.175`, hosts `.161`–`.174`; `/27` → `.128`/`.159`; `172.16.236.92/27` → `172.16.236.64`/`.95`, mask `255.255.255.224`.
+- **3rd-octet cases** (`/22`, `/23`, `/21`, `/20`, mask `255.255.192.0`): work in the 3rd octet (worked example A). `10.2.3.20/22` → `10.2.0.0`–`10.2.3.255`, mask `255.255.252.0`, 1022 hosts. `172.3.16.156/23` → `172.3.16.0`, mask `255.255.254.0`, 510 hosts. `192.168.10.0/23` → 510 usable, mask `255.255.254.0`, broadcast `192.168.11.255`, last host `192.168.11.254`. `172.168.128.0/20` → broadcast `172.168.143.255`, 4094 hosts. `168.20.96.63` + `255.255.192.0` → `168.20.64.0` / `168.20.127.255`, 16,382 hosts. `10.0.0.100` + `255.255.240.0` → `10.0.0.0`.
+- **2nd-octet / big blocks** (`192.9.205.31/16`, `240.133.10.20/8`, `178.112.13.10/8`): zero/255 the host octets: `192.9.0.0` / `192.9.255.255`, 65,534 hosts; `240.0.0.0`, mask `255.0.0.0`, `2^24 − 2` hosts.
+- **"Divide into N equal subnets"** (4, 8, 16, 32 subnets): borrow `log2 N` bits (worked example B). `192.168.1.0/24` into 4 → `/26` (`255.255.255.192`): `.0`, `.64`, `.128`, `.192`. `212.15.180.0/24` into 16 → `/28`, 14 hosts each. `172.168.10.0/24` into 32 → `/29`: subnet 1 hosts `.1`–`.6`, subnet 32 = `172.168.10.248`, hosts `.249`–`.254`. `172.18.10.0/23` into 4 → `/25`: `172.18.10.0`, `.10.128`, `.11.0`, `.11.128`. `172.16.20.0/25` into 4 → `/27`: `.0`, `.32`, `.64`, `.96`. `200.1.2.0/24` with 3 subnets → borrow 2 bits (`/26`) and use 3 of the 4.
+- **"Nth subnet" questions** (`192.168.0.0/29`, 10th and 22nd): subnet k starts at `(k − 1) × block`. 10th → `192.168.0.72`, hosts `.73`–`.78`; 22nd → `192.168.0.168`, hosts `.169`–`.174`.
+- **VLSM / unequal requirements** (120 & 60, 50 & 23 PCs, departments with 2000/1000/6000/8000, `245.248.128.0/20` among departments): sort largest first, pick the smallest fitting prefix, place blocks back to back. `172.16.2.1/22` for 50 and 23 PCs → `172.16.0.0/26` (`.1`–`.62`, bc `.63`) and `172.16.0.64/27` (`.65`–`.94`, bc `.95`). For `245.248.128.0/20` (GATE style: half, quarter, quarter) → `245.248.128.0/21`, `245.248.136.0/22`, `245.248.140.0/22`.
+- **"Choose the mask for a requirement"** (14×14, 5×16, 200 hosts, 254 hosts, 5–26 hosts, Class A 20×260): see worked example C.
+- **"How many subnets and hosts"** (`172.16.0.0/19`, `172.20.0.0/27`, `255.255.240.0`, Class B mask 248, `255.224.0.0`, `192.168.100.9/26`): see worked example D. For `192.168.100.9/26` → total subnets 4, block size 64, valid hosts 62, total hosts 64.
+- **"Max hosts with 255.255.255.224"** → 30. **"Valid hosts with 255.255.255.192"** → 62.
+- **"Two computers in the same /28 subnet — valid assignment?"** → both IPs must lie in the same 16-block and must not be the network or broadcast (e.g., `.17` and `.30` are valid; `.15` and `.17` are not).
+- **"CIDR prefix for a range / block granted"** → count addresses, take `log2`, check alignment (`10.12.2.0/23`). `205.16.37.39/28` → first `205.16.37.32`, last `205.16.37.47`. `2.2.2.64/20` needing 10 subnets → 4 more bits → `/24`.
+- **"Which interface does the CIDR router use"** → longest prefix match (see CIDR section).
+- **"Router command for internet access"** → default static route `ip route 0.0.0.0 0.0.0.0 <next-hop>` (plus NAT overload for private addresses).
+- **"Identify class, network, directed broadcast, limited broadcast"** (`1.2.3.4`, `130.1.2.3`, `220.15.1.10`, `200.1.10.100`, `172.16.99.45`): class by first octet, network = default mask AND, directed broadcast = host bits all 1, limited broadcast is always `255.255.255.255`. E.g., `130.1.2.3` → Class B, `130.1.0.0`, `130.1.255.255`. `172.16.99.45` → `255.255.0.0`, `172.16.0.0`, `172.16.255.255`.
+- **"Class, type, wildcard"** (`192.168.19.24/29`) → Class C, private, 6 hosts, network `.24`, broadcast `.31`, mask `255.255.255.248`, wildcard `0.0.0.7`.
+- **"192.168.1.0/22 usable hosts"** → `2^10 − 2 = 1022` (the proper network ID is `192.168.0.0/22`).
+- **"Two subnets of 192.16.0.0"** → `/25`, 126 hosts each; first subnet `192.16.0.0`, first host `.1`, last host `.126`, broadcast `.127`.
+- **Theory: "What is subnet / subnet mask, why used, benefits"** → definition + the advantages list + the department example above.
+
+*Source (GfG): introduction-to-subnetting, introduction-of-variable-length-subnet-mask-vlsm, how-to-calculate-number-of-host-in-a-subnet, role-of-subnet-mask — https://www.geeksforgeeks.org/computer-networks/introduction-to-subnetting/ ; https://www.geeksforgeeks.org/computer-networks/classless-inter-domain-routing-cidr/ ; https://www.geeksforgeeks.org/computer-networks/ipv4-classless-subnet-equation/ ; https://www.geeksforgeeks.org/computer-networks/supernetting-in-network-layer/*
 
 **Previous MCQ questions:**
 - **You are given the IP address 192.168.10.100/26. Answer the following question.** *[National Skills Development Authority – NSDA Post: Assistant Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:100 GK:60, T:40 [bitbox it book 378]]*
@@ -286,25 +470,94 @@ The big block is cut into pieces of different sizes. The biggest need is served 
 ### What are network devices?
 Network devices are physical appliances that let computers on a network communicate. They work at different **OSI layers**. Together they extend coverage, cut congestion, improve security and speed, and solve signal-loss problems.
 
+**Simple analogy:** think of a city. A **repeater** is a loudspeaker that makes a weak voice louder. A **hub** is a person who shouts every letter to the whole street. A **switch** is a postman who knows every house number on one street (MAC). A **router** is the post office that sends letters between cities (IP). A **gateway** is a translator at the border who changes one language to another.
+
+### Devices by OSI layer (big picture)
+
+| OSI layer | Devices | Address/unit used |
+|---|---|---|
+| 1 Physical | Repeater, Hub, Modem*, cables, media converter, transceiver | Bits / signals (no address) |
+| 2 Data Link | Switch, Bridge, Access Point, NIC | MAC address, frames |
+| 3 Network | Router, Layer-3 switch, Brouter (2+3) | IP address, packets |
+| 4–7 Upper | Gateway, Firewall (stateful/app), Proxy server, Load balancer | Ports, protocols, application data |
+
+\*A modem is usually placed at Layer 1 because it changes the signal form (some books put it at Layer 1–2).
+
+```mermaid
+flowchart TB
+  L7["Layer 4-7: Gateway, Firewall, Proxy"] --> L3["Layer 3: Router, Brouter, L3 switch"]
+  L3 --> L2["Layer 2: Switch, Bridge, Access Point, NIC"]
+  L2 --> L1["Layer 1: Repeater, Hub, Modem"]
+```
+Higher-layer devices are smarter: they look deeper into the data before deciding what to do.
+
 ### Layer 1 – Physical layer devices
-- **Repeater:** receives a weak signal (attenuated over a long cable), **amplifies it and re-sends it**. Used to extend Wi-Fi or push Ethernet beyond its normal 100 m limit.
+- **Repeater:** receives a weak signal (attenuated over a long cable), **amplifies it and re-sends it**. Used to extend Wi-Fi or push Ethernet beyond its normal 100 m limit. A digital repeater **regenerates** the bit pattern (it does not just make noise louder). It has **2 ports** and does **not** filter anything. It is the classic answer to "which Layer-1 device enlarges a LAN segment / extends signal strength".
 - **Hub:** a central connection point of a LAN. It takes a signal on one port and **blindly broadcasts it to all other ports**. It does not know who the receiver is. This gives collisions, poor security and wasted bandwidth. A hub is a **multiport repeater** and is now **obsolete** (replaced by switches). All ports share **one collision domain**.
-- **Modem (Modulator-Demodulator):** converts digital data from the computer to analog signals for telephone/cable lines (**modulation**) and back (**demodulation**). It links your home network to the ISP through telephone, cable or fibre.
+  - **Active hub:** has its own power, regenerates the signal.
+  - **Passive hub:** no power; only joins wires (no amplification).
+  - **Intelligent hub:** adds management/monitoring features (not from GfG).
+- **Modem (Modulator-Demodulator):** converts digital data from the computer to analog signals for telephone/cable lines (**modulation**) and back (**demodulation**). It links your home network to the ISP through telephone, cable or fibre. It is the device that "converts digital signals into sound (analog) for the telephone line and back".
+- **Media converter / transceiver:** changes one media type to another, e.g., copper (UTP) to fibre. A media converter is also known as a **transceiver**. Fibre ports on modern switches use plug-in transceiver modules such as **GBIC / SFP** (not from GfG).
 
 ### Layer 2 – Data Link layer devices
 - **Switch:** a fast device that connects computers, printers and servers in a LAN. It **learns the MAC address of every connected device** (stored in a MAC table) and sends data **only to the port of the destination**. It is a **multiport bridge with buffers**. Result: fewer collisions, more speed and security. **Each switch port is its own collision domain.**
 - **Bridge:** joins two LAN segments and **filters traffic by MAC address**, keeping local traffic local. Few ports. Mostly replaced by switches.
 - **Access Point (AP):** lets Wi-Fi devices join a wired network. It only gives Wi-Fi signal. It **does not route or hand out IP addresses**.
-- **NIC (Network Interface Card):** the card in a computer that connects it to the network and holds its MAC address.
+- **NIC (Network Interface Card):** the card in a computer that connects it to the network and holds its MAC address. Also called network adapter / LAN card. Wired NIC uses an RJ-45 port; wireless NIC has an antenna.
+
+#### How a switch works (step by step)
+1. A frame arrives on a port. The switch reads the **source MAC** and writes "this MAC lives on this port" in its **MAC address table (CAM table)** — this is **learning**.
+2. It reads the **destination MAC** and looks it up in the table.
+3. **Found** → send the frame out of that one port only (**forwarding**). If the destination is on the same port it came from, drop it (**filtering**).
+4. **Not found**, or the destination is broadcast `FF:FF:FF:FF:FF:FF` → send it out of all ports except the incoming one (**flooding**).
+5. Old entries are removed after an ageing time (about 300 s on Cisco — not from GfG).
+
+GfG wording: a switch encapsulates IP packets in frames that carry source and destination MAC addresses; the receiving device accepts the frame whose destination MAC matches.
+
+#### Switch types
+| Type | Meaning |
+|---|---|
+| **Unmanaged** | Plug and play, no configuration. Small/home networks or temporary setups. |
+| **Managed** | Configurable (VLAN, QoS, link aggregation, SNMP monitoring, port security, STP). Centralized management for larger networks. |
+| **Layer-3 switch** (multilayer) | Switches by MAC **and** routes by IP at wire speed; best choice for inter-department (inter-VLAN) routing inside one organization (not from GfG). |
+| **PoE switch** | Gives electrical power over the Ethernet cable to IP phones, cameras, APs (not from GfG). |
+
+Switching methods (not from GfG): **store-and-forward** (whole frame received, CRC checked — reliable), **cut-through** (forwards after reading the destination MAC — fastest), **fragment-free** (reads first 64 bytes — a middle path).
+
+#### Bridge types (GfG)
+- **Transparent bridge:** invisible to other devices; does not need reconfiguration when stations are added/removed; blocks or forwards by MAC address. Uses **backward learning** and spanning tree.
+- **Source routing bridge:** designed by **IBM for Token Ring**; the **source station puts the whole route in the frame**, so the frame follows a fixed path.
+- **Translational bridge:** converts data between two different network types (e.g., Token Ring ↔ Ethernet).
+
+**Bridging models:** *local bridging* joins nearby LAN segments; *remote bridging* joins two bridges over a WAN link.
+
+**How a bridge works (GfG):** 1. receive frames from both segments → 2. build a MAC table by seeing where frames come from → 3. **filter**: if destination is on the same segment, keep it local → 4. **forward**: if on the other side, pass it → 5. repeat both directions.
+
+**Bridge advantages:** extends the network, creates separate collision domains (more bandwidth), buffers between different MAC protocols, more reliable, simple to install, protocol-transparent.
+**Bridge disadvantages:** costlier than hub/repeater, slower (must process MAC), **cannot filter broadcast traffic**, can cause **broadcast storms** (when loops exist).
+A bridge "separates a single network into two segments but lets the two segments appear as one network to higher protocols" — because it works below Layer 3, IP sees one network.
 
 ### Layer 3 – Network layer devices
 - **Router:** connects different networks using **IP addresses**. It keeps a **routing table** and picks the best path. It **stops broadcast traffic**, so it separates broadcast domains. It needs at least two networks to connect. Used in LAN, MAN and WAN.
 - **Brouter (bridging router):** works at Layer 2 and 3. It **routes** known protocols like TCP/IP and **bridges** unknown or legacy ones. Rarely used now.
 
+#### How a router works (step by step)
+1. A packet arrives on an interface. The router removes the Layer-2 frame.
+2. It reads the **destination IP address** in the packet header.
+3. It looks in the **routing table** and picks the best match (**longest prefix match**).
+4. It reduces the **TTL by 1** (drops the packet if TTL = 0) and rebuilds the frame with new MAC addresses for the next link.
+5. It sends the packet out of the chosen interface toward the next hop.
+GfG adds: home routers also give local IP addresses to devices (DHCP), connect the modem to devices, and support **NAT**.
+
+**Router types (GfG):** *wireless router* (Wi-Fi + password access for many users) and *wired router* (cables to PCs; often with Wi-Fi AP and VoIP). Other types: core router, edge router, virtual router (not from GfG).
+
+**Router advantages (GfG):** joins different architectures (Ethernet, WLAN, Wi-Fi), secure password access, reduces traffic/collisions, intelligent best-path delivery, supports NAT.
+
 ### Layers 4–7 – higher devices
-- **Gateway:** an entry/exit point between two networks that use **different protocols**. It translates data so both sides understand. Examples: connecting a TCP/IP network to an old mainframe, or turning private LAN requests into public Internet requests. Also called a *protocol converter*.
+- **Gateway:** an entry/exit point between two networks that use **different protocols**. It translates data so both sides understand. Examples: connecting a TCP/IP network to an old mainframe, or turning private LAN requests into public Internet requests. Also called a *protocol converter*. It can work at **all seven layers**.
 - **Firewall:** hardware, software or both that **monitors and controls traffic by security rules**. It can be a physical box at the network edge or software on one PC/server. It tracks active connections.
-- **Proxy server:** stands between users and the Internet; hides user IPs, caches pages, filters websites.
+- **Proxy server:** stands between users and the Internet; hides user IPs, caches pages, filters websites. "A proxy server is used as the computer that acts as an **intermediary** between a client and the Internet" — it can also act as a firewall and a cache.
 
 ### Hub vs Switch vs Router (very common question)
 
@@ -312,20 +565,88 @@ Network devices are physical appliances that let computers on a network communic
 |---|---|---|---|
 | OSI layer | 1 (Physical) | 2 (Data Link) | 3 (Network) |
 | Works on | Broadcast (all ports) | MAC address | IP address |
+| Data unit | Bits / signal | Frame | Packet |
+| Data flow (GfG) | Broadcast | Unicast to destination | Routed on best path |
 | Function | Multiport repeater; signal at one port appears on all | Sends only to the intended device | Reads packet headers, finds best path |
-| Intelligence | Not intelligent | Intelligent | Most intelligent |
+| Intelligence | Not intelligent ("dumb") | Intelligent ("smart") | Most intelligent ("smarter") |
+| Transmission | Half duplex | Full duplex | Full duplex |
 | Networks needed | One | One | At least two |
+| Table kept | None | MAC (CAM) table | Routing table |
 | Cost | Cheapest | Medium | Most expensive |
 | Speed (GfG) | 10–100 Mbps | 10–100 Mbps | 1–100 Mbps |
 | Used in | LAN | LAN | LAN, MAN, WAN |
 | Collision domain | One for all ports | One per port | One per interface |
-| Broadcast domain | One | One (unless VLAN) | Separated |
+| Broadcast domain | One | One (unless VLAN) | Separated (one per interface) |
+| NAT support | No | No | Yes |
+
+### Router vs Switch (GfG table)
+
+| Feature | Router | Switch |
+|---|---|---|
+| Main objective | Connect **networks** | Connect **devices** in one network |
+| Layer | Network (3) | Data link (2) |
+| Used in | LAN, MAN, WAN | LAN |
+| Data unit | Packet | Frame |
+| Collision | Less collision | No collision in full duplex |
+| NAT | Compatible | Not compatible |
+| Cost | More expensive | Cheaper |
+| Minimum networks | At least two | One |
+| Kinds of routing/switching | Adaptive and non-adaptive routing | Circuit, packet and message switching |
+
+### Switch vs Bridge vs Router
+
+| Point | Bridge | Switch | Router |
+|---|---|---|---|
+| Layer | 2 | 2 | 3 |
+| Ports | Usually 2 | Many (8–48+) | Few interfaces |
+| Switching | Software based | Hardware (ASIC), faster | Software/hardware routing |
+| Decision by | MAC | MAC | IP |
+| Buffer | Small/none | Yes | Yes |
+| Breaks collision domain | Yes | Yes (per port) | Yes |
+| Breaks broadcast domain | No | No (only with VLAN) | Yes |
 
 ### Other exam comparisons
 - **Switch vs Bridge:** a switch has many ports, does hardware switching, and is faster; a bridge has few ports.
-- **Router vs Gateway:** a router moves packets between similar IP networks. A gateway translates between different protocol types. The "default gateway" of a PC is usually the router.
+- **Router vs Gateway:** a router moves packets between similar IP networks. A gateway translates between different protocol types. The "default gateway" of a PC is usually the router. Every gateway can act as a router, but not every router is a gateway. For sending data between **different** protocol networks a gateway is better; for speed between similar IP networks a router is better.
 - **Collision domain:** devices whose frames can collide. A 12-port switch creates 12 collision domains. **Broadcast domain:** devices that hear each other's broadcasts. Only routers (or VLANs) split it.
 - **Firewall vs gateway:** the firewall filters for security; the gateway converts protocols.
+- **Repeater vs Hub:** repeater has 2 ports; a hub is a multiport repeater.
+- **Modem vs Router:** modem connects you to the ISP (signal conversion); router shares that connection among many devices and routes between networks.
+- **Access point vs Router:** AP only gives Wi-Fi to an existing wired LAN; a wireless router also routes, does NAT and DHCP.
+
+### Collision domain vs broadcast domain (worked example)
+
+| Point | Collision domain | Broadcast domain |
+|---|---|---|
+| Meaning | Area where two frames sent at the same time can collide | Area where a broadcast frame reaches every device |
+| Split by | Switch, bridge, router (each port) | Router (each interface), VLAN |
+| Not split by | Hub, repeater | Hub, switch, bridge |
+
+Example network: Router with 2 interfaces → each goes to a 4-port switch → one switch port goes to an 8-port hub.
+- Broadcast domains = **2** (one per router interface).
+- Collision domains = each switch port is one (the hub with all its PCs is just one of those ports) + router-to-switch links. Hub ports never add new collision domains.
+- **12-port switch** → **12 collision domains, 1 broadcast domain**.
+- Replacing hubs with switches **increases the number of collision domains** (each smaller), so fewer collisions and fewer retransmissions.
+
+### Ethernet and availability facts
+- On a shared (hub/bus) Ethernet LAN only **one pair of stations** can talk at a time, because all share one collision domain (CSMA/CD). With a switch, many pairs can talk at once.
+- **Availability of a system (reliability):** devices in **series** → multiply: `A = a × b × c`. Devices in **parallel** (any one is enough) → `A = 1 − (1 − b)(1 − b)`. Example: server (a), two clients in parallel (b each), printer (c) all needed: `A = a × [1 − (1 − b)²] × c` (not from GfG).
+
+### Cisco / loopback quick facts (not from GfG)
+- Load a new IOS into a router: `copy tftp flash` (copy IOS image from a TFTP server into flash memory).
+- Save configuration: `copy running-config startup-config`. Show config: `show running-config`.
+- A **loopback plug** (loopback adapter) sends the port's output back into its own input. It is used to **test a NIC/port** and diagnose hardware faults; `ping 127.0.0.1` tests the TCP/IP stack in software.
+
+### Advantages and disadvantages summary
+
+| Device | Advantage | Disadvantage |
+|---|---|---|
+| Repeater | Cheap, extends distance | No filtering, passes noise/collisions |
+| Hub | Very cheap, simple | One collision domain, no security, obsolete |
+| Bridge | Splits collision domains, simple | Cannot stop broadcasts, few ports |
+| Switch | Full duplex, per-port collision domain, secure | Cannot stop broadcasts (without VLAN), costlier than hub |
+| Router | Stops broadcasts, best path, NAT, joins WAN | Expensive, slower than switch, needs configuration |
+| Gateway | Joins different protocols | Complex, slower (translation) |
 
 ### Benefits of network devices (GfG)
 1. Enable communication by sending and receiving data. 2. Give efficient and secure connections. 3. Improve performance by managing traffic. 4. Extend coverage and fix attenuation.
@@ -340,7 +661,57 @@ flowchart LR
 ```
 PCs in one LAN talk through the switch by MAC address. Traffic to another network goes to the router, then through the modem to the ISP.
 
-*Source (GfG): network-devices-hub-repeater-bridge-switch-router-gateways, difference-between-hub-switch-and-router — https://www.geeksforgeeks.org/computer-networks/network-devices-hub-repeater-bridge-switch-router-gateways/*
+### Common exam traps & quick MCQ facts
+- Hub = **multiport repeater**; switch = **multiport bridge**.
+- Only a **router** (or VLAN on a switch) breaks a **broadcast domain**. Switches and bridges break **collision domains**.
+- A single switch port = **one collision domain**.
+- Repeater and hub are Layer 1 — they do not read any address.
+- Modem converts **digital ↔ analog**; it is not a router.
+- **Wi-Fi is a technology/standard, not a device** — so "which is not a network device? → Wi-Fi".
+- NIC = **Network Interface Card**; it holds the 48-bit MAC address.
+- Gateway can work at all 7 layers and is called a **protocol converter**.
+- Source-routing bridge = IBM Token Ring; transparent bridge = Ethernet (IEEE 802.1D).
+- A bridge **does not** filter broadcasts — a common "FALSE statement" option is "a bridge stops broadcasts".
+- Managed switch = supports **VLAN, SNMP, QoS, port mirroring**; unmanaged = plug and play.
+- Media converter = **transceiver**; fibre switch ports need **SFP/GBIC** modules.
+- Switch reduces collisions; router reduces broadcasts.
+- Access Point does **not** assign IP addresses (DHCP is in the router).
+
+### How to answer the previous questions
+- **"Primary function of a repeater" / "Layer-1 device to enlarge a LAN / extend signal strength"** → repeater: regenerates and re-sends the weak signal to extend distance.
+- **"Converts digital to analog" / "digital signals into sound for telephone"** → modem.
+- **"Which is not a network device?" (Wi-Fi)** → Wi-Fi is a wireless standard, not a device.
+- **"NIC stands for"** → Network Interface Card.
+- **"Device used to connect a number of LANs" / "connecting device between LANs"** → bridge (same type LANs) or router (different networks); for many LANs the usual key is **router**. For the "three devices to connect LANs" written question: bridge, switch, router (and gateway for different protocols) — describe each in 2–3 lines.
+- **"Proxy server is used as the computer…"** → as an intermediary between users and the Internet (hides IP, caches, filters).
+- **"A single switch port is considered as"** → a separate collision domain.
+- **"FALSE statement about a bridge"** → the one that says it stops broadcasts or works at Layer 3.
+- **"Forwards based on MAC address"** → switch (or bridge).
+- **"Loopback plug task"** → testing a port/NIC.
+- **"Wrong information about switch"** → any option saying it works on IP / breaks broadcast domains / is Layer 1.
+- **"Availability of the system"** → series multiply, parallel `1 − Π(1 − x)` (see availability facts).
+- **"How many pairs can communicate simultaneously on (shared) Ethernet LAN"** → one.
+- **"Hardware/software that connects two devices so they can communicate"** → interface (a gateway when protocols differ).
+- **"Device that splits a network into two segments but looks like one network to higher protocols"** → bridge.
+- **"Which device can block broadcast traffic / break up a broadcast domain"** → router.
+- **"Bridge is a ___ device"** → Layer 2 (data link) device.
+- **"Server machine is connected to"** → the switch (LAN) of the network.
+- **"Media converter is also known as"** → transceiver. **"New switch, fibre network compatibility"** → a fibre transceiver module (SFP/GBIC).
+- **"Replacing hubs with switches increases…"** → the number of collision domains.
+- **"Segment a network and cut congestion"** → switch (or bridge/router).
+- **"Statement about a managed switch"** → configurable: VLAN, SNMP, QoS, monitoring.
+- **"Forward data between departments by IP in a small organization"** → Layer-3 switch (or router).
+- **"Command to load new Cisco IOS"** → `copy tftp flash`.
+- **Written: "Describe repeater, hub, bridge, switch, router"** → 2–3 lines each from the layer sections above.
+- **Written: "Difference among hub, switch, router" / "router vs switch" / "switch, bridge, router"** → use the three comparison tables; give at least 5 points (layer, address, data unit, collision/broadcast domain, cost, used in).
+- **Written: "Functions of switch and router + two key differences"** → how-it-works steps for both + layer and MAC-vs-IP differences.
+- **Written: "12-port switch collision domains"** → 12.
+- **Written: "Collision domain vs broadcast domain"** → use the collision/broadcast table and example (DNS = name→IP, DHCP = automatic IP config).
+- **Written: "What is gateway? Router vs gateway" / "which is better for data transmission"** → see "Router vs Gateway".
+- **Written: "Wi-Fi access point"** → AP joins wireless devices to the wired LAN; no routing, no IP assignment.
+- **Written: "Hub and switch, which is better"** → switch: per-port collision domain, full duplex, unicast, secure.
+
+*Source (GfG): network-devices-hub-repeater-bridge-switch-router-gateways, difference-between-hub-switch-and-router — https://www.geeksforgeeks.org/computer-networks/network-devices-hub-repeater-bridge-switch-router-gateways/ ; https://www.geeksforgeeks.org/computer-networks/what-is-bridge-in-computer-network-types-uses-functions-differences/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-router-and-switch/*
 
 **Previous MCQ questions:**
 - **What is the primary function of a Repeater in a computer network?** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 217]]*
@@ -402,6 +773,32 @@ Every address has two parts:
 - **Network ID** – identifies the network.
 - **Host ID** – identifies the device inside that network.
 
+**Analogy:** an IP address is like a postal address. The network ID is the area/road name, the host ID is the house number. A letter (packet) first reaches the right area, then the right house.
+
+**Why is an IP address necessary?**
+- **Identification:** every device needs a unique logical address so others can find it.
+- **Location / routing:** routers read the network ID to decide where to send a packet across many networks (a MAC address cannot do this, because it has no network part).
+- **Communication:** every packet carries a source IP and a destination IP, so replies come back.
+- IP addressing is the job of the **network layer (Layer 3)**; the IP protocol "defines the addressing capability" of the network.
+
+**Total IPv4 addresses:** `2^32 = 4,294,967,296` (about 4.3 billion).
+
+### Dotted decimal ↔ binary (worked example)
+Each octet is 8 bits with place values `128 64 32 16 8 4 2 1`.
+
+**Convert `192.168.101.5` to binary:**
+
+| Octet | Decimal | Split into place values | Binary |
+|---|---|---|---|
+| 1 | 192 | 128 + 64 | 11000000 |
+| 2 | 168 | 128 + 32 + 8 | 10101000 |
+| 3 | 101 | 64 + 32 + 4 + 1 | 01100101 |
+| 4 | 5 | 4 + 1 | 00000101 |
+
+Result: `11000000.10101000.01100101.00000101`. First bits `110` → **Class C**, default mask `/24`, network `192.168.101.0`, host part `.5`, private address.
+
+**Binary → decimal:** `00001010.00000001.00000010.00000011` = `10.1.2.3`.
+
 ### Classful addressing (used 1981–1993)
 The 32-bit space was divided into five fixed classes. The first few bits tell the class.
 
@@ -415,20 +812,87 @@ The 32-bit space was divided into five fixed classes. The first few bits tell th
 
 Notes: In practice Class A's first octet is used as 1–126, because `0` and `127` are reserved. Class D and E have no network/host split and no subnet mask.
 
+**Where the network counts come from (formulas):**
+- Class A: 8 network bits, but the first bit is fixed `0` → `2^7 = 128` networks (GfG lists 127 / 126 usable after removing 0 and 127).
+- Class B: first 2 bits fixed `10` → `2^(16−2) = 2^14 = 16,384` networks.
+- Class C: first 3 bits fixed `110` → `2^(24−3) = 2^21 = 2,097,152` networks.
+- Hosts per network = `2^(host bits) − 2`.
+- "Class C is a **24-bit network** (8-bit host) address."
+
+**Use of each class (GfG):** A → very large networks; B → medium to large; C → small networks; D → multicast; E → experimental/research.
+
+**Quick class finder (first octet):**
+
+| First octet | Class | Example |
+|---|---|---|
+| 1 – 126 | A | 10.1.1.1, 1.1.191.168 |
+| 127 | Loopback (inside A range) | 127.0.0.1 |
+| 128 – 191 | B | 172.16.1.1, 130.1.2.3 |
+| 192 – 223 | C | 192.168.1.100, 208.177.23.1 |
+| 224 – 239 | D | 239.2.2.2 |
+| 240 – 255 | E | 240.133.10.20 |
+
 ### Rules for IDs
 - Host ID must be unique in its network. It cannot be all 0s (that is the **network address**) and cannot be all 1s (that is the **broadcast address**).
 - Network ID cannot start with 127 and cannot be all 0s or all 1s.
 - The first address of a block is the network address; the last is the broadcast address.
 
+### Checking if an IP address is valid (step by step)
+1. It must have **exactly 4 octets** separated by dots.
+2. Each octet must be a whole number **0–255** (`256`, `300` are invalid).
+3. No leading zeros, no letters (`192.168.01.1` is not standard; `192.168.a.1` is invalid).
+4. For a **host** address: it must not be the network address or the broadcast address of its subnet, must not be in Class D/E, and must not start with 0 or 127.
+
+| Address | Valid host? | Reason |
+|---|---|---|
+| 192.168.1.256 | No | 256 > 255 |
+| 10.0.0 | No | only 3 octets |
+| 172.16.5.10 | Yes | Class B private host |
+| 192.168.1.0 (/24) | No | network address |
+| 192.168.1.255 (/24) | No | broadcast address |
+| 224.0.0.5 | Not a host | Class D multicast |
+| 127.0.0.1 | Loopback only | not usable on a LAN |
+
 ### Limits of classful addressing
 The system was rigid. A company needing 300 hosts had to take a whole Class B (65,534 addresses), wasting tens of thousands. This caused **IP wastage** and **routing inefficiency**, so CIDR replaced it. The one advantage was speed: a router could see the class from the first bits.
 
+**Benefits of classful addressing (GfG):** simple assignment, router finds class from leading bits, supports different network sizes, fixed ranges are compatible everywhere, less subnetting work.
+
+### Classful vs classless (CIDR) — motivation and comparison
+**Primary motivation for moving to classless:** classful blocks came in only three sizes (16 M, 65 K, 254 hosts), so most organizations got far more or far fewer addresses than needed → huge **waste** of the limited IPv4 space and very **large routing tables**. CIDR (1993) gives blocks of any power-of-2 size (`/n`), allows **VLSM**, and allows **route aggregation (supernetting)**.
+
+| Parameter (GfG) | Classful | Classless (CIDR) |
+|---|---|---|
+| Introduced | 1981 | 1993 |
+| Structure | Fixed classes A–E | Flexible prefix `/n` |
+| Mask | Default by class | Any prefix length |
+| VLSM support | No | Yes |
+| CIDR / supernetting | No | Yes |
+| Address waste | High | Low |
+| Routing updates | Regular / periodic | Triggered |
+| Troubleshooting | Easier | More complex |
+| Address division | Network, Subnet, Host | Prefix (network) and Host |
+| Routing protocols | RIPv1, IGRP | RIPv2, OSPF, EIGRP, BGP |
+
 ### Private and public IP addresses
-**Private IPs** work inside a local network only and are **not routable on the Internet**. A router or NAT gives them to devices. IANA reserved three ranges:
+**Private IPs** work inside a local network only and are **not routable on the Internet**. A router or NAT gives them to devices. IANA reserved three ranges (RFC 1918):
 - Class A: `10.0.0.0 – 10.255.255.255` (about 16.7 million addresses, large enterprises)
 - Class B: `172.16.0.0 – 172.31.255.255` (about 1 million, medium organisations)
 - Class C: `192.168.0.0 – 192.168.255.255` (65,536, homes and small offices)
 IPv6 uses **Unique Local Addresses** `fc00::/7` (`fd00::/8` for local use).
+
+| Class | Private range | CIDR | Number of networks | Max hosts in the private block |
+|---|---|---|---|---|
+| A | 10.0.0.0 – 10.255.255.255 | 10.0.0.0/8 | 1 Class A network | 2²⁴ − 2 = 16,777,214 |
+| B | 172.16.0.0 – 172.31.255.255 | 172.16.0.0/12 | 16 Class B networks | 2²⁰ − 2 = 1,048,574 (65,534 per /16) |
+| C | 192.168.0.0 – 192.168.255.255 | 192.168.0.0/16 | 256 Class C networks | 2¹⁶ − 2 = 65,534 (254 per /24) |
+
+**Public ranges** = the rest of each class (not from GfG):
+- Class A public: `1.0.0.0 – 9.255.255.255` and `11.0.0.0 – 126.255.255.255`.
+- Class B public: `128.0.0.0 – 172.15.255.255` and `172.32.0.0 – 191.255.255.255`.
+- Class C public: `192.0.0.0 – 192.167.255.255` and `192.169.0.0 – 223.255.255.255`.
+
+**Traps:** `172.172.172.172` and `172.32.0.1` are **public** (outside 16–31). `192.192.192.192` is public. `10.10.10.10` is private. `169.254.x.x` is link-local, not RFC 1918 private.
 
 **Why use private IPs?** They save scarce public IPs, keep internal traffic hidden and secure, let devices talk without Internet, and allow easy growth. Since they cannot reach the Internet, **NAT** translates them to a public IP (this adds some processing delay).
 
@@ -438,6 +902,9 @@ IPv6 uses **Unique Local Addresses** `fc00::/7` (`fd00::/8` for local use).
 | Given by | ISP | Router / NAT |
 | Unique? | Unique in the world | Can repeat in different networks |
 | Purpose | Identify on the Internet | Identify inside a LAN |
+| Cost | Paid (from ISP) | Free |
+| Security | Directly exposed | Hidden behind NAT |
+| Example | 8.8.8.8 | 192.168.1.10 |
 
 Advantages of private IPs: more security, lower cost, flexible control, scalable. Disadvantages: not reachable from outside, NAT overhead and latency, harder management in big distributed networks, trouble with services that need public IPs.
 
@@ -447,13 +914,54 @@ Advantages of private IPs: more security, lower cost, flexible control, scalable
 - **Dedicated IP:** one IP for one website. **Shared IP:** many websites share one IP (cheaper).
 - By delivery: **Unicast** (one to one), **Broadcast** (one to all, `255.255.255.255`), **Multicast** (one to a group, Class D), **Anycast** (to the nearest of several).
 
+| Point | Static IP | Dynamic IP |
+|---|---|---|
+| Assigned by | Admin, manually | DHCP server, automatically |
+| Changes? | No | Can change on each lease |
+| Best for | Servers, printers, CCTV, remote access | Home users, laptops, phones |
+| Cost / security | Costlier, easier to target | Cheaper, slightly safer |
+| Setup | Manual work, risk of conflict | No manual work |
+
 ### Special addresses
 - **Loopback `127.0.0.0 – 127.255.255.255`.** The most used is `127.0.0.1` (**localhost**). Data sent here never leaves the computer. Uses: testing the TCP/IP stack, troubleshooting, local software testing, router setup (BGP/OSPF loopback interfaces). `ping 127.0.0.1` and `ping 127.15.90.69` succeed, but `127.0.0.0` (network) and `127.255.255.255` (broadcast) do not. IPv6 loopback is `::1`.
 - **Link-local `169.254.0.0 – 169.254.255.255` (APIPA):** self-assigned when DHCP is not available. IPv6 link-local is `fe80::/10`.
 - **`0.0.0.0/8`:** "this network", used when a device is starting.
 - **`255.255.255.255`:** limited broadcast. **Directed broadcast:** host part all 1s of a network.
 
-### IPv4 vs IPv6 in short
+#### Loopback in detail (GfG)
+- **How it works:** the TCP/IP stack sees the destination is 127.x.x.x and processes the packet **inside the stack itself**, without sending anything onto the network.
+- **localhost** is the host name that maps to `127.0.0.1` (and `::1`), usually in the `hosts` file.
+- **Loopback interface:** a virtual interface that lets engineers "ping" the device itself; on routers it is always up, so it is used as a stable **router ID** for OSPF/BGP.
+
+```
+C:\> ping 127.0.0.1        -> Sent = 4, Received = 4, Lost = 0 (0% loss)
+C:\> ping 127.0.0.0        -> General failure (100% loss)      [network address]
+C:\> ping 127.255.255.255  -> Request timed out (100% loss)    [broadcast]
+C:\> ping ::1              -> Sent = 4, Received = 4, Lost = 0
+```
+- Command to test connectivity: **`ping`** (also `tracert`/`traceroute` for the path). `ping 127.0.0.1` proves the local TCP/IP stack works; `ping <gateway>` proves LAN connectivity.
+
+| Feature (GfG) | Loopback | Link-local | Unique local |
+|---|---|---|---|
+| Purpose | Self-test | One-subnet communication | Organization internal |
+| IPv4 | 127.0.0.0/8 | 169.254.0.0/16 | – |
+| IPv6 | ::1 | fe80::/10 | fc00::/7 |
+| Routed? | Never | Never | Not globally |
+
+**Loopback advantages:** easy device discovery, router ID for BGP/OSPF, tests connectivity, tests IP software. **Disadvantages:** needs its own address (overhead with RIP/IGRP), cannot detect external network faults.
+
+#### Directed vs limited broadcast (worked example)
+
+| Address | Class | Network | Directed broadcast | Limited broadcast |
+|---|---|---|---|---|
+| 1.2.3.4 | A | 1.0.0.0 | 1.255.255.255 | 255.255.255.255 |
+| 130.1.2.3 | B | 130.1.0.0 | 130.1.255.255 | 255.255.255.255 |
+| 220.15.1.10 | C | 220.15.1.0 | 220.15.1.255 | 255.255.255.255 |
+
+Directed broadcast reaches all hosts of one **specific** network (routers may forward it). Limited broadcast stays in the **local** network only (routers never forward it).
+
+### IPv4 header and IPv4 vs IPv6 in short
+- IPv4 header is 20–60 bytes; it has fields like version, header length, TTL, protocol, header checksum, source IP, destination IP (not from GfG).
 IPv4: 32 bits, decimal, about 4.3 billion addresses, IPsec optional. IPv6: 128 bits, hexadecimal, about 340 undecillion addresses, IPsec built in. (See the IPv6 topic.)
 
 ```mermaid
@@ -465,7 +973,45 @@ flowchart TD
 ```
 The class (or the CIDR mask) decides where the line between network and host falls.
 
-*Source (GfG): introduction-of-classful-ip-addressing, private-ip-addresses-in-networking, what-is-a-loopback-address, structure-and-types-of-ip-address — https://www.geeksforgeeks.org/computer-networks/introduction-of-classful-ip-addressing/*
+### Common exam traps & quick MCQ facts
+- IPv4 = **32 bits**, 4 octets; total `2^32 ≈ 4.29 billion` addresses.
+- Class C default mask = **255.255.255.0**; Class B = 255.255.0.0; Class A = 255.0.0.0.
+- Class C gives **254 hosts** per network; Class B 65,534; Class A 16,777,214.
+- `127.x.x.x` is loopback, not a usable Class A host network.
+- `172.16.0.0 – 172.31.255.255` is private; `172.32.x.x` is **public**.
+- `169.254.x.x` = APIPA (DHCP failed), not RFC 1918.
+- Class D (224–239) = multicast; Class E (240–255) = experimental. No default mask for D and E.
+- `208.177.23.1` → Class C (192–223).
+- `192.168.1.100` → Class C (private).
+- Limited broadcast is always `255.255.255.255`.
+- In a `/16` like `172.16.0.0/16`, addresses such as `172.16.28.0`, `172.16.28.1` and `172.16.28.255` are **all valid hosts** (only `172.16.0.0` and `172.16.255.255` are reserved).
+- Classful → classless motivation: **address waste** and routing table growth.
+- IPv6 loopback = `::1`; IPv6 link-local = `fe80::/10`.
+
+### How to answer the previous questions
+- **"Which defines the addressing capability of the network?"** → the IP (Internet Protocol) at the network layer — the IP addressing scheme (IPv4/IPv6).
+- **"Which is the loopback address?" / "identify the loopback from a table and give the range"** → any `127.x.x.x`, most often `127.0.0.1`; range `127.0.0.0 – 127.255.255.255`; reason: traffic is looped back inside the TCP/IP stack.
+- **"Which cannot be a public IP?" / "Which is a private IP?"** → the one inside `10/8`, `172.16/12` or `192.168/16` (e.g., `10.10.10.10`).
+- **"Which is not a valid IP?"** → apply the 4-step validity check (octet > 255, wrong number of octets).
+- **"How many IPs in IPv4?"** → `2^32 = 4,294,967,296`.
+- **"Class C is for ___ bit network"** → 24-bit.
+- **"Class of 192.168.1.100 / 208.177.23.1"** → Class C. **"Class giving max 254 hosts"** → Class C.
+- **Written: "Check valid IPs from a table"** → use the validity table method.
+- **Written: "Private ranges of Class A, B, C" (with max hosts)** → the private table above.
+- **Written: "Public and private ranges of A, B, C"** → private table + public ranges list.
+- **Written: "Class C default subnet mask" / "what is default subnet mask"** → the mask a class uses when no subnetting is done; Class C = `255.255.255.0`.
+- **Written: "Motivation from classful to classless" / "classful vs classless"** → waste + routing table size; then the comparison table; then find the classes using the first-octet table.
+- **Written: "Convert 192.168.101.5 to binary"** → see the worked conversion table.
+- **Written: "What is IP address and why necessary"** → definition + the "why necessary" bullets.
+- **Written: "Network and host range / max networks and hosts of A, B, C"** → classful table + network-count formulas.
+- **Written: "Public and private IP" / "class B private list"** → definition + comparison + `172.16.0.0 – 172.31.255.255`.
+- **Written: "Identify 192.168.1.1 and 1.1.191.168"** → first is Class C private; second is Class A public.
+- **Written: "Loopback address, localhost, test command"** → `127.0.0.1`, localhost = name of the loopback, test with `ping`.
+- **Written: "Bits to identify an IPv4 address"** → 32.
+- **Written: "Which cannot be used in 172.16.28.0/16 — .0, .1, .255"** → in a /16 all three are valid hosts; only `172.16.0.0` and `172.16.255.255` cannot be assigned. DHCP assigns IPs dynamically; `10.10.10.10` is private; SSH port = 22.
+- **Written: "Static vs dynamic IP"** → comparison table above.
+
+*Source (GfG): introduction-of-classful-ip-addressing, private-ip-addresses-in-networking, what-is-a-loopback-address, structure-and-types-of-ip-address — https://www.geeksforgeeks.org/computer-networks/introduction-of-classful-ip-addressing/ ; https://www.geeksforgeeks.org/computer-networks/what-is-a-loopback-address/ ; https://www.geeksforgeeks.org/classful-vs-classless-addressing/*
 
 **Previous MCQ questions:**
 - **Which of the following defines the addressing capabilities of the networking?** *[Combined Bank Senior Officer (IT) 2018 compact it 223 (ET: DU)]*

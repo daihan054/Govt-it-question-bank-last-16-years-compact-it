@@ -1,1 +1,4 @@
 # computer-networks — 57 topics. One line per finished topic: done <topic#> <heading>
+done 1 Subnetting, CIDR & VLSM (22, 83)
+done 2 Networking Devices (Hub, Switch, Router, Bridge, Gateway, Modem) (30, 18)
+done 3 IPv4 Addressing (Classes, Private/Public, Loopback) (16, 31)
