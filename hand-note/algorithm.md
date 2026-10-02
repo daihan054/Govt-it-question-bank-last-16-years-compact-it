@@ -3159,6 +3159,9 @@ Kruskal keeps adding the cheapest safe edge until the tree has V−1 edges.
 
 ### What is an algorithm?
 An **algorithm** is a **finite, step-by-step set of well-defined instructions** to solve a problem or do a computation. The MCQ "the step-by-step instructions that solve a problem are called?" → **Algorithm**. Also the "sequence of steps which a computer follows" is a **program/algorithm** (the answer is algorithm).
+- GfG: "Algorithm is a set of finite, well-defined steps or instructions designed to solve a problem or perform a computation."
+- **Real-life analogy:** a cooking **recipe**. Ingredients = input, the numbered steps = the algorithm, the cooked dish = output. If a step says "add some salt", it is not definite; "add 1 teaspoon of salt" is.
+- The word comes from the Persian mathematician **al-Khwarizmi** (9th century) (not from GfG).
 
 ### Properties (characteristics)
 - **Input:** zero or more inputs. **Output:** at least one output.
@@ -3166,15 +3169,49 @@ An **algorithm** is a **finite, step-by-step set of well-defined instructions** 
 - **Finiteness:** it stops after a finite number of steps.
 - **Effectiveness:** each step is simple enough to be carried out.
 (These five properties are the standard textbook list; the GfG page gives only "finite, well-defined steps" — (not from GfG).)
+- GfG adds: a **systematic** method and **repeatable** across similar problems.
+- A procedure that may run forever (for example an operating system loop) is a **program**, but not strictly an algorithm, because it breaks finiteness (not from GfG).
+
+### Algorithm vs program vs pseudocode vs flowchart (not from GfG)
+| Point | Algorithm | Program | Pseudocode | Flowchart |
+|---|---|---|---|---|
+| What | Logical steps to solve a problem | Algorithm written in a real programming language | Algorithm in English-like code | Algorithm as a picture |
+| Language | Any (English, maths) | C, Java, Python … | No fixed syntax | Standard symbols |
+| Runs on a computer? | No | **Yes** (after compile/interpret) | No | No |
+| Must be finite? | Yes | Not always | Yes | Yes |
+| Written at | Design time | Implementation time | Design time | Design time |
 
 ### Why algorithms matter
 Solve complex problems efficiently, make work faster and dependable, let computers do repeated tasks, and can be reused.
+- GfG uses: database indexing and searching, network routing, AI optimisation, data processing.
+- GfG advantages: efficiency, consistency/predictability, reusability, easier maintenance.
+
+### How to write an algorithm — steps (not from GfG)
+1. Understand the problem: what are the **inputs** and the expected **output**?
+2. Think of a method (brute force first, then a better paradigm).
+3. Write the steps in order (numbered English or pseudocode).
+4. Check each property: finite? definite? correct for edge cases (empty list, one element, duplicates)?
+5. Analyse time and space.
+
+**Small example — largest of three numbers:**
+```
+Step 1: Start
+Step 2: Read a, b, c
+Step 3: If a >= b and a >= c, then max = a
+Step 4: Else if b >= c, then max = b
+Step 5: Else max = c
+Step 6: Print max
+Step 7: Stop
+```
 
 ### Two main measures of efficiency
 **Time complexity** and **Space complexity** (MCQ answer).
+- **A priori analysis** = analysis before running (count steps, Big-O); **a posteriori** = measure after running on a real machine (actual time/memory) (not from GfG).
+- Cases: **best, average, worst**; worst case is reported most often.
 
 ### Kinds (classification by problem)
 Searching, sorting, recursive, string, divide and conquer, greedy, dynamic programming, backtracking, graph, tree, mathematical, bit manipulation.
+- These are the **12 types listed by GfG** (search = find an item; sort = put in order; recursive = function calls itself; bit manipulation = work on single bits).
 
 ### Design paradigms (by method)
 | Paradigm | Idea | Examples |
@@ -3189,6 +3226,22 @@ Searching, sorting, recursive, string, divide and conquer, greedy, dynamic progr
 - **Travelling Salesperson Problem (TSP)** is a classic **NP-hard** problem (MCQ answer NP-Hard). It can be attacked by dynamic programming, branch and bound, or greedy approximation.
 - **Algorithms that need recursion:** D&C and backtracking are naturally recursive (an explicit stack can replace recursion, but the recursive structure remains).
 
+### Recursion basics (GfG)
+- **Recursion** = a function calls itself **directly** (f calls f) or **indirectly** (f calls g, g calls f).
+- **Base case** = the simplest case whose answer is known; it **stops** the recursion. **Recursive case** = the problem written in terms of a smaller input.
+- Each call gets its own copy of local variables on the **call stack** (LIFO). Missing base case → **stack overflow**.
+- Example: `fact(n) = 1 if n == 0, else n * fact(n-1)`. fact(4) → 4·fact(3) → 4·3·fact(2) → … → 24.
+- GfG: "**every recursive program can be written iteratively and vice versa** is also true."
+- So for the MCQ **"Which algorithm can NOT be designed without recursion?"** (options like Tower of Hanoi / Fibonacci / tree traversal / none) → the correct answer is **"None of these"**: any recursive algorithm can be rewritten with loops + an explicit stack. Recursion only makes Tower of Hanoi, tree traversals and DFS **easier** to write.
+
+| Point | Recursion | Iteration |
+|---|---|---|
+| Stops by | Base case | Loop condition false |
+| Memory | Extra stack frame per call (more space) | Usually O(1) extra |
+| Speed | Slower (call overhead) | Faster |
+| Code | Short, clean for trees / Hanoi | Can be longer |
+| Error risk | Stack overflow | Infinite loop |
+
 ### Example: second highest element of an n-element array (single pass)
 ```
 SecondHighest(A, n)
@@ -3200,6 +3253,39 @@ SecondHighest(A, n)
 ```
 - One scan → time **O(n)**, space **O(1)**. (Sorting first would cost O(n log n).)
 - Example `[12, 35, 1, 10, 34, 1]`: max=35, second=34.
+
+**Trace of `[12, 35, 1, 10, 34, 1]` (my working):**
+| i | A[i] | Rule used | max | second |
+|---|---|---|---|---|
+| start | – | – | −∞ | −∞ |
+| 0 | 12 | 12 > max | 12 | −∞ |
+| 1 | 35 | 35 > max | 35 | 12 |
+| 2 | 1 | neither | 35 | 12 |
+| 3 | 10 | neither | 35 | 12 |
+| 4 | 34 | 34 > second | 35 | **34** |
+| 5 | 1 | neither | 35 | 34 |
+- If all elements are equal, `second` stays −∞ → print "no second highest".
+
+**C code:**
+```c
+#include <stdio.h>
+#include <limits.h>
+
+int secondHighest(int a[], int n) {
+    int max = INT_MIN, second = INT_MIN;
+    for (int i = 0; i < n; i++) {
+        if (a[i] > max) { second = max; max = a[i]; }        /* new maximum   */
+        else if (a[i] > second && a[i] != max) second = a[i];/* new runner-up */
+    }
+    return second;                 /* INT_MIN means "does not exist" */
+}
+
+int main(void) {
+    int a[] = {12, 35, 1, 10, 34, 1};
+    printf("%d\n", secondHighest(a, 6));   /* 34 */
+    return 0;
+}
+```
 
 ### Pseudocode vs flowchart
 There is no fixed standard for writing algorithms. You may use plain English, **pseudocode** or a **flowchart**. Flowchart symbols: oval (start/end), rectangle (process), parallelogram (input/output), diamond (decision), arrows (flow).
@@ -3214,7 +3300,25 @@ flowchart TD
 ```
 An algorithm turns an input into an output using clear, finite steps. It is judged by time and space.
 
-*Source (GfG): introduction-to-algorithms (what-is-an-algorithm), algorithms-design-techniques (search summary) — https://www.geeksforgeeks.org/dsa/introduction-to-algorithms/. The five properties, the design-paradigm table details, the second-highest algorithm and flowchart symbols are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Step-by-step instructions that solve a problem → **algorithm**.
+- Sequence of steps a computer follows → **algorithm** (a program is its coded form).
+- Five properties → **input, output, definiteness, finiteness, effectiveness**.
+- Output: **at least one**; input: **zero or more**.
+- Efficiency measures → **time complexity and space complexity**.
+- Algorithm that can't be designed without recursion → **none** (every recursion can become iteration).
+- Pictorial form of an algorithm → **flowchart**; diamond = **decision**; parallelogram = **input/output**.
+- TSP → **NP-hard**.
+- Missing base case → **infinite recursion / stack overflow**.
+- Second largest in one pass → **O(n)**; by sorting → O(n log n).
+
+### How to answer the previous questions
+- **"Which algorithm can not be designed without recursion?"** → **none of these** — any recursive algorithm (Tower of Hanoi, tree traversal, DFS) can be written iteratively with a stack (GfG: recursion and iteration are interchangeable).
+- **"The step-by-step instructions that solve a problem are called"** (all 3 variants) → **algorithm**.
+- **"Sequence of steps which a computer follows"** → **algorithm** (if "program" is the only matching option, choose program).
+- **"What is algorithm? Algorithm for the second highest element"** → definition + 5 properties + the single-pass pseudocode (or C code) + trace table + O(n) time, O(1) space.
+
+*Source (GfG): introduction-to-algorithms (what-is-an-algorithm), algorithms-design-techniques (search summary) — https://www.geeksforgeeks.org/dsa/introduction-to-algorithms/. The five properties, the design-paradigm table details, the second-highest algorithm and flowchart symbols are (not from GfG).* Additional GfG page: https://www.geeksforgeeks.org/dsa/introduction-to-recursion-2/ (base case, call stack, direct/indirect recursion, "every recursive program can be written iteratively", pros/cons). The algorithm-vs-program table, a priori/a posteriori, al-Khwarizmi, largest-of-three example, trace table and C code are (not from GfG).
 
 **Previous MCQ questions:**
 - **Which of the following algorithms can not be designed without recursion?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 46 (ET: N/A)]*

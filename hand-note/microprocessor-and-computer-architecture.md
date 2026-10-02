@@ -2810,6 +2810,16 @@ Two physical cores, each split into two logical threads by Hyper-Threading — f
 
 **RISC** and **CISC** are the two opposing philosophies for designing a processor's instruction set.
 
+- **RISC = Reduced Instruction Set Computer.** GfG: *"a small, uniform set of instructions"*, each finishing in one clock cycle.
+- **CISC = Complex Instruction Set Computer.** GfG: *"a large set of complex, variable-length instructions"* that can do several operations in one command and often need many cycles.
+
+Analogy: RISC is a toolbox with a few simple tools you use very quickly, many times. CISC is a Swiss-army machine with a special tool for every job — fewer steps, but each step is slower and the machine is bigger.
+
+### Why two philosophies exist (GfG history)
+
+- In the early days programmers wrote assembly by hand, and memory was expensive, so designers added **powerful complex instructions** to make programs short → **CISC** (Intel x86, VAX).
+- Once **high-level languages and compilers** took over, studies showed most programs use only a few simple instructions → designers made those simple ones very fast → **RISC** (1980s: Berkeley RISC, Stanford MIPS) (dates not from GfG).
+
 ### RISC — Reduced Instruction Set Computer
 
 ```
@@ -2821,6 +2831,13 @@ MANY registers (32+)
 HARDWIRED control unit (fast, no microcode)
 Larger code, but efficient, predictable pipelining
 ```
+GfG characteristics of RISC:
+1. Simple instruction decoding.
+2. One-word (fixed, usually 4-byte) instruction format.
+3. One clock cycle per instruction.
+4. Many general-purpose registers (register-to-register operations).
+5. Simple, few addressing modes.
+6. Uniform structure → ideal for **pipelining**.
 
 ### CISC — Complex Instruction Set Computer
 
@@ -2833,6 +2850,12 @@ FEWER registers (8-16)
 MICROPROGRAMMED control unit (flexible, slower)
 Smaller code, but harder to pipeline cleanly
 ```
+GfG characteristics of CISC:
+1. Complex instruction decoding.
+2. Multi-word, variable-size instructions (x86: **1–15 bytes**).
+3. Many clock cycles per instruction.
+4. Fewer general-purpose registers; operations work directly on memory.
+5. Many complex addressing modes.
 
 ### Side-by-side
 
@@ -2849,6 +2872,38 @@ Smaller code, but harder to pipeline cleanly
 | Power use | Low | Higher |
 | Examples | ARM, RISC-V, MIPS | Intel x86, AMD64 |
 
+Extra rows from GfG (Set 2 table):
+
+| Aspect | CISC | RISC |
+|---|---|---|
+| Number of instructions | Large (hundreds) | Fewer than ~100 |
+| Encoding | Variable 1–15 bytes | Fixed, typically 4 bytes |
+| Operand formats | Many addressing formats | Simple base + displacement |
+| Operations on | Memory and registers | Registers only |
+| Pipeline efficiency | Poor | One instruction per cycle |
+| RAM usage | Heavy | More efficient |
+| Compiler work | Less | More (compiler does the hard work) |
+| Examples (GfG) | Intel, AMD, 80386, VAX | SPARC, PowerPC, ARM, MIPS, RISC-V |
+
+### Performance equation view (GfG)
+
+```
+CPU Time = (Instructions / Program) x (Cycles / Instruction) x (Seconds / Cycle)
+```
+- **CISC** tries to **reduce instructions per program**, accepting more cycles per instruction.
+- **RISC** tries to **reduce cycles per instruction**, accepting more instructions per program.
+
+#### Numeric illustration (not from GfG)
+
+Same task, same 1 GHz clock (1 ns per cycle):
+
+| | Instructions | CPI | Time |
+|---|---|---|---|
+| CISC | 1 complex MULT | 10 | 1 × 10 × 1 ns = 10 ns |
+| RISC | 4 simple (LOAD, LOAD, MUL, STORE) | 1 (pipelined) | 4 × 1 × 1 ns = 4 ns |
+
+So **at the same clock speed, RISC usually executes programs faster** (more instructions per second, MIPS higher).
+
 ### A worked comparison
 
 ```
@@ -2863,18 +2918,53 @@ RISC:  LOAD  R1, [2:3]
 ```
 The CISC line is shorter to write but takes many cycles and resists pipelining; the RISC version is longer but every step is one cycle and the pipeline stays full — usually ending up just as fast, or faster.
 
+GfG's simpler example: adding two 8-bit numbers — CISC uses a single ADD that reads memory directly; RISC needs separate **load, operate, store** steps.
+
+### Advantages and disadvantages (GfG)
+
+| | RISC | CISC |
+|---|---|---|
+| Advantages | Faster execution (simple instructions); low power → ideal for phones/mobile; simpler, cheaper chip design; easy pipelining | Smaller code; rich instruction set makes assembly programming easier; **backward compatibility** with old software |
+| Disadvantages | Larger code size; compilers must do more work; limited built-in support for special complex tasks | Slower for complex instructions; higher power use; complex, costly hardware design |
+
+### Where each is used
+
+- **RISC:** smartphones and tablets (ARM), Apple M-series Macs, Raspberry Pi, routers, embedded systems, IBM POWER servers, RISC-V boards.
+- **CISC:** desktop and laptop PCs and servers with Intel/AMD x86-64 processors.
+- **EPIC** (GfG): Explicitly Parallel Instruction Computing — tries to combine RISC and CISC ideas with compiler-scheduled parallel instructions (Intel Itanium / IA-64).
+
 - Modern reality: today's x86 chips **decode** CISC instructions internally into small RISC-like **micro-operations**, so they are CISC on the outside but RISC-like inside. RISC still wins decisively on **performance per watt**, which is why ARM (RISC) dominates phones and, via Apple's M-series, now laptops too.
 
 ```mermaid
 flowchart LR
-    A[Instruction Set Philosophy] --> R[RISC]
-    A --> C[CISC]
-    R --> R1[Simple, fixed, 1 cycle]
-    C --> C1[Complex, variable, many cycles]
+    A["Instruction Set Philosophy"] --> R["RISC"]
+    A --> C["CISC"]
+    R --> R1["Simple, fixed, 1 cycle"]
+    C --> C1["Complex, variable, many cycles"]
 ```
 The two philosophies made opposite bets about where to put the complexity — RISC puts it in the compiler, CISC puts it in the hardware.
 
-*Source (GfG): RISC vs CISC — https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-risc-and-cisc/*
+### Common exam traps & quick MCQ facts
+
+- RISC = **Reduced** Instruction Set **Computer**; CISC = **Complex** Instruction Set Computer.
+- At the same clock, a **RISC processor works faster** (executes more instructions per second).
+- RISC → **hardwired** control; CISC → **microprogrammed** control.
+- RISC → **load/store architecture**; only LOAD and STORE access memory.
+- RISC has **more registers**; CISC has fewer.
+- RISC instructions are **fixed length**; x86 instructions are 1–15 bytes.
+- RISC code is **larger**; CISC code is smaller.
+- ARM, MIPS, SPARC, PowerPC, RISC-V = RISC. Intel x86, AMD64, VAX, Motorola 68000 = CISC.
+- Pipelining is easier in RISC.
+- RISC moves complexity to the **compiler**; CISC keeps it in **hardware**.
+
+### How to answer the previous questions
+
+- **"Compared to CISC, RISC processors at the same clock are / work…"** → faster (higher throughput, CPI ≈ 1); quote the numeric illustration.
+- **"RISC stands for…; two characteristics"** → Reduced Instruction Set Computer; fixed-length simple instructions, one cycle per instruction, load/store, many registers.
+- **Difference between RISC and CISC** → the side-by-side table (6–8 rows) + the MULT example.
+- **What is CISC and RISC (meaning)** → both definitions, characteristics lists, examples, and the performance-equation view.
+
+*Source (GfG): RISC vs CISC, Difference between RISC and CISC Processor (Set 2) — https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-risc-and-cisc/, https://www.geeksforgeeks.org/difference-between-risc-and-cisc-processor-set-2/*
 
 **Previous MCQ questions:**
 - **Compared to CISC and RISC, processors (at the same clock) are -----** *[Combined Bank Maintenance Engineer 2018 compact it 227 (ET: N/A)], [Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 249 (ET: N/A)]*
@@ -2890,6 +2980,8 @@ The two philosophies made opposite bets about where to put the complexity — RI
 
 A computer needs a way for the CPU to talk to peripherals — keyboards, disks, network cards. There are two broad styles, and a special fast path for bulk transfers.
 
+**I/O interfacing** = the hardware + rules that connect the CPU/memory to outside devices. Devices are slower than the CPU, use different data formats and signal levels, so an **interface (I/O module / controller)** sits in between to buffer data, convert formats and handle timing (not from GfG).
+
 ### Memory-mapped vs isolated (port-mapped) I/O
 
 ```
@@ -2900,10 +2992,37 @@ Memory-mapped I/O : device registers share the SAME address space as memory.
 Isolated I/O       : devices have their OWN separate address space, reached
                      only by special IN / OUT instructions.
 ```
+GfG: in isolated I/O the CPU uses the same buses for memory and I/O but **separate control signals** say which one it means (e.g. 8085 `IO/M`, or separate `IOR/IOW` and `MEMR/MEMW`); device addresses are called **ports**.
+
+| Aspect (GfG) | Isolated (I/O-mapped) I/O | Memory-mapped I/O |
+|---|---|---|
+| Address space | Separate for memory and I/O | Shared with memory |
+| Memory usage | All addresses available for memory | Some memory addresses reserved for I/O |
+| Instructions | Special **IN / OUT** | Same as memory (MOV, LOAD, STORE) |
+| I/O addressing | Port numbers (8085: 8-bit port → 256 ports) | Regular memory addresses (16/20-bit) |
+| Control signals | Separate IOR / IOW (or IO/M) | Only MEMR / MEMW |
+| Programming | More complex | Simpler; all memory instructions work on I/O |
+| Speed | Slower (fewer instruction choices) | Faster |
+| Hardware | More (extra control logic) | Less |
+| Example use | x86 PC ports, microcontrollers | Graphics frame buffer, NICs, ARM systems |
+
+Advantages / disadvantages (GfG):
+- **Isolated I/O:** + large independent I/O space, + easy to add/remove devices, + isolated from memory faults; − special slower instructions, − harder programming.
+- **Memory-mapped I/O:** + faster, + simple programming with normal instructions, + unified address space; − uses up memory addresses, − slow device can slow memory-bus access.
+
+### Three ways to transfer data: programmed, interrupt, DMA (not from GfG)
+
+| Method | How it works | CPU involvement | Good for |
+|---|---|---|---|
+| **Programmed I/O (polling)** | CPU keeps checking the device status flag in a loop | 100% busy waiting | Very simple, slow devices |
+| **Interrupt-driven I/O** | Device sends an interrupt when ready; CPU moves each byte in an ISR | Per byte/word | Keyboard, mouse |
+| **DMA** | DMA controller moves the whole block directly between device and memory | Only at start and end | Disks, network cards, sound, video |
 
 ### DMA (Direct Memory Access)
 
 DMA lets a peripheral transfer a block of data directly to/from main memory **without the CPU moving each word itself** — the CPU only sets it up and is freed to do other work while the transfer runs.
+
+GfG: the DMA controller *"generates memory addresses and controls timing"* and *"operates independently to complete the transfer"* after the CPU initialises it.
 
 ```
 DMA controller holds:
@@ -2917,6 +3036,15 @@ DMA controller then talks to memory directly, using the BUS GRANT signal
 to take over the address/data bus from the CPU
 ```
 
+#### DMA transfer step by step
+
+1. Device asks the DMA controller for service (**DMA request, DRQ**).
+2. DMA controller asks the CPU for the bus: **Bus Request (BR / HOLD)**.
+3. CPU finishes its current bus cycle, floats its buses and replies **Bus Grant (BG / HLDA)**.
+4. GfG: when **BG = 0** the CPU can read/write the DMA registers; when **BG = 1** the DMA controller talks directly to memory.
+5. DMA controller puts addresses on the address bus, issues RD/WR, and the data moves device ↔ memory. Address register increments, word count decrements.
+6. When the word count reaches 0, the DMA releases the bus and sends an **interrupt** to the CPU to say "done".
+
 Three transfer modes:
 ```
 Burst mode          : the whole block moves at once; CPU is paused meanwhile
@@ -2924,23 +3052,136 @@ Cycle stealing mode  : one word at a time, CPU can run between transfers
 Transparent mode     : transfers only when the CPU is otherwise idle
 ```
 
+| Mode (GfG) | Speed of transfer | Effect on CPU | Use |
+|---|---|---|---|
+| Burst (block) | Fastest | CPU blocked for the whole block | Large disk transfers |
+| Cycle stealing | Medium | CPU slowed slightly | Audio/video streaming |
+| Transparent | Slowest | No effect (uses idle cycles) | When CPU speed is the priority |
+
+**Why DMA is used for high-speed I/O devices:**
+- A disk or network card produces data faster than the CPU can copy it word by word with interrupts — each interrupt costs many cycles (save state, ISR, restore).
+- DMA **offloads the transfer** from the CPU, removing that bottleneck (GfG), so the CPU keeps executing programs in parallel.
+- Only **two interrupts-worth of CPU work per block** (set-up and completion) instead of one per byte.
+- Example DMA chips: Intel **8237** (4-channel), 8257 (not from GfG).
+
 ### 8255 PPI (Programmable Peripheral Interface)
 
 The **8255** is a general-purpose chip that gives a microprocessor extra I/O ports to talk to the outside world (keyboards, ADC/DAC, etc.). It has **three 8-bit bidirectional ports** (A, B, C), each of which can be programmed as input or output.
+
+GfG details:
+- **40-pin** IC, +5 V supply.
+- **Port A** (PA0–PA7): modes 0, 1, 2. **Port B** (PB0–PB7): modes 0, 1. **Port C**: split into **upper (PC4–PC7)** and **lower (PC0–PC3)**; used for BSR mode, mode 0 or handshake signals.
+- **Group A** = Port A + Port C upper; **Group B** = Port B + Port C lower.
+- Pins: D0–D7 (data), RD', WR', CS', A1, A0, RESET.
+
+| CS' | A1 | A0 | Selected | Example address |
+|---|---|---|---|---|
+| 0 | 0 | 0 | Port A | 80H |
+| 0 | 0 | 1 | Port B | 81H |
+| 0 | 1 | 0 | Port C | 82H |
+| 0 | 1 | 1 | Control register | 83H |
+
+#### Modes
+
+- **BSR (Bit Set/Reset) mode — D7 = 0:** only individual Port C bits are set or reset.
+- **I/O mode — D7 = 1:**
+  - **Mode 0 – simple I/O:** every port is plain input or output, no handshake.
+  - **Mode 1 – strobed / handshake I/O:** Port A or B does I/O, Port C bits act as handshake (STB, IBF, ACK, OBF, INTR); interrupt support, latched data.
+  - **Mode 2 – bidirectional:** only Port A; 5–6 Port C bits used for handshake; Port B in mode 0 or 1.
+
+#### I/O-mode control word (bit layout, not from GfG)
+
+```
+D7  D6 D5   D4   D3     D2   D1   D0
+1   Mode A  PA   PCU    ModeB PB  PCL      (1 = input, 0 = output for port bits)
+    00=M0                0=M0
+    01=M1                1=M1
+    1x=M2
+```
+
+#### Steps to communicate through the 8255
+
+1. Decide the mode and the direction of each port.
+2. Build the **control word** (e.g. all ports output in mode 0 → 1000 0000 = **80H**; Port A input, B and C output → 1001 0000 = **90H**).
+3. Write the control word to the **control register** address.
+4. Read/write the ports with IN/OUT (or MOV for memory-mapped).
+
+```
+MVI A, 80H     ; control word: mode 0, all ports output
+OUT 83H        ; write to control register
+MVI A, 55H
+OUT 80H        ; send 55H to Port A (e.g. LEDs)
+IN  81H        ; read Port B
+```
+(8085 code; port addresses from the GfG table; code not from GfG.)
 
 ### SPI (Serial Peripheral Interface)
 
 SPI is a simple, fast synchronous serial bus used to connect a microcontroller to nearby chips (sensors, memory, displays) using just a few wires: clock (SCLK), data out (MOSI), data in (MISO) and a select line (SS) for each device.
 
+GfG details:
+- **Synchronous**, **full-duplex**, **master–slave** protocol, short distance.
+- 4 lines: **MOSI** (Master Out Slave In), **MISO** (Master In Slave Out), **SCK/SCLK** (clock from master), **SS/CS** (slave select, one per slave).
+- *"In every clock cycle, one bit of data will be transmitted both from master to slave and from slave to master."*
+- 4 modes from **CPOL** (clock polarity) and **CPHA** (clock phase).
+- Configurations: **independent slave** (separate SS for each slave) and **daisy chain**.
+
+```
+   MASTER                SLAVE 1        SLAVE 2
+   SCLK  ------------+--> SCLK    +---> SCLK
+   MOSI  ------------+--> MOSI    +---> MOSI
+   MISO  <-----------+--- MISO    +---- MISO
+   SS1   --------------> SS
+   SS2   ------------------------------> SS
+```
+
+Advantages of SPI (GfG): high speed, simple hardware, full duplex, multiple slaves, low software overhead, widely supported. Disadvantages: one SS line per slave, short distance only, no acknowledgement or error checking, only one master (last two not from GfG).
+
+#### SPI (serial) vs parallel interface
+
+| Aspect (GfG serial vs parallel) | Serial (SPI) | Parallel |
+|---|---|---|
+| Wires | Few (4) | Many (8/16/32 + control) |
+| Cost | Low | High |
+| Long-distance reliability | Good | Skew and crosstalk problems |
+| Speed at short distance | Lower per clock | Higher per clock |
+| PCB space / pins | Small | Large |
+| Examples | SPI, I2C, UART, USB | 8255 ports, old printer port, data bus |
+
+**Advantages of SPI over a parallel interface:** far fewer pins and wires, cheaper, smaller board, no **skew** between bits, easy to add slaves, and high clock rates make it fast enough for sensors, flash memory and displays.
+
+SPI vs I2C vs UART (not from GfG except I2C 2-wire): SPI = 4 wires, full duplex, fastest; **I2C** = 2 wires (SDA, SCL), half duplex, addresses instead of SS lines; **UART** = asynchronous, no clock line (TX, RX).
+
 ```mermaid
 flowchart LR
-    CPU -->|sets up transfer| DMA[DMA Controller]
-    DMA -->|direct access, bus granted| MEM[Main Memory]
-    IO[I/O Device] <--> DMA
+    CPU["CPU"] -->|"sets up transfer"| DMA["DMA Controller"]
+    DMA -->|"direct access, bus granted"| MEM["Main Memory"]
+    IO["I/O Device"] <--> DMA
 ```
 Once the CPU hands over the bus, the DMA controller moves the whole block on its own — the CPU only gets interrupted again when the job is finished.
 
-*Source (GfG): Direct Memory Access (DMA) Controller in Computer Architecture, Programmable peripheral interface 8255 — https://www.geeksforgeeks.org/computer-organization-architecture/direct-memory-access-dma-controller-in-computer-architecture/, https://www.geeksforgeeks.org/programmable-peripheral-interface-8255/*
+### Common exam traps & quick MCQ facts
+
+- Memory-mapped I/O has **no separate IN/OUT instructions and no separate I/O address space / IO-M control signal**.
+- Isolated I/O = I/O-mapped I/O = port-mapped I/O; uses IN/OUT.
+- In memory-mapped I/O, all memory instructions (arithmetic, logic) can act on I/O ports.
+- DMA registers: address, word count, control.
+- DMA handshake: HOLD → HLDA (bus request → bus grant).
+- Burst mode is fastest; transparent mode never slows the CPU.
+- 8255 has **3 ports × 8 bits = 24 I/O lines**, 40 pins.
+- 8255 BSR mode: D7 = 0; I/O mode: D7 = 1. Mode 2 (bidirectional) only for Port A.
+- Control word 80H = all ports output, mode 0.
+- SPI lines: MOSI, MISO, SCLK, SS. SPI is synchronous and full duplex.
+- I2C uses 2 wires; SPI uses 4.
+
+### How to answer the previous questions
+
+- **"Feature not applicable / not present in memory-mapped I/O"** → separate IN/OUT instructions, separate I/O address space, or IO/M control line.
+- **Steps to communicate through the 8255** → ports & groups, modes, control-word format, the 4 programming steps and the code sample.
+- **What is DMA; why used for high-speed I/O** → definition, registers, 6 steps, modes table, and the "why" bullets (CPU free, no per-byte interrupt).
+- **What is SPI; advantages over parallel interface** → SPI definition, 4 signals, diagram, then the serial vs parallel table and the advantages paragraph.
+
+*Source (GfG): Direct Memory Access (DMA) Controller in Computer Architecture, Programmable peripheral interface 8255, Memory Mapped I/O and Isolated I/O, What is Serial Peripheral Interface (SPI)?, Serial vs Parallel Communication in Microprocessor — https://www.geeksforgeeks.org/computer-organization-architecture/direct-memory-access-dma-controller-in-computer-architecture/, https://www.geeksforgeeks.org/programmable-peripheral-interface-8255/, https://www.geeksforgeeks.org/computer-organization-architecture/memory-mapped-i-o-and-isolated-i-o/, https://www.geeksforgeeks.org/electronics-engineering/what-is-serial-peripheral-interface-spi/, https://www.geeksforgeeks.org/electronics-engineering/serial-vs-parallel-communication-in-microprocessor/*
 
 **Previous MCQ questions:**
 - **Which feature is not applicable for memory mapped I/O?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*

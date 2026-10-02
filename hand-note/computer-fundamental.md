@@ -2355,69 +2355,180 @@ Higher = faster, smaller and costlier. Lower = slower, bigger and cheaper.
 
 ## Motherboard, Ports, Buses & Expansion Cards (10, 1)
 
-### Motherboard
-- The **main circuit board** that joins CPU, RAM, storage and cards, and supplies power.
-- **Parts:** CPU socket, RAM slots, expansion slots (PCI/PCIe/AGP), chipset (**northbridge** = CPU/RAM/graphics; **southbridge** = I/O, USB, SATA, BIOS), power connector, BIOS chip, CMOS battery, heat sink.
-- **Form factors:** AT (old), **ATX** (305 × 244 mm), micro-ATX, mini-ITX etc.
-- **MPSU** (main power supply unit) controls/supplies power to the motherboard (MCQ answer).
+### Motherboard (start here)
+- **Simple idea:** GfG compares the motherboard to "**the main road system connecting all the important buildings**" of a city. It is the **main printed circuit board (PCB)** of a computer; every other part plugs into it.
+- **Three roles (GfG):** **interconnection** (links CPU, RAM, storage, cards), **power distribution** (supplies electricity to all parts), **expandability** (slots for upgrades).
+- Also called **system board, main board, logic board** (Apple) (not from GfG).
 
-### Expansion slots and cards
-- **Expansion cards** (video, sound, network, modem) are inserted into **expansion slots on the motherboard** (MCQ: "slots of CPU/motherboard").
-| Slot | Note |
+#### How a motherboard works (GfG)
+1. The **power supply** sends electricity when the PC is switched on.
+2. **Data buses** carry information between parts.
+3. **Northbridge** links the fast parts: **CPU, RAM, graphics (PCIe/AGP)**.
+4. **Southbridge** handles slower I/O: **BIOS, USB, SATA, PCI, audio**.
+5. All data moves as binary 1s and 0s.
+- In modern PCs the northbridge is built **into the CPU** and the southbridge is called the **PCH (Platform Controller Hub)** (not from GfG).
+
+#### Components (GfG table, extended)
+| Component | Function |
 |---|---|
-| **ISA** | Oldest |
-| **PCI** | Common in the past |
-| **AGP** | For **graphics cards** (MCQ: best for a video card is AGP in the old options) |
-| **PCIe** | Current standard; lanes x1…x16 |
+| **CPU socket/slot** | Holds the microprocessor with a locking lever (Intel LGA, AMD AM4/AM5 — not from GfG) |
+| **RAM (DIMM) slots** | Usually 2–4 slots for memory |
+| **Expansion slots** | AGP, PCI, PCIe, AMR, CNR — hold cards |
+| **Chipset: northbridge + southbridge** | Traffic controller between parts |
+| **BIOS/UEFI chip** | Firmware for booting |
+| **CMOS battery** | Keeps clock and BIOS settings |
+| **Power connectors** | 20/24-pin ATX main + 4/8-pin CPU |
+| **SATA / M.2 connectors** | Storage drives |
+| **Back-panel I/O ports** | USB, audio, LAN, video |
+| **Heat sink / fan headers** | Cooling |
+| **VRM** (voltage regulator module) | Gives the CPU clean, correct voltage (not from GfG) |
+- **MCQ "মাদার বোর্ডে কোনটি বিদ্যুৎ নিয়ন্ত্রণ করে?" (what controls power on the motherboard)** → **MPSU (Main Power Supply Unit)** — the bank answer. Technically the PSU (SMPS) supplies power and the VRM regulates it for the CPU.
 
-### Ports
+#### Form factors (GfG)
+| Form factor | Size | Notes |
+|---|---|---|
+| **AT** | old (1980s–2000s) | Two 6-pin power connectors |
+| **Standard ATX** | **305 × 244 mm** | 4 RAM slots, multiple PCIe; most common desktop |
+| **Micro-ATX** | 244 × 244 mm | Fewer slots; budget PCs |
+| **Extended ATX (E-ATX)** | 344 × 330 mm | 8 RAM slots, dual CPU; workstations/servers |
+| **Flex ATX** | Smallest ATX variant (Intel 1999) | |
+| **LPX** | Riser card, rear I/O | Slim desktops |
+| **BTX / Pico BTX** | For hot CPUs; discontinued by Intel | |
+| **Mini-ITX** | **17 × 17 cm** | Small PCs |
+| **Mini-STX** | 147 × 140 mm (2015) | Very small |
+- **Choosing a motherboard (GfG):** CPU socket compatibility (Intel/AMD), RAM slots/capacity, ports, physical size vs case.
+
+### Buses (GfG)
+- A **bus** = a set of parallel wires that carries signals between CPU, memory and I/O. The **system bus** is classified into three:
+
+| Bus | Carries | Direction | Note |
+|---|---|---|---|
+| **Data bus** | The actual data | **Bidirectional** | Width (e.g. 64-bit) = data moved per transfer |
+| **Address bus** | Memory/I/O **location** | **Unidirectional** (CPU → memory) | Width decides how much memory can be addressed |
+| **Control bus** | Read, write, interrupt, clock signals | Both | Coordinates operations |
+- **Worked example:** an address bus of **n lines** can address **2ⁿ** locations.
+  - 16 lines → 2¹⁶ = **65,536 = 64 KB** (8085 microprocessor).
+  - 20 lines → 2²⁰ = **1 MB** (8086).
+  - 32 lines → 2³² = **4 GB** (why 32-bit Windows saw only ~4 GB RAM).
+- **Internal bus** (inside the motherboard) vs **external/expansion bus** (PCIe, USB) (not from GfG).
+
+### Expansion slots and cards (GfG)
+- **Expansion slot** = a socket on the **motherboard** that holds an **expansion card** so the motherboard gets direct access to it. → MCQ "Expansion cards are inserted into ___" → **expansion slots on the motherboard** (some option sets say "slots of the CPU/motherboard").
+- **Expansion cards:** graphics/video card, sound card, network card (NIC), modem card, TV tuner, RAID/SATA controller, USB card.
+
+| Slot | GfG note |
+|---|---|
+| **ISA** (Industry Standard Architecture) | "**Oldest** type of expansion slot" (8/16-bit) |
+| **PCI** (Peripheral Component Interconnect) | "Most prevalent form of internal expansion" in older PCs |
+| **AGP** (Accelerated Graphics Port) | Designed **only for graphics cards** — the best old choice for a video card (MCQ) |
+| **PCIe** (PCI Express) | "**Most advanced**"; lanes **x1, x2, x4, x8, x16, x32**; more lanes = faster; video cards use **x16** |
+| **ePCIe** | External PCIe via a special cable |
+- **Lane rule (GfG):** a card fits a slot with **equal or more** lanes, not fewer — an x1 card fits an x16 slot, but an x16 card does not fit an x1 slot. Each lane = 2 signal pairs (4 wires), send + receive.
+- **Installing a card (GfG):** shut down, unplug the PSU, hold the card by the metal plate (not gold contacts), align and press firmly, screw it in.
+- **Best video card specification (MCQ):** in old option lists (ISA, PCI, AGP) → **AGP**; in modern lists → **PCIe x16**.
+
+### Ports (GfG)
+- A **port** is a connector on the computer where an external device is plugged in. **Physical ports** (hardware) vs **logical ports** (software numbers like HTTP 80).
+
 | Port | Use |
 |---|---|
-| **Serial** | Sends **1 bit at a time**; DB-9; modems, controllers |
-| **Parallel** | **8 bits** at once; DB-25; printers |
-| **USB** | Universal; keyboards, drives; power too |
-| **PS/2** | Old keyboard/mouse |
-| **VGA / DVI / HDMI / DisplayPort** | Video (VGA analog; HDMI audio + video) |
-| **Ethernet (RJ-45)** | Network cable |
-| **Audio jacks** | Speaker, mic |
-| **MIDI** | Connect **electronic music instruments** (MCQ) |
-- **USB has three main generations/specifications** (MCQ answer: three) — USB 1.x, 2.0, 3.x. (Count is the bank's answer; USB4/USB-C also exist; verify.)
-- **Serial vs parallel port (written):**
-| Point | Serial | Parallel |
-|---|---|---|
-| Bits | 1 at a time | Many together |
-| Wires | Fewer | More |
-| Speed | Lower (but good for long distance) | Higher for short distance |
-| Cable length | Long | Short (< 2 m) |
-| Uses | Modems, security cameras | Printers, drives |
-| Connector | DB-9 | DB-25 |
+| **USB** | Universal: keyboard, mouse, printer, drives; carries **power** too; versions 2.0, 3.x, **USB-C** connector |
+| **Ethernet (RJ-45)** | Wired LAN with Cat5/Cat6 cable |
+| **HDMI** | **Audio + video** in one cable (monitor, TV, projector) |
+| **VGA** | **Analog** video (15-pin) |
+| **DVI** | Digital video |
+| **DisplayPort** | High-resolution digital video |
+| **Audio jacks** | Colour coded: green = speaker, pink = mic, blue = line-in (colours not from GfG) |
+| **PS/2** | Old round keyboard (purple) / mouse (green) port |
+| **Serial (COM, RS-232)** | 1 bit at a time, **DB-9** |
+| **Parallel (LPT)** | 8 bits at a time, **DB-25**, printers |
+| **MIDI** | Musical Instrument Digital Interface — connects **electronic music instruments** (keyboard/synthesizer) (MCQ; not from GfG) |
+| **Thunderbolt, eSATA, FireWire (IEEE 1394)** | Fast external devices (not from GfG) |
 
-### Interfaces
-- **SCSI** (Small Computer System Interface) is pronounced **"scuzzy"** (MCQ). It connects disks, tape drives, scanners. SCSI is a **fast** interface (one MCQ says the fastest is SCSI). **SAS** (serial attached SCSI) supports 65,535 devices.
-- **IDE vs SATA:** IDE (1986, parallel) is slower; **SATA** (2003, serial) supports hot-plug and thin cables.
-- **IRQ 1** is assigned to the **keyboard** (MCQ; IRQ = interrupt request line).
-- **Modem** converts **digital data to analog signals** and back (MCQ).
+#### Logical (network) ports (GfG)
+- **Well-known 0–1023** (HTTP 80, HTTPS 443, FTP 21, SSH 22), **registered 1024–49151** (MySQL 3306, SQL Server 1433), **dynamic/private 49152–65535**.
 
-### Power supply
-| Point | AT | ATX |
+#### USB generations (MCQ)
+| Generation | Speed (not from GfG) |
+|---|---|
+| USB 1.x (1996) | 1.5 / 12 Mbps |
+| USB 2.0 (2000) | 480 Mbps (Hi-Speed) |
+| USB 3.x (2008+) | 5 / 10 / 20 Gbps (SuperSpeed) |
+| USB4 (2019) | 40 Gbps (and higher in v2) |
+- The bank answer to "how many generations of USB specifications" is **three** (1.x, 2.0, 3.x — from the older question date); USB4 now makes four (verify).
+
+### Serial port vs parallel port (GfG — written)
+| Feature | Serial port | Parallel port |
 |---|---|---|
-| Connectors | **Two 6-pin (P8 & P9)** | One 20/24-pin |
-| On/off | Manual switch | Software controlled |
+| Transmission | **1 bit at a time**, single stream | **8 bits at a time** on 8 wires |
+| Speed | Lower | Higher (short distance only) |
+| Wires | Fewer, simple, cheap | More |
+| Connector | **DB-9** (male) | **DB-25** (female) |
+| Distance | Long cables OK | Limited to about **2 m** |
+| Interference | Less crosstalk/EMI | More EMI, signal skew |
+| Uses | Modems, controllers, security cameras | Printers, zip drives, old CD-ROM drives |
+| Other names | COM port, RS-232 | LPT port, Centronics |
+- **Serial disadvantages (GfG):** slower than USB, missing on new PCs, needs baud-rate setup. **Parallel disadvantages:** short distance, bulky, more EMI. **Parallel advantage:** supports **DMA**.
+- Modern twist: most new interfaces (USB, SATA, PCIe) are **serial** because high-speed serial avoids parallel timing skew (not from GfG).
+
+### Storage and device interfaces
+- **SCSI = Small Computer System Interface**, pronounced **"scuzzy"** (MCQ). Connects disks, tape drives, scanners; daisy-chains several devices; in the old option sets it is the **fastest interface** (vs IDE, serial, parallel) (bank answer). **SAS** (Serial Attached SCSI) supports up to **65,535** devices.
+- **IDE (PATA) vs SATA (GfG):** IDE (1986) parallel, 40/80-wire ribbon, slower, master/slave jumpers; **SATA** (2003) serial, thin cable, **hot-plug**, 1.5/3/6 Gb/s.
+- **IRQ (Interrupt Request) lines:** **IRQ 1 = keyboard**, IRQ 0 = system timer, IRQ 6 = floppy, IRQ 14 = primary IDE (not from GfG; MCQ answer = keyboard).
+- **Modem** (**mo**dulator–**dem**odulator) converts **digital data to analog signals** (modulation) and back (demodulation) (MCQ; not from GfG).
+
+### AT vs ATX power supply (GfG — both are SMPS)
+| Aspect | AT | ATX |
+|---|---|---|
+| Full form | Advanced Technology | Advanced Technology **Extended** |
+| Main connectors | **Two 6-pin (P8 & P9)** | **One 20/24-pin** |
+| Pin rows | Single row | Two rows |
+| On/off | **Physical manual switch** | **Software-controlled** (soft power, shutdown from OS) |
 | Power | < 250 W | > 300 W |
-| Made by | IBM (1984) | Intel (1995) |
-- MCQ answer: **AT supplies use P8 & P9 connectors.**
+| Special connector | Mini-Molex (floppy) | SATA power |
+| Maker / year | IBM, 1984 | Intel, 1995 |
+- MCQ answer: **AT supplies use P8 & P9 connectors; ATX uses a single 20/24-pin connector and soft power.**
 
 ```mermaid
 flowchart TD
   MB["Motherboard"] --> CPU["CPU socket"]
   MB --> RAM["RAM slots"]
-  MB --> EX["Expansion slots (PCIe)"]
-  MB --> P["Ports: USB, HDMI, LAN"]
-  MB --> PW["Power connector"]
+  MB --> NB["Northbridge: CPU RAM PCIe"]
+  MB --> SB["Southbridge: USB SATA BIOS"]
+  MB --> EX["Expansion slots: PCIe x16, x1"]
+  MB --> P["Back ports: USB, HDMI, LAN"]
+  MB --> PW["24-pin ATX power"]
 ```
 Everything plugs into the motherboard, which passes data and power between the parts.
 
-*Source (GfG): Motherboard; Expansion Slot in Computer; Types of Computer Ports; Difference between Serial Port and Parallel Port; What is SCSI; Difference between IDE and SATA; Difference between AT and ATX Power Supply — https://www.geeksforgeeks.org/computer-organization-architecture/what-is-a-motherboard/ ; https://www.geeksforgeeks.org/computer-organization-architecture/expansion-slot-in-computer/ ; https://www.geeksforgeeks.org/computer-organization-architecture/types-of-computer-ports/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-serial-port-and-parallel-ports/ ; https://www.geeksforgeeks.org/computer-networks/what-is-small-computer-system-interface-scsi/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-ide-and-sata/ ; https://www.geeksforgeeks.org/difference-between-at-and-atx-power-supply/. MIDI, IRQ 1, MPSU, modem, USB generation count and "fastest interface" are not from GfG (question-bank answers).*
+### Common exam traps & quick MCQ facts
+- Expansion cards go into **expansion slots** on the **motherboard**.
+- **ISA = oldest**, **PCIe = newest/fastest**, **AGP = graphics only**.
+- **SCSI** is pronounced **"scuzzy"**.
+- **Modem** = digital ↔ analog.
+- **MIDI** port = electronic musical instruments.
+- **IRQ 1 = keyboard**.
+- **AT PSU = P8 & P9**, manual switch; **ATX = 20/24-pin**, soft power.
+- Standard ATX = **305 × 244 mm**; Mini-ITX = 17 × 17 cm.
+- **Serial = DB-9**, 1 bit; **Parallel = DB-25**, 8 bits, ≤ 2 m.
+- **HDMI** carries audio + video; **VGA** is analog.
+- Address bus is **unidirectional**; data bus **bidirectional**; n address lines → **2ⁿ** locations.
+- Northbridge = fast parts (CPU, RAM, graphics); southbridge = I/O (USB, SATA, BIOS).
+
+### How to answer the previous questions
+- **Expansion cards are inserted into:** expansion slots (on the motherboard).
+- **How many USB generations:** three (1.x, 2.0, 3.x) per the bank answer; note USB4.
+- **SCSI pronounced as:** "scuzzy".
+- **Digital → analog device:** modem.
+- **Port for electronic instrument:** MIDI.
+- **Best specification for a video card:** AGP (old options) / PCIe x16 (modern).
+- **IRQ1 assigned to:** keyboard.
+- **AT vs ATX power supply:** P8 & P9 two 6-pin vs one 20/24-pin; manual vs soft switch; table.
+- **Fastest interface:** SCSI (in the old option set).
+- **What controls power on the motherboard:** MPSU (main power supply unit).
+- **Serial vs parallel port (written):** GfG comparison table + advantages/disadvantages + uses.
+
+*Source (GfG): Motherboard; Expansion Slot in Computer; Types of Computer Ports; Difference between Serial Port and Parallel Port; What is a Computer Bus; Difference Between System Bus and Address Bus; What is SCSI; Difference between IDE and SATA; Difference between AT and ATX Power Supply — https://www.geeksforgeeks.org/computer-organization-architecture/what-is-a-motherboard/ ; https://www.geeksforgeeks.org/computer-organization-architecture/expansion-slot-in-computer/ ; https://www.geeksforgeeks.org/computer-organization-architecture/types-of-computer-ports/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-serial-port-and-parallel-ports/ ; https://www.geeksforgeeks.org/computer-organization-architecture/what-is-a-computer-bus/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-system-bus-and-address-bus/ ; https://www.geeksforgeeks.org/computer-networks/what-is-small-computer-system-interface-scsi/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-ide-and-sata/ ; https://www.geeksforgeeks.org/difference-between-at-and-atx-power-supply/. MIDI, IRQ numbers, MPSU, VRM, PCH, modem, USB speeds/generation count, audio colours and "fastest interface" are not from GfG (question-bank answers).*
 
 **Previous MCQ questions:**
 - **The Expansion cards are inserted into ______ in a computer.** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*
@@ -2436,54 +2547,139 @@ Everything plugs into the motherboard, which passes data and power between the p
 
 ## E-Government, Digital Bangladesh & Bangladesh ICT Facts (3, 8)
 
-### E-governance / e-government
-- **E-Governance** = using **ICT** to give government services, share information and join separate systems. Stakeholders: government, citizens, businesses.
-| Type | Meaning | Example |
+### E-governance / e-government (start here)
+- **Simple idea:** instead of standing in a long queue at a government office, you get the service on a website, an app or at a nearby digital centre. That is **e-government**.
+- **GfG definition:** E-Governance is "the application of **Information and Communication Technology (ICT)** for providing government services." It improves **coherence, productivity, transparency and accountability**.
+- **E-government vs e-governance (not from GfG):** *e-government* = the government **delivering services online** (the tool); *e-governance* = the wider use of ICT to **govern** — policy making, citizen participation, transparency (the process). Exams often use them as the same thing.
+- **Core elements / stakeholders (GfG):** **Government, Citizens, Businesses/Investors.**
+
+### Four types / models of e-governance (GfG)
+| Type | Meaning (GfG) | Bangladesh example (not from GfG) |
 |---|---|---|
-| **G2C** | Government → Citizen | NID, e-passport, birth registration |
-| **G2B** | Government ↔ Business | e-tender, e-TIN, VAT online |
-| **G2G** | Between departments | Shared databases |
-| **G2E** | Government → Employee | Leave, salary, training |
-- **Advantages:** faster and cheaper service, transparency, less corruption, more revenue. **Disadvantages:** unequal internet access, trust and security issues.
-
-### Digital Bangladesh and Smart Bangladesh
-- **Smart Bangladesh (MCQ): Smart Citizen → Smart Government → Smart Economy → Smart Society.**
-- **How e-government follows the Digital Bangladesh vision (written):** offer services online through the **National Portal**, **Union Digital Centres**, digital payment (bKash, Nagad), NID database, e-file, e-procurement. (bank answer, not from GfG)
-- **Factors needed:** ICT infrastructure (broadband, fibre, power), affordable internet and devices, **digital literacy**, skilled staff, laws and cyber security, political will, funding, data centre. (bank answer)
-
-### Government entities and initiatives (bank answers, not from GfG)
-| Entity | Initiative |
-|---|---|
-| **a2i** (Aspire to Innovate, ICT Division) | Union Digital Centres, National Portal |
-| NID Wing, Election Commission | National ID, online services |
-| Immigration & Passports | e-Passport |
-| NBR | e-TIN, online VAT/returns |
-| CPTU | **e-GP portal: eprocure.gov.bd** (MCQ answer) |
-| **BPSC** | Online application, exam and result system |
-| Health | Shastho Batayon 16263, Surokkha (vaccine), telemedicine, DHIS2 |
-| Education | Online admission, e-book, Muktopaath, online classes |
-
-### BREB and Fourth Industrial Revolution services (written)
-- Bangladesh Rural Electrification Board examples: **prepaid/smart meters**, **online billing and mobile payment**, mobile app and complaint line, SCADA/automation, online new-connection application. (bank answer)
-
-### Other Bangladesh ICT facts (bank answers; verify)
-| Question | Answer |
-|---|---|
-| Bangladesh Computer Council (BCC) established | **1990** (Act No. IX of 1990) |
-| ICT Division started activity | 4 December 2011 (moved under Posts, Telecom and IT Ministry in 2014) |
-| First live video share app | **Bioscope** (Grameenphone, 2016) |
-| Pipilika | Bangla **search engine** (MCQ answer wording "Bangladeshi Browser") |
+| **G2C** — Government to Citizen | Services directly to people, anytime anywhere; pay fees online; saves time and cost | NID correction, e-Passport, birth/death registration, land mutation (e-Namjari), online exam results |
+| **G2B** — Government to Business | Timely business information, transparent dealings, online licences | **e-GP (e-tender)**, e-TIN, online VAT return, trade licence, RJSC company registration |
+| **G2G** — Government to Government | Departments share databases and cooperate (local or international) | NID database shared with banks/passport office, **e-Nothi (e-file)** |
+| **G2E** — Government to Employee | Leave, salary, holiday balance, HR training | iBAS++ salary, PMIS, online leave |
 
 ```mermaid
 flowchart LR
   G["Government"] --> P["Portal / App / Union Digital Centre"]
-  P --> C["Citizen"]
-  P --> B["Business"]
-  G --> E["Employee"]
+  P --> C["Citizen: G2C"]
+  P --> B["Business: G2B"]
+  G --> GG["Other offices: G2G"]
+  G --> E["Employee: G2E"]
 ```
-E-government connects the state with citizens (G2C), business (G2B), other offices (G2G) and staff (G2E).
 
-*Source (GfG): E-Governance — https://www.geeksforgeeks.org/computer-networks/e-governance/. All Bangladesh-specific facts (Smart Bangladesh, BCC year, a2i, e-GP, BREB, BPSC, health/education services, Bioscope, Pipilika) are not from GfG; they come from the question bank's answers and should be checked.*
+### Advantages and disadvantages (GfG)
+| Advantages | Disadvantages |
+|---|---|
+| Faster, more efficient and cheaper service | **Unequal internet access** (digital divide: rural vs urban) |
+| More **transparency**, less corruption (fewer middlemen) | Limited trustworthy online information |
+| Lower operating cost | Possible government bias influencing opinion |
+| More **revenue** collection (online tax/VAT) | Cyber security and privacy risks (not from GfG) |
+| Better relationship between public and authority | Needs digital literacy and stable power (not from GfG) |
+
+### Digital Bangladesh → Smart Bangladesh
+- **Digital Bangladesh** (announced **2008**, target **2021**) had four pillars: **human resource development, connecting citizens, digital government, ICT in business** (not from GfG; verify).
+- **Smart Bangladesh Vision 2041** — four pillars (MCQ): **Smart Citizen → Smart Government → Smart Economy → Smart Society** (web source; not from GfG).
+
+| Pillar | Main idea |
+|---|---|
+| **Smart Citizen** | Universal high-speed internet + smartphone, digital literacy, skills |
+| **Smart Government** | All public services digital and paperless; transparent, accountable (e-governance, blockchain) |
+| **Smart Economy** | Cashless, tech-driven businesses, startups, innovation |
+| **Smart Society** | Inclusive, sustainable, connected society |
+
+#### How e-government implements the Digital Bangladesh vision (written)
+1. **One-stop online services** through the **National Portal (bangladesh.gov.bd)** — 50,000+ office websites.
+2. **Union Digital Centres (UDC)** — 8,000+ centres bring services to villages (birth registration, land records, e-commerce, MFS).
+3. **Digital identity:** NID database used for SIM registration, banking KYC, passport.
+4. **Digital payment:** MFS (**bKash, Nagad, Rocket**), e-challan, online tax/VAT.
+5. **Paperless office:** **e-Nothi / D-Nothi** (e-file), e-GP procurement.
+6. **Service innovation & capacity building** by a2i; Digital Services Accelerator.
+(Bank answer; not from GfG; numbers verify.)
+
+#### Factors needed to implement Digital Bangladesh (written)
+- **Infrastructure:** nationwide broadband/fibre (Info-Sarker), 4G/5G, reliable electricity, **data centre** (national Tier IV DC).
+- **Affordability:** cheap internet and devices.
+- **Human resource:** **digital literacy**, ICT education, skilled government staff.
+- **Legal framework:** ICT Act, Digital/Cyber Security Act, data protection, e-signature law (CCA).
+- **Security:** CIRT (BGD e-GOV CIRT), secure systems.
+- **Content and services:** Bangla content, citizen-centric services.
+- **Political will, funding, public–private partnership, change management.**
+
+### Government entities and their e-government initiatives (bank answers; verify)
+| Entity | Initiative |
+|---|---|
+| **a2i** (Aspire to Innovate, ICT Division + Cabinet Division, UNDP support) | Union Digital Centres, National Portal, e-Nothi, 333 helpline, ekShop |
+| **Election Commission (NID Wing)** | National ID, online NID services |
+| **Dept. of Immigration & Passports** | **e-Passport**, MRP |
+| **NBR** | e-TIN, online income tax return, online VAT |
+| **CPTU / BPPA** (Central Procurement Technical Unit) | **e-GP portal — www.eprocure.gov.bd** (MCQ: government procurement website) |
+| **Bangladesh Bank** | BACH, RTGS, NPSB, online CIB |
+| **Land Ministry** | e-Mutation (e-Namjari), online land tax |
+| **Bangladesh Railway** | Online ticketing |
+
+#### BPSC (Bangladesh Public Service Commission) initiatives (written)
+- **Online application** for BCS and non-cadre posts (teletalk portal **bpsc.teletalk.com.bd**), **online fee payment via mobile**, **online admit card download**, **SMS notification**, **results published online**, **online merit list / recommendation**, OMR-based MCQ evaluation, digital record management (bank answer; verify).
+
+#### Health and education sector initiatives (written)
+| Health | Education |
+|---|---|
+| **Shastho Batayon 16263** health hotline | **Online admission** (school/college/university — e.g. xiclassadmission) |
+| **Surokkha** app/website (COVID-19 vaccine registration) | **e-Book** (NCTB textbooks online) |
+| **Telemedicine** at Upazila hospitals, Community clinics' e-health | **Muktopaath** (online learning platform) |
+| **DHIS2** health information system | **Shikkhok Batayon** (teachers' portal), **Konnect** |
+| Online doctor appointment, e-prescription | Online classes on Sangsad TV / "Ghore Boshe Shikhi" (COVID era) |
+| Hospital automation | Online results (education board), online stipends via MFS |
+
+### BREB and the Fourth Industrial Revolution (written — 5 initiatives)
+- **Bangladesh Rural Electrification Board** examples:
+  1. **Prepaid / smart meters** (pay before use, remote reading).
+  2. **Online and mobile bill payment** (bKash, Nagad, Rocket, bank apps).
+  3. **Online new-connection application** and tracking.
+  4. **Mobile app / call centre** for complaints and outage information.
+  5. **SCADA and automation** of substations; **GIS mapping** of the network.
+  6. Digital billing (e-bill via SMS), **solar/net metering** programmes.
+(bank answer; not from GfG)
+
+### Other Bangladesh ICT facts (bank answers; verify)
+| Question | Answer |
+|---|---|
+| **Bangladesh Computer Council (BCC) established** | **1990** — Act No. IX of 1990 (started in 1983 as National Computer Board) |
+| **ICT Division / ICT office started** | ICT Division started activity on **4 December 2011**; became a division of the Ministry of Posts, Telecommunications and IT in **2014** |
+| **First live video sharing app of Bangladesh** | **Bioscope** (Grameenphone, 2016) |
+| **Pipilika (www.pipilika.com)** | First **Bangla search engine** (2013, SUST + GigaTech); MCQ answer wording = "a Bangladeshi browser / search engine" |
+| **Government procurement website** | **www.eprocure.gov.bd** (e-GP) |
+| National helpline | **333** (government information), **999** (emergency) |
+| National Portal | bangladesh.gov.bd |
+| First satellite | **Bangabandhu Satellite-1**, launched **12 May 2018** |
+| Digital Bangladesh Day | **12 December** |
+
+### Common exam traps & quick MCQ facts
+- E-governance = ICT for government services (GfG). Types: **G2C, G2B, G2G, G2E**.
+- e-tender / e-procurement = **G2B**; NID, passport = **G2C**; e-file between ministries = **G2G**; salary/leave = **G2E**.
+- Smart Bangladesh pillars: **Smart Citizen, Smart Government, Smart Economy, Smart Society** (target **2041**).
+- Digital Bangladesh target year **2021**; Smart Bangladesh **2041**.
+- **e-GP = eprocure.gov.bd** (CPTU).
+- **Pipilika** = Bangla search engine (not a browser in reality).
+- **BCC = 1990**; **Bioscope** = first live video sharing app.
+- **a2i** runs Union Digital Centres and the National Portal.
+- Main disadvantage of e-government = **digital divide** (unequal internet access).
+
+### How to answer the previous questions
+- **What is Smart Bangladesh:** vision 2041 with 4 pillars — smart citizen, government, economy, society (+ one line each).
+- **What is Pipilika:** Bangla search engine (MCQ option may say "Bangladeshi browser/search engine").
+- **Government procurement website:** www.eprocure.gov.bd (e-GP by CPTU).
+- **BCC establishment year:** 1990. **ICT office start:** ICT Division, 4 Dec 2011.
+- **First live video sharing app:** Bioscope.
+- **BREB 5 initiatives:** prepaid/smart meter, mobile bill pay, online connection, app/call centre, SCADA/GIS.
+- **What is e-government, how via Digital Bangladesh:** GfG definition + 4 types table + the 6-point implementation list.
+- **Factors to implement Digital Bangladesh:** infrastructure, affordability, literacy, legal, security, content, will/funding.
+- **Entities with e-government initiatives + BPSC:** entity table + BPSC online application/admit/result list.
+- **Health and education initiatives:** the two-column table.
+
+*Source (GfG): E-Governance — https://www.geeksforgeeks.org/computer-networks/e-governance/. Smart Bangladesh pillars from web results (https://dig.watch/resource/smart-bangladesh ; https://digitalmahbub.com/smart-bangladesh/). All other Bangladesh-specific facts (Digital Bangladesh pillars, BCC year, ICT Division date, a2i, e-GP, BREB, BPSC, health/education services, Bioscope, Pipilika, helplines, satellite) are not from GfG; they come from the question bank's answers and should be checked.*
 
 **Previous MCQ questions:**
 - **What is Smart Bangladesh?** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 29 (ET: BUET)]*

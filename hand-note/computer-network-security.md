@@ -1161,8 +1161,10 @@ The diagram shows the two-way process; the key controls both steps.
 | Choose e | 1 < e < 20, gcd(e, 20) = 1 | 7 |
 | Find d | (d × 7) mod 20 = 1 | 3 |
 | Public / private key | (7, 33) / (3, 33) | — |
-| Encrypt M = 4 | C = 4^7 mod 33 | **31** |
-| Decrypt | M = 31^3 mod 33 (31² mod 33 = 4; 4 × 31 = 124 mod 33 = 4) | **4** |
+| Encrypt M = 4 | C = 4^7 mod 33 = 16384 mod 33 | **16** |
+| Decrypt | M = 16^3 mod 33 = 4096 mod 33 | **4** |
+
+- Note: the GfG page prints C = 31 here, which is an arithmetic slip (4^7 = 16384 = 33 × 496 + 16). C = 31 is the answer when e = 3 (4³ = 64 mod 33 = 31), as in the Public-Key Cryptography topic.
 
 - **ECC** gives the same strength as RSA with much **smaller keys**; curve `y² = x³ + ax + b mod p`; used in phones, IoT, TLS, Bitcoin.
 
@@ -2050,64 +2052,157 @@ if (password_verify($_POST['pass'], $hash)) { echo "Login OK"; }
 ## Phishing, Cyber Attack Types & Hackers (1, 11)
 
 ### Phishing
-- **Phishing** = a fake message (email, SMS, call, social post) that tricks a person into giving passwords, card numbers or other secrets.
+- **Simple idea:** phishing = **"fishing" for passwords** — the attacker throws a fake bait (email, SMS, call, post) and waits for someone to bite.
+- **Definition (GfG):** phishing is a cyber attack used to **steal users' information** such as login details and credit card numbers, by pretending to be a trusted organisation.
 - The attacker uses **urgency, fear and trust**. Stolen data leads to identity theft, money fraud and account takeover.
+- MCQ: "an email sent with web links that direct users to malicious websites" = **phishing**.
 
 ```mermaid
 flowchart LR
-    A[Attacker sends fake message] --> B[Victim clicks link]
-    B --> C[Fake login page]
-    C --> D[Credentials stolen]
-    D --> E[Fraud / account takeover]
+    A["Attacker sends fake message"] --> B["Victim clicks link"]
+    B --> C["Fake login page"]
+    C --> D["Credentials stolen"]
+    D --> E["Fraud or account takeover"]
 ```
 The flow shows how one click on a fake link can end in stolen accounts.
 
-### Types of phishing
-| Type | Meaning |
-|---|---|
-| Email phishing | Fake mail pretending to be a real company |
-| Spear phishing | Targeted at one person after research |
-| Whaling | Targeted at top executives |
-| Vishing | Voice call phishing |
-| Smishing | SMS phishing |
-| Clone phishing | Copy of a real email with a bad link/attachment |
-| Angler phishing | Fake customer-service accounts on social media |
-| Pharming | DNS is changed so a correct URL opens a fake site |
-| HTTPS phishing | Fake site that also has a padlock/SSL |
-| Pop-up phishing | Fake browser pop-ups |
-| Evil twin | Fake Wi-Fi hotspot |
+#### How a phishing attack is carried out (step by step)
+1. **Research:** attacker picks a target brand (e.g. a bank) or a person (LinkedIn, Facebook).
+2. **Bait:** builds a look-alike domain (`dutchbangla-bank-verify.com`) and a cloned login page.
+3. **Delivery:** sends email/SMS/call with urgency: "Your account will be blocked in 24 hours".
+4. **Hook:** victim clicks, types username, password, OTP or card number.
+5. **Use:** attacker logs in to the real site, moves money, or sells the data.
+6. **Cover:** page redirects the victim to the real site so they suspect nothing.
+
+#### Damage caused by phishing (Bangla question "কী ক্ষতি হতে পারে")
+- Money loss from bank/mobile-banking accounts; identity theft; account takeover (email, social media).
+- **Malware/ransomware** installed from attachments → whole office network infected.
+- Data breach of company secrets → fines, lawsuits, reputation loss.
+- Used as the first step of bigger attacks (e.g. the 2016 Bangladesh Bank heist began with spear-phishing emails — not from GfG).
+
+### Types of phishing (GfG — 11 types)
+| Type | Method | Target |
+|---|---|---|
+| **Email phishing** | Fake mail pretending to be a real company; urgency; bad attachment | General users |
+| **Spear phishing** | Highly personalised after research | One person / department |
+| **Whaling** | CEO fraud, researched on LinkedIn | Top executives (CEO, CFO) |
+| **Vishing** | Voice call, spoofed caller ID | Account holders |
+| **Smishing** | SMS with a bad link | Mobile users |
+| **Clone phishing** | Copy of a real earlier email with link/attachment swapped | Previous recipients |
+| **Angler phishing** | Fake customer-service accounts on social media | Platform users |
+| **Pharming** | DNS poisoning; correct URL opens a fake site | All visitors |
+| **HTTPS phishing** | Fake site that also has a padlock/SSL certificate | Security-aware users |
+| **Pop-up phishing** | Fake "security alert" pop-ups | Web browsers |
+| **Evil twin** | Fake Wi-Fi hotspot ("Cafe_WiFi_Free") → MITM | Public Wi-Fi users |
+- Real case (GfG): **2016 Snapchat** — scammer impersonated the CEO (whaling) and got payroll data.
 
 ### Warning signs and prevention
-- Urgent or threatening language, generic greeting, spelling mistakes, sender domain slightly wrong, link text ≠ real link, unexpected attachment.
-- Prevention: verify the sender, enable **MFA**, keep software/browser updated, avoid public Wi-Fi for banking, never give passwords by email, report the message, train staff.
+- **Warning signs:** urgent or threatening language, generic greeting ("Dear customer"), spelling mistakes, sender domain slightly wrong (`amazon@domainregistrar.com`), link text ≠ real link (hover to see), unexpected attachment, request for OTP/PIN.
+- **Prevention:** verify the sender, **hover over links**, enable **MFA**, keep software/browser updated, avoid public Wi-Fi for banking, never give passwords/OTP by email or phone, report the message, train staff (phishing simulations), use email filters with **SPF/DKIM/DMARC** (not from GfG), AI-based email security (GfG threats page).
 
 ### Phishing vs pharming
 | Aspect | Phishing | Pharming |
 |---|---|---|
-| Method | Fake email / message | DNS manipulation → redirect to fake site |
+| Method | Fake email / message with a link | DNS manipulation → redirect to fake site |
+| User action needed | Must click the bait | Types the correct URL — no bait needed |
 | Target | One person at a time | Many people together |
 | Detection | Easier | Harder |
-| Tool | Bad links, attachments | DNS server poisoning |
+| Tool | Bad links, attachments | DNS server / hosts-file poisoning |
+| Defence | Awareness, mail filters, MFA | DNSSEC, HTTPS certificate check, patched DNS (not from GfG) |
 - Example (bank): a mail "your account is locked, click here" = phishing. Typing the real bank URL but landing on a fake page because DNS is poisoned = pharming.
 
-### Other common cyber attacks (GfG list)
-- **Malware, Phishing, Ransomware** (e.g. WannaCry demands Bitcoin), **DDoS** (botnet), **SQL injection**, **Zero-day** (unknown flaw, no patch yet), **MITM**, **Password attacks** (brute force, dictionary).
-- **Top threats 2025 (GfG blog):** phishing, social engineering, SQL injection, cloud vulnerabilities, IoT attacks, weak data management, DDoS, ransomware, mobile attacks, third-party risk.
-- **Ransomware:** encrypts files and asks money. Types: crypto, locker, scareware, RaaS, doxware. Protect with offline backups, patches, MFA.
+### DoS / DDoS (short, for the "phishing and DoS" question)
+- **DoS:** one machine floods a server so real users cannot get service (attack on **availability**).
+- **DDoS:** many infected devices (**botnet**) flood at once — e.g. millions of HTTP requests.
+- Prevention: DDoS protection service/CDN, firewall, IPS, rate limiting, traffic monitoring, extra bandwidth. (Full detail in the Network Attacks topic.)
 
-### Hackers by hat colour
+### Common cyber attacks (GfG list — with example and prevention)
+| # | Attack | Example (GfG) | Prevention |
+|---|---|---|---|
+| 1 | **Malware** | Trojan inside cracked software steals saved passwords | Antivirus, real-time protection, avoid suspicious downloads |
+| 2 | **Phishing** | Fake Microsoft 365 login page | Check sender, hover links |
+| 3 | **Ransomware** | **WannaCry** encrypts files, asks Bitcoin | Updates, MFA, backups, firewall |
+| 4 | **DDoS** | Botnet sends millions of HTTP requests | DDoS protection, monitoring |
+| 5 | **SQL injection** | `' OR '1'='1` login bypass | Parameterised queries, WAF |
+| 6 | **Zero-day** | Unknown browser bug exploited before a patch | Auto-updates, vendor advisories |
+| 7 | **MITM** | Sniffing credentials on public Wi-Fi | VPN, HTTPS |
+| 8 | **Password attack** | Brute force on SSH | Strong passwords, MFA |
+| 9 | **XSS** | Script injected into a web page steals cookies | Output encoding, CSP (not from this GfG page) |
+| 10 | **DNS spoofing / session hijacking / insider / supply-chain / IoT** | — | See Network Attacks topic |
+- **Top 10 for written answer:** malware, phishing, ransomware, DDoS, SQL injection, zero-day, MITM, password attack, XSS, social engineering (also: DNS spoofing, session hijacking, drive-by download, insider threat, IoT/botnet attack).
+- **Top threats 2025 (GfG blog):** phishing, social engineering, SQL injection, cloud vulnerabilities, IoT attacks, weak data management, DDoS, ransomware, mobile attacks, third-party risk.
+
+### Ransomware (detail)
+- Malware that **encrypts** files or **locks** the system, then demands a ransom (usually crypto).
+- Types: **crypto** (encrypts files), **locker** (locks screen), **scareware** (fake alerts), **RaaS** (ransomware-as-a-service), **doxware** (threatens to leak data).
+- How it spreads: phishing attachments, RDP brute force, unpatched bugs (WannaCry used SMB/EternalBlue — not from GfG).
+- Protect: **offline backups** (3-2-1 rule — not from GfG), patches, MFA, email filtering, least privilege, network segmentation. Average downtime ~**21 days** (GfG).
+
+### Hackers by hat colour (GfG)
 | Aspect | White hat | Black hat | Gray hat |
 |---|---|---|---|
 | Permission | Yes (ethical) | No | No, but no bad intent |
-| Goal | Protect systems | Steal / damage | Find flaws, may ask for a fee |
+| Goal | Protect systems | Steal / damage / blackmail | Find flaws, report, may ask a fee |
 | Law | Legal | Illegal | Sometimes illegal |
-| Example | Charlie Miller | Albert Gonzalez | LulzSec |
+| Employer | Companies, governments | Criminal groups | Independent |
+| Pay | Salary / bug bounty | Sale of stolen data | Sometimes asks for payment |
+| Example | **Charlie Miller** (Apple bugs) | **Albert Gonzalez** (card theft) | **LulzSec** |
+- Names come from old Western movies: hero = light hat, villain = dark hat.
+- Other names (not from GfG): **script kiddie** (uses ready tools), **hacktivist** (political motive), **state-sponsored** hacker, **red team / blue team**.
 
 ### Cyber security basics
 - **Cyber security** protects networks, systems, apps and data from attacks, keeping **CIA** (confidentiality, integrity, availability).
-- **Seven types:** network, application, data, cloud, endpoint, operational, IoT security.
+- **Seven types:** network, application, data (information), cloud, endpoint, operational, IoT security.
 
-*Source (GfG): Types of phishing attacks, Phishing vs pharming, Types of cyber attacks, Cyber security intro, White/Gray/Black hat hackers, Cybersecurity threats 2025, Ransomware — https://www.geeksforgeeks.org/ethical-hacking/types-of-phishing-attacks-and-how-to-identify-them/ , https://www.geeksforgeeks.org/difference-between-phishing-and-pharming/ , https://www.geeksforgeeks.org/cybersecurity/types-of-cyber-attacks/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-cyber-security/ , https://www.geeksforgeeks.org/computer-networks/what-are-white-hat-gray-hat-and-black-hat-hackers/ , https://www.geeksforgeeks.org/blogs/cybersecurity-threats/ , https://www.geeksforgeeks.org/computer-networks/ransomware-explained-how-it-works-and-how-to-prevent-it/*
+### Threats to a microfinance app hosted in your own data centre (scenario)
+| Threat | Mitigation |
+|---|---|
+| SQL injection / XSS in the app | Secure coding, parameterised queries, WAF, pen test before go-live |
+| Weak / default passwords, stolen credentials | Strong policy, MFA for staff and admins, lockout |
+| Phishing of staff | Awareness training, mail filtering |
+| Ransomware / malware | EDR/antivirus, patching, **offline backups**, segmentation |
+| DDoS on the public portal | ISP/CDN DDoS protection, rate limiting |
+| Insider fraud | Least privilege, maker-checker, audit logs, separation of duties |
+| Unpatched OS/DB/vendor software | Patch management, vulnerability scanning |
+| Data leakage / sniffing | TLS everywhere, DB encryption, DLP |
+| Physical threats (fire, power, theft) | UPS/generator, fire suppression, CCTV, access control, DR site |
+| Third-party (vendor) risk | Vendor security assessment, contract SLAs, source-code escrow |
+- Architecture: app server in a **DMZ** behind a firewall, DB server in an internal zone, IDS/IPS + SIEM monitoring, incident-response plan. (Scenario answer not from GfG; threat list is GfG-based.)
+
+### How to explain a cyber attack scenario (template, not from GfG)
+1. **Identify** the attack type (phishing, DDoS, ransomware, MITM, SQLi…).
+2. **Kill chain:** reconnaissance → delivery → exploitation → installation → command & control → action (theft/encryption).
+3. **CIA impact:** which of confidentiality / integrity / availability was hit.
+4. **Detection:** logs, IDS alerts, unusual traffic, user reports.
+5. **Response:** isolate, eradicate, recover from backup, report.
+6. **Prevention:** technical + human controls from the tables above.
+
+### Common exam traps & quick MCQ facts
+- Phishing by **SMS = smishing**, by **voice = vishing**, at **executives = whaling**, at a **specific person = spear phishing**.
+- **Pharming** needs no bait email — DNS is poisoned.
+- A padlock (HTTPS) does **not** prove a site is genuine (HTTPS phishing).
+- Evil twin = fake Wi-Fi access point.
+- Clone phishing re-sends a real past email with a changed link.
+- WannaCry = ransomware asking for Bitcoin.
+- Zero-day = no patch exists yet.
+- White hat = legal with permission; grey hat = no permission, no malice; black hat = criminal.
+- DDoS uses a **botnet**; it attacks availability.
+- 2FA/MFA greatly reduces phishing damage, but users must never share OTPs.
+
+### How to answer the previous questions
+- **Email with links to malicious websites** → phishing.
+- **What is phishing, types, prevention** → definition + 11-type table + warning signs + prevention.
+- **Phishing and DoS briefly** → phishing definition + DoS/DDoS section.
+- **Phishing vs pharming with examples** → comparison table + bank example.
+- **How phishing attack is done + damage (Bangla)** → 6-step process + damage list.
+- **Microfinance app threats + mitigation** → scenario table + architecture line.
+- **10 most cyber attacks + black/grey/white hat** → top-10 list + hat table.
+- **Cyber security + top 10 attacks + ransomware and DDoS** → cyber security basics + top-10 table + ransomware detail + DoS/DDoS section.
+- **Encryption/decryption + cyber security + top 10 attacks** → encryption from Cryptography topic, then this topic's sections.
+- **Ten attacks through the Internet** → the top-10 written list.
+- **Explain a cyber attack scenario** → the 6-step scenario template.
+
+*Source (GfG): Types of phishing attacks, Phishing vs pharming, Types of cyber attacks, Cyber security intro, White/Gray/Black hat hackers, Cybersecurity threats 2025, Ransomware — https://www.geeksforgeeks.org/ethical-hacking/types-of-phishing-attacks-and-how-to-identify-them/ , https://www.geeksforgeeks.org/difference-between-phishing-and-pharming/ , https://www.geeksforgeeks.org/cybersecurity/types-of-cyber-attacks/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-cyber-security/ , https://www.geeksforgeeks.org/computer-networks/what-are-white-hat-gray-hat-and-black-hat-hackers/ , https://www.geeksforgeeks.org/blogs/cybersecurity-threats/ , https://www.geeksforgeeks.org/computer-networks/ransomware-explained-how-it-works-and-how-to-prevent-it/. The step-by-step phishing process, damage list, microfinance scenario table, scenario template, SPF/DKIM/DMARC, DNSSEC, 3-2-1 backup, EternalBlue and extra hacker names are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the following describes an email that is sent to users with web links that direct them to malicious websites?** *[Pubali Bank Limited Officer (IT) 2012 compact it 263 (ET: N/A)]*

@@ -11,3 +11,5 @@ done 9 Computer System: Components, Types & Characteristics (5, 8)
 done 10 Data Units, Number Codes & Data vs Information (Bit, Byte, ASCII, Unicode) (8, 5)
 done 11 BIOS, UEFI, CMOS & the Boot Process (5, 8)
 done 12 CPU Registers, Memory & Storage (RAM, ROM, Cache, Optical Disc) (8, 3)
+done 13 Motherboard, Ports, Buses & Expansion Cards (10, 1)
+done 14 E-Government, Digital Bangladesh & Bangladesh ICT Facts (3, 8) | NOTE: GfG has only e-governance page; Bangladesh facts from web/bank answers
