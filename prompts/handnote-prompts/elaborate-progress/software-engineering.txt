@@ -1,1 +1,5 @@
 # software-engineering — 26 topics. One line per finished topic: done <topic#> <heading>
+done 1 Software Testing & Evaluation (23, 41)
+done 2 SDLC Phases & Models (11, 48)
+done 3 Software Architecture & Design Patterns (MVC) (3, 14)
+done 4 UML Diagrams (Class, Use Case, Sequence) (0, 14)
