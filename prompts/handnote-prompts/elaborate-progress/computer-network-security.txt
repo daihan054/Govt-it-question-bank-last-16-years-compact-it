@@ -1,1 +1,4 @@
 # computer-network-security — 27 topics. One line per finished topic: done <topic#> <heading>
+done 1 Malware, Virus, Worm, Trojan, Rootkit, Ransomware & Antivirus (11, 20)
+done 2 Network Attacks (MITM, Spoofing, DoS/DDoS, ARP/DHCP/MAC/DNS, Sniffing, Session Hijacking) (6, 22) | NOTE: GfG DDoS page (denial-of-service-ddos-attack) returned 404
+done 3 Firewall, DMZ, Proxy, Blacklist/Whitelist, ACL (5, 21)

@@ -40,8 +40,19 @@ Source: `all-previous-year-answer/written-answers/computer-network-security.md` 
 ## Malware, Virus, Worm, Trojan, Rootkit, Ransomware & Antivirus (11, 20)
 
 ### What is malware?
-- **Malware** = malicious software made to harm, spy, steal or take control of a system.
-- Infection signs: slow system, browser redirects, fake security warnings, pop-ups, startup problems.
+- **Malware** (= **mal**icious soft**ware**) is any program made to harm, exploit or get unauthorised access to a system, network or device.
+- It can disrupt work, steal data and let an attacker control the system from far away.
+- It runs **without the user's consent**. It may steal data, show unwanted ads or change system settings.
+- **Real-life analogy:** malware is like a thief who enters your house. A *virus* hides inside your furniture, a *worm* walks from house to house by itself, a *Trojan* comes in as a gift box you opened yourself.
+
+**How malware gets in (entry methods):**
+1. Free software that comes bundled with hidden extras.
+2. Clicking deceptive links in email, SMS or social media.
+3. Opening attachments / messages from untrusted senders.
+4. Visiting compromised websites (drive-by download).
+5. Pirated software, infected USB drives, outdated antivirus or OS.
+
+**Infection signs:** slow system, less free memory, full disk, browser redirects, fake "your PC is infected — buy now" warnings, many pop-ups, start-up / shut-down problems, boot failure, distorted screen.
 
 ```mermaid
 flowchart TD
@@ -54,48 +65,190 @@ flowchart TD
 ```
 The tree shows the main malware families; each has a different way to spread or hide.
 
+### Computer virus
+- **Definition (GfG):** a virus is a program that can infect other programs by **modifying them** to include a copy of itself. That copy then goes on to infect more programs.
+- When the infected (host) program runs, the virus code runs too.
+- A virus **needs a host** (a file or program) to live and spread. This is the key point that separates it from a worm.
+- Full form often asked: **VIRUS = Vital Information Resources Under Siege**.
+- A virus **is a program** (a piece of software) — MCQ answer "Computer virus is a ___ → program".
+
+**Components (parts) of a computer virus (GfG):**
+
+| Component | What it does |
+|---|---|
+| **Transmission / infection mechanism** | How the virus spreads to other files or systems (attaching to .exe, boot sector, email). |
+| **Payload** | The part that does the work after activation. It has (a) the infection program mechanism and (b) the destructive component (the actual harmful code). |
+| **Trigger** (condition) | The event or date that activates the payload — e.g. a logic bomb waits for a condition (not from GfG naming, but standard). |
+
+**Two basic phases (GfG):** every virus has an **insertion phase** (it inserts itself into the target) and an **execution phase** (it performs its action).
+A common 4-phase textbook model (not from GfG): **Dormant → Propagation → Triggering → Execution**.
+
+**What damage a virus does:** corrupts or deletes files, uses CPU/RAM so the PC slows, logs keystrokes, destroys system software, wipes the hard disk, causes crashes, creates heavy network traffic.
+
+**How viruses spread:** sharing music/files/images, spam email attachments, free games/toolbars/media players, malicious websites, pirated software, USB/floppy disks.
+
+### Types of virus (GfG)
+| Type | Short meaning | Example (GfG) |
+|---|---|---|
+| **Boot sector virus** | Infects the boot sector / MBR; spreads by removable media | Polyboot, Stone, Disk Killer |
+| **File infector / parasitic** | Attaches to .exe / .com files; runs first when program starts | Jerusalem |
+| **Email virus** | Inside an email; activates when link/attachment is opened | ILOVEYOU (worm) |
+| **Polymorphic** | **Changes its form/signature** on each infection to avoid antivirus | Cascade, Evil |
+| **Macro virus** | Written in macro language of Word/Excel documents | Melissa, DMV |
+| **Multipartite** | Infects boot sector **and** files at the same time; hard to remove | — |
+| **Encrypted virus** | Hides its body by encryption; carries its own decryption routine | — |
+| **Stealth virus** | Hides changes (masks file size, fools detection code); very hard to detect | Frodo, Whale |
+| **Resident (memory-resident)** | Stays in **RAM**; infects files even after the host program ends | Randex, CMJ |
+| **Direct action** | Attached to an .exe; acts only when that file runs, then exits | — |
+| **Overwrite virus** | Destroys file content permanently | — |
+| **Browser hijacker** | Changes browser settings, redirects to bad sites | — |
+| **Hybrid** | Mix of several virus features | Happy99 |
+
+- MCQ: "Viruses that take up residence in memory and are hard to detect" → **stealth virus** (resident virus also lives in memory; if the option list has *stealth*, choose stealth because of the words "hard to detect").
+
+### Virus history (GfG timeline)
+| Year | Name | Note |
+|---|---|---|
+| 1971 | **Creeper** | First experimental self-replicating program |
+| 1982 | **Elk Cloner** | Apple II, floppy disks (Rich Skrenta) |
+| 1986 | **Brain** | First MS-DOS virus, made by two Pakistani brothers; boot sector |
+| 1988 | **Morris Worm** | First widely spreading worm on the Internet |
+| 2000 | **ILOVEYOU** | Email worm; ~45 million people in a day |
+| 2001 | Nimda, Code Red | Windows / web servers |
+| 2003 | **SQL Slammer** | 75,000 systems in 10 minutes |
+| 2004 | **MyDoom** | Costliest (~$38 billion) |
+| 2008 | Conficker | Built huge botnets |
+| 2010 | **Stuxnet** | Worm that damaged nuclear industrial control systems |
+| 2013 | CryptoLocker | Ransomware, asked Bitcoin |
+| 2017 | **WannaCry** | Ransomware worm, 230,000+ PCs in 150 countries |
+
+### Worm
+- A **standalone** program that **copies itself automatically** across a network. It needs **no host file and no user action**.
+- It exploits OS / application weaknesses (open ports, unpatched services).
+- It fills the system and network with copies, so bandwidth and memory are used up and the system slows or crashes.
+- Types (GfG): email worm, instant-messaging worm, Internet worm (scans OS weaknesses), IRC worm, payload worms (delete / encrypt / install backdoor / make zombie), even "beneficial" worms that download patches.
+
+### Trojan horse
+- Malicious software **disguised as useful software** (a game, a crack, a free tool). The user installs it himself.
+- It **does not replicate**. It relies on social engineering.
+- After installation it can steal data, run a keylogger, or open a **backdoor** for remote access. It may stay dormant until activated.
+- Can be introduced through **email attachments**, fake downloads, phishing links.
+- Name comes from the Greek wooden horse that carried hidden soldiers into Troy.
+
 ### Virus vs worm vs Trojan
 | Aspect | Virus | Worm | Trojan horse |
 |---|---|---|---|
 | Nature | Attaches to a file/program | Standalone program | Disguised as useful software |
 | Replicates? | Yes, by attaching | Yes, alone | **No** |
-| Needs user action? | Yes | No | Yes (user installs it) |
+| Needs host? | Yes | No | No (it is the "host" itself) |
+| Needs user action? | Yes (run the file) | No | Yes (user installs it) |
 | Spread | Infected files, email attachments | Network, open ports | Downloads, phishing mail |
+| Speed of spread | Moderate | Very fast | Slow (one victim at a time) |
 | Main damage | Corrupts/deletes files | Uses bandwidth, crashes | Data theft, backdoor |
+| Example | Brain, Melissa | Morris, SQL Slammer | Zeus, Emotet |
+- Main idea in one line (GfG): **viruses need hosts, worms spread on their own, Trojans trick the user and do not replicate.**
 - **Trojan:** does not self-replicate; makes a **backdoor**; can be introduced through **email**. It is malware (MCQ).
-- **Virus is a program** (MCQ). "Bug" is **not** malware.
+- **Virus is a program** (MCQ). "Bug" is **not** malware (a bug is an accidental coding error).
 - Examples: Morris Worm (1988), ILOVEYOU (2000), Nimda (2001), Stuxnet, WannaCry, Emotet, Pegasus.
 
-### Virus types (GfG)
-Boot sector, file, email, **polymorphic** (changes form), macro, multipartite, encrypted, **stealth**, **resident** (stays in memory), direct action, browser hijacker.
-- MCQ: virus that stays in memory and is hard to detect = **stealth virus** (resident virus also stays in memory).
+### Other malware types
+| Malware | What it does | Example |
+|---|---|---|
+| **Ransomware** | Encrypts files / locks device and asks money (often crypto) to unlock | WannaCry, CryptoLocker, Petya, LockBit |
+| **Spyware** | Secretly watches the user; steals passwords, browsing history | Pegasus |
+| **Adware** | Shows unwanted ads, tracks behaviour for targeted ads | — |
+| **Botnet** | Network of infected PCs ("bots/zombies") controlled by an attacker; used for DDoS and spam | Conficker |
+| **Rootkit** | Collection of tools to take and **hide** control of a system | — |
+| **Logic bomb** | Hidden code that runs only when a condition/date is met | Jerusalem (Friday 13th) |
+| **Backdoor** | Secret way to get back into a hacked system | — |
+| **Keylogger** | Records keystrokes (passwords, card numbers) | — |
+| **APT** (Advanced Persistent Threat) | Long-term, well-funded (often nation-state) attack | Flame |
 
-### Virus history
-- 1971 Creeper, 1982 Elk Cloner, 1986 Brain (MS-DOS), 1988 Morris.
-- Spread by: file sharing, spam attachments, free downloads, bad websites, pirated software.
+### Ransomware in detail
+**How it works (GfG, 5 steps):**
+1. **Infection** — enters by phishing email, bad pop-up, exposed RDP, or drive-by download.
+2. **Execution** — searches the disk for valuable files.
+3. **Encryption** — locks the files with a key only the attacker has.
+4. **Ransom demand** — a note asks for payment, usually in cryptocurrency.
+5. **Decryption (if paid)** — attacker *may* send the key; data may still not come back.
 
-### Other malware
-- **Ransomware:** locks/encrypts data for money (examples: WannaCry). Types: crypto, locker, scareware, RaaS, doxware.
-- **Spyware** (secret data collection), **Adware** (ads), **Botnet** (many controlled devices for DDoS/spam).
-- **Rootkit:** hides deep in the system, gives admin-level remote access, hard to find. **Bootkit** = rootkit hitting the boot process (not from GfG).
-- **Backdoor** = secret way to return to a hacked system (not from GfG).
-- **Exfiltration** = unauthorised copying/sending of data out of a system (not from GfG).
+**Types:** crypto ransomware (encrypts files), locker ransomware (locks whole device), scareware (fake infection alert), **RaaS** (Ransomware-as-a-Service, rented to other criminals), doxware / extortionware (threatens to publish data). **Double extortion** = steal data + encrypt it.
+**Detection signs:** unknown file extensions, sudden slowdown, ransom note on screen, AV/firewall alerts.
+**History:** AIDS Trojan (1989, first), CryptoLocker (2013), WannaCry (2017), Petya/NotPetya, LockBit, Clop/MOVEit.
 
-### Rootkit vs virus
+### Rootkit and bootkit
+- **Rootkit (GfG):** "a collection of tools that allow an attacker to take control of a system". Functions: hide the attacker's presence, give backdoor access, remove traces using log cleaners.
+- Types: **application/file rootkit** (replaces normal binaries) and **kernel rootkit** (loadable kernel module in the OS core).
+- Control methods: DLL injection, direct kernel object manipulation, hooking the execution flow.
+- **Bootkit** = a rootkit that infects the **boot process** (MBR / boot loader / UEFI), so it loads **before** the OS and antivirus (not from GfG).
+
 | Aspect | Rootkit | Virus |
 |---|---|---|
 | Goal | Persistent hidden control | Modify/delete data |
-| Removal | Special tools | Antivirus |
+| Replication | No | Yes |
+| Removal | Special tools / reinstall | Antivirus |
 | Remote control | Yes | No |
 | Harm | Higher | Lower |
 - MCQ: a package of tools that makes a back door and hides traces = **rootkit**.
 
-### Protection
-- Verify senders, avoid suspicious links/pop-ups, patch OS, disable auto-run, install trusted antivirus, download only from official sources, keep offline backups.
-- **Antivirus** detects, identifies and removes threats. It is software. Examples (not from GfG): Kaspersky, Norton, Avast, McAfee, Bitdefender, Windows Defender. Not antivirus: Win-pro, Security Point (bank MCQs).
+### Exfiltration and backdoor
+- **Data exfiltration** = unauthorised copying / transfer of data **out of** a system or network (by malware, insider, or attacker). Example: spyware sending saved passwords to the attacker's server (not from GfG).
+- **Backdoor** = a means of regaining access to a compromised system by installing or configuring software for remote access under attacker conditions (not from GfG).
+
+### Protection and countermeasures
+1. Install trusted **antivirus / anti-malware** and keep it updated.
+2. Patch the OS and software quickly.
+3. Verify the sender before opening attachments; avoid suspicious links and pop-ups (close with "X").
+4. Download only from official stores / sites; never use pirated software.
+5. Scan USB drives; disable auto-run.
+6. Use a **firewall**.
+7. Keep **offline / off-site backups** (best defence against ransomware).
+8. Least privilege, network segmentation, MFA, strong passwords.
+9. User training and phishing drills.
+
+**Removal tools (GfG):** Malwarebytes, SUPERAntiSpyware, Microsoft Malicious Software Removal Tool (MSRT), Bitdefender, Adaware, Avast.
+
+### Antivirus
+- **Antivirus** = software that searches for, detects, prevents and removes malware (viruses, worms, adware…). It is **software**, not hardware.
+- How it detects (not from GfG): **signature-based** (matches known patterns), **heuristic/behaviour-based** (suspicious actions), **sandboxing**.
+- Examples: Kaspersky, Norton, Avast, McAfee, Bitdefender, Windows Defender, ESET NOD32 (not from GfG). Not antivirus: Win-pro, Security Point (bank MCQs).
+- Benefits: better security, prevents data loss, protects reputation, keeps performance. Drawbacks: cost, false positives, may slow system, needs constant updates.
 - Software installed from the internet that is **not** harmful = **legitimate software**; if harmful = **malware**.
 
-*Source (GfG): Malware and its types, What is a computer virus, Virus vs worm vs Trojan, Rootkit vs virus, Ransomware — https://www.geeksforgeeks.org/ethical-hacking/malware-and-its-types/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-a-computer-virus/ , https://www.geeksforgeeks.org/computer-networks/difference-between-virus-worm-and-trojan-horse/ , https://www.geeksforgeeks.org/difference-between-rootkit-and-virus/ , https://www.geeksforgeeks.org/computer-networks/ransomware-explained-how-it-works-and-how-to-prevent-it/. Bootkit, exfiltration, backdoor and antivirus product names are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Worm needs **no host and no user action**; virus needs both.
+- Trojan **does not replicate**.
+- Stealth virus = hides itself / hard to detect; polymorphic = changes signature; macro = Word/Excel documents.
+- First MS-DOS virus = **Brain (1986)**, made in Pakistan; first virus-like program = **Creeper (1971)**.
+- First Internet worm = **Morris (1988)**.
+- WannaCry (2017) = ransomware + worm; exploited Windows SMB.
+- Rootkit = hides + backdoor; bootkit = rootkit in boot process.
+- A bug, firewall, or antivirus is **not** malware.
+- VIRUS = Vital Information Resources Under Siege.
+- Botnet machines are called **zombies / bots**; used for DDoS and spam.
+- Logic bomb runs on a condition/date.
+- Best ransomware defence = **offline backup**.
+- Antivirus mainly uses **signature** matching.
+
+### How to answer the previous questions
+- **Package of tools that creates a backdoor and hides traces** → Rootkit.
+- **What is a Trojan horse / one feature of Trojan** → malware disguised as useful software; it does not self-replicate; gives the attacker a backdoor. Introduced through email/downloads.
+- **Virus that resides in memory and is hard to detect** → Stealth (resident) virus.
+- **Means of regaining access to a compromised system** → Backdoor.
+- **Downloaded software that is malicious / not malicious** → malware / legitimate software.
+- **What is antivirus; name two; which is not antivirus** → software that detects and removes malware; Kaspersky, Norton; pick the unknown/fake name (Win-pro, Security Point).
+- **Which is not malware** → bug (or firewall/antivirus if listed). **Computer virus is a** → program.
+- **Virus vs worm (spread/replication); virus vs worm vs Trojan** → use the comparison table: host, user action, replication, speed.
+- **What is exfiltration** → unauthorised transfer of data out of a system; give a spyware example.
+- **Name a virus and a ransomware** → Brain / ILOVEYOU; WannaCry / CryptoLocker.
+- **Rootkit and bootkit; QR code** → rootkit/bootkit as above. QR code = Quick Response code, a 2-D matrix barcode that stores URLs/text and is read by a phone camera (not from GfG).
+- **Virus copies to six neighbour PCs then encrypts all data** → it behaves like a **ransomware worm** (e.g. WannaCry). Detect by ransom note, unknown file extensions, sudden slowdown, AV/IDS alerts; isolate the network, restore from offline backup.
+- **Explain worm, botnet, ransomware, Trojan / malware with examples / five malware + five countermeasures** → use the "Other malware" table plus the 9-point protection list.
+- **Components of a virus** → transmission mechanism + payload (infection mechanism + destructive code), plus trigger.
+- **Threats to a computer system and how to secure it** → malware, phishing, DoS, unauthorised access; defend with antivirus, patches, firewall, backups, strong passwords/MFA, training.
+- **Define ransomware attack** → the 5-step working + types.
+
+*Source (GfG): Malware and its types, What is a computer virus, Malwares – malicious software, Virus vs worm vs Trojan, Rootkit vs virus, Ransomware — https://www.geeksforgeeks.org/ethical-hacking/malware-and-its-types/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-a-computer-virus/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-computer-virus/ , https://www.geeksforgeeks.org/computer-networks/malwares-malicious-software/ , https://www.geeksforgeeks.org/computer-networks/difference-between-virus-worm-and-trojan-horse/ , https://www.geeksforgeeks.org/difference-between-rootkit-and-virus/ , https://www.geeksforgeeks.org/computer-networks/ransomware-explained-how-it-works-and-how-to-prevent-it/. Bootkit, exfiltration, backdoor, 4-phase virus model, QR code, antivirus detection methods and product names are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the following is a package of unauthorized programs and tools that has functions to create a back door in a server and hide the trace of entry into the server?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 176 (ET: N/A)]*
@@ -137,17 +290,30 @@ Boot sector, file, email, **polymorphic** (changes form), macro, multipartite, e
 ### Big picture
 - A **network attack** tries to steal, change or block data that moves through a network.
 - Two big groups: **passive** (only watch) and **active** (change or block).
+- **Analogy:** a passive attacker is someone who quietly reads your letters at the post office; an active attacker opens the letters, changes them, or burns the whole post office.
+- Most layer-2 attacks (ARP, MAC, DHCP) work **only inside the same LAN**. DNS, DoS and IP spoofing work across the Internet.
 
 ```mermaid
 flowchart TD
     A[Network attacks] --> B[Passive]
     A --> C[Active]
     B --> D[Sniffing / Eavesdropping]
+    B --> D2[Traffic analysis]
     C --> E[MITM, ARP, DNS spoofing]
     C --> F[DoS / DDoS]
     C --> G[DHCP starvation / MAC flooding]
+    C --> H[Session hijacking, Replay]
 ```
 The tree shows that sniffing only watches, while all other attacks change or block traffic.
+
+### Which layer does each attack hit?
+| OSI layer | Attack | Protocol abused |
+|---|---|---|
+| Layer 2 (Data link) | MAC flooding, ARP spoofing, DHCP starvation (L2+L7) | Switch CAM table, ARP |
+| Layer 3 (Network) | IP spoofing, ICMP flood, Ping of Death, Smurf | IP, ICMP |
+| Layer 4 (Transport) | SYN flood, UDP flood, TCP session hijacking | TCP, UDP |
+| Layer 7 (Application) | DNS spoofing, HTTP flood, Slowloris, cookie hijacking | DNS, HTTP |
+(Layer mapping is standard, not from GfG.)
 
 ### Active vs passive attacks
 | Aspect | Active attack | Passive attack |
@@ -155,7 +321,9 @@ The tree shows that sniffing only watches, while all other attacks change or blo
 | Data changed? | Yes | No |
 | Effect on system | Disturbs work | No disturbance |
 | Detection | Usually easy | Hard |
+| Defence focus | Detection + recovery | **Prevention** (encryption) |
 | Main goal | Damage / access | Collect information |
+| CIA target | Integrity, availability | Confidentiality |
 | Examples | DoS, masquerade, replay, modification | Eavesdropping, traffic analysis |
 - **Active types:** masquerade (pretend to be someone), message modification, repudiation (denying an action), replay (re-send captured data), DoS.
 - **Passive types:** release of message contents, traffic analysis (study size, timing, who talks to whom).
@@ -164,63 +332,149 @@ The tree shows that sniffing only watches, while all other attacks change or blo
 - Exam trick (not from GfG): "Attacker captures data and sends it again later **without change**" = **replay** (a masquerade-type active attack).
 
 ### Man-in-the-Middle (MITM)
-- The attacker secretly sits **between two parties**, reads the messages and may change them.
+- **Definition:** the attacker secretly sits **between two parties**, reads the messages and may change them. Both sides think they are talking directly to each other.
+- **Analogy:** a postman who opens every letter, reads it, maybe edits it, then seals it again and delivers it.
+
+```mermaid
+sequenceDiagram
+    participant A as Client (Alice)
+    participant M as Attacker
+    participant B as Server (Bob)
+    A->>M: "Hello Bob" (thinks it goes to Bob)
+    M->>B: "Hello Bob" (forwarded / changed)
+    B->>M: Reply + session cookie
+    M->>A: Reply (attacker kept a copy)
+```
+- **How it happens (steps):**
+  1. **Interception** — attacker puts himself in the path (ARP poisoning, rogue Wi-Fi, DNS spoofing).
+  2. **Decryption / reading** — attacker reads traffic; with SSL stripping he downgrades HTTPS to HTTP.
+  3. **Optional change** — inject scripts, change account numbers, steal cookies.
+  4. **Forwarding** — passes traffic on so the victim notices nothing.
 - **Ways to do it:** ARP cache poisoning, DNS spoofing, IP spoofing, rogue Wi-Fi access point, SSL stripping (downgrade HTTPS to HTTP).
 - **Types:** rogue access point, ARP spoofing, DNS spoofing, email phishing, router spoofing.
 - **Techniques:** sniffing, packet injection, SSL stripping, eavesdropping.
 - **Warning signs:** browser certificate warnings, sudden traffic spikes, login errors with the right password, fake-looking sites.
-- **Prevention:** avoid public Wi-Fi, use HTTPS/TLS correctly, verify certificates, use VPN, use nonces (one-time values) against replay, encrypt traffic. **Encryption is the most effective single defence.**
+- **Prevention (countermeasures):**
+  1. **Strong encryption** — HTTPS/TLS everywhere, WPA2/WPA3 on Wi-Fi. **Encryption is the most effective single defence.**
+  2. **Verify certificates**; use **HSTS** so the browser never falls back to HTTP.
+  3. **VPN** on public Wi-Fi.
+  4. **Mutual authentication / PKI**, nonces (one-time values) against replay.
+  5. Static ARP / Dynamic ARP Inspection, DNSSEC, MFA.
 
 ### ARP spoofing / ARP poisoning
-- ARP maps **IP address → MAC address** inside a LAN. ARP has **no authentication**, so any device can answer.
+- ARP maps **IP address → MAC address** inside a LAN. ARP has **no authentication**, so any device can answer — this is the weakness the attack uses.
 - Attack steps:
-  1. Pick a target (often the **gateway/router**).
-  2. Send **fake ARP replies** that link the attacker's MAC with the victim's/gateway's IP.
-  3. All traffic now flows through the attacker, who can **read, change or drop** it.
-- **Active ARP poisoning:** sends forged replies. **Passive:** only listens and records IP–MAC pairs.
-- Tools named by GfG: Arpspoof, Driftnet.
-- Why used for MITM: it puts the attacker *between* the two hosts without touching either.
-- Defence: static ARP entries, HTTPS/SSH/VPN, packet filters, monitoring, segmentation. Dynamic ARP inspection on switches (not from GfG).
+  1. **Target selection** — pick a host or (often) the **gateway/router**, because poisoning the router affects the whole subnet.
+  2. **Launch** — with tools (Arpspoof, Driftnet) send **fake ARP replies** that link the attacker's MAC with the victim's/gateway's IP. Both sides get false data.
+  3. All traffic now flows through the attacker, who can **inspect** (steal), **modify** (inject scripts) or **block** (DoS) it.
+
+```
+Normal:     PC (10.0.0.5) ---> Gateway 10.0.0.1 = MAC GG:GG
+Poisoned:   Attacker says "10.0.0.1 is at AA:AA" (his own MAC)
+            PC ---> Attacker (AA:AA) ---> real Gateway (GG:GG)
+            Attacker also tells gateway "10.0.0.5 is at AA:AA"
+```
+- **Active ARP poisoning:** sends forged replies. **Passive:** only listens and records IP–MAC pairs for later.
+- **Why used for MITM:** it puts the attacker *between* the two hosts without touching either host's software.
+- Defence: static ARP entries, HTTPS/SSH/VPN, packet filters, monitoring (arpwatch), segmentation. Dynamic ARP inspection on switches (not from GfG).
+- Check ARP cache: `arp -a` (Windows/Linux). Two IPs showing the **same MAC** is a sign of poisoning (not from GfG).
 
 ### DoS and DDoS
+- **DoS (Denial of Service):** an attempt to make a service unavailable by flooding it with traffic or crashing it, **from a single source**.
+- **DDoS (Distributed DoS):** the same, but from **many computers** (hundreds or thousands) at once, usually a **botnet**.
+- **How a DDoS works:**
+  1. Attacker infects many PCs/IoT devices with malware → they become **bots/zombies**.
+  2. Bots are controlled by a **command-and-control (C&C)** server.
+  3. On command, all bots send requests to the victim at the same time.
+  4. The victim's bandwidth, CPU or memory is used up → real users cannot connect.
+
+```mermaid
+flowchart LR
+    AT[Attacker] --> CC[C&C server]
+    CC --> B1[Bot 1]
+    CC --> B2[Bot 2]
+    CC --> B3[Bot 3 ... N]
+    B1 --> V[Victim server]
+    B2 --> V
+    B3 --> V
+```
+
 | Aspect | DoS | DDoS |
 |---|---|---|
 | Source | One system | Many systems (botnet) |
 | Traffic | Limited | Huge |
-| Blocking | Easy (one source) | Hard |
+| Speed | Slower | Faster |
+| Blocking | Easy (block one IP) | Hard (thousands of IPs) |
 | Tracing | Easier | Very hard |
 | Impact | Moderate | Severe |
 - **DoS examples:** buffer overflow, ICMP flood / Ping of Death, Teardrop.
 - **DDoS examples:** volumetric, fragmentation, application-layer, protocol attacks.
-- **Six categories (GfG):** volume-based (UDP/ICMP flood), protocol (SYN flood, Ping of Death), application-layer (HTTP flood, **Slowloris**), DDoS, resource exhaustion, reflection (DNS/NTP reflection using a spoofed victim IP).
-- **SYN flood:** many SYN requests, handshake never finished → half-open connections fill the server.
-- **Impact:** lost revenue, bad reputation, mitigation cost, critical services stopped.
-- **Defence:** firewall, IPS, WAF, rate limiting, DDoS protection service, patching, monitoring traffic.
+- **Six categories (GfG):**
+  1. **Volume-based** — UDP flood (packets to random ports), ICMP flood.
+  2. **Protocol** — **SYN flood** (half-open connections), **Ping of Death** (oversized packets).
+  3. **Application layer** — HTTP flood, **Slowloris** (keeps many incomplete HTTP connections open).
+  4. **DDoS** — amplification and botnet-based.
+  5. **Resource exhaustion** — repeated requests to one resource until the app crashes.
+  6. **Reflection** — spoof the victim's IP and ask third-party servers (DNS/NTP); the replies go to the victim.
+- **SYN flood:** TCP needs SYN → SYN-ACK → ACK. Attacker sends many SYNs (often spoofed) and never sends ACK → half-open connections fill the server's backlog.
+- **Amplification factor (not from GfG):** response size ÷ request size. Example: a 60-byte DNS query that triggers a 3,000-byte answer → factor = 3000/60 = **50×**. 1 Mbps of queries → 50 Mbps at the victim.
+- **Other DoS effects (GfG):** browser redirection, closing connections, destroying data, resource starvation.
+- **Impact:** lost revenue, bad reputation, mitigation cost, critical services (hospital, emergency) stopped, data loss.
+- **Defence:** firewall, IPS, WAF, rate limiting, real-time DDoS protection / scrubbing service, CDN, patching, MFA, monitoring traffic.
 - **NAT** (asked with DoS in one question) is *not from GfG*: Network Address Translation changes private IP to public IP; it also hides internal hosts.
 
-### DHCP starvation
+### DHCP starvation (and DHCP-based MITM)
 - DHCP gives IPs using **DORA**: Discover, Offer, Request, Acknowledge.
-- Attacker sends **many fake DHCP Discover messages with spoofed MAC addresses**. The server's IP pool becomes empty.
-- **Result 1 – DoS:** real users get no IP.
-- **Result 2 – MITM:** attacker then runs a **rogue DHCP server** and gives victims its own gateway and DNS.
-- **Defence:** **port security** on switches (limit MAC addresses per port).
+- **Attack steps:**
+  1. Attacker sends **many fake DHCP Discover messages with spoofed MAC addresses**.
+  2. The server gives a lease to each fake client, and its IP pool becomes empty in seconds.
+  3. **Result 1 – DoS:** real users get no IP.
+  4. Attacker now runs a **rogue DHCP server**, answering real clients.
+  5. **Result 2 – MITM:** the rogue server gives the attacker's IP as **default gateway** and **DNS server**, so all traffic passes through the attacker.
+
+```mermaid
+sequenceDiagram
+    participant AT as Attacker
+    participant DS as Real DHCP server
+    participant V as Victim PC
+    AT->>DS: 1000s of DISCOVER (fake MACs)
+    DS-->>AT: OFFERs until pool empty
+    V->>DS: DISCOVER
+    DS--xV: no free IP
+    AT->>V: Rogue OFFER (gateway = attacker)
+    V->>AT: All traffic now via attacker
+```
+- **Defence:** **port security** on switches (limit MAC addresses per port); **DHCP snooping** (trusted ports only may send OFFER) (not from GfG).
 - Tool: **Yersinia** (layer-2 attack tool), packets seen in Wireshark.
 
 ### MAC flooding
 - Attacker sends a huge number of frames with **false source MAC addresses**, so the switch's table fills and normal delivery fails.
 - GfG page adds: people forget to change default MAC settings; attackers use laptops/wireless cards to send the false data.
 - **Prevention (GfG):** strong device passwords, updated antivirus, OS updates, install vendor patches.
-- Impact on switch (not from GfG): the **CAM table** becomes full, the switch starts to **broadcast frames like a hub**, so the attacker can sniff other users' traffic. Fix: **port security**.
+- Impact on switch (not from GfG): the **CAM table** (MAC address table) becomes full, the switch cannot learn new MACs, so it **floods every frame out of all ports like a hub** ("fail-open"). The attacker can now **sniff** other users' traffic (passwords, sessions) — that is how he benefits. Fix: **port security** (max MACs per port, sticky MAC, shutdown on violation). Tool: `macof`.
 
-### DNS spoofing / cache poisoning
-- Victim asks for a website's IP, but the DNS gives a **wrong IP** and the user lands on the attacker's site.
-- Steps: user request → attacker injects false record into DNS cache → user redirected to fake site.
-- **Prevention:** **DNSSEC** (digital signing of DNS data), IPsec/TLS source authentication, response rate limiting, DNS filtering (black/white lists), monitoring, software updates.
+### DNS attacks
+- DNS turns names (www.bank.com) into IP addresses. Attacking it can send users to fake sites or make sites unreachable.
+- **Types (GfG):**
+  1. **DoS** on DNS servers.
+  2. **DDoS** on DNS servers.
+  3. **DNS spoofing / cache poisoning** — traffic is sent to a "pirate" server.
+  4. **Fast flux** — attacker keeps changing IP records to hide the real source (single flux / double flux).
+  5. **Reflected attacks** — queries with the victim's IP as source; replies flood the victim.
+  6. **Reflective amplification** — small query, very large answer.
+  7. **DNS tunneling** — hides other data inside DNS queries/answers to bypass firewalls and exfiltrate data.
+- **CSRF is NOT a DNS attack** (it is a web attack) — MCQ.
+- **DNS spoofing / poisoning steps:** user asks resolver for IP → attacker injects a false record into the resolver's cache → every user of that resolver is redirected to the fake site (often a phishing page).
+- **Prevention:** **DNSSEC** (digital signing of DNS data), IPsec/TLS source authentication, updated BIND software, patches, replicate DNS on many servers, block redundant queries, limit query rate, DNS filtering, monitoring.
 
 ### IP spoofing and spoofed packets
-- Attacker **changes the source IP in the packet header** so it looks like a trusted host.
-- Uses: DoS (flood with fake sources), unauthorised access, data interception, damaging a company's reputation.
-- **Protection:** hide internal IPs, filter packets that claim an internal source but arrive from outside, monitor packets, disable source-routed packets.
+- **Spoofed packet** = a packet whose **source IP in the header is forged** so it looks like it came from a trusted host.
+- **Uses in attacks:**
+  - DoS / DDoS — flood with fake sources so the attacker cannot be traced or blocked.
+  - Reflection — put the victim's IP as source so replies hit the victim.
+  - Unauthorised access — bypass IP-based trust rules.
+  - Data interception / session hijacking, damaging a company's reputation.
+- **Protection:** hide internal IPs, **ingress/egress filtering** (drop packets that claim an internal source but arrive from outside), monitor packets, disable source-routed packets, use encryption and authentication instead of IP trust.
 
 ### Spoofing vs sniffing
 | Point | Spoofing | Sniffing |
@@ -228,16 +482,76 @@ The tree shows that sniffing only watches, while all other attacks change or blo
 | Meaning | **Forging** an identity (IP, MAC, email, site, DNS) | **Capturing** network traffic |
 | Type | Active | Mostly passive |
 | Goal | Pretend to be trusted | Read data (passwords, tokens) |
+| Needs to be on path? | No | Yes (same LAN / tap) |
 | Tools | Arpspoof, forged headers | Wireshark, tcpdump, tcpflow |
-- **Spoofing types:** IP, ARP, email, website, DNS. Email spoofing is stopped with **SPF, DKIM, DMARC**, S/MIME.
+| Defence | Authentication, filtering, SPF/DKIM | Encryption (TLS, SSH, VPN) |
+- **Spoofing types:** IP, ARP, email, website, DNS, caller-ID. Email spoofing is stopped with **SPF, DKIM, DMARC**, S/MIME.
 - Sniffers can also recover SSH passphrases offline and help session hijacking.
+- MCQ: protocol that "sends data packets over an unprotected system" (no handshake, no ACK) → **UDP** (connectionless).
 
 ### Session hijacking
 - Login usually happens **only at the start** of a TCP/web session. If the attacker gets the **session ID/cookie**, they can act as the user.
-- **Techniques:** packet sniffing, XSS (steal cookies), IP spoofing, MITM.
-- **Prevention:** HTTPS + HSTS, long random session IDs with expiry and regeneration, cookie flags `Secure` and `HttpOnly`, MFA, avoid public Wi-Fi.
+- **Steps (GfG):** 1) identify an active session → 2) intercept the session ID/token → 3) impersonate the user with it → 4) exploit (read data, transfer money).
+- **Techniques:** packet sniffing (Wireshark, tcpdump), **XSS** (`document.cookie` sent to the attacker), IP spoofing, MITM, **session fixation** (attacker sets a known session ID before the victim logs in).
+- Active hijacking = attacker takes over and kicks the user out; passive = attacker only watches the session (not from GfG).
+- **Real cases (GfG):** Zoom-bombing (2020), Slack cookie bug (2019), GitLab tokens in URLs (2017).
+- **Prevention:** HTTPS + HSTS, long random session IDs with expiry and regeneration after login, cookie flags `Secure` and `HttpOnly`, MFA, avoid public Wi-Fi, use VPN, log out properly.
 
-*Source (GfG): ARP spoofing, Session hijacking, MITM prevention, DoS vs DDoS, Types of DoS, DHCP starvation, MAC flooding prevention, DNS spoofing, IP spoofing, Spoofing, Sniffing attack, Active and passive attacks — https://www.geeksforgeeks.org/computer-networks/what-is-arp-spoofing-arp-poisoning-attack/ , https://www.geeksforgeeks.org/ethical-hacking/session-hijacking/ , https://www.geeksforgeeks.org/blogs/how-to-prevent-man-in-the-middle-attack/ , https://www.geeksforgeeks.org/difference-between-dos-and-ddos-attack/ , https://www.geeksforgeeks.org/computer-networks/types-of-dos-attacks/ , https://www.geeksforgeeks.org/ethical-hacking/dhcp-starvation-attack/ , https://www.geeksforgeeks.org/how-to-prevent-mac-flooding/ , https://www.geeksforgeeks.org/computer-networks/dns-spoofing-or-dns-cache-poisoning/ , https://www.geeksforgeeks.org/computer-networks/ip-spoofing/ , https://www.geeksforgeeks.org/computer-networks/what-is-spoofing-in-cyber-security/ , https://www.geeksforgeeks.org/ethical-hacking/active-and-passive-attacks-in-information-security/ , https://www.geeksforgeeks.org/what-is-sniffing-attack-in-system-hacking/. The MAC-flooding page did not explain the CAM table, so that part is (not from GfG); GfG's sniffing page calls sniffing a form of DoS, which is unusual, so the spoofing-vs-sniffing table follows the GfG "What is Spoofing" page.*
+```
+Set-Cookie: SESSIONID=8f3a...e1; Secure; HttpOnly; SameSite=Strict
+  Secure   -> cookie only sent over HTTPS (no sniffing)
+  HttpOnly -> JavaScript cannot read it (stops XSS theft)
+  SameSite -> not sent on cross-site requests (helps against CSRF)
+```
+
+### Client-side vs server-side attacks
+| Client-side (runs on the user's browser/PC) | Server-side (targets the server/app/DB) |
+|---|---|
+| XSS, content spoofing, session fixation | SQL injection, command injection |
+| Phishing, drive-by download, malware, keylogger | DoS/DDoS, buffer overflow on services |
+| Clickjacking, CSRF (uses victim's browser) | Directory traversal, brute force on login |
+| MITM on user Wi-Fi, cookie theft | DNS server poisoning, misconfiguration |
+- GfG: client-side exploits are useful when the client sits **behind a firewall**; server-side filters are harder for attackers to bypass because the server code is not visible.
+- **Client-side countermeasures (GfG):** antivirus + anti-spyware + firewall, patches (most cost-effective), backups, ACLs, strong non-pattern passwords, lockout after failed logins.
+
+### Common exam traps & quick MCQ facts
+- Capture + re-send later **without change** = **replay** attack.
+- Single-source flood = **DoS**; many sources = **DDoS** (botnet).
+- Breaking in to read exam papers = **snooping** (attack on confidentiality).
+- **CSRF** is not a DNS attack; cache poisoning, DNS spoofing, DoS are.
+- ARP spoofing works only inside a **LAN**; ARP has **no authentication**.
+- MAC flooding fills the **CAM table**; switch then acts like a **hub**.
+- DHCP starvation → DoS first, then **rogue DHCP** → MITM. Defence = **port security / DHCP snooping**.
+- Most effective MITM defence = **encryption** (TLS/VPN) with certificate checking.
+- SYN flood exploits the **TCP 3-way handshake**.
+- Slowloris = application-layer, keeps HTTP connections half-open.
+- **DNSSEC** protects DNS answers with digital signatures.
+- Sniffing tools: **Wireshark, tcpdump**. L2 attack tool: **Yersinia**.
+- Passive attacks are hard to **detect**, so we **prevent** them with encryption.
+- UDP = connectionless, sends packets without protection/acknowledgement.
+
+### How to answer the previous questions
+- **Capture and retransmit later without altering** → replay attack (active).
+- **Which is not a DNS attack** → CSRF.
+- **Single-source flood that stops a service** → DoS.
+- **Sends data packets over unprotected system** → UDP.
+- **Most effective against MITM** → strong encryption (TLS/HTTPS, VPN) with certificate validation / mutual authentication.
+- **Student breaks door to get exam paper** → snooping (passive attack on confidentiality; physical security breach).
+- **ARP poisoning: what and how / with diagram / why for MITM** → ARP has no auth; 3 steps; ASCII diagram; it silently puts attacker between victim and gateway.
+- **MITM: define + two countermeasures / how prevented / principle with diagram** → definition, sequence diagram, 4 steps, list encryption + certificate check + VPN + HSTS.
+- **DoS vs DDoS / mechanism of DDoS** → botnet + C&C flowchart and the comparison table.
+- **DoS and NAT** → DoS definition + NAT = private-to-public IP translation that hides internal hosts.
+- **DoS and MITM how they occur; DoS, IP spoofing and MITM** → combine the three sections.
+- **Attack DHCP server in MITM / DHCP starvation with diagram + related attack** → DORA, starvation steps, rogue DHCP server → MITM; diagram above.
+- **MAC flooding: what, prevention, impact on switch, how attacker benefits** → CAM table full → floods like a hub → sniffing; port security.
+- **DNS poisoning: what and how** → steps + DNSSEC.
+- **DDoS and SQL injection** → DDoS here; SQL injection in the Web Vulnerabilities topic (malicious SQL in input fields, prevented by prepared statements).
+- **Spoofing vs sniffing** → table. **Spoofed packet and its use** → IP spoofing section.
+- **Session hijacking principle with diagram** → 4 steps + cookie flags.
+- **Active vs passive** → comparison table with examples.
+- **Which attacks are client side / server side** → client-vs-server table.
+
+*Source (GfG): ARP spoofing, Session hijacking, MITM prevention, DoS vs DDoS, Types of DoS, DHCP starvation, MAC flooding prevention, DNS spoofing, Types of DNS attacks, DNS amplification, DNS tunneling, IP spoofing, Spoofing, Sniffing attack, Active and passive attacks, Types of client-side attacks — https://www.geeksforgeeks.org/computer-networks/what-is-arp-spoofing-arp-poisoning-attack/ , https://www.geeksforgeeks.org/ethical-hacking/session-hijacking/ , https://www.geeksforgeeks.org/blogs/how-to-prevent-man-in-the-middle-attack/ , https://www.geeksforgeeks.org/difference-between-dos-and-ddos-attack/ , https://www.geeksforgeeks.org/computer-networks/types-of-dos-attacks/ , https://www.geeksforgeeks.org/ethical-hacking/dhcp-starvation-attack/ , https://www.geeksforgeeks.org/how-to-prevent-mac-flooding/ , https://www.geeksforgeeks.org/computer-networks/dns-spoofing-or-dns-cache-poisoning/ , https://www.geeksforgeeks.org/ethical-hacking/types-of-dns-attacks-and-tactics-for-security/ , https://www.geeksforgeeks.org/computer-networks/dns-amplification/ , https://www.geeksforgeeks.org/computer-networks/dns-tunneling/ , https://www.geeksforgeeks.org/computer-networks/ip-spoofing/ , https://www.geeksforgeeks.org/computer-networks/what-is-spoofing-in-cyber-security/ , https://www.geeksforgeeks.org/ethical-hacking/active-and-passive-attacks-in-information-security/ , https://www.geeksforgeeks.org/what-is-sniffing-attack-in-system-hacking/ , https://www.geeksforgeeks.org/ethical-hacking/types-of-client-side-attacks/. The MAC-flooding page did not explain the CAM table, so that part is (not from GfG); GfG's sniffing page calls sniffing a form of DoS, which is unusual, so the spoofing-vs-sniffing table follows the GfG "What is Spoofing" page. OSI-layer mapping, amplification factor, DHCP snooping, C&C wording and the UDP note are (not from GfG).*
 
 **Previous MCQ questions:**
 - **An attacker sits between the sender and receiver and captures the information and retransmits to the receiver after some time without altering the information. This attack is called as ____** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 83 (ET: N/A)]*
@@ -274,9 +588,11 @@ The tree shows that sniffing only watches, while all other attacks change or blo
 ## Firewall, DMZ, Proxy, Blacklist/Whitelist, ACL (5, 21)
 
 ### What is a firewall?
-- A **firewall** is hardware or software that **watches and controls incoming and outgoing traffic** using rules.
-- Each packet gets one decision: **Accept** (allow), **Reject** (block and send error), **Drop** (block silently).
-- A **default policy** handles packets that match no rule; best to set it to drop/reject.
+- A **firewall** is hardware or software (or both) that **watches and controls incoming and outgoing traffic** using predefined rules.
+- It is a barrier between a **trusted** internal network and an **untrusted** outside network (the Internet).
+- **Analogy (GfG):** a security guard at the gate of a minister's house — he checks every visitor and lets in only the allowed ones.
+- Each packet gets one decision: **Accept** (allow), **Reject** (block and send an error back), **Drop** (block silently, no reply).
+- A **default policy** handles packets that match no rule; best to set it to drop/reject ("default deny").
 
 ```mermaid
 flowchart LR
@@ -287,42 +603,102 @@ flowchart LR
 The firewall sits between the internet and the LAN and checks every packet.
 
 ### How it works
-1. Every packet passes the firewall. 2. It is compared with rules. 3. Safe packets go on; bad ones are blocked. 4. Blocked/odd traffic is logged and may raise an alert. 5. Default policy handles the rest.
+1. Every packet entering or leaving the network passes the firewall.
+2. The firewall reads the packet header (source/destination IP, port, protocol) and sometimes the content.
+3. It compares the packet with the rules **from top to bottom**; the **first matching rule** decides.
+4. Safe packets go on; suspicious, blacklisted or malicious ones are blocked.
+5. Blocked/odd traffic is logged and may raise an alert.
+6. Packets that match no rule get the default policy.
+
+**Example rule table (packet filter):**
+| # | Source IP | Dest IP | Protocol | Dest port | Action |
+|---|---|---|---|---|---|
+| 1 | Any | 203.0.113.10 (web server) | TCP | 80, 443 | Accept |
+| 2 | Any | 203.0.113.11 (mail) | TCP | 25 | Accept |
+| 3 | Any | Any | TCP | 23 (Telnet) | Drop |
+| 4 | Any | Any | UDP | Any | Drop |
+| 5 | Any | Any | Any | Any | Drop (default) |
+- GfG example: a filter that **blocks all UDP and all Telnet** stops outsiders from logging in to inside hosts with Telnet, and insiders from Telnet-ing out.
 
 ### Functions (why used)
 - Stop unauthorised access, block malware/phishing/DoS, protect data, control network use (parental/work rules), detect insider misuse. It is the **first line of defence**.
+- Hides internal network details (with NAT/proxy), enforces security policy in one place, logs and audits traffic.
 - Where to put it in a LAN diagram: **between the router/internet and the internal switch**; servers for the public go in a DMZ.
 
-### Types
-| Type | Layer | Idea | Pros / Cons |
+```mermaid
+flowchart LR
+    I((Internet)) --> R[Router]
+    R --> FW[Firewall]
+    FW --> SW[Switch]
+    SW --> P1[PC 1]
+    SW --> P2[PC 2]
+    SW --> S[File / DB server]
+```
+
+### Advantages and disadvantages (GfG)
+| Advantages | Disadvantages |
+|---|---|
+| Protects from unauthorised access | Can slow the network (inspection) |
+| Prevents malware and attacks | Hardware firewalls are expensive |
+| Easy to enforce security policy | May block legitimate traffic by mistake |
+| Works with other tools (IDS, AV) | Needs regular updates and maintenance |
+| Logs traffic for audit | Cannot stop insider attacks that never cross it, or malware on USB (not from GfG) |
+
+### Types of firewall
+**A. By filtering method (GfG):**
+| Type | OSI layer | Idea | Pros / Cons |
 |---|---|---|---|
-| Packet filtering | Network | Checks IP, port, protocol | Very fast / basic |
-| Stateful inspection | Transport | Remembers connections in a state table | Safer / heavier |
-| Proxy (application) | Application | Middleman that reads app data | Deep check / slow |
-| Circuit-level gateway | Session | Checks TCP handshake only | Light / cannot see data |
-| NGFW | 3–7 | DPI + IPS + app control | Strong / costly |
-| WAF | 7 | Protects web apps | Blocks SQLi/XSS |
-- Other classification: **network vs host-based**, **perimeter / internal / distributed**, **hardware vs software**.
+| **Packet filtering** | Network (3) (+4) | Checks IP, port, protocol of each packet alone | Very fast, cheap / no content check, cannot hide topology |
+| **Stateful inspection** | Transport (4) | Remembers connections in a **state table** | Safer, context-aware / heavier |
+| **Proxy (application-level gateway)** | **Application (7)** | Middleman that reads app data; hides internal network | Deepest check, can audit / slow, not transparent |
+| **Circuit-level gateway** | Session (5) | Checks only the TCP handshake is valid | Light / cannot see data inside |
+| **NGFW** | 3–7 | DPI + IPS + malware detection + app control, can inspect encrypted traffic | Strong / costly |
+| **WAF** | 7 | Protects web apps (HTTP) | Blocks SQLi/XSS |
+
+**B. By deployment:** **network firewall** (perimeter, protects the whole network) vs **host-based firewall** (on one PC/server, e.g. Windows Defender Firewall).
+**C. By architecture:** **perimeter** (edge), **internal** (between departments like HR/finance — stops insider threats, micro-segmentation), **distributed** (policy on every endpoint, no single point of failure).
+**D. By form:** **hardware** (appliance, fast, reliable, costly — for offices) vs **software** (program, easy, cheap — for individuals and VMs).
 - Proxy firewall filters at the **application layer** (MCQ).
+
+### Packet filter firewall (in detail)
+- Works at the **network layer**; uses IP and transport header fields.
+- Each packet is examined **in isolation** — it remembers nothing, so it is very fast. That is why it is also called **stateless** and is basically an **ACL**.
+- Checks: source IP, destination IP, source port, destination port, protocol (TCP/UDP/ICMP), interface, direction.
+
+**Packet filter vs application-level gateway (GfG):**
+| Aspect | Packet filter | Application-level gateway (proxy, bastion host) |
+|---|---|---|
+| Complexity | Simplest | More complex |
+| Works at | Network layer | Application layer |
+| Sees | Only addresses and protocol | Full data part of the packet |
+| Audit | Difficult | Can audit user activity |
+| Performance impact | Low | High |
+| Hides topology? | No | Yes |
+| Transparent to user? | Yes | No (user talks to proxy) |
+- **Application gateway steps:** user connects (e.g. HTTP/FTP) → gateway asks for destination, user ID, password → after authentication it connects to the remote host **on the user's behalf**. Example: allow FTP **GET** but block **PUT**.
 
 ### Stateless vs stateful
 | Aspect | Stateless | Stateful |
 |---|---|---|
 | Uses | Static header data (ACL) | Full connection context |
+| Memory | No state table | **State table** of active connections |
 | Security | Lower | Higher |
 | Speed | Faster | Slower |
 | Cost | Cheaper | More |
 | Best for | Small business | Large business |
 - State = last known status of a connection. TCP flags used: SYN, ACK, FIN, RST. A firewall is either stateless or stateful, **not both**.
+- Example: a stateful firewall allows a reply packet from a web server **only if** an inside PC first sent the request; an unexpected "reply" is dropped.
 
 ### Traditional firewall vs NGFW
 | Feature | Traditional | NGFW |
 |---|---|---|
-| Layer | 3 | 3–7 |
+| Layer | 3 (–4) | 3–7 |
 | Deep packet inspection | No | Yes |
-| App awareness | No | Yes |
-| IPS | No | Yes |
+| App awareness / control | No | Yes |
+| IPS | No | Yes (built in) |
 | User identity | No | Yes |
+| SSL/TLS inspection | No | Yes |
+| Threat intelligence / sandbox | No | Yes |
 | Cost | Low | High |
 
 ### WAF vs network firewall
@@ -334,6 +710,16 @@ The firewall sits between the internet and the LAN and checks every packet.
 | Main job | Content analysis | Access control |
 - The bank question "WPA firewall vs network firewall" means **WAF** (Web Application Firewall).
 
+### NGFW vs WAF (not from GfG — built from the two tables above)
+| Aspect | NGFW | WAF |
+|---|---|---|
+| Protects | Whole network, all protocols | Only web applications |
+| Placement | Network perimeter | In front of web servers (often reverse proxy) |
+| Layers | 3–7 | 7 (HTTP/HTTPS) |
+| Typical blocks | Port/app misuse, intrusions, malware | SQL injection, XSS, CSRF, OWASP Top 10 |
+| Rules based on | IP, port, app, user | HTTP request content |
+| Use together? | Yes — NGFW at edge, WAF before web servers | |
+
 ### Firewall vs antivirus
 | Aspect | Firewall | Antivirus |
 |---|---|---|
@@ -341,32 +727,122 @@ The firewall sits between the internet and the LAN and checks every packet.
 | Watches | Network traffic | Files and programs |
 | Stops | Threats coming in | Removes infected files |
 | Threat scope | External | External + internal |
+| Layer | Network | Host / file |
 
 ### DMZ (Demilitarized Zone)
-- A **buffer network** between the trusted internal network and the untrusted internet. It holds **public servers** (web, mail, DNS).
+- A **buffer network** between the trusted internal network and the untrusted internet. It holds **public servers** (web, mail, DNS, FTP).
 - If a DMZ server is hacked, the inner network is still protected.
-- **Single-firewall** DMZ: one firewall with three legs. **Dual-firewall** DMZ: external firewall + internal firewall (safer).
-- **Parts:** perimeter router, external firewall, DMZ servers, internal firewall.
-- Bank example: mail, DNS and web servers of Bangladesh Bank go in the DMZ; the core banking network stays inside.
-- **Sandbox** (not from GfG): an isolated safe area to run untrusted code for testing.
+- **Single-firewall** DMZ: one firewall with three legs (Internet, DMZ, LAN). **Dual-firewall** DMZ: external firewall + internal firewall (safer; use two vendors).
+- **Parts / devices (GfG):** perimeter router (basic filtering), external firewall (allows only needed protocols like HTTP/HTTPS to the DMZ), DMZ servers, internal firewall (blocks DMZ → LAN). Also switches; often IDS/IPS (not from GfG).
+- **How it works:** an outside user asks for the web server → external firewall allows it → the internal firewall **blocks** any attempt to go further into the LAN.
+
+```mermaid
+flowchart LR
+    I((Internet)) --> PR[Perimeter router]
+    PR --> EF[External firewall]
+    EF --> DMZ[DMZ: Web, Mail, DNS servers]
+    DMZ --> IF[Internal firewall]
+    IF --> LAN[Internal LAN: clients, core banking, DB]
+```
+- **Bank scenario diagram (Bangladesh Bank):** Internet → router → external firewall → DMZ (Mail server, DNS server, Web server) → internal firewall → internal switch → client PCs and core servers. Rules: Internet may reach only ports 25/53/80/443 in the DMZ; DMZ may not start connections into the LAN; clients reach DMZ servers through the internal firewall.
+- **DMZ in a data center:** same idea — public-facing load balancers, web and reverse-proxy servers in the DMZ; app and database tiers behind the internal firewall.
+- **Advantages:** protects the internal network, safe public services, shows only intended public data, works with firewalls/routers.
+- **Disadvantages:** weak DMZ services can still be exploited; a hacked DMZ host may be used to attack further; authenticated attackers look like real users.
+- **Sandbox** (not from GfG): an isolated safe area (VM/container) to run untrusted code or files for testing; anything it does cannot harm the real system. Used by AV and NGFWs to "detonate" suspicious attachments.
 
 ### Proxy server
 - Sits between user and internet, **hides the user's IP**, caches pages, filters sites.
-- Flow: user → proxy → target server → proxy → user (proxy checks response).
-- Types: forward, reverse, transparent, anonymous, elite, DNS, rotating, Tor and more.
+- **Steps (GfG):** 1) user requests a website → 2) request goes to the proxy → 3) proxy forwards it to the target server → 4) server replies to the proxy → 5) proxy checks the response and then sends it to the user.
+- **Uses:** privacy, content control (office/parents), caching (faster, saves bandwidth), web scraping, accessing region-locked content.
 
-### Blacklist vs whitelist (not from GfG)
+| Proxy type | Meaning |
+|---|---|
+| **Forward** | Between users and internet; hides client identity |
+| **Reverse** | In front of servers; load balancing, caching, protection |
+| Web | Only HTTP/HTTPS |
+| Anonymous | Hides IP but shows it is a proxy |
+| High-anonymity (elite) | Hides IP **and** proxy use |
+| **Transparent** | No anonymity; caching without user knowing |
+| CGI / Suffix | Web-form based / adds URL suffix |
+| Distorting | Sends a false IP |
+| Tor onion / I2P | Multi-layer encrypted, decentralised |
+| DNS proxy | Caches/filters DNS |
+| Rotating | New IP for each request |
+
+### Blacklist vs whitelist
+- **Blacklisting (GfG wording in SSRF/DDoS pages):** block the IPs, URLs, domains listed; **allow everything else**.
+- **Whitelisting:** allow only the listed IPs, URLs, domains; **deny everything else**.
+
 | Point | Blacklist | Whitelist |
 |---|---|---|
 | Rule | Block listed items, allow rest | Allow listed items, block rest |
-| Security | Lower | **Higher** (default deny) |
-| Effort | Less | More |
+| Default | Default allow | **Default deny** |
+| New/unknown threat | Gets through | Blocked |
+| Security | Lower | **Higher** |
+| Effort | Less (list of bad) | More (keep list of good) |
+| Usability | Flexible | May block legitimate new items |
+| Example | Spam filter blocking known bad senders | Only company apps may run on PCs |
+- **Which is more secure?** Whitelist, because anything not explicitly trusted is denied — including zero-day threats that no blacklist knows yet.
 
-### ACL and IDS (not from GfG unless said)
-- **ACL** (Access Control List) types: **Standard and Extended** (MCQ answer). Stateless firewalls are also called ACLs (GfG).
-- **IDS** only detects and alerts; **IPS** also blocks (see the IDS/IPS future topic). IPS is a security device.
+### ACL (Access Control List)
+- **Definition (GfG):** a set of rules for controlling network traffic and reducing attacks (on routers/firewalls).
+- **Features:** rules checked **in order**; **first match** stops checking; **implicit deny** at the end (unmatched packets dropped).
+- **Inbound ACL:** checked before routing. **Outbound ACL:** checked after routing, at the exit interface.
 
-*Source (GfG): Firewall in computer network, Types of network firewall, Stateless vs stateful, Traditional vs NGFW, WAF vs firewall, DMZ, Proxy server, Firewall vs antivirus — https://www.geeksforgeeks.org/computer-networks/introduction-of-firewall-in-computer-network/ , https://www.geeksforgeeks.org/computer-networks/types-of-network-firewall/ , https://www.geeksforgeeks.org/computer-networks/stateless-vs-stateful-packet-filtering-firewalls/ , https://www.geeksforgeeks.org/computer-networks/difference-between-traditional-firewall-and-next-generation-firewall/ , https://www.geeksforgeeks.org/computer-networks/difference-between-waf-and-firewall/ , https://www.geeksforgeeks.org/computer-networks/what-is-demiltarized-zone/ , https://www.geeksforgeeks.org/computer-networks/what-is-proxy-server/ , https://www.geeksforgeeks.org/difference-between-firewall-and-antivirus/. Blacklist/whitelist and sandbox have no GfG page fetched, so they are (not from GfG).*
+| ACL type | Filters on | Number range (Cisco) | Place it |
+|---|---|---|---|
+| **Standard** | **Source IP only** | 1–99, 1300–1999 | Near the **destination** |
+| **Extended** | Source + destination IP, ports, protocol | 100–199, 2000–2699 | Near the **source** |
+| Numbered | Identified by number; cannot delete one line | — | — |
+| Named | Identified by name; can delete one line | — | — |
+- Rules: one ACL per interface, per protocol, per direction; new lines go to the bottom; include at least one `permit`.
+- **MCQ: two main types of ACL = Standard and Extended.**
+```
+access-list 10 deny 192.168.1.5        ! standard: block one host
+access-list 10 permit any              ! allow the rest
+access-list 110 deny tcp any host 10.0.0.2 eq 23   ! extended: block Telnet to 10.0.0.2
+access-list 110 permit ip any any
+interface g0/0
+ ip access-group 110 in                ! apply inbound
+```
+
+### IDS / IPS link
+- **IDS** only detects and alerts (passive); **IPS** sits inline and also blocks. IPS is a **security device** (MCQ "security equipment").
+- **Critical site (e.g. nuclear power plant) IDS strategy (not from GfG):** segment IT and OT/SCADA networks with firewalls + DMZ; put **network IDS** at the boundary and inside the control network; use **host IDS** on key servers; use both **signature** and **anomaly** detection (baseline normal SCADA traffic); central logging/SIEM with 24×7 monitoring; incident-response plan; regular rule updates and audits; strict access control and no direct Internet to control systems. Details in the IDS & IPS topic.
+
+### Common exam traps & quick MCQ facts
+- Proxy / application-level firewall = **application layer**; packet filter = **network layer**; circuit-level = **session layer**.
+- Stateless firewall = basically an **ACL**; stateful keeps a **state table**.
+- Reject sends an error back; **Drop** is silent.
+- NGFW = firewall + **DPI + IPS + app awareness**.
+- WAF protects **web apps** from SQLi/XSS; works at layer 7.
+- DMZ hosts **public** servers (web, mail, DNS); internal DB never in DMZ.
+- Dual-firewall DMZ is safer than single-firewall.
+- Whitelist = default deny = more secure.
+- ACL types: **Standard (source IP)** and **Extended**; implicit **deny all** at the end.
+- Standard ACL near destination; extended ACL near source.
+- Firewall is used to **prevent unauthorised access**; antivirus removes malware.
+- Firewall cannot stop a virus already on a USB stick or an insider who does not cross it.
+- Application-level gateway is also called **bastion host**.
+
+### How to answer the previous questions
+- **Why firewall is used / to prevent we use firewall / function of firewall** → to prevent unauthorised access and control traffic by rules; list the functions.
+- **Proxy firewall filters at** → application layer.
+- **Security equipment** → firewall / IPS (choose the security device from the options).
+- **Two main types of ACL** → Standard and Extended (plus numbered/named).
+- **IDS strategy for nuclear power plant** → the critical-site IDS paragraph above.
+- **Packet filter of firewall** → network-layer, header-based, stateless rule table + example.
+- **NGFW vs WAF; WPA (WAF) vs network firewall** → the two tables.
+- **Bangladesh Bank servers with firewall diagram / DMZ and firewall placement / DMZ in data center + devices / DMZ with figure** → DMZ mermaid diagram, list router, external firewall, DMZ servers, internal firewall, switch.
+- **DMZ and sandbox** → DMZ section + sandbox definition.
+- **Types of firewall; NGFW vs traditional** → type table + NGFW table.
+- **Draw LAN with firewall + why important + 5 types** → LAN mermaid diagram; functions; packet filter, stateful, proxy, circuit-level, NGFW.
+- **Blacklist vs whitelist; which more secure** → table + "whitelist, default deny".
+- **Antivirus vs firewall** → table.
+- **Proxy server** → steps + type table.
+- **Stateful vs stateless** → table + example.
+
+*Source (GfG): Firewall in computer network, Types of network firewall, Packet filter firewall and application level gateway, Stateless vs stateful, Traditional vs NGFW, WAF vs firewall, DMZ, Proxy server, Firewall vs antivirus, Access-lists (ACL), SSRF (whitelist/blacklist wording) — https://www.geeksforgeeks.org/computer-networks/introduction-of-firewall-in-computer-network/ , https://www.geeksforgeeks.org/computer-networks/types-of-network-firewall/ , https://www.geeksforgeeks.org/computer-networks/types-of-firewall-and-possible-attacks/ , https://www.geeksforgeeks.org/computer-networks/stateless-vs-stateful-packet-filtering-firewalls/ , https://www.geeksforgeeks.org/computer-networks/difference-between-traditional-firewall-and-next-generation-firewall/ , https://www.geeksforgeeks.org/computer-networks/difference-between-waf-and-firewall/ , https://www.geeksforgeeks.org/computer-networks/what-is-demiltarized-zone/ , https://www.geeksforgeeks.org/computer-networks/what-is-proxy-server/ , https://www.geeksforgeeks.org/difference-between-firewall-and-antivirus/ , https://www.geeksforgeeks.org/computer-networks/access-lists-acl/ , https://www.geeksforgeeks.org/ethical-hacking/server-side-request-forgery-ssrf/. Sandbox, NGFW-vs-WAF table, the nuclear-plant IDS strategy, the sample rule table and the Cisco ACL commands are (not from GfG).*
 
 **Previous MCQ questions:**
 - **In computers, why is Firewall used for?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 161 (ET: N/A)]*
