@@ -4624,65 +4624,113 @@ The hour hand keeps moving during the hour — remembering that solves almost ev
 
 ## Calculus — Differentiation & Integration (1, 2)
 
+### What this topic is about
+- **Calculus (ক্যালকুলাস)** is the maths of change.
+- **Differentiation (অন্তরীকরণ)** finds how fast something changes — the **slope** of a curve at a point (speed from distance, growth rate from population).
+- **Integration (যোগজীকরণ)** does the reverse — it adds up tiny pieces to get a **total** (area under a curve, distance from speed).
+- Real-life analogy: a car's speedometer shows the derivative of distance; the odometer shows the integral of speed.
+- **Fundamental theorem of calculus:** integration and differentiation undo each other — `d/dx ∫f(x)dx = f(x)`.
+
 ### Differentiation basics
-The derivative `f'(x)` is the **rate of change**, or the slope of the tangent.
+The derivative `f'(x)` (also written `dy/dx`) is the **rate of change**, or the slope of the tangent.
 ```
+   Definition: f'(x) = limit as h -> 0 of [ f(x + h) - f(x) ] / h
+
    d/dx (x^n)    = n x^(n-1)
-   d/dx (c)      = 0
+   d/dx (c)      = 0                (c = constant)
+   d/dx (c f)    = c f'
    d/dx (e^x)    = e^x
+   d/dx (a^x)    = a^x ln a
    d/dx (ln x)   = 1/x
    d/dx (sin x)  = cos x
    d/dx (cos x)  = -sin x
    d/dx (tan x)  = sec^2 x
+   d/dx (sqrt x) = 1/(2 sqrt x)
 
+   Sum rule     : (u + v)' = u' + v'
    Product rule : (uv)'   = u'v + uv'
    Quotient rule: (u/v)'  = (u'v - uv') / v^2
    Chain rule   : d/dx f(g(x)) = f'(g(x)) . g'(x)
 ```
+**Example 1 (chain rule).** `y = (3x² + 1)⁵`.
+```
+   outer: u^5 -> 5u^4 ;  inner: 3x^2 + 1 -> 6x
+   dy/dx = 5(3x^2 + 1)^4 x 6x = 30x (3x^2 + 1)^4
+```
+**Example 2 (product rule).** `y = x² sin x` → `y' = 2x sin x + x² cos x`.
 
 ### Increasing or decreasing
 ```
    f'(x) > 0 everywhere  ->  the function is strictly INCREASING
    f'(x) < 0 everywhere  ->  strictly DECREASING
+   f'(x) >= 0 and zero only at isolated points -> still INCREASING
    f'(x) = 0             ->  a stationary point (max, min or inflection)
 ```
-**Example.** Is `f(x) = x + cos x` increasing or decreasing?
+**Example 3 (MCQ style).** Is `f(x) = x + cos x` increasing or decreasing?
 ```
    f'(x) = 1 - sin x
    sin x never exceeds 1, so 1 - sin x >= 0 for every x.
-   It equals 0 only at isolated points (x = pi/2 + 2kpi).
-   -> f is an INCREASING function (monotonically increasing).
+   It equals 0 only at isolated points (x = pi/2 + 2k pi).
+   -> f is an INCREASING function (monotonically increasing) on all real x.
 ```
+Similar: `x − sin x` is increasing; `cos x − x` is decreasing (`−sin x − 1 ≤ 0`).
 
 ### Maxima and minima
 ```
    1. Solve f'(x) = 0 to find the critical points
-   2. f''(x) > 0  ->  minimum
-      f''(x) < 0  ->  maximum
+   2. f''(x) > 0  ->  minimum   (curve holds water, like a cup)
+      f''(x) < 0  ->  maximum   (curve spills water, like a cap)
+      f''(x) = 0  ->  test fails; check the sign of f' on both sides
 ```
+**Example 4.** `f(x) = x³ − 3x`.
+```
+   f'(x) = 3x^2 - 3 = 0  ->  x = 1 or x = -1
+   f''(x) = 6x
+   x = 1  : f'' = 6 > 0  -> minimum, f(1) = -2
+   x = -1 : f'' = -6 < 0 -> maximum, f(-1) = 2
+```
+Application: a rectangle with fixed perimeter `P` has the largest area when it is a **square** (side `P/4`).
+
+### Limits (short)
+- `lim (sin x)/x = 1` as `x → 0`.
+- `lim (1 + 1/n)ⁿ = e ≈ 2.718` as `n → ∞`.
+- For `0/0` forms, factor and cancel, or use **L'Hôpital's rule**: `lim f/g = lim f'/g'`.
 
 ### Integration basics
 ```
    ∫ x^n dx = x^(n+1)/(n+1) + C      (n != -1)
    ∫ 1/x dx = ln|x| + C
    ∫ e^x dx = e^x + C
+   ∫ a^x dx = a^x / ln a + C
    ∫ sin x dx = -cos x + C
    ∫ cos x dx =  sin x + C
+   ∫ sec^2 x dx = tan x + C
+   ∫ k f(x) dx = k ∫ f(x) dx
+      C = constant of integration (any constant differentiates to 0)
 ```
 Definite integral:
 ```
    ∫ from a to b of f(x) dx = F(b) - F(a)      where F' = f
    No "+ C" is needed for a definite integral.
+   ∫ from a to a = 0          ∫ from b to a = - ∫ from a to b
 ```
 
-**Worked example.** `∫₀² (2x² + 3x) dx`.
+**Worked example 5 (definite integral, written).** `∫₀² (2x² + 3x) dx`.
 ```
    Antiderivative F(x) = 2x^3/3 + 3x^2/2
 
    F(2) = 2(8)/3 + 3(4)/2 = 16/3 + 6 = 34/3
    F(0) = 0
 
-   Answer = 34/3 = 11.333...
+   Answer = 34/3 = 11 1/3 = 11.333...
+```
+
+### Integration by substitution
+Put the "inside" function equal to `t`.
+**Example 6.** `∫ 2x (x² + 1)³ dx`.
+```
+   Let t = x^2 + 1, dt = 2x dx
+   ∫ t^3 dt = t^4/4 + C = (x^2 + 1)^4 / 4 + C
 ```
 
 ### Integration by parts
@@ -4691,12 +4739,14 @@ Definite integral:
 ```
 Choose `u` by **LIATE**: Logarithmic, Inverse trig, Algebraic, Trigonometric, Exponential — the one earlier in the list becomes `u`.
 
-**Worked example.** `∫ eˣ cos x dx`.
+**Example 7.** `∫ x eˣ dx`: `u = x`, `dv = eˣ dx` → `x eˣ − ∫ eˣ dx = eˣ(x − 1) + C`.
+
+**Worked example 8 (written).** `∫ eˣ cos x dx`.
 This needs parts **twice** and then a rearrangement.
 ```
    Let I = ∫ e^x cos x dx
 
-   Step 1: u = cos x, dv = e^x dx
+   Step 1: u = cos x, dv = e^x dx  ->  du = -sin x dx, v = e^x
        I = e^x cos x + ∫ e^x sin x dx
 
    Step 2: for ∫ e^x sin x dx, take u = sin x, dv = e^x dx
@@ -4707,12 +4757,15 @@ This needs parts **twice** and then a rearrangement.
       2I = e^x (sin x + cos x)
        I = (e^x / 2)(sin x + cos x) + C
 ```
-This "bring I to the other side" trick is worth memorising — the same pattern handles `∫ eˣ sin x dx`.
+This "bring I to the other side" trick is worth memorising — the same pattern handles `∫ eˣ sin x dx = (eˣ/2)(sin x − cos x) + C`.
+Check by differentiating: `d/dx [eˣ(sin x + cos x)/2] = eˣ(sin x + cos x)/2 + eˣ(cos x − sin x)/2 = eˣ cos x` ✔.
 
 ### Useful integration results
 ```
    ∫ e^(ax) sin(bx) dx = e^(ax)(a sin bx - b cos bx)/(a^2 + b^2) + C
    ∫ e^(ax) cos(bx) dx = e^(ax)(a cos bx + b sin bx)/(a^2 + b^2) + C
+   ∫ 1/(1 + x^2) dx   = tan^-1 x + C
+   ∫ 1/sqrt(1 - x^2) dx = sin^-1 x + C
 ```
 Checking the worked example with `a = b = 1` gives `eˣ(cos x + sin x)/2`. ✔
 
@@ -4721,6 +4774,7 @@ Checking the worked example with `a = b = 1` gives `eˣ(cos x + sin x)/2`. ✔
    Area between the curve y = f(x) and the x-axis from a to b = ∫ f(x) dx
 ```
 If the curve dips below the axis, split the integral at the crossing points and take the absolute value of each piece, otherwise the parts cancel.
+Example: area under `y = x²` from 0 to 3 = `[x³/3]₀³ = 9` square units.
 
 ```mermaid
 flowchart LR
@@ -4732,11 +4786,38 @@ flowchart LR
 ```
 Differentiation breaks a total into a rate; integration builds a rate back into a total.
 
+### Differentiation vs integration
+| | Differentiation | Integration |
+|---|---|---|
+| Finds | rate / slope | total / area |
+| `xⁿ` becomes | `n xⁿ⁻¹` | `xⁿ⁺¹/(n+1) + C` |
+| `sin x` becomes | `cos x` | `−cos x + C` |
+| Constant | disappears | `+ C` appears |
+| Physics | distance → speed | speed → distance |
+
 ### Common mistakes
 - Forgetting `+ C` in an indefinite integral.
 - Applying `x^(n+1)/(n+1)` when `n = −1` — that case gives `ln|x|`.
 - Substituting the limits in the wrong order (it is `F(b) − F(a)`).
 - Stopping after one round of integration by parts when the problem needs two.
+- Getting the sign of `d/dx cos x` (−sin x) or `∫ sin x` (−cos x) wrong.
+- Forgetting the inner derivative in the chain rule.
+
+### Common exam traps & quick MCQ facts
+- `x + cos x` is **increasing** (`f' = 1 − sin x ≥ 0`).
+- `d/dx(eˣ) = eˣ`; `∫eˣ dx = eˣ + C`.
+- `d/dx(ln x) = 1/x`; `∫(1/x) dx = ln|x| + C`.
+- `∫₀² (2x² + 3x) dx = 34/3`.
+- `∫ eˣ cos x dx = (eˣ/2)(sin x + cos x) + C`.
+- `f' = 0` → critical point; `f'' > 0` → minimum, `f'' < 0` → maximum.
+- Derivative of a constant = 0.
+- `lim (sin x)/x = 1` as x → 0.
+- LIATE decides `u` in integration by parts.
+
+### How to answer the previous questions
+- **The function `f(x) = x + cos x` is ___:** `f'(x) = 1 − sin x ≥ 0` → **increasing (monotonically increasing)** for all real x.
+- **`∫₀² (2x² + 3x) dx`:** antiderivative `2x³/3 + 3x²/2`, put 2 and 0 → **34/3 ≈ 11.33**.
+- **`∫ eˣ cos x dx`:** integrate by parts twice, move `I` to the left → **(eˣ/2)(sin x + cos x) + C**; check by differentiating.
 
 *Source: own knowledge*
 
@@ -4749,58 +4830,88 @@ Differentiation breaks a total into a rate; integration builds a rate back into 
 
 ## Coordinate Geometry & Straight Lines (2, 1)
 
+### What this topic is about
+- **Coordinate geometry (স্থানাংক জ্যামিতি)** places shapes on an x–y grid so that geometry becomes algebra.
+- Every point is a pair `(x, y)`: `x` = distance along the horizontal axis, `y` = distance along the vertical axis. The meeting point `(0, 0)` is the **origin**.
+- Exams ask: distance, midpoint, centroid, area of a triangle, slope and equation of a line, distance between parallel lines, and equations of circles and tangents.
+- Real-life analogy: a city map with streets numbered east–west and north–south. "Go to 3rd street, 4th avenue" is a coordinate.
+
+### Quadrants
+```
+          y
+     II   |   I
+   (-,+)  |  (+,+)
+   -------+-------- x
+    III   |   IV
+   (-,-)  |  (+,-)
+```
+
 ### Points
 ```
    Distance between (x1,y1) and (x2,y2) = sqrt( (x2-x1)^2 + (y2-y1)^2 )
+   Distance from origin to (x, y)       = sqrt( x^2 + y^2 )
 
    Midpoint = ( (x1+x2)/2 , (y1+y2)/2 )
 
    Section formula (divides in m : n internally):
        ( (m x2 + n x1)/(m+n) , (m y2 + n y1)/(m+n) )
 ```
+**Example 1.** Distance between (1, 2) and (4, 6) = `√(9 + 16) =` **5**; midpoint = (2.5, 4).
 
-**Centroid of a triangle** — the average of the three vertices:
+**Centroid of a triangle** — the average of the three vertices (meeting point of the medians, divides each median 2 : 1):
 ```
    G = ( (x1+x2+x3)/3 , (y1+y2+y3)/3 )
 ```
-**Example.** Vertices (0,0), (1,4), (−7,8).
+**Example 2 (MCQ).** Vertices (0,0), (1,4), (−7,8).
 ```
    G = ( (0+1-7)/3 , (0+4+8)/3 ) = ( -6/3 , 12/3 ) = (-2, 4)
 ```
-For a uniform thin plate, the centroid is also the centre of mass.
+For a uniform thin plate, the centroid is also the centre of mass (centre of gravity).
 
 **Area of a triangle from its vertices:**
 ```
    Area = (1/2) | x1(y2-y3) + x2(y3-y1) + x3(y1-y2) |
+   Area = 0  ->  the three points are COLLINEAR (on one line)
 ```
+Example: (0,0), (1,4), (−7,8) → `½|0 + 1(8 − 0) + (−7)(0 − 4)| = ½|8 + 28| = 18` sq units.
 
 ### Straight lines
 ```
-   Slope through two points : m = (y2 - y1)/(x2 - x1)
-   Slope-intercept form     : y = mx + c
+   Slope through two points : m = (y2 - y1)/(x2 - x1)   (= tan of the angle with x-axis)
+   Slope-intercept form     : y = mx + c        (c = y-intercept)
    Point-slope form         : y - y1 = m(x - x1)
+   Two-point form           : (y - y1)/(y2 - y1) = (x - x1)/(x2 - x1)
+   Intercept form           : x/a + y/b = 1     (a, b = x- and y-intercepts)
    General form             : Ax + By + C = 0,  slope = -A/B
 
    Parallel lines      : same slope, m1 = m2
    Perpendicular lines : m1 x m2 = -1
+   Horizontal line y = k : slope 0      Vertical line x = k : slope undefined
 ```
+**Example 3 (line through two points).** Through (1, 2) and (3, 8):
+```
+   m = (8 - 2)/(3 - 1) = 3
+   y - 2 = 3(x - 1)  ->  y = 3x - 1
+```
+**Angle between two lines:** `tan θ = |(m₁ − m₂)/(1 + m₁m₂)|`.
 
 **Distance from a point to a line:**
 ```
    d = | A x0 + B y0 + C | / sqrt(A^2 + B^2)
 ```
+Example: from (1, 2) to `3x + 4y − 1 = 0` → `|3 + 8 − 1|/5 = 2`.
 
 **Distance between two PARALLEL lines** `Ax + By + C₁ = 0` and `Ax + By + C₂ = 0`:
 ```
    d = | C1 - C2 | / sqrt(A^2 + B^2)
 ```
-**Example.** `8x + 6y = 17` and `8x + 6y − 37 = 0`.
+**Example 4 (MCQ).** `8x + 6y = 17` and `8x + 6y − 37 = 0`.
 ```
    Write both in the same form:
        8x + 6y - 17 = 0    and    8x + 6y - 37 = 0
    d = |-17 - (-37)| / sqrt(64 + 36) = 20 / 10 = 2 units
 ```
-> The coefficients of `x` and `y` must be **identical** before you subtract the constants. If they are not, multiply one equation through first.
+> The coefficients of `x` and `y` must be **identical** before you subtract the constants. If they are not, multiply one equation through first (e.g. `4x + 3y = 5` must be doubled to compare with `8x + 6y = 17`).
 
 ### Circles
 ```
@@ -4808,6 +4919,11 @@ For a uniform thin plate, the centroid is also the centre of mass.
    Centre (h,k), radius r      :  (x-h)^2 + (y-k)^2 = r^2
    General form                :  x^2 + y^2 + 2gx + 2fy + c = 0
        centre = (-g, -f)      radius = sqrt(g^2 + f^2 - c)
+```
+**Example 5 (find centre and radius).** `x² + y² − 4x + 6y − 12 = 0`:
+```
+   2g = -4 -> g = -2 ;  2f = 6 -> f = 3 ;  c = -12
+   centre = (2, -3) ,  radius = sqrt(4 + 9 + 12) = 5
 ```
 
 **Tangent to a circle at a point on it.** For the circle `x² + y² = r²` at the point `(x₁, y₁)`:
@@ -4822,11 +4938,23 @@ For the general circle `x² + y² + 2gx + 2fy + c = 0` at `(x₁, y₁)`:
 
 **Alternative route:** the tangent is perpendicular to the radius. Find the slope of the radius from the centre to `(x₁, y₁)`, take the negative reciprocal, and use the point-slope form.
 
-**Example.** Tangent to `x² + y² = 25` at (3, 4):
+**Example 6.** Tangent to `x² + y² = 25` at (3, 4):
 ```
    3x + 4y = 25
 ```
 Check: the radius from (0,0) to (3,4) has slope 4/3, so the tangent's slope is −3/4. From `3x + 4y = 25`, slope = −3/4. ✔
+
+**Example 7 (general circle).** Tangent to `x² + y² − 4x + 6y − 12 = 0` at (5, 1) (check: 25 + 1 − 20 + 6 − 12 = 0 ✔, so the point is on the circle).
+```
+   g = -2, f = 3, c = -12
+   5x + 1y - 2(x + 5) + 3(y + 1) - 12 = 0
+   5x + y - 2x - 10 + 3y + 3 - 12 = 0
+   3x + 4y - 19 = 0
+```
+Check: centre (2, −3) to (5, 1) has slope 4/3; tangent slope −3/4 ✔.
+
+- A line touches a circle (is a tangent) when the distance from the centre to the line **equals** the radius.
+- Length of the tangent from an outside point `(x₁, y₁)` = `√(x₁² + y₁² + 2gx₁ + 2fy₁ + c)`.
 
 ```mermaid
 flowchart LR
@@ -4838,11 +4966,37 @@ flowchart LR
 ```
 Coordinate geometry converts a picture into algebra; picking the right formula is the only real step.
 
+### Centre points of a triangle (compare)
+| Point | Meeting of | Note |
+|---|---|---|
+| Centroid | medians | average of vertices; divides median 2 : 1 |
+| Circumcentre | perpendicular bisectors | centre of the circle through the vertices |
+| Incentre | angle bisectors | centre of the inscribed circle |
+| Orthocentre | altitudes | right triangle → at the right-angle vertex |
+
 ### Common mistakes
 - Using the point-to-line distance formula without first writing the line as `Ax + By + C = 0`.
 - Subtracting constants of two parallel lines whose coefficients are not yet matched.
 - Reading the centre of `x² + y² + 2gx + 2fy + c = 0` as `(g, f)` instead of `(−g, −f)`.
 - Forgetting that a vertical line has an undefined slope, so `m₁m₂ = −1` does not apply.
+- Forgetting the ½ in the triangle-area formula.
+- Not checking whether the given point actually lies on the circle before using the tangent formula.
+
+### Common exam traps & quick MCQ facts
+- Centroid of (0,0), (1,4), (−7,8) = **(−2, 4)**.
+- Distance between `8x + 6y = 17` and `8x + 6y − 37 = 0` = **2 units**.
+- Tangent to `x² + y² = r²` at `(x₁, y₁)`: `xx₁ + yy₁ = r²`.
+- Centre of `x² + y² + 2gx + 2fy + c = 0` = `(−g, −f)`.
+- Parallel → equal slopes; perpendicular → product −1.
+- Slope of `Ax + By + C = 0` = `−A/B`.
+- Area = 0 → collinear points.
+- Distance of (3, 4) from origin = 5.
+- x-axis: `y = 0`; y-axis: `x = 0`.
+
+### How to answer the previous questions
+- **Centroid of plate with vertices (0,0), (1,4), (−7,8):** average the coordinates → **(−2, 4)**.
+- **Distance between `8x + 6y = 17` and `8x + 6y − 37 = 0`:** same coefficients → `|−17 + 37|/√100 =` **2 units**.
+- **Circle equation given, tangent at a point (written):** check the point is on the circle, apply the T = 0 rule (`xx₁ + yy₁ + g(x + x₁) + f(y + y₁) + c = 0`), simplify, and confirm with "tangent ⟂ radius" as in Example 7.
 
 *Source: own knowledge*
 
@@ -4857,34 +5011,58 @@ Coordinate geometry converts a picture into algebra; picking the right formula i
 
 ### Why this topic exists
 Some papers do not name a topic at all. They simply say "Math: 15 marks" or "5 mathematical questions", and then set three to five unrelated problems drawn from across the syllabus. The questions in this section are of that kind. The right preparation is a single sheet holding the formula from every area, so that whatever comes can be started immediately.
+- Typical mix in such a set (bank / BIDS / BSEC style): one percentage or profit-loss sum, one time-work or speed sum, one algebra or indices sum, one geometry/mensuration sum, and one probability or counting sum.
+- Each sum is usually short (3–5 marks). Speed and a clean method matter more than tricks.
+- Use this page as a last-day revision sheet; each block points to the full topic above.
 
 ### Arithmetic, profit and interest
 ```
    Profit% = (SP - CP)/CP x 100          SP = CP(1 + p%)
+   Loss%   = (CP - SP)/CP x 100          SP = CP(1 - l%)
    SP = MP (1 - discount%)
-   Simple interest   : I = P n r
-   Compound interest : A = P (1 + r)^n
+   Two successive changes a% and b% : net = a + b + ab/100
+   Simple interest   : I = P n r          (r as a decimal per year)
+   Compound interest : A = P (1 + r)^n ;  CI = A - P
+   CI - SI for 2 years = P (r)^2
    Price up r%, keep spending same -> cut use by r/(100+r) x 100
+   x is what % of y  ->  x/y x 100
 ```
 
 ### Time, work and speed
 ```
    A in x days, B in y days -> together xy/(x+y) days
    M1 D1 = M2 D2                       (more men, fewer days)
+   Pipes: inlet +, outlet -  (LCM method)
    Distance = Speed x Time
    Average speed for equal distances = 2uv/(u+v)
    Boat : downstream = b + s , upstream = b - s
+          b = (D + U)/2 ,  s = (D - U)/2
+   Train crossing pole: its own length; platform: train + platform
    km/h to m/s : multiply by 5/18
 ```
 
 ### Algebra, indices and sets
 ```
+   (a + b)^2 = a^2 + 2ab + b^2      (a - b)^2 = a^2 - 2ab + b^2
    a^2 - b^2 = (a+b)(a-b)
+   a^3 + b^3 = (a + b)(a^2 - ab + b^2)
    x^2 + 1/x^2 = (x + 1/x)^2 - 2
    Quadratic root : x = [-b +- sqrt(b^2-4ac)] / 2a
-   a^m . a^n = a^(m+n)     log(mn) = log m + log n
+   Sum of roots = -b/a ,  product = c/a
+   a^m . a^n = a^(m+n)    (a^m)^n = a^(mn)    a^0 = 1
+   log(mn) = log m + log n      log(m^n) = n log m
    n(A U B) = n(A) + n(B) - n(A n B)
    Neither = Total - n(A U B)
+   Number of subsets of an n-element set = 2^n
+```
+
+### Number theory and series
+```
+   HCF x LCM = product of the two numbers
+   AP: nth term a + (n-1)d ; sum n/2 [2a + (n-1)d]
+   GP: nth term a r^(n-1) ; sum a(r^n - 1)/(r - 1)
+   1 + 2 + ... + n = n(n+1)/2
+   Divisible by 3 / 9 : digit sum divisible by 3 / 9
 ```
 
 ### Geometry and mensuration
@@ -4892,8 +5070,12 @@ Some papers do not name a topic at all. They simply say "Math: 15 marks" or "5 m
    Right triangle : h^2 = b^2 + p^2 ,  Area = 1/2 b h
    Equilateral    : Area = (sqrt3/4) a^2
    Hero's formula : Area = sqrt(s(s-a)(s-b)(s-c)) , s = (a+b+c)/2
-   Rectangle      : Area = l b ,  Perimeter = 2(l+b)
+   Rectangle      : Area = l b ,  Perimeter = 2(l+b) , diagonal = sqrt(l^2 + b^2)
+   Square         : Area = a^2 = d^2/2
    Circle         : Area = pi r^2 ,  Circumference = 2 pi r
+   Cylinder       : V = pi r^2 h ;  Cone : V = (1/3) pi r^2 h ;  Sphere : V = (4/3) pi r^3
+   Cube           : V = a^3 , surface 6a^2
+   Sum of interior angles of an n-gon = (n - 2) x 180
    Cyclic quadrilateral : opposite angles add to 180
    Scale all lengths by k -> area scales by k^2, volume by k^3
 ```
@@ -4902,21 +5084,33 @@ Some papers do not name a topic at all. They simply say "Math: 15 marks" or "5 m
 ```
    nPr = n!/(n-r)!        nCr = n!/(r!(n-r)!)
    Letters with repeats : n!/(p! q!)
+   Round table : (n - 1)!
    Handshakes among n people = nC2
+   Diagonals of an n-gon = n(n-3)/2
    P(E) = favourable / total          P(not E) = 1 - P(E)
    At least one = 1 - P(none)
+   Two dice: 36 outcomes, sum 7 is most likely (6/36)
 ```
 
 ### Averages and mixtures
 ```
    Sum = Average x Count
    Weighted average = (n1 a1 + n2 a2)/(n1 + n2)
+   Average of first n natural numbers = (n + 1)/2
    Alligation : cheaper : dearer = (d - m) : (m - c)
    Gold purity % = Karat/24 x 100
+   Ratio a:b -> a = mk, b = nk
 ```
 
-### Two worked pieces from these papers
-**1. If `xᵃ = yᵇ = zᶜ` and `xyz = 1`, find `ab + bc + ca`.**
+### Trigonometry, clock and calculus (one line each)
+```
+   sin^2 + cos^2 = 1 ;  sec^2 - tan^2 = 1 ;  tan = height/base
+   Clock angle = |30H - 5.5M|
+   d/dx x^n = n x^(n-1) ;  ∫ x^n dx = x^(n+1)/(n+1) + C
+```
+
+### Worked pieces from these papers (different styles)
+**1. Indices (algebra style).** If `xᵃ = yᵇ = zᶜ` and `xyz = 1`, find `ab + bc + ca`.
 ```
    Let x^a = y^b = z^c = k
    Then x = k^(1/a), y = k^(1/b), z = k^(1/c)
@@ -4926,12 +5120,29 @@ Some papers do not name a topic at all. They simply say "Math: 15 marks" or "5 m
 ```
 **Answer: 0.**
 
-**2. A circle has radius 2 cm. Find the area of the square inscribed in it.**
+**2. Mensuration.** A circle has radius 2 cm. Find the area of the square inscribed in it.
 ```
    The square's diagonal is the circle's diameter = 4 cm
    Side = diagonal / sqrt2 = 4/sqrt2 = 2 sqrt2
-   Area = (2 sqrt2)^2 = 8 sq cm
+   Area = (2 sqrt2)^2 = 8 sq cm        (shortcut: area = d^2/2 = 16/2 = 8)
 ```
+
+**3. Percentage.** A price rises by 25%. By what % must consumption fall to keep spending the same?
+```
+   r/(100 + r) x 100 = 25/125 x 100 = 20%
+```
+
+**4. Time and work.** A does a job in 12 days, B in 18 days. Together?
+```
+   12 x 18 / (12 + 18) = 216/30 = 7.2 days
+```
+
+**5. Interest.** Difference between CI and SI on Tk 10,000 for 2 years at 5%:
+```
+   P r^2 = 10000 x (0.05)^2 = Tk 25
+```
+
+**6. Probability.** Two coins tossed; P(at least one head) = `1 − 1/4 = 3/4`.
 
 ```mermaid
 flowchart LR
@@ -4947,6 +5158,41 @@ In a mixed paper, marks come from finishing the certain questions first — neve
 - Write the formula on the script before substituting — many papers give partial marks for the correct formula.
 - Keep the units with the numbers so a unit slip is visible.
 - Re-read the final line of the question: it often asks for the **rate**, the **other** number, or the **remaining** amount, not the quantity you just calculated.
+- Box the final answer with its unit.
+- For a 3-mark sum, 4–6 clean lines are enough; do not write an essay.
+- Budget time: about 1.5–2 minutes per mark in a written paper (verify against the paper's total time).
+
+### Which topic does a question belong to?
+| Words in the question | Go to |
+|---|---|
+| cost price, selling price, discount, % | Percentage, Profit & Loss |
+| days, workers, pipe, tank | Time & Work |
+| km/h, train, boat, stream | Speed, Time, Distance |
+| ratio, mixture, milk–water, karat | Ratio, Proportion & Mixtures |
+| interest, principal, compounded | Simple & Compound Interest |
+| arrange, select, committee | Permutation & Combination |
+| chance, dice, coin, at random | Probability |
+| area, volume, radius, triangle | Geometry & Mensuration |
+| average, age, years ago | Average & Age |
+| Venn, both, neither | Set Theory |
+
+### Common mistakes
+- Spending too long on one hard sum and leaving easy ones blank.
+- Using a formula from the wrong topic because two questions look similar.
+- Forgetting units or converting units halfway.
+- Not answering exactly what is asked (e.g. giving the profit when the question asks the selling price).
+
+### Common exam traps & quick MCQ facts
+- `xᵃ = yᵇ = zᶜ`, `xyz = 1` → `ab + bc + ca = 0`.
+- Square inscribed in a circle of radius r → area `2r²`.
+- Successive +20% and −20% → net −4%.
+- CI − SI (2 years) = `P r²`.
+- Average speed for equal distances is the harmonic mean `2uv/(u+v)`.
+- `nC0 = nCn = 1`; `0! = 1`.
+- Sum of interior angles of a hexagon = 720°.
+
+### How to answer the previous questions
+- **"Math: 15 marks" (BIDS) / "Math: 3 × 5 = 15 marks" (BSEC) / "৫ টা ম্যাথ সংক্রান্ত প্রশ্ন" (BRiCM):** these are mixed sets — identify each sub-question's topic with the table above, write the formula, substitute, box the answer; revise this sheet plus the full topics (percentage, time-work, speed, ratio, interest, algebra, mensuration, probability) above.
 
 *Source: own knowledge*
 
