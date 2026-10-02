@@ -1927,58 +1927,17 @@ R1 checks its routing table and sends the packet on the cheapest path. If R2 fai
 ## Transmission Media & Cabling (14, 15)
 
 ### What is transmission media?
-Transmission media is the **physical path** that carries signals from a sender to a receiver. When choosing media we look at distance, speed, interference and cost. There are two groups: **guided** (wired) and **unguided** (wireless).
+Transmission media is the **physical or wireless path (channel)** that carries data signals from a sender to a receiver. It sits **below the Physical layer** (Layer 1) of the OSI model — some books call it "Layer 0". When an exam asks *"A path for carrying signals between a source and a destination is known as —"*, the answer is **transmission medium / channel / link**.
 
-### Guided media (wired)
-Signals are confined to a fixed cable path. This gives more control and better security.
+**Simple analogy:** the road is the medium, the car is the signal. A narrow village road (telephone wire) carries few cars; a highway (optical fibre) carries thousands.
 
-### 1. Twisted pair cable
-Two insulated copper wires **twisted together** in a spiral. One carries the signal, the other acts as ground reference. **Why twist?** In one twist wire A is near the noise source and B is far; in the next twist it is reversed. So noise hits both wires equally and cancels out. This reduces EMI (electromagnetic interference) and crosstalk.
-- **UTP (Unshielded Twisted Pair):** no metal shield. **Pros:** cheapest, light, flexible, easy to install, widely used in Ethernet LANs and telephone lines. **Cons:** limited to about **100 m**, more affected by noise, lower bandwidth. Uses the **RJ-45** connector. UTP has 7 categories (Cat 1–7). Common: **Cat5** = 100 Mbps, **Cat5e / Cat6** = 1 Gbps, **Cat6a** = 10 Gbps.
-- **STP (Shielded Twisted Pair):** has a metal foil or copper braid shield. **Pros:** much less EMI and crosstalk, better at high speed, good for noisy places like industry. **Cons:** costs more, bulkier, harder to install.
-- Uses: telephone, DSL, LANs.
+When choosing media we look at four things:
+1. **Distance** – how far the signal must go.
+2. **Bandwidth** – how much data per second it can carry.
+3. **Interference** – how easily noise disturbs it.
+4. **Cost** – cable, installation and maintenance.
 
-### 2. Coaxial cable
-A **central copper conductor**, a dielectric (insulating) layer, a **metal shield** and an outer jacket.
-- Supports **baseband and broadband**, higher bandwidth than twisted pair, strong noise shielding, allows FDM.
-- **Cons:** costs more than twisted pair, bulkier, needs proper grounding, can be tapped.
-- Types: RG59, RG6. Connector: **BNC**. Uses: cable TV, broadband, CCTV, old Ethernet (10Base2 / 10Base5).
-
-### 3. Optical fibre cable
-Sends data as **light pulses** through a glass or plastic core using **total internal reflection**. Structure: core, cladding (lower refractive index), coating/jacket.
-- **Pros:** very high bandwidth, low attenuation (long distance), immune to EMI, light and thin, no corrosion, very secure.
-- **Cons:** costly, hard to install and splice, more fragile.
-- Types: **single-mode** and **multimode**. Uses: Internet backbone, undersea cables, medical endoscopy, defence.
-
-### Comparison table (GfG)
-
-| Point | Twisted pair | Coaxial | Optical fibre |
-|---|---|---|---|
-| Signal | Electrical | Electrical | Light |
-| Made of | Insulated copper pair | Conductor + insulation + shield | Glass/plastic fibre |
-| Installation | Easy | Fairly easy | Difficult |
-| Bandwidth / data rate | Low | Moderately high | Very high |
-| Attenuation | Very high | Low | Very low |
-| EMI | Affected | Reduced | None |
-| Noise immunity | Low | Higher | Highest |
-| Cost | Very low | Moderate | Expensive |
-| Repeater spacing | 2–10 km | 1–10 km | 10–100 km |
-| Security | Not guaranteed | Not guaranteed | Guaranteed |
-
-### Unguided media (wireless)
-Signals travel through air or space as electromagnetic waves. Good for broadcast, less secure.
-- **Radio waves:** 3 kHz – 300 GHz. **Omnidirectional**, pass through walls, long range. Types: shortwave (AM), VHF (FM/TV), UHF (TV, mobile). Uses: radio, TV, cordless phones. Cons: low security, some bands need a licence.
-- **Microwaves:** 1 GHz – 300 GHz. **Line-of-sight** (antennas must face each other), highly directional. Cheaper than laying cable, good across rough terrain or sea. Cons: hurt by rain and fog, blocked by obstacles, needs encryption. Uses: mobile, satellite, TV, radar.
-- **Infrared:** 300 GHz – 400 THz. Line-of-sight, cannot pass walls, short range, high security, low cost, unlicensed. Uses: remote controls, keyboards, printers.
-
-### Ethernet cable names and cable types
-- `10Base5` = 10 Mbps baseband, 500 m (thick coax). `10Base2` = 10 Mbps, 185 m (thin coax). `10BaseT` = 10 Mbps twisted pair, 100 m. `10BaseF` = fibre. Standard: **IEEE 802.3**.
-- **Straight-through** cable: joins *different* devices (PC ↔ switch). **Crossover:** joins *similar* devices (PC ↔ PC, switch ↔ switch). **Rollover/console:** PC COM port ↔ router console port.
-- **Baseband** = one digital signal uses the whole cable. **Broadband** = many signals share the cable using different channels.
-
-### Transmission impairments
-- **Attenuation:** signal loses strength (fix with repeaters/amplifiers). **Distortion:** signal shape changes because frequencies travel at different speeds. **Noise:** unwanted signals corrupt data.
-- Engineers judge media by **bandwidth**, **impairments** and **interference**.
+There are two groups: **guided** (wired) and **unguided** (wireless).
 
 ```mermaid
 flowchart TD
@@ -1993,7 +1952,235 @@ flowchart TD
 ```
 Wired media guide the signal along a cable. Wireless media send it through open space.
 
-*Source (GfG): types-transmission-media, twisted-pair-cable, difference-between-twisted-pair-cable-co-axial-cable-and-optical-fiber-cable — https://www.geeksforgeeks.org/computer-networks/types-transmission-media/*
+### Guided media (wired)
+Signals are confined to a fixed cable path. Key features (GfG):
+- Physical cable gives a dedicated, well-defined path.
+- Higher data rates than wireless in general.
+- Better security because the signal does not leak into the air.
+- Works for short and long distance.
+
+### 1. Twisted pair cable
+Two insulated copper wires **twisted together** in a spiral. One carries the signal, the other acts as ground reference.
+
+**Why twist? (written favourite — "Why UTP cables are twisted?")** In one twist wire A is near the noise source and B is far; in the next twist it is reversed. So noise hits both wires equally and **cancels out** at the receiver (which reads the *difference* between the two wires). This reduces **EMI** (electromagnetic interference) and **crosstalk** (signal leaking from one pair into a neighbour pair).
+
+- **UTP (Unshielded Twisted Pair):** no metal shield. Most common cable in LANs today.
+- **STP (Shielded Twisted Pair):** has a metal foil or copper braid shield around the pairs.
+
+| Point | UTP | STP |
+|---|---|---|
+| Shield | None — twisting alone controls noise | Foil or braid shield |
+| Cost | Least expensive | Costlier |
+| Installation | Easy, light, flexible | Harder, bulky, needs grounding |
+| Noise / EMI | More affected | Much less affected |
+| Use | Office/home Ethernet, telephone | Factories, high-noise areas, high speed |
+| Connector | RJ-45 | RJ-45 (shielded) |
+
+**Why use UTP instead of STP?** UTP is cheaper, thinner, lighter, easy to bend and terminate, does not need grounding, and in an ordinary office the noise level is low enough that twisting alone is sufficient. That is why almost every office LAN uses UTP (Cat5e/Cat6).
+
+**UTP categories (GfG table):**
+
+| Category | Bandwidth | Speed | Typical use |
+|---|---|---|---|
+| Cat 1 | 1.4 MHz | 1 Mbps | Telephone wire |
+| Cat 2 | 4 MHz | 4 Mbps | Transmission lines |
+| Cat 3 | 16 MHz | 16 Mbps | 10BaseT Ethernet |
+| Cat 4 | 20 MHz | 20 Mbps | Token Ring |
+| Cat 5 | 100 MHz | 100 Mbps | 100BaseT (Fast Ethernet) |
+| Cat 5e | 100 MHz | 1 Gbps | Gigabit Ethernet |
+| Cat 6 | 250 MHz | 10 Gbps (short runs) | Gigabit / 10G Ethernet |
+| Cat 7 | 600 MHz | 10 Gbps | 10G Ethernet |
+| Cat 8 | 2 GHz | 25–40 Gbps | Data centres |
+
+Maximum length of a twisted-pair Ethernet segment = **100 m** (90 m permanent link + patch cords).
+
+### 2. Coaxial cable
+Structure (from inside to outside): **central copper conductor → dielectric insulation (PVC/Teflon) → metal mesh shield → outer jacket**.
+- **Advantages:** higher bandwidth than twisted pair, good shielding against EMI, supports **baseband and broadband**, can carry many channels with **FDM** (cable TV).
+- **Disadvantages:** costlier than twisted pair, bulky, needs proper grounding, can be physically tapped.
+- **Types:** RG-58 (thin Ethernet), RG-8/RG-11 (thick Ethernet), RG-59 and **RG-6** (cable TV/broadband), hardline, tri-axial.
+- **Connectors:** **BNC** (Bayonet Neill–Concelman), F-type (TV), N-type, SMA, TNC.
+- **Uses:** cable TV, cable broadband, CCTV, old Ethernet (10Base2 / 10Base5).
+- Coaxial is the classic answer for **"medium used for broadband local networks"** (cable TV-style broadband LANs).
+
+### 3. Optical fibre cable
+Sends data as **light pulses** through a glass or plastic core by **total internal reflection**. Structure: **core** (high refractive index) → **cladding** (lower refractive index) → coating → jacket.
+- **Single-mode:** one light ray, very thin core (~9 µm), laser source, longest distance (tens of km).
+- **Multi-mode:** many rays, thicker core (50/62.5 µm), LED source, cheaper, shorter distance (~2 km).
+- **Connectors:** ST, SC, LC, FC.
+- **Advantages:** very high bandwidth (Gbps–Tbps), lowest attenuation, immune to EMI and lightning, light and thin, no corrosion, very hard to tap (secure).
+- **Disadvantages:** expensive, difficult installation and **splicing**, fragile, unidirectional (needs two fibres for full duplex).
+- **Uses:** Internet backbone, undersea cables, medical endoscopy, defence, ISP links.
+
+So for **"which transfers data at the highest speed / has higher bandwidth"** → **optical fibre**.
+
+### Comparison table — twisted pair vs coaxial vs fibre (GfG)
+
+| Point | Twisted pair | Coaxial | Optical fibre |
+|---|---|---|---|
+| Signal | Electrical | Electrical | Light |
+| Made of | Insulated copper pair | Conductor + insulation + shield | Glass/plastic fibre |
+| Installation | Easy | Fairly easy | Difficult |
+| Bandwidth / data rate | Low | Moderately high | Very high |
+| Attenuation | Very high | Low | Very low |
+| EMI | Affected | Reduced | None |
+| Noise immunity | Low | Higher | Highest |
+| Cost | Very low | Moderate | Expensive |
+| Repeater spacing | 2–10 km | 1–10 km | 10–100 km |
+| Security | Not guaranteed | Not guaranteed | Guaranteed |
+| Connector | RJ-45 | BNC / F-type | ST / SC / LC |
+
+### Unguided media (wireless)
+Signals travel through air or space as electromagnetic waves. Good for mobility and broadcast; less secure.
+
+| Feature | Radio waves | Microwaves | Infrared |
+|---|---|---|---|
+| Frequency | 3 kHz – 300 GHz | 1 GHz – 300 GHz | 300 GHz – 400 THz |
+| Direction | Omnidirectional | Highly directional | Directional |
+| Line-of-sight? | No | **Yes** | **Yes** |
+| Penetrates walls | Yes | Poorly | No |
+| Security | Low | Medium | Relatively high |
+| Licence | Some bands need licence | Mostly licensed | Unlicensed |
+| Cost | Low–moderate | High (antennas, towers) | Low |
+| Distance | Long | Long | Very short |
+| Uses | AM/FM radio, TV, cordless, mobile | Satellite, radar, mobile backhaul, TV links | TV remote, wireless keyboard/mouse, printers |
+
+- **Radio waves:** shortwave (AM), VHF (FM, TV), UHF (TV, mobile).
+- **Microwaves:** cheaper than laying cable across rivers/hills; hurt by rain and fog; obstacles block them. **Line-of-sight** → antennas must "see" each other (towers are kept ~50 km apart because of earth curvature).
+- **Infrared:** cannot pass walls, so a remote in one room does not disturb another room.
+
+So **"which medium requires line-of-sight?"** → **microwave** (also infrared; satellite uplink).
+
+### LAN data rates and the usual LAN medium
+- **Typical LAN data rate** is of the order of **Mbps** (10/100/1000 Mbps); modern LANs reach Gbps. WANs historically run at kbps–Mbps.
+- **Usual LAN medium:** **UTP (Cat5e/Cat6) with RJ-45**, max **100 m** per segment, bit rate **100 Mbps (Cat5) to 1 Gbps (Cat5e/6)**, up to 10 Gbps for short Cat6/6a runs. Fibre is used for backbones between buildings.
+- **Standard for wired Ethernet LAN: IEEE 802.3.** (802.11 = Wi-Fi, 802.15 = Bluetooth/PAN, 802.16 = WiMAX.)
+- **Connector for copper LAN cable: RJ-45** (8 pins, 4 pairs). Telephone uses RJ-11.
+
+### Ethernet naming: `<speed>Base<length or medium>`
+Read the name in three parts: **10** = 10 Mbps, **Base** = baseband signalling, last part = max length in hundreds of metres (5 → 500 m, 2 → ~200 m) **or** the medium (T = twisted pair, F = fibre).
+
+| Name | Speed | Medium | Max segment | Note |
+|---|---|---|---|---|
+| **10Base5** | 10 Mbps | Thick coax (RG-8, 50 Ω) | **500 m** | "Thicknet", bus, vampire taps, Manchester encoding |
+| **10Base2** | 10 Mbps | Thin coax (RG-58, 50 Ω) | **185 m** | "Thinnet / Cheapernet", BNC T-connectors |
+| **10BaseT** | 10 Mbps | UTP Cat3+ | **100 m** | Star topology to a hub/switch, RJ-45 |
+| **10BaseF** | 10 Mbps | Optical fibre | ~2000 m | Immune to EMI |
+| 100BaseTX | 100 Mbps | UTP Cat5 | 100 m | Fast Ethernet |
+| 100BaseFX | 100 Mbps | Multimode fibre | 2 km | Fast Ethernet over fibre |
+| 1000BaseT | 1 Gbps | UTP Cat5e/6 | 100 m | Gigabit, uses all 4 pairs |
+| 1000BaseSX / LX | 1 Gbps | MM / SM fibre | 550 m / 5 km | Gigabit fibre |
+
+(100Base/1000Base distances are standard IEEE values — not from GfG.)
+
+**Ethernet** itself = the dominant wired LAN technology (IEEE 802.3), invented by Robert Metcalfe in 1973, works at OSI Layers 1–2, PDU = frame, access method **CSMA/CD**, classic 10 Mbps Ethernet uses **Manchester encoding** (baud rate = 2 × bit rate).
+
+### Straight-through, crossover and rollover cables
+An RJ-45 plug has 8 pins wired by **T568A** or **T568B** colour order.
+
+| Pin | T568A | T568B |
+|---|---|---|
+| 1 | White/Green | White/Orange |
+| 2 | Green | Orange |
+| 3 | White/Orange | White/Green |
+| 4 | Blue | Blue |
+| 5 | White/Blue | White/Blue |
+| 6 | Orange | Green |
+| 7 | White/Brown | White/Brown |
+| 8 | Brown | Brown |
+
+The only difference: the **orange and green pairs are swapped**. In 10/100 Mbps Ethernet, pins **1,2 = transmit** and **3,6 = receive**.
+
+| Parameter | Straight-through | Crossover | Rollover (console) |
+|---|---|---|---|
+| Wiring | Same standard both ends (B–B or A–A) | A on one end, B on the other | Pin 1↔8, 2↔7 … fully reversed |
+| Tx/Rx | Stay straight | 1,2 crossed to 3,6 | Not Ethernet |
+| Connects | **Different** devices | **Similar** devices | PC COM/serial port ↔ router/switch **console** port |
+| Examples | PC–switch, switch–router, PC–hub | PC–PC, switch–switch, hub–hub, router–router, PC–router (direct) | Initial router configuration |
+| Availability | Very common | Less common | Comes with Cisco devices (blue cable) |
+
+**Why do we need two kinds?** A PC transmits on pins 1,2 and a switch *receives* on 1,2 — so a straight cable works between them. Two PCs both transmit on 1,2; if joined straight, transmit meets transmit and nothing works. The crossover cable sends one side's transmit pins to the other side's receive pins.
+
+**Note:** modern switches and NICs support **Auto MDI-X**, which detects and fixes the crossing electronically, so either cable works (not from GfG).
+
+### Baseband vs broadband
+
+| Baseband | Broadband |
+|---|---|
+| One **digital** signal uses the whole bandwidth | Many **analog** (modulated) signals share the cable on different frequency channels |
+| No multiplexing (or TDM) | Uses **FDM** |
+| Bidirectional on one cable | Usually unidirectional per channel |
+| Short distance (repeaters needed) | Longer distance (amplifiers) |
+| Example: Ethernet (10Base5, 10BaseT) | Example: cable TV, cable modem, DSL |
+
+**Main benefit of broadband over baseband:** many independent channels (voice, video, data) travel **at the same time** on one cable, and the signal can go further.
+
+### Transmission impairments (problems transmission lines suffer from)
+The received signal is never exactly the sent signal. Three causes (GfG):
+1. **Attenuation** — loss of signal strength (energy) as it travels, because of the resistance of the medium. Measured in **decibels (dB)**: `Attenuation (dB) = 10 log10 (P1 / P2)` where P1 = sent power, P2 = received power. Fix: **amplifiers** (analog) or **repeaters/regenerators** (digital).
+2. **Distortion** — the signal changes **shape** because its different frequency components travel at different speeds (phase shift / delay).
+3. **Noise** — unwanted signals added to the data. Types: **thermal** noise (random electron motion), **induced** noise (motors, appliances), **crosstalk** (one wire affects another), **impulse** noise (lightning, power spikes).
+
+**Worked example 1:** power sent = 10 mW, power received = 5 mW. Attenuation = 10 log10(10/5) = 10 × 0.301 = **3 dB** (half the power lost). If an amplifier then boosts it back, gain = −3 dB loss + 3 dB gain = 0 dB net.
+
+**Worked example 2:** a signal passes three sections: −4 dB, +10 dB (amplifier), −3 dB. Net = −4 + 10 − 3 = **+3 dB** → output power is about 2 × input.
+
+Engineers design media around three factors: **bandwidth** (range of frequencies it supports), **transmission impairment** and **interference** (unwanted external signals).
+
+### What happens if a cable is longer than the prescribed length?
+- **Attenuation** grows → the signal becomes too weak and the receiver cannot read it.
+- **Noise and crosstalk** become relatively larger → more bit errors, CRC errors, retransmissions, slow network.
+- In shared (CSMA/CD) Ethernet, the round-trip time exceeds the minimum frame time → **late collisions** go undetected.
+- The link may drop to a lower speed or fail completely.
+- **Fix:** keep UTP ≤ 100 m, or put a **repeater / switch** in the middle, or use fibre for long runs.
+
+### Other connectors and standards seen in MCQs
+- **IEEE 1394 = FireWire** (Apple; also i.LINK by Sony). High-speed serial bus, up to 63 devices, 400 Mbps (FireWire 400) / 800 Mbps (1394b), hot-swappable. Used by **digital camcorders, external hard disks, audio interfaces**.
+- RJ-11 = telephone; RJ-45 = Ethernet; BNC = coax; ST/SC/LC = fibre; DB-9 = serial (COM).
+
+### Advantages / disadvantages summary
+- **Guided:** + fast, secure, reliable; − cabling cost, no mobility, physical damage.
+- **Unguided:** + mobility, easy to cover hard terrain, no cable cost; − less secure, weather and obstacles affect it, spectrum licence.
+
+### Common exam traps & quick MCQ facts
+- Path from source to destination = **transmission medium / channel**.
+- **BNC** connector → **coaxial** cable. **RJ-45** → twisted pair. ST/SC/LC → fibre.
+- Highest speed / highest bandwidth / lowest attenuation / no EMI → **optical fibre**.
+- Broadband LAN medium (classic MCQ) → **coaxial cable**.
+- Line-of-sight needed → **microwave** (and infrared).
+- PC ↔ switch → **straight-through**. Switch ↔ switch (Layer 2) → **crossover**. PC COM ↔ router console → **rollover**.
+- Single node to switch wiring standard → **T568B straight-through** (T568A–T568A also works).
+- Ethernet = **IEEE 802.3**; Wi-Fi = 802.11; FireWire = **IEEE 1394**.
+- 10Base5 = 500 m thick coax; 10Base2 = 185 m thin coax; 10BaseT = 100 m UTP; 10BaseF = fibre.
+- Twisting cancels **EMI and crosstalk**.
+- Typical LAN rate → **Mbps** order.
+- Fibre works by **total internal reflection**; core index > cladding index.
+- Single-mode = long distance, laser; multimode = short, LED.
+- Three impairments: **attenuation, distortion, noise**.
+- Infrared cannot pass walls; radio waves are omnidirectional.
+
+### How to answer the previous questions
+- **"A path for carrying signals between source and destination"** → transmission medium (channel).
+- **"Medium used for broadband local networks"** → coaxial cable.
+- **"Which transfers data at the highest speed" / "which has higher bandwidth"** → optical fibre.
+- **"Typical data rate in LAN"** → order of Mbps (10/100/1000 Mbps).
+- **Written: "Which medium is used in LAN, maximum length and bit rate"** → UTP Cat5e/6 with RJ-45, 100 m, 100 Mbps–1 Gbps (fibre for backbone); add TCP/IP data names: Application = data/message, Transport = segment (TCP)/datagram (UDP), Internet = packet, Link = frame/bits.
+- **"BNC connector is used for ___ cable"** → coaxial.
+- **"Cable to connect multiple layer 2 switches"** → crossover.
+- **"Devices using IEEE 1394"** → FireWire devices — digital camcorders, external drives.
+- **"Requires line-of-sight"** → microwave.
+- **"Cable from host COM port to router/switch"** → rollover (console) cable.
+- **"Wiring standard to connect a single node to a switch"** → straight-through (T568B on both ends).
+- **Written: "Straight-through vs crossover / why use them with example"** → the comparison table + Tx/Rx explanation + examples (PC–switch, PC–PC).
+- **"IEEE ___ standard for Ethernet LAN"** → 802.3. **"Connector name of copper LAN cable"** → RJ-45.
+- **Written: "Types of transmission media with advantages and disadvantages" / "advantages of fibre, twisted pair, coax"** → guided/unguided tree + each cable's pros/cons + wireless table.
+- **Written: "Guided vs unguided; STP vs UTP; why UTP over STP"** → guided vs unguided summary, UTP vs STP table, "why UTP" paragraph.
+- **Written: "Benefit of broadband over baseband; what is attenuation; tabular difference of TP, coax, fibre"** → baseband vs broadband table, attenuation with dB formula, three-cable comparison table.
+- **Written: "Cable longer than prescribed length"** → attenuation, errors, late collisions, fix with repeater/switch/fibre.
+- **Written: "Explain 10Base5, 10Base2, 10BaseT, 10BaseF, Ethernet"** → naming rule + Ethernet table + Ethernet definition.
+- **Written: "Problems transmission lines suffer from"** → attenuation, distortion, noise (explain one in detail with dB example).
+
+*Source (GfG): types-transmission-media, twisted-pair-cable, difference-between-twisted-pair-cable-co-axial-cable-and-optical-fiber-cable, types-of-ethernet-cable, difference-between-straight-through-cable-and-crossover-cable, rj45-color-code, what-is-ethernet, firewire — https://www.geeksforgeeks.org/computer-networks/types-transmission-media/ , https://www.geeksforgeeks.org/computer-networks/types-of-ethernet-cable/ , https://www.geeksforgeeks.org/computer-networks/difference-between-straight-through-cable-and-crossover-cable/ , https://www.geeksforgeeks.org/computer-networks/rj45-color-code/ , https://www.geeksforgeeks.org/computer-networks/what-is-ethernet/ , https://www.geeksforgeeks.org/computer-networks/firewire/*
 
 **Previous MCQ questions:**
 - **A path for carrying signals between a source and a destination is known as-** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 206 (ET: AUST)], [Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 248 (ET: N/A)], [Probashi Kallyan Bank Assistant Programmer: 2019 compact it 216 (ET: AUST)]*
@@ -2031,50 +2218,39 @@ Wired media guide the signal along a cable. Wireless media send it through open 
 ## Networking Basics, Internet & Protocols (11, 16)
 
 ### What is a computer network?
-A computer network is a **collection of interconnected devices that communicate to exchange data and resources**. It gives us services like email, file sharing and Internet access. Devices follow agreed rules so that information travels accurately, quickly and securely.
+A computer network is a **collection of interconnected devices that communicate to exchange data and resources**. It gives us services like email, file sharing, databases, websites, video conferencing and Internet access. Devices follow agreed rules (protocols) so that information travels accurately, quickly and securely.
+
+**Simple definition for a written answer:** "A computer network is a set of two or more computers (nodes) connected by a transmission medium (link) and following common rules (protocols) so that they can share data and resources."
+
+**Analogy:** a postal system. Houses are nodes, roads are links, the address format and delivery rules are protocols, post offices are routers.
 
 ### Core components
 - **Nodes:** the devices on the network (computers, servers, phones, printers, routers). Each node has a unique **IP address**.
 - **Links:** the connections between nodes. Wired (Ethernet, fibre) or wireless (Wi-Fi, radio).
 - **Protocols:** the standard rules of communication. They define how packets are formatted, sent, received and acknowledged.
+- **Network devices:** routers and switches control the flow of information.
+- **Transmission media:** carry the data (cable, fibre, air).
 
-### Network architectures
-- **Client-server:** servers control resources and clients ask for them. Central control, but depends on the server.
-- **Peer-to-peer (P2P):** no central control; each device is both client and server.
+### What is a protocol? (the most asked one-liner)
+A **protocol** is "a set of rules and standards that define how devices on a network communicate with each other". So *"Set of rules is called ___"* and *"Rules used to establish and maintain communication are called ___"* → **protocol**.
 
-### Topologies and media
-Topology is the physical or logical arrangement of the network (bus, ring, star, mesh, tree, hybrid). Media carry the data: wired (Ethernet cable, fibre) for reliability and speed; wireless (Wi-Fi, radio) for mobility.
+A protocol has three key elements (classic textbook answer, not from GfG):
+1. **Syntax** – the format/structure of the data (which bits mean what).
+2. **Semantics** – the meaning of each section (what action to take).
+3. **Timing** – when data is sent and how fast.
 
-### Key devices (short)
-Router (connects networks, uses IP), switch (connects devices in a LAN, sends only to the target), hub (broadcasts to all), bridge (joins two segments by MAC), gateway (translates between protocols), access point (adds wireless), modem (digital ↔ analog), firewall (blocks unwanted traffic by rules). See the Devices topic for detail.
+Examples: IP, TCP, UDP, HTTP, FTP, SMTP, DNS, DHCP.
 
-### How a network works
-Data is broken into small **packets**. Switches and routers forward packets along the best path. Security tools watch the traffic and allow or deny it by rules.
+**Interface protocol (not from GfG):** a protocol that defines how two **adjacent layers or two devices/components connect and exchange data at their boundary (interface)** — e.g. the rules between a computer and a modem (RS-232), between a host and a disk (SATA, SCSI, USB), or the service interface between OSI layer N and N+1. A peer protocol talks to the *same layer on another machine*; an interface protocol talks *across a boundary on the same machine or between attached devices*.
 
-### Goals / advantages of networking
-- **Resource sharing** (files, printers, software). **Internet and cloud access.** **Cost saving** through shared infrastructure. **Reliability** through backup paths. **Scalability** (easy to add devices). **Security and control** (login, access limits, monitoring).
-- Disadvantages: security risks, setup cost, a failure can affect many users.
-
-### Basic terms (from GfG and exam lists)
-- **Node:** any device on a network. **Host:** a computer that gives or uses services. **Client:** requests information. **Server:** provides information.
-- **Protocol:** set of rules and standards for communication (TCP/IP, HTTP, FTP).
-- **Router / Switch / Firewall:** as above. **DNS:** translates names to IP addresses. **DHCP:** gives IP settings automatically. **IP address:** unique numeric ID of a device. **TCP/IP:** the protocol suite of the Internet.
-- **LAN:** small area (home, office). **WAN:** large area. **VPN:** secure connection over a public network.
-- **Bandwidth:** capacity of a link. **Latency:** delay. **Backbone:** the high-speed main link joining smaller networks. **ISP:** the company that gives Internet access. **URL:** address of a web page (`https://example.com/page`). **WWW:** the system of linked web pages (not the same as the Internet). **Web server:** stores websites and sends pages on request.
-- **Unicast** = one to one, **broadcast** = one to all, **multicast** = one to a chosen group.
-- **Internetworking** = joining many networks; the **Internet** is the biggest.
-
-### Short history
-**ARPANET (1969)** was the first packet-switched network and the ancestor of the Internet. TCP/IP was adopted on 1 January 1983.
-
-### Factors that affect network performance
-Bandwidth, latency, traffic load, number of hops, hardware quality, errors and retransmissions, protocol overhead.
-
-### Common full forms
-DHCP – Dynamic Host Configuration Protocol; ARP – Address Resolution Protocol; DNS – Domain Name System; NAT – Network Address Translation; MAC – Media Access Control; HTTPS – Hypertext Transfer Protocol Secure; SSL – Secure Sockets Layer; NIC – Network Interface Card; bps – bits per second.
-
-### Related models
-The **OSI model** has 7 layers; the **TCP/IP model** has 4 layers. Other advanced topics: network security, QoS, wireless standards.
+### How a network works (step by step, GfG)
+1. Nodes (computers, servers, routers, switches) send or receive data.
+2. They are connected by wires/fibre or by wireless (Wi-Fi, radio).
+3. Data is broken into small **packets**.
+4. **Protocols** define how packets are formatted, sent, received and acknowledged.
+5. Every device has a unique **IP address**, so packets can be routed correctly.
+6. **Switches and routers** forward packets along the best path.
+7. **Firewalls** watch the traffic and allow or deny it by security rules.
 
 ```mermaid
 flowchart LR
@@ -2083,7 +2259,190 @@ flowchart LR
 ```
 Two nodes talk through links and network devices, and both follow the same protocol so they understand each other.
 
-*Source (GfG): basics-computer-networking, introduction-to-basic-networking-terminology — https://www.geeksforgeeks.org/computer-networks/basics-computer-networking/*
+### Network architectures
+- **Client-server:** servers control resources and clients ask for them. Central control and easy backup, but the server is a single point of failure.
+- **Peer-to-peer (P2P):** no central control; each device is both client and server (a **peer**). Cheap and simple, but hard to secure and manage.
+
+### Key devices (GfG table)
+
+| Device | Function |
+|---|---|
+| Router | Connects multiple networks; directs data between them (uses IP) |
+| Switch | Connects devices inside a network; sends data only to the intended device |
+| Hub | Broadcasts data to all connected devices |
+| Bridge | Connects network segments; filters traffic by MAC |
+| Gateway | Connects networks that use **different protocols** (translator) |
+| Access point | Provides wireless connectivity |
+| Modem | Converts digital ↔ analog signals for transmission (modulator-demodulator) |
+| Firewall | Monitors and controls traffic; blocks unauthorized access |
+
+See the Devices topic for detail.
+
+### Goals / advantages of networking (merits)
+- **Resource sharing** — hardware (printer), software and data shared by many users.
+- **Internet and cloud access.**
+- **Cost efficiency** through shared infrastructure.
+- **Reliability** — backup paths and fault tolerance.
+- **Scalability** — easy to add devices.
+- **Security and control** — login, access limits, monitoring.
+- **Communication** — email, chat, video calls.
+
+### Demerits (disadvantages)
+- **Security risks** — hacking, viruses spread quickly over the network.
+- **Setup and maintenance cost** — cables, devices, skilled administrators.
+- **Single point of failure** — if the server or core switch fails, many users stop.
+- **Dependence** — work stops when the network is down.
+- **Privacy** — data can be intercepted if not encrypted.
+
+### Basic terms (GfG + exam lists)
+
+| Term | Meaning |
+|---|---|
+| Node | Any device connected to a network (PC, printer, router) |
+| Host | A computer that provides or uses services on a network |
+| Client / Server / Peer | Requests info / provides info / does both |
+| Link | Physical or wireless connection between two nodes |
+| Protocol | Set of rules for communication |
+| Gateway | Device/node that joins two networks using different protocols; the "door" from a LAN to the Internet (default gateway) |
+| Router | Layer-3 device that forwards packets between networks by IP address |
+| Backbone | The high-speed main link/network that joins smaller networks (e.g. fibre between buildings, Internet backbone) |
+| Bandwidth | Capacity of a link — maximum data per second (bps) |
+| Latency | Time delay for data to go from source to destination (ms) |
+| IP address | Unique numeric (logical) ID of a device, e.g. 192.154.3.29 (32-bit in IPv4) |
+| MAC address | 48-bit physical (hardware) address burnt into the NIC, e.g. 00:1A:2B:3C:4D:5E |
+| DNS | Translates domain names into IP addresses |
+| DHCP | Automatically gives IP address and settings |
+| Domain | A named area of the Internet (`example.com`) — or a group of computers managed together under one administration |
+| ISP | Internet Service Provider — company that gives Internet access (e.g. BTCL, Link3) |
+| Web server | Computer/software that stores websites and sends pages to browsers over HTTP |
+| Search engine | Web service that crawls and indexes pages and returns results for keywords (Google, Bing) |
+| URL | Uniform Resource Locator — full address of a web resource: `https://www.example.com/page.html` (protocol + domain + path) |
+| WWW | World Wide Web — collection of linked web pages accessed through URLs using HTTP |
+| HTTP | HyperText Transfer Protocol — rules to transfer web pages between browser and server (port 80) |
+| Unicast / Broadcast / Multicast | One-to-one / one-to-all / one-to-a-chosen-group |
+| Internetworking | Joining many networks; the Internet is the biggest internetwork |
+
+**Broadcast vs multicast (BPDB short question):** broadcast goes to **every** host in the network (e.g. 192.168.1.255, ARP request) and every host must process it; multicast goes only to hosts that **joined a group** (224.0.0.0–239.255.255.255, e.g. video streaming, OSPF hellos), saving bandwidth.
+
+### Network types (GfG list)
+LAN (small area), MAN (city), WAN (country/world), **SAN** (Storage Area Network — high-speed access to storage), **VPN** (secure tunnel over a public network). Full detail in the Network Types topic.
+
+### The Internet and WWW
+- **Internet** = global system of interconnected networks that uses TCP/IP. It is the **infrastructure** (hardware + protocols).
+- **WWW** = collection of web pages and documents linked by hypertext and accessed through URLs and HTTP. It is a **service** that runs on the Internet.
+
+| Aspect | WWW | Internet |
+|---|---|---|
+| What | Collection of web pages | Global network of computers |
+| Nature | Service / software | Infrastructure / hardware |
+| Relation | Subset | Superset |
+| Protocol | HTTP/HTTPS | IP (TCP/IP suite) |
+| Inventor | Tim Berners-Lee, 1989 (CERN) | Vint Cerf & Bob Kahn (TCP/IP) |
+| Analogy | A book | The library |
+
+**How the Internet works (GfG):** client sends a request in the browser → DNS converts the domain name to an IP address → the request is routed through ISPs and routers to the server → the server processes it and returns the web page. Physical infrastructure: optical fibre, copper wire, LAN/WAN/MAN, mobile 2G–5G, Wi-Fi. **ICANN** manages IP addresses and DNS worldwide.
+
+### Brief history of the Internet (GfG timeline)
+
+| Year | Event |
+|---|---|
+| 1957 | USSR launches Sputnik → USA creates **ARPA** (Advanced Research Projects Agency) |
+| 1962 | J.C.R. Licklider proposes the "Intergalactic Computer Network" |
+| 1969 | **ARPANET** launched — world's **first packet-switching network** (first message "LO", UCLA → Stanford Research Institute) |
+| 1971 | Ray Tomlinson sends the first **email**, introduces "@" |
+| 1973–74 | Vint Cerf & Bob Kahn design **TCP/IP**; word "Internet" first used |
+| 1 Jan 1983 | ARPANET switches fully to **TCP/IP** — "birth of the modern Internet"; DNS invented (Paul Mockapetris) |
+| 1985 | First domain registered: symbolics.com |
+| 1989–91 | Tim Berners-Lee invents the **World Wide Web** at CERN; public in 1991 |
+| 1990 | ARPANET decommissioned |
+| 1993 | **Mosaic**, first popular graphical browser |
+| 1998 | Google launched |
+| 2007 | iPhone — mobile Internet era |
+
+- **ARPANET** = **Advanced Research Projects Agency Network**, funded by the US Department of Defense. It is the answer to **"which was the first network?"**
+- **Fathers of the Internet:** Vint Cerf and Bob Kahn.
+- In Bangladesh, the Internet came through VSAT (online) in **1996** (not from GfG).
+
+### How to access / connect to the Internet
+A computer needs (1) an **ISP** account, (2) a connection medium and a device (modem/router/NIC), (3) TCP/IP settings (often from DHCP) and (4) software such as a browser. Common connection types (not from GfG):
+
+| Method | How | Typical speed |
+|---|---|---|
+| Dial-up | Analog **modem** over a telephone line | up to 56 kbps |
+| DSL / ADSL | Telephone copper line, digital, always on | Mbps |
+| Cable broadband | Coaxial cable TV network + cable modem | Mbps–Gbps |
+| Fibre (FTTH / GPON) | Optical fibre to the home + ONU | 100 Mbps–Gbps |
+| Mobile (3G/4G/5G) | Cellular network, SIM | Mbps–Gbps |
+| Wi-Fi hotspot | Wireless LAN connected to a broadband line | Mbps |
+| Satellite / VSAT | Dish to a satellite | Mbps, high delay |
+| Leased line | Dedicated line from ISP to an office | Guaranteed Mbps |
+
+So a computer can be connected to the Internet **through a modem and a telephone line, a LAN connected to an ISP, a wireless network, a mobile network etc.**
+
+### Global village and the Internet
+**Global village** = the idea that the world has become like one village because communication is instant everywhere. The **Internet / ICT (Information and Communication Technology)** is its backbone: a message reaches the USA as fast as it reaches the neighbour's house. So for "*time to communicate between Bangladesh and USA is the same as between two adjacent houses*" → this is true for **Internet/e-mail communication (global village concept)**, and "*backbone of the global village*" → **Internet (ICT)**.
+
+### Factors that affect network performance
+Bandwidth, latency, traffic load (congestion), number of hops, hardware quality, transmission errors and retransmissions, protocol overhead, distance and medium.
+
+### Common full forms
+| Short | Full form |
+|---|---|
+| ARPANET | Advanced Research Projects Agency Network |
+| DHCP | Dynamic Host Configuration Protocol |
+| ARP | Address Resolution Protocol |
+| DNS | Domain Name System |
+| NAT | Network Address Translation |
+| MAC | Media Access Control |
+| TCP/IP | Transmission Control Protocol / Internet Protocol |
+| HTTP / HTTPS | HyperText Transfer Protocol / … Secure |
+| SSL | Secure Sockets Layer |
+| NIC | Network Interface Card |
+| ISP | Internet Service Provider |
+| URL | Uniform Resource Locator |
+| WWW | World Wide Web |
+| ICANN | Internet Corporation for Assigned Names and Numbers |
+| bps | bits per second |
+
+### Related models
+The **OSI model** has 7 layers; the **TCP/IP model** has 4 layers. Other advanced topics: network security, QoS, wireless standards.
+
+### Common exam traps & quick MCQ facts
+- Set of rules for communication = **protocol** (not "standard", not "program").
+- First network / first packet-switched network = **ARPANET (1969)**.
+- ARPANET = **Advanced Research Projects Agency Network** (US DoD).
+- TCP/IP adopted on **1 January 1983**.
+- First email: **Ray Tomlinson, 1971**. WWW: **Tim Berners-Lee, 1989**. First graphical browser popular: **Mosaic**.
+- Internet ≠ WWW. WWW is a service running on the Internet.
+- Gateway joins networks with **different protocols**; router joins networks with the same (IP) protocol.
+- Backbone = high-capacity main path linking smaller networks.
+- Bandwidth = capacity (bps); latency = delay (ms) — they are different.
+- MAC = 48-bit physical; IPv4 = 32-bit logical.
+- Multicast = to a group; broadcast = to all.
+- A host that both requests and gives service = **peer**.
+- Modem converts digital ↔ analog; it is needed for dial-up Internet.
+- ICANN manages IP addresses and DNS globally.
+
+### How to answer the previous questions
+- **"Set of rules is called" / "Rules used to establish and maintain communication"** → protocol.
+- **"ARPANET stands for"** → Advanced Research Projects Agency Network.
+- **"A computer can be connected to the Internet by…"** → through an ISP using a modem (telephone line), LAN/broadband, wireless or mobile network — see the connection table.
+- **"Which was the first network?"** → ARPANET.
+- **"Time to communicate Bangladesh–USA equals two adjacent houses — in which case?" / "Backbone of global village"** → Internet/ICT (global village concept).
+- **"Which does not require a computer for transmission?"** → pick the non-computer service among the options (e.g. telephone/fax/telegram) — every Internet service (email, WWW, FTP) needs a computer/device.
+- **"Full form DHCP, ARP, NAT, MAC, TCP/IP, HTTPS"** → full forms table.
+- **Written short notes: Network, Protocol, Link, Gateway, Node, Backbone, Router** → terms table + protocol section.
+- **Written: "Define bandwidth, latency, MAC address, IP address"** → terms table (add units and examples).
+- **Written: "Web server, ISP, Router, Search engine"** → terms table.
+- **Written: "What is interface protocol?"** → interface protocol paragraph.
+- **Written: "সংজ্ঞা: WWW, URL, HTTP, IP Address, Router"** → terms table + Internet vs WWW.
+- **Written: "What is a computer network / how do networks work"** → definition + 7-step "how it works" + diagram.
+- **Written short: "connectionless vs connection-oriented protocols"** → UDP (connectionless), TCP (connection-oriented); **"why UTP is twisted"** → to cancel EMI and crosstalk; **"why subnet mask"** → to separate network and host parts and divide a network into subnets; **"multicast vs broadcast"** → paragraph above.
+- **Written: "Brief history of the Internet, how to access it"** → history table + connection methods.
+- **Written: "Define network; merits and demerits"** → definition + advantages + demerits lists.
+- **Written: "Domains, Bandwidth, Broadcast, Multicast"** → terms table.
+
+*Source (GfG): basics-computer-networking, introduction-to-basic-networking-terminology, history-of-internet, what-is-internet-definition-uses-working-advantages-and-disadvantages — https://www.geeksforgeeks.org/computer-networks/basics-computer-networking/ , https://www.geeksforgeeks.org/computer-networks/introduction-to-basic-networking-terminology/ , https://www.geeksforgeeks.org/websites-apps/history-of-internet/ , https://www.geeksforgeeks.org/what-is-internet-definition-uses-working-advantages-and-disadvantages/*
 
 **Previous MCQ questions:**
 - **Set of rules is called _____** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*
@@ -2119,48 +2478,201 @@ Two nodes talk through links and network devices, and both follow the same proto
 ## Email Protocols (SMTP, POP3, IMAP) (16, 11)
 
 ### What is email delivery?
-An email travels from the sender's computer to the receiver's mailbox. Different protocols do the *sending* and the *receiving*. An email address is `username@domain`; the `@` symbol must be present (in `abc@xxx.bd`, `xxx.bd` is the mail domain).
+An email travels from the sender's computer to the receiver's mailbox. Different protocols do the *sending* and the *receiving*:
+- **Sending (push):** SMTP.
+- **Receiving / reading (pull):** POP3 or IMAP (or HTTP when you use webmail like Gmail in a browser).
 
-### Components of the email system
-- **MUA (Mail User Agent):** the client program to write and read mail (Outlook, Gmail).
+**Analogy:** SMTP is the postman who carries the letter to the receiver's post office. POP3/IMAP is you going to the post office to collect it — POP3 takes the letter home, IMAP lets you read it at the post office from any branch.
+
+All email protocols are **application-layer** protocols that run on top of **TCP** (reliable, connection-oriented).
+
+### Email address format
+An email address is `username@domain`, e.g. `abc@xxx.bd`.
+- `abc` = user name (mailbox).
+- `@` = separator (introduced by Ray Tomlinson, 1971) — it **must** be present, and exactly once.
+- `xxx.bd` = the **domain name** of the mail server (host computer's name). `xxx` is the organization/domain name, `.bd` is the country-code top-level domain (Bangladesh).
+- Valid: `compact@webmail.com`. Invalid: `compact@webmail@com` (two @), `compact.webmail.com` (no @).
+
+### Components of the email system (GfG)
+- **MUA (Mail User Agent):** the client program to write and read mail (Outlook, Thunderbird, Gmail app).
 - **MSA (Mail Submission Agent):** accepts mail from the MUA and hands it to an MTA.
-- **MTA (Mail Transfer Agent):** software that moves mail from one system to another using SMTP.
+- **MTA (Mail Transfer Agent):** software that moves mail from one system to another using SMTP (e.g. Postfix, Sendmail, Exchange).
 - **MDA (Mail Delivery Agent):** puts the mail into the user's mailbox on the local server.
+- **MAA (Message Access Agent):** POP3 and IMAP are MAAs — they let the receiver pull mail from the mailbox.
+- **Mail queue:** temporary storage for outgoing mail waiting to be sent.
 
 ### SMTP – Simple Mail Transfer Protocol
-An **application-layer** protocol used to **send** email from client to server and between servers. It uses a **TCP** connection.
-- **Ports:** 25 (server-to-server relay; often blocked by ISPs), **587** (secure submission with TLS – recommended), 465 (old SMTPS), 2525 (alternative).
-- **Commands:** `HELO` (identify sender host), `MAIL FROM` (sender), `RCPT TO` (recipient), `DATA` (start of message), `QUIT` (close), plus `RSET` (abort) and `VRFY` (verify user).
-- **Steps:** 1) user writes mail in the MUA; 2) it goes to the MTA; 3) the sender's MTA opens a TCP connection to the receiver's MTA; 4) commands and data are exchanged on port 25; 5) mail may pass through relays or gateways; 6) the receiver's MTA stores it in the mailbox; 7) the receiver's MUA downloads it by POP3 or IMAP.
-- **Flow:** User → MUA → MSA → sender MTA → relays → receiver MTA → MDA → mailbox → receiver MUA → user.
-- **Advantages:** reliable delivery, supports bulk mail and many recipients, cheap, can track mail. **Disadvantages:** firewalls often block port 25, security weaknesses, very simple protocol, **7-bit ASCII only** (needs MIME for attachments), long messages may be rejected, many hops can delay delivery, spam vulnerable.
-- SMTP only *pushes* mail out. It does not store mail.
+An **application-layer** protocol used to **send** email from client to server and **between servers**. It uses a **TCP** connection and is a **push** protocol.
+- **Ports (GfG):**
+
+| Port | Purpose |
+|---|---|
+| 25 | Server-to-server relay (classic SMTP); often blocked by ISPs for outgoing mail |
+| **587** | Secure submission with TLS (client → server) — recommended |
+| 465 | Old SMTPS (SMTP over SSL) — deprecated |
+| 2525 | Unofficial alternative when 25 is blocked |
+
+- **Types of delivery:** **end-to-end** (sender SMTP talks directly to the receiver's server, usually between organizations) and **store-and-forward** (mail passes through several intermediate MTAs/relays).
+- **SMTP envelope:** sender address, recipient addresses and routing info used by servers — separate from the header/body and not shown to the reader (like the address on a paper envelope).
+
+#### How SMTP works (step by step)
+1. User writes mail in the **MUA** (Outlook/Gmail).
+2. The MUA hands it to the **MSA/MTA** of the sender (mail queue).
+3. The sender's MTA (SMTP client) opens a **TCP connection on port 25** to the receiver's MTA (SMTP server).
+4. They exchange SMTP **commands and data**.
+5. Mail may pass through **relays**; **gateways** convert between SMTP and non-SMTP systems.
+6. The receiver's MTA (via MDA) stores the mail in the user's **mailbox**.
+7. The receiver's MUA downloads/reads it with **POP3 or IMAP**.
+
+**Flow:** User → MUA → MSA → sender MTA → relays → receiver MTA → MDA → mailbox → receiver MUA → user.
+
+#### SMTP commands (GfG)
+
+| Command | Meaning | Use |
+|---|---|---|
+| `HELO` | Identify the sender host (`EHLO` in Extended SMTP) | Mandatory |
+| `MAIL FROM:` | Sender address | Mandatory |
+| `RCPT TO:` | Recipient address (repeat for many) | Mandatory |
+| `DATA` | Start of the message body (ends with a line containing only `.`) | Mandatory |
+| `QUIT` | Close the TCP connection | Mandatory |
+| `RSET` | Abort the current transaction, keep connection | Recommended |
+| `VRFY` | Verify a user name | Recommended |
+| `NOOP` | No operation (keep-alive) | Recommended |
+| `EXPN` | Expand a mailing list | Seldom |
+| `TURN` | Swap sender/receiver roles | Seldom |
+
+#### Sample SMTP session (S = server, C = client)
+```
+S: 220 mail.xxx.bd ESMTP ready
+C: HELO client.example.com
+S: 250 Hello client.example.com
+C: MAIL FROM:<sinthia@example.com>
+S: 250 OK
+C: RCPT TO:<afsana@xxx.bd>
+S: 250 OK
+C: DATA
+S: 354 Start mail input; end with <CRLF>.<CRLF>
+C: Subject: Hello
+C:
+C: Hi Afsana, how are you?
+C: .
+S: 250 OK, message queued
+C: QUIT
+S: 221 Bye
+```
+Line by line: the server greets with code 220; `HELO` identifies the client; `MAIL FROM` and `RCPT TO` build the envelope; `DATA` → server answers 354; the body ends with a single dot; `250` means accepted; `QUIT` → `221` closes the connection. Reply codes: 2xx = success, 3xx = send more, 4xx = temporary error, 5xx = permanent error (not from GfG).
+
+#### SMTP vs Extended SMTP (ESMTP)
+
+| Feature | SMTP | ESMTP |
+|---|---|---|
+| Authentication | No — made spam easy | Sender authentication (SMTP AUTH) |
+| Multimedia | Needs MIME | Direct multimedia support |
+| Greeting | `HELO` | `EHLO` |
+| Size | Cannot reduce message size | Size declaration/reduction |
+
+- **Advantages:** reliable and prompt delivery, bulk mail to many recipients, low cost and wide coverage, mail tracking, organizations can run their own servers.
+- **Disadvantages:** ports often blocked by firewalls, security weaknesses (no encryption/authentication in plain SMTP), very simple protocol, **7-bit ASCII only** (needs MIME), long messages may be rejected, many hops can delay or fail delivery, spam.
+- SMTP only *pushes* mail out. It does not keep a user's mailbox.
 
 ### POP3 – Post Office Protocol version 3
-Used to **retrieve** mail on **one device**. It **downloads mail and usually deletes it from the server**. Works offline after download and uses little Internet time. **Cons:** no server-side search, mail on one device only, no sync. Commands: `LOGIN`, `STAT`, `LIST`, `RETR`, `DELE`, `RSET`, `QUIT`. Port **110** (995 secure).
+A **pull** protocol (MAA) used to **retrieve** mail onto **one device**. The client connects, downloads all messages, and by default **deletes them from the server** ("delete mode"; "keep mode" leaves a copy).
+- Port **110** (plain), **995** (POP3 over SSL/TLS).
+- Commands: `USER`, `PASS`, `STAT` (count/size), `LIST`, `RETR n` (retrieve), `DELE n` (delete), `RSET`, `QUIT`.
+- **Advantages:** read mail offline, little server storage, simple setup, supported by almost all clients, fast access to downloaded mail.
+- **Disadvantages:** no real-time sync, mail stays on one device, cannot organise or search on the server, risk from malicious attachments stored locally, local folders can be corrupted.
 
 ### IMAP – Internet Message Access Protocol
-Used to **access and manage mail on the server**. Mail **stays on the server** and folders sync across all your devices. You can **search** mail, create several mailboxes, and several clients can connect at once. **Cons:** needs Internet, uses more server storage. Commands: `LOGIN`, `CREATE`, `DELETE`, `RENAME`, `SELECT`, `EXAMINE`, `LOGOUT`. Port **143** (993 secure).
+A **pull** protocol (MAA) that lets you **access and manage mail on the server**. Current version **IMAP4**, created by **Mark Crispin in 1986**. Mail **stays on the server**; folders and read/unread status **sync across all devices** (bidirectional).
+- Port **143** (plain), **993** (IMAP over SSL/TLS).
+- Commands: `LOGIN`, `SELECT`, `EXAMINE`, `CREATE`, `DELETE`, `RENAME`, `FETCH`, `SEARCH`, `LOGOUT`.
+- You can see headers first and download a message only when needed, search on the server, create/rename folders.
+- **Advantages:** sync between all sessions, access from anywhere, easy to change device, no local storage needed.
+- **Disadvantages:** needs Internet to read mail, slower than POP3, uses more server storage, harder to maintain.
 
-### SMTP vs POP3 vs IMAP
+### SMTP vs POP3 vs IMAP (GfG)
 
 | Point | SMTP | POP3 | IMAP |
 |---|---|---|---|
-| Purpose | Send mail | Download mail | Access/manage mail on server |
-| Port (plain / secure) | 25 / 465, 587 | 110 / 995 | 143 / 993 |
-| Stores mail? | No (transfer only) | Downloads to device, usually deletes from server | Keeps on server |
-| Multi-device sync | – | No | Yes |
-| Offline reading | – | Yes | Limited |
-| Strength | Reliable, standard | Simple, saves server space | Folders, real-time sync |
-| Weakness | Outgoing only, spam | Single device | Needs Internet, more storage |
+| Full name | Simple Mail Transfer Protocol | Post Office Protocol v3 | Internet Message Access Protocol |
+| Purpose | **Send** mail | **Download** mail | **Access/manage** mail on server |
+| Type | Push | Pull | Pull |
+| Works between | Sender → server, server → server | Receiver ↔ server | Receiver ↔ server |
+| Port (plain / secure) | 25 (587, 465) | 110 / 995 | 143 / 993 |
+| Storage | No storage, transfer only | Downloads all mail, usually deletes from server | Keeps mail on server |
+| State | Stateless | Stateful | Stateful |
+| Multi-device sync | – | No (unidirectional) | Yes (bidirectional) |
+| Search before download | – | No | Yes |
+| Speed | – | Faster | Slower |
+| Transport | TCP | TCP | TCP |
 
 **Easy memory:** SMTP = **S**end. POP3 / IMAP = **P**ick up.
 
-### CC and BCC
-**TO** = main receiver. **CC (Carbon Copy)** = extra receivers, everyone can see them. **BCC (Blind Carbon Copy)** = a hidden receiver; the others cannot see that name.
+### POP3 vs IMAP — when to choose
+- **POP3:** one computer, slow/expensive Internet, want offline archive, small server quota.
+- **IMAP:** phone + laptop + office PC, need the same folders everywhere, want server-side search.
 
-### MIME
-SMTP carries plain 7-bit text. **MIME (Multipurpose Internet Mail Extensions)** encodes pictures, sound and files as text so they can travel in email. (In an email with text, a picture and a song, MIME labels each part.)
+### TO, CC and BCC
+- **TO** = main receiver(s) — the mail is directly for them.
+- **CC (Carbon Copy)** = extra receivers who should be informed; **everyone can see** CC addresses.
+- **BCC (Blind Carbon Copy)** = hidden receivers; **others cannot see** BCC names. Used for mass mail to protect privacy, or to quietly keep someone informed.
+
+### MIME – Multipurpose Internet Mail Extensions
+SMTP carries only plain **7-bit ASCII** text. **MIME** is a standard that extends email so it can carry images, audio, video, documents and non-English text (UTF-8). It encodes binary data into 7-bit ASCII, sends it through SMTP, and the receiver decodes it.
+
+**MIME headers (GfG):**
+
+| Header | Purpose |
+|---|---|
+| MIME-Version | Version, normally 1.0 |
+| Content-Type | Type/subtype: `text/plain`, `text/html`, `image/jpeg`, `audio/mpeg`, `multipart/mixed` |
+| Content-Transfer-Encoding | `base64`, `quoted-printable`, 7bit, 8bit, binary |
+| Content-Disposition | `inline` or `attachment` |
+| Content-ID | Unique ID of an embedded object |
+| Content-Description | Short description of the part |
+
+**Multipart subtypes (not from GfG — classic Forouzan table):**
+
+| Subtype | Meaning |
+|---|---|
+| `multipart/mixed` | Several parts that must be shown **in a given order** |
+| `multipart/parallel` | Several parts whose **order is not important** |
+| `multipart/alternative` | The **same message in different formats** (plain text + HTML) |
+| `multipart/digest` | Each part is itself an email message (like `mixed`, default type message/rfc822) |
+
+So: *"email with a text greeting, a picture of a cake and a song, order not important — Content-Type?"* → **multipart/parallel**. Parts are separated by **boundary** strings.
+
+- **MIME advantages:** many data types, multilingual text, HTML formatting, attachments. **Disadvantages:** larger mail size (base64 adds ~33%), complex, old systems may misread it.
+- **S/MIME** adds encryption and digital signatures to MIME mail.
+
+### Webmail and the A1/A2/A3 question
+Classic question (GATE style): A1 = send an email from a mail client to a mail server; A2 = download an email from the mailbox server to a mail client; A3 = check email in a web browser. Protocols → **A1: SMTP, A2: POP (or IMAP), A3: HTTP**. In webmail (Gmail in a browser) the browser talks to the mail server by **HTTP/HTTPS**; the mail servers still talk to each other by SMTP.
+
+### Layered view — "Sinthia sends an email to Afsana"
+| Layer | What happens |
+|---|---|
+| Application | Sinthia's MUA uses **SMTP** (to her server); Afsana later uses **POP3/IMAP** (or HTTP for webmail). DNS (MX record) finds Afsana's mail server. |
+| Transport | **TCP** — reliable, connection-oriented; 3-way handshake; destination port 25/587 (SMTP), 110/995 (POP3), 143/993 (IMAP); source port random (ephemeral). Data is cut into **segments**. |
+| Internet | IP adds source/destination IP → **packet** |
+| Network access | Ethernet/Wi-Fi adds MAC addresses → **frame** → bits |
+So email is an **application-layer** service that relies on TCP at the transport layer.
+
+### SMTP vs SNMP (exam pair — the names look alike)
+
+| Point | SMTP | SNMP |
+|---|---|---|
+| Full form | Simple **Mail** Transfer Protocol | Simple **Network Management** Protocol |
+| Job | Send/relay email | Monitor and manage routers, switches, servers |
+| Transport | TCP | UDP |
+| Port | 25 (587) | 161 (agent), 162 (traps) |
+| Parts | MUA, MTA, MDA | Manager, agent, MIB |
+
+**HTTP vs HTTPS (same question):** HTTP = plain text, port 80, no encryption; HTTPS = HTTP over SSL/TLS, port 443, encrypted and authenticated with a certificate.
+
+### Other related terms
+- **POP server** = a mail server that runs the POP3 service so clients can download mail (port 110).
+- **ICMP** = Internet Control Message Protocol (error/diagnostic messages, used by `ping`) — see the ARP/ICMP topic.
+- **MX record** in DNS tells which server accepts mail for a domain.
 
 ```mermaid
 sequenceDiagram
@@ -2168,13 +2680,49 @@ sequenceDiagram
   participant SM as Sender mail server (MTA)
   participant RM as Receiver mail server (MTA)
   participant R as Receiver (MUA)
-  S->>SM: SMTP send
+  S->>SM: SMTP send (587)
   SM->>RM: SMTP relay (port 25)
-  R->>RM: POP3 or IMAP fetch
+  R->>RM: POP3 (110) or IMAP (143) fetch
 ```
 The sender pushes mail out with SMTP. The receiver pulls mail in with POP3 or IMAP.
 
-*Source (GfG): simple-mail-transfer-protocol-smtp, email-protocols, imap-vs-pop3-vs-smtp — https://www.geeksforgeeks.org/computer-networks/simple-mail-transfer-protocol-smtp/*
+### Common exam traps & quick MCQ facts
+- Send mail = **SMTP**; receive mail = **POP3 / IMAP**.
+- Email protocols work at the **application layer** (over TCP).
+- SMTP port **25**; POP3 **110**; IMAP **143**; secure: 465/587, 995, 993.
+- SMTP is a **push** protocol; POP3 and IMAP are **pull** protocols.
+- SMTP supports only **7-bit ASCII** → MIME needed for attachments.
+- POP3 usually **deletes** mail from the server after download; IMAP **keeps** it.
+- IMAP version in use = **IMAP4**.
+- `@` must be in every address; the part after `@` is the **domain (mail server host)**.
+- BCC receivers are **hidden**; CC receivers are visible.
+- Order not important → `multipart/parallel`; same content in different formats → `multipart/alternative`.
+- SMTP ≠ SNMP (mail vs network management).
+- Webmail uses **HTTP/HTTPS** between browser and server.
+- SMTP command to start the body = `DATA`; to identify = `HELO`/`EHLO`.
+
+### How to answer the previous questions
+- **"Email address has user name, @ and the ___ computer's name"** → host (mail server/domain) computer.
+- **"Protocol to send emails" / "full form of SMTP" / "What is SMTP"** → SMTP, Simple Mail Transfer Protocol — definition + port 25 + push.
+- **"Protocol for receiving e-mails" / "POP3 is a protocol for"** → POP3 (or IMAP) — retrieving/downloading mail from the server.
+- **"In abc@xxx.bd, 'xxx' indicates"** → domain name (organization's mail server name); `.bd` = country code.
+- **"Birthday greeting + cake picture + song, order not important — Content-type"** → multipart/parallel.
+- **"Which symbol must be in an e-mail address"** → @.
+- **"Activities A1, A2, A3 related to email"** → SMTP, POP (IMAP), HTTP.
+- **"Which is an E-mail protocol" / "which is related to email service"** → SMTP / POP3 / IMAP / MIME (pick the one listed).
+- **"Email is a protocol of which layer"** → application layer.
+- **Written: "ICMP, SMTP, POP server"** → short definitions from this topic.
+- **Written: "Sinthia sends email through application and transport layer"** → layered table: SMTP/POP3/IMAP + DNS at application; TCP, ports, segments at transport.
+- **Written: "SMTP vs SNMP; HTTP vs HTTPS"** → SMTP vs SNMP table + HTTP/HTTPS line.
+- **Written: "Protocol used for email received"** → POP3/IMAP with ports.
+- **Written: "Purpose of SMTP vs IMAP"** → SMTP sends/relays (push); IMAP accesses and syncs mail kept on the server (pull) — use the 3-way table.
+- **Written: "CC and BCC" / "TO, CC, BCC usage"** → TO/CC/BCC section.
+- **Written: "Correct email format"** → (a) compact@webmail.com.
+- **Written: "One protocol each for sending and receiving"** → SMTP; POP3 (or IMAP).
+- **Written: "Protocol that provides e-mail facility among different hosts"** → SMTP.
+- **Written: "What is SMTP, how does it work"** → definition, 7 steps, commands, sample session, diagram.
+
+*Source (GfG): simple-mail-transfer-protocol-smtp, email-protocols, imap-vs-pop3-vs-smtp, differences-between-pop3-and-imap, multipurpose-internet-mail-extension-mime-protocol — https://www.geeksforgeeks.org/computer-networks/simple-mail-transfer-protocol-smtp/ , https://www.geeksforgeeks.org/computer-networks/differences-between-pop3-and-imap/ , https://www.geeksforgeeks.org/computer-networks/multipurpose-internet-mail-extension-mime-protocol/*
 
 **Previous MCQ questions:**
 - **An email address has a user name, the @ symbol and the ________ computer's Name** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*
