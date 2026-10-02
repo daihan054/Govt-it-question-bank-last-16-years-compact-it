@@ -3,3 +3,6 @@ done 1 Loops & Control Statements (for, while, do-while, if-else, switch, break/
 done 2 Output Tracing & Control Flow (36, 57)
 done 3 Operators, Data Types, Precedence & Type Conversion (44, 32)
 done 4 Arrays & Multidimensional Arrays (1D, 2D matrices) (9, 49)
+done 5 Recursion (Base Case, Recursive Case, Tower of Hanoi) (6, 34)
+done 6 Functions, Parameters & Call by Value/Reference (5, 15)
+done 7 Strings & String Library Functions (0, 20)

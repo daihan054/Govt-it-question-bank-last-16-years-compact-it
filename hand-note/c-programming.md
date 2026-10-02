@@ -1476,6 +1476,9 @@ for (j = 0; j < n; j++) {
 
 ### What is recursion?
 - **Recursion** is a technique where a function **calls itself** to solve a smaller version of the same problem, until it reaches a **base case** that stops the calls.
+- GfG definition: "a programming technique where a function calls itself repeatedly until a specific base condition is met."
+- An algorithm (or function) that calls itself **directly or indirectly** is called a **recursive algorithm / recursive function**.
+- Real-life analogy: Russian dolls. You open a doll, find a smaller doll inside, open it again... until the smallest doll (base case) cannot be opened. Then you put them back together one by one (returning).
 - Every correct recursive function needs exactly two parts:
   - **Base case** — the simplest input, answered directly, with **no further recursive call**.
   - **Recursive case** — calls the function again with a **smaller/simpler** input, moving it closer to the base case.
@@ -1490,10 +1493,39 @@ flowchart TD
 ```
 Calls go **down** to the base case, then answers come back **up**, combining on the way.
 
+**Simple GfG example (print levels):**
+```c
+#include <stdio.h>
+void rec(int n) {
+    if (n == 6) return;                 /* base case        */
+    printf("Recursion Level %d\n", n);
+    rec(n + 1);                         /* recursive case   */
+}
+int main() { rec(1); return 0; }
+```
+Output: `Recursion Level 1` ... `Recursion Level 5` (stops when n becomes 6).
+
 ### How recursion works internally
-- Every call is stored on the **call stack**. Each call gets its own **stack frame** holding its local variables and where to return to.
+- Every call is stored on the **call stack**. Each call gets its own **stack frame** holding its local variables, parameters and where to return to (the return address, tracked by the instruction pointer).
 - There are two phases: the **descending** phase (going deeper into calls) and the **ascending** phase (returning and combining results).
-- If the base case is missing or wrong, recursion never stops and the stack fills up, causing a **stack overflow**.
+- If the base case is missing or wrong, recursion never stops and the stack fills up, causing a **stack overflow** (the program terminates abnormally).
+
+**Stack picture for `fact(3)`:**
+```
+push fact(3)  -> waits for fact(2)
+push fact(2)  -> waits for fact(1)
+push fact(1)  -> base case, returns 1      (top of stack)
+pop  fact(1)  -> fact(2) = 2 * 1 = 2
+pop  fact(2)  -> fact(3) = 3 * 2 = 6
+pop  fact(3)  -> answer 6
+```
+
+### Steps to write any recursive function
+1. Decide the **parameter** that gets smaller (n, n/10, n−1, array size).
+2. Write the **base case** first (n == 0, n == 1, n < 10, size == 0).
+3. Write the **recursive case**: express the answer for n using the answer for a smaller n.
+4. Make sure every call moves **towards** the base case.
+5. Write the **recurrence relation** if asked.
 
 ### Types of recursion
 | Type | Idea |
@@ -1502,16 +1534,30 @@ Calls go **down** to the base case, then answers come back **up**, combining on 
 | **Indirect** | `funcA()` calls `funcB()`, and `funcB()` calls `funcA()` back |
 | **Head recursion** | The recursive call happens **first**; work is done on the way back up (e.g. printing happens during the return phase) |
 | **Tail recursion** | The recursive call is the **last** action; work is done before the call (more memory-efficient, easier for a compiler to optimise) |
+| **Linear recursion** | Only **one** recursive call per call (factorial, sum of digits) |
 | **Tree recursion** | The function calls itself **more than once** per call (e.g. Fibonacci `fib(n-1)+fib(n-2)`), branching like a tree |
 | **Nested recursion** | A recursive call's argument is **itself** another recursive call |
+
+```c
+/* head: prints 1 2 3   (print after the call)  */
+void head(int n) { if (n == 0) return; head(n - 1); printf("%d ", n); }
+/* tail: prints 3 2 1   (print before the call) */
+void tail(int n) { if (n == 0) return; printf("%d ", n); tail(n - 1); }
+```
+`head(3)` → `1 2 3`; `tail(3)` → `3 2 1`. This difference is a favourite output question.
 
 ### Recursion vs iteration
 | Aspect | Recursion | Iteration (loop) |
 |---|---|---|
+| Definition | Function calls itself | A loop repeats a block |
+| Stops when | Base case reached | Loop condition false |
 | Code length | Often shorter, more elegant | Usually longer |
-| Memory | Extra stack frame per call | No extra memory per round |
+| Memory | Extra stack frame per call (O(n) stack) | No extra memory per round (O(1)) |
 | Speed | Slower (function-call overhead) | Faster |
+| Infinite case | Stack overflow (crash) | Infinite loop (CPU busy) |
 | Best for | Trees, graphs, divide-and-conquer, naturally recursive problems | Simple repeated counting/summing |
+
+- **Performance of a function that could be non-recursive but is written recursively**: it gives the same answer, but uses **more memory** (one frame per call) and **more time** (call/return overhead); tree-recursive versions like naive Fibonacci can become **exponential** (O(2ⁿ)) instead of linear.
 
 ### Classic recursive problems in this bank
 - **Factorial**: `fact(n) = n * fact(n-1)`, base case `fact(0) = fact(1) = 1`.
@@ -1521,7 +1567,165 @@ Calls go **down** to the base case, then answers come back **up**, combining on 
 - **Tower of Hanoi**: move `n` disks from one peg to another using a helper peg, never placing a larger disk on a smaller one; the recursive idea is "move n-1 disks out of the way, move the biggest disk, move the n-1 disks back on top."
 - **Call by value vs reference inside recursion**: since C only has call by value, a recursive function that must change the caller's variable (like a running total) needs a **pointer parameter**, or must **return** the accumulated value up the chain.
 
-*Source (GfG): C Recursion, Types of Recursion in C — https://www.geeksforgeeks.org/c/c-recursion/ , https://www.geeksforgeeks.org/c/types-of-recursion-in-c/*
+### Code bank (with recurrence relations)
+**1. Factorial — recursive and iterative**
+```c
+long fact(int n) {               /* recursive */
+    if (n <= 1) return 1;        /* base case: 0! = 1! = 1 */
+    return n * fact(n - 1);      /* T(n) = T(n-1) + c  -> O(n) */
+}
+long factIter(int n) {           /* iterative */
+    long f = 1;
+    for (int i = 2; i <= n; i++) f *= i;
+    return f;
+}
+/* fact(5) = 5*4*3*2*1 = 120 */
+```
+Recursive algorithm (pseudocode): `FACT(n): if n <= 1 return 1; else return n × FACT(n − 1)`.
+
+**2. Fibonacci (nth term)**
+```c
+int fib(int n) {
+    if (n == 0) return 0;          /* rule 1 */
+    if (n == 1) return 1;          /* rule 2 */
+    return fib(n - 1) + fib(n - 2);/* rule 3: F(n) = F(n-1) + F(n-2) */
+}
+```
+- Rules: F(0) = 0, F(1) = 1, F(n) = F(n−1) + F(n−2) for n ≥ 2. Sequence: 0 1 1 2 3 5 8 13 21 34.
+- Number of calls for `fib(n)` = 2·F(n+1) − 1. Worked: `fib(4)` → 9 calls; `fib(5)` → 15 calls (not from GfG: formula).
+- Time O(2ⁿ) (roughly φⁿ), space O(n).
+
+**3. Sum of digits (3426 → 15)**
+```c
+int sumDigits(int n) {
+    if (n == 0) return 0;               /* base case */
+    return n % 10 + sumDigits(n / 10);  /* last digit + rest */
+}
+```
+Trace: 6 + sum(342) = 6 + 2 + sum(34) = 6 + 2 + 4 + sum(3) = 6+2+4+3+sum(0) = **15**.
+
+**4. Number of digits + recursion tree (n = 5396)**
+```c
+int countDigits(int n) {
+    if (n < 10) return 1;
+    return 1 + countDigits(n / 10);
+}
+```
+```
+countDigits(5396)  -> 1 + countDigits(539)
+  countDigits(539) -> 1 + countDigits(53)
+    countDigits(53) -> 1 + countDigits(5)
+      countDigits(5) -> 1        (base case)
+result = 1 + 1 + 1 + 1 = 4
+```
+
+**5. Sum 1 + 2 + ... + n**
+```c
+int F(int n) { if (n == 0) return 0; return F(n - 1) + n; }
+```
+Recurrence relation: **F(n) = F(n − 1) + n, F(0) = 0** (time T(n) = T(n−1) + O(1) → O(n)). Answer = n(n+1)/2.
+
+**6. Power xⁿ (x real, n positive)**
+```c
+double power(double x, int n) {
+    if (n == 0) return 1;            /* x^0 = 1 */
+    return x * power(x, n - 1);      /* x^n = x * x^(n-1) */
+}
+/* power(2.5, 3) = 15.625 */
+```
+Faster version: `if n even: p = power(x, n/2); return p*p;` → O(log n).
+
+**7. GCD (Euclid)** — `int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }` → gcd(48, 18) = 6.
+
+**8. Sum of 10 numbers in Python (recursive)**
+```python
+def rsum(arr, n):
+    if n == 0:
+        return 0
+    return arr[n-1] + rsum(arr, n-1)
+
+nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+print(rsum(nums, len(nums)))   # 55
+
+def fact(n):                   # Python factorial
+    return 1 if n <= 1 else n * fact(n - 1)
+```
+
+**9. All permutations of a word (backtracking)**
+```c
+void permute(char *s, int l, int r) {
+    if (l == r) { printf("%s\n", s); return; }
+    for (int i = l; i <= r; i++) {
+        swap(&s[l], &s[i]);        /* fix one character */
+        permute(s, l + 1, r);      /* permute the rest  */
+        swap(&s[l], &s[i]);        /* undo (backtrack)  */
+    }
+}
+/* "ABC" -> ABC ACB BAC BCA CBA CAB  (n! = 6 strings) */
+```
+
+### Tower of Hanoi
+- **Rules**: (1) move only one disk at a time; (2) only the top disk of a rod can move; (3) a larger disk may never sit on a smaller one.
+- **Algorithm** `TOH(n, from, to, aux)`:
+  1. If n == 0, return.
+  2. `TOH(n−1, from, aux, to)` — move n−1 disks to the helper rod.
+  3. Move disk n from `from` to `to`.
+  4. `TOH(n−1, aux, to, from)` — move the n−1 disks onto the big disk.
+```c
+void toh(int n, char from, char to, char aux) {
+    if (n == 0) return;
+    toh(n - 1, from, aux, to);
+    printf("Disk %d moved from %c to %c\n", n, from, to);
+    toh(n - 1, aux, to, from);
+}
+/* call: toh(3, 'A', 'C', 'B'); */
+```
+Output for n = 3 (7 moves): `1 A→C, 2 A→B, 1 C→B, 3 A→C, 1 B→A, 2 B→C, 1 A→C`.
+- Moves = **2ⁿ − 1** (n=3 → 7, n=4 → 15, n=10 → 1023). Recurrence T(n) = 2T(n−1) + 1. Time **O(2ⁿ)**, space **O(n)**.
+
+### Tracing recursive output questions
+- **fun(x, y) with `x + fun(x, y−1)` and base 0** → x × y (fun(4,3) = 12).
+- **With `x * fun(x, y−1)` and base 1** → xʸ (fun(4,3) = 64).
+- **Counting calls**: draw the tree; count every node, including base-case calls. For a linear function `f(n)` that stops at 0, calls = n + 1. For a function making two calls each time down to depth n, calls = 2ⁿ⁺¹ − 1.
+- **Print before vs after the call** decides the order of output (tail vs head).
+- **Static variable inside recursion** is shared by all calls (it does not reset).
+
+### Advantages, disadvantages, applications
+- **Advantages (GfG)**: shorter code; elegant for Tower of Hanoi and tree traversals; natural for recursive data structures (linked lists, trees).
+- **Disadvantages (GfG)**: slower due to call overhead; extra stack space per frame; harder to understand and debug; risk of stack overflow.
+- **Applications (GfG)**: tree/graph algorithms (DFS, traversals), maths problems, divide and conquer (merge sort, quick sort, binary search), dynamic programming, postfix-to-infix conversion, searching and sorting.
+
+### Common exam traps & quick MCQ facts
+- Algorithm that calls itself directly or indirectly → **recursive algorithm**.
+- A function called again and again by itself → **recursion / recursive function**.
+- No base case → **stack overflow** (run-time error).
+- Recursion uses the **stack** data structure.
+- Tower of Hanoi moves = **2ⁿ − 1**; complexity **O(2ⁿ)**.
+- Naive Fibonacci is **tree recursion**, O(2ⁿ); factorial is **linear recursion**, O(n).
+- 0! = **1**.
+- Tail recursion = recursive call is the **last** statement.
+- Every recursive program **can** be written iteratively (using a loop and possibly an explicit stack).
+- Recursion usually uses **more memory** than iteration.
+
+### How to answer the previous questions
+- **"What is recursion? / recursive function with example / explain with example (উদাহরণসহ)"** — definition + base case + recursive case + factorial code + stack picture.
+- **"fun(x, y) ... value of fun(4,3)? / what does the function do?"** — expand the calls; name the operation (multiply → 12, power → 64, etc.).
+- **"How many function calls will be performed?"** — draw the recursion tree and count every node.
+- **"Function called more than one time / calls itself directly or indirectly"** — recursion.
+- **Factorial (recursive, iterative, Python, algorithm form)** — use code bank item 1 and the Python `fact`.
+- **Fibonacci rules + recurrence / nth term / algorithm** — F(0)=0, F(1)=1, F(n)=F(n−1)+F(n−2); code item 2.
+- **Sum of digits by recursion / complete the missing recursive function** — `return n%10 + sum(n/10);` with base `n == 0`.
+- **Number of digits + recursion tree for 5396** — code item 4 and its tree (answer 4).
+- **F(n) = 1 + 2 + ... + n recursive + recurrence** — code item 5, F(n) = F(n−1) + n.
+- **xⁿ with real x** — code item 6 using `double`.
+- **Write the given program in recursive way** — find the loop variable, make it the parameter, loop end → base case, loop body → work + recursive call.
+- **Permutations of a word** — swap–recurse–swap backtracking (n! outputs).
+- **Tower of Hanoi algorithm** — 3-step algorithm, code, n = 3 output, 2ⁿ − 1.
+- **Performance of non-recursive function written recursively** — same result, more stack memory, call overhead, possible exponential time.
+- **Sum of 10 numbers with Python recursion** — code item 8.
+- **Recursion output tracing** — write the call stack; note print position (head/tail) and static variables.
+
+*Source (GfG): C Recursion, Types of Recursion in C, C Program for Tower of Hanoi — https://www.geeksforgeeks.org/c/c-recursion/ , https://www.geeksforgeeks.org/c/types-of-recursion-in-c/ , https://www.geeksforgeeks.org/dsa/c-program-for-tower-of-hanoi/ (call-count formulas and permutation code: not from GfG)*
 
 **Previous MCQ questions:**
 - **Consider the function fun (x, y) below. That is the value of fun (4, 3)?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 87 (ET: N/A)]*
@@ -1571,6 +1775,7 @@ Calls go **down** to the base case, then answers come back **up**, combining on 
 
 ### What is a function?
 - A **function** is a named block of code that performs one task. It may take **parameters** (inputs), run statements, and optionally **return** a result.
+- Real-life analogy: a juice machine. You put fruit in (arguments), it does the work (body), and gives juice back (return value). You can use the same machine again and again.
 - Syntax: `return_type function_name(parameter_list) { body }`. Use `void` as the return type if nothing is returned.
 - **Declaration** (also called a **prototype**) tells the compiler the function's name, return type and parameters **before** it is used — no body, ends with `;`. **Definition** provides the full body.
 
@@ -1582,6 +1787,48 @@ flowchart LR
 ```
 A function is called, does its job with its own copy of data, and control returns to the caller.
 
+### Parts of a function (syntax in detail)
+| Part | Meaning | Example in `int add(int a, int b) { return a + b; }` |
+|---|---|---|
+| Return type | Type of the value sent back | `int` |
+| Function name | Identifier used to call it | `add` |
+| Parameter list | Inputs with their types | `int a, int b` |
+| Body | Statements inside `{ }` | `return a + b;` |
+| `return` | Sends a value back and ends the function | `return a + b;` |
+
+```c
+#include <stdio.h>
+int add(int a, int b);            /* 1. declaration / prototype */
+
+int main() {
+    int result = add(5, 3);       /* 2. call: 5 and 3 are ARGUMENTS */
+    printf("The sum is: %d", result);
+    return 0;
+}
+
+int add(int a, int b) {           /* 3. definition: a, b are PARAMETERS */
+    return a + b;
+}
+```
+Output: `The sum is: 8`.
+
+**How a call works (step by step):**
+1. `main` reaches `add(5, 3)`.
+2. A new **stack frame** is created; parameters `a = 5`, `b = 3` are copied in.
+3. The body runs; `return a + b;` produces 8.
+4. The frame is destroyed; control goes back to `main` and 8 is stored in `result`.
+
+**Correct declaration formats (MCQ):**
+- ✔ `int sum(int a, int b);` ✔ `int sum(int, int);` (names optional in a prototype) ✔ `void show(void);`
+- ✘ `int sum(int a, b);` (each parameter needs its own type) ✘ `sum(int a, int b)` without `;` used as a declaration ✘ `int sum(int a; int b);` (semicolon instead of comma).
+
+### Arguments vs parameters
+| Point | Argument (actual parameter) | Parameter (formal parameter) |
+|---|---|---|
+| Where | In the **call** | In the **definition / declaration** |
+| Example | `add(5, 3)` → 5, 3 | `int add(int a, int b)` → a, b |
+| Nature | Real values sent | Local variables that receive them |
+
 ### Four categories by input/output
 | Type | Example |
 |---|---|
@@ -1590,9 +1837,20 @@ A function is called, does its job with its own copy of data, and control return
 | No arguments, return value | `int getRandom(void)` |
 | Arguments and return value | `int add(int a, int b)` |
 
+- A `void` function **does not return any value**. Procedures/subroutines in other languages behave like `void` functions.
+- A C function can return **only one value at a time** (one `return` value). To send back more, use pointers, an array, or a `struct`.
+
 ### Library functions vs user-defined functions
 - **Library functions** are ready-made, provided by C header files, e.g. `printf()`, `scanf()`, `sqrt()`.
 - **User-defined functions** are written by the programmer for a specific task in the program.
+
+| Point | Library (built-in) function | User-defined function |
+|---|---|---|
+| Written by | Compiler/library makers | The programmer |
+| Declared in | Header files (`stdio.h`, `math.h`, `string.h`) | The program itself |
+| Need to define? | No, only `#include` the header | Yes, must write the body |
+| Can be changed? | No | Yes |
+| Examples | `printf`, `scanf`, `strlen`, `sqrt`, `pow` | `add()`, `isPrime()`, `reverse()` |
 
 ### Call by value vs call by reference
 - **C only supports call by value.** "Call by reference" in C is **simulated using pointers** — there is no true reference type like in C++.
@@ -1609,19 +1867,119 @@ update(&x);
 |---|---|---|
 | What is passed | A copy of the value | The address of the variable |
 | Original variable changes? | No | Yes |
+| Memory locations | Two separate locations | One shared location |
 | Function signature | `void f(int x)` | `void f(int *x)` |
-| Use when | You want to protect the original | You want the function to modify the original |
+| Call syntax | `f(x)` | `f(&x)` |
+| Safety | Original is protected | Original can be changed by mistake |
+| Use when | You want to protect the original | You want the function to modify the original, or return many values |
+- GfG example: `x = 50`, after `updateValue(x)` → still **50**; after `updateValue(&x)` → **60**.
 - Classic exam example: **swap two numbers**. Swapping with plain `int` parameters (call by value) does **not** swap the caller's variables; swapping with `int *` parameters does.
+
+```c
+#include <stdio.h>
+void swapVal(int a, int b) {          /* call by value */
+    int t = a; a = b; b = t;
+    printf("Inside: a=%d b=%d\n", a, b);
+}
+void swapRef(int *a, int *b) {        /* call by reference (pointers) */
+    int t = *a; *a = *b; *b = t;
+}
+int main() {
+    int x = 10, y = 20;
+    swapVal(x, y);                    /* Inside: a=20 b=10 */
+    printf("After swapVal: x=%d y=%d\n", x, y);   /* x=10 y=20 (no change) */
+    swapRef(&x, &y);
+    printf("After swapRef: x=%d y=%d\n", x, y);   /* x=20 y=10 (swapped)   */
+    return 0;
+}
+```
+- **C++ true reference**: `void swap(int &a, int &b)` — called as `swap(x, y)`; no `*` or `&` at the call (not from GfG).
+
+### Parameter passing (explain with example)
+- **Pass by value** — copy of data (above).
+- **Pass by address/pointer** — address is copied (above); this is how C does "by reference".
+- **Pass an array** — always passes the address of the first element; changes affect the caller.
+- **Pass a struct** — by value copies the whole struct; pass `struct T *` to avoid the copy.
 
 ### Function memory & why use functions
 - Every call gets its **own stack frame** for local variables and parameters; it is freed automatically when the function returns.
-- **Benefits**: reusability (write once, call many times), better organisation, easier maintenance and testing.
-- **Costs**: a small call overhead each time, and heavy use of many tiny functions can make very time-critical code a bit slower.
+- **Benefits**: reusability (write once, call many times), better organisation (modular programs), easier maintenance and testing, changes in one place apply to all calls.
+- **Costs**: a small call overhead each time, and heavy use of many tiny functions can make very time-critical code a bit slower; sharing data needs parameters or globals.
+
+### Ready-made function programs
+**1. Leap year using a function**
+```c
+int isLeap(int y) {
+    return (y % 400 == 0) || (y % 4 == 0 && y % 100 != 0);   /* 1 or 0 */
+}
+int main() {
+    int y; scanf("%d", &y);
+    if (isLeap(y)) printf("%d is a leap year", y);
+    else printf("%d is not a leap year", y);
+}
+/* 2024 -> leap, 1900 -> not leap, 2000 -> leap */
+```
+**2. `int reverse(int n)`** — 2579 → 9752
+```c
+int reverse(int n) {
+    int rev = 0;
+    while (n > 0) { rev = rev * 10 + n % 10; n /= 10; }
+    return rev;
+}
+```
+**3. A function whose output is 1 for a given input** — write a checker that returns 1/0, e.g. `int isPalindrome(int n) { return n == reverse(n); }` → `isPalindrome(1221)` gives 1.
+
+**4. Sum of integers from the command line**
+```c
+#include <stdio.h>
+#include <stdlib.h>
+int main(int argc, char *argv[]) {
+    int sum = 0;
+    for (int i = 1; i < argc; i++)   /* argv[0] is the program name */
+        sum += atoi(argv[i]);        /* string -> int */
+    printf("Sum = %d\n", sum);
+    return 0;
+}
+/* run: ./sum 10 20 30   ->   Sum = 60   (argc = 4) */
+```
+
+### exit() vs return
+- `return` leaves the **current function**. `return` inside `main` ends the program.
+- `exit(status)` (from `<stdlib.h>`) ends the **whole program** immediately, from any function; `exit(0)` = success, `exit(1)` = failure.
+- So in C/C++, `exit()` causes an exit **from the program**, not just from the function or loop (`break` exits a loop).
 
 ### Related exam topics
 - **Command-line arguments**: `int main(int argc, char *argv[])` — `argc` is the number of arguments, `argv` is the array of argument strings, with `argv[0]` being the program's own name.
+- **Recursion**: a function calling itself (see the Recursion topic).
+- **Function pointer**: a pointer that stores a function's address (see the Function Pointers topic).
 
-*Source (GfG): Functions in C, Pass by Value Vs Pass by Reference in C — https://www.geeksforgeeks.org/c/c-functions/ , https://www.geeksforgeeks.org/c/difference-between-call-by-value-and-call-by-reference/*
+### Common exam traps & quick MCQ facts
+- C supports only **call by value**; reference is simulated with **pointers**.
+- A function returns **at most one value** at a time.
+- A **void** function returns nothing.
+- Prototype ends with `;`; parameter names are optional in it.
+- If a function is used before it is declared, old C assumes it returns `int` (implicit declaration) — modern compilers warn or give an error.
+- Default return type in old C = **int**.
+- `exit()` ends the **program**; `return` ends the **function**; `break` ends the **loop/switch**.
+- `main` is a user-defined function called by the operating system; `printf` is a library function.
+- Arrays are passed by address, so a function can change array elements.
+- `argv[0]` = program name; `argc` ≥ 1 always.
+
+### How to answer the previous questions
+- **"What will happen if this program is compiled and executed?"** — check for call-by-value traps (swap that does not swap), missing prototype, wrong return type, then trace.
+- **"Correct format for declaration of function"** — `return_type name(type1, type2);`.
+- **"Number of values a function can return at a time"** — one.
+- **"Which do not return any value?"** — `void` functions (procedures).
+- **"exit() causes an exit from ..."** — the program.
+- **"What is function? / syntax of function"** — definition + four parts table + small `add` example.
+- **User-defined vs library function** — use the comparison table.
+- **Call by value vs call by reference (two differences, with example, swap program)** — table + the swapVal/swapRef program; for "swap using call by value", show that values swap only inside the function.
+- **Parameter passing with example** — by value, by pointer, array passing, each with one line of code.
+- **Leap year using function / reverse(int n) / function returning 1** — ready-made programs 1–3.
+- **Fill in the gap and find output** — usually the missing part is a `return` statement or `&` in a call; fill it, then trace.
+- **Sum of integers from command line** — program 4 using `argc`, `argv`, `atoi`.
+
+*Source (GfG): Functions in C, Pass by Value Vs Pass by Reference in C — https://www.geeksforgeeks.org/c/c-functions/ , https://www.geeksforgeeks.org/c/difference-between-call-by-value-and-call-by-reference/ (exit vs return and declaration-format notes: not from GfG)*
 
 **Previous MCQ questions:**
 - **What will happen if this C program is compiled and executed?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 152 (ET: DU)]*
@@ -1651,8 +2009,9 @@ update(&x);
 
 ### What is a string in C?
 - C has **no built-in string type** — a string is simply a **character array terminated by the null character `'\0'`**.
-- `char str[] = "Geeks";` internally becomes `{'G','e','e','k','s','\0'}` — the compiler adds the `'\0'` automatically.
+- `char str[] = "Geeks";` internally becomes `{'G','e','e','k','s','\0'}` — the compiler adds the `'\0'` automatically. So it needs **6 bytes**, not 5.
 - The `'\0'` is what tells string functions **where the string ends**; without it, functions like `strlen()` or `printf("%s", ...)` would keep reading into unrelated memory.
+- Real-life analogy: a sentence ends with a full stop. `'\0'` is the full stop of a C string.
 
 ```mermaid
 flowchart LR
@@ -1660,15 +2019,41 @@ flowchart LR
 ```
 The null character is the "stop sign" every string function looks for.
 
+### Purpose of '\0' (written question)
+- `'\0'` is the **null character**, ASCII value **0**.
+- It **marks the end of a string**, so functions know where to stop.
+- `strlen` counts characters **before** it; `printf("%s")` prints until it; `strcpy` copies it too.
+- Writing `'\0'` in the middle (`str[3] = '\0';`) **cuts** the string at that point.
+- Do not confuse: `'\0'` (null char, value 0), `'0'` (digit zero, ASCII 48), `NULL` (null pointer), `"0"` (a 2-byte string).
+
+### Declaring and initializing strings
+| Way | Example | Notes |
+|---|---|---|
+| String literal into array | `char s[] = "Geeks";` | size 6 (auto `'\0'`) |
+| With size | `char s[20] = "Geeks";` | rest filled with `'\0'` |
+| Character by character | `char s[] = {'G','e','e','k','s','\0'};` | you must add `'\0'` yourself |
+| Pointer to literal | `const char *p = "Hello";` | literal is read-only |
+| Wrong | `char s[5] = "Geeks";` | no room for `'\0'` (not a proper string) |
+| Wrong | `char s[10]; s = "Hi";` | cannot assign to an array; use `strcpy` |
+
 ### Reading and printing strings
-- **Print**: `printf("%s", str);` prints characters until the `'\0'`.
-- **Read with scanf**: `scanf("%s", str);` — simple, but **stops at the first whitespace** (space/tab/newline), so it cannot read a sentence.
-- **Read a full line (with spaces)**: `fgets(str, size, stdin);` reads the whole line, including spaces, until a newline.
+- **Print**: `printf("%s", str);` prints characters until the `'\0'`. `puts(str)` prints and adds a newline.
+- **Read with scanf**: `scanf("%s", str);` — simple, but **stops at the first whitespace** (space/tab/newline), so it cannot read a sentence. No `&` is needed because `str` is already an address.
+- **Read a line with a scanset**: `scanf("%19[^\n]", str);` reads everything up to a newline (max 19 chars).
+- **Read a full line (with spaces)**: `fgets(str, size, stdin);` reads the whole line, including spaces, until a newline (and keeps the `\n`).
+- `gets()` is **unsafe** (no size limit, buffer overflow) and was removed in C11 (not from GfG).
 
 ### Strings as char arrays / char pointers
 - Because a string **is** a char array, it is passed to functions exactly like any other array (its address, not a copy).
 - A `char *ptr = str;` can also point at a string's first character and be walked forward with pointer arithmetic (`*ptr`, then `ptr++`) to print or process it one character at a time — this is how many "string without pointer/library function" exam programs are written.
 - A **string literal** like `"Hello"` is stored in **read-only memory**; trying to modify it through a `char *` causes undefined behaviour. It is safer to point to it with `const char *`.
+
+| Point | `char s[] = "Hi";` | `char *p = "Hi";` |
+|---|---|---|
+| Memory | Array copy on stack | Pointer to read-only literal |
+| Modify `s[0] = 'h'` | Allowed | Undefined behaviour |
+| `sizeof` | 3 (whole array) | 4 or 8 (pointer size) |
+| Re-point to another string | Not allowed | Allowed (`p = "Bye";`) |
 
 ### Important string library functions (`<string.h>`)
 | Function | Job |
@@ -1686,6 +2071,32 @@ The null character is the "stop sign" every string function looks for.
 | `sprintf(buf, fmt, ...)` | Like `printf`, but writes into a string buffer instead of the screen |
 | `strtok(s, delim)` | Break a string into tokens using a delimiter (destroys the original by inserting `'\0'`) |
 
+**GfG worked outputs:**
+| Call | Output |
+|---|---|
+| `strlen("Gfg")` | 3 |
+| `strncpy(dest, "Hello", 4)` | `Hell` |
+| `strcat("Hello, ", "Geeks!")` | `Hello, Geeks!` |
+| `strncat("Hello, ", "Geeks!", 4)` | `Hello, Geek` |
+| `strcmp("Apple", "Applet")` | negative (Apple is smaller) |
+| `strncmp("Apple", "Applet", 4)` | 0 (same) |
+| `strchr("Hello, World!", 'o') - s` | index 4 |
+| `strrchr("Hello, World!", 'o') - s` | index 8 |
+| `strtok("Hello, Geeks, C!", ", ")` | `Hello` / `Geeks` / `C!` |
+
+- Character functions in `<ctype.h>`: `toupper`, `tolower`, `isdigit`, `isalpha`, `isalnum`, `isspace`, `isupper`, `islower`.
+- Conversion in `<stdlib.h>`: `atoi("123")` → 123, `atof("3.5")` → 3.5.
+
+### ASCII facts used in string programs
+| Character | ASCII |
+|---|---|
+| `'0'` – `'9'` | 48 – 57 |
+| `'A'` – `'Z'` | 65 – 90 |
+| `'a'` – `'z'` | 97 – 122 |
+| space | 32 |
+| `'\0'` | 0 |
+- Lower → upper: `c - 32` (or `c - 'a' + 'A'`). Digit character → number: `c - '0'` (`'7' - '0'` = 7).
+
 ### Classic exam string programs
 - **Palindrome check**: compare characters from both ends moving inward (or compare the string with its own reverse).
 - **Reverse a string without a library function**: swap characters from both ends using a loop, or use recursion.
@@ -1694,7 +2105,148 @@ The null character is the "stop sign" every string function looks for.
 - **Truncating a string early with `'\0'`**: setting `str[k] = '\0';` in the middle of a string makes every later function (like `strlen`, `printf("%s",...)`) see the string as ending at position `k`, even though the original characters are still sitting in memory after it.
 - **Sorting an array of strings**: compare pairs with `strcmp()` and swap using `strcpy()` (or swap pointers if using an array of `char *`).
 
-*Source (GfG): Strings in C, C String Functions — https://www.geeksforgeeks.org/c/strings-in-c/ , https://www.geeksforgeeks.org/c/string-functions-in-c/*
+### Code bank
+**1. Length without library function**
+```c
+int len = 0;
+while (s[len] != '\0') len++;      /* "Dhaka" -> 5 */
+```
+**2. Reverse without library function**
+```c
+int i = 0, j = len - 1;
+while (i < j) { char t = s[i]; s[i] = s[j]; s[j] = t; i++; j--; }
+/* "Bangla" -> "algnaB" */
+```
+**3. Palindrome**
+```c
+int isPal = 1;
+for (int i = 0, j = strlen(s) - 1; i < j; i++, j--)
+    if (s[i] != s[j]) { isPal = 0; break; }
+printf(isPal ? "Palindrome" : "Not palindrome");   /* "madam" -> Palindrome */
+```
+**4. Upper → lower (whole string) and one character lower → upper**
+```c
+for (int i = 0; s[i]; i++)
+    if (s[i] >= 'A' && s[i] <= 'Z') s[i] = s[i] + 32;   /* "HeLLo" -> "hello" */
+
+char c; scanf(" %c", &c);
+if (c >= 'a' && c <= 'z') c = c - 32;                  /* 'g' -> 'G' */
+printf("%c", c);
+```
+**5. String to integer without built-in function (atoi)**
+```c
+int toInt(const char *s) {
+    int i = 0, sign = 1, num = 0;
+    if (s[0] == '-') { sign = -1; i = 1; }
+    for (; s[i] >= '0' && s[i] <= '9'; i++)
+        num = num * 10 + (s[i] - '0');      /* "-472" -> -472 */
+    return sign * num;
+}
+```
+**6. Sum of digit characters in an alphanumeric string**
+```c
+int sum = 0;
+for (int i = 0; s[i]; i++)
+    if (s[i] >= '0' && s[i] <= '9') sum += s[i] - '0';
+/* "a1b2c3d4" -> 10 */
+```
+**7. Occurrence of a character (case-insensitive)**
+```c
+char str[] = "Bangladesh is a big country", ch = 'b';
+int count = 0;
+for (int i = 0; str[i]; i++)
+    if (tolower(str[i]) == tolower(ch)) count++;
+if (count) printf("%d times", count);       /* b -> 2 times */
+else printf("Not found this letter");      /* p -> Not found */
+```
+**8. Frequency of each character**
+```c
+int freq[256] = {0};
+for (int i = 0; s[i]; i++) freq[(unsigned char)s[i]]++;
+for (int c = 0; c < 256; c++)
+    if (freq[c]) printf("%c = %d\n", c, freq[c]);
+```
+**9. Remove a substring ("programming" minus "gram" → "proming")**
+```c
+char s[] = "programming", sub[] = "gram";
+char *p = strstr(s, sub);
+if (p) memmove(p, p + strlen(sub), strlen(p + strlen(sub)) + 1);
+printf("%s", s);    /* proming */
+```
+To remove a single **character** instead, copy every character that is not equal to it: `if (s[i] != c) s[k++] = s[i]; ... s[k] = '\0';`.
+
+**10. Sort n strings in ascending (alphabetic) order**
+```c
+char names[50][30], tmp[30];
+for (i = 0; i < n - 1; i++)
+    for (j = i + 1; j < n; j++)
+        if (strcmp(names[i], names[j]) > 0) {
+            strcpy(tmp, names[i]); strcpy(names[i], names[j]); strcpy(names[j], tmp);
+        }
+```
+**11. Is str2 a subsequence ("superscript"/contained) of str1?**
+```c
+int i = 0, j = 0;
+while (str1[i] && str2[j]) { if (str1[i] == str2[j]) j++; i++; }
+printf(str2[j] == '\0' ? "Yes" : "No");     /* "ace" in "abcde" -> Yes */
+```
+For a continuous substring, simply test `strstr(str1, str2) != NULL`.
+
+**12. IPv4 validation and class**
+```c
+/* valid if: exactly 4 parts separated by '.', each part only digits,
+   1-3 digits, value 0..255, no leading zero like "01" */
+int valid(char *ip) {
+    char buf[20]; strcpy(buf, ip);
+    int parts = 0;
+    char *t = strtok(buf, ".");
+    while (t) {
+        int n = 0, len = strlen(t);
+        if (len == 0 || len > 3 || (len > 1 && t[0] == '0')) return 0;
+        for (int k = 0; k < len; k++) {
+            if (!isdigit((unsigned char)t[k])) return 0;
+            n = n * 10 + (t[k] - '0');
+        }
+        if (n > 255) return 0;
+        parts++;
+        t = strtok(NULL, ".");
+    }
+    return parts == 4;
+}
+/* class from first octet: 1-126 A, 128-191 B, 192-223 C, 224-239 D, 240-255 E (127 = loopback) */
+```
+Note: a string like `"1..2.3"` needs an extra check because `strtok` skips empty tokens (count dots = 3).
+
+### Common exam traps & quick MCQ facts
+- A C string ends with **`'\0'`** (ASCII 0).
+- `strlen("Hello")` = **5**, `sizeof("Hello")` = **6**.
+- `strcmp` returns **0** when equal (not 1).
+- `strcat` needs enough space in `dest`; otherwise buffer overflow.
+- `scanf("%s", s)` stops at a **space**; use `fgets` for full lines.
+- No `&` before a char array in `scanf`.
+- Modifying a string literal through `char *` = **undefined behaviour**.
+- You cannot copy strings with `=`; use **`strcpy`**. You cannot compare with `==`; use **`strcmp`** (`==` compares addresses).
+- `'A'` = 65, `'a'` = 97, difference **32**.
+- `strtok` changes the original string.
+- `gets()` is unsafe; prefer `fgets()`.
+
+### How to answer the previous questions
+- **Purpose of '\0'** — end-of-string marker, ASCII 0, used by all string functions.
+- **Length without library function** — code 1.
+- **Reverse without library function** — code 2 (two-pointer swap).
+- **Palindrome** — code 3.
+- **Upper ↔ lower case, lowercase char to uppercase** — code 4 (±32 or `toupper`/`tolower`).
+- **String to integer without built-in** — code 5 (`num = num*10 + (c - '0')`).
+- **Sum of digits in an alphanumeric string** — code 6.
+- **Occurrence of a character (Bangladesh... → b = 2 times / p → not found)** — code 7.
+- **Frequency of each character** — code 8.
+- **Remove "gram" from "programming"** — code 9 → `proming`.
+- **Read n strings and print in ascending order / C function to sort strings** — code 10 (strcmp + strcpy).
+- **str2 inside str1** — code 11 (subsequence) or `strstr` (substring).
+- **IPv4 validation / class of an IP** — code 12; state the rules (4 octets, 0–255, digits only).
+- **Output tracing with strings** — remember `'\0'` cuts the string, `strlen` excludes `'\0'`, `printf("%c", s[i])` prints one char, pointer `p++` walks the string.
+
+*Source (GfG): Strings in C, C String Functions — https://www.geeksforgeeks.org/c/strings-in-c/ , https://www.geeksforgeeks.org/c/string-functions-in-c/ (ASCII table, gets() note, IPv4 and other code-bank programs: not from GfG)*
 
 **Previous Written questions:**
 - **Write a program that read n number string and print these strings in ascending order.** *[Bangladesh Planning Commission Assistant Programmer; Date: 03 February 2024 Exam taker: BPSC; Sort Question and Broad Question:20+60 [bitbox it book 326]]*
