@@ -1,1 +1,5 @@
 # math — 38 topics. One line per finished topic: done <topic#> <heading>
+done 1 Algebra — Equations, Identities & Factorization (22, 8)
+done 2 Geometry & Mensuration (19, 9)
+done 3 Percentage, Profit & Loss (18, 9)
+done 4 Set Theory & Venn Diagrams (9, 7)

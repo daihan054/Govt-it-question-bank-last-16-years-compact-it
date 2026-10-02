@@ -50,6 +50,19 @@ Source: `all-previous-year-answer/written-answers/math.md` and `all-previous-yea
 
 ## Algebra — Equations, Identities & Factorization (22, 8)
 
+### What this topic is about
+- **Algebra** = doing arithmetic with letters. A letter (x, y, a, b) stands for an unknown number.
+- An **equation** says two things are equal: `2x + 3 = 11`. Solving = finding the value of x that makes it true (x = 4).
+- An **identity** is true for **every** value of the letters: `(a + b)^2 = a^2 + 2ab + b^2`. You never "solve" an identity; you **use** it to skip long work.
+- **Factorization** = writing an expression as a product: `x^2 - 5x + 6 = (x - 2)(x - 3)`.
+- Real-life analogy: an identity is like a ready-made recipe. Instead of cooking from scratch (finding x and y), you use the recipe and get the answer in one line.
+
+Almost every bank / BPSC / BUET-set math paper has 1-3 algebra MCQs. 80% of them are one of these four patterns:
+1. "x + 1/x = k, find x^2 + 1/x^2 (or x^3 + 1/x^3)".
+2. "x + y = s, xy = p, find (x - y)^2 / x^2 + y^2".
+3. Two linear equations, two unknowns (often hidden inside a word problem).
+4. Factor / remainder theorem ("for what a is ... divisible by x + 2?").
+
 ### Core identities (memorise these)
 ```
    (a + b)^2 = a^2 + 2ab + b^2
@@ -62,6 +75,14 @@ Source: `all-previous-year-answer/written-answers/math.md` and `all-previous-yea
    a^3 - b^3 = (a - b)(a^2 + ab + b^2)
    a^3 + b^3 + c^3 - 3abc = (a+b+c)(a^2+b^2+c^2-ab-bc-ca)
 ```
+Extra ones that appear in MCQs:
+```
+   (a - b)^3 = a^3 - 3ab(a - b) - b^3
+   (a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca)
+   If a + b + c = 0, then a^3 + b^3 + c^3 = 3abc
+   x^4 + 4y^4 = (x^2 + 2xy + 2y^2)(x^2 - 2xy + 2y^2)   (Sophie Germain)
+```
+Symbols: `a, b, c, x, y` are any real numbers; `^2` = square, `^3` = cube.
 
 ### The `x + 1/x` family — asked almost every year
 ```
@@ -70,7 +91,9 @@ Source: `all-previous-year-answer/written-answers/math.md` and `all-previous-yea
    (x + 1/x)^2 - (x - 1/x)^2 = 4
    x^3 + 1/x^3 = (x + 1/x)^3 - 3(x + 1/x)
    x^3 - 1/x^3 = (x - 1/x)^3 + 3(x - 1/x)
+   x^4 + 1/x^4 = (x^2 + 1/x^2)^2 - 2
 ```
+Why it works: `x · (1/x) = 1`, so the "2ab" part of every identity becomes just `2`.
 
 **Worked example.** `x + 1/x = 4`, find `x^2 + 1/x^2`.
 ```
@@ -80,6 +103,22 @@ Source: `all-previous-year-answer/written-answers/math.md` and `all-previous-yea
 ```
    = (sqrt3)^3 - 3(sqrt3) = 3sqrt3 - 3sqrt3 = 0
 ```
+**Worked example (radical style).** `a = sqrt3 + sqrt2`, find `a^3 + 1/a^3`.
+```
+   Step 1: 1/a = 1/(sqrt3 + sqrt2)
+               = (sqrt3 - sqrt2) / [(sqrt3)^2 - (sqrt2)^2]   (multiply top & bottom by conjugate)
+               = (sqrt3 - sqrt2) / (3 - 2) = sqrt3 - sqrt2
+   Step 2: a + 1/a = (sqrt3 + sqrt2) + (sqrt3 - sqrt2) = 2sqrt3
+   Step 3: a^3 + 1/a^3 = (2sqrt3)^3 - 3(2sqrt3)
+                       = 8·3sqrt3 - 6sqrt3 = 24sqrt3 - 6sqrt3 = 18sqrt3
+```
+**Worked example (find x − 1/x).** `x + 1/x = 17/4`, x is an integer. Find `x - 1/x`.
+```
+   (x - 1/x)^2 = (x + 1/x)^2 - 4 = 289/16 - 64/16 = 225/16
+   x - 1/x = +- 15/4
+   x is an integer: x + 1/x = 4 + 1/4  ->  x = 4
+   so x - 1/x = 4 - 1/4 = 15/4   (positive sign)
+```
 
 ### Sum–product problems
 If `x + y = s` and `xy = p`:
@@ -87,11 +126,44 @@ If `x + y = s` and `xy = p`:
    x^2 + y^2 = s^2 - 2p
    (x - y)^2 = s^2 - 4p
    x^3 + y^3 = s^3 - 3ps
+   1/x + 1/y = s / p
 ```
-**Example.** `x + y = 7`, `xy = 10` → `(x-y)^2 = 49 - 40 = 9`.
+**Example.** `x + y = 7`, `xy = 10` → `(x-y)^2 = 49 - 40 = 9`; `x^2 + y^2 = 49 - 20 = 29`; `x^3 + y^3 = 343 - 210 = 133`.
+
+**Reverse direction.** If you know `x - y = d` and `xy = p`, then `(x + y)^2 = d^2 + 4p`.
+Example: `x - y = 5`, `xy = 6` → `(x + y)^2 = 25 + 24 = 49` → `x + y = 7` (taking the positive value).
 
 ### Difference of squares shortcut
 `a^2 - b^2 = 108` and `a - b = 6` → `(a+b) = 108/6 = 18`. Never solve for `a` and `b` separately; divide.
+Same for `a^2 - b^2 = 20`, `a + b = 5` → `a - b = 20/5 = 4`.
+
+### Factorising a quadratic-looking expression into a known product
+`4x^2 + 20xy + 16y^2` looks scary. Take 4 out: `4(x^2 + 5xy + 4y^2) = 4(x + y)(x + 4y)`.
+If `x + y` and `x + 4y` are given, just multiply. **Always look for a common factor first.**
+
+### Linear equations in two unknowns
+Two methods:
+
+| Method | Steps | Best when |
+|---|---|---|
+| Elimination | Multiply equations so one letter has the same coefficient, then add/subtract | Coefficients are easy to match |
+| Substitution | Make one letter the subject (`x = y + 6`), put it in the other equation | One equation is simple like `x - y = 6` |
+
+**Worked example (substitution).** `3x + 5y = 14`, `x - y = 6`. Find the average of x and y.
+```
+   From 2nd: x = y + 6
+   3(y + 6) + 5y = 14  ->  8y + 18 = 14  ->  y = -1/2
+   x = -1/2 + 6 = 11/2
+   average = (x + y)/2 = (11/2 - 1/2)/2 = 5/2 = 2.5
+```
+**Worked example (elimination / smart grouping).** `5x + 4y = 22`, `3x + 3y = 21`.
+```
+   2nd / 3:  x + y = 7
+   1st = 4(x + y) + x = 28 + x = 22   ->  x = -6
+   y = 7 - (-6) = 13
+   Check: 5(-6) + 4(13) = -30 + 52 = 22 ✓
+```
+Simplest case: `x - y = 2`, `x + y = 4` → add: `2x = 6`, `x = 3`, `y = 1`.
 
 ### Quadratic equation
 ```
@@ -104,22 +176,44 @@ If `x + y = s` and `xy = p`:
       D = 0 -> two equal real roots
       D < 0 -> no real root (complex roots)
 ```
+Symbols: `a` = coefficient of x^2 (not 0), `b` = coefficient of x, `c` = constant term.
 
 **Minimum / maximum of a quadratic.** For `y = ax^2 + bx + c`:
 - `a > 0` → the curve opens up → there is a **minimum** at `x = -b/2a`.
 - `a < 0` → opens down → there is a **maximum**.
+- The min/max value = `c - b^2/(4a)`.
 
-**Example.** Minimum of `x^2 - 4x + 5`. Complete the square: `(x-2)^2 + 1`. A square is never negative, so the minimum is **1** (at x = 2).
+**Example.** Minimum of `x^2 - 4x + 5`. Complete the square: `(x-2)^2 + 1`. A square is never negative, so the minimum is **1** (at x = 2). Formula check: `5 - 16/4 = 1` ✓.
 
 ### Factor theorem and remainder theorem
 - **Remainder theorem:** the remainder when `f(x)` is divided by `(x - a)` is `f(a)`.
 - **Factor theorem:** `(x - a)` is a factor if and only if `f(a) = 0`.
+- Divisor `x + 2` means `a = -2` (put x = -2). Divisor `2x - 1` means put `x = 1/2`.
 
 **Example.** For what `a` is `3x^2 + ax + a + 3` divisible by `x + 2`?
 ```
    Put x = -2:  3(4) + a(-2) + a + 3 = 0
                 12 - 2a + a + 3 = 0
                 15 - a = 0   ->   a = 15
+```
+
+### Factorising cubics (trial root method)
+1. Try small integers `±1, ±2, ±3` (divisors of the constant term) until `f(k) = 0`.
+2. Then `(x - k)` is a factor; divide to get a quadratic.
+3. Factor the quadratic.
+
+**Example.** `a^3 - 7a - 6` (the paper prints it as "a^3 - 70a - 6", almost surely a typo for `a^3 - 7a - 6` (verify)).
+```
+   a = -1:  -1 + 7 - 6 = 0  -> (a + 1) is a factor
+   a = -2:  -8 + 14 - 6 = 0 -> (a + 2) is a factor
+   a =  3:  27 - 21 - 6 = 0 -> (a - 3) is a factor
+   a^3 - 7a - 6 = (a + 1)(a + 2)(a - 3)
+```
+**Example (add-and-subtract trick).** Factor `4x^4 + 1`.
+```
+   4x^4 + 1 = (2x^2)^2 + 1^2 + 2(2x^2)(1) - 4x^2     (add and subtract 4x^2)
+            = (2x^2 + 1)^2 - (2x)^2
+            = (2x^2 + 2x + 1)(2x^2 - 2x + 1)
 ```
 
 ### Word problems — the fixed method
@@ -136,6 +230,32 @@ Cost is proportional to area, and the length is the same, so cost ∝ width:
    5 / 4 = w / (w - 4)
    5w - 20 = 4w   ->   w = 20 m
 ```
+**Example (notebook / "price up, quantity down" type).** Rs 300 buys some notebooks. If each costs Rs 5 more, he gets 10 fewer. Price?
+```
+   Let price = x.  Number = 300/x.
+   300/x - 300/(x + 5) = 10
+   300·5 = 10x(x + 5)  ->  x^2 + 5x - 150 = 0  ->  (x + 15)(x - 10) = 0
+   x = 10  (price cannot be negative)  ->  Rs 10 each
+```
+**Example (rows and students).** If 4 more students stand in each row there are 2 rows less; if 4 fewer per row there are 4 more rows. Total students?
+```
+   Let x per row, y rows. Total = xy (stays the same).
+   (x + 4)(y - 2) = xy  ->  -2x + 4y - 8 = 0  ->  x = 2y - 4
+   (x - 4)(y + 4) = xy  ->   4x - 4y - 16 = 0 ->  x = y + 4
+   2y - 4 = y + 4  ->  y = 8, x = 12  ->  total = 96
+```
+**Example (fraction).** A fraction becomes 1/3 if 1 is subtracted from the numerator; it becomes 1/4 if 8 is added to the denominator.
+```
+   Let fraction = x/y.
+   (x - 1)/y = 1/3   ->  y = 3x - 3
+   x/(y + 8) = 1/4   ->  4x = y + 8 = 3x + 5  ->  x = 5, y = 12
+   Fraction = 5/12
+```
+**Example (mixed purchase).** Potato $0.24, tomato $0.76, 12 items, $6.52 total.
+```
+   p + t = 12,   0.24p + 0.76t = 6.52
+   0.24p + 0.76(12 - p) = 6.52  ->  9.12 - 0.52p = 6.52  ->  p = 5 potatoes
+```
 
 ```mermaid
 flowchart LR
@@ -147,11 +267,63 @@ flowchart LR
 ```
 Most exam algebra is one identity plus one equation — spotting the identity is the whole trick.
 
+### Shortcuts & tricks
+- **Ratio given, find an expression:** if `x/y = 1/3`, put `x = 1`, `y = 3` (any multiple works because the ratio cancels): `(1 + 9)/(1 - 9) = -5/4`.
+- **"Could be" / inequality questions:** test easy numbers like `1/2`, `-1`, `2`. For `x^3 < x^2 < x`, try `x = 1/2`: `1/8 < 1/4 < 1/2` ✓, so x lies between 0 and 1.
+- **Consecutive integers** `a > b > c`: write them as `b + 1, b, b - 1`. Then compare options by substituting e.g. `b = 1` (a = 2, c = 0) and also a negative case.
+- **Option checking:** in MCQ, put each option back into the equations — often faster than solving.
+- **Product increased:** `(a + 2)(b + 2) = ab + 2(a + b) + 4`. If `ab = p`, the new product exceeds `2(a + b)` by `p + 4`.
+
 ### Common mistakes
 - Writing `(a+b)^2 = a^2 + b^2`. Wrong — the `2ab` is missing.
 - Forgetting that `(x - y)^2` can be found without finding `x` and `y`.
 - Cancelling a variable that might be zero (`x^2 = x` gives `x = 0` **and** `x = 1`, not just `x = 1`).
 - In inequalities, multiplying by a negative number without flipping the sign.
+- In `x - 1/x = ±k`, forgetting the `±` (use extra info like "x is an integer / positive" to choose).
+- Factor theorem sign error: divisor `x + 2` means put `x = -2`, not `+2`.
+- Taking the negative root of a quadratic as a price, length or count — reject it.
+
+### Common exam traps & quick MCQ facts
+- `x + 1/x = 2` → `x = 1`, so every power `x^n + 1/x^n = 2`.
+- `x + 1/x = sqrt3` → `x^3 + 1/x^3 = 0` (classic).
+- `(x + 1/x)^2 - (x - 1/x)^2 = 4` always.
+- If `a + b + c = 0` then `a^3 + b^3 + c^3 = 3abc`.
+- Sum of roots `= -b/a`, product `= c/a` (watch the minus sign on the sum).
+- `D = 0` → equal roots; `D < 0` → no real root.
+- Minimum of `(x - h)^2 + k` is `k`.
+- `a^2 - b^2` is factorable over integers; `a^2 + b^2` is not (over reals).
+- `1/(sqrt a + sqrt b) = (sqrt a - sqrt b)/(a - b)` — rationalise with the conjugate.
+- A cubic always has at least one real root.
+- In "cost ∝ area" questions with the same length, cost ∝ width.
+
+### How to answer the previous questions
+- **Carpet / width (৭৫০০ vs ৬০০০ টাকা):** cost ∝ width → `7500/6000 = w/(w-4)` → **w = 20 m**.
+- **Difference 6, difference of squares 108 → sum:** `108/6 = 18`.
+- **x/y = 1/3, find (x²+y²)/(x²−y²):** put 1 and 3 → `10/(-8) = -5/4`.
+- **T-20 boundaries puzzle:** 120 balls. Balls not giving 4/6 = 22 singles + 38 dots = 60, so 4s + 6s = 60 balls. Fours = 2 × sixes → sixes 20, fours 40. Runs = 22 + 40·4 + 20·6 = 22 + 160 + 120 = **302** (no extras assumed).
+- **x+y=7, xy=10 → (x−y)²:** `49 - 40 = 9` (and `x^2 + y^2 = 29` if that is asked).
+- **Minimum of x²−4x+5:** `(x-2)^2 + 1` → **1**.
+- **Fraction (1/3 and 1/4 conditions):** **5/12**.
+- **5x+4y=22, 3x+3y=21:** `x = -6, y = 13`.
+- **3x+5y=14, x−y=6 → average:** `x = 5.5, y = -0.5`, average **2.5**.
+- **a = √3+√2 → a³ + 1/a³:** `a + 1/a = 2√3` → **18√3**.
+- **Factorise a³ − 7a − 6:** `(a + 1)(a + 2)(a - 3)` (trial roots).
+- **Library charge:** first week c cents + (d − 7) extra days × f → **c + f(d − 7)** cents.
+- **Product p, each increased by 2:** new product − 2(sum) = **p + 4**.
+- **a > b > c consecutive, which is max:** write `a = b + 1, c = b - 1`, test the options with numbers (positive and negative).
+- **x³ < x² < x:** x is between 0 and 1, e.g. **1/2**.
+- **4x²+20xy+16y² with x+y and x+4y given:** `= 4(x + y)(x + 4y)`; with the printed values 535 and 4 → `4·535·4 = 8560`.
+- **a²−b²=20, a+b=5 → a−b = 4.**
+- **3x²+ax+a+3 divisible by x+2:** put x = −2 → **a = 15**.
+- **Potatoes and tomatoes:** **5 potatoes**.
+- **Factors of 4x⁴+1:** `(2x² + 2x + 1)(2x² - 2x + 1)`.
+- **"xy = 5, xy = 6, find x + y":** typo; most likely `x - y = 5, xy = 6` → `(x+y)^2 = 25 + 24 = 49` → **7** (verify the original paper).
+- **x−y=2, x+y=4:** **x = 3, y = 1**.
+- **Notebooks Rs 300 (written):** `x^2 + 5x - 150 = 0` → **Rs 10**.
+- **Students in rows (written):** **96 students** (12 per row, 8 rows).
+- **Sum 1120, difference = 2/3 of the larger:** `x - y = 2x/3` → `y = x/3` → `4x/3 = 1120` → **840 and 280**.
+- **x + 1/x = 17/4, x integer → x − 1/x = 15/4.**
+- **x + 1/x = 4 → x² + 1/x² = 14;  x + 1/x = √3 → x³ + 1/x³ = 0.**
 
 *Source: own knowledge*
 
@@ -191,6 +363,13 @@ Most exam algebra is one identity plus one equation — spotting the identity is
 
 ## Geometry & Mensuration (19, 9)
 
+### What this topic is about
+- **Geometry** studies shapes: points, lines, angles, triangles, circles.
+- **Mensuration** means *measuring* those shapes: length (perimeter), area (2-D space) and volume (3-D space).
+- Units: length in m/cm, area in **square** units (m², sq cm), volume in **cubic** units (m³, mm³).
+- **Dimensions:** a line is 1-D (only length), a square / circle is 2-D (length + breadth), a cube / sphere / cylinder / cone / prism is **3-D (ত্রিমাত্রিক)** — it has length, breadth and height.
+- Real-life analogy: perimeter = the fence around a field, area = the grass inside, volume = the water a tank can hold.
+
 ### Angles and lines
 ```
    Straight angle       = 180 degrees
@@ -200,6 +379,19 @@ Most exam algebra is one identity plus one equation — spotting the identity is
    Angles around a point add to 360
 ```
 An angle of **181°** is more than a straight angle, so it is a **reflex angle**.
+
+| Angle name (Bangla) | Range |
+|---|---|
+| সূক্ষ্মকোণ (acute) | 0° to < 90° |
+| সমকোণ (right) | exactly 90° |
+| স্থূলকোণ (obtuse) | > 90° and < 180° |
+| সরলকোণ (straight) | exactly 180° |
+| প্রবৃদ্ধ কোণ (reflex) | > 180° and < 360° |
+| পূর্ণকোণ (complete) | exactly 360° |
+
+- **Complementary** angles add to 90°; **supplementary** angles add to 180°.
+- When two lines cross, **vertically opposite angles are equal**.
+- With parallel lines and a transversal: alternate angles equal, corresponding angles equal, co-interior angles add to 180°.
 
 ### Triangle
 ```
@@ -213,16 +405,48 @@ An angle of **181°** is more than a straight angle, so it is a **reflex angle**
    Equilateral: Area = (sqrt3/4) a^2 ,  Height = (sqrt3/2) a
    Isosceles right triangle with hypotenuse h: Area = h^2 / 4
 ```
+Symbols: `a, b, c` = the three sides; `s` = semi-perimeter (half of the perimeter); `hyp` = hypotenuse (the side opposite the 90° angle, always the longest side).
+
+**Triangle inequality (তিন বাহু a, b, c):** a triangle exists only if `a + b > c`, `b + c > a` and `c + a > b`. Equivalently `|a - b| < c < a + b`. So 2, 3, 6 cannot make a triangle (2 + 3 < 6).
+
+**Types by sides:** equilateral (all equal, each angle 60°), isosceles (two equal), scalene (none equal).
+**Types by angles:** acute, right, obtuse.
+
 **Example.** Isosceles right triangle, hypotenuse 12 cm. Area = `12^2 / 4 = 36` sq cm.
+Why: legs are `12/sqrt2` each, so area = `1/2 × (12/sqrt2)^2 = 1/2 × 72 = 36`.
+
 **Example.** Right triangle, hypotenuse 10, one side 6 → other side = `sqrt(100-36) = 8`. (The 3-4-5, 5-12-13, 8-15-17, 7-24-25 triples save time.)
+
+**Pythagorean triples to memorise:** 3-4-5, 6-8-10, 5-12-13, 8-15-17, 7-24-25, 9-12-15, 20-21-29. Any multiple of a triple is also a triple.
+
+**Worked example (algebra + Pythagoras).** The hypotenuse is 2 cm more than the longer side; the shorter side is 7 cm less than the longer side. Find the hypotenuse.
+```
+   Let longer side = x.  Hypotenuse = x + 2.  Shorter = x - 7.
+   (x - 7)^2 + x^2 = (x + 2)^2
+   x^2 - 14x + 49 + x^2 = x^2 + 4x + 4
+   x^2 - 18x + 45 = 0  ->  (x - 15)(x - 3) = 0
+   x = 3 gives shorter side -4 (impossible), so x = 15
+   Hypotenuse = 17 cm   (8-15-17 triple ✓)
+```
+**Worked example (ladder).** Foot of ladder 4 m from the wall, top 3 m high → ladder = `sqrt(16 + 9) = 5 m`.
 
 ### Polygons
 ```
    Sum of interior angles of an n-sided polygon = (n - 2) x 180
    Sum of EXTERIOR angles of ANY polygon       = 360   (always!)
    Each interior angle of a regular n-gon      = (n-2)180 / n
+   Each exterior angle of a regular n-gon      = 360 / n
+   Number of diagonals                         = n(n - 3) / 2
 ```
 A hexagon's exterior angles add to **360°** — the number of sides does not matter.
+
+| Polygon | n | Interior sum | Each interior (regular) |
+|---|---|---|---|
+| Triangle | 3 | 180° | 60° |
+| Quadrilateral | 4 | 360° | 90° |
+| Pentagon | 5 | 540° | 108° |
+| Hexagon | 6 | 720° | 120° |
+| Octagon | 8 | 1080° | 135° |
 
 ### Quadrilaterals
 | Shape | Area | Perimeter |
@@ -233,8 +457,34 @@ A hexagon's exterior angles add to **360°** — the number of sides does not ma
 | Rhombus (diagonals d1, d2) | `1/2 x d1 x d2` | `4a` |
 | Trapezium | `1/2 x (sum of parallel sides) x height` | sum of sides |
 
+Extra: diagonal of a square = `a·sqrt2`; diagonal of a rectangle = `sqrt(l^2 + b^2)`; area of a square from its diagonal d = `d^2/2`.
+
 - A **cyclic quadrilateral** has opposite angles adding to **180°**. So if one angle is 80°, the opposite is **100°**.
 - The only **cyclic parallelogram** is a **rectangle** (a square is a special rectangle) — because opposite angles of a parallelogram are equal, and equal angles summing to 180 makes each 90.
+
+**Worked example (square ↔ rectangle).** Square S has perimeter 24 ft; rectangle R (width 4 ft) has the same area. Perimeter of R?
+```
+   Side of S = 24/4 = 6  ->  area = 36
+   Length of R = 36/4 = 9
+   Perimeter of R = 2(9 + 4) = 26 ft
+```
+**Worked example (fraction of an area).** Square area = 3/5 of a rectangle; rectangle length 25 cm, breadth 10 cm less than length (= 15 cm).
+```
+   Rectangle area = 25 × 15 = 375
+   Square area    = 3/5 × 375 = 225  ->  side = 15  ->  perimeter = 60 cm
+```
+(If the breadth is read as plain 10 cm: rectangle 250, square 150, side `sqrt150 = 5sqrt6 ≈ 12.25`, perimeter `20sqrt6 ≈ 49 cm`. Read the wording carefully.)
+
+**Worked example (irregular plot).** Two sides 32 m and 24 m with a right angle between them; the other two sides are 25 m each.
+```
+   Step 1: Split by the diagonal. Diagonal = sqrt(32^2 + 24^2) = sqrt(1600) = 40 m
+   Step 2: Right triangle area = 1/2 × 32 × 24 = 384 m^2
+   Step 3: Other triangle has sides 25, 25, 40 (isosceles).
+           s = (25 + 25 + 40)/2 = 45
+           Area = sqrt(45 × 20 × 20 × 5) = sqrt(90000) = 300 m^2
+           (or: height on base 40 = sqrt(25^2 - 20^2) = 15 -> 1/2 × 40 × 15 = 300)
+   Total = 384 + 300 = 684 m^2
+```
 
 ### Circle
 ```
@@ -242,7 +492,10 @@ A hexagon's exterior angles add to **360°** — the number of sides does not ma
    Area          = pi r^2
    Arc length    = (theta/360) x 2 pi r
    Sector area   = (theta/360) x pi r^2
+   Semicircle perimeter = pi r + 2r
 ```
+Symbols: `r` = radius, `d` = diameter = 2r, `theta` = central angle in degrees, `pi ≈ 22/7 ≈ 3.1416`.
+
 **Example.** Circumference 22 cm → `2 pi r = 22` → `r = 22/(2 x 22/7) = 3.5` → Area = `(22/7)(3.5)^2 = 38.5` sq cm.
 
 **Two circles replaced by one of the same area:**
@@ -252,22 +505,29 @@ A hexagon's exterior angles add to **360°** — the number of sides does not ma
 ```
 This is just Pythagoras in disguise.
 
+Circle facts: the angle in a semicircle is 90°; the angle at the centre is twice the angle at the circumference on the same arc; a tangent is perpendicular to the radius at the point of contact.
+
 ### Percentage change in area — a favourite trap
-If every length is multiplied by `k`, the area is multiplied by `k^2`.
+If every length is multiplied by `k`, the area is multiplied by `k^2` and the volume by `k^3`.
 ```
    Radius increased by 100%  -> r becomes 2r -> area becomes 4x -> increase = 300%
    Side increased by 10%     -> area becomes 1.21x -> increase = 21%
+   Side decreased by 10%     -> area becomes 0.81x -> decrease = 19%
 ```
+Shortcut for x% increase of each side: area change = `2x + x^2/100` %. For 10%: `20 + 1 = 21%`.
 
 ### Solids (quick list)
 ```
-   Cube:     V = a^3            Surface = 6a^2
-   Cuboid:   V = l b h          Surface = 2(lb + bh + hl)
-   Cylinder: V = pi r^2 h       Curved surface = 2 pi r h
-   Cone:     V = 1/3 pi r^2 h   Curved surface = pi r l
+   Cube:     V = a^3            Surface = 6a^2        Diagonal = a sqrt3
+   Cuboid:   V = l b h          Surface = 2(lb + bh + hl)   Diagonal = sqrt(l^2+b^2+h^2)
+   Cylinder: V = pi r^2 h       Curved surface = 2 pi r h   Total = 2 pi r(r + h)
+   Cone:     V = 1/3 pi r^2 h   Curved surface = pi r l     l = sqrt(r^2 + h^2)
    Sphere:   V = 4/3 pi r^3     Surface = 4 pi r^2
+   Hemisphere: V = 2/3 pi r^3   Total surface = 3 pi r^2
    Prism:    V = area of base x height
 ```
+`l` in the cone = slant height. A cone has 1/3 the volume of a cylinder with the same base and height.
+
 **Example.** A prism has a right-triangle base with sides `a` and `2a`, height 10 mm, volume 40 mm³.
 ```
    V = (1/2)(a)(2a)(10) = 10a^2 = 40  ->  a = 2 mm, so the sides are 2 and 4 mm
@@ -283,11 +543,59 @@ flowchart LR
 ```
 Almost every geometry MCQ is one formula plus one of these two checks.
 
+### Figure-based questions (no picture in the paper copy)
+Several written questions say "in the figure". The method is always the same:
+1. Mark every given length and angle on your own sketch.
+2. Look for right angles → Pythagoras.
+3. Split odd shapes into rectangles and triangles; add or subtract areas.
+4. "Area of EBFD = half of ABCD": write both areas in terms of the unknown (e.g. AD = x) and set `area(EBFD) = 1/2 · area(ABCD)`.
+5. "Square on a side of a right triangle": area of square = side², and side² comes straight from Pythagoras.
+
 ### Common mistakes
 - Using the **diameter** where the formula wants the **radius**.
 - Thinking a 10% rise in side gives a 10% rise in area (it gives 21%).
 - Forgetting that exterior angles always total 360°, whatever the polygon.
-- Mixing units — convert everything to one unit first.
+- Mixing units — convert everything to one unit first (1 m = 100 cm, 1 m² = 10,000 cm²).
+- Taking the negative root of a quadratic as a length.
+- Using Pythagoras on a triangle that is not right-angled.
+
+### Common exam traps & quick MCQ facts
+- Exterior angle sum of any polygon = **360°**.
+- 181° = **reflex** angle (প্রবৃদ্ধ কোণ).
+- Cyclic parallelogram = **rectangle**.
+- Opposite angles of a cyclic quadrilateral sum to **180°**.
+- Radius doubled → area ×4 (increase 300%), volume ×8.
+- Isosceles right triangle area = `hyp^2 / 4`.
+- Square: area 400 → side 20 → perimeter 80.
+- Triangle area with base 12 and height 8 = **48**.
+- Circumference 22 → r = 3.5 → area 38.5.
+- A cube, sphere, cylinder, cone, prism are 3-D (ত্রিমাত্রিক); a square or circle is 2-D.
+- In any triangle, the largest side is opposite the largest angle.
+- Diagonals of a rhombus bisect each other at 90°.
+
+### How to answer the previous questions
+- **Hexagon exterior angles (ষড়ভুজ বহিঃস্থ কোণ):** always **360°**.
+- **Two parks of diameter 16 m and 12 m → one park:** radii 8, 6 → `sqrt(64 + 36)` = **10 m**.
+- **Rectangle width 4 = area of square with perimeter 24:** area 36 → length 9 → perimeter **26 ft**.
+- **Square = 3/5 of rectangle (25 × 15):** 225 → side 15 → perimeter **60 cm** (if breadth is plain 10 cm: `20sqrt6 ≈ 49 cm`).
+- **Radius up 100% → area up 300%.**
+- **Triangle with sides a, b, c:** use triangle inequality (`a + b > c`) or Hero's formula `s = (a+b+c)/2`.
+- **181° angle:** **reflex** (প্রবৃদ্ধ কোণ).
+- **ত্রিমাত্রিক বস্তু:** the option with volume (cube, sphere, box, cylinder).
+- **বৃত্তস্থ সামান্তরিক:** **rectangle (আয়তক্ষেত্র)**.
+- **Circle with circumference 22 cm:** **38.5 sq cm**.
+- **Prism with right-triangle base a, 2a, h = 10, V = 40:** **a = 2 mm, b = 4 mm**.
+- **Hypotenuse 2 more than longer side, shorter 7 less:** **17 cm**.
+- **Ladder 4 m from wall, 3 m high:** **5 m**.
+- **Triangle base 12, height 8:** **48 sq inch**.
+- **Square area 400 → perimeter 80 m.**
+- **Hypotenuse 10, one side 6 → 8.**
+- **Plot 32, 24 (right angle), 25, 25:** **684 m²**.
+- **EBFD / PQT-square / longest side "in the figure":** use the figure method above — sketch, Pythagoras, split areas.
+- **Isosceles right triangle with hypotenuse 12:** **36 sq cm**.
+- **Cyclic quadrilateral angle 80° → opposite 100°.**
+- **Square side up 10% → area up 21%.**
+- **Legs 3 and 4 → hypotenuse 5.**
 
 *Source: own knowledge*
 
@@ -325,14 +633,37 @@ Almost every geometry MCQ is one formula plus one of these two checks.
 
 ## Percentage, Profit & Loss (18, 9)
 
+### What this topic is about
+- **Percent (শতকরা)** means "per hundred". `25%` = 25 out of 100 = `25/100` = `0.25` = `1/4`.
+- **Cost price (CP, ক্রয়মূল্য)** = the price at which you buy.
+- **Selling price (SP, বিক্রয়মূল্য)** = the price at which you sell.
+- **Marked price (MP, list / tag price)** = the price written on the tag before any discount.
+- **Profit (লাভ)** happens when SP > CP; **loss (ক্ষতি)** when SP < CP.
+- Real-life analogy: a shopkeeper buys a shirt at Tk 400 (CP), puts a tag of Tk 600 (MP), gives 10% off (discount) and sells at Tk 540 (SP). Profit = 140, profit% = 140/400 × 100 = 35%.
+
+### Fraction ↔ percent table (saves time)
+| Fraction | % | Fraction | % |
+|---|---|---|---|
+| 1/2 | 50% | 1/8 | 12.5% |
+| 1/3 | 33 1/3% | 1/9 | 11 1/9% |
+| 1/4 | 25% | 1/10 | 10% |
+| 1/5 | 20% | 1/12 | 8 1/3% |
+| 1/6 | 16 2/3% | 1/16 | 6.25% |
+| 1/7 | 14 2/7% | 1/20 | 5% |
+
 ### Percentage basics
 ```
    x% of N = (x/100) x N
    What % is a of b ?  = (a/b) x 100
-   Increase from a to b = ((b - a)/a) x 100
+   Increase from a to b = ((b - a)/a) x 100       (always divide by the OLD value a)
+   Decrease from a to b = ((a - b)/a) x 100
 ```
+Symbols: `x` = the percentage, `N` = the base number, `a` = old value, `b` = new value.
+
 **Example.** 3% of 0.07 = `0.03 x 0.07 = 0.0021`.
+**Example.** 1% of 0.025 (০.০২৫ এর শতকরা ১ অংশ) = `0.025/100 = 0.00025`.
 **Example.** 37% of a number minus 37 equals 37 → `0.37x = 74` → `x = 200`.
+**Example (percent of a group).** n students, r% are 12 or younger → older than 12 = `n(100 - r)/100`.
 
 ### The "remaining part" method
 When several percentages are taken away, work with what is **left**.
@@ -345,6 +676,17 @@ When several percentages are taken away, work with what is **left**.
 ```
    Rest = 100 - 70 = 30%  ->  total = 72000 x 100/30 = Tk 2,40,000
 ```
+(The 58% + 12% version is the same: 70% given, 30% = 72,000 → Tk 2,40,000.)
+
+**Chain of "remainders" (multiply the remaining fractions).** Some eggs; 10% rotten; 80% of the rest given away; 36 left.
+```
+   Left fraction = 0.90 x 0.20 = 0.18
+   0.18 x N = 36   ->   N = 200 eggs
+```
+**Tank example.** A tank is 40% full; adding 16 L makes it 4/5 (= 80%) full.
+```
+   80% - 40% = 40% of capacity = 16 L   ->   capacity = 40 L
+```
 
 ### Price rise and consumption cut — the standard formula
 If price rises by `r%` and total spending must stay the same, consumption must fall by:
@@ -356,15 +698,32 @@ If price rises by `r%` and total spending must stay the same, consumption must f
 
 The reverse (price falls by `r%`, consumption can rise): `r/(100 - r) x 100`.
 
+**"Same money, less quantity" → price rise.** Earlier the money bought 7 L of oil, now 5 L.
+```
+   Price ∝ 1/quantity.  Old price per L = M/7, new = M/5
+   Rise = (M/5 - M/7)/(M/7) x 100 = (7 - 5)/5 x 100 = 40%
+```
+Shortcut: rise % = (old qty − new qty) / new qty × 100.
+
 ### Profit and loss
 ```
    Profit  = SP - CP            Loss = CP - SP
    Profit% = (Profit / CP) x 100        (ALWAYS on cost price)
+   Loss%   = (Loss / CP) x 100
    SP = CP x (100 + profit%) / 100
+   SP = CP x (100 - loss%) / 100
    CP = SP x 100 / (100 + profit%)
+   CP = SP x 100 / (100 - loss%)
 ```
 **Example.** A pen sold at Tk 55 gives 10% profit. `CP = 55 x 100/110 = Tk 50`.
+**Example.** A t-shirt sold at Tk 810 with 8% gain → `CP = 810 x 100/108 = Tk 750`.
 **Example.** A radio sold at Tk 1950 at 25% loss. `CP = 1950 x 100/75 = 2600`. For 30% profit, `SP = 2600 x 1.30 = Tk 3380`.
+**Example (change the profit rate).** A lamp sells for $35 at 25% profit. New price for 15% profit?
+```
+   CP = 35 / 1.25 = $28
+   New SP = 28 x 1.15 = $32.20
+```
+**Example (compare profit %).** A: 200 → 250 (25%); B: 150 → 180 (20%). Always divide profit by **each own CP** — the bigger profit in taka is not always the bigger profit %.
 
 ### The "buy x for a taka, sell y for a taka" shortcut
 ```
@@ -379,6 +738,17 @@ The reverse (price falls by `r%`, consumption can rise): `r/(100 - r) x 100`.
 **Example.** Buy 25 lemons for Tk 100, sell 20 for Tk 100.
 ```
    CP of 1 = 4, SP of 1 = 5  ->  profit = 25%
+```
+**Example.** Buy 12 bananas for Tk 100, sell 10 for Tk 120.
+```
+   CP of 1 = 100/12 = 25/3 ,  SP of 1 = 12
+   Profit% = (12 - 25/3)/(25/3) x 100 = (11/3)/(25/3) x 100 = 44%
+```
+**Example ("how many per taka").** Selling 10 lemons per taka gives 30% loss. How many per taka for 40% profit?
+```
+   SP of 10 lemons = 1 = 70% of CP  ->  CP of 10 = 1/0.7
+   Wanted SP of 10 = 1.4 x (1/0.7) = 2 taka  ->  per taka = 10/2 = 5 lemons
+   Shortcut: new count = old count x (100 - loss)/(100 + profit) = 10 x 70/140 = 5
 ```
 
 ### Equal profit% and loss% at two prices
@@ -400,6 +770,23 @@ If the profit% at SP₁ equals the loss% at SP₂, then
    Net change = a + b + (ab/100)          (a, b in %, use minus for a fall)
 ```
 **Example.** +20% then −20% → `20 - 20 - 400/100 = -4%` — a net 4% **loss**, not zero.
+**Example (chain of sellers).** Wholesaler cost = 100 → sells to retailer at 120 (20% profit). Customer pays 80% more than wholesaler's cost = 180. Retailer's profit = `(180 - 120)/120 x 100 = 50%`.
+
+**Two items of equal price, different rises.** Eggs and apples both cost P. Eggs +10%, apples +2%. Extra = `0.10P + 0.02P = 0.12P` on a total of `2P` → **6%** more (simple average of 10 and 2, because the weights are equal).
+
+### Exam / marks problems
+A scored 30% and failed by 15 marks; B scored 40% and got 35 more than the pass mark.
+```
+   Pass mark = 0.30T + 15 = 0.40T - 35
+   0.10T = 50  ->  T = 500 total marks
+   Pass mark = 150 + 15 = 165  ->  pass % = 165/500 x 100 = 33%
+```
+**Season / target problem.** A team won 15, lost 9 (24 games) and these are 16 2/3% (= 1/6) of all games.
+```
+   Total games = 24 x 6 = 144
+   75% wins needed = 108
+   More wins needed = 108 - 15 = 93
+```
 
 ```mermaid
 flowchart LR
@@ -410,10 +797,59 @@ flowchart LR
 ```
 Assuming CP = 100 turns almost every profit–loss word problem into simple arithmetic.
 
+### Shortcuts & tricks
+- Multiply by `1.x` instead of adding a percentage: +25% = ×1.25, −25% = ×0.75.
+- "x% of y = y% of x" — e.g. 4% of 75 = 75% of 4 = 3.
+- If a value goes up by x% and you want back the original, divide (do not subtract x%).
+- In "per taka" questions, convert to price of ONE item first.
+
 ### Common mistakes
 - Taking profit% on the **selling** price. It is always on the **cost** price unless stated otherwise.
 - Adding a 20% rise and a 20% fall and getting 0.
 - In "price up r%, cut consumption", dividing by 100 instead of by (100 + r).
+- Finding CP by subtracting the profit% from SP (810 − 8% ≠ 750 exactly; correct is 810/1.08).
+- Mixing "x% more than A" with "x% of A".
+
+### Common exam traps & quick MCQ facts
+- Price +25% → consumption −20%; price +20% → consumption −16 2/3%.
+- +20% then −20% → net −4%.
+- Equal profit%/loss% at SP₁, SP₂ → CP = average of the two.
+- 20% discount + 20% profit → MP is 50% above CP.
+- 4 for 5 / 5 for 4 → 56.25% profit.
+- Percentage change is always on the **original** value.
+- 1% of a number = number ÷ 100.
+- A loss of 25% means SP = 75% of CP.
+- Two equal-priced items rising a% and b% → total rises (a + b)/2 %.
+- "16 2/3%" = 1/6; "33 1/3%" = 1/3; "12.5%" = 1/8.
+
+### How to answer the previous questions
+- **Eggs +10%, apples +2%, same price:** **6%** more (or 0.12P in money).
+- **n students, r% ≤ 12 years → older:** `n(100 - r)/100`.
+- **Spends 30+20+10%, Tk 12,000 left:** **Tk 30,000**.
+- **37% of a number − 37 = 37:** **200**.
+- **Eggs: 10% rotten, 80% of rest given, 36 left:** **200 eggs**.
+- **৪ টাকায় ৫টি কিনে ৫ টাকায় ৪টি বিক্রি:** **56.25%** profit.
+- **তেলের দাম ২৫% বৃদ্ধি → ব্যবহার কমাতে হবে:** **20%**.
+- **Tank 40% → 4/5 after 16 L:** **40 L**.
+- **১০০ টাকায় ১২টি কিনে ১২০ টাকায় ১০টি বিক্রি:** **44%** profit.
+- **Radio Tk 1950 at 25% loss → for 30% profit:** **Tk 3380**.
+- **10 lemons/taka at 30% loss → for 40% profit:** **5 lemons per taka**.
+- **Lamp $35 at 25% → at 15%:** **$32.20**.
+- **Products A, B, C — max profit %:** A = 25%, B = 20%, C (1000 → 110) is a heavy loss (if 1100 was meant, 10%). **A** is the answer.
+- **Wholesaler 20%, customer pays 80% over wholesaler cost:** retailer profit **50%**.
+- **T-shirt Tk 810 with 8% gain:** **Tk 750**.
+- **20% profit after 20% discount → marked up:** **50%**.
+- **Pen Tk 55 at 10% profit:** **Tk 50**.
+- **3% of 0.07:** **0.0021**.
+- **১০০ টাকায় ২৫টি কিনে ১০০ টাকায় ২০টি বিক্রি:** **25%** profit.
+- **২৫% স্ত্রী, ৪৫% ছেলে, বাকি ৭২০০০:** **Tk 2,40,000**.
+- **A 30% failed by 15, B 40% passed by 35:** pass mark 165 of 500 → **33%**.
+- **Basketball 15 won, 9 lost = 16 2/3% of season:** **93 more wins**.
+- **Profit% at 1920 = loss% at 1280, sell for 25% profit:** **Tk 2000**.
+- **৭ লিটারের টাকায় এখন ৫ লিটার:** price up **40%**.
+- **০.০২৫ এর শতকরা ১ অংশ:** **0.00025**.
+- **চিনির দাম ২০% বৃদ্ধি:** cut **16 2/3%**.
+- **স্ত্রীকে ৫৮%, ছেলেকে ১২%, বাকি ৭২০০০:** **Tk 2,40,000**.
 
 *Source: own knowledge*
 
@@ -450,15 +886,32 @@ Assuming CP = 100 turns almost every profit–loss word problem into simple arit
 
 ## Set Theory & Venn Diagrams (9, 7)
 
+### What this topic is about
+- A **set (সেট)** is a group of clearly defined, different objects. "Vowels of English" is a set; "good students" is not (not well-defined).
+- Objects inside a set are called **elements** or **members**. `3 ∈ A` means 3 belongs to A.
+- A **Venn diagram** draws each set as a circle inside a rectangle (the universal set). Overlaps show common elements.
+- Real-life analogy: two WhatsApp groups. Some people are in both groups (intersection). Counting everyone without counting the common people twice is exactly the union formula.
+
+### Ways to write a set
+| Form | Example |
+|---|---|
+| Roster / tabular | `A = {2, 4, 6, 8}` |
+| Set-builder | `A = {x : x is even, 0 < x < 10}` |
+
 ### Basic terms
 - **Set** — a well-defined collection of distinct objects. `A = {1, 2, 3}`.
+- **Empty (null) set** `∅` or `{}` — has no element. `n(∅) = 0`. Note `{0}` is NOT empty (it has one element, 0).
+- **Singleton set** — exactly one element, e.g. `{5}`.
+- **Finite / infinite set** — countable end vs. no end (`{1, 2, 3, ...}` is infinite).
+- **Equal sets** — same elements (`{1,2} = {2,1}`); **equivalent sets** — same number of elements.
 - **Subset** `A ⊆ B` — every element of A is in B.
 - **Proper subset** `A ⊂ B` — A is a subset of B but A ≠ B.
 - **Power set** `P(A)` — the set of **all** subsets of A, including `∅` and A itself. If `n(A) = n`, then `n(P(A)) = 2^n`, and the number of **proper** subsets is `2^n − 1`.
 - **Disjoint sets** — two sets whose **intersection** is the empty set.
 - **Universal set** `U` — everything under discussion. **Complement** `A'` = `U − A`.
+- The empty set is a subset of every set; every set is a subset of itself.
 
-**Example.** `A = {1,2,3}` → `P(A)` has `2^3 = 8` members: `{}, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}`.
+**Example.** `A = {1,2,3}` → `P(A)` has `2^3 = 8` members: `{}, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}`. Proper subsets = 7.
 
 ### Operations
 ```
@@ -466,18 +919,32 @@ Assuming CP = 100 turns almost every profit–loss word problem into simple arit
    A n B  (intersection)  : in both
    A - B  (difference)    : in A but not in B
    A' = U - A             : not in A
+   A Δ B (symmetric diff) : (A - B) U (B - A)   -> in exactly one of them
+   A x B (Cartesian)      : all ordered pairs (a, b);  n(A x B) = n(A) · n(B)
 ```
-**Example.** `A = {1,2,3}`, `B = {1,2,5}` → `A − B = {3}`.
+**Example.** `A = {1,2,3}`, `B = {1,2,5}` → `A − B = {3}`, `B − A = {5}`, `A ∪ B = {1,2,3,5}`, `A ∩ B = {1,2}`.
+
+```mermaid
+flowchart TB
+    U["Universal set U"] --> O1["Only A = n(A) - n(AnB)"]
+    U --> O2["Both = n(AnB)"]
+    U --> O3["Only B = n(B) - n(AnB)"]
+    U --> O4["Neither = Total - n(AUB)"]
+```
+A two-set Venn diagram has exactly these four regions; every two-set question asks for one of them.
 
 ### The counting formulas — the heart of exam questions
 ```
    Two sets:
      n(A U B) = n(A) + n(B) - n(A n B)
      Neither  = Total - n(A U B)
+     Only A   = n(A) - n(A n B)
+     Exactly one = n(A) + n(B) - 2 n(A n B)
 
    Three sets:
      n(AUBUC) = n(A)+n(B)+n(C) - n(AnB) - n(BnC) - n(CnA) + n(AnBnC)
 ```
+Symbols: `n(X)` = number of elements in X.
 
 **Example.** `n(A) = 20`, `n(B) = 30`, `n(A∪B) = 40`. Then
 ```
@@ -496,22 +963,43 @@ Assuming CP = 100 turns almost every profit–loss word problem into simple arit
 ```
    At least one = 12 + 8 - 6 = 14   ->   neither = 24 - 14 = 10
 ```
+**Example ("neither" given, find "both").** 15 people; 7 Spanish, 8 French, 3 neither.
+```
+   Speak at least one = 15 - 3 = 12
+   Both = 7 + 8 - 12 = 3   ->   fraction = 3/15 = 1/5
+```
+Same idea: 10 families, 6 dogs, 4 cats, 2 neither → `6 + 4 - 8 = 2` have both.
+
+**Example (everybody in at least one group).** 36 people, 20 play chess, 28 play poker → both = `20 + 28 - 36 = 12`.
+
+**Three-set example.** In 100 students: 50 like A, 40 B, 30 C; 15 A&B, 10 B&C, 12 C&A, 5 all three.
+```
+   n(AUBUC) = 50 + 40 + 30 - 15 - 10 - 12 + 5 = 88   ->  neither = 12
+```
 
 ### Building sets from the three pieces
 `A − B`, `B − A` and `A ∩ B` together describe everything.
 ```
    A = (A - B) U (A n B)
    B = (B - A) U (A n B)
+   A U B = (A - B) U (A n B) U (B - A)
 ```
 **Example.** `A−B = {1,5,7,8}`, `B−A = {2,10}`, `A∩B = {3,6,9}`.
 ```
    A = {1,3,5,6,7,8,9}      B = {2,3,6,9,10}
+```
+**Example (union given).** `X ∪ Y = {1,2,3,5,6,8,9,10}`, `X ∩ Y = {1,5}`, `Y − X = {2,6,9,10}`.
+```
+   Y     = (Y - X) U (X n Y) = {1,2,5,6,9,10}
+   X - Y = (X U Y) - Y       = {3,8}
+   X     = (X - Y) U (X n Y) = {1,3,5,8}
 ```
 
 ### Maximum and minimum of a union
 ```
    n(A U B) is MAXIMUM when the sets are disjoint   -> n(A) + n(B)
    n(A U B) is MINIMUM when the smaller sits inside -> max(n(A), n(B))
+   n(A n B) is MAXIMUM -> min(n(A), n(B));  MINIMUM -> 0 (or n(A)+n(B)-Total)
 ```
 **Example.** `n(A) = 4`, `n(B) = 8` → minimum 8, maximum 12.
 
@@ -520,19 +1008,46 @@ Assuming CP = 100 turns almost every profit–loss word problem into simple arit
 ```
    by 3      : floor(100/3)  = 33
    by 4      : floor(100/4)  = 25
-   by 12     : floor(100/12) =  8
+   by 12     : floor(100/12) =  8      (12 = LCM of 3 and 4)
    by 3 or 4 : 33 + 25 - 8   = 50
    neither   : 100 - 50      = 50
 ```
+Use the **LCM** for "divisible by both" (for 4 and 6 use 12, not 24).
 
 ### Set laws
 ```
    Commutative : A U B = B U A
    Associative : (A U B) U C = A U (B U C)
    Distributive: A U (B n C) = (A U B) n (A U C)
+                 A n (B U C) = (A n B) U (A n C)
    De Morgan   : (A U B)' = A' n B'     (A n B)' = A' U B'
+   Identity    : A U ∅ = A,  A n U = A
+   Complement  : A U A' = U,  A n A' = ∅,  (A')' = A
+   Idempotent  : A U A = A,  A n A = A
 ```
 A **membership table** proves these: make a column for each region, write 1 if the element belongs, and check both sides give the same column.
+
+### Membership table — fully worked
+Question (BPSC): prove with a membership table that `A ∪ (B ∩ C)` and `(C̄ ∪ B̄) ∩ Ā` are related. By De Morgan, the right side equals `(A ∪ (B ∩ C))'`, i.e. the **complement** of the left side. (The printed question likely lost a bar over the left side (verify): the true identity is `complement of [A ∪ (B ∩ C)] = (C̄ ∪ B̄) ∩ Ā`.)
+
+| A | B | C | B∩C | A∪(B∩C) | Ā | B̄∪C̄ | (C̄∪B̄)∩Ā |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 1 | 1 | 1 | 0 | 0 |
+| 0 | 1 | 0 | 0 | 0 | 1 | 1 | 1 |
+| 0 | 0 | 1 | 0 | 0 | 1 | 1 | 1 |
+| 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 |
+
+The last column is exactly the opposite (1 ↔ 0) of the `A∪(B∩C)` column in every row, so `(C̄ ∪ B̄) ∩ Ā = (A ∪ (B ∩ C))'`. Hence proved.
+
+Steps to make any membership table:
+1. List all `2^k` rows of 0/1 for k sets (3 sets → 8 rows).
+2. Add one column per sub-expression, inner brackets first.
+3. Union = 1 if either is 1; intersection = 1 only if both are 1; complement flips.
+4. Compare the two final columns.
 
 ```mermaid
 flowchart LR
@@ -547,6 +1062,38 @@ Nearly every set question in these papers is this one chain, in some order.
 - Forgetting to subtract the intersection, so the overlap is counted twice.
 - Reading "both" as "only one of them".
 - Confusing "neither" (outside the union) with "only A" (`n(A) − n(A∩B)`).
+- Writing `{∅}` as empty — it has one element (∅ itself).
+- Using the product instead of the LCM for "divisible by both".
+- Forgetting the "+ n(A∩B∩C)" term in the three-set formula.
+
+### Common exam traps & quick MCQ facts
+- Disjoint sets → **intersection** is empty.
+- `n(P(A)) = 2^n`; proper subsets = `2^n − 1`; non-empty proper subsets = `2^n − 2`.
+- `∅` is a subset of every set.
+- `A − B ≠ B − A` (difference is not commutative).
+- `n(A ∪ B)` min = larger set's size, max = sum of sizes.
+- De Morgan: complement of union = intersection of complements.
+- Percentages work exactly like counts (take total = 100).
+- `n(A × B) = n(A) × n(B)`.
+- Symmetric difference `A Δ B` = union minus intersection.
+- Numbers 1-100 divisible by neither 3 nor 4 = 50.
+
+### How to answer the previous questions
+- **24 students, 1/2 higher math, 1/3 physics, 1/4 both → neither:** `24 - (12 + 8 - 6)` = **10**.
+- **৫২% বাংলায়, ৪২% ইংরেজিতে ফেল, ১৭% উভয়ে → উভয়ে পাস:** **23%**.
+- **Disjoint if their ___ is empty:** **intersection**.
+- **100 students, 90 Bangla, 85 Maths, 80 both:** **5 failed both** (80 passed both).
+- **15 people, 7 Spanish, 8 French, 3 neither → both fraction:** **1/5**.
+- **36 people, 20 chess, 28 poker → both:** **12**.
+- **A = {1,2,3}, B = {1,2,5}, A − B:** **{3}**.
+- **n(A) = 4, n(B) = 8 → min, max of A∪B:** **8 and 12**.
+- **n(A) = 20, n(B) = 30, n(A∪B) = 40 → n(A∩B):** **10**.
+- **72%, 40%, both 30%:** neither **18%**.
+- **X∪Y, X∩Y, Y−X given:** **X = {1,3,5,8}, Y = {1,2,5,6,9,10}**.
+- **১ থেকে ১০০ — ৩ ও ৪ দ্বারা বিভাজ্য নয়:** **50**.
+- **Set, power set, proper set + membership table:** give the three definitions (above), then draw the 8-row table and show the two columns are complements (De Morgan).
+- **A−B, B−A, A∩B given → A, B:** **A = {1,3,5,6,7,8,9}, B = {2,3,6,9,10}**.
+- **10 families, 6 dogs, 4 cats, 2 neither → both:** **2**.
 
 *Source: own knowledge*
 
