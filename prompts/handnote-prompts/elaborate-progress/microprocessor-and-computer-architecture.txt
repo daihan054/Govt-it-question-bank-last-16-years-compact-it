@@ -1,1 +1,5 @@
 # microprocessor-and-computer-architecture — 27 topics. One line per finished topic: done <topic#> <heading>
+done 1 Memory Hierarchy (RAM, ROM & Virtual Memory) (26, 26)
+done 2 CPU Architecture, ALU, Control Unit & Registers (11, 11)
+done 3 Secondary Storage (HDD, SSD & Optical Media) (12, 10)
+done 4 RAID Architecture & Storage (5, 15)

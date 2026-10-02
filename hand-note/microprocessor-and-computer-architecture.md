@@ -41,31 +41,74 @@ Source: `all-previous-year-answer/written-answers/microprocessor-and-computer-ar
 
 The **memory hierarchy** is how a computer arranges its different kinds of memory in layers, so that the CPU almost always finds what it needs in a fast, nearby layer instead of a slow, distant one. The idea rests on **locality of reference** — a program tends to reuse the same data and the same nearby addresses again and again, so keeping recently used data close to the CPU pays off.
 
+**Real-life analogy:** think of a student studying. The pen in your hand is a *register*, the book open on your desk is the *cache*, the bookshelf in your room is *RAM*, and the city library is the *hard disk*. You keep what you need right now close to you; you go to the library only when you must.
+
+### What is computer memory? (definition first)
+
+- **Memory** is any device that stores data or instructions, temporarily or permanently, so the CPU can use them.
+- **Memory organization** means how these memories are arranged (hierarchy), connected (buses) and addressed (each byte has an address).
+- **Functions of memory:** (1) store the program being run, (2) store input data and intermediate results, (3) store final output until it is saved or shown, (4) keep the OS and firmware so the computer can boot.
+
+### Why a hierarchy at all?
+
+- No single memory is fast, big **and** cheap at the same time.
+- Fast memory (registers, cache) is tiny and costly; big memory (disk, tape) is cheap but slow.
+- So we combine them: a little fast memory on top, lots of cheap memory below. Thanks to locality, most accesses still hit the fast layers.
+- **Two kinds of locality:**
+  - **Temporal locality** — a word used now will likely be used again soon (loop variable).
+  - **Spatial locality** — words near a used word will likely be used soon (array elements).
+
 ### Levels, fastest to slowest
 
 ```
 Registers  ->  Cache (L1/L2/L3)  ->  Main memory (RAM)  ->  Secondary storage (SSD/HDD)  ->  Tape/optical (backup)
 ```
 
-- **Registers** sit inside the CPU itself — the fastest, smallest and most expensive storage, usually 16 to 64 bits each.
-- **Cache memory** is a small block of very fast memory between the CPU and RAM, holding copies of frequently used data.
-- **Main memory (RAM)** holds the programs and data currently running — much bigger than cache, but slower.
+- **Registers** sit inside the CPU itself — the fastest, smallest and most expensive storage, usually 16 to 64 bits each. ALU operands and results of arithmetic/logic operations are held here while the operation runs.
+- **Cache memory** is a small block of very fast memory (built from SRAM) between the CPU and RAM, holding copies of frequently used data. Levels: L1 (inside each core, smallest/fastest), L2, L3 (shared, biggest/slowest cache).
+- **Main memory (RAM)** holds the programs and data currently running — much bigger than cache, but slower. It is the **primary memory**.
 - **Secondary storage** (HDD, SSD) keeps everything permanently, even with the power off, but is far slower to reach.
-- **Tertiary/backup storage** (magnetic tape, optical disc) is the slowest and cheapest, used mainly for archiving.
+- **Tertiary/backup storage** (magnetic tape, optical disc) is the slowest and cheapest, used mainly for archiving. Magnetic tape is a **sequential-access** device used as **backup storage**.
 
 As you go down this list: capacity goes up, speed goes down, and cost per byte goes down.
 
-| Level | Speed | Typical size | Volatile? |
-|---|---|---|---|
-| Register | Fastest (~1 cycle) | Bytes | Yes |
-| Cache | Very fast | KB–MB | Yes |
-| Main memory (RAM) | Fast | GB | Yes |
-| Secondary storage | Slow | TB | No |
-| Tape/optical | Slowest | TB+ | No |
+| Level | Speed | Typical size | Volatile? | Built from |
+|---|---|---|---|---|
+| Register | Fastest (~1 cycle) | Bytes | Yes | Flip-flops inside CPU |
+| Cache | Very fast | KB–MB | Yes | SRAM |
+| Main memory (RAM) | Fast | GB | Yes | DRAM |
+| Secondary storage | Slow | TB | No | Magnetic platters / NAND flash |
+| Tape/optical | Slowest | TB+ | No | Magnetic tape, CD/DVD/Blu-ray |
+
+GfG summary of the trend (top → bottom of the pyramid):
+
+| Characteristic | Trend going down |
+|---|---|
+| Capacity | Increases |
+| Access time | Increases (slower) |
+| Cost per bit | Decreases |
+| Performance | Decreases |
+
+### Internal (primary) vs external (secondary) memory
+
+GfG splits the hierarchy into two groups:
+
+- **Internal / primary memory** — directly accessible by the processor: CPU registers, cache, main memory (RAM and ROM).
+- **External / secondary memory** — accessed through an I/O module: magnetic disk, optical disk, magnetic tape, SSD.
+
+| Point | Primary memory | Secondary memory |
+|---|---|---|
+| Access by CPU | Direct | Through I/O controller (data first loaded to RAM) |
+| Speed | Fast | Slow |
+| Volatility | RAM volatile (ROM non-volatile) | Non-volatile |
+| Capacity | Small (GB) | Large (TB) |
+| Cost per bit | High | Low |
+| Examples | RAM, ROM, cache, registers | HDD, SSD, CD/DVD, pen drive, tape |
+| Also called | Main / internal memory | Auxiliary / backup / external storage |
 
 ### RAM (Random Access Memory)
 
-RAM is the computer's temporary working memory. Data can be read, written and erased any number of times, but everything disappears the moment power is cut — it is **volatile**.
+RAM is the computer's temporary working memory. Data can be read, written and erased any number of times, but everything disappears the moment power is cut — it is **volatile**. "Random access" means the CPU can reach any address directly, in the same time, without reading the earlier addresses first.
 
 ```
 SRAM (Static RAM)              DRAM (Dynamic RAM)
@@ -74,6 +117,51 @@ Fast, no refresh needed        Needs refreshing thousands of times/sec
 Expensive, low density         Cheaper, higher density
 Used for CPU cache             Used for main memory
 ```
+
+**How SRAM works:** two cross-coupled inverters form a latch (a flip-flop, usually 6 transistors). Access transistors controlled by the *word line* connect it to the bit lines. While power is on, the latch holds its value — no refresh.
+
+**How DRAM works:** one transistor + one capacitor per bit. A charged capacitor = 1, empty = 0. The charge slowly **leaks**, so a refresh circuit must re-read and re-write every row periodically. That is why DRAM is "dynamic".
+
+| Feature | SRAM | DRAM |
+|---|---|---|
+| Storage element | Flip-flop (group of ~6 transistors) | 1 transistor + 1 capacitor |
+| Refresh | Not needed | Needed periodically |
+| Speed (access time) | Faster (lower access time) | Slower |
+| Cell design | Complex | Simple |
+| Chip area per bit | More | Less |
+| Density / capacity | Low (MB) | High (GB) |
+| Cost per bit | Higher | Lower |
+| Power use | Higher (GfG) | Lower (GfG) |
+| Temperature tolerance | Better | Limited |
+| Used as | CPU cache | Main memory |
+
+**DRAM variants (GfG):**
+
+1. **Asynchronous DRAM (ADRAM)** — timing controlled by a memory controller, not tied to the CPU clock.
+2. **Synchronous DRAM (SDRAM)** — access synchronized with the CPU clock.
+3. **DDR SDRAM** (Double Data Rate) — transfers data on **both** rising and falling clock edges, so double the rate of SDRAM. Generations: DDR, DDR2, DDR3, DDR4, DDR5.
+4. **Rambus DRAM (RDRAM)** — high transfer over a narrow bus with fast signal timing.
+5. **Cache DRAM (CDRAM)** — DRAM with a small on-chip SRAM cache as a buffer.
+
+- **LPDDR = Low-Power Double Data Rate** SDRAM — a DDR version with lower voltage, used in mobiles and laptops (not from GfG).
+
+### Memory modules: SIMM vs DIMM, dual channel
+
+RAM chips are mounted on a small board called a **module** that plugs into the motherboard.
+
+| Aspect | SIMM (Single In-line Memory Module) | DIMM (Dual In-line Memory Module) |
+|---|---|---|
+| Pins | Pins on both sides are connected (act as one row) | Pins on each side are independent |
+| Data channel | 32-bit | 64-bit |
+| Voltage | 5 V | 3.3 V |
+| Common pin count | 30 / 72 pins | 168, 184, 240 pins |
+| Capacity | 4 MB – 64 MB | 32 MB – 1 GB (old figures, GfG) |
+| Installation | Must be installed in pairs (banks) | Can be installed one at a time |
+| Notches | One | Two |
+| Era | 486 and early Pentium | Modern PCs |
+
+- **Dual channel RAM:** the memory controller talks to two DIMMs over two independent 64-bit channels at the same time, so the effective bus width becomes 128 bits and bandwidth roughly doubles. Triple- and quad-channel also exist. Install identical sticks in matching coloured slots to enable it.
+- **SO-DIMM** (Small Outline DIMM) is the smaller laptop version (not from GfG).
 
 ### ROM (Read Only Memory)
 
@@ -87,13 +175,49 @@ EEPROM   : erasable electrically, block by block
 Flash    : an EEPROM variant erased in large blocks — used in SSDs, USB drives
 ```
 
+| Type | Full form | Who programs | How erased | Reprogrammable? |
+|---|---|---|---|---|
+| MROM | Mask ROM | Manufacturer (during fabrication) | Cannot | No |
+| PROM | Programmable ROM | User, once (fuses burnt) | Cannot | No (one-time, OTP) |
+| EPROM | Erasable Programmable ROM | User | UV light, whole chip, chip removed | Yes |
+| EEPROM / E²PROM | Electrically Erasable Programmable ROM | User | Electrically, byte-by-byte, in the circuit | Yes (~10,000+ times) |
+| Flash | (EEPROM family) | User | Electrically, in blocks | Yes |
+
+- **Not reprogrammable:** Mask ROM and PROM.
+- EPROM erases the **entire chip** at once; EEPROM can erase a **single byte**.
+
 | Point | RAM | ROM |
 |---|---|---|
+| Full form | Random Access Memory | Read Only Memory |
 | Volatility | Volatile | Non-volatile |
 | Read/write | Both | Mostly read only |
 | Speed | Faster | Slower |
+| Capacity | Larger (GB) | Small (MB) |
 | Used for | Running programs and data | Firmware/BIOS, permanent instructions |
+| Types | SRAM, DRAM | MROM, PROM, EPROM, EEPROM |
 | Cost per bit | Higher | Lower |
+
+### Cache vs Flash memory (BUET favourite)
+
+| Point | Cache memory | Flash memory |
+|---|---|---|
+| Volatility | Volatile | Non-volatile |
+| Technology | SRAM | NAND/NOR floating-gate cells (EEPROM family) |
+| Location | Inside / next to CPU | SSD, USB pen drive, memory card, phone storage |
+| Speed | Extremely fast (ns) | Much slower than cache and RAM |
+| Size | KB–MB | GB–TB |
+| Cost per bit | Very high | Low |
+| Purpose | Reduce CPU access time for frequently used data | Long-term, portable storage |
+
+### RAM vs Cache (GfG)
+
+| Feature | RAM | Cache |
+|---|---|---|
+| Size | Larger | Smaller |
+| Speed | Slower | Faster |
+| Cost | Cheaper | More expensive |
+| Access order | Read after cache misses | Checked first |
+| Types | SRAM, DRAM | L1, L2, L3 |
 
 ### Virtual memory
 
@@ -109,6 +233,62 @@ Segmentation  : memory is split into variable-size SEGMENTS (code, data, stack),
 - Advantages: a program need not fit entirely in RAM; unused parts are simply left on disk; it avoids external fragmentation and simplifies memory management for the OS.
 - Disadvantages: swapping data between RAM and disk is slow (**thrashing** happens when this swapping dominates); a crash mid-swap risks losing data.
 
+### MAR and MBR (registers that talk to memory)
+
+- **MAR (Memory Address Register)** holds the **address** of the memory location to be read or written. It drives the address bus.
+- **MBR / MDR (Memory Buffer / Data Register)** holds the **data** just read from memory or about to be written. It connects to the data bus.
+- Read: CPU puts address in MAR → control unit sends READ → word comes into MBR.
+- Write: address in MAR, data in MBR → control sends WRITE → word stored.
+
+### Access time, transfer time and addressable memory (formulas)
+
+- **Access time** = time from giving an address (request) until data is available. For disks: access time = seek time + rotational latency.
+- **Transfer time** = time to actually move the data once found = data size ÷ transfer rate.
+- **Total time** = access time + transfer time.
+- **Maximum addressable memory** = 2^n locations, where n = number of address bits (address bus width). With byte addressing, size = 2^n bytes.
+
+**Worked example 1 — 32-bit system:** n = 32 → 2^32 = 4,294,967,296 bytes = **4 GB**. That is why a 32-bit OS cannot use more than 4 GB of RAM. A 64-bit system can in theory address 2^64 bytes = 16 EB (exabytes).
+
+**Worked example 2 — 8085:** 16 address lines → 2^16 = 65,536 = **64 KB**. 8086: 20 address lines → 2^20 = **1 MB**.
+
+**Worked example 3 — average access time with cache:** hit ratio h = 0.9, cache time Tc = 10 ns, main memory time Tm = 100 ns.
+- T_avg = h × Tc + (1 − h) × (Tc + Tm) = 0.9×10 + 0.1×110 = 9 + 11 = **20 ns**.
+- If hit ratio falls to 0.8: 0.8×10 + 0.2×110 = 8 + 22 = 30 ns. So **more cache misses (lower hit ratio) increase average memory access time**.
+
+**Worked example 4 — transfer time:** move a 4 MB file at 100 MB/s → transfer time = 4/100 = 0.04 s = 40 ms. If access time is 10 ms, total = 50 ms.
+
+### Ordering by speed (data transfer rate)
+
+```
+Register > Cache > RAM > SSD > Flash (pen) drive > Magnetic HDD > DVD/CD > Magnetic tape
+```
+
+- Fastest memory that holds information: **register**.
+- Fastest *mode* of memory access: **random access** (vs sequential / direct access) — RAM style.
+- Data of arithmetic and logical operations during work: kept in **registers** (accumulator / general purpose registers).
+
+### Classification of memory (factors)
+
+Memory can be classified by:
+
+| Factor | Classes |
+|---|---|
+| Location | Internal (CPU registers, cache, main) / External (disk, tape) |
+| Volatility | Volatile (RAM, cache) / Non-volatile (ROM, HDD, SSD, flash) |
+| Access method | Random (RAM), Sequential (tape), Direct (disk), Associative (cache/TLB) |
+| Technology | Semiconductor (RAM, ROM, flash, SSD), Magnetic (HDD, floppy, tape), Optical (CD, DVD, Blu-ray) |
+| Writability | Read/write (RAM) / Read-only (ROM) |
+| Capacity & unit | Bit, byte, word, KB, MB, GB… |
+
+**Device classification example:** Semiconductor = RAM, ROM. Optical = CD, DVD. Magnetic = floppy disk, hard disk.
+
+### Why adding RAM makes a PC faster
+
+- More programs and data fit in RAM, so the OS swaps less to the slow disk (less paging / thrashing).
+- The CPU waits less for data. Note: RAM size does **not** change the CPU clock itself.
+- **Symptoms of a RAM problem:** random reboots, blue screen (BSOD), beeps at POST, programs freezing, files getting corrupted, computer not showing full RAM.
+- **Factors affecting processing speed:** clock speed, number of cores, cache size, RAM size/speed, bus width, word size. (Things like monitor size or keyboard type do **not** affect it.)
+
 ```mermaid
 flowchart TD
     A[CPU Registers] --> B[Cache L1/L2/L3]
@@ -118,7 +298,53 @@ flowchart TD
 ```
 As the diagram shows, data drifts down this ladder when it is not needed soon, and is pulled back up whenever the CPU asks for it again.
 
-*Source (GfG): Memory Hierarchy Design and Its Characteristics, RAM vs ROM, Virtual Memory in Operating System — https://www.geeksforgeeks.org/computer-organization-architecture/memory-hierarchy-design-and-its-characteristics/, https://www.geeksforgeeks.org/computer-science-fundamentals/difference-between-ram-and-rom/, https://www.geeksforgeeks.org/operating-systems/virtual-memory-in-operating-system/*
+### Advantages and disadvantages of a memory hierarchy (GfG)
+
+- **Advantages:** better performance (hot data in fast memory), cost efficiency, optimized resource use, efficient data management.
+- **Disadvantages:** complex design, fast parts are costly, latency when data must come from slow storage, extra management overhead.
+
+### Common exam traps & quick MCQ facts
+
+- Fastest memory: **register**. Slowest: **magnetic tape**.
+- Memory that needs refreshing: **DRAM**. Memory using **flip-flops**: **SRAM** (and registers).
+- Cache memory is made of **SRAM**; main memory is **DRAM**.
+- DRAM = Dynamic RAM; SRAM = Static RAM; EEPROM = Electrically Erasable Programmable ROM.
+- LPDDR = Low-Power Double Data Rate (mobile RAM).
+- Primary memory = main memory = **RAM** (ROM is also primary/internal). Hard disk is **not** primary.
+- Holds data permanently: **secondary storage** (hard disk) / ROM.
+- Not non-volatile: SRAM, DRAM, cache. Non-volatile: ROM, HDD, SSD, flash.
+- Not reprogrammable: **Mask ROM / PROM**.
+- RAM is volatile, so it is unfit for permanent storage (answer to the BTRC Bengali MCQ).
+- SSD stores data on instantly accessible **flash memory chips (NAND)**; it has no moving parts, so it survives shock/vibration better than HDD.
+- 32-bit address → max **4 GB** memory.
+- Magnetic tape = **sequential access**, backup storage.
+- Lower cache hit ratio (more misses) → higher average access time.
+- "Which is not memory?" — e.g., ALU / CPU / monitor is not a form of memory.
+- DIMM = 64-bit, SIMM = 32-bit data path.
+
+### How to answer the previous questions
+
+- **Order by speed (highest → lowest):** Register > Cache > RAM > (SSD > Flash drive) > HDD > DVD > Magnetic tape. Draw the pyramid.
+- **Why more RAM improves performance:** fewer page swaps to disk; more apps stay in fast memory.
+- **Which isn't memory / internal memory / primary memory / main memory:** use the internal vs external table; main memory = RAM.
+- **Fastest memory / fastest access mode / data during ALU operation:** register; random access; registers.
+- **What increases average access time with cache:** more misses / lower hit ratio (use the T_avg formula).
+- **Non-volatile vs volatile, reprogrammable, refreshing, flip-flop:** use the RAM/ROM type tables (DRAM refresh; SRAM flip-flop; Mask ROM/PROM not reprogrammable).
+- **SSD durable / SSD stores on ___ / LPDDR:** no moving parts; flash memory chips; Low-Power DDR.
+- **RAM issue symptoms:** random restart, BSOD, POST beeps, freezing.
+- **Compare RAM, ROM, cache, secondary storage / register vs cache vs main vs secondary:** one table with speed, size, volatility, cost, usage.
+- **SRAM vs DRAM, cache vs flash:** use the two comparison tables (6–8 rows each).
+- **DRAM / EEPROM full forms:** Dynamic RAM; Electrically Erasable Programmable ROM.
+- **Memory definition, classification, functions, factors:** definition section + classification table + list of functions.
+- **Dual channel RAM, SIMM vs DIMM:** dual channel section + SIMM/DIMM table.
+- **Primary vs secondary memory with examples:** primary vs secondary table.
+- **Arrange by data transfer rate (Flash, SSD, Cache, DVD, RAM, HDD):** Cache > RAM > SSD > Flash drive > HDD > DVD.
+- **Semiconductor / optical / magnetic:** RAM, ROM = semiconductor; CD, DVD = optical; floppy, hard disk = magnetic.
+- **32-bit max memory:** 2^32 bytes = 4 GB (show the working).
+- **Access time vs transfer time:** definitions + example 4.
+- **MAR and MBR:** MAR holds address, MBR holds data.
+
+*Source (GfG): Memory Hierarchy Design and Its Characteristics, RAM vs ROM, Virtual Memory in Operating System, SRAM vs DRAM, Different Types of RAM, Different Types of ROM, SIMM vs DIMM, RAM vs Cache — https://www.geeksforgeeks.org/computer-organization-architecture/memory-hierarchy-design-and-its-characteristics/, https://www.geeksforgeeks.org/computer-science-fundamentals/difference-between-ram-and-rom/, https://www.geeksforgeeks.org/operating-systems/virtual-memory-in-operating-system/, https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-sram-and-dram/, https://www.geeksforgeeks.org/computer-organization-architecture/different-types-ram-random-access-memory/, https://www.geeksforgeeks.org/computer-organization-architecture/different-types-of-rom/, https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-simm-and-dimm/, https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-ram-and-cache/*
 
 **Previous MCQ questions:**
 - **Considering computer memory speed, which one is correct order from highest to lowest?** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*
@@ -180,6 +406,18 @@ As the diagram shows, data drifts down this ladder when it is not needed soon, a
 
 The **CPU (Central Processing Unit)** is the "brain" of the computer. It is built from three main parts working together: the **ALU** does the calculations, the **Control Unit** directs everything, and a set of **registers** holds data the CPU is using right now.
 
+**Real-life analogy:** a restaurant kitchen. The **control unit** is the head chef who reads the order (instruction) and tells everyone what to do. The **ALU** is the cook who actually chops and fries (does the maths and logic). The **registers** are the small plates on the counter holding the ingredients being used right now. **Main memory** is the store-room.
+
+### What the CPU does (main functions)
+
+- **Fetch** the next instruction from memory (address in PC).
+- **Decode** it — find out which operation and which operands.
+- **Execute** it — ALU computes, or data is moved, or a jump happens.
+- **Store** the result in a register or memory, and update flags.
+- **Control** all other parts (memory, I/O) with timing and control signals.
+
+This repeating loop is the **instruction cycle** (fetch–decode–execute).
+
 ### The three main parts
 
 ```
@@ -189,6 +427,100 @@ CPU = ALU + Control Unit + Registers
 - **ALU (Arithmetic Logic Unit)** — a digital circuit that performs arithmetic (add, subtract) and logical (AND, OR, compare) operations. It takes input from registers, processes it, and stores the result back in a register.
 - **Control Unit (CU)** — directs the CPU's operation by generating control signals. It fetches, decodes and coordinates execution, telling the ALU, registers and memory what to do and when.
 - **Registers** — small, very fast storage locations inside the CPU that hold data, addresses and control information while an instruction is being processed.
+
+In a **microprocessor**, all three (ALU, CU, registers) sit on **one single chip** — so the ALU is in the processing/execution part of that chip (in 8086, inside the **Execution Unit, EU**).
+
+### Block diagram of a computer / CPU
+
+```
+              +-------------------- CPU ---------------------+
+ Input  --->  |  +-----------+   control   +---------------+ |  ---> Output
+ device       |  | Control   |-----------> | ALU           | |       device
+              |  | Unit (CU) |             | (+ - AND OR)  | |
+              |  +-----+-----+             +-------+-------+ |
+              |        |  control signals          | result  |
+              |  +-----v---------------------------v-------+ |
+              |  | Registers: PC IR MAR MDR ACC SP FLAGS   | |
+              |  +--------------------+--------------------+ |
+              +-----------------------|----------------------+
+                                      | address / data / control bus
+                              +-------v--------+
+                              |  Main Memory   |
+                              +----------------+
+```
+
+### ALU in detail — how it works
+
+**Definition:** the ALU is the combinational circuit of the CPU that performs all arithmetic and logical operations on binary data.
+
+**Step by step working:**
+1. The control unit selects two **source registers** and sends them as inputs A and B to the ALU.
+2. The CU also sends an **operation select code** (opcode bits) telling the ALU which operation to do (e.g., ADD = 000, SUB = 001 …).
+3. The ALU circuit (adders, logic gates, shifters) produces the result.
+4. The result is stored **immediately in a register** — usually the **accumulator** or a destination register.
+5. The ALU updates the **flag (status) register** — Zero, Carry, Sign, Overflow, Parity.
+
+```
+      A (n bits)     B (n bits)
+          |              |
+        +-v--------------v-+
+ opcode>|       ALU        |----> Flags (Z, C, S, O, P)
+        +--------+---------+
+                 |
+              Result -> Accumulator / register
+```
+
+**Functions of the ALU (GfG):**
+
+| Group | Operations | Use |
+|---|---|---|
+| Arithmetic | ADD, SUB, INC, DEC (multiply/divide in bigger ALUs) | Calculations |
+| Logical | AND, OR, XOR, NOT | Masking, setting, clearing, toggling bits |
+| Shift | Logical shift, arithmetic shift, rotate | Fast ×2 / ÷2 |
+| Compare | CMP | Equal, greater, less (sets flags) |
+| Flag generation | Z, C, S, V (overflow) | Decisions / branches |
+
+**Worked example:** ADD with A = 0101 (5), B = 0011 (3) → result 1000 (8). Carry out of bit 3 = 0 → CF = 0; result non-zero → ZF = 0; one 1-bit → odd parity → PF = 0.
+
+### Control unit in detail
+
+**Functions of the control unit (GfG):**
+- Organizes the sequence of data movements inside the processor.
+- Translates (decodes) machine instructions into a sequence of operations.
+- Manages information flow through the processor.
+- Generates timing and control signals for ALU, data buffers, registers, memory and I/O.
+- Handles fetching, decoding, executing and result storage.
+
+Note: the control unit does **not** do the calculation itself and does **not** store data permanently — it **directs and coordinates**.
+
+### Control unit design
+
+```
+Hardwired CU        : fixed logic circuits (gates, flip-flops) generate control
+                       signals directly. Fast, but hard to change once built.
+Microprogrammed CU   : control signals come from tiny stored "microinstructions"
+                       in a control memory. Slower, but flexible and easy to modify.
+```
+
+| Term (microprogrammed CU) | Meaning |
+|---|---|
+| Control word | A word whose bits are individual control signals |
+| Micro-instruction | One control word |
+| Micro-routine | Sequence of micro-instructions for one machine instruction |
+| Micro-program | All micro-routines, stored in ROM/RAM |
+| Control store | Special memory holding the microprograms |
+
+| Point | Hardwired | Microprogrammed |
+|---|---|---|
+| Signal generation | Logic gates / decoders | Read from control memory |
+| Speed | Faster | Slower |
+| Modification | Hard (rewire) | Easy (change microcode) |
+| Cost / complexity | Complex for big instruction sets | Simpler, systematic |
+| Used in | RISC | CISC |
+
+### Registers
+
+**Definition:** a register is a small group of flip-flops inside the CPU that holds one word (8/16/32/64 bits). Registers are the fastest storage in the computer. They quickly **accept, store and transfer** data and instructions that the CPU is using **immediately**.
 
 ### Important registers
 
@@ -201,12 +533,31 @@ CPU = ALU + Control Unit + Registers
 | SP | Stack Pointer | Points to the top of the stack in memory |
 | Accumulator | — | Holds one operand for the ALU and receives its result |
 | GPRs | General Purpose Registers | Versatile, hold operands/results/addresses (R0, R1, ... Rn) |
+| Flag / CCR | Flag register / Condition Code Register | Status of last operation (zero, carry, overflow…) |
 
-- **Register width** matters: 8-bit registers suit simple work; 32-bit and 64-bit registers dominate modern processors and let the CPU handle much larger numbers and address far more memory in one step.
+- **Program Counter** is also called the **Sequence Control Register (SCR)** or **Instruction Pointer (IP)** in 8086 (not from GfG for the SCR name).
+- The **MDR (MBR)** is the register loaded with the contents of the memory location whose address is in PC/MAR during fetch; from there the instruction is copied into the **IR**.
+- **Register width** matters: 8-bit registers suit simple work; 32-bit and 64-bit registers dominate modern processors and let the CPU handle much larger numbers and address far more memory in one step. Special 128/256-bit registers exist for vector (SIMD) work.
+
+**Four types of registers (common written answer):**
+
+1. **Data registers** — Accumulator, general purpose (AX, BX, CX, DX in 8086) — hold operands and results.
+2. **Address registers** — MAR, SP, index registers (SI, DI), base pointer (BP) — hold addresses.
+3. **Control/instruction registers** — PC, IR — control the instruction flow.
+4. **Status register** — Flag register — holds condition flags.
+
+### Fetch cycle using the registers (register transfer)
+
+```
+T1:  MAR <- PC                 (address of next instruction)
+T2:  MDR <- M[MAR], PC <- PC+1 (read memory, point to next)
+T3:  IR  <- MDR                (instruction now in IR)
+     decode IR -> execute
+```
 
 ### The flag (status) register
 
-The flag register is a special register whose individual bits ("flags") record facts about the last ALU operation, used mainly to make decisions (branches).
+The flag register is a special register whose individual bits ("flags") record facts about the last ALU operation, used mainly to make decisions (branches). In the **8086** it is a **16-bit** register, of which **9 bits are used**: **6 status flags + 3 control flags**.
 
 ```
 CF  Carry Flag       — set when addition overflows past the top bit / subtraction borrows
@@ -218,26 +569,96 @@ OF  Overflow Flag    — set when a signed result overflows its register width
 TF/IF/DF — trap, interrupt-enable and direction flags (control flags, not status)
 ```
 
-### Control unit design
+8086 flag register bit layout:
 
 ```
-Hardwired CU        : fixed logic circuits (gates, flip-flops) generate control
-                       signals directly. Fast, but hard to change once built.
-Microprogrammed CU   : control signals come from tiny stored "microinstructions"
-                       in a control memory. Slower, but flexible and easy to modify.
+Bit: 15 14 13 12 11 10  9  8  7  6  5  4  3  2  1  0
+      -  -  -  - OF DF IF TF SF ZF  - AF  - PF  - CF
 ```
 
-```mermaid
-flowchart LR
-    M[Main Memory] -->|instruction| CU[Control Unit]
-    CU -->|control signals| ALU
-    CU -->|control signals| REG[Registers]
-    REG <--> ALU
-    ALU -->|result| REG
-```
-The control unit reads each instruction and steers the ALU and registers through the steps needed to carry it out.
+**Control flags of 8086 (written question):**
 
-*Source (GfG): Different Classes of CPU Registers, Introduction of Control Unit and its Design, Introduction of ALU and Data Path — https://www.geeksforgeeks.org/computer-organization-architecture/different-classes-of-cpu-registers/, https://www.geeksforgeeks.org/computer-organization-architecture/introduction-of-control-unit-and-its-design/, https://www.geeksforgeeks.org/computer-organization-architecture/introduction-of-alu-and-data-path/*
+| Flag | Name | Function |
+|---|---|---|
+| DF | Direction flag | Used by string instructions. DF = 1 → process from high address to low (auto-decrement); DF = 0 → low to high (auto-increment). Set by STD, cleared by CLD. |
+| IF | Interrupt flag | IF = 1 → maskable interrupts (INTR) are recognised; IF = 0 → ignored. STI / CLI. |
+| TF | Trap flag | TF = 1 → single-step mode: an interrupt after every instruction, used for debugging. |
+
+**Overflow example (GfG):** MOV AL, 50H (0101 0000, positive); MOV BL, 32H (0011 0010, positive); ADD AL, BL → 1000 0010 (82H). Two positives gave a result with sign bit 1 (looks negative), so **OF = 1**. Rule: OF = (carry into bit 7) XOR (carry out of bit 7).
+
+**Parity flag — when and what:** after every arithmetic/logic operation the ALU counts the 1-bits in the lower byte of the result. If the count is **even**, PF = 1; if odd, PF = 0. It is used for simple **error checking** in data communication.
+
+**Uses of the flag register (GfG):** conditional branching (JZ, JC, JNZ…), arithmetic feedback, error detection (overflow, divide by zero), debugging, optimization.
+
+### Worked flag examples
+
+| Operation (8-bit) | Result | CF | ZF | SF | PF | OF |
+|---|---|---|---|---|---|---|
+| 0000 0011 + 0000 0101 | 0000 1000 | 0 | 0 | 0 | 0 (one 1) | 0 |
+| 1111 1111 + 0000 0001 | 0000 0000 (carry 1) | 1 | 1 | 0 | 1 (zero 1s = even) | 0 |
+| 0111 1111 + 0000 0001 | 1000 0000 | 0 | 0 | 1 | 0 | 1 |
+| 0000 0011 − 0000 0011 | 0000 0000 | 0 | 1 | 0 | 1 | 0 |
+
+**DESCO question:** "one result has an even number of 1s, another result is zero" → first case **PF = 1**; second case **ZF = 1** and also **PF = 1** (zero 1-bits counts as even), SF = 0.
+
+### Internal bus organization (GfG)
+
+| Organization | Idea | Speed |
+|---|---|---|
+| One bus | Single shared path; only one transfer at a time; needs temp registers | Slow, cheap |
+| Two bus | Two paths — e.g., two ALU inputs, or bus-in + bus-out | Medium |
+| Three bus | Two buses for ALU inputs + one for output; read two operands and write result in one clock | Fast, more hardware |
+
+### Which operation is fastest in the CPU?
+
+- **Register-to-register** operations are fastest, because no memory access is needed.
+- Among arithmetic, **addition / logical (AND, OR)** are faster than multiplication and division (not from GfG).
+- Memory access (even cache) is slower than register access.
+
+### Where registers are used / not used
+
+- Used in: CPU, ALU (accumulator), counters, shift registers, I/O ports, control unit.
+- **Not used** in passive storage such as hard disk platters, optical discs or magnetic tape — those are storage media, not register circuits.
+
+### Common exam traps & quick MCQ facts
+
+- CPU = **ALU + CU (+ registers)**; memory is **not** part of the CPU proper.
+- Temporary storage for ALU operands and results: **registers / accumulator**.
+- ALU stores its result immediately in the **accumulator** (a register).
+- PC holds the address of the **next** instruction, not the current one.
+- PC is also called **Sequence Control Register** / Instruction Pointer.
+- Contents of memory pointed by PC → loaded into **MDR**, then **IR**.
+- 8086 flag register is **16-bit**, 9 flags used (6 status + 3 control).
+- 8086 flags: CF, PF, AF, ZF, SF, OF, TF, IF, DF — anything else (e.g., "Halt flag", "Read flag") is **not** an 8086 flag.
+- 8085 flag register: **8-bit**, 5 flags (S, Z, AC, P, CY) — no overflow flag (not from GfG).
+- Parity flag = 1 for **even** number of 1s.
+- Control unit **directs/coordinates**; it does not perform arithmetic.
+- Hardwired = fast, inflexible (RISC); microprogrammed = flexible, slower (CISC).
+- ALU is inside the microprocessor (8086: Execution Unit).
+- Register-to-register operations are the fastest.
+
+### How to answer the previous questions
+
+- **Temporary storage for arithmetic/logic data / quickly accept, store and transfer data:** registers (accumulator).
+- **Register loaded with contents of memory pointed by PC:** MDR (then IR holds the instruction); show the fetch micro-steps.
+- **Not a flag of 8086:** list the 9 real flags and eliminate.
+- **Sequence Control Register:** Program Counter.
+- **Where is ALU in microprocessor:** inside the CPU chip's execution unit.
+- **Fastest operation in CPU:** register-to-register (simple add/logic).
+- **Register not used in:** storage media like hard disk/tape.
+- **ALU stores result in:** accumulator.
+- **CPU is a combination of:** ALU + Control Unit (+ registers).
+- **Control unit of a microprocessor:** directs and coordinates all operations (generates control/timing signals).
+- **ALU কী, কার্যপদ্ধতি চিত্রসহ:** definition + ALU diagram + 5 steps + function table.
+- **CPU-এর অংশ / প্রধান কাজ চিত্রসহ / central processing parts with diagram:** block diagram + three parts + fetch–decode–execute.
+- **Functions of ALU and CU:** ALU function table + CU functions list.
+- **Flag register and 8086 control flags:** definition, bit layout, DF/IF/TF table.
+- **Four types of registers / name 5 registers:** data, address, control, status; PC, IR, MAR, MDR, ACC, SP.
+- **Parity bit — when and what:** set after every arithmetic/logic op when result has even 1s; used for error checking.
+- **8086 flag register size:** 16 bits.
+- **Even 1s and zero result → flag status:** PF = 1; ZF = 1 (and PF = 1); use the worked flag table.
+
+*Source (GfG): Different Classes of CPU Registers, Introduction of Control Unit and its Design, Introduction of ALU and Data Path, Flag Register of 8086 Microprocessor — https://www.geeksforgeeks.org/computer-organization-architecture/different-classes-of-cpu-registers/, https://www.geeksforgeeks.org/computer-organization-architecture/introduction-of-control-unit-and-its-design/, https://www.geeksforgeeks.org/computer-organization-architecture/introduction-of-alu-and-data-path/, https://www.geeksforgeeks.org/computer-organization-architecture/flag-register-8086-microprocessor/*
 
 **Previous MCQ questions:**
 - **Which of the following is temporary storage used to hold data that is used for arithmetic and logical operations and storing its results?** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*
@@ -269,6 +690,27 @@ The control unit reads each instruction and steers the ALU and registers through
 
 **Secondary storage** keeps data permanently — even with the power off — unlike RAM. The two dominant types today are the mechanical **hard disk drive (HDD)** and the electronic **solid-state drive (SSD)**, plus older **optical discs**.
 
+**Simple definition:** secondary (auxiliary / external) storage is the place where a large amount of data is stored **outside the CPU** and main memory, permanently. The CPU cannot run data directly from it; data is first copied into RAM.
+
+**Analogy:** RAM is your study table (fast, but cleared every night). Secondary storage is your cupboard (big, slow to open, but your things stay there for years).
+
+### Why we need secondary storage
+
+- RAM is **volatile** and small; secondary storage is **non-volatile** and large (TB).
+- Stores the OS, applications, user files, databases and backups.
+- Much cheaper per GB than RAM.
+
+### Classification of secondary storage
+
+| Technology | Examples | How data is stored |
+|---|---|---|
+| Magnetic | HDD, floppy disk, magnetic tape | Magnetised spots on a coated surface |
+| Optical | CD, DVD, Blu-ray | Pits and lands read by a laser |
+| Semiconductor (flash) | SSD, USB pen drive, SD card | Charge trapped in floating-gate transistors |
+
+- **Removable storage media:** CD/DVD, pen drive, memory card, external HDD, floppy, tape.
+- **Fixed (non-removable):** internal HDD/SSD.
+
 ### Hard Disk Drive (HDD)
 
 An HDD stores data magnetically on spinning circular **platters**, read and written by a moving **head**.
@@ -278,20 +720,144 @@ Platter -> divided into concentric TRACKS -> each track divided into SECTORS
 A CYLINDER is the set of tracks at the same radius across all platter surfaces
 ```
 
-- **Seek time** — time to move the head to the right track (the slowest part of an access).
-- **Rotational latency** — time waiting for the right sector to spin under the head.
+**Parts of an HDD:**
+- **Platters** — aluminium/glass discs coated with magnetic material; each has 2 surfaces.
+- **Spindle motor** — spins the platters (5400, 7200, 10,000, 15,000 RPM).
+- **Read/write heads** — one per surface, float a few nanometres above it.
+- **Actuator arm** — moves all heads together across the tracks.
+- **Controller (disk drive electronics)** — talks to the computer (SATA/SAS), buffers data.
+
+```
+        side view                       top view of one surface
+   head ->  ======  platter 1          .-~~~~~~~~~-.     outer track
+   head ->  ======  (2 surfaces)      /  .-~~~~~-.  \    inner track
+   head ->  ======  platter 2        |  |   (o)   |  |   (o) = spindle
+   head ->  ======                    \  '-~~~~~-'  /    pie slice of a track = sector
+            ||  spindle               '-~~~~~~~~~-'
+```
+
+**How an HDD reads data (step by step):**
+1. The OS asks for a block (logical block address).
+2. The controller converts it to cylinder–head–sector.
+3. The actuator moves the head to the correct track → **seek time**.
+4. The drive waits for the sector to rotate under the head → **rotational latency**.
+5. The head senses the magnetic changes and reads bits → **transfer time**.
+6. Data goes to the drive buffer, then over the bus to RAM.
+
+**What does the disk drive do?** It **reads and writes** data on the disk (rotates the disk and moves the head).
+
+**Formatting:** before a disk can be used to store data it must be **formatted** — low-level formatting creates tracks and sectors; high-level formatting creates the file system (FAT32, NTFS, ext4). Formatting adds overhead bytes per sector (headers, ECC), so **formatted capacity < unformatted capacity**.
+
+### HDD performance characteristics and formulas
+
+- **Seek time** — time to move the head to the right track (the slowest part of an access). Ts = n × S (n tracks moved, S time per track).
+- **Rotational latency** — time waiting for the right sector to spin under the head. **Average = ½ revolution time.**
 - **Transfer rate** — how fast data streams once the head is positioned; `transfer rate = bytes per track × revolutions per second`.
+- **Transfer time** Tt = block size ÷ transfer rate.
+- **Total access time** T = Ts + Tr + Tt (+ controller time).
+- **Disk capacity** = surfaces × tracks per surface × sectors per track × bytes per sector.
+- Revolution time = 60 / RPM seconds.
+
+**Performance characteristics are:** seek time, rotational latency, access time, transfer rate (and RPM). Things like colour, weight, brand or "capacity" are not timing/performance characteristics.
+
+**Major part of disk access time = seek time** (mechanical arm movement).
+
+### Worked example 1 — MCQ disk capacity
+
+32 surfaces, 128 tracks/surface, 256 sectors/track, 1024 bytes/sector.
+
+```
+Capacity = 32 x 128 x 256 x 1024
+         = 2^5 x 2^7 x 2^8 x 2^10 = 2^30 bytes = 1 GB
+```
+
+### Worked example 2 — disk pack (capacity, formatted space, transfer rate)
+
+16 surfaces, 128 tracks/surface, 256 sectors/track, 512 bytes/sector, format overhead 32 bytes/sector, 3600 RPM.
+
+```
+(a) Capacity = 16 x 128 x 256 x 512 = 2^4 x 2^7 x 2^8 x 2^9 = 2^28 B = 256 MB
+
+(b) Usable bytes per sector = 512 - 32 = 480
+    Total sectors = 16 x 128 x 256 = 524,288
+    Formatted space = 524,288 x 480 = 251,658,240 B = 240 MB
+
+(c) 3600 RPM = 60 revolutions per second
+    Bytes per track = 256 x 512 = 131,072 B
+    Transfer rate = 131,072 x 60 = 7,864,320 B/s = 7.5 MB/s
+```
+
+### Worked example 3 — zoned disk (BPSC)
+
+16 heads, 400 cylinders, four zones of 100 cylinders each with 160, 200, 240, 280 sectors per track, 512 bytes/sector, 7200 RPM.
+
+```
+(a) Each cylinder has 16 tracks (one per head).
+    Sectors in all tracks of one "surface stack" =
+      100 x (160 + 200 + 240 + 280) = 100 x 880 = 88,000 sectors per head
+    Capacity = 16 x 88,000 x 512 = 720,896,000 B  ~ 721 MB (~687.5 MiB)
+
+(b) Max transfer rate is on the outer zone (280 sectors/track).
+    7200 RPM = 120 rev/s
+    Bytes per track = 280 x 512 = 143,360 B
+    Max rate = 143,360 x 120 = 17,203,200 B/s ~ 17.2 MB/s (one head reading)
+```
+
+The seek time (1 ms per adjacent cylinder) is not needed for (a) and (b); it would be used for access-time questions.
+
+### Worked example 4 — access time
+
+7200 RPM disk, average seek 8 ms, read one 4 KB block at 100 MB/s.
+
+```
+Rotation time = 60/7200 s = 8.33 ms  -> average latency = 4.17 ms
+Transfer time = 4 KB / 100 MB/s ~ 0.04 ms
+Access time   = 8 + 4.17 + 0.04 ~ 12.2 ms
+```
 
 ### Solid State Drive (SSD)
 
 An SSD has no moving parts. It stores bits electrically in **NAND flash** memory, built from **floating-gate transistors** that trap electrons to represent a 0 or 1 with no power needed to hold the charge.
+
+**Definition (GfG):** an SSD is a non-volatile storage device that stores data without using any moving parts, unlike HDDs.
+
+**Working principle (step by step):**
+1. The host sends a read/write request over SATA, PCIe or NVMe.
+2. The **controller chip** (the SSD's own processor) maps the logical address to a physical NAND page (Flash Translation Layer).
+3. For a **write**, voltage pushes electrons through a thin oxide into the **floating gate**, where they stay trapped. Data is written in **pages**, but erased only in larger **blocks**.
+4. For a **read**, the controller applies a voltage to the control gate; whether current flows depends on the trapped charge → bit value.
+5. Background tasks: **wear leveling** (spread writes evenly), **garbage collection / block consolidation**, **TRIM** (OS tells the drive which blocks are free), **ECC** error correction, compression.
+
+**How a floating-gate transistor stores 0 and 1:**
+
+```
+   Control gate
+   ------------   <- oxide
+   Floating gate  (electrons trapped here or not)
+   ------------   <- thin tunnel oxide
+ Source ===== channel ===== Drain
+```
+
+- Electrons trapped in the floating gate **raise the threshold voltage**; the cell does not conduct at the read voltage → read as **0** (programmed).
+- No trapped electrons → the cell conducts → read as **1** (erased).
+- The oxide insulates the floating gate, so the charge stays **without power** → non-volatile.
+- MLC/TLC/QLC store several charge levels per cell to hold 2/3/4 bits.
 
 ```
 SLC : 1 bit/cell   — fastest, most durable, most expensive
 MLC : 2 bits/cell
 TLC : 3 bits/cell  — common in consumer drives
 QLC : 4 bits/cell  — cheapest, slowest, least durable
+3D NAND (V-NAND): cells stacked vertically -> more density, speed, lifespan
 ```
+
+**SSD types (GfG):** SATA SSD, PCIe SSD, **NVMe SSD** (> 3000 MB/s), flash DIMMs, hybrid DRAM-flash.
+
+**Characteristics of SSD (any two):** no moving parts; very fast boot/load; silent; low power; shock and vibration resistant; no fragmentation slowdown; wider operating temperature range; limited write cycles.
+
+**Uses of SSD:** OS/boot drive, laptops, gaming, database servers (core banking), cache tier in servers.
+
+**Why SSDs are more durable in harsh environments:** no spinning platter or moving head that can crash; flash chips tolerate shock, vibration and heat better.
 
 ### HDD vs SSD
 
@@ -303,11 +869,26 @@ QLC : 4 bits/cell  — cheapest, slowest, least durable
 | Durability/shock resistance | Lower | Higher |
 | Noise & power | More noise, more power | Silent, low power |
 | Cost per GB | Cheaper | More expensive |
+| Fragmentation | Slows it down | No effect |
+| Lifespan limit | Mechanical wear, head crash | Limited write/erase cycles |
+| Long unpowered storage | Better (GfG) | Data may fade if unpowered > 1 year (GfG) |
 | Best for | Bulk/cheap storage, archives | OS drive, speed-critical work |
+
+**Bank scenario (2026 question):** Server A (core banking database) → **SSD/NVMe**: high IOPS, low latency, many random reads/writes. Server B (10 years of immutable archive) → **HDD** (or tape): cheap per TB, large capacity, better for long unpowered retention; speed matters less.
 
 ### Optical media
 
 CDs, DVDs and Blu-ray discs store data as microscopic **pits and lands** on a spiral track, read by a laser: a transition between a pit and a land is read as a 1, no transition as a 0.
+
+**How an optical disc reads data:**
+1. The disc spins; a low-power laser focuses on the spiral track.
+2. **Lands** reflect light strongly; **pits** scatter it, so less light returns.
+3. A photodetector senses the change in reflected light at each pit/land edge.
+4. Edge = 1, no edge = 0; the electronics rebuild the bit stream.
+
+**How it writes:**
+- **CD-R/DVD-R:** a stronger laser burns dark spots into an organic dye layer (write once).
+- **CD-RW/DVD-RW:** a phase-change alloy is switched between crystalline (reflective) and amorphous (dull) states, so it can be erased and rewritten.
 
 ```
 CD      : 780 nm infrared laser -> ~700 MB
@@ -315,6 +896,29 @@ DVD     : 650 nm red laser      -> 4.7 GB per layer
 Blu-ray : 405 nm blue-violet laser -> 25 GB per layer
 ```
 A shorter laser wavelength focuses to a smaller spot, so more pits fit in the same disc area — which is why Blu-ray holds far more than a DVD.
+
+| Type | Meaning |
+|---|---|
+| CD-ROM / DVD-ROM | Data stored by manufacturer; read only |
+| CD-R / DVD-R | User writes once |
+| CD-RW / DVD-RW | Rewritable many times |
+
+- CD: 12 cm, one spiral track (~20,000 windings), ~700 MB.
+- DVD (Digital Versatile/Video Disc): 4.7 GB (single layer) to 17 GB (double-sided double-layer).
+- Blu-ray: 25 GB/layer, up to ~128 GB (BDXL). **Blu-ray stores more data than DVD.**
+- Compact disk technology = **optical (laser)** technology.
+
+**Optical: pros/cons (GfG):** low cost per bit, portable, good for sequential data (music); but slower than magnetic disks and ROM types cannot be reused.
+
+### Magnetic vs optical disk
+
+| Point | Magnetic disk (HDD) | Optical disk |
+|---|---|---|
+| Read by | Magnetic head | Laser |
+| Tracks | Concentric circles | One spiral |
+| Access speed | Faster | Slower |
+| Removable | Usually fixed | Removable |
+| Capacity | TB | MB–GB |
 
 ```mermaid
 flowchart TD
@@ -327,7 +931,41 @@ flowchart TD
 ```
 Each branch trades speed and durability against cost and capacity differently.
 
-*Source (GfG): Hard Disk Drive (HDD) vs Solid State Drive (SSD), Introduction to Solid-State Drive (SSD) — https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-hard-disk-drive-hdd-and-solid-state-drive-ssd/, https://www.geeksforgeeks.org/computer-organization-architecture/introduction-to-solid-state-drive-ssd/*
+### Common exam traps & quick MCQ facts
+
+- Tracks are subdivided into **sectors**; same-radius tracks across platters = **cylinder**.
+- Largest part of disk access time = **seek time**.
+- Average rotational latency = **half a revolution** (7200 RPM → 4.17 ms).
+- Disk must be **formatted** before use.
+- Hard disk capacity unit: **Gigabyte / Terabyte** (Hz is a frequency unit, not storage).
+- CD uses **optical / laser** technology; Blu-ray uses a **405 nm blue-violet** laser.
+- Blu-ray > DVD > CD in capacity.
+- SSD stores data in **NAND flash** chips made of **floating-gate transistors**.
+- SSD has **no moving parts** → shock resistant, silent, fast.
+- Magnetic tape is sequential access — good for backup only.
+- Storage outside CPU for large data = **secondary / auxiliary storage**.
+- Removable media: CD, DVD, pen drive, memory card, floppy (not internal RAM).
+- Formatted capacity is always **less** than raw capacity.
+- 1 KB = 2^10 B, 1 MB = 2^20 B, 1 GB = 2^30 B — use powers of 2 to speed up capacity sums.
+
+### How to answer the previous questions
+
+- **Tracks are divided into ___:** sectors.
+- **Disk capacity numericals (MCQ/BPSC/Rupali):** capacity = surfaces × tracks × sectors × bytes; formatted = subtract overhead per sector; transfer rate = bytes/track × rev/s (see examples 1–3).
+- **More data than DVD:** Blu-ray.
+- **Major part of disk access time:** seek time.
+- **Large data outside CPU:** secondary storage.
+- **Not performance characteristics of HDD:** anything other than seek time, latency, access time, transfer rate.
+- **Disk must be ___ before use:** formatted.
+- **Technology in CD:** optical / laser.
+- **Storage device / removable media / what disk drive does:** use classification table; drive reads and writes data.
+- **HDD vs SSD for core banking vs archive:** comparison table + bank scenario paragraph.
+- **Define SSD, working principle, characteristics, uses:** definition + 5 working steps + characteristics list.
+- **Floating gate 0/1:** trapped electrons = 0, no electrons = 1, held by oxide without power.
+- **Unit of HDD:** Gigabyte.
+- **Optical disk read/write:** pits/lands, laser reflection steps, burning dye / phase-change for writing.
+
+*Source (GfG): Hard Disk Drive (HDD) vs Solid State Drive (SSD), Introduction to Solid-State Drive (SSD), Disk Access Time in OS, Optical Storage Systems — https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-hard-disk-drive-hdd-and-solid-state-drive-ssd/, https://www.geeksforgeeks.org/computer-organization-architecture/introduction-to-solid-state-drive-ssd/, https://www.geeksforgeeks.org/operating-systems/disk-access-time-in-os/, https://www.geeksforgeeks.org/computer-organization-architecture/optical-storage-systems/ (floating-gate threshold-voltage detail and CD-R/RW writing method: not from GfG)*
 
 **Previous MCQ questions:**
 - **A hard disk is divided into tracks which are further subdivided into ______** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 41 (ET: N/A)]*
@@ -359,6 +997,25 @@ Each branch trades speed and durability against cost and capacity differently.
 
 **RAID (Redundant Array of Independent Disks)** combines several physical disks into one logical unit, to boost speed, add fault tolerance, or both. Data is spread across the disks instead of sitting on just one, so drives can work in parallel and, in most levels, survive a drive failure.
 
+**Simple definition (GfG):** RAID is a technique that combines multiple hard drives or SSDs into a single system to improve **performance**, **data safety**, or both. (Older name: Redundant Array of **Inexpensive** Disks.)
+
+**Analogy:** if one person copies a 300-page book, it takes long. If three people each copy 100 pages at the same time, it is 3× faster (**striping**). If two people each copy the whole book, you still have one copy if someone loses theirs (**mirroring**). If you keep a "checksum page" that can rebuild any lost page, you get safety with less extra paper (**parity**).
+
+### Why RAID? (purpose)
+
+- **Performance:** many disks read/write in parallel → higher throughput (MB/s, IOPS).
+- **Fault tolerance / availability:** a failed disk does not stop the system; it can be replaced (often **hot-swapped**) and rebuilt.
+- **Capacity:** many small disks appear as one big volume.
+- **Server / data centre importance:** servers run 24×7; disk failures are common at scale; RAID keeps services (banking, email, databases) up while a disk is replaced.
+
+### The three building blocks
+
+| Technique | What happens | Gives |
+|---|---|---|
+| **Striping** | Data split into blocks (stripes) written across disks in parallel | Speed |
+| **Mirroring** | Exact copy of data on another disk | Redundancy |
+| **Parity** | XOR of data blocks stored so a lost block can be recomputed | Redundancy with less wasted space |
+
 ### The main RAID levels
 
 | Level | Technique | Min. disks | Fault tolerance | Usable capacity | Notes |
@@ -371,6 +1028,10 @@ Each branch trades speed and durability against cost and capacity differently.
 | RAID 5 | Block striping + distributed parity | 3 | 1 disk | (N−1)×B | Most common; parity spread over all disks |
 | RAID 6 | Block striping + double distributed parity | 4 | 2 disks | (N−2)×B | Extra safety margin |
 | RAID 10 | Mirror + stripe | 4 | 1 per mirrored pair | 50% | Fastest with redundancy; costly |
+| RAID 50 | Stripe over RAID-5 groups | 6 | 1 per group | N − (no. of groups) disks | Faster than one RAID 5 |
+| RAID 60 | Stripe over RAID-6 groups | 8 | 2 per group | N − 2×(no. of groups) disks | Enterprise, very safe |
+
+(N = number of disks, B = size of one disk.)
 
 ### How the key ones work
 
@@ -385,9 +1046,58 @@ Disk B: A2 A4 A6          Disk B: A1 A2 A3           Disk B: A4 P2 A5
 
 - **RAID 0** splits data into blocks spread across all disks — highest speed and full capacity, but **zero redundancy**: one disk failure loses everything.
 - **RAID 1** writes the same data to two (or more) disks — an exact mirror, so one disk can fail with no data loss, at the cost of half the raw capacity.
+- **RAID 2** stripes at the **bit** level and uses **Hamming code** disks for error correction — complex, rarely used.
+- **RAID 3** stripes at the **byte** level with **one dedicated parity disk** — good for big sequential files, poor for small random I/O.
+- **RAID 4** stripes **blocks** with one dedicated parity disk — every write must update that one parity disk, so it becomes a **bottleneck**.
 - **RAID 5** stripes data and calculates a **parity block (using XOR)** for each stripe, rotating which disk holds the parity so no single disk becomes a bottleneck. Any one lost disk can be rebuilt from the rest.
 - **RAID 6** is RAID 5 with a *second* parity block, so it survives *two* simultaneous disk failures.
 - **RAID 10** first mirrors pairs of disks (RAID 1), then stripes across those mirrored pairs (RAID 0) — very fast and safe, but half the capacity is lost to mirroring.
+
+```
+RAID 10 (1+0), 4 disks
+          RAID 0 stripe
+        /               \
+   Mirror pair 1     Mirror pair 2
+   D0: A1 A3         D2: A2 A4
+   D1: A1 A3         D3: A2 A4
+```
+
+### Parity with XOR — worked example
+
+XOR rule: 0⊕0 = 0, 1⊕1 = 0, 0⊕1 = 1. Parity P = D1 ⊕ D2 ⊕ D3.
+
+```
+D1 = 1010
+D2 = 0110
+D3 = 1100
+P  = 1010 xor 0110 xor 1100 = 0000 xor ... step by step:
+     1010 xor 0110 = 1100
+     1100 xor 1100 = 0000   -> P = 0000
+
+Disk 2 fails (D2 lost). Rebuild:
+D2 = D1 xor D3 xor P = 1010 xor 1100 xor 0000 = 0110   (correct!)
+```
+
+GfG example: XOR(0,0,0,1) = 1; XOR(0,1,1,0) = 0.
+
+### Worked capacity examples
+
+1. **RAID 5 with 4 × 2 TB:** usable = (4 − 1) × 2 = **6 TB**; survives 1 failure.
+2. **RAID 6 with 6 × 4 TB:** usable = (6 − 2) × 4 = **16 TB**; survives 2 failures.
+3. **RAID 10 with 8 × 1 TB:** usable = 8/2 × 1 = **4 TB**.
+4. **RAID 1 with 2 × 500 GB:** usable = **500 GB**.
+5. **RAID 0 with 3 × 1 TB:** usable = **3 TB**, no protection.
+
+**MRA question (highest capacity 500 GB, two system backups of 30 GB, RAID 1):** total data = 2 × 30 = 60 GB, which fits on one 500 GB disk. RAID 1 needs every block on **two** disks, so **2 storage devices of 500 GB** are enough (usable 500 GB, mirrored). If each backup must sit on its own mirrored set, you would need 2 pairs = 4 disks — state your assumption.
+
+### How to solve a drive failure in RAID (rebuild steps)
+
+1. The controller marks the array **degraded** and raises an alert (LED, email, SNMP).
+2. The system keeps running using the mirror copy or parity (except RAID 0).
+3. Replace the failed disk — often **hot-swap** (while running) or a pre-installed **hot spare** takes over automatically.
+4. The controller **rebuilds** the new disk: copy from the mirror (RAID 1/10) or recompute with XOR parity (RAID 5/6).
+5. Monitor until rebuild completes; a second failure during rebuild loses data in RAID 5 → use RAID 6/10 for big arrays.
+6. Keep separate **backups** — RAID is not a backup.
 
 ### RAID controllers
 
@@ -396,6 +1106,55 @@ Hardware-based : a dedicated RAID card does the work — fast, independent of th
 Software-based : the OS/CPU manages the array — cheaper, but slower
 Firmware-based : built into the motherboard BIOS — a middle ground ("fake RAID")
 ```
+
+### Evaluation metrics (GfG)
+
+- **Reliability** — how many disk faults it tolerates.
+- **Availability** — fraction of time the system is usable.
+- **Performance** — response time and throughput; parity calculations slow writes.
+- **Capacity** — usable space after redundancy.
+
+### RAID 1 vs RAID 5 (very common written question)
+
+| Point | RAID 1 | RAID 5 |
+|---|---|---|
+| Technique | Mirroring | Block striping + distributed parity |
+| Minimum disks | 2 | 3 |
+| Usable capacity | 50% | (N−1)/N (e.g., 67% with 3, 75% with 4) |
+| Fault tolerance | 1 disk (per pair) | 1 disk |
+| Read speed | Good (read from either copy) | Very good (parallel) |
+| Write speed | Good (no parity) | Slower (read-modify-write parity) |
+| Rebuild | Simple copy, fast | XOR from all disks, slow |
+| Cost per usable GB | High | Lower |
+| Best for | OS disks, small critical data | File servers, general storage |
+
+**Which one to prefer?** For a small critical system with 2 disks → RAID 1. For larger storage where cost matters → RAID 5. For a busy bank database → **RAID 10** (speed + safety), or RAID 6 for very large arrays.
+
+### Which RAID level is "best"?
+
+There is no single best; it depends on the need:
+
+| Need | Best choice | Why |
+|---|---|---|
+| Max speed, data not important (temp, video editing scratch) | RAID 0 | Full capacity, fastest |
+| Simple safety, 2 disks | RAID 1 | Exact mirror |
+| Balanced cost/speed/safety | RAID 5 | One-disk parity |
+| Large arrays, high safety | RAID 6 | Two-disk tolerance |
+| Databases, high transaction (OLTP, core banking) | **RAID 10** | Fast random write + redundancy, quick rebuild |
+
+**Organization with huge data processing:** choose **RAID 10** if write performance is critical (databases), or **RAID 6 / RAID 60** if capacity and two-disk safety matter more than write speed. Justify with performance + fault tolerance + rebuild time.
+
+### RAID in databases
+
+- **Relevance:** databases need high IOPS and must never lose committed data.
+- **Uses:** data files on RAID 10 / RAID 5; transaction logs on RAID 1 or RAID 10 (sequential writes, must be safe); backups on RAID 5/6.
+- **Is it possible?** Yes — DBMS just sees one logical disk; the RAID controller or OS handles striping and redundancy.
+- Improves **performance** (parallel access) and **protection** (mirroring/parity).
+
+### Advantages and disadvantages of RAID
+
+- **Advantages:** higher performance, fault tolerance, high availability (hot swap), large single volume, data protection without downtime.
+- **Disadvantages:** extra disks cost money, parity writes are slower, complex setup, rebuilds stress disks, **not a backup** (does not protect against deletion, virus, ransomware, fire).
 
 RAID is used in database and server storage mainly to **improve performance** (parallel disk access) and to **protect data** (mirroring or parity let a failed disk be replaced without losing anything) — not as a substitute for backups, since it does not protect against accidental deletion or a whole-array disaster.
 
@@ -410,7 +1169,38 @@ flowchart LR
 ```
 The controller decides, level by level, whether to chase speed, safety, or a balance of both.
 
-*Source (GfG): RAID (Redundant Arrays of Independent Disks) — https://www.geeksforgeeks.org/dbms/raid-redundant-arrays-of-independent-disks/*
+### Common exam traps & quick MCQ facts
+
+- RAID = Redundant Array of **Independent** (originally Inexpensive) Disks.
+- Mirror of all disks: **RAID 1**.
+- Fastest read/write and most efficient storage (100% capacity): **RAID 0** — but no fault tolerance.
+- Striping with (distributed) parity: **RAID 5**; dedicated parity: RAID 3/4.
+- Double parity: **RAID 6** (min 4 disks, survives 2 failures).
+- RAID 2 uses **Hamming code**; RAID 3 = byte-level; RAID 4/5 = block-level.
+- RAID 10 = mirror then stripe; min **4** disks; 50% capacity.
+- RAID 0 is not truly "redundant".
+- Parity is computed with **XOR**.
+- RAID protects data via **mirroring or parity (redundancy)**.
+- RAID is **not a backup**.
+- Minimum disks: RAID 0 = 2, RAID 1 = 2, RAID 5 = 3, RAID 6 = 4, RAID 10 = 4.
+
+### How to answer the previous questions
+
+- **Mirror of all disks:** RAID 1.
+- **Fastest / most efficient storage:** RAID 0.
+- **How RAID protects data:** redundancy — mirroring or parity lets lost data be rebuilt.
+- **Why RAID in database storage:** performance (parallel I/O) + fault tolerance/availability.
+- **Name the RAID from a picture:** identical disks = RAID 1; blocks alternating with no parity = RAID 0; rotating "P" blocks = RAID 5; two P/Q per stripe = RAID 6; mirrored pairs striped = RAID 10.
+- **Which RAID is best and why / huge data organization:** use the "best" table; usually RAID 10 for DB, RAID 5/6 for bulk.
+- **Striping with parity:** RAID 5 (distributed); RAID 3/4 (dedicated).
+- **Concept, relevance and use in database:** definition + RAID in databases section.
+- **Drive failure:** degraded mode → replace/hot-spare → rebuild → monitor.
+- **Purpose / importance in data-centre server / advantages:** "Why RAID" list + advantages.
+- **Define RAID and types/levels, RAID 0/1/5:** level table + diagrams.
+- **RAID 1 vs RAID 5 with illustration:** comparison table + ASCII diagrams.
+- **RAID 1 storage count (500 GB, 2×30 GB):** 2 disks (show working and assumption).
+
+*Source (GfG): RAID (Redundant Arrays of Independent Disks) — https://www.geeksforgeeks.org/dbms/raid-redundant-arrays-of-independent-disks/ (rebuild steps, hot spare and "best level by need" guidance: not from GfG)*
 
 **Previous MCQ questions:**
 - **Which RAID level creates a mirror of all disks for storing data?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 126 (ET: N/A)]*
