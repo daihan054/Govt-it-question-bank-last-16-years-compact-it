@@ -1849,51 +1849,45 @@ flowchart LR
 
 ## Data Units, Number Codes & Data vs Information (Bit, Byte, ASCII, Unicode) (8, 5)
 
-### Bit and byte
-- **Bit** = smallest unit of data (0 or 1). **Nibble** = 4 bits. **Byte** = **8 bits**, stores one character (256 combinations).
-- **Word length** of a modern PC = **64 bits** (MCQ).
+### Why this topic matters
+- Computers store **everything** — numbers, letters, pictures, songs — as **0s and 1s**. This topic explains how big those 0/1 groups are (**bit, byte, KB, MB …**), how letters become numbers (**ASCII, Unicode, BCD**) and the difference between **raw data** and **useful information**.
 
-### Storage units
-| Unit | Binary value (1024) | Decimal value (1000) |
-|---|---|---|
-| KB | 1,024 bytes | 1,000 |
-| MB | 1,048,576 | 1,000,000 |
-| GB | 1,073,741,824 | 10⁹ |
-| TB | 1,099,511,627,776 (2⁴⁰) | 10¹² |
-| PB, EB, ZB, YB | 2⁵⁰, 2⁶⁰, 2⁷⁰, 2⁸⁰ | 10¹⁵… |
-- Order small → large: bit < byte < KB < MB < GB < TB < PB.
-- **1 TB = 2⁴⁰ bytes ≈ 1.1 trillion bytes** (binary); **1 TB = 1000 GB** in the decimal system (MCQ answer). "1 GB = 1e+9 B" in decimal.
-- Smallest in a list (MCQ): Gigabyte (compared to TB, PB…).
-- 1 byte per second = 8 bits per second (GfG).
+### Bit, nibble, byte, word
+- **Bit** (**Bi**nary dig**it**) = **smallest unit of data**: only **0 or 1** (GfG). Like one light switch: off/on.
+- **Nibble** = **4 bits** (half a byte) (GfG).
+- **Byte** = **8 bits** — "the fundamental storage unit" (GfG). One byte stores **one character** (e.g. `A`) and has **2⁸ = 256** possible patterns (0–255).
+- **Word** = the number of bits the CPU handles in one go. **Word length of a modern PC = 64 bits** (older: 16, 32) (not from GfG).
+- General rule: **n bits can make 2ⁿ different patterns.** 1 bit → 2, 4 bits → 16, 7 bits → 128, 8 bits → 256, 16 bits → 65,536.
 
-### Example: 1 million characters in ASCII
-- ASCII = 1 byte/character → 1,000,000 bytes → ÷ 1,048,576 = **≈ 0.954 MB** (using binary MB); ≈ 1 MB if decimal.
+### Storage units (GfG table)
+| Unit | Equal to | Bytes (binary, 1024 rule) | Power of 2 | Decimal (SI, 1000 rule) |
+|---|---|---|---|---|
+| Kilobyte (KB) | 1,024 bytes | 1,024 | 2¹⁰ | 10³ = 1,000 |
+| Megabyte (MB) | 1,024 KB | 1,048,576 | 2²⁰ | 10⁶ |
+| Gigabyte (GB) | 1,024 MB | 1,073,741,824 | 2³⁰ | 10⁹ |
+| Terabyte (TB) | 1,024 GB | **1,099,511,627,776** | **2⁴⁰** | 10¹² |
+| Petabyte (PB) | 1,024 TB | 1,125,899,906,842,624 | 2⁵⁰ | 10¹⁵ |
+| Exabyte (EB) | 1,024 PB | ≈1.15 × 10¹⁸ | 2⁶⁰ | 10¹⁸ |
+| Zettabyte (ZB) | 1,024 EB | ≈1.18 × 10²¹ | 2⁷⁰ | 10²¹ |
+| Yottabyte (YB) | 1,024 ZB | ≈1.21 × 10²⁴ | 2⁸⁰ | 10²⁴ |
+- **Order small → large:** bit < nibble < byte < KB < MB < GB < TB < PB < EB < ZB < YB. Memory trick: "**K**ind **M**en **G**ive **T**ea **P**lus **E**xtra **Z**esty **Y**oghurt".
+- **Binary vs decimal:** computers/RAM use **1024**; disk makers and the **decimal (SI) system** use **1000**. That is why a "1 TB" disk shows ~931 GB in Windows. GfG: IEC made **kibibyte (KiB) = 1024 B, mebibyte (MiB), gibibyte (GiB)** to remove confusion.
+- **Speed units (GfG):** **1 Bps (byte per second) = 8 bps (bits per second)**. Capital **B = byte**, small **b = bit**. A "100 Mbps" link moves ~12.5 MB per second.
 
-### ASCII
-- **American Standard Code for Information Interchange** (1963). **7-bit** code = **128** characters (0–127); often stored in 8 bits.
-- Example: space = 32, `A` = 65, `a` = 97, `0` = 48 (65/97/48 not from GfG). MCQ: "code for interchange of information between terminals" = **ASCII**.
-
-### Unicode
-- A universal standard giving **every character in every language** a unique code. Now **over 149,000 characters**, 150+ scripts, emoji.
-- Encodings: **UTF-8** (1–4 bytes; ASCII-compatible; used on 90%+ of websites; **most common** — MCQ), **UTF-16** (2–4 bytes; Windows, Java), **UTF-32** (fixed 4 bytes).
-- **How many bits in Unicode?** In exam options the answer is **16 bits** (original design gives 65,536 characters). Modern Unicode has 1,114,112 code points (17 planes × 65,536) (not from GfG).
-- ASCII is a **subset** of Unicode (first 128 characters same).
-
-### ASCII vs Unicode
-| Point | ASCII | Unicode |
-|---|---|---|
-| Size | 7-bit, 128 chars | 149,000+ chars |
-| Languages | English only | All languages (Bangla too) |
-| Encodings | one | UTF-8/16/32 |
-
-### Data vs information
-| Point | Data | Information |
-|---|---|---|
-| Meaning | Raw facts | Processed data with meaning |
-| Example | 72, 68, 75 | "Average temp = 71.7" |
-| Use | Input | Helps decisions |
-| Unit | Bits, bytes | Meaningful units |
-- **Data types (GfG):** quantitative (numbers) and qualitative (opinions). "Which is not a form of data" MCQ — think text, number, image, sound are forms.
+#### Worked examples (different exam styles)
+1. **1 TB = how many bytes? (written)**
+   - Binary: 1 TB = 1024 GB = 1024 × 1024 MB = … = **2⁴⁰ = 1,099,511,627,776 bytes** (≈ 1.1 trillion).
+   - Decimal: 1 TB = **10¹² = 1,000,000,000,000 bytes**. Write both; say which system you use.
+2. **1 TB = ___ GB in the decimal system (MCQ):** **1000 GB**. (Binary would be 1024 GB.)
+3. **Which is equivalent to 1 GB? (MCQ):** **1024 MB** (binary) = 2³⁰ bytes = 1,073,741,824 bytes; or **10⁹ bytes (1e+9 B)** in decimal. Pick whichever appears in options.
+4. **1 million characters in ASCII — how many MB? (written)**
+   - ASCII stores **1 byte per character** (7-bit code kept in an 8-bit byte).
+   - Size = 1,000,000 bytes.
+   - Binary MB: 1,000,000 ÷ 1,048,576 = **≈ 0.954 MB** (≈ 0.95 MB).
+   - Decimal MB: 1,000,000 ÷ 1,000,000 = **1 MB**.
+   - If the same file is stored in **UTF-16** (2 bytes/char) it needs ≈ 1.91 MB; in **UTF-32** ≈ 3.81 MB.
+5. **Smallest in a list (MCQ):** compare by the order above — e.g. among GB, TB, PB, EB the smallest is **GB**. Smallest unit of data overall = **bit**.
+6. **Convert 3 GB to KB (binary):** 3 × 1024 × 1024 = **3,145,728 KB**.
 
 ```mermaid
 flowchart LR
@@ -1903,10 +1897,105 @@ flowchart LR
   KB --> MB["MB"]
   MB --> GB["GB"]
   GB --> TB["TB"]
+  TB --> PB["PB"]
 ```
-Each step up is 1024 times bigger in the binary system.
+Each step from byte upward is 1024 times bigger in the binary system.
 
-*Source (GfG): Understanding file sizes (Bytes, KB, MB, GB, TB…); ASCII vs Unicode; Unicode – UTF-8, UTF-16 and UTF-32; Difference between Information and Data — https://www.geeksforgeeks.org/computer-science-fundamentals/understanding-file-sizes-bytes-kb-mb-gb-tb-pb-eb-zb-yb/ ; https://www.geeksforgeeks.org/operating-systems/ascii-vs-unicode/ ; https://www.geeksforgeeks.org/computer-organization-architecture/what-is-unicode/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-information-and-data/. The 16-bit exam answer, the ASCII code values and the 64-bit word length are not from GfG.*
+### Character codes: how letters become numbers
+- A computer cannot store the letter `A`; it stores a **number** for it. A **character code** is the agreed table that maps characters ↔ numbers.
+
+#### ASCII (GfG)
+- **American Standard Code for Information Interchange**, first launched **1963**.
+- **7-bit** code → **2⁷ = 128 characters**, numbered **0–127**: English letters, digits, punctuation and control codes. Usually stored in 8 bits (1 byte); the 8-bit **extended ASCII** gives 256 characters (not from GfG).
+- GfG examples: **space = 32 (hex 20)**, `!` = 33, `+` = 43, `,` = 44, `-` = 45, **`A` = 65, `B` = 66**. Also `a` = 97, `0` = 48 (not from GfG).
+- Used widely in computers and telecom for data transfer → MCQ: "computer code for **interchange of information between terminals**" = **ASCII**.
+- Tip: lowercase = uppercase + 32 (`a` 97 = `A` 65 + 32).
+
+#### EBCDIC
+- **Extended Binary Coded Decimal Interchange Code** — an **8-bit** (256-character) code made by **IBM** for mainframes. Not compatible with ASCII (not from GfG; GfG search had no page).
+
+#### Unicode (GfG)
+- A **universal** standard that gives **every character of every language a unique number** (code point), maintained by the **Unicode Consortium**. Written as **U+** followed by 4–6 hex digits, e.g. `A` = **U+0041**, Bangla `অ` = U+0985 (Bangla value not from GfG).
+- Covers **more than 149,000 characters** from **150+ modern and historic scripts**, plus math symbols and **emoji** (GfG).
+- **Encodings (ways to store a code point in bytes):**
+| Encoding | Bytes per character | Where used (GfG) |
+|---|---|---|
+| **UTF-8** | **1 to 4** (variable); ASCII chars use 1 byte | Internet, UNIX/Linux; **over 90% of websites** → **most common** (MCQ) |
+| **UTF-16** | **2 to 4** (variable) | Microsoft Windows, **Java** |
+| **UTF-32** | **4** (fixed) | Simple but wastes space; rarely used |
+- **ASCII is a subset of Unicode** — the first 128 Unicode code points are exactly ASCII, and UTF-8 stores them in 1 byte, so old ASCII files are valid UTF-8 (backward compatible).
+
+#### How many bits in Unicode / how many symbols?
+- Original Unicode design (and the usual exam answer) = **16 bits** → **2¹⁶ = 65,536** possible characters. MCQ "(a) 8 (b) 16 (c) 20 (d) 24" → **16**.
+- Modern Unicode: **17 planes × 65,536 = 1,114,112 code points** (U+0000 to U+10FFFF; that needs 21 bits), of which 149,000+ are assigned (not from GfG).
+- Written "how many symbols can Unicode specify?" → say **65,536 with 16 bits**; mention modern limit 1,114,112.
+
+#### ASCII vs Unicode (GfG)
+| Point | ASCII | Unicode |
+|---|---|---|
+| Full form / body | American Standard Code for Information Interchange (1963) | Universal standard, Unicode Consortium |
+| Bits | **7-bit** (128 chars) | 16-bit original; up to 21-bit code points |
+| Characters | 128 | 149,000+ (1,114,112 possible) |
+| Languages | English only | All languages incl. Bangla, emoji |
+| Encodings | One | UTF-8, UTF-16, UTF-32 |
+| Storage | Less | More |
+| Relation | **Subset** of Unicode | Superset |
+
+### Number codes (GfG — binary representations)
+| Code | Idea | Example |
+|---|---|---|
+| **BCD (8421)** | Each decimal digit → its own 4-bit binary | 259 = **0010 0101 1001** |
+| **Excess-3** | BCD + 3 (0011) for each digit; **self-complementing**, unweighted | 4 → 0100 + 0011 = **0111** |
+| **Gray code** | Next number differs by **only one bit**; Gray = n XOR (n >> 1) | 2 = 0011 (binary 0010) |
+| **Unsigned binary** | Only positive; n bits → 0 to 2ⁿ − 1 | 8-bit: 0–255 |
+| **2's complement** | Invert bits + 1; most used for negatives | 8-bit range **−128 to +127** |
+| **IEEE 754** | Floating point | 32-bit: 1 sign, 8 exponent, 23 mantissa |
+
+### Data vs information (GfG)
+- **Data** = "raw and unorganized facts that require processing to become meaningful." Can be numbers, characters, statements, images, sounds.
+- **Information** = "structured, organized and processed data, presented within a context that makes it relevant and useful."
+- **Processing:** Data → (collect, sort, calculate, summarise) → Information → Knowledge → Decision.
+
+| Aspect | Data | Information |
+|---|---|---|
+| Meaning | Raw, unorganised facts | Processed, organised, meaningful |
+| Example (GfG) | 72°F, 68°F, 75°F; marks 85, 92, 78 | Weather report; class average = 85 |
+| Dependence | Independent | Depends on data |
+| Measured in | Bits and bytes | Meaningful units (time, quantity) |
+| Purpose | No specific purpose by itself | Carries meaning |
+| Decision making | Indirect | Directly helps decisions |
+| Level | Low-level | Second level (after data) |
+
+- **Types of data (GfG):** **quantitative** (numbers: height, weight) and **qualitative** (non-numeric: opinions).
+- **Forms of data:** text, numbers, images, audio, video. "Which is not a form of data?" → choose the option that is **not raw facts** (e.g. a *process/procedure*, *knowledge* or a *device*) — data forms are text/number/image/sound.
+
+### Common exam traps & quick MCQ facts
+- Smallest unit of data = **bit**; 1 byte = **8 bits**; nibble = **4 bits**.
+- **1 TB = 2⁴⁰ bytes = 1,099,511,627,776 B** (binary) or **10¹² B** (decimal).
+- 1 TB = **1000 GB** decimal / **1024 GB** binary.
+- 1 GB = **1024 MB** = 2³⁰ B = 1,073,741,824 B (decimal 10⁹ B).
+- **B = byte, b = bit**; 1 Bps = 8 bps.
+- ASCII = **7-bit, 128 chars**, 1963; `A` = 65, space = 32.
+- Extended ASCII / EBCDIC = **8-bit**, 256 chars; EBCDIC = IBM.
+- Unicode exam bit answer = **16**; most common encoding = **UTF-8**.
+- UTF-8: 1–4 bytes; UTF-16: 2–4; UTF-32: fixed 4.
+- **ASCII is a subset of Unicode.**
+- Data = raw facts; information = processed data.
+- BCD of 259 = 0010 0101 1001; excess-3 = BCD + 3.
+
+### How to answer the previous questions
+- **Most common Unicode encoding:** UTF-8 (1–4 bytes, ASCII-compatible, 90%+ of websites).
+- **How many bits in Unicode / 8, 16, 20, 24:** 16 bits.
+- **Unicode can specify how many symbols:** 2¹⁶ = 65,536 (modern: 1,114,112 code points; 149,000+ used).
+- **1 TB = ? GB decimal:** 1000. **1 TB = ? bytes:** show 2⁴⁰ = 1,099,511,627,776 (and 10¹² decimal).
+- **Smallest size in a list / smallest unit:** use the order table; bit is smallest overall.
+- **Not a form of data:** data forms are text, number, image, audio, video — pick the odd one.
+- **Equivalent of 1 GB:** 1024 MB / 2³⁰ bytes.
+- **Code for interchange between terminals:** ASCII.
+- **Data vs information:** GfG table + temperature example.
+- **1 million characters in ASCII → MB:** 1 byte/char → 1,000,000 B ÷ 1,048,576 ≈ 0.95 MB (≈ 1 MB decimal).
+
+*Source (GfG): Understanding file sizes (Bytes, KB, MB, GB, TB…); ASCII vs Unicode; Unicode – UTF-8, UTF-16 and UTF-32; Difference between Information and Data; Binary Representations in Digital Logic — https://www.geeksforgeeks.org/computer-science-fundamentals/understanding-file-sizes-bytes-kb-mb-gb-tb-pb-eb-zb-yb/ ; https://www.geeksforgeeks.org/operating-systems/ascii-vs-unicode/ ; https://www.geeksforgeeks.org/computer-organization-architecture/what-is-unicode/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-information-and-data/ ; https://www.geeksforgeeks.org/digital-logic/binary-representations-in-digital-logic/. The 16-bit exam answer, 1,114,112 code points, EBCDIC, extended ASCII, `a`/`0` codes, Bangla code point and the 64-bit word length are not from GfG.*
 
 **Previous MCQ questions:**
 - **Which of the following is the most commonly used encoding standard of Unicode?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 46 (ET: N/A)]*
@@ -1927,51 +2016,135 @@ Each step up is 1024 times bigger in the binary system.
 
 ## BIOS, UEFI, CMOS & the Boot Process (5, 8)
 
+### Big picture: what happens when you press the power button?
+- A computer does not "know" how to load Windows by itself. A tiny built-in program called **firmware (BIOS or UEFI)** wakes up first, **checks the hardware**, then hands the job to a **boot loader**, which loads the **operating system**. This whole start-up is called **booting** (GfG).
+- **Analogy:** BIOS is the **security guard who opens the office** in the morning — switches on lights, checks that doors and machines work (POST), then calls the manager (boot loader) who brings in the staff (OS).
+- **Cold boot** = starting from power-off; **warm boot** = restart without cutting power (Ctrl+Alt+Del / Restart) (not from GfG).
+
 ### What is BIOS?
-- **BIOS = Basic Input/Output System.** It is **firmware** stored on a **ROM/EEPROM chip** on the motherboard. It runs first when you switch on the computer. (MCQ: BIOS is **firmware**; the wrong statement about BIOS is "provides storage".)
-- **Jobs:** start and test hardware, load drivers for keyboard/monitor/mouse, and find and start the **OS boot loader**.
-- **First instructions on boot** come from **ROM BIOS** (MCQ).
+- **BIOS = Basic Input/Output System.** GfG: BIOS "provides a set of instructions and is responsible for **booting** the computer."
+- It is **firmware** — software permanently stored in hardware — on a **ROM / EPROM / EEPROM (flash) chip** on the motherboard. Because it is in ROM it stays even if the hard disk is formatted (GfG).
+- **Jobs of BIOS (GfG):**
+  1. Run **POST** (Power-On Self-Test) diagnostics.
+  2. Supply basic **drivers** for keyboard, monitor, mouse (OS loads drivers for printer, modem etc.).
+  3. Read the **CMOS settings** (boot order, date/time, CPU/memory settings).
+  4. Find a bootable device and load the **boot loader** (MBR/GPT handling).
+  5. Offer the **BIOS setup** screen (F2/Del) for configuration and **password/security**.
+- **MCQ:** "BIOS দিয়ে কি বোঝানো হয় / What is BIOS?" → **firmware that boots the computer** (Basic Input Output System).
+- **Wrong statement about BIOS (MCQ):** "BIOS **provides storage** / stores user files" or "BIOS is an application software / is stored on hard disk". BIOS is firmware in ROM; it does not store user data.
+- **First instructions at boot come from ROM BIOS** (MCQ) — the CPU jumps to a fixed address in the BIOS ROM.
+- **Shadowing (GfG):** many systems copy BIOS from slow ROM to **RAM** at start-up because RAM is faster.
 
-### POST and the boot process
-1. **Power on** – power supply feeds motherboard.
-2. **BIOS/UEFI starts and runs POST** (Power-On Self-Test): checks RAM, CPU, video, disks. Errors are shown or given as **beeps**.
-3. **Boot loader** is found (MBR on the first sector; or EFI partition on GPT).
-4. **Kernel** loads into RAM.
-5. **System services** start; login screen appears.
-6. **Desktop** loads.
-- **Single beep** on start-up = hardware OK. **No beep** → check the **power supply** first (MCQ answer).
-- **Shadowing:** BIOS copied from ROM to RAM for speed.
-- **Explain BIOS in a server / effect on booting (written):** the server BIOS sets boot order, RAID and memory settings, and remote management. A wrong setting or old BIOS can stop booting or hurt hardware detection, so BIOS is updated during maintenance. (Server point is not from GfG.)
+### POST (Power-On Self-Test)
+- GfG: "a series of diagnostic tests that runs automatically when a user turns on the computer" — checks **RAM, keyboard, disk drives, CPU, video card**.
+- Pass → boot continues. Fail → **beep codes** + error message on screen.
+- **One short beep** = POST passed (on most AMI/Award BIOS). **No beep and no display** → check the **power supply** first. Repeated long beeps often = RAM problem (not from GfG).
 
-### CMOS and CMOS battery
-- **CMOS** is a small **RAM chip** that stores date, time and BIOS settings. A **CMOS battery** (coin cell **CR2032, 3 V**, life ~**5 years**) keeps it powered when the PC is off.
-- If it dies: date/time resets (e.g. to **1 January 1990**).
-- **Clear CMOS password** (MCQ): **remove the BIOS/CMOS battery** (or use the jumper).
-- **BIOS vs CMOS:** BIOS = program (in ROM); CMOS = memory that holds the settings. Changing boot order changes **CMOS settings**, and BIOS reads them.
-
-### BIOS vs UEFI
-| Point | BIOS | UEFI |
-|---|---|---|
-| Year | 1981 | 2002 |
-| Mode | 16-bit | 32/64-bit |
-| Interface | Text, keyboard | Graphical, mouse |
-| Disk | MBR; **2 TB** max; 4 partitions | GPT; up to 18 EB; 128 partitions |
-| Security | Basic | **Secure Boot** |
-| Speed | Slower boot | Faster boot |
-- **EFI** is the older name of the interface UEFI is based on. **Boot loader** = small program that loads the OS (GRUB, Windows Boot Manager). **Firmware** = permanent software in hardware (BIOS is one). (Boot loader vs firmware line is partly not from GfG.)
-- **Performance of CMOS battery (written):** a weak battery causes wrong time and lost settings; it usually lasts about 5 years.
+### Boot process step by step (GfG — written favourite)
+1. **Power supply initialization** — PSU sends stable power to motherboard, CPU, RAM, disks, fans.
+2. **BIOS/UEFI starts** from ROM and runs **POST** — tests and initializes hardware; beeps on error.
+3. **Find the boot device** using the **boot order** stored in CMOS (HDD, SSD, USB, DVD, network).
+4. **Load the boot loader:**
+   - Legacy BIOS → reads the **MBR (Master Boot Record)** = **first sector (512 bytes)** of the boot disk.
+   - UEFI → reads the **GPT** and finds the **EFI System Partition (ESP)**.
+   - Boot loader examples: **GRUB, LILO** (Linux), **Windows Boot Manager** (bootmgr).
+   - GfG: "The job of the boot loader is to **load the actual operating system kernel into memory**."
+5. **Kernel loads into RAM** — manages CPU, memory, devices, starts drivers, starts the **init/systemd** process (run level 3 = multi-user text, run level 5 = GUI).
+6. **System services/daemons start** — networking, printing, security, display manager.
+7. **User login and desktop** appear (Windows desktop, GNOME/KDE).
 
 ```mermaid
 flowchart LR
-  P["Power on"] --> B["BIOS / UEFI"]
-  B --> POST["POST"]
-  POST --> BL["Boot loader"]
-  BL --> K["OS kernel"]
-  K --> D["Desktop"]
+  P["Power on: PSU"] --> B["BIOS / UEFI from ROM"]
+  B --> POST["POST hardware test"]
+  POST --> BO["Boot order from CMOS"]
+  BO --> BL["Boot loader: MBR or ESP"]
+  BL --> K["OS kernel into RAM"]
+  K --> S["Services and login"]
+  S --> D["Desktop"]
 ```
-Firmware checks the hardware first. Only then does the OS take over.
 
-*Source (GfG): Introduction of BIOS; BIOS vs UEFI; What is the need of CMOS battery; What Happens When We Turn on Computer — https://www.geeksforgeeks.org/introduction-of-basic-input-output-system-bios/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-basic-input-output-system-bios-and-unified-extensible-firmware-interface-uefi/ ; https://www.geeksforgeeks.org/blogs/what-is-the-need-of-cmos-battery-in-computers/ ; https://www.geeksforgeeks.org/operating-systems/what-happens-when-we-turn-on-computer/. The clearing-CMOS method, beep answers and server-BIOS effect are not from GfG.*
+#### Functions of BIOS/UEFI during boot (GfG table)
+| Function | What it does |
+|---|---|
+| **POST** | Tests hardware |
+| **MBR/GPT handling** | Locates and loads the boot loader |
+| **System configuration** | Date/time, **boot order**, CPU and memory settings |
+| **Security** | Password protection, **Secure Boot**, **TPM** support |
+
+### CMOS and the CMOS battery
+- **CMOS = Complementary Metal-Oxide Semiconductor.** GfG: hardware configuration data is stored in **CMOS RAM**, a small low-power memory chip; a **battery** keeps it alive after shutdown.
+- **Stores:** real-time clock (**date and time**), **boot order**, hardware settings, BIOS password — "everything that the BIOS needs" (GfG).
+- **CMOS battery (GfG):** usually **Panasonic CR2032, 3 V** coin cell; life about **5 years** (depends on how long the PC stays off).
+- **Signs of a dead battery (GfG):** after restart the **date resets to 1 January 1990** (time 12:00), time is wrong after every shutdown; also "CMOS checksum error", lost boot settings (last two not from GfG).
+- **Performance of CMOS battery (written):** answer = purpose (keep clock + settings), type (CR2032, 3 V), life (~5 years), symptoms of failure, effect (wrong timestamps break SSL/websites, lost settings), fix (replace battery).
+- **Clear a forgotten CMOS/BIOS password (MCQ):** **remove the CMOS battery** for a few minutes (or move the **CLR_CMOS jumper**) → settings and password reset to default (not from GfG).
+
+### BIOS vs CMOS (written)
+| Point | BIOS | CMOS |
+|---|---|---|
+| What | **Program** (firmware) | **Memory chip** (RAM) |
+| Stored in | ROM / flash | CMOS RAM on motherboard |
+| Job | Boots, tests, configures hardware | **Holds the settings** BIOS uses |
+| Power | Not needed to keep content | Needs **CMOS battery** |
+| Changed by | Flashing/updating BIOS | Entering BIOS setup and saving |
+- Simple line: "**BIOS is the program; CMOS is the notebook where BIOS writes its settings.**"
+
+### BIOS vs UEFI (GfG)
+| Point | BIOS | UEFI |
+|---|---|---|
+| Full form | Basic Input/Output System | **Unified Extensible Firmware Interface** |
+| Year | **1981** | **2002** |
+| Mode | **16-bit** | **32/64-bit** |
+| Interface | Text, keyboard only | **Graphical, mouse** support |
+| Partition scheme | **MBR** — max **4** primary partitions, **2 TB** disk | **GPT** — **128** partitions, up to **18 EB** |
+| Security | Basic | **Secure Boot** (blocks unsigned OS/boot code) |
+| Boot speed | Slower | Faster |
+| Best for | Legacy hardware/software | Modern systems |
+- GfG: "For modern systems, UEFI is the better option because of its additional features, security and performance."
+- **EFI** (Extensible Firmware Interface, Intel) is the **older name/spec** on which UEFI is built; in exams "BIOS vs EFI" = "BIOS vs UEFI" (not from GfG).
+
+### Boot loader vs firmware (written)
+| Point | Firmware | Boot loader |
+|---|---|---|
+| What | Permanent low-level software inside a hardware chip | Small program that **loads the OS kernel** |
+| Location | ROM/flash on motherboard (or inside a device) | MBR / EFI partition on the disk |
+| Runs | First, at power on | After POST, handed control by firmware |
+| Example | BIOS, UEFI, router firmware | GRUB, LILO, Windows Boot Manager |
+| Changed by | Flashing (rare) | Installing/repairing an OS |
+(partly not from GfG)
+
+### BIOS in a server and hardware maintenance (written)
+- A server's BIOS/UEFI sets **boot order** (disk, PXE network boot), **RAID controller** options, **virtualization (VT-x)**, memory (ECC), power profile, and **remote management** (IPMI/iLO/iDRAC).
+- **Effect on booting configuration:** wrong boot order → server boots from the wrong disk or not at all; Legacy vs UEFI mismatch → OS will not load; RAID mode change → disks not found; old firmware → new CPUs/disks not detected.
+- **Maintenance practice:** record settings, update BIOS/firmware from the vendor, enable Secure Boot and a setup password, test after change. (not from GfG)
+
+### Common exam traps & quick MCQ facts
+- BIOS = **Basic Input/Output System** = **firmware** in **ROM**.
+- First boot instructions come from **ROM BIOS**.
+- **POST** = Power-On Self-Test; errors shown as **beep codes**.
+- **MBR** = first sector (**512 bytes**) of the disk; MBR max **2 TB**, 4 primary partitions.
+- **GPT** = GUID Partition Table → 128 partitions, 18 EB.
+- UEFI = **2002**, 32/64-bit, **Secure Boot**; BIOS = **1981**, 16-bit.
+- CMOS battery = **CR2032, 3 V**, ~**5 years**; dead → date resets to **1 Jan 1990**.
+- **Clear CMOS password = remove CMOS battery** / jumper.
+- **Shadowing** = copying BIOS ROM into RAM for speed.
+- Boot loaders: **GRUB, LILO, Windows Boot Manager**.
+- BIOS does **not** store user files — "provides storage" is the wrong statement.
+
+### How to answer the previous questions
+- **What is BIOS (MCQ/written):** "Basic Input/Output System — firmware in ROM that runs POST, gives basic drivers and loads the boot loader/OS." Add the 5 jobs.
+- **Clear CMOS password:** remove the CMOS battery (or use the clear-CMOS jumper).
+- **Wrong statement for BIOS:** pick "provides storage / is stored on hard disk / is application software".
+- **First instructions on boot-up:** ROM BIOS.
+- **Performance of CMOS battery:** purpose, CR2032 3 V, ~5 years, failure symptoms, replacement.
+- **Role of BIOS + boot steps:** the 7-step list + mermaid diagram + GfG function table.
+- **BIOS in server / booting configuration:** server BIOS settings list + effects + maintenance practice.
+- **UEFI vs BIOS / BIOS vs EFI:** GfG table.
+- **BIOS vs CMOS:** comparison table + "program vs notebook" line.
+- **Boot loader vs firmware:** comparison table.
+
+*Source (GfG): Introduction of BIOS; BIOS vs UEFI; What is the need of CMOS battery; What Happens When We Turn on Computer — https://www.geeksforgeeks.org/introduction-of-basic-input-output-system-bios/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-basic-input-output-system-bios-and-unified-extensible-firmware-interface-uefi/ ; https://www.geeksforgeeks.org/blogs/what-is-the-need-of-cmos-battery-in-computers/ ; https://www.geeksforgeeks.org/operating-systems/what-happens-when-we-turn-on-computer/. The clearing-CMOS method, beep meanings, cold/warm boot, MBR size, EFI naming, boot loader vs firmware table and server-BIOS points are not from GfG.*
 
 **Previous MCQ questions:**
 - **BIOS দিয়ে কি বোঝানো হয়?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*
@@ -1992,67 +2165,178 @@ Firmware checks the hardware first. Only then does the OS take over.
 
 ## CPU Registers, Memory & Storage (RAM, ROM, Cache, Optical Disc) (8, 3)
 
-### Memory types
-| Level | Type | Volatile? | Speed |
-|---|---|---|---|
-| 1 | **Registers** (in CPU) | Yes | Fastest |
-| 2 | **Cache** (L1, L2, L3) | Yes | Very fast |
-| 3 | **Main memory: RAM** | **Yes** | Fast |
-| 3 | **ROM** | **No** | Fast |
-| 4 | **Secondary: HDD, SSD, optical, tape** | No | Slower |
-- **Primary memory** = RAM, ROM, cache, registers. **Secondary** = permanent large storage.
-- **Non-volatile** (MCQ): **ROM** keeps data without power. RAM loses data.
-- MCQ "which is not a form of memory": **instruction opcode** (it is part of an instruction).
+### What is memory? (start here)
+- GfG: "**Memory** is the electronic storage space where a computer keeps the **instructions and data** it needs to access quickly."
+- **Analogy (study desk):** **registers** = what is in your hand right now; **cache** = papers open on the desk; **RAM** = the books on your table; **hard disk/SSD** = the bookshelf in the room; **tape/cloud** = the library across town. The closer, the faster — but the smaller.
+- The CPU talks to memory over three buses (GfG): **data bus** (carries data), **address bus** (carries the memory address), **control bus** (read/write signals). A **memory controller** coordinates them.
 
-### RAM
-- Holds programs being run. **SRAM**: flip-flops, no refresh, fast, costly (cache). **DRAM**: capacitors, needs refresh, cheaper (main memory).
-- More RAM → **fewer page faults** (less swapping to disk) → better performance (MCQ).
-
-### ROM types
-| Type | Feature |
-|---|---|
-| **MROM** | Programmed at factory, fixed |
-| **PROM** | User writes once |
-| **EPROM** | Erased with **UV light** |
-| **EEPROM** | Erased **electrically**, byte by byte |
-
-### Registers (written: "What is register? common registers?")
-- A **register** is a very small, very fast memory **inside the CPU** that holds data or instructions being used now.
-| Register | Job |
-|---|---|
-| **Program Counter (PC)** | Address of the **next instruction** (MCQ answer) |
-| **Instruction Register (IR)** | Instruction being executed |
-| **Memory Address Register (MAR)** | Address to read/write |
-| **Memory Data Register (MDR)** | Data going to/from memory |
-| **Accumulator (AC)** | Holds results of ALU |
-| **General purpose (R0…Rn)** | Temporary data |
-| **Stack Pointer, Flag/Status register** | Stack top; flags like zero/carry |
-- Typical sizes 32 or 64 bits.
-
-### Matching (written)
-- **RAM:** volatile main memory. **ROM:** non-volatile, boot firmware. **Cache:** fast SRAM near the CPU. **CPU:** executes instructions.
-- Short notes asked with these: **Primary key** and **Foreign key** (database terms): primary key uniquely identifies a row; foreign key links to another table's primary key. (not from GfG)
-
-### Secondary and optical storage
-- **Optical disc** stores data as tiny pits read by a **laser** (MCQ: CD uses **laser**; laser beams give pinpoint precision).
-| Disc | Capacity | Laser |
-|---|---|---|
-| **CD** | ~700 MB | Red |
-| **DVD** | 4.7–17 GB | Red |
-| **Blu-ray** | 25–128 GB | **Blue-violet (405 nm)** |
-- Variants: **-ROM** read only, **-R** write once, **-RW** rewritable. Three optical storage names: **CD, DVD, Blu-ray**.
-- Other secondary: HDD (magnetic, GB–TB), **SSD** (flash, no moving parts, faster), USB drive, tape (sequential backup).
+### Memory hierarchy
+| Level | Type | Where | Volatile? | Speed | Size | Cost per bit |
+|---|---|---|---|---|---|---|
+| 1 | **Registers** | Inside CPU | Yes | Fastest (≈1 cycle) | Bytes | Highest |
+| 2 | **Cache** (L1, L2, L3, SRAM) | In/near CPU | Yes | Very fast | KB–MB | High |
+| 3 | **Main memory: RAM** (DRAM) | Motherboard | **Yes** | Fast (ns) | GB | Medium |
+| 3 | **ROM** | Motherboard | **No** | Fast | KB–MB | Medium |
+| 4 | **Secondary: SSD, HDD, optical** | Drives | No | Slower (µs–ms) | GB–TB | Low |
+| 5 | **Tertiary: tape, cloud backup** | Off-line | No | Slowest | TB–PB | Lowest |
+- **Primary memory** (GfG) = RAM, ROM, cache, registers (PROM, EPROM too) — the CPU can access it **directly**.
+- **Secondary memory** = permanent, large, cheap; the CPU **cannot access it directly** — data is first copied into RAM (GfG).
+- **Why the hierarchy? (GfG)** RAM access takes microseconds while the CPU works in nanoseconds → cache was added to bridge the gap; secondary storage is too slow, so the OS loads only the running programs into RAM.
 
 ```mermaid
 flowchart TD
-  R["Registers"] --> C["Cache"]
-  C --> RAM["RAM"]
-  RAM --> D["Disk / SSD"]
-  D --> T["Tape / Cloud"]
+  R["Registers: fastest, smallest"] --> C["Cache L1 L2 L3"]
+  C --> RAM["RAM: main memory"]
+  RAM --> D["SSD / HDD"]
+  D --> T["Tape / Cloud: slowest, biggest"]
 ```
-Higher in the picture = faster, smaller and costlier. Lower = slower, bigger and cheaper.
+Higher = faster, smaller and costlier. Lower = slower, bigger and cheaper.
 
-*Source (GfG): Primary Memory; Computer Memory; Different Classes of CPU Registers; Optical Storage Systems; What is a Storage Device — https://www.geeksforgeeks.org/computer-science-fundamentals/primary-memory/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/ ; https://www.geeksforgeeks.org/computer-organization-architecture/different-classes-of-cpu-registers/ ; https://www.geeksforgeeks.org/computer-organization-architecture/optical-storage-systems/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/what-is-a-storage-device-definition-types-examples/. The primary/foreign key notes and "fewer page faults" reasoning are not from GfG.*
+### Volatile vs non-volatile
+| Volatile (loses data when power off) | Non-volatile (keeps data) |
+|---|---|
+| RAM (SRAM, DRAM), cache, registers | **ROM**, PROM, EPROM, EEPROM, **flash**, SSD, HDD, CD/DVD, tape |
+- **MCQ "non-volatile memory?"** → **ROM** (or flash/HDD if listed); never RAM/cache.
+
+### RAM (Random Access Memory)
+- Holds the **programs and data currently being used**. When you open a browser, the OS copies it from disk **into RAM**, then the CPU runs it (GfG).
+- "Random access" = any location can be reached in the same time by its address.
+- **Volatile.**
+
+| Point | **SRAM** (Static RAM) | **DRAM** (Dynamic RAM) |
+|---|---|---|
+| Built from | **Flip-flops** (6 transistors) | **Capacitor + transistor** |
+| Refresh needed? | **No** | **Yes**, every few milliseconds |
+| Speed | Faster | Slower |
+| Cost / density | Costly, less dense | Cheaper, more dense |
+| Used for | **Cache** | **Main memory** (PCs, servers) |
+- Modern DRAM types: SDRAM, DDR3, DDR4, DDR5 (not from GfG).
+
+#### Why more RAM improves performance (MCQ)
+1. Programs and data that do not fit in RAM are swapped to the **disk (virtual memory / page file)**.
+2. Every swap is a **page fault** → slow disk access (milliseconds vs nanoseconds).
+3. More RAM → more of the working set fits → **fewer page faults / less swapping** → faster.
+- So the MCQ answer is "**fewer page faults occur**" (or "less virtual-memory swapping"). It does **not** make the CPU clock faster. (reasoning not from GfG)
+
+### ROM (Read-Only Memory)
+- **Non-volatile**; holds the **bootstrap program / BIOS** that starts the computer (GfG). Content normally cannot be changed by the user.
+
+| Type | Full form | How written/erased |
+|---|---|---|
+| **MROM** | Masked ROM | Hard-wired at the factory; cannot be changed; cheap |
+| **PROM** | Programmable ROM | User writes **once** (burns fuses) |
+| **EPROM** | Erasable PROM | Erased by **UV light** (~40 min, GfG); reprogrammable |
+| **EEPROM** | Electrically EPROM | Erased **electrically**, **byte by byte**; ~10,000 times; 4–10 ms (GfG) |
+| **Flash** | — | Electrically erased **in blocks**; used in pen drives, SSD, BIOS chips (not from GfG) |
+
+### RAM vs ROM
+| Point | RAM | ROM |
+|---|---|---|
+| Volatile | Yes | No |
+| Read/write | Read and write | Mostly read only |
+| Holds | Running programs, data | BIOS/firmware, boot program |
+| Speed | Faster | Slower |
+| Size in a PC | GB (4–64 GB) | KB–MB |
+
+### Cache memory (GfG)
+- "High-speed semiconductor memory that improves CPU performance by storing **frequently used data and instructions**" — a **buffer between CPU and RAM**.
+- Levels: **L1** (inside each core, smallest, fastest), **L2**, **L3** (shared, largest, slowest of the three) (levels not from GfG).
+- **Advantages:** faster than RAM, less access time. **Disadvantages:** expensive, small.
+
+### CPU registers (written: "What is a register? Common registers?")
+- GfG: "**high-speed memory units** essential for efficient program execution, enabling quick access to frequently used values." They live **inside the CPU** and are the fastest memory.
+- **Three core functions (GfG):** hold the instruction to execute, hold temporary results, give fastest access.
+
+| Register | Job (GfG) |
+|---|---|
+| **Program Counter (PC)** | "Contains the memory address of the **next instruction to be fetched**" (MCQ answer) |
+| **Instruction Register (IR)** | Holds the instruction **being executed** |
+| **Memory Address Register (MAR)** | Address of the memory location being read/written |
+| **Memory Data Register (MDR / MBR)** | Data being read from / written to that location |
+| **Accumulator (AC)** | Holds data from memory and ALU results |
+| **General purpose (R0 … Rn-1)** | Temporary data; used in assembly programs |
+| **Stack Pointer (SP)** | Points to the **top of the stack** |
+| **Flag / Status register** | Condition flags: **Carry, Zero, Negative, Overflow**, Extend |
+
+#### How registers work in one instruction cycle (fetch–decode–execute)
+1. **PC → MAR**: the address of the next instruction goes to MAR.
+2. Memory sends the instruction → **MDR → IR**. **PC = PC + 1**.
+3. **CU decodes** IR.
+4. Operands are loaded into **AC / general registers**; ALU executes.
+5. Result stored in AC (or written back via MAR/MDR); **flags** updated.
+
+- **Register sizes (GfG):** 8-bit, 16-bit (old), **32-bit**, **64-bit (modern)**, 128/256-bit (vector/crypto).
+- **Word length of a PC (MCQ):** the number of bits the CPU processes at once = register width → **64 bits** today (older PCs: 16/32 bits) (not from GfG).
+
+### Secondary storage (GfG)
+| Device | How it stores | Notes |
+|---|---|---|
+| **Magnetic tape** | Magnetic strip, **sequential access** | Cheap backup/archive |
+| **Magnetic disk (HDD)** | Magnetic platters, tracks and sectors | Random access; GB–TB |
+| **SSD** | Flash memory, **no moving parts** | Much faster than HDD, silent, costlier (not from GfG) |
+| **USB flash / memory card** | Flash | Portable |
+| **Optical disc** | Laser-read pits | CD, DVD, Blu-ray |
+| **WORM** | Write Once Read Many (laser) | Permanent records |
+
+### Optical storage (GfG)
+- GfG: "Optical memory uses a **laser beam** to store and retrieve digital data." Data = tiny **pits** in a **spiral track**. → MCQ "technology used in CD" and "technology for pinpoint precision in optical storage" = **LASER** (Light Amplification by Stimulated Emission of Radiation).
+
+| Disc | Capacity (GfG) | Laser | Notes |
+|---|---|---|---|
+| **CD** | ~700 MB (CD-ROM 600–700 MB) | Red/infrared (780 nm — not from GfG) | 12 cm, ~20,000 windings, 200–500 RPM |
+| **DVD** | 4.7–17 GB (~15× CD) | Red (650 nm — not from GfG) | Digital Video/Versatile Disc |
+| **Blu-ray** | 25 GB up to ~128 GB | **Blue-violet 405 nm** | Shorter wavelength → tracks closer → more data |
+- Variants: **-ROM** (read only), **-R** (write once), **-RW** (rewritable).
+- **Three optical storages (written):** **CD, DVD, Blu-ray** (also HD-DVD, magneto-optical).
+- **Advantages:** low cost per bit, portable, durable. **Disadvantages:** limited rewrite, slower than magnetic disks, complex drives (GfG).
+
+### Short notes (written)
+- **RAM:** volatile read/write main memory that holds running programs; types SRAM, DRAM.
+- **ROM:** non-volatile memory holding BIOS/boot program; types MROM, PROM, EPROM, EEPROM.
+- **Data:** raw unprocessed facts (see Data Units topic).
+- **Primary key:** a column (or set) that **uniquely identifies each row**; cannot be NULL or duplicate. **Foreign key:** a column in one table that refers to the **primary key of another table**, linking the tables (not from GfG).
+
+### Matching with definition (written — likely pairs)
+| Term | Definition |
+|---|---|
+| RAM | Volatile main memory for running programs |
+| ROM | Non-volatile memory holding boot firmware |
+| Cache | Small fast SRAM between CPU and RAM |
+| Register | Tiny fastest storage inside the CPU |
+| Program Counter | Holds address of next instruction |
+| CPU | Executes instructions (ALU + CU) |
+| Hard disk | Magnetic secondary storage |
+| Optical disc | Laser-read storage (CD/DVD) |
+
+### Which is NOT a form of memory? (MCQ)
+- Memory forms: register, cache, RAM, ROM, disk. Something like an **instruction opcode** (part of an instruction), a **bus**, or the **ALU** is **not** memory.
+
+### Common exam traps & quick MCQ facts
+- **PC** = address of the **next** instruction; **IR** = **current** instruction.
+- **MAR** holds an address; **MDR** holds data.
+- Fastest memory = **registers**; then cache → RAM → disk.
+- **ROM is non-volatile**; RAM is volatile.
+- **SRAM → cache** (no refresh); **DRAM → main memory** (refresh).
+- **EPROM = UV erase**; **EEPROM = electrical, byte-wise**.
+- CD uses **laser**; Blu-ray = **405 nm blue-violet** laser.
+- CD ≈ 700 MB; DVD 4.7–17 GB; Blu-ray 25–128 GB.
+- Word length of modern PC = **64 bits**.
+- More RAM → **fewer page faults** (less swapping).
+- CPU cannot directly access **secondary** memory.
+
+### How to answer the previous questions
+- **Technology in CD / pinpoint precision in optical storage:** laser (beam reads pits on spiral track).
+- **Word length of a PC:** 64 bits (bits processed at once; register width).
+- **Register with address of next instruction:** Program Counter.
+- **Non-volatile memory:** ROM (or flash/HDD option).
+- **Three optical storage names:** CD, DVD, Blu-ray (with capacities).
+- **Not a form of memory:** pick the option that is not storage (opcode/ALU/bus).
+- **Why more RAM improves performance:** fewer page faults / less swapping to disk.
+- **What is a register + common registers:** definition + register table + 5-step instruction cycle.
+- **Short notes RAM, ROM, primary key, foreign key, data:** use the short-note lines.
+- **Matching with definition:** use the matching table.
+
+*Source (GfG): Primary Memory; Computer Memory; Different Classes of CPU Registers; Optical Storage Systems; What is a Storage Device — https://www.geeksforgeeks.org/computer-science-fundamentals/primary-memory/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/ ; https://www.geeksforgeeks.org/computer-organization-architecture/different-classes-of-cpu-registers/ ; https://www.geeksforgeeks.org/computer-organization-architecture/optical-storage-systems/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/what-is-a-storage-device-definition-types-examples/. The primary/foreign key notes, "fewer page faults" reasoning, cache levels, flash, SSD details, DDR types, CD/DVD laser wavelengths and 64-bit word length are not from GfG.*
 
 **Previous MCQ questions:**
 - **Which technology is used in Compact Disk (CD)?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 55 (ET: N/A)]*
