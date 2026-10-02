@@ -44,102 +44,253 @@ Source: `all-previous-year-answer/written-answers/computer-fundamental.md` and `
 
 ## Computer Acronyms & Full Forms (12, 30)
 
+### What is an acronym / abbreviation?
+- An **abbreviation** is a short form of a long term. Example: **CPU** for Central Processing Unit.
+- An **acronym** is an abbreviation that is read like a word. Example: **RAM** ("ram"), **NASA**, **LASER**.
+- An **initialism** is read letter by letter. Example: **HTTP** (H-T-T-P), **USB**.
+- Real-life analogy: we say "Dhaka University" as "DU". Computer people do the same thing, because terms like "Hyper Text Transfer Protocol" are too long to say every time.
+- In exams, the question is usually "Write the full form of X, Y, Z" (1 mark each) or "Write short note on X" (full form + 1-2 line meaning).
+
 ### How to study acronyms
-- Full-form questions are the **most repeated** type in this chapter. Group them by area (network, hardware, files, software) and revise the groups.
+- Full-form questions are the **most repeated** type in this chapter (30 written + 12 MCQ). Group them by area (network, hardware, files, software, memory, Bangladesh) and revise the groups.
+- Always learn **three things** for each term: the full form, the area it belongs to, and one line on what it does. A "short note" question wants all three.
 - Full forms marked **(GfG)** are in the GfG list. Others are **(not from GfG)** — added because the question bank asks them.
+- Spelling matters. Write "Protocol", not "Protocal"; "Versatile", not "Versatail".
+
+### How to write a full-form answer (step by step)
+1. Write the short form in bold or capital letters.
+2. Write the full form, every word starting with a capital letter.
+3. Add one short line: what it is / what it does / which layer or device.
+4. If two forms are popular (e.g. OCR = Optical Character Reader **or** Recognition), write the common one and mention the other in brackets.
+
+Example answer: **SMTP** — Simple Mail Transfer Protocol. It is an application-layer protocol used to **send** e-mail from client to server and between mail servers (port 25).
 
 ### Networking & Internet
 | Short | Full form | Note |
 |---|---|---|
-| **HTTP** (GfG) | HyperText Transfer Protocol | Web page transfer |
-| **HTTPS** (not from GfG) | HyperText Transfer Protocol Secure | HTTP over SSL/TLS |
-| **SMTP** (GfG) | Simple Mail Transfer Protocol | **Sends** email |
-| **POP3** (not from GfG) | Post Office Protocol version 3 | **Receives** email |
-| **FTP** (GfG) | File Transfer Protocol | Upload/download files |
+| **HTTP** (GfG) | HyperText Transfer Protocol | Web page transfer, port 80 |
+| **HTTPS** (not from GfG) | HyperText Transfer Protocol Secure | HTTP over SSL/TLS, port 443 |
+| **SMTP** (GfG) | Simple Mail Transfer Protocol | **Sends** email, port 25 |
+| **POP3** (not from GfG) | Post Office Protocol version 3 | **Receives** (downloads) email, port 110 |
+| **IMAP** (GfG) | Internet Message Access Protocol | Reads mail kept on server, port 143 |
+| **FTP** (GfG) | File Transfer Protocol | Upload/download files, ports 20/21 |
+| **SFTP** (GfG) | Secure File Transfer Protocol | FTP over SSH |
 | **DNS** (GfG) | Domain Name System | Domain name → IP |
 | **DHCP** (not from GfG) | Dynamic Host Configuration Protocol | Gives IP addresses automatically |
 | **TCP / UDP** (GfG) | Transmission Control Protocol / User Datagram Protocol | Reliable / fast transport |
 | **TCP/IP** | Transmission Control Protocol / Internet Protocol | Internet protocol suite |
 | **IP** (GfG) | Internet Protocol | Addressing |
 | **ICMP** (not from GfG) | Internet Control Message Protocol | Error messages, ping |
-| **ARP** (not from GfG) | Address Resolution Protocol | IP → MAC |
+| **ARP** (GfG) | Address Resolution Protocol | IP → MAC |
 | **NAT** (not from GfG) | Network Address Translation | Private IP → public IP |
-| **MAC** (GfG) | Media Access Control | Hardware address |
-| **RIP / OSPF** (not from GfG) | Routing Information Protocol / Open Shortest Path First | Routing protocols |
-| **CSMA** (not from GfG) | Carrier Sense Multiple Access | Ethernet access method |
+| **MAC** (GfG) | Media Access Control | Hardware (physical) address, 48 bits |
+| **RIP / OSPF** (RIP GfG; OSPF not from GfG) | Routing Information Protocol / Open Shortest Path First | Routing protocols |
+| **BGP** (GfG) | Border Gateway Protocol | Routing between autonomous systems |
+| **CIDR** (GfG) | Classless Inter-Domain Routing | /24 style addressing |
+| **CSMA** (not from GfG) | Carrier Sense Multiple Access | Ethernet access method (CSMA/CD) |
+| **ARQ** (GfG) | Automatic Repeat Request | Error control |
 | **URL** (GfG) | Uniform Resource Locator | Web address |
 | **WWW** (GfG) | World Wide Web | |
-| **ISP / LAN / WAN** (GfG) | Internet Service Provider / Local / Wide Area Network | |
+| **ISP** (GfG) | Internet Service Provider | |
+| **LAN / MAN / WAN / PAN / WLAN** (GfG) | Local / Metropolitan / Wide / Personal / Wireless Local Area Network | |
+| **VPN** (GfG) | Virtual Private Network | Secure tunnel over public network |
+| **ADSL** (GfG) | Asymmetric Digital Subscriber Line | Broadband over phone line |
+| **ISDN** (GfG) | Integrated Services Digital Network | |
+| **ARPANET** (GfG) | Advanced Research Projects Agency Network | First packet network, 1969 |
+| **NIC** (GfG) | Network Interface Card | |
+| **UTP** (GfG) | Unshielded Twisted Pair | Cable |
+| **OSI** (GfG) | Open Systems Interconnection | 7-layer model |
+| **PDU** (GfG) | Protocol Data Unit | |
+| **PPP** (not from GfG — GfG table mixes it with P2P) | Point-to-Point Protocol | |
+| **P2P** (not from GfG) | Peer-to-Peer | |
+| **WAP** (GfG) | Wireless Application Protocol | |
+| **RDP** (GfG) | Remote Desktop Protocol | |
+| **SOAP** (GfG) | Simple Object Access Protocol | |
 | **VoIP** (not from GfG) | Voice over Internet Protocol | Calls over the internet |
 | **VSAT** (not from GfG) | Very Small Aperture Terminal | Satellite dish link |
 | **WiMAX** (not from GfG) | Worldwide Interoperability for Microwave Access | Wireless broadband (IEEE 802.16) |
+| **Wi-Fi** (GfG) | Wireless Fidelity | IEEE 802.11 |
 | **LTE** (not from GfG) | Long Term Evolution | 4G standard |
 | **GPS** (not from GfG) | Global Positioning System | Satellite location |
 | **BTRC** (not from GfG) | Bangladesh Telecommunication Regulatory Commission | |
-| **DoS** (not from GfG) | Denial of Service | Attack that blocks service |
+| **DoS / DDoS** (DoS GfG) | Denial of Service / Distributed Denial of Service | Attack that blocks service |
 | **IoT** | Internet of Things | Connected devices |
+| **SIM / SMS** (GfG) | Subscriber Identification (Identity) Module / Short Message Service | |
 
 ### Hardware & Memory
 | Short | Full form |
 |---|---|
 | **CPU / ALU** (GfG) | Central Processing Unit / Arithmetic and Logic Unit |
+| **CU** (not from GfG) | Control Unit |
 | **BIOS** (GfG) | Basic Input Output System |
+| **CMOS** (GfG) | Complementary Metal Oxide Semiconductor |
 | **RAM / ROM** (GfG) | Random Access Memory / Read Only Memory |
+| **SRAM / DRAM** (SRAM GfG) | Static / Dynamic Random Access Memory |
+| **VRAM** (GfG) | Video Random Access Memory |
 | **PROM** (not from GfG) | Programmable Read Only Memory |
-| **HDD** (GfG) | Hard Disc Drive |
+| **EPROM** (GfG) | Erasable Programmable Read Only Memory |
+| **EEPROM** (not from GfG) | Electrically Erasable Programmable Read Only Memory |
+| **HDD / SSD** (HDD GfG) | Hard Disk Drive / Solid State Drive |
+| **FDD** (GfG) | Floppy Disk Drive |
+| **CD-ROM** (GfG) | Compact Disc – Read Only Memory |
 | **USB** (GfG) | Universal Serial Bus |
-| **DVD** (GfG) | Digital Versatile Disc |
-| **LCD** (GfG) | Liquid Crystal Display |
-| **VGA / EGA** (not from GfG) | Video Graphics Array / Enhanced Graphics Adapter |
-| **ATM** (not from GfG) | Automated Teller Machine |
+| **DVD** (GfG) | Digital Versatile Disc (older name: Digital Video Disc) |
+| **CRT / LCD / LED** (GfG) | Cathode Ray Tube / Liquid Crystal Display / Light Emitting Diode |
+| **VDU** (GfG) | Visual Display Unit (monitor) |
+| **VGA / EGA / XGA** (VGA, EGA not from GfG; XGA GfG) | Video Graphics Array / Enhanced Graphics Adapter / Extended Graphics Array |
+| **AGP** (GfG) | Accelerated Graphics Port (GfG writes "Advanced Graphics Port") |
+| **ATA / ATAPI** (GfG) | Advanced Technology Attachment / ATA Packet Interface |
+| **DMA** (GfG) | Direct Memory Access |
+| **IC / LSI / VLSI** (GfG) | Integrated Circuit / Large Scale Integration / Very Large Scale Integration |
+| **PCB** (GfG) | Printed Circuit Board |
+| **ATM** (not from GfG) | Automated Teller Machine (banking). In networking, ATM = Asynchronous Transfer Mode (GfG) |
 | **OCR** (GfG) | Optical Character Reader/Recognition |
-| **MICR** (GfG) | Magnetic Ink Character Reader |
-| **SCSI / DIP** (not from GfG) | Small Computer System Interface / Dual Inline Package |
+| **OMR** (GfG) | Optical Mark Reader/Recognition |
+| **MICR** (GfG) | Magnetic Ink Character Reader/Recognition |
+| **BCR** (GfG) | Bar Code Reader |
+| **SCSI** (not from GfG) | Small Computer System Interface (said "scuzzy") |
+| **DIP** (not from GfG) | Dual In-line Package (IC chip with two rows of pins) |
 | **RAID** (not from GfG) | Redundant Array of Independent (Inexpensive) Disks |
+| **NAS** (GfG) | Network Attached Storage |
 | **MODEM** (GfG) | Modulator and Demodulator |
+| **UPS** (not from GfG) | Uninterruptible Power Supply |
+| **DAC / A/D** (GfG) | Digital to Analog Converter / Analog to Digital |
 
 ### Files, Software & Data
 | Short | Full form |
 |---|---|
 | **ASCII** (GfG) | American Standard Code for Information Interchange |
-| **JPEG / PNG / GIF / PDF** (GfG) | Joint Photographic Experts Group / Portable Network Graphics / Graphics Interchange Format / Portable Document Format |
-| **MIME** (not from GfG) | Multipurpose Internet Mail Extensions |
-| **XML / HTML / SQL** (GfG) | Extensible Markup Language / HyperText Markup Language / Structured Query Language |
+| **EBCDIC** (GfG) | Extended Binary Coded Decimal Interchange Code |
+| **BCD** (GfG) | Binary Coded Decimal |
+| **JPEG** (GfG) | Joint Photographic Experts Group |
+| **PNG / GIF / BMP** (GfG) | Portable Network Graphics / Graphics Interchange Format / Bitmap |
+| **PDF** (GfG) | Portable Document Format (by Adobe) |
+| **MPEG / MP3** (GfG) | Moving Picture Experts Group / MPEG-1 Audio Layer 3 |
+| **AVI** (GfG) | Audio Video Interleave |
+| **MIME** (GfG) | Multipurpose Internet Mail Extensions |
+| **XML / HTML / XHTML** (GfG) | Extensible Markup Language / HyperText Markup Language / Extensible HTML |
+| **SGML / GML** (GfG) | Standard Generalized Markup Language / General Markup Language |
+| **CSS** (GfG) | Cascading Style Sheets |
+| **SQL** (GfG) | Structured Query Language |
+| **DDL / DML / DCL** (GfG) | Data Definition / Manipulation / Control Language |
 | **DBMS / RDBMS** (GfG) | Database Management System / Relational DBMS |
-| **NTFS** (GfG) | New Technology File System |
-| **API / GUI** (GfG) | Application Programming Interface / Graphical User Interface |
+| **DBA** (GfG) | Database Administrator |
+| **NTFS / FAT** (GfG) | New Technology File System / File Allocation Table |
+| **API / GUI / CUI** (GfG) | Application Programming Interface / Graphical User Interface / Character User Interface |
+| **IDE** (GfG) | Integrated Development Environment |
+| **OOP** (GfG) | Object Oriented Programming |
 | **COBOL** (GfG) | Common Business Oriented Language |
 | **FORTRAN** (GfG) | Formula Translation |
-| **LRU** (not from GfG) | Least Recently Used (cache replacement rule) |
+| **BASIC** (GfG) | Beginner's All-purpose Symbolic Instruction Code |
+| **ALGOL** (GfG) | Algorithmic Language |
+| **JDBC** (GfG) | Java Database Connectivity |
+| **CGI** (GfG) | Common Gateway Interface |
+| **CMS** (GfG) | Content Management System |
+| **ERP** (GfG) | Enterprise Resource Planning |
+| **EDI** (GfG) | Electronic Data Interchange |
+| **CAD** (GfG) | Computer Aided Design |
+| **RTOS / DOS** (GfG) | Real-Time Operating System / Disk Operating System |
+| **FIFO / LIFO** (GfG) | First In First Out / Last In First Out |
+| **LRU** (not from GfG) | Least Recently Used (cache/page replacement rule) |
+| **CRC** (GfG) | Cyclic Redundancy Check |
 | **CPM** (not from GfG) | Critical Path Method |
+| **CMP** (not from GfG) | Chip Multi-Processor (multi-core on one chip); in management, Change Management Plan (verify which the exam means) |
 | **CODASYL** (not from GfG) | Conference on Data Systems Languages |
 | **MOOC** (not from GfG) | Massive Open Online Course |
 | **ICM / VRF** (not from GfG, from the bank answers) | Cisco Intelligent Contact Management / Virtual Routing and Forwarding |
 
+### Measurement & speed units (GfG)
+| Short | Full form | Note |
+|---|---|---|
+| **bps / Kbps** | bits per second / kilobits per second | small **b** = bit |
+| **KB / MB / GB / TB** | Kilo / Mega / Giga / Tera **Bytes** | capital **B** = byte |
+| **DPI** | Dots Per Inch | printer/scanner resolution |
+| **FPS** | Frames Per Second | video |
+| **FLOPS** | Floating Point Operations Per Second | supercomputer speed |
+| **CPI** | Cycles (Clock cycles) Per Instruction | CPU performance |
+| **RGB / CMYK** | Red Green Blue / Cyan Magenta Yellow Key(black) | screen colours / printer colours |
+
 ### Special cases
-- **VIRUS:** virus is not a true acronym. The popular back-formed expansion is "Vital Information Resources Under Siege" (not from GfG).
-- **WiFi:** a trademark term, often explained as "Wireless Fidelity" (not from GfG).
-- Unclear terms in questions: ITSQN, ACNS, PoSQL, TEST SYNC — meaning is unclear from the question text; check the source exam (verify). GARP is often Generic Attribute Registration Protocol (verify).
+- **VIRUS:** virus is not a true acronym. The popular back-formed expansion is "Vital Information Resources Under Siege" (not from GfG). Write this in the exam, and add one line: "a program that copies itself and damages files".
+- **WiFi:** a trademark term; GfG writes it as "Wireless Fidelity".
+- **MIRC** in an MCQ is almost always a misprint of **MICR** (Magnetic Ink Character Reader/Recognition) — used on bank cheques (not from GfG).
+- **Windows NT / XP:** NT = New Technology, XP = eXPerience (GfG writes "Experienced").
+- **ATM** has two meanings: banking (Automated Teller Machine) and networking (Asynchronous Transfer Mode). Read the question context.
+- Unclear terms in questions: ITSQN, ACNS, PoSQL, TEST SYNC — meaning is unclear from the question text; check the source exam (verify). PoSQL is most likely a misprint of **PostgreSQL** (not from GfG). GARP is often Generic Attribute Registration Protocol, or Gratuitous ARP (verify). ACNS is often Cisco Application and Content Networking System (verify).
+- The 2026 Bengali written items ("RAIN, FRAME, NAME, HEART") are garbled in the question text; answer them as "write the expanded form" — if the words are not real computer acronyms, say so and expand any that are (verify).
 
-### Question-style answers
-- **API, GUI, RAID, LRU table:** GUI = visual interface with windows/icons; RAID = many disks as one for speed/safety; API = rules that let programs talk to each other; LRU = replace the block unused for the longest time.
-- **SMTP vs POP3:** SMTP sends mail; POP3 downloads mail to the client.
-- **URL, FTP, ASCII, BIOS (short explanation):** URL = address of a web resource; FTP = protocol to move files between computers; ASCII = 7-bit code for 128 characters; BIOS = start-up firmware.
-
-### Memory tricks
-- Protocol ending **P** = protocol (HTTP, FTP, SMTP). Words that end **Unit / Drive / Disc** = hardware.
-- CODASYL is asked 3 times as an MCQ. Answer: Conference on Data Systems Languages.
-
+### Most-asked families (memory map)
 ```mermaid
 flowchart TD
   A["Acronyms"] --> N["Network: HTTP, SMTP, DHCP, DNS"]
   A --> H["Hardware: CPU, RAM, BIOS, USB"]
   A --> F["Files: JPEG, PNG, ASCII"]
   A --> S["Software: API, GUI, SQL"]
+  A --> M["Memory: ROM, PROM, EPROM, EEPROM"]
+  A --> B["Bangladesh / Telecom: BTRC, VSAT, LTE, WiMAX"]
 ```
-Study in groups. Most exam full forms fall into these four groups.
+Study in groups. Most exam full forms fall into these groups.
 
-*Source (GfG): Computer Related Terms Abbreviations (A to Z) — https://www.geeksforgeeks.org/ssc-banking/computer-related-terms-abbreviations/. The page https://www.geeksforgeeks.org/important-computer-abbreviations-for-bank-exams/ returned 404 and was not read. Entries marked "not from GfG" are added from general knowledge and the question bank.*
+### Close-pair comparison tables (exam favourite)
+| Pair | Difference |
+|---|---|
+| SMTP vs POP3 vs IMAP | SMTP **sends**; POP3 **downloads and usually deletes** from server; IMAP **keeps mail on server** and syncs |
+| HTTP vs HTTPS | HTTPS adds SSL/TLS encryption; port 80 vs 443 |
+| TCP vs UDP | TCP: connection-oriented, reliable, slower. UDP: connectionless, fast, no guarantee |
+| DNS vs DHCP | DNS: name → IP. DHCP: gives an IP to a new device |
+| ARP vs RARP | ARP: IP → MAC. RARP: MAC → IP (not from GfG) |
+| OCR vs OMR vs MICR | OCR reads printed **characters**; OMR reads **marks/bubbles**; MICR reads **magnetic-ink** cheque numbers |
+| Wi-Fi vs WiMAX | Wi-Fi: IEEE **802.11**, short range LAN. WiMAX: IEEE **802.16**, long range MAN |
+| GUI vs CUI | GUI uses windows/icons/mouse; CUI (CLI) uses typed commands |
+| bit vs Byte | 1 Byte = 8 bits; small b = bit, capital B = Byte |
+| PROM vs EPROM vs EEPROM | write once / erase with UV light / erase electrically |
+
+### Question-style answers
+- **API, GUI, RAID, LRU table:** GUI = visual interface with windows/icons; RAID = many disks used as one for speed/safety; API = rules that let programs talk to each other; LRU = replace the block unused for the longest time.
+- **SMTP vs POP3:** SMTP sends mail; POP3 downloads mail to the client.
+- **URL, FTP, ASCII, BIOS (short explanation):** URL = address of a web resource; FTP = protocol to move files between computers; ASCII = 7-bit code for 128 characters; BIOS = start-up firmware that runs POST and loads the OS.
+- **URL, VoIP, Broadband:** VoIP = voice calls sent as IP packets; Broadband = high-speed always-on internet (wide frequency band), e.g. ADSL, fibre, cable.
+- **Short note on SMTP, RIP, RDBMS:** RIP = distance-vector routing protocol, hop count, max 15 hops; RDBMS = DBMS that stores data in related tables (rows and columns) with keys, e.g. MySQL, Oracle.
+- **IEEE standards of Wi-Fi and WiMAX:** 802.11 and 802.16.
+
+### Memory tricks
+- Protocol ending **P** = protocol (HTTP, FTP, SMTP, DHCP). Words that end **Unit / Drive / Disc** = hardware.
+- **"-ROM" ladder:** ROM → PROM (Programmable) → EPROM (Erasable) → EEPROM (Electrically Erasable). Each step adds one word at the front.
+- **"-ML" = Markup Language:** HTML, XML, SGML, WML.
+- **"-AN" = Area Network:** PAN < LAN < MAN < WAN (size increases).
+- CODASYL is asked 3 times as an MCQ. Answer: Conference on Data Systems Languages (the group that created COBOL).
+
+### Common exam traps & quick MCQ facts
+- COBOL = **Common Business Oriented Language** (not "Computer Business…").
+- FORTRAN = **Formula Translation** (first high-level language, 1957).
+- DVD = **Digital Versatile Disc** — the old "Digital Video Disc" is also accepted.
+- OCR = Optical **Character** Reader/Recognition — not "Optical Code Reader".
+- MICR = **Magnetic Ink** Character Reader — banks use it on cheques.
+- LCD = **Liquid Crystal Display** (not "Light Crystal").
+- GPS = Global **Positioning** System.
+- SQL = **Structured** Query Language (not "Standard" or "Simple").
+- DIP = **Dual In-line Package**.
+- MAC address = 48 bits; IPv4 = 32 bits; IPv6 = 128 bits (not from GfG).
+- POP3 port 110, SMTP 25, HTTP 80, HTTPS 443, FTP 21, DNS 53 (not from GfG).
+- ASCII is **7-bit** (128 characters); extended ASCII 8-bit (256).
+- Wi-Fi = IEEE 802.11; WiMAX = IEEE 802.16; Bluetooth = IEEE 802.15.1 (not from GfG).
+- VIRUS = Vital Information Resources Under Siege.
+- BTRC = Bangladesh Telecommunication Regulatory Commission (formed 2002, not from GfG).
+
+### How to answer the previous questions
+- **"Full form of X" MCQ (LCD, SQL, OCR, DIP, CMP, MIRC):** pick from the tables above. MIRC → treat as MICR. CMP → Chip Multi-Processor (verify option list).
+- **CODASYL MCQ (asked 3 times):** Conference on Data Systems Languages.
+- **TEST SYNC / ICM / VRF (Pubali 2012):** VRF = Virtual Routing and Forwarding (one router keeps many separate routing tables); ICM = Cisco Intelligent Contact Management; TEST SYNC — unclear, verify.
+- **Written "Write full form of 4-5 terms" (HTTP, DVD, SMTP, ASCII, DHCP, ICMP, NAT, MAC, TCP/IP, POP3, VSAT, LCD, BTRC, WiMAX, LTE, IoT, RDBMS, FORTRAN, DNS, TCP, FTP, ARP, UDP, JPEG, RAID, VGA, EGA, MIME, PNG, OSPF, COBOL, MOOC):** write each full form + one line of meaning. All are in the tables.
+- **"Full form of VIRUS / WiFi / DoS / BIOS / OSPF / DVD":** see Special cases and tables.
+- **"Short note: SMTP, RIP, RDBMS, ITSQN":** full form + 2 lines each; for ITSQN say the term is not standard (verify).
+- **"Fill the idea: GUI, RAID, API, LRU":** use the Question-style answers above.
+- **"Explain URL, FTP, ASCII, BIOS" / "URL, VoIP, Broadband":** full form + what it does + one example (e.g. URL `https://www.bb.org.bd/index.php`).
+- **Mixed short questions (Plaintext, Gateway layer, father of computer, Wi-Fi/WiMAX IEEE, HTML empty tags):** Plaintext = readable data before encryption; Gateway works at **all layers / mostly application layer** (it translates between different protocols); father of computer = Charles Babbage; 802.11 / 802.16; empty tags `<br>`, `<img>`, `<hr>`.
+- **GPS MCQ:** (b) Global Positioning System.
+- **Unclear Bengali items ("RAIN, FRAME, NAME, HEART" etc.):** expand the ones that are real terms (e.g. FRAME = data-link layer data unit), and state clearly when a word is not a standard acronym (verify the original paper).
+
+*Source (GfG): Computer Related Terms Abbreviations (A to Z) — https://www.geeksforgeeks.org/ssc-banking/computer-related-terms-abbreviations/ (re-read at https://www.geeksforgeeks.org/computer-related-terms-abbreviations/); Technical Terminology of Computer — https://www.geeksforgeeks.org/computer-networks/technical-terminology-of-computer/. The page https://www.geeksforgeeks.org/important-computer-abbreviations-for-bank-exams/ returned 404 and was not read. Entries marked "not from GfG" are added from general knowledge and the question bank.*
 
 **Previous MCQ questions:**
 - **CMP এর পূর্ণ অভিব্যক্তি হলো-** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*
@@ -189,67 +340,23 @@ Study in groups. Most exam full forms fall into these four groups.
 
 ## Input & Output Devices (Keyboard, Monitor, Printer, Scanner, OCR/OMR/MICR) (19, 10)
 
+### What is an I/O device?
+- GfG: "An input/output (I/O) device is any hardware that enables a human user or another system to communicate with a computer."
+- Simple idea: a computer is a "brain in a box". Input devices are its **eyes and ears**; output devices are its **mouth and hands**.
+- All I/O devices are **peripherals** — they sit around the CPU, outside the main processing unit.
+
 ### Input vs output
 - **Input device:** sends data or signals **to** the computer (keyboard, mouse, scanner). **Output device:** shows results **from** the computer (monitor, printer).
 - **Data is entered through an input device** (MCQ). **Keyboard** = input device (also called a **transducer**: it changes key presses into electrical signals). **Monitor** and **printer** = output. **Monitor = VDU** (Visual Display Unit). "Not an input device": monitor.
-- **Both input and output:** touchscreen, external hard drive, USB drive. A **touch screen** is an input/output device.
+- **Both input and output (hybrid):** touchscreen, external hard drive, USB flash drive, modem, network card. A **touch screen** is an input/output device: it shows data (output) and takes touches (input).
 - **Two optical input devices:** OCR, OMR, barcode reader, scanner.
 
-### Input devices
-| Group | Devices |
-|---|---|
-| Keyboard | 84/101/104/108 keys; keys: typing, numeric, control, function (F1–F12), special |
-| Pointing | Mouse, joystick, trackball, light pen |
-| Scanning | Scanner, **OCR, OMR, MICR**, barcode reader |
-| Audio / video | Microphone, webcam, digitizer |
-- **Modifier keys** (Shift, Ctrl, Alt) change what other keys do.
-
-### Scanning and recognition devices
-| Device | Reads | Use |
-|---|---|---|
-| **OCR** (Optical Character Recognition) | Printed text as **characters** | Turns a scanned page into **editable text** (MCQ: "translate dots into text" = OCR) |
-| **OMR** (Optical Mark Recognition) | **Pencil/pen marks** in bubbles | Exam answer sheets, surveys |
-| **MICR** (Magnetic Ink Character Recognition) | Magnetic ink characters | Bank **cheques** |
-| **Barcode reader** | Bars | Shops, inventory |
-- **OCR vs OMR (written):** OCR reads actual text (complex, can store text; first used 1914); OMR reads marked positions (simple, higher accuracy; needs timing tracks).
-- **OMR vs MICR (written):** OMR reads any ink mark on forms; MICR reads only special magnetic-ink characters on cheques (used in banks; harder to forge; special fonts CMC-7/E-13B).
-- **MICR code has** bank/branch code, account number, cheque number, transaction code; **not** a country code (MCQ).
-- **How OCR works:** scan → make black-and-white image → find dark areas → detect characters → recognise by pattern/feature matching. Weak on handwriting; used in mobile banking cheques, plates.
-- **Barcode reader emits light (MCQ):** black bars absorb light, white bars reflect; sensor turns the reflection into a signal that is decoded. 1D (ISBN) and 2D (QR) codes.
-
-### Output devices
-| Device | Notes |
-|---|---|
-| **Monitor** | CRT, LCD, LED, OLED, plasma |
-| **Printer** | Impact (dot matrix) and non-impact (inkjet, laser) |
-| **Plotter** | Large vector drawings; "produces the **best quality graphics**" for engineering drawings (MCQ: Plotter) |
-| **Speaker, projector, headphone** | Sound / large display |
-- **Plotter is an output device** using pens (written).
-
-### Monitors
-| Type | How it works |
-|---|---|
-| **CRT** | **Electron beam** hits phosphor (MCQ); bulky; flicker |
-| **LCD** | Liquid crystals + backlight; slim, low power |
-| **LED** | LCD with LED backlight |
-| **Plasma** | Gas lit by a **grid of electrodes** (MCQ) |
-| **Active matrix (TFT)** | Each pixel has a transistor → **TFT** technology (MCQ) |
-- **Laptops** commonly use **flat panel displays** (MCQ).
-- **Refresh rate** is measured in **Hz**; an image should be refreshed at least **60 times/second** (MCQ). Higher Hz = smoother.
-- **Pixel** = smallest dot of an image. **Resolution** = number of pixels **width × height** (e.g. 1920 × 1080). More pixels = sharper. Pixel number 130 alone is not a resolution; **PPI** (pixels per inch) is pixel density. (Explanation of the "130" item is from the bank's answer.)
-- **What to check when buying a monitor (written):** size, resolution, panel type (LED/IPS), refresh rate, response time, ports (HDMI/VGA), eye comfort, price.
-- **Graphics card:** a card that renders images and video and sends them to the monitor (has its own GPU).
-
-### Printers
-- **Impact** (touches paper): **dot matrix** – print head with 9–24 **pins**, **ribbon**, **platen**. Noisy, can print carbon copies (multi-part forms). **Main parts of dot matrix printer (written):** print head (pins), ribbon, platen, carriage.
-- **Non-impact:** **inkjet** (sprays liquid ink), **laser** (laser + drum + toner; fast, high quality).
-- **Printer resolution** is measured in **DPI (dots per inch)** (MCQ). **Toner cartridges** are the easiest computer component to recycle (MCQ answer).
-
-| Point | Dot matrix | Inkjet | Laser |
-|---|---|---|---|
-| Type | Impact | Non-impact | Non-impact |
-| Quality | Low | Good colour | High |
-| Speed | Slow, noisy | Medium | Fast |
+### How data flows (step by step)
+1. The user acts (presses a key, moves a mouse, scans a page).
+2. The input device turns the action into an **electrical / digital signal**.
+3. The signal goes through a port (USB, PS/2, Bluetooth) to the CPU.
+4. The CPU processes it using memory.
+5. The result is sent to an output device (monitor, printer, speaker), which turns it back into something a human can see or hear.
 
 ```mermaid
 flowchart LR
@@ -259,7 +366,187 @@ flowchart LR
 ```
 Input devices send data in, output devices show results, and some devices do both.
 
-*Source (GfG): Input and Output Devices; What is a Monitor; Difference between CRT and LCD; Types of Printers; Difference between OMR and MICR; Difference between OMR and OCR; What is OCR; What is a Barcode Reader — https://www.geeksforgeeks.org/computer-science-fundamentals/input-and-output-devices/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/what-is-a-monitor/ ; https://www.geeksforgeeks.org/difference-between-crt-and-lcd/ ; https://www.geeksforgeeks.org/computer-organization-architecture/types-of-printers/ ; https://www.geeksforgeeks.org/difference-between-omr-and-micr/ ; https://www.geeksforgeeks.org/techtips/difference-between-omr-and-ocr/ ; https://www.geeksforgeeks.org/what-is-optical-character-recognition-ocr/ ; https://www.geeksforgeeks.org/what-is-a-barcode-reader/. TFT, plasma electrodes, 60 Hz refresh, DPI, MICR code contents and toner recycling are not from GfG (from the question bank).*
+### Input devices (GfG classification)
+GfG groups input devices as: keyboard devices, pointing devices, composite devices, game controllers, visual devices and audio input devices.
+
+| Group | Devices |
+|---|---|
+| Keyboard | 84 or 101/102 keys; modern 104/108 keys (Windows keys) |
+| Pointing | Mouse, joystick, trackball, light pen, touchpad |
+| Scanning | Scanner, **OCR, OMR, MICR**, barcode reader |
+| Audio / video | Microphone, webcam, digitizer (graphic tablet) |
+
+#### Keyboard key types (GfG)
+| Key type | Examples / job |
+|---|---|
+| Typing (alphanumeric) keys | A–Z, 0–9 |
+| Numeric keypad | about 17 keys on the right; numbers or cursor moves |
+| Function keys | F1–F12 on the top row |
+| Control keys | Arrow keys, Home, End, Insert, Delete, Ctrl, Alt, Esc |
+| Special keys | Enter, Shift, Caps Lock, Num Lock, Tab, Print Screen |
+- **Modifier keys** (Shift, Ctrl, Alt) change what other keys do.
+
+#### Pointing and other input devices (GfG)
+- **Mouse:** most common pointing device. Left button selects/moves; right button opens extra menus.
+- **Joystick:** a stick with a ball at the base sliding in a socket; moves in all directions. Used in **CAD** and video games.
+- **Trackball:** a half-inserted ball you roll with your fingers; mouse alternative on some laptops.
+- **Light pen:** pen-shaped; has a **photocell** and optical system in a tube. It detects screen location and lets you select or draw on the monitor.
+- **Scanner:** works like a photocopier; turns a paper image into a **digital** file.
+- **Webcam:** small digital video camera, usually USB or built-in.
+- **Digitizer / graphic tablet:** converts analog drawings into digital (numeric) values.
+- **Microphone:** converts voice into a digital signal.
+
+### Scanning and recognition devices
+| Device | Reads | Use |
+|---|---|---|
+| **OCR** (Optical Character Recognition) | Printed text as **characters** | Turns a scanned page into **editable text** (MCQ: "translate dots into text" = OCR) |
+| **OMR** (Optical Mark Recognition) | **Pencil/pen marks** in bubbles | Exam answer sheets, surveys, lottery forms |
+| **MICR** (Magnetic Ink Character Recognition) | Magnetic ink characters | Bank **cheques** |
+| **Barcode reader** | Bars (light and dark lines) | Shops, inventory, library |
+- **OCR vs OMR (written):** OCR reads actual text (complex, can store text; first used 1914); OMR reads marked positions (simple, higher accuracy; needs timing tracks).
+- **OMR vs MICR (written):** OMR reads any ink/pencil mark on forms; MICR reads only special magnetic-ink characters on cheques (used in banks; harder to forge; special fonts CMC-7/E-13B).
+- **MICR code has** bank/branch code, account number, cheque number, transaction code; **not** a country code (MCQ).
+- **How OCR works:** scan → make black-and-white image → find dark areas → detect characters → recognise by pattern/feature matching → output editable text. Weak on handwriting; used in mobile banking cheques, number plates, passport reading.
+- **OCR is both hardware and software.** The scanner is the hardware; the **OCR software** does the "dots → text" work. So for "which type of software translates scanned text into editable text" → **OCR software**.
+- **Barcode reader emits light (MCQ):** black bars absorb light, white bars reflect; a sensor turns the reflection into a signal that is decoded into alphanumeric values. 1D (ISBN, UPC) and 2D (QR) codes.
+
+#### OCR vs OMR vs MICR — full comparison
+| Point | OCR | OMR | MICR |
+|---|---|---|---|
+| Reads | Printed characters | Marks in fixed positions | Magnetic-ink characters |
+| Technology | Optical (light) + recognition software | Optical (light reflection) | Magnetic |
+| Ink | Any normal ink | Pencil / dark pen | Special iron-oxide ink |
+| Accuracy | Lower (depends on font) | High | Very high |
+| Speed | Medium | Fast | Very fast |
+| Typical use | Digitising books, forms | MCQ answer sheets | Cheque clearing |
+| Forgery safety | Low | Low | High |
+
+### Output devices
+| Device | Notes |
+|---|---|
+| **Monitor** | CRT, LCD, LED, OLED, plasma |
+| **Printer** | Impact (dot matrix) and non-impact (inkjet, laser) |
+| **Plotter** | Large vector drawings with continuous lines; "produces the **best quality graphics**" for engineering drawings (MCQ: Plotter) |
+| **Speaker, headphone** | Sound |
+| **Projector** | Large image on a screen |
+| **Braille reader** | Raised dots for blind users (GfG) |
+| **Video card** | Board that improves display output (GfG lists it under output) |
+- **Plotter is an output device** using pens or ink to draw continuous lines (vector graphics), used in engineering, architecture and maps (written).
+
+### Monitors
+| Type | How it works |
+|---|---|
+| **CRT** | **Electron beam** hits phosphor (MCQ); bulky; flicker |
+| **LCD** | Liquid crystals between two glass layers + backlight; slim, low power |
+| **LED** | LCD with LED backlight (instead of CCFL); brighter, thinner |
+| **OLED** | Each pixel makes its own light; true black, no backlight |
+| **Plasma** | Gas lit by a **grid of electrodes** (MCQ) |
+| **Active matrix (TFT)** | Each pixel has a transistor → **TFT** technology (MCQ) |
+- **Laptops / portable computers** commonly use **flat panel displays** (LCD/LED) (MCQ).
+- Each pixel has 3 sub-pixels: **Red, Green, Blue**. Mixing their brightness gives all colours.
+- **Refresh rate** is measured in **Hz**; an image should be refreshed at least **60 times/second** (MCQ). Higher Hz (120, 144, 240) = smoother.
+- **Response time** = time a pixel takes to change colour (1–5 ms on gaming monitors).
+- **Aspect ratio** = width : height (16:9 normal, 21:9 ultrawide).
+
+#### CRT vs LCD
+| Point | CRT | LCD |
+|---|---|---|
+| Technology | Electron gun + phosphor | Liquid crystal + backlight |
+| Size / weight | Bulky, heavy | Thin, light |
+| Power | High | Low |
+| Radiation / flicker | More | Less |
+| Viewing angle | Wide | Narrower (older LCDs) |
+| Cost today | Obsolete | Cheap |
+
+### Pixel, resolution and the related formulas
+- **Pixel** (picture element) = smallest dot of an image.
+- **Resolution** = number of pixels **width × height** (e.g. 1920 × 1080). More pixels = sharper.
+- **PPI** (pixels per inch) = pixel density on a screen. **DPI** (dots per inch) = printer/scanner resolution.
+
+Formulas:
+- Total pixels = W × H.
+- PPI = √(W² + H²) ÷ diagonal size in inches.
+- Video memory for one frame (bytes) = W × H × (bits per pixel) ÷ 8.
+
+Worked example 1 — total pixels: 1920 × 1080 = **2,073,600 pixels** (about 2 megapixels, "Full HD").
+
+Worked example 2 — frame memory: 1024 × 768 screen, 24-bit colour → 1024 × 768 × 24 ÷ 8 = 2,359,296 bytes ≈ **2.25 MB**.
+
+Worked example 3 — PPI: a 15.6-inch 1920 × 1080 laptop → √(1920² + 1080²) = √(3,686,400 + 1,166,400) = √4,852,800 ≈ 2203 → 2203 ÷ 15.6 ≈ **141 PPI**.
+
+Worked example 4 — "pixel number 130": a single number is **not** a resolution. If it means 130 pixels per inch, then a 10 × 8 inch image has 1300 × 1040 pixels. (Explanation of the "130" item is from the bank's answer; formulas are not from GfG.)
+
+- **What to check when buying a monitor (written):** size, resolution, panel type (LED/IPS/OLED), refresh rate, response time, aspect ratio, ports (HDMI/VGA/DisplayPort/USB-C), brightness/contrast, eye comfort (blue-light filter, flicker-free), power use, warranty and price.
+- **Graphics card (video card):** an expansion card that renders images and video and sends them to the monitor. It has its own processor (**GPU**) and memory (**VRAM**). Integrated graphics share system RAM; dedicated cards are faster for games and design.
+
+### Printers
+- **Impact** (touches paper through a ribbon): **dot matrix** – print head with 9–24 **pins**, **ribbon**, **platen**. Noisy, can print carbon copies (multi-part forms). **Main parts of dot matrix printer (written):** print head (pins), ink ribbon, platen (roller), carriage/tractor feed, paper feed.
+  - Character printers (one character at a time): dot matrix, daisy wheel.
+  - Line printers (one line at a time): drum, chain.
+- **Non-impact (page printers):** **inkjet** (sprays liquid ink through tiny nozzles), **laser** (laser + photosensitive drum + toner + heat fuser; fast, high quality), **LED printer** (LED array instead of laser), **thermal** (heat on special paper — receipts), **solid ink** (Xerox; melts wax-like sticks), **3D printer** (builds objects layer by layer — additive manufacturing).
+- **Multifunction (all-in-one):** print + scan + copy + fax in one box.
+- **Printer resolution** is measured in **DPI (dots per inch)** (MCQ). Speed: **PPM** (pages per minute) for page printers, **CPS** (characters per second) for dot matrix (not from GfG). **Toner cartridges** are the easiest computer component to recycle (MCQ answer).
+
+#### How a laser printer prints (step by step)
+1. The drum is given an electric charge.
+2. A laser "draws" the page on the drum, removing charge where ink should go.
+3. Toner powder sticks to the drawn areas.
+4. The drum rolls the toner onto paper.
+5. A hot **fuser** melts the toner into the paper.
+
+| Point | Dot matrix | Inkjet | Laser |
+|---|---|---|---|
+| Type | Impact | Non-impact | Non-impact |
+| Quality | Low | Good colour, photos | High (sharp text) |
+| Speed | Slow, noisy | Medium | Fast |
+| Consumable | Ribbon | Ink cartridge | Toner |
+| Carbon copies | Yes | No | No |
+| Running cost | Very low | High per page | Low per page |
+
+#### Impact vs non-impact
+| Impact | Non-impact |
+|---|---|
+| Head hits ribbon onto paper | No physical strike |
+| Noisy | Quiet |
+| Cheap consumables, multi-part forms | Better quality, many fonts |
+| Dot matrix, daisy wheel, drum, chain | Inkjet, laser, thermal, LED |
+
+### Advantages and disadvantages (monitors, GfG)
+- Advantages: low power (LED/LCD), high resolution (4K), slim, many ports (HDMI, DisplayPort, USB-C).
+- Disadvantages: cost of high-end panels, e-waste, **blue light → eye strain**, needs desk space.
+
+### Common exam traps & quick MCQ facts
+- Monitor = **VDU**. It is the primary output device.
+- Keyboard is an **input** device (a transducer). Monitor is **not** an input device.
+- Touchscreen, modem, USB drive = **both** input and output.
+- OCR → characters/editable text; OMR → bubbles; MICR → cheques.
+- MICR line has **no country code**.
+- Barcode reader **emits light** (laser/LED) and reads reflection.
+- CRT uses an **electron beam**; plasma uses a **grid of electrodes**; active matrix = **TFT**.
+- Printer resolution = **DPI**; monitor density = **PPI**; refresh rate = **Hz**, minimum about **60 Hz**.
+- Best quality large graphics = **plotter**.
+- Dot matrix = impact printer with **pins**; can print carbon copies.
+- Laser printer uses **toner**; inkjet uses liquid ink.
+- Light pen uses a **photocell**.
+- Joystick is used in CAD and games.
+
+### How to answer the previous questions
+- **"Which is output / not input / keyboard is a…" MCQs:** monitor, printer, speaker, plotter = output; keyboard = input device (transducer).
+- **"Data are entered through…":** input device (keyboard).
+- **"Monitor is also called…":** VDU.
+- **MICR code does not contain…:** country code.
+- **"Translate array of dots into text" / "scanner converts paper to editable document" / "software that translates scanned text":** OCR.
+- **"Barcode reader emits…":** light (a laser/LED beam).
+- **Plasma grid / active matrix / portable monitor / CRT image / refresh rate:** electrodes / TFT / flat panel (LCD) / electron beam / 60 times per second (60 Hz).
+- **"Best quality graphics reproduction":** plotter. **"Printer resolution measured in":** DPI.
+- **Written "What is OCR? OCR vs OMR" / "OMR vs MICR":** definition + how OCR works (5 steps) + the comparison table above.
+- **"Resolution of a screen" / "Pixel and resolution":** define pixel, resolution = W × H, give 1920 × 1080 example and total-pixel calculation.
+- **"Pixel number 130 → resolution?":** explain that resolution needs width × height; show the PPI interpretation (worked example 4).
+- **"Plotter / Touch screen — what type of device?":** plotter = output; touch screen = both input and output.
+- **"What is a graphics card?" / "Main parts of dot matrix printer":** see the graphics card and impact printer bullets.
+- **"Factors when buying a monitor":** list the 10 factors above with one line each.
+
+*Source (GfG): Input and Output Devices; What is a Monitor; Difference between CRT and LCD; Types of Printers; Difference between OMR and MICR; Difference between OMR and OCR; What is OCR; What is a Barcode Reader — https://www.geeksforgeeks.org/computer-science-fundamentals/input-and-output-devices/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/what-is-a-monitor/ ; https://www.geeksforgeeks.org/difference-between-crt-and-lcd/ ; https://www.geeksforgeeks.org/computer-organization-architecture/types-of-printers/ ; https://www.geeksforgeeks.org/difference-between-omr-and-micr/ ; https://www.geeksforgeeks.org/techtips/difference-between-omr-and-ocr/ ; https://www.geeksforgeeks.org/what-is-optical-character-recognition-ocr/ ; https://www.geeksforgeeks.org/what-is-a-barcode-reader/. TFT, plasma electrodes, 60 Hz refresh, DPI, MICR code contents, toner recycling, PPM/CPS and the PPI/frame-memory formulas are not from GfG (from the question bank and general knowledge).*
 
 **Previous MCQ questions:**
 - **কোনটি আউটপুট ডিভাইস?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*
@@ -296,58 +583,83 @@ Input devices send data in, output devices show results, and some devices do bot
 
 ## Computer History, Generations & Inventors (15, 13)
 
+### Why learn computer history?
+- Exams love "who invented X", "first Y" and "which generation used Z" questions. They are 1-mark MCQs and easy marks if you remember a few tables.
+- The story has one main idea: **every new switching device made computers smaller, faster, cheaper and more reliable** — gears → vacuum tubes → transistors → ICs → microprocessors → AI chips.
+- A **computer generation** means a period in which computers were built with one main technology (GfG: each generation is "marked by technological advancement in hardware components, programming capabilities and performance").
+
 ### Before electronic computers
 | Device | Year | Person | Fact |
 |---|---|---|---|
-| **Abacus** | ~4000 BCE (GfG) | China | First calculating device |
-| **Napier's Bones** | 1617 | John Napier | Multiplication rods |
-| **Pascaline** | 1642–44 | Blaise Pascal | Add and subtract |
-| **Stepped Reckoner** | 1673 | Leibniz | All four operations |
-| **Difference Engine** | 1820s | **Charles Babbage** | Polynomials |
-| **Analytical Engine** | 1830s | **Charles Babbage** | First general-purpose design → "Father of the Computer" |
-| **First algorithm** | 1840s | **Ada Lovelace** | **First programmer** |
-| **Tabulating machine** | 1890 | Herman Hollerith | Punch cards; US Census; led to IBM |
-| **Mark I** | 1944 | IBM + Harvard | First programmable digital computer (GfG) |
-| **ENIAC** | 1945 | Eckert and Mauchly | **First general-purpose electronic computer** |
+| **Abacus** | ~4000 BCE (GfG) | China | First calculating device; beads on rods; add/subtract |
+| **Napier's Bones** | 1617 | John Napier | Ivory multiplication rods; introduced decimal point idea (GfG) |
+| **Pascaline** | 1642–44 | Blaise Pascal | Add and subtract with gears; made for his tax-collector father |
+| **Stepped Reckoner** | 1673 | Leibniz | All four operations; used fluted drums |
+| **Difference Engine** | 1820s | **Charles Babbage** | Polynomials; never fully built |
+| **Analytical Engine** | 1830s | **Charles Babbage** | First general-purpose design (control unit, memory "store", punch-card I/O) → "Father of the Computer" |
+| **First algorithm** | 1840s | **Ada Lovelace** | **First programmer** (wrote an algorithm for the Analytical Engine) |
+| **Tabulating machine** | 1890 | Herman Hollerith | Punch cards; US Census; his company became **IBM in 1924** |
+| **Differential Analyzer** | 1930 | Vannevar Bush | Analog computer (GfG calls it the first electronic computer — analog) |
+| **Mark I** | 1944 | Howard Aiken, IBM + Harvard | First programmable digital computer (GfG) |
+| **ENIAC** | 1945/46 | Eckert and Mauchly | **First general-purpose electronic (digital) computer**; 18,000 vacuum tubes; ~30 tons |
+| **EDVAC** | 1949 | von Neumann design | Stored both data and instructions (stored-program idea) |
 | **UNIVAC I** | 1951 | Eckert and Mauchly | First commercially successful computer |
-| **IBM System/360** | 1964 | IBM | Compatible mainframe family |
-| **Apple II / IBM PC / Macintosh** | 1977 / 1981 / 1984 | | PC era; Macintosh introduced GUI |
+| **IBM System/360** | 1964 | IBM | Compatible mainframe family using ICs |
+| **Apple II / IBM PC / Macintosh** | 1977 / 1981 / 1984 | Jobs & Wozniak / IBM / Apple | PC era; Macintosh made **GUI** popular |
+| **World Wide Web** | 1989–91 | Tim Berners-Lee | Information for everyone (GfG) |
 
-- **ENIAC** weighed about 30 tons (GfG). Question bank: ENIAC stored **20 numbers** in memory; **EDSAC** used **mercury delay-line** memory; **IBM 650** was the most popular first-generation machine (not from GfG).
-- **Charles Babbage** = Father of the Computer. Alan Turing = father of modern computing/AI; von Neumann is also credited (bank answer, not from GfG).
+- **ENIAC** weighed about 30 tons (GfG). Question bank: ENIAC stored **20 numbers** (20 ten-digit accumulators) in memory; **EDSAC** (1949, Cambridge, Maurice Wilkes) used **mercury delay-line** memory; **IBM 650** was the most popular first-generation machine (not from GfG).
+- **Charles Babbage** = Father of the Computer. "Father of the **modern** computer": Alan Turing (theory, Turing machine) or John von Neumann (stored-program architecture) — both are seen in answer keys; write Babbage for "father of computer" and **Alan Turing** for "father of modern computer / computer science" (bank answer, not from GfG; verify the option list).
+- **Stored-program concept** = program and data kept in the same memory → von Neumann architecture (EDVAC/EDSAC).
+
+```mermaid
+timeline
+  title Key milestones
+  4000 BCE : Abacus
+  1642 : Pascaline
+  1830s : Analytical Engine (Babbage)
+  1890 : Hollerith tabulator
+  1944 : Harvard Mark I
+  1946 : ENIAC
+  1951 : UNIVAC I
+  1971 : Intel 4004 microprocessor
+  1981 : IBM PC
+  1989 : WWW proposed
+```
 
 ### Five generations
 | Gen | Years | Technology | Language / features | Examples |
 |---|---|---|---|---|
-| **1st** | 1940–56 | **Vacuum tubes** | Machine & assembly; punch cards; huge, hot, unreliable | ENIAC, EDVAC, UNIVAC 1 |
-| **2nd** | 1956–63 | **Transistors** | FORTRAN, COBOL, ALGOL; magnetic core memory | IBM 7090, PDP-8 |
-| **3rd** | 1964–71 | **Integrated circuits (IC)** | BASIC; OS and multitasking; minicomputers | IBM 360/370, PDP-11 |
-| **4th** | 1971–now | **Microprocessor (LSI/VLSI)** | PCs, networks, semiconductor RAM/ROM | IBM PC, Apple II, Macintosh |
-| **5th** | 1980–now | **AI, ULSI** | Natural language, voice recognition, parallel processing | Laptops, smartphones |
+| **1st** | 1940–56 | **Vacuum tubes** | Machine language; magnetic drum memory; punch cards & paper tape; batch; huge, hot, unreliable | ENIAC, EDVAC, UNIVAC 1, IBM 650, IBM 701 |
+| **2nd** | 1956–63 | **Transistors** (invented at Bell Labs, 1947) | Assembly + FORTRAN (1956/57), ALGOL (1958), COBOL (1959); magnetic core memory | IBM 1401, IBM 7090/7094, PDP-8, CDC 3600, UNIVAC 1107 |
+| **3rd** | 1964–71 | **Integrated circuits (IC)** | High-level languages (BASIC, PASCAL, PL/1); OS, multiprogramming, time-sharing; keyboard + monitor; minicomputers | IBM 360/370, PDP-11, Honeywell 6000, UNIVAC 1108 |
+| **4th** | 1971–now | **Microprocessor (LSI/VLSI)** | C, C++; PCs, networks, GUI; semiconductor RAM/ROM; virtual memory | IBM PC, Apple II, Macintosh, Altair 8800, CRAY-1 |
+| **5th** | 1980–now | **AI, ULSI**, parallel processing | Natural language, voice recognition, robotics, expert systems; Java, .NET | Laptops, tablets, smartphones, AI systems |
+
+#### Characteristics compared (GfG)
+| Feature | 1st | 2nd | 3rd | 4th | 5th |
+|---|---|---|---|---|---|
+| Main part | Vacuum tube | Transistor | IC | VLSI microprocessor | ULSI + AI |
+| Memory | Magnetic drum / tape | Magnetic core | Larger core, disk | Semiconductor RAM/ROM | Very large semiconductor |
+| Language | Machine | Assembly, early HLL | High-level | C, C++, 4GL | Natural language / AI |
+| I/O | Punch card, paper tape | Punch card, tape | Keyboard, monitor | Mouse, GUI | Touch, speech |
+| Size | Room-sized | Smaller | Minicomputer | Desktop / PC | Pocket |
+| Heat & power | Very high | Less | Much less | Low | Very low |
+| Reliability | Poor | Better | Good | Very good | Best |
 
 - **Intel 4004** (1971) put the CPU on one chip → **microprocessor first used in the 4th generation** (MCQ answer).
-- **VLSI** chips start in the **4th generation** (written question).
-- **Base of 5th generation:** Artificial Intelligence (ULSI technology).
-- "In which year were chips (ICs) first used?" — the bank answer is **1964** (start of the third generation; GfG dates gen 3 as 1965–71, so treat as ~mid-1960s) (verify).
+- **VLSI** chips start in the **4th generation** (written question). LSI also belongs to the 4th; **ULSI** = 5th.
+- **Base of 5th generation:** Artificial Intelligence (ULSI technology + parallel processing).
+- "In which year were chips (ICs) first used?" — the bank answer is **1964** (start of the third generation; GfG dates gen 3 as "1960s–1970s", so treat as ~mid-1960s) (verify). The IC itself was invented in 1958 by Jack Kilby (not from GfG).
 
-### Other "who / when" facts (from question bank; not from GfG)
-| Question | Answer |
-|---|---|
-| World's first programming language (high-level, implemented) | **FORTRAN** (1957, John Backus, IBM); earlier, unimplemented: Plankalkül (Konrad Zuse) |
-| First artificial satellite | **Sputnik, 1957** |
-| WWW inventor | **Tim Berners-Lee** (1989 proposal / 1990 first browser) |
-| First search engine | **Archie** (GfG, 1990) |
-| First web browser | WorldWideWeb (1990, Tim Berners-Lee); first graphical browser **Mosaic (1993)** (GfG) |
-| QWERTY keyboard | **Christopher Latham Sholes** |
-| Chess computer by IBM | **Deep Blue** |
-| "Copy and Paste" | **Larry Tesler** (Xerox PARC) |
-| Internet start | **1969 ARPANET**; TCP/IP switch **1 Jan 1983** |
-| Gmail launched | **2004** (1 April) |
-| Facebook founder | **Mark Zuckerberg** (2004) |
-| Bangla font/keyboard (Bijoy) | **Mustafa Jabbar (1988)**; earlier **Shahid Lipi** (Saif ud Doula, 1985) |
-| "The Big Blue" | **IBM** |
-| Windows codename "Longhorn" | **Windows Vista** |
-| World's most powerful supercomputer (as of June 2026, per bank answer) | LineShine, China (verify — changes every year) |
+#### Integration scale (helps "which generation" MCQs; not from GfG)
+| Scale | Approx. transistors per chip | Generation |
+|---|---|---|
+| SSI (small) | up to 100 | 3rd |
+| MSI (medium) | 100–1,000 | 3rd |
+| LSI (large) | 1,000–100,000 | 4th |
+| VLSI (very large) | 100,000–1 million+ | 4th |
+| ULSI (ultra large) | millions+ | 5th |
 
 ```mermaid
 flowchart LR
@@ -358,7 +670,65 @@ flowchart LR
 ```
 Each generation makes computers smaller, faster and cheaper. Remember the four keywords: tube, transistor, IC, microprocessor.
 
-*Source (GfG): History of Computers; Generations of Computers – Computer Fundamentals; Computer: Definition, History, Types; search summary for Search Engine History — https://www.geeksforgeeks.org/computer-science-fundamentals/history-of-computers/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/generations-of-computers-computer-fundamentals/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer/ ; https://www.geeksforgeeks.org/software-engineering/search-engine/. The "who/when" table and machine details marked above are not from GfG.*
+### How to write "What is a computer generation? Describe the features" (written, step by step)
+1. Define: "A generation is a stage of computer development identified by the main switching technology used."
+2. Draw the 5-row table (years, technology, memory, language, examples).
+3. Add 2 advantages and 2 limits for each generation (e.g. 1st: first electronic, but huge heat; 2nd: smaller but still punch cards; 3rd: OS + multitasking; 4th: PCs and networks; 5th: AI, natural language).
+4. Finish with the trend line: speed ↑, size ↓, cost ↓, reliability ↑.
+
+### Other "who / when" facts (from question bank; not from GfG unless marked)
+| Question | Answer |
+|---|---|
+| World's first programming language (high-level, implemented) | **FORTRAN** (1957, John Backus, IBM); earlier, unimplemented: Plankalkül (Konrad Zuse) |
+| First artificial satellite | **Sputnik 1, 4 October 1957** (USSR) |
+| WWW inventor | **Tim Berners-Lee** (1989 proposal at CERN / 1990 first browser) (GfG) |
+| First search engine | **Archie** (GfG, 1990) |
+| First web browser | WorldWideWeb (1990, Tim Berners-Lee); first graphical browser **Mosaic (1993)** (GfG) |
+| QWERTY keyboard | **Christopher Latham Sholes** (1870s) |
+| Chess computer by IBM | **Deep Blue** (beat Garry Kasparov, 1997) |
+| "Copy and Paste" | **Larry Tesler** (Xerox PARC) |
+| Mouse inventor | Douglas Engelbart (1960s) |
+| Internet start | **1969 ARPANET**; TCP/IP switch **1 Jan 1983** |
+| Internet in Bangladesh | 1996 (online, VSAT); dial-up e-mail 1993 |
+| Gmail launched | **2004** (1 April) |
+| Facebook founder | **Mark Zuckerberg** (2004) |
+| Bangla font/keyboard (Bijoy) | **Mustafa Jabbar (1988)**; earlier **Shahid Lipi** (Saif ud Doula, 1985) |
+| "The Big Blue" | **IBM** |
+| Windows codename "Longhorn" | **Windows Vista** |
+| Transistor inventors | Bardeen, Brattain, Shockley (Bell Labs, 1947) |
+| First microprocessor | Intel 4004 (1971), 4-bit |
+| World's most powerful supercomputer (as of June 2026, per bank answer) | LineShine, China (verify — changes every year; El Capitan, USA topped the TOP500 list in 2024–25) |
+
+### Common exam traps & quick MCQ facts
+- **First electronic general-purpose computer = ENIAC**, not UNIVAC (UNIVAC = first commercial).
+- **First programmable digital computer = Mark I** (GfG).
+- **First programmer = Ada Lovelace**; **Father of computer = Charles Babbage**.
+- **First high-level language = FORTRAN**.
+- Microprocessor & VLSI → **4th generation**; transistor → 2nd; IC → 3rd; AI/ULSI → 5th.
+- 1st generation memory = **magnetic drum**; 2nd = **magnetic core**; 4th = **semiconductor**.
+- EDSAC memory = **mercury delay line**.
+- ENIAC: 18,000 vacuum tubes, ~30 tons, stores 20 numbers.
+- Most popular 1st-gen computer = **IBM 650**.
+- Hollerith's company → **IBM** (1924).
+- Deep Blue = IBM chess computer; Sputnik = 1957; Gmail = 2004.
+- "Which is not true?" items usually mix up generation and technology — check each against the generation table.
+
+### How to answer the previous questions
+- **"First high-level programming language" (MCQ, written):** FORTRAN.
+- **EDSAC memory type:** mercury delay-line memory.
+- **"Year chips first used":** 1964 (IBM 360, start of 3rd generation) — verify option list.
+- **"World's first electronic computer":** ENIAC.
+- **WWW father / "invented WWW in 1989":** Tim Berners-Lee.
+- **First programmer:** Ada Lovelace. **IBM chess computer:** Deep Blue. **First satellite:** 1957 (Sputnik). **QWERTY:** Christopher Latham Sholes.
+- **"Microprocessor first used in which generation":** fourth. **"VLSI starts in which generation":** fourth.
+- **ENIAC memory:** 20 numbers. **Most popular 1st-gen:** IBM 650.
+- **"Who is associated with the invention of computer" / "father of modern computer":** Charles Babbage (father of computer); for "modern" pick Alan Turing (or von Neumann if Turing is absent).
+- **"Not true" MCQ:** test every option against the generation table and pioneers table.
+- **"Base of 5th generation":** Artificial Intelligence (ULSI).
+- **Written "What is computer generation? Describe features":** use the 4-step method + both tables.
+- **Copy-paste inventor / Internet start / Bangla font / Gmail / Facebook / Big Blue / Longhorn / supercomputer:** see the who/when table.
+
+*Source (GfG): History of Computers; Generations of Computers – Computer Fundamentals; Computer: Definition, History, Types; search summary for Search Engine History — https://www.geeksforgeeks.org/computer-science-fundamentals/history-of-computers/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/generations-of-computers-computer-fundamentals/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer/ ; https://www.geeksforgeeks.org/software-engineering/search-engine/ (history and generations pages re-read for this revision). The "who/when" table, integration-scale table and machine details marked above are not from GfG.*
 
 **Previous MCQ questions:**
 - **Which one is the first high level programming language?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 20 (ET: BIBM)], [Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 160 (ET: N/A)]*
@@ -394,15 +764,40 @@ Each generation makes computers smaller, faster and cheaper. Remember the four k
 
 ## Programming Languages & Language Translators (14, 3)
 
+### What is a programming language?
+- A **programming language** is a set of words, symbols and rules (**syntax**) that we use to give instructions to a computer.
+- Analogy: you talk to a Bangladeshi friend in Bangla and to a Chinese friend in Chinese. To talk to a CPU you must finally speak **binary (0/1)**. Programming languages + translators let humans write in an easier language and still reach binary.
+- GfG key terms: **syntax** = rules for writing code (like grammar); **data types** (int, float, string, boolean); **variables** = named storage; **operators** (+, −, ==); **control statements** (if, loops); **paradigms** = styles such as procedural (C), object-oriented (Java), functional (Haskell).
+
 ### Three types of computer languages
 | Type | Meaning | Translator | Example |
 |---|---|---|---|
-| **Machine language** | 0s and 1s | None (**directly understood**) | Binary code |
-| **Assembly language** | Mnemonics (ADD, MOV) | **Assembler** | x86, ARM asm |
+| **Machine language** | 0s and 1s | None (**directly understood**) | `10110000 01100001` |
+| **Assembly language** | Mnemonics (ADD, MOV, SUB) | **Assembler** | x86, ARM, 8085 asm |
 | **High-level language** | English-like | **Compiler / interpreter** | C, Java, Python |
-- **The only language a digital computer understands = machine language** (MCQ, asked many times). **Object code** = machine-language file that tells the CPU what to do.
+- **The only language a digital computer understands = machine language** (MCQ, asked many times). It is the only language that needs **no translation**.
+- **Object code** = machine-language file that tells the CPU what to do (output of a compiler/assembler, e.g. `.obj`, `.o`).
 - MCQ: "three main types of computer languages" = **machine, assembly, high-level**.
 - **Low-level** = machine + assembly (close to hardware; machine-dependent). **High-level** = portable, readable.
+- **C is sometimes called a "middle-level" language** because it has high-level syntax but can also work with memory addresses and bits (not from GfG).
+
+### Same task in three levels (add 5 + 3)
+```text
+High-level (C):        int s = 5 + 3;
+Assembly (8086):       MOV AL, 05h     ; put 5 in register AL
+                       ADD AL, 03h     ; AL = AL + 3  -> 08h
+Machine code (8086):   B0 05  04 03    ; the same two instructions in hex bytes
+```
+- Line 1 is easy for humans. Lines 2–3 are mnemonics, one per CPU instruction. The last line is what the CPU actually reads. (Opcodes B0/04 are 8086 MOV AL,imm / ADD AL,imm; not from GfG.)
+
+### Generations of programming languages (GfG)
+| Gen | Name | Example | Advantage | Disadvantage |
+|---|---|---|---|---|
+| **1GL** | Machine language | Binary 0/1 | Fast, no translator | Hard to learn, hard to find errors, machine-dependent |
+| **2GL** | Assembly language | MOV, ADD | Easier than binary, easy to modify | Needs assembler; machine-dependent |
+| **3GL** | Procedural high-level | C, Pascal, FORTRAN, COBOL | English-like, fewer lines, portable | Needs compiler/interpreter |
+| **4GL** | Non-procedural (say *what*, not *how*) | SQL, FoxPro, Focus | Easy, fast app building, fewer errors | High memory use, poor hardware control, less flexible |
+| **5GL** | AI / logic / constraint languages | PROLOG (also LISP, Mercury) | Machine can make decisions, less programmer effort | Complex, needs more resources |
 
 ### High-level vs low-level (written)
 | Point | Low level (assembly) | High level |
@@ -411,25 +806,52 @@ Each generation makes computers smaller, faster and cheaper. Remember the four k
 | Uses | Mnemonics | English words |
 | Hardware control | Direct | Limited |
 | Speed | Faster, compact | Slower, larger |
+| Memory use | Small | More |
 | Translator | Assembler | Compiler/interpreter |
-| Ease | Hard | Easy |
-| Examples | 8086 asm | C, Python, Java |
+| Ease | Hard to write, debug | Easy to write, debug |
+| Examples | 8086 asm, machine code | C, Python, Java, COBOL |
 
-### Language processors
-- **Compiler:** translates the **entire program** to machine code (MCQ: "converts an entire program into machine language" = **compiler**). **Interpreter:** line by line. **Assembler:** assembly → machine code.
-- **Source code** = the program text a programmer writes = a **list of commands** (MCQ).
-- Translators fail when the program has a **syntax error** (MCQ). All languages need you to follow rules of **syntax**.
-- **Standard C compilers:** GCC, Clang, MSVC; "CodeBlocks C Compiler" is not a compiler (Code::Blocks is an IDE) (MCQ answer).
-- **Not a programming language (MCQ): Tesla.** **Language for websites:** **HTML** (markup).
+### Language processors (translators)
+GfG: "A language processor (or translator) is software that converts source code from one programming language into another language or machine code while identifying translation errors."
 
-### Platform-independent software (written)
-- Runs on any OS/hardware without change. **Java** compiles to **bytecode** run by the **JVM**, so "write once, run anywhere". Others: Python scripts, web apps in browsers, HTML/JS. (Bytecode/JVM part is not from GfG.)
+- **Compiler:** reads the **entire program** in one go and translates it to machine code (MCQ: "converts an entire program into machine language" = **compiler**). Errors are listed **after** the whole scan. The object program can then run many times without re-translation. Examples: C, C++, C#.
+- **Interpreter:** translates **one statement**, runs it immediately, then moves to the next. Stops at the first error. Produces **no object code**. Examples: Python, Perl, MATLAB, Ruby, JavaScript.
+- **Assembler:** converts assembly mnemonics (ADD, MUL, MOV) into binary. It is machine-dependent (8085 and 8086 assemblers differ).
+- Related tools (not from GfG): **linker** joins object files and libraries into one executable; **loader** puts the executable into RAM to run; **preprocessor** handles `#include`/`#define` before compiling.
 
-### Which language to learn Android (MCQ)?
-- **Java** (also Kotlin). iOS is an OS, not a language.
+#### How a C program becomes a running program (step by step)
+1. Write **source code** `hello.c` (a list of commands/instructions in a high-level language).
+2. **Preprocessor** expands `#include <stdio.h>`.
+3. **Compiler** checks **syntax** and produces assembly/object code `hello.o`.
+4. **Linker** adds library code (printf) → `hello.exe` / `a.out`.
+5. **Loader** loads it into RAM; the CPU executes the machine code.
 
-### First language
-- **FORTRAN** is generally called the first high-level language (1957).
+```c
+#include <stdio.h>          // preprocessor brings in printf
+int main(void) {            // program starts here
+    printf("Hello\n");      // call library function
+    return 0;               // 0 = success to the OS
+}
+```
+Expected output: `Hello`. If you write `printf("Hello\n")` without `;`, the compiler stops with a **syntax error** — translators "do not translate statements correctly when they have syntax errors" (MCQ).
+
+#### Compiler vs interpreter (GfG table)
+| Aspect | Compiler | Interpreter |
+|---|---|---|
+| Translation | Whole program at once | Line by line |
+| Object code | Generated | Not generated |
+| Execution speed | Faster | Slower |
+| Error report | After full scan (all errors) | Stops at first error |
+| Debugging | Harder | Easier |
+| Memory | More (object code) | Less |
+| Examples | C, C++, C# | Python, Perl, JavaScript, Ruby |
+
+#### Assembler vs compiler
+| Assembler | Compiler |
+|---|---|
+| Input: assembly language | Input: high-level language |
+| One mnemonic → one machine instruction | One statement → many machine instructions |
+| Simple, fast | Complex (lexical, syntax, semantic analysis, optimisation) |
 
 ```mermaid
 flowchart TD
@@ -441,7 +863,54 @@ flowchart TD
 ```
 Everything must end as machine code before the CPU can run it.
 
-*Source (GfG): Language Processors: Assembler, Compiler and Interpreter; Introduction to Programming Languages; Difference between Assembly Language and High Level Language — https://www.geeksforgeeks.org/computer-science-fundamentals/language-processors-assembler-compiler-and-interpreter/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/introduction-to-programming-languages/ ; https://www.geeksforgeeks.org/difference-between-assembly-language-and-high-level-language/. Java bytecode/JVM, Android language and the MCQ-specific items are not from GfG.*
+### Other MCQ facts
+- **Source code** = the program text a programmer writes = a **list of commands / set of instructions** (MCQ).
+- All languages need you to follow rules of **syntax** (MCQ).
+- **Standard C compilers:** GCC, Clang, MSVC, Turbo C, Intel C. "CodeBlocks C Compiler" is not a compiler (Code::Blocks is an **IDE** that uses GCC/MinGW) (MCQ answer).
+- **Not a programming language (MCQ): Tesla** (a car company / unit of magnetic flux).
+- **Language for websites:** **HTML** (markup) + CSS + JavaScript; server side PHP, Python, Java.
+- Java and C# are compiled to an intermediate code (**bytecode / MSIL**) and then run by a virtual machine — a **hybrid** of compiling and interpreting (not from GfG).
+
+### Platform-independent software (written)
+- Definition: software that runs on any OS/hardware **without change** to its code.
+- **Java** compiles to **bytecode** (`.class`) run by the **JVM** on Windows, Linux or macOS → "write once, run anywhere".
+- Other examples: Python scripts (need the Python interpreter), web apps in browsers (HTML/JS), LibreOffice, VLC, Firefox (available for many OSs).
+- Contrast: a `.exe` built for Windows x86 is **platform-dependent**; it will not run on Linux.
+- (Bytecode/JVM part is not from GfG.)
+
+### Which language to learn Android (MCQ)?
+- **Java** (also Kotlin, which Google prefers today). iOS is an OS, not a language (iOS apps use Swift/Objective-C).
+
+### First language
+- **FORTRAN** (1957, John Backus, IBM) is generally called the first high-level language. COBOL = business; LISP = AI; BASIC = beginners.
+
+### Common exam traps & quick MCQ facts
+- Language that needs **no translator** = machine language (1GL).
+- Assembler = assembly → machine; compiler = whole high-level program; interpreter = line by line.
+- Interpreter creates **no object code**; compiler does.
+- Compiled programs run **faster**; interpreted programs are **easier to debug**.
+- SQL = **4GL** (non-procedural); PROLOG = **5GL**; C/COBOL/FORTRAN = 3GL.
+- Assembly is low-level and **machine-dependent**.
+- Code::Blocks = IDE, not compiler; GCC = compiler.
+- HTML is a **markup** language, not a programming language in the strict sense.
+- Java portability comes from **bytecode + JVM**.
+- Object code = machine-language output; source code = human-written program.
+- Errors that stop translation = **syntax errors**; wrong output with no error = **logic error**.
+
+### How to answer the previous questions
+- **"Language directly understood / needs no translation / only language of a digital computer":** machine language.
+- **"Converts an entire program into machine language" / "translates a source file into machine language":** compiler.
+- **"Rules of ___":** syntax. **"Object code is the ___ language file":** machine.
+- **"Not a standard C compiler":** the IDE option (Code::Blocks). **"Not a programming language":** Tesla.
+- **"Translators fail when statements have ___":** syntax errors.
+- **"Source code is a(n) ___":** list of commands / set of program instructions.
+- **"Language to build website":** HTML.
+- **"Three main types of languages":** machine, assembly, high-level.
+- **Written "Platform independent software with example":** definition + Java bytecode/JVM steps + 2–3 other examples + contrast with a Windows .exe.
+- **Written "High-level vs low-level with examples":** use the 8-row table + the 5+3 example in three levels.
+- **"Which language for Android":** (c) Java.
+
+*Source (GfG): Language Processors: Assembler, Compiler and Interpreter; Introduction to Programming Languages; Difference between Assembly Language and High Level Language; Generations of Programming Languages — https://www.geeksforgeeks.org/computer-science-fundamentals/language-processors-assembler-compiler-and-interpreter/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/introduction-to-programming-languages/ ; https://www.geeksforgeeks.org/difference-between-assembly-language-and-high-level-language/ ; https://www.geeksforgeeks.org/blogs/generation-programming-languages/. Java bytecode/JVM, Android language, linker/loader, opcode bytes and the MCQ-specific items are not from GfG.*
 
 **Previous MCQ questions:**
 - **Which language is directly understood by the Computer without translating?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 57 (ET: N/A)]*
@@ -467,46 +936,89 @@ Everything must end as machine code before the CPU can run it.
 ## System Software vs Application Software, OS & Utilities (11, 5)
 
 ### Software
-- **Software** = programs (instructions) that make hardware do work. Hardware = physical parts; software = you cannot touch it. **"Consists of instructions that control the computer" = Programs** (MCQ).
-- **Hardware vs software (written):** hardware = physical devices (keyboard, CPU); software = programs. Hardware is useless without software and vice versa.
+- **Software** = programs (instructions) that make hardware do work. GfG: "a set of instructions or commands that direct a computer to perform specific tasks". Hardware = physical parts; software = you cannot touch it. **"Consists of instructions that control the computer" = Programs** (MCQ).
+- Analogy: hardware is the **body**, software is the **mind**. A body without a mind does nothing; a mind without a body cannot act.
+- A **program** is one set of instructions; **software** is a program (or many programs) plus data and documentation.
+
+### Hardware vs software (written)
+| Point | Hardware | Software |
+|---|---|---|
+| Nature | Physical, can touch | Logical, cannot touch |
+| Made by | Manufacturing (factory) | Programming (developers) |
+| Damage | Wears out, breaks, affected by heat/dust | Does not wear out; gets bugs or viruses |
+| Copy | Cannot be copied easily | Can be copied/downloaded easily |
+| Failure fix | Replace the part | Patch / update / reinstall |
+| Examples | Keyboard, CPU, RAM, monitor | Windows, MS Word, Chrome |
+- They depend on each other: hardware is useless without software, and software needs hardware to run. (Table rows except the first are not from GfG.)
+
+### Classification at a glance
+```mermaid
+flowchart TD
+  SW["Software"] --> SYS["System software"]
+  SW --> APP["Application software"]
+  SYS --> OS["Operating system"]
+  SYS --> LP["Language processors"]
+  SYS --> DD["Device drivers"]
+  SYS --> UT["Utility software"]
+  SYS --> FW["Firmware"]
+  APP --> GP["General purpose: Word, Excel, browser"]
+  APP --> CU["Customized: bank, railway, airline system"]
+```
 
 ### System software
-- Manages and controls hardware and gives a platform to other programs. MCQ: "programs that help the computer manage its tasks and devices" = **system software**.
+- GfG: system software "operates directly on computer hardware and provides basic functionality to both users and other software". It is the **interface between hardware and applications**, because hardware understands only 0/1. MCQ: "programs that help the computer manage its tasks and devices" = **system software**.
+- **Features (GfG):** close to the hardware; usually written in a low-level language (C, C++, Rust, assembly); hard to design; fast; less interactive.
+
 | Type | Job | Examples |
 |---|---|---|
-| **Operating System** | Manages CPU, memory, files, devices | Windows, Linux, macOS |
+| **Operating System** | First program loaded at start; manages CPU, memory, files, devices; gives the user interface | Windows, Linux, macOS, Android |
 | **Language processors** | Translate code | Compiler, interpreter, assembler |
-| **Device drivers** | Talk to devices | Printer driver |
-| **Utility software** | Maintain the system | Antivirus, disk cleanup, backup, compression |
-| **Firmware** | Software in hardware chips | BIOS; **firmware drives microprocessor-based systems** (MCQ) |
-- **Most widely used OS (MCQ): Windows.**
+| **Device drivers** | Let the OS talk to a device | Printer, mouse, modem, graphics driver |
+| **Utility software** | Analyse, configure, optimise and maintain the system | Antivirus, disk defragmenter, disk cleanup, backup, compression (WinZip), memory tester, registry cleaner |
+| **Firmware** | Software stored in hardware chips (ROM/flash) | BIOS/UEFI, router firmware; **firmware drives microprocessor-based systems** (MCQ) |
+- **Most widely used OS (MCQ): Windows** (on desktops/laptops; Android leads on phones — not from GfG).
 - **Not application software (MCQ): Red Hat Linux** (it is an OS = system software). **Not an OS (MCQ): Oracle** (a database product).
-- **Uninstall** a program to remove it from a PC.
+- **Uninstall** a program to remove it from a PC (Control Panel → Programs and Features / Settings → Apps).
 
 ### Application software
-- Helps users do **specific tasks**. **General purpose:** MS Word, Excel, PowerPoint, browsers. **Customized:** railway/airline reservation, bank software.
-- **Macros** let users **customize programs** (MCQ) — e.g. automate work in Word/Excel.
-- **Game engine (MCQ):** software framework to build games; a **Hex editor** is not a game engine; a **closure** (programming concept) is not needed in a game engine.
+- GfG: software "designed to fulfil end-user requirements" — word processing, spreadsheets, email, browsing.
+- **Features (GfG):** specialised tasks; needs more storage; interactive and user-friendly; easy to design; written in high-level languages.
+- **General purpose:** MS Word, Excel, PowerPoint, browsers, media players. **Customized (tailor-made):** railway/airline reservation, invoice management, bank core software.
+- **Macros** let users **customize programs** (MCQ) — e.g. automate repeated work in Word/Excel with recorded steps or VBA.
+- **Game engine (MCQ):** software framework to build games (rendering, physics, sound, input, scripting). Examples: **Unity, Unreal Engine, Godot, CryEngine**. A **Hex editor** is not a game engine; a **closure** (programming concept) is not a required part of a game engine.
 
-### System vs application (exam table)
+### Software by licence / cost (GfG)
+| Type | Cost | Source code | Example |
+|---|---|---|---|
+| **Freeware** | Free | Closed (no right to modify) | Adobe Reader, old MSN/Yahoo Messenger |
+| **Shareware** | Free trial (e.g. 30 days), then pay | Closed | WinZip, CuteFTP, GetRight |
+| **Open source** | Free or paid | Open — you can study, modify, share | Linux, Firefox, Apache, OpenOffice, PHP |
+| **Proprietary (closed source)** | Paid licence | Closed | MS Windows, MS Office |
+
+### System vs application (exam table, GfG)
 | Point | System software | Application software |
 |---|---|---|
-| Purpose | Runs hardware, platform | User tasks |
-| Written in | C, C++, assembly | Java, Python, C# … |
+| Purpose | Manages hardware, gives a platform | Performs specific user tasks |
+| Written in | C, C++, Rust, assembly | Java, Python, C#, JavaScript, C++ |
 | Runs | From boot to shutdown | When user opens it |
-| Depends on | Independent | Needs system software |
-| User interaction | Little | High |
-| Examples | OS, drivers, utilities | Word, Chrome, VLC |
+| Depends on | Runs independently | Needs system software |
+| User interaction | Little (background) | High (GUI/CLI) |
+| Scope | General purpose | Task-specific |
+| Size / storage | Usually smaller | Usually larger |
+| Examples | OS, drivers, language processors, utilities | Word, Chrome, VLC, Photoshop |
 
 ### System software vs utility
 | Point | System software | Utility software |
 |---|---|---|
-| Need | **Essential** | Optional |
-| Purpose | Run the system | Extra tools to maintain it |
-| Example | OS | Antivirus (Avast), Disk Cleanup |
+| Need | **Essential** — computer cannot run without an OS | Optional |
+| Purpose | Run the system | Extra tools to maintain/protect it |
+| Runs | All the time | When needed / scheduled |
+| Example | OS | Antivirus (Avast), Disk Cleanup, Defragmenter |
 
 ### Operating system in one look
-- Functions: **process**, **memory**, **file**, **device** management and **security**. (See the OS topic in the future list.)
+- **Definition:** the OS is the system program that acts as an interface between the user and the hardware and manages all resources.
+- Functions: **process** (CPU scheduling), **memory**, **file**, **device (I/O)** management, **security** (login, permissions), **user interface** (GUI/CLI), error detection and job accounting. (See the OS topic in the future list.)
+- Examples by device: Windows/macOS/Linux (PC), Android/iOS (phone), Windows Server/Linux (server), RTOS (embedded).
 
 ```mermaid
 flowchart TD
@@ -516,7 +1028,36 @@ flowchart TD
 ```
 Users work with apps. Apps work through system software. System software controls the hardware.
 
-*Source (GfG): Software and Its Types; System Software vs Application Software; Difference between System Software and Utility Software; Functions of Operating System — https://www.geeksforgeeks.org/computer-science-fundamentals/software-and-its-types/ ; https://www.geeksforgeeks.org/operating-systems/difference-between-system-software-and-application-software/ ; https://www.geeksforgeeks.org/difference-between-system-software-and-utility-software/ ; https://www.geeksforgeeks.org/operating-systems/functions-of-operating-system/. The MCQ specifics (Windows most used, Oracle not an OS, macros, game engine, hardware vs software note) are not from GfG.*
+### Advantages and disadvantages
+- System software: + efficient hardware use, + common platform for all apps; − hard to build, − a crash affects the whole computer.
+- Application software: + solves real tasks, + easy to use; − needs an OS, − takes storage, − may be costly (licence).
+
+### Common exam traps & quick MCQ facts
+- OS, compiler, driver, antivirus, BIOS = **system** software (utility and firmware are kinds of system software).
+- Linux / Red Hat / Ubuntu = OS → **not** application software.
+- Oracle, MySQL = DBMS → **not** an OS.
+- Software used to drive microprocessor-based systems = **firmware**.
+- Programs that customise other programs = **macros**.
+- Remove software = **uninstall** (not delete the shortcut).
+- Device driver lets the **OS** talk to hardware.
+- Shareware = try first, pay later; freeware = free but closed; open source = code visible.
+- The first program loaded at start-up (after BIOS) = **operating system**.
+- Game engines: Unity, Unreal, Godot — a hex editor is not one.
+
+### How to answer the previous questions
+- **"Software that lets users customize programs":** macros.
+- **"Instructions that control the computer":** programs (software).
+- **"To remove a program":** uninstall it.
+- **"Most used OS":** Windows.
+- **"Programs that help the computer manage tasks and devices":** system software.
+- **Game engine MCQs:** not required = closure; not a game engine = hex editor (or any non-engine tool in the options).
+- **"Not application software":** Red Hat Linux. **"Not an OS":** Oracle.
+- **"Software that drives microprocessor-based systems":** firmware.
+- **Written "System vs application software" (asked 4 times):** two definitions + the 8-row table + 3 examples each (System: Windows, printer driver, compiler; Application: MS Word, Chrome, VLC).
+- **Written "What is software? Explain system and application with examples" (41st BCS):** definition + the classification diagram + one line per type.
+- **Written "Hardware vs software with examples":** use the hardware vs software table.
+
+*Source (GfG): Software and Its Types; System Software vs Application Software; Difference between System Software and Utility Software; Functions of Operating System; Open Source, Freeware and Shareware Softwares (search summary) — https://www.geeksforgeeks.org/computer-science-fundamentals/software-and-its-types/ ; https://www.geeksforgeeks.org/operating-systems/difference-between-system-software-and-application-software/ ; https://www.geeksforgeeks.org/difference-between-system-software-and-utility-software/ ; https://www.geeksforgeeks.org/operating-systems/functions-of-operating-system/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/open-source-freeware-and-shareware-softwares/. The page https://www.geeksforgeeks.org/difference-between-freeware-and-shareware/ returned 404. The MCQ specifics (Windows most used, Oracle not an OS, macros, game engine, hardware vs software rows) are not from GfG.*
 
 **Previous MCQ questions:**
 - **Type of software which is designed for users to customize programs is-** *[Probashi Kallyan Bank Programmer: 2019 compact it 209 (ET: AUST)]*

@@ -1,1 +1,6 @@
 # computer-fundamental — 32 topics. One line per finished topic: done <topic#> <heading>
+done 1 Computer Acronyms & Full Forms (12, 30)
+done 2 Input & Output Devices (Keyboard, Monitor, Printer, Scanner, OCR/OMR/MICR) (19, 10)
+done 3 Computer History, Generations & Inventors (15, 13)
+done 4 Programming Languages & Language Translators (14, 3)
+done 5 System Software vs Application Software, OS & Utilities (11, 5)
