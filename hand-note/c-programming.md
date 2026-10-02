@@ -2273,11 +2273,15 @@ Note: a string like `"1..2.3"` needs an extra check because `strtok` skips empty
 ## Pointers, Pointer Arithmetic & Dynamic Memory Allocation (11, 9)
 
 ### What is a pointer?
-- A **pointer** is a variable that stores the **memory address** of another variable, instead of storing a value directly.
-- Declaration: `data_type *pointer_name;` — e.g. `int *ptr;`.
+- **Simple idea:** every variable lives in a numbered "house" in memory. The house number is its **address**. A **pointer** is a variable that stores such a house number.
+- **Technical definition (GfG):** "A pointer is a variable that stores the memory address of another variable." It does not hold a normal value directly; it holds the location of the value.
+- **Real-life analogy:** a contact list does not hold your friend; it holds your friend's address. Going to that address (dereferencing) lets you meet the friend (the value).
+- Declaration: `data_type *pointer_name;` — e.g. `int *ptr;`. The `data_type` says what kind of value lives at the stored address.
 - **`&` (address-of)**: gets a variable's address, e.g. `ptr = &var;`.
-- **`*` (dereference)**: gets the value **stored at** the address the pointer holds, e.g. `*ptr` gives `var`'s value.
-- Pointer **size** depends on the system (commonly 4 bytes on 32-bit, 8 bytes on 64-bit) — **not** on what type it points to, since it always just stores an address.
+- **`*` (dereference / indirection)**: gets the value **stored at** the address the pointer holds, e.g. `*ptr` gives `var`'s value.
+- Pointer **size** depends on the system (commonly 4 bytes on 32-bit, 8 bytes on 64-bit) — **not** on what type it points to, since it always just stores an address. So `sizeof(int*) == sizeof(char*)` on the same machine.
+- Print an address with `%p` (hexadecimal); print the value with `%d`.
+- The address itself is a whole number, so MCQs say "the address stored in a pointer is of type **integer**" (an unsigned integer value).
 
 ```mermaid
 flowchart LR
@@ -2287,43 +2291,243 @@ flowchart LR
 ```
 `ptr` does not hold `10`; it holds the *address* where `10` lives.
 
+### How a pointer is used — step by step
+1. **Declare** it: `int *ptr;` (now it is a *wild* pointer — garbage address).
+2. **Initialise** it with a valid address or `NULL`: `ptr = &var;` or `int *ptr = NULL;`.
+3. **Dereference** to read or write the target: `printf("%d", *ptr);` or `*ptr = 20;`.
+4. (Dynamic memory) **free** it when done and set it to `NULL`.
+
+```c
+#include <stdio.h>
+int main() {
+    int var = 10;
+    int *ptr = &var;          // ptr stores the address of var
+    printf("%p\n", (void*)ptr); // e.g. 0x7fffffffe9cc (changes every run)
+    printf("%d\n", *ptr);     // 10  -> value at that address
+    *ptr = 25;                // write through the pointer
+    printf("%d\n", var);      // 25  -> var itself changed
+    return 0;
+}
+```
+- Line `*ptr = 25;` does not change `ptr`; it changes the variable that `ptr` points to. That is why `var` prints 25.
+
 ### Types of pointers
-| Type | Meaning |
-|---|---|
-| **NULL pointer** | Explicitly points to nothing (`ptr = NULL;`), used to mark "not pointing anywhere yet" |
-| **Void pointer** | Generic pointer (`void *`) that can hold the address of any type, but must be cast before dereferencing |
-| **Wild pointer** | Declared but never initialised — its address is garbage; dereferencing it is dangerous |
-| **Dangling pointer** | Still points to memory that has already been freed |
-| **Function pointer** | Stores the address of a **function** instead of a variable |
+| Type | Meaning | Example |
+|---|---|---|
+| **NULL pointer** | Explicitly points to nothing (`ptr = NULL;`), used to mark "not pointing anywhere yet" | `int *p = NULL;` |
+| **Void pointer** | Generic pointer (`void *`) that can hold the address of any type, but must be cast before dereferencing | `void *v = &x; printf("%d", *(int*)v);` |
+| **Wild pointer** | Declared but never initialised — its address is garbage; dereferencing it is dangerous | `int *p; *p = 5; // UB` |
+| **Dangling pointer** | Still points to memory that has already been freed | `free(p); *p = 1; // UB` |
+| **Function pointer** | Stores the address of a **function** instead of a variable | `int (*fp)(int,int) = &add;` |
+| **Constant pointer** | Address inside cannot change after initialisation | `int * const p = &a; p = &b; // error` |
+| **Double / multilevel pointer** | Pointer that stores the address of another pointer | `int **pp = &p; **pp == var` |
+
+#### Fixing a dangling pointer (GfG)
+```c
+int *ptr = (int*)malloc(sizeof(int));
+free(ptr);
+ptr = NULL;   // fix: set to NULL after freeing
+```
+
+#### Function pointer (GfG)
+```c
+int add(int a, int b) { return a + b; }
+int main() {
+    int (*fptr)(int, int) = &add;
+    printf("%d", fptr(10, 5));   // Output: 15
+    return 0;
+}
+```
+
+#### Multilevel pointer (GfG)
+```c
+int var = 10;
+int *ptr1 = &var;
+int **ptr2 = &ptr1;
+printf("%d", **ptr2);   // Output: 10
+```
 
 ### Pointer arithmetic
-- Pointer arithmetic moves by the **size of the pointed-to type**, not by 1 byte. Formula: `new_address = current_address ± (n × size_of_type)`.
+- Pointer arithmetic moves by the **size of the pointed-to type**, not by 1 byte.
+- **Formula:** `new_address = current_address ± (n × sizeof(type))`
+  - `current_address` = address now in the pointer, `n` = integer added/subtracted, `sizeof(type)` = bytes of one element.
 - `ptr + 1` on an `int *` moves 4 bytes ahead (on a system with 4-byte ints), landing on the **next array element**, not the next byte.
-- **Subtracting two pointers** of the same type gives the number of **elements** between them, not the byte difference.
-- Adding two pointers together is **not allowed** — it has no meaningful address.
-- Because array names decay to a pointer to their first element, `arr[i]` and `*(arr + i)` mean exactly the same thing.
 
-### Pointers and arrays / functions
-- An array's name, when used in most expressions, behaves like a pointer to its first element. This is why **arrays are always passed to functions as pointers** — the function can change the caller's array.
-- `int a[5]; int *p = a; p[4]` and `*(p+4)` and `a[4]` all reach the same element.
+**Worked example 1 (GfG table)** — `int *ptr` holds 1000, `sizeof(int) = 4`:
+
+| Expression | Calculation | Result |
+|---|---|---|
+| `ptr + 1` | 1000 + 1×4 | 1004 |
+| `ptr + 2` | 1000 + 2×4 | 1008 |
+| `ptr - 1` | 1000 − 1×4 | 996 |
+| `ptr - 2` | 1000 − 2×4 | 992 |
+
+**Worked example 2** — different types, each `++` once:
+
+| Pointer type | Size | Address before | After `p++` |
+|---|---|---|---|
+| `char *` | 1 | 2000 | 2001 |
+| `int *` | 4 | 2000 | 2004 |
+| `float *` | 4 | 2000 | 2004 |
+| `double *` | 8 | 2000 | 2008 |
+
+**Worked example 3** — pointer subtraction: `int a[10]; int *p = &a[7], *q = &a[2];` → `p - q = 5` (5 **elements**, not 20 bytes).
+
+#### Allowed vs not allowed
+| Operation | Allowed? |
+|---|---|
+| `p++`, `p--`, `p + n`, `p - n` | Yes |
+| `p1 - p2` (same type) | Yes — gives number of elements between them |
+| `p1 == p2`, `<`, `>`, `!=` | Yes (meaningful inside one array) |
+| Compare / assign with `NULL` | Yes, for any pointer type |
+| `p1 + p2` | **No** — adding two pointers is invalid |
+| `p * 2`, `p / 2` | **No** |
+| `arr++` on an array **name** | **No** — array name is not a modifiable variable |
+
+### Pointers and arrays
+- An array's name, in most expressions, behaves like a pointer to its first element (`arr == &arr[0]`).
+- The compiler turns `arr[i]` into `*(arr + i)`. So `arr[i]`, `*(arr+i)`, `p[i]`, `*(p+i)` (when `p = arr`) all reach the same element.
+- That is why **arrays are always passed to functions as pointers** — the function receives the **base address** and can change the caller's array.
+
+```c
+int arr[] = {10, 20, 30, 40, 50, 60};
+int *ptr = arr;
+printf("%d %d %d %d\n", arr[2], *(arr+2), ptr[2], *(ptr+2)); // 30 30 30 30
+printf("%zu %zu\n", sizeof(arr), sizeof(ptr));               // 24 8 (on 64-bit)
+```
+
+#### Array vs pointer (written favourite)
+| Aspect | Array | Pointer |
+|---|---|---|
+| What it is | Collection of same-type elements in contiguous memory | Variable that stores an address |
+| Declaration | `int a[5];` | `int *p;` |
+| Stores | Many elements (up to size) | One address at a time |
+| Allocation | Compile time, fixed size (static) | Can point to runtime (heap) memory — resizable with `realloc` |
+| `sizeof` | Size of the whole array (e.g. 5×4 = 20) | Size of the pointer only (4 or 8) |
+| Re-assign | `a = other;` not allowed | `p = &x;` allowed |
+| `++` | `a++` not allowed | `p++` allowed |
+| Kinds | Array of pointers possible | Pointer to array possible |
+
+#### Pointer to an array vs array of pointers
+| Declaration | Meaning | Why |
+|---|---|---|
+| `int (*a)[10];` | **Pointer to an array of 10 integers** | `()` binds `*` to `a` first, so `a` is a pointer |
+| `int *a[10];` | **Array of 10 integer pointers** | `[]` has higher precedence than `*` |
+| `char *f[] = {"Ronaldo","Messi"};` | Array of `char*`, each pointing to a string | `f[1]+2` points to the 3rd char of "Messi" |
+
+```c
+int (*a)[5];
+int b[5] = {1, 2, 3, 4, 5};
+a = &b;                         // points to the whole array
+for (int i = 0; i < 5; i++)
+    printf("%d ", *(*a + i));   // 1 2 3 4 5
+```
+
+### Pointers with functions (call by reference)
+```c
+int fun(int *p) { *p = *p + 10; return *p; }
+int main() { int x = 5; printf("%d", fun(&x)); }   // 15, and x is now 15
+```
+- The address of `x` is passed, so the function changes the original `x`.
 
 ### Dynamic memory allocation (`<stdlib.h>`)
-| Function | Job |
+- **Static allocation:** size fixed at compile time (normal arrays, on the stack).
+- **Dynamic allocation:** program asks for memory **at runtime** based on actual need. GfG: "Dynamic memory is allocated from the heap" and "should be released using free() when it is no longer needed."
+
+| Function | Syntax | Job |
+|---|---|---|
+| `malloc(size)` | `ptr = (int*)malloc(5 * sizeof(int));` | Allocates `size` bytes on the **heap**; contents are **uninitialised** (garbage); returns `NULL` on failure |
+| `calloc(n, size)` | `ptr = (int*)calloc(5, sizeof(int));` | Allocates memory for `n` elements of `size` bytes each, and **initialises everything to 0** |
+| `realloc(ptr, new_size)` | `ptr = realloc(ptr, 10 * sizeof(int));` | Resizes a previously allocated block (grow or shrink) |
+| `free(ptr)` | `free(ptr); ptr = NULL;` | Releases memory allocated by malloc/calloc/realloc |
+
+#### malloc() vs calloc()
+| Point | malloc() | calloc() |
+|---|---|---|
+| Full form | memory allocation | contiguous allocation |
+| Arguments | 1 — total bytes | 2 — number of elements, size of each |
+| Initial value | Garbage (indeterminate) | All bytes 0 |
+| Speed (not from GfG) | Slightly faster (no zeroing) | Slightly slower (zeroes memory) |
+| Example | `malloc(5*sizeof(int))` | `calloc(5, sizeof(int))` |
+| Failure | Returns NULL | Returns NULL |
+
+#### Full example: malloc + realloc + free (GfG)
+```c
+int *ptr = malloc(5 * sizeof(int));
+if (ptr == NULL) { printf("Memory allocation failed\n"); return 1; }
+for (int i = 0; i < 5; i++) ptr[i] = i + 1;           // 1..5
+int *temp = realloc(ptr, 10 * sizeof(int));           // grow to 10
+if (temp == NULL) { free(ptr); return 1; }            // old block still valid
+ptr = temp;
+for (int i = 5; i < 10; i++) ptr[i] = i + 1;          // 6..10
+for (int i = 0; i < 10; i++) printf("%d ", ptr[i]);   // 1 2 3 4 5 6 7 8 9 10
+free(ptr);
+ptr = NULL;
+```
+- A `temp` pointer is used because, if `realloc` fails, it returns `NULL` but the **old block is not freed** — writing `ptr = realloc(ptr, ...)` directly would lose it (leak).
+
+#### calloc example output (GfG)
+```c
+int *ptr = calloc(5, sizeof(int));
+for (int i = 0; i < 5; i++) printf("%d ", ptr[i]);   // 0 0 0 0 0
+```
+
+#### Common problems in dynamic memory
+| Issue | What happens |
 |---|---|
-| `malloc(size)` | Allocates `size` bytes on the **heap**; contents are **uninitialised** (garbage); returns `NULL` on failure |
-| `calloc(n, size)` | Allocates memory for `n` elements of `size` bytes each, and **initialises everything to 0** |
-| `realloc(ptr, new_size)` | Resizes a previously allocated block (grow or shrink) |
-| `free(ptr)` | Releases memory allocated by malloc/calloc/realloc |
-- **Always check for `NULL`** after `malloc`/`calloc` — allocation can fail.
-- **Always `free()` what you allocate**, and it is good practice to set the pointer to `NULL` right after freeing it, so it cannot be used by accident (a dangling pointer).
-- Forgetting to `free()` causes a **memory leak**; using memory after `free()` causes a **dangling pointer** bug.
+| **Memory leak** | Memory allocated but never `free()`d; system memory slowly runs out |
+| **Dangling pointer** | Using a pointer after `free()` — undefined behaviour / crash |
+| **Fragmentation** | Many alloc/free calls leave small unusable holes in the heap |
+| **Allocation failure** | `malloc` returns `NULL`; without a check the program crashes |
+| **Double free** | Calling `free()` twice on the same pointer — undefined behaviour (not from GfG) |
 
-### Common exam gotchas
-- `int a[5]; int *p; printf("%d", *p);` — dereferencing an **uninitialised** pointer is undefined behaviour, often shown as a classic runtime-error example.
-- `int *p = &a + 2;` moving a pointer past the end of a declared object and then writing through it is undefined behaviour, even though it compiles.
-- Array of pointers to strings, e.g. `char *f[] = {"Ronaldo","Messi",...};`, lets you do pointer arithmetic on each string like `f[1]+2` to skip the first two characters.
+### Advantages and disadvantages of pointers
+- **Advantages (GfG):**
+  - Enable dynamic memory allocation and deallocation.
+  - Efficient access to arrays and structures (no copying).
+  - Direct access to memory locations.
+  - Needed for complex data structures — linked lists, trees, graphs.
+  - Let functions change caller variables (call by reference) and return many values.
+- **Disadvantages (GfG):**
+  - Memory corruption if a wrong value is put in a pointer.
+  - Complex to understand.
+  - Main cause of memory leaks.
+  - Uninitialised pointers cause segmentation faults.
 
-*Source (GfG): Pointers in C, Pointer Arithmetic in C, Dynamic Memory Allocation in C using malloc(), calloc(), free() and realloc() — https://www.geeksforgeeks.org/c/c-pointers/ , https://www.geeksforgeeks.org/c/pointer-arithmetics-in-c-with-examples/ , https://www.geeksforgeeks.org/c/dynamic-memory-allocation-in-c-using-malloc-calloc-free-and-realloc/*
+### Common exam traps & quick MCQ facts
+- A variable that holds an address is a **pointer**; the stored address is an **integer** value.
+- `&` = address-of, `*` = dereference (value-at). In a declaration `*` only says "this is a pointer".
+- `sizeof(any pointer)` = 4 on 32-bit, 8 on 64-bit — same for `char*`, `int*`, `double*`.
+- `malloc`, `calloc`, `realloc`, `free` live in **`<stdlib.h>`** (not `memory.h`, not `string.h`).
+- `malloc` → garbage values; `calloc` → zeros; `calloc` takes **two** arguments.
+- Passing an array to a function passes its **base address** (address of element 0).
+- `int (*a)[10]` = pointer to an array of 10 ints; `int *a[10]` = array of 10 int pointers.
+- `int *p = array + 5; p[1]` = `array[6]`.
+- `p - q` gives element count; `p + q` is a compile error.
+- `int a = 100; int *p = &a + 2; *p = 22;` — writes outside `a`; `a` still prints **100** (undefined behaviour).
+- `void*` cannot be dereferenced without a cast; pointer arithmetic on `void*` is not standard C.
+- `NULL` pointer = points nowhere; wild = uninitialised; dangling = points to freed memory.
+- Array name is a constant pointer: `arr++` is an error, `ptr++` is fine.
+- In C++, vector arithmetic operands are passed by **const reference** (no copy, no change).
+
+### How to answer the previous questions
+- **"Find output" with `fun(int *p)` changing `*p`:** the original variable changes (call by reference). `x=5`, `*p = *p + 10` → prints **15**.
+- **`int *p = &a + 2; *p = 22; printf("%d", a);`:** `a` is not touched → **100** (mention undefined behaviour).
+- **`int array[]={6,7,8,9,0,1,2,4,5,6}, *p=array+5; p[1]`:** `p` is at index 5, `p[1]` = index 6 = **2**.
+- **"Array passed to a function — what is passed?":** the **base address** of the array (pointer to first element).
+- **"Address stored in a pointer is of type":** **integer**. **"Address রাখা যায় কোনটিতে / address রাখার জন্য":** **pointer**.
+- **`int (*a)[10];`:** **pointer to an array of 10 integers**.
+- **Header for malloc/calloc:** **`stdlib.h`**.
+- **Reference type for vector arithmetic in C++:** **const** reference.
+- **XOR function `f(arr, n)` with `*(arr+i)`:** `*(arr+i)` = `arr[i]`; XOR of 0/1 values = 1 if count of 1s is odd. For `arr = [0,1,1,0,1,1,0,1]`: f(2)=1, f(3)=0, f(5)=1, f(8)=1.
+- **String pointer tracing (`s1 = s; ++s1` inside loop, then `s1[i]`):** track the real index = (pointer offset) + i; when both move each pass, the index jumps by 2. Make an index table.
+- **`char *f[]` with `f[1]+2`:** skip 2 characters of `"Messi"` → `ssi`; `f[2]+1` of `"Zidan"` → `idan`.
+- **"Pointer কী? সুবিধা":** give definition + `&`/`*` + small code, then list the advantages above.
+- **"Pointer কী? malloc vs calloc":** definition, then the malloc vs calloc table (arguments, initial value, speed).
+- **"Describe dynamic memory allocation":** static vs dynamic, heap, the four functions table, the malloc/realloc/free example, and the common problems table.
+- **"Difference between array and pointer":** use the array vs pointer table (sizeof, reassign, `++`, static vs dynamic).
+
+*Source (GfG): Pointers in C, Pointer Arithmetic in C, Dynamic Memory Allocation in C using malloc(), calloc(), free() and realloc(), Difference between Arrays and Pointers, Difference between pointer to an array and array of pointers — https://www.geeksforgeeks.org/c/c-pointers/ , https://www.geeksforgeeks.org/c/pointer-arithmetics-in-c-with-examples/ , https://www.geeksforgeeks.org/c/dynamic-memory-allocation-in-c-using-malloc-calloc-free-and-realloc/ , https://www.geeksforgeeks.org/c/difference-between-array-and-pointers/ , https://www.geeksforgeeks.org/c/difference-between-pointer-to-an-array-and-array-of-pointers/*
 
 **Previous MCQ questions:**
 - **Find Output:** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xviii (ET: DU)]*
@@ -2352,56 +2556,297 @@ flowchart LR
 ## Algorithms, Flowcharts & Pseudocode (1, 17)
 
 ### Three ways to describe a solution
-- **Algorithm**: a step-by-step sequence of instructions, written in plain English/numbered steps, that solves a problem.
-- **Flowchart**: a **picture** of the algorithm using standard shapes (start/end oval, process rectangle, decision diamond, arrows for flow).
-- **Pseudocode**: a **code-like** description of the algorithm, written in simple English with keywords like `IF`, `ELSE`, `WHILE`, `FOR`, but not following any real programming language's exact syntax.
+- **Algorithm**: GfG defines it as "a process or set of rules to be followed in calculations or other problem-solving operations" — a step-by-step sequence of instructions, written in plain English/numbered steps, that solves a problem.
+- **Flowchart**: "a visual representation of an algorithm or a process" — a **picture** of the algorithm using standard shapes (start/end oval, process rectangle, decision diamond, arrows for flow).
+- **Pseudocode**: "a step-by-step description of an algorithm written in simple English using a code-like structure" — keywords like `IF`, `ELSE`, `WHILE`, `FOR`, but not following any real programming language's exact syntax.
+- **Real-life analogy:** a cooking recipe in sentences = algorithm; the same recipe drawn as a chart with boxes and arrows = flowchart; the recipe written like "IF water boils THEN add rice" = pseudocode.
+- So the **three methods of expressing an algorithm** are: (1) natural language / step form, (2) flowchart, (3) pseudocode.
 
 ```mermaid
 flowchart TD
-    A[Problem] --> B[Algorithm: plain-English steps]
-    B --> C[Flowchart: picture with shapes]
-    B --> D[Pseudocode: code-like English]
-    C --> E[Actual C program]
+    A["Problem"] --> B["Algorithm: plain-English steps"]
+    B --> C["Flowchart: picture with shapes"]
+    B --> D["Pseudocode: code-like English"]
+    C --> E["Actual C program"]
     D --> E
 ```
 All three are ways to *plan* a program before typing real C code.
 
-### Algorithm vs Flowchart
+### Properties of a good algorithm (not from GfG pages fetched; standard textbook list)
+| Property | Meaning |
+|---|---|
+| Input | Takes zero or more inputs |
+| Output | Produces at least one output |
+| Definiteness | Every step is clear and unambiguous |
+| Finiteness | Must stop after a finite number of steps |
+| Effectiveness | Every step is simple enough to be done exactly |
+
+### Algorithm vs Flowchart (GfG table)
 | Aspect | Algorithm | Flowchart |
 |---|---|---|
+| Nature | Step-by-step procedure | Diagram with shapes showing data flow |
 | Form | Plain text, numbered steps | Diagram with shapes and arrows |
 | Easier to read? | Harder to follow for big logic | Easier to follow visually |
-| Rules | No fixed formal rules | Uses agreed-upon standard symbols |
+| Construction | Difficult to construct | Simpler to construct |
+| Rules | No fixed formal rules | Uses agreed-upon standard symbols / rules |
 | Debugging | Simpler to check | Can get messy for complex logic |
 
 ### Algorithm vs Pseudocode vs Flowchart (three-way)
 | Aspect | Algorithm | Pseudocode | Flowchart |
 |---|---|---|---|
 | Format | Plain English steps | Code-like English with keywords | Symbols and arrows |
+| Formality | No strict rules | Defined conventions (CAPS keywords, indentation) | Standard symbols |
 | Best for | Overall problem-solving steps | Bridging algorithm → real code | Visual documentation |
+| Relation | Can be turned into pseudocode | Is a way of writing an algorithm | Is a picture of an algorithm |
 
-### Rules for writing good pseudocode
+### Flowchart symbols (GfG)
+| Symbol | Name | Use |
+|---|---|---|
+| Oval / stadium (rounded ends) | **Terminal / Terminator** | Start, Stop, Halt — first and last symbol |
+| Parallelogram | **Input / Output** | Read input, display output |
+| Rectangle | **Process / Action** | Calculation or assignment (`sum = sum + i`) |
+| Diamond | **Decision** | Yes/No or True/False question |
+| Small circle | **On-page connector** | Continue on the same page |
+| Pentagon | **Off-page connector** | Continue on a different page |
+| Arrows | **Flow lines** | Direction of control flow |
+
+- MCQ trap: a box with **rounded ends** like `( )` on the left and right = **Terminal**, not Process (process is a plain rectangle).
+
+### Rules for drawing a flowchart (GfG)
+1. Begin with a **Start** symbol.
+2. End with an **End/Stop** symbol.
+3. Connect every symbol with arrow lines.
+4. Each decision must have two or more distinct exits (Yes/No).
+5. Flow goes top-to-bottom or left-to-right.
+
+### Types of flowcharts (GfG)
+| Type | Purpose |
+|---|---|
+| Process flowchart | Sequential steps of a business/manufacturing process |
+| Swimlane flowchart | Activities grouped by person/department |
+| Workflow diagram | How tasks and information move through a system |
+| Data Flow Diagram (DFD) | Data inputs, processes, outputs in system design |
+| Decision flowchart | Decision points and their outcomes |
+
+### Rules for writing good pseudocode (GfG)
 - Arrange steps in **logical order**; state the goal clearly first.
 - Use standard control keywords: `IF...ELSE`, `FOR`, `WHILE`, written in CAPITALS.
 - Indent nested steps for readability, and use meaningful variable/step names.
+- Must be complete, finite and readable.
 - **Avoid** real language syntax (no semicolons or C-specific punctuation needed).
-- Example (binary search idea):
+- Example (binary search, GfG):
 ```
-WHILE low <= high
-    mid = (low + high) / 2
-    IF arr[mid] == target: RETURN mid
-    ELSE IF target > arr[mid]: low = mid + 1
-    ELSE: high = mid - 1
+BINARY_SEARCH(ARR, X, LOW, HIGH)
+WHILE LOW <= HIGH
+    MID = (LOW + HIGH) / 2
+    IF ARR[MID] == X
+        RETURN MID
+    ELSE IF X > ARR[MID]
+        LOW = MID + 1
+    ELSE
+        HIGH = MID - 1
+```
+- Example (quicksort, GfG):
+```
+QUICKSORT(ARR, LOW, HIGH)
+IF LOW < HIGH
+    PIVOT = PARTITION(ARR, LOW, HIGH)
+    QUICKSORT(ARR, LOW, PIVOT - 1)
+    QUICKSORT(ARR, PIVOT + 1, HIGH)
 ```
 
-### Common flowchart symbols
-- **Oval** — Start/End. **Rectangle** — a process/calculation step. **Parallelogram** — input/output. **Diamond** — a decision (yes/no branch). **Arrows** — show the flow direction.
+### Three control structures and their flowcharts
+Any program can be built from three structures (structured programming).
 
-### Typical exam tasks in this bank
-- Draw a flowchart / write an algorithm for: checking odd/even, finding primes 1 to N, factorial, GCD, a login-check system, sorting a small list, or summing a series like `1+3+5+...+N`.
-- These questions test whether a student can express a program's **logic and decision points** clearly, even before (or instead of) writing actual C code.
+| Structure | Meaning | C statements |
+|---|---|---|
+| **Sequence** | Steps run one after another | normal statements |
+| **Selection** | Choose one path by a condition | `if`, `if-else`, `switch` |
+| **Iteration** | Repeat while a condition is true | `for`, `while`, `do-while` |
 
-*Source (GfG): Difference Between Algorithm and Flowchart, What is PseudoCode — https://www.geeksforgeeks.org/dsa/difference-between-algorithm-and-flowchart/ , https://www.geeksforgeeks.org/dsa/what-is-pseudocode-a-complete-tutorial/*
+```mermaid
+flowchart TD
+    S1["Statement 1"] --> S2["Statement 2"]
+    S2 --> C1{"Condition?"}
+    C1 -->|"True"| T1["Block 1"]
+    C1 -->|"False"| F1["Block 2"]
+    T1 --> L1{"Loop condition?"}
+    F1 --> L1
+    L1 -->|"True"| B1["Loop body"]
+    B1 --> L1
+    L1 -->|"False"| X1["Exit"]
+```
+Top part = sequence, middle = selection, bottom = iteration (the arrow goes back up).
+
+### Worked example 1 — Larger of two numbers (GfG)
+Algorithm:
+1. Start.
+2. Input `num1`, `num2`.
+3. If `num1 > num2`, display `num1`; else display `num2`.
+4. Stop.
+
+```mermaid
+flowchart TD
+    A(["Start"]) --> B[/"Input num1, num2"/]
+    B --> C{"num1 > num2?"}
+    C -->|"Yes"| D[/"Print num1"/]
+    C -->|"No"| E[/"Print num2"/]
+    D --> F(["Stop"])
+    E --> F
+```
+
+### Worked example 2 — Odd numbers from 1 to N
+Algorithm:
+1. Start.
+2. Read `N`.
+3. Set `i = 1`.
+4. While `i <= N`: print `i`; set `i = i + 2`.
+5. Stop.
+
+```mermaid
+flowchart TD
+    A(["Start"]) --> B[/"Read N"/]
+    B --> C["i = 1"]
+    C --> D{"i <= N?"}
+    D -->|"Yes"| E[/"Print i"/]
+    E --> F["i = i + 2"]
+    F --> D
+    D -->|"No"| G(["Stop"])
+```
+- For "1 to 100" just set `N = 100` and step `i = i + 1`.
+- Another way: loop `i` from 1 to N and test `i % 2 != 0` in a decision box.
+
+### Worked example 3 — Sum of series 1 + 3 + 5 + ... + N
+Algorithm:
+1. Start.
+2. Read `N`.
+3. `sum = 0`, `i = 1`.
+4. While `i <= N`: `sum = sum + i`; `i = i + 2`.
+5. Print `sum`. Stop.
+- Trace for N = 7: i=1 sum=1, i=3 sum=4, i=5 sum=9, i=7 sum=16 → prints **16**.
+
+### Worked example 4 — Factorial
+Algorithm:
+1. Start. Read `n`.
+2. `fact = 1`, `i = 1`.
+3. While `i <= n`: `fact = fact * i`; `i = i + 1`.
+4. Print `fact`. Stop.
+- Trace for n = 5: 1, 2, 6, 24, 120 → **120**.
+
+### Worked example 5 — GCD (Euclid) of two numbers
+Algorithm:
+1. Start. Read `a`, `b`.
+2. While `b != 0`: `r = a % b`; `a = b`; `b = r`.
+3. Print `a` (the GCD). Stop.
+- Trace a=48, b=18: (48,18) → r=12 → (18,12) → r=6 → (12,6) → r=0 → (6,0) → GCD **6**.
+
+### Worked example 6 — Prime or not
+Algorithm:
+1. Start. Read `n`.
+2. If `n < 2`, print "Not prime", stop.
+3. For `i = 2` while `i * i <= n`: if `n % i == 0`, print "Not prime", stop.
+4. Print "Prime". Stop.
+
+### Worked example 7 — Roots of a quadratic equation ax² + bx + c = 0
+Algorithm:
+1. Start. Read `a, b, c`.
+2. `d = b*b - 4*a*c` (discriminant).
+3. If `d > 0`: `r1 = (-b + sqrt(d)) / (2a)`, `r2 = (-b - sqrt(d)) / (2a)` — real and different.
+4. Else if `d == 0`: `r1 = r2 = -b / (2a)` — real and equal.
+5. Else: real part `-b/(2a)`, imaginary part `sqrt(-d)/(2a)` — complex roots.
+6. Print roots. Stop.
+- Example: a=1, b=−5, c=6 → d = 25 − 24 = 1 → roots (5+1)/2 = **3** and (5−1)/2 = **2**.
+
+### Worked example 8 — User login with 3 attempts
+Steps: Start → `count = 0` → input username, password → check database → if correct: grant access, stop → else `count = count + 1`, show "Access denied" → if `count == 3`: block account, stop → else go back to input.
+
+```mermaid
+flowchart TD
+    A(["Start"]) --> B["count = 0"]
+    B --> C[/"Input username, password"/]
+    C --> D["Check database"]
+    D --> E{"Correct?"}
+    E -->|"Yes"| F[/"Grant access"/]
+    F --> Z(["Stop"])
+    E -->|"No"| G["count = count + 1"]
+    G --> H[/"Access denied"/]
+    H --> I{"count == 3?"}
+    I -->|"Yes"| J["Block account"]
+    J --> Z
+    I -->|"No"| C
+```
+
+### Pseudocode examples asked in exams
+**Factors of a positive number:**
+```
+READ n
+IF n <= 0 THEN PRINT "Positive only" and STOP
+FOR i = 1 TO n
+    IF n MOD i == 0 THEN PRINT i
+END FOR
+```
+- n = 12 → prints 1 2 3 4 6 12.
+
+**All pairs whose sum equals value:**
+```
+READ n, value
+FOR i = 0 TO n-1
+    READ pairs[i]
+FOR i = 0 TO n-2
+    FOR j = i+1 TO n-1
+        IF pairs[i] + pairs[j] == value THEN PRINT (pairs[i], pairs[j])
+```
+- O(n²) time. Array {1, 5, 7, -1, 5}, value 6 → (1,5) (1,5) (7,-1).
+
+**Sort five numbers ascending (bubble idea):**
+```
+READ a[0..4]
+FOR i = 0 TO 3
+    FOR j = 0 TO 3 - i
+        IF a[j] > a[j+1] THEN SWAP a[j], a[j+1]
+PRINT a[0..4]
+```
+
+**Run-time error example (compiles fine, fails while running):**
+```
+READ a, b
+result = a / b        // crashes if b = 0 (division by zero)
+PRINT result
+```
+- Other run-time errors: array index out of bounds, dereferencing NULL, infinite recursion (stack overflow).
+
+### Advantages and disadvantages
+| | Flowchart | Pseudocode |
+|---|---|---|
+| Advantage | Easy to understand visually; good for communication, documentation, training | Easy to convert to code; language-independent; easy to modify |
+| Disadvantage | Becomes large and messy for complex logic; hard to modify | No visual picture; no single standard |
+
+### Common exam traps & quick MCQ facts
+- Oval (rounded-end box) = **Terminal** (Start/Stop).
+- Parallelogram = **Input/Output**; Rectangle = **Process**; Diamond = **Decision**.
+- Small circle = on-page connector; pentagon = off-page connector.
+- A decision symbol has **one entry, two or more exits**.
+- Three ways to express an algorithm: **step form (natural language), flowchart, pseudocode**.
+- Three basic control structures: **sequence, selection, iteration**.
+- Pseudocode keywords are written in **CAPITALS** and do not use real language syntax.
+- An algorithm must be **finite** — an infinite loop is not an algorithm.
+- Flowcharts flow **top to bottom** or **left to right**.
+- Algorithm is harder to understand but easier to debug than a flowchart (GfG table).
+- A run-time error is not caught by the compiler (e.g. divide by zero).
+
+### How to answer the previous questions
+- **MCQ "what does this shape represent" (box with rounded ends):** **Terminal**.
+- **"Algorithm কি? প্রকাশের তিনটি পদ্ধতি":** definition + three methods: natural language steps, flowchart, pseudocode.
+- **Flowchart/algorithm for odd numbers 1 to N, numbers 1 to 100:** use worked example 2 (start, read N, i=1, loop with decision, print, increment, stop).
+- **Series 1+3+5+...+N:** worked example 3 (sum and i, step 2).
+- **Factorial:** worked example 4. **GCD (গ.সা.গু):** worked example 5. **Prime check:** worked example 6. **Quadratic equation:** worked example 7 with discriminant cases.
+- **User login with 3 attempts:** worked example 8 flowchart; explain counter and block.
+- **Sort five numbers ascending:** bubble-sort pseudocode + loop flowchart (nested decision `a[j] > a[j+1]`).
+- **Pseudocode for factors / pairs with given sum:** use the pseudocode blocks above; mention input check and nested loop.
+- **Pseudocode run-time error:** divide by zero / array out of bounds / NULL dereference example.
+- **Three control statements with flowchart; Loop কী with প্রবাহচিত্র:** sequence, selection, iteration table + the combined flowchart; loop = repeat block while condition true (arrow back to decision).
+
+*Source (GfG): Difference Between Algorithm and Flowchart, What is PseudoCode, Introduction to Flowcharts — https://www.geeksforgeeks.org/dsa/difference-between-algorithm-and-flowchart/ , https://www.geeksforgeeks.org/dsa/what-is-pseudocode-a-complete-tutorial/ , https://www.geeksforgeeks.org/dsa/an-introduction-to-flowcharts/*
 
 **Previous MCQ questions:**
 - **In flowchart what does below represent?** *[Bangladesh Bank Data Entry Operator (IT) 2020 compact it 189 (ET: N/A)]*
@@ -2428,19 +2873,26 @@ WHILE low <= high
 ## Storage Classes (auto, static, register, extern) & Variable Scope (5, 3)
 
 ### What storage classes control
-- A **storage class** decides three things about a variable: its **scope** (where it is visible), its **lifetime** (how long it stays in memory) and its **default value**.
-- C has **four** storage classes: `auto`, `static`, `register`, `extern`.
+- **Simple idea:** when you create a variable, C must decide *where* to keep it, *how long* to keep it, *who* can see it, and *what value* it starts with. A **storage class** is the label that answers these questions.
+- GfG: storage classes define the **lifetime, scope, and visibility of variables**, where they are stored, and how long their values persist.
+- A storage class decides four things about a variable:
+  1. **Scope** — where its name can be used (block / file / whole program).
+  2. **Lifetime** — how long it stays in memory.
+  3. **Default (initial) value** — garbage or zero.
+  4. **Storage location** — RAM (stack/data segment) or a CPU register.
+- C has **four** storage classes: `auto`, `static`, `register`, `extern`. (`typedef` is grouped with them only for syntax reasons; `volatile` and `const` are **type qualifiers**, not storage classes.)
+- Syntax: `storage_class data_type variable_name;` — e.g. `static int count = 0;`
 
 ```mermaid
 flowchart TD
-    A[Storage classes] --> B["auto: default, local, dies at end of block"]
+    A["Storage classes"] --> B["auto: default, local, dies at end of block"]
     A --> C["static: local scope, but lives for the WHOLE program"]
     A --> D["register: like auto, hints CPU register for speed"]
     A --> E["extern: global, defined in another file/place"]
 ```
 `static` is the one that most often surprises students, because its **scope** is still local but its **lifetime** is global.
 
-### The four storage classes
+### The four storage classes (GfG properties)
 | Keyword | Scope | Default value | Where stored | Lifetime |
 |---|---|---|---|---|
 | `auto` | Local (block) | Garbage | RAM (stack) | Until the block/function ends |
@@ -2448,21 +2900,190 @@ flowchart TD
 | `register` | Local (block) | Garbage | CPU register if available, else RAM | Until the block/function ends |
 | `extern` | Global | 0 | RAM | Whole program run |
 
-- **auto**: the **default** storage class for any variable declared inside a function/block — writing `auto` explicitly is optional and rarely done. `auto` cannot be used for a function.
-- **static**: keeps its value **between function calls**. A `static int count = 0;` inside a function is initialised only **once** (the first time the function runs); every later call sees the value left over from the previous call, not a fresh 0.
-- **register**: asks the compiler to store the variable in a fast CPU register instead of RAM, for speed. The compiler is free to **ignore** the request if no register is free.
-- **extern**: declares that a variable/function is **defined somewhere else** (in the same file below, or in a different `.c` file) — it does not create new memory, just tells the compiler "trust me, it exists".
+#### 1. auto
+- The **default** storage class for any variable declared inside a function/block — writing `auto` explicitly is optional and rarely done.
+- `auto` cannot be used for a function (functions are not block-scoped).
+- Created fresh every time the block is entered; destroyed when the block ends.
+```c
+#include <stdio.h>
+int main() {
+    auto int x = 10;   // same as: int x = 10;
+    printf("%d", x);   // Output: 10
+    return 0;
+}
+```
+
+#### 2. static
+- GfG: "Static variables preserve the value of their last use in their scope."
+- A `static int count = 0;` inside a function is initialised only **once** (before the program starts using it); every later call sees the value left over from the previous call, not a fresh 0.
+- Default value is **0** even without an initialiser.
+```c
+#include <stdio.h>
+void counter() {
+    static int count = 0;
+    count++;
+    printf("Count = %d\n", count);
+}
+int main() {
+    counter();   // Count = 1
+    counter();   // Count = 2
+    return 0;
+}
+```
+- If `count` were a normal (auto) variable, both calls would print `Count = 1`.
+- `static` on a **global variable or function** has a second meaning: it limits visibility to **that one source file** (internal linkage).
+- `static` **cannot** be used on a **function parameter** (a parameter lives only for one call).
+
+#### 3. register
+- GfG: "The compiler tries to store these variables in the register of the microprocessor if a free register is available making it much faster."
+- Used for heavily used variables like loop counters.
+- The compiler may **ignore** the request.
+- You **cannot take the address** of a register variable (`&i` is an error), because a CPU register has no memory address (not from GfG page fetched; standard C rule).
+```c
+register int i;
+for (i = 0; i < 5; i++)
+    printf("%d ", i);      // Output: 0 1 2 3 4
+```
+
+#### 4. extern
+- GfG: "Extern storage class simply tells us that the variable is defined elsewhere and not within the same block where it is used."
+- `extern int x;` is a **declaration** only — no new memory. The real **definition** (`int x = 100;`) is in another place/file.
+- Gives **global visibility** across files (external linkage).
+```c
+/* file1.c */
+int globalVar = 100;          // definition
+
+/* file2.c */
+#include <stdio.h>
+extern int globalVar;         // declaration: "it exists elsewhere"
+void printGlobalVar() { printf("%d", globalVar); }   // 100
+```
+- Compile together: `gcc main.c printVar.c -o main`.
 
 ### Scope: local vs global
-- **Local variable**: declared inside a function/block; visible only there.
-- **Global variable**: declared outside every function; visible to **every function** in the file (and other files too, if declared `extern` there).
+- GfG: "The scope of an identifier is the part of the program where the identifier may directly be accessible." C uses **lexical (static) scoping** — decided at compile time.
+- **Local variable**: declared inside a function/block `{ }`; visible only there and in nested inner blocks; no linkage.
+- **Global variable**: declared outside every function; visible to **every function** in the file (also called **file scope**). Has external linkage by default, so other files can use it with `extern`; adding `static` restricts it to the current file.
 - The **lifetime** of a variable is how long it occupies memory; the **scope** is where its name can be legally used. These are two different ideas — a `static` local variable has **local scope** but **program-long lifetime**.
 
-### Classic exam trick: static + recursion/loop
-- A `static` local variable used inside a **loop** (e.g. `static int total=0; total += i;` called repeatedly) **accumulates** across calls, because it is not reset each time — this is the standard "running total" trick tested in output-tracing questions.
-- The same idea applies inside **recursive** functions: a `static` variable there keeps its value across every recursive call, unlike a normal local variable which would reset on each call.
+#### Local vs Global variable (written favourite)
+| Point | Local variable | Global variable |
+|---|---|---|
+| Declared | Inside a function/block | Outside all functions |
+| Scope | Only that block | Whole program (all functions) |
+| Lifetime | Created on block entry, destroyed on exit | Entire program run |
+| Default value | Garbage (if auto) | 0 |
+| Stored in | Stack | Data segment (static memory) |
+| Same name elsewhere | Allowed in other blocks, no conflict | One name for the whole program |
+| Data sharing | Not shared; passed as parameters | Shared by all functions |
+| Risk | Safe, easy to debug | Side effects, harder to debug in large programs |
 
-*Source (GfG): Storage Classes in C — https://www.geeksforgeeks.org/c/storage-classes-in-c/*
+#### Shadowing example (GfG idea)
+```c
+#include <stdio.h>
+int main() {
+    int x = 10, y = 20;
+    {
+        int y = 40;          // new y, hides the outer y
+        x++; y++;
+        printf("x = %d, y = %d\n", x, y);   // x = 11, y = 41
+    }
+    printf("x = %d, y = %d\n", x, y);       // x = 11, y = 20
+    return 0;
+}
+```
+- The inner `y` exists only inside the inner block. `x` was not re-declared, so the change to `x` is kept.
+
+### Classic exam trick: static + recursion/loop
+- A `static` local variable used inside a **loop** (e.g. `static int total=0; total += i;` called repeatedly) **accumulates** across calls, because it is not reset each time — the standard "running total" trick.
+- Inside **recursive** functions (even recursive `main()`), a `static` variable keeps its value across every recursive call, unlike a normal local variable which would reset on each call.
+
+**Worked example 1 — running total**
+```c
+int sum(int i) { static int total = 0; total += i; return total; }
+int main() { for (int i = 1; i < 10; i++) printf("%d ", sum(i)); }
+```
+| Call i | total after | Printed |
+|---|---|---|
+| 1 | 1 | 1 |
+| 2 | 3 | 3 |
+| 3 | 6 | 6 |
+| 4 | 10 | 10 |
+| ... | ... | ... |
+| 9 | 45 | 45 |
+Output: `1 3 6 10 15 21 28 36 45`
+
+**Worked example 2 — static in recursive main**
+```c
+int main() {
+    static int i = 5;
+    if (--i) { printf("%d ", i); main(); }
+}
+```
+- `i` is shared by all calls: 5→4 print 4, →3 print 3, →2 print 2, →1 print 1, →0 stop. Output: `4 3 2 1`.
+- If `i` were not static, every call would start at 5 → prints `4 4 4 ...` forever (stack overflow).
+
+**Worked example 3 — static inside a branching recursion**
+```c
+int recursion(int x) {
+    int static y = 0;
+    if (x <= 0) return 1;
+    y = y + x;
+    printf("%d\n", y);
+    return recursion(x - 2) + recursion(x - 3);
+}
+// main: printf("%d\n", recursion(5));
+```
+| Call | y after | Printed |
+|---|---|---|
+| recursion(5) | 0+5 = 5 | 5 |
+| recursion(3) | 5+3 = 8 | 8 |
+| recursion(1) | 8+1 = 9 | 9 |
+| recursion(-1), recursion(-2) | — | return 1 + 1 → recursion(1) = 2 |
+| recursion(0) | — | return 1 → recursion(3) = 2 + 1 = 3 |
+| recursion(2) | 9+2 = 11 | 11 |
+| recursion(0), recursion(-1) | — | return 1 + 1 → recursion(2) = 2 |
+- recursion(5) = 3 + 2 = 5. Output lines: `5 8 9 11 5`.
+
+### Where each class lives in memory (not from GfG page fetched; standard layout)
+| Memory area | What goes there |
+|---|---|
+| Stack | `auto` locals, function parameters |
+| Data / BSS segment | Globals, `static` variables (BSS = zero-initialised ones) |
+| CPU registers | `register` variables (if the compiler agrees) |
+| Heap | `malloc`/`calloc` memory (not a storage class) |
+
+### Advantages / uses
+- `auto`: automatic cleanup, saves memory.
+- `static`: counters, caching, "remember last value"; hide helper functions/globals inside one file.
+- `register`: fast loop counters (modern compilers optimise anyway).
+- `extern`: share one global variable between many `.c` files.
+- Disadvantage of globals/extern: any function can change them → hidden side effects.
+
+### Common exam traps & quick MCQ facts
+- Four storage classes: **auto, register, static, extern**. `volatile`, `const`, `mutable` are not storage classes in C.
+- Default storage class for local variables = **auto**.
+- Default value: auto/register = **garbage**; static/extern/global = **0**.
+- `static` local: **local scope, program lifetime**, initialised **once**.
+- `static` cannot be used with a **function parameter**.
+- `extern` has **global visibility**; `extern int x;` allocates no memory.
+- `static` global/function = visible only in **its own file**.
+- `register` is only a **request**; you cannot use `&` on a register variable.
+- A variable with the same name usable in the whole program and all routines = **global variable**.
+- Inner-block variable with the same name **shadows** the outer one.
+- Recursive `main()` with `static int i=5; if(--i)` prints `4 3 2 1`.
+
+### How to answer the previous questions
+- **Recursive `main` with `static int i=5`:** static is shared across calls → `4 3 2 1` (worked example 2).
+- **"Same name in whole program and all routines":** **global variable**.
+- **"Not a storage class specifier":** **volatile** (it is a type qualifier).
+- **"static cannot be used with":** **function parameter**.
+- **"Global visibility":** **extern**.
+- **`recursion(x)` with `int static y`:** trace with a table (worked example 3) → `5 8 9 11 5`. If the paper also has the bubble-sort `func`, sort `{39,22,11,34}` → `11 22 34 39`.
+- **`sum(i)` with `static int total`:** running total `1 3 6 10 15 21 28 36 45` (worked example 1).
+- **Local vs Global variable পার্থক্য:** use the local vs global table (declare place, scope, lifetime, default value, storage, risk) + a tiny code example.
+
+*Source (GfG): Storage Classes in C, Scope Rules in C, Difference between Local Variable and Global Variable — https://www.geeksforgeeks.org/c/storage-classes-in-c/ , https://www.geeksforgeeks.org/c/scope-rules-in-c/ , https://www.geeksforgeeks.org/dsa/difference-between-local-variable-and-global-variable/*
 
 **Previous MCQ questions:**
 - **Which of the following Output of this program?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 21 (ET: BIBM)]*
@@ -2479,7 +3100,9 @@ flowchart TD
 ## Structures & Unions (struct, union, nested structures, self-referential) (2, 6)
 
 ### What is a structure?
-- A **structure** (`struct`) is a **user-defined type** that groups related variables of **different types** under one name.
+- **Simple idea:** an array can hold only one kind of item (all `int`, all `float`). But a student record has a name (text), an age (int) and a grade (float). A **structure** lets you keep all these different things together in one box.
+- **GfG definition:** "A structure in C is a user-defined data type that groups related variables of different data types under a single name."
+- **Real-life analogy:** an admission form — one form, many fields of different kinds.
 - Declaration:
 ```c
 struct Student {
@@ -2488,23 +3111,52 @@ struct Student {
     float grade;
 };
 ```
-- Members are accessed with the **dot operator (`.`)** on a normal structure variable, and the **arrow operator (`->`)** when working through a **pointer** to a structure.
+- The variables inside are called **members** (or fields). The declaration only creates a **type**; memory is used only when you create a variable: `struct Student s1;`.
+- Members are accessed with the **dot operator (`.`)** on a normal structure variable, and the **arrow operator (`->`)** when working through a **pointer** to a structure. (`ptr->age` is the same as `(*ptr).age`.)
 
 ```mermaid
 flowchart LR
-    A[struct Student] --> B[char name]
-    A --> C[int age]
-    A --> D[float grade]
+    A["struct Student"] --> B["char name[50]"]
+    A --> C["int age"]
+    A --> D["float grade"]
 ```
 One structure variable bundles several different-type fields together as one unit.
 
+### Using a structure — step by step
+1. **Define** the type with `struct Name { members };` (note the `;` at the end).
+2. **Create** a variable: `struct Student s1;`
+3. **Initialise** it: `struct Student s1 = {"Rahul", 20, 18.5};`
+4. **Access** members: `s1.age`, or `ptr->age` through a pointer.
+
+```c
+#include <stdio.h>
+struct Student { int age; float marks; };
+int main() {
+    struct Student s = {20, 85.5};
+    printf("Age: %d\n", s.age);                    // Age: 20
+    printf("Marks: %.1f\n", s.marks);              // Marks: 85.5
+    struct Student *ptr = &s;
+    printf("Age using pointer: %d\n", ptr->age);   // Age using pointer: 20
+    return 0;
+}
+```
+
 ### Structure basics
-- Members are **not** automatically set to 0 — an uninitialised member holds garbage, unless the whole variable is initialised with `{...}` (then unlisted members zero out).
+- **Members cannot be initialised inside the structure definition** in C. `struct xx { int x = 3; };` is a **compiler error**. Give values when you create the variable.
+- Members are **not** automatically set to 0 — an uninitialised member holds garbage (default initialisation), unless the whole variable is initialised with `{...}` (then unlisted members zero out).
 - **Initializer list**: `struct Student s = {20, 85.5};` fills members in declared order.
-- **Designated initializer** (C99+): `struct Student s = {.age = 18, .name = "Vikas"};` — fields can be given in **any order**.
-- **Copying**: `s2 = s1;` copies all members — but this is a **shallow copy**: if a member is a pointer to dynamically allocated data, only the pointer is copied, **not** the data it points to.
-- **Size**: usually a bit **more** than the sum of member sizes, because the compiler adds **padding** bytes for memory alignment.
+- **Designated initializer** (C99+, not C++): `struct Student s = {.age = 18, .name = "Vikas"};` — fields can be given in **any order**.
+- **Copying**: `s2 = s1;` copies all members — but this is a **shallow copy**: if a member is a pointer to dynamically allocated data, only the pointer is copied, **not** the data it points to. A deep copy must be written by hand.
+- **Size**: usually a bit **more** than the sum of member sizes, because the compiler adds **padding** bytes for memory alignment. **Packing** (`#pragma pack` or `__attribute__((packed))`) removes padding.
 - **typedef with struct**: `typedef struct {...} Student;` lets you write `Student s;` instead of `struct Student s;` everywhere.
+- **Bit fields**: a member can take only some bits: `unsigned int isReady : 1;` — saves memory (only in structures, not arrays).
+
+#### Padding example (worked)
+```c
+struct A { char c; int i; };   // 1 + 3 (padding) + 4 = 8 bytes, not 5
+struct B { char name[50]; int age; float grade; };  // 50 + 2 pad + 4 + 4 = 60
+```
+- GfG's `struct Student {char name[50]; int age; float grade;}` prints `Size: 60 bytes` (50 + 2 padding + 4 + 4).
 
 ### Passing structures to functions
 | Way | Effect |
@@ -2512,11 +3164,46 @@ One structure variable bundles several different-type fields together as one uni
 | By value | Function gets a full copy; changes do **not** affect the caller's structure |
 | By pointer | Function gets the address; changes **do** affect the caller's structure, and avoids copying a large structure |
 
+```c
+struct A { int x; };
+void increment(struct A a, struct A *b) { a.x++; b->x++; }
+int main() {
+    struct A a = {10}, b = {10};
+    increment(a, &b);
+    printf("a.x: %d  b.x: %d", a.x, b.x);   // a.x: 10  b.x: 11
+}
+```
+
 ### Nested structures
 - A structure can contain **another structure** as a member. Access needs the dot operator **twice**: `p.b.x` (member `x` of member `b`, which is itself a structure, inside `p`).
+- Two ways (GfG): **embedded nesting** (child struct declared inside the parent) and **separate nesting** (declared separately, then used as a member).
+```c
+#include <stdio.h>
+struct child  { int x; char c; };
+struct parent { int a; struct child b; };   // separate nesting
+int main() {
+    struct parent p = {25, 195, 'A'};
+    printf("p.a = %d\n", p.a);       // p.a = 25
+    printf("p.b.x = %d\n", p.b.x);   // p.b.x = 195
+    printf("p.b.c = %c", p.b.c);     // p.b.c = A
+    return 0;
+}
+```
+- Real use: `struct Employee { char name[30]; struct Date dob; };` → `e.dob.year`.
+- Embedded form:
+```c
+struct Employee {
+    int id;
+    struct Date { int d, m, y; } doj;   // declared inside
+};
+```
+
+### Array of structures
+- `struct Student list[3];` — 3 student records; access `list[1].age`.
+- Array **inside** a structure: `char name[50];` is an array member.
 
 ### Self-referential structures
-- A structure that has a **pointer to its own type** as a member:
+- GfG: "A self-referential structure contains a pointer member that points to another object of the same structure type."
 ```c
 struct Node {
     int data;
@@ -2531,17 +3218,83 @@ struct Node {
 - The union's **size = size of its largest member** (plus any padding), unlike a structure, whose size is roughly the **sum** of all member sizes.
 - Writing to one member **overwrites** whatever was stored by any other member — this is the main "gotcha" tested in exams.
 
+```c
+#include <stdio.h>
+union Data { int i; double d; char c; };
+int main() {
+    union Data data;
+    data.i = 100;   printf("%d ", data.i);     // 100
+    data.d = 99.99; printf("%.2f ", data.d);   // 99.99  (i is now destroyed)
+    data.c = 'A';   printf("%c ", data.c);     // A
+    printf("Size: %d", sizeof(data));          // Size: 8  (largest = double)
+    return 0;
+}
+```
+- Each value is printed **right after** it is written, so it is correct. Printing `data.i` at the end would give a garbage-looking number.
+
 ### Structure vs Union
 | Aspect | Structure | Union |
 |---|---|---|
+| Keyword | `struct` | `union` |
 | Memory | Each member has its **own** space | All members **share** one space |
 | Size | ≈ sum of all members (+ padding) | = size of the **largest** member (+ padding) |
+| Overlap | No overlap | Complete overlap |
 | Values held at once | All members keep their values | Only the **last-written** member is valid |
-| Keyword | `struct` | `union` |
+| Initialise | All members at once | Only the first member (classic C) |
 | Access | `.` or `->` | `.` or `->` (same) |
-- Use a **structure** when you need every field's value at the same time (like a student record); use a **union** when only one of several possible types is needed at a time (saves memory).
+| Use | Records (student, employee) | Save memory when only one type is needed at a time |
+- **Similarities (GfG):** both are user-defined, can hold different types, can be nested, support `=` and `sizeof`, can be passed by value, use `.`.
+- Worked size example: `struct {int i; double d; char c;}` → 4 + 4 pad + 8 + 1 + 7 pad = **24** bytes (typical 64-bit, not from GfG); the same members in a `union` → **8** bytes.
 
-*Source (GfG): C Structures, Unions in C, Difference Between Structure and Union in C — https://www.geeksforgeeks.org/c/structures-c/ , https://www.geeksforgeeks.org/c/c-unions/ , https://www.geeksforgeeks.org/c/structure-vs-union-in-c/*
+### Structure vs Array (very common written question)
+| Aspect | Array | Structure |
+|---|---|---|
+| Data type | **Homogeneous** (all same type) | **Heterogeneous** (different types) |
+| Access | Index with `[]` — `a[2]` | Dot operator — `s.age` |
+| Declaration | `int a[5];` — no keyword | `struct` keyword |
+| Memory | Always contiguous | May have padding gaps |
+| Size | Fixed: count × element size | Sum of members + padding |
+| Pointer nature | Name acts as pointer to first element | Not a pointer |
+| Bit fields | Not possible | Possible |
+| Speed | Fast traversal/searching | Slower to traverse |
+| Classification | Non-primitive (derived) type | User-defined type |
+| Assignment `=` | Whole array cannot be assigned | Whole structure can be assigned |
+
+Example:
+```c
+int marks[3] = {80, 75, 90};                 // array: 3 ints
+struct Student s = {"Rahim", 21, 3.75};      // structure: string + int + float
+printf("%d %s %d", marks[1], s.name, s.age);  // 75 Rahim 21
+```
+
+### Advantages / uses of structures
+- Make custom types for real entities (student, employee, date, complex number).
+- Group related mixed data → cleaner code.
+- Build linked lists, trees, stacks, graphs.
+- Pass or return many related values together.
+- Model records in management systems (banking, student records).
+
+### Common exam traps & quick MCQ facts
+- Member initialisation **inside** the struct definition → **compile error** in C (allowed in C++11).
+- `.` for a struct variable; `->` for a pointer to struct; `p->x` = `(*p).x`.
+- `sizeof(struct)` ≥ sum of members (padding); `sizeof(union)` = largest member (+ padding).
+- Only **one** union member is valid at a time; writing one overwrites the others.
+- A struct cannot contain itself, only a **pointer** to itself (self-referential).
+- Structure = heterogeneous; array = homogeneous.
+- Bit fields exist only in structures/unions.
+- `s2 = s1` is a **shallow copy**.
+- Designated initializers `{.age = 18}` are C99, not C++.
+- Reading a struct through a `char*` walks it byte by byte: `*((char*)p + 1)` = second byte.
+- `'c' + 3` = 99 + 3 = 102 = `'f'`.
+
+### How to answer the previous questions
+- **"Determine Output" — struct with `int x=3; char name[]="hello";` inside the definition:** **Compiler Error** (members cannot be initialised in the declaration).
+- **"Find Output" — `struct Testnode {char x, y, z;}` read through `(char*)node2 + 1` and `+ 2`:** char pointer moves 1 byte = next member; third member `'c'+3` prints as **f**; the key answer is **0, f**.
+- **Structure vs Array (any wording, Bangla too):** give the structure vs array table (homogeneous vs heterogeneous, `[]` vs `.`, keyword, size, bit fields) + the small example.
+- **Nested structure:** definition + two ways (embedded / separate) + the `parent`/`child` example with `p.b.x`.
+- **Structure vs Union with example:** the table + the `union Data` example (size 8, overwrite) + a struct example showing separate memory.
+
+*Source (GfG): C Structures, Unions in C, Difference Between Structure and Union in C, Difference between Structure and Array in C — https://www.geeksforgeeks.org/c/structures-c/ , https://www.geeksforgeeks.org/c/c-unions/ , https://www.geeksforgeeks.org/c/structure-vs-union-in-c/ , https://www.geeksforgeeks.org/c/difference-between-structure-and-array-in-c/*
 
 **Previous MCQ questions:**
 - **Determine Output:** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 27 (ET: BIBM)]*
