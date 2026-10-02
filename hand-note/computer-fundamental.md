@@ -1081,45 +1081,120 @@ Users work with apps. Apps work through system software. System software control
 
 ## Internet, Web, Browsers, Search Engines & File Formats (13, 2)
 
+### Internet vs World Wide Web (start here)
+- **Internet** = a global **network of networks** (the roads). It carries every kind of data: e-mail, file transfer, video calls, games, web pages.
+- **World Wide Web (WWW)** = a huge collection of linked **web pages and resources** (the shops on the roads), opened with a browser over **HTTP/HTTPS**.
+- GfG: "The Internet provides the infrastructure… the Web is a service that uses the Internet." Internet is the **superset**; WWW is a **subset**.
+
+| Point | Internet | WWW |
+|---|---|---|
+| What | Hardware + network infrastructure | Service of linked documents |
+| Started | 1960s (ARPANET, 1969, US Dept. of Defense) | 1989 (Tim Berners-Lee, CERN) |
+| Protocols | TCP/IP, FTP, SMTP, POP3, many more | Mainly HTTP/HTTPS |
+| Access | Many apps/devices | Mainly a web browser |
+| Relation | Superset | Subset |
+
+- Related words: **web page** (one document), **website** (pages under one domain), **home page** (first page), **web server** (computer that stores and sends pages), **URL** (address, e.g. `https://www.bb.org.bd/en/index.php` = protocol + domain + path), **hyperlink** (clickable link).
+
 ### Web browser
-- **Browser** = software to open and view web pages. **Examples:** Chrome, Firefox, Edge, Safari, Opera, Brave. **Not a browser (MCQ): Facebook, Windows (OS), Internet Explorer is a browser (not a social network).**
-- **Text-based browser:** **Lynx** (MCQ). First graphical browser: **Mosaic (1993)**; Netscape 1994; Internet Explorer 1995.
-- **How a browser works:** you type a URL → browser asks **DNS** for the IP → sends **HTTP/HTTPS** request → server sends HTML/CSS/JS → browser draws the page. **Cookies** store small user data.
-- Browser parts: user interface, browser engine, rendering engine, networking.
-- **Bangladeshi search engine "Pipilika"** (MCQ says "a Bangladeshi Browser"; it is really a Bangla **search engine**) (verify).
+- GfG: "Application software that allows users to access, search, and view information on the World Wide Web by communicating with web servers."
+- **Examples:** Chrome, Firefox, Edge, Safari, Opera, Brave, Vivaldi, Internet Explorer (old). **Not a browser (MCQ): Facebook, Windows (OS), Google/Bing (search engines).** Internet Explorer **is** a browser (not a social network).
+- **Text-based browser:** **Lynx** (MCQ). Others: Links, w3m (not from GfG).
+- **History (GfG):** first browser **WorldWideWeb (later Nexus), 1990, Tim Berners-Lee** → first popular graphical browser **Mosaic (1993)** → **Netscape (1994)** → **Internet Explorer (1995)** → Firefox, Chrome (2008), Safari, Opera.
+
+#### How a browser works (GfG steps)
+1. You type a URL in the address bar.
+2. The browser asks a **DNS** server to turn the domain name into an **IP address**.
+3. It sends an **HTTP/HTTPS** request to that web server.
+4. The server sends back HTML, CSS, images and JavaScript.
+5. The browser's rendering engine draws the page.
+
+#### Browser parts (GfG)
+| Part | Job |
+|---|---|
+| User interface | Address bar, back/forward, bookmarks |
+| Browser engine | Links the UI and rendering engine |
+| Rendering engine | Reads HTML/CSS, runs JavaScript, paints the page (Blink in Chrome, Gecko in Firefox, WebKit in Safari — not from GfG) |
+| Networking | Fetches data (HTTP) |
+| UI backend | Draws basic widgets |
+| Data storage | Cookies, cache, local storage |
+
+- **Cookies (GfG):** small text files a browser saves about your activity and preferences — remember logins, personalise pages, support targeted ads.
+- **Cache:** saved copies of pages/images so the site opens faster next time (not from GfG).
 
 ### Search engine
-- Software that **finds** pages for a keyword. **Steps:** **crawl** (bots follow links) → **index** (store keywords) → **rank** (order by relevance) → show results (SERP).
-- **Examples:** Google, Bing, Yahoo, DuckDuckGo, **Baidu** (MCQ: Baidu = search engine). **First search engine: Archie (1990)**. Not a search engine: **Windows**. Not a type of web search engine: **Portal**.
-- Search engine vs browser:
+- GfG: software that finds relevant information on the WWW for a user's query by "crawling across the web and searching from the available databases".
+- **Three components (GfG):** web **crawlers** (spiders/bots), **database** (index), **search interface**.
+
+#### How a search engine works (step by step)
+1. **Crawl** — bots follow links and download pages.
+2. **Index** — text is broken into **tokens/keywords** and stored in an index (like the index at the back of a book).
+3. **Query** — the user types keywords; the engine parses the query.
+4. **Rank** — an algorithm orders matching pages by relevance (Google's original idea: **PageRank** — not from GfG).
+5. **Display** — results appear on the **SERP** (Search Engine Results Page).
+
+```mermaid
+flowchart LR
+  C["Crawler / spider"] --> I["Index (database)"]
+  Q["User query"] --> P["Parse query"]
+  P --> I
+  I --> R["Ranking algorithm"]
+  R --> S["SERP results"]
+```
+
+#### History (GfG)
+| Year | Search engine |
+|---|---|
+| 1990 | **Archie** — first search engine (indexed FTP file names) |
+| 1992 | Veronica (Gopher) |
+| 1993 | W3Catalog, Aliweb; WebCrawler — first full keyword search |
+| 1994 | Yahoo! (Jerry Yang, David Filo) — started as a directory |
+| 1998 | **Google** (Larry Page, Sergey Brin) |
+| 2009 | Bing (Microsoft) |
+| Others | **Baidu** (China), Yandex (Russia), DuckDuckGo (privacy) |
+- **Baidu** = Chinese **search engine** (MCQ). **Pipilika** = Bangladeshi **Bangla search engine** (2013, SUST + GigaTech; the MCQ calls it "a Bangladeshi Browser" — it is really a search engine) (verify; not from GfG).
+- **Not a search engine:** Windows, Facebook, Chrome (browser).
+- **"Not a type of web search engine": Portal** (bank answer). The usual types are **crawler-based** (Google), **directories** (human-edited, old Yahoo), **hybrid**, and **meta search engines** (query many engines at once, e.g. Dogpile) (not from GfG). A **portal** (e.g. Yahoo portal, bangladesh.gov.bd) is a gateway website, not a search-engine type.
+
+#### Search engine vs browser
 | Point | Search engine | Browser |
 |---|---|---|
-| Purpose | Find information | Open web pages |
-| Install? | No (runs on a site) | Yes |
-| Examples | Google, Bing | Chrome, Firefox |
-| Needs the other? | Needs a browser | Works via URL |
+| Purpose | Find information | Open and display web pages |
+| Is it software you install? | No — it is a website | Yes — an application |
+| Needs the other? | Needs a browser to be used | Can open any URL without a search engine |
+| Stores | Huge index of the web | Your history, cookies, cache |
+| Examples | Google, Bing, Yahoo, Baidu | Chrome, Firefox, Edge, Safari |
 
-### File formats
-| Kind | Extensions |
+### Social media vs other web services (MCQ "not a social media network")
+- Social networks: Facebook, X (Twitter), Instagram, LinkedIn, TikTok.
+- **Not** social media: search engines (Google, Baidu), browsers (Chrome), OS (Windows), cloud storage (Dropbox).
+
+### File formats (GfG list)
+| Kind | Extensions (meaning) |
 |---|---|
-| **Image** | **.jpg/.jpeg** (lossy photos), **.png** (lossless), **.gif** (256 colours, animation), .bmp, .tif, .svg |
-| **Video** | .mp4, **.avi**, .mov, .wmv, .mpg, **MPEG-2** (used for **HDTV**, MCQ) |
-| **Audio** | .mp3, .wav, .aac, .wma |
-| **Document** | .doc/.docx, .txt, .pdf |
-| **Web** | .html, .css, .asp |
-| **Archive** | .zip, .rar, .tar |
-- **Image extension MCQ:** .jpg. **Not an image extension:** .avi (video). **Not a video format:** JPG.
-- **Written: "Which is an image file extension?"** → the option among jpg/jpeg/png/gif/bmp.
+| **Text / document** | .txt (plain text), .rtf (Rich Text Format), .doc/.docx (Word), .csv (comma-separated values), .pdf, .msg (Outlook mail) |
+| **Image** | **.jpg/.jpeg** (lossy, photos), **.png** (lossless, sharp edges/text), **.gif** (256 colours, animation), .bmp (uncompressed, Windows), .tif (print/professional), .webp, .svg and .eps (vector) |
+| **Audio** | .mp3, .wav (uncompressed recording), .aac, .wma (Windows Media Audio), .au, .ra |
+| **Video** | .mp4 (MPEG-4), **.avi** (Audio Video Interleave), .mov (Apple QuickTime), .wmv, .mpg, .3gp (mobile), **MPEG-2** (used for DVD and **HDTV** broadcast, MCQ) |
+| **Program** | .c, .cpp, .java, .py, .js, .cs, .sh, .bat, .exe, .com |
+| **Archive** | .zip, .rar, .tar, .gz, .7z |
+| **Web** | .html/.htm, .css, .xhtml, .asp/.aspx, .rss |
+
+- **Lossy vs lossless:** lossy (JPEG, MP3) throws away some detail to make a small file; lossless (PNG, ZIP, WAV/FLAC) keeps every bit.
+- **Image extension MCQ:** .jpg. **Not an image extension:** .avi / .mp3 / .docx. **Not a video format:** JPG/PNG.
+- **Written: "Which is an image file extension?"** → the option among jpg/jpeg/png/gif/bmp/tif.
 
 ### Short notes (written, "any 5")
 | Term | One-line answer |
 |---|---|
-| Search engine | Finds web pages by keywords |
+| Search engine | Software/website that finds web pages by keywords (Google) |
+| Web browser | App that requests and shows web pages (Chrome) |
 | Operating system | Manages hardware/software; gives an interface |
 | Website | A collection of web pages under one domain |
 | Computer memory | Stores data/instructions (RAM, ROM, disk) |
-| ASCII code | 7-bit character code |
+| ASCII code | 7-bit character code for 128 characters |
 | OCR and OMR | Text recognition / mark recognition |
+| Internet | Global network of networks using TCP/IP |
 
 ```mermaid
 flowchart LR
@@ -1131,7 +1206,35 @@ flowchart LR
 ```
 The browser asks DNS for the address, the server replies, and the browser shows the page.
 
-*Source (GfG): Web Browser; Search Engine; Search Engine vs Web Browser; File Formats with Types and Extensions — https://www.geeksforgeeks.org/computer-networks/web-browser/ ; https://www.geeksforgeeks.org/software-engineering/search-engine/ ; https://www.geeksforgeeks.org/techtips/difference-between-search-engine-and-web-browser/ ; https://www.geeksforgeeks.org/techtips/list-of-file-formats/. Lynx, Pipilika, MPEG-2 for HDTV, "Portal", and the short-note one-liners are not from GfG.*
+### Advantages and disadvantages of search engines (GfG)
+- Advantages: easy for non-technical users, fast, search images/videos/maps/documents, used for study and daily life.
+- Disadvantages (not from GfG): results can be biased by ads/SEO, privacy tracking, misinformation.
+
+### Common exam traps & quick MCQ facts
+- Google, Bing, Yahoo, Baidu, Yandex, DuckDuckGo = **search engines**; Chrome, Firefox, Edge, Safari, Opera, Lynx = **browsers**.
+- **First search engine = Archie (1990)**. First browser = WorldWideWeb (1990). First graphical popular browser = **Mosaic (1993)**.
+- **Lynx** = text-based browser.
+- Internet ⊃ WWW. WWW uses HTTP; Internet uses the whole TCP/IP suite.
+- **Portal** is not a search-engine type.
+- .avi, .mp4, .mkv, .mov = video; .jpg, .png, .gif, .bmp = image; .mp3, .wav = audio.
+- **MPEG-2** = HDTV/DVD video standard.
+- GIF supports **animation** and only **256 colours**; PNG is lossless; JPEG is lossy.
+- Cookies = small text files stored by the **browser**.
+- Pipilika = Bangladeshi Bangla search engine.
+
+### How to answer the previous questions
+- **"Not a browser" / "Which one is a browser":** remove search engines, OS and social networks; pick Chrome/Firefox/Edge/IE/Safari/Opera.
+- **"Image file extension" / "not an image extension" / "not a video format":** use the file-format table.
+- **"Not a search engine":** the option that is a browser, OS or social network.
+- **"Text-based browser":** Lynx. **"Baidu is…":** a search engine.
+- **"Not a type of web search engine":** Portal.
+- **"Video format for HDTV":** MPEG-2.
+- **"First search engine":** Archie.
+- **"Not a social media network":** the option that is a search engine/browser/OS.
+- **Written "Image file extension?":** .jpg / .png / .gif / .bmp — whichever is in the options.
+- **"Short notes (any 5)":** use the short-note table; write 2–3 lines each with one example.
+
+*Source (GfG): Web Browser; Search Engine; Search Engine vs Web Browser; File Formats with Types and Extensions; Internet vs WWW (search summary) — https://www.geeksforgeeks.org/computer-networks/web-browser/ ; https://www.geeksforgeeks.org/software-engineering/search-engine/ ; https://www.geeksforgeeks.org/techtips/difference-between-search-engine-and-web-browser/ ; https://www.geeksforgeeks.org/techtips/list-of-file-formats/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-internet-and-www/. The page https://www.geeksforgeeks.org/computer-networks/difference-between-world-wide-web-www-and-internet/ returned 404. Lynx, Pipilika, MPEG-2 for HDTV, "Portal", search-engine types, rendering-engine names and the short-note one-liners are not from GfG.*
 
 **Previous MCQ questions:**
 - **নিচের কোনটি Browser নয়?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*

@@ -877,7 +877,8 @@ interface g0/0
 ## Web Vulnerabilities (SQL Injection, XSS, CSRF, Web Server Security) (6, 19)
 
 ### Overview
-- Web apps are attacked through **bad input handling**. Main three: **SQL injection, XSS, CSRF**.
+- Web apps are attacked mostly through **bad input handling**: the app trusts what the user types. Main three: **SQL injection, XSS, CSRF**.
+- **Analogy:** a bank clerk who reads aloud *anything* written on a slip. If you write "…and also give me all the money in the vault", he reads it as an order. That is injection.
 - Types of web application attacks (GfG cheat list): SQL injection, XSS, command injection, directory traversal, CSRF. Memory corruption (buffer overflow) also affects apps.
 
 ```mermaid
@@ -885,44 +886,164 @@ flowchart LR
     A[Web attacks] --> B[SQL Injection: attacks database]
     A --> C[XSS: attacks browser of other users]
     A --> D[CSRF: attacks logged-in session]
+    A --> E[Directory traversal: reads server files]
+    A --> F[DoS / Defacement / Brute force: attacks server]
 ```
 The diagram shows which part each attack targets.
 
+### Types of web application / web server attacks
+| Attack | Short meaning | Main countermeasure |
+|---|---|---|
+| **SQL injection** | Malicious SQL in input runs on the DB | Prepared statements |
+| **XSS** | Malicious script runs in other users' browsers | Output encoding, CSP |
+| **CSRF** | Forged request from a logged-in browser | CSRF token, SameSite |
+| **Command injection** | OS commands injected (e.g. `; rm -rf /`) | Never pass input to shell; whitelist |
+| **Directory / path traversal** | `../../etc/passwd` to read files outside web root | Validate paths, whitelist, least privilege, no directory listing |
+| **DoS / DDoS** | Flood server with requests | Rate limiting, CDN, load balancer, DDoS service |
+| **Web defacement** | Attacker replaces site content | Access control, patching, file-integrity monitoring, backups, WAF |
+| **SSH brute force** | Try many passwords for SSH | SSH keys, lockout, fail2ban, non-default port, 2FA |
+| **DNS hijacking** | Change DNS records to redirect users | DNSSEC, 2FA on DNS account, monitoring |
+| **MITM** | Intercept user ↔ server traffic | HTTPS/TLS, HSTS, certificate pinning, VPN |
+| **HTTP response splitting** | Inject CR/LF into headers → cache poisoning/XSS | Input filtering, security headers |
+(GfG "Web server and its types of attacks".)
+
 ### SQL Injection (SQLi)
-- Attacker puts **malicious SQL code into an input field/URL/cookie** so the database runs it.
-- Can read, change or delete data; can show usernames and passwords.
-- **Types:** error-based, union-based, boolean-based blind, time-based blind.
-- **How it launches:** find a vulnerable parameter (e.g. `?cat=1`), test it, list databases/tables, extract data. Tool: **SQLmap** (not a defence).
-- **Prevention (GfG):** input validation, WAF (e.g. ModSecurity), regular updates, **least privilege** DB accounts, real-time monitoring. Also: parameterised statements/stored procedures (from the XSS-vs-SQLi page).
-- MCQ: prevent SQLi → **use input validation**. Tool to detect SQLi vulnerabilities: **Metasploit** (as given in the bank answers); tool to "delete" a vulnerability — not a real function (bank answer).
+- **Definition (GfG):** a web vulnerability where attackers inject malicious SQL through user inputs to manipulate backend database operations — leading to unauthorised access, change or deletion of data.
+- Input places: form fields, URL parameters (`?id=1`), cookies, HTTP headers.
+- Can read, change or delete data; can show usernames and passwords; can bypass login; may take over the whole DB server.
+
+**How it works — login bypass example:**
+```sql
+-- Code builds the query by joining strings (BAD):
+SELECT * FROM users WHERE username = '$user' AND password = '$pass';
+
+-- Attacker types username:  admin' --
+SELECT * FROM users WHERE username = 'admin' --' AND password = '';
+-- "--" starts a comment, so the password check is removed -> logged in as admin
+
+-- Attacker types password:  ' OR '1'='1
+SELECT * FROM users WHERE username = '' AND password = '' OR '1'='1';
+-- '1'='1' is always TRUE -> returns every row
+```
+
+**How an attack is launched (steps):**
+1. Find an input that goes into a query (e.g. `product.php?cat=1`).
+2. Test it with a single quote `'` — a DB error means it is vulnerable.
+3. Find the number of columns: `1 ORDER BY 1`, `ORDER BY 2`… until an error.
+4. Use `UNION SELECT` to pull data from other tables (DB names, tables, columns).
+5. Extract usernames/password hashes; maybe write files or run commands.
+- Tool that automates this: **SQLmap** (attack/testing tool, not a defence).
+
+**Types (GfG):**
+| Type | Idea | Example payload |
+|---|---|---|
+| **Error-based** | Force DB errors that reveal DB type, table and column names | `'` |
+| **Union-based** | Join attacker's SELECT to the real one (same column count & types) | `1' UNION SELECT user, password FROM users` |
+| **Boolean-based blind** | No output; page behaves differently for true/false | `admin' AND 1=1 --` vs `AND 1=2` |
+| **Time-based blind** | Use `SLEEP()`; delay means condition true | `1' AND SLEEP(5) --` |
+- Other names (not from GfG): in-band (error + union), inferential (blind), out-of-band (DNS/HTTP to attacker); second-order (stored then used later).
+
+**Impact (GfG):** unauthorised data access, loss of integrity (change/delete), privilege escalation (admin login), service disruption, reputation damage.
+
+**Prevention (GfG) — "how many ways":**
+1. **Prepared statements / parameterised queries** — SQL code and data are sent separately; input is always treated as data (best defence).
+2. **Stored procedures** — predefined SQL in the DB.
+3. **Whitelist input validation** — allow only expected formats; block `'`, `--`, `;`.
+4. **ORM frameworks** (e.g. Hibernate) that generate safe queries.
+5. **Least privilege** DB accounts — give only SELECT/INSERT; no DROP/DELETE.
+6. **Generic error messages** — never show SQL errors to users; log them.
+7. **WAF** (e.g. ModSecurity), regular updates, real-time monitoring.
+
+```php
+// SAFE: prepared statement in PHP (mysqli)
+$stmt = $conn->prepare("SELECT * FROM users WHERE username = ? AND password = ?");
+$stmt->bind_param("ss", $username, $password);  // "ss" = two strings
+$stmt->execute();                                // input can never change the SQL
+```
+- Line 1: the query has `?` placeholders, so its structure is fixed. Line 2: user data is bound as plain strings. Line 3: runs — `' OR '1'='1` is just a weird password, not SQL.
+- `addslashes()` alone is **not enough** (GfG: numeric injection `1 OR 1=1` still works).
+- MCQ: prevent SQLi → **use input validation** (or parameterised queries). Tool to detect SQLi vulnerabilities: **Metasploit** (as given in the bank answers; SQLmap is the specialised tool); tool to "delete" a vulnerability — not a real function (bank answer).
+- "A database can be hacked by" → **all of the options** (SQL injection, weak passwords, privilege misuse…).
 
 ### Cross-Site Scripting (XSS)
-- Attacker injects **JavaScript** into a trusted site; it runs in another user's browser.
-- **Impact:** steal session cookies, hijack account, deface pages, redirect to bad sites, deliver malware/phishing.
-- **Three types:** **Reflected** (payload in URL, needs a click each time), **Stored** (saved on server, hits every visitor), **DOM-based** (client-side code).
-- Example: `<script>alert('XSS')</script>`.
-- **Prevention:** validate input, **encode output**, safe DOM methods, **Content Security Policy**, sanitise HTML, `HttpOnly` cookies.
+- **Definition (GfG):** a vulnerability that lets an attacker **inject malicious client-side script (JavaScript) into a trusted website**; it runs in **other users' browsers** with the site's permissions.
+- **How it works:** 1) attacker submits JS in a vulnerable input → 2) app does not sanitise → 3) another user opens the page → 4) browser runs the script as if it came from the site.
+- **Impact:** steal session cookies, hijack account, act on the user's behalf, deface pages, redirect to bad sites, deliver malware/phishing.
+
+| Type | Where payload lives | Needs victim click? | Example place |
+|---|---|---|---|
+| **Reflected** (non-persistent) | In the request (URL), reflected back at once | Yes, each time | Search box, error page, URL parameter |
+| **Stored** (persistent) | Saved in DB on server | No — hits every visitor | Comment box, profile, review |
+| **DOM-based** | Client-side JS writes unsafe data into the page | Varies | Browser-side code only |
+- A classic test payload simply pops up an alert box (e.g. a small `<script>alert(1)</script>` in a field); if the alert runs, the field is vulnerable. Attackers replace the harmless alert with cookie-stealing code.
+- **Prevention (GfG):** validate input, **encode output** before putting data in HTML/JS/URL, use **safe DOM methods**, apply a **Content Security Policy (CSP)**, sanitise HTML with a trusted library, set `HttpOnly` + `Secure` cookies, keep frameworks updated, do code reviews.
 
 ### CSRF (Cross-Site Request Forgery)
-- Tricks a **logged-in user's browser** into sending an unwanted request, using their cookies.
-- Fix: **anti-CSRF tokens**.
+- **Definition (GfG):** a vulnerability that **tricks an authenticated user's browser into performing an unintended action** on a site where they are logged in — without their knowledge.
+- It abuses two facts: HTTP is stateless, and the browser **automatically attaches the session cookie** to every request to that site.
+- **How it works (steps):**
+  1. Victim logs in to bank.com; the browser stores the session cookie.
+  2. Attacker makes a malicious page or email with a hidden pre-filled request (e.g. a transfer form or image tag pointing at bank.com).
+  3. Victim, still logged in, opens that page.
+  4. The browser sends the request to bank.com **with the valid cookie**.
+  5. bank.com sees a valid session and performs the action (money transfer, email change).
+- **Conditions needed (GfG):** a sensitive state-changing action exists; authentication is cookie-based (auto-sent); request parameters are **predictable** (no secret token).
+- **Prevention (GfG):**
+  1. **CSRF tokens** (best) — a secret random value per session/request, placed in the form and checked by the server. The attacker cannot read or guess it, so forged requests fail.
+  2. **SameSite cookie** attribute — `Strict` (strongest), `Lax` (balanced), `None` (needs `Secure`). Stops the cookie from being sent on cross-site requests.
+  3. **Re-authentication** for sensitive actions (re-enter password / OTP).
+  4. **Check Origin / Referer** headers so only trusted domains are accepted.
 
 ### XSS vs CSRF vs SQLi
 | Aspect | XSS | CSRF | SQL Injection |
 |---|---|---|---|
-| Full name | Cross-Site Scripting | Cross-Site Request Forgery | Structured Query Language Injection |
-| Attack | Inject client-side script | Force an unintended request | Inject SQL code |
-| JavaScript needed | Yes | No | No (uses SQL) |
-| Target | Users' browsers | Logged-in session | Database |
-| Harm | More harmful | Limited to what the URL can do | Second most powerful (GfG) |
-| Language | JavaScript | HTTP requests | SQL |
+| Full name | Cross-Site Scripting | Cross-Site Request Forgery | SQL Injection |
+| What is injected | Client-side script | A forged request | SQL code |
+| JavaScript needed | Yes | No | No |
+| Target | Other users' browsers | Victim's logged-in session | Database |
+| Needs victim logged in? | No | **Yes** | No |
+| Direction | Site → user | User's browser → site | User → database |
+| Main fix | Output encoding + CSP | CSRF token + SameSite | Prepared statements |
+- One line: **XSS steals/acts in the browser, CSRF rides the user's session, SQLi attacks the database.**
 
-### Securing a web server (bank e-banking)
-- Use **HTTPS/TLS**, WAF, firewall + DMZ, IPS, patching, least privilege, input validation, strong login/**MFA**, logging and monitoring, regular vulnerability scans (not from GfG for exact bank checklist).
-- Session hijacking is covered in Network Attacks; in PHP, passwords should be **hashed** (not just encrypted) — (not from GfG).
-- MCQ: "Password guessing" is **not** a web-server attack type (bank answer). "A database can be hacked by" all of the options.
+### Securing a web server / e-banking system
+- **Transport:** HTTPS/TLS everywhere, HSTS, valid certificate (stops MITM and sniffing).
+- **Perimeter:** firewall + **DMZ**, **WAF** (blocks SQLi/XSS), IPS, rate limiting / DDoS protection, load balancer, CDN.
+- **App:** input validation + output encoding, parameterised queries, CSRF tokens, secure cookies (`HttpOnly`, `Secure`, `SameSite`), disable directory listing, remove default pages.
+- **Access:** strong passwords, **MFA/2FA**, SSH keys, account lockout / fail2ban, non-default ports, least privilege, restrict admin to trusted IPs.
+- **Operations:** patch OS/server/frameworks, file-integrity monitoring, logging + monitoring (SIEM), secure off-site backups, regular vulnerability scans and penetration tests.
+- In PHP, store passwords **hashed and salted** (e.g. `password_hash()` with bcrypt), never plain or just "encrypted" (not from GfG).
+- MCQ: "Password guessing" is **not** listed as a web-**server** attack type in the option set (bank answer); the standard GfG server-attack list is DoS/DDoS, defacement, SSH brute force, XSS, directory traversal, DNS hijacking, MITM, HTTP response splitting.
 
-*Source (GfG): XSS, SQL injection protection, XSS vs CSRF, XSS vs SQL injection, Threat vulnerability risk exploit — https://www.geeksforgeeks.org/ethical-hacking/what-is-cross-site-scripting-xss/ , https://www.geeksforgeeks.org/how-to-protect-against-sql-injection-attacks/ , https://www.geeksforgeeks.org/difference-between-xss-and-csrf/ , https://www.geeksforgeeks.org/ethical-hacking/difference-between-xss-and-sql-injection/ , https://www.geeksforgeeks.org/computer-networks/threat-vulnerability-risk-and-exploit/. The bank e-banking web-server checklist and PHP password advice are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Best SQLi defence = **prepared / parameterised statements**.
+- `' OR '1'='1` style input = classic **login-bypass** SQL injection.
+- XSS injects **JavaScript**; CSRF uses **no script**; SQLi uses **SQL**.
+- CSRF works only if the victim is **logged in** and the request is **predictable**; token kills it.
+- Reflected XSS needs a click; **stored XSS** hits everyone automatically; DOM XSS is client-side.
+- `HttpOnly` cookie stops **XSS** cookie theft; `SameSite` cookie stops **CSRF**.
+- Directory traversal uses `../` to escape the web root.
+- WAF protects against SQLi/XSS at layer 7.
+- SQLmap = SQLi tool; Metasploit = exploitation framework (bank answer for "detect via SQLi").
+- `addslashes()` alone does not fully stop SQLi.
+- Union-based SQLi needs the **same number of columns**.
+- Least-privilege DB account limits SQLi damage.
+
+### How to answer the previous questions
+- **How to prevent SQL injection / counter-measures / how many ways** → list prepared statements, stored procedures, whitelist validation, ORM, least privilege, generic errors, WAF.
+- **What is SQL injection + how it is launched** → definition + the 5 launch steps + login-bypass example.
+- **What is XSS and how to fix / prevent** → definition, three types, output encoding + CSP + sanitise + HttpOnly.
+- **XSS and CSRF (and prevent)** → define both; CSRF token + SameSite for CSRF, encoding + CSP for XSS.
+- **What is CSRF** → forged request from a logged-in browser; token defence.
+- **SQLi vs XSS (two differences)** → use the comparison table (target DB vs browser; SQL vs JavaScript).
+- **Different types of web application attacks** → the attack-type table.
+- **Secure an e-banking web server / steps to secure a web server / tools & technology** → the "Securing a web server" checklist.
+- **Session hijacking + encrypt username/password in PHP** → session hijacking (see Network Attacks); in PHP use `password_hash()`/bcrypt and HTTPS.
+- **A database can be hacked by** → all of the given options.
+- **Which is not a web server attack type** → password guessing (pick the odd one in the options).
+- **Tool to detect/delete vulnerability via SQLi** → detect: Metasploit/SQLmap; "delete" is not a real tool function.
+
+*Source (GfG): SQL injection, XSS, CSRF, XSS vs CSRF, XSS vs SQL injection, Web server and its types of attacks, Threat vulnerability risk exploit — https://www.geeksforgeeks.org/sql/sql-injection/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-cross-site-scripting-xss/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-cross-site-request-forgery-csrf/ , https://www.geeksforgeeks.org/difference-between-xss-and-csrf/ , https://www.geeksforgeeks.org/ethical-hacking/difference-between-xss-and-sql-injection/ , https://www.geeksforgeeks.org/web-server-and-its-types-of-attacks/ , https://www.geeksforgeeks.org/computer-networks/threat-vulnerability-risk-and-exploit/. The PHP password-hashing advice is (not from GfG).*
 
 **Previous MCQ questions:**
 - **How can we prevent SQL Injection Attack?** *[Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 181 (ET: N/A)]*

@@ -1230,6 +1230,28 @@ The controller decides, level by level, whether to chase speed, safety, or a bal
 
 **Cache memory** is a small block of very fast memory sitting between the CPU and main memory, holding copies of the data and instructions the CPU has used recently — so the next access to that same data is much quicker. It works because of **locality of reference**: programs tend to reuse the same, or nearby, data repeatedly.
 
+**Analogy:** a shopkeeper keeps the 20 most-sold items on the front counter (cache) and the rest in the back store-room (RAM). Most customers are served from the counter in seconds; only rare items need a trip to the store-room.
+
+### Key characteristics (GfG)
+
+- Extremely fast buffer between CPU and RAM; built from **SRAM**.
+- Holds frequently requested data and instructions for immediate CPU use.
+- More expensive per byte than RAM, cheaper than registers.
+- Volatile — contents vanish when power is off.
+- Managed fully by **hardware** (invisible to the programmer).
+
+### Uses of cache memory / why it is a performance factor
+
+- The CPU is much faster than DRAM. Without cache the CPU would **wait (stall)** on almost every memory access.
+- Cache keeps the hot data close, so most accesses finish in a few cycles instead of ~100.
+- A higher **hit ratio** directly lowers the average memory access time, which lowers total CPU time. That is why cache size and levels are listed as a performance factor (BTRC question).
+- It also reduces traffic on the system bus, leaving bandwidth for I/O and other cores.
+
+### Locality of reference
+
+- **Temporal locality** — a recently used item will likely be used again soon (loop counter, a function called many times). Managed with replacement such as **LRU**.
+- **Spatial locality** — items near a recently used address will likely be used soon (next array element, next instruction). That is why a whole **block (line)** is loaded, not just one word.
+
 ### Cache levels
 
 ```
@@ -1237,6 +1259,25 @@ L1 : built into the CPU core itself — smallest, fastest, checked first
 L2 : a bit larger and slightly slower, sometimes per-core, sometimes shared
 L3 : larger still, shared by all cores, slower than L1/L2 but far faster than RAM
 ```
+
+| Level | Typical size | Location | Speed |
+|---|---|---|---|
+| L1 (split into I-cache + D-cache) | 32–64 KB per core | Inside core | ~1–4 cycles |
+| L2 | 256 KB – 2 MB per core | On chip | ~10 cycles |
+| L3 | 8 – 64 MB shared | On chip, shared by cores | ~30–50 cycles |
+| RAM | GB | Off chip | ~100+ cycles |
+
+(Sizes and cycles are typical figures, not from GfG.)
+
+Other cache kinds (GfG): instruction vs data cache, **unified vs split** cache, **disk cache** (RAM buffer for a hard disk).
+
+### How a cache read works (step by step)
+
+1. CPU issues an address.
+2. Cache splits the address into **tag | index (line/set) | offset**.
+3. The index selects a line (or set); the stored **tag** is compared with the address tag, and the **valid bit** is checked.
+4. **Match + valid → cache hit** → the word at *offset* is sent to the CPU.
+5. **No match → cache miss** → the whole block is fetched from RAM, placed in the cache (evicting an old block if needed), then the word is sent to the CPU.
 
 ### Hits, misses and performance
 
@@ -1251,6 +1292,57 @@ Miss Ratio = 1 - Hit Ratio
 AMAT (Average Memory Access Time) = hit time + (miss rate x miss penalty)
 ```
 A small rise in the hit ratio can noticeably speed up the whole system, because a miss can cost tens of times longer than a hit.
+
+**Two ways to write the average access time (GfG):**
+
+- **Hierarchical (look-through)** — check cache first, then memory on a miss:
+  `t_avg = h × tc + (1 − h) × (tc + tm) = tc + (1 − h) × tm`
+- **Simultaneous (look-aside)** — cache and memory are accessed in parallel:
+  `t_avg = h × tc + (1 − h) × tm`
+- When the question already gives "time on a miss" as one number, simply use `t_avg = h × T_hit + (1 − h) × T_miss`.
+
+**CPU time** = (CPU execution cycles + memory stall cycles) × clock cycle time.
+Memory stall cycles = memory accesses × miss rate × miss penalty.
+
+### Worked example 1 — PGCB (miss time given directly)
+
+Hit = 5 ns, miss = 50 ns, hit ratio = 80%.
+
+```
+t_avg = 0.8 x 5 + 0.2 x 50 = 4 + 10 = 14 ns
+```
+
+### Worked example 2 — Bangladesh Bank (tm = 100 ns, tc = 50 ns, h = 90%)
+
+```
+Simultaneous access : 0.9 x 50 + 0.1 x 100        = 45 + 10 = 55 ns
+Hierarchical access : 0.9 x 50 + 0.1 x (50 + 100) = 45 + 15 = 60 ns
+```
+
+Write both and state the assumption; most textbooks expect **55 ns** when nothing is said about checking the cache first, and **60 ns** for the hierarchical model.
+
+### Worked example 3 — AMAT form
+
+Hit time 1 ns, miss rate 5%, miss penalty 80 ns → AMAT = 1 + 0.05 × 80 = **5 ns**.
+
+### Types of cache misses (the 4 Cs)
+
+| Miss | Why it happens | How to reduce |
+|---|---|---|
+| **Compulsory (cold / cold-start)** | First ever access to a block — it was never in cache | Larger blocks, prefetching |
+| **Capacity** | Cache is too small to hold the program's whole working set, so blocks are evicted and needed again | Bigger cache |
+| **Conflict (collision)** | In direct-mapped / set-associative caches, several blocks compete for the same line/set even though other lines are free | Higher associativity, victim cache |
+| **Coherence** | Another processor wrote the block, so this copy was invalidated | Coherence protocol tuning |
+
+**Compulsory vs capacity (asked twice in 2024–2026):**
+
+| Point | Compulsory (cold) miss | Capacity miss |
+|---|---|---|
+| Cause | Block accessed for the first time | Cache cannot hold all needed blocks |
+| Would a bigger cache help? | No (it still must be loaded once) | Yes |
+| Would it happen in an infinite cache? | Yes | No |
+| Fix | Larger block size, prefetching | Larger cache |
+| Example | First iteration of a loop over a new array | Looping over a 1 MB array with a 256 KB cache |
 
 ### Cache mapping techniques
 
@@ -1276,6 +1368,69 @@ How a block of main memory is placed into a cache line is decided by the **mappi
    This is what most real CPU caches use, balancing speed and flexibility.
 ```
 
+**Address fields:**
+
+```
+Direct mapped      :  | TAG | LINE (index) | WORD/BYTE OFFSET |
+Fully associative  :  |        TAG         | WORD/BYTE OFFSET |
+k-way set assoc.   :  | TAG |  SET index   | WORD/BYTE OFFSET |
+```
+
+- Offset bits = log2(block size in bytes).
+- Index bits = log2(number of lines) (direct) or log2(number of sets) (set-associative). Sets = lines ÷ k.
+- Tag bits = address bits − index bits − offset bits.
+
+**GfG example:** 8 memory blocks, 4 cache lines, direct mapped → block 4 goes to line 4 mod 4 = 0 and replaces block 0. In a 2-way set-associative cache with 4 lines there are 2 sets; block 0 → set 0, block 1 → set 1, block 4 → set 0 (can sit beside block 0).
+
+| Feature | Direct | Fully associative | Set-associative |
+|---|---|---|---|
+| Where a block can go | One fixed line | Any line | Any line in one fixed set |
+| Address fields | TAG, LINE, WORD | TAG, WORD | TAG, SET, WORD |
+| Comparisons per access | 1 | All lines (parallel) | k (lines in set) |
+| Search time | Lowest | Highest | Medium |
+| Tag bits | Fewest | Most | Medium |
+| Hardware cost | Lowest | Highest | Medium-high |
+| Conflict misses | High | None | Low |
+| Hit ratio | Lowest | Highest (GfG) | High |
+
+**Advantages / disadvantages (BCIC question):**
+- **Direct mapping** — Adv: simple, cheap, fast lookup (one comparison). Disadv: high conflict misses, poor space use, unpredictable performance when two hot blocks share a line.
+- **Associative mapping** — Adv: most flexible, no conflict misses, best hit ratio. Disadv: needs a comparator for every line (expensive associative memory), slower search, more power.
+
+### Worked example 4 — direct-mapped cache, 16 KB data, 4-word blocks, 32-bit address
+
+Assume 1 word = 4 bytes (32-bit architecture), byte addressing.
+
+```
+Data size  = 16 KB = 2^14 bytes = 2^12 words
+Block size = 4 words = 16 bytes      -> offset = log2(16) = 4 bits
+                                         (2 bits word-in-block + 2 bits byte-in-word)
+Number of blocks (lines) = 2^12 / 4 = 2^10 -> index = 10 bits
+Tag = 32 - 10 - 4 = 18 bits
+```
+
+**Tag / index / offset = 18 / 10 / 4** (Bangladesh Bank 2023 answer).
+
+**Total bits in the cache (Combined Bank 2024):**
+
+```
+Bits per line = data (4 words x 32) + tag + valid
+              = 128 + 18 + 1 = 147 bits
+Total         = 2^10 x 147 = 150,528 bits  (= 147 Kibit, about 18.4 KB)
+```
+
+So the cache needs about 1.15 × the bits of the data alone.
+
+### Worked example 5 — set-associative
+
+64 KB cache, 64-byte blocks, 4-way, 32-bit address: lines = 2^16/2^6 = 2^10; sets = 2^10/4 = 2^8 → set = 8 bits; offset = 6 bits; tag = 32 − 8 − 6 = **18 bits**.
+
+### Replacement and write policies
+
+- **Replacement** (when a set/cache is full): **LRU** (least recently used), FIFO, LFU, random. Direct mapping needs none (only one choice).
+- **Write-through:** write to cache **and** RAM every time — simple, consistent, more bus traffic.
+- **Write-back:** write only to cache; mark the line **dirty**; write to RAM when evicted — faster, less traffic.
+
 ### Cache coherence (in multi-core / multi-processor systems)
 
 When several processors each cache their own copy of the same memory block, their copies can disagree after one of them writes — the **cache coherence problem**. The standard fix is the **MESI protocol**, where every cache line is in one of four states:
@@ -1288,6 +1443,23 @@ I (Invalid)   : this copy is stale and must not be used
 ```
 When one processor writes to a Shared block, it broadcasts an invalidate signal, so every other cache marks its copy Invalid and must re-fetch the new value on its next read.
 
+### Cache vs main memory
+
+| Point | Cache | Main memory (RAM) |
+|---|---|---|
+| Technology | SRAM | DRAM |
+| Speed | Much faster | Slower |
+| Size | KB–MB | GB |
+| Cost/bit | Higher | Lower |
+| Location | Inside/near CPU | On motherboard |
+| Managed by | Hardware | OS + hardware (MMU) |
+| Holds | Copies of frequently used blocks | Running programs and data |
+
+### Advantages and disadvantages of cache (GfG)
+
+- **Advantages:** much faster than RAM, reduces program execution time, lower latency, keeps frequently used instructions/data near the CPU.
+- **Disadvantages:** costly, small, temporary (volatile), increases system cost; coherence complexity in multi-core.
+
 ```mermaid
 flowchart TD
     CPU -->|checks first| L1[L1 Cache]
@@ -1298,7 +1470,35 @@ flowchart TD
 ```
 A request climbs down the levels only as far as it must, and the fetched data is copied back up so the next request is faster.
 
-*Source (GfG): Cache Memory in Computer Organization, Cache Coherence Protocols in Multiprocessor System — https://www.geeksforgeeks.org/computer-organization-architecture/cache-memory-in-computer-organization/, https://www.geeksforgeeks.org/computer-organization-architecture/cache-coherence-protocols-in-multiprocessor-system/*
+### Common exam traps & quick MCQ facts
+
+- References found in the cache are called **hits** (not found = misses).
+- Cache is made of **SRAM**.
+- Hit ratio = hits / total accesses; miss ratio = 1 − hit ratio.
+- Direct mapping: line = block mod lines. Set-associative: set = block mod sets.
+- Fully associative has **no index field** — only tag + offset.
+- Direct mapping has the most conflict misses; fully associative has none.
+- A 1-way set-associative cache = direct mapped; an N-way cache with N = all lines = fully associative.
+- Compulsory misses happen even in an infinite cache.
+- Larger block size reduces compulsory misses but can increase conflict misses / miss penalty.
+- LRU uses temporal locality; loading whole blocks uses spatial locality.
+- MESI = Modified, Exclusive, Shared, Invalid.
+- Write-back uses a **dirty bit**; every line also has a **valid bit**.
+- L1 is fastest and smallest; L3 is shared by all cores.
+
+### How to answer the previous questions
+
+- **References available in cache are called:** hits.
+- **What is cache memory / concepts / use:** definition + locality + levels + hit/miss + "uses" list.
+- **Cache hit and cache miss:** definitions + read steps 1–5 + hit ratio formula.
+- **Compulsory vs capacity miss:** use the 4 Cs table and the comparison table.
+- **Advantages/disadvantages of direct vs associative mapping:** bullet list under the mapping table.
+- **Total bits / tag-index-offset for 16 KB direct-mapped, 4-word blocks, 32-bit:** worked example 4 (18/10/4; 147 × 1024 = 150,528 bits).
+- **How cache changes / increases performance; why it is a performance factor:** "uses" section + AMAT formula with a number.
+- **Average read time numericals:** examples 1–2 (14 ns; 55 or 60 ns).
+- **Cache vs main memory:** comparison table.
+
+*Source (GfG): Cache Memory in Computer Organization, Cache Coherence Protocols in Multiprocessor System, Cache Memory Performance, Difference between Direct, Associative and Set-Associative Mapping, Types of Cache Misses — https://www.geeksforgeeks.org/computer-organization-architecture/cache-memory-in-computer-organization/, https://www.geeksforgeeks.org/computer-organization-architecture/cache-coherence-protocols-in-multiprocessor-system/, https://www.geeksforgeeks.org/computer-organization-architecture/cache-memory-performance/, https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-direct-mapping-associative-mapping-set-associative-mapping/, https://www.geeksforgeeks.org/types-of-cache-misses/ (16 KB worked example follows the standard Patterson–Hennessy method: not from GfG)*
 
 **Previous MCQ questions:**
 - **Microprocessor reference that are available in the cache are called ________:** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 173 (ET: N/A)]*

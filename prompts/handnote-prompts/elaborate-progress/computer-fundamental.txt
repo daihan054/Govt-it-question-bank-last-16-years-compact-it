@@ -4,3 +4,4 @@ done 2 Input & Output Devices (Keyboard, Monitor, Printer, Scanner, OCR/OMR/MICR
 done 3 Computer History, Generations & Inventors (15, 13)
 done 4 Programming Languages & Language Translators (14, 3)
 done 5 System Software vs Application Software, OS & Utilities (11, 5)
+done 6 Internet, Web, Browsers, Search Engines & File Formats (13, 2)

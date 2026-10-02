@@ -1117,6 +1117,9 @@ Department(10 'IT'), Employee(1, 'Rafi', dept_id 10).
 ### What is the ER Model?
 - The **Entity-Relationship (ER) Model** is a **conceptual** design used to plan a database before building it, showing entities, their properties, and how they connect.
 - Drawn as an **ER Diagram (ERD)**: rectangles = entities, ovals = attributes, diamonds = relationships.
+- Proposed by **Peter Chen (1976)** (*not from GfG*).
+- **Why use an ER diagram?** It is a picture of the data that both users and developers can understand; it finds entities, keys and relationships early; it converts almost mechanically into tables; it reduces design mistakes and redundancy.
+- **Real-life analogy:** an ER diagram is the **architect's drawing** of a building; the tables are the building itself.
 
 ```mermaid
 flowchart LR
@@ -1135,6 +1138,25 @@ An entity (Student) links to another entity (Course) through a relationship (Enr
 | **Attribute** | A property describing an entity | Oval |
 | **Relationship** | An association between entities | Diamond |
 | **Relationship Set** | Collection of relationships of one type | — |
+- The **three core components** of an ER model: **entity, attribute, relationship**.
+
+#### Full symbol list
+| Symbol | Meaning |
+|---|---|
+| Rectangle | Strong entity |
+| Double rectangle | Weak entity |
+| Diamond | Relationship |
+| Double diamond | Identifying relationship (weak entity's link to owner) |
+| Oval | Attribute |
+| Underlined oval | Key attribute |
+| Dashed-underlined oval | Partial key (discriminator) of weak entity |
+| Double oval | Multivalued attribute |
+| Dashed oval | Derived attribute |
+| Oval with sub-ovals | Composite attribute |
+| Single line | Partial participation |
+| Double line | Total participation |
+| Triangle (ISA) | Generalization / specialization |
+| Arrow / "1", "N", "M" labels | Cardinality |
 
 ### Types of attributes
 | Type | Meaning | Symbol |
@@ -1143,6 +1165,9 @@ An entity (Student) links to another entity (Course) through a relationship (Enr
 | Composite | Made of smaller parts (Address = Street+City) | Nested ovals |
 | Multivalued | Can hold more than one value (Phone numbers) | Double oval |
 | Derived | Calculated from another attribute (Age from DOB) | Dashed oval |
+- **Simple (atomic)** attribute cannot be divided (Roll, Gender). **Single-valued** has one value (DOB).
+- **CGPA calculated from course GPAs is a derived attribute.** Age from DOB is derived.
+- **Descriptive attribute**: an attribute of a **relationship** (e.g. `Start_Date`, `Num_Days` on *Assignment*; `grade` on *Enrolls*).
 
 ### Strong vs weak entity
 | | Strong Entity | Weak Entity |
@@ -1152,9 +1177,20 @@ An entity (Student) links to another entity (Course) through a relationship (Enr
 | Identified by | Its own key | Owner's key + its own **partial key** |
 | Symbol | Single rectangle | **Double** rectangle |
 - Example: a `Dependent` of an employee cannot exist in the database without that `Employee` — so `Dependent` is a **weak entity**, and `Employee` is its owner.
+- The weak entity always has **total participation** in its **identifying relationship** (double diamond).
+- **Primary key of a weak entity set = primary key of owner (strong) entity + partial key (discriminator) of the weak entity.** Example: `Dependent(E_Id, D_Name, age)` → PK = (E_Id, D_Name).
+- More examples: `Loan` (strong) – `Payment` (weak, partial key payment_no); `Book` (strong) – `Copy` (weak, partial key copy_no); `Building` – `Room` (room_no).
+- **School database (BCC 2021):** Student, Teacher, Course each have their own ID → all are **strong**. A weak entity would be, for example, `Guardian(guardian_name)` depending on Student, or `Section(section_no)` depending on Course (*example not from GfG*).
 
 ### Degree of a relationship
 - **Unary/recursive** (one entity set relates to itself, e.g. Employee manages Employee), **binary** (two entity sets — most common), **ternary** (three entity sets), **n-ary** (many).
+
+| Degree | Entity sets | Example |
+|---|---|---|
+| Unary (recursive) | 1 | Employee *supervises* Employee; Person *marries* Person |
+| Binary | 2 | Student *enrolls* Course |
+| Ternary | 3 | Supplier *supplies* Part to Project |
+| N-ary | n | Doctor, Patient, Medicine, Hospital in *Prescribes* |
 
 ### Cardinality (how many on each side)
 | Cardinality | Meaning | Example |
@@ -1163,10 +1199,15 @@ An entity (Student) links to another entity (Course) through a relationship (Enr
 | One-to-Many (1:M) | One on left, many on right | Department – Employees |
 | Many-to-One (M:1) | Many on left, one on right | Employees – Department |
 | Many-to-Many (M:N) | Many on both sides | Student – Course |
+- GfG definition: cardinality = the **maximum** number of times an entity of an entity set takes part in a relationship.
+- **Modality (ordinality)** = the **minimum** number (0 = optional, 1 = mandatory). So: **cardinality = max, modality = min**. Each side can be 0 or 1 → **4 sets of minimum cardinalities**.
+- Crow's-foot notation (used in modern tools): `||` exactly one, `o|` zero or one, `}|` one or many, `}o` zero or many.
 
 ### Participation constraint
 - **Total participation** (double line): every entity **must** take part in the relationship.
 - **Partial participation** (single line): entities **may or may not** take part.
+- Example: every *Loan* must belong to a *Customer* (Loan → total); a Customer may have no loan (Customer → partial).
+- **MCQ logic:** R is many-to-one from E1 to E2 and both participate totally → **every entity in E1 is associated with exactly one entity in E2** (and |E1| ≥ |E2|).
 
 ### Generalization, Specialization, Aggregation
 | Concept | Direction | Idea |
@@ -1175,9 +1216,14 @@ An entity (Student) links to another entity (Course) through a relationship (Enr
 | **Specialization** | Top-down | Split one entity into sub-entities by distinguishing feature (Employee → Developer, Tester) |
 | **Aggregation** | — | Treats a **relationship** (with its entities) as a single higher-level entity, so it can itself take part in another relationship |
 - **Inheritance** lets a specialised sub-entity reuse the parent entity's attributes and relationships.
+- In an ER diagram, generalization/specialization is drawn with a **triangle labelled "ISA"**.
+- GfG inheritance types: **attribute inheritance, relationship inheritance, overriding inheritance, participation inheritance**.
+- **Aggregation example (GfG):** EMPLOYEE *works_for* PROJECT; this whole relationship is boxed as one entity, which then *requires* MACHINERY.
+- Constraints on specialization (*not from GfG*): **disjoint** (an entity belongs to at most one subclass) vs **overlapping**; **total** (every superclass entity must be in some subclass) vs **partial**.
 
 ### Steps to draw an ER diagram
 1. Identify entities → draw rectangles. 2. Identify relationships → draw diamonds. 3. Attach attributes with ovals. 4. Underline the primary key. 5. Remove redundant entities/relationships. 6. Review for clarity.
+- Story-to-ER trick: **nouns → entities/attributes**, **verbs → relationships**, phrases like "each", "only one", "many", "at least one" → **cardinality and participation**.
 
 ### Converting an ER diagram into relational tables (mapping rules)
 
@@ -1223,7 +1269,138 @@ flowchart LR
 ```
 A junction table sits in the middle and is on the "many" (foreign-key) side of two separate 1:M relationships — one to each original entity — which together recreate the original M:N relationship.
 
-*Source (GfG): Introduction of ER Model, Mapping from ER Model to Relational Model, Generalization, Specialization and Aggregation in ER Model — https://www.geeksforgeeks.org/dbms/introduction-of-er-model/, https://www.geeksforgeeks.org/dbms/mapping-from-er-model-to-relational-model/, https://www.geeksforgeeks.org/dbms/generalization-specialization-and-aggregation-in-er-model/*
+#### Minimum tables — GfG cases
+| Case | Minimum tables | Result |
+|---|---|---|
+| 1:1, at least one side **total** participation | **1** | Merge everything: Person(Per_Id, …, Pass_No) |
+| 1:1, **both partial** | **2** | Male(M_Id, …, F_Id), Female(F_Id, …) |
+| 1:N or N:1 | **2** | FK on the many side: Student(S_Id, …, E_Id), Elective_Course(E_Id, …) |
+| M:N | **3** | Student, Enrolls(S_Id, C_Id), Course |
+| Weak entity + identifying relationship | **2** | Employee(E_Id, …), Dependent(D_Name, E_Id, …) |
+- 2 entities + 1 relationship, both **partial**: **min 2, max 3** tables (3 if you keep the relationship as its own table).
+- **Other attribute rules:** composite attribute → store only its simple parts (street, city); multivalued attribute → a **separate table** (EmpPhone(emp_id, phone)); derived attribute → usually **not stored** (compute it).
+- Mapping of model to implementation: **relation → table, tuple → row, attribute → column, domain → data type**.
+
+#### Worked example — table count MCQ
+E1 and E2 with R1 (1:M) and R2 (M:N), no attributes on relationships:
+- E1 table, E2 table (R1 folded as FK into the many side), R2 junction table → **3 tables**.
+
+### Worked ER designs (exam style)
+#### (a) BSCPL job portal — Applicant applies for one Job; a Job gets many applicants
+```mermaid
+erDiagram
+    JOB ||--o{ APPLICANT : "receives application"
+    JOB {
+        int job_id PK
+        string job_title
+        decimal starting_salary
+        string job_description
+    }
+    APPLICANT {
+        int applicant_id PK
+        string name
+        date dob
+        date joining_date
+        string contact
+        int job_id FK
+    }
+```
+- Cardinality **1:N** (Job : Applicant). Participation: Applicant **total** (must apply to one job), Job **partial** (a job may get no applicant yet).
+- Tables: `Job(job_id PK, …)`, `Applicant(applicant_id PK, …, job_id FK)` → 2 tables.
+
+#### (b) Library — library has many books; each book has many copies
+```mermaid
+erDiagram
+    LIBRARY ||--|{ BOOK : has
+    BOOK ||--|{ BOOK_COPY : "has copies"
+    MEMBER ||--o{ LOAN : makes
+    BOOK_COPY ||--o{ LOAN : "is borrowed in"
+    LIBRARY {
+        int library_id PK
+        string name
+    }
+    BOOK {
+        string isbn PK
+        string title
+        string author
+    }
+    BOOK_COPY {
+        string isbn PK
+        int copy_no PK
+        string status
+    }
+    MEMBER {
+        int member_id PK
+        string name
+    }
+    LOAN {
+        int loan_id PK
+        date issue_date
+        date due_date
+    }
+```
+- `BOOK_COPY` is a **weak entity**: PK = (isbn, copy_no). Member–Copy is effectively M:N over time, so `LOAN` is the junction.
+
+#### (c) Gas company (BGDCL) — generalization + derived attribute
+- `Customer(customer_id PK, name, DOB, age*)` — `age` derived (dashed oval).
+- ISA triangle → `General_Customer` and `Industrial_Customer(tax_no)`; industrial inherits all customer attributes.
+- `Meter(meter_id PK, model, producer)`; Customer **has** Meter = **1:1**, total on Customer → FK `meter_id` in Customer (or merge).
+
+#### (d) Employee–Equipment hire (BAPEX) — M:N + query
+- `employee(id, name, salary)` M:N `equipment(id, name, price)` through `hire(employee_id, equipment_id)`.
+```sql
+SELECT e.name, COUNT(*) AS total_borrowed
+FROM employee e JOIN hire h ON h.employee_id = e.id
+GROUP BY e.id, e.name
+ORDER BY total_borrowed DESC
+LIMIT 1;           -- employee who borrowed the maximum equipment
+```
+
+#### (e) Worker–Building assignment (NTRCA)
+- Worker(Worker_ID, Worker_Name, Hour_Rate, Skill_Type) **M:N** Building(Building_ID, Address, Building_Type) via relationship **Assignment** with descriptive attributes Start_Date, Num_Days.
+
+#### (f) Football (Team, Player, Match, Referee, Stadium) → tables
+- Team 1:N Player → `Player(player_id, name, position, team_id FK)`.
+- Match M:N Team (home/away) → `Match(match_id, match_date, result, home_team_id FK, away_team_id FK, referee_id FK, stadium_id FK)`.
+- Referee 1:N Match, Stadium 1:N Match → FKs in Match.
+
+### Types of relationships in a relational database (with examples)
+| Type | Implemented by | Example |
+|---|---|---|
+| One-to-one | FK + UNIQUE on one side (or merge) | Person – Passport, Customer – Meter |
+| One-to-many | FK in the "many" table | Department – Employee, Customer – Orders |
+| Many-to-many | Junction table with composite PK | Student – Course via Enrollment |
+| Self-referencing | FK to the same table | Employee.manager_id → Employee.emp_id |
+
+### Common exam traps & quick MCQ facts
+- Core ER components: **entity, attribute, relationship**.
+- Weak entity = **double rectangle**; identifying relationship = **double diamond**; multivalued = **double oval**; derived = **dashed oval**; key = **underlined**; generalization = **triangle (ISA)**.
+- CGPA from course GPAs = **derived** attribute.
+- M:N relationship → becomes a **table** (junction) in the real database.
+- Minimum tables: 1:1 total → 1; 1:1 partial → 2; 1:N → 2; M:N → 3; weak entity → 2.
+- Weak entity PK = **owner's PK + partial key**.
+- Generalization = **bottom-up**; specialization = **top-down**; aggregation = relationship treated as entity.
+- Cardinality = **maximum**, modality = **minimum** participation.
+- Total participation = **double line**.
+- Degree of relationship = **number of entity sets** taking part (unary, binary, ternary, n-ary).
+- Relation ↔ table, tuple ↔ row, attribute ↔ column.
+
+### How to answer the previous questions
+- **Define ER model / why use ER diagram / ER with example** → definition + "why" bullets + Student–Course diagram + symbol table.
+- **Draw ER for a story (job portal, library, hospital, bank, gas company, railway, Daraz, online exam, football, order processing)** → follow the 6 steps; list entities with PK, relationships with cardinality (1:N / M:N) and participation; turn M:N into a junction table; see worked designs (a)–(f). For Daraz: ShippedItem(item_no PK, weight, dimensions, insurance, destination, delivery_date) N:1 RetailCenter(id PK, type, address); ShippedItem M:N TransportationEvent(schedule_no PK, type, route) via *ShippedVia*.
+- **Convert ER to tables / how is M:N converted** → mapping rules + junction table with composite key.
+- **How many tables (min/max) MCQs** → GfG minimum-tables table; many-to-one advisor → 2 tables.
+- **Weak vs strong entity, examples, how weak PK is formed, find weak entity in school DB** → strong vs weak table + PK rule + examples.
+- **Relationship degree and types** → degree table.
+- **One-to-one and one-to-many with examples / types of relationships** → cardinality table + relational-implementation table.
+- **Cardinality and modality** → max vs min participation.
+- **Generalization symbol / generalization vs specialization** → triangle; bottom-up vs top-down.
+- **Attribute type of CGPA** → derived.
+- **Total participation + many-to-one MCQ** → every E1 entity links to exactly one E2 entity.
+- **Relational model ↔ database mapping** → relation is mapped to a table.
+- **ERD + "who borrowed maximum equipment" SQL** → worked design (d).
+
+*Source (GfG): Introduction of ER Model, Mapping from ER Model to Relational Model, Generalization, Specialization and Aggregation in ER Model — https://www.geeksforgeeks.org/dbms/introduction-of-er-model/, https://www.geeksforgeeks.org/dbms/mapping-from-er-model-to-relational-model/, https://www.geeksforgeeks.org/dbms/generalization-specialization-and-aggregation-in-er-model/ , https://www.geeksforgeeks.org/dbms/minimization-of-er-diagrams/*
 
 **Previous MCQ questions:**
 - **Assume that in a table named “student” the cgpa is calculated using the all course’s gpa. What kind of attribute cgpa is?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 168 (ET: N/A)]*
@@ -1277,6 +1454,13 @@ A junction table sits in the middle and is on the "many" (foreign-key) side of t
 
 ## SQL Commands: DDL, DML, DCL, TCL, Views & Data Types (15, 27)
 
+### What is SQL?
+- **SQL = Structured Query Language.** It is the standard language to create, read, change and control data in a **relational** database (MySQL, Oracle, SQL Server, PostgreSQL).
+- SQL is **declarative / non-procedural**: you say **what** you want, not **how** to get it. The DBMS optimizer decides the "how".
+- SQL is **not case-sensitive** for keywords (`select` = `SELECT`), but string data may be.
+- Statements end with `;`.
+- **CRUD** = **Create, Read, Update, Delete** — the four basic data operations. In SQL: **INSERT, SELECT, UPDATE, DELETE**. Every application (bank, shop, hospital) is built on CRUD.
+
 ### Five SQL command families
 | Family | Full name | Job | Commands |
 |---|---|---|---|
@@ -1294,6 +1478,8 @@ flowchart LR
     A --> E[TCL: transactions]
     A --> F[DQL: SELECT]
 ```
+- GfG also lists `COMMENT` as DDL, `MERGE` as DML, and `BEGIN TRANSACTION` as TCL.
+- Many textbooks put `SELECT` under **DML** (no separate DQL). If an MCQ has no DQL option, choose DML for SELECT.
 
 ### DDL commands
 - `CREATE TABLE Employee (id INT PRIMARY KEY, name VARCHAR(50));` — makes a new table.
@@ -1301,20 +1487,119 @@ flowchart LR
 - `DROP TABLE Employee;` — deletes the **table and its structure** completely.
 - `TRUNCATE TABLE Employee;` — removes **all rows** but **keeps the table structure** (faster than `DELETE`, cannot be filtered with `WHERE`).
 - **DROP vs TRUNCATE vs DELETE**: `DROP` removes the table itself; `TRUNCATE` empties the table but keeps its structure; `DELETE` (a DML command) removes rows one at a time and **can** use `WHERE`.
+- DDL statements are **auto-committed** in Oracle/MySQL — they cannot be rolled back (*not from GfG*).
+
+#### More ALTER / RENAME examples
+```sql
+ALTER TABLE Employee ADD salary DECIMAL(10,2);           -- add column
+ALTER TABLE Employee MODIFY name VARCHAR(100);           -- change type (MySQL/Oracle)
+ALTER TABLE Employee DROP COLUMN email;                  -- remove column
+ALTER TABLE Employee ADD CONSTRAINT chk_sal CHECK (salary > 0);  -- add a domain rule
+ALTER TABLE Employee RENAME TO Staff;                    -- rename table
+RENAME TABLE Staff TO Employee;                          -- MySQL style
+COMMENT ON TABLE Employee IS 'All staff';                -- Oracle/PostgreSQL
+```
+
+#### DELETE vs TRUNCATE vs DROP
+| | DELETE | TRUNCATE | DROP |
+|---|---|---|---|
+| Family | DML | DDL | DDL |
+| Removes | Chosen rows (`WHERE`) or all rows | All rows | Table structure + data + indexes |
+| `WHERE` allowed | Yes | No | No |
+| Structure kept | Yes | Yes | **No** |
+| Rollback | Yes (before COMMIT) | Usually no | No (Oracle: recycle bin / FLASHBACK) |
+| Speed | Slow (row by row, logged) | Fast | Fast |
+| Triggers fire | Yes | No | No |
+- "Remove all rows but keep structure" → `TRUNCATE`. "Remove a relational table" → `DROP TABLE`. "Delete only the structure" → `DROP TABLE` (it removes structure and data together; to keep structure and remove data use TRUNCATE).
+- `DELETE FROM t` vs `DROP TABLE t`: the first empties rows but the table still exists (`SELECT * FROM t` returns 0 rows); after the second, `SELECT * FROM t` gives "table does not exist".
 
 ### DML commands
 - `INSERT INTO Employee (id, name) VALUES (1, 'Karim');`
 - `UPDATE Employee SET salary = 50000 WHERE id = 1;`
 - `DELETE FROM Employee WHERE id = 1;`
 
+#### Worked example 1 — CREATE, INSERT, SELECT (most common written question)
+```sql
+CREATE TABLE student_info (
+    std_id        INT          PRIMARY KEY,
+    name          VARCHAR(50)  NOT NULL,
+    department    VARCHAR(20),
+    phone_number  VARCHAR(15)  UNIQUE
+);
+
+INSERT INTO student_info VALUES (1, 'Rahim', 'CSE', '01711000001');
+INSERT INTO student_info (std_id, name, department, phone_number)
+VALUES (2, 'Karima', 'EEE', '01811000002');
+
+SELECT name FROM student_info WHERE department = 'CSE';
+```
+- Line 1–6: table with a primary key, a NOT NULL and a UNIQUE column.
+- First INSERT gives values for all columns in order; second names the columns (safer).
+- Output of SELECT: `Rahim`.
+- Insert several rows at once (MySQL/PostgreSQL): `INSERT INTO t VALUES (1,'A'),(2,'B'),(3,'C');`
+
+#### Worked example 2 — Emp table + department-wise salary
+```sql
+CREATE TABLE Emp (id INT PRIMARY KEY, name VARCHAR(50), designation VARCHAR(30),
+                  dept_name VARCHAR(30), salary DECIMAL(10,2));
+INSERT INTO Emp VALUES (1,'Rafi','Officer','IT',40000),(2,'Mina','Manager','IT',60000),
+                       (3,'Joy','Officer','HR',30000);
+SELECT dept_name, SUM(salary) AS total_salary FROM Emp GROUP BY dept_name;
+-- IT 100000 | HR 30000
+UPDATE Emp SET name = 'Mr.X' WHERE id = 2;     -- update one row
+```
+
 ### DCL commands
 - `GRANT SELECT, UPDATE ON Employee TO user_name;` — gives permission.
 - `REVOKE UPDATE ON Employee FROM user_name;` — takes permission away.
+- Revoke everything: `REVOKE ALL PRIVILEGES ON Employee FROM user_name;`
+- `GRANT … WITH GRANT OPTION` lets the receiver pass the privilege on to others.
+- Privileges: `SELECT, INSERT, UPDATE, DELETE, REFERENCES, ALL`.
 
 ### TCL commands
 - `COMMIT;` saves all changes made since the last commit **permanently**.
 - `ROLLBACK;` undoes all changes since the last commit.
 - `SAVEPOINT sp1;` marks a point to which a **partial** rollback can later return, without undoing the whole transaction.
+```sql
+BEGIN TRANSACTION;
+UPDATE Account SET bal = bal - 500 WHERE id = 1;
+SAVEPOINT after_debit;
+UPDATE Account SET bal = bal + 500 WHERE id = 2;
+ROLLBACK TO after_debit;   -- undo only the credit
+COMMIT;                    -- debit is now permanent
+```
+
+### DDL vs DML vs DCL
+| | DDL | DML | DCL |
+|---|---|---|---|
+| Works on | Schema / structure | Rows (data) | Permissions |
+| Commands | CREATE, ALTER, DROP, TRUNCATE, RENAME | INSERT, UPDATE, DELETE (SELECT) | GRANT, REVOKE |
+| `WHERE` used? | No | Yes | No |
+| Rollback | No (auto-commit) | Yes | No (mostly) |
+| Who uses | DBA / designer | Users / programs | DBA / security admin |
+| Example | `CREATE TABLE t(...)` | `UPDATE t SET ...` | `GRANT SELECT ON t TO u` |
+
+### Constraints
+- A **constraint** is a rule on a column/table that stops wrong data from entering — it keeps **accuracy, consistency, integrity**.
+- Six common constraints (GfG): **NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT**.
+
+| Constraint | Rule | Example |
+|---|---|---|
+| NOT NULL | Value required | `name VARCHAR(50) NOT NULL` |
+| UNIQUE | No duplicates | `email VARCHAR(80) UNIQUE` |
+| PRIMARY KEY | Unique + not null | `id INT PRIMARY KEY` |
+| FOREIGN KEY | Must match parent key | `FOREIGN KEY (dept_id) REFERENCES Dept(dept_id)` |
+| CHECK | Condition must be true | `CHECK (age >= 18)` |
+| DEFAULT | Value when none given | `city VARCHAR(20) DEFAULT 'Dhaka'` |
+
+**Column-level vs table-level constraint**
+
+| Column-level | Table-level |
+|---|---|
+| Written right after the column definition | Written after all columns, as a separate line |
+| Applies to **one** column | Can cover **several** columns |
+| `id INT PRIMARY KEY` | `PRIMARY KEY (stud_no, course_no)` |
+| NOT NULL can **only** be column-level | Composite keys and multi-column CHECK must be table-level |
 
 ### Views
 - A **view** is a **virtual table** built from a stored `SELECT` query — it does **not** store data itself; it re-runs the query each time it is used.
@@ -1324,6 +1609,40 @@ SELECT product_id, product_name, price FROM products WHERE price > 100;
 ```
 - Uses: simplify a complex/repeated query, and **restrict** what columns or rows a user is allowed to see (security).
 - A view built from **only one table** can usually be updated (`INSERT`/`UPDATE` through it); a view joining **multiple tables** usually cannot.
+- A view **is visible to users** and behaves like a table in queries, but it belongs to the **external level**, not the logical (conceptual) model.
+
+#### Create, use, update and drop a view
+```sql
+-- create (GfG join example)
+CREATE VIEW emp_dept AS
+SELECT e.emp_id, e.name, d.dept_name
+FROM Employee e INNER JOIN Department d ON e.dept_id = d.dept_id;
+
+SELECT * FROM emp_dept WHERE dept_name = 'IT';   -- use like a table
+
+-- change the definition
+CREATE OR REPLACE VIEW emp_dept AS
+SELECT e.emp_id, e.name, e.salary, d.dept_name
+FROM Employee e JOIN Department d ON e.dept_id = d.dept_id;
+
+-- update data through a single-table view
+CREATE VIEW it_emp AS SELECT emp_id, name, salary FROM Employee WHERE dept_id = 10
+WITH CHECK OPTION;          -- rows changed through the view must still satisfy WHERE
+UPDATE it_emp SET salary = salary * 1.1 WHERE emp_id = 5;
+
+ALTER VIEW it_emp COMPILE;  -- Oracle: recompile a view
+DROP VIEW emp_dept;         -- remove the view (base tables untouched)
+```
+(`CREATE OR REPLACE`, `WITH CHECK OPTION`, `ALTER VIEW … COMPILE`, `DROP VIEW` details are *not from GfG*.)
+
+#### Worked example 3 — view of employees with max, min or average salary
+```sql
+CREATE VIEW salary_extremes AS
+SELECT * FROM Employee
+WHERE salary = (SELECT MAX(salary) FROM Employee)
+   OR salary = (SELECT MIN(salary) FROM Employee)
+   OR salary = (SELECT AVG(salary) FROM Employee);
+```
 
 ### Common data types
 | Type | Stores |
@@ -1336,7 +1655,71 @@ SELECT product_id, product_name, price FROM products WHERE price > 100;
 - **CHAR vs VARCHAR**: `CHAR(10)` always uses 10 characters of storage (padding short values with spaces); `VARCHAR(10)` uses only as much space as the actual text needs (plus a little overhead) — `VARCHAR` is normally better for text of varying length.
 - The **domain** of a column is the set of legal values it may hold (e.g. `Age INT CHECK (Age > 0)`); `ALTER TABLE` can add such constraints later.
 
-*Source (GfG): SQL Commands: DDL, DQL, DML, DCL and TCL With Examples, SQL CREATE VIEW Statement — https://www.geeksforgeeks.org/sql/sql-ddl-dql-dml-dcl-tcl-commands/ , https://www.geeksforgeeks.org/sql/sql-create-view-statement/*
+| | CHAR(n) | VARCHAR(n) |
+|---|---|---|
+| Length | Fixed | Variable |
+| Storage for 'Hi' in (10) | 10 bytes | 2 bytes + 1–2 length bytes |
+| Padding | Right-padded with spaces | No padding |
+| Speed | Slightly faster for fixed data | Saves space |
+| Best for | Codes: gender 'M', country 'BD', NID of fixed length | Names, emails, addresses |
+| Max (MySQL) | 255 | 65,535 bytes (row limit) |
+- Other valid SQL types: `CHARACTER`, `NUMERIC`, `FLOAT`, `REAL`, `SMALLINT`, `BIGINT`, `BOOLEAN`, `TEXT`, `BLOB`, `TIMESTAMP`, `TIME`.
+- Oracle uses `VARCHAR2` (max 4000 bytes, or 32767 with extended size) and `NUMBER(p,s)` (*not from GfG*).
+
+#### Worked example 4 — choose data types (STUDENT table)
+```sql
+CREATE TABLE STUDENT (
+    roll_number    INT           PRIMARY KEY,   -- unique, never NULL, short number
+    name           VARCHAR(100)  NOT NULL,      -- names vary in length
+    department     VARCHAR(30),
+    email          VARCHAR(100)  UNIQUE,        -- unique but may change
+    admission_date DATE
+);
+```
+- **Roll Number is the primary key** — it is unique for each student, never empty, short and stable. Email is unique too but can change or be missing, so it is better as a UNIQUE (alternate) key.
+
+#### Worked example 5 — domain with ALTER TABLE
+- **Domain** = set of allowed values of an attribute. Example: domain of `cgpa` = real numbers 0.00–4.00.
+```sql
+ALTER TABLE Student ADD CONSTRAINT chk_cgpa CHECK (cgpa BETWEEN 0 AND 4);
+-- standard SQL also has: CREATE DOMAIN cgpa_dom AS DECIMAL(3,2) CHECK (VALUE BETWEEN 0 AND 4);
+```
+
+### Relational algebra for the power company question (written)
+- (i) Customers with yearly bill > 5000: π name (σ yearly_bill > 5000 (Customer ⋈ Customer_usage_profile ⋈ Powerplant)), where yearly_bill = monthly_demand × unit_price summed over 12 months (aggregation γ).
+- (ii) Nuclear in December with bill < 500: π name (σ type='nuclear' ∧ month_name='December' ∧ monthly_demand × unit_price < 500 (Customer ⋈ Customer_usage_profile ⋈ Powerplant)).
+
+### Common exam traps & quick MCQ facts
+- DDL: CREATE, ALTER, DROP, TRUNCATE, RENAME, COMMENT. **UPDATE and SELECT are not DDL.**
+- DML: INSERT, UPDATE, DELETE (MERGE). DQL: SELECT. DCL: **GRANT, REVOKE**. TCL: COMMIT, ROLLBACK, SAVEPOINT.
+- `CREATE TABLE employee (name VARCHAR, id INTEGER)` is a **DDL** statement.
+- Create database structure → **DDL**.
+- Remove a table → `DROP TABLE`; remove all rows, keep structure → `TRUNCATE`.
+- DELETE can be rolled back; TRUNCATE/DROP generally cannot.
+- Recompile a view → `ALTER VIEW` (Oracle `ALTER VIEW v COMPILE`).
+- A view is a **virtual table**, visible to users, updatable in simple cases, not part of the logical model.
+- Max VARCHAR length in MySQL ≈ **65,535** bytes.
+- CHAR is fixed length, VARCHAR is variable length.
+- NOT NULL can only be declared at column level.
+- CRUD = Create, Read, Update, Delete.
+
+### How to answer the previous questions
+- **Which is DML / DDL / DCL; which is not DDL; create structure** → family table; UPDATE/SELECT are not DDL; GRANT is DCL.
+- **Examples of DDL, DML, DCL / differences** → family table + DDL vs DML vs DCL table + one SQL line each.
+- **What is SQL; CRUD** → "What is SQL?" section.
+- **Remove table / delete only structure / remove all rows keeping structure / delete from vs drop table** → DELETE vs TRUNCATE vs DROP table.
+- **Create table + insert rows + select (student_info, Employee, Customer with PK)** → Worked examples 1, 2, 4.
+- **Revoke permissions** → `REVOKE privilege ON table FROM user;`
+- **View: what, uses, create/update/drop, view with max/min/avg** → Views section + worked example 3.
+- **Recompile view / correct option about view** → ALTER VIEW; view is virtual, not part of the logical model.
+- **CHAR vs VARCHAR / max varchar / valid SQL type** → CHAR vs VARCHAR table; 65535; all of CHARACTER, NUMERIC, FLOAT.
+- **Domain + ALTER TABLE** → worked example 5.
+- **Constraints, why, column vs table level** → constraints section.
+- **Choose data types + PK justification** → worked example 4.
+- **Find duplicate data** → `GROUP BY col HAVING COUNT(*) > 1` (see SELECT topic).
+- **Relational algebra for power company queries** → selection σ, projection π and join ⋈ expressions above.
+
+*Source (GfG): SQL Commands: DDL, DQL, DML, DCL and TCL With Examples, SQL CREATE VIEW Statement — https://www.geeksforgeeks.org/sql/sql-ddl-dql-dml-dcl-tcl-commands/ , https://www.geeksforgeeks.org/sql/sql-create-view-statement/ , https://www.geeksforgeeks.org/sql/sql-constraints/ , https://www.geeksforgeeks.org/sql/difference-between-primary-key-and-unique-key/*
 
 **Previous MCQ questions:**
 - **Which of the following is a DML (Data Manipulation Language) command?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
