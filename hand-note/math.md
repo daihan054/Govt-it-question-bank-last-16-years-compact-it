@@ -6886,39 +6886,76 @@ The paper's question on this theme so far is "find the domain of a function" (se
 
 **Why it may come:** this is an IT exam with a discrete-mathematics section, and the paper already contains recurrence relations and logic. Graph theory shares that chapter, and "difference between Euler and Hamiltonian path" or "how many edges in a tree" are standard one-mark questions.
 
+### What this topic is about (simple first)
+- A **graph** is a picture of **things** (dots, called vertices) and **connections** between them (lines, called edges).
+- Real-life analogy: a road map. Cities are vertices, roads are edges. Facebook friends, computer networks, web pages with links — all are graphs.
+- Graph theory began in 1736 when **Leonhard Euler** solved the **Königsberg bridge problem** (can you walk across all 7 bridges exactly once?).
+- In IT, graphs are behind routing (shortest path), social networks, compilers (dependency graphs), and data structures (trees).
+
 ### Basic terms
-- **Graph** `G = (V, E)` — a set of **vertices** and a set of **edges**.
-- **Degree** of a vertex — the number of edges touching it. A loop counts twice.
-- **Simple graph** — no loops, no repeated edges.
-- **Path** — a walk with no repeated vertex. **Cycle** — a path that returns to its start.
+- **Graph** `G = (V, E)` — a set of **vertices** `V` and a set of **edges** `E`. `|V| = n`, `|E| = m` (or e).
+- **Adjacent** vertices — joined by an edge. An edge is **incident** on its two end vertices.
+- **Degree** `deg(v)` of a vertex — the number of edges touching it. A loop counts **twice**.
+- **Isolated vertex** — degree 0. **Pendant (leaf) vertex** — degree 1.
+- **Simple graph** — no loops, no repeated (parallel) edges. **Multigraph** — parallel edges allowed.
+- **Directed graph (digraph)** — edges have arrows. Each vertex has **in-degree** and **out-degree**.
+- **Weighted graph** — each edge carries a number (distance, cost).
+- **Walk** — any sequence of connected edges. **Trail** — no repeated edge. **Path** — no repeated vertex.
+- **Cycle (circuit)** — a path that returns to its start.
 - **Connected graph** — there is a path between every pair of vertices.
+- **Subgraph** — a graph formed from some vertices and edges of another graph.
 
 ### Handshaking theorem
 ```
    Sum of all degrees = 2 x (number of edges)
+   sum deg(v) = 2m
+
+   Directed graph: sum of in-degrees = sum of out-degrees = m
 ```
 Because every edge adds 1 to each of its two endpoints. Two immediate results:
 - The sum of degrees is always **even**.
 - The number of **odd-degree** vertices is always **even**.
 
-**Example.** A graph has 6 vertices each of degree 3. Edges = `(6 × 3)/2 = 9`.
+**Worked example 1.** A graph has 6 vertices each of degree 3. Edges = `(6 × 3)/2 = 9`.
+
+**Worked example 2.** Can a graph have degrees 3, 3, 3, 2, 2? Sum = 13 (odd) → **impossible**.
+
+**Worked example 3.** A graph has 21 edges, 3 vertices of degree 4 and all other vertices of degree 3. How many vertices?
+```
+   sum of degrees = 2 x 21 = 42
+   3 x 4 + 3k = 42  ->  3k = 30  ->  k = 10
+   total vertices = 3 + 10 = 13
+```
 
 ### Special graphs
 ```
    Complete graph K_n  : every pair joined.  Edges = n(n-1)/2 = nC2
+                         Each vertex has degree n - 1
+   Complete bipartite K_(m,n) : edges = m x n
    Bipartite graph     : vertices split into two sets, edges only across
-   Regular graph       : every vertex has the same degree
+   Regular graph       : every vertex has the same degree k
+                         Edges = n k / 2
+   Cycle graph C_n     : n vertices, n edges, every degree 2
    Tree                : connected with NO cycle
+   Null graph          : no edges at all
 ```
+**Example.** `K₅` has `5 × 4 / 2 = 10` edges. `K₃,₃` has 9 edges. Maximum edges in a simple graph with n vertices = `n(n − 1)/2`.
 
 ### Trees
 ```
    A tree with n vertices has exactly (n - 1) edges.
    There is exactly ONE path between any two vertices.
    Adding any edge creates a cycle; removing any edge disconnects it.
+   Every tree with n >= 2 vertices has at least 2 leaves.
+   A forest with n vertices and c trees has n - c edges.
 
-   A binary tree of height h has at most 2^(h+1) - 1 nodes.
+   Binary tree of height h : at most 2^(h+1) - 1 nodes (root at height 0)
+   Full binary tree with i internal nodes : 2i + 1 nodes, i + 1 leaves
+   Number of labelled trees on n vertices (Cayley) : n^(n-2)
 ```
+**Spanning tree** — a subgraph that is a tree and includes **all** vertices. A connected graph with n vertices has a spanning tree with `n − 1` edges. `K_n` has `n^(n−2)` spanning trees (`K₄` → 16).
+
+**Minimum spanning tree (MST)** — spanning tree with the least total weight. Found by **Kruskal's** (pick cheapest edges, avoid cycles) or **Prim's** (grow from one vertex) algorithm.
 
 ### Euler vs Hamiltonian — the classic comparison
 | | **Euler** | **Hamiltonian** |
@@ -6927,33 +6964,69 @@ Because every edge adds 1 to each of its two endpoints. Two immediate results:
 | Circuit condition | Connected **and every vertex has even degree** | No simple necessary-and-sufficient rule known |
 | Path condition | Connected and **exactly 0 or 2** odd-degree vertices | No simple rule |
 | Checking | Easy — just count degrees | Hard (NP-complete) |
+| Famous problem | Königsberg bridges | Travelling salesman |
 
 ```
-   Euler CIRCUIT exists : all vertices even degree
-   Euler PATH  exists   : exactly 2 vertices of odd degree
+   Euler CIRCUIT exists : connected, all vertices even degree
+   Euler PATH  exists   : connected, exactly 2 vertices of odd degree
                           (start and finish at those two)
 ```
 The famous **Königsberg bridge problem** had four vertices all of odd degree, so no Euler path exists — this is where graph theory began.
 
-**Dirac's condition (sufficient, not necessary)** for a Hamiltonian cycle: if `n ≥ 3` and every vertex has degree `≥ n/2`, a Hamiltonian cycle exists.
+**Dirac's condition (sufficient, not necessary)** for a Hamiltonian cycle: if `n ≥ 3` and every vertex has degree `≥ n/2`, a Hamiltonian cycle exists. **Ore's condition**: `deg(u) + deg(v) ≥ n` for every non-adjacent pair.
+
+**Worked example 4.** Degrees of a connected graph: A 2, B 3, C 4, D 3, E 2.
+```
+   Odd-degree vertices: B and D -> exactly 2
+   -> Euler PATH exists (start at B, end at D), Euler circuit does not.
+```
+**Worked example 5.** `K₅`: every vertex degree 4 (even) → Euler circuit ✔. `K₄`: every degree 3 → four odd vertices → no Euler path. Every `K_n` (n ≥ 3) has a Hamiltonian cycle.
 
 ### Representing a graph
 ```
    Adjacency matrix : n x n, entry 1 if an edge exists.
-                      Space O(n^2). Fast edge lookup.
+                      Space O(n^2). Fast edge lookup O(1).
+                      Undirected graph -> symmetric matrix.
+                      Row sum = degree of that vertex.
    Adjacency list   : each vertex keeps a list of neighbours.
                       Space O(V + E). Better for sparse graphs.
+   Incidence matrix : n x m, entry 1 if vertex is on that edge.
 ```
+Example for the triangle A–B–C plus pendant D on C:
+```
+        A  B  C  D
+    A [ 0  1  1  0 ]
+    B [ 1  0  1  0 ]
+    C [ 1  1  0  1 ]
+    D [ 0  0  1  0 ]
+```
+
+### Traversal and shortest path (IT link)
+| Algorithm | Purpose | Uses | Time |
+|---|---|---|---|
+| BFS | level-by-level visit, shortest path in unweighted graph | Queue | O(V + E) |
+| DFS | go deep first, detect cycles, topological sort | Stack / recursion | O(V + E) |
+| Dijkstra | shortest path, non-negative weights | Priority queue | O((V + E) log V) |
+| Bellman-Ford | shortest path with negative weights | Relaxation | O(VE) |
+| Kruskal / Prim | minimum spanning tree | Union-find / heap | O(E log V) |
 
 ### Other standard facts
 ```
    Planar graph (drawable with no crossings):
-       Euler's formula   V - E + F = 2
+       Euler's formula   V - E + F = 2      (F = faces incl. outer face)
+       Simple planar graph: E <= 3V - 6
+   K_5 and K_(3,3) are NOT planar (Kuratowski).
    Chromatic number : fewest colours so that no two joined
                       vertices share a colour.
    Four colour theorem : every planar map needs at most 4 colours.
    Bipartite graph  <-> no odd-length cycle  <-> 2-colourable
+   Chromatic number of K_n = n ; of a tree (n>=2) = 2 ;
+   of an even cycle = 2 ; of an odd cycle = 3
 ```
+**Worked example 6.** A connected planar graph has 10 vertices and 15 edges. Faces = `2 − V + E = 2 − 10 + 15 = 7`.
+
+### Isomorphism (quick test)
+Two graphs are **isomorphic** if they are the same graph drawn differently. Necessary checks: same number of vertices, same number of edges, same degree sequence. Matching these does not prove isomorphism, but any mismatch disproves it.
 
 ```mermaid
 flowchart LR
@@ -6970,12 +7043,44 @@ Counting degrees answers every Euler question instantly; Hamiltonian questions h
 - Forgetting that a loop adds **2** to a vertex's degree.
 - Saying a tree with `n` vertices has `n` edges. It has `n − 1`.
 - Assuming Dirac's condition is necessary — a Hamiltonian cycle can exist without it.
+- Forgetting the outer face in Euler's formula `V − E + F = 2`.
+- Forgetting the "connected" condition for Euler paths.
+
+### Common exam traps & quick MCQ facts
+- Sum of degrees = 2 × edges; odd-degree vertices are even in number.
+- `K_n` has `n(n−1)/2` edges; `K₁₀` → 45.
+- Tree with n vertices → `n − 1` edges.
+- Euler circuit ⇔ all degrees even (connected graph).
+- Euler path ⇔ exactly 0 or 2 odd-degree vertices.
+- Hamiltonian cycle problem is NP-complete.
+- Königsberg: 4 land masses, 7 bridges, no Euler path.
+- `V − E + F = 2` for connected planar graphs.
+- `K₅` and `K₃,₃` are non-planar.
+- Bipartite ⇔ no odd cycle ⇔ 2-colourable.
+- Cayley: `n^(n−2)` labelled trees.
+- BFS uses a queue; DFS uses a stack.
+- Adjacency matrix of an undirected graph is symmetric.
+
+### How to answer the previous questions
+No question from this topic has appeared yet. Likely patterns and approach:
+- **"How many edges / vertices…":** handshaking theorem `Σdeg = 2m` (Worked examples 1–3), `K_n` and tree formulas.
+- **"Does this graph have an Euler path/circuit?":** count odd-degree vertices (Worked examples 4, 5).
+- **"Difference between Euler and Hamiltonian":** write the comparison table (edges vs vertices, easy vs NP-complete).
+- **"Number of faces / is it planar?":** `V − E + F = 2`, `E ≤ 3V − 6` (Worked example 6).
+- **"Represent the graph":** draw the adjacency matrix or list.
+- **"Properties of a tree / spanning tree":** n − 1 edges, unique path, Kruskal/Prim for MST.
 
 *Source: own knowledge*
 
 ## Boolean Algebra & De Morgan's Laws (0, 0)
 
 **Why it may come:** the paper already carries truth tables, tautologies and De Morgan's laws in the propositional-logic section, and this is an IT exam where digital-logic simplification appears regularly. A "simplify this Boolean expression" question is a short, high-value item.
+
+### What this topic is about (simple first)
+- **Boolean algebra** is algebra with only two values: **0 (false/OFF)** and **1 (true/ON)**. It was introduced by **George Boole** (1854); **Claude Shannon** (1938) applied it to switching circuits.
+- Instead of `+ − × ÷` on numbers, it uses **OR, AND, NOT** on 0/1 values.
+- Why it exists: every digital circuit (CPU, memory, calculator) is made of gates that work on 0 and 1. Simplifying a Boolean expression means **fewer gates → cheaper, faster, lower-power circuit**.
+- Real-life analogy: two switches in **series** = AND (light on only if both are on); two switches in **parallel** = OR (light on if either is on).
 
 ### The connection to logic
 Boolean algebra is the same subject as propositional logic, written with different symbols.
@@ -6987,6 +7092,17 @@ Boolean algebra is the same subject as propositional logic, written with differe
    TRUE      ->   1
    FALSE     ->   0
 ```
+Symbols: `A · B` (or `AB`) = AND; `A + B` = OR; `A'` (or `Ā`) = NOT A (complement); `⊕` = XOR.
+
+### Basic truth table
+| A | B | A·B (AND) | A+B (OR) | A' | A⊕B (XOR) | (A·B)' NAND | (A+B)' NOR | XNOR |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 | 0 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 1 | 1 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 0 | 1 | 1 | 0 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 |
+
+Note: in Boolean algebra `1 + 1 = 1` (OR), not 2.
 
 ### The laws
 ```
@@ -7001,13 +7117,34 @@ Boolean algebra is the same subject as propositional logic, written with differe
                    A + BC = (A + B)(A + C)     <- only true in Boolean algebra
    Absorption    : A + AB = A         A(A + B) = A
    Redundancy    : A + A'B = A + B    A(A' + B) = AB
+   Consensus     : AB + A'C + BC = AB + A'C
 
    DE MORGAN     : (A + B)' = A' . B'
                    (A . B)' = A' + B'
+   Extended      : (A + B + C)' = A'B'C'     (ABC)' = A' + B' + C'
 ```
 De Morgan's laws in words: **break the bar, change the sign**.
 
-### Worked simplification
+**Duality principle:** swap `+ ↔ ·` and `0 ↔ 1` in any true identity and you get another true identity (`A + 0 = A` ↔ `A · 1 = A`). Variables are **not** complemented in the dual.
+
+**Proof of the redundancy law** (common written question):
+```
+   A + A'B = (A + A')(A + B)     (distributive A + BC = (A+B)(A+C))
+           = 1 . (A + B)
+           = A + B
+```
+
+**Proving De Morgan by truth table:**
+| A | B | A+B | (A+B)' | A' | B' | A'·B' |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 1 | 0 | 1 | 0 | 0 |
+| 1 | 0 | 1 | 0 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+
+Columns `(A+B)'` and `A'·B'` match → proved.
+
+### Worked simplification 1
 ```
    F = AB + A(B + C) + B(B + C)
 
@@ -7020,18 +7157,41 @@ De Morgan's laws in words: **break the bar, change the sign**.
 ```
 From 3 terms and 6 literals down to 2 terms and 3 literals — that is the whole point of simplification.
 
-**Another one, using redundancy:**
+### Worked simplification 2 — using redundancy
 ```
    F = A'B + A          =  A + B        (redundancy law)
    F = (A + B)(A + B')  =  A + BB' = A + 0 = A
+```
+
+### Worked simplification 3 — using De Morgan
+```
+   F = ( A'B + C )'
+     = (A'B)' . C'            (De Morgan on the OR)
+     = (A + B') . C'          (De Morgan on the AND, (A')' = A)
+     = AC' + B'C'
+```
+
+### Worked simplification 4 — three variables
+```
+   F = A'B'C + A'BC + AB'C + ABC
+     = A'C(B' + B) + AC(B' + B)
+     = A'C + AC
+     = C(A' + A) = C
 ```
 
 ### Canonical forms
 ```
    SOP (Sum of Products) : F = A'B + AB'      -- minterms, where F = 1
    POS (Product of Sums) : F = (A + B)(A' + B')  -- maxterms, where F = 0
+
+   Minterm m_i : product term, variable primed where the bit is 0
+   Maxterm M_i : sum term, variable primed where the bit is 1
+   F = sum m(1, 2)  <->  F = product M(0, 3)
+   n variables -> 2^n minterms ; number of Boolean functions = 2^(2^n)
 ```
 Every function can be written in either form. SOP is read straight off the 1-rows of a truth table.
+
+**Example.** For 2 variables, row `A=0, B=1` → minterm `A'B` (m1), maxterm `A + B'` (M1). Number of Boolean functions of 2 variables = `2⁴ = 16`.
 
 ### Karnaugh map (K-map)
 A visual way to simplify up to 4 or 5 variables.
@@ -7043,7 +7203,19 @@ A visual way to simplify up to 4 or 5 variables.
    4. Groups may overlap and may wrap around the edges
    5. Write one product term per group, dropping the variable
       that changes inside the group
+   6. "Don't care" (X) cells may be grouped as 1 if that helps
 ```
+**Worked K-map example.** `F(A,B,C) = Σm(1, 3, 5, 7)`.
+```
+            BC=00  01  11  10
+   A = 0  [  0    1   1   0 ]
+   A = 1  [  0    1   1   0 ]
+
+   The four 1s form one group of 4 (columns 01 and 11).
+   Inside the group A changes and B changes; C = 1 stays.
+   F = C
+```
+Group size 2 removes 1 variable, size 4 removes 2, size 8 removes 3.
 
 ### Universal gates
 **NAND** and **NOR** are called universal gates because any circuit can be built from either one alone.
@@ -7051,15 +7223,31 @@ A visual way to simplify up to 4 or 5 variables.
    NOT from NAND  : A NAND A
    AND from NAND  : (A NAND B) NAND (A NAND B)
    OR  from NAND  : (A NAND A) NAND (B NAND B)
+
+   NOT from NOR   : A NOR A
+   OR  from NOR   : (A NOR B) NOR (A NOR B)
+   AND from NOR   : (A NOR A) NOR (B NOR B)
 ```
-This matters in hardware because a chip needs only one gate type to be fabricated.
+This matters in hardware because a chip needs only one gate type to be fabricated. Gate counts: NOT = 1, AND = 2, OR = 3 NAND gates.
 
 ### XOR
 ```
    A XOR B = A'B + AB'          true when the inputs DIFFER
+   A XNOR B = AB + A'B'         true when the inputs are EQUAL
    A XOR A = 0        A XOR 0 = A        A XOR 1 = A'
+   A XOR B XOR B = A  (used in swapping and simple encryption)
 ```
-XOR is the basis of parity checking, binary addition and simple encryption.
+XOR is the basis of parity checking, binary addition (half adder: Sum = A⊕B, Carry = AB) and simple encryption.
+
+### Boolean algebra vs ordinary algebra
+| Point | Ordinary algebra | Boolean algebra |
+|---|---|---|
+| Values | Any number | Only 0, 1 |
+| 1 + 1 | 2 | 1 |
+| A + A | 2A | A |
+| A · A | A² | A |
+| A + BC = (A+B)(A+C)? | False | True |
+| Subtraction / division | Yes | Not defined |
 
 ```mermaid
 flowchart LR
@@ -7076,6 +7264,30 @@ Algebraic laws and the K-map reach the same minimal expression — the K-map is 
 - Using `A + BC = (A+B)(A+C)` in ordinary algebra, where it is false. It holds only in Boolean algebra.
 - Making K-map groups of 3 or 6. Group sizes must be powers of 2.
 - Forgetting that K-map edges wrap around, so corner cells are neighbours.
+- Writing K-map columns as 00, 01, 10, 11 (binary order) instead of Gray order 00, 01, 11, 10.
+- Complementing variables when taking the dual.
+
+### Common exam traps & quick MCQ facts
+- `A + 1 = 1`, `A · 0 = 0`, `A + A = A`, `A · A' = 0`.
+- `A + AB = A`; `A + A'B = A + B`.
+- `(AB)' = A' + B'`; `(A + B)' = A'B'`.
+- NAND and NOR are universal gates.
+- XOR output is 1 when inputs differ; XNOR when equal (equivalence gate).
+- Number of Boolean functions of n variables = `2^(2^n)` (n = 2 → 16).
+- n-variable K-map has `2ⁿ` cells.
+- K-map uses Gray code ordering.
+- Half adder: Sum = A⊕B, Carry = A·B.
+- Dual of `A + 0 = A` is `A · 1 = A`.
+- Boolean algebra was given by George Boole; applied to circuits by Claude Shannon.
+
+### How to answer the previous questions
+The paper has asked De Morgan's laws and truth tables under Propositional Logic. Likely patterns and approach:
+- **"State and prove De Morgan's law":** state both forms, prove with the 4-row truth table.
+- **"Simplify the Boolean expression":** distribute, then apply idempotent, absorption, redundancy and complement laws (Worked simplifications 1–4).
+- **"Simplify using a K-map":** Gray-order map, largest power-of-2 groups, drop changing variables.
+- **"Implement AND/OR/NOT using only NAND (or NOR)":** use the universal-gate table.
+- **"Write SOP/POS from a truth table":** 1-rows → minterms (SOP), 0-rows → maxterms (POS).
+- **"What is the output of the gate…":** read the basic truth table.
 
 *Source: own knowledge*
 
@@ -7083,11 +7295,21 @@ Algebraic laws and the K-map reach the same minimal expression — the K-map is 
 
 **Why it may come:** the paper already contains `√(−4) × √(−4)`, which is a complex-number trap. A direct question on `i`, on the modulus, or on the powers of `i` is a small step further and fits the algebra section.
 
+### What this topic is about (simple first)
+- No real number squared gives a negative answer (`2² = 4`, `(−2)² = 4`). So `x² = −1` has **no real solution**.
+- Mathematicians invented a new number `i` with `i² = −1`. Numbers built from it are called **complex numbers (জটিল সংখ্যা)**.
+- Real-life analogy: real numbers live on a **line**; complex numbers live on a **plane** (a map with east–west and north–south). The extra direction is the "imaginary" axis.
+- Why it matters: electrical engineering (AC current, impedance — engineers write `j` instead of `i`), signal processing (Fourier transform), control systems and quantum computing all use complex numbers.
+
 ### The imaginary unit
 ```
    i = sqrt(-1)       so       i^2 = -1
+   sqrt(-a) = i sqrt(a)   for a > 0      (sqrt(-9) = 3i)
 ```
-A **complex number** is `z = a + bi`, where `a` is the **real part** and `b` the **imaginary part**.
+A **complex number** is `z = a + bi`, where `a` is the **real part** `Re(z)` and `b` the **imaginary part** `Im(z)` (b itself is a real number; the imaginary part of `3 + 4i` is **4**, not `4i`).
+- If `b = 0` → purely **real** (every real number is a complex number).
+- If `a = 0, b ≠ 0` → purely **imaginary** (e.g. `5i`).
+- Two complex numbers are **equal** only if both real parts and imaginary parts are equal: `a + bi = c + di ⇔ a = c and b = d`.
 
 ### Powers of i — a cycle of 4
 ```
@@ -7095,15 +7317,24 @@ A **complex number** is `z = a + bi`, where `a` is the **real part** and `b` the
    Then it repeats.
 
    To find i^n : take n mod 4
+      remainder 0 -> 1 ; 1 -> i ; 2 -> -1 ; 3 -> -i
       i^50 : 50 mod 4 = 2  ->  i^50 = -1
       i^2024 : 2024 mod 4 = 0 -> i^2024 = 1
+      i^(-1) = 1/i = -i
+```
+**Worked example 1.** `i + i² + i³ + i⁴ = i − 1 − i + 1 = 0`. So the sum of **any four consecutive** powers of i is 0.
+```
+   i + i^2 + ... + i^102 :
+   100 terms (25 full cycles) give 0, remaining i^101 + i^102 = i + (-1)
+   Answer = -1 + i
 ```
 
 ### The square-root trap
-The rule `√a · √b = √(ab)` holds **only when a and b are non-negative**.
+The rule `√a · √b = √(ab)` holds **only when a and b are not both negative**.
 ```
    WRONG : sqrt(-4) x sqrt(-4) = sqrt(16) = 4
    RIGHT : sqrt(-4) = 2i ,  so  2i x 2i = 4 i^2 = -4
+   Similarly sqrt(-2) x sqrt(-8) = (i sqrt2)(i sqrt8) = i^2 x 4 = -4
 ```
 Always convert to `i` form **first**, then multiply. This is the single most-tested point about complex numbers.
 
@@ -7112,37 +7343,69 @@ Always convert to `i` form **first**, then multiply. This is the single most-tes
    Addition    : (a+bi) + (c+di) = (a+c) + (b+d)i
    Subtraction : (a+bi) - (c+di) = (a-c) + (b-d)i
    Multiplication : (a+bi)(c+di) = (ac - bd) + (ad + bc)i
+   Square      : (a+bi)^2 = (a^2 - b^2) + 2abi
 ```
-**Example.** `(3 + 2i)(1 − 4i) = 3 − 12i + 2i − 8i² = 3 − 10i + 8 = 11 − 10i`.
+**Worked example 2.** `(3 + 2i)(1 − 4i) = 3 − 12i + 2i − 8i² = 3 − 10i + 8 = 11 − 10i`.
+
+**Example.** `(1 + i)² = 1 + 2i + i² = 2i`. Hence `(1 + i)⁴ = (2i)² = −4` and `(1 + i)⁸ = 16`.
 
 ### Conjugate and division
 ```
-   Conjugate of z = a + bi  is  z* = a - bi
-
-   z . z* = a^2 + b^2   (always a real number)
+   Conjugate of z = a + bi  is  z* (or z-bar) = a - bi
+   z + z* = 2a  (real)        z - z* = 2bi
+   z . z* = a^2 + b^2   (always a real number, = |z|^2)
+   conj(z1 z2) = conj(z1) . conj(z2)
 ```
 To divide, multiply top and bottom by the conjugate of the denominator:
+**Worked example 3.**
 ```
    (3 + 2i)/(1 + i) = (3 + 2i)(1 - i) / (1 + i)(1 - i)
-                    = (3 - 3i + 2i + 2) / (1 + 1)
+                    = (3 - 3i + 2i - 2i^2) / (1 + 1)
+                    = (3 - i + 2)/2
                     = (5 - i)/2 = 2.5 - 0.5i
 ```
+**Example.** `1/i = −i` (multiply top and bottom by `−i`: `−i/(−i²) = −i/1`).
 
 ### Modulus and argument
 ```
-   Modulus  |z| = sqrt(a^2 + b^2)       -- the distance from the origin
-   Argument arg(z) = arctan(b/a)        -- the angle from the positive x-axis
+   Modulus  |z| = r = sqrt(a^2 + b^2)       -- the distance from the origin
+   Argument arg(z) = theta = arctan(b/a)    -- the angle from the positive x-axis
+                     (adjust for the quadrant)
 
-   Polar form      : z = r(cos t + i sin t)
-   Exponential form: z = r e^(it)
+   Polar form      : z = r(cos t + i sin t)     (often written r cis t)
+   Exponential form: z = r e^(it)               (Euler's formula e^(it) = cos t + i sin t)
+
+   |z1 z2| = |z1| |z2|        |z1 / z2| = |z1| / |z2|
+   arg(z1 z2) = arg z1 + arg z2
 ```
-**Example.** `z = 3 + 4i` → `|z| = 5`, `arg(z) = arctan(4/3) ≈ 53.13°`.
+**Worked example 4.** `z = 3 + 4i` → `|z| = √(9 + 16) = 5`, `arg(z) = arctan(4/3) ≈ 53.13°`.
 
-**De Moivre's theorem:**
+**Example.** `z = 1 + i` → `|z| = √2`, `arg = 45° = π/4` → `z = √2 (cos 45° + i sin 45°)`.
+
+**Example.** `z = −1 + i√3` (second quadrant) → `r = 2`, reference angle `60°`, so `arg = 180° − 60° = 120°`.
+
+Quadrant rule for the argument: Q1 → θ; Q2 → 180° − θ; Q3 → −(180° − θ) (or 180° + θ); Q4 → −θ, where θ = arctan|b/a|.
+
+Famous identity: `e^(iπ) + 1 = 0` (Euler's identity).
+
+### De Moivre's theorem
 ```
    [ r(cos t + i sin t) ]^n = r^n ( cos nt + i sin nt )
 ```
 This makes high powers easy — raise the modulus, multiply the angle.
+
+**Worked example 5.** `(1 + i)⁸`:
+```
+   1 + i = sqrt2 (cos 45 + i sin 45)
+   (1 + i)^8 = (sqrt2)^8 (cos 360 + i sin 360) = 16 (1 + 0) = 16
+```
+Matches the algebraic result above.
+
+### Roots of unity
+The n-th roots of 1 are `cos(2πk/n) + i sin(2πk/n)`, k = 0, 1, …, n − 1.
+- Cube roots of unity: `1, ω, ω²` where `ω = (−1 + i√3)/2`.
+- `ω³ = 1` and `1 + ω + ω² = 0` (favourite MCQ).
+- The sum of all n-th roots of unity is 0 (n ≥ 2).
 
 ### Complex roots of a quadratic
 When `D = b² − 4ac < 0`, the two roots are complex conjugates.
@@ -7152,11 +7415,25 @@ When `D = b² − 4ac < 0`, the two roots are complex conjugates.
 ```
 For a quadratic with **real** coefficients, complex roots always come in conjugate pairs.
 
+**Reverse question.** Form the quadratic with one root `3 + 2i` (real coefficients):
+```
+   Other root = 3 - 2i
+   Sum = 6, Product = 9 + 4 = 13
+   x^2 - 6x + 13 = 0
+```
+
 ### The Argand diagram
 Plot `a` on the x-axis and `b` on the y-axis. Then:
 - Adding complex numbers is vector addition.
-- Multiplying by `i` **rotates** the point 90° anticlockwise.
+- Multiplying by `i` **rotates** the point 90° anticlockwise (`i(3 + 4i) = −4 + 3i`).
+- The conjugate is the **mirror image** in the real axis.
 - `|z₁ − z₂|` is the distance between the two points.
+
+| Form | Looks like | Best for |
+|---|---|---|
+| Rectangular (Cartesian) | `a + bi` | Adding, subtracting |
+| Polar | `r(cos θ + i sin θ)` | Multiplying, powers, roots |
+| Exponential | `r e^(iθ)` | Calculus, engineering |
 
 ```mermaid
 flowchart LR
@@ -7169,10 +7446,35 @@ flowchart LR
 Every operation is ordinary algebra with the single extra rule `i² = −1`.
 
 ### Common mistakes
-- Applying `√a·√b = √(ab)` to negative numbers.
+- Applying `√a·√b = √(ab)` to two negative numbers.
 - Writing `i² = 1`. It is `−1`.
 - Forgetting that `i⁴ = 1`, and computing high powers the long way.
 - Leaving `i` in a denominator instead of multiplying by the conjugate.
+- Saying the imaginary part of `3 + 4i` is `4i` — it is `4`.
+- Taking `arctan(b/a)` without checking the quadrant.
+
+### Common exam traps & quick MCQ facts
+- `√(−4) × √(−4) = −4`, not 4.
+- `i² = −1`, `i³ = −i`, `i⁴ = 1`; `i^n` depends on `n mod 4`.
+- Sum of four consecutive powers of i = 0.
+- `1/i = −i`.
+- `(1 + i)² = 2i`; `(1 − i)² = −2i`.
+- `|3 + 4i| = 5`; `|z|² = z·z̄`.
+- Conjugate of `a + bi` is `a − bi`.
+- `1 + ω + ω² = 0`, `ω³ = 1`.
+- Complex roots of real quadratics come in conjugate pairs.
+- Multiplying by i = rotation by 90°.
+- `e^(iπ) = −1`.
+- Every real number is a complex number (with b = 0).
+
+### How to answer the previous questions
+The paper's question so far is the `√(−4) × √(−4)` trap (in the Indices/Algebra topics). Likely patterns and approach:
+- **"Find √(−a) × √(−b)":** convert each to `i√a` form first, then multiply; `i² = −1`.
+- **"Find iⁿ / sum of powers of i":** reduce n mod 4; four consecutive powers sum to 0 (Worked example 1).
+- **"Multiply / divide complex numbers":** FOIL with `i² = −1`; divide by multiplying with the conjugate (Worked examples 2, 3).
+- **"Find modulus / argument / polar form":** `r = √(a² + b²)`, `θ = arctan(b/a)` with quadrant check (Worked example 4).
+- **"High power like (1 + i)ⁿ":** De Moivre (Worked example 5).
+- **"Roots of a quadratic with negative discriminant / form the equation":** `−1 ± 2i` style; sum & product of conjugate roots.
 
 *Source: own knowledge*
 
@@ -7180,10 +7482,16 @@ Every operation is ordinary algebra with the single extra rule `i² = −1`.
 
 **Why it may come:** data sufficiency is a fixed section in IBA, BIBM and ANZA bank papers, and several exams in this bank are set by exactly those bodies. It uses the same arithmetic already in the paper, but tests whether you can judge when a question is answerable.
 
+### What this topic is about (simple first)
+- In normal maths you are asked "find x". In **data sufficiency (DS)** you are asked "**do we have enough information** to find x?"
+- You do **not** need the final number — only a yes/no judgement about the information.
+- Real-life analogy: a detective deciding whether the clues are enough to name the thief. He does not need to arrest anyone yet; he only checks whether the clues point to exactly one person.
+- It tests logic, careful reading and knowing when a quantity is **uniquely fixed** — exactly what a bank officer needs when checking whether a document is enough to approve a loan.
+
 ### The format
 A question is given, followed by two statements labelled (1) and (2). You must decide **whether the statements are enough** — you are **not** asked for the number itself.
 
-The standard five options:
+The standard five options (GMAT / IBA style):
 ```
    A : Statement (1) ALONE is sufficient, but (2) alone is not.
    B : Statement (2) ALONE is sufficient, but (1) alone is not.
@@ -7191,18 +7499,34 @@ The standard five options:
    D : EACH statement alone is sufficient.
    E : Both together are still NOT sufficient.
 ```
+Some Bangladeshi bank papers reorder these letters or use "I alone / II alone / either / both / neither" wording — always read the option list once (verify for the specific paper).
+
+### Two kinds of DS questions
+| Kind | Example | "Sufficient" means |
+|---|---|---|
+| **Value** question | "What is x?" | exactly **one** value is possible |
+| **Yes/No** question | "Is x > 5?" | the answer is **always yes** or **always no** |
 
 ### The method
 ```
    1. Read the question and note exactly WHAT is asked.
-   2. Test statement (1) ALONE. Forget (2) completely.
-   3. Test statement (2) ALONE. Forget (1) completely.
-   4. Only if both fail alone, test them TOGETHER.
-   5. Stop as soon as you know the answer - never compute the value.
+   2. Simplify the question first if you can ("Is x/y > 1?" with y > 0 -> "Is x > y?").
+   3. Test statement (1) ALONE. Forget (2) completely.
+   4. Test statement (2) ALONE. Forget (1) completely.
+   5. Only if both fail alone, test them TOGETHER.
+   6. Stop as soon as you know the answer - never compute the value.
 ```
-Step 2 and step 3 must be independent. Carrying information from (1) into (2) is the single biggest error in this section.
+Step 3 and step 4 must be independent. Carrying information from (1) into (2) is the single biggest error in this section.
 
-### Worked example 1
+### Decision table (AD / BCE grid)
+```
+   (1) alone sufficient?
+       YES -> answer is A or D -> test (2): YES -> D,  NO -> A
+       NO  -> answer is B, C or E -> test (2): YES -> B
+                                    NO  -> test together: YES -> C, NO -> E
+```
+
+### Worked example 1 — value question, two roots
 **What is the value of x?**
 ```
    (1) x^2 = 16
@@ -7215,7 +7539,7 @@ Step 2 and step 3 must be independent. Carrying information from (1) into (2) is
    Answer : C
 ```
 
-### Worked example 2
+### Worked example 2 — each alone works
 **Is n an even integer?**
 ```
    (1) n is divisible by 4
@@ -7227,7 +7551,7 @@ Step 2 and step 3 must be independent. Carrying information from (1) into (2) is
    Answer : D
 ```
 
-### Worked example 3
+### Worked example 3 — geometry
 **What is the area of the rectangle?**
 ```
    (1) The perimeter is 20 cm
@@ -7241,13 +7565,69 @@ Step 2 and step 3 must be independent. Carrying information from (1) into (2) is
    Answer : C
 ```
 
+### Worked example 4 — linear equations
+**What is the value of x + y?**
+```
+   (1) 2x + 2y = 18
+   (2) x - y = 3
+```
+```
+   (1) alone : divide by 2 -> x + y = 9 -> SUFFICIENT (no need for x, y separately)
+   (2) alone : infinitely many pairs -> NOT sufficient
+   Answer : A
+```
+Trap: many students think they need two equations to find two unknowns. But the question asks only for `x + y`, which (1) gives directly.
+
+### Worked example 5 — averages / ages
+**How old is Rahim?**
+```
+   (1) The average age of Rahim and Karim is 30.
+   (2) Karim is 6 years older than Rahim.
+```
+```
+   (1) alone : R + K = 60, many splits -> NOT sufficient
+   (2) alone : K = R + 6, no actual value -> NOT sufficient
+   Together  : R + R + 6 = 60 -> R = 27 -> SUFFICIENT
+   Answer : C
+```
+
+### Worked example 6 — both together still fail
+**What is the profit made by the shopkeeper on a shirt?**
+```
+   (1) The shirt was sold for Tk 500.
+   (2) The profit percentage is more than 20%.
+```
+```
+   (1) alone : cost unknown -> NOT sufficient
+   (2) alone : no amounts -> NOT sufficient
+   Together  : cost < 500/1.2 = 416.67, so profit > Tk 83.33,
+               but it is a RANGE, not a single value -> NOT sufficient
+   Answer : E
+```
+
 ### A "yes/no" question is sufficient if the answer is ALWAYS yes or ALWAYS no
 ```
    Is x > 5 ?
    (1) x > 10   ->  always YES  -> sufficient
    (2) x > 3    ->  sometimes yes, sometimes no -> NOT sufficient
+   Answer : A
+
+   Is x > 5 ?
+   (1) x < 2    ->  always NO   -> sufficient too!
 ```
 A statement that reliably gives "no" is just as sufficient as one that gives "yes".
+
+### Testing with numbers (plug-in technique)
+For yes/no questions with variables, try **two or three different numbers** that satisfy the statement — include 0, negatives, fractions and 1.
+```
+   Is x^2 > x ?
+   (1) x > 0
+     try x = 2  -> 4 > 2   YES
+     try x = 1/2 -> 1/4 > 1/2  NO     -> NOT sufficient
+   (2) x < 0
+     any negative x: x^2 positive > negative x -> always YES -> sufficient
+   Answer : B
+```
 
 ### Traps to watch
 - **Square roots** — `x² = 9` gives two values unless a sign is fixed.
@@ -7255,6 +7635,17 @@ A statement that reliably gives "no" is just as sufficient as one that gives "ye
 - **Ratios without a total** — `3 : 2` does not tell you the actual numbers.
 - **Statements that repeat each other** — if (2) only restates (1), the answer cannot be C.
 - **Extra knowledge** — never use a real-world fact that the question did not give.
+- **Integer vs any number** — "x is an integer" may turn an insufficient statement into a sufficient one.
+- **Unknown sign** — dividing an inequality by a variable of unknown sign is not allowed.
+- **Percentages without a base** — "price rose 20%" gives no amount.
+
+### DS vs normal problem solving
+| Point | Normal problem | Data sufficiency |
+|---|---|---|
+| Goal | Find the value | Judge if the value can be found |
+| Calculation | Complete | Stop as early as possible |
+| Extra unknowns | Must be solved | Only matter if they block a unique answer |
+| Typical time | Long | Short, if the method is fixed |
 
 ```mermaid
 flowchart LR
@@ -7271,6 +7662,27 @@ Judge sufficiency, never compute the answer — that is what saves the time this
 - Letting statement (1) influence the test of statement (2).
 - Forgetting the negative root, so a statement looks sufficient when it is not.
 - Choosing C out of caution when each statement alone already works (the answer is D).
+- Thinking a "no" answer means "not sufficient".
+- Assuming variables are positive integers when the question does not say so.
+
+### Common exam traps & quick MCQ facts
+- DS asks "is it enough?", not "what is it?".
+- Value question: sufficient = exactly one value.
+- Yes/No question: sufficient = always yes OR always no.
+- Test each statement alone first; combine only if both fail.
+- If (1) alone works → answer is A or D, never B, C or E.
+- `x² = k` (k > 0) alone is never sufficient for x.
+- Two equations that are multiples of each other = only one equation.
+- An average alone never fixes individual values.
+- A ratio alone never fixes actual quantities.
+- "x + y = …" can be sufficient for a question asking `x + y`, even without x and y.
+
+### How to answer the previous questions
+No question from this topic has appeared yet. Likely patterns and approach:
+- **"What is the value of …?" with two statements:** test (1), then (2), then both; one unique value = sufficient (Worked examples 1, 3, 4, 5).
+- **"Is … ?" (yes/no):** plug in several numbers; always-yes or always-no = sufficient (yes/no and plug-in examples).
+- **Age / average / profit stories:** convert each statement into an equation and count unknowns vs independent equations (Worked examples 5, 6).
+- **Both statements identical in content:** answer is D (each alone works) or E (neither works), never C.
 
 *Source: own knowledge*
 
@@ -7278,16 +7690,48 @@ Judge sufficiency, never compute the answer — that is what saves the time this
 
 **Why it may come:** the paper already contains definite integration and integration by parts, and asks whether `x + cos x` is increasing. Maxima–minima and a first-order differential equation are the standard next questions in the same calculus section of engineering-post papers.
 
+### What this topic is about (simple first)
+- The **derivative** `dy/dx` tells how fast `y` changes when `x` changes a little — the **slope** of the curve at a point.
+- **Applications of derivatives** use that slope to find where a function rises, falls, peaks or bottoms out (maxima–minima), and to relate rates (how fast a balloon's volume grows when its radius grows).
+- A **differential equation (DE)** is an equation that contains a derivative. Solving it means finding the **function** itself.
+- Real-life analogy: a speedometer shows the derivative (speed). If you only know the speed at every moment, working back to "where is the car?" is solving a differential equation.
+- Applications: population growth, radioactive decay, cooling of a CPU, charging of a capacitor, interest compounded continuously, motion of a spring.
+
 ### Applications of the derivative
 ```
    f'(x) = slope of the tangent = rate of change
    f'(x) > 0 -> increasing        f'(x) < 0 -> decreasing
-   f'(x) = 0 -> stationary point
-   f''(x) > 0 -> minimum          f''(x) < 0 -> maximum
+   f'(x) = 0 -> stationary (critical) point
+   f''(x) > 0 -> minimum (curve holds water, concave up)
+   f''(x) < 0 -> maximum (curve spills water, concave down)
    f''(x) = 0 and sign changes -> point of inflection
+
+   Tangent at (x1, y1) :  y - y1 = m (x - x1),    m = f'(x1)
+   Normal  at (x1, y1) :  y - y1 = (-1/m)(x - x1)
+```
+Symbols: `f'(x)` = first derivative; `f''(x)` = second derivative; `m` = slope.
+
+### Worked example 1 — increasing or decreasing (the paper's own style)
+Is `f(x) = x + cos x` increasing?
+```
+   f'(x) = 1 - sin x
+   Since -1 <= sin x <= 1,   1 - sin x >= 0 for every x
+   f'(x) = 0 only at isolated points (x = pi/2 + 2k pi)
+   -> f is increasing (non-decreasing) on all real numbers
+```
+**Example.** `f(x) = x³ − 3x`: `f'(x) = 3x² − 3 = 3(x − 1)(x + 1)`. Increasing for `x < −1` and `x > 1`; decreasing for `−1 < x < 1`.
+
+### Worked example 2 — local maximum and minimum
+Find the extreme values of `f(x) = x³ − 6x² + 9x + 1`.
+```
+   f'(x)  = 3x^2 - 12x + 9 = 3(x - 1)(x - 3) = 0  ->  x = 1, 3
+   f''(x) = 6x - 12
+   x = 1 : f'' = -6 < 0 -> MAXIMUM,  f(1) = 1 - 6 + 9 + 1 = 5
+   x = 3 : f'' =  6 > 0 -> MINIMUM,  f(3) = 27 - 54 + 27 + 1 = 1
 ```
 
-**Worked maxima–minima example.** A rectangular field is fenced on three sides with 100 m of fence (one side is a wall). Find the largest possible area.
+### Worked example 3 — optimisation (word problem)
+A rectangular field is fenced on three sides with 100 m of fence (one side is a wall). Find the largest possible area.
 ```
    Let the two equal sides be x and the third be y.
    2x + y = 100   ->   y = 100 - 2x
@@ -7300,10 +7744,24 @@ Judge sufficiency, never compute the answer — that is what saves the time this
 ```
 The pattern: write the quantity to be maximised as a function of **one** variable, differentiate, set to zero.
 
-**Rate-of-change example.** A balloon's radius grows at 2 cm/s. How fast does the volume grow when `r = 10` cm?
+Standard results worth remembering:
+- Of all rectangles with a fixed perimeter, the **square** has the largest area.
+- Two numbers with a fixed sum `S` have the largest product when each is `S/2`.
+
+### Worked example 4 — rate of change (related rates)
+A balloon's radius grows at 2 cm/s. How fast does the volume grow when `r = 10` cm?
 ```
    V = (4/3) pi r^3
    dV/dt = 4 pi r^2 . dr/dt = 4 pi (100)(2) = 800 pi cm^3/s
+```
+**Example.** A particle moves with `s = t³ − 6t²` (metres). Velocity `v = ds/dt = 3t² − 12t`; acceleration `a = 6t − 12`. At `t = 2` the acceleration is 0; velocity is 0 at `t = 0` and `t = 4`.
+
+### Worked example 5 — tangent line
+Tangent to `y = x²` at `(2, 4)`:
+```
+   dy/dx = 2x = 4 at x = 2
+   y - 4 = 4(x - 2)  ->  y = 4x - 4
+   Normal: y - 4 = -(1/4)(x - 2)
 ```
 
 ### What a differential equation is
@@ -7311,23 +7769,31 @@ An equation containing a derivative.
 ```
    Order  = the highest derivative present
    Degree = the power of that highest derivative (after clearing
-            radicals and fractions)
+            radicals and fractions); not defined if the derivative
+            sits inside sin, log, e^ etc.
 
-   dy/dx + 3y = 6            order 1, degree 1
-   (d2y/dx2)^3 + y = 0       order 2, degree 3
+   dy/dx + 3y = 6                 order 1, degree 1
+   (d2y/dx2)^3 + y = 0            order 2, degree 3
+   d2y/dx2 = sqrt(1 + (dy/dx)^2)  square both sides -> order 2, degree 2
 ```
+- **Ordinary DE (ODE)** — one independent variable. **Partial DE (PDE)** — several, uses `∂`.
+- **Linear DE** — `y` and its derivatives appear only to the first power and are not multiplied together.
+- **General solution** — contains arbitrary constants (as many as the order). **Particular solution** — constants fixed by initial conditions.
+
+**Forming a DE:** eliminate the constants by differentiating. Example: `y = Ax` → `dy/dx = A` → `y = x dy/dx`. The number of constants = order of the DE.
 
 ### Variables separable
 The simplest type: get all the `y` terms on one side and all the `x` terms on the other, then integrate.
 ```
    dy/dx = f(x) g(y)   ->   dy/g(y) = f(x) dx
 ```
-**Example.** `dy/dx = 2xy`.
+**Worked example 6.** `dy/dx = 2xy`.
 ```
    dy/y = 2x dx
    ln|y| = x^2 + C
-   y = A e^(x^2)
+   y = A e^(x^2)          (A = e^C)
 ```
+**With an initial condition.** If `y(0) = 3`, then `A = 3` → `y = 3e^(x²)`.
 
 ### Linear first-order equations
 ```
@@ -7336,13 +7802,20 @@ The simplest type: get all the `y` terms on one side and all the `x` terms on th
    Integrating factor  IF = e^( integral of P dx )
    Solution : y . IF = integral of ( Q . IF ) dx + C
 ```
-**Example.** `dy/dx + 2y = 6`.
+**Worked example 7.** `dy/dx + 2y = 6`.
 ```
    P = 2  ->  IF = e^(2x)
    y e^(2x) = integral of 6 e^(2x) dx = 3 e^(2x) + C
    y = 3 + C e^(-2x)
 ```
 As `x` grows, `y` settles at 3 — the steady state.
+
+**Worked example 8.** `dy/dx + y/x = x²` (x > 0).
+```
+   P = 1/x  ->  IF = e^(ln x) = x
+   x y = integral of x^3 dx = x^4/4 + C
+   y = x^3/4 + C/x
+```
 
 ### Growth and decay
 ```
@@ -7351,9 +7824,12 @@ As `x` grows, `y` settles at 3 — the steady state.
    k > 0 : growth (population, compound interest, bacteria)
    k < 0 : decay  (radioactive decay, cooling, depreciation)
 
-   Half-life : t = ln 2 / |k|
+   Half-life : t = ln 2 / |k|        Doubling time : t = ln 2 / k
+   Newton's law of cooling : dT/dt = -k (T - Ts)  ->  T = Ts + (T0 - Ts) e^(-kt)
 ```
 This one equation covers population growth, radioactive decay, Newton's law of cooling and continuously compounded interest — which is why it appears so often.
+
+**Example.** A bacteria culture doubles every 3 hours. Starting with 500, after 12 hours: `500 × 2^(12/3) = 500 × 16 = 8000`.
 
 ### Homogeneous second-order equations
 ```
@@ -7364,6 +7840,16 @@ This one equation covers population growth, radioactive decay, Newton's law of c
    Equal roots m              : y = (A + Bx) e^(mx)
    Complex roots p +- qi      : y = e^(px)( A cos qx + B sin qx )
 ```
+**Example.** `y'' − 5y' + 6y = 0` → `m² − 5m + 6 = 0` → `m = 2, 3` → `y = Ae^(2x) + Be^(3x)`.
+**Example.** `y'' + 4y = 0` → `m = ±2i` → `y = A cos 2x + B sin 2x` (simple harmonic motion).
+
+### Method chooser
+| DE looks like | Method |
+|---|---|
+| `dy/dx = f(x)g(y)` | Separate variables, integrate |
+| `dy/dx + P(x)y = Q(x)` | Integrating factor `e^(∫P dx)` |
+| `dy/dx = kN` | Exponential growth/decay formula |
+| `ay'' + by' + cy = 0` | Auxiliary equation |
 
 ```mermaid
 flowchart LR
@@ -7380,5 +7866,30 @@ Separable first, integrating factor second — those two methods cover almost ev
 - Confusing order with degree.
 - Computing the integrating factor as `e^(∫Q dx)` instead of `e^(∫P dx)`.
 - In maxima–minima problems, leaving two variables in the function instead of substituting the constraint first.
+- Concluding "maximum" from `f'(x) = 0` alone without checking `f''` or the sign change.
+- Forgetting to divide by the coefficient of `dy/dx` before reading off `P(x)`.
+
+### Common exam traps & quick MCQ facts
+- `f' > 0` → increasing; `f' < 0` → decreasing.
+- `f'' < 0` at a critical point → maximum; `f'' > 0` → minimum.
+- `x + cos x` is increasing because `1 − sin x ≥ 0`.
+- Fixed perimeter → square gives maximum area.
+- Order = highest derivative; degree = its power.
+- An n-th order DE has n arbitrary constants in its general solution.
+- IF of `y' + Py = Q` is `e^(∫P dx)`.
+- Solution of `dy/dx = ky` is `y = Ce^(kx)`.
+- Half-life = `ln 2 / k` ≈ `0.693 / k`.
+- `y'' + y = 0` → `y = A cos x + B sin x`.
+- Velocity = ds/dt, acceleration = dv/dt = d²s/dt².
+
+### How to answer the previous questions
+The paper has asked "is `x + cos x` increasing?" (Calculus topic). Likely patterns and approach:
+- **"Is f increasing/decreasing?":** find `f'(x)` and check its sign everywhere (Worked example 1).
+- **"Find maximum/minimum value":** `f' = 0`, then `f''` test, then substitute back (Worked example 2).
+- **"Largest area / least cost" word problems:** constraint → one variable → differentiate (Worked example 3).
+- **"Rate at which volume/area changes":** chain rule `dV/dt = dV/dr · dr/dt` (Worked example 4).
+- **"Find order and degree":** highest derivative and its power after clearing radicals.
+- **"Solve the differential equation":** separable (Worked example 6) or integrating factor (Worked examples 7, 8); second order → auxiliary equation.
+- **"Growth/decay/half-life":** `N = N₀e^(kt)`, `t½ = ln 2/k`.
 
 *Source: own knowledge*
