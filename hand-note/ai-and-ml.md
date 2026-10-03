@@ -2217,34 +2217,71 @@ Agglomerative clustering keeps merging the closest pair until everything is one 
 ## Ensemble Learning (Bagging, Boosting, Weak vs Strong Learner) (0, 1)
 
 ### Idea
-Ensemble learning combines **many models** to get a better and more stable prediction than one model. Each single model is a **weak learner** (only a little better than guessing). The combined result is a **strong learner**.
+Ensemble learning combines **many models** to get a better and more stable prediction than one model. GfG: it "enhances accuracy, minimizes variance, and reduces overfitting." Each single model is a **weak learner** (only a little better than guessing). The combined result is a **strong learner**.
 
-- **Weak learner:** a simple model with modest accuracy (e.g. a shallow decision tree / "stump").
+**Analogy:** "Wisdom of the crowd." Asking 100 people to guess the weight of an ox gives a better answer on average than one expert.
+
+- **Weak learner:** a simple model with modest accuracy (e.g. a shallow decision tree / "stump"), just better than random (accuracy a little above 50% for two classes).
 - **Strong learner:** a model with high accuracy, built by combining many weak learners.
+- Key idea: errors of different models are partly **independent**, so they cancel when combined.
 
-### Bagging (Bootstrap Aggregating)
-- Train models **in parallel** on different random samples taken **with replacement** (bootstrap).
+### Three main approaches (GfG)
+#### 1. Bagging (Bootstrap Aggregating)
+- Make many training subsets by **bootstrapping** (random sampling **with replacement**).
+- Train models **in parallel** and independently, one per subset.
 - Combine: **average** (regression) or **majority vote** (classification).
-- Reduces **variance** (helps against overfitting).
-- Example: **Random Forest** = many decision trees + random feature choice at each node.
+- Reduces **variance** (helps against overfitting). Good for high-variance models like deep decision trees.
+- Examples: **Random Forest** = many decision trees + random feature choice at each node; **Bagged Decision Trees**.
+- Uses: Random Forests, credit-risk assessment, medical diagnosis.
 
-### Boosting
-- Train models **one after another**. Each new model **fixes the errors** of the previous ones. Wrong examples get more weight.
-- Combine: weighted vote / weighted sum.
-- Reduces **bias**.
-- Examples: **AdaBoost**, **Gradient Boosting**, **XGBoost**.
+#### 2. Boosting
+- Train models **one after another**. Each new model **fixes the errors** of the previous ones. Misclassified examples get more weight.
+- Combine: weighted vote (classification) / weighted sum (regression).
+- Reduces **bias**. Works well with weak learners.
+- Examples: **AdaBoost** (re-weights misclassified instances), **Gradient Boosting** (fits the residual errors), **XGBoost** (optimised, regularised, parallel; popular in competitions).
+- Use: fraud detection.
 
-### Stacking
-Different model types make predictions. A **meta-model** learns how to combine them.
+#### 3. Stacking
+Different model types (e.g. decision tree, logistic regression, neural network) make predictions. A **meta-model** learns how to combine them. Variants: **generalized stacking**, **stacking with cross-validation**, **multi-layer stacking**.
 
+### Step-by-step flow
+**Bagging:** (1) draw N bootstrap samples; (2) train one model on each; (3) all models predict; (4) vote or average.
+**Boosting:** (1) train model 1; (2) find its mistakes; (3) increase the weight of mistakes; (4) train model 2 on the weighted data; (5) repeat; (6) final = weighted vote.
+
+### Worked example (own numbers, calculated)
+**Voting:** three classifiers predict for one email: Spam, Spam, Not-spam → majority = **Spam**.
+
+**Why voting helps:** each of 3 independent models is 70% correct. Majority is correct if at least 2 are right:
+`P = 3·(0.7²·0.3) + 0.7³ = 3·0.147 + 0.343 = 0.441 + 0.343 = 0.784` → **78.4%** > 70%.
+
+**Regression averaging:** models predict 40, 44, 42 → bagged prediction = (40+44+42)/3 = **42**.
+
+**Bootstrap fact:** a bootstrap sample of size N from N items has on average about **63%** unique items (the rest are repeats) — the left-out ≈37% is called **out-of-bag** data (not from GfG).
+
+### Bagging vs Boosting (GfG table)
 | Point | Bagging | Boosting |
 |---|---|---|
 | Training | Parallel, independent | Sequential, dependent |
 | Reduces | Variance | Bias |
 | Data samples | Random bootstrap | Reweighted to focus on errors |
+| Error handling | Equal treatment | Focus on misclassified |
+| Overfitting | Less sensitive | More prone |
+| Parallel computing | Supported | Not supported |
+| Noise/outliers | Robust | Sensitive |
 | Example | Random Forest | AdaBoost, XGBoost |
 
-- Good: higher accuracy, less overfitting. Bad: slower, harder to explain.
+**When to choose:** bagging for high-variance overfitting (deep trees); boosting for underfitting and when you need top accuracy.
+
+### Weak vs strong learner
+| Point | Weak learner | Strong learner |
+|---|---|---|
+| Accuracy | Slightly > random | High |
+| Complexity | Simple (stump) | Complex / ensemble |
+| Role | Building block | Final model |
+
+### Pros and cons
+- Good: higher accuracy, less overfitting, more stable.
+- Bad: slower to train and run, harder to explain (less interpretable), more memory.
 
 ```mermaid
 flowchart LR
@@ -2258,7 +2295,22 @@ flowchart LR
 ```
 Many small models vote together. The crowd is better than one member.
 
-*Source (GfG): types-of-ensemble-learning, bagging-vs-boosting-in-machine-learning (search summary). Weak/strong-learner definitions were thin on the fetched page and are written from general knowledge (not from GfG). — https://www.geeksforgeeks.org/machine-learning/types-of-ensemble-learning/*
+### Common exam traps & quick MCQ facts
+- Ensemble = combine many models for better accuracy.
+- Bagging = parallel, bootstrap, reduces **variance**; Boosting = sequential, reduces **bias**.
+- Random Forest = bagging of decision trees.
+- AdaBoost, Gradient Boosting, XGBoost = boosting.
+- Stacking uses a **meta-model**.
+- Classification combine = voting; regression combine = averaging.
+- Bootstrap = sampling with replacement.
+- Boosting is more sensitive to noise/outliers than bagging.
+- Weak learner = a bit better than random guessing.
+- Bagging can run in parallel; boosting cannot.
+
+### How to answer the previous questions
+- **"Weak and strong learner, ensemble learning":** (1) define ensemble; (2) define weak learner and strong learner (table above); (3) show how weak learners become strong via bagging, boosting, stacking with one example each; (4) include the 3-model voting calculation (78.4%); (5) bagging vs boosting table; (6) pros and cons.
+
+*Source (GfG): types-of-ensemble-learning, bagging-vs-boosting-in-machine-learning — https://www.geeksforgeeks.org/machine-learning/types-of-ensemble-learning/ , https://www.geeksforgeeks.org/machine-learning/bagging-vs-boosting-in-machine-learning/. The weak/strong learner definitions, voting calculation, bootstrap 63% fact and pros/cons are not from GfG.*
 
 **Previous Written questions:**
 - **Weak and strong learner ensemble learning in Machine learning.** *[GTCL Assistant Engineer (CSE) 2022 compact it 686 (ET: BUET)]*
@@ -2268,29 +2320,73 @@ Many small models vote together. The crowd is better than one member.
 **Why it may come:** the paper already asks "classification vs regression" and loss functions. Regression is the first supervised algorithm every syllabus lists.
 
 ### Linear regression
-- Supervised. Predicts a **continuous number** by fitting the **best straight line**.
-- Line: `y = mx + b` (slope m, intercept b). Simple: `h(x) = β0 + β1x`. Multiple: `h = β0 + β1x1 + … + βkxk`.
-- **Cost function (MSE):** `J = (1/n) Σ (ŷi − yi)²`. **Gradient descent** changes slope and intercept to reduce J.
-- **Assumptions:** linear relation, independent errors, constant error variance (homoscedasticity), normal errors, no multicollinearity, no autocorrelation.
-- **Metrics:** MSE, MAE, RMSE, R² (share of variance explained, 0–1), adjusted R².
-- **Regularisation:** **Lasso (L1)**, **Ridge (L2)**, **Elastic Net** (both).
-- Uses: house price, sales forecast, stock trends, crop yield.
-- Good: simple, fast, easy to read. Bad: only linear patterns, hurt by outliers and multicollinearity.
+- Supervised. Predicts a **continuous number** by fitting the **best straight line** (the line that keeps the gap between actual and predicted values smallest).
+- Line: `y = mx + b` (slope m, intercept b). Simple: `h(x) = β0 + β1x`. Multiple: `h = β0 + β1x1 + … + βkxk`. Coefficients β show how strongly each input affects the output.
+- **Residual** = `yi − ŷi`. **Least squares** minimises `Σ(yi − ŷi)²`.
+- **Cost function (MSE):** `J = (1/n) Σ (ŷi − yi)²`.
+- **Gradient descent** (GfG): start with random parameters → compute error → find each parameter's share of the error → update parameters → repeat until convergence.
+- **Types:** simple (one input, e.g. salary vs years of experience) and multiple (many inputs, e.g. house price from location, size, amenities).
+- **Assumptions (7):** linearity, independent errors, constant error variance (homoscedasticity), normal errors, no multicollinearity, no autocorrelation, additivity.
+- **Metrics:** MSE, MAE, RMSE, R² (share of variance explained, 0–1), adjusted R² (penalises useless features).
+- **Regularisation:** **Lasso (L1)**, **Ridge (L2)** (good with multicollinearity), **Elastic Net** (both).
+- Uses: house price, sales forecast, stock trends, crop yield, disease progression, marketing impact.
+- Good: simple, fast, easy to read, good baseline, real-time friendly. Bad: only linear patterns, hurt by outliers and multicollinearity, can over/underfit.
+
+#### Worked example 1 – find the line (calculated)
+Points: (1,2), (2,3), (3,5). x̄ = 2, ȳ = 3.333.
+- `Sxy = Σ(x−x̄)(y−ȳ) = (−1)(−1.333) + (0)(−0.333) + (1)(1.667) = 3.0`
+- `Sxx = Σ(x−x̄)² = 1 + 0 + 1 = 2`
+- Slope `m = Sxy/Sxx = 1.5`; intercept `b = ȳ − m·x̄ = 3.333 − 3 = 0.333`.
+- Line: `ŷ = 1.5x + 0.333`. Predict x = 4 → ŷ = **6.333**.
+
+#### Worked example 2 – MSE
+Actual y = 3, 5, 7; predicted ŷ = 2, 5, 9. Errors = 1, 0, −2. Squares = 1, 0, 4. `MSE = 5/3 = 1.67`, `RMSE = √1.67 = 1.29`, `MAE = (1+0+2)/3 = 1`.
+
+#### Python (GfG)
+```python
+from sklearn.linear_model import LinearRegression
+model = LinearRegression()
+model.fit(X, Y)            # learn slope and intercept
+Y_pred = model.predict(X)  # predictions
+print(model.coef_, model.intercept_)
+```
+GfG demo data (`Y = 3.5X + noise`) gave slope ≈ 3.455 and intercept ≈ 1.934.
 
 ### Logistic regression
-- Supervised **classification** (despite the name). Outputs a **probability 0–1**.
-- `z = w·X + b`, then **sigmoid** `σ(z) = 1/(1 + e^−z)`. Threshold usually 0.5.
-- **Log-odds:** `log[p/(1−p)] = w·X + b`.
-- Trained by **Maximum Likelihood** (equal to minimising log loss / cross-entropy).
-- Types: **binomial** (2 classes), **multinomial** (3+ unordered, uses softmax), **ordinal** (3+ ordered).
-- Metrics: accuracy, precision, recall, F1, AUC-ROC.
+- Supervised **classification** (despite the name). Outputs a **probability 0–1**: "predicts the probability that an input belongs to a specific class."
+- `z = w·X + b`, then **sigmoid** `σ(z) = 1/(1 + e^−z)`. Threshold usually 0.5: σ ≥ 0.5 → class 1, otherwise class 0.
+- **Odds** = `p/(1−p) = e^z`. **Log-odds (logit):** `log[p/(1−p)] = w·X + b`.
+- Trained by **Maximum Likelihood Estimation**: maximise `log L = Σ[yi·log p(xi) + (1−yi)·log(1−p(xi))]` (same as minimising log loss / cross-entropy). Gradient: `Σ(yi − p(xi))·xij`.
+- Types: **binomial** (2 classes), **multinomial** (3+ unordered, uses **softmax**), **ordinal** (3+ ordered, e.g. Low/Medium/High).
+- Assumptions: independent observations, binary target, linear log-odds, no extreme outliers, large sample.
+- Metrics: accuracy `(TP+TN)/Total`, precision `TP/(TP+FP)`, recall `TP/(TP+FN)`, F1 `2PR/(P+R)`, AUC-ROC, AUC-PR.
 
+#### Worked example 3 – sigmoid values (calculated)
+- z = 0 → σ = 1/(1+1) = **0.5** (on the boundary).
+- z = 2 → σ = 1/(1+e^−2) = 1/(1+0.1353) = **0.881** → class 1.
+- z = −2 → σ = 1/(1+7.389) = **0.119** → class 0.
+- z = 0.5 → σ = **0.622** → class 1.
+
+#### Worked example 4 – one prediction
+w = 0.8, b = −2, x = 4 (hours studied). `z = 0.8·4 − 2 = 1.2`. `σ(1.2) = 1/(1+e^−1.2) = 1/(1+0.301) = 0.769` → 76.9% chance of "pass" → predict **Pass**.
+
+#### Python (GfG)
+```python
+from sklearn.linear_model import LogisticRegression
+clf = LogisticRegression(max_iter=10000)
+clf.fit(X_train, y_train)
+print(clf.score(X_test, y_test))
+```
+GfG breast-cancer demo accuracy ≈ 96.49%.
+
+### Comparison
 | Point | Linear | Logistic |
 |---|---|---|
 | Output | Continuous value | Probability / class |
 | Problem | Regression | Classification |
 | Curve | Straight line | S-curve |
 | Method | Least squares | Maximum likelihood |
+| Loss | MSE | Log loss (cross-entropy) |
 | Why not use linear for classes? | Output can go below 0 or above 1 | Sigmoid keeps it in 0–1 |
 
 ```mermaid
@@ -2302,28 +2398,77 @@ flowchart LR
 ```
 Logistic regression is a linear model followed by a sigmoid that turns the score into a probability.
 
-*Source (GfG): ml-linear-regression, understanding-logistic-regression, ml-linear-regression-vs-logistic-regression (search summary) — https://www.geeksforgeeks.org/machine-learning/ml-linear-regression/*
+### Common exam traps & quick MCQ facts
+- Linear regression → continuous output; logistic regression → classification (name is misleading).
+- Sigmoid output lies strictly between 0 and 1; σ(0) = 0.5.
+- Default threshold = 0.5.
+- Linear: least squares; logistic: maximum likelihood.
+- Softmax replaces sigmoid for multi-class.
+- R² close to 1 = good fit; range 0–1.
+- Lasso = L1, Ridge = L2.
+- MSE is sensitive to outliers; MAE less so.
+- Gradient descent = iterative parameter update to reduce cost.
+- Multicollinearity = inputs strongly correlated.
+- Log-odds are **linear** in logistic regression.
+
+### How to answer the previous questions
+This topic has no direct past question, but it supports many: "classification vs regression", "loss function", "sigmoid". Answer pattern: define the model, give the equation with symbols, show one numeric example (examples 1 or 3), then the comparison table. For "which algorithm for yes/no prediction" → logistic regression; "for predicting price" → linear regression.
+
+*Source (GfG): ml-linear-regression, understanding-logistic-regression, ml-linear-regression-vs-logistic-regression (search summary) — https://www.geeksforgeeks.org/machine-learning/ml-linear-regression/ , https://www.geeksforgeeks.org/machine-learning/understanding-logistic-regression/. Worked examples 1-4 and the MSE/log-loss row are calculated here (not from GfG).*
 
 ## Expert Systems & Rule-Based Systems (0, 0)
 
 **Why it may come:** the "AI & Expert Systems" section of the question bank exists, and forward/backward chaining and MYCIN are classic AI exam items.
 
 ### Definition
-An expert system is an AI program that **imitates a human expert** in one field. It stores knowledge and applies rules to give advice (diagnosis, troubleshooting, planning).
+An expert system is an AI program that **imitates a human expert** in one field (like a doctor, engineer or lawyer). It stores knowledge and applies rules to give advice (diagnosis, troubleshooting, planning).
+
+**Analogy:** a very experienced doctor's brain written as thousands of IF-THEN rules inside a computer.
+
+### Why we need expert systems (GfG)
+- **Preserve expertise:** knowledge stays after the expert retires.
+- **Better decision support:** consistent, rule-based advice.
+- **Save time and cost:** automates specialist-level tasks.
+- **Accessibility:** ordinary users get expert-level guidance.
 
 ### Four main components
 | Component | Job |
 |---|---|
-| **Knowledge base** | Facts, IF-THEN rules and relationships from experts. The most important part |
-| **Inference engine** | The reasoner. Matches facts with rules to derive conclusions |
-| **User interface** | Lets the user enter symptoms/data and see advice |
+| **Knowledge base** | Facts, IF-THEN rules and relationships from experts. The most important part; decides system quality |
+| **Inference engine** | The reasoner. Matches facts with rules to derive conclusions (forward / backward chaining) |
+| **User interface** | Lets the user enter symptoms/data and see advice (CLI, GUI, web, chatbot) |
 | **Explanation module** | Shows *why* a question was asked and *how* the answer was reached |
+
+Extra parts often drawn in textbooks (not from GfG): **working memory** (current facts) and **knowledge acquisition** module (to add knowledge).
 
 ### Inference strategies
 | Strategy | Direction | Best for |
 |---|---|---|
-| **Forward chaining** | Data-driven: start from facts, fire rules | All input data known |
-| **Backward chaining** | Goal-driven: start from a hypothesis, look for proof | Diagnosis, verification |
+| **Forward chaining** | Data-driven: start from facts, fire rules | All input data known; monitoring, recommendation |
+| **Backward chaining** | Goal-driven: start from a hypothesis, look for proof | Diagnosis, verification, troubleshooting |
+
+#### Forward chaining (GfG)
+1. Start with known facts. 2. Apply rules whose conditions match. 3. Add the new facts. 4. Repeat until no rule applies or goal is reached.
+- Example: Fact: fever. Rule: fever AND rash → possible measles. Then check more symptoms.
+- Good: simple, automatic, finds all inferences. Bad: inefficient for a specific goal, memory heavy, slow with large rule sets.
+
+#### Backward chaining (GfG)
+1. Begin with the goal. 2. Find rules that conclude the goal. 3. Check their conditions (create sub-goals). 4. Work back recursively until base facts are reached.
+- Example: Goal: why is the network down? Rule: router malfunction → network down. Verify the router.
+- Good: goal-oriented, less memory, good for interactive diagnosis. Bad: complex (recursive), needs a predefined goal, hard with multiple goals.
+
+| Feature | Forward | Backward |
+|---|---|---|
+| Approach | Data-driven | Goal-driven |
+| Start | Known facts | Goal |
+| Memory | More | Less |
+| Implementation | Simple | More complex |
+| Suited for | Dynamic environments | Diagnostic / interactive |
+
+#### Worked example (own numbers, calculated)
+Rules: R1: A AND B → C. R2: C → D. R3: D AND E → G. Facts: A, B, E. Goal: G.
+- **Forward:** R1 fires (A, B true) → add C. R2 fires → add D. R3 fires (D, E true) → add **G**. Goal reached.
+- **Backward:** To prove G, need D and E. E is a fact. To prove D, need C (R2). To prove C, need A and B (R1) — both facts. So G is proved.
 
 ### Working steps
 User gives input → stored as facts in working memory → inference engine finds matching rules → new facts derived → repeat until conclusion → explanation module shows reasoning.
@@ -2331,8 +2476,12 @@ User gives input → stored as facts in working memory → inference engine find
 ### Famous systems
 **MYCIN** (bacterial infections, 1970s), **DENDRAL** (chemical structure), **XCON** (computer configuration).
 
-### Types by knowledge form
-Rule-based (IF-THEN), frame-based, fuzzy logic, neural-network based, neuro-fuzzy.
+### Types by knowledge form (GfG)
+- **Rule-based:** `IF temperature high AND cough present THEN infection likely`. Easy, transparent.
+- **Frame-based:** structured objects with attributes and values.
+- **Fuzzy logic:** partial truths ("slightly high temperature").
+- **Neural-network based:** rules + pattern learning.
+- **Neuro-fuzzy:** fuzzy logic + neural nets.
 
 ### Expert system vs machine learning
 | Point | Expert system | ML |
@@ -2340,11 +2489,12 @@ Rule-based (IF-THEN), frame-based, fuzzy logic, neural-network based, neuro-fuzz
 | Knowledge from | Human experts | Data |
 | Learns by itself? | No | Yes |
 | Explanation | Easy (rules) | Often black box |
+| Best for | Well-defined problems | Data-driven problems |
 
 ### Good and uses
-- Good: 24/7 expert advice, consistent, saves cost, keeps expert knowledge, works in risky places.
+- Good: 24/7 expert advice, consistent, saves cost, keeps expert knowledge, many queries at once, works in risky places.
 - Uses: medical diagnosis, fraud and credit scoring, tech support, production planning, tutoring.
-- Weak: no automatic learning (see table above), needs regular knowledge updates.
+- Weak: no automatic learning, needs regular knowledge updates, struggles outside its narrow domain (not from GfG).
 
 ```mermaid
 flowchart LR
@@ -2356,34 +2506,90 @@ flowchart LR
 ```
 The inference engine combines the user's facts with the knowledge base and can explain its answer.
 
-*Source (GfG): expert-systems, what-are-the-different-components-of-an-expert-system (search summary) — https://www.geeksforgeeks.org/artificial-intelligence/expert-systems/*
+### Common exam traps & quick MCQ facts
+- Expert system = imitates a human expert in a narrow domain.
+- Four components: knowledge base, inference engine, user interface, explanation module.
+- Knowledge base = heart of the system.
+- Forward chaining = data-driven; backward chaining = goal-driven.
+- Diagnosis usually uses backward chaining.
+- MYCIN = bacterial infections; DENDRAL = chemistry; XCON = computer configuration.
+- Rule form: IF condition THEN action.
+- Expert systems do **not** learn automatically.
+- Explanation module = answers "why" and "how".
+- Fuzzy logic handles uncertainty.
+
+### How to answer the previous questions
+This topic has no direct past question. For a likely question "explain expert system": (1) definition, (2) draw the component diagram, (3) explain each component, (4) forward vs backward chaining, (5) examples (MYCIN), (6) pros/cons, (7) expert system vs ML table.
+
+*Source (GfG): expert-systems, what-are-the-different-components-of-an-expert-system (search summary), forward-chaining-and-backward-chaining-inference-in-rule-based-systems — https://www.geeksforgeeks.org/artificial-intelligence/expert-systems/ , https://www.geeksforgeeks.org/artificial-intelligence/forward-chaining-and-backward-chaining-inference-in-rule-based-systems/. The A/B/C rule example, working-memory note and limits line are not from GfG.*
 
 ## Natural Language Processing (NLP) (0, 0)
 
 **Why it may come:** chatbots and LLM questions are frequent. NLP is the natural next question ("how does a computer understand language?").
 
 ### Definition
-NLP helps computers **understand, interpret and produce human language** (text and speech). It is a branch of AI.
+NLP helps computers **understand, interpret and produce human language** (text and speech). It is a branch of AI. It studies structure, meaning and context of language.
+
+**Simple example (GfG):** "Ravi is happy with the new phone." An NLP system can find that Ravi is a **person**, phone is an **object**, the sentiment is **positive**, and the topic is a **product review**.
+
+**Analogy:** a very fast reader who can split a sentence into words, know each word's role, understand the feeling, and then write a reply.
 
 ### Steps (pipeline)
-1. **Input:** text, or speech converted to text.
-2. **Pre-processing:** normalisation, **tokenisation** (split into words), case folding, **stop-word removal** ("is", "the"), **lemmatisation** (back to base word).
-3. **Language analysis:** part-of-speech tags, syntax, word-sense disambiguation, **named entity recognition**, sentiment.
-4. **Text representation:** turn words into numbers. Counts/importance scores, **word embeddings**, **contextual embeddings**.
-5. **Model training:** modern systems use neural networks.
-6. **Output:** reply, translation, summary, prediction.
+1. **Input:** text, or speech converted to text (speech recognition).
+2. **Pre-processing:**
+   - normalisation (remove unwanted characters),
+   - **tokenisation** (split into words/units),
+   - **case folding** (all lower case),
+   - **stop-word removal** ("is", "the"),
+   - **stemming / lemmatisation** (back to base word, "running" → "run").
+3. **Language analysis:** part-of-speech (POS) tags, word relations (syntax), meaning (semantics), word-sense disambiguation, **named entity recognition (NER)**, sentiment (positive / negative / neutral).
+4. **Text representation:** turn words into numbers (vectors).
+   - Traditional: word counts, importance scores (e.g. TF-IDF, not named on the GfG page).
+   - **Word embeddings:** dense vectors that capture similar meaning.
+   - **Contextual embeddings:** vector depends on the sentence.
+5. **Model training:** traditional = statistical models with hand-made features; modern = **neural networks**, fine-tuning pre-trained large language models.
+6. **Output:** text reply, voice reply, translation, summary, or prediction.
+
+### Worked example – pre-processing (own example)
+Sentence: "The cats are running fast!"
+1. Lower case: "the cats are running fast!"
+2. Tokenise: [the, cats, are, running, fast, !]
+3. Remove stop words and punctuation: [cats, running, fast]
+4. Lemmatise: [cat, run, fast]
+Result is a clean list ready for conversion into numbers.
+
+### Worked example – bag of words (own example)
+Sentences: S1 "I like AI", S2 "I like ML". Vocabulary: [I, like, AI, ML].
+S1 = [1,1,1,0]; S2 = [1,1,0,1]. Each sentence becomes a count vector.
 
 ### Common tasks
-Text classification, sentiment analysis, machine translation, NER, summarisation, question answering.
+- **Text classification:** assign a label (spam / not spam, topic).
+- **Sentiment analysis:** emotional tone.
+- **Machine translation:** one language to another.
+- **NER:** find names, places, dates.
+- **Summarisation:** short version of long text.
+- **Question answering:** find answers in text.
 
 ### NLU vs NLG
-- **NLU** (understanding): read and get meaning. **NLG** (generation): write text. (Simple definitions; GfG page names them without detail.)
+| Term | Meaning | Example |
+|---|---|---|
+| **NLU** (understanding) | Read text and get meaning | Detect intent "book a ticket" |
+| **NLG** (generation) | Write natural text | Chatbot reply, summary |
+
+(Simple definitions; the GfG page names them without detail.)
+
+### Stemming vs lemmatisation (not from GfG)
+| Point | Stemming | Lemmatisation |
+|---|---|---|
+| Method | Chop word ending | Use dictionary / grammar |
+| Result | May not be a real word ("studi") | Real base word ("study") |
+| Speed | Faster | Slower |
 
 ### Applications
-Voice assistants (Siri, Alexa), chatbots, spam filters, auto-correct, translation, social-media sentiment, document search.
+Voice assistants (Siri, Alexa, Google Assistant), chatbots, spam filters, auto-correct and predictive typing, translation tools, social-media sentiment, document search and recommendation.
 
 ### Why NLP is hard
-Ambiguity (one word, many meanings), context, sarcasm, many languages (general knowledge point, not from GfG).
+Ambiguity (one word, many meanings: "bank"), context, sarcasm, grammar differences, many languages (general knowledge point, not from GfG).
 
 ```mermaid
 flowchart LR
@@ -2395,16 +2601,33 @@ flowchart LR
 ```
 Text is cleaned, understood, turned into numbers, processed by a model, and turned back into useful output.
 
-*Source (GfG): introduction-to-natural-language-processing-nlp — https://www.geeksforgeeks.org/nlp/introduction-to-natural-language-processing-nlp/. NLU/NLG definitions and the "hard because" line are not from GfG.*
+### Common exam traps & quick MCQ facts
+- NLP = computers understanding and producing human language.
+- Tokenisation = splitting text into smaller units.
+- Stop words = very common words (the, is) that are removed.
+- Lemmatisation = reduce to dictionary base form.
+- NER = find persons, places, dates.
+- Embedding = word as a number vector.
+- Sentiment analysis = positive / negative / neutral.
+- NLU = understand; NLG = generate.
+- Modern NLP uses neural networks / large language models.
+- Speech recognition = audio to text.
+
+### How to answer the previous questions
+This topic has no direct previous question. For a likely "what is NLP? explain steps and applications": definition + the "Ravi" example, 6-step pipeline with the diagram, task list, applications, and why it is hard. For an LLM/chatbot question, link to the Generative AI topic: LLMs are modern NLP models.
+
+*Source (GfG): introduction-to-natural-language-processing-nlp — https://www.geeksforgeeks.org/nlp/introduction-to-natural-language-processing-nlp/. Pre-processing and bag-of-words examples, stemming table, NLU/NLG definitions and the "hard because" line are not from GfG.*
 
 ## Gradient Descent & Backpropagation (0, 0)
 
 **Why it may come:** questions on ANN, activation functions and loss already appear. The next step is "how does the network learn?".
 
 ### Gradient descent
-- An optimisation algorithm. It **minimises the loss** by moving parameters in the direction that lowers the loss.
-- **Update rule:** `w = w − α · ∂L/∂w`, `b = b − α · ∂L/∂b` (α = learning rate).
+- An optimisation algorithm. It **minimises the loss** by moving parameters in the direction that lowers the loss. GfG: it "updates parameters in the direction of decreasing loss."
+- **Update rule:** `w = w − α · ∂L/∂w`, `b = b − α · ∂L/∂b` (α = learning rate, L = loss).
 - Big α → jumps around and may not converge. Small α → very slow.
+- **Analogy:** walking down a foggy hill by feeling the slope under your feet and always stepping downhill.
+- Used to train linear regression, logistic regression (cross-entropy), softmax regression, neural networks, SVM (hinge loss), matrix factorization.
 
 | Variant | Data per update | Speed / memory | Behaviour |
 |---|---|---|---|
@@ -2415,21 +2638,67 @@ Text is cleaned, understood, turned into numbers, processed by a model, and turn
 - Problems: local minima, choice of learning rate, needs feature scaling.
 - Better optimisers: **Adam**, **RMSprop**.
 
+#### Worked example 1 – minimise L = w² (own numbers, calculated)
+Gradient `dL/dw = 2w`. Start w = 4, α = 0.1.
+- Step 1: gradient = 8 → w = 4 − 0.1·8 = **3.2**
+- Step 2: gradient = 6.4 → w = 3.2 − 0.64 = **2.56**
+- Step 3: gradient = 5.12 → w = 2.56 − 0.512 = **2.048**
+Each step moves closer to the minimum at w = 0.
+
+#### Worked example 2 – too large α
+Same L = w², α = 1.1, w = 4: gradient 8 → w = 4 − 8.8 = −4.8; next gradient −9.6 → w = −4.8 + 10.56 = 5.76. The value grows in size each step: **diverges**.
+
+#### Worked example 3 – linear regression update
+Model `ŷ = wx + b`, loss `L = (1/2n)Σ(ŷ−y)²` (GfG). One data point x=2, y=5, start w=0, b=0, α=0.1. Prediction 0, error = −5. `dw = x·err = −10`, `db = err = −5`. New `w = 0 + 1.0 = 1.0`, `b = 0 + 0.5 = 0.5`. New prediction = 1·2+0.5 = 2.5 (closer to 5).
+
 ### Backpropagation
+- GfG: "an algorithm that trains neural networks by reducing prediction error. It works by propagating errors backward, computing gradients using the chain rule and updating weights and biases."
 - The method to **compute the gradient of the loss for every weight** using the **chain rule**. Then gradient descent uses these gradients to update the weights.
-- **Forward pass:** input → weighted sum + bias → activation → output. Error = (predicted − actual)².
+- **Forward pass:** input → weighted sum + bias → activation (ReLU, sigmoid) → output (softmax for classes). Compute error (e.g. MSE).
 - **Backward pass:** go from output layer to input layer, compute each weight's gradient and update it.
-- **Mini example (GfG):** sigmoid, target 0.5, learning rate 1. Forward gives output 0.67, error −0.17. After one backprop update, the output improves to 0.61 (error −0.11).
-- Output delta for sigmoid: `δ = y(1 − y)(target − y)` (sign conventions vary by book).
+- Formulas (GfG, sigmoid): `aj = Σ wij·xi`, `yj = 1/(1+e^−aj)`; weight change `Δwij = η · δj · Oj`; output error `δj = yj(1−yj)(ytarget − yj)`; hidden error `δj = yj(1−yj) Σ(wjk·δk)`.
+
+#### Worked example 4 – GfG numbers
+Setup: inputs 0.35 and 0.7, target 0.5, learning rate 1, sigmoid. Weights: to h1: 0.2, 0.2; to h2: 0.3, 0.3; hidden to output: 0.3 (h1), 0.9 (h2).
+- **Forward:** a1 = 0.2·0.35 + 0.2·0.7 = 0.21 → y3 = 0.5522. a2 = 0.3·0.35 + 0.3·0.7 = 0.315 → y4 = 0.5781. a3 = 0.3·0.5522 + 0.9·0.5781 = 0.686 → y5 = **0.665**. Error = 0.5 − 0.665 = **−0.165**.
+- **Backward:** δ5 = 0.665(1−0.665)(−0.165) = **−0.0367**. δ3 = 0.5522(1−0.5522)(0.3·−0.0367) = −0.00273. δ4 = 0.5781(1−0.5781)(0.9·−0.0367) = −0.0080.
+- **Update:** w(h1→out) 0.3 → **0.2797**; w(h2→out) 0.9 → **0.8788**; input weights shift slightly (e.g. 0.2 → 0.19904).
+- **After one iteration:** y5 ≈ **0.6595**, error ≈ −0.1595. Repeat until output reaches 0.5.
+
+(An earlier version of this note showed 0.67 → 0.61; the fetched GfG page gives 0.665 → 0.6595, which is used here.)
+
+#### Python (GfG XOR network, short form)
+```python
+def feedforward(self, X):
+    self.hidden_output = self.sigmoid(np.dot(X, self.W1) + self.b1)
+    self.predicted_output = self.sigmoid(np.dot(self.hidden_output, self.W2) + self.b2)
+    return self.predicted_output
+
+def backward(self, X, y, lr):
+    out_delta = (y - self.predicted_output) * self.sigmoid_derivative(self.predicted_output)
+    hid_delta = np.dot(out_delta, self.W2.T) * self.sigmoid_derivative(self.hidden_output)
+    self.W2 += np.dot(self.hidden_output.T, out_delta) * lr
+    self.W1 += np.dot(X.T, hid_delta) * lr
+```
+Line by line: forward computes predictions; backward computes the output error delta, passes it back to the hidden layer, then updates both weight matrices. GfG trains this on XOR (2-4-1 network, 10,000 epochs, learning rate 0.1).
 
 ### Problems
-- **Vanishing gradient:** gradients become tiny in deep nets, learning stalls.
-- **Exploding gradient:** gradients grow too big, training blows up.
-- **Overfitting.**
+- **Vanishing gradient:** gradients become tiny in deep nets, learning stalls (typical with sigmoid).
+- **Exploding gradient:** gradients grow too big, training becomes unstable.
+- **Overfitting:** model memorises training data.
 
 | | Backpropagation | Gradient descent |
 |---|---|---|
 | Job | Finds the gradients | Uses gradients to update weights |
+
+Loss and activation summary (GfG):
+| Model | Loss | Activation |
+|---|---|---|
+| Linear regression | MSE | Linear |
+| Logistic regression | Binary cross-entropy | Sigmoid |
+| Softmax regression | Categorical cross-entropy | Softmax |
+| Neural network | Cross-entropy | ReLU + softmax |
+| SVM | Hinge loss | Linear |
 
 ```mermaid
 flowchart LR
@@ -2440,31 +2709,70 @@ flowchart LR
 ```
 Every training loop does: predict, measure error, find gradients, update, repeat.
 
-*Source (GfG): gradient-descent-algorithm-and-its-variants, backpropagation-in-neural-network, how-does-gradient-descent-and-backpropagation-work-together (search summary) — https://www.geeksforgeeks.org/machine-learning/backpropagation-in-neural-network/*
+### Common exam traps & quick MCQ facts
+- Gradient descent minimises loss; update `w = w − α·gradient`.
+- Learning rate too big → diverge; too small → slow.
+- Batch = all data; SGD = 1 sample; mini-batch = small group.
+- Backpropagation uses the **chain rule**.
+- Backprop = compute gradients; gradient descent = apply update.
+- Two phases: forward pass and backward pass.
+- Vanishing gradient is common with sigmoid/tanh in deep nets; ReLU helps (not from GfG).
+- Adam and RMSprop are optimisers.
+- Sigmoid output delta: y(1−y)(target−y).
+- Training repeats over many epochs.
+
+### How to answer the previous questions
+No direct previous question. For "how does a neural network learn?": (1) forward pass, (2) loss, (3) backward pass using chain rule, (4) gradient descent update, (5) repeat per epoch; draw the loop diagram and give example 1 or 4. For "types of gradient descent": the variant table.
+
+*Source (GfG): gradient-descent-algorithm-and-its-variants, backpropagation-in-neural-network — https://www.geeksforgeeks.org/machine-learning/gradient-descent-algorithm-and-its-variants/ , https://www.geeksforgeeks.org/machine-learning/backpropagation-in-neural-network/. Worked examples 1-3 and the vanishing-gradient/ReLU remark are not from GfG.*
 
 ## Bias–Variance Trade-off (0, 0)
 
 **Why it may come:** underfitting/overfitting is asked already. Bias and variance are the standard theory behind it.
 
 ### Definitions
-- **Bias:** error from **too-simple assumptions**. Leads to **underfitting**.
-- **Variance:** error from being **too sensitive to training data**. Leads to **overfitting**.
-- **Irreducible error:** random noise. Cannot be removed.
-- **Total error = Bias² + Variance + Irreducible error.**
+- **Bias:** error from **too-simple assumptions**. Leads to **underfitting**. (Example: assuming every bird is a small flier.)
+- **Variance:** error from being **too sensitive to training data**. Leads to **overfitting**. The model changes a lot if the training set changes.
+- **Irreducible error:** random noise in the data. Cannot be removed.
+- **Total error = Bias² + Variance + Irreducible error** (GfG).
+
+**Analogy (dart board):** high bias = darts always land far from the centre in the same spot; high variance = darts scattered everywhere; the ideal = tight group at the centre.
 
 ### The trade-off
-| Model | Bias | Variance | Problem |
-|---|---|---|---|
-| Simple | High | Low | Underfit |
-| Complex | Low | High | Overfit |
+| Model | Bias | Variance | Problem | Training error | Test error |
+|---|---|---|---|---|---|
+| Simple (e.g. straight line on curved data) | High | Low | Underfit | High | High |
+| Complex (e.g. deep tree) | Low | High | Overfit | Very low | High |
+| Balanced | Moderate | Moderate | Good fit | Low | Low |
+
 Making the model more complex lowers bias but raises variance, and the reverse. The goal is the balance where the total error is smallest.
 
-### How to balance
-- **Cross-validation** for stable checking.
+### Worked examples (own numbers, calculated)
+**Example 1 – total error.** Bias² = 4, variance = 3, noise = 1 → total error = 4 + 3 + 1 = **8**.
+
+**Example 2 – compare two models.**
+| Model | Bias² | Variance | Noise | Total |
+|---|---|---|---|---|
+| A (simple) | 9 | 1 | 1 | 11 |
+| B (medium) | 3 | 3 | 1 | **7** |
+| C (complex) | 1 | 10 | 1 | 12 |
+Model B has the lowest total error → best generalisation.
+
+**Example 3 – diagnose.** Training error 2%, test error 25% → big gap → **high variance (overfitting)**. Training error 30%, test error 31% → both high → **high bias (underfitting)**.
+
+### How to balance (GfG)
+- **Cross-validation** for stable checking across data subsets.
 - **Regularisation** (L1 Lasso, L2 Ridge) to punish large parameters.
 - **Feature selection** to remove useless features.
 - **Ensemble methods:** bagging and random forest reduce variance, boosting reduces bias.
-- More training data helps reduce variance.
+- **Complexity adjustment:** tune depth / number of layers.
+- More training data helps reduce variance (not from GfG).
+
+### Which fix for which problem
+| Symptom | Do this |
+|---|---|
+| High bias | More complex model, more features, less regularisation, train longer, boosting |
+| High variance | More data, simpler model, regularisation, bagging / random forest, dropout, early stopping |
 
 ```mermaid
 flowchart LR
@@ -2473,7 +2781,22 @@ flowchart LR
 ```
 Move along this line until the total error is minimum.
 
-*Source (GfG): ml-bias-variance-trade-off, underfitting-and-overfitting-in-machine-learning — https://www.geeksforgeeks.org/machine-learning/ml-bias-variance-trade-off/*
+### Common exam traps & quick MCQ facts
+- High bias = underfitting; high variance = overfitting.
+- Total error = Bias² + Variance + Irreducible error (note: bias is **squared**).
+- Irreducible error cannot be reduced by any model.
+- Simple model → high bias, low variance.
+- Complex model → low bias, high variance.
+- Bagging reduces variance; boosting reduces bias.
+- Regularisation (L1/L2) reduces variance.
+- Cross-validation estimates generalisation.
+- Large gap between train and test accuracy → high variance.
+- Goal: the sweet spot, not zero bias.
+
+### How to answer the previous questions
+No direct previous question, but it supports the written question on highly/slightly trained machines (see Overfitting & Underfitting). Pattern: define bias and variance, give the formula, show the complexity vs error diagram, table of simple vs complex model, and remedies (use examples 1-3).
+
+*Source (GfG): ml-bias-variance-trade-off, underfitting-and-overfitting-in-machine-learning — https://www.geeksforgeeks.org/machine-learning/ml-bias-variance-trade-off/. Dart-board analogy, worked examples 1-3 and the symptom-fix table are not from GfG.*
 
 ## Support Vector Machine (SVM) (0, 0)
 
