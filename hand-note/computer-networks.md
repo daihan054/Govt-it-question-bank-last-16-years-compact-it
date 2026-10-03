@@ -5006,8 +5006,33 @@ The modulator mixes the message with the carrier. The demodulator at the far end
 ## Port Numbers & Sockets (9, 9)
 
 ### What is a port?
-An IP address finds the **computer**. A **port number** finds the **program (application/service)** on that computer. Ports work at the **Transport layer** with TCP and UDP, so many applications can use the network at the same time without mixing up their data. Port numbers are **16-bit**: **0 to 65,535**.
+An IP address finds the **computer**. A **port number** finds the **program (application/service)** on that computer. Ports work at the **Transport layer** with TCP and UDP, so many applications can use the network at the same time without mixing up their data. Port numbers are **16-bit**: **0 to 65,535** (65,536 possible values).
 **Analogy:** IP address = building address, port = flat number.
+
+**Technical definition (GfG):** a port is a *logical identifier used to distinguish different applications or services on a device, allowing network traffic to reach the correct program*.
+
+### Why ports exist
+- **Service identification:** one PC can run a web server, a mail server and an SSH server at the same time — each listens on its own port.
+- **Efficient routing inside the host:** the operating system reads the destination port of an arriving segment and hands the data to the right program (this is called **demultiplexing**; collecting data from many programs into one IP stream is **multiplexing**).
+- **Traffic control and security:** firewalls allow or block traffic by port number (e.g. "allow TCP 443, block TCP 23").
+- **Scalability:** a single server can support thousands of client connections because each client uses a different source port.
+
+### How ports work — step by step
+1. A server program starts and **listens** on a fixed port (e.g. a web server on TCP 80).
+2. A client program asks its OS for a socket; the OS gives it a random **ephemeral (temporary) port**, e.g. 51234.
+3. The client sends a segment: source IP:port = `10.0.0.5:51234`, destination IP:port = `203.0.113.9:80`.
+4. IP delivers the packet to host 203.0.113.9 (Network layer job).
+5. The Transport layer of the server reads the **destination port 80** and gives the data to the web server process (Transport layer job — **process-to-process delivery**).
+6. The reply goes back with source and destination swapped (`203.0.113.9:80 → 10.0.0.5:51234`).
+
+| Layer | Address used | Delivery type |
+|---|---|---|
+| Data link | MAC address (48-bit) | Node-to-node (hop-to-hop) |
+| Network | IP address (32/128-bit) | Host-to-host |
+| Transport | Port number (16-bit) | Process-to-process (port-to-port) |
+| Application | Domain name / URL | User-level name |
+
+So the answer to "which layer delivers data to the receiving **port**?" is the **Transport layer**.
 
 ### Port ranges
 
@@ -5015,17 +5040,91 @@ An IP address finds the **computer**. A **port number** finds the **program (app
 |---|---|---|
 | Well-known ports | 0 – 1023 | Standard services (HTTP, FTP, SSH), allocated by IANA to server services |
 | Registered ports | 1024 – 49151 | Specific applications (MySQL 3306, SQL Server 1433, Oracle 1521) |
-| Dynamic / private | 49152 – 65535 | Temporary client connections |
+| Dynamic / private (ephemeral) | 49152 – 65535 | Temporary client connections |
+
+- IANA = **Internet Assigned Numbers Authority** — keeps the official list.
+- On Linux, only the **root/admin** user can open a listening port below 1024 (not from GfG).
+
+### Types of ports (GfG classification)
+1. **Physical ports** — hardware connectors: USB, Ethernet RJ-45, HDMI, audio jack.
+2. **Logical / network ports** — software endpoints numbered 0–65535 (this topic). Also described as internal (LAN only) and external (internet-facing).
+3. **Serial and parallel ports** — legacy hardware; serial sends one bit at a time, parallel sends many bits at once.
+4. **Virtual ports** — software-defined ports for virtual machines, containers and internal app communication.
 
 ### Socket
-**IP address + port number (+ protocol) = socket**, e.g. `192.168.1.5:80`. The socket identifies one end of a connection. A programming interface for network programs is also called a socket (Winsock on Windows). A connection is uniquely identified by the client socket and the server socket.
+**IP address + port number (+ protocol) = socket**, e.g. `192.168.1.5:80`. The socket identifies one end of a connection. GfG: *a socket is one endpoint of a two-way communication link between two programs running on the network*; it gives **inter-process communication (IPC)** across machines by creating named contact points.
+
+- A TCP connection is uniquely identified by a **socket pair** (also called the **4-tuple / 5-tuple**): (source IP, source port, destination IP, destination port, protocol).
+- Many clients can talk to the same server port 80 at once because their source IP or source port differ.
+- A programming interface for network programs is also called a socket — **Berkeley sockets** on Unix/Linux and **Winsock** (Windows Sockets API) on Windows. Sockets and Winsock are therefore examples of **network programming interfaces (APIs / middleware-type system software)**.
+
+#### Types of sockets
+
+| Socket type | Transport | Nature | Analogy |
+|---|---|---|---|
+| **Stream socket** (`SOCK_STREAM`) | TCP | Connection-oriented, sequenced, reliable byte stream, no record boundaries | Telephone call |
+| **Datagram socket** (`SOCK_DGRAM`) | UDP | Connectionless, each packet independent, may be lost/reordered | Posting letters in a mailbox |
+| **Raw socket** (`SOCK_RAW`) | IP directly | Lets program build its own headers (ping, packet tools) (not from GfG) | — |
+
+#### Socket programming functions (GfG)
+
+| Function | Purpose | Used by |
+|---|---|---|
+| `socket()` | Create a socket | Client and server |
+| `bind()` | Attach the socket to an IP + port (identification) | Server |
+| `listen()` | Get ready to receive connections | Server |
+| `connect()` | Start a connection to the server | Client |
+| `accept()` | Accept an incoming connection (returns a new socket) | Server |
+| `write()` / `send()` | Send data | Both |
+| `read()` / `recv()` | Receive data | Both |
+| `close()` | Close the connection | Both |
+
+```mermaid
+sequenceDiagram
+  participant S as Server
+  participant C as Client
+  S->>S: socket(), bind(port 80), listen()
+  C->>C: socket()
+  C->>S: connect() - TCP 3-way handshake
+  S->>S: accept() returns new socket
+  C->>S: write() request
+  S->>C: write() reply
+  C->>S: close()
+```
+
+#### Small Python example (TCP echo)
+```python
+# server.py
+import socket
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)  # TCP stream socket
+s.bind(("0.0.0.0", 5000))      # listen on all interfaces, port 5000
+s.listen(1)                    # queue of 1 pending connection
+conn, addr = s.accept()        # wait for a client
+data = conn.recv(1024)         # read up to 1024 bytes
+conn.send(data.upper())        # echo back in upper case
+conn.close()
+
+# client.py
+import socket
+c = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+c.connect(("127.0.0.1", 5000)) # OS picks an ephemeral source port
+c.send(b"hello")
+print(c.recv(1024))            # expected output: b'HELLO'
+c.close()
+```
+- `AF_INET` = IPv4 family; `SOCK_STREAM` = TCP. For UDP use `SOCK_DGRAM` with `sendto()/recvfrom()` and no `listen/accept/connect`.
 
 ### Client and server ports
-A server listens on a fixed well-known port (e.g. 80). The client picks a random high port (e.g. 51234). Example: a server on port 1223 is on a *registered* port.
+A server listens on a fixed well-known port (e.g. 80). The client picks a random high port (e.g. 51234). Example: a server on port 1223 is on a *registered* port (1024–49151), so a browser will not use it automatically — the URL must name it.
 
-### Port vs IP address
-- IP address: identifies the **device** on the network.
-- Port number: identifies the **service/application** on that device.
+### Port vs IP address vs MAC address
+
+| Point | MAC address | IP address | Port number |
+|---|---|---|---|
+| Size | 48 bits | 32 bits (IPv4) / 128 bits (IPv6) | 16 bits |
+| Identifies | Network card | Host on a network | Process/service on a host |
+| Layer | Data link | Network | Transport |
+| Example | 00:1A:2B:3C:4D:5E | 192.168.1.10 | 443 |
 
 ### Well-known ports to memorise
 
@@ -5039,34 +5138,101 @@ A server listens on a fixed well-known port (e.g. 80). The client picks a random
 | 67 / 68 | DHCP (server / client) | UDP |
 | 69 | TFTP | UDP |
 | 80 | HTTP | TCP |
+| 88 | Kerberos | TCP, UDP |
 | 110 | POP3 | TCP |
 | 123 | NTP | UDP |
+| 137–139 | NetBIOS | TCP, UDP |
 | 143 | IMAP | TCP |
-| 161 / 162 | SNMP | UDP |
+| 161 / 162 | SNMP (agent / trap) | UDP |
 | 179 | BGP | TCP |
+| 389 | LDAP (not from GfG) | TCP |
 | 443 | HTTPS (HTTP over SSL/TLS) | TCP |
+| 465 | SMTPS (SMTP over SSL) | TCP |
+| 587 | SMTP message submission | TCP |
 | 636 | LDAP over SSL | TCP |
+| 993 | IMAPS (IMAP over SSL) | TCP |
+| 995 | POP3S (POP3 over SSL) | TCP |
 | 1433 | Microsoft SQL Server | TCP |
-| 1521 | Oracle database | TCP |
+| 1521 | Oracle database listener (default) | TCP |
+| 2483 / 2484 | Oracle DB client (plain / SSL) | TCP, UDP |
 | 3306 | MySQL | TCP |
 | 3389 | RDP (remote desktop) | TCP |
-| 8080 | Alternative HTTP / web servers | TCP |
+| 5432 | PostgreSQL | TCP |
+| 5900 | VNC | TCP |
+| 8080 | Alternative HTTP / web servers, proxies | TCP |
+
+### Full forms often asked with ports
+
+| Short | Full form | Port |
+|---|---|---|
+| SSH | Secure Shell | 22 |
+| FTP | File Transfer Protocol | 20/21 |
+| SMTP | Simple Mail Transfer Protocol | 25 |
+| DNS | Domain Name System | 53 |
+| IMAP | Internet Message Access Protocol | 143 |
+| POP | Post Office Protocol (v3) | 110 |
+| HTTP | HyperText Transfer Protocol | 80 |
+| HTTPS | HyperText Transfer Protocol Secure | 443 |
+| DHCP | Dynamic Host Configuration Protocol | 67/68 |
+| SNMP | Simple Network Management Protocol | 161/162 |
+| TFTP | Trivial File Transfer Protocol | 69 |
+| NTP | Network Time Protocol | 123 |
 
 ### Services that use both TCP and UDP
-**DNS (53)** is the classic answer: UDP for normal small queries, TCP for large responses and zone transfers. VoIP signalling (SIP, 5060) also uses both. TCP and UDP keep separate port tables, so `TCP 53` and `UDP 53` are different doors.
+**DNS (53)** is the classic answer: UDP for normal small queries, TCP for large responses (> 512 bytes) and zone transfers. VoIP signalling (SIP, 5060), Kerberos (88) and LDAP also use both. TCP and UDP keep separate port tables, so `TCP 53` and `UDP 53` are different doors.
 
-### Common exam questions
-- Default port of HTTP = 80, HTTPS = 443, FTP = 21, SMTP = 25, DNS = 53, POP3 = 110, IMAP = 143, SSH = 22, Telnet = 23, Oracle = 1521.
-- "Full form and port of SSH, FTP, SMTP, DNS, IMAP" – use the table.
-- The combination of IP address and port number is called a **socket**.
+| Uses TCP only | Uses UDP only | Uses both |
+|---|---|---|
+| HTTP, HTTPS, FTP, SMTP, POP3, IMAP, SSH, Telnet, BGP | DHCP, TFTP, SNMP, NTP, RIP (520) | DNS, Kerberos, SIP, LDAP |
 
-```mermaid
-flowchart LR
-  C["Client 10.0.0.5 : 51234"] -->|"TCP"| S["Server 203.0.113.9 : 443"]
-```
-The client's random port plus IP and the server's fixed port plus IP together make one unique connection.
+### Describe TCP/IP protocols and their ports (written answer skeleton)
+- **Application layer:** HTTP 80, HTTPS 443, FTP 20/21, SMTP 25, POP3 110, IMAP 143, DNS 53, DHCP 67/68, SNMP 161, Telnet 23, SSH 22.
+- **Transport layer:** TCP (connection-oriented, reliable) and UDP (connectionless, fast) — these carry the port numbers in their headers (16-bit source port + 16-bit destination port).
+- **Internet layer:** IP, ICMP, ARP — no port numbers here (ICMP has types/codes, not ports).
+- **Network access layer:** Ethernet, Wi-Fi.
 
-*Source (GfG): what-is-ports-in-networking, 50-common-ports-you-should-know, tcp-ip-ports-and-its-applications — https://www.geeksforgeeks.org/computer-networks/what-is-ports-in-networking/*
+### Troubleshooting: server on a non-standard port (e.g. 1223)
+1. Put the port in the URL: `http://www.example.com:1223` — browsers try 80/443 by default.
+2. Check the service is listening: `netstat -an | find "1223"` (Windows) or `ss -tlnp | grep 1223` (Linux).
+3. Test reachability of that port: `telnet www.example.com 1223` or `Test-NetConnection www.example.com -Port 1223`.
+4. Check DNS: `nslookup www.example.com` gives the right IP.
+5. Open the port in the server firewall and any network firewall/NAT (port forwarding 1223 → server).
+6. Check the service binds to the right interface (`0.0.0.0`, not only `127.0.0.1`).
+
+### Advantages and limits of port-based design
+- **Advantages:** many apps share one IP; simple firewall rules; standard well-known ports make services easy to find.
+- **Limits:** a port only says *where*, not *who* — attackers can run traffic on port 80/443 to bypass simple firewalls; port scans reveal open services; NAT must rewrite ports (PAT).
+
+### Common exam traps & quick MCQ facts
+- Port number size = **16 bits** → max **65535**.
+- IP + port = **socket**; socket pair identifies a **connection**.
+- Ports belong to the **Transport layer** (TCP/UDP header), not the Network layer.
+- Well-known 0–1023; registered 1024–49151; dynamic 49152–65535.
+- FTP uses **two** ports: 20 data, 21 control.
+- DHCP: server **67**, client **68**, over UDP.
+- SNMP: **161** queries, **162** traps.
+- DNS = **53**, both TCP and UDP.
+- HTTPS = **443**; HTTP alternative = **8080**.
+- Oracle listener default = **1521**; MySQL = **3306**; SQL Server = **1433**; PostgreSQL = **5432**.
+- Telnet 23 is **unencrypted**; SSH 22 is encrypted.
+- RDP = **3389**.
+- Sockets and **Winsock** are network programming interfaces (APIs).
+- Stream socket = TCP; datagram socket = UDP.
+- ICMP (ping) has **no port numbers**.
+
+### How to answer the previous questions
+- **"IP address + port number is called?"** → socket.
+- **"Sockets and Winsock are examples of what kind of software?"** → network programming interface / API (system-level communication software).
+- **"Port of Oracle DB / DNS / HTTPS"** → 1521 / 53 / 443.
+- **"Which service uses both TCP and UDP?"** → DNS (choose DNS among options).
+- **"Which layer delivers data to the receiving port?"** → (c) Transport layer.
+- **"Protocol name and full form table" / "Full form and port of SSH, FTP, SMTP, DNS, IMAP"** → use the full-forms table above.
+- **"Port of HTTP, HTTPS, FTP, SMTP, POP"** → 80, 443, 20/21, 25, 110.
+- **"Describe TCP/IP protocols and their ports"** → layer-wise skeleton above.
+- **"Server on port 1223 not reached — how to solve?"** → the 6-step troubleshooting list (URL with :1223, listening, firewall, DNS, NAT).
+- **BCC short questions on ports** → define port, range, socket, and give 4-5 well-known ports.
+
+*Source (GfG): what-is-ports-in-networking, 50-common-ports-you-should-know, socket-in-computer-network, tcp-ip-ports-and-its-applications — https://www.geeksforgeeks.org/computer-networks/what-is-ports-in-networking/ ; https://www.geeksforgeeks.org/computer-networks/50-common-ports-you-should-know/ ; https://www.geeksforgeeks.org/computer-networks/socket-in-computer-network/*
 
 **Previous MCQ questions:**
 - **The combination of an IP address and a port number is known as ____.** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 79 (ET: N/A)]*
@@ -5092,41 +5258,102 @@ The client's random port plus IP and the server's fixed port plus IP together ma
 
 ## Network Types (PAN, LAN, MAN, WAN, Intranet, Extranet) (8, 10)
 
+### What is a computer network?
+A **computer network** is a group of two or more computers and devices (nodes) linked together by a **transmission medium** (cable or radio) so they can **share data and resources** — files, printers, Internet access, applications.
+- **Networking** = connecting computers/devices so they can communicate.
+- **Internetworking** = connecting **two or more separate networks** (LAN to LAN, LAN to WAN) through routers/gateways so they act as one larger network. The **Internet** is the biggest internetwork ("network of networks").
+
+**Basic components of any network:** nodes (PCs, phones, servers), NIC (network interface card), transmission medium (twisted pair, fibre, radio), connecting devices (hub, switch, router, access point, modem), protocols (TCP/IP, Ethernet), and network software (OS, drivers).
+
+**Why networks?** Resource sharing, communication (email, chat, video), centralised data, backup, lower cost (one printer for all), remote access.
+
+Networks are classified in three main ways (GfG): **by area**, **by transmission style**, **by ownership/access**.
+
 ### Classification by area covered
 
 **PAN – Personal Area Network**
-- Range: **under 10 m** (1–10 m). Connects personal devices around one person: phone, tablet, laptop, earbuds. Uses Bluetooth, NFC, infrared.
+- Range: **under 10 m** (1–10 m). Connects personal devices around one person: phone, tablet, laptop, earbuds. Uses Bluetooth, NFC, infrared, USB.
 - Pros: no cables, low energy. Cons: very small coverage, low bandwidth, interference.
+- **Components needed:** personal devices (phone, laptop, smartwatch), a **Bluetooth/NFC/IR radio** in each device (or USB cable for wired PAN), a master device (e.g. phone as Bluetooth master in a **piconet** of up to 8 active devices), and pairing/security software.
+- Types: **wired PAN** (USB, FireWire) and **wireless PAN / WPAN** (Bluetooth — IEEE 802.15.1, ZigBee — 802.15.4).
+- Example: smartphone + wireless earbuds + smartwatch; Body Area Network (health sensors).
 
 **LAN – Local Area Network**
 - Range: **up to ~2 km**: a home, office, building or small campus. Speed **100–1000 Mbps** today (older 4–16 Mbps). Uses Ethernet (twisted pair, coax) or Wi-Fi, connected by a switch with private IP addressing.
 - Pros: fast transfer, easy setup, shares printers/scanners/files. Cons: small area, limited scaling, congestion when overused.
+- Standards: **IEEE 802.3** (Ethernet), **IEEE 802.11** (Wi-Fi / WLAN).
 
 **CAN – Campus Area Network**
-- Interconnects several LANs across a campus or nearby buildings under one management. Uses Ethernet and fibre.
+- Interconnects several LANs across a campus or nearby buildings under one management (a university or a corporate campus). Uses Ethernet and fibre. Bigger than a LAN, smaller than a MAN.
 
 **MAN – Metropolitan Area Network**
-- Range: **5–50 km**: a city or between nearby cities. Uses fibre, microwave, Metro Ethernet. Can work as an ISP network. Standard: **DQDB (Distributed Queue Dual Bus, IEEE 802.6)**.
+- Range: **5–50 km**: a city or between nearby cities. Uses fibre, microwave, Metro Ethernet. Can work as an ISP network. Standard: **DQDB (Distributed Queue Dual Bus, IEEE 802.6)**. WiMAX (IEEE 802.16) is a wireless MAN (WMAN).
 - Pros: faster than a WAN over a city. Cons: expensive setup, congestion, lower fault tolerance and security.
-- Example: two branches of a company **in the same city** → MAN.
+- Example: two branches of a company **in the same city** → MAN; city cable-TV network.
 
 **WAN – Wide Area Network**
-- Range: **above 50 km**: countries and continents. Uses telephone lines, radio waves, satellites, leased lines. The **Internet** is the largest WAN. Can be private (a bank's network) or public.
-- Pros: global reach, remote resource access. Cons: costly, slower than LAN, weaker fault tolerance.
-- Example: branches in **different cities** → WAN.
+- Range: **above 50 km** (often > 100 miles): countries and continents. Uses telephone lines, radio waves, satellites, leased lines, MPLS. The **Internet** is the largest WAN. Can be private (a bank's network) or public. Gives access to **regional service providers**.
+- Pros: global reach, remote resource access. Cons: costly, slower than LAN, weaker fault tolerance, more errors and delay.
+- Example: branches in **different cities** → WAN; a bank's nationwide ATM network.
 
-| Type | Area | Speed | Example |
+**Other names you may see**
+- **SAN – Storage Area Network:** high-speed network that connects servers to shared disk storage (Fibre Channel, iSCSI). (not from GfG)
+- **EPN – Enterprise Private Network:** a company's own network linking its sites. (not from GfG)
+- **HAN – Home Area Network:** a LAN inside a house. (not from GfG)
+- **WLAN / WMAN / WWAN:** wireless versions of LAN / MAN / WAN.
+
+| Type | Area | Speed | Owner | Example | Typical technology |
+|---|---|---|---|---|---|
+| PAN | < 10 m | Low | One person | Phone + Bluetooth earbuds | Bluetooth, NFC, USB |
+| LAN | up to 2 km | High | One organisation | Office, school lab | Ethernet, Wi-Fi |
+| CAN | campus | High | One organisation | University | Ethernet, fibre |
+| MAN | 5–50 km | Medium | Company / city / ISP | City cable network | Fibre, Metro Ethernet, DQDB |
+| WAN | > 50 km | Lower | Many / ISPs | The Internet | Leased lines, satellite, MPLS |
+
+### LAN vs MAN vs WAN (exam table)
+
+| Point | LAN | MAN | WAN |
 |---|---|---|---|
-| PAN | < 10 m | Low | Phone + Bluetooth earbuds |
-| LAN | up to 2 km | High | Office, school lab |
-| MAN | 5–50 km | Medium | City cable network |
-| WAN | > 50 km | Lower | The Internet |
+| Full form | Local Area Network | Metropolitan Area Network | Wide Area Network |
+| Area | Building/campus | City | Country/world |
+| Speed | Highest | Medium | Lowest |
+| Delay (propagation) | Very small | Moderate | Large |
+| Fault tolerance | High | Lower | Lower |
+| Congestion | Low | More | High |
+| Design & maintenance | Easy | Harder | Hardest |
+| Cost | Low | Higher | Highest |
+| Ownership | Private | Private or public | Private or public |
 
 ### Classification by communication style
-- **Point-to-point:** a dedicated link between two devices (low delay, not scalable). **Multipoint:** many devices share one channel (cheap, can congest). **Broadcast:** one sender, many receivers (e.g. Ethernet, wireless LAN).
+- **Point-to-point:** a dedicated link between two devices; one-to-one; needs routing when there are many hops (Internet, leased lines, telephone). Low delay, not scalable.
+- **Multipoint:** many devices share one channel (cheap, can congest).
+- **Broadcast:** a shared medium; one sender, all receive; no dedicated paths (Ethernet, Wi-Fi). Each frame has a destination address so only the right node keeps it.
 
 ### Classification by ownership
-- **Private network:** owned by one person or organisation, restricted access (office LAN, corporate intranet). **Public network:** owned by service providers or government, open access (Internet, public Wi-Fi, cellular). **Hybrid network:** a mix (corporate network connected to the Internet, enterprise cloud, banking platforms).
+- **Private network:** owned by one person or organisation, restricted access with authentication (office LAN, corporate intranet).
+- **Public network:** owned by service providers or government, open access with little authorisation (Internet, public Wi-Fi, cellular).
+- **Hybrid network:** a mix of private and public parts (a corporate network connected to the Internet, enterprise cloud — private + public cloud, banking platforms, VPN over the Internet).
+
+#### Public vs private network
+
+| Point | Public network | Private network |
+|---|---|---|
+| Access | Anyone | Only authorised users |
+| Owner | ISP / government / telecom | One organisation |
+| IP addresses | Public, globally unique | Private (10.x, 172.16–31.x, 192.168.x) behind NAT |
+| Security | Lower, needs encryption | Higher, controlled |
+| Cost to user | Cheap (shared) | Costly (own equipment/leased lines) |
+| Example | Internet, public Wi-Fi | Bank's internal LAN |
+
+An **IP address** is the logical 32-bit (IPv4) or 128-bit (IPv6) number that identifies a device on an IP network (see IPv4 topic).
+
+### Classification by architecture (also asked)
+- **Client-server:** central server gives services; clients request (web, mail).
+- **Peer-to-peer (P2P):** every node is equal, shares directly (BitTorrent, small home LAN).
+
+### Switching classification (old MCQ)
+- **Circuit-switched** (telephone), **packet-switched** (Internet), **message-switched** (store-and-forward).
+- A network in which a **human operator** must route signals (old manual telephone switchboard) is called a **T-switched (manually switched) network** (not from GfG, verify).
 
 ### Internet, Intranet and Extranet
 
@@ -5137,22 +5364,91 @@ The client's random port plus IP and the server's fixed port plus IP together ma
 | Purpose | Global communication | Internal collaboration | Secure work with suppliers, partners, clients |
 | Security | Needs protection | Organisation's controls | Extra access control, encryption, authentication |
 | Owner | No single owner | The organisation | Organisation(s) involved |
-| Example | Public websites | Employee portal | Supplier portal |
+| Target users | General public | Employees | Employees, suppliers, partners, clients |
+| Example | Public websites | Employee portal, HR system | Supplier ordering portal, dealer portal |
 
-- **VPN (Virtual Private Network):** a private network built over the public Internet using encryption ("a private network based on a public network").
-- **Access network:** the last-mile link from the user to the ISP (DSL, cable, fibre-to-home, Wi-Fi, mobile data).
-- **Hybrid network** can also mean a mix of topologies/models.
-- Choosing for a small office: a wired/wireless LAN with a switch, router and modem is enough.
+- **Intranet** (GfG): *a private network used within an organization for internal communication and resource sharing*. It uses Internet technology (TCP/IP, web browsers) but stays behind a firewall.
+- **Extranet** (GfG): *a controlled extension of an organization's Intranet that gives authorised external users access to selected resources*. So **extranet allows outsiders (partners/vendors/customers) limited access to the company intranet**.
+- **VPN (Virtual Private Network):** a private network built over the public Internet using encryption ("a private network based on a public network"). Extranets are often reached over VPN.
+
+```mermaid
+flowchart LR
+  P["Public users"] --> I["Internet"]
+  I --> FW["Firewall"]
+  FW --> EX["Extranet zone (partners)"]
+  EX --> IN["Intranet (employees only)"]
+```
+
+### Access network
+An **access network** is the part that **physically connects an end system (home/office PC) to its first router — the edge router of the ISP**. It is the "last mile".
+
+| Access type | Medium | Notes (GfG) |
+|---|---|---|
+| DSL / ADSL | Telephone copper line | Voice + data together; about 24 Mbps down, 2.5 Mbps up (ADSL2+) |
+| Cable / HFC | Coaxial + fibre (hybrid fibre-coax) | Cable-TV operators; shared bandwidth |
+| FTTH | Optical fibre to the home | Fastest, most future-proof, high initial cost |
+| Ethernet | Twisted pair / coax | Enterprise and campus access |
+| Wireless LAN (Wi-Fi) | Radio via access point | Homes, offices, public hotspots |
+| Cellular 3G/4G LTE/5G | Radio via base station | Mobile access; 5G for VR, autonomous cars |
+| Satellite | Radio via satellite | Remote areas; high latency |
+| WiMAX | Wide-area radio | Rural/suburban |
+| PLC | Electric power wiring | Low-cost alternative |
+| Others | Bluetooth, NFC, ZigBee, LoRaWAN | Short-range / IoT access |
+
+### Setting up a network for an office (written approach)
+1. **Choose type:** a **LAN** (wired Ethernet + Wi-Fi = hybrid LAN) in a **star topology** around a switch.
+2. **Devices:** PCs with NICs, a **managed switch** (Gigabit), a **router/firewall**, Wi-Fi **access point**, **modem/ONU** from the ISP.
+3. **Cabling:** Cat-6 UTP to each desk; fibre for backbone between floors.
+4. **Addressing:** private IP range (e.g. 192.168.10.0/24) with **DHCP**; **NAT** on the router for Internet.
+5. **Features to prefer:** high speed, security (firewall, WPA2/WPA3, VLANs for departments), shared printer/file server, scalability, central management.
+6. **Internet-only network:** ISP connection (FTTH/leased line) → router with NAT + firewall → switch/Wi-Fi → clients; DNS from ISP or public resolver; no internal servers needed; bandwidth plan per user; content filtering if required.
+
+### Advantages and disadvantages of computer networks
+- **Advantages:** resource sharing, communication, central data storage, backup, cost saving, flexibility, remote access.
+- **Disadvantages:** security threats (virus, hacking), setup cost, needs skilled admin, single point of failure (central server/switch), privacy issues.
 
 ```mermaid
 flowchart TD
   PAN["PAN (metres)"] --> LAN["LAN (building)"]
-  LAN --> MAN["MAN (city)"]
+  LAN --> CAN["CAN (campus)"]
+  CAN --> MAN["MAN (city)"]
   MAN --> WAN["WAN (country / world)"]
 ```
 Each step covers a larger area than the one before. The Internet is the biggest WAN.
 
-*Source (GfG): types-of-area-networks-lan-man-and-wan, types-of-computer-networks, difference-between-internet-intranet-and-extranet — https://www.geeksforgeeks.org/computer-networks/types-of-area-networks-lan-man-and-wan/*
+### Common exam traps & quick MCQ facts
+- Order by size: **PAN < LAN < CAN < MAN < WAN**.
+- **DQDB (IEEE 802.6)** is the MAN standard.
+- Ethernet = **IEEE 802.3**; Wi-Fi = **802.11**; Bluetooth = **802.15.1**; WiMAX = **802.16**.
+- Two branches in **same city** → **MAN**; **different cities/countries** → **WAN**.
+- Network spanning **> 100 miles** giving access to regional providers → **WAN**.
+- Network used by large organisations over regional, national or global area → **WAN** (enterprise WAN).
+- **Private network over a public network** → **VPN**.
+- **Extranet** = intranet + limited access for outside partners.
+- **Intranet** uses Internet (TCP/IP, web) technology but is private.
+- Internet = largest WAN; has **no single owner**.
+- **Hybrid network** example: a corporate LAN connected to the Internet / private + public cloud.
+- Access network = connection from end system to the **edge router**.
+- PAN range ≈ 10 m; Bluetooth piconet = 1 master + 7 active slaves.
+- FTTH = most expensive but most future-proof access.
+
+### How to answer the previous questions
+- **"Network > 100 miles giving access to regional service providers"** → WAN.
+- **"Example of hybrid network"** → pick the option that mixes private + public (e.g. corporate LAN joined to the Internet, hybrid cloud).
+- **"Private network based on public network"** → VPN.
+- **"Extranet allows-"** → limited access for authorised outsiders (partners, suppliers, customers) to an organisation's intranet.
+- **"DQDB is a standard for"** → MAN.
+- **"Network needing human intervention to route signals"** → T-switched (manual switch) network (verify).
+- **"Network used by large organisations over regional/national/global area"** → WAN (enterprise network).
+- **"Define computer network / networking and internetworking; describe types"** → definitions + area table + ownership + transmission style + LAN/MAN/WAN table.
+- **"Two branches in the same city"** → (b) MAN.
+- **"Public vs private network; what is IP address"** → the public/private table + IP definition.
+- **"Which network for your office; justify" / "Internet-only network steps"** → the office setup steps.
+- **"What is an access network? Describe available ones"** → definition + access-type table.
+- **"Intranet vs Extranet"** → the 3-column table (drop the Internet column if asked only two).
+- **"What is PAN? Needed components"** → PAN definition, range, wired/wireless types, components list.
+
+*Source (GfG): types-of-area-networks-lan-man-and-wan, types-of-computer-networks, difference-between-internet-intranet-and-extranet, access-networks — https://www.geeksforgeeks.org/computer-networks/types-of-area-networks-lan-man-and-wan/ ; https://www.geeksforgeeks.org/computer-networks/types-of-computer-networks/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-internet-intranet-and-extranet/ ; https://www.geeksforgeeks.org/computer-networks/access-networks/*
 
 **Previous MCQ questions:**
 - **What type of network provides access to the regional service providers and typically span distances greater than 100 miles?** *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*
@@ -5179,55 +5475,66 @@ Each step covers a larger area than the one before. The Internet is the biggest 
 ## Data Link Layer, Flow Control & Congestion Control (6, 12)
 
 ### The Data Link layer (Layer 2)
-It moves data between devices on the **same link/LAN**. It cannot route across networks. It "organises raw bits from the physical layer into **frames**".
+It moves data between devices on the **same link/LAN** (node-to-node / hop-to-hop delivery). It cannot route across networks — that is the Network layer's job. It "organises raw bits from the physical layer into **frames**".
+**Analogy:** the Network layer plans the whole trip (city to city); the Data Link layer drives each single road segment between two junctions.
 
 **Services**
-- **Framing:** adds a header and trailer to a packet to make a frame.
-- **Addressing:** uses **MAC addresses** to find devices on the local link.
+- **Framing:** adds a header and trailer to a packet to make a frame. Also marks where a frame starts and ends (flag bytes, bit/byte stuffing).
+- **Addressing:** uses **MAC addresses** (48-bit physical address) to find devices on the local link.
 - **Error control:** *detection* by parity, checksum and **CRC**; *correction* by **ARQ** (Stop-and-Wait, Go-Back-N, Selective Repeat) or **forward error correction** (Hamming code, Reed-Solomon).
 - **Flow control:** Stop-and-Wait or Sliding Window.
 - **Access control:** decides who may send on a shared medium (**CSMA/CD** for wired Ethernet, **CSMA/CA** for Wi-Fi).
 
-**Sublayers:** **LLC** (Logical Link Control – flow and error control, links to upper layer) and **MAC** (Media Access Control – medium access, hardware address).
+**Not a Data Link layer job:** routing / path selection, logical (IP) addressing, end-to-end (process-to-process) delivery, congestion control across the network, encryption/compression (Presentation), session handling.
 
-**Frame:** header (addresses) + data + trailer (error check, FCS). The trailer is at the end because the check value can only be calculated once all data is known.
-**Ethernet (IEEE 802.3) frame:** Preamble (7 bytes) · SFD (1) · Destination MAC (6) · Source MAC (6) · Type/Length (2) · Data (46–1500) · FCS (4).
+**Sublayers:** **LLC** (Logical Link Control, IEEE 802.2 – flow and error control, links to upper layer, multiplexes network protocols) and **MAC** (Media Access Control – medium access, hardware address, framing for the medium).
+
+| Layer | Data unit (PDU) |
+|---|---|
+| Application/Presentation/Session | Data / message |
+| Transport | Segment (TCP) / datagram (UDP) |
+| Network | Packet |
+| **Data Link** | **Frame** |
+| Physical | Bits |
+
+### Frame and trailer
+**Frame:** header (addresses, type) + data (payload = network-layer packet) + trailer (error check, FCS).
+- **Where is the trailer?** At the **end** of the frame, added by the **Data Link layer** only (other layers add headers only).
+- **Why?** It holds the **FCS / CRC** check value. The sender can only compute the CRC after the whole data has passed through, so it is appended at the end; the receiver recomputes the CRC as bits arrive and compares it with the trailer. If they differ, the frame is corrupted and is dropped.
+- **Example:** in an Ethernet frame the 4-byte **FCS (CRC-32)** is the trailer. In HDLC the trailer is FCS + closing flag `01111110`.
+
+**Ethernet (IEEE 802.3) frame format:**
+```
++----------+-----+---------+---------+-----------+---------------+-----+
+| Preamble | SFD | Dest    | Source  | Type /    | Data          | FCS |
+| 7 bytes  | 1 B | MAC 6 B | MAC 6 B | Length 2B | 46-1500 bytes | 4 B |
++----------+-----+---------+---------+-----------+---------------+-----+
+```
+| Field | Size | Purpose |
+|---|---|---|
+| Preamble | 7 bytes | Alternating 1010… pattern for clock synchronisation |
+| SFD (Start Frame Delimiter) | 1 byte | `10101011` — marks frame start |
+| Destination MAC | 6 bytes | Receiver's hardware address (unicast/multicast/broadcast FF:FF:FF:FF:FF:FF) |
+| Source MAC | 6 bytes | Sender's hardware address |
+| Type/Length | 2 bytes | ≥ 1536 (0x0600) = EtherType (0x0800 IPv4, 0x86DD IPv6, 0x0806 ARP); ≤ 1500 = length |
+| Data + pad | 46–1500 bytes | Payload; padded if < 46 |
+| FCS | 4 bytes | CRC-32 for error detection |
+
+- Minimum frame (without preamble/SFD) = 6+6+2+46+4 = **64 bytes**; maximum = 6+6+2+1500+4 = **1518 bytes**. MTU of Ethernet = **1500 bytes**.
+- Minimum size exists so that a sender is still transmitting when a collision comes back (CSMA/CD needs it).
 
 ### Flow control
-Flow control **controls the speed of sending so the receiver is not overwhelmed**. Goals: stop **buffer overflow**, match speeds, keep the system stable, share resources fairly. It works at the Data Link layer and the Transport layer.
+Flow control **controls the speed of sending so the receiver is not overwhelmed**. Goals: stop **buffer overflow**, match speeds, keep the system stable, share resources fairly. It works at the **Data Link layer** (hop-to-hop) and the **Transport layer** (end-to-end, TCP window). These are the two OSI layers known for flow control.
+
+**Two approaches (GfG)**
+- **Feedback-based:** the receiver tells the sender when/how much to send (ACKs, window updates). Techniques: ready-signal handshaking; **credit-based** flow control (Fibre Channel: one frame per credit). TCP uses this.
+- **Rate-based:** the sender sends at an agreed fixed rate with no feedback (streaming). Techniques: leaky bucket, token bucket, traffic shaping (delay excess) and policing (drop excess).
 
 **Stop-and-Wait**
 - Sender sends **one frame** and waits for an **ACK**. If no ACK comes before the **timeout**, it resends.
 - Uses sequence numbers **0 and 1** to avoid duplicates. Cases: lost data → timer resends; lost ACK → resend after timeout; delayed ACK → sequence numbers prevent confusion.
 - Efficiency: one frame per round-trip time (RTT). `Efficiency = 1 / (1 + 2a)`, where `a = propagation time / transmission time`.
 - Pros: simple, reliable, fine for LANs. Cons: poor use of the link, bad for satellite/high-delay links.
-
-**Sliding Window**
-- Sender may send **many frames** before waiting for ACKs. It keeps a **window** of unacknowledged frames and slides it forward as ACKs arrive. Keeps the pipe full.
-- Types: **Go-Back-N** (resend from the lost frame onward) and **Selective Repeat** (resend only the lost frame).
-- Pros: much better use of bandwidth. Cons: more memory and complexity. TCP uses it.
-
-| Point | Stop-and-Wait | Sliding Window |
-|---|---|---|
-| Frames sent before ACK | One | Many |
-| Efficiency | Low | High |
-| Implementation | Simple | Complex |
-| Resources | Small | More |
-
-**Piggybacking:** the receiver attaches its ACK to a data frame it is sending back, so fewer separate ACK frames are needed.
-
-### Congestion control
-**Congestion** happens when too much data is sent at once, causing delay, packet loss or even network collapse (like a traffic jam). **Congestion control** = techniques to **prevent, detect and manage** it. Benefits: stability, less delay and loss, higher throughput, fair sharing.
-- **Flow control vs congestion control:** flow control is between one sender and one receiver; congestion control protects the **whole network**.
-- **Leaky bucket:** packets queue in a bucket and leave at a **fixed rate**; overflow is dropped. Simple but rigid and wastes bandwidth when traffic is bursty.
-- **Token bucket:** tokens are made at a fixed rate; a packet can leave only if it takes a token. It **allows bursts** while keeping the average rate, so it is more flexible and loses fewer packets.
-- Other methods: choke packets, load shedding, traffic shaping, RED (random early detection). **TCP** does congestion control with slow start, congestion avoidance and fast retransmit (Transport layer).
-- Congestion control is mainly a **Network/Transport layer** job.
-
-### Other things asked here
-- **Synchronous data link protocols:** BSC, HDLC, SDLC. **PPP** is used for dial-up and point-to-point links.
-- **CSMA/CD vs CSMA/CA:** CD detects a collision after it happens (wired Ethernet, IEEE 802.3). CA tries to avoid it using waiting and acknowledgements (wireless, IEEE 802.11).
-- **Unit of Data Link layer** = frame.
 
 ```mermaid
 sequenceDiagram
@@ -5240,7 +5547,145 @@ sequenceDiagram
 ```
 In Stop-and-Wait every frame waits for its acknowledgement before the next one is sent.
 
-*Source (GfG): flow-control-in-data-link-layer, data-link-layer-services, stop-and-wait-arq, congestion-control-in-computer-networks — https://www.geeksforgeeks.org/computer-networks/flow-control-in-data-link-layer/*
+**Sliding Window**
+- Sender may send **many frames** before waiting for ACKs. It keeps a **window** of unacknowledged frames and slides it forward as ACKs arrive. Keeps the pipe full (**pipelining**).
+- Types: **Go-Back-N** (resend from the lost frame onward; receiver window = 1) and **Selective Repeat** (resend only the lost frame; receiver buffers out-of-order frames).
+- Pros: much better use of bandwidth. Cons: more memory and complexity. TCP uses it.
+
+| Point | Stop-and-Wait | Sliding Window |
+|---|---|---|
+| Frames sent before ACK | One | Many (window N) |
+| Efficiency | Low, 1/(1+2a) | High, N/(1+2a) (max 1) |
+| Implementation | Simple | Complex |
+| Resources | Small | More buffers |
+| Sequence numbers | 0, 1 (1 bit) | 0 … 2^k − 1 |
+
+| Point | Go-Back-N | Selective Repeat |
+|---|---|---|
+| Sender window | 2^k − 1 | 2^(k−1) |
+| Receiver window | 1 | Same as sender |
+| Retransmits | Lost frame + all after it | Only lost frame |
+| Receiver complexity | Simple | Needs buffering and sorting |
+| Bandwidth waste | More | Less |
+
+#### Key formulas (GfG)
+- Transmission delay `Tt = L / B` (frame length / bandwidth).
+- Propagation delay `Tp = d / v` (distance / signal speed).
+- `a = Tp / Tt`.
+- Stop-and-Wait efficiency `η = 1 / (1 + 2a)`; sliding window `η = N / (1 + 2a)` (if N ≥ 1 + 2a, η = 1).
+- Throughput = η × B. Optimal window for 100 % use = `1 + 2a`. Sequence bits needed = `⌈log2(1 + 2a)⌉`.
+
+#### Worked example 1 — GATE 2003 (the asked question)
+Window = 5 packets, packet = 1000 bytes, Tt = 50 µs, Tp = 200 µs, ACK time negligible.
+1. One cycle = Tt + 2Tp = 50 + 400 = **450 µs** (first packet sent, then wait for its ACK).
+2. In that cycle A can send the whole window: 5 × 50 = 250 µs < 450 µs, so A sends 5 packets then idles.
+3. Data per cycle = 5 × 1000 = 5000 bytes.
+4. Throughput = 5000 bytes / 450 µs = **11.11 × 10^6 bytes/s ≈ 88.9 Mbps**.
+(Check: B = 1000 B / 50 µs = 20 MB/s; a = 4; η = 5/9 = 0.556; 0.556 × 20 MB/s = 11.11 MB/s.)
+
+#### Worked example 2 — Stop-and-Wait
+B = 1 Mbps, frame = 1000 bits, Tp = 2 ms. Tt = 1000/10^6 = 1 ms; a = 2; η = 1/(1+4) = **20 %**; throughput = 0.2 Mbps. Window to reach 100 % = 1 + 2a = 5 frames → 3 sequence bits.
+
+### Piggybacking
+The receiver attaches its ACK to a **data frame it is sending back** (in a full-duplex/bidirectional link), so fewer separate ACK frames are needed.
+- Advantage: saves bandwidth, fewer frames. Disadvantage: if the receiver has no data to send, the ACK is delayed — so a timer forces a separate ACK after a short wait.
+- TCP does this: the ACK field rides on data segments.
+
+### Congestion control
+**Congestion** happens when too much data is sent at once, causing delay, packet loss or even network collapse (like a traffic jam). **Congestion control** = techniques to **prevent, detect and manage** it. Benefits: stability, less delay and loss, higher throughput, fair sharing, better user experience, prevents congestion collapse.
+- **Causes:** too many senders, slow routers, small buffers, bursty traffic, low-bandwidth links, retransmissions making it worse.
+
+**Open-loop (prevention) policies** (not from GfG): retransmission policy, window policy (Selective Repeat), discarding policy, acknowledgement policy, admission policy.
+**Closed-loop (removal) methods** (not from GfG): **backpressure** (congested node stops receiving from upstream), **choke packet** (router sends a warning packet to the source), **implicit signalling** (source infers from delay/loss), **explicit signalling** (ECN bits forward/backward).
+
+**Leaky bucket**
+- Packets queue in a bucket and leave at a **fixed rate**; overflow is dropped. Simple but rigid and wastes bandwidth when traffic is bursty.
+
+**Token bucket**
+- Tokens are made at a fixed rate r and stored up to capacity C; a packet can leave only if it takes a token. It **allows bursts** while keeping the average rate, so it is more flexible and loses fewer packets.
+- Burst length formula (not from GfG): `S = C / (M − r)` where M = max output rate. Example: C = 250 KB, r = 2 MB/s, M = 25 MB/s → S = 0.25/23 ≈ **10.9 ms**.
+
+| Point | Leaky bucket | Token bucket |
+|---|---|---|
+| Output | Constant rate | Variable, bursts allowed |
+| When bucket full | Packets dropped | Tokens discarded, packets not |
+| Flexibility | Rigid | Flexible |
+| Idle saving | No | Saves tokens for later bursts |
+
+**Other methods:** load shedding (drop packets on purpose), traffic shaping, **RED** (random early detection). **TCP** does congestion control with **slow start** (cwnd doubles each RTT), **congestion avoidance** (cwnd +1 per RTT after ssthresh), **fast retransmit** (3 duplicate ACKs) and fast recovery.
+- Congestion control is mainly a **Network/Transport layer** job (TCP at Transport; router queue management at Network).
+
+```mermaid
+flowchart LR
+  A["Bursty input"] --> B["Bucket (queue)"]
+  B --> C["Fixed-rate output"]
+  B --> D["Overflow dropped"]
+```
+
+### Flow control vs congestion control
+
+| Point | Flow control | Congestion control |
+|---|---|---|
+| Protects | The **receiver** (its buffer) | The **network** (routers, links) |
+| Scope | One sender – one receiver | All senders sharing the network |
+| Layer | Data Link and Transport | Network and Transport |
+| Controlled by | Receiver feedback (window size) | Network signals (loss, delay, ECN) |
+| TCP variable | rwnd (receive window) | cwnd (congestion window) |
+| Example | Sliding window, stop-and-wait | Slow start, leaky/token bucket, RED |
+
+TCP actually sends `min(rwnd, cwnd)`.
+**Impact of a stable end-to-end latency:** when RTT is steady, the sender can set an accurate timeout and window (window ≈ bandwidth × RTT), so flow control keeps the pipe full without overflow; congestion control can read rising delay as an early sign of queues building. Fewer false timeouts → fewer needless retransmissions → better throughput. Varying latency (jitter) causes spurious retransmits and hurts real-time traffic.
+
+### CSMA/CD vs CSMA/CA
+| Point | CSMA/CD | CSMA/CA |
+|---|---|---|
+| Full form | Carrier Sense Multiple Access / Collision Detection | … / Collision Avoidance |
+| Medium | Wired Ethernet (IEEE 802.3) | Wireless LAN (IEEE 802.11) |
+| Idea | Detect collision after it happens, send jam signal, back off | Avoid collision before sending (IFS wait, RTS/CTS, ACK) |
+| Efficiency | Works well in wired half-duplex | Needed because radios cannot detect collisions while sending |
+
+Media access in classic Ethernet/Internet LANs → **CSMA/CD**.
+
+### Synchronous data link protocols
+- **BSC / BISYNC** (Binary Synchronous Communication, IBM, character-oriented), **SDLC** (Synchronous Data Link Control, IBM, bit-oriented), **HDLC** (High-level Data Link Control, ISO, bit-oriented), **LAPB**, **PPP** (Point-to-Point Protocol, used for dial-up/point-to-point links).
+- **Not** synchronous: **asynchronous protocols** like XMODEM/YMODEM/Kermit (start-stop) — pick these when asked "which is not a standard synchronous protocol".
+
+### STP (brief — see the STP topic)
+**Spanning Tree Protocol (IEEE 802.1D)** removes Layer-2 loops: switches elect a **root bridge** (lowest bridge ID), each switch picks a **root port** (lowest cost to root), each segment picks a **designated port**, and all other ports are **blocked**. Uses BPDU messages.
+
+### Common exam traps & quick MCQ facts
+- Data Link PDU = **frame**; physical = bits; network = packet; transport = segment.
+- Only the Data Link layer adds a **trailer** (FCS/CRC).
+- Ethernet min frame **64 B**, max **1518 B**, MTU **1500 B**, FCS = **CRC-32**.
+- LLC = 802.2; Ethernet = 802.3; Wi-Fi = 802.11.
+- Flow control layers: **Data Link and Transport**.
+- Congestion control layers: **Network** (and Transport/TCP).
+- Stop-and-Wait uses only seq numbers 0/1; efficiency 1/(1+2a).
+- Go-Back-N receiver window = **1**.
+- Selective Repeat window ≤ 2^(k−1).
+- Token bucket allows **bursts**; leaky bucket gives **constant** output.
+- Routing is **not** a Data Link layer job.
+- Piggybacking = ACK carried on a data frame.
+- CSMA/CD = wired; CSMA/CA = wireless.
+- HDLC flag = **01111110**.
+
+### How to answer the previous questions
+- **"Not a standard synchronous protocol"** → choose the asynchronous one (e.g. XMODEM/Kermit) — BSC, SDLC, HDLC are synchronous.
+- **"Media access method in (Ethernet) networks"** → CSMA/CD.
+- **"Congestion control is done in which layer?"** → Network layer (TCP also at Transport).
+- **"Not work of Data Link layer"** → routing / logical addressing.
+- **"Differentiate in tabular form"** → use the tables: flow vs congestion, stop-and-wait vs sliding window, GBN vs SR, CSMA/CD vs CA, leaky vs token.
+- **"Flow vs congestion control; impact of stable latency"** → comparison table + the latency paragraph.
+- **"What is congestion; how to control" (Bangla)** → definition, causes, open-loop + closed-loop methods, leaky/token bucket, TCP slow start.
+- **"Unit of data link layer"** → frame.
+- **"Where and why trailer is used"** → end of frame, carries FCS/CRC computed after the data; Ethernet example.
+- **"How STP works; congestion control algorithm"** → STP 3-step election + leaky/token bucket.
+- **"Sliding window throughput problem"** → worked example 1: 11.11 × 10^6 bytes/s.
+- **"Piggybacking and MAC address"** → piggybacking section + MAC = 48-bit hardware address in NIC.
+- **"Two OSI layers known for flow control"** → Data Link (hop-to-hop) and Transport (end-to-end).
+- **"IEEE 802.3 frame format"** → the frame diagram and field table.
+
+*Source (GfG): flow-control-in-data-link-layer, data-link-layer-services, stop-and-wait-arq, congestion-control-in-computer-networks, sliding-window-protocol-set-1, GATE 2003 flow control question — https://www.geeksforgeeks.org/computer-networks/flow-control-in-data-link-layer/ ; https://www.geeksforgeeks.org/computer-networks/congestion-control-in-computer-networks/ ; https://www.geeksforgeeks.org/computer-networks/sliding-window-protocol-set-1/ ; https://www.geeksforgeeks.org/questions/host-a-is-sending-data-to-host-b-over/*
 
 **Previous MCQ questions:**
 - **Which of the following is not standard synchronous communication protocol?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 205 (ET: AUST)]*
@@ -5268,50 +5713,147 @@ In Stop-and-Wait every frame waits for its acknowledgement before the next one i
 
 ### Cellular concept
 A cellular network divides an area into **cells**. Each cell has a **base station** (like a Wi-Fi access point but bigger) that connects to a **Mobile Switching Centre (MSC)**. The MSC handles call set-up and mobility and links to wide-area networks. Cells are drawn as **hexagons** because a hexagon is close to a circle and tiles the area well.
-- **Frequency reuse:** neighbouring cells use different frequencies; far-apart cells can **reuse** the same ones. This lets millions of users share limited spectrum. Co-channel reuse ratio: `DL / RL = √(3N)` (N = cluster size).
-- **Cell sizes:** femto (a few metres), pico (tens of metres), micro (hundreds of metres), macro (several km), mega (hundreds of km, satellite).
-- Sharing methods: **FDMA/TDMA** (split spectrum into frequency channels then time slots) or **CDMA** (all cells reuse the whole spectrum).
+**Analogy:** the country is a honeycomb; every honeycomb cell has its own tower, and when you walk from one cell to the next your call is quietly handed to the next tower.
 
-### Main parts
-- **Mobile Station (MS)** = phone + SIM. **BTS** (Base Transceiver Station, the tower; "eNodeB" in LTE). **BSC** (Base Station Controller, manages many BTSs).
-- **MSC** connects calls. **HLR** (home database of subscribers), **VLR** (database of visiting subscribers' locations), **AUC** (authentication), **EIR** (allowed/banned devices), **OMC** (operation and maintenance).
-- In GPRS data: **SGSN** (serves the mobile) and **GGSN** (gateway to the outside Internet).
+- **Frequency reuse:** neighbouring cells use different frequencies; far-apart cells can **reuse** the same ones. This lets millions of users share limited spectrum. Co-channel reuse ratio: `Q = D / R = √(3N)` (D = distance between co-channel cells, R = cell radius, N = cluster size; N = i² + ij + j², e.g. 3, 4, 7, 12).
+- **Cell splitting:** a busy cell is divided into smaller cells with lower-power towers to add capacity.
+- **Sectoring:** directional antennas split a cell into 3 (120°) or 6 (60°) sectors to cut interference.
+- **Cell sizes:** femto (a few metres), pico (tens of metres), micro (hundreds of metres), macro (several km), mega (hundreds of km, satellite).
+- Sharing methods (multiple access): **FDMA** (split by frequency), **TDMA** (split by time slots), **CDMA** (all users share the whole band, separated by codes), **OFDMA** (many orthogonal sub-carriers — LTE/5G).
+
+#### Worked example — reuse ratio
+Cluster size N = 7, cell radius R = 2 km. Q = √(3 × 7) = √21 ≈ **4.58**, so D = 4.58 × 2 ≈ **9.17 km** between cells using the same frequency.
+If 700 channels are available with N = 7 → **100 channels per cell**.
+
+### Basic structure of a mobile cellular system
+```
+ [Phone/MS] ~~radio~~ [BTS tower] ---- [BSC] ---- [MSC] ---- [PSTN / other networks]
+                                            |        |
+                                            |     [HLR] [VLR] [AUC] [EIR]
+                                         [PCU] -> [SGSN] -> [GGSN] -> Internet
+```
+**Main parts**
+- **Mobile Station (MS)** = phone (ME, mobile equipment) + **SIM** (Subscriber Identity Module holding IMSI and secret key Ki).
+- **BTS** (Base Transceiver Station, the tower and radio; "NodeB" in 3G, **"eNodeB" in LTE**, "gNodeB" in 5G). **BSC** (Base Station Controller, manages many BTSs, does handoff between them, allocates channels).
+- **MSC** (Mobile Switching Centre) connects calls, routes them, handles handoff between BSCs and links to the PSTN.
+- **HLR** (Home Location Register — permanent database of the operator's subscribers), **VLR** (Visitor Location Register — temporary data of subscribers now in the MSC area), **AUC** (Authentication Centre), **EIR** (Equipment Identity Register — allowed/banned IMEIs), **OMC** (operation and maintenance).
+- GSM groups them as **MS**, **BSS** (BTS + BSC), **NSS** (MSC, HLR, VLR, AUC, EIR), **OSS**.
 
 ### GSM
-- **GSM** = Global System for Mobile Communications (2G). Bands: **850, 900, 1800, 1900 MHz**. Uses **FDMA + TDMA**: 200 kHz channels each divided into **8 time slots**; 124 frequency channels. Modulation **GMSK**.
+- **GSM** = Global System for Mobile Communications (2G). Bands: **850, 900, 1800, 1900 MHz** (Bangladesh: 900/1800). Uses **FDMA + TDMA**: 200 kHz channels each divided into **8 time slots**; 124 frequency channels (GSM-900). Modulation **GMSK**. Data about 9.6 kbps (circuit-switched).
 - Features: international roaming, clear voice, SIM-based security (authentication, encryption), SMS. Limits: poor coverage in remote areas, congestion at peak time, slow data, eavesdropping risk. Still used for IoT.
-- Architecture blocks: MS, BSS (BTS + BSC), NSS (MSC, HLR, VLR, AUC, EIR), OSS.
 
-### Generations
+### GPRS (2.5G) — SGSN and GGSN
+**GPRS = General Packet Radio Service.** It adds **packet-switched data** to GSM (always-on, pay per data). Speed ~ 56–114 kbps (theoretical 171.2 kbps). New parts added on top of GSM:
+- **PCU (Packet Control Unit)** at the BSC — sends data traffic to the SGSN instead of the MSC.
+- **SGSN (Serving GPRS Support Node):** the "MSC for data". Packet delivery to/from the mobile in its area, **mobility management** (attach/detach, location tracking), LLC management, **authentication**, charging/billing records.
+- **GGSN (Gateway GPRS Support Node):** the **gateway to external packet networks** (Internet, corporate). Converts GPRS packets to IP (and back), assigns IP addresses, keeps the subscriber's current SGSN address and profile, does charging, works like a router/firewall to the outside.
+- Path: Phone → BTS → BSC (PCU) → **SGSN** → (GPRS backbone) → **GGSN** → Internet.
+- **EDGE** (2.75G, Enhanced Data rates for GSM Evolution) raised data to ~ 384 kbps using 8-PSK.
 
-| Gen | Technology | Main feature |
+### Generations (1G to 5G)
+
+| Gen | Technology | Speed (GfG) | Main feature |
+|---|---|---|---|
+| 0G | Pre-cellular radio | ~2.4 kbps | Vehicle radio phones, no handoff |
+| 1G (1980s) | AMPS (analog, FDMA) | ~2.4 kbps | Analog voice only, no roaming |
+| 2G (1991) | GSM, CDMA (IS-95), TDMA | 9.6–384 kbps | Digital voice, **SMS**, encryption |
+| 2.5G / 2.75G | GPRS / EDGE | up to ~128–384 kbps | Packet data, MMS, WAP |
+| 3G (≈2001) | UMTS (WCDMA), HSPA, CDMA2000 | hundreds kbps – 2 Mbps (HSPA higher) | Mobile Internet, video calls, GPS |
+| 4G (≈2009) | **LTE (Long Term Evolution)**, LTE-Advanced, WiMAX | 100 Mbps – 1 Gbps | **All-IP**, VoLTE, HD streaming |
+| 5G (2019) | NR (New Radio), sub-6 GHz + mmWave | up to 10–20 Gbps | ~1 ms latency, massive IoT, network slicing |
+
+### 4G and LTE
+**LTE = Long Term Evolution** (3GPP Release 8). It is the main 4G radio technology. **LTE-Advanced (LTE-A, Release 10)** is the "true 4G" (IMT-Advanced) version; **LTE-Advanced Pro** (Release 13, "4.5G") followed.
+
+**Features of 4G networks**
+- **All-IP** network: voice also travels as IP packets (**VoLTE**).
+- High data rate: ~100 Mbps for moving users, up to 1 Gbps for stationary users (IMT-Advanced target).
+- **OFDMA** downlink and **SC-FDMA** uplink (SC-FDMA saves phone battery).
+- **MIMO** antennas (2×2, 4×4, 8×8), **carrier aggregation** (LTE-A joins several bands).
+- Low latency (~ 30–50 ms), fast handoff, global roaming.
+- Flexible bandwidth 1.4, 3, 5, 10, 15, 20 MHz; both **FDD** and **TDD**.
+- Modulation QPSK, 16-QAM, 64-QAM (256-QAM in LTE-A Pro).
+- Better QoS for HD video, gaming, mobile TV.
+
+**LTE radio technology:** OFDMA divides the channel into many narrow (15 kHz) orthogonal sub-carriers; users get **resource blocks** (12 sub-carriers × 0.5 ms). This resists multipath fading and lets the scheduler give each user the best frequencies. The uplink uses **SC-FDMA** to keep peak power low. MIMO sends several data streams in parallel.
+
+**LTE network elements (EPS = E-UTRAN + EPC)**
+
+| Element | Role |
+|---|---|
+| **UE** (User Equipment) | Phone with USIM |
+| **eNodeB** (E-UTRAN Node B) | Base station; radio control, scheduling, handoff (no separate BSC/RNC in LTE) |
+| **MME** (Mobility Management Entity) | Control plane: attach, authentication, tracking, paging, bearer setup |
+| **S-GW** (Serving Gateway) | Routes user data; mobility anchor between eNodeBs |
+| **P-GW / PDN-GW** (Packet Data Network Gateway) | Gateway to Internet; IP address allocation, policy enforcement |
+| **HSS** (Home Subscriber Server) | Subscriber database (like HLR + AUC) |
+| **PCRF** (Policy and Charging Rules Function) | QoS and charging rules |
+| IMS (optional) | Carries VoLTE voice/video calls |
+
+```mermaid
+flowchart LR
+  UE["UE (phone)"] -.->|"radio"| ENB["eNodeB"]
+  ENB --> MME["MME (control)"]
+  ENB --> SGW["S-GW (user data)"]
+  MME --> HSS["HSS"]
+  SGW --> PGW["P-GW"]
+  PGW --> NET["Internet"]
+```
+
+### GSM vs LTE (GfG)
+
+| Aspect | GSM | LTE |
 |---|---|---|
-| 1G | AMPS | Analog voice |
-| 2G | GSM, CDMA | Digital voice, SMS |
-| 2.5G | GPRS (General Packet Radio Service) | Packet data |
-| 3G | UMTS, HSPA | Mobile Internet, video calls |
-| 4G | **LTE (Long Term Evolution)**, LTE-Advanced | All-IP, high speed |
-| 5G | NR (New Radio) | Very high speed, very low delay |
-
-**GSM vs LTE (GfG):** GSM = 2G/3G, voice + data, FDMA/TDMA, modulation GMSK, slow data, MIMO 2×2. LTE = 4G, high-speed data (about 100 Mbps down and 50 Mbps up), access by **OFDMA (downlink) and SC-FDMA (uplink)**, modulation QPSK/16-QAM/64-QAM, MIMO 4×4 or 8×8. LTE core (EPC): eNodeB, MME (mobility management), S-GW/P-GW (user data).
+| Purpose | Voice + basic data | High-speed data |
+| Generation | 2G (with 3G evolution) | 4G |
+| Access | FDMA + TDMA | OFDMA (down) + SC-FDMA (up) |
+| Bands | 900 / 1800 MHz | Bands 1–25, 33–41 (FDD/TDD) |
+| Modulation | GMSK | QPSK, 16-QAM, 64-QAM |
+| Channel numbers | ARFCN | EARFCN |
+| MIMO | 2×2 | 4×4 and 8×8 |
+| Speed | Slow | ~100 Mbps down / 50 Mbps up |
+| Channels | Physical, logical | Physical, logical, transport |
 
 ### 5G
-- Peak speed up to **20 Gbps**, average above 100 Mbps (4G max about 1 Gbps). Uses OFDM, **C-RAN** (cloud RAN) and a **software-based, cloud-built core**.
-- Core functions (service-based architecture): **UDM/UDR** (user data), **AUSF** (authentication), **PCF** (policy), **NRF** (function directory), **NSSF** (network slicing), **NWDAF** (analytics).
-- Supports IoT, voice and non-voice services. 5G first launched commercially in 2019 (South Korea, USA).
-- Downsides: higher cost, more towers (short-range mmWave), battery drain, limited coverage at first.
+- Peak speed up to **20 Gbps** (ITU target; GfG also quotes 10 Gbps ideal), average above 100 Mbps; **10–30× faster than 4G**; latency **~1 ms** (4G ~50 ms).
+- Uses OFDM, sub-6 GHz and **mmWave** bands, **massive MIMO**, beamforming, **C-RAN** (cloud RAN) and a **software-based, cloud-built core**.
+- Three service types: **eMBB** (enhanced mobile broadband), **URLLC** (ultra-reliable low-latency), **mMTC** (massive machine-type / IoT).
+- **Network slicing:** many virtual networks on one physical network for different needs.
+- Core functions (service-based architecture): **AMF** (access and mobility), **SMF** (session), **UPF** (user plane), **UDM/UDR** (user data), **AUSF** (authentication), **PCF** (policy), **NRF** (function directory), **NSSF** (network slicing), **NWDAF** (analytics).
+- Supports IoT, voice and non-voice services. **5G first launched commercially in April 2019 in South Korea (and the USA, Verizon) (verify exact day: 3 April 2019).**
+- **Disadvantages:** high cost (spectrum + equipment), much **more infrastructure** (mmWave is short range and blocked by walls, so many small cells), **battery drain** in phones, limited early coverage, upload speeds lag, security/privacy concerns, older phones incompatible.
+
+| Point (GfG) | 4G | 5G |
+|---|---|---|
+| Download peak | ~1 Gbps | ~2.5 Gbps+ (target 20) |
+| Upload | ~500 Mbps | ~1.25 Gbps |
+| Latency | ~50 ms | ~1 ms |
+| Access | OFDMA | OFDM, BDMA, cognitive radio |
+| Uses | Mobile TV, HD video | Remote surgery, self-driving cars, smart city, IoT |
 
 ### Handoff (handover)
 **Handoff** = moving an ongoing call or data session from one base station to another as the user moves. The MSC notices signal strength falling in the old cell and rising in the new one, then moves the call to a new channel.
+
+**How it works**
+1. The phone and the BTS measure signal strength/quality continuously.
+2. Signal drops below a **handoff threshold** (a little above the minimum usable level).
+3. The phone reports neighbour-cell measurements (mobile-assisted handoff).
+4. The BSC/MSC picks the best neighbour with a free channel.
+5. The new channel is set up and the call is switched; the old one is released.
+
 - **Hard handoff:** *break before make* – the old link is dropped, then the new one is made. Cheaper, one channel, used in TDM/FDM (GSM). Small possible delay.
 - **Soft handoff:** *make before break* – the phone is linked to two or more base stations at once. Better quality and lower delay but costs more; works only in **CDMA**-type networks, **not GSM or LTE**.
 - **Delayed handoff:** no base station is free to accept the call, so it continues until the signal is too weak (may drop).
-- **Mobile-assisted handoff:** the phone helps choose a better cell (GSM/TDMA).
+- **Mobile-assisted handoff (MAHO):** the phone helps choose a better cell (GSM/TDMA).
+- Priority: handoff calls get **guard channels** because dropping an ongoing call is worse than blocking a new one.
 
 ### Other terms
-- **Call drop:** a call cut off midway. Causes: weak signal, congestion, failed handoff, interference, poor coverage.
-- **Call setup success rate:** successful calls ÷ all call attempts.
-- **Group SMS:** one message to many receivers. Mobile phones use radio (microwave) as the medium.
+- **Call drop:** a call cut off midway before either party hangs up. **Causes:** weak signal / coverage holes, network congestion (no free channel), **failed handoff**, interference, poor tower placement or tower faults, fast movement, building penetration loss, phone or SIM problems, power failure at BTS.
+- **Call Setup Success Rate (CSSR):** successful calls ÷ all call attempts (a key QoS measure). **Call Drop Rate** = dropped calls ÷ established calls.
+- **Group SMS:** one message to many receivers → a **multicast / point-to-multipoint** service.
+- Mobile phones use **radio waves (microwave band, via air)** as the medium.
+- **IMEI** = phone identity (15 digits); **IMSI** = subscriber identity in the SIM.
 - **VSAT:** small satellite dish terminal (see Satellite topic).
 
 ```mermaid
@@ -5322,7 +5864,39 @@ flowchart LR
 ```
 The phone talks by radio to the nearest tower. The core network then connects the call or data to the wider world.
 
-*Source (GfG): cellular-networks, gsm-in-wireless-communication, difference-between-gsm-and-lte, handoff-in-cellular-telecommunications, 5g-network-architecture — https://www.geeksforgeeks.org/cellular-networks/*
+### Common exam traps & quick MCQ facts
+- LTE = **Long Term Evolution**; GPRS = **General Packet Radio Service**; GSM = **Global System for Mobile communications**.
+- GSM = FDMA + TDMA, 200 kHz, 8 slots, GMSK.
+- LTE = OFDMA down + SC-FDMA up; base station = **eNodeB**; 5G base station = **gNodeB**.
+- Soft handoff = **CDMA**, connected to two base stations at once.
+- 1G analog; 2G first digital + SMS; 4G first **all-IP**.
+- SGSN = serving node (mobility); GGSN = gateway to Internet.
+- HLR = permanent subscriber data; VLR = temporary visitor data.
+- 5G latency ~1 ms; 4G ~50 ms.
+- 5G first commercial: **2019, South Korea / USA**.
+- Hexagon cells; reuse ratio √(3N).
+- CSSR = successful calls / total attempts.
+- LTE-Advanced = Release 10 ("true 4G").
+- "False about 4G/5G" options often say 5G has higher latency, or 4G is all-analog — both false.
+
+### How to answer the previous questions
+- **"Ratio of successful calls to all attempts"** → Call Setup Success Rate.
+- **"Full form of LTE / GPRS"** → Long Term Evolution / General Packet Radio Service.
+- **"False statement about 4G and 5G"** → find the one that reverses facts (5G slower, higher latency, 4G not IP etc.).
+- **"Group SMS is"** → multicast (one-to-many) service.
+- **"Call with two base stations at the same time"** → soft handoff.
+- **"Medium used by mobile phones"** → radio/microwave waves through air.
+- **"Basic structure of a mobile cellular system with figure"** → ASCII block diagram + parts list + frequency reuse.
+- **"Features of 4G"** → the 4G features list.
+- **"When and where did 5G first launch?" (Bangla)** → April 2019, South Korea (and USA).
+- **"What is call drop; causes"** → definition + causes list.
+- **"What is LTE; advanced version name"** → LTE definition + LTE-Advanced / LTE-Advanced Pro.
+- **"5G disadvantages"** → cost, battery drain, infrastructure (small cells), coverage, compatibility.
+- **"List LTE network elements"** → UE, eNodeB, MME, S-GW, P-GW, HSS, PCRF.
+- **"How handoff works"** → 5-step process + hard/soft/delayed/MAHO.
+- **"Function of GGSN and SGSN; LTE radio technology"** → GPRS section + OFDMA/SC-FDMA/MIMO paragraph.
+
+*Source (GfG): cellular-networks, gsm-in-wireless-communication, difference-between-gsm-and-lte, handoff-in-cellular-telecommunications, 5g-network-architecture, generations-of-wireless-communication, gprs-architecture-in-wireless-communication, difference-between-4g-and-5g — https://www.geeksforgeeks.org/cellular-networks/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-gsm-and-lte/ ; https://www.geeksforgeeks.org/computer-networks/generations-of-wireless-communication/ ; https://www.geeksforgeeks.org/computer-networks/gprs-architecture-in-wireless-communication/ ; https://www.geeksforgeeks.org/difference-between-4g-and-5g/*
 
 **Previous MCQ questions:**
 - **The ration of number of successful calls to the number of all call attempts is known as:** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*
