@@ -5718,26 +5718,177 @@ Move n−1 disks aside, move the biggest disk, then bring the n−1 disks back o
 
 **Why it may come:** radix sort is asked already and it uses counting sort inside. Linear-time non-comparison sorts are a natural next question.
 
-### Counting sort
-- A **non-comparison** sort for integers in a **small range**. It counts how many times each value appears.
-- **Steps:**
-  1. Make a `count[]` array of size `max+1`, all zeros.
-  2. Count each value: `count[A[i]]++`.
-  3. Make **prefix sums** (`count[i] += count[i−1]`). Each entry now says "how many items are ≤ i".
-  4. Go through the input from **right to left**; put `A[i]` at `output[count[A[i]] − 1]` and decrease the count. (Right-to-left plus prefix sums makes it **stable**.)
-- **Example:** `[2, 5, 3, 0, 2, 3, 0, 3]` → counts `[2,0,2,3,0,1]` → prefix sums `[2,2,4,7,7,8]` → sorted `[0,0,2,2,3,3,3,5]`.
+### Background — why "non-comparison" sorts exist
+- Bubble, insertion, merge, quick, heap sort all **compare two items** (`a < b?`). Any comparison sort needs at least **Ω(n log n)** comparisons in the worst case (decision-tree lower bound) (not from GfG).
+- **Counting, radix and bucket sort** never compare items directly. They use the **value itself** (as an index or to choose a bucket), so they can run in **linear time** — but only for special kinds of input.
+- Analogy (not from GfG): a teacher sorting exam papers by marks 0–10 puts each paper in the pile labelled with its mark, then collects piles 0, 1, 2 … — no paper is ever compared with another.
+
+---
+
+### Part A — Counting sort
+
+#### Definition (GfG)
+- "Counting Sort is a **non-comparison-based** sorting algorithm." It works best when the **range of values (M) is small** compared with (or about equal to) the number of items (N).
+- It **counts** how many times each value appears, then uses those counts to place every item directly at its final position.
+
+#### Steps (GfG)
+1. Make a `count[]` array of size `max+1`, all zeros.
+2. Count each value: `count[A[i]]++`.
+3. Make **prefix sums** (`count[i] += count[i−1]`). Each entry now says "how many items are ≤ i" — i.e. the **last position** (1-based) of value i in the output.
+4. Go through the input from **right to left**; put `A[i]` at `output[count[A[i]] − 1]` and decrease the count. (Right-to-left plus prefix sums makes it **stable**.)
+- GfG: "We compute prefix sums to achieve **stability** in the algorithm" — equal values keep their original relative order.
+
+#### Worked example 1 (GfG): `[2, 5, 3, 0, 2, 3, 0, 3]`
+| Index (value) | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| count | 2 | 0 | 2 | 3 | 0 | 1 |
+| prefix sum | 2 | 2 | 4 | 7 | 7 | 8 |
+
+Backward placement (my trace of GfG's step 3):
+| i | A[i] | count[A[i]] before | output index | count after |
+|---|---|---|---|---|
+| 7 | 3 | 7 | 6 | 6 |
+| 6 | 0 | 2 | 1 | 1 |
+| 5 | 3 | 6 | 5 | 5 |
+| 4 | 2 | 4 | 3 | 3 |
+| 3 | 0 | 1 | 0 | 0 |
+| 2 | 3 | 5 | 4 | 4 |
+| 1 | 5 | 8 | 7 | 7 |
+| 0 | 2 | 3 | 2 | 2 |
+- Output: **`[0, 0, 2, 2, 3, 3, 3, 5]`**.
+- The last `3` of the input (index 7) went to the last `3` slot (index 6) → order of equal keys preserved → stable.
+
+#### Worked example 2 (my working): `[4, 2, 2, 8, 3, 3, 1]`, max = 8
+| value | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| count | 0 | 1 | 2 | 2 | 1 | 0 | 0 | 0 | 1 |
+| prefix | 0 | 1 | 3 | 5 | 6 | 6 | 6 | 6 | 7 |
+- Output `[1, 2, 2, 3, 3, 4, 8]`. Count array size = 9 for only 7 items — fine; but with one value 1,000,000 the array would be huge (the main weakness).
+
+#### Code (GfG, Python) with notes
+```python
+def count_sort(arr):
+    if not arr:
+        return []
+    n = len(arr)
+    maxval = max(arr)
+    cntArr = [0] * (maxval + 1)          # step 1: count array of size max+1
+
+    for v in arr:                        # step 2: frequencies
+        cntArr[v] += 1
+
+    for i in range(1, maxval + 1):       # step 3: prefix sums
+        cntArr[i] += cntArr[i - 1]
+
+    ans = [0] * n
+    for i in range(n - 1, -1, -1):       # step 4: right to left (stability)
+        v = arr[i]
+        ans[cntArr[v] - 1] = v
+        cntArr[v] -= 1
+    return ans
+
+print(count_sort([2, 5, 3, 0, 2, 3, 0, 3]))   # [0, 0, 2, 2, 3, 3, 3, 5]
+```
+- Simple (unstable) variant (not from GfG): after counting, just write value i `count[i]` times. Works for plain integers but cannot carry satellite data (records) stably — so radix sort needs the prefix-sum version.
+
+#### Complexity (GfG)
 - Time **O(N + M)** (N = items, M = range), space O(N + M). **Stable, not in-place.**
-- Good when the range M is about the same as N. Bad when M is huge, and it cannot sort decimals.
-- Uses: grades, dates, subroutine of **radix sort**, bucket sort.
+- Same time in best, average and worst case — it does not depend on the input order (not from GfG).
 
-### Bucket sort
+#### Advantages / disadvantages (GfG)
+- Good when the range M is about the same as N — then it is **faster than all comparison sorts**; stable.
+- Bad when M is huge; it **cannot sort decimals** (values must be usable as indices); not in-place (extra arrays).
+- Negative numbers need an offset: index = value − min (not from GfG).
+
+#### Uses (GfG)
+Sorting grades, dates, events in a small range; subroutine of **radix sort**; idea behind bucket sort.
+
+---
+
+### Part B — Bucket sort
+
+#### Definition (GfG)
+- "Bucket sort is a sorting technique that involves **dividing elements into various groups, or buckets**." Items are spread **uniformly** into buckets, each bucket is sorted separately, then buckets are joined.
 - Spread items into **buckets** by value range, sort each bucket (often insertion sort), join the buckets.
-- Time O(n + k) best/average, **O(n²) worst** (all items fall in one bucket). Space O(n). Stable.
 
+#### Steps (GfG, for numbers in [0, 1))
+1. Create **n empty buckets**.
+2. Put each `arr[i]` into bucket `⌊n × arr[i]⌋`.
+3. Sort each bucket with **insertion sort**.
+4. Concatenate buckets 0, 1, 2 … in order.
+
+#### Worked example (GfG input, bucket contents my working)
+Input `[0.78, 0.17, 0.39, 0.26, 0.72, 0.94, 0.21, 0.12, 0.23, 0.68]`, n = 10 (e.g. 0.23 × 10 = 2.3 → bucket 2).
+| Bucket | Items put in | After insertion sort |
+|---|---|---|
+| 1 | 0.17, 0.12 | 0.12, 0.17 |
+| 2 | 0.26, 0.21, 0.23 | 0.21, 0.23, 0.26 |
+| 3 | 0.39 | 0.39 |
+| 6 | 0.68 | 0.68 |
+| 7 | 0.78, 0.72 | 0.72, 0.78 |
+| 9 | 0.94 | 0.94 |
+| others | empty | – |
+- Result: **`[0.12, 0.17, 0.21, 0.23, 0.26, 0.39, 0.68, 0.72, 0.78, 0.94]`**.
+
+#### Code (GfG, Python)
+```python
+def insertion_sort(bucket):
+    for i in range(1, len(bucket)):
+        key = bucket[i]
+        j = i - 1
+        while j >= 0 and bucket[j] > key:
+            bucket[j + 1] = bucket[j]
+            j -= 1
+        bucket[j + 1] = key
+
+def bucket_sort(arr):
+    n = len(arr)
+    buckets = [[] for _ in range(n)]     # n empty buckets
+    for num in arr:
+        bi = int(n * num)                # bucket index
+        buckets[bi].append(num)
+    for bucket in buckets:
+        insertion_sort(bucket)           # sort each bucket
+    index = 0
+    for bucket in buckets:               # join buckets in order
+        for num in bucket:
+            arr[index] = num
+            index += 1
+```
+
+#### Complexity (GfG)
+| Case | Time | When |
+|---|---|---|
+| Best | O(n + k) | items spread evenly |
+| Average | O(n + k) | uniform data |
+| **Worst** | **O(n²)** | all items fall into **one** bucket → insertion sort on everything |
+| Auxiliary space | O(n + k) | the buckets |
+- **Stable** because insertion sort is stable (GfG).
+
+#### Advantages / disadvantages (GfG)
+- Good: linear time on **uniformly distributed** data; stable; natural for floats in [0, 1).
+- Bad: O(n²) worst case; extra space for buckets; performance depends heavily on the data distribution.
+
+---
+
+### Counting vs Radix vs Bucket (comparison)
 | | Counting | Radix | Bucket |
 |---|---|---|---|
 | Time | O(n+k) | O(d(n+b)) | O(n+k), worst O(n²) |
 | Works on | Small-range integers | Fixed-length keys | Uniform data |
+| Idea | count each value | sort digit by digit (LSD first) using counting sort | split into value ranges |
+| Stable | Yes | Yes | Yes (with insertion sort) |
+| In-place | No | No | No |
+| Extra space | O(n + k) | O(n + b) | O(n + k) |
+| Worst case | O(n + k) | O(d(n + b)) | O(n²) |
+(k = range or number of buckets, d = digits, b = base; extra rows not from GfG)
+
+### Linear sorts vs comparison sorts (not from GfG)
+| Point | Comparison sorts (merge, quick, heap) | Non-comparison (counting, radix, bucket) |
+|---|---|---|
+| Lower bound | Ω(n log n) | can be O(n) |
+| Data types | anything comparable | integers / fixed keys / uniform reals |
+| Memory | can be in-place (quick, heap) | need extra arrays |
 
 ```mermaid
 flowchart LR
@@ -5748,33 +5899,203 @@ flowchart LR
 ```
 Counting sort never compares two items. It uses the value as an index.
 
-*Source (GfG): counting-sort, analysis-of-different-sorting-techniques (for bucket sort) — https://www.geeksforgeeks.org/dsa/counting-sort/*
+```mermaid
+flowchart LR
+  I["Input in [0, 1)"] --> S["Scatter: bucket = floor(n * x)"]
+  S --> T["Insertion sort each bucket"]
+  T --> G["Gather buckets in order"]
+```
+Bucket sort = scatter, sort, gather.
+
+### Common exam traps & quick MCQ facts
+- Counting sort time = **O(n + k)**; space = **O(n + k)**.
+- Counting sort is **stable** but **not in-place**; it is **not** a comparison sort.
+- Prefix sums + **right-to-left** placement give stability.
+- Counting sort cannot directly sort **decimals**; inefficient when range k ≫ n.
+- **Radix sort uses counting sort** as a stable subroutine for each digit.
+- Bucket sort worst case = **O(n²)** (everything in one bucket); average O(n + k).
+- Bucket sort usually uses **insertion sort** inside each bucket.
+- Bucket sort suits **uniformly distributed floating-point numbers in [0, 1)**.
+- Comparison-sort lower bound **Ω(n log n)** does not apply to these sorts.
+- Count array size = **max + 1** (for values from 0).
+
+### How to answer the previous questions
+- No question has been asked by name yet. Likely patterns:
+- **"Sort this array using counting sort, show the count array"** → follow worked example 1: count, prefix sums, right-to-left placement table.
+- **"Which sorting algorithm runs in linear time / is non-comparison?"** → counting, radix, bucket; give their complexities.
+- **"Which sort is used inside radix sort?"** → counting sort (because it is stable).
+- **"Worst case of bucket sort and why?"** → O(n²) when all items land in one bucket.
+- **"Is counting sort stable / in-place?"** → stable yes, in-place no.
+
+*Source (GfG): counting-sort, bucket-sort-2, analysis-of-different-sorting-techniques (for bucket sort) — https://www.geeksforgeeks.org/dsa/counting-sort/, https://www.geeksforgeeks.org/dsa/bucket-sort-2/. The Ω(n log n) lower-bound remarks, worked example 2, the backward-placement and bucket-content tables (traces of GfG examples), the unstable variant and negative-number offset are (not from GfG).*
 
 ## Jump Search & Interpolation Search (0, 0)
 
 **Why it may come:** many searching questions are asked (linear vs binary). Jump and interpolation search are the usual "other searching algorithms" for sorted arrays.
 
-### Jump search
-- Works on a **sorted** array. **Jump ahead in fixed steps** of size `m`, then do a **linear search** in the last block.
-- **Best step size: `m = √n`.** Worst comparisons = `n/m + m − 1`, smallest when `m = √n`.
-- Steps: jump `0, m, 2m …` until `arr[km] ≥ x` (or the end). Go back one block and scan linearly.
-- Example: `[0,1,1,2,3,5,8,13,21,34,55,89,144,233,377,610]`, find 55, step 4: jump 0→4→8→12 (144 > 55) → scan from index 8 → found at **index 10**.
+### Big picture
+- Linear search looks at **every** item → O(n). Binary search jumps to the **middle** every time → O(log n).
+- Jump search and interpolation search are two "in-between / smarter" ideas for a **sorted** array:
+  - **Jump search** — skip ahead in **fixed-size blocks**, then scan one block.
+  - **Interpolation search** — **guess** the position from the value, like opening a dictionary near "W" for the word "water".
+
+---
+
+### Part A — Jump search
+
+#### Definition (GfG)
+- Works on a **sorted** array. It "checks fewer elements (than linear search) by **jumping ahead by fixed steps** or skipping some elements."
+- It probes `arr[0], arr[m], arr[2m], …, arr[km]` (m = block size). When `arr[km] ≥ x`, the target must be in the previous block → do a **linear search** in that block.
+
+#### Steps (GfG)
+1. Step size `m = √n`.
+2. Jump `0, m, 2m …` while the value at the end of the current block is **less than** x (or the end is reached).
+3. Go back one block and do a **linear search** inside it.
+4. Return the index if found, else −1.
+
+#### Optimal block size (GfG derivation)
+- Worst case: `n/m` jumps + `m − 1` linear comparisons → total `f(m) = n/m + m − 1`.
+- Minimise: `f'(m) = −n/m² + 1 = 0` → **m = √n**.
+- Then worst comparisons = `√n + √n − 1 = 2√n − 1` → **O(√n)**.
+
+#### Worked example 1 (GfG)
+`[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610]`, n = 16, find **55**, step 4:
+1. Check index 0 (0) < 55 → jump to 4.
+2. Index 4 (3) < 55 → jump to 8.
+3. Index 8 (21) < 55 → jump to 12.
+4. Index 12 (144) > 55 → go back to index 8.
+5. Linear search 8 → 9 → **10** (55) → found at **index 10**.
+
+#### Worked example 2 (my working) — numbers of comparisons
+| n | best step √n | worst comparisons ≈ 2√n − 1 | binary search ≈ log₂ n |
+|---|---|---|---|
+| 16 | 4 | 7 | 4 |
+| 100 | 10 | 19 | 7 |
+| 10,000 | 100 | 199 | 14 |
+| 1,000,000 | 1000 | 1999 | 20 |
+- So jump search beats linear search a lot, but binary search is still faster.
+
+#### Code (GfG, Python)
+```python
+import math
+
+def jumpSearch(arr, x, n):
+    step = math.sqrt(n)                          # block size sqrt(n)
+    prev = 0
+    while arr[int(min(step, n) - 1)] < x:        # jump block by block
+        prev = step
+        step += math.sqrt(n)
+        if prev >= n:
+            return -1                            # passed the end
+    while arr[int(prev)] < x:                    # linear search in the block
+        prev += 1
+        if prev == min(step, n):
+            return -1
+    if arr[int(prev)] == x:
+        return prev
+    return -1
+```
+- For worked example 1 it returns **10**.
+
+#### Complexity and points (GfG)
 - Time **O(√n)**, space O(1). Order of speed: **linear < jump < binary**.
-- Good when going backward is costly (only one back-step needed).
+- Works **only on sorted arrays**; optimal block size **√n**.
+- Advantage: needs to **go backward only once** (one back-step), unlike binary search which jumps back and forth → good when going backward / random jumps are costly (e.g. data on tape or a linked structure) (GfG + example not from GfG).
+- Simpler than binary/ternary search.
 
-### Interpolation search
-- For **sorted, uniformly spread** data. It **guesses** where the target lies, like looking up a name in a phone book.
-- **Position formula:** `pos = lo + [(x − arr[lo]) × (hi − lo)] / (arr[hi] − arr[lo])`. If x is near `arr[hi]`, pos is near `hi`.
-- Steps: compute pos; if `arr[pos] == x` done; if `x < arr[pos]` search left; else right; repeat.
-- Time: **average O(log log n)**, **worst O(n)** (skewed data). Space O(1).
-- Better than binary search only when values are **uniformly distributed**.
+---
 
-| Search | Needs sorted? | Time |
+### Part B — Interpolation search
+
+#### Definition (GfG)
+- An improvement over binary search for **sorted, uniformly distributed** arrays.
+- Instead of always checking the middle, it **estimates** where the target lies from its value — like looking up a name in a phone book or a word in a dictionary.
+
+#### Position formula (GfG)
+`pos = lo + [(x − arr[lo]) × (hi − lo)] / (arr[hi] − arr[lo])`
+| Symbol | Meaning |
+|---|---|
+| lo, hi | current left and right indices |
+| arr[lo], arr[hi] | values at the ends |
+| x | target value |
+| pos | estimated (probe) index |
+- GfG: the formula gives a **higher pos** when x is closer to `arr[hi]` and a **smaller pos** when x is closer to `arr[lo]`.
+- If x is near `arr[hi]`, pos is near `hi`.
+
+#### Derivation (GfG) — assume values lie on a straight line `y = m·x + c`
+- `arr[hi] = m·hi + c` … (1), `arr[lo] = m·lo + c` … (2), `x = m·pos + c` … (3).
+- From (1) − (2): slope `m = (arr[hi] − arr[lo]) / (hi − lo)`.
+- From (3) − (2): `x − arr[lo] = m·(pos − lo)` → `pos = lo + (x − arr[lo]) / m` → the formula above.
+
+#### Steps (GfG)
+1. Compute pos with the formula (only while `lo ≤ hi` and `arr[lo] ≤ x ≤ arr[hi]`).
+2. If `arr[pos] == x` → found.
+3. If `x < arr[pos]` → search left part (`hi = pos − 1`); else right part (`lo = pos + 1`).
+4. Repeat until found or the sub-array is empty.
+
+#### Worked example 1 (GfG array, my calculation)
+`[10, 12, 13, 16, 18, 19, 20, 21, 22, 23, 24, 33, 35, 42, 47]`, find **18**:
+- Probe 1: lo = 0, hi = 14 → pos = 0 + (18 − 10)(14 − 0)/(47 − 10) = 112/37 = 3.03 → **3**. arr[3] = 16 < 18 → lo = 4.
+- Probe 2: lo = 4, hi = 14 → pos = 4 + (18 − 18)(10)/(47 − 18) = **4**. arr[4] = 18 → **found at index 4** (GfG answer).
+
+#### Worked example 2 — perfectly uniform data (my working)
+`[10, 20, 30, 40, 50, 60, 70, 80, 90, 100]`, find **70**:
+- pos = 0 + (70 − 10)(9 − 0)/(100 − 10) = 540/90 = **6** → arr[6] = 70 → found in **one probe** (binary search needs 3–4).
+
+#### Worked example 3 — why the worst case is O(n) (my working)
+`[1, 2, 3, 4, 5, 6, 7, 8, 9, 1000]`, find **9**:
+- pos = 0 + (9 − 1)(9)/(999) = 0.07 → 0 → arr[0] = 1 < 9 → lo = 1.
+- pos = 1 + (9 − 2)(8)/(998) ≈ 1 → lo = 2 … each probe moves only **one step** → about n probes → **O(n)**.
+- The one huge value (1000) breaks the "uniform" assumption.
+
+#### Code (C, my code from the GfG formula)
+```c
+int interpolationSearch(int arr[], int n, int x) {
+    int lo = 0, hi = n - 1;
+    while (lo <= hi && x >= arr[lo] && x <= arr[hi]) {
+        if (arr[hi] == arr[lo])                      // avoid divide by zero
+            return (arr[lo] == x) ? lo : -1;
+        int pos = lo + ((long)(x - arr[lo]) * (hi - lo)) / (arr[hi] - arr[lo]);
+        if (arr[pos] == x) return pos;               // found
+        if (arr[pos] < x) lo = pos + 1;              // go right
+        else hi = pos - 1;                           // go left
+    }
+    return -1;                                       // not present
+}
+```
+- For worked example 1 it returns **4**. Multiply **before** dividing, otherwise integer division can make the fraction 0.
+
+#### Complexity (GfG)
+| Case | Time |
+|---|---|
+| Best / average (uniform data) | **O(log₂(log₂ n))** |
+| Worst (skewed data) | **O(n)** |
+| Auxiliary space | O(1) (iterative) |
+
+#### Interpolation vs binary search (GfG)
+| Aspect | Interpolation | Binary |
 |---|---|---|
-| Linear | No | O(n) |
-| Jump | Yes | O(√n) |
-| Binary | Yes | O(log n) |
-| Interpolation | Yes (uniform) | O(log log n) avg, O(n) worst |
+| Next probe | value-based estimate | always the middle |
+| Best on | uniformly distributed data | any sorted array |
+| Average | O(log log n) | O(log n) |
+| Worst case | **O(n)** | **O(log n)** |
+| Applicability | only uniform data | universal |
+| Complexity of code | more (formula, overflow, divide-by-zero) | simple |
+
+#### Advantages / disadvantages (GfG)
+- Advantages: faster than binary search on average for uniform data; mimics how humans search.
+- Disadvantages: very poor worst case on non-uniform data; assumes uniform distribution; more complex than binary search.
+
+---
+
+### All four searches compared
+| Search | Needs sorted? | Time | Space | Probe rule |
+|---|---|---|---|---|
+| Linear | No | O(n) | O(1) | next item |
+| Jump | Yes | O(√n) | O(1) | every √n-th item, then scan |
+| Binary | Yes | O(log n) | O(1) iterative | middle |
+| Interpolation | Yes (uniform) | O(log log n) avg, O(n) worst | O(1) | value-based estimate |
+| Exponential (not from GfG) | Yes | O(log n) | O(1) | 1, 2, 4, 8 … then binary |
 
 ```mermaid
 flowchart TD
@@ -5784,28 +6105,199 @@ flowchart TD
 ```
 All three use the sorted order to skip items. They differ in how they choose the next probe.
 
-*Source (GfG): jump-search, interpolation-search — https://www.geeksforgeeks.org/dsa/jump-search/*
+### Common exam traps & quick MCQ facts
+- Jump search optimal block size = **√n**; time **O(√n)**.
+- Worst comparisons in jump search = **n/m + m − 1** (= 2√n − 1 at m = √n).
+- Performance order: **linear < jump < binary**.
+- Jump search goes **backward only once**.
+- Interpolation search average = **O(log log n)**, worst = **O(n)**.
+- Interpolation search needs **sorted + uniformly distributed** data.
+- Interpolation formula: `pos = lo + (x − arr[lo])(hi − lo)/(arr[hi] − arr[lo])`.
+- Binary search always probes the **middle**; interpolation probes a **calculated** position.
+- All of linear, jump, binary, interpolation use **O(1)** extra space (iterative).
+- Only **linear search** works on unsorted data.
+- For n = 16, jump step = 4; for n = 100, step = 10.
+
+### How to answer the previous questions
+- The paper's searching questions are mostly linear vs binary; possible patterns here:
+- **"Name searching algorithms for a sorted array / compare them"** → use the 4-row comparison table (linear, jump, binary, interpolation) with times.
+- **"What is the optimal jump size and why?"** → minimise n/m + m − 1 → m = √n → O(√n).
+- **"Find x using jump / interpolation search"** → show each probe as in worked example 1 of each part.
+- **"When is interpolation search better (or worse) than binary search?"** → better on uniform data (O(log log n)); worse on skewed data (O(n)) — show example 3.
+
+*Source (GfG): jump-search, interpolation-search — https://www.geeksforgeeks.org/dsa/jump-search/, https://www.geeksforgeeks.org/dsa/interpolation-search/. The comparisons table for n, interpolation worked examples 2–3 and the probe calculation of example 1, the C code, exponential-search row and tape/linked-structure remark are (not from GfG).*
 
 ## String Matching (Naive & KMP) (0, 0)
 
 **Why it may come:** "string" is one of the common algorithm families. KMP is the standard pattern-matching algorithm after searching topics.
 
 ### Problem
-Find all positions where a **pattern** occurs inside a **text**. Example: text `abcab`, pattern `ab` → indices 0 and 3.
+- Find all positions where a **pattern** (length m) occurs inside a **text** (length n), n ≥ m.
+- Example (GfG): text `abcab`, pattern `ab` → indices **0 and 3**. Text `geeksforgeeks`, pattern `geeks` → **0 and 8**.
+- Real life: Ctrl+F in an editor, `grep`, searching a gene in DNA, spam word filters.
 
-### Naive method
-Slide the pattern over the text and compare at every position. Worst case **O(n·m)** (e.g. text `AAAAAAAB`, pattern `AAAAB`).
+### Key terms
+| Term | Meaning | Example (`"abcab"`) |
+|---|---|---|
+| Prefix | starting part | a, ab, abc … |
+| Suffix | ending part | b, ab, cab … |
+| **Proper** prefix/suffix | not the whole string | "abca" is proper, "abcab" is not |
+| Window / shift | the text position where the pattern is currently placed | shift 0, 1, 2 … n−m |
 
-### KMP (Knuth–Morris–Pratt)
+---
+
+### Part A — Naive method
+
+#### Idea (GfG)
+- Slide the pattern over the text **one position at a time**. At each position compare the pattern characters one by one; on a full match store the index; then move to the next position.
+
+#### Code (GfG, C++)
+```cpp
+vector<int> search(const string &pat, const string &txt) {
+    int m = pat.length(), n = txt.length();
+    vector<int> ans;
+    for (int i = 0; i <= n - m; i++) {          // every possible shift
+        int j;
+        for (j = 0; j < m; j++)
+            if (txt[i + j] != pat[j]) break;    // stop at first mismatch
+        if (j == m) ans.push_back(i);           // whole pattern matched
+    }
+    return ans;
+}
+```
+- `search("aaba", "aabaacaadaabaaba")` → **[0, 9, 12]** (GfG).
+
+#### Complexity (GfG)
+| Case | Time | Example |
+|---|---|---|
+| **Best** | **O(n)** | first character of pattern never matches: text `AABCCAADDEE`, pattern `FAA` |
+| **Worst** | **O(m × (n − m + 1))** ≈ O(n·m) | all same: text `AAAAAAAAAAAAAAAAAA`, pattern `AAAAA`; or mismatch only at the end: text `AAAAAAAAAAAAAAB`, pattern `AAAAB` |
+| Space | O(1) | |
+- Worked count (my working): n = 18, m = 5 all `A` → (18 − 5 + 1) × 5 = **70** comparisons.
+
+#### Advantages / disadvantages (GfG)
+- Simple, easy to verify, no extra space, fine for short texts.
+- Slow on repetitive text; makes **redundant comparisons** — it forgets what it already matched.
+
+---
+
+### Part B — KMP (Knuth–Morris–Pratt)
+
+#### Idea
 - After a mismatch, KMP **does not restart** comparing from scratch. It uses what it already matched.
-- **LPS array** (longest proper prefix which is also a suffix) is built from the **pattern** first. `lps[i]` = length of the longest proper prefix of `pat[0..i]` that is also a suffix of it.
-  - Pattern `aabaaac` → LPS `[0, 1, 0, 1, 2, 2, 0]`.
-  - Pattern `AAAA` → `[0, 1, 2, 3]`. Pattern `ABCDE` → `[0, 0, 0, 0, 0]`.
-- **Search:** two pointers `i` (text) and `j` (pattern).
-  - Match → `i++`, `j++`. Full match → record start, set `j = lps[j−1]`.
+- GfG: "when a mismatch occurs after some matches, we already know some characters in the next window", so those comparisons are skipped.
+- The text pointer `i` **never moves backward** → the text is scanned once → **O(n + m)**.
+
+#### LPS array (the preprocessing)
+- **LPS** = **L**ongest **P**roper **P**refix which is also a **S**uffix. Built from the **pattern** only, before searching.
+- `lps[i]` = length of the longest proper prefix of `pat[0..i]` that is also a suffix of it.
+- Meaning: after matching `j` characters and then failing, the first `lps[j−1]` characters of the pattern are **already known to match** — continue from there.
+
+**GfG example — pattern `aabaaac`:**
+| i | prefix pat[0..i] | longest proper prefix = suffix | lps[i] |
+|---|---|---|---|
+| 0 | a | – | 0 |
+| 1 | aa | a | 1 |
+| 2 | aab | – | 0 |
+| 3 | aaba | a | 1 |
+| 4 | aabaa | aa | 2 |
+| 5 | aabaaa | aa | 2 |
+| 6 | aabaaac | – | 0 |
+- LPS **`[0, 1, 0, 1, 2, 2, 0]`**.
+
+More LPS arrays:
+| Pattern | LPS |
+|---|---|
+| `abcdabca` (GfG) | [0, 0, 0, 0, 1, 2, 3, 1] |
+| `AAAA` | [0, 1, 2, 3] |
+| `ABCDE` | [0, 0, 0, 0, 0] |
+| `aaba` | [0, 1, 0, 1] |
+| `ABABCABAB` (my working) | [0, 0, 1, 2, 0, 1, 2, 3, 4] |
+
+**LPS construction algorithm (GfG):**
+1. `lps[0] = 0`, `len = 0` (length of the previous longest prefix-suffix), `i = 1`.
+2. **Match** (`pat[i] == pat[len]`): `len++`, `lps[i] = len`, `i++`.
+3. **Mismatch and len = 0**: `lps[i] = 0`, `i++`.
+4. **Mismatch and len > 0**: `len = lps[len − 1]` and compare again (do **not** move i).
+
+#### Search rules (GfG)
+- Two pointers `i` (text) and `j` (pattern).
+  - Match → `i++`, `j++`. Full match (`j == m`) → record start `i − j`, set `j = lps[j−1]`.
   - Mismatch: if `j > 0`, set `j = lps[j−1]` (do **not** move `i` back); else `i++`.
-- Time **O(n + m)**, space **O(m)** for the LPS array.
-- Uses: text-editor search, plagiarism check, DNA matching, spam detection.
+
+#### Worked search trace (GfG input, my step-by-step)
+Text `aabaacaadaabaaba` (indices 0–15), pattern `aaba`, LPS `[0, 1, 0, 1]`.
+| Step | i, j | What happens |
+|---|---|---|
+| 1 | 0..3 | a a b a all match → j = 4 → **match at 0**; j = lps[3] = 1 |
+| 2 | i = 4, j = 1 | txt[4] = a = pat[1] → i = 5, j = 2 |
+| 3 | i = 5, j = 2 | c ≠ b → j = lps[1] = 1; c ≠ a → j = lps[0] = 0; c ≠ a, j = 0 → i = 6 |
+| 4 | i = 6..8 | a, a match (j = 2); d ≠ b → j = 1 → j = 0 → i = 9 |
+| 5 | i = 9..12 | a a b a match → **match at 9**; j = lps[3] = 1 |
+| 6 | i = 13..15 | a, b, a match with pat[1..3] → **match at 12** (reused the overlapping "a") |
+- Result **[0, 9, 12]**. Notice step 6: KMP found the overlapping match without re-reading txt[12].
+
+#### Code (C, my code following GfG's algorithm)
+```c
+#include <stdio.h>
+#include <string.h>
+
+void computeLPS(char *pat, int m, int *lps) {
+    int len = 0, i = 1;
+    lps[0] = 0;
+    while (i < m) {
+        if (pat[i] == pat[len]) lps[i++] = ++len;   // case 1: extend
+        else if (len != 0) len = lps[len - 1];      // case 3: fall back
+        else lps[i++] = 0;                          // case 2: no prefix
+    }
+}
+
+void KMPSearch(char *pat, char *txt) {
+    int m = strlen(pat), n = strlen(txt), lps[m];
+    computeLPS(pat, m, lps);
+    int i = 0, j = 0;
+    while (i < n) {
+        if (txt[i] == pat[j]) { i++; j++; }
+        if (j == m) {                                // full match
+            printf("Found at index %d\n", i - j);
+            j = lps[j - 1];
+        } else if (i < n && txt[i] != pat[j]) {      // mismatch
+            if (j != 0) j = lps[j - 1];              // text pointer stays
+            else i++;
+        }
+    }
+}
+
+int main() {
+    KMPSearch("aaba", "aabaacaadaabaaba");
+    return 0;
+}
+```
+- Output: `Found at index 0`, `Found at index 9`, `Found at index 12`.
+
+#### Complexity (GfG)
+- LPS construction **O(m)** + search **O(n)** → time **O(n + m)** (worst case too); space **O(m)** for the LPS array.
+
+#### Applications (GfG)
+Text-editor search, plagiarism detection, DNA matching in bioinformatics, spam filtering, search-engine indexing.
+
+---
+
+### Part C — Rabin-Karp (short, GfG)
+- Compares **hash values** instead of characters: hash of the pattern vs hash of the current text window.
+- **Rolling hash**: when the window slides, remove the old first character and add the new last character — O(1) update.
+- Hash: `hash(s) = (s[0]·d^(m−1) + s[1]·d^(m−2) + … + s[m−1]·d⁰) mod q` (d = alphabet size, e.g. 256; q = a prime).
+- Equal hashes but different strings = **spurious hit** → must verify character by character.
+- Time: **average O(n + m)**, **worst O(n·m)** (many collisions); space O(1). Good for **multiple-pattern** search and plagiarism detection.
+
+### Comparison table
+| Algorithm | Preprocessing | Matching time (worst) | Average | Extra space | Key idea |
+|---|---|---|---|---|---|
+| Naive | none | O(n·m) | O(n·m) (often near O(n)) | O(1) | try every shift |
+| **KMP** | O(m) LPS | **O(n)** → total O(n + m) | O(n + m) | O(m) | never move back in text |
+| Rabin-Karp | O(m) hash | O(n·m) | O(n + m) | O(1) | rolling hash |
+| Z algorithm (GfG mention) | – | O(n + m) | O(n + m) | O(n + m) | Z array (not from GfG) |
+| Boyer-Moore (not from GfG) | O(m + alphabet) | O(n·m) | sub-linear in practice | O(alphabet) | compare right to left, skip |
 
 ```mermaid
 flowchart LR
@@ -5816,7 +6308,26 @@ flowchart LR
 ```
 KMP pre-computes how far the pattern can safely shift, so the text is scanned only once.
 
-*Source (GfG): kmp-algorithm-for-pattern-searching — https://www.geeksforgeeks.org/dsa/kmp-algorithm-for-pattern-searching/*
+### Common exam traps & quick MCQ facts
+- KMP = **Knuth–Morris–Pratt**; time **O(n + m)**, space **O(m)**.
+- LPS = **Longest Proper Prefix which is also Suffix**; built from the **pattern**, not the text.
+- `lps[0]` is **always 0**.
+- KMP's text pointer **never goes backward**.
+- Naive worst case **O(m(n − m + 1))** ≈ O(n·m); best case **O(n)**.
+- Naive needs **O(1)** extra space.
+- Rabin-Karp uses **hashing / rolling hash**; worst O(n·m) due to **spurious hits**.
+- LPS of `AAAA` = [0, 1, 2, 3]; of `ABCDE` = all zeros.
+- KMP finds **overlapping** occurrences too (e.g. `aaba` at 9 and 12).
+- Number of possible shifts in naive search = **n − m + 1**.
+
+### How to answer the previous questions
+- No question has been asked by name yet. Likely patterns:
+- **"Compute the LPS / failure function of a pattern"** → fill the prefix table row by row as above.
+- **"Trace KMP on text T and pattern P"** → build LPS, then show i, j moves; list match indices.
+- **"Time complexity of naive vs KMP vs Rabin-Karp"** → use the comparison table; give best/worst examples of naive.
+- **"Why is KMP better than naive?"** → reuses matched characters via LPS; never re-reads the text → O(n + m) instead of O(n·m).
+
+*Source (GfG): kmp-algorithm-for-pattern-searching, naive-algorithm-for-pattern-searching, rabin-karp-algorithm-for-pattern-searching — https://www.geeksforgeeks.org/dsa/kmp-algorithm-for-pattern-searching/, https://www.geeksforgeeks.org/dsa/naive-algorithm-for-pattern-searching/, https://www.geeksforgeeks.org/dsa/rabin-karp-algorithm-for-pattern-searching/. The step-by-step search trace, the C code, the `ABABCABAB` LPS, the 70-comparison count, and the Boyer-Moore / Z rows details are (not from GfG).*
 
 ## Branch and Bound (0, 0)
 
