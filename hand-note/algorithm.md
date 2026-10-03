@@ -6334,29 +6334,124 @@ KMP pre-computes how far the pattern can safely shift, so the text is scanned on
 **Why it may come:** the paper lists TSP and NP-hard problems. Branch and bound is the standard exact method for TSP and 0/1 knapsack.
 
 ### Definition
-Branch and bound finds the **optimal solution** of combinatorial / discrete optimisation problems by exploring a **state-space tree** and **cutting off** branches that cannot be better than the best solution found so far.
+- **Simple:** explore the tree of choices, but at each node first ask "**even in the best case, can this branch beat the best answer I already have?**" If not, throw the whole branch away.
+- **GfG:** "Branch and bound algorithms are used to find the **optimal solution** for combinatory, discrete, and general mathematical **optimization** problems."
+- Branch and bound finds the **optimal solution** of combinatorial / discrete optimisation problems by exploring a **state-space tree** and **cutting off** branches that cannot be better than the best solution found so far.
+- Analogy (not from GfG): shopping for the cheapest flight — if a route's first leg alone already costs more than the cheapest full trip you found, you do not look at its connecting flights.
 
 ### Three parts
 - **Branching:** split the problem into smaller sub-problems (children in the tree).
 - **Bounding:** for each node compute an **upper or lower bound** on the best answer inside it.
+  - Maximisation (knapsack): **upper bound** = most profit this node could possibly reach.
+  - Minimisation (TSP, job assignment): **lower bound** = least cost this node could possibly have.
 - **Pruning:** if the bound is worse than the best known solution, **discard** the node.
 
-### Types
-| Type | Order of exploring |
-|---|---|
-| **FIFO** | Queue, breadth-first |
-| **LIFO** | Stack, depth-first |
-| **Least Cost** | Expand the node with the best (lowest) cost bound first |
+### What B&B needs that backtracking does not (GfG)
+1. A way to compute a **bound** on the objective (criterion function) at each node.
+2. The **best value found so far** (often called the incumbent, U or maxProfit).
 
-### Problems solved
-0/1 Knapsack, Travelling Salesman Problem, job assignment/scheduling, 8-puzzle, N-Queens.
+### Solution representation (GfG)
+| Form | Example (items A, B chosen out of A, B, C, D) |
+|---|---|
+| Variable-size | {A, B} |
+| Fixed-size (0/1 vector) | {1, 1, 0, 0} |
+
+### Types (GfG)
+| Type | Data structure | Order of exploring | Note |
+|---|---|---|---|
+| **FIFO** B&B | **Queue** | breadth-first (level by level) | simple, may expand many useless nodes |
+| **LIFO** B&B | **Stack** | depth-first | memory-light |
+| **Least Cost (LC)** B&B | **Priority queue** (min-heap) | expand the node with the best (lowest) cost bound first | GfG calls it the most intelligent; uses a heuristic cost function |
+- GfG LC example: live nodes with costs 12, 16, 10 and 315 → expand the node with cost **10** first; a node whose cost is greater than the current best U is never expanded.
+- LC cost in 8-puzzle style problems (not from GfG): `c(x) = f(x) + h(x)` — f = cost so far (depth), h = estimated cost to goal (e.g. misplaced tiles).
+
+### General algorithm (pseudocode, not from GfG)
+```
+best = -infinity                         // for maximisation
+insert root into list L (queue / stack / priority queue)
+while L is not empty:
+    node = remove next node from L
+    if bound(node) <= best: continue     // prune
+    for each child of node:              // branch
+        if child is a complete feasible solution and value(child) > best:
+            best = value(child)          // update incumbent
+        if feasible(child) and bound(child) > best:
+            insert child into L          // keep only promising nodes
+return best
+```
+
+### Worked example — 0/1 knapsack by FIFO B&B
+**How the bound is computed (GfG):** sort items by value/weight ratio; from the node's profit, greedily add whole items while they fit, then add a **fraction** of the next item: `bound = current profit + whole items + remaining capacity × (value/weight of next item)`. GfG: greedy gives the best answer for the **fractional** knapsack, so it is a valid **upper bound** for 0/1.
+
+**Instance (my working, not from GfG):** W = 10.
+| Item | w | v | v/w |
+|---|---|---|---|
+| I1 | 4 | 40 | 10 |
+| I2 | 7 | 42 | 6 |
+| I3 | 5 | 25 | 5 |
+| I4 | 3 | 12 | 4 |
+
+| Step | Node (decisions) | Profit, weight | Upper bound | Action |
+|---|---|---|---|---|
+| 1 | root | 0, 0 | 40 + 6×6 = **76** | branch |
+| 2 | take I1 | 40, 4 | 40 + 6×6 = 76 | best = 40, enqueue |
+| 3 | skip I1 | 0, 0 | 42 + 3×5 = 57 | enqueue |
+| 4 | I1, take I2 | weight 11 > 10 | – | infeasible, prune |
+| 5 | I1, skip I2 | 40, 4 | 40 + 25 + 1×4 = 69 | enqueue |
+| 6 | skip I1, take I2 | 42, 7 | 42 + 3×5 = 57 | best = 42, enqueue |
+| 7 | skip I1, skip I2 | 0, 0 | 25 + 12 = 37 | 37 < 42 → **prune** |
+| 8 | I1, skip I2, take I3 | **65**, 9 | 65 + 1×4 = 69 | **best = 65**, enqueue |
+| 9 | I1, skip I2, skip I3 | 40, 4 | 40 + 12 = 52 | 52 < 65 → **prune** |
+| 10 | (skip I1, take I2) dequeued | – | 57 | 57 < 65 → **prune** |
+| 11 | I1, I3, take I4 | weight 12 > 10 | – | infeasible |
+| 12 | I1, I3, skip I4 | 65, 9 | 65 | not better → stop |
+- **Answer 65** (items I1 + I3). Only ~12 nodes were looked at instead of all 2⁴ = 16 leaves (31 nodes) of the full tree.
+
+**GfG instance:** W = 10, items (w, v) = (2, 40), (3.14, 50), (1.98, 100), (5, 95), (3, 30) → maximum profit **235** (items of weight 1.98, 5 and 2: 100 + 95 + 40; total weight 8.98).
+- GfG point: the **DP solution does not work if weights are not integers** (like 3.14) — B&B does.
+
+### Complexity (GfG, knapsack)
+- Worst case **O(2ⁿ)** — the whole tree may need to be built; best case only one path is fully expanded.
+- Space: O(n) for the queue (GfG figure); in practice the live-node list can grow large.
+- B&B does **not** change the worst-case class; it speeds up the **typical** case through pruning.
+
+### Other classic problems (GfG list) — how B&B applies
+| Problem | Goal | Bound used (not from GfG) |
+|---|---|---|
+| **0/1 Knapsack** | max profit | fractional-knapsack (greedy) upper bound |
+| **Travelling Salesman (TSP)** | min tour cost | reduced cost matrix / sum of two cheapest edges per city ÷ 2 (lower bound) |
+| **Job assignment** | min total cost | for unassigned jobs take the cheapest worker (lower bound) |
+| **8-puzzle** | fewest moves | depth + number of misplaced tiles |
+| N-Queens | any valid placement | used mainly for pruning conflicts |
+- Also used in 0-1 integer programming, integer linear programming, network flow, SAT (GfG: discrete and combinatorial optimisation).
 
 ### Branch and bound vs backtracking
 Backtracking only checks rule violations (feasibility). Branch and bound also uses a **bound on the objective** and the **best-known value** to prune, so it is used for **optimisation**.
 
+| Point | Backtracking | Branch and Bound |
+|---|---|---|
+| Problem type | decision / find all feasible solutions | **optimisation** (min / max) |
+| Pruning rule | constraint broken (infeasible) | bound **not better than best** (and infeasible) |
+| Search order | **DFS** only | BFS (FIFO), DFS (LIFO) or best-first (LC) |
+| Data structure | recursion stack | queue / stack / priority queue |
+| Needs bound function | No | **Yes** |
+| Typical problems | N-Queens, Sudoku, graph colouring | 0/1 knapsack, TSP, job assignment |
+| Stops when | first / all solutions found | the list of live nodes is empty (optimum proven) |
+(comparison rows partly not from GfG)
+
+### Knapsack solved four ways (GfG comparison)
+| Approach | Note |
+|---|---|
+| Greedy | correct only for **fractional** knapsack |
+| Dynamic Programming | fails if **weights are not integers** |
+| Brute force | tries all 2ⁿ subsets |
+| Backtracking | prunes infeasible nodes, but has no bound |
+| **Branch & Bound** | prunes using bounds → better than backtracking when bounds are tight |
+
 ### Good and bad
-- Good: does not explore all nodes, finds the optimum, avoids repeated nodes.
-- Bad: can still take exponential time and memory on large problems.
+- Good (GfG): does not explore all nodes, finds the optimum in reasonable time for moderate sizes, does not revisit nodes; avoids repeated nodes.
+- Bad (GfG): can still take very long on some inputs; the tree can become huge in the worst case — exponential time and memory on large problems.
+- Quality depends on the **tightness of the bound** — a loose bound prunes little (not from GfG).
 
 ```mermaid
 flowchart TD
@@ -6369,16 +6464,41 @@ flowchart TD
 ```
 Only branches that could beat the current best are explored.
 
-*Source (GfG): introduction-to-branch-and-bound-data-structures-and-algorithms-tutorial — https://www.geeksforgeeks.org/dsa/introduction-to-branch-and-bound-data-structures-and-algorithms-tutorial/*
+### Common exam traps & quick MCQ facts
+- B&B is for **optimisation** problems; backtracking for **feasibility / constraint** problems.
+- FIFO B&B uses a **queue** (BFS); LIFO B&B uses a **stack** (DFS); LC B&B uses a **priority queue**.
+- **Least Cost (LC)** is the "intelligent" variant — it uses a heuristic cost function.
+- Maximisation → **upper bound**; minimisation → **lower bound**.
+- Knapsack B&B bound = **greedy fractional knapsack** value.
+- Worst-case time is still **exponential** (O(2ⁿ) for knapsack).
+- TSP, 0/1 knapsack, job assignment, 8-puzzle → classic **B&B** problems.
+- B&B builds a **state-space tree**, like backtracking.
+- DP knapsack needs **integer weights**; B&B does not.
+- A node is pruned when its bound is **not better** than the best solution found so far.
+
+### How to answer the previous questions
+- No question has been asked by name yet; the paper's TSP / NP-hard items connect here.
+- **"Which technique solves TSP / 0/1 knapsack exactly?"** → Branch and bound (or DP for knapsack with integer weights); explain branching, bounding, pruning.
+- **"Branch and bound vs backtracking"** → use the comparison table (optimisation vs feasibility, BFS/LC vs DFS, bound function).
+- **"Types of branch and bound"** → FIFO (queue), LIFO (stack), LC (priority queue) with one line each.
+- **"Solve this knapsack by B&B"** → sort by ratio, compute fractional upper bounds, show the node table as in the worked example.
+
+*Source (GfG): introduction-to-branch-and-bound-data-structures-and-algorithms-tutorial, 0-1-knapsack-using-branch-and-bound — https://www.geeksforgeeks.org/dsa/introduction-to-branch-and-bound-data-structures-and-algorithms-tutorial/, https://www.geeksforgeeks.org/dsa/0-1-knapsack-using-branch-and-bound/. The pseudocode, the I1–I4 worked table, the bounds for TSP / job assignment / 8-puzzle, the analogy and some comparison rows are (not from GfG).*
 
 ## Floyd–Warshall & Johnson (All-Pairs Shortest Path) (0, 0)
 
 **Why it may come:** the MCQs ask "which technique finds all-pairs shortest distances" and "which data structure suits Floyd–Warshall". A full question on the algorithm is the natural next step.
 
 ### Problem
-Find the shortest distance between **every pair** of vertices (not just from one source). Weights may be negative but there must be **no negative cycle**.
+- Find the shortest distance between **every pair** of vertices (not just from one source). Weights may be negative but there must be **no negative cycle**.
+- Output is a **V × V distance matrix**: cell (i, j) = shortest distance from i to j.
+- Real life (GfG): network routing tables, shortest routes between every pair of airports, road-network analysis.
 
 ### Floyd–Warshall (dynamic programming)
+**Idea (GfG):** treat each vertex **k** in turn as a possible **intermediate (stop-over) vertex**. "By the time vertex k is considered, all shortest paths using only vertices 0 to k−1 have already been computed."
+
+**Optimal substructure (GfG):** if the shortest path i → j passes through k, then the parts i → k and k → j are also shortest paths.
+
 1. Start with matrix `dist[i][j]` = edge weight (0 on the diagonal, ∞ if no edge).
 2. For each vertex `k` (as an **intermediate** vertex), for every pair `(i, j)`:
    `if dist[i][k] + dist[k][j] < dist[i][j] then dist[i][j] = dist[i][k] + dist[k][j]`.
@@ -6389,8 +6509,23 @@ for k in 0..V-1
     for j in 0..V-1
       dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])
 ```
-- Time **O(V³)**, space **O(V²)**. Uses an **adjacency matrix**.
-- Negative cycle check: if any `dist[i][i] < 0` after the run (not from GfG).
+- **The k loop must be the outermost loop.** Putting i or j outside gives wrong answers (not from GfG).
+- DP recurrence (not from GfG wording): `D^k[i][j] = min( D^(k−1)[i][j],  D^(k−1)[i][k] + D^(k−1)[k][j] )`, with `D^0` = the weight matrix.
+- Time **O(V³)**. Space: **O(V²)** for the matrix (GfG's code updates the input matrix in place, so it counts O(1) *extra*). Uses an **adjacency matrix**.
+
+#### C++ code (GfG)
+```cpp
+void floydWarshall(vector<vector<int>> &dist) {
+    int V = dist.size();
+    int INF = 1e8;                                   // "no edge"
+    for (int k = 0; k < V; k++)                      // intermediate vertex
+        for (int i = 0; i < V; i++)                  // source
+            for (int j = 0; j < V; j++)              // destination
+                if (dist[i][k] != INF && dist[k][j] != INF)   // avoid INF + x overflow
+                    dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);
+}
+```
+- The `!= INF` check stops "∞ + something" from overflowing into a wrong small number.
 
 ### Own small example
 Vertices 1, 2, 3. Edges: 1→2 = 3, 2→3 = 2, 1→3 = 8.
@@ -6398,8 +6533,94 @@ Vertices 1, 2, 3. Edges: 1→2 = 3, 2→3 = 2, 1→3 = 8.
 - k = 2: d(1,3) = min(8, d(1,2) + d(2,3) = 5) = **5**.
 - Result: 1→3 costs 5 (through vertex 2).
 
+### Full worked example — 4 vertices, every matrix (my working)
+Edges: 1→2 = 3, 1→4 = 7, 2→1 = 8, 2→3 = 2, 3→1 = 5, 3→4 = 1, 4→1 = 2.
+
+**D0 (input)**
+| | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| 1 | 0 | 3 | ∞ | 7 |
+| 2 | 8 | 0 | 2 | ∞ |
+| 3 | 5 | ∞ | 0 | 1 |
+| 4 | 2 | ∞ | ∞ | 0 |
+
+**D1 (k = 1)** — changes: d(2,4) = 8 + 7 = 15, d(3,2) = 5 + 3 = 8, d(4,2) = 2 + 3 = 5
+| | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| 1 | 0 | 3 | ∞ | 7 |
+| 2 | 8 | 0 | 2 | 15 |
+| 3 | 5 | 8 | 0 | 1 |
+| 4 | 2 | 5 | ∞ | 0 |
+
+**D2 (k = 2)** — changes: d(1,3) = 3 + 2 = 5, d(4,3) = 5 + 2 = 7
+| | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| 1 | 0 | 3 | 5 | 7 |
+| 2 | 8 | 0 | 2 | 15 |
+| 3 | 5 | 8 | 0 | 1 |
+| 4 | 2 | 5 | 7 | 0 |
+
+**D3 (k = 3)** — changes: d(1,4) = 5 + 1 = 6, d(2,1) = 2 + 5 = 7, d(2,4) = 2 + 1 = 3
+| | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| 1 | 0 | 3 | 5 | 6 |
+| 2 | 7 | 0 | 2 | 3 |
+| 3 | 5 | 8 | 0 | 1 |
+| 4 | 2 | 5 | 7 | 0 |
+
+**D4 (k = 4) = final** — changes: d(2,1) = 3 + 2 = 5, d(3,1) = 1 + 2 = 3, d(3,2) = 1 + 5 = 6
+| | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| 1 | 0 | 3 | 5 | 6 |
+| 2 | 5 | 0 | 2 | 3 |
+| 3 | 3 | 6 | 0 | 1 |
+| 4 | 2 | 5 | 7 | 0 |
+- Exam tip: in D^k, **row k and column k never change** (going through k itself adds nothing), and the diagonal stays 0 — fill only the other cells.
+
+**GfG example (5 vertices):** input rows `[0,4,∞,5,∞] [∞,0,1,∞,6] [2,∞,0,3,∞] [∞,∞,1,0,2] [1,∞,∞,4,0]` → output rows `[0,4,5,5,7] [3,0,1,4,6] [2,6,0,3,5] [3,7,1,0,2] [1,5,5,4,0]`.
+
+### Negative cycles
+- Floyd–Warshall works with **negative edges** but **not negative cycles** (a cycle whose total weight is < 0 — then "shortest" is −∞).
+- Detection (GfG): after the run, if any **diagonal entry `dist[i][i]` < 0**, a negative cycle exists.
+- Example (my working): 1→2 = 1, 2→1 = −3 → at k = 2, d(1,1) = 1 + (−3) = −2 < 0 → negative cycle.
+
+### Getting the actual path (not from GfG)
+- Keep `next[i][j]` (first hop) or `pred[i][j]`; whenever dist[i][j] is improved through k, set `next[i][j] = next[i][k]`. Then follow next[][] from i until j.
+
 ### Johnson's algorithm
-Another all-pairs method for **sparse** graphs. It re-weights edges (using Bellman–Ford) so that Dijkstra can be run from every vertex. Time `O(V² log V + V·E)`, space O(V²) (from the GfG comparison table).
+Another all-pairs method for **sparse** graphs. It re-weights edges (using Bellman–Ford) so that Dijkstra can be run from every vertex. Time `O(V² log V + V·E)`, space O(V²).
+- GfG: "The idea of Johnson's algorithm is to **re-weight all edges and make them all positive**, then apply **Dijkstra's algorithm for every vertex**."
+
+**Steps (GfG):**
+1. Add a new vertex **s** with a 0-weight edge to every vertex.
+2. Run **Bellman–Ford** from s → distances `h[v]` (vertex "potentials"). If Bellman–Ford finds a **negative cycle**, stop.
+3. **Re-weight** every edge: `w'(u, v) = w(u, v) + h[u] − h[v]` — always ≥ 0.
+4. Remove s and run **Dijkstra from every vertex** on the new weights.
+5. Convert back: `d(u, v) = d'(u, v) − h[u] + h[v]`.
+
+**Why it is safe (GfG):**
+- Non-negative: since h are shortest distances, `h[v] ≤ h[u] + w(u, v)` → `w(u, v) + h[u] − h[v] ≥ 0`.
+- Same shortest paths: every s → t path changes by exactly `h[s] − h[t]` (the middle h values cancel), so the **ranking of paths does not change**.
+
+**Small worked example (my working):** edges A→B = −2, B→C = 3, A→C = 2.
+- Bellman–Ford from new vertex S: h(A) = 0, h(B) = −2, h(C) = 0.
+- New weights: w'(A,B) = −2 + 0 − (−2) = **0**; w'(B,C) = 3 + (−2) − 0 = **1**; w'(A,C) = 2 + 0 − 0 = **2** (all ≥ 0).
+- Dijkstra from A: d'(A,C) = min(0 + 1, 2) = 1 → real d(A,C) = 1 − h(A) + h(C) = **1** (path A→B→C = −2 + 3 ✓).
+- GfG's 4-vertex example gets h[] = {0, −5, −1, 0}.
+
+**Complexity (GfG):** Bellman–Ford O(VE) + V × Dijkstra → **O(V² log V + VE)**; space O(V²). For a complete graph (E = V²) it equals Floyd–Warshall; for **sparse** graphs it is much faster.
+
+### Floyd–Warshall vs Johnson vs repeated Dijkstra
+| Point | Floyd–Warshall | Johnson | Dijkstra from every vertex | Bellman–Ford from every vertex |
+|---|---|---|---|---|
+| Technique | **Dynamic programming** | Bellman–Ford + Dijkstra (re-weighting) | Greedy | DP / relaxation |
+| Negative edges | Yes | Yes | **No** | Yes |
+| Negative cycle | detects (diagonal < 0) | detects (in Bellman–Ford) | – | detects |
+| Time | **O(V³)** | O(V² log V + VE) | O(V(V + E) log V) | O(V²E) |
+| Best for | **dense** graphs, small V | **sparse** graphs | sparse, non-negative | rarely used |
+| Representation | adjacency **matrix** | adjacency list | adjacency list | edge list |
+| Code size | 3 loops, very short | long | medium | short |
+(last two columns not from GfG)
 
 ### Choosing
 | Need | Use |
@@ -6408,6 +6629,11 @@ Another all-pairs method for **sparse** graphs. It re-weights edges (using Bellm
 | One source, negative edges | Bellman–Ford |
 | All pairs, dense graph | Floyd–Warshall O(V³) |
 | All pairs, sparse graph | Johnson |
+
+### Advantages / disadvantages of Floyd–Warshall (GfG)
+- Advantages: handles negative edges; all pairs in one run; very simple code; good for dense graphs.
+- Disadvantages: cannot handle negative cycles; O(V³) is too slow for large sparse graphs; needs O(V²) matrix; Johnson is preferred for sparse graphs.
+- Related (GfG): **Kleene's algorithm** (a generalisation) converts finite automata to regular expressions; Warshall's algorithm (boolean version) finds **transitive closure** (not from GfG).
 
 ```mermaid
 flowchart TD
@@ -6419,12 +6645,48 @@ flowchart TD
 ```
 Try each vertex as a "stop-over" and keep any shorter route.
 
-*Source (GfG): shortest-path-algorithms-a-complete-guide — https://www.geeksforgeeks.org/dsa/shortest-path-algorithms-a-complete-guide/. The 3-vertex example and negative-cycle check are (not from GfG).*
+```mermaid
+flowchart LR
+  J1["Add vertex s, 0-weight edges"] --> J2["Bellman-Ford from s gives h"]
+  J2 --> J3["Reweight: w + h(u) - h(v)"]
+  J3 --> J4["Dijkstra from every vertex"]
+  J4 --> J5["Undo: d - h(u) + h(v)"]
+```
+Johnson's five steps.
+
+### Common exam traps & quick MCQ facts
+- All-pairs shortest path technique: **Floyd–Warshall = Dynamic Programming**.
+- Floyd–Warshall data structure: **adjacency matrix** (2-D array).
+- Time **O(V³)**, space **O(V²)**; three nested loops with **k outermost**.
+- Works with negative **edges**, fails with negative **cycles**; detect via negative **diagonal**.
+- Johnson = **Bellman–Ford once + Dijkstra V times**; time **O(V² log V + VE)**.
+- Johnson re-weighting: **w' = w + h[u] − h[v]**.
+- For **sparse** graphs prefer Johnson; for **dense** graphs Floyd–Warshall.
+- Dijkstra alone **cannot** handle negative edges — that is why Johnson re-weights first.
+- In D^k, row k and column k stay the same as in D^(k−1).
+- Boolean version of the same triple loop = **Warshall's transitive closure** (not from GfG).
+
+### How to answer the previous questions
+- **"Which technique finds all-pairs shortest distances?"** → Floyd–Warshall (dynamic programming), O(V³); Johnson for sparse graphs.
+- **"Which data structure suits Floyd–Warshall?"** → adjacency matrix / 2-D distance matrix (O(V²) space).
+- **"Apply Floyd–Warshall to this graph"** → write D0, then D1 … Dn using `min(d[i][j], d[i][k] + d[k][j])`, as in the 4-vertex example; keep row/column k fixed to save time.
+- **"How does Johnson handle negative weights?"** → Bellman–Ford potentials, re-weight to non-negative, Dijkstra from each vertex, convert back.
+
+*Source (GfG): shortest-path-algorithms-a-complete-guide, floyd-warshall-algorithm-dp-16, johnsons-algorithm — https://www.geeksforgeeks.org/dsa/shortest-path-algorithms-a-complete-guide/, https://www.geeksforgeeks.org/dsa/floyd-warshall-algorithm-dp-16/, https://www.geeksforgeeks.org/dsa/johnsons-algorithm/. The 3-vertex and 4-vertex matrix examples, the negative-cycle example, path reconstruction, the Johnson A-B-C example, the D^k recurrence wording, Warshall closure remark and the last two comparison columns are (not from GfG).*
 
 ## Two Pointer Technique (0, 0)
 
 ### What is the Two Pointer technique?
 A technique that uses **two index variables ("pointers")** to scan through an array, list or string — instead of one — so that many problems that would naturally need a **nested loop (O(n²))** can be solved in a **single pass (O(n))** after the data is sorted.
+- GfG: "a simple yet powerful strategy where you use two indices (pointers) that traverse a data structure" in the **same or opposite directions**.
+- Analogy (not from GfG): two people searching a bookshelf for two books whose prices add to 500 taka — one starts from the cheap end, one from the expensive end, and they walk toward each other.
+
+### When to use it (GfG)
+1. **Sorted input** — finding pairs or ranges in a sorted array.
+2. **Pairs or sub-arrays** — the question is about two elements or a range, not one element.
+3. **Sliding-window problems** — a window grows / shrinks based on a condition.
+4. **Linked lists** — **slow–fast pointers** for cycle detection, finding the middle node, palindrome check.
+- GfG problem families: searching & optimisation (pair sums, sub-arrays), sorting & manipulation (swaps with opposite pointers), **intersection & merge** of two arrays.
 
 ### Two main patterns
 ```
@@ -6436,6 +6698,49 @@ Same-direction pointers        : both pointers start together (or nearby)
     and move FORWARD, one usually leading the other
     -> used for sliding-window-style problems (longest substring, etc.)
 ```
+| Pattern | Start | Move rule | Classic problems |
+|---|---|---|---|
+| Opposite direction | i = 0, j = n − 1 | move i or j depending on a comparison | pair sum, palindrome check, reverse array, container with most water |
+| Same direction (read/write) | both at 0 | fast pointer reads, slow pointer writes | remove duplicates, move zeros |
+| Sliding window | left = right = 0 | right expands, left shrinks when a rule breaks | longest substring without repeating chars |
+| Slow–fast (linked list) | both at head | slow 1 step, fast 2 steps | cycle detection (Floyd), middle node |
+| Two arrays | i in A, j in B | advance the smaller side | merge two sorted arrays, intersection |
+
+### Core example (GfG): pair with sum = target in a sorted array
+- `arr = [10, 20, 35, 50]`, target 70 → **true** (20 + 50). `arr = [10, 20, 30]`, target 70 → **false**.
+
+**Naive (GfG): O(n²) time, O(1) space**
+```
+for i = 0 to n-1:
+    for j = i+1 to n-1:
+        if arr[i] + arr[j] == target:
+            return true
+return false
+```
+
+**Two pointers (GfG): O(n) time, O(1) space**
+```python
+def two_sum(arr, target):
+    left, right = 0, len(arr) - 1
+    while left < right:
+        sum_val = arr[left] + arr[right]
+        if sum_val == target:
+            return True          # found
+        elif sum_val < target:
+            left += 1            # need a bigger sum
+        else:
+            right -= 1           # need a smaller sum
+    return False
+```
+**Trace (my working)** for [10, 20, 35, 50], target 70:
+| left | right | sum | action |
+|---|---|---|---|
+| 0 (10) | 3 (50) | 60 | 60 < 70 → left++ |
+| 1 (20) | 3 (50) | **70** | found → true |
+
+**Why it never misses a pair (GfG):**
+- When we move **left** forward: `arr[left] + arr[right]` was too small, and `arr[right]` is the **largest** remaining value — so `arr[left]` cannot reach the target with any other element. Safe to drop it.
+- When we move **right** backward: the sum was too large, and `arr[left]` is the **smallest** remaining value — so `arr[right]` is too big with everyone. Safe to drop it.
 
 ### Opposite-direction example: pairs with sum in a range [A, B]
 Given a sorted array, count how many pairs `(i, j)` have `A ≤ X[i] + X[j] ≤ B`. A brute-force check of every pair costs O(N²). The two-pointer trick brings it to **O(N log N)** (dominated by the initial sort):
@@ -6463,12 +6768,60 @@ atMost(10): pairs summing <= 10 -> (1,3)(1,5)(1,7)(3,5)(3,7) = 5
 atMost(5):  pairs summing <= 5  -> (1,3) = 1
 answer = 5 - 1 = 4 pairs: (1,5) (1,7) (3,5) (3,7)
 ```
+Pointer trace of `atMost(10)` (my working): i=0, j=3: 1+7=8 ≤ 10 → count += 3 → i=1; 3+7=10 ≤ 10 → count += 2 → i=2; i=2 < j=3: 5+7=12 > 10 → j=2; stop → **5**.
 
 ### Why it beats the nested-loop approach
 A nested loop checks every one of the `N(N-1)/2` pairs individually — O(N²). The two-pointer sweep only ever moves `i` forward or `j` backward, so together they take at most `N` steps total across the whole pass — O(N) after the O(N log N) sort, so the *overall* complexity is **O(N log N)**, dominated by sorting rather than by the pair-scanning itself.
 
+### Same-direction example 1: remove duplicates from a sorted array in place (not from GfG)
+```c
+int removeDuplicates(int a[], int n) {
+    if (n == 0) return 0;
+    int slow = 0;                       // last position of the unique part
+    for (int fast = 1; fast < n; fast++)
+        if (a[fast] != a[slow])         // new value found
+            a[++slow] = a[fast];        // write it next to the unique part
+    return slow + 1;                    // number of unique elements
+}
+// a = {1, 1, 2, 2, 3} -> returns 3, array starts with {1, 2, 3}
+```
+- `fast` reads every element once, `slow` writes → O(n) time, O(1) space.
+
+### Same-direction example 2: sliding window — longest substring without repeating characters (GfG lists this problem; walkthrough my working)
+- `"abcabcbb"` → answer **3** ("abc").
+- Right pointer adds a character; if it is already in the window, move the left pointer forward until the repeat is gone; record the best window length.
+- Each pointer moves at most n times → **O(n)**.
+
+### Slow–fast pointers on a linked list (GfG mentions; detail not from GfG)
+- **Middle node:** slow moves 1, fast moves 2; when fast reaches the end, slow is at the **middle**.
+- **Cycle detection (Floyd's tortoise and hare):** if there is a loop, fast eventually **meets** slow; if fast reaches NULL, no loop. O(n) time, O(1) space.
+
+### Palindrome check (opposite direction, not from GfG)
+- i = 0, j = n − 1; while i < j: if s[i] ≠ s[j] → not a palindrome; else i++, j−−. `"madam"` → palindrome; O(n).
+
 ### Other classic two-pointer problems
-Two Sum in a sorted array, Three Sum / Four Sum (fix one or two elements, two-pointer the rest), Trapping Rain Water, removing duplicates from a sorted array in place, checking if a string is a palindrome.
+Two Sum in a sorted array, **closest two sum**, Three Sum / Four Sum (fix one or two elements, two-pointer the rest), Trapping Rain Water, removing duplicates from a sorted array in place, checking if a string is a palindrome, **moving zeros to the end while keeping order**, longest substring without repeating characters (GfG list).
+
+| Problem | Brute force | With two pointers |
+|---|---|---|
+| Pair sum (sorted) | O(n²) | **O(n)** |
+| Pair sum (unsorted) | O(n²) | O(n log n) (sort first) |
+| 3-Sum | O(n³) | **O(n²)** (sort + fix one + two pointers) (not from GfG) |
+| Remove duplicates (sorted) | O(n²) shifting | O(n) |
+| Merge two sorted arrays (sizes m, n) | – | O(m + n) |
+| Cycle in linked list | O(n) extra space with hashing | O(n) time, **O(1)** space |
+
+### Two pointers vs hashing vs binary search for pair sum (not from GfG)
+| Method | Time | Extra space | Needs sorted? |
+|---|---|---|---|
+| Nested loops | O(n²) | O(1) | No |
+| Sort + two pointers | O(n log n) | O(1) | sorts it |
+| For each element, binary search the other | O(n log n) | O(1) | Yes |
+| Hash set | O(n) average | O(n) | No |
+
+### Advantages / limitations
+- Advantages (GfG): fewer operations than nested loops, **in-place / O(1) extra memory**, works for searching, sorting and optimisation, simple to write.
+- Limitations (not from GfG): opposite-direction version usually needs **sorted** data; sorting destroys the original indices; does not fit problems that need all pairs listed explicitly (output itself can be O(n²)).
 
 ```mermaid
 flowchart LR
@@ -6477,4 +6830,23 @@ flowchart LR
 ```
 When the current pair's sum is too small, only moving `i` right can increase it (since the array is sorted); when too large, only moving `j` left can decrease it — this is exactly what lets both pointers together sweep the whole array in one linear pass.
 
-*Source (GfG): Two Pointers Technique, When should I use two pointer approach? — https://www.geeksforgeeks.org/dsa/two-pointers-technique/, https://www.geeksforgeeks.org/dsa/when-should-i-use-two-pointer-approach/. The A≤(P+Q)≤B worked example and its `atMost(B) - atMost(A-1)` trick are my own working (not from GfG), applying the general GfG technique to this specific exam question.*
+### Common exam traps & quick MCQ facts
+- Two pointers turns many **O(n²)** pair scans into **O(n)** (plus O(n log n) if sorting is needed).
+- Opposite-direction pair-sum needs a **sorted** array.
+- Sum too small → move **left** forward; sum too large → move **right** backward.
+- Extra space is **O(1)** — in-place technique.
+- Floyd's cycle detection = **slow–fast** two pointers (tortoise and hare).
+- Middle of a linked list in one pass: fast moves **2**, slow moves **1**.
+- 3-Sum with sorting + two pointers = **O(n²)**.
+- Sliding window is a **same-direction** two-pointer method.
+- Merging two sorted arrays (merge step of merge sort) is a two-pointer process: **O(m + n)**.
+- Counting pairs in [A, B] = atMost(B) − atMost(A − 1).
+
+### How to answer the previous questions
+- No previous question is listed for this topic; the [A, B] pair-count example above is built for the "count pairs whose sum lies in a range" style of exam question.
+- **"Count pairs with A ≤ X[i] + X[j] ≤ B efficiently"** → sort, then `atMost(B) − atMost(A − 1)` with two pointers → O(N log N).
+- **"Find a pair with a given sum in a sorted array"** → left/right pointers, show the trace table, O(n) time O(1) space; compare with the O(n²) nested loop.
+- **"Detect a loop / find the middle of a linked list"** → slow–fast pointers.
+- **"Remove duplicates / move zeros in place"** → slow (write) and fast (read) pointers.
+
+*Source (GfG): Two Pointers Technique, When should I use two pointer approach? — https://www.geeksforgeeks.org/dsa/two-pointers-technique/, https://www.geeksforgeeks.org/dsa/when-should-i-use-two-pointer-approach/. The A≤(P+Q)≤B worked example and its `atMost(B) - atMost(A-1)` trick are my own working (not from GfG), applying the general GfG technique to this specific exam question. The traces, the remove-duplicates code, sliding-window / slow-fast / palindrome details, the pattern and comparison tables and the analogy are also (not from GfG).*
