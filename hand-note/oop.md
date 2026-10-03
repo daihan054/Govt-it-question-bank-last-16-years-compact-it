@@ -3653,6 +3653,13 @@ Each SOLID letter is really its own guideline for keeping a class design flexibl
 
 Since this bank's Java Programming topic already covers arrays, collections-adjacent syntax and type-related MCQs, Generics — one of the most heavily tested "modern Java" features — is a plausible next question.
 
+### What generics are (simple idea first)
+
+Think of a **labelled box**. A box labelled "Shoes" only accepts shoes, and when you take something out you already know it is a shoe. Generics put such a *label* (a **type parameter**) on a class, interface or method.
+
+- **Technical definition:** Generics let classes, interfaces and methods work with different data types while giving **compile-time type safety**. They use type parameters such as `T`, `E`, `K`, `V`.
+- **Main goals:** fewer explicit casts, reusable code, and incompatible types caught at compile time.
+
 ### What generics solve
 
 Before generics, a collection like `ArrayList` stored everything as a plain `Object`, so getting an element back out needed an explicit **cast**, which could fail at *runtime* with a `ClassCastException` if the wrong type was cast.
@@ -3660,15 +3667,27 @@ Before generics, a collection like `ArrayList` stored everything as a plain `Obj
 // WITHOUT generics (old style)
 ArrayList list = new ArrayList();
 list.add("hello");
+list.add(10);                          // compiler allows mixing types!
 String s = (String) list.get(0);      // manual cast - can fail at runtime
 
 // WITH generics
 ArrayList<String> list2 = new ArrayList<>();
 list2.add("hello");
+// list2.add(10);                      // COMPILE error - caught early
 String s2 = list2.get(0);              // no cast needed - checked at COMPILE time
 ```
 
-### Generic classes and methods
+### Type parameter names (convention)
+
+| Letter | Meaning | Typical use |
+|---|---|---|
+| `T` | Type | General class/method type |
+| `E` | Element | Collections (`List<E>`) |
+| `K` | Key | Maps (`Map<K,V>`) |
+| `V` | Value | Maps |
+| `N` | Number | Numeric types |
+
+### Generic classes
 
 ```java
 class Box<T> {                         // T is a TYPE PARAMETER
@@ -3679,32 +3698,120 @@ class Box<T> {                         // T is a TYPE PARAMETER
 Box<Integer> intBox = new Box<>();     // T becomes Integer for this object
 Box<String> strBox = new Box<>();      // T becomes String for this one
 ```
-```
-Common type parameter names : T (Type), E (Element), K (Key), V (Value)
+Inside the class, `T` behaves like a normal type: you can declare variables, parameters and return types with it.
+
+**Multiple type parameters:**
+```java
+class Pair<T, U> {
+    T first;  U second;
+    Pair(T first, U second) { this.first = first; this.second = second; }
+    void print() { System.out.println(first); System.out.println(second); }
+}
+Pair<String, Integer> p = new Pair<>("GfG", 15);
+p.print();          // GfG
+                    // 15
 ```
 
-### Key rules
+### Generic methods
+
+A generic method declares its **own** type parameter *before the return type*.
+```java
+static <T> void genericDisplay(T element) {
+    System.out.println(element.getClass().getName() + " = " + element);
+}
+genericDisplay(11);              // java.lang.Integer = 11
+genericDisplay("GeeksForGeeks"); // java.lang.String = GeeksForGeeks
+genericDisplay(1.0);             // java.lang.Double = 1.0
+```
+- The compiler **infers** `T` from the argument, so you rarely write `<Integer>` explicitly.
+- A method can be generic even inside a non-generic class.
+
+### Diamond operator `<>` (Java 7+)
+
+Instead of repeating the type on the right side, the compiler infers it:
+```java
+ArrayList<int[]> a = new ArrayList<>();   // right side type inferred
+```
+
+### Key rules and limitations
 
 ```
 Type parameters must be REFERENCE types - int, char etc. cannot be used
      directly (their wrapper classes Integer, Character are used instead)
+     Test<int> obj = new Test<int>(20);   // COMPILE ERROR
+     (an int[] ARRAY is allowed, because arrays are reference types)
 Type erasure : the compiler REMOVES generic type information after
      checking it, replacing T with Object (or its bound) in the compiled
      bytecode - generics are a COMPILE-TIME safety feature only
 ```
+
+**Type erasure in action — incompatible types at compile time:**
+```java
+Test<Integer> iObj = new Test<Integer>(15);
+Test<String>  sObj = new Test<String>("GeeksForGeeks");
+iObj = sObj;      // COMPILE ERROR: Test<String> cannot be converted to Test<Integer>
+```
+At compile time `Test<Integer>` and `Test<String>` are different types, even though at runtime both are just the raw `Test`.
+
+**Static members are shared:** only ONE class exists at runtime, so a static variable is shared by every type instantiation.
+```java
+class Test<T> {
+    static int count = 0;
+    Test() { count++; }
+}
+new Test<Integer>(); new Test<String>(); new Test<Double>();
+System.out.println(Test.count);   // 3
+```
+
+### Bounded type parameters and wildcards (not from GfG pages fetched here; standard Java)
+
+- `<T extends Number>` — T must be `Number` or a subclass (Integer, Double...). This is an **upper bound**.
+- `List<?>` — unbounded wildcard ("a list of something").
+- `List<? extends Number>` — read-only-ish view of Number or subclasses.
+- `List<? super Integer>` — Integer or any superclass; good for writing.
+
+### Benefits
+
+- **Type safety** — wrong types rejected at compile time.
+- **Code reuse** — one class/method for many types.
+- **No explicit casting** — compiler inserts the cast.
+- **Readability** — `ArrayList<String>` states intent.
 
 | Point | Without generics | With generics |
 |---|---|---|
 | Type checking | At runtime (can fail) | At compile time (caught early) |
 | Casting needed | Yes, manual | No |
 | Code reuse | Separate classes per type | One class works for every type |
+| Mixed types in one list | Allowed (dangerous) | Rejected |
 
 ```mermaid
 flowchart LR
-    B["Box<T>"] -->|T = Integer| B1["Box<Integer>"]
-    B -->|T = String| B2["Box<String>"]
+    B["Box of T"] -->|"T = Integer"| B1["Box of Integer"]
+    B -->|"T = String"| B2["Box of String"]
 ```
 One generic class definition produces a whole family of type-safe variants, without writing a separate `IntegerBox`, `StringBox` class for each.
+
+### Common exam traps & quick MCQ facts
+
+- Generics give **compile-time** type safety, not runtime.
+- Primitives (`int`, `char`, `double`) are **not allowed** as type arguments — use wrappers.
+- Common letters: T (type), E (element), K (key), V (value).
+- Type erasure: generic info is removed after compilation; T becomes Object or its bound.
+- `Test<Integer>` and `Test<String>` are **not assignable** to each other.
+- Static variables of a generic class are shared across all type arguments.
+- Diamond operator `<>` arrived in **Java 7**; generics themselves in **Java 5**.
+- A generic method's `<T>` comes **before** the return type.
+- Without generics a wrong cast gives `ClassCastException` at runtime.
+- Generics reduce casting but do not remove the need for wrapper classes.
+
+### How to answer the previous questions
+
+This topic has no previous MCQ/written questions yet. Likely patterns and how to answer:
+- **"Why use generics?"** — type safety at compile time, no casting, reusability, readability (give the ArrayList example).
+- **"Which cannot be a type argument?"** — primitive types; answer: use wrapper classes.
+- **"What is type erasure?"** — compiler removes generic info and replaces T with Object/bound; generics exist only at compile time.
+- **"Output of static counter with Test<Integer>, Test<String>..."** — one shared count, so the total number of objects created.
+- **"Write a generic class/method"** — use the Box<T> / `static <T> void show(T x)` templates above.
 
 *Source (GfG): Generics in Java — https://www.geeksforgeeks.org/java/generics-in-java/*
 
@@ -3712,57 +3819,137 @@ One generic class definition produces a whole family of type-safe variants, with
 
 Since this bank's Java Programming topic already covers arrays and basic data handling, the Collections Framework — Java's ready-made data structures — is a natural, commonly tested next step.
 
-### What it provides
+### What it is (analogy first)
 
-The **Java Collections Framework (JCF)** is a set of interfaces and ready-made classes for storing and manipulating groups of objects, so a programmer does not have to write data structures like a resizable array or a hash table from scratch.
+Imagine a **library catalogue** that organises thousands of books efficiently. The **Java Collection Framework (JCF)** is that catalogue for objects: a set of interfaces and ready-made classes for storing and manipulating groups of objects, so you do not write a resizable array or hash table from scratch.
+
+### Key features
+
+- Ready-to-use data structures (`ArrayList`, `HashSet`, `HashMap`, `PriorityQueue`).
+- Standard interfaces (`Collection`, `List`, `Set`, `Queue`, `Map`).
+- **Dynamic resizing**, unlike arrays with a fixed size.
+- Utility methods for sorting, searching, reversing, shuffling.
+- Better reusability and less boilerplate code.
 
 ### Core interfaces
 
 ```
 List   : an ORDERED collection that allows DUPLICATE elements
-             ArrayList, LinkedList
+             ArrayList, LinkedList, Vector, Stack
 Set     : stores only UNIQUE elements, no duplicates
-             HashSet, TreeSet
+             HashSet, LinkedHashSet, TreeSet, EnumSet
 Map     : stores data as KEY-VALUE pairs (NOT part of the Collection
           hierarchy, but included in the framework)
-             HashMap, TreeMap
+             HashMap, LinkedHashMap, TreeMap, WeakHashMap, IdentityHashMap
 Queue    : elements processed generally in FIFO order
+             PriorityQueue
 Deque    : a double-ended queue - insertion/removal at BOTH ends
+             ArrayDeque
 ```
 
 ```java
 List<String> names = new ArrayList<>();
-names.add("Rahim"); names.add("Karim");
+names.add("Rahim"); names.add("Karim"); names.add("Rahim");   // duplicate OK
+System.out.println(names);          // [Rahim, Karim, Rahim]
+
+Set<String> unique = new HashSet<>(names);
+System.out.println(unique.size());  // 2 - duplicate removed
 
 Map<String, Integer> ages = new HashMap<>();
 ages.put("Rahim", 25);
+ages.put("Rahim", 30);              // same key: value overwritten
+System.out.println(ages);           // {Rahim=30}
 ```
+
+### Hierarchy
+
+```mermaid
+flowchart TD
+    I["Iterable"] --> Coll["Collection"]
+    Coll --> L["List"]
+    Coll --> S["Set"]
+    Coll --> Q["Queue"]
+    Q --> D["Deque"]
+    L --> AL["ArrayList, LinkedList, Vector"]
+    S --> HS["HashSet, LinkedHashSet, TreeSet"]
+    M["Map - separate hierarchy"] --> HM["HashMap, LinkedHashMap, TreeMap"]
+```
+`Map` deliberately sits outside the main `Collection` family tree, since it stores paired keys and values rather than a simple group of single elements.
 
 ### The Collections utility class
 
-`Collections` (note the plural, different from the `Collection` interface) is a helper class with **static** methods for common operations:
+`Collections` (plural, different from the `Collection` interface) is a helper class with **static** methods:
 ```java
 Collections.sort(names);              // sort a list
 Collections.reverse(names);           // reverse it
 Collections.max(names);               // find the maximum
+Collections.shuffle(names);           // random order
 ```
+Other helpers: `Iterator`, `ListIterator`, `Comparator`, `Comparable`.
 
-| Interface | Ordered? | Duplicates? | Common implementation |
-|---|---|---|---|
-| List | Yes | Yes | ArrayList |
-| Set | No (usually) | No | HashSet |
-| Map | Keys unique | Values may repeat | HashMap |
+### ArrayList vs LinkedList
 
-```mermaid
-flowchart TD
-    Coll[Collection interface] --> List
-    Coll --> Set
-    Coll --> Queue
-    Map["Map (separate hierarchy)"]
-```
-`Map` deliberately sits outside the main `Collection` family tree, since it stores paired keys and values rather than a simple group of single elements.
+| Aspect | ArrayList | LinkedList |
+|---|---|---|
+| Structure | Dynamic array | Doubly-linked list |
+| Random access (`get(i)`) | O(1) very fast | O(n) slower |
+| Insert/delete in middle | O(n) (shifting) | O(1) once position is known |
+| Memory | Lower overhead | Higher (stores previous/next pointers) |
+| Interfaces | List | List and Deque |
+| Best for | Frequent reads, rare changes | Frequent insertions/deletions |
 
-*Source (GfG): Java Collection Framework Tutorial — https://www.geeksforgeeks.org/java/java-collection-tutorial/*
+### HashMap vs HashSet
+
+| Aspect | HashMap | HashSet |
+|---|---|---|
+| Stores | Key-value pairs | Unique elements only |
+| Duplicates | Keys unique, values may repeat | Not allowed |
+| Null | One null key, many null values | One null |
+| Insert method | `put()` | `add()` |
+| Interface | Map | Set |
+
+Example: put `(1,"Java")`, `(2,"Python")`, `(1,"C++")` into a HashMap gives `{1=C++, 2=Python}` (duplicate key overwrites). Add "Java", "Python", "Java" to a HashSet gives `[Java, Python]`.
+
+### Set implementations compared (not from GfG pages fetched here)
+
+| Class | Order | Notes |
+|---|---|---|
+| HashSet | No guaranteed order | Fastest, hash table |
+| LinkedHashSet | Insertion order | Hash table + linked list |
+| TreeSet | Sorted order | Tree-based, no null |
+
+### Concurrent collections
+
+For multi-threaded use: `ConcurrentHashMap`, `CopyOnWriteArrayList`, `BlockingQueue` variants.
+
+### Advantages
+
+- Less code to write, well-tested implementations.
+- Dynamic size, rich utility methods.
+- Consistent interfaces: change `ArrayList` to `LinkedList` with minimal code change.
+
+### Common exam traps & quick MCQ facts
+
+- `List` = ordered + duplicates; `Set` = unique; `Map` = key-value.
+- `Map` is **not** a child of `Collection`.
+- `Collection` is an **interface**; `Collections` is a **utility class** with static methods.
+- `ArrayList` is fast for random access; `LinkedList` for insert/delete.
+- `HashMap`: one null key allowed; `put()` with an existing key overwrites.
+- `HashSet.add()` of a duplicate returns false and changes nothing.
+- `TreeSet`/`TreeMap` keep elements **sorted**.
+- `LinkedList` implements both `List` and `Deque`.
+- `PriorityQueue` is not simple FIFO; it orders by priority.
+- Arrays have fixed size; collections resize dynamically and hold **objects only** (no primitives).
+
+### How to answer the previous questions
+
+No previous questions are listed yet. Expected patterns:
+- **"Name the interfaces/classes of the framework"** — list the tables above.
+- **"Which stores unique elements / key-value pairs?"** — Set / Map.
+- **"Difference between ArrayList and LinkedList / HashMap and HashSet / Collection and Collections"** — use the tables above.
+- **"Output of code adding duplicates"** — List keeps them, Set drops them, Map overwrites the value for the same key.
+
+*Source (GfG): Java Collection Framework Tutorial — https://www.geeksforgeeks.org/java/java-collection-tutorial/ ; ArrayList vs LinkedList — https://www.geeksforgeeks.org/java/arraylist-vs-linkedlist-java/ ; HashMap vs HashSet — https://www.geeksforgeeks.org/java/difference-between-hashmap-and-hashset/*
 
 ## Multithreading & Concurrency in Java (0, 0)
 
@@ -3770,7 +3957,11 @@ This bank already has a couple of MCQs mentioning the Thread class and Runnable 
 
 ### What multithreading is
 
-**Multithreading** lets a single program run several **threads** (independent paths of execution) at the same time, so the CPU can be used more efficiently and the program stays responsive during long-running work.
+A **thread** is a lightweight, independent unit of execution inside a program. A **process** (the running program) can contain many threads; they **share the same memory** but run independently.
+
+**Multithreading** lets a single program run several threads at the same time, so tasks execute in parallel, the CPU is used efficiently, and the program stays responsive during long-running work.
+
+*Analogy:* a restaurant kitchen where one cook prepares rice, another pasta, another salad — all at once.
 
 ### Two ways to create a thread
 
@@ -3795,14 +3986,50 @@ run()    : called DIRECTLY (without start()), behaves like a NORMAL method
            call on the current thread - no new thread is actually created
 ```
 
+| Approach | Use when |
+|---|---|
+| Extend `Thread` | Your class does not extend any other class |
+| Implement `Runnable` | Your class already extends another class (preferred) |
+
+Calling `start()` twice on the same thread throws `IllegalThreadStateException` (standard Java, not from the GfG page).
+
+### Thread life cycle: six states
+
+| State | Meaning |
+|---|---|
+| NEW | Object created, `start()` not yet called |
+| RUNNABLE | After `start()`: running or waiting for CPU |
+| BLOCKED | Waiting to acquire a lock held by another thread |
+| WAITING | Waits indefinitely: `Object.wait()`, `Thread.join()`, `LockSupport.park()` |
+| TIMED_WAITING | Waits for a time: `sleep(ms)`, `wait(timeout)`, `join(timeout)` |
+| TERMINATED | `run()` has finished |
+
+```mermaid
+flowchart LR
+    N["NEW"] -->|"start()"| R["RUNNABLE"]
+    R -->|"lock busy"| B["BLOCKED"]
+    R -->|"wait or join"| W["WAITING"]
+    R -->|"sleep(ms)"| T["TIMED_WAITING"]
+    B --> R
+    W --> R
+    T --> R
+    R -->|"run() ends"| E["TERMINATED"]
+```
+`getState()` returns the current state. WAITING has no timeout; TIMED_WAITING has one.
+
 ### Common Thread methods
 
 ```
 sleep(ms)   : pauses the current thread for the given time
 join()       : makes the calling thread WAIT until this thread finishes
 yield()      : hints that the current thread is willing to let others run
+getState()   : returns the thread's current state
 ```
 - `stop()` exists but is **deprecated** (unsafe — it can leave shared data in an inconsistent state); there is no `go()` method.
+
+### Example output idea
+
+If four threads prepare Pasta, Salad, Dessert and Rice, the printed order may be different every run (e.g. Rice, Pasta, Dessert, Salad) — **thread scheduling is decided by the OS/JVM, so output order is not guaranteed**.
 
 ### Why it matters, and the risk it introduces
 
@@ -3811,20 +4038,77 @@ Benefit : multiple tasks run in parallel, reducing total execution time,
           and the UI/main program stays responsive during background work
 
 Risk    : two threads changing SHARED data at the same time can corrupt it
-          - this is why THREAD-SAFETY (e.g. the `synchronized` keyword)
-          matters whenever threads share mutable state
+          (a RACE CONDITION) - this is why THREAD-SAFETY matters whenever
+          threads share mutable state
 ```
+
+### Synchronization
+
+Controls access to shared resources so only the allowed thread uses them at one time.
+
+| Kind | What it locks |
+|---|---|
+| Synchronized method | Whole method, per object |
+| Synchronized block | Only a critical section (better performance) |
+| Static synchronization | The class level, across all instances |
+
+```java
+class Counter {
+    private int c = 0;
+    synchronized void inc() { c++; }     // one thread at a time per object
+}
+```
+Thread synchronization has two parts: **mutual exclusion** (locking) and **cooperation** (inter-thread communication via `wait()` / `notify()`).
+
+**volatile vs synchronized**
+
+| Feature | volatile | synchronized |
+|---|---|---|
+| Applies to | Variables only | Methods/blocks |
+| Lock | No intrinsic lock | Uses monitor lock |
+| Atomicity | No (just visibility) | Yes |
+| Best for | State flags | Critical sections |
+
+`volatile` makes all threads see the latest value of a variable but does **not** make `count++` atomic.
 
 ```mermaid
 flowchart LR
-    M[Main thread] --> T1[Thread 1 - runs concurrently]
-    M --> T2[Thread 2 - runs concurrently]
-    T1 --> J[join - main waits here]
+    M["Main thread"] --> T1["Thread 1 runs concurrently"]
+    M --> T2["Thread 2 runs concurrently"]
+    T1 --> J["join - main waits here"]
     T2 --> J
 ```
-`join()` is how a main thread can wait for worker threads to finish before continuing, even though those threads ran concurrently with it.
+`join()` is how a main thread can wait for worker threads to finish before continuing.
 
-*Source (GfG): Multithreading in Java — https://www.geeksforgeeks.org/java/multithreading-in-java/*
+### Advantages
+
+- Parallel execution and better CPU utilisation.
+- Responsive applications (background work).
+- Efficient resource and memory sharing among threads.
+- Smoother user experience.
+
+### Common exam traps & quick MCQ facts
+
+- Create a thread: extend `Thread` or implement `Runnable`.
+- `start()` creates a new thread; calling `run()` directly does **not**.
+- Prefer `Runnable` because Java has single inheritance.
+- Six states: NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED.
+- `sleep()` gives TIMED_WAITING; `join()` gives WAITING; waiting for a lock gives BLOCKED.
+- `stop()` is deprecated; no `go()` method exists.
+- Threads share memory; processes do not.
+- Output order of threads is unpredictable.
+- `synchronized` gives mutual exclusion; `volatile` gives visibility only.
+
+### How to answer the previous questions
+
+The bank has MCQs about the Thread class and Runnable interface:
+- **"Which method starts a thread?"** — `start()`. **"Which interface?"** — `Runnable` (method `run()`).
+- **"Which is not a Thread method?"** — `go()` (and `stop()` is deprecated).
+- **"What happens if run() is called directly?"** — normal method call, no new thread.
+- **"Why Runnable over Thread?"** — single inheritance limitation.
+- **"What is a race condition / how prevented?"** — shared data corrupted by simultaneous access; use `synchronized`.
+
+*Source (GfG): Multithreading in Java — https://www.geeksforgeeks.org/java/multithreading-in-java/ ; Thread Lifecycle — https://www.geeksforgeeks.org/java/lifecycle-and-states-of-a-thread-in-java/ ; Synchronization — https://www.geeksforgeeks.org/java/synchronization-in-java/*
 
 ## Lambda Expressions & Functional Interfaces (0, 0)
 
@@ -3841,10 +4125,12 @@ interface Greeting {
 ```
 - `@FunctionalInterface` is optional but recommended: the compiler then flags an error early if a second abstract method is accidentally added.
 - A functional interface **may** also have any number of `default` and `static` methods (which have bodies), since only the single *abstract* method counts.
+- Methods inherited from `Object` (like `equals`) do not count toward the one-abstract-method limit.
+- A functional interface can extend another one, as long as only one abstract method remains.
 
-### Lambda expression
+### Lambda expression (simple idea first)
 
-A short, anonymous block of code that supplies the implementation of a functional interface's one method, without writing out a whole named class.
+A lambda is a **nameless mini-function** you can pass around like a value. It supplies the implementation of a functional interface's one method without writing a whole named class.
 ```java
 Greeting g = (name) -> System.out.println("Hello, " + name);
 g.greet("Rahim");                  // "Hello, Rahim"
@@ -3854,16 +4140,74 @@ new Thread(r).start();
 ```
 ```
 (parameters) -> { body }
+Parts : parameter list  |  arrow token ->  |  body
 ```
+- Introduced in **Java 8**. Lets you pass code as data (a method argument).
+- A lambda can use only **final or effectively final** local variables of the enclosing scope.
+
+### Parameter variations
+
+| Style | Example | Rule |
+|---|---|---|
+| Zero parameters | `() -> System.out.println("Hi")` | Empty parentheses required |
+| One parameter | `n -> System.out.println(n)` | Parentheses optional |
+| Multiple parameters | `(a, b) -> a + b` | Parentheses mandatory |
+| Typed | `(int a, int b) -> { return a + b; }` | If one parameter has a type, all must |
+| Block body | `x -> { return x * 2; }` | Needs braces, `return` and `;` |
+
+### Worked example 1 — calculator
+
+```java
+@FunctionalInterface
+interface Calculator { int calculate(int a, int b); }
+
+Calculator add      = (a, b) -> a + b;
+Calculator multiply = (a, b) -> a * b;
+Calculator subtract = (a, b) -> a - b;
+System.out.println(add.calculate(10, 5));       // 15
+System.out.println(multiply.calculate(10, 5));  // 50
+System.out.println(subtract.calculate(10, 5));  // 5
+```
+One interface, three different behaviours, no extra classes.
+
+### Worked example 2 — forEach and streams
+
+```java
+List<String> names = Arrays.asList("Alice", "Bob", "Charlie", "Adam");
+names.forEach(name -> System.out.println(name));      // prints all four
+names.stream()
+     .filter(n -> n.startsWith("A"))
+     .map(n -> n.toUpperCase())
+     .forEach(System.out::println);                   // ALICE, ADAM
+```
+`forEach` internally uses the `Consumer<T>` interface.
 
 ### Built-in functional interfaces (java.util.function)
 
-```
-Function<T,R>   : takes a T, returns an R
-Predicate<T>     : takes a T, returns a boolean (a test/condition)
-Consumer<T>      : takes a T, returns nothing (just "does something" with it)
-Supplier<T>      : takes nothing, returns a T
-```
+| Interface | Method | Purpose |
+|---|---|---|
+| `Function<T,R>` | `R apply(T t)` | Takes a T, returns an R (transform) |
+| `Predicate<T>` | `boolean test(T t)` | Tests a condition |
+| `Consumer<T>` | `void accept(T t)` | Does something, returns nothing |
+| `Supplier<T>` | `T get()` | Takes nothing, returns a T |
+| `BiConsumer<T,U>` | `void accept(T t, U u)` | Two-argument action |
+| `UnaryOperator<T>` | `T apply(T t)` | Same input and output type |
+
+Older interfaces that are also functional: `Runnable` (`void run()`), `Callable<V>` (`V call()` throws Exception), `Comparator<T>` (`int compare(T,T)`), `Comparable<T>` (`int compareTo(T)`).
+
+### Valid vs invalid lambdas
+
+| Expression | Valid? | Reason |
+|---|---|---|
+| `() -> {}` | Valid | No parameters, empty body |
+| `() -> "geeksforgeeks"` | Valid | Single expression returns value |
+| `() -> { return "geeksforgeeks"; }` | Valid | Braces with return |
+| `(Integer i) -> { return "gfg" + i; }` | Valid | Typed parameter |
+| `() -> { return "Hello" }` | Invalid | Missing semicolon |
+| `(int x, y) -> x + y` | Invalid | Mixed typed and untyped parameters |
+| `(a, b) => a + b` | Invalid | `=>` is JavaScript; Java uses `->` |
+
+### Before and after
 
 | Before Java 8 | With lambda (Java 8+) |
 |---|---|
@@ -3872,12 +4216,39 @@ Supplier<T>      : takes nothing, returns a T
 
 ```mermaid
 flowchart LR
-    I[Functional interface - 1 abstract method] --> L["Lambda: (args) -> body"]
-    L --> C[Compiler generates the implementation]
+    I["Functional interface - 1 abstract method"] --> L["Lambda: (args) -> body"]
+    L --> C["Compiler generates the implementation"]
 ```
 A lambda expression is really just a compact, inline way of implementing a functional interface's single method, without the ceremony of a separate named class.
 
-*Source (GfG): Java Functional Interfaces, Java Lambda Expressions — https://www.geeksforgeeks.org/java/java-functional-interfaces/, https://www.geeksforgeeks.org/java/lambda-expressions-java-8/*
+### Advantages
+
+- Less boilerplate, more readable code.
+- Easy to pass behaviour as an argument.
+- Works very well with Collections and the Stream API.
+- Reduces need for anonymous classes.
+
+### Common exam traps & quick MCQ facts
+
+- Lambda arrow is `->` (not `=>`).
+- Functional interface = **exactly one abstract method**; default/static methods are allowed.
+- `@FunctionalInterface` is optional but gives a compile-time check.
+- Four core types: Consumer (accept), Predicate (test), Function (apply), Supplier (get).
+- Parentheses are optional only for a single untyped parameter.
+- Lambdas can capture only final / effectively final variables.
+- Lambdas arrived in Java 8.
+- `Runnable`, `Comparator`, `Callable` are functional interfaces.
+- `Supplier` takes no input; `Consumer` returns nothing.
+
+### How to answer the previous questions
+
+No previous questions are listed. Expected patterns:
+- **"Which is a valid lambda?"** — pick the one with `->` and correct parentheses/braces, e.g. `(int a, int b) -> { return a + b; }`.
+- **"What is a functional interface?"** — one abstract method; give `Runnable` as example.
+- **"Match interface to method"** — Predicate=test, Consumer=accept, Supplier=get, Function=apply.
+- **"Write a lambda to add two numbers"** — `(a, b) -> a + b` with a one-method interface.
+
+*Source (GfG): Java Functional Interfaces, Java Lambda Expressions — https://www.geeksforgeeks.org/java/functional-interfaces-java/, https://www.geeksforgeeks.org/java/lambda-expressions-java-8/*
 
 ## Static vs Instance Members (0, 0)
 
@@ -3903,6 +4274,17 @@ Cannot be overridden : a static method belongs to the class, not an
                    instance, so a subclass can only HIDE it, not override it
 ```
 
+Static method example:
+```java
+class Geeks {
+    public static void greet() { System.out.println("Hello Geek!"); }
+    public static void main(String[] args) {
+        greet();           // direct call (same class)
+        Geeks.greet();     // using class name
+    }
+}
+```
+
 ### Instance members
 
 Belong to each individual **object**; every object gets its **own copy**.
@@ -3915,7 +4297,18 @@ class Student {
 ```
 Called as        : object.methodName()
 Can access        : both static AND instance members freely
+Has               : the `this` reference to the current object
 Created/destroyed  : along with the object itself
+```
+Instance method example:
+```java
+class Test {
+    String n = "";
+    public void test(String n) { this.n = n; }
+}
+Test t = new Test();
+t.test("GeeksforGeeks");
+System.out.println(t.n);     // GeeksforGeeks
 ```
 
 ### Comparison
@@ -3925,18 +4318,64 @@ Created/destroyed  : along with the object itself
 | Belongs to | The class | Each object |
 | Copies | One, shared by all | One per object |
 | Called via | ClassName.member | object.member |
-| Can access instance members | `No` | Yes |
+| Can access instance members directly | No | Yes |
+| Can use `this` | No | Yes |
+| Runtime polymorphism | Not supported (hiding, not overriding) | Supported (overriding) |
 | Memory | Allocated once at class load | Allocated per object |
+
+### The classic error
+
+```java
+class A {
+    int x = 5;                       // instance variable
+    public static void main(String[] args) {
+        System.out.println(x);       // COMPILE ERROR: non-static variable x
+    }                                // cannot be referenced from a static context
+}
+```
+Fix: create an object (`new A().x`) or make `x` static. This is why `main` (static) cannot call instance methods without an object.
+
+### Tracing example
+
+```java
+class Demo {
+    static int s = 0;
+    int i = 0;
+    Demo() { s++; i++; }
+}
+Demo a = new Demo();
+Demo b = new Demo();
+System.out.println(a.s + " " + a.i);    // 2 1
+```
+`s` is shared (incremented twice -> 2); each object's own `i` is 1.
 
 ```mermaid
 flowchart TD
-    C[Class Counter] -->|shared| S["static count = 3"]
-    O1[Object 1] -->|own copy| I1[instance field]
-    O2[Object 2] -->|own copy| I2[instance field]
-    O1 -.reads/writes.-> S
-    O2 -.reads/writes.-> S
+    C["Class Counter"] -->|"shared"| S["static count = 3"]
+    O1["Object 1"] -->|"own copy"| I1["instance field"]
+    O2["Object 2"] -->|"own copy"| I2["instance field"]
+    O1 -.->|"reads and writes"| S
+    O2 -.->|"reads and writes"| S
 ```
 Every object can see and change the one shared static value, while each object's instance fields remain completely separate from every other object's.
+
+### Common exam traps & quick MCQ facts
+
+- Static = one copy per class; instance = one copy per object.
+- A static method cannot directly use instance variables or `this`.
+- An instance method can use both static and instance members.
+- `main` is `static` so the JVM can call it without creating an object.
+- Static methods are **hidden**, not overridden.
+- A static member can be accessed through an object reference too, but the class name is preferred.
+- Static variables are loaded once at class loading.
+- Static block runs once when the class loads (standard Java, not from GfG page).
+
+### How to answer the previous questions
+
+- **"Output of a counter using static variable"** — count the objects created; static shared value is the total.
+- **"Which can access which?"** — static -> static only; instance -> both.
+- **"Why is main static?"** — runs before any object exists.
+- **"Difference between static and instance method"** — use the comparison table.
 
 *Source (GfG): Static Method vs Instance Method in Java — https://www.geeksforgeeks.org/java/static-methods-vs-instance-methods-in-java/*
 
@@ -3946,7 +4385,15 @@ This bank's Friend Functions topic already covers operator overloading for `<<`/
 
 ### What it is
 
-**Operator overloading** lets an existing operator (`+`, `-`, `==`, `++`...) be given a **new meaning** when used with a user-defined class — another form of compile-time polymorphism.
+**Operator overloading** lets an existing operator (`+`, `-`, `==`, `++`, `[]`...) be given a **new meaning** when used with a user-defined class — another form of **compile-time polymorphism**. It makes code with custom classes natural: `a + b` instead of `a.add(b)`.
+
+Syntax:
+```
+return_type operator symbol(parameters) {
+    // function body
+}
+```
+
 ```cpp
 class Complex {
     int real, imag;
@@ -3957,7 +4404,38 @@ public:
     }
 };
 Complex a(3,4), b(1,2);
-Complex c = a + b;              // calls operator+ automatically
+Complex c = a + b;              // calls operator+ automatically -> (4,6)
+```
+
+### Unary overloading (one operand)
+
+```cpp
+class Number {
+    int value;
+public:
+    Number(int v) : value(v) {}
+    void operator++() { ++value; }      // prefix ++
+    void display() { cout << value; }
+};
+Number n(5);
+++n;
+n.display();                            // 6
+```
+For **postfix** `n++`, the member function takes a dummy `int` parameter: `Number operator++(int)`.
+
+### Binary overloading (two operands)
+
+```cpp
+class Number {
+    int value;
+public:
+    Number(int v) : value(v) {}
+    Number operator+(const Number& n) { return Number(value + n.value); }
+    void display() { cout << value; }
+};
+Number n1(5), n2(10);
+Number n3 = n1 + n2;        // same as n1.operator+(n2)
+n3.display();               // 15
 ```
 
 ### Three ways to implement it
@@ -3970,12 +4448,29 @@ Global function      : a plain non-member, non-friend function - works only
                      if all needed data is already public
 ```
 
+| Feature | Member function | Non-member function |
+|---|---|---|
+| Defined | Inside the class | Outside the class |
+| Left operand | The calling object (`this`) | Passed as an argument |
+| Private access | Direct | Needs friendship |
+| Call form | `a.operator+(b)` | `operator+(a, b)` |
+
+Stream I/O example (must be non-member friend):
+```cpp
+friend ostream& operator<<(ostream& out, const Complex& c) {
+    out << c.real << "+" << c.imag << "i";
+    return out;
+}
+```
+
 ### Rules and restrictions
 
 ```
 At least ONE operand must be a user-defined type
 Cannot CREATE brand new operators (no overloading @ or $)
-Cannot change an operator's PRECEDENCE or how many operands it takes
+Cannot change an operator's PRECEDENCE, ASSOCIATIVITY or how many operands it takes
+Cannot overload only for built-in types (int + int stays unchanged)
+= , [] , () , -> can be overloaded ONLY as member functions
 ```
 ```
 Operators that CANNOT be overloaded:
@@ -3983,27 +4478,64 @@ Operators that CANNOT be overloaded:
     .*  (pointer-to-member)    ?:  (ternary)
     sizeof                     typeid
 ```
+These are tied closely to fundamental language operations and have fixed meaning.
 
-### Unary vs Binary overloading
+### Operators that CAN be overloaded
 
-```
-Unary  : one operand   - e.g. overloading prefix ++obj or -obj (negate)
-Binary  : two operands  - e.g. overloading obj1 + obj2 or obj1 == obj2
-```
+| Group | Operators |
+|---|---|
+| Arithmetic | + - * / % |
+| Relational | == != < > <= >= |
+| Logical | && \|\| ! |
+| Bitwise | & \| ^ ~ << >> |
+| Assignment | = += -= *= /= |
+| Increment/decrement | ++ -- |
+| Other | [] () -> ->* new delete |
+
+### Operator function vs normal function
+
+| Feature | Operator function | Normal function |
+|---|---|---|
+| Syntax | Uses `operator` keyword | Standard name |
+| Invocation | Triggered by using the operator | Called by name |
+| Example | `operator+()` | `add()` |
+
+### Summary table
 
 | Operator type | Example | Typical implementation |
 |---|---|---|
 | Arithmetic | `+`, `-`, `*` | Member or friend function |
 | Relational | `==`, `<` | Member or friend function |
 | Stream I/O | `<<`, `>>` | Must be a friend or global function |
-| Increment/decrement | `++`, `--` | Member function, with a dummy `int` parameter for postfix |
+| Increment/decrement | `++`, `--` | Member function, dummy `int` parameter for postfix |
 
 ```mermaid
 flowchart LR
-    Op["operator+ (a, b)"] --> M[Member function form]
-    Op --> F[Friend function form]
+    Op["a + b"] --> M["Member function: a.operator+(b)"]
+    Op --> F["Friend or global: operator+(a, b)"]
 ```
 Whichever form is used, the compiler translates `a + b` for a class type into a call to whatever `operator+` was defined for it — exactly as it already does for built-in types like `int`.
+
+### Common exam traps & quick MCQ facts
+
+- Operator overloading = **compile-time** polymorphism.
+- Not overloadable: `::`, `.`, `.*`, `?:`, `sizeof`, `typeid`.
+- You cannot create new operators or change precedence/associativity/operand count.
+- At least one operand must be a user-defined type.
+- `<<` and `>>` for streams must be non-member (friend) functions.
+- Binary operator as member function takes **one** parameter; unary takes **zero**.
+- Postfix `++` uses a dummy `int` parameter.
+- `=`, `[]`, `()`, `->` must be member functions.
+- Java does not support user operator overloading (only built-in `+` for strings) (standard fact, not from GfG page).
+
+### How to answer the previous questions
+
+No previous questions are listed. Expected patterns:
+- **"Define operator overloading"** — give new meaning to an operator for user-defined types; compile-time polymorphism.
+- **"Which operators cannot be overloaded?"** — `::`, `.`, `.*`, `?:`, `sizeof`, `typeid`.
+- **"Write operator+ for a class"** — use the Complex/Number template.
+- **"Why friend for `<<`?"** — left operand is `cout`, not the class object.
+- **"Output of ++n code"** — apply the overloaded body (e.g. 5 becomes 6).
 
 *Source (GfG): Operator Overloading in C++ — https://www.geeksforgeeks.org/cpp/operator-overloading-cpp/*
 
@@ -4013,49 +4545,57 @@ Since this bank already tests class design directly ("design a class for X"), UM
 
 ### What a UML class diagram is
 
-A **UML class diagram** visually represents a system's classes, their attributes, their methods, and the relationships between them — used during **Object-Oriented Analysis and Design (OOAD)**, before or alongside coding.
+A **UML class diagram** visually represents a system's classes, their attributes, their methods, and the relationships between them. It is used during **Object-Oriented Analysis and Design (OOAD)**, before or alongside coding. (UML = Unified Modeling Language.)
+
+*Analogy:* an architect's blueprint — you agree on the plan before building.
 
 ### The three-part class box
 
 ```
 +-------------------+
-|     ClassName      |
+|     ClassName      |   <- 1. name (top, centered, bold)
 +-------------------+
-| - attribute1: type |          <- fields, with visibility marks
+| - attribute1: type |   <- 2. attributes (fields), with visibility marks
 | - attribute2: type |
 +-------------------+
-| + method1(): type  |          <- methods, with visibility marks
+| + method1(): type  |   <- 3. methods, with visibility, parameters, return type
 | + method2(): type  |
 +-------------------+
 ```
 ```
-Visibility marks :  +  public      -  private      #  protected
+Visibility marks :  +  public      -  private      #  protected      ~  package/default
 ```
+Parameter direction can be shown as **in**, **out** or **inout**.
 
-### Relationships between classes
+### Relationships between classes (eight kinds)
 
-```
-Association   : a general connection between two classes (a solid line)
-Aggregation    : a "has-a" relationship where the parts CAN exist
-               independently of the whole (hollow diamond)
-Composition    : a STRONGER "has-a" - the parts CANNOT exist without the
-               whole; destroying the whole destroys the parts (filled diamond)
-Inheritance    : "is-a" - a hollow-triangle arrow pointing to the parent
-```
+| Relationship | Meaning | Symbol |
+|---|---|---|
+| Association | General link between two classes | Solid line |
+| Directed association | Link with a direction | Line with open arrow |
+| Aggregation | Weak "has-a": part can exist without the whole | Hollow diamond |
+| Composition | Strong "has-a": part dies with the whole | Filled diamond |
+| Generalization | Inheritance, "is-a" | Hollow triangle arrow to parent |
+| Realization | Class implements an interface | Dashed line with hollow triangle |
+| Dependency | One class temporarily uses another | Dashed arrow |
+| Usage | A class uses services of another | Dashed arrow (stereotype "use") |
+
 ```
   Car ◇----- Wheel        (Aggregation: a Wheel can exist without the Car)
   House ◆----- Room        (Composition: a Room cannot exist without the House)
   Dog -------▷ Animal      (Inheritance)
 ```
 
-### Why it is used
+### Aggregation vs composition
 
-```
-Planning tool   : lets a team agree on a class design BEFORE writing code
-Communication    : gives developers, designers and stakeholders a shared,
-                  precise picture of the system's structure
-Documentation     : records the design decisions for later maintenance
-```
+| Point | Aggregation | Composition |
+|---|---|---|
+| Strength | Weak | Strong |
+| Part lifetime | Independent of whole | Dies with the whole |
+| Diamond | Hollow | Filled |
+| Example | Department - Teacher | House - Room |
+
+### Mermaid class diagram example
 
 ```mermaid
 classDiagram
@@ -4070,16 +4610,68 @@ classDiagram
 ```
 The hollow-triangle arrow is UML's standard symbol for inheritance, pointing from the more specific subclass up to its more general superclass.
 
+### Worked example — reading a diagram
+
+```
+Student
+- name: String
+- roll: int
++ getName(): String
++ setRoll(r: int): void
+```
+Reading it: class `Student`; two **private** attributes (`name`, `roll`); two **public** methods; `getName` returns a String; `setRoll` takes an int and returns nothing. This also shows encapsulation (private data, public methods).
+
+### Why it is used / advantages
+
+- **Planning:** agree on class design before writing code.
+- **Communication:** shared picture for developers, designers, stakeholders.
+- **Documentation:** records design for later maintenance.
+- Speeds up system design and analysis; supports forward and reverse engineering.
+- Reinforces object-oriented principles.
+
+### Applications
+
+- Software design and architecture planning.
+- Database modelling and data-structure representation.
+- System maintenance and documentation.
+- Object-oriented analysis and design; large enterprise applications.
+
+### Common exam traps & quick MCQ facts
+
+- Class box has **three** compartments: name, attributes, methods.
+- `+` public, `-` private, `#` protected, `~` package.
+- Hollow diamond = aggregation; **filled** diamond = composition.
+- Hollow triangle arrow = inheritance (generalization).
+- Dashed line + hollow triangle = realization (interface implementation).
+- Composition: the part cannot exist without the whole.
+- UML class diagram is a **static structure** diagram (not behaviour/time).
+- OOAD = Object-Oriented Analysis and Design.
+- Association is the most general relationship.
+
+### How to answer the previous questions
+
+No previous questions are listed. Expected patterns:
+- **"Draw a class diagram for X"** — three-part box with private attributes and public methods; add relationships (inheritance arrow, composition diamond).
+- **"Aggregation vs composition"** — use the table above.
+- **"What do +, -, # mean?"** — public, private, protected.
+- **"Name the relationships"** — association, aggregation, composition, generalization, realization, dependency.
+
 *Source (GfG): UML Class Diagram — https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-class-diagrams/*
 
 ## Python OOP Basics (0, 0)
 
 Since this bank already names Python as one of the OOP languages, and other IT chapters in this bank cover multiple languages, basic Python OOP syntax (classes, `self`, dunder methods) is a plausible next exam topic.
 
+### Why OOP in Python
+
+Object-oriented programming helps build modular, maintainable and scalable applications by modelling real-world things as **objects** created from **classes**. Python supports all four pillars: encapsulation, inheritance, polymorphism and abstraction.
+
 ### Defining a class in Python
 
+A **class** is a blueprint; an **object** is a specific instance of it.
 ```python
 class Student:
+    school = "BUET"                       # CLASS attribute - shared by all
     def __init__(self, name, roll):      # the CONSTRUCTOR - runs on creation
         self.name = name                  # instance attribute
         self.roll = roll
@@ -4088,8 +4680,12 @@ class Student:
         print(f"{self.name}, roll {self.roll}")
 
 s1 = Student("Rahim", 5)                  # object creation - no `new` keyword
-s1.display()
+s1.display()                              # Rahim, roll 5
+print(s1.school)                          # BUET
 ```
+- `school` is shared across all Student objects.
+- `__init__()` runs automatically on object creation.
+- An object has **state** (attributes), **behaviour** (methods) and **identity** (unique name/id).
 
 ### What `self` means
 
@@ -4098,6 +4694,31 @@ s1.display()
 s1.display()      # Python actually calls Student.display(s1)
 ```
 - `self` is a strong **convention**, not a reserved keyword — any name would technically work, but every Python programmer uses `self`.
+
+### Class attribute vs instance attribute
+
+| Point | Class attribute | Instance attribute |
+|---|---|---|
+| Defined | In class body | Inside `__init__` using `self.` |
+| Shared? | Yes, by all objects | No, each object has its own |
+| Access | `ClassName.attr` or `obj.attr` | `obj.attr` |
+
+### The four pillars in Python
+
+| Pillar | Meaning | Python way |
+|---|---|---|
+| Inheritance | Child class gets parent's properties and methods | `class Dog(Animal):` |
+| Polymorphism | Same operation, different behaviour | Same method name in different classes |
+| Encapsulation | Bundle data and methods, restrict access | `_name`, `__name` convention |
+| Abstraction | Hide details, show only what is needed | Abstract classes (`abc` module) |
+
+```python
+class Animal:
+    def speak(self): print("Some sound")
+class Dog(Animal):                 # inheritance
+    def speak(self): print("Woof")  # overriding -> polymorphism
+Dog().speak()                      # Woof
+```
 
 ### Key differences from Java/C++
 
@@ -4116,13 +4737,42 @@ __init__(self)     : the constructor
 __str__(self)       : controls what print(obj) displays
 __eq__(self, other)  : controls what == does for two objects of this class
 ```
+```python
+class P:
+    def __init__(self, x): self.x = x
+    def __str__(self): return f"P({self.x})"
+    def __eq__(self, o): return self.x == o.x
+print(P(3))             # P(3)
+print(P(3) == P(3))     # True
+```
+"Dunder" = double underscore at both ends.
 
 ```mermaid
 flowchart LR
-    D["class Student:"] --> Init["__init__(self, ...)"]
-    Init --> Obj[Object created, self bound to it]
-    Obj --> M[Other methods called as obj.method()]
+    D["class Student"] --> Init["__init__(self, ...)"]
+    Init --> Obj["Object created, self bound to it"]
+    Obj --> M["Other methods called as obj.method()"]
 ```
 Every instance method in Python takes `self` as an explicit reminder of exactly which object's data the method is working on.
+
+### Common exam traps & quick MCQ facts
+
+- Python constructor is `__init__` (not the class name).
+- No `new` keyword in Python.
+- `self` is the first parameter of instance methods; it is a convention, not a keyword.
+- Python supports multiple inheritance of classes.
+- No true private members; `__name` triggers name mangling.
+- `__str__` controls `print(obj)`; `__eq__` controls `==`.
+- Class attributes are shared; instance attributes are per object.
+- Class is created using the `class` keyword.
+
+### How to answer the previous questions
+
+No previous questions are listed. Expected patterns:
+- **"What is `self`?"** — reference to the current object, first parameter of instance methods.
+- **"Which method is the constructor?"** — `__init__`.
+- **"Difference between Java and Python OOP"** — use the table above.
+- **"Write a Python class with constructor and method"** — use the Student template.
+- **"Output of print(obj)"** — if `__str__` is defined, its return value; otherwise a default object description.
 
 *Source (GfG): Python OOP Concepts, self in Python — https://www.geeksforgeeks.org/python/python-oops-concepts/, https://www.geeksforgeeks.org/python/self-in-python-class/*
