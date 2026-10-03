@@ -4885,28 +4885,191 @@ The bigger of the "leaf work" and the "root work" decides the answer. If equal, 
 
 **Why it may come:** the paper asks "Write the name of the algorithm: knapsack", "Greedy vs DP" and Fibonacci DP. The next classic DP problems are 0/1 knapsack and LCS.
 
-### 0/1 Knapsack
-- Items have value and weight. The bag has capacity W. Each item is **taken whole or not at all**. Maximise value.
-- **Recursive choice:** `knap(W, n) = max( val[n−1] + knap(W − wt[n−1], n−1),  knap(W, n−1) )`. Base: n = 0 or W = 0 → 0.
-- **Tabulation:** `dp[i][j]` = best value using the first `i` items with capacity `j`.
-  - Do not take item i: `dp[i][j] = dp[i−1][j]`
-  - Take item i (if `wt ≤ j`): `dp[i][j] = val + dp[i−1][j − wt]`
-  - Take the maximum. `dp[0][j] = 0`.
-- **Example (GfG):** W = 4, values [1, 2, 3], weights [4, 5, 1] → table last row `0 3 3 3 3` → answer **3**.
+### Big picture — why these two are "classic DP"
+- Both problems have the two DP properties:
+  - **Optimal substructure** — the best answer for the full problem is built from best answers of smaller problems.
+  - **Overlapping subproblems** — plain recursion solves the same small problem again and again.
+- So both go the same road: **plain recursion (exponential) → memoization (top-down) → tabulation (bottom-up) → space-optimised table**.
+- Simple analogy (not from GfG): packing a travel bag with a weight limit (knapsack) and finding the longest common "story line" in two versions of a document (LCS, as `diff` does).
+
+---
+
+### Part A — 0/1 Knapsack
+
+#### Definition (GfG)
+- You have `n` items. Item `i` has value `val[i]` and weight `wt[i]`. The bag (knapsack) has capacity `W`.
+- Pick items so that the **total weight ≤ W** and the **total value is maximum**.
+- **0/1** means each item is either **taken whole (1) or left (0)**. No fractions, no taking the same item twice.
+- GfG example: W = 4, val = [1, 2, 3], wt = [4, 5, 1] → answer **3** (take only the item of weight 1, value 3).
+
+#### Symbols
+| Symbol | Meaning |
+|---|---|
+| n | number of items |
+| W | capacity of the knapsack |
+| val[i], wt[i] | value and weight of item i |
+| dp[i][j] | best value using the **first i items** with capacity **j** |
+
+#### The recursive choice (the heart of the problem)
+For the last item there are only two choices:
+1. **Skip it** → `knap(W, n−1)`.
+2. **Take it** (only if `wt[n−1] ≤ W`) → `val[n−1] + knap(W − wt[n−1], n−1)`.
+- Answer = maximum of the two. Base case: `n = 0` or `W = 0` → 0.
+- `knap(W, n) = max( val[n−1] + knap(W − wt[n−1], n−1),  knap(W, n−1) )`.
+
+#### Tabulation recurrence (GfG)
+- `dp[0][j] = 0` and `dp[i][0] = 0`.
+- If item i does **not fit** (`wt[i−1] > j`): `dp[i][j] = dp[i−1][j]`.
+- If it **fits**: `dp[i][j] = max( dp[i−1][j],  val[i−1] + dp[i−1][j − wt[i−1]] )`.
+- Final answer = `dp[n][W]`.
+
+#### Step-by-step algorithm (bottom-up)
+1. Make a table of `(n+1)` rows and `(W+1)` columns, fill row 0 and column 0 with 0.
+2. For each item `i = 1..n`, for each capacity `j = 1..W`, apply the recurrence above.
+3. Read the answer in the bottom-right cell `dp[n][W]`.
+4. (To know **which** items) trace back: if `dp[i][j] ≠ dp[i−1][j]`, item i was taken → `j = j − wt[i−1]`; move to row i−1.
+
+#### Worked example 1 (my working, not from GfG)
+Items: wt = [1, 3, 4, 5], val = [1, 4, 5, 7], **W = 7**.
+
+| i (item: wt, val) | j=0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| 0 (none) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 (1, 1) | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 2 (3, 4) | 0 | 1 | 1 | 4 | 5 | 5 | 5 | 5 |
+| 3 (4, 5) | 0 | 1 | 1 | 4 | 5 | 6 | 6 | **9** |
+| 4 (5, 7) | 0 | 1 | 1 | 4 | 5 | 7 | 8 | **9** |
+
+- Sample cell: `dp[3][7] = max(dp[2][7] = 5, 5 + dp[2][3] = 5 + 4 = 9) = 9`.
+- Answer **9**. Trace back: dp[4][7] = dp[3][7] → item 4 not taken; dp[3][7] ≠ dp[2][7] → item 3 taken, j = 3; dp[2][3] ≠ dp[1][3] → item 2 taken, j = 0. Items {wt 3, wt 4} → value 4 + 5 = 9.
+
+#### Worked example 2 — why greedy fails for 0/1 (my working)
+- Same items. Value/weight ratios: 1, 1.33, 1.25, **1.4**.
+- Greedy-by-ratio takes wt 5 (val 7) first, capacity left 2 → takes wt 1 (val 1) → total **8**.
+- DP gives **9**. So **greedy is not optimal for 0/1 knapsack**; it is optimal only for the **fractional** knapsack.
+
+#### Worked example 3 — GfG example
+- W = 4, val = [1, 2, 3], wt = [4, 5, 1]. Item 2 (wt 5) never fits. Item 1 (wt 4, val 1) or item 3 (wt 1, val 3) — both together weigh 5 > 4. Best = **3**.
+
+#### Code — space-optimised (GfG "expected solution", C++)
+```cpp
+int knapsack(int W, vector<int> &val, vector<int> &wt) {
+    vector<int> dp(W + 1, 0);                 // dp[j] = best value with capacity j
+    for (int i = 1; i <= wt.size(); i++) {    // take items one by one
+        for (int j = W; j >= wt[i - 1]; j--) {   // go BACKWARDS over capacity
+            dp[j] = max(dp[j], dp[j - wt[i - 1]] + val[i - 1]);  // skip vs take
+        }
+    }
+    return dp[W];
+}
+```
+- Line 2: a single 1-D array of size W+1 replaces the 2-D table.
+- Line 4: loop runs from W down to wt — **right to left** so `dp[j − wt]` still holds the **previous row's** value (each item used at most once).
+- Line 5: `max(skip, take)`.
+- For example 1 the function returns **9**.
+- Trap (not from GfG): looping **left to right** lets the same item be used many times — that solves the **unbounded** knapsack instead.
+
+#### Complexity of every approach (GfG)
 | Approach | Time | Space |
 |---|---|---|
-| Plain recursion | O(2ⁿ) | O(n) |
-| Memoization | O(n·W) | O(n·W) |
-| Tabulation | O(n·W) | O(n·W) |
+| Plain recursion | O(2ⁿ) | O(n) (call stack) |
+| Memoization (top-down) | O(n·W) | O(n·W) |
+| Tabulation (bottom-up) | O(n·W) | O(n·W) |
 | Space-optimised (1-D array, loop capacity backwards) | O(n·W) | **O(W)** |
-- Fractional knapsack is greedy. **0/1 knapsack needs DP** (greedy by ratio can fail).
+- O(n·W) is called **pseudo-polynomial** — it depends on the numeric value W, not on the input size; 0/1 knapsack (decision form) is **NP-complete** (not from GfG).
 
-### Longest Common Subsequence (LCS)
-- A **subsequence** keeps the order but need not be next to each other. A string of length n has **2ⁿ** subsequences. LCS is the longest one that appears in **both** strings.
-- Examples: `"ABC"` and `"ACD"` → `"AC"` (2). `"AGGTAB"` and `"GXTXAYB"` → `"GTAB"` (4).
-- **Recurrence:** if `s1[i−1] == s2[j−1]`: `dp[i][j] = dp[i−1][j−1] + 1`. Else `dp[i][j] = max(dp[i−1][j], dp[i][j−1])`. First row/column are 0.
-- Time **O(m·n)**, space O(m·n) (or O(n) with two rows). Plain recursion is O(2^min(m,n)).
-- Uses: `diff` tools, Git version comparison, DNA comparison. Related: edit distance, longest palindromic subsequence.
+#### Knapsack variants
+| Variant | Rule | Method |
+|---|---|---|
+| **0/1 knapsack** | each item whole or not, once | **DP** |
+| **Fractional knapsack** | can take a fraction of an item | **Greedy** by value/weight ratio, O(n log n) |
+| Unbounded knapsack | each item may be taken any number of times | DP, forward capacity loop (not from GfG) |
+| Subset sum | is there a subset with sum exactly S? | Same DP table with true/false (not from GfG) |
+
+---
+
+### Part B — Longest Common Subsequence (LCS)
+
+#### Definitions (GfG)
+- **Subsequence:** delete zero or more characters **without changing the order** of the rest. Characters need **not** be next to each other. "ACE" is a subsequence of "ABCDE".
+- **Substring:** characters must be **next to each other** (contiguous). "BCD" is a substring of "ABCDE"; "ACE" is not.
+- A string of length n has **2ⁿ** subsequences (each character in or out).
+- **LCS** = the longest subsequence present in **both** strings.
+
+| Input | LCS | Length |
+|---|---|---|
+| "ABC", "ACD" | "AC" | 2 |
+| "AGGTAB", "GXTXAYB" | "GTAB" | 4 |
+| "ABC", "CBA" | "A" or "B" or "C" | 1 |
+| "ABCDGH", "AEDFHR" | "ADH" | 3 |
+
+#### Recurrence (compare the last characters)
+- If either string is empty → 0.
+- **Match** (`s1[i−1] == s2[j−1]`): `dp[i][j] = dp[i−1][j−1] + 1` (go diagonal, add 1).
+- **No match**: `dp[i][j] = max(dp[i−1][j], dp[i][j−1])` (drop one char from either string, keep the better).
+- GfG trace: `LCS("ABX","ACX") = 1 + LCS("AB","AC")`; `LCS("AB","AC") = max(LCS("A","AC"), LCS("AB","A"))` → result 2.
+
+#### Step-by-step (bottom-up)
+1. Table of size `(m+1) × (n+1)`; row 0 and column 0 = 0.
+2. Fill row by row using the recurrence.
+3. `dp[m][n]` = length of the LCS.
+4. **To print the LCS**, start at `dp[m][n]`: if the characters match, take the character and move **diagonally**; else move to the **larger** of the upper / left cell. Reverse the collected characters at the end.
+
+#### Worked example (my working, not from GfG): X = "ABCB", Y = "BDCB"
+| | Ø | B | D | C | B |
+|---|---|---|---|---|---|
+| **Ø** | 0 | 0 | 0 | 0 | 0 |
+| **A** | 0 | 0 | 0 | 0 | 0 |
+| **B** | 0 | **1** | 1 | 1 | 1 |
+| **C** | 0 | 1 | 1 | **2** | 2 |
+| **B** | 0 | 1 | 1 | 2 | **3** |
+- Bottom-right = **3**. Trace back: B=B (diagonal) → C=C (diagonal) → … → B=B. Collected backwards "BCB" → LCS = **"BCB"**.
+
+#### GfG filled table: X = "MZJAWXU", Y = "XMJYAZU" → LCS = **"MJAU"** (length 4)
+- Trace back from the bottom-right cell following the matches M, J, A, U.
+
+#### Code — tabulation (GfG, Python)
+```python
+def lcs(S1, S2):
+    m = len(S1)
+    n = len(S2)
+    dp = [[0] * (n + 1) for x in range(m + 1)]   # (m+1) x (n+1) table of 0s
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if S1[i - 1] == S2[j - 1]:            # characters match
+                dp[i][j] = dp[i - 1][j - 1] + 1   # diagonal + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])  # best of up / left
+    return dp[m][n]
+
+print(lcs("AGGTAB", "GXTXAYB"))   # Output: 4
+```
+- Printing version (GfG) outputs: `LCS of AGGTAB and GXTXAYB is GTAB`.
+
+#### Complexity (GfG)
+| Approach | Time | Space |
+|---|---|---|
+| Naive recursion | O(2^min(m,n)) | O(min(m,n)) |
+| Memoization | O(m·n) | O(m·n) |
+| Tabulation | O(m·n) | O(m·n) |
+| Space-optimised (one 1-D row + `prev` diagonal variable) | O(m·n) | **O(n)** |
+
+#### Applications (GfG)
+- `diff` utility (find differences between two files), **Git** / version control (track changes), detecting additions, deletions, modifications.
+- DNA / protein sequence comparison (not from GfG).
+- Related problems: printing LCS, **edit distance**, LCS of 3 strings, longest common **substring**, longest palindromic subsequence, shortest common supersequence, minimum insertions/deletions.
+
+---
+
+### Knapsack vs LCS vs Fibonacci (comparison)
+| Point | 0/1 Knapsack | LCS | Fibonacci DP |
+|---|---|---|---|
+| State | (item i, capacity j) | (prefix i of s1, prefix j of s2) | n |
+| Table | (n+1) × (W+1) | (m+1) × (n+1) | 1-D |
+| Choice per cell | skip vs take | match → diagonal, else max(up, left) | f(n−1) + f(n−2) |
+| Time | O(n·W) | O(m·n) | O(n) |
+| Best space | O(W) | O(n) | O(1) |
+| Naive recursion | O(2ⁿ) | O(2^min(m,n)) | O(2ⁿ) |
 
 ```mermaid
 flowchart TD
@@ -4917,36 +5080,231 @@ flowchart TD
 ```
 For each item you choose the better of "skip" and "take".
 
-*Source (GfG): 0-1-knapsack-problem-dp-10, longest-common-subsequence-dp-4 — https://www.geeksforgeeks.org/dsa/0-1-knapsack-problem-dp-10/*
+```mermaid
+flowchart TD
+  S["Cell (i, j)"] --> M{"s1[i-1] == s2[j-1]?"}
+  M -->|"Yes"| Dg["dp[i][j] = dp[i-1][j-1] + 1"]
+  M -->|"No"| Mx["dp[i][j] = max(up, left)"]
+```
+LCS: a match moves diagonally and adds 1; a mismatch copies the larger neighbour.
+
+### Advantages / disadvantages of the DP approach
+- Advantages: turns O(2ⁿ) into polynomial (or pseudo-polynomial) time; always gives the **optimal** answer; the table also lets you **reconstruct** the chosen items / the LCS string.
+- Disadvantages: needs O(n·W) or O(m·n) memory (unless optimised); knapsack DP becomes slow when W is huge; space-optimised versions lose the ability to trace back the actual answer (not from GfG).
+- GfG on bottom-up vs top-down: bottom-up is simple and predictable but fills the whole table; top-down solves only the needed subproblems but has recursion overhead.
+
+### Common exam traps & quick MCQ facts
+- 0/1 knapsack → **Dynamic Programming**; fractional knapsack → **Greedy**.
+- 0/1 knapsack DP time = **O(n·W)** (pseudo-polynomial); space-optimised = **O(W)**.
+- Space-optimised knapsack loops capacity **from W down to wt** (backwards).
+- Naive recursive knapsack = **O(2ⁿ)**.
+- LCS DP time = **O(m·n)**; naive = **O(2^min(m,n))**.
+- A string of length n has **2ⁿ** subsequences.
+- **Subsequence ≠ substring**: subsequence need not be contiguous.
+- LCS("AGGTAB", "GXTXAYB") = **"GTAB"**, length **4** (most quoted example).
+- LCS match rule = **diagonal + 1**; mismatch = **max(up, left)**.
+- LCS is used by the **diff** utility and **Git**.
+- Both problems show **optimal substructure + overlapping subproblems**.
+- LCS may not be unique ("ABC" vs "CBA" has three LCS of length 1), but its **length** is unique.
+
+### How to answer the previous questions
+- No question has been asked on these by name yet. Likely patterns:
+- **"Write the name of the algorithm: knapsack / which technique solves 0/1 knapsack?"** → Dynamic Programming (fractional → Greedy); give the recurrence `max(skip, take)` and O(n·W).
+- **"Solve this 0/1 knapsack instance"** → draw the `(n+1) × (W+1)` table as in worked example 1, fill row by row, answer = bottom-right cell, then trace back to list the items.
+- **"Why does greedy fail for 0/1 knapsack?"** → show the ratio counter-example (greedy 8, DP 9).
+- **"Find the LCS of two strings / its length"** → draw the `(m+1) × (n+1)` table, apply match/mismatch rule, trace back for the string.
+- **"Subsequence vs substring"** → contiguous or not; 2ⁿ subsequences.
+- **"Time complexity of LCS / knapsack"** → O(m·n) / O(n·W); naive versions exponential.
+
+*Source (GfG): 0-1-knapsack-problem-dp-10, longest-common-subsequence-dp-4, printing-longest-common-subsequence — https://www.geeksforgeeks.org/dsa/0-1-knapsack-problem-dp-10/, https://www.geeksforgeeks.org/dsa/longest-common-subsequence-dp-4/, https://www.geeksforgeeks.org/dsa/printing-longest-common-subsequence/. Worked examples 1–2, the "ABCB/BDCB" table, the analogy, variants marked and the NP-complete remark are (not from GfG).*
 
 ## Backtracking (N-Queens, Sudoku, Rat in a Maze) (0, 0)
 
 **Why it may come:** the paper has the design paradigms question ("which algorithm cannot be designed without recursion?"). Backtracking is the next standard paradigm after greedy and DP.
 
 ### Definition
-Backtracking builds a solution **step by step**. If a partial choice leads to a **dead end**, it **undoes** (backtracks) and tries another choice.
+- **Simple:** try a choice; if it leads to a dead end, **go back one step and try the next choice** — like walking in a maze and returning to the last junction when you hit a wall.
+- **GfG:** "Backtracking is a problem-solving algorithmic technique that involves finding a solution **incrementally** by trying different options and **undoing them if they lead to a dead end**."
+- Backtracking builds a solution **step by step**. If a partial choice leads to a **dead end**, it **undoes** (backtracks) and tries another choice.
+- It is almost always written with **recursion**: the recursion stack remembers where to come back to.
 
-### General steps
-1. Pick a starting choice. 2. Extend it with the next choice. 3. If it is a full valid solution, return it. 4. If it breaks a rule, **undo** and try the next option. 5. Stop when a solution is found or all options are tried.
+### General steps (GfG)
+1. **Choose** — pick an option that may lead toward a solution.
+2. **Explore** — move forward recursively with this choice.
+3. **Check validity** — if the state breaks a rule (a constraint), **undo** the choice and try the next option.
+4. **Repeat** — until a solution is found or all possibilities are tried.
+
+Short form: 1. Pick a starting choice. 2. Extend it with the next choice. 3. If it is a full valid solution, return it. 4. If it breaks a rule, **undo** and try the next option. 5. Stop when a solution is found or all options are tried.
+
+### General template (pseudocode, not from GfG)
+```
+solve(state):
+    if state is a complete solution:
+        record / print it
+        return true
+    for each choice c available in state:
+        if isValid(state, c):          // pruning check
+            apply c to state           // CHOOSE
+            if solve(state): return true   // EXPLORE (remove this line to find ALL solutions)
+            undo c from state          // UNCHOOSE = backtrack
+    return false                       // dead end
+```
+- The pair **apply → recurse → undo** is the signature of backtracking.
+
+### State-space tree (not from GfG)
+- Every possible sequence of choices forms a tree: root = empty solution, each level = one decision, leaves = full candidates.
+- Backtracking is a **DFS** on this tree. When a node fails `isValid`, its **whole subtree is pruned** (never visited).
+- A node that can still lead to a solution is called **promising**; a node that cannot is **non-promising**.
+
+### Types of backtracking problems (not from GfG)
+| Type | Question asked | Example |
+|---|---|---|
+| Decision | Is there **any** solution? | Can this Sudoku be solved? |
+| Optimization | Which is the **best** solution? | Longest path in a maze |
+| Enumeration | List **all** solutions | All 92 solutions of 8-Queens, all permutations |
 
 ### Backtracking vs brute force
-Brute force tries **every** possibility. Backtracking **prunes** (cuts) a branch as soon as a rule is broken, so it checks far fewer cases.
+- Brute force tries **every** possibility (generate all, then test).
+- Backtracking **prunes** (cuts) a branch as soon as a rule is broken, so it checks far fewer cases.
+- Worst case is still exponential, but in practice it is much faster.
 
-### Classic problems
+### Backtracking vs recursion (GfG)
+| Aspect | Backtracking | Recursion |
+|---|---|---|
+| Path exploration | Explores only feasible paths, prunes invalid ones early | Explores all paths without early validation |
+| Control | Manages state explicitly (apply / undo) | Managed by the call stack |
+| Problem type | Many constrained choices | Breaking a problem into smaller similar ones |
+| Examples | N-Queens, Sudoku, Rat in Maze, Knight's Tour, Graph colouring | Tree traversal, Tower of Hanoi, Merge Sort, Divide & Conquer |
+- Every backtracking algorithm uses recursion (or an explicit stack), but not every recursive algorithm is backtracking.
+
+### Classic problems (GfG list)
 | Problem | Idea |
 |---|---|
 | **N-Queens** | Place N queens so none attack each other. Place one per row, undo if a column/diagonal clashes |
-| **Sudoku** | Try digits in empty cells, undo when a row/column/box rule breaks |
-| **Rat in a maze** | Move in 4 directions, back up at a wall |
-| Knight's tour | Visit every square once |
-| Subset sum, permutations, Hamiltonian cycle | Try and undo |
+| **Sudoku** | Try digits 1–9 in empty cells, undo when a row/column/3×3 box rule breaks |
+| **Rat in a maze** | Move in 4 directions, back up at a wall or visited cell |
+| Knight's tour | Move a knight so it visits every square once |
+| **m-colouring** | Colour graph vertices with ≤ m colours so neighbours differ |
+| Hamiltonian cycle | Visit every vertex exactly once and return |
+| Subset sum, permutations, combinations | Try including/excluding, undo |
+
+### Worked example 1 — N-Queens (GfG)
+- Place n queens on an n×n board so that no two share a **row, column or diagonal**.
+- n = 4 → **2 solutions**: [2, 4, 1, 3] and [3, 1, 4, 2] (column of the queen in rows 1..4).
+- n = 2 and n = 3 → **no solution**; n = 1 → 1; **n = 8 → 92 solutions**.
+
+**Trace for n = 4 (my working, following GfG's row-by-row method):**
+1. Row 1 → column 1.
+2. Row 2 → columns 1 (same column) and 2 (diagonal) fail → column 3.
+3. Row 3 → every column fails (column or diagonal clash) → **backtrack**: row 2 moves to column 4.
+4. Row 3 → column 2 is safe. Row 4 → every column fails → backtrack; row 3 has no other safe column; row 2 has no more columns → backtrack to row 1.
+5. Row 1 → column 2. Row 2 → column 4. Row 3 → column 1. Row 4 → column 3. **Solution [2, 4, 1, 3]**.
+```
+. Q . .
+. . . Q
+Q . . .
+. . Q .
+```
+
+**isSafe check (GfG):** no queen in the same column above, the upper-left diagonal is clear, the upper-right diagonal is clear (only rows above need checking because we fill row by row).
+
+**C code (my code following GfG's logic):**
+```c
+#include <stdio.h>
+#define N 4
+int board[N][N];
+
+int isSafe(int row, int col) {
+    for (int i = 0; i < row; i++)                 // same column above
+        if (board[i][col]) return 0;
+    for (int i = row-1, j = col-1; i >= 0 && j >= 0; i--, j--)  // upper-left diagonal
+        if (board[i][j]) return 0;
+    for (int i = row-1, j = col+1; i >= 0 && j < N; i--, j++)   // upper-right diagonal
+        if (board[i][j]) return 0;
+    return 1;
+}
+
+int solve(int row) {
+    if (row == N) return 1;                       // all queens placed
+    for (int col = 0; col < N; col++) {
+        if (isSafe(row, col)) {
+            board[row][col] = 1;                  // choose
+            if (solve(row + 1)) return 1;         // explore
+            board[row][col] = 0;                  // undo = backtrack
+        }
+    }
+    return 0;                                     // no column works -> dead end
+}
+
+int main() {
+    if (solve(0))
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) printf("%c ", board[i][j] ? 'Q' : '.');
+            printf("\n");
+        }
+    return 0;
+}
+```
+- Output: the board above with queens at columns 2, 4, 1, 3.
+- `board[row][col] = 0;` is the backtracking line.
+
+**N-Queens versions (GfG):**
+| Version | Safety check | Time | Space |
+|---|---|---|---|
+| Naive backtracking | scan column + 2 diagonals | O(n!) | O(n²) |
+| With hashing (arrays `cols`, `leftDiagonal[i − j + n − 1]`, `rightDiagonal[i + j]`) | O(1) | O(n!) | O(n) |
+| With bitmasks | O(1) bit tests | O(n!) | O(n) |
+
+### Worked example 2 — Subset sum (my working, not from GfG)
+- Set {3, 4, 5, 6}, target **9**. Decide each number: include or exclude; stop a branch when the sum exceeds 9.
+- 3 → 3+4 = 7 → 7+5 = 12 > 9 ✗ (prune) → 7+6 = 13 ✗ → back: 3+5 = 8 → 8+6 = 14 ✗ → back: 3+6 = **9 ✓** → {3, 6}.
+- Continuing for all solutions also finds **{4, 5}**.
+
+### Worked example 3 — All permutations of "ABC" (not from GfG)
+```python
+def permute(s, l, r):
+    if l == r:
+        print("".join(s))
+        return
+    for i in range(l, r + 1):
+        s[l], s[i] = s[i], s[l]      # choose: swap
+        permute(s, l + 1, r)         # explore
+        s[l], s[i] = s[i], s[l]      # undo: swap back (backtrack)
+
+permute(list("ABC"), 0, 2)
+```
+- Output: `ABC ACB BAC BCA CBA CAB` (n! = 6 lines).
+
+### Complexity (typical worst cases)
+| Problem | Time | Note |
+|---|---|---|
+| N-Queens | **O(n!)** | GfG |
+| Permutations of n items | O(n · n!) | not from GfG |
+| Subsets / subset sum | O(2ⁿ) | not from GfG |
+| Sudoku (9×9) | O(9^(empty cells)) | not from GfG |
+| Rat in a maze (n×n) | O(4^(n²)) | not from GfG |
+| m-colouring (V vertices) | O(m^V) | not from GfG |
+- Space is usually O(depth of recursion) + the board / state.
+
+### Backtracking vs other paradigms
+| Point | Backtracking | Branch & Bound | Dynamic Programming | Greedy |
+|---|---|---|---|---|
+| Search order | DFS on state-space tree | BFS / best-first / DFS | Table of subproblems | One choice per step, never undone |
+| Prunes by | constraint violation (feasibility) | bound on cost (optimality) | – | – |
+| Typical goal | any / all feasible solutions | optimal solution | optimal value | quick (maybe optimal) answer |
+| Example | N-Queens, Sudoku | 0/1 knapsack, TSP | LCS, knapsack | Activity selection |
+(not from GfG)
+
+### When to use / not use (GfG)
+- **Use:** constraint satisfaction problems, search problems where bad branches can be pruned early, when **all** solutions are needed, combinatorial generation (permutations, subsets).
+- **Avoid:** when greedy or DP solves it more directly; when no pruning is possible; very large inputs; when only one optimal answer is needed and DP/greedy/graph search is faster.
 
 ### Good and bad
-- Good: finds a solution if one exists, works for constraint problems, systematic.
-- Bad: **exponential** time in the worst case, slow for big search spaces.
+- Good (GfG): prunes impossible branches, explores only viable paths, handles many constraints, **guarantees finding all valid solutions**; finds a solution if one exists; systematic.
+- Bad (GfG): **exponential** time in the worst case, needs explicit state management (apply/undo), poor when little pruning is possible, slower than DP/greedy for some problems.
 
 ### Uses
-Puzzle solving, maze navigation, scheduling, generating permutations and combinations.
+Puzzle solving (Sudoku, crosswords), maze navigation, scheduling and resource allocation, network optimisation, generating permutations, combinations and subsets.
 
 ```mermaid
 flowchart TD
@@ -4959,24 +5317,86 @@ flowchart TD
 ```
 Try, check, and undo when the choice breaks a rule.
 
-*Source (GfG): backtracking-algorithms — https://www.geeksforgeeks.org/dsa/backtracking-algorithms/*
+### Common exam traps & quick MCQ facts
+- Backtracking = **DFS** over the state-space tree + pruning.
+- It is implemented with **recursion** (or an explicit stack) — it cannot be written naturally without it.
+- 8-Queens has **92** solutions; 4-Queens has **2**; 2- and 3-Queens have **none**.
+- N-Queens time complexity: **O(n!)**.
+- Backtracking prunes on **feasibility**; Branch & Bound prunes on a **cost bound** (optimisation).
+- Worst-case time of backtracking is **exponential**.
+- Sudoku, N-Queens, Rat in a Maze, Knight's Tour, m-colouring, Hamiltonian cycle → **backtracking**.
+- Activity selection / Huffman → greedy, not backtracking.
+- In N-Queens with hashing, left diagonal index = **i − j + n − 1**, right diagonal index = **i + j**.
+- The "undo" step is what separates backtracking from plain recursion.
+- Backtracking can find **all** solutions; greedy gives only one.
+
+### How to answer the previous questions
+- **"Which algorithm cannot be designed without recursion?"** → backtracking (and DFS-style search) depends on recursion / a stack to return to the previous choice; mention the apply → recurse → undo pattern.
+- **"Define backtracking / write its steps"** → GfG definition + the 4 steps (choose, explore, check, repeat) + the state-space-tree idea.
+- **"Solve the 4-Queens / 8-Queens problem"** → row-by-row placement trace as in worked example 1; answer [2, 4, 1, 3] and [3, 1, 4, 2]; 8-Queens has 92 solutions.
+- **"Backtracking vs brute force / vs branch and bound / vs recursion"** → use the comparison tables above.
+- **"Name problems solved by backtracking"** → N-Queens, Sudoku, Rat in Maze, Knight's Tour, m-colouring, Hamiltonian cycle, subset sum.
+
+*Source (GfG): backtracking-algorithms, introduction-to-backtracking-2, n-queen-problem-backtracking-3 — https://www.geeksforgeeks.org/dsa/backtracking-algorithms/, https://www.geeksforgeeks.org/dsa/introduction-to-backtracking-2/, https://www.geeksforgeeks.org/dsa/n-queen-problem-backtracking-3/. The pseudocode template, state-space-tree terms, problem types table, subset-sum and permutation examples, C code, complexities marked and the paradigm comparison table are (not from GfG).*
 
 ## Disjoint Set (Union-Find) (0, 0)
 
 **Why it may come:** the paper's MCQ lists "Disjoint Set Data Structure" as a cycle-detection method and Kruskal questions appear many times. Union-Find is the engine inside Kruskal.
 
 ### Idea
-Two sets are **disjoint** if they share no element. The structure keeps many disjoint sets and supports two operations:
+- **Simple:** keep people in **friend groups**. You want two fast answers: "which group is X in?" and "merge X's group with Y's group".
+- **GfG:** "Two sets are called **disjoint** sets if they don't have any element in common. The disjoint set data structure is used to store such sets."
+- Other names: **Union-Find**, **DSU (Disjoint Set Union)**, merge-find set.
+
+The structure keeps many disjoint sets and supports these operations (GfG):
 - **`find(x)`**: return the **representative (root)** of the set that has `x`. (Follow `parent[]` until `parent[i] == i`.)
 - **`union(x, y)`**: merge the two sets by making one root the parent of the other.
+- **Membership test**: x and y are in the same set **iff** `find(x) == find(y)`.
+
+### GfG friendship example
+- 10 people a–j grouped by direct or indirect friendship: G1 = {a, b, d}, G2 = {c, f, i}, G3 = {e, g, j}, G4 = {h}.
+- Query "are X and Y connected through any chain?" → compare their representatives.
+
+### How it is stored (GfG)
+- **Parent array:** `parent[i]` = parent of element i. Each set is a **tree**; the **root is the representative** and satisfies `parent[i] = i`.
+- Initially every element is its own set: `parent[i] = i`.
+- With union by rank, a second array `rank[]` (≈ tree height); with union by size, `size[]` (number of elements).
+
+### Basic (naive) version — GfG Python
+```python
+class UnionFind:
+    def __init__(self, size):
+        self.parent = list(range(size))     # every element is its own root
+
+    def find(self, i):
+        if self.parent[i] == i:              # reached the root
+            return i
+        return self.find(self.parent[i])     # climb up
+
+    def unite(self, i, j):
+        irep = self.find(i)
+        jrep = self.find(j)
+        self.parent[irep] = jrep             # hang one root under the other
+```
 
 ### Basic version problem
-Trees can become like a **linked list**, so operations take O(n) in the worst case.
+Trees can become like a **linked list** (skewed), so operations take **O(n)** in the worst case (GfG: "linear worst-case time complexity"). Example: union(0,1), union(1,2), union(2,3)… can build a chain 0→1→2→3….
 
 ### Two optimisations
-1. **Path compression** (in `find`): after finding the root, point every node on the path **directly to the root**. This flattens the tree.
+1. **Path compression** (in `find`): after finding the root, point every node on the path **directly to the root**. This flattens the tree. GfG: "It speeds up the data structure by compressing the height of the trees."
 2. **Union by rank (or size):** attach the **shorter** tree under the **taller** one. If ranks are equal, pick one and add 1 to its rank.
-- With both: amortised time **O(α(n))** per operation, where α is the **inverse Ackermann function** (almost constant). Space O(n).
+
+**Union by rank rules (GfG):**
+| Condition | Action | Rank change |
+|---|---|---|
+| rank[xRoot] < rank[yRoot] | parent[xRoot] = yRoot | none |
+| rank[xRoot] > rank[yRoot] | parent[yRoot] = xRoot | none |
+| equal | parent[yRoot] = xRoot | rank[xRoot] + 1 |
+- GfG note: with path compression, rank can become **larger than the real height** (it is an upper bound).
+
+**Union by size rules (GfG):** smaller-size tree goes under the larger one; the larger root's size += smaller size; equal → any order.
+
+- With both: amortised time **O(α(n))** per operation, where α is the **inverse Ackermann function** (almost constant, ≤ 4 for any practical n). Space O(n). Initialisation O(n).
 
 ```
 find(i):  if parent[i] != i : parent[i] = find(parent[i]) ; return parent[i]
@@ -4984,13 +5404,91 @@ union(x,y): rx=find(x); ry=find(y); if rx==ry return
             attach lower rank root under higher rank root
 ```
 
+### Optimised code (GfG, C++) with line notes
+```cpp
+class DisjointUnionSets {
+    vector<int> rank, parent;
+public:
+    DisjointUnionSets(int n) {
+        rank.resize(n, 0);
+        parent.resize(n);
+        for (int i = 0; i < n; i++) parent[i] = i;     // n single sets
+    }
+    int find(int i) {
+        int root = parent[i];
+        if (parent[root] != root)
+            return parent[i] = find(root);             // path compression
+        return root;
+    }
+    void unionSets(int x, int y) {
+        int xRoot = find(x), yRoot = find(y);
+        if (xRoot == yRoot) return;                    // already together
+        if (rank[xRoot] < rank[yRoot]) parent[xRoot] = yRoot;
+        else if (rank[yRoot] < rank[xRoot]) parent[yRoot] = xRoot;
+        else { parent[yRoot] = xRoot; rank[xRoot]++; } // equal ranks
+    }
+};
+// main: union(0,2), union(4,2), union(3,1); find(4)==find(0)? find(1)==find(0)?
+```
+- Output: `Yes` then `No`.
+
 ### Example (GfG)
 Five people 0–4. union(0,2), union(4,2), union(3,1). Is 4 a friend of 0? → same root → **yes**. Is 1 a friend of 0? → different roots → **no**.
+
+### Worked example — parent and rank arrays (my working, using GfG's rules)
+Elements 0–5, start `parent = [0,1,2,3,4,5]`, `rank = [0,0,0,0,0,0]`.
+| Step | Operation | parent[] | rank[] | Note |
+|---|---|---|---|---|
+| 1 | union(0,1) | [0,0,2,3,4,5] | [1,0,0,0,0,0] | equal ranks → 1 under 0, rank[0]=1 |
+| 2 | union(2,3) | [0,0,2,2,4,5] | [1,0,1,0,0,0] | 3 under 2 |
+| 3 | union(1,3) | [0,0,0,2,4,5] | [2,0,1,0,0,0] | roots 0 and 2, equal rank → 2 under 0 |
+| 4 | union(4,5) | [0,0,0,2,4,4] | [2,0,1,0,1,0] | 5 under 4 |
+| 5 | union(5,3) | [0,0,0,0,0,4] | [2,0,1,0,1,0] | find(3): 3→2→0, path compression sets parent[3]=0; rank 2 > 1 → 4 under 0 |
+- Now `find(5)` walks 5→4→0 and compresses `parent[5] = 0`. All six are in one set with root 0.
+
+### Union by size example (GfG)
+union(0,1), union(2,3), union(0,4) on 5 elements → representatives: 0→0, 1→0, 2→2, 3→2, 4→0.
+
+### Cycle detection in an undirected graph (GfG)
+1. Make every vertex its own set.
+2. For each edge (u, v): find the roots of u and v.
+3. **Same root → cycle**. Different → union them.
+
+GfG trace: vertices {0,1,2}, edges 0-1, 1-2, 0-2.
+| Edge | Action | parent[] |
+|---|---|---|
+| start | – | {0, 1, 2} |
+| 0-1 | different sets → union | {1, 1, 2} |
+| 1-2 | different → union | {1, 2, 2} |
+| 0-2 | find(0): 0→1→2 = 2, find(2) = 2 → **same → cycle** | – |
+- Complexity (GfG, simple union without rank): **O(E log V)** time, O(max(V, E)) space.
+- Works only for **undirected** graphs (no self-loops). For **directed** graphs use DFS with a recursion stack / colours.
+
+### Kruskal's MST with DSU (not from GfG, short)
+1. Sort edges by weight. 2. For each edge (u, v): if `find(u) != find(v)` → take the edge and `union(u, v)`; else skip (it would form a cycle). 3. Stop at V − 1 edges.
+- Total time O(E log E) — dominated by sorting; DSU work is almost linear.
+
+### Complexity summary
+| Version | find | union | Notes |
+|---|---|---|---|
+| Naive | O(n) worst | O(n) worst | skewed trees (GfG) |
+| Union by rank / size only | O(log n) | O(log n) | height stays ≤ log n (not from GfG) |
+| Path compression only | O(log n) amortised | – | (not from GfG) |
+| **Both** | **O(α(n))** amortised | **O(α(n))** | GfG; α = inverse Ackermann |
+| Space | O(n) | | parent + rank arrays |
+
+### DSU vs BFS/DFS for connectivity (not from GfG)
+| Point | Union-Find | BFS / DFS |
+|---|---|---|
+| Graph changes (edges added online) | Handles each new edge in ~O(1) | must re-run traversal |
+| Cycle detection | Undirected only | Undirected and directed |
+| Deleting edges | Not supported | re-traverse |
+| Finds actual path | No | Yes |
 
 ### Uses
 - **Kruskal's MST** (add an edge only if both ends are in different sets).
 - **Cycle detection in an undirected graph** (if both ends already share a set, the edge makes a cycle).
-- Connected components, image processing, network connectivity.
+- Connected components, image processing (labelling connected pixels), network connectivity, friend circles in social networks, percolation.
 
 ```mermaid
 flowchart LR
@@ -5003,17 +5501,114 @@ flowchart LR
 ```
 Union-Find answers "are these two in the same group?" very fast.
 
-*Source (GfG): introduction-to-disjoint-set-data-structure-or-union-find-algorithm (page gave only basics), union-by-rank-and-path-compression-in-union-find-algorithm — https://www.geeksforgeeks.org/dsa/union-by-rank-and-path-compression-in-union-find-algorithm/*
+### Advantages / disadvantages
+- Advantages: near-constant time operations, tiny code, only one or two arrays, perfect for incremental (online) connectivity.
+- Disadvantages: no "split / delete" operation, cannot list the path between two nodes, cycle detection only for undirected graphs, naive version can degrade to O(n).
+
+### Common exam traps & quick MCQ facts
+- Two sets are **disjoint** when their intersection is empty.
+- Representative = root, where **parent[i] == i**.
+- Two main operations: **Find** and **Union**.
+- Path compression optimises **find**; union by rank/size optimises **union**.
+- With both optimisations: **O(α(n))** amortised — α = **inverse Ackermann** function.
+- Naive DSU worst case: **O(n)** per operation (chain-like tree).
+- DSU detects cycles only in **undirected** graphs.
+- **Kruskal** uses DSU; **Prim** uses a priority queue (min-heap).
+- Equal ranks → the new root's rank increases by **1**; otherwise ranks do not change.
+- With path compression the rank is only an **upper bound** on height.
+- DSU space complexity = **O(n)**.
+
+### How to answer the previous questions
+- **"Which data structure detects a cycle in an undirected graph?" (MCQ option "Disjoint Set Data Structure")** → yes — for every edge, if both ends have the same root, there is a cycle; else union.
+- **"Which data structure is used in Kruskal's algorithm?"** → Disjoint set (Union-Find) to check if an edge joins two different trees.
+- **"Explain find and union / path compression / union by rank"** → definitions + rule table + O(α(n)).
+- **"Show the parent array after these unions"** → follow the worked-example table: find roots, compare ranks, attach, update rank.
+
+*Source (GfG): introduction-to-disjoint-set-data-structure-or-union-find-algorithm, union-by-rank-and-path-compression-in-union-find-algorithm, detect-cycle-in-graph-using-dsu — https://www.geeksforgeeks.org/dsa/introduction-to-disjoint-set-data-structure-or-union-find-algorithm/, https://www.geeksforgeeks.org/dsa/union-by-rank-and-path-compression-in-union-find-algorithm/, https://www.geeksforgeeks.org/dsa/detect-cycle-in-graph-using-dsu/. The parent/rank worked table, Kruskal sketch, single-optimisation complexities, DSU vs BFS/DFS table and advantages list are (not from GfG).*
 
 ## Tower of Hanoi & Recursion (0, 0)
 
 **Why it may come:** the paper asks recursive binary search and "algorithms that cannot be designed without recursion". Tower of Hanoi is the classic recursion example and the recurrence `2T(n−1)+1` is on the recurrence list.
 
-### Problem
+### Part A — Recursion basics
+
+#### Definition (GfG)
+- "The process in which a function **calls itself directly or indirectly** is called recursion and the corresponding function is called a **recursive function**."
+- Real-life analogy (not from GfG): Russian nesting dolls — open a doll, find a smaller doll, repeat until the smallest doll (the base case).
+
+#### Parts of a recursive function (GfG steps)
+1. **Base case** — the simplest input whose answer is known; it **stops** the recursion.
+2. **Recursive case** — express the problem through **smaller** sub-problems and call the function on them.
+3. **Termination guarantee** — each call must move **toward** the base case.
+4. **Combine** — merge the sub-answers into the final answer.
+- Every recursive function needs a **base case** and a **recursive case** that moves toward the base case.
+
+#### How memory is used — the call stack (GfG)
+- "Recursion uses more memory to store data of every recursive call in an internal **function call stack**."
+- Each call pushes a **stack frame**: copies of local variables, function arguments and the return address.
+- The stack is **LIFO**. When the base case returns, frames are popped one by one ("unwinding").
+- Recursion depth `d` costs **O(d)** extra space.
+- GfG trace `printFun(3)` (prints before and after the recursive call): calls go 3 → 2 → 1 → 0 (base), output **`3 2 1 1 2 3`**.
+
+```c
+void printFun(int test) {
+    if (test < 1) return;          // base case
+    printf("%d ", test);           // printed while going DOWN
+    printFun(test - 1);            // recursive call
+    printf("%d ", test);           // printed while coming back UP
+}
+// printFun(3) -> 3 2 1 1 2 3
+```
+
+#### Stack overflow (GfG)
+- "If the base case is not reached or not defined, then the **stack overflow** problem may arise."
+- GfG example: base case `if (n == 100)` but call `fact(10)` → n goes 10, 9, 8 … never reaches 100 → infinite recursion → stack overflow. Fix: `if (n == 0)`.
+
+#### Types of recursion
+| Type | Meaning | Example |
+|---|---|---|
+| **Direct** (GfG) | function calls itself | `fact(n)` calls `fact(n−1)` |
+| **Indirect** (GfG) | A calls B, B calls A | `isEven(n)` ↔ `isOdd(n−1)` |
+| Tail (not from GfG) | recursive call is the **last** action; compilers can turn it into a loop | `printN(n){ print n; printN(n−1); }` |
+| Head (not from GfG) | recursive call comes **first**, work after it | print 1..n by calling first |
+| Tree (not from GfG) | function makes **2 or more** calls | Fibonacci, Tower of Hanoi |
+| Linear (not from GfG) | exactly **one** call per invocation | factorial, sum |
+
+#### GfG examples
+| Problem | Base case | Recursive case | Example |
+|---|---|---|---|
+| Sum of 1..n | n == 1 → 1 | n + sum(n−1) | sum(3) = 6 |
+| Factorial | n == 0 → 1 | n × fact(n−1) | 5! = 120 |
+| Fibonacci | n ≤ 1 → n | fib(n−1) + fib(n−2) | first 5: 0 1 1 2 3 |
+
+Factorial trace (my working): fact(4) = 4 × fact(3) = 4 × 3 × fact(2) = 4 × 3 × 2 × fact(1) = 4 × 3 × 2 × 1 × fact(0) = 24.
+
+#### Recursion vs iteration (GfG)
+| Aspect | Recursion | Iteration |
+|---|---|---|
+| Code clarity | clean, short | may be longer |
+| Memory | higher (call stack) | lower |
+| Time | often more (call overhead) | usually faster |
+| Natural fit | trees, graphs, backtracking | counters, sequential tasks |
+| Debugging | harder (many levels) | easier |
+| Failure mode | stack overflow | infinite loop (not from GfG) |
+
+#### Advantages / disadvantages of recursion (GfG)
+- Advantages: elegant for naturally recursive problems; readable code; basis of **divide & conquer** and **DP**; ideal for tree/graph traversal, Tower of Hanoi, backtracking.
+- Disadvantages: much stack memory for deep recursion; time overhead of calls; harder to understand and debug; **stack overflow** risk.
+
+#### Applications (GfG)
+Tree and graph traversal, quick sort and merge sort, binary search (divide & conquer), fractals, backtracking, memoization.
+
+---
+
+### Part B — Tower of Hanoi
+
+#### Problem
 Three rods A, B, C and `n` disks of different sizes on rod A (largest at the bottom). Move all disks to rod C.
 **Rules:** move one disk at a time; only the top disk can be moved; **never put a larger disk on a smaller one**.
 
-### Recursive idea (3 steps)
+#### Recursive idea (3 steps)
 1. Move the top **n−1 disks** from source to the **helper** rod (using the destination).
 2. Move the **largest disk** from source to destination.
 3. Move the **n−1 disks** from the helper to the destination (using the source).
@@ -5026,17 +5621,69 @@ Hanoi(n, from, to, aux)
   Hanoi(n-1, aux, to, from)
 ```
 
-### Example: 3 disks (A → C)
+#### C code (GfG)
+```c
+#include <stdio.h>
+
+void towerOfHanoi(int n, char fromRod, char toRod, char auxRod) {
+    if (n == 0) {                                   // base case: no disk to move
+        return;
+    }
+    towerOfHanoi(n - 1, fromRod, auxRod, toRod);    // step 1: n-1 disks to helper
+    printf("Disk %d moved from %c to %c\n", n, fromRod, toRod);  // step 2: biggest disk
+    towerOfHanoi(n - 1, auxRod, toRod, fromRod);    // step 3: n-1 disks onto it
+}
+
+int main() {
+    int n = 3;
+    towerOfHanoi(n, 'A', 'C', 'B');
+    return 0;
+}
+```
+- Note how the **roles of the rods rotate** in the two recursive calls (to ↔ aux, then aux ↔ from).
+
+#### Example: 3 disks (A → C) — GfG output
 1. Disk 1: A→C  2. Disk 2: A→B  3. Disk 1: C→B  4. Disk 3: A→C  5. Disk 1: B→A  6. Disk 2: B→C  7. Disk 1: A→C. **Total 7 moves = 2³ − 1.**
 
-### Complexity
+#### Example: 4 disks (GfG) — 15 moves
+A→B (1), A→C (2), B→C (1), A→B (3), C→A (1), C→B (2), A→B (1), **A→C (4)**, B→C (1), B→A (2), C→A (1), B→C (3), A→B (1), A→C (2), B→C (1).
+- The largest disk (4) moves exactly **once**, in the middle (move 8 = 2³).
+- Disk 1 moves **every second** move (8 times); disk k moves 2^(n−k) times (my working).
+
+#### Recursion tree for n = 3 (my working)
+```
+                 H(3,A,C,B)
+           /         |          \
+     H(2,A,B,C)   3: A->C    H(2,B,C,A)
+     /   |   \               /   |   \
+ H(1) 2:A->B H(1)        H(1) 2:B->C H(1)
+```
+- Each level doubles the calls: 1 + 2 + 4 = 7 moves.
+
+#### Complexity
 - Moves: `2ⁿ − 1`. Recurrence `T(n) = 2T(n−1) + 1` → **O(2ⁿ)** time (exponential). Space **O(n)** (recursion depth).
+- GfG reason: "There are two possibilities for every disk. Therefore, 2 × 2 × … × 2 (n times) is 2ⁿ."
 - Each disk has two "states" it passes through, which gives the exponent.
 
-### Recursion basics (for related questions)
-- Every recursive function needs a **base case** and a **recursive case** that moves toward the base case.
-- Recursion uses the call stack: depth `d` costs O(d) space.
-- Examples: factorial, Fibonacci, binary search, tree traversals, merge sort.
+**Solving the recurrence by substitution (my working):** T(1) = 1, T(n) = 2T(n−1) + 1
+- T(n) = 2[2T(n−2) + 1] + 1 = 4T(n−2) + 2 + 1
+- = 8T(n−3) + 4 + 2 + 1 = … = 2^(n−1)·T(1) + (2^(n−2) + … + 2 + 1)
+- = 2^(n−1) + 2^(n−1) − 1 = **2ⁿ − 1**.
+
+| n | Minimum moves 2ⁿ − 1 |
+|---|---|
+| 1 | 1 |
+| 2 | 3 |
+| 3 | 7 |
+| 4 | 15 |
+| 5 | 31 |
+| 10 | 1023 |
+| 64 | 2⁶⁴ − 1 ≈ 1.8 × 10¹⁹ (legend of the temple) (not from GfG) |
+- Reverse question: "moves = 63 → how many disks?" → 2ⁿ − 1 = 63 → n = **6**.
+
+#### Why it "cannot easily be done without recursion"
+- The solution is defined in terms of itself (n disks needs the n−1 disk solution twice).
+- An iterative version exists (GfG lists an "iterative solution"), but it simulates the recursion with a stack or a fixed move pattern, so recursion is the natural design.
 
 ```mermaid
 flowchart TD
@@ -5046,7 +5693,26 @@ flowchart TD
 ```
 Move n−1 disks aside, move the biggest disk, then bring the n−1 disks back on top.
 
-*Source (GfG): c-program-for-tower-of-hanoi (Tower of Hanoi Algorithm), time-complexity-analysis-tower-hanoi-recursion (search summary), recurrence-relations-a-complete-guide — https://www.geeksforgeeks.org/dsa/c-program-for-tower-of-hanoi/. The "recursion basics" bullets are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Minimum moves for n disks = **2ⁿ − 1** (3 disks → 7, 4 → 15, 5 → 31).
+- Tower of Hanoi recurrence: **T(n) = 2T(n−1) + 1** → **O(2ⁿ)**; cannot be solved by the Master theorem (subtract form).
+- Space of recursive Hanoi = **O(n)** (stack depth), not O(2ⁿ).
+- Largest disk moves **once**; smallest disk moves 2^(n−1) times.
+- A recursive function without a reachable base case → **stack overflow**.
+- Recursion uses the **stack** data structure (LIFO).
+- Factorial recursion: time O(n), space O(n). Naive Fibonacci recursion: time **O(2ⁿ)**.
+- Direct recursion = calls itself; **indirect** = A → B → A.
+- Tail recursion can be optimised into a loop (not from GfG).
+- Every recursion can be converted to iteration using an explicit stack (not from GfG).
+
+### How to answer the previous questions
+- **"Which algorithms cannot be designed without recursion?"** → naturally recursive ones: Tower of Hanoi, tree traversals, DFS, backtracking; they can be made iterative only by simulating the call stack.
+- **"Write a recursive binary search / factorial"** → give base case + recursive case; mention O(log n) / O(n) stack space.
+- **"Solve T(n) = 2T(n−1) + 1"** → substitution steps above → 2ⁿ − 1 → O(2ⁿ).
+- **"How many moves for n disks? / write the algorithm"** → 2ⁿ − 1; 3-step recursive algorithm and the C code.
+- **"Recursion vs iteration / advantages-disadvantages"** → use the GfG tables above.
+
+*Source (GfG): c-program-for-tower-of-hanoi (Tower of Hanoi Algorithm), introduction-to-recursion-2, time-complexity-analysis-tower-hanoi-recursion (search summary), recurrence-relations-a-complete-guide — https://www.geeksforgeeks.org/dsa/c-program-for-tower-of-hanoi/, https://www.geeksforgeeks.org/dsa/introduction-to-recursion-2/. The "recursion basics" bullets, tail/head/tree/linear types, the substitution working, the recursion-tree sketch, moves table beyond GfG examples and analogy are (not from GfG).*
 
 ## Counting Sort & Bucket Sort (0, 0)
 
