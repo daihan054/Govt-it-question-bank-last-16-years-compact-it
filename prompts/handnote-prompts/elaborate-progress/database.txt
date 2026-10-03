@@ -21,3 +21,8 @@ done 19 Object-Oriented & Object-Relational Database Models (OODBMS, ORDBMS) (0,
 done 20 Query Processing & Query Optimization (Execution Plans) (0, 0)
 done 21 Database Recovery Techniques (Log-Based Recovery, Checkpoints) (0, 0)
 done 22 Deadlock Detection, Prevention & Timestamp-Based Protocols (0, 0)
+done 23 Data Dictionary & Database Design Phases (0, 0)
+done 24 NoSQL Data Models & CAP Theorem (0, 0)
+done 25 4NF, 5NF & Multivalued Dependency (Beyond BCNF) (0, 0)
+done 26 SQL Window Functions & Advanced Query Techniques (0, 0)
+done 27 Cloud Databases & Database-as-a-Service (DBaaS) (0, 0)

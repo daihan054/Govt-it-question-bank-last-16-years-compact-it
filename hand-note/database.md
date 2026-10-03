@@ -5171,14 +5171,58 @@ flowchart LR
 
 ### What is a data dictionary?
 - A **data dictionary** is the DBMS's own "dictionary about the database" — it stores metadata: table names, column names/types, constraints, indexes, and relationships.
+- GfG definition: "a component that stores a collection of names, definitions, and attributes for data elements used in the database."
+- **Metadata** = "data about data". The row `Rahim, 25000` is data; the fact "column `salary` is DECIMAL(10,2) and NOT NULL" is metadata.
+- Other names: **system catalog**, **metadata repository** (system catalog naming not from GfG).
+- **Analogy:** a library's **catalogue card box** does not hold the books — it describes each book (title, shelf, author). The data dictionary describes each table and column the same way.
 
 ```mermaid
 flowchart LR
-    A[Data Dictionary] --> B[Table metadata]
-    A --> C[Column names & types]
-    A --> D[Constraints: PK, FK]
-    A --> E[Index info]
+    A["Data Dictionary"] --> B["Table metadata"]
+    A --> C["Column names and types"]
+    A --> D["Constraints: PK, FK"]
+    A --> E["Index info"]
+    A --> F["Users and privileges"]
 ```
+
+### What it contains (GfG)
+| Component | Stored information |
+|---|---|
+| **Data elements** | Name, data type, storage format, validation rules |
+| **Tables** | Creator, number of rows/columns, creation date |
+| **Indexes** | Index name, indexed attributes, location, properties, creation date |
+| **Programs** | Applications, reports, SQL queries and screens that use the data |
+| **Relationships** | Mandatory/optional links between data elements |
+| **Users** | Administrators and end users, their access rights |
+
+### Worked example 1 — data dictionary entry for an `Employee` table (GfG)
+| Column Name | Data Type | Description |
+|---|---|---|
+| EmployeeID | INT | Unique identifier for each employee |
+| FirstName | VARCHAR | Employee's first name |
+| LastName | VARCHAR | Employee's last name |
+| DepartmentID | INT | Foreign key to Department table |
+| Salary | DECIMAL | Employee's salary value |
+| JoinDate | DATE | Employment start date |
+- Constraints: **Primary key** = EmployeeID; **Foreign key** = DepartmentID → Department.
+
+### Reading the data dictionary with SQL (not from GfG)
+```sql
+-- MySQL / PostgreSQL / SQL Server (standard INFORMATION_SCHEMA)
+SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_name = 'Employee';
+
+-- Oracle
+SELECT table_name FROM user_tables;          -- tables owned by me
+SELECT column_name, data_type FROM user_tab_columns WHERE table_name = 'EMPLOYEE';
+
+-- MySQL shortcut
+DESCRIBE Employee;
+```
+- Line 1-4: asks the dictionary (not the Employee data) for each column's name, type and whether NULL is allowed.
+- Oracle uses **USER_**, **ALL_** and **DBA_** dictionary views (my objects / objects I can access / all objects).
+- Expected output of `DESCRIBE Employee;` — one row per column: Field, Type, Null, Key (PRI/MUL), Default.
 
 ### Types of data dictionary
 | Type | Updated |
@@ -5186,9 +5230,45 @@ flowchart LR
 | **Active / Integrated** | **Automatically** by the DBMS whenever the schema changes |
 | **Passive / Integrated** | Manually, by an administrator, after a change |
 | **Stand-alone** | Kept and managed separately, giving the DBA more flexible control |
+- **Integrated** dictionaries are built into the DBMS (MySQL, SQL Server, Oracle).
+- **Stand-alone** dictionaries can even be an Excel template; no standard format required (GfG).
+- **Active vs passive in one line:** active = always current (DBMS updates it); passive = may go out of date (people update it).
 
-### Why it matters
-- Reduces redundancy by giving **one** authoritative description of every data element, supports consistent naming, and helps new developers or DBAs understand the schema quickly.
+### Data dictionary notation (used in system analysis — GfG)
+| Symbol | Meaning | Example |
+|---|---|---|
+| `=` | is composed of | `Name = First_name + Last_name` |
+| `+` | AND (sequence) | `Address = House + Road + City` |
+| `[ \| ]` | OR (selection) | `Gender = [Male \| Female]` |
+| `{ }ⁿ` | repetition n times | `Order = {Item}ⁿ` |
+| `( )` | optional | `Middle_name` in `( )` |
+| `* … *` | comment | `*customer's legal name*` |
+
+### Why it matters / advantages and disadvantages
+| Advantages (GfG) | Disadvantages (GfG) |
+|---|---|
+| Gives entity, relationship and attribute information in one place | Limited functional detail |
+| Reduces redundancy by giving **one** authoritative description of every data element | Hard for non-technical users |
+| Enforces naming standards and conventions | Relationship diagrams usually not visible |
+| Supports structured analysis and design; helps new developers/DBAs understand the schema quickly | |
+- The DBMS itself reads the dictionary on **every query** — the parser checks that the tables/columns exist, and the optimizer reads statistics from it.
+
+### Database design — what and why
+- **Database design** = "the process of creating a detailed data model of a database" (GfG). Goals: **reduce redundancy, keep integrity/consistency, fast retrieval (indexing), security**.
+
+### Phases of database design (lifecycle)
+```mermaid
+flowchart TD
+    R["1. Requirement analysis"] --> C["2. Conceptual design (ER diagram)"]
+    C --> L["3. Logical design (tables, keys, normalization)"]
+    L --> P["4. Physical design (indexes, storage, partitions)"]
+    P --> T["5. Implementation, data loading and testing"]
+```
+1. **Requirement analysis** — interviews, surveys, reading existing documents to learn what data is needed and how it is used.
+2. **Conceptual design** — DBMS-independent ER model of entities, attributes, relationships.
+3. **Logical design** — converts the ER model into a relational schema (tables, PK/FK); **normalization** happens here.
+4. **Physical design** — chooses DBMS-specific storage: indexes, file organization, partitioning, security.
+5. **Implementation & testing** — create tables, insert data, test constraints, then connect the application (GfG: "data insertion and testing").
 
 ### Three phases of database design
 | Phase | Focus | Output |
@@ -5198,24 +5278,125 @@ flowchart LR
 | **Physical** | Implements the logical design in a specific DBMS: indexing, storage layout, security, performance tuning | Actual database |
 - Moving conceptual → logical → physical is a **progressive narrowing** from "what the business needs" to "what is actually built on disk."
 
-*Source (GfG): What is Data Dictionary?, Database Design in DBMS — https://www.geeksforgeeks.org/dbms/what-is-data-dictionary/ , https://www.geeksforgeeks.org/dbms/database-design-in-dbms/*
+### Conceptual vs logical vs physical data model
+| | Conceptual | Logical | Physical |
+|---|---|---|---|
+| Audience | Business users, stakeholders | Designers, analysts | DBAs, developers |
+| Detail | Entities + relationships only | + attributes, keys, normalized tables | + data types, indexes, partitions, files |
+| DBMS-specific? | No | No | **Yes** |
+| Tool | ER diagram | Relational schema | `CREATE TABLE`, index, storage settings |
+
+### Worked example 2 — library system through all phases (GfG)
+- **Requirements:** store books, authors, members and loans.
+- **Conceptual:** entities Book, Author, Member, Loan; a book can have many authors; a member can borrow many books.
+- **Logical:**
+| Table | Primary Key | Foreign Keys |
+|---|---|---|
+| Book | ISBN | — |
+| Author | AuthorID | — |
+| Member | MemberID | — |
+| Loan | LoanID | MemberID, ISBN |
+| BookAuthor | (BookID, AuthorID) | BookID, AuthorID |
+- `BookAuthor` exists because Book–Author is **many-to-many**.
+- **Physical:** indexes on ISBN, AuthorID, MemberID; SSD storage; partition `Loan` by year.
+
+```sql
+CREATE TABLE Loan (
+  LoanID   INT PRIMARY KEY,
+  MemberID INT REFERENCES Member(MemberID),
+  ISBN     VARCHAR(13) REFERENCES Book(ISBN),
+  LoanDate DATE NOT NULL,
+  DueDate  DATE
+);
+CREATE INDEX idx_loan_member ON Loan(MemberID);
+```
+- `CREATE TABLE` = logical design made real; `CREATE INDEX` = a physical-design decision. Both are recorded automatically in the data dictionary.
+
+### Common exam traps & quick MCQ facts
+- Data dictionary stores **metadata** ("data about data"), not the actual records.
+- Also called **system catalog**.
+- Active dictionary = updated **automatically** by the DBMS; passive = updated **manually**.
+- Integrated dictionary is part of the DBMS; stand-alone is separate.
+- The DBMS uses the dictionary during **query parsing** and **optimization**.
+- `DESCRIBE table` / `INFORMATION_SCHEMA` read the dictionary.
+- Design order: **Requirements → Conceptual → Logical → Physical → Implementation**.
+- ER diagram belongs to **conceptual** design.
+- **Normalization** belongs to **logical** design.
+- Indexes, partitioning, file organization belong to **physical** design.
+- Only the **physical** model depends on a specific DBMS.
+- Many-to-many relationship → a separate **junction/bridge table** in logical design.
+
+### How to answer the previous questions
+- No previous question yet in this bank. Likely patterns and approach:
+  - **"What is a data dictionary? What does it contain?"** → definition + metadata line + components table + Employee example.
+  - **"Active vs passive data dictionary"** → types table + one-line contrast.
+  - **"Describe the phases of database design"** → lifecycle diagram + 5 steps + library example.
+  - **"Conceptual vs logical vs physical model"** → three-column comparison table.
+  - **MCQ "Data about data is called…"** → metadata; **"Normalization is done in which phase?"** → logical.
+
+*Source (GfG): What is Data Dictionary?, Database Design in DBMS, Database Design Fundamentals, Data Modeling — https://www.geeksforgeeks.org/dbms/what-is-data-dictionary/ , https://www.geeksforgeeks.org/dbms/database-design-in-dbms/ , https://www.geeksforgeeks.org/dbms/database-design-fundamentals/ , https://www.geeksforgeeks.org/data-analysis/data-modeling-a-comprehensive-guide-for-analysts/ (data-modeling page summarised from search result)*
 
 ## NoSQL Data Models & CAP Theorem (0, 0)
 
 **Why it may come:** this bank's basic "SQL vs NoSQL" question already exists; the natural next step is asking about the **specific NoSQL data models** and the theoretical **CAP theorem** behind why NoSQL databases trade off consistency for scale.
 
+### What is NoSQL? (quick recap)
+- **NoSQL** = "Not only SQL": databases that do **not** use the fixed table-row-column relational model.
+- They use **flexible schemas** and are built to **scale horizontally** (add more cheap servers) for big data, real-time and cloud apps (GfG).
+- **Analogy:** a relational DB is a printed form with fixed boxes; a document NoSQL DB is a folder where each page can have different fields.
+
 ### CAP Theorem
 - A distributed database can only truly guarantee **two out of three** of: **C**onsistency (every read gets the latest write), **A**vailability (every request gets a response), **P**artition tolerance (the system keeps working despite network failures between nodes).
+- Proposed by **Eric Brewer** (so also called **Brewer's theorem**); later proved by **Seth Gilbert and Nancy Lynch** (GfG).
 - Since network partitions **will** eventually happen in any real distributed system, the real-world choice is usually between **CP** (consistent but may refuse some requests) and **AP** (always responds, but might serve slightly stale data).
 
 ```mermaid
 flowchart TD
-    A((CAP)) --> C[Consistency]
-    A --> P[Partition Tolerance]
-    A --> Av[Availability]
-    C -.pick 2 of 3.- P
-    P -.pick 2 of 3.- Av
+    A(("CAP")) --> C["Consistency"]
+    A --> P["Partition Tolerance"]
+    A --> Av["Availability"]
+    C -.-|"pick 2 of 3"| P
+    P -.-|"pick 2 of 3"| Av
 ```
+
+### The three properties in simple words (GfG)
+| Letter | Property | Simple meaning | If missing |
+|---|---|---|---|
+| **C** | Consistency | All nodes show the **same, latest** data at the same time | Some users may read **old (stale)** data |
+| **A** | Availability | Every non-failing node **answers** every read/write in bounded time, even if other nodes are down | Some requests get an **error/timeout** |
+| **P** | Partition tolerance | System keeps working when the **network between nodes breaks** or messages are lost | One network cut stops the whole system |
+- Note: the **C in CAP ≠ C in ACID**. CAP-C = all replicas agree; ACID-C = data obeys integrity rules (not from GfG).
+
+### Worked example 1 — why you cannot have all three (GfG)
+1. Two servers **S1** and **S2** hold copies of the same data.
+2. The network link between them breaks (**partition**).
+3. A client **writes** X = 10 on S1. S1 cannot tell S2.
+4. Another client **reads** X from S2. S2 still has the old value X = 5.
+5. S2 must choose:
+   - **Refuse / block** the read until it can sync → stays **Consistent**, loses **Availability** → **CP**.
+   - **Answer X = 5** → stays **Available**, loses **Consistency** → **AP**.
+- There is no third option while the partition lasts → at most two of C, A, P.
+
+### CA, CP and AP systems (GfG)
+| Type | Gives up | Behaviour during a partition | Examples | Real use |
+|---|---|---|---|---|
+| **CA** | Partition tolerance | Not really distributed — fails on partition | Traditional RDBMS in **one data centre** (MySQL, PostgreSQL single server) | Small/single-site systems |
+| **CP** | Availability | Blocks some requests so all nodes stay equal | **MongoDB** (default replica set), **HBase**, Redis cluster (not from GfG) | **Banking**, payments |
+| **AP** | Consistency (only immediate) | Keeps answering; may return stale data; syncs later | **Cassandra**, **DynamoDB**, CouchDB (not from GfG) | **Social media feeds**, shopping cart |
+- GfG hybrid example: an e-commerce site uses **AP** for "add to cart" but **CP** for "checkout and payment".
+
+### ACID vs BASE (not from GfG)
+- NoSQL systems that choose availability usually follow **BASE** instead of ACID:
+  - **B**asically **A**vailable — the system answers even during failures.
+  - **S**oft state — data may change over time even without new input (while replicas sync).
+  - **E**ventual consistency — if no new writes come, all replicas **eventually** become the same.
+| | ACID | BASE |
+|---|---|---|
+| Used by | RDBMS (SQL) | Many NoSQL (AP) systems |
+| Consistency | Strong, immediate | Eventual |
+| Priority | Correctness | Availability and speed |
+| Scaling | Mostly vertical | Horizontal |
+| Example need | Bank transfer | Likes counter, news feed |
 
 ### Four types of NoSQL databases
 | Type | Stores data as | Example | Good for |
@@ -5225,46 +5406,248 @@ flowchart TD
 | **Column(-family)** | Data grouped by columns, not rows | Cassandra, HBase | Analytics, big/time-series data |
 | **Graph** | Nodes and relationships/edges | Neo4j, Amazon Neptune | Social networks, recommendations, fraud detection |
 
+#### 1. Key-value store
+- Each **key uniquely identifies a value**; the DB does not look inside the value. No schema, no SQL-like query — but extremely fast `get/put` (GfG).
+- Examples (GfG): **Redis** (caching, leaderboards, sessions), **Memcached** (in-memory cache), **Amazon DynamoDB** (cloud apps).
+```
+SET session:1001 "user=rahim;cart=3"
+GET session:1001        -> "user=rahim;cart=3"
+```
+- Line 1 stores a value under key `session:1001`; line 2 fetches it in O(1) time (Redis-style commands, not from GfG).
+
+#### 2. Document store
+- Stores **documents** (JSON/BSON/XML) grouped into **collections**; each document can have different fields. "Closely matches application data objects, reducing data translation" (GfG).
+- Examples: **MongoDB** (catalogs, profiles), **CouchDB** (offline/mobile sync), **Firebase Firestore** (real-time chat).
+```json
+{ "_id": 1, "name": "Rahim", "skills": ["SQL", "Java"],
+  "address": { "city": "Dhaka", "zip": "1207" } }
+```
+- One document holds an **array** and a **nested object** — impossible in a single 1NF relational row.
+- MongoDB query (not from GfG): `db.students.find({ "address.city": "Dhaka" })` → returns all students living in Dhaka.
+
+#### 3. Column-family (wide-column) store
+- Stores data **by columns** rather than rows → reading one column of millions of rows is fast; good for analytics and huge distributed data (GfG).
+- Examples: **Apache Cassandra** (IoT, real-time analytics), **Google Bigtable** (time-series, ML), **HBase** (Hadoop ecosystem).
+| Row key | Column family "profile" | Column family "stats" |
+|---|---|---|
+| user1 | name=Rahim, city=Dhaka | posts=120 |
+| user2 | name=Karim | posts=5, likes=900 |
+- Each row may have **different columns** inside a family.
+
+#### 4. Graph database
+- Stores **nodes** (entities), **edges** (relationships) and **properties**; best when **relationships matter most** (GfG).
+- Examples: **Neo4j** (fraud detection, social networks), **Amazon Neptune** (knowledge graphs), **ArangoDB** (multi-model).
+```mermaid
+flowchart LR
+    U1["Rahim"] -->|"FRIEND_OF"| U2["Karim"]
+    U2 -->|"FRIEND_OF"| U3["Sumi"]
+    U1 -->|"LIKES"| P1["Post 42"]
+```
+- Query "friends of friends of Rahim" is a short graph walk, while in SQL it needs several self-joins.
+
 ### Why these models exist
 - Each model gives up something the relational model guarantees (fixed schema, joins, strict consistency) in exchange for **flexibility** or **horizontal scalability** suited to a particular kind of data or access pattern.
 
-*Source (GfG): Types of NoSQL Databases — https://www.geeksforgeeks.org/nosql/types-of-nosql-databases/. The CAP theorem explanation is summarised from a GfG search result (page not separately fetched for the CAP definition itself).*
+### SQL vs NoSQL (GfG)
+| Aspect | SQL | NoSQL |
+|---|---|---|
+| Data model | Relational tables | Document, key-value, wide-column, graph |
+| Schema | Fixed, predefined | Flexible, evolving |
+| Transactions | ACID | Varies (often BASE) |
+| Query | SQL | Database-specific APIs |
+| Scaling | Mainly **vertical** (bigger server) | **Horizontal** (more servers) |
+| Relationships | Keys, joins, constraints | Depends on model |
+| Choose when | Complex queries, banking, strong integrity | Changing data shape, big distributed, real-time low latency |
+
+### Advantages and disadvantages of NoSQL
+| Advantages | Disadvantages |
+|---|---|
+| Flexible schema — easy to change structure | Weak/no joins; complex queries harder |
+| Horizontal scaling on cheap servers | Often only **eventual** consistency |
+| High speed for big data & real-time apps | No single standard query language |
+| Fits JSON-shaped app data naturally | Less mature tooling for reporting |
+
+### Common exam traps & quick MCQ facts
+- CAP = **Consistency, Availability, Partition tolerance**; pick **any two**.
+- CAP theorem is also called **Brewer's theorem**.
+- In real distributed systems P is unavoidable → choose **CP or AP**.
+- **MongoDB, HBase = CP**; **Cassandra, DynamoDB = AP**; single-node RDBMS = **CA**.
+- BASE = **Basically Available, Soft state, Eventual consistency**.
+- **Redis** = key-value (in-memory); **MongoDB** = document (BSON); **Cassandra/HBase** = column-family; **Neo4j** = graph.
+- MongoDB stores data internally as **BSON** (binary JSON).
+- NoSQL scales **horizontally** (scale-out); RDBMS typically scales **vertically** (scale-up).
+- Graph DB is best for **social networks / fraud detection / recommendations**.
+- Key-value DB is best for **caching and sessions**.
+- CAP "C" is about replicas agreeing, not ACID integrity constraints.
+
+### How to answer the previous questions
+- The bank's "SQL vs NoSQL" question is answered with the SQL vs NoSQL table + one example per type. Likely new patterns and approach:
+  - **"State and explain the CAP theorem."** → definition + three-property table + worked example 1 (S1/S2 partition) + CP/AP table.
+  - **"Name the types of NoSQL databases with examples."** → four-type table + one short example (command/JSON/graph) each.
+  - **"ACID vs BASE"** → the comparison table.
+  - **MCQ "Which is a graph / column / document database?"** → Neo4j / Cassandra / MongoDB; **"Cassandra is CP or AP?"** → AP.
+
+*Source (GfG): Types of NoSQL Databases, The CAP Theorem in DBMS, CAP Theorem in System Design, SQL Vs NoSQL Databases in System Design — https://www.geeksforgeeks.org/nosql/types-of-nosql-databases/ , https://www.geeksforgeeks.org/the-cap-theorem-in-dbms/ , https://www.geeksforgeeks.org/system-design/cap-theorem-in-system-design/ , https://www.geeksforgeeks.org/system-design/which-database-to-choose-while-designing-a-system-sql-or-nosql/ (CAP-in-DBMS page summarised from search result)*
 
 ## 4NF, 5NF & Multivalued Dependency (Beyond BCNF) (0, 0)
 
 **Why it may come:** this bank's Normalization questions stop at 3NF/BCNF; exams that already test "why BCNF is stricter than 3NF" quite plausibly push one level further into 4NF/5NF next.
 
+### The ladder of normal forms (quick recap)
+| Normal form | Removes | Rule in one line |
+|---|---|---|
+| **1NF** | Repeating groups, multi-valued cells | Every cell holds one atomic value |
+| **2NF** | **Partial** dependency | 1NF + no non-key attribute depends on part of a composite key |
+| **3NF** | **Transitive** dependency | 2NF + no non-key → non-key dependency |
+| **BCNF** | Remaining FD anomalies | For every FD X → Y, X is a **super key** |
+| **4NF** | **Multivalued** dependency | BCNF + no non-trivial MVD (except on a candidate key) |
+| **5NF / PJNF** | **Join** dependency | 4NF + no join dependency that is not implied by candidate keys |
+- Each higher form **includes** all the lower ones: every 5NF table is also in 4NF, BCNF, 3NF, 2NF, 1NF.
+
 ### Multivalued dependency (MVD)
 - Written `A →→ B`: attribute A determines **several independent values** of B, with **no** relationship to a third attribute C in the same row.
 - Needs **at least three** attributes to exist meaningfully.
+- GfG: "A Multivalued Dependency (MVD) occurs when one attribute determines multiple independent values of another attribute."
+- **FD vs MVD:** FD `A → B` = one A gives **exactly one** B. MVD `A →→ B` = one A gives a **set** of B values, and that set does not depend on C.
+- Every FD is also an MVD (if A → B then A →→ B), but not the other way round (not from GfG).
+- **Trivial MVD:** A →→ B is trivial if B ⊆ A, or A ∪ B = all attributes of R (not from GfG).
+- **Complementation rule:** if A →→ B holds in R(A, B, C), then A →→ C also holds (not from GfG; GfG examples show both Course →→ Instructor and Course →→ TextBook_Author).
 
 ```mermaid
 flowchart LR
-    A[Course] -->|multivalued| B[Instructor: many, independent]
-    A -->|multivalued| C[TextBook_Author: many, independent]
+    A["Course"] -->|"multivalued"| B["Instructor: many, independent"]
+    A -->|"multivalued"| C["TextBook_Author: many, independent"]
 ```
 
-### Worked example
+### Formal test for an MVD (GfG)
+For A →→ B in R(A, B, C): whenever two tuples t1 and t2 have the **same A**, there must also exist tuples t3 and t4 with:
+- t1[A] = t2[A] = t3[A] = t4[A]
+- t3[B] = t1[B] and t4[B] = t2[B]
+- t3[C] = t2[C] and t4[C] = t1[C]
+- In plain words: **swap the C values** of any two rows with the same A, and the swapped rows must also be in the table. That is the "every combination" property.
+
+#### Worked example 1 — checking an MVD (GfG student data)
+| Student_ID | Project | Hobby |
+|---|---|---|
+| 1 | MS | Reading |
+| 1 | Oracle | Music |
+| 1 | MS | Music |
+| 1 | Oracle | Reading |
+- Take t1 = (1, MS, Reading) and t2 = (1, Oracle, Music). Swapping hobbies gives (1, MS, Music) and (1, Oracle, Reading) — **both present** → Student_ID →→ Project holds, and so does Student_ID →→ Hobby.
+- If the row (1, Oracle, Reading) were missing, the MVD would **not** hold.
+
+### Worked example 2 — 4NF violation and fix
 `Course_Teaching(Course, Instructor, TextBook_Author)`:
 | Course | Instructor | TextBook_Author |
 |---|---|---|
 | Management | X | Churchill |
 | Management | Y | Peters |
 | Management | Z | Peters |
+| Finance | A | Weston |
+| Finance | A | Gilbert |
 - Instructors and textbook authors for a course are **independent** of each other, but the table forces every combination to be repeated (a "Cartesian product" effect) — that repetition is exactly what 4NF removes.
+- GfG: 3 instructors × 2 authors = **6 rows** would be needed to store Management fully.
+- Key of this table = all three columns → the table is already in **BCNF** (no non-trivial FD), yet still redundant. That is why 4NF is needed **beyond** BCNF.
 
 ### Fourth Normal Form (4NF)
-- A relation is in 4NF if it is already in **BCNF** **and** has **no non-trivial multivalued dependency**.
+- A relation is in 4NF if it is already in **BCNF** **and** has **no non-trivial multivalued dependency** (other than on a candidate key — GfG).
 - Fix: split into two tables — `Course_Instructor(Course, Instructor)` and `Course_Author(Course, TextBook_Author)` — each with exactly one independent multivalued fact.
+| Course | Instructor |
+|---|---|
+| Management | X |
+| Management | Y |
+| Management | Z |
+| Finance | A |
+
+| Course | TextBook_Author |
+|---|---|
+| Management | Churchill |
+| Management | Peters |
+| Finance | Weston |
+| Finance | Gilbert |
+- Benefits (GfG): no redundant combinations (3 + 2 rows instead of 3 × 2), **one fact per table**, no anomalies:
+  - **Insertion** — add a new instructor without inventing a textbook.
+  - **Deletion** — remove a textbook without losing instructors.
+  - **Update** — change happens in one place only.
+- **Rule of thumb:** a 4NF decomposition of R(A, B, C) with A →→ B is R1(A, B) and R2(A, C) — always **lossless**.
+
+### Join dependency (JD)
+- R has a join dependency `*(R1, R2, …, Rn)` if R = R1 ⋈ R2 ⋈ … ⋈ Rn — i.e. R can be split into those projections and rebuilt **exactly** by natural join (GfG).
+- An MVD is a special JD with **two** parts; a JD can need **three or more** parts.
+- **Spurious tuple** = an extra, wrong row that appears after joining a bad decomposition (GfG).
 
 ### Fifth Normal Form (5NF) / Project-Join Normal Form
 - 5NF goes further: it removes **join dependencies** — cases where a table must be split into **three or more** smaller tables to avoid redundancy, and combining them back with a natural join recreates the original **without** producing extra, incorrect rows.
+- GfG conditions: (1) already in **4NF**; (2) every decomposition is **lossless** — "there should be no join dependency left that can cause redundancy."
+
+#### Worked example 3 — 5NF (GfG Subject/Class/Teacher)
+Original R:
+| Subject | Class | Teacher |
+|---|---|---|
+| math | class 10 | kartik |
+| math | class 9 | yash |
+| math | class 10 | yash |
+| science | class 10 | yash |
+- **Try two tables** R1(Subject, Class) and R2(Class, Teacher). Joining them back gives 5 rows including **(science, class 10, kartik)** — a **spurious tuple** (kartik never taught science). Two-way split is **lossy**.
+- **Three tables** R1(Subject, Class), R2(Class, Teacher), R3(Subject, Teacher):
+| R3: Subject | Teacher |
+|---|---|
+| math | yash |
+| math | kartik |
+| science | yash |
+- R1 ⋈ R2 ⋈ R3 → exactly the 4 original rows; (science, kartik) is removed because R3 has no such pair → **lossless**, so the table is decomposed into 5NF.
+
+```mermaid
+flowchart LR
+    R["R(Subject, Class, Teacher)"] --> R1["R1(Subject, Class)"]
+    R --> R2["R2(Class, Teacher)"]
+    R --> R3["R3(Subject, Teacher)"]
+    R1 --> J["R1 join R2 join R3 = R exactly"]
+    R2 --> J
+    R3 --> J
+```
+
+### 4NF vs 5NF
 - **4NF vs 5NF**: 4NF removes multivalued dependencies; 5NF removes **join** dependencies (a different, subtler kind of redundancy that only shows up when 3+ tables are involved together).
+| | 4NF | 5NF (PJNF) |
+|---|---|---|
+| Prerequisite | BCNF | 4NF |
+| Removes | Multivalued dependency (MVD) | Join dependency (JD) |
+| Typical split | Into **2** tables | Into **3 or more** tables |
+| Problem sign | Every combination of two independent lists repeated | Two-way split gives spurious tuples, but three-way does not |
+| How common | Sometimes needed | Rare in practice |
 
 ### Why it matters (and why it's rarely fully applied)
 - Going to 4NF/5NF gives the **cleanest**, most redundancy-free design, at the cost of **more tables and more joins** — in practice, most real systems stop at 3NF/BCNF unless a specific multivalued/join-dependency problem is found.
+| Advantages (GfG) | Disadvantages (GfG) |
+|---|---|
+| Removes redundancy, saves storage | More tables → more complex schema |
+| No insert/update/delete anomalies | More **joins** → slower reads |
+| Lossless — integrity kept | Hard to spot MVDs/JDs |
+| Clear "one fact per table" design | Higher implementation cost |
 
-*Source (GfG): 4th Normal Form in DBMS, Multivalued Dependency (MVD) in DBMS — https://www.geeksforgeeks.org/dbms/introduction-of-4th-and-5th-normal-form-in-dbms/ , https://www.geeksforgeeks.org/dbms/multivalued-dependency-mvd-in-dbms/*
+### Common exam traps & quick MCQ facts
+- MVD symbol is **→→** (double arrow); needs **at least 3 attributes**.
+- 4NF = **BCNF + no non-trivial MVD**.
+- 5NF = **4NF + no join dependency**; also called **PJNF (Project-Join Normal Form)**.
+- 4NF deals with **MVD**; 5NF deals with **JD**.
+- A table whose key is **all its columns** can be in BCNF but still violate 4NF.
+- Every FD is an MVD; not every MVD is an FD.
+- **Spurious tuples** = wrong extra rows after a lossy join.
+- A 4NF fix splits into **two** tables; a 5NF fix often needs **three**.
+- Higher normal form → less redundancy but **more joins**.
+- Most practical databases stop at **3NF/BCNF**.
+- 5NF is the **highest** normal form usually taught (6NF exists for temporal data — not from GfG).
+
+### How to answer the previous questions
+- No previous question yet in this bank. Likely patterns and approach:
+  - **"What is multivalued dependency? Give an example."** → definition + symbol + worked example 1 (swap test).
+  - **"Define 4NF. Convert this table to 4NF."** → definition + worked example 2 (split into Course_Instructor and Course_Author).
+  - **"What is join dependency / 5NF?"** → JD definition + worked example 3 showing the spurious tuple and the 3-way lossless split.
+  - **"Difference between 4NF and 5NF / BCNF and 4NF"** → 4NF vs 5NF table + the "key = all columns" BCNF trap.
+  - **MCQ "PJNF is another name for…"** → 5NF.
+
+*Source (GfG): 4th Normal Form in DBMS, Multivalued Dependency (MVD) in DBMS, Fifth Normal Form (5NF) in DBMS, Difference between 4NF and 5NF — https://www.geeksforgeeks.org/dbms/introduction-of-4th-and-5th-normal-form-in-dbms/ , https://www.geeksforgeeks.org/dbms/multivalued-dependency-mvd-in-dbms/ , https://www.geeksforgeeks.org/dbms/what-is-fifth-normal-form-5nf-in-dbms/ , https://geeksforgeeks.org/difference-between-4nf-and-5nf (last one summarised from search result)*
 
 ## SQL Window Functions & Advanced Query Techniques (0, 0)
 
@@ -5272,22 +5655,77 @@ flowchart LR
 
 ### What is a window function?
 - A **window function** performs a calculation **across a set of related rows** (a "window") **without collapsing them** into a single row the way `GROUP BY` does — every original row is kept, with an extra calculated column added.
+- GfG: "SQL window functions allow performing calculations across a set of rows that are related to the current row, without collapsing the result into a single value."
+- **Analogy:** a class result sheet. `GROUP BY` gives you only "class average = 65". A window function keeps every student's row and writes the class average (or the student's merit position) **next to each name**.
 
 ```mermaid
 flowchart LR
-    A[Rows] --> B[PARTITION BY: split into groups]
-    B --> C[ORDER BY: order within each group]
-    C --> D[Window function: RANK, SUM, etc. per row]
+    A["Rows"] --> B["PARTITION BY: split into groups"]
+    B --> C["ORDER BY: order within each group"]
+    C --> D["Window function: RANK, SUM, etc. per row"]
 ```
 
 ### Syntax
 ```sql
-SELECT name, department, salary,
-       RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS dept_rank
-FROM Employee;
+SELECT column_name1,
+       window_function(column_name2)
+       OVER ([PARTITION BY column_name3] [ORDER BY column_name4]) AS new_column
+FROM table_name;
 ```
-- `PARTITION BY` splits the rows into groups (like a "soft" `GROUP BY` that doesn't merge rows).
-- `ORDER BY` inside `OVER(...)` decides the order the function is applied in (e.g. for ranking).
+- `OVER(...)` is **mandatory** — it is what makes a function a window function (GfG: omitting OVER gives an error for LAG/LEAD).
+- `PARTITION BY` splits the rows into groups (like a "soft" `GROUP BY` that doesn't merge rows). **Without PARTITION BY, the whole table is one group** (GfG).
+- `ORDER BY` inside `OVER(...)` decides the order the function is applied in (e.g. for ranking or running totals).
+
+### Sample table used below (GfG)
+| name | age | department | salary |
+|---|---|---|---|
+| Andrew | 28 | Finance | 50,000 |
+| Brian | 32 | Finance | 50,000 |
+| Charles | 35 | Finance | 20,000 |
+| Daniel | 29 | Sales | 30,000 |
+| Ethan | 31 | Sales | 20,000 |
+
+### Two families of window functions
+| Family | Functions | Purpose |
+|---|---|---|
+| **Aggregate** | `SUM()`, `AVG()`, `COUNT()`, `MAX()`, `MIN()` with `OVER` | Group totals/averages or running totals kept on every row |
+| **Ranking** | `ROW_NUMBER()`, `RANK()`, `DENSE_RANK()`, `PERCENT_RANK()`, `NTILE(n)` | Positions / merit lists |
+| **Value / offset** | `LAG()`, `LEAD()`, `FIRST_VALUE()`, `LAST_VALUE()` | Look at previous/next row |
+
+### Worked example 1 — aggregate window function (GfG)
+```sql
+SELECT name, age, department, salary,
+       AVG(salary) OVER (PARTITION BY department) AS avg_salary
+FROM employee;
+```
+| name | department | salary | avg_salary |
+|---|---|---|---|
+| Andrew | Finance | 50,000 | 40,000 |
+| Brian | Finance | 50,000 | 40,000 |
+| Charles | Finance | 20,000 | 40,000 |
+| Daniel | Sales | 30,000 | 25,000 |
+| Ethan | Sales | 20,000 | 25,000 |
+- Finance: (50,000 + 50,000 + 20,000) ÷ 3 = **40,000**; Sales: (30,000 + 20,000) ÷ 2 = **25,000**.
+- All 5 rows remain. With `GROUP BY department` you would get only **2** rows.
+
+### Worked example 2 — ROW_NUMBER vs RANK vs DENSE_RANK (GfG)
+```sql
+SELECT name, department, salary,
+       ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) AS rn,
+       RANK()       OVER (PARTITION BY department ORDER BY salary DESC) AS rnk,
+       DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS drnk
+FROM employee;
+```
+| name | department | salary | ROW_NUMBER | RANK | DENSE_RANK |
+|---|---|---|---|---|---|
+| Andrew | Finance | 50,000 | 1 | 1 | 1 |
+| Brian | Finance | 50,000 | 2 | 1 | 1 |
+| Charles | Finance | 20,000 | 3 | **3** | **2** |
+| Daniel | Sales | 30,000 | 1 | 1 | 1 |
+| Ethan | Sales | 20,000 | 2 | 2 | 2 |
+- **ROW_NUMBER** — always unique 1, 2, 3 (ties broken arbitrarily).
+- **RANK** — ties share a rank and the next rank is **skipped** (1, 1, 3).
+- **DENSE_RANK** — ties share a rank, **no gap** (1, 1, 2).
 
 ### Common window functions
 | Function | Behaviour |
@@ -5295,28 +5733,145 @@ FROM Employee;
 | `ROW_NUMBER()` | Gives every row a unique number, 1, 2, 3... even for ties |
 | `RANK()` | Same rank for ties, but **skips** the next rank number afterwards |
 | `DENSE_RANK()` | Same rank for ties, but does **not** skip the next number |
+| `PERCENT_RANK()` | (RANK − 1) / (rows in partition − 1), value 0 to 1 |
+| `NTILE(n)` | Splits ordered rows into n nearly equal buckets (quartiles if n = 4) (not from GfG) |
+| `LAG(col, n, default)` | Value from n rows **before** the current row (default n = 1, default value NULL) |
+| `LEAD(col, n, default)` | Value from n rows **after** the current row |
 | `SUM()`/`AVG()`/`COUNT()` `OVER(...)` | A running or per-group aggregate, kept alongside each row |
+
+### Worked example 3 — PERCENT_RANK formula
+- Formula (GfG): **PERCENT_RANK = (RANK − 1) / (total rows in partition − 1)**.
+- Finance has 3 rows. Charles has RANK 3 → (3 − 1)/(3 − 1) = **1.00**. Andrew RANK 1 → (1 − 1)/2 = **0.00**.
+- Sales has 2 rows. Ethan RANK 2 → (2 − 1)/(2 − 1) = **1.00**.
+
+### Worked example 4 — running total and LAG/LEAD
+```sql
+SELECT sale_date, amount,
+       SUM(amount) OVER (ORDER BY sale_date) AS running_total,
+       LAG(amount)  OVER (ORDER BY sale_date) AS prev_amount,
+       LEAD(amount) OVER (ORDER BY sale_date) AS next_amount
+FROM sales;
+```
+| sale_date | amount | running_total | prev_amount | next_amount |
+|---|---|---|---|---|
+| 01-Jan | 100 | 100 | NULL | 200 |
+| 02-Jan | 200 | 300 | 100 | 50 |
+| 03-Jan | 50 | 350 | 200 | NULL |
+- `SUM ... OVER (ORDER BY …)` adds up all rows **up to the current row** → running total (not from GfG; standard default frame).
+- `LAG` looks one row back, `LEAD` one row forward; first/last rows get **NULL**.
+- GfG: LAG/LEAD "eliminate the need for self-joins when comparing sequential data" (e.g. gap between consecutive contests with `DATEDIFF(start_date, LAG(end_date) OVER (ORDER BY start_date))`).
+
+### Common Table Expression (CTE) — the WITH clause
+- A **CTE** is a **temporary, named result set** defined with `WITH`, used only inside one query; it improves readability and reuse (GfG).
+- The CTE subquery is executed first; the main query then uses it like a table.
+```sql
+WITH avg_salary_cte (average_salary) AS (
+    SELECT AVG(salary) FROM employees
+)
+SELECT employee_id, name, salary
+FROM employees
+WHERE salary > (SELECT average_salary FROM avg_salary_cte);
+```
+- Line 1-3: build a one-value temporary table holding the average salary.
+- Line 4-6: list employees earning more than that average.
+- **Important rule:** a window function **cannot be used directly in WHERE** (WHERE runs before window functions are computed). Wrap it in a subquery or CTE, then filter.
 
 ### Why this is a natural upgrade from this bank's existing queries
 - "Second highest salary" (currently solved with a nested `MAX` subquery) becomes one clean query: `SELECT * FROM (SELECT *, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk FROM Employee) t WHERE rnk = 2;`
 - "Top N per department" (already asked as "max salary per department") becomes a single `RANK() OVER (PARTITION BY department ...)` instead of a correlated subquery.
 
-*Source (GfG): Window Functions in SQL — https://www.geeksforgeeks.org/sql/window-functions-in-sql/*
+#### Worked example 5 — top earner of every department with CTE + RANK (GfG chained WITH)
+```sql
+WITH ranked AS (
+    SELECT name, department, salary,
+           RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS r
+    FROM employee
+)
+SELECT name, department, salary FROM ranked WHERE r = 1;
+```
+- Output on the sample table: Andrew (Finance, 50,000), Brian (Finance, 50,000), Daniel (Sales, 30,000). Both Finance toppers appear because they **tie** — use `ROW_NUMBER()` if exactly one per department is wanted.
+- "Top 10% earners" → `NTILE(10) OVER (ORDER BY salary DESC) = 1` or `PERCENT_RANK() <= 0.1`.
+
+### Window function vs GROUP BY
+| | GROUP BY + aggregate | Window function |
+|---|---|---|
+| Rows in output | One per group | **Same as input** |
+| Can show detail + total together | No (needs join/subquery) | Yes |
+| Keyword | `GROUP BY` | `OVER (PARTITION BY …)` |
+| Filtering result | `HAVING` | Outer query / CTE `WHERE` |
+| Ranking possible | No | Yes (`RANK`, `ROW_NUMBER` …) |
+
+### Advantages and disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Replaces complex self-joins and correlated subqueries | Can be slow on very large tables (GfG: add indexes) |
+| Detail and summary in one result | Not in very old DBMS versions (MySQL added them in 8.0) |
+| Easy rankings, running totals, moving averages | Cannot be used directly in `WHERE`/`GROUP BY` |
+| More readable with CTEs | Tie behaviour (RANK vs DENSE_RANK) must be chosen carefully |
+
+### Common exam traps & quick MCQ facts
+- Window functions need the **OVER()** clause.
+- Window functions do **not** reduce the number of rows; GROUP BY does.
+- RANK on 100, 100, 90 → **1, 1, 3**; DENSE_RANK → **1, 1, 2**; ROW_NUMBER → **1, 2, 3**.
+- No `PARTITION BY` → whole table is **one window**.
+- `LAG` = previous row, `LEAD` = next row; missing row → **NULL** (or given default).
+- PERCENT_RANK = **(rank − 1)/(n − 1)**, range **0 to 1**.
+- Window functions are evaluated **after WHERE/GROUP BY/HAVING**, before final ORDER BY → cannot filter them in WHERE directly.
+- CTE keyword = **WITH**; a CTE exists only for that one query.
+- For "Nth highest salary" with duplicates use **DENSE_RANK**.
+- MySQL supports window functions from version **8.0**.
+
+### How to answer the previous questions
+- Bank questions like "find the 2nd highest salary", "max salary in each department", "top 10% employees" can all be answered with window functions as a modern alternative:
+  - **Nth highest salary** → `DENSE_RANK() OVER (ORDER BY salary DESC)` in a subquery, filter `= N`.
+  - **Highest/top N per department** → worked example 5 (RANK + PARTITION BY + CTE).
+  - **Top 10%** → `NTILE(10)` or `PERCENT_RANK`.
+  - **"Difference between RANK and DENSE_RANK / ROW_NUMBER"** → worked example 2 table.
+  - **"Window function vs GROUP BY"** → comparison table + worked example 1.
+  - **"What is a CTE?"** → definition + avg-salary example.
+
+*Source (GfG): Window Functions in SQL, MySQL LEAD and LAG Function, SQL WITH Clause — https://www.geeksforgeeks.org/sql/window-functions-in-sql/ , https://www.geeksforgeeks.org/sql/mysql-lead-and-lag-function/ , https://www.geeksforgeeks.org/sql/sql-with-clause/*
 
 ## Cloud Databases & Database-as-a-Service (DBaaS) (0, 0)
 
 **Why it may come:** this bank already touches distributed databases and cloud-adjacent topics like NoSQL; cloud-hosted, fully-managed databases (DBaaS) are an increasingly common real-world and exam topic for modern IT-officer roles.
 
+### What is a cloud database? (simple first)
+- A **cloud database** is a database that runs on a **cloud provider's servers** (AWS, Azure, Google Cloud) and is used over the **internet**, instead of on the organisation's own server room (not from GfG).
+- Two ways to run one:
+  - **Self-managed** — rent a virtual machine (e.g. AWS **EC2**) and install/maintain the DBMS yourself.
+  - **Managed (DBaaS)** — the provider runs the DBMS for you (e.g. **Amazon RDS**).
+- **Analogy:** self-managed = renting an empty flat and buying/maintaining all furniture; DBaaS = a **hotel room** — everything is set up, cleaned and repaired by the hotel; you only pay for the nights you stay.
+
 ### What is DBaaS?
 - **Database-as-a-Service (DBaaS)** is a cloud model where a provider **hosts and manages** the database (setup, patching, backups, scaling) so the user only worries about their data and queries, paid **pay-per-use**.
+- GfG: DBaaS is "also known as **Managed Database Service**" — a cloud computing service that lets users access databases **without purchasing infrastructure**.
+- DBaaS is usually treated as a specialised form of **PaaS** (not from GfG).
 
 ```mermaid
 flowchart LR
-    A[Organisation] -->|pays per use| B[Cloud Provider]
-    B --> C[Managed Database]
-    B --> D[Automatic Backups]
-    B --> E[Auto Scaling]
+    A["Organisation"] -->|"pays per use"| B["Cloud Provider"]
+    B --> C["Managed Database"]
+    B --> D["Automatic Backups"]
+    B --> E["Auto Scaling"]
 ```
+
+### How DBaaS works (step by step)
+1. User signs up and chooses a **database engine** (MySQL, PostgreSQL, MongoDB …), size and region through a **web console or API** (GfG).
+2. The provider **provisions** the server, storage, network and installs the DBMS automatically.
+3. The user gets a **connection endpoint** (host name, port, user, password) and connects the application, exactly like a normal database.
+4. In the background the provider does **monitoring, alerts, patching, backups, geo-replication and failover**.
+5. The bill is calculated on **actual usage** — compute hours, storage GB, I/O, data transfer.
+
+### Who manages what — shared responsibility (not from GfG)
+| Task | On-premises | Self-managed on cloud VM (IaaS) | DBaaS |
+|---|---|---|---|
+| Hardware, power, cooling | You | Provider | Provider |
+| OS install & patching | You | You | Provider |
+| DBMS install, upgrade, patch | You | You | Provider |
+| Backup & replication setup | You | You | Provider (automatic) |
+| Schema, queries, indexes, data | You | You | **You** |
+| User access & data security | You | You | **You** (with provider tools) |
 
 ### Key features
 | Feature | Benefit |
@@ -5324,18 +5879,66 @@ flowchart LR
 | **Scalability** | Resources grow/shrink automatically with demand, no downtime |
 | **High availability** | Data replicated across servers/regions |
 | **Automated failover** | Minimal disruption if a server fails |
+| **Caching** | Frequently used data kept in memory for faster replies |
 | **Managed patching/updates** | The provider, not the user, keeps the software current |
+| **Shared (multi-tenant) infrastructure** | Many customers share hardware → lower cost |
+| **Multiple engines** | MySQL, PostgreSQL, MongoDB, SQL Server, etc. |
 | **Pay-as-you-go** | Cost matches actual usage |
+
+### Amazon RDS — the classic example (GfG)
+- **Amazon RDS** (Relational Database Service) is a fully managed **relational** DB service supporting **MySQL, PostgreSQL, MariaDB, Oracle, SQL Server and Amazon Aurora**.
+- **Multi-AZ deployment** — **synchronous** replication to a standby copy in another **Availability Zone**; automatic failover if the primary fails.
+- **Read replicas** — extra read-only copies to spread read load (horizontal read scaling).
+- **Automated backups + point-in-time recovery** — restore to any second inside the retention period.
+- **Encryption** at rest and in transit built in.
+
+```mermaid
+flowchart LR
+    App["Application"] --> P["Primary DB (AZ-1)"]
+    P -->|"synchronous copy"| S["Standby DB (AZ-2)"]
+    P -->|"asynchronous copy"| R["Read replica"]
+    App -->|"read-only queries"| R
+```
+
+### RDS (DBaaS) vs EC2 (self-managed) — GfG
+| Feature | EC2 (self-managed) | RDS (DBaaS) |
+|---|---|---|
+| Control | Full OS and server control | Limited, managed settings |
+| DB install/config | Manual | Automatic |
+| Scaling | Manual instance resize | Read replicas, easy resize |
+| Maintenance | You patch OS and DBMS | AWS patches automatically |
+| High availability | You build it | Multi-AZ built in |
+| Backups | You configure snapshots | Automated, point-in-time |
+| Engines | Any (incl. unsupported/NoSQL) | Supported relational engines only |
+| Choose when | Need full control / custom engine | Want minimal administration |
 
 ### DBaaS vs IaaS vs PaaS
 | | DBaaS | IaaS | PaaS |
 |---|---|---|---|
 | What's managed for you | The whole database | Just the raw infrastructure | The whole app platform |
 | User's job | Use the database | Install/secure everything above hardware | Build/deploy the application |
-| Example | Amazon RDS, MongoDB Atlas | AWS EC2, Google Compute Engine | Heroku, AWS Lambda |
+| Scalability (GfG) | Automatic | Manual | Automatic |
+| Setup complexity (GfG) | Low | High | Medium |
+| Example | Amazon RDS, MongoDB Atlas, Azure SQL | AWS EC2, Google Compute Engine | Heroku, AWS Lambda |
 
 ### Examples
 - **Amazon RDS** (MySQL, PostgreSQL, Oracle, SQL Server), **Google Cloud SQL**, **MongoDB Atlas** (NoSQL), **Azure SQL Database**.
+- GfG also lists **Oracle Autonomous Database** (self-managing, for warehousing and transactions).
+- Other well-known cloud databases (not from GfG): **Amazon Aurora**, **Amazon DynamoDB** (NoSQL key-value), **Google Cloud Spanner**, **Azure Cosmos DB**.
+
+### Who uses DBaaS (GfG)
+- SaaS companies with multi-tenant apps, data analysts/scientists, **startups** with little IT staff, **SMEs**, and large enterprises with complex workloads.
+
+### Worked example — cost thinking (illustrative numbers, not from GfG)
+- On-premises: buy a server Tk 8,00,000 + DBA salary + power + backup tape — paid **up front**, even when idle.
+- DBaaS: suppose Tk 15 per hour for the instance + Tk 10 per GB-month storage.
+  - 24 h × 30 days × 15 = **Tk 10,800** compute per month.
+  - 100 GB × 10 = **Tk 1,000** storage.
+  - Total ≈ **Tk 11,800 per month**, no hardware purchase; scale down at night to save more.
+- Lesson: DBaaS changes **CapEx** (capital expense) into **OpEx** (operating expense).
+
+### How to choose a DBaaS provider (GfG)
+- Database type needed (relational vs NoSQL), performance (latency, throughput), **SLA** uptime guarantee, security (encryption, access control), cost structure, documentation and support.
 
 ### Advantages and disadvantages
 | Advantages | Disadvantages |
@@ -5344,5 +5947,26 @@ flowchart LR
 | Automatic backup & disaster recovery | Shared infrastructure can cause variable performance |
 | Easy to scale | Hidden/extra costs for storage and premium features |
 | Good for startups/SMEs with limited IT staff | Migrating huge datasets in/out can be slow and complex |
+| Built-in redundancy and failover | **Vendor lock-in** / data portability problems |
+| Pay only for use | Data stored with a third party — privacy/legal (data location) concerns (not from GfG) |
 
-*Source (GfG): Overview of Database as a Service — https://www.geeksforgeeks.org/software-engineering/overview-of-database-as-a-service/*
+### Common exam traps & quick MCQ facts
+- DBaaS = **Database as a Service** = managed database service.
+- DBaaS billing = **pay-per-use / pay-as-you-go**.
+- **Amazon RDS** = managed **relational** DB; **DynamoDB** = managed **NoSQL**.
+- **MongoDB Atlas** = DBaaS for MongoDB (NoSQL).
+- **Multi-AZ** = high availability/failover; **read replica** = read scaling.
+- Running MySQL yourself on **EC2** is **IaaS**, not DBaaS.
+- In DBaaS the provider patches the DBMS, but **you** still own your schema, queries and data access.
+- DBaaS is generally a sub-type of **PaaS**.
+- Main risks: **vendor lock-in**, variable performance, hidden costs.
+- **SLA** = Service Level Agreement (uptime promise, e.g. 99.99%).
+
+### How to answer the previous questions
+- No previous question yet in this bank. Likely patterns and approach:
+  - **"What is DBaaS? Write its features/advantages."** → definition + hotel analogy + features table + advantages/disadvantages.
+  - **"How does DBaaS work?"** → 5-step list + shared-responsibility table.
+  - **"DBaaS vs IaaS vs PaaS" / "RDS vs EC2"** → the two comparison tables.
+  - **MCQ "Amazon RDS is an example of…"** → DBaaS (managed relational database); **"Which is NoSQL DBaaS?"** → MongoDB Atlas / DynamoDB.
+
+*Source (GfG): Overview of Database as a Service, RDS Vs EC2: Which is Better?, Amazon RDS - Introduction — https://www.geeksforgeeks.org/software-engineering/overview-of-database-as-a-service/ , https://www.geeksforgeeks.org/cloud-computing/rds-vs-ec2-which-is-better/ , https://www.geeksforgeeks.org/amazon-rds-introduction-to-amazon-relational-database-system/ (RDS intro summarised from search result)*
