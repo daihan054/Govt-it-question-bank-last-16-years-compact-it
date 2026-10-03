@@ -1351,6 +1351,38 @@ Pick blind search when nothing is known, heuristic search when a distance estima
 ### What is an agent?
 An **agent** is anything that **senses** its environment through **sensors** and **acts** on it through **actuators**. An **intelligent agent** chooses actions to reach a goal. (The incomplete question "an artificial intelligence agent is an entity that continuously reviews its environment…" is describing exactly this: perceive → decide → act.)
 
+GfG definition: "An AI agent is a software system that perceives its environment, processes information, and takes actions to achieve specific goals."
+
+**Analogy:** a human is an agent. Eyes and ears = sensors. Hands and legs = actuators. The brain = the decision program (agent function).
+
+- **Percept:** what the agent senses at one moment.
+- **Percept sequence:** the full history of percepts.
+- **Agent function:** maps a percept sequence to an action.
+- **Rational agent:** one that picks the action expected to maximize its performance measure, using what it knows.
+
+### Key features of an AI agent (GfG)
+1. **Autonomous** – acts without constant human direction.
+2. **Goal-driven** – works to optimize defined objectives.
+3. **Perceptive** – collects information using sensors, APIs or inputs.
+4. **Adaptable** – changes strategy when conditions change.
+5. **Collaborative** – can work with humans or other agents.
+
+Other classifications: **reactive** (responds to the present stimulus), **proactive** (plans ahead), **single-agent**, **multi-agent**, **rational**.
+
+### Working of an agent (the loop)
+1. Environment produces a **percept**.
+2. Sensors deliver it to the agent program.
+3. The agent program **decides** an action (rules / model / goal / utility).
+4. Actuators **execute** the action.
+5. The environment changes, and the loop repeats.
+
+```mermaid
+flowchart LR
+  ENV["Environment"] -->|"percepts via sensors"| AG["Agent (decides)"]
+  AG -->|"actions via actuators"| ENV
+```
+The agent runs a loop: perceive, decide, act, and the environment changes.
+
 ### PEAS framework
 PEAS describes the task of an agent:
 - **P – Performance measure:** how success is judged.
@@ -1358,12 +1390,16 @@ PEAS describes the task of an agent:
 - **A – Actuators:** what the agent uses to act.
 - **S – Sensors:** what the agent uses to perceive.
 
+**Steps to write a PEAS answer in the exam:** (1) name the agent; (2) write 3-5 performance goals; (3) list the places/people/things around it; (4) list output devices; (5) list input devices. Use a 4-column table.
+
 | Agent | Performance | Environment | Actuators | Sensors |
 |---|---|---|---|---|
 | **Automated taxi** | Safe, fast, legal, comfortable trip, low fuel, profit | Roads, traffic, pedestrians, passengers | Steering, accelerator, brake, horn, signals, display | Cameras, GPS, speedometer, odometer, sonar / radar |
 | **Automatic clinical test / medical diagnosis** | Correct diagnosis, healthy patient, low cost, fast report | Patient, hospital, lab, staff | Test-report display, prescription, diagnosis, alerts | Symptom inputs, patient answers, lab sensors, scans |
 | Autonomous car (GfG) | Safety, comfort, efficiency | Roads, traffic | Steering, accelerator, brakes | Camera, GPS, odometer |
 | Part-picking robot (GfG) | % parts placed correctly | Conveyor belt, bins | Arm, gripper | Camera, position sensors |
+| Robot vacuum (extra, not from GfG) | Area cleaned, battery used, time | Rooms, furniture, dirt | Wheels, brushes, suction | Bump sensors, dirt sensor, cliff sensor |
+| Chess program (extra, not from GfG) | Win/draw/loss | Board, opponent | Move output | Board state input |
 
 (The taxi and clinical-test rows are built by the same PEAS pattern; they are typical textbook answers — write them in your own words in the exam.)
 
@@ -1378,17 +1414,99 @@ PEAS describes the task of an agent:
 | Multi-agent system | Many agents cooperate or compete | Warehouse robots |
 | Hierarchical agent | High-level goals split to low-level tasks | Drone fleet |
 
+#### 1. Simple reflex agent
+- Rule: `if condition then action`. Reacts instantly. No memory, no learning, no future prediction.
+- Works only in **fully observable, stable, simple** environments.
+- Example: a traffic light with fixed timing; a thermostat (if temp > 30 then switch on fan).
+
+#### 2. Model-based reflex agent
+- Keeps an **internal state** (a model of how the world works and what its actions do).
+- Can handle **partially observable** worlds. Needs more computation.
+- Example: robot vacuum that remembers which areas are already cleaned.
+
+#### 3. Goal-based agent
+- Evaluates future states against a **goal**. Uses **search and planning**.
+- Flexible: if the goal changes, the plan changes. Needs clear goals.
+- Example: logistics route finder (shortest delivery route).
+
+#### 4. Utility-based agent
+- Goal says only "reached / not reached". **Utility** says "how good". The agent maximizes a **utility function**, so it can trade off cost, time, risk.
+- Handles uncertainty. Utility functions are hard to design.
+- Example: portfolio manager balancing risk, return and diversification.
+
+#### 5. Learning agent
+- Improves from feedback. Standard parts: **learning element** (improves), **performance element** (chooses actions), **critic** (gives feedback), **problem generator** (suggests new experiences) — these four parts are the textbook design (not from GfG).
+- Balances **exploration vs exploitation**. Needs training data.
+- Example: customer-service chatbot that gets more accurate.
+
+#### 6. Multi-agent system (MAS)
+- Many autonomous agents in one environment, no central control; robust if one agent fails.
+- Kinds: **cooperative**, **competitive**, **mixed**.
+- Weakness: unpredictable behaviour, communication problems.
+- Example: smart traffic control with coordinating signals.
+
+#### 7. Hierarchical agent
+- Layers: **strategic (top) → tactical → operational (bottom)**. Higher levels set goals; lower levels execute.
+- Scales to large tasks; needs well-defined interfaces between layers.
+- Example: drone delivery — fleet manager at top, single-drone navigation at bottom.
+
+### Comparison / when to use (GfG)
+| Agent | Main strength | Limitation | Best for |
+|---|---|---|---|
+| Simple reflex | Instant reaction | No memory; fails when environment changes | Fully observable, stable |
+| Model-based reflex | Handles partial observability | High computation | Dynamic environments |
+| Goal-based | Plans ahead | Needs clear goals | Strategic tasks |
+| Utility-based | Balances factors | Complex utility function | Multi-criteria decisions |
+| Learning | Improves over time | Needs training data | Changing conditions |
+| Multi-agent | Distributed solving | Unpredictable | Decentralized systems |
+| Hierarchical | Task division | Needs clear interfaces | Multi-level operations |
+
+### Architecture of a modern (LLM) agent (GfG)
+| Module | Job | Example |
+|---|---|---|
+| Profiling | Understand role, gather perceptions | Car sensors detect obstacle |
+| Memory | Store and recall past experience (short-term, long-term, episodic, consensus) | Chatbot remembers old chat |
+| Planning | Decide by evaluating situations | Chess AI plans moves |
+| Action | Execute decisions | Vacuum moves to clean |
+
+An LLM acts as the "brain"; **tools** are external functions (search, calculator, APIs) the agent can call.
+
 ### Environment properties (common exam add-on, not from GfG)
-Fully vs partially observable, deterministic vs stochastic, episodic vs sequential, static vs dynamic, discrete vs continuous, single vs multi-agent.
+| Property | Easy side | Hard side |
+|---|---|---|
+| Observability | Fully observable (chess) | Partially observable (taxi, poker) |
+| Determinism | Deterministic (next state fixed by action) | Stochastic (traffic) |
+| Episodes | Episodic (each decision independent, e.g. defect check) | Sequential (chess, driving) |
+| Change | Static (crossword) | Dynamic (taxi) |
+| Values | Discrete (chess) | Continuous (driving) |
+| Agents | Single-agent | Multi-agent |
 
-```mermaid
-flowchart LR
-  ENV["Environment"] -->|"percepts via sensors"| AG["Agent (decides)"]
-  AG -->|"actions via actuators"| ENV
-```
-The agent runs a loop: perceive, decide, act, and the environment changes.
+The hardest environment: **partially observable, stochastic, sequential, dynamic, continuous, multi-agent** — like taxi driving.
 
-*Source (GfG): types-of-agents-in-ai, understanding-peas-in-artificial-intelligence — https://www.geeksforgeeks.org/artificial-intelligence/types-of-agents-in-ai/. Taxi / clinical PEAS rows and the environment properties list are not from GfG.*
+### Use cases, benefits, limits
+- **Use cases:** robotics, smart homes, healthcare, finance (fraud detection), games.
+- **Benefits:** fast, adaptive, scalable, autonomous, consistent.
+- **Limits:** weak in unpredictable settings, heavy computation, communication issues in MAS, bias risk, hard to design goals/utility.
+
+### Common exam traps & quick MCQ facts
+- Agent = sensors + actuators + program.
+- PEAS = Performance, Environment, Actuators, Sensors (not "Processor").
+- Simple reflex = no memory; model-based = has internal state.
+- Goal-based = yes/no goal; utility-based = degree of happiness.
+- Learning agent has a **critic** and a **learning element**.
+- Traffic light = simple reflex; robot vacuum = model-based; route planner = goal-based; portfolio = utility-based.
+- Taxi driver environment = partially observable, stochastic, dynamic, continuous, multi-agent.
+- Rational agent maximizes **expected** performance, not "perfect" results.
+- MAS has no central control.
+- Hierarchical agent layers: strategic, tactical, operational.
+- Seven agent types in GfG: simple reflex, model-based, goal-based, utility-based, learning, multi-agent, hierarchical.
+
+### How to answer the previous questions
+- **"An AI agent is an entity that continuously reviews its environment…" (incomplete):** complete it as "…through sensors and acts upon it through actuators to achieve its goals." Then add the loop diagram and one example.
+- **"Write PEAS for (a) auto taxi (b) automatic clinical test":** draw a table with P, E, A, S rows for each. Give 3-5 items in each cell (use the table above). Mention one line defining PEAS.
+- If asked "types of agents": list the 5 classic types (simple reflex, model-based, goal-based, utility-based, learning) with one example each; add MAS and hierarchical for full marks.
+
+*Source (GfG): types-of-agents-in-ai, understanding-peas-in-artificial-intelligence, agents-artificial-intelligence — https://www.geeksforgeeks.org/artificial-intelligence/types-of-agents-in-ai/ , https://www.geeksforgeeks.org/artificial-intelligence/agents-artificial-intelligence/. Taxi / clinical PEAS rows, learning-agent four parts and the environment properties list are not from GfG.*
 
 **Previous Written questions:**
 - **An artificial intelligence is an agent is an entity that continuously revious its enviornment.....** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 449 (ET: BUET)]*
@@ -1399,40 +1517,53 @@ The agent runs a loop: perceive, decide, act, and the environment changes.
 ### What is a decision tree?
 A decision tree is a **supervised** learning algorithm for **classification and regression**. It works like a **flowchart**: each step asks a question about a feature until a final answer is reached.
 
+GfG: internal nodes = attribute tests, branches = attribute values, leaf nodes = final decisions or predictions. It is popular because of its "interpretability, flexibility and low preprocessing needs."
+
+**Analogy:** the game "20 questions". Each yes/no question cuts the possibilities until only one answer is left.
+
+- **Classification tree:** leaf holds a class label (Purchase / No purchase).
+- **Regression tree:** leaf holds a number (average of the training values in that leaf, not from GfG).
+
 ### Parts of a tree
 - **Root node:** the first question (the best feature).
-- **Internal node:** a test on one attribute.
+- **Internal (decision) node:** a test on one attribute.
 - **Branch:** one outcome of the test (an attribute value).
-- **Leaf node:** the final answer (class label or number).
+- **Leaf (terminal) node:** the final answer (class label or number).
+- **Depth:** longest path from root to a leaf.
+- **Pure node:** all its samples belong to one class.
 
-### How it is built
+### How it is built (recursive splitting)
 1. Put all training data at the root.
 2. Choose the **best attribute** using a splitting measure.
 3. Split the data into subsets by that attribute.
 4. Repeat for each subset (**recursive splitting**).
-5. Stop when a subset is pure (one class), no attributes remain (use majority vote), or no data remains (use parent's majority).
+5. Stop when a subset is pure (one class), no attributes remain (use **majority vote**), or no data remains (use the **parent's majority**).
+
+This is a **greedy, top-down** method (ID3-style): at each step it takes the locally best split and never goes back (not from GfG).
 
 ### Splitting measures
-- **Entropy:** `H(S) = −Σ p(i)·log2 p(i)`. 0 = pure, highest when classes are equal.
-- **Information Gain:** `Gain(S, A) = Entropy(S) − Σ (|Sv|/|S|)·Entropy(Sv)`. Pick the attribute with the **highest gain**.
-- **Gini Index:** `Gini = 1 − Σ pi²`. 0 = pure, 0.5 = worst for two classes. Faster than entropy.
+- **Entropy:** `H(S) = −Σ p(i)·log2 p(i)`. 0 = pure, highest (1 for two classes) when classes are equal.
+- **Information Gain:** `Gain(S, A) = Entropy(S) − Σ (|Sv|/|S|)·Entropy(Sv)`. Pick the attribute with the **highest gain** (largest drop in uncertainty).
+- **Gini Index:** `Gini = 1 − Σ pi²`. 0 = pure, 0.5 = worst for two classes. Lower is better. Faster than entropy (no log). Tends to favour equal-size child nodes.
 - **Worked entropy:** set {a,a,a,b,b,b,b,b} → p(a)=3/8, p(b)=5/8 → `H = −(0.375·log2 0.375 + 0.625·log2 0.625) = 0.954`.
 
-### Example (weather → activity)
+#### More worked examples (calculated from the formulas)
+**Example A – Gini.** Node has 6 "Yes" and 4 "No". p(Yes)=0.6, p(No)=0.4. `Gini = 1 − (0.36 + 0.16) = 0.48`.
+
+**Example B – pure node.** Node with 5 "Yes", 0 "No": `Entropy = −1·log2 1 = 0`, `Gini = 1 − 1 = 0`.
+
+**Example C – maximum impurity.** 4 "Yes", 4 "No": `Entropy = 1`, `Gini = 0.5`.
+
+**Example D – information gain.** Parent S has 8 samples: 4 Yes, 4 No → Entropy = 1. Attribute A splits it into
+- left: 4 samples (3 Yes, 1 No) → `H = −(0.75·log2 0.75 + 0.25·log2 0.25) = 0.811`
+- right: 4 samples (1 Yes, 3 No) → `H = 0.811`
+
+`Gain = 1 − (4/8·0.811 + 4/8·0.811) = 1 − 0.811 = 0.189`. Compare with another attribute's gain and pick the larger.
+
+### Example (weather → activity, GfG)
 Root: Outlook. Sunny → ask Humidity (High → Swimming, Normal → Hiking). Cloudy → Hiking. Rainy → Stay inside. New day "Sunny + High humidity" → **Swimming**.
 
-Another example: Income > 50k? → Age > 30? → Previous purchase? → Purchase / No purchase.
-
-### Advantages
-- Easy to read and explain (white-box).
-- Handles classification and regression.
-- Needs little data preparation (no scaling).
-
-### Disadvantages
-- Can **overfit** (grows too deep). Fix by **pruning** or limiting depth (not from GfG).
-- Small data change can change the whole tree (unstable).
-- Gini may favour equal-size splits.
-- Many trees together (Random Forest) give better accuracy.
+Another example (GfG): Income > 50k? → Age > 30? → Previous purchase? → Purchase / No purchase. (Income ≤ 50k → No purchase; Age ≤ 30 → No purchase.)
 
 ```mermaid
 flowchart TD
@@ -1444,7 +1575,48 @@ flowchart TD
 ```
 Each question splits the data. Leaves hold the final decision.
 
-*Source (GfG): decision-tree-introduction-example (and search summary of decision-tree-algorithms). Pruning point is not from GfG. — https://www.geeksforgeeks.org/machine-learning/decision-tree-introduction-example/*
+### Overfitting and pruning (not from GfG)
+A tree grown to full depth memorises noise (**overfitting**). Fixes:
+- **Pre-pruning:** stop early (max depth, minimum samples per leaf).
+- **Post-pruning:** grow fully, then cut weak branches.
+- Use **Random Forest** (many trees) for better accuracy.
+
+### Decision tree vs related ideas
+| Point | Decision tree | Random Forest | KNN |
+|---|---|---|---|
+| Type | One tree | Many trees, vote | Distance-based |
+| Interpretable | Yes (white box) | Less | Medium |
+| Overfits | Easily | Less | With small K |
+| Needs scaling | No | No | Yes |
+
+### Advantages
+- Easy to read and explain (white-box).
+- Handles classification and regression, numeric and categorical data.
+- Needs little data preparation (no scaling).
+
+### Disadvantages
+- Can **overfit** (grows too deep). Fix by **pruning** or limiting depth (not from GfG).
+- Small data change can change the whole tree (unstable).
+- Gini may favour equal-size splits.
+- Many trees together (Random Forest) give better accuracy.
+
+### Common exam traps & quick MCQ facts
+- Decision tree = **supervised**, both classification and regression.
+- Root node = best splitting feature; leaf = final decision.
+- Entropy 0 = pure; entropy max (1 for 2 classes) = equal mix.
+- Gini range for 2 classes: 0 to 0.5.
+- Choose the attribute with **highest information gain** or **lowest Gini**.
+- Entropy of {3 a, 5 b} = 0.954.
+- Gini is faster (no logarithm).
+- No scaling/normalization needed.
+- Deep tree → overfitting; cure = pruning.
+- Decision tree is a **white-box** (explainable) model.
+- Stop rules: pure subset / no attributes (majority) / no data (parent majority).
+
+### How to answer the previous questions
+- **"Decision tree model in Machine Learning" / "Decision Tree কী? উদাহরণসহ বর্ণনা করুন":** (1) one-line definition; (2) draw the tree with root, internal node, branch, leaf; (3) 5 building steps; (4) entropy / information gain / Gini formulas; (5) the weather or purchase example; (6) advantages and disadvantages. This plan fits a 5-10 mark answer. For the Bangla question, write the same points in Bangla and keep the example.
+
+*Source (GfG): decision-tree-introduction-example (and search summary of decision-tree-algorithms). Pruning point, extra worked examples A-D and the comparison table are not from GfG. — https://www.geeksforgeeks.org/machine-learning/decision-tree-introduction-example/*
 
 **Previous Written questions:**
 - **Decisiontree model in Machine Learning.** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1448 (ET: N/A)]*
@@ -1455,6 +1627,15 @@ Each question splits the data. Leaves hold the final decision.
 ### What is it?
 Association rule learning is **unsupervised**. It finds items that **occur together** in many transactions. **Market basket analysis** is the classic use (customers who buy bread also buy butter). So market basket analysis belongs to **Association** (not classification, regression or clustering).
 
+GfG: Apriori helps "identify items that frequently appear together in large datasets". Stores use it for shelf placement and combo offers.
+
+**Analogy:** a shopkeeper notices that people who take tea also take biscuits, so he keeps them close and sells them as a combo.
+
+- **Transaction:** one customer's basket (a set of items).
+- **Itemset:** a group of items, e.g. {Bread, Milk}. A **k-itemset** has k items.
+- **Rule:** `X → Y` ("if X is bought then Y is bought"). X = antecedent, Y = consequent.
+- **Frequent itemset:** support ≥ minimum support.
+
 ### Key measures
 | Measure | Formula | Meaning |
 |---|---|---|
@@ -1462,8 +1643,10 @@ Association rule learning is **unsupervised**. It finds items that **occur toget
 | **Confidence** | support(X∪Y) / support(X) | If X is bought, chance Y is bought |
 | **Lift** | confidence(X→Y) / support(Y) | >1 positive link, =1 no link, <1 negative |
 
+Remember: support is about the **itemset**, confidence is about the **rule** (direction matters: Bread→Milk may differ from Milk→Bread), lift tells if the link is better than chance.
+
 ### Apriori algorithm (the one for market basket)
-Key rule (**Apriori property**): if an itemset is infrequent, **every bigger set that contains it is also infrequent**. So we can prune.
+Key rule (**Apriori property**): if an itemset is infrequent, **every bigger set that contains it is also infrequent**. So we can prune (GfG: "if a group of items does not appear often enough then any larger group that includes these items will also not appear often").
 
 Steps:
 1. Count each single item (1-itemsets). Keep those with support ≥ **minimum support**.
@@ -1471,18 +1654,44 @@ Steps:
 3. Grow to 3-itemsets, 4-itemsets… until none is frequent.
 4. From frequent sets make **rules** and keep those with confidence ≥ minimum confidence.
 
-### Worked example (GfG)
+So there are two phases: **(a) find frequent itemsets, (b) generate strong rules.** Each pass over the data produces the next level (**level-wise search**, not from GfG).
+
+### Worked example 1 (GfG)
 5 transactions, items Bread, Butter, Milk. Min support 50% (3 of 5), min confidence 70%.
 - 1-itemsets: Bread 4 (80%), Butter 3 (60%), Milk 4 (80%) → all frequent.
 - 2-itemsets: {Bread, Butter} 40% ✗, **{Bread, Milk} 60% ✓**, {Butter, Milk} 40% ✗.
 - No 3-itemset possible.
 - Rules: Bread→Butter 2/4 = 50% ✗. Butter→Bread 2/3 = 66.7% ✗. **Bread→Milk 3/4 = 75% ✓.**
 
+### Worked example 2 (own numbers, calculated)
+4 transactions: T1 {A,B,C}, T2 {A,B}, T3 {A,C}, T4 {B,D}. Min support = 50% (2 of 4), min confidence = 60%.
+1. 1-itemsets: A=3, B=3, C=2, D=1 → D removed (25%).
+2. 2-itemsets from A,B,C: {A,B}=2, {A,C}=2, {B,C}=1 → keep {A,B}, {A,C}.
+3. 3-itemset {A,B,C}: contains {B,C} (infrequent) → **pruned** by the Apriori property.
+4. Rules: A→B = 2/3 = 66.7% ✓; B→A = 2/3 = 66.7% ✓; A→C = 2/3 ✓; C→A = 2/2 = 100% ✓.
+5. Lift(C→A) = 1.00 / support(A)=0.75 → 1.33 > 1 → positive link.
+
+### Worked example 3 – lift
+Support(Bread) = 0.8, confidence(Butter→Bread) = 0.667 → Lift = 0.667 / 0.8 = 0.83 < 1 → **negative** link (buying butter does not raise the chance of bread above normal).
+
 ### Other algorithms
-FP-Growth, Eclat (also association mining).
+- **FP-Growth:** builds a compact FP-tree, no candidate generation, faster than Apriori.
+- **Eclat:** uses vertical data layout and set intersection.
+Both are also association mining algorithms (not from GfG).
+
+### Apriori vs classification/clustering
+| Point | Association | Classification | Clustering |
+|---|---|---|---|
+| Learning | Unsupervised | Supervised | Unsupervised |
+| Goal | Find co-occurring items / rules | Predict a label | Group similar items |
+| Example | Bread → Milk | Spam / not spam | Customer groups |
 
 ### Uses
-Store shelf layout and promotions, e-commerce "bought together", food-delivery combos (Zomato, Swiggy), streaming suggestions, web-usage mining, health (symptom–disease links).
+Store shelf layout and promotions, e-commerce "bought together", food-delivery combos (Zomato, Swiggy), streaming suggestions, travel packages, financial spending patterns, web-usage mining, health (symptom–disease links).
+
+### Advantages / disadvantages (not from GfG)
+- Good: simple, easy to understand, rules are readable.
+- Bad: many scans of the database, many candidate sets, slow on large data; low support threshold gives too many rules.
 
 ```mermaid
 flowchart LR
@@ -1493,7 +1702,23 @@ flowchart LR
 ```
 Apriori grows itemsets level by level and prunes the infrequent ones early.
 
-*Source (GfG): apriori-algorithm, association-rule (search summary) — https://www.geeksforgeeks.org/machine-learning/apriori-algorithm/*
+### Common exam traps & quick MCQ facts
+- Market basket analysis = **association rule learning** (unsupervised).
+- Standard algorithm = **Apriori** (also FP-Growth, Eclat).
+- Three measures: support, confidence, lift.
+- Support(X) = count(X) / N. Confidence(X→Y) = support(X∪Y)/support(X). Lift = confidence / support(Y).
+- Lift > 1 positive, = 1 independent, < 1 negative.
+- Apriori property: subsets of a frequent set are frequent; supersets of an infrequent set are infrequent.
+- Rule direction matters: confidence(X→Y) ≠ confidence(Y→X).
+- Needs two thresholds: minimum support and minimum confidence.
+- Not classification, regression, or clustering.
+- Input is a set of transactions; there is **no label**.
+
+### How to answer the previous questions
+- **MCQ "Market basket analysis is part of:"** → **Association** (rule learning).
+- **Written "Which ML algorithm suits market-basket analysis? Explain the steps":** answer "**Apriori** (association rule mining)". Then write: (1) set min support and min confidence; (2) count 1-itemsets, remove infrequent; (3) join to 2-itemsets, prune; (4) repeat until no frequent set; (5) make rules from frequent sets, keep confidence ≥ minimum; (6) check lift. Add the bread-butter-milk example and the formulas.
+
+*Source (GfG): apriori-algorithm, association-rule (search summary) — https://www.geeksforgeeks.org/machine-learning/apriori-algorithm/. Worked examples 2-3, FP-Growth/Eclat notes and the advantages/disadvantages are not from GfG.*
 
 **Previous MCQ questions:**
 - **Market basket analysis is part of:** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 157 (ET: N/A)]*
@@ -1506,10 +1731,12 @@ Apriori grows itemsets level by level and prunes the infrequent ones early.
 ### What is KNN?
 KNN is a **supervised** algorithm, mostly used for **classification** (also regression). A new point gets the class that most of its **K nearest neighbours** have. So KNN is a **classification algorithm** (not clustering, not association).
 
+**Analogy:** "Tell me who your friends are and I will tell you who you are." If 2 of your 3 closest neighbours like cricket, KNN guesses you like cricket too.
+
 ### Special features
 - **Lazy learner:** no training step. It stores all data and works only when a prediction is asked.
 - **Non-parametric:** makes no assumption about data shape.
-- **Instance-based.**
+- **Instance-based:** keeps the whole dataset as its "model".
 
 ### Steps
 1. Choose K.
@@ -1518,21 +1745,72 @@ KNN is a **supervised** algorithm, mostly used for **classification** (also regr
 4. **Classification:** majority vote. **Regression:** average of the K values.
 
 ### Distance formulas
-- **Euclidean:** `d = √Σ(xi − yi)²`
-- **Manhattan:** `d = Σ|xi − yi|`
+- **Euclidean:** `d = √Σ(xi − yi)²` — straight-line distance.
+- **Manhattan:** `d = Σ|xi − yi|` — grid / city-block distance.
 - **Minkowski:** `d = (Σ|xi − yi|^p)^(1/p)`. p = 2 → Euclidean, p = 1 → Manhattan.
 
-### Small example
-Training: (1,2)-A, (2,3)-A, (3,4)-A, (6,7)-B, (7,8)-B. New point (4,5), K = 3. Nearest three are (3,4), (2,3), (6,7). Votes: A, A, B → **A**.
+### Worked example 1 (GfG data)
+Training: (1,2)-A, (2,3)-A, (3,4)-A, (6,7)-B, (7,8)-B. New point (4,5), K = 3.
+
+| Training point | Class | Euclidean distance to (4,5) |
+|---|---|---|
+| (1,2) | A | √(9+9) = 4.24 |
+| (2,3) | A | √(4+4) = 2.83 |
+| (3,4) | A | √(1+1) = 1.41 |
+| (6,7) | B | √(4+4) = 2.83 |
+| (7,8) | B | √(9+9) = 4.24 |
+
+Sorted: 1.41 (A), 2.83 (A), 2.83 (B). Votes: A, A, B → **A**. (Distances calculated here.)
+
+### Worked example 2 – effect of K
+Same point, K = 1 → nearest is (3,4) = A → **A**. K = 5 → votes A,A,A,B,B → A (3 vs 2). Answer stays A here, but in noisy data a change of K can flip the class.
+
+### Worked example 3 – Manhattan
+Distance from (4,5) to (6,7): |4−6| + |5−7| = 2 + 2 = **4**. Euclidean for the same pair = 2.83.
+
+### Worked example 4 – regression
+Neighbour values for K = 3 are 10, 14, 12 → predicted value = (10+14+12)/3 = **12**.
 
 ### Choosing K
 - Small K → noisy, **overfits**. Large K → smooth, may **underfit**.
-- Use an **odd K** for two classes (avoids ties), **cross-validation** or the **elbow method**.
+- Use an **odd K** for two classes (avoids ties), **cross-validation** or the **elbow method** (plot error vs K, pick where it flattens).
+
+### Python code (GfG style)
+```python
+import numpy as np
+from collections import Counter
+
+def euclidean_distance(p1, p2):
+    return np.sqrt(np.sum((np.array(p1) - np.array(p2))**2))
+
+def knn_predict(train_x, train_y, test_point, k):
+    distances = []
+    for i in range(len(train_x)):
+        d = euclidean_distance(test_point, train_x[i])
+        distances.append((d, train_y[i]))
+    distances.sort(key=lambda x: x[0])
+    k_labels = [label for _, label in distances[:k]]
+    return Counter(k_labels).most_common(1)[0][0]
+
+print(knn_predict([[1,2],[2,3],[3,4],[6,7],[7,8]],
+                  ['A','A','A','B','B'], [4,5], 3))   # A
+```
+Line by line: compute distance to each point, sort, take first k labels, return the most common label. Output: `A`.
 
 ### Advantages / disadvantages
-- Good: simple, no training, few settings, works for classification and regression.
-- Bad: slow prediction on big data, hurt by many features (**curse of dimensionality**), needs feature scaling, sensitive to noise.
-- Uses: recommendation, spam detection, customer segmentation, speech recognition.
+- Good: simple, no training, few settings (K and distance), works for classification and regression.
+- Bad: slow prediction on big data (compares with every point), hurt by many features (**curse of dimensionality** — distances lose meaning), needs **feature scaling**, sensitive to noise, small K overfits.
+
+### Uses
+Recommendation systems, spam detection, customer segmentation, speech recognition.
+
+### KNN vs K-Means (classic confusion)
+| Point | KNN | K-Means |
+|---|---|---|
+| Type | Supervised (classification) | Unsupervised (clustering) |
+| K means | Number of neighbours | Number of clusters |
+| Needs labels | Yes | No |
+| Training | None (lazy) | Iterative |
 
 ```mermaid
 flowchart LR
@@ -1543,7 +1821,23 @@ flowchart LR
 ```
 KNN just asks its closest neighbours and copies the majority.
 
-*Source (GfG): k-nearest-neighbours (plus search summary of how-to-find-the-optimal-value-of-k-in-knn) — https://www.geeksforgeeks.org/machine-learning/k-nearest-neighbours/. Feature scaling need is not from GfG.*
+### Common exam traps & quick MCQ facts
+- KNN = **classification** algorithm (supervised); not clustering or association.
+- Lazy learner, non-parametric, instance-based.
+- No training phase; all work at prediction time.
+- Default distance = Euclidean. p=1 Minkowski = Manhattan; p=2 = Euclidean.
+- Classification = majority vote; regression = average.
+- Odd K avoids ties in 2-class problems.
+- Small K → overfitting; large K → underfitting.
+- Scale features before KNN.
+- Curse of dimensionality hurts KNN.
+- K in KNN ≠ K in K-Means.
+
+### How to answer the previous questions
+- **MCQ "K nearest neighbor algorithm is part of:"** → **Classification** (supervised learning).
+- If a numeric question is asked: list all distances in a table, sort, take K, vote (like example 1). If it asks "what is KNN?": definition + 4 steps + distance formulas + example + pros/cons.
+
+*Source (GfG): k-nearest-neighbours (plus search summary of how-to-find-the-optimal-value-of-k-in-knn) — https://www.geeksforgeeks.org/machine-learning/k-nearest-neighbours/. Feature scaling need, the distance table, examples 2-4 and the KNN vs K-Means table are not from GfG.*
 
 **Previous MCQ questions:**
 - **K nearest neighbor algorithm is part of:** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 172 (ET: N/A)]*
@@ -1551,35 +1845,55 @@ KNN just asks its closest neighbours and copies the majority.
 ## Genetic Algorithm (1, 0)
 
 ### What is it?
-A genetic algorithm (GA) is a **population-based optimisation** method inspired by **natural selection**. Good solutions "survive" and mix to make better ones. It needs **no gradient**, so it works on non-linear and complex problems.
+A genetic algorithm (GA) is a **population-based optimisation** method inspired by **natural selection** ("survival of the fittest"). Good solutions "survive" and mix to make better ones. It needs **no gradient**, so it works on non-linear, non-convex and multimodal problems. It is a **probabilistic** (random-guided) search, not a fixed step-by-step one.
+
+**Analogy:** a farmer keeps the best cows and bulls, breeds them, and over many generations the herd improves.
 
 ### Terms
 | Term | Meaning |
 |---|---|
-| **Population** | A group of candidate solutions |
+| **Population** | A group of candidate solutions (keeps diversity, avoids local optima) |
 | **Chromosome / Individual** | One full encoded solution |
 | **Gene** | One part (variable) of a chromosome |
 | **Fitness function** | Scores how good a solution is |
-| **Encoding** | Binary, real-valued, or permutation |
+| **Encoding** | Binary (0/1 string), real-valued, or permutation (ordered list, e.g. city order in TSP) |
+| **Generation** | One round of the loop |
+| **Termination criteria** | When to stop |
 
 ### Genetic operators (the exam answer: selection, crossover, mutation)
-- **Selection:** choose the fittest as parents. Methods: **Roulette wheel**, **Tournament**, Stochastic universal sampling.
-- **Crossover:** mix two parents to make children. Types: **one-point**, **multi-point**, **uniform**, Davis order (OX1).
+- **Selection:** choose the fittest as parents. Methods: **Roulette wheel** (chance proportional to fitness), **Tournament** (pick a few at random, the fittest wins), **Stochastic universal sampling** (equally spaced pointers, less bias).
+- **Crossover:** mix two parents to make children. Types: **one-point**, **multi-point**, **uniform**, Davis order (OX1, for permutations).
 - **Mutation:** small random change to keep variety and avoid getting stuck. Types: **bit-flip**, swap, scramble, inversion.
 - **Not operators:** *Population, Gene, Individual* are data elements, not operators. In the MCQ, **Mutation** is the operator.
 
 ### Steps
-1. Create a random **population**.
+1. Create a random **population** inside the allowed range.
 2. Compute **fitness** of each.
 3. **Select** parents.
-4. **Crossover**.
-5. **Mutate**.
-6. Replace the old generation.
-7. Check the stop rule: max generations, target fitness reached, no improvement, or time limit.
+4. **Crossover** to make offspring.
+5. **Mutate** offspring.
+6. Replace the old generation with the new one.
+7. Check the stop rule: max generations, target fitness reached, no improvement (stagnation), or time limit.
 8. Return the best solution.
+
+### Worked example (calculated, binary encoding)
+Goal: maximise f(x) = x² for x from 0 to 31 (5-bit chromosome).
+- Parents: **01101** (x=13, f=169) and **11000** (x=24, f=576).
+- **One-point crossover** after bit 2: 01|101 and 11|000 → children **01000** (x=8, f=64) and **11101** (x=29, f=841).
+- **Bit-flip mutation** on child 1, bit 1: 01000 → 11000 (x=24, f=576).
+- The child 11101 (f = 841) is better than both parents. Repeating this over generations moves toward 11111 (x=31).
+
+**Roulette wheel example:** fitness 169, 576, 64, 361 → total 1170. Probability of choosing the second = 576/1170 = 0.49.
+
+### GfG demo parameters
+Population 40, generations 100, x range −1.0 to 2.0, crossover probability 0.9, mutation probability 0.2; fitness `x·sin(10πx)+1` (a multimodal function). Uses tournament selection, arithmetic crossover, and normal-distribution mutation.
 
 ### Uses
 Travelling Salesman Problem, timetable and job scheduling, feature selection, tuning neural-network weights and hyper-parameters, function optimisation.
+
+### Advantages / disadvantages (not from GfG)
+- Good: no gradient needed, works on complex search spaces, can find global optima, parallel-friendly.
+- Bad: slow (many fitness evaluations), no guarantee of the best answer, many settings to tune (population size, rates), design of fitness function is hard.
 
 ### GA vs hill climbing (not from GfG)
 Hill climbing keeps one solution and can get trapped in a local maximum. GA keeps many solutions and uses mutation to explore, so it is less likely to get trapped.
@@ -1595,7 +1909,23 @@ flowchart TD
 ```
 The loop repeats until a stop rule is met. Each generation is usually fitter.
 
-*Source (GfG): genetic-algorithms (dsa), crossover-in-genetic-algorithm (search summary). The GA vs hill-climbing line is not from GfG. — https://www.geeksforgeeks.org/dsa/genetic-algorithms/*
+### Common exam traps & quick MCQ facts
+- GA operators: **selection, crossover, mutation** (not population/gene/individual).
+- Based on natural selection / evolution (Darwin).
+- Population-based, no gradient needed.
+- Encodings: binary, real-valued, permutation.
+- Selection methods: roulette wheel, tournament, SUS.
+- Crossover: one-point, multi-point, uniform, OX1.
+- Mutation keeps diversity and avoids local optima.
+- Fitness function measures solution quality.
+- Classic uses: TSP, scheduling, feature selection.
+- Stop rule examples: max generations, target fitness, stagnation, time.
+
+### How to answer the previous questions
+- **MCQ "Which is a Genetic algorithm operator?":** pick **Mutation** (or Crossover/Selection if given). Reject Population, Gene, Individual and unrelated words.
+- If a written question appears: define GA, give the 8 steps with the loop diagram, explain the three operators with one example each (use the 5-bit example), and list uses.
+
+*Source (GfG): genetic-algorithms (dsa), crossover-in-genetic-algorithm (search summary) — https://www.geeksforgeeks.org/dsa/genetic-algorithms/ , https://www.geeksforgeeks.org/genetic-algorithms/. The GA vs hill-climbing line, the 5-bit worked example and the advantages/disadvantages are not from GfG.*
 
 **Previous MCQ questions:**
 - **নিচের কোনটি Genetic algorithm এর একটি operator?** *[BPSC Assistant Network Engineer 2019 compact it 196 (ET: N/A)]*
@@ -1603,35 +1933,68 @@ The loop repeats until a stop rule is met. Each generation is usually fitter.
 ## Dimensionality Reduction (PCA) (1, 0)
 
 ### What is it?
-Dimensionality reduction cuts the **number of features** but keeps the **important information**. The MCQ answer for "reducing dimensionality while keeping essential characteristics" is **Principal Component Analysis (PCA)**.
+Dimensionality reduction cuts the **number of features** (columns) but keeps the **important information**. The MCQ answer for "reducing dimensionality while keeping essential characteristics" is **Principal Component Analysis (PCA)**.
+
+GfG: PCA "reduces the number of features in a dataset while keeping the most important information" by "transforming correlated features into a smaller set of uncorrelated components."
+
+**Analogy:** a 3D object casts a 2D shadow. Choose the angle where the shadow keeps the most shape. PCA finds that best angle for your data.
 
 ### Why do it?
 - Faster training, less storage.
 - Less overfitting (removes extra features).
 - Easier visualisation (2D/3D).
-- Fights the **curse of dimensionality**.
+- Fights the **curse of dimensionality** (with many features, data becomes sparse and distances lose meaning).
+- Removes noise and handles correlated features (multicollinearity).
 
 ### Two families
 | | Feature selection | Feature extraction |
 |---|---|---|
 | Idea | **Keep** the best original features | **Make new** features from the old ones |
 | Methods | Filter, Wrapper, Embedded, Missing-value ratio, Backward elimination, Forward selection, Random-forest importance | **PCA**, Factor Analysis, **ICA** |
+| Result | Original columns (easy to explain) | New mixed columns (hard to explain) |
 
-### PCA in simple steps
-1. Standardise the data.
-2. Compute the **covariance matrix**.
-3. Find **eigenvectors and eigenvalues**.
-4. Sort by eigenvalue (largest first). These are the **principal components** (directions with the most variance).
-5. Keep the top k and project the data.
+### PCA in simple steps (GfG)
+1. **Standardise** the data: `Z = (X − μ) / σ` (mean 0, standard deviation 1).
+2. Compute the **covariance matrix**: `cov(x1,x2) = Σ(x1i − x̄1)(x2i − x̄2) / (n−1)`.
+3. Find **eigenvectors and eigenvalues** (`A·X = λ·X`: A only stretches X by the number λ).
+4. Sort by eigenvalue (largest first). These are the **principal components**: **PC1** = direction of maximum variance, **PC2** = next best direction, perpendicular to PC1.
+5. Keep the top k (often enough to explain about 95% of variance) and project the data.
 - Result: new features that are **uncorrelated**, ordered by importance. PCA was introduced by **Karl Pearson (1901)**.
 - PCA is **unsupervised** and linear.
 
-### Uses
-Text classification, image compression and retrieval, gene-expression analysis, intrusion detection.
+### Worked example (own numbers, calculated)
+Suppose after standardising, the covariance matrix is `[[2, 1],[1, 2]]`.
+1. Solve `det(C − λI) = 0` → `(2−λ)² − 1 = 0` → `λ = 3` or `λ = 1`.
+2. For λ = 3: `(2−3)x + y = 0` → y = x → eigenvector **(1, 1)/√2** → PC1.
+3. For λ = 1: eigenvector **(1, −1)/√2** → PC2 (perpendicular to PC1).
+4. Variance explained: PC1 = 3/(3+1) = **75%**, PC2 = 25%.
+5. Keep only PC1 → 2 features become 1 and we keep 75% of the information.
 
-### Good and bad
-- Good: less time, better generalisation, easy plots.
-- Bad: some information is lost, hard to choose k, too much reduction hurts accuracy, new features are hard to interpret (interpretability point not from GfG).
+### Python snippet (GfG style)
+```python
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+X_scaled = StandardScaler().fit_transform(X)   # step 1: standardise
+pca = PCA(n_components=2)                      # keep 2 components
+X_pca = pca.fit_transform(X_scaled)            # steps 2-5 done inside
+print(pca.explained_variance_ratio_)           # share of variance per component
+```
+Line by line: scale features, ask for 2 components, fit and transform, print how much variance each keeps.
+
+### PCA vs other methods (not from GfG)
+| Point | PCA | LDA | Feature selection |
+|---|---|---|---|
+| Supervised? | No | Yes | Depends |
+| Goal | Max variance | Max class separation | Keep best columns |
+| New features? | Yes | Yes | No |
+
+### Uses
+Text classification, image compression and retrieval, gene-expression analysis, intrusion detection, noise reduction, outlier detection.
+
+### Good and bad (GfG)
+- Good: handles multicollinearity, reduces noise, compresses data, speeds up processing, can reveal outliers.
+- Bad: components are hard to interpret, **sensitive to scaling**, some information is lost, assumes **linear** relationships, costly on very large data, hard to choose k.
 
 ```mermaid
 flowchart LR
@@ -1643,7 +2006,23 @@ flowchart LR
 ```
 PCA rotates the axes to the directions with the most variance and drops the weak ones.
 
-*Source (GfG): dimensionality-reduction, principal-component-analysis-pca (search summary) — https://www.geeksforgeeks.org/machine-learning/dimensionality-reduction/*
+### Common exam traps & quick MCQ facts
+- Reducing dimensions while keeping essential information = **PCA**.
+- PCA is **unsupervised** and linear.
+- Always **standardise** before PCA.
+- PC1 has the **largest variance**; components are **orthogonal** (uncorrelated).
+- Uses eigenvectors (direction) and eigenvalues (importance).
+- Number of components ≤ number of original features.
+- Feature selection keeps original features; feature extraction creates new ones.
+- Introduced by Karl Pearson, 1901.
+- PCA is feature **extraction**, not feature selection.
+- Curse of dimensionality = too many features make learning hard.
+
+### How to answer the previous questions
+- **MCQ "process of reducing dimensionality while maintaining essential characteristics":** **Dimensionality reduction / PCA** (if the options are PCA, clustering, regression, etc., choose PCA).
+- For a written version: define, give reasons (speed, overfitting, visualisation), list the 5 steps, show the small eigenvalue example, add pros and cons.
+
+*Source (GfG): dimensionality-reduction, principal-component-analysis-pca — https://www.geeksforgeeks.org/machine-learning/dimensionality-reduction/ , https://www.geeksforgeeks.org/principal-component-analysis-pca/. The worked example, PCA-vs-LDA table, and Karl Pearson date are not from GfG (verify the date).*
 
 **Previous MCQ questions:**
 - **What is the process of reducing the dimensionality of data while maintaining itsessential characteristics-** *[Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)]*
@@ -1651,25 +2030,42 @@ PCA rotates the axes to the directions with the most variance and drops the weak
 ## Overfitting & Underfitting (0, 1)
 
 ### The idea
-A good model is **complex enough to learn real patterns** but **not so complex that it memorises noise**.
+A good model is **complex enough to learn real patterns** but **not so complex that it memorises noise**. The goal is **generalisation**: doing well on **new, unseen** data.
+
+GfG: underfitting = model too simple; overfitting = model captures noise and "essentially memorizes training data"; optimal fit = complex enough to find real patterns without learning noise.
+
+**Analogy:** a student who reads only the chapter title (underfit) fails. A student who memorises last year's exact questions word by word (overfit) fails when the questions change. A student who understands concepts (good fit) passes.
 
 ### Underfitting
 - Model is too simple. Bad on **both training and test** data.
 - **High bias, low variance.**
 - Causes: too simple model, too much regularisation, weak features, too little training.
-- Fixes: more complex model, add features, reduce regularisation, train longer, scale features.
+- Fixes: more complex model, add features (feature engineering), reduce regularisation, train longer, scale features.
+- Example: fitting a straight line to curved data.
+- Bias example (GfG): assuming all birds are small fliers, then failing on ostriches.
 
 ### Overfitting
 - Model learns the training data **too well, including noise**. Great on training data, **poor on test data**.
 - **Low bias, high variance.**
 - Causes: model too complex, too many features, too little data, no regularisation.
 - Fixes: **more data**, simpler model, **regularisation (L1/L2)**, **dropout** (neural nets), **early stopping**, remove noisy data, **cross-validation**, ensembles.
+- Example: a very deep decision tree or a high-degree polynomial that passes through every training point.
 
 ### "What happens when a machine is highly trained vs slightly trained?" (the exam question)
 - **Highly trained (too long / too complex):** it **overfits**. It memorises training data and fails on new data.
 - **Slightly trained:** it **underfits**. It has not learned the pattern yet and is poor on both training and test data.
 - Best model sits in the middle: **good generalisation**.
 
+### How to detect them (diagnosis table)
+| Training accuracy | Test accuracy | Diagnosis |
+|---|---|---|
+| Low (e.g. 60%) | Low (e.g. 58%) | **Underfitting** |
+| Very high (99%) | Much lower (70%) | **Overfitting** |
+| High (92%) | High (90%) | Good fit |
+
+(Percent values are illustrative, not from GfG.)
+
+### Comparison
 | Point | Underfitting | Overfitting |
 |---|---|---|
 | Training error | High | Very low |
@@ -1677,6 +2073,10 @@ A good model is **complex enough to learn real patterns** but **not so complex t
 | Bias / variance | High / low | Low / high |
 | Cause | Too simple | Too complex |
 | Fix | Add complexity | Regularise, more data |
+| Gap train–test | Small | Large |
+
+### Bias–variance trade-off
+Raising complexity lowers bias but raises variance (overfit risk). Simplifying lowers variance but raises bias (underfit risk). Aim for the balance where total error is smallest.
 
 ```mermaid
 flowchart LR
@@ -1685,7 +2085,30 @@ flowchart LR
 ```
 As model complexity grows, bias falls and variance rises. Aim for the balance point.
 
-*Source (GfG): underfitting-and-overfitting-in-machine-learning — https://www.geeksforgeeks.org/machine-learning/underfitting-and-overfitting-in-machine-learning/*
+### Prevention checklist
+1. Split data into train / validation / test.
+2. Use k-fold cross-validation.
+3. Add regularisation (L1 lasso, L2 ridge).
+4. Use dropout and early stopping in neural networks.
+5. Collect more data or use data augmentation.
+6. Prune decision trees; limit depth.
+
+### Common exam traps & quick MCQ facts
+- Underfitting = **high bias**; overfitting = **high variance**.
+- Overfit: training accuracy high, test accuracy low.
+- Underfit: both low.
+- Too much training / too complex → overfit. Too little training / too simple → underfit.
+- Fix for overfit: more data, regularisation, dropout, early stopping.
+- Fix for underfit: more complex model, more features, train longer.
+- L1 = Lasso, L2 = Ridge.
+- Goal = generalisation.
+- Deep decision tree without pruning → overfit.
+- Cross-validation helps detect overfitting.
+
+### How to answer the previous questions
+- **"What will happen when a machine is highly trained vs slightly trained?":** two parts. Highly trained → **overfitting** (memorises noise; low training error, high test error; low bias/high variance). Slightly trained → **underfitting** (too simple; high error on both; high bias/low variance). Finish with the balance point, the comparison table, and fixes.
+
+*Source (GfG): underfitting-and-overfitting-in-machine-learning — https://www.geeksforgeeks.org/machine-learning/underfitting-and-overfitting-in-machine-learning/ , https://www.geeksforgeeks.org/underfitting-and-overfitting-in-machine-learning/. The diagnosis table, analogy and prevention checklist are not from GfG.*
 
 **Previous Written questions:**
 - **In machine learning. What will happen, when a machine is highly trained up a slight trained up?** *[BPDB Assistant Engineer (CSE) 10.05.2024 compact it 395 (ET: BUET)]*
@@ -1693,21 +2116,38 @@ As model complexity grows, bias falls and variance rises. Aim for the balance po
 ## Clustering (K-Means & Hierarchical) (0, 1)
 
 ### What is clustering?
-Clustering is **unsupervised**. It groups similar data points together without labels. If class labels are unknown, the task is clustering.
+Clustering is **unsupervised**. It groups similar data points together without labels. If class labels are unknown, the task is clustering. Points inside a cluster are more similar to each other than to points in other clusters.
+
+**Analogy:** sorting a basket of mixed fruits into piles by looking at them, without anyone telling you the names.
+
+### Types of clustering (overview)
+- **Partitioning:** K-Means.
+- **Hierarchical:** agglomerative, divisive.
+- **Density-based:** DBSCAN (not from GfG).
+- Uses: customer segmentation, image compression, anomaly detection, document grouping.
 
 ### K-Means
 1. Choose **K** (number of clusters).
-2. Pick K random **centroids**.
+2. Pick K random **centroids** (initialisation).
 3. **Assign** each point to the nearest centroid (Euclidean distance `d = √Σ(xi − ci)²`).
 4. **Update** each centroid = mean of its points `cj = (1/|Cj|) Σ xi`.
-5. Repeat 3–4 until centroids stop moving.
+5. Repeat 3–4 until centroids stop moving (or max iterations).
 - Goal: minimise the sum of squared distances to the centroids.
-- Choose K with the **Elbow method**.
+- Choose K with the **Elbow method** (plot total squared error vs K; pick the "elbow" bend).
 - Weak points: must know K, sensitive to first centroids and outliers, assumes round, similar-size clusters.
-- Uses: customer segmentation, image compression, anomaly detection, document grouping.
+- Uses (GfG): customer segmentation, image compression, anomaly detection, document clustering, organising large datasets.
+
+#### K-Means worked example (own numbers, calculated)
+1-D points: 1, 2, 3, 10, 11, 12. K = 2. Start centroids c1 = 1, c2 = 10.
+- **Iteration 1 – assign:** 1→c1 (0), 2→c1 (1 vs 8), 3→c1 (2 vs 7), 10→c2, 11→c2, 12→c2. Clusters: {1,2,3} and {10,11,12}.
+- **Update:** c1 = (1+2+3)/3 = **2**, c2 = (10+11+12)/3 = **11**.
+- **Iteration 2 – assign:** same clusters. Centroids do not move → **converged**.
+
+#### 2-D assignment example
+Centroids C1 (1,1), C2 (5,5). Point (2,2): d to C1 = √2 = 1.41; d to C2 = √18 = 4.24 → assign to **C1**.
 
 ### Hierarchical clustering
-- Builds a **tree of clusters**. **No need to give K first.** Shown as a **dendrogram** (shorter link = more similar).
+- Builds a **tree of clusters**. **No need to give K first.** Shown as a **dendrogram** (shorter link = more similar; cut the tree at a height to get clusters).
 - **Agglomerative (bottom-up):** every point starts alone → merge the two closest clusters → update distances → repeat till one cluster.
 - **Divisive (top-down):** start with one cluster → split repeatedly.
 - **Linkage (distance between clusters):**
@@ -1715,7 +2155,7 @@ Clustering is **unsupervised**. It groups similar data points together without l
   - **Complete:** maximum distance.
   - **Average:** average of all pair distances.
   - **Ward:** smallest increase in squared error.
-- Bad: heavy on big data, sensitive to outliers.
+- Bad: heavy on big data, sensitive to outliers; once merged cannot undo (not from GfG).
 
 ### Worked example (single linkage, five points)
 Question: P1(0.07,0.83), P2(0.85,0.14), P3(0.66,0.89), P4(0.49,0.64), P5(0.80,0.46). Group the first two points.
@@ -1723,12 +2163,25 @@ Question: P1(0.07,0.83), P2(0.85,0.14), P3(0.66,0.89), P4(0.49,0.64), P5(0.80,0.
   - P1–P2 1.041, P1–P3 0.593, P1–P4 0.461, P1–P5 0.818, P2–P3 0.774, P2–P4 0.616, P2–P5 **0.324**, P3–P4 **0.302**, P3–P5 0.452, P4–P5 0.359.
 - The **smallest distance is P3–P4 = 0.302**, so the first two points grouped are **P3 and P4**.
 - Next smallest is P2–P5 = 0.324, which forms the second cluster.
+- Next step (single linkage): distance between cluster {P3,P4} and P5 = min(P3–P5 0.452, P4–P5 0.359) = 0.359; to P1 = min(0.593, 0.461) = 0.461. Cluster {P2,P5} to {P3,P4} = min(0.774, 0.616, 0.452, 0.359) = **0.359**, so these two clusters merge next.
 
+Sample single-link distance check: P3–P4 = √((0.66−0.49)² + (0.89−0.64)²) = √(0.0289 + 0.0625) = √0.0914 = 0.302.
+
+### Comparison
 | | K-Means | Hierarchical |
 |---|---|---|
 | Need K first? | Yes | No |
 | Output | Flat clusters | Dendrogram (tree) |
 | Speed | Fast on big data | Slow on big data |
+| Result stability | Changes with random start | Same each run |
+| Cluster shape | Round | Depends on linkage |
+
+### Clustering vs classification
+| | Clustering | Classification |
+|---|---|---|
+| Labels | None | Given |
+| Learning | Unsupervised | Supervised |
+| Output | Groups discovered | Predefined classes |
 
 ```mermaid
 flowchart TD
@@ -1740,7 +2193,23 @@ flowchart TD
 ```
 Agglomerative clustering keeps merging the closest pair until everything is one tree.
 
-*Source (GfG): hierarchical-clustering, k-means-clustering-introduction, ml-types-of-linkages-in-clustering (search summary) — https://www.geeksforgeeks.org/machine-learning/hierarchical-clustering/*
+### Common exam traps & quick MCQ facts
+- Clustering = unsupervised, no labels.
+- K-Means: K = number of clusters, centroid = mean, distance = Euclidean.
+- Elbow method chooses K.
+- K-Means is sensitive to initial centroids and outliers.
+- Hierarchical needs no K; output = dendrogram.
+- Agglomerative = bottom-up; divisive = top-down.
+- Single linkage = minimum distance; complete = maximum.
+- Ward minimises the increase in squared error.
+- First merge in single linkage = closest pair of points.
+- K-Means ≠ KNN.
+
+### How to answer the previous questions
+- **Single-linkage five-point question:** compute all 10 pairwise Euclidean distances, find the smallest (**P3–P4 = 0.302**), and state that P3 and P4 are grouped first. Show the distance table and (optionally) the next merge.
+- For theory: definition, K-Means steps with example, hierarchical steps, linkage types, comparison table.
+
+*Source (GfG): hierarchical-clustering, k-means-clustering-introduction, ml-types-of-linkages-in-clustering (search summary) — https://www.geeksforgeeks.org/machine-learning/hierarchical-clustering/ , https://www.geeksforgeeks.org/machine-learning/k-means-clustering-introduction/. K-Means worked example, density-based note, clustering-vs-classification table and the extra linkage step are not from GfG.*
 
 **Previous Written questions:**
 - **Consider the five points: P1 (0.07, 0.83), P2 (0.85, 0.14), P3 (0.66, 0.89), P4 (0.49, 0.64), and P5 (0.80, 0.46). Group first two points considering single-linkage hierarchical clustering technique.** *[Milk Vita Assistant Manager (CSE/MIS) 2023 compact it 473 (ET: N/A)]*
