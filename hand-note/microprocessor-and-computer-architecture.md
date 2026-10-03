@@ -4556,6 +4556,13 @@ No previous questions are listed for this topic yet. Likely patterns:
 
 Every microprocessor topic in this bank ultimately rests on binary logic, and Bangladeshi IT exams frequently include a basic digital-logic or number-system question alongside microprocessor questions, making this a very plausible next topic.
 
+### Why a CPU needs binary, Boolean algebra and gates
+
+- A transistor inside a CPU is basically a tiny switch: **ON (1)** or **OFF (0)**. So every number, letter, address and instruction must be stored as a pattern of 0s and 1s — the **binary number system**.
+- **Boolean algebra** is the mathematics of those 0s and 1s. It tells us how to combine them with AND, OR and NOT.
+- **Logic gates** are the physical circuits that do Boolean algebra. Millions of gates together make an ALU, registers, decoders and finally a whole microprocessor.
+- Real-life analogy: binary is the *alphabet*, Boolean algebra is the *grammar*, and logic gates are the *pen* that actually writes.
+
 ### Number systems
 
 ```
@@ -4566,9 +4573,83 @@ Hexadecimal base 16 : digits 0-9, A-F             e.g. A₁₆ = 10
 ```
 Conversion between them is a staple exam question — e.g. converting an address like `A534H` (hex) into binary or decimal.
 
+| System | Base (radix) | Digits | Bits per digit | Where used in a microprocessor |
+|---|---|---|---|---|
+| Binary | 2 | 0, 1 | 1 | Inside every register, bus and gate |
+| Octal | 8 | 0–7 | 3 | Older machines, Unix file permissions |
+| Decimal | 10 | 0–9 | — | Human input/output, BCD arithmetic (DAA in 8085/8086) |
+| Hexadecimal | 16 | 0–9, A–F | 4 | Memory addresses, opcodes, assembly listings (`MOV AX, 3AH`) |
+
+**Positional value formula** (any base `r`):
+
+```
+N = d(n-1)·r^(n-1) + ... + d1·r^1 + d0·r^0 + d(-1)·r^(-1) + d(-2)·r^(-2) + ...
+d = digit, r = base (radix), the power = position (0 just left of the point)
+```
+
+### How to convert — step by step (GfG method)
+
+1. **Decimal → any base r (integer part):** divide by r again and again, write the remainders, read them **bottom to top**.
+2. **Decimal → any base r (fraction part):** multiply the fraction by r again and again, write the integer parts, read them **top to bottom**.
+3. **Any base r → decimal:** multiply each digit by r^position and add.
+4. **Binary ↔ octal:** group bits in **3s** from the binary point.
+5. **Binary ↔ hex:** group bits in **4s** from the binary point.
+6. **Octal ↔ hex:** go through binary (octal → binary → hex).
+
+#### Worked example 1 — decimal with fraction to binary, octal and hex (GfG)
+(10.25)₁₀:
+- Binary integer: 10÷2=5 r0, 5÷2=2 r1, 2÷2=1 r0, 1÷2=0 r1 → read upward → **1010**
+- Binary fraction: 0.25×2=0.5 (0), 0.5×2=1.0 (1) → **.01** → **(1010.01)₂**
+- Octal: 10÷8=1 r2, 1÷8=0 r1 → 12; 0.25×8=2.0 → .2 → **(12.2)₈**
+- Hex: 10 = A; 0.25×16=4 → **(A.4)₁₆**
+
+#### Worked example 2 — back to decimal
+- (1010.01)₂ = 1×8 + 0×4 + 1×2 + 0×1 + 0×0.5 + 1×0.25 = **10.25**
+- (12.2)₈ = 1×8 + 2×1 + 2×(1/8) = 8 + 2 + 0.25 = **10.25**
+
+#### Worked example 3 — grouping shortcuts (GfG)
+- (1111011011)₂ → 0011 | 1101 | 1011 → **(3DB)₁₆**
+- (111101101)₂ → 111 | 101 | 101 → **(755)₈**
+- (3A)₁₆ → 0011 1010 → **(00111010)₂**
+- (153)₈ → 001 101 011 → **(001101011)₂**
+
+#### Worked example 4 — a microprocessor-style address
+`A534H` → A=1010, 5=0101, 3=0011, 4=0100 → **1010 0101 0011 0100₂**.
+Decimal: 10×4096 + 5×256 + 3×16 + 4 = 40960 + 1280 + 48 + 4 = **42292**.
+
+### Signed numbers — 2's complement (how the ALU stores negatives)
+
+- **1's complement:** flip every bit.
+- **2's complement:** flip every bit, then add 1. CPUs use this because subtraction becomes addition (A − B = A + 2's complement of B).
+- Range of an n-bit 2's-complement number: **−2^(n−1) to +2^(n−1) − 1**. For 8 bits: −128 to +127.
+
+Example: −5 in 8 bits → +5 = 0000 0101 → flip = 1111 1010 → +1 = **1111 1011**.
+
 ### Boolean algebra
 
 Boolean algebra works with variables that hold only two values, **0/false** and **1/true**, combined with the operators **AND**, **OR** and **NOT**. It is the mathematics underneath every digital circuit, from a single gate to a whole CPU.
+
+| Law | OR form | AND form |
+|---|---|---|
+| Identity | A + 0 = A | A · 1 = A |
+| Annulment / Domination | A + 1 = 1 | A · 0 = 0 |
+| Idempotent | A + A = A | A · A = A |
+| Complement | A + A' = 1 | A · A' = 0 |
+| Double negation | (A')' = A | — |
+| Commutative | A + B = B + A | A · B = B · A |
+| Associative | A + (B + C) = (A + B) + C | A·(B·C) = (A·B)·C |
+| Distributive | A + BC = (A + B)(A + C) | A(B + C) = AB + AC |
+| Absorption | A + AB = A | A(A + B) = A |
+| De Morgan | (A + B)' = A'·B' | (A·B)' = A' + B' |
+
+- **Duality principle:** swap + ↔ · and 0 ↔ 1 in any true law and you get another true law.
+- **Consensus theorem:** AB + A'C + BC = AB + A'C.
+
+#### Worked example 5 — simplify
+F = AB + AB' + A'B
+= A(B + B') + A'B  (distributive)
+= A·1 + A'B = A + A'B  (complement, identity)
+= (A + A')(A + B) = **A + B**  (distributive OR-form)
 
 ### Logic gates
 
@@ -4584,23 +4665,97 @@ Boolean algebra works with variables that hold only two values, **0/false** and 
 
 **NAND** and **NOR** are called "universal gates" because either one, alone, can be wired together to build every other gate — which is why real chips are built almost entirely from NAND or NOR gates.
 
+#### Combined truth table (2 inputs)
+
+| A | B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+
+Extra GfG notes:
+- NOT is also called an **inverter**; it has one input and one output.
+- XOR does **modulo-2 addition**; it is used in comparators, parity/error detection and the sum bit of an adder.
+- XNOR is also called the **equivalence gate**.
+
+#### Building other gates from NAND only
+
+| Wanted gate | NAND wiring | Number of NAND gates |
+|---|---|---|
+| NOT | Tie both NAND inputs together: (A·A)' = A' | 1 |
+| AND | NAND followed by a NAND-as-NOT | 2 |
+| OR | Invert A and B with NANDs, then NAND them: (A'·B')' = A + B | 3 |
+| XOR | Standard 4-NAND circuit | 4 |
+
+(Gate counts are standard textbook values — not from GfG.)
+
 ```mermaid
 flowchart LR
-    A((A)) --> G{AND / OR / NOT / ...}
-    B((B)) --> G
-    G --> O((Output))
+    A(("A")) --> G{"AND / OR / NOT / ..."}
+    B(("B")) --> G
+    G --> O(("Output"))
 ```
 A logic gate is simply a tiny circuit that turns one or two binary inputs into one binary output according to a fixed rule — and stacking millions of these together builds an entire processor.
 
-*Source (GfG): Logic Gate (AND, OR, XOR, NOT, NAND, NOR and XNOR) — https://www.geeksforgeeks.org/digital-logic/logic-gates/*
+### How this connects to the microprocessor
+
+| Microprocessor part | Built from |
+|---|---|
+| ALU adder | XOR (sum) + AND (carry) gates |
+| Register | Flip-flops (made of NAND/NOR gates) |
+| Address decoder | AND + NOT gates |
+| Flag register (Zero, Parity) | NOR / XOR trees |
+| Control unit (hardwired) | Gates + decoders + counters |
+
+### Common exam traps & quick MCQ facts
+- Base of hexadecimal = 16; largest hex digit = F (15).
+- 1 hex digit = 4 bits (a **nibble**); 1 octal digit = 3 bits.
+- Fraction conversion: multiply and read **top to bottom**; integer conversion: divide and read **bottom to top**.
+- (FF)₁₆ = 255; (777)₈ = 511; (1111)₂ = 15.
+- 8-bit 2's-complement range = −128 to +127.
+- NAND and NOR are **universal gates**; XOR/XNOR are not.
+- XOR output 1 when inputs differ; XNOR (equivalence) when they match.
+- NOT gate = inverter, single input.
+- A + 1 = 1 and A · 0 = 0 (annulment / domination law).
+- A + AB = A (absorption) — a favourite "simplify" MCQ.
+- De Morgan: (A·B)' = A' + B' — "break the bar, change the sign".
+- Minimum NAND gates for OR = 3; for NOT = 1.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"Convert (x)₁₀ to binary/octal/hex"** → repeated division (integer) + repeated multiplication (fraction), as in Example 1.
+- **"Convert a hex address to binary/decimal"** → 4-bit expansion + positional formula (Example 4).
+- **"Find the 2's complement / represent −n"** → flip bits + 1.
+- **"Simplify a Boolean expression"** → apply the laws table step by step (Example 5).
+- **"Why are NAND/NOR universal?" / "Draw OR using NAND"** → NAND-only table.
+- **"Truth table of XOR/XNOR"** → combined truth table.
+
+*Source (GfG): Logic Gate (AND, OR, XOR, NOT, NAND, NOR and XNOR) — https://www.geeksforgeeks.org/digital-logic/logic-gates/ ; Base Conversions for Number System — https://www.geeksforgeeks.org/digital-logic/number-system-and-base-conversions/ ; Boolean Algebra — https://www.geeksforgeeks.org/digital-logic/boolean-algebra/ ; Properties of Boolean Algebra — https://www.geeksforgeeks.org/maths/properties-of-boolean-algebra-practice-questions/*
 
 ## Modern Storage Interfaces (SATA, PCIe, NVMe) (0, 0)
 
 This bank already asks heavily about HDD vs SSD and RAID; the *interface* a drive connects through is the natural next layer, and increasingly common in newer exam sets as NVMe SSDs become standard.
 
+### What a storage interface is
+
+- A **storage interface** is the "road" between a drive (HDD/SSD/optical) and the motherboard. It has two parts:
+  - a **physical connector + cable/slot** (SATA port, M.2 slot, PCIe slot), and
+  - a **protocol** (the "language" of commands — AHCI for SATA, NVMe for PCIe SSDs).
+- Analogy: the drive is a car. A fast car (NAND flash SSD) on a narrow village road (SATA) can never use its top speed. Put it on a highway (PCIe + NVMe) and it flies.
+- History in one line: **IDE/PATA (1986, parallel) → SATA (2003, serial) → PCIe/NVMe (2010s, multi-lane serial)**.
+
+### IDE / PATA — the older parallel interface (GfG)
+
+**IDE (Integrated Drive Electronics)**, also called PATA (Parallel ATA), was introduced in **1986** for hard disks and CD/DVD drives.
+- Sends many bits side-by-side over a **wide 40/80-wire ribbon cable** (parallel).
+- Speed only **100–133 MB/s**.
+- Cable max about **18 inches**; wide cable blocks airflow.
+- Needs **jumpers** (master/slave) to set up; **no hot plugging**.
+
 ### SATA (Serial ATA)
 
-The long-standing standard interface for connecting hard disks and older SSDs to the motherboard.
+The long-standing standard interface for connecting hard disks and older SSDs to the motherboard. Introduced in **2003** to replace IDE (GfG).
 
 ```
 SATA I   : 150 MB/s
@@ -4608,15 +4763,61 @@ SATA II  : 300 MB/s
 SATA III : 600 MB/s   (the common modern version)
 ```
 
+- **Serial**: sends one bit at a time on a thin 7-pin data cable, but at a much higher clock — so it is faster than parallel IDE.
+- Cable up to about **39 inches (1 m)**, narrow → better airflow (GfG).
+- **Hot plugging supported** — a drive can be added/removed while the PC runs (GfG).
+- **No jumpers**; separate data and power cables (GfG).
+- Raw line rates 1.5 / 3 / 6 Gbit/s; after 8b/10b encoding this gives 150 / 300 / 600 MB/s (not from GfG).
+- Uses the **AHCI** protocol, designed for spinning disks: 1 command queue, 32 commands deep (not from GfG).
+
+#### IDE vs SATA (GfG table)
+
+| Aspect | IDE (PATA) | SATA |
+|---|---|---|
+| Full name | Integrated Drive Electronics | Serial Advanced Technology Attachment |
+| Year | 1986 | 2003 |
+| Transfer | Parallel | Serial |
+| Speed | 100–133 MB/s | 150 / 300 / 600 MB/s |
+| Hot plug | No | Yes |
+| Cable length | Up to 18 in (wide) | Up to 39 in (narrow) |
+| Installation | Jumpers needed | No jumpers |
+| Airflow | Restricted | Better |
+
 ### PCIe (Peripheral Component Interconnect Express)
 
-A high-speed interface built from independent point-to-point serial **lanes** (x1, x4, x8, x16), used for graphics cards, Wi-Fi cards and modern SSDs.
+A high-speed interface built from independent point-to-point serial **lanes** (x1, x4, x8, x16), used for graphics cards, Wi-Fi cards and modern SSDs. GfG also lists an x32 slot type.
 
 ```
 PCIe 3.0 : ~985 MB/s per lane
 PCIe 4.0 : ~1969 MB/s per lane
 PCIe 5.0 : ~63 GB/s over 16 lanes
 ```
+
+- A **lane** = one pair of wires to send + one pair to receive (full duplex).
+- Bandwidth adds up: a x4 link has 4 times the bandwidth of x1.
+- Each new generation roughly **doubles** the speed and stays **backward/forward compatible** (GfG).
+
+#### PCIe generations (GfG)
+
+| Generation | Year | Transfer rate | Per-lane speed | Encoding | x16 total (GfG table) |
+|---|---|---|---|---|---|
+| 1.0a | 2003 | 2.5 GT/s | 250 MB/s | 8b/10b | 8 GB/s |
+| 2.0 | 2007 | 5 GT/s | 500 MB/s | 8b/10b | 16 GB/s |
+| 3.0 | 2010 | 8 GT/s | 984.6 MB/s | 128b/130b | 32 GB/s |
+| 4.0 | 2017 (spec work began 2011) | 16 GT/s | 1969 MB/s | 128b/130b | 64 GB/s |
+| 5.0 | 2019 | 32 GT/s | ~3.9 GB/s | 128b/130b | 128 GB/s (63 GB/s one direction) |
+| 6.0 | announced 2019 | 64 GT/s | ~7.9 GB/s | PAM-4 + FEC | 128 GB/s per direction |
+
+Note: GfG's "x16 total" column counts both directions; per direction it is half (e.g. PCIe 5.0 x16 ≈ 63 GB/s each way). The PCIe 4.0 final-spec year 2017 is not from GfG (GfG gives 2011 as its announcement).
+
+#### Worked example 1 — bandwidth of a link
+An NVMe SSD on **PCIe 3.0 x4**: 4 × 985 MB/s ≈ **3,940 MB/s** maximum. That is why many PCIe 3.0 NVMe drives are rated near 3,500 MB/s.
+
+#### Worked example 2 — how much faster than SATA?
+Same SSD on PCIe 4.0 x4: 4 × 1969 ≈ **7,876 MB/s**. SATA III ≈ 600 MB/s → 7876 / 600 ≈ **13 times** faster ceiling.
+
+#### Worked example 3 — encoding overhead
+8b/10b means 10 bits are sent for every 8 data bits → 20% overhead. 128b/130b sends 130 bits for 128 data bits → only about 1.5% overhead. This is a big reason PCIe 3.0 nearly doubled 2.0 even though GT/s went only from 5 to 8.
 
 ### NVMe (Non-Volatile Memory Express)
 
@@ -4627,21 +4828,71 @@ SATA SSD  : limited by the SATA interface to ~600 MB/s
 NVMe SSD  : runs over PCIe, reaching 3,000+ MB/s — several times faster
 ```
 
+- GfG: NVMe SSDs "work with PCIe to achieve speeds over 3000 MB/s, making them perfect for gamers and high-performance tasks"; many come with **heatsinks** to prevent overheating.
+- Up to **64K queues × 64K commands each**, versus AHCI's 1 queue × 32 commands — perfect for many-core CPUs (not from GfG).
+- Talks to the CPU directly over PCIe lanes, so **latency is much lower** (not from GfG).
+
+### Form factors vs interfaces (do not mix them up)
+
+| Name | What it is | Notes (not from GfG) |
+|---|---|---|
+| 2.5-inch / 3.5-inch | Drive size (form factor) | Usually SATA |
+| mSATA | Small SATA card | Older laptops, SATA speed |
+| **M.2** | Small card slot (form factor) | Can carry **SATA or PCIe/NVMe** — check the "key" (B or M) |
+| U.2 | 2.5-inch drive with PCIe | Servers |
+| PCIe add-in card | Plugs into a full PCIe slot | Workstations |
+
+Exam trap: **"M.2" does not mean NVMe.** An M.2 SATA SSD is still capped at ~600 MB/s.
+
 | Point | SATA | PCIe / NVMe |
 |---|---|---|
 | Max realistic speed | ~600 MB/s | 3,000+ MB/s (NVMe) |
 | Connector | SATA cable | M.2 slot / PCIe slot |
 | Designed for | Spinning disks originally | Flash memory specifically |
 | Latency | Higher | Much lower |
+| Protocol | AHCI (not from GfG) | NVMe |
+| Cost | Cheaper | Slightly costlier |
+| Heat | Low | Can need a heatsink |
 
 ```mermaid
 flowchart LR
-    D[SSD] -->|SATA - up to 600 MB/s| M1[Motherboard]
-    D2[NVMe SSD] -->|PCIe / NVMe - 3000+ MB/s| M2[Motherboard]
+    D["SSD"] -->|"SATA - up to 600 MB/s"| M1["Motherboard"]
+    D2["NVMe SSD"] -->|"PCIe / NVMe - 3000+ MB/s"| M2["Motherboard"]
 ```
 The drive's own NAND flash may be identical — it is the interface underneath that decides whether that speed can actually reach the rest of the computer.
 
-*Source (GfG): What is PCIe(Peripheral Component Interconnect express)? — https://www.geeksforgeeks.org/computer-networks/what-is-pcieperipheral-component-interconnect-express/*
+### Advantages and disadvantages
+
+| Interface | Advantages | Disadvantages |
+|---|---|---|
+| IDE | Simple, legacy support | Slow, bulky cable, jumpers, no hot-plug |
+| SATA | Cheap, hot-plug, thin cable, universal | Capped at 600 MB/s, AHCI overhead |
+| PCIe/NVMe | Huge bandwidth, low latency, parallel queues | Costlier, heat, uses CPU PCIe lanes |
+
+Applications: SATA → bulk HDD storage, budget SSDs, optical drives. NVMe → OS/boot drives, gaming, video editing, databases, servers.
+
+### Common exam traps & quick MCQ facts
+- SATA = **Serial** Advanced Technology Attachment; IDE = Integrated Drive Electronics (parallel).
+- IDE: 1986; SATA: 2003 (GfG).
+- SATA III max = **600 MB/s** (6 Gbit/s).
+- SATA supports **hot plugging**; IDE does not.
+- PCIe = Peripheral Component Interconnect **Express**; lanes x1, x4, x8, x16 (GfG also lists x32).
+- PCIe speed doubles each generation; 3.0 = 8 GT/s, 4.0 = 16 GT/s, 5.0 = 32 GT/s.
+- PCIe 1.0/2.0 use 8b/10b; 3.0 onward use 128b/130b; 6.0 uses PAM-4 with FEC.
+- NVMe is a **protocol**, not a connector; it runs over **PCIe**.
+- NVMe SSDs exceed **3000 MB/s** (GfG).
+- M.2 is a **form factor** — it can be SATA or NVMe.
+- AHCI = protocol used by SATA (not from GfG).
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"Difference between IDE and SATA"** → the GfG IDE vs SATA table (parallel/serial, speed, hot plug, jumpers).
+- **"What is NVMe? Why is it faster than SATA?"** → protocol over PCIe, more lanes, more queues, lower latency; SATA capped at 600 MB/s.
+- **"Full form of PCIe/SATA/NVMe"** → quick facts.
+- **"Bandwidth of a PCIe 3.0 x4 slot"** → lanes × per-lane speed (Worked example 1).
+- **"Is every M.2 drive NVMe?"** → No; form factor vs protocol table.
+
+*Source (GfG): What is PCIe(Peripheral Component Interconnect express)? — https://www.geeksforgeeks.org/computer-networks/what-is-pcieperipheral-component-interconnect-express/ ; Difference between IDE and SATA — https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-ide-and-sata/ ; Introduction to Solid-State Drive (SSD) — https://www.geeksforgeeks.org/computer-organization-architecture/introduction-to-solid-state-drive-ssd/*
 
 ## ARM Architecture & Mobile/Embedded Processors (0, 0)
 
@@ -4651,6 +4902,25 @@ Since this bank's RISC vs CISC and microcontroller topics both mention ARM as th
 
 **ARM (Advanced RISC Machine)** is a RISC processor design, first built in the 1980s, now licensed to many companies (Apple, Qualcomm, Samsung) rather than manufactured by one.
 
+- Simple meaning: ARM is a **design (blueprint) for a CPU** that uses few, simple instructions so it can run fast while using very little battery.
+- ARM Holdings does **not** usually make chips. It **licenses** the design; other companies build chips from it (Apple A/M-series, Qualcomm Snapdragon, Samsung Exynos, MediaTek).
+- Analogy: ARM sells the *recipe*; Apple, Qualcomm and Samsung *cook* their own dishes from it.
+
+### History (GfG)
+
+| Year | Event |
+|---|---|
+| 1978 | Work starts around Cambridge (Acorn) |
+| 1985 | First commercial ARM processor made by **Acorn Computers** |
+| 1990 | ARM becomes popular (ARM Ltd formed) |
+| 2003 | **Thumb-2** technology introduced |
+| 2007 | ARM in **more than 98% of mobile phones** |
+| 2020–21 | Apple M1 laptops; **Fugaku** (ARM-based) is the world's fastest supercomputer (as of 2021) |
+
+Original name was "Acorn RISC Machine"; it later became "Advanced RISC Machine" (not from GfG).
+
+### Core architecture features (GfG)
+
 ```
 Small, uniform instruction set (~25 basic instruction types)
 Fixed-length instructions, mostly one cycle each
@@ -4658,6 +4928,69 @@ Large general-purpose register set
 Conditional execution built into most instructions
 Multiple simple addressing modes
 ```
+
+- **16-bit/32-bit** system (classic ARM); modern ARMv8/ARMv9 are 64-bit (AArch64) (not from GfG).
+- **Register-based operations**: most work happens in registers, not memory.
+- **Load/store architecture**: only LDR/STR touch memory; ADD, SUB etc. use registers only (standard RISC idea, not from GfG).
+- **Conditional execution**: "every instruction has its own conditions" — e.g. `ADDEQ` runs only if the Zero flag is set. This avoids many branches.
+- Classic ARM: **26-bit address** → direct access to **64 MB** of memory (2^26 = 64 MB).
+- **Single-cycle execution**, CPI ≈ 1 thanks to fixed-length instructions and pipelining.
+- **Stack** is handled manually by the programmer (no dedicated PUSH-only hardware in the original design).
+- **MMU** for virtual memory and **MPU** for memory protection/security; **tightly coupled memory** for low latency.
+- Multi-core: single-core up to **octa-core** System-on-Chip (SoC).
+
+#### Registers (classic 32-bit ARM, not from GfG)
+
+| Register | Role |
+|---|---|
+| R0–R12 | General purpose |
+| R13 (SP) | Stack pointer |
+| R14 (LR) | Link register — return address of a function call |
+| R15 (PC) | Program counter |
+| CPSR | Current Program Status Register (N, Z, C, V flags + mode bits) |
+
+### Thumb and Thumb-2 (GfG)
+
+- **Thumb** = a compressed **16-bit** version of common ARM instructions → smaller programs (better **code density**), useful when memory is tiny.
+- **Thumb-2 (2003)** mixes 16-bit and 32-bit instructions → variable-length set with both good density and good speed.
+
+### ARM pipeline (GfG)
+
+| Core | Stages | Stage names |
+|---|---|---|
+| ARM7 | 3 | Fetch → Decode → Execute |
+| ARM9 | 5 | Fetch → Decode → ALU → LS1 (memory) → LS2 (write) |
+| ARM10 | 6 | ARM9 stages + an **Issue** stage (checks if the instruction is ready) |
+
+#### Worked example 1 — pipeline time
+Run 100 instructions on a k-stage pipeline, 1 cycle per stage, no stalls:
+- ARM7 (k = 3): cycles = k + (n − 1) = 3 + 99 = **102** cycles.
+- ARM9 (k = 5): 5 + 99 = **104** cycles, but each cycle is shorter, so the clock can be faster.
+- Without pipelining on ARM7: 3 × 100 = 300 cycles → speed-up ≈ 300 / 102 ≈ **2.94**.
+
+#### Worked example 2 — addressable memory
+26-bit address bus → 2^26 bytes = 67,108,864 bytes = **64 MB**. A 32-bit address → 2^32 = **4 GB**.
+
+#### Worked example 3 — conditional execution (pseudocode)
+```
+CMP   R0, R1      ; compare R0 and R1, sets flags
+MOVGT R2, R0      ; if R0 > R1 then R2 = R0
+MOVLE R2, R1      ; else R2 = R1
+```
+- Line 1 sets the flags. Lines 2–3 run only if their condition matches.
+- Result: R2 = max(R0, R1) **without any branch**, so the pipeline is never flushed.
+
+### ARM processor families (GfG)
+
+| Family | Target | Example use |
+|---|---|---|
+| Cortex-**A** | Application processors | Smartphones, tablets |
+| Cortex-**R** | Real-time | Automotive, robotics, disk controllers |
+| Cortex-**M** | Microcontrollers, low power | IoT sensors, wearables, appliances |
+| Neoverse | Infrastructure / cloud | Data-centre servers |
+| Apple Silicon | Custom ARM | M1, M2 Macs |
+
+Memory trick: **A**pplication, **R**eal-time, **M**icrocontroller.
 
 ### Why ARM dominates mobile and embedded devices
 
@@ -4669,22 +5002,77 @@ Multiple simple addressing modes
 | Licensable design | Many companies can build their own ARM-based chips |
 
 - Applications: smartphones, tablets, routers, gaming consoles, set-top boxes, and — via Apple's M-series — modern laptops.
+- GfG list also includes: portable media players, camcorders, PDAs, digital cameras, GPS units, televisions, hard drives.
 - Limitation: ARM chips are not directly compatible with x86 Windows software, so some older desktop programs need translation/emulation to run on ARM.
+
+### ARM vs x86
+
+| Aspect | ARM | x86 (Intel/AMD) |
+|---|---|---|
+| Design type | RISC | CISC |
+| Instruction length | Fixed (Thumb: 16/32) | Variable (1–15 bytes, not from GfG) |
+| Power | Lower | Higher |
+| Performance per watt | Higher | Lower |
+| Peak performance | Generally lower than top x86 (GfG) | Higher at the top end |
+| Business model | Licensed design | Intel/AMD build their own chips |
+| Main use | Mobile, embedded, now laptops/servers | Desktops, laptops, servers |
+
+Note: GfG's table says ARM has "fewer registers"; most textbooks say ARM has *more* general-purpose registers (16 in 32-bit ARM, 31 in AArch64) than classic 32-bit x86 (8). In an exam, say ARM has a **large general-purpose register set** (GfG's own feature list) — (verify against your syllabus).
+
+### Advantages and disadvantages (GfG)
+
+| Advantages | Disadvantages |
+|---|---|
+| Low cost, cheap licensing | Not compatible with x86 (Windows legacy apps) |
+| Low power, long battery life | Lower clock frequency / memory bandwidth in small cores |
+| High performance per watt | Debugging can be hard |
+| Compact, scalable (sensor → supercomputer) | Performance depends a lot on the programmer/compiler |
+| Huge ecosystem support | Less efficient scheduling for very complex tasks |
 
 ```mermaid
 flowchart LR
-    ARM[ARM RISC Core] --> P[Phones]
-    ARM --> T[Tablets]
-    ARM --> E[Embedded devices]
-    ARM --> L[Modern laptops - Apple M-series]
+    ARM["ARM RISC Core"] --> P["Phones"]
+    ARM --> T["Tablets"]
+    ARM --> E["Embedded devices"]
+    ARM --> L["Modern laptops - Apple M-series"]
 ```
 The same simple, power-efficient core design scales from a tiny embedded sensor all the way up to a full laptop CPU.
 
-*Source (GfG): Advanced RISC Machine (ARM) Processor — https://www.geeksforgeeks.org/computer-organization-architecture/advanced-risc-machine-arm-processor/*
+### Common exam traps & quick MCQ facts
+- ARM = **Advanced RISC Machine** (originally Acorn RISC Machine).
+- First commercial ARM: **1985, Acorn Computers**.
+- ARM is **RISC**; x86 is **CISC**.
+- ~**25** basic instruction types (GfG).
+- Classic ARM address range: 26-bit → **64 MB**.
+- ARM7 = 3-stage, ARM9 = 5-stage, ARM10 = 6-stage pipeline.
+- **Thumb** = 16-bit compressed instructions; **Thumb-2** (2003) = 16 + 32-bit mix.
+- Cortex-M = microcontrollers; Cortex-A = smartphones; Cortex-R = real-time.
+- ARM licenses designs; it does not mainly manufacture chips.
+- By 2007 ARM was in >98% of mobile phones.
+- Fugaku (ARM-based) — fastest supercomputer as of 2021.
+- R15 = PC, R14 = Link Register, R13 = SP (not from GfG).
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"What is ARM? Write its features"** → definition + feature bullets (RISC, load/store, conditional execution, Thumb, pipeline).
+- **"Why is ARM used in mobile phones?"** → low power, performance per watt, small size, licensing table.
+- **"ARM vs x86 / RISC vs CISC"** → comparison table.
+- **"Pipeline stages of ARM7/ARM9"** → pipeline table + worked example 1.
+- **"Full form / Cortex series"** → quick facts and family table.
+
+*Source (GfG): Advanced RISC Machine (ARM) Processor — https://www.geeksforgeeks.org/computer-organization-architecture/advanced-risc-machine-arm-processor/ ; ARM processor and its Features — https://www.geeksforgeeks.org/computer-organization-architecture/arm-processor-and-its-features/ ; Pipelining in ARM — https://www.geeksforgeeks.org/digital-logic/pipelining-in-arm/*
 
 ## Virtual Memory, Paging & Segmentation (0, 0)
 
 Virtual memory is already touched on in this bank's Memory Hierarchy topic; exams sometimes go one level deeper into *how* it is implemented, making paging and segmentation a plausible dedicated question.
+
+### What virtual memory is
+
+- **Simple idea:** virtual memory lets the OS give every program "the appearance of a large, continuous block of memory … even if the physical memory (RAM) is limited" (GfG).
+- The program uses **virtual (logical) addresses**. The **MMU (Memory Management Unit)** converts them into **physical addresses** in RAM at run time.
+- Parts of the program that do not fit in RAM wait on disk (swap file / page file) and are brought in only when needed.
+- Analogy: a library reading room (RAM) has few seats; the store room (disk) holds all the books. You only bring to your desk the pages you are reading now.
+- Two main ways to implement it: **paging** (fixed-size blocks) and **segmentation** (variable-size blocks).
 
 ### Paging
 
@@ -4699,6 +5087,81 @@ Page table:  Page 0 -> Frame 5
 ```
 When a program accesses a page not currently in RAM, a **page fault** occurs, and the OS loads that page in from disk (**demand paging**) — swapping out a less-used page if RAM is full.
 
+#### Paging terms (GfG)
+
+| Term | Meaning |
+|---|---|
+| Page | Fixed-size block of **logical** memory |
+| Frame | Fixed-size block of **physical** memory (same size as a page) |
+| Page table | One per process; maps page number → frame number |
+| PTE (page table entry) | Frame number + status bits (valid, dirty, protection…) |
+| Page number (p) | High bits of the logical address — index into page table |
+| Offset (d) | Low bits — position inside the page; copied unchanged |
+| Logical address space | All addresses a process can generate |
+| Physical address space | All RAM addresses |
+
+#### How address translation works (step by step)
+
+1. CPU generates a logical address and splits it into **page number p** and **offset d**.
+2. The MMU looks up p in the **TLB**; if missing, in the **page table** in RAM.
+3. It gets the **frame number f**.
+4. Physical address = **f joined with d** (GfG: (Frame Number << offset bits) + offset).
+5. If the PTE says "not in memory" → **page fault** → OS loads the page from disk, updates the table, restarts the instruction.
+
+#### Key formulas
+
+```
+Offset bits      d = log2(page size)
+Page number bits p = logical address bits - d
+Number of pages     = logical address space / page size
+Number of frames    = physical memory size / frame size
+Page table size     = number of pages x PTE size
+```
+
+#### Worked example 1 — address split (GfG)
+Logical address = 13 bits (8K words), physical = 12 bits (4K words), page size = 1K words.
+- Offset bits = log2(1K) = **10**.
+- Pages = 8K / 1K = **8** → page-number bits = 3.
+- Frames = 4K / 1K = **4** → frame-number bits = 2.
+- Logical address = 3 + 10 bits; physical address = 2 + 10 bits.
+
+#### Worked example 2 — page table size
+32-bit logical address, 4 KB pages, 4-byte PTE.
+- Offset = log2(4096) = 12 bits → page number = 20 bits → 2^20 ≈ **1 million pages** (GfG mentions this exact case).
+- Page table size = 2^20 × 4 B = **4 MB per process** — too big for registers, so it stays in RAM.
+
+#### Worked example 3 — translate an address
+Page size 1 KB (1024). Logical address 2100. Page table: page 2 → frame 5.
+- p = 2100 / 1024 = 2, d = 2100 mod 1024 = 52.
+- Physical = 5 × 1024 + 52 = **5172**.
+
+### TLB (Translation Lookaside Buffer)
+
+Because looking up the page table in memory on *every* access would be slow, the **TLB** is a small, fast cache inside the CPU that stores the most recently used virtual-to-physical translations, avoiding a full page-table walk most of the time.
+
+- Without TLB every data access needs **2 memory accesses** (page table + data) → EMAT = 2m (GfG).
+- TLB is an **associative** memory: it compares the page number with all entries at the same time.
+- **TLB hit:** frame number found instantly. **TLB miss:** go to the page table in RAM, then put the new entry into the TLB (replace one using FIFO/LRU if full).
+
+```
+EMAT (with TLB) = h(c + m) + (1 - h)(c + 2m)
+h = TLB hit ratio, c = TLB access time, m = main memory access time
+```
+
+#### Worked example 4 — EMAT
+c = 20 ns, m = 100 ns, h = 0.80.
+- Hit: 20 + 100 = 120 ns. Miss: 20 + 200 = 220 ns.
+- EMAT = 0.8 × 120 + 0.2 × 220 = 96 + 44 = **140 ns** (vs 200 ns without TLB).
+- If h = 0.98: 0.98 × 120 + 0.02 × 220 = 117.6 + 4.4 = **122 ns**.
+
+#### Worked example 5 — with page faults (GfG formula)
+```
+Effective access time = p x s + (1 - p) x m
+p = page fault rate, s = page fault service time, m = memory access time
+```
+m = 100 ns, s = 8 ms = 8,000,000 ns, p = 0.001:
+EAT = 0.001 × 8,000,000 + 0.999 × 100 = 8000 + 99.9 ≈ **8,100 ns** — even 1 fault in 1000 makes memory 80 times slower. This is why too many page faults (**thrashing**) kill performance.
+
 ### Segmentation
 
 Memory is divided into **variable-size** logical **segments** — code, data, stack — each matching a natural part of the program, addressed by a **base** and a **limit**.
@@ -4708,32 +5171,94 @@ Segment table: Code segment  -> base 1000H, limit 500H
                Data segment  -> base 2000H, limit 300H
 ```
 
+- Logical address = **(segment number, offset)**.
+- Check: if offset < limit → physical = base + offset; else → **trap (segmentation fault)**.
+
+#### Worked example 6 — segment translation
+Data segment base 2000H, limit 300H. Offset 0120H → 0120H < 300H → physical = 2000H + 0120H = **2120H**. Offset 0350H → greater than limit → **segmentation fault**.
+
+The 8086 uses a related idea: physical address = segment × 10H + offset (e.g. 2000H:0120H → 20120H), covered in the 8086 topic.
+
+### Paging vs segmentation (GfG table + basics)
+
 | Point | Paging | Segmentation |
 |---|---|---|
 | Block size | Fixed | Variable |
+| Size decided by | Hardware | User / programmer (compiler) |
+| Managed by | OS | Compiler + OS |
 | Matches program structure | No | Yes (code/data/stack) |
+| Address | Page number + offset | Segment number + offset |
+| Table | Page table | Segment table (base, limit) |
 | Fragmentation risk | Internal (wasted space inside a page) | External (gaps between segments) |
+| Speed | Faster | Slower |
+| Visible to programmer | No | Yes |
+| Sharing / protection | Harder | Easier |
 | Simplicity | Simpler to manage | More natural to the programmer |
 
-### TLB (Translation Lookaside Buffer)
-
-Because looking up the page table in memory on *every* access would be slow, the **TLB** is a small, fast cache inside the CPU that stores the most recently used virtual-to-physical translations, avoiding a full page-table walk most of the time.
+Modern systems often **combine** both (segmented paging) (GfG).
 
 ```mermaid
 flowchart LR
-    CPU -->|virtual address| MMU[Memory Management Unit]
-    MMU -->|checks first| TLB
-    TLB -->|hit| RAM
-    TLB -->|miss, walk page table| PT[Page Table]
+    CPU["CPU"] -->|"virtual address"| MMU["Memory Management Unit"]
+    MMU -->|"checks first"| TLB["TLB"]
+    TLB -->|"hit"| RAM["RAM"]
+    TLB -->|"miss, walk page table"| PT["Page Table"]
     PT --> RAM
 ```
 The MMU's whole job is to make this translation invisible to the running program, which only ever sees its own clean virtual address space.
 
-*Source (GfG): Virtual Memory in Operating System — https://www.geeksforgeeks.org/operating-systems/virtual-memory-in-operating-system/*
+### Virtual vs physical memory (GfG)
+
+| Aspect | Virtual memory | Physical memory (RAM) |
+|---|---|---|
+| Speed | Slower (disk involved) | Faster |
+| Capacity | Larger | Smaller |
+| Cost | Lower | Higher |
+| Access | Indirect (paging/swapping) | Direct |
+
+### Advantages and disadvantages (GfG)
+
+| Advantages | Disadvantages |
+|---|---|
+| Run programs bigger than RAM | Slower when pages move between RAM and disk |
+| More programs at once (multiprogramming) | More complex OS |
+| Process isolation → security | Needs extra hardware (MMU, TLB) |
+| No need for contiguous memory; less external fragmentation | Thrashing if RAM is far too small |
+
+### Common exam traps & quick MCQ facts
+- MMU translates virtual → physical addresses.
+- Page and frame are the **same size**.
+- Paging → **internal** fragmentation; segmentation → **external** fragmentation.
+- TLB is an **associative** cache of page-table entries.
+- Without TLB: EMAT = **2m**.
+- Page fault = page not in RAM; it is handled by the **OS**.
+- Demand paging = load a page only when it is first used.
+- Thrashing = CPU spends more time swapping pages than running.
+- Offset bits = log2(page size); 4 KB page → 12 offset bits.
+- Segment table entry = **base + limit**.
+- Page replacement policies: FIFO, LRU, Optimal (also MFU for TLB).
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"What is virtual memory / why needed?"** → definition + MMU + advantages table.
+- **"Paging vs segmentation"** → comparison table with fragmentation row.
+- **"Find number of pages / offset bits / page-table size"** → formulas + Examples 1–2.
+- **"Effective memory access time with TLB"** → EMAT formula + Example 4.
+- **"What is a page fault / thrashing?"** → step 5 of translation + Example 5.
+- **"Translate a logical address"** → Example 3 (paging) or Example 6 (segmentation).
+
+*Source (GfG): Virtual Memory in Operating System — https://www.geeksforgeeks.org/operating-systems/virtual-memory-in-operating-system/ ; Paging in Operating System — https://www.geeksforgeeks.org/paging-in-operating-system/ ; Translation Lookaside Buffer (TLB) in Paging — https://www.geeksforgeeks.org/operating-systems/translation-lookaside-buffer-tlb-in-paging/ ; Difference Between Paging and Segmentation — https://www.geeksforgeeks.org/operating-systems/difference-between-paging-and-segmentation/*
 
 ## Power Management & Dynamic Voltage-Frequency Scaling (0, 0)
 
 With multi-core, hyper-threading and processor generations already in this bank, a question on how CPUs manage heat and battery life (turbo boost, throttling) is a plausible practical extension.
+
+### Why power management exists
+
+- Every time a transistor switches 0 → 1 or 1 → 0 it charges a tiny capacitor and burns energy. Billions of transistors switching billions of times per second = **heat** and **battery drain**.
+- A CPU therefore must balance three things: **speed**, **power (battery)** and **temperature**.
+- Analogy: a car engine. Driving at top speed all the time burns fuel and overheats the engine; a good driver speeds up only when needed. DVFS is that "good driver" inside the CPU.
+- GfG names two performance goals: **CPU response time** (important for personal computers) and **throughput** (important for servers).
 
 ### The trade-off
 
@@ -4742,6 +5267,40 @@ Performance is roughly proportional to Clock Frequency
 Power consumption is roughly proportional to Clock Frequency (and to Voltage²)
 ```
 Running faster needs a higher voltage to stay stable, which raises heat sharply — so a processor cannot simply run at maximum speed forever without overheating.
+
+### Types of power a chip uses (GfG – Power Management in VLSI)
+
+| Type | When it happens | Cause |
+|---|---|---|
+| **Dynamic (switching) power** | While gates switch | Charging/discharging capacitances |
+| **Short-circuit power** | During a transition | PMOS and NMOS both briefly ON → direct path from supply to ground |
+| **Static (leakage) power** | Even when idle | Sub-threshold leakage, gate-oxide leakage, junction leakage |
+
+Leakage grows as transistors shrink, so in modern small-node chips it is a major part of standby power.
+
+### The dynamic power formula
+
+```
+P_dynamic = α · C · V² · f
+α = switching activity factor (fraction of gates switching each cycle)
+C = total capacitance being charged/discharged
+V = supply voltage (Vdd)
+f = clock frequency
+```
+
+Because power depends on **V squared**, lowering voltage is the most effective way to save power (GfG).
+
+#### Worked example 1 — lowering only frequency
+A core uses 40 W. Frequency is cut by half, voltage unchanged.
+P_new = 40 × (1/2) = **20 W** (power halves, speed also roughly halves → energy per task is about the same).
+
+#### Worked example 2 — lowering voltage and frequency together (true DVFS)
+Same 40 W core. Frequency × 0.5 and voltage × 0.8.
+P_new = 40 × 0.8² × 0.5 = 40 × 0.64 × 0.5 = **12.8 W**. Power drops by about 68%, while speed drops only 50% → real energy saving.
+
+#### Worked example 3 — why two slow cores beat one fast core (GfG "duplication and parallelism")
+One core at f, V uses P. Two cores at f/2 can do the same work in the same time. If f/2 allows V × 0.7:
+each core uses P × 0.49 × 0.5 = 0.245P → two cores = **0.49P**, about half the power for the same throughput. This is the main reason chips went **multi-core** instead of higher GHz.
 
 ### Dynamic Voltage and Frequency Scaling (DVFS)
 
@@ -4752,12 +5311,44 @@ Heavy workload  -> raise frequency/voltage -> more performance, more heat
 Light/idle load -> lower frequency/voltage -> power saved, less heat
 ```
 
-Common scaling strategies:
+How it works, step by step:
+1. The OS or firmware measures the load (CPU utilisation, temperature).
+2. A **governor** (policy) picks a target performance state (P-state).
+3. When going **up**: raise voltage **first**, then raise frequency (so the circuit stays stable).
+4. When going **down**: lower frequency first, then lower voltage.
+5. Repeat many times per second.
+(Steps 3–4 ordering is standard practice — not from GfG.)
+
+- **DFS** = change only frequency. **DVS** = change only voltage. **DVFS** = both together.
+
+Common scaling strategies (Linux **governors**, GfG):
 ```
 Performance mode  : locked at maximum frequency — fastest, most power-hungry
 Powersave mode     : locked at minimum frequency — slowest, most efficient
 Conservative mode   : frequency rises gradually only as load actually increases
 ```
+Other Linux governors: *ondemand* (jumps straight to max under load) and *schedutil* (uses scheduler data) (not from GfG).
+
+### Other power-saving techniques (GfG)
+
+| Technique | What it does | Saves |
+|---|---|---|
+| **Clock gating** | Stops the clock to idle blocks so their flip-flops stop switching | Dynamic power |
+| **Power gating** | Sleep transistors cut the power supply to idle blocks completely | Dynamic + leakage power (needs wake-up time, state retention) |
+| **DVFS** | Lower V and f when load is light | Dynamic power (V² effect) |
+| **Multi-threshold CMOS (MTCMOS)** | High-Vt (low-leak) transistors on non-critical paths, low-Vt where speed matters | Leakage |
+| **Body biasing** | Change substrate voltage: forward bias = faster, reverse bias = less leakage | Leakage |
+| **Low-power cell libraries** | Cells with lower capacitance and leakage | Both |
+| **Parallelism** | Many slow cores instead of one fast core | Dynamic power |
+
+#### CPU sleep states (not from GfG)
+
+| State | Meaning |
+|---|---|
+| C0 | Active, executing instructions |
+| C1 | Halt — clock stopped, quick wake |
+| C3 / C6 | Deeper sleep — caches flushed / core power gated, slower wake |
+| P-states | Different voltage–frequency levels while active (P0 = fastest) |
 
 ### Real-world versions
 
@@ -4770,21 +5361,66 @@ Thermal throttling               : the CPU automatically LOWERS its clock if
 ```
 This is exactly why a laptop can feel fast for a short burst of heavy work, then noticeably slow down if that heavy work continues for a long time — the chip is protecting itself from overheating.
 
+- Phones also use **big.LITTLE / hybrid cores** (fast big cores + efficient small cores); Intel 12th gen onward uses P-cores + E-cores (not from GfG).
+- **ACPI** (Advanced Configuration and Power Interface) is the standard that lets the OS control these states (not from GfG).
+
 ```mermaid
 flowchart LR
-    W[Workload sensed] --> S{Scaling decision}
-    S -->|heavy| Up[Raise voltage & frequency]
-    S -->|light/idle| Down[Lower voltage & frequency]
-    Up --> H[More heat/power]
-    Down --> E[Power saved]
+    W["Workload sensed"] --> S{"Scaling decision"}
+    S -->|"heavy"| Up["Raise voltage and frequency"]
+    S -->|"light/idle"| Down["Lower voltage and frequency"]
+    Up --> H["More heat/power"]
+    Down --> E["Power saved"]
 ```
 DVFS is the processor constantly re-answering one question: how much speed does this exact moment actually need?
 
-*Source (GfG): Dynamic Frequency Scaling and Dynamic Voltage Scaling — https://www.geeksforgeeks.org/dynamic-frequency-scaling-and-dynamic-voltage-scaling/*
+### Why too much heat is dangerous (GfG reliability list)
+- **Electromigration** — metal atoms drift, creating gaps in wires.
+- **Hot-carrier degradation** — strong electric fields damage transistors.
+- **IR drop / supply noise** — voltage dips cause timing errors.
+- **Thermal runaway** — heat raises leakage, leakage raises heat, loop destroys the chip.
+
+### Advantages and disadvantages of DVFS
+
+| Advantages | Disadvantages |
+|---|---|
+| Longer battery life | Lower peak performance in power-save modes |
+| Less heat, quieter fans | Switching between states takes time (latency) |
+| Longer chip life (less thermal stress) | Needs extra hardware (voltage regulators, PLL) and software policy |
+| Lower electricity cost in data centres | Wrong policy can make the system feel laggy |
+
+### Common exam traps & quick MCQ facts
+- Dynamic power **P = αCV²f** — voltage is squared.
+- Halving V alone cuts dynamic power to **one quarter**.
+- DVFS = Dynamic Voltage **and** Frequency Scaling.
+- Clock gating saves **dynamic** power; power gating saves **leakage** too.
+- Performance governor = max frequency; Powersave = min frequency; Conservative = gradual rise.
+- Turbo Boost = Intel; PowerNow!/Cool'n'Quiet = AMD.
+- Thermal throttling **lowers** clock when the CPU is too hot.
+- Static power = leakage power — exists even when idle.
+- Short-circuit power appears when PMOS and NMOS conduct together during switching.
+- Multi-core at lower clock is more power-efficient than one high-clock core.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"What is DVFS? Why is it used?"** → definition + workload box + advantages table.
+- **"Calculate new power if V/f change"** → P ∝ V²f, Worked examples 1–2.
+- **"Clock gating vs power gating"** → techniques table.
+- **"Why did CPUs move to multi-core instead of higher GHz?"** → Worked example 3 (V² effect + heat).
+- **"What is thermal throttling / Turbo Boost?"** → real-world versions box.
+
+*Source (GfG): Dynamic Frequency Scaling and Dynamic Voltage Scaling — https://www.geeksforgeeks.org/dynamic-frequency-scaling-and-dynamic-voltage-scaling/ ; Power Management in VLSI — https://www.geeksforgeeks.org/electronics-engineering/power-management-in-vlsi/*
 
 ## Quantum Computing Architecture Basics (0, 0)
 
 As a forward-looking, increasingly popular exam topic in Bangladeshi IT recruitment (often appearing as a general-knowledge-style question), a basic quantum-computing question is a plausible addition once classical processor architecture is well covered.
+
+### What quantum computing is
+
+- **Simple idea:** a quantum computer uses the rules of quantum physics — **superposition** and **entanglement** — to process information in ways a normal computer cannot.
+- A classical CPU with 4 bits can hold one of 16 combinations at a time and "calculates one at a time each combination" (GfG). A quantum computer with 4 qubits can hold a superposition of all 16 at once.
+- It is **not** a faster replacement for your laptop. It is a special co-processor that is much faster only for certain problem types (factoring, search, simulation of molecules, optimisation).
+- Analogy: a classical bit is a light switch (on/off). A qubit is like a spinning coin — while spinning it is "both" heads and tails; when it lands (is measured) it becomes one.
 
 ### Qubits vs classical bits
 
@@ -4795,6 +5431,54 @@ Qubit         : can be 0, 1, or a SUPERPOSITION of both at once
 ```
 - **Superposition** lets a qubit represent both possibilities simultaneously until it is measured.
 - **Entanglement** links two or more qubits so that measuring one instantly tells you something about the other, no matter the distance between them.
+- **Measurement** collapses the qubit to 0 (probability |α|²) or 1 (probability |β|²).
+- Physical qubits can be **trapped ions, superconducting circuits or photons** (GfG). Base states: |0⟩ (spin-up) and |1⟩ (spin-down).
+
+#### Worked example 1 — measurement probability
+Qubit state = (1/√2)|0⟩ + (1/√2)|1⟩ (this is what a Hadamard gate makes from |0⟩).
+P(0) = (1/√2)² = **0.5**, P(1) = **0.5**. Check: 0.5 + 0.5 = 1. ✔
+
+Another: α = 0.6, β = 0.8 → P(0) = 0.36, P(1) = 0.64 → total 1. ✔
+
+#### Worked example 2 — state space size
+n qubits describe **2^n** amplitudes at once.
+- 3 qubits → 2³ = 8 states; 10 qubits → 1024; 50 qubits → about 10^15 — more than classical simulation can easily track. This exponential growth is the source of quantum speed-up.
+
+| Point | Classical bit | Qubit |
+|---|---|---|
+| Values | 0 or 1 | 0, 1 or superposition |
+| n units represent | One of 2^n states at a time | All 2^n states in superposition |
+| Physical form | Transistor voltage | Ion, superconducting loop, photon |
+| Reading | Does not change the value | Measurement collapses the state |
+| Copying | Easy | Impossible (no-cloning theorem — not from GfG) |
+| Operating temperature | Room temperature | Near 0 K for most designs |
+| Error rate | Very low | High — needs quantum error correction |
+
+### Quantum gates (GfG)
+
+Quantum gates do on qubits what AND/OR/XOR do on bits.
+
+| Gate | Effect |
+|---|---|
+| **Hadamard (H)** | Puts a qubit into equal superposition (|0⟩ → 50/50) |
+| **Pauli-X** | Quantum NOT: flips |0⟩ ↔ |1⟩ |
+| **Pauli-Y** | Flip + phase rotation |
+| **Pauli-Z** | Phase flip (|1⟩ → −|1⟩) |
+| **CNOT** | 2-qubit gate: flips the target if the control is 1 — creates entanglement |
+
+Quantum gates are **reversible** (unlike AND/OR) (not from GfG).
+
+GfG also shows a small Python **PyQuil** program that simulates an **8-sided die**: apply H to 3 qubits, measure, and the 3 random bits give 0–7. The instructions it produces are in **QUIL (Quantum Instruction Language)** and run on a **QVM (Quantum Virtual Machine)**.
+
+```
+from pyquil import Program
+from pyquil.gates import H
+p = Program(H(0), H(1), H(2))   # 3 qubits in superposition
+# measuring gives one of 8 outcomes, each with probability 1/8
+```
+- Line 3: three Hadamard gates → 2³ = 8 equally likely states.
+- Output: a random number from 0 to 7 (like rolling an 8-sided die).
+(Short sketch based on the GfG example.)
 
 ### The layered architecture
 
@@ -4810,17 +5494,89 @@ Quantum Layer             : the actual physical qubits and quantum gates —
                              the hardest layer to build and keep stable
 ```
 
+Layer details (GfG):
+
+| Layer | Main jobs |
+|---|---|
+| 1. Host processor (top) | User interaction and network access; **compiles the quantum algorithm into quantum instructions**; stores them as digital 0/1; collects and processes results; high-bandwidth link to the control processor |
+| 2. Control processor | Interface between classical host and quantum hardware; picks the gate operations / Hamiltonian sequence; converts instructions into **low-level analog control signals**; manages measurement |
+| 3. Control & measurement | Turns analog signals into **microwave or infrared pulses**; applies them to qubits; amplifiers and detectors read qubit states back |
+| 4. Quantum layer (bottom) | Physical qubits + quantum gates; very sensitive to **noise and heat** |
+
+Data flow step by step:
+1. User writes an algorithm on the host computer.
+2. Host compiles it into quantum instructions.
+3. Control processor turns them into control signals.
+4. Control & measurement layer fires microwave/laser pulses at the qubits.
+5. Qubits evolve through gates; then they are measured.
+6. Results go back up to the host, which runs the algorithm many times and averages the answers (because results are probabilistic).
+
 ### Why qubits need extreme cold
 
 Qubits are extremely sensitive to their environment — heat, vibration or stray signals disturb ("decohere") them. Most designs run the quantum layer at temperatures near **absolute zero** in a cryogenic chamber, while the host processor layer runs normally at room temperature.
 
+- Room-temperature control: **20–25 °C (68–77 °F)** for the classical electronics (GfG).
+- Cryogenic control: close to **0 K (−273.15 °C)** to reduce thermal noise and keep **quantum coherence** (GfG).
+- **Decoherence** = the qubit loses its quantum state because of the environment — the biggest practical problem.
+
 ```mermaid
 flowchart TD
-    H[Host Processor - classical] --> C[Control Processor]
-    C --> M[Control & Measurement]
-    M --> Q[Quantum Layer - qubits, near 0 Kelvin]
-    Q -->|measurement results| M
+    H["Host Processor - classical"] --> C["Control Processor"]
+    C --> M["Control and Measurement"]
+    M --> Q["Quantum Layer - qubits, near 0 Kelvin"]
+    Q -->|"measurement results"| M
 ```
 A quantum computer is really a classical computer with one very special, very cold co-processor bolted on for the parts that benefit from qubits.
 
-*Source (GfG): Layered Architecture for Quantum Computing — https://www.geeksforgeeks.org/computer-organization-architecture/five-layered-architecture-of-quantum-computing/*
+### Famous algorithms (not from GfG)
+
+| Algorithm | Problem | Speed-up |
+|---|---|---|
+| Shor's | Factoring large numbers (breaks RSA) | Exponential |
+| Grover's | Searching an unsorted list of N items | Quadratic: about √N steps instead of N |
+
+Worked example 3: searching 1,000,000 items — classical worst case 1,000,000 checks; Grover about √1,000,000 = **1,000** steps.
+
+### Applications (GfG)
+
+| Field | Use |
+|---|---|
+| Drug discovery | Molecular simulation, drug-design optimisation |
+| Cybersecurity | Quantum key distribution, secure communication |
+| Finance | Faster risk modelling and fraud detection |
+| Logistics | Route optimisation, supply-chain and warehouse design |
+| Manufacturing | Process optimisation, defect detection, predictive maintenance |
+
+Industry milestones (GfG, as of 2023): IBM **Eagle 127 qubits (2021)**, IBM **433-qubit** chip (2022), IBM **Condor 1,121 qubits (Dec 2023)**. IBM aims for 1 million qubits by 2030; Google targets a 1M-qubit device by 2029. Companies active: IBM, Google, Microsoft, Amazon (AWS), Intel, Nvidia. (Time-changing — verify.)
+
+### Advantages and challenges (GfG)
+
+| Advantages | Challenges |
+|---|---|
+| Exponential speed-up for some problem classes | Decoherence from noise and heat |
+| Explores many states at once (superposition) | Needs cryogenic cooling near 0 K |
+| Correlations via entanglement | Complex quantum error correction |
+| Better simulation of chemistry/physics | Limited number of qubits today |
+| | Very high build and maintenance cost |
+
+### Common exam traps & quick MCQ facts
+- Basic unit of quantum information = **qubit**.
+- Qubit state α|0⟩ + β|1⟩ with |α|² + |β|² = **1**.
+- **Superposition** = both states at once; **entanglement** = linked qubits.
+- **Hadamard gate** creates superposition; **CNOT** creates entanglement; **Pauli-X** = quantum NOT.
+- n qubits → **2^n** states.
+- Quantum layer runs near **0 K (−273.15 °C)**.
+- Loss of quantum state = **decoherence**.
+- Four layers: Host → Control processor → Control & measurement → Quantum.
+- Shor's algorithm threatens **RSA**; Grover's gives √N search (not from GfG).
+- IBM Condor = 1,121 qubits (Dec 2023) (verify for newer chips).
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"What is a qubit? Bit vs qubit"** → comparison table + Worked example 1.
+- **"Explain superposition and entanglement"** → two bullet definitions + coin analogy.
+- **"Layered architecture of a quantum computer"** → four-layer table + data-flow steps.
+- **"Why is a quantum computer cooled near absolute zero?"** → decoherence + cryogenic facts.
+- **"Applications / limitations of quantum computing"** → applications table + challenges column.
+
+*Source (GfG): Layered Architecture for Quantum Computing — https://www.geeksforgeeks.org/computer-organization-architecture/five-layered-architecture-of-quantum-computing/ ; Classical Computing vs Quantum Computing — https://www.geeksforgeeks.org/classical-computing-vs-quantum-computing/ ; Application of Quantum Computing — https://www.geeksforgeeks.org/artificial-intelligence/application-of-quantum-computing/ ; Introduction to quantum computing — https://www.geeksforgeeks.org/blogs/introduction-quantum-computing/*
