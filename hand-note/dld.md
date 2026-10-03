@@ -31,22 +31,31 @@ Source: `all-previous-year-answer/written-answers/dld.md` and `all-previous-year
 
 ### Why number systems matter
 - A computer stores everything in **binary** (base 2), but humans find **decimal** (base 10) easier, and **octal**/**hexadecimal** give a shorter way to write binary. Digital design constantly needs to convert between these.
+- Why binary? A digital circuit only knows **two voltage levels** — LOW (≈0 V → 0) and HIGH (≈5 V or 3.3 V → 1). Two levels are easy to tell apart even with noise, so binary is reliable and cheap.
+- Analogy: decimal is the language people speak, binary is the language the machine speaks, and hex/octal are short-hand notes that make binary easy for people to read.
 
 ```mermaid
 flowchart LR
-    A[Decimal base-10] <--> B[Binary base-2]
-    B <--> C[Octal base-8]
-    B <--> D[Hexadecimal base-16]
+    A["Decimal base-10"] <--> B["Binary base-2"]
+    B <--> C["Octal base-8"]
+    B <--> D["Hexadecimal base-16"]
 ```
 Binary is the "hub": octal and hex both convert through binary because their bases (8, 16) are powers of 2.
 
 ### The four common bases
-| System | Base | Digits used |
-|---|---|---|
-| Decimal | 10 | 0–9 |
-| Binary | 2 | 0, 1 |
-| Octal | 8 | 0–7 |
-| Hexadecimal | 16 | 0–9, A–F |
+| System | Base | Digits used | Bits per digit | Suffix / notation |
+|---|---|---|---|---|
+| Decimal | 10 | 0–9 | — | (25)₁₀ or 25D |
+| Binary | 2 | 0, 1 | 1 | (1010)₂ or 1010B |
+| Octal | 8 | 0–7 | 3 | (17)₈ or 17Q/17O |
+| Hexadecimal | 16 | 0–9, A–F (A=10 … F=15) | 4 | (3F)₁₆, 3FH or 0x3F |
+
+- **General rule:** a base-**r** system uses digits **0 to r − 1**. Base 3 (ternary) uses 0, 1, 2; base 5 uses 0–4.
+- A digit string like **110101** is valid in **any base ≥ 2** (binary, octal, decimal, hex), because its largest digit is 1. The smallest possible base is always (largest digit + 1).
+- **Positional (weighted) value:** N = Σ dᵢ × rⁱ, where i = 0 for the digit just left of the point, i = −1, −2… for fraction digits.
+
+#### Ternary (base-3) — asked in NTRCA
+Digits 0, 1, 2. Example: (212)₃ = 2×9 + 1×3 + 2×1 = 23. To convert 23 to base 3: 23÷3=7 r2, 7÷3=2 r1, 2÷3=0 r2 → (212)₃.
 
 ### Conversion methods
 - **Decimal → any base**: divide the **integer part** repeatedly by the base, keep remainders, read bottom-to-top; **multiply** the **fraction part** repeatedly by the base, keep the integer digit each time, read top-to-bottom.
@@ -57,33 +66,201 @@ Binary is the "hub": octal and hex both convert through binary because their bas
 - **Binary ↔ Hexadecimal**: group binary bits in **4s** (quads); each 4-bit group = one hex digit.
   - Example: `(1111011011)₂ → 0011 1101 1011 = (3DB)₁₆`.
 - **Octal/Hex → Binary**: reverse of the above — expand each digit to its fixed-width binary group.
+- **Octal ↔ Hex**: always go **through binary** (octal → 3-bit groups → regroup in 4s → hex).
+- Grouping rule for fractions: integer part is grouped **from the point leftwards**, fraction part **from the point rightwards** (pad zeros on the right).
+
+#### Quick reference table
+| Dec | Bin | Oct | Hex | | Dec | Bin | Oct | Hex |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0000 | 0 | 0 | | 8 | 1000 | 10 | 8 |
+| 1 | 0001 | 1 | 1 | | 9 | 1001 | 11 | 9 |
+| 2 | 0010 | 2 | 2 | | 10 | 1010 | 12 | A |
+| 3 | 0011 | 3 | 3 | | 11 | 1011 | 13 | B |
+| 4 | 0100 | 4 | 4 | | 12 | 1100 | 14 | C |
+| 5 | 0101 | 5 | 5 | | 13 | 1101 | 15 | D |
+| 6 | 0110 | 6 | 6 | | 14 | 1110 | 16 | E |
+| 7 | 0111 | 7 | 7 | | 15 | 1111 | 17 | F |
+
+Powers of 2 worth memorising: 2⁸=256, 2¹⁰=1024, 2¹²=4096, 2¹⁶=65536. Powers of 16: 16, 256, 4096, 65536.
+
+### Worked conversions (styles seen in the question list)
+
+**Example 1 — decimal → hex by division:** (2023)₁₀
+- 2023 ÷ 16 = 126 r **7**; 126 ÷ 16 = 7 r **14 (E)**; 7 ÷ 16 = 0 r **7** → read upward → **(7E7)₁₆**.
+- Similarly (2016)₁₀ = **7E0**, (300)₁₀ = **12C**, (1741)₁₀ = **6CD**, (7491)₁₀ = **1D43**, (543)₁₀ = **21F**, (3000)₁₀ = **BB8**, (2345)₁₀ = **929**, (343)₁₀ = **157**.
+
+**Example 2 — decimal → binary:** (61)₁₀
+- 61÷2=30 r1, 30÷2=15 r0, 15÷2=7 r1, 7÷2=3 r1, 3÷2=1 r1, 1÷2=0 r1 → **111101**.
+- Also (68)₁₀ = 1000100, (2019)₁₀ = 11111100011, (343)₁₀ = 101010111.
+- Shortcut: 2019 = 2047 − 28 → 11111111111 − 00000011100 = **11111100011**.
+
+**Example 3 — decimal → octal:** (423)₁₀: 423÷8=52 r7, 52÷8=6 r4, 6÷8=0 r6 → **(647)₈**. (12345)₁₀ → **(30071)₈**.
+
+**Example 4 — decimal fraction → binary:** (17.625)₁₀
+- 17 = 10001. 0.625×2 = 1.25 → 1; 0.25×2 = 0.5 → 0; 0.5×2 = 1.0 → 1 → .101 → **(10001.101)₂**.
+
+**Example 5 — binary/hex/octal → decimal**
+- (1111111101)₂ = 1023 − 2 = **1021** (all ten 1s = 2¹⁰ − 1 = 1023, minus the missing 2).
+- (11100010)₂ = 128+64+32+2 = **226**.
+- (10010.101)₂ = 18 + 0.5 + 0.125 = **18.625**.
+- (AB.C)₁₆ = 10×16 + 11 + 12/16 = **171.75**.
+- (1F.01B)₁₆ = 31 + 0/16 + 1/256 + 11/4096 ≈ **31.0066**.
+- (651)₈ = 6×64 + 5×8 + 1 = **425**; (651.124)₈ = 425 + 1/8 + 2/64 + 4/512 = **425.1640625**.
+
+**Example 6 — octal ↔ hex through binary**
+- (734)₈ → 111 011 100 → 1 1101 1100 → **(1DC)₁₆**.
+- (4673)₈ → 100 110 111 011 → 1001 1011 1011 → **(9BB)₁₆**.
+- (651.124)₈ → 110 101 001 . 001 010 100 → 1 1010 1001 . 0010 1010 → **(1A9.2A)₁₆**.
+- (7B5)₁₆ → 0111 1011 0101 → 011 110 110 101 → **(3665)₈**.
+- (CDAB)₁₆ → 1100 1101 1010 1011 → 001 100 110 110 101 011 → **(146653)₈**.
+- (ABCD)₁₆ → **(125715)₈**.
+- (1111001101011)₂ → octal 1 111 001 101 011 = **17153**; hex 1 1110 0110 1011 = **1E6B**.
+- (1AC)₁₆ = 0001 1010 1100 = **(110101100)₂** = 256+128+32+8+4 = **428**.
+- (1011010)₂ → 0101 1010 → **(5A)₁₆**.
+
+**Example 7 — mixed-base arithmetic**
+- (B12)₁₆ + (5CA)₁₆: 2+A=12 (C); 1+C=13 (D); B+5=16 → 0 carry 1 → **(10DC)₁₆**.
+- 3.5₁₀ + 2.4₈ + 1A.7₁₆: 2.4₈ = 2.5; 1A.7₁₆ = 26.4375; total = 32.4375 → **(20.7)₁₆**.
+- (3D.4C)₁₆ + (514.6)₈: 514.6₈ = 101 001 100 . 110 = (14C.C)₁₆; 3D.4C + 14C.C0 = **(18A.0C)₁₆**.
+- (9D.AB6)₁₆ + (306.51)₁₀: 9D.AB6 ≈ 157.669; sum ≈ 464.179 → binary ≈ **111010000.0010110111…** (fraction is non-terminating; give 8–10 places).
+
+**Example 8 — binary addition**
+- Rules: 0+0=0, 0+1=1, 1+1=10 (0 carry 1), **1+1+1 = 11** (1 carry 1).
+- 10101 + 1011 = 21 + 11 = 32 = **100000**.
 
 ### 1's and 2's complement (representing negative numbers)
 - **1's complement**: flip every bit (0→1, 1→0). Problem: it has **two representations of zero** (`0000` and `1111`), which complicates arithmetic.
 - **2's complement**: 1's complement **+ 1**. This is the standard used in real computers because it has only **one zero** and needs no special "end-around carry" adjustment.
 - **Steps**: (1) write the binary number, (2) invert every bit, (3) add 1 to the result.
   - Example: `1010011` → invert → `0101100` → +1 → **`0101101`**.
+  - Fraction example (GfG): `00111.001` → `11000.110` → +1 at the last bit → `11000.111`.
+- **Shortcut:** copy bits from the right up to and including the first 1, then flip all bits to the left. 11100101 → keep "1", flip the rest → **00011011**.
 - **Sign bit**: the leftmost (MSB) bit tells the sign — **0 = positive, 1 = negative**. Positive numbers are stored as normal binary; negative numbers are stored as the 2's complement of their positive value.
+- **Range for n bits:** −2ⁿ⁻¹ to +2ⁿ⁻¹ − 1. 8 bits → **−128 to +127**; 4 bits → −8 to +7; 16 bits → −32768 to +32767.
+- **Unsigned range:** 0 to 2ⁿ − 1 → 12 bits max = **4095**.
+- **Sign extension** (GfG): copy the sign bit into new high bits. −2 = 1110 (4-bit) = 11110 (5-bit) = 111110 (6-bit).
 - **Addition with 2's complement**: add normally in binary; **discard any carry out of the sign bit**. Example: `0111(+7) + 1110(-2) = 10101 → discard carry → 0101 (+5)`. ✓
-- **Overflow**: happens when the carry **into** the sign bit differs from the carry **out of** the sign bit — the result no longer fits in the given number of bits.
+- **Overflow**: happens when the carry **into** the sign bit differs from the carry **out of** the sign bit — the result no longer fits in the given number of bits. Simple test: adding two positives gives a negative, or two negatives gives a positive.
+
+| Method | +5 (4-bit) | −5 (4-bit) | Zeros | Range (4-bit) |
+|---|---|---|---|---|
+| Sign-magnitude | 0101 | 1101 | Two (+0, −0) | −7 to +7 |
+| 1's complement | 0101 | 1010 | Two | −7 to +7 |
+| 2's complement | 0101 | 1011 | One | **−8 to +7** |
+
+#### 2's-complement worked examples
+| Question | Working | Answer |
+|---|---|---|
+| 2's complement of (65)₁₆ | 0110 0101 → 1001 1010 + 1 | **1001 1011 = (9B)₁₆** |
+| −25 in 8 bits | +25 = 0001 1001 → 1110 0110 + 1 | **1110 0111** |
+| Value of 11111111 (8-bit signed) | MSB 1 → negative; 2's comp = 00000001 | **−1** |
+| Value of 10000000 (8-bit signed) | 2's comp = 10000000 = 128 | **−128** (most negative 8-bit number) |
+| −15 − (+11) | −15 = 11110001, −11 = 11110101; add = 1 11100110 → drop carry | **11100110 = −26** |
+| 10000000 + 10000000 (8-bit) | −128 + −128 = −256; result bits 00000000, carry in 0 ≠ carry out 1 | **00000000 with overflow** |
+| 11111111 − 01111111 | −1 − 127 = −128 | **10000000**, no overflow |
+| X=00110, Y=11100 (5-bit) → 6-bit sum | X=+6, Y=−4; sign-extend: 000110 + 111100 = 1 000010 → drop carry | **000010 (+2)** |
+| 2 − 3 | 0010 + 1101 = 1111 | **−1** (1111 in 4-bit) |
 
 ### BCD and Excess-3 codes
 - **BCD (Binary Coded Decimal)**: each decimal digit (0–9) gets its own **4-bit binary** code — e.g. 9 = `1001`. Used where exact decimal precision matters (calculators, financial systems, digital clocks).
+  - BCD uses **4 bits per digit**; codes 1010–1111 are **invalid** (6 unused combinations).
+  - (39)₁₀ in BCD = 0011 1001; in pure binary = 100111. BCD needs more bits but is easy to display.
+- **BCD addition (GfG):** add each 4-bit group in binary; if a group > 1001 (9) **or** produces a carry, **add 0110 (6)** to correct it.
+  - 0001 0011 (13) + 0010 0110 (26) = 0011 1001 = **39** (no group exceeds 9, no correction).
+  - 0101 (5) + 1000 (8) = 1101 (>9) → +0110 = 1 0011 → **0001 0011 = 13**.
 - **Excess-3 code**: take the BCD value and **add 3** (`0011`). It is "self-complementing", which makes decimal subtraction by complement simpler.
   - Example: Excess-3 of 9 = `1001 + 0011 = 1100`.
   - The bit patterns `0000` and `1111` are **never used** in Excess-3.
+  - Excess-3 is **unweighted**; BCD (8421) is **weighted** (GfG).
+  - Self-complementing means: 1's complement of XS-3 of d = XS-3 of (9 − d). XS-3 of 2 = 0101 → flip = 1010 = XS-3 of 7. ✓
+  - Excess-3 of "1010": if it means decimal 10 → digits 1 and 0 → 0100 0011. (If read as decimal digits 1,0,1,0 → 0100 0011 0100 0011.)
+
+| Point | BCD | Pure binary |
+|---|---|---|
+| Codes | Each decimal digit → 4 bits | Whole number → base 2 |
+| 25 | 0010 0101 | 11001 |
+| Bits used | More | Fewer |
+| Arithmetic | Needs +6 correction | Direct |
+| Use | Calculators, clocks, displays | General computing |
 
 ### Gray code (brief, ties to number systems)
 - **Gray code**: consecutive values differ by **only one bit**, which avoids glitches when multiple bits would otherwise change at once (used in rotary encoders — see the Code Converters future topic for the full conversion formulas).
+- Also called **reflected binary** or **unit-distance** code; named after **Frank Gray** (GfG). It is unweighted.
+- Binary → Gray: MSB same, then each Gray bit = XOR of neighbouring binary bits. 1011 → 1 1 1 0 → **1110**.
+
+### Bitwise operations (asked as number-system MCQs)
+| Operation | Rule | Example |
+|---|---|---|
+| AND | 1 only if both 1 | Mask bits to 0 |
+| OR | 1 if any 1 | 10101111 OR 00110011 = **10111111** |
+| XOR | 1 if different | 01010101 XOR 11111111 = **10101010** (XOR with all 1s = complement) |
+| Logical right shift by k | Fill 0s on the left; = divide by 2ᵏ | ABCD >> 2 = **2AF3** |
+
+- **Keeping the lower 4 bits unchanged:** AND with 1s, OR with 0s or XOR with 0s in those positions. So `N OR 11110000`, `N XOR 11110000`, `N AND 11111111` keep the low nibble; `N AND 11110000` does not.
+- **Bits to flip A to B** = number of 1s in A XOR B. A=31 (11111), B=14 (01110) → XOR = 10001 → **2 bits**.
+- `if (Y==0) Y=1; else Y=0;` is the same as **Y = 1 − Y**, **Y = !Y** or **Y = Y ^ 1**.
 
 ### Other common exam facts
 - **Nibble** = 4 bits (half a byte). **Byte** = 8 bits.
 - **ASCII**: a 7-bit (or 8-bit extended) code for characters; **ASCII-8** can represent 2⁸ = **256** unique characters/symbols.
+- ASCII values: 'A' = 65, 'a' = 97, so **'b' = 98**, '0' = 48.
 - **Unicode** commonly uses **16 bits** (UTF-16) as its base code unit, to support many more world languages than ASCII.
 - **Parity bit**: one extra bit added to a code to make the total number of 1-bits even (**even parity**) or odd (**odd parity**), used for simple error detection.
 - A computer **cannot work directly on decimal** — internally, everything reduces to binary (0/1), since digital circuits only recognise two voltage levels.
+- **Bits needed for N symbols** = ⌈log₂ N⌉. 100 symbols → 2⁶ = 64 < 100 ≤ 128 = 2⁷ → **7 bits**.
+- Bit-size order: bit < nibble (4) < byte (8) < word (16/32) < KB.
+- **960 KB** = 960 × 1024 = **983,040 bytes** (taking K = 1024).
+- Next number after (77)₈ is **(100)₈** — like 99 + 1 = 100 in decimal.
+- Divisibility trick: (1001011011110000000)₂ = 309,120 = 2⁷ × 3 × 5 × 7 × 23. Any option not built from these factors (e.g. 9, 11, 13) is "not a divisor".
+- (1234567)₁₀ = (12D687)₁₆ = **100101101011010000111**₂ — easiest via hex.
 
-*Source (GfG): Base Conversions for Number System, Two's Complement, Excess-3 Code — https://www.geeksforgeeks.org/digital-logic/number-system-and-base-conversions/ , https://www.geeksforgeeks.org/digital-logic/twos-complement/ , https://www.geeksforgeeks.org/digital-logic/excess-3-code/. Nibble/ASCII/Unicode/parity facts are standard exam knowledge (not from GfG in these exact pages).*
+### Digital signals, logic levels and waveforms
+- **Binary digit (bit)** = 0 or 1. **Logic level**: positive logic → HIGH = 1, LOW = 0 (TTL: HIGH ≈ 2–5 V, LOW ≈ 0–0.8 V — not from GfG).
+- A **digital waveform** is a series of HIGH/LOW pulses over time. A **periodic** clock has period T, frequency f = 1/T, duty cycle = (t_HIGH / T) × 100%.
+
+```
+Timing diagram for the bit pattern 1 0 1 1 0
+      ___     _______
+     |   |   |       |
+ ____|   |___|       |____
+     1   0   1   1   0
+```
+- Pulse parts: **rise time** (10% → 90%), **fall time** (90% → 10%), **pulse width** (50% points).
+
+### Why a computer needs number conversion
+- People enter and read **decimal**; circuits only process **binary**; programmers read memory dumps in **hex/octal** because they are compact. Conversion connects all three layers.
+
+### Common exam traps & quick MCQ facts
+- Base of binary = **2**; its two symbols are **0 and 1**.
+- 1 nibble = **4 bits**; BCD uses **4 bits** per digit.
+- ASCII-8 → **256** characters; Unicode (UTF-16) → **16 bits**.
+- 8-bit 2's complement range **−128 to +127**; greatest negative = **−128**.
+- 12-bit unsigned maximum = **4095**.
+- 1 + 1 + 1 in binary = **11**.
+- 2's complement has **one zero**; 1's complement and sign-magnitude have **two**.
+- Excess-3 never uses **0000** or **1111**; it is self-complementing.
+- BCD addition correction = **+6 (0110)**.
+- XOR with all 1s = 1's complement.
+- Logical right shift by 2 = divide by 4.
+- Gray code: adjacent values differ by **one bit**.
+- Computer does **not** work directly on decimal.
+
+### How to answer the previous questions
+- **"Convert (x)₁₀ to binary/octal/hex"** (2023, 300, 2016, 1741, 7491, 543, 343, 423, 3000, 12345, 2345, 61, 68, 2019) → repeated division, read remainders upward (Examples 1–3).
+- **"Convert binary/octal/hex to decimal"** (1111111101, 11100010, 651, AB.C, 1F.01B, 10010.101) → positional weights (Example 5).
+- **"Octal ↔ hex"** (734₈, 4673₈, 7B5₁₆, CDAB₁₆, ABCD₁₆, 651.124₈) → go through binary, regroup 3 ↔ 4 (Example 6).
+- **"Fraction conversion"** (17.625, 10.25) → multiply fraction by base, read downward (Example 4).
+- **"Mixed-base sum"** (B12+5CA, 3.5₁₀+2.4₈+1A.7₁₆, 3D.4C+514.6₈, 9D.AB6+306.51) → convert all to one base, add (Example 7).
+- **"2's complement of …"** / **"represent −25"** / **"value of 11111111 or 10000000"** / **"subtract using 2's complement"** / **"overflow"** → 2's-complement worked-examples table.
+- **"Bits needed for 100 symbols"** → ⌈log₂ N⌉ = 7.
+- **"BCD addition / bits in BCD / BCD vs binary / Excess-3"** → BCD section and tables.
+- **"Bitwise OR/XOR/shift, low 4 bits unchanged, bits to flip, if-else toggle"** → bitwise operations table.
+- **"ASCII of 'b', ASCII-8, Unicode bits, nibble, next of 77₈, 960 KB in bytes, which number system computer uses"** → other exam facts.
+- **"Explain bits, logic levels and waveforms"** → digital signals section with timing diagram.
+- **"Why does a computer need conversion? Describe binary and hex with examples"** → why-conversion bullet + base table + Example 1.
+- **"(110101) belongs to which number system?"** → any base ≥ 2; most likely binary.
+
+*Source (GfG): Base Conversions for Number System, Two's Complement, Excess-3 Code — https://www.geeksforgeeks.org/digital-logic/number-system-and-base-conversions/ , https://www.geeksforgeeks.org/digital-logic/twos-complement/ , https://www.geeksforgeeks.org/digital-logic/excess-3-code/ ; Binary Coded Decimal — https://www.geeksforgeeks.org/dsa/bcd-or-binary-coded-decimal/ ; What is Gray Code? — https://www.geeksforgeeks.org/what-is-gray-code/. Nibble/ASCII/Unicode/parity facts and TTL voltage levels are standard exam knowledge (not from GfG in these exact pages).*
 
 **Previous MCQ questions:**
 - **What is the 2's complement of (65)_{16} number?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
@@ -175,30 +352,111 @@ Binary is the "hub": octal and hex both convert through binary because their bas
 
 ### What is a logic gate?
 - A **logic gate** is a digital circuit with one or more binary inputs and **one** binary output, following a fixed rule. Gates are the building blocks of every digital circuit — flip-flops, counters, and even whole processors.
+- Gates are based on **Boolean algebra**; HIGH voltage = 1, LOW voltage = 0 (positive logic).
+- Analogy: a gate is like a door with a rule. AND door opens only if **both** keys are turned; OR door opens if **any** key is turned; NOT door does the opposite of what you ask.
+- Logic gates are found in phones, laptops, tablets and memory devices (GfG).
 
 ```mermaid
 flowchart TD
-    A[Logic Gates] --> B[Basic: AND, OR, NOT]
-    A --> C[Derived: NAND, NOR]
-    A --> D[Comparison: XOR, XNOR]
-    C --> E[Universal: build ANY gate]
+    A["Logic Gates"] --> B["Basic: AND, OR, NOT"]
+    A --> C["Derived: NAND, NOR"]
+    A --> D["Comparison: XOR, XNOR"]
+    C --> E["Universal: build ANY gate"]
 ```
 
+### Why binary logic is used in digital systems
+- Only **two states** (ON/OFF, HIGH/LOW) → easy to build with transistors used as switches.
+- Two widely separated levels → strong **noise immunity**, reliable.
+- Simple, cheap, fast circuits; Boolean algebra gives a complete mathematics to design and simplify them.
+- Binary circuit elements have **two stable states**.
+
 ### The seven common gates
-| Gate | Rule | Boolean form |
+| Gate | Rule | Boolean form | Inputs |
+|---|---|---|---|
+| AND | Output 1 only if **all** inputs are 1 | X = A·B | 2 or more |
+| OR | Output 1 if **any** input is 1 | X = A+B | 2 or more |
+| NOT | Inverts the single input | Y = A' | exactly 1 |
+| NAND | Opposite of AND — 0 only if **all** inputs are 1 | X = (A·B)' | 2 or more |
+| NOR | Opposite of OR — 1 only if **all** inputs are 0 | X = (A+B)' | 2 or more |
+| XOR | 1 only when inputs are **different** | X = A'B + AB' = A ⊕ B | 2 (GfG) |
+| XNOR | 1 only when inputs are the **same** | Y = AB + A'B' = (A ⊕ B)' | 2 (GfG) |
+
+- **Basic gates** = AND, OR, NOT (every Boolean function can be built from these three).
+- NOT is also called an **inverter**; XOR does **modulo-2 addition**; XNOR is the **equivalence gate** (tests if two variables are equal) (GfG).
+
+#### Master truth table (2 inputs)
+| A | B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+
+NOT: A = 0 → 1, A = 1 → 0.
+
+#### "Dominating input" rules (fast MCQ answers)
+| Gate | One input decides the output when it is… | Output then |
 |---|---|---|
-| AND | Output 1 only if **all** inputs are 1 | X = A·B |
-| OR | Output 1 if **any** input is 1 | X = A+B |
-| NOT | Inverts the single input | Y = A' |
-| NAND | Opposite of AND — 0 only if **all** inputs are 1 | X = (A·B)' |
-| NOR | Opposite of OR — 1 only if **all** inputs are 0 | X = (A+B)' |
-| XOR | 1 only when inputs are **different** | X = A'B + AB' |
-| XNOR | 1 only when inputs are the **same** | Y = AB + A'B' |
+| AND | 0 | 0 |
+| NAND | 0 | **1** (so a 3-input NAND with any input 0 gives 1) |
+| OR | 1 | 1 |
+| NOR | 1 | **0** (LOW output when any input is HIGH) |
+
+- Gates whose output is 1 when **all inputs are 0**: NOR, NAND and XNOR. The classic MCQ answer is **NOR** (it is 1 *only* then).
+
+#### 3-input NAND truth table (asked in BPSC)
+| A | B | C | Y = (ABC)' |
+|---|---|---|---|
+| 0 | 0 | 0 | 1 |
+| 0 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 0 |
+3-input NOR is the mirror: 1 only for 000, otherwise 0.
 
 ### Universal gates: NAND and NOR
 - **NAND** and **NOR** are called **universal gates** because **either one alone** can build every other gate (AND, OR, NOT, XOR, XNOR) and therefore any digital circuit.
 - **Why NAND is universal**: connecting both inputs of a NAND gate together turns it into a NOT gate; two NAND gates in a row give an AND gate; feeding each input through its own NAND-as-NOT before a final NAND gives an OR gate.
 - **Proving NOR is universal** works the same way, mirrored: both inputs tied together gives NOT; cascading with NOT stages gives OR then AND.
+- **Proof logic:** {AND, OR, NOT} is a complete set. If NAND alone can make NOT, AND and OR, it can make anything. Same for NOR.
+
+#### Proof with Boolean algebra
+| Gate | Using NAND only | Using NOR only |
+|---|---|---|
+| NOT | (A·A)' = A' | (A+A)' = A' |
+| AND | ((A·B)')' = A·B → NAND then NAND-as-NOT | (A' + B')' = A·B → invert each input, then NOR |
+| OR | (A'·B')' = A + B → invert each input, then NAND | ((A+B)')' = A+B → NOR then NOR-as-NOT |
+
+#### Building XOR with 4 NAND gates (classic written question)
+```
+G1 = (A·B)'
+G2 = (A·G1)'
+G3 = (B·G1)'
+Y  = (G2·G3)'  = A'B + AB' = A XOR B
+```
+Proof: G2·G3 = (A·G1)'·(B·G1)'; so Y = A·G1 + B·G1 = G1(A + B) = (A' + B')(A + B) = A'B + AB'. ✓
+
+```mermaid
+flowchart LR
+    A["A"] --> G1["G1 NAND"]
+    B["B"] --> G1
+    A --> G2["G2 NAND"]
+    G1 --> G2
+    B --> G3["G3 NAND"]
+    G1 --> G3
+    G2 --> G4["G4 NAND"]
+    G3 --> G4
+    G4 --> Y["Y = A XOR B"]
+```
+
+#### Other "build X from Y" circuits
+- **3-input NAND from 2-input NANDs:** G1 = (AB)', G2 = (G1·G1)' = AB, Y = (G2·C)' = (ABC)' → **3 gates**.
+- **NAND from NOR:** A' = NOR(A,A), B' = NOR(B,B), NOR(A',B') = AB, invert with one more NOR → (AB)' → **4 NOR gates**.
+- **NOR from NAND:** OR (3 NAND) + NAND-as-NOT → **4 NAND gates**.
+- **AND/OR using CMOS NAND and NOR:** AND = CMOS NAND followed by an inverter; OR = CMOS NOR followed by an inverter (a CMOS inverter is one PMOS + one NMOS). (not from GfG)
 
 ### Implementing gates with NAND only (exam favourite)
 | Target gate | NAND gates needed |
@@ -211,15 +469,128 @@ flowchart TD
 | XNOR | 5 |
 - The same idea works with **NOR only**, but the gate counts differ (e.g. AND needs 3 NOR gates, XOR needs 5 NOR gates).
 
+| Target gate | NOR gates needed |
+|---|---|
+| NOT | 1 |
+| OR | 2 (NOR + NOR-as-NOT) |
+| AND | 3 |
+| NAND | 4 |
+| XNOR | 4 (minimum; GfG builds it with 6 as XOR + inverter) |
+| XOR | 5 |
+
+Note: GfG's universal-gates page draws AND from NAND with 3 gates and NAND from NOR with 3; the **minimum** counts above (2 and 4) are what exams expect.
+
+### Implementing any Boolean function with only NAND or NOR
+**NAND-only (from SOP):**
+1. Simplify F into **sum of products** (SOP).
+2. Draw it as AND gates feeding one OR gate (AND–OR).
+3. Replace every AND and the OR with NAND gates (**NAND–NAND**) — double inversion cancels by De Morgan.
+4. A single literal going straight into the OR gate must be **inverted** first.
+
+**NOR-only (from POS):** write F as **product of sums**, draw OR–AND, replace all with NOR (**NOR–NOR**).
+
+#### Worked example 1 — X = A'BC + AB'C + ABC' + ABC
+- Simplify: X = **AB + BC + CA** (majority function; each pair combines with ABC).
+- NAND form: X = ((AB)' · (BC)' · (CA)')' → three 2-input NANDs + one 3-input NAND.
+- NOR form: POS = (A+B)(B+C)(C+A) → X = ((A+B)' + (B+C)' + (C+A)')' → three 2-input NORs + one 3-input NOR.
+
+#### Worked example 2 — F = ABC' + ABC + A'BC
+- F = AB(C' + C) + A'BC = AB + A'BC = B(A + A'C) = B(A + C) = **AB + BC**.
+- NAND-only: F = ((AB)' · (BC)')' → **3 NAND gates**.
+
+#### Worked example 3 — F = A + (B' + C)(D' + BE')
+- Expand: (B'+C)(D'+BE') = B'D' + B'BE' + CD' + BCE' = B'D' + CD' + BCE' (B'B = 0).
+- F = A + B'D' + CD' + BCE'.
+- NAND–NAND: F = ( A' · (B'D')' · (CD')' · (BCE')' )' → the lone term A enters the final NAND as **A'**.
+
+#### Worked example 4 — F = ((A + B) + CD)E
+- F = AE + BE + CDE → NAND–NAND: F = ((AE)' · (BE)' · (CDE)')'.
+
+#### Worked example 5 — AND-OR-NOT realisation of F = A'BC + AB'C + ABC'
+- 3 NOT gates (A', B', C'), 3 three-input AND gates (one per term), 1 three-input OR gate.
+
+### Evaluating gate expressions (MCQ/written styles)
+| Expression | Working | Result |
+|---|---|---|
+| A'B'C'(A' + B' + C') | Absorption: XY·(X + …) = XY…; each product term repeats a literal | **A'B'C'** |
+| A'B' · (A+B)' · C | (A+B)' = A'B' (De Morgan), A'B'·A'B' = A'B' | **A'B'C** → 1 only at A=0,B=0,C=1 |
+| Y = AB + (AB)' | X + X' = 1 | **Y = 1** always |
+| Q = C' + A'B + (BC(B+C))' at (A,B,C) = (0,0,1) | C'=0, A'B=0, BC=0 → (0)'=1 | **Q = 1** |
+| Q = A'B' + BC(B+C)' at (1,0,1) | A'B' = 0; BC·B'C' = 0 always | **Q = 0** (Q simplifies to A'B') |
+| NOR with inputs a, b | — | **x = (a + b)'** |
+
+Truth table for A'B'·(A+B)'·C:
+| A | B | C | Output |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 |
+| 0 | 1 | x | 0 |
+| 1 | x | x | 0 |
+
+#### Bitwise gate puzzle
+A = 10110110, B = 11100000, C = 10100000 → A AND B = **10100000 = C**. (A OR B = 11110110; A XOR B = 01010110.) So the correct option is "C = A AND B".
+
+### Gates inside the CPU and troubleshooting
+- AND, OR, XOR operations are done by the **ALU (Arithmetic Logic Unit)** of the CPU.
+- **Inverter output stuck LOW while input pulses** → the output is shorted to ground (or the gate is internally damaged / supply missing). (not from GfG)
+- **Why NAND gates are preferred:** universal (one IC type builds everything), cheaper to make, and in TTL/CMOS a NAND is faster and smaller than AND/OR (an AND is literally NAND + inverter).
+
 ### Advantages and disadvantages of universal-gate design
 | Advantages | Disadvantages |
 |---|---|
 | Only **one** type of gate to manufacture/stock, simplifying design and maintenance | Complex functions may need **more** gates than a mixed design |
 | Uniform, easy to mass-produce ICs | Extra gates add **power use** and **propagation delay** |
+| Building block for microprocessors, adders, flip-flops, memory (GfG) | XOR/XNOR need 4–6 gates instead of 1 (GfG) |
+
+### Common exam IC numbers (not from GfG)
+| IC | Function |
+|---|---|
+| 7400 | Quad 2-input NAND |
+| 7402 | Quad 2-input NOR |
+| 7404 | Hex inverter (NOT) |
+| 7408 | Quad 2-input AND |
+| 7432 | Quad 2-input OR |
+| 7486 | Quad 2-input XOR |
 
 ### Exam gotchas
 - A single NOT/inverter using NAND needs the **minimum 1** NAND gate (both inputs tied to the same signal).
 - XOR from NAND gates only needs **4** NAND gates (a classic circuit-design question).
+
+### Common exam traps & quick MCQ facts
+- Universal gates = **NAND and NOR** only.
+- Basic gates = AND, OR, NOT.
+- Equivalence gate = **XNOR**; "odd number of 1s" detector = XOR.
+- NAND output is 0 **only** when all inputs are 1.
+- NOR output is 1 **only** when all inputs are 0.
+- Any input 0 → NAND output 1; any input 1 → NOR output 0.
+- Minimum NAND for NOT = 1, AND = 2, OR = 3, XOR = 4, XNOR = 5.
+- Minimum NOR for NOT = 1, OR = 2, AND = 3, XOR = 5.
+- X + X' = 1 → AB + (AB)' = 1.
+- XOR with 1 inverts a bit; XOR with 0 keeps it.
+- NAND–NAND realises SOP; NOR–NOR realises POS.
+- Logical operations are executed by the ALU.
+
+### How to answer the previous questions
+- **"Which is a universal gate? / Why NAND (NOR) is universal / prove universality"** → definition + Boolean-algebra proof table (NOT, AND, OR from one gate type).
+- **"Lowest NAND gates for an inverter"** → 1.
+- **"3-input NAND with one input 0"** → 1 (dominating-input table).
+- **"Low output when any input is High" / "output 1 when all inputs 0"** → NOR.
+- **"Equivalence gate"** → XNOR. **"Binary circuit elements have"** → two stable states.
+- **"OR, XOR, AND are performed by…"** → ALU.
+- **"Inverter stuck LOW"** → output shorted to ground / faulty gate.
+- **"Simplify A'B'C'(A'+B'+C')"** → A'B'C'.
+- **"A, B, C bit strings"** → C = A AND B.
+- **"NAND preferred because"** → universal, cheap, fast.
+- **"Draw XOR with only NAND (max 4)"** → 4-NAND circuit + proof.
+- **"OR and AND with minimum NAND and NOR"** → proof table and minimum-count tables.
+- **"Implement F with NAND only"** (AB'C… , A + (B'+C)(D'+BE'), ((A+B)+CD)E) → SOP → NAND–NAND steps, Worked examples 2–4.
+- **"Simplify X = A'BC + AB'C + ABC' + ABC and implement with NAND and NOR"** → Worked example 1.
+- **"3-input universal gate symbol and truth table"** → 3-input NAND table.
+- **"Make NAND using NOR" / "3-input NAND from 2-input NAND"** → other "build X from Y" circuits.
+- **"AND/OR using CMOS NAND/NOR"** → add an inverter after NAND/NOR.
+- **"Truth tables of XOR/XNOR / seven gates / basic gates"** → master truth table + seven-gate table.
+- **"Evaluate Q for given inputs / write truth table / Y = AB + (AB)'"** → evaluation table.
+- **"Why binary logic in digital systems"** → two-state reliability section.
 
 *Source (GfG): Logic Gates, Universal Logic Gates — https://www.geeksforgeeks.org/digital-logic/logic-gates/ , https://www.geeksforgeeks.org/digital-logic/universal-logic-gates/*
 
@@ -280,22 +651,56 @@ flowchart TD
 
 ### What is a combinational circuit?
 - A **combinational circuit**'s output depends **only on its current inputs** — no memory of the past (compare with **sequential circuits**, which do remember, via flip-flops).
+- Built only from logic gates; no clock, no feedback.
+- Analogy: a calculator key-press → answer appears at once and depends only on the keys pressed now. A sequential circuit is like a lift that also remembers which floor it is on.
 
 ```mermaid
 flowchart LR
-    A[Inputs] --> B[Combinational Circuit: gates only, no memory]
-    B --> C[Output depends only on CURRENT inputs]
+    A["Inputs"] --> B["Combinational Circuit: gates only, no memory"]
+    B --> C["Output depends only on CURRENT inputs"]
 ```
+
+| Point | Combinational | Sequential |
+|---|---|---|
+| Output depends on | Present inputs only | Present inputs + past state |
+| Memory | None | Yes (flip-flops/latches) |
+| Clock | Not needed | Usually needed |
+| Feedback | No | Yes |
+| Examples | Adder, MUX, DEMUX, encoder, decoder, comparator | Flip-flop, counter, register |
+
+### Design procedure (any combinational circuit)
+1. Read the problem; decide the number of inputs and outputs.
+2. Write the **truth table**.
+3. Write SOP (from 1-rows) or POS (from 0-rows) for each output.
+4. Simplify with Boolean algebra or a **K-map**.
+5. Draw the logic diagram (AND–OR, or NAND–NAND for NAND-only).
 
 ### Half Adder
 - Adds **two** 1-bit numbers (A, B), giving **Sum** and **Carry**. Built from just **one XOR gate** (Sum = A⊕B) and **one AND gate** (Carry = A·B).
+
 | A | B | Sum | Carry |
 |---|---|---|---|
 | 0 | 0 | 0 | 0 |
 | 0 | 1 | 1 | 0 |
 | 1 | 0 | 1 | 0 |
 | 1 | 1 | 0 | 1 |
+
 - **Limitation**: cannot accept a carry-in from a previous stage, so it can only add the very first (least significant) bit pair.
+- Derivation: Sum = A'B + AB' = A ⊕ B; Carry = AB.
+
+```mermaid
+flowchart LR
+    A["A"] --> X["XOR"]
+    B["B"] --> X
+    A --> N["AND"]
+    B --> N
+    X --> S["Sum = A XOR B"]
+    N --> C["Carry = AB"]
+```
+
+#### Half adder with a 2:4 decoder + OR gate (BTCL)
+- A 2:4 decoder with inputs A, B gives the four minterms D0 = A'B', D1 = A'B, D2 = AB', D3 = AB.
+- **Sum = D1 + D2** (one OR gate); **Carry = D3** (taken directly).
 
 ### Full Adder
 - Adds **three** 1-bit inputs (A, B, and a **carry-in**), giving Sum and **carry-out**. Needed to chain many bits together for real multi-bit addition.
@@ -304,20 +709,136 @@ flowchart LR
 - Can also be built from **9 NAND gates only**, or 9 NOR gates only.
 - **Chaining full adders** (ripple-carry style: carry-out of one feeds carry-in of the next) builds a multi-bit adder.
 
+#### Truth table (GfG)
+| A | B | Cin | Sum | Cout |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 1 |
+
+#### Deriving the expressions
+- Sum = Σm(1,2,4,7) = A'B'C + A'BC' + AB'C' + ABC = **A ⊕ B ⊕ C** (1 when an odd number of inputs are 1; no K-map grouping possible — checkerboard).
+- Cout = Σm(3,5,6,7). K-map pairs: AB (m6,m7), BC (m3,m7), AC (m5,m7) → **Cout = AB + BC + AC** (= AB + Cin(A ⊕ B)).
+
+#### With basic gates (AND, OR, NOT) — Combined Bank 2025
+- Sum: 3 NOT gates, 4 three-input AND gates (one per minterm), 1 four-input OR.
+- Cout: 3 two-input AND gates (AB, BC, AC) + 1 three-input OR.
+
+#### With 2 half adders + OR
+```
+HA1: S1 = A XOR B,     C1 = A·B
+HA2: Sum = S1 XOR Cin, C2 = S1·Cin
+Cout = C1 + C2 = AB + Cin(A XOR B)
+```
+
+```mermaid
+flowchart LR
+    A["A"] --> H1["Half Adder 1"]
+    B["B"] --> H1
+    H1 -->|"S1"| H2["Half Adder 2"]
+    Ci["Cin"] --> H2
+    H2 -->|"Sum"| S["Sum"]
+    H1 -->|"C1"| O["OR"]
+    H2 -->|"C2"| O
+    O --> Co["Cout"]
+```
+
+#### NAND-only full adder (9 gates)
+```
+G1 = NAND(A, B)
+G2 = NAND(A, G1)        G3 = NAND(B, G1)
+G4 = NAND(G2, G3)       -> A XOR B
+G5 = NAND(G4, Cin)
+G6 = NAND(G4, G5)       G7 = NAND(Cin, G5)
+Sum  = NAND(G6, G7)     -> A XOR B XOR Cin
+Cout = NAND(G1, G5)     -> AB + Cin(A XOR B)
+```
+Explanation: G1–G4 is the 4-NAND XOR of A, B; G4–G7 plus the Sum gate is a second 4-NAND XOR (sharing G5); Cout = (G1·G5)' = AB + (A⊕B)Cin by De Morgan.
+
+#### 2-bit adder from two 1-bit full adders (NPCBL)
+- FA0 adds A0, B0, Cin = 0 → S0, C1. FA1 adds A1, B1, C1 → S1, C2 (final carry).
+- Example: 11 + 01: FA0: 1+1+0 = 0 carry 1; FA1: 1+0+1 = 0 carry 1 → result **100**.
+- This is a **ripple-carry adder**; n bits need n full adders, delay grows with n.
+
+#### Counting the 1s in 3 inputs (BPSC 2022)
+- Output is a 2-bit number (MSB, LSB) = count of 1s among A, B, C.
+- LSB = 1 when the count is odd → **A ⊕ B ⊕ C**; MSB = 1 when the count ≥ 2 → **AB + BC + AC**.
+- So the circuit is exactly a **full adder** (Sum = LSB, Cout = MSB).
+
+#### Majority circuit (EGCB 2022)
+| A | B | C | F |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 |
+- Canonical SOP: F = Σm(3,5,6,7) = A'BC + AB'C + ABC' + ABC → minimal **AB + BC + AC**.
+- Canonical POS: F = ΠM(0,1,2,4) = (A+B+C)(A+B+C')(A+B'+C)(A'+B+C) → minimal **(A+B)(B+C)(A+C)**.
+
 ### Multiplexer (MUX)
 - A MUX is a **many-to-one selector**: it picks **one** of several data inputs to send to a single output, chosen by **select lines**.
 - For **N** data inputs, exactly **log₂(N)** select lines are needed.
+
 | MUX size | Select lines |
 |---|---|
 | 2×1 | 1 |
 | 4×1 | 2 |
 | 8×1 | 3 |
+| 16×1 | 4 |
+
 - `Y = S0'·I0 + S0·I1` for a 2×1 MUX.
+- **4:1 MUX:** Y = S1'S0'·I0 + S1'S0·I1 + S1S0'·I2 + S1S0·I3. The two **select lines** form a 2-bit address: 00 → I0, 01 → I1, 10 → I2, 11 → I3. Circuit: 2 NOT gates, 4 three-input AND gates, 1 four-input OR.
+- **8:1 MUX:** 3 select lines S2S1S0; Y = Σ (minterm of S2S1S0 · Ii); 8 four-input ANDs + 1 eight-input OR. Working: the select code turns on exactly one AND gate; that gate passes its data input to the OR and out.
 - **Building a bigger MUX from smaller ones**: a `2ⁿ:1` MUX needs `2ⁿ − 1` many `2:1` MUX units (e.g. an 8:1 MUX needs 7 units of 2:1 MUX). To build size B from size-A MUXes: keep dividing B by A (B÷A=K1, K1÷A=K2, ...) until you reach 1, then **sum** all the K values.
+  - GfG example: 64:1 from 4:1 → 16 + 4 + 1 = **21** MUXes.
 - **MUX as a universal logic block**: any basic gate (NOT, AND, OR, and with two MUXes even NAND/NOR/XOR/XNOR) can be built from 2:1 MUXes by wiring the right constants/inputs to its data lines and select line.
+
+#### 6×1 MUX from 2×1 MUXes (BIWTA)
+- Needs 3 select lines (S2 S1 S0), because 2² = 4 < 6 ≤ 8.
+- Level 1 (select S0): M1 picks I0/I1, M2 picks I2/I3, M3 picks I4/I5.
+- Level 2 (select S1): M4 picks M1/M2.
+- Level 3 (select S2): M5 picks M4 (S2 = 0) or M3 (S2 = 1).
+- Total = **5** 2:1 MUXes (N − 1 for N inputs). Codes 110 and 111 are unused (don't care).
+
+#### Implementing a function with a MUX — method
+1. Choose some variables as select lines.
+2. For each select combination, look at which minterms are 1 and write the remaining variable(s) as the data input (0, 1, X or X').
+3. GfG example: f(A,B,C) = Σ(1,2,3,5,6) with don't care 7, A and B as select lines → data inputs are C, C', 1, C' or 1 (from the rows AB = 00, 01, 10, 11).
+
+#### Worked example — BTCL 2017: F(A,B,C,D) = Σ(0,3,4,5,6,7), C D as select lines
+| CD (select) | Minterms with this CD | Present in F? | Data input |
+|---|---|---|---|
+| 00 | 0, 4, 8, 12 | 0 (AB=00), 4 (AB=01) | **A'** |
+| 01 | 1, 5, 9, 13 | 5 (AB=01) | **A'B** |
+| 10 | 2, 6, 10, 14 | 6 (AB=01) | **A'B** |
+| 11 | 3, 7, 11, 15 | 3 (AB=00), 7 (AB=01) | **A'** |
+So I0 = A', I1 = A'B, I2 = A'B, I3 = A' with S1 = C, S0 = D. (If the exam means a 3-variable F(A,B,C), use the same table method.)
+
+- **"Find f from a 4:1 MUX circuit"** questions: write Y = S1'S0'·I0 + S1'S0·I1 + S1S0'·I2 + S1S0·I3, put in what is wired to each Ii, then simplify.
 
 ### Demultiplexer (DEMUX)
 - The **reverse** of a MUX: **one** input, **n** select lines, up to **2ⁿ** outputs — routes the single input to exactly one chosen output line.
+- 1:4 DEMUX: Y0 = S1'S0'·D, Y1 = S1'S0·D, Y2 = S1S0'·D, Y3 = S1S0·D.
+- A decoder with an enable input works as a DEMUX (enable = data line) — so "2-to-4 line decoder/demultiplexer" is one chip (e.g. 74139, not from GfG).
+
+| Point | Multiplexer | Demultiplexer |
+|---|---|---|
+| Lines | Many inputs → 1 output | 1 input → many outputs |
+| Select lines | log₂(inputs) | log₂(outputs) |
+| Called | Data selector | Data distributor |
+| Use | Parallel → serial, sharing one channel | Serial → parallel, distributing data |
+| Practical example | Telephone/TDM line sharing, ADC channel select | Routing to memory banks, serial-to-parallel, TDM receiver |
+
+**Multiplexing** (as a concept) = sending several signals over one shared channel; e.g. TDM, FDM in communication.
 
 ### Encoders and Decoders
 | | Encoder | Decoder |
@@ -325,12 +846,66 @@ flowchart LR
 | Direction | **2ⁿ inputs → n outputs** | **n inputs → 2ⁿ outputs** |
 | Active lines | Exactly **one input** active at a time | Exactly **one output** active at a time |
 | Job | Compress many lines into a short code | Expand a short code into many lines |
+
 - **Octal-to-binary encoder** (8 inputs → 3 outputs): `X=D4+D5+D6+D7`, `Y=D2+D3+D6+D7`, `Z=D1+D3+D5+D7`.
 - **Encoder problem**: if **no** input is active, the output is `000` — the same as if `D0` were active — this **ambiguity** is fixed by adding a separate "valid" bit.
 - **3-to-8 decoder**: each of the 8 outputs is a unique **minterm** of the 3 inputs, e.g. `D0=X'Y'Z'`, `D7=XYZ`, using AND gates with inverters for the complemented inputs.
+- A decoder with **4 inputs** has 2⁴ = **16** outputs (4-to-16 decoder).
+- **2-to-4 decoder:** D0 = A'B', D1 = A'B, D2 = AB', D3 = AB → 2 NOT + 4 AND gates.
+- Decoder + OR gates can build **any** function (one OR per output, fed by the minterm lines).
 
 ### 7-segment display (common combinational application)
 - Drives 7 LED segments (a–g) to show a decimal digit; a **BCD-to-7-segment decoder** converts a 4-bit BCD code into the right combination of high/low segment signals.
+
+```
+  _a_
+ f   b
+  _g_
+ e   c
+  _d_
+```
+
+| Digit | Segments HIGH | Digit | Segments HIGH |
+|---|---|---|---|
+| 0 | a b c d e f | 5 | a c d f g |
+| 1 | b c | 6 | a c d e f g |
+| 2 | **a b d e g** | **7** | **a b c** |
+| 3 | a b c d g | 8 | all a–g |
+| 4 | b c f g | 9 | a b c d f g |
+(Common-cathode display: segment ON = HIGH. Common anode is the opposite.)
+
+### Comparator (bonus)
+- 1-bit comparator: A > B → AB'; A < B → A'B; A = B → (A ⊕ B)' (XNOR).
+
+### Common exam traps & quick MCQ facts
+- 8-input MUX → **3** select lines; 16-input → 4.
+- Decoder with 4 inputs → **16** outputs.
+- Half adder = 1 XOR + 1 AND; full adder = 2 HA + 1 OR.
+- Full adder from NAND only = **9** gates; from NOR only = **9** gates (GfG).
+- Sum = A ⊕ B ⊕ Cin; Cout = AB + BC + CA.
+- 2ⁿ:1 MUX from 2:1 MUXes needs 2ⁿ − 1 units; 8:1 → 7; 4:1 → 3.
+- MUX = data selector (many-to-one); DEMUX = data distributor (one-to-many).
+- Encoder: 2ⁿ → n; decoder: n → 2ⁿ.
+- Combinational circuits have **no memory**.
+- Digit 7 on a 7-segment = a, b, c; digit 8 = all seven.
+
+### How to answer the previous questions
+- **"Select lines for an 8-input MUX"** → log₂8 = 3. **"Decoder with 4 inputs, outputs?"** → 16.
+- **"What is a half adder? (block + logic diagram)"** → half-adder table, expressions and diagram.
+- **"Design a full adder with basic gates / truth table / Sum and Cout"** → truth table + derivation + basic-gate list.
+- **"Full adder using two half adders and an OR gate"** → HA1/HA2 box + diagram.
+- **"Full adder using NAND only"** → 9-NAND listing.
+- **"Truth table of a given full-adder circuit"** → GfG truth table.
+- **"Count the number of 1s in 3 inputs"** → full adder (LSB = XOR, MSB = majority).
+- **"Majority circuit, SOP and POS"** → majority truth table + canonical/minimal forms.
+- **"2-bit adder from two full adders"** → ripple-carry section.
+- **"MUX vs DEMUX with applications" / "Multiplexing"** → comparison table.
+- **"Half adder with 2:4 decoder + OR"** → Sum = D1 + D2, Carry = D3.
+- **"6×1 MUX from 2×1"** → 5-MUX tree.
+- **"Draw 4:1 / 8:1 MUX, role of select lines"** → expressions, gate counts, working.
+- **"Implement F = Σ(…) with 4:1 MUX, CD as select"** → table method worked example.
+- **"Output f of a 4:1 MUX circuit"** → plug wired inputs into the 4:1 expression.
+- **"2-to-4 decoder/DEMUX; which segments for 7 and 2"** → decoder expressions + 7-segment table (7 → a b c; 2 → a b d e g).
 
 *Source (GfG): Half Adder, Full Adder, Multiplexers in Digital Logic, Encoders and Decoders in Digital Logic — https://www.geeksforgeeks.org/digital-logic/half-adder-in-digital-logic/ , https://www.geeksforgeeks.org/digital-logic/full-adder-in-digital-logic/ , https://www.geeksforgeeks.org/digital-logic/multiplexers-in-digital-logic/ , https://www.geeksforgeeks.org/digital-logic/encoders-and-decoders-in-digital-logic/*
 
@@ -365,21 +940,35 @@ flowchart LR
 
 ## Sequential Circuits (Latches, Flip-Flops, Counters) (6, 18)
 
+### What is a sequential circuit?
+- A **sequential circuit** is a circuit whose output depends on the **present inputs and the past state** (what it stored before). It contains **memory elements** — latches or flip-flops — plus combinational logic.
+- Analogy: a light switch with memory. A push-button lamp that turns ON with one press and OFF with the next "remembers" its state; that is sequential behaviour.
+- The **basic memory storage element** in a digital system is the **flip-flop**; one flip-flop stores exactly **1 bit**.
+
 ### Combinational vs Sequential
 | | Combinational | Sequential |
 |---|---|---|
 | Output depends on | Only **current** inputs | Current inputs **+ past state** (memory) |
 | Has memory? | No | Yes |
+| Feedback path | No | Yes (output fed back) |
+| Clock | Not needed | Needed in synchronous designs |
+| Design tools | Truth table, K-map | State table, state diagram, excitation table |
+| Speed | Faster (no storage) | Slower (clocked) |
 | Examples | Adder, MUX, Decoder | Flip-flop, Counter, Register |
 
 ```mermaid
 flowchart LR
-    A[Input] --> B[Sequential Circuit]
-    C[Stored state / memory] --> B
-    B --> D[Output]
+    A["Input"] --> B["Sequential Circuit"]
+    C["Stored state / memory"] --> B
+    B --> D["Output"]
     B --> C
 ```
 The output feeds back to affect future behaviour — this feedback is what gives "memory."
+
+#### Synchronous vs asynchronous sequential circuits
+- **Synchronous:** all state changes happen only at a **clock edge**. Every flip-flop sees the same clock.
+- **Asynchronous:** state can change any time an input changes (no common clock).
+- **Why use synchronisation?** Gates have different delays; without a clock, signals arrive at different times and cause glitches/race conditions. A clock lets every signal settle, then all flip-flops update together → predictable, easy to design and test (not from GfG).
 
 ### Latch vs Flip-Flop
 | | Latch | Flip-Flop |
@@ -388,7 +977,27 @@ The output feeds back to affect future behaviour — this feedback is what gives
 | Clock dependence | Not tied to a clock | Tied to a clock signal |
 | Used in | Asynchronous circuits | Synchronous circuits |
 | Stability | Less predictable, can be unstable | More stable and predictable |
+| Speed / size | Faster, fewer gates | Slower, more gates |
+| Building | 2 cross-coupled NAND/NOR gates | Usually two latches (master-slave) or edge-detect circuit |
 - A **register** is built from multiple flip-flops (or latches) working together to store multi-bit data.
+
+#### D latch vs D flip-flop (BCIC 2025)
+- **D latch:** while Enable = 1, Q follows D continuously (transparent); when Enable = 0, Q holds.
+- **D flip-flop:** Q copies D **only at the clock edge**; changes of D between edges are ignored.
+
+```
+CLK/EN : __|‾‾‾‾|____|‾‾‾‾|____
+D      : ____|‾‾|________|‾‾‾‾‾
+D latch: ____|‾‾|________|‾‾‾‾‾   (follows D while EN high)
+D FF   : __________________|‾‾‾   (samples D only at rising edges)
+```
+
+#### Register vs latch (WZPDCL)
+| Latch | Register |
+|---|---|
+| Stores 1 bit | Stores n bits (a group of n flip-flops) |
+| Level-triggered | Normally edge-triggered with a common clock |
+| Building block | Built from latches/flip-flops; can also shift data (shift register) |
 
 ### SR Latch / SR Flip-Flop
 | S | R | Result |
@@ -398,6 +1007,22 @@ The output feeds back to affect future behaviour — this feedback is what gives
 | 1 | 0 | Set (Q=1) |
 | 1 | 1 | **Invalid / not allowed** |
 - **PR** (preset) and **CLR** (clear) are extra asynchronous inputs used to force a known starting state when power is first turned on.
+- **NOR-based SR latch:** active-HIGH inputs; S = R = 1 forces Q = Q' = 0 (invalid).
+- **NAND-based S'R' latch:** active-LOW inputs; S' = R' = 0 is invalid.
+- **Characteristic equation:** Q(next) = S + R'Q, with the condition SR = 0.
+- Features: simplest memory cell, two stable states (**bistable multivibrator**), outputs Q and Q' are complements.
+
+#### Full SR operation table with preset/clear (GfG)
+| PR | CLR | CLK | S | R | Q(n+1) | Comment |
+|---|---|---|---|---|---|---|
+| 0 | 1 | x | x | x | 1 | Preset (set) |
+| 1 | 0 | x | x | x | 0 | Clear (reset) |
+| 1 | 1 | 0 | x | x | Q(n) | No change |
+| 1 | 1 | 1 | 0 | 0 | Q(n) | No change |
+| 1 | 1 | 1 | 1 | 0 | 1 | Set |
+| 1 | 1 | 1 | 0 | 1 | 0 | Reset |
+| 1 | 1 | 1 | 1 | 1 | — | Not allowed |
+(PR and CLR are active-LOW here.)
 
 ### JK Flip-Flop
 | J | K | Result |
@@ -408,26 +1033,143 @@ The output feeds back to affect future behaviour — this feedback is what gives
 | 1 | 1 | **Toggle** |
 - Fixes SR's invalid case: when J=K=1 it **toggles** instead of being undefined — this makes JK "more versatile" than SR.
 - **Race-around condition**: if J=K=1 **and** the clock stays HIGH for too long, the output keeps toggling uncontrollably. Fixed by the **Master-Slave** JK design (see the Group B future topic) or by keeping the clock pulse very short.
+- **Characteristic equation:** Q(next) = JQ' + K'Q.
+- GfG names it "Jubilee-Kilby"; it is usually said to be named after **Jack Kilby** (verify).
 
 ### D Flip-Flop and T Flip-Flop
-- **D (Data/Delay)**: output simply follows the input D at the clock edge — `Q(next) = D`. Prevents the SR-style invalid state by using one input only.
-- **T (Toggle)**: `T=0` → no change; `T=1` → toggles output every clock edge, so its output frequency is **half** the clock frequency (this is exactly how a binary counter bit works).
+- **D (Data/Delay)**: output simply follows the input D at the clock edge — `Q(next) = D`. Prevents the SR-style invalid state by using one input only. → Answer to "in which flip-flop the present input becomes the next output?" = **D flip-flop**.
+- **T (Toggle)**: `T=0` → no change; `T=1` → toggles output every clock edge, so its output frequency is **half** the clock frequency (this is exactly how a binary counter bit works). Q(next) = T ⊕ Q.
+- Making D from JK: J = D, K = D'. Making T from JK: J = K = T.
+
+#### Excitation tables (needed for counter design)
+| Q → Q(next) | S R | J K | D | T |
+|---|---|---|---|---|
+| 0 → 0 | 0 x | 0 x | 0 | 0 |
+| 0 → 1 | 1 0 | 1 x | 1 | 1 |
+| 1 → 0 | 0 1 | x 1 | 0 | 1 |
+| 1 → 1 | x 0 | x 0 | 1 | 0 |
 
 ### Counters
 - A **counter** is a sequential circuit that counts clock pulses, moving through a defined sequence of states.
+
 | Type | Clocking | Speed | Note |
 |---|---|---|---|
 | **Asynchronous (Ripple)** | Only the **first** flip-flop gets the clock; each next one is triggered by the previous one's output | Slower — delay adds up ("ripples") through the chain | Simpler to build |
 | **Synchronous** | **Every** flip-flop shares the **same** clock signal | Faster — no cumulative delay | More control logic needed |
+
 - **Number of flip-flops needed** for `n` states: at least `⌈log₂ n⌉`.
+- **MOD-N counter** has N states; n flip-flops give at most 2ⁿ states (MOD-2ⁿ).
+- **Frequency division:** each flip-flop divides frequency by 2; n flip-flops → f_out = f_clk / 2ⁿ. A MOD-N counter divides by N.
 - **Decade (MOD-10) counter**: counts 0–9 then resets; a NAND-gate feedback from the outputs representing "10" (1010) forces a clear back to 0000.
 - **Combinational vs sequential circuits** difference is the standard exam short-answer: combinational has no memory/feedback and reacts only to present inputs; sequential has memory (via flip-flops) and its output depends on present input **and** past state.
 
+#### 3-bit asynchronous up ripple counter (NTRCA)
+1. Use 3 JK (or T) flip-flops with J = K = 1 (toggle mode).
+2. Clock goes only to FF0. Q0 drives the clock of FF1, Q1 drives FF2 (negative-edge triggered).
+3. FF0 toggles every pulse, FF1 every 2 pulses, FF2 every 4 pulses → count 000 → 001 → … → 111 → 000 (MOD-8).
+
+| Pulse | Q2 Q1 Q0 |
+|---|---|
+| 0 | 000 |
+| 1 | 001 |
+| 2 | 010 |
+| 3 | 011 |
+| 4 | 100 |
+| 5 | 101 |
+| 6 | 110 |
+| 7 | 111 |
+| 8 | 000 |
+
+```mermaid
+flowchart LR
+    CLK["Clock"] --> F0["FF0 (J=K=1)"]
+    F0 -->|"Q0"| F1["FF1 (J=K=1)"]
+    F1 -->|"Q1"| F2["FF2 (J=K=1)"]
+```
+
+#### MOD-6 and MOD-10 ripple counters
+- **MOD-6:** 3 flip-flops (2³ = 8 ≥ 6). Count 000 → 101; at **110** a 2-input NAND of Q2 and Q1 goes LOW and drives all CLR inputs → back to 000.
+- **MOD-10 (decade):** 4 flip-flops. Count 0000 → 1001; at **1010** a NAND of **Q3 and Q1** clears all flip-flops → 0000. Outputs show 0–9 (BCD counter).
+
+```mermaid
+flowchart LR
+    CLK["Clock"] --> A0["FF0"]
+    A0 -->|"Q0"| A1["FF1"]
+    A1 -->|"Q1"| A2["FF2"]
+    A2 -->|"Q2"| A3["FF3"]
+    A1 -->|"Q1"| N["NAND"]
+    A3 -->|"Q3"| N
+    N -->|"CLR to all FFs"| A0
+```
+
+#### Ring counter and Johnson counter
+- **4-bit ring counter:** 4 D flip-flops in a loop (Q3 → D0), common clock. Preset to 1000. Sequence 1000 → 0100 → 0010 → 0001 → 1000. **n flip-flops → n states** (MOD-4 here). Used for sequencing/one-hot control.
+- **Johnson (twisted-ring) counter:** Q3' fed back to D0 → **2n states** (4 FFs → 8 states).
+
+#### Frequency divider with T flip-flops (Titas Gas)
+- 100 MHz clock → T flip-flop (T = 1) → **50 MHz** → second T flip-flop (T = 1) → **25 MHz**.
+
+```
+100 MHz : |‾|_|‾|_|‾|_|‾|_|‾|_|‾|_|‾|_|‾|_
+ 50 MHz : |‾‾‾|___|‾‾‾|___|‾‾‾|___|‾‾‾|___
+ 25 MHz : |‾‾‾‾‾‾‾|_______|‾‾‾‾‾‾‾|_______
+```
+
+### Worked numeric examples
+**Example 1 — counting range from frequency (Janata Bank)**
+256 kHz clock, last flip-flop gives 2 kHz → division = 256/2 = 128 = 2⁷ → **7 flip-flops**, counting range **0 to 127**.
+
+**Example 2 — FSM flip-flops (PetroBangla)**
+Clock period 10 s. RED 100 s = 10 states, YELLOW 40 s = 4 states, GREEN 80 s = 8 states → total **22 states** → ⌈log₂ 22⌉ = **5 flip-flops** (2⁴ = 16 < 22 ≤ 32).
+
+**Example 3 — flip-flops for MOD-N**
+MOD-12 → ⌈log₂ 12⌉ = 4; MOD-60 (seconds counter) → 6; MOD-100 → 7.
+
 ### Finite State Machine (FSM) — brief
 - An **FSM** is a sequential system that only ever exists in one of a fixed number of **states**, moving between them based on inputs, and built from flip-flops (state memory) plus combinational logic (next-state and output logic).
-- Classic example: a traffic light cycling **RED → GREEN → YELLOW → RED**, where each state lasts a fixed time before the FSM moves to the next state — this is really just a **counter/sequencer** with special-purpose states instead of plain binary counting.
+- Classic example: a traffic light cycling between **RED, YELLOW and GREEN**, where each state lasts a fixed time before the FSM moves to the next state — this is really just a **counter/sequencer** with special-purpose states instead of plain binary counting.
+- **Moore machine:** output depends only on the state. **Mealy machine:** output depends on state + input (not from GfG).
 
-*Source (GfG): JK Flip Flop and SR Flip Flop, Latches in Digital Logic, Counters in Digital Logic — https://www.geeksforgeeks.org/digital-logic/jk-flip-flop-and-sr-flip-flop/ , https://www.geeksforgeeks.org/digital-logic/latches-in-digital-logic/ , https://www.geeksforgeeks.org/digital-logic/counters-in-digital-logic/. The FSM/traffic-light framing is a standard textbook example (not from GfG in these exact pages).*
+### Clock choice and cost (SGFL)
+- Clock sources: **crystal oscillator** (very accurate, more expensive), **RC oscillator / 555 timer** (cheapest, less accurate), **PLL** (multiplies a reference). For lowest cost where precision is not critical, use an **RC or 555-based clock**; for timekeeping accuracy, a low-cost 32.768 kHz watch crystal (not from GfG — engineering practice).
+
+### Advantages and disadvantages of flip-flops (GfG)
+| Advantages | Disadvantages |
+|---|---|
+| Stores binary data (memory) | Race-around in JK |
+| Edge-triggering reduces timing problems | Complex timing analysis |
+| Synchronises circuits | Propagation delay |
+| Building block of registers, counters, memory | More power and chip area |
+
+### Common exam traps & quick MCQ facts
+- Flip-flop stores **1 bit**; it is the basic memory element (1-bit storage circuit).
+- D flip-flop: next output = present input.
+- T flip-flop with T = 1 divides frequency by 2.
+- SR: S = R = 1 not allowed; JK: J = K = 1 toggles.
+- Latch = level-triggered; flip-flop = edge-triggered.
+- Ripple counter = asynchronous (slower); synchronous counter = common clock (faster).
+- Flip-flops for N states = ⌈log₂ N⌉.
+- n FFs: binary counter 2ⁿ states, ring counter n states, Johnson counter 2n states.
+- Decade counter resets at 1010 using NAND(Q3, Q1).
+- Race-around is removed by the **master-slave** JK flip-flop.
+- JK characteristic equation: Q⁺ = JQ' + K'Q; D: Q⁺ = D; T: Q⁺ = T ⊕ Q.
+
+### How to answer the previous questions
+- **"Present input = next output"** → D flip-flop. **"Basic memory element" / "1-bit storage circuit"** → flip-flop. **"Data stored by a flip-flop"** → 1 bit.
+- **"256 kHz → 2 kHz counting range"** → Example 1 (0–127).
+- **"Output of a given circuit"** → identify the latch/flip-flop and read the truth table.
+- **"Latch vs flip-flop (with figure) / D latch vs D flip-flop / register vs latch"** → the three comparison tables + timing sketch.
+- **"RS flip-flop truth table and features"** → SR tables + characteristic equation + features.
+- **"What is a flip-flop?"** → bistable 1-bit memory, edge-triggered.
+- **"4-bit ring counter"** → ring-counter bullet.
+- **"100 MHz → 50/25 MHz with T flip-flops"** → frequency-divider section.
+- **"Cheapest clock"** → clock-choice section.
+- **"MOD-6 block diagram / MOD-10 ripple counter / 3-bit ripple counter"** → counter sections and diagrams.
+- **"What is synchronous; why synchronise"** → synchronous vs asynchronous bullets.
+- **"Combinational vs sequential (with diagram)"** → comparison table + mermaid.
+- **"Traffic-light FSM flip-flops"** → Example 2 (5 flip-flops).
+
+*Source (GfG): JK Flip Flop and SR Flip Flop, Latches in Digital Logic, Counters in Digital Logic — https://www.geeksforgeeks.org/digital-logic/jk-flip-flop-and-sr-flip-flop/ , https://www.geeksforgeeks.org/digital-logic/latches-in-digital-logic/ , https://www.geeksforgeeks.org/digital-logic/counters-in-digital-logic/. The FSM/traffic-light framing, ring/Johnson counter and excitation tables are standard textbook material (not from GfG in these exact pages).*
 
 **Previous MCQ questions:**
 - **In which flip flop the present input will be the next output?** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*
