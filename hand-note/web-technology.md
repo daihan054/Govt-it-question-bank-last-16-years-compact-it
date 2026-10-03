@@ -825,6 +825,28 @@ The DOM is the shared target both plain JavaScript and jQuery ultimately update 
 
 A **Web Service** lets two applications talk to each other over a network; an **API** (Application Programming Interface) is the defined set of rules for how they may do so.
 
+**Real-life analogy:** An API is like a waiter in a restaurant. You (the client) do not walk into the kitchen (the server). You give your order to the waiter, the waiter takes it to the kitchen, and brings the food back. The menu is the list of allowed requests.
+
+### What is an API? (very simple)
+
+- **API = Application Programming Interface.** A set of rules that lets one piece of software ask another piece of software for data or a service.
+- The caller does **not** need to know how the other side is built inside (hidden implementation).
+- Examples: a weather app asking a weather server for today's temperature; a shop website asking a payment gateway (bKash, Stripe) to charge a card; "Login with Google".
+- A **Web API** is an API reached over the network (usually HTTP).
+
+```
+GET  https://api.example.com/users/42     -> retrieve user 42's data
+POST https://api.example.com/users          -> create a new user
+```
+
+### How a web service call works (steps)
+
+1. Client builds a request (URL + method + optional data).
+2. The request travels over the network (usually HTTP/HTTPS).
+3. The server (web service) reads the request and does the work (database query, calculation).
+4. The server sends a response (data + a status code such as 200).
+5. The client reads the response and shows it to the user.
+
 ### REST vs SOAP
 
 ```
@@ -844,22 +866,107 @@ SOAP (Simple Object Access Protocol)
 | Point | REST | SOAP |
 |---|---|---|
 | Type | Architectural style | Strict protocol |
-| Data format | JSON (usually), or XML | XML only |
-| Speed/weight | Lightweight, fast | Heavier, slower |
+| Data format | JSON (usually), or XML, HTML, plain text | XML only |
+| Speed/weight | Lightweight, fast | Heavier, slower (XML parsing) |
 | Learning curve | Simple | Steep |
+| Security | HTTPS (plus tokens such as OAuth/JWT) | Built-in WS-Security |
+| Transport | HTTP only | HTTP, HTTPS, SMTP, TCP |
+| Contract | Optional (OpenAPI) | WSDL (mandatory contract) |
+| Transactions | Not built in | Supported (ACID-like) |
+| Caching | Cacheable (GET) | Not cacheable normally |
+| Best for | Web and mobile apps | Enterprise, banking, payment gateways, ERP/CRM |
 | Used by | Twitter, GitHub, Stripe APIs | Legacy enterprise/banking systems |
 
-### What an API is, with an example
+### REST in detail
 
+**REST** means Representational State Transfer. A REST API that follows the rules is called **RESTful**.
+
+**Six REST constraints / features (exam favourite):**
+
+| Constraint | Meaning |
+|---|---|
+| Client-Server | Client and server are separate; each can change independently |
+| Stateless | Every request carries all information needed; server keeps no client state |
+| Cacheable | Responses can be cached to reduce server load |
+| Uniform interface | Consistent URLs, HTTP methods and status codes |
+| Layered system | Proxies, load balancers and gateways can sit between client and server |
+| Code on demand (optional) | Server may send executable code (e.g. JavaScript) |
+
+**Two prime advantages of RESTful API** (a previous question): (1) **Stateless and scalable** - any server can serve any request, so it is easy to add servers; (2) **Lightweight and uses standard HTTP/JSON** - fast, simple, any client can call it, and responses are cacheable.
+
+**HTTP methods mapped to CRUD:**
+
+| Method | CRUD | Purpose | Idempotent? | Safe? | Typical success code |
+|---|---|---|---|---|---|
+| GET | Read | Retrieve a resource | Yes | Yes | 200 OK |
+| POST | Create | Create a new resource | No | No | 201 Created |
+| PUT | Update | Replace the whole resource | Yes | No | 200 OK |
+| PATCH | Update | Change only some fields | No (usually) | No | 200 OK |
+| DELETE | Delete | Remove a resource | Yes | No | 200 OK / 204 No Content |
+
+- **Idempotent** = calling it many times gives the same result as calling it once.
+- **PUT vs PATCH:** PUT replaces the entire resource; PATCH updates only the given fields.
+
+**A tiny REST server (Node.js + Express):**
+
+```javascript
+const express = require('express');
+const app = express();
+app.use(express.json());                 // parse JSON request bodies
+
+app.get('/users', (req, res) => {        // READ
+    res.json({ message: 'Returning list of users' });
+});
+app.post('/users', (req, res) => {       // CREATE
+    res.json({ message: 'User created', user: req.body });
+});
+app.put('/users/:id', (req, res) => {    // UPDATE
+    res.json({ message: `User ${req.params.id} updated` });
+});
+app.delete('/users/:id', (req, res) => { // DELETE
+    res.json({ message: `User ${req.params.id} deleted` });
+});
+app.listen(3000);
 ```
-API = a defined set of rules letting one piece of software request a
-      service or data from another, without needing to know its
-      internal implementation.
+
+- Line 2-3: create the app and tell it to understand JSON bodies.
+- Each `app.<method>` ties an HTTP method + URL to a function.
+- `:id` is a URL parameter, e.g. `/users/42` gives `req.params.id = "42"`.
+
+**REST limitations:** each request must carry full information (bigger requests); not suitable for true real-time push (use WebSockets); over-fetching/under-fetching of data (GraphQL solves this); no strict standard, so APIs differ; versioning is hard.
+
+### SOAP in detail
+
+**SOAP** is an XML-based messaging protocol for exchanging structured information. It is platform- and language-independent.
+
+**SOAP message structure (4 parts):**
+
+| Part | Purpose | Required? |
+|---|---|---|
+| Envelope | Root element; marks the XML as a SOAP message | Yes |
+| Header | Authentication, security, routing data | Optional |
+| Body | The actual request or response data | Yes |
+| Fault | Error information if processing failed | Optional |
+
+```xml
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+    <soap:Body>
+       <GetCustomerDetails>
+          <CustomerID>1001</CustomerID>
+       </GetCustomerDetails>
+    </soap:Body>
+</soap:Envelope>
 ```
-```
-GET  https://api.example.com/users/42     -> retrieve user 42's data
-POST https://api.example.com/users          -> create a new user
-```
+
+- This request asks the service for the details of customer 1001. The response returns an Envelope/Body with the customer's name and email.
+
+**WSDL (Web Services Description Language):** an XML document that works as a **contract**. It states the service name, the operations, the input/output message formats, the protocol and the endpoint URL. (Related terms: **UDDI** = directory to find services.)
+
+**SOAP architecture:** SOAP client -> SOAP message -> transport (HTTP) -> SOAP server/web service -> SOAP response.
+
+**SOAP advantages:** built-in security (WS-Security), reliable messaging, transactions, formal contract (WSDL), works over many transports.
+**SOAP disadvantages:** XML is verbose and heavy, slower parsing, complex to build and debug, poor for mobile/light apps.
+**Applications:** banking and finance, payment gateways, ERP, CRM.
 
 ### JSON vs XML
 
@@ -874,6 +981,21 @@ XML (eXtensible Markup Language)    : tag-based, more verbose
      legacy compatibility (SOAP) is needed
 ```
 
+| Aspect | JSON | XML |
+|---|---|---|
+| Full name | JavaScript Object Notation | Extensible Markup Language |
+| Syntax | Key-value pairs | Custom tags |
+| Verbosity | Concise (no closing tags) | Verbose |
+| Parsing | Faster | Slower |
+| Arrays | Native | Repeated elements |
+| Namespaces / schema | Not supported | Supported (XSD) |
+| Comments | Not official | Supported `<!-- -->` |
+| Common use | REST APIs, web/mobile | SOAP, config files, enterprise |
+| Derived from | JavaScript object syntax | SGML |
+
+- JSON data types: string, number, object `{}`, array `[]`, boolean, null.
+- "Which is the lightweight / modern message exchange format?" -> **JSON**.
+
 ### Why REST's advantages matter
 
 ```
@@ -886,14 +1008,48 @@ Uses standard HTTP  : any HTTP client (a browser, curl, any language's
 
 ```mermaid
 flowchart LR
-    C[Client] -->|"GET /users/42"| R[REST API]
-    R -->|JSON response| C
-    C2[Client] -->|XML SOAP envelope| S[SOAP Service]
-    S -->|XML SOAP envelope| C2
+    C["Client"] -->|"GET /users/42"| R["REST API"]
+    R -->|"JSON response"| C
+    C2["Client"] -->|"XML SOAP envelope"| S["SOAP Service"]
+    S -->|"XML SOAP envelope"| C2
 ```
 REST speaks the web's own native language (plain HTTP + JSON); SOAP wraps everything in a formal XML envelope, trading simplicity for stricter, more formal guarantees.
 
-*Source (GfG): REST API vs SOAP API — https://www.geeksforgeeks.org/websites-apps/difference-between-rest-api-and-soap-api/*
+### Web Application Firewall (WAF) - the first MCQ
+
+- A **WAF** sits between the client and the web server, **inspects HTTP traffic** and blocks attacks such as **SQL injection** and **XSS**.
+- It works at the application layer (Layer 7). A normal network firewall only looks at IP/port.
+- So the answer to "inspect data from the client to the web server and block SQL injection" is **Web Application Firewall**.
+
+### Common exam traps & quick MCQ facts
+
+- REST = architectural style; SOAP = protocol. (Classic trap.)
+- SOAP uses **XML only**; REST can use JSON, XML, HTML, text.
+- Lightweight message format = **JSON**.
+- REST is **stateless**; each request is independent.
+- WSDL = Web Services Description Language (describes SOAP services).
+- SOAP message = Envelope + Header (optional) + Body + Fault (optional).
+- GET = read, POST = create, PUT = replace/update, DELETE = remove, PATCH = partial update.
+- POST is **not** idempotent; GET, PUT, DELETE are.
+- 201 Created is the usual response to a successful POST.
+- "False statement about REST API": REST is **not** a protocol, **not** XML-only and is **not** stateful.
+- JSON has no official comments; XML has namespaces.
+- Banks and legacy enterprise systems prefer SOAP for built-in security/transactions.
+- Inspecting traffic and blocking SQL injection = WAF.
+
+### How to answer the previous questions
+
+- **What is API? / What is an API? / Explain with example:** one-line definition (rules for software to talk to software, hides internals), the waiter analogy, and the example `GET /users/42` or a weather/payment API.
+- **What are SOAP and RESTful APIs? Discuss differences (architecture, format, usage):** define both in 1-2 lines, then give the comparison table: architecture (style vs protocol), format (JSON/XML vs XML only), usage (web/mobile vs enterprise/banking), plus speed and security.
+- **One main difference in how they exchange data:** REST sends lightweight JSON (or other formats) over plain HTTP; SOAP sends XML wrapped in an Envelope.
+- **Difference between REST API and SOAP API:** use the table; write at least 5 rows.
+- **Two prime advantages of RESTful API:** stateless/scalable and lightweight/cacheable using standard HTTP (also simple and flexible formats).
+- **What is SOAP?** XML-based messaging protocol with Envelope/Header/Body/Fault, described by WSDL, strong security and transaction support.
+- **Which statement about REST API is false?** pick the option claiming REST is a protocol, stateful, XML-only or needs WSDL.
+- **Lightweight / modern message exchange format?** JSON.
+- **Inspecting client data, blocking SQL injection?** Web Application Firewall (WAF).
+
+*Source (GfG): REST API vs SOAP API, REST API Introduction, Basics of SOAP, Difference Between JSON and XML — https://www.geeksforgeeks.org/websites-apps/difference-between-rest-api-and-soap-api/, https://www.geeksforgeeks.org/node-js/rest-api-introduction/, https://www.geeksforgeeks.org/computer-networks/basics-of-soap-simple-object-access-protocol/, https://www.geeksforgeeks.org/html/difference-between-json-and-xml/. WAF paragraph: not from GfG.*
 
 **Previous MCQ questions:**
 - **Between a client and a web server, which of the following used for inspecting the data that is sent from the client to the web server and blocking attacks such as SQL injection?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 100 (ET: N/A)]*
@@ -916,7 +1072,24 @@ REST speaks the web's own native language (plain HTTP + JSON); SOAP wraps everyt
 
 ## HTTP Protocol, Cookies & Sessions (5, 10)
 
-**HTTP (HyperText Transfer Protocol)** is the protocol browsers and servers use to exchange web pages and data.
+**HTTP (HyperText Transfer Protocol)** is the application-layer protocol browsers and servers use to exchange web pages and data. It is a **request-response** protocol: the client asks, the server answers.
+
+**Analogy:** HTTP is like a postal letter exchange. You write a request, the post office delivers it, the shop replies with a letter. The shop does not remember you between letters (stateless).
+
+### Basic HTTP request and response
+
+```
+Request:                               Response:
+GET /index.html HTTP/1.1               HTTP/1.1 200 OK
+Host: www.example.com                  Content-Type: text/html
+User-Agent: Chrome                     Content-Length: 1234
+                                       (blank line)
+                                       <html> ... </html>
+```
+
+- Request = request line (method, path, version) + headers + optional body.
+- Response = status line (version, code, reason) + headers + body.
+- Default port: **HTTP 80**, **HTTPS 443**.
 
 ### GET vs POST
 
@@ -927,6 +1100,34 @@ POST    : sends data in the request BODY, not visible in the URL; no
         practical size limit; NOT cached by default; used to CREATE/
         SUBMIT (e.g. a login form, a file upload)
 ```
+
+| Feature | GET | POST |
+|---|---|---|
+| Main use | Retrieve data | Send/submit data to create or change a resource |
+| Where data goes | URL query string `?name=Rahim&city=Dhaka` | Request body |
+| Visible in URL? | Yes | No |
+| Security | Lower (data in URL, logs, history) | Higher (but still needs HTTPS) |
+| Data size | Small (URL length limit) | Large, files allowed |
+| Data type | ASCII only | Any (text, binary) |
+| Bookmark / history | Yes | No |
+| Cached | Yes | Not by default |
+| Idempotent | Yes | No |
+| Encoding | application/x-www-form-urlencoded | urlencoded or multipart/form-data |
+| Speed | Slightly faster | Slightly slower |
+
+**When to use which (with example):**
+- Use **GET** for searching, filtering, viewing a page: `search?q=cloud`. It is safe to repeat and to bookmark.
+- Use **POST** for login, registration, payment, file upload: the password must **never** appear in the URL.
+
+```html
+<form action="login.php" method="POST">
+    Username: <input type="text" name="username">
+    Password: <input type="password" name="pass">
+    <input type="submit" value="Login">
+</form>
+```
+
+Other methods: **PUT** (replace), **DELETE** (remove), **HEAD** (headers only), **OPTIONS** (what is allowed), **PATCH** (partial update).
 
 ### HTTP status codes
 
@@ -940,15 +1141,26 @@ POST    : sends data in the request BODY, not visible in the URL; no
                             Unavailable
 ```
 
-| Code | Meaning |
-|---|---|
-| 200 | OK — request succeeded |
-| 403 | Forbidden — server understood, but refuses to allow it |
-| 404 | Not Found — the resource doesn't exist |
-| 500 | Internal Server Error — something broke on the server |
-| 503 | Service Unavailable — server temporarily can't handle the request (overloaded/down for maintenance) |
+| Code | Standard text phrase | Meaning |
+|---|---|---|
+| 200 | OK | Request succeeded |
+| 201 | Created | New resource created (after POST) |
+| 301 | Moved Permanently | Resource has a new permanent URL |
+| 302 | Found | Temporary redirect |
+| 304 | Not Modified | Use the cached copy |
+| 400 | Bad Request | Malformed request |
+| 401 | Unauthorized | Authentication needed/failed |
+| 403 | Forbidden | Server understood, but refuses to allow it |
+| 404 | Not Found | The resource doesn't exist |
+| 500 | Internal Server Error | Something broke on the server |
+| 502 | Bad Gateway | Bad reply from an upstream server |
+| 503 | Service Unavailable | Server temporarily can't handle the request (overloaded/maintenance) |
+
+- Memory trick: **4xx = your fault (client)**, **5xx = our fault (server)**.
 
 ### How a URL turns into a page — the steps
+
+A **URL (Uniform Resource Locator)** is the full address of a resource: `scheme://host:port/path?query#fragment`, e.g. `https://www.example.com:443/news/index.html?id=5#top`.
 
 ```
 1. DNS lookup    : the browser resolves the domain name to an IP address
@@ -961,6 +1173,9 @@ POST    : sends data in the request BODY, not visible in the URL; no
 5. Rendering               : the browser parses and displays the page
 ```
 
+- With HTTPS there is an extra **TLS handshake** after the TCP connection.
+- Rendering: the browser builds the DOM from HTML, the CSSOM from CSS, runs JavaScript, then paints.
+
 ### HTTP vs HTTPS
 
 ```
@@ -968,6 +1183,19 @@ HTTP   : plain text — anyone intercepting the traffic can read it
 HTTPS   : HTTP + TLS/SSL ENCRYPTION — data is scrambled in transit, so it
         cannot be read even if intercepted
 ```
+
+| Feature | HTTP | HTTPS |
+|---|---|---|
+| Full form | HyperText Transfer Protocol | HyperText Transfer Protocol Secure |
+| Security | Plain text, easily intercepted | Encrypted with TLS/SSL |
+| Port | 80 | 443 |
+| Certificate | Not needed | SSL/TLS certificate needed |
+| Browser sign | "Not Secure" label | Padlock icon |
+| Protects against | Nothing | Eavesdropping, tampering, man-in-the-middle |
+| Use | Public, non-sensitive info | Logins, payments, personal data |
+| SEO | Ranked lower | Ranking boost |
+
+- HTTPS drawbacks: certificate cost, small encryption overhead, some caching difficulty.
 
 ### Stateless vs Stateful
 
@@ -977,6 +1205,15 @@ HTTP itself is STATELESS : each request is independent; the server
 Cookies and sessions exist PRECISELY to add state on top of a
      stateless protocol
 ```
+
+| Point | Stateless protocol | Stateful protocol |
+|---|---|---|
+| Server memory | Does not remember past requests | Remembers client state/history |
+| Each request | Self-contained | Depends on earlier ones |
+| Scalability | Easy (any server can answer) | Harder (must keep session on one server) |
+| Examples | HTTP, DNS, UDP | FTP, Telnet, TCP (connection state), SMTP session |
+
+**HTTP is stateless.**
 
 ### Cookies vs Sessions
 
@@ -991,18 +1228,76 @@ Session    : data stored on the SERVER, linked to the client only by a
 |---|---|---|
 | Stored where | Client (browser) | Server |
 | Security | Less secure (client can view/edit it) | More secure |
-| Lifetime | Can persist after the browser closes | Usually ends when the browser closes |
-| Typical use | Remembering preferences, "remember me" | Login state, shopping cart |
+| Size limit | About 4 KB per cookie | Large (server memory/database) |
+| Lifetime | Can persist after the browser closes (expiry date) | Ends at timeout, logout or browser close |
+| Speed/load | Reduces server load | Uses server memory |
+| Client script access | Yes (unless HttpOnly) | No |
+| Typical use | Remembering preferences, "remember me", tracking | Login state, shopping cart |
+
+**What is a cookie? Its purpose:** a small text file (key-value) the website asks the browser to store. Purposes: (1) **session management** (login, cart), (2) **personalisation** (language, theme), (3) **tracking** (analytics, ads).
+
+**Cookie security flags:** `HttpOnly` (JavaScript cannot read it, stops XSS theft), `Secure` (sent only over HTTPS), `SameSite` (limits cross-site sending, helps against CSRF), `Expires/Max-Age` (when it dies).
 
 ```mermaid
 flowchart LR
-    B[Browser] -->|1 DNS lookup| D[DNS Server]
-    B -->|2 TCP connect + 3 HTTP GET| S[Web Server]
-    S -->|4 HTTP response| B
+    B["Browser"] -->|"1 DNS lookup"| D["DNS Server"]
+    B -->|"2 TCP connect + 3 HTTP GET"| S["Web Server"]
+    S -->|"4 HTTP response"| B
 ```
 Every single page load repeats this same four-step dance — DNS, connect, request, response — even though the browser hides all of it behind one address bar.
 
-*Source (GfG): What are HTTP Status Codes?, HTTP Cookies — https://www.geeksforgeeks.org/computer-networks/what-are-http-status-codes/, https://www.geeksforgeeks.org/http-cookies/*
+```mermaid
+sequenceDiagram
+    participant B as "Browser"
+    participant S as "Server"
+    B->>S: "Login (username + password)"
+    S-->>B: "Set-Cookie: sessionid=abc123"
+    B->>S: "Next request + Cookie: sessionid=abc123"
+    S-->>B: "Page for the logged-in user"
+```
+The server keeps the real data (session); the browser only keeps the small ID (cookie).
+
+### Related client-side storage
+
+| Storage | Size | Sent to server? | Lifetime |
+|---|---|---|---|
+| Cookie | ~4 KB | Yes, every request | Until expiry |
+| localStorage | ~5 MB | No | Until deleted |
+| sessionStorage | ~5 MB | No | Until the tab closes |
+
+(Sizes are typical browser values; "browser stores some data in the computer" MCQs = **cookies** (also "cache").) A **browser plug-in / extension / add-on** is a program automatically loaded as part of the browser.
+
+### Common exam traps & quick MCQ facts
+
+- HTTP default port 80; HTTPS 443.
+- HTTP is **stateless**; cookies/sessions add state.
+- 200 OK, 403 Forbidden, 404 Not Found, **500 Internal Server Error**, 503 Service Unavailable.
+- 4xx = client error, 5xx = server error, 3xx = redirection, 2xx = success.
+- GET data is in the URL; POST data is in the body.
+- GET can be bookmarked and cached; POST cannot (by default).
+- Cookie = client side; session = server side.
+- Cookie limit about 4 KB; cookie can outlive the browser; session usually ends when the browser closes.
+- Session ID is normally stored in a cookie.
+- HTTPS = HTTP + TLS/SSL (SSL is the older name).
+- "Small piece of data stored on user's computer by the web browser" = **cookie**.
+- Program loaded automatically as part of the browser = **plug-in / add-on**.
+- URL steps start with **DNS lookup**.
+- HTTP/1.1 reuses the TCP connection (persistent connection).
+
+### How to answer the previous questions
+
+- **What does HTTP Status Code 500 indicate? / Meaning of 200, 403, 503 with exact phrase:** use the status table: 200 "OK", 403 "Forbidden", 503 "Service Unavailable", 500 "Internal Server Error".
+- **Two differences between GET and POST / when to use which with example:** pick two or more rows (URL vs body, size, security, bookmark) and give the search (GET) vs login (POST) example.
+- **What is a cookie? Its purpose?** definition + three purposes + one flag example.
+- **Difference between HTTP and HTTPS:** TLS encryption, port 80 vs 443, certificate, padlock. Mention HTTPS protects from eavesdropping.
+- **URL and steps before the page is shown:** define URL parts; list DNS, TCP connect (TLS), HTTP request, response, rendering.
+- **Stateless vs stateful; which is HTTP:** use the table; HTTP is stateless; cookies/sessions fix this.
+- **Difference between HTTP session and cookie:** use the cookie vs session table.
+- **"Small piece of data stored by browser" / "browser stores some data":** cookie.
+- **Programs loaded automatically as part of the browser:** plug-in.
+- **True statement about cookies:** choose the option saying they are small text files stored on the client and sent with each request.
+
+*Source (GfG): What are HTTP Status Codes?, HTTP Cookies, Difference Between Session and Cookies, GET vs POST, HTTP vs HTTPS — https://www.geeksforgeeks.org/computer-networks/what-are-http-status-codes/, https://www.geeksforgeeks.org/http-cookies/, https://www.geeksforgeeks.org/difference-between-session-and-cookies/, https://www.geeksforgeeks.org/php/difference-between-http-get-and-post-methods/, https://www.geeksforgeeks.org/computer-networks/difference-between-http-and-https-2/. Cookie flags, 5xx extra codes, stateless/stateful examples, storage sizes: not from GfG.*
 
 **Previous MCQ questions:**
 - **What does HTTP Status Code 500 indicate?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xx (ET: DU)]*
@@ -1027,6 +1322,12 @@ Every single page load repeats this same four-step dance — DNS, connect, reque
 
 **PHP (PHP: Hypertext Preprocessor)** is a widely used, open-source, **server-side** scripting language built specifically for web development, and can be embedded directly inside HTML.
 
+- Originally "Personal Home Page"; now a recursive name "PHP: Hypertext Preprocessor".
+- Runs on the **server**; the browser receives only the generated HTML (never the PHP code).
+- Cross-platform (Windows, Linux, macOS), loosely/dynamically typed, simple syntax.
+- Powers WordPress (a large share of websites). Latest major line is PHP 8.x.
+- Easy local setup with packages like XAMPP / WAMP / MAMP (Apache + MySQL + PHP).
+
 ### Client-side vs Server-side scripting
 
 ```
@@ -1045,6 +1346,24 @@ Advantages of server-side scripting: direct, secure DATABASE access;
     behaviour regardless of the user's browser
 ```
 
+More advantages of server-side over client-side scripting (written-question answer):
+1. Direct and secure **database/file access**.
+2. **Security**: source code and business rules stay hidden; validation cannot be bypassed.
+3. **Browser independence**: output is plain HTML, so it works on any browser/device.
+4. Can **generate dynamic pages** per user (personalised content).
+5. Central control: one update on the server updates all users.
+6. Reduces the load on weak client devices (heavy work is done on the server).
+
+Disadvantages: every action needs a server round trip (slower interaction), the server carries more load.
+
+### How PHP works (steps)
+
+1. User requests `page.php` in the browser.
+2. Web server (Apache/Nginx) sees `.php` and hands the file to the PHP engine.
+3. The PHP engine runs the code, may talk to a database.
+4. PHP produces **pure HTML** output.
+5. The server sends that HTML to the browser. The browser never sees PHP.
+
 ### PHP basics
 
 ```php
@@ -1054,6 +1373,12 @@ Advantages of server-side scripting: direct, secure DATABASE access;
     $result = strlen($name);      // strlen() - number of characters
 ?>
 ```
+
+- Line 1: `<?php` opens PHP mode; `?>` closes it.
+- Line 2: `$name` stores a string. No type declaration is needed.
+- Line 3: `echo` prints; the dot joins strings. Output: `Hello, Rahim`.
+- Line 4: `strlen("Rahim")` returns **5**.
+
 ```
 Variable names : must start with a LETTER or underscore (never a digit)
                   -- $1age is INVALID, $_age and $age1 are valid
@@ -1061,6 +1386,64 @@ Concatenation    : the DOT (.) operator joins strings — NOT +, which is
                   arithmetic addition
 Comparison         : != (or the equivalent <>) means "not equal"
 ```
+
+**Variable rules in full:**
+- Always begins with `$`.
+- After `$`: a letter or underscore, then letters, digits, underscores.
+- **Case-sensitive**: `$name` and `$Name` are different. (Function names and keywords are not case-sensitive.)
+- No spaces or special characters like `-`, `@`; cannot use `$this`.
+- Valid: `$name`, `$_age`, `$age1`, `$userName`. Invalid: `$2ndPlace`, `$my-var`, `$my var`, `name` (no `$`).
+
+**Data types:** string, integer, float, boolean, array, object, NULL, resource.
+
+**Variable scope:**
+
+| Scope | Meaning |
+|---|---|
+| Local | Declared inside a function; exists only there |
+| Global | Declared outside; use the `global` keyword inside functions |
+| Static | `static $n = 0;` keeps its value between function calls |
+| Superglobals | Built-in arrays available everywhere: `$_GET`, `$_POST`, `$_SESSION`, `$_COOKIE`, `$_SERVER`, `$_FILES`, `$_REQUEST` |
+
+**Common operators:**
+
+| Operator | Use |
+|---|---|
+| `.` | String concatenation |
+| `+ - * / %` | Arithmetic |
+| `==` / `===` | Equal / identical (value and type) |
+| `!=` or `<>` | Not equal |
+| `!==` | Not identical |
+| `&& \|\| !` | Logical AND, OR, NOT |
+
+**Conditional example ("run only if 1 is not equal to 5"):**
+
+```php
+<?php
+if (1 != 5) {
+    echo "Not equal";
+}
+?>
+```
+Output: `Not equal` (the condition is true).
+
+**Arrays, loops and functions quick view:**
+
+```php
+<?php
+$fruits = array("Mango", "Apple");       // indexed array
+$marks  = ["Rahim" => 80, "Karim" => 75]; // associative array
+foreach ($marks as $n => $m) {
+    echo "$n scored $m<br>";
+}
+function add($a, $b) { return $a + $b; }
+echo add(2, 3);                          // 5
+?>
+```
+
+**Useful string functions:** `strlen()` (length), `strtoupper()`, `strtolower()`, `str_replace()`, `substr()`, `strpos()`, `strrev()`.
+
+**What does `<?php "Hello World" ?>` print?** Nothing. The string is just an expression; with no `echo`/`print`, no output is produced. (Correct: `<?php echo "Hello World"; ?>`.)
 
 ### What PHP can do
 
@@ -1072,12 +1455,56 @@ Create and manage SESSIONS
 Send and read COOKIES
 ```
 
+**Form handling example:**
+
+```html
+<form action="welcome.php" method="POST">
+  Name: <input type="text" name="username">
+  <input type="submit">
+</form>
+```
+```php
+<?php
+// welcome.php
+$user = $_POST['username'];           // data sent by POST
+echo "Welcome, " . htmlspecialchars($user);   // htmlspecialchars stops XSS
+?>
+```
+
+- `$_GET` reads data from the URL; `$_POST` reads data from the request body.
+
+**Sessions in PHP:**
+
+```php
+<?php
+session_start();                    // must be the first thing, before output
+$_SESSION['user'] = "Rahim";        // stored on the server
+echo $_SESSION['user'];
+// session_destroy();               // ends the session
+?>
+```
+
+**Cookie in PHP:** `setcookie("theme", "dark", time() + 3600);` (lives 1 hour); read with `$_COOKIE['theme']`.
+
+### PHP and databases
+
+PHP talks to MySQL with **MySQLi** or **PDO**. Use **prepared statements** to prevent SQL injection.
+
 ### PHP frameworks
 
 ```
 Laravel  : the most popular modern PHP MVC framework — routing, an ORM
           (database layer), templating, all built in
 ```
+
+| Framework | Note |
+|---|---|
+| Laravel | Most popular, MVC, Eloquent ORM, Blade templates |
+| Symfony | Reusable components, enterprise use |
+| CodeIgniter | Lightweight, fast |
+| CakePHP, Yii, Zend/Laminas | Other PHP frameworks |
+
+(Django is Python, Spring is Java, Express is Node.js - **not** PHP.)
 
 | Point | PHP (server-side) | JavaScript (client-side) |
 |---|---|---|
@@ -1086,15 +1513,54 @@ Laravel  : the most popular modern PHP MVC framework — routing, an ORM
 | Source visible to user | No — only the OUTPUT is sent | Yes — the code itself is downloaded |
 | Needs a server round trip | Yes, for every script run | No, for logic already in the browser |
 
+### Why JavaScript is still needed in web development
+
+(Written question: "need of JavaScript in web development".)
+- Makes pages **interactive** (menus, sliders, pop-ups, animations) without reloading.
+- **Client-side form validation** gives instant feedback.
+- Changes the page using the **DOM**.
+- **AJAX**: fetch data from the server in the background.
+- Reduces server load and works with HTML (structure) and CSS (style). PHP cannot do these browser-side jobs.
+- Also used on the server (Node.js) and in frameworks (React, Angular, Vue).
+
 ```mermaid
 flowchart LR
-    B[Browser sends request] --> S[Server runs PHP]
-    S --> D[(Database)]
-    S -->|generated HTML only| B
+    B["Browser sends request"] --> S["Server runs PHP"]
+    S --> D[("Database")]
+    S -->|"generated HTML only"| B
 ```
 The browser never sees the PHP code itself — only the finished HTML that PHP generated, which is exactly why server-side logic stays hidden from the end user.
 
-*Source (GfG): PHP Introduction, What is PHP and Why we use it? — https://www.geeksforgeeks.org/php/php-introduction/, https://www.geeksforgeeks.org/php/what-is-php-and-why-we-use-it/*
+### Common exam traps & quick MCQ facts
+
+- PHP is a **server-side** scripting language, embeddable in HTML.
+- PHP variable starts with `$`; cannot start with a digit (`$1age` invalid).
+- Variables are case-sensitive.
+- Concatenation operator is the **dot (.)**, not `+`.
+- `strlen()` returns the number of characters in a string.
+- "Not equal" is `!=` or `<>`.
+- Laravel is a PHP framework; Django (Python), Spring (Java), Flask (Python), Express (Node) are not.
+- PHP code is saved in `.php` files; opening tag `<?php`.
+- `echo` and `print` output text. A bare string prints nothing.
+- Statements end with a semicolon `;`. Comments: `//`, `#`, `/* */`.
+- `session_start()` must be called before any HTML output.
+- `$_GET` = URL data; `$_POST` = body data.
+- PHP is interpreted (no compile step by the user), open-source.
+
+### How to answer the previous questions
+
+- **Which is not a valid variable name in PHP?** pick the one starting with a digit or without `$` (or with a dash/space).
+- **Web framework built with PHP?** Laravel (also Symfony, CodeIgniter, CakePHP).
+- **Output of `<?php "Hello World" ?>`:** nothing (no echo).
+- **Correct concatenation / adding strings:** the dot `.` operator.
+- **Function returning number of characters:** `strlen()`.
+- **PHP is widely used ___ scripting language:** "open-source, server-side".
+- **Which is not true (PHP):** choose the option claiming PHP is client-side, compiled-only or case-insensitive for variables.
+- **Conditional when "1" is not equal to 5:** `if (1 != 5)` (or `<>`).
+- **Client-side vs server-side advantages (Bangla):** list the 6 advantages above and a short comparison table.
+- **What is PHP? Need of JavaScript:** PHP definition + the JavaScript bullet list above.
+
+*Source (GfG): PHP Introduction, What is PHP and Why we use it?, PHP Tutorial, PHP Variables — https://www.geeksforgeeks.org/php/php-introduction/, https://www.geeksforgeeks.org/php/what-is-php-and-why-we-use-it/, https://www.geeksforgeeks.org/php/php-tutorial/, https://www.geeksforgeeks.org/php/php-variables/. Form/session/cookie code snippets, framework list and JavaScript-need bullets: not from GfG.*
 
 **Previous MCQ questions:**
 - **Which is not a valid variable name in PHP?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*
@@ -1113,7 +1579,20 @@ The browser never sees the PHP code itself — only the finished HTML that PHP g
 
 ## Full Stack Web Development & Web Servers (5, 5)
 
-**Full stack** web development covers everything from the browser-facing front end to the server-side back end and the database, tied together by **web servers** and **application frameworks**.
+**Full stack** web development covers everything from the browser-facing front end to the server-side back end and the database, tied together by **web servers** and **application frameworks**. A **full-stack developer** can build both the UI and the server logic and the database.
+
+### Front end vs back end
+
+| Point | Front end (client side) | Back end (server side) |
+|---|---|---|
+| What it is | What the user sees and clicks | Hidden logic, data, security |
+| Runs on | Browser | Server |
+| Languages | HTML, CSS, JavaScript | PHP, Python, Java, Node.js, C#, Ruby |
+| Frameworks | React, Angular, Vue, Bootstrap, Tailwind | Django, Laravel, Express, Spring Boot |
+| Data | Shows data | Stores/processes data (MySQL, PostgreSQL, MongoDB) |
+| Concerns | UI design, responsiveness, cross-browser | APIs, authentication, database, security |
+
+**Famous stacks:** **LAMP** = Linux + Apache + MySQL + PHP; **MEAN** = MongoDB + Express + Angular + Node.js; **MERN** = MongoDB + Express + React + Node.js; **XAMPP** = cross-platform Apache + MariaDB + PHP + Perl.
 
 ### Three-tier web architecture
 
@@ -1129,6 +1608,10 @@ Data Tier (Back End)                : the DATABASE that stores and
 Browser (Presentation) <--HTTP--> App Server (Logic) <--SQL--> Database (Data)
 ```
 - Why three tiers, not one: each layer can be **scaled independently** — if traffic grows, add more web servers for the Presentation tier without touching the Data tier at all.
+- Other benefits: easier maintenance (change one tier only), better **security** (the client never talks to the database directly), reusability, and parallel team work.
+- Rule: the presentation tier never touches the data tier directly; it always goes through the application tier.
+
+**Drawing hint (written question "draw three tier architecture"):** draw three boxes left to right (Client/Browser -> Application/Web server -> Database server), label each with its tier name and technologies, and put arrows both ways with "HTTP request/response" and "SQL query/result".
 
 ### Web servers vs application servers
 
@@ -1143,6 +1626,34 @@ Apache      : one of the most widely used web servers, open source
 Tomcat        : a Java servlet/application server, often paired with Apache
 ```
 
+**How a web server works:**
+1. User types a URL. 2. DNS gives the IP. 3. Browser opens a TCP (or TLS) connection. 4. Browser sends an HTTP request (GET/POST). 5. Server processes it (may query a database or call an app server). 6. Server returns a status code and files (HTML, CSS, JS, images). 7. Browser renders the page.
+
+**Common web servers:**
+
+| Server | Notes |
+|---|---|
+| Apache HTTP Server | Open source, released 1995-1999 (GfG gives both dates), very widely used, multi-OS, part of LAMP |
+| Nginx | Released 2004, event-driven, fast, reverse proxy and load balancer |
+| Microsoft IIS | Windows server, ASP.NET support |
+| Apache Tomcat | Java Servlets and JSP container |
+| LiteSpeed | Fast, PHP/WordPress friendly |
+| Node.js | JavaScript runtime that can act as a server |
+| Lighttpd | Lightweight |
+
+(**Not web servers:** MySQL, Oracle (databases), Windows 10, Chrome (browser), Cisco mail platform is a *messaging/email system*.)
+
+**Apache vs Nginx:**
+
+| Aspect | Apache | Nginx |
+|---|---|---|
+| Processing model | Multi-threaded/process per request | Event-driven (async) |
+| Static content | Slower | About 2x faster (GfG) |
+| Heavy traffic | Uses more memory | Handles thousands of connections with less memory |
+| Role | Web server | Web server + reverse proxy + load balancer |
+| Configuration | `.htaccess`, more complex | Simpler, no `.htaccess` |
+| Dynamic content | Processes inside the server (modules) | Passes to external processors (e.g. PHP-FPM) |
+
 ### What runs when a browser talks to a server
 
 ```
@@ -1151,6 +1662,8 @@ A Java servlet    : a small program that runs INSIDE the server's
                      same as a Java applet, which would run inside the
                      browser instead
 ```
+- "What is invoked via HTTP on the Web server computer when it responds to a user's browser request?" -> a **servlet** (also CGI/server-side script).
+- Servlet container example: **Tomcat**. The application server is usually installed **on top of / alongside the web server** (e.g. Tomcat behind Apache) on the server side, not on the client.
 
 ### Content management and frameworks
 
@@ -1164,6 +1677,17 @@ Application framework                : e.g. Laravel, Django, Spring —
      so developers don't rebuild the same scaffolding for every project
 ```
 
+**Why use an application framework (written question):**
+1. **Faster development** - ready-made routing, database layer, templates.
+2. **Less code, fewer bugs** - tested components reused.
+3. **Security** - built-in protection (CSRF tokens, input escaping, SQL-injection safety).
+4. **Standard structure (MVC)** - easy teamwork and maintenance.
+5. **Scalability and testing support**, large community.
+6. **Consistency** across projects.
+Drawbacks: learning curve, some performance overhead, less freedom.
+
+**MVC** = Model (data) + View (UI) + Controller (logic linking both).
+
 ### What's needed to access a web-enabled application
 
 ```
@@ -1172,6 +1696,42 @@ NETWORK connectivity to reach the server
 The APPLICATION itself, running on a server, reachable by URL
 Often, AUTHENTICATION credentials to access private data
 ```
+Also: a **DNS** service to resolve the name, and a compatible protocol (HTTP/HTTPS).
+
+### Sample login program (client + database)
+
+Written question: "login page using ID and password". An approximate answer:
+
+```html
+<!-- login.html -->
+<form action="login.php" method="POST">
+  ID: <input type="text" name="id" required>
+  Password: <input type="password" name="pass" required>
+  <input type="submit" value="Login">
+</form>
+```
+```php
+<?php
+// login.php
+$conn = new mysqli("localhost", "root", "", "company");   // connect to database
+if ($conn->connect_error) { die("Connection failed"); }
+$id   = $_POST['id'];
+$pass = $_POST['pass'];
+$stmt = $conn->prepare("SELECT password_hash FROM users WHERE user_id = ?");
+$stmt->bind_param("s", $id);        // prepared statement: no SQL injection
+$stmt->execute();
+$stmt->bind_result($hash);
+if ($stmt->fetch() && password_verify($pass, $hash)) {
+    session_start();
+    $_SESSION['user'] = $id;
+    echo "Welcome " . htmlspecialchars($id);
+} else {
+    echo "Invalid ID or password";
+}
+?>
+```
+- The form (presentation tier) sends the data by POST; PHP (application tier) checks it against the `users` table (data tier).
+- Passwords are stored as **hashes**, never as plain text.
 
 | Tier | Technology examples |
 |---|---|
@@ -1181,12 +1741,40 @@ Often, AUTHENTICATION credentials to access private data
 
 ```mermaid
 flowchart LR
-    P[Presentation Tier - Browser UI] <--> A[Application Tier - Server Logic]
-    A <--> D[(Data Tier - Database)]
+    P["Presentation Tier - Browser UI"] <--> A["Application Tier - Server Logic"]
+    A <--> D[("Data Tier - Database")]
 ```
 Splitting a web application into these three tiers is what lets a small site and a huge, high-traffic platform use the exact same basic architecture — just with more servers at whichever tier needs it.
 
-*Source (GfG): Three-Tier Client Server Architecture in Distributed System, What is a web server - Working and Architecture — https://www.geeksforgeeks.org/computer-networks/three-tier-client-server-architecture-in-distributed-system/, https://www.geeksforgeeks.org/what-is-a-web-server-working-and-architecture/*
+### Common exam traps & quick MCQ facts
+
+- Web servers: Apache, Nginx, IIS, LiteSpeed, Tomcat (servlet container). MySQL is **not** a web server.
+- Apache is an **HTTP/web server** (open source).
+- Three tiers: Presentation, Application (logic), Data.
+- Servlet runs on the server; applet runs in the browser.
+- WordPress = a **Content Management System (CMS)**, written in PHP, uses a database.
+- Laravel (PHP), Django (Python), Spring (Java), Express (Node) are server-side frameworks.
+- LAMP = Linux, Apache, MySQL, PHP.
+- Nginx is event-driven; Apache is process/thread driven.
+- Front end = HTML/CSS/JS; back end = server language + database.
+- MVC = Model, View, Controller.
+- A web server serves static content; an app server runs business logic.
+- HTTP default port 80; HTTPS 443.
+
+### How to answer the previous questions
+
+- **Which is not a web server?** choose a database, OS or browser from the options.
+- **What is invoked via HTTP on the web server computer?** servlet / server-side program.
+- **WordPress can be called as:** a CMS (Content Management System), dynamic website platform.
+- **Cisco mail platform type of system?** an email/messaging (collaboration) system (not from GfG; (verify) with the options given).
+- **Where is the application server installed for the web server?** on the server side, behind/with the web server (e.g. Tomcat with Apache).
+- **Login page program:** use the HTML form + PHP snippet above.
+- **Resources needed for a web-enabled application:** client + browser, network, DNS, server with the app/database, credentials.
+- **Apache is what type of server (in one phrase)?** Web server (HTTP server, open source).
+- **Necessity of application framework:** the 6-point list.
+- **Draw three-tier architecture:** the box diagram above.
+
+*Source (GfG): Three-Tier Client Server Architecture in Distributed System, What is a web server - Working and Architecture, Introduction to Web Server, Difference between Apache and Nginx, Frontend vs Backend — https://www.geeksforgeeks.org/computer-networks/three-tier-client-server-architecture-in-distributed-system/, https://www.geeksforgeeks.org/what-is-a-web-server-working-and-architecture/, https://www.geeksforgeeks.org/node-js/web-server-and-its-type/, https://www.geeksforgeeks.org/computer-networks/difference-between-apache-and-nginx/, https://www.geeksforgeeks.org/blogs/frontend-vs-backend/. Login code sample, framework benefits list, Cisco mail answer: not from GfG.*
 
 **Previous MCQ questions:**
 - **Which of the following is not a web server?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
@@ -1205,6 +1793,28 @@ Splitting a web application into these three tiers is what lets a small site and
 ## CSS & Styling (Inline, Internal, External) (1, 4)
 
 **CSS (Cascading Style Sheets)** controls how HTML content actually looks — colours, fonts, spacing, layout.
+
+- **HTML = structure (skeleton), CSS = presentation (clothes), JavaScript = behaviour.**
+- "Cascading" means that when several rules conflict, the browser follows an order to decide which one wins.
+- Benefits: separation of content and style, one stylesheet for the whole site, faster pages (cached files), responsive design, less repeated code.
+
+### CSS syntax
+
+```css
+selector {
+    property: value;
+    property2: value2;
+}
+/* example */
+p {
+    color: red;
+    font-size: 16px;
+}
+```
+- **Selector** picks the HTML element (`p`, `.class`, `#id`).
+- **Declaration** = property + value; the block is inside `{ }`; each ends with `;`.
+
+**Selector types:** element `p`, class `.note`, id `#header`, universal `*`, group `h1, h2`, descendant `div p`, attribute `[type="text"]`, pseudo-class `a:hover`, pseudo-element `p::first-line`.
 
 ### The three ways to add CSS
 
@@ -1226,9 +1836,52 @@ External CSS        : written in a SEPARATE .css file, linked in with
 
 | Point | Inline | Internal | External |
 |---|---|---|---|
+| Location | `style` attribute of a tag | `<style>` in `<head>` | Separate `.css` file with `<link>` |
 | Scope | One element | One page | Every linked page |
+| Reusability | None | Within the page | Across the website |
+| Priority | Highest | Medium | Lowest |
+| HTML file size | Grows | Grows | Smaller (CSS file is cached) |
 | Maintainability | Poor | OK for a single page | Best — one place to update everything |
 | Best for | Quick, one-off overrides | Small experiments, single pages | Real, multi-page sites |
+
+**Full example (all three):**
+
+```html
+<head>
+  <link rel="stylesheet" href="style.css">      <!-- external -->
+  <style> h1 { color: blue; } </style>          <!-- internal -->
+</head>
+<body>
+  <h1 style="color: green;">Hello</h1>          <!-- inline -->
+</body>
+```
+The heading shows **green**: inline beats internal, and internal beats external. A 4th way is `@import url("style.css");` inside CSS.
+
+### Cascade and specificity (which rule wins)
+
+1. **Inline** style (highest).
+2. **ID** selector (`#id`).
+3. **Class / pseudo-class / attribute** (`.class`, `:hover`, `[type]`).
+4. **Element / pseudo-element** (`p`, `::before`) (lowest).
+- If specificity is equal, the rule written **last** wins.
+- `!important` overrides normal rules (use rarely).
+
+### Common CSS properties (frequent MCQs)
+
+| Job | Property | Example |
+|---|---|---|
+| Text colour | `color` | `color: red;` |
+| Background | `background-color` | `background-color: #eee;` |
+| Font size | `font-size` | `font-size: 16px;` |
+| **Thickness / boldness of text** | **`font-weight`** | `font-weight: bold;` (or 100-900) |
+| Font family | `font-family` | `font-family: Arial;` |
+| Italic | `font-style` | `font-style: italic;` |
+| Alignment | `text-align` | `text-align: center;` |
+| Underline | `text-decoration` | `text-decoration: none;` |
+| Spacing | `margin`, `padding` | `margin: 10px;` |
+| Frame | `border` | `border: 1px solid black;` |
+| Size | `width`, `height` | `width: 50%;` |
+| Layout | `display`, `position`, `float`, flex, grid | `display: flex;` |
 
 ### The CSS Box Model
 
@@ -1255,6 +1908,15 @@ Margin        : space OUTSIDE the border, separating this box from its neighbour
 ```
 - Padding and margin are the pair most often confused: **padding is inside the border** (adds space *within* the element itself); **margin is outside the border** (adds space *between* this element and others).
 
+| Point | Padding | Margin |
+|---|---|---|
+| Position | Inside the border | Outside the border |
+| Background colour | Shows the element's background | Always transparent |
+| Purpose | Space around content | Space between elements |
+| Negative values | Not allowed | Allowed |
+
+**Worked example:** `width: 200px; padding: 10px; border: 5px solid; margin: 20px;` With default `content-box`, total visible width = 200 + 2x10 + 2x5 = **230 px**; with the margin the element takes 230 + 2x20 = **270 px** of room. With `box-sizing: border-box`, the 200 px already includes padding and border.
+
 ### CSS frameworks
 
 Pre-written CSS code providing a ready-made starting point, so a project doesn't rebuild common styling patterns from scratch.
@@ -1265,16 +1927,40 @@ Tailwind CSS   : a "utility-first" framework — style directly in HTML
              using small, single-purpose classes
 Bulma            : a modern, Flexbox-based framework
 ```
+Other names: Foundation, Materialize, Semantic UI. Advantages: fast development, responsive grid, consistent look, cross-browser. Disadvantages: larger file size, sites look alike, learning each framework's classes.
 
 ```mermaid
 flowchart LR
-    I[Inline - one element] --> Sc1[Narrowest scope]
-    In[Internal - one page] --> Sc2[Medium scope]
-    E[External - all linked pages] --> Sc3[Widest scope, best maintainability]
+    I["Inline - one element"] --> Sc1["Narrowest scope"]
+    In["Internal - one page"] --> Sc2["Medium scope"]
+    E["External - all linked pages"] --> Sc3["Widest scope, best maintainability"]
 ```
 As the scope widens from inline to external, maintainability improves — changing one external stylesheet updates every page that links to it, instead of hunting through inline styles scattered across the whole site.
 
-*Source (GfG): Difference between Inline, Internal and External CSS, CSS Box Model — https://www.geeksforgeeks.org/css/difference-between-inline-internal-and-external-css/, https://www.geeksforgeeks.org/css/css-box-model/*
+### Common exam traps & quick MCQ facts
+
+- CSS = Cascading Style Sheets.
+- Boldness/thickness of text = **font-weight** (not font-size, not font-style).
+- Inline CSS has the **highest** priority; external the lowest.
+- External CSS is linked using `<link>` inside `<head>`; internal uses `<style>`.
+- Inline CSS uses the `style` attribute.
+- Box model layers: content, padding, border, margin.
+- Padding is inside the border; margin is outside.
+- Bootstrap, Tailwind CSS, Bulma, Foundation are CSS frameworks.
+- CSS comments: `/* ... */` (HTML comments: `<!-- -->`).
+- Class selector uses `.`, id selector uses `#`.
+- File extension `.css`.
+- `color` changes text colour; `background-color` changes the background.
+
+### How to answer the previous questions
+
+- **Which CSS property sets thickness/boldness of text?** `font-weight`.
+- **What is CSS? Types with examples (Bangla):** define CSS, then explain inline / internal / external with one code line each and the comparison table.
+- **What is CSS? What is a CSS framework? Name 3:** definition + "ready-made CSS library"; Bootstrap, Tailwind CSS, Bulma.
+- **Difference between padding and margin in the Box Model:** use the padding vs margin table and the ASCII box.
+- **How many ways can a developer use CSS in a page:** three (inline, internal, external); mention `@import` as an extra way.
+
+*Source (GfG): Difference between Inline, Internal and External CSS, CSS Box Model, CSS Specificity — https://www.geeksforgeeks.org/css/difference-between-inline-internal-and-external-css/, https://www.geeksforgeeks.org/css/css-box-model/, https://www.geeksforgeeks.org/css/css-specificity/. Property table, selector list, box-size worked example, framework extras: not from GfG.*
 
 **Previous MCQ questions:**
 - **Which CSS property is used to set the thickness or boldness of the text?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 7 (ET: BIBM)]*

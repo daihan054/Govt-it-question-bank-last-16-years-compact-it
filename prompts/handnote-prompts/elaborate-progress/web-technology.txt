@@ -1,3 +1,8 @@
 # web-technology — 18 topics. One line per finished topic: done <topic#> <heading>
 done 1 HTML & Web Fundamentals (15, 30) | NOTE: GfG URL page and localStorage-vs-sessionStorage page returned 404
 done 2 JavaScript & jQuery (DOM, AJAX, Validation) (8, 16)
+done 3 Web Services & APIs (SOAP vs REST, JSON/XML) (6, 9)
+done 4 HTTP Protocol, Cookies & Sessions (5, 10)
+done 5 PHP & Server-Side Scripting (9, 2)
+done 6 Full Stack Web Development & Web Servers (5, 5)
+done 7 CSS & Styling (Inline, Internal, External) (1, 4)
