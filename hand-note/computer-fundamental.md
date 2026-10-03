@@ -2699,51 +2699,197 @@ flowchart LR
 ## 4th Industrial Revolution, AI, IoT, RFID, AR/VR, Quantum & Web 3.0 (3, 8)
 
 ### Fourth Industrial Revolution (IR 4.0)
-- **Industrial revolutions:** 1st steam, 2nd electricity/mass production, 3rd computers/automation, **4th = smart, connected systems** (AI, IoT, big data, robotics, cloud, blockchain).
-- **IR 4.0 components (written):** **AI/ML, IoT, big data/analytics, cloud computing, robotics/automation, 3D printing, blockchain, 5G, AR/VR, cyber security.** (Component list is the bank answer + GfG trends page; a definition line is the writer's.)
+- **Simple idea:** IR 4.0 is the time when machines, data and people are all **connected and smart**. Factories, banks, hospitals and homes use computers that can sense, talk and decide.
+- **Technical term:** Industry 4.0 = integration of **cyber-physical systems (CPS)**, IoT, cloud, big data and AI across the whole production and service chain. Machines talk to machines (**M2M communication**). (not from GfG — GfG has no IR 4.0 page; academic sources)
+- **Who named it:** the term "Industrie 4.0" came from a **German** government/industry working group in **2011** (Henning Kagermann). Klaus Schwab (World Economic Forum) popularised "Fourth Industrial Revolution" in 2016. (not from GfG)
+
+#### The four industrial revolutions
+| Revolution | Around | Key power / idea | Example |
+|---|---|---|---|
+| 1st (IR 1.0) | 1784 | **Water and steam power**, mechanisation | Steam engine, textile mills |
+| 2nd (IR 2.0) | 1870s | **Electricity**, mass production, assembly line | Ford car line |
+| 3rd (IR 3.0) | 1970 | **Computers, electronics, IT**, automation | PLC, PCs, internet |
+| 4th (IR 4.0) | 2011 → now | **Cyber-physical systems**, IoT, AI, cloud | Smart factory, self-driving car |
+(not from GfG)
+
+- **IR 4.0 components (written):** **AI/ML, IoT, big data/analytics, cloud computing, robotics/automation, 3D printing, blockchain, 5G, AR/VR, cyber security.** (Component list is the bank answer + GfG trends page; a definition line is the writer's.) Other names often added: **digital twin**, edge computing, nanotechnology, biotechnology.
 - **Four lines on IR 4.0:** it joins the physical, digital and biological worlds; machines talk to each other and to people; work becomes smart and automated; jobs change, skills like coding and data become key.
+- **Benefits:** higher productivity, safer work (robots do dangerous jobs), more competition, new products and services.
+- **Challenges:** job loss for routine work, skill gap, cyber attacks, privacy, high investment, digital divide.
+- **Bangladesh context:** Digital/Smart Bangladesh plans list IR 4.0 skills (AI, IoT, robotics, blockchain) as national priority. (not from GfG)
 
 ### AI and automation in banking (written)
-- **Impact:** chatbots, fraud detection, credit scoring, faster loan checks, personalised service, lower cost. **Risks:** job change, bias, cyber risk, privacy.
-- **Strategies for banks:** train staff, invest in secure data systems, start with small AI pilots, follow central-bank rules, protect customer data. (bank answer summary)
+- **Artificial Intelligence (AI):** making machines do tasks that need human intelligence — learning, reasoning, understanding language, recognising images. **Automation:** a machine or software does a repeated task without a human (e.g., RPA bots).
+- **Impact (positive):**
+  1. **Chatbots / virtual assistants** answer customers 24/7.
+  2. **Fraud detection** — AI flags unusual card or mobile-banking transactions in real time.
+  3. **Credit scoring** — ML predicts loan default risk from data.
+  4. Faster **loan processing** and **e-KYC** (face match with NID).
+  5. **Personalised** offers, lower operating cost, fewer human errors.
+- **Impact (negative / risks):** routine jobs (data entry, teller, call centre) shrink; AI bias; cyber risk; privacy of customer data; dependence on vendors.
+- **Strategies for banks (balance tech and jobs):** train/re-skill staff (data, digital, customer advisory); invest in secure data systems; start with small AI pilots; move people from routine work to sales, advisory and risk roles; follow Bangladesh Bank rules; protect customer data; keep a human in the loop for big decisions. (bank answer summary, not from GfG)
 
 ### Internet of Things (IoT)
-- **IoT** = physical objects with **sensors, software and network links** that share data over the internet **without human action**.
-- **Steps:** sensors collect → network sends → cloud/edge processes → **actuators** act → user watches on an app.
-- **4 layers:** perception (sensors, actuators, **RFID/NFC**) → network → processing → application.
-- **Uses:** smart home, smart city, health wearables, farms, factories, logistics. **Risks:** security, privacy, standards.
+- **Definition (GfG):** IoT = physical objects embedded with **sensors, software and communication technologies** that connect to the internet and **exchange data automatically without direct human involvement**.
+- **Analogy:** a smart AC that reads room temperature and turns itself off, then sends a message to your phone.
+
+#### Components of an IoT system
+| Component | Job |
+|---|---|
+| IoT devices | Physical objects that sense or act |
+| **Sensors** | Collect data (temperature, light, gas, motion) |
+| **Actuators** | Turn a digital signal into a physical action (switch, motor) |
+| Embedded processor | Microcontroller that runs the device |
+| Connectivity module | Wi-Fi, Bluetooth, cellular, LPWAN |
+| **IoT gateway** | Collects data and sends it securely |
+| Cloud / edge computing | Stores and analyses data |
+| User app / dashboard | Monitor and control |
+
+#### How IoT works (steps)
+1. **Data collection** — sensors read the environment.
+2. **Data transmission** — data goes to a gateway or cloud.
+3. **Processing & triggers** — software analyses data and checks conditions.
+4. **Actuation** — an actuator acts (open valve, switch light).
+5. **Device communication** — devices exchange data using protocols.
+
+#### 4-layer IoT architecture
+| Layer | What it does |
+|---|---|
+| 1. Perception (sensing) | Sensors, actuators, **RFID / NFC** identify objects |
+| 2. Network / transport | Wired or wireless transfer to gateway/cloud |
+| 3. Processing / middleware | Filter, analyse, manage devices, authentication |
+| 4. Application | Apps for smart home, health, city, farm |
+
+- **Sensors list (GfG):** temperature, image, gyroscope, obstacle, RF, infrared, gas (MQ-02/MQ-05), LDR (light), ultrasonic distance.
+- **Protocols:** **MQTT** (lightweight publish/subscribe), **CoAP** (web-like for small devices), HTTP; TCP/UDP; **IPv6** and **6LoWPAN** (IPv6 on low-power wireless).
+- **Enabling tech:** RFID/NFC, embedded systems, wireless sensor networks, cloud + big data, edge/fog computing.
+- **Uses:** smart home, smart city (traffic, waste), healthcare wearables, Industrial IoT (predictive maintenance), agriculture (soil sensors), logistics (fleet tracking).
+- **Advantages:** automation, real-time monitoring, saves energy/resources, data-driven decisions, lower maintenance cost.
+- **Disadvantages:** security holes grow with device count, privacy, depends on internet/cloud, vendor interoperability problems, hard to update many devices.
 
 ### RFID (written)
-- **RFID** identifies objects by **radio waves** without contact or line of sight. **3 parts:** **tag** (chip + antenna), **reader**, **back-end database**.
-- **Working:** reader sends radio signal → tag powers up and replies with its ID → reader passes ID to system → system looks up details.
-- **Uses:** supply chain (track goods) and **toll collection** (tag on vehicle is read at the gate, account charged automatically). (Use cases are from the bank's answer.)
+- **Full form:** **Radio Frequency Identification**.
+- **Definition (GfG):** wireless communication that uses **electromagnetic or electrostatic coupling** in the radio-frequency part of the spectrum to **uniquely identify an object or person**. Tags can be read **from several metres away without line of sight**. It is an **AIDC** (Automatic Identification and Data Capture) technology.
+
+#### Parts of an RFID system
+| Part | Other name | Job |
+|---|---|---|
+| **RFID tag** | **Transponder** | Microchip + antenna; stores the ID |
+| **RFID reader** | **Interrogator** / transceiver | Sends radio waves, receives the reply |
+| Antenna | Scanning antenna | Converts power into radio waves and back |
+| Back-end database / software | — | Looks up what the ID means (not from GfG wording) |
+
+#### Working principle (step by step)
+```
+ [Reader + antenna] ---- radio wave (energy + query) ----> [Tag: chip + antenna]
+        ^                                                        |
+        |<------ modulated wave carrying tag ID -----------------+
+        |
+   converts wave to digital data --> back-end database --> action (charge toll / update stock)
+```
+1. The reader's antenna sends radio waves.
+2. A **passive tag** "harvests" energy from these waves and powers its chip.
+3. The tag **modulates** the wave to send its stored ID back.
+4. The reader receives the modulated wave and turns it into **digital data**.
+5. Software matches the ID in the database and takes action.
+
+#### Types of RFID
+| By power | Battery? | Range | Cost |
+|---|---|---|---|
+| **Passive** | No — powered by reader | Short (few metres) | Cheap, long life |
+| **Active** | Yes, own battery | Long (up to hundreds of metres) | Costly, battery dies |
+| **Semi-passive** | Small battery for chip | Middle | Middle |
+
+| By frequency | Frequency | Range | Use |
+|---|---|---|---|
+| LF | 125–134 kHz | ~10 cm | Animal tracking, access control |
+| HF | **13.56 MHz** | ~1 m | Passports, smart cards, credit cards |
+| UHF | 860–960 MHz | ~12 m | Pallets, inventory |
+| Microwave | 2.45 GHz | UHF-like | Special uses |
+
+- **Standards:** ISO 14443 (13.56 MHz, ~10 cm, 100 kbps), ISO 15693 (13.56 MHz, up to 1 m).
+- **Supply chain use:** every carton has a UHF tag; readers at warehouse doors record goods in/out automatically → real-time stock, fewer errors.
+- **Toll collection use:** an RFID tag on the windshield is read as the car passes the toll gate; the system charges the linked account and opens the barrier — **no stopping**. (use case from bank answer)
+- **Advantages:** automation, accuracy, real-time data, more durable than barcode, **no line of sight**, reads hundreds of tags quickly, more storage.
+- **Disadvantages:** costlier than barcode, interference from **metal and liquids**, foil can block it, privacy/tracking concerns, can be intercepted, standard mismatch.
+
+| RFID vs Barcode | RFID | Barcode |
+|---|---|---|
+| Line of sight | Not needed | Needed |
+| Read many at once | Yes | One at a time |
+| Data | Can be rewritten, more data | Fixed, little data |
+| Cost | Higher | Very low |
 
 ### Virtual Reality (VR) and Augmented Reality (AR)
+- **VR (GfG):** creates a **fully immersive digital environment** that simulates a real or imaginary world; you feel present inside it. Needs a **headset** (Oculus Rift S, PlayStation VR, HTC Vive, Google Cardboard).
+- **AR (GfG):** **overlays digital information onto the real world**; your real view is enhanced, not replaced. Works on **smartphones/tablets** (Pokémon GO, Google Maps AR, IKEA app) or smart glasses.
+- **Mixed Reality (MR):** digital objects are placed in the real world and can interact with it (HoloLens). (not from GfG)
+
 | Point | VR | AR |
 |---|---|---|
 | Idea | Fully **virtual** world | **Digital layer on real** world |
-| Image type | **Three-dimensional** (MCQ) | Overlay of images/data |
-| Device | VR headset | Phone, smart glasses (HoloLens) |
-| Example | VR games, training | Pokémon GO, IKEA app |
+| Image type | **Three-dimensional (3D), computer-generated** (MCQ) | Overlay of images/data |
+| Real world | User is **cut off** | User still **sees** it |
+| Device | VR headset | Phone, tablet, smart glasses |
+| Hardware need | Powerful | Relatively simple |
+| Example | VR games, flight/medical training | Pokémon GO, IKEA app |
 - MCQ: **AR = Augmented Reality**. VR image = 3D.
 - **How AR works:** camera + computer vision + tracking place digital objects in your view.
+- **How VR works:** a headset shows a separate image to each eye (stereoscopic 3D); sensors track head movement and update the view. (not from GfG)
+- **Uses:** education, training (pilots, surgeons), gaming, real-estate tours, shopping, tourism.
 
 ### Quantum computing
-- Uses **qubits** which can be **0, 1 or both (superposition)** and can be **entangled**.
-- **Importance:** very fast for some problems — **drug design, cryptography breaking, optimisation, chemistry**.
-- **Disadvantages:** **noise/decoherence**, hard to scale, error correction, high cost, extreme cooling.
+- **Definition:** a computer that uses rules of **quantum mechanics** to process information. Its unit is the **qubit**.
+- **Qubit:** can be **0, 1 or both at once (superposition)**. Written as |ψ⟩ = α|0⟩ + β|1⟩, where α and β are probability amplitudes.
+- **Superposition:** **4 qubits can hold all 16 combinations at once**; 4 classical bits hold only one value.
+- **Entanglement:** two qubits become linked; measuring one instantly fixes the other, whatever the distance.
+- Physical qubits: electron spin, photons, trapped ions, superconducting circuits.
+- **Famous algorithms:** **Shor's** (factors big numbers fast → can break RSA), **Grover's** (searches unsorted data in √N steps instead of N).
+
+#### Importance / advantages
+| Advantage | Meaning |
+|---|---|
+| Speed | Much faster for some hard problems |
+| Parallelism | Many computations at the same time |
+| Cryptography | Can break today's encryption and build stronger (quantum-safe) methods |
+| Chemistry / medicine | Simulates molecules → drug design, new materials |
+| Optimisation | Logistics, finance portfolio problems |
+
+#### Disadvantages
+- **Noise & decoherence** — qubits lose state easily → errors.
+- **Scalability** — very hard to control many qubits.
+- **Error correction** is harder than classical.
+- **Few algorithms** exist.
+- **High cost**, needs **extreme cooling** and huge power; skilled staff.
+
 | | Classical | Quantum |
 |---|---|---|
-| Unit | Bit (0/1) | Qubit |
+| Unit | Bit (0/1) | Qubit (0, 1 or both) |
 | Superposition | No | Yes |
 | Entanglement | No | Yes |
+| Processing | Sequential | Many at once |
+| Use | General purpose | Cryptography, optimisation, chemistry |
+- **Companies:** IBM (IBM Q System One), Google (Bristlecone, "quantum supremacy" claim), Intel, D-Wave (first commercial, quantum annealing), Rigetti, Alibaba, Xanadu (photonic).
 - **Molecular-scale computer:** **DNA / molecular computer** (Leonard Adleman, 1994) (bank answer, not from GfG).
 
 ### Web 3.0 (written)
-- **Web 3.0** = decentralised web built on **blockchain**, smart contracts and AI; users **own** their data; no middlemen. Web 1.0 read-only; Web 2.0 read-write (social media); Web 3.0 read-write-**own**.
+- **Web 3.0** = decentralised web built on **blockchain** (Distributed Ledger Technology), **smart contracts** and AI; users **own** their data through wallets/keys; no middlemen. It is also called the **Semantic Web** (machines understand meaning, using RDF/OWL).
+- **Answer to "Web 3.0 is related to which technology?" → Blockchain** (also semantic web + AI).
+
+| Point | Web 1.0 | Web 2.0 | Web 3.0 |
+|---|---|---|---|
+| Period | 1991–2004 | 2004 → | Emerging |
+| Access | **Read-only** | **Read-write** | Read-write-**own** |
+| Focus | Company | Community | Individual |
+| Pages | Static | Dynamic web apps | Intelligent / semantic |
+| Example | Britannica Online | Wikipedia, Facebook, YouTube | Semantic web, dApps |
+| Tech | HTML, portals | AJAX, JavaScript, HTML5, XML/RSS | Blockchain, AI, RDF/OWL |
+| Data control | Not focused | Platforms (mediators) | User, no mediators |
+- The term **Web 2.0** was coined by **Darcy DiNucci (1999)** and popularised by **Tim O'Reilly** (2004).
 
 ### Disruptive technology (MCQ)
-- 3D printing, IoT and robotics are disruptive; an **executive dashboard** is not.
+- **Disruptive technology** = a new technology that **replaces** an old way of doing things and changes a whole market (e.g., smartphones replaced cameras/MP3 players). (not from GfG)
+- 3D printing, IoT, AI, blockchain and robotics are disruptive; an **executive dashboard** (just a reporting tool) is not.
 
 ```mermaid
 flowchart TD
@@ -2752,10 +2898,40 @@ flowchart TD
   IR --> BD["Big data + Cloud"]
   IR --> RB["Robotics + 3D printing"]
   IR --> BC["Blockchain + Web 3.0"]
+  IR --> XR["AR / VR"]
 ```
 Industry 4.0 is a bundle of smart technologies that work together.
 
-*Source (GfG): Introduction to IoT; Introduction to Quantum Computing; Difference Between Web 1.0, Web 2.0 and Web 3.0; Immersive technologies – Augmented Reality; Top 25 New Technology Trends — https://www.geeksforgeeks.org/computer-networks/introduction-to-internet-of-things-iot-set-1/ ; https://www.geeksforgeeks.org/blogs/introduction-quantum-computing/ ; https://www.geeksforgeeks.org/blogs/web-1-0-web-2-0-and-web-3-0-with-their-difference/ ; https://geeksforgeeks.org/immersive-technologies-augmented-reality ; https://www.geeksforgeeks.org/blogs/top-new-technology-trends/. GfG has no direct page on the 4th Industrial Revolution (search returned unrelated results); the IR 4.0 lines, AI-in-banking points, RFID tag/reader steps, DNA computer and disruptive-technology answer are not from GfG.*
+### Common exam traps & quick MCQ facts
+- **IR 4.0** term born in **Germany, 2011**; 1st IR = steam (1784), 2nd = electricity (1870s), 3rd = computers (1970).
+- **RFID = Radio Frequency Identification**; tag = **transponder**, reader = **interrogator**.
+- **Passive RFID has no battery** — powered by the reader's waves.
+- RFID needs **no line of sight**; barcode does.
+- HF RFID / NFC smart cards work at **13.56 MHz**.
+- **AR = Augmented Reality** (adds to real world); **VR** = fully virtual, **3D** image.
+- **Qubit** = quantum bit; superposition + entanglement are the two key properties.
+- **Shor's algorithm** threatens RSA encryption.
+- **D-Wave** = first commercially available quantum computer.
+- **DNA computer** (Adleman 1994) = molecular-scale computer.
+- **Web 3.0 ↔ blockchain / semantic web**; Web 1.0 read-only; Web 2.0 read-write (social).
+- **MQTT** = lightweight publish/subscribe IoT protocol; **6LoWPAN** = IPv6 on low-power networks.
+- **Actuator** turns a signal into physical action; **sensor** reads the environment.
+- Executive dashboard is **not** a disruptive technology.
+
+### How to answer the previous questions
+- **"Which one is not disruptive technology?"** → pick the ordinary reporting tool (**executive dashboard**); 3D printing/IoT/robotics are disruptive.
+- **"AR refers to which environment?"** → **Augmented Reality** — real world + digital overlay.
+- **"What kind of image is created in VR?"** → **three-dimensional (3D), computer-generated** image.
+- **"Web 3.0 is related to which technology?"** → **Blockchain** (decentralised, user-owned data; also semantic web/AI). Add the Web 1.0/2.0/3.0 table for marks.
+- **"Impact of AI & automation on Bangladesh banking + strategies"** → write positives (chatbot, fraud detection, credit scoring, e-KYC), negatives (routine job loss, bias, cyber risk), then strategies (re-skilling, redeploy staff, pilots, data security, Bangladesh Bank rules, human-in-the-loop).
+- **"What is IR 4.0? Write its components"** → definition (cyber-physical, connected smart systems) + the four-revolutions table + component list (AI, IoT, big data, cloud, robotics, 3D printing, blockchain, 5G, AR/VR, cyber security).
+- **"What is the 4th industrial revolution? Write 4 lines"** → use the "Four lines on IR 4.0" bullet.
+- **"Working principle of RFID (supply chain, toll)"** → draw the reader-tag ASCII diagram, write the 5 steps, then one line each for supply chain and toll collection.
+- **"What is quantum computing? importance and disadvantages"** → qubit + superposition + entanglement, then the advantages table and disadvantages list.
+- **"Name of molecular-scale computer?"** → **DNA computer** (molecular computer).
+- **"Explain Virtual Reality"** → definition, how it works (headset, 3D, head tracking), uses, and the VR vs AR table.
+
+*Source (GfG): Introduction to IoT; Introduction to Quantum Computing; Difference Between Web 1.0, Web 2.0 and Web 3.0; Immersive technologies – Augmented Reality; Top 25 New Technology Trends; Introduction of Radio Frequency Identification (RFID); Virtual Reality vs Augmented Reality — https://www.geeksforgeeks.org/computer-networks/introduction-to-internet-of-things-iot-set-1/ ; https://www.geeksforgeeks.org/blogs/introduction-quantum-computing/ ; https://www.geeksforgeeks.org/blogs/web-1-0-web-2-0-and-web-3-0-with-their-difference/ ; https://geeksforgeeks.org/immersive-technologies-augmented-reality ; https://www.geeksforgeeks.org/blogs/top-new-technology-trends/ ; https://www.geeksforgeeks.org/computer-networks/introduction-of-radio-frequency-identification-rfid/ ; https://www.geeksforgeeks.org/python/virtual-reality-vs-augmented-reality-whats-the-difference/. GfG has no direct page on the 4th Industrial Revolution (search returned unrelated results); the IR 4.0 history/lines, AI-in-banking points, DNA computer, MR, VR working and disruptive-technology answer are not from GfG.*
 
 **Previous MCQ questions:**
 - **Which one is not an example of disruptive technology?** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 238 (ET: N/A)]*
@@ -2774,51 +2950,168 @@ Industry 4.0 is a bundle of smart technologies that work together.
 
 ## Application Software & Productivity Tools (Word, Excel, DTP, Graphics) (1, 7)
 
+### What is application software?
+- **Simple idea:** software that helps **you (the user)** do a job — write a letter, calculate salary, design a poster. The OS runs the machine; application software runs **your task**.
+- **GfG definition:** application software is designed to help users perform **specific tasks** such as creating documents, browsing the web, communication and design.
+- **Types by purpose (GfG):** word processors, spreadsheets, presentation tools, web browsers, educational, graphics, simulation software.
+- **General-purpose vs customised (GfG):**
+  - **General purpose** — many users, many tasks: MS Word, Excel, PowerPoint.
+  - **Customised (tailor-made)** — built for one organisation's task: railway/airline reservation, invoice management, a bank's core banking software.
+- **By licence:** freeware, shareware, open source (e.g., LibreOffice, GIMP), proprietary/closed source (MS Office, Photoshop).
+
 ### Common application software
-| Type | Examples |
-|---|---|
-| Word processor | MS Word |
-| Spreadsheet | **MS Excel**, Google Sheets, LibreOffice Calc |
-| Presentation | PowerPoint |
-| Accounting | Tally, spreadsheet (MCQ/written: use a **spreadsheet** for calculations/accounts) |
-| DTP | Adobe PageMaker/InDesign, MS Publisher |
-| Graphics | **Adobe Photoshop, Illustrator, CorelDRAW, GIMP** |
+| Type | What it does | Examples |
+|---|---|---|
+| Word processor | Type, edit, format text documents | MS Word, Google Docs, LibreOffice Writer |
+| Spreadsheet | Rows/columns of numbers, formulas, charts | **MS Excel**, Google Sheets, LibreOffice Calc, OpenOffice Calc |
+| Presentation | Slide shows | PowerPoint, Google Slides, Impress |
+| Database | Store and query records | MS Access, MySQL |
+| Accounting | Ledgers, vouchers, payroll | Tally, QuickBooks; for simple calculation a **spreadsheet** (MCQ/written: use a **spreadsheet** for calculations/accounts) |
+| DTP | Page layout for print | Adobe PageMaker/InDesign, MS Publisher, QuarkXPress |
+| Graphics | Draw/edit pictures | **Adobe Photoshop, Illustrator, CorelDRAW, GIMP**, Inkscape |
+| Communication | Chat, mail, meetings | Outlook, Zoom, Teams, Slack |
+| Business | ERP, CRM | SAP, Salesforce, Dynamics 365 |
+
+- **Advantages (GfG):** made for specific needs, more productivity through automation, regular security updates. **Disadvantages:** licence cost, cyber risks in cloud apps, needs maintenance.
 
 ### Spreadsheet basics
+- A **spreadsheet** is an electronic **ledger sheet** of rows and columns used for calculation, analysis and charts.
 - A **worksheet** is a **grid of rows and columns**; the box where a row meets a column is a **cell** (written: "the many-boxed table in a spreadsheet is called a **worksheet**"). Bangla term: ঘরবিশিষ্ট ছক = worksheet; each box = cell.
-- Excel worksheet has **1,048,576 rows** and **16,384 columns (A to XFD)**. Cell address = column + row (B3). **Formula bar** shows the cell content; **Name box** shows the address.
-- Common functions: `SUM`, `AVERAGE`, `COUNT`, `MAX`, `MIN`, `TODAY`.
-- **IF function:** `=IF(condition, value_if_true, value_if_false)`.
-  - Example for the written question (take A1, B1, C1 and put the result in D1). Here the rule is chosen by the writer, **not from GfG:** `=IF(A1+B1>C1, A1+B1, C1)` in D1. If the exact rule is given in the exam, replace the condition.
-  - `AND`/`OR` inside IF: `=IF(AND(A2>90,B2>90),"A1 Grade","Fail")`.
-  - Nested IF: `=IF(B2>=60,"1st",IF(B2>=30,"2nd",IF(B2>=10,"3rd","Fail")))`.
-- **Macro** = recorded steps to repeat a task; used in Word/Excel for **automation and time saving** (fill-in-the-blank answer). **Run command to open Word:** press `Win+R`, type `winword`, press Enter (not from GfG).
+- A **workbook** = one Excel file holding one or more worksheets.
+- Excel worksheet has **1,048,576 rows** and **16,384 columns (A to XFD)** → over **17 billion cells**. Cell address = column + row (B3). **Formula bar** shows the cell content; **Name box** shows the address; **sheet tabs** switch sheets.
+
+```
+        A        B        C        D
+   +--------+--------+--------+--------+
+ 1 | Name   | Basic  | Bonus  | Total  |   <- row 1
+   +--------+--------+--------+--------+
+ 2 | Rahim  | 20000  | 5000   |=B2+C2  |   <- cell D2
+   +--------+--------+--------+--------+
+     column A
+```
+
+#### Common functions (GfG table)
+| Function | Purpose | Example |
+|---|---|---|
+| `SUM` | Add numbers | `=SUM(A1:A10)` |
+| `AVERAGE` | Mean | `=AVERAGE(D2:D7)` |
+| `COUNT` | Count numeric cells | `=COUNT(B1:B10)` |
+| `MAX` / `MIN` | Largest / smallest | `=MAX(C1:C10)` |
+| `TODAY` | Current date | `=TODAY()` |
+| `SQRT` | Square root | `=SQRT(E1)` |
+| `CONCATENATE` | Join text | `=CONCATENATE(A1," ",B1)` |
+- Every formula **starts with `=`**.
+- Worked example (GfG): D2..D7 = 2,3,4,5,6,7 → `=AVERAGE(D2:D7)` = 27/6 = **4.5**.
+
+#### IF function
+- **Syntax:** `=IF(condition, value_if_true, value_if_false)`.
+- Operators allowed in the condition: `<  >  <=  >=  =  <>` (`<>` means not equal).
+- Simple (GfG): `=IF(A1>10,"Greater than 10","10 or less")`.
+- **Pass/Fail:** `=IF(B2>=35,"Pass","Fail")` — drag the **fill handle** to copy down.
+- **Written question (take A1, B1, C1 and put the result in D1).** The exact rule is not given, so state your rule. Here the rule is chosen by the writer, **not from GfG:**
+  - Bigger of A1+B1 and C1: `=IF(A1+B1>C1, A1+B1, C1)` in D1.
+  - Largest of three: `=IF(AND(A1>=B1,A1>=C1),A1,IF(B1>=C1,B1,C1))`.
+  - Pass only if all three ≥ 33: `=IF(AND(A1>=33,B1>=33,C1>=33),"Pass","Fail")`.
+  - Worked check: A1=40, B1=25, C1=50 → A1+B1 = 65 > 50 → D1 shows **65**; largest-of-three formula → **50**; pass formula → B1 < 33 → **Fail**.
+- `AND`/`OR` inside IF: `=IF(AND(A2>90,B2>90),"A1 Grade","Fail")`; `=IF(OR(A2>90,B2>90),"Pass","Fail")`.
+- `NOT`: `=IF(NOT(A1="Red"),"Selected","Rejected")`.
+- Nested IF: `=IF(B2>=60,"1st",IF(B2>=30,"2nd",IF(B2>=10,"3rd","Fail")))` → B2 = 45 gives **2nd**.
+- Text search: `=IF(ISNUMBER(SEARCH("approved",A2)),"Yes","No")`.
+
+### Macro
+- **Macro** = recorded steps to repeat a task; used in Word/Excel for **automation and time saving** (fill-in-the-blank answer). Recorded with *View/Developer → Record Macro*; stored in **VBA** (Visual Basic for Applications); Excel macro-enabled file = **.xlsm**, Word = **.docm**. (not from GfG)
+- **Run command to open Word:** press `Win+R`, type `winword`, press Enter (not from GfG). Others: `excel`, `powerpnt`, `msaccess`, `notepad`, `calc`, `mspaint`. (not from GfG)
 
 ### Desktop publishing (DTP)
+- **Definition (GfG):** DTP software creates electronic documents — letters, reports, books, brochures, articles — using **page layout** tools on a personal computer.
 - DTP software lays out **text, graphics, headlines and photos** on pages for print or screen. MCQ: "laying out a document with text, graphics, headlines and photographs" = **Desktop Publishing**.
-- Features: page layout, columns, headers/footers, WYSIWYG. Types: layout based (InDesign, Publisher) and graphics based (Photoshop).
-- **Advantages:** saves time and cost, better look. **Disadvantages:** costly, needs skill.
+- **Two types of pages (GfG):**
+  - **Virtual pages (WYSIWYG)** — screen shows how the printed page will look; for print.
+  - **Electronic pages** — manuals, websites, presentations, eBooks; shared digitally.
+- **Functions:** page formatting, page numbering, inserting illustrations, text in columns/rows, header and footer, index and tables.
+- **Products:** Adobe PageMaker, Adobe InDesign, MS Publisher, QuarkXPress, Scribus (free).
+- **Advantages:** more productivity, lower production cost, better look, more creativity, faster printing, easy import, frame-based layout.
+- **Disadvantages:** costly software, needs skill, complex projects may need professionals, limited scalability.
+
+| Word processor vs DTP | Word processor | DTP |
+|---|---|---|
+| Main job | Writing and editing text | Arranging text + images on pages |
+| Layout control | Basic | Precise (frames, columns, master pages) |
+| Example | MS Word | InDesign, PageMaker, Publisher |
 
 ### Graphics software (written: four names)
-- Raster (pixels): **Photoshop, GIMP**. Vector (lines/shapes): **Illustrator, CorelDRAW, Inkscape**. Others: 3D – Maya/3ds Max; video – Premiere.
-- **Vector** images do not lose quality when scaled; **raster** do.
+- **Definition (GfG):** programs that **create and modify digital images**, from simple drawing to 3D models and animation.
+- **Types (GfG):**
+  1. **Raster (bitmap)** — image made of **pixels**; best for photos. Photoshop, **GIMP** (free Photoshop alternative), Corel Painter.
+  2. **Vector** — image made of **lines/shapes (math)**; best for logos. **Illustrator, CorelDRAW, Inkscape**.
+  3. **3D modelling** — Autodesk **Maya, 3ds Max**, Cinema 4D, Blender.
+  4. **Animation** — Adobe After Effects, Apple Motion.
+  5. Video editing — Adobe **Premiere Pro**, Final Cut Pro.
+- **Vector** images do not lose quality when scaled; **raster** do (they become pixelated).
+
+| Raster vs Vector | Raster | Vector |
+|---|---|---|
+| Made of | Pixels | Paths, curves (maths) |
+| Scaling | Loses quality | No quality loss |
+| File types | JPG, PNG, GIF, BMP | SVG, AI, EPS, CDR |
+| Software | Photoshop, GIMP | Illustrator, CorelDRAW, Inkscape |
+| Best for | Photos | Logos, icons |
+(file-type row not from GfG)
+- **Uses:** logos, web layout, illustrations, photo editing, marketing material.
+- **Advantages:** many tools, multi-format export. **Disadvantages:** costly, big memory and hardware need, steep learning curve.
 
 ### Bangla email software (written)
-- Emails in Bangla are typed with a Bangla keyboard/font such as **Bijoy** or **Avro** (Avro Keyboard) inside any email client/webmail (not from GfG). Avro is free; Bijoy is the older standard.
+- Emails in Bangla are typed with a Bangla keyboard/font such as **Bijoy** or **Avro** (Avro Keyboard) inside any email client/webmail (not from GfG). Avro is free (phonetic typing, by OmicronLab); Bijoy is the older standard. Unicode Bangla fonts (e.g., SolaimanLipi, Nikosh) make the mail readable on any device. (not from GfG)
 
 ### LOGO (written)
-- **LOGO** is a **programming language** (turtle graphics) used to teach children programming. (not from GfG)
+- **LOGO** is a **programming language** (educational, **turtle graphics**) used to teach children programming; designed in **1967** by Seymour Papert, Wally Feurzeig and others. Commands like `FORWARD 50`, `RIGHT 90` move a "turtle" that draws on the screen. (not from GfG)
+
+### Answers to the DPDC fill-in-the-blank set
+| Blank | Answer |
+|---|---|
+| (i) Run command to open MS Word | `Win+R` → **winword** → Enter |
+| (ii) Macro is used in Word/Excel for | **automation / saving time on repeated tasks** |
+| (iii) Each box of a spreadsheet is called | **cell** |
+| (iv) Main folder of a storage device | **root directory** (e.g., `C:\`) |
+| (v) List of a database's data files | **data dictionary** (system catalog) |
+(not from GfG)
 
 ```mermaid
 flowchart LR
   A["Application software"] --> W["Word processor"]
   A --> X["Spreadsheet"]
+  A --> P["Presentation"]
   A --> D["DTP"]
   A --> G["Graphics: raster + vector"]
 ```
-Pick the right tool: text (Word), numbers (Excel), page layout (DTP), pictures (graphics).
+Pick the right tool: text (Word), numbers (Excel), slides (PowerPoint), page layout (DTP), pictures (graphics).
 
-*Source (GfG): Introduction to Excel Spreadsheet; Excel IF function With Examples; Desktop Publishing Software (DTP); What is Graphics Software — https://www.geeksforgeeks.org/excel/introduction-to-excel-spreadsheet/ ; https://www.geeksforgeeks.org/excel/excel-if-function-with-examples/ ; https://www.geeksforgeeks.org/desktop-publishing-software-dtp/ ; https://www.geeksforgeeks.org/computer-graphics/what-is-graphics-software/. The D1 formula, Win+R method, Bangla email software note and LOGO note are not from GfG. The DTP page did not name specific DTP products (PageMaker/InDesign/Publisher are from search-result text).*
+### Common exam traps & quick MCQ facts
+- Accounting / calculation work → **spreadsheet** (Excel); Tally is a dedicated accounting package.
+- Grid of cells = **worksheet**; one box = **cell**; one file = **workbook**.
+- Excel 2007+ limits: **1,048,576 rows × 16,384 columns (XFD)**.
+- Excel formula always begins with **=**.
+- `<>` means "not equal" in Excel.
+- **DTP** = layout of text + graphics + headlines + photos.
+- **WYSIWYG** = What You See Is What You Get.
+- Photoshop = **raster**; Illustrator/CorelDRAW = **vector**.
+- **GIMP** = free Photoshop alternative; **Inkscape** = free vector editor.
+- Macro language in MS Office = **VBA**.
+- **LOGO** = educational language with turtle graphics.
+- Bangla typing software = **Avro**, **Bijoy**.
+- Run command for Word = **winword**, PowerPoint = **powerpnt**.
+
+### How to answer the previous questions
+- **"Laying out a document with text, graphics, headlines and photographs"** → **Desktop Publishing (DTP)**.
+- **"Which software is used for accounting work on a computer?"** → **spreadsheet software** (MS Excel); dedicated packages like Tally also exist.
+- **"Name of the many-celled table in a spreadsheet?"** → **worksheet** (each box is a cell).
+- **"What type of program is LOGO?"** → educational **programming language** (turtle graphics).
+- **"Write the IF function to take A1, B1, C1 and put the result in D1"** → state the rule, then write e.g. `=IF(A1+B1>C1,A1+B1,C1)` or the largest-of-three nested IF; show a numeric check.
+- **"Software to send email in Bangla?"** → **Avro Keyboard / Bijoy** (Unicode Bangla) with any email client.
+- **"Names of four graphics design software"** → Photoshop, Illustrator, CorelDRAW, GIMP (also Inkscape, InDesign).
+- **DPDC fill-in-the-blank** → use the answer table above.
+
+*Source (GfG): Introduction to Excel Spreadsheet; Excel IF function With Examples; Desktop Publishing Software (DTP); What is Graphics Software; Application Software — https://www.geeksforgeeks.org/excel/introduction-to-excel-spreadsheet/ ; https://www.geeksforgeeks.org/excel/excel-if-function-with-examples/ ; https://www.geeksforgeeks.org/desktop-publishing-software-dtp/ ; https://www.geeksforgeeks.org/computer-graphics/what-is-graphics-software/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/what-is-application-software/. The D1 formulas, Win+R method, macro file types, Bangla email software note, LOGO note, DPDC blank answers and raster/vector file types are not from GfG. The DTP page did not name specific DTP products (PageMaker/InDesign/Publisher are from search-result text).*
 
 **Previous MCQ questions:**
 - **The process of laying out a document with text, graphics, headlines and photographs is involved in:** *[BPSC Assistant Maintenance Engineer 2019 compact it 194 (ET: N/A)]*
@@ -2834,6 +3127,13 @@ Pick the right tool: text (Word), numbers (Excel), page layout (DTP), pictures (
 
 ## Hardware Performance, Troubleshooting & Maintenance (5, 2)
 
+### What is computer performance?
+- **Simple idea:** performance = **how fast and how well** a computer finishes its work. A faster PC finishes the same program in less time.
+- **GfG definition:** computer performance measures how well the computer accomplishes its intended work. It depends on **response time, throughput and execution time**.
+  - **Response time** — time from the start to the end of one task (includes OS overhead, I/O waiting, disk/memory access, CPU time).
+  - **Throughput** — total work done in a fixed time (e.g., jobs per hour).
+  - **CPU execution time** — only the time the CPU spends computing this program (no I/O waiting).
+
 ### Factors that affect processing speed (written)
 | Factor | Why |
 |---|---|
@@ -2844,14 +3144,54 @@ Pick the right tool: text (Word), numbers (Excel), page layout (DTP), pictures (
 | **Graphics card / GPU** | Graphics and video work |
 | **Software and background programs** | Too many startup apps slow the PC |
 | **Heat** | Overheating makes CPU slow itself down |
-- **Formulas (GfG):** Performance = 1 / Execution time; Execution time = Instruction count × CPI ÷ clock rate.
-- **Improve performance:** delete temporary files, run Disk Cleanup, disable startup apps, uninstall unused programs, **add RAM**, **replace HDD with SSD**.
+- More factors from GfG: **word size / registers** (registers are much faster than memory), **bus speed and width**, **pipelining**, **multiple cache levels**, **co-processors** (floating point), **I/O devices**, OS and **software optimisation**, virus/malware load.
+- **Explanation lines for written:**
+  1. **Clock speed** — a 3.5 GHz CPU gives 3.5 billion clock pulses per second; each instruction needs some pulses.
+  2. **Number of cores** — 4 cores can run 4 threads at once.
+  3. **RAM** — if RAM is small, the OS uses **virtual memory** on the disk (paging), which is very slow.
+  4. **Cache (L1, L2, L3)** — keeps frequently used data close to the CPU, cutting memory wait.
+  5. **Bus width** — a 64-bit bus moves more data per cycle than a 32-bit bus.
+  6. **Storage** — SSD has no moving parts, so boot and file loading are faster than HDD.
+  7. **Heat** — CPU **thermal throttling** lowers its clock to protect itself.
+
+#### Performance formulas (GfG)
+```
+Performance            = 1 / Execution time
+PerfA / PerfB          = ExecTimeB / ExecTimeA
+CPU clock cycles       = Instruction count x CPI
+Execution time         = CPU clock cycles x Clock cycle time
+                       = CPU clock cycles / Clock rate
+                       = Instruction count x CPI / Clock rate
+```
+- **CPI** = clock **C**ycles **P**er **I**nstruction. **Clock cycle time** = 1 / clock rate.
+
+#### Worked examples
+1. **(GfG)** Machine A runs a program in 100 s, machine B in 125 s. PerfA/PerfB = 125/100 = **1.25** → A is **1.25 times faster**.
+2. A program has 2 × 10⁹ instructions, CPI = 2, clock = 4 GHz. Execution time = 2×10⁹ × 2 / 4×10⁹ = **1 second**.
+3. Same program; we upgrade the CPU to 5 GHz but CPI becomes 2.5. Time = 2×10⁹ × 2.5 / 5×10⁹ = **1 second** → no gain. Lesson: GHz alone does not decide speed.
+(examples 2–3 are the writer's own numbers)
+
+#### How to improve performance
+- **Hardware (GfG):** decrease CPI (better hardware), increase clock rate (pipelining, less delay), fewer instructions (better ISA/compiler). Practical: **add RAM**, **replace HDD with SSD**, better cooling.
+- **Software:** delete temporary files (`%temp%`, `temp`, `Prefetch`), run **Disk Cleanup**, **defragment/optimise** HDD, disable startup apps, uninstall unused programs and toolbars, update drivers, scan for viruses.
 
 ### Laptop overheating (written)
-- **Causes:** blocked vents, dust, blocked fan, soft surfaces (bed), heavy apps, old thermal paste. Best temperature range ~10–35 °C.
-- **Fixes:** use on a **hard flat surface** or cooling pad, **clean vents and fan**, close heavy programs (Task Manager, Ctrl+Shift+Esc), disable startup apps, lower power settings, keep drivers/BIOS updated. If hardware fault → technician.
+- **Why it matters (GfG):** overheating lowers performance and shortens the life of the device.
+- **Causes:** blocked vents, dust, blocked fan, soft surfaces (bed), heavy apps, old thermal paste, high room temperature. Best temperature range ~10–35 °C.
+- **Fixes (step by step):**
+  1. Use on a **hard flat surface** or cooling pad; keep vents open.
+  2. **Clean vents and fan** with compressed air.
+  3. Close heavy programs: **Task Manager (Ctrl+Shift+Esc)** → End task.
+  4. **Disable startup apps** (Task Manager → Startup tab).
+  5. Clear `%temp%`, `temp`, `Prefetch` files; run **Disk Cleanup**; optimise drives.
+  6. Use **msconfig** to stop unneeded background services.
+  7. Choose a balanced **power plan**; *Adjust for best performance* (turns off visual effects).
+  8. Keep drivers/BIOS updated; replace **thermal paste**.
+  9. If still hot → hardware fault (fan/heat sink) → **technician**.
 
 ### Troubleshooting (MCQ answers)
+- **Rule:** always start with the **simplest, cheapest check** (cable, power, settings) before opening the case.
+
 | Situation | First step |
 |---|---|
 | Faulty monitor | **Check its connections** (cable/power) |
@@ -2860,9 +3200,48 @@ Pick the right tool: text (Word), numbers (Excel), page layout (DTP), pictures (
 | "Simplifying PC configuration" | Disabling some drivers/unneeded items |
 | Environmental recycling | **Toner cartridges** are easiest to recycle |
 
+#### POST and beep codes
+- **POST (Power-On Self-Test)** is run by the **BIOS** right after power-on. It checks **CPU registers, RAM, BIOS code, DMA, timer, interrupt controller, keyboard and storage**. If OK → usually **one short beep** → OS boots.
+- **No beep at all** → POST did not even start → think **power first** (power cord, outlet, **PSU**), then motherboard/speaker.
+- **Beep patterns (Mac example, GfG):** 1 = no RAM, 2 = incompatible RAM, 3 = no good banks, 4 = bad boot ROM image, 5 = processor not usable.
+
+#### General troubleshooting steps (GfG)
+1. Find out **when** the problem started.
+2. Check for any **recent hardware change**.
+3. Remove new hardware to isolate the problem.
+4. Disconnect extra disks/USB devices and restart.
+5. Try a **known-good power cable / PSU**.
+6. Check that all **fans** run if the PC overheats.
+7. Read the **manual** for beep codes, LED codes or error messages.
+
+#### Common problems and fixes (GfG "10 tips")
+| Problem | Fix |
+|---|---|
+| Blank screen | Check display cable both ends; laptop: display output key (e.g., Fn+F7) |
+| Display glitches | Update graphics driver |
+| Program slow/crashing | Update the software (bug/memory-leak fixes) |
+| Slow browser | Remove extra extensions/toolbars |
+| PC won't power on | Check plug, power button, PSU |
+| Keeps restarting | Check updates, update drivers, check overheating |
+| Pop-ups / redirected searches | Antivirus, Malwarebytes, reinstall browser |
+
 ### Backup basics
-- Keep copies on **another device or cloud**. **3-2-1 rule:** 3 copies, 2 media types, 1 off-site. (not from GfG)
-- **Good practices:** antivirus, surge protector/UPS, safe shutdown, regular cleaning.
+- A **backup** is an extra copy of data kept on **another device or cloud**, so data survives disk failure, virus or theft.
+- **Types:** **full** (everything), **incremental** (only changes since last backup of any kind), **differential** (changes since last full backup). (not from GfG)
+- **3-2-1 rule:** 3 copies, 2 media types, 1 off-site. (not from GfG)
+- **Good practices:** antivirus, surge protector/**UPS**, safe shutdown, regular cleaning, RAID for disk redundancy (RAID is not a backup).
+
+### Preventive maintenance
+| Task | How often (typical) |
+|---|---|
+| Dust cleaning inside case | Every 3–6 months |
+| Antivirus update/scan | Daily / weekly |
+| Disk cleanup, temp files | Monthly |
+| Backup | Daily/weekly |
+| OS and driver updates | When released |
+(not from GfG)
+- **Simplifying the PC configuration** = removing unneeded drivers, services, startup programs and devices so fewer things can conflict.
+- **Recycling:** **toner/ink cartridges** are refilled and recycled easily; batteries and CRT monitors contain hazardous material (lead, mercury) and need special e-waste handling. (not from GfG)
 
 ```mermaid
 flowchart LR
@@ -2873,7 +3252,31 @@ flowchart LR
 ```
 Fix software first, then hardware. Always back up before big changes.
 
-*Source (GfG): How to Improve Performance of PC/Laptop; How to Keep Your PC Cool; Performance of Computer in Computer Organization — https://www.geeksforgeeks.org/how-to-improve-performance-of-pc-laptop/ ; https://www.geeksforgeeks.org/techtips/10-ways-to-keep-your-pc-cool/ ; https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-performance-of-computer/. The troubleshooting MCQ answers and the 3-2-1 rule (this page) are not from GfG.*
+### Common exam traps & quick MCQ facts
+- **Performance = 1 / execution time**; lower time = higher performance.
+- Execution time = **IC × CPI / clock rate**.
+- GHz alone does not decide speed — CPI and instruction count also matter.
+- **SSD** faster than HDD (no moving parts).
+- Small RAM → more **paging** to disk → slow PC.
+- **POST** is done by **BIOS**; one beep = hardware OK.
+- **No beep** → check **power supply** first.
+- Faulty monitor → first **check cable/connections**.
+- Best way to protect data → **regular backup**.
+- Easiest to recycle → **toner cartridge**.
+- Task Manager shortcut → **Ctrl+Shift+Esc**.
+- `msconfig` = System Configuration tool (startup/services).
+- RAID protects from disk failure but is **not** a backup.
+
+### How to answer the previous questions
+- **"Best way to protect hard-drive data?"** → **take regular backups** (3-2-1 rule).
+- **"First step when troubleshooting a faulty monitor?"** → **check the connections** (power and video cable).
+- **"No beep at boot — first thing to check?"** → the **power supply** (cord, outlet, PSU).
+- **"Easiest component to environmentally recycle?"** → **toner cartridge**.
+- **"Simplifying the PC configuration means…"** → disabling/removing unneeded drivers, devices and startup items.
+- **"Factors that affect processing speed"** → list CPU clock & cores, RAM, cache, bus width, storage (SSD/HDD), GPU, background software, heat; give one line each and add the execution-time formula with a worked example.
+- **"How to solve laptop overheating?"** → causes first, then the 9-step fix list (surface, cleaning, Task Manager, startup apps, temp files, msconfig, power plan, thermal paste, technician).
+
+*Source (GfG): How to Improve Performance of PC/Laptop; How to Keep Your PC Cool; Performance of Computer in Computer Organization; 10 Tips for Troubleshooting Your PC; What is POST — https://www.geeksforgeeks.org/how-to-improve-performance-of-pc-laptop/ ; https://www.geeksforgeeks.org/techtips/10-ways-to-keep-your-pc-cool/ ; https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-performance-of-computer/ ; https://www.geeksforgeeks.org/10-tips-for-troubleshooting-your-pc/ ; https://www.geeksforgeeks.org/what-is-postpower-on-self-test/. The troubleshooting MCQ answers, backup types, the 3-2-1 rule, maintenance schedule, recycling note and worked examples 2–3 are not from GfG.*
 
 **Previous MCQ questions:**
 - **What is the best way to protect your hard drive data?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*

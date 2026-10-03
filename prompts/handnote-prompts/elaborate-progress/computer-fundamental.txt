@@ -13,3 +13,6 @@ done 11 BIOS, UEFI, CMOS & the Boot Process (5, 8)
 done 12 CPU Registers, Memory & Storage (RAM, ROM, Cache, Optical Disc) (8, 3)
 done 13 Motherboard, Ports, Buses & Expansion Cards (10, 1)
 done 14 E-Government, Digital Bangladesh & Bangladesh ICT Facts (3, 8) | NOTE: GfG has only e-governance page; Bangladesh facts from web/bank answers
+done 15 4th Industrial Revolution, AI, IoT, RFID, AR/VR, Quantum & Web 3.0 (3, 8) | NOTE: GfG has no IR 4.0 page
+done 16 Application Software & Productivity Tools (Word, Excel, DTP, Graphics) (1, 7)
+done 17 Hardware Performance, Troubleshooting & Maintenance (5, 2)
