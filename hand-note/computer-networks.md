@@ -3448,58 +3448,21 @@ DHCP gives IP settings to a device; DNS turns names into IPs. Both are Applicati
 ## Multiplexing (FDM, TDM, WDM) (5, 17)
 
 ### What is multiplexing?
-Multiplexing **combines many signals into one signal over a shared medium**. A **MUX** joins them at the sender and a **DEMUX** separates them at the receiver. It uses the bandwidth well and increases capacity.
-Uses: telephone (many calls on one line), Internet (many users at once), satellite (many signals on one transponder bandwidth).
+Multiplexing **combines many signals into one signal over a shared medium**. GfG says it in one line: **"multiple sources but one link."** A **MUX (multiplexer)** joins the signals at the sender and a **DEMUX (demultiplexer)** separates them at the receiver. It uses the bandwidth well and increases capacity.
 
-### 1. FDM – Frequency Division Multiplexing
-- The bandwidth of the medium is divided into many **frequency channels**. Each signal gets its own frequency band. All signals travel **at the same time**.
-- **Guard bands** (unused strips) separate the channels to stop crosstalk.
-- Used with **analog** signals: AM/FM radio, TV broadcasting, first-generation mobile phones.
-- Advantages: no time synchronisation needed, efficient bandwidth use, low cost. Disadvantages: limited number of signals, prone to interference, complex frequency assignment.
-- **Example:** 5 channels of 100 kHz each with 4 guard bands of 10 kHz → total = 500 + 40 = **540 kHz**.
+- **MUX:** takes **n input lines** and gives **1 output line**.
+- **DEMUX:** takes **1 input line** and gives **n output lines**, sending each signal to its own destination.
+- Without multiplexing, every pair of devices would need its own cable. With a MUX, all devices connect to one MUX and share one line, so wiring and I/O ports are reduced.
 
-### 2. TDM – Time Division Multiplexing
-- All signals use the **same frequency but at different times**. Each connection gets a **time slot**. Slots from all inputs form a **frame**.
-- **Synchronous TDM:** every input has a fixed slot in every frame, even if it has no data. So slots go empty and capacity is wasted. Needs **synchronisation bits** at the start of each frame. Used for digitised voice.
-- **Statistical (asynchronous) TDM:** the output frame is filled only with data that exists. No empty slots, so channel capacity is fully used. Each slot must carry the **address** of its data.
-- Advantages: high capacity, simple to implement. Disadvantages: can waste bandwidth (synchronous), costs, timing jitter.
-- **TDM maths:** `output rate = slots per frame × bits per slot × frames per second`. Example: 4000 frames/s and 8 bits per slot → 32 kbps for one input.
-- **T-1 carrier:** 24 voice channels × 8 bits + 1 framing bit = **193 bits per frame**; 8000 frames/s → `193 × 8000 = 1.544 Mbps`.
+**Real-life analogy:** a highway with many lanes (FDM = each car gets its own lane all the time), or a single-lane bridge with traffic lights (TDM = each direction gets the whole bridge for a short turn).
 
-### 3. WDM – Wavelength Division Multiplexing
-- The **optical version of FDM**. Many light signals with different **wavelengths (colours)** share one optical fibre. At the receiver a demultiplexer splits them again.
-- Used in telecom, cable TV, ISPs and data centres.
-- **DWDM (Dense WDM):** about **80 channels**, spacing **0.8 nm or less**, very high capacity. **CWDM (Coarse WDM):** up to about **18 channels**, spacing **20 nm**, cheaper.
-- **WDM vs TDM:** WDM gives higher data rates, uses less power, needs simpler equipment and can be upgraded easily.
+Uses (GfG):
+- **Telephone:** many calls on one line.
+- **Internet / data networks:** data of many users on one line.
+- **Satellite:** many signals on one transponder bandwidth.
+- **Resource optimization:** best use of limited bandwidth.
 
-### 4. CDM / CDMA – Code Division
-Every signal has a unique code and all signals use the same time and frequency (used in CDMA phones, see Spread Spectrum topic).
-
-### FDM vs TDM vs WDM (GfG table)
-
-| Point | FDM | TDM | WDM |
-|---|---|---|---|
-| Full name | Frequency Division Multiplexing | Time Division Multiplexing | Wavelength Division Multiplexing |
-| Signal type | Analog (needs guard band) | Digital and analog | Optical |
-| Sharing by | Frequency band | Time slot | Light wavelength |
-| Timing | All at once | One after another | All at once |
-| Used in | Radio, TV | GSM, SDH | Long-distance high-capacity fibre |
-
-### FDMA vs TDMA vs CDMA (multiple access)
-These share a channel among **different users** in different places (mobile phones).
-
-| Point | FDMA | TDMA | CDMA |
-|---|---|---|---|
-| Shares | Frequency bands | Time slots | Codes (both time and frequency) |
-| Data rate | Low | Medium | High |
-| Synchronisation | Not required | Required | Not required |
-| Signal | Continuous | Burst | Digital |
-| Flexibility | Limited | Moderate | High |
-
-**TDM vs TDMA:** TDM combines signals at one place (a multiplexer). TDMA lets separate users share a channel by time slots (used in GSM).
-
-### Challenges of multiplexing
-Synchronisation of streams, extra latency, signal loss over long distance (needs repeaters), and complex resource allocation.
+So the MCQ *"A device that allows one of several analog or digital input signals to be selected and transmits the selected input into a single medium"* → **Multiplexer (MUX)**. And *"What technique allows simultaneous transmission of multiple signals across a single data link?"* → **Multiplexing**.
 
 ```mermaid
 flowchart LR
@@ -3513,7 +3476,257 @@ flowchart LR
 ```
 Three inputs share one link and are separated again at the far end.
 
-*Source (GfG): types-of-multiplexing-in-data-communications, frequency-division-and-time-division-multiplexing, difference-between-fdmtdm-and-wdm, difference-between-fdma-tdma-and-cdma — https://www.geeksforgeeks.org/computer-networks/types-of-multiplexing-in-data-communications/*
+### Main types at a glance
+
+| Type | What is divided | Signal | Example |
+|---|---|---|---|
+| FDM | Frequency (bandwidth) | Analog | AM/FM radio, TV, 1G phones |
+| TDM | Time | Digital (mainly) | T-1, E-1, ISDN, GSM slots |
+| WDM | Light wavelength | Optical | Fibre backbone, ISP, data centre |
+| CDM / CDMA | Codes | Digital | CDMA mobile phones |
+| OFDM | Many close orthogonal sub-carriers | Digital | Digital radio (DAB), Wi-Fi, 4G (not all from GfG) |
+| SDM | Space (separate paths) + FDM/TDM ideas | Both | Some passive optical networks |
+
+### 1. FDM – Frequency Division Multiplexing
+- The bandwidth of the medium is divided into many **frequency channels**. Each signal gets its own frequency band. All signals travel **at the same time**.
+- Each signal **modulates a different carrier frequency**. So the MCQ *"A number of signals can be carried simultaneously if each signal is modulated onto a different carrier frequency"* → **FDM**.
+- **Guard bands** (unused strips) separate the channels to stop **cross-talk** (interference between neighbour channels).
+- Used with **analog** signals: AM/FM radio, TV broadcasting, first-generation mobile phones.
+
+**How FDM works (step by step):**
+1. Each input signal (say a voice of 0-4 kHz) is given a carrier, e.g. 20 kHz, 24 kHz, 28 kHz.
+2. Each signal modulates its carrier, so it moves up to its own band.
+3. The modulated signals are added together into one composite signal and sent.
+4. At the receiver, **band-pass filters** pick each band out.
+5. Each band is demodulated back to the original signal.
+
+**Advantages (GfG):** simple modulation, many signals at the same time, no time synchronisation needed, works well with analog.
+**Disadvantages (GfG):** cannot use the full cable capacity (guard bands waste some), bands must not overlap, prone to cross-talk, limited number of channels.
+
+#### FDM bandwidth formula
+`Minimum link bandwidth = (N × channel bandwidth) + ((N − 1) × guard band)`
+- `N` = number of channels.
+- `N − 1` = number of guard bands (a guard band sits **between** two channels, so 5 channels need **4** guard bands).
+
+**Worked example 1 (guard band 10 kHz):** 5 channels × 100 kHz = 500 kHz. Guard bands = 4 × 10 = 40 kHz. **Total = 540 kHz.**
+
+**Worked example 2 (guard band 5 kHz):** 5 × 100 = 500 kHz. 4 × 5 = 20 kHz. **Total = 520 kHz.**
+
+**Worked example 3 (reverse):** a 700 kHz link carries 6 channels with 10 kHz guard bands. Channel bandwidth = (700 − 5 × 10) / 6 = 650 / 6 ≈ **108.3 kHz**.
+
+### 2. TDM – Time Division Multiplexing
+- All signals use the **same frequency but at different times**. GfG: *"each user periodically gets the entire bandwidth for a small burst of time."*
+- Each connection gets a **time slot**. One round of slots from all inputs is called a **frame**.
+- Used for **digital** signals. So *"Which multiplexing technique transmits digital signals?"* → **TDM**.
+
+**How TDM works (step by step):**
+1. The MUX looks at input 1, takes one unit (bit / byte / character), puts it in slot 1.
+2. It moves to input 2, then input 3 ... in **round-robin** order (like a rotating switch).
+3. After the last input, one **frame** is complete; sync (framing) bits may be added at the start.
+4. The frames go out on the high-speed link one after another.
+5. The DEMUX, which is in sync with the MUX, sends slot 1 to output 1, slot 2 to output 2, and so on.
+
+```
+Input A: A1 A2 A3          Frame 1     Frame 2     Frame 3
+Input B: B1 B2 B3   MUX →  [A1 B1 C1] [A2 B2 C2] [A3 B3 C3]  → DEMUX
+Input C: C1 C2 C3
+```
+
+#### Types of TDM
+- **Synchronous TDM:** every input has a **fixed slot in every frame**, even if it has no data. Empty slots waste capacity. Number of slots per frame = number of inputs. Needs **synchronisation (framing) bits** at the start of each frame. Examples: **T-1, E-1, ISDN**.
+- **Statistical (asynchronous) TDM:** slots are given **only to inputs that have data**. No empty slots, so capacity is fully used. Each slot must carry the **address** of its data. Number of slots per frame is **less than** the number of inputs. Uses buffering.
+- **Interleaving TDM:** a rotating switch at each end takes units in turn (bit, byte or character interleaving).
+
+#### Synchronous TDM vs Statistical TDM (GfG table)
+
+| Aspect | Synchronous TDM | Statistical TDM |
+|---|---|---|
+| Slot allocation | Fixed, predetermined | Dynamic, only on demand |
+| Slots per frame | = number of input lines | < number of input lines |
+| Empty slots | Yes (wasted) | No |
+| Synchronisation bits | Needed | Not needed |
+| Addressing | Not needed (position tells owner) | Each slot carries an address |
+| Buffering | Not used | Used (queues) |
+| Latency | Low, predictable | Can increase at peak |
+| Complexity | Simple | More complex |
+
+#### TDM formulas (synchronous)
+Let `n` = number of inputs, each input rate `R`, unit = `k` bits per slot.
+- **Input unit duration** = `k / R` (e.g. 1 bit at 1 kbps = 1 ms).
+- **Frame duration** = input unit duration (one frame carries one unit from each input).
+- **Frame rate** = `1 / frame duration` = `R / k` frames per second.
+- **Output bit rate** = `n × R` (+ sync bits × frame rate if sync bits exist).
+- **Output unit (slot) duration** = input unit duration / `n`.
+- **Rate given frames and slot size:** `rate = frames per second × bits per slot` (per input).
+
+**Worked example A:** link sends 4000 frames/s, each slot has 8 bits → rate of one input = 4000 × 8 = **32 kbps**.
+
+**Worked example B (Forouzan-style figure, not from GfG):** 4 inputs, each 1 kbps, unit = 1 bit.
+- (a) Input bit duration = 1 / 1000 = **1 ms**.
+- (b) Output bit duration = 1 ms / 4 = **250 µs**.
+- (c) Output bit rate = 4 × 1 kbps = **4 kbps**.
+- (d) Output frame rate = **1000 frames/s** (same as input unit rate).
+
+**Worked example C (character interleaving + sync bit, not from GfG):** 4 sources, each 250 characters/s, 1 sync bit per frame.
+- (a) Data rate of each source = 250 × 8 = **2000 bps = 2 kbps**.
+- (b) Duration of each character in a source = 1 / 250 = **4 ms**.
+- Frame rate = 250 frames/s; frame duration = 4 ms.
+- Bits per frame = 4 × 8 + 1 = **33 bits**; link rate = 33 × 250 = **8250 bps**.
+
+**Worked example D (TDMA with sync bits, not from GfG):** 8 pairs, each sampled at 8 kHz, 16 bits/sample, 2 sync bits per frame.
+- Bits per frame = 8 × 16 + 2 = **130 bits**.
+- Frames per second = 8000 (one sample per source per frame).
+- Line rate = 130 × 8000 = **1,040,000 bps = 1.04 Mbps**.
+
+#### Pulse stuffing (bit padding)
+When inputs have different but close rates, the MUX adds dummy bits to the slower input so all look equally fast (not from GfG).
+**Example:** 190 kbps and 180 kbps, no sync bits. Stuff the 180 kbps channel up to 190 kbps.
+- (a) Frame size = 1 bit from each channel = **2 bits**.
+- (b) Frame rate = **190,000 frames/s**.
+- (c) Frame duration = 1 / 190,000 ≈ **5.26 µs**.
+- (d) Data rate = 2 × 190,000 = **380 kbps**.
+
+#### Circuit transfer time in a TDM network (Kurose-style, not from GfG)
+`slot rate = link rate / number of slots`
+`transfer time = setup time + (file size / slot rate)`
+
+**Example E:** rate 1.536 Mbps, 32 slots, file 960,000 bits, setup 800 ms.
+- Slot rate = 1,536,000 / 32 = 48,000 bps.
+- Transmission = 960,000 / 48,000 = 20 s.
+- **Total = 20 + 0.8 = 20.8 s.**
+
+**Example F:** 2 files × 500,000 bits, 16 slots, 1.5 Mbps, 30 ms setup, no propagation delay.
+- Slot rate = 1,500,000 / 16 = 93,750 bps.
+- Both files on the same circuit: 1,000,000 / 93,750 = 10.667 s → **total ≈ 10.697 s**.
+- (If each file had its own circuit in parallel: 500,000 / 93,750 = 5.333 s + 0.03 = 5.363 s.) Always state your assumption.
+
+### 3. T-carrier and E-carrier hierarchy
+**T-1 frame:** 24 voice channels × 8 bits + 1 framing bit = **193 bits per frame**. A voice channel is sampled 8000 times/s, so there are **8000 frames/s**.
+`T-1 rate = 193 × 8000 = 1,544,000 bps = 1.544 Mbps` (user data = 24 × 64 kbps = 1.536 Mbps; framing = 8 kbps).
+
+| Line | Voice channels | Rate | Notes (not from GfG) |
+|---|---|---|---|
+| DS-0 | 1 | 64 kbps | one PCM voice |
+| T-1 (DS-1) | 24 | 1.544 Mbps | North America, Japan |
+| T-2 (DS-2) | 96 | 6.312 Mbps | 4 × T-1 |
+| T-3 (DS-3) | 672 | 44.736 Mbps | 28 × T-1 |
+| T-4 (DS-4) | 4032 | 274.176 Mbps | 6 × T-3 |
+| E-1 | 30 (+2 control) | 2.048 Mbps | Europe, Bangladesh (32 × 64 kbps) |
+
+**Design example (T-carrier for an office, not from GfG):** 1000 lines now, +100 per year, life 15 years.
+1. Lines needed at end of life = 1000 + 100 × 15 = **2500**.
+2. Using T-1 (24 channels): 2500 / 24 = 104.17 → **105 T-1 lines**.
+3. Or using T-3 (672 channels): 2500 / 672 = 3.72 → **4 T-3 lines** (= 2688 channels, 188 spare).
+4. Mention: each voice = 64 kbps PCM, 8000 frames/s; total traffic ≈ 2500 × 64 kbps = 160 Mbps.
+
+### 4. WDM – Wavelength Division Multiplexing
+- The **optical version of FDM**. Many light signals with different **wavelengths (colours, "lambdas")** share one optical fibre. At the receiver a demultiplexer (a prism / grating) splits them again.
+- How it works (GfG): each signal on its own wavelength → combined into one fibre → separated by wavelength at the far end → routed to its destination.
+- Used in telecom, cable TV, ISPs and data centres for high-speed long-distance links.
+- **DWDM (Dense WDM):** about **80 channels**, spacing **0.8 nm or less**, very high capacity.
+- **CWDM (Coarse WDM):** up to about **18 channels**, spacing **20 nm**, cheaper.
+- **WDM advantages over TDM (GfG):** higher data rate and capacity, lower power, less complex equipment, easy upgrade.
+
+### 5. CDM / CDMA – Code Division
+Every signal has a **unique code** and all signals use the **same time and the same frequency**. The receiver uses the code to pull out its own signal. Used in CDMA phones and 3G (see Spread Spectrum topic). GfG notes it improves security because only the right code can decode.
+
+### 6. OFDM and SDM (GfG, short)
+- **OFDM:** like FDM but uses many closely spaced, overlapping but **orthogonal** sub-carriers, so no guard band is wasted. Used in digital radio (DAB, DRM), satellite radio, wired data; also Wi-Fi and 4G LTE (not from GfG).
+- **SDM (Space Division):** uses separate physical paths (or mixes FDM and TDM ideas); used in some passive optical networks.
+
+### FDM vs TDM vs WDM (GfG table)
+
+| Point | FDM | TDM | WDM |
+|---|---|---|---|
+| Full name | Frequency Division Multiplexing | Time Division Multiplexing | Wavelength Division Multiplexing |
+| Signal type | Analog (needs guard band) | Digital and analog | Optical |
+| Sharing by | Frequency band | Time slot | Light wavelength |
+| Timing | All at once | One after another | All at once |
+| Guard | Guard band | Guard time / sync bits | Wavelength spacing |
+| Interference | Cross-talk possible | Little (needs sync) | Very low |
+| Used in | Radio, TV | GSM, SDH, T-1 | Long-distance high-capacity fibre |
+
+### FDM vs TDM (short answer form)
+
+| FDM | TDM |
+|---|---|
+| Shares frequency | Shares time |
+| Signals sent simultaneously | Signals sent one by one in slots |
+| Mainly analog | Mainly digital |
+| Needs guard bands | Needs synchronisation (framing) bits |
+| Circuit complex (filters, carriers) | Circuit simpler |
+| More cross-talk | Less cross-talk |
+
+### FDMA vs TDMA vs CDMA (multiple access)
+These share a channel among **different users** in different places (mobile phones).
+
+| Point | FDMA | TDMA | CDMA |
+|---|---|---|---|
+| Shares | Frequency bands | Time slots | Codes (both time and frequency) |
+| Data rate | Low | Medium | High |
+| Synchronisation | Not required | Required | Not required |
+| Signal | Continuous | Burst | Digital |
+| Flexibility | Limited | Moderate | High |
+| Example | 1G AMPS | 2G GSM | 3G / IS-95 |
+
+**TDM vs TDMA:**
+
+| TDM | TDMA |
+|---|---|
+| Multiplexing technique at one place (one MUX combines local signals) | Multiple **access** technique: separate users in different places share a channel |
+| Signals combined physically at the MUX | Each user transmits in its own burst through the air |
+| Used in T-1/E-1, SDH backbone | Used in GSM (8 slots per carrier) |
+| Synchronisation inside one device | Synchronisation among all mobile stations + guard times |
+
+### Advantages and disadvantages of multiplexing (GfG)
+**Advantages:**
+- Efficient bandwidth use; one line instead of many.
+- More data sent at the same time.
+- Scalable: new streams can be added without new cables.
+- Flexible: TDM, FDM, WDM, CDM for different needs.
+- Cost-effective infrastructure.
+
+**Disadvantages:**
+- Synchronisation of many streams is hard (risk of errors).
+- Extra latency from MUX/DEMUX processing.
+- Signal degradation over long distance (needs repeaters).
+- More complex resource management.
+- **Single point of failure:** if the MUX fails, all channels fail.
+
+### Common exam traps & quick MCQ facts
+- MUX = n inputs → 1 output; DEMUX = 1 input → n outputs.
+- 5 channels need **4** guard bands, not 5.
+- FDM → analog; TDM → digital; WDM → optical (light).
+- "Different carrier frequency for each signal" → **FDM**.
+- WDM is the optical form of **FDM**, not TDM.
+- Synchronous TDM wastes empty slots; statistical TDM carries **addresses**.
+- T-1 = 24 channels, 193 bits/frame, 8000 frames/s, **1.544 Mbps**.
+- E-1 = 32 slots (30 voice), **2.048 Mbps**.
+- One PCM voice channel = 8 bits × 8000 = **64 kbps** (DS-0).
+- DWDM ≈ 80 channels at ≤ 0.8 nm; CWDM ≈ 18 channels at 20 nm.
+- GSM uses **TDMA + FDMA**; 1G AMPS uses **FDMA**; IS-95 uses **CDMA**.
+- OFDM sub-carriers are **orthogonal**, so they may overlap without interference.
+- Frame duration in synchronous TDM = duration of one input unit.
+
+### How to answer the previous questions
+- **"Device that selects several inputs and sends them on one medium"** → Multiplexer (MUX).
+- **"4000 frames/s, 8 bits per slot, TDM rate?"** → 4000 × 8 = 32 kbps.
+- **"5 channels × 100 kHz, guard band 5 kHz / 10 kHz"** → 500 + 4 × guard = 520 kHz / 540 kHz. Show the formula and say why 4 guard bands.
+- **"Each signal modulated on a different carrier frequency"** → FDM.
+- **"Which technique transmits digital signals?"** → TDM.
+- **"Differentiate TDM, FDM, WDM; how TDM works" / "types of multiplexing"** → give the 3-way table, then the 5-step TDM process + frame sketch, then sync vs statistical TDM.
+- **"Technique for simultaneous transmission over one link"** → Multiplexing (define MUX/DEMUX, list types).
+- **"FDM vs TDM" (Bangla too)** → use the short FDM vs TDM table.
+- **"Show T-1 = 1.544 Mbps"** → 24 × 8 + 1 = 193 bits; × 8000 = 1.544 Mbps.
+- **"Design a T-carrier TDM system for 1000 + 100/year for 15 years"** → 2500 lines → 105 T-1 or 4 T-3; explain 64 kbps per voice and T-1 frame.
+- **"TDM vs TDMA"** → use the TDM vs TDMA table.
+- **"TDMA, 8 pairs, 8 kHz, 16 bits, 2 sync bits"** → (8 × 16 + 2) × 8000 = 1.04 Mbps.
+- **"Pulse stuffing 190 / 180 kbps"** → frame 2 bits, 190,000 frames/s, 5.26 µs, 380 kbps.
+- **"TDM transfer time" (1.536 Mbps, 32 slots, 960000 bits, 800 ms)** → 48 kbps per slot → 20 s + 0.8 s = 20.8 s; same method for 1.5 Mbps / 16 slots / 30 ms → ≈ 10.70 s (state assumption).
+- **"4 sources, 250 chars/s, 1 sync bit"** → 2 kbps per source, 4 ms per character (frame = 33 bits, link 8250 bps).
+- **"Synchronous TDM figure, unit 1 bit"** → input bit duration = 1/R, output bit duration = 1/(nR), output rate = nR, frame rate = R (e.g. 1 ms, 250 µs, 4 kbps, 1000 frames/s for 4 × 1 kbps).
+
+*Source (GfG): types-of-multiplexing-in-data-communications, frequency-division-and-time-division-multiplexing, difference-between-fdmtdm-and-wdm, difference-between-fdma-tdma-and-cdma — https://www.geeksforgeeks.org/computer-networks/types-of-multiplexing-in-data-communications/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-synchronous-tdm-and-statistical-tdm/ ; https://www.geeksforgeeks.org/multiplexing-channel-sharing-in-computer-network/*
 
 **Previous MCQ questions:**
 - **A device that allows one of several analog or digital input signals which are to be selected and transmits input that is selected into a single medium is called-** *[Probashi Kallyan Bank Programmer: 2019 compact it 213 (ET: AUST)]*
@@ -3543,8 +3756,21 @@ Three inputs share one link and are separated again at the far end.
 
 ## Wi-Fi, Bluetooth & WiMAX (14, 7)
 
+### What is a wireless network?
+A **wireless network** connects devices using **radio waves (or infrared / microwaves)** instead of cables. Devices send data through the air to an **access point** or directly to each other.
+- **Why it exists:** no cabling cost, mobility (laptops, phones), quick setup in places where cables are hard (old buildings, villages, battlefields).
+- **Families by range (short → long):** **Bluetooth (PAN, ~10 m) → Wi-Fi (WLAN, ~100 m) → WiMAX (WMAN, up to ~50 km) → Cellular (WWAN, nationwide)**. This order is a favourite written question.
+
+| Technology | IEEE standard | Network type | Typical range | Typical speed |
+|---|---|---|---|---|
+| Bluetooth | 802.15.1 | PAN | ~10 m (≈30 feet) | ~1-3 Mbps (Classic) |
+| Zigbee | 802.15.4 | PAN / sensor | 10-100 m | 250 kbps (not from GfG) |
+| Wi-Fi | 802.11 | LAN (WLAN) | ~30-100 m | Mbps to Gbps |
+| WiMAX | 802.16 | MAN (WMAN) | up to ~50 km | ~70-75 Mbps |
+| Cellular (4G/5G) | 3GPP (not IEEE) | WAN | many km per cell, country-wide | Mbps to Gbps |
+
 ### Wi-Fi
-**Wi-Fi** is wireless networking that lets devices communicate without cables. It is defined by the **IEEE 802.11** family of standards and works by sending data over radio bands. (Wi-Fi is a brand name of the Wi-Fi Alliance; it is often read as "Wireless Fidelity".)
+**Wi-Fi** is wireless networking that lets devices communicate without cables. It is defined by the **IEEE 802.11** family of standards and works by sending data over radio bands. (Wi-Fi is a brand name of the Wi-Fi Alliance; it is often read as **"Wireless Fidelity"**.) So *"Wi-Fi stands for Wireless ___"* → **Fidelity**. Wi-Fi is a **LAN (WLAN)** technology, used for **wireless Internet / networking**.
 
 **Frequency bands**
 - **2.4 GHz:** longest range, lower speed, more interference (microwave ovens, Bluetooth).
@@ -3566,19 +3792,112 @@ Single-band routers use one band; dual-band use 2.4 + 5 GHz; tri-band add 6 GHz.
 | 802.11ax (6E) | 2021 | + 6 GHz | 9.6 Gbps | Wi-Fi 6E |
 | 802.11be | 2024 | 2.4, 5, 6 GHz | up to 46 Gbps | Wi-Fi 7 |
 
-802.11b was more successful than 802.11a although slower. 802.11n introduced dual-band.
+802.11b was more successful than 802.11a although slower. 802.11n introduced dual-band and MIMO (multiple antennas).
 
-**802.11 architecture**
+**Backward compatibility trap:** a network runs at the speed of its **slowest common standard**. A laptop that supports 802.11g/n but never goes above **11 Mbps** is connected to an **802.11b-only router** (11 Mbps is the 802.11b maximum).
+
+**Other 802.11 letters often asked (not from GfG):** 802.11e = QoS, 802.11h = spectrum management for 5 GHz (DFS/TPC, Europe), 802.11i = security (WPA2), 802.11s = mesh.
+
+### 802.11 architecture
+- **Station (STA):** any wireless device (laptop, phone).
 - **BSS (Basic Service Set):** a group of stations around an **Access Point (AP)**.
   - *Infrastructure BSS:* stations talk through the AP (which bridges to the wired network).
-  - *Independent BSS (ad hoc):* stations talk directly with no AP.
+  - *Independent BSS (IBSS, ad hoc):* stations talk directly with **no AP**. So *"wireless network configured without an access point"* → **Ad hoc**.
 - **ESS (Extended Service Set):** several BSSs joined by a **distribution system** (wired backbone). Users can **roam** between APs.
-- **Access point:** connects the wireless medium to the wired system; works at Layer 2. A **hotspot** is a place with an AP giving Internet.
+- **Access point:** connects the wireless medium to the wired system; works like a bridge at **Layer 2 (Data Link)**.
+- **SSID:** the network name broadcast by the AP (not from GfG).
+- A **hotspot** is a public place (café, airport) where an AP gives **wireless Internet access**.
 - The MAC layer offers services such as association, authentication, distribution, integration and privacy.
-- **CSMA/CA** (collision *avoidance*) is used because a wireless device cannot listen while sending. Wired Ethernet uses CSMA/CD.
+
+```mermaid
+flowchart LR
+  L["Laptop"] -.->|"Radio"| AP["Access Point (BSS)"]
+  P["Phone"] -.->|"Radio"| AP
+  AP --> DS["Distribution system / wired LAN"]
+  DS --> I["Internet"]
+```
+Wireless devices reach the Access Point by radio. The AP joins them to the wired network and the Internet.
+
+**Infrastructure vs Ad hoc mode**
+
+| Point | Infrastructure mode | Ad hoc mode |
+|---|---|---|
+| Access point | Required | Not used |
+| Communication | Station → AP → station | Station → station directly |
+| Internet access | Easy through AP | Only if one node shares |
+| Scale | Large (ESS, roaming) | Small, temporary |
+| Example | Office / home Wi-Fi | Two laptops sharing files, battlefield |
+
+**Wi-Fi mesh network:** several cooperating nodes (one main router + satellites) cover the whole home with one SSID and steady throughput. This is the popular answer for *"smooth Wi-Fi for gaming, streaming and smart home devices"* → **Wi-Fi Mesh Network System**.
+
+### Why CSMA/CA in wireless instead of CSMA/CD?
+Both are versions of **CSMA (Carrier Sense Multiple Access)**: a device first **senses** the channel and sends only if it is idle.
+
+- **CSMA/CD (Collision Detection)** – wired Ethernet: send, keep listening, and if a collision is detected stop, send a jam signal and back off.
+- **CSMA/CA (Collision Avoidance)** – Wi-Fi: try to **avoid** the collision before it happens, because in wireless the collision **cannot be detected** reliably.
+
+Reasons CSMA/CD fails in wireless (GfG):
+1. **Hidden terminal problem:** A and C are both in range of B but **not of each other**. Both sense "idle" and send to B. Their frames collide at B, but A and C never notice.
+2. A wireless radio usually **cannot transmit and listen at the same time** (its own strong signal drowns the weak incoming one).
+3. Signal strength fades fast with distance, so the sender's view of the channel differs from the receiver's view.
+4. **Exposed terminal problem:** C hears B sending to A and wrongly waits, even though C could safely send to D.
+
+**How CSMA/CA works (step by step):**
+1. Sense the channel. If busy, wait.
+2. When idle, wait a short gap called **IFS (Inter-Frame Space)** (not from GfG).
+3. Then wait a **random backoff** time from the **contention window**.
+4. (Optional) Send **RTS (Request To Send)**; receiver replies **CTS (Clear To Send)**. Nodes that hear the CTS stay silent → solves the hidden terminal.
+5. Send the data frame.
+6. Receiver sends an **ACK**. No ACK → assume collision → back off and retry.
+
+| Feature | CSMA/CD | CSMA/CA |
+|---|---|---|
+| Idea | Detect collision after it happens | Avoid collision before it happens |
+| Used in | Wired shared Ethernet (802.3) | Wireless LAN (802.11) |
+| Collision handling | Stop + jam + back off | Random backoff, RTS/CTS |
+| ACK | Not standard | Used to confirm delivery |
+| Works with hidden nodes | No | Yes (with RTS/CTS) |
 
 ### Bluetooth
-Short-range wireless for personal devices (headsets, keyboards, mouse, phone pairing). Standard **IEEE 802.15.1**, band **2.400–2.483 GHz**, modulation **GFSK**, range about **10 m** (a personal area network), speed about 2.1 Mbps (older versions), low power.
+**Bluetooth** is a **short-range wireless** technology that lets devices exchange data over radio waves without cables, mainly for simple, low-power, personal connectivity (GfG).
+- Standard **IEEE 802.15.1**, band **2.4 GHz ISM (2.400–2.483 GHz)**, modulation **GFSK**, uses **frequency hopping** to avoid interference.
+- Range about **10 m (≈ 30 feet)** for common Class 2 devices → a **PAN (Personal Area Network)** device.
+- Speed: about **1-3 Mbps** for Classic (older figure 2.1 Mbps).
+- Named after the Danish king Harald Bluetooth (not from GfG).
+
+**Versions (GfG):**
+- **Bluetooth Classic (BR/EDR):** continuous data and audio streaming (headphones, speakers, keyboards); more power.
+- **Bluetooth Low Energy (BLE):** sends small amounts of data now and then, very low power; used in wearables, sensors, IoT, health monitors.
+
+**Bluetooth network architecture (GfG):**
+- **Piconet:** **1 master (primary) + up to 7 active slaves (secondaries)**. The master controls the hopping pattern.
+- **Scatternet:** several piconets joined because a device belongs to more than one piconet (acts as a bridge).
+
+```
+   Piconet 1                 Piconet 2
+ S1   S2   S3              S5     S6
+   \  |  /                   \   /
+     M1 ------- S4 (bridge) ---- M2
+   /     \                      |
+ S7       S8                    S9
+   (M = master, S = slave; S4 is in both piconets → scatternet)
+```
+
+**Bluetooth protocol stack (GfG):**
+
+| Layer | Function |
+|---|---|
+| Radio (RF) | Air interface, modulation, frequency hopping |
+| Baseband | MAC-like: connection set-up, addressing, timing |
+| Link Manager (LMP) | Authentication, encryption, link management |
+| L2CAP | Segmentation, reassembly, multiplexing |
+| SDP | Service discovery (what a device can do) |
+| RFCOMM | Serial port emulation (cable replacement) |
+| OBEX | File and object exchange |
+
+**Advantages:** low cost, easy, no cables, ad hoc pairing, voice + data, low power (BLE), very widely supported.
+**Disadvantages:** short range, low speed vs Wi-Fi, 2.4 GHz interference, security risks if pairing is weak, classic piconet has no routing (Bluetooth Mesh adds multi-hop).
+**Uses:** wireless headsets, keyboards/mice, car hands-free, file/photo transfer, fitness trackers, medical sensors.
 
 ### Bluetooth vs Wi-Fi (GfG)
 
@@ -3594,28 +3913,97 @@ Short-range wireless for personal devices (headsets, keyboards, mouse, phone pai
 | Modulation | GFSK | OFDM, QAM |
 | Devices | Few connections | Many devices |
 | Needs | Bluetooth adapter | Router + adapter |
+| Network type | PAN | LAN |
 
 ### WiMAX
 **WiMAX (Worldwide Interoperability for Microwave Access)** is based on **IEEE 802.16**. It is called "Wi-Fi on steroids" because it gives more speed and coverage. It is a **MAN** technology.
 - **Range up to 50 km**, **speed up to 70–75 Mbps**, works even without line of sight.
 - **Layers:** *Physical* (frequency, sync, encoding; uses QPSK, 16-QAM, 64-QAM), *MAC* (point-to-multipoint, based on CSMA/CA), *Convergence* (converts upper-layer data units to MAC units).
+
+**How WiMAX works (step by step):**
+1. The ISP connects a **WiMAX base station (tower)** to its wired backbone (fibre).
+2. The tower covers a large area (several km, up to ~50 km).
+3. Customer equipment (an outdoor/indoor **CPE**, a USB dongle or built-in WiMAX card) talks to the tower.
+4. **Non-line-of-sight (NLOS)** mode: lower frequency, signal bends around obstacles — for normal users.
+5. **Line-of-sight (LOS)** mode: dish antenna pointed at the tower, higher frequency, more speed — used for backhaul between towers.
+6. The base station schedules who sends when (point-to-multipoint MAC), so QoS can be given.
+(Steps 3-6 partly not from GfG.)
+
 - **Advantages:** wide coverage (good for rural areas), high rates, scalable, international standard, cost-effective. **Limitations:** meant for fixed or nomadic use, not fast mobility; interference, eavesdropping and jamming risks; few devices; poor penetration through obstacles.
-- **Uses:** broadband access, wireless backhaul, public safety, smart grids, telemedicine, VoIP, video surveillance.
-- **Comparison (short → long range):** Bluetooth → Wi-Fi → WiMAX → cellular.
+- **Uses:** broadband access, wireless backhaul, public safety, smart grids, telemedicine, VoIP, video surveillance. In Bangladesh, **Banglalion** and **Qubee** gave WiMAX Internet (not from GfG).
 
 ### Wi-Fi vs WiMAX
-Wi-Fi: 802.11, WLAN, about 30–100 m, best mobility and huge device support. WiMAX: 802.16, WMAN, up to 50 km, fixed/nomadic, fewer devices.
 
-```mermaid
-flowchart LR
-  L["Laptop"] -.->|"Radio"| AP["Access Point (BSS)"]
-  P["Phone"] -.->|"Radio"| AP
-  AP --> DS["Distribution system / wired LAN"]
-  DS --> I["Internet"]
-```
-Wireless devices reach the Access Point by radio. The AP joins them to the wired network and the Internet.
+| Point | Wi-Fi | WiMAX |
+|---|---|---|
+| Standard | IEEE 802.11 | IEEE 802.16 |
+| Network | WLAN | WMAN |
+| Range | ~30-100 m | up to ~50 km |
+| Speed | Mbps to Gbps (newer) | ~70-75 Mbps |
+| MAC | CSMA/CA (contention) | Scheduled, point-to-multipoint |
+| QoS | Weak (802.11e adds) | Built-in |
+| Spectrum | Unlicensed 2.4/5/6 GHz | Licensed and unlicensed (2-66 GHz) |
+| Mobility | Good inside a building | Fixed / nomadic |
+| Device support | Huge | Few |
 
-*Source (GfG): wi-fi-standards-explained, wimax-in-computer-network, difference-between-bluetooth-and-wi-fi, ieee-802-11-architecture — https://www.geeksforgeeks.org/computer-networks/wi-fi-standards-explained/*
+### Cellular network (short)
+A **cellular network** divides a big area into small **cells**, each with a **base station (BTS / eNodeB / gNodeB)**. Neighbouring cells use different frequencies; far cells **reuse** them. A moving phone is passed from cell to cell by **handoff**. Generations: 1G analog (FDMA) → 2G GSM (TDMA) → 3G (CDMA/WCDMA) → 4G LTE (OFDMA) → 5G. It has the longest range of the four technologies (see Cellular Networks topic).
+
+### Wireless ad hoc network vs Wireless sensor network (GfG)
+- **Ad hoc network:** wireless network **without infrastructure** (no AP). Nodes move freely and topology changes quickly. Includes MANET, VANET, mesh.
+- **Wireless sensor network (WSN):** many tiny, cheap sensor nodes **sense the environment** (temperature, humidity, light) and send the data hop by hop to a **sink** (base station).
+
+| Aspect | Wireless ad hoc network | Wireless sensor network |
+|---|---|---|
+| Purpose | General communication | Sensing a specific environment |
+| Design | Application-independent | Application-dependent |
+| Number of nodes | Few, powerful | Very many, tiny, cheap |
+| Medium | Radio waves | Radio, infrared, optical |
+| Routing | Hop-to-hop | Query-based or location-based |
+| Traffic | Point-to-point | Many-to-one (to sink), one-to-many |
+| Addressing | IP address | Local MAC / spatial address |
+| Data rate | High | Low |
+| Data type | Voice, video, files | Sensor readings |
+| Power | Can be high | Very low (battery for years) |
+| Mobility | Nodes mobile | Nodes mostly stationary |
+| Topology | Peer-to-peer | Hierarchical or mesh |
+| Protocols | Standard TCP/IP | Custom low-energy protocols |
+| Applications | Military battlefield, disaster rescue, Bluetooth PAN | Environment, health care, agriculture, positioning |
+
+### Common exam traps & quick MCQ facts
+- Wi-Fi = **Wireless Fidelity**, IEEE **802.11**, a **LAN** technology.
+- Bluetooth = IEEE **802.15.1**, **PAN**, ~**10 m / 30 feet**, 2.4 GHz, frequency hopping.
+- WiMAX = IEEE **802.16**, **MAN**, ~**50 km**.
+- Shortest range of Bluetooth, Wi-Fi, WiMAX, cellular → **Bluetooth**.
+- Piconet = 1 master + **7** active slaves; joined piconets = **scatternet**.
+- 802.11n max = **600 Mbps**; 802.11b = **11 Mbps**; 802.11a/g = **54 Mbps**.
+- 802.11a uses **5 GHz**; 802.11b/g use **2.4 GHz**.
+- Access point works at **Layer 2 (Data Link)**.
+- Network without an access point → **ad hoc (IBSS)**.
+- Hotspot → place offering **wireless Internet** via an AP.
+- Wi-Fi uses **CSMA/CA**; wired Ethernet uses **CSMA/CD**.
+- RTS/CTS solves the **hidden terminal** problem.
+- Laptop stuck at 11 Mbps → router is **802.11b only**.
+- Smooth Wi-Fi across a home → **mesh Wi-Fi system**.
+
+### How to answer the previous questions
+- **"Wi-Fi stands for / full form"** → Wireless Fidelity (IEEE 802.11).
+- **"Bluetooth is good for about ..."** → ~30 feet (10 m).
+- **"Which technology has the shortest range?" / "order Wi-Fi, Bluetooth, WiMAX, cellular by distance"** → Bluetooth < Wi-Fi < WiMAX < Cellular (give ranges from the first table).
+- **"Max data rate of 802.11n"** → 600 Mbps.
+- **"Access point operates in which OSI layer?"** → Data Link (Layer 2).
+- **"What is hotspot? / Wi-Fi is for?"** → wireless Internet access through an AP.
+- **"Bluetooth is which type? / Wi-Fi is which type of network?"** → PAN / LAN (WLAN).
+- **"Popular technology for smooth Wi-Fi for gaming, streaming, smart home"** → Wi-Fi mesh network system.
+- **"Wireless network without an access point"** → ad hoc.
+- **"802.11g laptop limited to 11 Mbps"** → router is 802.11b only.
+- **"Describe Wi-Fi, Bluetooth, WiMAX" / "Explain Bluetooth, Wi-Fi and cellular"** → definition + standard + band + range + speed + uses for each, then the range comparison table.
+- **"How does WiMAX work?"** → tower + CPE, LOS/NLOS modes, 802.16 layers (physical, MAC, convergence), range/speed.
+- **"Wi-Fi network; Wi-Fi sensor network vs ad hoc network"** → Wi-Fi intro + BSS/ESS, then the ad hoc vs WSN table.
+- **"Broadband Wi-Fi vs WiMAX"** → use the Wi-Fi vs WiMAX table.
+- **"What is a wireless network? Why CSMA/CA instead of CSMA/CD?"** → define; then hidden terminal + cannot listen while sending; CSMA/CA steps with IFS, backoff, RTS/CTS, ACK.
+
+*Source (GfG): wi-fi-standards-explained, wimax-in-computer-network, difference-between-bluetooth-and-wi-fi, ieee-802-11-architecture — https://www.geeksforgeeks.org/computer-networks/wi-fi-standards-explained/ ; https://www.geeksforgeeks.org/computer-networks/bluetooth/ ; https://www.geeksforgeeks.org/computer-networks/carrier-sense-multiple-access-csma/ ; https://www.geeksforgeeks.org/computer-networks/collision-avoidance-in-wireless-networks/ ; https://www.geeksforgeeks.org/differences-between-wireless-adhoc-network-and-wireless-sensor-network/*
 
 **Previous MCQ questions:**
 - **Wi-Fi stands for the Wireless ________** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*
@@ -3645,7 +4033,23 @@ Wireless devices reach the Access Point by radio. The AP joins them to the wired
 ## DNS (Domain Name System) (6, 14)
 
 ### What is DNS?
-DNS is the **phone book of the Internet**. People remember names like `google.com`; computers need IP addresses. DNS **translates a domain name into the IP address** of the server that hosts the site. This is called **name resolution**. It uses **port 53**, mainly **UDP** (small queries and answers), and **TCP** for large answers and zone transfers.
+DNS is the **phone book of the Internet**. People remember names like `google.com`; computers need IP addresses. DNS **translates a domain name into the IP address** of the server that hosts the site. This is called **name resolution** (name-to-address mapping). GfG: DNS works in a **hierarchical and distributed** way and improves speed through **caching**.
+- Layer: **Application layer** protocol.
+- Port **53**. It uses **UDP** for normal queries and **TCP** for large answers and zone transfers. So it uses both of the TCP/IP transport protocols.
+- Defined in RFC 1034 / 1035 (not from GfG).
+
+**Why DNS exists:** IP addresses are hard to remember and can change (server moves to a new host). With DNS the name stays the same; only the record is updated.
+
+**Analogy:** your phone's contact list. You tap "Ammu"; the phone looks up the number and dials it. DNS looks up the IP and the browser "dials" it.
+
+### Functions of DNS
+1. **Forward resolution:** name → IP (A / AAAA records).
+2. **Reverse resolution:** IP → name (PTR records).
+3. **Mail routing:** tells which server receives mail for a domain (MX records).
+4. **Aliasing:** one name points to another (CNAME).
+5. **Load distribution:** one name can return several IPs (round-robin DNS) (not from GfG).
+6. **Verification / security text:** TXT records (SPF, domain ownership proof).
+7. **Caching** to make repeat lookups fast.
 
 ### Hierarchy (five levels)
 Read a name from right to left. Example `www.example.com.`
@@ -3653,20 +4057,38 @@ Read a name from right to left. Example `www.example.com.`
 2. **Top-Level Domain (TLD)** – `.com`, `.org`, `.net`, `.edu` or a country code like `.bd`.
 3. **Second-level domain** – the registered name (`example`).
 4. **Subdomain** – `www`, `mail`, `blog`.
-5. **Hostname** – a specific server or device.
-ICANN controls the domain system of the world.
+5. **Hostname** – a specific server or device (`web1`, `mailserver`, `ftp`).
+**ICANN** (Internet Corporation for Assigned Names and Numbers) controls the domain system of the world. (In Bangladesh `.bd` is managed by BTCL — not from GfG.)
+
+```
+                       . (root)
+          ┌─────────────┼──────────────┐
+         com           org             bd
+          │                          ┌──┴───┐
+       example                      gov     com
+          │                          │
+         www                        uv
+                                     │
+                                    xyz      → xyz.uv.gov.bd
+```
 
 ### Types of domains
 - **gTLD (generic):** `.com`, `.org`, `.net`; not tied to a country.
 - **ccTLD (country code):** `.in`, `.us`, `.uk`, `.jp`, `.bd`; managed by national authorities.
 - **Reverse DNS domains:** `in-addr.arpa` (IPv4) and `ip6.arpa` (IPv6).
 
+### Components (the "states/parts" of DNS)
+- **Domain name space:** the tree of names above.
+- **Resource records / zone files:** the data (A, MX, ...) stored on name servers.
+- **Name servers:** programs that hold the records and answer queries.
+- **Resolver:** the client side that asks the questions.
+
 ### DNS servers
-- **DNS resolver (recursive resolver):** usually run by the ISP; does the work for the client.
-- **Root server:** knows which servers handle each TLD.
+- **DNS resolver (recursive resolver):** usually run by the ISP (or public ones like 8.8.8.8). It sits between the client and DNS servers, starts the queries and does the work for the client.
+- **Root server:** knows which servers handle each TLD. There are 13 named root server sets (A to M) (not from GfG).
 - **TLD server:** knows the authoritative server for each domain in that TLD.
-- **Authoritative server:** holds the real records and returns the IP address.
-A **DNS client** is called a **resolver**. A DNS server stores records like A, AAAA, MX, CNAME, NS, PTR.
+- **Authoritative server:** holds the real records and returns the IP address. Primary (master) holds the original zone; secondary (slave) holds a copy via **zone transfer** (not from GfG).
+A **DNS client** is called a **resolver**. A DNS server stores records like A, AAAA, MX, CNAME, NS, PTR. So *"What does a DNS database contain?"* → name server records, hostname-to-address records **and** aliases → **all of these**.
 
 ### Resolution steps (DNS lookup)
 1. The user types a domain name in the browser.
@@ -3678,13 +4100,54 @@ A **DNS client** is called a **resolver**. A DNS server stores records like A, A
 7. The resolver sends the IP back to the browser (and caches it).
 8. The browser connects to the web server and the page loads.
 
+```mermaid
+flowchart LR
+  B["Browser"] -->|"1. IP of www.example.com?"| R["Resolver (ISP)"]
+  R -->|"2. ask"| RT["Root server"]
+  RT -->|"3. go to .com TLD"| R
+  R -->|"4. ask"| T["TLD server (.com)"]
+  T -->|"5. go to authoritative"| R
+  R -->|"6. ask"| A["Authoritative server"]
+  A -->|"7. 93.184.x.x"| R
+  R -->|"8. 93.184.x.x"| B
+```
+The resolver walks down the tree, asking one level at a time, and returns the final IP to the browser.
+
+**Worked example: hierarchical resolution of `xyz.uv.gov.bd`**
+1. Client asks its local resolver for `xyz.uv.gov.bd`; not in cache.
+2. Resolver → **root server**: "who handles `.bd`?" → referral to the `.bd` TLD server.
+3. Resolver → **`.bd` server**: "who handles `gov.bd`?" → referral to the `gov.bd` name server.
+4. Resolver → **`gov.bd` server**: "who handles `uv.gov.bd`?" → referral to the `uv.gov.bd` authoritative server.
+5. Resolver → **`uv.gov.bd` server**: "A record of `xyz.uv.gov.bd`?" → returns the IP.
+6. Resolver caches the answer (for its TTL) and gives it to the client.
+Here client→resolver is **recursive**, resolver→other servers is **iterative**.
+
 ### Query types
 - **Recursive:** the resolver does the full lookup and returns the final IP or an error.
 - **Iterative:** a server returns the best answer it has or a **referral** to another server; the resolver keeps asking.
-- **Non-recursive:** the answer is already in cache and is returned at once.
+- **Non-recursive:** the answer is already in cache (or at the authoritative server) and is returned at once.
+
+| Point | Recursive query | Iterative query |
+|---|---|---|
+| Who does the work | Server being asked (resolver) | Client/resolver keeps asking |
+| Reply | Final answer or error | Answer or referral |
+| Load on asked server | High | Low |
+| Typical use | Client → ISP resolver | Resolver → root/TLD/authoritative |
 
 ### Caching and TTL
-Caching keeps earlier answers so the next lookup is fast and load on servers is smaller. **TTL (Time To Live)**, in seconds, says how long a record may stay in cache. After TTL ends a new lookup is done. An answer coming from cache is **non-authoritative**.
+Caching keeps earlier answers so the next lookup is fast and load on servers is smaller. **TTL (Time To Live)**, in seconds, says how long a record may stay in cache (e.g. TTL 3600 = 1 hour). After TTL ends a new lookup is done. An answer coming from cache is **non-authoritative**.
+
+**DNS server vs DNS cache**
+
+| Point | DNS server (authoritative) | DNS cache |
+|---|---|---|
+| What | Holds the original zone records | Temporary copy of earlier answers |
+| Where | On name servers of the domain owner | Browser, OS, router, ISP resolver |
+| Answer type | Authoritative | Non-authoritative |
+| Lifetime | Until admin changes it | Until TTL expires |
+| Purpose | Be the source of truth | Speed up repeat lookups, reduce traffic |
+
+**Importance of DNS cache in the WWW:** pages open faster (no full lookup for each link), less load on root/TLD servers, less Internet traffic, and sites still resolve for a while if an upstream server is briefly down. Risk: stale entries and **cache poisoning**.
 
 ### DNS record types
 
@@ -3700,38 +4163,100 @@ Caching keeps earlier answers so the next lookup is fast and load on servers is 
 | **SOA** | Start of authority: zone information | – |
 
 ### Forward and reverse lookup
-- **Forward lookup:** name → IP (`nslookup example.com`).
-- **Reverse lookup:** IP → name, using PTR records. Useful in troubleshooting and for **email security** (checking sender authenticity, reducing spam).
+- **Forward lookup:** name → IP (`nslookup example.com`). Uses A/AAAA records.
+- **Reverse lookup:** IP → name, using PTR records in `in-addr.arpa` (IPv4) or `ip6.arpa` (IPv6). Example: `8.8.8.8` is looked up as `8.8.8.8.in-addr.arpa` → `dns.google`. Useful in **network diagnostics** and for **email security** (checking sender authenticity, reducing spam).
+
+| Point | Forward lookup | Reverse lookup |
+|---|---|---|
+| Input → output | Name → IP | IP → name |
+| Record | A / AAAA | PTR |
+| Zone | Normal domain zone | in-addr.arpa / ip6.arpa |
+| Use | Browsing, every connection | Troubleshooting, mail server checks, logs |
+
+### Why DNS uses UDP (and when TCP)
+**Why UDP (GfG):**
+1. **Faster:** no 3-way handshake; a query is one UDP request + one UDP reply.
+2. **Small messages:** normal queries/answers fit within **512 bytes**.
+3. **Scalable:** servers do not keep connection state, so they can answer millions of clients.
+4. **Reliability at application level:** if no reply comes, the resolver just times out and resends.
+
+**When TCP is used (GfG):**
+- Answer is **bigger than 512 bytes** (and EDNS is not supported) → retry over TCP.
+- **Zone transfer** (AXFR/IXFR) between primary and secondary servers.
+- Some resolvers are configured to use TCP always (also DNS over TLS / HTTPS — not from GfG).
+
+So *"TCP/IP is used in DNS — justify"* → DNS runs over the TCP/IP suite: it uses **UDP port 53** for queries and **TCP port 53** for large replies and zone transfers, and IP to carry them.
+
+### DNS commands
+```
+nslookup www.egcb.gov.bd          # forward lookup (Windows/Linux)
+nslookup www.egcb.gov.bd 8.8.8.8  # ask a specific DNS server
+nslookup 8.8.8.8                  # reverse lookup
+dig www.egcb.gov.bd               # Linux: detailed answer
+dig +trace www.egcb.gov.bd        # shows root -> TLD -> authoritative path
+dig -x 8.8.8.8                    # reverse lookup
+ipconfig /displaydns              # Windows: view DNS cache
+ipconfig /flushdns                # Windows: clear DNS cache
+```
+- `nslookup` prints "Server:" (your resolver) and then the "Name/Address" answer. If it says **"Non-authoritative answer"**, the reply came from a cache.
+- Protocol used: **DNS over UDP port 53** (not from GfG for command details).
+
+### DNS vs DHCP (often asked together)
+
+| Point | DNS | DHCP |
+|---|---|---|
+| Job | Name ↔ IP translation | Gives IP, mask, gateway, DNS to hosts automatically |
+| Port | 53 (UDP/TCP) | 67 server, 68 client (UDP) |
+| When used | Every time a name is used | When a device joins the network / lease renew |
+| If it fails | Names do not resolve, IPs still work | Device gets no IP (APIPA 169.254.x.x) |
+
+Other short roles: **SMTP** sends mail (port 25); **NAT** translates private IPs to a public IP; **HTTPS** carries web pages securely over TLS (port 443).
+
+### Troubleshooting: one website fails, others work
+If other sites open, DHCP, gateway and Internet link are fine. Suspect **DNS** for that domain (missing/wrong A record, expired domain, stale cache) or the **site's HTTPS/server** (expired certificate, port 443 blocked, server down).
+1. `nslookup site` → no answer = DNS problem.
+2. Try another resolver (`nslookup site 8.8.8.8`); flush cache (`ipconfig /flushdns`).
+3. `ping` / `tracert` the IP → reachability.
+4. Check port 443 / certificate; check server and firewall logs.
 
 ### Advantages
-Caching speeds up lookups; load is spread over many servers; scales to the whole Internet; the hierarchical naming is well organised.
+Caching speeds up lookups; load is spread over many servers; scales to the whole Internet; the hierarchical naming is well organised; names stay stable even if IPs change.
 ### Limitations
-Cached data can be outdated for a while; DNS can be attacked (spoofing, cache poisoning). Dynamic DNS updates records automatically when an IP changes.
+Cached data can be outdated for a while; DNS can be attacked (**spoofing, cache poisoning, DDoS on DNS servers**); if DNS fails users cannot reach sites by name. **DNSSEC** adds signatures to protect records (not from GfG). Dynamic DNS updates records automatically when an IP changes.
 
-### Related exam questions
-- "How does a browser get an IP from a URL?" → steps above.
-- "TCP/IP is used in DNS" → DNS uses UDP normally, TCP for big transfers, so it uses both.
-- "DNS server vs cache" → the server holds authoritative records; the cache holds temporary copies of earlier answers.
+### Common exam traps & quick MCQ facts
+- DNS port = **53**; mainly **UDP**, TCP for zone transfer / > 512 bytes.
+- DNS client = **resolver**.
+- Answer from cache = **non-authoritative**.
+- Domain system controlled worldwide by **ICANN**.
+- Name → IP mapping is done by **DNS** (not DHCP, not ARP; ARP maps IP → MAC).
+- A = IPv4, **AAAA = IPv6**, MX = mail, CNAME = alias, PTR = reverse, NS = name server.
+- Reverse lookup zone: **in-addr.arpa**.
+- Top of the tree = **root (.)**; `.com` = gTLD; `.bd` = ccTLD.
+- TTL is in **seconds**.
+- Lower MX preference value = **higher priority**.
+- `nslookup` / `dig` are the DNS query commands.
 
-```mermaid
-sequenceDiagram
-  participant B as Browser
-  participant R as Resolver (ISP)
-  participant Root as Root server
-  participant T as TLD server
-  participant A as Authoritative server
-  B->>R: IP of www.example.com?
-  R->>Root: Who handles .com?
-  Root->>R: Ask the TLD server
-  R->>T: Who handles example.com?
-  T->>R: Ask the authoritative server
-  R->>A: IP of www.example.com?
-  A->>R: 93.184.x.x
-  R->>B: 93.184.x.x
-```
-The resolver walks down the tree, asking one level at a time, and returns the final IP to the browser.
+### How to answer the previous questions
+- **"Who controls domains in the world?"** → ICANN.
+- **"A DNS client is called?"** → Resolver.
+- **"Response from cache is classified as?"** → Non-authoritative.
+- **"Domain name to IP mapping is done by?"** → DNS.
+- **"What does the DNS database contain?"** → all: NS records, host-to-address (A) records, aliases (CNAME).
+- **"Define the states/components of DNS; how DNS resolves a name"** → name space + records + name servers + resolver; then the 8 steps and the diagram.
+- **"BSCPL.bd.gov not reachable while others work; roles of DNS, DHCP, HTTPS"** → give the three roles, rule out DHCP, blame DNS record/cache or certificate/server; list the troubleshooting steps.
+- **"Write the DNS function"** → list the 7 functions.
+- **"Why UDP not TCP; steps when user types www.companybd.com"** → 4 UDP reasons + TCP cases; then the 8 resolution steps.
+- **"Functions of SMTP, DNS, DHCP, NAT" / "DNS server and DHCP server"** → one-line roles + DNS vs DHCP table.
+- **"What is DNS? Forward and reverse lookup"** → definition + forward vs reverse table.
+- **"Command to find DNS of www.egcb.gov.bd and protocol"** → `nslookup www.egcb.gov.bd` (or `dig`), DNS over UDP port 53.
+- **"How does a browser get the IP from a URL?"** → cache check → resolver → root → TLD → authoritative → IP → connect.
+- **"TCP/IP is used in DNS – justify"** → UDP 53 for queries, TCP 53 for big replies/zone transfers, over IP.
+- **"Hierarchical resolution example for xyz.uv.gov.bd"** → the 6-step worked example.
+- **"What is a DNS resolver?"** → client-side/ISP server that receives the query and performs recursive lookup on the client's behalf.
+- **"DNS server vs caches; importance of DNS cache"** → use the server vs cache table + importance list.
 
-*Source (GfG): domain-name-system-dns-in-application-layer, details-on-dns, working-of-domain-name-system-dns-server — https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/*
+*Source (GfG): domain-name-system-dns-in-application-layer, details-on-dns, working-of-domain-name-system-dns-server — https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/ ; https://www.geeksforgeeks.org/computer-networks/why-does-dns-use-udp-and-not-tcp/*
 
 **Previous MCQ questions:**
 - **Who is controlling "Domain" in the world?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*
@@ -3761,49 +4286,77 @@ The resolver walks down the tree, asking one level at a time, and returns the fi
 
 ### What is data communication?
 Data communication is **transferring data between two or more devices, systems or places over a transmission medium**. It powers email, video calls and Internet services.
+- "Data" = facts in any agreed form (text, numbers, image, audio, video).
+- "Communication" = sharing it. So data communication = exchanging data between devices through some medium.
+- **Local** communication: devices in the same building (LAN). **Remote** communication: devices far apart (WAN, Internet).
+
+**Analogy:** posting a letter. The letter is the **message**, you are the **sender**, your friend is the **receiver**, the postal service is the **medium**, and the address format / language you both understand is the **protocol**.
 
 ### Five components
-1. **Message:** the information (text, audio, video, image).
-2. **Sender:** the device that sends (computer, phone, camera).
+1. **Message:** the information (text, audio, video, image, numbers).
+2. **Sender:** the device that sends (computer, phone, camera). The sender is the **source** of data, e.g. a **computer** (modem, cable and router only carry data).
 3. **Receiver:** the device that gets the message (computer, telephone, workstation).
-4. **Transmission medium:** the physical or wireless path between them.
-5. **Protocol:** the set of rules both sides follow so the data format is understood (e.g. TCP/IP).
-Good data communication should give correct **delivery**, **accuracy**, **timeliness** and low **jitter** (variation in delay). A simple system model can also be drawn as *source → transmission system → destination*.
+4. **Transmission medium:** the physical or wireless path between them (cable, fibre, radio).
+5. **Protocol:** the set of rules both sides follow so the data format is understood (e.g. TCP/IP). Without a protocol, two connected devices are like two people speaking different languages.
+
+```mermaid
+flowchart LR
+  S["Sender (computer)"] -->|"Message"| M["Transmission medium"]
+  M --> R["Receiver"]
+  P1["Protocol (rules)"] -.-> S
+  P2["Protocol (rules)"] -.-> R
+```
+Both sender and receiver follow the same protocol; the message travels through the medium.
+
+### Characteristics (qualities) of good data communication
+1. **Delivery:** data must reach the correct receiver only.
+2. **Accuracy:** data must arrive without errors (or errors must be corrected).
+3. **Timeliness:** data must arrive in time (late audio/video is useless).
+4. **Jitter:** variation in packet arrival time must be small (e.g. voice packets every 30 ms, not 30 ms then 40 ms).
+
+### Communication system models
+**Three major components (simplest model):** **Transmitter → Link (channel) → Receiver**. This is the answer to *"The three major components of a communication system are ___"*.
+
+**General (simplified) communication model** — five blocks (Stallings model, not from GfG):
+
+```
+ Source  →  Transmitter  →  Transmission System  →  Receiver  →  Destination
+ (PC)       (modem)          (telephone line,        (modem)      (server)
+                              fibre, radio)
+```
+- **Source:** creates the data (a PC, a person speaking into a phone).
+- **Transmitter:** converts data into a signal that suits the medium (modem, NIC).
+- **Transmission system:** the line or network that carries the signal.
+- **Receiver:** turns the signal back into data.
+- **Destination:** finally uses the data.
+Noise enters the transmission system and can corrupt the signal.
 
 ### Channels
 - **Guided (wired):** twisted pair (UTP/STP), coaxial cable, optical fibre.
 - **Unguided (wireless):** microwave, radio waves, infrared.
 
-### Transmission modes (direction of data flow)
-**Simplex** – one direction only. One device sends and the other only receives. Example: keyboard → computer, radio and TV broadcast.
-- Pros: simple and cheap, uses the full bandwidth. Cons: no feedback or error report, cannot confirm delivery, unsuitable for interactive systems.
+### Types of data flow (transmission modes)
+GfG: transmission modes **describe how data is exchanged between two devices over a channel** — which direction it flows and whether both can talk at once. There are **3 modes**.
 
-**Half-duplex** – both directions, but **one at a time** on a shared channel. Example: walkie-talkie.
-- Pros: cheaper than full-duplex, uses one channel well. Cons: cannot send and receive together, waiting delays, performance drops with heavy traffic, collisions possible if control fails.
+**1. Simplex** – one direction only. One device sends and the other only receives; no feedback. Example: **keyboard → computer, keyboard and monitor**, radio and TV broadcast, loudspeaker.
+- Pros: simple and cheap, uses the full bandwidth in one direction, good for broadcast.
+- Cons: receiver cannot report errors, cannot confirm delivery, unsuitable for interactive systems.
 
-**Full-duplex** – both directions **at the same time**, using separate channels or divided bandwidth. Example: telephone network, modern Ethernet.
-- Pros: fastest, no waiting, good for interactive use. Cons: costs more, needs more complex hardware and more bandwidth.
+**2. Half-duplex** – both directions, but **one at a time** on a shared channel. Devices take turns. Example: **walkie-talkie** (press to talk, release to listen), old hub-based Ethernet, CB radio.
+- Pros: cheaper than full-duplex, uses one channel well, two-way possible.
+- Cons: cannot send and receive together, waiting delays, performance drops with heavy traffic, collisions possible if control fails.
 
-| Point | Simplex | Half-duplex | Full-duplex |
-|---|---|---|---|
-| Direction | One way | Two way, alternating | Two way, together |
-| Channels | One | One shared | Separate or divided |
-| Send and receive at once | No | No | Yes |
-| Cost | Lowest | Medium | Highest |
-| Speed | Slowest | Medium | Fastest |
-| Error feedback | None | Possible | Possible |
-| Example | Broadcast, keyboard | Walkie-talkie | Telephone |
+**3. Full-duplex (duplex)** – both directions **at the same time**, using separate channels or divided bandwidth. Example: **telephone** (both talk and listen together), mobile call, modern switched Ethernet, video conferencing.
+- Pros: fastest, no waiting, good for real-time interactive use.
+- Cons: costs more, needs more complex hardware and more bandwidth.
 
-### Parallel vs serial transmission
-- **Parallel:** many bits move together on many wires. Fast, but only for short distances (inside a PC, to a printer).
-- **Serial:** bits move one after another on one wire. Used for long distances (USB, Ethernet). Serial can be *synchronous* or *asynchronous*.
-
-### Asynchronous vs synchronous transmission
-- **Asynchronous:** sends one byte at a time, each with a **start bit and stop bit(s)**. No shared clock. Cheap, but the extra bits add overhead. Example: keyboard. *Efficiency example:* 8 data bits + 1 start + 1 parity + 2 stop = 12 bits, so 8/12 = 66.7% efficient. *Problems:* overhead, slower, gaps between bytes, timing errors if clocks drift. *Solution:* use synchronous transmission or add a clock signal.
-- **Synchronous:** sends a large block of bytes with a shared clock and no gaps. Faster and more efficient. Example: links between computers.
-
-### Analog and digital signals
-An analog signal is a smooth continuous wave; a digital signal has discrete on/off levels (0 and 1). Signals suffer **attenuation** (loss of strength), **distortion** (shape change) and **noise**.
+```
+Simplex:      A ───────────────▶ B
+Half-duplex:  A ───────────────▶ B   (time 1)
+              A ◀─────────────── B   (time 2)
+Full-duplex:  A ───────────────▶ B   (same time)
+              A ◀─────────────── B
+```
 
 ```mermaid
 flowchart LR
@@ -3812,7 +4365,128 @@ flowchart LR
 ```
 In full-duplex both arrows work together. In half-duplex only one works at a time. In simplex only the top arrow exists.
 
-*Source (GfG): transmission-modes-computer-networks, data-communication-definition-components-types-channels — https://www.geeksforgeeks.org/computer-networks/transmission-modes-computer-networks/*
+| Point | Simplex | Half-duplex | Full-duplex |
+|---|---|---|---|
+| Direction | One way | Two way, alternating | Two way, together |
+| Channels | One | One shared | Separate or divided |
+| Send and receive at once | No | No | Yes |
+| Cost | Lowest | Medium | Highest |
+| Speed / performance | Slowest | Medium | Fastest |
+| Error feedback | None | Possible | Possible |
+| Bandwidth use | Whole for one direction | Whole, one side at a time | Split (or two links) |
+| Example | Broadcast, keyboard | Walkie-talkie | Telephone |
+
+**Half-duplex vs full-duplex (short form):**
+
+| Half-duplex | Full-duplex |
+|---|---|
+| Both sides send, but in turns | Both sides send simultaneously |
+| One shared channel | Two channels / divided bandwidth |
+| Needs a rule to decide whose turn (e.g. CSMA/CD) | No collisions on a switched link |
+| Lower throughput | Up to double throughput |
+| Walkie-talkie, hub Ethernet | Telephone, switch Ethernet |
+
+### Parallel vs serial transmission (by how many bits move together)
+- **Parallel:** many bits (e.g. 8) move together on many wires, one clock tick. Fast, but only for short distances because of skew and crosstalk (inside a PC, old printer cable).
+- **Serial:** bits move one after another on one wire. Used for long distances (USB, Ethernet, SATA). Cheaper (fewer wires).
+- Serial can be **synchronous**, **asynchronous** or **isochronous** (fixed rate, for real-time audio/video — not from GfG).
+- Simplex, half-duplex and full-duplex can all use serial lines, so *"Which communication mode uses serial communication?"* → **All**.
+
+| Point | Parallel | Serial |
+|---|---|---|
+| Bits at a time | Many (n wires) | One |
+| Speed over short distance | High | Lower |
+| Distance | Short | Long |
+| Cost | High (many wires) | Low |
+| Example | Old printer port, internal bus | USB, Ethernet, RS-232 |
+
+### Asynchronous vs synchronous transmission
+- **Asynchronous:** sends **one byte/character at a time**, each with a **start bit (0)** and **stop bit(s) (1)**. No shared clock; gaps between bytes are random. Cheap, but the extra bits add overhead. Examples: keyboard, RS-232 serial; GfG examples (at the application level): email, forums, letters.
+- **Synchronous:** sends a large **block/frame** of bytes with a **shared clock** (or clock embedded in the signal) and **no gaps**. Sync characters/flags mark the frame start. Faster and more efficient. Examples: links between computers, GfG: chat rooms, telephone, video conferencing.
+
+```
+Asynchronous:  [start|8 data bits|stop]  gap  [start|8 data bits|stop]  gap ...
+Synchronous:   [SYNC][byte][byte][byte][byte][byte] ... [byte][end flag]
+```
+
+| Feature (GfG) | Synchronous | Asynchronous |
+|---|---|---|
+| Data unit | Blocks / frames | Bytes / characters |
+| Speed | Fast | Slow |
+| Cost | Expensive | Economical |
+| Interval between units | Constant | Random |
+| Gaps between data | None | Present |
+| Start/stop bits | Not used | Used |
+| Clock | Shared, precisely synchronised | Not needed |
+| Latency | Low | High |
+| Efficiency | High | Lower |
+
+**Efficiency example 1:** 8 data bits + 1 start + 1 parity + 2 stop = 12 bits → 8/12 = **66.7%** efficient.
+**Efficiency example 2:** 8 data + 1 start + 1 stop = 10 bits → 8/10 = **80%**. At 9600 bps the user data rate = 9600 × 0.8 = 7680 bps = 960 characters/s.
+**Efficiency example 3 (synchronous):** a frame of 1000 data bytes with 8 bytes of header/flags → 1000/1008 ≈ **99.2%**.
+
+**Problems of asynchronous transmission and the synchronous solution:**
+1. **Overhead:** 2-3 extra bits per byte (20-33% waste) → synchronous sends large blocks with only a small header.
+2. **Slow:** gaps and per-byte framing → synchronous sends a continuous stream.
+3. **Clock drift / timing errors:** receiver re-syncs only on each start bit; over long bytes or high speed the clocks drift → synchronous uses a shared clock or clock recovered from the signal (e.g. Manchester coding), plus sync characters.
+4. **Poor for large files and real-time data** → synchronous is used for bulk and high-speed links.
+
+### Analog and digital signals
+An **analog** signal is a smooth continuous wave (voice on old phone line); a **digital** signal has discrete levels (0 and 1). Signals suffer **attenuation** (loss of strength), **distortion** (shape change) and **noise** (unwanted signals). A **modem** converts digital ↔ analog.
+
+### Types of data communication (by connection)
+- **Point-to-point:** a dedicated link between exactly two devices (e.g. a leased line).
+- **Multipoint (multidrop):** many devices share one link (e.g. bus LAN).
+- By mode: simplex, half-duplex, full-duplex (above).
+- By distance: local and remote.
+
+### Transmission modes vs TCP/UDP (asked together)
+| Point | TCP | UDP |
+|---|---|---|
+| Connection | Connection-oriented (3-way handshake) | Connectionless |
+| Reliability | Reliable, ACK, retransmission | No guarantee |
+| Order | In order | May be out of order |
+| Speed | Slower | Faster |
+| Header | 20-60 bytes | 8 bytes |
+| Use | Web, email, FTP | DNS, VoIP, streaming, games |
+(Details in the TCP & UDP topic.)
+
+### Advantages of data communication (short)
+Fast sharing of information, resource sharing (printers, files), lower cost than paper/travel, remote work and banking, real-time services (video calls). Drawbacks: security risks, dependence on network, cost of setup.
+
+### Common exam traps & quick MCQ facts
+- Five components: message, sender, receiver, medium, **protocol**.
+- Three major components: **transmitter, link, receiver**.
+- Source of data communication → **computer** (not modem/cable/router).
+- Computer ↔ keyboard → **simplex**.
+- Walkie-talkie → **half-duplex**; telephone → **full-duplex**.
+- TV / radio broadcast → **simplex**.
+- Full-duplex is also just called **duplex**.
+- Hub-based Ethernet = half-duplex; switch port = full-duplex.
+- Asynchronous uses **start and stop bits**; synchronous uses a **clock** and sync bytes.
+- Parallel = short distance; serial = long distance.
+- Jitter = **variation in delay**, not the delay itself.
+- All three modes (simplex, half, full) can work over serial lines.
+
+### How to answer the previous questions
+- **"Computer and keyboard communication is ___"** → simplex.
+- **"Five components: message, sender, receiver, medium and ___"** → protocol.
+- **"Source of data communication"** → computer.
+- **"Three major components of a communication system"** → transmitter, link, receiver.
+- **"What is a communication system? Types of transmission modes with examples" / "How many modes; explain"** → definition + 3 modes, each with definition, example, pros/cons + table; if TCP vs UDP is also asked, add the TCP/UDP table.
+- **"Name and define the five components with diagram" (Bangla too) / "Data communication elements"** → list 5 + the sender-medium-receiver diagram.
+- **"Half-duplex vs full-duplex"** → use the short table.
+- **"Simplex vs half vs full duplex with examples" (Bangla)** → 3-way table + ASCII arrows.
+- **"Synchronous vs asynchronous transmission"** → the GfG table + frame sketch.
+- **"Describe the data communication system with diagram" / "Draw a general model; modes"** → 5-block model (source, transmitter, transmission system, receiver, destination) + modes.
+- **"Data communication কত প্রকার?"** → by direction: simplex, half-duplex, full-duplex (with examples); also local/remote, serial/parallel.
+- **"Define full duplex with an example"** → both ways at once; telephone.
+- **"Which mode uses serial communication?"** → All.
+- **"Illustrate a communication model in simplified form"** → source → transmitter → transmission system → receiver → destination.
+- **"Problems of asynchronous transmission and synchronous solution"** → overhead, slow, clock drift, poor for bulk → blocks, shared clock, sync characters; give efficiency numbers.
+- **"What is data communication? Define simplex, half, full duplex"** → definition + the three modes.
+
+*Source (GfG): transmission-modes-computer-networks, data-communication-definition-components-types-channels — https://www.geeksforgeeks.org/computer-networks/transmission-modes-computer-networks/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-synchronous-and-asynchronous-transmission/*
 
 **Previous MCQ questions:**
 - **Communication between a computer and a keyboard involves ______ transmission.** *[NPCBL Executive Trainee (Software) 2023 compact it 39 (ET: N/A)]*
