@@ -3969,45 +3969,240 @@ No question in this topic's own list yet; likely patterns and how to answer them
 
 **Why it may come:** `typedef` and `enum` are core, easy-to-ask C fundamentals that have not yet appeared in this bank, unlike almost every other basic-syntax topic — a natural gap-filler.
 
+### Big picture — two "user-defined type" helpers
+- C lets you build your own types: `struct`, `union`, `enum`, and also give **new names** to types with `typedef`.
+- **`typedef`** = give an existing type a **nickname** (alias).
+- **`enum`** = make a **new type** whose values are a list of **named integer constants**.
+- Real-life analogy: `typedef` is like saving a contact as "Mom" instead of "+8801711xxxxxx" — same person, shorter name. `enum` is like a traffic light: only RED, YELLOW, GREEN are allowed, and each has a fixed number behind it.
+
 ### typedef — giving a type a new name
 - `typedef` creates an **alias** (a nickname) for an existing type; it does **not** create a new type, just a new name for one that already exists.
 - Syntax: `typedef existing_type new_name;`
+- GfG: it "improves code readability and maintainability by simplifying complex type declarations".
+
+#### How to read a typedef (step by step)
+1. Write a normal variable declaration, e.g. `int *ip;` (ip is a pointer to int).
+2. Put `typedef` in front: `typedef int *ip;`
+3. Now the "variable name" becomes the **type name**: `ip` means "pointer to int".
+4. Use it like any type: `ip p = &a;`
+
+#### The four common forms (all from GfG)
 ```c
-typedef long long ll;      // ll now means "long long"
-typedef struct { ... } Student;  // Student now means "struct { ... }"
-typedef int* ip;            // ip now means "pointer to int"
+typedef long long ll;            // 1. alias for a built-in type
+ll a = 20;
+
+typedef struct Students {        // 2. alias for a structure
+    char name[50];
+    char branch[50];
+    int ID_no;
+} stu;
+stu s;                           // no need to write "struct Students s;"
+
+typedef int* ip;                 // 3. alias for a pointer type
+ip ptr = &a2;                    // ptr is int*
+
+typedef int arr[4];              // 4. alias for an array type
+arr a3 = {10, 20, 30, 40};       // a3 is int[4]
 ```
-- **typedef vs `#define`**: `typedef` is handled by the **compiler** (so it is type-checked); `#define` is a **preprocessor** text-substitution with no type checking at all.
+- Line-by-line: `ll` = `long long`; `stu` = `struct Students`; `ip` = `int *`; `arr` = "array of 4 ints".
 
 ```mermaid
 flowchart LR
     A["typedef struct {...} Student;"] --> B["Student s; (no need for 'struct' keyword)"]
 ```
 
+#### A complete program (GfG example)
+```c
+#include <stdio.h>
+typedef unsigned long ulong;
+
+int main() {
+    ulong num = 100;
+    printf("%lu\n", num);
+    return 0;
+}
+```
+Output:
+```
+100
+```
+
+#### typedef for a function pointer (very useful)
+```c
+typedef int (*op)(int, int);     // op = pointer to function taking (int,int) returning int
+int add(int a, int b) { return a + b; }
+op f = add;
+printf("%d", f(2, 3));           // prints 5
+```
+- Without `typedef` you would have to write `int (*f)(int, int)` every time — much harder to read.
+
+### typedef vs #define (exam favourite)
+- **typedef vs `#define`**: `typedef` is handled by the **compiler** (so it is type-checked); `#define` is a **preprocessor** text-substitution with no type checking at all.
+
+| Aspect | `typedef` | `#define` |
+|---|---|---|
+| What it is | Keyword | Preprocessor directive |
+| Purpose | Alias for an existing **type** | Constants / macros / any text |
+| Type checking | Yes (compiler checks) | No (pure text replacement) |
+| When processed | Compile time | Preprocessing (before compile) |
+| Scope | Normal C scope rules (block or global) | From the `#define` line to end of file (or `#undef`) |
+| Debugging | Easier — keeps type information | Harder — debugger only sees replaced text |
+| Can alias values? | No (types only) | Yes (`#define MAX 100`) |
+| Semicolon | Ends with `;` | No `;` |
+
+#### Classic pointer trap (not from GfG)
+```c
+typedef int* IPT;
+#define IPD int*
+
+IPT a, b;     // a and b are BOTH int*
+IPD c, d;     // expands to: int* c, d;  -> c is int*, d is plain int
+```
+- `typedef` treats `int*` as one unit; `#define` just pastes text, so the `*` only sticks to the first name.
+
 ### enum — naming a set of integer constants
 - An **enumeration** (`enum`) is a user-defined type that gives **meaningful names** to a set of related integer constants.
+- Syntax:
+```c
+enum enum_name { n1, n2, n3, ... };
+enum enum_name v;            // declare a variable of that enum type
+```
+- Example:
 ```c
 enum Direction { NORTH, EAST, SOUTH, WEST };
 ```
 - By default, the **first** constant is `0`, and each next one is **one more** than the previous (`NORTH=0, EAST=1, SOUTH=2, WEST=3`).
-- Values can be **assigned manually**; unassigned ones after a manual value continue counting up from there:
+- Enum constants must be **unique** within their scope (two enums in the same scope cannot both have `RED`).
+- Uppercase names are preferred so they are easy to spot as constants.
+
+#### How values are assigned (step by step)
+1. If the first constant has no value, it gets **0**.
+2. Any constant with `= value` gets exactly that value.
+3. Any constant without a value gets **previous value + 1**.
+4. Two constants **may** have the same value (allowed).
+
 ```c
 enum enm { a = 3, b = 2, c };   // c = 3 (one more than b)
 ```
+
+#### Worked examples
+| Declaration | Values |
+|---|---|
+| `enum {A, B, C};` | A=0, B=1, C=2 |
+| `enum {A=5, B, C};` | A=5, B=6, C=7 |
+| `enum {A, B=10, C, D=2, E};` | A=0, B=10, C=11, D=2, E=3 |
+| `enum {X=3, Y=2, Z};` | X=3, Y=2, Z=3 (duplicate value is legal) |
+| `enum {P=-2, Q, R};` | P=-2, Q=-1, R=0 |
+
+#### Using an enum variable (GfG style)
+```c
+#include <stdio.h>
+enum direction { EAST, NORTH, WEST, SOUTH };
+
+int main() {
+    enum direction dir = NORTH;   // using constant name
+    printf("%d\n", dir);          // prints 1
+    dir = 3;                      // direct integer is also accepted
+    printf("%d\n", dir);          // prints 3
+    return 0;
+}
+```
+Output:
+```
+1
+3
+```
 - An enum variable can be set using the constant's **name** or its underlying **integer value** — but using integers directly defeats the purpose of readable names.
-- `sizeof(enum_variable)` is usually the same as `sizeof(int)`, since enums are implemented as integers internally.
-- `typedef` is often combined with `enum` to avoid repeating the `enum` keyword every time.
+
+#### Size of an enum
+- The enum **type itself** takes no memory; only enum **variables** do.
+- `sizeof(enum_variable)` is usually the same as `sizeof(int)` (commonly **4 bytes**), since enums are implemented as integers internally; some compilers may use a smaller type — check with `sizeof()`.
+
+#### typedef + enum together
+```c
+typedef enum direction { EAST, NORTH, WEST, SOUTH } Dirctn;
+Dirctn d = WEST;      // no need to write "enum direction d"
+```
+- `typedef` is often combined with `enum` (and `struct`) to avoid repeating the keyword every time.
+
+#### enum in a switch (common pattern)
+```c
+enum Light { RED, YELLOW, GREEN };
+enum Light s = GREEN;
+switch (s) {
+    case RED:    printf("Stop");  break;
+    case YELLOW: printf("Wait");  break;
+    case GREEN:  printf("Go");    break;
+}
+```
+Output: `Go`
+
+### enum vs #define constants
+| Aspect | `enum` | `#define` |
+|---|---|---|
+| Handled by | Compiler | Preprocessor |
+| Values | Auto-numbered (0, 1, 2…) | Each written by hand |
+| Type | Has its own type name | No type |
+| Scope | Follows block scope | File-wide text replacement |
+| Debugger | Shows names | Shows only numbers |
+| Group of related constants | Natural | Must write many lines |
+(row content beyond GfG's typedef/#define table is general C knowledge — not from GfG)
+
+### typedef vs enum vs struct — quick table
+| Keyword | Creates new type? | Stores |
+|---|---|---|
+| `typedef` | No — only a new name | Nothing by itself |
+| `enum` | Yes | One integer constant from a fixed list |
+| `struct` | Yes | Many members of different types together |
+| `union` | Yes | Many members sharing the same memory |
+
+### Advantages
+- **typedef:** shorter names, cleaner code for structs/pointers/arrays/function pointers, easy to change a type in one place (e.g. `typedef float real;` → later `double`), portability.
+- **enum:** readable names instead of "magic numbers", easier maintenance, groups related constants, works nicely with `switch`.
+
+### Disadvantages / limits
+- `typedef` can hide that something is a pointer (`ip p;` doesn't look like a pointer) (not from GfG).
+- `enum` values are just ints — C does not stop you writing `dir = 100;` (no range check).
+- Enum constant names share the surrounding scope, so names can clash.
 
 ### Real-world / exam uses
 - Representing a fixed small set of choices clearly: days of the week, traffic-light states, menu options, error codes — all are more readable as `enum` names than as "magic numbers" like `0`, `1`, `2`.
+- GfG lists: **state machines** (games, process control), **error codes**, **menu options**, **file permissions** (READ, WRITE, EXECUTE).
 
-*Source (GfG): C typedef, Enumeration (or enum) in C — https://www.geeksforgeeks.org/c/typedef-in-c/ , https://www.geeksforgeeks.org/c/enumeration-enum-c/*
+### Common exam traps & quick MCQ facts
+- `typedef` does **not** create a new type — only an alias.
+- `typedef` is a **keyword** (storage-class specifier in grammar); `#define` is a **preprocessor directive**.
+- `typedef` is type-checked; `#define` is not.
+- `typedef int* P; P a, b;` → both pointers. `#define P int*` → only the first is a pointer.
+- First enum constant = **0** by default.
+- Unassigned enum constant = previous + 1.
+- Two enum constants **can** have the same value.
+- Enum constants are of type `int` in C.
+- `sizeof` an enum variable is usually `sizeof(int)` = 4 bytes.
+- `enum` keyword must be written before the tag name when declaring a variable, unless you used `typedef`.
+- `enum {A=5, B, C};` → C = **7**.
+- `enum {A, B=10, C};` → C = **11**.
+- An enum type itself takes **no memory**; only its variables do.
+
+### How to answer the previous questions
+No question in this topic's own list yet; likely patterns and how to answer them:
+- **"What is typedef? Give an example":** definition (alias for an existing type) + `typedef struct {...} Student;` example + why (readability).
+- **"typedef vs #define":** use the comparison table — compiler vs preprocessor, type checking, scope; add the pointer trap.
+- **"What is enum? What are the values of the constants?":** apply the 4 value rules (start 0, explicit value, previous+1, duplicates allowed) — see the worked table.
+- **"Output of printf with an enum":** print the integer value of the constant (e.g. `NORTH` → 1).
+- **"Size of enum variable":** same as `int` (usually 4 bytes).
+- **"Write a program using enum":** days of week / traffic light with a `switch`.
+
+*Source (GfG): C typedef, Enumeration (or enum) in C, Difference between typedef and #define in C — https://www.geeksforgeeks.org/c/typedef-in-c/ , https://www.geeksforgeeks.org/c/enumeration-enum-c/ , https://www.geeksforgeeks.org/c/typedef-versus-define-c/*
 
 ## Self-Referential Structures & Linked Lists in C (0, 0)
 
 **Why it may come:** Structures and Pointers are both already heavily tested separately; combining them into a self-referential structure/linked list is the standard next step, and one MCQ in this bank about "pointers affected in a linked-list insertion" already hints that the topic is exam-relevant, even though it was excluded here as a pure-DSA question.
 
 ### Self-referential structures
+- **Simple meaning:** a structure that has a pointer which can point to **another variable of the same structure**.
+- **GfG definition:** "a structure that contains one or more pointers to the same type of structure as one of its members."
+- Analogy: a train. Each coach (node) carries passengers (data) and a coupling hook (pointer) to the **next coach** of the same kind.
 - A **self-referential structure** contains a **pointer to its own type** as one of its members:
 ```c
 struct Node {
@@ -4015,53 +4210,254 @@ struct Node {
     struct Node *next;
 };
 ```
+- General syntax:
+```c
+struct structure_name {
+    data_type member1;
+    data_type member2;
+    struct structure_name *pointer_name;
+};
+```
 - A structure **cannot** contain a member of its **own type directly** (its size could never be computed), but a **pointer** to its own type is always fine, because every pointer has a fixed, known size.
+```c
+struct Bad  { int x; struct Bad  b; };   // ERROR: incomplete type, infinite size
+struct Good { int x; struct Good *p; };  // OK: pointer has fixed size (4 or 8 bytes)
+```
 - These pointers let separate structure instances **link together**, which is the foundation of linked lists, trees, and graphs.
 
 ```mermaid
 flowchart LR
-    A["Node: data=10"] -->|next| B["Node: data=20"]
-    B -->|next| C["Node: data=30"]
-    C -->|next| D[NULL]
+    A["Node: data=10"] -->|"next"| B["Node: data=20"]
+    B -->|"next"| C["Node: data=30"]
+    C -->|"next"| D["NULL"]
 ```
 Each node knows only about the **next** node; there is no array-style direct indexing.
 
 ### Single-link vs multiple-link structures
 | Kind | Pointers per node | Used for |
 |---|---|---|
-| Single-link | One (`next`) | Singly linked list |
-| Multiple-link | Two or more (`prev`, `next`) | Doubly linked list, trees |
+| Single-link | One (`next`) | Singly linked list, stack, queue |
+| Multiple-link | Two or more (`prev`, `next` / `left`, `right`) | Doubly linked list, trees, graphs |
 - **Always initialise** a self-referential pointer to `NULL` before use, to avoid accessing invalid memory.
 
+#### Single link example (GfG, linking two objects without malloc)
+```c
+struct node {
+    int data1;
+    char data2;
+    struct node *link;
+};
+
+struct node ob1, ob2;
+ob1.link = NULL;  ob1.data1 = 10;  ob1.data2 = 20;
+ob2.link = NULL;  ob2.data1 = 30;  ob2.data2 = 40;
+ob1.link = &ob2;                     // ob1 now points to ob2
+printf("%d\n", ob1.link->data1);     // 30
+printf("%d\n", ob1.link->data2);     // 40
+```
+- `ob1.link->data1` means "go to the node that ob1 points to, read its `data1`".
+
+#### Multiple link example (doubly linked)
+```c
+struct node {
+    int data;
+    struct node *prev_link;
+    struct node *next_link;
+};
+ob1.next_link = &ob2;   ob2.prev_link = &ob1;   // forward and backward links
+ob2.next_link = &ob3;   ob3.prev_link = &ob2;
+```
+- Now you can walk forward (`next_link`) and backward (`prev_link`).
+
 ### Linked list basics
-- A **linked list** is nodes connected by pointers, sitting in **non-contiguous** memory (unlike an array). Each node holds **data** plus a pointer to the **next** node.
+- A **linked list** is a **linear** data structure of nodes connected by pointers, sitting in **non-contiguous** memory (unlike an array). Each node holds **data** plus a pointer to the **next** node.
+- The first node is called the **head**; the last node's `next` is `NULL`.
 - Nodes are created with `malloc()` at run time and released with `free()` when no longer needed.
 ```c
 struct Node *head = malloc(sizeof(struct Node));
 head->data = 10;
 head->next = NULL;
 ```
+- `calloc(1, sizeof(struct Node))` also works and sets all bytes to zero, so `next` starts as `NULL` automatically.
+
+#### Complete program: build, print, free (GfG)
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node { int data; struct Node *next; };
+
+int main() {
+    struct Node *head   = malloc(sizeof(struct Node));
+    struct Node *second = malloc(sizeof(struct Node));
+    struct Node *third  = malloc(sizeof(struct Node));
+    if (!head || !second || !third) { printf("Memory allocation failed\n"); return 1; }
+
+    head->data = 10;   head->next = second;   // 10 -> 20
+    second->data = 20; second->next = third;  // 20 -> 30
+    third->data = 30;  third->next = NULL;    // 30 -> NULL
+
+    struct Node *temp = head;                 // traversal
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+
+    temp = head;                              // free every node
+    while (temp != NULL) {
+        struct Node *next = temp->next;
+        free(temp);
+        temp = next;
+    }
+    return 0;
+}
+```
+Output:
+```
+10 -> 20 -> 30 -> NULL
+```
+- Line-by-line: 3 `malloc` calls create 3 nodes on the heap → fill data and link with `next` → walk with `temp = temp->next` until `NULL` → free each node (save `next` **before** `free`).
+
+### Insertion — the three classic cases (GfG)
+#### 1. At the front (push) — O(1)
+```c
+void push(struct Node **head_ref, int new_data) {
+    struct Node *new_node = malloc(sizeof(struct Node));
+    new_node->data = new_data;
+    new_node->next = *head_ref;   // new node points to old head
+    *head_ref = new_node;         // head now points to new node
+}
+```
+- `**head_ref` (pointer to pointer) is needed because the function must **change the caller's head**.
+
+#### 2. After a given node — O(1)
+```c
+void insertAfter(struct Node *prev_node, int new_data) {
+    if (prev_node == NULL) { printf("the given previous node cannot be NULL"); return; }
+    struct Node *new_node = malloc(sizeof(struct Node));
+    new_node->data = new_data;
+    new_node->next = prev_node->next;   // step 1: new -> old successor
+    prev_node->next = new_node;         // step 2: prev -> new
+}
+```
+- Order matters: if you do step 2 first, the rest of the list is lost.
+- Only **two pointers change** in a singly linked list insertion: `new_node->next` and `prev_node->next`. (In a doubly linked list, **four** pointers change: new->next, new->prev, prev->next, oldNext->prev — not from GfG.)
+
+```
+Before:  [1] -> [7] -> [6] -> NULL
+insertAfter(node 7, 8)
+After:   [1] -> [7] -> [8] -> [6] -> NULL
+```
+
+#### 3. At the end (append) — O(n)
+```c
+void append(struct Node **head_ref, int new_data) {
+    struct Node *new_node = malloc(sizeof(struct Node));
+    struct Node *last = *head_ref;
+    new_node->data = new_data;
+    new_node->next = NULL;
+    if (*head_ref == NULL) { *head_ref = new_node; return; }   // empty list
+    while (last->next != NULL) last = last->next;             // go to last node
+    last->next = new_node;
+}
+```
+
+#### Trace of GfG's main()
+| Call | List after the call |
+|---|---|
+| `append(&head, 6)` | 6 |
+| `push(&head, 7)` | 7 → 6 |
+| `push(&head, 1)` | 1 → 7 → 6 |
+| `append(&head, 4)` | 1 → 7 → 6 → 4 |
+| `insertAfter(head->next, 8)` | 1 → 7 → 8 → 6 → 4 |
+Output: `Created Linked list is: 1  7  8  6  4`
+
+### Deletion and search (idea)
+- **Delete front:** `temp = head; head = head->next; free(temp);` — O(1).
+- **Delete a middle node:** find the node **before** it (`prev`), then `prev->next = target->next; free(target);`.
+- **Search:** walk from head comparing `data`; O(n) because there is no indexing.
+- Always set a freed pointer to `NULL` (`free(p); p = NULL;`) to avoid a dangling pointer.
 
 ### Types of linked lists
 | Type | Key feature |
 |---|---|
-| **Singly linked list** | One pointer (`next`); last node points to `NULL` |
+| **Singly linked list** | One pointer (`next`); last node points to `NULL`; one-way traversal |
 | **Doubly linked list** | Two pointers (`next` and `prev`); can be walked **both directions** |
 | **Circular linked list** | The last node points back to the **head**, forming a loop; no `NULL` end |
+
+### Time complexity (GfG tables)
+| Operation | Singly | Doubly | Circular (head pointer only) |
+|---|---|---|---|
+| Insert at beginning | O(1) | O(1) | O(N) |
+| Insert at end | O(N) | O(N) | O(N) |
+| Insert at position | O(N) | O(N) | O(N) |
+| Delete at beginning | O(1) | O(1) | O(N) |
+| Delete at end | O(N) | O(N) | O(N) |
+| Traversal / search | O(N) | O(N) | O(N) |
+| Extra space | O(1) | O(1) | O(1) |
 
 ### Linked list vs array
 | Aspect | Array | Linked list |
 |---|---|---|
+| Memory | Contiguous | Non-contiguous |
 | Size | Fixed at compile time | Grows/shrinks at run time |
 | Access | Direct/random (`arr[i]`), O(1) | Sequential only, must walk from the head, O(n) |
 | Insert/delete in the middle | Needs shifting elements | Just re-point a couple of pointers |
 | Extra memory | None | One pointer per node |
+| Cache friendliness | Good | Poor (more cache misses) |
 
-*Source (GfG): Self-Referential Structures, Linked List in C — https://www.geeksforgeeks.org/dsa/self-referential-structures/ , https://www.geeksforgeeks.org/c/linked-list-in-c/*
+### Advantages (GfG)
+- Dynamic size — no need to fix size in advance.
+- Fast insertion/deletion without shifting elements.
+- Memory is allocated only when needed.
+- Base for stacks, queues, trees, graphs.
+- Works with fragmented (non-contiguous) memory.
+
+### Disadvantages (GfG)
+- Extra memory for the pointer in every node.
+- No direct indexing; access needs O(N) traversal.
+- Pointer handling is tricky (bugs, leaks).
+- More cache misses.
+- Singly linked list cannot go backward.
+
+### Applications
+- Linked lists, stacks, queues, trees, graphs (GfG list for self-referential structures).
+- Polynomial representation (each term in a node), dynamic memory management, OS file-system management.
+
+### Common exam traps & quick MCQ facts
+- A struct may contain a **pointer** to itself, but **not** a variable of itself.
+- Self-referential pointer should be initialised to `NULL`.
+- Linked list memory: **non-contiguous**, allocated on the **heap** with `malloc`/`calloc`.
+- Head = first node; last node's `next` = `NULL` (singly), = head (circular).
+- Access the k-th element: **O(n)** for linked list, **O(1)** for array.
+- Insert at front of singly list: **O(1)**; at end without tail pointer: **O(n)**.
+- Singly list insertion changes **2** pointers; doubly list insertion changes **4** (not from GfG).
+- `push()` takes `struct Node **` because it must change `head`.
+- Use `->` with a pointer to a struct, `.` with a struct variable: `p->data` = `(*p).data`.
+- Forgetting `free()` = **memory leak**; using after `free()` = **dangling pointer**.
+- Binary tree node = multiple-link self-referential structure (`left`, `right`).
+
+### How to answer the previous questions
+No question in this topic's own list yet; likely patterns and how to answer them:
+- **"What is a self-referential structure? Give an example":** GfG definition + `struct Node { int data; struct Node *next; };` + why a pointer (fixed size) is allowed.
+- **"How many pointers change when inserting a node":** 2 in singly (new->next, prev->next); 4 in doubly.
+- **"Write a C function to insert/delete a node / create a linked list":** use `push`, `insertAfter`, `append` code above; draw before/after boxes.
+- **"Array vs linked list":** use the comparison table (memory, access, insert cost, extra pointer).
+- **"Types of linked lists":** singly, doubly, circular with one line each + diagram.
+- **"Output of a linked-list program":** trace call by call with a table like the GfG main() trace.
+
+*Source (GfG): Self-Referential Structures, Linked List in C, C Program For Inserting A Node In A Linked List — https://www.geeksforgeeks.org/dsa/self-referential-structures/ , https://www.geeksforgeeks.org/c/linked-list-in-c/ , https://www.geeksforgeeks.org/c/c-program-for-inserting-a-node-in-a-linked-list/*
 
 ## Bitwise Operators & Bit Manipulation (0, 0)
 
 **Why it may come:** individual bitwise-operator output questions (`i|j`, XOR swap) already appear as MCQs in this bank without a dedicated topic to explain them — a focused bitwise topic is a natural next ask.
+
+### What are bitwise operators?
+- **Simple meaning:** operators that work on the **individual bits (0/1)** of a number, not on the whole number at once.
+- GfG: they "manipulate individual bits within integer values" and work only on **integral types** (`char`, `short`, `int`, `long`) — **not** on `float`/`double`.
+- Why they exist: very fast, low-level control — used in system programming, embedded systems (turning a port pin on/off), flags/permissions, **bit masking**, compression, encryption.
+- Analogy: a row of 8 light switches (one byte). Bitwise operators flip, check or combine switches one by one.
 
 ### The six bitwise operators
 | Operator | Name | Rule |
@@ -4069,38 +4465,193 @@ head->next = NULL;
 | `&` | AND | Result bit is 1 only if **both** bits are 1 |
 | `\|` | OR | Result bit is 1 if **either** bit is 1 |
 | `^` | XOR | Result bit is 1 if the two bits are **different** |
-| `~` | NOT | Flips every bit (0→1, 1→0) |
-| `<<` | Left shift | Shifts bits left; same as multiplying by 2 per shift |
+| `~` | NOT (one's complement) | Flips every bit (0→1, 1→0); **unary** |
+| `<<` | Left shift | Shifts bits left, fills right side with 0; same as multiplying by 2 per shift |
 | `>>` | Right shift | Shifts bits right; same as dividing by 2 per shift (for non-negative numbers) |
+
+#### Truth table (one bit a, one bit b)
+| a | b | a & b | a \| b | a ^ b | ~a |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 |
 
 ```mermaid
 flowchart TD
-    A["7 = 111"] --> AND["7 & 4 = 100 = 4"]
-    A --> OR["7 | 4 = 111 = 7"]
-    A --> XOR["7 ^ 4 = 011 = 3"]
+    A["7 = 111"] --> B["7 & 4 = 100 = 4"]
+    A --> C["7 | 4 = 111 = 7"]
+    A --> D["7 ^ 4 = 011 = 3"]
 ```
 AND keeps only bits that are 1 in **both** numbers; OR keeps bits that are 1 in **either**; XOR keeps bits that **differ**.
 
-### Worked examples
-- `7 & 4` → `111 & 100` → `100` → **4**.
-- `7 | 4` → `111 | 100` → `111` → **7**.
-- `7 ^ 4` → `111 ^ 100` → `011` → **3**.
-- `~4` → flips every bit of 4, giving **-5** (because of two's-complement representation).
-- `5 << 2` = `5 × 2² = 20`. `16 >> 2` = `16 ÷ 2² = 4`.
+### How to solve any bitwise question (steps)
+1. Convert each number to binary (write the same number of bits, e.g. 8).
+2. Line them up column by column.
+3. Apply the rule for each column (truth table).
+4. Convert the result back to decimal.
+5. For `~`, remember the answer in signed int is `-(x+1)`.
 
-### Practical trick: XOR to find the odd-one-out
-- XOR-ing a number with itself gives `0`, and XOR is commutative/associative, so XOR-ing a whole array where every value appears an **even** number of times except one leaves only that **odd-one-out** value.
+### Worked examples (GfG)
+```
+  111 (7)        111 (7)        111 (7)
+& 100 (4)      | 100 (4)      ^ 100 (4)
+-----          -----          -----
+  100 = 4        111 = 7        011 = 3
+```
+- `7 & 4` → **4**, `7 | 4` → **7**, `7 ^ 4` → **3**.
+- `~4`:
+```
+ 4 = 00000000 00000000 00000000 00000100
+~4 = 11111111 11111111 11111111 11111011  = -5 (two's complement)
+```
+  Shortcut: `~x = -(x + 1)` → `~4 = -5`, `~0 = -1`, `~(-1) = 0`.
+- `5 << 2`: `00000101` → `00010100` = **20** (= 5 × 2²).
+- `16 >> 2`: `00010000` → `00000100` = **4** (= 16 ÷ 2²).
+
+#### More exam-style examples
+| Expression | Binary work | Answer |
+|---|---|---|
+| `12 & 10` | 1100 & 1010 = 1000 | 8 |
+| `12 \| 10` | 1100 \| 1010 = 1110 | 14 |
+| `12 ^ 10` | 1100 ^ 1010 = 0110 | 6 |
+| `5 \| 3` | 101 \| 011 = 111 | 7 |
+| `~7` | -(7+1) | -8 |
+| `1 << 3` | 0001 → 1000 | 8 |
+| `18 >> 1` | 10010 → 01001 | 9 |
+| `18 << 1` | 10010 → 100100 | 36 |
+
+#### Every operator in one C program
 ```c
+#include <stdio.h>
+int main() {
+    int a = 7, b = 4;
+    printf("%d\n", a & b);    // 4
+    printf("%d\n", a | b);    // 7
+    printf("%d\n", a ^ b);    // 3
+    printf("%d\n", ~b);       // -5
+    printf("%d\n", 5 << 2);   // 20
+    printf("%d\n", 16 >> 2);  // 4
+    return 0;
+}
+```
+
+### Interesting facts from GfG
+- **OR is like addition when there is no carry.** With carry, the sum is `a + b = (a | b) + (a & b)`. Check: 5 + 3 → `(5|3) + (5&3)` = `(101|011) + (101&011)` = 7 + 1 = 8. ✔
+- **XOR to find the odd-one-out:** XOR-ing a number with itself gives `0`, and XOR is commutative/associative, so XOR-ing a whole array where every value appears an **even** number of times except one leaves only that **odd-one-out** value.
+```c
+int arr[] = {12, 12, 14, 90, 14, 14, 14};
+int n = sizeof(arr) / sizeof(arr[0]);
 int res = 0;
-for (i = 0; i < n; i++) res ^= arr[i];   // res ends up as the odd-occurrence number
+for (int i = 0; i < n; i++) res ^= arr[i];   // pairs cancel
+printf("%d", res);                            // 90
+```
+
+### XOR properties (remember these)
+| Property | Meaning |
+|---|---|
+| `x ^ 0 = x` | XOR with 0 keeps the number |
+| `x ^ x = 0` | Same numbers cancel |
+| `x ^ y = y ^ x` | Commutative |
+| `(x ^ y) ^ z = x ^ (y ^ z)` | Associative |
+
+### Swap two numbers without a third variable (XOR swap)
+```c
+int a = 5, b = 9;
+a = a ^ b;   // a = 5^9 = 12
+b = a ^ b;   // b = 12^9 = 5
+a = a ^ b;   // a = 12^5 = 9
+printf("%d %d", a, b);   // 9 5
 ```
 - The same XOR idea (`a^=b; b^=a; a^=b;`) is the classic **"swap two numbers without a third variable"** trick.
+- Trap: if `a` and `b` are the **same variable** (e.g. swapping `x` with itself through pointers), the result becomes 0 (not from GfG).
+
+### Bit tricks (GfG "Bit Tricks for Competitive Programming")
+| Code | What it does | Example |
+|---|---|---|
+| `x & 1` | 1 if odd, 0 if even | `29 & 1 = 1` (odd) |
+| `x & (x-1)` | Clears the lowest set bit | `10101010 → 10101000` |
+| `x & ~(x-1)` | Keeps only the lowest set bit | `10101010 → 00000010` |
+| `x && !(x & (x-1))` | True if x is a power of 2 | `16 & 15 = 0` → yes |
+| `x >> 1` / `x << 1` | Divide / multiply by 2 | 18 → 9 / 36 |
+| `n \| (1 << k)` | Turn **on** (set) bit k | |
+| `n & ~(1 << k)` | Turn **off** (clear) bit k | |
+| `n ^ (1 << k)` | **Toggle** bit k | |
+| `(n >> k) & 1` | **Check** bit k | |
+| `ch \| ' '` | Uppercase → lowercase | `'A' \| ' '` = `'a'` |
+| `ch & '_'` | Lowercase → uppercase | `'a' & '_'` = `'A'` |
+(k counted from 0 at the rightmost bit.)
+
+#### Worked bit-manipulation example (n = 10 = 1010, k = 2)
+- Set bit 2: `1010 | 0100 = 1110` = **14**.
+- Clear bit 1: `1010 & ~0010 = 1010 & 1101 = 1000` = **8**.
+- Toggle bit 3: `1010 ^ 1000 = 0010` = **2**.
+- Check bit 1: `(1010 >> 1) & 1 = 101 & 1 = 1` → bit is set.
+
+#### Count set bits (Brian Kernighan)
+```c
+int countSetBits(int x) {
+    int count = 0;
+    while (x) {
+        x &= (x - 1);   // remove lowest 1-bit
+        count++;
+    }
+    return count;
+}
+// countSetBits(13) -> 13 = 1101 -> 3
+```
+
+### Bitwise vs logical operators
+| | Bitwise `&` `\|` `~` | Logical `&&` `\|\|` `!` |
+|---|---|---|
+| Works on | Each bit | Whole value as true/false |
+| Result | Any integer | Only 0 or 1 |
+| Short-circuit | No (both sides evaluated) | Yes |
+| Example `2 & 1` vs `2 && 1` | 0 | 1 |
+| Example `~0` vs `!0` | -1 | 1 |
+- Bitwise `&`/`|` are **not** the same as logical `&&`/`||` — bitwise operators work bit-by-bit on the whole number; logical operators only care about "zero vs non-zero" and short-circuit.
+
+### Precedence reminder (not from GfG)
+- Order (high → low): `~` → `<<` `>>` → relational (`<` `>`) → `==` `!=` → `&` → `^` → `|` → `&&` → `||`.
+- Trap: `if (x & 1 == 0)` means `x & (1 == 0)` = `x & 0` = always 0. Write `(x & 1) == 0`.
 
 ### Cautions
 - **Never** shift by a negative number, or by more than the width of the type — this is **undefined behaviour**.
-- Bitwise `&`/`|` are **not** the same as logical `&&`/`||` — bitwise operators work bit-by-bit on the whole number; logical operators only care about "zero vs non-zero" and short-circuit.
+- GfG: shifts should not be used with **negative numbers**; right shift of a negative number is implementation-defined (may fill with 1s).
+- Bitwise operators cannot be used on `float`/`double`.
 
-*Source (GfG): Bitwise Operators in C — https://www.geeksforgeeks.org/c/bitwise-operators-in-c-cpp/*
+### Applications
+- Flags & permissions (READ=1, WRITE=2, EXEC=4 → `perm = READ | WRITE`).
+- Fast multiply/divide by powers of 2, checking odd/even.
+- Embedded systems: setting/clearing hardware register bits.
+- Subnet masks in networking (`IP & mask` = network address).
+- Encryption/checksums with XOR.
+
+### Common exam traps & quick MCQ facts
+- There are **6** bitwise operators: `& | ^ ~ << >>`.
+- `~` is the only **unary** bitwise operator.
+- `~x = -(x+1)` for signed ints: `~5 = -6`.
+- `x << n` = x × 2ⁿ; `x >> n` = x ÷ 2ⁿ (non-negative x).
+- `x ^ x = 0`, `x ^ 0 = x`.
+- `x & 1` checks odd/even; `x & (x-1) == 0` checks power of 2 (x > 0).
+- `a + b = (a | b) + (a & b)`.
+- Bitwise operators work only on integer types.
+- `&` and `|` do **not** short-circuit; `&&` and `||` do.
+- `2 & 1 = 0` but `2 && 1 = 1`.
+- XOR swap needs no temporary variable.
+- `^` is XOR in C, **not** power.
+
+### How to answer the previous questions
+No question in this topic's own list yet (related MCQs appear in Output Tracing / Operators); likely patterns and how to answer them:
+- **"Output of `i | j` / `i & j` / `i ^ j`":** convert to binary, apply truth table column by column, convert back.
+- **"Output of `~x`":** use `-(x+1)`.
+- **"Output of shift `x << n` / `x >> n`":** multiply/divide by 2ⁿ.
+- **"Swap two numbers without a temp variable":** XOR swap code (or `a=a+b; b=a-b; a=a-b;`).
+- **"Check odd/even or power of two using bitwise":** `x & 1`, `x && !(x & (x-1))`.
+- **"Difference between `&` and `&&`":** use the bitwise vs logical table.
+- **"Set/clear/toggle the k-th bit":** `|`, `& ~`, `^` with `(1 << k)`.
+
+*Source (GfG): Bitwise Operators in C, Bit Tricks for Competitive Programming — https://www.geeksforgeeks.org/c/bitwise-operators-in-c-cpp/ , https://www.geeksforgeeks.org/dsa/bit-tricks-competitive-programming/*
 
 ## extern, Linkage & Multi-File C Programs (0, 0)
 
