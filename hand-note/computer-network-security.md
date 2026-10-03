@@ -2222,71 +2222,236 @@ The flow shows how one click on a fake link can end in stolen accounts.
 
 ## Public-Key Cryptography (RSA, Diffie-Hellman, PKI) (3, 9)
 
-### Public/private key idea
-- Each user has a **key pair**. **Public key** is shared with everyone. **Private key** stays secret.
-- Encrypt with the **public key** → only the **private key** can decrypt (secrecy).
-- Sign with the **private key** → anyone can verify with the **public key** (authenticity).
-- In an asymmetric process, the key used to **encrypt** is the **public key**. In PKI the message is decrypted with the **private key**.
+### Public/private key idea (simple first)
+- Think of a **padlock and key**. You give open padlocks (public key) to everyone. Anyone can lock a box with your padlock, but **only you** have the key (private key) that opens it.
+- Technical name: **public-key cryptography = asymmetric cryptography**. Each user has a **key pair** that is mathematically linked.
+- **Public key** is shared with everyone. **Private key** stays secret with the owner.
+- Encrypt with the **public key** → only the matching **private key** can decrypt (secrecy / confidentiality).
+- Sign with the **private key** → anyone can verify with the **public key** (authenticity, non-repudiation).
+- In an asymmetric process, the key used to **encrypt** data is the **public key**. In PKI the message is **decrypted with the private key** of the receiver.
+- Main security fact (GfG): it is **computationally infeasible** to find the private key from the public key.
+
+### Why does it exist?
+- Symmetric encryption (DES, AES) uses **one shared secret key**. The big problem is **key distribution**: how do two strangers on the Internet share that key safely?
+- Public-key cryptography solves this: you can publish your public key openly; nothing secret travels on the network.
+- With n users, symmetric needs **n(n−1)/2** keys; public-key needs only **2n** keys (one pair each) (not from GfG).
+
+### Five elements of public-key encryption (GfG)
+| Element | Meaning |
+|---|---|
+| Plain text | Original readable message |
+| Cipher text | Scrambled, unreadable output |
+| Encryption algorithm | Turns plain text into cipher text using one key |
+| Decryption algorithm | Turns cipher text back into plain text using the other key |
+| Key pair | Public key + private key; one encrypts, the other decrypts |
+
+### How it works — step by step
+1. **Key pair generation:** the receiver (Bob) creates a public key and a private key.
+2. Bob **publishes** the public key (for websites, inside an SSL certificate).
+3. **Encryption:** the sender (Alice) takes Bob's public key and encrypts the message.
+4. Ciphertext travels over the open Internet. An attacker who copies it cannot read it.
+5. **Decryption:** Bob uses **his own private key** to recover the plain text.
 
 ```mermaid
 flowchart LR
-    A[Sender] -->|Encrypt with receiver public key| B[Ciphertext]
-    B -->|Decrypt with receiver private key| C[Receiver]
+    A["Sender Alice"] -->|"Encrypt with Bob public key"| B["Ciphertext"]
+    B -->|"Decrypt with Bob private key"| C["Receiver Bob"]
 ```
 The picture shows that only the receiver's private key can open the message.
+
+#### Two directions of use
+| Goal | Encrypt / sign with | Decrypt / verify with | Gives |
+|---|---|---|---|
+| Secret message | Receiver's **public** key | Receiver's **private** key | Confidentiality |
+| Digital signature | Sender's **private** key | Sender's **public** key | Authentication + integrity + non-repudiation |
+
+#### Real example: HTTPS banking (GfG)
+1. The bank server holds a private key; its public key is inside its SSL certificate.
+2. Your browser reads the bank's public key from the certificate.
+3. The browser makes a random **symmetric session key** and encrypts it with the bank's public key.
+4. Only the bank can decrypt that session key (with its private key).
+5. Both sides now use the fast symmetric key for the rest of the session. This mix is called **hybrid encryption**.
 
 ### Public vs private key
 | Point | Public key | Private key |
 |---|---|---|
-| Shared? | Yes | Never |
+| Shared? | Yes, with anyone | Never |
 | Used for | Encrypt / verify signature | Decrypt / create signature |
-| Held by | Anyone | Only owner |
+| Held by | Anyone | Only the owner |
+| If lost | Just publish again | Data and identity lost (irrecoverable) |
+| Example | Slot of a letter box | Key that opens the letter box |
+
+### Secret-key (symmetric) vs public-key (asymmetric) encryption
+| Point | Secret key (symmetric) | Public key (asymmetric) |
+|---|---|---|
+| Keys | 1 shared key | 2 keys (pair) |
+| Speed | Fast | Slow |
+| Key distribution | Hard problem | Easy (public key is public) |
+| Key length | 128/256 bit (AES) | 2048+ bit (RSA) |
+| Gives non-repudiation | No | Yes (signatures) |
+| Examples | DES, 3DES, AES, Blowfish, RC4 | RSA, Diffie-Hellman, ECC, ElGamal, DSA |
+| Used for | Bulk data | Key exchange, signatures |
 
 ### RSA (Rivest–Shamir–Adleman)
-- **Asymmetric** algorithm; its strength is that **factoring a large number is hard**. It supports encryption and digital signatures.
-- The GfG comparison page lists RSA parts: **p, q, n, φ(n), e, d**. (The full GfG RSA page returned HTTP 502 and was **not fetched**; the steps below are **not from GfG**.)
-- Standard steps (not from GfG): choose two large primes p and q → n = p × q → φ(n) = (p−1)(q−1) → choose e with gcd(e, φ) = 1 → find d with d·e ≡ 1 (mod φ) → public key (e, n), private key (d, n) → **C = Mᵉ mod n**, **M = Cᵈ mod n**.
-- Small example (not from GfG): p = 3, q = 11 → n = 33, φ = 20, e = 3, d = 7. M = 4 → C = 4³ mod 33 = 31 → M = 31⁷ mod 33 = 4.
-- Use: TLS, S/MIME, PGP, VPN, digital signatures, software deployment.
+- **Asymmetric** algorithm published in **1977** by Ron **R**ivest, Adi **S**hamir and Leonard **A**dleman.
+- Security idea: **factoring a very large number n = p × q is hard**. If someone learns p and q, they can calculate d and decrypt.
+- Supports **both encryption and digital signatures**. Typical key size **1024 or 2048 bits** (1024 is now considered weak).
+- Three stages: **key generation → encryption → decryption**.
+
+#### RSA key generation (GfG steps)
+1. Choose two large primes **p** and **q** (kept secret).
+2. Compute **n = p × q** (part of both keys).
+3. Compute Euler's totient **Φ(n) = (p − 1)(q − 1)**.
+4. Choose **e** such that **1 < e < Φ(n)** and **gcd(e, Φ(n)) = 1**.
+5. Compute **d** so that **(d × e) ≡ 1 (mod Φ(n))** — d is the modular inverse of e (Extended Euclidean algorithm).
+6. **Public key = (n, e)**, **Private key = (n, d)**.
+
+#### RSA formulas
+- **Encryption:** C = Mᵉ mod n
+- **Decryption:** M = Cᵈ mod n
+- Symbols: M = message as a number (must be < n), C = ciphertext, e = public exponent, d = private exponent, n = modulus.
+
+#### Worked example 1 (small numbers)
+- p = 3, q = 11 → n = 33, Φ = 2 × 10 = 20.
+- Choose e = 3 (gcd(3, 20) = 1). Find d: 3 × 7 = 21 = 1 (mod 20) → **d = 7**.
+- Public (3, 33), private (7, 33).
+- M = 4 → C = 4³ mod 33 = 64 mod 33 = **31**.
+- Decrypt: 31⁷ mod 33 = **4** ✓.
+
+#### Worked example 2 (exam style "find d and C")
+- p = 7, q = 13 → n = 91, Φ = 6 × 12 = 72.
+- e = 5 (gcd(5, 72) = 1). Need 5d ≡ 1 (mod 72): 5 × 29 = 145 = 2 × 72 + 1 → **d = 29**.
+- M = 10: 10² mod 91 = 9; 10⁴ = 9² = 81; 10⁵ = 81 × 10 = 810 mod 91 = 810 − 728 = **82** → C = 82.
+- Tip: break large powers into squares (square-and-multiply), take mod at every step.
+
+#### RSA code (Python, from GfG)
+```python
+def power(base, expo, m):          # fast modular exponentiation
+    res = 1
+    base = base % m
+    while expo > 0:
+        if expo & 1:               # if current bit is 1, multiply
+            res = (res * base) % m
+        base = (base * base) % m   # square the base
+        expo = expo // 2
+    return res
+
+def gcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+def modInverse(e, phi):            # find d with (e*d) % phi == 1
+    for d in range(2, phi):
+        if (e * d) % phi == 1:
+            return d
+    return -1
+
+p, q = 7919, 1009
+n = p * q                          # 7990271
+phi = (p - 1) * (q - 1)
+e = next(x for x in range(2, phi) if gcd(x, phi) == 1)   # smallest valid e = 5
+d = modInverse(e, phi)
+C = power(123, e, n)               # encrypt M = 123
+print(e, d, n, C, power(C, d, n))
+```
+- Expected output (GfG): public key (5, 7990271), private key (1596269, 7990271), encrypted 3332110, decrypted **123**.
+
+#### RSA advantages / disadvantages (GfG)
+| Advantages | Disadvantages |
+|---|---|
+| Widely trusted, secure | **Slow**, not good for large data |
+| Separate public and private keys | Needs **large keys** (storage, CPU) |
+| Safe key exchange without sending the secret | Side-channel attacks (timing, power) |
+| Digital signatures | Complex mathematics |
+| Used in banking, e-commerce, TLS, SSH, PGP | Private-key management is hard; **quantum computers** threaten it |
 
 ### Diffie-Hellman key exchange
-- Lets two people create the **same secret key over an open channel**. It does not encrypt messages itself.
+- Lets two people create the **same secret key over an open channel**. It does **not** encrypt messages itself; the result is used as a symmetric key.
 - Public values: prime **P** and primitive root **G**. Private: **a** (Alice), **b** (Bob).
+
 | Step | Alice | Bob |
 |---|---|---|
 | 1 | Knows P, G | Knows P, G |
-| 2 | Picks a | Picks b |
+| 2 | Picks secret a | Picks secret b |
 | 3 | x = Gᵃ mod P | y = Gᵇ mod P |
 | 4 | Sends x | Sends y |
 | 5 | k = yᵃ mod P | k = xᵇ mod P |
-- **Example:** P = 23, G = 5, a = 4, b = 3 → x = 4, y = 10 → shared secret = **18**.
-- MCQ hint: the key is **K = G^(xy) mod N** → this is **Diffie-Hellman**.
+
+- **Example 1:** P = 23, G = 5, a = 4, b = 3 → x = 5⁴ mod 23 = 4, y = 5³ mod 23 = 10 → shared secret = 10⁴ mod 23 = 4³ mod 23 = **18**.
+- **Example 2:** P = 23, G = 9, a = 4, b = 3 → x = 9⁴ mod 23 = 6, y = 9³ mod 23 = 16 → k = 16⁴ mod 23 = 6³ mod 23 = **9**.
+- Why both get the same key: yᵃ = G^(ab) = xᵇ (mod P).
+- MCQ hint: "symmetric key is **K = G^(xy) mod N**, G and N public" → this is **Diffie-Hellman**.
+- Security base: the **discrete logarithm problem** (hard to find a from Gᵃ mod P).
 - **Weakness:** it does **not authenticate** the users, so a **MITM** attack works.
 
-### MITM on Diffie-Hellman
-1. Alice and Bob agree on p and g.
-2. Alice picks a, Bob picks b, attacker Malory picks two numbers c and d.
-3. Malory blocks the real exchange. She sends Bob gᶜ mod p and sends Alice gᵈ mod p.
-4. Alice's key S1 = g^(da) mod p. Bob's key S2 = g^(cb) mod p. Malory can compute both.
-5. Malory decrypts Alice's message with S1, re-encrypts with S2 and forwards it.
-- Result: **two separate secure channels** (Alice–Malory, Malory–Bob), and neither victim notices. Fix (not from GfG): authenticate public values with certificates/signatures.
+### MITM on Diffie-Hellman (adversary uses two key pairs)
+1. Alice and Bob agree on p and g in public.
+2. Alice picks a, Bob picks b. Attacker Malory picks **two secrets c and d** (her two key pairs).
+3. Malory intercepts the real exchange. She sends **Bob gᶜ mod p** (pretending to be Alice) and sends **Alice gᵈ mod p** (pretending to be Bob).
+4. Alice computes S1 = g^(da) mod p. Bob computes S2 = g^(cb) mod p. Malory can compute **both** S1 (from gᵃ and d) and S2 (from gᵇ and c).
+5. Malory decrypts Alice's message with S1, reads/changes it, re-encrypts with S2 and forwards it to Bob (and the same in reverse).
+- Result: **two separate secure channels** (Alice–Malory, Malory–Bob); neither victim notices.
+
+```
+Alice --(g^a)--> Malory --(g^c)--> Bob
+Alice <--(g^d)-- Malory <--(g^b)-- Bob
+Key S1 = g^(ad)            Key S2 = g^(bc)
+```
+- **Prevention** (not from GfG): authenticate public values with **digital signatures / certificates** (authenticated DH as in TLS, station-to-station protocol), or verify key fingerprints.
 
 ### Diffie-Hellman vs RSA
 | Feature | Diffie-Hellman | RSA |
 |---|---|---|
-| Purpose | Key exchange | Encryption + signatures |
-| Authenticates users | No | Yes |
-| Weak point | Discrete logarithm | Integer factoring |
-| Perfect forward secrecy | Yes | No |
+| Purpose | Key exchange only | Encryption + signatures + key exchange |
+| Authenticates users | No | Yes (with signatures) |
+| Hard problem | Discrete logarithm | Integer factoring |
+| Perfect forward secrecy | Yes (ephemeral DH) | No |
+| Year | 1976 (not from GfG) | 1977 |
 
 ### PKI (Public Key Infrastructure)
-- A framework that **issues and manages digital certificates** so we know a public key really belongs to a person or server.
-- **Parts:** **CA** (issues and signs certificates, revokes bad ones), **RA** (checks identity first), **digital certificate (X.509)**, **certificate management system**, **private-key token**.
-- **Certificate classes:** 1 (email only), 2 (more personal info), 3 (identity verified), 4 (organisations/governments).
-- **Certificate creation:** make keys → CA asks for identity → build a **CSR** → owner signs CSR → CA signs certificate.
-- PKI stops MITM by proving key ownership.
+- A framework that **issues and manages digital certificates**, so we know a public key really belongs to a person or server. Without it, public keys could be faked (MITM).
+- **Parts:** **CA** (issues and signs certificates, revokes bad ones), **RA** (Registration Authority — checks identity first), **digital certificate (X.509)**, **certificate management system**, **private-key token**.
+- **Certificate classes:** 1 (email only), 2 (more personal info), 3 (identity verified in person), 4 (organisations/governments).
+- **Certificate creation:** make key pair → CA asks for identity proof → build a **CSR** (certificate signing request) → owner signs CSR with private key → CA verifies and signs the certificate.
+- GfG limitation: if a higher-level CA in the PKI chain is compromised, **all certificates under it become untrusted**.
 
-*Source (GfG): Diffie-Hellman implementation, MITM on Diffie-Hellman, Diffie-Hellman vs RSA, Public Key Infrastructure, Symmetric vs asymmetric — https://www.geeksforgeeks.org/implementation-diffie-hellman-algorithm/ , https://www.geeksforgeeks.org/python/man-in-the-middle-attack-in-diffie-hellman-key-exchange/ , https://www.geeksforgeeks.org/computer-networks/difference-between-diffie-hellman-and-rsa/ , https://www.geeksforgeeks.org/computer-networks/public-key-infrastructure/ , https://www.geeksforgeeks.org/computer-networks/difference-between-symmetric-and-asymmetric-key-encryption/. NOT FETCHED: https://www.geeksforgeeks.org/rsa-algorithm-cryptography/ (HTTP 502) — RSA steps and the numeric example above are (not from GfG).*
+### Applications of public-key cryptography (GfG)
+- **SSL/TLS** (exchange session keys), **digital signatures**, **SSH keys** for server login, **blockchain** wallets (private key controls the wallet, public key is the address), secure email (PGP, S/MIME), VPN key exchange.
+
+### Limitations (GfG)
+- Short keys can be brute-forced; quantum computers are a future threat.
+- Losing the private key → data and identity lost.
+- MITM is possible if public keys are not verified.
+- Much slower than symmetric encryption, so it is used only for small data (keys, hashes).
+
+### Common exam traps & quick MCQ facts
+- RSA = **asymmetric (public-key)** algorithm; DES/AES = symmetric.
+- RSA full form: **Rivest–Shamir–Adleman**; year **1977**.
+- Encrypt for secrecy with the **receiver's public key**; decrypt with the **receiver's private key**.
+- Sign with **sender's private key**; verify with **sender's public key**.
+- RSA public key = **(e, n)**, private key = **(d, n)**; **n = p × q**, **Φ(n) = (p−1)(q−1)**, **e·d ≡ 1 mod Φ(n)**.
+- RSA security = difficulty of **factoring**; DH security = **discrete logarithm**; ECC = elliptic-curve discrete log.
+- **K = G^(xy) mod N** → Diffie-Hellman.
+- Diffie-Hellman is for **key exchange**, not message encryption, and has **no authentication** → MITM.
+- Public-key systems are **slower**, so real systems use **hybrid** encryption (asymmetric for key, symmetric for data).
+- PKI parts: CA, RA, certificate (**X.509**), CRL; CSR = Certificate Signing Request.
+- "Which is not asymmetric?" → DES / AES / 3DES / Blowfish.
+- Key count: symmetric n(n−1)/2, asymmetric 2n (not from GfG).
+
+### How to answer the previous questions
+- **"In cryptography, RSA is-"** → an **asymmetric / public-key** encryption algorithm.
+- **"Key used to encrypt in asymmetric encryption"** → **public key** (of the receiver).
+- **"K = G^{xy} mod N … protocol"** → **Diffie-Hellman** key exchange.
+- **MITM on Diffie-Hellman with two key pairs** → write the 5 steps above + ASCII figure; say the attacker keeps two keys S1, S2 and relays; end with the fix (signed/authenticated DH).
+- **"Key used to decrypt a PKI message"** → the receiver's **private key**.
+- **Explain asymmetric encryption / public key cryptography কীভাবে কাজ করে** → definition, five elements, 5-step working, mermaid figure, HTTPS example, pros/cons.
+- **Describe RSA and how it works** → 3 stages, 6 key-generation steps, two formulas, worked example 1 or 2, advantages/disadvantages.
+- **Private key vs public key with example / difference** → public-vs-private table + padlock analogy + Alice/Bob example.
+- **Secret key vs public key encryption** → symmetric-vs-asymmetric table with examples (AES vs RSA).
+- **Public key encryption + digital signature with example** → this topic's working steps + "Two directions of use" table; details of signing are in the Digital Signature topic.
+
+*Source (GfG): RSA algorithm, Public key encryption, Diffie-Hellman implementation, MITM on Diffie-Hellman, Diffie-Hellman vs RSA, Public Key Infrastructure, Symmetric vs asymmetric — https://www.geeksforgeeks.org/computer-networks/rsa-algorithm-cryptography/ , https://www.geeksforgeeks.org/computer-networks/public-key-encryption/ , https://www.geeksforgeeks.org/implementation-diffie-hellman-algorithm/ , https://www.geeksforgeeks.org/python/man-in-the-middle-attack-in-diffie-hellman-key-exchange/ , https://www.geeksforgeeks.org/computer-networks/difference-between-diffie-hellman-and-rsa/ , https://www.geeksforgeeks.org/computer-networks/public-key-infrastructure/ , https://www.geeksforgeeks.org/computer-networks/difference-between-symmetric-and-asymmetric-key-encryption/. The p=7/q=13 example, key-count formula, DH prevention and DH year are (not from GfG).*
 
 **Previous MCQ questions:**
 - **In cryptography, RSA is-** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 52 (ET: N/A)]*
@@ -2307,52 +2472,171 @@ The picture shows that only the receiver's private key can open the message.
 ## Digital Signature, Digital Certificate & Certificate Authority (5, 7)
 
 ### What is a digital signature?
-- A **digital signature** is a cryptographic proof that a message is **authentic, unchanged, and cannot be denied** by the sender (authenticity, integrity, non-repudiation).
-- It uses **asymmetric cryptography** (MCQ: RSA / asymmetric key algorithm).
+- **Simple idea:** a handwritten signature proves "I wrote this". A **digital signature** does the same for e-mail, PDF, software or a bank transaction — but it is made with mathematics, so it cannot be copied to another document.
+- GfG definition: a **cryptographic technique that verifies the authenticity, integrity and non-repudiation** of a digital message or document.
+  - **Authenticity** → the message really came from the claimed sender.
+  - **Integrity** → the message was not changed on the way.
+  - **Non-repudiation** → the sender cannot later deny sending it.
+- It uses **asymmetric (public-key) cryptography** together with a **hash function**. MCQ answer for "Digital signature uses which algorithm?" → an **asymmetric / public-key algorithm such as RSA** (also DSA, ECDSA) plus a hash like SHA-256.
+- Note: a digital signature does **not** give confidentiality by itself (the message may still be readable).
+
+### Three parts (algorithms) of a digital signature (GfG)
+1. **Key generation algorithm:** makes a **private key** (secret, used to sign) and a **public key** (shared, used to verify).
+2. **Signing algorithm:** hash the message → a fixed-length **message digest** → encrypt the digest with the **sender's private key** → that encrypted digest is the **signature**.
+3. **Verification algorithm:** decrypt the signature with the **sender's public key** → get the original digest → hash the received message again → compare. Same → valid.
+
+#### Why only the hash is signed (GfG)
+- A hash is **much shorter** than the message.
+- Hashing is **faster** than public-key encryption.
+- Security stays the same because a one-way hash cannot be reversed and any change gives a different hash.
+
+### Working steps (step by step)
+1. Sender creates a **message digest** with a one-way hash (e.g., SHA-256).
+2. `Signature = Encrypt(sender private key, digest)`.
+3. Message + signature are sent together (often with the sender's certificate).
+4. Receiver decrypts the signature with the sender's **public key** → digest D1.
+5. Receiver hashes the received message → digest D2.
+6. If **D1 = D2** → message is genuine and unchanged. If not → forged or modified.
 
 ```mermaid
 flowchart LR
-    A[Message] --> B[Hash]
-    B --> C[Encrypt hash with sender private key]
-    C --> D[Digital signature]
-    D --> E[Send message + signature]
-    E --> F[Receiver verifies with sender public key]
+    A["Message"] --> B["Hash function"]
+    B --> C["Message digest"]
+    C --> D["Encrypt with sender private key"]
+    D --> E["Digital signature"]
+    E --> F["Send message plus signature"]
+    F --> G["Receiver decrypts with sender public key"]
+    G --> H{"Digests equal?"}
+    H -->|"yes"| I["Valid signature"]
+    H -->|"no"| J["Reject"]
 ```
 The sender signs the hash with a private key; the receiver checks it with the public key.
 
-### Three parts
-1. **Key generation:** a private key (secret) and a public key (shared).
-2. **Signing:** hash the message → encrypt the digest with the **private key**.
-3. **Verification:** decrypt the signature with the **public key**, hash the received message yourself, and compare.
-- Only the **hash** is encrypted (not the whole message) because it is faster.
+ASCII view (GfG style):
+```
+Sender  : Message -> Hash -> Digest -> (encrypt with PRIVATE key) -> Signature
+Receiver: Signature -> (decrypt with sender PUBLIC key) -> Digest D1
+          Message   -> Hash -> Digest D2
+          D1 == D2 ?  valid : invalid
+```
 
-### Working steps
-1. Sender creates a message digest with a one-way hash. 2. `Signature = Encrypt(private key, digest)`. 3. Message + signature go together. 4. Receiver decrypts the signature with the sender's **public key**. 5. Receiver makes a fresh digest. 6. Same digests → message is genuine and unchanged.
-- MCQ: to verify a signature made by Laili, Mojnu needs **Laili's public key**.
+#### Worked example (toy RSA numbers, not from GfG)
+- Sender's RSA keys: n = 33, public e = 3, private d = 7.
+- Suppose hash(message) = **5**.
+- Sign: s = 5⁷ mod 33. 5² = 25, 5⁴ = 625 mod 33 = 31, 5⁷ = 31 × 25 × 5 = 3875 mod 33 = **14** → signature = 14.
+- Verify: 14³ mod 33 = 2744 mod 33 = **5** = hash of received message → valid ✓.
+- If an attacker changes the message, its hash becomes (say) 8 ≠ 5 → rejected.
 
-### Why it is important / where used
-- Proves identity, protects integrity, builds trust in e-commerce and banking, used in secure email, HTTPS websites, software downloads and document signing, e-tender.
-- **Advantages:** strong authentication, integrity, non-repudiation.
-- **Disadvantages:** certificate cost, key management and renewal, setup complexity, trust in the CA, **private-key theft is severe**.
+#### MCQ story: Laili and Mojnu
+- Laili signs with **Laili's private key**. Mojnu verifies with **Laili's public key**. (Mojnu's own keys are not used for verifying.)
+
+### Why is it important? Role in digital security
+- Proves the **identity** of the signer (authentication).
+- Detects any **tampering** (integrity).
+- Gives **non-repudiation** → useful as legal proof (in Bangladesh, the **ICT Act 2006** gives legal value to digital signatures issued under the **CCA**, Controller of Certifying Authorities) (not from GfG).
+- Builds **trust** in e-commerce, online banking, e-tender (e-GP), e-government.
+- Saves time and paper: documents are signed remotely.
+
+### Where is it used? (applications)
+- Secure **e-mail** (S/MIME, PGP).
+- **HTTPS websites** (server's certificate is signed by a CA).
+- **Software / code signing** (Windows updates, mobile apps).
+- **Document signing** (PDF contracts, government letters), **e-tender**, **e-banking**, SWIFT messages.
+- Blockchain transactions (signed with the wallet's private key).
+
+### Advantages and disadvantages (GfG)
+| Advantages | Disadvantages |
+|---|---|
+| Strong authentication of user or website | CA fees (cost) |
+| Integrity — stops unauthorised changes | Must be managed and **renewed before expiry** |
+| Non-repudiation | Complex installation and configuration |
+| Builds trust in e-commerce and banking | Depends on trusting the CA |
+| Supports secure email, HTTPS, document signing | **Private key compromise** is very serious |
+
+### Digital signature vs electronic signature (GfG)
+| Aspect | Digital signature | Electronic signature |
+|---|---|---|
+| Mechanism | Cryptographic, uses PKI | Any electronic sign of consent (typed name, scanned image, "I agree" tick) |
+| Keys | Public–private key pair | May not use cryptography |
+| Services | Authentication, integrity, non-repudiation | Shows intent/approval |
+| Security | High, tamper-evident | Depends on implementation |
+| Use | Legally sensitive transactions | General agreements |
 
 ### Digital certificate and CA
-- A **digital certificate** is an electronic document issued by a trusted **Certificate Authority (CA)**. It binds an identity (person/organisation/website) to a **public key**.
-- **Contents:** holder name, serial number, validity dates, holder's public key, **CA's digital signature**.
-- **Role of a CA:** verify identity, **issue and sign** certificates, publish them, revoke bad ones, help others verify certificates. (MCQ: CA's role = issue a digital certificate.)
-- Certificate benefits: stops MITM/impersonation, authentication, browser trust, encryption, integrity. Problems: fake sites can also get certificates, old algorithms, misconfiguration, cost, expiry.
+- A **digital certificate** is an electronic document issued by a trusted third party called a **Certificate Authority (CA)**. It **binds an identity** (person, organisation, website) **to a public key** — like a national ID card for a public key.
+- **Contents:** holder name, unique serial number, validity period, holder's public key, **CA's digital signature**.
+- Standard: **X.509** (ITU-T).
+
+#### X.509 certificate fields (GfG)
+| Field | Purpose |
+|---|---|
+| Version number | X.509 version |
+| Serial number | Unique number given by the CA |
+| Signature algorithm identifier | Algorithm used to sign (e.g., SHA256withRSA) |
+| Issuer name | Which CA issued it |
+| Period of validity | Not-before and not-after dates |
+| Subject name | Owner of the certificate |
+| Subject's public key info | The public key + its algorithm |
+| Extension block | Extra info (key usage, alternative names) |
+| Signature | Hash of the certificate encrypted with the **CA's private key** |
+
+#### Role / purpose of a Certificate Authority (CA)
+1. **Verifies identity** of the applicant (often via an RA — Registration Authority).
+2. **Issues** the digital certificate after validation (MCQ: role of CA in e-commerce = **issue digital certificates / vouch that a public key belongs to a party**).
+3. **Digitally signs** each certificate with the CA's private key so anyone can check it with the CA's public key.
+4. **Publishes** certificates in directories.
+5. **Revokes** compromised certificates (CRL or OCSP).
+6. Builds a **chain of trust**: root CA → intermediate CA → end-entity certificate. Browsers ship with trusted root CAs.
+- Process: owner makes key pair → CA asks identity → **CSR** created → owner signs CSR (proves private-key possession) → CA validates and signs the certificate.
+- Examples (not from GfG): DigiCert, Let's Encrypt, GlobalSign; in Bangladesh, licensed CAs work under the CCA.
+
+#### Certificate advantages / disadvantages (GfG)
+- **Advantages:** stops MITM and impersonation, authentication, browser trust (padlock), encryption, integrity.
+- **Disadvantages:** phishing sites can also get certificates, old certificates may use weak algorithms, misconfiguration, cost, expiry issues.
 
 ### Digital signature vs digital certificate
 | Aspect | Digital signature | Digital certificate |
 |---|---|---|
-| What is it | A value made from message + private key | An ID document for a public key |
-| Made by | Sender | CA |
-| Proves | Message origin and integrity | Owner of the public key |
-| Uses | Signing documents/messages | Trust in websites and signers |
+| What is it | A value made from message hash + private key | An ID document for a public key |
+| Purpose | Verify a **message/document** | Verify the **identity** of an entity |
+| Made by | **Sender** (with own private key) | **Certificate Authority** |
+| Standard | DSS (Digital Signature Standard) | **X.509** |
+| Security services | Integrity, authenticity, non-repudiation | Authentication and trust |
+| Relation | Verified using the public key… | …which comes from the certificate |
 
 ### Encryption vs hashing vs signature
-- **Encryption** hides content. **Hashing** checks change. **Signature** proves who sent it and stops denial. Together they give CIA + authenticity (not from GfG for this sentence).
+| Tool | Gives | Key used |
+|---|---|---|
+| Encryption | Confidentiality (hides content) | Receiver's public key / shared key |
+| Hashing | Integrity (detects change) | No key |
+| Digital signature | Authenticity + integrity + non-repudiation | Sender's private key to sign |
+- Together they give CIA + authenticity (not from GfG for this sentence).
 
-*Source (GfG): Digital signatures and certificates, Public Key Infrastructure, Cryptographic hash functions — https://www.geeksforgeeks.org/computer-networks/digital-signatures-certificates/ , https://www.geeksforgeeks.org/computer-networks/public-key-infrastructure/ , https://www.geeksforgeeks.org/dsa/cryptography-hash-functions/. The signature-vs-certificate table is summarised from the GfG page plus (not from GfG) common exam framing.*
+### Common exam traps & quick MCQ facts
+- Digital signature = **hash + asymmetric encryption of the hash with the sender's private key**.
+- Verification needs the **sender's public key** (Laili's public key).
+- Gives **authentication, integrity, non-repudiation** — NOT confidentiality.
+- Only the **hash/digest** is signed, because it is short and fast.
+- Common algorithms: **RSA, DSA, ECDSA**; hash: SHA-256 (MD5/SHA-1 are now weak).
+- Certificate standard = **X.509**; signature standard = **DSS**.
+- CA = trusted third party that **issues and signs** certificates; RA verifies identity; CRL/OCSP = revocation.
+- Certificate contains the owner's **public key**, never the private key.
+- CA signs certificates with the **CA's private key**.
+- CSR = Certificate Signing Request.
+- Electronic signature ≠ digital signature (electronic may have no cryptography).
+
+### How to answer the previous questions
+- **"Digital Signature uses which algorithm (for encryption)?"** → **asymmetric (public-key) algorithm, e.g., RSA**; the digest is encrypted with the sender's **private key**.
+- **Laili signs, Mojnu verifies — needs?** → **Laili's public key**.
+- **Role of CA in e-commerce** → issue/sign digital certificates that bind a public key to an identity (vouch for the key owner).
+- **"Digital signature ensures-"** → authentication, integrity and **non-repudiation**.
+- **What is a digital signature, why important / role in digital security / functionality (কার্যকারিতা)** → definition, 3 parts, 6 working steps, mermaid diagram, importance list, advantages.
+- **What is digital signature, where used** → definition + applications list.
+- **Explain shortly** → 3-4 lines: hash, sign with private key, verify with public key, gives CIA-style guarantees.
+- **Digital signature vs digital certificate** → the comparison table above.
+- **Purpose of CA in digital signature** → the 6-point CA role list + chain of trust.
+
+*Source (GfG): Digital signatures and certificates, Public Key Infrastructure, X.509 authentication service, Cryptographic hash functions, What are digital certificates — https://www.geeksforgeeks.org/computer-networks/digital-signatures-certificates/ , https://www.geeksforgeeks.org/computer-networks/public-key-infrastructure/ , https://www.geeksforgeeks.org/computer-networks/x-509-authentication-service/ , https://www.geeksforgeeks.org/dsa/cryptography-hash-functions/ , https://www.geeksforgeeks.org/computer-networks/what-are-digital-certificates/. The toy RSA signing example, ICT Act/CCA note, CA brand examples and encryption-vs-hash-vs-signature table are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Digital Signature uses which algorithm?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xx (ET: DU)]*
@@ -2372,45 +2656,172 @@ The sender signs the hash with a private key; the receiver checks it with the pu
 
 ## CIA Triad, Authorization & Non-Repudiation (3, 8)
 
-### CIA triad
-- The **CIA triad** is the basic model of information security.
-- **C = Confidentiality**, **I = Integrity**, **A = Availability**.
+### CIA triad — simple idea first
+- Think of your **bank locker**: only you can open it (**confidentiality**), nobody can secretly change what is inside (**integrity**), and you can open it whenever the bank is open (**availability**).
+- The **CIA triad** is the basic model of **information security**. GfG: it is a foundational model to "protect data and maintain secure, reliable systems", and it guides an organisation's security policies.
+- **C = Confidentiality**, **I = Integrity**, **A = Availability**. (Not the American agency!)
+- "Cyber security triad" in MCQ = **Confidentiality, Integrity, Availability**.
 
 ```mermaid
 flowchart TD
-    A[CIA Triad] --> B[Confidentiality: only authorised people see data]
-    A --> C[Integrity: data stays correct]
-    A --> D[Availability: data ready when needed]
+    A["CIA Triad"] --> B["Confidentiality: only authorised people see data"]
+    A --> C["Integrity: data stays correct and unchanged"]
+    A --> D["Availability: data ready when needed"]
 ```
 All three must work together for a system to be secure.
 
-| Pillar | Meaning | Threats | Controls |
+### 1. Confidentiality
+- **Meaning:** sensitive information is seen **only by authorised people**; no unauthorised viewing or misuse.
+- **Threats (GfG):** unauthorised access (exploited vulnerabilities, data breach), **weak encryption** (old algorithms like DES), **insider threats** (employees leaking data). Also eavesdropping/sniffing, shoulder surfing, social engineering (not from GfG).
+- **Controls (GfG):**
+
+| Method | Description |
+|---|---|
+| Encryption | Strong algorithms like **AES, RSA** instead of old DES |
+| VPN | Encrypted tunnel for internet traffic; stops interception |
+| Access control | Authentication + authorization limit who sees data |
+
+- Other controls (not from GfG): data classification, MFA, need-to-know principle, screen locks.
+
+### 2. Integrity
+- **Meaning:** data stays **accurate, complete and unaltered**, in storage and in transit; only authorised changes are allowed.
+- **Threats (GfG):** **data tampering** (intentional malicious change), **malware/ransomware** (corrupts or encrypts data).
+- **Main control: hash functions** — MD5 (128-bit), SHA family (SHA-1, SHA-2, SHA-3). Also digital signatures, MAC/HMAC, checksums, version control, write permissions.
+- **Hash check for integrity (GfG):**
+  1. Host A makes hash **H1** of the data.
+  2. H1 is sent with the data.
+  3. Host B makes a new hash **H2** from the received data.
+  4. **H1 = H2** → data unchanged. Even a one-character change gives a totally different hash.
+
+```
+Host A: data --hash--> H1 ----(data + H1)----> Host B: data --hash--> H2
+                                               H1 == H2 ? "unchanged" : "tampered"
+```
+
+### 3. Availability
+- **Meaning:** authorised users can use systems and data **whenever needed**.
+- **Threats (GfG):** **DoS/DDoS** attacks flood resources → outages, downtime, money loss. Also hardware failure, power cut, natural disaster, ransomware (not from GfG for the last items).
+- **Controls (GfG):**
+
+| Strategy | Focus |
+|---|---|
+| Hardware maintenance | Regular upgrades, prevent component failure |
+| Software updates | Patches keep performance and security |
+| Failover systems | Redundancy, minimum downtime |
+| Traffic management | Monitoring prevents bottlenecks/congestion |
+
+- Others (not from GfG): backups, RAID, UPS/generator, DR site, load balancer, anti-DDoS service.
+
+### Summary table
+| Pillar | Question it answers | Threats | Controls |
 |---|---|---|---|
-| Confidentiality | Only authorised access | Unauthorised access, weak encryption, insiders | Encryption (AES/RSA), VPN, access control |
-| Integrity | Data accurate and unchanged | Tampering, malware, ransomware | Hash functions (MD5, SHA), digital signatures |
-| Availability | Systems ready for users | DoS/DDoS, hardware failure | Maintenance, updates, failover, monitoring |
-- **Hash check for integrity:** Host A makes hash H1 and sends with data; Host B makes H2; H1 = H2 means no change.
-- MCQ: a computer no longer reachable breaks **availability**. Falsification of web pages threatens **integrity**. "Cyber security triad" = Confidentiality, Integrity, Availability.
-- **Working together (example):** bank customer data — encryption (C), hash/signature (I), backup servers and DDoS protection (A).
-- Attack mapping (not from GfG): interception → confidentiality; falsification/modification → integrity; denial of service → availability; masquerade → authenticity.
+| Confidentiality | Who can see it? | Unauthorised access, weak encryption, insiders, sniffing | Encryption (AES/RSA), VPN, access control, MFA |
+| Integrity | Is it correct? | Tampering, malware, ransomware, MITM modification | Hash (MD5, SHA), digital signature, MAC |
+| Availability | Can I use it now? | DoS/DDoS, hardware failure, disaster | Maintenance, updates, failover, backups, monitoring |
+
+### How the three work together (example)
+- **Bank customer data:** encryption + role-based access keeps balances secret (C); hashes, digital signatures and audit logs stop silent changes to transactions (I); redundant servers, backups and DDoS protection keep internet banking online (A).
+- Trade-off: too much security (many locks) can reduce availability; too much openness hurts confidentiality. A good design **balances** all three.
+
+### Real-world breaches (not from GfG)
+| Breach | Pillar broken | What happened |
+|---|---|---|
+| **Bangladesh Bank cyber heist (2016)** | Integrity + confidentiality | Attackers stole SWIFT credentials and sent fake payment orders (~USD 81 million lost) |
+| **WannaCry ransomware (2017)** | Availability (+ integrity) | Files encrypted; hospitals and firms could not work |
+| **Equifax breach (2017)** | Confidentiality | Unpatched web server; data of ~147 million people stolen |
+| **Mirai botnet DDoS (2016)** | Availability | IoT botnet took down DNS provider Dyn and many big websites |
+
+### Attacks vs CIA (falsification, interception, masquerade, denial of service)
+- Classic textbook mapping (not from GfG):
+
+| Attack / concern | Meaning | Pillar it threatens | Defence |
+|---|---|---|---|
+| **Interception** | Unauthorised party reads data (eavesdropping) — passive | **Confidentiality** | Encryption |
+| **Falsification (modification)** | Data altered in transit or storage — active | **Integrity** | Hash, MAC, signature |
+| **Masquerade (fabrication)** | Attacker pretends to be someone else and creates fake messages | **Integrity / authenticity** | Authentication, digital signatures |
+| **Denial of service (interruption)** | Service made unavailable | **Availability** | Redundancy, filtering, failover |
+
+- So "preserving C, I, A" is just another way of saying "stop interception, falsification + masquerade, and denial of service".
+- MCQ: "attack that threatens **integrity**" → **modification / falsification** (e.g., changing web pages, altering a transaction). A computer **no longer accessible** → **availability** is broken.
+- Passive attacks (release of message, traffic analysis) mainly hit confidentiality; active attacks (masquerade, replay, modification, DoS) hit integrity and availability (GfG OSI security architecture: passive = monitor without altering; active = modify/disrupt/block).
+
+### OSI security architecture — 5 security services (GfG)
+1. **Authentication** — verify identity of user/device.
+2. **Access control** — stop unauthorised use of resources.
+3. **Data confidentiality** — stop disclosure.
+4. **Data integrity** — data not altered.
+5. **Non-repudiation** — sender cannot deny sending.
+- Mechanisms: encryption, digital signatures, traffic padding, routing control.
 
 ### Authentication vs authorization
+- **Authentication** = "**Who are you?**" — confirms identity with passwords, OTP, fingerprint, certificates.
+- **Authorization** = "**What are you allowed to do?**" — checks permissions/roles of the verified user.
+- Authentication comes **first**, authorization **after** it.
+- GfG example: logging into a banking app with your credentials (authentication); seeing your own transactions but not someone else's account (authorization).
+
 | Point | Authentication | Authorization |
 |---|---|---|
 | Question | Who are you? | What may you do? |
 | Order | First | After authentication |
+| Based on | Passwords, OTP, biometrics | Permissions, roles, policies |
+| Implementation | Login page, OTP, fingerprint scan | RBAC, ACL, policy checks |
+| Protects against | Unauthorised users | Unauthorised actions by logged-in users |
+| Token / standard | **ID token, OpenID Connect (OIDC)** | **Access token, OAuth 2.0** |
+| Visible to user? | Yes | Mostly no |
 | Example | Login with password + OTP | Admin can delete, user can only read |
 
+- Together with **Accounting** (logging what the user did), these form **AAA**.
+
 ### Non-repudiation
-- **Non-repudiation** = the sender **cannot later deny** sending a message or doing an action. It gives proof of origin and delivery.
-- Mainly achieved with **digital signatures** (plus certificates, audit logs, timestamps).
-- **Example:** a customer signs a bank transfer with their private key; later they cannot deny it because only their private key could create that signature.
-- GfG's cryptography page lists non-repudiation among the six key features (confidentiality, non-repudiation, integrity, adaptability, interoperability, authentication).
+- **Meaning:** a participant **cannot deny** taking part in a communication or transaction. GfG: it gives **proof of delivery**, **identification of sender and receiver**, and **integrity** of data.
+- **Four pillars (GfG):** verification, reliability, privacy, non-denial.
+- **Tools (GfG):**
 
-### Information security measures (Bangla question)
-- Backups, access control, encryption, antivirus, firewall, patching, staff training, physical security, incident response plan (not from GfG for this exact list).
+| Tool | Function |
+|---|---|
+| Digital signatures | Sender signs with private key; others verify with public key |
+| Encryption | Stops third-party interception |
+| Hash functions | Checksums (MD5, SHA-256) prove integrity |
+| Audit logs | Record transaction history |
+| MAC | Authenticates origin and detects change |
 
-*Source (GfG): The CIA Triad in cryptography, Cryptography and its types, What is cyber security — https://www.geeksforgeeks.org/cybersecurity/the-cia-triad-in-cryptography/ , https://www.geeksforgeeks.org/computer-networks/cryptography-and-its-types/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-cyber-security/. The authentication-vs-authorization table, non-repudiation example and attack mapping are (not from GfG); GfG's access-control page defines authentication and authorization.*
+- **Example:** a customer signs a bank transfer of Tk 5 lakh with their private key. Later they say "I never sent it". The bank verifies the signature with the customer's public key; only that private key could have made it → the customer **cannot repudiate**. Similarly, an e-mail signed with S/MIME, an e-tender bid, or a courier delivery receipt signed by the receiver.
+- **Applications:** e-commerce, financial operations, email, online contracts, audit logging.
+- **Limitations (GfG):** if the private key is stolen, signatures can be forged; signatures alone may not be enough — use multiple layers (logs, timestamps).
+
+| Aspect | Non-repudiation | Authenticity |
+|---|---|---|
+| Purpose | Stop denial of participation | Verify sender identity/source |
+| Focus | Proof that can be shown to a third party (court) | Protecting the message source |
+
+### Information system & steps to protect it (Bangla question)
+- **Information system** = people + hardware + software + data + network + procedures that collect, process, store and share information (e.g., bank core banking system) (not from GfG).
+- **Protection steps (not from GfG):** strong access control and MFA; encryption at rest and in transit; firewall, IDS/IPS; antivirus and patching; regular backups (3-2-1) and DR plan; staff security training; physical security (locked server room, CCTV); logging and monitoring; security policy and periodic audit; incident response plan.
+
+### Common exam traps & quick MCQ facts
+- CIA = **Confidentiality, Integrity, Availability**.
+- Hash / digital signature → **integrity**; encryption → **confidentiality**; DDoS / backup / redundancy → **availability**.
+- System down / not accessible → **availability** broken.
+- Web page defacement / falsification / modification → **integrity**.
+- Eavesdropping / sniffing / interception → **confidentiality**.
+- Masquerade = pretending to be another entity (fabrication) → authenticity/integrity.
+- **Non-repudiation** is achieved mainly by **digital signatures** (not by symmetric encryption, because both sides share the key).
+- Authentication **before** authorization; OIDC = authentication, OAuth 2.0 = authorization.
+- AAA = Authentication, Authorization, Accounting.
+- Parkerian hexad adds possession, authenticity, utility (not from GfG).
+
+### How to answer the previous questions
+- **Attack that threatens integrity** → modification / falsification (alteration of data).
+- **Principle broken if computer no longer accessible** → **availability**.
+- **Cyber security triad means** → confidentiality, integrity, availability.
+- **What does CIA stand for / explain each component / what is CIA triad** → definition + 3 pillar sections (meaning, threats, controls) + summary table + mermaid diagram.
+- **Authentication and authorization + CIA triad, how it works** → comparison table, then CIA pillars and "how the three work together" bank example.
+- **How C, I, A work together + one real breach** → working-together paragraph + one breach row (e.g., Bangladesh Bank heist 2016 or WannaCry), naming which pillars failed and what would have prevented it.
+- **Relate C, I, A to falsification, interception, masquerade, DoS** → the "Attacks vs CIA" table.
+- **Information System কী, সুরক্ষার পদক্ষেপ** → information-system definition + the protection-steps list.
+- **Non-repudiation with example** → definition, tools table, bank-transfer example.
+
+*Source (GfG): The CIA Triad in cryptography, Authentication vs authorization, What is non-repudiation, OSI security architecture, Cryptography and its types, What is cyber security — https://www.geeksforgeeks.org/cybersecurity/the-cia-triad-in-cryptography/ , https://www.geeksforgeeks.org/computer-networks/difference-between-authentication-and-authorization/ , https://www.geeksforgeeks.org/computer-networks/what-is-non-repudiation/ , https://www.geeksforgeeks.org/osi-security-architecture/ , https://www.geeksforgeeks.org/computer-networks/cryptography-and-its-types/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-cyber-security/. The attack-to-CIA mapping, breach examples, information-system definition, protection-step list and Parkerian hexad are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the following is an attack that threatens the integrity of information?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 176 (ET: N/A)]*
