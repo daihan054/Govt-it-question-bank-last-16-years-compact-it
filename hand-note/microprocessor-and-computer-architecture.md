@@ -3756,6 +3756,10 @@ The BIU works ahead of the EU, so fetching the next instruction overlaps with ex
 
 The **Intel 8085** is an 8-bit microprocessor from the mid-1970s, historically important as one of the first widely used microprocessors and still taught as the classic simple architecture.
 
+- **Simple meaning:** "8-bit" = it processes 8 bits (1 byte) of data at a time. It can count from 0 to 2^8 − 1 = 255 in one register.
+- **Why "85":** it runs on a single **+5 V** supply (the older 8080 needed several voltages) (not from GfG).
+- **Package:** 40-pin DIP, about 6,500 transistors, clock about 3 MHz (3.2 MHz per GfG) (pin/package: not from GfG).
+
 ```
 Data bus    : 8 bits
 Address bus : 16 bits -> can address 2^16 = 64 KB of memory
@@ -3765,6 +3769,61 @@ Interrupts  : 5 hardware interrupt lines — TRAP, RST 7.5, RST 6.5, RST 5.5, IN
 ```
 The 16-bit address bus is why the 8085 can reach exactly 64 KB — its register pairs are 16 bits wide, and that width naturally became the address width too.
 
+### Functional units of the 8085 (GfG)
+
+| Unit | Size | Job |
+|---|---|---|
+| **ALU** | 8-bit | Add, subtract, increment, decrement, logic, shift/rotate (no MUL/DIV instruction) |
+| **Accumulator (A)** | 8-bit | "Heart of the microprocessor"; one operand and the result of most ALU operations |
+| **B, C, D, E, H, L** | 8-bit each | General-purpose; pairs BC, DE, HL for 16-bit work |
+| **W, Z** | 8-bit | Temporary, used internally only (not available to the programmer) |
+| **Program Counter (PC)** | 16-bit | Address of the next instruction |
+| **Stack Pointer (SP)** | 16-bit | Top of the stack |
+| **Instruction Register** | 8-bit | Holds the opcode being executed |
+| **Temporary register** | 8-bit | Holds an operand during ALU operations |
+| **Flag register** | 8-bit (5 flags used) | Status of the last result |
+| **Timing & control unit** | — | Generates control, DMA, reset and status signals |
+| **Interrupt control** | — | Handles 5 interrupts |
+| **Serial I/O control** | — | **SID** (serial input) and **SOD** (serial output) pins |
+
+#### Flags of the 8085 (GfG)
+```
+D7  D6  D5  D4  D3  D2  D1  D0
+S   Z   -   AC  -   P   -   CY        (bit layout: not from GfG)
+```
+| Flag | Set when |
+|---|---|
+| **S** Sign | Result is negative (D7 = 1) |
+| **Z** Zero | Result is zero |
+| **AC** Auxiliary carry | Carry from bit 3 to bit 4 (nibble carry) |
+| **P** Parity | Result has an even number of 1s |
+| **CY** Carry | Arithmetic produced a carry/borrow |
+
+#### Buses (GfG)
+- **Address bus:** 16-bit, **unidirectional** → 65,536 locations.
+- **Data bus:** 8-bit, **bidirectional**; it is **multiplexed** with the lower 8 address lines (AD0-AD7). The **ALE (Address Latch Enable)** pin tells external hardware when AD0-AD7 carry an address (then an external latch like 74LS373 keeps it) (latch chip: not from GfG).
+- **Control bus:** RD, WR, IO/M, interrupt, reset signals.
+
+#### Interrupts (GfG)
+Priority: **TRAP > RST 7.5 > RST 6.5 > RST 5.5 > INTR**.
+
+| Interrupt | Maskable? | Vectored? | Vector address (not from GfG) |
+|---|---|---|---|
+| TRAP | **Non-maskable** | Yes | 0024H |
+| RST 7.5 | Maskable | Yes | 003CH |
+| RST 6.5 | Maskable | Yes | 0034H |
+| RST 5.5 | Maskable | Yes | 002CH |
+| INTR | Maskable | Non-vectored | Device supplies the instruction |
+
+### How the 8085 runs an instruction (GfG)
+1. PC puts the next address on the bus (AD0-AD7 act as address; ALE = 1).
+2. The opcode is fetched from memory into the Instruction Register.
+3. The instruction decoder decodes it.
+4. Timing & control issue READ/WRITE and MEMORY/IO signals.
+5. ALU performs the operation; the flag register is updated.
+6. Serial pins (SID/SOD) handle serial data when needed.
+7. If an interrupt arrives, the current program pauses and the ISR runs.
+
 ### Effective (memory) addressing in register-based access
 
 The 8085 mostly reaches memory **indirectly through a register pair**, most often the **HL pair** used as a pointer: the instruction gives no address at all, only says "use whatever address is currently sitting in HL." This is why HL is informally called the 8085's "memory pointer."
@@ -3773,9 +3832,56 @@ The 8085 mostly reaches memory **indirectly through a register pair**, most ofte
 MOV A, M      ; A <- the byte at the memory address held in HL
 ```
 
+#### Small 8085 program — add two numbers (line by line)
+```
+LXI H, 2050H   ; HL = 2050H (point to first number)
+MOV A, M       ; A = [2050H]
+INX H          ; HL = 2051H
+ADD M          ; A = A + [2051H]; flags updated
+STA 2052H      ; store result at 2052H
+HLT            ; stop
+```
+If [2050H] = 25H and [2051H] = 13H → [2052H] = **38H**, CY = 0, Z = 0.
+
+### Maximum physical memory — 8085 vs 8086 (and WHY)
+
+The maximum physical memory depends only on the **number of address lines**: max memory = 2^n bytes.
+
+| Processor | Address lines | Calculation | Max memory | Why |
+|---|---|---|---|---|
+| 8085 | 16 (A0-A15) | 2^16 = 65,536 | **64 KB** | PC and SP are 16-bit, so 16 address lines |
+| 8086 | 20 (A0-A19) | 2^20 = 1,048,576 | **1 MB** | Segment × 10H + offset forms a 20-bit address |
+
+### 8-bit (8085) vs 16-bit (8086) microprocessor (GfG)
+
+| Feature | 8085 | 8086 |
+|---|---|---|
+| Data bus | 8-bit | 16-bit |
+| Address bus | 16-bit | 20-bit |
+| Memory | 64 KB | 1 MB |
+| Clock | 3.2 MHz | 5-10 MHz |
+| Numbers handled at once | up to 2^8 (256) | up to 2^16 (65,536) |
+| I/O port address | 8-bit (256 ports) | 16-bit |
+| Modes | One | Minimum and maximum |
+| Pipelining / queue | No | Yes — BIU + EU, 6-byte queue |
+| MUL / DIV instructions | No | Yes |
+| Segmentation | No | Yes |
+| Design | Accumulator based | General-purpose register based |
+| Flags | 5 | 9 |
+| Addressing modes | 5 | 11 |
+| Transistors | about 6,500 | about 29,000 |
+| Strengths | Simple, low power, good for teaching | Faster, more memory, multitasking support |
+
+### 8085 applications (GfG)
+Embedded/industrial control, computer peripherals (printers, disk drives), modems, instrumentation, home appliances, education and retro computing.
+
 ### Edge computing
 
 **Edge computing** processes data *near where it is generated* — on the device itself, or a nearby local server — instead of always sending it to a distant, centralised cloud data centre.
+
+GfG definition: *"a distributed computing model in which data processing occurs closer to the source of data generation"* rather than in centralized cloud servers.
+
+**Analogy:** instead of posting every exam script to Dhaka for checking, each school checks its own scripts and only sends the final result sheet.
 
 ```
 Cloud computing : device -> internet -> distant data centre -> back
@@ -3783,6 +3889,13 @@ Cloud computing : device -> internet -> distant data centre -> back
 Edge computing   : device -> local edge node -> decision
                   (a few milliseconds, and can work offline)
 ```
+
+#### How it works — step by step
+1. Sensors / IoT devices generate data (camera video, temperature, GPS).
+2. An **edge device or gateway** near them (a small server, router, or the device's own chip) receives the data.
+3. The edge node filters and analyses it locally and takes instant decisions.
+4. Only useful summaries, alerts or batches go up to the cloud.
+5. The cloud does long-term storage, big analytics and model training, and pushes updated models back to the edge.
 
 | Point | Cloud computing | Edge computing |
 |---|---|---|
@@ -3792,17 +3905,53 @@ Edge computing   : device -> local edge node -> decision
 | Works offline | No | Yes |
 | Best for | Heavy analysis, training models | Real-time decisions, filtering |
 
+#### Edge vs fog computing (GfG)
+| Aspect | Edge computing | Fog computing |
+|---|---|---|
+| Processing location | At or very near the data source | Between the edge layer and the cloud |
+| Infrastructure | Local devices, gateways, embedded systems | Routers, switches, servers |
+| Latency | Extremely low | Low (extra layers) |
+| Scope | Device-level | Broader, network-level |
+| Relationship | Subset | Fog encompasses edge |
+
 Reasons to use it: **low latency** (a self-driving car cannot wait for a distant server), **less bandwidth** (send only alerts, not the raw video stream), **works without the internet**, and **data privacy** (sensitive data can stay on-site). Cloud and edge are usually **complementary**: the edge handles instant decisions, and the cloud does the heavy long-term analysis and trains the models the edge later runs.
+
+**Applications (GfG):** autonomous vehicles, fleet management, healthcare wearables, smart cities (traffic, utilities), online gaming (lag reduction), enterprise security / surveillance.
+
+| Advantages (GfG) | Disadvantages (GfG) |
+|---|---|
+| Faster response, low latency | More complex to deploy in many locations |
+| Lower bandwidth and storage cost | Edge devices have limited power, storage, bandwidth |
+| Better privacy and compliance | Still needs the network for synchronisation |
+| Works with unstable/no internet | Many distributed devices = bigger attack surface |
 
 ```mermaid
 flowchart LR
-    A[IoT device / sensor] --> B[Edge node - local processing]
-    B -->|alerts / summaries only| C[Cloud data centre]
-    B -->|instant decision| A
+    A["IoT device or sensor"] --> B["Edge node: local processing"]
+    B -->|"alerts and summaries only"| C["Cloud data centre"]
+    B -->|"instant decision"| A
 ```
 Most of the raw data never leaves the edge node — only the useful conclusions travel on to the cloud.
 
-*Source (GfG): Architecture of 8085 microprocessor, Edge Computing — https://www.geeksforgeeks.org/computer-organization-architecture/architecture-of-8085-microprocessor/, https://www.geeksforgeeks.org/computer-networks/edge-computing/*
+### Common exam traps & quick MCQ facts
+- 8085 = 8-bit data bus, 16-bit address bus → 64 KB.
+- 8085 lower address bus is multiplexed with data (AD0-AD7); ALE separates them.
+- 8085 has 5 flags: S, Z, AC, P, CY.
+- 8085 has 5 hardware interrupts; **TRAP** is the only non-maskable one and has the highest priority.
+- INTR is the only non-vectored 8085 interrupt.
+- PC and SP are 16-bit; all others in 8085 are 8-bit.
+- HL pair = memory pointer (M).
+- 8085 has 74 instructions (not from GfG count) and no MUL/DIV.
+- SID / SOD = serial input / output pins.
+- Edge = processing near the source; fog = middle layer between edge and cloud.
+- Edge computing main benefit = **low latency**.
+
+### How to answer the previous questions
+- **"Edge Computing এর ধারণা সংক্ষেপে ব্যাখ্যা করুন"** → definition (processing near the data source), the cloud vs edge flow, 4 reasons (latency, bandwidth, offline, privacy), 2-3 examples (self-driving car, smart CCTV, wearables), plus the diagram.
+- **"8085 ও 8086-এর সর্বোচ্চ ফিজিক্যাল মেমোরি কত এবং কেন?"** → 8085: 16 address lines → 2^16 = 64 KB; 8086: 20 address lines → 2^20 = 1 MB (via segment × 10H + offset). Reason: max memory = 2^(address lines).
+- **"Difference between 8-bit (8085) and 16-bit (8086) microprocessor"** → use the 8085 vs 8086 table (data/address bus, memory, pipelining, MUL/DIV, segmentation, flags, modes).
+
+*Source (GfG): Architecture of 8085 microprocessor, Edge Computing — https://www.geeksforgeeks.org/computer-organization-architecture/architecture-of-8085-microprocessor/, https://www.geeksforgeeks.org/computer-networks/edge-computing/ ; Differences between 8085 and 8086 — https://www.geeksforgeeks.org/computer-organization-architecture/differences-8085-8086-microprocessor/*
 
 **Previous Written questions:**
 - **(a) Edge Computing এর ধারণা সংক্ষেপে ব্যাখ্যা করুন।**
@@ -3813,28 +3962,39 @@ Most of the raw data never leaves the edge node — only the useful conclusions 
 
 An **interrupt** is a signal that tells the CPU to pause whatever it is doing, go handle a more urgent event (a key press, a finished disk transfer, an error), and then resume exactly where it left off. This is far more efficient than the CPU constantly *polling* every device to check if it needs attention.
 
+- **GfG definition:** an interrupt is *"a signal that temporarily suspends the normal execution of a program and redirects the control to a specific interrupt service routine (ISR)."*
+- **ISR (Interrupt Service Routine) / interrupt handler:** the small program that runs to serve the interrupt.
+- **Analogy:** you are reading (main program); the doorbell rings (interrupt); you put a bookmark (save state), open the door (ISR), and return to the same line (restore state).
+
 ```
 Normal execution: I1 -> I2 -> I3 -> I4 -> ...
 Interrupt occurs after I2:
    I1 -> I2 -> [save state] -> ISR (Interrupt Service Routine) -> [restore state] -> I3 -> I4
 ```
 
+### Polling vs interrupt
+
+| Point | Polling (programmed I/O) | Interrupt-driven I/O |
+|---|---|---|
+| Who checks? | CPU keeps asking every device "ready?" | Device tells the CPU when it is ready |
+| CPU time | Wasted in busy waiting | Free for other work |
+| Response | Depends on loop speed | Quick, event-driven |
+| Hardware | Simple | Needs interrupt lines / controller |
+| Analogy | Checking the door every minute | Waiting for the doorbell |
+
 ### Why exams may ask this
 
 Interrupts sit right next to the I/O topics (DMA, memory-mapped I/O) already common in this bank's questions, and Bangladeshi IT exams frequently ask about the 8259 PIC alongside the 8085/8086, so this is a natural next question once basic microprocessor I/O is covered.
 
-### The 8259 Programmable Interrupt Controller (PIC)
+### Types of interrupts
 
-The 8085 and 8086 alone can only manage a handful of hardware interrupt lines. The **8259 PIC** is a chip added specifically to multiply that capacity — it can manage up to **8 interrupt request lines (IRQs)**, and several 8259s can be cascaded for even more.
-
-```
-IRR (Interrupt Request Register) : records every device currently asking
-ISR (In-Service Register)        : records the interrupt currently being handled
-IMR (Interrupt Mask Register)    : records which interrupts are temporarily
-                                    blocked ("masked")
-Priority Resolver                : decides, among pending requests, which one
-                                    the CPU should service next
-```
+| Classification | Type 1 | Type 2 |
+|---|---|---|
+| Source | **Hardware** — signal arrives on a CPU pin (keyboard, timer, power fail) | **Software** — an instruction in the program (8085 `RST n`, 8086 `INT n`) |
+| Can be disabled? | **Maskable** — can be ignored/disabled (8085 INTR, RST 7.5/6.5/5.5; 8086 INTR) | **Non-maskable (NMI)** — cannot be disabled (8085 TRAP, 8086 NMI) |
+| ISR address | **Vectored** — fixed, known ISR address | **Non-vectored** — device supplies the address (8085 INTR) |
+| Trigger | **Edge-triggered** (on a rising edge, e.g. RST 7.5) | **Level-triggered** (while the line is high, e.g. RST 6.5, 5.5, INTR) |
+| Internal | **Exceptions / traps** — divide by zero, overflow, page fault (not from GfG wording) | — |
 
 ### How an interrupt is handled
 
@@ -3849,35 +4009,176 @@ Priority Resolver                : decides, among pending requests, which one
 ```
 
 - **Maskable interrupts** can be deliberately ignored ("masked") by the program when it is doing something that must not be disturbed; **non-maskable interrupts (NMI)** cannot be turned off, and are reserved for critical events like a power failure.
+- **Interrupt latency** = the time from the interrupt request until the ISR starts.
+- **Nested interrupts** = a higher-priority interrupt interrupting a running ISR.
+
+### Interrupts of the 8085 (GfG)
+
+| Interrupt | Maskable? | Priority | Vector address | Trigger |
+|---|---|---|---|---|
+| **TRAP** | Non-maskable | 1 (highest) | 0024H | Edge and level |
+| **RST 7.5** | Maskable | 2 | 003CH | Edge (rising) |
+| **RST 6.5** | Maskable | 3 | 0034H | Level |
+| **RST 5.5** | Maskable | 4 | 002CH | Level |
+| **INTR** | Maskable | 5 (lowest) | Non-vectored | Level |
+
+- Hardware interrupts = 5. Software interrupts = **RST 0 - RST 7** (8 instructions), vector = n × 8: RST 0 → 00H, RST 1 → 08H, … RST 7 → 38H.
+- Control instructions: **EI** (enable interrupts), **DI** (disable), **SIM** (Set Interrupt Mask — uses bits in A), **RIM** (Read Interrupt Mask — also reads SID).
+
+**Worked example:** vector of RST 5 = 5 × 8 = 40 = **28H**. Vector of RST 5.5 = 5.5 × 8 = 44 = **2CH**.
+
+### Interrupts of the 8086 (GfG)
+
+- Hardware: **NMI** (non-maskable, highest priority, type 2) and **INTR** (maskable, level-triggered, needs IF = 1).
+- Software: `INT n`, **256 types (00H-FFH)**.
+- **Interrupt Vector Table (IVT):** first 1 KB of memory, **00000H - 003FFH**; each entry is 4 bytes (IP then CS) → 256 × 4 = 1024 bytes.
+- ISR address of type n is read from **n × 4**.
+
+| Type | Meaning |
+|---|---|
+| 0 | Divide by zero |
+| 1 | Single step (trap flag) |
+| 2 | NMI (power failure) |
+| 3 | Breakpoint |
+| 4 | Overflow (INTO) |
+
+**8086 response steps (GfG):**
+1. Push FLAGS onto the stack (SP decremented by 2).
+2. Push CS.
+3. Push IP.
+4. Load IP from address (type × 4).
+5. Load CS from the next word (type × 4 + 2).
+6. Clear IF and TF.
+7. ISR runs and ends with **IRET**, which pops IP, CS and FLAGS.
+
+**Worked example:** NMI = type 2 → IP from 2 × 4 = 00008H, CS from 0000AH. `INT 21H` → 21H × 4 = **84H** → IP at 00084H, CS at 00086H.
+
+### The 8259 Programmable Interrupt Controller (PIC)
+
+The 8085 and 8086 alone can only manage a handful of hardware interrupt lines. The **8259 PIC** is a chip added specifically to multiply that capacity — it can manage up to **8 interrupt request lines (IRQs)**, and several 8259s can be cascaded for even more.
+
+- **Cascading (GfG):** 1 master + up to 8 slaves → up to **64 interrupt levels**.
+- **28-pin** chip, +5 V supply, no clock needed; works with 8085 and 8086.
+- Each input can be programmed **edge- or level-triggered** and **masked individually**.
+
+```
+IRR (Interrupt Request Register) : records every device currently asking
+ISR (In-Service Register)        : records the interrupt currently being handled
+IMR (Interrupt Mask Register)    : records which interrupts are temporarily
+                                    blocked ("masked")
+Priority Resolver                : decides, among pending requests, which one
+                                    the CPU should service next
+```
+
+#### Block diagram — 8 blocks (GfG)
+| Block | Job |
+|---|---|
+| Data bus buffer | Connects 8259 to CPU data bus D0-D7 (control words, vector opcode) |
+| Read/Write logic | Works when CS is low; uses RD, WR, A0 |
+| Control logic | INT output to CPU, INTA input from CPU |
+| IRR | Stores pending requests IR0-IR7 |
+| ISR | Stores interrupts being serviced |
+| IMR | Mask bits for each line |
+| Priority resolver | Checks IRR, ISR, IMR and picks the winner, sets the ISR bit |
+| Cascade buffer/comparator | CAS0-CAS2 lines to link master and slaves; **SP/EN** pin selects master (high) or slave |
+
+Programming (not from GfG): the 8259 is set up with **ICWs** (Initialization Command Words, ICW1-ICW4) and run-time **OCWs** (Operation Command Words, OCW1-OCW3). Priority modes include fully nested (IR0 highest), rotating priority and special mask mode.
 
 ```mermaid
 flowchart LR
-    D1[Device 1] --> PIC[8259 PIC]
-    D2[Device 2] --> PIC
-    D3[Device 3] --> PIC
-    PIC -->|highest priority first| CPU
+    D1["Device 1"] --> PIC["8259 PIC"]
+    D2["Device 2"] --> PIC
+    D3["Device 3"] --> PIC
+    PIC -->|"highest priority first"| CPU["CPU"]
 ```
 The PIC's whole job is to take many devices' requests and hand the CPU only one, in the right priority order, so the CPU never has to watch every device itself.
 
-*Source (GfG): 8259 PIC Microcontroller, Block Diagram of 8259 Microprocessor — https://www.geeksforgeeks.org/8259-pic-microprocessor/, https://www.geeksforgeeks.org/computer-organization-architecture/block-diagram-of-8259-microprocessor/*
+| 8259 advantages (GfG) | 8259 disadvantages (GfG) |
+|---|---|
+| Efficient, reliable, programmable | Extra cost (more with cascading) |
+| Works with many CPUs | Only 8 inputs per chip |
+| Handles many devices, simple interface | Programming is complex; no DMA or error correction |
+
+### Common exam traps & quick MCQ facts
+- ISR = Interrupt Service Routine (in 8259 also "In-Service Register" — do not confuse).
+- 8085: 5 hardware interrupts; **TRAP** = non-maskable, highest priority, vector 0024H.
+- 8085 INTR = the only **non-vectored** interrupt.
+- RST n vector = n × 8 (hex).
+- 8086: 256 interrupt types; IVT = 00000H-003FFH (1 KB); each vector 4 bytes.
+- 8086 NMI = type 2; divide error = type 0; breakpoint = type 3.
+- 8086 returns from ISR with **IRET**; 8085 uses **RET**.
+- 8259: 8 IRQs per chip, up to 64 with cascading, 28 pins.
+- IMR masks inputs; IRR holds requests; priority resolver chooses.
+- Maskable interrupts in 8086 are enabled by the **IF** flag (STI sets, CLI clears).
+- Interrupts are better than polling because the CPU is not busy waiting.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns and approach:
+- **"What is an interrupt? Types?"** → definition + polling vs interrupt + the types table (hardware/software, maskable/NMI, vectored/non-vectored).
+- **"Interrupts of 8085 with priority and vector address"** → the 8085 table.
+- **"Explain 8259 PIC with block diagram"** → 8 blocks table + IRR/ISR/IMR/priority resolver + cascading to 64.
+- **"Steps of interrupt handling in 8086 / IVT"** → 7 steps + IVT size and type × 4 example.
+
+*Source (GfG): 8259 PIC Microcontroller, Block Diagram of 8259 Microprocessor — https://www.geeksforgeeks.org/8259-pic-microprocessor/, https://www.geeksforgeeks.org/computer-organization-architecture/block-diagram-of-8259-microprocessor/ ; Interrupts in 8085 — https://www.geeksforgeeks.org/computer-organization-architecture/interrupts-8085-microprocessor/ ; Interrupts in 8086 — https://www.geeksforgeeks.org/computer-organization-architecture/interrupts-in-8086-microprocessor/*
 
 ## Von Neumann vs Harvard Architecture (0, 0)
 
 Every processor is built around one of two basic memory-organisation philosophies, and exams that already ask "what is Von Neumann/Harvard architecture" for the 8085/8086 topic could easily extend to a direct comparison question.
 
+**Simple idea:** the question is just — *do program instructions and data live in the same memory and travel on the same road (bus), or in different ones?*
+
 ### Von Neumann architecture
 
 Designed in 1945, this is the classic model where **program instructions and data share the same memory and the same bus**.
 
+- **GfG definition:** *"a computer design where instructions and data are stored in the same memory space."*
+- Proposed by mathematician **John von Neumann (1945)**; it popularised the **stored-program concept** — a program is stored in memory like data, so the computer can be re-programmed without rewiring (earlier machines like ENIAC were re-wired with cables).
+
 ```
 CPU <---one shared bus---> [ Instructions AND Data together in one memory ]
 ```
+
+#### Components (GfG)
+| Component | Parts / job |
+|---|---|
+| **CPU** | Control Unit (sends control signals, fetches instructions), ALU (arithmetic, logic, shifts), Registers |
+| **Memory** | One unified memory holding both program and data |
+| **I/O devices** | Keyboard, monitor, storage connected through interfaces |
+| **Bus** | A single bus carries data, addresses and control signals |
+
+#### Registers used (GfG)
+| Register | Job |
+|---|---|
+| **PC** — Program Counter | Address of the next instruction |
+| **IR / CIR** — (Current) Instruction Register | Instruction being executed |
+| **MAR** — Memory Address Register | Address of the memory location to access |
+| **MDR** — Memory Data Register (MBR) | Data coming from / going to memory |
+| **AC** — Accumulator | Intermediate results of ALU |
+| General-purpose registers | Temporary data |
+
+#### How it runs (fetch-decode-execute)
+1. PC → MAR (address of the next instruction).
+2. Memory reads that address → MDR → IR. PC = PC + 1.
+3. Control unit decodes the instruction in IR.
+4. If data is needed, its address goes to MAR and the **same bus** brings it into MDR.
+5. ALU executes; result goes to the accumulator or back to memory.
+6. Repeat.
+
+Steps 2 and 4 both use the one bus, so they **cannot happen at the same time**.
+
 - Advantage: simple, cheap — one memory, one bus.
 - Disadvantage: the **Von Neumann bottleneck** — the CPU cannot fetch an instruction and read/write data at exactly the same time, because they compete for the same bus.
+
+GfG: the bottleneck means *"instructions can only be done one at a time and can only be carried out sequentially."* Also, since code and data share memory, a buggy program can **overwrite its own instructions** (memory corruption).
+
+**Ways the bottleneck is reduced (not from GfG):** cache memory (especially split L1 instruction/data caches), prefetching, pipelining, wider buses, and modified Harvard design.
 
 ### Harvard architecture
 
 Uses **separate memories and separate buses** for instructions and data, so both can be accessed simultaneously.
+
+- **GfG definition:** *"design based on the concept where there are separate storage and separate buses for instruction and data."*
+- Name comes from the **Harvard Mark I** relay computer (1944), which read instructions from punched tape and data from separate counters (not from GfG).
 
 ```
 CPU <---instruction bus---> [ Instruction Memory ]
@@ -3886,13 +4187,32 @@ CPU <---data bus--------->  [ Data Memory ]
 - Advantage: faster, since fetch and data-access no longer wait on each other; also safer, since a data bug cannot accidentally corrupt program code.
 - Disadvantage: more complex and more expensive, needing double the buses and memory controllers.
 
+GfG features of Harvard: separate memory spaces, fixed instruction length, parallel instruction and data access, memories can have **different sizes / word widths**, well suited to embedded systems, less flexible.
+
+### Modified Harvard architecture (not from GfG)
+Modern desktop CPUs are **Von Neumann at main memory** (one RAM for both) but **Harvard inside the CPU**: the L1 cache is split into an **L1 instruction cache** and **L1 data cache**, so the core can fetch an instruction and data in the same cycle. ARM Cortex-M and AVR microcontrollers are also modified Harvard.
+
+### Von Neumann vs Harvard
+
 | Point | Von Neumann | Harvard |
 |---|---|---|
 | Memory | Shared (code + data) | Separate |
 | Bus | One shared bus | Separate instruction/data buses |
 | Simultaneous fetch + data access | No | Yes |
+| Cycles per instruction (GfG) | Two (fetch, then data) | One (both in parallel) |
+| Speed | Slower (bottleneck) | Faster |
 | Cost | Lower | Higher |
+| Hardware complexity | Simple | Complex |
+| Flexibility / memory use | Flexible; free memory usable by either | Fixed split; one memory may sit unused |
+| Safety | Code can be overwritten by data | Code protected from data bugs |
+| GfG label | Older ("ancient") architecture | Modern architecture |
 | Typical use | General-purpose CPUs (desktop, x86) | Microcontrollers, DSPs |
+| Examples | PCs (Intel Core, AMD Ryzen at main-memory level), 8085, 8086 | 8051, PIC, AVR (Arduino), DSP chips |
+
+| | Advantages (GfG) | Disadvantages (GfG) |
+|---|---|---|
+| Von Neumann | Simple, cost-effective, flexible (program can change without changing circuits) | Bottleneck, memory corruption risk, limited parallelism |
+| Harvard | Faster, better security, efficient (different memory sizes) | More complex, higher cost, less flexible |
 
 ### Why it matters for this bank's microprocessors
 
@@ -3900,21 +4220,59 @@ The 8086 and most desktop CPUs are Von Neumann-style at the main-memory level, w
 
 ```mermaid
 flowchart LR
-    subgraph VonNeumann
-    CPU1[CPU] <--> M1[Shared Memory]
-    end
-    subgraph Harvard
-    CPU2[CPU] <--> I2[Instruction Memory]
-    CPU2 <--> D2[Data Memory]
-    end
+    CPU1["CPU (Von Neumann)"] <-->|"one shared bus"| M1["Shared memory: code + data"]
+    CPU2["CPU (Harvard)"] <-->|"instruction bus"| I2["Instruction memory"]
+    CPU2 <-->|"data bus"| D2["Data memory"]
 ```
 One shared road versus two separate ones for the same two kinds of traffic — the entire trade-off in one picture.
 
-*Source (GfG): Difference between Von Neumann and Harvard Architecture — https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-von-neumann-and-harvard-architecture/*
+#### Worked example — cycle count
+A program has 1,000 instructions; every instruction also needs one data access; each memory access = 1 cycle.
+- Von Neumann: fetch + data use the same bus → 1,000 × 2 = **2,000 cycles**.
+- Harvard: fetch and data happen together → about **1,000 cycles**, i.e. about 2 times faster for this memory-bound program (simplified illustration).
+
+### Common exam traps & quick MCQ facts
+- Stored-program concept = **Von Neumann** (1945).
+- Von Neumann bottleneck = shared bus for instructions and data.
+- Harvard = separate memory **and** separate buses.
+- Microcontrollers (8051, PIC, AVR) and DSPs → Harvard.
+- PCs → Von Neumann at main memory, modified Harvard in L1 cache.
+- MAR holds an **address**, MDR holds **data**.
+- Harvard memories can have different word widths (e.g. 14-bit program, 8-bit data in PIC — not from GfG).
+- Three main parts of Von Neumann: CPU, memory, I/O (plus bus).
+- Cache reduces, but does not remove, the Von Neumann bottleneck.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"What is Von Neumann architecture / stored-program concept?"** → definition, diagram, components, registers (PC, IR, MAR, MDR, AC).
+- **"What is the Von Neumann bottleneck? How to reduce it?"** → shared bus explanation + cache, pipelining, modified Harvard.
+- **"Difference between Von Neumann and Harvard"** → the comparison table plus one example each.
+- **"Which architecture do microcontrollers use?"** → Harvard (or modified Harvard).
+
+*Source (GfG): Difference between Von Neumann and Harvard Architecture — https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-von-neumann-and-harvard-architecture/ ; Von Neumann Architecture — https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-von-neumann-architecture/*
 
 ## Flynn's Taxonomy & Parallel Processing (0, 0)
 
 **Flynn's Taxonomy** classifies computer architectures by how many *instruction streams* and how many *data streams* they can process at the same moment — a natural next step once multi-core and GPU topics (already in this bank) raise the idea of parallelism.
+
+- Proposed by **Michael J. Flynn in 1966** (not from GfG).
+- **Instruction stream** = the sequence of instructions a processor follows.
+- **Data stream** = the sequence of data those instructions work on.
+- GfG: Flynn's taxonomy *"classifies computer architectures according to how many instruction streams (processes) and data streams they can process simultaneously."*
+
+### What is parallel processing?
+
+GfG: *"Processing of multiple tasks simultaneously on multiple processors is called parallel processing."*
+
+**Analogy:** one cook making 100 rotis (sequential) vs 10 cooks each making 10 rotis (parallel).
+
+#### Levels of parallelism (not from GfG)
+| Level | Idea | Example |
+|---|---|---|
+| Bit-level | Wider word handles more bits per step | 8-bit → 64-bit CPU |
+| Instruction-level (ILP) | Several instructions overlap in one core | Pipelining, superscalar |
+| Data-level (DLP) | Same operation on many data items | SIMD, GPU, vector units |
+| Thread/task-level (TLP) | Different threads/tasks on different cores | Multi-core, hyper-threading |
 
 ### The four categories
 
@@ -3929,6 +4287,28 @@ Multi Instr.    MISD                MIMD
 - **MISD (Multiple Instruction, Single Data)** — several different operations applied to the *same* data stream. Rare in practice; used mainly in fault-tolerant systems that run the same data through several different checks.
 - **MIMD (Multiple Instruction, Multiple Data)** — many processors, each running its own instructions on its own data, fully independently. Modern **multi-core** and multi-computer systems are MIMD.
 
+#### More detail on each (GfG)
+
+**1. SISD**
+- Traditional **uniprocessor**; *"machine instructions are processed in a sequential manner"* — called **sequential computers**.
+- Speed limited by how fast information moves inside the computer.
+- Examples: older IBM PCs, workstations.
+
+**2. SIMD**
+- *"A multiprocessor machine capable of executing the same instruction on all the CPUs but operating on different data streams."*
+- Very good for **vector and matrix** operations, scientific computing.
+- Examples: **Cray vector processors**, GPUs, Intel SSE/AVX and ARM NEON instructions (last two not from GfG).
+- Example: add two arrays A[0..7] + B[0..7] with one instruction on 8 processing elements.
+
+**3. MISD**
+- *"Executing different instructions on different PEs but all of them operating on the same dataset."*
+- GfG example: computing **Z = sin(x) + cos(x) + tan(x)** — three units work on the same x at the same time.
+- *"None of them are available commercially."* Used in theory and fault-tolerant designs (e.g. space shuttle flight computers — not from GfG).
+
+**4. MIMD**
+- *"Each PE in the MIMD model has separate instruction and data streams"*; PEs work **asynchronously**.
+- Suits almost any application.
+
 ```
 MIMD splits further into:
     Shared-memory MIMD     : all processors see one memory space (easier to
@@ -3936,6 +4316,11 @@ MIMD splits further into:
     Distributed-memory MIMD : each processor has its own memory, linked by a
                               network (scales to huge clusters — a data centre)
 ```
+
+| MIMD type (GfG) | Coupling | Communication | Plus | Minus |
+|---|---|---|---|---|
+| Shared memory | **Tightly coupled** | Through the common global memory | Easier programming | Harder to scale; one failure affects all |
+| Distributed memory | **Loosely coupled** | Interconnection network (tree, mesh), message passing | Scalable, fault tolerant — better for large HPC | Harder programming |
 
 | Category | Instruction streams | Data streams | Example |
 |---|---|---|---|
@@ -3946,22 +4331,92 @@ MIMD splits further into:
 
 ```mermaid
 flowchart TD
-    F[Flynn's Taxonomy] --> S1[SISD - one at a time]
-    F --> S2[SIMD - same op, many data]
-    F --> M1[MISD - rare]
-    F --> M2[MIMD - independent processors]
+    F["Flynn's Taxonomy"] --> S1["SISD: one at a time"]
+    F --> S2["SIMD: same op, many data"]
+    F --> M1["MISD: rare"]
+    F --> M2["MIMD: independent processors"]
+    M2 --> M3["Shared memory: tightly coupled"]
+    M2 --> M4["Distributed memory: loosely coupled"]
 ```
 This classification is simply asking two questions at once: how many things is the machine *doing*, and how many pieces of *data* is it doing them to.
 
-*Source (GfG): Flynn's Taxonomy — https://www.geeksforgeeks.org/computer-organization-architecture/computer-architecture-flynns-taxonomy/*
+### Amdahl's law — the limit of parallel speedup (GfG)
+
+Proposed by **Gene Amdahl (1967)**: speedup is limited by the part of the program that **cannot** be parallelised.
+
+```
+Speedup S = 1 / [ (1 - P) + P/N ]
+Maximum (N -> infinity): S_max = 1 / (1 - P)
+```
+- **P** = fraction of the program that can be parallelised (0 to 1).
+- **1 − P** = sequential fraction.
+- **N** = number of processors.
+- Speedup also = old execution time / new execution time.
+
+#### Worked example 1 (GfG)
+P = 0.2, N = 5 → S = 1 / (0.8 + 0.2/5) = 1 / 0.84 ≈ **1.19** → only about 19% faster; the 80% sequential part is the bottleneck.
+
+#### Worked example 2
+P = 0.9, N = 10 → S = 1 / (0.1 + 0.09) = 1 / 0.19 ≈ **5.26**. Max with infinite processors = 1 / 0.1 = **10**.
+
+#### Worked example 3
+P = 0.75, N = 4 → S = 1 / (0.25 + 0.1875) = 1 / 0.4375 ≈ **2.29**.
+
+#### Worked example 4 — reverse question
+A program must reach a speedup of 4 on infinite processors. 1 / (1 − P) = 4 → 1 − P = 0.25 → **P = 0.75** (at least 75% must be parallel).
+
+Amdahl limitations (GfG): assumes the sequential part is fixed, assumes identical processors, ignores communication, synchronisation and load-balancing overhead.
+
+### Parallel computing — advantages and disadvantages (GfG)
+| Advantages | Disadvantages |
+|---|---|
+| Big speedup on complex problems | Programming is complex |
+| Scalable for larger data | Communication overhead between processors |
+| Fault tolerant (others continue if one fails) | Synchronisation problems (race conditions) |
+| Many cheap processors can beat one expensive one | Some designs have limited scalability |
+| Great for simulation, analytics, ML | Specialised hardware can be costly |
+
+### Common exam traps & quick MCQ facts
+- Flynn's taxonomy classifies by **instruction streams and data streams**.
+- Four classes: SISD, SIMD, MISD, MIMD.
+- Uniprocessor / von Neumann sequential PC = **SISD**.
+- GPU, vector processor, array processor = **SIMD**.
+- Multi-core CPU, cluster, multiprocessor = **MIMD**.
+- **MISD** is the least used / no commercial machine.
+- Shared-memory MIMD = tightly coupled; distributed-memory MIMD = loosely coupled.
+- Pipelining is sometimes listed under MISD in some books, but most exams accept "MISD is rare" (not from GfG).
+- Amdahl's law: S = 1 / ((1 − P) + P/N); max = 1 / (1 − P).
+- Adding processors cannot beat the sequential-part limit.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"Explain Flynn's classification with examples"** → draw the 2 × 2 grid, explain each class in 2 lines with an example, add the MIMD split.
+- **"Which category does a GPU / multi-core belong to?"** → GPU = SIMD, multi-core = MIMD.
+- **"What is parallel processing? Advantages?"** → GfG definition + levels of parallelism + advantages table.
+- **"Calculate speedup using Amdahl's law"** → write the formula, substitute P and N, also give the maximum 1/(1 − P).
+
+*Source (GfG): Flynn's Taxonomy — https://www.geeksforgeeks.org/computer-organization-architecture/computer-architecture-flynns-taxonomy/ ; Hardware architecture (parallel computing) — https://www.geeksforgeeks.org/hardware-architecture-parallel-computing/ ; Amdahl's law — https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-amdahls-law-and-its-proof/*
 
 ## Hardwired vs Microprogrammed Control Unit (0, 0)
 
 The control unit is already part of this bank's core CPU-architecture topic; a direct comparison of its two design styles is a natural, commonly asked follow-up.
 
+**Recap — what the control unit (CU) does:** it reads the instruction in the Instruction Register and produces the **control signals** (e.g. "read memory", "load register R1", "ALU add") in the right order, at the right clock tick (T-state), so the datapath executes that instruction. There are two ways to build this signal generator.
+
+**Analogy:** a hardwired CU is a music box — the tune is cut into the metal drum, fast but fixed. A microprogrammed CU is a player reading sheet music from a book — slower, but change the sheet and you get a new tune.
+
 ### Hardwired control unit
 
 Built from fixed logic circuits — gates, flip-flops, decoders — wired to produce exactly the control signals each instruction needs, directly implementing Boolean logic in hardware.
+
+GfG: *"The control hardware can be viewed as a state machine that changes from one state to another in every clock cycle,"* depending on the instruction register, condition codes (flags) and external inputs.
+
+#### How it works — step by step
+1. The opcode in IR goes to an **instruction decoder**; exactly one decoder output becomes 1 (e.g. "ADD").
+2. A **sequence counter + timing decoder** produces T0, T1, T2, … one per clock.
+3. **Combinational logic** (AND/OR gates) combines "which instruction" + "which T-state" + flags to switch each control signal on.
+   - e.g. `LoadMAR = T0 + (ADD AND T3)` (illustration, not from GfG).
+4. After the last step the counter is reset for the next instruction.
 
 ```
 Advantages    : very fast; no extra memory needed
@@ -3969,9 +4424,21 @@ Disadvantages : hard to modify — changing the instruction set means
                  redesigning the physical circuit
 ```
 
+#### Design methods of a hardwired CU (GfG)
+| Method | Idea | Plus | Minus |
+|---|---|---|---|
+| **State table** | Table: rows = T-states, columns = instructions, cells = active signals | Simplest; fine for small (RISC) sets | Impractical for big sets; redundant signals |
+| **Delay element** ("one-hot") | Flowchart; a **D flip-flop** gives each one-T-state delay; OR gates for multiple entries, AND pairs for decisions | Common signals designed once | Flip-flop count grows with instruction count |
+| **Sequence counter** | Counter + decoder (+ SR flip-flop) gives one trigger per T-state | **Most popular**; fewer flip-flops | Still hard to modify |
+
+PLA-based control is another hardwired option (not from GfG).
+
 ### Microprogrammed control unit
 
 Control signals come from tiny stored programs called **micro-instructions**, held in a **control memory** (ROM or RAM), and read out step by step almost like a mini program running underneath the real instruction set.
+
+- Idea by **Maurice Wilkes (1951)** (not from GfG).
+- GfG: control signals are stored as **control words** in a special memory that the programmer cannot access.
 
 ```
 Micro-instruction : one control word (one "step")
@@ -3979,6 +4446,27 @@ Micro-routine      : the full sequence of micro-instructions for ONE machine
                        instruction
 Control store       : the memory holding all micro-routines
 ```
+
+#### Terms (GfG)
+| Term | Meaning |
+|---|---|
+| **Control word** | A word whose bits stand for control signals |
+| **Micro-instruction** | One control word inside a micro-routine |
+| **Micro-routine** | Sequence of control words for one machine instruction |
+| **Micro-program** | All micro-instructions stored in control memory (ROM/RAM) |
+| **Control store / control memory** | Memory holding micro-routines for the whole instruction set |
+| **Control Address Register (CAR)** | Address of the next micro-instruction (not from GfG) |
+| **Control Data Register (CDR)** | Holds the fetched micro-instruction (not from GfG) |
+| **Sequencer / next-address generator** | Decides the next micro-instruction address (not from GfG) |
+
+#### How it works — step by step (not from GfG wording)
+1. The opcode is mapped to the **start address** of its micro-routine.
+2. That address goes into the CAR.
+3. The micro-instruction at that address is read from control memory.
+4. Its bits become the control signals for this T-state.
+5. The sequencer picks the next address (CAR + 1, or a branch on flags).
+6. At the end of the micro-routine, control returns to the **fetch** micro-routine.
+
 ```
 Advantages    : flexible — the instruction set can be changed or extended
                  just by rewriting the microcode
@@ -3986,29 +4474,83 @@ Disadvantages : slower, since each step needs an extra fetch from control
                  memory before it can act
 ```
 
+### Horizontal vs vertical microprogramming (GfG)
+
 Two microprogrammed variants: **horizontal** (each bit is its own signal — fast, but wide and wasteful) and **vertical** (signals are encoded and need a decoder — compact, but a little slower).
+
+| Point | Horizontal | Vertical |
+|---|---|---|
+| Signal format | Decoded, **1 bit per control signal** | Encoded, **log2(N) bits** for N signals |
+| Control word length | Long | Short |
+| Decoder needed | No | Yes |
+| Parallelism | High — many signals at once | Low — 0 or 1 signal at a time |
+| Speed | Faster | Slower |
+| Flexibility | More | Less than horizontal |
+| Use | Parallel processing | Simple, compact designs |
+
+#### Worked example — control word size
+A CPU has **64** control signals.
+- Horizontal: **64 bits** per control word.
+- Vertical: log2(64) = **6 bits** (only one signal active per word).
+If the control memory holds 1,024 micro-instructions: horizontal = 1,024 × 64 = 65,536 bits (8 KB); vertical = 1,024 × 6 = 6,144 bits (768 bytes).
+
+#### Worked example 2
+For 100 signals, vertical needs ⌈log2 100⌉ = **7 bits**; horizontal needs 100 bits.
 
 ```
 Speed ranking: Hardwired > Horizontal microprogrammed > Vertical microprogrammed
 ```
 
+### Hardwired vs microprogrammed
+
 | Point | Hardwired | Microprogrammed |
 |---|---|---|
+| Signal generation | Logic circuits (gates, flip-flops, decoders) | Micro-instructions in control memory |
 | Speed | Faster | Slower |
 | Flexibility | Low — fixed circuit | High — just rewrite microcode |
+| Complex instructions | Difficult | Easy to handle |
+| Decoding logic | Complex | Simpler |
+| Instruction set size | Small | Large |
+| Control memory | None | Present |
+| Chip area | Small | Larger |
+| Design errors | More error-prone | Fewer |
+| Cost (GfG) | Costly to design/realise in gates | Less costly to design |
 | Typical use | RISC processors | CISC processors |
 | Cost to modify | Very high (redesign) | Low (reprogram) |
+| Examples (not from GfG) | MIPS, early ARM | Intel 8086, IBM System/360 |
+
+Note: GfG's "Applications" note says microprogrammed CUs need extra control memory (larger chip area and cost), while the hardwired CU is costlier to design for complex sets — answer with context.
 
 ```mermaid
 flowchart LR
-    I[Instruction] --> H[Hardwired CU]
-    I --> M[Microprogrammed CU]
-    H --> HS[Fast, fixed circuits]
-    M --> MS[Flexible, control memory lookup]
+    I["Instruction in IR"] --> H["Hardwired CU"]
+    I --> M["Microprogrammed CU"]
+    H --> HS["Fast, fixed circuits"]
+    M --> MS["Flexible, control memory lookup"]
 ```
 Hardwired control is a circuit that *is* the logic; microprogrammed control is a circuit that *reads* the logic from memory — the same trade-off between speed and flexibility that shows up everywhere in computing.
 
-*Source (GfG): Hardwired and Micro-programmed Control Unit — https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-hardwired-vs-micro-programmed-control-unit/*
+### Common exam traps & quick MCQ facts
+- Hardwired = faster; microprogrammed = more flexible.
+- RISC → hardwired; CISC → microprogrammed.
+- Microprograms are stored in **control memory** (usually ROM).
+- Micro-routine = micro-instructions for one machine instruction.
+- Horizontal = 1 bit per signal, no decoder, more parallel, faster.
+- Vertical = encoded, log2(N) bits, needs a decoder, slower.
+- Speed: hardwired > horizontal > vertical.
+- Most popular hardwired design method = **sequence counter**.
+- Delay element method uses D flip-flops (one-hot).
+- Microprogramming idea = Maurice Wilkes (not from GfG).
+- Modern x86 CPUs use a mix: simple instructions hardwired, complex ones via microcode ROM (not from GfG).
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"Difference between hardwired and microprogrammed CU"** → the comparison table plus one line on RISC/CISC.
+- **"Define micro-instruction, micro-routine, control memory"** → the terms table.
+- **"Horizontal vs vertical microprogramming"** → table + worked example of bits per control word.
+- **"Design methods of hardwired control"** → state table, delay element, sequence counter with one line each.
+
+*Source (GfG): Hardwired and Micro-programmed Control Unit — https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-hardwired-vs-micro-programmed-control-unit/ ; Difference Between Hardwired and Microprogrammed Control Unit — https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-hardwired-and-microprogrammed-control-unit/ ; Designing methods of hardwired control unit — https://www.geeksforgeeks.org/designing-methods-of-hardwired-control-unit/*
 
 ## Number Systems, Boolean Algebra & Logic Gates (0, 0)
 
