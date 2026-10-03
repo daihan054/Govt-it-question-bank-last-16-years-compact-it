@@ -4773,8 +4773,24 @@ The CPU checks cache first. If the data is missing, it is fetched from RAM and k
 **Why it may come in exams:** "RAID" is asked as an acronym (W15, W46) and in server questions. RAID levels are the normal next question.
 
 ### Idea
+- **Full form:** **R**edundant **A**rray of **I**ndependent (originally *Inexpensive*) **D**isks.
+- **Simple idea:** instead of keeping all your money in one pocket, you split it across several pockets (speed) or keep a copy in a second pocket (safety). RAID does this with hard disks.
+- **GfG definition:** "RAID is a technique that combines multiple hard drives or SSDs into a single system to improve performance, data safety or both."
 - **RAID** joins **several disks** as one to get **speed, safety or both**.
 - Techniques: **striping** (split data across disks), **mirroring** (copy), **parity** (extra data to rebuild lost disk).
+
+#### The three building blocks (GfG)
+| Technique | What happens | Gives |
+|---|---|---|
+| **Striping** | Data is split into blocks; blocks go to different disks in parallel | **Speed** |
+| **Mirroring** | The same data is written to two (or more) disks | **Safety** (full copy) |
+| **Parity** | An extra value computed with **XOR** lets a lost block be rebuilt | Safety with less wasted space |
+
+#### How RAID is judged (GfG)
+- **Reliability** — how many disk faults it can survive without data loss.
+- **Availability** — fraction of time the system is usable.
+- **Performance** — response time and throughput (MB/s, **IOPS**).
+- **Capacity** — usable space left after redundancy.
 
 ### Levels
 | Level | Method | Fault tolerance | Usable capacity | Min disks |
@@ -4788,6 +4804,64 @@ The CPU checks cache first. If the data is missing, it is fetched from RAM and k
 - **RAID 0:** fastest but one failure loses everything. **RAID 1:** safe but half the space. **RAID 5:** good balance. **RAID 10:** speed + safety, costly (databases).
 - **Controllers:** hardware, software, firmware ("fake RAID").
 - Parity uses **XOR**.
+- N = number of disks, B = capacity (blocks) of one disk.
+
+#### Each level in more detail (GfG)
+- **RAID 0 (striping):** blocks 0, 1, 2, 3 form one stripe across the disks; parallel read/write. Easy, full capacity, best speed. **One disk fails → all data lost**; not for critical data.
+- **RAID 1 (mirroring):** "each block of data is written to two (or more) disks". Full redundancy, faster reads, easy recovery. Expensive — **50% space overhead**.
+- **RAID 2:** **bit-level** striping with **Hamming code** error correction. Strong correction but complex, costly, **rarely used**.
+- **RAID 3:** **byte-level** striping with one **dedicated parity disk**. Good for large sequential transfers; slow for small files.
+- **RAID 4:** **block-level** striping with one dedicated parity disk. The parity disk becomes a **bottleneck** (every write touches it).
+- **RAID 5:** block-level striping with parity **distributed (rotated)** over all disks — no single parity bottleneck. Survives **1** failure; good balance of cost, speed, safety; slower random writes.
+- **RAID 6:** like RAID 5 but **two parity blocks** per stripe → survives **2** simultaneous failures; slower writes.
+- **RAID 10 (1+0):** first **mirror**, then **stripe** across mirror pairs; min 4 disks; very fast, quick rebuild; best for **databases**; 50% space loss; data lost if **both disks of one pair** fail.
+- **RAID 50 (5+0):** stripe across several RAID 5 groups; min **6** disks.
+- **RAID 60 (6+0):** stripe across several RAID 6 groups; min **8** disks; very fault tolerant.
+
+#### Full comparison (GfG)
+| Level | Technique | Fault tolerance | Usable capacity | Performance |
+|---|---|---|---|---|
+| RAID 0 | Block striping | 0 disks | N × B | Excellent read/write |
+| RAID 1 | Mirroring | Up to N/2 | (N × B)/2 | Good read, average write |
+| RAID 2 | Bit striping + Hamming | 1 disk | (N − parity drives) × B | Fast |
+| RAID 3 | Byte striping + dedicated parity | 1 disk | (N − 1) × B | Good sequential |
+| RAID 4 | Block striping + dedicated parity | 1 disk | (N − 1) × B | Fast reads, parity bottleneck |
+| RAID 5 | Block striping + distributed parity | 1 disk | (N − 1) × B | Good read, moderate write |
+| RAID 6 | Block striping + double parity | 2 disks | (N − 2) × B | Good read, slower write |
+| RAID 10 | Mirror + stripe | 1 per mirror pair | (N × B)/2 | Excellent |
+| RAID 50 | Stripe over RAID 5 groups | 1 per group | (N − groups) × B | High |
+| RAID 60 | Stripe over RAID 6 groups | 2 per group | (N − 2 × groups) × B | High read, slower write |
+
+#### RAID 5 layout (GfG style)
+```
+Disk 0   Disk 1   Disk 2
+ D1       D3       D5
+ D2       D4       D6
+ P1       P2       P3      <- parity blocks rotate across disks
+```
+
+### How parity rebuilds a lost disk (XOR)
+- **GfG rule:** even number of 1s → parity 0; odd number of 1s → parity 1. Example: XOR(0, 0, 0, 1) = **1**.
+- **Worked example (not from GfG):** D1 = 1011, D2 = 0110, D3 = 1100.
+  - P = 1011 XOR 0110 = 1101; 1101 XOR 1100 = **0001**.
+  - Disk 2 dies. Rebuild: D1 XOR D3 XOR P = 1011 XOR 1100 = 0111; 0111 XOR 0001 = **0110** = D2. Data recovered.
+
+### Worked capacity examples (not from GfG)
+1. **4 disks × 2 TB:** RAID 0 = **8 TB**; RAID 1 (two mirrored pairs) = **4 TB**; RAID 5 = (4 − 1) × 2 = **6 TB**; RAID 6 = (4 − 2) × 2 = **4 TB**; RAID 10 = **4 TB**.
+2. **6 disks × 1 TB:** RAID 5 = **5 TB**; RAID 6 = **4 TB**; RAID 50 (two groups of 3) = (6 − 2) × 1 = **4 TB**.
+3. **Which level?** A bank's core-banking database needing speed + safety → **RAID 10**; a file/backup server wanting cheap safety → **RAID 5 or 6**; video editing scratch disk where speed matters and data is copied elsewhere → **RAID 0**.
+
+### RAID controllers (GfG)
+| Type | How | Pros / cons |
+|---|---|---|
+| **Hardware RAID** | Dedicated controller card with its own processor | Fast, reliable; costly |
+| **Software RAID** | OS uses the main CPU and RAM | Cheap; lowers system performance |
+| **Firmware (fake) RAID** | Built into BIOS/firmware; needs OS driver later | Middle ground |
+
+### RAID is not backup (not from GfG)
+- RAID protects against **disk failure** only. Deleting a file, ransomware or fire destroys data on all disks at once — so **backups** (3-2-1 rule) are still needed.
+- **Hot spare:** an idle extra disk that automatically replaces a failed one and starts the rebuild.
+- **Hot swap:** replacing a failed disk without shutting the server down.
 
 ```mermaid
 flowchart TD
@@ -4798,7 +4872,29 @@ flowchart TD
 ```
 More redundancy means less usable space and more safety.
 
-*Source (GfG): RAID (Redundant Arrays of Independent Disks) — https://www.geeksforgeeks.org/dbms/raid-redundant-arrays-of-independent-disks/*
+### Common exam traps & quick MCQ facts
+- RAID = **Redundant Array of Independent (Inexpensive) Disks**.
+- **RAID 0** = striping, **no fault tolerance**, fastest, full capacity.
+- **RAID 1** = mirroring, 50% capacity.
+- **RAID 2** uses **Hamming code** (bit-level).
+- **RAID 3** = byte-level, **RAID 4** = block-level, both with a **dedicated** parity disk.
+- **RAID 5** = **distributed** parity, minimum **3** disks, survives **1** failure.
+- **RAID 6** = **double** parity, minimum **4** disks, survives **2** failures.
+- **RAID 10** = mirroring + striping, minimum **4** disks.
+- Parity is calculated with **XOR**.
+- RAID 5 usable = **(N − 1)** disks; RAID 6 usable = **(N − 2)** disks.
+- "Fake RAID" = **firmware** RAID.
+- RAID is **not a backup**.
+
+### How to answer the previous questions
+- No previous questions are attached to this topic yet; the acronym items (W15, W46) live in the acronyms topic. Likely patterns:
+- **"Full form of RAID"** → Redundant Array of Independent Disks.
+- **"Explain RAID levels"** → three techniques + the levels table + one line per level.
+- **"Compare RAID 0, 1, 5 / RAID 5 vs RAID 6"** → the comparison table; mention capacity formula and fault tolerance.
+- **"Calculate usable capacity"** → formulas + worked capacity examples.
+- **"Which RAID for a bank database server?"** → RAID 10 (or RAID 5/6 for cost), and say RAID is not backup.
+
+*Source (GfG): RAID (Redundant Arrays of Independent Disks); Difference Between RAID 0 and RAID 1 (search summary) — https://www.geeksforgeeks.org/dbms/raid-redundant-arrays-of-independent-disks/ ; https://www.geeksforgeeks.org/dbms/difference-between-raid-0-and-raid-1/. The XOR rebuild example, capacity examples, "which level" advice, hot spare/hot swap and "RAID is not backup" notes are the writer's own (not from GfG).*
 
 ## File Systems (FAT32, exFAT, NTFS) & File Management (0, 0)
 
@@ -4806,6 +4902,33 @@ More redundancy means less usable space and more safety.
 
 ### What is a file system?
 - The method an OS uses to **name, store and find files** on a disk.
+- **Simple idea:** a disk is a giant empty warehouse. The file system is the **index register and shelf numbering** — without it you know boxes exist but cannot find "salary.xlsx".
+- **GfG definition:** a file system gives "a structured way to store, organize and manage data on storage devices such as hard drives, SSDs and USB drives"; it is the **bridge between the OS and physical storage** and supports create, read, update, delete (CRUD).
+
+#### Layers of a file system (GfG)
+```
+User application          (asks: open "report.docx")
+      |
+Logical file system       (names, directories, permissions, metadata)
+      |
+Virtual File System (VFS) (one interface for many file systems)
+      |
+Physical file system      (which disk blocks hold the data)
+      |
+Storage partition         (the actual drive area)
+```
+
+#### Basic terms
+| Term | Meaning |
+|---|---|
+| **File** | Named collection of related data |
+| **File name + extension** | "report" + ".docx" separated by a period; extension tells the type (GfG) |
+| **Directory / folder** | A collection of files; itself a special file holding metadata (GfG) |
+| **Path** | Location: absolute `C:\Users\Rahim\a.txt` or relative `..\a.txt` |
+| **Attributes** | Name, type, size, location, owner, permissions, date/time (read-only, hidden, system, archive in Windows — not from GfG) |
+| **Cluster / block** | Smallest unit of disk space given to a file |
+| **Partition** | A logical division of a disk, each formatted with its own file system |
+| **Formatting** | Writing a new empty file system onto a partition |
 
 ### Comparison
 | Point | **FAT32** | **exFAT** | **NTFS** |
@@ -4819,6 +4942,66 @@ More redundancy means less usable space and more safety.
 - **NTFS = New Technology File System** (default since Windows XP).
 - **Other terms:** file extension (.txt, .jpg), folder/directory, file attributes, path.
 
+#### FAT32 in detail (GfG)
+- **FAT = File Allocation Table** — a table that records which clusters belong to which file.
+- Introduced with **MS-DOS 7.1 / Windows 95 OSR2 (1996)**, replacing **FAT16**; first designed for floppy disks.
+- **Pros:** works on almost every device (Android, cameras, game consoles); official format for **SD and SDHC**; standard for USB flash drives; up to about 268 million files; keeps a backup copy of the FAT.
+- **Cons:** **max file size 4 GB**; native partition limit **32 GB** in Windows formatting (up to 2 TB with other tools); **no permissions or security**.
+
+#### exFAT in detail (GfG)
+- **Extended FAT**, by Microsoft, **2006**; adopted by the SD Association for cards **above 32 GB (SDXC)**.
+- **Pros:** files and partitions measured in **petabytes/exabytes**; good recovery.
+- **Cons:** less compatible than FAT32; **no journaling, disk quotas or compression**; weaker security than NTFS; needs a Microsoft licence for makers.
+
+#### NTFS in detail (GfG)
+- Built for **Windows NT**; default from **Windows XP** onward and still used in Windows 10/11.
+- **Pros:** built-in **compression, permissions (ACL), encryption (EFS)**; **journaling** — it "stores the intention of the file system before it starts its operations", so a sudden power cut causes less corruption; very large files and partitions.
+- **Cons:** mainly a Windows thing — **macOS and many Linux distributions read it but do not write by default**; can be slower on small flash drives.
+
+### Other file systems (GfG + not from GfG)
+| File system | OS | Note |
+|---|---|---|
+| **ext2 / ext3 / ext4** | Linux | ext3 and ext4 add journaling (ext4 is the common default) |
+| **HFS / HFS+** | Older macOS | Hierarchical File System |
+| **APFS** | Modern macOS / iOS | Apple File System, built for SSDs |
+| **ReFS** | Windows Server | Resilient File System (not from GfG) |
+| **ISO 9660 / UDF** | CD / DVD / Blu-ray | Optical discs (not from GfG) |
+
+### Directory structures (GfG)
+| Structure | Idea | Problem / benefit |
+|---|---|---|
+| **Single-level** | One directory for all files of all users | Name clashes; messy |
+| **Two-level** | A separate directory for each user | Users isolated; no sub-grouping |
+| **Tree-structured** | Folders inside folders; absolute or relative paths | Used by all modern OS |
+- Directories give **efficiency** (fast search), **naming freedom** (same name in different folders) and **grouping**.
+
+### File allocation methods (GfG)
+| Method | How | Access | Problem |
+|---|---|---|---|
+| **Contiguous** | File uses consecutive blocks; store start + length | Sequential **and direct**: block k is at **b + k** | **External fragmentation**, hard to grow file |
+| **Linked** | Each block points to the next; blocks can be anywhere | **Sequential only** | Pointer space; one broken pointer loses the rest |
+| **Indexed** | An **index block** holds pointers to all blocks of the file | Direct access | Extra index block overhead |
+- **FAT** is a variation of linked allocation where all "next" pointers sit in one table (not from GfG).
+
+### Free-space management (GfG)
+| Method | Idea |
+|---|---|
+| **Bit table (bitmap)** | One bit per block: 0 = free, 1 = used |
+| **Free block list** | A reserved area lists free block numbers |
+| **Linked list** | Free blocks chained by "next free" pointers |
+| **Boundary tags** | Tags show block size and status |
+
+### Worked examples (not from GfG)
+1. **Copy a 6 GB movie to a FAT32 pen drive** → error "file too large" because the limit is **4 GB**. Fix: reformat as **exFAT** (portable) or **NTFS** (Windows only).
+2. **Contiguous allocation:** a file starts at block 14; the 4th block (k = 3) is at **14 + 3 = 17** — found in one step.
+3. **Cluster waste:** cluster = 4 KB, file = 10 KB → needs 3 clusters = 12 KB → **2 KB wasted** (slack space, internal fragmentation).
+4. **Choosing a format:** 64 GB SD card for a camera → **exFAT**; Windows C: drive → **NTFS**; old car stereo USB → **FAT32**; Linux server → **ext4**.
+
+### File management operations (GfG + not from GfG)
+- Create, open, read, write, **append**, rename, copy, move, delete, truncate.
+- **Defragmentation** puts scattered pieces of a file together (useful on HDD, **not needed on SSD**) (not from GfG).
+- **Recycle Bin** keeps deleted files until emptied; Shift + Delete skips it (not from GfG).
+
 ```mermaid
 flowchart LR
   A["Old / small drives"] --> F["FAT32"]
@@ -4827,11 +5010,39 @@ flowchart LR
 ```
 Pick FAT32 for maximum compatibility, exFAT for big portable files, NTFS for Windows security.
 
-*Source (GfG): Difference Between FAT32, exFAT, and NTFS File System — https://www.geeksforgeeks.org/blogs/difference-between-fat32-exfat-and-ntfs-file-system/*
+### Common exam traps & quick MCQ facts
+- **NTFS** = New Technology File System; **FAT** = File Allocation Table; **exFAT** = Extended FAT.
+- FAT32 max file size = **4 GB**.
+- FAT32 came in **1996**; exFAT in **2006**.
+- Only **NTFS** of the three has **journaling, permissions and encryption**.
+- **exFAT** is the default for **SDXC** cards (> 32 GB).
+- Linux default = **ext4**; macOS modern = **APFS**.
+- Contiguous allocation supports **direct access** but suffers **external fragmentation**.
+- Linked allocation supports **sequential access only**.
+- Indexed allocation uses an **index block**.
+- Modern OS use a **tree-structured** directory.
+- Bit vector: **0 = free, 1 = allocated** (GfG convention).
+- Formatting **erases** the file system index, so data looks deleted.
+
+### How to answer the previous questions
+- No previous questions are attached to this topic yet; "NTFS full form" lives in the acronyms topic. Likely patterns:
+- **"Full form of NTFS / FAT"** → see traps list.
+- **"Compare FAT32, exFAT and NTFS"** → the comparison table + one line on each one's best use.
+- **"Why cannot I copy a 5 GB file to my pen drive?"** → FAT32's 4 GB limit; reformat to exFAT/NTFS.
+- **"Explain file allocation methods"** → the three-method table with access type and problem.
+- **"What is a file system? Its functions"** → GfG definition + layers + directory structures + free-space management.
+
+*Source (GfG): Difference Between FAT32, exFAT, and NTFS File System; File Systems in Operating System; File Allocation Methods (search summary) — https://www.geeksforgeeks.org/blogs/difference-between-fat32-exfat-and-ntfs-file-system/ ; https://www.geeksforgeeks.org/operating-systems/file-systems-in-operating-system/ ; https://www.geeksforgeeks.org/operating-systems/file-allocation-methods/. Windows attribute names, ReFS/ISO 9660/UDF, the FAT-as-linked note, worked examples, defragmentation and Recycle Bin notes are the writer's own (not from GfG).*
 
 ## Computer Network Basics: PAN, LAN, MAN, WAN & Topologies (0, 0)
 
 **Why it may come in exams:** Network-style items (topologies, layers, IP class) appear in this chapter even though they belong to another subject; basic network types are a common short question.
+
+### What is a computer network?
+- **Simple idea:** a network is like a **road system between houses**; computers are the houses, cables/Wi-Fi are the roads, and data packets are the cars.
+- A **computer network** = two or more devices (nodes) connected by links (wired or wireless) to **share data and resources** (files, printers, Internet).
+- **Node** = any device on the network (PC, printer, phone, router). **Link** = the connection between nodes.
+- **Why networks?** Resource sharing (one printer for 20 PCs), communication (email, chat), central data, cost saving, backup (not from GfG).
 
 ### Types by size
 | Type | Range | Note |
@@ -4841,6 +5052,43 @@ Pick FAT32 for maximum compatibility, exFAT for big portable files, NTFS for Win
 | **MAN** | 5–50 km | City; can act as ISP |
 | **WAN** | > 50 km | Countries; the **Internet** is a WAN |
 - LAN uses switches/routers; WAN uses telephone lines, radio, satellite.
+
+#### Each type in more detail (GfG)
+- **PAN (Personal Area Network):** connects personal devices — smartphone, tablet, laptop, smartwatch; **under 10 m (33 ft)**, mostly **Bluetooth**.
+  - Pros: easy, wireless, energy-efficient. Cons: very short range, low bandwidth, interference.
+- **LAN (Local Area Network):** home, office, school, hospital; **up to 2 km**; old speed 4–16 Mbps, modern **100–1000 Mbps**; mostly wired (**Ethernet**, twisted pair, coaxial) or Wi-Fi; uses **private IP addresses**.
+  - Example: students playing a multiplayer game in one room without Internet.
+  - Pros: high speed, simple setup, share printers/scanners. Cons: small area, hard to scale, slows under heavy load.
+- **MAN (Metropolitan Area Network):** **5–50 km**, across a city or nearby cities; can work as an **ISP**. Example: a cable TV network in a city; a bank connecting all its Dhaka branches (examples not from GfG).
+  - Pros: wider than LAN, faster than WAN. Cons: costly, complex, congestion, less secure than LAN.
+- **WAN (Wide Area Network):** **above 50 km**, countries and continents; uses **telephone lines, radio waves, satellites** (and fibre); **private** (a company) or **public** (the Internet).
+  - Pros: huge reach, Internet, remote access. Cons: expensive, slower than LAN/MAN, weaker fault tolerance and security.
+
+#### PAN vs LAN vs MAN vs WAN (GfG facts, table arranged by writer)
+| Point | PAN | LAN | MAN | WAN |
+|---|---|---|---|---|
+| Area | Room (< 10 m) | Building/campus (≤ 2 km) | City (5–50 km) | Country/world (> 50 km) |
+| Speed | Low | **Highest** | High | Lower |
+| Cost | Very low | Low | High | **Highest** |
+| Ownership | One person | One organisation | Organisation / ISP | Many / public |
+| Error rate / fault | Low | **Lowest** | Medium | Highest |
+| Example | Bluetooth headset | Office network | City cable network | Internet |
+
+#### Other network names (not from GfG)
+| Name | Meaning |
+|---|---|
+| **CAN** | Campus Area Network — several LANs in a university/campus |
+| **WLAN** | Wireless LAN (Wi-Fi, IEEE 802.11) |
+| **SAN** | Storage Area Network — high-speed network of storage devices |
+| **VPN** | Virtual Private Network — secure tunnel over the Internet |
+| **Intranet / Extranet** | Private company network / partners allowed in |
+
+### Network types by communication (GfG)
+| Type | Idea | Example |
+|---|---|---|
+| **Point-to-point** | Direct dedicated link between **two** devices | PC to printer; two routers |
+| **Multipoint** | More than two devices **share one link** (in space or in turns) | Old shared Ethernet |
+| **Broadcast** | One sender, many receivers at once | Radio, TV |
 
 ### Topologies
 | Topology | Shape | Note |
@@ -4852,6 +5100,33 @@ Pick FAT32 for maximum compatibility, exFAT for big portable files, NTFS for Win
 | **Tree** | Star + bus hierarchy | Scalable |
 | **Hybrid** | Mix | Large networks |
 
+- **Topology (GfG)** = "the arrangement of devices (nodes) and connections (links) in a computer network".
+- **Physical topology** = the real layout of cables; **logical topology** = how data actually flows.
+
+#### Each topology in detail (GfG + writer)
+- **Point-to-point:** two devices on a dedicated link (two routers).
+- **Mesh:** each device links to several (full mesh: every) other device; "if one link fails, another link can be used"; **N(N−1)/2 links**. Pros: no traffic problem, privacy/security, robust. Cons: **most costly**, hard installation, more power and maintenance (GfG mesh page).
+- **Star:** every device to a central **switch/hub**; "adding or removing a device does not affect the other connections". Pros: easy to manage, a cable fault affects only one PC. Cons: **central device = single point of failure**; needs more cable than bus (writer). Most common in office LANs.
+- **Bus:** all devices on one **backbone** cable (old coaxial Ethernet); data travels along it and the right device takes it. Pros: least cable, simple. Cons: backbone break stops all; collisions; needs **terminators** at both ends (writer).
+- **Ring:** each device to exactly **two neighbours**; data goes round in one direction; **token passing** decides who sends (Token Ring). Cons: one broken node/link can break the ring unless it is a dual ring (writer).
+- **Tree:** hierarchy of stars on a backbone; scalable, used for departments in large organisations.
+- **Hybrid:** two or more topologies combined (stars inside buildings joined by another topology across a university).
+
+#### Links and ports needed (formulas)
+| Topology (N devices) | Cables / links | Ports per device |
+|---|---|---|
+| **Full mesh** | **N(N − 1) / 2** (GfG) | N − 1 |
+| **Star** | **N** (GfG) — each device to the hub | 1 (hub needs N) |
+| **Ring** | **N** (GfG) | 2 |
+| **Bus** | 1 backbone + N drop lines | 1 |
+
+#### Worked examples (not from GfG except the formulas)
+1. **Full mesh of 6 computers:** links = 6 × 5 / 2 = **15**; each computer needs **5** ports.
+2. **Full mesh of 10 nodes:** 10 × 9 / 2 = **45** links.
+3. **Star of 6 computers:** **6** cables and a switch with at least 6 ports.
+4. **Ring of 8 nodes:** **8** links; each node 2 ports.
+5. **Which topology?** Bank head office with 50 PCs → **star** (easy to manage); army/ATM backbone needing no single failure point → **mesh**; university with many departments → **tree/hybrid**.
+
 ```mermaid
 flowchart TD
   S["Switch"] --> A["PC 1"]
@@ -4861,18 +5136,82 @@ flowchart TD
 ```
 This is a star topology: every device connects to one central switch.
 
-*Source (GfG): Types of Network – PAN, LAN, WAN and MAN; Types of Network Topology — https://www.geeksforgeeks.org/computer-networks/types-of-area-networks-lan-man-and-wan/ ; https://www.geeksforgeeks.org/computer-networks/types-of-network-topology/. The topology page had no advantages/disadvantages list; the short remarks are the writer's.*
+### Common exam traps & quick MCQ facts
+- PAN < **10 m**; LAN ≤ **2 km** (GfG); MAN **5–50 km**; WAN **> 50 km**.
+- The **Internet** is the largest **WAN**.
+- **Bluetooth** = PAN technology; **Wi-Fi** = WLAN.
+- LAN has the **highest speed and lowest error rate**; WAN the highest cost.
+- MAN can act as an **ISP**.
+- Full mesh links = **N(N − 1)/2**; star and ring need **N** links.
+- **Star** = central device is a single point of failure; **most used** topology in LANs.
+- **Bus** uses a **backbone** cable with terminators.
+- **Ring** uses **token passing**.
+- **Mesh** = most reliable and most expensive.
+- **Tree** = hierarchical star.
+- **Hybrid** = combination of two or more topologies.
+- Physical topology ≠ logical topology.
+
+### How to answer the previous questions
+- No previous questions are attached to this topic yet. Likely patterns:
+- **"Classify networks by area (PAN, LAN, MAN, WAN)"** → definitions with range + the comparison table + one example each.
+- **"What is network topology? Explain types with diagram"** → definition + each topology with pros/cons + star mermaid/ASCII drawing.
+- **"How many links for a full mesh of N nodes?"** → N(N − 1)/2 with a worked number.
+- **"Which topology is best for an office?"** → star, with reasons (easy fault isolation, easy expansion).
+
+*Source (GfG): Types of Network – PAN, LAN, WAN and MAN; Types of Network Topology; What is Mesh Topology; Difference between Star and Mesh / Ring and Mesh Topology (search summaries) — https://www.geeksforgeeks.org/computer-networks/types-of-area-networks-lan-man-and-wan/ ; https://www.geeksforgeeks.org/computer-networks/types-of-network-topology/ ; https://www.geeksforgeeks.org/computer-networks/advantage-and-disadvantage-of-mesh-topology/ ; https://www.geeksforgeeks.org/difference-between-star-and-mesh-topology/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-ring-topology-and-mesh-topology/. The topology page had no advantages/disadvantages list; star/bus/ring remarks, CAN/WLAN/SAN/VPN table, worked examples and the comparison table layout are the writer's (not from GfG).*
 
 ## Digital Signature, Certificate & Basic Encryption (0, 0)
 
 **Why it may come in exams:** "Plaintext" and "Digital Signature" appeared in short-note questions in this chapter.
 
 ### Encryption basics
+- **Simple idea:** encryption is a **locked box**. You put a letter (plaintext) in the box, lock it with a key, and only someone with the right key can open it and read the letter.
 - **Plaintext:** readable original message. **Ciphertext:** scrambled message. **Encryption** makes ciphertext; **decryption** reverses it.
 - **Symmetric:** **same key** both ways; fast. **Asymmetric:** **public + private key**.
 
+#### Key terms (GfG)
+| Term | Meaning |
+|---|---|
+| **Cryptography** | Science of keeping messages secret and trustworthy |
+| **Key** | Secret value used by the algorithm to lock/unlock |
+| **Public key** | Shared openly; used to **encrypt** or to **verify** a signature |
+| **Private key** | Kept secret by the owner; used to **decrypt** or to **sign** |
+| **Message digest (hash)** | Fixed-length "fingerprint" of data; one-way |
+| **Authentication** | Proving who someone is |
+| **Integrity** | Data is not changed on the way |
+| **Non-repudiation** | Sender cannot deny having sent it |
+| **Confidentiality** | Only the intended person can read it (not from GfG wording) |
+
+#### Worked example — a simple cipher (not from GfG)
+- **Caesar cipher, shift 3:** each letter moves 3 places forward. **HELLO → KHOOR**. Decryption shifts 3 back: KHOOR → HELLO. Here the key is "3" — the same key both ways, so this is a (very weak) **symmetric** cipher.
+
+### Symmetric vs asymmetric encryption (GfG)
+| Point | Symmetric | Asymmetric |
+|---|---|---|
+| Keys | **One shared secret key** | **Two keys: public + private** |
+| Speed | **Very fast** | Slow |
+| Services | Confidentiality only | Confidentiality, **authenticity, non-repudiation** |
+| Data size | Large amounts of data | Small data (keys, signatures) |
+| Key sharing | Needs a **secure channel** to share the key | No secret key needs sharing |
+| Algorithms | **AES, DES, 3DES, Blowfish, RC4** | **RSA, Diffie-Hellman, ECC, ElGamal, DSA** |
+| Also called | Secret-key / private-key cryptography | **Public-key cryptography** |
+
+- **Hybrid (GfG):** real systems like **HTTPS (TLS/SSL)** use asymmetric encryption to **exchange a symmetric key**, then symmetric encryption for the actual data (fast + safe).
+
+#### Worked example — how many keys? (not from GfG)
+- **10 users, symmetric:** every pair needs its own key → 10 × 9 / 2 = **45 keys**.
+- **10 users, asymmetric:** each user has one pair → 10 × 2 = **20 keys** (10 public + 10 private).
+
+#### Which key is used where? (exam favourite)
+| Goal | Sender uses | Receiver uses |
+|---|---|---|
+| **Secret message** (confidentiality) to Rahim | **Rahim's public key** to encrypt | **Rahim's private key** to decrypt |
+| **Digital signature** by Karim | **Karim's private key** to sign | **Karim's public key** to verify |
+
 ### Digital signature
 - Proves **authenticity, integrity and non-repudiation** of a message.
+- **GfG definition:** a "cryptographic technique [that] verifies authenticity, integrity, and non-repudiation of a digital message or document".
+- **Three algorithms (GfG):** (1) **key generation** (private + public key pair), (2) **signing** algorithm, (3) **verification** algorithm.
 - **Steps:**
   1. Sender makes a **hash (message digest)** of the message.
   2. Sender **encrypts the digest with the private key** → this is the signature.
@@ -4880,15 +5219,44 @@ This is a star topology: every device connects to one central switch.
   4. Receiver **decrypts the signature with the public key** and makes a new hash.
   5. If both hashes match → genuine and unchanged.
 - Only the **hash** is encrypted because it is short and fast.
+- The hash is **one-way**: easy to compute, but getting the message back from the hash is "computationally infeasible" (GfG).
+- The sender's **digital certificate** is usually sent along with the message and signature (GfG).
+
+#### Signing and verifying flow (GfG)
+```
+SENDER                                     RECEIVER
+message --hash--> digest                   message --hash--> digest A
+digest --encrypt(private key)--> signature  signature --decrypt(public key)--> digest B
+send: message + signature (+ certificate)   if digest A == digest B -> valid
+```
+
+#### Digital vs electronic signature (GfG)
+| Aspect | Digital signature | Electronic signature |
+|---|---|---|
+| Mechanism | Cryptography using **PKI** | Any electronic sign of consent (typed name, scanned signature, "I agree" click) |
+| Keys | Public-private key pair | May use no cryptography |
+| Services | Authentication, integrity, non-repudiation | Shows intent/approval |
+| Security | High, tamper-evident | Depends on implementation |
+| Use | Legally sensitive deals | General agreements |
+
+- **Advantages (GfG):** strong authentication, data integrity, trust in online deals, used in secure email, **HTTPS** and document signing.
+- **Disadvantages (GfG):** cost of certificates from a CA, renewal and management, complex setup, depends on CA trust, **a stolen private key breaks everything**.
 
 ### Digital certificate
 - An electronic ID issued by a **Certificate Authority (CA)** that binds a **public key** to a person/site (standard **X.509**). Contains name, serial number, validity, public key, CA signature.
+- **GfG:** "an electronic document issued by a trusted third party known as a Certificate Authority (CA)" that "verifies the identity of an individual, organization, or website and binds that identity to a public key".
+- **Contents (GfG):** holder's **name**, unique **serial number**, **validity period** (issue and expiry dates), holder's **public key**, **CA's digital signature**.
+- **How a CA makes one (GfG, 4 steps):** **key generation → registration → verification → creation**.
+- **Advantages:** stops **man-in-the-middle** and impersonation, proves website identity (padlock in browser), secures data in transit.
+- **Disadvantages:** fake (phishing) sites can also get certificates, old weak algorithms, misconfiguration, fees, regular renewal.
+- **PKI (Public Key Infrastructure)** = the whole system of CAs, certificates, keys and policies (not from GfG wording). In Bangladesh, CAs are licensed by the **CCA — Controller of Certifying Authorities** (not from GfG).
 
 | Point | Digital signature | Digital certificate |
 |---|---|---|
 | Purpose | Verify a message | Verify an identity |
 | Made by | Sender (private key) | CA |
 | Standard | DSS | X.509 |
+| Services | Integrity, authenticity, non-repudiation | Authentication and trust |
 
 ```mermaid
 flowchart LR
@@ -4899,7 +5267,30 @@ flowchart LR
 ```
 The signature is a hash locked with the private key. Anyone with the public key can check it.
 
-*Source (GfG): Digital Signatures and Certificates — https://www.geeksforgeeks.org/computer-networks/digital-signatures-certificates/*
+### Common exam traps & quick MCQ facts
+- Readable text = **plaintext**; scrambled text = **ciphertext**.
+- Symmetric = **one key**; asymmetric = **two keys** (public-key cryptography).
+- **AES, DES, 3DES** are symmetric; **RSA, ECC, Diffie-Hellman, DSA** are asymmetric.
+- **DES** key = 56 bits; **AES** keys = 128/192/256 bits (not from GfG).
+- A digital signature is created with the **sender's private key** and checked with the **sender's public key**.
+- For a secret message, encrypt with the **receiver's public key**.
+- Digital signature gives **authentication, integrity, non-repudiation** — **not** confidentiality by itself.
+- Only the **hash** is signed, not the whole message.
+- Digital certificate standard = **X.509**; signature standard = **DSS**.
+- Certificates are issued by a **CA (Certificate Authority)**.
+- **HTTPS** uses certificates + hybrid encryption (TLS/SSL).
+- Symmetric keys for n users = **n(n − 1)/2**; asymmetric = **2n**.
+- Common hash functions: **SHA-256, MD5 (now weak)** (not from GfG).
+
+### How to answer the previous questions
+- No previous questions are attached to this topic yet; the "plaintext" and "digital signature" short notes live in other topics of this chapter. Likely patterns:
+- **"Short note: plaintext / ciphertext"** → definitions + Caesar example.
+- **"What is a digital signature? How does it work?"** → GfG definition + 5 steps + flow diagram + the three services.
+- **"Digital signature vs digital certificate"** → the comparison table + certificate contents.
+- **"Symmetric vs asymmetric encryption"** → the GfG table + algorithms + hybrid HTTPS note.
+- **"Digital vs electronic signature"** → the GfG table.
+
+*Source (GfG): Digital Signatures and Certificates; Symmetric vs Asymmetric Key Encryption (search summary); Difference between Electronic Signature and Digital Signature — https://www.geeksforgeeks.org/computer-networks/digital-signatures-certificates/ ; https://www.geeksforgeeks.org/digital-signatures-certificates/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-symmetric-and-asymmetric-key-encryption/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-electronic-signature-and-digital-signature/. Caesar example, key-count example, which-key table, DES/AES key sizes, hash names and the Bangladesh CCA note are the writer's own (not from GfG).*
 
 ## Big Data (0, 0)
 
@@ -4907,6 +5298,16 @@ The signature is a hash locked with the private key. Anyone with the public key 
 
 ### What is Big Data?
 - Data that is **too large, fast and varied** for normal tools. Types: **structured** (tables), **semi-structured** (JSON, XML), **unstructured** (text, images, video).
+- **Simple idea:** a shop notebook can record 100 sales a day. Now imagine every bKash transaction, Facebook post and phone GPS ping in Bangladesh every second — no notebook, no single computer, no normal database can hold or read that. That flood is big data.
+- **GfG definition:** "Big Data refers to vast and rapidly growing volumes of data that are too large and complex for traditional data processing tools to manage."
+
+### Types of big data (GfG)
+| Type | Meaning | Example |
+|---|---|---|
+| **Structured** | Fixed fields in a record; a **schema** binds it; also called **relational** data | Bank account table, Excel sheet, SQL table |
+| **Semi-structured** | Has some tags/organisation but not a fixed table | **Email** (sender, date, subject + free body), JSON, XML |
+| **Unstructured** | No predefined structure | Photos, videos, audio, social-media posts, PDF text |
+- Most of the world's data today is **unstructured** (commonly quoted ~80%, not from GfG).
 
 ### 5 V's
 | V | Meaning |
@@ -4918,11 +5319,92 @@ The signature is a hash locked with the private key. Anyone with the public key 
 | **Value** | Useful insight |
 - Extra: Variability, Visualization.
 
+#### Each V explained (GfG)
+- **Volume:** terabytes to petabytes every second; e.g. "YouTube uploads **500+ hours of video every minute**".
+- **Velocity:** data streams in **real time** from sensors, social media and transactions and must be processed fast.
+- **Variety:** text, audio, images, video, logs, sensor readings.
+- **Veracity:** **trustworthiness and accuracy**; duplicated, inconsistent or noisy data gives wrong insights.
+- **Value:** not all data is useful; the aim is to turn the relevant part into **business value**.
+- **Variability:** meaning of data shifts with time or context (e.g. the word "sick" in slang).
+- **Visualization:** charts, graphs and dashboards make results understandable.
+- **Memory trick:** the first **3 V's (Volume, Velocity, Variety)** were the original definition (Doug Laney, 2001 — not from GfG); **Veracity and Value** were added later.
+
+### Data size ladder (not from GfG)
+| Unit | Size |
+|---|---|
+| Terabyte (TB) | 1024 GB |
+| Petabyte (PB) | 1024 TB |
+| Exabyte (EB) | 1024 PB |
+| Zettabyte (ZB) | 1024 EB |
+| Yottabyte (YB) | 1024 ZB |
+
 ### How it works
 1. **Integrate** data (apps, sensors, logs). 2. **Store** (data lake, **Hadoop HDFS**, Amazon S3). 3. **Analyse and visualise** (Spark, Python, Tableau/Power BI).
 - **Tools:** Hadoop, Spark, Kafka, Hive, NoSQL (MongoDB, Cassandra).
 - **Uses:** retail recommendations, fraud detection, healthcare, route optimisation.
 - **Benefits:** better decisions, faster innovation, personalised service.
+
+#### The 3 steps with tools (GfG)
+| Step | What happens | Tools |
+|---|---|---|
+| 1. **Data integration** | Collect from apps, sensors, websites, logs | Apache **NiFi, Flume, Sqoop** |
+| 2. **Storage and management** | Keep data in a **data lake** or distributed file system | **Hadoop HDFS**, Amazon S3, Google Cloud Storage |
+| 3. **Analysis and visualisation** | Find patterns; build dashboards | **Apache Spark**, Tableau, Power BI, Python (Pandas, NumPy) |
+
+#### Core technologies (GfG)
+| Technology | Purpose |
+|---|---|
+| **Hadoop** | Distributed storage (HDFS) + **batch** processing (MapReduce) |
+| **Apache Spark** | **In-memory**, fast processing (much faster than MapReduce for repeated work) |
+| **Kafka** | **Real-time streaming** of data |
+| **Hive & Pig** | Query and analyse big datasets (Hive uses SQL-like HiveQL) |
+| **NoSQL** | Scalable storage — **MongoDB** (document), **Cassandra** (column) |
+| **Data lake** | Stores **raw data in any format** until needed |
+
+### MapReduce — how Hadoop processes data (GfG)
+- **MapReduce** "splits jobs into smaller tasks, executes them in parallel across a cluster, and merges results".
+- **Map phase:** input is split; each mapper turns its piece into **(key, value)** pairs — "Hello" → (Hello, 1).
+- **Shuffle & sort:** all pairs with the same key are grouped and sorted.
+- **Reduce phase:** each reducer adds up the values — (Hadoop, [1, 1, 1]) → (Hadoop, **3**); output goes back to HDFS.
+- **Master-slave:** Job Tracker (master) assigns tasks and re-runs failed ones; Task Trackers (slaves) run them.
+
+#### Worked example — word count (writer's own trace of the GfG method)
+```
+Input split 1: "bank data bank"      Input split 2: "data bank"
+Map 1 -> (bank,1) (data,1) (bank,1)  Map 2 -> (data,1) (bank,1)
+Shuffle/sort -> bank:[1,1,1]   data:[1,1]
+Reduce       -> (bank,3)       (data,2)
+```
+
+### Traditional data vs big data (GfG)
+| Aspect | Traditional data | Big data |
+|---|---|---|
+| Volume | GB to TB | **PB to ZB/EB** |
+| Data types | **Structured only** | Structured, semi-structured, unstructured |
+| Generation speed | Hourly / daily | **Continuously, per second** |
+| Infrastructure | Normal system | High-end / cluster |
+| Management | **Centralized** | **Distributed** |
+| Tools | Standard DB tools (SQL, Excel) | Hadoop, Spark, NoSQL |
+| Schema | **Static, strict** | Dynamic, flexible |
+
+### Applications (GfG + Bangladesh examples not from GfG)
+| Sector | Use |
+|---|---|
+| **Retail / e-commerce** | Product recommendations from purchase history (Daraz "you may also like") |
+| **Finance / banking** | **Real-time fraud detection**, credit scoring, AML alerts |
+| **Healthcare** | Analyse patient records for better diagnosis |
+| **Transport** | Route optimisation with GPS and traffic data (ride-sharing apps) |
+| **Telecom** | Predict customers who will leave (churn), network planning |
+| **Government** | Census, NID, tax analytics, disaster prediction |
+
+### Advantages and challenges
+| Advantages (GfG) | Challenges (GfG + writer) |
+|---|---|
+| Better decision-making by spotting trends | **High infrastructure cost** |
+| Faster innovation from market feedback | Long, complex analysis; skill shortage |
+| Personalised customer experience | **Security and privacy** risks |
+| Operational efficiency | Poor **data quality** (veracity) |
+| Risk and threat detection | Storage and integration of many formats |
 
 ```mermaid
 flowchart LR
@@ -4933,7 +5415,28 @@ flowchart LR
 ```
 Big data goes from many sources to storage, analysis and finally decisions.
 
-*Source (GfG): What is Big Data? — https://www.geeksforgeeks.org/big-data/what-is-big-data/*
+### Common exam traps & quick MCQ facts
+- Big data 5 V's = **Volume, Velocity, Variety, Veracity, Value**.
+- Original 3 V's = **Volume, Velocity, Variety**.
+- **Veracity** = accuracy/trustworthiness (not "speed").
+- **Velocity** = speed of data generation.
+- Email is an example of **semi-structured** data; video is **unstructured**; SQL table is **structured**.
+- **Hadoop** is open source from **Apache**; storage = **HDFS**, processing = **MapReduce**, resource manager = **YARN** (YARN not from GfG).
+- **Spark** processes data **in memory**; **Kafka** = streaming.
+- **NoSQL** examples: MongoDB, Cassandra, HBase.
+- **Data lake** keeps raw data; **data warehouse** keeps cleaned, structured data (warehouse note not from GfG).
+- Traditional data is **centralized**; big data is **distributed**.
+- 1 PB = 1024 TB; 1 ZB = 1024 EB.
+
+### How to answer the previous questions
+- No previous questions are attached to this topic yet. Likely patterns:
+- **"What is big data? Explain the 5 V's"** → GfG definition + each V with an example (YouTube volume).
+- **"Types of big data"** → structured / semi-structured / unstructured table.
+- **"Traditional data vs big data"** → the GfG comparison table.
+- **"Tools / Hadoop / MapReduce"** → core technologies table + MapReduce phases + word-count trace.
+- **"Applications of big data in banking"** → fraud detection, credit scoring, customer analytics, AML.
+
+*Source (GfG): What is Big Data?; Types of Big Data (search summary); Difference Between Traditional Data and Big Data; MapReduce Architecture — https://www.geeksforgeeks.org/big-data/what-is-big-data/ ; https://www.geeksforgeeks.org/dbms/types-of-big-data/ ; https://www.geeksforgeeks.org/dbms/difference-between-traditional-data-and-big-data/ ; https://www.geeksforgeeks.org/data-engineering/mapreduce-architecture/. The 80% unstructured figure, Doug Laney note, data-size ladder, word-count trace, Bangladesh examples, YARN and data-warehouse notes are the writer's own (not from GfG).*
 
 ## Cloud Computing Basics (0, 0)
 
@@ -4941,9 +5444,33 @@ Big data goes from many sources to storage, analysis and finally decisions.
 
 ### Definition
 - **Cloud computing** = using servers, storage, databases and software **over the internet**, and paying only for what you use (**pay-as-you-go**).
+- **Simple idea:** you do not build a power plant to get electricity; you plug in and pay the monthly bill. Cloud computing does the same for computers — you "plug in" over the Internet and pay for the computing you use.
+- **GfG:** organizations "access computing resources over the internet on demand" instead of keeping their own physical servers.
+
+#### What problem does it solve? (GfG)
+| Traditional on-premises | Cloud |
+|---|---|
+| Big **upfront capital cost (CapEx)** for hardware | **Operational cost (OpEx)**, pay-as-you-go |
+| Must guess peak usage → buy too much (overprovisioning) | Scale up/down as needed; no waste |
+| Buying and setting up servers takes **weeks or months** | Resources ready in **minutes** |
+
+### Architecture (GfG)
+| Layer | What it is |
+|---|---|
+| **Front end** | User side — browser, app, thin or fat client device |
+| **Back-end platform** | Provider's servers, storage, databases, virtualization, security |
+| **Cloud delivery network** | Internet / intranet / intercloud connecting the two |
 
 ### Five features
 - **On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.**
+
+| Feature (GfG) | Meaning | Example |
+|---|---|---|
+| **On-demand self-service** | Users create and manage resources themselves, no human at the provider | Start a VM from a web console |
+| **Broad network access** | Use from phones, laptops, tablets anywhere | Open Google Drive on any device |
+| **Resource pooling** | Provider's hardware is shared by many customers (multi-tenancy) and given out dynamically | One data centre serves thousands of firms |
+| **Rapid elasticity** | Scale up or down quickly | Extra servers on Eid sale day |
+| **Measured service** | Usage is metered; pay per use | Bill per hour of VM, per GB stored |
 
 ### Service models
 | Model | You get | Example |
@@ -4952,13 +5479,66 @@ Big data goes from many sources to storage, analysis and finally decisions.
 | **PaaS** | Platform to build apps | Heroku, App Engine |
 | **SaaS** | Ready software | **Google Docs**, Gmail, Dropbox |
 
+#### Service models in detail (GfG)
+- **IaaS (Infrastructure as a Service):** virtual servers, storage and networking; you control the OS and apps. Example **Amazon EC2**. Benefits: flexibility, lower hardware cost, scalable.
+- **PaaS (Platform as a Service):** development and deployment platform; the provider manages servers and OS. Example **AWS Elastic Beanstalk** (also Google App Engine, Heroku). Benefits: simpler development, productivity, auto-scaling.
+- **SaaS (Software as a Service):** finished software used in the browser, no installation. Example **Google Docs** (also Gmail, Office 365, Dropbox, Zoom). Benefits: access anywhere, collaboration, automatic updates, cheap licensing.
+- **FaaS (Function as a Service) / serverless:** run a small piece of code only when an event happens; "pay as per you run". Example **AWS Lambda**.
+
+#### Who manages what? (not from GfG)
+| Layer | On-premises | IaaS | PaaS | SaaS |
+|---|---|---|---|---|
+| Application | You | You | You | **Provider** |
+| Data | You | You | You | You (your content) |
+| Runtime / middleware | You | You | **Provider** | Provider |
+| Operating system | You | You | Provider | Provider |
+| Virtualization, servers, storage, network | You | **Provider** | Provider | Provider |
+- **Memory trick:** IaaS = rent the **land and building**; PaaS = rent a **ready kitchen**; SaaS = **order the meal**.
+
 ### Deployment models
 - **Public**, **private**, **hybrid**, **multi-cloud**.
+
+| Model (GfG) | Who uses it | Example / note |
+|---|---|---|
+| **Public cloud** | Anyone; run by a third-party provider | AWS, Azure, GCP |
+| **Private cloud** | **One organisation only**; maximum security/control | A bank's own cloud in its data centre |
+| **Hybrid cloud** | Mix of private + public | Sensitive data private, website on public cloud |
+| **Multi-cloud** | Several public providers at once | AWS + Azure together |
+| Community cloud | Shared by organisations with common needs (not from GfG) | Government agencies |
+
+### Shared responsibility model (GfG)
+- **Provider:** secures the **physical infrastructure and data centres**.
+- **Customer:** manages **access control, encryption, application security** and its own data.
+- **Security best practices (GfG):** data encryption, access control, **multi-factor authentication**.
+
+### Virtualization — the engine of the cloud (GfG)
+- **Virtualization** runs many **virtual machines (VMs)** on one physical server using a **hypervisor** (hypervisor term not from GfG). The cloud is built on it.
+- **Pros:** efficient hardware use, high availability, easy backup and **disaster recovery**, energy saving, quick setup, easy cloud migration.
+- **Cons:** high initial investment, complexity as VMs grow, extra security layers, data on third-party resources, need for skilled staff.
+
+### Leading providers (GfG)
+| Company | Service | Known for |
+|---|---|---|
+| Amazon | **AWS** | Compute (EC2), storage (S3), databases, AI/ML |
+| Microsoft | **Azure** | Hybrid cloud, AI, analytics |
+| Google | **GCP** | AI/ML, big data, Kubernetes |
+| Alibaba | Alibaba Cloud | IaaS, AI, big data |
+| Oracle | Oracle Cloud | Enterprise databases, SaaS |
 
 ### Benefits and risks
 | Benefits | Risks |
 |---|---|
 | Low upfront cost, easy scaling, access anywhere | Security/privacy, internet needed, vendor lock-in |
+| Automatic updates and backup | Downtime/outage of the provider |
+| Collaboration (many people edit one file) | Data stored in another country (legal/compliance issue) |
+| Pay only for use; no idle servers | Hidden costs if usage is not watched |
+(last three rows not from GfG)
+
+### Worked examples (not from GfG)
+1. **Which model?** A student writes a CV in Google Docs → **SaaS**. A developer uploads code and the platform runs it → **PaaS**. A company rents 4 virtual servers and installs its own OS → **IaaS**.
+2. **Elasticity:** an e-commerce site normally needs 2 servers but 10 on Black Friday. On-premises it must buy 10 and leave 8 idle most of the year; on the cloud it rents 8 extra **only for those days**.
+3. **Cost thinking:** buy a server for Tk 5,00,000 (used for 2 months) vs rent a cloud VM at Tk 10,000/month → Tk 20,000 for the campaign (illustrative numbers).
+4. **Bank choice:** core banking data → **private cloud**; public website and marketing → **public cloud** → together a **hybrid** cloud.
 
 ```mermaid
 flowchart TD
@@ -4968,4 +5548,26 @@ flowchart TD
 ```
 Each layer gives less work to the user and more to the provider.
 
-*Source (GfG): Introduction to Cloud Computing — https://www.geeksforgeeks.org/cloud-computing/cloud-computing/ (read earlier in this session)*
+### Common exam traps & quick MCQ facts
+- **SaaS** = Software as a Service (Google Docs, Gmail, Dropbox, Office 365).
+- **PaaS** = Platform as a Service (Google App Engine, Heroku, Elastic Beanstalk).
+- **IaaS** = Infrastructure as a Service (**Amazon EC2**, Azure VMs).
+- **FaaS / serverless** = AWS Lambda.
+- Five NIST-style characteristics: on-demand self-service, broad network access, **resource pooling**, rapid elasticity, measured service.
+- **Rapid elasticity** = scale up/down quickly; **measured service** = pay-per-use.
+- **Private cloud** = one organisation; **hybrid** = private + public; **multi-cloud** = several public providers.
+- Cloud changes **CapEx into OpEx**.
+- Cloud is built on **virtualization**.
+- Biggest cloud risk asked in MCQs: **security/privacy** (and need for Internet).
+- **Dropbox, Google Drive, OneDrive** = cloud storage (SaaS).
+- AWS = **Amazon Web Services**; GCP = **Google Cloud Platform**.
+
+### How to answer the previous questions
+- No previous questions are attached to this topic yet; SaaS/Google Docs/Dropbox items live in the software topics. Likely patterns:
+- **"What is cloud computing? Characteristics"** → definition + the five-feature table.
+- **"Explain IaaS, PaaS, SaaS with examples"** → service-model details + who-manages-what table.
+- **"Deployment models"** → public / private / hybrid / multi-cloud table.
+- **"Advantages and disadvantages of cloud computing"** → benefits/risks table + virtualization pros/cons.
+- **MCQ "Google Docs is an example of?"** → SaaS.
+
+*Source (GfG): Introduction to Cloud Computing; Pros and Cons of Virtualization in Cloud Computing (search summary) — https://www.geeksforgeeks.org/cloud-computing/cloud-computing/ ; https://www.geeksforgeeks.org/cloud-computing/pros-and-cons-of-virtualization-in-cloud-computing/. The who-manages-what table, memory trick, community cloud, hypervisor term, extra risk rows and worked examples are the writer's own (not from GfG).*
