@@ -4160,92 +4160,416 @@ The client first gets a TGT, then a service ticket, then reaches the server.
 
 **Why it may come:** the bank asks "which algorithm is used in email security" and about email encryption; PGP and S/MIME are the standard answers.
 
+### Why email needs extra security
+- Normal email (SMTP) was designed in the early internet days. By default the message travels as **plain text** and can be read or changed by anyone on the path (mail servers, sniffers).
+- SMTP also does not prove **who** sent the mail → spoofing and phishing.
+- **Simple idea:** a normal email is a **postcard** — anyone handling it can read it. PGP/S/MIME turn it into a **sealed, signed envelope**: only the receiver can open it (confidentiality) and the receiver can check the sender's seal (authentication + integrity).
+- Both PGP and S/MIME give **end-to-end** security: the message is protected from the sender's computer to the receiver's computer, not only on one link (unlike TLS between mail servers).
+
 ### Basics
-- **PGP (Pretty Good Privacy):** hybrid system (symmetric + public-key). Gives confidentiality, integrity, authentication. Uses a **web of trust**, **user-managed keys**, and compresses data before encryption.
-- **S/MIME (Secure/Multipurpose Internet Mail Extensions):** secures MIME email using public-key certificates from a **CA**. Supports attachments of many types.
+- **PGP (Pretty Good Privacy):** encryption software (Phil Zimmermann, 1991 — *not from GfG*) giving **confidentiality, integrity and authentication** with a **hybrid** system (symmetric + public-key). Uses a **web of trust**, **user-managed keys**, **compresses data before encryption**, works on Windows, Linux, macOS. Used for emails **and files**. Open standard form: **OpenPGP** / GnuPG *(not from GfG)*.
+- **S/MIME (Secure/Multipurpose Internet Mail Extensions):** a protocol that secures **MIME** email (MIME, 1991, let email carry attachments — images, audio, video, documents). Uses public-key **certificates issued by a CA** (X.509). Gives authentication, integrity, encryption and **non-repudiation**; built into Outlook, Apple Mail, etc.
+
+### PGP services
+| Service | How PGP does it | Algorithms (GfG examples) |
+|---|---|---|
+| **Authentication** (digital signature) | Hash message, encrypt hash with sender's **private** key | SHA-1 + RSA (or DSS) |
+| **Confidentiality** | Encrypt message with a one-time **session key**; encrypt that key with receiver's **public** key | CAST-128, IDEA, 3DES + RSA |
+| **Compression** | Compress after signing, before encryption | ZIP |
+| **Email compatibility** | Convert binary to ASCII text *(not from GfG)* | Radix-64 |
+| **Segmentation** | Split long messages *(not from GfG)* | — |
+
+### How PGP authentication works (GfG)
+**Sender**
+1. Pass the message M through a hash function (**SHA-1**) → hash H(M).
+2. Encrypt H(M) with the **sender's private key** → digital signature.
+3. Attach the signature to the message.
+4. Compress message + signature and send.
+
+**Receiver**
+1. Decompress.
+2. Decrypt the signature with the **sender's public key** → original hash.
+3. Hash the received message with the same function.
+4. Compare: **equal → authentic and unchanged**; different → forged or altered.
+
+### How PGP confidentiality works (GfG)
+**Sender**
+1. Compress the message.
+2. Generate a random **session key Ks**; encrypt the message with Ks using a symmetric cipher (CAST-128 / IDEA / 3DES).
+3. Encrypt Ks with the **receiver's public key** (RSA).
+4. Send encrypted message + encrypted key together.
+
+**Receiver**
+1. Decrypt Ks with **own private key**.
+2. Decrypt the message with Ks.
+3. Decompress to get the original.
 
 ```mermaid
 flowchart LR
-    A[Email] --> B[Hash + sign with private key]
-    B --> C[Encrypt with session key]
-    C --> D[Encrypt session key with receiver public key]
-    D --> E[Send]
+    A["Email"] --> B["Hash + sign with sender private key"]
+    B --> C["Compress"]
+    C --> D["Encrypt with random session key"]
+    D --> E["Encrypt session key with receiver public key"]
+    E --> F["Send"]
 ```
-The message is signed and encrypted, and only the receiver's private key unlocks the session key. (Flow is a common description, not from GfG.)
+The message is signed and encrypted, and only the receiver's private key unlocks the session key. (Single combined flow is a common description, not from GfG.)
+
+- **Why hybrid?** Symmetric encryption is **fast** for long messages; public-key encryption solves **key distribution**. So the big message uses a symmetric key, and only the small session key uses RSA.
+- **Combined (GfG):** PGP applies authentication **and** confidentiality together: sign first, then compress, then encrypt.
+
+### Which key is used where? (exam favourite)
+| Action | Key used |
+|---|---|
+| Sender signs | **Sender's private key** |
+| Receiver verifies signature | **Sender's public key** |
+| Sender encrypts session key | **Receiver's public key** |
+| Receiver decrypts session key | **Receiver's private key** |
+
+### How S/MIME works (GfG)
+1. The user gets a key pair and an **X.509 certificate** from a trusted **CA**.
+2. Sender signs the message with own private key (sender authenticity, non-repudiation).
+3. Message and attachments are encrypted using the **recipient's public key** (in practice via a symmetric content key, like PGP — *not from GfG*).
+4. Encrypted mail travels normally through **SMTP**.
+5. Recipient decrypts with their **private key** and verifies the signature with the sender's certificate.
+- Applications: corporate mail, government classified mail, legal documents, international business, anti-phishing/anti-spoofing.
+
+### Web of trust vs CA (trust models)
+| Web of trust (PGP) | Certificate Authority (S/MIME) |
+|---|---|
+| Users sign each other's public keys | A trusted CA signs the certificate |
+| Decentralised, no central authority | Centralised hierarchy (root CA → intermediate → user) |
+| Free, flexible | Costs money, needs PKI |
+| Hard for non-technical users | Built into email clients, easy in enterprises |
 
 ### PGP vs S/MIME
 | Feature | PGP | S/MIME |
 |---|---|---|
-| Scope | Email and files | Mostly email |
+| Scope | Email and files | Mostly email (with multimedia attachments) |
 | Trust model | Web of trust | Certificate Authority |
-| Key management | User-controlled | Central |
-| Users | Individuals | Organisations |
-| Implementation | Harder | Built into email clients |
+| Key management | User-controlled, manual exchange | Central, issued certificates |
+| Users | Individuals, personal/office | Organisations, enterprises, industry |
+| Implementation | Harder for non-technical users | Built into email clients |
+| Cost | Cheaper | More expensive (certificates, infrastructure) |
+| Designed for | Plain text mainly | Email + multimedia |
+| Encryption / signature / integrity | Yes | Yes |
 
-*Source (GfG): PGP vs S/MIME — https://www.geeksforgeeks.org/computer-networks/difference-between-pgp-and-s-mime/ . The sign-then-encrypt flow diagram is (not from GfG).*
+### Related email-security protocols (for comparison, not from GfG)
+| Protocol | What it protects |
+|---|---|
+| **SMTPS / STARTTLS** | Encrypts the link between mail servers/clients (not end-to-end) |
+| **SPF** | Lists which servers may send mail for a domain |
+| **DKIM** | Domain signs outgoing mail headers/body |
+| **DMARC** | Policy using SPF + DKIM to reject spoofed mail |
+| **PEM** (Privacy Enhanced Mail) | Older email security standard, replaced by S/MIME/PGP |
+
+### Advantages and disadvantages
+- **PGP advantages (GfG):** strong encryption, confidentiality, digital signatures, hybrid cryptography.
+- **PGP disadvantages (GfG):** complex to use, difficult key management, misconfiguration risks, **no anonymity** (sender/receiver still visible).
+- **S/MIME advantages (GfG):** message verification, integrity, **non-repudiation**, encryption, secure multimedia transfer, privacy.
+- **S/MIME disadvantages** *(not from GfG)*: certificates cost money and expire; webmail support is limited; headers (subject line) are not encrypted.
+
+### Common exam traps & quick MCQ facts
+- PGP = **Pretty Good Privacy**; S/MIME = **Secure/Multipurpose Internet Mail Extensions**.
+- PGP is **hybrid** (symmetric + asymmetric).
+- PGP uses **web of trust**; S/MIME uses **CA / X.509 certificates**.
+- PGP **compresses before encryption** (and after signing).
+- Typical PGP algorithms: **RSA**, SHA-1, **IDEA**, CAST-128, 3DES.
+- Session key is **one-time** and random.
+- Signing uses the **sender's private** key; encrypting uses the **receiver's public** key.
+- S/MIME extends **MIME**, which allowed attachments in email.
+- Both provide **end-to-end** protection; TLS on SMTP is only **hop-by-hop**.
+- PGP does **not** give anonymity.
+- "Which algorithm is used in email security?" → **PGP** (or S/MIME; RSA inside).
+
+### How to answer the previous questions
+- **"Which algorithm/protocol is used for email security?" (bank MCQ)** → PGP (S/MIME also correct if PGP is absent); mention it uses RSA + a symmetric cipher.
+- **"How is email encrypted?" (written)** → explain PGP confidentiality steps (session key + receiver's public key) and authentication steps (hash + sender's private key); draw the flow.
+- **"Difference between PGP and S/MIME"** → use the comparison table (trust model, key management, users, cost).
+- **"What services does PGP provide?"** → authentication, confidentiality, compression, email compatibility, segmentation.
+
+*Source (GfG): PGP vs S/MIME — https://www.geeksforgeeks.org/computer-networks/difference-between-pgp-and-s-mime/ ; PGP Authentication and Confidentiality — https://www.geeksforgeeks.org/computer-networks/pgp-authentication-and-confidentiality/ ; What is S/MIME — https://www.geeksforgeeks.org/what-is-s-mime/. The single combined flow diagram, Radix-64/segmentation, SPF/DKIM/DMARC table are (not from GfG).*
 
 ## Penetration Testing & Ethical Hacking Phases (0, 0)
 
 **Why it may come:** white-hat / ethical hacking and SQL-injection tools already appear in MCQs.
 
 ### What is it?
-- **Ethical hacking** = testing systems with the owner's **permission** to find weaknesses before attackers do. **Penetration testing** = a planned attack simulation that proves whether a weakness can really be exploited.
+- **Simple idea:** a bank hires a trusted locksmith to try to break into its own vault — with written permission — so it can fix the weak locks before real robbers come. That is ethical hacking / penetration testing.
+- **Ethical hacking** = testing systems with the owner's **permission** to find weaknesses before attackers do. It "simulates real-world cyberattacks in a controlled and legal environment" (GfG).
+- **Penetration testing (pen test)** = "a practice where a **simulated cyber attack** is conducted on your computer systems to find and fix any weak spots before real attackers can exploit them" (GfG). It proves whether a weakness can really be exploited.
+- **Vulnerability assessment** only **lists** weaknesses (scanning); a pen test goes further and tries to **exploit** them safely.
 
+### Types of hackers (quick recall)
+| Hat | Who | Permission? |
+|---|---|---|
+| **White hat** | Ethical hacker / pen tester | Yes |
+| **Black hat** | Criminal hacker | No |
+| **Grey hat** | Hacks without permission but without bad intent, then reports | No |
+| Script kiddie | Uses ready tools without deep skill | No |
+| Hacktivist | Hacks for a political/social cause | No |
+
+### Five phases of hacking (GfG)
 ```mermaid
 flowchart LR
-    A[Reconnaissance] --> B[Scanning]
-    B --> C[Gaining access]
-    C --> D[Maintaining access]
-    D --> E[Covering tracks]
-    E --> F[Report]
+    A["Reconnaissance"] --> B["Scanning"]
+    B --> C["Gaining access"]
+    C --> D["Maintaining access"]
+    D --> E["Covering tracks"]
+    E --> F["Report"]
 ```
 Five phases of hacking, followed by the report that testers write.
 
-### Five phases
 | Phase | Work | Tools |
 |---|---|---|
-| 1 Reconnaissance (footprinting) | Collect domain, IP, DNS info; passive (Google, WHOIS) or active (ping sweep) | WHOIS, Maltego, theHarvester, Recon-ng |
-| 2 Scanning | Open ports, services, OS, vulnerabilities | Nmap, Nikto, OpenVAS, Nessus |
-| 3 Gaining access | Exploit flaws: SQLi, XSS, password cracking, buffer overflow | Metasploit, SQLmap, Burp Suite, Hydra |
-| 4 Maintaining access | Privilege escalation, lateral movement, persistence | Meterpreter, Mimikatz |
-| 5 Covering tracks | Clear logs, hide files (attackers only; testers usually skip) | Rootkits, Timestomp |
+| 1 Reconnaissance (footprinting) | Collect domain, IP, DNS info; passive (Google, WHOIS, LinkedIn) or active (ping sweep, DNS queries) | WHOIS, Maltego, theHarvester, Recon-ng, Google dorking |
+| 2 Scanning | Open ports, services, OS, software versions, vulnerabilities; port scan, vulnerability scan, network mapping | Nmap, Nikto, OpenVAS, Nessus, Netdiscover |
+| 3 Gaining access | Exploit flaws: SQLi, XSS, password cracking, buffer overflow, outdated software | Metasploit, SQLmap, Burp Suite, Hydra, BeEF |
+| 4 Maintaining access | Privilege escalation, lateral movement, persistence, data exfiltration | Meterpreter, Mimikatz, Empire, PowerSploit |
+| 5 Covering tracks | Clear logs, hide files/processes, change timestamps (attackers only; testers usually skip) | Rootkits, Timestomp, Clearev |
 - After all phases, testers write a **report** with fixes.
-- Difference: ethical hacking is the wide idea; pen testing is one focused test (search summary of GfG's comparison page, not fetched).
+- GfG examples: Nmap shows ports 80 and 443 open with an **outdated Apache** (scanning); SQLmap tests a login form for SQL injection (gaining access); Mimikatz shows whether stored credentials could give full admin control (maintaining access).
 
-*Source (GfG): 5 Phases of hacking — https://www.geeksforgeeks.org/ethical-hacking/5-phases-hacking/ ; search summary only: https://www.geeksforgeeks.org/computer-networks/difference-between-penetration-testing-and-ethical-hacking/*
+#### Passive vs active reconnaissance
+| Passive | Active |
+|---|---|
+| No direct contact with target | Directly touches target systems |
+| Google, social media, WHOIS, job posts | Ping sweep, port scan, DNS queries |
+| Hard to detect | Can be detected by IDS/logs |
+
+### Pen-testing stages (GfG pen-test page — 5 stages)
+1. **Planning and reconnaissance** — agree scope, goals, rules; gather info.
+2. **Scanning** — static (code review) and dynamic (running app) analysis; find ports, services, vulnerabilities.
+3. **Gaining access** — exploit to show what an attacker could do.
+4. **Maintaining access** — check whether access can persist (shows how serious it is).
+5. **Analysis and reporting** — vulnerabilities, impact, evidence, **remediation** advice.
+
+#### PTES — Penetration Testing Execution Standard (7 phases)
+Pre-engagement interactions → Intelligence gathering → Threat modelling → Vulnerability analysis → Exploitation → Post-exploitation → Reporting.
+
+### Types of pen test
+#### By tester's knowledge
+| Type | Tester knows | Simulates | Example |
+|---|---|---|---|
+| **Black box** | Nothing | Outside attacker | Only the company name is given |
+| **Grey box** | Partial (e.g. a normal user login) | Insider with limited rights / attacker after a breach | Tester gets a customer account |
+| **White box** (clear/glass box) | Everything — source code, architecture, credentials | Deep internal review | Full code and network diagram given |
+
+#### By method (GfG)
+- **External** — attacks internet-facing assets (website, mail server, DNS).
+- **Internal** — from inside the LAN; simulates a malicious insider or stolen account.
+- **Blind** — tester gets only the target's name.
+- **Double-blind** — the security team is also **not told**, so their real response is tested.
+- **Targeted** — tester and IT team work together, seeing each step in real time.
+
+#### By target *(common classification, not from GfG)*
+Network, web application, wireless, mobile (Android/iOS), social engineering (phishing tests), physical, cloud.
+
+### Rules of engagement (GfG "critical rules")
+- **Written authorization** before any test — without it, it is a crime (in Bangladesh, the Cyber Security / Digital Security law punishes illegal access — *not from GfG*).
+- Clearly defined **scope** (which IPs, apps, time window).
+- **Do not damage** systems or data; preserve availability.
+- Keep findings **confidential**; report responsibly.
+- Document every step.
+
+### Penetration testing vs ethical hacking (GfG)
+| Aspect | Penetration testing | Ethical hacking |
+|---|---|---|
+| Goal | Find vulnerabilities in a target environment | Find flaws using all attack techniques |
+| Scope | Specific, defined area | Wide, organisation-wide (people, process, technology) |
+| Expertise | Domain-specific | Broad knowledge |
+| Paperwork | Less | More (legal agreements) |
+| Duration | Short, time-boxed | Longer, continuous |
+| Access | Only designated systems | Wide access |
+- In short: ethical hacking is the **wide idea**; pen testing is one **focused, time-limited test** inside it.
+
+### Vulnerability assessment vs penetration testing *(not from GfG)*
+| Vulnerability assessment | Penetration test |
+|---|---|
+| Finds and lists weaknesses | Tries to exploit them |
+| Mostly automated scanners | Manual + automated |
+| Breadth (many issues) | Depth (how far an attacker gets) |
+| Frequent (monthly) | Periodic (yearly, after big changes) |
+
+### Common tools (GfG)
+- **Nmap** — network discovery and port scanning.
+- **Nessus / OpenVAS** — vulnerability scanners.
+- **Wireshark** — packet capture and analysis.
+- **Burp Suite** — web application testing proxy.
+- **Metasploit** — exploitation framework.
+- **SQLmap** — tests for SQL injection.
+- **Hydra** — password-guessing (brute force) tester.
+- **Kali Linux** — OS that bundles these tools *(not from GfG)*.
+
+### Advantages and limits
+- **Advantages (GfG):** finds weaknesses before attackers, validates security controls, helps prioritise risks, reduces breach chance, raises awareness, supports **compliance** (PCI DSS, HIPAA, ISO 27001).
+- **Limits (GfG):** narrow, time-limited scope may miss issues; costs time and skilled people; risk of service disruption if badly planned.
+
+### Common exam traps & quick MCQ facts
+- First phase = **Reconnaissance / footprinting**; last attacker phase = **covering tracks**.
+- Ethical hacker = **white hat**.
+- **Black box** = no knowledge; **white box** = full knowledge; **grey box** = partial.
+- **Double-blind**: even the defenders do not know about the test.
+- Nmap = **port scanner**; Nessus = **vulnerability scanner**; Wireshark = **packet sniffer/analyser**; SQLmap = **SQL injection** tool; Metasploit = **exploitation framework**; Burp Suite = **web app** testing.
+- WHOIS = **passive** reconnaissance.
+- Pen test **needs written permission**; scope must be agreed first.
+- Vulnerability scan finds; pen test **exploits**.
+- PTES has **7** phases; the classic hacking model has **5**.
+
+### How to answer the previous questions
+- **"Who is a white-hat hacker?" (MCQ)** → an ethical hacker who tests with permission.
+- **"Which tool is used for SQL injection testing?" (MCQ)** → SQLmap (Burp Suite for general web testing).
+- **"What is penetration testing? Describe its phases" (written)** → definition, the five phases table with one tool each, then mention the report.
+- **"Black box vs white box testing"** → use the knowledge table.
+- **"Difference between ethical hacking and pen testing / vulnerability assessment"** → use the two comparison tables.
+
+*Source (GfG): 5 Phases of hacking — https://www.geeksforgeeks.org/ethical-hacking/5-phases-hacking/ ; What is penetration testing — https://www.geeksforgeeks.org/penetration-testing/ ; Difference between penetration testing and ethical hacking — https://www.geeksforgeeks.org/computer-networks/difference-between-penetration-testing-and-ethical-hacking/ ; PTES (search summary) — https://www.geeksforgeeks.org/software-engineering/penetration-testing-execution-standard-ptes/*
 
 ## Risk Management & Vulnerability Management (0, 0)
 
 **Why it may come:** "threat, vulnerability and risk" is already a written question; risk assessment is the next logical step.
 
+### Simple idea first
+- Your house has a **broken window** (vulnerability). There are **thieves** in the area (threat). A thief could climb in through that window (**exploit**). The chance that this happens, and how much you would lose, is the **risk**. Fixing the window or installing a grill is a **control**.
+- **Risk management** = finding these risks, measuring them, and deciding what to do about each one, again and again.
+- **Vulnerability management** = the continuous job of finding and fixing technical weaknesses (missing patches, bad settings).
+
 ### Key terms
-- **Threat** (possible harm), **vulnerability** (weakness), **exploit** (tool that abuses it), **risk** (chance × damage).
-- **Risk = Likelihood × Impact.**
+| Term | GfG meaning | Example |
+|---|---|---|
+| **Asset** | Anything of value: data, server, people, reputation | Customer database |
+| **Threat** | Any entity, event or condition able to damage systems | Hacker, malware, flood, insider |
+| **Threat source / agent** | Method or actor that exploits a weakness, on purpose or by accident | Phishing email with a malware link |
+| **Vulnerability** | A weakness in software, hardware, network, OS or process | Unpatched server, default password |
+| **Exploit** | Code, technique or attack method that abuses a vulnerability | Specially crafted request against a known flaw |
+| **Risk** | Probability a threat exploits a vulnerability **and** the harm caused | Data theft from the database |
+| **Impact** | Loss if it happens | Fines, downtime, lost trust |
+| **Likelihood** | Chance it happens | High if internet-facing and well-known flaw |
+| **Control / safeguard** | Measure that reduces risk | Patch, firewall, MFA, backup |
 
-```mermaid
-flowchart LR
-    A[Identify assets] --> B[Assess risk]
-    B --> C[Mitigate with controls]
-    C --> D[Monitor and review]
-```
-Risk work is a loop: find, measure, reduce, and watch again.
+- **Threat types (GfG):** malware (ransomware, trojan, worm, spyware, rootkit); network (DDoS, ARP spoofing, DNS poisoning, sniffing); insider (privilege misuse, data leakage, credential sharing); physical (theft, fire, flood, power failure, sabotage).
 
-### Risk levels
+### Formulas
+- **Risk = Likelihood × Impact** (GfG).
+- **A + T + V = R** — Assets + Threats + Vulnerabilities together make Risk (GfG "Set-1"). No asset, no threat, or no vulnerability → no risk.
+- NIST SP 800-30: risk is "a function of the likelihood of a given threat-source exercising a particular potential vulnerability, and the resulting impact".
+- Quantitative formulas *(standard, not from GfG)*:
+  - **SLE** (Single Loss Expectancy) = Asset Value (AV) × Exposure Factor (EF)
+  - **ALE** (Annual Loss Expectancy) = SLE × ARO (Annualised Rate of Occurrence)
+
+#### Worked example 1 — qualitative score
+Scale 1–5 for likelihood and impact.
+| Risk | Likelihood | Impact | Score = L × I | Level |
+|---|---|---|---|---|
+| Ransomware on file server | 4 | 5 | 20 | Critical |
+| Laptop theft | 3 | 3 | 9 | Medium |
+| Flood in data centre (3rd floor) | 1 | 5 | 5 | Low |
+Treat the highest score first.
+
+#### Worked example 2 — ALE *(not from GfG)*
+- A web server is worth 10,00,000 Tk. A DDoS outage destroys 20% of its value per event → EF = 0.2.
+- SLE = 10,00,000 × 0.2 = **2,00,000 Tk**.
+- Expected 3 attacks per year → ARO = 3. ALE = 2,00,000 × 3 = **6,00,000 Tk/year**.
+- A DDoS protection service costing 2,00,000 Tk/year that cuts ARO to 0.5 gives new ALE = 1,00,000. Saving = 6,00,000 − 1,00,000 − 2,00,000 = **3,00,000 Tk** → worth buying.
+
+### Risk levels (GfG)
 | Level | Sign |
 |---|---|
 | Low | Hard to exploit, small impact |
 | Medium | Needs conditions, moderate impact |
 | High | Easy to exploit, big impact |
-| Critical | Public attack surface, severe impact |
+| Critical | Public attack surface, reliable exploit, severe impact |
 
-### Vulnerability sources
-- **Software:** buffer overflow, SQLi, XSS, RCE. **Configuration:** default passwords, open admin ports. **OS:** missing updates. **Network:** unencrypted protocols, weak Wi-Fi.
+### Vulnerability sources (GfG)
+- **Software:** buffer overflow, SQLi, XSS, RCE. **Configuration:** default passwords, open ports, weak passwords, bad firewall rules. **OS:** missing updates, unsupported OS, insecure services. **Network:** unencrypted protocols, weak Wi-Fi, misconfigured routers.
 - **Exploit types:** remote, local, privilege escalation, web-application, memory corruption.
+- GfG real examples: **unpatched web server** (threat = criminal scanning; vulnerability = known RCE; risk = full server control) and **weak employee password** (threat = brute force; vulnerability = weak password without MFA; risk = access to mail and files).
 
-### Risk management steps (GfG search summary, NIST SP 800-30)
-- **Risk assessment:** evaluate threats and vulnerabilities to estimate loss. **Risk mitigation:** choose least-cost controls that bring risk to an acceptable level. Removing all risk is almost impossible.
+### Risk management process (GfG, six stages)
+```mermaid
+flowchart LR
+    A["Context establishment"] --> B["Risk assessment"]
+    B --> C["Risk mitigation"]
+    C --> D["Risk communication"]
+    D --> E["Monitoring and review"]
+    E --> F["IT evaluation"]
+    F --> B
+```
+Risk work is a loop: find, measure, reduce, and watch again.
 
-*Source (GfG): Threat, vulnerability, risk and exploit — https://www.geeksforgeeks.org/computer-networks/threat-vulnerability-risk-and-exploit/ ; risk-management points are from a search summary only (pages not fetched): https://www.geeksforgeeks.org/risk-management-for-information-security-set-1/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-risk-based-vulnerability-management/*
+1. **Context establishment** — mission, structure, locations, culture; budget, political and technical constraints.
+2. **Risk assessment** — **identification** (assets, threats, vulnerabilities), **estimation** (likelihood, impact), **evaluation** (compare with acceptance level, rank).
+3. **Risk mitigation / treatment** — choose controls.
+4. **Risk communication** — tell management and staff.
+5. **Monitoring and review** — risks change; re-assess.
+6. **IT evaluation and assessment** — test the controls.
+- Removing all risk is almost impossible; the goal is an **acceptable level** at the **least cost**.
+
+### Risk treatment options
+| Option (GfG name) | Meaning | Example |
+|---|---|---|
+| **Risk assumption / acceptance** | Accept the risk, keep running | Low-value test server |
+| **Risk avoidance** | Stop the risky activity | Do not store card numbers at all |
+| **Risk limitation / reduction** | Add controls to reduce likelihood or impact | Patch, MFA, backup |
+| **Risk planning** | Prioritise and plan controls | Security roadmap |
+| **Research and acknowledgement** | Admit the flaw, research fixes | Wait for vendor patch, monitor |
+| **Risk transference** | Move the loss to someone else | Cyber insurance, outsourcing |
+
+### Roles (GfG)
+Senior management, CIO, system/information owners, business managers, **CISO/ISSO**, IT security practitioners, awareness trainers.
+
+### Vulnerability management lifecycle (GfG search summary)
+1. **Prepare and plan** — scope, policy.
+2. **Identify assets and scan** — scanners like Nessus, OpenVAS.
+3. **Prioritise / rank** — use **CVSS** score (0.0–10.0) plus business context.
+4. **Remediate** — patch, reconfigure, or add compensating controls.
+5. **Verify and monitor** continuously — rescan.
+6. **Report and improve**.
+- CVSS bands *(not from GfG)*: 0.1–3.9 Low, 4.0–6.9 Medium, 7.0–8.9 High, 9.0–10.0 Critical. **CVE** = public ID of a known vulnerability (e.g. CVE-2021-44228) *(not from GfG)*.
+
+#### Risk-Based Vulnerability Management (RBVM, GfG)
+- Instead of patching everything by CVSS alone, prioritise by **real-world threat, exploitability, business impact, asset criticality, CVSS and exposure** (internet-facing or not).
+- Steps: objectives → asset recognition → vulnerability scanning → mitigation/remediation.
+- Scoring methods: **CVSS**, **DREAD**, **FAIR** (money value), **OWASP Risk Rating**, **NIST RMF**.
+| Aspect | Traditional VM | RBVM |
+|---|---|---|
+| Focus | Fix all by severity | Fix by business risk |
+| Process | CVSS + fixed schedule | Risk + business impact |
+| Benefit | Broad coverage | Best use of limited resources |
+- RBVM drawbacks: costly tools/people, hard to scale, continuous monitoring, may ignore many small risks that combine.
+
+### Comparisons
+#### Threat vs vulnerability vs risk
+| Threat | Vulnerability | Risk |
+|---|---|---|
+| Something that can cause harm | Weakness that can be used | Chance + damage of harm happening |
+| Often outside our control | Under our control (we can fix) | Managed by reducing T or V or impact |
+| Hacker, flood | Unpatched OS | Data loss from ransomware |
+
+#### Qualitative vs quantitative risk analysis *(not from GfG)*
+| Qualitative | Quantitative |
+|---|---|
+| Uses High/Medium/Low or 1–5 scales | Uses money values (SLE, ALE) |
+| Fast, subjective | Slower, objective, needs data |
+
+### Common exam traps & quick MCQ facts
+- **Risk = Likelihood × Impact** (also Threat × Vulnerability × Impact in some books).
+- A **vulnerability** is a weakness; a **threat** is a possible danger; an **exploit** is the method.
+- A threat without a vulnerability gives **no** risk.
+- Cyber insurance = **risk transfer**; stopping a service = **risk avoidance**.
+- **Residual risk** = risk left after controls *(not from GfG)*.
+- CVSS score range = **0.0 to 10.0**.
+- CVE = Common Vulnerabilities and Exposures; CVSS = Common Vulnerability Scoring System.
+- NIST **SP 800-30** = guide for risk assessment.
+- ALE = SLE × ARO; SLE = AV × EF.
+- Zero-day = vulnerability with **no patch yet**.
+
+### How to answer the previous questions
+- **"Define threat, vulnerability and risk with examples" (written)** → the key-terms table + the house analogy + GfG unpatched-server example; give Risk = Likelihood × Impact.
+- **"What is risk management? Explain its steps"** → six-stage loop and treatment options.
+- **"How would you assess the risk of X?"** → identify asset, threat, vulnerability → score likelihood and impact (example 1) → choose treatment.
+- **"What is vulnerability management / CVSS?"** → lifecycle steps, CVSS 0–10, RBVM idea.
+
+*Source (GfG): Threat, vulnerability, risk and exploit — https://www.geeksforgeeks.org/computer-networks/threat-vulnerability-risk-and-exploit/ ; Risk management for information security Set-1 — https://www.geeksforgeeks.org/risk-management-for-information-security-set-1/ ; Risk-based vulnerability management — https://www.geeksforgeeks.org/what-is-risk-based-vulnerability-management/ ; lifecycle/CVSS from search summary. SLE/ALE, CVSS bands, CVE and residual risk are (not from GfG).*
 
 ## Zero Trust Security Model (0, 0)
 
