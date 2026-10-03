@@ -3196,12 +3196,76 @@ Once the CPU hands over the bus, the DMA controller moves the whole block on its
 
 A processor's **bit-width** (or word length) is how many bits its registers and internal data paths handle at once — 8-bit, 16-bit, 32-bit or 64-bit. It decides both how much data moves in one step and, crucially, how much memory the processor can address.
 
+**Simple idea:** think of the word length as the width of a road inside the CPU. A 64-lane road moves more cars (bits) per trip than an 8-lane road.
+
+**Technical term (GfG):** *"The number of bits that a microprocessor can process at once is referred to as its word length or word size."* Word length is measured in **bits**.
+
 ```
 n-bit register/address bus  ->  2^n directly addressable values
 
 32-bit  ->  2^32 = 4,294,967,296 addresses  =  4 GB max RAM
 64-bit  ->  2^64 = about 18.4 quintillion addresses (practically unlimited)
 ```
+
+### Three different "widths" — do not mix them up
+
+| Width | What it means | Decides |
+|---|---|---|
+| **Word length / data width** | Bits the ALU and registers process in one operation | How big a number is handled in one step |
+| **Data bus width** | Wires that carry data between CPU and memory | Bits moved per memory transfer |
+| **Address bus width (n)** | Wires that carry the memory address | Max memory = **2^n locations** |
+
+The "8-bit / 16-bit" name of a microprocessor normally refers to its **data width (word length)**, not its address bus. For example the 8085 is called 8-bit but has a 16-bit address bus.
+
+### Word length in general
+
+```
+8-bit  : 1 byte  — simple microcontrollers
+16-bit : 2 bytes — early PCs, 8086
+32-bit : 4 bytes — common desktop/embedded standard for decades
+64-bit : 8 bytes — modern desktops, servers, phones
+```
+
+GfG table of processor word sizes:
+
+| Processor type | Capability | History / use |
+|---|---|---|
+| 4-bit | Processes 4 bits; limited speed and memory | Earliest computers, calculators (Intel 4004) |
+| 8-bit | Processes 8 bits; more complex operations | Popular 1970s-1980s; still used in low-power apps |
+| 16-bit | Processes 16 bits; more powerful operations and graphics | Introduced 1980s; home computers, game consoles |
+| 32-bit | Processes 32 bits; better multitasking | Popular since 1990s |
+| 64-bit | Processes 64 bits; best operations and memory management | High-end PCs, servers, phones today |
+
+### Data and address widths of classic microprocessors
+
+| Processor | Word / data bus | Address bus | Max memory (2^n) |
+|---|---|---|---|
+| Intel 4004 | 4-bit | 12-bit (not from GfG) | 4 KB |
+| Intel 8085 (8-bit) | **8-bit**, bidirectional | **16-bit**, unidirectional | 2^16 = **64 KB** |
+| Intel 8086 (16-bit) | **16-bit** | **20-bit** | 2^20 = **1 MB** |
+| Intel 8088 | 16-bit internal, 8-bit external data bus | 20-bit | 1 MB |
+| Intel 80386 (32-bit) | 32-bit | 32-bit | 2^32 = 4 GB |
+| x86-64 (64-bit) | 64-bit | 48-bit used in practice (not from GfG) | 256 TB |
+
+GfG (8085 bus organization): *"The data bus is an 8-bit bidirectional bus"* and *"the address bus is a 16-bit unidirectional bus"*.
+
+#### Worked example 1 — max memory from address lines
+- Address bus = 16 lines → 2^16 = 65,536 locations. Each location holds 1 byte → **64 KB**.
+- Address bus = 20 lines → 2^20 = 1,048,576 bytes → **1 MB**.
+- Address bus = 32 lines → 2^32 bytes = **4 GB**.
+
+#### Worked example 2 — how many lines are needed?
+- To address 256 KB = 2^8 × 2^10 = 2^18 bytes → **18 address lines**.
+- To address 16 MB = 2^4 × 2^20 = 2^24 bytes → **24 address lines**.
+
+#### Instruction size is separate from word size (8085, GfG)
+Because the 8085 data bus is 8-bit, its instructions are measured in **bytes**:
+
+| Type | Layout | Example | Hex code |
+|---|---|---|---|
+| 1-byte | opcode + operand in one byte | `MOV B, A` | 47H |
+| 2-byte | opcode, then 8-bit data | `MVI A, 32H` | 3E, 32 |
+| 3-byte | opcode, then 16-bit address (low byte first) | `LDA 2050H` | 3A, 50, 20 |
 
 ### 32-bit vs 64-bit
 
@@ -3214,27 +3278,136 @@ n-bit register/address bus  ->  2^n directly addressable values
 | Typical era | 1990s–2000s | Standard since mid-2000s |
 | Best for | Older/simple systems | Modern multitasking, large datasets |
 
+GfG adds these rows for the OS comparison:
+
+| Feature (GfG) | 32-bit OS | 64-bit OS |
+|---|---|---|
+| Memory | Max 4 GB RAM (practically about 3.5 GB usable) | Terabytes of RAM (theoretical about 16 exabytes) |
+| Processor | Runs on 32-bit and 64-bit processors | Needs a 64-bit processor |
+| Compatibility | Runs 32-bit and 16-bit apps | Runs 32-bit and 64-bit apps (16-bit legacy apps do not run) |
+| Security | Limited features | Advanced hardware-level protection |
+| Multitasking, gaming, virtualization | Limited | More efficient / better support |
+| Price | Less expensive | More expensive |
+
 - A 64-bit processor with a 32-bit operating system cannot use its full addressing power — the OS must also be 64-bit to unlock RAM above ~4 GB.
 - Doubling the word width does **not** double raw speed by itself; it mainly raises how much data and how much memory can be handled per instruction, which matters most for large numbers, big datasets and heavy multitasking.
 
-### Word length in general
+**Example with numbers:** adding two 64-bit numbers takes **1** ADD on a 64-bit CPU but **2** steps (ADD low halves, then ADC high halves with carry) on a 32-bit CPU (not from GfG).
 
-```
-8-bit  : 1 byte  — simple microcontrollers
-16-bit : 2 bytes — early PCs, 8086
-32-bit : 4 bytes — common desktop/embedded standard for decades
-64-bit : 8 bytes — modern desktops, servers, phones
-```
-Comparing two processors purely by *clock speed* is misleading unless they share the same word-width and architecture — a 2.5 GHz 64-bit chip easily beats an old 3.5 GHz 32-bit one on real work.
+**Advantages of 64-bit (GfG):** smooth multitasking, runs heavy software (modern games, Photoshop, CAD), and multi-core 64-bit chips do more calculations per second.
 
 ```mermaid
 flowchart LR
-    A[32-bit CPU] -->|max| B[4 GB RAM]
-    C[64-bit CPU] -->|max| D[Exabytes of RAM]
+    A["32-bit CPU"] -->|"max"| B["4 GB RAM"]
+    C["64-bit CPU"] -->|"max"| D["Exabytes of RAM"]
 ```
 The width of the address bus, not the clock speed, is what actually sets the ceiling on how much memory a processor can ever use.
 
-*Source (GfG): Difference Between 32-bit and 64-bit Operating Systems — https://www.geeksforgeeks.org/operating-systems/32-bit-vs-64-bit-operating-systems/*
+### Clock speed — what does "2.40 GHz" mean?
+
+GfG: *"Clock speed, also known as clock rate or clock frequency, is a measure of how fast a computer's CPU can execute instructions."*
+
+- 1 MHz = 1,000,000 cycles per second; 1 GHz = 1,000,000,000 cycles per second.
+- **2.40 GHz** = the CPU clock ticks **2.4 billion times per second**.
+- One clock period = 1 / f = 1 / (2.4 × 10^9) ≈ **0.417 ns**.
+- If an average instruction needs 1 cycle, the CPU can finish up to 2.4 billion instructions per second; if CPI = 2, about 1.2 billion.
+
+Historical milestones (GfG): Altair 8800 (Intel 8080) 2 MHz; Pentium (P5) 100 MHz; AMD first to reach 1 GHz (2000); Pentium 4 first to 3 GHz (2002); record overclock 8.794 GHz (AMD FX-8350, 2012).
+
+| High clock speed (GfG) | |
+|---|---|
+| Advantages | More instructions per second, better multitasking, faster task completion |
+| Disadvantages | More power and heat, higher cost, and it is **only one factor** (cores and architecture also matter) |
+
+Beyond a point you hit a **performance plateau**. **Overclocking** (running above rated speed) and **overvolting** risk heat, instability and crashes.
+
+Comparing two processors purely by *clock speed* is misleading unless they share the same word-width and architecture — a 2.5 GHz 64-bit chip easily beats an old 3.5 GHz 32-bit one on real work.
+
+### Factors that affect the speed of a CPU
+
+GfG performance formula:
+```
+Execution time = Instruction Count x CPI x Clock cycle time
+               = (Instruction Count x CPI) / Clock rate
+Performance    = 1 / Execution time
+```
+- **Instruction Count (IC)** — number of instructions run (depends on ISA and compiler).
+- **CPI** — average clock cycles per instruction (depends on hardware design; cache misses raise it).
+- **Clock rate** — cycles per second (GHz).
+
+| Factor | Why it matters |
+|---|---|
+| **Clock speed (GHz)** | More cycles per second |
+| **Number of cores** | Several "mini-CPUs" work on different tasks at once (like several chefs in a kitchen) |
+| **Cache size and levels (L1/L2/L3)** | Data close to the CPU, fewer slow RAM trips, lower CPI |
+| **Word length / bus width** | More bits per operation and per transfer |
+| **Address bus / RAM size** | More memory, less swapping to disk |
+| **Architecture / CPI** | Pipelining, superscalar, better instruction design |
+| **Hyper-Threading** | One core runs two threads |
+| **Turbo Boost** | Raises clock temporarily when needed |
+| **Front-side / system bus speed** | Speed of CPU-memory communication |
+| **Heat / cooling** | Hot CPUs throttle (slow down) (not from GfG) |
+| **Storage (SSD vs HDD), software, OS** | GfG lists storage and software optimization as performance factors |
+
+Ways to improve (GfG): decrease CPI (better hardware), decrease clock time (pipelining, shorter propagation delays), decrease instruction count (better ISA/compiler).
+
+#### Worked example 3 — performance comparison
+Machine A runs a program in 100 s, machine B in 125 s. Performance A / Performance B = 125 / 100 = **1.25** → A is 1.25 times faster (GfG).
+
+#### Worked example 4 — execution time
+IC = 2 × 10^9, CPI = 1.5, clock = 3 GHz. Time = (2 × 10^9 × 1.5) / (3 × 10^9) = **1 second**.
+
+### Intel Core i3 vs i5 vs i7 (GfG, typical desktop chips of that generation)
+
+| Feature | Core i3 | Core i5 | Core i7 |
+|---|---|---|---|
+| Cores | 2 | 4 | 4 |
+| Clock range | 3.4 - 4.2 GHz | 2.4 - 3.8 GHz | 2.9 - 4.2 GHz |
+| Turbo Boost | No | Yes | Yes |
+| Cache | 3-4 MB | 4-6 MB | 8 MB |
+| Hyper-Threading | Yes | No | Yes |
+| Threads | 4 | 4 | **8** |
+| Target user | Basic office, browsing | Mainstream, gaming | Power users, editing, heavy multitasking |
+
+- **Hyper-Threading** makes the OS see each physical core as two logical cores: a dual-core i3 shows 4 cores, a quad-core i7 shows 8.
+- **Turbo Boost** raises clock speed only when needed, so the chip uses less power and heat the rest of the time.
+- Exact numbers change every generation; newer i5 chips may have 6+ cores (not from GfG). In the exam, write the trend: i3 < i5 < i7 in cores, cache and performance.
+
+### Why prefer SSD instead of HDD? (short, see the Secondary Storage topic) (not from GfG)
+
+| Point | SSD | HDD |
+|---|---|---|
+| Technology | Flash memory, no moving parts | Spinning magnetic platters + moving head |
+| Speed | Much faster boot and file access | Slower (seek time + rotational delay) |
+| Durability | Shock resistant | Fragile moving parts |
+| Noise / power / heat | Silent, low power | Noisy, more power |
+| Cost per GB | Higher | Lower |
+
+### Common exam traps & quick MCQ facts
+- Word length is measured in **bits**.
+- Word length = bits processed at once; it is **not** the address bus width.
+- 8085: 8-bit data bus, 16-bit address bus → 64 KB.
+- 8086: 16-bit data bus, 20-bit address bus → 1 MB.
+- 8088: 8-bit **external** data bus, 16-bit internal.
+- 32-bit max RAM = 4 GB (2^32 bytes); usable about 3.5 GB on a 32-bit OS (GfG).
+- 64-bit theoretical limit about 16 exabytes (2^64 bytes).
+- A 64-bit CPU can run a 32-bit OS, but a 32-bit CPU cannot run a 64-bit OS.
+- 16-bit legacy programs do not run on a 64-bit OS.
+- 1 GHz = 10^9 cycles/second; 2.4 GHz → period ≈ 0.417 ns.
+- Higher GHz does not always mean faster — cores, cache, CPI also matter.
+- i5 (that generation) has no Hyper-Threading; i3 has no Turbo Boost.
+- Max memory = 2^(address lines) × (bytes per location).
+
+### How to answer the previous questions
+- **"The word length of a computer is measured in-"** → **bits** (the number of bits the CPU processes at once).
+- **"Discuss the factors that affect the speed of a CPU"** → write the formula Execution time = IC × CPI / clock rate, then list clock speed, cores, cache, word length/bus width, RAM, architecture (pipelining), Hyper-Threading/Turbo Boost, cooling, storage.
+- **"Difference between 32-bit and 64-bit microprocessor with example"** → give the 32-bit vs 64-bit table (4 GB vs exabytes, register width, software support); examples: Intel 80386 / Pentium (32-bit), Intel Core i-series / AMD Ryzen (64-bit).
+- **"Meaning of 2.40 GHz"** → the clock ticks 2.4 × 10^9 times per second; period ≈ 0.417 ns; it shows speed but is only one factor.
+- **"Differentiate Core i3, i5, i7"** → use the i3/i5/i7 table: cores, Turbo Boost, cache, Hyper-Threading, threads, target user.
+- **"Why prefer SSD instead of HD"** → no moving parts, faster access/boot, durable, silent, low power; only drawback is cost per GB.
+- **"8-bit and 16-bit microprocessor data and address widths"** → 8-bit (8085): data 8-bit, address 16-bit (64 KB); 16-bit (8086): data 16-bit, address 20-bit (1 MB).
+
+*Source (GfG): Difference Between 32-bit and 64-bit Operating Systems — https://www.geeksforgeeks.org/operating-systems/32-bit-vs-64-bit-operating-systems/ ; Clock Speed — https://www.geeksforgeeks.org/computer-organization-architecture/clock-speed/ ; Comparing Intel i3, i5 and i7 — https://www.geeksforgeeks.org/techtips/comparing-intel-i3-i5-i7-processors/ ; Instruction Word Size in Microprocessor — https://www.geeksforgeeks.org/computer-organization-architecture/instruction-word-size-in-microprocessor/ ; Performance of Computer — https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-performance-of-computer/*
 
 **Previous MCQ questions:**
 - **The word length of a computer is measured in-** *[Bangladesh Bank Assistant Director (IT) 2016 compact it 241 (ET: N/A)]*
@@ -3248,16 +3421,28 @@ The width of the address bus, not the clock speed, is what actually sets the cei
 
 A **GPU (Graphics Processing Unit)** is a processor built for doing *many* simple calculations **in parallel**, unlike a CPU, which is built to do a *few* complex calculations **in sequence**, very fast.
 
-### CPU vs GPU, architecturally
+- **Full form:** GPU = **Graphics Processing Unit**.
+- **Simple definition (GfG):** *"A GPU is a processor designed to perform many calculations at the same time,"* mainly for graphics rendering and large-scale data processing.
+- **Why it exists:** a screen of 1920 × 1080 has about 2 million pixels, and a game redraws them 60+ times per second. Each pixel needs almost the same small calculation. Doing these one by one on a CPU is too slow, so a separate chip with thousands of tiny cores does them all at once.
+- **Real-life analogy:** a CPU is a small team of expert engineers; a GPU is a stadium full of students each solving one easy sum at the same moment.
 
-| Point | CPU | GPU |
-|---|---|---|
-| Core count | Few (4–64), powerful | Thousands, simple |
-| Design goal | Low latency for one task | High throughput for many tasks |
-| Execution | Mostly sequential | Massively parallel (SIMD) |
-| Control logic | Complex (branching, scheduling) | Simple, repeated across cores |
-| Cache | Large (L1/L2/L3) | Small per core; relies on huge memory bandwidth |
-| Best at | General logic, OS tasks, branching code | Graphics, matrix/vector math, AI training |
+### Function of a GPU (what it does)
+
+GfG: a GPU *"accelerates rendering of images, videos, and animations by handling many calculations in parallel."*
+
+1. **2D / 3D graphics rendering** — turns 3D models into the pixels you see (games, films, CAD).
+2. **Video decoding / encoding** — plays and compresses HD/4K video smoothly.
+3. **Colour processing** — supports formats like YUV for better image quality.
+4. **Frees the CPU** — the CPU hands heavy graphics and maths to the GPU and keeps managing the system.
+5. **General-purpose computing (GPGPU)** — AI/ML training, scientific simulation, data science, crypto mining, medical imaging (MRI), VR/AR.
+
+### How a GPU works — step by step
+
+1. The CPU runs the program and sends drawing commands / data to the GPU (through PCIe).
+2. Data (vertices, textures) is copied into the GPU's own fast memory, **VRAM (Video RAM)**.
+3. The GPU issues **one instruction** to thousands of cores at once — the **SIMD** model (Single Instruction, Multiple Data). NVIDIA calls these cores **CUDA cores**, AMD calls them **stream processors**.
+4. Each core works on a different pixel / vertex / matrix element at the same time.
+5. Results are written to a frame buffer in VRAM and sent to the monitor (or, for AI, copied back to main memory).
 
 ```
 CPU : a few expert workers, each able to do any complicated job alone
@@ -3269,18 +3454,104 @@ GPU : thousands of simple workers, all doing the SAME simple job on
 - This is exactly why GPUs suit **graphics rendering** (millions of similar pixel calculations), **scientific computing**, and modern **AI/machine learning** (matrix multiplication is the core operation, and it parallelises perfectly).
 - A GPU is a poor fit for running an operating system or general branching code, which is why a computer still needs a CPU as its "brain" even with a powerful GPU installed.
 
+### Main components of a graphics card (GfG)
+
+| Component | Job |
+|---|---|
+| **GPU die** | The chip holding all compute units (cores) |
+| **VRAM** | High-speed dedicated memory for textures, frame buffer (e.g. GDDR6) |
+| **Cooling system** | Fans / heat sink to remove heat |
+| **Power regulation & interfaces** | Power delivery, PCIe slot connector, HDMI / DisplayPort outputs |
+
+GfG memory guide: about **4 GB VRAM** for basic tasks, **8 GB or more** for video editing and 3D modeling. A card is typically 230-360 mm long.
+
+### Types of GPU
+
+| Type | Description | Example / use |
+|---|---|---|
+| **Integrated GPU** | Built into the CPU chip / motherboard, shares system RAM; cannot be upgraded easily | Most laptops, Intel UHD / Iris graphics |
+| **Discrete (dedicated) GPU** | Separate graphics card in a PCIe slot with its own VRAM; far better performance | NVIDIA GeForce/RTX, AMD Radeon — gaming, video editing, 3D |
+| **APU** (GfG) | CPU + GPU on one chip; budget friendly but limited GPU power | AMD Ryzen with Radeon graphics |
+| Mobile / embedded GPU | Low-power GPU inside phone SoCs | ARM Mali, Qualcomm Adreno (not from GfG) |
+| Cloud / data-centre GPU | GPUs rented over the cloud for AI training | NVIDIA A100/H100 (not from GfG) |
+
+### CPU vs GPU, architecturally
+
+| Point | CPU | GPU |
+|---|---|---|
+| Full form | Central Processing Unit | Graphics Processing Unit |
+| Core count | Few (4–64), powerful | Hundreds to thousands, simple |
+| Design goal | **Latency-oriented** — finish one task fast | **Throughput-oriented** — finish many tasks per second |
+| Execution | Mostly sequential (serial) | Massively parallel (SIMD) |
+| Control logic | Complex (branching, scheduling) | Simple, repeated across cores |
+| Cache | Large (L1/L2/L3) | Small per core; relies on huge memory bandwidth |
+| Memory | System RAM | Own VRAM (dedicated GPU) |
+| Power use | Lower | Higher under heavy load |
+| Role (GfG) | "Host" — the brain, runs OS | "Device" — co-processor |
+| Best at | General logic, OS tasks, branching code | Graphics, matrix/vector math, AI training |
+
+**Advantages / disadvantages (GfG):**
+
+| | Advantages | Disadvantages |
+|---|---|---|
+| CPU | Versatile (runs OS and all apps), strong sequential processing, multitasking with cores/threads | Limited parallel processing, lower throughput on AI/graphics |
+| GPU | Massive parallel processing, high throughput, best for AI, image processing, science | Not suitable for general tasks or running an OS, high power use |
+
+**How they work together (GfG):** *"the CPU manages overall tasks, while the GPU handles heavy graphics and calculations, making the computer run faster and more efficiently."*
+
 ```mermaid
-flowchart TD
-    subgraph CPU
-    C1[Core] --- C2[Core] --- C3[Core] --- C4[Core]
-    end
-    subgraph GPU
-    G[1000s of small cores in parallel]
-    end
+flowchart LR
+    C["CPU: few powerful cores"] -->|"sends commands and data via PCIe"| G["GPU: thousands of small cores"]
+    G -->|"reads and writes"| V["VRAM"]
+    G -->|"frame buffer output"| M["Monitor"]
+    G -->|"results for AI or science"| C
 ```
 Few strong workers versus a huge crowd of simple ones — the right choice depends entirely on whether the job is sequential logic or massively repeatable math.
 
-*Source (GfG): CPU vs GPU — https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-cpu-and-gpu/*
+#### Worked example — why parallel wins
+A 1920 × 1080 frame has 2,073,600 pixels. Suppose each pixel needs 100 simple operations.
+- Total = 2,073,600 × 100 ≈ **2.07 × 10^8 operations per frame**.
+- A 4-core CPU: each core does about 5.2 × 10^7 operations per frame.
+- A GPU with 2,048 cores: each core does only about 1.0 × 10^5 operations per frame — roughly **500 times less work per core**, so 60 frames per second becomes easy. (illustration, not from GfG)
+
+### CPU vs GPU vs APU vs NPU (GfG)
+
+| Processor | Full form | Main job | Typical use |
+|---|---|---|---|
+| CPU | Central Processing Unit | General computation | OS, applications, multitasking |
+| GPU | Graphics Processing Unit | Parallel processing | Gaming, rendering, AI acceleration |
+| APU | Accelerated Processing Unit | CPU + GPU on one chip | Budget systems |
+| NPU | Neural Processing Unit | AI acceleration (matrix multiply, low power) | Voice assistants, face recognition, phones |
+
+Trend (GfG): unified chips like **Apple M-series** combine CPU, GPU and NPU on one die.
+
+### GPU programming frameworks
+- **CUDA** — NVIDIA's platform for GPU programming.
+- **OpenCL** — open standard that works on many vendors' GPUs.
+- Graphics APIs (not from GfG): OpenGL, DirectX, Vulkan.
+- **Ray tracing** (GfG) — real-time photorealistic lighting in modern GPUs.
+
+### Common exam traps & quick MCQ facts
+- GPU = **Graphics Processing Unit** (not "General Processing Unit").
+- VRAM = **Video RAM**, the GPU's dedicated memory.
+- GPU follows **SIMD** (Flynn's taxonomy).
+- CPU is latency-oriented; GPU is throughput-oriented.
+- GPU has thousands of cores; CPU has about 4-64.
+- GPU cache is smaller than CPU cache, but its memory bandwidth is much higher.
+- NVIDIA cores = CUDA cores; AMD cores = stream processors.
+- Integrated GPU shares system RAM; discrete GPU has its own VRAM.
+- APU = CPU + GPU on one chip (AMD term).
+- NPU = Neural Processing Unit, for AI.
+- A GPU cannot replace the CPU — it cannot run the OS efficiently.
+- Graphics cards connect through the **PCIe** slot (older: AGP).
+- AI training uses GPUs because matrix multiplication parallelises perfectly.
+
+### How to answer the previous questions
+- **"GPU stands for ____"** → **Graphics Processing Unit**.
+- **"What is the function of GPU?"** → define GPU, then list functions: rendering 2D/3D graphics and video, offloading the CPU, parallel computing for AI/ML, scientific simulation, data science; mention VRAM and SIMD.
+- **"Compare and contrast between CPU and GPU"** → write similarities (both are processors with cores, ALUs, memory) and then the CPU vs GPU table (cores, latency vs throughput, serial vs parallel, control logic, cache, power, use cases); end with "they work together: CPU as host, GPU as co-processor".
+
+*Source (GfG): CPU vs GPU — https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-cpu-and-gpu/ ; What is a Graphics Processing Unit (GPU)? — https://www.geeksforgeeks.org/what-is-a-graphics-processing-unit/ ; APU vs CPU vs GPU vs NPU — https://www.geeksforgeeks.org/techtips/apu-cpu-gpu-npu-differences/*
 
 **Previous Written questions:**
 - **b) Compare and contrast between CPU and GPU.** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1342 (ET: N/A)]*
@@ -3290,6 +3561,10 @@ Few strong workers versus a huge crowd of simple ones — the right choice depen
 ## 8086/8088 Architecture (1, 2)
 
 The **Intel 8086** is a 16-bit microprocessor from the late 1970s, the founder of the entire x86 processor family that desktop and laptop CPUs still descend from today.
+
+- **Simple definition:** a 16-bit chip — its registers, ALU and data bus are 16 bits wide.
+- **Technical facts (GfG):** **CISC** design, 40-pin DIP package, 20-bit address bus (1 MB), 16-bit data bus, segmented memory, two internal units (BIU + EU) working in parallel (early pipelining), clock 5-10 MHz, about 29,000 transistors.
+- **Why it matters:** every modern Intel/AMD PC CPU still understands 8086 instructions (backward compatibility of x86).
 
 ```
 Data bus    : 16 bits
@@ -3317,6 +3592,79 @@ Holds a 6-byte prefetch queue  (never touches memory directly itself)
 ```
 The BIU keeps fetching upcoming instructions into its 6-byte queue *while* the EU is still executing the current one — an early, simple form of **pipelining** that speeds the 8086 up compared to earlier, purely sequential designs like the 8085.
 
+#### Parts of the BIU (GfG)
+| Part | Size | Job |
+|---|---|---|
+| **CS** — Code Segment | 16-bit | Base address of the program code |
+| **DS** — Data Segment | 16-bit | Base address of data |
+| **SS** — Stack Segment | 16-bit | Base address of the stack |
+| **ES** — Extra Segment | 16-bit | Extra data segment (string destination) |
+| **IP** — Instruction Pointer | 16-bit | Offset of the next instruction inside CS |
+| Address adder (Σ) | — | Builds the 20-bit physical address |
+| **6-byte prefetch queue** | 6 bytes, FIFO | Holds upcoming instruction bytes; **flushed on a jump/branch**; BIU refills when at least 2 bytes are free |
+
+#### Parts of the EU (GfG)
+| Part | Job |
+|---|---|
+| **AX (AH/AL)** — Accumulator | Multiply, divide, I/O, string operations |
+| **BX (BH/BL)** — Base | Holds offset addresses (indirect addressing) |
+| **CX (CH/CL)** — Count | Loop counter, shift/rotate count, string count |
+| **DX (DH/DL)** — Data | With AX holds 32-bit result of MUL/DIV; I/O port address |
+| **SP** — Stack Pointer | Top of the stack (offset in SS) |
+| **BP** — Base Pointer | Offset inside the stack segment |
+| **SI** — Source Index | Source offset (DS) in string operations |
+| **DI** — Destination Index | Destination offset (ES) in string operations |
+| **16-bit ALU** | 8-bit and 16-bit arithmetic/logic |
+| Instruction decoder + control circuit | Takes opcodes from the queue, decodes them, sends control signals |
+| **Flag register** | 16-bit, 9 flags used |
+
+**Register count:** 4 general-purpose (each splittable into two 8-bit halves → 8 eight-bit registers), 4 pointer/index (SP, BP, SI, DI), 4 segment, IP, FLAGS = **14 registers, all 16-bit**.
+
+#### Worked examples — physical address
+1. CS = 4321H, IP = 1000H → 43210H + 1000H = **44210H** (GfG).
+2. DS = 2000H, offset = 0050H → 20000H + 0050H = **20050H**.
+3. SS = 3000H, SP = FFFEH → 30000H + FFFEH = **3FFFEH**.
+4. Range of a segment: base 1000H → 10000H to 1FFFFH (64 KB).
+
+Memory segmentation (GfG): 1 MB is seen as sixteen 64 KB blocks; the 8086 uses **4 active segments** at one time. Segments can overlap.
+
+### How the 8086 executes an instruction (GfG)
+1. BIU computes the physical address from CS and IP.
+2. Instruction bytes are fetched into the prefetch queue.
+3. EU takes the opcode from the queue and decodes it.
+4. Control circuit sends signals; operands go from registers to the ALU.
+5. ALU executes; the flag register is updated.
+6. **At the same time**, the BIU keeps fetching the next instructions (pipelining).
+
+### Flag register of the 8086 (9 flags)
+
+GfG: a 16-bit register that *"contains information about the state of the processor after executing an instruction."* Only 9 of 16 bits are used.
+
+```
+Bit : 15 14 13 12 11 10  9  8  7  6  5  4  3  2  1  0
+Flag:  -  -  -  - OF DF IF TF SF ZF  - AF  - PF  - CF
+```
+(bit positions: not from GfG)
+
+| Type | Flag | Set (1) when |
+|---|---|---|
+| Status | **CF** Carry | Carry/borrow out of the MSB |
+| Status | **PF** Parity | Result's low byte has an even number of 1s |
+| Status | **AF** Auxiliary carry | Carry from bit 3 to bit 4 (used for BCD) |
+| Status | **ZF** Zero | Result is zero |
+| Status | **SF** Sign | MSB of result is 1 (negative) |
+| Status | **OF** Overflow | Signed result too large for the bits available |
+| Control | **TF** Trap | Single-step mode for debugging (interrupt after each instruction) |
+| Control | **IF** Interrupt | Maskable interrupts (INTR) are recognised |
+| Control | **DF** Direction | String operations go from high to low address (DF = 0 → low to high) |
+
+**Overflow example (GfG):** `MOV AL, 50H` (0101 0000), `MOV BL, 32H` (0011 0010), `ADD AL, BL` → 1000 0010. Positive + positive gave a negative → **OF = 1**. Also SF = 1, ZF = 0, CF = 0.
+
+### Two operating modes
+| Minimum mode (MN/MX = 1) | Maximum mode (MN/MX = 0) |
+|---|---|
+| Single-processor system; 8086 generates control signals itself | Multiprocessor system (e.g. with 8087 coprocessor); bus controller **8288** generates control signals |
+
 ### 8085 vs 8086
 
 | Point | 8085 (8-bit) | 8086 (16-bit) |
@@ -3328,18 +3676,72 @@ The BIU keeps fetching upcoming instructions into its 6-byte queue *while* the E
 | Instruction queue | None | 6 bytes (pipelining) |
 | Segmentation | No | Yes (4 segment registers) |
 | Instruction set | 74 instructions | 117 instructions |
+| Clock (GfG) | 3.2 MHz | 5-10 MHz |
+| Flags (GfG) | 5 | 9 |
+| Addressing modes (GfG) | 5 | 11 |
+| Transistors (GfG) | about 6,500 | about 29,000 |
+| MUL / DIV instructions | No | Yes |
+| Register design | Accumulator based | General-purpose register based |
+| Modes | Single | Minimum and maximum |
+| I/O port address | 8-bit (256 ports) | 16-bit (65,536 ports) |
+
+### 8086 vs 8088
 
 The **8088** is internally identical to the 8086 but has only an 8-bit *external* data bus, which let IBM build the original PC with cheaper 8-bit support chips while still running the same 8086 software.
 
+| Aspect (GfG) | 8086 | 8088 |
+|---|---|---|
+| Year | 1978 | 1979 |
+| External data bus | 16-bit | 8-bit |
+| Internal registers / ALU | 16-bit | 16-bit (same) |
+| Prefetch queue | **6 bytes** | **4 bytes** |
+| Memory access | 16 bits per cycle | 8 bits per cycle (16-bit data takes 2 cycles) |
+| Address bus | 20-bit (1 MB) | 20-bit (1 MB) |
+| Pins | 40 | 40 |
+| Speed | Faster | Slightly slower |
+| Cost | Higher | Lower (works with cheap 8-bit peripherals) |
+| Memory/IO pin | M/IO (high = memory) (not from GfG) | IO/M (high = I/O) (not from GfG) |
+| Pin 34 | BHE (Bus High Enable) (not from GfG) | SS0 (not from GfG) |
+| Famous use | — | Original IBM PC |
+
 ```mermaid
 flowchart LR
-    BIU[Bus Interface Unit] -->|prefetch queue| EU[Execution Unit]
-    BIU -->|address/data| MEM[Memory]
-    EU -->|requests access| BIU
+    BIU["Bus Interface Unit"] -->|"prefetch queue"| EU["Execution Unit"]
+    BIU -->|"address and data"| MEM["Memory"]
+    EU -->|"requests access"| BIU
 ```
 The BIU works ahead of the EU, so fetching the next instruction overlaps with executing the current one instead of waiting for it to finish.
 
-*Source (GfG): Architecture of 8086, Differences between 8085 and 8086 microprocessor — https://www.geeksforgeeks.org/computer-organization-architecture/architecture-of-8086/, https://www.geeksforgeeks.org/computer-organization-architecture/differences-8085-8086-microprocessor/*
+### Advantages and disadvantages (GfG)
+| Advantages | Disadvantages |
+|---|---|
+| Rich instruction set (incl. MUL/DIV, strings) | Assembly programming is complex |
+| Segmentation reaches 1 MB with 16-bit registers | Segmented memory is hard to manage |
+| BIU + EU overlap (pipelining) | Limited to 1 MB |
+| Many registers | No built-in floating point (needs 8087) or virtual memory |
+| Backward compatible with 8-bit software | Slow compared to modern CPUs |
+
+### Common exam traps & quick MCQ facts
+- 8086 registers are **16-bit**; AX/BX/CX/DX split into 8-bit halves.
+- 8086 address bus = 20 bits → 1 MB; data bus = 16 bits.
+- Physical address = segment × 10H + offset (shift segment left by 4 bits).
+- Two units: **BIU** and **EU**.
+- Prefetch queue: 8086 = 6 bytes, 8088 = 4 bytes.
+- 8086 has **9 flags**: 6 status (CF, PF, AF, ZF, SF, OF) + 3 control (TF, IF, DF).
+- 8085 has 5 flags (S, Z, AC, P, CY).
+- 8086 has 117 instructions (GfG count) and 11 addressing modes (GfG).
+- Max segment size = 64 KB.
+- Trap flag → single stepping; Direction flag → string direction.
+- 8086 is CISC, 40 pins, 5-10 MHz.
+- Coprocessor for floating point: **8087**.
+
+### How to answer the previous questions
+- **"Intel 8086 মাইক্রোপ্রসেসর কত বিট রেজিস্টার থাকে?"** → **16-bit** registers (14 registers, all 16-bit; general-purpose ones split into 8-bit halves).
+- **"Name 2 parts from an 8086 diagram"** → **Bus Interface Unit (BIU)** and **Execution Unit (EU)**; you may also name the segment registers, 6-byte queue, ALU, flag register.
+- **"Difference between 8086 and 8088"** → use the 8086 vs 8088 table: external data bus 16 vs 8, queue 6 vs 4 bytes, memory access per cycle, speed, cost, M/IO vs IO/M.
+- **"Mention the flags of 8086"** → draw the flag-register bit layout and list the 6 status + 3 control flags with one line each.
+
+*Source (GfG): Architecture of 8086, Differences between 8085 and 8086 microprocessor — https://www.geeksforgeeks.org/computer-organization-architecture/architecture-of-8086/, https://www.geeksforgeeks.org/computer-organization-architecture/differences-8085-8086-microprocessor/ ; Differences between 8086 and 8088 — https://www.geeksforgeeks.org/differences-8086-8088-microprocessors/ ; Flag register of 8086 — https://www.geeksforgeeks.org/computer-organization-architecture/flag-register-8086-microprocessor/*
 
 **Previous MCQ questions:**
 - **Intel 8086 মাইক্রোপ্রসেসর কত বিট রেজিস্টার থাকে?** *[BPSC Assistant Network Engineer 2019 compact it 194 (ET: N/A)]*
