@@ -7151,31 +7151,54 @@ Two LANs in different cities are joined by routers over a WAN link.
 ## PCM & Sampling (4, 7)
 
 ### Analog to digital conversion
-**PCM (Pulse Code Modulation)** is the most common way to turn an **analog signal into digital data**. It uses 4, 8 or 16 bits per sample and needs an encoder and a decoder at the two ends (a **codec**). It has three stages.
+**PCM (Pulse Code Modulation)** is the most common way to turn an **analog signal into digital data**. It uses 4, 8 or 16 bits per sample and needs an encoder and a decoder at the two ends (a **codec**).
+
+**Why we need it:** analog signals (voice, music, temperature) are continuous. Computers, VoIP, digital PBX and the Internet work only with bits. ADC (analog-to-digital converter) is the bridge. Real-life analogy: a video is just many still photos per second; PCM is "many measurements per second, each written as a number".
+
+**Pre-processing:** a **low-pass filter** first removes very high frequencies so that aliasing does not happen. Then PCM has three stages.
 
 **1. Sampling** – measure the signal at regular time intervals.
-- *Ideal sampling:* instantaneous pulses (theory only). *Natural sampling:* pulses of finite width. *Flat-top sampling:* the top of each pulse is kept constant (most common).
+- *Ideal sampling:* instantaneous pulses (theory only). *Natural sampling:* pulses of finite width. *Flat-top sampling:* the top of each pulse is kept constant (most common, used in practice).
 - **Nyquist theorem:** the sampling rate must be **at least twice the highest frequency** of the signal: `fs ≥ 2 × fm`. The minimum rate is the **Nyquist rate**; the time between samples at that rate is the **Nyquist interval** (`1 / fs`).
-- Example: CD audio has frequencies up to 20 kHz, so it must be sampled at at least **40,000 Hz**. Voice up to 4 kHz needs **8,000 samples/s**. A bandpass signal of bandwidth B needs at least 2B.
-- **Aliasing:** if you sample too slowly, high frequencies appear as false low frequencies (noise, distortion, data loss). Prevent it with an **anti-aliasing low-pass filter**.
+- Example: CD audio has frequencies up to 20 kHz, so it must be sampled at at least **40,000 Hz**. Voice up to 4 kHz needs **8,000 samples/s**.
+- **Low-pass signal:** Nyquist rate = 2 × highest frequency. For a **bandpass signal** the rule needs both the lowest and highest frequency; if only the bandwidth is known, the minimum rate **cannot be found** (Forouzan).
+- **Aliasing:** if you sample too slowly, high frequencies appear as false low frequencies (noise, distortion, data loss). Prevent it with an **anti-aliasing low-pass filter** and by sampling fast enough.
 
-**2. Quantization** – round each sample to one of a fixed set of levels. The amplitude range (Vmax to Vmin) is split into `L` zones of height `d = (Vmax − Vmin) / L`. Rounding causes **quantization error/noise** (at most `d/2`).
+**2. Quantization** – round each sample to one of a fixed set of levels.
+1. Divide the amplitude range (Vmax to Vmin) into `L` zones, each of height `d = (Vmax − Vmin) / L`.
+2. Divide each sample by `d` (normalise) and round to the nearest level.
+3. The difference between real and rounded value is the **quantization error / noise** (at most `d/2`).
 
-**3. Encoding** – write each level as an `n`-bit binary code, `n = log2(L)`. An 8-bit sample gives `L = 256` levels.
+**3. Encoding** – write each level as an `n`-bit binary code, `n = log2(L)` (round up). An 8-bit sample gives `L = 256` levels.
+
+```
+Analog --> [Low-pass filter] --> [Sampler] --> [Quantizer] --> [Encoder] --> 1011 0110 ...
+                                  PAM           rounded          binary
+```
 
 ### Useful formulas
+- **Nyquist rate** = 2 × fmax. **Nyquist interval** = 1 / (2 × fmax).
+- **Levels** `L = 2^n`; **bits** `n = log2 L`.
 - **Bit rate = sampling rate × bits per sample.** Voice: 8000 × 8 = **64 kbps** (one digital voice channel, DS0).
-- **Quantization SNR:** `SNR(dB) ≈ 6.02 n + 1.76`. More bits = less noise.
+- **Quantization SNR:** `SNR(dB) ≈ 6.02 n + 1.76` (full-scale sine wave). Each extra bit adds about **6 dB**.
+- **Step size** `d = (Vmax − Vmin) / L`. **Quantization noise power** = `d² / 12`.
+- Sine wave of amplitude A: signal power = `A² / 2`, so SNR = `(A²/2) / (d²/12)`.
 
 ### PAM – Pulse Amplitude Modulation
-The amplitude of a train of pulses is changed in line with the analog signal. It is the **first step** (sampling) before quantization.
-- **Steps:** sampling (at Nyquist rate) → quantization → modulation → transmission → reception → reconstruction with a low-pass filter.
+The amplitude of a train of pulses is changed in line with the analog signal. It is the **first step** (sampling) before quantization. PAM itself is still analog (pulse heights can take any value).
+- **Steps:** sampling (at Nyquist rate or higher) → quantization → modulation → transmission → reception → reconstruction with a low-pass filter.
 - Types: **flat-top PAM** (constant amplitude over the pulse; used in telecom) and **natural PAM** (follows the wave; simpler but noisier). By pulses: single-pulse (SPAM) and double-pulse (DPAM, better against noise).
 - Advantages: simple circuits, works with digital systems. Disadvantages: sensitive to amplitude noise, needs big bandwidth, needs synchronisation.
 - Uses: DSL modems, fibre communication, ECG signals.
+- **PAM bandwidth (rough):** the pulse train has pulse width `τ = duty cycle / fs`. Main spectrum lobe reaches about `1/τ`.
 
 ### Delta Modulation (DM)
-Sends only **1 bit per sample**: `1` if the signal went up compared to the last step, `0` if it went down, making a staircase approximation. Simple, low bandwidth. Problems: **slope-overload distortion** (signal changes too fast) and **granular noise**. **Adaptive delta modulation** changes the step size – large steps on steep slopes, small steps on gentle ones.
+Sends only **1 bit per sample**: `1` if the signal went up compared to the staircase, `0` if it went down. The receiver rebuilds a staircase and smooths it with a low-pass filter.
+- **Modulator:** comparator + 1-bit quantizer + integrator (staircase maker) in feedback.
+- **Slope-overload distortion:** signal changes faster than the step can follow. No overload if `δ × fs ≥ 2π × fm × A` (step size × sampling rate ≥ maximum slope of a sine wave `A sin 2πfm t`).
+- **Granular noise:** step too big when the signal is flat – the staircase hunts up and down.
+- **Adaptive delta modulation (ADM):** step size changes – large on steep slopes, small on gentle ones.
+- **DPCM** (Differential PCM) sends the *difference* between samples using several bits; DM is DPCM with one bit.
 
 ### PCM vs DM (GfG)
 
@@ -7186,8 +7209,12 @@ Sends only **1 bit per sample**: `1` if the signal went up compared to the last 
 | Implementation | Complex, costly | Simple, cheap |
 | SNR | Good | Poor |
 | Feedback | None | Present in transmitter |
-| Quality | High (audio/video) | Lower (speech) |
-| Main problem | Quantization error | Slope overload |
+| Quality | High (audio/video telephony) | Lower (speech, image) |
+| Main problem | Quantization error | Slope overload, granular noise |
+| Equipment | Encoder + decoder (codec) | Modulator + demodulator |
+
+**PCM advantages:** high noise immunity, digital processing, compression, error detection/correction, high quality (CD, telephony). **Disadvantages:** high bandwidth, complexity, quantization error, high power.
+**DM advantages:** simple, cheap, low bandwidth. **Disadvantages:** slope overload, granular noise, lower quality.
 
 **Codec (coder-decoder):** the device that digitises (A/D) and converts back (D/A).
 
@@ -7200,7 +7227,48 @@ flowchart LR
 ```
 The smooth wave is measured, rounded to levels, and written as binary numbers.
 
-*Source (GfG): analog-to-digital-conversion, difference-between-pulse-code-modulation-pcm-and-delta-modulation-dm, pulse-amplitude-modulation, nyquist-sampling-theorem — https://www.geeksforgeeks.org/analog-to-digital-conversion*
+### Worked examples
+**Example 1 (Nyquist rate and interval).** `x(t) = sin(2100πt)`. Compare with `sin(2πft)`: `2πf = 2100π` so `f = 1050 Hz`. Nyquist rate `= 2 × 1050 = 2100 samples/s`. Nyquist interval `= 1/2100 ≈ 476.2 µs`.
+
+**Example 2 (PCM step size and SNR).** Step size 2 V, sine amplitude 10 V, so the range is −10 V to +10 V = 20 V.
+- Levels `L = 20 / 2 = 10`. Bits `n = ceil(log2 10) = 4`.
+- Exact SNR: signal power `A²/2 = 50`; noise power `d²/12 = 4/12 = 0.333`; SNR = 150 = `10 log10 150 ≈ 21.76 dB`.
+- Formula method with `n = 4`: `6.02×4 + 1.76 = 25.84 dB`. State which method you used; many answer keys use `6.02n + 1.76`.
+
+**Example 3 (DM data rate).** Single tone fm = 4 kHz, A = 10 V, step δ = 2 V. No slope overload: `δ fs ≥ 2π fm A`, so `fs = 2π × 4000 × 10 / 2 ≈ 125,664 Hz`. Since DM sends 1 bit/sample, data rate ≈ **125.7 kbps**.
+
+**Example 4 (PAM bandwidth).** fm = 4 kHz, Nyquist rate = 8 kHz. Pulse train "200% higher than Nyquist" = 8 + 16 = **24 kHz** (if read as 2× Nyquist it is 16 kHz). Duty 20%: `τ = 0.2 / 24000 = 8.33 µs`. First null of the spectrum at `1/τ ≈ 120 kHz`, so PAM bandwidth ≈ **120 kHz** (80 kHz for the 16 kHz reading). Draw the spectrum as repeated copies of the message spectrum around multiples of fs under a sinc envelope.
+
+**Example 5 (bits for a target SNR).** Audio up to 3300 Hz, sampling 8000 s/s, needed SNR 30 dB. `n ≥ (30 − 1.76)/6.02 = 4.69`, so **n = 5 bits**. Bit rate = 8000 × 5 = **40 kbps**.
+
+**Example 6 (voice).** Voice 0–4000 Hz → 8000 samples/s; 8 bits/sample → 64 kbps; `L = 256`.
+
+### Common exam traps & quick MCQ facts
+- The technique that digitises analog signals using a **codec** = **PCM**.
+- Nyquist: `fs ≥ 2 fmax`. Telephone voice: 8000 samples/s, 8 bits, **64 kbps**.
+- CD audio: 44.1 kHz sampling, 16 bits (20 kHz audio, so at least 40 kHz).
+- A **complex bandpass** signal with known bandwidth only: minimum sampling rate **cannot be determined** (need the highest frequency).
+- A **low-pass** signal with bandwidth B: minimum rate = 2B.
+- Sampling too slowly causes **aliasing**; rounding causes **quantization error**.
+- PAM = sampling only (analog). PCM = sampling + quantization + encoding (digital).
+- DM uses **1 bit/sample**; problems = slope overload and granular noise.
+- `n = log2 L`; each bit adds ~6 dB SNR.
+- ADC "strictly" converts analog to digital: PCM (a modem does digital-to-analog modulation, a codec does both).
+- Flat-top sampling is the practical method.
+
+### How to answer the previous questions
+- **"Technique used by a codec to digitise analog signal"** → PCM. Also "strictly used to convert analog to digital" → PCM / ADC.
+- **"Complex bandpass signal 300 kHz, minimum sampling rate?"** → not determinable without the highest frequency (for a low-pass 300 kHz signal it would be 600 ksps).
+- **"Voice 0–4000 Hz … bits per sample"** → sampling 8000/s; with 8 bits/sample bit rate 64 kbps.
+- **Nyquist rate/interval of a sine** → read frequency from `2πf`, double it, interval = 1/rate (Example 1).
+- **PCM step/SNR/bits** → range ÷ step = L, bits = log2 L, SNR = 6.02n + 1.76 (Example 2).
+- **Draw delta modulation** → input wave, staircase approximation, output bits 1/0, mention step size δ; equation `e(nTs) = x(nTs) − x̂((n−1)Ts)`, output 1 if e > 0.
+- **DM data rate/slope overload** → `fs = 2π fm A / δ` (Example 3).
+- **PAM bandwidth** → pulse width from duty cycle, bandwidth ≈ 1/τ (Example 4).
+- **Define PAM** → pulse amplitude varies with message sample; first step of PCM; flat-top vs natural.
+- **Required SNR for audio** → solve for n (Example 5).
+
+*Source (GfG): analog-to-digital-conversion, difference-between-pulse-code-modulation-pcm-and-delta-modulation-dm, pulse-amplitude-modulation, nyquist-sampling-theorem — https://www.geeksforgeeks.org/analog-to-digital-conversion ; https://www.geeksforgeeks.org/difference-between-pulse-code-modulation-pcm-and-delta-modulation-dm ; https://www.geeksforgeeks.org/nyquist-sampling-theorem. Worked-example formulas (slope overload, quantization noise d^2/12) are standard textbook results (not from GfG).*
 
 **Previous MCQ questions:**
 - **The technique that is used to digitize analog signal by a codec is called-** *[BPSC Assistant Maintenance Engineer 2019 compact it 191 (ET: N/A)]*
@@ -7219,41 +7287,80 @@ The smooth wave is measured, rounded to levels, and written as binary numbers.
 
 ## Network Troubleshooting Commands (7, 2)
 
+### What is network troubleshooting?
+**Network troubleshooting** is the process of **finding and fixing problems** in a computer network. Think of a doctor: first check the simple things (is the cable plugged in?), then use tests (ping, tracert) to locate the sick part. Always work **step by step, from the lowest layer to the highest** (physical → network → application).
+
 ### The main tools
 
 | Command | What it does |
 |---|---|
-| `ping` | **P**acket **I**nternet **G**roper. Sends **ICMP echo requests** and waits for replies to test whether a host is reachable. Shows success, **round-trip time (ms)** and **packet-loss %**. "100% loss" = unreachable |
+| `ping` | **P**acket **I**nternet **G**roper. Sends **ICMP echo requests** and waits for replies to test whether a host is reachable. Shows success, **round-trip time (ms)** (min/max/average) and **packet-loss %**. "100% loss" = unreachable |
 | `ipconfig` (Windows) / `ifconfig`, `ip a` (Linux) | Shows IPv4 address, subnet mask and default gateway |
 | `ipconfig /all` | Adds MAC (physical) address, IPv6, DHCP and DNS server details |
-| `tracert` (Windows) / `traceroute` (Linux) | Shows the **path** to a destination, hop by hop (up to 30 hops), with the time for each hop. A timeout means a router did not answer. Uses ICMP/TTL |
+| `ipconfig /release` and `/renew` | Give back and ask again for a DHCP address |
+| `ipconfig /flushdns` | Clears the local DNS cache |
+| `tracert` (Windows) / `traceroute` (Linux) | Shows the **path** to a destination, hop by hop (up to 30 hops), with the time for each hop. `* * *` (timeout) means a router did not answer. Uses ICMP/TTL |
 | `pathping` | Combines ping and traceroute: sends packets to every router on the path and shows **loss per hop** |
 | `nslookup` / `dig` | Queries **DNS**: gives the IP for a name (and the name for an IP) |
-| `netstat` | Shows active **connections and ports** (`-n`, `-a`, `-b`, `-f`) |
+| `netstat` | Shows active **connections and ports** (`-n` numeric, `-a` all, `-b` program, `-f` full names) |
 | `arp -a` | Shows the ARP table (IP ↔ MAC) |
 | `systeminfo` | Shows system and network card details |
+| `hostname` | Shows the computer name |
+| `route print` | Shows the routing table |
+| `telnet host port` | Tests whether a TCP port (e.g. 80) is open |
 
-**Ping vs tracert vs pathping:** ping checks reachability only; tracert shows every router and its delay; pathping shows performance and loss per router. All three rely on ICMP.
+**How ping works:** the sender sends an ICMP **Echo Request** (type 8); the target answers with an ICMP **Echo Reply** (type 0). The time between them is the round-trip time (RTT). `ping` uses the **ICMP** protocol (no TCP/UDP port).
+
+**How traceroute works:** it sends packets with **TTL = 1, 2, 3 …**. Each router lowers TTL by 1; the router where TTL reaches 0 sends back an ICMP "Time Exceeded" message. So each reply reveals one router on the path.
+
+**Sample ping output (shape):**
+```
+Reply from 142.250.x.x: bytes=32 time=24ms TTL=115
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+Minimum = 22ms, Maximum = 27ms, Average = 24ms
+```
+
+### Ping vs tracert vs pathping (GfG)
+
+| Feature | Ping | Traceroute | PathPing |
+|---|---|---|---|
+| Purpose | Is the destination reachable? | Which routers are on the path? | Which part of the path is slow or lossy? |
+| Shows routers | No | Yes | Yes |
+| Response time | Destination only | Each hop | Each hop (statistics) |
+| Packet loss | Overall % | Per-hop timeouts | Detailed per-hop loss |
+| Speed | Fast | Medium | Slow (collects statistics for minutes) |
 
 ### Troubleshooting steps (bottom to top)
 1. **Cable and link light:** is it plugged in? For a new workstation that cannot talk on an Ethernet LAN, check the **physical connection** first.
-2. **IP settings:** correct IP, mask, gateway? Did DHCP work (avoid `169.254.x.x`)?
+2. **IP settings:** correct IP, mask, gateway? Did DHCP work (avoid `169.254.x.x` = APIPA)?
 3. **`ping 127.0.0.1`** – tests the TCP/IP software on your own PC (loopback).
 4. **Ping your own IP** – tests your network card configuration.
 5. **Ping the default gateway** – tests the local network.
 6. **Ping a remote IP** (e.g. `8.8.8.8`) – tests the path to the Internet.
 7. **Ping a name** (e.g. `google.com`) – if this fails but step 6 works, the problem is **DNS**.
 
-### Typical exam questions
-- Host cannot reach Google → `ping google.com`, `nslookup google.com`, then `tracert`.
+### Reading the symptoms
+
+| Result | Likely meaning |
+|---|---|
+| `Request timed out` | Host down, firewall blocks ICMP, or no route |
+| `Destination host unreachable` | Local router has no route, or ARP failed |
+| `Ping works by IP, fails by name` | DNS problem |
+| Ping to 127.0.0.1 fails | TCP/IP stack/NIC driver problem |
+| Ping to gateway fails | Local cable, switch, IP or VLAN problem |
+| Tracert stops at one hop | Problem after that router (or it blocks ICMP) |
+| IP `169.254.x.x` | DHCP server not reached |
+
+### Typical exam questions and answers
+- Host cannot reach Google → `ping google.com`, `nslookup google.com`, then `tracert` (finds **which intermediate device** fails).
 - To find the **MAC address of a router** → `arp -a` (after pinging it).
-- To list **established connections** → `netstat`.
+- To list **established connections** (e.g. port 80) → `netstat`.
 - To see the **destination path** → `tracert`.
-- To check if a **web server is up** → ping it or use `telnet server 80`.
-- To list destination **MAC addresses** → the ARP table.
-- Loading a new Cisco IOS on a router is done with a copy/TFTP command (`copy tftp flash`).
+- To check if a **web server is up** → `ping` it (or `telnet server 80`).
+- To list **destination MAC addresses** → the ARP table.
+- Loading a new Cisco IOS on a router → `copy tftp flash`.
 - **Loopback plug:** a small connector that sends a port's own signal back to itself to test the port.
-- `ping` **uses the ICMP protocol**.
+- Command to check LAN connection → `ping` (or `ipconfig` to see the settings).
 
 ```mermaid
 flowchart TD
@@ -7265,7 +7372,29 @@ flowchart TD
 ```
 Test from the closest thing to the farthest. The first step that fails shows where the problem is.
 
-*Source (GfG): network-troubleshooting-techniques, networking-commands-for-troubleshooting-windows — https://www.geeksforgeeks.org/computer-networks/network-troubleshooting-techniques/*
+### Common exam traps & quick MCQ facts
+- `ping` = **P**acket **I**nternet **G**roper; protocol = **ICMP**.
+- `tracert` default maximum = **30 hops**; Linux command is `traceroute`.
+- `pathping` = ping + tracert, gives **loss per hop**.
+- `nslookup` / `dig` test **DNS**; `ipconfig /all` shows **MAC** and DNS/DHCP.
+- `netstat` shows connections and listening ports; `arp -a` shows IP–MAC pairs.
+- `127.0.0.1` is the loopback address (own PC).
+- First thing to check for a new workstation with no network: **physical connection (cable / link light)**.
+- `100% loss` = unreachable; `* * *` in tracert = no reply from that hop.
+- `ipconfig` (Windows) vs `ifconfig` (Linux); `ip a` is the modern Linux command.
+- Ping uses ICMP, not TCP, so a firewall may block it even if the web server works.
+
+### How to answer the previous questions
+- **"Workstation just installed, cannot communicate – check first?"** → the physical connection (cable, NIC, link light), then IP settings.
+- **"Check whether a web server is available"** → `ping` (reachability); to test the web service itself, `telnet server 80`.
+- **"Which command shows the intermediary device responsible for the failure?"** → `tracert` (shows the hop where it stops).
+- **"Find the MAC address of a connecting router"** → `arp -a`.
+- **"View the path packets take"** → `tracert`/`traceroute`.
+- **"Status of all established TCP connections on port 80"** → `netstat`.
+- **"List destination MAC addresses"** → the ARP table (`arp`).
+- **"Command for checking LAN connection"** → `ping <IP>`; **"Protocol used by ping"** → ICMP.
+
+*Source (GfG): network-troubleshooting-techniques, networking-commands-for-troubleshooting-windows — https://www.geeksforgeeks.org/computer-networks/network-troubleshooting-techniques/ ; https://www.geeksforgeeks.org/networking-commands-for-troubleshooting-windows/. Traceroute TTL mechanism, symptom table and extra commands (route print, ipconfig /flushdns) are standard knowledge (not from GfG).*
 
 **Previous MCQ questions:**
 - **A workstation has just been installed on an Ethernet LAN, but cannot communicate with the network. What should you check first?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)]*
@@ -7283,57 +7412,85 @@ Test from the closest thing to the farthest. The first step that fails shows whe
 ## Error Detection (Parity, Checksum, CRC) (3, 6)
 
 ### Why do errors happen?
-Noise can flip bits while data travels. Error detection adds extra bits so the receiver can notice a problem.
-- **Single-bit error:** only one bit changes. **Burst error:** a group of consecutive bits changes.
-- **Detection** finds an error; **correction** fixes it (Hamming code, ARQ resend).
+Noise, interference and signal distortion can flip bits while data travels. Error detection adds extra (**redundant**) bits so the receiver can notice a problem. A bad frame is discarded and a resend may be requested. Analogy: a teacher writes "total = 10 marks" at the bottom of a list; if the parts do not add up, you know a mistake was made.
+- **Single-bit error:** only one bit changes. **Burst error:** two or more **consecutive** bits change (length is counted from the first to the last wrong bit).
+- **Detection** finds an error; **correction** fixes it (Hamming code, FEC, or ARQ resend).
+- Codeword length: `n = m + r` (data bits + redundant bits).
 
 ### 1. Simple parity check
 Add one **parity bit** to the message.
-- **Even parity:** total number of 1s must be even. Data `1011000` has three 1s (odd) → add `1` → `10110001`.
+- **Even parity:** total number of 1s (including the parity bit) must be even. Data `1011000` has three 1s (odd) → add `1` → `10110001`.
 - **Odd parity:** total number of 1s must be odd.
 - Receiver counts the 1s. A wrong count means an error.
-- Detects **all single-bit and all odd-number-of-bit errors**, but **fails when an even number of bits flip** (the count stays right).
+- **Good:** detects **all single-bit and all odd-number-of-bit errors**; very easy hardware/software.
+- **Bad:** **fails when an even number of bits flip** (count stays right); unsuitable for noisy channels; cannot correct.
+
+**Example – parity for "Delta" in 8-bit ASCII (7 data bits + even parity in the 8th bit):**
+
+| Char | ASCII | Binary (8 bit) | 1s | Even-parity bit |
+|---|---|---|---|---|
+| D | 68 | 01000100 | 2 | 0 |
+| e | 101 | 01100101 | 4 | 0 |
+| l | 108 | 01101100 | 4 | 0 |
+| t | 116 | 01110100 | 4 | 0 |
+| a | 97 | 01100001 | 3 | 1 |
+
+(Plain ASCII bit strings: `01000100 01100101 01101100 01110100 01100001`. With the MSB used as an even-parity bit, `a` becomes `11100001`; the others already have even 1s.)
 
 ### 2. Two-dimensional parity
-Parity is computed for every **row and every column**. It can find **and locate** a single wrong bit, so it can correct it. Some multi-bit patterns still escape.
+Arrange data in rows; compute parity for every **row and every column** and send them with the data.
+- It can find **and locate** a single wrong bit (the row and column both fail), so it can **correct** it.
+- Detects many multi-bit errors. Some patterns (four bits in a rectangle) still escape. Fails if the parity bits themselves are corrupted.
 
 ### 3. Checksum
-Used by upper-layer protocols (**IP, TCP, UDP** headers).
-**Sender:** split data into `n`-bit units (often 16) → add them with **1's complement addition** (wrap the carry around) → complement the sum → this is the checksum → send data + checksum.
-**Receiver:** add all units **including** the checksum → if the result is all 1s (its complement is all 0s), the data is accepted.
+Used by upper-layer protocols (**IPv4 header, TCP, UDP, ICMP**).
+**Sender:** split data into `k` segments of `m` bits (often 16) → add them with **1's complement addition** (wrap the carry around) → complement the sum → this is the checksum → send data + checksum.
+**Receiver:** add all segments **including** the checksum → if the result is all 1s (complement is all 0s), the data is accepted; otherwise discarded.
 **Example:** data `10101001` and `00111001`. Sum = `11100010`. Checksum (complement) = `00011101`. Receiver: `10101001 + 00111001 + 00011101 = 11111111` → complement `00000000` → **no error**.
-**Weakness:** if two errors cancel out in the sum, they go undetected. It cannot correct errors.
+- **Good:** fast, easy in software, catches many errors.
+- **Bad:** detection only; two errors that cancel in the sum are missed; less reliable than CRC.
 
 ### 4. CRC – Cyclic Redundancy Check
-Based on **binary (modulo-2) division**, not addition. Very strong: detects single-bit, multi-bit and **burst errors** (up to the length of the polynomial), and all odd numbers of errors when the polynomial has the right form. Used in **Ethernet (CRC-32), HDLC, USB, hard disks, Wi-Fi**.
+Based on **binary (modulo-2) division**, not addition. Very strong: detects single-bit, multi-bit and **burst errors**. Used in **Ethernet (CRC-32), HDLC, PPP, USB, hard disks, Wi-Fi**.
+**Modulo-2 arithmetic:** no carry/borrow; add = subtract = **XOR** (0⊕0=0, 0⊕1=1, 1⊕0=1, 1⊕1=0).
 
 **Sender steps**
-1. Choose a **generator polynomial**, e.g. `x⁴ + x² + 1` = divisor `10101` (order 4, so the divisor has 5 bits).
-2. Append **4 zeros** (order = number of appended zeros) to the data. Data `10101011` → `101010110000`.
-3. Divide by the divisor using **modulo-2 (XOR) division**. Keep the remainder (4 bits).
-4. **Replace the appended zeros with the remainder** and send the frame.
+1. Choose a **generator polynomial**, e.g. `x³ + 1` = divisor `1001` (degree 3, 4 bits). Write bit `1` for each power present (x³, x², x¹, x⁰ → 1 0 0 1).
+2. Append **(k−1) zeros** (k = divisor length; here 3) to the data.
+3. Divide by the divisor using **modulo-2 (XOR) division**. The remainder has k−1 bits (pad with leading zeros).
+4. **Replace the appended zeros with the remainder** and send the frame (codeword length = n + k − 1).
 
 **Receiver steps:** divide the received frame by the same divisor. **Remainder 0 → accept.** Non-zero → error, ask for resend.
 
-**Small example:** message `11001001`, polynomial `x³ + 1` = `1001`. Append 3 zeros → `11001001000`, divide by `1001`, and send message + 3-bit remainder.
-The "binary division check" method used in networks is the **CRC**.
+**Worked example A – data `11100`, divisor `1001`.**
+1. Append 3 zeros: `11100000`.
+2. Divide (XOR step by step): `1110 ⊕ 1001 = 0111` → bring down next 0: `1110 ⊕ 1001 = 0111` → repeat for the remaining bits … after the last bit the remainder is **`111`**.
+3. Transmit `11100` + `111` = **`11100111`**.
+4. Receiver divides `11100111` by `1001` → remainder `000` → accepted.
+
+**Worked example B – message `11001001`, polynomial `x³ + 1` (`1001`).** Append `000` → `11001001000`. Dividing gives remainder **`011`**. Transmitted message = **`11001001011`**.
+
+**Worked example C – dataword `1010000`, divisor `1001`.** Remainder `011` → codeword `1010000011`.
+
+**Tip:** during the division, if the leading bit of the current 4 bits is 0, XOR with `0000` (just shift); if 1, XOR with the divisor.
 
 ### Checksum vs CRC (GfG)
 
 | Point | Checksum | CRC |
 |---|---|---|
-| Method | Simple addition | Polynomial (binary) division |
+| Method | Simple addition (1's complement) | Polynomial (binary, modulo-2) division |
 | Accuracy | Low; can miss errors that cancel | High; catches burst and multi-bit errors |
-| Complexity / speed | Simple, fast | More complex, slower |
+| Complexity / speed | Simple, fast in software | More complex (but easy in hardware) |
 | Overhead | Small | Slightly higher |
-| Used in | IPv4, UDP, TCP | Ethernet, USB, hard drives, wireless |
-| Reliability | Lower | High |
+| Used in | IPv4, UDP, TCP | Ethernet, HDLC, USB, hard drives, wireless |
+| Correction | No | No (detect only) |
 
 ### Comparison of all three
 
 | Method | Idea | Finds | Misses |
 |---|---|---|---|
 | Parity | One extra bit | Odd number of bit errors | Even number of bit errors |
+| 2-D parity | Row + column parity | Single bit (and corrects it), many multi-bit | Rectangle patterns |
 | Checksum | Sum of data | Most simple errors | Errors that cancel out |
 | CRC | Remainder of division | Burst and multi-bit errors | Very rare patterns |
 
@@ -7347,7 +7504,34 @@ flowchart LR
 ```
 The receiver repeats the same division. A zero remainder means the data most likely arrived intact.
 
-*Source (GfG): error-detection-in-computer-networks, error-detection-code-checksum, error-detection-codes-parity-bit-method, how-does-crc-in-a-frame-determine-if-data-is-intact, difference-between-checksum-and-crc — https://www.geeksforgeeks.org/computer-networks/error-detection-in-computer-networks/*
+### Related calculations seen in this topic's questions
+- **Channel capacity (Shannon):** `C = B log2(1 + SNR)`. B = 3000 Hz, SNR = 3162: `C = 3000 × log2(3163) ≈ 3000 × 11.63 ≈ 34,881 bps ≈ 34.9 kbps`.
+- **Throughput at UDP layer:** 50 packets/s × 1500 B × 8 = 600,000 bps = **600 kbps** (counting the full 1500 B). If the 1500 B includes 20 B IP + 8 B UDP headers, UDP data is 1472 B → 50 × 1472 × 8 = 588,800 bps ≈ **588.8 kbps**. Full-duplex 100 Mbps link is far from saturated.
+
+### Common exam traps & quick MCQ facts
+- **CRC** = Cyclic Redundancy Check; technique for "binary division check" = CRC.
+- Parity bit → "error detection method involving parity bits" = **Parity check** (simple/2-D).
+- Parity cannot detect an **even** number of flipped bits.
+- Only **2-D parity** (of the parity family) can locate/correct a single-bit error.
+- Checksum uses **1's complement** addition; receiver result **all 1s** = OK.
+- CRC remainder length = **degree of polynomial** = divisor length − 1.
+- CRC at receiver: remainder **0** = no error.
+- Detection ≠ correction; Hamming code corrects.
+- "Type of error when data moves from one device to another" = **transmission error** (single-bit or burst).
+- Ethernet uses **CRC-32**; IP/TCP/UDP headers use **checksum**.
+
+### How to answer the previous questions
+- **"Full meaning of CRC"** → Cyclic Redundancy Check.
+- **"Which method uses parity bits?"** → Parity check (vertical/longitudinal redundancy check).
+- **"Type of error in transmission"** → single-bit and burst errors (noise-induced).
+- **"CRC with data 11100 and divisor 1001"** → append 3 zeros, divide, remainder 111, send 11100111 (Example A).
+- **"11001001 with x³+1"** → transmit `11001001011` (Example B).
+- **"Technique for binary division check"** → CRC.
+- **"Explain parity; ASCII bits of Delta"** → explain even/odd parity, then give the table above.
+- **"Channel capacity 3000 Hz, SNR 3162"** → Shannon formula, ≈ 34.9 kbps.
+- **"UDP throughput"** → packets/s × bytes × 8 (see calculation above).
+
+*Source (GfG): error-detection-in-computer-networks, error-detection-code-checksum, error-detection-codes-parity-bit-method, how-does-crc-in-a-frame-determine-if-data-is-intact, difference-between-checksum-and-crc — https://www.geeksforgeeks.org/computer-networks/error-detection-in-computer-networks/. The CRC remainders, the ASCII parity table and the capacity/throughput calculations were computed by us (not from GfG).*
 
 **Previous MCQ questions:**
 - **Full meaning of CRC is-** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*
@@ -7365,8 +7549,23 @@ The receiver repeats the same division. A zero remainder means the data most lik
 ## OSI vs TCP/IP Comparison (0, 8)
 
 ### Two models, two purposes
-- **OSI model:** made by **ISO** as a conceptual **reference** framework with **7 layers**. It was developed before the Internet became widespread. Mainly used for teaching and for thinking about networks.
-- **TCP/IP model:** developed by the **US Department of Defense** for **ARPANET**, from the practical need to build the Internet. It defines real protocols. It is the **actual protocol stack** of the Internet. GfG's comparison page draws it with **5 layers** (Physical, Data Link, Network, Transport, Application); the classic version has 4.
+- **OSI model:** made by **ISO** as a conceptual **reference** framework with **7 layers**. It was developed before the Internet became widespread. Mainly used for teaching, network design and troubleshooting ("which layer is the fault in?").
+- **TCP/IP model:** developed by the **US Department of Defense** for **ARPANET**, from the practical need to build the Internet. It defines real protocols and is the **actual protocol stack** of the Internet. GfG's comparison page draws it with **5 layers** (Physical, Data Link, Network, Transport, Application); the classic textbook version has **4** (Network Access, Internet, Transport, Application).
+- Analogy: OSI is the *blueprint drawn first by an architect*; TCP/IP is the *house that was already built and is now lived in*.
+
+### Layers and their jobs (GfG)
+
+| OSI layer | Main job | Examples / units |
+|---|---|---|
+| 7 Application | Services to the user program | HTTP, FTP, SMTP, DNS |
+| 6 Presentation | Translation, encryption, compression, formatting | SSL/TLS, JPEG, ASCII |
+| 5 Session | Start, manage, end sessions; checkpoints | RPC, NetBIOS |
+| 4 Transport | End-to-end delivery, segmentation, flow/error control | TCP, UDP (segment) |
+| 3 Network | Logical addressing and routing | IP, ICMP (packet), routers |
+| 2 Data Link | Node-to-node delivery, MAC addressing, framing, FCS | Ethernet (frame), switches |
+| 1 Physical | Raw bits as signals on media | cables, hubs, NIC (bits) |
+
+TCP/IP Application layer = OSI 5+6+7; TCP/IP Transport = OSI 4; TCP/IP Internet/Network = OSI 3 (IP, ICMP, ARP, RARP); TCP/IP Network Access = OSI 1+2.
 
 ### Comparison table
 
@@ -7382,6 +7581,7 @@ The receiver repeats the same division. A zero remainder means the data most lik
 | Network layer | Connectionless and connection-oriented services | Connectionless (IP) only |
 | Transport layer | Connection-oriented only | Both TCP and UDP |
 | Practical use | Theory, teaching, reference | The Internet |
+| Timeline | Created before the Internet spread | Designed for ARPANET/Internet |
 
 ### Layer mapping
 
@@ -7395,14 +7595,25 @@ The receiver repeats the same division. A zero remainder means the data most lik
 The top three OSI layers fold into one TCP/IP Application layer; the bottom two fold into one Network Access layer.
 
 ### Data units from top to bottom
-Data → **Segment** (Transport) → **Packet** (Network/Internet) → **Frame** (Data Link) → **Bits** (Physical).
+Data → **Segment** (Transport; "datagram" for UDP) → **Packet** (Network/Internet) → **Frame** (Data Link) → **Bits** (Physical).
+- Relationship: application data is cut into segments, each segment is wrapped in an IP **packet** (adds IP header), each packet is wrapped in a **frame** (adds MAC header and trailer), and the frame is sent as **bits**.
+- Going down = **encapsulation** (each layer adds a header); going up at the receiver = **de-encapsulation**.
 
 ### Other names and facts
-- TCP/IP is also called the **DoD model** or **Internet protocol suite**.
+- TCP/IP is also called the **DoD model**, **ARPANET model** or **Internet protocol suite**. (DoD vs OSI question = the same OSI vs TCP/IP comparison.)
 - **Common points:** both are layered, both have application, transport and network-type layers, both use packet switching.
-- **Why TCP/IP won:** simple, proven on ARPANET, open standard, every real device supports it.
-- **Number of layers:** OSI = 7, TCP/IP = 4 (or 5).
-- Relationship between data, segment, packet, frame: application data is cut into segments, each segment is placed in a packet, each packet is placed in a frame.
+- **Why TCP/IP won:** simple, proven on ARPANET, open standard, every real device supports it; OSI protocols were complex and arrived late.
+- **Network protocol:** a set of rules that two devices follow to communicate (format, order, error handling).
+- **MAC layer functions (Data Link sub-layer):** framing, MAC addressing, medium access control (CSMA/CD, CSMA/CA), error detection (FCS/CRC), flow control.
+
+### 4 layers of TCP/IP with protocols (for the "draw the diagram" question)
+
+| Layer | Function | Protocols |
+|---|---|---|
+| Application | User services and data formatting | HTTP, FTP, SMTP, DNS, DHCP, SNMP |
+| Transport | End-to-end, segmentation, reliability | TCP, UDP |
+| Internet | Addressing, routing, fragmentation | IP, ICMP, ARP, IGMP |
+| Network Access | Frames, MAC, physical signalling | Ethernet, Wi-Fi, PPP |
 
 ```mermaid
 flowchart LR
@@ -7425,7 +7636,26 @@ flowchart LR
 ```
 Seven OSI layers fold into four TCP/IP layers. The top three OSI layers become one, and the bottom two become one.
 
-*Source (GfG): difference-between-osi-model-and-tcp-ip-model, tcp-ip-model — https://www.geeksforgeeks.org/computer-networks/difference-between-osi-model-and-tcp-ip-model/*
+### Common exam traps & quick MCQ facts
+- OSI = **7** layers; TCP/IP = **4** (classic) or **5** (GfG).
+- OSI by **ISO**; TCP/IP by **DoD**.
+- OSI has Session and Presentation layers; TCP/IP does not.
+- TCP/IP Transport offers both TCP and UDP; OSI transport is connection-oriented in the original definition.
+- OSI is a **reference** model; TCP/IP is the **implemented** model.
+- Data unit names: segment, packet, frame, bits.
+- Routers work at Network layer; switches at Data Link; hubs at Physical.
+- TCP/IP layers are less strict than OSI layers.
+
+### How to answer the previous questions
+- **Differentiate OSI and TCP/IP / compare protocol suite and reference model** → use the comparison table (layers, developer, approach, independence, session/presentation, usage).
+- **Draw 4-layer TCP/IP with function and protocols; MAC layer functions** → the 4-layer table above plus MAC functions.
+- **Relation of Data, Segment, Packet, Bit** → data → segment → packet → frame → bits (encapsulation).
+- **DoD vs OSI** → same as OSI vs TCP/IP; DoD = TCP/IP.
+- **What is OSI and TCP/IP, briefly** → one definition each, then list layers.
+- **How many layers? Draw** → 7 and 4 (5); draw the mapping figure.
+- **Explain ISO, OSI and TCP/IP with figure** → ISO = International Organization for Standardization, which created OSI; draw OSI + TCP/IP side by side.
+
+*Source (GfG): difference-between-osi-model-and-tcp-ip-model, tcp-ip-model — https://www.geeksforgeeks.org/computer-networks/difference-between-osi-model-and-tcp-ip-model/. The MAC-layer function list and encapsulation wording are standard knowledge (not from GfG).*
 
 **Previous Written questions:**
 - **Differentiate between OSI Model and TCP/IP Model. Draw the diagram of 4 Layers of TCP/IP Model including the main function of each layer and related protocols. List some basic functions performed at MAC layer.** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 530 (ET: MIST)]*
@@ -7440,42 +7670,55 @@ Seven OSI layers fold into four TCP/IP layers. The top three OSI layers become o
 ## Switching (Circuit vs Packet) (3, 5)
 
 ### Why switching?
-Switching decides how data finds its way from sender to receiver through the network. There are three main kinds.
+**Switching** is the process of moving data from one device to another, or from one network to another, using **switches**. It decides how data finds its way from sender to receiver. There are three main kinds: circuit, packet and message switching. Analogy: circuit switching = a **private phone line**; packet switching = **post-office letters**, each travelling on its own; message switching = a **parcel** stored at each post office before moving on.
 
 ### Circuit switching
-A **dedicated path (circuit)** is built between sender and receiver **before** data flows and stays reserved for the whole conversation. Used in traditional **telephone networks** and dial-up. It works at the **physical layer**.
+A **dedicated path (circuit)** is built between sender and receiver **before** data flows and stays reserved for the whole conversation. Used in traditional **telephone networks** (PSTN) and dial-up. It works at the **physical layer**.
 - **Three phases:** 1) **Circuit establishment** through several switching centres, 2) **Data transfer**, 3) **Circuit disconnection** (all links released).
-- Bandwidth is divided into pieces; the **delay is constant**.
-- Uses **FDM** or **TDM** multiplexing switches (TDM suits long links with heavy traffic).
-- Advantages: guaranteed bandwidth, predictable speed, no delay after set-up, reliable, supports QoS, good for **real-time voice/video**. Disadvantages: wastes bandwidth when idle, poor scalability, breaks if the path fails, expensive, unsuitable for bursty data.
+- Bandwidth is divided into pieces; the **delay is constant** and there is no store-and-forward.
+- Uses **FDM** or **TDM** multiplexing switches (TDM suits long links with heavy traffic). Switch types: **space-division** (crossbar), **time-division**, and combined.
+- Advantages: guaranteed bandwidth, low and predictable latency, no delay after set-up, reliable, supports QoS, good for **real-time voice/video**.
+- Disadvantages: wastes bandwidth when idle, poor scalability, breaks if the path fails, expensive, unsuitable for bursty data, call set-up time.
+- Because the direct connection is reserved, data flows **continuously, in order, without per-packet routing delay**.
 
 ### Packet switching
-Data is split into **packets**, each with a header (control info) and payload. Packets travel independently by possibly different routes using **store-and-forward**; no path is reserved. This is how the **Internet** works. It works at the Data Link and Network layers.
-- **Datagram approach (connectionless):** each packet is routed on its own with full addressing; may arrive out of order; upper layers handle reliability.
+Data is split into **packets**, each with a header (source/destination address, sequence number) and payload. Packets travel independently, possibly by different routes, using **store-and-forward**; no path is reserved. This is how the **Internet** works. It works at the Data Link and Network layers.
+- **Datagram approach (connectionless):** each packet is routed on its own with full addressing; may arrive out of order; upper layers handle reliability (IP).
 - **Virtual-circuit approach (connection-oriented):** a logical path is set up first (setup, data transfer, tear-down); packets follow it in order. Examples: X.25, Frame Relay, ATM, MPLS.
 - **Delays:** transmission, propagation, queuing, processing. `End-to-end delay = processing + queuing + transmission + propagation`.
-- Advantages: efficient bandwidth sharing, low cost, scalable, fault tolerant (re-routing), detects missing packets. Disadvantages: unordered delivery (needs sequence numbers), variable delay, weak QoS, possible loss when congested, not ideal for real-time voice.
+- Advantages: efficient bandwidth sharing, low cost, scalable, fault tolerant (re-routing), flexible. Disadvantages: unordered delivery (needs sequence numbers), variable delay (jitter), weak QoS, loss when congested, not ideal for real-time voice.
+- **How packet switching works (step by step):** 1) message cut into packets; 2) each packet gets a header; 3) packets are sent into the network; 4) each router stores the packet, reads the destination, picks the best next hop and forwards it; 5) packets may take different routes; 6) the destination reorders them by sequence number and rebuilds the message; 7) missing packets are re-requested by a higher layer (TCP).
+- **Applications:** web browsing, email, file transfer, VoIP (with QoS), streaming, IoT, online games.
 
 ### Message switching
-The **whole message** is sent as one unit; each node **stores the entire message and then forwards it** (**store and forward**). Good for email, fax, telex. Advantages: reduces congestion by buffering, shares channels, allows priorities. Disadvantages: **delay**, needs big storage at nodes, cannot be used for real-time traffic.
+The **whole message** is sent as one unit; each node **stores the entire message and then forwards it** (**store and forward**), in RAM or on disk. Good for email, fax, telex. Advantages: reduces congestion by buffering, shares channels, allows priorities. Disadvantages: **delay**, needs big storage at nodes, cannot be used for real-time traffic.
 
 ### Circuit vs packet switching (GfG)
 
 | Point | Circuit switching | Packet switching |
 |---|---|---|
 | Set-up | Needed: establish, transfer, release | Not needed (datagram) |
-| Path knowledge | Whole path known | Only destination known |
+| Path knowledge | Whole path known, fixed route | Only destination known; dynamic routing |
 | Processing | Source system only | Source and all intermediate nodes |
 | Delay | Uniform | Non-uniform |
 | Resources | Reserved for the call | Shared |
 | Reliability | More reliable | Less reliable |
+| Store and forward | No | Yes |
 | Layer | Physical | Data link and network |
 | Best for | Voice, real time | Data, Internet |
 | Bandwidth use | Wasteful when idle | Efficient |
+| Cost | High | Lower |
 
-**Why packet switching for the Internet?** Data is bursty (short bursts, long silence). Packet switching lets many users share links, adapts to failures and costs less.
-**First WAN packet-switching network with distributed control:** **ARPANET**.
-**"Delivery delayed because data must be stored at each node"** = message switching / store-and-forward.
+### Simple delay example
+Message of 1,000,000 bits, 3 links, each 1 Mbps, ignore propagation.
+- **Message switching:** each hop sends the whole message: 3 × 1 s = **3 s**.
+- **Packet switching** with 10 packets of 100,000 bits: first packet takes 3 × 0.1 = 0.3 s, then 9 more packets pipeline at 0.1 s each → 0.3 + 0.9 = **1.2 s**.
+This pipelining is why packet switching is faster for large data.
+
+### Why packet switching for the Internet?
+Data is bursty (short bursts, long silence). Packet switching lets many users share links, adapts to failures (re-routing), costs less and scales to millions of users. It suits digital data because packets are small, an error affects only one packet, and different data types can share the same link.
+- **First WAN packet-switching network with distributed control:** **ARPANET** (one of the first to use TCP/IP).
+- **"Delivery delayed because data must be stored at each node"** = message switching / store-and-forward.
 
 ```mermaid
 flowchart LR
@@ -7487,7 +7730,26 @@ flowchart LR
 ```
 In circuit switching only the solid path is reserved. In packet switching packets may also take the dotted path.
 
-*Source (GfG): difference-between-circuit-switching-and-packet-switching, circuit-switching-in-computer-network, packet-switching-and-delays-in-computer-network, message-switching-techniques — https://www.geeksforgeeks.org/computer-networks/difference-between-circuit-switching-and-packet-switching/*
+### Common exam traps & quick MCQ facts
+- Circuit switching works at the **Physical layer**; packet switching at **Data link / Network**.
+- Circuit switching has **three phases**; packet switching (datagram) has none.
+- Telephone network = circuit switching; Internet = packet switching.
+- Datagram = connectionless; virtual circuit = connection-oriented packet switching.
+- Message switching = store-and-forward of the **whole message**.
+- Circuit-switching delay is uniform; packet-switching delay varies.
+- Circuit switching wastes bandwidth when idle.
+- ARPANET = first WAN packet-switching network.
+- X.25, Frame Relay, ATM = virtual-circuit packet switching.
+
+### How to answer the previous questions
+- **"Why is packet switching suitable for Internet / digital data?"** → bursty traffic, shared links, low cost, scalability, fault tolerance, small-packet error recovery.
+- **"Difference between circuit and packet switching; which is used on the Internet and why"** → comparison table; packet switching, with justification above.
+- **"Prefer packet switching? How does it work step by step? Applications?"** → yes; the 7 steps and application list above.
+- **MCQ "delivery delayed because data stored in RAM"** → message switching (store-and-forward).
+- **MCQ "first wide-area packet-switching network"** → ARPANET.
+- **MCQ "direct connection between sender and receiver"** → circuit switching: data sent continuously over the dedicated path.
+
+*Source (GfG): difference-between-circuit-switching-and-packet-switching, circuit-switching-in-computer-network, packet-switching-and-delays-in-computer-network, message-switching-techniques — https://www.geeksforgeeks.org/computer-networks/difference-between-circuit-switching-and-packet-switching/. The delay example and switch-type list are standard knowledge (not from GfG).*
 
 **Previous MCQ questions:**
 - **In which type of circuit switching, delivery of data is delayed because data must be stored and retrieved from RAM.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 102 (ET: N/A)]*
@@ -7504,44 +7766,57 @@ In circuit switching only the solid path is reserved. In packet switching packet
 ## IP Packet Fragmentation & Tunneling (2, 4)
 
 ### MTU and why fragmentation is needed
-**MTU (Maximum Transmission Unit)** is the largest amount of data a network can carry in one packet, in bytes. **Ethernet MTU = 1500 bytes** (WAN links can be 9000+). An IPv4 datagram can be up to **65,535 bytes**, so it may be bigger than the MTU of a link on its path. Then it must be split into smaller pieces. This is **fragmentation**. **Path MTU discovery** finds the smallest MTU on the path to avoid fragmenting.
-(Also: **MSS** is the largest TCP data segment, related to the MTU.)
+**MTU (Maximum Transmission Unit)** is the largest amount of data a network can carry in one packet, in bytes. **Ethernet MTU = 1500 bytes** (WAN links can be 9000+ "jumbo"). An IPv4 datagram can be up to **65,535 bytes**, so it may be bigger than the MTU of a link on its path. Then it must be split into smaller pieces. This is **fragmentation**. **Path MTU discovery** finds the smallest MTU on the whole path. (Also: **MSS** is the largest TCP data segment, related to the MTU: MSS = MTU − 40 for IPv4 + TCP headers.)
+
+**Why it is needed:** each network has its own MTU limit; the source may not know the smallest MTU on the route; hardware/protocol limits; and smaller pieces mean less data to resend after a loss. Fragmentation can occur at the **source or at routers**; **reassembly happens only at the destination**.
 
 ### IPv4 header fields used
-- **Identification (16 bits):** same number in all fragments of one datagram.
-- **Flags (3 bits):** **DF** (Do not Fragment): if 1 and the packet is too big, it is **dropped** and an **ICMP error** is sent. **MF** (More Fragments): 1 for every fragment except the last (0).
+- **Identification (16 bits):** same number in all fragments of one datagram (with source IP it identifies the datagram).
+- **Flags (3 bits):** bit 1 reserved; **DF** (Do not Fragment): if 1 and the packet is too big, it is **dropped** and an **ICMP error** ("fragmentation needed") is sent. **MF** (More Fragments): 1 for every fragment except the last (0).
 - **Fragment offset (13 bits):** position of the fragment's data in the original datagram, in units of **8 bytes**.
-- Total length: size of this fragment.
+- **Total length:** size of this fragment. **Header length (IHL):** 5 for a 20-byte header (20/4).
+
+### Rules for fragmenting
+1. Only the **data** is split; the 20-byte header is copied into each fragment (with updated length/flags/offset).
+2. Data in each fragment (except the last) must be a **multiple of 8 bytes**.
+3. Max data per fragment = `floor((MTU − header) / 8) × 8`.
+4. Offset = (data bytes before this fragment) / 8.
+5. MF = 1 for all but the last fragment.
 
 ### Reassembly
-Only the **destination host** puts the fragments back together, matching them by Identification and ordering them by offset.
+Only the **destination host** puts the fragments back together (they may take different paths). Steps: find a fragmented datagram by MF/offset → match by Identification → find the first fragment (offset 0) → order by offset → continue until MF = 0.
 
-### Worked example (GfG)
-A 4000-byte datagram is fragmented into three pieces:
+### Worked examples
+**Example 1 (GfG).** A 4000-byte datagram is fragmented into three pieces:
 - Fragment 1: bytes 0–1399, **offset 0**, MF = 1.
 - Fragment 2: bytes 1400–2799, **offset 1400 / 8 = 175**, MF = 1.
 - Fragment 3: bytes 2800–3999, **offset 2800 / 8 = 350**, MF = 0.
-**Another example:** 3000-byte packet (20-byte header + 2980 data) over MTU 1500. Each fragment can carry 1480 data bytes (a multiple of 8): offsets 0, 185, 370; MF = 1, 1, 0 (last has 20 data bytes).
-For a small packet, e.g. a 22-byte packet over a network with a tiny MTU, split the data part so each piece plus a header fits.
+
+**Example 2.** 3000-byte packet (20-byte header + 2980 data) over MTU 1500. Max data per fragment = 1500 − 20 = 1480 (a multiple of 8). Fragments: data 1480, 1480, 20; offsets 0, 185, 370; MF = 1, 1, 0.
+
+**Example 3 (GfG, efficiency).** MTU 200, IP packet 520 bytes (500 data), header 20. Data per fragment = 180, rounded down to **176** (multiple of 8). Fragments: 176 + 176 + 148 = 3. Header length field = 20/4 = 5. Efficiency = useful/total = 500 / (500 + 3×20) = 500/560 ≈ **89.3%** (GfG shows 89.2%). Throughput = efficiency × bottleneck bandwidth.
+
+**Example 4 (22-byte packet, MTU 3, elementary fragment 1 byte, packet no. 217).** This is the Tanenbaum-style scheme: each fragment is tagged *packet number . elementary-fragment number* with an **end-of-packet (EOP)** bit on the last one. Assuming the MTU limits the data to 3 elementary fragments per piece, the pieces are bytes 0–2, 3–5, 6–8, 9–11, 12–14, 15–17, 18–20, 21 → **8 fragments** numbered `217.0, 217.3, 217.6, 217.9, 217.12, 217.15, 217.18, 217.21`, with EOP = 1 only on the last (217.21). State your assumption about the header in the answer. If a 1-byte header also has to fit in the MTU, only 2 data bytes fit per fragment, giving 11 fragments.
 
 ### Types of fragmentation
-- **Transparent:** the next router re-joins the fragments, so later networks see one packet.
-- **Non-transparent:** fragments travel on separately and are joined only at the destination. **IP uses this**.
+- **Transparent:** the exit router (gateway) of the small-MTU network re-joins the fragments, so later networks see one packet. All fragments must pass the same exit gateway; extra work at each gateway.
+- **Non-transparent:** fragments travel on separately and are joined only at the destination. **IP uses this**; no gateway work, but fragments need numbering info and may be fragmented again.
 
 ### Disadvantages
-Extra load on routers, lower efficiency, **losing one fragment means resending the whole packet**, out-of-order arrival, and it disturbs firewalls and NAT. Excess small packets also waste bandwidth.
+Extra load on routers, lower efficiency, **losing one fragment means resending the whole packet**, out-of-order arrival, only the first fragment has the full upper-layer header (this confuses firewalls and NAT). IPv6 does **not** let routers fragment (only the source does).
 
 ### Tunneling
 **Tunneling** wraps one packet **inside another** so it can cross a network that does not understand it.
-- Example: an **IPv6 packet inside an IPv4 packet** to cross an IPv4-only network.
-- Used in VPNs (GRE, IPsec, L2TP). The tunnel entry adds an outer header; the tunnel exit removes it.
+- Example: an **IPv6 packet inside an IPv4 packet** to cross an IPv4-only network; or a private LAN packet inside a public IP packet in a **VPN**.
+- Used in VPNs (GRE, IPsec, L2TP). The tunnel entry adds an outer header (**encapsulation**); the tunnel exit removes it (**decapsulation**).
 - Tunnels add overhead (e.g. EoIP at least 42 bytes), so the MTU should be set to avoid extra fragmentation.
+- Diagram: `Host A --[IPv6]--> Entry router --[IPv4 header + IPv6 packet]--> Exit router --[IPv6]--> Host B`.
 
 ### TTL and ICMP
-Every router reduces the packet's **TTL** by 1. At 0 the packet is dropped and ICMP "Time Exceeded" is sent. Example question: a packet crossing two routers loses 2 from its TTL.
+Every router reduces the packet's **TTL** by 1. At 0 the packet is dropped and ICMP "Time Exceeded" is sent. A packet starting with TTL 32 that crosses *k* routers arrives with at most 32 − k. (For the LAN/ISP figure question, count the routers crossed before R and subtract.)
 
 ### Packets and layers
-A packet visits the **network layer at every router and at both hosts**, and the **data link layer at every hop** (each link re-frames it). For source S → router R → destination D: the network layer is visited 3 times and the data link layer 4 times (2 at hosts + 2 at the router).
+A packet visits the **network layer at every router and at both hosts**, and the **data link layer at every hop**. For source S → router R → destination D: network layer visited 3 times (S, R, D); data link layer 4 times (S, R in, R out, D).
 
 ```mermaid
 flowchart LR
@@ -7555,7 +7830,24 @@ flowchart LR
 ```
 The router cuts the big packet into pieces that fit the next link. The destination puts the pieces back together.
 
-*Source (GfG): fragmentation-network-layer, what-is-mtumaximum-transmission-unit, how-mtu-and-mss-affect-networks — https://www.geeksforgeeks.org/computer-networks/fragmentation-network-layer/*
+### Common exam traps & quick MCQ facts
+- Ethernet MTU = **1500 bytes**; max IPv4 datagram = **65,535 bytes**.
+- Offset is in **8-byte units**; every non-last fragment's data is a multiple of 8.
+- MF = 0 only on the **last** fragment (and unfragmented packets).
+- DF = 1 + too big → dropped + ICMP error.
+- Reassembly at the **destination only** (IP is non-transparent).
+- Identification field is the same in all fragments.
+- S→R→D: network layer 3 visits, data link layer 4 visits.
+- Tunneling = packet inside a packet (e.g. IPv6 over IPv4, VPN).
+
+### How to answer the previous questions
+- **Define fragmentation; transparent vs non-transparent with diagram** → MTU definition, then the two types above; draw gateway re-joining versus destination re-joining.
+- **TCP/IP tunneling** → encapsulation at entry, decapsulation at exit, IPv6-in-IPv4/VPN diagram.
+- **Why fragmentation is needed; types** → different MTUs, unknown path MTU, smaller retransmissions; then types.
+- **22-byte packet, MTU 3** → Example 4 numbering (state the assumption).
+- **TTL at R / visits to network and data link layers** → TTL decreases per router; S→R→D = 3 network, 4 data-link visits.
+
+*Source (GfG): fragmentation-network-layer, what-is-mtumaximum-transmission-unit, how-mtu-and-mss-affect-networks — https://www.geeksforgeeks.org/computer-networks/fragmentation-network-layer/. Tanenbaum-style numbering (Example 4) and the tunneling diagram are standard textbook content (not from GfG).*
 
 **Previous MCQ questions:**
 - **In the diagram shown below. L1 is an Ethernet LAN and L2 is a Token-Ring LAN. An IP packet originates from sender S and traverses to R, as shown. The link within each ISP, and across two ISPs, are all point to point optical links. The initial value of TTL is 32. The maximum possible value of TTL field when R receives the datagram is-** *[Rupali Bank Ltd…
