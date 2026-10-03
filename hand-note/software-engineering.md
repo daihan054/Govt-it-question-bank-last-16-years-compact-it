@@ -4171,22 +4171,53 @@ UX decides the *shape* of the experience before UI paints the final visual layer
 
 **CI/CD** automates how code moves from a developer's machine to production, and is central to modern **DevOps** practice (merging Development and Operations into one collaborative workflow).
 
+**Full form:** CI/CD = **Continuous Integration and Continuous Delivery / Continuous Deployment**. GfG: CI/CD automates the **building, testing and releasing** of applications, and plays a foundational role in DevOps.
+
+**Simple definition:** every time a developer saves (commits) code, a robot automatically builds it, tests it and — if everything is fine — gets it ready to go live (or even puts it live).
+
+**Real-life analogy:** a car factory assembly line. Each part (code change) is checked by machines as soon as it arrives, instead of waiting until the whole car is built to discover that the doors do not fit.
+
+> Note: some question papers write "**CI/DI**". It means the same idea — Continuous Integration / Continuous Delivery (or Deployment). Answer it as CI/CD and mention this.
+
+### Life before and after CI/CD (GfG)
+
+| Before CI/CD | After CI/CD |
+|---|---|
+| Code merged rarely → big **integration conflicts** ("integration hell") | Developers commit **frequently** to a shared repository |
+| **Manual testing** → bugs found late | **Automated build and test** on every commit |
+| Long deployments, changes released in **large risky batches** | **Small, frequent** updates |
+| Dev and Ops teams separate | Better transparency and **collaboration** |
+
 ### Continuous Integration (CI)
 
-Developers merge their code changes into a **shared repository frequently** (often several times a day), and each merge automatically triggers a **build and test run**, catching integration problems early instead of at the end.
+Developers merge their code changes into a **shared repository frequently** (often several times a day), and each merge automatically triggers a **build and test run**, catching integration problems early instead of at the end. If the build fails, the developer is **notified immediately** (GfG).
+
+#### CI workflow — step by step (GfG)
+
+1. Developer writes/changes code and **commits** it.
+2. The **CI tool** (e.g., Jenkins) automatically builds the code and runs automated tests.
+3. **Issues detected** — failed build/test is reported to the developer.
+4. Developer **fixes** and recommits.
+5. **Validation success** — build and tests pass.
+6. Validated code is **merged into the main branch**.
+7. Application is **ready** for the next environment (staging).
 
 ### Continuous Delivery vs Continuous Deployment (both called "CD")
 
 ```
 Continuous Delivery    : every change that passes automated tests is
-                         READY to release, but a human still gives
-                         MANUAL approval before it actually goes to production
+                         READY to release (deployed to STAGING), but a
+                         human still gives MANUAL approval before it
+                         actually goes to production
 Continuous Deployment    : goes a step further — every passing change is
                          released to production AUTOMATICALLY, with no
-                         manual approval step
+                         manual approval step (needs very strong automated
+                         testing and monitoring)
 ```
 
 ### A typical CI/CD pipeline
+
+Short version:
 
 ```
 1. Checkout : pull the latest code from the repository
@@ -4196,30 +4227,145 @@ Continuous Deployment    : goes a step further — every passing change is
                     automatically) to production
 ```
 
+Full pipeline components (GfG):
+
+| # | Stage | What happens |
+|---|---|---|
+| 1 | Commit change | Code change saved in version control (Git) |
+| 2 | Build trigger | System detects the commit and starts the pipeline |
+| 3 | Build | Code compiled and packaged into a deployable **artifact** |
+| 4 | Build outcome notification | Success/failure sent to developers |
+| 5 | Test execution | Automated tests check functionality and quality |
+| 6 | Test outcome notification | Results shared with the team |
+| 7 | Deliver build to staging | Deployed to a production-like environment for final checks |
+| 8 | Deploy to production | Released to end users |
+
+```mermaid
+flowchart LR
+    C["Code committed"] --> B["Automated Build"]
+    B --> T["Automated Test"]
+    T --> S["Deploy to staging"]
+    S -->|"manual approval: Continuous Delivery"| P["Production"]
+    S -->|"automatic: Continuous Deployment"| P
+```
+
+#### Example pipeline file (GitHub Actions, simplified — not from GfG)
+
+```yaml
+name: CI
+on: [push]                     # run on every push (commit)
+jobs:
+  build-test:
+    runs-on: ubuntu-latest      # fresh Linux machine
+    steps:
+      - uses: actions/checkout@v4   # 1. checkout code
+      - run: mvn package            # 2. build (Java/Maven)
+      - run: mvn test               # 3. run unit tests
+```
+
+- Every `git push` starts this job automatically.
+- If `mvn test` fails, the job turns **red** and the developer gets a notification.
+
 | Point | CI | Continuous Delivery | Continuous Deployment |
 |---|---|---|---|
 | Focus | Merging + auto build/test | Always release-ready | Fully automatic release |
 | Human approval needed | N/A | Yes, before production | No |
+| Ends at | Tested build / main branch | Staging (prod with a click) | Production |
 | Goal | Catch integration bugs early | Reduce release risk | Fastest possible delivery |
 
-### Why it matters
+### DevOps — the culture around CI/CD
+
+**GfG definition:** DevOps is "a modern approach to software development that brings **development and operations** teams together to deliver applications faster and more reliably."
+
+Core principles (GfG): collaboration between Dev and Ops; **automation** of build, test, deploy; faster, more frequent releases; better reliability and **monitoring**.
+
+#### DevOps lifecycle — 8 phases (GfG)
+
+| # | Phase | What happens | Common tools (GfG) |
+|---|---|---|---|
+| 1 | **Plan** | Requirements, backlog, sprint planning, user stories | Jira, Confluence, Trello, Azure Boards |
+| 2 | **Code** | Write code, code review, branches | Git, GitHub, GitLab, Bitbucket |
+| 3 | **Build** | Compile and package into artifacts | Jenkins, Maven, Gradle, Docker |
+| 4 | **Test** | Automated unit, integration, security, performance tests | Selenium, JUnit, TestNG, SonarQube, JMeter |
+| 5 | **Release** | Versioning, approval, release scheduling | Git tags, Jenkins, ArgoCD |
+| 6 | **Deploy** | Push to production; blue-green, canary, rolling updates | Kubernetes, Helm, Ansible, Terraform |
+| 7 | **Operate** | Day-to-day running, uptime, reliability | Kubernetes, cloud consoles |
+| 8 | **Monitor** | Logs, metrics, alerts; feedback goes back to Plan | Prometheus, Grafana, ELK Stack, Datadog, New Relic |
+
+```mermaid
+flowchart LR
+    P1["Plan"] --> P2["Code"]
+    P2 --> P3["Build"]
+    P3 --> P4["Test"]
+    P4 --> P5["Release"]
+    P5 --> P6["Deploy"]
+    P6 --> P7["Operate"]
+    P7 --> P8["Monitor"]
+    P8 -->|"feedback"| P1
+```
+
+(The DevOps symbol is an **infinity loop** — Dev on the left half, Ops on the right half; not from GfG.)
+
+#### Deployment strategies (GfG names them)
+
+- **Blue-green:** two identical environments; switch traffic from old (blue) to new (green) at once; easy rollback.
+- **Canary:** release to a small % of users first, then everyone (not from GfG detail).
+- **Rolling update:** replace servers/instances one by one (not from GfG detail).
+
+| Point | Traditional (Waterfall) | Agile | DevOps (not from GfG) |
+|---|---|---|---|
+| Teams | Separate dev, test, ops | Dev + business together | Dev + Ops (+ QA) together |
+| Release | Once, at the end | Every sprint | Continuously, many times a day |
+| Automation | Low | Medium | Very high (CI/CD) |
+
+### Common CI/CD tools (GfG)
+
+| Tool | Note |
+|---|---|
+| **Jenkins** | Open-source automation server — the most famous CI tool |
+| **GitHub Actions** | CI/CD built into GitHub |
+| **GitLab CI/CD** | Built into GitLab |
+| Concourse, GoCD, Spinnaker, Screwdriver | Other pipeline / CD tools (Spinnaker = multi-cloud CD) |
+| Docker, Kubernetes | Containers and orchestration used in build/deploy |
+
+### Best practices (GfG)
+
+1. Keep application code **and pipeline configuration** in version control.
+2. Add code-quality and **security checks** in the pipeline.
+3. Monitor performance; fix **flaky tests** quickly.
+4. Use **caching** to speed up builds.
+5. Keep logs and reports accessible.
+6. Use **deployment approvals** or **automatic rollback** for production safety.
+
+### Why it matters (advantages)
 
 ```
 Catches bugs EARLY, when they are cheap to fix, instead of late
 Removes slow, error-prone MANUAL deployment steps
-Enables much FASTER, more frequent releases
+Enables much FASTER, more frequent releases (smaller, less risky)
 Improves collaboration between developers and operations teams (DevOps)
 ```
 
-```mermaid
-flowchart LR
-    C[Code committed] --> B[Automated Build]
-    B --> T[Automated Test]
-    T --> D[Deploy to staging/production]
-```
-CI/CD's whole purpose is to make this chain run automatically, every single time code changes, instead of it being a slow, manual, once-in-a-while event.
+**Disadvantages / challenges (not from GfG):** setup cost and learning curve; needs good automated tests (bad tests = false confidence); pipeline maintenance; culture change is hard.
 
-*Source (GfG): Introduction to CI/CD — https://www.geeksforgeeks.org/devops/what-is-ci-cd/*
+### Common exam traps & quick MCQ facts
+
+- CI = **Continuous Integration**; CD = **Continuous Delivery** or **Continuous Deployment**.
+- Continuous **Delivery** = manual approval before production; Continuous **Deployment** = no manual step.
+- CI triggers a build + test on **every commit** to a shared repository.
+- **Jenkins** = open-source CI server (most asked tool).
+- DevOps = **Dev**elopment + **Op**eration**s**.
+- DevOps lifecycle: Plan → Code → Build → Test → Release → Deploy → Operate → Monitor.
+- Monitoring tools: Prometheus, Grafana; containers: Docker; orchestration: Kubernetes; IaC: Terraform, Ansible.
+- **Blue-green deployment** = two identical environments, switch traffic.
+- **Staging** = production-like environment for final testing.
+- CI/CD replaces large risky releases with **small frequent** ones.
+
+### How to answer the previous questions
+
+- **"What is CI/DI (CI/CD) development model?":** expand the full form (say CI/DI = CI/CD), define CI, Continuous Delivery and Continuous Deployment, draw the pipeline (commit → build → test → staging → production), give the CI vs Delivery vs Deployment table, name tools (Jenkins, GitHub Actions, GitLab CI) and 3–4 benefits. Mention it is the core practice of DevOps.
+
+*Source (GfG): Introduction to CI/CD, Introduction to DevOps, DevOps Lifecycle — https://www.geeksforgeeks.org/devops/what-is-ci-cd/, https://www.geeksforgeeks.org/devops/introduction-to-devops/, https://www.geeksforgeeks.org/devops/devops-lifecycle/ (lifecycle phases taken from search summary of this page). GitHub Actions YAML, canary/rolling detail, infinity symbol, Waterfall/Agile/DevOps table and disadvantages are (not from GfG).*
 
 **Previous Written questions:**
 - **What is CI/DI development model?** *[Islami Bank PLC Quality Assurance (QA) Engineer 14.03.2025 compact it 1333 (ET: BUET)]*
@@ -4228,11 +4374,34 @@ CI/CD's whole purpose is to make this chain run automatically, every single time
 
 Since this bank already asks about ISO 9126 quality characteristics as part of design metrics, CMMI — the standard framework for judging an *organisation's* process maturity — is a plausible, closely related next topic.
 
-### What CMMI is
+### What CMM and CMMI are
 
 **Capability Maturity Model Integration (CMMI)** rates how mature and disciplined an organisation's software development *process* is — not the software itself, but how consistently and reliably the organisation builds it.
 
-### The five maturity levels
+- **CMM (Capability Maturity Model)** was developed by the **SEI — Software Engineering Institute** (Carnegie Mellon University, USA). GfG: "CMM specifies an increasing series of levels of a software development organization." It is called **SEI-CMM**.
+- **CMMI** is the **successor of CMM**. GfG: because "CMM is a reference model of matured practices in a **specific discipline**, it becomes difficult to integrate these disciplines." CMMI **integrates** software engineering, systems engineering and people management into one framework.
+
+**Simple definition:** CMMI is a "grade card" for a software company's working style. Level 1 = chaos; Level 5 = a company that keeps measuring and improving how it works.
+
+**Real-life analogy:** a kitchen. Level 1 cooks by instinct; Level 3 every cook follows the same written recipe; Level 5 the recipe itself is measured (taste scores, cooking time) and improved every month.
+
+### Objectives of CMMI (GfG)
+
+1. Meet customer needs and expectations.
+2. Create value for investors.
+3. Increase market growth.
+4. Improve product and service quality.
+5. Build industry reputation.
+
+### Two representations of CMMI (GfG)
+
+| Point | Staged representation | Continuous representation |
+|---|---|---|
+| Idea | Fixed sequence of improvements; each stage is the foundation for the next | Organisation **chooses** specific process areas to improve |
+| Measures | **Maturity levels** (1–5) of the whole organisation | **Capability levels** (0–5) of individual processes |
+| Benefit | Easy **comparison between organisations** | Focus on processes that matter most / highest risk |
+
+### The five maturity levels (staged)
 
 ```
 Level 1 - Initial     : processes are AD HOC, unpredictable, depend on
@@ -4248,6 +4417,55 @@ Level 5 - Optimizing           : the organisation continuously improves its
                         techniques
 ```
 
+GfG detail per level:
+- **Level 1 Initial:** no management control, "unpredictable outcomes", **no KPAs**.
+- **Level 2 Managed:** requirements are managed, processes follow documented plans, projects become **predictable**, less risk.
+- **Level 3 Defined:** "Processes are well characterized and described using **standards**, proper procedures, and methods."
+- **Level 4 Quantitatively Managed:** quantitative (number-based) objectives; **statistical analysis** guides improvement.
+- **Level 5 Optimizing:** "continuous improvement in processes and their performance" — incremental and innovative.
+
+### Capability levels (continuous) — 0 to 5 (GfG)
+
+| Level | Name | Meaning |
+|---|---|---|
+| 0 | **Incomplete** | Process partly or not performed |
+| 1 | **Performed** | Process is done, but not stable; no schedule/quality guarantee |
+| 2 | **Managed** | Planned, monitored and controlled |
+| 3 | **Defined** | Standardised as per organisational guidelines |
+| 4 | **Quantitatively Managed** | Controlled with statistics and metrics |
+| 5 | **Optimizing** | Continuous performance improvement |
+
+Trap: capability levels start at **0**; maturity levels start at **1**.
+
+### Original SEI-CMM levels with Key Process Areas (KPAs) (GfG)
+
+Note: in the **old CMM**, Level 2 is called **Repeatable** and Level 4 is called **Managed**.
+
+| CMM Level | Name | Key Process Areas (KPAs) |
+|---|---|---|
+| 1 | Initial | None |
+| 2 | **Repeatable** | Project planning, configuration management, requirements management, subcontract management, software quality assurance |
+| 3 | Defined | Peer reviews, intergroup coordination, organisation process definition, organisation process focus, training programs |
+| 4 | **Managed** | Software quality management, quantitative management |
+| 5 | Optimizing | Process change management, technology change management, **defect prevention** |
+
+```mermaid
+flowchart LR
+    L1["1 Initial"] --> L2["2 Managed / Repeatable"]
+    L2 --> L3["3 Defined"]
+    L3 --> L4["4 Quantitatively Managed"]
+    L4 --> L5["5 Optimizing"]
+```
+Each level builds on the one before it — an organisation cannot skip straight to "continuously optimising" a process it has not even standardised yet.
+
+| Level | Focus | Analogy |
+|---|---|---|
+| 1 | Chaos, individual effort | No recipe, just cooking on instinct |
+| 2 | Project-level discipline | Each cook keeps their own recipe notebook |
+| 3 | Standard, documented process | Everyone uses the same recipe |
+| 4 | Measured with numbers | Cooking time and taste are measured |
+| 5 | Continuous improvement | The recipe itself keeps getting refined |
+
 ### Why it matters in practice
 
 ```
@@ -4257,22 +4475,65 @@ Higher CMMI level generally correlates with fewer defects, more
 predictable schedules and costs
 ```
 
-| Level | Focus | Analogy |
+### Shortcomings of CMM (GfG)
+
+- Companies may chase the **level badge** instead of real improvement.
+- Emphasises **documentation** over outcomes.
+- Lacks formal theory and enough empirical validation; improvement hard to measure.
+- Not suitable for **small teams**; less agile for fast-changing technology/business.
+
+| Aspect | CMM | CMMI |
 |---|---|---|
-| 1 | Chaos, individual effort | No recipe, just cooking on instinct |
-| 3 | Standard, documented process | Everyone uses the same recipe |
-| 5 | Continuous improvement | The recipe itself keeps getting refined |
+| Scope | Software engineering only | Many disciplines (software, systems, hardware, people) |
+| Flexibility | Rigid, predefined practices | Can be tailored; staged or continuous |
+| Adoption | Software industry | Broader, cross-industry |
 
-```mermaid
-flowchart LR
-    L1[1 Initial] --> L2[2 Managed]
-    L2 --> L3[3 Defined]
-    L3 --> L4[4 Quantitatively Managed]
-    L4 --> L5[5 Optimizing]
-```
-Each level builds on the one before it — an organisation cannot skip straight to "continuously optimising" a process it has not even standardised yet.
+### Software quality standards — ISO 9000 and ISO 9126
 
-*Source (GfG): Capability Maturity Model Integration (CMMI) — https://www.geeksforgeeks.org/software-engineering/capability-maturity-model-integration-cmmi/*
+**ISO 9000 (GfG):** "a set of International Standards on quality management and quality assurance developed to help companies effectively document the quality system elements needed to an efficient quality system." **ISO 9000-3** gives guidelines for applying it to the creation, supply, installation and maintenance of **software**. (ISO 9001 is the certifiable standard — not from GfG.)
+
+| Aspect | ISO 9000 | SEI-CMM |
+|---|---|---|
+| Purpose | Document the quality system | Define maturity levels of a software organisation |
+| Focus | Customer–supplier relationship; reduce customer's risk in choosing a vendor | Help the supplier improve its **internal** processes |
+| Origin | Hard-goods **manufacturing** | **Software** industry |
+| Acceptance | Most countries | Mainly USA |
+| Levels | **One** acceptance level (pass/fail) | **Five** levels |
+| Validity | **3 years** | No expiry |
+| Sector | Multi-sector | IT/ITES |
+| Strategy | Repeatable standards | Continuous improvement |
+| Assessment | **Audit**-based | **Appraisal**-based |
+
+**ISO/IEC 9126** (product quality model, already used in this bank's design-metrics topic) lists six characteristics: **Functionality, Reliability, Usability, Efficiency, Maintainability, Portability** (memory trick "FRUEMP"). It was replaced by **ISO/IEC 25010** (not from GfG).
+
+| Standard | Judges | Type |
+|---|---|---|
+| CMM / CMMI | Organisation's **process maturity** | Process model (levels) |
+| ISO 9000 / 9001 | Organisation's **quality management system** | Certification (audit) |
+| ISO/IEC 9126 / 25010 | The **software product** quality | Product quality model |
+
+### Common exam traps & quick MCQ facts
+
+- CMM developed by **SEI** (Software Engineering Institute), Carnegie Mellon University.
+- CMMI = Capability Maturity Model **Integration**; successor of CMM.
+- 5 maturity levels: **Initial, Managed (Repeatable), Defined, Quantitatively Managed (Managed), Optimizing**.
+- Level 1 has **no KPA**.
+- **Defect prevention** is a KPA of Level **5**.
+- **Peer reviews** and **training** are Level **3** KPAs; **configuration management** and **SQA** are Level **2**.
+- Capability levels: **0–5** (start at Incomplete); maturity levels: **1–5**.
+- Staged → maturity levels; Continuous → capability levels.
+- ISO 9000 has **one** level, valid **3 years**, audit-based; CMM has **five** levels, appraisal-based.
+- ISO 9126 six attributes: Functionality, Reliability, Usability, Efficiency, Maintainability, Portability.
+
+### How to answer the previous questions
+
+No previous questions yet. Likely patterns:
+- **"What is CMMI? Describe its maturity levels":** definition + SEI origin + 5-level list with one line each + mermaid ladder.
+- **"Staged vs continuous / maturity vs capability levels":** use the two tables above.
+- **"ISO 9000 vs SEI-CMM":** draw the 6–8 row comparison table.
+- **MCQ "Which level has defect prevention / peer reviews?":** use the KPA table.
+
+*Source (GfG): Capability Maturity Model Integration (CMMI), Capability Maturity Model (CMM), Difference between ISO9000 and SEI-CMM — https://www.geeksforgeeks.org/software-engineering/capability-maturity-model-integration-cmmi/, https://www.geeksforgeeks.org/software-engineering-capability-maturity-model-cmm/, https://www.geeksforgeeks.org/difference-between-iso9000-and-sei-cmm/. ISO 9001, ISO 25010, FRUEMP mnemonic and the three-standard table are (not from GfG).*
 
 ## COCOMO Model & Effort Estimation (0, 0)
 
@@ -4280,34 +4541,178 @@ Since Function Point Analysis is already covered in this bank's Cost Estimation 
 
 ### What COCOMO is
 
-The **Constructive Cost Model (COCOMO)**, proposed by Barry Boehm in 1981, estimates a project's **effort** (in person-months), **cost** and **schedule** from its estimated **size**, measured in KLOC (thousands of lines of code).
+The **Constructive Cost Model (COCOMO)**, proposed by **Barry Boehm in 1981**, estimates a project's **effort** (in person-months), **cost** and **schedule** from its estimated **size**, measured in **KLOC** (thousands of lines of code).
 
-### Basic COCOMO formula
+GfG: "COCOMO Model is a **procedural cost estimate model** for software projects", used to predict size, effort, cost, time and quality.
 
-```
-Effort (person-months) = a x (KLOC)^b
-Development Time (months) = c x (Effort)^d
+**Simple idea:** "Tell me how big the program will be (in thousand lines), and what kind of project it is — I will tell you how many person-months and how many calendar months it needs."
 
-Project types (each with its own a, b, c, d constants):
-    Organic       : small, simple, familiar team, flexible requirements
-    Semi-detached   : medium size and complexity, mixed team experience
-    Embedded          : complex, tightly constrained by hardware/deadlines
-```
+**Key terms:**
+- **KLOC** = Kilo (thousand) Lines Of Code. 32,000 lines = 32 KLOC.
+- **Effort (E or PM)** = total work in **person-months** (1 person working 1 month = 1 PM).
+- **Development time (Tdev)** = calendar months from start to finish.
+- **Staff (persons required)** = Effort / Time.
+
+### The three project types (modes) (GfG)
+
+| Aspect | Organic | Semi-detached | Embedded |
+|---|---|---|---|
+| Size | **2–50 KLOC** | **50–300 KLOC** | **300+ KLOC** |
+| Complexity | Low | Medium | High |
+| Team | Small, highly experienced, familiar | Mixed experience | Experts required |
+| Environment / constraints | Flexible, familiar | Moderate | Strict (hardware, deadlines, regulations) |
+| Example | Simple payroll / inventory system | System that interfaces with existing systems, e.g. a new DBMS | Flight control / ATM / air-traffic software |
 
 ### The three COCOMO levels of detail
 
 ```
 Basic COCOMO         : a rough, early estimate from KLOC alone
-Intermediate COCOMO     : adds "cost drivers" (attributes like required
+Intermediate COCOMO     : adds 15 "cost drivers" (attributes like required
                         reliability, team experience, tool use) to refine
-                        the basic estimate
+                        the basic estimate via an EAF multiplier
 Detailed COCOMO           : applies cost drivers to EACH PHASE of the
                         project separately, for the most precise estimate
 ```
 
+### 1. Basic COCOMO — formulas
+
+```
+Effort (person-months)     E    = a x (KLOC)^b
+Development Time (months)  Tdev = c x (E)^d
+Persons required           P    = E / Tdev
+```
+
+Symbols: `a, b, c, d` = constants that depend on the project type; `KLOC` = estimated size.
+
+| Project type | a | b | c | d |
+|---|---|---|---|---|
+| Organic | **2.4** | **1.05** | 2.5 | **0.38** |
+| Semi-detached | **3.0** | **1.12** | 2.5 | **0.35** |
+| Embedded | **3.6** | **1.20** | 2.5 | **0.32** |
+
+Note: `b > 1` means effort grows **faster than size** (diseconomy of scale): double the code → more than double the effort. `c` is always 2.5.
+
+#### Worked example 1 — 4 KLOC, organic (GfG code output)
+
+1. E = 2.4 × 4^1.05 = 2.4 × 4.287 = **10.29 PM**
+2. Tdev = 2.5 × 10.29^0.38 = 2.5 × 2.425 = **6.06 months**
+3. Staff = 10.29 / 6.06 = 1.7 ≈ **2 persons**
+
+#### Worked example 2 — 400 KLOC in all three modes (GfG)
+
+| Mode | Effort E | Tdev |
+|---|---|---|
+| Organic: 2.4 × 400^1.05 | ≈ **1295 PM** | 2.5 × 1295^0.38 ≈ **38 months** |
+| Semi-detached: 3.0 × 400^1.12 | ≈ **2462 PM** | 2.5 × 2462^0.35 ≈ **38 months** |
+| Embedded: 3.6 × 400^1.20 | ≈ **4772 PM** | 2.5 × 4772^0.32 ≈ **38 months** |
+
+Lesson: same size, but embedded needs about **3.7×** the effort of organic. Time stays almost the same — more people are added instead.
+
+#### Worked example 3 — 32 KLOC, semi-detached (computed, not from GfG)
+
+1. 32^1.12 = e^(1.12 × ln 32) = e^(1.12 × 3.466) = e^3.882 ≈ 48.5
+2. E = 3.0 × 48.5 ≈ **145.5 PM**
+3. 145.5^0.35 = e^(0.35 × 4.980) = e^1.743 ≈ 5.71 → Tdev = 2.5 × 5.71 ≈ **14.3 months**
+4. Staff = 145.5 / 14.3 ≈ **10 persons**
+5. If one person-month costs Tk 1,00,000 → cost ≈ 145.5 × 1,00,000 = **Tk 1.455 crore**.
+
+**Exam tip for calculating powers by hand:** x^y = e^(y × ln x). Keep ln 2 = 0.693, ln 10 = 2.303.
+
+### 2. Intermediate COCOMO — cost drivers and EAF
+
+Basic COCOMO uses size alone. Intermediate COCOMO multiplies by an **Effort Adjustment Factor (EAF)** built from **15 cost drivers**, each rated Very Low … Extra High and given a multiplier (nominal = 1.00). EAF = product of all 15 multipliers.
+
+| Category | Cost drivers (GfG) |
+|---|---|
+| **Product** attributes | Required software reliability, size of application database, product complexity |
+| **Hardware** attributes | Run-time performance constraints, memory constraints, volatility of virtual machine environment, required turnaround time |
+| **Personnel** attributes | Analyst capability, software engineering capability, applications experience, virtual machine experience, programming language experience |
+| **Project** attributes | Use of software tools, application of software engineering methods, required development schedule |
+
+```
+PM   = a x (KLOC)^b x EAF
+Tdev = c x (PM)^d
+```
+
+| Project type | a | b | c | d |
+|---|---|---|---|---|
+| Organic | **3.2** | 1.05 | 2.5 | 0.38 |
+| Semi-detached | 3.0 | 1.12 | 2.5 | 0.35 |
+| Embedded | **2.8** | 1.20 | 2.5 | 0.32 |
+
+(Only `a` changes for organic and embedded compared with Basic.)
+
+#### Worked example 4 — 32 KLOC organic, high reliability (EAF = 1.15) (computed, not from GfG)
+
+1. 32^1.05 = e^(1.05 × 3.466) = e^3.639 ≈ 38.05
+2. PM = 3.2 × 38.05 × 1.15 ≈ 121.8 × 1.15 ≈ **140 PM**
+3. Tdev = 2.5 × 140^0.38 = 2.5 × e^(0.38 × 4.942) = 2.5 × 6.54 ≈ **16.3 months**
+4. Staff ≈ 140 / 16.3 ≈ **8.6 → 9 persons**
+
+A driver rated **above nominal** that makes work harder (high reliability) has a multiplier > 1; good team capability gives a multiplier < 1.
+
+### 3. Detailed COCOMO
+
+GfG: Detailed COCOMO "goes beyond Basic and Intermediate COCOMO by diving deeper into project-specific factors". It applies the cost drivers **phase by phase**. The six phases (GfG):
+
+1. Planning and requirements
+2. System design
+3. Detailed design
+4. Coding and unit testing
+5. Integration and testing
+6. Maintenance (cost of maintenance)
+
+### Code — Basic COCOMO in C (based on GfG program)
+
+```c
+#include <stdio.h>
+#include <math.h>
+int main() {
+    double table[3][4] = {{2.4,1.05,2.5,0.38},   /* organic       */
+                          {3.0,1.12,2.5,0.35},   /* semi-detached */
+                          {3.6,1.20,2.5,0.32}};  /* embedded      */
+    const char *mode[] = {"Organic","Semi-Detached","Embedded"};
+    double kloc = 4;
+    int m = (kloc <= 50) ? 0 : (kloc <= 300) ? 1 : 2;      /* choose mode by size */
+    double E = table[m][0] * pow(kloc, table[m][1]);      /* effort  */
+    double T = table[m][2] * pow(E, table[m][3]);         /* time    */
+    printf("The mode is %s\n", mode[m]);
+    printf("Effort = %g Person-Month\n", E);
+    printf("Development Time = %g Months\n", T);
+    printf("Average Staff Required = %.0f Persons\n", E / T);
+    return 0;
+}
+```
+
+Expected output (GfG):
+
+```
+The mode is Organic
+Effort = 10.289 Person-Month
+Development Time = 6.06237 Months
+Average Staff Required = 2 Persons
+```
+
+```mermaid
+flowchart LR
+    K["Estimated KLOC + project type"] --> F["Effort = a x KLOC^b (x EAF)"]
+    F --> T["Time = c x Effort^d"]
+    T --> S["Staff = Effort / Time"]
+```
+Everything else in a COCOMO estimate flows from that one starting number — how big, in lines of code, the finished project is expected to be.
+
 ### COCOMO II
 
-An updated version accounting for modern practices (object-oriented development, reuse, rapid prototyping) that the original 1981 model did not anticipate.
+An updated version (1995/2000, not from GfG) accounting for modern practices (object-oriented development, reuse, rapid prototyping) that the original 1981 model did not anticipate. Its sub-models: **Application Composition**, **Early Design**, **Post-Architecture** (not from GfG); it can use object points / function points as size.
+
+### Advantages and disadvantages (GfG)
+
+| Advantages | Disadvantages |
+|---|---|
+| Systematic, transparent cost estimation | Assumes **size** is the main cost factor |
+| Estimates cost at different development stages | Ignores some team-specific characteristics |
+| Identifies factors that affect cost and effort | Needs size (KLOC) early — hard to guess |
+| Helps judge project feasibility | Based on assumptions; may be inaccurate |
 
 | Point | COCOMO | Function Point Analysis |
 |---|---|---|
@@ -4315,14 +4720,29 @@ An updated version accounting for modern practices (object-oriented development,
 | Language-dependent? | Yes — lines of code varies by language | No |
 | Best used | Once code size can be estimated | Very early, before code exists |
 
-```mermaid
-flowchart LR
-    K[Estimated KLOC] --> F["Effort = a × KLOC^b"]
-    F --> T["Time = c × Effort^d"]
-```
-Everything else in a COCOMO estimate flows from that one starting number — how big, in lines of code, the finished project is expected to be.
+### Common exam traps & quick MCQ facts
 
-*Source (GfG): COCOMO Model - Software Engineering — https://www.geeksforgeeks.org/software-engineering/software-engineering-cocomo-model/*
+- COCOMO = **Constructive Cost Model**, by **Barry Boehm, 1981**.
+- It is an **algorithmic / empirical** estimation model; size unit = **KLOC**.
+- Three modes: **organic, semi-detached, embedded**; three levels: **basic, intermediate, detailed**.
+- Basic organic constants: a = 2.4, b = 1.05, c = 2.5, d = 0.38.
+- Embedded has the largest b (**1.20**) → effort grows fastest.
+- `c = 2.5` for all modes.
+- Intermediate COCOMO has **15 cost drivers** in **4** groups (product, hardware, personnel, project).
+- Intermediate organic a = **3.2**; embedded a = **2.8**.
+- EAF = product of cost-driver multipliers; nominal = 1.0.
+- Staff = Effort / Time; effort unit = **person-month**.
+- Organic 2–50 KLOC, semi-detached 50–300, embedded 300+ (GfG).
+
+### How to answer the previous questions
+
+No previous questions yet. Likely patterns:
+- **"What is COCOMO? Explain its types":** definition + three modes table + three levels.
+- **Numeric "Estimate effort and time for an X KLOC organic project":** write formulas, pick constants, show x^y = e^(y ln x) steps exactly as in examples 1–3, give E, Tdev and staff.
+- **"Intermediate COCOMO / cost drivers":** list 4 groups with drivers and show PM = a·KLOC^b·EAF (example 4).
+- **"COCOMO vs Function Point":** use the comparison table.
+
+*Source (GfG): COCOMO Model - Software Engineering — https://www.geeksforgeeks.org/software-engineering/software-engineering-cocomo-model/. Worked examples 3–4, cost in Taka, COCOMO II sub-models/years and the ln trick are (not from GfG).*
 
 ## Software Configuration Management (0, 0)
 
