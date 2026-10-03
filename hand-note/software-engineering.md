@@ -5311,11 +5311,16 @@ Since this bank's Architecture & Design Patterns topic already covers MVC, micro
 
 ### What microservices architecture is
 
-An application is split into many **small, independent services**, each handling one specific business capability, communicating with each other over a network (usually via APIs).
+**Simple definition:** instead of building one big program, you build many **small programs (services)**, each doing one job, and they talk to each other over the network.
+
+**GfG definition:** "Microservices is an architecture where an application is divided into small, independent services that communicate over a network." Each service handles one specific **business capability**, and it can be developed and deployed separately, even in a **different programming language or framework**.
+
+**Real-life analogy:** a big restaurant. A monolith is one cook who takes orders, cooks, makes dessert, washes dishes and handles the bill. Microservices is a team: order counter, grill cook, dessert cook, dishwasher, cashier. If the dessert cook is sick, people can still eat the main course. If the grill is too busy, you hire one more grill cook only — not a whole new restaurant.
 
 ```
 Monolithic architecture   : the WHOLE application is ONE single,
      tightly-connected codebase, deployed as one unit
+     (UI + business logic + data access layer all together)
 Microservices architecture  : the application is SPLIT into many small
      services, each independently developed, deployed and scaled
 ```
@@ -5325,6 +5330,8 @@ Microservices architecture  : the application is SPLIT into many small
 ```
 Loosely coupled    : each service can be changed without forcing changes
                      on the others
+Highly cohesive      : everything inside ONE service is about ONE
+                     business capability (e.g. only payments)
 Independently deployable : one service can be updated/redeployed WITHOUT
                      redeploying the whole application
 Own data store          : each service often manages its OWN database,
@@ -5333,9 +5340,35 @@ Polyglot                  : different services can use DIFFERENT
                      languages/frameworks, whichever fits that service best
 API Gateway                 : a single entry point that routes incoming
                      requests to the correct microservice
+Communicate over network      : via APIs (HTTP/REST, gRPC) or messages
+                     (message broker / queue)
 ```
 
-### Worked example — an e-commerce platform
+### How microservices work — step by step
+
+1. The **client** (web browser or mobile app) sends a request, e.g. "place my order".
+2. The request first reaches the **API Gateway** — the single entry point. It checks **authentication** (who are you?) and **authorization** (are you allowed?).
+3. The gateway asks the **Service Registry / Discovery** where the "Order Service" is currently running (IP address + port), because instances start and stop all the time.
+4. A **Load Balancer** picks one of the running Order Service instances.
+5. The Order Service does its job using **its own database**.
+6. If it needs another service (e.g. Payment), it calls it through an API (**synchronous**, wait for reply) or sends a message through a **message broker** (**asynchronous**, don't wait).
+7. The response goes back through the gateway to the client.
+
+### Core components (GfG list)
+
+| Component | What it does |
+|---|---|
+| Microservice | Small, focused service handling one business capability |
+| API Gateway | Single entry point; routing, authentication, logging, rate limiting |
+| Service Registry & Discovery | Keeps the list of live service instances (IP, port) |
+| Load Balancer | Spreads traffic over many instances of a service |
+| Deployment infrastructure | **Docker** containers + **Kubernetes** orchestration |
+| Message Broker | Asynchronous communication between services (e.g. Kafka, RabbitMQ — not from GfG) |
+| Database per Microservice | Each service owns its own data store |
+| Caching | Faster storage layer that reduces database load |
+| Fault tolerance & resilience | Circuit breakers, retries, timeouts, fallbacks |
+
+### Worked example — an e-commerce platform (Amazon-like)
 
 ```
 Product Catalog Service  --\
@@ -5347,26 +5380,140 @@ Order Management Service   --/
 Each service has its OWN database and can be deployed/scaled independently.
 ```
 
+GfG's fuller Amazon-like list: User, Search, Catalog, Cart, Wishlist, Order Taking, Order Processing, Payment, Logistics, Warehouse, Notification and Recommendation services.
+
+**What happens on a sale day (Eid / Black Friday)?** Only the Cart, Order and Payment services get heavy traffic. In microservices you run, say, 10 copies of Payment Service and still 1 copy of Wishlist Service. In a monolith you must copy the **whole** application 10 times — wasting memory on parts nobody is using.
+
+Real users (GfG): **Amazon** (moved from monolith to services), **Uber**, banking/FinTech (accounts, transactions, payments, risk as separate services), healthcare (records, scheduling, billing).
+
+### Important microservices patterns
+
+| Pattern | Problem it solves | Idea in one line |
+|---|---|---|
+| **API Gateway** | Client should not know 50 service addresses | One front door that routes, authenticates and logs |
+| **Service Registry & Discovery** | Services start/stop, IPs change | Services register themselves; others look them up |
+| **Circuit Breaker** | One failing service makes callers hang and fail too (cascading failure) | After repeated failures, stop calling it, return a fallback; retry after a timeout |
+| **Saga** | A transaction spans many services and databases | Split into local transactions; on failure run **compensating actions** to undo earlier steps |
+| **Database per Service** | Shared DB couples services tightly | Each service owns its private DB |
+| **CQRS** | Reads and writes have different loads | Separate the **Command** (write) model from the **Query** (read) model |
+| **Sidecar** | Logging, monitoring, security repeated in every service | Attach a helper process next to each service |
+| **Serverless (FaaS)** | Don't want to manage servers | Stateless functions triggered by events, scaled by the cloud provider |
+| **Strangler** | Moving from monolith safely | Replace the monolith piece by piece |
+
+#### Circuit breaker states (not from GfG — standard pattern detail)
+
+```
+CLOSED     : normal; calls go through, failures are counted
+   | failures cross a threshold
+   v
+OPEN       : calls are blocked immediately, fallback response returned
+   | after a timeout
+   v
+HALF-OPEN  : a few test calls are allowed
+   -> success : back to CLOSED
+   -> failure : back to OPEN
+```
+
+Analogy: the electrical circuit breaker in your house trips to stop a short circuit from burning the whole wiring.
+
+#### Saga worked example
+
+Order Service creates order → Payment Service charges card → Inventory Service reserves item. If **Inventory fails** (out of stock), the saga runs compensations in reverse: **refund** the payment, then **cancel** the order. There is no single big ACID transaction across services.
+
+### Communication styles
+
+| Style | How | Example | Pro / Con |
+|---|---|---|---|
+| Synchronous | Request–response, caller waits | REST over HTTP, gRPC | Simple; but caller blocks, tight runtime coupling |
+| Asynchronous | Message/event, caller does not wait | Message broker, event queue | Decoupled, resilient; but harder to trace and debug |
+
+### Migrating from a monolith (GfG 9 steps)
+
+1. **Assess** the monolith — find good candidates to pull out.
+2. **Define services** — identify business capabilities and boundaries.
+3. **Migrate gradually** — use the **Strangler Pattern**.
+4. **Define APIs** — clear contracts between services.
+5. **Set up CI/CD** — automate testing and deployment.
+6. **Service discovery** — dynamic service-to-service calls.
+7. **Logging & monitoring** — track performance and failures.
+8. **Manage security** — consistent authentication/authorization.
+9. **Improve iteratively** — refine with feedback.
+
 ### Monolithic vs Microservices
 
 | Point | Monolithic | Microservices |
 |---|---|---|
+| Structure | Single codebase | Distributed services |
+| Coupling | Tightly coupled | Loosely coupled |
 | Deployment | One unit, all at once | Each service independently |
-| Scaling | Scale the WHOLE app | Scale just the busy service |
+| Scaling | Scale the WHOLE app; hard horizontally | Scale just the busy service; easy horizontally |
 | Technology | One stack for everything | Different stacks per service, if wanted |
 | Complexity | Simpler to start with | More complex — needs network communication, monitoring |
+| Communication speed | Fast in-process function calls | Slower network calls |
 | Fault isolation | One crash can bring down everything | One service failing doesn't necessarily crash the rest |
+| Maintenance | Simpler initially, harder as it grows | Needs more oversight (many moving parts) |
+| Best for | Small team, small/early product | Large, complex, fast-growing systems |
+
+#### Microservices vs SOA (not from GfG)
+
+| Point | SOA | Microservices |
+|---|---|---|
+| Service size | Larger, enterprise-wide | Small, one capability |
+| Communication | Often a central **ESB** (Enterprise Service Bus) | Lightweight APIs / simple brokers |
+| Data | Often shared database | Database per service |
 
 ```mermaid
 flowchart TD
-    C[Client] --> G[API Gateway]
-    G --> S1[Auth Service]
-    G --> S2[Catalog Service]
-    G --> S3[Payment Service]
+    C["Client"] --> G["API Gateway"]
+    G --> R["Service Registry"]
+    G --> S1["Auth Service"]
+    G --> S2["Catalog Service"]
+    G --> S3["Payment Service"]
+    S1 --> D1[("Auth DB")]
+    S2 --> D2[("Catalog DB")]
+    S3 --> D3[("Payment DB")]
+    S3 --> MB["Message Broker"]
+    MB --> S4["Notification Service"]
 ```
 Microservices trade the simplicity of one codebase for the flexibility of independently scaling and deploying each piece — a trade-off that pays off mainly at large scale.
 
-*Source (GfG): Microservices - GeeksforGeeks, Monolithic Vs Microservices Architecture — https://www.geeksforgeeks.org/system-design/microservices/, https://www.geeksforgeeks.org/software-engineering/monolithic-vs-microservices-architecture/*
+### Advantages and disadvantages
+
+| Advantages | Disadvantages / challenges (GfG) |
+|---|---|
+| Independent deployment — faster, smaller releases | **Distributed communication** — network latency, failures, timeouts |
+| Scale only the busy service — saves cost | **Data consistency** across many databases is hard (needs Saga) |
+| Fault isolation | **Operational complexity** — many services to deploy and monitor |
+| Technology freedom (polyglot) | **Testing & debugging** — tracing a failure across services is hard |
+| Small teams own small services | Network calls slower than in-process calls |
+| Fits CI/CD, DevOps, containers, cloud | Overkill for a small application |
+
+### Common exam traps & quick MCQ facts
+
+- Microservices = **loosely coupled, highly cohesive**, independently deployable services.
+- Single entry point for clients = **API Gateway**.
+- Pattern that stops cascading failures = **Circuit Breaker** (states: Closed, Open, Half-Open).
+- Pattern for distributed transactions with undo steps = **Saga** (compensating transactions).
+- Pattern that separates read and write models = **CQRS** (Command Query Responsibility Segregation).
+- Recommended data approach = **Database per service** (not one shared DB).
+- Gradual monolith-to-microservices migration = **Strangler Pattern**.
+- Typical tools: **Docker** (containers), **Kubernetes** (orchestration).
+- Monolith scales **vertically / as a whole**; microservices scale **horizontally per service**.
+- In a monolith one bug can crash the whole app; microservices give **fault isolation**.
+- "Polyglot" = each service may use a different language/database.
+- Monolith is *not* always bad — it is simpler and faster for small apps.
+- Microservices communication: synchronous (REST/HTTP, gRPC) or asynchronous (message broker).
+
+### How to answer the previous questions
+
+No previous questions yet. Likely patterns:
+- **"What is microservices architecture?"**: GfG definition + 4-5 characteristics + the e-commerce diagram.
+- **"Monolithic vs Microservices"**: use the 10-row comparison table; end with "monolith for small apps, microservices for large scalable systems".
+- **"What is an API Gateway / Circuit Breaker / Saga?"**: one-line idea from the patterns table + the states diagram or the order-refund saga example.
+- **"Advantages and challenges of microservices"**: the advantages/disadvantages table.
+- **"How to migrate a monolith?"**: GfG 9 steps, stressing the Strangler Pattern.
+
+*Source (GfG): Microservices - GeeksforGeeks, Monolithic Vs Microservices Architecture, Top 10 Microservices Patterns That Every Developer Should Know — https://www.geeksforgeeks.org/system-design/microservices/, https://www.geeksforgeeks.org/software-engineering/monolithic-vs-microservices-architecture/, https://www.geeksforgeeks.org/blogs/top-microservices-patterns/. Restaurant analogy, circuit-breaker state detail, Kafka/RabbitMQ examples and the SOA table are (not from GfG).*
 
 ## Software Reliability & Fault Tolerance (0, 0)
 
@@ -5374,24 +5521,83 @@ Since IT Governance & Risk Management is already covered in this bank, software 
 
 ### Software reliability
 
-The probability that software will work **correctly, without failure**, for a specified period under specified conditions.
+**Simple definition:** how much you can **trust** the software to keep working without breaking.
+
+**Technical definition:** the probability that software will work **correctly, without failure**, for a specified period under specified conditions.
+
+**Analogy:** a reliable bus service is one that rarely breaks down on the road. A bus that breaks down often is unreliable, even if it is repaired quickly.
+
+**Reliability attributes** (GfG) are the measures of reliability; they should be written into the **SRS** (Software Requirements Specification) as non-functional requirements.
+
+### Fault, error and failure (not from GfG — standard terms)
+
+| Term | Meaning | Example |
+|---|---|---|
+| **Fault (bug/defect)** | A mistake in the code or design | `if (x > 10)` written instead of `x >= 10` |
+| **Error** | Wrong internal state caused when the fault is executed | A variable holds a wrong value |
+| **Failure** | The user-visible wrong behaviour | The bill shows the wrong total |
+
+Chain: **Fault → Error → Failure**. A fault that is never executed never causes a failure — which is why reliability depends on **how** the software is used.
+
+### Reliability metrics (formulas)
+
+| Metric | Full form | Meaning | Formula |
+|---|---|---|---|
+| **ROCOF** | Rate of Occurrence of Failure | How often failures happen | failures / time |
+| **MTTF** | Mean Time To Failure | Average running time before a failure | average of the time gaps between successive failures |
+| **MTTR** | Mean Time To Repair | Average time to find and fix a failure | total repair time / number of repairs |
+| **MTBF** | Mean Time Between Failures | Full cycle: run until failure + repair | **MTBF = MTTF + MTTR** |
+| **POFOD** | Probability of Failure on Demand | Chance a single request fails (no time involved) | failed requests / total requests |
+| **Availability** | — | Fraction of time the system is usable | **A = MTTF / (MTTF + MTTR) = MTTF / MTBF** |
+
+Symbols: MTTF = average up-time; MTTR = average down-time; MTBF = up-time + down-time of one cycle.
+
+**Higher MTTF/MTBF = more reliable. Lower MTTR = faster recovery = more available.**
+
+#### Worked example 1 — ROCOF and POFOD (GfG)
+- 5 failures in 1000 hours → **ROCOF = 5/1000 = 0.005 failures/hour**.
+- POFOD = 0.001 → **1 out of every 1000** requests fails.
+
+#### Worked example 2 — MTTF, MTTR, MTBF, Availability (GfG numbers)
+- MTTF = 70 hours, repairs took 2, 3 and 4 hours → **MTTR = 9/3 = 3 hours**.
+- **MTBF = 70 + 3 = 73 hours**.
+- **Availability = 70 / 73 ≈ 0.959 = 95.9%**.
+
+#### Worked example 3 — MTTF from failure times
+Failures at hour 10, 50, 100, 150. Gaps = 40, 50, 50. **MTTF = (40+50+50)/3 ≈ 46.7 hours** (average of the 3 gaps). (GfG's page divides the same sum by 2 and gets 70; the plain average of 3 gaps is 46.7 — read the question carefully for which convention is wanted.)
+
+#### Worked example 4 — "What is the availability?" style
+A server runs 1000 hours on average before failing and needs 10 hours to repair.
+A = 1000 / (1000 + 10) = 1000/1010 ≈ **99.0%**.
+
+| Availability | Nickname | Max downtime per year (approx., not from GfG) |
+|---|---|---|
+| 99% | "two nines" | ~3.65 days |
+| 99.9% | "three nines" | ~8.76 hours |
+| 99.99% | "four nines" | ~52.6 minutes |
+| 99.999% | "five nines" | ~5.26 minutes |
+
+### Factors affecting software reliability (GfG)
+1. **Complexity** — more complex software is less reliable.
+2. **Environmental changes** — working software can break when the OS, hardware or libraries change.
+3. **Software failures** — errors, oversights, poor testing, misuse.
+4. **Model limitations** — no single reliability model captures everything.
+
+Note (not from GfG): unlike hardware, software does **not wear out**; its failure rate drops as bugs are fixed, but can jump up again when new changes add new bugs.
 
 ### Fault tolerance
 
-The ability of a system to **keep functioning correctly** even when one or more of its components fail.
+**Definition (GfG):** "Fault tolerance is a property of software systems that allows them to continue functioning even in the event of failures or errors." Backup components take over automatically when the primary fails.
 
-### Key fault-tolerance techniques
+**Analogy:** a plane with two engines can still land if one engine fails.
+
+### Four ways to deal with faults (not from GfG grouping)
 
 ```
-TMR (Triple Modular Redundancy) : THREE independent copies of a critical
-     component run the SAME calculation simultaneously; a VOTING
-     mechanism picks the majority answer, catching a single faulty copy
-N-version Programming              : N different teams independently write
-     N different implementations of the SAME function; if they disagree,
-     the majority result is trusted (catches DESIGN bugs, not just
-     hardware faults, since the implementations are genuinely different)
-Recovery Blocks                      : a PRIMARY algorithm runs first; if
-     it fails an acceptance test, a DIFFERENT backup algorithm takes over
+Fault avoidance / prevention : stop faults from being introduced
+Fault removal                : find and fix faults (testing, review)
+Fault tolerance              : keep working even if a fault occurs
+Fault forecasting            : predict likely faults and their effect
 ```
 
 ### Fault avoidance vs Fault tolerance
@@ -5409,16 +5615,123 @@ Fault tolerance     : ACCEPT that faults will happen anyway, and design
 | Example | Rigorous code review, formal methods | TMR, redundant servers, backup algorithms |
 | Cost | Lower runtime cost | Extra hardware/software redundancy needed |
 
+### Nine core fault-tolerance techniques (GfG)
+
+| Technique | Idea |
+|---|---|
+| Redundancy | Duplicate critical components |
+| Checkpointing | Save the system state periodically to restore later |
+| Error detection & correction | Catch errors before they spread |
+| Failure prediction | Algorithms anticipate failure for preventive action |
+| Load balancing | Spread the work so nothing is overloaded |
+| Autonomous systems | Self-diagnose and self-repair |
+| Isolation & containment | Stop an error spreading to other parts |
+| Replication | Many distributed copies of a service |
+| Dynamic reconfiguration | Adapt in real time to faults |
+
+**Recovery types (GfG):**
+- **Forward error recovery** — detect the error and **correct the current state**, continue forward.
+- **Backward error recovery** — **roll back** to an earlier saved (pre-fault) state, e.g. checkpoint.
+- **Fault masking** — hide the error so it never affects output (e.g. voting).
+
+### Key fault-tolerance schemes
+
+```
+TMR (Triple Modular Redundancy) : THREE independent copies of a critical
+     component run the SAME calculation simultaneously; a VOTING
+     mechanism picks the majority answer, catching a single faulty copy
+N-version Programming              : N different teams independently write
+     N different implementations of the SAME function; if they disagree,
+     the majority result is trusted (catches DESIGN bugs, not just
+     hardware faults, since the implementations are genuinely different)
+Recovery Blocks                      : a PRIMARY algorithm runs first; if
+     it fails an acceptance test, a DIFFERENT backup algorithm takes over
+Checkpointing & Rollback               : save state regularly; on failure
+     go back to the last good checkpoint
+```
+
+#### Recovery Block structure (GfG)
+
+```
+ensure  T          <- T = acceptance test
+   by   P          <- P = primary module (runs first)
+   else by Q1      <- alternate 1 (runs only if P fails test T)
+   else by Q2      <- alternate 2
+   else error      <- all failed
+```
+
+Step by step: run P → check its result with T → if accepted, done → else restore state and run Q1 → check with T → … → if all fail, report error.
+
+#### N-Version Programming (GfG)
+- N ≥ 2 functionally equivalent programs (**versions**) built **independently** from the **same specification**.
+- All versions run **in parallel**; a **voter (decision algorithm)** picks the result.
+- Worked example: 3 versions compute a value → outputs 42, 42, 41 → voter returns **42** (majority).
+
+#### Recovery Block vs N-Version Programming
+
+| Aspect | Recovery Block | N-Version Programming |
+|---|---|---|
+| Execution | **Sequential** (one after another) | **Parallel** (all at once) |
+| Checking | Acceptance test | Voting / decision algorithm |
+| Time cost on failure | Extra time to run alternates | No extra wait — all already ran |
+| Real-time suitability | Generally unsuitable | Better for critical real-time systems |
+| Resource cost | Lower (alternates run only when needed) | Higher (N versions always run) |
+
 ```mermaid
 flowchart LR
-    C1[Copy 1 of component] --> V{Voter}
-    C2[Copy 2 of component] --> V
-    C3[Copy 3 of component] --> V
-    V --> R[Majority result used]
+    C1["Copy 1 of component"] --> V{"Voter"}
+    C2["Copy 2 of component"] --> V
+    C3["Copy 3 of component"] --> V
+    V --> R["Majority result used"]
 ```
 Triple Modular Redundancy accepts that any one copy might occasionally be wrong, and simply outvotes it — the system stays correct as long as at least two of the three copies agree.
 
-*Source (GfG): Basic Fault Tolerant Software Techniques — https://www.geeksforgeeks.org/software-engineering/basic-fault-tolerant-software-techniques/*
+### Reliability vs Availability vs Robustness
+
+| Term | Question it answers |
+|---|---|
+| Reliability | How **rarely** does it fail? |
+| Availability | How much of the time is it **usable** (fails rarely AND recovers fast)? |
+| Robustness | Does it behave correctly even with **invalid input**? |
+| Fault tolerance | Does it **keep working** when a component fails? |
+| Resilience | Can it **adapt and continue** under disturbance? |
+| Recoverability | How **fast/well** does it recover? |
+
+### Advantages and disadvantages of fault tolerance (GfG)
+
+| Advantages | Disadvantages |
+|---|---|
+| Improved reliability | Increased complexity (harder to build and test) |
+| Increased availability | Increased cost (extra hardware/software/expertise) |
+| Reduced downtime | Reduced performance (resources spent on checking) |
+| Better performance through load sharing | Overhead of detection and recovery |
+| | False alarms can cause unnecessary downtime |
+
+### Common exam traps & quick MCQ facts
+
+- **MTBF = MTTF + MTTR**.
+- **Availability = MTTF / (MTTF + MTTR)**.
+- Higher MTTF = more reliable; lower MTTR = faster repair.
+- POFOD has **no time unit** — it is per request (on demand).
+- ROCOF unit = failures per unit time.
+- Correct operation despite **invalid input** = **Robustness** (GfG practice question), not reliability.
+- TMR uses **3** copies + a **majority voter**.
+- N-version programming: versions run in **parallel**; Recovery block: alternates run **sequentially** with an **acceptance test**.
+- Rolling back to a checkpoint = **backward** error recovery; fixing the current state = **forward** recovery.
+- Fault → Error → Failure (in that order).
+- Software does not wear out like hardware.
+- "Five nines" = 99.999% availability.
+
+### How to answer the previous questions
+
+No previous questions yet. Likely patterns:
+- **"Define reliability / fault tolerance"**: one-line definition + analogy + the metrics or techniques table.
+- **Numerical (MTBF / availability)**: write the formula, plug in numbers, give % (worked examples 2 and 4).
+- **"Explain recovery block / N-version programming / TMR"**: structure diagram + step list + RB vs NVP table.
+- **"Fault avoidance vs fault tolerance"** or **"reliability vs availability"**: use the comparison tables.
+- **MCQ "invalid input" wording**: answer **Robustness**.
+
+*Source (GfG): Basic Fault Tolerant Software Techniques, Reliability Attributes in Software Development — https://www.geeksforgeeks.org/software-engineering/basic-fault-tolerant-software-techniques/, https://www.geeksforgeeks.org/reliability-attributes-in-software-development/. Fault/error/failure table, the four-ways grouping, "nines" downtime table, worked example 4 and the wear-out note are (not from GfG).*
 
 ## DevSecOps & Security in the SDLC (0, 0)
 
@@ -5426,7 +5739,17 @@ Since CI/CD & DevOps is already covered in this bank, DevSecOps — building sec
 
 ### What DevSecOps is
 
-Extends **DevOps** (Development + Operations working together) by making **security everyone's responsibility**, built into every stage of the SDLC, instead of being a separate check done only at the very end.
+**Simple definition:** DevSecOps = **Dev**elopment + **Sec**urity + **Op**eration**s**. Security is checked at every step while building software, not only at the end.
+
+**Technical definition:** DevSecOps extends **DevOps** (Development + Operations working together) by making **security everyone's responsibility**, built into every stage of the SDLC, instead of being a separate check done only at the very end. GfG: "DevSecOps is DevOps with an additional cultural code, a security culture."
+
+**Analogy:** building a house. The old way: build the whole house, then a safety inspector visits at the end and finds the wiring is unsafe — you must break walls to fix it. DevSecOps: an inspector checks the foundation, then the wiring, then the plumbing as each is built. Problems are cheap to fix when found early.
+
+### Why it exists
+
+- DevOps made releases **very fast** (many per day). A slow manual security review at the end became a bottleneck — or got skipped.
+- Fixing a flaw after release is far costlier than fixing it in design or code.
+- Attacks on software and its third-party libraries (supply chain) keep increasing, so security cannot wait.
 
 ### Traditional security vs DevSecOps
 
@@ -5440,7 +5763,19 @@ DevSecOps approach         : security checks are AUTOMATED and run
                           when they're cheap to fix
 ```
 
-### Where security fits into the pipeline
+### Key principles (GfG)
+
+| Principle | Meaning |
+|---|---|
+| **Shift-Left Security** | Move security checks to the **beginning** (left side) of the SDLC timeline |
+| **Automation** | Security tests run automatically inside the CI/CD pipeline |
+| **Collaboration** | Dev, Ops and Security teams work together |
+| **Continuous Monitoring** | Keep watching for threats after deployment |
+| **Compliance as Code** | Compliance rules written as scripts and checked automatically |
+
+"Shift left": imagine the SDLC drawn left (plan) to right (operate). Moving security "left" means doing it earlier.
+
+### Where security fits into the pipeline — step by step
 
 ```
 Design       : threat modelling — think about how the system could be attacked
@@ -5455,6 +5790,64 @@ Deploy               : automated checks on infrastructure configuration
 Operate                 : continuous monitoring for new threats in production
 ```
 
+1. **Plan/Design** — write security requirements; do threat modelling.
+2. **Code** — developer commits; SAST tool scans the code automatically.
+3. **Build** — dependency scanning (SCA, not from GfG name) checks libraries for known vulnerabilities.
+4. **Test** — DAST attacks the running test version from outside; security tests run alongside functional tests.
+5. **Deploy** — Infrastructure-as-Code and container images are scanned; misconfigurations block release.
+6. **Operate/Monitor** — continuous monitoring, logging, alerting; findings feed back to step 1.
+
+### SAST vs DAST (exam favourite)
+
+| Aspect | SAST | DAST |
+|---|---|---|
+| Full form | Static Application Security Testing | Dynamic Application Security Testing |
+| Box type | **White-box** | **Black-box** |
+| Direction | Inside-out | Outside-in |
+| Needs source code? | **Yes** | **No** |
+| Needs running app? | **No** | **Yes** |
+| SDLC timing | **Early** | **Late** (end / pre-production) |
+| Finds | Code-level flaws (e.g. SQL injection pattern in code) | Runtime/config issues |
+| Fix cost | Lower | Higher |
+| Main weakness | Many **false positives**; misses runtime issues | Limited coverage; **false negatives** |
+| Viewpoint | Developer | Attacker simulation |
+
+They are **complementary** — good pipelines use both.
+
+### Benefits (GfG)
+
+1. **Risk reduction** — vulnerabilities caught early at every level.
+2. **Faster delivery** — automated checks don't slow releases.
+3. **Cost effectiveness** — early fixes cost much less.
+4. **Better collaboration** — shared responsibility.
+
+### Implementation steps (GfG)
+
+1. Embed security from project start.
+2. Automate security testing throughout development.
+3. Train the whole team.
+4. Set up continuous monitoring.
+5. Encourage cross-team collaboration.
+6. Use DevSecOps tools.
+
+### Tool categories (GfG)
+
+| Category | Example tools |
+|---|---|
+| CI/CD pipeline | Jenkins, GitLab, CircleCI |
+| Code analysis (SAST) | SonarQube, Checkmarx, Veracode |
+| Infrastructure as Code | Terraform, Ansible, CloudFormation |
+| Vulnerability management | Qualys, Rapid7 InsightVM, Tenable.io |
+| Container security | Twistlock, Aqua Security, Docker Bench |
+| Cloud security | Cloud Armor, AWS WAF, Azure Firewall |
+| SOAR platforms | Palo Alto Cortex XSOAR, IBM QRadar |
+| Cloud-native runtime | Falco, Sysdig, Kubescape |
+
+### DevSecOps in Agile (GfG)
+- Security-focused **user stories** ("As a user, my password must be stored hashed").
+- Security testing in parallel with functional testing in each sprint.
+- Routine security code reviews; security demo at sprint end.
+
 ### Why it matters
 
 ```
@@ -5465,34 +5858,91 @@ Shared responsibility means developers, not just a separate security
      team, are watching for vulnerabilities constantly
 ```
 
+### DevOps vs DevSecOps
+
 | Point | DevOps | DevSecOps |
 |---|---|---|
 | Focus | Speed and collaboration (Dev + Ops) | Speed, collaboration AND security |
 | Security checked | Often late, separately | Continuously, automated, throughout |
+| Security approach | Added later | Proactive from the start |
+| Testing | Manual/occasional security tests | Automated/continuous security tests |
 | Responsibility | Dev + Ops | Dev + Ops + Security, shared by all |
+| Culture | Less security emphasis | Strong security culture |
 
 ```mermaid
 flowchart LR
-    D[Design] --> C[Code]
-    C --> B[Build]
-    B --> T[Test]
-    T --> Dep[Deploy]
-    D -.security check.-> C
-    C -.security check.-> B
-    B -.security check.-> T
-    T -.security check.-> Dep
+    D["Design"] --> C["Code"]
+    C --> B["Build"]
+    B --> T["Test"]
+    T --> P["Deploy"]
+    P --> O["Operate"]
+    S["Automated security checks"] -.-> D
+    S -.-> C
+    S -.-> B
+    S -.-> T
+    S -.-> P
+    S -.-> O
 ```
 The defining idea of DevSecOps is that dotted line: a security check attached to *every* stage, not one big check bolted on at the very end.
 
-*Source (GfG): What Is DevSecOps? — https://www.geeksforgeeks.org/devops/devsecops/*
+### Challenges (not from GfG)
+- Culture change: developers must learn security basics.
+- Tool noise: too many false positives (especially SAST) can annoy teams.
+- Initial setup cost of tools and training.
+
+### Common exam traps & quick MCQ facts
+
+- DevSecOps = Development + Security + Operations.
+- "Shift-left" = do security (and testing) **earlier** in the SDLC.
+- SAST = **white-box**, static, needs source code, early.
+- DAST = **black-box**, dynamic, needs running app, late.
+- SAST weakness = false **positives**; DAST weakness = false **negatives** / limited coverage.
+- SonarQube, Checkmarx, Veracode = code-analysis (SAST) tools.
+- Terraform, Ansible, CloudFormation = Infrastructure-as-Code tools.
+- Jenkins, GitLab CI, CircleCI = CI/CD tools.
+- "Compliance as Code" = compliance rules automated as scripts.
+- In DevSecOps security is **everyone's** responsibility, not only the security team's.
+- Threat modelling happens in the **design** stage.
+
+### How to answer the previous questions
+
+No previous questions yet. Likely patterns:
+- **"What is DevSecOps? Why is it needed?"**: definition + house analogy + traditional-vs-DevSecOps block + 4 benefits.
+- **"DevOps vs DevSecOps"**: the 6-row comparison table.
+- **"What is shift-left security?"**: the principle + timeline explanation + cost argument.
+- **"SAST vs DAST"**: the 10-row table, end with "they are complementary".
+- **"Explain security in each SDLC phase"**: the 6-step pipeline list + mermaid diagram.
+
+*Source (GfG): What Is DevSecOps?, Difference between SAST and DAST — https://www.geeksforgeeks.org/devops/devsecops/, https://www.geeksforgeeks.org/software-engineering/difference-between-sast-and-dast/. House analogy, the "SCA" name and the challenges list are (not from GfG).*
 
 ## Kanban & Extreme Programming (XP) (0, 0)
 
 Since this bank's SDLC topic already covers Agile and Scrum in depth, the other major Agile frameworks — Kanban and Extreme Programming — are a very plausible, closely related next topic.
 
+### Where these fit
+
+Agile is the umbrella philosophy (Agile Manifesto: working software, customer collaboration, responding to change). **Scrum**, **Kanban** and **XP** are concrete frameworks under that umbrella:
+
+```
+Agile (philosophy)
+  |-- Scrum   : roles + fixed sprints + ceremonies
+  |-- Kanban  : visual board + WIP limits + continuous flow
+  |-- XP      : engineering practices (TDD, pair programming, CI)
+  |-- Lean    : eliminate waste, value stream
+```
+
+---
+
 ### Kanban
 
-A **visual** Agile method that manages workflow using a board of columns (e.g. "To Do," "In Progress," "Done") and limits how much work can be in progress at once.
+**Simple definition:** a **visual** to-do board where each task is a card that moves from left to right as work progresses.
+
+**GfG definition:** Kanban is "a visualization tool to interpret the Project Execution activities at different phases". It manages workflow using a board of columns (e.g. "To Do," "In Progress," "Done") and **limits how much work can be in progress at once**.
+
+**Origin (not from GfG):** "Kanban" is Japanese for "signboard / visual card"; it came from **Toyota's** manufacturing system (just-in-time production) and was later adapted to software.
+
+**Analogy:** a restaurant kitchen ticket rail. A new order ticket is only picked up when a cook is free; there is room for only so many tickets on the grill at once.
+
 ```
 Pull system    : new work is only PULLED IN when there's capacity for it
                 (unlike Scrum's fixed-length sprints, Kanban has NO fixed
@@ -5501,9 +5951,43 @@ WIP limits        : each column has a MAXIMUM number of items allowed,
                 forcing the team to finish work before starting more
 ```
 
+#### How Kanban works — step by step
+1. Draw a board with columns for each workflow stage: **To Do → In Progress → Testing → Done**.
+2. Write each task on a **card** (owner, priority).
+3. Set a **WIP limit** per column, e.g. In Progress = 3.
+4. A team member **pulls** a card from To Do into In Progress **only if** that column is below its limit.
+5. When finished, the card moves right. This frees a slot, so new work can be pulled.
+6. Track **cycle time** (how long a card takes from start to Done) and improve the process continuously.
+
+#### Worked WIP example
+In Progress limit = 3 and it already holds 3 cards. A developer finishes coding but Testing is also full (limit 2, holding 2). The developer **cannot start new work** — instead, they help the testers clear a card. This exposes the **bottleneck** (testing) and makes the team fix it, instead of piling up half-done work.
+
+#### Kanban features (GfG)
+| Feature | Benefit |
+|---|---|
+| WIP limits | Prevents overload |
+| Cycle time tracking | Measure how long each task takes; optimise |
+| Priority visualisation | Critical tasks are clearly visible |
+| Transparency | Everyone sees progress; better communication |
+
+#### Five differentiators of Kanban (GfG)
+1. **Pull system** (others often push work into a sprint).
+2. **Continuous delivery** — no pre-planned releases or fixed iterations.
+3. **No predefined roles** — no Scrum Master / Product Owner required.
+4. **No time-boxes** — no 2–4 week sprints.
+5. **Continuous evaluation** — progress is updated all the time, not only at sprint end.
+
+**Advantages:** continuous workflow; works on top of existing roles/structure (minimal setup change); fast visual progress updates (stand-ups optional); earlier delivery.
+**Challenges:** frequent board updates are tedious; resource planning is harder; focus on speed may hurt quality.
+
+---
+
 ### Extreme Programming (XP)
 
-An Agile methodology focused specifically on **engineering practices** that improve code quality and enable very frequent releases.
+**Simple definition:** an Agile method that takes good programming habits (testing, code review, integration) and turns them up "to the extreme" — doing them all the time.
+
+**GfG definition:** a popular Agile methodology emphasizing rapid, quality software delivery, with collaboration among developers, testers and customers in short iterative cycles. Focused specifically on **engineering practices** that improve code quality and enable very frequent releases. Created by **Kent Beck** in the late 1990s (not from GfG).
+
 ```
 Test-Driven Development   : write the test before the code
 Pair Programming             : two developers work together at ONE
@@ -5518,22 +6002,94 @@ Simple design                         : always build the simplest thing
                             over-engineering
 ```
 
+#### Five XP values (GfG)
+| Value | Meaning |
+|---|---|
+| **Communication** | Open, frequent talk among team members |
+| **Simplicity** | Simplest design and code that works |
+| **Feedback** | From tests and customer, early and often |
+| **Courage** | Willing to change, refactor, throw away code |
+| **Respect** | Value every team member's contribution |
+
+Memory trick: **"C-S-F-C-R"** — *Can Simple Feedback Create Respect?*
+
+#### Key XP practices (GfG list)
+- **Pair programming** — driver types, navigator reviews; roles swap often.
+- **TDD** — tests before code (Red → Green → Refactor).
+- **Continuous integration** — merge and test many times a day.
+- **Refactoring** — improve structure without changing behaviour.
+- **Collective code ownership** — anyone can change any code.
+- **Planning game** — customer prioritises user stories; developers estimate.
+- **On-site customer** — a real customer sits with the team.
+- **Small releases**, **simple design**; also coding standards and a sustainable 40-hour week (not from GfG).
+
+#### XP workflow / lifecycle (GfG)
+1. **Planning** — customer writes **user stories**; team estimates; release planned by priority.
+2. **Design** — only as much design as needed now; keep it simple.
+3. **Coding** — pair programming, TDD, frequent integration.
+4. **Testing** — unit tests for every feature + **acceptance tests** for customer requirements.
+5. **Listening** — continuous customer feedback refines the next cycle.
+
+**When to use XP (GfG):** small teams, new technology, changing requirements, tight deadlines, close customer contact, quality-critical work.
+**Advantages:** timely delivery, better requirement understanding, lower risk, strong collaboration, low cost of change, flexible to late changes, higher quality.
+**Disadvantages (not from GfG):** needs an always-available customer; pair programming doubles people per task; weak documentation; hard for large or distributed teams.
+
+---
+
 ### Kanban vs Scrum vs XP
 
 | Point | Kanban | Scrum | XP |
 |---|---|---|---|
-| Iterations | None — continuous flow | Fixed-length sprints | Short, frequent releases |
-| Focus | Visualising & limiting work-in-progress | Roles, ceremonies, sprint planning | Engineering practices, code quality |
+| Core idea | Visual flow + WIP limit | Roles + sprints + ceremonies | Engineering practices |
+| Iterations | None — continuous flow | Fixed-length sprints (2–4 weeks) | Short, frequent releases (1–2 weeks, not from GfG) |
+| Roles | No specific roles | Product Owner, Scrum Master, Dev Team | Collective ownership, on-site customer, coach |
+| Work system | **Pull** | Sprint backlog committed per sprint | Planning game per iteration |
+| Changes mid-cycle | Allowed anytime | Avoided during a sprint | Allowed (swap stories of equal size) |
+| Key metric | Cycle time / lead time | Velocity, burndown | Passing tests, velocity |
+| Focus | Visualising & limiting work-in-progress | Project management framework | Code quality |
 | Best for | Steady, ongoing work (support, maintenance) | New product development with regular check-ins | Teams wanting strong technical discipline |
 
 ```mermaid
 flowchart LR
     Todo["To Do"] --> Prog["In Progress (WIP limit: 3)"]
-    Prog --> Done["Done"]
+    Prog --> Test["Testing (WIP limit: 2)"]
+    Test --> Done["Done"]
 ```
 Kanban's whole discipline comes from that one WIP limit — a team physically cannot start new work until something already in progress is finished and moves on.
 
-*Source (GfG): Extreme Programming (XP), How Kanban Differ from Other Agile Methodologies? — https://www.geeksforgeeks.org/software-engineering/software-engineering-extreme-programming-xp/, https://www.geeksforgeeks.org/software-engineering/how-kanban-differ-from-other-agile-methodologies/*
+```mermaid
+flowchart LR
+    U["User stories"] --> P["Planning game"]
+    P --> I["Iteration: TDD + pair programming + CI"]
+    I --> A["Acceptance tests"]
+    A --> R["Small release"]
+    R --> F["Customer feedback"]
+    F --> U
+```
+
+### Common exam traps & quick MCQ facts
+
+- Kanban came from **Toyota** manufacturing; "Kanban" = signboard/card.
+- Kanban uses a **pull system** and **WIP limits**; it has **no sprints and no fixed roles**.
+- Kanban measures **cycle time / lead time**; Scrum measures **velocity**.
+- XP founder = **Kent Beck**.
+- **Pair programming** = two programmers, one computer (driver + navigator) — an **XP** practice.
+- XP's five values: Communication, Simplicity, Feedback, Courage, Respect.
+- **TDD, refactoring, CI, small releases, on-site customer, planning game** = XP practices.
+- "Collective code ownership" = any developer may change any part of code (XP).
+- Scrum roles = Product Owner, Scrum Master, Development Team — Kanban has none required.
+- Which method is best for support/maintenance work with unpredictable arrivals? **Kanban**.
+- Which method focuses most on code quality/engineering? **XP**.
+
+### How to answer the previous questions
+
+No previous questions yet. Likely patterns:
+- **"What is Kanban? Explain WIP limits"**: definition + board steps + worked WIP example + mermaid board.
+- **"What is XP? List its values/practices"**: definition + 5 values table + practices list + lifecycle.
+- **"What is pair programming?"**: driver/navigator, real-time review, part of XP; benefit = fewer bugs, cost = two people.
+- **"Kanban vs Scrum" / "Scrum vs XP"**: use the 8-row comparison table.
+
+*Source (GfG): Extreme Programming (XP), How Kanban Differ from Other Agile Methodologies? — https://www.geeksforgeeks.org/software-engineering/software-engineering-extreme-programming-xp/, https://www.geeksforgeeks.org/software-engineering/how-kanban-differ-from-other-agile-methodologies/. Toyota origin, Kent Beck credit, XP iteration length, 40-hour week and XP disadvantages are (not from GfG).*
 
 ## Legacy System Migration & Modernization (0, 0)
 
@@ -5541,7 +6097,24 @@ Since Software Maintenance is already covered in this bank, what happens when a 
 
 ### What legacy software is
 
-Older software, often built with outdated technology, that is still in active use because it performs **business-critical functions** — too risky or expensive to simply switch off, but increasingly hard to maintain.
+**Simple definition:** old software that a company still depends on every day, even though it was built long ago with old technology.
+
+**GfG definition:** legacy software comprises "older programs which are developed decades ago that are still in use by performing modifications in order to meet the business requirements." It performs **business-critical functions** — too risky or expensive to simply switch off, but increasingly hard to maintain.
+
+**Examples (not from GfG):** a bank's core banking system written in **COBOL** on a mainframe; a government payroll system in FoxPro; an airline reservation system from the 1970s.
+
+**Analogy:** an old family house. People still live in it every day, so you cannot demolish it overnight. But the wiring is old, nobody has the original plans, and adding a modern kitchen is very hard.
+
+### Characteristics of legacy systems (GfG)
+
+1. **Long-lived and business-critical** — core operations depend on them.
+2. **Often poor quality**:
+   - inextensible (hard-to-extend) architecture,
+   - convoluted (tangled) code,
+   - test cases not archived,
+   - changes not documented,
+   - little vendor/developer support,
+   - sparse or missing documentation.
 
 ### Why organisations migrate away from legacy systems
 
@@ -5551,6 +6124,24 @@ Hard to find developers who still know the old technology
 Cannot easily integrate with modern systems (cloud, mobile, APIs)
 Slower to add new features, due to outdated, tangled code
 ```
+
+GfG's five drivers for evolution:
+| Driver | Meaning |
+|---|---|
+| Emerging technology | Users expect modern, personalised features |
+| Compatibility issues | New hardware/OS may not run the old program |
+| Network integration | System must be re-architected for networked/online use |
+| Security threats | New vulnerabilities found daily; old systems may get no patches |
+| Industry-wide demand | Education, health, retail, transport all need better software |
+
+### Options for a legacy system (decision view, not from GfG)
+
+| Business value | Technical quality | Typical decision |
+|---|---|---|
+| Low | Low | **Scrap / retire** it |
+| Low | High | Keep with normal maintenance |
+| High | Low | **Re-engineer** or replace |
+| High | High | Continue maintaining |
 
 ### Migration strategies
 
@@ -5569,27 +6160,119 @@ Repurchase                            : replace the legacy system entirely
      with an off-the-shelf or SaaS product
 ```
 
+Other common names (not from GfG): **Retain** (keep as is for now) and **Retire** (switch off) — together these are often called the **"6 R's" / "7 R's"** of cloud migration.
+
+**Worked example:** a bank's COBOL loan system.
+- Rehost → move the same COBOL program to a cloud mainframe emulator (fast, same problems).
+- Refactor → split into Loan, Customer and Payment microservices in Java.
+- Repurchase → buy a commercial core-banking package.
+- Strangler → first move "loan application form" to a new service, then "EMI calculation", then "repayment", until the COBOL system is empty.
+
+### Software re-engineering (GfG)
+
+**Definition:** "Software Re-Engineering is the examination and alteration of a system to reconstitute it in a new form." It improves maintainability by redesigning architecture and rewriting code — **without** throwing everything away.
+
+#### Re-engineering process steps (GfG)
+1. **Selection** — choose which part (whole system or modules) to re-engineer.
+2. **Analysis** — **reverse engineering** to understand what it does now.
+3. **Code restructuring** — e.g. convert procedural code to object-oriented.
+4. **Data restructuring** — reorganise the data architecture.
+5. **Implementation** — **forward engineering** to build the improved system.
+
+#### Six re-engineering activities (GfG)
+| Activity | What happens |
+|---|---|
+| Inventory analysis | List all applications (often a spreadsheet); sort by criticality, age, maintainability to pick candidates |
+| Document reconstruction | Re-create documentation, especially for business-critical systems |
+| Reverse engineering | **Design recovery** — extract data, architecture and procedural design from code using tools |
+| Code restructuring | Fix structured-programming violations; review and test so no new bugs enter |
+| Data restructuring | Analyse current data, define data models, identify objects and attributes |
+| Forward engineering | Also called **renovation / reclamation** — use recovered design to rebuild a better system |
+
+```
+Re-engineering = Reverse engineering + Restructuring + Forward engineering
+```
+
+#### Reverse vs Forward engineering
+
+| Point | Reverse engineering | Forward engineering |
+|---|---|---|
+| Direction | Code → design → requirements (backward) | Requirements → design → code (forward) |
+| Purpose | Understand / recover lost design | Build the new or improved system |
+| Input | Existing program | Specification / recovered design |
+| Typical use | No documentation, lost source, security analysis | New development, renovation |
+
+**Benefits of re-engineering (GfG):** better performance, business continuity, lower risk than writing from scratch, less time/resources, reduced complexity, team skill growth.
+**Cost factors (GfG):** quality of the existing software, tool support, data conversion needed, availability of expert staff.
+
 ### The Strangler Pattern — a safer migration approach
 
-Instead of a risky "big bang" rewrite, functionality is moved to the new system **incrementally**, piece by piece, while the old system keeps running the rest — until eventually nothing is left running on the old system, and it can be safely switched off (like a vine "strangling" a tree, growing around it gradually).
+Instead of a risky "big bang" rewrite, functionality is moved to the new system **incrementally**, piece by piece, while the old system keeps running the rest — until eventually nothing is left running on the old system, and it can be safely switched off (like a strangler fig vine "strangling" a tree, growing around it gradually).
+
+**Three features (GfG):** gradual migration, **coexistence** of old and new, progressive "strangling" of legacy parts.
+
+#### Steps (GfG e-commerce example: order management)
+1. Identify the order-management functions inside the monolith.
+2. Build a new Order microservice.
+3. Configure the **API gateway / routing façade** to send order requests to the new service.
+4. Move remaining order functions from the monolith to the service.
+5. Repeat for the next feature until the monolith is fully replaced.
+
+Real users (GfG): **Amazon**, **Netflix** (step-by-step move to cloud microservices without interrupting millions of users).
+
+**Advantages:** low risk, independent modernisation, no downtime.
+**Disadvantages:** extra complexity while both systems coexist, data synchronisation is hard, extra network calls add latency.
+
+### Big-bang rewrite vs incremental migration
+
+| Point | Big-bang rewrite | Incremental (Strangler) |
+|---|---|---|
+| Switch-over | All at once on one date | Feature by feature |
+| Risk | Very high — if new system fails, everything fails | Low — small steps, easy rollback |
+| Value delivered | Only at the end | Continuously |
+| Complexity | One system at a time | Two systems coexist for a while |
 
 | Strategy | Risk | Speed | Fixes design problems? |
 |---|---|---|---|
 | Rehost | Low | Fast | No |
+| Replatform | Low–medium | Fast–medium | A little |
 | Refactor | Medium | Medium | Partially |
 | Rebuild | High | Slow | Fully |
+| Repurchase | Medium | Medium | Replaced by vendor product |
 | Strangler Pattern | Low (incremental) | Gradual | Yes, over time |
 
 ```mermaid
 flowchart LR
-    L[Legacy System] -->|piece 1| N[New System]
-    L -->|piece 2| N
-    L -->|piece 3| N
-    L -.shrinking.-> X[Eventually retired]
+    U["Users"] --> F["Routing facade / API gateway"]
+    F -->|"old features"| L["Legacy system (shrinking)"]
+    F -->|"migrated features"| N["New services (growing)"]
+    L -.->|"retired at the end"| X["Switched off"]
 ```
 The Strangler Pattern deliberately trades a single risky rewrite for many small, safe steps — the legacy system keeps running the whole time, shrinking piece by piece until nothing is left.
 
-*Source (GfG): What is Legacy Software?, Strangler Pattern in Micro-services — https://www.geeksforgeeks.org/software-engineering/what-is-legacy-software/, https://www.geeksforgeeks.org/system-design/strangler-pattern-in-micro-services-system-design/*
+### Common exam traps & quick MCQ facts
+
+- Legacy system = old but still **business-critical** software.
+- Re-engineering = **reverse engineering + restructuring + forward engineering**.
+- Reverse engineering = recovering **design/specification from code** (design recovery).
+- Forward engineering in re-engineering is also called **renovation / reclamation**.
+- First step of re-engineering = **inventory analysis** (choosing candidates).
+- Converting procedural code to OO without changing behaviour = **code restructuring**.
+- "Lift and shift" = **Rehost**.
+- Strangler pattern = **incremental** replacement; old and new **coexist**.
+- Strangler pattern is named after the **strangler fig** plant.
+- Big-bang rewrite = highest risk.
+- Common legacy language in banks = **COBOL** (not from GfG).
+
+### How to answer the previous questions
+
+No previous questions yet. Likely patterns:
+- **"What is a legacy system? Why modernise it?"**: GfG definition + characteristics + 5 drivers table.
+- **"What is software re-engineering? Explain its process"**: definition + 5 steps (or 6 activities) + formula line.
+- **"Reverse vs forward engineering"**: comparison table.
+- **"Migration strategies" / "What is the Strangler pattern?"**: strategy list + worked bank example + Strangler steps and mermaid.
+
+*Source (GfG): What is Legacy Software?, Strangler Pattern in Micro-services, Software Re-Engineering — https://www.geeksforgeeks.org/software-engineering/what-is-legacy-software/, https://www.geeksforgeeks.org/system-design/strangler-pattern-in-micro-services-system-design/, https://www.geeksforgeeks.org/software-engineering/software-re-engineering/. COBOL examples, the value/quality decision table, the 6/7 R's naming and the big-bang table are (not from GfG).*
 
 ## Technical Debt Management (0, 0)
 
@@ -5597,19 +6280,72 @@ Since Code Smells & Refactoring is already covered in this bank, Technical Debt 
 
 ### What technical debt is
 
+**Simple definition:** when you take a shortcut in code today to finish faster, you "borrow" time. Later you must "pay it back" by cleaning up the code — and the longer you wait, the more it costs.
+
+**GfG definition:** technical debt is "a concept of skipping or postponing particular work to finish and deliver the project on time." It means choosing **speed over code quality**, knowing that the skipped work must be done eventually.
+
 The implied future cost of choosing a **quick, easy** solution now instead of a **better, slower** one — like a financial debt, it has to be "paid back" eventually (usually through refactoring), and it accumulates "interest" (extra difficulty) the longer it's left unpaid.
+
+**Who coined it (not from GfG):** **Ward Cunningham** (1992), using the money metaphor to explain refactoring to business people.
+
+**Analogy:** you don't wash dishes after dinner to save 10 minutes. Next day, you need extra time to scrub dried food, and you can't cook until the sink is cleared. Leave it a week and the kitchen is unusable.
+
+### Financial debt vs technical debt
+
+| Point | Financial debt | Technical debt |
+|---|---|---|
+| Taken on for | Immediate cash/goods | Immediate speed |
+| Principal | The borrowed money | The cost to fix the shortcut properly |
+| "Interest" | Money owed over time | Extra effort every time you touch the messy code |
+| Repayment | Paying back the loan | Refactoring, writing tests, documenting |
+| Reasonable if | Managed and planned | Deliberate, tracked and eventually paid down |
+| Bankruptcy | Cannot pay any more | Code so fragile it must be rewritten |
 
 ### Types of technical debt
 
+By **intent** (classic grouping):
 ```
 Planned (deliberate) debt    : the team KNOWINGLY takes a shortcut, aware
      of the cost, usually to hit an urgent deadline — a conscious trade-off
 Unintentional debt              : arises from POOR practices — bad coding,
-     inconsistent design, lack of code review — not a deliberate choice
-Environmental (bit rot) debt      : code that was FINE when written
+     inconsistent design, lack of code review, unclear requirements,
+     miscommunication — not a deliberate choice
+Unavoidable / Environmental (bit rot) debt : code that was FINE when written
      becomes outdated as the surrounding environment changes — new
-     frameworks, libraries or hardware make the old approach obsolete
+     frameworks, libraries, hardware or market demands make the old
+     approach obsolete
 ```
+
+By **where it lives** (GfG):
+| Type | What it is | Example |
+|---|---|---|
+| **Code debt** | Quality sacrificed for speed | Duplicate code, bad variable names, huge functions |
+| **Design debt** | Short-term architecture choices | Tight coupling, no modularity, hard to scale |
+| **Testing debt** | Not enough tests or coverage | No regression tests → hidden bugs grow |
+| **Documentation debt** | Missing/outdated docs | No API docs, no comments |
+| **Knowledge debt** | Knowledge held by one or two people | Only one developer understands the payroll module (single point of failure) |
+
+GfG examples:
+- **Planned:** an e-commerce site launches core features on time and postpones non-critical ones.
+- **Unintentional:** bugs caused by miscommunication and poor development technique.
+- **Unavoidable:** a new feature added right before release because the market demands it.
+
+#### Technical debt quadrant (not from GfG — Martin Fowler)
+
+| | Deliberate | Inadvertent |
+|---|---|---|
+| **Reckless** | "We don't have time for design." | "What's layering?" (didn't know better) |
+| **Prudent** | "Ship now, fix it next sprint." | "Now we know how we should have done it." |
+
+Only **prudent + deliberate** debt is a healthy business decision.
+
+### Causes of technical debt (summary)
+- Tight deadlines and business pressure.
+- Unclear or changing requirements.
+- Lack of skills, coding standards or code reviews.
+- Skipping tests and documentation.
+- Over-engineering (building unneeded features) — GfG names this as something to avoid.
+- Old libraries/frameworks never upgraded.
 
 ### Why it matters
 
@@ -5623,8 +6359,49 @@ Eventually, unmanaged debt can make a codebase so fragile that almost
      features
 ```
 
-### Managing technical debt
+GfG: too much debt causes **low morale**, **low productivity** and a hard-to-escape cycle.
 
+**Is technical debt good or bad? (GfG)**
+- **Good** when delivery speed matters more than perfect design — e.g. a **beta version** of an app (GfG cites Instagram's beta) reaches the market fast, accepting some crashes.
+- **Bad** when developers spend time on interesting but non-essential work while critical quality work is skipped, and the debt is never repaid.
+
+### Worked example — the cost of interest
+
+A team hard-codes the tax rate (15%) in 20 places to ship a billing app one week early.
+- **Principal:** writing one `TAX_RATE` constant and a tax function would take ~2 hours.
+- **Interest:** when the rate changes to 7.5%, a developer must find and change 20 places, misses 2, and customers get wrong bills. Fixing bugs + support takes ~2 days.
+- **Lesson:** pay small debts early — 2 hours then vs 2 days later.
+
+```c
+/* Debt: magic number repeated everywhere */
+total = price + price * 0.15;
+
+/* Repaid: one named constant, one place to change */
+#define TAX_RATE 0.15
+total = price + price * TAX_RATE;
+```
+Line 2 repeats `0.15` (a "magic number" code smell). After refactoring, the value lives in one place (`TAX_RATE`), so a rate change is a one-line edit.
+
+### Handling technical debt (GfG)
+
+**1. Assess (find it)**
+- **Code reviews** — spot poor design, duplicate or outdated code.
+- **Static code analysis** — tools measure complexity and maintainability (e.g. SonarQube reports debt in time units — not from GfG).
+- **Automated testing** — measure test-coverage gaps.
+
+**2. Prioritise (decide what to repay first)**
+- **Business impact** — debt that hurts user value or goals.
+- **Risk** — debt most likely to cause failures or delays.
+- **Cost of delay** — compare fixing now vs the growing cost later.
+
+**3. Repay / prevent**
+1. **Regular refactoring** — small, continuous clean-ups; split big functions.
+2. **Comprehensive testing** — automated unit, integration, regression tests.
+3. **Avoid over-engineering** — keep it simple.
+4. **Address debt immediately** — track it, and reserve refactoring time **every iteration** (e.g. 10–20% of sprint capacity — not from GfG).
+5. **Empower developers** — time, training and resources.
+
+Also:
 ```
 Track it explicitly    : keep a visible backlog of known shortcuts/debt
                          items, don't let them become invisible
@@ -5636,19 +6413,45 @@ Maintain documentation      : a knowledge base helps future developers
                          safer to fix later
 ```
 
-| Point | Financial debt | Technical debt |
-|---|---|---|
-| Taken on for | Immediate cash/goods | Immediate speed |
-| "Interest" | Money owed over time | Code gets harder to change over time |
-| Repayment | Paying back the loan | Refactoring |
-| Reasonable if | Managed and planned | Deliberate, tracked and eventually paid down |
+### Technical debt vs code smell vs bug
+
+| Term | Meaning |
+|---|---|
+| Bug | Software gives a **wrong result** |
+| Code smell | A **symptom** in code that hints at deeper design problems (code still works) |
+| Technical debt | The **overall accumulated cost** of shortcuts — smells are often evidence of it |
+| Refactoring | The main way to **repay** technical debt, without changing behaviour |
 
 ```mermaid
 flowchart LR
-    S[Shortcut taken now] --> D[Technical debt accrued]
-    D -->|unpaid, compounds| H[Harder & slower future changes]
-    D -->|refactored, repaid| C[Clean, maintainable code]
+    S["Shortcut taken now"] --> D["Technical debt accrued"]
+    D -->|"unpaid, compounds"| H["Harder and slower future changes"]
+    D -->|"refactored, repaid"| C["Clean, maintainable code"]
+    H --> M["Low morale and productivity"]
 ```
 Like financial debt, a little technical debt taken on deliberately and repaid promptly is manageable — the danger is debt that accumulates silently and is never repaid.
 
-*Source (GfG): Understanding Technical Debt in Software Engineering — https://www.geeksforgeeks.org/understanding-technical-debt-in-software-engineering/*
+### Common exam traps & quick MCQ facts
+
+- Term "technical debt" coined by **Ward Cunningham** (not from GfG).
+- Main repayment method = **refactoring** (behaviour stays the same).
+- "Interest" = the extra effort caused each time you work on messy code.
+- Deliberate/planned debt can be a **valid** business decision; unmanaged debt is the danger.
+- Bit rot / environmental debt = code ages as the environment changes, even if nobody touched it.
+- Knowledge debt = only a few people understand a part (single point of failure).
+- Testing debt = missing tests; documentation debt = missing docs.
+- Tools to measure debt: **static code analysis** (e.g. SonarQube).
+- Prioritise by business impact, risk and cost of delay.
+- Over-engineering also creates debt (more code to maintain).
+- Technical debt is not the same as a bug — code with debt may work perfectly today.
+
+### How to answer the previous questions
+
+No previous questions yet. Likely patterns:
+- **"What is technical debt?"**: GfG definition + money metaphor table + dishes analogy.
+- **"Types of technical debt"**: planned/unintentional/unavoidable + code/design/testing/documentation/knowledge table with examples.
+- **"How do you manage/reduce technical debt?"**: assess → prioritise → repay steps.
+- **"Is technical debt always bad?"**: no — beta-release example vs unmanaged debt spiral.
+- **"Technical debt vs code smell / refactoring"**: use the last comparison table.
+
+*Source (GfG): Understanding Technical Debt in Software Engineering — https://www.geeksforgeeks.org/understanding-technical-debt-in-software-engineering/. Ward Cunningham credit, Fowler quadrant, tax-rate worked example, SonarQube debt units and the 10–20% sprint guideline are (not from GfG).*
