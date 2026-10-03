@@ -1,1 +1,6 @@
 # ai-and-ml — 28 topics. One line per finished topic: done <topic#> <heading>
+done 1 Supervised, Unsupervised & Reinforcement Learning (2, 10)
+done 2 Neural Networks & Deep Learning (ANN, Activation, CNN, RNN, LSTM) (2, 9)
+done 3 AI Basics, History & Programming Languages (3, 7)
+done 4 Model Evaluation, Validation & Hyperparameters (2, 5)
+done 5 Generative AI, GPT & Large Language Models (2, 4)

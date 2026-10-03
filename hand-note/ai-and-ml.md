@@ -41,7 +41,17 @@ Source: `all-previous-year-answer/written-answers/ai-and-ml.md` and `all-previou
 ## Supervised, Unsupervised & Reinforcement Learning (2, 10)
 
 ### What is machine learning learning from?
-Machine learning (ML) is a part of AI. The system learns from data and makes decisions with little human help. The three main ways of learning are supervised, unsupervised and reinforcement learning.
+Machine learning (ML) is a part of AI. GfG: ML lets systems "learn from data, identify patterns and make decisions with minimal human intervention." The three main ways of learning are supervised, unsupervised and reinforcement learning.
+
+**One-line memory:**
+- **Supervised** = learning **with a teacher** (answers given).
+- **Unsupervised** = learning **without a teacher** (find groups yourself).
+- **Reinforcement** = learning **by trial and error** (rewards and punishments, like training a dog with treats).
+
+**Analogy — learning fruits:**
+- Supervised: a parent shows a child 100 pictures and says "apple", "banana" for each. Later the child names a new fruit.
+- Unsupervised: the child gets a basket of unknown fruits and sorts them into piles by colour and shape, without names.
+- Reinforcement: the child tries tasting; sweet ones give a good feeling (reward), sour ones a bad one (penalty); over time the child learns which to pick.
 
 ### Supervised learning
 - The model learns from **labelled data**. Every input already has the correct answer attached. It works like a teacher checking the student.
@@ -54,19 +64,57 @@ Machine learning (ML) is a part of AI. The system learns from data and makes dec
 - Drawback: labelling large data costs time and money.
 - **Exam trick:** "Given patient features with known diabetic / not-diabetic labels" → **supervised**, because labels exist and the output is a class.
 
+#### How supervised learning works — steps
+1. Collect labelled data: (features x, label y), e.g. (glucose=180, BMI=32, age=50) → "diabetic".
+2. Split into **training set** and **test set** (e.g. 80% / 20%).
+3. Choose an algorithm (e.g. Decision Tree).
+4. **Train**: the algorithm adjusts itself so its predictions match the labels.
+5. **Test**: measure accuracy on the unseen test set.
+6. **Predict** for new patients.
+
+#### Worked example — classification vs regression
+| Question | Output | Type |
+|---|---|---|
+| Is this email spam? | Yes / No | Classification |
+| Will this loan default? | Default / No default | Classification |
+| What will this flat's rent be? | 25,000 Tk | Regression |
+| Tomorrow's temperature? | 31.5 °C | Regression |
+
+Rule: **category → classification; continuous number → regression.**
+
 ### Unsupervised learning
 - The data has **no labels**. The model finds hidden structure by itself. No teacher.
 - Three types:
   - **Clustering:** group similar items (K-Means, DBSCAN, Hierarchical).
   - **Association rule learning:** find items that go together (Apriori, FP-Growth).
-  - **Dimensionality reduction:** keep fewer features but the same information (PCA, ICA).
+  - **Dimensionality reduction:** keep fewer features but the same information (PCA, ICA, Autoencoders).
 - Examples: customer segmentation, anomaly detection, market basket analysis.
 - Drawback: results are hard to check because there is no "right answer".
 - **Exam trick:** "class labels of the training set are unknown" → **clustering** (unsupervised).
 
+#### Worked example — customer segmentation
+A supermarket has data (monthly spend, visits per month) for 10,000 customers, **without** any labels. K-Means with k=3 finds three groups: "high spend, frequent", "low spend, frequent", "high spend, rare". Marketing then names and targets each group. Nobody told the algorithm these groups existed.
+
+### Supervised vs unsupervised classification (data mining wording)
+- **Supervised classification**: classes are known in advance and training examples are labelled → the model learns to assign new items to these classes. Example: classify bank loan applicants as "safe" or "risky" using past labelled loans.
+- **Unsupervised classification (= clustering)**: classes are **not** known; the algorithm forms groups by similarity. Example: group news articles by topic without predefined topics.
+
+### Data mining (needed for the BPSC question)
+- **Definition (GfG):** Data mining is the process of **discovering useful patterns and insights from large amounts of data**. It is often a synonym for **KDD (Knowledge Discovery from Data / in Databases)**.
+- **KDD process steps (GfG):**
+  1. **Selection** — pick relevant data.
+  2. **Pre-processing** — clean data, handle missing values, integrate sources.
+  3. **Transformation** — convert to a mining-friendly format.
+  4. **Data mining** — apply clustering, classification, association rules, anomaly detection.
+  5. **Interpretation** — visualise and understand patterns.
+  6. **Evaluation** — check the knowledge is useful and accurate.
+  7. **Deployment** — use it for decisions.
+- Data mining uses **both** supervised (classification, regression) and unsupervised (clustering, association) techniques.
+
 ### Reinforcement learning (RL)
-- An **agent** acts in an **environment**. It gets a **reward** for good actions and a **penalty** for bad ones. It learns by **trial and error** to collect the maximum total reward.
-- Main goal of RL: **learn the best actions by trial and error** to maximise long-term reward.
+- GfG: "RL is a branch of machine learning that focuses on how agents can learn to make decisions through **trial and error** to maximize **cumulative rewards**."
+- An **agent** acts in an **environment**. It gets a **reward** for good actions and a **penalty** for bad ones.
+- Main goal of RL: **learn the best actions (policy) by trial and error** to maximise long-term (cumulative) reward.
 - Key terms:
 
 | Term | Meaning |
@@ -78,36 +126,81 @@ Machine learning (ML) is a part of AI. The system learns from data and makes dec
 | Reward | Feedback after an action |
 | Policy | Rule that maps state → action |
 | Value function | Long-term benefit of a state |
+| Model | Agent's simulation of the environment, used for planning |
 
-- Working loop: observe state → choose action by policy → environment gives new state and reward → agent updates its knowledge → repeat. It must balance **exploration** (try new things) and **exploitation** (use what is known).
-- The problem is modelled as a **Markov Decision Process (MDP)**.
-- **Q-learning update:** `Q(s,a) = Q(s,a) + α [ r + γ · max Q(s',a') − Q(s,a) ]` where α = learning rate and γ = discount factor.
+**Four pillars of RL (GfG):** Policy, Reward signal, Value function, Model. Self-driving car example: policy = "if pedestrian detected, stop"; reward = fewer collisions, less travel time; value = skipping a risky overtake for long-term safety; model = predicting other cars' movement.
+
+- Working loop: observe state → choose action by policy → environment gives new state and reward → agent updates its knowledge → repeat. It must balance **exploration** (try new things) and **exploitation** (use what is known). A common rule is **epsilon-greedy**: with probability ε pick a random action, otherwise the best known one.
+- The problem is modelled as a **Markov Decision Process (MDP)** — the future depends only on the **current** state and action, not on the full history.
+- **Q-learning update:** `Q(s,a) = Q(s,a) + α [ r + γ · max Q(s',a') − Q(s,a) ]` where s = current state, a = action, r = reward, s' = next state, α = learning rate, γ = discount factor (how much future rewards count).
+
+#### Worked example — one Q-learning update
+Q(s,a) = 0, α = 0.1, γ = 0.9, reward r = 10, best Q in next state = 5.
+- Target = r + γ × maxQ(s') = 10 + 0.9 × 5 = 14.5
+- Error = 14.5 − 0 = 14.5
+- New Q(s,a) = 0 + 0.1 × 14.5 = **1.45**
+The Q-value moves a little (α = 10%) towards the target each time.
+
 - Algorithms: Q-learning, SARSA, Deep Q-Network (DQN).
-- Types of reinforcement: **positive** (add a reward) and **negative** (remove something unpleasant).
-- Uses: games (chess, Go, AlphaGo), robots, self-driving cars, traffic-signal control.
-- Weak points: needs lots of computing, reward design is hard, hard to debug.
+- Types of reinforcement (GfG): **positive** (add a reward — strengthens behaviour) and **negative** (remove/avoid something unpleasant — also strengthens behaviour). Negative reinforcement is **not** punishment.
+- **Online RL** learns by live interaction; **offline RL** learns only from a fixed, pre-collected dataset (useful when live trials are costly or dangerous).
+- Uses: games (chess, Go, AlphaGo), robots, self-driving cars, traffic-signal control, industrial process control, personalised training.
+- Advantages (GfG): solves sequential decision problems; adapts in real time; **needs no labelled data**; finds strategies humans never thought of; handles uncertainty.
+- Weak points (GfG): needs lots of computing, reward design is hard (bad reward → strange behaviour), overkill for simple problems, hard to debug, exploration–exploitation tuning.
 
 ### Full comparison
 
 | Point | Supervised | Unsupervised | Reinforcement |
 |---|---|---|---|
 | Data | Labelled | Unlabelled | No fixed data; experience from environment |
-| Feedback | Correct answer | None | Reward / penalty |
-| Problem | Classification, regression | Clustering, association | Sequential decisions |
+| Supervision | External supervision (teacher) | None | None; learns from feedback |
+| Feedback | Correct answer | None | Reward / penalty (often delayed) |
+| Problem | Classification, regression | Clustering, association, dim. reduction | Sequential decisions |
 | Goal | Predict accurately | Find hidden patterns | Maximise total reward |
-| Algorithms | SVM, Decision Tree, NN | K-Means, PCA | Q-learning, SARSA |
-| Example | Spam filter | Customer groups | Robot, game AI |
+| Algorithms | SVM, Decision Tree, NN | K-Means, PCA, Autoencoders | Q-learning, DQN, SARSA |
+| Example | Spam filter, medical diagnosis | Customer groups, anomaly detection | Robot, game AI, self-driving car |
+
+**When to choose (GfG):** labelled data available → supervised; only unlabelled data, want structure → unsupervised; an agent must make a sequence of decisions in a dynamic environment → reinforcement.
 
 ### Two more learning types (good for "other" questions)
-- **Semi-supervised:** small labelled data + large unlabelled data. Used when labelling is costly.
-- **Self-supervised:** the model makes its own labels from raw data (BERT, GPT pre-training).
+- **Semi-supervised:** small labelled data + large unlabelled data. Used when labelling is costly (e.g. a few hundred labelled X-rays + thousands unlabelled).
+- **Self-supervised:** the model makes its own labels from raw data (BERT, GPT pre-training: hide a word and predict it).
+
+### Deep learning (for the RL/DL/FL question)
+- Deep learning = ML using **neural networks with many hidden layers**; trained by **backpropagation + gradient descent** on large (usually central) datasets. It can be used **inside** supervised, unsupervised or RL (e.g. DQN = RL + deep network). Uses: image recognition, speech, translation, ChatGPT.
 
 ### Federated learning (from the RL / DL / FL question)
 - Model is trained **on each user's device**. Only the model updates go to a central server. Raw data never leaves the device.
 - Steps: (1) devices download the model, (2) train locally, (3) send encrypted updates, (4) server **aggregates** them into a better model.
 - Good: privacy, less data transfer, uses diverse data. Bad: network delay, different devices, uneven data quality.
 - Types: horizontal (same features, different samples) and vertical (same samples, different features). Example: Google keyboard (Gboard).
-- **How the three differ (RL vs DL vs FL):** RL learns from rewards with no fixed dataset. DL learns with many-layer neural networks and backpropagation on a large central dataset. FL trains across many devices without moving the data.
+
+#### RL vs DL vs FL
+
+| Point | Reinforcement Learning | Deep Learning | Federated Learning |
+|---|---|---|---|
+| Learning mechanism | Trial and error with rewards | Many-layer neural network, backpropagation | Local training + server aggregation |
+| Data usage | No fixed dataset; generated by interaction | Large central labelled/unlabelled dataset | Data stays distributed on devices |
+| Main goal | Best policy (max reward) | Learn complex patterns/features | Train a shared model with privacy |
+| Applications | Games, robots, self-driving | Vision, speech, NLP, LLMs | Mobile keyboard prediction, hospitals sharing models |
+
+### Code sketch (Python scikit-learn, not from GfG)
+
+```python
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.cluster import KMeans
+
+X = [[180, 32], [90, 22], [200, 35], [85, 20]]   # glucose, BMI
+y = [1, 0, 1, 0]                                 # 1 = diabetic (labels)
+
+clf = DecisionTreeClassifier().fit(X, y)         # supervised: uses y
+print(clf.predict([[190, 30]]))                  # -> [1]
+
+km = KMeans(n_clusters=2, n_init=10).fit(X)      # unsupervised: no y
+print(km.labels_)                                # e.g. [1 0 1 0] (group ids)
+```
+- Line 4–5: features and labels. Line 7: `fit(X, y)` — supervised training needs **both**. Line 8: predicts class 1 (diabetic).
+- Line 10: `fit(X)` — clustering gets **only X**. The output is group numbers, not names.
 
 ```mermaid
 flowchart TD
@@ -120,7 +213,39 @@ flowchart TD
 ```
 ML has three main branches. The branch depends on what feedback the learner gets: answers, nothing, or rewards.
 
-*Source (GfG): supervised-vs-reinforcement-vs-unsupervised, what-is-reinforcement-learning, types-of-machine-learning, collaborative-learning-federated-learning — https://www.geeksforgeeks.org/machine-learning/supervised-vs-reinforcement-vs-unsupervised/*
+```mermaid
+flowchart LR
+  A["Agent"] -->|"action"| E["Environment"]
+  E -->|"new state"| A
+  E -->|"reward or penalty"| A
+```
+
+### Common exam traps & quick MCQ facts
+- Labels unknown → **unsupervised** (clustering). Labels known → **supervised**.
+- Main goal of RL → **maximise cumulative reward** by learning the best policy through trial and error.
+- RL is modelled as an **MDP**; Q-learning is **model-free** and **off-policy**; SARSA is **on-policy** (not from GfG).
+- In Q-learning, α = learning rate, γ = **discount factor**.
+- Classification = category output; regression = continuous output.
+- K-Means, PCA, Apriori = unsupervised; SVM, Decision Tree, KNN, Naive Bayes = supervised.
+- Negative reinforcement ≠ punishment; it strengthens behaviour by removing something bad.
+- Exploration = try new actions; exploitation = use best known action.
+- Data mining ≈ KDD; KDD starts with **selection** and **pre-processing**.
+- Semi-supervised = little labelled + much unlabelled data.
+- GPT/BERT pre-training is **self-supervised**.
+- Federated learning keeps raw data **on the device**.
+
+### How to answer the previous questions
+- **"Main goal of reinforcement learning?"** (MCQ): learn the best policy by trial and error to **maximise cumulative reward**.
+- **"Class labels of training data unknown — called?"** (MCQ): **unsupervised learning / clustering**.
+- **"Supervised vs unsupervised (with examples)"**: definition of each + comparison table rows (data, feedback, problem, algorithms) + examples (spam filter vs customer segmentation).
+- **"Define data mining; explain supervised and unsupervised classification"**: data mining definition + KDD steps + loan safe/risky example vs news-clustering example.
+- **"Explain supervised, unsupervised & reinforcement learning" / "differentiate the three"**: one-line memory + analogy + full 3-column table.
+- **"Explain reinforcement learning"**: definition, key terms table, loop diagram, MDP, Q-learning formula + worked update, applications.
+- **"Explain RL, DL and FL; how do they differ"**: RL vs DL vs FL table (mechanism, data usage, applications).
+- **"Diabetic patient labelled data — supervised or unsupervised?"**: "Supervised, because the training data has labels (diabetic / not) and we predict a class."
+- **"Describe the following terms"** (BPSC): define each term in 2–3 lines using the key-terms table and the definitions above (ML, supervised, unsupervised, RL, agent, reward, policy, clustering).
+
+*Source (GfG): supervised-vs-reinforcement-vs-unsupervised, what-is-reinforcement-learning, types-of-machine-learning, collaborative-learning-federated-learning, KDD Process in Data Mining — https://www.geeksforgeeks.org/machine-learning/supervised-vs-reinforcement-vs-unsupervised/, https://www.geeksforgeeks.org/machine-learning/what-is-reinforcement-learning/, https://www.geeksforgeeks.org/dbms/kdd-process-in-data-mining/. Fruit analogy, Q-learning numeric example, scikit-learn code, on/off-policy note and the RL/DL/FL table layout are (not from GfG).*
 
 **Previous MCQ questions:**
 - **What is the main goal of reinforcement learning?** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*
@@ -141,54 +266,116 @@ ML has three main branches. The branch depends on what feedback the learner gets
 ## Neural Networks & Deep Learning (ANN, Activation, CNN, RNN, LSTM) (2, 9)
 
 ### What is an Artificial Neural Network (ANN)?
-An ANN is a computer model inspired by the human brain. It has many small units called **neurons** joined by **weights**. It learns patterns from data. ANNs are the base of deep learning.
+An ANN is a computer model inspired by the human brain. It has many small units called **neurons** joined by **weights**. It learns patterns from data. GfG: "ANNs are the fundamental building blocks of modern deep learning systems." They are the base of CNNs, RNNs and Transformers.
 
-### Structure of an ANN
-- **Input layer:** receives raw data (pixels, numbers).
-- **Hidden layer(s):** do the calculation. Each neuron takes inputs, multiplies by **weights**, adds a **bias**, and passes the sum through an **activation function**.
-- **Output layer:** gives the final answer.
-- **Weight:** strength of a connection. Learning means changing weights.
-- **Bias:** a small shift added to the sum.
-- **Single layer ANN (single perceptron):** inputs `x1, x2, x3` → weights `w1, w2, w3` → sum + bias → activation → output.
+**Analogy:** a team of voters. Each voter (neuron) listens to some inputs, gives each input a different importance (weight), adds them up, and then decides whether to "speak up" (activation). The final layer's decision is the network's answer. Training = teaching each voter how much to trust each input.
+
+### Biological neuron vs artificial neuron
+
+| Biological neuron | Artificial neuron (ANN) |
+|---|---|
+| Dendrites — receive signals | Inputs x1, x2, … |
+| Synapse strength | Weights w1, w2, … |
+| Cell body (soma) — adds signals | Summation Σ xi·wi + b |
+| Firing threshold | Activation function |
+| **Axon** — carries the output signal to other neurons | Output / connection to the next layer |
+
 - **Biological link (not from GfG):** dendrites take input, the **axon** carries the neuron's output signal to other neurons. In an ANN the connection/output plays the axon's role: it passes the neuron's output to the neurons of the next layer.
 
-### McCulloch–Pitts neuron (1943)
-Weighted sum `y_in = Σ xi·wi`. If `y_in ≥ threshold Θ`, output 1, else 0. It can only solve **linearly separable** problems. Perceptron (1950s) had the same limit (fails on XOR). **Multi-layer perceptron (MLP)** added hidden layers and non-linear activation, and is trained by backpropagation.
+### Structure of an ANN
+- **Input layer:** receives raw data (pixels, numbers). It does no calculation — one neuron per feature.
+- **Hidden layer(s):** do the calculation. Each neuron takes inputs, multiplies by **weights**, adds a **bias**, and passes the sum through an **activation function**.
+- **Output layer:** gives the final answer (one neuron for yes/no, k neurons for k classes).
+- **Weight:** strength (importance) of a connection. Learning means changing weights.
+- **Bias:** a small shift added to the sum, so the neuron can fire even when all inputs are 0 (like the intercept *c* in y = mx + c).
+- **Single layer ANN (single perceptron):** inputs `x1, x2, x3` → weights `w1, w2, w3` → sum + bias → activation → output.
 
-### How an ANN learns (step by step)
+#### Drawing: single-layer ANN (perceptron)
+
+```
+  x1 ----w1----\
+                \
+  x2 ----w2------> [ Σ xi·wi + b ] --> [ activation f ] --> y (output)
+                /         ^
+  x3 ----w3----/          |
+                       bias b
+```
+
+```mermaid
+flowchart LR
+  X1["x1"] -->|"w1"| S["Sum: x1w1 + x2w2 + x3w3 + b"]
+  X2["x2"] -->|"w2"| S
+  X3["x3"] -->|"w3"| S
+  B["bias b"] --> S
+  S --> F["Activation f"]
+  F --> Y["Output y"]
+```
+
+#### Worked example — one neuron's output
+Inputs x = (1, 0, 1), weights w = (0.5, −0.6, 0.4), bias b = −0.2.
+- Weighted sum z = 1(0.5) + 0(−0.6) + 1(0.4) − 0.2 = **0.7**
+- With step activation (threshold 0): z ≥ 0 → **output 1**
+- With sigmoid: 1/(1+e^−0.7) ≈ **0.668**
+- With ReLU: max(0, 0.7) = **0.7**
+
+### McCulloch–Pitts neuron (1943)
+Weighted sum `y_in = Σ xi·wi`. If `y_in ≥ threshold Θ`, output 1, else 0. It is a **linear threshold gate** and can only solve **linearly separable** problems.
+
+**Worked example — AND gate with M-P neuron:** w1 = w2 = 1, Θ = 2. Inputs (1,1) → sum 2 ≥ 2 → 1. Inputs (1,0) → sum 1 < 2 → 0. So it acts as AND. With Θ = 1 it acts as OR. **XOR cannot be made** with one such neuron (not linearly separable).
+
+Perceptron (Rosenblatt, 1950s — not from GfG) had the same limit (fails on XOR). **Multi-layer perceptron (MLP)** added hidden layers and non-linear activation, and is trained by backpropagation.
+
+### How an ANN learns (step by step, GfG)
 1. Set random weights and bias; choose a learning rate α.
 2. Feed the input.
 3. **Forward propagation:** data moves input → hidden → output.
 4. **Loss:** compare prediction with the true value (Mean Squared Error or Cross-Entropy).
 5. **Backpropagation:** compute gradients and update `w = w − α × (∂Error/∂w)` (gradient descent).
-6. Repeat for many **epochs**.
+6. Repeat for many **epochs** (one epoch = one pass over the full training data).
 7. Test on new data.
 
+**Optimisers (GfG):** Gradient Descent (basic), **SGD** (one sample at a time — faster, noisier), **RMSprop** (good for RNNs), **Adam** (adaptive learning rate — most common in deep learning).
+
 ### Activation function
-- It is applied to the weighted sum of a neuron. **Usability:** it adds **non-linearity**. Without it, many layers collapse into one linear model and cannot learn curves, images or language.
+- **What:** a function applied to a neuron's weighted sum before it outputs. GfG: it "introduces non-linearity, allowing the network to learn complex patterns."
+- **Usability / why needed:** Without it, many layers collapse into **one linear model** (a line/plane), no matter how deep. Real data (images, speech, language) is not linearly separable, so non-linear activation lets the network draw **curved decision boundaries**. It also squashes outputs into useful ranges (probabilities for sigmoid/softmax).
 
 | Function | Formula | Range | Use |
 |---|---|---|---|
+| Linear | f(x) = x | −∞ to ∞ | Regression output layer only |
 | Sigmoid | 1/(1+e^−x) | 0 to 1 | Binary output layer |
 | Tanh | (e^x−e^−x)/(e^x+e^−x) | −1 to 1 | Hidden layers (zero-centred) |
 | ReLU | max(0, x) | 0 to ∞ | Default for hidden layers, fast |
 | Leaky ReLU | x, or 0.01x if x<0 | −∞ to ∞ | Fixes "dying ReLU" |
+| ELU | x, or α(e^x−1) if x≤0 | −α to ∞ | Smooth, zero-centred, less vanishing gradient |
+| SELU | λx or λα(e^x−1) | −λα to ∞ | Self-normalising deep nets |
+| Softplus | log(1+e^x) | 0 to ∞ | Smooth version of ReLU |
 | Softmax | e^zi / Σe^zj | 0 to 1, sum = 1 | Multi-class output |
 
-- Sigmoid and tanh suffer **vanishing gradient** in deep nets. ReLU avoids it but neurons can "die" (stuck at 0).
+- Sigmoid and tanh suffer **vanishing gradient** in deep nets (their slope is almost 0 for large |x|, so early layers stop learning). ReLU avoids it (slope 1 for x > 0) but neurons can "die" (stuck at 0).
+
+#### Worked example — softmax
+Output scores z = (2, 1, 0). e² = 7.39, e¹ = 2.72, e⁰ = 1. Sum = 11.11.
+Probabilities = 7.39/11.11 = **0.665**, 2.72/11.11 = **0.245**, 1/11.11 = **0.090** → they add to 1; class 1 is predicted.
+
+#### Worked example — ReLU vs Leaky ReLU
+x = −3 → ReLU = 0, Leaky ReLU (α=0.01) = −0.03. x = 4 → both = 4.
 
 ### Deep learning (DL)
-- DL = neural networks with **many hidden layers**. It learns features **automatically** from raw data (images, audio, text).
+- DL = neural networks with **many hidden layers** ("deep"). It learns features **automatically** from raw data (images, audio, text).
 - Needs big data and GPU/TPU. Works as a "black box" (hard to explain). Can overfit on small data.
+- Examples: face unlock, Google Translate, voice assistants, ChatGPT, self-driving cars.
 
-| Point | Machine Learning | Deep Learning |
+| Point | Machine Learning (traditional) | Deep Learning |
 |---|---|---|
-| Features | Chosen by hand | Learned automatically |
+| Features | Chosen by hand (feature engineering) | Learned automatically |
 | Data | Small–medium | Very large |
 | Hardware | CPU is enough | GPU / TPU |
 | Training time | Short | Long |
 | Best data | Structured (tables) | Unstructured (image, sound, text) |
-| Interpretability | Easy | Hard |
+| Interpretability | Easy | Hard (black box) |
+| Algorithms | Decision tree, SVM, KNN, linear regression | CNN, RNN, LSTM, Transformer |
+| Performance with more data | Plateaus | Keeps improving |
 
 ### Types of neural networks
 
@@ -198,29 +385,52 @@ Weighted sum `y_in = Σ xi·wi`. If `y_in ≥ threshold Θ`, output 1, else 0. I
 | CNN | Convolution + pooling + fully connected layers | Images, video |
 | RNN | Loop keeps a memory of past input | Text, speech, time series |
 | LSTM | RNN with gates and a cell state | Long sequences, translation |
-| GRU | Simpler LSTM, fewer parameters | Speech, text |
+| GRU | Simpler LSTM, fewer parameters (update + reset gates) | Speech, text |
 | Autoencoder | Encoder compresses, decoder rebuilds | Compression, denoising |
 | GAN | Generator vs Discriminator | Fake-but-real images |
 | Transformer | Self-attention, parallel | GPT, BERT, translation |
 | SOM | Unsupervised map of data | Clustering, visualisation |
 
-- **Supervised or unsupervised?** MLP (backpropagation, labelled data) = **supervised**. Self-Organising Map is unsupervised (GfG). Hopfield network is also unsupervised (not from GfG).
+- **Supervised or unsupervised?** MLP (backpropagation, labelled data) = **supervised**. CNN, RNN, LSTM are normally trained supervised too. Self-Organising Map is unsupervised (GfG). Hopfield network is also unsupervised (not from GfG).
+
+### CNN in short
+Inspired by human vision; learns features from simple edges up to whole objects. Layers (GfG):
+1. **Input** — image as width × height × depth (e.g. 32×32×3 for RGB).
+2. **Convolution** — small filters (3×3, 5×5) slide over the image making **feature maps**. 12 filters on 32×32×3 → 32×32×12.
+3. **Activation** — ReLU, same size.
+4. **Pooling** — shrink size; 2×2 max-pool, stride 2: 32×32×12 → 16×16×12.
+5. **Flatten** — 16×16×12 → vector of 3,072.
+6. **Fully connected** — reasoning on features.
+7. **Output** — softmax/sigmoid probabilities.
+
+Output size of a conv layer (not from GfG): **(W − F + 2P)/S + 1**, W = input size, F = filter size, P = padding, S = stride. Example: W=32, F=5, P=0, S=1 → (32−5)/1+1 = **28**.
+
+Uses: image classification, object detection, medical imaging, self-driving. Strengths: automatic feature learning, robust to shifts. Weaknesses: heavy computation, needs many labelled images.
+
+### RNN in short
+An RNN feeds its **hidden state** back into itself at the next time step: `h_t = f(W·x_t + U·h_{t−1} + b)` (not from GfG notation). This gives memory for sequences (sentences, time series). Problem: over long sequences gradients vanish or explode → solved by LSTM/GRU.
 
 ### LSTM in detail
 - **Why:** plain RNNs forget old information because of **vanishing gradients** (and sometimes exploding gradients).
-- LSTM has a **cell state** (long-term memory) and **three gates**. Each gate uses a sigmoid (0 = block, 1 = pass):
+- LSTM (Long Short-Term Memory) has a **cell state** (long-term memory, like a conveyor belt) and **three gates**. Each gate uses a sigmoid (0 = block, 1 = pass):
   1. **Forget gate:** `f_t = σ(W_f·[h_{t−1}, x_t] + b_f)`. Decides what old information to throw away.
   2. **Input gate:** `i_t = σ(...)` picks what to add; a tanh layer makes candidate values `Ĉ_t`. New cell state `C_t = f_t ⊙ C_{t−1} + i_t ⊙ Ĉ_t`.
   3. **Output gate:** `o_t = σ(...)`, then `h_t = o_t ⊙ tanh(C_t)`. Decides what goes out as the hidden state.
+- Memory trick: **"FIO" — Forget, Input, Output.**
+- Example: in "The boys, who were playing in the park all day, **were** tired", LSTM remembers "boys" (plural) across many words to choose "were".
 - Uses: translation, speech-to-text, stock and weather forecast, fraud detection.
 - Cost: higher computation than RNN.
 
-### CNN in short
-Convolution layers detect edges and patterns. Pooling shrinks the data. Fully connected layers decide the class. Uses: image classification, object detection, medical imaging, self-driving.
+| Point | RNN | LSTM | GRU |
+|---|---|---|---|
+| Gates | None | 3 (forget, input, output) | 2 (update, reset) |
+| Long-term memory | Poor | Good (cell state) | Good |
+| Parameters | Fewest | Most | Medium |
 
-### Advantages and limits of ANN
-- Good: handles noisy or incomplete data, fast after training, learns complex patterns.
+### Advantages and limits of ANN (GfG)
+- Good: handles noisy or incomplete data, fast after training (real-time use), learns complex patterns, can process huge data in parallel.
 - Bad: overfits, needs lots of data, slow and costly to train, hard to explain.
+- Applications: classification (spam, fraud, sentiment), regression (price, sales), healthcare diagnosis, recommendations.
 
 ```mermaid
 flowchart LR
@@ -232,7 +442,31 @@ flowchart LR
 ```
 Data goes forward to make a prediction. The error goes backward to fix the weights.
 
-*Source (GfG): artificial-neural-networks-and-its-applications, types-of-neural-networks, activation-functions-neural-networks, deep-learning-introduction-to-long-short-term-memory, difference-between-machine-learning-and-deep-learning, introduction-deep-learning — https://www.geeksforgeeks.org/deep-learning/artificial-neural-networks-and-its-applications/*
+### Common exam traps & quick MCQ facts
+- Axon (biological) ↔ **output connection** of an artificial neuron (passes signal to next neurons).
+- Dendrite ↔ input; synapse ↔ weight; soma ↔ summation.
+- MLP with backpropagation = **supervised**; SOM = **unsupervised**.
+- Without activation, a deep network = **one linear model**.
+- Default hidden-layer activation = **ReLU**; multi-class output = **Softmax**; binary output = **Sigmoid**.
+- Sigmoid range (0,1); tanh range (−1,1); ReLU range [0,∞).
+- Vanishing gradient → sigmoid/tanh; dying ReLU → fixed by Leaky ReLU.
+- LSTM gates: **forget, input, output** (3). GRU gates: update, reset (2).
+- Single perceptron cannot solve **XOR**.
+- McCulloch–Pitts neuron = **1943**.
+- CNN pooling reduces size; flatten converts to 1-D vector.
+- Deep learning needs **GPU** and big data; learns features automatically.
+
+### How to answer the previous questions
+- **"What does the axon of a neural network do?"** (MCQ/written): it **transmits the neuron's output signal** to other neurons; in ANN the output connection passes the activation to the next layer.
+- **"Which neural network uses supervised learning?"**: **Multi-layer perceptron / backpropagation network** (not SOM/Hopfield).
+- **"What is activation function in DNN? Usability?"**: definition + "adds non-linearity" + table of sigmoid/tanh/ReLU/softmax + vanishing gradient note.
+- **"Difference between ML and DL" / "DL vs traditional ML"**: the 8-row table.
+- **"What is deep learning?"**: many hidden layers, automatic feature learning, big data + GPU, examples.
+- **"What is ANN? Describe input & hidden layer, weight and activation"**: structure bullets + worked neuron example.
+- **"Write LSTM gate names"**: Forget gate, Input gate, Output gate (+ cell state), with one formula each.
+- **"Draw the single layer of ANN"**: draw the ASCII/mermaid perceptron with x, w, Σ, bias, activation, y.
+
+*Source (GfG): artificial-neural-networks-and-its-applications, types-of-neural-networks, activation-functions-neural-networks, deep-learning-introduction-to-long-short-term-memory, difference-between-machine-learning-and-deep-learning, introduction-deep-learning, introduction-convolution-neural-network — https://www.geeksforgeeks.org/deep-learning/artificial-neural-networks-and-its-applications/, https://www.geeksforgeeks.org/machine-learning/activation-functions-neural-networks/, https://www.geeksforgeeks.org/deep-learning/introduction-convolution-neural-network/. Biological table, worked neuron/softmax/AND examples, conv output-size formula, RNN equation, GRU table and Rosenblatt credit are (not from GfG).*
 
 **Previous MCQ questions:**
 - **What s the axon of neural network do?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*
@@ -254,32 +488,53 @@ Data goes forward to make a prediction. The error goes backward to fix the weigh
 ### What is Artificial Intelligence?
 AI is the technology that lets machines do tasks that normally need human intelligence: learning, reasoning, decision making, seeing, understanding language. In simple words: **making a machine intelligent** (this is the correct choice in the MCQ "What is AI?").
 
+**GfG definition:** "Artificial Intelligence (AI) is a technology that enables machines and computers to perform tasks that typically require human intelligence." It works by learning from data, finding patterns and making decisions.
+
+**Analogy:** a normal program is a recipe followed word by word. An AI program is a cook who has tasted thousands of dishes and can now invent or adjust a dish for a new situation.
+
 ### Key ideas
 - AI simulates human thinking by **learning** and **reasoning**.
 - It finds patterns in large data and improves with experience and feedback.
-- Example: a spam filter reads the email → compares with learned patterns → predicts spam or not → moves it to the right folder.
+- Example (GfG): a spam filter reads the email → analyses content, sender and links → compares with learned patterns → predicts spam or not → moves it to the right folder.
 
-### How AI works (5 steps)
-1. Collect data. 2. Learn patterns with algorithms. 3. Train a model (adjust parameters). 4. Decide on new inputs. 5. Improve with feedback (mainly in reinforcement learning).
+### How AI works (5 steps, GfG)
+1. **Data collection** — images, text, sensor readings.
+2. **Processing & learning** — algorithms extract features/patterns.
+3. **Model training** — the model adjusts internal parameters to improve accuracy.
+4. **Decision making** — applies learned patterns to new, unseen inputs.
+5. **Feedback & improvement** — refines itself (mainly in reinforcement learning, by rewards and penalties).
 
 ### AI, ML, DL – how they relate
-- **AI** is the big idea. **Machine learning** is a subset of AI. **Deep learning** is a subset of ML.
-- **Generative AI** creates new text, images, audio. **NLP** understands human language.
+- **AI** is the big idea. **Machine learning** is a subset of AI ("learn from data without explicit programming"). **Deep learning** is a subset of ML (many-layer neural networks).
+- **Generative AI** creates new text, images, audio, video. **NLP** understands and generates human language (Siri, Alexa, translation).
+- **LLMs** (Large Language Models) are AI models trained on huge text to understand and generate human-like language (ChatGPT).
 - Warning for T/F: "Machine learning is a subset of *cloud computing*" is **false**. ML is a subset of AI.
+
+### Branches / fields of AI (not from GfG list)
+| Branch | What it does | Example |
+|---|---|---|
+| Machine learning | Learn from data | Spam filter |
+| NLP | Understand language | Chatbot, translator |
+| Computer vision | Understand images | Face unlock |
+| Robotics | Physical action | Industrial robot arm |
+| Expert systems | Rule-based expert advice | MYCIN medical diagnosis |
+| Search & planning | Find best moves/paths | Chess engine, GPS route |
 
 ### Types of AI
 | By capability | Meaning |
 |---|---|
 | Narrow (weak) AI | One task only (speech recognition, recommendation). All real AI today. |
-| General AI | Human-level ability in many areas. Only theory. |
-| Super AI | Better than humans. Hypothetical. |
+| General AI (AGI, strong AI) | Human-level ability in many areas. Only theory. |
+| Super AI | Better than humans in reasoning and decisions. Hypothetical. |
 
-| By function | Meaning |
-|---|---|
-| Reactive machines | Only react to the present input, no memory |
-| Limited memory | Use past data to decide |
-| Theory of mind | Understands human emotions and beliefs (theory) |
-| Self-aware | Has consciousness (hypothetical) |
+| By function | Meaning | Example |
+|---|---|---|
+| Reactive machines | Only react to the present input, no memory | **IBM Deep Blue** (chess) |
+| Limited memory | Use past data to decide | Self-driving cars, chatbots |
+| Theory of mind | Understands human emotions and beliefs (theory) | Research stage |
+| Self-aware | Has consciousness (hypothetical) | None |
+
+(The example column is not from GfG.)
 
 ### History of AI (timeline)
 | Period | Event |
@@ -287,36 +542,85 @@ AI is the technology that lets machines do tasks that normally need human intell
 | 1943 | McCulloch–Pitts artificial neuron |
 | 1950 | **Alan Turing** paper "Computing Machinery and Intelligence"; proposed the **Turing Test** |
 | 1956 | **John McCarthy** coined "Artificial Intelligence" at the **Dartmouth Conference**. AI became a field |
-| 1960s–70s | ELIZA chatbot, first industrial robot; limits led to the first **AI winter** |
-| 1980s | **Expert systems**; backpropagation became popular |
-| 1990s | Machine learning era (decision trees, SVM, neural nets). **IBM Deep Blue beat chess champion Garry Kasparov** |
-| 2000s–2010s | **Deep learning** revolution |
-| Recent | **Transformers**, large language models, ChatGPT |
+| 1958 | McCarthy created **LISP** |
+| 1960s–70s | Symbolic, rule-based reasoning; ELIZA chatbot (1966, not from GfG), first industrial robot; limits led to the first **AI winter** |
+| 1970s–80s | **Expert systems**; backpropagation became popular; **AI winters** (low funding after unmet expectations) |
+| 1990s | Machine learning era (decision trees, SVM, neural nets); recommendation, speech, NLP become practical. **IBM Deep Blue beat chess champion Garry Kasparov (1997)** |
+| 2000s–2010s | **Deep learning** revolution (image and speech breakthroughs); IBM Watson wins Jeopardy! (2011), AlphaGo beats Lee Sedol (2016) — both not from GfG |
+| Recent | **Transformers** (2017), GPT series, ChatGPT (2022) — writing, coding, problem solving |
 
-- **Father of AI:** **John McCarthy** (coined the term; also invented **LISP** in 1958).
-- **Turing Test:** a machine passes if a human judge cannot tell it from a human in conversation. Intelligence cannot be judged by one test alone, so "intelligence can only be measured by an intelligence test" is a weak claim (the T/F question says intelligence is linked to other fields, which is true).
-- **Enigma (not from GfG):** **Alan Turing** is the person credited for breaking the German Enigma codes in World War II. His ideas are seen as a base of modern computing and AI.
-- **Deep Blue:** an IBM chess-playing computer. Search + evaluation, not learning. (Deep Blue fact is from the GfG search summary.)
+- **Father of AI:** **John McCarthy** (coined the term at Dartmouth 1956; also invented **LISP** in 1958). Alan Turing is often called the father of **computer science / theoretical AI** — read the options carefully.
+
+### Turing Test (GfG)
+- Proposed by **Alan Turing, 1950** (originally called the "imitation game").
+- **Set-up:** a human **judge** chats by **text only** with a hidden human and a hidden machine.
+- **Pass rule:** if the judge **cannot reliably tell** which is the machine, the machine passes.
+- The machine needs: fluent language, knowledge to give relevant answers, reasoning, and ideally learning.
+- **It does not test whether a machine "thinks"** — only whether it can imitate human answers.
+- **Criticism:** measures conversational mimicry, not real understanding — **John Searle's "Chinese Room" argument** (a person following rule-books can answer in Chinese without understanding Chinese).
+
+```mermaid
+flowchart LR
+  J["Human judge (text only)"] --> H["Hidden human"]
+  J --> M["Hidden machine"]
+  H --> D{"Can the judge tell which is the machine?"}
+  M --> D
+  D -->|"No"| P["Machine passes"]
+  D -->|"Yes"| F["Machine fails"]
+```
+
+- **Intelligence T/F question:** intelligence has many sides (reasoning, language, creativity, emotion, social skill), and it is studied by psychology, neuroscience, philosophy and computer science. So the statement "Intelligence cannot be measured only by intelligence test because it is related to other subjects" is **True**. Even the Turing Test checks only one side (conversation).
+- **Enigma (not from GfG):** **Alan Turing** is the person credited for breaking the German Enigma codes in World War II (at Bletchley Park, with the "Bombe" machine). His ideas are seen as a base of modern computing and AI.
+
+### Deep Blue (Bangla question "Deep Blue কী?")
+- **Deep Blue** was a **chess-playing supercomputer built by IBM**.
+- In **1997** it defeated world chess champion **Garry Kasparov** in a six-game match — the first time a computer beat a reigning world champion under standard tournament rules (year and match detail not from GfG).
+- How: special chess hardware + **brute-force search** (minimax with alpha-beta pruning, ~200 million positions per second) + a hand-made evaluation function — **not machine learning**.
+- It is a classic example of a **reactive machine** / narrow AI.
 
 ### Knowledge and its computer representation (Bangla question "Knowledge কী?")
-- **Knowledge** = facts, rules and experience about a subject that lets an agent decide.
-- Flow to put human knowledge into a computer: Human expert → **knowledge acquisition** → choose a representation (rules, semantic network, frames, logic) → store in **knowledge base** → **inference engine** reasons on it → answer to user.
+- **Knowledge** = facts, rules and experience about a subject that lets an agent decide. Hierarchy (not from GfG): **Data** (raw facts: "38.5") → **Information** (processed: "temperature is 38.5 °C") → **Knowledge** (rule: "above 38 °C means fever, give paracetamol").
+- Flow to put human knowledge into a computer: Human expert → **knowledge acquisition** (knowledge engineer interviews the expert) → choose a representation (rules, semantic network, frames, logic) → store in **knowledge base** → **inference engine** reasons on it → answer to user through the user interface.
+
+```mermaid
+flowchart LR
+  E["Human expert"] --> KA["Knowledge acquisition by knowledge engineer"]
+  KA --> R["Representation: rules, frames, semantic net, logic"]
+  R --> KB["Knowledge base"]
+  KB --> IE["Inference engine"]
+  IE --> UI["User interface"]
+  UI --> U["User gets answer"]
+```
+
 - More on representation types is in the "Knowledge Representation" topic.
 
 ### Programming languages for AI
-| Language | Why used |
+| Language | Why used (GfG) |
 |---|---|
-| **Python** | Simple, huge libraries (NumPy, scikit-learn, TensorFlow). Most used today |
-| **Prolog** | Logic programming. Pattern matching, tree structures, automatic **backtracking**. Expert systems, medical projects |
-| **LISP** | Invented 1958 by John McCarthy. Symbolic processing, quick prototyping, garbage collection |
-| **R** | Statistics and data analysis |
-| **Java** | Search algorithms, neural networks, easy debugging, large projects |
-- MCQ trap: if **Prolog** is in the options with C, Java, J2EE, the classic answer is **Prolog**. If Python is present with them, Python is the most used today.
+| **Python** | Simple syntax; OOP + functional + procedural; huge libraries (NumPy, PyBrain, scikit-learn, TensorFlow, PyTorch). Fastest-adopted and most used today |
+| **R** | Statistics and data analysis; publication-quality plots; packages like RODBC, Gmodels, Class, Tm |
+| **LISP** | Invented 1958 by John McCarthy. Symbolic processing, quick prototyping, dynamic objects, garbage collection — one of the oldest AI languages |
+| **Prolog** | Logic programming (PROgramming in LOGic). Pattern matching, tree structures, automatic **backtracking**. Expert systems, medical projects |
+| **Java** | Search algorithms, neural networks, genetic programming; easy debugging; good for large projects and GUIs (Swing, SWT) |
 
-### Advantages, applications, challenges
-- Good: automates repeated work, faster decisions, personalised service, works 24/7.
-- Uses: healthcare, retail, chatbots, manufacturing, finance (fraud detection).
-- Challenges: data privacy, **bias** from bad data, lack of transparency, job loss, ethics.
+- MCQ trap: if **Prolog** is in the options with C, Java, J2EE, the classic answer is **Prolog** (or **LISP**). If Python is present with them, Python is the most used today.
+
+#### Tiny Prolog example (not from GfG)
+
+```prolog
+parent(rahim, karim).
+parent(karim, salma).
+grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+
+?- grandparent(rahim, salma).
+true.
+```
+Lines 1–2 are **facts**. Line 3 is a **rule**: X is grandparent of Z if X is parent of some Y and Y is parent of Z. The query asks Prolog, which searches (with backtracking) and answers `true`.
+
+### Advantages, applications, challenges (GfG)
+- Good: automates repeated work, faster data-driven decisions, personalised service, works 24/7.
+- Uses: healthcare (diagnosis, imaging), retail (recommendations, inventory), customer service chatbots, manufacturing (predict machine failure), finance (fraud detection, risk).
+- Challenges: data privacy, **bias** from bad data, lack of transparency (black box), job loss, ethics/accountability.
 
 ```mermaid
 flowchart TD
@@ -328,7 +632,30 @@ flowchart TD
 ```
 Each inner box is a smaller part of the box that contains it.
 
-*Source (GfG): artificial-intelligence-an-introduction, evolution-of-ai, top-programming-languages-for-artificial-intelligence — https://www.geeksforgeeks.org/artificial-intelligence-an-introduction/. Turing–Enigma point is not from GfG.*
+### Common exam traps & quick MCQ facts
+- Term "AI" coined by **John McCarthy, 1956, Dartmouth Conference**.
+- Father of AI = **John McCarthy**; Turing Test = **Alan Turing, 1950**.
+- LISP = **1958**, McCarthy; Prolog = logic programming (Alain Colmerauer, 1972 — not from GfG).
+- Most popular AI language today = **Python**; classic AI languages = **LISP, Prolog**.
+- **Deep Blue (IBM)** beat **Kasparov** in **1997** — chess, search-based, reactive machine.
+- Enigma code breaker = **Alan Turing**.
+- All AI in use today is **Narrow (weak) AI**.
+- AI ⊃ ML ⊃ DL (subsets). ML is **not** a subset of cloud computing.
+- Chinese Room argument = **John Searle**, a criticism of the Turing Test.
+- AI winters = periods of low funding/interest (1970s, late 1980s).
+- Expert systems were the AI boom of the **1980s**.
+
+### How to answer the previous questions
+- **"Which language is used in AI / extensively for AI?"** (MCQ): **Prolog / LISP** if listed with C, Java; **Python** if present. Give one-line reason from the table.
+- **"What is Artificial Intelligence?"**: GfG definition + "making a machine intelligent" + 5 working steps + types + spam example.
+- **"Deep Blue কী?"**: IBM chess computer; beat Kasparov 1997; brute-force search, not learning; reactive narrow AI.
+- **"Intelligence cannot be measured only by an intelligence test... (T/F)"**: **True** — intelligence is multi-dimensional and linked to other subjects.
+- **"Father of AI?"**: **John McCarthy**.
+- **"Knowledge কী? Flow diagram"**: data → information → knowledge definition + the expert → knowledge base → inference engine → user diagram.
+- **"Who broke the Enigma codes?"**: **Alan Turing**.
+- **Incomplete "AI related question"**: write definition, history (Turing, McCarthy), types, applications, challenges.
+
+*Source (GfG): artificial-intelligence-an-introduction, evolution-of-ai, top-programming-languages-for-artificial-intelligence, turing-test-artificial-intelligence — https://www.geeksforgeeks.org/artificial-intelligence/artificial-intelligence-an-introduction/, https://www.geeksforgeeks.org/artificial-intelligence/evolution-of-ai/, https://www.geeksforgeeks.org/blogs/top-programming-languages-for-artificial-intelligence/, https://www.geeksforgeeks.org/artificial-intelligence/turing-test-artificial-intelligence/. Turing–Enigma point, Deep Blue 1997 match detail, ELIZA/Watson/AlphaGo dates, branches table, type examples, Prolog example and Colmerauer credit are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which language uses in AI?** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*
@@ -346,6 +673,14 @@ Each inner box is a smaller part of the box that contains it.
 
 ## Model Evaluation, Validation & Hyperparameters (2, 5)
 
+### Why we evaluate a model
+A model that scores 100% on the data it learned from may still fail on new data — like a student who memorised last year's answers but cannot solve a new question. **Model evaluation** measures how well the model will work on **unseen** data (its **generalisation**). We need: (1) a fair way to split data, (2) metrics, (3) a way to tune settings without cheating.
+
+**Analogy — exam preparation:**
+- **Training set** = textbook exercises you practise on.
+- **Validation set** = mock tests you use to decide your study method (more revision? different book?).
+- **Test set** = the real final exam, taken **once**.
+
 ### Train, validation and test sets
 | Point | Training set | Validation set | Test set |
 |---|---|---|---|
@@ -355,29 +690,86 @@ Each inner box is a smaller part of the box that contains it.
 | Size | Largest (60–70%) | 15–20% | 15–20% |
 | Risk if misused | Overfitting | Validation overfitting (leakage) | Fake high score |
 
-**Role of the validation set:** it guides model choice and hyperparameter tuning (learning rate, tree depth), enables **early stopping**, and warns about overfitting, **without touching the test data**. A common split is 80/10/10 or 70/15/15.
+**Role of the validation set:** it guides model choice and hyperparameter tuning (learning rate, tree depth), enables **early stopping** (stop training when validation error starts rising), and warns about overfitting, **without touching the test data**. A common split is 80/10/10 or 70/15/15.
 
-**Test vs validation difference:** validation is used *during development* to make decisions. Test is used *after all decisions* only to report performance.
+**Test vs validation difference:** validation is used *during development* to make decisions. Test is used *after all decisions* only to report performance. If you tune on the test set, the reported score becomes optimistic (biased) — this is called **data leakage**.
+
+#### Worked example — splitting 10,000 rows (70/15/15)
+Training = 7,000 rows; validation = 1,500; test = 1,500. Train 5 different tree depths on the 7,000 → pick the depth with the best validation accuracy → retrain (optionally on train + validation) → report accuracy on the 1,500 test rows once.
 
 ### Model parameters vs hyperparameters
 | Point | Parameters | Hyperparameters |
 |---|---|---|
 | Set by | Learned from data | Set by human **before** training |
-| Examples | Weights, bias, slope, intercept | Learning rate, epochs, number of layers, `k` in KNN/K-Means |
+| Examples | Weights, bias, slope, intercept, split thresholds | Learning rate, epochs, batch size, number of layers/neurons, `k` in KNN/K-Means, tree max depth, C and kernel in SVM |
 | Found by | Optimisation (gradient descent) | Tuning: **Grid search**, Random search, Bayesian |
+| Saved in model? | Yes — they *are* the model | No — they control how the model is built |
+
 - MCQ: "hyperparameter" = a value set before training that controls how the model is built/learned (the given answer: parameters that define the structure of the model). It is **not** learned by the model.
 
+#### Hyperparameter tuning methods (GfG)
+| Method | How | Pro / Con |
+|---|---|---|
+| **Grid search** | Try **every** combination from a fixed list | Exhaustive, simple; very slow for many values |
+| **Random search** | Try **random** combinations from ranges | Faster, often finds good values in fewer tries; may miss the exact best |
+| Bayesian optimisation | Uses past results to choose the next try (not from GfG detail) | Efficient; more complex |
+
+Worked example: learning rate ∈ {0.1, 0.01, 0.001} and depth ∈ {3, 5, 7, 9} → grid search trains **3 × 4 = 12** models (×5 if using 5-fold CV = 60 fits). Random search might try only 6 random pairs.
+
 ### Cross-validation
-- Checks how a model performs on unseen data. Split data into parts, train on some, test on others, repeat and **average**.
-- **Holdout:** one split (70/30, 80/20). Fast but can be unlucky.
-- **K-fold:** `k` equal folds. Train on k−1, test on 1, repeat k times. Usually k = 5 or 10.
+- GfG: a method to check how well a model performs on **unseen data** while reducing overfitting — split data into parts, train on some, test on others, repeat and **average**.
+- **Holdout:** one split (70/30, 80/20, 75/25). Fast but can be unlucky.
+- **K-fold:** `k` equal folds. Train on k−1, test on 1, repeat k times. Usually k = 5 or 10 (GfG recommends 10).
 - **Stratified k-fold:** each fold keeps the same class ratio (for imbalanced data).
 - **LOOCV (leave-one-out):** k = number of samples. Low bias, high variance, very slow.
-- 5-fold example with 25 rows: test rows [0–4], then [5–9], [10–14], [15–19], [20–24]. Everything else trains each time.
-- Good: reliable estimate, uses all data, reduces overfitting risk. Bad: slow. Too few folds → high bias, too many → high variance.
-- **How to check reliability of a model:** hold-out test set, k-fold cross-validation, confusion-matrix metrics, compare train vs test scores (a big gap means overfit), tune with validation set.
+- **Repeated k-fold:** run k-fold several times with different shuffles; average again for more stable results.
+
+5-fold example with 25 rows (GfG):
+
+| Iteration | Training rows | Testing rows |
+|---|---|---|
+| 1 | 5–24 | 0–4 |
+| 2 | 0–4, 10–24 | 5–9 |
+| 3 | 0–9, 15–24 | 10–14 |
+| 4 | 0–14, 20–24 | 15–19 |
+| 5 | 0–19 | 20–24 |
+
+Worked average: fold accuracies 0.90, 0.92, 0.88, 0.94, 0.91 → mean = 4.55/5 = **0.91**.
+
+| Feature | K-fold | Holdout |
+|---|---|---|
+| Splits | k folds, each tested once | One split |
+| Training runs | k | 1 |
+| Bias | Lower | Higher if split is unlucky |
+| Speed | Slower | Faster |
+| Best for | Small–medium data | Very large data |
+
+- Good: reliable estimate, uses all data for both training and testing, reduces overfitting risk. Bad: slow. Too few folds → high bias, too many → high variance.
+
+#### Code (GfG, scikit-learn)
+
+```python
+from sklearn.model_selection import cross_val_score, KFold
+from sklearn.svm import SVC
+from sklearn.datasets import load_iris
+
+X, y = load_iris(return_X_y=True)
+kf = KFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_val_score(SVC(kernel='linear'), X, y, cv=kf)
+print(scores.mean())     # about 0.973 (97.33%)
+```
+`KFold(n_splits=5)` makes 5 folds; `cross_val_score` trains and tests 5 times; `.mean()` averages the 5 accuracies.
+
+- **How to validate and check reliability of a model:**
+  1. Keep a **hold-out test set** never used in training.
+  2. Use **k-fold cross-validation**; a **low standard deviation** across folds = stable model.
+  3. Use proper metrics (confusion matrix, precision, recall, F1, ROC-AUC; MSE/RMSE for regression).
+  4. Compare **train vs validation/test scores** — big gap = overfitting; both low = underfitting.
+  5. Tune with the validation set; check on new real-world data and monitor after deployment.
 
 ### Confusion matrix (binary)
+GfG: "a simple table used to measure how well a classification model is performing." Rows = actual, columns = predicted.
+
 | | Predicted Positive | Predicted Negative |
 |---|---|---|
 | **Actual Positive** | TP | FN (Type II error) |
@@ -387,24 +779,57 @@ Each inner box is a smaller part of the box that contains it.
 |---|---|---|
 | Accuracy | (TP+TN)/(TP+TN+FP+FN) | Overall correct |
 | Precision | TP/(TP+FP) | Of predicted positives, how many are right |
-| Recall (Sensitivity) | TP/(TP+FN) | Of real positives, how many found |
-| Specificity | TN/(TN+FP) | Real negatives found |
-| F1 score | 2·P·R/(P+R) | Balance of precision and recall |
+| Recall (Sensitivity, TPR) | TP/(TP+FN) | Of real positives, how many found |
+| Specificity (TNR) | TN/(TN+FP) | Real negatives found |
+| F1 score | 2·P·R/(P+R) | Harmonic mean of precision and recall |
+| Type I error rate (FPR) | FP/(FP+TN) | Healthy person called sick |
+| Type II error rate (FNR) | FN/(TP+FN) | Sick person missed |
 
 - Use **recall** when missing a positive is costly (cancer test). Use **precision** when a false alarm is costly (spam).
-- Accuracy misleads on **imbalanced** data.
+- Accuracy misleads on **imbalanced** data: if 99% of transactions are genuine, a model that always says "genuine" gets 99% accuracy but catches **zero** fraud (recall = 0).
 
-**Worked example (from the question):** TP=560, TN=330, FP=60, FN=50, total = 1000.
+**Worked example 1 (from the question):** TP=560, TN=330, FP=60, FN=50, total = 1000.
 - Accuracy = 890/1000 = **0.89**
 - Precision = 560/620 = **0.9032**
 - Recall = 560/610 = **0.9180**
+- Specificity = 330/390 = **0.8462**
 - F1 = 2×0.9032×0.9180 / (0.9032+0.9180) ≈ **0.9105**
+- Error rate = 1 − 0.89 = **0.11**
+
+**Worked example 2 (GfG dog images):** 10 images, TP=5, FN=1, FP=1, TN=3.
+- Accuracy = 8/10 = 0.80; Precision = 5/6 = 0.833; Recall = 5/6 = 0.833; F1 = 0.833.
+
+**Worked example 3 (multi-class, GfG):**
+
+| | Pred Cat | Pred Dog | Pred Horse |
+|---|---|---|---|
+| Actual Cat | 8 | 1 | 1 |
+| Actual Dog | 2 | 10 | 0 |
+| Actual Horse | 0 | 2 | 8 |
+
+Diagonal = correct = 26 of 30 → accuracy = **0.867**. Precision(Dog) = 10/(1+10+2) = 10/13 = **0.769** (column). Recall(Dog) = 10/12 = **0.833** (row). Off-diagonal cells are mistakes.
+
+### Regression metrics (not from GfG fetch)
+| Metric | Formula | Note |
+|---|---|---|
+| MAE | (1/n) Σ abs(y − ŷ) | Average absolute error |
+| MSE | (1/n) Σ (y − ŷ)² | Punishes big errors |
+| RMSE | √MSE | Same unit as y |
+| R² | 1 − SS_res/SS_tot | 1 = perfect fit |
+
+Example: actual (3, 5), predicted (2, 7) → errors 1, −2 → MAE = 1.5, MSE = (1+4)/2 = 2.5, RMSE ≈ 1.58.
+
+### ROC curve and AUC (not from GfG fetch)
+ROC plots **TPR (recall)** vs **FPR** for every threshold. **AUC** = area under it: 1.0 perfect, 0.5 = random guessing.
 
 ### Loss / objective function for binary classification
-- Model: `p = σ(w1·f1 + w2·f2 + w3·f3 + b)` (logistic regression, sigmoid).
-- **Objective:** maximise the likelihood of the data. Same as minimising the **binary cross-entropy (log loss):**
+- Model: `p = σ(w1·f1 + w2·f2 + w3·f3 + b)` (logistic regression, sigmoid), where σ(z) = 1/(1+e^−z), and p = P(y=1).
+- **Step 1 — likelihood of one sample:** P(yi) = pi^yi · (1−pi)^(1−yi).
+- **Step 2 — objective:** maximise the likelihood of all n samples: Π pi^yi (1−pi)^(1−yi).
+- **Step 3 — take log and negate** (easier to minimise). Same as minimising the **binary cross-entropy (log loss):**
   `L = −(1/n) Σ [ yi·ln(pi) + (1−yi)·ln(1−pi) ]`
-- Minimise it with **gradient descent**. Gradient for each weight: `Σ (yi − pi)·xij` (with the sign for descent). Add L1/L2 regularisation if needed.
+- **Step 4 — minimise** with **gradient descent**. Gradient: `∂L/∂wj = (1/n) Σ (pi − yi)·xij`, update `wj = wj − α·∂L/∂wj`. Add L1/L2 regularisation (`+ λΣwj²`) if needed.
+- Numeric check: true y = 1, predicted p = 0.9 → loss = −ln(0.9) = **0.105** (small). If p = 0.1 → −ln(0.1) = **2.303** (large penalty for a confident wrong answer).
 
 ```mermaid
 flowchart LR
@@ -418,7 +843,31 @@ flowchart LR
 ```
 Train to learn, validate to tune, test once to report the final score.
 
-*Source (GfG): training-vs-testing-vs-validation-sets, difference-between-model-parameters-vs-hyperparameters, cross-validation-machine-learning, confusion-matrix-machine-learning, understanding-logistic-regression — https://www.geeksforgeeks.org/machine-learning/cross-validation-machine-learning/*
+### Common exam traps & quick MCQ facts
+- Cross-validation = estimate performance on **unseen data** by rotating train/test splits.
+- Most common k in k-fold = **10** (or 5). LOOCV: k = n.
+- Stratified k-fold keeps the **class ratio** — use for imbalanced data.
+- Hyperparameters are set **before** training; parameters are **learned**.
+- Learning rate, k in KNN, number of trees, depth = hyperparameters; weights/bias = parameters.
+- Grid search = all combinations; random search = random samples (faster).
+- FP = **Type I** error; FN = **Type II** error.
+- Recall = sensitivity = TPR; specificity = TNR.
+- F1 = **harmonic** mean of precision and recall.
+- Test set is used **once**, at the end.
+- Validation set enables **early stopping**.
+- Log loss / binary cross-entropy is the loss for logistic regression.
+- AUC 0.5 = random classifier.
+
+### How to answer the previous questions
+- **"What does cross-validation mean?"** (MCQ): evaluating a model on unseen data by repeatedly splitting into train/test folds and averaging.
+- **"What is a hyperparameter?"** (MCQ): a setting fixed **before** training that defines the model's structure/learning (learning rate, k, depth).
+- **"Role of validation set"**: tune hyperparameters, select model, early stopping, detect overfitting without touching test data.
+- **"Given following values" (TP/TN/FP/FN numerical)**: write the confusion matrix, then each formula and the numbers, as in worked example 1.
+- **"How to validate and check reliability?"**: the 5-point list + k-fold explanation + metrics.
+- **"Derive objective and loss for binary classification with f1, f2, f3"**: steps 1–4 (sigmoid model → likelihood → log loss → gradient descent).
+- **"Test set vs validation set"**: the 3-column table rows for validation and test + leakage point.
+
+*Source (GfG): training-vs-testing-vs-validation-sets, difference-between-model-parameters-vs-hyperparameters, cross-validation-machine-learning, confusion-matrix-machine-learning, understanding-logistic-regression, comparing-randomized-search-and-grid-search — https://www.geeksforgeeks.org/machine-learning/cross-validation-machine-learning/, https://www.geeksforgeeks.org/machine-learning/confusion-matrix-machine-learning/, https://www.geeksforgeeks.org/machine-learning/comparing-randomized-search-and-grid-search-for-hyperparameter-estimation-in-scikit-learn/. Exam analogy, regression metrics, ROC/AUC, log-loss numeric check, Bayesian detail and fold-average example are (not from GfG).*
 
 **Previous MCQ questions:**
 - **What does cross-validation mean in AI?** *[Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)]*
@@ -434,35 +883,117 @@ Train to learn, validate to tune, test once to report the final score.
 ## Generative AI, GPT & Large Language Models (2, 4)
 
 ### Generative AI
-- Generative AI creates **new content** (text, images, music, code, video) by learning patterns from data. **Discriminative** AI only classifies or predicts.
-- Model types:
-  - **Transformers / autoregressive** (GPT): predict the next token using **self-attention**.
-  - **Diffusion models:** start from noise and remove it step by step to make an image.
-  - **VAE:** encode data to a hidden space, then decode.
-  - **GAN:** generator vs discriminator compete. Sharp images, unstable training.
-  - **Encoder–decoder:** translation, summary, image captions.
-- Adapting a model: **fine-tuning** (LoRA, QLoRA, PEFT), **RLHF** (reinforcement learning from human feedback), distillation.
-- **RAG (Retrieval-Augmented Generation):** first fetch relevant documents, then answer using them. This reduces **hallucination** (made-up facts).
-- Good: speeds up work, personal content, easy for non-experts. Bad: wrong or biased output, costly compute, deepfakes, privacy and copyright problems.
+- **GfG definition:** "Generative AI is a type of artificial intelligence designed to create new content such as text, images, music or even code by learning patterns from existing data."
+- Generative AI creates **new content** (text, images, music, code, video). **Discriminative** AI only classifies or predicts (e.g. "is this email spam?").
+- **Analogy:** a discriminative model is an art **critic** who says "this is a Van Gogh / not a Van Gogh". A generative model is an art **student** who has studied thousands of paintings and can paint a new picture in that style.
+
+| Point | Discriminative AI | Generative AI |
+|---|---|---|
+| Question it answers | "Which class is this?" | "Make something new like this" |
+| Learns | Boundary between classes, P(y given x) | How data itself looks, P(x) or P(x, y) |
+| Output | Label / number | Text, image, audio, code |
+| Examples | Logistic regression, SVM, spam filter | GPT, DALL·E, Stable Diffusion, GAN |
+
+#### How Generative AI works (GfG)
+1. Train a deep network on a **massive dataset** (billions of parameters).
+2. The model learns the **patterns** (grammar, styles, shapes).
+3. The user gives a **prompt**.
+4. The model **generates** content that fits the prompt:
+   - **Text:** LLM predicts the next token again and again.
+   - **Images:** diffusion model starts from random **noise** and removes it step by step (DALL·E, Stable Diffusion).
+   - **Speech:** text-to-speech models acoustic features.
+   - **Video:** multimodal models like **Sora** generate clips from text.
+
+#### Model types
+- **Transformers / autoregressive** (GPT): predict the next token using **self-attention**.
+- **Diffusion models:** start from noise and remove it step by step to make an image. Also used for inpainting and style transfer.
+- **VAE (Variational Autoencoder):** encode data to a compressed hidden (latent) space, then decode — controllable generation.
+- **GAN (Generative Adversarial Network):** **generator** makes fakes, **discriminator** judges real vs fake; they compete. Sharp images, unstable training.
+- **Encoder–decoder:** translation, summary, image captions (T5, BART).
+
+#### Adapting and improving a model (GfG)
+- **Fine-tuning:** further training on domain data — **LoRA, QLoRA, PEFT** (cheap, train only small extra parts).
+- **RLHF** (Reinforcement Learning from Human Feedback): humans rank answers; the model learns to prefer good ones.
+- **Distillation:** a small "student" model learns from a big "teacher".
+- **RAG (Retrieval-Augmented Generation):** first fetch relevant documents at query time, then answer using them. This reduces **hallucination** (made-up facts) and keeps answers up to date.
+- **Agents:** semi-autonomous components that reason, plan and run chains of tasks (using tools).
+
+#### Evaluation (GfG)
+Factual accuracy (RAG reduces hallucination), quality metrics (**BLEU, ROUGE** for text; **FID, IS** for images), efficiency, bias/fairness (BBQ, StereoSet), user experience.
+
+#### Applications (GfG)
+| Domain | Uses |
+|---|---|
+| Text | Chatbots, content writing, code (GitHub Copilot), summarisation |
+| Images | Digital art, product/fashion design, medical imaging |
+| Audio | Voice assistants, dubbing, music, voice cloning |
+| Video | Animation, special effects, games, simulations |
+| Business | Customer support agents, knowledge search, drug discovery, forecasting |
+
+- Good: speeds up work and research, personal content, makes creative tools easy for non-experts, economic growth.
+- Bad: output depends on training-data quality (wrong or biased output), limited control, costly compute, deepfakes, misinformation, privacy and copyright problems.
+- GfG: it **augments** humans rather than replacing them.
 
 ### Large Language Model (LLM)
-- An LLM is a huge deep-learning model trained on lots of text. Core job: **predict the next token** from the previous tokens.
-- Work in 5 steps: **tokenisation** → **embeddings** (numbers for tokens) → **Transformer blocks** with **self-attention** → next-token prediction → repeat until the reply is complete.
-- Self-attention: lets the model see which words matter to each other (in "The animal crossed the road because it was tired", "it" points to "animal").
-- LLM ⊂ Generative AI. LLM = text-focused.
-- Examples: GPT (OpenAI), Gemini (Google), Claude (Anthropic), Llama (Meta).
-- Skills: zero-shot and few-shot learning (do new tasks with no or few examples). Uses: chatbots, code help, translation, summary, Q&A.
-- Limits: very costly to train (weeks or months), needs huge data, high energy use, can spread bias and false information.
+- **LLM = Large Language Model.** A huge deep-learning model (billions of parameters) trained on lots of text. Core job (GfG): "an LLM predicts the **next token** based on the tokens that came before it."
+- "Large" = huge training text **and** huge number of parameters.
+- Work in 5 steps (GfG):
+  1. **Tokenisation** — "Machine learning is useful" → ["Machine", " learning", " is", " useful"].
+  2. **Embeddings** — each token becomes a vector of numbers carrying its meaning.
+  3. **Transformer blocks** — self-attention + feed-forward layers, stacked many times.
+  4. **Self-attention** — finds which tokens matter to each other (in "The animal crossed the road because it was tired", "it" points to "animal").
+  5. **Next-token prediction** — pick the next token, append it, repeat until the reply is complete.
+- LLM ⊂ Generative AI. LLM = text-focused (modern ones are often multimodal).
+- Examples: GPT (OpenAI), Gemini (Google), Claude (Anthropic), Llama (Meta, open-weight), Mistral, DeepSeek, Qwen (Alibaba). Version numbers change fast — check the latest (as of 2026, verify).
+- Skills: **zero-shot** (do a task with no examples) and **few-shot** learning (with a few examples in the prompt), without retraining.
+- Uses: chatbots, code generation and debugging, documentation, translation (100+ languages), summary, Q&A.
+- Limits: very costly to train (weeks or months), needs huge high-quality data, high energy use, can spread bias and false information, **hallucination**, knowledge cut-off.
+
+#### Worked example — next-token prediction
+Prompt: "The capital of Bangladesh is". The model gives probabilities: " Dhaka" 0.92, " Chittagong" 0.03, " a" 0.02 … It picks " Dhaka", appends it, then predicts the next token (e.g. "."). **Temperature** (not from GfG) controls randomness: low = safer, high = more creative.
 
 ### GPT and ChatGPT
 - **GPT = Generative Pre-trained Transformer** (not "General Pre-trained…", not "Generative Program Technology"). *Generative* = creates text. *Pre-trained* = learned first on huge text. *Transformer* = the architecture.
-- **ChatGPT** is an **AI chatbot** by **OpenAI**, built on GPT models. It answers a prompt with human-like text.
-- **Pros of ChatGPT** *(not from GfG)*: fast answers, 24/7, helps writing, coding and learning, many languages, easy to use.
-- **Cons of ChatGPT** *(not from GfG)*: can be wrong or invent facts (hallucination), may show bias, knowledge may be old or limited, privacy risk if you share secrets, can be used to cheat or spread misinformation.
+- The Transformer came from the 2017 paper **"Attention Is All You Need"** (Vaswani et al., Google).
+
+| Version | Year (GfG) | Parameters | Key point |
+|---|---|---|---|
+| GPT-1 | 2018 | 117 million | Pre-training + fine-tuning (transfer learning) |
+| GPT-2 | 2019 | 1.5 billion | Very coherent text; release first restricted for misuse fear |
+| GPT-3 | 2020 | 175 billion | **Few-shot learning** |
+| GPT-4 | 2023 | not disclosed | Better context, safety, multimodal input |
+
+- **ChatGPT** is an **AI chatbot** by **OpenAI**, built on GPT models and tuned with **RLHF**. It answers a prompt with human-like text. Launched **30 November 2022** (not from GfG).
+- **Pros of ChatGPT** *(not from GfG)*: fast answers, 24/7, helps writing, coding and learning, many languages, easy to use, cheap compared with human help for routine tasks.
+- **Cons of ChatGPT** *(not from GfG)*: can be wrong or invent facts (hallucination), may show bias, knowledge may be old or limited, privacy risk if you share secrets, can be used to cheat or spread misinformation, no real understanding, depends on internet and the provider.
 - **LLM full form:** Large Language Model.
 
 ### Government citizen-service chatbot (scenario question)
-How Generative AI can help: (1) answer citizen questions in natural language, (2) **summarise** long policy documents, (3) draft replies and forms, (4) translate between Bangla and English, (5) use **RAG** on official documents so answers are correct. Safety: human review, data privacy, no personal-data leaks, bias checks, log and audit answers, clear disclaimer.
+**How Generative AI powers it:**
+1. **Answer citizen questions** in natural Bangla/English using an LLM.
+2. **Summarise** long policy documents and circulars into short points.
+3. **Draft** replies, application forms, letters.
+4. **Translate** between Bangla and English.
+5. Use **RAG** on official gazettes/FAQs so answers come from **verified government documents**, not from memory → fewer hallucinations.
+6. Fine-tune (LoRA) on the agency's past Q&A for local terms.
+
+**How Explainable AI (XAI) makes it transparent, reliable, accountable** (details in the XAI topic):
+- **Source citation** — every answer shows which document/section it came from (RAG makes this possible).
+- **Feature attribution tools** such as **LIME / SHAP** explain which inputs drove a decision (e.g. why an application was flagged).
+- **Confidence scores** and "I don't know" when unsure; route low-confidence cases to a **human officer** (human-in-the-loop).
+- **Audit logs** of prompt, retrieved documents and answer — for accountability.
+- **Bias checks** across regions, gender, language; regular evaluation.
+- **Clear disclaimer** that it is AI; data privacy (no personal data leakage; follow data-protection law).
+
+```mermaid
+flowchart LR
+  C["Citizen question"] --> R["Retriever searches official documents"]
+  R --> L["LLM writes answer from retrieved text"]
+  L --> X["XAI layer: sources, confidence, explanation"]
+  X --> H{"Confidence high?"}
+  H -->|"Yes"| A["Answer with citations"]
+  H -->|"No"| O["Human officer reviews"]
+```
 
 ```mermaid
 flowchart LR
@@ -474,7 +1005,29 @@ flowchart LR
 ```
 An LLM turns text to numbers, understands context with attention, and builds the reply one token at a time.
 
-*Source (GfG): what-is-generative-ai, large-language-model-llm, large-language-model-llm-tutorial (GPT/ChatGPT pros and cons not covered there — marked "not from GfG") — https://www.geeksforgeeks.org/artificial-intelligence/what-is-generative-ai/*
+### Common exam traps & quick MCQ facts
+- GPT = **Generative Pre-trained Transformer**.
+- LLM = **Large Language Model**.
+- ChatGPT is made by **OpenAI**; Gemini by **Google**; Claude by **Anthropic**; Llama by **Meta**.
+- Transformer paper = "**Attention Is All You Need**" (2017).
+- GPT-3 had **175 billion** parameters; GPT-1 had 117 million.
+- Core job of an LLM = **next-token prediction**.
+- Hallucination = confident but false output; **RAG** reduces it.
+- RLHF = Reinforcement Learning from Human Feedback.
+- Diffusion = image from noise (Stable Diffusion, DALL·E); GAN = generator vs discriminator.
+- LoRA/QLoRA/PEFT = cheap fine-tuning methods.
+- Zero-shot = no examples; few-shot = a few examples in the prompt.
+- Discriminative models classify; generative models create.
+
+### How to answer the previous questions
+- **"GPT stands for"** (MCQ): **Generative Pre-trained Transformer**.
+- **"What is ChatGPT?"** (MCQ): an **AI chatbot / language model by OpenAI** based on GPT.
+- **"Gov chatbot with Generative AI + XAI"**: the 6-point "how Gen AI powers it" list + XAI bullet list + flow diagram.
+- **"Briefly discuss Generative AI & LLMs"**: Gen AI definition, model types, applications, pros/cons; LLM definition, 5 working steps, examples, limits.
+- **"LLM stands for"**: **Large Language Model**.
+- **"What is ChatGPT? Pros and cons"**: definition (OpenAI, GPT, RLHF, 2022) + pros list + cons list.
+
+*Source (GfG): what-is-generative-ai, large-language-model-llm, large-language-model-llm-tutorial, the-history-of-gpt — https://www.geeksforgeeks.org/artificial-intelligence/what-is-generative-ai/, https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/, https://www.geeksforgeeks.org/artificial-intelligence/the-history-of-gpt/. GPT/ChatGPT pros and cons, ChatGPT launch date, temperature, the discriminative-vs-generative table, XAI-for-chatbot list and the chatbot diagram are (not from GfG).*
 
 **Previous MCQ questions:**
 - **GPT stands for-** *[Combined Bank Assistant Programmer 09.02.2024 compact it 18 (ET: BIBM)]*
