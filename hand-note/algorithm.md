@@ -4459,27 +4459,100 @@ Each level of the recursion tree costs n. There are log n levels.
 
 ## NP-Hard, NP-Complete & Reduction (1, 1)
 
+### The big idea in simple words
+- Some problems are **easy to solve** (sorting 1 lakh numbers takes a blink). Some are **easy to check but seemingly hard to solve**: a completed Sudoku is checked in seconds, but solving a huge one may take ages.
+- **Complexity classes** group problems by how hard they are to **solve** and to **verify** (GfG: resources measured are time and space).
+- **Polynomial time** = O(nᵏ) (scales well, "efficient", "tractable"). **Exponential time** = O(kⁿ) (scales badly). (GfG)
+- Example sizes (not from GfG): n = 50 → n³ = 125,000 steps; 2⁵⁰ ≈ 10¹⁵ steps. That is why polynomial vs exponential matters.
+
+### Decision vs optimisation problems (GfG)
+- **Decision problem:** answer is **yes/no**. "Is there a tour of cost ≤ 80?"
+- **Optimisation problem:** find the best value. "What is the cheapest tour?"
+- NP-completeness is defined **only for decision problems** (GfG): they are easier to compare, and an optimisation problem can be turned into decision questions (ask "≤ k?" for several k).
+
 ### Complexity classes
 | Class | Meaning |
 |---|---|
-| **P** | Problems **solved** in polynomial time (efficient). Sorting, shortest path, MST. |
-| **NP** | Problems whose solution can be **verified in polynomial time** (or solved in polynomial time by a non-deterministic machine). |
-| **NP-Hard** | At least as hard as every problem in NP: **every NP problem reduces to it** in polynomial time. It **need not be in NP**. |
-| **NP-Complete** | **In NP** and **NP-hard**. The hardest problems in NP. |
+| **P** | Problems **solved** in polynomial time (efficient). Sorting, shortest path, MST. GfG: GCD, maximum matching, merge sort. |
+| **NP** | Problems whose solution can be **verified in polynomial time** (or solved in polynomial time by a non-deterministic machine). GfG: "solutions might be hard to find but easy to verify". Examples: SAT, Hamiltonian path, graph colouring. |
+| **Co-NP** | "No" answers can be verified in polynomial time (GfG examples: prime checking, integer factorisation). |
+| **NP-Hard** | At least as hard as every problem in NP: **every NP problem reduces to it** in polynomial time. It **need not be in NP**. GfG examples: **Halting problem**, quantified Boolean formulas, "no Hamiltonian cycle". |
+| **NP-Complete** | **In NP** and **NP-hard**. The hardest problems in NP. GfG examples: Hamiltonian cycle, satisfiability, vertex cover. |
 - **NP-Complete = NP ∩ NP-Hard.** All NP-complete problems are NP-hard, but **not** all NP-hard problems are NP-complete.
+- **P ⊆ NP** (if you can solve fast, you can verify fast — just solve it again). Whether **P = NP** is the most famous **open** problem (a Clay Millennium problem — not from GfG).
 - If **any** NP-complete problem is solved in polynomial time, **every** NP problem can be (that would give P = NP; it is still open).
-- NP-completeness is defined for **decision problems** (yes/no).
-- Examples: **SAT** (first NP-complete problem, by Cook), Hamiltonian cycle, graph 3-colouring, subset sum, clique. **Travelling Salesperson Problem (TSP)** is **NP-hard**.
+- NP stands for **Non-deterministic Polynomial**, **not** "Non-Polynomial" (classic trap).
+- Examples: **SAT** (GfG: "the **first** NP-Complete problem proved by **Cook**"), Hamiltonian cycle, graph 3-colouring, subset sum, clique, vertex cover, 0/1 knapsack (decision). **Travelling Salesperson Problem (TSP)** is **NP-hard** (GfG TSP page: "an NP-hard problem with no known polynomial-time solution for the general case"); its decision version ("tour ≤ k?") is NP-complete (not from GfG).
 - Sorting is in **P** (the odd MCQ "NP-class sorting" is a badly worded item; the key marks O(n²)).
 
+### Verification example (why a problem is in NP) — my example
+Subset sum: set {3, 34, 4, 12, 5, 2}, target 9. Is there a subset with sum 9?
+- **Finding** it may need checking up to 2⁶ = 64 subsets (2ⁿ in general).
+- **Verifying** a given answer {4, 5}: add 4 + 5 = 9 ✓ — that is O(n). Fast verification → **in NP**.
+
+### Travelling Salesperson Problem (TSP) in detail (GfG)
+- **Problem:** given an n×n cost matrix, start at city 0, visit **every city exactly once**, return to city 0 with **minimum total cost**.
+- GfG example: cost = `[[0,10,15,20],[10,0,35,25],[15,35,0,30],[20,25,30,0]]` → answer **80**, route **0→2→3→1→0** (15 + 30 + 25 + 10).
+
+All tours from city 0 (my check):
+| Tour | Cost |
+|---|---|
+| 0-1-2-3-0 | 10+35+30+20 = 95 |
+| 0-1-3-2-0 | 10+25+30+15 = **80** |
+| 0-2-1-3-0 | 15+35+25+20 = 95 |
+| 0-2-3-1-0 | 15+30+25+10 = **80** |
+| 0-3-1-2-0 | 20+25+35+15 = 95 |
+| 0-3-2-1-0 | 20+30+35+10 = 95 |
+
+| TSP approach (GfG) | Time | Space |
+|---|---|---|
+| Brute force / DFS backtracking (all permutations) | **O(n!)** | O(n) |
+| DP with bitmask (Held-Karp) | **O(n² · 2ⁿ)** | O(n · 2ⁿ) |
+| Branch and bound / greedy / approximation | Faster in practice, approximation may not be optimal (not from GfG) | – |
+- Even the DP is **exponential** → no known polynomial algorithm → NP-hard.
+
 ### Polynomial-time reduction: "A reduces to B"
+- GfG: reduction is a transformation that lets an **existing algorithm solve a new problem** — convert the unknown problem into a known one. GfG example: by taking the **logarithm of edge weights**, a "maximum product path" type problem is reduced to a **shortest path** problem and solved with Dijkstra.
 - **Meaning:** we can turn any instance of problem A into an instance of problem B **in polynomial time**, so an algorithm for B also solves A. Write `A ≤p B`.
 - **Which is better/easier?** If **A reduces to B**, then **A is not harder than B**. B is at least as hard as A. If B has a fast (polynomial) algorithm then A also has one. So **A is the "better" (easier) problem**, and B is the harder one.
-- Use: to prove a new problem L is **NP-complete**, (1) show L is in NP and (2) **reduce a known NP-complete problem to L** in polynomial time (transitivity).
+- Two directions to remember:
+  - B is easy (in P) → **A is easy too**.
+  - A is hard (NP-hard) → **B is hard too**. (This is how NP-hardness spreads.)
+  - B is hard tells us **nothing** about A; A is easy tells us nothing about B.
+- Use: to prove a new problem L is **NP-complete** (GfG steps): (1) show L is in NP, (2) take a **known NP-complete problem** and (3) **reduce it to L** in polynomial time; by **transitivity**, L is NP-complete.
 - Also useful in coding: reduce a new problem to a library function that is already solved.
 
+### Worked reduction examples (not from GfG)
+1. **Hamiltonian cycle ≤p TSP:** given graph G with n vertices, build a complete graph where an edge of G costs 1 and a non-edge costs 2. G has a Hamiltonian cycle **iff** there is a tour of cost ≤ n. The building step is O(n²) → polynomial. So TSP is at least as hard as Hamiltonian cycle (NP-complete) → TSP is NP-hard.
+2. **Independent set ≤p vertex cover:** S is an independent set **iff** V − S is a vertex cover. So "independent set of size ≥ k?" = "vertex cover of size ≤ n − k?".
+3. **Sorting ≤ finding a convex hull** and similar textbook reductions show a lower bound passes from A to B.
+
+### Relationship picture
+```
+   +-------------------- NP-Hard ---------------------+
+   |   Halting problem, TSP (optimisation)             |
+   |        +-------- NP-Complete --------+            |
+   |        | SAT, Ham. cycle, vertex cover|           |
+ +-|--------+------------------------------+--+        |
+ | NP       |                              |  |        |
+ |   +--------- P ---------+               |  |        |
+ |   | sorting, MST, BFS   |               |  |        |
+ |   +---------------------+               |  |        |
+ +-----------------------------------------+--+--------+
+   (picture assumes P != NP)
+```
+
+### Comparison table
+| Point | P | NP | NP-Complete | NP-Hard |
+|---|---|---|---|---|
+| Solvable in poly time? | Yes | Unknown (yes if P = NP) | Not known | Not known (some never, e.g. Halting) |
+| Verifiable in poly time? | Yes | **Yes** | Yes | Not necessarily |
+| Must be decision problem? | Yes | Yes | Yes | **No** (can be optimisation) |
+| In NP? | Yes | Yes | **Yes** | Not necessarily |
+| Example | Sorting, Dijkstra | Subset sum | SAT, vertex cover | TSP optimisation, Halting |
+
 ### Why it matters
-Helps decide whether to look for an exact fast algorithm (P) or use heuristics/approximation (NP-hard), e.g. greedy or branch and bound for TSP.
+Helps decide whether to look for an exact fast algorithm (P) or use heuristics/approximation (NP-hard), e.g. greedy or branch and bound for TSP. GfG: knowing a problem is NP-complete gives you credibility when you propose an approximate approach instead of an exact fast one.
 
 ```mermaid
 flowchart TD
@@ -4490,7 +4563,25 @@ flowchart TD
 ```
 P sits inside NP. NP-complete problems are the overlap of NP and NP-hard.
 
-*Source (GfG): introduction-to-np-completeness, types-of-complexity-classes-p-np-conp-np-hard-and-np-complete (search summary) — https://www.geeksforgeeks.org/dsa/introduction-to-np-completeness/. The "A reduces to B, which is better" explanation and the note that TSP is NP-hard are (not from GfG page I read: the fetched page did not detail TSP).*
+### Common exam traps & quick MCQ facts
+- NP = **Non-deterministic Polynomial**, not "non-polynomial".
+- **P ⊆ NP**; P = NP is **unsolved**.
+- NP-Complete = **NP ∩ NP-Hard**.
+- First NP-complete problem → **SAT (Cook's theorem)**.
+- TSP (optimisation) → **NP-hard**; TSP decision → NP-complete.
+- Halting problem → **NP-hard but not in NP** (undecidable).
+- Every NP-complete problem is NP-hard; converse is **false**.
+- `A ≤p B` → B is **at least as hard** as A.
+- To prove L NP-complete: L ∈ NP + reduce a **known NP-complete problem to L** (not L to it).
+- TSP brute force **O(n!)**; Held-Karp DP **O(n²·2ⁿ)**.
+- Sorting, MST, shortest path, GCD → class **P**.
+- NP-completeness talks about **decision** problems.
+
+### How to answer the previous questions
+- **"Travelling Salesperson Problem is an example of —"** → **NP-hard** problem (no known polynomial algorithm; brute force O(n!), DP O(n²·2ⁿ)). If "NP-complete" is the only matching option, choose it (decision version).
+- **"A reduces to B in polynomial time. Which is better and why?" (BUET)** → A ≤p B means any A instance converts to a B instance in poly time; so A is **no harder** than B — A is the "better/easier" problem; if B ∈ P then A ∈ P; if A is NP-hard then B is NP-hard; give the Hamiltonian-cycle → TSP example.
+
+*Source (GfG): introduction-to-np-completeness, types-of-complexity-classes-p-np-conp-np-hard-and-np-complete, travelling-salesman-problem-using-dynamic-programming — https://www.geeksforgeeks.org/dsa/introduction-to-np-completeness/, https://www.geeksforgeeks.org/dsa/types-of-complexity-classes-p-np-conp-np-hard-and-np-complete/, https://www.geeksforgeeks.org/dsa/travelling-salesman-problem-using-dynamic-programming/. The "A reduces to B, which is better" explanation, the worked reductions, the subset-sum and tour tables, the ASCII picture, the comparison table and the Millennium-problem note are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Travelling Salesperson Problem is an example of-** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 45 (ET: N/A)]*
@@ -4501,30 +4592,119 @@ P sits inside NP. NP-complete problems are the overlap of NP and NP-hard.
 ## Radix Sort (0, 1)
 
 ### Idea
-Radix sort is a **non-comparison** sort. It sorts numbers **digit by digit**, from the **least significant digit (LSD)** to the most significant. Each digit pass uses a **stable** sort (usually counting sort), so the earlier order is kept for equal digits.
+- GfG: "Radix Sort is a **linear sorting algorithm** (for fixed length digit counts) that sorts elements by processing them **digit by digit**."
+- It is a **non-comparison** sort: it never asks "is a < b?". It sorts numbers **digit by digit**, from the **least significant digit (LSD)** to the most significant. Each digit pass uses a **stable** sort (usually **counting sort**), so the earlier order is kept for equal digits.
+- Analogy (not from GfG): sorting a pile of exam scripts by roll number — first make 10 piles by the last digit, stack them, then make 10 piles by the tens digit, and so on. After the last pass the pile is in order.
+- **Radix** = the **base** of the number system (10 for decimal, 2 for binary, 26 for letters).
 
 ### Steps
-1. Find the number of digits `d` of the largest number.
-2. For each digit place (units, tens, hundreds, …) do a stable sort by that digit.
+1. Find the number of digits `d` of the largest number (GfG `getMax()`).
+2. For each digit place (units, tens, hundreds, …) do a stable sort by that digit (GfG `countSort()` with `exp = 1, 10, 100, …`).
 3. After the last pass the array is sorted.
+- Digit of x at place exp = **(x / exp) % 10**. Example: 768, exp = 10 → (768/10) % 10 = 76 % 10 = 6.
 
-### Worked example (from the question): `608, 5, 768, 298, 576, 975, 90, 80` (max has 3 digits → 3 passes)
+### Why must each pass be stable?
+- In pass 2 (tens), 975 and 576 both have tens digit 7. Pass 1 already put 975 (units 5) before 576 (units 6). A stable pass keeps 975 before 576, so the units order is not lost.
+- If the per-digit sort were **unstable**, the result after the last pass could be wrong. Counting sort is stable when we place elements **from right to left** using cumulative counts.
+
+### Worked example 1 (from the question): `608, 5, 768, 298, 576, 975, 90, 80` (max has 3 digits → 3 passes)
 | Pass | Sort by | Result |
 |---|---|---|
 | 1 | Units | 90, 80, 5, 975, 576, 608, 768, 298 |
 | 2 | Tens | 5, 608, 768, 975, 576, 80, 90, 298 |
 | 3 | Hundreds | **5, 80, 90, 298, 576, 608, 768, 975** |
 - Check pass 1: units digits are 8,5,8,8,6,5,0,0. Order by digit: 0 → (90, 80); 5 → (5, 975); 6 → 576; 8 → (608, 768, 298). Equal digits keep input order (stable).
+- Check pass 2 (tens digits of the pass-1 list: 9, 8, 0, 7, 7, 0, 6, 9): 0 → (5, 608); 6 → 768; 7 → (975, 576); 8 → 80; 9 → (90, 298).
+- Check pass 3 (hundreds: treat 5, 80, 90 as 005, 080, 090): 0 → (5, 80, 90); 2 → 298; 5 → 576; 6 → 608; 7 → 768; 9 → 975.
+
+**Bucket view of pass 1 (how to draw it in the answer script):**
+| Bucket (digit) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Items | 90, 80 | – | – | – | – | 5, 975 | 576 | – | 608, 768, 298 | – |
+Collect buckets 0 → 9 in order to get the pass-1 list.
+
+### Worked example 2 (GfG): `170, 45, 75, 90, 802, 24, 2, 66`
+| Pass | Sort by | Result |
+|---|---|---|
+| 1 | Units | 170, 90, 802, 2, 24, 45, 75, 66 |
+| 2 | Tens | 802, 2, 24, 45, 66, 170, 75, 90 |
+| 3 | Hundreds | **2, 24, 45, 66, 75, 90, 170, 802** |
+(Max = 802 has 3 digits → 3 passes. Pass rows 1–2 re-checked by me.)
+
+### Worked example 3: strings (my example)
+Sort `CAB, ABC, BCA, ACB` (fixed length 3, base 26), last letter first:
+- By 3rd letter (stable): A (BCA), B (CAB, ACB), C (ABC) → **BCA, CAB, ACB, ABC**.
+- By 2nd letter: A (CAB), B (ABC), C (BCA, ACB) → **CAB, ABC, BCA, ACB**.
+- By 1st letter: A (ABC, ACB), B (BCA), C (CAB) → **ABC, ACB, BCA, CAB** ✓.
+
+### Code (C, LSD radix sort with counting sort, following the GfG structure)
+```c
+#include <stdio.h>
+
+int getMax(int a[], int n) {                 /* largest -> number of digits */
+    int mx = a[0];
+    for (int i = 1; i < n; i++) if (a[i] > mx) mx = a[i];
+    return mx;
+}
+
+void countSort(int a[], int n, int exp) {    /* stable sort by one digit */
+    int out[n], count[10] = {0};
+    for (int i = 0; i < n; i++) count[(a[i] / exp) % 10]++;     /* frequency  */
+    for (int d = 1; d < 10; d++) count[d] += count[d - 1];      /* cumulative */
+    for (int i = n - 1; i >= 0; i--) {                          /* right->left = stable */
+        int d = (a[i] / exp) % 10;
+        out[--count[d]] = a[i];
+    }
+    for (int i = 0; i < n; i++) a[i] = out[i];
+}
+
+void radixSort(int a[], int n) {
+    int m = getMax(a, n);
+    for (int exp = 1; m / exp > 0; exp *= 10)  /* 1, 10, 100, ... */
+        countSort(a, n, exp);
+}
+
+int main(void) {
+    int a[] = {608, 5, 768, 298, 576, 975, 90, 80};
+    radixSort(a, 8);
+    for (int i = 0; i < 8; i++) printf("%d ", a[i]);  /* 5 80 90 298 576 608 768 975 */
+    return 0;
+}
+```
+- `count[]` has 10 slots because base b = 10. The loop runs d = 3 times for max 975.
 
 ### Complexity
-- Time **O(d · (n + b))** where `d` = number of digits, `n` = items, `b` = base (10 for decimal). For fixed `d` it is **linear** O(n).
-- Space **O(n + b)**. **Stable.** Not in-place.
+| Metric | Value (GfG) |
+|---|---|
+| Time | **O(d · (n + b))** |
+| Auxiliary space | **O(n + b)** |
+- `d` = number of digits, `n` = items, `b` = base (10 for decimal). For fixed `d` it is **linear** O(n).
+- Best = average = worst (no data-dependent branch) (not from GfG).
+- **Stable.** Not in-place.
 - Because it never compares two items, the `n log n` lower bound of comparison sorts does not apply.
+- Example count: n = 8, d = 3, b = 10 → about 3 × (8 + 10) = 54 basic steps.
 
-### Good and bad
-- Good: linear time for fixed-length integers/strings, beats quick/merge on big suitable data.
-- Bad: needs fixed-length keys, extra memory, poor for floats and short lists.
-- Uses: sorting large sets of integers, fixed-length strings, dates.
+### LSD vs MSD radix sort (not from GfG)
+| Point | LSD (least significant digit first) | MSD (most significant digit first) |
+|---|---|---|
+| Order of passes | Right → left | Left → right |
+| Method | Iterative, one stable pass per digit | Recursive on each bucket |
+| Good for | Fixed-length integers | Strings of varying length, lexicographic order |
+
+### Radix vs counting vs comparison sorts (not from GfG)
+| Sort | Time | Space | Stable | Comparison? |
+|---|---|---|---|---|
+| **Radix** | O(d(n + b)) | O(n + b) | Yes | No |
+| Counting | O(n + k), k = range | O(n + k) | Yes | No |
+| Bucket | O(n + k) average | O(n + k) | Yes (usually) | No |
+| Merge | O(n log n) | O(n) | Yes | Yes |
+| Quick | O(n log n) avg, O(n²) worst | O(log n) | No | Yes |
+- Counting sort alone needs an array as big as the **range** (0..975 → 976 slots); radix uses only 10 slots per pass.
+
+### Good and bad (GfG)
+- Good: linear time for fixed-length integers/strings, efficient for large datasets, often faster than quick/merge, no element comparisons.
+- Bad: needs fixed-length keys, depends on digit/character representation, extra memory for buckets and temporary arrays, less efficient for small datasets or few digits; awkward for floats and negative numbers (not from GfG).
+- Uses: sorting large sets of integers, fixed-length strings, dates, phone numbers, card-sorting machines historically (not from GfG).
 
 ```mermaid
 flowchart LR
@@ -4535,7 +4715,22 @@ flowchart LR
 ```
 One stable pass per digit place, from the right to the left.
 
-*Source (GfG): radix-sort — https://www.geeksforgeeks.org/dsa/radix-sort/. The trace for the exam array is worked out by me (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Radix sort is a **non-comparison**, **stable**, **not in-place** sort.
+- Time **O(d·(n + b))**; space **O(n + b)**.
+- Number of passes = **number of digits of the largest number**.
+- LSD radix sort starts from the **units (rightmost) digit**.
+- The inner sort must be **stable** — usually **counting sort**.
+- Digit at place exp = **(x / exp) % 10**.
+- It beats the **Ω(n log n)** comparison lower bound because it does not compare.
+- Short numbers are padded with leading zeros (5 = 005).
+- Radix = **base** of the number system.
+- Poor choice for small arrays or very long keys.
+
+### How to answer the previous questions
+- **"Sort 608, 5, 768, 298, 576, 975, 90, 80 with radix sort" (BUET)** → state max = 975 (3 digits → 3 passes) → draw the bucket table for each pass (units, tens, hundreds) → write the list after each pass → final **5, 80, 90, 298, 576, 608, 768, 975** → add time O(d(n + b)), stable, non-comparison.
+
+*Source (GfG): radix-sort — https://www.geeksforgeeks.org/dsa/radix-sort/. The trace for the exam array, the bucket table, the string example, the C program layout, LSD vs MSD and the comparison table are worked out by me (not from GfG).*
 
 **Previous Written questions:**
 - **Sorting the value with radix sort: 608, 5, 768, 298, 576, 975, 90, 80** *[DESCO Assistant Engineer (CSE) 2019 compact it 1117-1118 (ET: BUET)]*
@@ -4544,8 +4739,22 @@ One stable pass per digit place, from the right to the left.
 
 **Why it may come:** the paper already asks for the merge sort recurrence `T(n) = 2T(n/2) + n` and to "solve the recurrence". The Master theorem is the fastest way to solve such divide-and-conquer recurrences.
 
+### What is the Master theorem? (simple first)
+- A **ready-made formula** that gives the Θ answer of a divide-and-conquer recurrence **without drawing a tree or doing induction**.
+- GfG: "The master method is mainly derived from the **recurrence tree method**." It compares the work at the **leaves** with the work at the **root**; whichever dominates decides the answer.
+- Analogy (not from GfG): a company where every manager splits the job among `a` juniors, each getting `1/b` of the work, and the manager also spends `f(n)` time coordinating. Is the total cost driven by the juniors at the bottom (leaves), by the top boss (root), or equally by every level?
+
 ### Form
 `T(n) = a·T(n/b) + f(n)`, with `a ≥ 1`, `b > 1`. Compare `f(n)` with `n^(log_b a)`.
+
+| Symbol (GfG) | Meaning | Merge sort value |
+|---|---|---|
+| n | Problem size | n |
+| **a** | Number of sub-problems (recursive calls), a ≥ 1 | 2 |
+| **b** | Factor by which size shrinks (each sub-problem is n/b), b > 1 | 2 |
+| **f(n)** | Work done outside the recursive calls (divide + combine) | n (merge) |
+| n^(log_b a) | Total work at the leaves ("watershed" function) | n¹ = n |
+| log_b n | Height of the recursion tree | log₂ n |
 
 ### Three cases (GfG form, `c` is the power of n in f(n))
 | Case | Condition | Result |
@@ -4553,7 +4762,22 @@ One stable pass per digit place, from the right to the left.
 | 1 | `f(n) = O(n^c)` with `c < log_b a` (the leaves dominate) | `T(n) = Θ(n^(log_b a))` |
 | 2 | `f(n) = Θ(n^c)` with `c = log_b a` (balanced) | `T(n) = Θ(n^c · log n)` |
 | 3 | `f(n) = Ω(n^c)` with `c > log_b a` (the root dominates) | `T(n) = Θ(f(n))` |
-(For case 3 a regularity condition `a·f(n/b) ≤ k·f(n)`, `k<1` is also required — not from the GfG text I read.)
+(For case 3 a regularity condition `a·f(n/b) ≤ k·f(n)`, `k<1` is also required — GfG's master-theorem page states it as `a·f(n/b) ≤ c·f(n)` for some constant c < 1.)
+
+**Formal version (GfG master-theorem page):**
+- Case 1: f(n) = O(n^(log_b a − ε)) for some ε > 0 → Θ(n^(log_b a)).
+- Case 2: f(n) = Θ(n^(log_b a) · logᵏ n), k ≥ 0 → **Θ(n^(log_b a) · log^(k+1) n)**. (With k = 0 this is the simple "× log n" rule.)
+- Case 3: f(n) = Ω(n^(log_b a + ε)) and regularity holds → Θ(f(n)).
+
+**Shortcut "a vs bᵏ" form** (when f(n) = Θ(nᵏ)) — used by GfG in its examples:
+| Compare | Case | Answer |
+|---|---|---|
+| a > bᵏ | 1 | Θ(n^(log_b a)) |
+| a = bᵏ | 2 | Θ(nᵏ log n) |
+| a < bᵏ | 3 | Θ(nᵏ) |
+
+### Steps to use it in an exam
+1. Read a, b and f(n). 2. Compute `n^(log_b a)`. 3. Compare with f(n). 4. Pick the case. 5. Write Θ.
 
 ### Examples
 | Recurrence | a, b, f(n) | log_b a | Case | Answer |
@@ -4563,14 +4787,69 @@ One stable pass per digit place, from the right to the left.
 | Strassen `7T(n/2) + n²` | 7, 2, n² | 2.81 | 1 (c = 2 < 2.81) | **Θ(n^2.81)** |
 | Naive matrix D&C `8T(n/2) + n²` | 8, 2, n² | 3 | 1 | Θ(n³) |
 | `T(n) = 2T(n/2) + n²` | 2, 2, n² | 1 | 3 (c = 2 > 1) | Θ(n²) |
+| GfG: `3T(n/2) + n²` | 3, 2, n² | 1.58 | 3 (a = 3 < bᵏ = 4) | **Θ(n²)** |
+| `4T(n/2) + n` | 4, 2, n | 2 | 1 | Θ(n²) |
+| `4T(n/2) + n²` | 4, 2, n² | 2 | 2 | Θ(n² log n) |
+| `4T(n/2) + n³` | 4, 2, n³ | 2 | 3 | Θ(n³) |
+| `9T(n/3) + n` | 9, 3, n | 2 | 1 | Θ(n²) |
+| `T(2n/3) + 1` | 1, 3/2, 1 | 0 | 2 | Θ(log n) |
+| Tree traversal `2T(n/2) + 1` | 2, 2, 1 | 1 | 1 | Θ(n) |
+| Karatsuba `3T(n/2) + n` | 3, 2, n | 1.58 | 1 | Θ(n^1.58) |
+(Rows after the first five, except the GfG row, are my working — not from GfG.)
+
+### Fully worked examples (exam style)
+**Example 1 — Merge sort `T(n) = 2T(n/2) + n`:**
+- a = 2, b = 2, f(n) = n. n^(log₂2) = n¹ = n.
+- f(n) = n = Θ(n^(log_b a)) → **Case 2** → T(n) = Θ(n log n).
+
+**Example 2 — `T(n) = 9T(n/3) + n`:**
+- a = 9, b = 3 → log₃9 = 2 → n^(log_b a) = n².
+- f(n) = n = O(n^(2 − ε)) with ε = 1 → **Case 1** → Θ(n²). (Leaves: 9 branches each level beat the linear root work.)
+
+**Example 3 — `T(n) = 3T(n/4) + n log n`:**
+- log₄3 ≈ 0.79 → n^0.79. f(n) = n log n = Ω(n^(0.79 + ε)) → **Case 3** candidate.
+- Regularity: a·f(n/b) = 3(n/4)log(n/4) ≤ (3/4)·n log n → c = 3/4 < 1 ✓ → **Θ(n log n)**.
+
+**Example 4 — case 2 with a log factor (formal case 2, k = 1):** `T(n) = 2T(n/2) + n log n`
+- n^(log_b a) = n; f(n) = n · log¹n → k = 1 → Θ(n log² n) (my working using GfG's formal case 2).
+
+### Why the cases work (recursion-tree view)
+```
+level 0:            f(n)                       <- root work
+level 1:     a  x  f(n/b)
+level 2:     a^2 x f(n/b^2)
+  ...         (height = log_b n)
+leaves:  a^(log_b n) = n^(log_b a) leaves      <- leaf work
+```
+- If level costs **grow** downward → leaves dominate → Case 1.
+- If every level costs the **same** → (cost per level) × (log n levels) → Case 2.
+- If level costs **shrink** downward → the root dominates → Case 3.
+
+### Advanced master theorem (GfG) — for `T(n) = aT(n/b) + Θ(nᵏ logᵖ n)`
+| Condition | Sub-case | Answer |
+|---|---|---|
+| a > bᵏ | – | Θ(n^(log_b a)) |
+| a = bᵏ | p > −1 | Θ(n^(log_b a) · log^(p+1) n) |
+| a = bᵏ | p = −1 | Θ(n^(log_b a) · log log n) |
+| a = bᵏ | p < −1 | Θ(n^(log_b a)) |
+| a < bᵏ | p ≥ 0 | Θ(nᵏ logᵖ n) |
+| a < bᵏ | p < 0 | Θ(nᵏ) |
+- Example (my working): `2T(n/2) + n/log n` → a = 2 = 2¹, p = −1 → Θ(n log log n). The plain 3-case theorem cannot solve this one.
 
 ### Not solvable by the Master theorem
 - `T(n) = T(n−1) + n` (not `n/b`). Use substitution or a recursion tree (result O(n²)).
 - `T(n) = 3T(n−1) + 2` (subtract, not divide).
 - When `f(n)` is not a polynomial (like n/log n) the plain theorem may fail.
+- GfG limitations: T(n) not monotonic (e.g. T(n) = sin n); f(n) not polynomial, e.g. **`2T(n/2) + 2ⁿ`**.
+- `a` not a constant (e.g. `2ⁿ T(n/2) + nⁿ`), or `a < 1` (e.g. `0.5T(n/2) + n`) (not from GfG).
+- Unequal splits like `T(n/3) + T(2n/3) + n` → use a recursion tree (answer Θ(n log n)) (not from GfG).
 
-### Steps to use it in an exam
-1. Read a, b and f(n). 2. Compute `n^(log_b a)`. 3. Compare with f(n). 4. Pick the case. 5. Write Θ.
+### Master theorem vs other methods
+| Method | Strength | Weakness |
+|---|---|---|
+| **Master theorem** | Fastest, mechanical | Only aT(n/b) + f(n) forms |
+| Substitution | Works for any form, gives a proof | Needs a good guess |
+| Recursion tree | Visual, handles unequal splits | Summation can be messy |
 
 ```mermaid
 flowchart TD
@@ -4582,7 +4861,25 @@ flowchart TD
 ```
 The bigger of the "leaf work" and the "root work" decides the answer. If equal, multiply by log n.
 
-*Source (GfG): recurrence-relations-a-complete-guide, analysis-algorithm-set-4-master-method-solving-recurrences (fetched page only introduced the theorem; cases taken from the recurrence-relations page) — https://www.geeksforgeeks.org/dsa/recurrence-relations-a-complete-guide/. The examples table and the case-3 regularity note are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Applies only to `aT(n/b) + f(n)` with **a ≥ 1, b > 1**.
+- Merge sort → **case 2 → Θ(n log n)**; binary search → **case 2 → Θ(log n)**.
+- Strassen `7T(n/2) + n²` → **Θ(n^log₂7) ≈ Θ(n^2.81)**.
+- The comparison function is **n^(log_b a)** (number of leaves).
+- Case 3 needs the **regularity condition** a·f(n/b) ≤ c·f(n), c < 1.
+- `T(n) = T(n−1) + …` → **cannot** use master theorem.
+- Case 1 = leaves dominate; Case 3 = root dominates; Case 2 = every level equal → extra **log n**.
+- log₂ 3 ≈ **1.58**, log₂ 7 ≈ **2.81**, log₃ 9 = 2, log₄ 2 = 0.5.
+- Master theorem is derived from the **recursion tree** method (GfG).
+- The gap between f(n) and n^(log_b a) must be **polynomial** (n^ε) for cases 1 and 3.
+
+### How to answer the previous questions
+- No question has been asked by name yet. If asked **"Solve the merge sort recurrence T(n) = 2T(n/2) + n using the master method"** → write the form, a = 2, b = 2, f(n) = n, n^(log₂2) = n, equal → case 2 → Θ(n log n).
+- **"Solve binary search recurrence"** → a = 1, b = 2, f(n) = 1 = n⁰ = n^(log₂1) → case 2 → Θ(log n).
+- **"Can the master theorem solve T(n) = 3T(n−1) + 2?"** → No (subtracting form); use substitution → Θ(3ⁿ).
+- **"Time of Strassen's algorithm"** → 7T(n/2) + n² → case 1 → Θ(n^2.81).
+
+*Source (GfG): recurrence-relations-a-complete-guide, advanced-master-theorem-for-divide-and-conquer-recurrences, analysis-algorithm-set-4-master-method-solving-recurrences (that page only introduces the three methods) — https://www.geeksforgeeks.org/dsa/recurrence-relations-a-complete-guide/, https://www.geeksforgeeks.org/dsa/advanced-master-theorem-for-divide-and-conquer-recurrences/. The examples table rows marked "my working", the fully worked Examples 2–4, the analogy, the tree sketch and the extra limitations are (not from GfG).*
 
 ## 0/1 Knapsack & Longest Common Subsequence (Classic DP) (0, 0)
 
