@@ -4657,139 +4657,751 @@ No question in this topic's own list yet (related MCQs appear in Output Tracing 
 
 **Why it may come:** Storage Classes (which include `extern`) are already tested, but always within a single file; splitting a program across multiple `.c` files and sharing variables/functions between them is the natural next-level exam question, especially for bank IT-officer exams that test "real project" C skills.
 
+### Big picture
+- Real C projects are split into many `.c` files (e.g. `main.c`, `math.c`, `io.c`).
+- Each `.c` file (plus the headers it includes) is compiled **separately** — GfG calls this a **translation unit**.
+- The **linker** then joins all compiled pieces (object files) into one executable.
+- Two questions arise: (1) how does `main.c` use a variable defined in `src.c`? → **`extern`**. (2) how do we hide something inside one file? → **`static`** (internal linkage).
+- Analogy: each file is a department in an office. `extern` = "this person works in another department, contact them there". `static` = "internal staff only".
+
 ### The extern keyword
 - `extern` **declares** a variable or function that is **defined somewhere else** — it does **not** allocate memory or create a function body itself.
+- GfG: it "is used to declare variables and functions whose definitions are located in another source file."
 - Syntax: `extern data_type variable_name;` or `extern return_type function_name(parameters);`
 - Since functions already have external linkage by default, writing `extern` before a function declaration is **optional**.
+- GfG limit: "Only globally defined variables and functions can be accessed using extern. Local variables and objects with internal linkage (such as static variables) cannot be referenced using extern."
 
 ```mermaid
 flowchart LR
-    A["src.c: int ext_var = 22;"] -.->|extern int ext_var; declared in| B["main.c: uses ext_var"]
-    B --> C[gcc main.c src.c -o main]
+    A["src.c: int ext_var = 22;"] -.->|"declared as extern int ext_var in"| B["main.c: uses ext_var"]
+    B --> C["gcc main.c src.c -o main"]
 ```
 `extern` tells the compiler "trust me, this exists elsewhere" — the **linker** then connects the two files.
+
+#### Example 1 — sharing a global variable (GfG)
+`src.c`
+```c
+int ext_var = 22;          // DEFINITION: memory allocated here
+```
+`main.c`
+```c
+#include <stdio.h>
+extern int ext_var;        // DECLARATION: no memory, just "it exists"
+
+void printExt() {
+    printf("%d", ext_var);
+}
+int main() {
+    printExt();
+    return 0;
+}
+```
+Compile and run:
+```
+gcc main.c src.c -o main
+./main
+22
+```
+
+#### Example 2 — calling a function from another file (GfG)
+`src.c`
+```c
+#include <stdio.h>
+void func() { printf("Hello"); }
+```
+`main.c`
+```c
+void func();               // prototype; "extern" is implied for functions
+int main() { func(); return 0; }
+```
+Output: `Hello`
 
 ### Declaration vs definition
 | | Declaration | Definition |
 |---|---|---|
-| What it does | Tells the compiler the type exists | Actually creates it / allocates memory |
-| Example | `extern int x;` | `int x = 10;` |
+| What it does | Tells the compiler the name and type exist | Actually creates it / allocates memory |
+| Memory | None | Allocated (for a variable) |
+| How many times | Many times allowed | **Exactly once** in the whole program |
+| Example | `extern int x;` / `int f(int);` | `int x = 10;` / `int f(int a) { ... }` |
 - Only **global** variables/functions (not local, not `static`) can be shared across files using `extern`.
+- Edge cases (not from GfG): `extern int x = 5;` at file level is treated as a **definition** (initialiser wins); using `extern int x;` but never defining `x` anywhere gives a **linker error** ("undefined reference to x"); defining `int x = 1;` in two files gives "multiple definition" linker error.
+
+### Linkage — internal, external, none (GfG)
+- **Linkage** = "the property that determines how identifiers (variables and functions) are connected and accessed across different parts of a program."
+- GfG key line: "**Scope** controls the visibility of an identifier, while **linkage** controls whether it can be accessed across different files."
+
+| Linkage | Meaning | How you get it | Example |
+|---|---|---|---|
+| **External** | Usable from **other** files | Default for global variables and functions; declared elsewhere with `extern` | `int count = 10;` (global) |
+| **Internal** | Usable only inside **this** file | `static` at file level | `static int count = 10;` |
+| **No linkage** | Usable only inside its block | Local variables and parameters | `int count = 10;` inside `main` |
+
+#### Internal vs external linkage (GfG table)
+| Aspect | Internal | External |
+|---|---|---|
+| Accessibility | Same translation unit only | Multiple translation units |
+| Keyword | `static` | `extern` (declaration) |
+| Use case | File-private helpers/variables | Sharing between files |
+| Example | `static int x;` | `extern int x;` |
+
+```c
+// file1.c
+static int secret = 5;       // internal: file2.c cannot see this
+int shared = 7;              // external: other files may use it
+
+// file2.c
+extern int shared;           // OK -> 7
+extern int secret;           // linker error: undefined reference (secret is static in file1)
+```
 
 ### Splitting a program across multiple files
-- **Two approaches**: (1) `#include` one `.c` file inside another (simple but not recommended for large projects), or (2) compile files **separately** and let the linker join them: `gcc main.c second.c -o main`.
-- Real compilation has **three stages**: **preprocessing** (macros, includes expanded) → **compiling** (source → machine code per file, function calls left unresolved) → **linking** (the linker matches each function call to its actual definition across all the compiled files, producing the final executable).
+- **Two approaches** (GfG):
+  1. `#include "second.c"` one `.c` file inside another — simple, but not recommended for large projects (code is copied, can cause duplicate definitions).
+  2. Compile files **separately** and let the linker join them: `gcc -o main firstFile.c secondFile.c`.
+
+#### Method 2 example (GfG)
+`secondFile.c`
+```c
+int add(int a, int b) { return a + b; }
+```
+`firstFile.c`
+```c
+#include <stdio.h>
+int add(int a, int b);          // declaration only
+int main() {
+    printf("%d\n", add(14, 16));   // 30
+    printf("%d\n", add(18, 16));   // 34
+    return 0;
+}
+```
+```
+gcc -o main firstFile.c secondFile.c
+./main
+30
+34
+```
+
+### The three build stages
+- Real compilation has **three stages** (GfG): **preprocessing** (comments removed, header code pasted, macros replaced) → **compiling** (source → machine code per file, function calls left unresolved) → **linking** (the linker matches each function call to its actual definition across all the compiled files, producing the final executable).
+
+```mermaid
+flowchart LR
+    A["main.c"] --> P1["Preprocess + Compile"]
+    B["src.c"] --> P2["Preprocess + Compile"]
+    P1 --> O1["main.o"]
+    P2 --> O2["src.o"]
+    O1 --> L["Linker"]
+    O2 --> L
+    L --> X["Executable: main"]
+```
+- Separate compile commands (not from GfG): `gcc -c main.c` → `main.o`; `gcc -c src.c` → `src.o`; `gcc main.o src.o -o main`. Only changed files need recompiling.
 
 ### Header files tie it together
 - A **header file** (`.h`) holds **declarations** (function prototypes, `extern` variables, macros, struct definitions) that multiple `.c` files can `#include`, so they all agree on the same interface without duplicating code.
 - `#include <...>` looks in standard system folders; `#include "..."` looks in the current project folder first.
+- Typical layout (not from GfG):
+```c
+/* counter.h */
+#ifndef COUNTER_H
+#define COUNTER_H
+extern int counter;          // declaration
+void increment(void);        // prototype
+#endif
 
-*Source (GfG): extern Keyword in C, Multiple Source Files in C — https://www.geeksforgeeks.org/c/understanding-extern-keyword-in-c/ , https://www.geeksforgeeks.org/c/multiple-source-files-in-c/*
+/* counter.c */
+#include "counter.h"
+int counter = 0;             // the one definition
+void increment(void) { counter++; }
+
+/* main.c */
+#include <stdio.h>
+#include "counter.h"
+int main() { increment(); increment(); printf("%d", counter); return 0; }   // prints 2
+```
+- Rule of thumb: **declarations in `.h`, definitions in exactly one `.c`**. The include guard (`#ifndef`) stops double inclusion.
+
+### extern vs static (storage-class view)
+| Point | `extern` | `static` (global) |
+|---|---|---|
+| Meaning | Defined in another file | Private to this file |
+| Linkage | External | Internal |
+| Memory allocated by this line? | No (declaration) | Yes (definition) |
+| Default value | — (whatever the definition says; globals default to 0) | 0 |
+| Lifetime | Whole program | Whole program |
+
+### Applications (GfG)
+- Sharing global variables across multiple files.
+- Linking with external libraries through header file declarations.
+- Modular programs — each file has one job.
+- Code reuse across components.
+
+### Common exam traps & quick MCQ facts
+- `extern` = **declaration only**; no memory allocated.
+- Functions are `extern` **by default**.
+- Global variables have **external linkage** by default.
+- `static` global → **internal linkage** (file scope only).
+- Local variables → **no linkage**.
+- Missing definition for an `extern` variable → **linker** error, not compiler error.
+- A variable can be declared many times but defined **once**.
+- `extern` cannot be applied to access a **local** variable of another function.
+- Translation unit = one `.c` file + its included headers.
+- Linker resolves calls between object files; compiler leaves them unresolved.
+- Scope = where visible; linkage = across which files accessible.
+- Default value of an uninitialised global/extern variable is **0**.
+
+### How to answer the previous questions
+No question in this topic's own list yet; likely patterns and how to answer them:
+- **"What is the extern keyword? Give an example":** definition + the two-file `ext_var` example + compile command.
+- **"Declaration vs definition":** use the table (memory, how many times, examples).
+- **"Internal vs external linkage" / "What is linkage":** three types with keyword (`static`, `extern`/global, local) + GfG table.
+- **"How to compile a multi-file C program":** `gcc main.c src.c -o main` + three stages (preprocess, compile, link).
+- **"extern vs static":** use the extern vs static table.
+- **"Error if extern variable is never defined":** undefined reference at link time.
+
+*Source (GfG): extern Keyword in C, Multiple Source Files in C, Internal Linkage and External Linkage in C — https://www.geeksforgeeks.org/c/understanding-extern-keyword-in-c/ , https://www.geeksforgeeks.org/c/multiple-source-files-in-c/ , https://www.geeksforgeeks.org/c/internal-linkage-external-linkage-c/*
 
 ## Type Casting & Implicit/Explicit Conversion (0, 0)
 
 **Why it may come:** implicit type-conversion gotchas (`float p=10.5; int a=5*p+5.0;`) already appear repeatedly as output-tracing questions; a dedicated type-casting topic naturally follows to explain the rule behind them properly.
 
-### What is type casting?
+### What is type casting / type conversion?
+- **Simple meaning:** changing a value from one data type to another, e.g. `int 5` → `float 5.0`.
 - **Type casting** is converting a value from one data type to another, either **automatically** (implicit) or **manually by the programmer** (explicit).
+- GfG (C Type Casting): "the process of converting one data type to another data type by the programmer using the casting operator during program design."
+- GfG (Type Conversion): it can happen automatically by the compiler or manually by the programmer, but **only between compatible types**.
 - Syntax for explicit casting: `(target_type) value` — e.g. `float y = (float) x;`
+- Analogy: pouring water from a small glass (int) into a big jug (double) — nothing spills (safe). Pouring from the big jug into the small glass — some spills (data lost).
 
 ```mermaid
 flowchart LR
-    A[int x = 15] -->|implicit: mixed with float| B[becomes float for the calculation]
-    A -->|explicit: (float)x| C[float y = 15.0]
+    A["int x = 15"] -->|"implicit: mixed with float"| B["becomes float for the calculation"]
+    A -->|"explicit: (float)x"| C["float y = 15.0"]
 ```
 
-### Implicit (automatic) type casting
+### Two types at a glance
+| | Implicit (automatic) | Explicit (manual cast) |
+|---|---|---|
+| Who does it | Compiler | Programmer, with `(type)` |
+| Also called | Automatic conversion, **type promotion** | Type casting, forced conversion |
+| Direction | Usually lower rank → higher rank | Any direction |
+| Data loss | Normally none (except in demotion on assignment) | Possible (narrowing) |
+| Example | `5 + 4.5` → `9.5` | `(int)7.9` → `7` |
+
+### Implicit (automatic) type conversion
 - Done silently by the **compiler**, without the programmer writing anything.
 - Generally converts a "smaller"/lower-ranked type **up** to a "larger" one (e.g. `int` → `float`) so no information is lost during the calculation — this is called **promotion**.
 - Happens automatically in mixed-type expressions and in assignments between compatible types.
+- GfG: the compiler does **integer promotion first** (`char`, `short`, `bool` become `int` in expressions), then converts between types following the hierarchy.
+
+#### Conversion rank hierarchy (GfG)
+```
+bool -> char -> short -> int -> unsigned int -> long -> unsigned long
+     -> long long -> float -> double -> long double
+(lowest rank)                                         (highest rank)
+```
+
+#### Rule for a binary expression (steps, GfG)
+1. Find the operand with the **higher rank**.
+2. Promote the lower-ranked operand to that rank.
+3. Do the operation; the result has the promoted type.
+
+| Expression | Promoted to | Result type |
+|---|---|---|
+| `int * short` | int | int |
+| `float * char` | float | float |
+| `int + double` | double | double |
+| `char + int` | int | int |
+| `bool + char` | int | int (printed with `%c` → next char) |
+
+#### Rule for assignment
+- The right side is converted to the **left side's type**.
+- **Promotion** (small → big): no loss. `int i = 'X';` → `i = 88`; `long double d = 123;` → `123.0`.
+- **Demotion** (big → small) — GfG rules:
+  - to `bool`: zero → false (0), non-zero → true (1).
+  - int → char: only the **least significant byte** is kept.
+  - real → integer: the **fractional part is discarded** (truncated, not rounded).
+  - value too big for the target (e.g. `short s = INT_MAX;`) → **unpredictable**.
+
+#### GfG example — implicit conversion
+```c
+int n1 = 5;
+float n2 = 4.5;
+float result = n1 + n2;      // n1 becomes 5.0 automatically
+printf("%.2f\n", result);    // 9.50
+```
+
+#### GfG complete program (bool / char / float)
+```c
+#include <stdbool.h>
+#include <stdio.h>
+int main(void) {
+    bool b = true;  char c = 'X';  float d = 1234.5;
+    int i = 123;    short s = 98;
+
+    printf("bool + char is char:     %c\n", b + c);   // 'X'+1 = 'Y'
+    printf("int * short is int:      %d\n", i * s);   // 123*98 = 12054
+    printf("float * char is float:   %f\n", d * c);   // 1234.5*88 = 108636.0
+
+    c = c + b;      // 'Y'
+    d = d + c;      // 1234.5 + 89 = 1323.5
+    b = false;
+    b = -d;         // non-zero float -> bool true (1)
+
+    printf("char + true:     %c\n", c);
+    printf("float + char:    %f\n", d);
+    printf("bool = -float:   %d\n", b);
+    return 0;
+}
+```
+Output:
+```
+bool + char is char:     Y
+int * short is int:      12054
+float * char is float:   108636.000000
+char + true:     Y
+float + char:    1323.500000
+bool = -float:   1
+```
 
 ### Explicit (manual) type casting
 - The programmer forces a conversion with `(type)` in front of a value, used when the automatic rule would give the **wrong** result.
 - Classic example: `int a = 15, b = 2; float div = a / b;` gives `div = 7.000000` (integer division happens **first**, then the whole-number result is converted to float) — **not** `7.5`. The fix is to cast **before** the division: `float div = (float)a / b;`, which now gives `7.500000`.
 - Casting to a **smaller** type (narrowing) can lose data/precision — this is why it is also called a **narrowing conversion**.
 
-### Built-in string↔number casting-style functions
-| Function | Job |
-|---|---|
-| `atoi()` | string → int |
-| `atof()` | string → float |
-| `atol()` | string → long |
-| `itoa()` | int → string (non-standard, compiler-specific) |
-| `ltoa()` | long → string (non-standard) |
+#### GfG example — explicit and implicit together
+```c
+int a = 15, b = 2;
+char x = 'a';
+double div;
+div = (double)a / b;   // explicit: 15.0 / 2 = 7.5
+x = x + 3;             // implicit: 'a'(97) + 3 = 100 = 'd'
+printf("The result of Implicit typecasting is %c\n", x);
+printf("The result of Explicit typecasting is %f", div);
+```
+Output:
+```
+The result of Implicit typecasting is d
+The result of Explicit typecasting is 7.500000
+```
 
-*Source (GfG): C Type Casting, Type Conversion in C — https://www.geeksforgeeks.org/c/c-typecasting/ , https://www.geeksforgeeks.org/c/type-conversion-c/*
+#### GfG example — float to int truncates
+```c
+float n1 = 7.9;
+int n2 = (int)n1;
+printf("%d", n2);      // 7  (not 8 — decimals are cut off)
+```
+
+### Worked output-tracing examples (exam style)
+| Code | Step-by-step | Output |
+|---|---|---|
+| `float p=10.5; int a=5*p+5.0; printf("%d",a);` | 5*10.5 = 52.5; +5.0 = 57.5; stored in int → 57 | `57` |
+| `int x=7/2; printf("%d",x);` | int/int = 3 | `3` |
+| `float y=7/2; printf("%f",y);` | int/int = 3 first, then 3.0 | `3.000000` |
+| `float z=(float)7/2; printf("%.1f",z);` | 7.0/2 = 3.5 | `3.5` |
+| `float w=(float)(7/2);` | cast applies **after** int division: 3 → 3.0 | `3.000000` |
+| `int c='A'+2; printf("%c",c);` | 65+2 = 67 | `C` |
+| `int n=(int)-3.7;` | truncate toward zero | `-3` |
+| `char ch=300;` (8-bit char) | keep lowest byte: 300-256 = 44 | `44` (not from GfG) |
+
+- Key lesson: `(float)(a/b)` is **too late** — the integer division already happened. Write `(float)a/b`.
+
+### Signed/unsigned trap (GfG warning)
+- GfG: "Signs can be lost when signed is implicitly converted to unsigned, and overflow can occur when long is converted to float."
+```c
+unsigned int u = 1;
+int s = -1;
+if (s < u) printf("yes"); else printf("no");   // prints "no"
+```
+- `-1` is converted to unsigned → a huge number (4294967295 on 32-bit), so `s < u` is false (not from GfG explanation).
+
+### Built-in string↔number casting-style functions
+| Function | Job | Header |
+|---|---|---|
+| `atoi()` | string → int | `<stdlib.h>` |
+| `atof()` | string → float/double | `<stdlib.h>` |
+| `atol()` | string → long | `<stdlib.h>` |
+| `itoa()` | int → string (non-standard, compiler-specific) | — |
+| `ltoa()` | long → string (non-standard) | — |
+- Example: `atoi("123") + 1` → `124`; `atof("3.5") * 2` → `7.0`.
+
+### Advantages (GfG)
+- Makes programs lightweight and efficient.
+- Lets you represent type hierarchies.
+- Allows working with different data types together.
+- Gives correct results when used properly (e.g. exact division).
+
+### Disadvantages / risks
+- Narrowing loses data (decimals, high bytes).
+- Signed → unsigned can flip meaning of negatives.
+- Large `long` → `float` can lose precision / overflow.
+- Too many casts hide bugs and reduce readability (not from GfG).
+
+### Common exam traps & quick MCQ facts
+- Implicit = automatic = **promotion**; explicit = **cast operator** `(type)`.
+- `int / int` is always integer division: `7/2 = 3`.
+- Cast **before** dividing: `(float)a/b`, not `(float)(a/b)`.
+- float → int **truncates** (7.9 → 7, -3.7 → -3); it does not round.
+- `char` and `short` are promoted to `int` in expressions (integer promotion).
+- Mixed `int` and `double` → result is `double`.
+- Assignment converts the right side to the left side's type.
+- `'a' + 3` = 100 = `'d'`.
+- Rank order ends with `float < double < long double`.
+- Signed `-1` compared with unsigned → treated as a huge positive number.
+- `atoi`, `atof`, `atol` are in `<stdlib.h>`; `itoa` is **not** standard C.
+- Cast operator has **higher** precedence than `*` `/` `%` (it is a unary operator).
+
+### How to answer the previous questions
+No question in this topic's own list yet (related output questions sit under Operators / Output Tracing); likely patterns and how to answer them:
+- **"Output of mixed int/float expression":** promote to the higher type step by step, then apply the assignment rule (truncate if stored in int).
+- **"Implicit vs explicit type conversion":** use the two-column table + one example each (`5 + 4.5`, `(float)a/b`).
+- **"Why does `float d = 15/2;` give 7.000000?":** int division happens first; fix with a cast.
+- **"What is type promotion / demotion?":** promotion = small→big, no loss; demotion = big→small, possible loss (GfG rules list).
+- **"Which function converts string to int?":** `atoi()`.
+
+*Source (GfG): C Type Casting, Type Conversion in C, Implicit Type Conversion in C with Examples — https://www.geeksforgeeks.org/c/c-typecasting/ , https://www.geeksforgeeks.org/c/type-conversion-c/ , https://www.geeksforgeeks.org/c/implicit-type-conversion-in-c-with-examples/*
 
 ## Standard I/O: Format Specifiers, printf/scanf Formatting (0, 0)
 
 **Why it may come:** `%d`, `%c`, `%s` already appear constantly across this bank's output-tracing questions without being explained as one topic; a dedicated format-specifier/printf-formatting topic naturally follows.
 
 ### What format specifiers do
+- **Simple meaning:** a format specifier is a "placeholder" inside the string of `printf()`/`scanf()` that says **what kind of value** goes there.
 - A **format specifier** starts with `%` and tells `printf()`/`scanf()` **what type of data** to print or read.
+- GfG: they help to print values of different types correctly, read input in the required type, control width/precision/alignment, and make output readable.
+- Both functions live in **`<stdio.h>`** (standard input/output header).
+- Analogy: a form with blanks — "Name: ____ Age: ____". The specifier tells what kind of answer fits each blank.
 
 ```mermaid
 flowchart LR
-    A["printf/scanf"] --> B["%d int"]
+    A["printf / scanf"] --> B["%d int"]
     A --> C["%f float"]
     A --> D["%c char"]
     A --> E["%s string"]
 ```
 
-### Common specifiers
+### Common specifiers (GfG table)
 | Specifier | Type |
 |---|---|
 | `%d`, `%i` | Signed integer |
 | `%u` | Unsigned integer |
 | `%c` | Character |
-| `%f` | Float/double |
+| `%f` | Float/double (6 digits after point by default) |
 | `%lf` | Double (in `scanf`) |
-| `%e`/`%E` | Scientific notation |
+| `%Lf` | Long double |
+| `%e`/`%E` | Scientific notation (`1.234500e+03`) |
+| `%g` | Shorter of `%f`/`%e` (not from GfG) |
 | `%o` | Octal |
 | `%x`/`%X` | Hexadecimal (lower/upper case) |
 | `%s` | String |
 | `%p` | Pointer address |
+| `%ld` / `%li` | Long integer |
+| `%lld` / `%llu` | Long long / unsigned long long |
+| `%hd` | Short int (not from GfG) |
 | `%%` | A literal `%` character |
+
+### printf()
+- GfG: "used to print formatted output to the standard output stream (stdout), which is usually the console."
+- Syntax: `printf("format_string", arguments...);`
+- **Return value:** number of characters printed; negative on error.
+
+#### General form of a specifier
+```
+%[flags][width][.precision][length]specifier
+ e.g.  %-10.2lf
+        |  |  | |
+        |  |  | +-- length modifier l + type f  (double)
+        |  |  +---- precision: 2 digits after the point
+        |  +------- width: at least 10 characters
+        +---------- flag: left-align
+```
+
+#### Flags (GfG)
+| Flag | Effect | Example | Output |
+|---|---|---|---|
+| `-` | Left-align in the field | `printf("[%-5d]", 42)` | `[42   ]` |
+| `0` | Pad with leading zeros | `printf("[%05d]", 42)` | `[00042]` |
+| `+` | Always show sign | `printf("%+d", 42)` | `+42` |
+| (none) | Right-align (default) | `printf("[%5d]", 42)` | `[   42]` |
 
 ### printf() formatting options
 - **Width**: `%20s` reserves at least 20 characters, right-aligned by default.
 - **Left-align**: a `-` flag, e.g. `%-20s`, pads on the right instead.
 - **Precision**: for floats, `%.2f` shows exactly 2 digits after the decimal, **rounding** as needed; for integers, `%.10d` pads with leading zeros to reach 10 digits; for strings, `%.7s` prints only the **first 7 characters**.
+- If the value is **longer** than the width, nothing is cut — the full value is printed (width is a minimum).
 - `printf()` **returns** the number of characters printed (or a negative value on error) — this return value can itself be used in an expression, which is a common exam trick (`if (printf("0")) ...` is always true, since printing at least one character returns a positive count).
 
-### scanf() gotchas
-- `%d` and `%i` are both signed integers, but `%i` additionally recognises number **prefixes** (like `0x` for hex) when reading input; `%d` does not.
+#### GfG worked examples
+```c
+int a = 99, b = 1;
+printf("Sum of %d and %d is %d", a, b, a + b);   // Sum of 99 and 1 is 100
+
+int n = 2451;
+printf("%.10d\n", n);                            // 0000002451
+
+float f = 2.451;
+printf("%.2f", f);                               // 2.45
+
+char s[] = "Welcome to GfG!";
+printf("%.7s", s);                               // Welcome
+printf("%-50s", s); printf("Geeks");            // Welcome to GfG! + 35 spaces + Geeks
+```
+
+```c
+char str[] = "geeksforgeeks";        // 13 characters
+printf("%20s\n", str);               // 7 spaces + geeksforgeeks
+printf("%-20s\n", str);              // geeksforgeeks + 7 spaces
+printf("%20.5s\n", str);             // 15 spaces + geeks
+printf("%-20.5s\n", str);            // geeks + 15 spaces
+```
+Output:
+```
+       geeksforgeeks
+geeksforgeeks       
+               geeks
+geeks               
+```
+
+#### GfG basic example
+```c
+int age = 25; float salary = 45000.50; char grade = 'A';
+printf("Age: %d\n", age);           // Age: 25
+printf("Salary: %.2f\n", salary);   // Salary: 45000.50
+printf("Grade: %c\n", grade);       // Grade: A
+```
+
+#### Same number, different specifiers (worked)
+```c
+int x = 65;
+printf("%d %c %o %x %X\n", x, x, x, x, x);   // 65 A 101 41 41
+int y = 255;
+printf("%o %x %X %#x\n", y, y, y, y);        // 377 ff FF 0xff
+printf("%e\n", 1234.5);                      // 1.234500e+03
+printf("%5.1f|\n", 3.14159);                 // "  3.1|"
+printf("%d%%\n", 50);                        // 50%
+```
+- `65` → `%c` prints `A` (ASCII); octal of 65 = 101; hex = 41. `%#x` adds the `0x` prefix (not from GfG).
+
+### printf return value tricks
+```c
+int k = printf("Hello");        // prints Hello, k = 5
+printf("%d", printf("abc"));    // prints abc3   (inner runs first, returns 3)
+printf("%d", printf("%d", 100));// prints 1003   (inner prints 100, returns 3)
+```
+
+### scanf()
+- GfG: reads formatted data from **stdin** (keyboard) and stores it at the **addresses** you pass.
+- Syntax: `scanf("format", address_of_args...);`
+- **Return value (GfG):** `>0` = number of values successfully read and assigned; `0` = nothing assigned; `<0` (EOF) = read error / end of input before any assignment.
+- The **`&`** (address-of) operator is needed for normal variables: `scanf("%d", &n);`
 - `scanf("%s", str)` (no `&` needed for a char array, since the array name already **is** an address) stops reading at the first whitespace — it cannot read a sentence with spaces the way `fgets()` can.
 
-*Source (GfG): Format Specifiers in C, printf in C — https://www.geeksforgeeks.org/c/format-specifiers-in-c/ , https://www.geeksforgeeks.org/c/printf-in-c/*
+#### GfG scanf examples
+```c
+int n;        scanf("%d", &n);          // input 10   -> n = 10
+float f;      scanf("%f", &f);          // input 3.21 -> prints 3.210000 with %f
+int a, b;     scanf("%d %d", &a, &b);   // input 3 7  -> a=3, b=7
+char name[50];
+scanf("%s", name);       // input "Geeks For Geeks" -> name = "Geeks" only
+scanf("%[^\n]", name);   // scanset: reads up to newline -> "Hello Geek" (spaces kept)
+```
+- `%[^\n]` is a **scanset**: "read every character except newline".
+- `%49s` limits the input to 49 chars → prevents buffer overflow in a `char[50]`.
+
+### scanf() gotchas
+- `%d` and `%i` are both signed integers, but `%i` additionally recognises number **prefixes** (like `0x` for hex, `0` for octal) when reading input; `%d` does not. E.g. input `012` → `%d` gives 12, `%i` gives 10.
+- For `double`, `scanf` **needs `%lf`**; `printf` can use `%f` for both float and double.
+- Leftover `\n` in the input buffer makes the next `scanf("%c", &ch)` read the newline — use `" %c"` (space before `%c`) to skip whitespace (not from GfG wording).
+- Wrong specifier/type (e.g. `%d` with a `float` variable) = undefined behaviour.
+- Always check the return value to be sure input succeeded.
+
+### printf vs scanf
+| Point | `printf()` | `scanf()` |
+|---|---|---|
+| Job | Output to stdout | Input from stdin |
+| Arguments | Values | **Addresses** (`&x`) |
+| Returns | Characters printed | Items successfully read |
+| double | `%f` (or `%lf`) | `%lf` required |
+| Header | `<stdio.h>` | `<stdio.h>` |
+
+### Other I/O functions (quick comparison, not from GfG)
+| Function | Reads/Writes | Note |
+|---|---|---|
+| `getchar()` / `putchar()` | One character | Simple char I/O |
+| `gets()` / `puts()` | One line | `gets` removed in C11 (unsafe); `puts` adds `\n` |
+| `fgets(str, n, stdin)` | One line, safe | Keeps the `\n`, limits size |
+| `sprintf()` | Formatted output into a string | |
+
+### Common exam traps & quick MCQ facts
+- `%d` int, `%f` float, `%lf` double (scanf), `%c` char, `%s` string, `%p` pointer, `%u` unsigned, `%x` hex, `%o` octal.
+- `%%` prints a single `%`.
+- `%f` prints **6** digits after the decimal point by default.
+- `%.2f` rounds: `2.456` → `2.46`.
+- `%5d` right-aligns in width 5; `%-5d` left-aligns; `%05d` pads with zeros.
+- `%.3s` prints the first 3 characters of a string.
+- `printf` returns the **number of characters printed**.
+- `scanf` returns the **number of items read**; EOF on failure.
+- `scanf` needs `&` except for strings (char arrays).
+- `scanf("%s")` stops at the first space; use `%[^\n]` or `fgets` for full lines.
+- `%i` in scanf accepts octal (`0..`) and hex (`0x..`) input; `%d` reads decimal only.
+- `printf("%c", 65)` prints `A`; `printf("%d", 'A')` prints `65`.
+
+### How to answer the previous questions
+No question in this topic's own list yet (related output questions sit under Output Tracing); likely patterns and how to answer them:
+- **"Which specifier is used for X?":** use the specifier table (`%lf` double in scanf, `%p` pointer, `%x` hex…).
+- **"Output of printf with width/precision":** count characters; apply flag rules (`-`, `0`, `.n`).
+- **"Output of `printf("%d", printf(...))`":** inner call prints first, then the outer prints the returned character count.
+- **"Why no & in `scanf("%s", str)`?":** array name already holds the address.
+- **"How to read a string with spaces?":** `scanf("%[^\n]", s)` or `fgets(s, n, stdin)`.
+- **"Difference between `%d` and `%i`":** same in printf; in scanf `%i` understands octal/hex prefixes.
+
+*Source (GfG): Format Specifiers in C, printf in C, scanf in C — https://www.geeksforgeeks.org/c/format-specifiers-in-c/ , https://www.geeksforgeeks.org/c/printf-in-c/ , https://www.geeksforgeeks.org/c/scanf-in-c/*
 
 ## Error Handling in C (errno, perror, exit, assert) (0, 0)
 
 **Why it may come:** "types of errors" (syntax/semantic/runtime/linker) MCQs already appear in this bank; the natural next step is asking **how C code actually detects and reports** an error at run time.
 
-### C has no try-catch
+### Two meanings of "error" in C exams
+1. **Types of programming errors** — mistakes in the program (syntax, run-time, linker, logical, semantic).
+2. **Error handling** — how a running C program **detects and reports** problems like "file not found" or "out of memory".
+- Analogy: a car. Type-of-error = what kind of fault (flat tyre, no fuel). Error handling = the dashboard warning light and what the driver does next.
+
+### Part 1 — Types of errors (GfG)
+| Type | When found | Cause / example | Typical message |
+|---|---|---|---|
+| **Syntax error** | Compile time | Breaking C grammar: missing `;`, missing `)`, undeclared variable | `error: expected ';' before '}' token` |
+| **Run-time error** | While running (after successful compile) | Division by zero, invalid memory access | crash / `division by zero` warning |
+| **Linker error** | Linking (after compile) | Object files cannot be joined, e.g. `Main()` instead of `main()`, missing function definition | `undefined reference to 'main'` |
+| **Logical error** | Program runs, wrong output | Wrong formula/condition, stray `;` after `for(...)` | no message — output is wrong |
+| **Semantic error** | Compile time | Statement is grammatical but meaningless, e.g. `a + b = c;` | `error: lvalue required as left operand of assignment` |
+
+```c
+int x = 10
+printf("%d", x);                // syntax error: missing ;
+
+int n = 9, d = n / 0;           // run-time error: divide by zero
+
+int Main() { return 0; }        // linker error: undefined reference to 'main'
+
+for (i = 0; i < 3; i++);        // logical error: stray ';' makes the loop body empty,
+{ printf("loop"); }             //   so "loop" prints only once, not 3 times
+
+a + b = c;                      // semantic error: lvalue required
+```
+
+### Part 2 — Error handling: C has no try-catch
 - C does **not** have built-in exception handling like `try`/`catch`. Instead, programs check **return values**, set/read the global `errno` variable, or use small helper functions.
+- GfG: error handling in C "relies on function return values, error codes, and the global `errno` variable".
 
 ```mermaid
 flowchart LR
-    A[Library call fails] --> B[Sets errno / returns -1 or NULL]
-    B --> C{Program checks it}
-    C -->|error found| D[perror / strerror / exit]
-    C -->|no error| E[Continue normally]
+    A["Library call fails"] --> B["Sets errno / returns -1 or NULL"]
+    B --> C{"Program checks it"}
+    C -->|"error found"| D["perror / strerror / exit"]
+    C -->|"no error"| E["Continue normally"]
 ```
+
+#### Steps of error handling in C
+1. Call a library function (e.g. `fopen`, `malloc`).
+2. Check its **return value** (`NULL`, `-1`, `EOF`).
+3. If it failed, read `errno` to know **why**.
+4. Report with `perror()` or `strerror()`.
+5. Recover, or stop with `exit(EXIT_FAILURE)`.
 
 ### errno
 - `errno` (from `<errno.h>`) is a **global variable** that library functions set to a specific code when they fail, so the program can find out **what** went wrong.
 - Common causes: file not found, permission denied, out of memory, I/O error.
 
-### Reporting an error
-| Function | Job |
+| errno | Meaning (GfG table) |
 |---|---|
-| `perror(msg)` | Prints `msg` plus a human-readable description of the current `errno`, to `stderr` |
-| `strerror(errno)` | Returns the error description as a **string** instead of printing it directly |
-| `ferror(file)` | Checks whether an error happened during a file operation |
-| `feof(file)` | Checks whether the **end of file** was reached (not a real error) |
-| `clearerr(file)` | Clears the error/EOF flags on a file stream |
+| 1 | Operation not permitted |
+| 2 | No such file or directory |
+| 3 | No such process |
+| 4 | Interrupted system call |
+| 5 | I/O error |
+| 6 | No such device or address |
+| 7 | Argument list too long |
+| 8 | Exec format error |
+| 9 | Bad file number |
+| 10 | No child processes |
+| 11 | Try again |
+| 12 | Out of memory |
+| 13 | Permission denied |
+
+### Reporting an error
+| Function | Header | Job |
+|---|---|---|
+| `perror(msg)` | `<stdio.h>` | Prints `msg` plus a human-readable description of the current `errno`, to `stderr` |
+| `strerror(errno)` | `<string.h>` | Returns the error description as a **string** instead of printing it directly |
+| `ferror(file)` | `<stdio.h>` | Checks whether an error happened during a file operation (non-zero = error) |
+| `feof(file)` | `<stdio.h>` | Checks whether the **end of file** was reached (not a real error) |
+| `clearerr(file)` | `<stdio.h>` | Clears the error/EOF flags on a file stream |
+
+#### Method 1 — if-else on return value (GfG)
+```c
+FILE *fp = fopen("gfg.txt", "r");
+if (fp == NULL) printf("File opening error");
+else            printf("File open successfully");
+```
+Output (file missing): `File opening error`
+
+#### Method 2 — perror (GfG)
+```c
+#include <errno.h>
+#include <stdio.h>
+int main() {
+    FILE *fp = fopen("gfg.txt", "r");
+    printf("Value of errno: %d\n", errno);
+    perror("Message from perror");
+    return 0;
+}
+```
+Output:
+```
+Value of errno: 2
+Message from perror: No such file or directory
+```
+- `perror` adds `": "` and the system message after your text.
+
+#### Method 3 — strerror (GfG)
+```c
+printf("The error message is : %s", strerror(errno));
+// The error message is : No such file or directory
+```
+
+#### Method 4 — ferror / feof / clearerr (GfG)
+```c
+FILE *fptr = fopen("gfg.txt", "w+");
+fprintf(fptr, "GeeksForGeeks!");
+if (ferror(fptr) == 0) printf("Data written successfully.\n");
+while (fgetc(fptr) != EOF);              // read until end
+if (feof(fptr)) printf("EOF encounter \n");
+clearerr(fptr);                          // reset flags
+if (!feof(fptr)) printf("Reset the EOF successfully");
+fclose(fptr);
+```
+
+#### Method 5 — manual check (divide by zero, GfG)
+```c
+int num1 = 10, num2 = 0;
+if (num2 == 0) printf("Error: Division by zero is not allowed\n");
+else           printf("Result: %d", num1 / num2);
+```
+Output: `Error: Division by zero is not allowed`
+
+### Exit status
+- `EXIT_SUCCESS` (0) and `EXIT_FAILURE` (1) are macros in `<stdlib.h>`.
+- `return 0;` from `main` = success; non-zero = failure — the OS/shell reads it.
+```c
+FILE *fp = fopen("gfg.txt", "rb");
+if (fp == NULL) {
+    printf("Value of errno: %d\n", errno);
+    printf("Error opening the file: %s\n", strerror(errno));
+    perror("Error printed by perror");
+    exit(EXIT_FAILURE);
+}
+fclose(fp);
+exit(EXIT_SUCCESS);
+```
 
 ### Ending a program on error: exit(), abort(), assert()
 | Function | Cleans up files/buffers? | Signal | Typical use |
@@ -4797,45 +5409,255 @@ flowchart LR
 | `exit(status)` | **Yes** — flushes buffers, closes files | None | Normal or planned error termination; `EXIT_SUCCESS`(0) or `EXIT_FAILURE`(1) |
 | `abort()` | **No** | Raises `SIGABRT` | Immediate forced stop |
 | `assert(expr)` | Via `abort()` | Raises `SIGABRT` | **Debug-time** check — if `expr` is false, prints the failing expression, file and line number, then aborts |
+
+#### Full comparison (GfG)
+| Aspect | `exit()` | `abort()` | `assert()` |
+|---|---|---|---|
+| Header | `<stdlib.h>` | `<stdlib.h>` | `<assert.h>` |
+| Parameter | Status code | None | Expression |
+| Closes files | Yes | No | N/A |
+| Flushes buffers | Yes | No | N/A |
+| Calls `atexit()` functions | Yes | No | N/A |
+| Signal | None | SIGABRT | SIGABRT (when it fails) |
+| Purpose | Controlled termination | Immediate abort | Debug verification |
+| Kind | Function | Function | **Macro** |
+
+- `exit()` steps (GfG): flush unwritten buffers → close all open files → remove temporary files → return status to the OS.
+- Exit status is only **8 bits**: `exit(9999)` is seen by the parent as `9999 % 256 = 15`.
+- `atexit(func)` registers a function to run when `exit()` is called.
+
+#### assert example (GfG)
+```c
+#include <assert.h>
+void open_record(char *record_name) {
+    assert(record_name != NULL);
+}
+int main(void) { open_record(NULL); }
+```
+Output (roughly):
+```
+test.c:7: open_record: Assertion `record_name != ((void *)0)' failed.
+Aborted
+```
 - `assert()` can be turned **off** everywhere by defining `NDEBUG` before including `<assert.h>` — useful to remove debug checks from a finished/release program.
 
-*Source (GfG): Error Handling in C, C exit(), abort() and assert() Functions — https://www.geeksforgeeks.org/c/error-handling-in-c/ , https://www.geeksforgeeks.org/c/c-exit-abort-and-assert-functions/*
+### Error handling in C vs C++/Java (not from GfG)
+| Point | C | C++ / Java |
+|---|---|---|
+| Mechanism | Return values + `errno` | `try` / `catch` / `throw` exceptions |
+| Forced checking | No — programmer may forget | Java checked exceptions must be handled |
+| Cleanup | Manual (`fclose`, `free`) | Destructors / `finally` |
+
+### Common exam traps & quick MCQ facts
+- C has **no** `try`/`catch`.
+- `errno` is a global variable in `<errno.h>`; errno **2** = "No such file or directory".
+- `perror()` prints to **stderr**; `strerror()` **returns** a string.
+- `feof()` = end of file (not an error); `ferror()` = real I/O error.
+- `exit(0)` = `EXIT_SUCCESS`; `exit(1)` = `EXIT_FAILURE`.
+- `exit()` flushes and closes files; `abort()` does **not**.
+- `abort()` raises **SIGABRT**.
+- `assert` is a **macro** in `<assert.h>`; disabled by `#define NDEBUG`.
+- Missing `;` → syntax error (compile time).
+- Divide by zero → run-time error.
+- `Main()` instead of `main()` → **linker** error (`undefined reference to main`).
+- `a + b = c;` → semantic error (lvalue required).
+- Wrong output with no message → logical error.
+- `fopen` returns `NULL` on failure; `malloc` returns `NULL` when out of memory.
+
+### How to answer the previous questions
+No question in this topic's own list yet; likely patterns and how to answer them:
+- **"Types of errors in C" / "Which error is X?":** use the five-row table (syntax, run-time, linker, logical, semantic) with an example each.
+- **"How is error handling done in C?":** no try-catch → return values, `errno`, `perror`, `strerror`, `exit` (list the 5 steps).
+- **"perror vs strerror":** prints vs returns string.
+- **"exit vs abort vs assert":** use the GfG comparison table (cleanup, signal, header, macro vs function).
+- **"What does `exit(0)` / `exit(1)` mean?":** success / failure status to the OS.
+- **"Write code to check fopen failure":** `if (fp == NULL) { perror("..."); exit(EXIT_FAILURE); }`.
+
+*Source (GfG): Error Handling in C, C exit(), abort() and assert() Functions, Errors in C/C++ — https://www.geeksforgeeks.org/c/error-handling-in-c/ , https://www.geeksforgeeks.org/c/c-exit-abort-and-assert-functions/ , https://www.geeksforgeeks.org/c/errors-in-cc/*
 
 ## Command Line Arguments & Environment Variables (argc, argv, getenv) (0, 0)
 
 **Why it may come:** exactly one written question in this bank already touches command-line input (summing integers from the command line); deeper `argc`/`argv` mechanics and reading environment variables are the natural next step.
 
-### argc and argv
+### What are command-line arguments?
+- **Simple meaning:** extra words you type **after the program name** when you run it, e.g. `./add 10 20`.
+- GfG: "values passed to a C program when it is executed from the command line, allowing users to provide input without modifying the source code."
 - Command-line arguments are values given to a program **when it is launched**, without changing the source code.
+- Analogy: ordering at a shop counter — "tea, 2 cups, no sugar". You give the details **at the moment** you ask, instead of the shop asking you questions one by one later.
+
+### argc and argv
 - They reach `main()` through two special parameters:
 ```c
 int main(int argc, char *argv[]) { ... }
+/* also valid: int main(int argc, char **argv) */
 ```
-- **`argc`** ("argument count") — the total number of words typed on the command line, **including** the program's own name.
+- **`argc`** ("argument count") — the total number of words typed on the command line, **including** the program's own name. So `argc` is always **at least 1**.
 - **`argv`** ("argument vector") — an array of strings; `argv[0]` is the **program's own name**, `argv[1]` is the first real argument, and so on up to `argv[argc-1]`.
+- `argv[argc]` is a **NULL** pointer (end marker) (not from GfG).
+- Arguments are separated by **spaces**; an argument that contains spaces must be put in **quotes** (GfG).
+- Every argument arrives as a **string** — even numbers. `"10"` must be converted with `atoi()`/`atof()` before doing arithmetic.
 
 ```mermaid
 flowchart LR
     A["./program hello world"] --> B["argc = 3"]
-    A --> C["argv[0]=program, argv[1]=hello, argv[2]=world"]
+    A --> C["argv 0 = program, argv 1 = hello, argv 2 = world"]
 ```
 
-### A simple example
+#### Memory picture
+```
+command:  ./prog  10  "Dhaka city"
+argc = 3
+argv ---> [0] ---> "./prog"
+          [1] ---> "10"
+          [2] ---> "Dhaka city"
+          [3] ---> NULL
+```
+
+### The three legal forms of main() (GfG)
+| Form | Use |
+|---|---|
+| `int main(void)` | No arguments needed |
+| `int main(int argc, char *argv[])` | Command-line arguments (standard) |
+| `int main(int argc, char *argv[], char *envp[])` | Also environment variables (non-standard but widely supported) |
+
+### Example 1 — hello with a name (GfG)
 ```c
+#include <stdio.h>
 int main(int argc, char *argv[]) {
     if (argc > 1) printf("Hello, %s!\n", argv[1]);
     else printf("Hello, World!\n");
     return 0;
 }
 ```
-Compiled as `gcc hello.c -o hello` and run as `./hello Geeks`, it prints `Hello, Geeks!`.
+Compiled as `gcc hello.c -o hello`:
+| Command | argc | Output |
+|---|---|---|
+| `./hello` | 1 | `Hello, World!` |
+| `./hello Geeks` | 2 | `Hello, Geeks!` |
+| `./hello Geeks Team` | 3 | `Hello, Geeks!` (only argv[1] used) |
+| `./hello "Geeks Team"` | 2 | `Hello, Geeks Team!` |
 
-### Why use command-line arguments
+### Example 2 — print every argument (GfG)
+```c
+#include <stdio.h>
+int main(int argc, char *argv[]) {
+    if (argc == 1)
+        printf("No command-line arguments passed.\n");
+    else
+        for (int i = 0; i < argc; i++)
+            printf("Argument %d: %s\n", i, argv[i]);
+    return 0;
+}
+```
+Run: `Hello Geeks at GeeksforGeeks` →
+```
+Argument 0: Hello
+Argument 1: Geeks
+Argument 2: at
+Argument 3: GeeksforGeeks
+```
+
+#### How to compile and run (GfG steps)
+1. Save the program as `Hello.c`.
+2. Compile: `gcc Hello.c -o Hello`.
+3. Run with arguments: `Hello Geeks at GeeksforGeeks` (Windows) or `./Hello Geeks at GeeksforGeeks` (Linux).
+4. Press Enter to see the output.
+
+### Example 3 — sum of integers given on the command line (exam favourite, not from GfG)
+```c
+#include <stdio.h>
+#include <stdlib.h>          /* atoi */
+
+int main(int argc, char *argv[]) {
+    int sum = 0;
+    if (argc < 2) {
+        printf("Usage: %s n1 n2 ...\n", argv[0]);
+        return 1;
+    }
+    for (int i = 1; i < argc; i++)   /* start at 1: skip program name */
+        sum += atoi(argv[i]);        /* string -> int */
+    printf("Sum = %d\n", sum);
+    return 0;
+}
+```
+Run: `./sum 10 20 30` → `argc = 4` → `Sum = 60`.
+- Line-by-line: check at least one number given → loop from `i = 1` → convert each string with `atoi` → add → print.
+- Common mistake: starting the loop at `i = 0` → `atoi("./sum")` = 0 (harmless here, but wrong logic); forgetting `atoi` → adding pointers (compile error/garbage).
+
+### Why use command-line arguments (GfG)
 - Lets the **same compiled program** behave differently for different inputs, without recompiling or prompting the user interactively — useful for scripts, automation, and command-line tools.
+- Increases flexibility and reusability.
+- Real examples: `gcc file.c -o out`, `cp a.txt b.txt`, `ping 8.8.8.8` — every word after the command is an argument.
 
 ### Environment variables
-- **Environment variables** are named values set by the operating system or shell (like `PATH`, `HOME`) that a running program can read.
-- `getenv("NAME")` (from `<stdlib.h>`) returns a pointer to the value of an environment variable, or `NULL` if it is not set.
-- Some C compilers also support a **third parameter** to `main()` — `char *envp[]` — that lists every environment variable directly, as an alternative to calling `getenv()`.
+- **Environment variables** are named values set by the operating system or shell (like `PATH`, `HOME`, `OS`, `USER`) that a running program can read.
+- Format: `NAME=value` (e.g. `OS=Windows_NT`, `SystemRoot=C:\Windows`).
 
-*Source (GfG): Command Line Arguments in C — https://www.geeksforgeeks.org/cpp/command-line-arguments-in-c-cpp/. Environment-variable/getenv details are lightly covered by GfG's C++ getenv() page and general "what are environment variables" pages (not a dedicated C-specific getenv article), so the third-parameter `envp` note is (not from GfG).*
+#### getenv()
+- `getenv("NAME")` (from `<stdlib.h>`; `<cstdlib>` in C++) returns a pointer to the value of an environment variable, or `NULL` if it is not set.
+- Syntax: `char *getenv(const char *name);`
+- How it works (GfG): it searches the environment list for `name`; if found, returns its value, else `NULL`.
+```c
+#include <stdio.h>
+#include <stdlib.h>
+int main() {
+    char *p = getenv("PATH");
+    if (p != NULL) printf("PATH = %s\n", p);
+    else           printf("PATH not set\n");
+    return 0;
+}
+```
+- Always check for `NULL` before printing — avoids a crash (GfG good practice).
+
+#### envp — the third parameter of main (GfG)
+- Some C compilers also support a **third parameter** to `main()` — `char *envp[]` — that lists every environment variable directly, as an alternative to calling `getenv()`.
+```c
+#include <stdio.h>
+int main(int argc, char *argv[], char *envp[]) {
+    for (int i = 0; envp[i] != NULL; i++)
+        printf("\n%s", envp[i]);
+    return 0;
+}
+```
+Sample output (Windows):
+```
+ALLUSERSPROFILE=C:\ProgramData
+OS=Windows_NT
+SystemRoot=C:\Windows
+PROCESSOR_ARCHITECTURE=x86
+```
+- The loop stops at the `NULL` entry that ends the array.
+- Setting variables from C: `setenv()` / `putenv()` exist on POSIX systems (not from GfG; not standard C).
+
+### Command-line arguments vs scanf input vs environment variables
+| Point | Command-line args | `scanf` input | Environment variables |
+|---|---|---|---|
+| When given | At program start | While running | Set before start (by OS/shell) |
+| How read | `argc`, `argv` | `scanf`, `fgets` | `getenv()`, `envp` |
+| Data type | Always strings | As per specifier | Strings |
+| Interactive? | No | Yes | No |
+| Typical use | File names, options, numbers | User prompts | Paths, settings, config |
+
+### Common exam traps & quick MCQ facts
+- `argc` = argument **count**, `argv` = argument **vector** (array of strings).
+- `argc` counts the program name too → minimum value **1**.
+- `argv[0]` = program name; first user argument = `argv[1]`.
+- `./a.out 5 6 7` → `argc = 4`.
+- `argv[argc]` is `NULL`.
+- Arguments are **strings** → use `atoi()`, `atof()` to convert.
+- Type of `argv`: `char *argv[]` = `char **argv`.
+- A quoted argument with spaces counts as **one** argument.
+- `getenv()` is in `<stdlib.h>`; returns `NULL` if the variable doesn't exist.
+- Third `main` parameter `envp` is **non-standard** but widely supported.
+- Environment entries look like `NAME=value`.
+- Command-line arguments are passed **to `main()`** by the OS / shell.
+
+### How to answer the previous questions
+No question in this topic's own list yet (the "sum integers from the command line" written question sits in another topic); likely patterns and how to answer them:
+- **"What are command-line arguments? Explain argc and argv":** GfG definition + meaning of both + memory picture.
+- **"Write a program to sum integers given on the command line":** Example 3 (loop from 1, `atoi`).
+- **"Value of argc / argv[i] for a given command":** count every word including the program name; quoted text = one word.
+- **"Why atoi is needed":** all arguments arrive as strings.
+- **"How to read an environment variable in C":** `getenv("NAME")` with NULL check, or the `envp` third parameter.
+
+*Source (GfG): Command Line Arguments in C, C Program to Print Environment Variables, C++ getenv() Function — https://www.geeksforgeeks.org/cpp/command-line-arguments-in-c-cpp/ , https://www.geeksforgeeks.org/c/c-program-print-environment-variables/ , https://www.geeksforgeeks.org/cpp/cpp-getenv-function/ (getenv details from the search summary of that page; the sum-of-integers program, `argv[argc] == NULL` and `setenv` notes are not from GfG)*

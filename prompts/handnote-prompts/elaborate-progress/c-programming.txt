@@ -16,3 +16,8 @@ done 14 Preprocessor Directives & Macros (#define, #include, conditional compila
 done 15 typedef & Enumerations (enum) (0, 0)
 done 16 Self-Referential Structures & Linked Lists in C (0, 0)
 done 17 Bitwise Operators & Bit Manipulation (0, 0)
+done 18 extern, Linkage & Multi-File C Programs (0, 0)
+done 19 Type Casting & Implicit/Explicit Conversion (0, 0)
+done 20 Standard I/O: Format Specifiers, printf/scanf Formatting (0, 0)
+done 21 Error Handling in C (errno, perror, exit, assert) (0, 0)
+done 22 Command Line Arguments & Environment Variables (argc, argv, getenv) (0, 0)
