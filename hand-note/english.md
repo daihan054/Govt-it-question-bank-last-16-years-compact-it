@@ -3016,31 +3016,99 @@ flowchart LR
 
 **Why it may come in exams:** correct punctuation is essential for both the Sentence Correction and Focus Writing/Letter topics already seen — it is a natural, currently-untested extension of those skills.
 
+### What is punctuation?
+- **Punctuation** = the marks we put in writing to show where ideas start, stop, pause or connect.
+- Think of it like traffic signs: a comma is a "slow down", a full stop is a "stop", a question mark says "a question is coming".
+- Wrong punctuation can change meaning: *"Let's eat, Grandma!"* (an invitation) vs *"Let's eat Grandma!"* (a horror story).
+
 ### Core punctuation marks
-| Mark | Main use |
-|---|---|
-| Comma (,) | separates items in a list, or clauses joined by "and/but", or after an introductory phrase |
-| Full stop (.) | ends a complete statement |
-| Question mark (?) | ends a direct question |
-| Apostrophe (') | shows possession (Karim's book) or a contraction (don't) |
-| Semicolon (;) | joins two closely related independent clauses without "and" |
-| Colon (:) | introduces a list or an explanation |
+| Mark | Main use | Example |
+|---|---|---|
+| Comma (,) | separates list items, joins clauses with a conjunction, follows an introductory phrase | I bought rice, dal, and fish. |
+| Full stop (.) | ends a complete statement | He is a teacher. |
+| Question mark (?) | ends a direct question | Where do you live? |
+| Exclamation mark (!) | strong feeling, command, wish | What a view! |
+| Apostrophe (') | possession or contraction | Karim's book; don't |
+| Semicolon (;) | joins two closely related independent clauses | He was tired; he went to bed. |
+| Colon (:) | introduces a list, quotation or explanation | You need three things: pen, paper, time. |
+| Hyphen (-) | joins words into one idea | well-known, mother-in-law |
+| Dash (—) | sudden break or extra information | He — the manager — left. |
+| Quotation marks (" ") | exact words spoken, titles | He said, "I will come." |
+| Brackets ( ) | extra, non-essential information | Dhaka (the capital) is big. |
 
 ```mermaid
 flowchart TD
-    A[Punctuation] --> B[Comma: pause, list, clause joiner]
-    A --> C[Apostrophe: possession or contraction]
-    A --> D[Semicolon: joins two related sentences]
-    A --> E[Capitalization: names, sentence-start, "I"]
+    A["Punctuation"] --> B["Comma: pause, list, clause joiner"]
+    A --> C["Apostrophe: possession or contraction"]
+    A --> D["Semicolon: joins two related sentences"]
+    A --> E["Capitalization: names, sentence-start, I"]
 ```
 
-### Capitalization rules
-- Capitalise the first word of every sentence, all proper nouns (names of people, places, days, months), and the pronoun "I".
-- Titles before a name are capitalised (*Dr. Rahman*), but not when used generally (*he is a doctor*).
+### Comma rules in detail
+1. **List**: separate three or more items. *She bought pens, books and bags.*
+2. **Introductory word/phrase**: *However, he agreed.* / *After the exam, we went home.*
+3. **Joining two sentences with a conjunction (and, but, or, so, yet)**: put a comma before the conjunction. *I called him, but he did not answer.*
+4. **Non-defining (extra) clause**: put commas around it. *Karim, who is my friend, is a doctor.*
+5. **Direct speech**: *He said, "I am ready."*
+6. **Addressing a person**: *Rahim, come here.*
+7. **Dates and addresses**: *On 21 February, 1952...*
+- Do **not** put a comma between subject and verb: *The boy, is tall.* (wrong).
 
-### Common traps
-- **Its** (possessive, no apostrophe: *the dog wagged its tail*) vs **it's** (= it is: *it's raining*).
-- A comma splice: joining two full sentences with just a comma is an error — use a full stop, semicolon, or a conjunction instead.
+### Apostrophe rules
+| Situation | Rule | Example |
+|---|---|---|
+| Singular possession | add 's | the boy's bag |
+| Plural ending in s | add ' only | the boys' bags |
+| Irregular plural | add 's | children's toys |
+| Contraction | replaces missing letters | don't = do not; it's = it is |
+- **Its** (possessive, NO apostrophe) vs **it's** (= it is / it has).
+- **Whose** (possessive) vs **who's** (= who is).
+- **Your** vs **you're** (= you are). **Their / there / they're**.
+- Possessive pronouns (his, hers, ours, theirs, yours) never take an apostrophe.
+
+### Semicolon and colon
+- **Semicolon** joins two independent clauses that are closely related: *The sun set; the birds flew home.*
+- It is also used before words like *however, therefore, moreover* when they join two sentences: *He was ill; however, he came.*
+- **Colon** comes after a complete sentence and introduces what follows: *There are two choices: stay or go.*
+- Do not put a colon directly after a verb or preposition: *I like: apples* (wrong).
+
+### Quotation marks and direct speech
+- Put the exact spoken words inside the marks; start with a capital letter.
+- Punctuation goes inside in most styles: *"I am late," he said.*
+- A new speaker starts a new line.
+
+### Capitalization rules
+- Capitalise the **first word of every sentence** and the pronoun **"I"**.
+- Capitalise **proper nouns**: people (Rahim), places (Dhaka), days (Monday), months (March), languages (Bangla), nationalities (Bangladeshi), organisations (Bangladesh Bank).
+- Capitalise **titles before a name**: *Dr. Rahman, Prime Minister*; not when used generally: *he is a doctor*.
+- Capitalise main words in **titles of books/films**: *The Old Man and the Sea*.
+- Do **not** capitalise seasons (summer), directions (go north), or common nouns (the river).
+- Capitalise the first word of a **direct quotation**.
+
+### Worked examples
+1. Punctuate: *the teacher said you may go home* → The teacher said, "You may go home."
+2. Punctuate: *however he did not come* → However, he did not come.
+3. Fix the comma splice: *He was tired, he went to bed.* → He was tired, so he went to bed. / He was tired; he went to bed. / He was tired. He went to bed.
+4. Choose: *The cat licked (its/it's) paw.* → **its**.
+
+### Common exam traps & quick MCQ facts
+- Comma splice = two full sentences joined by just a comma; it is an error.
+- **Its** has no apostrophe when it shows ownership.
+- An apostrophe never makes a plural (*apple's for sale* is wrong).
+- Semicolon joins two **independent** clauses; colon introduces a list/explanation.
+- Hyphen joins (well-known); dash separates (he — the manager — left).
+- The first word after a colon is usually not capitalised (unless a proper noun or full quotation).
+- "I" is always capitalised.
+- Days and months are capitalised; seasons are not.
+- A question mark is used only for **direct** questions: *He asked where I lived.* (full stop, not ?).
+- Plural possessive of "boy" = boys'; of "child" = children's.
+
+### How to answer typical questions
+- **"Punctuate the sentence" tasks**: read once for meaning, mark the speaker's words with quotation marks, add commas after introductory words, put capitals at sentence starts and for names, end with the right mark.
+- **"Its / it's" or "whose / who's" choice**: expand it — if "it is" fits use it's; otherwise its.
+- **"Spot the error" with commas**: look for a comma splice, a comma between subject and verb, or a missing comma before a conjunction.
+- **Capitalization tasks**: underline every name, place, day, month and title; capitalise those and the sentence start.
+- **Short note questions** ("Write a note on apostrophe"): give definition, 3 uses, 1 example each, and the its/it's trap.
 
 *Source: own knowledge (standard English punctuation rules)*
 
@@ -3049,27 +3117,97 @@ flowchart TD
 **Why it may come in exams:** Reading Comprehension already tests understanding a passage — précis writing is the natural next-level skill (compressing a passage into your own short summary), common in BCS/bank written English papers.
 
 ### What is a précis?
-- A **précis** is a short summary of a longer passage, written in **your own words**, keeping only the main ideas and cutting all examples/repetition — usually about **one-third** the length of the original.
+- A **précis** (say "PRAY-see") is a short summary of a longer passage, written in **your own words**, keeping only the main ideas and cutting examples, repetition and decoration.
+- Length: about **one-third** of the original.
+- Analogy: it is like telling a friend the story of a long film in three sentences.
+- **Paragraph summary** is the same skill applied to one paragraph: one or two sentences with the core idea.
+
+### Précis vs paraphrase vs essay
+| Feature | Précis | Paraphrase | Essay |
+|---|---|---|---|
+| Length | short (about 1/3) | about same as original | long |
+| Purpose | give the main idea | restate in simpler words | present your own view |
+| Details/examples | removed | kept | added by you |
+| Own opinion | never | never | yes |
 
 ```mermaid
 flowchart TD
-    A[Read Passage Fully] --> B[Underline the main idea of each paragraph]
-    B --> C[Drop examples, repetition, minor details]
-    C --> D[Write ONE paragraph in your own words]
-    D --> E[Give it a short title]
+    A["Read Passage Fully"] --> B["Underline the main idea of each paragraph"]
+    B --> C["Drop examples, repetition, minor details"]
+    C --> D["Write ONE paragraph in your own words"]
+    D --> E["Give it a short title"]
+    E --> F["Count words and revise"]
 ```
+
+### Step-by-step method
+1. **Read twice.** First for the general idea, second for the key points.
+2. **Find the theme.** Ask: "What is the writer mainly saying?"
+3. **Underline key points** of each paragraph; ignore examples, quotations, figures of speech and non-essential statistics.
+4. **Count the words** of the passage and divide by 3 to set your target.
+5. **Make a rough draft** from your underlined points, in your own words.
+6. **Join the points** with linking words (*moreover, but, therefore*) into one smooth paragraph.
+7. **Check**: meaning unchanged? no opinion? right tense? within the word limit?
+8. **Write the final copy** and add a **title**.
+
+### What to keep and what to remove
+| Keep | Remove |
+|---|---|
+| main idea / thesis | examples, illustrations |
+| key cause and effect | repeated ideas |
+| important facts and conclusion | metaphors, similes, quotations |
+| the writer's attitude | adjectives that only decorate |
 
 ### Rules for a good précis
 1. Never copy sentences directly — always **paraphrase**.
 2. Keep it to about **one-third** the length of the original passage.
 3. Write it as **one connected paragraph**, not bullet points.
-4. Keep the **original meaning and tone** — do not add your own opinion.
-5. Give the précis a short, fitting **title**.
+4. Keep the **original meaning and tone** — add no opinion or comment.
+5. Use **third person and indirect (reported) speech**, even if the original is in first person or direct speech.
+6. Use **past tense** for past events, **present** for general truths.
+7. Give a short, fitting **title**.
+8. Write simple, correct sentences; avoid contractions and abbreviations.
+
+### Worked example
+**Passage (about 85 words):** "Regular exercise is one of the best things a person can do for health. Doctors say that walking for thirty minutes a day keeps the heart strong, controls weight, and lowers the risk of diabetes. Many people, however, say they have no time. They sit for hours before screens and then complain of tiredness. If they spent even a small part of that time walking, they would feel fresher and live longer."
+
+**Précis (about 30 words):**
+*Title: Benefits of Exercise*
+Daily exercise, such as half an hour of walking, strengthens the heart, controls weight and prevents diseases. Though people often lack time, even a little walking would improve their health and lifespan.
+
+Why it works: the examples (screens, tiredness) are removed; the message is kept; the words are changed.
+
+### Paragraph summary (one-paragraph version)
+- Find the **topic sentence** (usually the first or last sentence).
+- Add only the one or two supporting points that are essential.
+- Write 1-2 sentences in your own words.
+
+### Useful linking and summarising words
+- *moreover, besides, however, but, although, therefore, thus, as a result, in short.*
+- Summarising verbs: *states, explains, argues, points out, stresses, warns, concludes.*
 
 ### Common mistakes to avoid
 - Including too much detail (précis is not a full re-telling).
+- Copying sentences with a few words changed.
 - Changing the meaning while paraphrasing.
-- Writing in first person when the original passage was in third person.
+- Adding your own opinion ("I think...").
+- Writing in first person when the original is third person; keeping direct speech.
+- Forgetting the title or exceeding the word limit.
+
+### Common exam traps & quick MCQ facts
+- Précis length is about **one-third** of the passage.
+- It is written in **own words**, **indirect speech**, **one paragraph**.
+- A précis has a **title**; it contains **no examples** and **no opinion**.
+- The word comes from French "précis", meaning "precise/cut short".
+- Paraphrase keeps about the same length; précis shortens.
+- Summary of a paragraph = topic sentence + essential support.
+- Always check the word limit in the question and stay close to it.
+- In an MCQ "best summary", choose the option covering the whole idea, not a detail.
+
+### How to answer typical questions
+- **"Make a précis of the passage in about N words"**: follow steps 1-8; use N from the instruction, else one-third.
+- **"Write a suitable title"**: use 2-5 words from the central idea; no full sentence.
+- **"Summarise the paragraph"**: pick the topic sentence, rewrite it, add one supporting point.
+- **"Which sentence best summarises the passage?"**: choose the option that covers the whole idea.
 
 *Source: own knowledge (standard précis-writing technique)*
 
@@ -3077,28 +3215,94 @@ flowchart TD
 
 **Why it may come in exams:** a few literary-device terms (like "simile") already appeared once inside the Vocabulary topic — a dedicated figures-of-speech topic is a likely next step, especially alongside Literature questions.
 
+### What is a figure of speech?
+- A **figure of speech** is a special way of using words so the meaning is not purely literal. It makes writing vivid and memorable.
+- Example: *"He is a lion in battle"* does not mean he is an animal; it means he is brave.
+- Exams ask you to **identify** or **name** the device in a sentence or poem line.
+
 ### The most common figures of speech
 | Figure | Definition | Example |
 |---|---|---|
 | Simile | Compares two unlike things using "like" or "as" | Brave as a lion |
-| Metaphor | Compares two unlike things directly, no "like/as" | Time is money |
+| Metaphor | Compares directly, no "like/as" | Time is money |
 | Personification | Gives human qualities to a non-human thing | The wind whispered |
 | Hyperbole | Deliberate exaggeration | I've told you a million times |
 | Alliteration | Repeating the same starting sound | Sun-kissed sand |
-| Onomatopoeia | A word that imitates a sound | Buzz, clang, hiss |
-| Irony | Saying the opposite of what is meant | "Great weather!" during a storm |
+| Onomatopoeia | Word that imitates a sound | Buzz, clang, hiss |
+| Irony | Saying the opposite of what is meant, or an unexpected outcome | "Great weather!" during a storm |
+| Oxymoron | Two opposite words together | Bitter sweet, deafening silence |
+| Antithesis | Contrast of ideas in balanced phrases | To err is human, to forgive divine |
+| Euphemism | Soft word for something unpleasant | "passed away" for died |
+| Apostrophe | Addressing an absent person or thing | O Death, where is thy sting? |
+| Pun | Play on words with two meanings | A well-balanced diet is a cookie in each hand. |
+| Climax | Ideas arranged from least to most important | I came, I saw, I conquered. |
+| Anticlimax | Sudden drop from grand to trivial | He lost his wife, his job and his umbrella. |
+| Metonymy | A name replaced by something closely linked | The crown (= the king) |
+| Synecdoche | Part stands for whole | All hands on deck |
+| Litotes | Understatement using a negative | He is not a bad player (= quite good). |
+| Transferred epithet | Adjective moved from the person to a thing | A sleepless night |
 
 ```mermaid
 flowchart LR
-    A[Figures of Speech] --> B[Simile: like/as]
-    A --> C[Metaphor: direct comparison]
-    A --> D[Personification: human quality to object]
-    A --> E[Hyperbole: exaggeration]
-    A --> F[Onomatopoeia: sound word]
+    A["Figures of Speech"] --> B["Simile: like/as"]
+    A --> C["Metaphor: direct comparison"]
+    A --> D["Personification: human quality to object"]
+    A --> E["Hyperbole: exaggeration"]
+    A --> F["Onomatopoeia: sound word"]
 ```
 
-### How to tell simile from metaphor quickly
-- If the sentence has **"like" or "as"**, it is a simile. If the comparison is stated as if it **IS** the other thing (no "like/as"), it is a metaphor.
+### Simile vs metaphor vs personification
+| Test | Simile | Metaphor | Personification |
+|---|---|---|---|
+| Has "like/as"? | Yes | No | No |
+| Says A IS B? | No | Yes | No |
+| Object acts like a human? | No | No | Yes |
+| Example | Her smile is like sunshine. | Her smile is sunshine. | The sun smiled at us. |
+
+### How to tell figures apart quickly
+1. Look for **like / as / than** → simile.
+2. A thing **is** another thing (not literally) → metaphor.
+3. A non-human thing **does human actions** (speaks, walks, laughs) → personification.
+4. Huge unreal numbers or sizes → hyperbole.
+5. Repeated **first sounds** → alliteration; sound words → onomatopoeia.
+6. Two **contradicting words side by side** → oxymoron.
+7. Opposite of what is meant, with a mocking tone → irony; one word with two meanings → pun.
+8. A **soft** word replacing a harsh one → euphemism.
+
+### More examples to learn
+- Simile: *as cold as ice; runs like the wind; as busy as a bee.*
+- Metaphor: *The world is a stage. He is a rock.*
+- Personification: *The flowers danced in the breeze. Death knocked at the door.*
+- Hyperbole: *I am dying of hunger. She cried an ocean of tears.*
+- Alliteration: *Peter Piper picked a peck of pickled peppers.*
+- Onomatopoeia: *The bees buzzed; the door banged; the snake hissed.*
+- Oxymoron: *Cruel kindness, living death, open secret.*
+- Euphemism: *"let go" for fired; "passed away" for died.*
+
+### Worked examples
+1. *"The stars danced in the sky."* → Personification (stars cannot dance).
+2. *"He ran as fast as a cheetah."* → Simile ("as ... as").
+3. *"Life is a journey."* → Metaphor.
+4. *"I have a ton of homework."* → Hyperbole.
+5. *"It was a cruel kindness."* → Oxymoron.
+
+### Common exam traps & quick MCQ facts
+- "Like/as" = simile; direct "is" = metaphor.
+- Personification gives **human** qualities; a metaphor need not.
+- Hyperbole is **overstatement**; litotes/understatement is the opposite.
+- Oxymoron = contradiction in two words; antithesis = contrast across phrases.
+- Irony and sarcasm are close; sarcasm is bitter and meant to hurt.
+- Onomatopoeia words: *splash, thud, sizzle, murmur, cuckoo.*
+- Alliteration is about repeated **sounds**, not just letters.
+- "Passed away" is a **euphemism**.
+- "Apostrophe" as a figure is **not** the punctuation mark: it addresses an absent being.
+- "All the world's a stage" (Shakespeare) is a metaphor.
+
+### How to answer typical questions
+- **"Identify the figure of speech in..."**: apply the checks above in order: like/as, is, human action, exaggeration, sound.
+- **"Define and give an example"**: one-line definition + one clear example.
+- **Literature questions (poem lines)**: a line giving human feelings to nature is usually personification; a direct comparison is a metaphor.
+- **MCQ with two close options**: if "like/as" is absent, rule out simile at once.
 
 *Source: own knowledge (standard English literary-devices reference)*
 
@@ -3106,30 +3310,106 @@ flowchart LR
 
 **Why it may come in exams:** the Parts of Speech topic already touches "clause" briefly (e.g. relative clauses) — a dedicated clause-classification topic is a natural, more detailed follow-up.
 
-### Three kinds of subordinate (dependent) clause
+### Phrase vs clause vs sentence
+- A **clause** is a group of words with its **own subject and verb**.
+- A **phrase** is a group of words **without** a subject-verb pair (*in the garden, running fast*).
+- A **sentence** has at least one clause that makes complete sense.
+
+| Unit | Subject + verb? | Example |
+|---|---|---|
+| Phrase | No | in the morning |
+| Independent (main) clause | Yes, complete meaning | He came. |
+| Subordinate (dependent) clause | Yes, but incomplete alone | because he was late |
+
+### Main vs subordinate clause
+- **Main (principal) clause**: can stand alone as a sentence.
+- **Subordinate clause**: depends on a main clause; starts with a subordinator (*that, who, which, when, because, if, although*).
+- Example: *I stayed home* [main] *because it was raining* [subordinate].
+
+### Three kinds of subordinate clause
 | Clause type | Job in the sentence | Example |
 |---|---|---|
-| Noun clause | acts as a noun (subject/object) | *What he said* surprised everyone. |
+| Noun clause | acts as a noun (subject/object/complement) | *What he said* surprised everyone. |
 | Adjective (relative) clause | describes a noun, usually starts with who/which/that | The man **who stole my bag** was tall. |
-| Adverb clause | describes the verb — shows time, reason, condition, contrast | Although he is poor, he is honest. |
+| Adverb clause | describes the verb — time, reason, condition, contrast | Although he is poor, he is honest. |
 
 ```mermaid
 flowchart TD
-    A[Subordinate Clause] --> B[Noun Clause: acts as subject/object]
-    A --> C[Adjective Clause: describes a noun, who/which/that]
-    A --> D[Adverb Clause: time/reason/condition/contrast]
+    A["Subordinate Clause"] --> B["Noun Clause: acts as subject/object"]
+    A --> C["Adjective Clause: describes a noun, who/which/that"]
+    A --> D["Adverb Clause: time/reason/condition/contrast"]
 ```
+
+### Noun clauses
+- Usual starters: **that, whether, if, what, who, why, how, when, where**.
+- Positions: subject (*That he lied is clear*), object (*I know that he lied*), complement (*The truth is that he lied*), object of a preposition (*Listen to what I say*).
+- **Test**: replace the clause with "it" or "something". If the sentence still works, it is a noun clause.
+
+### Adjective (relative) clauses
+- Starters: **who, whom, whose, which, that, where, when**.
+- **Defining** (essential, no commas): *The book that I read was long.*
+- **Non-defining** (extra, with commas): *Karim, who lives next door, is a doctor.*
+- Use *who/whom* for people, *which* for things, *that* for either (not after a comma).
+
+### Adverb clauses (by meaning)
+| Kind | Starters | Example |
+|---|---|---|
+| Time | when, while, before, after, since, until, as soon as | Call me when you arrive. |
+| Place | where, wherever | He went where he was sent. |
+| Reason | because, since, as | He failed because he did not study. |
+| Purpose | so that, in order that, lest | Study hard so that you may pass. |
+| Result | so ... that, such ... that | He was so tired that he fell asleep. |
+| Condition | if, unless, provided that | If it rains, we will stay. |
+| Concession (contrast) | although, though, even if, whereas | Although he is rich, he is humble. |
+| Comparison | than, as ... as | He is taller than I am. |
+| Manner | as, as if, as though | He behaves as if he were a king. |
 
 ### How to identify each type
 1. **Noun clause**: can be replaced by "something" (*I know [that he is honest]* → I know something).
-2. **Adjective clause**: comes right after a noun and describes it; can usually be replaced by "which/who".
-3. **Adverb clause**: starts with a conjunction like *because, although, if, when, since* and answers "when/why/under what condition".
+2. **Adjective clause**: comes right after a noun and describes it; can be answered by "which one?".
+3. **Adverb clause**: starts with a conjunction like *because, although, if, when, since* and answers "when / why / under what condition".
+
+### Sentence types by clauses
+| Type | Structure | Example |
+|---|---|---|
+| Simple | 1 main clause | The sun rises. |
+| Compound | 2+ main clauses (and, but, or, so) | He tried, but he failed. |
+| Complex | 1 main + 1+ subordinate | He failed because he was lazy. |
+| Compound-complex | 2+ main + 1+ subordinate | He tried, but he failed because he was lazy. |
+
+### Worked examples
+1. *"I know where he lives."* → "where he lives" = **noun clause** (object of know).
+2. *"The girl whose voice is sweet won."* → "whose voice is sweet" = **adjective clause**.
+3. *"We left before it rained."* → "before it rained" = **adverb clause of time**.
+4. *"He is so weak that he cannot walk."* → adverb clause of **result**.
+
+### Common exam traps & quick MCQ facts
+- A clause has a **subject + finite verb**; a phrase does not.
+- "That" clause after a verb of thinking/saying is usually a **noun clause**.
+- Relative pronouns: **who, whom, whose, which, that**.
+- "Which" is used for things; "who" for people; "that" for both.
+- "Whose" shows possession and works for both people and things.
+- Non-defining clauses take commas; defining clauses do not.
+- "If" can start an adverb clause (condition) or a noun clause (*I asked if he came*).
+- "So that" = purpose; "so ... that" = result.
+- "Lest" = fear/prevention and is followed by "should" or the base verb.
+- Each simple sentence has only one finite verb idea (one clause).
+
+### How to answer typical questions
+- **"Identify the underlined clause"**: do the "something" test (noun), the "which one?" test (adjective), else the "when/why/if" test (adverb).
+- **"Combine into a complex sentence"**: make one idea a subordinate clause with a suitable conjunction.
+- **"Kinds of sentence"**: count the main and subordinate clauses and classify as simple/compound/complex.
+- **Transformation tasks** (simple → complex): turn a phrase into a clause (*Despite his poverty* → *Although he is poor*).
 
 *Source: own knowledge (standard English clause classification)*
 
 ## Degrees of Comparison (0, 0)
 
 **Why it may come in exams:** a single "positive degree" instruction already appeared in this bank's Sentence Correction items — a dedicated Degrees of Comparison topic (positive/comparative/superlative rules) is a very common standalone exam item elsewhere.
+
+### What are degrees of comparison?
+- Adjectives and adverbs change form to show **how much** of a quality something has. These forms are called **degrees**.
+- Analogy: tall → taller → tallest is like a podium: one person, then second best, then the winner.
 
 ### The three degrees
 | Degree | Use | Example |
@@ -3140,18 +3420,80 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    A[Positive: no comparison] --> B[Comparative: -er / more, compares 2]
-    B --> C[Superlative: -est / most, compares 3+]
+    A["Positive: no comparison"] --> B["Comparative: -er / more, compares 2"]
+    B --> C["Superlative: -est / most, compares 3+"]
 ```
 
 ### Formation rules
-- Short adjectives (1 syllable): add **-er / -est** (tall → taller → tallest).
-- Long adjectives (2+ syllables): use **more / most** (beautiful → more beautiful → most beautiful).
-- Irregular forms must be memorised: good → better → best; bad → worse → worst.
+1. **One-syllable adjectives**: add **-er / -est** (tall → taller → tallest).
+2. **Ending in -e**: add **-r / -st** (large → larger → largest).
+3. **Consonant + y**: change y to i (happy → happier → happiest).
+4. **Short vowel + single consonant**: double the consonant (big → bigger → biggest).
+5. **Two or more syllables**: use **more / most** (beautiful → more beautiful → most beautiful).
+6. Some two-syllable adjectives take either (clever → cleverer / more clever).
+
+### Irregular forms (memorise)
+| Positive | Comparative | Superlative |
+|---|---|---|
+| good / well | better | best |
+| bad / ill | worse | worst |
+| much / many | more | most |
+| little | less | least |
+| far | farther / further | farthest / furthest |
+| old | older / elder | oldest / eldest |
+| late | later / latter | latest / last |
+| near | nearer | nearest / next |
+
+- *Elder/eldest* only for family members; *older/oldest* for general age.
+- *Later/latest* = time; *latter/last* = order.
+- *Farther* = distance; *further* = additional (*further information*).
+
+### Rules for "than", "the" and double comparison
+- Comparative is followed by **than**: *He is taller than I.*
+- Superlative takes **the**: *the tallest boy*.
+- Never use a **double comparative or superlative**: *more better, most best* are wrong.
+- Adjectives that end in -or, not -er, use **to**, not than: *senior to, junior to, superior to, inferior to, prior to, preferable to.*
 
 ### Converting between degrees (a classic transformation task)
+| Form | Pattern | Example |
+|---|---|---|
+| Superlative | X is the + -est of all | Karim is the tallest boy in the class. |
+| Comparative | X is + -er than any other | Karim is taller than any other boy in the class. |
+| Positive | No other ... is as ... as X | No other boy in the class is as tall as Karim. |
+
 - Superlative → Comparative: *"Iron is the most useful metal."* → *"Iron is more useful than any other metal."*
-- Positive → Comparative: *"No other boy in the class is as tall as Karim."* → *"Karim is the tallest boy in the class."*
+- Positive → Superlative: *"No other boy in the class is as tall as Karim."* → *"Karim is the tallest boy in the class."*
+- Positive "very few" pattern: *"Very few boys are as tall as Karim."* → *"Karim is taller than most other boys."*
+- Comparative → Positive (negative form): *"He is wiser than I."* → *"I am not so wise as he."* (use **not so ... as** for the negative).
+
+### Comparing with "as ... as"
+- Equal: *She is as tall as her sister.*
+- Unequal: *He is not as/so tall as his brother.*
+- *Twice as much as, three times as many as*: multiples use **as ... as**.
+
+### Worked examples
+1. Change to comparative: *Dhaka is the biggest city in Bangladesh.* → Dhaka is bigger than any other city in Bangladesh.
+2. Change to positive: *Gold is more precious than any other metal.* → No other metal is as precious as gold.
+3. Correct: *She is more cleverer than her sister.* → She is cleverer (or more clever) than her sister.
+4. Fill: *He is senior (than/to) me.* → **to**.
+
+### Common exam traps & quick MCQ facts
+- Comparative = **two**; superlative = **three or more**.
+- Never write "more better", "most best", "more taller".
+- Superlative needs "the" (except with possessives: *my best friend*).
+- *Senior, junior, superior, inferior, prior, preferable, anterior, posterior* take **to**.
+- "Elder" is used only attributively or for family (*my elder brother*) and is followed by "to", not than.
+- Negative comparison uses **not so ... as** (traditional exam rule).
+- "Than" is a conjunction; "as ... as" shows equality.
+- "Last" can be superlative of "late" (order); "latest" (time).
+- Absolute adjectives (perfect, unique, round, complete) are not normally compared.
+- "Any other" is used in the comparative; "all" or no "other" in the superlative.
+
+### How to answer typical questions
+- **"Change the degree"**: identify the given degree, pick the pattern from the table, keep the meaning.
+- **Fill-in MCQs**: look at "than" (comparative), "the" (superlative), "as ... as" (positive).
+- **Error spotting**: hunt for double comparatives and wrong prepositions (*superior than*).
+- **Irregular forms**: recall the list above before reading the options.
 
 *Source: own knowledge (standard English degrees-of-comparison rules)*
 
@@ -3161,12 +3503,14 @@ flowchart LR
 
 ### What is redundancy?
 - **Redundancy** means using more words than necessary, often repeating an idea that is already implied by another word in the sentence.
+- Two related ideas: **pleonasm** (extra words that add nothing) and **tautology** (saying the same thing twice in different words).
+- Good writing is short and clear: if you can delete a word without losing meaning, delete it.
 
 ```mermaid
 flowchart TD
-    A[Wordy/Redundant Sentence] --> B[Spot the repeated idea]
-    B --> C[Remove the unnecessary word]
-    C --> D[Shorter, cleaner sentence]
+    A["Wordy/Redundant Sentence"] --> B["Spot the repeated idea"]
+    B --> C["Remove the unnecessary word"]
+    C --> D["Shorter, cleaner sentence"]
 ```
 
 ### Common redundant phrases
@@ -3179,10 +3523,77 @@ flowchart TD
 | Each and every | Each (or Every) |
 | Final outcome | Outcome |
 | Advance planning | Planning |
+| Close proximity | Proximity / near |
+| Revert back | Revert |
+| Combine together | Combine |
+| Join together | Join |
+| Unexpected surprise | Surprise |
+| Totally unnecessary | Unnecessary |
+| Reason ... because | Use only one (the reason is that ...) |
+| Rise up / ascend up | Rise / ascend |
+| Enter into | Enter |
+| Cooperate together | Cooperate |
+| New innovation | Innovation |
+| Sum total | Total |
+| Plan ahead | Plan |
 
-### Other common error types
-- **Double negatives**: "I don't know nothing" → "I don't know anything."
-- **Dangling modifiers**: a descriptive phrase with no clear subject to describe — *"Walking to school, the rain started"* (wrong — the rain wasn't walking) → *"While I was walking to school, the rain started."*
+### Redundancy of meaning inside one sentence
+- *"The reason is because he was late."* → *The reason is that he was late.* (or *He was late.*)
+- *"He returned back home."* → *He returned home.*
+- *"In my own personal opinion..."* → *In my opinion...*
+- *"The two twins..."* → *The twins...*
+- *"Mr. Rahim is a bachelor and unmarried."* → *Mr. Rahim is a bachelor.*
+
+### Other common error types seen in "Sentence Correction"
+| Error | Wrong | Right |
+|---|---|---|
+| Double negative | I don't know nothing. | I don't know anything. |
+| Double comparative | He is more cleverer. | He is cleverer. |
+| Wrong preposition | He is senior than me. | He is senior to me. |
+| Subject-verb disagreement | The list of items are long. | The list of items is long. |
+| Wrong tense sequence | He said he will come. | He said he would come. |
+| Misplaced "only" | He only died yesterday. | He died only yesterday. |
+| Wrong word choice | He is a man of high moral. | He is a man of high morals. |
+| Mixing "like"/"as" | He talks like I do. (informal) | He talks as I do. |
+| Redundant pronoun | My brother he is a doctor. | My brother is a doctor. |
+
+### Dangling and misplaced modifiers
+- **Dangling modifier**: a descriptive phrase with no clear word to describe. *"Walking to school, the rain started."* (wrong — the rain was not walking) → *While I was walking to school, the rain started.*
+- **Misplaced modifier**: a descriptive word sits too far from what it describes. *"I saw a dog on my way to school with one eye."* → *On my way to school, I saw a dog with one eye.*
+- Fix: put the modifier right beside the noun it describes, and name the doer.
+
+### Parallelism errors
+- Items in a list must have the same form. *"She likes swimming, to run and cycling."* → *She likes swimming, running and cycling.*
+
+### Worked examples
+1. Correct: *"He is a very much talented boy."* → *He is a very talented boy.*
+2. Correct: *"Please repeat that again."* → *Please repeat that.*
+3. Correct: *"The reason why he failed is because he was lazy."* → *He failed because he was lazy.*
+4. Correct: *"I have no time nor money."* → *I have no time or money.* (or: I have neither time nor money.)
+
+### Steps to correct a sentence
+1. Read the sentence; underline words that repeat an idea.
+2. Delete the weaker word.
+3. Check agreement (subject/verb), tense and prepositions.
+4. Read again; it must sound natural and keep the meaning.
+
+### Common exam traps & quick MCQ facts
+- "Repeat again", "return back", "free gift", "past history" are all redundant.
+- "Reason ... because" is wrong; use "reason ... that".
+- "Each and every" is a stock phrase but redundant in strict correction exercises.
+- Two negatives cancel in formal English (*don't know nothing* is wrong).
+- "Cannot help but" is idiomatic; *cannot but* is formal.
+- "Whether ... or not" can often drop "or not".
+- "Equally as good" is wrong; use "equally good" or "as good as".
+- "More preferable" is wrong; use "preferable" or "more preferred".
+- "Very unique" is wrong; "unique" cannot be graded.
+- Fix "mutual" ties: *each other* (two) vs *one another* (more than two).
+
+### How to answer typical questions
+- **"Remove the redundant word/phrase"**: find the pair carrying the same idea; keep the stronger one.
+- **"Choose the correct sentence"**: prefer the option that is shortest while keeping the meaning.
+- **"Spot the error"**: check in order — redundancy, double negative/comparative, preposition, agreement, tense.
+- **"Rewrite concisely"**: replace long phrases by single words (*due to the fact that* → *because*; *in spite of the fact that* → *although*).
 
 *Source: own knowledge (standard English redundancy/error-correction reference)*
 
@@ -3199,12 +3610,51 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    A[Office Writing Need] --> B[Email: external/internal, has greeting]
-    A --> C[Memo: internal only, header format, no greeting]
-    A --> D[Notice: public announcement, boxed layout]
+    A["Office Writing Need"] --> B["Email: external/internal, has greeting"]
+    A --> C["Memo: internal only, header format, no greeting"]
+    A --> D["Notice: public announcement, boxed layout"]
 ```
 
-### Memo skeleton
+### Email writing
+**Parts of an email**
+1. **To / Cc / Bcc** — receiver, copy, hidden copy.
+2. **Subject line** — short and specific (*Request for Leave on 5 May*).
+3. **Salutation** — *Dear Mr. Rahman,* (formal) / *Hi Rahim,* (informal).
+4. **Opening line** — purpose in one sentence.
+5. **Body** — 2-3 short paragraphs or bullets.
+6. **Closing line** — action wanted, thanks.
+7. **Sign-off** — *Yours sincerely, / Best regards,* + name, designation, contact.
+8. **Attachment note** — mention if a file is attached.
+
+**Sample formal email**
+```
+To: manager@company.com
+Subject: Request for Two Days' Leave
+
+Dear Sir,
+
+I am writing to request leave on 10 and 11 May because of a family
+event. I will complete my pending tasks before leaving. Kindly grant
+me leave.
+
+Thank you.
+
+Yours sincerely,
+Rahim Uddin
+Assistant Programmer
+```
+
+**Email style tips**
+- One topic per email; keep it short.
+- Use polite phrases: *Kindly, I would be grateful if, Please find attached.*
+- No slang or emojis in formal mail; check spelling before sending.
+- Reply promptly; use "Reply All" only when needed.
+
+### Memo (memorandum)
+- Used **inside** one organisation: from a manager to staff or between departments.
+- Features: header block, **no salutation, no closing signature line like "Yours faithfully"** (initials may be added), brief and direct.
+
+**Memo skeleton**
 ```
 MEMORANDUM
 To: [Department/Person]
@@ -3212,10 +3662,27 @@ From: [Sender]
 Date: [Date]
 Subject: [One line]
 
-[Body: 2-3 short, direct sentences — no "Dear Sir" needed.]
+[Body: 2-3 short, direct sentences. No "Dear Sir" needed.]
 ```
 
-### Notice skeleton
+**Sample memo**
+```
+MEMORANDUM
+To: All IT Staff
+From: Head of IT
+Date: 12 June 2026
+Subject: Server Maintenance on Friday
+
+The main server will be offline from 10 pm to 2 am on Friday for
+maintenance. Please save your work and log out before 9:45 pm.
+```
+
+### Notice
+- A **public announcement** put on a notice board or website, to inform many people.
+- Features: **word "NOTICE"** at top, **date**, **heading** (subject) in bold, **body** with what, when, where, who, then **name, designation and signature** at bottom-left; kept within a box; short (about 50-80 words).
+- Written in the **passive/impersonal** style (*All students are informed that...*).
+
+**Notice skeleton**
 ```
 NOTICE
 [Date]
@@ -3224,34 +3691,163 @@ NOTICE
 [Signature/Designation]
 ```
 
+**Sample notice**
+```
+NOTICE
+10 March 2026
+
+Annual Sports Day
+
+All students are hereby informed that the Annual Sports Day will be
+held on 25 March 2026 at 9:00 am on the college field. Interested
+students should submit their names to the Sports Secretary by
+18 March.
+
+Md. Karim
+Principal
+```
+
+### Email vs memo vs notice vs letter
+| Point | Email | Memo | Notice | Letter |
+|---|---|---|---|---|
+| Audience | one or few | internal staff | many/public | one person/org |
+| Salutation | Yes | No | No | Yes |
+| Subject line | Yes | Yes | Heading | Yes (formal) |
+| Medium | digital | paper/digital | board/web | paper |
+| Tone | formal/informal | formal, direct | formal | formal |
+
+### Common exam traps & quick MCQ facts
+- Memo = **internal**; letter = external.
+- A memo has **no salutation** and no complimentary close.
+- Notice must contain **date, heading, body, issuer's name & designation**.
+- Email always needs a **subject line**.
+- "Cc" = carbon copy; "Bcc" = blind carbon copy (recipient hidden).
+- "Yours sincerely" is used when you know the name; "Yours faithfully" for "Dear Sir/Madam".
+- Memo word = from Latin *memorandum* ("to be remembered").
+- Keep notices **brief** and in a **box**; write in third person.
+- Use formal vocabulary: *kindly, inform, request, regret, hereby.*
+- Date format examples: *12 June 2026* or *June 12, 2026*; stay consistent.
+
+### How to answer typical questions
+- **"Write an email to your boss for leave"**: subject + formal salutation + purpose + dates + reason + thanks + sign-off.
+- **"Draft a memo about a meeting"**: header (To/From/Date/Subject) + 2-3 lines giving time, place, agenda.
+- **"Prepare a notice for..."**: NOTICE, date, heading, what/when/where, signature with designation; box it.
+- **"Difference between memo and letter"**: use the table above (audience, salutation, medium).
+
 *Source: own knowledge (standard office email/memo/notice formats)*
 
 ## Report Writing (0, 0)
 
 **Why it may come in exams:** many senior IT/officer posts require writing a short workplace report; it naturally extends the Focus Writing/Essay skill already tested, with a more structured, factual format.
 
+### What is a report?
+- A **report** is a formal, factual document that tells a reader about an event, a problem or a study, and often advises what to do next.
+- Readers are usually officers or managers who must **make a decision**, so a report must be clear, accurate and short.
+
 ### What makes a report different from an essay
-- A report is **structured with headings**, is based on **facts/findings** (not opinion-heavy), and usually ends with clear **recommendations**.
+| Point | Report | Essay |
+|---|---|---|
+| Structure | headings, numbered points | continuous paragraphs |
+| Content | facts, findings, data | ideas, arguments, opinions |
+| Purpose | inform and recommend action | discuss or persuade |
+| Ends with | recommendations | conclusion |
+| Tone | formal, impersonal | can be personal/literary |
 
 ```mermaid
 flowchart TD
-    A[Report] --> B[Title]
-    B --> C[Introduction: purpose of the report]
-    C --> D[Findings/Body: facts, data, observations]
-    D --> E[Conclusion]
-    E --> F[Recommendations]
+    A["Report"] --> B["Title"]
+    B --> C["Introduction: purpose of the report"]
+    C --> D["Findings/Body: facts, data, observations"]
+    D --> E["Conclusion"]
+    E --> F["Recommendations"]
 ```
 
 ### Standard report structure
 1. **Title** — clear and specific (e.g. "Report on Internet Downtime in the Head Office").
-2. **Introduction** — why the report was written, and by whom.
-3. **Body/Findings** — organised under sub-headings, with facts and figures where possible.
-4. **Conclusion** — a short summary of what was found.
-5. **Recommendation(s)** — what action should be taken next.
+2. **Prepared by / for / date** — the writer, the receiver and the date.
+3. **Introduction (Terms of reference)** — why the report was written and what it covers.
+4. **Body/Findings** — organised under sub-headings, with facts and figures.
+5. **Conclusion** — a short summary of what was found.
+6. **Recommendation(s)** — what action should be taken next (numbered).
+7. **Signature** — name and designation.
+
+### Types of reports
+| Type | Example |
+|---|---|
+| Newspaper report | an accident, fire, flood; includes headline, place/date line, who-what-when-where-why |
+| Official/business report | a branch's yearly performance |
+| Investigation report | cause of a system failure |
+| Progress report | status of a software project |
+| Event report | a seminar or sports day |
+
+### Newspaper report format
+```
+HEADLINE (short, bold)
+By Staff Correspondent, Dhaka, 5 March 2026
+
+Opening paragraph: what happened, where, when, who.
+Details: cause, damage, witnesses, actions taken.
+Closing: what happens next / official comment.
+```
+- Use **past tense** and **passive voice** for events; keep it objective.
+
+### Sample official report (short)
+```
+Report on Frequent Power Cuts in the Computer Lab
+Prepared by: Md. Rahim, Lab Assistant
+Prepared for: Head of Department
+Date: 12 June 2026
+
+1. Introduction
+This report examines the causes of frequent power cuts in the lab
+during May 2026.
+
+2. Findings
+- Power failed 14 times in 30 days.
+- The old UPS could not hold load for more than 5 minutes.
+- Loose wiring was found near the main switchboard.
+
+3. Conclusion
+Poor UPS capacity and faulty wiring caused the cuts.
+
+4. Recommendations
+- Replace the UPS with a higher-capacity unit.
+- Repair the wiring immediately.
+- Do monthly electrical inspections.
+
+Md. Rahim
+Lab Assistant
+```
 
 ### Style notes
 - Use **short, factual sentences** and headings/sub-headings rather than long flowing paragraphs.
-- Prefer the **passive voice** for objectivity where the doer is not important ("It was observed that...").
+- Prefer the **passive voice** for objectivity where the doer is not important (*It was observed that...*).
+- Use **numbers and data** wherever possible; avoid emotional words.
+- Use bullets or numbering for lists; keep paragraphs to 3-4 lines.
+- Be neutral: separate **facts** (findings) from **advice** (recommendations).
+
+### Useful phrases
+- *This report aims to..., It was found that..., According to the survey..., The investigation revealed..., Based on the findings, it is recommended that..., In conclusion...*
+
+### Worked example (newspaper style, 3 lines)
+**Fire Destroys Market** — A fire broke out at Karwan Bazar at 2 am on Monday, damaging about fifty shops. Fire fighters controlled the blaze after three hours, and no deaths were reported. The cause is yet to be known and an inquiry has begun.
+
+### Common exam traps & quick MCQ facts
+- A report ends with **recommendations**; an essay ends with a conclusion.
+- Reports use **headings and numbering**; essays do not.
+- Newspaper reports have a **headline and dateline**, use past tense and third person.
+- Do not include personal opinion in the findings.
+- Always mention **to whom** the report is submitted (the addressee).
+- Keep to the **word limit** (often 150-250 words).
+- "Terms of reference" = scope and purpose of the report.
+- Use the **inverted pyramid** in news: most important facts first.
+- Reports should be **objective, accurate, brief, complete**.
+
+### How to answer typical questions
+- **"Write a report on [event/problem]"**: Title → prepared by/for/date → Introduction → Findings → Conclusion → Recommendations → signature.
+- **"Write a newspaper report on a road accident"**: headline, dateline, who-what-when-where, injuries, cause, official action.
+- **"Difference between report and essay"**: use the comparison table.
+- **Marks tip**: neat headings and correct format earn marks even if content is short.
 
 *Source: own knowledge (standard formal report-writing structure)*
 
@@ -3260,33 +3856,119 @@ flowchart TD
 **Why it may come in exams:** the Vocabulary/Idioms topic already tests phrasal-verb **meaning** heavily — a dedicated topic on phrasal-verb **grammar rules** (separable vs inseparable, transitive vs intransitive) is a natural next layer.
 
 ### What is a phrasal verb?
-- A **phrasal verb** = a verb + one or two small words (particles: prepositions/adverbs) that together create a new meaning, different from the verb alone.
+- A **phrasal verb** (also called a **group verb**) = a verb + one or two small words (particles: adverbs/prepositions) that together create a new meaning, often different from the verb alone.
+- Example: *give* = hand over; *give up* = stop; *give in* = surrender.
+- Analogy: like a magnet pair — the verb and particle stick together and make a new word.
 
 ```mermaid
 flowchart TD
-    A[Phrasal Verb] --> B[Separable: object can split the verb+particle]
-    A --> C[Inseparable: object must follow together]
-    A --> D[Transitive: takes an object]
-    A --> E[Intransitive: no object]
+    A["Phrasal Verb"] --> B["Separable: object can split the verb+particle"]
+    A --> C["Inseparable: object must follow together"]
+    A --> D["Transitive: takes an object"]
+    A --> E["Intransitive: no object"]
 ```
+
+### Three structures
+| Structure | Example | Meaning |
+|---|---|---|
+| Verb + adverb | *give up* | stop trying |
+| Verb + preposition | *look after* | take care of |
+| Verb + adverb + preposition | *put up with* | tolerate |
+
+### Transitive vs intransitive phrasal verbs
+- **Transitive**: needs an object (*"He gave up smoking."*).
+- **Intransitive**: no object (*"The plane took off."*).
 
 ### Separable vs inseparable
 | Type | Rule | Example |
 |---|---|---|
 | Separable | object can go between verb and particle, or after | Turn **off** the light / Turn the light **off** |
 | Inseparable | object must come after the whole phrase | Look **after** the baby (not "look the baby after") |
+| Three-word | never split | put up with, run out of, look forward to |
 
-### Transitive vs intransitive phrasal verbs
-- **Transitive**: needs an object (*"He gave up smoking."*).
-- **Intransitive**: no object (*"The plane took off."*).
+- If the object is a **pronoun** with a separable verb, it **must** go in the middle: *Turn it off* (not "turn off it").
+- Intransitive phrasal verbs have nothing to separate: *The car broke down.*
 
-### Common exam-style pairs
+### Why does the same verb change meaning?
+| Verb | + particle | Meaning |
+|---|---|---|
+| take | take off | remove / (plane) leave the ground |
+| take | take after | resemble |
+| take | take over | assume control |
+| take | take in | deceive; absorb |
+| break | break down | stop working |
+| break | break out | start suddenly (war, fire) |
+| break | break up | end a relationship |
+| make | make up | invent; become friends again |
+| make | make out | understand; see with difficulty |
+| run | run into | meet by chance |
+| run | run out of | have no more |
+
+### Common exam-style phrasal verbs
 | Phrasal verb | Meaning |
 |---|---|
 | Bring up | raise (a child); mention (a topic) |
+| Bring about | cause to happen |
 | Call off | cancel |
-| Look up | search for information |
+| Call for | demand; need |
 | Carry on | continue |
+| Carry out | perform / execute |
+| Come across | find by chance |
+| Come up with | think of (an idea) |
+| Cut down | reduce |
+| Do away with | abolish |
+| Fall through | fail |
+| Get along with | be on good terms with |
+| Get over | recover from |
+| Give up | surrender; quit |
+| Hold on | wait |
+| Look after | take care of |
+| Look down on | despise |
+| Look into | investigate |
+| Look up | search for information |
+| Look up to | respect |
+| Pass away | die |
+| Put off | postpone |
+| Put out | extinguish |
 | Put up with | tolerate |
+| Set off | start a journey |
+| Set up | establish |
+| Show off | display proudly |
+| Take to | begin to like |
+| Turn down | reject |
+| Turn up | arrive |
+| Wear out | become useless by use |
+
+### Similar-looking pairs (exam favourites)
+- **Call on** (visit a person) vs **call at** (visit a place).
+- **Look for** (search) vs **look after** (care) vs **look into** (investigate) vs **look up** (check in book).
+- **Put off** (postpone) vs **put on** (wear) vs **put out** (extinguish).
+- **Break in** (enter by force) vs **break into** (enter illegally) vs **break down** (fail).
+- **Turn on/off** (switch) vs **turn up** (arrive) vs **turn down** (reject).
+
+### Worked examples
+1. *"The meeting was called off due to rain."* → called off = cancelled.
+2. *"Please put out the fire."* — separable: *put the fire out*; with pronoun: *put it out*.
+3. *"I can't put up with this noise."* — three-word, inseparable (*put up with it*).
+4. Fill: *He takes ___ his father.* → **after** (resembles).
+
+### Common exam traps & quick MCQ facts
+- Phrasal verb meaning is usually **idiomatic**, not the sum of its parts.
+- **Pronoun objects** must be placed **between** verb and particle in separable verbs.
+- Three-word phrasal verbs are always inseparable.
+- *Look forward to* is followed by **-ing** (*I look forward to meeting you*), because "to" is a preposition.
+- *Pass away* = die; *pass out* = faint; *pass on* = hand over.
+- *Put off* = postpone; *put on* = wear; *put up* = stay temporarily / build.
+- *Turn down* = reject; *turn up* = appear.
+- *Give in* = surrender; *give out* = distribute; *give off* = emit.
+- *Run out of* = have none left; *run over* = knock down with a vehicle.
+- *Get on with* = continue / have good relations; *get over* = recover.
+- Phrasal verbs are mostly informal; in formal writing prefer one-word forms (*postpone, tolerate*).
+
+### How to answer typical questions
+- **"Choose the meaning of the phrasal verb"**: recall the verb+particle in the table; eliminate options that give only the literal verb meaning.
+- **"Fill the particle"**: think of the meaning needed (cancel → off; resemble → after).
+- **"Rewrite using a phrasal verb"**: replace a formal verb (*tolerate*) with *put up with*; mind the object position.
+- **Grammar questions**: check whether the verb is separable, and move pronouns accordingly.
 
 *Source: own knowledge (standard English phrasal-verb grammar rules)*
