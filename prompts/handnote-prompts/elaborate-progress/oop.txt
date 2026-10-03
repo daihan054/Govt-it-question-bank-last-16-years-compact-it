@@ -1,1 +1,6 @@
 # oop — 21 topics. One line per finished topic: done <topic#> <heading>
+done 1 Java Programming Language (Syntax, Platform & Output Tracing) (48, 28)
+done 2 Polymorphism (Method Overloading & Overriding) (16, 25)
+done 3 OOP Fundamentals & Four Pillars (11, 22)
+done 4 Inheritance (Types & Diamond Problem) (6, 9)
+done 5 Encapsulation & Access Modifiers (7, 8)

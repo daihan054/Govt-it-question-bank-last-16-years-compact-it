@@ -35,6 +35,10 @@ Source: `all-previous-year-answer/written-answers/oop.md` and `all-previous-year
 
 **Java** is a general-purpose, object-oriented, platform-independent language. Programs are compiled once by `javac` into **bytecode**, and any machine with a JVM can run that same bytecode — "write once, run anywhere."
 
+- **Simple idea:** you write one program, and it runs on Windows, Linux or macOS without changing a single line.
+- **Technical idea:** Java source (`.java`) → `javac` → bytecode (`.class`) → JVM of that OS → native machine instructions.
+- **Real-life analogy:** bytecode is like a song written in standard music notation; every country's musician (JVM) can play it on their own instrument (hardware/OS).
+
 ### JDK, JRE and JVM
 
 ```
@@ -51,6 +55,87 @@ JDK  ⊃  JRE  ⊃  JVM
 ```
 - Why Java is "platform independent": `javac` compiles source into bytecode once; every operating system just needs its own JVM to run that same bytecode, so the same `.class` file runs unmodified on Windows, Linux or macOS.
 - The JVM's job: loads and verifies bytecode, manages the **heap** (object memory) and runs **garbage collection**, and JIT-compiles hot code paths to native machine code for speed.
+
+**Tools inside the JDK (GfG):**
+
+| Tool | Job |
+|---|---|
+| `javac` | Java compiler — converts `.java` source into `.class` bytecode |
+| `java` | Launcher — starts the JVM and runs the bytecode |
+| `jar` | Packs many `.class` files into one JAR archive |
+| `javadoc` | Generates HTML documentation from source comments |
+| `jdb` | Debugger |
+
+**Development workflow (step by step):**
+1. Developer writes `Hello.java`.
+2. `javac Hello.java` compiles it.
+3. The compiler produces `Hello.class` (bytecode).
+4. `java Hello` starts the JVM, which loads and runs the bytecode.
+
+```java
+class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello Java");   // Output: Hello Java
+    }
+}
+```
+
+**JDK vs JRE vs JVM — comparison table (exam favourite):**
+
+| Aspect | JDK | JRE | JVM |
+|---|---|---|---|
+| Full form | Java Development Kit | Java Runtime Environment | Java Virtual Machine |
+| Purpose | Develop **and** run programs | Provide a runtime environment | Execute bytecode |
+| Used by | Developers | End users | Runs inside JRE |
+| Contains | Dev tools + JRE | JVM + class libraries | Class loader, memory areas, execution engine |
+| Has compiler (`javac`)? | Yes | No | No (only JIT to native code) |
+| Platform dependent? | Yes (separate build per OS) | Yes | Yes — the JVM is platform **dependent**, bytecode is platform **independent** |
+
+- Trap: **Java (bytecode) is platform independent, but the JVM itself is platform dependent.**
+- Modern Java (11+) ships the runtime inside the JDK; a separate JRE download is no longer common (GfG).
+
+### JVM architecture (how the JVM works)
+
+```mermaid
+flowchart TD
+    A["Java source (.java)"] -->|"javac"| B["Bytecode (.class)"]
+    B --> C["Class Loader Subsystem"]
+    C --> D["Runtime Data Areas"]
+    D --> E["Execution Engine"]
+    E --> F["Interpreter"]
+    E --> G["JIT Compiler"]
+    E --> H["Garbage Collector"]
+    E --> I["JNI - Java Native Interface"]
+    I --> J["Native Method Libraries (C/C++)"]
+```
+
+**1. Class Loader Subsystem** — three jobs:
+- **Loading:** finds the `.class` file and creates a `Class` object for it.
+- **Linking:**
+  - *Verification* — checks the bytecode is safe and follows JVM rules (the bytecode verifier).
+  - *Preparation* — allocates memory for static variables and gives them **default** values.
+  - *Resolution* — replaces symbolic references with direct memory references.
+- **Initialization:** assigns the real values to static variables and runs `static { }` blocks.
+- Class loader types: **Bootstrap** (core classes like `String`, prints `null` as its loader), **Extension/Platform**, and **System/Application** (your classpath).
+
+**2. Runtime data areas (JVM memory):**
+
+| Area | Stores | Shared? |
+|---|---|---|
+| Method Area | Class-level data: class name, parent, methods, static variables | Shared by all threads |
+| Heap | All **objects** and arrays | Shared by all threads |
+| Stack | One stack per thread; each method call = one **stack frame** (local variables, partial results) | Per thread |
+| PC Register | Address of the instruction now executing | Per thread |
+| Native Method Stack | Frames for native (C/C++) methods | Per thread |
+
+**3. Execution Engine:**
+- **Interpreter** — reads bytecode one instruction at a time. Slow when the same method is called again and again.
+- **JIT (Just-In-Time) compiler** — compiles frequently used ("hot") bytecode into native machine code, so repeated calls run fast.
+- **Garbage Collector** — destroys unreferenced objects automatically.
+
+**4. JNI** lets Java call native C/C++ code; **5. Native Method Libraries** hold that native code.
+
+**Advantages of the JVM (GfG):** platform independence, automatic memory management, JIT speed, security through bytecode verification, multithreading support, consistent runtime everywhere.
 
 ### Key language rules often tested
 
@@ -73,6 +158,91 @@ Interfaces           : are IMPLEMENTED by a class (not extended); a class
                      may implement any NUMBER of interfaces
 ```
 
+**Default values of instance/static fields:**
+
+| Type | Default |
+|---|---|
+| `byte`, `short`, `int`, `long` | `0` |
+| `float`, `double` | `0.0` |
+| `char` | `'\u0000'` |
+| `boolean` | `false` |
+| Any object (String, arrays…) | `null` |
+
+**Inheritance keywords:** a class **extends** one class (the parent is called the **superclass**, the child the **subclass**); `super(...)` calls the superclass constructor and must be the first line of the child constructor. Java has **no multiple inheritance of classes**; multiple inheritance is achieved with **interfaces**.
+
+**Static members and the `static` keyword:**
+```java
+class Counter {
+    static int count = 0;          // one copy shared by ALL objects
+    int id;                        // one copy per object
+    Counter() { count++; id = count; }
+    static void show() {           // static method: no object needed
+        System.out.println("Objects made: " + count);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        new Counter(); new Counter(); new Counter();
+        Counter.show();            // syntax: ClassName.methodName()
+    }
+}
+// Output: Objects made: 3
+```
+- A static method **cannot** use `this` or directly access instance variables.
+- To store data that matters for the whole life of an object, use an **instance variable** (field).
+
+### Wrapper classes, autoboxing and unboxing
+
+| Primitive | Wrapper |
+|---|---|
+| boolean | Boolean |
+| byte | Byte |
+| char | Character |
+| short | Short |
+| int | Integer |
+| long | Long |
+| float | Float |
+| double | Double |
+
+- **Autoboxing:** primitive → wrapper object automatically (`Integer x = 10;`).
+- **Unboxing:** wrapper → primitive automatically (`int y = x;`).
+- Needed because collections like `ArrayList<Integer>` can hold only objects: `al.add(24)` autoboxes 24.
+
+### `==` vs `equals()` (String comparison)
+
+| Feature | `==` | `equals()` |
+|---|---|---|
+| Compares | Primitive values, or object **references** (memory address) | Object **contents** |
+| Works with | Primitives and objects | Objects only |
+| Can be overridden? | No | Yes (String, Integer override it) |
+
+```java
+String s1 = new String("GEEKS");
+String s2 = new String("GEEKS");
+System.out.println(s1 == s2);       // false (two different objects)
+System.out.println(s1.equals(s2));  // true  (same characters)
+```
+- So, to check whether two String objects `str1` and `str2` hold the same text, use **`str1.equals(str2)`**.
+
+### Operators and output-tracing tricks
+
+| Expression | Output | Why |
+|---|---|---|
+| `System.out.print('D' + 'E' + 'F');` | `207` | `char + char` is **int** addition: 68 + 69 + 70 = 207 |
+| `System.out.print("" + 'D' + 'E');` | `DE` | Starts with a String, so `+` means concatenation |
+| `System.out.println(1 + 2 + "3");` | `33` | Left to right: 1+2=3, then "3"+"3" |
+| `System.out.println("1" + 2 + 3);` | `123` | String first, so all concatenation |
+| `int C=10; System.out.println(C--);` | `10` | Post-decrement prints old value, then C becomes 9 |
+| `System.out.println(--C);` (C=10) | `9` | Pre-decrement changes first |
+| `Math.floor(-7.4)` | `-8.0` | floor = largest value **≤** x (goes toward −∞) |
+| `Math.ceil(-7.4)` | `-7.0` | ceil = smallest value **≥** x |
+| `Math.round(-7.5)` | `-7` | round = floor(x + 0.5) |
+| `5 / 2` and `5 % 2` | `2` and `1` | Integer division drops the fraction |
+
+- The value closest to a double `d` while **not greater** than `d` is `Math.floor(d)`.
+- `&&` is **logical AND with short-circuit** (right side skipped if left is false); `&` is **bitwise AND** (and non-short-circuit logical AND on booleans). `class` is a keyword that declares a class.
+- `>>>` (unsigned right shift) **is** a Java operator; `sizeof`, `<<<` and `->` as pointer access are **not** (Java has no `sizeof`).
+
 ### Worked example — output tracing
 
 Output-tracing questions are common: read the code carefully, and track each variable's value line by line.
@@ -89,6 +259,26 @@ public class Main {
 ```
 - If `Test t;` had been written WITHOUT `new Test()`, the code would not even **compile** — Java refuses to let you read an object reference that was never assigned.
 
+**Tracing method — use a value table:**
+```java
+int x = 5, y = 10;
+for (int i = 0; i < 3; i++) {
+    x = x + i;
+    y = y - x;
+}
+System.out.println(x + " " + y);
+```
+| i | x after | y after |
+|---|---|---|
+| start | 5 | 10 |
+| 0 | 5 | 5 |
+| 1 | 6 | -1 |
+| 2 | 8 | -9 |
+
+Output: `8 -9`. Writing a table like this is the safest way to answer "trace the values before and after each method call" questions.
+
+**Pass-by-value trap:** Java always passes **a copy** of the argument. Changing a primitive parameter inside a method does not change the caller's variable; changing an object's field through a reference copy **does** show outside.
+
 ### Recursion
 
 A method that calls **itself**, with a **base case** to stop it, is used for problems that break down into smaller versions of themselves (factorial, Fibonacci, tree traversal).
@@ -99,6 +289,34 @@ static int fib(int n) {
 }
 ```
 - Every recursive call pushes a new frame onto the **call stack**; too many calls without reaching the base case cause a `StackOverflowError`.
+- So the data structure used to manage recursion is the **stack**.
+
+Full program for "print the Fibonacci series using a recursive function":
+```java
+public class Fibo {
+    static int fib(int n) {
+        if (n <= 1) return n;
+        return fib(n - 1) + fib(n - 2);
+    }
+    public static void main(String[] args) {
+        for (int i = 0; i < 10; i++)
+            System.out.print(fib(i) + " ");
+    }
+}
+// Output: 0 1 1 2 3 5 8 13 21 34
+```
+
+### Garbage collection and finalization
+
+- An object becomes **eligible** for garbage collection when no live reference points to it. Four ways (GfG):
+  1. Nullifying the reference: `obj = null;`
+  2. Re-assigning the reference: `obj = new Object();`
+  3. Object created inside a method — eligible after the method returns.
+  4. **Island of isolation** — objects refer only to each other but nothing reachable refers to them.
+- You can only **request** GC: `System.gc();` or `Runtime.getRuntime().gc();` — the JVM decides when it really runs.
+- `finalize()` — legacy `Object` method called (maybe) before an object is reclaimed; deprecated since Java 9; no guarantee it runs.
+- `System.runFinalization()` / `Runtime.getRuntime().runFinalization()` — **requests the JVM to run the `finalize()` methods of objects that are already waiting for finalization** (not from GfG).
+- "Where is GC most likely invoked?" — when the program creates many objects and the heap gets low, i.e. right after objects become unreachable (e.g. after setting references to `null` / leaving a block or method).
 
 ### Threads, exceptions and packages, in brief
 
@@ -109,17 +327,118 @@ Thread class   : implements Runnable; start() launches a NEW thread
 Packages        : map directly onto DIRECTORY structure on disk, so renaming
                  a package means renaming its folder too
 ```
+- A class implementing `java.lang.Runnable` must define **`public void run()`**.
+- Real `Thread` methods: `start()`, `run()`, `sleep()`, `join()`, `yield()`, `isAlive()`, `setPriority()`, `getName()`, `interrupt()`. Methods like `wait()`, `notify()` belong to **`Object`**, not `Thread`; anything like `end()` or `terminate()` is not a Thread method.
+- Packages: declared with `package` as the **first statement**; imported with `import`; `java.lang` is imported automatically; packages avoid name clashes and support access control.
 
-```mermaid
-flowchart LR
-    S[Java source .java] -->|javac| B[Bytecode .class]
-    B -->|any JVM| R1[Runs on Windows]
-    B -->|any JVM| R2[Runs on Linux]
-    B -->|any JVM| R3[Runs on macOS]
+### Java keywords and JSP elements
+
+- Real keywords: `abstract, boolean, break, byte, case, catch, char, class, const*, continue, default, do, double, else, enum, extends, final, finally, float, for, goto*, if, implements, import, instanceof, int, interface, long, native, new, package, private, protected, public, return, short, static, strictfp, super, switch, synchronized, this, throw, throws, transient, try, void, volatile, while` (*reserved but unused).
+- **Not** keywords: `true, false, null` (literals), `sizeof`, `delete`, `friend`, `virtual`, `String`, `main`, `then`.
+- **JSP page can contain:** directives `<%@ %>`, declarations `<%! %>`, scriptlets `<% %>`, expressions `<%= %>`, comments `<%-- --%>`, HTML and JSP actions (not from GfG).
+
+### Common written programs (short solutions)
+
+**Method returning a value + electric bill (BPDB):**
+```java
+static double bill(int unit) {
+    double amt;
+    if (unit <= 100)       amt = unit * 4.0;
+    else if (unit <= 200)  amt = 100 * 4.0 + (unit - 100) * 5.50;
+    else                   amt = 100 * 4.0 + 100 * 5.50 + (unit - 200) * 6.00;
+    return amt;            // returns a value to the caller
+}
+// bill(250) = 400 + 550 + 300 = 1250.0
 ```
-Compiling once to bytecode and letting each platform's own JVM run it is exactly what makes Java "write once, run anywhere."
 
-*Source (GfG): Differences Between JDK, JRE and JVM, How JVM Works – JVM Architecture — https://www.geeksforgeeks.org/java/differences-jdk-jre-jvm/, https://www.geeksforgeeks.org/jvm-works-jvm-architecture/*
+**Count vowels and consonants:**
+```java
+String s = "Govt Job".toLowerCase();
+int v = 0, c = 0;
+for (char ch : s.toCharArray()) {
+    if (ch >= 'a' && ch <= 'z') {
+        if ("aeiou".indexOf(ch) >= 0) v++; else c++;
+    }
+}
+System.out.println("Vowels=" + v + " Consonants=" + c);  // Vowels=2 Consonants=5
+```
+
+**String to camel case:**
+```java
+String[] w = "hello world java".split(" ");
+StringBuilder sb = new StringBuilder(w[0].toLowerCase());
+for (int i = 1; i < w.length; i++)
+    sb.append(Character.toUpperCase(w[i].charAt(0))).append(w[i].substring(1).toLowerCase());
+System.out.println(sb);   // helloWorldJava
+```
+
+**Series 1 + 2 + 4 + 7 + 11 + 16 + … (difference grows by 1):**
+```java
+int term = 1, sum = 0;
+for (int i = 0; i < n; i++) { sum += term; term += i + 1; }
+```
+
+**2D array printing:**
+```java
+int[][] a = {{1,2,3},{4,5,6}};
+for (int i = 0; i < a.length; i++) {
+    for (int j = 0; j < a[i].length; j++) System.out.print(a[i][j] + " ");
+    System.out.println();
+}
+```
+
+### while vs do-while
+
+| while | do-while |
+|---|---|
+| Entry-controlled: condition checked **first** | Exit-controlled: condition checked **after** the body |
+| Body may run **0** times | Body runs **at least once** |
+| `while (c) { ... }` | `do { ... } while (c);` (semicolon needed) |
+
+### Common exam traps & quick MCQ facts
+
+- Java source is compiled into **bytecode** (`.class`); bytecode is "Java's machine code" for the JVM.
+- JVM = **Java Virtual Machine**; it is an interpreter + JIT compiler, platform **dependent**.
+- Compile, debug and run need the **JDK**.
+- `new` is the operator that creates an object; valid declaration: `Box obj = new Box();`
+- `extends` inherits a class; `implements` uses an interface; inherited class = **superclass**.
+- Multiple inheritance in Java → through **interfaces**.
+- `super` calls the superclass constructor.
+- `Thread` implements **Runnable**; Runnable needs **`run()`**.
+- Recursion is managed by the **stack**.
+- `'D'+'E'+'F'` → **207**; `Math.floor(-7.4)` → **-8.0**; `C--` with C=10 prints **10**.
+- Compare String contents with **`equals()`**, not `==`.
+- Converting primitive to wrapper = **boxing** (autoboxing when automatic).
+- A constructor has **no return type** (not even void) and has the class's name; it can be overloaded but not inherited.
+- An abstract class **can** have constructors and concrete methods; it cannot be instantiated.
+- Java has no pointers, no operator overloading, no multiple class inheritance, no `goto` use.
+- A collection of objects sharing common structure and behaviour = a **class**.
+
+### How to answer the previous questions
+
+- **Abstract class vs interface statements:** abstract class — can have constructors, fields, concrete methods, single inheritance; interface — implemented, many allowed, methods abstract by default (default/static since Java 8).
+- **"Class", "&&", "&" meaning:** class = blueprint keyword; `&&` = short-circuit logical AND; `&` = bitwise AND.
+- **Java's machine code / source compiled into:** bytecode.
+- **Variable for data important throughout object life:** instance variable.
+- **Collection of objects with common structure/behaviour:** class.
+- **Find max of array bug:** usually the max is initialised to `0` (fails for all-negative arrays) — initialise `max = arr[0]`.
+- **Output-tracing MCQs/written:** build a value table line by line; watch char arithmetic, pre/post increment, integer division, String concatenation order, default values.
+- **Inbuilt classes:** classes of the standard library like `String`, `Math`, `System`, `Object`, `Integer`, `Scanner`.
+- **Static method call syntax:** `ClassName.methodName(args);` — write a program like `Counter` above to explain static variable and static method.
+- **runFinalize / runFinalization:** requests the JVM to run pending `finalize()` methods.
+- **Thread not-a-method / Runnable method:** see the Thread list; Runnable → `run()`.
+- **Wrapper conversion:** boxing/autoboxing.
+- **Constructor wrong statement:** "a constructor has a return type" or "can be inherited/static/abstract" is wrong.
+- **Inheritance / packages / multiple inheritance:** extends, superclass, interfaces; package = folder, first statement.
+- **JSP usable elements:** directives, declarations, scriptlets, expressions.
+- **Not an operator / keyword lists:** pick the C/C++-only words (`sizeof`, `delete`, `friend`).
+- **Math.floor / closest not greater:** `Math.floor(d)`.
+- **JDK vs JRE vs JVM; platform independence; JVM architecture:** use the table and the class loader → memory areas → execution engine diagram above.
+- **GC most likely invoked:** after objects become unreachable and memory runs low; `System.gc()` is only a request.
+- **Programs (return value, bill, vowels, camel case, 2D array, series, Fibonacci, C# program):** use the snippets above; a C# program looks the same — `class P { static void Main() { System.Console.WriteLine("Hi"); } }`.
+- **while vs do-while:** entry vs exit controlled table.
+
+*Source (GfG): Differences Between JDK, JRE and JVM, How JVM Works – JVM Architecture — https://www.geeksforgeeks.org/java/differences-jdk-jre-jvm/, https://www.geeksforgeeks.org/jvm-works-jvm-architecture/, https://www.geeksforgeeks.org/java/how-jvm-works-jvm-architecture/, https://www.geeksforgeeks.org/java/difference-equals-method-java/, https://www.geeksforgeeks.org/java/autoboxing-unboxing-java/, https://www.geeksforgeeks.org/java/garbage-collection-java/*
 
 **Previous MCQ questions:**
 - **Which of the following statements about abstract classes and interfaces in Java is correct?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 7 (ET: BIBM)]*
@@ -205,6 +524,20 @@ Compiling once to bytecode and letting each platform's own JVM run it is exactly
 
 **Polymorphism** means "many forms" — the same method name behaves differently depending on the object it acts on, or the arguments it is given. It comes in two kinds, based on **when** the decision is made.
 
+- **Simple idea:** one name, many behaviours. GfG's example: a person is a *father* at home, an *employee* at the office and a *customer* in a shop — same person, different role depending on the situation.
+- **Exam wording to recognise:** "same message sent to objects of different classes, each responds in its own way", "same operation carried out differently depending on the object", "a routine uses variables of different types at different times", "a function having more than one distinct meaning" — all of these = **polymorphism**.
+- Polymorphism is one of the **four pillars** of OOP (with encapsulation, inheritance, abstraction).
+
+```mermaid
+flowchart TD
+    P["Polymorphism"] --> C["Compile-time / static / early binding"]
+    P --> R["Run-time / dynamic / late binding"]
+    C --> C1["Method (function) overloading"]
+    C --> C2["Operator overloading (C++)"]
+    R --> R1["Method overriding"]
+    R --> R2["Virtual functions (C++)"]
+```
+
 ### Compile-time (static) polymorphism — Overloading
 
 Several methods in the **same class** share a name but have **different parameter lists** (different number, type, or order). The **compiler** picks the right version by matching the arguments.
@@ -219,6 +552,36 @@ c.add(5.5, 3.2);    // 8.7 -> double version
 ```
 - Return type **alone** cannot distinguish two overloads — the compiler has no way to choose, since the return value might just be discarded.
 
+**Three legal ways to overload (GfG):**
+
+| Way | Example |
+|---|---|
+| Different **number** of parameters | `show(int a)` and `show(int a, int b)` |
+| Different **type** of parameters | `Multiply(int, int)` and `Multiply(double, double)` |
+| Different **order** of parameter types | `f(int, String)` and `f(String, int)` |
+
+**Full GfG example with output:**
+```java
+class Helper {
+    static int    Multiply(int a, int b)       { return a * b; }
+    static double Multiply(double a, double b) { return a * b; }
+}
+class Geeks {
+    public static void main(String[] args) {
+        System.out.println(Helper.Multiply(2, 4));      // 8
+        System.out.println(Helper.Multiply(5.5, 6.3));  // 34.65
+    }
+}
+```
+- Line-by-line: `Multiply(2, 4)` — both arguments are `int`, so the compiler binds to the int version. `Multiply(5.5, 6.3)` — both are `double`, so the double version is chosen. The choice is fixed **before** the program runs.
+- **Function overloading in C++** works the same way:
+```cpp
+int    area(int s)            { return s * s; }        // square
+int    area(int l, int b)     { return l * b; }        // rectangle
+double area(double r)         { return 3.14 * r * r; } // circle
+// area(4) -> 16, area(4, 5) -> 20, area(1.0) -> 3.14
+```
+
 ### Runtime (dynamic) polymorphism — Overriding
 
 A **subclass** supplies its own version of a method it inherited, with the **exact same signature**. The **JVM** decides which version to run, based on the object's *actual* type — not the reference's declared type.
@@ -230,6 +593,44 @@ Animal a = new Dog();
 a.sound();          // "Bhow" - decided at RUNTIME by the real object
 ```
 - This is called **dynamic method dispatch**. It requires **inheritance**; overloading does not.
+- The most common use of polymorphism is exactly this: **a parent-class reference refers to a child-class object** (`Animal a = new Dog();`). This is also called **upcasting**.
+
+**Complete program demonstrating overriding (GfG):**
+```java
+class Parent {
+    void Print() { System.out.println("parent class"); }
+}
+class Subclass1 extends Parent {
+    void Print() { System.out.println("subclass1"); }
+}
+class Subclass2 extends Parent {
+    void Print() { System.out.println("subclass2"); }
+}
+class Geeks {
+    public static void main(String[] args) {
+        Parent a;              // one reference of parent type
+        a = new Subclass1();
+        a.Print();             // subclass1
+        a = new Subclass2();
+        a.Print();             // subclass2
+    }
+}
+```
+Output:
+```
+subclass1
+subclass2
+```
+- The same line `a.Print()` produced two different outputs — that is polymorphism.
+
+**Rules of overriding (Java):**
+1. Same method name and **same parameter list**.
+2. Return type same, or a **subtype** (covariant return).
+3. Access cannot be **more restrictive** (a `public` method cannot be overridden as `protected`).
+4. `final`, `static` and `private` methods **cannot** be overridden.
+5. Constructors are **not** inherited, so they cannot be overridden.
+6. Use `super.method()` to call the parent's version from inside the override.
+7. The `@Override` annotation is optional but makes the compiler check the signature.
 
 ### Comparison
 
@@ -245,6 +646,32 @@ a.sound();          // "Bhow" - decided at RUNTIME by the real object
 | Purpose | Convenience — one name, related work | Specialisation — change inherited behaviour |
 
 - Memory aid: **overloading changes the parameters; overriding changes the body.**
+
+**Compile-time vs runtime polymorphism (GfG table):**
+
+| Feature | Compile-time | Runtime |
+|---|---|---|
+| Also called | Static polymorphism | Dynamic polymorphism |
+| Achieved by | Method / operator overloading | Method overriding (virtual functions) |
+| Method selected at | Compile time | Run time |
+| Inheritance required | No | Yes |
+| Speed | Faster (decided early) | Slightly slower (lookup at run time) |
+| Flexibility | Less | More |
+| Example | `add(int,int)` and `add(double,double)` | `Dog.sound()` overriding `Animal.sound()` |
+
+### Static binding vs dynamic binding
+
+- **Binding** = linking a method call to the method body.
+- **Static (early) binding:** done by the compiler. Used for overloaded, `static`, `private` and `final` methods (and non-virtual C++ functions). Faster.
+- **Dynamic (late) binding:** done at run time by looking at the real object. Used for overridden methods (Java) and `virtual` functions (C++).
+
+```java
+class A { static void s() { System.out.println("A.s"); }  void d() { System.out.println("A.d"); } }
+class B extends A { static void s() { System.out.println("B.s"); } void d() { System.out.println("B.d"); } }
+A obj = new B();
+obj.s();   // A.s  -> static method: static binding, reference type decides
+obj.d();   // B.d  -> instance method: dynamic binding, object type decides
+```
 
 ### Overload vs override vs hide (static methods)
 
@@ -300,9 +727,67 @@ Shape* p = new Circle();
 p->draw();     // "Circle" - only because draw() is virtual
 ```
 
+**Full GfG example:**
+```cpp
+#include <iostream>
+using namespace std;
+class Animal {
+public:
+    virtual void sound() { cout << "Animal makes a sound" << endl; }
+};
+class Dog : public Animal {
+public:
+    void sound() override { cout << "Dog barks" << endl; }
+};
+int main() {
+    Animal* a = new Dog();
+    a->sound();      // Output: Dog barks
+    delete a;
+    return 0;
+}
+```
+- If `virtual` is removed, the output becomes `Animal makes a sound` (early binding on the pointer type).
+
+**How it works — vtable and vptr (GfG):**
+1. For every class that has virtual functions, the compiler builds a **vtable** — a table of addresses of that class's virtual functions.
+2. Every object of such a class carries a hidden pointer, the **vptr**, pointing to its class's vtable.
+3. On `a->sound()`, the program follows `a`'s vptr → finds the vtable of `Dog` → calls `Dog::sound`.
+
+**Rules for virtual functions (GfG):**
+- Declared in the base class with `virtual`; overridden in the derived class with the same prototype.
+- Called through a **base pointer or reference** to get run-time behaviour.
+- **Cannot be static**; can be a friend of another class.
+- **Destructors can be virtual** (and should be in a base class); **constructors can never be virtual**.
+- **Pure virtual function:** `virtual void display() = 0;` — makes the class **abstract** (no objects can be created; number of instances of an abstract class = **0**). A derived class must override every pure virtual function to become concrete.
+- Cost: slightly slower call and extra memory for the vptr.
+
 ### Operator overloading (C++ only)
 
 An existing operator is given a new meaning for a user-defined type — another form of compile-time polymorphism. Java has no user-defined operator overloading (only `+` for String concatenation is built in).
+
+Syntax: `return_type operator symbol (parameters) { ... }`
+```cpp
+class Number {
+    int value;
+public:
+    Number(int v) : value(v) {}
+    Number operator+(const Number& n) { return Number(value + n.value); }
+    void display() { cout << value; }
+};
+int main() {
+    Number n1(5), n2(10);
+    Number n3 = n1 + n2;   // calls n1.operator+(n2)
+    n3.display();          // Output: 15
+}
+```
+
+| Can be overloaded | Cannot be overloaded |
+|---|---|
+| `+ - * / %`, `== != < > <= >=`, `&& \|\| !`, `& \| ^ ~ << >>`, `= += -=`, `++ --`, `[] () -> ->*`, `new delete` | `::` (scope resolution), `.` (member access), `.*` (pointer-to-member), `?:` (ternary), `sizeof`, `typeid` |
+
+- **Must be member functions (cannot be global):** `=` (assignment), `[]` (subscript), `()` (function call), `->` (member access through pointer).
+- **Preferred as global (friend) functions:** `<<` and `>>` for streams, because the left operand is `ostream`/`istream`, not your class. The function that overloads `>>` is `operator>>()`, e.g. `friend istream& operator>>(istream& in, Point& p);`.
+- Rules: at least one operand must be user-defined; you cannot invent new operators; you cannot change precedence, associativity or the number of operands.
 
 ### Why runtime polymorphism matters most
 
@@ -310,14 +795,55 @@ It lets code written *today* work correctly with subclasses written *tomorrow* �
 
 ```mermaid
 flowchart LR
-    P[Polymorphism] --> C[Compile-time]
-    P --> R[Runtime]
-    C --> O1[Overloading - compiler decides]
-    R --> O2[Overriding - JVM decides, needs inheritance]
+    P["Polymorphism"] --> C["Compile-time"]
+    P --> R["Runtime"]
+    C --> O1["Overloading - compiler decides"]
+    R --> O2["Overriding - JVM decides, needs inheritance"]
 ```
 The compiler resolves overloading purely from what it sees in the source code; overriding is only resolved once the program is actually running and the real object is known.
 
-*Source (GfG): Overloading vs Overriding in Java, Polymorphism in Java, Can we Overload or Override static methods in java?, Method Hiding in Java — https://www.geeksforgeeks.org/java/difference-between-method-overloading-and-method-overriding-in-java/, https://www.geeksforgeeks.org/java/polymorphism-in-java/, https://www.geeksforgeeks.org/java/can-we-overload-or-override-static-methods-in-java/, https://www.geeksforgeeks.org/java/method-hiding-in-java/. The m1–m4 classification table is my own working (not from GfG).*
+### Advantages and disadvantages (GfG)
+
+| Advantages | Disadvantages |
+|---|---|
+| Flexible, reusable code | Code can be harder to understand |
+| Better readability (one name for related work) | Debugging run-time polymorphism is harder |
+| Easy to add new classes without changing old code | Needs more classes and methods |
+| Supports abstraction and loose coupling | Small run-time overhead for dynamic dispatch |
+
+### Common exam traps & quick MCQ facts
+
+- Polymorphism = "many forms"; Greek *poly* (many) + *morph* (form).
+- Overloading = compile-time = static = early binding; overriding = runtime = dynamic = late binding.
+- Return type alone **cannot** overload a method.
+- Static methods are **hidden**, not overridden; `final` and `private` methods cannot be overridden.
+- Parent reference → child object is the most common use of polymorphism.
+- Operators that **cannot** be overloaded: `::`, `.`, `.*`, `?:`, `sizeof`, `typeid`.
+- Must be member: `=`, `[]`, `()`, `->`. Prefer global/friend: `<<`, `>>`.
+- Destructor of class `Vehicle` is **`~Vehicle()`** — no return type, no parameters, cannot be overloaded.
+- An abstract class can have **0** instances (only references/pointers).
+- Constructors cannot be virtual; destructors can.
+- Overloaded functions = **functions with the same name but different parameter lists** (resolved at compile time).
+- Java does **not** support user-defined operator overloading.
+
+### How to answer the previous questions
+
+- **Define polymorphism / explain with example:** "many forms"; give overloading (`add`) and overriding (`Animal`/`Dog`) examples; mention both types.
+- **Types of polymorphism / compile-time vs runtime:** draw the mermaid tree and copy the GfG comparison table.
+- **Overloading vs overriding (difference):** use the 8-row comparison table + memory aid.
+- **Java program demonstrating overriding:** use the `Parent`/`Subclass1`/`Subclass2` program with output.
+- **Function overloading with example (C++ or Java):** `area()` or `Multiply()` example.
+- **Operator overloading with example:** `Number operator+` example, plus the "cannot overload" list.
+- **Virtual function with example:** Animal/Dog C++ code + vtable/vptr explanation + effect of removing `virtual`.
+- **Static vs dynamic binding:** the binding section and `obj.s()` / `obj.d()` example.
+- **MCQ "same message, different response" / "routine uses different types" / "more than one meaning":** polymorphism.
+- **Operator MCQs:** use the can/cannot and member/global lists.
+- **Destructor of Vehicle:** `~Vehicle()`.
+- **Instances of abstract class:** zero.
+- **Same name, different parameters in same class:** method overloading.
+- **"Consider the following code" (overriding/hiding trace):** first classify each method with the overload/override/hide rules, then decide output by object type (override) or reference type (hide/static).
+
+*Source (GfG): Overloading vs Overriding in Java, Polymorphism in Java, Can we Overload or Override static methods in java?, Method Hiding in Java — https://www.geeksforgeeks.org/java/difference-between-method-overloading-and-method-overriding-in-java/, https://www.geeksforgeeks.org/java/polymorphism-in-java/, https://www.geeksforgeeks.org/java/can-we-overload-or-override-static-methods-in-java/, https://www.geeksforgeeks.org/java/method-hiding-in-java/, https://www.geeksforgeeks.org/cpp/operator-overloading-cpp/, https://www.geeksforgeeks.org/cpp/virtual-function-cpp/. The m1–m4 classification table is my own working (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the following operators should be preferred to overload as a global function rather than a member method?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxii (ET: DU)]*
@@ -368,6 +894,37 @@ The compiler resolves overloading purely from what it sees in the source code; o
 
 **Object-Oriented Programming (OOP)** organises a program around **objects** — bundles of data (attributes) and the methods that act on that data — instead of around separate functions and logic. A **class** is the blueprint; an **object** is an instance made from it.
 
+- **Simple idea:** model the program like the real world. A bank system has `Account`, `Customer`, `Loan` objects; each object knows its own data and can do its own jobs.
+- **Why it exists:** procedural programs with many global variables and functions become hard to change as they grow. OOP groups related data and code, hides details, and lets you reuse code — so big programs stay manageable.
+- **Analogy:** a *class* is the architect's house plan; each *object* is a real house built from that plan. Many houses, one plan.
+
+### Class and object — the two basic building blocks
+
+| Term | Meaning | Example |
+|---|---|---|
+| **Class** | Blueprint/template that defines data (fields) and behaviour (methods). Takes no object memory until objects are made. | `class Car { String color; void drive(){} }` |
+| **Object** | Real instance of a class, created at run time, occupies memory. | `Car c = new Car();` |
+| **State** | Values of an object's fields | `c.color = "red"` |
+| **Behaviour** | What the object can do (methods) | `c.drive()` |
+| **Identity** | A unique address/reference that separates it from other objects | two red cars are still two objects |
+
+```java
+class Student {
+    String name;                       // attribute (state)
+    void study() {                     // method (behaviour)
+        System.out.println(name + " is studying");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Student s = new Student();     // object created
+        s.name = "Rahim";
+        s.study();                     // Output: Rahim is studying
+    }
+}
+```
+- A **property (field)** is accessed from an **object** using the dot operator (`s.name`) — or from inside the class's own methods — subject to its access modifier.
+
 ### The four pillars
 
 ```
@@ -378,6 +935,83 @@ The compiler resolves overloading purely from what it sees in the source code; o
 4. Polymorphism    : one method name, many forms/behaviours
 ```
 Some sources add **message passing** (objects communicate by calling each other's methods) and **dynamic binding** (the method to run is chosen at run time).
+
+**Each pillar with a tiny example:**
+
+**1. Encapsulation — data hiding (GfG):** wrap data + methods in one unit and block direct access to the data; outside code uses getters/setters.
+```java
+class Employee {
+    private double salary;                       // hidden
+    public void setSalary(double s) {
+        if (s >= 0) salary = s;                  // validation
+    }
+    public double getSalary() { return salary; }
+}
+```
+- Encapsulation ensures **data hiding / data security** — the object's data cannot be corrupted from outside.
+
+**2. Abstraction — hide the "how", show the "what":**
+```java
+abstract class Shape {
+    abstract double area();                      // WHAT, not HOW
+}
+class Circle extends Shape {
+    double r = 2;
+    double area() { return 3.14 * r * r; }       // HOW
+}
+```
+- Achieved through **abstract classes** (partial, 0–100%) and **interfaces** (full abstraction). Analogy: you press the car's brake without knowing the hydraulics.
+
+**3. Inheritance — reuse with "is-a":**
+```java
+class Animal { void sound() { System.out.println("Animal makes a sound"); } }
+class Dog extends Animal { void bark() { System.out.println("Dog barks"); } }
+// Dog d = new Dog(); d.sound(); d.bark();
+// Output: Animal makes a sound
+//         Dog barks
+```
+- Types: single, multilevel, hierarchical, multiple (via interfaces in Java), hybrid.
+
+**4. Polymorphism — one interface, many forms:**
+```java
+Animal[] list = { new Dog(), new Cat() };
+for (Animal a : list) a.speak();   // Dog barks / Cat meows
+```
+- Compile-time (overloading) and run-time (overriding).
+
+**Other OOP features (often listed in "features of OOP" answers):**
+
+| Feature | Meaning |
+|---|---|
+| Class & Object | Blueprint and its instance |
+| Message passing | Objects talk by calling each other's methods (`order.pay()`) |
+| Dynamic binding | Code to run is decided at run time |
+| Constructor | Special method that initialises a new object (default, parameterised, copy, private) |
+| Association | Relationship between classes — **aggregation** (weak has-a, parts live independently) and **composition** (strong, part dies with whole) |
+| Reusability | Through inheritance and composition |
+
+```mermaid
+flowchart TD
+    OOP["Object-Oriented Programming"] --> E["Encapsulation"]
+    OOP --> A["Abstraction"]
+    OOP --> I["Inheritance"]
+    OOP --> P["Polymorphism"]
+    E --> E1["Data hiding: private + getters/setters"]
+    A --> A1["Abstract class, interface"]
+    I --> I1["extends, is-a, reuse"]
+    P --> P1["Overloading, overriding"]
+```
+These four pillars work together: encapsulation protects an object's data, abstraction simplifies what the user needs to know, inheritance shares behaviour, and polymorphism lets one interface serve many implementations.
+
+### Encapsulation vs Abstraction (frequently confused)
+
+| Point | Encapsulation | Abstraction |
+|---|---|---|
+| Focus | **How** data is protected | **What** is shown to the user |
+| Hides | Data (state) | Implementation complexity |
+| Achieved by | `private` fields + getters/setters, access modifiers | Abstract classes, interfaces |
+| Level | Implementation level | Design level |
+| Analogy | Medicine inside a capsule | Driving a car without knowing the engine |
 
 ### Why OOP over structured (procedural) programming
 
@@ -391,10 +1025,39 @@ Some sources add **message passing** (objects communicate by calling each other'
 | Suited to | Small/medium programs | Large, evolving systems |
 | Examples | C, Pascal, FORTRAN | Java, C++, C#, Python |
 
+**Extra rows from GfG's Procedural vs OOP table:**
+
+| Aspect | Procedural | Object-Oriented |
+|---|---|---|
+| Approach | **Top-down** | **Bottom-up** |
+| Access specifiers | None | `private`, `public`, `protected` |
+| Security | Less (no data hiding) | More (data hiding) |
+| Overloading | Not possible | Possible |
+| Inheritance | No | Yes |
+| Priority | Functions more important | Data more important |
+| Abstraction type | Procedure abstraction | Data abstraction |
+| Languages | FORTRAN, ALGOL, COBOL, BASIC, Pascal, C | Java, C++, C#, Python, PHP, Ruby, Swift, Scala |
+
 - `Data security` — data is private, reachable only through validating methods, unlike open global variables.
 - `Extensibility (open-closed principle)` — a new subclass can be added without touching existing code, unlike a `switch` statement that must be edited for every new case.
 - `Polymorphism removes long conditional chains` — `shape.area()` replaces `if (type==circle) ... else if (type==rect) ...`.
 - Structured programming is still better for small scripts, tight-memory embedded code, and pure numeric/signal-processing loops, where the overhead of objects is not worth paying.
+
+### Advantages and limitations of OOP (GfG)
+
+| Advantages | Limitations |
+|---|---|
+| **Modularity** — program split into independent classes | Learning curve (inheritance, polymorphism are hard at first) |
+| **Easy maintenance** — change in one class affects little else | Overhead for very simple programs |
+| **Reusability** — inheritance, composition | Class hierarchy design needs careful planning |
+| **Data security** — encapsulation | More memory used by many objects |
+| **Scalability** and faster development | Programs can be slower than tight procedural code |
+| **Easy testing** — test each class alone | |
+| **Real-world modelling** | |
+
+**How encapsulation and inheritance help (written-question angle):**
+- Encapsulation: protects data from invalid changes, lets you change the internal code without breaking users, makes classes easy to test, increases security.
+- Inheritance: code reuse (write once in parent), less duplication, easy extension (add a subclass), supports polymorphism, gives a natural hierarchy (`Vehicle → Car → SportsCar`).
 
 ### OOP languages
 
@@ -407,6 +1070,7 @@ Python  : object-oriented and dynamically typed; everything is an object
 Others  : C#, Ruby, Kotlin, Swift, PHP, Smalltalk (coined the term
           "object-oriented")
 ```
+- **Pure object-oriented languages** (everything is an object, no primitives): **Smalltalk**, Ruby, Eiffel (not from GfG). Java is *not 100% pure* because of primitive types (`int`, `char`) and static members.
 
 ### What is NOT a feature of OOP — a common exam trap
 
@@ -415,18 +1079,39 @@ Recursion            : a general programming TECHNIQUE, not an OOP pillar
 Exception handling    : a separate LANGUAGE FEATURE, not one of the 4 pillars
 Loops                 : basic control flow, present in every paradigm
 ```
+- Other usual "not an OOP feature" options: **top-down approach**, **procedures/functions as main unit**, **goto**, **pointers**, **structured programming**, **global data**.
 - **Composition** ("has-a", one class holding an object of another as a member) is a related but distinct idea from inheritance ("is-a"), and is what lets a programmer use one class's object inside another.
+- C++ method modifiers that exist: `virtual`, `static`, `const`, `inline`, `friend` (for non-members). Java-only words like **`abstract`**, `final` (as a method modifier before C++11), `synchronized` cannot be applied to a C++ method (not from GfG; verify option list).
 
-```mermaid
-flowchart TD
-    OOP[Object-Oriented Programming] --> E[Encapsulation]
-    OOP --> A[Abstraction]
-    OOP --> I[Inheritance]
-    OOP --> P[Polymorphism]
-```
-These four pillars work together: encapsulation protects an object's data, abstraction simplifies what the user needs to know, inheritance shares behaviour, and polymorphism lets one interface serve many implementations.
+### Common exam traps & quick MCQ facts
 
-*Source (GfG): Four Main Object Oriented Programming Concepts of Java, Introduction of Object Oriented Programming — https://www.geeksforgeeks.org/java/four-main-object-oriented-programming-concepts-of-java/, https://www.geeksforgeeks.org/dsa/introduction-of-object-oriented-programming/*
+- 4 pillars: **Encapsulation, Abstraction, Inheritance, Polymorphism** (A-PIE).
+- Encapsulation → ensures **data hiding / security**.
+- Using an object of one class inside another class → **composition** (has-a / containership).
+- A class is a **logical** entity (no memory for data); an object is a **physical** entity (occupies memory).
+- OOP is **bottom-up**; procedural is **top-down**.
+- Smalltalk is the classic **pure** OOP language; Alan Kay coined "object-oriented"; Simula 67 was the first OOP language (not from GfG).
+- C++ is **not** pure OOP (you can write a program without any class); Java is "almost pure".
+- Recursion, loops, goto, exception handling are **not** OOP pillars.
+- Abstraction via abstract class (partial) and interface (full).
+- Access modifiers (`private`, `protected`, `public`) exist in OOP, not in procedural C.
+- Objects communicate by **message passing** (calling methods).
+
+### How to answer the previous questions
+
+- **What is OOP / why needed / basic concepts (NTRCA, Senior Officer):** definition + analogy + 4 pillars (with one-line examples) + extra features table; for "why" use the advantages table.
+- **Principles / features / properties of OOP (many exams):** list class & object, encapsulation, abstraction, inheritance, polymorphism, message passing, dynamic binding — 1–2 lines each, code for each if marks allow (BPSC 5 marks).
+- **OOP vs structured/procedural (+2 examples each):** use both comparison tables; examples: C, Pascal vs Java, C++.
+- **Advantages of OOP over structured:** modularity, reuse, data security, extensibility, real-world modelling, easy maintenance.
+- **Encapsulation & inheritance advantages:** use the bullet block above.
+- **Abstraction and polymorphism with example:** `Shape`/`Circle` and `Dog`/`Cat` codes.
+- **Inheritance, polymorphism, encapsulation explained / with code:** copy the three pillar snippets.
+- **Name 3 OOP languages:** Java, C++, Python (also C#, Ruby).
+- **"Overloading vs overriding" part:** see the Polymorphism topic table.
+- **MCQ "not a property/feature of OOP":** choose recursion/loops/top-down/goto/procedure.
+- **MCQ "Encapsulation ensures":** data hiding/security. **"Object inside another class":** composition. **"Pure OOP language":** Smalltalk. **"Core property":** encapsulation/abstraction-based class & object model (pick the pillar in the options). **"Property accessed from":** through an object of the class (dot operator) / its member methods.
+
+*Source (GfG): Four Main Object Oriented Programming Concepts of Java, Introduction of Object Oriented Programming — https://www.geeksforgeeks.org/java/four-main-object-oriented-programming-concepts-of-java/, https://www.geeksforgeeks.org/dsa/introduction-of-object-oriented-programming/, https://www.geeksforgeeks.org/software-engineering/differences-between-procedural-and-object-oriented-programming/*
 
 **Previous MCQ questions:**
 - **Which of the following is not property of the Object Oriented Programming Concept?** *[NPCBL Executive Trainee (Software) 2023 compact it 38 (ET: N/A)]*
@@ -473,6 +1158,38 @@ class Animal { void eat() { ... } }
 class Dog extends Animal { void bark() { ... } }   // Dog IS-A Animal
 ```
 
+- **Simple idea:** a child gets the properties of its parents and can add its own. A `Car` *is a* `Vehicle`, so it gets wheels and an engine "for free" and adds air-conditioning.
+- **Why it exists:** write common code **once** in the parent; every child reuses it. Fix a bug in the parent and all children are fixed.
+
+### Key terminology
+
+| Term | Other names | Meaning |
+|---|---|---|
+| Superclass | Base class, parent class | Class whose members are inherited |
+| Subclass | **Derived class, child class, extended class** | Class that inherits |
+| `extends` (Java) | `:` (C++), `(Parent)` (Python) | Keyword/syntax for inheriting a class |
+| `implements` (Java) | — | Inheriting an interface |
+| `super` (Java) | `Base::` (C++), `super()` (Python) | Refers to the parent's members/constructor |
+
+- A **derived class inherits attributes from a base class** (also called superclass/parent).
+- Another name for **sub-class**: **derived class** (or child class).
+
+### Syntax in three languages
+
+```java
+// Java
+class Child extends Parent { }
+```
+```cpp
+// C++
+class Child : public Parent { };
+```
+```python
+# Python
+class Child(Parent):
+    pass
+```
+
 ### Types of inheritance
 
 ```
@@ -483,6 +1200,68 @@ class Dog extends Animal { void bark() { ... } }   // Dog IS-A Animal
 5. Hybrid        : any combination of the above     (4+ classes)
 ```
 - **Java and C# allow only single inheritance of classes** (`extends` accepts one class). Multiple inheritance is allowed only **of interfaces** (`implements` accepts many), which avoids the ambiguity below.
+- When one class serves as the base for **many** derived classes, the situation is **hierarchical inheritance**.
+- **Hybrid inheritance** combines two or more types; it needs at least **4 classes** in the classic diamond form (A, B, C, D) — there is no fixed upper limit; any number of classes (≥ 3 combining two kinds) can be used.
+
+**Each type with a GfG example and output:**
+
+**1. Single** — one child, one parent.
+```java
+class Vehicle { Vehicle() { System.out.println("This is a Vehicle"); } }
+class Car extends Vehicle { Car() { System.out.println("This Vehicle is Car"); } }
+// new Car();
+// Output:
+// This is a Vehicle
+// This Vehicle is Car
+```
+- Notice: the **parent constructor runs first** (Java inserts `super()` automatically).
+
+**2. Multilevel** — a chain: grandparent → parent → child.
+```java
+class Vehicle { Vehicle() { System.out.println("This is a Vehicle"); } }
+class FourWheeler extends Vehicle { FourWheeler() { System.out.println("4 Wheeler Vehicles"); } }
+class Car extends FourWheeler { Car() { System.out.println("This 4 Wheeler Vehicle is a Car"); } }
+// new Car();  -> This is a Vehicle / 4 Wheeler Vehicles / This 4 Wheeler Vehicle is a Car
+```
+
+**3. Hierarchical** — one parent, many children.
+```java
+class Car extends Vehicle { ... }
+class Bus extends Vehicle { ... }
+// new Car(); new Bus();
+// This is a Vehicle / This Vehicle is Car / This is a Vehicle / This Vehicle is Bus
+```
+
+**4. Multiple** — one child, many parents. Java: only through interfaces.
+```java
+interface LandVehicle  { default void landInfo()  { System.out.println("This is a LandVehicle"); } }
+interface WaterVehicle { default void waterInfo() { System.out.println("This is a WaterVehicle"); } }
+class AmphibiousVehicle implements LandVehicle, WaterVehicle { }
+// obj.waterInfo(); obj.landInfo();  -> This is a WaterVehicle / This is a LandVehicle
+```
+C++ allows it directly: `class AmphibiousVehicle : public LandVehicle, public WaterVehicle { };`
+
+**5. Hybrid** — mix, e.g. `Car` and `Bus` extend `Vehicle` (hierarchical) and `Bus` also implements `Fare` (multiple).
+
+```mermaid
+flowchart TD
+    A["Vehicle"] --> B["Car (single / hierarchical)"]
+    A --> C["Bus (hierarchical)"]
+    F["Fare (interface)"] --> C
+    B --> D["SportsCar (multilevel)"]
+```
+
+**Language support table:**
+
+| Type | Java (classes) | Java (interfaces) | C++ | Python | C# |
+|---|---|---|---|---|---|
+| Single | Yes | Yes | Yes | Yes | Yes |
+| Multilevel | Yes | Yes | Yes | Yes | Yes |
+| Hierarchical | Yes | Yes | Yes | Yes | Yes |
+| Multiple | **No** | Yes | Yes | Yes | No (interfaces only) |
+| Hybrid | Only with interfaces | Yes | Yes | Yes | Interfaces only |
+
+- So the answer to "which language does not support all (four/five) types of inheritance" is usually **Java** (or C#) — no multiple inheritance of classes.
 
 ### The diamond problem
 
@@ -504,6 +1283,21 @@ D obj;  obj.show();   // ERROR: ambiguous - which copy of A?
 - **C++ fix — virtual inheritance**: `class B : virtual public A { };` makes B and C **share one copy** of A, removing the ambiguity (at the cost of an extra pointer and a small speed penalty).
 - **Java's fix**: no multiple inheritance of classes at all, so the diamond cannot arise with classes. Java 8+ default methods in interfaces reintroduced a *mild* version, resolved explicitly: `B.super.show();`.
 
+**Fixed C++ version:**
+```cpp
+#include <iostream>
+using namespace std;
+class A { public: void show() { cout << "A::show" << endl; } };
+class B : virtual public A { };
+class C : virtual public A { };
+class D : public B, public C { };
+int main() {
+    D obj;
+    obj.show();          // Output: A::show   (only one shared A)
+}
+```
+- Another C++ fix without virtual inheritance: qualify the path — `obj.B::show();`.
+
 ### Access and inheritance
 
 ```
@@ -514,16 +1308,121 @@ Default C++ inheritance level (no keyword) : PRIVATE
 Default struct inheritance level : PUBLIC
 ```
 
-```mermaid
-flowchart TD
-    A[Base class A] --> B[Single: B extends A]
-    A --> C1[Hierarchical: C1, C2 both extend A]
-    A --> C2
-    B2[B] --> D[Multilevel: D extends B extends A]
-```
-Single inheritance is a straight line; hierarchical branches from one parent into several children; multilevel chains three or more generations — hybrid mixes these shapes together.
+**C++ modes of inheritance — what happens to base members (not from GfG):**
 
-*Source (GfG): Diamond Problem in Java, Why Java doesn't support Multiple Inheritance? — https://www.geeksforgeeks.org/java/diamond-problem-in-java/, https://www.geeksforgeeks.org/java/why-java-doesnt-support-multiple-inheritance/*
+| Base member is → | `public` inheritance | `protected` inheritance | `private` inheritance |
+|---|---|---|---|
+| public | public | protected | private |
+| protected | protected | protected | private |
+| private | not accessible | not accessible | not accessible |
+
+- `class D : B {}` → private inheritance (default for `class`); `struct D : B {}` → public inheritance.
+
+### Calling the parent's version (super / scope resolution)
+
+- **Java:** `super.method()` calls the overridden method of the parent; `super(args)` calls the parent constructor (must be the first statement).
+```java
+class Animal { void sound() { System.out.println("Animal makes a sound"); } }
+class Dog extends Animal {
+    void sound() {
+        super.sound();                     // parent version first
+        System.out.println("Dog barks");
+    }
+}
+// new Dog().sound();  -> Animal makes a sound / Dog barks
+```
+- **C++:** use the **scope resolution operator**: `Base::show();` inside the derived class, or `obj.Base::show();` outside.
+
+**What a subclass can do (GfG):** use inherited fields/methods directly, declare new fields and methods, override instance methods, hide static methods, and call the superclass constructor with `super`.
+
+### Worked written example — Account hierarchy (C++)
+
+```cpp
+#include <iostream>
+using namespace std;
+class Account {
+protected:
+    int accNo; double balance;
+public:
+    Account(int n, double b) : accNo(n), balance(b) {}
+    void deposit(double a) { balance += a; }
+    virtual void withdraw(double a) { if (a <= balance) balance -= a; }
+    void show() { cout << accNo << " : " << balance << endl; }
+};
+class SavingsAccount : public Account {
+    double rate;
+public:
+    SavingsAccount(int n, double b, double r) : Account(n, b), rate(r) {}
+    void addInterest() { balance += balance * rate / 100; }
+};
+class CurrentAccount : public Account {
+    double overdraft;
+public:
+    CurrentAccount(int n, double b, double od) : Account(n, b), overdraft(od) {}
+    void withdraw(double a) override { if (a <= balance + overdraft) balance -= a; }
+};
+int main() {
+    SavingsAccount s(101, 1000, 5);  s.addInterest();  s.show();   // 101 : 1050
+    CurrentAccount c(201, 500, 1000); c.withdraw(1200); c.show();  // 201 : -700
+}
+```
+- `Account` is the base; `SavingsAccount` and `CurrentAccount` show **hierarchical** inheritance; `protected` lets children use `balance`.
+
+### Worked written example — Shape and Rectangle (C++)
+
+```cpp
+class Shape {
+protected:
+    double width, height;
+public:
+    void setValues(double w, double h) { width = w; height = h; }
+};
+class Rectangle : public Shape {
+public:
+    double area() { return width * height; }
+};
+int main() {
+    Rectangle r;
+    r.setValues(5, 4);
+    cout << "Area: " << r.area();   // Area: 20
+}
+```
+
+### Advantages and limitations (GfG)
+
+| Advantages | Limitations |
+|---|---|
+| Code reusability — less duplication | Deep hierarchies are hard to read and maintain |
+| Natural class hierarchy (real-world modelling) | **Tight coupling** — parent changes can break children |
+| Supports abstraction (abstract base classes) | Multiple inheritance causes ambiguity (diamond) |
+| Enables runtime polymorphism (overriding) | Slight overhead from virtual functions |
+| Easier maintenance and extension | Misuse where "has-a" fits better (prefer composition) |
+
+### Common exam traps & quick MCQ facts
+
+- Subclass = derived class = child class; superclass = base class = parent class.
+- Java keyword to inherit a class: **`extends`**; interface: **`implements`**.
+- One base, many derived = **hierarchical**; chain = **multilevel**; many bases = **multiple**.
+- Java/C# do **not** support multiple inheritance of classes → use interfaces.
+- **Private** members are never accessible in a derived class (they exist in the object but are hidden).
+- Default C++ inheritance for `class` is **private**; for `struct` it is **public**.
+- Access an overridden base method: Java `super.method()`, C++ `Base::method()`.
+- Constructors are **not inherited**; the parent constructor runs **first**, destructors run in reverse order (child first).
+- Diamond problem fix in C++: **virtual base class** (`virtual public A`).
+- `instanceof` checks an is-a relationship: `m instanceof SolarSystem` → `true` if Mars extends SolarSystem.
+
+### How to answer the previous questions
+
+- **What is inheritance with example (NTRCA, FRCB):** definition + is-a + Vehicle/Car code with output + list of types.
+- **Explain types of inheritance (Sonali/Janata, BB):** the 5-type ASCII list + one code each + language support table + "main advantage is reuse".
+- **Diamond problem in C++:** draw the diamond, show ambiguous code, then the `virtual public` fix with output.
+- **How many classes in hybrid inheritance:** a combination of ≥ 2 types; classic diamond uses 4 classes (no fixed maximum).
+- **Account/Savings/Current hierarchy program:** use the C++ Account example.
+- **Shape → Rectangle code:** use the Shape example.
+- **Other name of subclass:** derived class / child class.
+- **MCQs:** hierarchical (one base, many derived); Java (not all types); private members; private (default C++ level); base class; `super` / scope resolution `::`.
+
+*Source (GfG): Diamond Problem in Java, Why Java doesn't support Multiple Inheritance? — https://www.geeksforgeeks.org/java/diamond-problem-in-java/, https://www.geeksforgeeks.org/java/why-java-doesnt-support-multiple-inheritance/, https://www.geeksforgeeks.org/java/inheritance-in-java/, https://www.geeksforgeeks.org/cpp/inheritance-in-c/, https://www.geeksforgeeks.org/cpp/access-modifiers-in-c/*
 
 **Previous MCQ questions:**
 - **When a class serves as base class for many derived classes, the situation is called-** *[NPCBL Executive Trainee (Software) 2023 compact it 39 (ET: N/A)]*
@@ -548,6 +1447,17 @@ Single inheritance is a straight line; hierarchical branches from one parent int
 
 **Encapsulation** bundles an object's data (fields) and the methods that operate on it into a single unit — a class — and restricts direct access to that data, exposing only a controlled public interface.
 
+- **Simple idea:** a medicine **capsule** keeps the powder inside; you swallow the capsule, you don't touch the powder. A class keeps its data inside; you use its methods, you don't touch the data directly.
+- **Why it exists:** if anybody can change `balance` directly, a bug anywhere can set it to −50,000. Encapsulation forces every change through one checked door.
+- **Exam phrasing:** "binding data and methods to work as a unit" = **encapsulation**; "hiding internal implementation details" = **encapsulation / data hiding** (often also called **abstraction** when the question says "hiding *how* something is implemented" — see the trap below).
+
+### How encapsulation is achieved (GfG rules)
+
+1. Declare the data members **`private`** (hide them).
+2. Provide **public getter and setter** methods for controlled read/write.
+3. Put **validation** inside the setters.
+4. Keep the internal implementation hidden from outside code.
+
 ### The four access modifiers (Java)
 
 ```
@@ -565,6 +1475,67 @@ public               : accessible from ANYWHERE
 | protected | Yes | Yes | Yes | No |
 | public | Yes | Yes | Yes | Yes |
 
+- Order from most to least restrictive: **private → default → protected → public**.
+- A **top-level class** can only be `public` or default — it can never be `private` or `protected` (GfG: "private" means visible only within an enclosing class).
+- Best practice (GfG): data `private`; package helpers default; inheritance hooks `protected`; APIs `public`.
+
+**Y/N grid for "which specifier works in which mode" (PetroBangla style):**
+
+| Accessed from | public | protected | private |
+|---|---|---|---|
+| Same class | Y | Y | Y |
+| Same package, non-subclass | Y | Y | N |
+| Subclass, same package | Y | Y | N |
+| Subclass, other package | Y | Y | N |
+| Non-subclass, other package | Y | N | N |
+
+### Access specifiers in C++
+
+C++ has **three** access specifiers: **`public`, `private`, `protected`** (no "default/package" level).
+
+| Specifier | Inside class | Derived class | Outside (via object) |
+|---|---|---|---|
+| public | Yes | Yes | Yes |
+| protected | Yes | Yes | No |
+| private | Yes | No | No |
+
+- **Default access in a C++ `class` is `private`**; in a `struct` it is `public` (GfG).
+- `friend` functions/classes can still reach private members (a controlled exception).
+
+```cpp
+#include <iostream>
+using namespace std;
+class Employee {
+private:
+    double salary;            // only Employee can use
+protected:
+    int empID;                // Employee + derived classes
+public:
+    string name;              // anyone
+    Employee(string n, double s, int id) { name = n; salary = s; empID = id; }
+};
+class Manager : public Employee {
+public:
+    Manager(string n, double s, int id) : Employee(n, s, id) {}
+    void showDetails() {
+        cout << "Manager Name: " << name << endl;   // public  -> OK
+        cout << "Manager ID: " << empID << endl;    // protected -> OK
+        // cout << salary;  // ERROR: private member of Employee
+    }
+};
+int main() {
+    Manager m("Rohit", 70000, 102);
+    m.showDetails();
+    // cout << m.empID;     // ERROR: protected, not accessible outside
+}
+```
+Output:
+```
+Manager Name: Rohit
+Manager ID: 102
+```
+- So the members of a base class that a derived class **cannot** access are its **private** members.
+
 ### How encapsulation is actually done
 
 ```java
@@ -580,6 +1551,64 @@ class Account {
 ```
 - `acc.balance = -50000;` is **illegal** from outside the class — the only way in is through methods that check the input first.
 
+**GfG getter/setter example:**
+```java
+class Programmer {
+    private String name;
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }   // 'this' = current object's field
+}
+public class Geeks {
+    public static void main(String[] args) {
+        Programmer p = new Programmer();
+        p.setName("Geek");
+        System.out.println("Name=> " + p.getName());   // Name=> Geek
+    }
+}
+```
+
+**Read-only and write-only classes:**
+- Only getters, no setters → **read-only** class (e.g. `getBalance()` only).
+- Only setters, no getters → **write-only** class.
+
+### Full written program — Bank Account (Java)
+
+```java
+class BankAccount {
+    private String accountNo;
+    private String holder;
+    private double balance;
+
+    public BankAccount(String accNo, String holder, double opening) {
+        this.accountNo = accNo;
+        this.holder = holder;
+        this.balance = opening > 0 ? opening : 0;
+    }
+    public void deposit(double amt) {
+        if (amt <= 0) { System.out.println("Invalid amount"); return; }
+        balance += amt;
+    }
+    public void withdraw(double amt) {
+        if (amt <= 0 || amt > balance) { System.out.println("Insufficient balance"); return; }
+        balance -= amt;
+    }
+    public double getBalance() { return balance; }
+    public void display() {
+        System.out.println(accountNo + " | " + holder + " | " + balance);
+    }
+}
+public class Bank {
+    public static void main(String[] args) {
+        BankAccount a = new BankAccount("1001", "Karim", 5000);
+        a.deposit(2000);
+        a.withdraw(10000);          // Insufficient balance
+        a.withdraw(1500);
+        a.display();                // 1001 | Karim | 5500.0
+    }
+}
+```
+Line by line: fields are private → only methods touch them; the constructor sets the opening values; `deposit`/`withdraw` validate; `display` prints. 5000 + 2000 − 1500 = **5500**.
+
 ### Advantages
 
 ```
@@ -592,6 +1621,7 @@ Reduced coupling          : the internal storage can change later (e.g. move
 Easier debugging          : if balance is wrong, only Account's own methods
                           could be the cause, so the search is small
 ```
+**Limitations (GfG):** more code (many getters/setters); extra complexity for tiny classes; needs careful design of what to expose; too many getters/setters can leak internal state anyway.
 
 ### Encapsulation vs Abstraction — a common exam confusion
 
@@ -603,22 +1633,65 @@ Abstraction    : WHAT is hidden - the design idea of showing only essential
 ```
 Encapsulation is the implementation tool; abstraction is achieved *through* encapsulation (and through abstract classes/interfaces).
 
+| Point | Abstraction | Encapsulation |
+|---|---|---|
+| Solves problem at | Design level | Implementation level |
+| Hides | Unnecessary details / complexity | Data (state) |
+| Achieved by | Abstract class, interface | `private` + getters/setters, access modifiers |
+| Focus | What the object does | How the data is protected |
+| Example | `Shape.area()` declared, body hidden | `private double balance` |
+
+### Data hiding vs encapsulation (GfG)
+
+| Aspect | Data hiding | Encapsulation |
+|---|---|---|
+| Meaning | Restrict direct access to internal data | Bundle data + methods into a class |
+| Focus | Controlling access | Organising data and behaviour together |
+| Achieved by | `private` | Classes, access control, methods |
+| Scope | Narrower | Broader (includes data hiding) |
+| Example | `private int balance;` | `class Account { private int balance; void deposit(){} }` |
+
 ### A frequent trap: what breaks encapsulation
 
 ```
 A GLOBAL variable breaks encapsulation completely - it is reachable from
 ANYWHERE in the program, with no controlling class and no validation at all.
 ```
+- Other things that do **not** achieve encapsulation: making fields `public`, using global/static public variables, exposing a mutable internal array by returning it directly.
 
 ```mermaid
 flowchart LR
-    O[Outside code] -->|blocked| F[private field]
-    O -->|allowed, validated| M[public method]
+    O["Outside code"] -->|"blocked"| F["private field"]
+    O -->|"allowed, validated"| M["public method"]
     M --> F
 ```
 The private field is walled off; the public method is the only door in, and that door can check every value before letting it through.
 
-*Source (GfG): Encapsulation in Java, Access Modifiers in Java — https://www.geeksforgeeks.org/java/encapsulation-in-java/, https://www.geeksforgeeks.org/java/access-modifiers-java/*
+### Common exam traps & quick MCQ facts
+
+- Binding data + methods as one unit = **encapsulation**.
+- Encapsulation ensures **data hiding / security**.
+- "Hiding the details of **how** something is implemented" (C++ MCQ) = **abstraction** in many books (some keys say **encapsulation/information hiding**) — pick "data abstraction" if present, else encapsulation.
+- Variable that violates encapsulation = **global variable** (also public field).
+- Java has **4** access levels (3 keywords + default); C++ has **3** specifiers.
+- Default in Java = package-private; default in C++ class = private, struct = public.
+- Private members of a base class are **not accessible** in derived classes.
+- `protected` = same package + subclasses (Java); class + derived classes (C++).
+- Top-level Java class cannot be `private`/`protected`.
+
+### How to answer the previous questions
+
+- **Bank Account program (encapsulation):** use the `BankAccount` program — private fields, constructor, validated deposit/withdraw, getter, display.
+- **Y/N table for public/private/protected (PetroBangla):** copy the Y/N grid.
+- **Types of access specifiers (DESCO, BPSC C++):** Java 4-row table or C++ 3-row table + Employee/Manager example.
+- **How many specifiers in C++:** three — public, private, protected.
+- **Variable violating encapsulation:** global variable.
+- **Base members not accessible in derived class:** private.
+- **Abstraction vs encapsulation (Competition Commission):** both comparison tables.
+- **MCQ "does NOT achieve encapsulation":** public fields / global variables (not private + getter/setter).
+- **MCQ "technique for hiding internal implementation":** encapsulation (data hiding); **"binding data and methods":** encapsulation.
+
+*Source (GfG): Encapsulation in Java, Access Modifiers in Java — https://www.geeksforgeeks.org/java/encapsulation-in-java/, https://www.geeksforgeeks.org/java/access-modifiers-java/, https://www.geeksforgeeks.org/cpp/access-modifiers-in-c/*
 
 **Previous MCQ questions:**
 - **Which of the following does NOT achieve encapsulation?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
