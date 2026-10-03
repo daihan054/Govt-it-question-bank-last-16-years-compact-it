@@ -3768,7 +3768,27 @@ These are small but frequent ICT-awareness topics.
 ## Information Systems: MIS, DSS, TPS & ERP (0, 4)
 
 ### What is an information system?
+- **Simple idea:** a bank's computers, staff and rules that take every deposit slip, store it, and give the manager a clear report — that whole setup is an information system.
 - A set of **connected parts** (people, hardware, software, data, procedures) that **collect, process, store and share information** to support decisions.
+- **GfG:** "a set of interrelated components that work together to collect, process, store and break down information to support decision making."
+- **Components:** hardware, software, **data** (managed by a DBMS), procedures, **people (human resources)**, network.
+- **Three dimensions (GfG):**
+  - **Organisational** — procedures, culture, business processes.
+  - **Management** — managers use it to allocate resources, coordinate and plan.
+  - **Technology** — hardware, software, data management, networks.
+- **Data vs information:** data = raw facts; information = processed data with meaning and context.
+
+#### Information pyramid (who uses which system)
+```
+                 /\
+                /  \   Top management   -> ESS / EIS (strategic)
+               /----\
+              /      \  Middle managers -> MIS, DSS (tactical)
+             /--------\
+            /          \ Operational staff -> TPS (day-to-day)
+           /------------\
+```
+(ESS level not from GfG)
 
 ### Types
 | System | What it does | Users | Examples |
@@ -3777,7 +3797,38 @@ These are small but frequent ICT-awareness topics.
 | **MIS** – Management Information System | Turns TPS data into **summary reports** | Middle managers | Sales reports, HR reports |
 | **DSS** – Decision Support System | Interactive tools and models for **semi-structured/unstructured** decisions | Analysts, managers | Financial planning, **bank loan management** |
 | **Expert system** | AI knowledge base + inference; acts like an expert | Specialists | Medical diagnosis |
-- MIS report types: summary, on-demand, ad-hoc, **exception** reports.
+| **ESS / EIS** – Executive Support System | Dashboards, trends for strategic decisions | Top executives | Five-year plan dashboard (not from GfG) |
+
+#### TPS in detail
+- Processes the data of **business transactions** (sale, deposit, withdrawal), **updates records** and makes basic reports.
+- Two modes (GfG): **batch processing** (collect transactions, process together — e.g., monthly payroll) and **online transaction processing (OLTP)** (process each one at once — e.g., ATM withdrawal).
+- Must be **fast, accurate, reliable** and keep an audit trail.
+
+#### MIS in detail
+- **Three pillars (GfG):** **Management** (getting things done through people), **Information** (data with meaning), **System** (connected parts working toward one goal).
+- Converts raw TPS data into **summarised reports** for middle managers and supervisors.
+- MIS report types: **summary**, **on-demand**, **ad-hoc**, **exception** reports (exception = only items outside normal limits, e.g., loans overdue > 90 days).
+- Roles (GfG): supports business operations, supports decision making, supports strategy for competitive advantage.
+
+#### DSS in detail
+- **GfG definition:** a **real-time decision-making tool** where data, models and software are used together with people to produce efficient solutions.
+- **Components (GfG):**
+  1. **Database / knowledge base** — internal and external data.
+  2. **Model base** — algorithms (forecasting, optimisation, simulation) that turn data into decision proposals.
+  3. **User interface** — charts, dashboards, interactive "what-if" screens.
+- **Characteristics:** interactive, combines many data sources, handles **semi-structured** problems, **what-if analysis**, flexible, supports groups.
+- **Types (GfG):**
+| Type | Focus | Example |
+|---|---|---|
+| Model-driven | Optimisation, simulation | Financial forecasting |
+| Data-driven | Data access and reporting | Sales analysis |
+| Document-driven | Text/multimedia retrieval | Legal research |
+| Knowledge-driven | Expert rules | Medical diagnosis |
+| Communication-driven | Group collaboration | **GDSS** (group DSS) |
+- **Advantages:** better and faster decisions, handles complex problems, strategic planning, less uncertainty. **Disadvantages:** high cost, complex, depends on data quality, user resistance, over-dependence, possible model bias.
+
+#### Expert system
+- AI-based; parts: **knowledge base** (facts + rules) + **inference engine** (reasons) + user interface. Example: MYCIN (medical). (MYCIN not from GfG)
 
 ### MIS vs DSS (exam table)
 | Parameter | MIS | DSS |
@@ -3787,8 +3838,11 @@ These are small but frequent ICT-awareness topics.
 | Database | Corporate database | Special database |
 | Emphasis | Storage / reporting | **Manipulation / analysis** |
 | Use | **Control** | Planning, decision making |
+| Problem type | Structured, routine | Semi-structured / unstructured |
+| Output | Scheduled fixed reports | Interactive what-if answers |
 | Data access | Indirect | Direct for managers |
 | Built by | Vendors/IT specialists | Users (with specialists) |
+(problem-type and output rows not from the GfG table)
 
 ### TPS vs DSS (written)
 | Point | TPS | DSS |
@@ -3798,20 +3852,50 @@ These are small but frequent ICT-awareness topics.
 | Users | Clerks, operators | Managers/analysts |
 | Structure | Structured, repetitive | Semi/unstructured problems |
 | Output | Records, receipts | What-if results, forecasts |
+| Processing | Batch / OLTP | Interactive, analytical (OLAP) |
+| Level | Operational | Tactical / strategic |
+| Bank example | ATM withdrawal, deposit posting | Should we approve this loan? Where to open a branch? |
+(last three rows not from GfG)
 
 ### Role of MIS in banking (written)
 - Gives managers **timely reports** on deposits, loans, defaults and branch performance; helps **risk control**, **regulatory reporting** (to central bank), customer analysis and budgeting; links branches through one database. (Banking role is the writer's application, not from GfG.)
+- **Point-wise answer (not from GfG):**
+  1. **Performance monitoring** — daily branch-wise deposit, loan and profit reports.
+  2. **Credit risk control** — exception reports on overdue / classified loans (NPL).
+  3. **Regulatory reporting** — CL, liquidity and capital (CRAR) returns to Bangladesh Bank.
+  4. **Customer analysis** — profitable segments, cross-selling.
+  5. **Fraud/AML monitoring** — unusual transaction reports.
+  6. **Budgeting and planning** — compare target vs actual.
+  7. **Asset-liability management** — interest-rate and liquidity gap reports.
 
 ### ERP (Enterprise Resource Planning)
-- **ERP** = one integrated software for **finance, HR, supply chain, manufacturing, CRM and projects**, sharing one **central database**. Examples: SAP, Oracle, Microsoft Dynamics.
-- **Benefits:** less duplicate data, real-time information, lower IT cost, automation.
+- **GfG definition:** a software system used to **manage and integrate the important parts of a business** — planning, manufacturing, sales, marketing — in one system.
+- **ERP** = one integrated software for **finance, HR, supply chain, manufacturing, CRM and projects**, sharing one **central database**. Examples: **SAP** (S/4HANA, Business One), **Oracle** (ERP Cloud, NetSuite), **Microsoft Dynamics 365**, Epicor, IFS.
+
+#### ERP modules (GfG)
+| Module | Does |
+|---|---|
+| Finance | Transactions, statements, assets |
+| Supply chain | Stock, inventory movement, purchasing |
+| HR | Employee records, payroll, recruitment |
+| CRM | Sales automation, campaigns |
+| Project management | Plans, schedules, cost |
+| Manufacturing | Production planning, MRP |
+
+- **Types (GfG):** on-premise, **cloud-based**, hybrid, open-source, industry-specific, small-business, enterprise, best-of-breed, two-tier.
+- **Benefits:** less duplicate data, real-time information, lower IT cost, automation, better compliance and customer service.
+
+#### ERP implementation life cycle (GfG — 11 phases)
+1. Pre-evaluation screening → 2. **Package evaluation** (most important selection step) → 3. Project planning → 4. **Gap analysis** (most crucial; best ERP fits only **80–85%** of needs) → 5. **Re-engineering** (BPR) → 6. Customisation → 7. Implementation-team training → 8. Testing → 9. **Going live** → 10. End-user training → 11. Post-implementation (maintenance).
+
 - **ERP implementation challenges (written):**
-  - **High cost** and long time.
+  - **High cost** (hardware, software, consultants, training) and long time.
   - **Complex customisation** (best ERP fits only ~80–85% of needs; gap analysis).
   - **Change resistance** from staff; training needs.
-  - **Skill shortage**; integration with old systems.
+  - **Skill shortage**; integration with old (legacy) systems; **data migration**.
   - **Data security** risk from one central store; **vendor lock-in**.
-- **ERP vs CRM:** ERP joins internal processes; CRM manages customer contact.
+  - **Limited flexibility** — standard processes may not suit fast market changes.
+- **ERP vs CRM (GfG):** ERP joins **internal** processes with one central database, needs heavy training and costly customisation; CRM manages **customer** data and interactions, simpler to customise.
 
 ```mermaid
 flowchart TD
@@ -3821,7 +3905,26 @@ flowchart TD
 ```
 Data flows upward: transactions become reports, then analysis, then decisions.
 
-*Source (GfG): Types Of Information System; Difference between MIS and DSS; Introduction to ERP; search summary for ERP implementation challenges — https://www.geeksforgeeks.org/types-of-information-system/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-management-information-system-mis-and-decision-support-system-dss/ ; https://www.geeksforgeeks.org/software-engineering/introduction-to-erp/ ; https://www.geeksforgeeks.org/software-engineering/erp-implementation-life-cycle/ (gap-analysis and 80–85% point from search summary, page not fetched). The TPS-vs-DSS table and banking role are the writer's own, not from GfG.*
+### Common exam traps & quick MCQ facts
+- **TPS** = lowest level, records transactions (payroll, billing).
+- **MIS** focus = **efficiency**, use = **control**; **DSS** focus = **effectiveness**, use = **planning**.
+- DSS handles **semi-structured / unstructured** decisions; MIS handles structured ones.
+- DSS three parts = **database, model base, user interface**.
+- **What-if analysis** is the hallmark of a DSS.
+- **GDSS** = Group Decision Support System.
+- Expert system = **knowledge base + inference engine**.
+- Bank loan management system = **DSS** example (GfG).
+- ERP = **one central database** for all departments; SAP is the best-known vendor.
+- Most crucial ERP phase = **gap analysis**; best ERP covers **80–85%** of needs.
+- **Exception report** shows only abnormal items.
+
+### How to answer the previous questions
+- **"Compare MIS and DSS; role of MIS in banking"** → MIS vs DSS table + the 7-point banking role list.
+- **"What is ERP? Implementation challenges"** → GfG definition, modules table, 11-phase list (short), then the challenges list.
+- **"What is DSS? Difference between MIS and DSS"** → DSS definition + components + types, then the MIS vs DSS table.
+- **"Compare TPS and DSS"** → the TPS vs DSS table with a bank example row.
+
+*Source (GfG): Types Of Information System; Difference between MIS and DSS; Introduction to ERP; ERP Implementation Life Cycle; Decision Support System; Management Information System (search summary) — https://www.geeksforgeeks.org/types-of-information-system/ ; https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-management-information-system-mis-and-decision-support-system-dss/ ; https://www.geeksforgeeks.org/software-engineering/introduction-to-erp/ ; https://www.geeksforgeeks.org/software-engineering/erp-implementation-life-cycle/ ; https://www.geeksforgeeks.org/decision-support-system/ ; https://www.geeksforgeeks.org/management-information-system-mis/. The TPS-vs-DSS table, ESS level, MYCIN, the pyramid diagram and the banking-role points are the writer's own, not from GfG.*
 
 **Previous Written questions:**
 - **Comparison between MIS and DSS. What is the roles of MIS in Banking sector?** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 872 (ET: N/A)]*

@@ -3326,38 +3326,109 @@ The flow shows that user action on one email starts most attacks.
 ## Cyber Law of Bangladesh & Critical Information Infrastructure (CII) (2, 3)
 
 ### Note on sources
-- **No GfG page covers Bangladesh cyber law or CII.** Everything here is **(not from GfG)** and is taken from the question-bank answers in this repository. Check the latest gazette or law before the exam.
+- **No GfG page covers Bangladesh cyber law or CII.** Everything in this topic is **(not from GfG)**. It comes from the question-bank answers in this repository plus top web results (Wikipedia, Dhaka Tribune, The Daily Star, Mondaq, TBS) fetched for this note. Laws change by gazette — **check the latest gazette before the exam (verify)**.
+
+### What is cyber law? (simple first)
+- **Cyber law** = the set of laws that deals with crimes and rights in the **digital world**: hacking, online fraud, data theft, e-signatures, e-commerce, online harassment, protection of important government systems.
+- Why needed: ordinary penal law (Penal Code 1860) did not cover things like "illegal access to a computer" or "digital forgery". Courts also needed to accept **electronic records and digital signatures** as legal evidence.
 
 ```mermaid
 flowchart LR
-    A[ICT Act 2006] --> B[Digital Security Act 2018]
-    B --> C[Cyber Security Act 2023]
+    A["ICT Act 2006"] --> B["Digital Security Act 2018"]
+    B --> C["Cyber Security Act 2023"]
+    C --> D["Cyber Security Ordinance 2025"]
 ```
 Bangladesh's main cyber law changed step by step; each law replaced or reformed the last.
 
 ### Timeline of laws (not from GfG)
-| Law | Main points |
+| Law | Year / date | Main points |
+|---|---|---|
+| **ICT Act 2006** (amended 2009, 2013) | 2006 | First big law: legal status for **e-records and digital signatures**, **Controller of Certifying Authorities (CCA)** licenses CAs, offences like hacking, damage to computer systems, data theft; Cyber Tribunal; **section 57** (online defamation/"hurting religious sentiment") was criticised and later repealed |
+| **Digital Security Act (DSA) 2018** | Oct 2018 | Created **Digital Security Agency**, **National Digital Security Council**, national **CIRT**; offences: illegal access, digital forgery, digital fraud, identity fraud, **cyber terrorism**, hacking, defamation; **section 15 = declaration of CII**; heavily criticised by journalists and rights groups |
+| **Cyber Security Act (CSA) 2023** | Passed **13 Sept 2023** | **Replaced the DSA 2018**; kept most provisions, made some offences bailable, reduced some punishments, renamed the agency **Cyber Security Agency**; critics (Amnesty, TIB, Article 19) said it copied the DSA |
+| **Cyber Security Ordinance 2025** (Ordinance No. 25 of 2025) | In force **21 May 2025** (verify) | Interim government **repealed CSA 2023**; dropped **9 controversial sections** (defamation, speech about national symbols, etc.); many pending cases dismissed; new offences: online sexual harassment, blackmail, sextortion, revenge porn, **using AI to commit crime**, online gambling, cyber terrorism; punishments up to **10 years** jail and **Tk 1 crore** fine (verify) |
+
+- MCQ "Which year declared Cybersecurity act in Bangladesh?" – bank answer **2018** (the Digital Security Act). Be careful: the law literally named "Cyber Security Act" is **2023**, and the **2025 Ordinance** replaced it. Choose by the options given.
+
+### Typical offences covered (ICT Act → DSA → CSA → Ordinance)
+| Offence | Simple meaning |
 |---|---|
-| **ICT Act 2006** | First big law: legal status for e-records and digital signatures, Controller of Certifying Authorities (CCA), offences like hacking and data theft; section 57 was criticised and later repealed |
-| **Digital Security Act 2018** | Digital Security Agency, national CIRT, Digital Security Council, offences (illegal access, digital forgery, identity fraud, cyber terrorism, defamation); **section 15 = CII declaration**; heavily criticised by journalists and rights groups |
-| **Cyber Security Act 2023** | Replaced the Digital Security Act (as stated in the bank answer for M56) |
-- MCQ "Which year declared Cybersecurity act in Bangladesh?" – bank answer **2018** (the Digital Security Act); the 2023 Act replaced it.
+| Illegal access | Entering a computer/network without permission |
+| Hacking / damage to a computer system | Deleting, altering or destroying data or system |
+| Introducing malware | Spreading virus, ransomware |
+| Digital/electronic forgery | Making fake digital documents |
+| Digital fraud / identity fraud | Using another person's identity or card online |
+| Cyber terrorism | Attacking CII or essential services to threaten the state |
+| Attack on CII | Illegal access or damage to Critical Information Infrastructure — highest punishments |
+| Online harassment / sextortion | Blackmailing with private images, revenge porn (2025 Ordinance) |
+| AI misuse | Using AI to commit any offence (2025 Ordinance) |
+
+### Institutions in Bangladesh cyber security
+| Body | Role |
+|---|---|
+| **ICT Division** | Ministry division that frames cyber policy and declares CII |
+| **National Cyber Security Agency** (formerly Digital Security Agency) | Implements the cyber law, coordinates protection |
+| **National Cyber Security Council** | High-level policy body |
+| **BGD e-GOV CIRT** (under BCC) | National Computer Incident Response Team; handles incidents, alerts |
+| **Bangladesh Computer Council (BCC)** | Runs e-GOV CIRT, national data centre, ICT training |
+| **CCA** (Controller of Certifying Authorities) | Licenses CAs that issue digital signature certificates (ICT Act 2006) |
+| **CTTC (DMP)** / Police Cyber Crime units | Investigate cyber crimes |
+| **Cyber Tribunal** | Special court for cyber cases |
 
 ### CII – Critical Information Infrastructure
-- **CII** = computer systems, networks and data whose destruction or disruption would badly hurt **national security, economy, public health or safety**.
-- In Bangladesh the government declares CII by **gazette** through the **ICT Division**. CII bodies must follow stricter security, audit and incident-reporting rules.
-- **Sectors:** government, banking and finance, energy and power, telecom, health, transport, water, defence.
-- **How many:** first gazette in **October 2022 declared 29** organisations under section 15 of the DSA 2018. **August 2023 added 5 → 34.** Later reported as **35**, but the bank answer marks this "verify" because the list changes by gazette.
-- **Ten examples (bank answer):** President's Office, Prime Minister's Office, Bangladesh Bank, NBR, BDCCL, Election Commission (NID Wing), BTRC, Bangladesh Computer Council, BPDB, Department of Immigration and Passports. Others named: Ministry of Foreign Affairs, Bangladesh Railway, Biman, Chittagong Port Authority, Titas Gas, state-owned banks.
-- **Duties of a CII body:** a security officer, regular audits and VAPT, incident reports to the national CIRT, prescribed controls, a disaster recovery plan.
+- **Definition:** computer systems, networks and data whose **destruction or disruption** would badly hurt **national security, economy, public health or safety**. Example: if Bangladesh Bank's payment system or the national power grid's control system is hacked, the whole country suffers.
+- **Declared by:** the government through the **ICT Division** by **gazette** (DSA 2018 **section 15**; carried into the later laws).
+- **Sectors:** government, banking and finance, energy and power, telecom, health, transport, water, defence, capital market, aviation.
+- **How many:** first gazette on **4 October 2022 declared 29** organisations. **August 2023 added 5 → 34.** Later reported as **35** — bank answer marks this **"verify"** because the list changes by gazette.
+
+#### The 29 organisations of the first gazette (Oct 2022, per Dhaka Tribune / Daily Star)
+- President's Office, Prime Minister's Office, **Bangladesh Bank**, **National Board of Revenue (NBR)**, Bangladesh Data Center Company Ltd (BDCCL), Bridges Division, **Department of Immigration and Passports**, National Data Center, **Bangladesh Computer Council (BCC)**, **BTRC**, National ID Registration Wing / **Election Commission**, Central Procurement Technical Unit (CPTU, e-GP), **Sonali, Agrani, Janata, Rupali Bank**, Rooppur Nuclear Power Plant, **Biman Bangladesh Airlines**, Immigration (Bangladesh Police), **BTCL**, **BPDB**, **Power Grid Company of Bangladesh (PGCB)**, **Titas Gas**, Central Depository Bangladesh Ltd (CDBL), Bangabandhu Satellite Company Ltd, **BSEC**, **Civil Aviation Authority (CAAB)**, Office of the Registrar General (Birth and Death Registration), **Dhaka Stock Exchange**, **Chittagong Stock Exchange**.
+- **Ten examples (safe answer):** President's Office, Prime Minister's Office, Bangladesh Bank, NBR, BDCCL, Election Commission (NID Wing), BTRC, Bangladesh Computer Council, BPDB, Department of Immigration and Passports.
+
+#### Duties of a CII organisation
+1. Appoint a security officer / follow the agency's guidelines.
+2. Do **regular security audits** and **VAPT** (vulnerability assessment & penetration testing), at least yearly.
+3. **Report incidents** quickly to the national CIRT.
+4. Apply prescribed technical controls (access control, encryption, monitoring, backups).
+5. Keep a **disaster recovery / business continuity plan**.
+- Criticism (Editors' Council, 2022): listing CII could limit journalists from reporting on these bodies; the government said media may still report weaknesses.
 
 ### CTC / CTTC
-- The written question "CTC কী?" is unclear. The bank answer reads it as **Counter Terrorism and Transnational Crime (CTTC)**, a Dhaka Metropolitan Police unit whose Cyber Crime Investigation Division handles hacking, online fraud, cyberbullying and online radicalisation. Other meanings (Cost To Company, Certificate of Travel Clearance) are less likely.
+- The written question "CTC কী?" is unclear. The bank answer reads it as **Counter Terrorism and Transnational Crime (CTTC)**, a Dhaka Metropolitan Police unit whose **Cyber Crime Investigation Division** handles hacking, online fraud, cyberbullying, online radicalisation and terror financing online.
+- **কী কাজে ব্যবহার হয়:** detecting and investigating cyber crime, tracking online extremist content, digital forensics, helping victims of online harassment (e.g., "Police Cyber Support for Women").
+- Other meanings (Cost To Company, Certificate of Travel Clearance) are less likely for an Immigration & Passports exam — mention them in one line if unsure.
 
 ### Copyright note
-- Copyright Act protects original works of authorship, intellectual property and software (MCQ answer "All").
+- The **Copyright Act** (Bangladesh: Copyright Act 2000, replaced by **Copyright Act 2023** — verify) protects **original works of authorship**: literary, musical, artistic works, films, **computer software/programs**, databases → MCQ answer "**All**".
+- Software piracy, copying websites or code without permission = copyright infringement.
 
-*Source (GfG): none — this topic is NOT from GfG; Bangladesh law and CII facts come from the answer files in this repository (`all-previous-year-answer/written-answers` and `all-previous-year-answer/mcq-answers`), which themselves carry a "verify" note on the CII count. No GfG page was searched or fetched for this topic because GfG has none.*
+### Briefly — cyber security laws of Bangladesh (model answer outline)
+1. Intro: cyber law protects people, data and state systems online.
+2. **ICT Act 2006** — e-records, digital signature, CCA, hacking offences, section 57 issue.
+3. **DSA 2018** — agency, council, CIRT, CII (s.15), cyber terrorism; criticism.
+4. **CSA 2023** — replaced DSA, bailable offences, lower penalties, still criticised.
+5. **Cyber Security Ordinance 2025** — repealed CSA; removed 9 speech sections; new AI-misuse and online-harassment offences; protects CII; agencies NCSA, BGD e-GOV CIRT, NSOC.
+6. Related: Copyright Act, Bangladesh Telecommunication Act 2001, Pornography Control Act 2012, Bangladesh Bank ICT security guideline for banks.
+7. Conclusion: balance security with freedom of expression.
+
+### Common exam traps & quick MCQ facts
+- First cyber law of Bangladesh: **ICT Act 2006**.
+- **DSA = 2018**, **CSA = 2023** (13 Sept), **Cyber Security Ordinance = 2025** (verify).
+- CII declared under **section 15 of DSA 2018**; first list = **29** organisations (Oct 2022).
+- CII list is declared by the **ICT Division** by gazette.
+- National CIRT = **BGD e-GOV CIRT** under **BCC**.
+- CCA licenses Certifying Authorities for digital signatures (ICT Act 2006).
+- Copyright protects software too.
+- Section 57 belongs to the **ICT Act 2006**.
+
+### How to answer the previous questions
+- **Which is protected by copyright act?** → **All** (literary, artistic, software works).
+- **Which year cyber security act declared?** → bank answer **2018** (DSA); mention 2023 (CSA) and 2025 (Ordinance) if written.
+- **What is CII? How many? Name 10** → definition + sectors + count story (29 → 34 → 35, verify) + 10 names.
+- **CTC কী? কী কাজে ব্যবহার হয়?** → CTTC explanation and its uses; note other meanings.
+- **Briefly write about the cybersecurity laws of Bangladesh** → the 7-point model answer above + timeline table.
+
+*Source: not from GfG (GfG has no Bangladesh cyber-law page). Top web results used — https://en.wikipedia.org/wiki/Cyber_Security_Act,_2023 , https://www.mondaq.com/new-technology/1659100/cyber-security-ordinance-2025-implications-for-businesses-in-bangladesh , https://www.tbsnews.net/bangladesh/govt-approves-cyber-security-ordinance-2025-repeals-9-sections-previous-law-1135181 , https://www.dhakatribune.com/bangladesh/295214/29-organizations-listed-as-%E2%80%98critical-information , https://www.thedailystar.net/news/bangladesh/news/29-institutions-critical-info-infrastructure-3134666 ; plus this repository's answer files (`all-previous-year-answer/written-answers`, `all-previous-year-answer/mcq-answers`), which carry a "verify" note on the CII count.*
 
 **Previous MCQ questions:**
 - **Which of the following protected by copyright ACT?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 22 (ET: BIBM)]*
@@ -3371,39 +3442,149 @@ Bangladesh's main cyber law changed step by step; each law replaced or reformed 
 ## Buffer Overflow & Software Security Checks (1, 2)
 
 ### What is a buffer overflow?
-- A **buffer** is temporary memory. If a program writes **more data than the buffer can hold**, extra data **overflows** into nearby memory and can corrupt data or run attacker code.
+- **Simple idea:** a glass holds 250 ml. If you pour 400 ml, water spills onto the table. In a program, a **buffer** is a fixed-size "glass" of memory; extra input **spills into nearby memory**.
+- GfG definition: a **buffer** is "a temporary area for data storage". When more data is written than the buffer can hold, the extra data **overflows into adjacent memory**, which can **corrupt data, crash the program, or let an attacker run their own code**.
+- It mostly happens in languages **without automatic bound checking** — **C and C++** (functions like `strcpy`, `gets`, `strcat`, `sprintf`). Java, Python, C# check array bounds automatically (not from GfG).
+- GfG key insight: "a lot of bugs generated, in most cases can be exploited as a result of buffer overflow."
 
 ```mermaid
 flowchart LR
-    A[Long input] --> B[Small buffer]
-    B --> C[Overflow to nearby memory]
-    C --> D[Crash or attacker code runs]
+    A["Too-long input"] --> B["Small fixed buffer"]
+    B --> C["Extra bytes overwrite nearby memory"]
+    C --> D["Crash, wrong data, or attacker code runs"]
 ```
 The picture shows how too-long input spills out and breaks the program.
 
-### Types
-- **Stack-based:** the most common; attacks the stack where input is stored.
-- **Heap-based:** harder and rarer; targets program memory.
+### How a stack-based overflow works (conceptual, step by step)
+1. A function declares a local array, e.g., `char name[8];` → it lives on the **stack**.
+2. Next to it on the stack are other local variables, the saved frame pointer and the **return address** (where the CPU goes after the function ends).
+3. The program copies user input into `name` **without checking the length**.
+4. Long input fills `name` and keeps writing **past its end**, overwriting neighbouring values.
+5. When the function returns, the CPU jumps to the **corrupted return address** → program **crashes** (segmentation fault) or, in a real attack, jumps to code the attacker chose.
+
+```
+Stack frame (grows down)          After a too-long input
++----------------------+          +----------------------+
+| return address       |   <--    | OVERWRITTEN          |  -> crash / hijack
+| saved frame pointer  |          | OVERWRITTEN          |
+| char name[8]         |          | AAAAAAAA (full)      |
++----------------------+          +----------------------+
+```
+
+### Types (GfG)
+| Type | Where | Notes |
+|---|---|---|
+| **Stack-based** | Stack memory (local variables, return address) | **Most common**; overwrites return address |
+| **Heap-based** | Heap (memory from `malloc`/`new`) | **Less common, harder**; corrupts heap data/pointers |
+- Related memory bugs (not from GfG): **integer overflow** (size calculation wraps around → small buffer), **format-string bug** (`printf(user_input)`), **off-by-one** error.
 
 ### Example (GfG)
 ```c
-char buffer[5];
-strcpy(buffer, argv[1]);
+#include <stdio.h>
+#include <string.h>
+int main(int argc, char *argv[]) {
+    char buffer[5];            /* 5-byte buffer (8 bytes allocated on 32-bit) */
+    if (argc < 2) return 1;
+    strcpy(buffer, argv[1]);   /* copies input with NO size check */
+    printf("%s\n", buffer);
+    return 0;
+}
 ```
-- A 5-byte buffer is allocated 8 bytes on 32-bit systems. Input of 8 bytes works; **9 bytes cause "Segmentation fault"**.
-- Reason: `strcpy()` does **no bound checking**.
+- Line 4: a 5-byte array is created; on 32-bit systems memory alignment actually reserves **8 bytes** (2 double words).
+- Line 6: `strcpy()` copies until it finds `'\0'` — it does **no bound checking**.
+- Result (GfG): input of up to **8 bytes** runs fine; **9 or more bytes → "Segmentation fault"** because nearby stack data is destroyed.
 
-### Prevention
-- Use safer functions: `strncpy()`, `strncat()`, `memcpy()` with a size limit, or `strcpy_s()`.
-- The **programmer** must check buffer size, not the compiler.
-- More (not from GfG): input validation, stack canaries, ASLR, DEP, code review, patching.
+#### Safe version (not from GfG)
+```c
+char buffer[5];
+strncpy(buffer, argv[1], sizeof(buffer) - 1);  /* copy at most 4 chars */
+buffer[sizeof(buffer) - 1] = '\0';             /* always terminate */
+```
+- `strncpy` limits the copy to the buffer size; the last line guarantees a proper string end. Long input is simply cut, the program does not crash.
+- Similarly use `fgets(buf, sizeof buf, stdin)` instead of the dangerous `gets()`; `snprintf` instead of `sprintf`.
 
-### Software security checks before release (written question)
-- Check for buffer overflow, SQL injection, XSS, weak authentication, hard-coded passwords, insecure libraries, missing encryption, error messages that leak data, and do code review + vulnerability scan + penetration test (not from GfG).
-- **Software vulnerability** (MCQ): a weakness such as **hidden bugs**.
-- Buffer overflow is one of the "memory corruption" exploit types in GfG's threat page; it can also be a **DoS** cause.
+### Effects of a buffer overflow
+- Program **crash** → **Denial of Service** (availability).
+- **Data corruption** (integrity).
+- **Arbitrary code execution / privilege escalation** (full system compromise).
+- Information leak (reading beyond buffer, e.g., Heartbleed 2014 was an over-**read** bug in OpenSSL) (not from GfG).
+- Famous case (not from GfG): the **Morris worm (1988)** spread using a buffer overflow in the `fingerd` service.
 
-*Source (GfG): Buffer overflow attack with example, Threat vulnerability risk and exploit — https://www.geeksforgeeks.org/cpp/buffer-overflow-attack-with-example/ , https://www.geeksforgeeks.org/computer-networks/threat-vulnerability-risk-and-exploit/. The pre-release checklist and extra defences (canary, ASLR, DEP) are (not from GfG).*
+### Prevention (defence in depth)
+| Layer | Method | Source |
+|---|---|---|
+| Coding | Safer functions `strncpy()`, `strncat()`, `memcpy()` with size, `strcpy_s()` | GfG |
+| Coding | **Programmer must check buffer size** before copying; validate input length | GfG |
+| Compiler | Compiler overflow-checking options | GfG |
+| Runtime | Runtime protection / exception handling | GfG |
+| Compiler | **Stack canaries** (secret value before return address; checked on return) | not from GfG |
+| OS | **ASLR** (randomise memory addresses) | not from GfG |
+| OS/CPU | **DEP / NX bit** (stack memory cannot execute code) | not from GfG |
+| Language | Use memory-safe languages (Java, Rust, Go, Python) | not from GfG |
+| Process | Code review, static analysis (SAST), fuzz testing, patching | not from GfG |
+
+### Software vulnerability (MCQ idea)
+- A **vulnerability** = a **weakness** in software, hardware or process that a threat can exploit. Example: **hidden bugs**, buffer overflow, SQL injection hole, weak default password, unpatched library.
+- Threat (who/what can harm) → exploits a **vulnerability** (weakness) → creates **risk** (chance × impact).
+
+### Security checks before releasing software
+GfG says **security testing** is non-functional testing that verifies the application is protected against threats and unauthorised access, protecting CIA, and reduces risk **before production deployment**.
+
+#### Checklist a programmer should run (pre-release)
+1. **Input validation** — every input checked for length, type, range (stops buffer overflow, injection).
+2. **Injection flaws** — parameterised SQL queries (SQL injection), output encoding (XSS), CSRF tokens.
+3. **Authentication & authorization** — strong password rules, MFA, session timeout, role checks on every request.
+4. **Sensitive data** — encrypt data at rest and in transit (TLS); hash passwords with salt; **no hard-coded passwords/keys** in code.
+5. **Error handling & logging** — error messages do not leak stack traces or DB details; logs keep audit trail (non-repudiation).
+6. **Third-party libraries** — scan dependencies (**SCA**) for known CVEs; update them.
+7. **Configuration** — remove debug mode, default accounts, test pages; least privilege.
+8. **Memory safety** — no unsafe C functions; compiler protections on.
+9. **Testing** — code review, **SAST**, **DAST**, vulnerability scanning, **penetration testing**.
+10. **Release** — code signing, version control, patch/update plan, security documentation.
+(Checklist arrangement is not from GfG; items 6, 9 follow GfG's techniques.)
+
+#### Security testing types (GfG)
+| Type | Purpose |
+|---|---|
+| Vulnerability scanning | Automated detection of known weaknesses |
+| Security scanning | Find weaknesses + suggest fixes |
+| Penetration testing | Simulate real attacks |
+| Risk assessment | Analyse and prioritise risks |
+| Security auditing | Check configs and policies for compliance |
+| Ethical hacking | Authorised experts hack to find holes |
+| Posture assessment | Overall security picture |
+| Application / network security testing | Code and configs / routers, firewalls |
+| Social engineering testing | Simulated phishing |
+
+#### Techniques (GfG)
+| Technique | Meaning |
+|---|---|
+| **SAST** | Static — analyse **source code without running** it |
+| **DAST** | Dynamic — test the **running** app (finds SQLi, XSS) |
+| **IAST** | Interactive — static + dynamic with real-time feedback |
+| **SCA** | Software Composition Analysis — third-party libraries |
+| **MAST** | Mobile app security testing |
+| **RASP** | Runtime self-protection inside the app |
+- Modern practice: **DevSecOps** (security inside CI/CD), continuous scanning, Zero Trust.
+- **Limitations (GfG):** cannot guarantee full protection; new and zero-day vulnerabilities appear later; needs expertise; time-consuming and costly.
+
+### Common exam traps & quick MCQ facts
+- Buffer overflow is mainly a **C/C++** problem; cause = **no bound checking** (`strcpy`, `gets`).
+- **Stack-based** = most common; **heap-based** = harder.
+- In GfG example: 5-byte buffer → 8 bytes allocated → **9 bytes → segmentation fault**.
+- Safer functions: `strncpy`, `strncat`, `fgets`, `snprintf`, `strcpy_s`.
+- Defences: **stack canary, ASLR, DEP/NX**, input validation.
+- Buffer overflow can cause **DoS** or **code execution**.
+- Vulnerability = **weakness** (e.g., hidden bugs); threat = potential danger; exploit = the code/technique that uses the weakness.
+- SAST = without running; DAST = while running.
+- Security testing is **non-functional** testing.
+
+### How to answer the previous questions
+- **Part of software vulnerability** → **hidden bugs** / weaknesses (define vulnerability vs threat vs risk).
+- **Security checks before releasing software** → definition of security testing + the 10-point checklist + SAST/DAST/pen-test table.
+- **Explain buffer overflow attack with example** → definition, glass analogy, stack diagram, GfG C example with output, types, effects, prevention table.
+
+*Source (GfG): Buffer overflow attack with example, Threat vulnerability risk and exploit, Security testing — https://www.geeksforgeeks.org/cpp/buffer-overflow-attack-with-example/ , https://www.geeksforgeeks.org/computer-networks/threat-vulnerability-risk-and-exploit/ , https://www.geeksforgeeks.org/software-testing/security-testing/. The stack-frame diagram, safe code version, canary/ASLR/DEP, Morris worm, Heartbleed, memory-bug list and the arranged pre-release checklist are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which one is the part of software vulnerability?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 159 (ET: N/A)]*

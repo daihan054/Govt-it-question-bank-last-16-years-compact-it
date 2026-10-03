@@ -14,3 +14,5 @@ done 12 CIA Triad, Authorization & Non-Repudiation (3, 8)
 done 13 VPN & IPsec (1, 7)
 done 14 Hashing (MD5, SHA, Avalanche Effect) & Hashing vs Encryption (1, 5)
 done 15 Email Security & Email Attacks (Spam, Phishing, Malware by Email) (3, 3)
+done 16 Cyber Law of Bangladesh & Critical Information Infrastructure (CII) (2, 3) | NOTE: no GfG page exists; used top web results
+done 17 Buffer Overflow & Software Security Checks (1, 2)

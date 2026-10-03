@@ -4515,15 +4515,54 @@ Fast sharing of information, resource sharing (printers, files), lower cost than
 ## Optical Fiber Communication (6, 14)
 
 ### What is an optical fibre?
-An optical fibre is a thin strand of glass or plastic that carries data as **pulses of light**. A laser or LED turns data into light; the light travels through the core, bouncing off the cladding; a photodetector at the far end turns it back into electrical data. It gives very high speed with little signal loss.
+An optical fibre is a thin strand of glass or plastic that carries data as **pulses of light**. A laser or LED turns data into light; the light travels through the core, bouncing off the cladding; a photodetector at the far end turns it back into electrical data. It gives very high speed with little signal loss. So *"Which medium uses pulses of light?"* → **optical fibre**.
+
+**Analogy:** a long, very clean, mirror-lined pipe. You shine a torch in at one end; the light keeps bouncing off the mirror walls and comes out at the other end, even round gentle bends.
+
+**Why it exists:** copper cables lose signal quickly, pick up electrical noise and carry limited bandwidth. Light in glass goes much farther, carries far more data and ignores electrical noise. That is why the Internet backbone, submarine cables and links between bank branches use fibre.
 
 ### Structure (inside to outside)
 1. **Core:** the central path for light, made of transparent dielectric material (about 5–100 µm across).
-2. **Cladding:** a layer around the core with a **lower refractive index**. It keeps light inside the core by **total internal reflection**.
-3. **Buffer coating:** a plastic layer (about 250–300 µm, silicone rubber) that protects the fibre. Then a jacket.
+2. **Cladding:** a solid dielectric layer around the core with a **lower refractive index**. It keeps light inside the core by **total internal reflection**. (MCQ: *"the core is surrounded by a solid dielectric ___"* → **cladding**.)
+3. **Buffer coating:** a plastic layer (silicone rubber) that protects the fibre; total diameter about **250–300 µm**.
+4. **Strength members + outer jacket:** Kevlar yarn and a PVC/PE jacket protect the cable (not from GfG).
 
-### Working principle: total internal reflection
-When light going through the denser core meets the cladding at an angle **greater than the critical angle**, it is reflected back into the core instead of escaping. It zig-zags down the fibre. The critical angle depends on the refractive indices of core and cladding.
+```
+   ┌───────────────── Jacket ─────────────────┐
+   │  ┌────────────── Buffer ──────────────┐  │
+   │  │  ┌─────────── Cladding (n2) ────┐  │  │
+   │  │  │        Core (n1 > n2)        │  │  │
+   │  │  └──────────────────────────────┘  │  │
+   │  └────────────────────────────────────┘  │
+   └──────────────────────────────────────────┘
+```
+
+**Characteristics (বৈশিষ্ট্য):** carries light not electricity; very high bandwidth; low loss (~0.2 dB/km at 1550 nm); immune to EMI; light and thin; secure; one-way light per fibre (a pair is used for two-way).
+
+### Working principle: total internal reflection (TIR)
+When light going through the denser core meets the cladding at an angle **greater than the critical angle**, it is reflected back into the core instead of escaping. It zig-zags down the fibre. So the MCQ *"Which phenomenon of light happens in optical fibre?"* → **total internal reflection (পূর্ণ অভ্যন্তরীণ প্রতিফলন)**.
+
+Two conditions for TIR:
+1. Light must go from a **denser** medium (core, higher n1) to a **rarer** medium (cladding, lower n2).
+2. The angle of incidence must be **greater than the critical angle** θc.
+
+**Critical angle formula (GfG):** `θc = sin⁻¹(n2 / n1)`
+- n1 = refractive index of core, n2 = refractive index of cladding.
+- Example: n1 = 1.50, n2 = 1.45 → θc = sin⁻¹(0.9667) ≈ **75.2°**.
+
+**Numerical aperture (light-gathering power, not from GfG):** `NA = √(n1² − n2²) = sin θa` (θa = acceptance angle).
+- Example: n1 = 1.50, n2 = 1.45 → NA = √(2.25 − 2.1025) = √0.1475 ≈ **0.384**; θa ≈ 22.6°.
+
+**Speed of light in fibre:** `v = c / n`. For n = 1.5, v = 3×10⁸ / 1.5 = **2×10⁸ m/s**. Propagation delay of 250 km = 250,000 / 2×10⁸ = 1.25 ms.
+
+### Steps of data transmission through fibre
+1. Electrical data enters the **transmitter**.
+2. A **laser diode or LED** switches on/off (or changes intensity) to make light pulses (1 = light, 0 = no light).
+3. Light enters the core within the acceptance angle.
+4. It travels by **total internal reflection** along the core.
+5. Long links use **repeaters/optical amplifiers (EDFA)** to boost the light.
+6. A **photodetector (PIN or APD photodiode)** at the receiver turns light back into electrical current.
+7. The receiver circuit amplifies and decodes it back to data.
 
 ### Types
 **By mode of transmission**
@@ -4531,8 +4570,8 @@ When light going through the denser core meets the cladding at an angle **greate
 - **Multimode fibre (MMF):** many light paths at once. Larger core (50 or 62.5 µm). LED (or laser) source. **Modal dispersion** (rays with different path lengths arrive at different times) limits bandwidth and distance, so it suits **short distance / LANs** and security systems. Wavelengths 850 nm and 1300 nm. Cheaper.
 
 **By refractive index**
-- **Step-index:** constant refractive index in the core; light reflects sharply at the boundary.
-- **Graded-index:** the refractive index falls gradually from centre to edge, so rays bend smoothly and arrive closer together (less dispersion).
+- **Step-index:** constant refractive index in the core; light reflects sharply at the boundary (meridional rays cross the axis).
+- **Graded-index:** the refractive index falls gradually from centre to edge, so rays bend smoothly (helical/skew rays) and arrive closer together (less dispersion).
 
 **By material:** glass fibre, or plastic optical fibre (PMMA core).
 
@@ -4543,30 +4582,71 @@ When light going through the denser core meets the cladding at an angle **greate
 | Core size | ~9 µm | 50 µm or more |
 | Light source | Laser | LED (or laser) |
 | Dispersion | Very low | High (modal) |
-| Distance | Long | Short |
+| Distance | Long (tens–hundreds of km) | Short (up to ~2 km) |
 | Bandwidth | Very high | Lower |
+| Wavelength | 1310 / 1550 nm | 850 / 1300 nm |
 | Cost | Higher | Lower |
 | Use | Telecom, undersea, CATV | LAN, campus, security systems |
 
+**Which is suitable for LAN?** → **Multimode**: distances inside a building/campus are short, LED transceivers are cheap, and modal dispersion does not matter over a few hundred metres.
+
+### Fibre vs copper (UTP / coaxial)
+
+| Point | Optical fibre | Copper |
+|---|---|---|
+| Signal | Light | Electricity |
+| Bandwidth | Highest | Lower |
+| Distance without repeater | Tens of km | ~100 m (UTP) |
+| EMI / lightning | Immune | Affected |
+| Security | Hard to tap | Easier to tap |
+| Weight | Light, thin | Heavier |
+| Cost / installation | Higher, needs skill | Cheap, easy |
+
 ### Advantages
-- **Huge bandwidth** (higher than copper). **Long distance** with low power loss. **Immune to EMI.** **Small and light** (about 4.5 times smaller than copper). **Very secure** – hard to tap, produces no electromagnetic energy. **Resists chemicals**, flexible. Can be **cheaper** than copper over long runs. Light is the fastest signal.
+- **Huge bandwidth** (higher than copper). **Long distance** with low power loss. **Immune to EMI.** **Small and light** (about 4.5 times smaller than copper). **Very secure** – hard to tap, produces no electromagnetic energy. **Resists chemicals / corrosion**, flexible. Can be **cheaper** than copper over long runs. Low maintenance. Light is the fastest signal.
 
 ### Disadvantages
-- High installation cost (needs special test equipment). **Fragile** – glass breaks if bent too much. **Splicing is delicate** – a bad joint hurts the signal. Easily cut during construction work.
+- High installation cost (needs special test equipment, e.g. OTDR). **Fragile** – glass breaks if bent too much. **Splicing is delicate** – a bad joint hurts the signal. Easily cut during construction work.
+- **Unidirectional light propagation:** light goes one way in a fibre, so two-way links need two fibres (or two wavelengths). This is the MCQ answer for *"disadvantage of optical fibre"*. (Corrosion resistance and immunity to tapping are advantages.)
 
 ### Problems inside a fibre
-- **Attenuation:** the signal weakens with distance (measured in dB/km). Causes: absorption, scattering, bending. **Fix:** amplifiers/repeaters (e.g. EDFA), good fibre, right wavelength. Low-loss windows: **850 nm, 1310 nm, 1550 nm**.
-- **Dispersion:** pulses spread out and overlap. **Fix:** single-mode fibre, graded-index fibre.
+**Attenuation (GfG):** light intensity falls as it travels; it limits distance. Measured in **dB/km**.
+`α (dB/km) = (10 / L) × log10( P(0) / P(L) )`
+- **Intrinsic:** *absorption* (atomic defects, impurities; ~0.4 dB/km at 1310 nm, ~0.25 dB/km at 1550 nm) and *scattering* (Rayleigh, from tiny density changes).
+- **Extrinsic:** *bending losses* (macro bends = large curves; micro bends = tiny kinks from manufacturing stress) and *coupling losses* (splice 0.05–0.3 dB, connector 0.3–0.75 dB).
+- **How to fix attenuation (GfG):** repeaters/regenerators, optical amplifiers (EDFA), high-quality low-loss fibre, avoid sharp bends (check during manufacture and laying), use the low-loss wavelength (1550 nm), good fusion splices, clean connectors, error-correcting codes.
 
-### Power budget calculation (common exam type)
-`Received power = Transmit power − (fibre loss per km × length) − connector losses − splice losses`.
-Example: 0 dBm − (0.2 dB/km × 50 km) − 2 dB = −12 dBm. **3 dB** means power is halved (−3 dB) or doubled (+3 dB).
+**Dispersion:** a light pulse **spreads out in time** as it travels, so neighbouring pulses overlap (inter-symbol interference) and the bit rate is limited.
+- *Modal (intermodal)* – different modes take different path lengths (multimode only).
+- *Chromatic* = *material* (n changes with wavelength) + *waveguide* dispersion.
+- **Fix:** single-mode fibre, graded-index fibre, dispersion-compensating fibre, narrow-linewidth lasers.
 
-### Submarine cables
-Fibre is used under the sea instead of satellites because it has far more bandwidth, less delay and lower cost per bit. Damage comes from anchors, fishing, earthquakes and sharks.
+| Point | Attenuation | Dispersion |
+|---|---|---|
+| What happens | Power falls | Pulse spreads |
+| Unit | dB/km | ps/(nm·km) or ns/km |
+| Limits | Distance | Bit rate (bandwidth) |
+| Fix | Amplifier / repeater | SMF, graded index, compensation |
 
-### Uses
-Computer networking, Internet backbone, TV, military, medical endoscopy and illumination, undersea communication.
+### Low-loss transmission windows (silica fibre)
+| Window | Wavelength | Typical loss | Notes |
+|---|---|---|---|
+| 1st | **850 nm** | ~2–3 dB/km | Cheap LEDs, multimode LANs |
+| 2nd | **1310 nm** | ~0.35–0.4 dB/km | Zero dispersion point of standard SMF |
+| 3rd | **1550 nm** | ~0.2–0.25 dB/km | **Lowest loss; most popular** for long-haul and DWDM (EDFA works here) |
+(GfG gives 0.4 dB/km at 1310 nm and 0.25 dB/km at 1550 nm; other values not from GfG.)
+
+### Block diagram of a long-haul optical fibre system
+```
+Data ─▶ Encoder/Modulator ─▶ Laser (TX) ─▶ ══fibre══ ─▶ EDFA/Repeater ─▶ ══fibre══ ─▶ Photodetector (RX) ─▶ Amplifier + Decoder ─▶ Data
+```
+**Long-haul WDM system:**
+```
+λ1 TX ─┐                                                       ┌─▶ λ1 RX
+λ2 TX ─┼─▶ WDM MUX ─▶ fibre ─▶ EDFA ─▶ fibre ─▶ EDFA ─▶ WDM DEMUX ┼─▶ λ2 RX
+λn TX ─┘                                                       └─▶ λn RX
+```
+Each transmitter uses a different wavelength; the MUX combines them; in-line EDFAs boost all wavelengths together (every ~80–100 km); the DEMUX separates them.
 
 ```mermaid
 flowchart LR
@@ -4575,7 +4655,79 @@ flowchart LR
 ```
 Electrical data becomes light at the transmitter, the fibre guides the light, and the receiver turns it back into electrical data.
 
-*Source (GfG): fiber-optics-and-types, modes-of-propagation-in-optical-fiber, single-mode-vs-multimode-fiber-cable, advantages-and-disadvantages-of-fibre-optic-cable — https://www.geeksforgeeks.org/computer-networks/fiber-optics-and-types/*
+### Decibel basics
+- `dB = 10 log10(P_out / P_in)` (a ratio). `dBm = 10 log10(P / 1 mW)` (an absolute power).
+- **3 dB** means power is **halved** (−3 dB) or **doubled** (+3 dB), because 10 log10(2) ≈ 3. 10 dB = ×10, 20 dB = ×100.
+- 1 mW = 0 dBm; 10 µW = −20 dBm; 1 µW = −30 dBm.
+- In dB, losses simply **add**.
+
+### Power budget calculation (common exam type)
+`Received power = Transmit power − (fibre loss per km × length) − connector losses − splice losses − other losses`.
+
+**Example 1:** 0 dBm − (0.2 dB/km × 50 km) − 2 dB = **−12 dBm**.
+
+**Example 2 – maximum length (PON):** Tx 5 dBm, Rx sensitivity −14 dBm, fibre 0.35 dB/km, splitter 14 dB, 2 splices × 0.1 dB, 2 connectors × 0.75 dB.
+1. Budget = 5 − (−14) = 19 dB.
+2. Fixed losses = 14 + 0.2 + 1.5 = 15.7 dB.
+3. Left for fibre = 19 − 15.7 = 3.3 dB.
+4. D = 3.3 / 0.35 ≈ **9.43 km**.
+
+**Example 3 – minimum launch power:** 1550 nm, 50 km, 0.2 dB/km, a connector every 2 km (0.5 dB each), need 10 µW at receiver.
+1. Fibre loss = 50 × 0.2 = 10 dB.
+2. Sections = 50/2 = 25 → joints = 24 → 24 × 0.5 = 12 dB.
+3. Total loss = 22 dB.
+4. Pr = 10 log10(10 µW / 1 mW) = −20 dBm.
+5. Pt = −20 + 22 = **+2 dBm ≈ 1.58 mW**.
+
+**Example 4 – WDM link with stop-and-wait:** 250 km, n = 1.5, 50 channels × 10 Gbps, 1 GB file, 54-byte ACK, frames of 1500 bytes (assumed).
+1. v = 3×10⁸/1.5 = 2×10⁸ m/s → Tp = 1.25 ms.
+2. R = 50 × 10 = 500 Gbps.
+3. Tt(frame) = 12,000 / 5×10¹¹ = 0.024 µs; Tt(ACK) = 432 / 5×10¹¹ ≈ 0.00086 µs.
+4. Cycle = Tt + 2Tp + Tack ≈ 2.500025 ms.
+5. Frames = 10⁹ / 1500 ≈ 666,667 → total ≈ 666,667 × 2.500025 ms ≈ **1666.7 s (≈ 27.8 min)**. (Propagation dominates; stop-and-wait wastes the huge bandwidth.)
+
+### Submarine cables
+- **Why fibre instead of satellite under the sea:** far more bandwidth (Tbps), much lower delay (no 36,000 km trip to GEO → ~240 ms saved), lower cost per bit over the cable lifetime, not affected by rain/weather, more secure, ~25-year life.
+- **Why submarine cables get damaged:** ship **anchors** and **fishing trawlers** (most common), **earthquakes and underwater landslides**, strong currents and abrasion on rocks, shark bites (rare), and ageing / power-feed faults.
+- **Bangladesh:** connected through **SEA-ME-WE 4** (Cox's Bazar, 2006) and **SEA-ME-WE 5** (Kuakata, 2017) — **2** cables at the time of the exam; SEA-ME-WE 6 was being added (as of 2025, verify) (not from GfG). Operator: BSCPLC.
+
+### Uses
+Computer networking (backbone, links between office branches), Internet backbone and ISP links, TV/CATV, telephone trunks, military, medical endoscopy and illumination, undersea communication, sensors. MCQ: *"Fibre optical cable is used for"* → **data connectivity among the branches of offices**.
+
+### Common exam traps & quick MCQ facts
+- Working principle = **total internal reflection**, not refraction.
+- Core refractive index **>** cladding refractive index.
+- Critical angle θc = sin⁻¹(n2/n1).
+- Single-mode → laser, long distance; multimode → LED, LAN.
+- Lowest-loss window = **1550 nm** (~0.2 dB/km).
+- 3 dB = half (or double) power.
+- 0 dBm = 1 mW.
+- Light in fibre travels at about **2×10⁸ m/s** (n ≈ 1.5).
+- Fibre is immune to EMI and hard to tap; its drawback is cost, fragility, and **one-way light**.
+- Fibre has the **highest bandwidth** of all guided media.
+- Modal dispersion only exists in **multimode** fibre.
+- Bangladesh submarine cables (exam time): **2** (SEA-ME-WE 4 and 5).
+
+### How to answer the previous questions
+- **"Which light phenomenon / principle in optical fibre?"** → total internal reflection.
+- **"Core surrounded by a solid dielectric ___"** → cladding.
+- **"How many submarine cables (Bangladesh)?"** → 2 (SEA-ME-WE 4, SEA-ME-WE 5).
+- **"Disadvantage of optical fibre"** → unidirectional light propagation (also cost, fragility).
+- **"Fibre cable is used for"** → connectivity among office branches (long, high-bandwidth links).
+- **"Medium that uses light pulses"** → optical fibre.
+- **"PON max length (5 dBm, −14 dBm, 0.35 dB/km, 14 dB splitter ...)"** → budget − fixed losses ÷ dB/km = 9.43 km (Example 2).
+- **"Why fibre in submarine instead of satellite? Why is it damaged?"** → the two lists under Submarine cables.
+- **"Structure and characteristics of fibre" (Bangla)** → core/cladding/buffer/jacket drawing + characteristics list.
+- **"Working principle / principle of data transmission"** → TIR with two conditions + critical angle + 7 steps.
+- **"Define attenuation and dispersion; block diagram of long-haul system"** → definitions + table + block diagram.
+- **"How to fix attenuation?"** → repeaters/EDFA, low-loss fibre, 1550 nm, avoid bends, good splices/connectors.
+- **"Low-loss windows; most popular; long-haul WDM diagram"** → 850/1310/1550 nm, 1550 most popular, WDM diagram.
+- **"1550 nm, 50 km, 0.2 dB/km, connector every 2 km, 10 µW"** → 22 dB loss → +2 dBm ≈ 1.58 mW (Example 3).
+- **"What is 3 dB?"** → half-power point: a 3 dB loss halves power, a 3 dB gain doubles it.
+- **"Single-mode or multimode for LAN?"** → multimode, with reasons.
+- **"250 km WDM link, stop-and-wait, 1 GB file"** → Example 4 steps (state frame-size assumption).
+
+*Source (GfG): fiber-optics-and-types, modes-of-propagation-in-optical-fiber, single-mode-vs-multimode-fiber-cable, advantages-and-disadvantages-of-fibre-optic-cable — https://www.geeksforgeeks.org/computer-networks/fiber-optics-and-types/ ; https://www.geeksforgeeks.org/electronics-engineering/attenuation/ ; https://www.geeksforgeeks.org/electronics-engineering/graded-index-fiber/*
 
 **Previous MCQ questions:**
 - **অপটিক্যাল ফাইবারে আলোর কোন ঘটনাটি ঘটে?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*
@@ -4603,41 +4755,184 @@ Electrical data becomes light at the transmitter, the fibre guides the light, an
 
 ## Signals & Modulation (AM, FM, ASK, FSK, PSK, QAM) (6, 13)
 
+### Signal basics (needed before modulation)
+A **signal** is a changing quantity (voltage, light, radio wave) that carries information.
+- **Analog signal:** continuous, smooth, infinite values (voice). **Digital signal:** discrete levels, usually 0 and 1.
+- A **sine wave** is described by three things:
+  - **Amplitude (A):** height (peak value), in volts.
+  - **Frequency (f):** cycles per second, in Hz. **Period** T = 1/f.
+  - **Phase (φ):** position of the wave relative to time 0, in degrees or radians.
+- **Phase from a cycle offset:** `phase = fraction of cycle × 360°`. One full cycle = 360° = 2π rad.
+  - Example (MCQ): offset **1/6 cycle** → 1/6 × 360 = **60°** = 1/6 × 2π = **π/3 rad ≈ 1.047 rad**.
+  - Example 2: 1/4 cycle → 90° = π/2 rad.
+- **Bandwidth** = highest frequency − lowest frequency of a signal.
+
 ### What is modulation?
-Modulation is the process of **changing a carrier wave to carry information**. The **carrier** has no information itself, only its own amplitude, frequency and phase. The **message (modulating) signal** is put into the carrier by changing one of these. Getting the message back is **demodulation**.
+Modulation is the process of **changing a carrier wave to carry information**. GfG: it is "superimposing a high-frequency carrier signal with a low-frequency message signal." The **carrier** has no information itself, only its own amplitude, frequency and phase. The **message (modulating) signal** is put into the carrier by changing one of these. Getting the message back at the receiver is **demodulation** (decoding a modulated signal). The device that does both is a **modem** (modulator–demodulator).
+
+**Analogy:** your voice (message) is too weak to reach a far friend, so you put it on a fast vehicle (carrier). At the destination the passenger gets off (demodulation).
 
 ### Why do we need it?
-- **Smaller antennas:** the antenna should be about one-tenth of the wavelength. Very low-frequency signals (below 5 kHz) would need huge antennas. Modulation raises the frequency so antennas are small.
-- **Longer wireless range** without cables and lower infrastructure cost.
+- **Smaller antennas:** the antenna should be about one-tenth (λ/10, or λ/4) of the wavelength. Very low-frequency signals (below 5 kHz) would need huge antennas. Example: a 5 kHz signal has λ = 3×10⁸/5000 = 60 km → antenna ~6 km! At 1 MHz, λ = 300 m → antenna ~30 m.
+- **Longer wireless range** without cables and lower infrastructure cost (saves transmit energy).
 - **Less interference**, better reception quality.
-- **Multiplexing:** many signals can share one channel using different carriers.
-- **Bandwidth adjustment.**
+- **Multiplexing:** many signals (from various sources) can share one channel using different carriers.
+- **Bandwidth adjustment** to suit the channel.
 Used in Wi-Fi, FM radio, mobile phones.
+- Trap: modulation does **not** make the system simpler and cheaper — it adds circuits. So *"Which is not a purpose of modulation?"* → **"to make the system simpler and cost-effective"**.
+
+### Types of modulation (overview)
+
+| Message | Carrier | Name | Examples |
+|---|---|---|---|
+| Analog | Analog (sine) | Analog modulation | AM, FM, PM |
+| Digital | Analog (sine) | Digital modulation (shift keying) | ASK, FSK, PSK, QAM |
+| Analog | Pulse train | Pulse modulation | PAM, PWM, PPM, PCM, DM |
 
 ### Analog modulation (analog message on analog carrier)
-- **AM (Amplitude Modulation):** only the amplitude of the carrier changes; frequency and phase stay fixed. Bandwidth = `2 × fm` (twice the message frequency). Simple (uses a multiplier) but more affected by noise. Used in AM radio; often chosen for long distance.
+- **AM (Amplitude Modulation):** only the amplitude of the carrier changes; frequency and phase stay fixed. Bandwidth = `2 × fm` (twice the message frequency). Simple (uses a multiplier) but more affected by noise. Used in AM radio; often chosen for long distance (medium/short waves travel far by ground/sky wave).
 - **FM (Frequency Modulation):** only the frequency changes. Narrowband FM bandwidth ≈ `2 × maximum modulation frequency`; wideband FM needs much more. Made with a VCO (voltage-controlled oscillator). Better noise immunity and quality (FM radio).
 - **PM (Phase Modulation):** only the phase changes. Bandwidth `2(h + 1)fm` (h = modulation index).
-- **AM vs FM:** AM is simple with narrow bandwidth but noisy; FM is less noisy and better quality but needs more bandwidth.
+
+#### AM formulas (not from GfG unless marked)
+- Modulation index `m = Am / Ac` (Am = message amplitude, Ac = carrier amplitude). m ≤ 1 to avoid over-modulation.
+- Sidebands: **USB = fc + fm**, **LSB = fc − fm**. Bandwidth `B = 2fm` (GfG).
+- Total power `Pt = Pc (1 + m²/2)`; efficiency `η = m² / (2 + m²)` (max 33.3% at m = 1).
+- **Example (AM problem):** Ac = 10 V, Am = 5 V, fc = 1 MHz, fm = 5 kHz, Pc = 100 W.
+  1. m = 5/10 = 0.5.
+  2. USB = 1005 kHz, LSB = 995 kHz, B = 10 kHz.
+  3. Pt = 100(1 + 0.25/2) = **112.5 W**; sideband power = 12.5 W; η = 0.25/2.25 = 11.1%.
+
+#### FM formulas (GfG: Carson's rule)
+- Frequency deviation `Δf = kf × Am` (kf = frequency sensitivity, Hz/V).
+- Modulation index `mf = Δf / fm`.
+- **Carson's rule:** `B = 2(Δf + fm) = 2fm(mf + 1)`; it holds ~98% of the FM power.
+- NBFM (mf << 1): B ≈ 2fm. WBFM (mf >> 1): B ≈ 2Δf.
+- **GfG example:** fm = 10 kHz, Δf = 4 kHz → B = 2(10 + 4) = **28 kHz**.
+- **Exam example:** Am = 5 V, fm = 2 kHz, kf = 40 Hz/V.
+  1. Δf = 40 × 5 = **200 Hz**.
+  2. mf = 200 / 2000 = **0.1** (narrowband).
+  3. B = 2(200 + 2000) = **4400 Hz = 4.4 kHz** (≈ 2fm = 4 kHz as NBFM).
+- FM radio: Δf = 75 kHz, fm = 15 kHz → B = 2(75 + 15) = 180 kHz (≈ 200 kHz channel) (not from GfG).
+
+#### AM vs FM
+
+| Point | AM | FM |
+|---|---|---|
+| What changes | Amplitude | Frequency |
+| Bandwidth | Small, 2fm (AM radio ~10 kHz) | Large, 2(Δf + fm) (FM radio ~200 kHz) |
+| Noise / interference | More (noise adds to amplitude) | Less (receiver ignores amplitude) |
+| Distortion | Higher | **Lower** |
+| Sound quality | Lower | High fidelity |
+| Range | **Long distance** (ground/sky wave) | Shorter, line of sight (VHF) |
+| Circuit | Simple, cheap | More complex |
+| Power efficiency | Low (carrier wastes power) | Constant amplitude, efficient amplifiers |
+So: long distance → **AM**; low distortion → **FM**; low interference → **FM**.
 
 ### Digital modulation (digital data on an analog carrier)
-- **ASK (Amplitude Shift Keying):** each symbol gets a different amplitude. Binary ASK: logic 1 = 12 V, logic 0 = 0 V (example). Simple and clear, but weak against amplitude distortion, and sudden amplitude changes waste bandwidth.
-- **FSK (Frequency Shift Keying):** each symbol gets a different frequency (e.g. 1 = 50 MHz, 0 = 25 MHz). Robust against amplitude noise, but needs wider bandwidth and phase jumps spread the spectrum.
-- **PSK (Phase Shift Keying):** each symbol gets a different phase. **BPSK** uses two phases (e.g. 0° and 180°) = 1 bit per symbol. **QPSK** uses four phases = 2 bits per symbol. Good bandwidth efficiency and noise immunity, but the receiver is complex and needs **coherent detection** (a phase reference); phase errors cause bit errors.
-- **QAM (Quadrature Amplitude Modulation):** a mix of **ASK and PSK**. It puts two signals on two carriers that are 90° apart (orthogonal), so two message signals share one channel. It gives high data rate, good noise immunity and low error probability. Downsides: complex receiver, coherent demodulation, needs linear amplifiers that use more power. Used in Wi-Fi (256-QAM in Wi-Fi 5; 1024-QAM in Wi-Fi 6), cable modems and LTE.
+- **ASK (Amplitude Shift Keying):** each symbol gets a different amplitude. Binary ASK: logic 1 = 12 V, logic 0 = 0 V (example) — **On-Off Keying (OOK)** when 0 = no carrier. Simple and clear, but weak against amplitude noise, and sudden amplitude changes waste bandwidth. Used in optical fibre (light on/off), IR remotes.
+- **FSK (Frequency Shift Keying):** each symbol gets a different frequency (e.g. 1 = 50 MHz, 0 = 25 MHz). Robust against amplitude noise, but needs wider bandwidth and phase jumps spread the spectrum. Used in old modems, caller ID, Bluetooth (GFSK).
+- **PSK (Phase Shift Keying):** each symbol gets a different phase. **BPSK** uses two phases (e.g. 0° and 180°; GfG example 0° and 90°) = 1 bit per symbol. **QPSK** uses four phases (45°, 135°, 225°, 315°) = 2 bits per symbol. Good bandwidth efficiency and noise immunity, but the receiver is complex and needs **coherent detection** (a phase reference); phase errors cause bit errors.
+- **QAM (Quadrature Amplitude Modulation):** a mix of **ASK and PSK** (both amplitude and phase change). It puts two signals on two carriers that are 90° apart (I = cosine, Q = sine; orthogonal), so two message signals share one channel. It gives high data rate, good noise immunity and low error probability. Downsides: complex receiver, coherent demodulation, needs linear amplifiers that use more power. Used in Wi-Fi (256-QAM in Wi-Fi 5; 1024-QAM in Wi-Fi 6), cable modems and LTE.
+- MCQ: *"Which is a digital modulation technique?"* → **PSK** (PCM and DM digitise an analog signal; they are not carrier modulation). *"Modulation used in data communication"* → **phase modulation / PSK and QAM** in modems.
+
+**Steps of BPSK modulation:**
+1. Convert bits to polar levels: 1 → +1, 0 → −1.
+2. Multiply by the carrier cos(2πfct).
+3. Bit 1 sends cos (0°), bit 0 sends −cos (180°).
+4. Receiver multiplies by a locally generated carrier **in the same phase**, integrates over a bit, and checks the sign.
+
+**Why coherent detection is needed for PSK:** information is in the **phase**; amplitude and frequency stay the same for 0 and 1. A receiver can only tell 0° from 180° if it has a **reference carrier with the exact same frequency and phase** (recovered by a PLL / Costas loop). Envelope (non-coherent) detection sees the same envelope for both symbols, so it fails. (DPSK avoids this by coding the change of phase.) (not from GfG)
+
+**Advantages of PSK:** best noise / BER performance of the basic keying schemes, constant envelope (efficient amplifiers), good bandwidth efficiency (QPSK sends 2 bits in BPSK's bandwidth), widely used (Wi-Fi, satellite, RFID).
+
+#### AM vs ASK and FM vs FSK
+
+| Point | AM | ASK | FM | FSK |
+|---|---|---|---|---|
+| Message | Analog | Digital (0/1) | Analog | Digital (0/1) |
+| What varies | Amplitude, continuously | Amplitude, 2 levels | Frequency, continuously | Frequency, 2 values |
+| Bandwidth | 2fm | ≈ (1 + d) × baud | 2(Δf + fm) | ≈ (f1 − f2) + (1 + d) × baud |
+| Noise tolerance | Poor | Poor | Very good | Good |
+| Circuit complexity | Simple | Simplest | More complex | More than ASK |
 
 ### M-ary schemes and bits per symbol
-In **M-ary** modulation `log2(M)` bits are sent together per symbol. `bits per symbol = log2(number of states)`. Examples: 16-ary = 4 bits, 64-QAM = 6 bits, 256-QAM = 8 bits. **Bit rate = baud rate × bits per symbol.** Example: 1000 baud with 16-QAM = 4000 bps. A 12 Mbps signal using QPSK (2 bits/symbol) has a symbol rate of 6 Mbaud, so bandwidth is about 6 MHz.
-The **constellation diagram** shows each symbol as a dot. More dots mean more bits per symbol but more errors in noise.
+In **M-ary** modulation `log2(M)` bits are sent together per symbol. `bits per symbol = log2(number of states)`. Examples: 16-ary = 4 bits, 64-QAM = 6 bits, 256-QAM = 8 bits.
+- **Bit rate = baud rate × bits per symbol.** Example: 1000 baud with 16-QAM = 4000 bps.
+- **Bandwidth (Forouzan):** `B = (1 + d) × S` where S = baud rate and d (0 to 1) depends on filtering.
+- **MCQ example:** 12 Mbps with QPSK (2 bits/symbol), d = 0 → S = 6 Mbaud → **B = 6 MHz**.
+- **Example 2:** 2400 baud, 64-QAM → 2400 × 6 = 14,400 bps.
 
-### Advantages and disadvantages of digital modulation
-Advantages: more noise resistance, easier encryption and compression, error detection/correction possible, higher capacity (with TDMA). Disadvantages: needs ADC/DAC circuits (more cost), tight synchronisation, uses more power than pulse modulation.
+**Why multilevel signals are preferred:** more bits per symbol → higher bit rate in the same bandwidth (better spectral efficiency).
+**Challenges:** points are closer, so a little noise causes errors (needs higher SNR); needs linear amplifiers, precise carrier/phase recovery, complex equalisers and more power.
 
-### Baseband, passband, detection
-- **Baseband:** signal near 0 Hz (low-pass channel). **Passband:** signal around a carrier (band-pass channel).
-- **Homodyne** detection mixes with a carrier of the same frequency; **heterodyne** first shifts to an intermediate frequency.
-- Phase example: an offset of 1/6 cycle = 60°.
-- **Line coding** is different from modulation: line coding maps digital data to a digital signal; modulation maps data onto an analog carrier.
+### Constellation diagrams
+A **constellation diagram** shows each symbol as a dot: distance from centre = amplitude, angle = phase. More dots mean more bits per symbol but more errors in noise.
+
+```
+QPSK (4 points, 2 bits)      8-PSK (8 points on one circle, 3 bits)
+      Q                               Q
+  01  |  00                       *   *   *
+   *  |  *                      *     |     *
+ -----+-----  I               --*-----+-----*-- I
+   *  |  *                      *     |     *
+  11  |  10                       *   *   *
+
+32-QAM (cross shape, 5 bits: 6x6 grid minus 4 corners)
+        *  *  *  *
+     *  *  *  *  *  *
+     *  *  *  *  *  *
+     *  *  *  *  *  *
+     *  *  *  *  *  *
+        *  *  *  *
+```
+**16-QAM variants:**
+- (i) **3 amplitudes, 12 phases:** 3 rings; the 16 points are spread so that 12 different angles are used (e.g. 4 points on the inner ring, 8 on the middle, 4 on the outer, at alternating angles). Total = 16 symbols = 4 bits.
+- (ii) **4 amplitudes, 8 phases:** 8 angles 45° apart, each angle carrying 2 amplitude levels, using 4 amplitude values overall → 8 × 2 = 16 points.
+- Common square 16-QAM = 4 × 4 grid (3 amplitudes, 12 phases in practice). (not from GfG)
+
+### BER vs SNR curve of BPSK and QPSK
+- BER falls steeply (waterfall) as Eb/N0 rises.
+- **BPSK and QPSK have the same BER vs Eb/N0 curve:** `Pb = Q(√(2Eb/N0))`; BER 10⁻⁵ needs about 9.6 dB. QPSK simply sends 2 bits per symbol (I and Q are two independent BPSKs), so it has double spectral efficiency for the same BER. Plotted against **symbol** SNR, QPSK needs 3 dB more. (not from GfG)
+```
+BER
+1e-1 |\\
+1e-2 | \\        BPSK = QPSK (same curve vs Eb/N0)
+1e-3 |  \\
+1e-4 |   \\
+1e-5 |    \\_____
+     +----------------- Eb/N0 (dB)
+     0  2  4  6  8  10
+```
+
+### Baseband, passband, low-pass and band-pass channels
+- **Baseband:** signal frequencies start near **0 Hz** (no carrier). Sent over a **low-pass channel** (bandwidth from 0 to f). Example: Ethernet on a LAN cable, a voice signal 0–4 kHz.
+- **Passband:** signal shifted up around a **carrier** fc. Sent over a **band-pass channel** (bandwidth from f1 to f2, not starting at 0). Example: radio, TV, Wi-Fi, DSL.
+- To send digital data over a band-pass channel we must **modulate**.
+
+| Point | Low-pass channel (baseband) | Band-pass channel (passband) |
+|---|---|---|
+| Frequency range | 0 to f | f1 to f2 (f1 > 0) |
+| Modulation | Not needed (line coding) | Needed |
+| Example | LAN cable between two PCs | Radio link, telephone voice band |
+
+### Homodyne vs heterodyne detection
+- **Homodyne (direct conversion):** the received signal is mixed with a local oscillator of the **same frequency** as the carrier → directly back to baseband. Simple, few parts, but suffers DC offset and needs exact frequency/phase.
+- **Heterodyne:** mixed with a local oscillator of a **different frequency**, giving a fixed **intermediate frequency (IF)**; the message is then detected from the IF. Better selectivity and gain.
+- **Superheterodyne AM receiver block diagram:**
+```
+Antenna → RF amplifier → Mixer → IF amplifier (455 kHz) → Detector (envelope) → Audio amplifier → Speaker
+                           ↑                                     │
+                    Local oscillator (fc + 455 kHz)              └── AGC back to RF/IF amps
+```
+(not from GfG)
+
+### Advantages and disadvantages of digital modulation (GfG)
+Advantages: high noise immunity, easier encryption (security), compression (bandwidth efficiency), error detection/correction (accuracy), higher capacity (with TDMA). Disadvantages: needs ADC/DAC circuits (more cost), tight synchronisation of oscillators, uses more power than pulse modulation (PAM, PWM, PPM).
+Applications: military, mobile networks, digital broadcasting (DAB, DVB), radar.
+
+### Line coding vs modulation
+**Line coding** maps digital data to a **digital** signal (NRZ, Manchester) for baseband. **Modulation** maps data onto an **analog carrier** for passband.
 
 ```mermaid
 flowchart LR
@@ -4649,7 +4944,41 @@ flowchart LR
 ```
 The modulator mixes the message with the carrier. The demodulator at the far end pulls the original message out again.
 
-*Source (GfG): what-is-modulation, digital-modulation-techniques, analog-to-analog-conversion-modulation, quadrature-amplitude-modulation — https://www.geeksforgeeks.org/what-is-modulation/*
+### Common exam traps & quick MCQ facts
+- Decoding a modulated signal = **demodulation**.
+- Making the system simpler/cheaper is **not** a purpose of modulation.
+- 1/6 cycle = **60° = π/3 rad**.
+- QPSK = 2 bits/symbol; 12 Mbps QPSK (d = 0) → **6 MHz**.
+- AM bandwidth = **2fm**; FM (Carson) = **2(Δf + fm)**.
+- mf = Δf / fm; Δf = kf × Am.
+- QAM = ASK + PSK combined.
+- PSK needs **coherent** detection; FSK/ASK can use non-coherent.
+- BPSK and QPSK have the **same** BER vs Eb/N0.
+- bits per symbol = log2(M): 16-QAM = 4, 64-QAM = 6, 256-QAM = 8.
+- Long distance → AM; low distortion and low interference → FM.
+- PCM and DM are **digitisation** techniques, not carrier modulation.
+
+### How to answer the previous questions
+- **"Modulation used in data communication?"** → phase modulation (PSK/QAM in modems).
+- **"1/6 cycle offset: phase?"** → 60°, π/3 rad.
+- **"Bandwidth for 12 Mbps QPSK (d = 0)"** → 6 MHz.
+- **"Not a purpose of modulation"** → making the system simpler and cheaper.
+- **"Decoding a modulated signal"** → demodulation (choose "none of the above" if absent).
+- **"Digital modulation technique?"** → PSK.
+- **"BER vs SNR of QPSK and BPSK"** → waterfall curve; same curve vs Eb/N0.
+- **"Baseband and passband" / "low-pass vs band-pass channel" (Bangla)** → definitions + table + examples.
+- **"What is modulation? Why necessary?"** → definition + 5 reasons with the antenna calculation.
+- **"AM problem"** → use m, sidebands, B = 2fm, Pt = Pc(1 + m²/2) as in the AM example.
+- **"Compare AM vs ASK and FM vs FSK (scheme, bandwidth, noise, complexity)"** → the 4-column table.
+- **"Advantages of PSK; why coherent detection"** → PSK advantages list + phase-reference reason.
+- **"Constellation of QPSK, 8-PSK, 32-QAM; why multilevel; challenges"** → ASCII constellations + reasons + challenges.
+- **"What is QAM?"** → ASK + PSK on I and Q carriers; bits = log2(M); uses.
+- **"16-QAM with 3 amplitudes 12 phases / 4 amplitudes 8 phases"** → describe and sketch rings/angles.
+- **"Homodyne vs heterodyne; superheterodyne AM receiver"** → definitions + block diagram.
+- **"AM vs FM; long distance / low distortion / low interference"** → table; AM, FM, FM.
+- **"FM: 5 V, 2 kHz, 40 Hz/V"** → Δf = 200 Hz, mf = 0.1, B = 4.4 kHz.
+
+*Source (GfG): what-is-modulation, digital-modulation-techniques, analog-to-analog-conversion-modulation, quadrature-amplitude-modulation — https://www.geeksforgeeks.org/what-is-modulation/ ; https://www.geeksforgeeks.org/electronics-engineering/digital-modulation-techniques/ ; https://www.geeksforgeeks.org/electronics-engineering/carsons-rule/ ; https://www.geeksforgeeks.org/digital-logic/analog-to-analog-conversion-modulation/*
 
 **Previous MCQ questions:**
 - **Which of the following modulation is used in data communication?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*
