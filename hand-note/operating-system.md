@@ -724,7 +724,38 @@ Every scheduling algorithm is really just a different rule for picking the *next
 
 ## OS Concepts & System Software (16, 24)
 
+### What is an Operating System?
+
 An **Operating System (OS)** is the software that manages a computer's hardware and software resources and acts as the middleman between the user/applications and the hardware.
+
+- Real-life analogy: the OS is like a **restaurant manager**. Customers (applications) place orders, the kitchen (hardware) cooks, and the manager decides who gets served first, which table is free, and who is allowed in.
+- Without an OS, every program would have to talk to the hardware directly and fight with other programs for the CPU and memory.
+
+Layers of a computer system:
+
+```
+User
+  |
+Application programs (browser, Word, games)
+  |
+System programs (compiler, assembler, loader, editor, utilities)
+  |
+Operating System (kernel + services)
+  |
+Hardware (CPU, RAM, disk, I/O devices)
+```
+
+Two ways to talk to the OS:
+
+| Interface | Meaning | Example |
+|---|---|---|
+| CLI (Command-Line Interface) | You type commands | Bash, PowerShell, DOS |
+| GUI (Graphical User Interface) | You click icons and windows | Windows desktop, macOS Finder |
+
+### Goals of an OS
+
+- **Primary:** user convenience, program execution environment, fair resource management, security.
+- **Secondary:** efficient use of resources (maximum performance), reliability (handle errors gracefully).
 
 ### Core functions
 
@@ -736,12 +767,57 @@ Device management       : controlling how the computer talks to hardware via dri
 Security               : controlling who/what can access which resources
 ```
 
-### The kernel, and micro vs macro (monolithic) kernels
+More detail on each function:
+
+| Function | Key activities |
+|---|---|
+| Process management | Scheduling (Round Robin, Priority), synchronization (locks, semaphores), deadlock handling, inter-process communication (shared memory, message passing) |
+| Memory management | Allocate/free memory, protect one process from another, virtual memory (disk used as extra RAM), compaction |
+| File management | File attributes (name, type, size, permissions); operations (create, read, write, delete); access methods (sequential, direct, indexed) |
+| Device management | Device drivers, buffering, caching, spooling (printer queue) |
+| Protection and security | User authentication, permissions, stop misuse of files/memory/devices, protect against malware |
+| Extra functions | Performance monitoring, job accounting (who used how much), error detection (logs, traces) |
+
+**Measuring OS efficiency** (a written question): throughput (jobs finished per unit time), turnaround time, response time, waiting time, CPU utilization, resource utilization, reliability.
+
+### Components of an OS (organisation / architecture)
+
+```
++---------------------------------------------+
+|   User interface (shell: CLI / GUI)          |
++---------------------------------------------+
+|   System-call interface (API to kernel)      |
++---------------------------------------------+
+| Kernel: process mgr | memory mgr | file sys  |
+|         device drivers | IPC | security      |
++---------------------------------------------+
+|   Hardware                                   |
++---------------------------------------------+
+```
+
+How it works in short: the user types a command or clicks -> the **shell** reads it -> the shell makes a **system call** -> the **kernel** switches from user mode to kernel mode, does the job on the hardware -> the result goes back to the user.
+
+### The kernel
 
 ```
 Kernel : the CORE of the OS, running with full hardware privileges, handling
          process/memory/device management and system calls
 ```
+
+- Loaded into memory at boot time and stays there until shutdown.
+- Runs in **kernel (privileged) mode**; applications run in **user mode**.
+- Objectives of the kernel: manage resources (CPU, memory, devices), run programs, provide the hardware interface, give security and protection, keep the system stable, enable IPC.
+
+Kernel types:
+
+| Type | Idea | Examples |
+|---|---|---|
+| Monolithic (macro) | Whole OS in kernel space; fast, but one bug can crash everything | Unix, Linux |
+| Microkernel | Only minimum in kernel; drivers/file system in user space; stable but slower | Minix 3, Mach, QNX |
+| Hybrid | Mix of both | Windows NT family, macOS (XNU) |
+| Nanokernel | Extremely small, only hardware abstraction | Nemesis |
+| Exokernel | Only protection; apps get direct hardware access | MIT Exokernel, Xok |
+
 ```
 Monolithic (macro) kernel : the ENTIRE OS (file system, drivers, memory
      manager...) runs together in kernel space -> fast, but a bug in any
@@ -751,6 +827,32 @@ Microkernel                : only the bare minimum (IPC, basic scheduling,
      USER-space processes -> more stable/modular, but slower due to the
      extra message-passing overhead (QNX, early Windows NT design)
 ```
+
+| Point | Microkernel | Macro (monolithic) kernel |
+|---|---|---|
+| Size | Small | Large |
+| Speed | Slower (message passing) | Faster (direct calls) |
+| Stability | High (driver crash does not kill kernel) | Lower |
+| Services run in | User space | Kernel space |
+| Example | Minix 3, QNX | Linux, Unix |
+
+### Shell vs kernel (written question)
+
+| Shell | Kernel |
+|---|---|
+| Outer layer, interface to the user | Inner core, interface to hardware |
+| Reads and interprets commands | Executes the real work (memory, CPU, devices) |
+| Can be replaced (bash, zsh, csh) | Only one kernel runs |
+| Runs in user mode | Runs in kernel mode |
+
+### Firmware vs OS (written question)
+
+| Firmware | Operating System |
+|---|---|
+| Small program stored permanently in ROM/flash on a device | Large program stored on disk, loaded into RAM |
+| Controls basic hardware functions (BIOS, router, TV) | Manages all resources and runs applications |
+| Rarely updated | Updated often |
+| Runs first at power-on | Loaded by the bootstrap/firmware |
 
 ### Types of operating systems
 
@@ -765,7 +867,20 @@ Network OS          : runs on a server, manages shared files/printers/users
                     for a network
 ```
 
-### Multiprogramming, multitasking, multiprocessing
+| Type | Advantages | Disadvantages | Applications |
+|---|---|---|---|
+| Batch | High throughput, no idle between jobs | Poor CPU use during I/O, long response, no interaction | Payroll, insurance, bank statements |
+| Multiprogramming | CPU rarely idle | Needs lots of RAM, complex, security risk | Banking, railway servers |
+| Time-sharing / multitasking | Fair CPU share, low idle time | One failure hits all users, data security | UNIX, Windows terminal services |
+| Multiprocessing | Faster, fault tolerant | Costly hardware, complex OS | Linux, macOS, Unix |
+| Distributed | One node failure does not stop all, easy expansion | Network failure hurts, complex software | LOCUS, Amoeba |
+| Network | Central management, remote access | Server dependence, costly | Windows Server, Linux, Unix |
+| Real-time | Predictable, reliable | Limited multitasking, complex | Airbag, medical, robots |
+| Mobile | Easy interface, many apps | Battery, malware, fragmentation | Android, iOS |
+
+**Real-time system** (written): a system that must respond within a strict time limit. **Hard real-time** = a missed deadline is a failure (airbag, pacemaker). **Soft real-time** = an occasional miss is tolerable (video streaming, games). Recommended RTOS: VxWorks, QNX, FreeRTOS (not from GfG).
+
+### Multiprogramming, multitasking, multiprocessing, multithreading
 
 ```
 Multiprogramming  : several programs are kept in memory at once, so the CPU
@@ -777,6 +892,36 @@ Multiprocessing     : uses MORE THAN ONE physical CPU/core to genuinely run
                      tasks in parallel
 ```
 
+| Point | Multiprogramming | Multitasking | Multiprocessing | Multithreading |
+|---|---|---|---|---|
+| CPUs used | One | One | Two or more | One or more |
+| Switch trigger | When a job waits for I/O | Time quantum expires (Round Robin) | Not needed, truly parallel | Between threads of one process |
+| Goal | Keep CPU busy | Fast response, interactivity | Speed + reliability | Responsiveness, cheap switching |
+| Memory | Each program own space | Each task own space | Each process own space | Threads share memory |
+
+**How multiprogramming works on a uniprocessor** (written): keep many jobs in the job pool in RAM. The CPU runs job A. When A asks for I/O, the OS saves A's state and gives the CPU to job B. When A's I/O finishes, A returns to the ready queue. The CPU never waits for I/O, so utilization rises.
+
+```mermaid
+flowchart TD
+    A["Job A runs on CPU"] --> B["Job A needs I/O"]
+    B --> C["OS saves A state"]
+    C --> D["CPU given to Job B"]
+    D --> E["Job A I/O completes"]
+    E --> A
+```
+
+Multitasking vs multiprocessing: multitasking = many tasks on ONE CPU by quick switching (illusion of parallelism); multiprocessing = many tasks on MANY CPUs (real parallelism). Multitasking vs multiprogramming: multitasking = multiprogramming + time-sharing (Round Robin quantum), so it also gives good response time.
+
+Batch vs time-sharing vs real-time:
+
+| Point | Batch | Time-sharing | Real-time |
+|---|---|---|---|
+| User interaction | None | High (multiple users) | Deadline-driven |
+| Goal | Throughput | Fairness/response | Guaranteed timing |
+| Example use | Payroll processing | A university's shared server | Airbag control, flight systems |
+
+**Blocking vs buffering** (Bangla written question): *blocking* = a process is suspended until its I/O completes (it waits); *buffering* = data is kept in a temporary memory area so the fast CPU and slow device can work at different speeds, without making the process wait for each byte.
+
 ### Context switching
 
 Saving the state (registers, program counter) of the process currently using the CPU, and loading the saved state of the next process — this is what lets the CPU jump between processes.
@@ -785,22 +930,87 @@ Process A running -> interrupt/time-quantum expires -> SAVE A's state in
 its PCB -> LOAD B's state from its PCB -> Process B running
 ```
 
-| Point | Batch | Time-sharing | Real-time |
-|---|---|---|---|
-| User interaction | None | High (multiple users) | Deadline-driven |
-| Goal | Throughput | Fairness/response | Guaranteed timing |
-| Example use | Payroll processing | A university's shared server | Airbag control, flight systems |
+- Context switch time is pure **overhead** (no useful work is done during it).
+- Triggers: time quantum over, higher-priority process arrives, I/O request, interrupt.
 
-```mermaid
-flowchart TD
-    OS[Operating System] --> PM[Process Management]
-    OS --> MM[Memory Management]
-    OS --> FM[File Management]
-    OS --> DM[Device Management]
-```
-Every OS, whatever its type, is built around these same core management jobs — the type only changes *how* it prioritises and schedules them.
+### Short definitions asked in exams
 
-*Source (GfG): Introduction to Operating System, Functions of Operating System, Types of Operating Systems — https://www.geeksforgeeks.org/operating-systems/introduction-of-operating-system-set-1/, https://www.geeksforgeeks.org/operating-systems/functions-of-operating-system/, https://www.geeksforgeeks.org/operating-systems/types-of-operating-systems/*
+| Term | Meaning |
+|---|---|
+| Program | Passive set of instructions stored on disk |
+| Process | A program in execution (active) |
+| Kernel | Core of the OS |
+| Socket | Endpoint of a two-way network communication (IP address + port) |
+| Cache | Small fast memory between CPU and RAM storing recently used data |
+| Virtual memory | Uses disk as an extension of RAM so large programs can run |
+| RAID | Combines several disks for speed and/or fault tolerance |
+| DOS | Disk Operating System: single-user, command-line OS (MS-DOS) |
+| I/O manager (Windows NT) | Sub-components include file system drivers, device drivers, cache manager, plug-and-play manager, power manager (verify, not from GfG) |
+
+### Booting
+
+**Booting** = the process of starting the computer and loading the OS kernel into RAM.
+
+1. Power on -> CPU runs the **bootstrap program / BIOS (or UEFI)** stored in **ROM/firmware**.
+2. **POST** (Power-On Self-Test) checks RAM, keyboard, disk and other hardware.
+3. BIOS finds a boot device (HDD, USB, CD, network via PXE) and reads the first sector, the **MBR** (Master Boot Record).
+4. The MBR has the boot loader code (446 bytes), partition table (64 bytes, four 16-byte entries) and signature 55AA (2 bytes) = 512 bytes.
+5. The **boot loader** loads the OS kernel into RAM and hands over control.
+6. The kernel starts system services; the login screen appears.
+
+| MBR | GPT |
+|---|---|
+| Up to 4 primary partitions | Up to 128 |
+| Max disk 2 TB | Huge (about 9.4 ZB) |
+| No redundancy | Backup copy + CRC check |
+| Used with BIOS | Used with UEFI |
+
+- **Bootstrap program** is stored in **ROM** (firmware). The first thing loaded at startup is the BIOS/bootstrap, then the boot loader, then the OS kernel.
+- Cold boot = starting from power off; warm boot = restart without power off.
+
+### Other facts seen in exams
+
+- **Linux**: free, open-source, Unix-like kernel created by Linus Torvalds (1991). Open-source OSes: Linux, Android (base), FreeBSD.
+- **Embedded OS** examples: VxWorks, QNX, Embedded Linux, FreeRTOS, Windows CE (verify).
+- **Windows Registry**: database holding the configuration settings of Windows and installed programs (answer to "which contains configuration information of a window").
+- **"Access denied"** is the message when you lack permission to open a folder.
+- **passwd** with no argument changes the password of the current (logged-in) user.
+- Server OS where security is a big concern: Linux/Unix (or Windows Server with proper hardening); in exams, "Linux/UNIX" is the usual answer.
+- OS by IBM: OS/2 (and earlier OS/360, AIX, z/OS).
+- First 64-bit OS: exam answers vary; commonly given as Windows XP 64-bit Edition / Linux on Alpha (verify).
+- System calls = the interface between a process and the OS.
+
+### Common exam traps & quick MCQ facts
+
+- OS = resource manager + interface between user and hardware.
+- Kernel = core; shell = outer layer/interpreter.
+- Monolithic kernel: fast, less stable. Microkernel: stable, slower.
+- Multiprogramming increases **CPU utilization** (reduces idle time); it needs more RAM.
+- Multitasking = multiprogramming + Round Robin time slice.
+- Multiprocessing needs 2+ CPUs; gives fault tolerance.
+- Time-sharing goal = response time; batch goal = throughput.
+- Hard real-time: strict deadline (airbag); soft: video streaming.
+- Bootstrap program lives in ROM; BIOS runs POST first.
+- MBR = first sector, 512 bytes; signature 55AA.
+- Context switch is overhead; PCB stores the saved state.
+- "A system that manages high interaction between processes and is useful for high-speed/real-time processing" = real-time (or multiprocessor-type) OS; pick Real-time unless options differ.
+- Linux is open source; Windows is not.
+- Registry = Windows configuration database.
+
+### How to answer the previous questions
+
+- **Define OS / functions / components / architecture:** give the definition, the five core functions table, and the architecture diagram (shell -> system calls -> kernel -> hardware).
+- **Kernel + objectives, shell vs kernel, micro vs macro kernel:** use the kernel section and the two comparison tables.
+- **Differences (multitasking vs multiprocessing / multiprogramming; batch, time-sharing, real-time; firmware vs OS):** use the comparison tables, each with 4-5 points plus an example.
+- **How multiprogramming works on one CPU:** job pool, CPU switch on I/O wait, diagram above.
+- **Context switching:** save PCB of old, load PCB of new, overhead, triggers.
+- **Define socket/kernel/process/program/multiprogramming/context switch:** one line each from the definitions table.
+- **Booting / bootstrap location / what loads first:** BIOS in ROM -> POST -> MBR -> boot loader -> kernel.
+- **Real-time OS question (RTOS recommended):** real-time OS such as VxWorks/QNX.
+- **Embedded OS, Linux, first 64-bit OS, registry, access denied, passwd:** quick facts above.
+- **Efficiency measures:** throughput, turnaround, response, waiting time, CPU utilization.
+
+*Source (GfG): Introduction to Operating System, Functions of Operating System, Types of Operating Systems, Kernel in Operating System, MBR (Master Boot Record), Multiprogramming vs Multitasking vs Multiprocessing — https://www.geeksforgeeks.org/operating-systems/introduction-of-operating-system-set-1/, https://www.geeksforgeeks.org/operating-systems/functions-of-operating-system/, https://www.geeksforgeeks.org/operating-systems/types-of-operating-systems/, https://www.geeksforgeeks.org/operating-systems/kernel-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/mbr-master-boot-record/, https://www.geeksforgeeks.org/operating-systems/difference-between-multitasking-multithreading-and-multiprocessing/*
 
 **Previous MCQ questions:**
 - **The ______ system may manage a high degree of interaction between processes and is very useful for high speed and real-time processing.** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*
@@ -848,7 +1058,29 @@ Every OS, whatever its type, is built around these same core management jobs —
 
 ## Deadlock & Resource Allocation (6, 25)
 
+### What is a deadlock?
+
 A **deadlock** is a situation where a group of processes are each waiting for a resource that another process in the same group is holding, so **none of them can ever proceed**.
+
+- Analogy: two cars meet on a narrow bridge, neither can go forward or reverse. Or four cars at a crossing, each waiting for the car on its right.
+- A deadlocked process stays in the waiting state forever; only outside action (kill a process, take a resource) can break it.
+
+Simple two-process scenario:
+
+1. P1 holds R1. P2 holds R2.
+2. P1 now requests R2 (held by P2) so P1 waits.
+3. P2 now requests R1 (held by P1) so P2 waits.
+4. Neither can continue: **deadlock**.
+
+```mermaid
+flowchart LR
+    P1(("P1")) -->|"requests"| R2["R2"]
+    R2 -->|"held by"| P2(("P2"))
+    P2 -->|"requests"| R1["R1"]
+    R1 -->|"held by"| P1
+```
+
+Two typical situations where deadlock occurs: (a) two processes each lock two files/printers in opposite order; (b) a database where transaction T1 locks row A and wants B while T2 locks B and wants A.
 
 ### The four necessary conditions (Coffman conditions)
 
@@ -862,6 +1094,10 @@ All four must hold **at the same time** for a deadlock to be possible.
                          one held by P3, ... , which waits for one held by P1
 ```
 - Breaking **any one** of these four conditions prevents deadlock — this is the basis of **deadlock prevention**.
+- They are **necessary but not sufficient**. Example showing they are not sufficient: with a resource type that has several instances, a cycle can exist in the graph, yet a process outside the cycle holds a free instance and will release it, so the cycle resolves itself and no deadlock happens. (The word "necessary and sufficient" in some question statements is loose; the safe answer is: the four are *necessary*; for single-instance resources a cycle is *also sufficient*.)
+- Can a single process deadlock itself? In the classic model, no: circular wait needs at least two processes. (A process that waits for a resource it already holds and which is non-reentrant is a degenerate self-deadlock, but it is not a Coffman circular wait.)
+
+Characteristics of deadlock: processes wait indefinitely, resources are held but unused, no progress, only external intervention helps.
 
 ### Handling strategies
 
@@ -878,9 +1114,46 @@ Ignore (Ostrich algorithm) : do nothing -- what most general-purpose OSes
               that prevention/avoidance overhead isn't worth paying always
 ```
 
-### Banker's Algorithm — worked concept
+### Deadlock prevention — attack each condition
 
-A **deadlock avoidance** algorithm: before granting a resource request, it checks whether the resulting state is still **safe** (some order exists in which every process can still finish).
+| Condition attacked | Method | Drawback |
+|---|---|---|
+| Mutual exclusion | Make resources sharable (read-only files) | Printers, tape drives cannot be shared |
+| Hold and wait | Request ALL resources before start, OR release held resources before asking for new ones | Low resource use, starvation |
+| No preemption | If a request fails, release everything held and retry later | Hard for printers; can cause livelock |
+| Circular wait | Number all resources; request only in increasing order | Programmers must follow the order |
+
+**Livelock** = processes keep changing state in response to each other but make no progress (unlike deadlock where they are blocked).
+
+### Deadlock detection and recovery
+
+**Resource Allocation Graph (RAG)**: processes = circles, resources = squares (dots = instances). Request edge: process -> resource. Assignment edge: resource -> process.
+
+| RAG situation | Result |
+|---|---|
+| No cycle | No deadlock |
+| Cycle, every resource single-instance | Deadlock certain |
+| Cycle, multi-instance resources | Deadlock possible (check further) |
+
+Why RAG for detection? It shows the "who waits for whom" picture; a cycle exposes circular wait immediately. A **wait-for graph** (resources removed) is the simplified form.
+
+**Recovery:**
+- Process termination: kill all deadlocked processes, or kill one at a time until the cycle breaks.
+- Resource preemption: take a resource from a victim, roll the victim back, avoid starving the same victim.
+
+### Banker's Algorithm — deadlock avoidance
+
+Before granting a resource request, it checks whether the resulting state is still **safe** (some order exists in which every process can still finish).
+
+Data structures (n processes, m resource types):
+
+| Name | Size | Meaning |
+|---|---|---|
+| Available | m | Free instances of each type |
+| Max | n x m | Maximum each process may ever need |
+| Allocation | n x m | Currently held |
+| Need | n x m | Max - Allocation |
+
 ```
 Need[i] = Max[i] - Allocation[i]      for each process i
 
@@ -890,13 +1163,60 @@ A request is granted ONLY IF:
    2. Request <= Available       (enough of the resource is actually free)
    3. The resulting state is still SAFE (some finish-order exists)
 ```
+
+**Safety algorithm**: Work = Available; Finish[i] = false for all. Find i with Finish[i] = false and Need[i] <= Work. Then Work = Work + Allocation[i]; Finish[i] = true. Repeat. If all Finish are true, the state is SAFE.
+
+**Safe state** = a safe sequence exists. **Unsafe state** = no safe sequence; deadlock is possible (not certain).
+
 ```
 Safe sequence example: <P1, P3, P4, P0, P2> means running the processes in
 that order, each one finishing and releasing its resources, never runs out
 of any resource for the next one in line.
 ```
 
-### A quick "is deadlock possible" check
+#### Worked example 1 (the classic exam snapshot): A=10, B=5, C=7
+
+```
+        Allocation    Max        Need (Max-Alloc)
+        A B C         A B C      A B C
+P0      0 1 0         7 5 3      7 4 3
+P1      2 0 0         3 2 2      1 2 2
+P2      3 0 2         9 0 2      6 0 0
+P3      2 1 1         2 2 2      0 1 1
+P4      0 0 2         4 3 3      4 3 1
+Available = (3, 3, 2)
+```
+(This is the common textbook version of the snapshot; some papers use the GfG numbers below. Always recompute from the table given in YOUR question.)
+
+Safety run: Work = (3,3,2).
+- P1 need (1,2,2) <= (3,3,2) -> run. Work = (3,3,2)+(2,0,0) = (5,3,2).
+- P3 need (0,1,1) <= (5,3,2) -> run. Work = (5,3,2)+(2,1,1) = (7,4,3).
+- P4 need (4,3,1) <= (7,4,3) -> run. Work = (7,4,5).
+- P0 need (7,4,3) <= (7,4,5) -> run. Work = (7,5,5).
+- P2 need (6,0,0) <= (7,5,5) -> run. Work = (10,5,7).
+- Safe sequence: **P1, P3, P4, P0, P2**. State is **safe**.
+
+Request check (P1 asks (1,0,2)): Request <= Need (1,2,2) yes; Request <= Available (3,3,2) yes; pretend to grant: Available = (2,3,0), P1 Alloc = (3,0,2), P1 Need = (0,2,0). Run the safety algorithm again; if a safe sequence still exists, grant it.
+
+#### Worked example 2 (GfG version): A=10, B=5, C=7
+
+```
+        Allocation    Max        Need
+        A B C         A B C      A B C
+P0      0 0 1         7 6 3      7 6 2
+P1      3 0 0         3 2 2      0 2 2
+P2      1 0 1         8 0 2      7 0 1
+P3      2 3 2         2 1 2      0 0 0
+P4      0 0 3         5 2 3      5 2 0
+Available = (2, 3, 2)
+```
+Safe sequence found by GfG: P1 -> P3 -> P4 -> P0 -> P2.
+
+#### Worked example 3: unsafe state
+
+3 processes, 7 instances of one resource. Allocations P1=2, P2=3, P3=1 (total 6), so Available = 1. Max: P1=4, P2=5, P3=3, so Needs: 2, 2, 2. No process can finish with only 1 free: **unsafe**.
+
+### Quick "is deadlock possible" check
 
 ```
 For N processes, each needing at most M units of a resource, with R total
@@ -910,15 +1230,57 @@ Example: 6 identical resources, each process needs at most 2.
     Only with 6 processes each holding 1 and wanting 1 more can deadlock occur.
 ```
 
-```mermaid
-flowchart LR
-    P1[Process 1] -->|waits for| R2[Resource held by P2]
-    P2[Process 2] -->|waits for| R3[Resource held by P3]
-    P3[Process 3] -->|waits for| R1[Resource held by P1]
-```
-A closed loop like this — where every process is waiting on the next — is exactly the circular-wait condition, and it is this cycle that a resource-allocation graph is drawn to detect.
+More solved examples:
 
-*Source (GfG): Conditions for Deadlock in Operating System, Banker's Algorithm in Operating System — https://www.geeksforgeeks.org/conditions-for-deadlock-in-operating-system/, https://www.geeksforgeeks.org/bankers-algorithm-in-operating-system-2/*
+- **6 tape drives, each process may need 3. Max processes guaranteed deadlock free?** 6 >= N(3-1)+1 = 2N+1 -> N <= 2.5 -> **N = 2**.
+- **General sufficient condition (n processes, m identical resources, max need S_i):** deadlock cannot occur if **S_1 + S_2 + ... + S_n < m + n** (sum of all maximum needs is less than m + n).
+- **P processes, each max m, total r resources (written question):** deadlock free if r >= P(m-1) + 1.
+- **12 tape drives; P0 max 10 (holds 5), P1 max 4 (holds 2), P2 max 9 (holds 2).** Available = 12 - 9 = 3. Need: P0=5, P1=2, P2=7. P1 (2<=3) runs -> available 5. P0 (5<=5) runs -> available 10. P2 (7<=10) runs. Safe sequence: **P1, P0, P2**.
+
+### Deadlock in databases (written question)
+
+Three basic techniques to control deadlocks:
+1. **Prevention**: lock all items up front, or order the locks; schemes **wait-die** and **wound-wait** use transaction timestamps.
+2. **Detection and recovery**: build a **wait-for graph**; a cycle means deadlock; abort a victim transaction (usually the cheapest) and roll it back.
+3. **Timeouts**: a transaction that waits too long is aborted and retried.
+
+### Comparison table
+
+| Strategy | When it acts | Cost | Example |
+|---|---|---|---|
+| Prevention | Design time | Low resource use | Resource ordering |
+| Avoidance | At each request | Needs max demand known | Banker's algorithm |
+| Detection + recovery | After it happens | Periodic graph check | RAG / wait-for graph |
+| Ignore | Never | Zero | Ostrich (Linux, Windows) |
+
+### Common exam traps & quick MCQ facts
+
+- Four conditions: mutual exclusion, hold and wait, no preemption, circular wait. Remove ONE to prevent deadlock.
+- **Banker's algorithm = deadlock avoidance** (Dijkstra).
+- "Not a deadlock handling strategy": options like "deadlock enforcement/ creation / production" are the odd ones; real ones are prevention, avoidance, detection+recovery, ignoring.
+- Unsafe state does not always mean deadlock; deadlock means unsafe state.
+- Safe sequence may not be unique.
+- Cycle in RAG: single instance = deadlock; multi instance = maybe.
+- Deadlock-free formula: R >= N(M-1)+1.
+- Starvation is different: a process waits a long time but others progress; deadlock = nobody progresses.
+- Request and release of resources are done through **system calls** (answer to the BPSC question).
+- Ostrich algorithm = ignore deadlock.
+- Resource ordering kills circular wait; "request all at start" kills hold-and-wait.
+
+### How to answer the previous questions
+
+- **Define deadlock / draw its diagram / explain with scenario:** definition, 2-process scenario, the P1-R2-P2-R1 diagram.
+- **Four conditions (many variants):** list the four with one line each; add "all four must hold together".
+- **Conditions are not sufficient / single process deadlock / necessary and sufficient:** use the note under the four conditions (multi-instance cycle example; single process cannot make a circular wait).
+- **Deadlock handling / how to remove deadlock:** prevention, avoidance, detection+recovery, ostrich, with the prevention table and recovery methods.
+- **Circular wait explanation:** P1->P2->P3->P1 chain of waits.
+- **Why RAG for detection:** cycle = circular wait; single instance cycle = deadlock.
+- **Banker's matrix questions (need matrix, safe/unsafe, request check, safe sequence):** Need = Max - Allocation, run the safety algorithm step by step as shown.
+- **Resource count questions (6 resources, 6 tapes, P/m/r):** use R >= N(M-1)+1; for "which N could lead to deadlock" pick N above the limit (N=6 in the 6-resource, max-2 case).
+- **Scenario with resources A and B and two processes (DPDC):** draw who holds what, check for a cycle; if both end up waiting on each other = deadlock; if one acquires both in order = no deadlock.
+- **Database deadlock techniques:** the three techniques above.
+
+*Source (GfG): Conditions for Deadlock in Operating System, Banker's Algorithm in Operating System, Deadlock Prevention, Resource Allocation Graph — https://www.geeksforgeeks.org/conditions-for-deadlock-in-operating-system/, https://www.geeksforgeeks.org/bankers-algorithm-in-operating-system-2/, https://www.geeksforgeeks.org/operating-systems/deadlock-prevention/, https://www.geeksforgeeks.org/operating-systems/resource-allocation-graph-rag-in-operating-system/. Wait-die/wound-wait, textbook snapshot table and S_i sum rule: (not from GfG)*
 
 **Previous MCQ questions:**
 - **A system has 6 identical resources and N processes competing for them. Each process can request at most 2 resources. Which one of the following values of N could lead to a deadlock?** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*
@@ -957,11 +1319,76 @@ A closed loop like this — where every process is waiting on the next — is ex
 
 ## Virtual Memory & Page Replacement (Thrashing) (10, 17)
 
+### What is virtual memory?
+
 **Virtual memory** lets a program behave as though it has more memory than the computer actually has, by keeping only the pages currently needed in RAM and leaving the rest on disk.
+
+- Programs use **virtual addresses**; the OS (with the MMU) converts them to **physical addresses** while the program runs.
+- Only the needed parts of a program sit in RAM. The rest stay in the **swap space / page file** on the hard disk or SSD.
+- Analogy: your desk is RAM (small, fast), the cupboard is the disk (big, slow). You keep on the desk only the books you are using now.
+
+Why virtual memory is needed (written question):
+- Run programs **larger than RAM**.
+- Run **more programs at once** (higher degree of multiprogramming, better CPU use).
+- **Isolation**: each process has its own address space, so one cannot read another's memory.
+- Programmers do not worry about how much RAM exists.
+- Less need to buy more RAM immediately.
+
+How it works (short): CPU gives a virtual address -> page table lookup -> if the page is in RAM, use it -> if not, a **page fault** brings it from disk.
+
+Two ways to build it:
+
+| Method | Idea |
+|---|---|
+| Paging | Fixed-size **pages** (virtual) mapped to fixed-size **frames** (RAM); unused pages go to the swap file |
+| Segmentation | Variable-size segments tracked by a segment table |
+
+**Relationship between paging and virtual memory:** virtual memory is the concept (illusion of big memory); paging (specifically **demand paging**) is the common technique used to implement it. The memory-management scheme by which a computer stores and retrieves data from secondary storage for use in main memory is **paging**.
+
+**Demand paging:** a page is brought into RAM only when it is first referenced (lazy loading).
+
+| Point | Virtual memory | Physical (main) memory |
+|---|---|---|
+| Location | Partly on disk (swap) | RAM chips |
+| Size | Can exceed physical RAM | Fixed, limited |
+| Speed | Slower (disk-backed) | Fast |
+| Cost | Cheaper per byte | Costlier |
+| Access | Indirect (paging/swapping) | Direct by CPU |
+| Purpose | Let programs bigger than RAM run | Actual working storage |
+
+Advantages: bigger programs, more multiprogramming, protection, automatic memory management.
+Disadvantages: slower (disk I/O), possible thrashing, extra OS complexity, more disk wear.
+
+Facts for MCQs: virtual memory is located on the **hard disk** (secondary storage); **swap space** exists on the hard disk; the page file/swap partition is used along with RAM as virtual memory.
+
+**Effective Access Time (EAT)** with page fault rate p:
+```
+EAT = (1 - p) x m + p x s
+m = main memory access time, s = page-fault service time
+```
+Example: m = 200 ns, s = 8 ms = 8,000,000 ns, p = 1/1000. EAT = 0.999 x 200 + 0.001 x 8,000,000 = 199.8 + 8000 = about 8200 ns. A tiny fault rate slows memory about 40 times, so p must be very small.
+
+**Cache memory (short note):** a small, very fast memory between CPU and RAM that holds recently/frequently used data (levels L1, L2, L3). Hit = data found in cache; miss = fetch from RAM. It speeds up access (locality of reference). Virtual memory makes RAM look bigger; cache makes RAM look faster.
 
 ### Page faults and page replacement
 
 A **page fault** occurs when a program references a page that is **not currently in RAM**, forcing the OS to fetch it from disk. If RAM is full, the OS must first **evict** (replace) some existing page.
+
+Steps of page-fault handling:
+1. CPU references a page; the page-table valid bit says "not in memory" -> trap to OS.
+2. OS checks the reference is legal (otherwise terminate the process).
+3. OS finds a free frame (or picks a victim page with a replacement algorithm; writes it back if modified/dirty).
+4. OS reads the needed page from disk into the frame.
+5. Page table is updated; the instruction restarts.
+
+```mermaid
+flowchart LR
+    P["Process references a page"] --> C{"In RAM?"}
+    C -->|"Yes - hit"| Use["Use it directly"]
+    C -->|"No - PAGE FAULT"| F["Fetch from disk, evict a page if full"]
+    F --> Use
+```
+Every reference either hits directly in RAM, or triggers the whole fetch-and-possibly-evict cycle that page replacement algorithms are designed to make as cheap as possible.
 
 ```
 FIFO (First-In-First-Out)
@@ -981,20 +1408,49 @@ Optimal
     benchmark to judge other algorithms against.
 ```
 
-### Worked example — counting page faults
+Other algorithms: **MRU** (evict most recently used), **Second Chance / Clock** (FIFO plus a reference bit), **NRU** (Not Recently Used, uses reference and modify bits), **LFU** (least frequently used), **Random**.
 
-```
-Reference string: 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1
-3 frames, all initially empty
+| Algorithm | Victim | Belady's anomaly? | Practical? |
+|---|---|---|---|
+| FIFO | Oldest loaded | Yes | Yes, simple |
+| LRU | Least recently used | No (stack algorithm) | Yes, needs hardware/counters |
+| Optimal | Used farthest in future | No | No (benchmark only) |
+| NRU / Clock | Based on reference bits | Clock may (like FIFO) | Yes |
 
-FIFO   : evict the OLDEST loaded page each time it must replace one
-LRU     : evict whichever of the 3 resident pages was used LONGEST ago
-Optimal : evict whichever resident page is needed FURTHEST in the future
-          (or never again)
+**Belady's anomaly:** with FIFO, more frames can cause MORE faults. Classic string `1 2 3 4 1 2 5 1 2 3 4 5`: FIFO has 9 faults with 3 frames but **10 faults with 4 frames**; LRU has 10 with 3 and 8 with 4 (it behaves normally). The reason: LRU and Optimal are **stack algorithms** (pages in N frames are always a subset of pages in N+1 frames).
 
--> counted by stepping through the string one reference at a time,
-   marking a FAULT whenever the page isn't already in one of the 3 frames
-```
+### Worked examples — counting page faults (all verified by stepping through)
+
+#### Example 1: reference string `7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1`, 3 frames, initially empty
+
+| Algorithm | Page faults |
+|---|---|
+| FIFO | **15** |
+| LRU | **12** |
+| Optimal | **9** |
+
+FIFO walk-through (frames show oldest first): 7 [7] F; 0 [7 0] F; 1 [7 0 1] F; 2 replaces 7 -> [0 1 2] F; 0 hit; 3 replaces 0 -> [1 2 3] F; 0 replaces 1 -> [2 3 0] F; 4 replaces 2 -> [3 0 4] F; 2 replaces 3 -> [0 4 2] F; 3 replaces 0 -> [4 2 3] F; 0 replaces 4 -> [2 3 0] F; 3 hit; 2 hit; 1 replaces 2 -> [3 0 1] F; 2 replaces 3 -> [0 1 2] F; 0 hit; 1 hit; 7 replaces 0 -> [1 2 7] F; 0 replaces 1 -> [2 7 0] F; 1 replaces 2 -> [7 0 1] F. Count = 15.
+
+Method for LRU: at each fault look backward and evict the page whose last use is oldest. Method for Optimal: look forward and evict the page used farthest away (or never).
+
+#### Example 2: reference `1 3 0 3 5 6 3`, 3 frames
+- FIFO: 1 F, 3 F, 0 F, 3 hit, 5 F (evict 1), 6 F (evict 3), 3 F (evict 0) = **6 faults**.
+- LRU = 6 faults as well? Let us check: 1,3,0 (3 F); 3 hit; 5 evicts 1 (F=4); 6 evicts 0 (least recent: 0 used at t3? order of use 1(t1),0(t3),3(t4)) -> evicts 0 (F=5); 3 hit. LRU = **5 faults**.
+
+#### Example 3: LRU, 3 frames, reference `4 7 6 1 2 7 2`
+4 F, 7 F, 6 F -> frames {4,7,6}. 1 F (evict LRU 4) -> {7,6,1}. 2 F (evict LRU 7) -> {6,1,2}. 7 F (7 was evicted, so it is a fault; evict 6) -> {1,2,7}. 2 hit. Total **6 faults**. Always check whether a page was already evicted before calling it a hit.
+
+#### Example 4: LRU, 3 frames, `4 7 6 1 7 6 1 2 7 2`
+4 F, 7 F, 6 F, 1 F (evict 4) {7,6,1}; 7 hit; 6 hit; 1 hit; 2 F (evict 7? recency: 7 used before 6 and 1 -> evict 7) {6,1,2}; 7 F (evict 6) {1,2,7}; 2 hit. Faults = **6**.
+
+#### Example 5: FIFO, 3 frames, `1 3 2 1 4 5 2 3 4 5`
+1 F, 3 F, 2 F -> {1,3,2}. 1 hit. 4 F (evict 1) -> {3,2,4}. 5 F (evict 3) -> {2,4,5}. 2 hit. 3 F (evict 2) -> {4,5,3}. 4 hit. 5 hit. Faults = 6, so **replacements = 6 - 3 initial fills = 3** (if the question asks for faults, the answer is 6).
+
+#### Example 6: LRU, `1 2 4 5 2 1 2 4`, memory holds 3 pages and already has pages 1 and 2 (1 came first)
+1 hit, 2 hit, 4 F (free frame) {1,2,4}; 5 F (evict LRU = 1) {2,4,5}; 2 hit; 1 F (evict 4) {2,5,1}; 2 hit; 4 F (evict 5) {2,1,4}. Page faults = **4**.
+
+#### Example 7: "minimum" (Optimal) policy, 8 frames, pages 1..64 inserted then 64..1
+First 64 references are all faults (64). Frames now hold 57..64. In reverse order 64..57 are hits (8 hits), then 56..1 are 56 faults. Total misses = 64 + 56 = **120** (FIFO, LRU and Optimal all give 120 here).
 
 ### Thrashing
 
@@ -1016,25 +1472,54 @@ Symptom graph:
         +-------------------->    COLLAPSES as more processes are added)
               degree of multiprogramming
 ```
-- Fix: reduce the number of running processes (lower the degree of multiprogramming), or give each process a properly-sized **working set** of frames using the **working-set model**.
 
-| Point | Virtual memory | Physical (main) memory |
+How it grows: low CPU use -> OS adds more processes -> each gets fewer frames -> more page faults -> processes wait on disk -> CPU use falls further -> OS adds even more processes (vicious circle).
+
+Causes: high degree of multiprogramming, too few frames per process, global replacement stealing frames, poor locality.
+
+Effects on performance: very low CPU utilization, long response time, low throughput, heavy disk activity.
+
+Handling techniques:
+- **Working Set Model:** WSS_i = pages used in the last delta references by process i. Total demand D = sum of WSS_i. If D > m (frames available) thrashing occurs; suspend a process. If D <= m, fine.
+- **Page Fault Frequency (PFF):** set upper and lower limits on the fault rate. Above upper limit: give the process more frames. Below lower limit: take frames away.
+- Reduce the degree of multiprogramming, use local replacement, add RAM, improve locality.
+
+| Point | Paging | Thrashing |
 |---|---|---|
-| Location | Partly on disk (swap) | RAM chips |
-| Size | Can exceed physical RAM | Fixed, limited |
-| Speed | Slower (disk-backed) | Fast |
-| Purpose | Let programs bigger than RAM run | Actual working storage |
+| Meaning | Memory management scheme (pages <-> frames) | Excessive paging activity |
+| Effect | Normal operation | CPU mostly idle, system crawls |
 
-```mermaid
-flowchart LR
-    P[Process references a page] --> C{In RAM?}
-    C -->|Yes - hit| Use[Use it directly]
-    C -->|No - PAGE FAULT| F[Fetch from disk, evict a page if full]
-    F --> Use
-```
-Every reference either hits directly in RAM, or triggers the whole fetch-and-possibly-evict cycle that page replacement algorithms are designed to make as cheap as possible.
+### Common exam traps & quick MCQ facts
 
-*Source (GfG): Page Replacement Algorithms in Operating Systems, Belady's Anomaly in Page Replacement Algorithms — https://www.geeksforgeeks.org/operating-systems/page-replacement-algorithms-in-operating-systems/, https://www.geeksforgeeks.org/operating-systems/beladys-anomaly-in-page-replacement-algorithms/*
+- Belady's anomaly occurs in **FIFO** (also Second Chance, Random), never in LRU/Optimal.
+- Optimal gives the fewest faults but is not implementable.
+- With FIFO, increasing frames may increase **or** decrease the faults ("may increase" is the usual answer).
+- Page fault = referenced page not in main memory.
+- Replacements = page faults - initial fills (when frames start empty).
+- Virtual memory resides on the hard disk; swap space is on disk.
+- Virtual memory is implemented by paging (demand paging).
+- EAT = (1-p)m + p x s.
+- Thrashing = more time paging than executing; CPU utilization drops.
+- Cure: working-set model, PFF, lower multiprogramming.
+- LRU and Optimal are stack algorithms.
+- Page = virtual block; frame = physical block; same size.
+- Dirty page = modified; must be written back before replacement.
+
+### How to answer the previous questions
+
+- **Which algorithm suffers Belady's anomaly / what happens when FIFO frames increase:** FIFO; faults may increase.
+- **Paging vs virtual memory relationship:** paging is the mechanism that implements virtual memory.
+- **Count page faults (FIFO/LRU/Optimal, many strings):** draw a table of frames per step, mark F or hit; apply the eviction rule exactly; use the verified answers above for the standard strings.
+- **Replacements vs faults:** subtract the frames filled initially.
+- **Virtual memory located on / besides RAM / swap space exists in:** hard disk.
+- **What is a page fault, when does it occur:** the page-fault definition and 5 steps.
+- **Define/explain virtual memory, why needed, working:** definition, why needed list, how it works.
+- **Physical vs virtual memory, advantages/disadvantages:** comparison table plus the lists.
+- **Thrashing (definition, how it occurs in demand paging, impact on CPU):** the cause/vicious-circle/effect paragraphs and the graph; give the remedies.
+- **Paging and thrashing definitions:** paging (pages/frames) and thrashing.
+- **Virtual memory and cache memory short note:** both parts above.
+
+*Source (GfG): Virtual Memory in Operating System, Page Replacement Algorithms in Operating Systems, Belady's Anomaly in Page Replacement Algorithms, Techniques to handle Thrashing — https://www.geeksforgeeks.org/operating-systems/virtual-memory-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/page-replacement-algorithms-in-operating-systems/, https://www.geeksforgeeks.org/operating-systems/beladys-anomaly-in-page-replacement-algorithms/, https://www.geeksforgeeks.org/operating-systems/techniques-to-handle-thrashing/. Cache note, EAT numeric example and the 15/12/9 counts: (not from GfG, computed by stepping through)*
 
 **Previous MCQ questions:**
 - **Which of the following page replacement algorithms suffers from Belady’s anomaly?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 8 (ET: BIBM)]*
@@ -1069,7 +1554,35 @@ Every reference either hits directly in RAM, or triggers the whole fetch-and-pos
 
 ## Process Management & Process States (11, 14)
 
+### What is a process?
+
 A **process** is a program that is actually running — it has its own memory, its own set of resources, and moves through a well-defined sequence of states during its life.
+
+- **Program** = passive file on disk (a recipe). **Process** = active execution of it (cooking).
+- One program can create many processes (open Chrome twice = 2 processes of one program).
+- To execute programs, the OS creates a number of **processes**, each one running a different program.
+
+Memory layout of a process:
+
+```
+High address
++-----------+
+|  Stack    |  local variables, function calls (grows down)
+|    ...    |
+|  Heap     |  dynamic memory (malloc/new) (grows up)
++-----------+
+|  Data     |  global and static variables
+|  Text     |  program code (instructions)
++-----------+
+Low address
+```
+
+Steps in a process life (written: "write the steps of a process"):
+1. Creation (by a user command, a system start, or another process calling fork).
+2. Ready: waits in the ready queue.
+3. Running: the scheduler gives it the CPU.
+4. Waiting: needs I/O or an event.
+5. Termination: finishes or is killed; the OS frees resources.
 
 ### The five process states
 
@@ -1093,9 +1606,49 @@ stateDiagram-v2
 ```
 "Sleep" and "Old" are **not** real process states — a common exam trap.
 
+Transitions and triggers:
+
+| Transition | Trigger |
+|---|---|
+| New -> Ready | Admitted: resources allocated, loaded in memory |
+| Ready -> Running | Scheduler dispatch (gives the CPU) |
+| Running -> Ready | Preemption: time quantum over, or higher priority arrives |
+| Running -> Waiting | Process asks for I/O or waits for an event |
+| Waiting -> Ready | I/O or event completes |
+| Running -> Terminated | Finished (exit) or killed |
+
+Important facts:
+- A process that **needs I/O switches to the Waiting (Blocked) state**.
+- Waiting -> Running is NOT allowed directly; it must go through Ready.
+- New and Terminated occur only once per process.
+- On a single CPU only **one** process is in Running; with **n CPUs** at most n are Running. The number in **Ready** is NOT limited by n; it depends on memory (the degree of multiprogramming).
+
+Other models: two-state (Running / Not running); seven-state adds **Suspended Ready** and **Suspended Blocked** (process swapped out to disk).
+
+Types by behaviour: **CPU-bound** (mostly computing) and **I/O-bound** (mostly waiting for I/O).
+
+### Schedulers and queues
+
+| Scheduler | Job | Speed |
+|---|---|---|
+| Long-term (job) | Picks which jobs enter memory; controls degree of multiprogramming | Slow |
+| Short-term (CPU) | Picks the next ready process for the CPU | Very fast |
+| Medium-term | Swaps processes out/in (suspend/resume) | Medium |
+
+A common representation of process scheduling is a **queueing diagram**: job queue -> ready queue -> CPU -> (I/O queue -> back to ready queue).
+
+```
+Job queue --> Ready queue --> [ CPU ] --> exit
+                  ^               |
+                  |               v  I/O request
+                  +------- I/O queue (device queue)
+```
+
+**Dispatcher** = gives the CPU to the process chosen by the short-term scheduler (context switch, switch to user mode, jump to the right instruction). **Dispatch latency** = time it takes.
+
 ### The Process Control Block (PCB)
 
-A data structure the OS keeps **one per process**, holding everything needed to manage and later resume it.
+A data structure the OS keeps **one per process**, holding everything needed to manage and later resume it. All PCBs together make up the **process table**, which maps each PID to its PCB.
 ```
 Process ID (PID)         : unique identifier
 Process state              : new/ready/running/waiting/terminated
@@ -1105,7 +1658,52 @@ Memory management info        : page tables, base/limit registers
 Scheduling information         : priority, scheduling queue pointers
 Open file list, I/O status list
 ```
+Also: parent PID, accounting information (CPU time used), user/group IDs.
+
 - The PCB is exactly what a **context switch** saves and restores — switching processes means saving the running one's registers/PC into its PCB, then loading the next one's PCB values back into the CPU.
+- "Four pieces of information in a PCB": PID, process state, program counter, CPU registers.
+
+**Context switch with an example:** CPU runs P1. Timer interrupt fires. OS saves P1's PC and registers into PCB1, loads PCB2, and P2 runs. Later P1 resumes exactly where it stopped. The time spent switching is pure overhead.
+
+### Process creation in UNIX: fork(), exec(), wait()
+
+- **fork()** creates a new process (the child), a copy of the parent. It is the system call used to create a new process in Unix.
+- Return value: **negative** = failed; **0** = you are the child; **positive** = you are the parent (value = child's PID).
+- **exec()** replaces the current process image with a new program. **wait()** makes the parent wait until the child finishes.
+
+```c
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    pid_t p = fork();
+    if (p < 0) {
+        perror("fork failed");
+    } else if (p == 0) {
+        printf("Hello from Child!\n");
+    } else {
+        printf("Hello from Parent!\n");
+    }
+    return 0;
+}
+```
+Line by line: `fork()` splits the program into two; `p == 0` only in the child; the parent gets the child's PID. Output order can vary: either "Parent" first or "Child" first.
+
+**n fork calls in a row** create **2^n processes** in total, i.e. 2^n - 1 child processes. Example: `fork(); fork(); fork(); printf("hello");` prints hello **8 times**.
+
+Parent and child do NOT share variables: if x = 1 before fork, the child changing x to 2 does not change the parent's x.
+
+### Zombie and orphan processes
+
+| Point | Zombie | Orphan |
+|---|---|---|
+| What | Child finished but its entry stays in the process table | Parent ended while the child still runs |
+| Cause | Parent has not called wait() | Parent terminated first |
+| Fixed by | Parent calls wait(); or init reaps it if the parent dies | Adopted by init (PID 1) |
+
+In UNIX, processes that have finished execution but have not yet had their status collected are **zombies** (defunct).
+
+**Daemon:** a background process with no controlling terminal, running continuously. The **printer daemon** (print spooler) runs in the background and sends queued print jobs to the printer.
 
 ### Process vs Thread — a frequent comparison
 
@@ -1117,18 +1715,50 @@ Open file list, I/O status list
 | Communication | Needs inter-process communication (IPC) | Fast, via shared memory |
 | Crash impact | Isolated — one crash doesn't affect others | A bad thread can crash the whole process |
 
+Multi-threaded programs: can do several tasks in one process (UI thread, network thread), are more responsive and make use of multiple cores, but need synchronization and are harder to debug.
+
 ```mermaid
 flowchart LR
-    Nw[New] --> Rd[Ready]
-    Rd -->|dispatch| Rn[Running]
-    Rn -->|I/O wait| Wt[Waiting]
-    Wt -->|I/O done| Rd
-    Rn -->|quantum ends| Rd
-    Rn --> Tm[Terminated]
+    Nw["New"] --> Rd["Ready"]
+    Rd -->|"dispatch"| Rn["Running"]
+    Rn -->|"I/O wait"| Wt["Waiting"]
+    Wt -->|"I/O done"| Rd
+    Rn -->|"quantum ends"| Rd
+    Rn --> Tm["Terminated"]
 ```
 A process spends its whole life moving between these states, and the PCB is simply the OS's running record of exactly where in that cycle each process currently is.
 
-*Source (GfG): States of a Process in Operating Systems, Process Control Block in OS — https://www.geeksforgeeks.org/operating-systems/states-of-a-process-in-operating-systems/, https://www.geeksforgeeks.org/operating-systems/process-control-block-in-os/*
+### Common exam traps & quick MCQ facts
+
+- Five states: New, Ready, Running, Waiting (Blocked), Terminated. "Sleep", "Old", "Idle" = not states.
+- Process doing I/O goes to Waiting/Blocked, then back to Ready (never directly to Running).
+- Unix process creation call = **fork()**.
+- fork returns 0 to the child, child PID to the parent.
+- n forks = 2^n processes.
+- PCB holds PID, state, PC, registers, memory info, scheduling info, open files.
+- Zombie = finished, not yet reaped; orphan = parent died first.
+- Ready-state processes with n CPUs: no fixed limit by n (only n can be running).
+- Long-term scheduler controls degree of multiprogramming; short-term is fastest.
+- Process = program in execution; thread = lightweight process.
+- Context switch time is overhead.
+- Daemon = background service process (printer spooler).
+- Medium-term scheduler does swapping.
+
+### How to answer the previous questions
+
+- **What is a process / its steps / five states:** definition, lifecycle steps, five-state list with one-line meaning each.
+- **Draw process state diagram (New, Ready, Wait, Run, Terminated):** use the diagram and transition table; label every arrow.
+- **Explain a state's work (Bangla questions):** one line per state plus the transition trigger.
+- **PCB definition and contents / four items:** PCB paragraph and list.
+- **Context switch with example:** the P1/P2 example.
+- **Process vs thread:** comparison table, 5 points.
+- **MCQ: which is not a state / not a state in PCB:** pick sleep/old/idle-type option.
+- **MCQ: process needs I/O switches to:** waiting/blocked.
+- **MCQ: fork / zombie / daemon / max ready processes:** use the facts above.
+- **MCQ: common representation of process scheduling:** queueing diagram.
+- **MCQ: "main program in an OS is called":** the kernel (verify wording of options).
+
+*Source (GfG): States of a Process in Operating Systems, Process Table and Process Control Block (PCB), Zombie and Orphan Processes in C, fork() System Call — https://www.geeksforgeeks.org/operating-systems/states-of-a-process-in-operating-systems/, https://www.geeksforgeeks.org/operating-systems/process-table-and-process-control-block-pcb/, https://www.geeksforgeeks.org/operating-systems/zombie-and-orphan-processes-in-c/, https://www.geeksforgeeks.org/operating-systems/fork-system-call/. Memory layout, dispatcher, daemon, queueing diagram: (not from GfG)*
 
 **Previous MCQ questions:**
 - **A process needs I/O operations, it switches to _____** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
@@ -1161,43 +1791,57 @@ A process spends its whole life moving between these states, and the PCB is simp
 
 ## Memory Management & Paging (3, 17)
 
+### What is memory management?
+
 **Memory management** is how the OS allocates, tracks and protects the RAM shared among many running processes.
 
-### Paging
+Goals: let many processes live in RAM together (multiprogramming), protect one process from another, use RAM efficiently, and let programs run even if bigger than RAM (virtual memory).
 
-Divides a process's **logical (virtual) address space** into fixed-size **pages**, and physical RAM into equal-sized **frames**. A **page table** maps each page to whichever frame currently holds it.
-```
-Logical address = Page Number + Offset
-
-Number of pages = logical address space / page size
-Offset bits      = log2(page size)
-Page number bits = total address bits - offset bits
-```
-
-### Worked example
+Memory hierarchy (written: draw and explain):
 
 ```
-16-bit logical address, page size 1 KB (2^10 bytes)
-
-Logical address space = 2^16 bytes
-Number of pages = 2^16 / 2^10 = 2^6 = 64 pages
-
-Offset bits      = log2(2^10) = 10 bits
-Page number bits = 16 - 10 = 6 bits     (check: 2^6 = 64 pages, matches)
+        fastest, smallest, costliest
+              [ Registers ]        inside CPU
+              [ Cache (L1/L2/L3) ]
+              [ Main memory RAM ]
+              [ Secondary: SSD / HDD ]
+              [ Tertiary: tape, optical ]
+        slowest, largest, cheapest
 ```
-- **Page sizes are always a power of 2** because that makes splitting an address into "page number" and "offset" a trivial bit operation (just slice the binary address), instead of needing actual division.
+Going down: capacity increases, cost per byte drops, speed drops.
 
-### Segmentation
+Address types: **logical (virtual) address** is generated by the CPU; **physical address** is the real RAM location; the **MMU** (Memory Management Unit) converts one into the other.
 
-Divides a program into **variable-size, logical** chunks — code, data, stack, each matching a natural unit of the program — rather than fixed-size pages.
+### Allocation techniques
 
-| Point | Paging | Segmentation |
+| Technique | Idea | Problem |
 |---|---|---|
-| Block size | Fixed | Variable |
-| Decided by | Hardware (fixed size) | The programmer/compiler (logical units) |
-| Matches program structure | No | Yes |
-| Fragmentation | Internal (wasted space inside the last page) | External (gaps between segments) |
-| Address form | Page number + offset | Segment number + offset |
+| Single contiguous | OS + one user process | No multiprogramming |
+| Fixed partitions | RAM split into fixed-size parts | Internal fragmentation |
+| Variable partitions | Partition created to fit each process | External fragmentation |
+| Paging | Fixed-size pages in any free frames (non-contiguous) | Internal fragmentation (last page) |
+| Segmentation | Variable-size logical segments (non-contiguous) | External fragmentation |
+| Segmentation with paging | Segments divided into pages | More complex |
+
+#### Placement algorithms for contiguous allocation
+
+| Algorithm | Rule |
+|---|---|
+| First fit | First hole big enough |
+| Best fit | Smallest hole that fits (least leftover) |
+| Worst fit | Largest hole (biggest leftover) |
+| Next fit | First fit, but start searching from the last allocation point |
+
+**Worked example (Janata Bank question):** Jobs: J1 = 90k, J2 = 20k, J3 = 50k, J4 = 200k. Blocks: B1 = 50k, B2 = 100k, B3 = 90k, B4 = 200k, B5 = 50k.
+
+| Job | First fit | Best fit | Worst fit |
+|---|---|---|---|
+| J1 90k | B2 (10k left) | B3 (0 left) | B4 (110k left) |
+| J2 20k | B1 (30k left) | B1 (30k left) | B4 (90k left) |
+| J3 50k | B3 (40k left) | B5 (0 left) | B2 (50k left) |
+| J4 200k | B4 (0 left) | B4 (0 left) | **cannot be placed** (largest free hole is 90k) |
+
+Result: first fit and best fit place all 4 jobs; worst fit fails for J4. Best fit leaves the least wasted space here.
 
 ### Fragmentation
 
@@ -1210,18 +1854,140 @@ External fragmentation   : wasted space BETWEEN allocated blocks — free
                            small in any one piece to satisfy a new request
 ```
 
+| Point | Internal | External |
+|---|---|---|
+| Where | Inside an allocated block | Between blocks |
+| Cause | Fixed-size blocks / paging | Variable-size blocks / segmentation |
+| Cure | Smaller pages, variable partitions | **Compaction**, paging |
+| Example | 10 KB process in a 12 KB partition wastes 2 KB | Holes 5K+6K+4K free, but a 10K process cannot fit |
+
+### Paging
+
+Divides a process's **logical (virtual) address space** into fixed-size **pages**, and physical RAM into equal-sized **frames**. A **page table** maps each page to whichever frame currently holds it. Page size = frame size.
+```
+Logical address = Page Number + Offset
+
+Number of pages = logical address space / page size
+Offset bits      = log2(page size)
+Page number bits = total address bits - offset bits
+```
+
+Steps of address translation:
+1. CPU produces logical address (p, d).
+2. Use p as an index in the page table -> frame number f (check the valid bit).
+3. Physical address = (f, d): the offset d stays the same.
+4. If the page is not in memory -> page fault (load it from disk).
+
+```mermaid
+flowchart LR
+    L["Logical address: page number + offset"] --> PT["Page Table"]
+    PT --> F["Physical address: frame number + offset"]
+```
+The page table's whole job is this one lookup — translating the page number a process thinks it's using into the real frame number where that data actually lives in RAM.
+
+**Page table** (one per process): one entry per page; each entry has the frame number plus control bits (valid/invalid, protection, dirty, reference). Example: page 0 -> frame 5, page 1 -> frame 2, page 2 -> frame 7. Page table is kept in main memory; the **TLB** (Translation Lookaside Buffer) is a small fast cache of recent page-table entries. Without TLB every access takes 2 memory reads (page table + data): EAT = m + m = 2m.
+
+TLB effective access time: EAT = h x (t + m) + (1 - h) x (t + 2m) where h = hit ratio, t = TLB time, m = memory time.
+
+The OS also keeps a **frame table** that records how many frames exist, which are allocated and which are free (answer to "to keep track of how many frames have been allocated, how many are there, and how many are available").
+
+Logical memory is broken into blocks of the same size called **pages** (physical memory into **frames**).
+
+**Demand paging:** load a page only when it is needed (first reference causes a page fault). Saves memory and I/O; pure demand paging starts with no pages in memory.
+
+### Worked examples (calculation styles)
+
+#### Example 1: 16-bit logical address, page size 1 KB
+```
+16-bit logical address, page size 1 KB (2^10 bytes)
+
+Logical address space = 2^16 bytes
+Number of pages = 2^16 / 2^10 = 2^6 = 64 pages
+
+Offset bits      = log2(2^10) = 10 bits
+Page number bits = 16 - 10 = 6 bits     (check: 2^6 = 64 pages, matches)
+```
+
+#### Example 2: 512 pages, 2 KB page size, 128 frames
+- Offset bits = log2(2 KB) = log2(2^11) = 11.
+- Logical address bits = log2(512) + 11 = 9 + 11 = **20 bits** (logical space = 1 MB).
+- Physical address bits = log2(128) + 11 = 7 + 11 = **18 bits** (physical memory = 256 KB).
+- Page table has 512 entries; each entry needs at least 7 bits for the frame number.
+
+#### Example 3: total pages for 32-bit address space, 4 KB pages
+Page size 4 KB = 2^12. Pages = 2^32 / 2^12 = 2^20 = **1,048,576 pages**. Offset = 12 bits, page number = 20 bits.
+
+#### Example 4: TLB tag size
+32-bit virtual address, 4 KB pages, TLB with 128 entries, 4-way set associative.
+- Offset = 12 bits -> virtual page number = 32 - 12 = 20 bits.
+- Number of sets = 128 / 4 = 32 = 2^5 -> index = 5 bits.
+- Tag = 20 - 5 = **15 bits**.
+
+#### Example 5: effective access time with page table in memory
+m = 100 ns. Without TLB: 100 + 100 = 200 ns. With TLB (t = 10 ns), hit ratio 90%: EAT = 0.9 x (10+100) + 0.1 x (10+200) = 99 + 21 = **120 ns**.
+
+**Why page sizes are always a power of 2:** an address then splits into page number and offset just by slicing bits (high bits = page, low bits = offset), with no division or modulus; hardware stays simple and fast, and the page count is exact.
+
+### Segmentation
+
+Divides a program into **variable-size, logical** chunks — code, data, stack, each matching a natural unit of the program — rather than fixed-size pages.
+
+- Logical address = (segment number s, offset d).
+- **Segment table** entry = **base** (start address) + **limit** (size). Physical address = base + offset, but only if offset < limit; otherwise a **segmentation fault / trap**.
+- Advantages: matches the programmer's view, no internal fragmentation, easy sharing/protection per segment.
+- Disadvantages: external fragmentation, variable-size management, harder than paging.
+
+| Point | Paging | Segmentation |
+|---|---|---|
+| Block size | Fixed | Variable |
+| Decided by | Hardware (fixed size) | The programmer/compiler (logical units) |
+| Matches program structure | No | Yes |
+| Fragmentation | Internal (wasted space inside the last page) | External (gaps between segments) |
+| Address form | Page number + offset | Segment number + offset |
+| Table | Page table | Segment table (base + limit) |
+| Visible to user | No | Yes |
+| Speed | Faster | Slower |
+
 ### Swapping
 
 Moving an entire process **out** of main memory to disk (and back in later) to free up RAM for other processes — a coarser-grained relative of paging.
 
-```mermaid
-flowchart LR
-    L["Logical address<br/>(page # + offset)"] --> PT[Page Table]
-    PT --> F["Physical address<br/>(frame # + offset)"]
-```
-The page table's whole job is this one lookup — translating the page number a process thinks it's using into the real frame number where that data actually lives in RAM.
+- Swap out: a low-priority or blocked process goes to the **backing store**; swap in: it is brought back when needed.
+- Done by the **swapper** (the medium-term scheduler). Used when RAM is full, to raise the degree of multiprogramming, and in priority scheduling (roll out lower priority, roll in higher).
+- Cost: disk transfer is slow.
 
-*Source (GfG): Paging vs. Segmentation, Memory Management in Operating System — https://www.geeksforgeeks.org/operating-systems/difference-between-paging-and-segmentation/, https://www.geeksforgeeks.org/operating-systems/memory-management-in-operating-system/*
+Difference swapping vs paging: swapping moves a whole process; paging moves individual pages.
+
+### Common exam traps & quick MCQ facts
+
+- Pages = logical blocks; frames = physical blocks; same size.
+- Paging: internal fragmentation only. Segmentation: external fragmentation only (classic answer).
+- Compaction removes external fragmentation.
+- Best fit = smallest sufficient hole; worst fit = largest hole.
+- Page size is a power of 2 (cheap bit-slicing).
+- Offset bits = log2(page size); page-number bits = address bits - offset bits.
+- Number of pages = logical address space / page size.
+- Segment table has base and limit; page table has frame numbers.
+- TLB = cache for page-table entries; reduces the 2-access penalty.
+- Frame table tracks which frames are free/allocated.
+- The swapper swaps processes in and out.
+- Demand paging = lazy loading of pages.
+- Logical (CPU) address vs physical (RAM) address; MMU converts.
+
+### How to answer the previous questions
+
+- **Page/address calculation (16-bit, 1 KB; 512 pages 2 KB 128 frames; 32-bit with 4 KB; CS specification questions):** write the formulas, compute offset bits, page-number bits, number of pages/frames, as in Examples 1-3. For a TLB tag question follow Example 4.
+- **Paging vs segmentation:** the comparison table (6-8 rows).
+- **Swapping + internal vs external fragmentation:** swapping section, fragmentation table with one numerical example each.
+- **Memory hierarchy with diagram:** the hierarchy diagram plus the speed/cost trend.
+- **Demand paging:** definition above plus page-fault idea.
+- **First/best/worst fit job allocation (Janata Bank):** use the table above and state which fits best.
+- **Page table with example:** the page 0 -> frame 5 example and the translation steps.
+- **Why page sizes are powers of 2:** bit slicing answer.
+- **"The ____ swaps process in and out":** swapper.
+- **Frames allocated/available tracking:** frame table.
+
+*Source (GfG): Paging in Operating Systems, Memory Management in Operating System, Segmentation in Operating System, Paging vs. Segmentation — https://www.geeksforgeeks.org/operating-systems/paging-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/memory-management-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/segmentation-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/difference-between-paging-and-segmentation/. Memory hierarchy sketch, TLB EAT formula and numeric examples: (not from GfG)*
 
 **Previous MCQ questions:**
 - **To keep track of how many frames have been allocated, how many are there, and how many are available, operating system maintain a—** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*
