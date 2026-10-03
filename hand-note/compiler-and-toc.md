@@ -31,19 +31,40 @@ Source: `all-previous-year-answer/written-answers/compiler-and-toc.md` and `all-
 
 ## Compiler vs Interpreter (and Language Translators) (0, 8)
 
+### Why do we need language translators?
+- A computer understands only **machine language** (0s and 1s). Humans write in **high-level languages** (C, Python) or **assembly language**.
+- A **language processor (language translator)** is a program that converts source code from one language into another language or into machine code.
+- Real-life analogy: a **compiler** is like translating a whole book and then giving you the finished translated book. An **interpreter** is like a live translator who speaks each sentence to you as soon as the speaker says it.
+
+### The three language processors
+| Processor | Input | Output | Note |
+|---|---|---|---|
+| **Assembler** | Assembly language (mnemonics: `ADD`, `MOV`, `SUB`, `MUL`) | Machine code | The first interface between human and machine; depends on the processor (8085 vs 8086) |
+| **Compiler** | High-level language | Machine / assembly code | Translates the whole program at once |
+| **Interpreter** | High-level language | Executes directly | Translates and runs one statement at a time |
+
 ### What is a compiler?
 - A compiler is a translator. It takes a **high-level language** program and produces **low-level code** (machine or assembly code).
 - It translates the **whole program at once**, before running it.
 - It creates an **executable file** (like `.exe`).
-- It checks many errors (syntax, some semantic errors, limits, ranges) and shows **all errors after compilation**.
-- After compilation you do **not need the source code** to run the program.
+- It checks many errors (syntax, some semantic errors, limits, ranges) and shows **all errors after compilation**, with line numbers.
+- After a successful compile you do **not need the source code** to run the program. The object code can run again and again without re-translation.
+- Any change in source code needs a **full recompile**.
 - Language examples: **C, C++, C#**, Go, Rust.
+
+### How a compiler works (steps)
+1. You write the source file (`prog.c`).
+2. The compiler scans the **entire** file (lexical, syntax, semantic analysis).
+3. If there are errors, it prints a list of **all** of them and no executable is made.
+4. If there are no errors, it makes **object code**, then the linker makes the final executable.
+5. You run the executable many times without the compiler.
 
 ### What is an interpreter?
 - An interpreter reads and **runs the program line by line** (statement by statement).
-- It does **not create a separate executable file**.
+- It does **not create a separate executable file** and does **not save** machine code.
 - It stops at the **first error** it meets, so errors show **one at a time**.
 - You need the **source code every time** you run it.
+- Interpreters are usually **smaller** than compilers.
 - Language examples: **Python, Ruby, Perl, JavaScript, MATLAB, SNOBOL**.
 - **"Interpreted language" (written question):** a language whose programs are mostly executed by an interpreter at run time, without first producing a standalone executable. Python is the standard example.
 
@@ -60,7 +81,9 @@ Source: `all-previous-year-answer/written-answers/compiler-and-toc.md` and `all-
 | Change in source | Must recompile | Just run again |
 | Optimization | Full, up-front optimization possible | Limited |
 | Memory | More (object code kept) | Less |
+| Intermediate code | Yes | No |
 | CPU use | Higher during compile | Lower |
+| Security | Better (source not shipped) | More exposed |
 | Model | Linking-loading model | Interpretation model |
 | Typical use | Production software | Development, scripting |
 | Examples | C, C++, C# | Python, Ruby, Perl |
@@ -76,6 +99,16 @@ Source: `all-previous-year-answer/written-answers/compiler-and-toc.md` and `all-
 - Interpreted languages: many errors found **while running**; extra run-time overhead; source code can run on many platforms if the interpreter is present.
 - **Note:** The line is not strict. Java compiles to bytecode, then the JVM interprets or compiles it. (This Java point is **not from GfG**'s fetched pages.)
 
+### Small example to feel the difference
+Take this Python-like program with an error on line 3:
+```
+print("A")
+print("B")
+print("C"        # missing bracket
+```
+- An **interpreter** may run lines 1 and 2 (printing A and B) and then stop with an error at line 3 (for Python, the whole file is parsed first, but the idea of "execute and stop at the failing statement" applies to most classic interpreters, e.g. BASIC).
+- A **compiler** reads the whole file first, reports the error, and produces **no program** at all, so nothing is printed.
+
 ### Role of each (written question)
 - **Compiler role:** turn source into fast machine code, check errors, optimize.
 - **Interpreter role:** run code quickly during development, help testing and scripting.
@@ -84,6 +117,7 @@ Source: `all-previous-year-answer/written-answers/compiler-and-toc.md` and `all-
 - **Assembler:** assembly language → machine code.
 - **Compiler:** high-level → machine/assembly code.
 - **Interpreter:** executes high-level code directly.
+- (Not from GfG) **Preprocessor** handles `#include`, macros before compiling; **linker** joins object files; **loader** puts the program in memory.
 
 ### Phases of a compiler (asked with this question)
 - The six phases are: **lexical analysis → syntax analysis → semantic analysis → intermediate code generation → code optimization → code generation**. See the "Phases of a Compiler" topic.
@@ -101,7 +135,28 @@ flowchart LR
 ```
 A compiler translates first and runs later. An interpreter translates and runs together.
 
-*Source (GfG): Difference Between Compiler and Interpreter; Difference between Compiled and Interpreted Language; Phases of a Compiler — https://www.geeksforgeeks.org/compiler-design/difference-between-compiler-and-interpreter/ ; https://www.geeksforgeeks.org/compiler-design/compiler-vs-interpreter-2/ ; https://www.geeksforgeeks.org/compiler-design/phases-of-a-compiler/. The open-source advantages/disadvantages and the Java note are not from GfG.*
+### Common exam traps & quick MCQ facts
+- Compiler = **whole program**; interpreter = **line by line**.
+- Compiler shows **all errors together**; interpreter shows the **first error** and stops.
+- Compiled code runs **faster**; interpreter-based execution is **slower**.
+- Interpreter **does not produce** object code; compiler **does**.
+- Compiler needs **more memory** (object code); interpreter needs less.
+- Compiler follows the **linking-loading model**; interpreter follows the **interpretation model**.
+- Interpreter is **easier to debug**; compiler gives better optimization.
+- C, C++, C# are compiler-based; Python, Ruby, Perl, SNOBOL, MATLAB are interpreter-based.
+- Assembler translates **assembly to machine code** (not high-level).
+- After compiling, the **source file is not needed** to run the program.
+- Production software uses compilers; development/scripting uses interpreters.
+- "Which translator needs source code every time?" → **Interpreter**.
+
+### How to answer the previous questions
+- **"Difference between interpreter and compiler" (asked in 7+ exams):** write the exam table above. For 5 marks give 6-8 points (unit of translation, output, speed, errors, debugging, source needed, memory, examples). Add 1 example for each (C for compiler, Python for interpreter).
+- **"What are compilers and interpreters? Their role and differences, plus open-source pros/cons":** define both (2 lines each), give "role of each", the difference table, then the open-source list.
+- **"Difference + phases of a compiler":** table, then list six phases in order with one line each.
+- **"Define an interpreted language":** use the definition above and name Python/Ruby/Perl.
+- **Bangla question ("Compiler ও Interpreter এর পার্থক্য"):** same table; you may write the points in Bangla with English terms.
+
+*Source (GfG): Difference Between Compiler and Interpreter; Difference between Compiled and Interpreted Language; Language Processors: Assembler, Compiler and Interpreter; Phases of a Compiler — https://www.geeksforgeeks.org/compiler-design/difference-between-compiler-and-interpreter/ ; https://www.geeksforgeeks.org/compiler-design/compiler-vs-interpreter-2/ ; https://www.geeksforgeeks.org/compiler-design/language-processors-assembler-compiler-and-interpreter/ ; https://www.geeksforgeeks.org/compiler-design/phases-of-a-compiler/. The open-source advantages/disadvantages, the Java note, the example-program remark and the preprocessor/linker line are not from GfG.*
 
 **Previous Written questions:**
 - **b) Write down the difference between Interpreter and Compiler?** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1036 (ET: BUET)], [BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 672 (ET: N/A)], [CAAB Assistant Programmer (AP) 2022 compact it 725 (ET: N/A)], [PGCB Sub-Assistant Engineer (CSE) 30.09.2021 compact it 865 (ET: BUET)], [Combined Bank Officer (IT) 03.01.2026 debug it (ET: N/A)], [BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 678 (ET: N/A)]*
@@ -186,7 +241,58 @@ flowchart LR
 ```
 A regular expression, an NFA and a DFA all describe the same class of languages.
 
-*Source (GfG): Regular Expressions, Regular Grammar and Regular Languages; Designing Finite Automata from Regular Expression; GATE CS 2020 Q17; Closure properties of Regular languages — https://www.geeksforgeeks.org/theory-of-computation/regular-expressions-regular-grammar-and-regular-languages/ ; https://www.geeksforgeeks.org/theory-of-computation/designing-finite-automata-from-regular-expression-set-1/ ; https://www.geeksforgeeks.org/questions/which-one-of-the-following-regular-expressions-represents-the-1/ ; https://www.geeksforgeeks.org/closure-properties-of-regular-languages/. The number-of-0s RE and the bank-answer notes are not from GfG.*
+
+### Regular expression operators in order (precedence)
+- From highest to lowest: **Kleene star `*`** → **concatenation** → **union `+` or `|`**.
+- So `ab*` means `a(b*)`, not `(ab)*`; and `a+bc` means `a + (bc)`.
+- Use brackets to change the order: `(ab)*` = ab repeated.
+
+### More worked examples (build the RE step by step)
+1. **Strings over {a, b} that start with a:** first symbol `a`, then anything → `a(a+b)*`.
+2. **Strings that end with b:** `(a+b)*b`.
+3. **Strings of length exactly 2:** `(a+b)(a+b)`. **Length at most 2:** `(ε+a+b)(ε+a+b)`.
+4. **Even length strings:** `((a+b)(a+b))*`.
+5. **At least two 0s:** `(0+1)*0(0+1)*0(0+1)*` (this is the GfG example `(0+1)0(0+1)0(0+1)` idea with stars so extra symbols are allowed).
+6. **No two consecutive a's** (GfG example): `(b + ab)*(a + ε)`. Every `a` is followed by `b` or is the last symbol.
+7. **Strings with exactly one 1:** `0*10*`.
+8. **GfG equivalence:** `0*(10*)*` = all strings over {0,1} (any string can be cut into 0's and "1 followed by zeros" blocks).
+
+### Regular expression → NFA (Thompson idea, simple view)
+| RE | Machine |
+|---|---|
+| `a` | start --a--> final |
+| `R1 + R2` | new start with ε-moves to both machines; both finish with ε to a new final |
+| `R1 R2` | final of R1 joined by ε to start of R2 |
+| `R*` | ε loop back from final to start, and an ε bypass from start to final |
+
+### Grammar view and language view together
+- A **regular language** can be given by: a **regular expression**, a **DFA/NFA**, or a **regular grammar**. All three are equal in power.
+- Regular grammar example `S → aS | bS | ε` generates **{a, b}\*** (all strings).
+- **Languages that are NOT regular:** `aⁿbⁿ`, balanced brackets, palindromes. A finite automaton cannot count without limit.
+
+### Where regular expressions are used
+- Text search (grep), form validation (email, phone), lexical analysis (token patterns), find-and-replace in editors.
+
+### Common exam traps & quick MCQ facts
+- Precedence: star > concatenation > union.
+- `a+` in theory books means **union** (`a + b`); `a⁺` (superscript) means one-or-more.
+- `ε` is the empty **string**; `∅` is the empty **language**. `∅*` = {ε}.
+- Complement, union, intersection, difference, reversal: **all closed** for regular languages.
+- **Not closed:** arbitrary subset, infinite union.
+- Odd number of 1's: `0*10*(10*10*)*`-style forms; a safe test string is `1101` (3 ones, must be accepted) and `0100` (1 one).
+- Even number of a's needs a RE with **two a's per block** (pairing idea).
+- RE for binary divisible by 3: `(0|1(01*0)*1)*`.
+- Right-linear grammar `A → aB | a`; left-linear `A → Ba | a`.
+- Complement of a DFA: **swap final and non-final states** (DFA must be complete).
+- Emptiness, finiteness, membership, equivalence are **decidable** for regular languages.
+- RE is converted to NFA easily; DFA gives the fastest membership test.
+
+### How to answer the previous questions
+- **"Complement of a regular set is-":** answer **regular** (closure under complement; swap final/non-final states in a complete DFA).
+- **"RE for odd number of 1's" (3 MCQs):** pick the option equal to `(0*10*1)*0*10*` or `(0+10*1)*10*` or GfG's `10*(0*10*10*)*`. Test each option on `1`, `10`, `1101`, `10101`, `0100`: it must accept all of them and reject `11`. Options that force ending in 1 or lose zeros between blocks are wrong.
+- **"RE for two consecutive 0s and two consecutive 1s":** write two union terms (00 before 11, and 11 before 00): `(0+1)*00(0+1)*11(0+1)* + (0+1)*11(0+1)*00(0+1)*`. Explain why one term fails on `1100`, and why `0011` glued together is wrong.
+
+*Source (GfG): Regular Expressions, Regular Grammar and Regular Languages; Designing Finite Automata from Regular Expression; GATE CS 2020 Q17; Closure properties of Regular languages — https://www.geeksforgeeks.org/theory-of-computation/regular-expressions-regular-grammar-and-regular-languages/ ; https://www.geeksforgeeks.org/theory-of-computation/designing-finite-automata-from-regular-expression-set-1/ ; https://www.geeksforgeeks.org/questions/which-one-of-the-following-regular-expressions-represents-the-1/ ; https://www.geeksforgeeks.org/closure-properties-of-regular-languages/. The number-of-0s RE and the bank-answer notes are not from GfG. Extra: https://www.geeksforgeeks.org/closure-properties-of-regular-languages/ (re-read for closure/decision properties). The precedence list, extra RE examples and Thompson table are standard theory, not from GfG.*
 
 **Previous MCQ questions:**
 - **Complement of a regular set is-** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*
@@ -290,7 +396,71 @@ flowchart TD
 ```
 You keep replacing variables until only terminals are left. The picture of these steps is the parse tree.
 
-*Source (GfG): What is Context-Free Grammar; Ambiguous Grammar; Removal of Ambiguity; Chomsky Hierarchy — https://www.geeksforgeeks.org/what-is-context-free-grammar/ ; https://www.geeksforgeeks.org/compiler-design/ambiguous-grammar/ ; https://www.geeksforgeeks.org/removal-of-ambiguity-converting-an-ambiguos-grammar-into-unambiguos-grammar/ ; https://www.geeksforgeeks.org/chomsky-hierarchy-in-theory-of-computation/. The "bab" tree, decimal-palindrome grammar and the 7-vs-9 numeric check are the writer's own (not from GfG).*
+
+### Language of a grammar
+- **L(G) = { w ∈ T* | S ⇒* w }** : all terminal strings that S can derive in zero or more steps.
+- `⇒` is one step; `⇒*` is zero or more steps.
+
+### What is NOT a CFG
+- A rule with a **terminal on the left** (like `a → bSa`) is not context-free. The left side must be **one variable**.
+
+### CFG vs finite automata vs regular expressions (GfG)
+| Model | What it does |
+|---|---|
+| Finite automaton | Accepts or rejects a string by computation |
+| Regular expression | Matches strings by describing structure |
+| CFG | **Generates** strings by recursive replacement |
+
+### More CFG design examples
+| Language | Grammar |
+|---|---|
+| aⁿbⁿ (n ≥ 0) | `S → aSb \| ε` |
+| Balanced parentheses | `S → ε \| (S) \| SS` |
+| Arithmetic expressions (GfG) | `E → int \| E Op E \| (E)`, `Op → + \| - \| * \| /` |
+| Equal a's and b's | `S → aSb \| bSa \| SS \| ε` |
+| Strings over {a,b} ending in a | `S → AS' ...` simpler: `S → aS \| bS \| a` |
+
+- GfG derivation: `E ⇒ E Op E ⇒ E Op int ⇒ int Op int ⇒ int / int` (a rightmost derivation).
+
+### More on ambiguity
+- **GfG example 2:** `E → I | E+E | E*E | (E)`, `I → 0|1|...|9`. String `3*2+5` has two leftmost derivations: `E ⇒ E*E ⇒ I*E ⇒ 3*E+E ⇒ 3*2+5` and `E ⇒ E+E ⇒ E*E+E ⇒ 3*2+5`.
+- Other ambiguous grammars: `S → aS | Sa | ε`, `A → AA | (A) | a`, `S → SS | AB`.
+- **Left and right recursion together** (`S → SaS | ε`) gives ambiguity.
+- A grammar can be ambiguous **even without recursion** (`S → aB | ab`, string `ab`).
+- **Inherently ambiguous language:** every grammar for it is ambiguous. Example: `{aⁿbⁿcᵐdᵐ} ∪ {aⁿbᵐcᵐdⁿ}`.
+- **Four ways to remove ambiguity (GfG):** simplify rules; set precedence and associativity; fix left recursion; left-factor common prefixes (`A → αβ | αγ` becomes `A → αA'`, `A' → β | γ`).
+- Ambiguity cannot always be removed, and there is **no algorithm** to decide if a CFG is ambiguous (undecidable).
+
+### Step-by-step: build a parse tree from a derivation
+1. Put S at the root.
+2. For each rule applied, give the replaced variable children = the right-hand-side symbols, left to right.
+3. Repeat for each new variable (leftmost first for LMD).
+4. Read leaves from left to right; they must spell the string.
+
+Example with `E → E+T | T`, `T → T*F | F`, `F → (E) | id` for `id + id * id`:
+`E ⇒ E+T ⇒ T+T ⇒ F+T ⇒ id+T ⇒ id+T*F ⇒ id+F*F ⇒ id+id*F ⇒ id+id*id`. The `*` ends up deeper in the tree than `+`, so `*` is done first.
+
+### Common exam traps & quick MCQ facts
+- CFG = 4-tuple **(V, T, P, S)**.
+- Left side of each CFG rule = exactly **one non-terminal**.
+- CFG cannot check **semantics** (types, declarations).
+- Ambiguous = one string, **two or more parse trees** (or two LMDs/RMDs).
+- Number of steps in a derivation = number of rules applied. For `A → aA | a | b` and `aab`: **3**.
+- Palindrome CFG: `S → ε | a | b | aSa | bSb`.
+- Regular languages ⊂ context-free languages; the CFG machine is the **PDA**.
+- Left recursion → left associativity; right recursion → right associativity.
+- Precedence is encoded by **levels of non-terminals** (E, T, F).
+- Parse tree: root = start symbol, leaves = terminals, internal nodes = variables.
+- Ambiguity detection is **undecidable**.
+
+### How to answer the previous questions
+- **"Number of steps to get aab from A → aA|a|b":** `A ⇒ aA ⇒ aaA ⇒ aab` = 3 steps.
+- **"Show E → E+E | E*E | id is ambiguous for id+id*id" (asked twice):** write two different leftmost derivations or draw the two trees shown above, state the two meanings `id+(id*id)` and `(id+id)*id`, and conclude ambiguous. Optionally give the fix (E, T, F grammar).
+- **"CFG for a palindrome number":** use the digit-palindrome grammar `S → dSd | d | ε` for each digit d, show one derivation.
+- **"Context free grammar (like as ...)":** define G=(V,T,P,S), give `S → aSb | ε`, derive `aabb`.
+- **"Derivation tree for bab from S → bSb | a | b":** `S ⇒ bSb ⇒ bab`; draw the tree with root S, children b, S, b and S → a.
+
+*Source (GfG): What is Context-Free Grammar; Ambiguous Grammar; Removal of Ambiguity; Chomsky Hierarchy — https://www.geeksforgeeks.org/what-is-context-free-grammar/ ; https://www.geeksforgeeks.org/compiler-design/ambiguous-grammar/ ; https://www.geeksforgeeks.org/removal-of-ambiguity-converting-an-ambiguos-grammar-into-unambiguos-grammar/ ; https://www.geeksforgeeks.org/chomsky-hierarchy-in-theory-of-computation/. The "bab" tree, decimal-palindrome grammar and the 7-vs-9 numeric check are the writer's own (not from GfG). Re-fetched for this elaboration: https://www.geeksforgeeks.org/what-is-context-free-grammar/ and https://www.geeksforgeeks.org/compiler-design/ambiguous-grammar/. The undecidability note and the extra grammar table are standard theory (not from GfG).*
 
 **Previous MCQ questions:**
 - **Number of steps required to get 'aab' from A→ aA|a|b—** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*
@@ -401,7 +571,79 @@ stateDiagram-v2
 ```
 This DFA counts zeros modulo 3. State A (start and final) means the number of zeros is a multiple of 3.
 
-*Source (GfG): Introduction of Finite Automata; Difference between DFA and NFA; Constructing a DFA for Binary Numbers Divisible by 2, 3 and 4; DFA that recognizes number of 0 is multiple of 3 — https://www.geeksforgeeks.org/theory-of-computation/introduction-of-finite-automata/ ; https://www.geeksforgeeks.org/theory-of-computation/difference-between-dfa-and-nfa/ ; https://www.geeksforgeeks.org/theory-of-computation/construct-dfa-which-interpreted-as-binary-number-is-divisible-by-2-3-4/ ; https://www.geeksforgeeks.org/theory-of-computation/dfa-that-recognizes-number-of-0-is-multiple-of-3-on-input-01/. The floating-point DFA, elevator machine and the regex for multiples of 3 zeros are not from GfG.*
+
+### Key features of any finite automaton (GfG)
+- **Input** (string of symbols), **output** (accept or reject), **states**, **state relation** (transitions) and **output relation** (final state decides the answer).
+- A string is **accepted** if after reading all symbols the machine is in a final state; otherwise **rejected**.
+
+### Worked example: DFA and NFA for "strings ending in a" (GfG)
+Alphabet {a, b}, states {q0, q1}, final state q1.
+| State | DFA on a | DFA on b | NFA on a | NFA on b |
+|---|---|---|---|---|
+| q0 | q1 | q0 | {q0, q1} | q0 |
+| q1 | q1 | q0 | none | none |
+- DFA trace for `bba`: q0 -b-> q0 -b-> q0 -a-> q1 (final) → **accepted**. For `ab`: q0 -a-> q1 -b-> q0 → **rejected**.
+- NFA trace for `ba`: q0 -b-> q0, then on `a` it guesses {q0, q1}; q1 is final → **accepted**.
+- The NFA is smaller in behaviour (no rule needed from q1), the DFA is fully defined.
+
+### More DFA / NFA differences (GfG list, extra)
+- DFA is a **single machine**; an NFA behaves like **many machines in parallel**.
+- NFA **rejects** only when **all** branches fail; DFA rejects when it ends in a non-final state.
+- Every DFA is an NFA, but **not** every NFA is a DFA.
+- Regular expression → NFA is easy; DFA is harder to build directly.
+- GfG's table says "dead states: allowed in NFA, not allowed in DFA". Many textbooks say a DFA uses an explicit dead (trap) state to make the transition function total. Mention the **trap state idea** when drawing a complete DFA; both views appear in exams.
+
+### NFA → DFA in one line
+- Subset construction: each DFA state = a **set** of NFA states. With n NFA states the DFA can have up to **2ⁿ** states. (See the NFA-to-DFA topic.)
+
+### More DFA design patterns (state counts)
+| Language | States |
+|---|---|
+| Strings ending in `a` | 2 |
+| Even number of a's | 2 |
+| Contains substring `ab` | 3 (plus none needed to trap) |
+| Starts with `a` | 3 (including a dead state) |
+| Length divisible by k | k |
+| Binary divisible by k | k (remainders 0..k-1) |
+| Exactly n a's | n + 2 (including dead state) |
+
+### Divisible by 3: worked trace
+Input `110` (decimal 6). Start at remainder 0. Read 1 → (2·0+1) mod 3 = 1. Read 1 → (2·1+1) mod 3 = 0. Read 0 → (2·0+0) mod 3 = 0. End in remainder 0 (final) → accepted. Input `101` (5): 0 → 1 → (2+0)=2 → (4+1)=5 mod 3 = 2 → rejected.
+
+### Divisible by 4 trace
+Input `1100` (12): q0 -1-> q1 -1-> q3 -0-> q2 -0-> q0 (final) → accepted. Input `110` (6): ends in q2 → rejected.
+
+### Mealy vs Moore machines (for the elevator question)
+| Point | Moore | Mealy |
+|---|---|---|
+| Output depends on | State only | State and input |
+| Output is placed on | States | Transitions |
+| Number of states | Usually more | Usually fewer |
+| Output length for input length n | n + 1 | n |
+- The elevator question (two lights, one per floor) is naturally a **Moore machine**: Red on Ground, Green on First. (Not from GfG.)
+
+### Common exam traps & quick MCQ facts
+- FA tuple: **(Q, Σ, δ, q₀, F)** — five items.
+- DFA: exactly **one** move per (state, symbol); NFA: **zero, one or many**; NFA may have **ε**.
+- DFA and NFA recognise the **same** class: regular languages.
+- δ for NFA gives a **set** (power set 2^Q).
+- DFA for "divisible by k" needs **k states**.
+- Binary divisible by 4: last two bits **00**.
+- Multiple-of-3 zeros: **3 states**; 1s are self-loops.
+- FA has **no memory** except the state; so it cannot recognise aⁿbⁿ.
+- A DFA with n states can be built from an NFA with n states in worst case **2ⁿ**.
+- Complement a DFA by flipping final states.
+- Start state is shown with an arrow in; final state with a double circle.
+- Floating-point DFA: `5.` and `.5` are rejected because n and m must be non-empty.
+
+### How to answer the previous questions
+- **"Components of FA model + difference DFA/NFA":** list Q, Σ, δ, q₀, F with one line each, then give the 8-10 row DFA vs NFA table.
+- **"DFA divisible by 4":** draw the 4-state table (q0..q3 tracking last two bits), accepting state q0; show a trace like `1100`.
+- **"DFA for number of 0s multiple of 3, with regular expression":** 3 states A, B, C; RE `1*(01*01*01*)*`.
+- **"DFA for ±n or ±n.m":** draw S, Sg, I, D, F, dead; digits loop on I and F; explain `5.`/`.5` rejected.
+- **"Elevator FA":** two states Ground/First, inputs Up/Down, output Red/Green per state (Moore).
+
+*Source (GfG): Introduction of Finite Automata; Difference between DFA and NFA; Constructing a DFA for Binary Numbers Divisible by 2, 3 and 4; DFA that recognizes number of 0 is multiple of 3 — https://www.geeksforgeeks.org/theory-of-computation/introduction-of-finite-automata/ ; https://www.geeksforgeeks.org/theory-of-computation/difference-between-dfa-and-nfa/ ; https://www.geeksforgeeks.org/theory-of-computation/construct-dfa-which-interpreted-as-binary-number-is-divisible-by-2-3-4/ ; https://www.geeksforgeeks.org/theory-of-computation/dfa-that-recognizes-number-of-0-is-multiple-of-3-on-input-01/. The floating-point DFA, elevator machine and the regex for multiples of 3 zeros are not from GfG. Also fetched: https://www.geeksforgeeks.org/theory-of-computation/introduction-of-finite-automata/ . The Mealy/Moore table, state-count table and traces are standard theory (not from GfG).*
 
 **Previous Written questions:**
 - **Design a DFA to accept floating-point numbers of the form +/- n or +/- n.m, where n and m are decimal integers (non-empty strings over the digits \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}).** *[EGCB Assistant Engineer (CSE) 2022 compact it 717 (ET: BUET)]*
@@ -476,7 +718,74 @@ flowchart LR
 ```
 Source code goes through six phases. Each phase passes its output to the next one.
 
-*Source (GfG): Phases of a Compiler; Introduction of Lexical Analysis; Working of Lexical Analyzer in Compiler; Semantic Analysis in Compiler Design — https://www.geeksforgeeks.org/compiler-design/phases-of-a-compiler/ ; https://www.geeksforgeeks.org/compiler-design/introduction-of-lexical-analysis/ ; https://www.geeksforgeeks.org/compiler-design/working-of-lexical-analyzer-in-compiler/ ; https://www.geeksforgeeks.org/semantic-analysis-in-compiler-design/. The 11-token count and comment-nesting remark are not from GfG.*
+
+### What each phase does, with GfG examples
+1. **Lexical analysis:** `int x = 10;` → keyword, identifier, operator, number, punctuation.
+2. **Syntax analysis:** builds a **parse tree** (every grammar rule, tokens at leaves) or a smaller **syntax tree** (only the essential structure). Detects missing `;` and unmatched `(`.
+3. **Semantic analysis:** type checking and "is the variable declared?" checking.
+4. **Intermediate code:** machine-independent IR such as three-address code. Benefits: **platform independence**, easier optimization, a bridge between front and back end.
+5. **Optimization:** same meaning, better speed/size. Techniques: **constant folding** (`2*3` → `6`), **dead code elimination**, **loop optimization** (move `x = y + z` out of the loop if it does not change), **strength reduction** (replace `*` by `+`).
+6. **Code generation:** produces machine/assembly code that has the exact meaning of the source and uses CPU/registers well.
+
+### Front end vs back end
+| Aspect | Front end (analysis) | Back end (synthesis) |
+|---|---|---|
+| Work | Understand and check the source | Build the target code |
+| Input | Source program | Intermediate code |
+| Output | Intermediate representation | Machine code |
+| Phases | Lexical, syntax, semantic, intermediate code | Optimization, code generation |
+
+### Token vs lexeme vs pattern (very common exam question)
+| Term | Meaning | Example for `count = 25;` |
+|---|---|---|
+| Token | Category / class | `identifier`, `number` |
+| Lexeme | Exact characters in the source | `count`, `25` |
+| Pattern | Rule that describes the lexemes | letter(letter\|digit)* |
+
+### Token categories (GfG)
+- **Keywords:** reserved words (`if`, `else`, `for`, `while`, `int`, `void`); **C has 32 keywords**; cannot be used as identifier names.
+- **Identifiers:** start with a letter or `_`; then letters, digits, `_`; case-sensitive; cannot be keywords (`count`, `_sum`, `totalValue`).
+- **Constants:** integer `10`, float `3.14`, character `'a'`, string `"Hello"`.
+- **Operators:** arithmetic `+ - * /`, relational `< > ==`, logical `&& ||`.
+- **Special symbols:** `;` terminator, `,` separator, `{ }` blocks, `[ ]` arrays.
+- GfG example: `a = b + c;` becomes `id = id + id ;`.
+
+### Worked token-counting examples
+1. `int a, b;` → `int`, `a`, `,`, `b`, `;` = **5 tokens**.
+2. `x = y + 2;` → `x`, `=`, `y`, `+`, `2`, `;` = **6 tokens**.
+3. `printf("Hi");` → `printf`, `(`, `"Hi"`, `)`, `;` = **5 tokens** (the whole string literal is **one** token).
+4. `Power=bpdb*(nuclear+coal+hydro)` = **11 tokens** (as worked above).
+- Rule: spaces and comments are **not** tokens; a string literal is one token.
+
+### What the lexical analyzer also does
+- Removes **comments and white space**, reports **line and column** of lexical errors, and keeps a link with the **symbol table**. It is automated using **regular expressions and DFA** (each final DFA state = one token type).
+- **Lexical errors** examples: invalid character, identifier like `2abc`.
+- Tools: **Lex / Flex**. (not from GfG)
+
+### Why a front end / back end split?
+- To build a compiler for **m languages** and **n machines** you need only **m front ends + n back ends** (not m × n compilers), thanks to the intermediate code.
+
+### Common exam traps & quick MCQ facts
+- Compiler has **6 phases**; first = **lexical analysis**, last = **code generation**.
+- Lexical analyzer = **scanner**; syntax analyzer = **parser**.
+- Lexer output = **tokens**; parser output = **parse tree**; semantic output = annotated tree.
+- **Symbol table** and **error handler** are used by **all** phases.
+- Syntax error (missing `;`) vs semantic error (type mismatch, undeclared variable) — know both.
+- Scanner removes comments and whitespace.
+- A string literal is **one token**.
+- Optimization is part of the **back end** in this six-phase view.
+- Three-address code: `t1 = c * d`, `t2 = b + t1`, `a = t2`.
+- Semantic error kinds: type mismatch, undeclared variable, multiple declaration, reserved-keyword misuse, wrong function call.
+- Division by constant zero: caught at **intermediate** phase (per GfG table).
+- A program can be **syntactically right but semantically wrong**.
+
+### How to answer the previous questions
+- **"How does a compiler handle comments?":** the lexical analyzer discards comments and white space before tokenizing; they create no tokens, so later phases never see them.
+- **"Number of tokens in `Power=bpdb*(nuclear+coal+hydro)`":** split into pieces and count: 11. Show the list.
+- **"Explain semantic error":** define it, list the 5 kinds with the `int a = 5; float b = 3.5; a = a + b;` example, and contrast with syntax errors.
+- **If asked "phases of a compiler":** use the six-phase table and `a = b + c * d` example through IR and assembly.
+
+*Source (GfG): Phases of a Compiler; Introduction of Lexical Analysis; Working of Lexical Analyzer in Compiler; Semantic Analysis in Compiler Design — https://www.geeksforgeeks.org/compiler-design/phases-of-a-compiler/ ; https://www.geeksforgeeks.org/compiler-design/introduction-of-lexical-analysis/ ; https://www.geeksforgeeks.org/compiler-design/working-of-lexical-analyzer-in-compiler/ ; https://www.geeksforgeeks.org/semantic-analysis-in-compiler-design/. The 11-token count and comment-nesting remark are not from GfG. Re-fetched: https://www.geeksforgeeks.org/compiler-design/phases-of-a-compiler/ , https://www.geeksforgeeks.org/compiler-design/introduction-of-lexical-analysis/ . Token/lexeme/pattern table, the m x n remark and Lex/Flex are standard theory (not from GfG).*
 
 **Previous Written questions:**
 - **(a) How does a compiler handle comments in source code?** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 483 (ET: N/A)]*
@@ -543,7 +852,55 @@ flowchart LR
 ```
 The control unit reads input and uses the stack as memory. This extra memory lets it accept context-free languages.
 
-*Source (GfG): Introduction of Pushdown Automata; Chomsky Hierarchy in Theory of Computation — https://www.geeksforgeeks.org/theory-of-computation/introduction-of-pushdown-automata/ ; https://www.geeksforgeeks.org/chomsky-hierarchy-in-theory-of-computation/*
+
+### Step-by-step trace for `aaabbb` (GfG)
+| Step | State | Remaining input | Stack (top on left) |
+|---|---|---|---|
+| 0 | q0 | aaabbb | Z |
+| 1 | q0 | aabbb | AZ |
+| 2 | q0 | abbb | AAZ |
+| 3 | q0 | bbb | AAAZ |
+| 4 | q1 | bb | AAZ |
+| 5 | q1 | b | AZ |
+| 6 | q1 | ε | Z |
+| 7 | q1 | ε | (empty) → accept |
+- Reading **a**: stay in q0 and **push A**. Reading **b**: **pop A** and go to q1. When only Z is left, an ε-move pops Z and the stack is empty.
+- What about `aab`? After the pops the stack still has A → not empty → **rejected**. What about `aabbb`? A third `b` finds Z on top, no rule → **rejected**.
+- Turnstile form: `(q0, aabb, Z) ⊢ (q0, abb, AZ) ⊢ (q0, bb, AAZ) ⊢ (q1, b, AZ) ⊢ (q1, ε, Z) ⊢ (q1, ε, ε)`.
+
+### How a PDA move reads
+- Rule `δ(q, a, X) = (p, γ)` means: in state q, reading input a, with X on top of the stack → go to state p, **replace X by γ**.
+  - γ = `AZ`: push A on top of Z. γ = `ε`: just pop X. γ = X: no change.
+
+### Languages and machines
+| Language | Needs |
+|---|---|
+| aⁿbⁿ, balanced brackets, wwᴿ (palindrome with centre) | PDA (stack) |
+| a*b*, even number of a's | Finite automaton is enough |
+| aⁿbⁿcⁿ | **More than a PDA** (Turing machine / linear bounded automaton) |
+- wwᴿ (even palindromes) needs a **non-deterministic** PDA: the machine must "guess" the middle.
+
+### GfG question: which pair has different expressive power?
+- DFA vs NFA: same. Single-tape TM vs multi-tape TM: same. Deterministic TM vs non-deterministic TM: same. **DPDA vs NPDA: different** (NPDA is stronger).
+
+### Common exam traps & quick MCQ facts
+- PDA = FA + **stack**; accepts **context-free languages**.
+- PDA is a **7-tuple** (Q, Σ, Γ, δ, q₀, Z, F); a DFA is a 5-tuple.
+- Stack operations: **push** and **pop** (LIFO). Queue operations (enqueue/dequeue) are not PDA operations.
+- Two acceptance modes: **empty stack** and **final state**; they are equivalent.
+- **NPDA is more powerful than DPDA**: the only common pair where determinism matters.
+- PDA cannot accept aⁿbⁿcⁿ.
+- CFG and PDA are equivalent in power.
+- ID = (state, remaining input, stack).
+- `⊢` = one move, `⊢*` = zero or more moves.
+- The initial stack symbol is usually Z (or Z₀ / $).
+- A PDA with two stacks equals a Turing machine in power.
+
+### How to answer the previous questions
+- **"Which operation is eligible in Push Down Automata?":** the answer is **push and pop** (the stack operations); do not choose insertion/deletion at the front or rear of a queue.
+- **If asked to define a PDA in writing:** give the 7-tuple, the stack (LIFO), the CFL link, the two acceptance modes, and the aⁿbⁿ example with the trace table above.
+
+*Source (GfG): Introduction of Pushdown Automata; Chomsky Hierarchy in Theory of Computation — https://www.geeksforgeeks.org/theory-of-computation/introduction-of-pushdown-automata/ ; https://www.geeksforgeeks.org/chomsky-hierarchy-in-theory-of-computation/ Re-fetched: https://www.geeksforgeeks.org/theory-of-computation/introduction-of-pushdown-automata/ . The aab/aabbb rejection checks and the language table are standard theory (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the operation is eligible in Push Down Automate?** *[Combined Bank Officer (IT) 04.10.2024 compact it 16 (ET: BIBM)]*
@@ -597,7 +954,60 @@ flowchart TD
 ```
 Top-down starts at the start symbol. Bottom-up starts at the input tokens.
 
-*Source (GfG): Types of Parsers in Compiler Design; Difference Between Top Down Parsing and Bottom Up Parsing — https://www.geeksforgeeks.org/compiler-design/types-of-parsers-in-compiler-design/ ; https://www.geeksforgeeks.org/compiler-design/difference-between-top-down-parsing-and-bottom-up-parsing/. The small aabb example is not from GfG.*
+
+### Parser definition (GfG)
+- A parser takes a **string of tokens** and converts it into an **intermediate representation (IR)** with the help of a grammar. It is also called the **syntax analyzer**.
+- Two big families: **top-down** and **bottom-up**.
+
+### Parser family tree (GfG)
+- **Top-down:** (a) recursive descent parser (brute force / backtracking), (b) non-recursive descent parser = **LL(1) / predictive / table-driven**.
+- **Bottom-up:** (a) **LR parsers** = LR(0), SLR(1), LALR(1), CLR(1); (b) **operator precedence parser** (works for operator grammars: **no ε on the right side** and **no two adjacent non-terminals** on the right side).
+
+### Top-down parsing with backtracking (idea)
+Grammar `S → aSb | ab`, input `aabb`:
+1. Start at S. Input starts with `a`. Try the first rule `S → aSb`: match `a`.
+2. Now expand the inner S on input `abb`. Try `S → aSb` again: match `a`, then the inner-inner S sees `bb`. No rule starts with `b`: **fail**, so **backtrack**.
+3. Retry the inner S with `S → ab`: match `a`, `b`. Then match the last `b` of the outer rule. Input finished: **accepted**.
+- Backtracking wastes time. An **LL(1)** parser avoids it by using a **table** and one look-ahead symbol.
+
+### Bottom-up parsing, step by step (shift-reduce)
+Grammar `E → E + T | T`, `T → id`; input `id + id`:
+| Stack | Input | Action |
+|---|---|---|
+| $ | id + id $ | shift |
+| $ id | + id $ | reduce T → id |
+| $ T | + id $ | reduce E → T |
+| $ E | + id $ | shift |
+| $ E + | id $ | shift |
+| $ E + id | $ | reduce T → id |
+| $ E + T | $ | reduce E → E + T |
+| $ E | $ | **accept** |
+- The reductions read **backwards** give a **rightmost derivation**.
+
+### LL vs LR (name decoding)
+- **LL(1):** scan **L**eft-to-right, **L**eftmost derivation, **1** look-ahead.
+- **LR(k):** scan **L**eft-to-right, **R**ightmost derivation (in reverse), **k** look-ahead.
+- Power order of the LR family: **LR(0) < SLR(1) < LALR(1) < CLR(1)**.
+
+### Parse tree vs syntax tree
+- **Parse tree:** shows every grammar rule; tokens at leaves. **Syntax tree (AST):** compact version keeping only the essential structure.
+
+### Common exam traps & quick MCQ facts
+- Parsing = **syntax analysis** = phase 2.
+- Top-down = **leftmost** derivation; bottom-up = **rightmost in reverse**.
+- Top-down cannot handle **left recursion** (infinite loop); bottom-up can.
+- Recursive descent may need **backtracking**; LL(1) does **not**.
+- LL(1) uses a **parsing table** and a stack.
+- Shift-reduce parser actions: **shift, reduce, accept, error**.
+- Bottom-up is **more powerful** but harder to write by hand; tools like **YACC/Bison** generate LALR parsers.
+- Operator precedence parser: **no ε-production and no two adjacent non-terminals** in the grammar.
+- A parser also does error recovery for syntax errors (missing `;`).
+- Predictive parser = LL(1) = non-recursive descent = table-driven.
+
+### How to answer the previous questions
+- **"Parsing কী? Top-down and bottom-up parsing":** define parsing (check tokens against grammar, build tree), then explain top-down (root to leaves, leftmost, recursive descent/LL(1)), bottom-up (leaves to root, rightmost reverse, shift-reduce, LR), then the comparison table and the small example. Write in Bangla with English terms if the paper is in Bangla.
+
+*Source (GfG): Types of Parsers in Compiler Design; Difference Between Top Down Parsing and Bottom Up Parsing — https://www.geeksforgeeks.org/compiler-design/types-of-parsers-in-compiler-design/ ; https://www.geeksforgeeks.org/compiler-design/difference-between-top-down-parsing-and-bottom-up-parsing/. The small aabb example is not from GfG. Re-fetched: https://www.geeksforgeeks.org/compiler-design/types-of-parsers-in-compiler-design/ . The step-by-step traces, LL/LR name decoding and YACC/Bison remark are standard theory (not from GfG).*
 
 **Previous Written questions:**
 - **(খ) Parsing কী? Top-down parsing and bottom-up parsing সম্পর্কে লিখুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1070 (ET: N/A)]*
@@ -660,7 +1070,67 @@ flowchart LR
 ```
 The optimizer rewrites the intermediate code so it does the same work in less time and space.
 
-*Source (GfG): Code Optimization in Compiler Design; Phases of a Compiler — https://www.geeksforgeeks.org/compiler-design/code-optimization-in-compiler-design/ ; https://www.geeksforgeeks.org/compiler-design/phases-of-a-compiler/. The wording of "compile time vs run time" is the writer's; peephole optimization is from a GfG search summary only.*
+
+### Goals of a good optimizer (GfG)
+- Faster execution, smaller code, better portability, lower power, maintainability, **reasonable compile time**, **correctness** (behaviour must not change), manageable complexity.
+- Optimization is often done at the **end of development** because it can hurt readability.
+
+### More techniques with GfG examples
+| Technique | Before | After |
+|---|---|---|
+| Constant folding | `#define k 5`, `x = 2*k`, `y = k+5` | `x = 10`, `y = 10` |
+| Copy propagation | `c=a*b; x=a; d=x*b+4` | `c=a*b; d=a*b+4` |
+| Dead code | `x=10; y=20; print(y)` | `y=20; print(y)` |
+| Function inlining | `x = sum(2,3)` | `x = 2 + 3` |
+| Function cloning | one `add` for int and float | `add_int`, `add_float` |
+| Induction variable | `j = 2*i` in loop | `j = j + 2` |
+
+### Loop optimization examples
+```
+Code motion   : for(i=0;i<n;i++){ x=a*b; y[i]=x+i; }  ->  x=a*b; for(i=0;i<n;i++){ y[i]=x+i; }
+Loop jamming  : two loops over 0..n-1                 ->  one loop doing both bodies
+Loop unrolling: for(i=0;i<4;i++) a[i]=a[i]*2;         ->  four separate statements
+```
+- Code motion works because `a*b` does not change inside the loop (it is **loop invariant**), so it is computed **once** instead of n times.
+
+### Worked example: apply several optimizations
+Source: `x = 4 * 2; y = x + 3; z = a * b; w = a * b + 1; if (0) { q = 1; }`
+1. Constant folding: `x = 8`.
+2. Constant propagation: `y = 8 + 3`, then folding: `y = 11`.
+3. Common sub-expression: `t = a * b; z = t; w = t + 1`.
+4. Dead/unreachable code: `if (0) {...}` is removed.
+Result: fewer operations, same output.
+
+### Where optimization is applied (GfG)
+| Level | Focus | Who |
+|---|---|---|
+| Source program | Algorithm and loop structure | Programmer |
+| Intermediate code | Address calculation, procedure calls | Compiler |
+| Target code | Register use, instruction choice | Compiler |
+
+### Why optimize at compile time? (a fuller answer)
+1. The optimizer's work happens **once**, but the program runs **many times**, so the saving repeats.
+2. The compiler can see the **whole program**, so it can find redundancy a human may miss.
+3. It saves **memory and power** at run time.
+4. It does not change meaning (correctness is mandatory).
+5. If the question means "why improve at compile time instead of run time": run-time optimization would slow every execution.
+
+### Common exam traps & quick MCQ facts
+- Optimization must **not change the output**.
+- Machine-independent optimization works on **intermediate code**; machine-dependent after code generation.
+- **Constant folding** evaluates constant expressions at compile time.
+- **Strength reduction**: `y*2` becomes `y+y`.
+- **Code motion** moves loop-invariant code out of the loop.
+- **Loop jamming** = loop fusion; **unrolling** removes loop-control overhead.
+- **Dead code** = computes values never used; **unreachable code** = never executed.
+- **Peephole** optimization looks at a small window of instructions.
+- Code optimization is **phase 5** of the compiler.
+- Optimization scopes: local, regional, global, interprocedural.
+
+### How to answer the previous questions
+- **"Why we optimize algorithm when it runs in compile time?":** say the optimization cost is paid once at compile time while the benefits (speed, memory, power) repeat at each run; give 2 techniques with examples (constant folding, code motion); state that meaning must be preserved.
+
+*Source (GfG): Code Optimization in Compiler Design; Phases of a Compiler — https://www.geeksforgeeks.org/compiler-design/code-optimization-in-compiler-design/ ; https://www.geeksforgeeks.org/compiler-design/phases-of-a-compiler/. The wording of "compile time vs run time" is the writer's; peephole optimization is from a GfG search summary only. Re-fetched: https://www.geeksforgeeks.org/compiler-design/code-optimization-in-compiler-design/ . The combined worked example is the writer's own (not from GfG).*
 
 **Previous Written questions:**
 - **Why we optimize algorithm when it runs in compile time?** *[JGTDSL Assistant Engineer (CSE) 08.10.2021 compact it 858 (ET: N/A)]*
@@ -717,7 +1187,50 @@ flowchart LR
 ```
 The linker builds the executable. The loader puts it into memory and starts it.
 
-*Source (GfG): Difference Between Linker and Loader; Phases of a Compiler — https://www.geeksforgeeks.org/operating-systems/difference-between-linker-and-loader/ ; https://www.geeksforgeeks.org/compiler-design/phases-of-a-compiler/. The a.c/b.c example is not from GfG.*
+
+### Static vs dynamic linking (not from GfG)
+| Point | Static linking | Dynamic linking |
+|---|---|---|
+| When | Build time | Load or run time |
+| Library code | Copied into the executable | Shared (`.dll`, `.so`) |
+| Size | Bigger | Smaller |
+| Update library | Must relink | Just replace the library |
+- The **dynamic linker** is one of the 2 linker types in GfG's list; the other is the **linkage editor**.
+
+### Linker functions (GfG list)
+1. **Symbol resolution**: a symbol defined in one module and used in another is matched.
+2. **Code optimization**: optimize compiler-generated code to reduce size and improve performance.
+3. **Memory management**: assign addresses to code and data sections; resolve conflicts.
+4. **Library management**: link external libraries for extra functionality.
+- The linker can merge several object programs and set up the connection between them.
+
+### Loader functions and types (GfG)
+- Functions: **loading, relocation, symbol resolution, dynamic linking**.
+- Types: **absolute loader** (loads at a fixed address), **relocating loader** (adjusts addresses), **direct-linking loader** (does linking and relocation), **bootstrap loader** (loads the OS at start-up).
+- Embedded systems often run code directly from ROM with no loader.
+
+### Relocation made simple
+- A compiler may assume the program starts at address 0. If the loader puts it at 5000, every address inside is **shifted by 5000**. That job is **relocation**.
+
+### Unresolved reference example
+- `main.o` calls `add()` but no object file or library defines it → the linker reports **"undefined reference to add"**. This is a **link error**, not a compile error.
+
+### Common exam traps & quick MCQ facts
+- Pipeline: source → compiler → assembler → object → **linker** → executable → **loader** → memory.
+- Linker output = **executable**; loader output = **program in memory**.
+- Linker works at **build time**; loader at **run time**.
+- Linker types = **2**; loader types = **4**.
+- Linker resolves symbols; loader does **relocation** and loading.
+- "Undefined reference" = **linker error**.
+- A **bootstrap loader** loads the operating system.
+- Linking libraries at run time = **dynamic linking**.
+- The linker combines object **modules**; the compiler works on one source file at a time.
+- The loader is part of the **operating system**.
+
+### How to answer the previous questions
+- **"Tasks of linker and loader with examples":** give two short definitions, 4 tasks of each from the lists above, the comparison table, and the `a.c`/`b.c` example (undefined reference to `add` resolved by the linker; the loader places the program in RAM and relocates addresses).
+
+*Source (GfG): Difference Between Linker and Loader; Phases of a Compiler — https://www.geeksforgeeks.org/operating-systems/difference-between-linker-and-loader/ ; https://www.geeksforgeeks.org/compiler-design/phases-of-a-compiler/. The a.c/b.c example is not from GfG. Re-fetched: https://www.geeksforgeeks.org/operating-systems/difference-between-linker-and-loader/ . The static/dynamic table, relocation note and undefined-reference note are standard (not from GfG).*
 
 **Previous Written questions:**
 - **(b) What are the tasks of linker and loader? Describe briefly using examples.** *[BPSC (Multiple Ministry) Assistant Programmer (CSE) 19.07.2023 compact it 479 (ET: N/A)]*
@@ -754,7 +1267,58 @@ flowchart TD
 ```
 Each machine on the way down is weaker. Compilers use Type 3 for lexing and Type 2 for parsing.
 
-*Source (GfG): Chomsky Hierarchy in Theory of Computation — https://www.geeksforgeeks.org/chomsky-hierarchy-in-theory-of-computation/*
+
+### Why the hierarchy matters
+- Noam Chomsky grouped formal grammars by how **restricted** their rules are. A more restricted grammar is easier to process but less powerful.
+- Compilers use **Type 3** (regular expressions) for the **lexer** and **Type 2** (context-free grammar) for the **parser**.
+
+### The rule shapes in detail (GfG)
+- **Type 0 (unrestricted):** `α → β`, α in (V ∪ T)\* V (V ∪ T)\*, so α has **at least one variable**. Example: `Sab → ba`, `A → S`.
+- **Type 1 (context-sensitive):** every Type-1 grammar is also Type 0, plus the **non-contracting** rule `|α| ≤ |β|`; α and β are non-empty; ε-rules are normally not allowed (except `S → ε` under conditions). Example: `S → AB`, `AB → abc`, `B → b`. Check: |S|=1 ≤ |AB|=2; |AB|=2 ≤ |abc|=3; |B|=1 ≤ |b|=1.
+- **Type 2 (context-free):** left side is **exactly one variable** (|α| = 1); right side is any string of terminals and variables, including ε. Example: `S → AB`, `A → a`, `B → b`.
+- **Type 3 (regular):** the most restricted.
+  - Strict: left-regular `V → VT | T`, right-regular `V → TV | T`. Example `S → a`.
+  - Extended: left `V → VT* | T*`, right `V → T*V | T*`. Example `S → ab`.
+
+### How to classify a given grammar (step by step)
+1. Look at every rule. Does each left side have exactly one variable? If not → Type 1 or 0.
+2. If yes (context-free), is each right side of the form (terminals)\* followed by at most one variable, all on the same side? If yes → Type 3, else Type 2.
+3. If a left side has more than one symbol, check `|α| ≤ |β|` for **all** rules. If yes → Type 1, else Type 0.
+4. The grammar's type is the **highest-numbered type** that all rules satisfy.
+
+Worked examples:
+| Grammar | Type | Reason |
+|---|---|---|
+| `S → aS \| b` | 3 | right-linear |
+| `S → aSb \| ab` | 2 | variable in the middle, one variable on the left |
+| `aAb → aabb` | 1 | left side has 3 symbols, right 4 (non-contracting) |
+| `AB → a` | 0 | |AB| = 2 > |a| = 1 (contracting) |
+
+### Languages at each level
+| Level | Example language | Not at this level |
+|---|---|---|
+| Regular | a\*b\*, strings ending in a | aⁿbⁿ |
+| Context-free | aⁿbⁿ, palindromes | aⁿbⁿcⁿ |
+| Context-sensitive | aⁿbⁿcⁿ | halting-problem languages |
+| Recursively enumerable | any TM-acceptable language | |
+
+### Common exam traps & quick MCQ facts
+- Type 0 → **Turing machine**; Type 1 → **LBA**; Type 2 → **PDA**; Type 3 → **finite automaton**.
+- Type 3 is the **most restricted**; Type 0 is the **most general**. Regular ⊂ CF ⊂ CS ⊂ RE.
+- Type 2 rule: **one variable on the left**.
+- Type 1 rule: **|α| ≤ |β|** (non-contracting).
+- Context-free = Type 2, context-sensitive = Type 1 (do not swap).
+- Regular grammar can be **left-linear or right-linear** (not mixed in one grammar).
+- Type 0 language class = **recursively enumerable**.
+- Lexer = Type 3; parser = Type 2.
+- aⁿbⁿcⁿ is **context-sensitive but not context-free**.
+
+### How to answer questions on this topic
+- **"Which machine accepts Type-2 language?"** Pushdown automaton. Use the table at the top.
+- **"Classify this grammar":** apply the 4-step method above.
+- **"Write about the Chomsky hierarchy":** give the 4-row table, rule shapes, the nesting diagram, one example each and the compiler use.
+
+*Source (GfG): Chomsky Hierarchy in Theory of Computation — https://www.geeksforgeeks.org/chomsky-hierarchy-in-theory-of-computation/ Re-fetched: https://www.geeksforgeeks.org/chomsky-hierarchy-in-theory-of-computation/ . The classification steps, example table and language table are standard theory (not from GfG).*
 
 ## NFA to DFA Conversion & DFA Minimization (0, 0)
 
@@ -800,7 +1364,84 @@ flowchart LR
 ```
 First make the automaton deterministic. Then merge states that behave the same.
 
-*Source (GfG): Conversion from NFA to DFA; Minimization of DFA — https://www.geeksforgeeks.org/theory-of-computation/conversion-from-nfa-to-dfa/ ; https://www.geeksforgeeks.org/theory-of-computation/minimization-of-dfa/. The 2ⁿ state bound is not from GfG.*
+
+### ε-closure (needed when the NFA has ε-moves)
+- **ε-closure(q)** = q itself plus every state reachable from q using only ε-moves.
+- Example: if q0 -ε-> q1 and q1 -ε-> q2, then ε-closure(q0) = {q0, q1, q2}.
+- The DFA start state = ε-closure of the NFA start state.
+
+### Full worked conversion (GfG example, three iterations)
+NFA: Q = {q0, q1, q2}, Σ = {a, b}, F = {q2}.
+1. Start: `{q0}`. δ'({q0}, a) = {q0, q1} (new). δ'({q0}, b) = {q0}.
+2. Add `{q0, q1}`: on a = δ(q0,a) ∪ δ(q1,a) = {q0,q1} ∪ ∅ = {q0, q1}. On b = {q0} ∪ {q2} = {q0, q2} (new).
+3. Add `{q0, q2}`: on a = {q0,q1} ∪ ∅ = {q0, q1}. On b = {q0} ∪ ∅ = {q0}.
+- Final DFA table:
+| DFA state | a | b |
+|---|---|---|
+| **q0 (start)** | {q0, q1} | q0 |
+| {q0, q1} | {q0, q1} | {q0, q2} |
+| **{q0, q2} (final)** | {q0, q1} | q0 |
+- Final state is {q0, q2} because it contains the NFA final state q2.
+- This DFA accepts strings ending in `ab`. Test `aab`: q0 -a-> {q0,q1} -a-> {q0,q1} -b-> {q0,q2} (final) → accepted.
+
+### Second example (small, to practise)
+NFA for "ends in 1": states p, q; p on 0 → {p}; p on 1 → {p, q}; q has no moves; q is final.
+- Start `{p}`. On 0: {p}. On 1: {p, q} (new).
+- `{p, q}`: on 0 = {p}; on 1 = {p, q}.
+- Final DFA: 2 states, `{p,q}` final. No blow-up here.
+
+### Simplifying the DFA (GfG steps)
+- Remove **unreachable** states (cannot be reached from the start).
+- Remove **dead** states (cannot reach any final state).
+- Merge **equivalent** states, then repeat until no change.
+- GfG note: if a regular expression is hard to turn into a DFA, convert it to an **NFA first**, then to a DFA.
+
+### DFA minimization, full algorithm (GfG)
+1. **P0** = {final states}, {non-final states}.
+2. k = 1. Build Pk from Pk-1: two states stay together only if, for **every** input symbol, they move into the **same group** of Pk-1.
+3. Stop when Pk = Pk-1.
+4. Merge every group into a single state. **Minimal DFA states = number of groups.**
+- Distinguishable states: states in different groups; equivalent states: same group at the end.
+
+### GfG worked minimization
+DFA states q0..q5, finals q1, q2, q4. P0 = {q1,q2,q4}, {q0,q3,q5}.
+| State | on 0 | on 1 |
+|---|---|---|
+| q1 | q2 | q5 |
+| q2 | q2 | q5 |
+| q4 | q2 | q5 |
+| q0 | q3 | q1 |
+| q3 | q0 | q4 |
+| q5 | q5 | q5 |
+- {q1,q2,q4} all go to the same groups → stay together.
+- In {q0,q3,q5}: on input 1, q0 → q1 and q3 → q4 are both in the first group, but q5 → q5 is in the second group. So q5 splits off.
+- P1 = {q1,q2,q4}, {q0,q3}, {q5}. Another round changes nothing → **3 states** in the minimal DFA.
+
+### Comparison table
+| Point | NFA → DFA | DFA minimization |
+|---|---|---|
+| Purpose | Remove non-determinism | Remove redundant states |
+| Method | Subset construction | Partition refinement |
+| Size effect | Up to 2ⁿ states | Fewer or equal states |
+| Language | Unchanged | Unchanged |
+
+### Common exam traps & quick MCQ facts
+- DFA start state = **ε-closure of NFA start**.
+- DFA final state = a set containing **at least one NFA final state**.
+- NFA with n states → DFA with **at most 2ⁿ** states.
+- Minimization starts with the **final / non-final** split (P0).
+- Minimal DFA state count = **number of final groups** in the stable partition.
+- Remove unreachable states **before** minimizing.
+- The minimal DFA of a regular language is **unique** (up to renaming).
+- Minimization works only on a **DFA**, not on an NFA.
+- Dead (trap) state is not final and loops to itself.
+
+### How to answer questions on this topic
+- **"Convert this NFA to DFA":** build the table iteration by iteration as shown; mark final sets.
+- **"Minimize this DFA":** write P0, refine to P1, P2..., then draw the merged DFA.
+- **MCQ "number of states in the minimal DFA":** count the groups after refinement.
+
+*Source (GfG): Conversion from NFA to DFA; Minimization of DFA — https://www.geeksforgeeks.org/theory-of-computation/conversion-from-nfa-to-dfa/ ; https://www.geeksforgeeks.org/theory-of-computation/minimization-of-dfa/. The 2ⁿ state bound is not from GfG. Re-fetched: https://www.geeksforgeeks.org/theory-of-computation/conversion-from-nfa-to-dfa/ , https://www.geeksforgeeks.org/theory-of-computation/minimization-of-dfa/ . The "ends in 1" example and the NFA with ε-closure example are the writer's own (not from GfG).*
 
 ## Turing Machine (0, 0)
 
@@ -842,7 +1483,72 @@ flowchart LR
 ```
 The head reads and writes the tape under the control of states. It can even loop forever.
 
-*Source (GfG): Turing Machine in TOC; Decidability and Undecidability in TOC — https://www.geeksforgeeks.org/turing-machine-in-toc/ ; https://www.geeksforgeeks.org/theory-of-computation/decidability-and-undecidability-in-toc/*
+
+### Parts of a Turing machine (GfG)
+| Component | Meaning |
+|---|---|
+| Q | Finite set of states |
+| Σ | Input alphabet |
+| Γ (tape alphabet) | All symbols that can be on the tape (includes Σ) |
+| δ | Transition function: (state, symbol) → (state, written symbol, L/R) |
+| q₀ | Start state |
+| B | Blank symbol |
+| F | Set of final states |
+
+### How a TM runs (step by step)
+1. The input is written on the tape; the rest is blank (B). The head is at the left end; the machine is in q₀.
+2. Look up δ(current state, symbol under head).
+3. **Write** a symbol, **move** the head left or right, **change** state.
+4. Repeat. The machine **accepts** if it reaches a final state, **rejects** if it has no move (halts in a non-final state), or may **loop forever**.
+
+### Worked example: L = {0ⁿ1ⁿ | n ≥ 1}, input `0011`
+States q0..q3, tape symbols {0, 1, X, Y, B}, final q3.
+| Step | Tape (head marked) | Action |
+|---|---|---|
+| 1 | **0**011 | q0 reads 0, write X, move right |
+| 2 | X0**1**1 after moving right over 0 | q1 skips 0s, reads first 1, write Y, move left |
+| 3 | back to X, move right | q0 reads 0, write X |
+| 4 | XX**1**Y after right | write Y over the second 1 |
+| 5 | XXYY then head sees B | no 0s or 1s left → go to q3 → **accept** |
+- Rule of thumb: **one 0 matched with one 1 each round**; if the counts differ, a symbol is left over and the machine rejects.
+
+### GfG exam question: does this TM halt?
+- Given a TM with states {q0, q1}, tape {0, 1, B}. For a non-empty string, the machine moves right/left forever between states (loops). For the empty string, δ(q0, B) = halt. So the correct statement: **M does not halt on any string in (0+1)+**, and halts only on the empty string.
+
+### Variants that do NOT add power (GfG)
+- **Non-deterministic TM** → can be converted to a deterministic TM.
+- **Multi-tape TM** → can be converted to a single-tape TM.
+- (Only speed/ease changes, not what can be computed.)
+
+### TM vs other machines
+| Machine | Memory | Accepts | Always halts? |
+|---|---|---|---|
+| Finite automaton | none | Regular | Yes |
+| PDA | stack | Context-free | Yes |
+| Linear bounded automaton | tape of input length | Context-sensitive | Yes |
+| Turing machine | infinite tape | Recursively enumerable | **No** (may loop) |
+
+### Church-Turing thesis (not from GfG)
+- Anything that can be computed by an algorithm can be computed by a Turing machine. This is a thesis (belief), not a theorem.
+
+### Common exam traps & quick MCQ facts
+- TM was proposed by **Alan Turing in 1936**.
+- TM has a **7-tuple** definition with **B (blank)**.
+- TM accepts **Type-0 / recursively enumerable** languages.
+- The tape is **infinite** in one (or both) directions; the head moves **L or R**.
+- A TM may **accept, reject or loop**.
+- TM can do everything a PDA can (and more), e.g. aⁿbⁿcⁿ.
+- NTM = DTM in **power** (not in time).
+- Multi-tape TM = single-tape TM in power.
+- TMs are used to show some problems are **undecidable** (halting problem).
+- Final state set F; many textbooks use halting states instead.
+
+### How to answer questions on this topic
+- **"What is a Turing machine?":** definition + infinite tape + head + states, the 7-tuple table, and the 0ⁿ1ⁿ example idea.
+- **"Draw a TM for ...":** state the marking idea (replace symbols with X/Y), then the states.
+- **"Does the TM halt on w?":** trace the machine on w until a final state, no-move, or a repeated configuration.
+
+*Source (GfG): Turing Machine in TOC; Decidability and Undecidability in TOC — https://www.geeksforgeeks.org/turing-machine-in-toc/ ; https://www.geeksforgeeks.org/theory-of-computation/decidability-and-undecidability-in-toc/ Re-fetched: https://www.geeksforgeeks.org/theory-of-computation/turing-machine-in-toc/ . The step table, TM-vs-machines table and the Church-Turing remark are standard theory (not from GfG).*
 
 ## Pumping Lemma & Non-Regular Languages (0, 0)
 
@@ -879,7 +1585,60 @@ flowchart TD
 ```
 If pumping breaks membership, the language cannot be regular.
 
-*Source (GfG): Pumping Lemma in Theory of Computation — https://www.geeksforgeeks.org/theory-of-computation/pumping-lemma-in-theory-of-computation/*
+
+### The idea in plain words
+- A DFA has **finitely many states**, say n. If it reads a string longer than n, it must **visit some state twice** (pigeonhole principle). The part of the string between the two visits is a **loop** (v). The loop can be skipped or repeated any number of times, and the DFA will still accept. That loop is what we "pump".
+
+### The three parts (regular version, GfG)
+- `x = uvw`; **u** = before the loop; **v** = the loop; **w** = after the loop.
+- **|uv| ≤ n** (the loop happens within the first n symbols), **|v| ≥ 1** (the loop is not empty), **uvⁱw ∈ L for all i ≥ 0**.
+- It is used **only** to prove a language is **not** regular. Satisfying it does **not** prove regularity.
+
+### Proof written in full: L = {0ⁿ1ⁿ | n ≥ 0} is not regular (GfG)
+1. Assume L is regular with pumping length n.
+2. Take x = 0ⁿ1ⁿ. |x| = 2n ≥ n.
+3. Since |uv| ≤ n, both u and v are made only of 0s: u = 0ᵃ, v = 0ᵇ, w = 0ᶜ1ⁿ with a + b ≤ n, b ≥ 1, a + b + c = n.
+4. Pump with i = 0: uv⁰w = 0^(a+c) 1ⁿ. Since b ≥ 1, a + c = n − b < n.
+5. This string has fewer 0s than 1s, so it is **not in L**. Contradiction. L is **not regular**.
+
+### More languages to prove non-regular (patterns)
+| Language | Pick string | Pump |
+|---|---|---|
+| {aⁿbⁿ} | aⁿbⁿ | i = 0 (or 2) |
+| {ww} or palindromes | 0ⁿ10ⁿ | i = 2 |
+| {aⁿ² : n ≥ 1} (perfect squares) | a^(n²) | i = 2 (length between two squares) |
+| {a^p : p prime} | a^p | i chosen to make length composite |
+| Equal number of 0s and 1s | 0ⁿ1ⁿ | i = 0 |
+- Languages like `a*b*` and "even number of a's" **are regular** — the lemma cannot be used to prove them non-regular.
+
+### Pumping lemma for context-free languages (GfG)
+- If L is a CFL, there is n such that every x in L with |x| ≥ n is written **x = uvwxy** with:
+  1. **|vwx| ≤ n**, 2. **|vx| ≥ 1**, 3. **uvⁱwxⁱy ∈ L for all i ≥ 0**.
+- Two segments (v and x) are pumped **together**, the same number of times.
+- **Proof that L = {0ⁿ1ⁿ2ⁿ} is not context-free:** take s = 0ᵖ1ᵖ2ᵖ. Since |vwx| ≤ p, vwx cannot cover all three blocks (at most two neighbouring blocks). Pumping with i = 0 or 2 changes the count of one or two symbol types only, so the counts of 0, 1, 2 are no longer equal. The pumped string is not in L → L is **not context-free**.
+
+### Regular vs CFL pumping lemma
+| Aspect | Regular | Context-free |
+|---|---|---|
+| Split | 3 parts (uvw) | 5 parts (uvwxy) |
+| Pumped | v only | v and x together |
+| Length condition | \|uv\| ≤ n | \|vwx\| ≤ n |
+| Non-empty | \|v\| ≥ 1 | \|vx\| ≥ 1 |
+
+### Common exam traps & quick MCQ facts
+- Pumping lemma proves **non-regularity**, never regularity.
+- You must show it fails for **every** possible split (the adversary picks u, v, w); you choose the string and the value of i.
+- The pumped part v lies inside the **first n** symbols (|uv| ≤ n).
+- i = 0 means **deleting** v; i = 2 means repeating it.
+- {0ⁿ1ⁿ}, {ww}, primes, squares, balanced brackets are **not regular**.
+- {0ⁿ1ⁿ2ⁿ} is **not context-free** (but is context-sensitive).
+- A finite language is always regular (so pumping cannot disprove it).
+
+### How to answer questions on this topic
+- **"Prove L is not regular":** use the 5-step proof above; choose a string whose first n symbols are all the same symbol.
+- **MCQ "which language is not regular?":** pick the one that needs unbounded counting/matching.
+
+*Source (GfG): Pumping Lemma in Theory of Computation — https://www.geeksforgeeks.org/theory-of-computation/pumping-lemma-in-theory-of-computation/ Re-fetched: https://www.geeksforgeeks.org/pumping-lemma-in-theory-of-computation/ . The pigeonhole explanation, the pattern table (squares, primes, ww) and finite-language remark are standard theory (not from GfG).*
 
 ## Symbol Table in a Compiler (0, 0)
 

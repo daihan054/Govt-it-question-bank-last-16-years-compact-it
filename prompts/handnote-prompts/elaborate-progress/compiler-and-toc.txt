@@ -1,1 +1,14 @@
 # compiler-and-toc — 19 topics. One line per finished topic: done <topic#> <heading>
+done 1 Compiler vs Interpreter (and Language Translators)
+done 2 Regular Expressions & Regular Languages
+done 3 Context-Free Grammar, Derivation Trees & Ambiguity
+done 4 Finite Automata: DFA, NFA & Design Problems
+done 5 Phases of a Compiler: Lexical Analysis, Tokens, Semantic Errors
+done 6 Pushdown Automata (PDA)
+done 7 Parsing: Top-Down and Bottom-Up
+done 8 Code Optimization
+done 9 Linker and Loader
+done 10 Chomsky Hierarchy
+done 11 NFA to DFA Conversion & DFA Minimization
+done 12 Turing Machine
+done 13 Pumping Lemma & Non-Regular Languages
