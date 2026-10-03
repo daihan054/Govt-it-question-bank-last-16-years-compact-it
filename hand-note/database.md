@@ -4146,33 +4146,151 @@ speed |        / linear                 T_small/T_large
 
 ## NoSQL, NewSQL & Modern Databases (1, 2)
 
-### SQL vs NoSQL
+### Big picture: three families of databases
+- **SQL (relational) database** — data in **tables** (rows and columns) with a **fixed schema**; queried with SQL; follows **ACID**. Examples: MySQL, PostgreSQL, Oracle, SQL Server.
+- **NoSQL database** ("Not only SQL") — GfG: "stores data using non-relational data models instead of traditional tables"; handles **structured, semi-structured and unstructured** data; **flexible schema**; usually **BASE** / eventual consistency; scales **horizontally**. Examples: MongoDB, Redis, Cassandra, Neo4j, DynamoDB, Bigtable.
+- **NewSQL database** — keeps the **relational model + SQL + ACID** but adds the **horizontal scalability and speed** of NoSQL. Examples: VoltDB, CockroachDB, NuoDB, MemSQL (SingleStore), SAP HANA, Google Spanner.
+- **Analogy:** SQL = a government office file cabinet with fixed printed forms; NoSQL = a big box where each folder can hold any kind of paper; NewSQL = many identical file cabinets in different buildings that still follow the strict printed-form rules.
+
+```mermaid
+flowchart LR
+    A["Databases"] --> B["SQL: relational, ACID"]
+    A --> C["NoSQL: flexible schema, BASE"]
+    A --> D["NewSQL: relational model + horizontal scaling"]
+```
+
+### Structured vs semi-structured vs unstructured data
+| Kind | Meaning | Example | Best store |
+|---|---|---|---|
+| Structured | Fixed rows/columns | Bank account table | SQL |
+| Semi-structured | Has tags/keys but flexible shape | JSON, XML, email headers | NoSQL document DB, SQL JSON column |
+| Unstructured | No fixed model | Images, video, audio, PDF, free text | NoSQL / object storage / **BLOB/CLOB** columns |
+
+### Storing unstructured data inside a relational DB — LOB data types (GfG)
+| Type | Full form | Stores |
+|---|---|---|
+| **BLOB** | Binary Large Object | Raw binary: images, audio, video clips |
+| **CLOB** | Character Large Object | Large text in DB character set (documents) |
+| **NCLOB** | National Character Large Object | Large Unicode/national-charset text |
+| **BFILE** | External Binary File | Pointer to a read-only OS file outside the DB (no commit/rollback) |
+- So for the MCQ "______ data type can store unstructured data" → **BLOB** (Binary Large Object) (CLOB for large unstructured text).
+```sql
+CREATE TABLE customer_doc (
+    id     INT PRIMARY KEY,
+    photo  BLOB,        -- passport photo (binary)
+    note   CLOB         -- long free text (Oracle); MySQL uses LONGTEXT
+);
+```
+
+### SQL vs NoSQL (GfG)
 | Aspect | SQL (Relational) | NoSQL |
 |---|---|---|
 | Data structure | Fixed tables, rows/columns | Flexible: documents, key-value, column, graph |
+| Data model | Relational | Non-relational |
 | Schema | Fixed, defined in advance | Flexible/dynamic |
 | Scaling | **Vertical** — bigger single server | **Horizontal** — add more servers |
 | Consistency model | **ACID** | Usually **BASE** (eventual consistency) |
 | Joins | Full support | Generally avoided |
-| Best for | Banking, ERP — strict consistency, complex joins | Big data, real-time apps, changing data shapes |
-- **Examples**: SQL — MySQL, PostgreSQL, Oracle. NoSQL — MongoDB (document), Redis (key-value), Cassandra (column).
+| Data types | Structured | Structured, semi-structured, unstructured |
+| Query language | Standard SQL | API / own query language (e.g. MongoDB query, CQL) |
+| Best for | Banking, ERP, CRM — strict consistency, complex joins | Social media, Big Data, IoT, real-time apps, changing data shapes |
+| Examples | MySQL, PostgreSQL, Oracle | MongoDB (document), Redis (key-value), Cassandra (column), Neo4j (graph) |
 
-```mermaid
-flowchart LR
-    A[Databases] --> B[SQL: relational, ACID]
-    A --> C[NoSQL: flexible schema, BASE]
-    A --> D[NewSQL: relational model + horizontal scaling]
+### Same data in SQL and NoSQL (worked example)
+E-commerce: a phone has `ram`, `camera`; a shirt has `size`, `colour`.
+- **SQL:** one `product` table needs columns for every attribute → many **NULLs**, or many extra tables + joins.
+
+| id | name | ram | camera | size | colour |
+|---|---|---|---|---|---|
+| 1 | Phone X | 8GB | 50MP | NULL | NULL |
+| 2 | T-shirt | NULL | NULL | L | Blue |
+
+- **NoSQL (MongoDB document):** each product stores only its own fields.
+```json
+{ "_id": 1, "name": "Phone X", "ram": "8GB", "camera": "50MP" }
+{ "_id": 2, "name": "T-shirt", "size": "L", "colour": "Blue" }
+```
+```javascript
+db.products.find({ size: "L" })      // MongoDB query = SQL: SELECT * FROM product WHERE size='L'
 ```
 
-### When to choose which
-- Choose **SQL** when data consistency is critical, the structure is well known in advance, and queries need complex joins.
-- Choose **NoSQL** when the application needs to scale out fast, data is semi-structured/unstructured, or the schema changes often.
+### Types of NoSQL databases (short; details in "NoSQL Data Models & CAP Theorem")
+| Type | Stores | Example |
+|---|---|---|
+| Key-value | key → value pairs | Redis, DynamoDB |
+| Document | JSON/BSON documents | MongoDB, CouchDB |
+| Column-family (wide-column) | rows with dynamic column groups | Cassandra, HBase, Bigtable |
+| Graph | nodes + edges | Neo4j |
 
-### NewSQL
+### ACID vs BASE
+| ACID (SQL) | BASE (NoSQL) |
+|---|---|
+| **A**tomicity, **C**onsistency, **I**solation, **D**urability | **B**asically **A**vailable, **S**oft state, **E**ventual consistency |
+| Strong consistency after every transaction | Copies may differ for a short time, become consistent later |
+| Good for money transfer | Good for likes/comments, feeds, sensor data |
+
+### When to choose which
+- Choose **SQL** when data consistency is critical, the structure is well known in advance, and queries need complex joins (banking, ERP, inventory).
+- Choose **NoSQL** when the application needs to scale out fast, data is semi-structured/unstructured, real-time processing is needed, or the schema changes often.
+- Choose **NewSQL** when you need **both** — SQL + ACID for financial transactions **and** huge, horizontally scaled throughput (online payment gateway, mobile financial service, global e-commerce orders).
+
+### Limitations of traditional DBMS / RDBMS (why NoSQL and NewSQL came)
+1. **Hard to scale horizontally** — designed for one big server; adding servers is difficult; vertical scaling is costly and has a ceiling.
+2. **Rigid schema** — changing table structure (ALTER on millions of rows) is slow and costly.
+3. **Poor fit for unstructured/semi-structured data** (images, logs, JSON, social posts).
+4. **Performance bottlenecks** in very high-volume transaction processing (millions of writes/second).
+5. **Distributed data** across many nodes/data centres is handled inefficiently.
+6. General DBMS costs: expensive licences/hardware, complexity, need for skilled DBA, single point of failure in centralized setup.
+
+**Limitations of NoSQL (GfG):** weak/eventual consistency, limited query flexibility (few joins), no standard query language, complex application development, distributed management complexity.
+
+### NewSQL — how it relates to SQL and NoSQL
 - **NewSQL** tries to combine the **best of both**: it keeps the relational model and SQL (and often ACID guarantees) like traditional SQL databases, but adds the **horizontal scalability** that NoSQL systems are known for — aimed at high-volume transactional workloads that also need strict consistency.
 - Limitations of traditional DBMS that NewSQL/NoSQL respond to: difficulty scaling **horizontally**, rigid schemas that are costly to change, and performance limits under massive, fast-changing data.
+- **From SQL it takes:** relational tables, SQL language, ACID transactions.
+- **From NoSQL it takes:** shared-nothing clusters, automatic sharding, replication across nodes/data centres, in-memory speed, high throughput / low latency.
+- **NewSQL features (GfG):** native clustering across nodes and data centres, strong ACID guarantees, real-time streaming analysis, high-throughput low-latency processing.
+- **Examples (GfG):** SAP HANA, Microsoft Hekaton (in-memory SQL Server), NuoDB ("first cluster based SQL database"), MemSQL, VoltDB; also CockroachDB, Google Spanner (not from GfG list).
 
-*Source (GfG): SQL vs. NoSQL — https://www.geeksforgeeks.org/sql/difference-between-sql-and-nosql/*
+### SQL vs NoSQL vs NewSQL (GfG + standard)
+| Feature | SQL | NoSQL | NewSQL |
+|---|---|---|---|
+| Data model | Relational | Non-relational | Relational |
+| Schema | Fixed | Schema-free | Fixed (some allow flexible) |
+| Properties | ACID | CAP / BASE | ACID |
+| Query language | SQL | Own APIs (GfG calls it "UQL") | SQL with improvements |
+| Scaling | Vertical | Horizontal (note: one GfG table wrongly says "vertical only") | Vertical **and** horizontal |
+| Distributed | Mostly single server | Distributed | Distributed |
+| OLTP support | Yes | Not fully | Yes, high-volume |
+| Examples | MySQL, Oracle | MongoDB, Cassandra, CouchDB | VoltDB, CockroachDB |
+
+**NewSQL advantages:** simpler apps with strong consistency, standard SQL tooling, SQL-based extensions, traditional data model on NoSQL-style clusters.
+**NewSQL disadvantages:** less general than classic SQL systems, in-memory architectures inefficient for many terabytes, limited access to the rich old SQL tool ecosystem.
+
+### Other "modern databases" (one line each, not from GfG)
+- **In-memory DB** — keeps data in RAM (Redis, SAP HANA) → microsecond reads.
+- **Time-series DB** — optimized for timestamped data (InfluxDB) → IoT, monitoring.
+- **Graph DB** — relationships first (Neo4j) → fraud rings, social networks.
+- **Cloud DBaaS** — managed DB on cloud (Amazon RDS, Aurora, Cosmos DB).
+
+### Common exam traps & quick MCQ facts
+- NoSQL = "**Not only SQL**", not "no SQL at all".
+- Unstructured binary data in RDBMS → **BLOB**; large text → **CLOB**; outside file → **BFILE**.
+- SQL scales **vertically**; NoSQL scales **horizontally**; NewSQL scales **both**.
+- SQL → **ACID**; NoSQL → **BASE**; NewSQL → **ACID**.
+- MongoDB = document; Redis = key-value; Cassandra/HBase = column-family; Neo4j = graph.
+- MongoDB stores **BSON** (binary JSON) documents.
+- NewSQL keeps the **relational model and SQL**.
+- VoltDB, NuoDB, CockroachDB, Spanner = NewSQL.
+- Banking core system → usually SQL/NewSQL (strict consistency), not plain NoSQL.
+- NoSQL avoids **joins**; denormalized data is normal there.
+
+### How to answer the previous questions
+- **"______ data type can store unstructured data"** → **BLOB** (Binary Large Object); mention CLOB/NCLOB/BFILE table.
+- **"Limitations of DBMS and how NewSQL relates to SQL and NoSQL"** → list 5–6 limitations above, then the "from SQL it takes / from NoSQL it takes" bullets + 3-way comparison table + examples.
+- **"Difference between relational database and NoSQL database"** → SQL vs NoSQL table (8–10 rows) + the phone/T-shirt example + when to choose which.
+
+*Source (GfG): SQL vs. NoSQL, SQL vs NoSQL vs NewSQL, Introduction of NewSQL, Introduction to NoSQL, Types of Large Objects (LOBs) — https://www.geeksforgeeks.org/sql/difference-between-sql-and-nosql/ , https://www.geeksforgeeks.org/dbms/sql-vs-no-sql-vs-new-sql/ , https://www.geeksforgeeks.org/sql/introduction-of-newsql-set-2/ , https://www.geeksforgeeks.org/dbms/introduction-to-nosql/ , https://www.geeksforgeeks.org/dbms/types-of-large-objectslobs/*
 
 **Previous MCQ questions:**
 - **______ data type can store unstructured data.** *[Coaching Exam: BB AD (ICT) EXAM TWO]*
@@ -4185,76 +4303,367 @@ flowchart LR
 
 **Why it may come:** DCL (`GRANT`/`REVOKE`) already appears in this bank's SQL-commands questions, and security is a very common bank-IT-exam theme — a dedicated question on SQL injection or access control is a natural next step.
 
+### What is database security?
+- GfG: "Database security refers to the collective measures used to protect a database management system from malicious threats and unauthorized access."
+- It protects **the data**, **the DBMS software**, **the server/OS** it runs on, and **the network/applications** that reach it.
+- **Analogy:** a bank vault. A guard checks your ID (authentication), the manager decides which locker you may open (authorization/access control), CCTV records everything (auditing), and valuables are kept in locked boxes (encryption).
+
 ### CIA triad for databases
 - **Confidentiality** (stop data leaks), **Integrity** (stop tampering), **Availability** (stop downtime) — the three goals every database security control serves.
 
+| Goal | Threat example | Control example |
+|---|---|---|
+| Confidentiality | Hacker reads customer card numbers | Encryption, access control |
+| Integrity | Insider changes account balance | Constraints, audit trail, least privilege |
+| Availability | DDoS / ransomware makes DB unusable | Backups, replication, firewall |
+
+### Common threats (GfG)
+| Threat | What happens |
+|---|---|
+| **SQL injection** | Malicious SQL put into input fields changes the query — "the number one threat to web databases" |
+| **Weak authentication / brute force** | Default or weak passwords guessed by repeated tries; no account lockout |
+| **Privilege abuse (insider)** | Legitimate user with too many rights exports customer data |
+| **Misconfiguration** | Default settings, open ports, no encryption, cloud DB open to the Internet |
+| Malware / ransomware (not from GfG) | Encrypts or steals data files |
+| Unpatched DBMS (not from GfG) | Known vulnerabilities exploited |
+| Backup theft (not from GfG) | Unencrypted backup tapes/files stolen |
+
+### Layers of security controls
 ```mermaid
 flowchart LR
-    A[User input] --> B{Validated / Parameterized?}
-    B -->|No| C[SQL Injection risk]
-    B -->|Yes| D[Safe query execution]
+    U["User"] --> AUTH["Authentication: who are you?"]
+    AUTH --> AZ["Authorization: what may you do?"]
+    AZ --> DB[("Database")]
+    DB --> AUD["Audit log: what did you do?"]
 ```
+1. **Authentication** — prove identity: strong passwords with rotation, **MFA**, account lockout.
+2. **Authorization / access control** — decide permissions (DAC, MAC, RBAC, `GRANT`/`REVOKE`, views).
+3. **Encryption** — data **at rest** (TDE, encrypted backups) and **in transit** (TLS/SSL); secure key rotation.
+4. **Auditing & monitoring** — log every login and sensitive query; anomaly detection.
+5. **Database firewall** — inspects and blocks suspicious SQL.
+6. **Patching & hardening** — update DBMS, disable unused features/accounts, change defaults.
+7. **Network security** — firewall, private subnet/VPC, no public IP for the DB.
+8. **Backups** — regular, tested, encrypted.
 
 ### Core security practices
 - Strong authentication (passwords, MFA), the **principle of least privilege** (give each user only the permissions they need), encryption of data **at rest** and **in transit**, regular patched software, and **tested** backups.
 - Access control is enforced in SQL through **DCL**: `GRANT SELECT, UPDATE ON Employee TO user;` and `REVOKE UPDATE ON Employee FROM user;`.
 
+### Access control models
+| Model | Who decides | How | Typical use |
+|---|---|---|---|
+| **DAC** (Discretionary) | The **owner** of the object | Owner grants/revokes rights, and can pass them on (`WITH GRANT OPTION`) | Commercial DBMS, everyday systems |
+| **MAC** (Mandatory) | The **system / central authority** | Labels: Top Secret > Secret > Confidential > Unclassified; access only if user's clearance ≥ object's classification | Military, government |
+| **RBAC** (Role-based) | Admin defines **roles** | Permissions given to roles, users get roles | Banks, companies |
+
+**DAC vs MAC (GfG):**
+| Aspect | DAC | MAC |
+|---|---|---|
+| Control | Owner decides | System/admin decides |
+| Passing rights | Users can share | Users cannot change |
+| Flexibility | Flexible | Rigid |
+| Security | Lower | Higher |
+| Cost | Simple, cheap | Complex |
+| Where | Commercial | Military, government |
+- GfG analogy: tagging someone on an Instagram story so they can repost = DAC (you decide); "Close Friends" that nobody can repost = MAC (Instagram's rule).
+- MAC rules (Bell–LaPadula, not from GfG): **no read up** (cannot read higher level), **no write down** (cannot write to lower level).
+
+**RBAC components (GfG):** users, roles, permissions, role assignments. Steps: define roles → assign permissions → assign users → enforce → modify roles → audit.
+
+### Access control in SQL (worked example)
+```sql
+-- 1. create users (MySQL syntax)
+CREATE USER 'teller1'@'localhost' IDENTIFIED BY 'Str0ng#Pass';
+
+-- 2. RBAC: create a role and give it rights
+CREATE ROLE teller_role;
+GRANT SELECT, INSERT ON bankdb.transactions TO teller_role;
+GRANT SELECT ON bankdb.account TO teller_role;
+GRANT teller_role TO 'teller1'@'localhost';
+
+-- 3. DAC: owner lets a manager pass the right on
+GRANT SELECT ON bankdb.account TO 'manager1'@'localhost' WITH GRANT OPTION;
+
+-- 4. take away a right
+REVOKE INSERT ON bankdb.transactions FROM teller_role;
+
+-- 5. hide sensitive columns with a VIEW
+CREATE VIEW account_public AS SELECT acc_no, branch FROM account;   -- no balance, no NID
+GRANT SELECT ON account_public TO 'intern1'@'localhost';
+```
+- Line 3: `WITH GRANT OPTION` lets manager1 grant SELECT to others (DAC).
+- Line 5: a **view** is a security tool — users see only allowed columns/rows.
+- `REVOKE ... CASCADE` (in some DBMS) also removes rights that the user had passed on.
+
 ### SQL Injection (SQLi)
 - **SQL Injection** happens when untrusted user input is inserted directly into a SQL query, letting an attacker change the query's meaning.
 - Classic example: a login form builds `SELECT * FROM users WHERE user='$id'`; entering `' OR '1'='1` as input turns the condition permanently true, bypassing the login check.
-- **Types**: **Error-based** (reads database structure from error messages), **Union-based** (adds a `UNION SELECT` to pull extra data), **Blind** (Boolean-based or Time-based — infers data indirectly when no output/errors are shown).
+
+**How it works — step by step:**
+1. App takes input from a form/URL (e.g. `id`).
+2. App glues the input straight into an SQL string.
+3. Attacker types SQL symbols (`'`, `OR`, `--`, `UNION`).
+4. DBMS runs the changed query → leaks, changes or deletes data.
+
+**Vulnerable PHP (GfG):**
+```php
+$id = $_GET['id'];
+$query = "SELECT first_name, last_name FROM users WHERE user_id = '$id';";
+```
+| Input typed | Query becomes | Result |
+|---|---|---|
+| `5` | `... WHERE user_id = '5'` | Normal: one user |
+| `'` | `... WHERE user_id = '''` | Syntax error → reveals DB info |
+| `1' OR '1'='1` | `... WHERE user_id = '1' OR '1'='1'` | Always true → **all users** |
+| `1' UNION SELECT user, password FROM users -- ` | Adds a second query | **Passwords** leaked |
+| `admin' -- ` (login) | `WHERE user='admin' -- ' AND pass='...'` | Password check commented out → login bypass |
+- GfG note: `addslashes()` alone is weak — numeric input like `1 OR 1=1` still works.
+
+**Types (GfG):**
+| Type | Idea |
+|---|---|
+| **Error-based** | Break the syntax on purpose; read DB type, version, table names from error messages |
+| **Union-based** | Add `UNION SELECT` (same number/type of columns); find column count with `ORDER BY 1, 2, 3...` until error |
+| **Blind – Boolean** | No output shown; compare page for `AND 1=1` (true) vs `AND 1=2` (false) to extract data bit by bit |
+| **Blind – Time-based** | Use `SLEEP(5)`; slow response = condition true |
+
+**Impact:** stolen personal/financial data, modified or deleted data, login bypass and privilege escalation, server overload, loss of reputation.
 
 ### Prevention
 | Method | How it helps |
 |---|---|
 | **Prepared/Parameterised statements** | Separates the SQL code from the data — user input is never treated as executable SQL |
 | **Stored procedures** | Predefined queries reduce ad-hoc string building |
-| **Input validation** | Reject unexpected characters/formats |
-| **Least privilege DB accounts** | Limits the damage even if an injection succeeds |
-| **Generic error messages** | Hides database structure from attackers |
+| **Input validation (whitelist)** | Reject unexpected characters/formats (allow only digits for an ID, etc.) |
+| **ORM frameworks** | Hibernate etc. generate safe queries automatically |
+| **Least privilege DB accounts** | Limits the damage even if an injection succeeds (app user cannot DROP) |
+| **Generic error messages** | Hides database structure from attackers; log details privately |
+| Web Application Firewall (not from GfG) | Blocks known attack patterns |
 
-*Source (GfG): Database Security, What is SQL Injection? — https://www.geeksforgeeks.org/dbms/database-security/ , https://www.geeksforgeeks.org/sql/sql-injection/*
+**Safe code (GfG):**
+```php
+$stmt = $conn->prepare("SELECT * FROM users WHERE username = ? AND password = ?");
+$stmt->bind_param("ss", $username, $password);   // "ss" = two strings
+$stmt->execute();
+```
+```java
+PreparedStatement ps = con.prepareStatement("SELECT * FROM users WHERE id = ?");
+ps.setInt(1, userId);          // input sent separately as data, never as SQL
+ResultSet rs = ps.executeQuery();
+```
+- With `?` placeholders, even `1' OR '1'='1` is searched as a literal string → no match → attack fails.
+
+### Other security tools in a DBMS (not from GfG unless marked)
+- **Views** — show subsets of data.
+- **Encryption**: TDE (transparent data encryption) for files; column encryption for card/NID numbers; hashing (bcrypt/SHA-256 + salt) for passwords.
+- **Data masking** — show `XXXX-XXXX-1234` to support staff.
+- **Audit trail** — who did what and when (needed by regulators).
+- **Statistical database security** — allow only aggregate queries (AVG, COUNT) and block queries that could reveal one person's data.
+- **Cloud (GfG)**: shared-responsibility model — provider secures infrastructure; you secure data, identities, configuration; use IAM, private endpoints, secrets vaults, point-in-time backups.
+
+### Authentication vs Authorization
+| | Authentication | Authorization |
+|---|---|---|
+| Question | Who are you? | What are you allowed to do? |
+| Comes | First | After authentication |
+| Example | Password, OTP, fingerprint | `GRANT SELECT`, role permissions |
+
+### Common exam traps & quick MCQ facts
+- CIA = Confidentiality, Integrity, Availability.
+- DCL commands = `GRANT`, `REVOKE`.
+- `WITH GRANT OPTION` → receiver can pass the privilege on (DAC).
+- DAC = owner decides; MAC = system/labels decide; RBAC = permissions via roles.
+- MAC is used in **military/government**; Bell–LaPadula: no read up, no write down.
+- Best defence against SQL injection = **prepared (parameterised) statements**.
+- `' OR '1'='1` makes WHERE always true; `--` comments out the rest of the query.
+- Union-based SQLi needs the **same number of columns**.
+- Blind SQLi: Boolean-based and Time-based (`SLEEP`).
+- A **view** can hide columns/rows → used for security.
+- Least privilege = give the minimum rights needed.
+- Authentication comes **before** authorization.
+
+### How to answer the previous questions
+- No previous question yet in this bank. Likely patterns and approach:
+  - **"What is SQL injection? How to prevent it?"** → definition, step-by-step how it works, the input/result table, types table, prepared-statement code, prevention table.
+  - **"Explain database security threats and controls"** → CIA triad, threats table, layered controls list.
+  - **"DAC vs MAC vs RBAC"** → the three tables + SQL GRANT example.
+  - **"Write SQL to give/take permission"** → `GRANT ... TO`, `REVOKE ... FROM`, `WITH GRANT OPTION`, role example.
+
+*Source (GfG): Database Security, What is SQL Injection?, Difference Between DAC and MAC, Role-Based Access Control (RBAC) — https://www.geeksforgeeks.org/dbms/database-security/ , https://www.geeksforgeeks.org/sql/sql-injection/ , https://www.geeksforgeeks.org/computer-networks/difference-between-dac-and-mac/ , https://www.geeksforgeeks.org/ethical-hacking/role-based-access-control-1/*
 
 ## Object-Oriented & Object-Relational Database Models (OODBMS, ORDBMS) (0, 0)
 
 **Why it may come:** DBMS-type classification questions ("which is an example of DBMS") already appear; a question testing OODBMS/ORDBMS as a distinct database category is a natural follow-up, especially since this bank's DBMS-types list already names RDBMS and NoSQL.
 
+### Why object databases were invented
+- The relational model stores **simple, flat values** (one number/string per cell). Real-world data is often **complex**:
+  - nested records (an address = house + road + city),
+  - multi-valued attributes (a person has many phone numbers),
+  - inheritance (a Student **is a** Person),
+  - large media (CAD drawings, maps, images).
+- GfG: relational systems had a **limited type system** and a **language-integration problem** — the types inside C++/Java objects do not match table rows, so programmers kept converting between them (the **impedance mismatch**).
+- Applications that pushed this: **CAD/CAM** (computer-aided design), **GIS** (geographic information systems), multimedia, scientific and engineering data.
+- **GfG's two solutions:**
+  1. **Object-oriented databases (OODBMS)** — store programming-language objects directly.
+  2. **Object-relational** approach — extend SQL/relational DB with object features (**ORDBMS**), or use **ORM** tools to map objects to tables automatically.
+- **Analogy:** an RDBMS is an Excel sheet — every cell holds one plain value. An OODBMS is a cupboard of complete toy models — each model keeps all its parts and even its "instructions" (methods) together.
+
 ### Object-Oriented Data Model
 - Combines **object-oriented programming** with a database: data and behaviour live together as **objects** (like in OOP), not as plain rows.
 - `Object Oriented Data Model = Object Oriented Programming + Relational Database Model` (informally).
+- GfG: real-world problems are represented as **objects with different attributes**; objects **encapsulate data and code into a single unit**.
 
 ```mermaid
 flowchart LR
-    A[Class: Student] -->|instance of| B[Object: S1]
-    A -->|instance of| C[Object: S2]
-    A --> D[Attributes + Methods]
+    A["Class: Student"] -->|"instance of"| B["Object: S1"]
+    A -->|"instance of"| C["Object: S2"]
+    A --> D["Attributes + Methods"]
 ```
 
 ### Key OOP concepts inside a database
-| Concept | Meaning |
-|---|---|
-| **Object** | An instance holding data (attributes) and behaviour (methods) |
-| **Class** | A blueprint — a collection of similar objects sharing structure |
-| **Inheritance** | A new class reuses attributes/methods of a base class |
-| **Encapsulation** | Data and the operations on it are bundled together |
-| **Polymorphism** | The same operation behaves differently depending on the object |
+| Concept | Meaning | Database example |
+|---|---|---|
+| **Object** | An instance holding data (attributes) and behaviour (methods) | Student S1 (roll 101, CSE) |
+| **Attribute** | Property of an object | `roll_no`, `branch` |
+| **Method** | Behaviour / real-world action | `update_marks()` |
+| **Class** | A blueprint — a collection of similar objects sharing structure | `Student` |
+| **Inheritance** | A new class reuses attributes/methods of a base class | `Student`, `Doctor`, `Engineer` inherit from `Person` |
+| **Encapsulation** | Data and the operations on it are bundled together | Balance changed only through `deposit()` |
+| **Polymorphism** | The same operation behaves differently depending on the object | `area()` for Circle vs Rectangle |
+| **Object identity (OID)** | Every object has a unique, system-made ID that never changes, even if its values change | Unlike a primary key chosen by the user |
+| **Reference (pointer)** | One object points to another by OID | Student → Department object |
+
+**GfG class example:**
+```
+class student {
+    char Name[20];
+    int  roll_no;
+  public:
+    void search();
+    void update();
+}
+```
+- `Name`, `roll_no` = attributes; `search()`, `update()` = methods. Every stored student object carries both.
+
+**Inheritance diagram:**
+```mermaid
+flowchart TD
+    P["Person: name, address"] --> S["Student: roll_no"]
+    P --> D["Doctor: speciality"]
+    P --> E["Engineer: field"]
+```
+
+### OODBMS
+- **OODBMS (Object-Oriented DBMS)**: GfG — an extension of object-oriented programming that "includes object-oriented concepts with the database system itself", adding **persistent objects**, integrity constraints and **transaction management**.
+- Languages: **ODL** (Object Definition Language) to define classes and **OQL** (Object Query Language) to query them — standardized by ODMG (not from GfG).
+- **Persistent object** = an object that survives after the program ends (stored in DB) vs a **transient** object that disappears.
+- Examples (GfG): **ObjectStore, Objectivity/DB, GemStone, db4o, GigaBase, Zope Object Database (ZODB)**.
+
+**OQL example (not from GfG):**
+```sql
+SELECT s.name
+FROM   Students s
+WHERE  s.department.name = 'CSE';   -- follow the reference with a dot, no JOIN needed
+```
+
+### ORDBMS
+- **ORDBMS (Object-Relational DBMS)**: GfG — "an enhancement of the basic relational database system which provides object-oriented characteristics as well as maintains relational characteristics." It gives "all the facilities of RDBMS with the additional support of object oriented concepts."
+- Still uses **tables and SQL** (object extensions came in **SQL:1999**, not from GfG).
+- Features (GfG): user-defined (structured) types, **collections** (arrays, lists, sets), **inheritance and polymorphism**, classes and objects inside tables.
+- Examples (GfG): **Oracle, IBM DB2, Informix, PostgreSQL**.
+
+**ORDBMS SQL example — PostgreSQL / SQL:1999 style (not from GfG):**
+```sql
+-- 1. user-defined structured type
+CREATE TYPE address_t AS (house VARCHAR(10), road VARCHAR(30), city VARCHAR(20));
+
+-- 2. table using the type + an array (multi-valued attribute)
+CREATE TABLE person (
+    id      INT PRIMARY KEY,
+    name    VARCHAR(40),
+    addr    address_t,          -- nested record in ONE column
+    phones  VARCHAR(15)[]       -- many phone numbers in ONE column
+);
+
+-- 3. table inheritance (PostgreSQL)
+CREATE TABLE student (roll_no INT) INHERITS (person);
+
+INSERT INTO student VALUES (1, 'Rahim', ROW('12','Mirpur Rd','Dhaka'), ARRAY['017..','018..'], 101);
+SELECT name, (addr).city, phones[1] FROM student;
+```
+- Expected output: `Rahim | Dhaka | 017..`.
+- `INHERITS (person)` means `student` gets all `person` columns plus `roll_no` — inheritance inside a relational DB.
+
+### RDBMS vs ORDBMS (GfG)
+| Aspect | RDBMS | ORDBMS |
+|---|---|---|
+| Foundation | Relational model | Relational + object-oriented |
+| Data handled | Simple data only | Simple **and** complex data types |
+| Extensibility | Not extensible | New (user-defined) data types |
+| OOP support | Poor | Inheritance, polymorphism |
+| Maturity | Mature (since 1970) | Newer, still developing |
+| Examples | MS SQL Server, MySQL, SQLite, MariaDB | PostgreSQL, Oracle, DB2 |
+- Note: one GfG table writes "OQL" as ORDBMS's query language, but the main GfG OODBMS-vs-ORDBMS page (and textbooks) say ORDBMS uses **SQL with object extensions**; OQL belongs to OODBMS. Use the second in exams.
 
 ### OODBMS vs ORDBMS
 | Aspect | OODBMS | ORDBMS |
 |---|---|---|
 | Base | Object-oriented programming, extended with persistence | A **relational** DBMS, extended with object features |
+| Data representation | Objects and classes | Tables **and** objects |
 | Query language | ODL/OQL (object-style) | **SQL**, with object-oriented extensions |
 | SQL support | Weak/none | Full |
+| Query efficiency (GfG) | Low | High |
+| Constraints | Depends on product | Keys, entity integrity, referential integrity |
+| Standardization | Lacking | Well established |
 | Examples | ObjectStore, db4o, GemStone | Oracle, PostgreSQL, DB2 |
 | Best for | Complex, deeply nested, object-shaped data | Projects needing both relational strength and some object features |
+
+### RDBMS vs OODBMS vs ORDBMS — one-glance table
+| | RDBMS | OODBMS | ORDBMS |
+|---|---|---|---|
+| Unit of data | Row in a table | Object | Row that can hold objects |
+| Identity | Primary key (user chosen) | OID (system made) | Primary key + optional object refs |
+| Relationships | Foreign keys + JOIN | Direct references/pointers | Both |
+| Complex types | No | Yes | Yes |
+| Language | SQL | OQL / host language | SQL:1999+ |
+
+### ORM — the third option (GfG)
+- **Object-Relational Mapping (ORM)** is a programming technique (not a DBMS) that "acts as a translator" between objects and relational tables.
+- Class → table, property → column, object → row, object links → foreign keys; CRUD calls become SQL automatically.
+- Example: **Hibernate** (Java, uses HQL), also JPA, Django ORM, Entity Framework (not from GfG).
+- Advantages: abstraction from SQL, portability across DBs, code reuse, maintainability.
 
 ### Advantages and disadvantages
 | | Advantages | Disadvantages |
 |---|---|---|
-| OODBMS | Models complex data naturally, direct match to program objects, reusable via inheritance | Weak/no SQL support, no real standardisation, steeper learning curve |
+| OODBMS | Models complex data naturally, direct match to program objects (less impedance mismatch), reusable via inheritance | Weak/no SQL support, no real standardisation, steeper learning curve, more complex |
 | ORDBMS | Keeps full SQL power, scales like RDBMS, easy migration from RDBMS | More complex to implement, some overhead from mixing two paradigms |
+- GfG general weaknesses of object-based databases: limited adoption, no universal standard, **no view support**, performance overhead, weaker security mechanisms.
 
-*Source (GfG): Basic Object Oriented Data Model, Difference Between OODBMS and ORDBMS — https://www.geeksforgeeks.org/dbms/basic-object-oriented-data-model/ , https://www.geeksforgeeks.org/dbms/difference-between-oodbms-and-ordbms/*
+### Applications
+- CAD/CAM and engineering design, GIS/maps, multimedia libraries, telecom network models, scientific data — places where objects are deep and nested (OODBMS/ORDBMS).
+- Everyday business apps with some complex columns (JSON, arrays, geometry) → ORDBMS such as PostgreSQL/Oracle.
+
+### Common exam traps & quick MCQ facts
+- OODBMS = Object-**Oriented** DBMS; ORDBMS = Object-**Relational** DBMS.
+- OODBMS query language = **OQL**; definition language = **ODL**.
+- ORDBMS keeps **SQL** (object extensions in **SQL:1999**).
+- PostgreSQL, Oracle, DB2, Informix = ORDBMS examples.
+- ObjectStore, db4o, GemStone, Objectivity = OODBMS examples.
+- **OID** is system-generated and never changes; primary key is user-chosen.
+- Persistent object = survives program end; transient object = lives only in memory.
+- Object databases arose from **complex data** + **impedance mismatch**.
+- ORM (Hibernate) is a **technique/tool**, not a DBMS.
+- RDBMS cannot store multi-valued/nested attributes directly (1NF); ORDBMS can (arrays, structured types).
+
+### How to answer the previous questions
+- No previous question yet in this bank. Likely patterns and approach:
+  - **"What is object-oriented data model? Explain its components."** → definition, the concept table, the `student` class example, inheritance diagram.
+  - **"Difference between OODBMS and ORDBMS"** → the comparison table + examples + one line each of pros/cons.
+  - **"RDBMS vs ORDBMS"** → GfG table + SQL `CREATE TYPE` / `INHERITS` example.
+  - **MCQ "Which is an ORDBMS / which language does OODBMS use?"** → PostgreSQL/Oracle; OQL.
+
+*Source (GfG): Basic Object Oriented Data Model, Difference Between OODBMS and ORDBMS, Difference between RDBMS and ORDBMS, Object-Based Databases, Object-Relational Mapping (ORM) in DBMS — https://www.geeksforgeeks.org/dbms/basic-object-oriented-data-model/ , https://www.geeksforgeeks.org/dbms/difference-between-oodbms-and-ordbms/ , https://www.geeksforgeeks.org/dbms/difference-between-rdbms-and-ordbms/ , https://www.geeksforgeeks.org/computer-science-fundamentals/object-based-databases/ , https://www.geeksforgeeks.org/dbms/what-is-object-relational-mapping-orm-in-dbms/*
 
 ## Query Processing & Query Optimization (Execution Plans) (0, 0)
 
