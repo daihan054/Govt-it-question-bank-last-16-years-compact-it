@@ -2599,40 +2599,130 @@ On behalf of the residents of Section-10, Mirpur, Dhaka
 ## Word Formation (Noun, Verb & Adjective Derivatives) (5, 0)
 
 ### What this topic tests
-- English often builds a **noun**, **verb**, and **adjective** form of the same root idea using prefixes/suffixes. Exams ask you to identify or produce the correct derived form.
+- English often builds a **noun**, **verb**, **adjective** and **adverb** form of the same root idea using prefixes/suffixes. Exams ask you to identify or produce the correct derived form ("What is the noun form of *waste*?", "Verb form of *deep*?").
+- **Word formation** = making new words from existing ones. Main methods: **derivation** (adding a prefix/suffix), **compounding** (joining two words: *blackboard*), **conversion** (same word, new part of speech: *a text → to text*), **clipping** (*telephone → phone*), **blending** (*smoke + fog → smog*), **acronyms** (*NASA*).
+- A **suffix** (end) usually changes the **part of speech**; a **prefix** (beginning) usually changes the **meaning** (*happy → unhappy*).
 
 ```mermaid
 flowchart LR
-    A[Root idea] --> B[Noun form: -tion, -ment, -age]
-    A --> C[Verb form: -en, -ify, -ise]
-    A --> D[Adjective form: -ful, -ive, -ory]
-    A --> E[Adverb form: -ly]
+    A["Root idea"] --> B["Noun form: -tion, -ment, -age, -ness"]
+    A --> C["Verb form: -en, -ify, -ise, -ate"]
+    A --> D["Adjective form: -ful, -ive, -ous, -ory, -able"]
+    A --> E["Adverb form: -ly"]
 ```
 
-### Common suffix patterns
+### 1. Common suffix patterns
 | Suffix | Turns word into | Example |
 |---|---|---|
-| -tion / -sion | noun | acquire → acquisition |
-| -ment | noun | defer → deferment |
-| -age | noun | waste → wastage |
-| -en | verb | short → shorten, deep → deepen |
-| -ify / -ise | verb | simple → simplify |
-| -ous / -ful | adjective | danger → dangerous |
-| -ory | adjective | obligate → obligatory |
+| -tion / -sion / -ation | noun | acquire → acquisition, decide → decision, inform → information |
+| -ment | noun | defer → deferment, agree → agreement |
+| -age | noun | waste → wastage, short → shortage, marry → marriage |
+| -ness | noun (from adjective) | kind → kindness, dark → darkness |
+| -ity / -ty | noun | able → ability, cruel → cruelty |
+| -ance / -ence | noun | assist → assistance, defer → deference (respect) |
+| -al | noun | arrive → arrival, survive → survival |
+| -th | noun | deep → depth, wide → width, strong → strength, long → length |
+| -hood / -ship / -dom | noun | child → childhood, friend → friendship, free → freedom |
+| -er / -or / -ist / -ian | noun (person) | teach → teacher, act → actor, science → scientist |
+| -en | verb | short → shorten, deep → deepen, wide → widen, strength → strengthen |
+| en- / em- (prefix) | verb | rich → enrich, able → enable, power → empower, danger → endanger |
+| -ify / -ise / -ize | verb | simple → simplify, modern → modernise, critic → criticise |
+| -ate | verb | active → activate, origin → originate |
+| -ous / -ful | adjective | danger → dangerous, waste → wasteful |
+| -ive | adjective | act → active, create → creative |
+| -ory | adjective | obligate → obligatory, satisfy → satisfactory |
+| -able / -ible | adjective | accept → acceptable, sense → sensible |
+| -al / -ic / -ish / -less / -y | adjective | nation → national, hero → heroic, child → childish, hope → hopeless, health → healthy |
+| -ly | adverb | quick → quickly, happy → happily |
 
-### Worked examples from this exam bank
-| Root | Noun | Verb | Adjective |
+### 2. Big derivative table (high-yield words)
+| Root / Verb | Noun | Adjective | Adverb |
 |---|---|---|---|
-| waste | wastage | waste | wasteful |
-| short | shortage | shorten | short |
-| defer | deferment | defer | — |
-| acquire | acquisition | acquire | — |
-| obligate | obligation | obligate | obligatory |
+| waste | wastage / waste | wasteful | wastefully |
+| short (adj.) → **shorten** (verb) | shortage / shortness | short | shortly |
+| deep (adj.) → **deepen** (verb) | depth | deep | deeply |
+| defer | **deferment** (postponement) / deferral | — | — |
+| **acquire** | acquisition | acquisitive | — |
+| obligate / oblige | obligation | **obligatory** | obligatorily |
+| habit (noun) → **habituate** (verb) | habit | habitual | habitually |
+| decide | decision | decisive | decisively |
+| destroy | destruction | destructive | destructively |
+| succeed | success / succession | successful / successive | successfully |
+| believe | belief | believable | — |
+| prove | proof | — | — |
+| choose | choice | — | — |
+| speak | speech | — | — |
+| solve | solution | soluble / solvable | — |
+| compare | comparison | comparative / comparable | comparatively |
+| broad (adj.) → broaden | breadth | broad | broadly |
+| high (adj.) → heighten | height | high | highly |
+| strong (adj.) → strengthen | strength | strong | strongly |
+| beauty (noun) → beautify | beauty | beautiful | beautifully |
+| glory (noun) → glorify | glory | glorious | gloriously |
+| sympathy (noun) → sympathise | sympathy | sympathetic | sympathetically |
+| knowledge (noun) → know | knowledge | knowledgeable | knowingly |
+| able (adj.) → enable | ability | able | ably |
+| courage (noun) → encourage | courage | courageous | courageously |
+| industry (noun) → industrialise | industry | industrial (of industry) / industrious (hard-working) | industriously |
 
-### How to solve these
-1. Identify what **part of speech is needed** by the blank's position in the sentence (after "the" → noun; after "to" → verb; before a noun → adjective).
+### 3. Prefixes that change meaning
+| Prefix | Meaning | Example |
+|---|---|---|
+| un-, in-, im-, il-, ir-, dis-, non- | not / opposite | unhappy, incomplete, impossible, illegal, irregular, dislike, non-stop |
+| mis- | wrongly | misunderstand, misuse |
+| re- | again | rewrite, rebuild |
+| pre- / post- | before / after | preview, postwar |
+| over- / under- | too much / too little | overwork, underpaid |
+| anti- | against | antivirus |
+| inter- | between | international |
+| sub- | under | subway |
+| co- | together | cooperate |
+
+### 4. How to solve these
+1. Identify what **part of speech is needed** by the blank's position in the sentence (after "the/a/his" → noun; after "to/will/can" → verb; before a noun or after *be* → adjective; modifying a verb → adverb).
 2. Recall the standard suffix pattern for that root word.
 3. Watch out for **look-alike traps** — e.g. "deference" (respect) vs "deferment" (postponement) look similar but mean different things.
+4. When asked for the **verb form of a noun** (*acquisition*), remove the noun suffix and find the base verb (*acquire*).
+
+### Worked examples
+1. **Noun form of *waste*** → add *-age* → **wastage** (also *waste* itself is a noun).
+2. **Verb form of *short*** → add *-en* → **shorten**.
+3. **Verb form of *deep*** → **deepen** (noun = *depth*).
+4. **Noun form of *defer*** → **deferment** (postponement); *deference* = respect (from the same root, different meaning).
+5. **Verb form of *acquisition*** → **acquire**.
+6. **Adjective of *obligate*** → **obligatory**; **verb of *habit*** → **habituate**.
+7. **Sentence use**: "There is a ___ (short) of water in summer." → after *a* → noun → **shortage**.
+
+### 5. Confusing derivative pairs (comparison)
+| Pair | Meaning difference |
+|---|---|
+| deferment vs deference | postponement vs respect |
+| industrial vs industrious | related to industry vs hard-working |
+| economic vs economical | about the economy vs saving money |
+| historic vs historical | important in history vs about history |
+| successive vs successful | one after another vs achieving success |
+| respectful vs respectable vs respective | showing respect vs deserving respect vs belonging to each |
+| sensible vs sensitive | wise vs easily affected |
+| credible vs creditable vs credulous | believable vs deserving praise vs too ready to believe |
+| imaginary vs imaginative | not real vs creative |
+
+### Common exam traps & quick MCQ facts
+- Waste → **wastage**; short → **shorten**/**shortage**; deep → **deepen**/**depth**.
+- Defer → **deferment** (not deference).
+- Acquisition → **acquire**; obligate → **obligatory**; habit → **habituate**.
+- *-en* makes verbs from adjectives (*widen, lengthen, sharpen*); *en-* prefix makes verbs too (*enable, enrich, endanger*).
+- *-th* makes nouns from adjectives (*depth, width, length, strength, breadth*).
+- *Industrial ≠ industrious*; *economic ≠ economical*.
+- A suffix changes the part of speech; a prefix changes the meaning.
+- Check the blank's position before choosing the form.
+
+### How to answer the previous questions
+- **Noun form of *waste*** → *wastage*.
+- **Verb form of *short*** → *shorten*.
+- **Verb form of *deep*** → *deepen*.
+- **Noun form of *defer*** → *deferment* (deferral).
+- **Verb form of *acquisition*** → *acquire*.
+- Any other "X form of Y" → use the suffix table (section 1) and the big derivative table (section 2).
 
 *Source: own knowledge (standard English word-formation/suffix rules)*
 
@@ -2646,33 +2736,104 @@ flowchart LR
 ## Reading Comprehension (0, 5)
 
 ### What this topic tests
-- A short passage (150–300 words) is given, followed by 4–5 questions checking whether the reader understood the **main idea**, **specific details**, **the writer's tone**, and can **summarise/title** the passage.
+- A short passage (150–300 words) is given, followed by 4–5 questions checking whether the reader understood the **main idea**, **specific details**, **the writer's tone**, word meanings in context, and can **summarise/title** the passage.
+- 5 written questions — all from BPSC ministry and passport-office English papers (usually 10–15 marks, 2–3 marks per question). Bank MCQ papers sometimes give a short passage with 3–5 MCQs.
+- **Comprehension** = understanding. The examiner checks understanding, so answers must be **in your own words**, short (1–3 sentences each) and based only on the passage.
 
 ```mermaid
 flowchart TD
-    A[Read the passage once fully] --> B[Identify the main idea/theme]
-    B --> C[Answer factual detail questions by re-scanning]
-    C --> D[Answer inference/tone questions using your own words]
-    D --> E[Suggest a title if asked - keep it short and on-theme]
+    A["Read the questions first"] --> B["Read the passage once fully"]
+    B --> C["Identify the main idea/theme"]
+    C --> D["Answer factual detail questions by re-scanning"]
+    D --> E["Answer inference/tone questions using your own words"]
+    E --> F["Suggest a title if asked - short and on-theme"]
 ```
 
 ### Question types and how to answer them
-| Question type | How to answer |
-|---|---|
-| Factual detail ("What is the result of...?") | Find and paraphrase the exact sentence in the passage — do not just copy it word for word. |
-| Main idea / Title | Look at the passage as a whole; a good title is short (3–6 words) and captures the central theme. |
-| Tone / Attitude | Look at word choice — is the writer being serious, hopeful, critical, sympathetic? |
-| "In your own words" | Rephrase the passage's idea — do not copy the original sentence directly. |
+| Question type | Example wording | How to answer |
+|---|---|---|
+| Factual detail | "What is the result of…?", "Why is war more dangerous at present?" | Find the exact sentence in the passage and **paraphrase** it — do not copy it word for word. |
+| Main idea / Title | "Give a suitable title", "What is the central idea?" | Look at the passage as a whole; a good title is short (3–6 words) and captures the central theme. |
+| Inference | "What does the writer mean by…?", "Why is practice more difficult than preaching?" | Combine 2–3 clues from the passage; explain the hidden meaning. |
+| Quote explanation | "What does the quoted expression mean?" | Explain in simple words + connect to the passage's point. |
+| Tone / Attitude | "What is the writer's attitude?" | Look at word choice — serious, hopeful, critical, ironic, sympathetic. |
+| Vocabulary in context | "Meaning of *ingenuity* / *arbitration*" | Guess from the surrounding sentence; give a synonym. |
+| "In your own words" | — | Rephrase the passage's idea — do not copy the original sentence directly. |
+| Summary | "Summarise in 50 words" | Main idea + 2–3 key points (see Précis topic). |
 
 ### Reading strategy
 1. **Read the questions first** (quickly) so you know what to look for.
 2. **Read the passage once** fully for overall meaning, without stopping at every unknown word.
-3. **Re-scan** for the specific sentence that answers each factual question.
-4. For opinion/tone questions, support the answer with one small piece of evidence from the passage.
+3. **Underline** the sentence that answers each question; mark the question letter in the margin.
+4. **Re-scan** for the specific sentence that answers each factual question.
+5. **Write** each answer as a complete sentence that repeats the key words of the question ("We should avoid war because…").
+6. For opinion/tone questions, support the answer with one small piece of evidence from the passage.
+7. **Check** tense (usually present), spelling, and that no answer is a long copy.
 
-### Worked example (short)
+### Skimming vs scanning (comparison)
+| Point | Skimming | Scanning |
+|---|---|---|
+| Purpose | Get the general idea | Find a specific fact |
+| Speed | Fast, whole passage | Fast, search for key words |
+| Used for | Title, main idea, tone | Who/what/when/why details |
+
+### Worked example 1 — the "War" passage (BPSC 2022)
+| Question | Model answer (own words) |
+|---|---|
+| a) Why should we avoid war? | War is the worst evil of civilisation; it has always been wicked and foolish, and today it can wipe out mankind itself. |
+| b) Why is war more dangerous at present? | Modern inventions have produced nuclear weapons, and soon biological and chemical weapons may be even more dangerous, so a modern war can destroy all human life. |
+| c) What should we do to abolish war forever? | We must not stop at banning nuclear weapons; we must change people's age-old mental habits and persuade mankind to settle disputes peacefully instead of by force. |
+| d) How should international problems be solved? | They should be solved through arbitration based on agreed principles of law, not by a contest of force in which the best killer wins. |
+| e) Why should we check destructive war at any cost? | Because the very existence of life on earth depends on it — "either man will abolish war or war will abolish man". |
+| Suitable title | **Abolish War, Save Mankind** |
+
+### Worked example 2 — the "Preaching vs Practice" passage (2022)
+| Question | Model answer (own words) |
+|---|---|
+| a) What does the quoted expression mean? | Being good yourself is noble, and teaching others is called nobler, but the writer says ironically that teaching costs no effort — so people prefer advising others to being good. |
+| b) Why is practising more difficult than preaching? | Preaching needs only words, but practice needs effort, discipline and sacrifice; only a person who has tried to climb the heights knows how hard the way is. |
+| c) What does the writer mean by preaching? | Not religious sermons, but the free advice people give everywhere — on buses, in streets and at home — about things they do not do themselves. |
+| d) What do the parents tell their children to do? | They tell their children not to do the very things that they themselves regularly do (or to do things they themselves do not practise). |
+| e) How does the honest preacher preach to himself? | An honest preacher first practises what he preaches; by struggling to follow his own advice he learns how hard it is and becomes humble. |
+| Tone | Ironic / satirical about people's habit of advising without practising. |
+
+### Worked example 3 — short passage technique
 - Passage theme: climate change threatens plants and animals due to rising CO₂ from industry and vehicles.
 - Question: "What message does the passage convey?" → Answer (in own words): *it warns that unchecked carbon emissions and global warming endanger biodiversity, and calls for urgent action* — not a copy of the original sentence.
+
+### How to write a good answer — before and after
+| Weak (copied) | Strong (own words) |
+|---|---|
+| "Modern ingenuity has changed this drastically." | "Modern inventions such as nuclear weapons have made war far more destructive than before." |
+| "It is no trouble to preach." | "Giving advice is easy because it needs no effort." |
+
+### Vocabulary help for typical passages
+| Word | Meaning |
+|---|---|
+| ingenuity | cleverness in inventing |
+| abolish | put an end to |
+| arbitration | settling a dispute by a neutral judge |
+| massacre | killing of many people |
+| without stint | freely, generously |
+| competent | capable |
+| livelihood | means of earning a living |
+| loftiest | highest |
+
+### Common exam traps & quick MCQ facts
+- Answer only from the passage — do not add outside knowledge or opinions unless asked.
+- Do not copy whole sentences; examiners deduct for "lifting".
+- Use complete sentences; start with the question's key words.
+- Keep each answer short: 1–3 sentences for 2–3 marks.
+- Title: short, no full stop, captures the central theme.
+- For "why" questions, start with *because*.
+- Note irony: the writer may say the opposite of what he means ("and no trouble").
+- Keep the same tense as the question.
+
+### How to answer the previous questions
+- **"Read the passage and answer the questions" (Passport Office, BPSC Power/Food ministries)** → follow the 7-step reading strategy; one short own-words sentence per question; title in 3–6 words.
+- **War passage (why avoid war, why more dangerous now, how to abolish forever, how to solve international problems, why check war)** → Worked example 1.
+- **Preaching passage (meaning of quote, why practice is harder, meaning of preaching, what parents tell children, honest preacher)** → Worked example 2.
+- **Vocabulary-in-context / tone / title items** → question-type table + vocabulary help.
 
 *Source: own knowledge (standard reading-comprehension technique)*
 
