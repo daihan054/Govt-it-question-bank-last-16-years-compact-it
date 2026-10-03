@@ -4669,6 +4669,13 @@ SELECT name, (addr).city, phones[1] FROM student;
 
 **Why it may come:** Indexing (which exists to speed up queries) is already a real topic here; the natural next question is **how the DBMS itself decides** the fastest way to run a query.
 
+### What is query processing? (simple first)
+- You write SQL in a **high-level** way: you say **what** you want, not **how** to get it.
+- The DBMS must turn that request into **low-level steps** that read blocks from the disk, filter rows, join tables and return the result.
+- **Query processing** = the whole journey of a query: **translate** the SQL → **optimize** it → **execute** it at the physical file-system level (GfG).
+- **Query optimization** = the middle step: "A single query can be executed in many ways. Query optimization helps choose the most efficient plan by comparing different execution methods to find the one with the lowest cost" (GfG).
+- **Real-life analogy:** you tell a taxi driver "take me to the airport" (SQL). The driver (optimizer) picks the route — highway or side roads — using knowledge of traffic (statistics). You get the same destination either way, but one route is much faster.
+
 ### Query processing pipeline
 1. **Parsing/translation** — the SQL query is converted into an internal form (close to relational algebra).
 2. **Optimization** — the optimizer compares several possible **execution plans** and picks the cheapest one.
@@ -4676,48 +4683,210 @@ SELECT name, (addr).city, phones[1] FROM student;
 
 ```mermaid
 flowchart LR
-    A[SQL Query] --> B[Parse to relational algebra]
-    B --> C[Generate candidate plans]
-    C --> D[Cost estimation]
-    D --> E[Pick cheapest plan]
-    E --> F[Execute]
+    A["SQL Query"] --> B["Parse to relational algebra"]
+    B --> C["Generate candidate plans"]
+    C --> D["Cost estimation"]
+    D --> E["Pick cheapest plan"]
+    E --> F["Execute"]
 ```
+
+### Step 1 in detail — Parsing (GfG)
+| Check | What it does | Example of failure |
+|---|---|---|
+| **Lexical analysis** | Breaks the query text into **tokens** (keywords, names, operators) | — |
+| **Syntax check** | Is the SQL grammatically correct? Builds a **parse tree** | `SELECT * FORM employee` (FORM misspelt) |
+| **Semantic check** | Do the tables/columns really exist? Are the types sensible? | `SELECT age FROM employee` when there is no `age` column |
+| **Shared pool check** (Oracle style) | Has the same query (same hash) been run before? If yes, reuse the old plan and skip optimization ("soft parse") | — |
+- The **translator** then converts the checked parse tree into a **relational algebra expression** (the internal representation).
+
+### Step 2 in detail — Optimization
+- The optimizer has three parts (GfG, Advanced Query Optimization):
+| Part | Job |
+|---|---|
+| **Transformer** | Rewrites the query into an equivalent but cheaper form (e.g. a subquery into a join) |
+| **Estimator** | Estimates **selectivity** (fraction of rows that pass a filter), **cardinality** (number of rows each step returns) and **cost** (CPU + memory + disk I/O) |
+| **Plan generator** | Tries different **access paths**, **join methods** and **join orders** and keeps the lowest-cost plan |
+- **Row source generation**: the best plan is turned into an executable, iterative program for the SQL engine.
+- Optimization applies to **DML** (SELECT/INSERT/UPDATE/DELETE), normally not to DDL (unless the DDL contains a subquery).
+
+### Step 3 — Evaluation / Execution
+- The **query execution engine** runs the plan step by step and returns the rows to the user.
 
 ### Query Evaluation / Execution Plan
 - A **Query Evaluation Plan** (also called an **access plan**) is the program the optimizer builds, made of **annotated relational algebra steps** ("evaluation primitives"), showing exactly how the DBMS will fetch and combine the data — which index to use, which join order, and so on.
 - Tools like `EXPLAIN` show this plan so a developer can see why a query is slow.
 
+```sql
+EXPLAIN SELECT name FROM Employee WHERE dept_id = 10;
+```
+- Line by line: `EXPLAIN` asks the DBMS "do not run it, just tell me your plan". The output shows things like **access type** (full table scan vs index lookup), **index used**, and **estimated rows**.
+- If the output says "full table scan" on a big table, adding an index on `dept_id` usually fixes it.
+
+### Two families of optimization
+| | Heuristic (rule-based) optimization | Cost-based optimization |
+|---|---|---|
+| Idea | Apply fixed rules that are "almost always" good | Generate many equivalent plans, estimate the cost of each, pick the lowest |
+| Uses statistics? | No | Yes (row counts, distinct values, indexes) |
+| Typical rules | Push selection down, push projection down, do the most selective join first | Cost formula = disk I/O + CPU + memory |
+| Speed of optimizing | Very fast | Slower (search space can be huge) |
+| Quality of plan | Good but not always best | Usually best |
+- **Adaptive query optimization** (GfG): the plan can be changed **during run time** when the real row counts differ from the estimates.
+
+### Equivalence rules used by the optimizer (GfG — 12 rules, key ones)
+| # | Rule | Meaning in plain words |
+|---|---|---|
+| 1 | σ<sub>c1 ∧ c2</sub>(E) = σ<sub>c1</sub>(σ<sub>c2</sub>(E)) | A selection with AND can be split into two selections (**cascade of σ**) |
+| 2 | σ<sub>c1</sub>(σ<sub>c2</sub>(E)) = σ<sub>c2</sub>(σ<sub>c1</sub>(E)) | Selections are **commutative** — apply the most filtering one first |
+| 3 | π<sub>L1</sub>(π<sub>L2</sub>(E)) = π<sub>L1</sub>(E) | Only the **outermost projection** matters (cascade of π) |
+| 4 | σ<sub>c</sub>(E1 × E2) = E1 ⋈<sub>c</sub> E2 | Cartesian product + selection = **theta join** (avoid huge cross products) |
+| 5 | E1 ⋈ E2 = E2 ⋈ E1 | Joins are **commutative** |
+| 6 | (E1 ⋈ E2) ⋈ E3 = E1 ⋈ (E2 ⋈ E3) | Joins are **associative** — choose the order giving smaller intermediate results |
+| 7 | σ<sub>c</sub>(E1 ⋈ E2) = σ<sub>c</sub>(E1) ⋈ E2 (if c uses only E1's attributes) | **Push selection down** before the join |
+| 8 | π distributes over ⋈ | **Push projection down** — drop unneeded columns early |
+| 9-10 | ∪ and ∩ are commutative and associative | Set operations can be regrouped |
+| 11 | σ distributes over set difference | Filter before subtracting |
+| 12 | π distributes over ∪ | Project each side before union |
+- GfG: "A set of equivalence rules is said to be **minimal** if no rule can be derived from any combination of the others."
+
+### Worked example 1 — pushing selection down (GfG style)
+Query: *Find names of Music-department instructors and the titles of the courses they teach.*
+- **Unoptimized:** π<sub>name, title</sub>(σ<sub>dept_name='Music'</sub>(instructor ⋈ (teaches ⋈ course)))
+- **Optimized:** π<sub>name, title</sub>((σ<sub>dept_name='Music'</sub>(instructor)) ⋈ (teaches ⋈ course))
+- Why better: `dept_name` exists only in `instructor`, so filter it **first**. Suppose instructor has 1,000 rows and only 20 are in Music → the join now starts with 20 rows, not 1,000 (50 times smaller input).
+
+### Worked example 2 — numbers on join order
+Tables: `Student` 10,000 rows, `Dept` 50 rows, `Result` 100,000 rows. Query asks only for students of dept 'CSE' (say 1 dept, 200 students).
+| Plan | Intermediate size | Comment |
+|---|---|---|
+| (Student × Result) first, then filter | 10,000 × 100,000 = **10<sup>9</sup>** rows | Disaster |
+| Student ⋈ Result, then filter by dept | about 100,000 rows | Still big |
+| σ<sub>dept='CSE'</sub>(Student) = 200 rows, then ⋈ Result | about 200 × 10 results = **2,000** rows | Best — filter first, then join |
+
+### Join algorithms the optimizer chooses from (GfG)
+| Algorithm | How it works | Best when | Cost idea (b = disk blocks) |
+|---|---|---|---|
+| **Nested loop join** | For every row of outer table, scan the whole inner table | Small tables, any join condition (=, >, <) | n<sub>r</sub> × b<sub>s</sub> + b<sub>r</sub> (row-by-row) (not from GfG) |
+| **Block nested loop** | Same but block-by-block, using buffer | Medium tables | ⌈b<sub>outer</sub> / buffer⌉ × b<sub>inner</sub> |
+| **Index nested loop** | Uses an index on the inner table instead of full scan | Index exists on join column | Much cheaper than plain nested loop (not from GfG) |
+| **Sort-merge join** | Sort both tables on the join column, then merge | Large tables, already sorted | Sort cost + b<sub>r</sub> + b<sub>s</sub> |
+| **Hash join** | Build hash table on smaller table, probe with the other | Large tables, equality joins only | about 3 × (b<sub>r</sub> + b<sub>s</sub>) |
+- GfG: nested loop is "simple to implement with minimal memory overhead" but its time complexity "is usually greater than that of hash and sort-merge joins."
+
+```c
+/* Nested loop join — pseudocode */
+for each row r in Outer          /* outer loop: once per outer row   */
+    for each row s in Inner      /* inner loop: full scan every time */
+        if (r.id == s.id)        /* join condition                   */
+            output (r, s);       /* add matching pair to result      */
+```
+- Outer table with 100 rows and inner with 1,000 rows → 100 × 1,000 = **100,000** comparisons.
+
+### Worked example 3 — block nested loop cost
+- Outer R = 400 blocks, inner S = 1,000 blocks, buffer gives 100 blocks for the outer.
+- Cost = ⌈400 / 100⌉ × 1,000 = 4 × 1,000 = **4,000 block reads** (+ 400 to read R once = 4,400).
+- If we swap (S outer): ⌈1,000/100⌉ × 400 = 4,000 too, plus 1,000 = 5,000 → putting the **smaller table outside** is cheaper.
+
+### Cost factors an optimizer weighs
+- Number of rows in each table, whether a useful **index** exists, the size of intermediate results, and the cost of disk I/O versus in-memory operations.
+- **Disk I/O (block transfers + seeks)** is usually the most important cost, because disk is far slower than CPU.
+- Statistics stored in the **data dictionary / catalog**: number of tuples (n<sub>r</sub>), number of blocks (b<sub>r</sub>), number of distinct values V(A, r), index height.
+
 ### Why optimization matters
 - The **same** logical query can be executed in many different physical ways (different join orders, with or without an index) — each with a very different **cost** in time, memory and disk I/O.
 - **Query optimization** automatically compares these plans and picks the one with the **lowest estimated cost**, without the user needing to write the query differently.
 
-### Cost factors an optimizer weighs
-- Number of rows in each table, whether a useful **index** exists, the size of intermediate results, and the cost of disk I/O versus in-memory operations.
+### Advantages of query optimization (GfG)
+- **Faster user experience** — responses come quicker.
+- **Higher throughput** — more queries per second.
+- **Less hardware strain** — lower CPU and disk usage.
 
-*Source (GfG): Query Evaluation Plan in SQL — https://www.geeksforgeeks.org/dbms/query-evaluation-plan-in-sql/*
+### Practical tuning techniques (GfG, Advanced Query Optimization)
+- Use `EXPLAIN` (query explainer), create suitable **indexes**, use **bitmap indexes** for low-cardinality columns (e.g. gender), **batch** many queries together, **cache** frequent results in memory, and **denormalize** read-heavy tables to avoid joins.
+- Write `SELECT col1, col2` instead of `SELECT *`; avoid functions on indexed columns in `WHERE` (e.g. `WHERE YEAR(d)=2024` cannot use an index on `d`) (not from GfG).
+
+### Common exam traps & quick MCQ facts
+- Three steps of query processing: **Parsing & translation → Optimization → Evaluation/Execution**.
+- Parser does **syntax** check; semantic check verifies tables/columns exist.
+- SQL is converted into **relational algebra** internally.
+- A plan made of annotated relational algebra operations = **query evaluation plan / execution plan / access plan**.
+- `EXPLAIN` (MySQL/PostgreSQL) or `EXPLAIN PLAN` (Oracle) shows the plan.
+- **Heuristic** = rule-based; **cost-based** = uses statistics.
+- Most important heuristic: **perform selection (σ) as early as possible**, then projection (π).
+- Avoid **Cartesian product**; convert it to a join.
+- Optimizer parts: **transformer, estimator, plan generator**.
+- **Selectivity** = fraction of rows passing a condition; **cardinality** = number of rows.
+- Biggest cost component = **disk I/O**.
+- **Hash join** works only for equality (equi-join); nested loop works for any condition.
+- Join is commutative and associative → optimizer can reorder joins.
+- The user does **not** need to rewrite SQL — the DBMS optimizes automatically.
+
+### How to answer the previous questions
+- No previous question yet in this bank. Likely patterns and approach:
+  - **"Describe the steps of query processing."** → three steps with the pipeline diagram + parsing table.
+  - **"What is query optimization? Why is it needed?"** → definition + taxi analogy + worked example 2 (10<sup>9</sup> vs 2,000 rows) + advantages.
+  - **"Heuristic vs cost-based optimization"** → the comparison table.
+  - **"Give equivalence rules / optimize this relational algebra expression"** → rules table; push σ down as in worked example 1.
+  - **"Explain nested loop / hash / sort-merge join"** → join algorithm table + pseudocode + worked example 3.
+  - **MCQ "Which shows the execution plan?"** → `EXPLAIN`.
+
+*Source (GfG): Query Evaluation Plan in SQL, Query Optimization in Relational Algebra, Query Processing in SQL, Advanced Query Optimization in DBMS, Nested Loop Join in DBMS — https://www.geeksforgeeks.org/dbms/query-evaluation-plan-in-sql/ , https://www.geeksforgeeks.org/dbms/query-optimization-in-relational-algebra/ , https://www.geeksforgeeks.org/sql-query-processing/ , https://www.geeksforgeeks.org/dbms/advanced-query-optimization-in-dbms/ , https://www.geeksforgeeks.org/dbms/nested-loop-join-in-dbms/*
 
 ## Database Recovery Techniques (Log-Based Recovery, Checkpoints) (0, 0)
 
 **Why it may come:** Backup & Disaster Recovery is already a real topic in this bank (backup **copies**); the natural, deeper follow-up is how a DBMS recovers using its own **transaction logs**, which is a distinct classic DBMS-course topic.
 
+### What is database recovery? (simple first)
+- **Recovery** = bringing the database back to a **correct (consistent) state** after something goes wrong — power cut, OS crash, software bug or disk damage.
+- It protects two ACID properties (GfG):
+  - **Atomicity** — a transaction is done fully or not at all (so half-done work must be **undone**).
+  - **Durability** — once committed, a change must survive any crash (so lost committed work must be **redone**).
+- **Analogy:** a shopkeeper writes every sale in a **diary first** and then changes the cash box. If a power cut confuses him, he opens the diary and fixes the cash box from it. The diary = **log**.
+
+### Why failures happen — failure classification (GfG)
+| Failure type | Cause | What is lost | Recovered by |
+|---|---|---|---|
+| **Transaction failure** | *Logical error* (bad input, code error, divide by zero) or *system error* (DBMS kills it because of **deadlock** or no resources) | Only that transaction's work | Undo that transaction (rollback) |
+| **System crash** ("soft failure") | Power cut, OS error, hardware/software bug, main-memory crash | Contents of **volatile memory** (RAM buffers); disk is OK | Log-based recovery (undo + redo) |
+| **Disk failure** ("media / hard failure") | Head crash, read/write error | Part of the **non-volatile disk** itself | Restore from **backup** + replay archived log |
+
+### Storage types used in recovery (not from GfG)
+| Storage | Survives crash? | Example |
+|---|---|---|
+| **Volatile** | No | RAM, cache |
+| **Non-volatile** | Survives crash, but disk can fail | Hard disk, SSD |
+| **Stable** | Assumed to never lose data (built by keeping copies on several disks/sites) | RAID mirrors, remote copies — the log is kept here |
+
 ### Logs: the foundation of recovery
 - The DBMS keeps a **log** — a record of every operation — **before** applying it to the actual database, so a crash can always be undone or redone from the log.
+
 | Log entry | Format | Meaning |
 |---|---|---|
 | Start | `<Tn, Start>` | Transaction Tn began |
 | Update | `<Tn, Attribute, Old, New>` | Changed a value from Old to New |
 | Commit | `<Tn, Commit>` | Transaction Tn finished successfully |
+| Abort | `<Tn, Abort>` | Transaction Tn was rolled back (not from GfG) |
+- GfG example of an update record: `<T1, City, 'Gorakhpur', 'Noida'>` — T1 changed City from Gorakhpur to Noida.
 
 ```mermaid
 flowchart LR
-    A[Crash] --> B[Scan the log]
-    B --> C[Committed txns: REDO]
-    B --> D[Uncommitted txns: UNDO]
+    A["Crash"] --> B["Scan the log"]
+    B --> C["Committed txns: REDO"]
+    B --> D["Uncommitted txns: UNDO"]
 ```
+
+### Write-Ahead Logging (WAL) rule
+- **WAL**: the log record of a change must reach **stable storage before** the changed data page is written to disk (GfG, ARIES).
+- A transaction counts as **committed only after its commit record is on disk**.
+- Log records first collect in a memory buffer called the **log tail**, which is flushed to disk when full or at commit.
+- Why: if the data page reached disk but the log did not, the DBMS would have no "old value" to undo with.
 
 ### Undo and Redo
 - **Undo**: reverses an **uncommitted** transaction's changes (using the log's "old value") — needed because its dirty data might already have reached disk.
 - **Redo**: re-applies a **committed** transaction's changes (using the log's "new value") — needed because a committed transaction's data might **not** yet have reached disk when the crash happened.
+- GfG examples:
+  - **Undo:** T1 changes balance 500 → 600, then fails before commit → recovery puts balance back to **500**.
+  - **Redo:** T2 commits balance 300 → 400, but crash comes before the page is written → recovery writes **400** again.
+- Undo and redo are **idempotent** — doing them twice gives the same result, so a crash during recovery is safe (not from GfG).
 
 ### Immediate vs Deferred database modification
 | | Immediate | Deferred |
@@ -4725,11 +4894,95 @@ flowchart LR
 | When changes are written to the DB | **During** the transaction, before commit | **Only after** commit |
 | Needs Undo? | Yes | No — nothing was written early |
 | Needs Redo? | Yes | Yes |
+| Other name | **Undo/Redo** algorithm | **No-Undo/Redo** algorithm |
+| Log must hold | Old **and** new value | Only new value is really needed |
+
+### Worked example 1 — which to undo, which to redo (no checkpoint)
+Log at crash time:
+```
+<T1, Start>
+<T1, A, 1000, 950>
+<T2, Start>
+<T1, B, 2000, 2050>
+<T1, Commit>
+<T2, C, 700, 600>
+<T3, Start>
+<T3, D, 50, 80>
+<T3, Commit>
+---- crash ----
+```
+- T1: has Start **and** Commit → **REDO** (A = 950, B = 2050).
+- T2: Start but **no** Commit → **UNDO** (C back to 700).
+- T3: Start and Commit → **REDO** (D = 80).
+- Order: undo is done scanning the log **backward**; redo is done scanning **forward**.
+- With **deferred** modification: T2 never wrote anything to the DB, so simply **ignore** T2; redo T1 and T3.
 
 ### Checkpoints
 - A **checkpoint** is a saved snapshot: "everything before this point is safely on disk." It lets recovery **skip** scanning the whole log — only the log **after** the last checkpoint needs checking.
 - Steps: write a `begin_checkpoint` record → flush data to stable storage → write an `end_checkpoint` record.
+- GfG (Database Recovery Techniques) lists the work done at a checkpoint as:
+  1. Force all log records in memory to stable storage.
+  2. Force all modified (dirty) buffer pages to disk ("hardening").
+  3. Write a `<checkpoint L>` record, where **L** = list of transactions active at that moment.
 - **Recovery with a checkpoint**: find the most recent checkpoint → **redo** every transaction that committed after it → **undo** every transaction that was still active (no commit) at the crash.
+- Transactions that **committed before** the checkpoint need **no action**.
+
+### Worked example 2 — checkpoint (GfG style)
+```
+T1: Start .......................... (no commit)      crash
+T2: Start ....... Commit
+T3:        Start ............ Commit
+T4:                    Start ......... (no commit)    crash
+        ^ checkpoint                                  ^ failure
+```
+- **Redo list** = transactions with a Commit record after the checkpoint: **T2, T3**.
+- **Undo list** = transactions with Start but no Commit/Abort: **T1, T4**.
+- A transaction that started and committed fully before the checkpoint would be ignored.
+
+### Types of checkpoints (GfG)
+| Type | Who triggers | Used in |
+|---|---|---|
+| **Automatic** | DBMS at fixed intervals (e.g. SQL Server background process) | Large, busy databases |
+| **Manual** | DBA explicitly | Small databases, before maintenance/upgrade |
+- **Trade-off:** frequent checkpoints → faster recovery but more disk writes during normal work.
+
+### Shadow paging (no log needed)
+- Keeps **two page tables** (GfG):
+  - **Shadow page table** — points to the original pages; never changed during the transaction.
+  - **Current page table** — points to new copies of the pages the transaction modifies.
+- **Commit** → the current page table becomes the new shadow (one atomic pointer switch).
+- **Failure** → throw away current table, keep the shadow → **no undo, no redo** needed.
+
+```mermaid
+flowchart LR
+    S["Shadow page table"] --> P1["Page 1 old"]
+    S --> P2["Page 2 old"]
+    C["Current page table"] --> P1
+    C --> P2N["Page 2 new copy"]
+```
+| Shadow paging advantages | Shadow paging disadvantages |
+|---|---|
+| No log overhead, no undo/redo | Data **fragmentation** (pages scattered) |
+| Recovery is almost instant | Copying page tables is costly for big DBs |
+| Simple idea | Needs **garbage collection** of old pages; hard with concurrent transactions |
+
+### ARIES (Algorithm for Recovery and Isolation Exploiting Semantics)
+- A real-world recovery algorithm built on **WAL** (used in IBM DB2, SQL Server).
+- Every log record has a unique, increasing **LSN** (Log Sequence Number); each page stores **pageLSN** = LSN of the last update applied to it.
+- Checkpoint stores the **Transaction Table** and the **Dirty Page Table**.
+- Three phases on restart:
+  1. **Analysis** — from the last checkpoint, rebuild which transactions were active and which pages were dirty.
+  2. **Redo** — replay history forward from the smallest dirty-page LSN ("repeat history").
+  3. **Undo** — scan backward and roll back the **loser** (uncommitted) transactions.
+
+### Log-based vs shadow paging
+| | Log-based recovery | Shadow paging |
+|---|---|---|
+| Uses a log | Yes | No |
+| Undo/redo | Needed | Not needed |
+| Concurrency support | Good | Poor |
+| Overhead | Writing log records | Copying pages and page tables |
+| Used in practice | Almost all real DBMS | Rare (some simple/embedded systems) |
 
 ### Advantages and disadvantages of log-based recovery
 | Advantages | Disadvantages |
@@ -4737,8 +4990,34 @@ flowchart LR
 | No committed transaction is ever lost | Extra overhead — every change is logged first |
 | Checkpoints make recovery much faster | Large transaction volumes make big log files |
 | Works even with many concurrent transactions | Replaying a very long log after a crash still takes time |
+| Supports incremental backup and point-in-time restore | Needs careful management to stay consistent |
 
-*Source (GfG): Log based Recovery in DBMS, Checkpoints in DBMS — https://www.geeksforgeeks.org/dbms/log-based-recovery-in-dbms/ , https://www.geeksforgeeks.org/dbms/checkpoints-in-dbms/*
+### Common exam traps & quick MCQ facts
+- Recovery guarantees **Atomicity** and **Durability**.
+- Undo uses **old value**; redo uses **new value**.
+- Uncommitted → **undo**; committed → **redo**.
+- Deferred update = **no-undo/redo**; immediate update = **undo/redo**.
+- **WAL**: log first, data later.
+- Checkpoint reduces **recovery time** and **log size**.
+- Transactions finished **before** the checkpoint → **no action**.
+- Shadow paging needs **no log** and **no undo/redo**.
+- ARIES phases in order: **Analysis → Redo → Undo**.
+- **LSN** = Log Sequence Number.
+- System crash = **soft failure** (RAM lost); disk failure = **hard/media failure** (needs backup).
+- Deadlock-killed transaction = **transaction failure (system error)**.
+- The log itself is kept on **stable storage**.
+
+### How to answer the previous questions
+- No previous question yet in this bank. Likely patterns and approach:
+  - **"What is log-based recovery? Explain undo and redo."** → log record table + undo/redo definitions with the 500/600 and 300/400 examples.
+  - **"Given this log, which transactions are undone/redone?"** → worked examples 1 and 2 (commit → redo, no commit → undo, before checkpoint → ignore).
+  - **"What is a checkpoint? Why is it used?"** → definition + 3 steps + types + trade-off.
+  - **"Immediate vs deferred modification"** → comparison table.
+  - **"What is shadow paging? Compare with log-based recovery"** → diagram + the two tables.
+  - **"Classify database failures"** → failure classification table.
+  - **MCQ "ARIES phases / WAL rule"** → Analysis, Redo, Undo; log before data.
+
+*Source (GfG): Log based Recovery in DBMS, Checkpoints in DBMS, Database Recovery Techniques in DBMS, Algorithm for Recovery and Isolation Exploiting Semantics (ARIES), Failure Classification in DBMS — https://www.geeksforgeeks.org/dbms/log-based-recovery-in-dbms/ , https://www.geeksforgeeks.org/dbms/checkpoints-in-dbms/ , https://www.geeksforgeeks.org/dbms/database-recovery-techniques-in-dbms/ , https://www.geeksforgeeks.org/dbms/algorithm-for-recovery-and-isolation-exploiting-semantics-aries/ , https://www.geeksforgeeks.org/dbms/failure-classification-in-dbms/ (failure page summarised from search result)*
 
 ## Deadlock Detection, Prevention & Timestamp-Based Protocols (0, 0)
 
@@ -4746,11 +5025,13 @@ flowchart LR
 
 ### What is a deadlock?
 - A **deadlock** happens when two or more transactions each hold a resource the other needs, and each **waits forever** for the other to release it — a circular wait with no way out on its own.
+- **Analogy:** two cars meet on a one-lane bridge from opposite sides. Neither can move forward, neither will reverse → both stuck forever.
+- GfG example: T1 locks the **Student** table and needs **Grade**; T2 locks **Grade** and needs **Student**. Both wait forever.
 
 ```mermaid
 flowchart LR
-    T1["T1 holds Student, wants Grade"] -->|waits for| T2["T2 holds Grade, wants Student"]
-    T2 -->|waits for| T1
+    T1["T1 holds Student, wants Grade"] -->|"waits for"| T2["T2 holds Grade, wants Student"]
+    T2 -->|"waits for"| T1
 ```
 
 ### Four conditions needed for deadlock (all must hold together)
@@ -4758,26 +5039,131 @@ flowchart LR
 2. **Hold and wait** — a transaction holds one resource while waiting for another.
 3. **No preemption** — a resource cannot be forcibly taken away.
 4. **Circular wait** — a cycle of transactions each waiting on the next.
+- Break **any one** of the four → no deadlock is possible. This is the idea behind every prevention method.
+
+### Problems caused by deadlocks (GfG)
+- Transactions stuck forever, **throughput drops**, locked resources sit idle, users see the application "hang".
+
+### Three ways to handle deadlock
+| Strategy | Idea | Example technique |
+|---|---|---|
+| **Avoidance** | Arrange work so a deadlock can never form | Always lock tables in the **same order** (e.g. Student before Grade); row-level locks with READ COMMITTED isolation |
+| **Prevention** | Use rules that make one of the 4 conditions impossible | **Wait-Die**, **Wound-Wait**, No-Wait, Cautious Waiting, lock all items at start |
+| **Detection & recovery** | Let deadlocks happen, find them, then break them | **Wait-for graph** + abort a victim |
 
 ### Detecting a deadlock: Wait-for Graph (WFG)
 - Each transaction is a **node**; an edge `Ti → Tj` means Ti is waiting for a resource Tj holds. A **cycle** in this graph means a deadlock exists, and the DBMS breaks it by **aborting** one transaction in the cycle.
+- GfG: "T1 → T2 → T3 → T1 → Deadlock detected." Suitable for small-to-medium databases.
+
+#### Worked example 1 — build the wait-for graph
+| Transaction | Holds | Waiting for |
+|---|---|---|
+| T1 | A | B |
+| T2 | B | C |
+| T3 | C | — |
+- Edges: T1 → T2 (B held by T2), T2 → T3 (C held by T3). **No cycle** → no deadlock; T3 finishes, then T2, then T1.
+- Now suppose T3 also asks for **A** → new edge T3 → T1 → cycle T1 → T2 → T3 → T1 → **deadlock**.
+
+```mermaid
+flowchart LR
+    n1["T1"] --> n2["T2"]
+    n2 --> n3["T3"]
+    n3 -->|"new request for A"| n1
+```
+- **Victim selection** (not from GfG): abort the transaction that is cheapest to roll back — e.g. the youngest, the one with fewest locks or least work done. Avoid always picking the same one (starvation).
+
+### Timestamps — the base of prevention schemes
+- A **timestamp TS(T)** is a unique number given to a transaction when it **starts**. Smaller TS = **older** transaction (GfG).
+- Generated by a **counter** (TS = TS + 1) or the **system clock**.
+- Once given, a transaction keeps its **original** timestamp even after restart — so it gets older and eventually wins (prevents starvation).
 
 ### Preventing a deadlock with timestamps
 - Every transaction gets a unique **timestamp** when it starts (older = smaller timestamp). Two classic schemes decide what happens when a transaction requests a resource held by another:
+
 | Scheme | Rule | Who gets aborted |
 |---|---|---|
 | **Wait-Die** (non-preemptive) | Older transaction may **wait** for a younger one; a younger transaction requesting an older one's resource is **aborted** ("dies") | The younger, requesting transaction |
 | **Wound-Wait** (preemptive) | Older transaction **forces** ("wounds") a younger one to abort and take the resource; a younger transaction may wait for an older one | The younger transaction (but pre-emptively, by the older one) |
 - Both schemes only ever abort the **younger** transaction, so no cycle of waits can form — this is what guarantees no deadlock.
 
+#### Worked example 2 — GfG numbers (T1 TS = 10 older, T2 TS = 20 younger)
+| Situation | Wait-Die | Wound-Wait |
+|---|---|---|
+| T1 (older) requests item held by T2 | T1 **waits** | T1 **wounds** T2 → T2 aborted, T1 gets item |
+| T2 (younger) requests item held by T1 | T2 **dies** (aborted, restarted later with TS 20) | T2 **waits** |
+- Memory trick: in **Wait-Die**, the requester either *waits* (if old) or *dies* (if young). In **Wound-Wait**, the requester either *wounds* (if old) or *waits* (if young).
+
+#### Wait-Die vs Wound-Wait (GfG table)
+| Feature | Wait-Die | Wound-Wait |
+|---|---|---|
+| Technique | Non-preemptive | Preemptive |
+| Who waits? | Older waits for younger | Younger waits for older |
+| Who aborts? | Younger | Younger |
+| Older transactions | May wait | **Never wait** |
+| Abort/rollback frequency | Higher (young may die many times) | Lower |
+
 ### Other prevention approaches
 - **No-Wait**: if a lock cannot be obtained immediately, abort and restart right away — simple, but causes many unnecessary restarts.
 - **Cautious Waiting**: allow a transaction to wait only if the transaction it is waiting for is **not itself waiting** on something else — cuts down needless aborts compared to No-Wait.
+- **Lock everything at start (conservative 2PL)** — breaks hold-and-wait, but lowers concurrency (not from GfG).
+- **Timeout** — if a transaction waits longer than a limit, assume deadlock and abort it (not from GfG).
+
+### Timestamp-Ordering (TO) protocol — concurrency control without locks
+- Because no locks are used, **no deadlock can ever happen** (GfG: "deadlock-free").
+- Every data item X keeps two values:
+  - **R_TS(X)** — largest timestamp of any transaction that **read** X.
+  - **W_TS(X)** — largest timestamp of any transaction that **wrote** X.
+
+| Operation by T | Reject (abort T) if | Otherwise |
+|---|---|---|
+| **Read(X)** | W_TS(X) > TS(T) — a younger txn already wrote X | Read; R_TS(X) = max(R_TS(X), TS(T)) |
+| **Write(X)** | R_TS(X) > TS(T) **or** W_TS(X) > TS(T) | Write; W_TS(X) = TS(T) |
+
+#### Worked example 3 — basic TO
+- TS(T1) = 5, TS(T2) = 10. Initially R_TS(X) = W_TS(X) = 0.
+  1. T2 reads X → W_TS(X)=0 ≤ 10 → allowed; R_TS(X) = 10.
+  2. T1 writes X → R_TS(X)=10 > 5 → **T1 aborted** (a younger transaction already read the old value).
+- **Thomas Write Rule** (extension): if W_TS(X) > TS(T) (a younger txn already wrote X), the old write is simply **ignored** instead of aborting T — fewer rollbacks; gives **view** serializability. If R_TS(X) > TS(T) it still aborts.
+- **Strict TO** delays reads/writes until the earlier writer commits → avoids **cascading rollbacks**.
+
+| TO advantages | TO disadvantages |
+|---|---|
+| Conflict-serializable | Cascading rollback possible (basic TO) |
+| Deadlock-free | Starvation possible |
+| No lock management | Overhead of updating timestamps |
 
 ### Starvation
 - **Starvation** happens when a transaction keeps getting aborted/restarted and never gets a turn to finish, even without a true deadlock. **First-Come-First-Served (FCFS)** priority is a simple fix, guaranteeing fairness.
+- Deadlock vs starvation (not from GfG):
+| | Deadlock | Starvation |
+|---|---|---|
+| Meaning | Circular wait, nobody progresses | One transaction waits indefinitely while others progress |
+| Cause | Four conditions together | Unfair priority / repeated victim choice |
+| Fix | Prevention / detection | Aging, FCFS, keep old timestamp |
 
-*Source (GfG): Deadlock in DBMS, Introduction to TimeStamp and Deadlock Prevention Schemes in DBMS — https://www.geeksforgeeks.org/dbms/deadlock-in-dbms/ , https://www.geeksforgeeks.org/dbms/introduction-to-timestamp-and-deadlock-prevention-schemes-in-dbms/*
+### Common exam traps & quick MCQ facts
+- Four conditions: **mutual exclusion, hold and wait, no preemption, circular wait** — all needed together.
+- Deadlock detection uses a **wait-for graph**; **cycle = deadlock**.
+- Smaller timestamp = **older** transaction.
+- **Wait-Die = non-preemptive**; **Wound-Wait = preemptive**.
+- In both schemes, only the **younger** transaction is aborted.
+- In Wound-Wait, an older transaction **never waits**.
+- A restarted transaction keeps its **original timestamp**.
+- Timestamp-ordering protocol is **deadlock-free** (no locks), but can cause **starvation**/cascading rollback.
+- Thomas Write Rule **ignores obsolete writes** → fewer aborts.
+- Two-phase locking (2PL) guarantees serializability but **does not** prevent deadlock.
+- Starvation fix = **FCFS / aging**.
+- Locking items in a **fixed global order** prevents circular wait.
+
+### How to answer the previous questions
+- The bank's ACID-topic question "when does deadlock occur and how to prevent it" maps here. Likely patterns and approach:
+  - **"What is deadlock? State its necessary conditions."** → definition + bridge analogy + four conditions.
+  - **"How is deadlock detected?"** → wait-for graph + worked example 1 + victim selection.
+  - **"Explain wait-die and wound-wait"** → rule table + worked example 2 + comparison table.
+  - **"Explain timestamp-ordering protocol / Thomas write rule"** → R_TS/W_TS table + worked example 3.
+  - **"Deadlock vs starvation"** → the comparison table.
+
+*Source (GfG): Deadlock in DBMS, Introduction to TimeStamp and Deadlock Prevention Schemes in DBMS, Timestamp based Concurrency Control, Thomas Write Rule in DBMS — https://www.geeksforgeeks.org/dbms/deadlock-in-dbms/ , https://www.geeksforgeeks.org/dbms/introduction-to-timestamp-and-deadlock-prevention-schemes-in-dbms/ , https://www.geeksforgeeks.org/dbms/timestamp-based-concurrency-control/ , https://www.geeksforgeeks.org/dbms/thomas-write-rule-in-dbms/ (Thomas rule summarised from search result)*
 
 ## Data Dictionary & Database Design Phases (0, 0)
 
