@@ -16,3 +16,7 @@ done 14 Hashing (MD5, SHA, Avalanche Effect) & Hashing vs Encryption (1, 5)
 done 15 Email Security & Email Attacks (Spam, Phishing, Malware by Email) (3, 3)
 done 16 Cyber Law of Bangladesh & Critical Information Infrastructure (CII) (2, 3) | NOTE: no GfG page exists; used top web results
 done 17 Buffer Overflow & Software Security Checks (1, 2)
+done 18 IDS & IPS (Intrusion Detection / Prevention Systems) (0, 0)
+done 19 Wireless Security (WEP, WPA, WPA2, WPA3) (0, 0)
+done 20 Access Control Models (DAC, MAC, RBAC, ABAC) & AAA (0, 0)
+done 21 Kerberos Authentication (0, 0)

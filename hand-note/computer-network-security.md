@@ -3598,49 +3598,199 @@ GfG says **security testing** is non-functional testing that verifies the applic
 **Why it may come:** Firewall questions already appear often, and one written question asked for IDS strategy at a power plant; IPS was also an MCQ option.
 
 ### Definitions
-- **IDS** = hardware/software that **monitors** network or system activity for unauthorised access or policy violation, and **sends alerts**. It does **not** block traffic.
-- **IPS** = detects **and prevents** attacks in real time. It sits **inline**, so it can drop packets or block connections.
+- **Simple idea:** an IDS is like a **CCTV camera with an alarm** in a building. It watches and shouts when it sees a thief, but it does not lock the door. An IPS is like a **security guard at the gate** who sees the thief and also stops him.
+- **IDS (Intrusion Detection System)** = hardware/software that **monitors** network or system activity for unauthorised access or policy violation, and **sends alerts**. It does **not** block traffic. GfG calls it a "watchdog".
+- **IPS (Intrusion Prevention System)** = detects **and prevents** attacks in real time. It sits **inline** (traffic must pass through it), so it can drop packets or block connections.
+- **Intrusion** = any action that tries to break confidentiality, integrity or availability (CIA) of a system, e.g. port scanning, malware, brute-force login, DoS/DDoS.
 
 ```mermaid
 flowchart LR
-    A[Traffic] --> B{IDS or IPS}
-    B -->|IDS| C[Alert admin]
-    B -->|IPS| D[Block / drop packet]
-    B --> E[Clean traffic passes]
+    A["Traffic"] --> B{"IDS or IPS"}
+    B -->|"IDS"| C["Alert admin"]
+    B -->|"IPS"| D["Block / drop packet"]
+    B --> E["Clean traffic passes"]
 ```
 IDS only warns; IPS also stops the bad packet.
 
+### Why do we need IDS/IPS if we have a firewall?
+- A firewall allows or blocks traffic using **rules** (IP, port, protocol). If an attack comes through an **allowed** port (e.g. port 80/443), the firewall lets it in.
+- A firewall usually does **not look inside** the packet deeply and does not watch **internal** traffic.
+- IDS/IPS inspects packet **content and behaviour**, so it catches attacks that look like normal allowed traffic, and also attacks from **inside** the network.
+
+### How an IDS works (step by step)
+1. **Traffic monitoring** — capture packets from the network (NIDS) or read logs/files on a host (HIDS).
+2. **Analysis / pattern matching** — compare the data with known attack signatures or with a "normal" profile.
+3. **Alerting** — if something matches, raise an alert and write a log entry.
+4. **Administrator action** — a human investigates and responds (IDS itself takes no action).
+
+An **IPS** adds one more step: after analysis it **automatically acts** — drops the packet, resets the connection, blocks the source IP or updates firewall rules.
+
+### Types of IDS (by where it is placed)
+| Type | Full name | Where it runs | What it watches | Example idea |
+|---|---|---|---|---|
+| **NIDS** | Network IDS | Strategic points of the network (near router, firewall, switch SPAN port) | Traffic of the whole subnet | Detects a port scan against many servers |
+| **HIDS** | Host IDS | On each single computer/server | Files, logs, processes of that host; compares file **snapshots** | Alerts when a system file is changed |
+| **Hybrid IDS** | NIDS + HIDS | Both | Combines host and network data | Prelude |
+| **APIDS** | Application Protocol-based IDS | Near a group of servers | Application protocol, e.g. **SQL** traffic to a database | Flags strange SQL queries |
+| **PIDS** | Protocol-based IDS | In front of a web server | Protocol like **HTTP/HTTPS** | Flags abnormal HTTP requests |
+
+#### HIDS vs NIDS
+| Category | HIDS | NIDS |
+|---|---|---|
+| Concern | Single host | Entire network |
+| Installed at | Every computer/server | Network junction points (router, server) |
+| Method | Snapshot comparison with stored data | Live traffic examination |
+| Operation | Non-real-time | Real-time |
+| Detail of attack info | More detailed (file/process level) | Less detailed |
+| Installation | Time-consuming (many places) | Simpler (few points) |
+| Response | Slow | Fast |
+| Weakness | Cannot see network-level attacks; must install everywhere | Hard to inspect encrypted traffic; may be slower than link speed |
+| Host performance | Uses host resources | Does not affect hosts |
+
 ### Detection methods
-- **Signature-based:** matches known attack patterns.
-- **Anomaly-based:** flags behaviour that differs from normal.
-- **Behaviour-based** (IPS): watches actions of users/programs.
+| Method | How it works | Good at | Weak at |
+|---|---|---|---|
+| **Signature-based** (misuse) | Matches known attack patterns (like antivirus signatures) | Known attacks, few false alarms, easy to implement | **Zero-day / new** attacks until signature is updated |
+| **Anomaly-based** | Learns "normal" behaviour (often with machine learning) and flags deviations | **Unknown** attacks | **High false positives** if badly tuned |
+| **Behaviour-based** (used in IPS) | Watches actions of users/programs | Insider misuse, odd program actions | Needs good baseline |
+
+- **False positive** = alarm on harmless traffic. **False negative** = a real attack is missed (more dangerous).
+
+### Types of IPS (by placement)
+- **NIPS** (Network-based IPS) — inline on the network, protects a whole segment.
+- **HIPS** (Host-based IPS) — software on one host that blocks bad actions there.
+- **WIPS** (Wireless IPS) — watches the Wi-Fi spectrum for rogue access points.
+- **NBA** (Network Behaviour Analysis) — looks for unusual traffic flows such as DDoS. *(IPS sub-types list: not from GfG)*
+
+### How attackers try to evade an IDS (concept only)
+| Technique | Idea | Defence |
+|---|---|---|
+| **Fragmentation** | Split a bad packet into small pieces | IDS reassembles fragments before checking |
+| **Packet encoding** | Hide content using Base64/hex | Decode/normalise before matching |
+| **Traffic obfuscation** | Change packet structure | Protocol normalisation |
+| **Encryption** | Hide payload inside encrypted traffic | TLS inspection at a proxy, HIDS on endpoint |
+| **Address spoofing** | Fake source address / proxies | Correlate logs, ingress filtering |
+| **Coordinated attack** | Many attackers / ports to confuse IDS | SIEM correlation |
+| **Pattern evasion** | Slightly change attack to avoid signature | Add anomaly detection |
 
 ### IDS vs IPS
 | Feature | IDS | IPS |
 |---|---|---|
 | Job | Detect and alert | Detect, alert and block |
+| Placement | Out-of-band (gets a **copy** of traffic) | **Inline** (traffic passes through it) |
 | Action | Alerts only | Blocks/neutralises |
 | Response | After detection (passive) | Real time (active) |
+| Effect if it fails | Network keeps working | Can stop traffic (single point of failure) |
+| Risk of false positive | Only a wrong alert | Can block **legitimate** users |
 | Use | Monitoring | Prevent breaches |
 - Example (GfG): IDS alerts staff about odd traffic spikes at night. IPS sees a malicious payload and blocks it at once.
-- Steps for a critical site (not from GfG): place sensors at the network edge and inside zones, tune rules, keep signatures updated, connect alerts to a SIEM, respond fast.
 
-*Source (GfG): IDS vs IPS — https://www.geeksforgeeks.org/ethical-hacking/intrusion-detection-systems-ids-vs-intrusion-prevention-systems-ips/. The critical-site steps are (not from GfG).*
+### Firewall vs IDS vs IPS
+| Aspect | Firewall | IDS | IPS |
+|---|---|---|---|
+| Main function | Allow/deny traffic by rules | Detect and alert | Detect and block |
+| Looks at | Headers (IP, port, protocol) | Headers + content + behaviour | Headers + content + behaviour |
+| Internal threats | No internal monitoring | Alerts on internal attacks | Can block internal attacks |
+| Nature | Preventive | Detective (passive) | Preventive (active) |
+
+```
+Internet --> [Router] --> [Firewall] --> [IPS inline] --> Switch --> Servers
+                                              |
+                                  SPAN copy --> [NIDS] --> SIEM / admin
+                                                        (HIDS agents on servers)
+```
+
+### Advantages and limitations
+- **Benefits (GfG):** detects malicious activity before big damage; finds network performance issues; helps **compliance** by recording activity; gives insight into weak points.
+- **Limitations (GfG):** false alarms; resource intensive; needs regular signature updates and tuning; IDS does not prevent; complex to manage, needs skilled staff.
+- Well-known tools *(not from GfG)*: **Snort**, **Suricata** (NIDS/NIPS), **OSSEC**, **Tripwire** (HIDS/file integrity), **Zeek**.
+
+### IDS strategy for a critical site (e.g. power plant / bank)
+*(not from GfG — standard practice)*
+1. **Know the assets** — list control systems (SCADA/ICS), servers, critical data.
+2. **Segment the network** — separate IT network and plant control (OT) network with firewalls and a DMZ.
+3. **Place NIDS sensors** at the internet edge, at the IT/OT boundary and inside critical zones.
+4. **Install HIDS** on critical servers and engineering workstations (file integrity monitoring).
+5. **Use both detection methods** — signatures for known attacks + anomaly detection for unusual commands.
+6. **Use IPS inline** where blocking is safe; for sensitive control traffic, prefer IDS (alert only) so a false positive does not stop the plant.
+7. **Centralise logs in a SIEM**, correlate alerts, and keep signatures updated.
+8. **Incident response plan** — who acts, how fast, how to isolate; test with drills.
+
+### Common exam traps & quick MCQ facts
+- IDS **detects**; IPS **detects and prevents** — "which one blocks?" → IPS.
+- IDS is **passive** and **out-of-band**; IPS is **active** and **inline**.
+- **HIDS** = on a host, uses file snapshots; **NIDS** = on the network, watches live packets.
+- Signature-based cannot catch **zero-day** attacks; anomaly-based can, but gives more **false positives**.
+- False negative (missed attack) is worse than false positive.
+- An IDS cannot easily inspect **encrypted** traffic.
+- Prelude = example of **hybrid** IDS (GfG). Snort = popular open-source NIDS/NIPS (not from GfG).
+- APIDS watches application protocols such as **SQL**; PIDS watches **HTTP/HTTPS**.
+- A firewall does not watch internal traffic; an IDS does.
+- IPS failure can block the network (single point of failure) — IDS failure does not.
+- Honeypot is a **decoy**, not an IDS, but it feeds intrusion information.
+- SIEM = Security Information and Event Management — collects alerts from IDS/IPS, firewalls and logs.
+
+### How to answer the previous questions
+- **"Suggest an intrusion detection strategy for a power plant/critical site" (written):** define IDS, then list the 8-step strategy above (assets, segmentation, NIDS placement, HIDS, signature + anomaly, careful IPS, SIEM, incident response). Draw the placement diagram.
+- **"Which device detects and blocks attacks?" (MCQ with IPS option):** IPS. If the option says "only alerts" → IDS.
+- **"Difference between IDS and IPS / Firewall and IDS":** use the comparison tables (placement, action, passive vs active).
+- **"Types of IDS" / "HIDS vs NIDS":** use the types table and HIDS vs NIDS table.
+- **"Signature vs anomaly detection":** signature = known patterns, misses zero-day; anomaly = baseline deviation, catches new attacks, more false alarms.
+
+*Source (GfG): IDS vs IPS — https://www.geeksforgeeks.org/ethical-hacking/intrusion-detection-systems-ids-vs-intrusion-prevention-systems-ips/ ; Intrusion Detection System (IDS) — https://www.geeksforgeeks.org/ethical-hacking/intrusion-detection-system-ids/ ; Difference between HIDS and NIDS — https://www.geeksforgeeks.org/computer-networks/difference-between-hids-and-nids/. The critical-site steps, IPS sub-types and tool names are (not from GfG).*
 
 ## Wireless Security (WEP, WPA, WPA2, WPA3) (0, 0)
 
 **Why it may come:** WPA appears in a bank question (as a typo for WAF) and Wi-Fi security is a natural next question after encryption and MITM (rogue AP, evil twin).
 
 ### Overview
-- Wi-Fi security protocols protect wireless traffic with **encryption** and **authentication**.
+- **Simple idea:** a wired cable is inside your wall, so a stranger cannot easily touch it. Wi-Fi signals go **through the air**, so anyone nearby with a laptop can "hear" them. Wireless security adds a **lock (authentication)** and a **secret language (encryption)** so only allowed people can join and read the data.
+- **Wireless security encryption** = a method used to secure Wi-Fi communication between devices and routers. It scrambles data into **ciphertext**, protecting passwords, banking data, emails and business traffic.
+- Wi-Fi standards come from **IEEE 802.11**; the security certifications (WPA, WPA2, WPA3) come from the **Wi-Fi Alliance**. Enterprise login uses **IEEE 802.1X** with a **RADIUS** server.
+- Four main protocols: **WEP, WPA, WPA2, WPA3**.
 
 ```mermaid
 flowchart LR
-    A[WEP 1999] --> B[WPA 2003]
-    B --> C[WPA2]
-    C --> D[WPA3 2018]
+    A["WEP 1999"] --> B["WPA 2003"]
+    B --> C["WPA2 2004"]
+    C --> D["WPA3 2018"]
 ```
 Each new version fixed weaknesses of the older one.
+
+### How Wi-Fi security works (step by step, WPA2-Personal)
+1. The router advertises its **SSID** (network name) and supported security.
+2. The client chooses the network and the user types the **passphrase** (PSK).
+3. Both sides derive the **PMK** (pairwise master key) from the passphrase and SSID.
+4. The **4-way handshake** exchanges random numbers (nonces) and builds a fresh **PTK** (pairwise transient key) for this session, plus the **GTK** (group temporal key) for broadcast traffic.
+5. All frames are then encrypted with **AES-CCMP** using the PTK.
+6. The password itself is **never sent** in the air.
+
+### The protocols one by one
+#### WEP — Wired Equivalent Privacy (1999)
+- Goal: give privacy "equivalent" to a wired LAN.
+- **RC4** stream cipher, **40-bit or 104-bit key** (sold as 64/128-bit because a **24-bit IV** is added).
+- Integrity by **CRC-32** (not cryptographic).
+- **Static shared key**, same for all devices, no key management.
+- Flaws disclosed in **2001**: short, repeating IVs let tools crack the key in minutes. Deprecated by 2003. Status: **broken — never use**.
+
+#### WPA — Wi-Fi Protected Access (2003)
+- Quick replacement for WEP that could run on **old hardware** (firmware update).
+- Still RC4, but wrapped with **TKIP** (Temporal Key Integrity Protocol): a **new 128-bit key per packet**, so WEP-style attacks fail.
+- **MIC** (Message Integrity Check, "Michael") instead of CRC-32; **sequence counter** stops replay attacks.
+- **4-way handshake**, minimum **8-character** password, modes **WPA-PSK** (Personal) and **WPA-Enterprise** (802.1X/EAP).
+- GfG lists the key as **256-bit**.
+
+#### WPA2 (2004)
+- Mandatory **AES** encryption in **CCMP** mode (Counter Mode with CBC-MAC Protocol) — replaces TKIP.
+- Keys: **PTK** (pairwise, per client) and **GTK** (group, broadcast).
+- Weakness: **KRACK** (Key Reinstallation Attack, 2017) on the 4-way handshake; offline **dictionary attack** on a captured handshake if the password is weak.
+
+#### WPA3 (2018)
+- **SAE** (Simultaneous Authentication of Equals, "Dragonfly") replaces PSK handshake — resists **offline dictionary attacks**.
+- **Forward secrecy**: if the password leaks later, old captured traffic still cannot be decrypted.
+- **Individualised encryption** per connection, even on open networks (Enhanced Open / OWE).
+- **Wi-Fi Easy Connect**: add devices with no screen (IoT) by QR code.
+- **WPA3-Enterprise 192-bit** mode for government/defence.
 
 ### WEP vs WPA
 | Feature | WEP | WPA |
@@ -3648,88 +3798,363 @@ Each new version fixed weaknesses of the older one.
 | Full name | Wired Equivalent Privacy | Wi-Fi Protected Access |
 | Year | 1999 | 2003 |
 | Encryption | RC4 stream cipher | RC4 + **TKIP** (AES in WPA2) |
-| Key | 40-bit or 104-bit (24-bit IV) | 256-bit |
+| Key | 40-bit or 104-bit (24-bit IV) | 256-bit, dynamic per packet |
+| Authentication | Open system or shared key | WPA-PSK or WPA-Enterprise |
 | Integrity | CRC-32 | Message Integrity Check (MIC) |
 | Key management | None | 4-way handshake |
-| Replay protection | No | Yes |
+| Replay protection | No | Yes (sequence counter) |
+| Hardware | Current only | Old and new hardware |
 | Status | Broken since 2001 disclosure | Better, but old |
 - WPA works with older hardware; **minimum password 8 characters**; supports WPA-PSK and WPA-Enterprise (EAP).
 
 ### WPA2 vs WPA3
 | Aspect | WPA2 | WPA3 |
 |---|---|---|
-| Encryption | AES | Individualised encryption per connection |
+| Encryption | AES (CCMP) | Individualised encryption per connection |
 | Authentication | 4-way handshake (PSK) | **SAE** (Simultaneous Authentication of Equals) |
 | Weakness | **KRACK** attack | Stronger against dictionary attacks |
 | Forward secrecy | No | Yes |
-| Setup help | — | Wi-Fi Easy Connect |
+| Setup help | Pre-shared key | Wi-Fi Easy Connect |
 | Hardware | Widely supported | May need updates |
 - WPA2 keys: **PTK** (pairwise) and **GTK** (group).
 
-*Source (GfG): Difference between WEP and WPA, WPA3 vs WPA2 — https://www.geeksforgeeks.org/computer-networks/difference-between-wep-and-wpa/ , https://www.geeksforgeeks.org/computer-networks/what-is-wpa3-vs-wpa2/*
+### All four at a glance
+| Protocol | Cipher | Integrity | Key exchange | Security today |
+|---|---|---|---|---|
+| WEP | RC4 | CRC-32 | Static key | Very low |
+| WPA | RC4 + TKIP | MIC (Michael) | 4-way handshake | Low |
+| WPA2 | AES-CCMP | CBC-MAC | 4-way handshake | High (with strong password) |
+| WPA3 | AES (GCMP-256 in 192-bit mode) | GMAC / CBC-MAC | SAE | Very high |
+*(Integrity / GCMP details: not from GfG)*
+
+### Personal vs Enterprise mode
+| Mode | How users log in | Where used |
+|---|---|---|
+| **Personal (PSK / SAE)** | One shared password for everyone | Homes, small shops |
+| **Enterprise (802.1X/EAP)** | Each user has own username/password or certificate, checked by a **RADIUS** server | Offices, universities, banks |
+- GfG recommendation: **WPA3-Personal** for homes, **WPA3-Enterprise** for organisations, WPA2-AES only if WPA3 is not supported, **avoid WEP and open networks**.
+
+### Common wireless attacks (concept + defence)
+| Attack | What happens | Prevention |
+|---|---|---|
+| **War driving** | Attacker drives around with scanning software mapping weak/open Wi-Fi | Use WPA2/WPA3, hide nothing important on open networks |
+| **WEP attack** | Weak, repeated IVs let tools recover the key | Stop using WEP |
+| **WPA/WPA2 handshake cracking** | Capture handshake, guess password offline | Long random passphrase; WPA3-SAE |
+| **Replay attack** | Old valid packets resent later | Sequence counters, nonces (WPA+) |
+| **RF jamming** | Noise on 2.4/5 GHz makes devices drop | Detect with WIPS, use wired backup |
+| **Wi-Fi spoofing / Evil twin / Rogue AP** | Fake AP with same SSID tricks users | WPA-Enterprise with server certificate, WIPS, user awareness, VPN |
+| **Packet sniffing** | Capture frames (e.g. Wireshark) | Strong encryption, HTTPS, VPN |
+| **Deauthentication attack** | Spoofed 802.11 deauth frames kick users off (DoS, or to capture handshake) | **802.11w** Protected Management Frames (mandatory in WPA3) *(not from GfG)* |
+| **MITM** | Attacker sits between client and AP | HTTPS, VPN, certificate checks |
+
+### Best practices for securing a Wi-Fi network
+1. Use **WPA3** (or WPA2-AES); never WEP or WPA-TKIP.
+2. Strong passphrase (12+ characters, mixed).
+3. Change the router's **default admin password**; update firmware.
+4. Disable **WPS** (PIN can be brute-forced) *(not from GfG)*.
+5. Separate **guest network** from the main LAN.
+6. Use **802.1X/RADIUS** in offices; deploy **WIPS** for rogue AP detection.
+7. MAC filtering and hiding SSID are **weak** extras, not real security (MAC can be spoofed, SSID is still visible in frames).
+
+### Common exam traps & quick MCQ facts
+- WEP full form = **Wired Equivalent Privacy** (not "Wireless Encryption Protocol").
+- WPA = **Wi-Fi Protected Access**; WPA2 uses **AES-CCMP**; WPA uses **TKIP**.
+- WEP uses **RC4** with a **24-bit IV** and **CRC-32**.
+- WEP 64-bit = 40-bit key + 24-bit IV; 128-bit = 104-bit key + 24-bit IV.
+- **SAE** = Simultaneous Authentication of Equals — the WPA3 handshake.
+- **KRACK** attacks WPA2's 4-way handshake.
+- WPA3 adds **forward secrecy**; WPA2 does not.
+- Minimum WPA passphrase = **8 characters** (max 63) *(max: not from GfG)*.
+- Enterprise mode uses **802.1X + EAP + RADIUS**.
+- Evil twin = fake AP with the same SSID; rogue AP = unauthorised AP plugged into the LAN.
+- Deauthentication attack is a **DoS** attack on 802.11 management frames.
+- Do not confuse **WPA** (Wi-Fi) with **WAF** (Web Application Firewall).
+- Most secure listed option in an MCQ is usually **WPA3** (or WPA2-AES if WPA3 is absent).
+
+### How to answer the previous questions
+- **Bank MCQ with "WPA" as an option where the context is web application protection:** the correct concept is **WAF** (Web Application Firewall); WPA is a Wi-Fi protocol — read the options carefully.
+- **"Which is the most secure Wi-Fi protocol?"** → WPA3 (then WPA2-AES, WPA, WEP).
+- **"Difference between WEP and WPA / WPA2 and WPA3"** → use the two comparison tables (cipher, key, integrity, handshake, replay protection).
+- **"What is an evil twin / rogue access point and how to prevent it?"** → fake AP; prevent with 802.1X server certificates, WIPS, VPN, user awareness.
+- **"How do you secure a wireless network?"** → list the 7 best practices.
+
+*Source (GfG): Difference between WEP and WPA, WPA3 vs WPA2 — https://www.geeksforgeeks.org/computer-networks/difference-between-wep-and-wpa/ , https://www.geeksforgeeks.org/computer-networks/what-is-wpa3-vs-wpa2/ ; Types of Wireless Security Encryption — https://www.geeksforgeeks.org/types-of-wireless-security-encryption/ ; Wireless Attacks — https://www.geeksforgeeks.org/types-of-wireless-and-mobile-device-attacks/*
 
 ## Access Control Models (DAC, MAC, RBAC, ABAC) & AAA (0, 0)
 
 **Why it may come:** ACL, authentication and authorization already appear in the bank; access-control models are a standard security chapter topic.
 
 ### What is access control?
-- Decides **who can use which resource**. It combines **authentication** ("who are you?") and **authorization** ("what may you do?").
-- **Five parts:** authentication (reader/biometric), authorization (software), access (lock), management (users/roles), **audit** (logs all attempts).
-- Two categories: **physical** (doors, badges, biometrics) and **logical** (passwords, MFA, firewalls, permissions).
+- **Simple idea:** in a bank branch, a customer can enter the hall, a cashier can enter the cash counter, and only the manager and one officer together can open the vault. Deciding **who can go where and do what** is access control.
+- **Definition (GfG):** a security framework that determines **who can access** information, systems or physical spaces, and gives each user **only the right level** of access.
+- It combines **authentication** ("who are you?") and **authorization** ("what may you do?").
+- **Five parts:** authentication (reader/biometric), authorization (software), access (lock), management (users/roles), **audit** (logs all attempts with time, user ID, location).
+- Two categories: **physical** (doors, badges, keycards, biometrics) and **logical** (passwords, MFA, firewalls, file permissions, database privileges).
 
 ```mermaid
 flowchart LR
-    A[User] --> B[Authenticate]
-    B --> C[Authorize]
-    C --> D[Access resource]
-    D --> E[Audit log]
+    A["User"] --> B["Authenticate"]
+    B --> C["Authorize"]
+    C --> D["Access resource"]
+    D --> E["Audit log"]
 ```
 Every access passes identity check, permission check, and is then logged.
 
-### Models
-| Model | Who decides | Security | Example |
-|---|---|---|---|
-| **DAC** Discretionary | Resource owner | Flexible, lower | Personal computers |
-| **MAC** Mandatory | Central authority, labels/clearances | Very high, rigid | Military, government, SELinux |
-| **RBAC** Role-based | Job role | Easy to manage | HR staff cannot create network accounts |
-| **ABAC** Attribute-based | User, device, environment attributes | Very flexible | Cloud, zero trust |
-| **Rule-based** | Predefined rules (time etc.) | Automatic | Lab open only in class hours |
-| **Or-BAC** Organisation-based | Policy separate from technology | For big firms | Enterprise policy |
-- DAC vs MAC: DAC gives control to the data owner (flexible, less secure); MAC uses strict system rules (rigid, highly secure).
+### Key terms
+| Term | Meaning |
+|---|---|
+| **Subject** | The active entity asking for access (user, process) |
+| **Object** | The resource being accessed (file, printer, table, room) |
+| **Permission / right** | Allowed action: read, write, execute, delete |
+| **Identification** | Claiming an identity (typing a username) |
+| **Authentication** | Proving that identity (password, OTP, fingerprint) |
+| **Authorization** | Granting rights after authentication |
+| **Accountability / Accounting** | Recording what the subject did |
+| **ACL** (Access Control List) | List attached to an **object** saying which subjects may do what |
+| **Capability list** | List attached to a **subject** saying which objects it may use *(not from GfG)* |
 
-*Source (GfG): Access control and its types (also search summary of DAC vs MAC and RBAC pages) — https://www.geeksforgeeks.org/ethical-hacking/access-control-and-its-types/ ; search summary only: https://www.geeksforgeeks.org/computer-networks/difference-between-dac-and-mac/ , https://www.geeksforgeeks.org/ethical-hacking/role-based-access-control-1/*
+### Principles behind every model *(standard security principles, not from GfG)*
+- **Least privilege** — give only the minimum rights needed for the job.
+- **Need-to-know** — even with clearance, see only data needed for your task.
+- **Separation of duties** — one critical job split between two people (maker-checker in banks).
+- **Default deny** — if no rule allows it, block it.
+
+### Access control models
+#### 1. DAC — Discretionary Access Control
+- The **owner** of a resource decides who gets access, and users can pass rights to others.
+- Based on **user identity**; implemented with ACLs (e.g. Windows NTFS permissions, Linux `rwx` owner/group/others).
+- Flexible and cheap, but **lower security** — malware running as the user inherits all the user's rights.
+- GfG example: you post an Instagram story and tag someone; they can repost it — **you** decide.
+
+#### 2. MAC — Mandatory Access Control
+- A **central authority** sets access using **security labels** (Top Secret, Secret, Confidential, Unclassified) and **clearances**. Users **cannot change** permissions.
+- Very secure, rigid, complex. Used in military, government, **SELinux**.
+- GfG example: Instagram "Close Friends" — only that group sees it and nobody can repost; Instagram controls the rule, not you.
+- Classic MAC rule *(not from GfG)*: **Bell-LaPadula** (confidentiality) — "no read up, no write down".
+
+#### 3. RBAC — Role-Based Access Control
+- Permissions are given to **roles** (job functions); users get roles. Change a person's job → just change the role.
+- Components: **Users, Roles, Permissions, Role assignments** (one user may have several roles, e.g. Student + Lab Assistant).
+- GfG implementation steps: 1) define roles, 2) assign permissions to roles, 3) assign users to roles, 4) enforce, 5) modify when business changes, 6) audit and monitor.
+- Example: HR staff cannot create network accounts; a bank teller role can post deposits but cannot approve loans.
+- Limits: initial setup takes time; big firms may need many roles ("role explosion"); poor design causes overlap.
+
+#### 4. ABAC — Attribute-Based Access Control
+- Decision uses **attributes** of the user (department, clearance), resource (sensitivity), action and **environment** (time, location, device).
+- Very flexible and dynamic — suited to **cloud** and **zero trust**.
+- Example: "Doctors may read records of patients in their own ward, from a hospital device, during their shift."
+
+#### 5. Rule-Based Access Control (Ru-BAC)
+- Predefined system **rules**, often time/context based, applied automatically to everyone.
+- Example: students may enter the lab only during class hours; a firewall rule set is rule-based.
+
+#### 6. Or-BAC — Organisation-Based Access Control
+- Policy is defined at **organisation level**, separate from the technical implementation. Useful for large enterprises.
+
+### Comparison of models
+| Model | Who decides | Security | Flexibility | Example |
+|---|---|---|---|---|
+| **DAC** Discretionary | Resource owner | Flexible, lower | High | Personal computers, file sharing |
+| **MAC** Mandatory | Central authority, labels/clearances | Very high, rigid | Low | Military, government, SELinux |
+| **RBAC** Role-based | Job role | Easy to manage | Medium | HR staff cannot create network accounts |
+| **ABAC** Attribute-based | User, device, environment attributes | Very flexible | Very high | Cloud, zero trust |
+| **Rule-based** | Predefined rules (time etc.) | Automatic | Medium | Lab open only in class hours |
+| **Or-BAC** Organisation-based | Policy separate from technology | For big firms | Medium | Enterprise policy |
+
+#### DAC vs MAC (GfG)
+| Aspect | DAC | MAC |
+|---|---|---|
+| Control authority | Owner decides | System/admin strictly controls |
+| Permission transfer | Users can share | Users cannot modify |
+| Management | Flexible and easy | Strict, rigid policies |
+| Security level | Lower, user-dependent | High, system-enforced |
+| Basis | User identity | Clearances and classification levels |
+| Weakness | Misuse and malware | Complex, costly to maintain |
+| Primary use | Commercial, everyday | Military, government |
+- DAC vs MAC in one line: DAC gives control to the data owner (flexible, less secure); MAC uses strict system rules (rigid, highly secure).
+
+#### RBAC vs ABAC *(not from GfG)*
+| RBAC | ABAC |
+|---|---|
+| Access by role only | Access by many attributes + context |
+| Simple to audit | Fine-grained, dynamic |
+| Can cause role explosion | Policies are more complex to write |
+
+### Example: Linux permissions (DAC in practice)
+```bash
+ls -l report.txt
+# -rw-r----- 1 rahim accounts 2048 Jan 1 report.txt
+chmod 640 report.txt   # owner rw-, group r--, others ---
+chown karim report.txt # change owner (needs root)
+```
+- `rw-` (6) owner can read/write; `r--` (4) group can read; `---` (0) others nothing.
+- The **owner** decides with `chmod` — that is why this is **discretionary**.
+
+### AAA — Authentication, Authorization, Accounting
+- **AAA (GfG):** an architectural framework to gain access to computer resources, **enforce policies** and **audit usage**.
+1. **Authentication** — checks the user's credentials against the stored database.
+2. **Authorization** — decides how much of the network and which services the user may use.
+3. **Accounting** — measures usage: **login time, data sent, data received, logout time** — used for billing, auditing, capacity planning.
+
+```mermaid
+flowchart LR
+    U["User"] --> N["Network device or NAS"]
+    N -->|"credentials"| S["AAA server RADIUS or TACACS+"]
+    S -->|"accept + rights"| N
+    N -->|"usage records"| S
+```
+
+#### RADIUS vs TACACS+
+| Feature | RADIUS | TACACS+ |
+|---|---|---|
+| Full form | Remote Authentication Dial-In User Service | Terminal Access Controller Access-Control System Plus |
+| Developer | Open standard | Cisco proprietary |
+| Transport | **UDP 1812** (auth), **1813** (accounting) | **TCP 49** |
+| Encryption | Only the **password** | **Entire** packet body |
+| AAA separation | Authentication + authorization combined | All three separated |
+| Typical use | Network access (Wi-Fi 802.1X, VPN) | Device administration (router/switch login) |
+- AAA advantages (GfG): scalability, centralised control, standard protocols, unique user credentials. Disadvantages: complex RADIUS setup, choosing server software, on-premises maintenance.
+
+### Common exam traps & quick MCQ facts
+- Authentication comes **before** authorization.
+- Accounting = **tracking usage** (third A), not authentication.
+- **DAC** = owner decides; **MAC** = system/labels decide; **RBAC** = job role decides.
+- MAC uses **security labels/clearances**; used in **military**; SELinux is MAC.
+- Linux file `chmod` permissions are an example of **DAC**.
+- ABAC is the model used for **zero trust / cloud** fine-grained policy.
+- Least privilege = minimum rights needed.
+- ACL is attached to the **object**; capability list to the **subject**.
+- RADIUS uses **UDP** (1812/1813); TACACS+ uses **TCP 49**.
+- TACACS+ encrypts the whole payload; RADIUS encrypts only the password.
+- Audit/logging gives **accountability** and supports **non-repudiation**.
+
+### How to answer the previous questions
+- **"What is access control? Describe its types"** → definition, five components, then DAC/MAC/RBAC/ABAC/rule-based with one example each (comparison table).
+- **"Difference between DAC and MAC"** → use the GfG DAC vs MAC table.
+- **"Authentication vs authorization"** → who you are vs what you can do; authentication first.
+- **"What is AAA?"** → three As with accounting fields; mention RADIUS/TACACS+.
+- **"What is an ACL?"** → list on an object of subjects + allowed actions; e.g. router ACL or file ACL.
+
+*Source (GfG): Access control and its types — https://www.geeksforgeeks.org/ethical-hacking/access-control-and-its-types/ ; Difference between DAC and MAC — https://www.geeksforgeeks.org/computer-networks/difference-between-dac-and-mac/ ; Role-based access control — https://www.geeksforgeeks.org/ethical-hacking/role-based-access-control-1/ ; AAA — https://www.geeksforgeeks.org/what-is-aaa-authentication-authorization-and-accounting/ ; TACACS+ vs RADIUS (search summary) — https://www.geeksforgeeks.org/difference-between-tacacs-and-radius/*
 
 ## Kerberos Authentication (0, 0)
 
 **Why it may come:** LDAP and authentication are already asked; Kerberos is the standard network login protocol behind Active Directory.
 
 ### What is Kerberos?
-- A **centralised authentication protocol** made at MIT. It uses a trusted third party, the **Key Distribution Center (KDC)**, and **symmetric keys**. It gives **time-limited tickets**, so passwords are not sent again and again.
+- **Simple idea (amusement park):** you show your ID once at the main gate and buy a **wristband** (TGT). For each ride you show the wristband at a ticket booth and get a **ride ticket** (service ticket). You never show your ID card at every ride. Kerberos works the same way for computers.
+- **Definition (GfG):** a **centralised authentication protocol** made at **MIT**. "Kerberos provides a centralized authentication server whose function is to authenticate users to servers and servers to users." It uses a trusted third party, the **Key Distribution Center (KDC)**, and **symmetric keys**. It gives **time-limited tickets**, so passwords are not sent again and again.
+- Name comes from the three-headed dog of Greek myth — three parties: **client, server, KDC**.
+- Default port **88** (TCP/UDP); current version **Kerberos v5** (RFC 4120) *(not from GfG)*.
 
 ```mermaid
 flowchart LR
-    A[Client] -->|1 Login| B[Authentication Server]
-    B -->|2 TGT| A
-    A -->|3 TGT + authenticator| C[Ticket Granting Server]
-    C -->|4 Service ticket| A
-    A -->|5 Ticket| D[Application server]
+    A["Client"] -->|"1 Login"| B["Authentication Server"]
+    B -->|"2 TGT"| A
+    A -->|"3 TGT + authenticator"| C["Ticket Granting Server"]
+    C -->|"4 Service ticket"| A
+    A -->|"5 Ticket"| D["Application server"]
 ```
 The client first gets a TGT, then a service ticket, then reaches the server.
 
+### Why was it needed?
+- In an open network, sending passwords to every server is dangerous (sniffing, replay).
+- Every server keeping its own password list is hard to manage.
+- Kerberos gives: **password never travels on the network**, **one login for many services (SSO)**, **mutual authentication** (client also verifies server), and tickets that **expire**.
+
 ### Components
-- **AS (Authentication Server):** checks credentials, issues **TGT** (Ticket Granting Ticket).
-- **TGS (Ticket Granting Server):** turns a TGT into a **service ticket**.
-- **Database:** user credentials and permissions.
-- KDC usually runs both AS and TGS.
+| Component | Role |
+|---|---|
+| **AS (Authentication Server)** | Checks user credentials at login, issues **TGT** (Ticket Granting Ticket) + session key |
+| **TGS (Ticket Granting Server)** | Takes a TGT, issues a **service ticket** for a particular server |
+| **Database** | Stores user credentials (secret keys) and permissions |
+| **KDC** | Usually runs both AS and TGS (+ database) |
+| **Principal** | Any user or service with an identity in Kerberos *(not from GfG)* |
+| **Realm** | An administrative domain served by one KDC, e.g. `BANK.LOCAL` *(not from GfG)* |
 
-### Six steps
-1. User asks AS for access. 2. AS verifies and sends TGT + session key (encrypted with password-derived key). 3. User decrypts and sends TGT + authenticator to TGS. 4. TGS checks and issues service ticket. 5. User sends service ticket + new authenticator to the server. 6. Server verifies and grants access.
+### Key terms
+- **TGT** — "pass" proving you logged in; encrypted with the **TGS's key**, so the user cannot alter it.
+- **Service ticket** — pass for one service; encrypted with that **service's key**.
+- **Session key** — temporary symmetric key shared by client and TGS (or client and server).
+- **Authenticator** — client name + **timestamp**, encrypted with the session key; proves the ticket is being used by its real owner and stops **replay**.
+- **Timestamp / lifetime** — tickets expire (often about 10 hours); clocks must be in sync (typically within 5 minutes) *(numbers: not from GfG)*.
 
-### Features and limits
-- **Uses:** single sign-on, mutual authentication, authorization, central credential management. Used in Active Directory, NFS, Samba; also SSH, POP, SMTP.
-- **Limits:** single point of failure (KDC must always be up), key management burden, hard to scale, needs secure clients, each service must be modified.
+### Six steps (GfG)
+1. **User request** — user logs in and asks the AS for access.
+2. **AS verification** — AS checks the database and sends **TGT + session key**, encrypted with a key derived from the user's password.
+3. **TGT decryption** — the user's machine decrypts the reply with the password-derived key and sends **TGT + authenticator** to the TGS.
+4. **TGS processing** — TGS validates the TGT and issues a **service ticket** (+ new session key).
+5. **Service request** — user sends the service ticket + new authenticator to the application server.
+6. **Access granted** — server decrypts the ticket with its own key, verifies, and grants access (optionally proves itself back → mutual authentication).
 
-*Source (GfG): Kerberos — https://www.geeksforgeeks.org/computer-networks/kerberos/*
+```
+ Client                     KDC (AS + TGS)                  File server
+   | --- AS_REQ (user ID) ------> |                               |
+   | <-- AS_REP: TGT, {Ksess}Kuser |                              |
+   | --- TGS_REQ: TGT + auth ----> |                              |
+   | <-- TGS_REP: ticket, {K2}Ksess|                              |
+   | --- AP_REQ: ticket + auth ------------------------------->   |
+   | <-- AP_REP (optional, mutual auth) -----------------------   |
+```
+*(Message names AS_REQ/TGS_REQ/AP_REQ: not from GfG)*
+
+### Where it is used
+- **Microsoft Active Directory** (default Windows domain login), NFS, Samba; also SSH, POP, SMTP can use it.
+- Uses (GfG): single user authentication by a central server, **Single Sign-On (SSO)**, **mutual** client–server verification, permission-based authorization, network security management.
+
+### Strengths and weaknesses
+| Strengths (GfG) | Limitations (GfG) |
+|---|---|
+| Strong, upgradeable encryption | Each service must be modified ("kerberised") |
+| Password not sent over network | Poor in time-sharing environments |
+| SSO and mutual authentication | KDC must always be online and secure — **single point of failure** |
+| Dependable with strong password policies | Central key management; breach of KDC affects all services |
+| Tickets expire automatically | Assumes client machines are secure; hard to scale very large |
+
+- Attacks to defend against (GfG): **ticket forgery**, **brute force / credential stuffing**, malware and encryption **downgrade**. Defences: strong passwords, AES encryption types only, protect the KDC, short ticket lifetimes, monitor logs *(defences: not from GfG)*.
+
+### Comparisons
+#### Kerberos vs LDAP *(not from GfG)*
+| Kerberos | LDAP |
+|---|---|
+| **Authentication protocol** (proves identity with tickets) | **Directory access protocol** (looks up users, groups, attributes) |
+| Port 88 | Port 389 (636 for LDAPS) |
+| Gives SSO | Stores the user database |
+- In Active Directory they work **together**: LDAP is the directory, Kerberos does the login.
+
+#### Kerberos vs RADIUS (GfG)
+| Aspect | Kerberos | RADIUS |
+|---|---|---|
+| Main use | Network authentication with tickets | Centralised AAA for network access |
+| SSO | Yes | No |
+| Accounting | Not provided | Included |
+| Scalability | Limited for very large networks | Highly scalable |
+
+#### Kerberos vs NTLM *(not from GfG)*
+- NTLM is older Windows challenge–response login, no mutual authentication, no third party. Kerberos replaced it as default from Windows 2000.
+
+### Common exam traps & quick MCQ facts
+- Kerberos was developed at **MIT** (Project Athena).
+- Uses **symmetric-key** cryptography (not public key) and a **trusted third party** (KDC).
+- KDC = **AS + TGS** (+ database).
+- **TGT** = Ticket Granting Ticket — issued by the **AS**, not the TGS.
+- Service tickets are issued by the **TGS**.
+- Authenticator contains a **timestamp** → protects against **replay attacks**; so **clock synchronisation** is required.
+- Provides **SSO** and **mutual authentication**.
+- Default port **88**.
+- Weak point: **KDC is a single point of failure**.
+- Default authentication protocol of **Windows Active Directory**.
+- Kerberos does authentication; it does **not** provide accounting.
+
+### How to answer the previous questions
+- No direct previous question yet; likely patterns:
+- **"What is Kerberos? Explain its working with a diagram"** → definition, components table, six steps, flowchart.
+- **"What is a TGT?" / "Who issues the service ticket?"** → TGT from AS; service ticket from TGS.
+- **"Which protocol provides SSO in Windows domains?"** → Kerberos.
+- **"How does Kerberos prevent replay attacks?"** → timestamped authenticator + ticket lifetime.
+- **"Advantages and limitations"** → use the strengths/limitations table.
+
+*Source (GfG): Kerberos — https://www.geeksforgeeks.org/computer-networks/kerberos/ ; Difference between Kerberos and RADIUS — https://www.geeksforgeeks.org/difference-between-kerberos-and-radius/. Port, realm, message names, LDAP/NTLM comparisons are (not from GfG).*
 
 ## PGP & S/MIME (Secure Email) (0, 0)
 
