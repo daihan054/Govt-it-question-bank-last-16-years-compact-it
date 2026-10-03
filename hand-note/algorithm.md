@@ -3332,46 +3332,181 @@ An algorithm turns an input into an output using clear, finite steps. It is judg
 
 ## Heap Sort & Binary Heap (0, 5)
 
-### Binary heap
-- A **complete binary tree** (all levels full except maybe the last, filled left to right) stored in an **array**.
-- **Max heap:** parent ≥ children, root is the **largest**. **Min heap:** parent ≤ children, root is the **smallest**.
-- For index `i` (0-based): parent `(i−1)/2`, left child `2i+1`, right child `2i+2`.
+### What is a binary heap? (simple first)
+- Think of a **company hierarchy** where every boss earns more than the people directly under them. The top boss (root) earns the most. That is a **max heap**.
+- GfG: a binary heap is "a special type of **complete binary tree**, meaning all levels are filled except possibly the last, which is filled from left to right".
+- Two rules make a heap:
+  1. **Shape rule:** complete binary tree (no gaps, last level filled left to right).
+  2. **Order (heap) rule:** **Max heap:** parent ≥ children, root is the **largest**. **Min heap:** parent ≤ children, root is the **smallest**.
+- There is **no rule between left and right child** (unlike a BST). So a heap is only "partially ordered".
+- Because the tree is complete, it is stored in a plain **array** in level order — no pointers needed.
 
+### Array representation (formulas)
+GfG: root is at `arr[0]`.
+
+| Relationship | 0-based index (GfG) | 1-based index (textbook, not from GfG) |
+|---|---|---|
+| Parent of `i` | `(i − 1) / 2` | `i / 2` |
+| Left child of `i` | `2i + 1` | `2i` |
+| Right child of `i` | `2i + 2` | `2i + 1` |
+| Last non-leaf node | `n/2 − 1` | `n/2` |
+| Leaves | `n/2` … `n − 1` | `n/2 + 1` … `n` |
+
+- Height of a heap with n nodes = **⌊log₂ n⌋** (not from GfG). This is why insert and delete are O(log n).
+- Example: array `[70, 60, 55, 55, 30, 44, 50, 22]` (0-based). Index 1 (60) has children at 3 and 4 → 55 and 30. Parent of index 6 (50) is (6−1)/2 = 2 → 55.
+
+```
+              70            level 0  (index 0)
+           /      \
+         60        55       level 1  (index 1, 2)
+        /  \      /  \
+      55    30  44    50    level 2  (index 3..6)
+     /
+   22                       level 3  (index 7)
+```
+
+### Heap operations
 | Operation | Steps | Time |
 |---|---|---|
+| **Get min / max** (peek) | Read `arr[0]` | **O(1)** |
 | **Insert** | Add at the end, then **bubble up** (swap with parent while it breaks the rule) | O(log n) |
 | **Extract min/max** | Remove root, put the last item at the root, **heapify down** | O(log n) |
 | Decrease key | Change value, bubble up | O(log n) |
 | Delete key | Decrease to −∞, extract | O(log n) |
 | **Build heap** from array | Heapify from index `n/2 − 1` down to 0 | **O(n)** |
-- Uses: heap sort, **priority queue**, Dijkstra, Prim, Huffman, k-th largest.
+| Search any value | Scan the array (no order to use) | O(n) (not from GfG) |
+- **Heapify (sift down):** compare a node with its two children; if a child is bigger (max heap), swap with the **bigger** child and continue down from there. Stop when the node is bigger than both children or it is a leaf.
+- Uses (GfG): heap sort, **priority queue**, Dijkstra, Prim, k-th largest element, sorting a nearly sorted array, merging k sorted arrays. Huffman coding also uses a min heap.
 
-### Heap sort
+### Why is build heap O(n) and not O(n log n)? (GfG proof)
+- Simple view: n/2 heapify calls × O(log n) each = O(n log n). This bound is **correct but not tight**.
+- Heapify cost depends on the **height of the node**, not of the whole tree. Most nodes are near the bottom with small height.
+- A heap of size n has at most **⌈n / 2^(h+1)⌉ nodes of height h**.
+- T(n) = Σ (h = 0 to log n) ⌈n/2^(h+1)⌉ · O(h) = O(n · Σ h/2^h) = O(n · 2) = **O(n)** (using Σ h·x^h = x/(1−x)² with x = 1/2).
+
+### Heap sort — how it works
+GfG: heap sort is a comparison-based sort built on the binary heap; it is an **optimized selection sort** — instead of scanning O(n) to find the max, the heap gives it in O(log n).
 1. **Build a max heap** from the array.
-2. Swap the root (largest) with the last item. Reduce the heap size by 1.
+2. Swap the root (largest) with the last item. Reduce the heap size by 1. The largest is now in its final place.
 3. **Heapify** the root down.
 4. Repeat until size is 1.
-- It is an improved **selection sort** (the max is found quickly by the heap).
-- Time **O(n log n)** in every case. Space O(1) (iterative heapify). **In-place, not stable.** About 2–3× slower than good quick sort in practice, poor cache use.
+- Time **O(n log n)** in best, average and worst case. Space O(1) (iterative heapify); O(log n) for the recursive heapify stack (GfG). **In-place, not stable.** About **2–3× slower than good quick sort** in practice, poor cache use.
 
-### Worked example: build a max heap from `44, 30, 50, 22, 60, 55, 70, 55`
-Array (index 0..7). Start heapify at index `n/2−1 = 3`.
+### Worked example 1: heap sort `[4, 10, 3, 5, 1]` (my trace)
+**Build max heap** (n = 5, start at index n/2 − 1 = 1):
+- i = 1 (10): children 5, 1 → already fine.
+- i = 0 (4): children 10, 3 → swap with 10 → `[10, 4, 3, 5, 1]`; 4 now at index 1, children 5, 1 → swap with 5 → `[10, 5, 3, 4, 1]`.
+
+**Sort phase:**
+| Pass | Swap root with last of heap | After heapify | Sorted part |
+|---|---|---|---|
+| 1 | `[1, 5, 3, 4, 10]` | `[5, 4, 3, 1, 10]` | 10 |
+| 2 | `[1, 4, 3, 5, 10]` | `[4, 1, 3, 5, 10]` | 5, 10 |
+| 3 | `[3, 1, 4, 5, 10]` | `[3, 1, 4, 5, 10]` | 4, 5, 10 |
+| 4 | `[1, 3, 4, 5, 10]` | – | all sorted |
+- Final: **1 3 4 5 10**. (GfG sample: `[9, 4, 3, 8, 10, 2, 5]` → `2 3 4 5 8 9 10`.)
+
+### Worked example 2: build a max heap from `44, 30, 50, 22, 60, 55, 70, 55`
+**Method A — bottom-up heapify (O(n)).** Array index 0..7. Start heapify at index `n/2−1 = 3`.
 - Index 3 (22): child 55 (index 7) bigger → swap → `44, 30, 50, 55, 60, 55, 70, 22`
 - Index 2 (50): children 55, 70 → swap with 70 → `44, 30, 70, 55, 60, 55, 50, 22`
 - Index 1 (30): children 55, 60 → swap with 60 → `44, 60, 70, 55, 30, 55, 50, 22`
 - Index 0 (44): children 60, 70 → swap with 70 → `70, 60, 44, 55, 30, 55, 50, 22`; then 44 (index 2) vs children 55, 50 → swap with 55 → `70, 60, 55, 55, 30, 44, 50, 22`
 - **Max heap:** `[70, 60, 55, 55, 30, 44, 50, 22]`.
 
-### Build a min heap from `12, 29, 33, 56, 66, 99, 100, 344`
+**Method B — insert one by one (bubble up), O(n log n)** (my trace):
+| Insert | Bubble-up swaps | Array after |
+|---|---|---|
+| 44 | – | 44 |
+| 30 | – | 44, 30 |
+| 50 | 50↔44 | 50, 30, 44 |
+| 22 | – | 50, 30, 44, 22 |
+| 60 | 60↔30, 60↔50 | 60, 50, 44, 22, 30 |
+| 55 | 55↔44 | 60, 50, 55, 22, 30, 44 |
+| 70 | 70↔55, 70↔60 | 70, 50, 60, 22, 30, 44, 55 |
+| 55 | 55↔22, 55↔50 | 70, 55, 60, 50, 30, 44, 55, 22 |
+- Both answers are **valid max heaps**; they differ because the methods differ. In the exam, say which method you used and show each swap.
+
+### Worked example 3: build a min heap from `12, 29, 33, 56, 66, 99, 100, 344`
 The numbers are already in **increasing order**, and a sorted array is a valid min heap (each parent is smaller than its children). Tree: 12 → (29, 33); 29 → (56, 66); 33 → (99, 100); 56 → (344). **No swaps** are needed when inserting them in this order.
+```
+               12
+            /      \
+          29        33
+         /  \      /  \
+       56    66  99    100
+      /
+    344
+```
+- Check: every parent ≤ its children (12 ≤ 29, 33; 29 ≤ 56, 66; 33 ≤ 99, 100; 56 ≤ 344). Root = minimum = 12.
 
 ### Insert into a max heap (procedure to estimate cost)
 1. Put the new item at the next free leaf (end of the array), O(1).
 2. Compare with its parent. If bigger, swap. Repeat upward.
-3. It moves at most the **height of the tree = log₂ n** levels → **O(log n)**.
+3. It moves at most the **height of the tree = ⌊log₂ n⌋** levels → **O(log n)** comparisons and swaps. Best case O(1) (new item is smaller than its parent).
+- Example: insert 65 into `[70, 60, 55, 55, 30, 44, 50, 22]` → placed at index 8 (parent index 3 = 55) → swap → parent index 1 = 60 → swap → parent index 0 = 70 → stop. Result `[70, 65, 55, 60, 30, 44, 50, 22, 55]`, 2 swaps, 3 comparisons.
 
-### Heap sort vs merge sort
-Both O(n log n). Heap sort uses O(1) space but is unstable. Merge sort is stable but needs O(n) space.
+```
+MaxHeapInsert(A, n, key)
+  n = n + 1
+  i = n - 1
+  A[i] = key
+  while i > 0 and A[(i-1)/2] < A[i]
+      swap A[i], A[(i-1)/2]
+      i = (i-1)/2
+```
+
+### Code (C, adapted from the GfG Python version)
+```c
+#include <stdio.h>
+
+void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+
+void heapify(int arr[], int n, int i) {
+    int largest = i;            /* assume the parent is largest   */
+    int l = 2 * i + 1;          /* left child                      */
+    int r = 2 * i + 2;          /* right child                     */
+    if (l < n && arr[l] > arr[largest]) largest = l;
+    if (r < n && arr[r] > arr[largest]) largest = r;
+    if (largest != i) {         /* a child is bigger: swap, go down */
+        swap(&arr[i], &arr[largest]);
+        heapify(arr, n, largest);
+    }
+}
+
+void heapSort(int arr[], int n) {
+    for (int i = n / 2 - 1; i >= 0; i--)   /* phase 1: build max heap */
+        heapify(arr, n, i);
+    for (int i = n - 1; i > 0; i--) {       /* phase 2: extract max   */
+        swap(&arr[0], &arr[i]);             /* max goes to the end    */
+        heapify(arr, i, 0);                 /* repair smaller heap    */
+    }
+}
+
+int main(void) {
+    int a[] = {9, 4, 3, 8, 10, 2, 5};
+    heapSort(a, 7);
+    for (int i = 0; i < 7; i++) printf("%d ", a[i]);   /* 2 3 4 5 8 9 10 */
+    return 0;
+}
+```
+- For **descending** order, use a **min heap** instead (not from GfG).
+
+### Heap sort vs merge sort vs quick sort
+| Point | Heap sort | Merge sort | Quick sort |
+|---|---|---|---|
+| Best / avg / worst | n log n / n log n / n log n | n log n (all) | n log n / n log n / **n²** |
+| Extra space | **O(1)** | **O(n)** | O(log n) stack |
+| Stable? | **No** | **Yes** | No |
+| In-place? | **Yes** | No (array version) | Yes |
+| Paradigm | Selection using a heap | Divide & conquer | Divide & conquer |
+| Practical speed | Slower (high constant, poor cache) | Good, best for linked lists / external sort | Usually fastest |
+| Good when | Memory is tight and worst case must be n log n | Stability needed, linked list, huge files | General in-memory sort |
+(Rows for merge/quick are from the merge-sort and quick-sort topics of this note.)
+
+### Advantages and disadvantages (GfG)
+- **Advantages:** guaranteed O(n log n); in-place, minimal extra memory; simple to implement.
+- **Disadvantages:** higher constant factors than merge sort; **unstable**; lower practical efficiency than quick sort.
 
 ```mermaid
 flowchart LR
@@ -3384,7 +3519,29 @@ flowchart LR
 ```
 The biggest item is repeatedly moved to the end. Then the heap is repaired.
 
-*Source (GfG): heap-sort, binary-heap — https://www.geeksforgeeks.org/dsa/heap-sort/. My step-by-step heap traces for the exam data are worked out by me (not from GfG).*
+### Common exam traps & quick MCQ facts
+- A heap is a **complete** binary tree (not necessarily full / perfect).
+- Max heap root = **largest**; min heap root = **smallest**; get max/min = **O(1)**.
+- Children of index i (0-based): **2i+1, 2i+2**; parent **(i−1)/2**.
+- Build heap = **O(n)**, not O(n log n) (tight bound).
+- Insert / delete / extract = **O(log n)**; height = ⌊log₂ n⌋.
+- Heap sort time = **O(n log n) in all cases**; space **O(1)**.
+- Heap sort is **in-place but not stable**.
+- Heap sort is an improved **selection sort**.
+- Ascending sort uses a **max heap**; descending uses a min heap.
+- Searching an arbitrary key in a heap = **O(n)**.
+- Leaves are at indices **n/2 … n−1**; heapify starts at **n/2 − 1**.
+- A **sorted ascending array is already a min heap**.
+- Priority queue is usually implemented with a **binary heap**.
+
+### How to answer the previous questions
+- **"Difference between heap sort and merge sort"** → use the comparison table: both O(n log n); heap sort in-place O(1) space, unstable; merge sort O(n) space, stable, D&C, good for linked lists/external sort.
+- **"How does heap sort work? Show with example" (NTRCA)** → define heap → 4 steps (build max heap, swap root with last, shrink, heapify) → Worked example 1 table → complexity O(n log n), in-place, unstable.
+- **"What is heap sort? Build a heap tree from 44, 30, 50, 22, 60, 55, 70, 55"** → definition + Worked example 2 (bottom-up gives `[70, 60, 55, 55, 30, 44, 50, 22]`); draw the tree.
+- **"Construction of min heap: 12, 29, 33, 56, 66, 99, 100, 344"** → insert one by one; no swap needed because the data is sorted; draw the tree from Worked example 3 and check the parent ≤ child rule.
+- **"Describe and estimate the cost of inserting into a binary max-heap"** → the 3-step bubble-up procedure + pseudocode + cost O(log n) worst (height), O(1) best; give the insert-65 example.
+
+*Source (GfG): heap-sort, binary-heap — https://www.geeksforgeeks.org/dsa/heap-sort/, https://www.geeksforgeeks.org/dsa/binary-heap/, https://www.geeksforgeeks.org/dsa/time-complexity-of-building-a-heap/. My step-by-step heap traces for the exam data, the 1-based formulas, the insert-65 example, the one-by-one insertion table and the C translation are worked out by me (not from GfG).*
 
 **Previous Written questions:**
 - **(b) Difference between Heap Sort and Merge Sort.** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 885 (ET: N/A)]*
@@ -3395,12 +3552,38 @@ The biggest item is repeatedly moved to the end. Then the heap is repaired.
 
 ## Graph Representation (Adjacency Matrix vs List) (1, 4)
 
+### What does "representing a graph" mean?
+- GfG: "A Graph is a **non-linear** data structure consisting of **vertices and edges**", written **G(V, E)**.
+- A drawing of circles and lines is easy for people, but a computer needs the graph in **memory** (arrays / lists). Choosing how to store it = **graph representation**.
+- Real-life analogy (not from GfG): a **road distance chart** printed in a map book (every city vs every city) is a **matrix**; a phone contact list where each person lists only their friends is an **adjacency list**.
+
 ### Ways to store a graph
 1. **Adjacency matrix:** a `V × V` 2D array. `adj[i][j] = 1` if there is an edge from `i` to `j` (or the weight; 0/∞ if none). For an undirected graph it is **symmetric**.
-2. **Adjacency list:** an array of lists. The list at index `i` holds all neighbours of vertex `i`.
-3. **Incidence matrix:** `V × E` matrix showing which vertex touches which edge.
+2. **Adjacency list:** an array of lists. The list at index `i` holds all neighbours of vertex `i`. GfG: "an array consisting of the address of all the linked lists".
+3. **Incidence matrix:** `V × E` matrix showing which vertex touches which edge (not from GfG detail).
+4. **Edge list:** just a list of pairs `(u, v)` or triples `(u, v, w)` — used by Kruskal and Bellman-Ford (not from GfG).
 
-### Example: undirected graph with vertices A, B, C, D and edges A-B, A-C, B-C, C-D
+### Adjacency matrix — how to build (GfG steps)
+1. Make an `n × n` matrix filled with 0.
+2. For every edge u–v of an **undirected** graph set `mat[u][v] = 1` **and** `mat[v][u] = 1`.
+3. For a **directed** edge u→v set **only** `mat[u][v] = 1`.
+4. For a **weighted** graph store the weight instead of 1 (and 0 or ∞ for "no edge").
+
+GfG examples (vertices 0, 1, 2):
+
+| Undirected {0-1, 0-2, 1-2} | Directed {1→0, 2→0, 1→2} |
+|---|---|
+| `0 1 1` / `1 0 1` / `1 1 0` | `0 0 0` / `1 0 1` / `1 0 0` |
+| symmetric | not symmetric |
+
+### Adjacency list — how to build (GfG steps)
+1. Make an array of `n` empty lists.
+2. For an undirected edge u–v: add v to `adj[u]` and u to `adj[v]`.
+3. For a directed edge u→v: add v to `adj[u]` only.
+- GfG output: undirected → `0: 1 2`, `1: 0 2`, `2: 0 1`. Directed → `0:` (empty), `1: 0 2`, `2: 0`.
+- Weighted list: store pairs `(neighbour, weight)` in each list.
+
+### Worked example 1: undirected graph with vertices A, B, C, D and edges A-B, A-C, B-C, C-D
 Adjacency matrix:
 
 | | A | B | C | D |
@@ -3419,26 +3602,96 @@ Adjacency list:
 | C | A, B, D |
 | D | C |
 
-### Complete binary tree with 7 vertices (numbered 1 to 7 level by level)
+- Check: 4 edges → **8 ones** in the matrix (each edge counted twice). Row sum = degree: deg(C) = 3.
+- Total list entries = 2E = 8 (undirected).
+
+### Worked example 2: directed, weighted graph (my example)
+Edges: 1→2 (5), 1→3 (2), 3→2 (1), 2→4 (3), 4→1 (7).
+
+| | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| **1** | 0 | 5 | 2 | 0 |
+| **2** | 0 | 0 | 0 | 3 |
+| **3** | 0 | 1 | 0 | 0 |
+| **4** | 7 | 0 | 0 | 0 |
+
+Adjacency list: `1 → (2,5), (3,2)` · `2 → (4,3)` · `3 → (2,1)` · `4 → (1,7)`.
+- **Out-degree** = number of non-zeros in the **row**; **in-degree** = non-zeros in the **column**. Vertex 2: out = 1, in = 2.
+- Directed: list has exactly **E = 5** entries.
+
+### Worked example 3: complete binary tree with 7 vertices (numbered 1 to 7 level by level, like a binary heap)
+- Heap numbering: children of i are **2i** and **2i+1** (1-based). So 1 → 2, 3; 2 → 4, 5; 3 → 6, 7.
 - **Adjacency list:** 1 → 2, 3 | 2 → 1, 4, 5 | 3 → 1, 6, 7 | 4 → 2 | 5 → 2 | 6 → 3 | 7 → 3 (undirected).
-- **Equivalent adjacency matrix (7×7, symmetric):** rows 1..7 with 1 at (1,2),(1,3),(2,4),(2,5),(3,6),(3,7) and their mirror positions. There are **6 edges**, so **12 ones** in total in the undirected matrix (or 6 ones if directed parent→child).
+- **Equivalent adjacency matrix (7×7, symmetric):**
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| **1** | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| **2** | 1 | 0 | 0 | 1 | 1 | 0 | 0 |
+| **3** | 1 | 0 | 0 | 0 | 0 | 1 | 1 |
+| **4** | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| **5** | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| **6** | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| **7** | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+
+- There are **6 edges**, so **12 ones** in total in the undirected matrix (or 6 ones if directed parent→child). 49 cells but only 12 used → the tree is **sparse**, so the list is the better choice.
+
+### Incidence matrix (not from GfG)
+- Rows = vertices, columns = edges. Entry 1 if the vertex is an end of that edge.
+- For example 1 (edges e1 = A-B, e2 = A-C, e3 = B-C, e4 = C-D):
+
+| | e1 | e2 | e3 | e4 |
+|---|---|---|---|---|
+| A | 1 | 1 | 0 | 0 |
+| B | 1 | 0 | 1 | 0 |
+| C | 0 | 1 | 1 | 1 |
+| D | 0 | 0 | 0 | 1 |
+- Every column has exactly **two 1s** (undirected). For directed graphs use +1 (leaves) and −1 (enters). Size V × E.
+
+### Code (Python, from GfG)
+```python
+def createMatrix(V, edges):            # adjacency matrix, undirected
+    mat = [[0 for _ in range(V)] for _ in range(V)]
+    for u, v in edges:
+        mat[u][v] = 1
+        mat[v][u] = 1                  # remove this line for a directed graph
+    return mat
+
+def createList(V, edges):              # adjacency list, undirected
+    adj = [[] for _ in range(V)]
+    for u, v in edges:
+        adj[u].append(v)
+        adj[v].append(u)               # remove this line for a directed graph
+    return adj
+
+edges = [(0, 1), (0, 2), (1, 2)]
+print(createMatrix(3, edges))   # [[0, 1, 1], [1, 0, 1], [1, 1, 0]]
+print(createList(3, edges))     # [[1, 2], [0, 2], [0, 1]]
+```
 
 ### Comparison
 | Point | Adjacency matrix | Adjacency list |
 |---|---|---|
+| Structure (GfG) | 2D array | Array of lists |
 | Space | **O(V²)** | **O(V + E)** |
-| Check edge (u,v) | **O(1)** | O(degree of u) |
+| Check edge (u,v) | **O(1)** | O(degree of u) (GfG worst: O(V)) |
 | List all neighbours of u | O(V) | **O(degree of u)** |
 | Add an edge | O(1) | O(1) |
-| Add a vertex | O(V²) (rebuild) | **O(1)** |
-| Remove an edge | O(1) | O(degree) |
+| Add a vertex | O(V²) (rebuild / copy matrix) | **O(1)** |
+| Remove an edge | O(1) | O(E) worst (GfG) |
+| Remove a vertex | O(V²) | O(V + E) |
 | BFS / DFS time | O(V²) | **O(V + E)** |
 | Best for | **Dense** graphs, many "is there an edge?" queries, Floyd–Warshall | **Sparse** graphs, traversals, low memory |
 
 ### "Problem solved more efficiently in list vs matrix"
-- **List is better for:** traversal (BFS/DFS), finding all neighbours, sparse graphs, adding vertices, memory saving.
-- **Matrix is better for:** checking if an edge exists in O(1), dense graphs, Floyd–Warshall, simple edge add/remove.
-- A **simple graph** has at most `n(n−1)` non-zero entries in the adjacency matrix (n(n−1)/2 edges × 2 for undirected).
+- **List is better for:** traversal (BFS/DFS), finding all neighbours, sparse graphs (road networks, social networks, trees), adding vertices, memory saving, Dijkstra with a heap, topological sort.
+- **Matrix is better for:** checking if an edge exists in O(1), dense graphs, Floyd–Warshall (all-pairs), simple edge add/remove, matrix-based tricks (A² counts paths of length 2 — not from GfG).
+- Example numbers: V = 10,000, E = 20,000. Matrix = 10⁸ cells; list ≈ 10,000 + 40,000 entries. List wins hugely.
+
+### Counting facts for MCQs
+- A **simple graph** (no self-loops, no parallel edges) has 0s on the diagonal. The maximum number of non-zero entries in its adjacency matrix = **n² − n = n(n−1)** (every off-diagonal cell can be 1; for undirected that is n(n−1)/2 edges × 2).
+- Undirected: number of 1s = **2E**; directed: number of 1s = **E**.
+- Sum of a row (undirected) = degree of that vertex.
 - Both can store weights (put the weight instead of 1).
 
 ```mermaid
@@ -3450,7 +3703,27 @@ flowchart LR
 ```
 Choose the matrix for dense graphs and edge queries. Choose the list for sparse graphs and traversals.
 
-*Source (GfG): comparison-between-adjacency-list-and-adjacency-matrix-representation-of-graph, fundamentals-of-graph-theory, graph-and-its-representations (search summary) — https://www.geeksforgeeks.org/dsa/comparison-between-adjacency-list-and-adjacency-matrix-representation-of-graph/. The 7-vertex complete-binary-tree conversion is written by me (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Matrix space **O(V²)**, list space **O(V + E)**.
+- Undirected graph matrix is **symmetric**; directed usually not.
+- Simple graph → diagonal all **0** (no self-loops).
+- Max non-zero entries for a simple graph with n vertices → **n(n−1)**.
+- Edge query: matrix **O(1)**; list O(degree).
+- BFS/DFS with list **O(V+E)**, with matrix **O(V²)**.
+- Sparse → **list**; dense → **matrix**.
+- Adding a vertex is costly in a matrix (**O(V²)** copy).
+- Row sum = out-degree; column sum = in-degree (directed).
+- Incidence matrix size = **V × E**.
+- Kruskal and Bellman-Ford like an **edge list**; Floyd-Warshall uses a **matrix**.
+
+### How to answer the previous questions
+- **"Maximum number of non-zero values in an adjacency matrix of a simple graph with n vertices"** → **n(n−1)** (= n² − n; diagonal must be 0).
+- **"Problems solved more efficiently with adjacency list vs adjacency matrix"** → give the comparison table + the two bullet lists (list: traversal, neighbour listing, sparse; matrix: edge query O(1), dense, Floyd-Warshall).
+- **"Adjacency list for a complete binary tree on 7 vertices + equivalent matrix (heap numbering)"** → use children 2i, 2i+1; write the list and the 7×7 matrix of Worked example 3; mention 12 ones.
+- **"How can a graph be represented? Explain with example"** → name matrix, list (and incidence matrix / edge list); show Worked example 1 both ways; add the space/time comparison.
+- **"Find the adjacency matrix and adjacency list of the given graph" (NPCBL)** → label the vertices, write one row per vertex (1 if edge, else 0; symmetric if undirected), then for each vertex list its neighbours; cross-check that the number of 1s = 2E.
+
+*Source (GfG): comparison-between-adjacency-list-and-adjacency-matrix-representation-of-graph, graph-and-its-representations — https://www.geeksforgeeks.org/dsa/comparison-between-adjacency-list-and-adjacency-matrix-representation-of-graph/, https://www.geeksforgeeks.org/dsa/graph-and-its-representations/. The 7-vertex complete-binary-tree conversion, the weighted directed example, the incidence matrix, edge list and the counting facts are written by me (not from GfG).*
 
 **Previous MCQ questions:**
 - **What is the maximum number of possible nonzero values in an adjacency matrix of a simple graph with n vertices?** *[NPCBL Executive Trainee (Software) 2023 compact it 38 (ET: N/A)]*
@@ -3463,11 +3736,26 @@ Choose the matrix for dense graphs and edge queries. Choose the list for sparse 
 
 ## Greedy vs Dynamic Programming vs Divide & Conquer (Comparison) (0, 5)
 
-### Short definitions
-- **Greedy:** pick the best local option at every step. No going back.
-- **Divide & Conquer:** split into **independent** sub-problems, solve, combine.
-- **Dynamic Programming:** split into **overlapping** sub-problems, **store** results, build the optimum.
-- **Relation of DP and D&C:** both break a problem into smaller sub-problems and combine answers. **The difference:** D&C sub-problems are independent and may be solved again and again if they repeat; DP notices that sub-problems **overlap** and solves each **once** (memoization / tabulation). So DP is like "D&C + memory".
+### Why compare these three?
+- All three are **algorithm design paradigms** (general strategies), not single algorithms.
+- Exams love "difference between X and Y" questions here: Greedy vs DP, D&C vs DP, and the 3-way table.
+- Real-life analogy (not from GfG):
+  - **Greedy** = climbing a hill in fog by always stepping to the highest nearby point. Fast, but you may stop on a small hill.
+  - **Divide & Conquer** = a teacher splits 100 answer scripts among 4 assistants, each marks separately, then the teacher adds up the results.
+  - **DP** = a student writes every solved sum in a notebook, and when the same sum appears again just copies the answer.
+
+### Short definitions (GfG wording)
+- **Greedy:** "makes **locally optimal choices** at each step with the hope of finding a global optimum." Pick the best local option at every step. No going back.
+- **Divide & Conquer:** "breaks down a problem into smaller subproblems, solves each subproblem recursively, and then **combines** the solutions." The sub-problems are **independent**.
+- **Dynamic Programming:** "solves subproblems recursively and **stores their solutions** to avoid repeated calculations." Split into **overlapping** sub-problems, **store** results, build the optimum.
+- **Relation of DP and D&C:** both break a problem into smaller sub-problems and combine answers. GfG: both "work by recursively breaking down a problem into two or more sub-problems of the same or related type, until these become simple enough to be solved directly". **The difference:** D&C sub-problems are independent and may be solved again and again if they repeat; DP notices that sub-problems **overlap** and solves each **once** (memoization / tabulation). GfG: "dynamic programming is **based on divide and conquer** principle and may be applied only if the problem has **overlapping sub-problems and optimal substructure**." So DP is like "D&C + memory".
+
+### Two properties that decide the paradigm
+| Property | Meaning | Needed by |
+|---|---|---|
+| **Optimal substructure** | Optimal answer of the big problem is built from optimal answers of sub-problems | DP **and** Greedy |
+| **Overlapping sub-problems** | Same sub-problem is needed many times | **DP** (D&C has none) |
+| **Greedy-choice property** | A locally best choice is part of some global optimum | **Greedy** only |
 
 ### Big comparison table
 | Point | Greedy | Divide & Conquer | Dynamic Programming |
@@ -3476,16 +3764,82 @@ Choose the matrix for dense graphs and edge queries. Choose the list for sparse 
 | Sub-problems | One path only | **Independent** | **Overlapping** |
 | Optimal answer? | **Not always** | Not guaranteed (depends) | **Always optimal** |
 | Recomputation | Never goes back | May repeat sub-problems | **Stores** results, no repeat |
-| Approach | Top-down, iterative | Top-down, recursive | Bottom-up (or memoised top-down) |
-| Speed | Fastest | Medium | Slower, uses more memory |
+| Approach (GfG) | Top-down, iterative | Top-down, recursive | Bottom-up (or memoised top-down) |
+| Problem type (GfG) | Optimization | Decision | Optimization |
+| Speed | Fastest (e.g. Dijkstra O(E log V)) | Medium | Slower, uses more memory |
 | Typical time | O(n log n) / O(n) | O(n log n) / O(n²) | O(n²) / O(n³) |
 | Space | Small | Some (stack) | More (table) |
-| Examples | Huffman, Kruskal, Prim, Dijkstra, Fractional knapsack, Activity selection | Merge sort, Quick sort, Binary search, Strassen | Fibonacci, LCS, 0/1 Knapsack, Floyd–Warshall, Matrix-chain |
+| Decision structure (GfG) | Single path | **Tree** (no overlaps) | **Graph** (overlapping nodes) |
+| Examples | Huffman, Kruskal, Prim, Dijkstra, Fractional knapsack, Activity selection, Job sequencing | Merge sort, Quick sort, Binary search, Strassen | Fibonacci, LCS, 0/1 Knapsack, Floyd–Warshall, Matrix-chain, Edit distance |
 
 ### Greedy vs DP (most asked)
-- **Principle of optimality** (DP): the optimal solution of the whole problem contains optimal solutions of its sub-problems, and DP **tries all choices** to combine them. Greedy makes **one irreversible choice** and trusts the greedy-choice property. That is why DP is always right and greedy is only right for special problems.
+| Feature (GfG) | Greedy | Dynamic Programming |
+|---|---|---|
+| Optimality | May not be optimal | Guaranteed (when conditions met) |
+| Sub-problem reuse | No | **Reuses overlapping sub-problems** |
+| Backtracking / revisiting | Never | May revisit (top-down) |
+| Implementation | Simpler, faster | More complex, slower |
+| Choice | Made **before** solving sub-problems | Made **after** solving sub-problems (not from GfG) |
+| Examples | MST, shortest path | Fibonacci, LCS |
+
+- **Principle of optimality** (DP, Richard **Bellman** — name not from GfG): *an optimal solution of the whole problem contains optimal solutions of its sub-problems*. Whatever the first decision is, the remaining decisions must be optimal for the state that results. DP **tries all choices** and combines stored optimal sub-answers. Greedy makes **one irreversible choice** and trusts the greedy-choice property. That is why DP is always right and greedy is only right for special problems.
 - **When does greedy give the optimal solution?** When the problem has the **greedy-choice property + optimal substructure**, e.g. fractional knapsack, activity selection, Huffman coding, MST, Dijkstra with non-negative weights. It fails for 0/1 knapsack and coin change with odd coins.
 - **Fractional vs 0/1 knapsack:** fractional → greedy. 0/1 → DP.
+
+### Worked example 1: coin change — greedy fails, DP wins (my working)
+Coins {1, 3, 4}, amount 6.
+- **Greedy** (take the largest coin that fits): 4 → remaining 2 → 1 → 1. Total **3 coins** (4+1+1).
+- **DP:** `dp[x] = 1 + min(dp[x−c])` over coins c.
+
+| x | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| dp[x] | 0 | 1 | 2 | 1 | 1 | 2 | **2** |
+- dp[6] = 1 + min(dp[5], dp[3], dp[2]) = 1 + 1 = **2 coins (3+3)**. Greedy was not optimal.
+- With Bangladeshi/Indian style coins {1, 2, 5, 10} greedy happens to be optimal.
+
+### Worked example 2: 0/1 knapsack — greedy by ratio fails (classic GfG data)
+Capacity W = 50. Items (value, weight): (60, 10), (100, 20), (120, 30). Ratios 6, 5, 4.
+- **Greedy (0/1, by ratio):** take 10 kg (60) + 20 kg (100) = 160; the 30 kg item does not fit → **160**.
+- **Fractional greedy:** 60 + 100 + (20/30)·120 = **240** (optimal for the fractional version).
+- **0/1 DP:** best is items 2 + 3 = 100 + 120 = **220** (weight 50). DP finds it, greedy does not.
+
+### Worked example 3: why Fibonacci is DP and binary search is pure D&C (GfG)
+```
+            fib(5)
+          /        \
+      fib(4)       fib(3)        <- fib(3) computed twice
+     /     \       /    \
+  fib(3) fib(2) fib(2) fib(1)    <- fib(2) computed three times
+```
+- Same nodes repeat → **overlapping** → store them → time drops from **O(2ⁿ)** to **O(n)**.
+- Binary search: each half is a new, different range; nothing repeats → **no overlap** → plain D&C. GfG: "decision trees without overlapping nodes indicate pure divide-and-conquer."
+
+### Code: same problem in three styles (GfG pseudocode, written in C)
+```c
+/* 1. Plain D&C recursion: O(2^n), recomputes sub-problems */
+int fib(int n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }
+
+/* 2. DP top-down (memoization): O(n) */
+int mem[100];                         /* fill with -1 before use */
+int memFib(int n) {
+    if (mem[n] == -1)
+        mem[n] = (n < 2) ? n : memFib(n - 2) + memFib(n - 1);
+    return mem[n];
+}
+
+/* 3. DP bottom-up (tabulation): O(n) */
+int tabFib(int n) {
+    int t[100]; t[0] = 0; t[1] = 1;
+    for (int i = 2; i <= n; i++) t[i] = t[i - 2] + t[i - 1];
+    return t[n];
+}
+/* fib(10) = memFib(10) = tabFib(10) = 55 */
+```
+
+### Steps of each paradigm
+- **Greedy:** (1) sort / order candidates by a rule, (2) pick the best feasible one, (3) never undo, (4) repeat until done.
+- **D&C:** (1) **Divide** into sub-problems, (2) **Conquer** each recursively, (3) **Combine**.
+- **DP:** (1) define the state, (2) write the recurrence, (3) set base cases, (4) fill the table (or memoise), (5) read the answer (and trace back for the choices).
 
 ### Difference in one line each (for the Bangla "Greedy Method ও Dynamic Algorithm" question)
 - Greedy: local best, fast, may be wrong. DP: all possibilities via stored sub-answers, always correct, slower.
@@ -3493,6 +3847,14 @@ Choose the matrix for dense graphs and edge queries. Choose the list for sparse 
 
 ### Question: "Both D&C and DP solve by breaking into smaller instances. What is the difference?"
 Answer: D&C solves each sub-problem separately and does not remember answers. If sub-problems repeat it wastes time. DP remembers each sub-problem answer in a table, so it works when sub-problems overlap.
+
+| Aspect (GfG) | Divide-and-Conquer | Dynamic Programming |
+|---|---|---|
+| Approach | Top-down (typically) | Bottom-up or top-down with caching |
+| Sub-problems | Independent | Overlapping |
+| Extra optimisation | None needed | Memoization / tabulation |
+| Decision structure | Tree | Graph (shared nodes) |
+| Example | Binary search, merge sort | Fibonacci, edit distance ("kitten" → "sitting" = 3) |
 
 ```mermaid
 flowchart TD
@@ -3504,7 +3866,35 @@ flowchart TD
 ```
 A rough guide to choosing a paradigm.
 
-*Source (GfG): comparison-among-greedy-divide-and-conquer-and-dynamic-programming-algorithm, greedy-approach-vs-dynamic-programming (search summary) — https://www.geeksforgeeks.org/dsa/comparison-among-greedy-divide-and-conquer-and-dynamic-programming-algorithm/. The decision flowchart and the one-line answers are (not from GfG).*
+### Advantages and disadvantages
+| Paradigm | Advantages | Disadvantages |
+|---|---|---|
+| Greedy | Simple, fast, little memory | Often not optimal; must prove correctness |
+| D&C | Natural recursion, parallel-friendly, good O(n log n) | Recursion overhead; repeated work if sub-problems overlap |
+| DP | Always optimal, removes repeated work | Needs memory for the table; harder to design |
+
+### Common exam traps & quick MCQ facts
+- Overlapping sub-problems → **DP**; independent → **D&C**.
+- DP needs **optimal substructure + overlapping sub-problems**.
+- Greedy needs **greedy-choice property + optimal substructure**.
+- Principle of optimality → **Bellman**, basis of **DP**.
+- Greedy **never reconsiders** a choice.
+- Fractional knapsack → **greedy**; 0/1 knapsack → **DP**.
+- Huffman, Prim, Kruskal, Dijkstra → **greedy**.
+- Merge sort, quick sort, binary search, Strassen → **D&C**.
+- Floyd–Warshall, Bellman-Ford, LCS, matrix-chain → **DP**.
+- Memoization = **top-down**; tabulation = **bottom-up**.
+- Fibonacci: naive **O(2ⁿ)** → DP **O(n)**.
+- Fastest of the three in general → **greedy**; always optimal → **DP**.
+
+### How to answer the previous questions
+- **"State the principle of optimality. How does it distinguish DP from greedy?"** → state Bellman's principle; DP checks all choices using stored optimal sub-answers, greedy commits to one local choice; give the coin {1,3,4} example (greedy 3 coins, DP 2).
+- **"Difference between Greedy method and Dynamic algorithm" (Bangla)** → Greedy vs DP table + one example each (fractional knapsack / 0/1 knapsack).
+- **"Difference between Divide and Conquer and DP"** → D&C vs DP table: independent vs overlapping, no memory vs table, binary search vs Fibonacci.
+- **"How does DP relate with D&C?"** → DP is D&C + storing answers; applicable only with overlapping sub-problems and optimal substructure; show the fib(5) tree.
+- **"Both solve by breaking into smaller instances — what is the difference?" (BUET)** → same as above; mention top-down vs bottom-up, time O(2ⁿ) → O(n) for Fibonacci.
+
+*Source (GfG): comparison-among-greedy-divide-and-conquer-and-dynamic-programming-algorithm, greedy-approach-vs-dynamic-programming, dynamic-programming-vs-divide-and-conquer — https://www.geeksforgeeks.org/dsa/comparison-among-greedy-divide-and-conquer-and-dynamic-programming-algorithm/, https://www.geeksforgeeks.org/dsa/greedy-approach-vs-dynamic-programming/, https://www.geeksforgeeks.org/dsa/dynamic-programming-vs-divide-and-conquer/. The decision flowchart, the one-line answers, the coin-change example, the analogies, the "Bellman" name and the step lists are (not from GfG).*
 
 **Previous Written questions:**
 - **State the Principle of Optimality in Dynamic Programming. How does it distinguish Dynamic Programming from Greedy Algorithms?** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1420 (ET: E-Zone)]*
@@ -3515,18 +3905,29 @@ A rough guide to choosing a paradigm.
 
 ## Topological Sort & Cycle Detection (2, 2)
 
-### Topological sort
-- **Definition:** a linear order of the vertices of a **directed acyclic graph (DAG)** such that for **every edge `u → v`, `u` comes before `v`**.
+### Topological sort — simple idea first
+- Think of getting dressed: **socks before shoes**, **shirt before tie**. You need an order of tasks that respects every "before" rule. That order is a **topological order** (analogy not from GfG).
+- **Definition (GfG):** a linear order of the vertices of a **directed acyclic graph (DAG)** such that for **every edge `u → v`, `u` comes before `v`**.
 - **Only for DAGs.** It cannot be applied to:
-  - a graph with a **cycle** (the order is impossible, e.g. u→v→w→u), or
+  - a graph with a **cycle** (the order is impossible, e.g. u→v→w→u — each must come before the other), or
   - an **undirected** graph (each edge is both u→v and v→u).
-- The order is **not unique**. Many valid orders can exist.
+- The order is **not unique**. Many valid orders can exist (GfG lists this as the main "disadvantage").
 - Exam answer for "In which graph can topological sort be applied?" → **Directed Acyclic Graph (DAG)**.
+- Every DAG has **at least one** vertex with in-degree 0 (a source) and at least one with out-degree 0 (a sink) (not from GfG).
+
+### Key words
+| Term | Meaning |
+|---|---|
+| In-degree | Number of edges coming **into** a vertex |
+| Out-degree | Number of edges going **out** |
+| Source | In-degree 0 — can come first |
+| DAG | Directed graph with **no directed cycle** |
+| Back edge | DFS edge to a vertex still on the current DFS path → means a **cycle** |
 
 ### Method 1: DFS-based
-1. Run DFS.
+1. Run DFS from every unvisited vertex.
 2. When a vertex has **finished** all its neighbours, push it on a stack.
-3. Pop the stack. That order is the topological order.
+3. Pop the stack. That order is the topological order (GfG: "reversing the stack yields the topological order").
 
 ### Method 2: Kahn's algorithm (BFS-based, uses in-degree)
 1. Compute the **in-degree** (number of incoming edges) of every vertex.
@@ -3536,20 +3937,77 @@ A rough guide to choosing a paradigm.
 - **Example (GfG):** edges 0→1, 1→2, 3→2, 3→4. In-degree 0: vertices 0 and 3. One valid order: **0, 3, 1, 4, 2**.
 - Time **O(V + E)**, space O(V).
 
-### Uses
-Task scheduling, course prerequisites, build systems and dependency resolution, deadlock detection.
+### Worked example (the exam data): edges 5→2, 5→0, 4→0, 4→1, 2→3, 3→1
+Adjacency list: `5: 2, 0` · `4: 0, 1` · `2: 3` · `3: 1` · `0: –` · `1: –`.
+
+**DFS method** (start from vertex 0, then 1, 2, … in order):
+| DFS call | What happens | Stack (bottom → top) |
+|---|---|---|
+| dfs(0) | no neighbours, finish 0 | 0 |
+| dfs(1) | no neighbours, finish 1 | 0 1 |
+| dfs(2) | go to 3 → 3 goes to 1 (visited) → finish 3, then finish 2 | 0 1 3 2 |
+| dfs(3) | already visited | – |
+| dfs(4) | 0, 1 visited → finish 4 | 0 1 3 2 4 |
+| dfs(5) | 2, 0 visited → finish 5 | 0 1 3 2 4 5 |
+- Pop from top → **5 4 2 3 1 0** (exactly the expected output).
+
+**Kahn's method** (my trace): in-degrees 0:2, 1:2, 2:1, 3:1, 4:0, 5:0.
+| Step | Queue | Removed | In-degree changes | Result |
+|---|---|---|---|---|
+| 1 | 4, 5 | 4 | 0→1, 1→1 | 4 |
+| 2 | 5 | 5 | 2→0 (enqueue), 0→0 (enqueue) | 4 5 |
+| 3 | 2, 0 | 2 | 3→0 (enqueue) | 4 5 2 |
+| 4 | 0, 3 | 0 | – | 4 5 2 0 |
+| 5 | 3 | 3 | 1→0 (enqueue) | 4 5 2 0 3 |
+| 6 | 1 | 1 | – | 4 5 2 0 3 1 |
+- **4 5 2 0 3 1** is also correct. Two methods, two valid answers.
+
+### C++ program for the exam question (DFS method)
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+void dfs(int u, vector<vector<int>>& adj, vector<bool>& vis, stack<int>& st) {
+    vis[u] = true;
+    for (int v : adj[u])
+        if (!vis[v]) dfs(v, adj, vis, st);
+    st.push(u);                      // push only after all neighbours finish
+}
+
+int main() {
+    int V = 6;
+    vector<vector<int>> adj(V);
+    int edges[6][2] = {{5,2},{5,0},{4,0},{4,1},{2,3},{3,1}};
+    for (auto& e : edges) adj[e[0]].push_back(e[1]);
+
+    vector<bool> vis(V, false);
+    stack<int> st;
+    for (int i = 0; i < V; i++)
+        if (!vis[i]) dfs(i, adj, vis, st);
+
+    while (!st.empty()) { cout << st.top() << " "; st.pop(); }
+    return 0;                        // Output: 5 4 2 3 1 0
+}
+```
+- Line by line: build the list → DFS each unvisited vertex → a vertex is pushed **after** its children → popping reverses the finish order.
+
+### Uses (GfG)
+Course prerequisites, project task scheduling, build systems / Makefiles and dependency resolution, deadlock detection in OS, cycle detection in directed graphs. Also: spreadsheet formula evaluation, compiler instruction scheduling (not from GfG).
 
 ### Cycle detection in a directed graph
-**Method A: DFS with recursion stack**
+**Method A: DFS with recursion stack (GfG)**
 1. Keep `visited[]` (ever visited) and `recStack[]` (on the current DFS path).
 2. Mark node visited and put it in `recStack`.
 3. For each neighbour: if it is in `recStack` → **cycle found** (a back edge). If not visited, recurse.
 4. After all neighbours, remove the node from `recStack`.
 - Why two arrays: a node may be visited in an earlier branch but is **not on the current path**, and that alone is not a cycle.
 - Time **O(V + E)**, space O(V).
+- GfG examples: V = 4, edges 0→1, 1→2, 2→0, 2→3 → **true** (cycle 0→1→2→0). Edges 0→1, 0→2, 1→2, 2→3 → **false**.
 
 **Method B: Kahn's algorithm**
+- GfG: "A directed graph has a topological ordering only if it is acyclic."
 - Run Kahn's. If the number of processed vertices is **less than V**, the leftover vertices lie in a cycle. If equal to V, there is **no cycle**.
+- GfG walkthrough (edges 0→1, 0→2, 1→2, 2→3): in-degrees [0, 1, 2, 1]; process 0, 1, 2, 3 → count 4 = V → no cycle.
 
 ### Algorithm to detect a cycle in a directed graph (write this in the exam)
 ```
@@ -3567,14 +4025,43 @@ dfs(u)
   recStack[u] = false
   return false
 ```
+**Trace on 0→1, 1→2, 2→0, 2→3:** dfs(0) → recStack {0} → dfs(1) → {0,1} → dfs(2) → {0,1,2} → neighbour 0 is in recStack → **cycle**.
 
 ### Cycle detection in an undirected graph
-Which techniques **can** detect a cycle in an undirected graph? **BFS, DFS, and Disjoint Set (Union-Find)** (Kruskal uses union-find for the same). **Floyd–Warshall cannot** (it finds all-pairs shortest paths). This is the answer to the MCQ. In DFS, a cycle exists if you meet an already visited vertex that is **not the parent** (not from GfG page I read).
+Which techniques **can** detect a cycle in an undirected graph? **BFS, DFS, and Disjoint Set (Union-Find)** (Kruskal uses union-find for the same). **Floyd–Warshall cannot** (it finds all-pairs shortest paths). This is the answer to the MCQ.
+- **DFS rule (GfG):** keep the **parent**. "If a visited neighbor exists that isn't the parent, a cycle is detected." The parent check is needed because every undirected edge u–v is also v–u.
+- **BFS rule (GfG):** store (node, parent) in the queue; a visited neighbour that is not the parent → cycle.
+- **Union-Find:** for each edge (u, v): if find(u) == find(v) → cycle; else union them.
+- GfG example: adj `[[1,2],[0,2],[0,1,3],[2]]` → **true** (0→2→1→0); adj `[[1],[0,2],[1,3],[2]]` (a path) → **false**.
+- Quick check (not from GfG): a connected undirected graph with **E ≥ V** has a cycle (a tree has exactly V − 1 edges).
+
+```python
+# undirected cycle by DFS (GfG)
+def dfs(v, adj, visited, parent):
+    visited[v] = True
+    for nb in adj[v]:
+        if not visited[nb]:
+            if dfs(nb, adj, visited, v):
+                return True
+        elif nb != parent:          # visited and not the edge we came by
+            return True
+    return False
+```
 
 ### Directed vs undirected
 | | Directed | Undirected |
 |---|---|---|
 | Test | Back edge to a vertex on the DFS stack, or Kahn count < V | Visited neighbour that is not the parent, or union-find sees both ends in one set |
+| Extra array | `recStack[]` | `parent` |
+| Union-Find works? | No | **Yes** |
+| Time | O(V + E) | O(V + E) |
+
+### DFS vs Kahn (GfG comparison)
+| Aspect | DFS approach | Kahn (topological sort) |
+|---|---|---|
+| Time / space | O(V + E) / O(V) | O(V + E) / O(V) |
+| Method | Recursion + stack tracking | Queue-based BFS with in-degrees |
+| Best for | General cycle detection | When you also need the order |
 
 ```mermaid
 flowchart TD
@@ -3587,7 +4074,25 @@ flowchart TD
 ```
 Kahn's algorithm repeatedly removes vertices that have no remaining dependencies.
 
-*Source (GfG): topological-sorting, detect-cycle-in-a-graph, detect-cycle-in-directed-graph-using-topological-sort (search summary) — https://www.geeksforgeeks.org/dsa/topological-sorting/. The undirected-cycle rule and the pseudocode are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Topological sort works only on a **DAG**.
+- Topological order is **not unique**.
+- Time of topological sort / cycle detection = **O(V + E)**.
+- Kahn's algorithm uses **in-degree** and a **queue** (BFS); DFS method uses a **stack**.
+- If Kahn processes fewer than V vertices → graph has a **cycle**.
+- Directed cycle = **back edge** (to a node in recStack).
+- Undirected cycle detection → BFS, DFS, **Union-Find**; **not Floyd–Warshall**.
+- Undirected DFS needs the **parent** check.
+- First vertex of any topological order has **in-degree 0**.
+- Used in **course scheduling, Makefiles, deadlock detection**.
+
+### How to answer the previous questions
+- **"In which graph can we apply topological sort?"** → **Directed Acyclic Graph (DAG)**.
+- **"Which technique cannot detect cycles in an undirected unweighted graph?"** → **Floyd–Warshall** (BFS, DFS and union-find can).
+- **"Write an algorithm to detect a cycle in a directed graph"** → the recStack pseudocode + the 0→1→2→0 trace + O(V + E); optionally mention Kahn's count < V method.
+- **"Write a C/C++ program for topological sort; input 5 2, 5 0, 4 0, 4 1, 2 3, 3 1, output 5 4 2 3 1 0"** → the DFS + stack C++ program above with the DFS trace table showing why the output is 5 4 2 3 1 0.
+
+*Source (GfG): topological-sorting, detect-cycle-in-a-graph, detect-cycle-undirected-graph, detect-cycle-in-directed-graph-using-topological-sort — https://www.geeksforgeeks.org/dsa/topological-sorting/, https://www.geeksforgeeks.org/dsa/detect-cycle-in-a-graph/, https://www.geeksforgeeks.org/dsa/detect-cycle-undirected-graph/. The pseudocode, the exam-data traces, the dressing analogy, the E ≥ V check and the C++ program layout are (not from GfG).*
 
 **Previous MCQ questions:**
 - **In which of the following graphs can we apply topological sort?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 46 (ET: N/A)]*
@@ -3600,41 +4105,146 @@ Kahn's algorithm repeatedly removes vertices that have no remaining dependencies
 ## Huffman Coding (Data Compression) (2, 1)
 
 ### What is Huffman coding?
-A **lossless data compression** method. It gives **shorter binary codes to frequent characters** and **longer codes to rare characters**. It is a **greedy** algorithm. The MCQ answer for "popular data compression technique" is **Huffman coding** (not checksum, alpha-beta or red-black tree).
+- A **lossless data compression** method (the original data comes back exactly). It gives **shorter binary codes to frequent characters** and **longer codes to rare characters** — **variable-length codes**.
+- GfG: "The greedy idea is to assign the **least length code to the most frequent character**." So it is a **greedy** algorithm.
+- Invented by **David Huffman (1952)** (not from GfG).
+- Analogy (not from GfG): in **Morse code** the common letter E is a single dot, while the rare letter Q is long. Huffman does the same, but in an optimal way.
+- The MCQ answer for "popular data compression technique" is **Huffman coding** (not checksum, alpha-beta or red-black tree).
+
+### Fixed-length vs variable-length codes
+| Point | Fixed-length (ASCII / 3-bit) | Variable-length (Huffman) |
+|---|---|---|
+| Bits per char | Same for every char (8 in ASCII; ⌈log₂ k⌉ minimum for k symbols) | Depends on frequency |
+| Decoding | Cut every 8 (or k) bits | Walk the tree bit by bit |
+| Size | Larger when frequencies are uneven | Smaller (optimal prefix code) |
+| Needs a table/tree? | No | **Yes** (must be sent / stored) |
 
 ### Prefix code
-No code is a **prefix** of another code. So the bit stream can be decoded **without ambiguity**. (With codes {0, 1, 00, 01}, the string "0001" could mean many things.)
+- GfG: "the code assigned to one character is **not the prefix** of code assigned to any other character." So the bit stream can be decoded **without ambiguity**.
+- GfG counter-example: codes a = 00, b = 01, c = 0, d = 1. The stream **0001** could mean "cccd", "ccb", "acd" or "ab" — ambiguous.
+- In a Huffman tree **every character is a leaf**, so no code is on the path to another code → prefix property holds automatically.
 
-### Algorithm
-1. Make a **leaf node** for every character with its frequency. Put them in a **min-heap** (priority queue).
+### Algorithm (two parts, GfG)
+**Part 1 — build the Huffman tree (bottom-up, uses a min-heap / priority queue):**
+1. Make a **leaf node** for every character with its frequency. Put them in a **min-heap**.
 2. Remove the **two nodes with the smallest frequency**.
-3. Make a new **internal node** whose frequency = the **sum**. The two removed nodes become its children.
+3. Make a new **internal node** whose frequency = the **sum**. First removed = **left** child, second = **right** child.
 4. Insert the new node back into the heap.
 5. Repeat 2–4 until **one node** remains (the root).
-6. **Assign codes:** walk from the root, **0 for left**, **1 for right**. The path to a leaf is its code.
 
-### Worked example (GfG)
+**Part 2 — assign codes:**
+6. Walk from the root, writing **0 for left**, **1 for right**. The path to a leaf is its code.
+- n characters → exactly **n − 1 merges** (internal nodes) (not from GfG).
+
+### Worked example 1 (GfG)
 Characters a, b, c, d, e, f with frequencies 5, 9, 12, 13, 16, 45.
-- a5 + b9 = 14 → c12 + d13 = 25 → 14 + e16 = 30 → 25 + 30 = 55 → f45 + 55 = 100 (root).
+| Step | Two smallest | New node |
+|---|---|---|
+| 1 | a5, b9 | 14 |
+| 2 | c12, d13 | 25 |
+| 3 | 14, e16 | 30 |
+| 4 | 25, 30 | 55 |
+| 5 | f45, 55 | 100 (root) |
 - Codes: **f = 0, c = 100, d = 101, a = 1100, b = 1101, e = 111**.
+- Total bits (my working) = 45·1 + 12·3 + 13·3 + 5·4 + 9·4 + 16·3 = 45 + 36 + 39 + 20 + 36 + 48 = **224 bits**. A fixed 3-bit code needs 100 × 3 = **300 bits**. Saving ≈ 25%.
 
-### Worked example: word "CONNECTION"
+```
+                (100)
+               0/    \1
+             f45     (55)
+                    0/    \1
+                 (25)      (30)
+                 0/ \1     0/  \1
+               c12  d13  (14)   e16
+                         0/ \1
+                        a5   b9
+```
+
+### Worked example 2: word "CONNECTION"
 - Letter counts: C = 2, O = 2, N = 3, E = 1, T = 1, I = 1 (10 letters).
 - Merge: E1 + T1 = **2**. I1 + C2 = **3**. O2 + (ET)2 = **4**. N3 + (IC)3 = **6**. 4 + 6 = **10** (root).
 - Codes (0 = left, 1 = right): **O = 00, E = 010, T = 011, N = 10, I = 110, C = 111**.
-- Encoded length = N 3×2 + O 2×2 + E 1×3 + T 1×3 + I 1×3 + C 2×3 = **25 bits**. Fixed 8-bit ASCII needs 10 × 8 = **80 bits**.
+- Encoded length = N 3×2 + O 2×2 + E 1×3 + T 1×3 + I 1×3 + C 2×3 = **25 bits**. Fixed 8-bit ASCII needs 10 × 8 = **80 bits**; a fixed 3-bit code (6 symbols) needs 30 bits.
+- Average code length = 25 / 10 = **2.5 bits per letter**.
 - If ties are broken differently the codes change but the **total (25 bits)** stays the same. (My working, not from GfG.)
 
+```
+                 (10)
+               0/    \1
+            (4)        (6)
+          0/  \1      0/  \1
+        O2    (2)    N3    (3)
+             0/ \1        0/ \1
+            E1   T1      I1   C2
+```
+
+### Encoding and decoding (my example)
+- Encode "ONE" with the CONNECTION codes: O = 00, N = 10, E = 010 → **0010010**.
+- Decode **0010010**: read 0, 0 → leaf O; read 1, 0 → leaf N; read 0, 1, 0 → leaf E → "ONE". Every time you hit a leaf, output it and restart at the root.
+
+### Worked example 3: compute the saving (exam style, my example)
+A 100-character file has A = 50, B = 20, C = 15, D = 15.
+- Merge C15 + D15 = 30; B20 + 30 = 50; A50 + 50 = 100.
+- Codes: A = 0, B = 10, C = 110, D = 111.
+- Bits = 50·1 + 20·2 + 15·3 + 15·3 = 50 + 40 + 45 + 45 = **180 bits**. Fixed 2-bit code = 200 bits; ASCII = 800 bits.
+
+### Code (C++, from GfG — shortened)
+```cpp
+struct Node {
+    int data, index;  Node *left, *right;
+    Node(int d, int i) : data(d), index(i), left(nullptr), right(nullptr) {}
+    Node(Node* l, Node* r) : data(l->data + r->data),
+        index(min(l->index, r->index)), left(l), right(r) {}
+};
+struct Compare {                       // min-heap by frequency, tie by index
+    bool operator()(Node* a, Node* b) {
+        if (a->data != b->data) return a->data > b->data;
+        return a->index > b->index;
+    }
+};
+void preOrder(Node* root, vector<string>& ans, string curr) {
+    if (!root) return;
+    if (!root->left && !root->right) {        // leaf -> store its code
+        ans.push_back(curr == "" ? "0" : curr);
+        return;
+    }
+    preOrder(root->left,  ans, curr + '0');   // left edge = 0
+    preOrder(root->right, ans, curr + '1');   // right edge = 1
+}
+vector<string> huffmanCodes(string& s, vector<int> freq) {
+    priority_queue<Node*, vector<Node*>, Compare> pq;
+    for (int i = 0; i < (int)s.length(); i++) pq.push(new Node(freq[i], i));
+    while (pq.size() >= 2) {                  // merge two smallest
+        Node* l = pq.top(); pq.pop();
+        Node* r = pq.top(); pq.pop();
+        pq.push(new Node(l, r));
+    }
+    vector<string> ans;
+    preOrder(pq.top(), ans, "");
+    return ans;
+}
+```
+- Note: with only **one** distinct character the code is "0" (GfG special case).
+
 ### Complexity
-- **Time O(n log n)** (n = number of distinct characters, heap operations). Space O(n).
+- **Time O(n log n)** (n = number of distinct characters; n − 1 merges, each heap operation O(log n)). Space O(n).
+- If the frequencies are already **sorted**, a two-queue method builds the tree in **O(n)** (not from GfG).
 - MCQ answer: "time complexity of Huffman coding" → **O(n log n)**.
 
-### Uses
-Fax and text, **ZIP / GZIP / PKZIP**, image and audio (**JPEG, PNG, MP3**) codecs.
+### Uses (GfG)
+Fax and text transmission, **ZIP / GZIP / PKZIP**, multimedia codecs (**JPEG, PNG, MP3**), any data with a series of frequently occurring characters.
 
 ### Good and bad
-- Good: optimal prefix code, simple, big saving when frequencies are uneven.
-- Bad: needs frequency count first, header/tree must be sent, gives no gain when all frequencies are equal.
+- Good: optimal prefix code, lossless, simple, big saving when frequencies are uneven.
+- Bad: needs frequency count first (two passes), header/tree must be sent, gives no gain when all frequencies are equal, one flipped bit can garble the rest of the stream (not from GfG).
+
+### Huffman vs other compression ideas (not from GfG)
+| Method | Type | Idea |
+|---|---|---|
+| **Huffman** | Lossless | Variable-length prefix codes by frequency |
+| Run-length encoding (RLE) | Lossless | AAAAB → 4A1B |
+| LZW / LZ77 | Lossless | Dictionary of repeated strings (ZIP, GIF) |
+| JPEG (DCT) | Lossy | Throws away detail the eye misses, then Huffman-codes the rest |
 
 ```mermaid
 flowchart TD
@@ -3647,7 +4257,25 @@ flowchart TD
 ```
 The two rarest symbols are merged again and again. Rare symbols end up deep, so they get long codes.
 
-*Source (GfG): huffman-coding-greedy-algo-3 — https://www.geeksforgeeks.org/dsa/huffman-coding-greedy-algo-3/. The CONNECTION worked example is my working (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Huffman coding is **lossless** and **greedy**.
+- Data structure used → **min-heap (priority queue)**.
+- Time complexity → **O(n log n)**; space O(n).
+- Most frequent character → **shortest** code; least frequent → longest.
+- Codes are **prefix-free**; every character is a **leaf**.
+- n characters → **n − 1** internal nodes; tree is a **full binary tree**.
+- Left edge 0, right edge 1 (convention; swapping gives equally good codes).
+- Tie-breaking can change codes but **not the total bit count**.
+- Huffman is used inside **ZIP, GZIP, JPEG, MP3, PNG**.
+- Equal frequencies → no gain over a fixed-length code.
+
+### How to answer the previous questions
+- **"Which technique is popular for data compression?"** → **Huffman coding**.
+- **"Time complexity of Huffman coding?"** → **O(n log n)** (n distinct characters; heap operations).
+- **"Huffman encoding, draw the Huffman tree for CONNECTION" (BUET)** → frequency table → merge steps → draw the tree (Worked example 2) → code table → total 25 bits vs 80 bits ASCII; mention prefix property.
+- **Any "find codes / total bits / saving" question** → same steps as Worked examples 1 and 3: merge two smallest repeatedly, read codes, multiply frequency × code length, compare with fixed-length.
+
+*Source (GfG): huffman-coding-greedy-algo-3 — https://www.geeksforgeeks.org/dsa/huffman-coding-greedy-algo-3/. The CONNECTION worked example, total-bit calculations, the A/B/C/D example, the encode/decode example, the ASCII trees, the comparison tables and the O(n) two-queue note are my working (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the following techniques is popular for Data Compression?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 156 (ET: DU)]*
@@ -3659,7 +4287,29 @@ The two rarest symbols are merged again and again. Rare symbols end up deep, so 
 ## Recurrence Relations (Substitution & Recursion Tree) (0, 2)
 
 ### What is a recurrence?
-A recurrence relation defines a value in terms of **smaller values**. In algorithms it gives the running time of a **recursive** algorithm: `T(n) = (calls on smaller inputs) + (extra work)`.
+- GfG: a recurrence relation is "a mathematical expression that defines a sequence in terms of its **previous terms**". General form: **aₙ = f(aₙ₋₁, aₙ₋₂, …, aₙ₋ₖ)**.
+- In algorithms it gives the running time of a **recursive** algorithm: `T(n) = (calls on smaller inputs) + (extra work)`.
+- Analogy (not from GfG): "the cost to climb n stairs = cost to climb n − 1 stairs + one more step". You describe the big job using a smaller copy of itself.
+- Why it matters (GfG): time complexity analysis, analysing recursive and divide-and-conquer algorithms, and defining DP state transitions.
+- A recurrence always needs a **base case** (e.g. T(1) = 1), otherwise it never stops.
+
+### How to write the recurrence from code (step by step)
+1. Let T(n) = time for input size n.
+2. For each recursive call, add T(size of that call).
+3. Add the cost of the non-recursive work (loops, merge, compare).
+4. Write the base case.
+
+GfG example code:
+```cpp
+void fun(int n) {
+    if (n <= 1) return;          // base case: T(1) = c
+    fun(n / 2);                  // T(n/2)
+    fun(n / 2);                  // T(n/2)
+    for (int i = 0; i < n; i++)  // n units of work
+        cout << "GFG ";
+}
+// T(n) = 2T(n/2) + O(n)  -> O(n log n)
+```
 
 ### Where the merge sort recurrence comes from
 `T(n) = 2T(n/2) + n`
@@ -3667,39 +4317,106 @@ A recurrence relation defines a value in terms of **smaller values**. In algorit
 - `n`: the cost to **merge** two sorted halves (linear).
 - Base: `T(1) = Θ(1)`.
 
+### Where the binary search recurrence comes from
+```c
+int bs(int a[], int lo, int hi, int x) {
+    if (lo > hi) return -1;              /* base case: O(1)              */
+    int mid = (lo + hi) / 2;             /* O(1) work                    */
+    if (a[mid] == x) return mid;
+    if (a[mid] < x) return bs(a, mid + 1, hi, x);  /* ONE call on n/2 */
+    return bs(a, lo, mid - 1, x);
+}
+```
+- Only **one** half is searched, plus constant work → **T(n) = T(n/2) + 1**, T(1) = 1.
+
 ### Common recurrences
 | Algorithm | Recurrence | Solution |
 |---|---|---|
 | Merge sort | T(n) = 2T(n/2) + n | Θ(n log n) |
 | **Binary search** | T(n) = T(n/2) + 1 | Θ(log n) |
-| Linear recursion | T(n) = T(n−1) + n | O(n²) |
-| Fibonacci (plain) | F(n) = F(n−1) + F(n−2) | Exponential |
-| Tower of Hanoi | H(n) = 2H(n−1) + 1 | O(2ⁿ) |
+| Linear search (recursive) / factorial | T(n) = T(n−1) + 1 | O(n) |
+| Linear recursion (GfG) | T(n) = T(n−1) + n | O(n²) |
+| Fibonacci (plain) | F(n) = F(n−1) + F(n−2) | Exponential, about O(2ⁿ) |
+| Tower of Hanoi | H(n) = 2H(n−1) + 1 | 2ⁿ − 1 = O(2ⁿ) |
 | Quick sort (worst) | T(n) = T(n−1) + n | O(n²) |
+| Quick sort (best) | T(n) = 2T(n/2) + n | O(n log n) |
+| Tree traversal | T(n) = 2T(n/2) + 1 | O(n) |
+| GfG substitution type | T(n) = T(√n) + 1 | Θ(log log n) |
 
-### Method 1: Substitution (expand, then prove)
-Guess the answer and prove it by induction, or expand step by step.
+### Types of recurrences (GfG)
+1. **Linear:** T(n) = T(n−1) + n → solved by substitution → O(n²).
+2. **Divide and conquer:** T(n) = 2T(n/2) + cn → solved by master method.
+3. **Substitution recurrences:** T(n) = T(√n) + 1 → put n = 2ᵐ → Θ(log log n).
+4. **Homogeneous:** right side has no extra term, e.g. aₙ = 2aₙ₋₁ − aₙ₋₂.
+5. **Non-homogeneous:** has an extra g(n), e.g. aₙ = 2aₙ₋₁ − aₙ₋₂ + 3ⁿ.
 
-**Binary search:** `T(n) = T(n/2) + 1`
+### Method 1: Substitution (expand / iterate, then prove)
+GfG: make an educated guess, prove it by **mathematical induction**. In exams we often **expand step by step** (also called the iteration or back-substitution method) to find the guess.
+
+**Example A — Binary search:** `T(n) = T(n/2) + 1`
 - `T(n) = T(n/4) + 2 = T(n/8) + 3 = … = T(n/2^k) + k`.
 - Stop when `n/2^k = 1` → `k = log₂ n`. So `T(n) = T(1) + log₂ n = O(log n)`.
+- Check with n = 16: T(16) = T(8)+1 = T(4)+2 = T(2)+3 = T(1)+4 = 1 + 4 = 5 = log₂16 + 1 ✓.
 
-**The given problem:** `T(n) = 3T(n−1) + 2`, `T(1) = 1`.
+**Example B — the given problem:** `T(n) = 3T(n−1) + 2`, `T(1) = 1`.
 - Add 1 to both sides: `T(n) + 1 = 3T(n−1) + 3 = 3(T(n−1) + 1)`.
 - Let `U(n) = T(n) + 1`. Then `U(n) = 3U(n−1)` and `U(1) = 2`.
 - So `U(n) = 2 · 3^(n−1)`, hence **`T(n) = 2·3^(n−1) − 1`**, which is **Θ(3ⁿ)** (exponential).
-- Check: T(2) = 3·1 + 2 = 5, and 2·3¹ − 1 = 5 ✓.
+- Check: T(2) = 3·1 + 2 = 5, and 2·3¹ − 1 = 5 ✓. T(3) = 3·5 + 2 = 17 and 2·3² − 1 = 17 ✓.
+- **Same answer by expansion:** T(n) = 3T(n−1) + 2 = 3[3T(n−2) + 2] + 2 = 9T(n−2) + 3·2 + 2 = 27T(n−3) + 9·2 + 3·2 + 2 = … = 3^(n−1)T(1) + 2(1 + 3 + … + 3^(n−2)) = 3^(n−1) + 2·(3^(n−1) − 1)/2 = 2·3^(n−1) − 1 ✓.
 
-### Method 2: Recursion tree
-- Draw the tree of calls. Compute the cost of **each level**. Add all levels.
-- For `T(n) = 2T(n/2) + n`: level 0 costs n; level 1 has 2 nodes of n/2 = n; every level costs n; there are `log₂ n + 1` levels → **n log n**.
+**Example C — T(n) = T(n−1) + n, T(1) = 1:**
+- T(n) = T(n−2) + (n−1) + n = … = T(1) + 2 + 3 + … + n = **n(n+1)/2 = O(n²)**.
+
+**Example D — Tower of Hanoi H(n) = 2H(n−1) + 1, H(1) = 1:**
+- H(n) = 2²H(n−2) + 2 + 1 = … = 2^(n−1)H(1) + 2^(n−2) + … + 1 = **2ⁿ − 1**. H(3) = 7 moves.
+
+**Example E — proving a guess by induction (merge sort):** guess T(n) ≤ c·n log n.
+- Assume true for n/2: T(n/2) ≤ c(n/2)log(n/2).
+- Then T(n) ≤ 2·c(n/2)(log n − 1) + n = c·n log n − cn + n ≤ c·n log n when c ≥ 1 ✓.
+
+**Example F — change of variable (GfG type):** T(n) = T(√n) + 1. Put n = 2ᵐ, S(m) = T(2ᵐ): S(m) = S(m/2) + 1 → S(m) = log m → **T(n) = Θ(log log n)**.
+
+### Method 2: Recursion tree (GfG)
+GfG: "Each node of the tree represents the work done in a single recursive call, and each level represents one stage of the recursion."
+1. Draw the recursion tree.
+2. Calculate the **cost of each level** and count the **number of levels**.
+3. **Add** the cost of all levels.
+
+**Example 1 (equal parts):** `T(n) = 2T(n/2) + cn`
+| Level | Sub-problem sizes | Cost |
+|---|---|---|
+| 0 | n | cn |
+| 1 | n/2, n/2 | cn |
+| 2 | n/4 × 4 | cn |
+| … | … | cn |
+| log n | 1 × n | cn |
+- Height = log n → total = cn · log n = **O(n log n)**.
+
+**Example 2 (unequal parts, GfG):** `T(n) = T(n/4) + T(n/2) + cn²`
+- Level 0: cn². Level 1: c(n/4)² + c(n/2)² = cn²(1/16 + 1/4) = (5/16)cn². Level 2: (5/16)²cn².
+- Total = cn²(1 + 5/16 + (5/16)² + …) — a geometric series with ratio 5/16 < 1, so it converges → **O(n²)**.
+- GfG trick: if branches have unequal depth, assume every branch goes to the deepest level — this may overestimate, but it is a correct **upper bound**.
+
+**Example 3 (my working):** `T(n) = 3T(n/4) + cn²` → level costs cn², (3/16)cn², (3/16)²cn², … → decreasing geometric → **O(n²)**.
 
 ### Method 3: Master theorem (see the "Master Theorem" topic)
-For `T(n) = aT(n/b) + f(n)`.
+For `T(n) = aT(n/b) + f(n)`, a ≥ 1, b > 1 (GfG):
+| Case | Condition (f(n) = n^c) | Answer |
+|---|---|---|
+| 1 | c < log_b a | Θ(n^(log_b a)) |
+| 2 | c = log_b a | Θ(n^c log n) |
+| 3 | c > log_b a | Θ(f(n)) |
+- Merge sort: a = 2, b = 2, c = 1 = log₂2 → case 2 → Θ(n log n). Binary search: a = 1, b = 2, c = 0 = log₂1 → case 2 → Θ(log n).
+- Master theorem **cannot** solve T(n) = 3T(n−1) + 2 (it is not of the form n/b) → use substitution.
 
-### Exam tips
-- Always show: recurrence → expansion or tree → closed form → big-O.
-- Write the base case.
+### Which method to use?
+| Recurrence shape | Best method |
+|---|---|
+| T(n−1) style (subtract) | Substitution / iteration |
+| aT(n/b) + n^c | Master theorem (fastest) |
+| Unequal splits, or to "see" the cost | Recursion tree |
+| Need a formal proof | Substitution with induction |
 
 ```mermaid
 flowchart TD
@@ -3712,7 +4429,29 @@ flowchart TD
 ```
 Each level of the recursion tree costs n. There are log n levels.
 
-*Source (GfG): recurrence-relations-a-complete-guide, substitution-method-to-solve-recurrence-relations and recursion-tree-method pages (search summaries) — https://www.geeksforgeeks.org/dsa/recurrence-relations-a-complete-guide/. The full solution of T(n)=3T(n−1)+2 and the binary-search expansion are my working (not from GfG).*
+### Exam tips
+- Always show: recurrence → expansion or tree → closed form → big-O.
+- Write the base case.
+- Check your formula with n = 2 or 3.
+
+### Common exam traps & quick MCQ facts
+- Binary search recurrence → **T(n) = T(n/2) + 1 → O(log n)**.
+- Merge sort → **T(n) = 2T(n/2) + n → O(n log n)**.
+- Quick sort worst → **T(n) = T(n−1) + n → O(n²)**.
+- Tower of Hanoi → **2ⁿ − 1** moves.
+- T(n) = T(n−1) + 1 → **O(n)**; T(n) = 2T(n−1) + 1 → **O(2ⁿ)**.
+- T(n) = T(√n) + 1 → **Θ(log log n)**.
+- T(n) = 2T(n/2) + 1 → **O(n)** (tree traversal).
+- Master theorem works only for **aT(n/b) + f(n)**, not for T(n−1) forms.
+- Recursion-tree total = **sum of all level costs**; height for n/2 splits = **log₂ n**.
+- Decreasing geometric level costs → answer is the **root's cost**.
+
+### How to answer the previous questions
+- **"Recurrence equation of binary search and solve it"** → show the recursive code → T(n) = T(n/2) + 1, T(1) = 1 → expand to T(n/2^k) + k → k = log₂ n → **O(log n)**; optionally confirm by master theorem case 2.
+- **"Solve T(n) = 3T(n−1) + 2, T(1) = 1"** → Example B (add 1 trick or expansion) → **T(n) = 2·3^(n−1) − 1 = Θ(3ⁿ)**; verify with T(2) = 5, T(3) = 17.
+- **Any other recurrence** → subtract form → expand (Examples C, D); divide form → master theorem or recursion tree (Examples 1–3).
+
+*Source (GfG): recurrence-relations-a-complete-guide, how-to-solve-time-complexity-recurrence-relations-using-recursion-tree-method — https://www.geeksforgeeks.org/dsa/recurrence-relations-a-complete-guide/, https://www.geeksforgeeks.org/dsa/how-to-solve-time-complexity-recurrence-relations-using-recursion-tree-method/. The full solution of T(n)=3T(n−1)+2, the binary-search expansion and code, Examples C–E, the 3T(n/4)+n² tree, the method-choice table and the analogy are my working (not from GfG).*
 
 **Previous Written questions:**
 - **Recurrence equation of binary search and solve it.** *[Petrobangla Assistant Manager (IT) 16.09.2022 compact it 714 (ET: BUET)]*
