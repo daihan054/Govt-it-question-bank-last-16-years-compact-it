@@ -1716,6 +1716,9 @@ The private field is walled off; the public method is the only door in, and that
 
 Designing a class means deciding what **data** (attributes/fields) an object needs to hold, and what **behaviour** (methods) it needs to offer — the core skill exam questions test by asking students to "write a class for X."
 
+- **Simple idea (GfG):** `Dog` is a class; `Tommy` is an object of that class. The class says "every dog has a name, breed, age and can bark"; Tommy is one real dog with real values.
+- A class is a **user-defined data type** that groups related data and behaviour. It can contain fields, methods, constructors, nested classes and interfaces.
+
 ### Class and Object
 
 ```
@@ -1733,6 +1736,95 @@ class Student {
 Student s1 = new Student();         // s1 is an OBJECT (an instance)
 ```
 Creating an object is called **instantiation**: `new` allocates memory and then calls the class's constructor.
+
+**Class vs Object — comparison table (NTRCA favourite):**
+
+| Point | Class | Object |
+|---|---|---|
+| What it is | Blueprint / template | Instance of the class |
+| Entity type | **Logical** | **Physical** (real) |
+| Memory | No memory for fields when declared | Gets memory (heap) when created |
+| Created by | `class` keyword | `new` keyword (Java/C++ heap) or declaration (C++ stack) |
+| How many | Declared **once** | Many objects from one class |
+| Example | `class Car { }` | `Car c1 = new Car();` |
+| Real-life | House plan | Actual houses |
+
+**Object creation in two steps (GfG):**
+```java
+Dog tuffy;                                       // 1. declaration: reference = null, no object yet
+tuffy = new Dog("Tuffy", "Papillon", 5, "White");// 2. new allocates memory + calls constructor
+```
+- The object lives on the **heap**; the reference variable `tuffy` lives on the **stack**.
+
+**Four ways to create an object in Java (GfG):** (1) `new` keyword, (2) reflection — `Class.forName("Student").getDeclaredConstructor().newInstance()`, (3) `clone()` (class implements `Cloneable`), (4) deserialization (`ObjectInputStream.readObject()`). An **anonymous object** is created without a reference: `new Dog("Tommy").bark();`.
+
+**Class and object in C++:**
+```cpp
+#include <iostream>
+using namespace std;
+class Student {
+private:
+    int id;
+public:
+    void setId(int i) { id = i; }
+    void display() { cout << id; }
+};
+int main() {
+    Student s;          // object on the stack
+    s.setId(101);
+    s.display();        // Output: 101
+    Student *p = new Student();   // object on the heap
+    p->setId(5); p->display();    // Output: 5
+    delete p;
+}
+```
+
+### Structure vs Class
+
+**C++ struct vs class (GfG):**
+
+| Aspect | Class | Structure |
+|---|---|---|
+| Keyword | `class` | `struct` |
+| Default member access | **private** | **public** |
+| Default inheritance | private | public |
+| Main use | OOP — data + behaviour with hiding | Grouping related data |
+| Member functions / constructors | Yes | Yes (C++), **No** in C |
+
+**C structure vs C++/Java class (not from GfG):**
+
+| C `struct` | Class |
+|---|---|
+| Only data members | Data + member functions |
+| No access control | private/protected/public |
+| No inheritance, no polymorphism | Supports inheritance and polymorphism |
+| No constructors/destructors | Has constructors/destructors |
+| Value type, usually on stack | Objects (Java) on heap, reference type |
+
+```cpp
+struct Test { int x; };
+Test t; t.x = 20; cout << t.x;     // 20 - public by default, works
+class T2 { int x; };
+T2 u;   // u.x = 20;  -> ERROR: x is private by default
+```
+
+### Steps in the OOP design process
+
+```
+1. Identify the objects/classes the problem needs
+2. Identify each class's attributes (data)
+3. Identify each class's operations (methods)
+4. Define the relationships between classes (is-a, has-a)
+5. Implement, then test each class in isolation
+```
+**Common activities in OO design (Pubali Bank):**
+1. **Requirement understanding** — read the problem; mark nouns (classes/fields) and verbs (methods).
+2. **Identify classes and objects.**
+3. **Define attributes and operations** of each class.
+4. **Define relationships** — inheritance (is-a), association/aggregation/composition (has-a), dependency.
+5. **Design interfaces** — what is public, what is private (encapsulation).
+6. **Draw models** — UML class diagram, sequence diagram, use-case diagram.
+7. **Refine** — apply design principles (SOLID, low coupling, high cohesion), then implement and test.
 
 ### A worked design example
 
@@ -1752,15 +1844,25 @@ class Circle {
 ```
 - The design process: identify the **nouns** in the problem statement as candidate classes/fields, and the **verbs** as candidate methods — here, "circle," "origin" and "radius" are data, while "translate," "perimeter" and "area" are behaviour.
 
-### Steps in the OOP design process
+**Data and method requirements (answer format):**
 
+| Data (private) | Methods (public) |
+|---|---|
+| `x`, `y` — centre coordinates | `Circle(x, y, r)` — constructor |
+| `radius` | `translate(dx, dy)` — move the centre |
+| | `perimeter()` = 2πr |
+| | `area()` = πr² |
+| | getters: `getX()`, `getY()`, `getRadius()` |
+
+**Data flow of the translation method:**
+```mermaid
+flowchart LR
+    I["Input: dx, dy"] --> T["translate(dx, dy)"]
+    S["Current state: x, y"] --> T
+    T --> N["x = x + dx, y = y + dy"]
+    N --> O["New state stored in object; radius unchanged"]
 ```
-1. Identify the objects/classes the problem needs
-2. Identify each class's attributes (data)
-3. Identify each class's operations (methods)
-4. Define the relationships between classes (is-a, has-a)
-5. Implement, then test each class in isolation
-```
+- Worked numbers: circle at (2, 3), r = 1. `translate(4, -1)` → centre becomes (6, 2). Perimeter = 2 × 3.1416 × 1 = 6.283; area = 3.1416 — translation never changes perimeter or area.
 
 ### Getters, setters and constructors together
 
@@ -1777,17 +1879,133 @@ class Bicycle {
 ```
 - A well-designed class keeps its fields `private` and exposes only the getters/setters/methods that callers genuinely need — resisting the temptation to write a public setter for every field "just in case."
 
+**MountBike that inherits Bicycle (DESCO):**
+```java
+class MountBike extends Bicycle {
+    private int speedcost;
+    MountBike(int speed, int gear, int cost, int speedcost) {
+        super(speed, gear, cost);      // initialise parent part first
+        this.speedcost = speedcost;    // then the extra field
+    }
+}
+```
+
+### More solved class-design programs
+
+**Electricity bill using class and object:**
+```java
+class ElectricBill {
+    private String name; private int units;
+    ElectricBill(String name, int units) { this.name = name; this.units = units; }
+    double calculate() {
+        if (units <= 100) return units * 4.0;
+        if (units <= 200) return 400 + (units - 100) * 5.5;
+        return 400 + 550 + (units - 200) * 6.0;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        ElectricBill b = new ElectricBill("Rahim", 150);
+        System.out.println(b.calculate());   // 400 + 50*5.5 = 675.0
+    }
+}
+```
+
+**Transaction with `totalAmount` (Pubali):**
+```java
+class Transaction {
+    String transactionName, transactionType;  // type: "credit" or "debit"
+    double amount;
+    Transaction(String n, String t, double a) { transactionName = n; transactionType = t; amount = a; }
+}
+class Account {
+    private double balance;
+    Account(double opening) { balance = opening; }
+    double totalAmount(Transaction t) {
+        if (t.transactionType.equalsIgnoreCase("credit")) balance += t.amount;
+        else if (t.transactionType.equalsIgnoreCase("debit") && t.amount <= balance) balance -= t.amount;
+        return balance;
+    }
+}
+// Account a = new Account(1000);
+// a.totalAmount(new Transaction("Salary", "credit", 500));   -> 1500.0
+// a.totalAmount(new Transaction("Rent", "debit", 700));      -> 800.0
+```
+
+**Batsman average (RAKUB):**
+```java
+class Batsman {
+    String name; int runs, innings, notOuts;
+    Batsman(String n, int r, int i, int no) { name = n; runs = r; innings = i; notOuts = no; }
+    double average() {
+        int outs = innings - notOuts;
+        return outs == 0 ? runs : (double) runs / outs;
+    }
+}
+// new Batsman("Tamim", 450, 12, 2).average()  -> 450 / 10 = 45.0
+```
+
+**Overdraft (OD) account, safe for multithreading (Bangladesh Bank):**
+```java
+class ODAccount {
+    private double balance;              // can go negative down to -limit
+    private final double limit;          // approved loan limit, e.g. 100000
+    ODAccount(double limit) { this.limit = limit; }
+    public synchronized void deposit(double amt) {
+        if (amt > 0) balance += amt;
+    }
+    public synchronized boolean withdraw(double amt) {
+        if (amt > 0 && balance - amt >= -limit) {   // stay within loan limit
+            balance -= amt;
+            return true;
+        }
+        return false;                    // would cross the limit
+    }
+    public synchronized double getBalance() { return balance; }
+}
+```
+- `synchronized` makes deposit/withdraw **atomic**: two counters cannot both read the old balance and overdraw together (a race condition). Example: limit 100000, balance 20000 → withdraw 110000 allowed (balance −90000); another withdraw 20000 refused (would be −110000).
+
+### Built-in (inbuilt) classes
+
+Classes already provided by the language library: `Object` (root of all Java classes), `String`, `StringBuilder`, `Math`, `System`, `Integer`/`Double` (wrappers), `Scanner`, `ArrayList`, `HashMap`, `Thread`, `Exception`. `java.lang` classes are imported automatically.
+
 ```mermaid
 flowchart TD
-    P["Problem statement (nouns & verbs)"] --> C[Class - blueprint]
-    C -->|new| O1[Object 1]
-    C -->|new| O2[Object 2]
-    O1 --> D1[Its own data]
-    O2 --> D2[Its own data]
+    P["Problem statement (nouns and verbs)"] --> C["Class - blueprint"]
+    C -->|"new"| O1["Object 1"]
+    C -->|"new"| O2["Object 2"]
+    O1 --> D1["Its own data"]
+    O2 --> D2["Its own data"]
 ```
 The same class blueprint produces many independent objects, each with its own copy of the instance data but sharing the same method definitions.
 
-*Source (GfG): Classes and Objects in Java, Object Class in Java — https://www.geeksforgeeks.org/java/classes-objects-java/, https://www.geeksforgeeks.org/java/object-class-in-java/*
+### Common exam traps & quick MCQ facts
+
+- Class = logical entity, no memory for data; object = physical entity with memory.
+- `new` allocates memory **and** calls the constructor.
+- Every Java class has at least one constructor; if you write none, Java adds a default no-arg one.
+- All Java classes inherit from `java.lang.Object` (methods: `toString()`, `equals()`, `hashCode()`, `getClass()`, `clone()`, `finalize()`, `wait()`, `notify()`).
+- C++ `struct` default access = public; `class` = private.
+- Objects on heap, references on stack (Java).
+- Nouns → classes/attributes; verbs → methods.
+- `this` refers to the current object; used when a parameter has the same name as a field.
+
+### How to answer the previous questions
+
+- **Structure vs class (BCIC):** give both tables + the struct/class C++ snippet.
+- **Class vs object / define with example (NTRCA, BKSP):** comparison table + Java or C++ Student example; "how to create an object" → declaration + `new` + 4 ways.
+- **Complete the Java program / class with constructor, setter, getter (BCC, BPDB):** follow the Bicycle pattern — private fields, constructor with `this`, getter/setter.
+- **Electricity bill using class:** `ElectricBill` program.
+- **totalAmount with three properties:** `Transaction` + `Account.totalAmount` program.
+- **Circle class design + data flow:** data/method table + translate flow diagram + numeric example.
+- **Built-in classes:** list from the section above.
+- **OOP design activities:** 7-step list.
+- **Batsman average:** `Batsman` program (runs ÷ times out).
+- **OD account multithreading:** `ODAccount` with `synchronized` and limit check.
+- **Bicycle + MountBike:** both classes with `super(...)`.
+
+*Source (GfG): Classes and Objects in Java, Object Class in Java — https://www.geeksforgeeks.org/java/classes-objects-java/, https://www.geeksforgeeks.org/java/object-class-in-java/, https://www.geeksforgeeks.org/cpp/structure-vs-class-in-cpp/*
 
 **Previous Written questions:**
 - **Write down the difference between Structure and Class.** *[BCIC Assistant Programmer 14.02.2025 compact it 1324 (ET: BUET)]*
@@ -1819,6 +2037,21 @@ class Student {
 Student s = new Student("Rahim", 5);            // constructor runs automatically
 ```
 
+- **Simple idea:** when a new phone is switched on for the first time, a "setup wizard" runs automatically — language, time, Wi-Fi. A constructor is the object's setup wizard. A **destructor** is the "factory reset / shutdown" step that cleans up when the object dies.
+- **Why it exists:** without a constructor, every object would start with garbage or default values, and the programmer could forget to initialise it. The constructor guarantees a valid starting state.
+- **MCQ answer:** a constructor is a special type of **member function (method)**; the part of a class invoked when an object is initialised is the **constructor**.
+
+### Properties (characteristics) of a constructor
+
+1. Same name as the class.
+2. **No return type**, not even `void` (if you add `void`, it becomes an ordinary method).
+3. Called **automatically** when the object is created (`new` in Java).
+4. Can take parameters and can be **overloaded**.
+5. **Not inherited**; a child calls the parent's constructor with `super(...)` (Java) or the initialiser list (C++).
+6. Cannot be `static`, `final`, `abstract` (Java) or `virtual` (C++).
+7. Can be `private` — used in the Singleton pattern and utility classes.
+8. If you write **no** constructor, the compiler supplies a **default** one; once you write any constructor, the default is **not** supplied anymore.
+
 ### Constructor rules and types
 
 ```
@@ -1836,6 +2069,97 @@ Never inherited          : a subclass does not inherit its parent's
 Cannot be final, static, or abstract; cannot be virtual (C++)
 ```
 
+**Four types in Java (GfG):**
+
+| Type | What it does | Example output (GfG) |
+|---|---|---|
+| Default (no-arg) | Gives default values | `null` / `0` |
+| Parameterised | Initialises with given values | `GeekName: Sweta and GeekId: 68` |
+| Copy | Takes another object, copies its data (Java has no built-in one — you write it) | same values in the second object |
+| Private | Cannot be called from outside; used for Singleton/utility classes | `Hello from GFG class!` |
+
+**Constructor overloading example (Java):**
+```java
+class Geek {
+    Geek(String name)             { System.out.println("One arg - String: " + name); }
+    Geek(String name, int age)    { System.out.println("Two args: " + name + " " + age); }
+    Geek(long id)                 { System.out.println("One arg - Long: " + id); }
+}
+public class Main {
+    public static void main(String[] args) {
+        new Geek("Sweta");        // One arg - String: Sweta
+        new Geek("Amiya", 28);    // Two args: Amiya 28
+        new Geek(325614567L);     // One arg - Long: 325614567
+    }
+}
+```
+- Overloaded constructors differ only by **parameter list**. Constructors have **no return type**, so "different return types" can never be the basis of constructor overloading.
+- Resolved at **compile time** (static polymorphism).
+
+**Constructor chaining:** calling one constructor from another — `this(...)` for the same class, `super(...)` for the parent; it must be the **first statement**.
+```java
+class Box {
+    int w, h;
+    Box()             { this(1, 1); }        // calls Box(int,int)
+    Box(int w, int h) { this.w = w; this.h = h; }
+}
+```
+
+### Copy constructor (C++)
+
+A copy constructor creates a new object as a copy of an existing object of the same class.
+
+Syntax: `ClassName(const ClassName& obj) { ... }`
+
+**When it is called (GfG):**
+1. `MyClass obj2 = obj1;` (initialisation from another object)
+2. Object passed **by value** to a function
+3. Object returned **by value** from a function
+4. Compiler creates a temporary object
+
+**Why the object is passed by reference:** if it were passed by value, making that value-copy would itself call the copy constructor, which would again need a copy… → **infinite recursion**. `const` stops the source being changed.
+
+**Shallow vs deep copy:**
+
+| Shallow copy (default copy constructor) | Deep copy (user-defined) |
+|---|---|
+| Member-wise copy; copies **pointer addresses** | Allocates **new memory** and copies the data |
+| Two objects share the same memory | Each object owns its memory |
+| Risk: dangling pointer, double `delete` | Safe |
+| Fine for primitive-only classes | Needed for classes with `new`/files/sockets |
+
+```cpp
+#include <iostream>
+#include <cstring>
+using namespace std;
+class String {
+    char *s; int size;
+public:
+    String(const char *str) { size = strlen(str); s = new char[size + 1]; strcpy(s, str); }
+    String(const String &old) {                 // deep-copy constructor
+        size = old.size; s = new char[size + 1]; strcpy(s, old.s);
+    }
+    ~String() { delete[] s; }
+    void change(const char *str) { delete[] s; size = strlen(str); s = new char[size + 1]; strcpy(s, str); }
+    void print() { cout << s << endl; }
+};
+int main() {
+    String str1("GeeksQuiz");
+    String str2 = str1;            // copy constructor called
+    str1.print(); str2.print();
+    str2.change("GeeksforGeeks");
+    str1.print(); str2.print();
+}
+```
+Output:
+```
+GeeksQuiz
+GeeksQuiz
+GeeksQuiz
+GeeksforGeeks
+```
+- Changing `str2` did not change `str1` because of the deep copy.
+
 ### A destructor
 
 A special function automatically called when an object is **destroyed** (goes out of scope, or is `delete`d), used to release resources it was holding.
@@ -1848,6 +2172,60 @@ public:
 ```
 - **Java has no explicit destructor** at all — the garbage collector reclaims memory automatically. The old `finalize()` method is deprecated; modern Java uses `try-with-resources` and `AutoCloseable` for cleanup instead.
 - In C++, if several objects are destroyed together, destructors run in the **reverse** order of their construction.
+- The destructor is declared with the **tilde operator `~`**.
+
+**Destructor rules (GfG):**
+- No parameters, no return value.
+- Only **one** destructor per class — **cannot be overloaded**.
+- Cannot be `static` or `const`.
+- Can be **virtual** (recommended in a base class, so deleting a derived object through a base pointer also runs the derived destructor) (not from GfG).
+- Can be called explicitly as `obj.~ClassName()` (rarely needed).
+
+**When a destructor is called (GfG):** when a function ends, when the program ends, when a block with local objects ends, and when `delete` is used.
+
+**Order of destruction — worked example (GfG):**
+```cpp
+int Count = 0;
+class Test {
+public:
+    Test()  { Count++; cout << "No. of Object created: " << Count << endl; }
+    ~Test() { cout << "No. of Object destroyed: " << Count << endl; Count--; }
+};
+int main() { Test t, t1, t2, t3; return 0; }
+```
+Output:
+```
+No. of Object created: 1
+No. of Object created: 2
+No. of Object created: 3
+No. of Object created: 4
+No. of Object destroyed: 4
+No. of Object destroyed: 3
+No. of Object destroyed: 2
+No. of Object destroyed: 1
+```
+
+**Destructor that frees memory (GfG):**
+```cpp
+class MyClass {
+    int* data;
+public:
+    MyClass(int v) { data = new int; *data = v; cout << *data << endl; }
+    ~MyClass()     { delete data; cout << "Destructor: Memory deallocated"; }
+};
+// MyClass obj1(10);  -> prints 10, then at end: Destructor: Memory deallocated
+```
+
+**Order with inheritance:** constructors run **parent → child**; destructors run **child → parent**.
+
+### Why constructors and destructors are used
+
+| Constructor is used to… | Destructor is used to… |
+|---|---|
+| Initialise fields to valid values | Free dynamic memory (`delete`) |
+| Allocate memory / open files / connect to DB | Close files and network/DB connections |
+| Enforce required data (e.g. account must have a number) | Release locks and other resources |
+| Count objects (static counter++) | Update counters (counter--) |
 
 ### Constructor vs Destructor
 
@@ -1860,15 +2238,47 @@ public:
 | Return type | None | None |
 | In Java | Yes | `Not applicable` (GC handles it) |
 
+### Constructor vs ordinary method
+
+| Constructor | Method |
+|---|---|
+| Name = class name | Any name |
+| No return type | Must have a return type (or `void`) |
+| Called automatically by `new` | Called explicitly |
+| Not inherited | Inherited |
+| Compiler supplies a default | No default supplied |
+
 ```mermaid
 flowchart LR
-    N[new Student()] --> C[Constructor runs - initialise fields]
-    C --> U[Object used]
-    U --> D[Destructor runs - release resources]
+    N["new Student()"] --> C["Constructor runs - initialise fields"]
+    C --> U["Object used"]
+    U --> D["Destructor runs - release resources"]
 ```
 The constructor is the object's "setup" step and the destructor is its "cleanup" step — C++ gives the programmer both; Java automates the cleanup half through garbage collection.
 
-*Source (GfG): Difference Between Constructor and Destructor in C++, Destructors in C++ — https://www.geeksforgeeks.org/cpp/difference-between-constructor-and-destructor-in-c/, https://www.geeksforgeeks.org/cpp/destructors-c/*
+### Common exam traps & quick MCQ facts
+
+- Constructor = special **member function**; same name as class; **no return type**.
+- Constructor is invoked when an object is **created/initialised** (by `new`).
+- Destructor operator in C++ = **`~` (tilde)**.
+- Object passed to a copy constructor is passed **by reference** (`const ClassName&`).
+- Constructor overloading uses different **parameters**, never different return types.
+- Constructors cannot be virtual; destructors can.
+- A class can have many constructors but only **one** destructor.
+- Java: no destructor; GC + `try-with-resources`; `finalize()` deprecated.
+- Default constructor disappears once you define any constructor yourself.
+- Destruction order = reverse of construction.
+
+### How to answer the previous questions
+
+- **What is a constructor / properties (WZPGCL, CAAB, WZPDCL):** definition + the 8-point property list + Student example.
+- **When is the constructor invoked:** automatically at object creation (`new`), before the object can be used.
+- **Why constructors and destructors are used + example (BPSC):** "Why" table + Test (constructor/destructor) C++ example.
+- **Constructor vs destructor with example (Palli Sanchay):** comparison table + count-of-objects example with output.
+- **Copy constructor + static/dynamic binding:** copy constructor syntax + String deep-copy example; binding: static = compile time (overloading), dynamic = run time (virtual/overriding).
+- **MCQs:** true statement → "no return type, same name as class"; special type of member function; constructor; `~`; by reference; no (return type is not part of overloading).
+
+*Source (GfG): Difference Between Constructor and Destructor in C++, Destructors in C++ — https://www.geeksforgeeks.org/cpp/difference-between-constructor-and-destructor-in-c/, https://www.geeksforgeeks.org/cpp/destructors-c/, https://www.geeksforgeeks.org/java/constructors-in-java/, https://www.geeksforgeeks.org/cpp/copy-constructor-in-cpp/*
 
 **Previous MCQ questions:**
 - **Which of the following is true regarding a constructor in Object Oriented Programming?** *[NPCBL Executive Trainee (Software) 2023 compact it 40 (ET: N/A)]*
@@ -1892,6 +2302,30 @@ The constructor is the object's "setup" step and the destructor is its "cleanup"
 
 An **exception** is an unwanted or unexpected event that disrupts a program's normal instruction flow (dividing by zero, reading a missing file, an invalid array index). **Exception handling** lets a program detect and respond to it gracefully, instead of crashing.
 
+- **Simple idea:** while driving, a flat tyre is an *exception*. You do not abandon the car on the road (crash); you stop, change the tyre (handle), and continue the journey.
+- **Why it exists:** without it, one bad input kills the whole program and the user sees a stack trace. With it, the program can show a message, retry, use a default, or close resources properly.
+
+### Exception hierarchy (Java)
+
+```
+                 Throwable
+                /         \
+         Exception        Error
+         /       \            \
+ IOException   RuntimeException   OutOfMemoryError,
+ SQLException   /     |      \     StackOverflowError
+ (checked)  Arithmetic  NullPointer  ArrayIndexOutOfBounds
+             (unchecked exceptions)
+```
+- Everything that can be thrown derives from **`Throwable`**.
+
+| Type | Checked when | Must handle? | Examples |
+|---|---|---|---|
+| **Checked** | Compile time | Yes — catch or declare with `throws` | `IOException`, `SQLException`, `FileNotFoundException`, `ClassNotFoundException` |
+| **Unchecked** (RuntimeException) | Run time | No (optional) | `ArithmeticException`, `NullPointerException`, `ArrayIndexOutOfBoundsException`, `NumberFormatException` |
+| **Error** | Run time | Not meant to be caught | `OutOfMemoryError`, `StackOverflowError` |
+| **User-defined** | Your choice | Depends on parent class | `class InsufficientFundsException extends Exception` |
+
 ### The try-catch-finally structure
 
 ```java
@@ -1903,6 +2337,11 @@ try {
     System.out.println("This always runs");    // cleanup, whether or not
 }                                                // an exception occurred
 ```
+Output:
+```
+Cannot divide by zero: / by zero
+This always runs
+```
 ```
 try      : wraps the code being watched for problems
 catch     : receives and handles a matching exception, if one is thrown
@@ -1912,6 +2351,50 @@ finally   : ALWAYS executes, whether an exception occurred or not - used
 - A `try` block must be followed by at least one `catch` or a `finally` block.
 - Several `catch` blocks may follow one `try`, to handle different exception types differently; only **one** matching catch block runs per exception.
 - `try` blocks can be **nested** — an inner try's uncaught exception can still be caught by an outer try.
+- `finally` may **not** run only if the JVM stops: `System.exit()`, JVM crash, or an infinite loop inside try (GfG).
+- Order catch blocks from **most specific to most general** (`ArithmeticException` before `Exception`), otherwise the compiler reports "unreachable catch block".
+
+**Five Java keywords for exceptions:** `try`, `catch`, `finally`, `throw`, `throws`.
+- The keyword that marks "a block of code to be tested for exceptions" / "prefaces code likely to cause an error" is **`try`**.
+
+### How the JVM handles an exception (step by step, GfG)
+
+1. An exception occurs inside a method; the JVM creates an **exception object** (name, description, program state).
+2. The run-time system searches the **call stack** for a matching handler, starting from the current method and moving backward to the callers.
+3. If a matching `catch` is found, control jumps there.
+4. If none is found, the **default handler** prints the stack trace and **terminates** the program.
+
+```mermaid
+flowchart LR
+    T["try block"] -->|"no problem"| OK["Continues normally"]
+    T -->|"exception thrown"| C["matching catch block runs"]
+    C --> F["finally block - always runs"]
+    OK --> F
+```
+Whether or not something goes wrong inside `try`, the `finally` block is the one guaranteed to run — which is exactly why cleanup code belongs there.
+
+**Multiple catch example:**
+```java
+public class Demo {
+    public static void main(String[] args) {
+        int[] a = new int[3];
+        try {
+            a[5] = 10 / 2;                  // index 5 is out of range
+        } catch (ArithmeticException e) {
+            System.out.println("Math error");
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Bad index: " + e.getMessage());
+        } finally {
+            System.out.println("Done");
+        }
+    }
+}
+```
+Output:
+```
+Bad index: Index 5 out of bounds for length 3
+Done
+```
 
 ### Exception vs Error
 
@@ -1921,6 +2404,15 @@ Exception : a problem the PROGRAM may reasonably want to catch and recover
 Error      : a SERIOUS problem the program usually cannot recover from
             (e.g. running out of memory, a stack overflow)
 ```
+
+| Feature | Exception | Error |
+|---|---|---|
+| Meaning | Disruption the program can handle | Serious JVM/system problem |
+| Package/class | `java.lang.Exception` | `java.lang.Error` |
+| Recoverable? | Yes, with try-catch | Usually no |
+| Caused by | Mostly the application code / input | Mostly the environment (JVM, memory) |
+| Checked/unchecked | Both kinds exist | Always unchecked |
+| Examples | `IOException`, `ArithmeticException` | `OutOfMemoryError`, `StackOverflowError` |
 
 ### throw vs throws
 
@@ -1939,6 +2431,66 @@ throws   : used in a method's SIGNATURE, to DECLARE that this method might
 | Used where | Inside the method body | In the method signature |
 | Purpose | Actually raises an exception | Declares a possible exception |
 | Followed by | One exception instance | One or more exception classes |
+| Count | Throws one exception at a time | Can list several: `throws IOException, SQLException` |
+| Mainly for | Custom/explicit exceptions | Checked exceptions propagation |
+
+**Program showing both + a user-defined exception:**
+```java
+class InsufficientFundsException extends Exception {
+    InsufficientFundsException(String msg) { super(msg); }
+}
+class Account {
+    private double balance = 1000;
+    void withdraw(double amt) throws InsufficientFundsException {   // throws: declares
+        if (amt > balance)
+            throw new InsufficientFundsException("Balance too low");  // throw: raises
+        balance -= amt;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        try {
+            new Account().withdraw(5000);
+        } catch (InsufficientFundsException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+// Output: Error: Balance too low
+```
+
+**Printing exception information (GfG):** `e.printStackTrace()` (name + message + location/stack), `e.toString()` (name: message), `e.getMessage()` (message only).
+
+### Exception handling in C++
+
+- Keywords: `try`, `catch`, `throw`. Any type can be thrown (int, char*, objects).
+```cpp
+#include <iostream>
+using namespace std;
+int main() {
+    int n = 10, m = 0;
+    try {
+        if (m == 0) throw "Division by zero";
+        cout << "Answer: " << n / m;
+    } catch (const char* msg) {
+        cout << "Error: " << msg;          // Output: Error: Division by zero
+    }
+}
+```
+- **`catch(...)`** catches **any** exception (catch-all).
+- Standard exceptions derive from `std::exception`: `runtime_error`, `logic_error`, `out_of_range`, `invalid_argument`, `overflow_error`; `what()` returns the message.
+- **Stack unwinding:** while the exception travels up, local objects are destroyed (their destructors run).
+- C++ has **no `finally`**; cleanup is done by destructors (RAII).
+- Old-style alternative to `throw`: **return an error code** with `return` (C style) — so the statement that can replace `throw` is **`return`** (not from GfG).
+
+### Exceptions and debugging
+
+How exception handling helps debugging:
+1. The **stack trace** shows the exception type, message, and the exact file/line and call chain where it happened.
+2. Specific exception types (`NullPointerException` vs `NumberFormatException`) tell you **what kind** of bug occurred.
+3. Logging inside `catch` records the program state at the moment of failure.
+4. Custom exceptions with clear messages point directly to broken business rules.
+5. `assert` and re-throwing with context help isolate where bad data entered.
 
 ### Why exception handling matters
 
@@ -1947,17 +2499,42 @@ Prevents abnormal termination - the program can recover or fail gracefully
 Separates error-handling code from the normal logic, keeping both readable
 Lets different problems be handled differently (several catch blocks)
 ```
+- Also: propagates errors up the call stack automatically; groups error types in a hierarchy; ensures resources are released (`finally`, try-with-resources).
 
-```mermaid
-flowchart LR
-    T[try block] -->|no problem| End[Continues normally]
-    T -->|exception thrown| C[matching catch block runs]
-    C --> F[finally block - always runs]
-    End --> F
+**try-with-resources (Java 7+):** resources that implement `AutoCloseable` are closed automatically.
+```java
+try (BufferedReader br = new BufferedReader(new FileReader("a.txt"))) {
+    System.out.println(br.readLine());
+} catch (IOException e) {
+    System.out.println("File problem");
+}
 ```
-Whether or not something goes wrong inside `try`, the `finally` block is the one guaranteed to run — which is exactly why cleanup code belongs there.
 
-*Source (GfG): Java Exception Handling, throw and throws in Java — https://www.geeksforgeeks.org/java/exceptions-in-java/, https://www.geeksforgeeks.org/java/throw-throws-java/*
+### InputStream methods (MCQ helper)
+
+`InputStream` has: `read()`, `read(byte[])`, `skip(long)`, `available()`, `close()`, `mark(int)`, `reset()`, `markSupported()`. It does **not** have `write()` or `flush()` — those belong to `OutputStream` (not from GfG).
+
+### Common exam traps & quick MCQ facts
+
+- Block tested for exceptions = **`try`**; always-executing block = **`finally`**.
+- `throw` raises; `throws` declares.
+- Root class = **`Throwable`**; two children = `Exception` and `Error`.
+- Checked = compile time (`IOException`); unchecked = run time (`ArithmeticException`, `NullPointerException`).
+- `10 / 0` (int) → `ArithmeticException`; `10.0 / 0` → `Infinity` (no exception).
+- Only one catch block runs per exception; specific before general.
+- C++ catch-all = `catch(...)`; C++ has no `finally`.
+- We handle exceptions to **prevent abnormal termination** and keep the normal flow.
+- `finally` is skipped only by `System.exit()` / JVM crash.
+
+### How to answer the previous questions
+
+- **What is exception / used for debugging (BPSC):** definition + flat-tyre analogy + debugging 5-point list (stack trace).
+- **Exception vs error in Java (SPCB):** use the 6-row table + hierarchy diagram.
+- **Exception handling with example (SPCB):** try-catch-finally program with output + JVM steps.
+- **throw vs throws (Pubali):** table + InsufficientFundsException program.
+- **MCQs:** `try` (tested block / preface keyword), `finally`, `write()`/`flush()` not in InputStream, `return` replaces throw in C++, "to prevent abnormal termination" (why handle).
+
+*Source (GfG): Java Exception Handling, throw and throws in Java — https://www.geeksforgeeks.org/java/exceptions-in-java/, https://www.geeksforgeeks.org/java/throw-throws-java/, https://www.geeksforgeeks.org/cpp/exception-handling-c/*
 
 **Previous MCQ questions:**
 - **The statements that allows you to define a block of code to be tested for exceptions while it is being executed.** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*
