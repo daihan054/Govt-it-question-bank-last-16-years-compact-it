@@ -3292,52 +3292,117 @@ Fix software first, then hardware. Always back up before big changes.
 ## E-Commerce, E-Business & F-Commerce (0, 7)
 
 ### E-commerce
+- **Simple idea:** a shop that lives on the internet. You choose, pay and get delivery without going to a market.
+- **GfG definition:** e-commerce is the **digital process of buying and selling goods and services over the Internet** using electronic platforms.
 - **E-commerce** = buying and selling goods and services **over the internet** using electronic platforms and digital payment.
-- **Features:** product catalogue, shopping cart, payment processing, shipping/order tracking, customer accounts, analytics, mobile design.
+- **History:** the first secure online sale was in **1994** — a Sting CD sold through **NetMarket** (GfG).
+- **Features (GfG):** **product catalogue**, **shopping cart**, **checkout/payment** processing, **shipping/order tracking**, **customer accounts**, marketing & **analytics**, **mobile optimisation**.
+
+#### How an online purchase works (steps)
+1. Customer visits the website/app and searches the **catalogue**.
+2. Adds items to the **shopping cart**.
+3. Checks out: enters address and chooses payment (card, bKash/Nagad, internet banking, **cash on delivery**).
+4. The **payment gateway** (e.g., SSLCommerz) sends the request to the bank and returns approval. (gateway name not from GfG)
+5. Seller packs the order; a **courier** delivers it; customer tracks it online.
+6. After-sales service: returns, refund, reviews.
+
+#### Uses (GfG)
+- Online retail, digital products (e-books, software, courses), marketplaces, online auctions, banking and finance, travel booking, **food delivery**, digital advertising.
 
 ### Types (models)
 | Type | Between | Example |
 |---|---|---|
-| **B2B** | Business ↔ Business (~80% of transactions) | Supplier to manufacturer |
-| **B2C** | Business → Consumer | Daraz, Amazon |
-| **C2C** | Consumer ↔ Consumer | OLX, eBay, Bikroy |
-| **C2B** | Consumer → Business | Freelancers |
-| **B2G / G2B / G2C** | Business/Government/Citizen | e-tender, licences |
-| **Intra-B** | Inside a firm (intranet) | HR, inventory |
-- **Four e-commerce sites (written; Bangladesh):** Daraz, Chaldal, Rokomari, Pickaboo (also Bikroy, AjkerDeal); international: Amazon, eBay, Alibaba. (site names are bank answers, not from GfG.)
+| **B2B** | Business ↔ Business (~80% of transactions) | Supplier to manufacturer; car maker buying parts |
+| **B2C** | Business → Consumer | Daraz, Amazon; ATM 24/7 service (GfG example) |
+| **C2C** | Consumer ↔ Consumer | OLX, eBay, Bikroy, Quikr |
+| **C2B** | Consumer → Business | Freelancers, paid reviewers |
+| **B2G / G2B / G2C** | Business/Government/Citizen | e-tender, licences, online tax |
+| **Intra-B** | Inside a firm (intranet) | HR, inventory, cash management |
+- **B2B details (GfG):** information sharing, negotiation, component ordering, supply-chain and real-time inventory tracking.
+- **B2C details (GfG):** online shopping, promotion, surveys, after-sale service, 24/7 call centre.
+- **C2C details (GfG):** used-goods sale, rating systems for trust, payment intermediaries (PayPal) hold money until buyer approves.
+- **Intra-B (GfG):** inventory, cash and HR management, recruitment, training; staff use **VPN** to reach the intranet from anywhere.
+- **Other names:** **M-commerce** (mobile commerce — buying with a phone app), **S-commerce** (social commerce), **F-commerce** (Facebook commerce). (not from GfG)
+- **Four e-commerce sites (written; Bangladesh):** Daraz, Chaldal, Rokomari, Pickaboo (also Bikroy, AjkerDeal, Foodpanda, Shajgoj); international: Amazon, eBay, Alibaba, Flipkart. (site names are bank answers, not from GfG.)
 
 ### Advantages / disadvantages
 | Advantages | Disadvantages |
 |---|---|
-| 24/7 access, no distance limit | Security threats, fraud, phishing |
+| 24/7 access, no distance limit | Security threats, fraud, phishing, data breach |
 | Lower cost than shops | Cannot touch/inspect product |
 | Many payment options | Needs internet |
-| Digital records | Late/wrong delivery |
+| Digital records, paperless | Late/wrong delivery, quality issues |
+| Global market reach | Identity theft, payment fraud |
+| Automated inventory | — |
+
+### Traditional commerce vs e-commerce (GfG)
+| Point | Traditional commerce | E-commerce |
+|---|---|---|
+| Medium | Person to person, no internet | Electronic / internet |
+| Interaction | Direct, face to face | Indirect, through a screen |
+| Processing | Manual | Automatic |
+| Delivery | Immediate | Takes time |
+| Availability | Shop hours only | **24/7/365** |
+| Inspection | Can touch product | Cannot inspect before buying |
+| Reach | Local area | Worldwide |
+| Focus | Supply side | Demand side |
 
 ### E-commerce vs e-business (written)
 | Point | E-commerce | E-business |
 |---|---|---|
-| Scope | Buying/selling online | **All** business work online (buy/sell + inventory, HR, accounting, production) |
-| Network | Internet | Internet + intranet + extranet |
-| Parties | Customers | Customers, employees, partners |
+| Meaning | Online **commercial transactions** (buy/sell + payment) | **All** business work online (buy/sell + procurement, inventory, HR, accounting, production, customer education) |
+| Concept | **Narrow — subset** of e-business | **Broad — superset** of e-commerce |
+| Network | **Internet (mandatory)** | Internet + intranet + extranet |
+| Technology | Mostly a website | Website + **ERP + CRM** + many systems |
+| Best fit | **B2C** | **B2B** |
+| Processes | External (outward) | Internal + external |
+| Parties | Customers | Customers, employees, suppliers, partners |
+- One-line memory: **every e-commerce is e-business, but every e-business is not e-commerce.**
+
+### Self-service strategy (written)
 - **Self-service strategy to increase market share:** customers search, order, pay and track by themselves 24/7, so the business needs fewer staff, serves more customers, cuts cost and can lower price. (not from GfG)
+- **Examples of self-service tools:** online catalogue with search/filter, product reviews, FAQ and chatbot, order-tracking page, self-service returns, saved accounts and one-click re-order, ATMs and internet banking. (not from GfG)
+- **Why it increases market share:** lower cost per order → lower price; serves customers in all districts and abroad; data from clicks used for personalised offers; customers feel in control and return. (not from GfG)
 
 ### F-commerce (written)
-- **F-commerce** = selling through **Facebook** pages/groups/Messenger; **e-commerce** = own website or marketplace app.
+- **F-commerce** = selling through **Facebook** pages/groups/Messenger/Live; **e-commerce** = own website or marketplace app.
 | Point | E-commerce | F-commerce |
 |---|---|---|
-| Platform | Website/app | Facebook pages, groups |
-| Payment | Online gateways | Often cash on delivery, bKash |
-| Set-up | Costly | Very cheap, quick |
-| Trust | Formal policies | Depends on seller reviews |
-- **Social impact of women-run F-commerce:** more **income and independence** for women, work from home, **entrepreneurship**, lower poverty, better family decision power; risks: fraud complaints, weak legal protection. (not from GfG)
+| Platform | Website/app | Facebook pages, groups, Live |
+| Order | Cart + checkout | Comment "inbox", Messenger chat |
+| Payment | Online gateways | Often cash on delivery, bKash/Nagad |
+| Set-up | Costly (site, domain, gateway) | Very cheap, quick |
+| Trust | Formal policies, trade licence | Depends on seller reviews |
+| Legal control | Registered business, easier to regulate | Many informal, unregistered sellers |
+(not from GfG)
+- **Social impact of women-run F-commerce:** more **income and independence** for women, work from home (child care + business), **entrepreneurship** and new jobs (delivery, packaging), lower poverty, better family decision power, revival of local crafts (sari, food, handicrafts); risks: fraud complaints, cyber-harassment, weak legal protection, no formal training/finance. (not from GfG)
 
 ### Business planning: traditional vs "sense and respond" (written)
-- **Traditional:** make a forecast, produce in bulk, push to market ("make and sell"). **Sense and respond:** watch real customer demand and respond fast ("sense and respond") using online data. (not from GfG)
+| Point | Traditional planning | Sense and respond |
+|---|---|---|
+| Assumption | Future demand can be **forecast**; market is stable | Market changes fast; **cannot predict** well |
+| Approach | "**Make and sell**" — produce in bulk, push to market | "**Sense and respond**" — watch real-time signals, respond quickly |
+| Planning cycle | Long (yearly plan) | Short, continuous |
+| Data | Past sales, forecasts | Live online data (clicks, orders, social media) |
+| Structure | Rigid hierarchy | Flexible, networked teams |
+| Customer | Mass market | Individual customer |
+(not from GfG)
 
 ### Internet in business, legacy systems, intranet (written)
-- **Advantages of internet:** global market, low cost communication, online sales, faster service, online recruitment, information research.
-- **Legacy system in an intranet:** the old system is wrapped with an interface (gateway/API/web front end) so users reach its data from the **company intranet** through a browser. (not from GfG)
+- **Advantages of internet:** global market, low-cost communication (email, video call), online sales, faster service, online recruitment, information research, e-banking, advertising, cloud tools for teamwork.
+- **Internet vs intranet vs extranet (GfG):**
+| | Internet | Intranet | Extranet |
+|---|---|---|---|
+| Who uses | Everyone (public) | Only employees (private) | Employees + **authorised outsiders** (suppliers, partners) |
+| Ownership | No single owner | The organisation | The organisation |
+| Use | Global info, e-commerce | Internal documents, HR, notices | Orders, inventory sharing with suppliers |
+- **Legacy system** = an old but still important system (e.g., a mainframe COBOL banking system) that is costly to replace. (not from GfG)
+- **Including a legacy system in an intranet:** the old system is wrapped with an interface (gateway/API/web front end, called **middleware**) so users reach its data from the **company intranet** through a browser; data can also be copied to a modern database/data warehouse. (not from GfG)
+
+### Search engine (asked together with e-commerce)
+- **Search engine (GfG):** a program that lets users **search and retrieve information** from the web; it **crawls, indexes and ranks** pages.
+- Steps: **crawling** (spiders/bots find pages) → **indexing** (store title, keywords, links in a huge database) → **ranking** (order results by relevance on the SERP).
+- **Examples:** Google, Bing, Yahoo, Baidu, Yandex, DuckDuckGo, Ask.
 
 ```mermaid
 flowchart LR
@@ -3349,7 +3414,28 @@ flowchart LR
 ```
 The customer orders on a platform, pays through a gateway, and receives the goods.
 
-*Source (GfG): E-commerce; Types of E-commerce; Scope of e-Business (B2B | B2C | C2C | Intra B-Commerce) — https://www.geeksforgeeks.org/computer-networks/e-commerce/ ; https://www.geeksforgeeks.org/business-studies/types-of-e-commerce/ ; https://www.geeksforgeeks.org/business-studies/scope-of-e-business-b2b-commerce-b2c-commercec2c-commerceintra-b-commerce/. F-commerce, self-service, sense-and-respond, legacy/intranet and Bangladeshi site lists are not from GfG.*
+### Common exam traps & quick MCQ facts
+- **B2B** is the largest model (~**80%** of e-commerce).
+- Daraz / Amazon = **B2C**; OLX / eBay / Bikroy = **C2C**; e-tender = **B2G/G2B**.
+- E-commerce is a **subset** of e-business.
+- E-commerce needs **internet**; e-business uses internet + intranet + extranet.
+- **Intranet** = private (inside); **extranet** = intranet opened to selected outsiders.
+- **M-commerce** = mobile commerce; **F-commerce** = Facebook commerce.
+- First online sale: **1994**, Sting CD, NetMarket.
+- Search engine steps: **crawl → index → rank**.
+- A browser (Chrome) is **not** a search engine (Google).
+- Shopping cart, catalogue, payment gateway = core e-commerce features.
+
+### How to answer the previous questions
+- **"Write names of 4 e-commerce sites"** → Daraz, Chaldal, Rokomari, Pickaboo (or Amazon, eBay, Alibaba, Bikroy).
+- **"Difference between e-commerce and F-commerce; social impact of women-run F-commerce"** → E-commerce vs F-commerce table + the social-impact bullet (income, independence, entrepreneurship, risks).
+- **"What is e-commerce? Types? What is a search engine with examples?"** → GfG definition + types table (B2B, B2C, C2C, C2B, B2G, G2C, intra-B) + search-engine section.
+- **"Differentiate e-commerce and e-business; how does e-commerce use self-service to increase market share?"** → e-commerce vs e-business table + self-service section.
+- **"Traditional business planning vs sense and respond"** → the planning comparison table.
+- **"Advantages of internet in business; how is a legacy system included in an intranet?"** → internet advantages list + middleware/web front-end explanation.
+- **"What is e-commerce? Types?"** (NESCO) → same as the BPSC answer, add examples for each type.
+
+*Source (GfG): E-commerce; Types of E-commerce; Scope of e-Business (B2B | B2C | C2C | Intra B-Commerce); Difference between E-Commerce and E-Business; Difference between Traditional Commerce and E-commerce; Internet, Intranet and Extranet; What are Search Engines — https://www.geeksforgeeks.org/computer-networks/e-commerce/ ; https://www.geeksforgeeks.org/business-studies/types-of-e-commerce/ ; https://www.geeksforgeeks.org/business-studies/scope-of-e-business-b2b-commerce-b2c-commercec2c-commerceintra-b-commerce/ ; https://www.geeksforgeeks.org/software-engineering/difference-between-e-commerce-and-e-business/ ; https://www.geeksforgeeks.org/software-engineering/difference-between-traditional-commerce-and-e-commerce/ ; https://www.geeksforgeeks.org/computer-networks/internet-intranet-and-extranet/ ; https://www.geeksforgeeks.org/what-are-search-engines-and-how-do-they-work/. F-commerce, M-/S-commerce, payment-gateway name, self-service, sense-and-respond, legacy/intranet middleware and Bangladeshi site lists are not from GfG.*
 
 **Previous Written questions:**
 - **E-commerce ভিত্তিক ৪টি সাইটের নাম লিখুন?** *[BPSC Computer Operator 2021 compact it 781 (ET: N/A)]*
@@ -3362,50 +3448,130 @@ The customer orders on a platform, pays through a gateway, and receives the good
 
 ## Keyboard Shortcuts, Function Keys & User Interfaces (CLI vs GUI) (6, 1)
 
+### Types of keys on a keyboard (GfG)
+| Group | Keys | Job |
+|---|---|---|
+| **Alphanumeric** | A–Z, 0–9, symbols | Type text and numbers |
+| **Function keys** | **F1–F12** | Special tasks (help, rename, refresh …) |
+| **Modifier keys** | **Shift, Ctrl, Alt** (+ Windows / Command, Fn) | Change what another key does when pressed together |
+| **Toggle keys** | **Caps Lock, Num Lock, Scroll Lock** | Switch a mode ON/OFF |
+| Special / control keys | Enter, Backspace, Tab, Esc, Delete, Insert | Editing and system control |
+| Navigation keys | Arrow keys, Home, End, Page Up/Down | Move the cursor |
+| Numeric keypad | 0–9, + − * / | Fast number entry |
+- **Modifier key (GfG):** a key that **increases command choices by changing how other keys behave** when pressed in combination. **Shift** gives upper-case and upper symbols (@, #, &); **Ctrl** makes shortcuts (Ctrl+C); **Alt** gives more shortcuts (Alt+Tab). MCQ answer: **Shift** (also Ctrl, Alt).
+- A modifier key alone does nothing; a **toggle key** stays ON until pressed again.
+
 ### Function keys
 | Key | Windows / general | Word / Excel |
 |---|---|---|
 | **F1** | **Help** (MCQ answer, in all applications) | Help |
-| F2 | Rename | |
-| F3 | Search | |
-| F4 | **Alt+F4** closes app | |
-| F5 | Refresh | |
-| F7 | | Spell/grammar check (the "spell check" key) |
-| **F8** | Safe mode at boot | Press **3 times = selects a sentence** in Word (MCQ answer); once = extend selection, twice = word (Word feature; not on the GfG page) |
-| F11 | Full screen | |
-| F12 | | Save As |
+| F2 | Rename file/folder | Excel: edit active cell; Shift+F2 = add comment; Alt+F2 = Save As; Ctrl+F2 = print preview |
+| F3 | Search | Word: Shift+F3 = change case (UPPER/lower) |
+| F4 | **Alt+F4** closes app (on desktop → shut down box); Ctrl+F4 closes active window | Excel: repeat last action / toggle $ in a reference (not from GfG) |
+| F5 | Refresh | PowerPoint: start slide show (not from GfG) |
+| F6 | Move to address bar in browser; laptop volume | Ctrl+F6 = switch between Word documents |
+| F7 | | Spell/grammar check (the "spell check" key); Shift+F7 = Research/Thesaurus |
+| **F8** | Safe mode at boot | Press **3 times = selects a sentence** in Word (MCQ answer); once = extend selection, twice = word (Word feature; not on the GfG page). GfG wording: F8 "selects text" in Word |
+| F9 | — | Ctrl+F9 / Alt+F9 = fields (mail merge) |
+| F10 | Shift+F10 = **right-click (context) menu** | F10 shows ribbon key-tips |
+| F11 | Full screen (Esc to exit) | Shift+F11 = new Excel sheet; **Alt+F11 = VBA editor**; Ctrl+F11 = new macro sheet |
+| F12 | Laptop flight mode | **Save As**; Ctrl+F12 = Open; Ctrl+Shift+F12 = Print |
+
+#### F8 selection in MS Word (Extend mode)
+```
+F8 x1  -> extend-selection mode turns ON
+F8 x2  -> selects the current WORD
+F8 x3  -> selects the current SENTENCE      <- MCQ answer
+F8 x4  -> selects the PARAGRAPH
+F8 x5  -> selects the whole DOCUMENT
+Esc    -> leaves extend mode
+```
+(Word feature; not from GfG)
 
 ### Common shortcuts
 | Shortcut | Action |
 |---|---|
 | **Ctrl + C / V / X** | Copy / Paste / Cut |
 | **Ctrl + Z / Y** | Undo / Redo |
+| Ctrl + A | Select all |
+| Ctrl + S / Ctrl + P | Save / Print |
+| Ctrl + F / Ctrl + H | Find / **Find and Replace** |
+| Ctrl + N / Ctrl + O | New / Open |
 | **Ctrl + W** | **Close current tab/window/document** (MCQ, asked twice) |
+| Ctrl + F4 | Close the active document window |
+| Alt + F4 | Close the whole application |
 | Ctrl + T | New browser tab |
 | Ctrl + Shift + T | Reopen closed tab |
 | Ctrl + Shift + N | Incognito window |
+| Ctrl + Tab | Next tab |
 | Ctrl + Shift + Esc | Task Manager |
+| Ctrl + Alt + Del | Security screen (lock, task manager, sign out) |
 | Alt + Tab | Switch apps |
 | Win + D / Win + L | Show desktop / Lock PC |
+| Win + E / Win + R | File Explorer / Run box |
+| Shift + Delete | Delete permanently (skip Recycle Bin) |
 | **Delete** | **Deletes the character to the right of the cursor** (MCQ; Backspace deletes to the left) |
-- **Modifier keys:** **Shift, Ctrl, Alt** (and Windows/Command). They change what another key does (MCQ answer: Shift).
+(Ctrl+A to Shift+Delete rows partly not from GfG)
 - **Replace in Excel:** Ctrl + H (Find and Replace) (asked in the short questions; not on the GfG page).
 
+| Delete vs Backspace | Delete (Del) | Backspace |
+|---|---|---|
+| Removes | Character **right** of cursor (or selected item/file) | Character **left** of cursor |
+| On a file | Sends to Recycle Bin | Goes back a folder (in some views) |
+
 ### User interfaces: CLI vs GUI
-- **CLI (Command Line Interface):** you **type text commands** in a terminal (Command Prompt, PowerShell, Bash). Examples: `dir`, `cd`, `copy`, `del`, `chkdsk`. Powerful for **servers, scripting and automation**.
-- **GUI (Graphical User Interface):** **windows, icons, menus, pointer (mouse)**. Easy for beginners.
+- **User interface (UI)** = the part of a system through which a person talks to the computer.
+- **CLI (Command Line Interface) — GfG:** a **text-based tool** for interacting with the operating system using **typed commands**. You **type text commands** in a terminal (Command Prompt, PowerShell, Bash). Examples: `dir`, `cd`, `copy`, `del`, `chkdsk`. Powerful for **servers, scripting and automation**.
+- **GUI (Graphical User Interface):** **windows, icons, menus, pointer (mouse)** — called **WIMP**. Easy for beginners. Examples: Windows desktop, macOS, Android home screen.
+- Other UIs: **menu-driven** (ATM screen), **touch** UI, **voice** UI (Siri, Alexa). (not from GfG)
+
 | Point | CLI | GUI |
 |---|---|---|
 | Input | Keyboard commands | Mouse + keyboard |
 | Ease | Must learn commands | Intuitive |
 | Resources | Low memory/CPU | More memory |
 | Speed (expert) | Faster | Slower |
+| Precision | High | Lower |
 | Errors | Typing mistakes fail | Menus reduce mistakes |
+| Multitasking | Hard to see many tasks | Many windows/tabs |
 | Automation | Scripts, very good | Limited |
 | Example | Bash, cmd | Windows desktop |
-- **How CLI works:** you type a command → the **shell** reads it → runs the program → prints the result. Shell = program that lets you use the OS (Bash, PowerShell).
-- **Features:** command history, scripting, piping.
-- **How to open:** Windows: `Win+S`, type `cmd`; Linux: `Ctrl+Alt+T`; macOS: Terminal.
+
+#### How CLI works (GfG steps)
+1. User types a command in the **shell** (Bash, PowerShell).
+2. The shell **parses** it — finds the action, options and arguments.
+3. The system finds the program (using the **PATH**) and runs it.
+4. The output is printed back in the CLI.
+- **Shell** = program that lets you use the OS (Bash, PowerShell, Zsh).
+- **Features:** command history (arrow keys), **scripting** (batch/shell scripts), **piping** (`|` sends one command's output to another), variables.
+- **Command types:** system (built-in) commands, executable programs, **batch programs** (text file of commands).
+
+#### Common MS-DOS / Windows CLI commands (GfG)
+| Command | Purpose | Example |
+|---|---|---|
+| `DIR` | List folder contents | `DIR` |
+| `CD` | Change folder | `CD Documents` |
+| `DEL` | Delete file | `DEL file.txt` |
+| `COPY` | Copy file | `COPY file.txt D:\Backup\` |
+| `MOVE` | Move / rename | `MOVE report.txt D:\Reports` |
+| `REN` | Rename | `REN old.txt new.txt` |
+| `CLS` | Clear screen | `CLS` |
+| `CHKDSK` | Check disk errors | `CHKDSK C:` |
+| `FORMAT` | Prepare a disk | `FORMAT A:` |
+| `HELP` | Show help | `HELP DIR` |
+| `EXIT` | Close prompt | `EXIT` |
+- Linux equivalents (not from GfG): `ls` (dir), `cd`, `rm` (del), `cp` (copy), `mv` (move), `clear` (cls), `man` (help).
+
+```
+C:\Users\Rahim> cd Documents
+C:\Users\Rahim\Documents> dir
+ report.docx   budget.xlsx
+C:\Users\Rahim\Documents> copy report.docx D:\Backup\
+        1 file(s) copied.
+```
+- **How to open:** Windows: `Win+S`, type `cmd`; Linux: `Ctrl+Alt+T`; macOS: Finder → Applications → Utilities → Terminal.
+- **Uses of CLI:** system administration, server management, software build automation, cloud/VM management, network configuration.
+- **Advantages:** fast for experts, low resources, scripting, remote access (SSH). **Disadvantages:** hard to learn, typing errors, not visual.
 
 ```mermaid
 flowchart LR
@@ -3417,7 +3583,29 @@ flowchart LR
 ```
 Both interfaces send your request to the operating system through a shell.
 
-*Source (GfG): What Are Function Keys (F1–F12); 500+ Keyboard Shortcuts List; Difference between CLI and GUI; Command Line Interface — https://www.geeksforgeeks.org/computer-organization-architecture/function-keys-on-keyboard/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer-shortcut-keys/ ; https://www.geeksforgeeks.org/operating-systems/difference-between-cli-and-gui/ ; https://www.geeksforgeeks.org/operating-systems/what-is-command-line-interface-cli/. The F8×3 Word behaviour, Delete key meaning and Ctrl+H are not from GfG.*
+### Common exam traps & quick MCQ facts
+- **F1** = Help in almost every application.
+- **F2** = rename; **F5** = refresh; **F7** = spell check (Office); **F12** = Save As (Word).
+- **Alt+F4** closes the application; **Ctrl+W / Ctrl+F4** closes the current document/tab.
+- **Alt+F11** opens the VBA editor; **Shift+F10** = right-click menu.
+- **F8 three times** in Word = **sentence** selected.
+- Modifier keys = **Shift, Ctrl, Alt**; toggle keys = **Caps Lock, Num Lock, Scroll Lock**.
+- **Delete** removes to the **right**; **Backspace** to the **left**.
+- **Ctrl+H** = Find and Replace; **Ctrl+Shift+Esc** = Task Manager.
+- CLI uses **less memory**; GUI is **easier** for beginners.
+- **WIMP** = Windows, Icons, Menus, Pointer (GUI).
+- Shell examples: Bash, PowerShell, Zsh.
+
+### How to answer the previous questions
+- **"Which one is a modifier key?"** → **Shift** (or Ctrl/Alt) — it changes another key's action.
+- **"Which is used to close a running document?"** → **Ctrl+W** (also Ctrl+F4); Alt+F4 closes the whole program.
+- **"Shortcut to close a browser tab?"** → **Ctrl+W**.
+- **"What does F1 do in all applications?"** → opens **Help**.
+- **"What happens when Del is pressed?"** → deletes the character **to the right** of the cursor (or the selected item).
+- **"F8 pressed three times selects?"** → a **sentence** (Word extend mode).
+- **"What is CLI?"** → GfG definition + how it works (shell steps) + 3–4 commands + CLI vs GUI table.
+
+*Source (GfG): What Are Function Keys (F1–F12); 500+ Keyboard Shortcuts List; Difference between CLI and GUI; Command Line Interface; What is a Keyboard — https://www.geeksforgeeks.org/computer-organization-architecture/function-keys-on-keyboard/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer-shortcut-keys/ ; https://www.geeksforgeeks.org/operating-systems/difference-between-cli-and-gui/ ; https://www.geeksforgeeks.org/operating-systems/what-is-command-line-interface-cli/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/what-is-a-keyboard/ (search summary). The F8×3 Word behaviour/extend-mode ladder, Delete key meaning, Ctrl+H, Excel F4, PowerPoint F5, other UI types and Linux commands are not from GfG.*
 
 **Previous MCQ questions:**
 - **Which one is the modifier key of the keyboard?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 159 (ET: N/A)]*
@@ -3433,31 +3621,105 @@ Both interfaces send your request to the operating system through a shell.
 ## ICT in Society: Copyright, Multimedia, GIS, Ergonomics & Viral Content (3, 3)
 
 ### Copyright (written)
+- **Simple idea:** if you write a book, song or program, copyright says **you decide** who may copy, sell or change it.
 - **Copyright** = legal right that gives the **creator** of an original work (book, music, film, **software**) the **exclusive right** to copy, share and adapt it for a limited time.
-- **Four IP rights:** **copyright, patent, trademark, trade secret.**
+- **GfG:** copyright is a law giving creators control over **original works fixed in a concrete form** — writing, art, music, plays, performances, video and **software code**.
+- **Copyright law (Copyright Act)** = the set of legal rules that create these rights, say how long they last, and punish infringement.
+
+#### Rights given to the copyright holder (GfG)
+1. **Reproduce** (make copies).
+2. **Distribute** copies (sell, give, rent).
+3. **Perform or display** the work in public.
+4. Make **derivative works** (translation, adaptation, new version).
+
+#### Other key points (GfG)
+- **Ownership:** the author owns it first; for work done in a job, the **employer** or the party who **commissioned** the work may own it; it can be transferred by written agreement.
+- **Duration:** usually **life of the author + some years** after death; company/anonymous works get a fixed period from creation/publication.
+- **Infringement:** copying, sharing, performing or showing a protected work without permission. Remedies: court **injunction** (stop order), **money damages**, **criminal** charges.
+- **Software piracy** = illegal copying, distributing, modifying, selling or using licensed software. Results: loss for developers, **malware risk**, no support/updates, compatibility problems.
+- **Fair use / fair dealing:** limited use for study, research, criticism, news is allowed. **Copyleft** (e.g., GPL) uses copyright to keep software free to share. (copyleft line from GfG search summary)
+
+#### Four IP rights (GfG)
+| IPR | Protects | Example |
+|---|---|---|
+| **Copyright** | Creative expression (books, music, films, **computer programs**) | Source code of an app |
+| **Patent** | **Invention** — stops others making/using/selling it for a limited time | New battery design |
+| **Trademark** | Logo, name, slogan, sound that identifies goods | Nike tick, "bKash" logo |
+| **Trade secret** | Secret formula/process giving advantage | Coca-Cola recipe |
+- Symbols (not from GfG): © copyright, ® registered trademark, ™ trademark.
+
+#### Need / importance of copyright (written)
 - **Need (written):** protects creators' income, encourages new work, stops piracy/illegal copying, gives legal defence, supports the creative and software industry.
-- **Bangladesh:** Copyright Act 2000 (amended 2005); protection generally life of author + 60 years (bank answer, not from GfG; verify).
+- GfG adds: protects ideas from misuse/theft, allows legal action against cyber crime, lowers organisational legal risk, **incentive for innovation**, supports social and economic development.
+- **Bangladesh:** Copyright Act 2000 (amended 2005); protection generally life of author + 60 years (bank answer, not from GfG; verify). A newer **Copyright Act 2023** replaced it. (not from GfG; verify)
 
 ### Multimedia (MCQ)
+- **GfG definition:** multimedia is the presentation of **text, pictures, audio and video** with links and tools that let the user navigate, engage, create and communicate using a computer. "Multi" = many, "media" = forms of content.
 - **Multimedia = graphics, text, sound, video and animation combined** (MCQ answer).
-- **Components:** text, graphics, audio (MP3, WAV, MIDI), video (15–30 frames/s), animation. **Linear** (no user control) vs **non-linear/interactive**.
-- Uses: education, entertainment, business, science, engineering.
+
+| Component | Meaning | Formats (not from GfG) |
+|---|---|---|
+| Text | Words in fonts/sizes | TXT, DOC |
+| Graphics | Sketches, charts, photos | JPG, PNG, GIF |
+| Audio | Music, voice, effects | MP3, WAV, MIDI |
+| Video | Full-motion pictures at **15–30 frames/s** | MP4, AVI |
+| Animation | Sequence of still images showing movement | GIF, SWF |
+
+- **Linear (non-interactive):** user cannot control the flow; plays start to end (seminar, movie).
+- **Non-linear (interactive):** user navigates freely (games, websites, self-paced training). **Hypermedia** = multimedia + hyperlinks. (hypermedia not from GfG)
+- **Applications (GfG):** education ("**edutainment**"), entertainment (film effects, games), business (ads, presentations), science (surgery simulation, live broadcast), fine arts, engineering simulation.
 
 ### GIS (MCQ)
-- **GIS** = Geographic Information System: collects, stores, analyses and **shows location (spatial) data**. **Components:** hardware, software (ArcGIS, QGIS), data (raster, vector), people, methods.
+- **GIS (GfG):** Geographic Information System — a system designed to **collect, store, manage, analyse and visualise geographic (spatial) data**.
+- **Why needed (GfG):** combine data from many sources, keep data current as the world changes, retrieve location-specific information quickly.
+
+| Component | Example |
+|---|---|
+| Hardware | Computers, servers, **GPS**, scanners |
+| Software | **ArcGIS, QGIS**, ERDAS Imagine |
+| Data | **Spatial** (maps, coordinates) + **attribute** (descriptions); **raster** (image cells) or **vector** (point, line, polygon) |
+| People | Analysts, developers, decision makers |
+| Methods | Procedures and models for collection and analysis |
+
 - In mapping, the computer's main task is **data retrieving and drawing** (the bank's answer; storage and visualisation also matter).
-- Uses: urban planning, disaster management, agriculture, navigation.
+- **How GIS works (steps):** capture data (GPS, satellite, survey) → store in a spatial database → analyse (overlay, distance, buffer) → display as a map/report. (steps not from GfG)
+- Uses: urban planning, disaster management (flood maps), environment, agriculture (precision farming), navigation & routing.
 
 ### Ergonomics (MCQ)
 - **Ergonomics = the study of how people work with tools/workspaces** so design fits the body and reduces strain. Computer workstation tips: monitor at eye level, adjustable chair, keyboard at elbow height, breaks. (GfG search result gave workstation ergonomics only in summary.)
+- GfG design principles (summary): systems should be **comfortable**, cut physical strain and fatigue, allow a **natural posture**, give enough space, be **adjustable**, and have controlled lighting. **Ergonomic keyboards** (split keyboards like ErgoDox EZ) keep hands in a natural position.
+- **Problems from poor ergonomics (not from GfG):** **RSI** (repetitive strain injury), **carpal tunnel syndrome** (wrist), **CVS** (computer vision syndrome / eye strain), back and neck pain.
+- **20-20-20 rule (not from GfG):** every 20 minutes look at something 20 feet away for 20 seconds.
+
+| Item | Good practice (not from GfG) |
+|---|---|
+| Monitor | Top at or just below eye level, ~50–70 cm away |
+| Chair | Back support, feet flat |
+| Keyboard/mouse | Elbows ~90°, wrists straight |
+| Lighting | No glare on screen |
+| Breaks | Stand/stretch every hour |
 
 ### Viral video (written)
-- A **viral video** spreads very fast across social media and messaging without paid push. Three advantages (bank answer): **huge free reach, low-cost marketing/brand awareness, community engagement** (also can spread a message or raise funds).
-- Why videos go viral: emotion, short hook, relatability, easy sharing, algorithm boost.
+- A **viral video** spreads very fast across social media and messaging without paid push — like a virus passing person to person. It is a tool of **viral marketing** (GfG: share-worthy content that spreads through social networks and word of mouth).
+- Three advantages (bank answer): **huge free reach, low-cost marketing/brand awareness, community engagement** (also can spread a message or raise funds).
+- **More advantages (GfG viral marketing):** exponential reach, cost-effective vs normal ads, more **credibility** (friends recommend), global audience, lower customer-acquisition cost.
+- **Disadvantages (GfG):** unpredictable, **loss of control** of the message, **negative virality** can harm reputation, poor targeting, oversaturation.
+- Why videos go viral: emotion (humour, awe, empathy), short hook, relatability, **timeliness/trends**, easy sharing, influencer push, algorithm boost.
+- **Examples (GfG):** Vodafone Zoozoo ads, Swiggy "Voice of Hunger", #MyCleanIndia campaign.
+- **Risks to society (not from GfG):** fake news and rumours spread just as fast; privacy violation; cyberbullying.
 
 ### Post-COVID challenges and ICT (written; bank answer)
-- **Challenges:** job loss, learning loss, health system stress, small-business collapse, digital divide, mental health.
-- **ICT support:** online education, telemedicine, e-commerce, digital payment, remote work, e-government services, data-driven planning.
+| Challenge | How ICT helps |
+|---|---|
+| Job loss, unemployment | Freelancing, online jobs, e-commerce, F-commerce |
+| Learning loss | Online classes, Shikkhok Batayon, Zoom/Google Classroom |
+| Health system stress | **Telemedicine**, 333 hotline, Surokkha vaccine app |
+| Small-business collapse | Digital marketing, mobile banking, online marketplaces |
+| Cash handling risk | Digital payment (bKash, Nagad, cards) |
+| Government services | e-government, online applications |
+| Digital divide | Union Digital Centres, cheap data packages |
+| Mental health | Online counselling |
+- **ICT support:** online education, telemedicine, e-commerce, digital payment, remote work, e-government services, data-driven planning. (Bangladesh app names not from GfG)
 
 ```mermaid
 flowchart TD
@@ -3469,7 +3731,29 @@ flowchart TD
 ```
 These are small but frequent ICT-awareness topics.
 
-*Source (GfG): Intellectual Property Rights; What is Multimedia; Geographical Information System (GIS) and its Components — https://www.geeksforgeeks.org/intellectual-property-rights/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/what-is-multimedia/ ; https://www.geeksforgeeks.org/social-science/geographical-information-system-gis-and-its-components/. For ergonomics only a GfG search-result summary was used (no fetched page). Bangladesh copyright law details, viral video and post-COVID points are from the question bank, not GfG.*
+### Common exam traps & quick MCQ facts
+- Text + graphics + sound + video + animation = **multimedia**.
+- Video in multimedia plays at **15–30 frames per second**.
+- Linear multimedia = **non-interactive**; non-linear = **interactive**.
+- Study of how people work with tools = **ergonomics**.
+- **GIS** = Geographic Information System; software **ArcGIS, QGIS**.
+- GIS data models: **raster** and **vector** (point, line, polygon).
+- Computer's main task in mapping geographic data = **data retrieving (and drawing)**.
+- Four IPRs = **copyright, patent, trademark, trade secret**.
+- Software is protected by **copyright** (and sometimes patent).
+- © = copyright; ® = registered trademark.
+- Software piracy = illegal copying/use of licensed software.
+- Viral marketing is **cheap** but **unpredictable**.
+
+### How to answer the previous questions
+- **"Main task of the computer in mapping geographic data?"** → **data retrieving** (retrieve stored spatial data and draw the map).
+- **"Study of the way people work with tools is called"** → **ergonomics**.
+- **"A combination of graphics, text, sound, video and animation is called"** → **multimedia**.
+- **"What is a viral video? Three advantages"** → definition + huge free reach, low-cost brand awareness, community engagement/credibility.
+- **"Post-COVID social challenges in Bangladesh and how ICT can help"** → use the challenge → ICT table; end with a line on digital divide.
+- **"What is copyright law? Explain its need"** → definition, four rights of the holder, duration, infringement remedies, then the need list (income, innovation, anti-piracy, legal defence, industry growth).
+
+*Source (GfG): Intellectual Property Rights; What is Copyright Act in Cyber Security; What is Multimedia; Geographical Information System (GIS) and its Components; Viral Marketing: Advantages, Disadvantages, Examples — https://www.geeksforgeeks.org/intellectual-property-rights/ ; https://www.geeksforgeeks.org/ethical-hacking/what-is-copyright-act-in-cyber-security/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/what-is-multimedia/ ; https://www.geeksforgeeks.org/social-science/geographical-information-system-gis-and-its-components/ ; https://www.geeksforgeeks.org/marketing/viral-marketing-advantages-disadvantages-examples-and-faqs/. For ergonomics only a GfG search-result summary was used (the HCI guidelines page has no physical ergonomics). Bangladesh copyright law details, RSI/20-20-20/workstation table, GIS steps, viral-video social risks and post-COVID points are from the question bank or general knowledge, not GfG.*
 
 **Previous MCQ questions:**
 - **Which one of the following process is the main task for the computer in mapping the geographical data?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 56 (ET: N/A)]*
