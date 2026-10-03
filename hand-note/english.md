@@ -1716,16 +1716,47 @@ flowchart TD
 
 ### What this topic tests
 - Quick-fact questions about famous English writers, their works, and literary periods — a "who wrote what" and "which period" memory test rather than deep literary analysis.
+- 17 MCQ + 1 written. One PGCB (BUET) paper alone had 8 literature MCQs, so a short revision of **author–work pairs, nicknames, periods and literary terms** can win several marks quickly.
+- Questions also include non-literature "famous books" (e.g. *Glimpses of World History*, *Playing It My Way*) — so learn a few general famous books too.
 
 ```mermaid
 flowchart LR
-    A[English Literature Facts] --> B[Author - Work pairs]
-    A --> C[Literary Periods/Dates]
-    A --> D[Famous Quotes - Source]
-    A --> E[Literary Terms: epic, simile, dictionary]
+    A["English Literature Facts"] --> B["Author - Work pairs"]
+    A --> C["Literary Periods/Dates"]
+    A --> D["Famous Quotes - Source"]
+    A --> E["Literary Terms: epic, simile, sonnet"]
+    A --> F["Nicknames: Poet of Nature"]
 ```
 
-### Some author–work pairs seen in this exam bank
+### 1. Periods of English literature (timeline)
+| Period | Approx. years | Key writers |
+|---|---|---|
+| Old English (Anglo-Saxon) | 450–1066 | *Beowulf* (anonymous epic) |
+| Middle English | 1066–1500 | Geoffrey Chaucer (*The Canterbury Tales*) — "Father of English Poetry" |
+| Renaissance / Elizabethan | 1558–1603 | Shakespeare, Christopher Marlowe, Edmund Spenser (*The Faerie Queene*) |
+| Jacobean / Puritan | 1603–1660 | John Milton (*Paradise Lost*), John Donne, Ben Jonson |
+| Restoration | 1660–1700 | John Dryden, John Bunyan (*The Pilgrim's Progress*) |
+| Neo-classical / Augustan | 1700–1798 | Jonathan Swift, Alexander Pope, Samuel Johnson, Daniel Defoe |
+| **Romantic** | **1798–1832** | Wordsworth, Coleridge, Byron, Shelley, Keats, Blake (forerunner) |
+| Victorian | 1832/1837–1901 | Tennyson, Robert Browning, Charles Dickens, the Brontës, Thomas Hardy |
+| Modern | 1901–1945 | T.S. Eliot, W.B. Yeats, James Joyce, Virginia Woolf, G.B. Shaw |
+| Post-modern | 1945–now | Samuel Beckett, Harold Pinter, William Golding |
+
+- The Romantic period is usually dated from **1798** (*Lyrical Ballads* by Wordsworth and Coleridge) to **1832** (Reform Act / death of Walter Scott).
+
+```mermaid
+flowchart LR
+    p1["Old English 450-1066"] --> p2["Middle 1066-1500"]
+    p2 --> p3["Elizabethan 1558-1603"]
+    p3 --> p4["Puritan 1603-1660"]
+    p4 --> p5["Restoration 1660-1700"]
+    p5 --> p6["Augustan 1700-1798"]
+    p6 --> p7["Romantic 1798-1832"]
+    p7 --> p8["Victorian 1832-1901"]
+    p8 --> p9["Modern 1901-1945"]
+```
+
+### 2. Author–work pairs seen in this exam bank
 | Work | Author |
 |---|---|
 | Gulliver's Travels | Jonathan Swift |
@@ -1734,28 +1765,114 @@ flowchart LR
 | The Sun Also Rises | Ernest Hemingway |
 | The Luncheon | W. Somerset Maugham |
 | The Merchant of Venice ("All that glisters is not gold") | William Shakespeare |
+| Glimpses of World History | Jawaharlal Nehru |
+| Playing It My Way (autobiography) | Sachin Tendulkar |
+| "It matters not what someone is born, but what they grow to be" | J.K. Rowling (*Harry Potter and the Goblet of Fire*, said by Dumbledore) |
 
-### Key facts and periods
-| Fact | Detail |
+### 3. More high-yield author–work pairs
+| Author | Famous works |
 |---|---|
-| Shakespeare | born 1564, died 1616 |
-| Romantic Age (English literature) | roughly 1798–1832 |
-| First English dictionary | compiled by Samuel Johnson (1755) |
-| "Poet of Nature" | William Wordsworth |
-| Poet and painter both | William Blake |
+| William Shakespeare | Hamlet, Macbeth, Othello, King Lear (tragedies); The Merchant of Venice, As You Like It, Twelfth Night (comedies); Romeo and Juliet; Julius Caesar; 154 sonnets |
+| John Milton | Paradise Lost, Paradise Regained, Samson Agonistes |
+| Geoffrey Chaucer | The Canterbury Tales |
+| William Wordsworth | The Solitary Reaper, Daffodils (I Wandered Lonely as a Cloud), The Prelude, Lyrical Ballads (with Coleridge) |
+| S.T. Coleridge | The Rime of the Ancient Mariner, Kubla Khan |
+| John Keats | Ode to a Nightingale, Ode on a Grecian Urn, "A thing of beauty is a joy for ever" (Endymion) |
+| P.B. Shelley | Ode to the West Wind ("If Winter comes, can Spring be far behind?") |
+| Lord Byron | Don Juan, Childe Harold's Pilgrimage |
+| William Blake | Songs of Innocence, Songs of Experience — poet **and** painter |
+| Charles Dickens | Oliver Twist, David Copperfield, A Tale of Two Cities, Great Expectations |
+| Jane Austen | Pride and Prejudice, Emma, Sense and Sensibility |
+| Thomas Hardy | Tess of the d'Urbervilles, Far from the Madding Crowd |
+| G.B. Shaw | Arms and the Man, Pygmalion, Man and Superman, You Never Can Tell |
+| T.S. Eliot | The Waste Land, Murder in the Cathedral |
+| George Orwell | Animal Farm, Nineteen Eighty-Four |
+| Daniel Defoe | Robinson Crusoe |
+| Ernest Hemingway (American) | The Old Man and the Sea, The Sun Also Rises, A Farewell to Arms |
+| Somerset Maugham | The Luncheon, Of Human Bondage |
+| R.L. Stevenson | Treasure Island, Dr Jekyll and Mr Hyde |
+| Rabindranath Tagore | Gitanjali (Song Offerings) — Nobel Prize 1913 |
 
-### Literary terms worth knowing
+### 4. Nicknames and "firsts" (very common MCQs)
+| Title | Person |
+|---|---|
+| Poet of Nature | William Wordsworth |
+| Father of English Poetry | Geoffrey Chaucer |
+| Father of English Prose | King Alfred (some books: John Wycliffe) (verify per option list) |
+| Father of English Novel | Henry Fielding |
+| Bard of Avon / greatest dramatist | William Shakespeare |
+| Poet and painter both | William Blake (also D.G. Rossetti) |
+| Poet of Beauty | John Keats |
+| Rebel poet / Revolutionary poet (English) | P.B. Shelley |
+| First English dictionary (famous, standard exam key) | **Dr Samuel Johnson, 1755** (*A Dictionary of the English Language*). Note: Robert Cawdrey's *Table Alphabeticall* (1604) is the earliest monolingual list. |
+| Shakespeare's life | born **1564**, died **1616**, Stratford-upon-Avon |
+
+### 5. Famous quotations and their source
+| Quote | Source |
+|---|---|
+| "All that glisters is not gold" | *The Merchant of Venice* (Shakespeare) |
+| "To be, or not to be: that is the question" | *Hamlet* |
+| "Frailty, thy name is woman" | *Hamlet* |
+| "Et tu, Brute?" | *Julius Caesar* |
+| "What's in a name? That which we call a rose…" | *Romeo and Juliet* |
+| "All the world's a stage" | *As You Like It* |
+| "A thing of beauty is a joy for ever" | Keats, *Endymion* |
+| "If Winter comes, can Spring be far behind?" | Shelley, *Ode to the West Wind* |
+| "Water, water, every where, nor any drop to drink" | Coleridge, *The Rime of the Ancient Mariner* |
+| "All animals are equal, but some animals are more equal than others" | Orwell, *Animal Farm* |
+| "It matters not what someone is born, but what they grow to be" | Rowling, *Harry Potter and the Goblet of Fire* |
+
+### 6. Literary terms worth knowing
 | Term | Meaning |
 |---|---|
-| Epic | A long narrative poem about heroic deeds |
+| Epic | A long narrative poem about heroic deeds (e.g. *Paradise Lost*, *Beowulf*) |
+| Sonnet | A 14-line poem (Petrarchan 8+6, Shakespearean 4+4+4+2) |
+| Ode | A serious lyric poem addressed to a person/thing |
+| Elegy | A poem of mourning for the dead (e.g. Gray's *Elegy Written in a Country Churchyard*) |
+| Ballad | A short narrative poem/song for singing |
+| Lyric | A short poem expressing personal feelings |
+| Tragedy / Comedy | Play ending in disaster / happy ending |
 | Simile | Comparing two unlike things using "like" or "as" |
 | Metaphor | A comparison made without "like/as" (direct) |
 | Digression | A passage that departs from the main topic |
 | Syntax | The branch of grammar dealing with sentence formation |
+| Autobiography / Biography | Life story written by oneself / by another person |
+
+### 7. Comparison — easily confused authors
+| Pair | Difference |
+|---|---|
+| Wordsworth vs Coleridge | Both wrote *Lyrical Ballads* (1798); Wordsworth = nature, everyday life; Coleridge = supernatural (*Ancient Mariner*) |
+| Shaw vs Shakespeare | Shaw = modern Irish playwright (*Arms and the Man*); Shakespeare = Elizabethan |
+| Swift vs Defoe | Swift = *Gulliver's Travels* (satire); Defoe = *Robinson Crusoe* |
+| Hemingway vs Maugham | Hemingway = American novelist; Maugham = British, *The Luncheon* |
+| Keats vs Shelley | Keats = beauty, odes; Shelley = revolution, *Ode to the West Wind* |
+
+### Common exam traps & quick MCQ facts
+- *You Never Can Tell* and *Arms and the Man* → **G.B. Shaw** (not Shakespeare).
+- *The Sun Also Rises* → **Hemingway**.
+- *The Luncheon* → **Somerset Maugham**.
+- *The Solitary Reaper* → **Wordsworth**, also the "Poet of Nature".
+- Poet + painter → **William Blake**.
+- First (standard) English dictionary → **Samuel Johnson (1755)**.
+- Shakespeare born **1564**.
+- Romantic period → **1798–1832**.
+- The correct quotation is "All that **glisters** is not gold" (*The Merchant of Venice*); "glitters" is the popular version.
+- Epic = long narrative poem on heroic deeds.
+- *Glimpses of World History* → **Jawaharlal Nehru** (letters to his daughter Indira).
+- *Playing It My Way* → **Sachin Tendulkar**.
+- *Gulliver's Travels* → **Jonathan Swift** (1726).
 
 ### How to prepare
 - Learn author–work pairs as flashcards; group by period (Elizabethan, Romantic, Modern) to remember more easily.
 - When a fact is a specific number, date, or name you are not 100% sure of, treat it as "(verify)" and re-check it in a reliable source before relying on it in an exam.
+
+### How to answer the previous questions
+- **"Who wrote X?"** (You Never Can Tell, Arms and the Man → Shaw; The Sun Also Rises → Hemingway; The Luncheon → Maugham; The Solitary Reaper → Wordsworth; Gulliver's Travels → Swift; Glimpses of World History → Nehru; Playing It My Way → Tendulkar) → sections 2–3.
+- **Dates/periods** (Shakespeare born 1564; Romantic period 1798–1832) → sections 1 and 4.
+- **"What is an Epic?"** → long narrative poem about heroic deeds → section 6.
+- **Nicknames** ("Poet of Nature" → Wordsworth; poet & painter → Blake) → section 4.
+- **First English dictionary** → Samuel Johnson (1755) → section 4.
+- **Quote source** ("It matters not what someone is born…" → J.K. Rowling; "All that glitters is not gold" → *The Merchant of Venice*) → section 5.
 
 *Source: own knowledge (standard English literature reference facts)*
 
@@ -1785,33 +1902,127 @@ flowchart LR
 
 ### What are articles and determiners?
 - **Articles** (a, an, the) and **determiners** (this, some, much, many, either, every…) come before a noun to show whether it is specific, general, one, or some quantity of it.
+- **Determiner** is the bigger family; articles are just three members of it. A determiner always comes **before** a noun (and before any adjective of that noun): *the **big** house*, *many **new** students*.
+- Bangla has no articles, so Bangladeshi learners often drop them ("He joined army") or add them wrongly ("The gold is precious"). That is why 13 MCQ + 2 written questions came from this small topic.
 
 ```mermaid
 flowchart TD
-    A[Noun coming up] --> B{Countable or Uncountable?}
-    B -->|Countable, one, first mention| C[a / an]
-    B -->|Specific, already known, unique| D[the]
-    B -->|Uncountable or general plural| E[No article / some determiner]
+    A["Noun coming up"] --> B{"Countable or Uncountable?"}
+    B -->|"Countable, one, first mention"| C["a / an"]
+    B -->|"Specific, already known, unique"| D["the"]
+    B -->|"Uncountable or general plural"| E["No article / some determiner"]
 ```
 
-### a vs an — sound, not spelling
-- Use **"an"** before a **vowel sound**, not just a vowel letter: *an hour* (silent h), *an MBA* (sounds "em"), but *a European* (sounds "yu-"), *a unit* (sounds "yu-").
+### 1. Kinds of determiners
+| Kind | Words | Example |
+|---|---|---|
+| Articles | a, an (indefinite); the (definite) | a pen, an hour, the sun |
+| Demonstratives | this, that, these, those | this book, those boys |
+| Possessives | my, your, his, her, its, our, their | my car |
+| Quantifiers | some, any, much, many, few, little, a lot of, enough, several, all, no | much time, many people |
+| Distributives | each, every, either, neither | either side, every student |
+| Numbers | one, two, first, second | the first prize |
+| Interrogatives | which, what, whose | Which book? |
 
-### the — when to use it
-- Use **"the"** for something already mentioned, unique in the world (*the sun, the sky*), or made specific by context (*the ant is an intelligent insect* — the species as a whole).
-- No article for a general/uncountable statement: *Gold is a precious metal* (gold = general substance, no article; "a precious metal" = one example, needs "a").
+- "Will it take **much** time?" → the determiner is **much** (quantifier before *time*).
 
-### Countable vs uncountable quantifiers
-| Countable (many, few, a few) | Uncountable (much, little, a little) |
-|---|---|
-| many opportunities | much traffic |
-| few students | little milk |
-| a few students (some, positive) | a little milk (some, positive) |
+### 2. a vs an — sound, not spelling
+- Use **"an"** before a **vowel sound**, not just a vowel letter: *an hour* (silent h), *an honest man*, *an MBA* (sounds "em"), *an SSC exam* ("es"), *an X-ray* ("eks").
+- Use **"a"** before a **consonant sound**, even if the letter is a vowel: *a European* (sounds "yu-"), *a unit* (sounds "yu-"), *a university*, *a one-eyed man* (sounds "wan"), *a useful book*.
 
-### Common determiner traps
-- **"Either"** = one or the other of exactly two (*either side of the street*).
-- **"No more and no less"** — a fixed idiom for "exactly that number".
-- **"How much"** (uncountable) vs **"how many"** (countable): *"How much sugar do you want?"*
+| Word | Sound starts with | Article |
+|---|---|---|
+| hour, honest, heir, honour | vowel (h silent) | an |
+| MP, MBA, NGO, SSC, FIR | "em, en, es, ef" | an |
+| European, unit, university, uniform, union | "yu" | a |
+| one, one-eyed, once | "wa" | a |
+| hotel, historic, house | h sounded | a |
+
+### 3. "the" — when to use it
+- Use **"the"** for something already mentioned, unique in the world (*the sun, the sky, the earth*), or made specific by context (*the book on the table*).
+- Superlatives and ordinals: *the best, the first, the only*.
+- Rivers, seas, oceans, mountain ranges, groups of islands: *the Padma, the Bay of Bengal, the Himalayas*.
+- Famous books and newspapers: *the Quran, the Daily Star*.
+- Species as a whole (singular): *The ant is an intelligent insect.*
+- Adjective used as a class of people: *the poor, the rich*.
+- Musical instruments: *play the guitar*.
+- Before a comparative used twice: *The more, the better.*
+
+### 4. Zero article (no article)
+- General uncountable nouns and abstract ideas: *Gold is a precious metal. Money cannot buy happiness. Honesty is the best policy.*
+- General plural nouns: *Dogs are faithful.*
+- Names of people, countries (most), cities, languages, subjects, meals, games: *Karim, Bangladesh, Dhaka, English, mathematics, breakfast, football*.
+  - Exceptions: *the USA, the UK, the Netherlands* (republic/kingdom/plural).
+- Institutions used for their main purpose: *go to school / to bed / to hospital / to church* (but *go to the school* to meet a teacher).
+- Gold is a precious metal: *gold* = general substance, no article; "a precious metal" = one example, needs "a".
+
+### 5. Countable vs uncountable quantifiers
+| Countable (many, few, a few) | Uncountable (much, little, a little) | Both |
+|---|---|---|
+| many opportunities | much traffic | a lot of / lots of |
+| few students | little milk | some (positive), any (negative/question) |
+| a few students (some, positive) | a little milk (some, positive) | enough, no, all |
+| How many books? | How much sugar? | plenty of |
+| number of | amount of | — |
+
+- **Few / little** (without *a*) = hardly any (negative idea): "**Few** students can afford this high fee, so they need scholarships."
+- **A few / a little** = some (positive idea): "I have **a little** money; let's buy tea."
+- **The few / the little** = all of the small amount: "He spent **the little** money he had."
+- Affirmative sentences usually use *a lot of* instead of *much*: "There is **a lot of** traffic / **heavy** traffic on the roads today."
+
+### 6. Distributive determiners
+| Word | Use | Example |
+|---|---|---|
+| Either | one or the other of **two** | You can park on **either** side of the street. |
+| Neither | not one and not the other of two | Neither answer is correct. |
+| Each | every one taken separately (2 or more) | Each student has a book. |
+| Every | all members as a group (3 or more), singular noun | Every student is present. |
+
+### Worked examples
+1. "____ sun came out right after ____ rain and there was ____ beautiful rainbow in ____ sky." → **The** sun (unique) … **the** rain (specific, just happened) … **a** beautiful rainbow (one, first mention) … **the** sky (unique).
+2. "There is ____ milk in the bottle." → uncountable → **little / some / a little** (choose by meaning: "only little" vs "some").
+3. "I have enrolled in ____ European University." → *European* sounds "yu" → **a**.
+4. "I saw ____ one-eyed man." → *one* sounds "wan" → **a**.
+5. "Football is ____ popular game." → **a** (one popular game among many); "Money cannot buy ____ happiness." → **no article** (abstract noun).
+6. "Metre is ____ unit of length." → *unit* sounds "yu" → **a**.
+
+### 7. Comparison table — close concepts
+| Pair | Difference | Example |
+|---|---|---|
+| a vs the | any one vs a specific one | I saw a dog. The dog was black. |
+| few vs a few | hardly any vs some | Few came (disappointing). A few came (some did). |
+| much vs many | uncountable vs countable | much water, many bottles |
+| each vs every | separate vs whole group | each of the two; every one of 30 |
+| either vs any | of two vs of more than two | either hand; any day of the week |
+| some vs any | positive vs negative/question | I have some. Do you have any? |
+
+### Common exam traps & quick MCQ facts
+- *An hour, an honest man, an MBA, an M.A.* — vowel **sound**.
+- *A university, a European, a unit, a one-eyed man, a useful thing* — consonant **sound**.
+- *How much* + uncountable (sugar, money, time); *how many* + countable plural.
+- *Few* = negative sense; *a few* = positive sense.
+- *Traffic, information, advice, furniture, luggage, news* are uncountable — no *a*, no *-s*.
+- *Either side* (of two sides of a street).
+- "No more and no less" — fixed phrase = exactly.
+- No article before abstract nouns used generally (*happiness, honesty*).
+- *The* before unique things (*the sun, the sky*) and superlatives.
+- "Will it take much time?" → *much* is the determiner.
+- Determiner comes before adjectives: *a beautiful rainbow*.
+
+### How to answer the previous questions
+- **"___ sugar do you want?"** → **How much** (sugar is uncountable).
+- **"There is ___ milk in the bottle"** → **little / some** (uncountable quantifier).
+- **"There is ___ on the roads today"** → **heavy traffic / a lot of traffic** (uncountable, no *a*).
+- **"There are ___ opportunities"** → **many / a lot of** (countable plural).
+- **"As ___ of the students can afford…"** → **few** (negative sense → need scholarships).
+- **"Metre is ___ unit of length"** → **a**.
+- **"Park on ___ side of the street"** → **either**.
+- **"Which word is the determiner in 'Will it take much time?'"** → **much**.
+- **"Enrolled in ___ European University"** → **a**.
+- **The sun / the rain / a beautiful rainbow / the sky** → Worked example 1.
+- **"No ___ and ___"** → **no more and no less**.
+- **"Indicate/choose the correct sentence"** → check a/an by sound, *the* with unique things, no article with abstract nouns, much/many.
+- **Written gaps** (Football is **a** popular game; Money cannot buy **(no article)** happiness; I saw **a** one-eyed man) → Worked examples 4–5.
 
 *Source: own knowledge (standard English article/determiner rules)*
 
@@ -1838,34 +2049,116 @@ flowchart TD
 
 ### What is voice?
 - **Active voice**: the subject does the action (*He wrote a letter*). **Passive voice**: the subject receives the action (*A letter was written by him*). Passive is used when the doer is unknown, unimportant, or when the receiver of the action matters more.
+- Real-life analogy: the same photo can be described as "Rahim took the photo" (focus on the photographer) or "The photo was taken by Rahim" (focus on the photo).
+- Only **transitive verbs** (verbs with an object) have a passive form.
 
 ```mermaid
 flowchart LR
-    A[Active: Subject does the action] -->|move object to front, add be + past participle| B[Passive: Subject receives the action]
-    B -->|by + doer, optional| C[Agent, only if needed]
+    A["Active: Subject does the action"] -->|"move object to front, add be + past participle"| B["Passive: Subject receives the action"]
+    B -->|"by + doer, optional"| C["Agent, only if needed"]
 ```
 
 ### The core transformation rule
 1. The **object** of the active sentence becomes the **subject** of the passive sentence.
-2. Add the correct form of **"be"** matching the original tense, then the **past participle** of the main verb.
-3. The original subject becomes an optional **"by ..."** phrase at the end.
+2. Add the correct form of **"be"** matching the original tense, then the **past participle** (V3) of the main verb.
+3. The original subject becomes an optional **"by ..."** phrase at the end (in object form: *by him, by them, by us*).
+4. Pronoun changes: I → me, we → us, he → him, she → her, they → them (and the reverse when an object becomes subject: *me → I*, *her → she*).
+5. Keep the **tense** exactly the same.
 
-| Tense | Active | Passive |
+### Full tense table (verb = *write*, object = *a letter*)
+| Tense | Active | Passive (be-form + V3) |
 |---|---|---|
-| Present Simple | He writes a letter. | A letter is written by him. |
-| Past Simple | He wrote a letter. | A letter was written by him. |
-| Present Perfect | He has done a great job. | A great job has been done by him. |
-| Future Simple | He will estimate the cost. | The cost will be estimated. |
-| Continuous | Someone is calling me. | I am being called. |
+| Present Simple | He writes a letter. | A letter **is written** by him. |
+| Present Continuous | He is writing a letter. | A letter **is being written** by him. |
+| Present Perfect | He has written a letter. | A letter **has been written** by him. |
+| Past Simple | He wrote a letter. | A letter **was written** by him. |
+| Past Continuous | He was writing a letter. | A letter **was being written** by him. |
+| Past Perfect | He had written a letter. | A letter **had been written** by him. |
+| Future Simple | He will write a letter. | A letter **will be written** by him. |
+| Future Perfect | He will have written a letter. | A letter **will have been written** by him. |
+| Modals | He can/must/should write a letter. | A letter **can/must/should be written** by him. |
+| Infinitive | It is time to shut the shop. | It is time **for the shop to be shut**. |
+
+- Perfect continuous tenses (*has been writing*) and future continuous are normally **not** changed into passive.
 
 ### Passive of questions
-- The auxiliary verb moves before the subject, and "who" becomes **"by whom"**: *"Who taught her such things?"* → *"By whom was she taught such things?"*
+| Question type | Rule | Active → Passive |
+|---|---|---|
+| Yes/No (Do/Does/Did) | Use *Am/Is/Are/Was/Were* + subject + V3 + by… | *Did you do the sum?* → **Was the sum done by you?** |
+| Wh- (how, why, when, where) | Wh-word + be + new subject + V3 + by… | *How did you do it?* → **How was it done by you?** |
+| Who (subject) | *Who* → **By whom** + be + new subject + V3 | *Who taught her such things?* → **By whom was she taught such things?** |
+| Who (continuous) | *By whom* + am/is/are + being + V3 | *Who is calling me?* → **By whom am I being called?** |
+| What (object) | What + be + V3 + by… | *What did he say?* → **What was said by him?** |
 
-### Verbs with "to" instead of "by" in passive
-- A few verbs (*know, ask*) commonly take "to" for the person affected: *"I know you"* → *"You are known to me."*
+### Imperative sentences
+- Use **Let + object + be + V3**: *Open the door.* → **Let the door be opened.**
+- Polite request: *Please help me.* → **You are requested to help me.**
+- Negative: *Do not insult the poor.* → **Let the poor not be insulted.**
+
+### Sentences with two objects
+- *He gave me a book.* → **I was given a book by him.** (person-object as subject — more common) **or** *A book was given to me by him.*
+- *He wrote a letter to me.* → **A letter was written to me by him.**
+
+### Sentences with a clause object (*that*-clause)
+- *We hope that we shall win the match.* → **It is hoped (by us) that we shall win the match.**
+- *People say that he is honest.* → **It is said that he is honest.** / **He is said to be honest.**
+- *We knew what she thought.* ↔ *What she thought was known to us.* (So the **active** of "What she thinks was known to us" is **"We knew what she thought(s)."**)
+
+### Verbs with "to/with/at/in" instead of "by" in passive
+| Active | Passive |
+|---|---|
+| I know you. | You are known **to** me. |
+| The news pleased me. | I was pleased **with/at** the news. |
+| His behaviour surprised me. | I was surprised **at** his behaviour. |
+| The jar contains water. | Water is contained **in** the jar. |
+| Smoke filled the room. | The room was filled **with** smoke. |
+| The result disappointed us. | We were disappointed **with/at** the result. |
+| Everybody loves him. | He is loved **by** everybody. |
+
+### Continuous passive from context
+- "There was somebody walking behind us. I thought we **were being followed**." (past continuous passive: *was/were + being + V3*).
 
 ### When NOT to use passive
-- **Intransitive verbs** (no object, like "cry", "sleep", "arrive") cannot be made passive — there is nothing to move to the subject position.
+- **Intransitive verbs** (no object, like "cry", "sleep", "arrive", "die") cannot be made passive — there is nothing to move to the subject position. "My father was died" is wrong; "My father died" is right.
+- Do not change *have* (= possess), *resemble*, *lack*, *fit*, *suit* into passive: "He has a car" stays active.
+
+### Worked examples
+1. **"He has done a great job."** → object *a great job* → present perfect → *has been* + *done* → **A great job has been done by him.**
+2. **"It is time to shut up the shop."** → infinitive passive → **It is time for the shop to be shut up.**
+3. **"Who is calling me?"** → *Who* → *By whom*; present continuous → *am being* → **By whom am I being called?**
+4. **"Did you do the sum?"** → **Was the sum done by you?**
+5. **Passive → active: "What she thinks was known to us."** → doer *us* → *We*; *was known* → past simple *knew* → **We knew what she thought.**
+
+### Active vs passive — comparison
+| Point | Active | Passive |
+|---|---|---|
+| Focus | Doer | Receiver / action |
+| Length | Shorter, direct | Longer |
+| Common use | Stories, speech | Science, news, official notices ("Smoking is prohibited") |
+| Doer | Always stated | Often omitted |
+| Verb form | Normal tense | be + V3 |
+
+### Common exam traps & quick MCQ facts
+- *Who* → **By whom** in passive.
+- *I know you* → **You are known to me** (not *by me*).
+- Passive continuous needs **being**: *is being written*, *was being followed*.
+- Passive perfect needs **been**: *has been done*.
+- Modal passive: *must be done*, *can be written*.
+- Intransitive verbs (*die, sleep, arrive, happen*) → no passive.
+- Imperative → *Let … be + V3*.
+- *We hope that…* → *It is hoped that…*.
+- Do not change the tense when changing the voice.
+- Pronouns after *by* are in object form: *by him, by us, by them*.
+
+### How to answer the previous questions
+- **Who-questions** (Who taught her such things? → *By whom was she taught such things?*; Who is calling me? → *By whom am I being called?*) → question table.
+- **That-clause** (We hope that we shall win the match → *It is hoped that we shall win the match.*).
+- **Simple past / perfect** (He wrote a letter to me → *A letter was written to me by him*; He has done a great job → *A great job has been done by him*).
+- **I know you** → *You are known to me.*
+- **Infinitive** (It is time to shut up the shop → *It is time for the shop to be shut up.*).
+- **Context completion** (somebody walking behind us → *we were being followed*).
+- **Passive → active** (What she thinks was known to us → *We knew what she thought.*).
+- **Written questions** (Did you do the sum? → *Was the sum done by you?*; How did you do it? → *How was it done by you?*).
 
 *Source: own knowledge (standard English active/passive voice rules)*
 
