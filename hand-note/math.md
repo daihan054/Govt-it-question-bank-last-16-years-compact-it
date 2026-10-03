@@ -5755,6 +5755,13 @@ No question from this topic has appeared yet. Likely patterns and approach:
 
 **Why it may come:** the paper has already asked for mean, median and mode. Standard deviation is the natural next question, and it also appears in the statistics sections of bank IT papers and in data-science style questions.
 
+### What this topic is about (simple first)
+- The **mean** tells you the centre of the data. It does **not** tell you how scattered the values are.
+- **Dispersion** (also called **spread** or **variability**) = how far the values lie from the centre.
+- Small dispersion → values are packed close together → data is **consistent / reliable**.
+- Large dispersion → values are spread out → data is **inconsistent / risky**.
+- Real-life analogy: two batsmen both average 50 runs. One scores 48, 50, 52 every match; the other scores 0, 100, 50. The averages match, but the first batsman is far more **consistent**. Standard deviation is the number that captures this difference.
+
 ### Why spread matters
 Two data sets can have the **same mean** and be completely different.
 ```
@@ -5763,9 +5770,27 @@ Two data sets can have the **same mean** and be completely different.
 ```
 A measure of **dispersion** describes that difference.
 
-### The measures
+### Types of measures of dispersion
+| Type | What it is | Example use |
+|---|---|---|
+| **Absolute measures** | Have the same unit as the data (Tk, cm, marks) | Range, quartile deviation, mean deviation, SD |
+| **Relative measures** | Unit-free ratios or percentages, so two different data sets can be compared | Coefficient of range, coefficient of variation |
+
+The individual measures, from the roughest to the best:
+- **Range** — largest minus smallest. Quick, but uses only two values, so one extreme value distorts it.
+- **Quartile deviation (semi-interquartile range)** — `(Q3 − Q1)/2`. Ignores the top and bottom 25%, so it is not disturbed by extreme values.
+- **Mean deviation (average deviation)** — the average of the absolute distances from the mean (or median). Uses all values but the absolute sign makes algebra awkward.
+- **Variance** — the average of the **squared** distances from the mean. Unit is the square of the data unit (Tk²).
+- **Standard deviation (SD, σ)** — the square root of variance. Same unit as the data. The most used measure.
+- **Coefficient of variation (CV)** — SD as a percentage of the mean. Used to compare consistency of two groups.
+
+### The measures (formulas)
 ```
    Range = maximum - minimum
+   Coefficient of range = (max - min) / (max + min)
+
+   Quartile deviation QD = (Q3 - Q1) / 2
+   Interquartile range IQR = Q3 - Q1
 
    Mean deviation = sum | x - mean | / n
 
@@ -5776,14 +5801,31 @@ A measure of **dispersion** describes that difference.
 
    Coefficient of variation CV = (sigma / mean) x 100 %
 ```
+Symbols explained:
+- `x` = each individual value; `n` = number of values.
+- `mean` (written `x̄` for a sample, `μ` for a population) = sum of values ÷ n.
+- `Σ` (sum) = add the quantity for every value.
+- `|x − mean|` = distance ignoring the sign (absolute value).
+- `σ²` (sigma squared) = population variance; `σ` = population SD.
+- `s²`, `s` = sample variance and sample SD.
+- `Q1`, `Q3` = first and third quartiles (25% and 75% points of the sorted data).
+
 The sample version divides by `n − 1` (Bessel's correction) because a sample underestimates the true spread.
 
-### Worked example
+### How to compute SD — step by step
+1. Find the mean.
+2. Subtract the mean from every value (these are the **deviations**). Their sum is always **0** — a quick check.
+3. Square every deviation (this removes the minus signs).
+4. Add the squares.
+5. Divide by `n` (population) or `n − 1` (sample) → variance.
+6. Take the square root → standard deviation.
+
+### Worked example 1 — direct method
 Data: 2, 4, 4, 4, 5, 5, 7, 9.
 ```
    n = 8,  sum = 40,  mean = 5
 
-   deviations : -3, -1, -1, -1, 0, 0, 2, 4
+   deviations : -3, -1, -1, -1, 0, 0, 2, 4     (sum = 0, check)
    squares    :  9,  1,  1,  1, 0, 0, 4, 16   -> total 32
 
    Population variance = 32 / 8 = 4
@@ -5794,6 +5836,7 @@ Data: 2, 4, 4, 4, 5, 5, 7, 9.
 ### The shortcut formula
 ```
    sigma^2 = ( sum x^2 ) / n  -  (mean)^2
+   In words: "mean of the squares minus square of the mean"
 ```
 Using the same data: `Σx² = 4+16+16+16+25+25+49+81 = 232`.
 ```
@@ -5801,14 +5844,67 @@ Using the same data: `Σx² = 4+16+16+16+25+25+49+81 = 232`.
 ```
 Use this whenever the mean is not a whole number.
 
+### Worked example 2 — shortcut with a non-integer mean
+Find the SD of 1, 2, 3, 4, 5, 6 (population).
+```
+   n = 6, sum = 21, mean = 3.5
+   sum x^2 = 1 + 4 + 9 + 16 + 25 + 36 = 91
+   variance = 91/6 - 3.5^2 = 15.1667 - 12.25 = 2.9167
+   SD = sqrt(2.9167) = 1.708 (approx)
+```
+**Shortcut for the first n natural numbers:** variance = `(n² − 1)/12`. For n = 6: `35/12 = 2.9167` ✔.
+
+### Worked example 3 — frequency table
+| x | f | f·x | f·x² |
+|---|---|---|---|
+| 10 | 2 | 20 | 200 |
+| 20 | 3 | 60 | 1200 |
+| 30 | 5 | 150 | 4500 |
+| **Total** | **10** | **230** | **5900** |
+```
+   mean = sum(f x)/sum(f) = 230/10 = 23
+   variance = sum(f x^2)/sum(f) - mean^2 = 590 - 529 = 61
+   SD = sqrt(61) = 7.81 (approx)
+```
+For grouped data (class intervals), use the **class mid-point** as `x`.
+
+### Worked example 4 — mean deviation and range
+Data: 3, 7, 8, 10, 12.
+```
+   mean = 40/5 = 8
+   |x - 8| : 5, 1, 0, 2, 4  -> sum = 12
+   Mean deviation = 12/5 = 2.4
+   Range = 12 - 3 = 9
+   Coefficient of range = 9/15 = 0.6
+```
+
+### Worked example 5 — sample vs population
+Data 4, 8, 6 (a sample).
+```
+   mean = 6, squared deviations = 4, 4, 0 -> total 8
+   Population variance = 8/3 = 2.67
+   Sample variance     = 8/2 = 4      -> s = 2
+```
+If the question says "sample", divide by `n − 1`. If it says nothing, most bank/govt MCQs expect `n` (verify against the options — usually only one matches).
+
 ### Properties worth memorising
-| Change to the data | Effect on mean | Effect on SD |
-|---|---|---|
-| Add `c` to every value | Mean increases by `c` | **Unchanged** |
-| Multiply every value by `c` | Mean multiplied by `c` | SD multiplied by `|c|` |
-| All values identical | Mean = that value | **SD = 0** |
+| Change to the data | Effect on mean | Effect on SD | Effect on variance |
+|---|---|---|---|
+| Add `c` to every value | Mean increases by `c` | **Unchanged** | Unchanged |
+| Subtract `c` from every value | Mean decreases by `c` | **Unchanged** | Unchanged |
+| Multiply every value by `c` | Mean × `c` | SD × `|c|` | Variance × `c²` |
+| Divide every value by `c` | Mean ÷ `c` | SD ÷ `|c|` | Variance ÷ `c²` |
+| All values identical | Mean = that value | **SD = 0** | 0 |
 
 Adding a constant shifts the whole data set but does not stretch it, so the spread cannot change. This is a favourite MCQ.
+
+**Example.** SD of 2, 4, 6 is `1.633`. SD of 102, 104, 106 is also `1.633`. SD of 20, 40, 60 is `16.33` (10 times).
+
+Other facts:
+- SD and variance are **never negative**.
+- SD is **zero only** when all values are equal.
+- For two values `a, b`, the population SD = `|a − b|/2`.
+- For a roughly normal data set: `QD ≈ (2/3) SD`, `MD ≈ (4/5) SD` (verify).
 
 ### Normal distribution — the empirical rule
 For roughly bell-shaped data:
@@ -5817,6 +5913,9 @@ For roughly bell-shaped data:
    about 95% within  2 SD
    about 99.7% within 3 SD
 ```
+**Example.** Exam marks have mean 60 and SD 8. About 95% of students scored between `60 − 16 = 44` and `60 + 16 = 76`.
+
+**z-score** (standard score) = `(x − mean)/SD` — tells how many SDs a value lies from the mean. A mark of 76 above has `z = 2`.
 
 ### Comparing two groups
 Use the **coefficient of variation**, not the raw SD, when the means differ.
@@ -5825,6 +5924,24 @@ Use the **coefficient of variation**, not the raw SD, when the means differ.
    Group B : mean 200, SD 10 -> CV = 5%
    Group B is MORE consistent, even though its SD is larger.
 ```
+Rule: **lower CV = more consistent / more uniform / less variable**.
+
+### Comparison: dispersion measures
+| Measure | Uses all values? | Affected by extremes? | Unit | Best for |
+|---|---|---|---|---|
+| Range | No (2 values) | Very much | Data unit | Quick rough idea, quality control |
+| Quartile deviation | No (middle 50%) | No | Data unit | Skewed data, open-ended classes |
+| Mean deviation | Yes | Somewhat | Data unit | Simple average spread |
+| Standard deviation | Yes | Yes | Data unit | Most statistical work |
+| Variance | Yes | Yes | Unit squared | Theory, adding spreads |
+| Coefficient of variation | Yes | Yes | None (%) | Comparing two groups |
+
+### Mean vs variance vs SD — quick distinction
+| | Mean | Variance | SD |
+|---|---|---|---|
+| Measures | Centre | Spread (squared) | Spread |
+| Can be negative? | Yes | No | No |
+| Changes when a constant is added? | Yes | No | No |
 
 ```mermaid
 flowchart LR
@@ -5836,11 +5953,45 @@ flowchart LR
 ```
 Deviation, square, average, root — the four steps never change.
 
+### Applications
+- **Finance / banking:** SD of returns = risk (volatility) of a share or fund.
+- **Quality control:** a machine filling 500 g packets should have a very small SD.
+- **Exams:** comparing consistency of two students or two classes (use CV).
+- **IT / data science:** feature scaling (z-score normalisation), anomaly detection (values beyond 3 SD).
+
 ### Common mistakes
 - Forgetting the square root at the end, and reporting the variance as the SD.
 - Dividing by `n` when the question says "sample" (use `n − 1`).
 - Thinking SD changes when a constant is added to every value.
 - Comparing SDs of two groups with very different means, instead of comparing CVs.
+- In a frequency table, dividing by the number of rows instead of `Σf`.
+- Squaring the sum (`(Σx)²`) when the formula wants the sum of squares (`Σx²`).
+
+### Common exam traps & quick MCQ facts
+- SD is the **square root** of variance; variance = SD².
+- SD of a constant data set (5, 5, 5) = **0**.
+- Adding 10 to every value: mean +10, SD **same**.
+- Multiplying every value by 3: SD × 3, variance × 9.
+- SD and variance can never be negative.
+- Sum of deviations from the mean is always **0**.
+- Sum of **squared** deviations is least when taken about the **mean**.
+- Mean deviation is least when taken about the **median**.
+- CV is unit-free; lower CV → more consistent.
+- Variance of the first n natural numbers = `(n² − 1)/12`.
+- Empirical rule: 68 – 95 – 99.7.
+- Range is the simplest measure; SD is the most reliable and most widely used.
+- Quartile deviation is not affected by extreme values.
+- Unit of variance = square of the data unit.
+
+### How to answer the previous questions
+No question from this topic has appeared yet. Likely patterns and approach:
+- **"Find the SD/variance of these numbers":** mean → deviations → square → average → root (Examples 1, 2). Use the shortcut `Σx²/n − mean²` when the mean is a decimal.
+- **"Find the SD from a frequency table":** build `f·x` and `f·x²` columns; divide by `Σf` (Example 3).
+- **"If every value is increased by k / multiplied by k, the new SD is…":** use the properties table (add → same, multiply → × |k|).
+- **"Which group is more consistent?":** compute CV = SD/mean × 100; smaller CV wins.
+- **"Find mean deviation / range / coefficient of range":** Example 4.
+- **"Sample SD":** divide by `n − 1` (Example 5).
+- **"What percentage lies within 2 SD?":** empirical rule → about 95%.
 
 *Source: own knowledge*
 
@@ -5848,8 +5999,22 @@ Deviation, square, average, root — the four steps never change.
 
 **Why it may come:** every bank recruitment paper (BIBM, ANZA, IBA) carries a data-interpretation set, and this bank's papers are largely bank-exam papers. It is pure percentage-and-ratio work dressed up as a table, so it is high scoring once the method is fixed.
 
+### What this topic is about
+- **Data interpretation (DI)** means reading numbers presented as a table, bar chart, line graph or pie chart, and answering questions about them.
+- The maths is simple (percentage, ratio, average, growth). The skill is **reading carefully** and **calculating fast**.
+- Real-life analogy: reading a bank statement or a cricket scorecard — you pick the needed numbers and compare them.
+
 ### What a DI question set looks like
 A table, bar chart, line graph or pie chart is given, followed by 4–5 questions: totals, percentages, ratios, averages, growth rates and "by how much more".
+
+| Chart type | Best for | What to read |
+|---|---|---|
+| Table | exact values | row × column cells |
+| Bar chart | comparing items | bar heights (check the scale) |
+| Stacked bar | parts of a total | each segment = top − bottom |
+| Line graph | change over time | slope = rate of change |
+| Pie chart | share of a whole | angle or percent |
+| Mixed (table + chart) | two related data sets | link them through a common item |
 
 ### The method
 ```
@@ -5861,7 +6026,19 @@ A table, bar chart, line graph or pie chart is given, followed by 4–5 question
 ```
 Most time is lost by computing every cell in advance. Never do that.
 
-### Worked example
+### Core formulas
+```
+   Percentage share       = part / total x 100
+   Percentage change      = (new - old) / old x 100
+   Percentage point change = new% - old%        (a DIFFERENT thing)
+   Ratio                  = a : b  (simplify)
+   Average                = total / number of items
+   CAGR = [ (final/initial)^(1/n) - 1 ] x 100   (n = number of years)
+   "A is what % more than B" = (A - B)/B x 100   (base = B)
+   "B is what % less than A" = (A - B)/A x 100   (base = A)
+```
+
+### Worked example 1 (table)
 Sales of a company (Tk in lakh):
 
 | Year | Product A | Product B | Total |
@@ -5889,6 +6066,11 @@ Sales of a company (Tk in lakh):
    2024 : 120/300 = 40%
    -> 2022 and 2024 tie at 40%
 ```
+**(v) By what percent are A's 2024 sales more than B's?**
+```
+   (180 - 120)/120 x 100 = 50%      (B's sales are 33.3% less than A's)
+```
+**(vi) Year-on-year growth of A:** 2023: `30/120 = 25%`; 2024: `30/150 = 20%`. Same absolute rise (30), smaller percentage — the base grew.
 
 ### Pie charts
 ```
@@ -5900,21 +6082,38 @@ Sales of a company (Tk in lakh):
 ```
 Convert degrees to percent immediately — that single step makes every pie question a percentage question.
 
-### Growth and change
+**Worked example 2 (pie).** A family's monthly budget is Tk 40,000. Food takes 108°, rent 90°, education 72°, others 90°.
 ```
-   Percentage change = (new - old)/old x 100
-   Percentage point change = new% - old%      (a DIFFERENT thing)
+   Food      = 108/360 = 30%  -> Tk 12,000
+   Rent      =  90/360 = 25%  -> Tk 10,000
+   Education =  72/360 = 20%  -> Tk 8,000
+   Others    =  90/360 = 25%  -> Tk 10,000
+   Food is how much more than education? 12,000 - 8,000 = Tk 4,000 (50% more)
+```
 
-   CAGR = [ (final/initial)^(1/n) - 1 ] x 100
+### Bar and line graphs
+**Worked example 3 (line graph).** A bank's deposits (Tk crore): 2020: 500, 2021: 550, 2022: 660, 2023: 726.
 ```
+   Growth 2021 = 50/500 = 10%
+   Growth 2022 = 110/550 = 20%   <- steepest rise in percentage terms
+   Growth 2023 = 66/660 = 10%
+   CAGR 2020-2023 = (726/500)^(1/3) - 1 = (1.452)^(1/3) - 1 = about 13.2%
+```
+- In a line graph, the steepest segment shows the biggest **absolute** change; the biggest **percentage** change may be elsewhere (check the base).
+- In a bar chart, always check whether the axis starts at zero — a cut axis exaggerates differences.
+
+### Growth and change
 If a share rises from 20% to 25%, that is a **5 percentage point** rise but a **25% increase**. Examiners test this difference often.
 
 ### Speed tricks
 ```
    Fraction shortcuts : 1/8 = 12.5%   1/6 = 16.67%   1/3 = 33.33%
+                        1/7 = 14.29%  1/9 = 11.11%   1/12 = 8.33%
    To find 15% : take 10% then add half of it
+   To find 35% : 25% + 10%
    Comparing two fractions a/b and c/d : compare a.d with b.c
    For "approximately", round to 2 significant figures first
+   Successive growth a% then b% : a + b + ab/100
 ```
 
 ```mermaid
@@ -5927,11 +6126,33 @@ flowchart LR
 ```
 Reading the units first and computing only on demand is what turns DI into easy marks.
 
+### Data sufficiency inside DI
+Some DI questions say "cannot be determined". Choose it only when the needed value is truly absent (e.g. the table gives percentages but no total, and the question asks an absolute number).
+
 ### Common mistakes
 - Missing the unit (answering 300 when the table is in lakh and the options are in crore).
 - Confusing percentage change with percentage-point change.
 - Calculating the whole table before reading the questions.
 - Using the wrong base year for growth — the denominator is always the **old** value.
+- Mixing "A more than B" (base B) with "B less than A" (base A).
+- Adding percentages of different totals as if they had the same base.
+
+### Common exam traps & quick MCQ facts
+- 1% of a pie chart = **3.6°**; 90° = 25%; 72° = 20%; 36° = 10%.
+- Percentage change base = old value.
+- 20% → 25% is +5 percentage points but +25%.
+- A is 50% more than B ⇒ B is 33⅓% less than A.
+- Average of a row = row total ÷ number of columns.
+- 1 crore = 100 lakh = 10 million; 1 lakh = 100,000.
+- Same absolute increase on a bigger base = smaller percentage growth.
+
+### How to answer the previous questions
+No question from this topic has appeared yet. Likely patterns and approach:
+- **Percentage growth / decline between two years:** `(new − old)/old × 100`.
+- **Ratio between two items:** pick the two cells, simplify.
+- **Average over years:** add the row, divide by the number of years.
+- **Pie chart value:** `angle/360 × total`.
+- **Highest/lowest share:** compute each share as a percent (or compare fractions by cross-multiplying).
 
 *Source: own knowledge*
 
@@ -5939,12 +6160,18 @@ Reading the units first and computing only on demand is what turns DI into easy 
 
 **Why it may come:** the paper already contains clock-angle questions. Calendar questions are the twin of clock questions in every reasoning syllabus, and they need only one concept — odd days.
 
+### What this topic is about
+- **Calendar problems (ক্যালেন্ডার সমস্যা)** ask the day of the week for a given date, or which future/past date falls on a given day, or when a calendar repeats.
+- Real-life analogy: if today is Monday, then 7 days later is Monday again, and 8 days later is Tuesday. Only the **extra** days beyond full weeks change the weekday.
+- The whole subject rests on two facts: a week has 7 days, and years/months have a known number of "extra" days.
+
 ### The idea of odd days
 A week has 7 days. Only the **remainder after dividing by 7** matters. That remainder is called the number of **odd days**.
 ```
    Ordinary year = 365 days = 52 weeks + 1  ->  1 odd day
    Leap year     = 366 days = 52 weeks + 2  ->  2 odd days
 ```
+Example: 20 days = 2 weeks + 6 → 6 odd days.
 
 ### Leap year rule
 ```
@@ -5955,17 +6182,22 @@ A week has 7 days. Only the **remainder after dividing by 7** matters. That rema
    1900 : divisible by 100, not by 400  -> NOT a leap year
    2000 : divisible by 400              -> leap year
    2024 : divisible by 4                -> leap year
+   2100 : divisible by 100, not by 400  -> NOT a leap year
 ```
+- A leap year has 366 days; February has 29 days.
+- A century has 24 leap years (25 if the century year itself is divisible by 400 and is counted).
 
 ### Odd days in a century
 ```
    100 years = 76 ordinary + 24 leap = 76 + 48 = 124 days = 17 weeks + 5
       -> 100 years have 5 odd days
-      -> 200 years -> 3 odd days
-      -> 300 years -> 1 odd day
-      -> 400 years -> 0 odd days
+      -> 200 years -> 10 -> 3 odd days
+      -> 300 years -> 15 -> 1 odd day
+      -> 400 years -> 20 + 1 (extra leap day of the 400th year) = 21 -> 0 odd days
 ```
 The calendar repeats exactly every **400 years**.
+- So the **last day of a century** can only be Monday, Wednesday, Friday or Sunday — never Tuesday, Thursday or Saturday (classic MCQ).
+- The last days of the 1st, 2nd, 3rd and 4th centuries (5, 3, 1, 0 odd days) are Friday, Wednesday, Monday and Sunday. So the **first** day of a new century (one day later) can only be Saturday, Thursday, Tuesday or Monday.
 
 ### Odd days in each month
 ```
@@ -5974,13 +6206,22 @@ The calendar repeats exactly every **400 years**.
 ```
 (31 days → 3 odd days, 30 days → 2, 28 days → 0.)
 
+Cumulative odd days at the end of each month (ordinary year): Jan 3, Feb 3, Mar 6, Apr 1, May 4, Jun 6, Jul 2, Aug 5, Sep 0, Oct 3, Nov 5, Dec 1.
+
 ### Day codes
 ```
    0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday,
    4 = Thursday, 5 = Friday, 6 = Saturday
 ```
+(This code works when you count odd days from 1 January of year 1, which was a Monday in the proleptic Gregorian calendar.)
 
-### Worked example — what day was 15 August 1947?
+### Method — day of the week for a date
+1. Split the year before the date into: complete 400s + remaining centuries + remaining years.
+2. Find odd days for each part (400s → 0; centuries → 5, 3, 1; years → ordinary × 1 + leap × 2).
+3. Add the odd days of the complete months of the current year, plus the date itself.
+4. Total mod 7 → day code.
+
+### Worked example 1 — what day was 15 August 1947?
 ```
    Break it up:  1600 years + 300 years + 46 years + days up to 15 Aug 1947
 
@@ -5996,21 +6237,47 @@ The calendar repeats exactly every **400 years**.
 ```
 15 August 1947 was indeed a Friday.
 
+### Worked example 2 — 26 March 1971
+```
+   1600 years -> 0
+    300 years -> 1
+     70 years (1901..1970): leap years 1904..1968 = 17 ; ordinary 53
+                 17 x 2 + 53 = 87 -> 87 mod 7 = 3
+   1971 up to 26 March: Jan 31 + Feb 28 + 26 = 85 -> 85 mod 7 = 1
+   Total = 0 + 1 + 3 + 1 = 5  ->  FRIDAY
+```
+26 March 1971 was a Friday (verify with a perpetual calendar).
+
+### Worked example 3 — counting forward from a known day
+If today is Wednesday, what day is it after 100 days?
+```
+   100 mod 7 = 2  ->  Wednesday + 2 = FRIDAY
+```
+And 61 days **ago**? `61 mod 7 = 5` → Wednesday − 5 = **Friday**.
+
 ### Shortcut for "same date, different year"
 ```
    Next year is 1 day later (2 days later if February 29 falls in between)
 ```
-**Example.** If 1 March 2023 is a Wednesday, then 1 March 2024 is a **Friday** (2024 is a leap year and 29 February falls between the two dates).
+**Worked example 4.** If 1 March 2023 is a Wednesday, then 1 March 2024 is a **Friday** (2024 is a leap year and 29 February falls between the two dates).
+- If 1 January 2024 (leap year) was a Monday, then 1 January 2025 was a **Wednesday** (2 odd days), and 31 December 2024 was a Tuesday.
 
 ### Repeating calendars
 ```
-   An ordinary year's calendar repeats after 6, 11 or 11 years
-   A leap year's calendar repeats after 28 years
+   Two years have the same calendar if:
+     (1) both are ordinary or both are leap, and
+     (2) the total odd days between them is a multiple of 7.
+
+   Year just after a leap year (e.g. 2025)  -> repeats after 6 years  (2031)
+   Second year after a leap year (2026)     -> repeats after 11 years (2037)
+   Third year after a leap year (2027)      -> repeats after 11 years (2038)
+   A leap year (2024)                       -> repeats after 28 years (2052)
 ```
+Check 2025 → 2031: odd days from 2025..2030 = 1+1+1+2+1+1 = 7 ✔.
 
 ```mermaid
 flowchart LR
-    D["A date"] --> C["Count years -> odd days"]
+    D["A date"] --> C["Count years, then odd days"]
     C --> M["Add month odd days"]
     M --> Y["Add the day of the month"]
     Y --> R["Take the total mod 7"]
@@ -6018,11 +6285,38 @@ flowchart LR
 ```
 Everything reduces to one remainder — that is the whole subject.
 
+### Clock vs calendar (twin topics)
+| | Clock | Calendar |
+|---|---|---|
+| Cycle | 12 hours / 360° | 7 days |
+| Key quantity | angle per minute | odd days |
+| Core trick | hour hand moves too | only the remainder mod 7 matters |
+
 ### Common mistakes
 - Treating 1900 as a leap year. It is not.
 - Forgetting the extra day for February in a leap year when the target date is **after** February.
 - Counting the leap years in a range incorrectly — count multiples of 4 **within** the range only.
 - Mixing up the day codes (many books start from Monday = 0; state your convention).
+- Counting the start day itself when going "after n days".
+
+### Common exam traps & quick MCQ facts
+- Ordinary year = 1 odd day; leap year = 2 odd days.
+- 100 years = 5 odd days; 400 years = 0 odd days.
+- Last day of a century cannot be Tuesday, Thursday or Saturday.
+- 1900 is not a leap year; 2000 is.
+- A leap year calendar repeats after 28 years.
+- The year after a leap year repeats after 6 years.
+- 15 August 1947 = Friday.
+- If a year starts on Monday and is ordinary, the next year starts on Tuesday.
+- A leap year has 53 of the two weekdays it starts on (e.g. starts Monday → 53 Mondays and 53 Tuesdays).
+
+### How to answer the previous questions
+No question from this topic has appeared yet. Likely patterns and approach:
+- **Day of the week for a historical date:** split years (400s, centuries, years), add month and date odd days, take mod 7.
+- **Day after/before n days:** `n mod 7`, count forward/back.
+- **Same date next year:** +1 day (+2 if 29 February is crossed).
+- **When will the calendar of year X repeat:** use the 6 / 11 / 11 / 28 rule and check odd days total 7.
+- **Is year X a leap year:** apply the 4 / 100 / 400 rule.
 
 *Source: own knowledge*
 
@@ -6030,18 +6324,40 @@ Everything reduces to one remainder — that is the whole subject.
 
 **Why it may come:** the paper already carries ratio, percentage and profit questions from bank exams. Partnership is the standard bank-exam combination of all three, and it appears in almost every arithmetic syllabus.
 
+### What this topic is about (simple first)
+- A **partnership (অংশীদারি কারবার)** is a business run by two or more people who put in money (capital) and share the profit or loss.
+- The person who puts in more money, or keeps it in the business for longer, deserves a bigger share.
+- So profit is shared in proportion to **how much** money was invested **and for how long**.
+- Real-life analogy: two friends rent a car. One uses it for 3 days, the other for 1 day. They split the rent 3 : 1. In partnership the "days of use" become "Taka × months".
+
 ### The basic rule
 Profit is shared in the ratio of **capital × time**.
 ```
    Profit ratio = (C1 x T1) : (C2 x T2) : (C3 x T3)
+
+   C = capital (money invested by a partner)
+   T = time for which that money stayed in the business
+   C x T is sometimes called "equivalent capital for 1 month"
 ```
 If everyone invests for the **same** time, this reduces to the ratio of the capitals.
+If everyone invests the **same** capital, it reduces to the ratio of the times.
 
-### Types of partner
+A **loss** is shared in exactly the same ratio as a profit.
+
+### Types of partnership and partner
+- **Simple partnership** — all partners invest for the same period. Share by capital only.
+- **Compound partnership** — partners invest for different periods, or change their capital during the year. Share by capital × time.
 - **Active (working) partner** — runs the business; often gets a salary or a fixed share first, and the rest is divided by capital.
-- **Sleeping (dormant) partner** — only invests money.
+- **Sleeping (dormant) partner** — only invests money; takes no part in management.
 
-### Worked example 1 — same time
+### How to solve — step by step
+1. Write each partner's capital and the number of months it stayed (use **months** for everyone).
+2. If a capital changes mid-year, split the year into blocks and add `capital × months` for each block.
+3. Form the ratio and simplify (cancel common zeros/factors).
+4. Remove any salary, commission or interest that is paid **before** sharing.
+5. Divide the remaining profit in the ratio: share = `profit × (own part / sum of parts)`.
+
+### Worked example 1 — same time (simple partnership)
 A invests Tk 40,000, B invests Tk 60,000, both for one year. Profit is Tk 25,000.
 ```
    Ratio = 40000 : 60000 = 2 : 3
@@ -6076,6 +6392,15 @@ A and B invest Tk 50,000 each. A also manages the business and gets 20% of the p
    B total = Tk 24,000
 ```
 
+### Worked example 5 — three partners, one share given
+A, B and C invest Tk 12,000, Tk 16,000 and Tk 20,000 for the same time. C's share of the profit is Tk 5,000. Find the total profit.
+```
+   Ratio = 12 : 16 : 20 = 3 : 4 : 5   (sum = 12)
+   C's part = 5/12 of profit = 5000
+   Profit = 5000 x 12/5 = Tk 12,000
+   A = 3000, B = 4000, C = 5000
+```
+
 ### Finding a missing investment
 **Example.** A invests Tk 24,000. B joins after 4 months. At the end of the year profits are shared 3 : 2. Find B's capital.
 ```
@@ -6085,6 +6410,24 @@ A and B invest Tk 50,000 each. A also manages the business and gets 20% of the p
    576000 = 24x   ->   x = Tk 24,000
 ```
 
+### Finding a missing time
+**Example.** A and B invest in the ratio 3 : 5. Profits are shared 9 : 10. A's money stayed 12 months. For how long was B's money used?
+```
+   (3 x 12) : (5 x t) = 9 : 10
+   36/5t = 9/10   ->   360 = 45t   ->   t = 8 months
+```
+General shortcut: `time ratio = (profit ratio) ÷ (capital ratio)` → `(9/3) : (10/5) = 3 : 2` → if A's time is 12, B's is 8.
+
+### Useful shortcuts
+```
+   Capital ratio = profit ratio / time ratio
+   Time ratio    = profit ratio / capital ratio
+   Profit ratio  = capital ratio x time ratio
+
+   If A's share is a/b of the profit, others together get 1 - a/b.
+```
+**Example.** Capitals 2 : 3, times 4 : 5 → profits `8 : 15`.
+
 ### Comparison with simple interest
 | Point | Partnership | Simple interest |
 |---|---|---|
@@ -6092,6 +6435,13 @@ A and B invest Tk 50,000 each. A also manages the business and gets 20% of the p
 | Key product | Capital × Time | Principal × Rate × Time |
 | Rate | Same for all partners | Given per year |
 | Result | A ratio | An amount |
+
+### Simple vs compound partnership
+| | Simple | Compound |
+|---|---|---|
+| Time | Same for all | Different |
+| Sharing basis | Capital ratio | Capital × time ratio |
+| Typical clue | "for a year", "together" | "joined after", "withdrew", "left after" |
 
 ```mermaid
 flowchart LR
@@ -6107,12 +6457,53 @@ Capital times months, then share — nothing else is needed.
 - Forgetting to split the year into blocks when someone adds or withdraws money.
 - Dividing the **whole** profit by the ratio when a working partner's salary should come out first.
 - Using months for one partner and years for another — pick one unit.
+- "B joins after 4 months" means B's money works for **8** months, not 4.
+- Mixing the order of the ratio (A : B) when the question asks for B : A.
+
+### Common exam traps & quick MCQ facts
+- Profit ratio = capital × time ratio.
+- Same time → ratio of capitals; same capital → ratio of times.
+- Loss is shared in the same ratio as profit.
+- A sleeping partner invests money but does not manage.
+- Joining after `k` months in a 12-month year → money works `12 − k` months.
+- Salary/commission of a working partner is deducted **before** dividing.
+- Doubling everyone's capital does **not** change the ratio.
+- If capital ratio is 1 : 2 and time ratio is 2 : 1 → profit ratio is 1 : 1.
+- Share of one partner = profit × (his part ÷ sum of parts).
+
+### How to answer the previous questions
+No question from this topic has appeared yet. Likely patterns and approach:
+- **"A and B invest X and Y; find each one's share of profit P":** ratio of capitals (× time if different) → divide P (Examples 1, 2).
+- **"A partner withdraws/adds money after some months":** split into blocks, add `capital × months` (Example 3).
+- **"Working partner gets a salary/percentage first":** subtract first, then divide the rest (Example 4).
+- **"One partner's share is given, find total profit or others' shares":** share ÷ (part/sum) (Example 5).
+- **"Find the missing capital or missing time":** set up the ratio equation, cross-multiply (missing-investment / missing-time examples).
 
 *Source: own knowledge*
 
 ## Counting Principles — Pigeonhole & Inclusion–Exclusion (0, 0)
 
 **Why it may come:** the paper already has permutation, combination and set questions, and it is an IT paper where discrete mathematics is part of the syllabus. Pigeonhole and inclusion–exclusion are the two standard "prove/count" questions of that chapter.
+
+### What this topic is about (simple first)
+- **Counting principles** are rules for counting how many ways something can happen **without listing every case**.
+- Four tools cover almost every question:
+  1. **Sum rule** and **product rule** (the basic counting rules).
+  2. **Pigeonhole principle** — proves that something **must** happen.
+  3. **Inclusion–exclusion** — counts things when groups **overlap**.
+  4. **Stars and bars** — distributes **identical** objects into boxes.
+- Real-life analogy: a hostel has 10 rooms and 11 students arrive. Without knowing anything else, you can be sure some room has at least two students. That certainty is the pigeonhole principle.
+
+### The basic counting rules
+```
+   SUM RULE (OR)      : task can be done in m ways OR n ways (no overlap)
+                        -> m + n ways
+   PRODUCT RULE (AND) : task has step 1 in m ways AND step 2 in n ways
+                        -> m x n ways
+```
+**Example.** A menu has 3 rice dishes and 4 noodle dishes. Choosing **one** dish: `3 + 4 = 7`. Choosing one rice **and** one noodle: `3 × 4 = 12`.
+
+**Example (IT).** How many 8-bit strings exist? Each bit has 2 choices → `2⁸ = 256`. How many 4-character passwords from 26 letters and 10 digits? `36⁴ = 1,679,616`.
 
 ### The pigeonhole principle
 ```
@@ -6121,8 +6512,14 @@ Capital times months, then share — nothing else is needed.
 
    Generalised : if N objects go into k boxes, some box holds at least
                  ceil(N / k) objects.
+
+   ceil(x) = smallest integer >= x    (ceil(13/12) = 2, ceil(25/4) = 7)
 ```
-Simple to state, surprisingly powerful.
+Symbols: `N` = number of objects (pigeons), `k` = number of boxes (holes), `ceil` = round **up**.
+
+Simple to state, surprisingly powerful. It tells you **that** something exists, not **which** box it is.
+
+**Reverse form (minimum objects needed):** to guarantee at least `r` objects in some box out of `k` boxes, you need `k(r − 1) + 1` objects.
 
 **Example 1.** Among any 13 people, at least two were born in the same month.
 ```
@@ -6148,6 +6545,13 @@ Always ask "what is the **worst** case?" — that is how these are solved.
    cell's diagonal = sqrt2.
 ```
 
+**Example 6 (generalised).** 100 students, 7 grades (A+ to F). Some grade is held by at least `ceil(100/7) = 15` students.
+
+**Example 7 (reverse form).** How many students are needed to be sure that at least 5 share the same grade out of 4 grades?
+```
+   k(r - 1) + 1 = 4 x 4 + 1 = 17
+```
+
 ### Inclusion–exclusion
 ```
    Two sets :
@@ -6158,9 +6562,21 @@ Always ask "what is the **worst** case?" — that is how these are solved.
 
    General : add the singles, subtract the pairs, add the triples,
              subtract the quadruples, and so on - signs alternate.
+
+   Neither / none = Total - |A U B (U C)|
+```
+Symbols: `|A|` = number of elements in A; `U` = union (in A **or** B); `n` = intersection (in A **and** B).
+
+Why subtract? Elements in both A and B were counted **twice** (once in |A|, once in |B|), so one copy is removed.
+
+**Worked example 1 — two sets (survey type).** In a class of 60, 35 like cricket, 28 like football and 10 like both. How many like neither?
+```
+   |C U F| = 35 + 28 - 10 = 53
+   Neither = 60 - 53 = 7
+   Only cricket = 35 - 10 = 25 ;  only football = 28 - 10 = 18
 ```
 
-**Worked example.** How many numbers from 1 to 1000 are divisible by 2, 3 or 5?
+**Worked example 2 — three sets (divisibility).** How many numbers from 1 to 1000 are divisible by 2, 3 or 5?
 ```
    by 2  : 500      by 3 : 333      by 5 : 200
    by 6  : 166      by 10: 100      by 15: 66
@@ -6169,16 +6585,25 @@ Always ask "what is the **worst** case?" — that is how these are solved.
    |AUBUC| = 500 + 333 + 200 - 166 - 100 - 66 + 33 = 734
    Divisible by none = 1000 - 734 = 266
 ```
+Rule: count of multiples of `d` in 1..N = `floor(N/d)`. For "divisible by both 2 and 3" use the **LCM** (6).
 
+**Worked example 3 — two sets (numbers).** How many integers from 1 to 100 are divisible by 3 or 7?
+```
+   by 3 : 33   by 7 : 14   by 21 : 4
+   33 + 14 - 4 = 43
+```
+
+### Derangements
 **Derangements** (nothing in its own place) come from the same principle:
 ```
    D_n = n! [ 1 - 1/1! + 1/2! - 1/3! + ... + (-1)^n / n! ]
+   Recurrence : D_n = (n - 1)(D_(n-1) + D_(n-2))
 
    D_1 = 0 , D_2 = 1 , D_3 = 2 , D_4 = 9 , D_5 = 44
 ```
-**Example.** 4 letters into 4 addressed envelopes, none correct → **9 ways**.
+**Example.** 4 letters into 4 addressed envelopes, none correct → **9 ways**. Probability that none is correct = `9/24 = 3/8`. For large n this probability approaches `1/e ≈ 0.368`.
 
-### Distributing identical objects
+### Distributing identical objects (stars and bars)
 ```
    n identical objects into r distinct boxes, empty boxes allowed:
        C(n + r - 1, r - 1)
@@ -6186,10 +6611,23 @@ Always ask "what is the **worst** case?" — that is how these are solved.
    With every box getting at least one:
        C(n - 1, r - 1)
 ```
+Why: line the n objects up as stars and place `r − 1` bars to cut them into r groups.
+
 **Example.** 10 identical chocolates among 4 children, each getting at least one:
 ```
    C(9, 3) = 84
 ```
+**Example.** Non-negative integer solutions of `x + y + z = 7`: `C(7 + 2, 2) = C(9, 2) = 36`.
+
+### Tool comparison
+| Tool | Question wording | Answer type |
+|---|---|---|
+| Product rule | "and", "then", steps in sequence | Exact count |
+| Sum rule | "or" with no overlap | Exact count |
+| Pigeonhole | "at least", "must", "guarantee", "minimum to be sure" | A guaranteed minimum |
+| Inclusion–exclusion | "or", "either", "neither", overlapping groups | Exact count |
+| Stars and bars | identical items, distribution, integer solutions | Exact count |
+| Derangement | "none in its correct place" | Exact count |
 
 ```mermaid
 flowchart LR
@@ -6202,11 +6640,41 @@ flowchart LR
 ```
 The wording tells you the tool: "must be", "at least", "guarantee" → pigeonhole; "or", "either", "neither" → inclusion–exclusion.
 
+### Applications in IT
+- **Hashing:** more keys than slots → collisions are **guaranteed** (pigeonhole).
+- **Lossless compression:** no algorithm can shrink **every** file (pigeonhole — fewer short strings than long ones).
+- **Database queries:** counting records matching condition A OR B (inclusion–exclusion).
+- **Password / key space** sizes (product rule).
+
 ### Common mistakes
 - In pigeonhole problems, taking the best case instead of the **worst** case.
 - Forgetting the `+1` — `n` objects in `n` boxes guarantees nothing.
 - Getting the signs wrong in three-set inclusion–exclusion (subtract pairs, **add** the triple back).
-- Using `C(n+r−1, r−1)` when the objects are actually distinct.
+- Using `C(n+r−1, r−1)` when the objects are actually distinct (distinct objects into r boxes = `rⁿ`).
+- Using the product of two divisors instead of their LCM (divisible by 4 and 6 → use 12, not 24).
+- Rounding `N/k` down instead of up in the generalised pigeonhole.
+
+### Common exam traps & quick MCQ facts
+- 13 people → at least 2 share a birth month.
+- 367 people → at least 2 share a birthday (366 days incl. 29 Feb).
+- Socks of 2 colours → 3 draws guarantee a pair; `c` colours → `c + 1` draws.
+- Generalised pigeonhole: `ceil(N/k)`.
+- Minimum to guarantee `r` in one of `k` boxes: `k(r − 1) + 1`.
+- `|A ∪ B| = |A| + |B| − |A ∩ B|`.
+- Three sets: + singles − pairs + triple.
+- D₃ = 2, D₄ = 9, D₅ = 44.
+- Identical into r boxes (empty allowed): `C(n + r − 1, r − 1)`.
+- Number of n-bit strings = 2ⁿ.
+- Hash collision is guaranteed when keys > slots.
+
+### How to answer the previous questions
+No question from this topic has appeared yet. Likely patterns and approach:
+- **"Minimum number to be sure of …":** imagine the worst case, then add one (sock / grade examples, reverse form `k(r−1)+1`).
+- **"Prove that at least two … share …":** name the boxes and objects, show objects > boxes, apply pigeonhole.
+- **"How many like neither / at least one" (survey):** two- or three-set inclusion–exclusion, then subtract from the total.
+- **"How many numbers from 1 to N are divisible by a or b (or c)":** `floor(N/d)` counts with LCMs, inclusion–exclusion.
+- **"Letters in wrong envelopes":** derangement Dₙ.
+- **"Distribute identical items / integer solutions":** stars and bars.
 
 *Source: own knowledge*
 
@@ -6214,49 +6682,117 @@ The wording tells you the tool: "must be", "at least", "guarantee" → pigeonhol
 
 **Why it may come:** the paper already asks "what is the domain of a function" and carries a full set-theory and logic section. Relations — reflexive, symmetric, transitive, equivalence — are the next chapter of the same book and a standard short question.
 
+### What this topic is about (simple first)
+- A **relation** tells which elements of one set are "connected" to which elements of another set. Example: "student → course he takes".
+- A **function (mapping)** is a strict kind of relation: every input has **exactly one** output. Example: "student → roll number".
+- Real-life analogy: a relation is like a friendship list (one person can have many friends, or none). A function is like a vending machine — press one button, get exactly one item, never two and never nothing.
+- Why it matters in IT: database tables are literally called **relations**; hash functions, keys and mappings in programming are **functions**.
+
 ### Cartesian product and relation
 ```
-   A x B = { (a, b) : a in A, b in B }
+   A x B = { (a, b) : a in A, b in B }       -- all ordered pairs
    |A x B| = |A| x |B|
 
    A RELATION R from A to B is any subset of A x B.
    Number of relations from A to B = 2^(|A| x |B|)
+   Number of relations ON a set A (|A| = n) = 2^(n^2)
 ```
-**Example.** `A = {1,2}`, `B = {x,y}` → `A × B` has 4 pairs → `2⁴ = 16` possible relations.
+Symbols: `(a, b)` is an **ordered** pair — `(1, 2) ≠ (2, 1)`. `|A|` = number of elements. `a R b` means `(a, b) ∈ R`.
+
+**Example.** `A = {1,2}`, `B = {x,y}` → `A × B = {(1,x),(1,y),(2,x),(2,y)}` has 4 pairs → `2⁴ = 16` possible relations. Note `A × B ≠ B × A` (unless A = B or one is empty).
+
+### Ways to represent a relation
+Let `A = {1, 2, 3}` and `R = {(1,1), (1,2), (2,3)}`.
+- **Roster (set of pairs):** as written above.
+- **Matrix:** row `a`, column `b` = 1 if `(a, b) ∈ R`.
+```
+         1  2  3
+     1 [ 1  1  0 ]
+     2 [ 0  0  1 ]
+     3 [ 0  0  0 ]
+```
+- **Digraph:** draw an arrow from a to b for each pair; a loop for `(a, a)`.
+- **Domain of R** = set of first elements `{1, 2}`; **range of R** = set of second elements `{1, 2, 3}`.
 
 ### Properties of a relation on a set A
-| Property | Condition | Plain meaning |
-|---|---|---|
-| **Reflexive** | `(a,a) ∈ R` for every a | everything relates to itself |
-| **Symmetric** | `(a,b) ∈ R → (b,a) ∈ R` | the relation works both ways |
-| **Antisymmetric** | `(a,b)` and `(b,a)` both in R → `a = b` | both ways only for equals |
-| **Transitive** | `(a,b)` and `(b,c)` in R → `(a,c)` in R | chains carry through |
+| Property | Condition | Plain meaning | Matrix test |
+|---|---|---|---|
+| **Reflexive** | `(a,a) ∈ R` for every a | everything relates to itself | all diagonal entries 1 |
+| **Irreflexive** | `(a,a) ∉ R` for every a | nothing relates to itself | all diagonal entries 0 |
+| **Symmetric** | `(a,b) ∈ R → (b,a) ∈ R` | the relation works both ways | matrix = its transpose |
+| **Antisymmetric** | `(a,b)` and `(b,a)` both in R → `a = b` | both ways only for equals | no 1 in both (i,j) and (j,i), i ≠ j |
+| **Transitive** | `(a,b)` and `(b,c)` in R → `(a,c)` in R | chains carry through | check every 2-step path |
 
 ```
    "is equal to"        : reflexive, symmetric, transitive
    "is less than"       : not reflexive, not symmetric, transitive
    "is less or equal"   : reflexive, antisymmetric, transitive
-   "is a sibling of"    : symmetric, transitive, NOT reflexive
-   "is divisible by"    : reflexive, antisymmetric, transitive
+   "is a sibling of"    : symmetric, transitive?*, NOT reflexive
+   "is divisible by"    : reflexive, antisymmetric, transitive (on positive integers)
+   "is perpendicular to": symmetric only (not reflexive, not transitive)
+   "is parallel to"     : symmetric, transitive (reflexive if a line counts as parallel to itself)
+```
+*Most textbooks call "sibling of" transitive. Strictly it fails in one case: A is B's sibling and B is A's sibling, but A is not his own sibling. Follow your book's convention (verify).
+
+### Worked example 1 — test the properties
+`A = {1, 2, 3}`, `R = {(1,1), (2,2), (3,3), (1,2), (2,1)}`.
+```
+   Reflexive?   (1,1),(2,2),(3,3) all present         -> YES
+   Symmetric?   (1,2) present and (2,1) present        -> YES
+   Transitive?  (1,2),(2,1) -> need (1,1): present
+                (2,1),(1,2) -> need (2,2): present     -> YES
+   So R is an EQUIVALENCE relation.
+   Classes: {1, 2} and {3}
+```
+
+### Worked example 2 — failing transitivity
+`R = {(1,2), (2,3)}` on `{1,2,3}`.
+```
+   (1,2) and (2,3) are in R but (1,3) is not -> NOT transitive
+   Not reflexive (no (1,1)), not symmetric (no (2,1)),
+   antisymmetric: YES (no pair appears both ways)
 ```
 
 ### Two important kinds
-- **Equivalence relation** — reflexive **and** symmetric **and** transitive. It cuts the set into disjoint **equivalence classes**. Example: "has the same remainder mod 3" splits the integers into three classes.
-- **Partial order** — reflexive, antisymmetric, transitive. Example: `≤` on numbers, or `⊆` on sets. Drawn as a **Hasse diagram**.
+- **Equivalence relation** — reflexive **and** symmetric **and** transitive. It cuts the set into disjoint **equivalence classes** (a **partition**). Example: "has the same remainder mod 3" splits the integers into three classes `[0], [1], [2]`.
+- **Partial order** — reflexive, antisymmetric, transitive. Example: `≤` on numbers, `⊆` on sets, "divides" on positive integers. A set with a partial order is a **poset**, drawn as a **Hasse diagram** (no loops, no arrows implied by transitivity, smaller elements lower).
+- **Total (linear) order** — a partial order where every two elements are comparable (`≤` on real numbers). "Divides" is **not** total: 2 and 3 are not comparable.
+
+### Counting special relations on an n-element set
+```
+   All relations                   : 2^(n^2)
+   Reflexive relations             : 2^(n^2 - n)
+   Symmetric relations             : 2^( n(n+1)/2 )
+   Reflexive AND symmetric         : 2^( n(n-1)/2 )
+   Antisymmetric relations         : 2^n x 3^( n(n-1)/2 )
+```
+**Example.** n = 3: all relations `2⁹ = 512`; reflexive `2⁶ = 64`; symmetric `2⁶ = 64`.
 
 ### Functions
-A **function** is a special relation: every element of the domain is mapped to **exactly one** element.
+A **function** `f : A → B` is a special relation: every element of the domain is mapped to **exactly one** element.
 ```
+   Domain   = A (all allowed inputs)
+   Codomain = B (the set outputs are allowed to come from)
+   Range    = the outputs actually produced (subset of the codomain)
+
    Injective (one-to-one) : different inputs -> different outputs
-   Surjective (onto)      : every element of the codomain is used
+   Surjective (onto)      : every element of the codomain is used (range = codomain)
    Bijective              : both. Only a bijection has an inverse.
 ```
+Two failure cases that make a relation **not** a function:
+- An element of A with **no** image.
+- An element of A with **two** images.
+
+**Vertical line test:** a graph is a function if every vertical line cuts it at most once. **Horizontal line test:** a function is one-to-one if every horizontal line cuts it at most once.
+
 **Counting functions from A (m elements) to B (n elements):**
 ```
    Total functions   = n^m
    Injective (m<=n)  = n! / (n - m)!  = nPm
    Bijective (m=n)   = n!
+   Surjective (m>=n) = sum_{k=0..n} (-1)^k C(n,k) (n-k)^m
 ```
+**Example.** `|A| = 3`, `|B| = 2`: total `2³ = 8`; injective `0` (3 > 2); onto = `8 − 2 = 6` (remove the 2 constant functions).
 
 ### Composition and inverse
 ```
@@ -6264,19 +6800,45 @@ A **function** is a special relation: every element of the domain is mapped to *
    (f o g) is generally NOT (g o f)
 
    If f is a bijection,  f^-1( f(x) ) = x
+   (g o f)^-1 = f^-1 o g^-1       -- reverse order
 ```
-**Example.** `f(x) = 2x + 3`. Then
+**Worked example 3.** `f(x) = 2x + 3`, `g(x) = x²`.
+```
+   (g o f)(x) = g(2x + 3) = (2x + 3)^2
+   (f o g)(x) = f(x^2)    = 2x^2 + 3        -> different
+   (g o f)(1) = 25 ,  (f o g)(1) = 5
+```
+**Finding an inverse.** `f(x) = 2x + 3`:
 ```
    y = 2x + 3  ->  x = (y - 3)/2   ->   f^-1(x) = (x - 3)/2
+   Check: f^-1(f(4)) = f^-1(11) = 4  ✔
 ```
 
 ### Domain and range reminders
 ```
-   f(x) = 1/(x - 2)  : domain = all reals except 2
-   f(x) = sqrt(x - 1): domain = x >= 1 ,  range = y >= 0
-   f(x) = x^2        : domain = all reals, range = y >= 0
-                       (not injective: f(2) = f(-2) = 4)
+   f(x) = 1/(x - 2)    : domain = all reals except 2
+   f(x) = sqrt(x - 1)  : domain = x >= 1 ,  range = y >= 0
+   f(x) = x^2          : domain = all reals, range = y >= 0
+                         (not injective: f(2) = f(-2) = 4)
+   f(x) = log(x)       : domain = x > 0
+   f(x) = 1/(x^2 - 9)  : domain = all reals except 3 and -3
 ```
+**Worked example 4.** Domain of `f(x) = √(4 − x²)`: need `4 − x² ≥ 0` → `−2 ≤ x ≤ 2`. Range `0 ≤ y ≤ 2`.
+
+Rules: denominator ≠ 0; expression under an even root ≥ 0; argument of a log > 0.
+
+### Special functions
+- **Identity** `f(x) = x`; **constant** `f(x) = c` (not injective if domain has 2+ elements).
+- **Floor** `⌊x⌋` (greatest integer ≤ x) and **ceiling** `⌈x⌉`: `⌊2.7⌋ = 2`, `⌈2.1⌉ = 3`, `⌊−2.7⌋ = −3`.
+- **Even** `f(−x) = f(x)` (e.g. x²); **odd** `f(−x) = −f(x)` (e.g. x³).
+
+### Relation vs function
+| Point | Relation | Function |
+|---|---|---|
+| Each input has | 0, 1 or many outputs | exactly 1 output |
+| Every function is a relation? | — | Yes |
+| Every relation is a function? | No | — |
+| Inverse always exists? | Yes (reverse the pairs) | Only if bijective |
 
 ```mermaid
 flowchart LR
@@ -6289,10 +6851,34 @@ flowchart LR
 Test the three properties in order — that single check answers most relation questions.
 
 ### Common mistakes
-- Confusing symmetric with antisymmetric. They are not opposites; `=` is both.
+- Confusing symmetric with antisymmetric. They are not opposites; `=` is both, and some relations are neither.
 - Calling a relation reflexive when only *some* elements relate to themselves. It must be **all**.
 - Reading `(g ∘ f)` as "g first". The **inner** function acts first.
 - Saying `x²` has an inverse over all reals — it must be restricted to `x ≥ 0` first.
+- Mixing up codomain and range.
+- Forgetting that the empty relation is symmetric and transitive (vacuously) but not reflexive on a non-empty set.
+
+### Common exam traps & quick MCQ facts
+- `|A × B| = |A|·|B|`; relations from A to B = `2^(|A||B|)`.
+- Relations on a 3-element set = `2⁹ = 512`.
+- Equivalence = reflexive + symmetric + transitive.
+- Partial order = reflexive + antisymmetric + transitive.
+- "<" is transitive only; "≤" is a partial order.
+- Equivalence classes are disjoint and cover the whole set.
+- Functions from m-set to n-set = `nᵐ`.
+- Bijections from n-set to itself = `n!`.
+- Only bijective functions have inverses.
+- `(g∘f)(x) = g(f(x))`; composition is not commutative.
+- `⌊−2.7⌋ = −3`.
+- Domain of `1/(x − a)` excludes `a`; domain of `√x` is `x ≥ 0`.
+
+### How to answer the previous questions
+The paper's question on this theme so far is "find the domain of a function" (see Functions, Matrices & Vectors). Likely patterns and approach:
+- **"Find the domain/range of f(x)":** apply the three rules (no zero denominator, no negative under even root, log argument positive) (Worked example 4).
+- **"Is R reflexive/symmetric/transitive/equivalence?":** check each property pair by pair (Worked examples 1, 2).
+- **"How many relations/functions/one-one functions…":** use the counting formulas.
+- **"Find g∘f or f⁻¹":** substitute the inner function; for the inverse, swap x and y and solve (Worked example 3).
+- **"Which is a function?":** each input must have exactly one output (vertical line test).
 
 *Source: own knowledge*
 
