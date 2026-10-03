@@ -1002,37 +1002,109 @@ Steps: (1) find the two ideas; (2) choose the joiner that keeps the same meaning
 ## Tenses, Verb Forms & Conditionals (23, 2)
 
 ### The tense system in brief
-- English has three time zones (past, present, future) × four aspects (simple, continuous, perfect, perfect continuous) = 12 basic tenses. Exams usually test only a handful of these in context.
+- **Tense** = the form of a verb that shows the **time** of an action (past, present, future). **Aspect** = how the action is seen (finished, ongoing, finished before another point).
+- English has three time zones (past, present, future) × four aspects (simple, continuous, perfect, perfect continuous) = 12 basic tenses. Exams usually test only a handful of these in context — especially present perfect, past simple, future perfect passive and conditionals.
+- Analogy: time is the *road* (past/present/future), aspect is the *camera angle* (a snapshot, a video, a "done" stamp).
 
 ```mermaid
 flowchart LR
-    A[Time] --> B[Past]
-    A --> C[Present]
-    A --> D[Future]
-    E[Aspect] --> F[Simple]
-    E --> G[Continuous]
-    E --> H[Perfect]
-    E --> I[Perfect Continuous]
+    A["Time"] --> B["Past"]
+    A --> C["Present"]
+    A --> D["Future"]
+    E["Aspect"] --> F["Simple"]
+    E --> G["Continuous"]
+    E --> H["Perfect"]
+    E --> I["Perfect Continuous"]
 ```
+
+### The 12 tenses with structure (verb = *write*)
+| Tense | Structure | Example | Main use |
+|---|---|---|---|
+| Present simple | V1 / V1+s | He writes. | Habit, general truth |
+| Present continuous | am/is/are + V-ing | He is writing. | Action now |
+| Present perfect | has/have + V3 | He has written. | Finished, result now; *already, yet, just, so far* |
+| Present perfect continuous | has/have been + V-ing | He has been writing for 2 hours. | Started in past, still going |
+| Past simple | V2 | He wrote yesterday. | Finished at a known past time |
+| Past continuous | was/were + V-ing | He was writing when I came. | Ongoing in the past |
+| Past perfect | had + V3 | He had written before I came. | Earlier of two past actions |
+| Past perfect continuous | had been + V-ing | He had been writing for an hour. | Duration before a past point |
+| Future simple | will/shall + V1 | He will write. | Future |
+| Future continuous | will be + V-ing | He will be writing at 5. | Ongoing at a future time |
+| Future perfect | will have + V3 | He will have written by Friday. | Finished before a future time |
+| Future perfect continuous | will have been + V-ing | He will have been writing for 3 hours. | Duration up to a future time |
 
 ### Key signal words
 | Signal word/phrase | Tense to use |
 |---|---|
-| last night, yesterday, in 2020 | Past Simple |
+| last night, yesterday, ago, in 2020 | Past Simple |
+| always, usually, every day, general truth | Present Simple |
+| now, at present, look!, listen! | Present Continuous |
 | since + point in time | Present/Past Perfect (Continuous) |
 | for + duration | Perfect (Continuous) |
-| so far, just, already, yet | Present Perfect |
-| by the end of + future time | Future Perfect / Future Simple Passive |
+| so far, just, already, yet, ever, never, recently | Present Perfect |
+| by the end of + future time, by next month | Future Perfect (active) / Future Perfect Passive (*will have been done*) |
+| before / after (two past actions) | Past perfect for the earlier one |
+| tomorrow, next week | Future |
+
+### Verb forms (V1–V2–V3) — irregular verbs that come in exams
+| V1 | V2 | V3 |
+|---|---|---|
+| spring | sprang | sprung |
+| go | went | gone |
+| see | saw | seen |
+| lie (rest) | lay | lain |
+| lay (put) | laid | laid |
+| hang (object) | hung | hung |
+| hang (a person) | hanged | hanged |
+| bear | bore | born / borne |
+| arise | arose | arisen |
+| swim | swam | swum |
+| fly | flew | flown |
+| write | wrote | written |
+
+### Special verb patterns (right form of verb rules)
+| Pattern | Rule | Example |
+|---|---|---|
+| Would you mind / mind | + V-ing | Would you mind **singing** a folk song / **opening** the door? |
+| had better / would rather / let / make (active) | + V1 (no *to*) | You had better **speak** the truth. I would rather **die**. |
+| would rather + have + V3 | past preference | I would rather **have left** the job than… |
+| lest | + should + V1 | Medha walks fast lest she **should be** late. |
+| wish (present unreal) | + past simple / *were* | I wish I **had** a car. |
+| wish (past unreal) | + past perfect | I wish you **had solved** the problem. |
+| as if / as though | + past / *were* | He speaks as if he **were** a leader. |
+| It is time / high time | + past simple | It is high time we **started**. |
+| too … to | + V1 | The children were too flabbergasted **to speak**. |
+| look forward to / be used to | + V-ing | I look forward to **meeting** you. |
+| Passive general truth | is/are + V3 | The rose **is called** the queen of flowers. |
+| The + adjective (= people) | plural verb | The poor **are** born to suffer. |
+| X as well as Y | verb follows X | The price of gold as well as silver **has** risen. |
+| Past question with *yesterday* | did + not + V1 | Why **did you not attend** the meeting yesterday? |
+| Modal (should, can, must) | + V1 | You should not **talk** back to your teachers. |
+| Polite request | I'd like to / May I | Good morning, **I'd like to** see the manager, please. |
 
 ### Conditional sentences (if-clauses)
 | Type | If-clause | Main clause | Use |
 |---|---|---|---|
+| 0 (general truth) | if + present simple | present simple | If you heat ice, it melts. |
 | 1st (real/future) | if + present simple | will + base verb | a likely future result |
 | 2nd (unreal present) | if + past simple (were for "be") | would/could + base verb | an imaginary present |
 | 3rd (unreal past) | if + past perfect | would have + past participle | an impossible past |
 
+- Example (1st): "If it rains, we **will stay** home."
 - Example (2nd): "If I had another pen, I **could help** you." (unreal — I do not have another pen now.)
-- Example (3rd): "Had I known you were waiting, I **would have invited** you in." (the past cannot be changed.)
+- Example (3rd): "If you had come earlier, you would **have found** a good seat."
+- **Inversion** (no *if*): "**Had I known** you were waiting outside, I **would have invited** you in." = If I had known… Also "**Were I** rich, I would help." "**Should** you need help, call me."
+- Mixed: "If I had studied (past), I would be an engineer now (present)."
+
+```mermaid
+flowchart TD
+    A["If-clause verb?"] --> B["present simple"]
+    A --> C["past simple or were"]
+    A --> D["past perfect"]
+    B --> E["will + V1 (Type 1)"]
+    C --> F["would/could + V1 (Type 2)"]
+    D --> G["would have + V3 (Type 3)"]
+```
 
 ### Subjunctive mood (a common trap)
 - After **wish**, **if**, **as if/as though**, and verbs of recommendation (*suggest, recommend, insist that*), English uses the base form or "were" for all persons, not the normal agreement form.
@@ -1041,6 +1113,51 @@ flowchart LR
 ### Perfect vs perfect continuous
 - **Present perfect** (*has done*) stresses the **result/completion**. **Present perfect continuous** (*has been doing*) stresses the **ongoing duration** up to now.
 - "Shariful **has been working** overtime for the last two weeks." (still ongoing, duration emphasised.)
+- "You have been working since morning. **Have you had** your lunch yet?" (*yet* → present perfect question.)
+
+| Point | Past simple | Present perfect |
+|---|---|---|
+| Time | Finished, time stated | Time not stated / connected to now |
+| Signal | yesterday, last night, ago | so far, yet, already, just, ever |
+| Example | I **watched** a movie last night. | So far the company **has not received** the clearance. |
+
+### Worked examples (different styles)
+1. "We hope that, by the end of this month, the cost of the maintenance of the tower ___." → signal *by the end of* (future) + cost is *paid*, not *pays* → future perfect passive: **will have been paid/met**.
+2. "Are you sure that you ___ the killer before?" → *before* + connection to now → **have seen** (or *had seen* if the option list is past).
+3. "I would have made sure Rana was here ___ were coming." → 3rd conditional inversion → **had I known you** / **if I had known you**.
+4. "I (watch) an English movie last night." → *last night* → **watched**.
+
+### Common exam traps & quick MCQ facts
+- *Would you mind* + **-ing**, never *to + verb*.
+- *Had better / would rather* + bare verb (no *to*).
+- *Lest* + **should** + V1 (never *lest … not*).
+- *Wish / as if* → *were* for all persons.
+- Type 3 conditional → *would **have** + V3* (never *would had*).
+- *The poor/the rich/the honest* = plural → **are**.
+- *Since* = point; *for* = duration.
+- Never use present perfect with *yesterday, last, ago, in 2010*.
+- *By + future time* → future perfect.
+- Universal truths / proverbs stay in present simple even in reported speech.
+- *Spring – sprang – sprung*; *lie – lay – lain*; *lay – laid – laid*.
+- *It is high time* + past simple.
+
+### How to answer the previous questions
+- **Modal + V1** (should not **talk** back) → special verb table.
+- **would rather + have + V3** ("I would rather **have left** the job than…") → special verb table.
+- **"It ___ I would not lose temper"** → likely "*I wish* / *It is better that*…" — read options; pick the one that is grammatical (verify option list).
+- **Doctor knew I would … work ___ before** → "**as I did** before / *as before*" (comparison with the past).
+- **As well as agreement** (price of gold as well as silver **has** risen).
+- **Perfect continuous** (Shariful **has been working** overtime for the last two weeks).
+- **So far** → present perfect (**has not received/got** the clearance).
+- **By the end of this month** → **will have been paid** (future perfect passive).
+- **Past simple** (watched last night; Why **did you not attend** yesterday).
+- **Would you mind** **singing / opening**.
+- **Conditionals** (I **could help** you; I **would have invited** you in; you would **have found** a good seat; had I known you were coming).
+- **Wish / as if** (I wish you **had solved**; I wish I **had** a car; as if he **were** a leader).
+- **Have you seen / had your lunch yet** → present perfect.
+- **too … to** (too flabbergasted **to speak**); **polite request** (I'd like to see the manager).
+- **The poor ___ born to suffer** → **are**.
+- **Written right-form set** → lest she **should be** late; Why **did you not attend**; had better **speak**; the poor **are**; the rose **is called** the queen of all flowers.
 
 *Source: own knowledge (standard English tense and conditional rules)*
 
@@ -1077,41 +1194,146 @@ flowchart LR
 
 ### The eight parts of speech
 - Every English word plays one of eight roles in a sentence: **noun, pronoun, verb, adjective, adverb, preposition, conjunction, interjection**. The same word can act differently depending on its job in a particular sentence.
+- Simple rule: **a word's part of speech is decided by its job in the sentence, not by its spelling.** "*Round*" can be a noun (a round of golf), verb (round the corner), adjective (a round table), adverb (turn round) and preposition (round the world).
+- Analogy: a cricket player can bat, bowl or keep wicket — the role depends on what he is doing in that over.
 
 ```mermaid
 flowchart TD
-    A[Word in a Sentence] --> B[Noun: names a thing]
-    A --> C[Verb: an action or state]
-    A --> D[Adjective: describes a noun]
-    A --> E[Adverb: describes a verb/adjective]
-    A --> F[Preposition/Conjunction: connects words]
+    A["Word in a Sentence"] --> B["Noun: names a thing"]
+    A --> P["Pronoun: replaces a noun"]
+    A --> C["Verb: an action or state"]
+    A --> D["Adjective: describes a noun"]
+    A --> E["Adverb: describes a verb/adjective/adverb"]
+    A --> F["Preposition/Conjunction: connects words"]
+    A --> I["Interjection: sudden feeling"]
 ```
 
-### One word, different jobs (the exam favourite trick)
+### 1. Quick definitions with examples
+| Part of speech | Job | Test question | Example |
+|---|---|---|---|
+| Noun | Names a person, place, thing, idea | "Who/what?" | *Karim, Dhaka, kindness* |
+| Pronoun | Replaces a noun | Can it stand for a noun? | *he, it, who, which, this* |
+| Verb | Shows action or state | What does the subject do/is? | *opened, is, write* |
+| Adjective | Describes/qualifies a noun or pronoun | "What kind / how many?" | *beautiful, nostalgic, five* |
+| Adverb | Modifies a verb, adjective or another adverb | "How / when / where / how much?" | *automatically, very, in (come in)* |
+| Preposition | Shows relation of a noun to another word; has an object | Is there a noun after it? | *in the room, before lunch* |
+| Conjunction | Joins words or clauses | Does it join two clauses? | *and, but, because, before (look before you leap)* |
+| Interjection | Expresses sudden feeling | Is it an exclamation? | *Alas! Hurrah! Oh!* |
+
+### 2. One word, different jobs (the exam favourite trick)
 | Sentence | Word | Role here |
 |---|---|---|
-| A barking dog seldom bites. | barking | Adjective (describes "dog") |
+| A barking dog seldom bites. | barking | Adjective / present participle (describes "dog") |
 | Do you enjoy teaching? | teaching | Gerund (a verb-noun, object of "enjoy") |
 | Education is enlightening. | enlightening | Participle used as an adjective |
 | Look before you leap. | before | Conjunction (joins two clauses) |
+| I came before lunch. | before | Preposition (object *lunch*) |
+| I have seen him before. | before | Adverb (no object) |
 | Please come in. | in | Adverb (no object follows it) |
+| He is in the room. | in | Preposition |
 | I had a talk with him. | talk | Noun (object of "had") |
+| They talk a lot. | talk | Verb |
+| They while their evenings with books and games. | while | **Verb** (= pass time) |
+| Wait while I finish. | while | Conjunction |
+| Stay for a while. | while | Noun |
+| The warning of the authority falls on deaf ears. | warning | Noun — **subject** of the verb *falls* |
+| It makes me nostalgic. | nostalgic | Adjective (object complement) |
+| The door opened automatically. | opened | Verb (intransitive); *automatically* = adverb |
 
-### Types of nouns
+### 3. Nouns in detail
 | Type | Example | Note |
 |---|---|---|
-| Common | girl, river | any member of a class |
-| Proper | Dhaka, Karim | a specific name |
-| Collective | herd, team | a group treated as one unit |
-| Abstract | kindness, survival | a quality/idea, cannot be touched |
-| Material | gold, water | a substance |
+| Common | girl, river, book | any member of a class |
+| Proper | Dhaka, Karim, Padma | a specific name, capital letter |
+| Collective | herd, team, army, jury, flock | a group treated as one unit |
+| Abstract | kindness, survival, infancy, honesty | a quality/idea/state, cannot be touched |
+| Material | gold, water, wood | a substance, uncountable |
+| Countable / Uncountable | book (books) / information (no plural) | *information, advice, furniture* never take -s |
 
-### Clauses and phrases
-- A **phrase** is a group of related words with **no finite verb** of its own ("waiting for the bus" — prepositional phrase; "ought to obey" — verb phrase).
+- Abstract nouns are often formed with suffixes: **-ness** (kindness), **-ity** (ability), **-hood** (childhood), **-ship** (friendship), **-al** (survival), **-ion** (education), **-ment** (movement), **-cy** (infancy).
+
+### 4. Pronouns
+| Type | Examples |
+|---|---|
+| Personal | I, we, you, he, she, it, they |
+| Relative (joins a clause) | who, whom, whose, which, that |
+| Demonstrative | this, that, these, those |
+| Interrogative | who? what? which? |
+| Reflexive / emphatic | myself, himself, themselves |
+| Indefinite | someone, anybody, each, none |
+
+- "I've got a week to finish this, **which** is just about long enough." → *which* (relative pronoun referring to the whole idea "a week"); never *what* here.
+
+### 5. Verbs and verbals (non-finite forms)
+| Form | Shape | Works as | Example |
+|---|---|---|---|
+| Finite verb | changes with subject/tense | main verb | He **writes**. |
+| Infinitive | to + V1 | noun/adjective/adverb | I want **to learn**. |
+| Gerund | V-ing | **noun** (subject/object) | **Swimming** is good. Do you enjoy **teaching**? |
+| Present participle | V-ing | **adjective** / continuous tense | a **barking** dog; education is **enlightening** |
+| Past participle | V3 | adjective / perfect / passive | a **broken** chair |
+
+- **Gerund vs participle test**: if the -ing word can be replaced by a noun ("Do you enjoy *music*?") → gerund. If it describes a noun ("a *noisy* dog") → participle/adjective.
+- Transitive verb takes an object (*He opened the door*); intransitive does not (*The door opened*).
+
+### 6. Adjectives vs adverbs
+| Point | Adjective | Adverb |
+|---|---|---|
+| Modifies | noun/pronoun | verb, adjective, adverb |
+| Typical ending | -ful, -ous, -ive, -al, -ic | -ly (not always) |
+| Example | a **beautiful** girl; it makes me **nostalgic** | she sings **beautifully**; come **in** |
+| After linking verbs (be, seem, look, feel, make + object) | adjective | — |
+
+### 7. Phrases and clauses (sentence elements)
+- A **phrase** is a group of related words with **no finite verb** of its own ("waiting for the bus", "for the bus" — prepositional phrase; "ought to obey" — verb phrase).
 - A **clause** has its own **subject + finite verb** ("who pay their debts" is a relative clause inside "People who pay their debts are trusted").
+- So "A clause must have" → **a subject and a finite verb**.
 
-### Solving method
-- Ask: *does this word name something (noun), show action/state (verb), describe (adjective/adverb), or connect (preposition/conjunction)?* Context always decides — the same spelling can be more than one part of speech.
+| Phrase type | Head word | Example |
+|---|---|---|
+| Noun phrase | noun | *a big red car* |
+| Verb phrase | verb + helpers | *ought to obey, has been writing, will have gone* |
+| Prepositional phrase | preposition + object | *for the bus, in the morning* |
+| Adjective phrase | works as adjective | *a man of wisdom* |
+| Adverb phrase | works as adverb | *with great care* |
+
+| Clause type | Job | Example |
+|---|---|---|
+| Noun clause | subject/object | *What he said* is true. |
+| Adjective (relative) clause | describes a noun | People *who pay their debts* are trusted. |
+| Adverb clause | time/reason/condition | *Before you leap*, look. |
+
+- **Sentence elements**: Subject (S), Verb (V), Object (O), Complement (C), Adverbial (A). Example: *The warning (S) falls (V) on deaf ears (A).* *It (S) makes (V) me (O) nostalgic (C).*
+
+### 8. Solving method
+1. Find the main verb first; then the subject (who/what does it?).
+2. For the asked word, ask: *does it name (noun), replace (pronoun), act (verb), describe a noun (adjective), describe an action/quality (adverb), link a noun (preposition), or join clauses (conjunction)?*
+3. For -ing words: noun-job → gerund; describing → participle/adjective.
+4. For *before, after, since, in, up*: object after it → preposition; full clause after it → conjunction; nothing after it → adverb.
+
+### Common exam traps & quick MCQ facts
+- *Before* in "Look before you leap" = **conjunction**.
+- *In* in "Please come in" = **adverb**.
+- *Teaching* in "Do you enjoy teaching?" = **gerund**.
+- *Barking* in "A barking dog" = **participle (adjective)**.
+- *Enlightening* in "Education is enlightening" = **participle adjective**.
+- *While* in "They while their evenings…" = **verb**.
+- *Survival, kindness, infancy* = **abstract** nouns; *herd* = **collective**; *girl, river* = **common**; *wood* = material.
+- *Beautiful* = adjective; *beautifully* = adverb.
+- Clause = subject + finite verb; phrase = no finite verb.
+- "People who pay their debts" → relative/**adjective clause**.
+- Uncountable nouns (information, advice, luggage, furniture) never take *a/an* or *-s*.
+
+### How to answer the previous questions
+- **"A clause must have…"** → a subject and a finite verb (section 7).
+- **"Here X is a/an…"** (nostalgic → adjective; before → conjunction; teaching → gerund; enlightening → participle adjective; barking → participle adjective; in → adverb; while → verb; talk → noun; warning → noun as subject) → section 2 table.
+- **"The verb in 'The door opened automatically'"** → *opened*.
+- **Types of noun** (survival, kindness → abstract; girl, river → common; herd → collective; infancy → abstract) → section 3.
+- **"We are waiting for the bus" — underlined part** → if *for the bus*: prepositional phrase; if *waiting for the bus*: phrase (verb phrase with *are*) — check the underline.
+- **"Choose the verb phrase"** → the option made of helping verb + main verb (*ought to obey*, *has been done*).
+- **"People who pay their debts…"** → adjective (relative) clause.
+- **"I've got a week…, ___ is just about long enough"** → **which**.
+- **"The word beautiful is…"** → adjective.
 
 *Source: own knowledge (standard English grammar — parts of speech)*
 
@@ -1144,19 +1366,43 @@ flowchart TD
 
 ### What examiners check
 - Translation questions test whether a candidate can carry the **full meaning** of a Bangla sentence/passage into natural English (or vice versa) — not word-for-word substitution, but correct grammar, tense, and idiom in the target language.
+- 19 written questions; almost every **bank IT written** paper (BIBM, MIST, DU sets) has a Bangla → English passage of 5–8 sentences, usually on **banking, economy, ICT, environment or national development**. BPSC/BARC/BOF papers prefer single sentences and proverbs.
+- Marks are given for: correct meaning (most), grammar and tense, vocabulary/terminology, natural flow, spelling.
 
 ```mermaid
 flowchart LR
-    A[Source Sentence] --> B[Understand full meaning first]
-    B --> C[Pick the correct English tense/structure]
-    C --> D[Write natural, grammatical English]
-    D --> E[Re-check: does it mean the same thing?]
+    A["Source Sentence"] --> B["Understand full meaning first"]
+    B --> C["Find subject, verb, time"]
+    C --> D["Pick the correct English tense/structure"]
+    D --> E["Write natural, grammatical English"]
+    E --> F["Re-check: does it mean the same thing?"]
 ```
 
 ### Golden rules for Bangla → English translation
 1. **Never translate word-by-word.** Bangla proverbs and idioms need an equivalent English idiom, not a literal version.
-2. **Keep the tense that matches the original meaning**, not the surface Bangla verb form — Bangla often omits words English grammar requires (like articles).
-3. **Add articles (a/an/the)** where English needs them — Bangla has no articles, so learners often forget them.
+2. **Bangla word order is S-O-V; English is S-V-O.** "আমি ভাত খাই" (I rice eat) → "I eat rice".
+3. **Keep the tense that matches the original meaning**, not the surface Bangla verb form — Bangla often omits words English grammar requires (like articles and the verb *be*: "সে ভালো ছেলে" → "He **is a** good boy").
+4. **Add articles (a/an/the)** where English needs them — Bangla has no articles, so learners often forget them.
+5. **Long Bangla sentences** → break into two English sentences if needed; join ideas with *and, but, which, as a result*.
+6. **Technical/bank terms** — use the standard English term (see glossary), not a dictionary-literal word.
+7. **Proper nouns** keep their official English spelling (Bangladesh Bank, Ministry of Women and Children Affairs).
+
+### Bangla verb ending → English tense (most useful table)
+| Bangla ending | Tense | Example (Bangla → English) |
+|---|---|---|
+| -ই / -এ / -ও (করি, করে) | Present simple | আমি প্রতিদিন হাঁটি → I walk every day. |
+| -ছি / -ছে (করছি) | Present continuous | সে পড়ছে → He is reading. |
+| -য়েছি / -য়েছে (করেছি) | Present perfect | আমি কাজটি শেষ করেছি → I have finished the work. |
+| -ছিলাম (করছিলাম) | Past continuous | আমি পড়ছিলাম → I was reading. |
+| -লাম / -ল (করলাম) | Past simple | আমি তাকে উপহাস করিনি → I did not mock him. |
+| -েছিলাম (করেছিলাম) | Past perfect | ট্রেন ছাড়ার আগে আমি পৌঁছেছিলাম → I had reached before the train left. |
+| -ব / -বে (করব) | Future simple | আমি যাব → I shall/will go. |
+| পৌঁছে থাকবেন | Future perfect / probability | তিনি এতক্ষণে ঢাকায় পৌঁছে থাকবেন → He must have reached / will have reached Dhaka by now. |
+| -তাম (যদি হতাম) | Unreal (wish/conditional) | আমি যদি পরীক্ষায় প্রথম হতাম → If only I had stood first in the exam! / I wish I had stood first. |
+| করিয়ে নেব (causative) | have/get something done | আমি কাজটি অবশ্যই করিয়ে নেব → I will certainly get the work done. |
+| -ও না / -ও (imperative) | Imperative | মিথ্যা বলিও না → Do not tell a lie. |
+| পারো? | Modal question | তুমি কি গাড়ি চালাতে পারো? → Can you drive a car? |
+| চলছো? (ongoing question) | Present continuous question | তুমি আমাকে কেন এড়িয়ে চলছো? → Why are you avoiding me? |
 
 ### Common Bangla proverbs and their standard English equivalents
 | Bangla | English equivalent |
@@ -1166,14 +1412,116 @@ flowchart LR
 | যেমন বাপ, তেমন ব্যাটা | Like father, like son. |
 | পাপের ধন প্রায়শ্চিত্তে যায় | Ill got, ill spent. |
 | সময়ের এক ফোঁড় অসময়ের দশ ফোঁড় | A stitch in time saves nine. |
+| অল্প বিদ্যা ভয়ংকরী | A little learning is a dangerous thing. |
+| খালি কলসি বাজে বেশি | Empty vessels sound much. |
+| দশের লাঠি একের বোঝা | Unity is strength. / Many hands make light work. |
+| চকচক করলেই সোনা হয় না | All that glitters is not gold. |
+| যত গর্জে তত বর্ষে না | Barking dogs seldom bite. |
+| দুষ্ট গরুর চেয়ে শূন্য গোয়াল ভালো | Better an empty house than a bad tenant. |
+| নাচতে না জানলে উঠান বাঁকা | A bad workman quarrels with his tools. |
+| অতি লোভে তাঁতি নষ্ট | Grasp all, lose all. |
+| ঠেলার নাম বাবাজি | Necessity is the mother of invention (approx.) (verify) |
+| চোরকে বলে চুরি কর, গৃহস্থকে বলে সজাগ থাক | To run with the hare and hunt with the hounds. |
+| তেলের চেয়ে পানি ভারী (fact sentence) | Water is heavier than oil. |
+
+### Glossary — bank, economy and ICT terms
+| Bangla | English |
+|---|---|
+| মূল্যস্ফীতি | inflation |
+| প্রবৃদ্ধি / জিডিপি প্রবৃদ্ধি | growth / GDP growth |
+| রেমিট্যান্স / প্রবাসী আয় | remittance |
+| বৈদেশিক মুদ্রার রিজার্ভ | foreign exchange reserve |
+| খেলাপি ঋণ | default loan / non-performing loan (NPL) |
+| আর্থিক অন্তর্ভুক্তি | financial inclusion |
+| মোবাইল আর্থিক সেবা | mobile financial services (MFS) |
+| নগদবিহীন লেনদেন | cashless transaction |
+| টেকসই উন্নয়ন | sustainable development |
+| সবুজ অর্থায়ন | green financing |
+| তথ্যপ্রযুক্তি | information technology |
+| সাইবার নিরাপত্তা | cyber security |
+| কৃত্রিম বুদ্ধিমত্তা | artificial intelligence |
+| উদ্যোক্তা | entrepreneur |
+| দারিদ্র্য বিমোচন | poverty alleviation |
+| অবকাঠামো | infrastructure |
+| বিনিয়োগ | investment |
+| মন্ত্রণালয় | Ministry (e.g. মহিলা ও শিশু বিষয়ক মন্ত্রণালয় → **Ministry of Women and Children Affairs**) |
+| জাতির পিতা | Father of the Nation |
+| স্বাধীনতা যুদ্ধ / মুক্তিযুদ্ধ | War of Independence / Liberation War |
+
+### Step-by-step passage method (exam time 15–20 min)
+1. Read the whole Bangla passage once; mark the topic (bank, ICT, environment).
+2. Split it into sentences; for each find **subject → verb → time**.
+3. Translate the main idea first, then add the details (adjectives, adverbs, phrases).
+4. Use the glossary terms; keep the same tense family across the passage (facts → present; history → past).
+5. Read the English again: articles, subject–verb agreement, plural -s, prepositions.
+
+### Worked example 1 (Bangla → English, bank passage)
+- Bangla: ডিজিটাল ব্যাংকিং গ্রাহকদের সময় ও খরচ উভয়ই বাঁচায়। ঘরে বসেই এখন টাকা পাঠানো ও বিল পরিশোধ করা যায়। তবে সাইবার নিরাপত্তা নিশ্চিত করা ব্যাংকগুলোর জন্য একটি বড় চ্যালেঞ্জ।
+- English: *Digital banking saves both time and money for customers. Now people can send money and pay bills while staying at home. However, ensuring cyber security is a big challenge for banks.*
+- Notice: "ঘরে বসেই" → "while staying at home / from home", not "sitting at home" literally; "যায়" (passive-like) → "people can".
+
+### Worked example 2 (sentences from the BARC/BOF/BPSC papers)
+| Bangla | English |
+|---|---|
+| তুমি আমাকে কেন এড়িয়ে চলছো? | Why are you avoiding me? |
+| তিনি এতক্ষণে ঢাকায় পৌঁছে থাকবেন। | He must have reached Dhaka by now. |
+| আমি তাকে উপহাস করিনি। | I did not mock/ridicule him. |
+| আমি যদি পরীক্ষায় প্রথম হতাম! | If only I had stood first in the examination! |
+| তুমি কি গাড়ি চালাতে পারো? | Can you drive a car? |
+| মিথ্যা বলিও না। | Do not tell a lie. / Never tell a lie. |
+| আমি কাজটি অবশ্যই করিয়ে নেব। | I will certainly get the work done. |
+
+### Worked example 3 (sentences about Bangabandhu)
+| Bangla | English |
+|---|---|
+| বঙ্গবন্ধু শেখ মুজিবুর রহমান বাংলাদেশের জাতির পিতা। | Bangabandhu Sheikh Mujibur Rahman is the Father of the Nation of Bangladesh. |
+| তিনি ১৯২০ সালের ১৭ মার্চ গোপালগঞ্জের টুঙ্গিপাড়ায় জন্মগ্রহণ করেন। | He was born at Tungipara in Gopalganj on 17 March 1920. |
+| ১৯৭১ সালের ৭ মার্চ তিনি ঐতিহাসিক ভাষণ দেন। | He delivered his historic speech on 7 March 1971. |
+| তিনি সারাজীবন বাঙালির অধিকারের জন্য সংগ্রাম করেছেন। | He struggled throughout his life for the rights of the Bengali people. |
 
 ### English → Bangla direction
 - The same rules apply in reverse: understand the meaning first (especially of English idioms/collocations), then express it in natural, grammatical Bangla rather than a stiff literal copy.
+- English passive sentences often read better as active Bangla: "The meeting was held yesterday" → "গতকাল সভাটি অনুষ্ঠিত হয়েছে।"
+- English long sentences with *which/that* → split into two Bangla sentences.
 
-### Worked example
+### Worked example 4 (English → Bangla)
 - English: *"The proper use of information technology plays a vital role in improving the quality of education."*
 - Bangla: তথ্যপ্রযুক্তির যথাযথ ব্যবহার শিক্ষার মান উন্নয়নে গুরুত্বপূর্ণ ভূমিকা পালন করে।
 - Notice: "plays a vital role in improving" becomes গুরুত্বপূর্ণ ভূমিকা পালন করে (a natural Bangla verb phrase), not a literal word-for-word copy.
+
+### Worked example 5 (first lines of the Earth Day passage → Bangla)
+- English: *"Earth Day inspires green innovation through participatory and collective action and encourages the adoption of sustainable practices across the financial system."*
+- Bangla: ধরিত্রী দিবস অংশগ্রহণমূলক ও সম্মিলিত উদ্যোগের মাধ্যমে সবুজ উদ্ভাবনে অনুপ্রেরণা জোগায় এবং পুরো আর্থিক ব্যবস্থায় টেকসই চর্চা গ্রহণে উৎসাহিত করে।
+- Next line: *"It, therefore, serves as an opportunity for financial institutions to engage with their stakeholders…"* → তাই এটি আর্থিক প্রতিষ্ঠানগুলোর জন্য তাদের অংশীজনদের সাথে সম্পৃক্ত হওয়ার এবং টেকসই চর্চার প্রতি অঙ্গীকার প্রদর্শনের একটি সুযোগ।
+
+### Literal vs natural (comparison)
+| Bangla | Literal (wrong) | Natural (right) |
+|---|---|---|
+| সে আমার কথা শুনল না | He did not hear my word. | He did not listen to me. |
+| আমার মাথা ধরেছে | My head has caught. | I have a headache. |
+| বৃষ্টি পড়ছে | Rain is falling (acceptable) | It is raining. |
+| তার বয়স বিশ বছর | His age twenty years. | He is twenty years old. |
+| আমি চা খাই | I eat tea. | I drink/take tea. |
+
+### Common exam traps & quick MCQ facts
+- Bangla has no articles — always add *a/an/the* in English.
+- "খাওয়া" → *eat* (food), *drink/take* (tea, water, medicine).
+- "এতক্ষণে পৌঁছে থাকবেন" → *must have reached* (probability) — not *will reach*.
+- "যদি … হতাম" → unreal: *If only I had / I wish I had…*.
+- Causative "করিয়ে নেওয়া" → *get/have something done*.
+- Proverbs: translate by the **equivalent** English proverb, never literally.
+- Ministry names: "Ministry of ___ Affairs" (e.g. Ministry of Women and Children Affairs).
+- Dates in English: *on 17 March 1920*; places: *at* a small place, *in* a city/country.
+- Keep one tense family in a passage.
+
+### How to answer the previous questions
+- **Bank/economy/ICT passages (BIBM, MIST, DU, Bangladesh Bank, RAKUB, BREB, BGDCL, Janata, Sonali)** → step-by-step passage method + glossary + Worked example 1.
+- **English → Bangla passages (Earth Day, BREB)** → meaning first, natural Bangla, passive → active (Worked example 5).
+- **Single sentences (BARC, BOF, BPSC)** → verb-ending table and Worked example 2.
+- **Proverbs** (অভাবে স্বভাব নষ্ট, পাপের ধন প্রায়শ্চিত্তে যায়, আয় বুঝে ব্যয় কর, যেমন বাপ তেমন ব্যাটা) → proverb table.
+- **Ministry name** → *Ministry of Women and Children Affairs*.
+- **Bangabandhu sentences** → Worked example 3 (past tense for history, present for status).
+- **Causative "করিয়ে নেব"** → *I will certainly get the work done.*
 
 *Source: own knowledge (standard Bangla-English translation technique and common proverb equivalents)*
 
@@ -1202,16 +1550,27 @@ flowchart LR
 
 ### Why spelling questions are asked
 - Spelling MCQs check whether a candidate has actually seen and remembered a word correctly, especially words borrowed from other languages (French, Latin, Greek) that do not follow simple phonetic rules.
+- The question shape is almost always the same: **four spellings of one word (or four different words), pick the correct one**. 17 MCQs + 2 written in 16 years — usually 1 mark each, easy marks if you have revised a list.
+- English spelling is hard because the same sound can be written many ways (*f* in *fun, phone, laugh*) and many letters are silent (*knife, psychology, hour*).
 
 ```mermaid
 flowchart TD
-    A[Spelling Trap] --> B[Silent Letters: psychology, hour]
-    A --> C[Double Letters: missile, commission]
-    A --> D[Confusing Vowel Order: receive vs recieve]
-    A --> E[Similar-Sounding Words: hanger vs hangar]
+    A["Spelling Trap"] --> B["Silent Letters: psychology, hour"]
+    A --> C["Double Letters: missile, commission"]
+    A --> D["Confusing Vowel Order: receive vs recieve"]
+    A --> E["Similar-Sounding Words: hanger vs hangar"]
+    A --> F["Unstressed vowel: separate, maintenance"]
+    A --> G["Suffix changes: travelled, beginning"]
 ```
 
-### Frequently misspelt words in this exam bank
+### 1. How to solve a spelling MCQ — step by step
+1. **Cover the options** and try to write the word yourself first (from memory of reading it).
+2. Split the word into **syllables / parts** (*ex-tra-ter-res-tri-al*, *main-te-nance*) and check each part.
+3. Look for the usual trap areas: **double letters, ie/ei, silent letter, -ance/-ence, -able/-ible, -ise/-ize**.
+4. Use **word families**: *maintain → maintenance* (the *ai* disappears), *pronounce → pronunciation* (the *o* disappears), *adolescent → adolescence*.
+5. If two options look right, choose the one with the standard root (*counter* + *feit*, *extra* + *terrestrial* from *terra* = earth).
+
+### 2. Frequently misspelt words in this exam bank
 | Correct | Common wrong spelling |
 |---|---|
 | Ridiculous | rediculous |
@@ -1223,21 +1582,110 @@ flowchart TD
 | Maintenance | maintainence |
 | Inaugurate | Innagurate |
 | Abeyance | Abeyence |
+| Lieutenant | Leptenant, Lieftenant, Lieutenand |
+| Tsunami | Sunami, Tsunamy |
+| Commission | Comission, Commision |
+| Laughing | Laughping |
+| Heterogeneous | hetarogineous, heterogenous |
+| Homogeneous | homogenous (different word in biology) |
 
-### Useful spelling rules
-- **"i before e except after c"** (when the sound is "ee"): believe, receive — though there are exceptions (weird, science).
-- Words from Greek often keep silent letters: **ps**ychology, **ps**alm.
-- Double the final consonant before adding a suffix when the word is short and stressed on the last syllable: *travel → travelled* (British spelling).
+### 3. Master list — 80 high-risk words (revise these)
+| A–D | E–L | M–R | S–Z |
+|---|---|---|---|
+| accommodate | embarrass | maintenance | separate |
+| achievement | entrepreneur | manoeuvre | sergeant |
+| acquaintance | environment | millennium | siege |
+| acknowledgement | exaggerate | miniature | succeed |
+| address | excellent | mischievous | supersede |
+| aggressive | existence | necessary | surveillance |
+| amateur | fluorescent | neighbour | technique |
+| apparent | foreign | noticeable | threshold |
+| beginning | government | occasion | tomorrow |
+| believe | grammar | occurrence | tongue |
+| bureaucracy | guarantee | omission | tranquillity |
+| business | harass | parliament | truly |
+| calendar | hierarchy | pastime | twelfth |
+| cemetery | humorous | permissible | unanimous |
+| colleague | hygiene | perseverance | unnecessary |
+| committee | independent | possession | vacuum |
+| conscience | indispensable | privilege | vehicle |
+| conscious | intelligence | pronunciation | Wednesday |
+| definitely | irresistible | questionnaire | weird |
+| diarrhoea | knowledge | receipt / receive | withhold |
 
-### Homophones (same sound, different spelling/meaning)
+### 4. Useful spelling rules
+- **"i before e except after c"** (when the sound is "ee"): believe, achieve, receive, ceiling — though there are exceptions (weird, seize, science, foreign).
+- Words from Greek often keep silent letters: **ps**ychology, **ps**alm, **pn**eumonia; **k**nife, **w**rite, hou**r**, sub**t**le, lis**t**en, i**s**land, Wed**n**esday.
+- **Doubling rule**: double the final consonant before a vowel suffix when the word is one syllable or stressed on the last syllable and ends in consonant-vowel-consonant: *stop → stopped*, *begin → beginning*, *occur → occurred, occurrence*, *commit → committed, committee*. British English also doubles final *l*: *travel → travelled, cancel → cancelled*.
+- **Silent -e**: drop it before a vowel suffix (*make → making*, *hope → hoping*), keep it before a consonant suffix (*hope → hopeful*, *manage → management*). Exceptions: *argue → argument*, *true → truly*, *nine → ninth*; keep *e* after soft c/g: *noticeable, manageable, courageous*.
+- **y → i**: consonant + y changes to i before a suffix (*happy → happiness*, *carry → carried*), but keep y before *-ing* (*carrying*).
+- **-ance vs -ence**: no sure rule; learn word families — *maintenance, abeyance, importance, assistance* vs *existence, independence, adolescence, reference, occurrence*.
+- **-able vs -ible**: full English root → *-able* (*readable, acceptable, noticeable*); Latin root that is not a full word → *-ible* (*visible, possible, edible, permissible*).
+- **-cede / -ceed / -sede**: only **supersede** uses -sede; **proceed, succeed, exceed** use -ceed; all others use -cede (*precede, concede, recede*).
+- **-ise vs -ize**: both accepted in British English (*organise / organize*); be consistent. Some words are always **-ise**: *advertise, advise, comprise, compromise, exercise, surprise, supervise*.
+
+### 5. British vs American spelling (both may appear; do not mix in one answer)
+| British | American |
+|---|---|
+| colour, honour, labour | color, honor, labor |
+| centre, theatre, metre | center, theater, meter |
+| travelled, cancelled | traveled, canceled |
+| programme (TV) / program (computer) | program |
+| defence, licence (noun) | defense, license |
+| analyse, catalogue | analyze, catalog |
+| manoeuvre, diarrhoea | maneuver, diarrhea |
+
+- Bangladeshi exams generally follow **British** spelling, but American spellings are not marked wrong if consistent.
+
+### 6. Homophones and look-alikes (same sound, different spelling/meaning)
 | Word | Meaning |
 |---|---|
 | won / one | won = past of "win"; one = the number |
 | hanger / hangar | hanger = for clothes; hangar = aircraft shed |
+| principal / principle | head person, main / a rule or belief |
+| stationary / stationery | not moving / writing materials |
+| complement / compliment | something that completes / praise |
+| affect / effect | verb: influence / noun: result |
+| accept / except | receive / excluding |
+| advice / advise | noun / verb |
+| practice / practise | noun / verb (British) |
+| desert / dessert | dry land / sweet dish |
+| loose / lose | not tight / fail to keep |
+| council / counsel | group of people / advice, lawyer |
+| weather / whether | climate / if |
+| site / sight / cite | place / vision / quote |
+
+### Worked examples
+1. **Choose the correct spelling: (a) Counterfit (b) Counterfeit (c) Conterfeit (d) Counterfiet** → root *counter* + *feit* → **Counterfeit** (one of the few "ei" words with a different sound).
+2. **Correct the spelling: hetarogineous** → split *hetero* (different) + *gene* (kind) + *ous* → **heterogeneous**.
+3. **"Which has the same sound as *won*?"** → **one** (homophone).
+4. **Lieutenant** → French *lieu* (place) + *tenant* (holding) → **Lieutenant**.
+
+### Common exam traps & quick MCQ facts
+- *Maintenance* — no "ai" after "maint-en".
+- *Pronunciation* — no "o" after "pron-".
+- *Accommodate*, *committee*, *commission*, *embarrass*, *millennium*, *questionnaire* — double letters.
+- *Abeyance* and *maintenance* end in **-ance**; *adolescence* and *existence* in **-ence**.
+- *Supersede* is the only **-sede** word.
+- *Tsunami* has a silent **T**; *psychology* a silent **P**.
+- *Extraterrestrial* — "terr" from *terra* (earth), double **r**.
+- *Inaugurate* — one *n*, "au" after *ina*.
+- *Ridiculous* — starts *ri*, not *re*.
+- *Missile* — *i*, double *s*.
+- *Laughing* — gh is silent-f sound; no *p*.
+- *Lieutenant* — "lieu" + "tenant".
 
 ### How to prepare
 - Keep a running list of words you personally misspell and revise it often — spelling mistakes tend to repeat for the same learner.
 - Break long words into syllables to memorise them: en-cy-clo-pe-dia.
+- Write each hard word three times by hand — exams are handwritten.
+- Learn roots: *tele* (far), *graph* (write), *terra* (earth), *hetero* (different), *homo* (same), *psych* (mind).
+
+### How to answer the previous questions
+- **All "choose the correct spelling / which is spelt correctly" MCQs** (DPDC, PGCB, BIBM, NPCBL, BPDB, BPSC, BDCCL, BCIC, Sonali/Janata/Rupali, NSI, BTRC, 6 Banks) → apply the step-by-step method (section 1), check the trap areas, and match with tables 2–3 (ridiculous, missile, counterfeit, extraterrestrial, adolescence, psychology, maintenance, inaugurate, abeyance).
+- **"Same sound as *won*"** → *one* (homophone table).
+- **Lieutenant (written MCQ)** → (a) **Lieutenant**.
+- **Spelling correction set** (Tsunami ✓ correct; Commission ✓ correct; Laughping → **Laughing**; hetarogineous → **heterogeneous**) → Worked example 2 and table 2.
 
 *Source: own knowledge (standard English spelling rules)*
 
