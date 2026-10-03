@@ -40,52 +40,251 @@ Source: `all-previous-year-answer/written-answers/english.md` and `all-previous-
 
 ### Why this is the biggest topic
 - Exams love testing single words and fixed phrases because they are quick to check and easy to make many questions from. This topic covers four related skills: **synonyms** (same meaning), **antonyms** (opposite meaning), **word meaning**, and **idioms/phrases** (a fixed group of words whose meaning is not literal).
+- It also covers two "cousins" that appear in the same MCQ block: **analogy** (word-pair relationship, e.g. OATH : PROMISE) and **one-word / fill-in-the-blank vocabulary** (e.g. "A building where aircraft are kept" → *hangar*).
+- In the last 16 years this topic gave **106 MCQ + 17 written** questions — more than any other English topic. Almost every bank/BPSC/BUET-set paper has 3-6 questions from here.
 
 ```mermaid
 flowchart TD
-    A[Vocabulary Question] --> B[Synonym: same meaning]
-    A --> C[Antonym: opposite meaning]
-    A --> D[Word Meaning / Usage]
-    A --> E[Idiom or Phrase: fixed, non-literal meaning]
-    A --> F[Phrasal Verb: verb + particle]
+    A["Vocabulary Question"] --> B["Synonym: same meaning"]
+    A --> C["Antonym: opposite meaning"]
+    A --> D["Word Meaning / Usage in a blank"]
+    A --> E["Idiom or Phrase: fixed, non-literal meaning"]
+    A --> F["Phrasal Verb: verb + particle"]
+    A --> G["Analogy: same relationship pair"]
 ```
 
-### Synonym vs Antonym — how to attack them
-- A **synonym** question asks for a word close in meaning (e.g. *bona fide* → **authentic**). An **antonym** question asks for the opposite (e.g. *transparent* → **hazy/opaque**).
-- Trick: the wrong options are often words that "sound" connected but are not opposite/same — e.g. antonym of "noble" is "mean" (petty), not "grand" (which is close in meaning to noble, a trap option).
-- Learn words in **pairs**: docile ↔ obedient (synonym) / disobedient (antonym); copious ↔ abundant (synonym) / scanty (antonym).
-
-| Word | Synonym | Antonym |
+### 1. Key definitions (simple first, then the grammar term)
+| Term | Simple meaning | Example |
 |---|---|---|
-| Ingenious | Skillful, crafty | Incompetent |
-| Feasible | Possible, workable | Unattainable |
-| Segregate | Isolate, divide | Combine |
-| Erudite | Knowledgeable | Illiterate |
+| **Synonym** | A word with the same or nearly the same meaning | big = large; erudite = learned |
+| **Antonym** | A word with the opposite meaning | hot ↔ cold; copious ↔ scanty |
+| **Idiom** | A fixed expression whose meaning cannot be guessed from its words | *bell the cat* = take a risky lead |
+| **Phrase** | A group of words used together, may or may not be idiomatic | *of late* = recently |
+| **Phrasal verb** | Verb + preposition/adverb with a new meaning | *put up with* = tolerate |
+| **Analogy** | Two word pairs that share the same relationship | Writer : Reader :: Producer : Consumer |
+| **Connotation** | The feeling a word carries (positive/negative) | *famous* (positive) vs *notorious* (negative) |
 
-### Idioms and phrases
+### 2. How to attack a synonym/antonym MCQ — step by step
+1. **Read the key word and say its meaning in your own simple words** (or in Bangla). Example: *docile* = "easily controlled, obedient" (বাধ্য).
+2. **Decide what is asked**: same meaning (synonym) or opposite (antonym). Many students lose marks by choosing the synonym in an antonym question — circle the word "antonym/opposite".
+3. **Check the part of speech**: the answer must be the same part of speech. Antonym of *panic* (noun) is *calm* (noun), not *calmly*.
+4. **Remove "look-alike" traps**: options that sound similar or belong to the same family but are not the meaning (e.g. *infamous* is not the antonym of *famous*; it means "famous for something bad").
+5. **Use prefixes as clues**: *in-, im-, il-, ir-, un-, dis-, non-, mis-* often make the opposite (possible → impossible, legal → illegal). But not always — *inflammable* means "easily burnt", same as *flammable*.
+6. **If two options both look right**, pick the one closest in strength and use. *Morose* = gloomy/sullen (both fine), but "angry" is too far.
+
+### 3. High-frequency word list (from previous papers + close cousins)
+| Word | Meaning (Bangla) | Synonym | Antonym |
+|---|---|---|---|
+| Bona fide | আসল, সরল বিশ্বাসে | Genuine, authentic | Fake, spurious |
+| Famous | বিখ্যাত | Renowned, celebrated | Obscure, unknown |
+| Precedence | অগ্রাধিকার | Priority | Subordination |
+| Transparent | স্বচ্ছ | Clear, lucid | Opaque, hazy |
+| Ingenious | উদ্ভাবনী, চতুর | Clever, inventive | Unskilful, incompetent |
+| Enigma | রহস্য | Mystery, puzzle | Clarity |
+| Stiff | শক্ত, অনমনীয় | Rigid | Flexible, supple |
+| August (adj.) | মহিমান্বিত | Majestic, dignified | Humble, ordinary |
+| Extraneous | অপ্রাসঙ্গিক, বাহ্যিক | Irrelevant, external | Relevant, intrinsic |
+| Embrace | আলিঙ্গন/গ্রহণ করা | Hug, accept | Reject, spurn |
+| Honest | সৎ | Truthful, sincere | Dishonest, deceitful |
+| Feasible | সম্ভবপর | Possible, workable | Impossible, unattainable |
+| Blurry | ঝাপসা | Unclear, hazy | Clear, sharp |
+| Lately | সম্প্রতি | Recently, of late | Long ago |
+| Indispensable | অপরিহার্য | Essential, vital | Dispensable, unnecessary |
+| Facilitate | সহজ করা | Ease, help | Hinder, hamper |
+| Copious | প্রচুর | Abundant, plentiful | Scanty, meagre |
+| Docile | বাধ্য, শান্ত | Obedient, submissive | Unruly, disobedient |
+| Panic | আতঙ্ক | Fear, alarm | Calm, composure |
+| Imbibe | পান করা / আত্মস্থ করা | Absorb, drink | Reject, discharge |
+| Reverently | শ্রদ্ধার সাথে | Respectfully | Irreverently, rudely |
+| Proportion | অনুপাত, অংশ | Ratio, share | Disproportion |
+| Franchise | ভোটাধিকার / ব্যবসার লাইসেন্স | Right to vote, licence | Disfranchisement |
+| Transitory | ক্ষণস্থায়ী | Temporary, fleeting | Permanent, lasting |
+| Segregate | পৃথক করা | Isolate, separate | Integrate, combine |
+| Erudite | পণ্ডিত | Learned, scholarly | Ignorant, illiterate |
+| Intertwined | জড়িত, পেঁচানো | Interlinked, entangled | Separated |
+| Morose | বিষণ্ণ, গোমড়া | Sullen, gloomy | Cheerful |
+| Terrible | ভয়ানক | Dreadful, awful | Pleasant, wonderful |
+| Initiative | উদ্যোগ | Enterprise, drive | Inaction, lethargy (verify) |
+| Incite | উসকে দেওয়া | Provoke, instigate | Calm, deter |
+| Noble | মহৎ | Honourable | Mean, ignoble |
+| Pardon | ক্ষমা করা | Forgive, excuse | Punish, condemn |
+| Bargain | দর কষাকষি | Negotiate, haggle | — |
+| Fantasy | কল্পনা | Imagination, dream | Reality, fact |
+| Prosperous | সমৃদ্ধ, সফল | Successful, flourishing | Unsuccessful, poor |
+| Accordingly | সেই অনুযায়ী | Consequently, therefore | — |
+| Certainly | নিশ্চয়ই | Surely, definitely | Doubtfully |
+| Brochure | পুস্তিকা | Booklet, pamphlet | — |
+| Epistemology | জ্ঞানতত্ত্ব | Theory of knowledge | — |
+| Plagiarism | লেখা/ভাবনা চুরি | Theft of ideas, copying | Originality |
+
+### 4. One-word substitutions that came as "vocabulary" MCQ
+| Description | One word |
+|---|---|
+| Large building where aircraft are kept | **Hangar** (not *hanger* = cloth hanger) |
+| Doctor who treats kidney patients | **Nephrologist** |
+| Doctor who treats bones | **Orthopaedist** (eye = ophthalmologist, heart = cardiologist, skin = dermatologist) |
+| Song expressing grief | **Elegy** (also *dirge*, sung at a funeral) |
+| People who carry a coffin | **Pallbearers** |
+| One who hates mankind | **Misanthrope / misanthropist** |
+| Love for mankind | **Philanthropy**; love for the whole world as one's home = **cosmopolitanism** (verify which the option list uses) |
+| Legal permission to postpone payment of debt | **Moratorium** |
+| A part of speech/writing that wanders from the theme | **Digression** |
+| Comparison of unlike things using *like/as* | **Simile** (without *like/as* = metaphor) |
+| Branch of grammar dealing with sentence formation | **Syntax** (word formation = morphology) |
+| Happening every three months | **Quarterly** (ত্রৈমাসিক) |
+| Abbreviation *a.m.* | **ante meridiem** (before noon); *p.m.* = post meridiem |
+| IELTS | **International English Language Testing System** |
+| Mother tongue | **First language** = native language |
+
+### 5. Idioms and phrases
 - An **idiom** is a fixed expression whose overall meaning cannot be guessed from the individual words. Example: "bell the cat" does not mean literally tying a bell — it means **to take the lead in a risky task**.
 - A **phrasal verb** is a verb + a small word (preposition/adverb) that together mean something different from the verb alone: "call off" = cancel, "look up" = search in a reference, "carry on" = continue.
+- Idioms are **fixed**: you cannot change the words. "Once in a *blue* moon", never "once in a red moon"; "cut and *dried*" (often written "cut and dry" in question papers — same meaning).
 
-| Idiom / Phrase | Meaning |
-|---|---|
-| Once in a blue moon | Very rarely |
-| Prima facie | At first sight |
-| White elephant | A costly, useless possession |
-| Leave no stone unturned | Try every possible way |
-| Swan song | An artist's last work |
-| Baker's dozen | Thirteen |
-| Cut and dried | Already fixed/settled |
+| Idiom / Phrase | Meaning | Example sentence |
+|---|---|---|
+| Once in a blue moon | Very rarely | He visits us once in a blue moon. |
+| Prima facie | At first sight (Latin) | Prima facie, the man seems guilty. |
+| Sine die | Without fixing a date, indefinitely | The meeting was adjourned sine die. |
+| White elephant | A costly, useless possession | The unused stadium became a white elephant. |
+| Leave no stone unturned | Try every possible way | Police left no stone unturned to find the thief. |
+| Swan song | Last work/performance of an artist | That novel was his swan song. |
+| Baker's dozen | Thirteen | He bought a baker's dozen of eggs. |
+| Cut and dried | Already fixed/settled | The plan is cut and dried. |
+| Come to light | Be revealed | The fraud came to light last week. |
+| Blow off steam | Release anger or energy | Children play football to blow off steam. |
+| End in smoke | Come to nothing, fail | All his plans ended in smoke. |
+| Bell the cat | Take the lead in a dangerous task | Who will bell the cat? |
+| Bring off | Succeed in doing something hard | She brought off a great victory. |
+| Cock and bull story | An absurd, made-up story | Nobody believed his cock and bull story. |
+| Apple of discord | Cause of a quarrel | The land became the apple of discord. |
+| Off and on | Occasionally, now and then | He visits his mother off and on. |
+| Under the weather | Slightly ill (the paper wrote "under the water") | I am feeling under the weather today. |
+| Enough is enough | No more will be tolerated | Enough is enough — stop shouting. |
+| Of late | Recently | Of late, prices have risen. |
+| Every now and then | Occasionally | He calls me every now and then. |
+| Bear out | Confirm, support | His evidence bears out the first witness. |
+| Take after | Resemble (a parent) | The boy takes after his father. |
+| Put up with | Tolerate | I cannot put up with this noise. |
+| Do away with | Abolish | We must do away with bad customs. |
+| Fight shy of | Avoid | You should fight shy of evil company. |
+| See eye to eye | Agree fully | The partners do not see eye to eye. |
+| Break the ice | Start a conversation in a shy group | He told a joke to break the ice. |
+| A pain in the neck | An annoying person/thing | That noisy neighbour is a pain in the neck. |
+| Fit as a fiddle | Very healthy | My grandfather is fit as a fiddle. |
+| Burn (one's) bridges | Destroy the chance of going back | Don't burn your bridges with your old office. |
+| So far so good | Everything is fine up to now | The project? So far so good. |
+| Keep pace with | Move at the same speed as | We must keep pace with modern technology. |
+| Make up one's mind | Decide | She made up her mind to study abroad. |
+| Well off | Rich | His family is well off. |
+| On the sly | Secretly | He smoked on the sly. |
+| In case of | If something happens | In case of fire, ring the bell. |
+| Black sheep | A disgraced member of a family/group | He is the black sheep of the family. |
+| Crocodile tears | Fake sorrow | The thief shed crocodile tears. |
+| Straw vote | Unofficial opinion poll | A straw vote showed his popularity. |
+| Bed of roses | An easy, comfortable life | Life is not a bed of roses. |
+| Hard and fast | Fixed, strict (rule) | There is no hard and fast rule here. |
+| Play fast and loose | Behave irresponsibly/unreliably | Don't play fast and loose with my trust. |
+| A piece of cake | Very easy | The exam was a piece of cake. |
+| Beat around the bush | Avoid the main point | Stop beating around the bush. |
+| Back against the wall | In a difficult position with no escape | With his back against the wall, he fought hard. |
+| Eat like a horse | Eat a lot | Teenage boys eat like a horse. |
+| A dark horse | A little-known person who wins unexpectedly | The new candidate proved a dark horse. |
+| Ever and anon | Now and then | Ever and anon he looked at the clock. |
+| Carry the day | Win, be successful | Our team carried the day. |
+| Blue blood | Aristocratic birth | She is a lady of blue blood. |
+| Eleventh hour | The last possible moment | He submitted the form at the eleventh hour. |
+| Tit for tat | Equal retaliation | He gave her tit for tat. |
+| Fall a prey to | Become a victim of | Every man will fall a prey to death. |
+| Learn by heart | Memorise | Karim learnt the holy Quran by heart. |
+| Run with the hare and hunt with the hounds | Support both sides (double-dealing) | Bangla: "চোরকে বলে চুরি কর, গৃহস্থকে বলে সজাগ থাক" |
 
-### Word relationships (analogy)
+### 6. Word relationships (analogy)
 - Some questions give a pair like OATH : PROMISE and ask for a similar pair. Method: first state the **relationship** in one short sentence ("an oath is a formal kind of promise"), then find the option pair with the same relationship (e.g. Contract : Agreement — a contract is a formal kind of agreement).
 
-### Common exam traps
-- Bengali-medium learners often confuse near-spellings (e.g. "hanger" vs "hangar" — a hangar houses aircraft).
-- Watch for **double meanings**: "imbibe" literally means "to drink" but figuratively means "to absorb ideas".
+| Relationship type | Example pair | Matching pair |
+|---|---|---|
+| Formal kind of | Oath : Promise | Contract : Agreement |
+| Specialist : organ | Orthopaedic : Bone | Ophthalmic : Eye; Cardiology : Heart |
+| Worker : user | Writer : Reader | Producer : Consumer |
+| Cause : effect | Cloud : Rain | Vapour : Moisture/Dew (paper's answer "moisture") |
+| Synonym pair | Harm : Damage | Help : Assist; Error : Mistake |
+| Part : whole | Page : Book | Brick : Wall |
+| Tool : worker | Pen : Writer | Scalpel : Surgeon |
 
-### How to prepare
+**Worked example 1:** ORTHOPEDIC : BONE. Sentence: "An orthopaedic doctor treats bones." Check options: "Dermatology : Skin" → "a dermatologist treats skin" — same pattern. Answer.
+
+**Worked example 2:** Write : Reader :: Producer : ? Relationship: "the reader receives what the writer makes." So the person who receives what a producer makes = **Consumer**.
+
+### 7. Fill-in-the-blank vocabulary — how it works
+1. Read the whole sentence; find the clue word (*due to the demise*, *so sound asleep*, *the more convoluted*).
+2. Decide the needed part of speech (verb after *to*, noun after *the*, adjective before a noun).
+3. Test each option inside the sentence; keep the one that is grammatical **and** meaningful.
+
+| Sentence | Answer | Clue |
+|---|---|---|
+| The meeting has been ___ due to the demise of the Minister. | **postponed / adjourned** | "due to demise" → cancelled for now |
+| Smita was so sound asleep that it was most difficult to ___ her. | **wake / awaken / rouse** | asleep → wake |
+| Do not sit on a ___ chair. | **broken** | adjective before noun |
+| The ___ of the forest will result in the ___ of many animal species. | **destruction … extinction** | cause → effect |
+| While living in poverty, the poet had to ___ a great deal of suffering. | **undergo / endure** | suffering is endured |
+| The more convoluted the structure, the more ___ the ideas. | **profound / sophisticated** | parallel "the more…the more" |
+| BCIC is looking ___ engineers. | **for** | look for = search |
+| Look ___ the word in the dictionary. | **up** | look up = search reference |
+| Climate is ___ of environment. | **a part / an element** (verify option list) | part–whole |
+| Since we grow them locally, we need not ___ it. | **import** | grow locally ↔ import |
+| It works hard, we are ___ progress. | **making** | collocation "make progress" |
+
+### 8. Comparison of confusing pairs
+| Pair | Difference |
+|---|---|
+| Famous vs Infamous vs Notorious | famous = well known (good); infamous/notorious = well known for bad things |
+| Hangar vs Hanger | hangar = aircraft shed; hanger = cloth hanger |
+| Simile vs Metaphor | simile uses *like/as*; metaphor compares directly |
+| Philanthropist vs Misanthropist | lover of mankind vs hater of mankind |
+| Lately vs Late | lately = recently; late = not on time |
+| Elegy vs Epic | elegy = poem/song of grief; epic = long heroic poem |
+| Idiom vs Proverb | idiom = phrase (bell the cat); proverb = full saying with advice (Haste makes waste) |
+| Adjourn vs Postpone | adjourn = stop a meeting now to continue later; postpone = move to a later time before it starts |
+
+### 9. Common exam traps & quick MCQ facts
+- Antonym of *famous* is **obscure/unknown**, not *infamous*.
+- *Inflammable* = *flammable* (both mean easily burnt) — not an antonym pair.
+- *Bona fide* = genuine; *prima facie* = at first sight; *sine die* = indefinitely — all Latin.
+- *Baker's dozen* = **13**.
+- *Swan song* = last work; *white elephant* = costly but useless.
+- *Hangar* (aircraft) vs *hanger* (clothes) — spelling trap.
+- Nephrologist = kidney; neurologist = nerves; ophthalmologist = eye.
+- Elegy = song/poem of grief; pallbearers carry a coffin.
+- *Spring – sprang – sprung* (past = **sprang**).
+- *Obligate* → adjective **obligatory**; *habit* → verb **habituate**.
+- *Look up* = consult a dictionary; *look for* = search; *look after* = take care of.
+- "Under the weather" = ill (a misprint "under the water" in a paper means the same idiom).
+- *Fall a prey to* takes **to**; the BUET paper's key gave "upon" — be aware both appear in key books.
+- Imbibe has two meanings: drink (literal), absorb ideas (figurative).
+- Antonym questions — always check part of speech (calm, not calmly).
+
+### 10. How to prepare
 - Make a small personal notebook of new words with one example sentence each — this beats memorising long lists without context.
 - Read short English news paragraphs; note unfamiliar words with their Bangla meaning.
+- Learn words in **pairs**: docile ↔ obedient (synonym) / disobedient (antonym); copious ↔ abundant (synonym) / scanty (antonym).
+- Revise idioms with one sentence each — written papers ask "make sentences".
+
+### How to answer the previous questions
+- **Synonym/antonym MCQ** (famous, bona fide, transparent, ingenious, enigma, stiff, august, extraneous, embrace, honest, feasible, indispensable, facilitate, copious, docile, panic, reverently, transitory, segregate, erudite, morose, terrible, incite, noble, pardon, bargain, initiative, fantasy, certainly, accordingly) → use the table in section 3.
+- **"X means…"** (precedence, epistemology, plagiarism, blurry, lately, imbibe, proportion, franchise, brochure, quarterly, misanthropist) → table in section 3/4.
+- **One-word** (hangar, nephrologist, elegy, pallbearers, moratorium, digression, simile, syntax, love for the world) → section 4.
+- **Idiom meaning MCQ** (cut and dried, come to light, prima facie, blow off steam, end in smoke, bell the cat, bring off, sine die, cock and bull, apple of discord, off and on, white elephant, swan song, under the weather, enough is enough, once in a blue moon, baker's dozen, of late, every now and then, bears out) → section 5 table.
+- **Idiom used in a sentence** ("Leaders should … bell the cat") → explain: take a risky lead.
+- **"Which idiom means try every possible way"** → *leave no stone unturned*.
+- **Analogy** (OATH:PROMISE, ORTHOPEDIC:BONE, Writer:Reader, Cloud:Rain, Harm:Damage) → make the relationship sentence, section 6.
+- **Fill in the blank** (meeting postponed, wake her, a part of, put up with = tolerate, fall a prey, mother tongue, look for, tit for tat, learn by heart, making progress, undergo, look up, destruction/extinction, profound) → section 7.
+- **Translation-flavoured items** ("পাখি আকাশে ওড়ে" → *Birds fly in the sky*; "fight shy of evil company" → "অসৎ সঙ্গ এড়িয়ে চলা উচিত"; "The boy takes after his father" → "ছেলেটি তার বাবার মতো হয়েছে").
+- **Abbreviations** (a.m. = ante meridiem; IELTS) → section 4.
+- **Verb forms in this block** (spring → sprang; obligate → obligatory; habit → habituate).
+- **Written: make sentences with idioms** → write the meaning in brackets, then one clear sentence (section 5 has ready sentences for break the ice, pain in the neck, fit as a fiddle, burn bridges, so far so good, keep pace with, make up one's mind, put up with, take after, well off, on the sly, in case of, black sheep, crocodile tears, straw vote, bed of roses, hard and fast, play fast and loose, piece of cake, beat around the bush, back against the wall, eat like a horse, dark horse, ever and anon, blue blood, baker's dozen, eleventh hour).
+- **Written: meaning questions** ("see eye to eye" = agree; "carry the day" = win; "prosperous voyage" = successful, fortunate voyage).
+- **Written: Bangla proverb** for "Run with the hare and hunt with the hounds" → "চোরকে বলে চুরি কর, গৃহস্থকে বলে সজাগ থাক".
 
 *Source: own knowledge (standard English usage/idiom reference)*
 
@@ -220,12 +419,24 @@ flowchart TD
 
 ### What this topic tests
 - "Focus writing" in Bangladeshi bank/government exams means writing a **short essay or paragraph** (100–250 words) on a given topic, sometimes with hints/bullet points supplied. It checks vocabulary, structure, and the ability to organise ideas quickly under time pressure.
+- 37 written questions in 16 years — it appears in almost **every bank IT written paper** (BIBM, MIST, DU sets) and in many BPSC ministry papers. Usual marks: 10–20 (sometimes 40 in a full English paper). Usual time: 15–25 minutes.
+- Names used for the same task: *Focus writing*, *Composition*, *Essay*, *Paragraph*, *Short note*, *English focus*. The skill is the same; only the length changes.
+
+| Name in paper | Usual length | Shape |
+|---|---|---|
+| Paragraph | 120–200 words | One block, no sub-headings |
+| Short note | 100–150 words | 1–2 blocks, very to the point |
+| Focus writing (bank) | 150–300 words | 3–5 short paragraphs, may have a title |
+| Essay / Composition (BPSC) | 300–600 words | Sub-headings following the hints |
+| Opinion essay (IBA style) | 250–350 words | Both views + your opinion + example |
 
 ```mermaid
 flowchart LR
-    A[Topic Given] --> B[Introduction: 1-2 sentences]
-    B --> C[Body: 2-4 points with detail]
-    C --> D[Conclusion: 1 sentence]
+    A["Topic Given"] --> B["Plan 2 minutes: 4-5 points"]
+    B --> C["Introduction: 1-2 sentences"]
+    C --> D["Body: 2-4 points with detail"]
+    D --> E["Conclusion: 1-2 sentences"]
+    E --> F["Check: word count, spelling, tense"]
 ```
 
 ### Standard structure (works for almost any topic)
@@ -233,24 +444,130 @@ flowchart LR
 2. **Body** — 3–4 short paragraphs or bullet points, each with one clear idea and a supporting detail/example.
 3. **Conclusion** — a closing sentence that sums up or gives a forward-looking remark.
 
+### How to write it — step by step under exam time
+1. **Read the title twice** and underline the key words (e.g. *Digital Literacy* + *Cashless Transactions* + *Bangladesh*). Your essay must touch every key word.
+2. **Plan for 2 minutes**: write 4–6 key points in the margin (rough work). Use the **"What – Why – How – Problems – Solutions – Future"** frame if no hints are given.
+3. **Write a strong first sentence** — a definition, a fact, or a short quotation. Examples: "Information Technology is the use of computers and networks to store, process and share information." / "Bangladesh has over 18 crore people (verify) and one of the fastest-growing mobile-money markets in Asia."
+4. **One idea per paragraph**: topic sentence → explanation → example from Bangladesh.
+5. **Use Bangladeshi examples** — bKash/Nagad, a2i, Union Digital Centres, Padma Bridge, Metro Rail, Rooppur, Bhasan Char, SDGs, Vision 2041 (Smart Bangladesh). Local examples show real understanding.
+6. **Conclude** with a recommendation or a hopeful line. Never add a new idea in the conclusion.
+7. **Check (1 minute)**: word limit, spelling of key terms, subject–verb agreement, one tense (mostly present).
+
 ### Common topic types seen in this exam bank
-| Type | Example |
+| Type | Example from previous papers |
 |---|---|
-| Technology & society | "Digital Bangladesh", "Role of ICT in Banking" |
-| Social issue | "Drug addiction", "Women's Empowerment" |
-| Environment | "Climate Change Impact in Bangladesh", "Safe Environment" |
-| Banking/finance | "Digital Financial Literacy", "Green Recovery" |
+| Technology & society | "Digital Bangladesh", "The Internet", "Edge Computing", "Block chain technology", "Digital Citizenship on Social Media", "Social Media Platform as threat to democracy", "Confront the Rumors of Social Media" |
+| ICT in a sector | "Role of ICT in Banking", "Role of computer in education", "ICT in education sector", "Modern technology and student achievement", "Telecommunication in economic sector", "Telecom during Covid-19" |
+| Banking/finance | "Digital Financial Literacy", "Digital literacy for cashless transactions", "Sustainable banking and SDGs", "Technology in the financial service industry", "AI to mitigate cyber attacks on banking", "E-commerce in Bangladesh" |
+| Social issue | "Drug addiction", "Women's Empowerment and Gender Equality", "Corruption in the ICT sector", "Long-term imprisonment vs other options" |
+| Environment | "Climate Change Impact in Bangladesh", "Safe Environment", "Air pollution and health", "Roadside tree plantation and noise pollution", "Green Recovery after Covid" |
+| National topics | "Metro Rail", "Bhasan Char", "Three Zero theory" |
+| Proverb / moral | "Patience is the mother of success" |
+| Opinion/argument | "AI will replace human workers — for or against" |
+
+### Useful linking words (cohesion)
+| Purpose | Words |
+|---|---|
+| Adding | moreover, furthermore, in addition, besides, also |
+| Contrast | however, on the other hand, nevertheless, although, whereas |
+| Cause/result | therefore, as a result, consequently, hence, thus, because of |
+| Example | for example, for instance, such as, notably |
+| Sequence | firstly, secondly, finally, at present, in recent years |
+| Conclusion | in conclusion, to sum up, in short, all things considered |
 
 ### Writing tips
 - Use **linking words** to connect ideas smoothly: *moreover, however, therefore, in addition, as a result*.
 - Keep sentences short and clear rather than long and complicated — clarity is scored higher than fancy vocabulary.
-- If hints are given in the question (e.g. "Introduction – Causes – Effects – Remedies – Conclusion"), **follow that exact order** — examiners check against the hint structure.
-- Stay within the word limit if one is given (e.g. "150 ± 10% words"); going far over or under loses marks.
+- If hints are given in the question (e.g. "Introduction – Causes – Effects – Remedies – Conclusion"), **follow that exact order** — examiners check against the hint structure. Use each hint as a **sub-heading** in an essay.
+- Stay within the word limit if one is given (e.g. "150 ± 10% words" = 135–165 words); going far over or under loses marks. One handwritten line ≈ 10–12 words, so 150 words ≈ 13–15 lines.
+- Avoid: contractions (*don't* → *do not*), slang, SMS language, Bangla words in English script, long quotations you are not sure of.
+- Numbers and statistics: use them only if sure; otherwise write "a large number", "millions of" — or mark mentally as approximate. Wrong statistics hurt more than no statistics.
+
+### Paragraph vs Essay vs Opinion essay
+| Feature | Paragraph | Essay / Composition | Opinion (discuss both views) |
+|---|---|---|---|
+| Blocks | 1 | 4–7 with sub-headings | 4–5 |
+| Opening | Topic sentence | Introduction paragraph | Introduce the debate |
+| Body | 4–6 supporting sentences | One sub-heading per hint | View 1 → View 2 → your opinion |
+| Ending | Concluding sentence | Conclusion paragraph | Conclusion restating your stand |
+| Example | "Patience is the mother of success" | "Corruption in the ICT Sector" | "Long-term imprisonment reduces crime?" |
 
 ### Sample skeleton (Importance of Information Technology)
 - **Intro**: IT has become a key driver of Bangladesh's economic growth.
 - **Body**: (1) IT exports and freelancing bring foreign currency; (2) fintech/mobile banking includes the unbanked; (3) e-governance cuts corruption; (4) IT creates jobs.
 - **Conclusion**: IT is the foundation of a modern, knowledge-based economy.
+
+### Worked example 1 — full focus writing (~170 words)
+**The Importance of Digital Literacy in Expanding Cashless Transactions in Bangladesh**
+
+Digital literacy is the ability to use digital devices, the internet and apps safely and wisely. In Bangladesh, it is the key that opens the door to a cashless economy. Millions of people now use mobile financial services such as bKash and Nagad, internet banking and QR payments. However, many users in rural areas cannot read app menus, protect their PIN or identify fraud calls. As a result, they either avoid digital payments or become victims of scams.
+
+Digital skills increase financial inclusion because a person who can use a smartphone can open an account, receive remittance and pay bills without visiting a branch. Moreover, cashless payments reduce the cost of printing money, increase transparency and help the government collect tax.
+
+The main challenges are poor internet in villages, low trust, cyber fraud and the digital gender gap. Banks, the government and NGOs should arrange training, simple Bangla interfaces and strong consumer protection.
+
+In conclusion, a cashless Bangladesh is possible only when every citizen becomes digitally literate.
+
+### Worked example 2 — essay with given hints (skeleton)
+**Corruption in the ICT Sector in Bangladesh** (hints: Introduction – Types – Causes – Effects – Remedies – Conclusion)
+- **Introduction**: Corruption means misuse of power for private gain; ICT projects with large budgets are vulnerable.
+- **Types**: bribery in tenders, inflated hardware prices, nepotism in hiring, software piracy, data misuse, ghost projects.
+- **Causes**: lack of transparency, weak monitoring, low salary, political influence, lack of technical knowledge among buyers.
+- **Effects**: poor-quality systems, wasted public money, loss of public trust, cyber-security risks, slow digital growth.
+- **Remedies**: e-tendering (e-GP), open data, independent audit, strong ACC action, whistle-blower protection, training.
+- **Conclusion**: Honest use of ICT can itself fight corruption — technology must be both the tool and the target of reform.
+
+### Worked example 3 — opinion paragraph (for or against)
+**"AI will eventually replace human workers in most professions."** — *Against*
+- Topic sentence: "Although AI will change most jobs, it will not replace human workers in most professions."
+- Reason 1: AI automates repetitive tasks (data entry, simple customer service) but jobs that need judgement, empathy and creativity remain human.
+- Reason 2: New jobs appear — AI trainers, data engineers, cyber-security analysts, prompt engineers.
+- Example: ATMs did not end bank tellers; tellers moved to customer relationship roles.
+- Conclusion: "Humans who learn to work with AI will replace humans who do not — AI itself will not."
+
+### Ready point banks for repeated themes
+| Topic | 4–5 key points |
+|---|---|
+| Digital Bangladesh / Smart Bangladesh | Started 2008/2009 vision; Union Digital Centres; online services (e-passport, NID, land records); mobile banking; Vision 2041 "Smart Bangladesh" (smart citizen, government, economy, society) (verify) |
+| Three Zero theory | Proposed by Dr Muhammad Yunus: **zero poverty, zero unemployment, zero net carbon emissions**; tools — social business, youth entrepreneurship, microcredit |
+| Sustainable banking & SDGs | Green finance, refinance schemes for renewable energy, financial inclusion (SDG 1, 8), climate risk in lending, CSR, ESG reporting |
+| AI against cyber attacks in banking | Anomaly/fraud detection, phishing email filtering, behaviour-based login checks, faster incident response; limits — false positives, adversarial attacks, skilled staff needed |
+| Metro Rail | Dhaka MRT Line-6 (Uttara–Motijheel) opened in phases from December 2022 (verify); saves time, cuts traffic and pollution; women's coach, MRT pass, equal access for disabled people |
+| Bhasan Char | Island in the Bay of Bengal (Noakhali) prepared to relocate some Rohingya refugees from crowded Cox's Bazar camps; housing, cyclone shelters, embankment; concerns about isolation and livelihood |
+| Climate change in Bangladesh | Sea-level rise, salinity, cyclones, floods, river erosion, climate migrants; adaptation — Delta Plan 2100, cyclone shelters, green belt |
+| Women's empowerment | Education, garment-sector jobs, women in leadership, microcredit; barriers — child marriage, violence, wage gap |
+| Drug addiction | Causes (peer pressure, frustration, easy availability of yaba), effects (health, crime, family), remedies (awareness, rehab, law enforcement) |
+| E-commerce | Growth after Covid, digital payments, logistics; problems — fraud (Evaly-type cases), trust, delivery; Digital Commerce Policy |
+| Edge computing | Processing data near its source (IoT device/edge server) instead of a far cloud; low latency, less bandwidth, used in self-driving cars, smart cities |
+| Blockchain | Distributed, tamper-proof ledger; uses — cryptocurrency, land records, supply chain, remittance; issues — energy use, regulation |
+| Air / noise pollution | Brick kilns, vehicles, construction dust; health — asthma, heart disease, hearing loss; roadside trees absorb sound and dust |
+
+### Opening lines you can reuse
+- "In the age of the Fourth Industrial Revolution, ___ has become a necessity rather than a choice."
+- "___ is a burning issue in Bangladesh today."
+- "It is often said that ___; this is especially true for a developing country like Bangladesh."
+
+### Common exam traps & quick MCQ facts
+- Hints given = sub-headings required; skipping a hint loses marks directly.
+- "150 (± 10%)" means **135–165** words; "200 (± 10%)" means **180–220** words.
+- A **paragraph** has no sub-headings and no line breaks inside it.
+- "Discuss both views and give your opinion" needs **both** sides plus a clear personal stand.
+- Do not copy the title as the first sentence — rewrite it as a definition or a statement.
+- Avoid first-person stories in formal essays (except opinion part: "In my opinion…").
+- Write the title at the top; underline it.
+- Keep one tense (simple present for facts, present perfect for recent changes: "has expanded").
+- Do not invent precise statistics; approximate words are safer.
+- Three Zero = zero poverty, zero unemployment, zero net carbon emission.
+
+### How to answer the previous questions
+- **Bank "Focus writing" on ICT/finance** (Sustainable banking & SDGs, Digital literacy & cashless, Digital financial literacy, Technology in financial services, ICT in banking, AI vs cyber attack on banking, E-commerce, Telecom in economic sector) → 4-paragraph shape: definition → benefits with Bangladesh examples → challenges → recommendations/conclusion. Use the point bank and Worked example 1.
+- **Essay with hints** (Digital Citizenship, Corruption in ICT, The Internet, Technical Education, Environment Pollution, Safe Environment) → turn each hint into a sub-heading in the same order (Worked example 2).
+- **Technology topics** (Edge computing, Blockchain, The Internet, Digital Bangladesh, role of computer/ICT in education, modern technology and student achievement) → What it is → how it works (simple) → uses → problems → future.
+- **Social/national topics** (Women's empowerment, Drug addiction, Metro Rail, Bhasan Char, Three Zero theory, Social media rumors, Social media and democracy) → use the point bank; finish with a hopeful recommendation.
+- **Environment topics** (Climate change, Air pollution and health, Roadside trees and noise, Green recovery after Covid) → causes → effects → remedies → conclusion.
+- **Proverb paragraph** ("Patience is the mother of success") → meaning → example (a farmer waiting for harvest, Robert Bruce and the spider) → lesson.
+- **Argument/opinion** (AI replacing workers; imprisonment vs other ways to reduce crime) → state both views, give your opinion with an example (e.g. rehabilitation, skill training, community service, probation for minor crimes) — Worked example 3.
+- **Word-limited items** (150 ± 10%, 200 ± 10%, 100–150 words) → count lines (≈10–12 words per line) and stop inside the range.
 
 *Source: own knowledge (standard paragraph/essay-writing technique)*
 
@@ -297,46 +614,160 @@ flowchart LR
 
 ### What is a preposition?
 - A **preposition** is a small word placed before a noun/pronoun to show its relation to another word in the sentence — place (*in, on, at*), time (*since, for, during*), or a fixed pairing with a verb/adjective (*depend on, absorbed in*).
+- The word itself means "placed before" (*pre* = before + *position*). The noun/pronoun after it is called its **object**: in "on **the table**", *the table* is the object of *on*.
+- A pronoun after a preposition takes the **object form**: *between you and **me*** (not *I*), *with **him***.
+- Real-life analogy: prepositions are like road signs — they tell you *where*, *when* and *how* two things are connected.
 
 ```mermaid
 flowchart TD
-    A[Preposition] --> B[Place: in, on, at, under]
-    A --> C[Time: since, for, during, by]
-    A --> D[Fixed Verb+Prep: comply with, insist on]
-    A --> E[Fixed Adjective+Prep: devoid of, guilty of]
+    A["Preposition"] --> B["Place: in, on, at, under"]
+    A --> C["Time: since, for, during, by"]
+    A --> D["Direction: to, into, towards, through"]
+    A --> E["Cause/Reason: because of, due to, owing to"]
+    A --> F["Fixed Verb+Prep: comply with, insist on"]
+    A --> G["Fixed Adjective+Prep: devoid of, guilty of"]
 ```
+
+### Kinds of prepositions (by form)
+| Kind | What it is | Examples |
+|---|---|---|
+| Simple | One short word | in, on, at, by, for, with, of, to |
+| Compound | Formed by adding a prefix | about, above, across, along, behind, beside, between, inside |
+| Double | Two prepositions joined | into, onto, upon, within, without, out of, from behind |
+| Participle | -ing / -ed word used as a preposition | considering, regarding, concerning, during, pending |
+| Phrase preposition | Group of words acting as one preposition | because of, in spite of, on account of, in front of, by means of, with regard to, in order to (to is infinitive) |
 
 ### Place vs time — the classic trio
 | Use | in | on | at |
 |---|---|---|---|
-| Time | month/year (*in May*) | day/date (*on Monday*) | clock time (*at 5 pm*) |
-| Place | inside an area (*in Dhaka*) | a surface (*on the table*) | a point (*at the gate*) |
+| Time | month/year/season/part of day (*in May, in 2024, in the morning*) | day/date (*on Monday, on 21 February*) | clock time / festival point (*at 5 pm, at night, at Eid*) |
+| Place | inside an area (*in Dhaka, in the room*) | a surface/line (*on the table, on the road*) | a point (*at the gate, at the bus stop*) |
 
-### "Since" vs "for"
-- **Since** + a starting point in time (*since 2019*, *since Monday*).
-- **For** + a length/duration of time (*for two weeks*, *for a week*).
+### "Since" vs "for" vs "from" vs "during"
+- **Since** + a starting point in time (*since 2019*, *since Monday*) — used with perfect tenses.
+- **For** + a length/duration of time (*for two weeks*, *for a week*). "I haven't seen you **for** a week."
+- **From … to/till**: start and end point (*from 9 am to 5 pm*).
+- **During** + a noun of an event/period (*during the war*), never a number (*~~during two hours~~*).
+- **Between … and** for two time points: "**Between** 2014 **and** 2019, I was a student."
+- **By** = not later than (*by Friday*); **till/until** = continuing up to (*wait till 5*).
+
+### Movement and direction
+| Preposition | Meaning | Example |
+|---|---|---|
+| into | movement to the inside | He jumped into the river. Writers sink **into** oblivion. |
+| in | position inside (no movement) | He is swimming in the river. |
+| through | from one side to the other / via an instrument | The scientist looked **through** the microscope. |
+| to | direction toward a destination | He went to Dhaka. |
+| for (with *start/leave*) | destination of a journey | I started **for** Chattogram. |
+| towards | in the direction of | He ran towards the station. |
+| across / along | from side to side / following a line | Walk across the road / along the river. |
+
+### Cause, price, rate and measure
+| Use | Preposition | Example |
+|---|---|---|
+| Reason | because of / due to / owing to / on account of | The concert was cancelled **because of** the heavy rain. He refused to attend **on account of** his illness. |
+| Price per unit | at | Rice sells **at** 50 Tk a kg. |
+| Amount of change | by | The price decreased **by** 13%. |
+| Measurement/standard | by | What's the time **by** your watch? |
+| Instrument | with (tool) / by (means) | Cut it with a knife; go by bus. |
+| Weather "in" | in | They went out **in** the rain. |
+| Contrast | despite / in spite of | **In spite of** his being innocent, he was sentenced. |
+| Money into an account | to | Credit Tk 6000 **to** my account. |
 
 ### Fixed preposition pairs (must be memorised — these are the most common exam items)
 | Word | Preposition | Example |
 |---|---|---|
 | comply | with | He complied with my request. |
 | devoid | of | He is devoid of common sense. |
-| absorbed | in | She is absorbed in her work. |
-| insist | on | The engineer insists on using good materials. |
+| absorbed | in | She is absorbed in her work / meditation. |
+| insist | on (+ -ing) | The engineer insists on using good materials. |
 | conducive | to | Swimming is conducive to health. |
 | aware | of | Be aware of lies. |
 | guilty | of | He was guilty of contempt of court. |
 | remind | of | I reminded him of his appointment. |
 | look forward | to (+ -ing) | I am looking forward to seeing you. |
+| inform | of / about | The police were informed of the matter. |
+| worry | about | Don't worry about me. |
+| differ | with (a person, in opinion) / from (be unlike) | I differ with you on this question. |
+| count | on / upon | I count on your help. |
+| sorry | for (a thing) / about | I am sorry for the mistake. |
+| good | for (benefit) / at (skill) | Reading is good for children; he is good at maths. |
+| proposal | for / on | Her proposal for the new ICT policy… |
+| look | for (search) / after (care) / up (dictionary) / into (investigate) | BPDB is looking for engineers. |
+| give | up (abandon) | He has to give up some of his rights. |
+| switch | over / to | He switches (over) all his efforts to defence. |
+| ability | in / for (verify option list) | She has no ability in painting. |
+| prefer | to | I prefer tea to coffee. |
+| superior / inferior | to | This is superior to that (never *than*). |
+| senior / junior | to | He is senior to me. |
+| accused | of (but *charged with*) | He was accused of theft. |
+| angry | with (person) / at (thing) | angry with him, angry at his rude reply |
+| die | of (disease) / from (wound) | He died of cholera. |
+| congratulate | on | I congratulate you on your success. |
+| depend / rely | on | I depend on you. |
+| fond | of | She is fond of music. |
+| at war / at peace | at | When his country is **at** war… |
 
 ### Tricky pairs
-- **Despite** vs **in spite of**: "despite" takes a noun directly (*despite the rain*); "in spite of" always needs "of" (*in spite of the rain*) — never "in spite the rain".
+- **Despite** vs **in spite of**: "despite" takes a noun directly (*despite the rain*); "in spite of" always needs "of" (*in spite of the rain*) — never "in spite the rain" and never "despite of".
 - **Between** (two named things) vs **among** (more than two, general group).
+- **Beside** (next to) vs **besides** (in addition to).
+- **In** (position) vs **into** (movement inside).
+- **On time** (punctual) vs **in time** (early enough).
+- **Due to** after *be* (*The delay was due to rain*) vs **owing to / because of** at the start (*Owing to rain, …*) — exam keys accept *due to* in both places mostly, but *because of* is the safest.
+- **"With"** at sentence start for a proverb-like structure: "**With** opportunity comes responsibility."
 
 ### How to solve a preposition MCQ
 1. Find the verb, noun, or adjective right before the blank.
 2. Recall its **fixed** preposition (most of these are memorised, not guessed from logic).
-3. If unsure, test each option by reading the full sentence aloud mentally.
+3. Check the word after the blank — a time point → *since*; a duration → *for*; a price → *at*; a percentage change → *by*.
+4. If the blank comes before *-ing*, remember *insist on doing*, *look forward to doing*, *be used to doing*.
+5. If unsure, test each option by reading the full sentence aloud mentally.
+
+#### Worked example 1
+"He complied ___ my request." → word before blank = *complied* → fixed pair *comply with* → **with**.
+
+#### Worked example 2
+"I haven't seen you ___ a week." → after blank = *a week* (duration) → **for** (since needs a point: *since last Friday*).
+
+#### Worked example 3 (passage — written)
+"A citizen … has to give (a) **up** some of his rights … in order (b) **to** keep the independence … When his country is (c) **at** war his only duty is to switch (d) **over** all his efforts to the defence of his country."
+
+### Prepositions vs other words (comparison)
+| Point | Preposition | Adverb | Conjunction |
+|---|---|---|---|
+| Needs an object? | Yes (*in the room*) | No (*come in*) | Joins clauses |
+| Example word *before* | before lunch | I have seen it before | Finish before he comes |
+| Example word *since* | since 2019 | He has not come since | Since you are ill, rest |
+
+### Common exam traps & quick MCQ facts
+- *Comply with*, *devoid of*, *absorbed in*, *conducive to*, *guilty of*, *aware of*, *remind of*, *insist on*.
+- *Look forward to* + **-ing** (to is a preposition here, not infinitive): looking forward to seeing you.
+- *Since* + point; *for* + duration.
+- Price → **at**; percentage increase/decrease → **by**.
+- *Superior/inferior/senior/junior/prefer* take **to**, never *than*.
+- *Despite* has no *of*; *in spite of* must have *of*.
+- *Differ from* (be unlike) vs *differ with* (disagree with a person).
+- *Die of* a disease; *die from* a wound/cause.
+- *Started for* a place (destination), not *started to Chattogram*.
+- *Time by your watch*; *sells at*; *credit to an account*.
+- *Into* = movement inside; *sink into oblivion*.
+- After a preposition, use object pronoun: *between you and me*.
+- "Time and tide **wait** for none" (plural verb, *for* none).
+
+### How to answer the previous questions
+- **Fixed verb/adjective + preposition** (complied with, absorbed in, insists on using, conducive to, guilty of, informed of, devoid of, reminded of, aware of, worry about, count on, sorry for, good for, differ with … on) → fixed-pair table.
+- **Looking forward to you** → *to* (and the next word, if a verb, takes -ing).
+- **Instrument/direction** (looked through the microscope; sink into oblivion; went out in the rain; started for Chattogram) → movement table.
+- **Cause** (cancelled because of / due to the heavy rain; refused … on account of his illness) → cause table.
+- **Numbers** (decreased by 13%; sells at 50 Tk a kg; credit Tk 6000 to my account; time by your watch) → price/measure table.
+- **Time** (for a week; between 2014 and 2019) → since/for section.
+- **Look ___** (BPDB is looking for engineers) → look for/after/up/into table.
+- **Proposal ___ the new ICT policy** → *for* (or *on*); **___ the forthcoming training** → *With / Through* the training (context: means).
+- **With opportunity comes responsibility** → *With* (inverted sentence).
+- **In spite of / Despite his being innocent** → contrast; written gap.
+- **Passage gaps** (give up, in order to, at war, switch over) → Worked example 3.
+- **Mixed gap-fill** (they as well as he **are** wrong — verb agrees with the first subject; time and tide **wait** for none; every member of my family **is** … (verify blank)) → also see the subject–verb agreement rules in the Sentence Correction topic.
 
 *Source: own knowledge (standard English preposition usage)*
 
@@ -382,46 +813,151 @@ flowchart TD
 ## Sentence Correction, Transformation & Structure (24, 10)
 
 ### What this topic covers
-- Two related skills: (1) **spotting and correcting** a grammatically wrong sentence, and (2) **transforming** a sentence into another required form — simple ↔ complex ↔ compound, or changing the degree of comparison — without changing its meaning.
+- Two related skills: (1) **spotting and correcting** a grammatically wrong sentence, and (2) **transforming** a sentence into another required form — simple ↔ complex ↔ compound, affirmative ↔ negative, assertive ↔ interrogative/exclamatory, or changing the degree of comparison — without changing its meaning.
+- MCQs usually say "Choose the correct sentence", "Which underlined part is incorrect?", "Make it comparative", "The complex form of …", "Add the correct question tag". Written papers say "Correct the following sentences" or "Rewrite as directed in brackets".
+- Most errors come from a small set of rules: **subject–verb agreement, tense, articles, prepositions, comparison, pronoun case, word order, redundancy**. Learn the rules once and you can fix almost any sentence.
 
 ```mermaid
 flowchart TD
-    A[Sentence Task] --> B[Find the Error]
-    A --> C[Simple to Complex/Compound]
-    A --> D[Complex/Compound to Simple]
-    A --> E[Degree Change: Positive/Comparative/Superlative]
-    A --> F[Question Tags]
+    A["Sentence Task"] --> B["Find the Error"]
+    A --> C["Simple to Complex/Compound"]
+    A --> D["Complex/Compound to Simple"]
+    A --> E["Degree Change: Positive/Comparative/Superlative"]
+    A --> F["Question Tags"]
+    A --> G["Assertive to Interrogative/Exclamatory"]
 ```
 
-### Common error types to check
+### 1. Sentence structure — the building blocks
+- **Clause** = a group of words with a subject + finite verb. **Independent (main) clause** can stand alone; **dependent (subordinate) clause** cannot ("because he was ill").
+- **Phrase** = a group of words without subject + finite verb ("in the morning", "having finished the work").
+
+| Type | Definition | Joiners | Example |
+|---|---|---|---|
+| **Simple** | One subject + one finite verb (one clause) | — (may use phrases, participles, infinitives) | *In spite of his poverty, he is honest.* |
+| **Compound** | Two or more independent clauses | and, but, or, so, yet, nor, otherwise, therefore | *He is poor, but he is honest.* |
+| **Complex** | One main clause + one or more dependent clauses | because, although, that, who, which, if, when, since, unless | *Although he is poor, he is honest.* |
+| Compound-complex | ≥2 independent + ≥1 dependent | mixed | *I came when he called, but he had left.* |
+
+### 2. Transformation rules (simple ↔ compound ↔ complex)
+| Simple | Compound | Complex |
+|---|---|---|
+| Being ill, he could not come. | He was ill, **and so** he could not come. | **As** he was ill, he could not come. |
+| In spite of his poverty, he is honest. | He is poor, **but** he is honest. | **Though** he is poor, he is honest. |
+| Work hard to succeed. | Work hard, **and** you will succeed. | **If** you work hard, you will succeed. |
+| Without working hard, you will fail. | Work hard, **or** you will fail. | **Unless** you work hard, you will fail. |
+| A rolling stone gathers no moss. | A stone keeps rolling, **and** it gathers no moss. | A stone **which/that rolls** gathers no moss. |
+| I saw a crippled man. | I saw a man, **and** he was crippled. | I saw a man **who was crippled**. |
+| He confessed his guilt. | He was guilty, **and** he confessed it. | He confessed **that he was guilty**. |
+
+Steps: (1) find the two ideas; (2) choose the joiner that keeps the same meaning (cause → *as/because/so*; contrast → *though/but*; condition → *if/unless/or*); (3) adjust verbs (participle in simple, finite verb in clauses).
+
+### 3. Other transformations
+| From | To | Example |
+|---|---|---|
+| Affirmative | Negative | He is always punctual → He is **never late**. Only he can do it → **None but** he can do it. |
+| Assertive | Interrogative | Nobody trusts a liar → **Who** trusts a liar? Everybody loves flowers → **Who does not** love flowers? |
+| Assertive | Exclamatory | It is a very fine day → **What a fine day it is!** He is very clever → **How clever he is!** |
+| Imperative | Assertive | Shut the door → You are requested / I order you to shut the door. |
+| Positive degree | Comparative/Superlative | See section 4 |
+| Voice / Narration | — | See the Active–Passive and Narration topics |
+
+### 4. Degree of comparison transformation
+| Positive | Comparative | Superlative |
+|---|---|---|
+| Iron is a useful metal (No other metal is as useful as iron). | Iron is more useful than any other metal. | Iron is the most useful metal. |
+| Alice is one of the tallest girls → *Very few girls are as tall as Alice.* | Alice is taller than most other girls. | Alice is one of the tallest girls. |
+| Dhaka is not as large as Tokyo. | Tokyo is larger than Dhaka. | — |
+
+- Rule: with **"than any other"** use a singular noun (*than any other metal*); with **"one of the"** use superlative + plural noun (*one of the tallest girls*).
+
+### 5. Common error types to check
 | Error type | Wrong | Right |
 |---|---|---|
 | Subject-verb agreement | The data were collected and it were analyzed. | The data were collected and they were analyzed. |
 | Wrong comparison form | Rahim is as tall as mine. | Rahim is as tall as I (am). |
 | Misplaced relative clause | The man was tall who stole my bag. | The man who stole my bag was tall. |
-| Wrong preposition after "one of" | One of my friend is an engineer. | One of my friends is an engineer. |
+| Wrong noun after "one of" | One of my friend is an engineer. | One of my friends is an engineer. |
 | Double comparative missing "the" | More he gets, more he wants. | The more he gets, the more he wants. |
+| Missing article | He joined army. | He joined **the** army. |
+| Wrong preposition | He is very popular among the villagers. | He is very popular **with** the villagers. |
+| Passive with intransitive verb | My father was died in 1995. | My father **died** in 1995. |
+| Misplaced adjective | Give me a hot cup of tea. | Give me a cup of **hot tea**. |
+| Tense–adverb mismatch | Rifat will visit us recently. | Rifat will visit us **soon**. (*recently* goes with past/present perfect) |
+| Past perfect with a past-time word | My best friend had left this town last Sunday. | My best friend **left** this town last Sunday. |
+| "No sooner" pair | No sooner had I reached when the train left. | No sooner had I reached the station **than** the train left. |
+| Double negative | I don't know nothing. | I don't know anything. |
+| Redundancy | He returned back. | He returned. |
+| *Each/every* + plural verb | Each of the boys have a pen. | Each of the boys **has** a pen. |
+| Subject with *as well as* | They as well as he is wrong. | They as well as he **are** wrong (verb follows the first subject). |
+| Hyphenated age | A seventeen years old is… | A **seventeen-year-old** is not **eligible** to vote. |
+| Pronoun case | Between you and I. | Between you and **me**. |
+| *Hardly … when*, *scarcely … when* | Hardly had he come than… | Hardly had he come **when**… |
 
-### Simple, Compound, Complex — quick recap
-- **Simple**: one subject + one finite verb. *"He is honest."*
-- **Compound**: two independent clauses joined by *and/but/or*. *"Work hard, and you will succeed."*
-- **Complex**: one main clause + one or more subordinate (dependent) clauses joined by *because, although, that, who, which, if*. *"Although he is poor, he is honest."*
-
-### Degree of comparison transformation
-| Positive | Comparative | Superlative |
-|---|---|---|
-| Iron is a useful metal. | Iron is more useful than any other metal. | Iron is the most useful metal. |
-| Alice is one of the tallest girls. | Alice is taller than most other girls. | Alice is the tallest girl. |
-
-### Question tags — the core rule
-- A **positive** statement takes a **negative** tag, and a **negative** statement takes a **positive** tag; the tag always repeats the sentence's own auxiliary/modal verb.
+### 6. Question tags — the core rule
+- A **positive** statement takes a **negative** tag, and a **negative** statement takes a **positive** tag; the tag always repeats the sentence's own auxiliary/modal verb and uses a **pronoun** subject.
+- No auxiliary in the sentence? Use *do/does/did* according to tense.
 - Example: "He excelled in sports, **didn't he**?" (positive statement → negative tag, past simple → "did").
 - Example: "He never thought what might come out of it, **did he**?" (negative statement, "never" → positive tag).
+- Example: "You will help me, **won't you**?"
 
-### Solving method
+| Special case | Tag | Example |
+|---|---|---|
+| I am | aren't I | I am right, aren't I? |
+| Let's | shall we | Let's go, shall we? |
+| Imperative | will you / won't you | Open the door, will you? |
+| never, hardly, seldom, scarcely, few, little, nobody | positive tag | He seldom comes, does he? |
+| Everybody / nobody / somebody | they | Everybody came, didn't they? |
+| Nothing / everything | it | Nothing happened, did it? |
+| There is | isn't there | There is a book, isn't there? |
+| has (main verb, possession) | doesn't / hasn't | He has a car, doesn't he? |
+
+### 7. Solving method
 1. Read the full sentence and locate the **subject** and its **main verb** first.
 2. Check agreement (singular/plural), correct tense, and correct comparison form.
-3. For transformation tasks, keep the **meaning identical** — only the grammatical form changes.
+3. Check the small words: article (*a/an/the*), preposition, pronoun case.
+4. Check time words: *yesterday/last Sunday* → simple past; *since/for* → perfect; *soon/tomorrow* → future; *recently/lately* → present perfect or past.
+5. For transformation tasks, keep the **meaning identical** — only the grammatical form changes.
+6. For "Which underlined part is incorrect?" — test each underlined part separately; the answer is the one that breaks a rule above.
+
+#### Worked example 1 — correction
+"Rifat will visit us recently." → time word *recently* refers to the past, but verb is future → replace with *soon*: **Rifat will visit us soon.**
+
+#### Worked example 2 — transformation
+"A rolling stone gathers no moss." (make complex) → turn the participle *rolling* into a relative clause → **A stone that rolls gathers no moss.**
+
+#### Worked example 3 — cloze/fill
+"The person with ___ you should ___ registering your complaint is the manager, but he's unavailable ___ the moment." → **whom** (object after preposition) / **discuss** (or *speak about*) / **at** (*at the moment*).
+
+### 8. Common exam traps & quick MCQ facts
+- *No sooner … than*; *hardly/scarcely … when*; *not only … but also*; *either … or*; *neither … nor*.
+- *One of the* + plural noun + singular verb: "One of my friends **is** …".
+- *Die* is intransitive → never passive ("was died" is wrong).
+- *Recently/lately* never with future tense.
+- Specific past time (*last Sunday, in 1995*) → simple past, not present perfect or past perfect.
+- *Popular with* (not *among*) is the standard exam key.
+- *A cup of hot tea* (the tea is hot, not the cup).
+- *Join the army*, *go to the market*; but *go to school/bed/church* (purpose) — no article.
+- Comparison must compare like with like: "as tall as **I**" not "as mine".
+- Question tag: "I am…, **aren't I**?"; "Let's…, **shall we**?".
+- *Than any other* + singular noun.
+- Compound joiners: and, but, or, so; complex joiners: because, though, if, who, which, that.
+- "___ are present at the meeting" → a plural subject (*All of them / Both of them / The members*).
+
+### How to answer the previous questions
+- **"Choose the correct sentence / Which statement is correct / Which is incorrect"** (BIBM, NSI, PGCB, BPSC, Petrobangla) → scan each option against the error table in section 5 (agreement, article, tense–time word, comparison, preposition, passive of intransitive).
+- **"Which underlined part is incorrect?"** → check each part with the solving method.
+- **"His brother is ___ he looks"** → comparative + *than*: "older/younger **than** he looks".
+- **"No sooner had I reached the station ___ the train left"** → **than**.
+- **Question tags** (excelled → *didn't he*; never thought → *did he*; you will help me → *won't you*) → section 6.
+- **Degree change** ("Alice is one of the tallest girls" → comparative: *Alice is taller than most other girls*) → section 4.
+- **Complex form of "A rolling stone gathers no moss"** → *A stone that rolls gathers no moss.*
+- **"Which is a compound sentence?"** → the option with two independent clauses joined by *and/but/or/so*.
+- **"A seventeen years old is not ___ to vote"** → **eligible** (and correct form *seventeen-year-old*).
+- **"___ are present at the meeting"** → plural subject.
+- **Cloze sentences** (with whom … discuss … at the moment; can't work out (what to do), so he has to go to get **the** information he needs) → Worked example 3.
+- **Written corrections** (He joined **the** army; popular **with** the villagers; My father **died** in 1995; a cup of **hot tea**; will visit us **soon**; **left** this town last Sunday) → section 5 table.
+- **Rewrite as directed** (compound, interrogative, exclamatory, simple ↔ complex, superlative ↔ comparative, voice) → sections 2–4 and the Voice topic.
+- **Rewrite using an idiom** → replace the plain phrase with the idiom of the same meaning (see Vocabulary topic idiom table), e.g. "He tried every way" → "He left no stone unturned."
 
 *Source: own knowledge (standard English grammar/sentence-structure rules)*
 
