@@ -3426,12 +3426,22 @@ WHERE sc.roll_no IS NULL;          -- Sumi, Nila
 
 ### What is backup?
 - A **backup** is a copy of data kept so it can be **restored** after loss, corruption, deletion, hardware failure, cyberattack, or disaster.
+- GfG definition: backup is "the process of creating duplicate copies of data to ensure availability and integrity" so that the data can go back to its original or a previous state.
+- **Real-life analogy:** a photocopy of your certificates kept at home. If the originals are lost on the bus, you still have the copy. If the house burns, a second copy kept at a relative's house (offsite) still survives.
 
 ```mermaid
 flowchart LR
-    A[Full Backup: everything] --> B[Incremental: only changes since LAST backup of any kind]
-    A --> C[Differential: all changes since last FULL backup]
+    A["Full Backup: everything"] --> B["Incremental: only changes since LAST backup of any kind"]
+    A --> C["Differential: all changes since last FULL backup"]
 ```
+
+### Why databases need backups
+- **Hardware failure** — a disk crashes.
+- **Human error** — someone runs `DELETE FROM Account;` without `WHERE`.
+- **Software bug / corruption** — a bad update corrupts tables.
+- **Cyberattack** — ransomware encrypts the data files.
+- **Disaster** — fire, flood, earthquake destroys the data centre.
+- **Legal / regulatory need** — banks must keep records for years (Bangladesh Bank ICT guideline also asks for backup and DR site).
 
 ### Backup types
 | Type | Backs up | Speed | Storage | Restore |
@@ -3443,17 +3453,175 @@ flowchart LR
 - **Incremental vs Differential** — the key exam distinction: incremental only looks back to the **previous backup** (of any type); differential always looks back to the **last full backup**. This is why differential backups grow larger over time between full backups, while incrementals stay small.
 - **Which suits 24×7 banking?** A **differential** (or continuous/online) approach is usually favoured over pure incremental, because it needs **fewer backup sets** to restore quickly — restore speed matters more than backup speed for critical banking uptime.
 
+### Worked example 1 — a week of backups
+Full backup on **Sunday**. Each day 1 GB of new/changed data. Database fails on **Thursday morning** (after Wednesday's backup).
+
+| Day | Incremental backup size | Differential backup size |
+|---|---|---|
+| Sunday (full) | 10 GB (full) | 10 GB (full) |
+| Monday | 1 GB (Mon changes) | 1 GB (Mon) |
+| Tuesday | 1 GB (Tue changes) | 2 GB (Mon + Tue) |
+| Wednesday | 1 GB (Wed changes) | 3 GB (Mon + Tue + Wed) |
+| **Total stored** | **13 GB** | **16 GB** |
+| **Sets needed to restore** | Full + Mon + Tue + Wed = **4 sets** | Full + Wed differential = **2 sets** |
+
+- Incremental: less storage, faster daily backup, but **4 sets must all be intact** — if Tuesday's set is corrupt, Wednesday's changes cannot be safely applied.
+- Differential: more storage, but only **2 sets** — faster and lower-risk restore.
+
+### Worked example 2 — "which backup set do I need?"
+- Full on Friday, incrementals Sat–Thu, crash on Thursday afternoon → restore Friday full + Sat, Sun, Mon, Tue, Wed, Thu incrementals **in order** (7 sets).
+- Same schedule with differentials → restore Friday full + Thursday differential only (2 sets).
+
+### GfG comparison: Incremental vs Differential
+| Aspect | Incremental | Differential |
+|---|---|---|
+| Creation speed | Faster (only changes from last backup) | Slower (all changes since full) |
+| Recovery speed | Slower (all backups must be restored) | Faster (last full + last differential) |
+| Storage usage | Less | More (changes accumulate) |
+| Bandwidth | Lower | Higher |
+| Risk level | Higher (every set must be intact) | Lower (fewer sets) |
+| File retrieval | More complex (data spread across sets) | Easier |
+
+### Full vs Incremental vs Differential (GfG table)
+| Aspect | Full | Incremental | Differential |
+|---|---|---|---|
+| Backup speed | Slow | Fastest | Medium/fast |
+| Duplicate files | Large amount | None | Some |
+| Storage space | High | Low | Medium |
+| Restoration speed | Very fast | Slowest | Fast |
+
 ### Other backup types (brief)
 - **Mirror backup**: an exact live copy — risky, since a deleted/corrupted source file is also removed from the mirror.
+- **Full PC backup (image)**: copies the whole hard drive — OS, drivers, programs, settings — so the PC can be restored to the exact same state.
 - **Local backup**: stored near the source (external drive, NAS) — fast restore, but vulnerable to the same fire/theft as the source.
-- **Offsite/Cloud backup**: stored in another location or on the internet — protects against disasters that destroy the whole site.
+- **Offsite backup**: stored in a **different geographic location** (GfG: "the next room" is not offsite) — protects against fire, flood, theft.
+- **Online backup**: continuous backup to storage always connected via network/Internet; no manual work.
+- **Remote backup**: offsite backup you can manage/restore without being physically there.
+- **Cloud backup**: backup to Internet storage (AWS S3, Azure, Google Cloud); restorable from any PC with login.
+- **FTP backup**: backup sent through File Transfer Protocol to an FTP server in another data centre.
+
+### Logical vs physical database backup
+| | Logical backup | Physical backup |
+|---|---|---|
+| What it copies | SQL statements (`CREATE TABLE`, `INSERT`) that rebuild the data | The raw data files / disk blocks |
+| Tool example | `mysqldump`, phpMyAdmin Export, MySQL Workbench Data Export | File-system / LVM snapshot, copying data directory, Oracle RMAN (not from GfG) |
+| Speed | Slower for big DBs | Faster for big DBs |
+| Portability | Works across versions/machines | Same DBMS version/platform usually |
+
+### MySQL backup and restore commands (exam favourite)
+**Backup one database** (GfG):
+```bash
+mysqldump -u root -p bankdb > bankdb_backup.sql
+```
+- `mysqldump` — MySQL's logical backup utility.
+- `-u root` — MySQL user name.
+- `-p` — ask for the password.
+- `bankdb` — database to back up.
+- `> bankdb_backup.sql` — save output into this file (it contains `CREATE`/`INSERT` statements).
+
+**Backup all databases** (GfG):
+```bash
+mysqldump --all-databases --user=root --password > all_db_backup.sql
+```
+
+**Backup only some tables** (not from GfG):
+```bash
+mysqldump -u root -p bankdb account customer > two_tables.sql
+```
+
+**Restore** (GfG):
+```bash
+mysql -u root -p bankdb < bankdb_backup.sql
+```
+- Note the arrow direction: backup uses `>` (write out), restore uses `<` (read in).
+- The target database must exist first: `mysql -u root -p -e "CREATE DATABASE bankdb;"` (not from GfG).
+- Inside the mysql prompt you can also run: `USE bankdb;` then `SOURCE /path/bankdb_backup.sql;` (not from GfG).
+
+**GUI options (GfG):** phpMyAdmin → select database → **Export** tab (Quick/Custom) to back up; **Import** tab → choose file → Go to restore. MySQL Workbench → Server → **Data Export / Data Import**.
+
+**Physical snapshot (GfG):**
+```bash
+lvcreate --size 1G --snapshot --name db_snap /dev/vg0/mysql_lv
+```
+- Optionally stop MySQL, take an LVM snapshot, restart — captures a consistent state of large databases quickly.
+
+**SQL Server style** (shown on GfG for SQL Server; not valid in MySQL):
+```sql
+BACKUP DATABASE bankdb TO DISK = 'D:\backup\bankdb.bak';
+RESTORE DATABASE bankdb FROM DISK = 'D:\backup\bankdb.bak';
+```
 
 ### Backup vs Recovery
 - **Backup** = making the copy **before** anything goes wrong. **Recovery** = using that copy (or transaction logs) to **restore** the database **after** something goes wrong.
 
+| | Data backup | Data recovery |
+|---|---|---|
+| When | Before failure (preventive, scheduled) | After failure (corrective) |
+| Goal | Keep a safe copy | Bring data/system back to a working state |
+| Input | Live data | Backup copies + transaction logs |
+| Example | Bank runs a full backup every Friday night and log backup every 15 min | A clerk deletes 500 accounts by mistake; DBA restores last full + logs up to 1 minute before the mistake (point-in-time recovery) |
+| Example 2 | Office files synced to cloud nightly | Laptop stolen → files downloaded to a new laptop from cloud |
+
+### RPO and RTO (key DR metrics)
+- **RPO (Recovery Point Objective)** — maximum acceptable **data loss**, measured in time. RPO 15 min → back up/replicate at least every 15 min.
+- **RTO (Recovery Time Objective)** — maximum acceptable **downtime** after failure. RTO 30 min → system must be online again within 30 min.
+- Memory trick: RP**O** = "**P**oint" in data (how much data lost); RT**O** = "**T**ime" to come back (how long down).
+
+| Aspect | RTO | RPO |
+|---|---|---|
+| Measures | Downtime tolerance | Data-loss tolerance |
+| Focus | Speed of restoring service | Amount of data protected |
+| Lower value needs | Faster failover, redundant servers | More frequent backup/replication, more storage |
+| GfG example | Shopping site, 2-hour RTO | Banking, 15-minute RPO |
+
+- **"0-bit data loss" = RPO = 0.** Only **synchronous replication** can give RPO = 0 (a transaction commits only after it is written at both sites).
+
 ### Disaster recovery plan (DR)
 - A **DR plan** describes how an organisation keeps running (or restarts quickly) after a major failure: regular backups, an **offsite** copy, a recovery time target, and a tested restore procedure.
+- **Business continuity (BC)** is wider: keeping the *whole business* running (people, branches, communication); DR is the IT part of BC.
+
+**Steps of a DR / BCP plan for a data centre (GfG roadmap + standard practice):**
+1. **Risk assessment & business impact analysis** — list threats (fire, flood, power, ransomware) and critical systems (core banking, ATM switch).
+2. **Classify data** — Tier 1 mission-critical, Tier 2 essential, Tier 3 non-essential.
+3. **Set RPO and RTO** for each tier.
+4. **Choose backup strategy** — full + incremental/differential + transaction-log backups; **3-2-1 rule**.
+5. **Build a DR site** — a second data centre in a different seismic/flood zone (DC–DR).
+6. **Secure the backups** — encryption (AES-256 at rest, TLS in transit), **immutable** backups against ransomware.
+7. **Define failover and failback** — failover switches to DR site; failback returns to main site after repair.
+8. **Assign roles & communication plan** — who declares a disaster, call tree.
+9. **Test regularly** — restoration drills in a sandbox; DR drills.
+10. **Review and update** the plan when systems change.
+
+**3-2-1 rule:** keep **3** copies of data, on **2** different media types, with **1** copy offsite.
+
+### DR strategies (GfG, AWS terms)
+| Strategy | Idea | Typical RTO | Typical RPO |
+|---|---|---|---|
+| Backup & Restore | Restore from daily snapshots | 12–24 hours | ~24 hours |
+| Pilot Light | Core DB always replicated, other servers started on disaster | 1–10 hours | Seconds–minutes |
+| Warm Standby | Scaled-down full copy always running | < 1 hour | Seconds–minutes |
+| Multi-site (Active-Active) | Two live sites, multi-master replication | Near zero | Near zero |
+
+```mermaid
+flowchart LR
+    DC["Primary Data Centre"] -->|"synchronous replication"| NDR["Near DR site"]
+    DC -->|"asynchronous replication"| FDR["Far DR site"]
+    DC -->|"nightly full + log backups"| BK["Offsite / Cloud backup"]
+```
+
+### "0-bit data loss" for a 24×7×365 bank — what to use
 - **"0-bit data loss" target** (used by 24×7 banks) needs: continuous/near-real-time replication to a secondary site, transaction log shipping, and automatic failover — not just periodic backups.
+- **Synchronous replication** to a near DR site (RPO = 0) — e.g. Oracle Data Guard maximum protection, SQL Server Always On synchronous commit (not from GfG).
+- **Asynchronous replication** to a far DR site for regional disasters.
+- **RAID** (mirroring) on storage so one disk failure loses nothing (not from GfG).
+- **Transaction log (WAL) backups** every few minutes + **point-in-time recovery**.
+- **Clustering / automatic failover** — standby takes over immediately (low RTO).
+- **UPS + generator** for power; redundant network links.
+- **Immutable, encrypted, offsite** backups against ransomware; **access control** and monitoring.
+- **Regular DR drills** to prove that restore actually works.
+
+### Ways for "no data loss" (short list)
+Regular full + incremental/differential backups · transaction log backups · RAID · replication (sync/async) · DR site · cloud/offsite copies · checksums/validation · deduplication & compression to keep backups affordable · testing restores.
 
 ### Advantages and disadvantages of backups
 | Advantages | Disadvantages |
@@ -3461,8 +3629,34 @@ flowchart LR
 | Protects against hardware failure, attacks, mistakes | Costs money (storage, infrastructure) |
 | Keeps the business running (continuity) | Complex to set up/manage at scale |
 | Meets legal/regulatory requirements | Storage overhead grows with more copies |
+| Flexibility — restore old versions, single files, or migrate to new hardware | Keeping copies consistent is hard when data changes often |
 
-*Source (GfG): Difference between incremental backup and differential backup, Various types of Backup — https://www.geeksforgeeks.org/dbms/difference-between-incremental-backup-and-differential-backup/ , https://www.geeksforgeeks.org/dbms/various-types-of-backup/*
+### Common exam traps & quick MCQ facts
+- Incremental = changes since **last backup of any type**; differential = changes since **last full**.
+- Fastest backup = incremental; fastest restore = full (then differential).
+- Least storage = incremental; most storage = full.
+- Restore from incremental needs full + **all** incrementals in order.
+- Restore from differential needs full + **only the latest** differential.
+- Differential backup size **grows** every day until the next full backup.
+- Mirror backup also mirrors **deletions** — not a safe history.
+- Backup in "the next room" is **not** offsite.
+- `mysqldump ... > file.sql` = backup; `mysql ... < file.sql` = restore.
+- `mysqldump` makes a **logical** backup; LVM snapshot = **physical** backup.
+- RPO = how much data you can lose; RTO = how long you can be down.
+- RPO = 0 requires **synchronous** replication.
+- 3-2-1 rule: 3 copies, 2 media, 1 offsite.
+- Failover = switch to backup site; failback = return to original site.
+
+### How to answer the previous questions
+- **"Incremental vs differential; which suits banking?"** → definition of both + GfG comparison table + week example; answer: differential (fewer sets, faster, lower-risk restore), combined with log backups/replication.
+- **"Database data loss case study"** → identify cause (human/hardware/attack), state RPO/RTO, restore last full + differential/incremental + transaction logs (point-in-time), then list prevention (replication, DR site, access control).
+- **"IT disaster recovery plan; your approach to DR & BCP for data centre"** → define DR vs BC, then write the 10-step plan above + RPO/RTO + DC–DR diagram + 3-2-1 rule + testing.
+- **"MySQL backup & restore command" (Bangla questions)** → `mysqldump -u root -p dbname > backup.sql` and `mysql -u root -p dbname < backup.sql`, with one-line meaning of each option.
+- **"Data recovery vs data backup with real examples"** → backup vs recovery table with the bank/clerk example.
+- **"0-bit data loss for 24×7×365 bank"** → RPO = 0 → synchronous replication to near-DR, async to far-DR, RAID, log shipping, clustering/auto-failover, immutable encrypted backups, DR drills.
+- **"Ways for no data loss"** → the short list above, each with one line.
+
+*Source (GfG): Difference between incremental backup and differential backup, Various types of Backup, Database Backup from MySQL, How to Restore a Dump File in SQL, RTO vs RPO in System Design, What is Data Backup and Disaster Recovery, AWS Disaster Recovery Strategies — https://www.geeksforgeeks.org/dbms/difference-between-incremental-backup-and-differential-backup/ , https://www.geeksforgeeks.org/dbms/various-types-of-backup/ , https://www.geeksforgeeks.org/sql/database-backup-from-mysql/ , https://www.geeksforgeeks.org/sql/how-to-restore-a-dump-file-in-sql/ , https://www.geeksforgeeks.org/system-design/recovery-time-objective-rto-vs-recovery-point-objective-rpo-in-system-design/ , https://www.geeksforgeeks.org/what-is-data-backup-and-disaster-recovery/ , https://www.geeksforgeeks.org/devops/aws-disaster-recovery-strategies/*
 
 **Previous Written questions:**
 - **Difference between incremental backup and differential backup. Which is more suitable for the banking system?** *[Sonali Bank PLC Assistant Database Administrator 23.02.2024 compact it 319 (ET: N/A)]*
@@ -3476,15 +3670,26 @@ flowchart LR
 
 ## Database Connectivity (JDBC, ODBC, Embedded SQL) (6, 2)
 
+### Why database connectivity is needed
+- SQL is great for **querying data**, but it cannot build a full application (user screens, loops, business rules, network code).
+- General-purpose languages (Java, C, PHP, Python) can build applications but cannot store/query data by themselves.
+- So we need a **bridge**: the program sends SQL to the DBMS and gets the result rows back. Three common bridges:
+  1. **Embedded SQL** — SQL written directly inside the host program, translated by a precompiler.
+  2. **ODBC** — a language-independent C-style API (Microsoft, 1992).
+  3. **JDBC** — Java's own object-oriented API (Sun Microsystems, 1997).
+  4. (Web) **PHP MySQLi / PDO** — PHP's connectors to MySQL.
+- **Analogy:** a Bangladeshi tourist (Java program) talking to a Japanese shopkeeper (Oracle DB) needs an interpreter (the driver) who knows both languages.
+
 ### What is JDBC?
-- **JDBC (Java Database Connectivity)** is a standard Java API that lets a Java program connect to, and run SQL against, a relational database (MySQL, Oracle, PostgreSQL...).
+- **JDBC (Java Database Connectivity)** is a standard Java API that lets a Java program connect to, and run SQL against, a relational database (MySQL, Oracle, PostgreSQL, SQL Server...).
+- It lives in the `java.sql` package (plus `javax.sql`).
 
 ```mermaid
 flowchart LR
-    A[Java Application] --> B[JDBC API]
-    B --> C[DriverManager]
-    C --> D[JDBC Driver]
-    D --> E[(Database)]
+    A["Java Application"] --> B["JDBC API"]
+    B --> C["DriverManager"]
+    C --> D["JDBC Driver"]
+    D --> E[("Database")]
 ```
 
 ### JDBC architecture
@@ -3495,30 +3700,238 @@ flowchart LR
 | DriverManager | Picks the correct driver and opens the connection |
 | JDBC Driver | Translates Java calls into the specific database's own protocol |
 
+### JDBC driver types (GfG)
+| Type | Name | How it works | Pure Java? | Notes |
+|---|---|---|---|---|
+| **Type 1** | JDBC-ODBC bridge | JDBC calls → ODBC calls → DB | No | Needs ODBC on every client; **removed from JDK 8**; class `sun.jdbc.odbc.JdbcOdbcDriver` |
+| **Type 2** | Native-API (partly Java) | JDBC calls → vendor's native C library | No | Faster than Type 1, but client library must be installed |
+| **Type 3** | Network protocol (middleware) | JDBC → middleware server → DB | Yes | Good for many databases; middleware adds cost |
+| **Type 4** | Thin driver | JDBC → DB's own network protocol directly | Yes | Most used in production (e.g. MySQL Connector/J) |
+
+- GfG selection rule: Type 4 for one database, Type 3 for many databases, Type 2 if 3/4 not available, Type 1 only for testing.
+
 ### Steps to connect (standard flow)
 1. Import the `java.sql` package. 2. Load/register the driver. 3. `DriverManager.getConnection(url, user, password)` opens the connection. 4. Create a `Statement`/`PreparedStatement`. 5. Execute the SQL and get a `ResultSet`. 6. Process (loop through) the `ResultSet`. 7. Close the connection.
+- GfG version: add driver dependency → connect → create statement → execute → process ResultSet → **commit or rollback** → close resources.
+
+### Full example — Java + MySQL
+```java
+import java.sql.*;                                      // 1. import
+
+public class BankDemo {
+    public static void main(String[] args) {
+        String url  = "jdbc:mysql://localhost:3306/bankdb"; // protocol:subprotocol://host:port/db
+        String user = "root", pass = "1234";
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");  // 2. load driver (optional in JDBC 4+)
+            Connection con = DriverManager.getConnection(url, user, pass); // 3. connect
+            Statement st = con.createStatement();       // 4. statement
+            ResultSet rs = st.executeQuery("SELECT id, name FROM customer"); // 5. execute
+            while (rs.next()) {                         // 6. process rows
+                System.out.println(rs.getInt("id") + " " + rs.getString("name"));
+            }
+            con.close();                                // 7. close
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+```
+- `rs.next()` moves the cursor to the next row; returns `false` when no rows remain.
+- Expected output (if table has 2 rows): `1 Rahim` / `2 Karim`.
+- GfG's modern style uses **try-with-resources** so `Connection`, `PreparedStatement`, `ResultSet` close automatically:
+```java
+try (Connection con = DriverManager.getConnection(url, user, password);
+     PreparedStatement ps = con.prepareStatement("SELECT * FROM employee WHERE id = ?")) {
+    ps.setInt(1, 101);                     // fill the first ? with 101
+    try (ResultSet rs = ps.executeQuery()) {
+        while (rs.next()) System.out.println(rs.getString("name"));
+    }
+}
+```
 
 ### Key interfaces
 | Interface | Job |
 |---|---|
+| `DriverManager` (class) | Manages drivers and opens connections |
 | `Connection` | Represents one database session |
 | `Statement` | Runs a fixed SQL string |
 | `PreparedStatement` | A **precompiled**, parameterised statement — faster for repeated queries and safer against SQL injection |
+| `CallableStatement` | Calls a **stored procedure** |
 | `ResultSet` | Holds the rows returned by a query, navigated row by row |
+| `SQLException` | Error class for database errors |
+
+**Which execute method?**
+| Method | Use for | Returns |
+|---|---|---|
+| `executeQuery(sql)` | `SELECT` | `ResultSet` |
+| `executeUpdate(sql)` | `INSERT`, `UPDATE`, `DELETE`, DDL | `int` (rows affected) |
+| `execute(sql)` | Any SQL | `boolean` (true if a ResultSet came back) |
+
+- **"Once a connection is set up, the program sends SQL commands using a `Statement` object"** (created by `con.createStatement()`).
+- Transactions: `con.setAutoCommit(false); ... con.commit();` or `con.rollback();`.
+
+### JDBC-ODBC bridge code (old exam question)
+```java
+Class.forName("sun.jdbc.odbc.JdbcOdbcDriver");                 // load Type-1 driver
+Connection con = DriverManager.getConnection("jdbc:odbc:myDSN", "user", "pwd");
+```
+- `myDSN` = an ODBC **Data Source Name** created in Windows ODBC administrator.
+- Works only up to **Java 7**; removed from JDK 8.
 
 ### Two-tier vs Three-tier
 | | Two-tier | Three-tier |
 |---|---|---|
 | Structure | Client app ↔ Database directly | Client ↔ Application server ↔ Database |
 | Who provides the interface | The client program itself, via JDBC | The middle **application server** layer |
-- In a **two-tier client/server architecture**, the client application itself provides/controls the application logic and UI directly against the database.
+| Example | Desktop Java app using JDBC to a DB | Browser → web/app server (servlet) → DB |
+| Scalability / security | Lower | Higher (business logic hidden in middle tier) |
+- In a **two-tier client/server architecture**, the client application itself provides/controls the application logic and UI directly against the database; the client talks to the DB server through **API standards such as ODBC and JDBC**.
 
-### ODBC and embedded SQL
+### ODBC
 - **ODBC (Open Database Connectivity)** is a similar, language-independent standard (mainly used from C/C++ and other non-Java languages) for connecting to databases.
 - The old **JDBC-ODBC bridge driver** let Java use an existing ODBC driver — it is now deprecated/removed from modern Java.
-- **Embedded SQL** means writing SQL statements **directly inside** a general-purpose language's source code (e.g. C), rather than sending SQL as separate text at run time — this creates a **mismatch** between SQL's set-based way of thinking and the host language's row-by-row/procedural way of thinking, which is why interfaces like JDBC/ODBC exist as a cleaner bridge.
 
-*Source (GfG): JDBC (Java Database Connectivity) — https://www.geeksforgeeks.org/java/introduction-to-jdbc/. The two-tier/three-tier and embedded-SQL "mismatch" points are standard exam facts (not from GfG in this exact page).*
+| | ODBC | JDBC |
+|---|---|---|
+| Introduced by | Microsoft, 1992 | Sun Microsystems, 1997 |
+| Language | Any (C, C++, Python, VB...) | Java only |
+| Platform | Mainly Windows | Any platform |
+| Style | Procedural | Object-oriented |
+| For Java apps | Not recommended (slow conversion, platform-dependent) | Recommended |
+
+### Embedded SQL
+- **Embedded SQL** means writing SQL statements **directly inside** a general-purpose language's source code (e.g. C, COBOL, Java/SQLJ), rather than sending SQL as separate text at run time.
+- The host language = the general-purpose language (C, COBOL...). The SQL inside is marked with `EXEC SQL ... ;` (C) or `EXEC SQL ... END-EXEC` (COBOL).
+- A **precompiler (preprocessor)** reads the program first, replaces each `EXEC SQL` with library calls, then the normal compiler compiles it.
+- **Host variables** (program variables used in SQL) are written with a **colon** prefix: `:salary`.
+- **SQLCA / SQLCODE** reports success (0) or error after each statement.
+- **Cursors** handle many rows one at a time: `DECLARE`, `OPEN`, `FETCH`, `CLOSE`.
+- **Mismatch problem (impedance mismatch):** SQL works on **whole sets of rows**, but the host language works on **one variable/record at a time**; data types also differ. This mismatch in the way the two languages **manipulate data** is why cursors and interfaces like JDBC/ODBC exist.
+
+**Embedded SQL example in C:**
+```c
+EXEC SQL BEGIN DECLARE SECTION;
+    int  v_id;
+    char v_name[30];
+    float v_sal;
+EXEC SQL END DECLARE SECTION;
+
+EXEC SQL CONNECT TO bankdb USER scott;
+
+v_id = 101;
+EXEC SQL SELECT name, salary INTO :v_name, :v_sal
+         FROM employee WHERE id = :v_id;      /* one row into host variables */
+
+printf("%s earns %.2f\n", v_name, v_sal);
+
+EXEC SQL DECLARE c1 CURSOR FOR                /* many rows -> cursor */
+         SELECT name FROM employee WHERE dept = 'IT';
+EXEC SQL OPEN c1;
+EXEC SQL FETCH c1 INTO :v_name;               /* repeat in a loop */
+EXEC SQL CLOSE c1;
+```
+- Output example: `Rahim earns 50000.00`.
+
+### Static (embedded) SQL vs Dynamic SQL (GfG)
+| | Static / Embedded SQL | Dynamic SQL |
+|---|---|---|
+| SQL text known | At compile time (hard-coded) | Built at run time |
+| Access plan | Made at compile time → faster | Made at run time → slower |
+| Flexibility | Less | More (query can depend on user input) |
+| Security | Safer | Needs care (SQL injection risk), needs more permissions |
+| Example | `EXEC SQL SELECT ... WHERE id = :v_id` | `EXECUTE IMMEDIATE :sql_string` |
+
+### PHP + MySQL connection (GfG)
+PHP 5+ has two ways: **MySQLi** (MySQL only; procedural or object-oriented) and **PDO** (works with 12 databases; object-oriented).
+
+**MySQLi procedural:**
+```php
+<?php
+$servername = "localhost";
+$username   = "root";
+$password   = "";
+$dbname     = "bankdb";
+
+$conn = mysqli_connect($servername, $username, $password, $dbname);   // open
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());              // stop on error
+}
+echo "Connected successfully";
+
+$result = mysqli_query($conn, "SELECT id, name FROM customer");       // run SQL
+while ($row = mysqli_fetch_assoc($result)) {                           // read rows
+    echo $row["id"] . " " . $row["name"] . "<br>";
+}
+mysqli_close($conn);                                                   // close
+?>
+```
+
+**MySQLi object-oriented:**
+```php
+<?php
+$conn = new mysqli("localhost", "root", "", "bankdb");
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+echo "Connected successfully";
+$conn->close();
+?>
+```
+
+**PDO:**
+```php
+<?php
+try {
+    $conn = new PDO("mysql:host=localhost;dbname=bankdb", "root", "");
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    echo "Connected successfully";
+} catch (PDOException $e) {
+    echo "Connection failed: " . $e->getMessage();
+}
+?>
+```
+| | MySQLi | PDO |
+|---|---|---|
+| Databases | MySQL only | 12 different DBs |
+| API style | Procedural + OOP | OOP only |
+| Prepared statements | Yes | Yes (named parameters too) |
+| Switching DB later | Rewrite code | Change only connection string/queries |
+
+### Advantages and limitations of JDBC (GfG)
+| Advantages | Limitations |
+|---|---|
+| Standard API, works with many DBs via drivers | Needs the right driver for each DB |
+| Run SQL directly; transaction support | Developer writes SQL and closes resources manually |
+| `PreparedStatement` for safe parameterised queries | Must handle `SQLException` |
+| Platform-independent (Type 4) | Big apps need connection pooling / ORM (JPA, Hibernate) on top |
+
+### Common exam traps & quick MCQ facts
+- JDBC = **Java** Database Connectivity; ODBC = **Open** Database Connectivity.
+- ODBC by **Microsoft (1992)**; JDBC by **Sun (1997)**.
+- Type 1 = JDBC-ODBC bridge (`sun.jdbc.odbc.JdbcOdbcDriver`), removed from **JDK 8**.
+- Type 4 = **thin**, pure-Java driver — most used.
+- SQL is sent using a **Statement** object; `SELECT` → `executeQuery()`, DML → `executeUpdate()`.
+- `PreparedStatement` = precompiled + prevents SQL injection; `CallableStatement` = stored procedures.
+- `ResultSet.next()` returns `false` after the last row.
+- Embedded SQL needs a **precompiler**; host variables use a **colon** (`:var`).
+- Embedded SQL = **static** SQL; access plan made at compile time.
+- Impedance mismatch = set-at-a-time SQL vs record-at-a-time host language (way of manipulating data, data types).
+- Two-tier: client app talks to DB directly via ODBC/JDBC API.
+- PHP: `mysqli_connect()` / `new mysqli()` / `new PDO("mysql:host=...;dbname=...")`.
+- MySQL default port **3306**; JDBC URL format `jdbc:mysql://host:3306/db`.
+
+### How to answer the previous questions
+- **"PHP code to connect MySQL"** → the MySQLi procedural block (connect, check error, echo success, close); mention PDO as alternative.
+- **"Embedded SQL is which of the following?"** → SQL statements placed inside a host-language program (static SQL), processed by a precompiler.
+- **"API in two-tier architecture is provided by"** → the client side application through API standards like ODBC/JDBC (client talks to DB server directly).
+- **"Major challenge in mixing SQL with general-purpose language is mismatch in…"** → the way the languages manipulate data (sets vs one record at a time; different data types).
+- **"Once connection is set up, program sends SQL using"** → a `Statement` object (`createStatement()` then `executeQuery`/`executeUpdate`).
+- **"Code for JDBC-ODBC bridge driver"** → `Class.forName("sun.jdbc.odbc.JdbcOdbcDriver");` + `getConnection("jdbc:odbc:DSN")`.
+- **"What is JDBC? Steps to connect Java to MySQL"** → definition + architecture table + 7 steps + full Java example.
+- **"Explain embedded SQL with example"** → definition, precompiler, host variables, cursor, the C example, static vs dynamic table.
+
+*Source (GfG): JDBC (Java Database Connectivity), JDBC Drivers, Difference between ODBC and JDBC, Connect PHP to MySQL, Difference between Static and Dynamic SQL, Database Interface in COBOL — https://www.geeksforgeeks.org/java/introduction-to-jdbc/ , https://www.geeksforgeeks.org/java/jdbc-drivers/ , https://www.geeksforgeeks.org/java/difference-odbc-jdbc/ , https://www.geeksforgeeks.org/mysql/connect-php-to-mysql/ , https://www.geeksforgeeks.org/sql/difference-static-dynamic-sql/ , https://www.geeksforgeeks.org/cobol/database-interface-in-cobol/ . The two-tier "API by client via ODBC/JDBC", impedance-mismatch wording and the C embedded-SQL example are standard textbook (Korth) facts (not from GfG).*
 
 **Previous MCQ questions:**
 - **b) MySql এর সাথে Database Connection করার জন্য PHP তে কোড লিখুন।** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 450]]*
@@ -3536,14 +3949,47 @@ flowchart LR
 
 ### What is a distributed database?
 - A **Distributed Database System (DDBS)** stores data across **multiple physical sites** connected by a network, but it **looks like one single database** to the user.
+- GfG: "a collection of multiple databases spread across different physical locations, connected via a network."
+- **DDBMS** = the software that manages the distributed database and hides the distribution from users.
+- **Analogy:** a bank keeps Dhaka customers' data in the Dhaka server and Chattogram customers' data in the Chattogram server, but a teller anywhere can query "all customers" as if it were one table.
 
 ```mermaid
 flowchart TD
-    A[Site 1: Fragment A] --- N[Network]
-    B[Site 2: Fragment B] --- N
-    C[Site 3: Fragment C] --- N
-    N --> U[User sees ONE logical database]
+    A["Site 1: Fragment A"] --- N["Network"]
+    B["Site 2: Fragment B"] --- N
+    C["Site 3: Fragment C"] --- N
+    N --> U["User sees ONE logical database"]
 ```
+
+### Centralized vs Distributed database
+| Aspect | Centralized | Distributed |
+|---|---|---|
+| Data location | One site | Many sites, linked by network |
+| Failure | Single point of failure | One site down → others keep working |
+| Growth | Buy a bigger server | **Modular growth** — just add a new site |
+| Response time | Slower for far users | Faster (data kept near the users) |
+| Software cost & complexity | Lower | **Higher** (cost and complexity are disadvantages) |
+| Security / control | Easier | Harder |
+- MCQ: among *software cost, software complexity, slow response, modular growth*, the **advantage** of distributed over centralized is **modular growth**. The other three are disadvantages (or not true).
+
+### Features of a DDBMS (what "features" questions want)
+- **Location transparency** — user does not need to know where data is stored.
+- **Fragmentation transparency** — user queries the whole table, not fragments.
+- **Replication transparency** — user doesn't know how many copies exist.
+- **Local autonomy** — each site manages its own data and can work alone.
+- **Distributed query processing** — one query can use data from many sites.
+- **Distributed transaction management** — a global transaction across sites is still ACID (e.g. using two-phase commit, 2PC — not from GfG).
+- **Concurrency control & deadlock handling** across sites (locking, timestamps).
+- **Reliability / availability** through replication.
+
+### Types of distributed databases (GfG)
+| Type | Idea | Example |
+|---|---|---|
+| **Homogeneous** | Same DBMS, OS and schema everywhere | A bank using Oracle at every branch |
+| **Heterogeneous** | Different DBMS/schemas/data models | Logistics firm: MySQL inventory + MongoDB tracking + PostgreSQL billing |
+| Client-server | Central server stores data; clients send queries | E-commerce front-ends querying a PostgreSQL server |
+| Peer-to-peer | All nodes equal; each stores + processes | Blockchain (Ethereum) |
+| Cloud-based | Spread across cloud regions | Google Cloud Spanner, Amazon DynamoDB, Azure Cosmos DB |
 
 ### Homogeneous vs Heterogeneous
 | | Homogeneous | Heterogeneous |
@@ -3551,34 +3997,145 @@ flowchart TD
 | DBMS at each site | Same everywhere | Different DBMS/schemas at different sites |
 | Complexity | Lower | Higher — needs translation between systems |
 | Example | A bank using Oracle at every branch | A company mixing MySQL, MongoDB, PostgreSQL |
+- **Semantic heterogeneity**: same label, different meaning/unit — e.g. `salary` in dollars at one site and taka at another.
+
+### How data is stored: fragmentation and replication
+Two techniques (often used together):
+1. **Fragmentation** — split the table, store pieces at different sites (no duplicates).
+2. **Replication** — keep copies of the same data at several sites.
 
 ### Fragmentation
 - **Fragmentation** splits a table into smaller pieces stored at different sites; each fragment is an independent unit, and the original table can always be **rebuilt without loss**.
-| Type | Splits by | Rebuilt using |
-|---|---|---|
-| **Horizontal** | Rows (e.g. by Department) | `UNION` of all fragments |
-| **Vertical** | Columns | `JOIN` of fragments on a common key/tuple-id |
-| **Hybrid (mixed)** | Both rows and columns | A combination of `UNION` and `JOIN` |
-- Horizontal fragmentation example: an `EMPLOYEE` table split into `Dep=1` rows at Site 1 and `Dep=2` rows at Site 2.
+
+| Type | Splits by | Relational algebra | Rebuilt using |
+|---|---|---|---|
+| **Horizontal** | Rows (e.g. by Department) | σ condition (T) | `UNION` of all fragments |
+| **Vertical** | Columns | π columns (T) — must keep key/tuple-id | `JOIN` of fragments on a common key/tuple-id |
+| **Hybrid (mixed)** | Both rows and columns | π(σ(T)) or σ(π(T)) | A combination of `UNION` and `JOIN` |
+
+**Worked example.** EMPLOYEE table:
+
+| Eno | Ename | Design | Salary | Dep |
+|---|---|---|---|---|
+| 101 | Rahim | Officer | 40000 | 1 |
+| 102 | Karim | Manager | 70000 | 2 |
+| 103 | Sumi | Officer | 42000 | 1 |
+| 104 | Joy | Clerk | 25000 | 2 |
+
+- **Horizontal:** EMP1 = σ Dep=1 (EMPLOYEE) → rows 101, 103 at Site 1; EMP2 = σ Dep=2 (EMPLOYEE) → rows 102, 104 at Site 2. Rebuild: EMPLOYEE = EMP1 ∪ EMP2.
+- **Vertical:** F1 = π Eno, Ename, Design (EMPLOYEE); F2 = π Eno, Salary, Dep (EMPLOYEE). Both keep `Eno`. Rebuild: F1 ⋈ F2.
+- **Mixed:** π Ename, Design (σ Eno<104 (EMPLOYEE)) → names and designations of 101, 102, 103 only.
+
+```sql
+-- horizontal fragment as SQL
+CREATE TABLE emp_dep1 AS SELECT * FROM employee WHERE dep = 1;
+-- vertical fragment as SQL
+CREATE TABLE emp_pay  AS SELECT eno, salary, dep FROM employee;
+-- rebuild horizontal
+SELECT * FROM emp_dep1 UNION SELECT * FROM emp_dep2;
+```
+
+**Correctness rules of fragmentation (GfG):**
+| Rule | Meaning |
+|---|---|
+| **Completeness** | Every row/column of the original is in some fragment — nothing lost |
+| **Reconstruction** | Original can be rebuilt by UNION / JOIN |
+| **Disjointness** | Fragments do not overlap (except the key repeated in vertical fragments) |
+
+**Fragmentation advantages:** data kept where it is used (efficiency), local query optimization, better security/privacy. **Disadvantages:** queries needing many fragments are slow; recursive fragmentation is expensive.
 
 ### Replication
 - **Replication** keeps **copies** of the same data at multiple sites (unlike fragmentation, which keeps no duplicate copies).
 - **Full replication**: every site has the whole database — very available, but every update must be applied everywhere.
+- **Partial replication**: only some fragments are copied (frequently read ones). **No replication**: each fragment at exactly one site.
 - Trade-off: replication improves **availability** and read speed but makes keeping all copies **consistent** harder.
+
+
+| Replication mode | How | Pros | Cons |
+|---|---|---|---|
+| **Synchronous** | Commit only after replica confirms | Strong consistency, no data loss | Slower writes |
+| **Asynchronous** | Primary commits first, replicas updated later | Fast writes | Replica may lag; data loss if primary dies |
+| **Semi-synchronous** | At least one replica confirms | Balance | Some complexity |
+- Topologies: single-leader (master-slave), multi-leader (master-master), peer-to-peer.
+
+### Parallel databases
+- A **parallel database** runs on **many processors/disks at one location** and executes operations **simultaneously** to get speed.
+- Architectures:
+
+| Architecture | What is shared | Notes |
+|---|---|---|
+| **Shared memory** (SMP) | Processors share one memory and disks | Fast communication; limited to few CPUs |
+| **Shared disk** | Each CPU has its own memory, all share disks | Good fault tolerance (clusters) |
+| **Shared nothing** (MPP) | Each node has own CPU, memory, disk | Best scalability; communication cost higher |
+| Hierarchical (not from GfG detail) | Mix of the above | Used in big systems |
 
 ### Speedup and scaleup (parallel databases)
 - **Speedup**: doing the **same** amount of work **faster** by adding more processing resources.
 - **Scaleup**: keeping the time roughly the same while handling a **proportionally larger** workload, by adding resources in proportion to the extra data/work.
+
+**Formulas (GfG):**
+- Speedup = T_original / T_parallel — T_original = time on 1 processor (small system), T_parallel = time on n processors (large system), **same task**.
+- Scaleup = V_parallel / V_original — volume of work done in the **same time** by n processors vs 1 processor. (Korth form: Scaleup = T_small / T_large where the large system does N times bigger work.)
+- **Linear speedup**: N times resources → N times faster. **Sublinear**: less than N.
+- **Linear scaleup**: scaleup = 1 (time stays same when work and resources both grow N times). **Sublinear**: < 1.
+
+**Worked example 1 (speedup):** a query takes 3 min on 1 CPU and 1 min on 3 CPUs → speedup = 3/1 = **3** → linear (3 CPUs, 3 times faster). If it took 1.5 min on 3 CPUs → speedup = 2 → sublinear.
+
+**Worked example 2 (scaleup):** 1 CPU serves 20 users in a given time. With 2 CPUs the system serves 40 users in the same time → scaleup = 40/20 = 2 per 2× resources → linear. If 2 CPUs only manage 30 users → sublinear.
+
+**Figure (ASCII):**
+```
+Speedup                                Scaleup
+speed |        / linear                 T_small/T_large
+      |      /                          1.0 |------------- linear
+      |    /  .-- sublinear                 |  \
+      |  / .-'                              |    \__ sublinear
+      |/.-'                                 |
+      +---------------> resources           +----------------> problem size & resources
+```
+- Speedup = same job, more hardware → less time. Scaleup = bigger job + proportionally more hardware → same time.
+- Factors that stop linear speedup/scaleup: **startup cost**, **interference** (fighting for shared resources), **skew** (one processor gets more work).
+
+### Parallel vs Distributed databases (GfG)
+| Aspect | Parallel | Distributed |
+|---|---|---|
+| Coupling | Tightly coupled | Loosely coupled |
+| Data location | One place | Geographically spread |
+| Goal | Speed | Reliability, availability, local access |
+| Architecture | Shared memory / disk / nothing | Mostly shared nothing |
+| Transactions | Single system | Local and global transactions |
 
 ### Advantages and disadvantages
 | Advantages | Disadvantages |
 |---|---|
 | Local data access = faster response | Much more complex to manage |
 | Reliability — one site failing doesn't stop everything | Harder security across sites |
-| Easy to expand by adding sites | Deadlock/consistency handling across the network is harder |
+| Easy to expand by adding sites (**modular growth**) | Deadlock/consistency handling across the network is harder |
 | Supports parallel query processing | Needs standardisation across sites |
+| Data sharing with local autonomy | Higher software cost and control overhead |
 
-*Source (GfG): Fragmentation in Distributed DBMS, Distributed Database System — https://www.geeksforgeeks.org/dbms/fragmentation-in-distributed-dbms/ , https://www.geeksforgeeks.org/dbms/distributed-database-system/*
+### Common exam traps & quick MCQ facts
+- Horizontal fragmentation = **selection σ** (rows); rebuild by **UNION**.
+- Vertical fragmentation = **projection π** (columns); must keep the **primary key/tuple-id**; rebuild by **JOIN**.
+- Mixed fragmentation = σ + π.
+- Fragmentation correctness: completeness, reconstruction, disjointness.
+- Replication = duplicate copies; fragmentation = no duplicates.
+- Advantage of distributed over centralized = **modular growth**, reliability, local access.
+- Disadvantages of distributed = software cost, complexity, security.
+- Speedup = T_old / T_new (same work). Scaleup keeps time same for bigger work.
+- Linear speedup with N processors = N.
+- Shared-nothing = MPP; shared-memory = SMP.
+- Synchronous replication = strong consistency; asynchronous = faster but may lose data.
+- Homogeneous = same DBMS everywhere; heterogeneous = different DBMS.
+
+### How to answer the previous questions
+- **"Speedup and scaleup with figure" (Bangla)** → definitions, formulas, linear vs sublinear, the two worked examples and the ASCII graphs; mention startup cost, interference, skew.
+- **"What is data fragmentation?"** → definition + three types table + EMPLOYEE example + correctness rules.
+- **"What is distributed database?"** → definition, diagram, homogeneous/heterogeneous, fragmentation/replication, pros/cons.
+- **"Advantage of distributed DB over centralized" MCQ** → **(d) Modular growth**.
+- **"Explain distributed DBMS concept; features of DBMS"** → DDBMS definition + transparency/autonomy features list + advantages table.
+
+*Source (GfG): Fragmentation in Distributed DBMS, Distributed Database System, Introduction of Parallel Database, Difference between Parallel and Distributed databases, Types of Database Replication, Shared Nothing Architecture — https://www.geeksforgeeks.org/dbms/fragmentation-in-distributed-dbms/ , https://www.geeksforgeeks.org/dbms/distributed-database-system/ , https://www.geeksforgeeks.org/dbms/introduction-of-parallel-database/ , https://www.geeksforgeeks.org/dbms/difference-between-parallel-and-distributed-databases/ , https://www.geeksforgeeks.org/system-design/types-of-database-replication-system-design/ , https://www.geeksforgeeks.org/shared-nothing-architecture/ . Linear/sublinear curves, startup/interference/skew and 2PC are standard Korth textbook facts (not from GfG).*
 
 **Previous Written questions:**
 - **(খ) Speedup এবং Scaleup চিত্রসহ ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 613 (ET: N/A)]*
