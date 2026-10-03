@@ -5921,60 +5921,150 @@ The phone talks by radio to the nearest tower. The core network then connects th
 
 ## MAC Address, ARP, RARP & ICMP (5, 11)
 
+### Three addresses of a networked program
+Data needs three addresses to reach the right place:
+
+| Address | Layer | Size | Answers the question | Example |
+|---|---|---|---|---|
+| **MAC (physical)** | Data Link (2) | 48 bits | Which network card on this link? | `00:1A:2B:3C:4D:5E` |
+| **IP (logical)** | Network (3) | 32 / 128 bits | Which host on which network? | `192.168.1.10` |
+| **Port** | Transport (4) | 16 bits | Which program on that host? | `443` |
+
+**Analogy:** IP address = your postal address (changes when you move house), MAC address = your national ID number (stays with you), port = which person inside the house.
+
+### MAC address
+A **MAC (Media Access Control) address** is a unique **48-bit hardware number burned into the network card (NIC)** by the manufacturer. It is also called the **physical address, hardware address, Ethernet address or burned-in address (BIA)**. It works at the **Data Link layer**.
+
+**Format (GfG)**
+- 12 hexadecimal digits = 6 bytes. Written as `00:1A:2B:3C:4D:5E` (colon notation — Linux), `00-1A-2B-3C-4D-5E` (hyphen — Windows), or `001A.2B3C.4D5E` (period notation — Cisco).
+- **First 24 bits (6 hex digits) = OUI** (Organizationally Unique Identifier) — identifies the manufacturer (e.g. Cisco `CC:46:D6`, Google `3C:5A:B4`, HP `3C:D9:2B`, Huawei `00:9A:CD`).
+- **Last 24 bits = NIC-specific** number set by the manufacturer.
+- Total possible addresses = 2^48 ≈ 281 trillion.
+
+**Two special bits in the first byte**
+
+| Bit of first octet | Name | 0 means | 1 means |
+|---|---|---|---|
+| Bit 0 (LSB) | I/G bit | **Individual → unicast** | **Group → multicast** |
+| Bit 1 | U/L bit | Universally administered (OUI from IEEE) | Locally administered (set by admin/software) |
+
+**Types of MAC addresses**
+1. **Unicast:** frame goes to one NIC. LSB of first byte = **0** (first byte is an **even** hex number). A source MAC is always unicast.
+2. **Multicast:** frame goes to a group. LSB of first byte = **1** (first byte **odd**). IEEE block `01-80-C2-xx-xx-xx` for standard protocols (e.g. STP); IPv4 multicast maps to `01-00-5E-…`.
+3. **Broadcast:** frame goes to every device in the LAN: **`FF:FF:FF:FF:FF:FF`** (all 48 bits = 1).
+
+#### Worked example — find the type
+- `4C:23:10:4A:1A:2A` → first byte 4C = 0100 11**0**0 → LSB 0 → **unicast** (also bit 1 = 0 → universal).
+- `45:24:56:2B:24:12` → first byte 45 = 0100 010**1** → LSB 1 → **multicast**.
+- `FF:FF:FF:FF:FF:FF` → all ones → **broadcast**.
+Shortcut: look at the **second hex digit** of the first byte — even (0,2,4,6,8,A,C,E) = unicast, odd = multicast.
+
+**MAC cloning (GfG):** some ISPs give an IP only to a registered MAC. When you change your router you can **clone** the old MAC onto the new router so the ISP still recognises it.
+
+**Advantages:** unique identity, simple troubleshooting, MAC filtering for security, multicast support, low overhead. **Disadvantages:** limited 48-bit space, **can be spoofed**, **flat (non-hierarchical)** so it cannot be used for routing across networks, changes if the NIC is replaced.
+
 ### MAC address vs IP address
-Every device has two addresses: a **MAC (hardware/physical) address** on the network card and an **IP (logical/software) address**.
 
 | Point | MAC address | IP address |
 |---|---|---|
+| Full form | Media Access Control | Internet Protocol |
 | Size | 48 bits (6 bytes), hex | 32 bits (IPv4) or 128 bits (IPv6) |
 | Example | `00:1A:2B:3C:4D:5E` | `192.168.1.10` |
+| Type | Physical / hardware | Logical / software |
 | Layer | Data Link (2) | Network (3) |
-| Given by | Manufacturer | Admin or DHCP |
-| Changes? | Fixed | Changes with the network |
-| Works | Inside one LAN | Across networks |
+| Given by | Manufacturer (NIC) | Admin (static) or DHCP |
+| Changes? | Fixed (can be spoofed) | Changes with the network |
+| Structure | Flat (OUI + serial) | Hierarchical (network + host) |
+| Works | Inside one LAN (hop) | Across networks (end to end) |
+| Found by | ARP (from IP) | RARP/DHCP (from MAC), DNS (from name) |
+| Broadcast | FF:FF:FF:FF:FF:FF | 255.255.255.255 / host bits all 1 |
+| Used by | Switches | Routers |
 
-- The first 24 bits = **OUI** (manufacturer), the last 24 = device number. Types: unicast, multicast, broadcast (`FF:FF:FF:FF:FF:FF`).
 - When a packet crosses routers, the **IP stays the same** but the **MAC changes at each hop**.
+- **A router looks at the destination IP address (its network part)** to choose where to forward a packet to another network; a switch looks at the destination MAC.
+
+```
+Host A ---- R1 ---- R2 ---- Host B
+Hop 1: src MAC=A,   dst MAC=R1    | src IP=A, dst IP=B
+Hop 2: src MAC=R1,  dst MAC=R2    | src IP=A, dst IP=B
+Hop 3: src MAC=R2,  dst MAC=B     | src IP=A, dst IP=B
+```
 
 ### ARP – Address Resolution Protocol
-**ARP maps an IPv4 address to a MAC address on a local network** so frames can be delivered. It works between the Network and Data Link layers (RFC 826).
+**ARP maps an IPv4 address to a MAC address on a local network** so frames can be delivered. It works between the Network and Data Link layers (RFC 826). In the TCP/IP suite it is treated as a network-layer (Internet layer) support protocol; IPv6 replaces it with **NDP** (Neighbor Discovery, ICMPv6).
+
+**Main role of ARP in the network layer:** IP decides the next-hop IP address (destination host if on the same subnet, otherwise the default gateway). But Ethernet can only deliver to a MAC. ARP finds the MAC of that next hop, so the IP packet can be put into a frame. Without ARP, IP could not use Ethernet.
 
 **How ARP works**
 1. The host first checks its **ARP cache** (a table of recent IP→MAC pairs). If found, it sends straight away.
-2. If not found, it **broadcasts an ARP request**: "Who has IP x.x.x.x?"
+2. If not found, it **broadcasts an ARP request** (dest MAC FF:FF:FF:FF:FF:FF): "Who has IP x.x.x.x? Tell y.y.y.y".
 3. Every device on the LAN receives it and compares the IP with its own.
 4. Only the owner sends a **unicast ARP reply** with its MAC.
 5. The sender saves the pair in its cache. Entries **time out** so stale data is removed.
+- If the destination is on **another network**, the host ARPs for the **default gateway's** MAC, not for the far host.
 
-**ARP packet fields:** Hardware type (2 bytes; Ethernet = 1), Protocol type (2 bytes; IPv4 = 0x0800), Hardware length (6) and Protocol length (4), Operation (1 = request, 2 = reply), Sender MAC and IP, Target MAC and IP (unknown in a request).
-**Cache entry types:** static (added manually) and dynamic (learned automatically). Command: `arp -a`.
+**ARP packet fields:** Hardware type (2 bytes; Ethernet = 1), Protocol type (2 bytes; IPv4 = 0x0800), Hardware length (6) and Protocol length (4), Operation (1 = request, 2 = reply), Sender MAC and IP, Target MAC and IP (unknown in a request — all zeros). ARP frames have EtherType **0x0806**; packet size 28 bytes.
+**Cache entry types:** static (added manually) and dynamic (learned automatically). Command: `arp -a` (view), `arp -d` (delete), `arp -s` (add static).
 
 **Types of ARP**
 - **Proxy ARP:** a router answers on behalf of a host in another network, giving its own MAC.
 - **Gratuitous ARP:** a device announces its own IP–MAC pair without being asked. Detects duplicate IPs and updates caches (used at start-up or failover).
-- **Inverse ARP:** finds an IP from a link address in non-broadcast networks (Frame Relay, ATM).
+- **Inverse ARP (InARP):** finds an IP from a link address (DLCI) in non-broadcast networks (Frame Relay, ATM).
 - **RARP:** see below.
 
-**Advantages:** automatic, needs no configuration, caching cuts traffic, adapts to change, works with Ethernet. **Disadvantages:** broadcast overhead, cache timeout issues, works only inside one broadcast domain, has **no authentication** so it can be attacked (**ARP spoofing**). Too much proxy ARP complicates troubleshooting.
+**Advantages:** automatic, needs no configuration, caching cuts traffic, adapts to change, works with Ethernet. **Disadvantages:** broadcast overhead, cache timeout issues, works only inside one broadcast domain, has **no authentication** so it can be attacked (**ARP spoofing / poisoning** — a fake reply links the gateway IP to a wrong MAC). **Defences:** static ARP entries for gateways, **Dynamic ARP Inspection (DAI)** on switches, DHCP snooping, port security, ARP-watch monitoring tools.
+
+### Two IP addresses mapped to the same Ethernet address
+Yes — **both will receive packets**. Ethernet delivers frames by MAC only, so every frame for either IP reaches the same NIC. The host then accepts the packet if it owns that IP (e.g. **IP aliasing** — one NIC with two IPs, or a router doing **proxy ARP** for several hosts). If it is an accident (duplicate/spoofed entry), traffic meant for one host goes to the wrong machine — gratuitous ARP is used to detect such conflicts.
 
 ### RARP – Reverse ARP
 RARP finds an **IP address when only the MAC is known**. It was made for **diskless workstations** that boot without stored settings.
 1. Client broadcasts a RARP request with its MAC. 2. A RARP server looks in its MAC→IP table. 3. It replies with the IP. 4. The client configures itself.
-Packet format is like ARP, but Operation = **3 (request)** and **4 (reply)**. Limits: needs a RARP server on each network, no subnet or router support, no security. It is **obsolete**, replaced by **BOOTP** and **DHCP**.
+Packet format is like ARP, but Operation = **3 (request)** and **4 (reply)**. Limits: needs a RARP server on each network, no subnet or router support, gives only the IP (no mask/gateway), no security. It is **obsolete**, replaced by **BOOTP** and **DHCP**.
 
 | Point | ARP | RARP |
 |---|---|---|
 | Function | IP → MAC | MAC → IP |
 | Use | Get a MAC from an IP | Get an IP from a MAC |
+| Request type | Broadcast | Broadcast |
+| Reply type | Unicast | Unicast |
+| Server needed | No (owner replies) | Yes (RARP server) |
+| Operation code | 1 / 2 | 3 / 4 |
 | Status | Widely used (RFC 826) | Obsolete (RFC 903) |
 
 ### ICMP – Internet Control Message Protocol
-ICMP is a Layer-3 helper protocol for **error reporting and network diagnostics**. It is connectionless and its messages travel inside IP datagrams.
-- **Error messages:** Destination Unreachable (e.g. network unknown), Time Exceeded (TTL reached 0), Redirect, Source Quench, Parameter Problem.
-- **Query messages:** Echo Request / Echo Reply (used by `ping`), etc.
-- `ping` and `tracert` rely on ICMP.
-- **IGMP** (Internet Group Management Protocol) lets hosts join and leave **multicast** groups (Class D addresses).
+ICMP is a Layer-3 helper protocol for **error reporting and network diagnostics**, because IP itself has no error reporting. It is connectionless and its messages travel inside IP datagrams (IP protocol number **1**). It has **no ports**.
+
+**ICMP header (first 32 bits):** Type (8 bits) · Code (8 bits) · Checksum (16 bits), then rest of header and data (for errors: the IP header + first 8 bytes of the failed packet).
+
+| Type | Message | Kind |
+|---|---|---|
+| 0 | Echo Reply | Query |
+| 3 | **Destination Unreachable** (code 0 net, 1 host, 2 protocol, 3 port, 4 fragmentation needed) | Error |
+| 4 | Source Quench (slow down — congestion; now deprecated) | Error |
+| 5 | Redirect (use a better router) | Error |
+| 8 | Echo Request | Query |
+| 9 / 10 | Router Advertisement / Solicitation | Query |
+| 11 | **Time Exceeded** (TTL = 0 in transit, or reassembly timeout) | Error |
+| 12 | Parameter Problem (bad header) | Error |
+| 13 / 14 | Timestamp / Timestamp Reply | Query |
+
+- `ping` uses Echo Request (8) and Echo Reply (0). `tracert`/`traceroute` uses TTL = 1, 2, 3… and reads the Time Exceeded (11) replies from each router.
+- **"Destination network unknown/unreachable" message back to the source** is sent by **ICMP** (type 3, code 0/6).
+- ICMP errors are never sent about another ICMP error, a broadcast/multicast packet or a non-first fragment.
+- **ICMP-based attacks (GfG, conceptually):** Ping of Death (oversized packet), ICMP flood (too many pings), Smurf attack (spoofed broadcast pings). **Prevention:** rate-limit ICMP, drop oversized/fragmented ICMP, disable directed broadcasts on routers, firewall filtering.
+
+### IGMP and IP
+- **IGMP** (Internet Group Management Protocol) lets hosts join and leave **multicast** groups (Class D addresses 224.0.0.0–239.255.255.255).
 - **IP** itself is connectionless and does not guarantee delivery; TCP adds reliability.
+
+| Protocol | Job | Layer | Carried in |
+|---|---|---|---|
+| ARP | IP → MAC | Between 2 and 3 | Ethernet frame (0x0806) |
+| RARP | MAC → IP | Between 2 and 3 | Ethernet frame (0x8035) |
+| ICMP | Errors, ping | 3 | IP (protocol 1) |
+| IGMP | Multicast groups | 3 | IP (protocol 2) |
+| DHCP | Full IP configuration | 7 | UDP 67/68 |
 
 ```mermaid
 sequenceDiagram
@@ -5986,7 +6076,34 @@ sequenceDiagram
 ```
 Only the owner of the asked IP answers. Host A saves that MAC and then sends frames directly.
 
-*Source (GfG): arp-protocol, what-is-rarp, network-layer-protocols — https://www.geeksforgeeks.org/computer-networks/arp-protocol/*
+### Common exam traps & quick MCQ facts
+- MAC = **48 bits** (12 hex digits, 6 bytes); OUI = first **24 bits**.
+- IPv4 = 32 bits; IPv6 = 128 bits; port = 16 bits.
+- ARP: **IP → MAC**; RARP: **MAC → IP**; ARP request is **broadcast**, reply is **unicast**.
+- First-byte LSB 0 → unicast; 1 → multicast; all F → broadcast.
+- Router reads **IP**; switch reads **MAC**.
+- MAC changes every hop; IP stays the same (without NAT).
+- ICMP "destination unreachable" = type **3**; "time exceeded" = type **11**; echo request **8**, reply **0**.
+- `ping` and `tracert` use **ICMP**.
+- RARP is replaced by **BOOTP/DHCP**.
+- IPv6 uses **NDP** instead of ARP.
+- ARP EtherType = **0x0806**; IPv4 = 0x0800.
+- ARP spoofing is possible because ARP has **no authentication**.
+
+### How to answer the previous questions
+- **"Host on network A sends to network B: router looks at which address?"** → destination IP address (network part).
+- **"Mapping a known IP to MAC" / "ARP is used for" / "IP থেকে MAC আনার protocol"** → ARP.
+- **"Protocol sending 'destination network unknown' back to the source"** → ICMP.
+- **"IP vs MAC difference / comparison" (Bangla/English)** → the 13-row comparison table.
+- **"Mapping MAC to IP"** → RARP (today DHCP/BOOTP).
+- **"Bits in a MAC address"** → 48.
+- **"Briefly describe port number, IP and MAC address"** → the three-address table + definitions.
+- **"Find type of given MAC addresses"** → LSB rule: (a) unicast, (b) multicast, (c) broadcast.
+- **"Two IPs map to the same Ethernet address; will both receive?"** → yes, explanation above.
+- **"What is MAC address?"** → definition + format + OUI + types.
+- **"Role of ARP in the network layer" / "What is ARP? explain"** → role paragraph + 5 steps + packet fields + types + spoofing defence.
+
+*Source (GfG): arp-protocol, what-is-rarp, network-layer-protocols, mac-address-in-computer-network, internet-control-message-protocol-icmp — https://www.geeksforgeeks.org/computer-networks/arp-protocol/ ; https://www.geeksforgeeks.org/computer-networks/mac-address-in-computer-network/ ; https://www.geeksforgeeks.org/computer-networks/internet-control-message-protocol-icmp/*
 
 **Previous MCQ questions:**
 - **When a host on network A sends a message to a host on network B, which address does the router look at?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 24 (ET: BIBM)]*
@@ -6011,41 +6128,96 @@ Only the owner of the asked IP answers. Host A saves that MAC and then sends fra
 ## TCP/IP Model (3, 13)
 
 ### What is the TCP/IP model?
-TCP/IP is a **four-layer** framework that explains how data is communicated between devices using standard protocols. It is the base of the Internet, standardised by **RFC 1122**, and was developed for **ARPANET** (US Department of Defense, so it is also called the **DoD model** or **Internet protocol suite**). Books sometimes draw it with **five layers** by splitting Physical from Data Link.
+TCP/IP is a **four-layer** framework that explains how data is communicated between devices using standard protocols. It is the base of the Internet, standardised by **RFC 1122**, and was developed for **ARPANET** (US Department of Defense, so it is also called the **DoD model** or **Internet protocol suite**). Books sometimes draw it with **five layers** by splitting Physical from Data Link (the **hybrid / five-layer model** used by Tanenbaum and Forouzan).
+- The name comes from its two most important protocols: **TCP** (Transmission Control Protocol) and **IP** (Internet Protocol).
+- **What does TCP/IP do?** It breaks data into packets, gives every device an address, routes packets across many networks, and makes sure they arrive complete and in order — so any two computers on any hardware can talk.
+- **Analogy:** sending a parcel. Application = writing the letter; Transport = packing it into numbered boxes and asking for a receipt; Internet = the postal system choosing roads between cities; Network Access = the truck on each road.
 
-### Layer 1 – Application
+### Four-layer and five-layer views
+
+| # | TCP/IP (4-layer) | Hybrid (5-layer) | OSI layers covered |
+|---|---|---|---|
+| 4 | Application | Application | 7 Application, 6 Presentation, 5 Session |
+| 3 | Transport (Host-to-Host) | Transport | 4 Transport |
+| 2 | Internet | Network | 3 Network |
+| 1 | Network Access (Link / Network Interface) | Data Link + Physical | 2 Data Link, 1 Physical |
+
+### Layer 1 (top) – Application
 The top layer, the bridge between user programs and the network. Covers the jobs of OSI layers 5–7.
 - Functions: supports user applications (browser, email client, file sharing), formats data so both sides understand, provides **encryption** for secure communication, manages **sessions**.
-- Protocols: **HTTP/HTTPS, FTP, SMTP, POP3, IMAP, DNS, Telnet** (also DHCP, SSH).
+- Protocols: **HTTP/HTTPS, FTP, SMTP, POP3, IMAP, DNS, Telnet** (also DHCP, SSH, SNMP, TFTP, NTP).
 
-### Layer 2 – Transport
+### Layer 2 – Transport (Host-to-Host)
 End-to-end communication: reliable and efficient delivery.
-- Splits big messages into segments and reassembles them, controls data flow, uses **port numbers** so many applications share the network.
-- **TCP:** checks errors with checksums, resends lost or bad data, needs a connection first. Used for web, downloads, email.
-- **UDP:** checks errors but does not recover; packets may arrive out of order. Used for live video, gaming, VoIP.
+- Splits big messages into segments and reassembles them, controls data flow, uses **port numbers** so many applications share the network (multiplexing).
+- **TCP:** connection-oriented (3-way handshake), checks errors with checksums, resends lost or bad data, delivers in order, flow and congestion control. Used for web, downloads, email.
+- **UDP:** connectionless, faster, checks errors but does not recover; packets may arrive out of order. Used for live video, gaming, VoIP, DNS queries.
 
 ### Layer 3 – Internet (Network)
 Addressing and routing between networks.
 - Assigns **IP addresses**, finds the best path, **fragments** big packets and reassembles them.
-- Protocols: **IP, ICMP, ARP** (also IGMP).
+- Protocols: **IP (IPv4/IPv6), ICMP, ARP** (also IGMP, RARP); routing protocols (OSPF, RIP) support this layer.
 
-### Layer 4 – Network Access (Link)
+### Layer 4 (bottom) – Network Access (Link)
 Manages the physical transmission. Covers OSI layers 1–2.
 - Sends raw bits over Ethernet cable, fibre or Wi-Fi; organises data into **frames**; detects errors with checksum or CRC; identifies devices with **hardware (MAC) addresses**; controls access to a shared medium to avoid collisions.
-- Technologies: **Ethernet, Wi-Fi, PPP.**
+- Technologies: **Ethernet, Wi-Fi, PPP**, Frame Relay, DSL.
 
-### PDU names
+### Tabular summary: layer, functions, protocols, devices, software
+
+| Layer | Main functions | Protocols | Devices | Software / example |
+|---|---|---|---|---|
+| Application | User services, data format, encryption, sessions | HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DNS, DHCP, SSH, Telnet, SNMP | Gateway, proxy server, application firewall (NGFW), L7 load balancer | Browser, email client, FTP client, web server (Apache) |
+| Transport | End-to-end delivery, segmentation, ports, flow & error control | TCP, UDP (SCTP) | L4 firewall / load balancer, host OS | OS TCP/IP stack, socket API |
+| Internet | Logical addressing, routing, fragmentation | IP, ICMP, ARP, IGMP, (OSPF, RIP, BGP) | **Router**, Layer-3 switch | `ping`, `tracert`, routing daemons |
+| Network Access | Framing, MAC addressing, media access, bits on wire | Ethernet (802.3), Wi-Fi (802.11), PPP, ARP* | **Switch, bridge, NIC, hub, repeater, modem, access point, cables** | NIC drivers, Wireshark capture |
+
+*ARP sits between Internet and Network Access; most books put it in the Internet layer.
+
+### Diagram of the TCP/IP protocol suite
+```
++-------------------------------------------------------------+
+| Application | HTTP  FTP  SMTP  POP3  IMAP  DNS  DHCP  SNMP  |
+|             | Telnet  SSH  TFTP                              |
++-------------+-----------------------------------------------+
+| Transport   |        TCP                 UDP                 |
++-------------+-----------------------------------------------+
+| Internet    |   IP   ICMP   IGMP   ARP   RARP               |
++-------------+-----------------------------------------------+
+| Network     | Ethernet  Wi-Fi  PPP  Frame Relay  ATM        |
+| Access      | (twisted pair, fibre, radio)                  |
++-------------------------------------------------------------+
+TCP carries: HTTP, FTP, SMTP, POP3, IMAP, Telnet, SSH
+UDP carries: DHCP, TFTP, SNMP, (DNS mostly)
+```
+
+### PDU names (how data is known in each layer)
 
 | Layer | PDU |
 |---|---|
 | Application | Message / data |
-| Transport | Segment (TCP) / Datagram (UDP) |
-| Internet | Packet |
-| Network Access | Frame (then bits) |
+| Transport | **Segment** (TCP) / **Datagram** (UDP) |
+| Internet | **Packet** (IP datagram) |
+| Network Access | **Frame** (then **bits** on the medium) |
 
 ### How it works (encapsulation)
 **Sending:** Application creates data → Transport adds a TCP/UDP header (segments) → Internet adds an IP header (packets) → Network Access adds a frame header/trailer and sends bits.
 **Receiving:** Network Access checks the frame for errors → Internet unpacks the packet and checks the IP → Transport rebuilds the message (TCP fixes missing data) → Application shows it to the user.
+
+```
+Data                                   [ DATA ]
+Segment                      [TCP hdr][ DATA ]
+Packet                [IP hdr][TCP hdr][ DATA ]
+Frame        [Eth hdr][IP hdr][TCP hdr][ DATA ][FCS]
+Bits        0101101010110...
+```
+
+#### Worked example — opening `https://example.com`
+1. **Application:** browser asks DNS (UDP 53) for the IP, then builds an HTTPS request (TLS-encrypted).
+2. **Transport:** TCP does the 3-way handshake with port 443, splits the request into segments, numbers them.
+3. **Internet:** IP adds source/destination IP; routers forward hop by hop.
+4. **Network Access:** ARP finds the gateway MAC; Ethernet/Wi-Fi frames carry the packet to the router.
+5. At the server, the layers peel off headers in reverse and the web server reads the request.
 
 ### Layer-by-layer facts
 - Router → Internet layer. Switch → Network Access layer. Gateway/firewall → upper layers.
@@ -6054,11 +6226,51 @@ Manages the physical transmission. Covers OSI layers 1–2.
 - **Not a TCP/IP layer:** Session and Presentation (they belong to OSI).
 - TCP/IP has **4** layers (Internet protocol suite); OSI has **7**.
 
+### HTTPS — what and why
+- **HTTPS (HyperText Transfer Protocol Secure)** = HTTP running over **TLS/SSL**, port **443**.
+- **Why needed:** (1) **Confidentiality** — encrypts passwords, card numbers, bank data; (2) **Integrity** — data cannot be changed in transit; (3) **Authentication** — the digital certificate proves the website is real (stops fake sites / man-in-the-middle); (4) browsers mark HTTP pages "Not secure"; (5) search engines rank HTTPS higher; (6) needed for online banking, e-commerce, e-government.
+
+### Five-layer hybrid model — match the job to the layer
+
+| Job | Layer |
+|---|---|
+| Electrical/optical signals, bits, cables, connectors | Physical |
+| Framing, MAC address, error detection on one link, media access | Data Link |
+| Logical (IP) addressing, routing between networks | Network |
+| Port numbers, end-to-end reliability, segmentation, flow control | Transport |
+| User services: web, email, file transfer, DNS | Application |
+
+### TCP/IP vs OSI (short; see the OSI vs TCP/IP topic)
+
+| Point | TCP/IP | OSI |
+|---|---|---|
+| Layers | 4 | 7 |
+| Design | Protocol first, practical | Model first, theoretical |
+| Use | Real Internet standard | Teaching reference |
+| Layer boundaries | Loose | Strict |
+
+### Firewalls in the TCP/IP model (asked with this topic)
+- **Packet-filtering firewall:** checks IP, port, protocol (Internet/Transport layers); fast but cannot see content.
+- **Stateful inspection firewall:** remembers active connections; allows only packets that belong to a known session.
+- **Proxy (application-level gateway) firewall:** stands in the middle at the Application layer and inspects requests.
+- **Circuit-level gateway:** checks TCP handshakes / sessions (not from GfG).
+- **NGFW (Next-Generation Firewall):** works from Layer 3 to Layer 7 — adds **deep packet inspection (DPI)**, **intrusion prevention (IPS)**, **application awareness/control**, **user-identity rules**, SSL inspection, threat intelligence and sandboxing.
+
+| Point | Traditional firewall | NGFW |
+|---|---|---|
+| Layers | 3–4 (IP, port, protocol) | 3–7 |
+| Inspection | Packet header | Deep packet inspection of content |
+| Control by | IP / port | Application, user, content |
+| Threats stopped | Basic (unwanted ports/IPs) | Malware, ransomware, APTs, intrusions |
+| Extra features | Few (NAT, VPN) | IPS, sandboxing, URL filtering, SSL decryption |
+| Speed | Faster | Slower (heavier inspection) |
+| Cost | Lower | Higher |
+
 ### Advantages
-Foundation of the Internet, platform independent, dependable (TCP), scalable from a LAN to the world, **open standard** not controlled by one company.
+Foundation of the Internet, platform independent, dependable (TCP), scalable from a LAN to the world, **open standard** not controlled by one company, client-server and routable.
 
 ### Disadvantages
-Hard to learn all the protocols, **loose layer boundaries**, TCP overhead, weak built-in security (TLS/SSL had to be added), not originally built for real-time audio/video.
+Hard to learn all the protocols, **loose layer boundaries**, TCP overhead, weak built-in security (TLS/SSL had to be added), not originally built for real-time audio/video, does not separate service/interface/protocol clearly.
 
 ```mermaid
 flowchart TD
@@ -6068,7 +6280,33 @@ flowchart TD
 ```
 Data starts at the Application layer and each lower layer adds its own header before the bits reach the wire.
 
-*Source (GfG): tcp-ip-model — https://www.geeksforgeeks.org/computer-networks/tcp-ip-model/*
+### Common exam traps & quick MCQ facts
+- Internet protocol suite (TCP/IP) layers = **4** (5 in the hybrid textbook model).
+- **Session and Presentation** are not TCP/IP layers.
+- TCP/IP standard document = **RFC 1122**; developed for **ARPANET / DoD**.
+- Transport PDU = segment; Internet PDU = packet; Link PDU = frame.
+- IP, ICMP, ARP, IGMP → Internet layer.
+- TCP, UDP → Transport layer.
+- HTTP, FTP, SMTP, DNS, DHCP → Application layer.
+- Router → Internet; switch → Network Access.
+- HTTPS port = **443**; HTTP = 80.
+- TCP/IP model came **before** OSI (1970s vs 1984).
+- NGFW works up to **Layer 7**; traditional firewall at Layer 3–4.
+
+### How to answer the previous questions
+- **"How many layers in the Internet protocol suite?"** → 4.
+- **"Not a valid layer in TCP/IP"** → Session or Presentation.
+- **"How is data known in different layers?"** → PDU table: message, segment/datagram, packet, frame, bits.
+- **"Explain TCP/IP protocol suite layers" / "What is TCP/IP model; explain" / "functions of layers" (Bangla)** → 4 layer sections + encapsulation steps.
+- **"Draw diagram of TCP/IP suite with protocols"** → the ASCII protocol-suite diagram.
+- **"Tabular: layer, functions, protocols, devices, software; firewall types; NGFW vs traditional"** → the big table + firewall section + NGFW table.
+- **"Explain TCP/IP model with protocols and devices"** → big table.
+- **"How many layers; names"** → Application, Transport, Internet, Network Access.
+- **"Layers of TCP/IP; what is HTTPS; why needed" (41st BCS)** → layer names + HTTPS section.
+- **"Hybrid 5-layer model: match job to layer"** → the five-layer matching table.
+- **"What does TCP/IP do?" (Bangla)** → the "What does TCP/IP do" bullet + parcel analogy + encapsulation.
+
+*Source (GfG): tcp-ip-model, difference-between-traditional-firewall-and-next-generation-firewall, types-of-network-firewall — https://www.geeksforgeeks.org/computer-networks/tcp-ip-model/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-traditional-firewall-and-next-generation-firewall/ ; https://www.geeksforgeeks.org/computer-networks/types-of-network-firewall/*
 
 **Previous MCQ questions:**
 - **How many layer internet protocol suites?** *[Combined Bank Maintenance Engineer 2018 compact it 226 (ET: N/A)]*
@@ -6093,39 +6331,86 @@ Data starts at the Application layer and each lower layer adds its own header be
 ## Network Topologies (2, 14)
 
 ### What is topology?
-Network topology is **how devices (nodes) and connections (links) are arranged**. **Physical topology** = the real layout of devices and cables. **Logical topology** = how data actually flows, which may differ.
+Network topology is **how devices (nodes) and connections (links) are arranged** in a network. In data communication it describes the **geometric layout of links and nodes** and therefore the path data takes.
+- **Physical topology** = the real layout of devices and cables.
+- **Logical topology** = how data actually flows, which may differ. Example: old Token Ring was physically a star (cables to a MAU box) but logically a ring; classic hub-based Ethernet is physically a star but logically a bus.
+**Analogy:** topology is the road map of a town — a single main road (bus), a roundabout (ring), all roads meeting at one square (star), every house joined to every other (mesh).
+
+### Classification of topologies
+```
+Topology
+ |-- Point-to-point
+ |-- Multipoint (shared)
+      |-- Bus
+      |-- Ring (single / dual)
+      |-- Star
+      |-- Mesh (full / partial)
+      |-- Tree (hierarchical)
+      |-- Hybrid
+      |-- Daisy chain (linear / ring)
+```
 
 ### 1. Point-to-point
-Two devices joined directly by a dedicated link. Example: two routers linked directly. Pros: fast, secure, simple, no collisions. Cons: not scalable, link failure stops communication.
+Two devices joined directly by a dedicated link. Example: two routers linked directly, a PC to a printer. Pros: fast, secure, simple, no collisions. Cons: not scalable, link failure stops communication.
 
 ### 2. Bus
-All devices share **one main cable (backbone)**. Data travels along it and every device sees it, but only the addressed one takes it. Example: old Ethernet on coaxial cable.
-- Pros: least cable, cheap for small networks, simple. Cons: backbone break stops the whole network, hard to troubleshoot, cable length limit, many collisions, slows down as devices are added.
+All devices share **one main cable (backbone)**. Data travels along it and every device sees it, but only the addressed one takes it. Example: old Ethernet on coaxial cable (10Base2/10Base5).
+
+**How bus topology works**
+1. Each computer connects to the backbone with a **drop line** and a **tap / T-connector**.
+2. A sender puts its frame on the cable with the destination address.
+3. The signal travels **in both directions** to every node.
+4. Every node reads the address; only the matching node copies the frame, the others ignore it.
+5. When the signal reaches either end, a **terminator** (a resistor, e.g. 50 Ω) absorbs it so it does not bounce back and corrupt later signals.
+6. Only one node may send at a time; access is controlled by **CSMA/CD** — listen first, send if idle, and if two collide, both stop and retry after a random back-off.
+
+- **Advantages (GfG):** easiest way to link devices in a line, works well for small networks, **less cable than star**, easy to add/remove a node, very **cheap** compared with mesh and star.
+- **Disadvantages (GfG):** not good for large networks, **backbone break stops the whole network** (or splits it in two), hard to find faults, **terminators needed at both ends**, more devices = slower and **more collisions**, cable length limit, low security (every node sees every frame).
 
 ### 3. Ring
-Each device connects to **exactly two others**, forming a closed loop with data moving in a fixed direction. Token-passing systems (**Token Ring**) let devices take turns.
-- Pros: orderly transmission, no collisions with a token, equal access, good under steady load. Cons: one link or device failure can stop the ring, hard to troubleshoot, adding devices disturbs the ring, latency grows with devices.
+Each device connects to **exactly two others**, forming a closed loop with data moving in a fixed direction. Every node **repeats (regenerates)** the signal to the next one. Token-passing systems (**Token Ring, IEEE 802.5**; FDDI) let devices take turns: only the node holding the **token** may send.
+- **Dual ring** (FDDI, SONET) uses a second ring in the opposite direction as backup.
+- Pros: orderly transmission, no collisions with a token, equal access, good under steady/heavy load, low installation cost, signal regenerated at every node. Cons: one link or device failure can stop the (single) ring, hard to troubleshoot, adding devices disturbs the ring, latency grows with devices.
 
 ### 4. Star
 All devices connect to a **central switch (or hub)**. All communication passes through it. Example: office LAN.
-- Pros: easy to add/remove devices, central management, one cable failure affects only that device, easy fault finding. Cons: the central device is a **single point of failure**, more cable, higher cost.
+- Needs **n links** (one per device), each device needs one port; the hub needs n ports.
+- Pros: easy to add/remove devices, central management, one cable failure affects only that device, easy fault finding, cheap twisted-pair cable. Cons: the central device is a **single point of failure**, more cable than bus, higher cost.
 - In a star LAN the central controller is called the **hub (or switch)**.
 
 ### 5. Mesh
-Every device is linked to several others by separate links. Data can take different paths. Example: wireless home/office mesh.
-- **Full mesh:** each node links to all others (each node has `N − 1` links). **Partial mesh:** only some nodes are interlinked.
-- Pros: very reliable, fault tolerant, no single point of failure, secure. Cons: expensive, lots of cable, hard to set up and manage.
+Every device is linked to several others by separate links. Data can take different paths. Example: wireless home/office mesh, Internet backbone, WAN between bank data centres.
+- **Full mesh:** each node links to all others (each node has `N − 1` links/ports). **Partial mesh:** only some nodes are interlinked.
+- Pros: very reliable, fault tolerant, no single point of failure, secure (dedicated links), no traffic problems. Cons: expensive, lots of cable and ports, hard to set up and manage.
 
 ### 6. Tree
 A hierarchy of star networks joined to a backbone; combines bus and star features (parent–child branches). Example: a large organisation whose departments have their own segments joined to a main network.
-- Pros: scalable, easy branch expansion, easy to manage segments. Cons: backbone/root failure affects many, more cable, complex.
+- Pros: scalable, easy branch expansion, easy to manage segments, fault isolation per branch. Cons: backbone/root failure affects many, more cable, complex.
 
 ### 7. Hybrid
-A mix of two or more topologies. Example: a university with star networks inside buildings joined by another topology between buildings.
+A mix of two or more topologies. Example: a university with star networks inside buildings joined by another topology between buildings (star-bus, star-ring).
 - Pros: flexible, scalable, customisable. Cons: complex and costly.
 
 ### 8. Daisy chain
-Devices connected one after another in a line. Easy and cheap, but one failure breaks the chain and performance drops as devices are added.
+Devices connected one after another in a line (linear) or with ends joined (ring). Easy and cheap, but one failure breaks the chain and performance drops as devices are added.
+
+```
+BUS:    [A]---[B]---[C]---[D]   (T)=terminator at each end
+         |     |     |     |
+ (T)=====================================(T)
+
+RING:   [A]---[B]
+         |     |
+        [D]---[C]
+
+STAR:        [A]
+              |
+       [B]--[SWITCH]--[C]
+              |
+             [D]
+
+MESH (4 nodes, 6 links): every node joined to every other
+```
 
 ### Comparison
 
@@ -6138,15 +6423,63 @@ Devices connected one after another in a line. Easy and cheap, but one failure b
 | Tree | Medium | Medium | Very good | Medium |
 | Hybrid | Varies | Varies | Very good | High |
 
+### Bus vs Ring vs Tree vs Star (written favourite)
+
+| Point | Bus | Ring | Tree | Star |
+|---|---|---|---|---|
+| Layout | One backbone cable | Closed loop | Hierarchy of stars on a backbone | All to a central hub/switch |
+| Links for n nodes | 1 backbone + n drops | n | n − 1 (as a tree) | n |
+| Data flow | Broadcast both ways | One direction, node to node | Down/up the branches | Through the centre |
+| Access control | CSMA/CD | Token passing | Per segment | Switch / hub |
+| Collisions | Many under load | None with token | Per segment | None with switch |
+| Effect of one failure | Backbone break = all down | One node/link = ring down (single ring) | Root/backbone = branches down | Only that node (hub = all) |
+| Fault finding | Hard | Hard | Medium | Easy |
+| Adding a node | Easy (until limit) | Disturbs ring | Easy (add branch) | Very easy |
+| Terminator | Needed | Not needed | At backbone ends | Not needed |
+| Cost | Lowest | Low | Medium | Medium |
+| Example | Old 10Base2 Ethernet | Token Ring, FDDI | Campus network | Modern office LAN |
+
+### Bus vs Ring — which is better? (GfG)
+| Aspect | Ring | Bus |
+|---|---|---|
+| Connection | Each node to two neighbours | Single backbone |
+| Transmission | Through every node in turn | Directly sender to receiver |
+| Collisions | Minimal (token) | Higher under traffic |
+| Failure | One break can stop all | Backbone break stops all; a node failure does not |
+| Termination | Not needed | Terminators at both ends |
+| Expansion | Complex | Simple |
+
+**Answer:** under **heavy load** a ring is better because token passing gives every node fair, collision-free access and the signal is regenerated at each node. For a **small, cheap, easily extended** network a bus is better. Most exam answers favour the **ring for performance** and the bus for cost.
+
+### Star vs Mesh (GfG)
+
+| Aspect | Star | Mesh |
+|---|---|---|
+| Connection | Through a central hub/switch | Direct device to device |
+| Links for N nodes | N | N(N − 1)/2 |
+| Cost | Lower | Higher |
+| Complexity | Simple | Complex |
+| Robustness | Hub failure = total outage | One failure does not affect others |
+| Installation | Easy | Hard (lots of cable) |
+| Scalability | Good | Poor |
+| Typical use | LANs | WANs, backbones |
+
 ### Cable-length formulas (n devices)
 - Full mesh links = `n(n − 1) / 2`; each device needs `n − 1` ports. Example: 10 devices → 45 links.
 - Star: `n` links. Ring: `n` links. Bus: `n` drop lines + 1 backbone.
 
-### Exam points
-- If one node failure breaks the whole network → **bus** (backbone break) or **ring** (single ring).
-- **Bus vs ring:** ring gives every device equal access with no collisions (good under load); bus is cheaper to build.
-- Factors for choosing a topology: cost, cable length, reliability, ease of adding devices, speed, ease of troubleshooting.
-- A **Personal Area Network** is the smallest network (see Network Types).
+#### Worked examples
+1. **n = 6, full mesh:** links = 6 × 5 / 2 = **15**; ports per device = **5**; total ports = 6 × 5 = 30.
+2. **n = 6, star:** **6** links (one per device); the switch needs 6 ports.
+3. **n = 6, bus:** **1 backbone + 6 drop lines**.
+4. **n = 6, ring:** **6** links; each device has 2 ports.
+5. **Mesh with 28 links — how many nodes?** n(n − 1)/2 = 28 → n² − n − 56 = 0 → **n = 8**.
+
+### Factors for choosing a topology
+Cost (devices + cable), cable length and building layout, reliability / fault tolerance needed, scalability (future growth), speed and traffic load, ease of installation and troubleshooting, security, available media (wired/wireless).
+
+### IEEE 802.11 committee — purpose
+The **IEEE 802.11 working group** makes the standards for **Wireless LANs (Wi-Fi)**: the physical layer and MAC sublayer rules (CSMA/CA, frequencies 2.4/5/6 GHz, data rates) — 802.11a/b/g/n (Wi-Fi 4)/ac (Wi-Fi 5)/ax (Wi-Fi 6/6E)/be (Wi-Fi 7) — plus security (802.11i → WPA2). Its goal is interoperable wireless devices from different vendors. (Related: 802.3 Ethernet, 802.5 Token Ring, 802.15 PAN/Bluetooth, 802.16 WiMAX.)
 
 ```mermaid
 flowchart TD
@@ -6157,7 +6490,34 @@ flowchart TD
 ```
 This is a star topology. Each PC has its own cable to the switch, so a broken cable affects only that one PC.
 
-*Source (GfG): types-of-network-topology, network-topology — https://www.geeksforgeeks.org/computer-networks/types-of-network-topology/*
+### Common exam traps & quick MCQ facts
+- Central device of a star LAN = **hub (or switch)**.
+- **Bus** needs **terminators**; ring does not.
+- One node failure brings down the whole network → **ring** (single ring); backbone cable break → **bus**.
+- Most reliable = **mesh**; cheapest = **bus**; most common today = **star** (extended star).
+- Full mesh links = **n(n − 1)/2**; ports per node = **n − 1**.
+- Star needs **n** links; ring needs **n** links.
+- Token Ring = **IEEE 802.5**; Ethernet = 802.3; Wi-Fi = 802.11.
+- Tree = hierarchy of stars on a bus backbone.
+- Physical vs logical topology can differ (hub Ethernet: physical star, logical bus).
+- Bus uses CSMA/CD; ring uses token passing.
+
+### How to answer the previous questions
+- **"Whole network breaks if a node is defective"** → ring topology (single ring); if the option says "cable/backbone", bus.
+- **"Central controller of a star LAN" (Bangla)** → hub (switch).
+- **"What is topology; Bus vs Ring vs Tree vs Star"** → definition + the 4-column comparison table.
+- **"Star vs Mesh"** → the GfG star/mesh table.
+- **"Define topology and classify it" / "types of topology" / "write 4 names"** → classification tree + 8 types.
+- **"Distinguish Bus, Ring, Tree, Star; how bus works"** → table + 6-step bus working.
+- **"Topology difference + purpose of IEEE 802.11"** → table + 802.11 paragraph.
+- **"Links for n devices in bus, mesh, star" (Bangla)** → bus: 1 backbone + n drops; mesh: n(n−1)/2; star: n.
+- **"All topologies with example, diagram and activity" / "draw topologies with features"** → ASCII diagrams + each section's example and pros/cons.
+- **"Disadvantages of bus"** → GfG disadvantages list.
+- **"Define topologies with features"** → each section's description + pros.
+- **"Types and factors to choose a topology"** → list + factors.
+- **"Bus or Ring — which is better and why?" (Bangla)** → ring for heavy load/fair access; bus for small cheap networks (table).
+
+*Source (GfG): types-of-network-topology, network-topology, advantages-and-disadvantages-of-bus-topology, difference-between-ring-topology-and-bus-topology-in-computer-networks, difference-between-star-and-mesh-topology — https://www.geeksforgeeks.org/computer-networks/types-of-network-topology/ ; https://www.geeksforgeeks.org/computer-networks/advantages-and-disadvantages-of-bus-topology/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-ring-topology-and-bus-topology-in-computer-networks/ ; https://www.geeksforgeeks.org/difference-between-star-and-mesh-topology/*
 
 **Previous MCQ questions:**
 - **Whole network will break if node is defect in which network topology?** *[Bangladesh Bank Assistant Programmer 2016 compact it 245 (ET: N/A)]*
@@ -6181,29 +6541,111 @@ This is a star topology. Each PC has its own cable to the switch, so a broken ca
 
 ## Web & File Transfer Protocols (HTTP, HTTPS, FTP, Telnet, SSH) (13, 2)
 
-These are **Application-layer** protocols. Application-layer protocols are the rules used by software applications to exchange data across a network (OSI and TCP/IP).
+These are **Application-layer** protocols. Application-layer protocols are the rules used by software applications to exchange data across a network (OSI and TCP/IP). All of them in this topic run over **TCP** (except TFTP, which uses UDP).
+
+| Protocol | Full form | Port | Transport | Job |
+|---|---|---|---|---|
+| HTTP | HyperText Transfer Protocol | 80 | TCP | Web pages |
+| HTTPS | HyperText Transfer Protocol Secure | 443 | TCP | Secure web pages |
+| FTP | File Transfer Protocol | 20 (data), 21 (control) | TCP | File upload/download |
+| TFTP | Trivial File Transfer Protocol | 69 | UDP | Simple file copy, no login |
+| SFTP | SSH File Transfer Protocol | 22 | TCP | Secure file transfer over SSH |
+| FTPS | FTP over SSL/TLS | 989/990 | TCP | Secure FTP |
+| Telnet | Teletype Network | 23 | TCP | Remote login (plain text) |
+| SSH | Secure Shell | 22 | TCP | Secure remote login |
+| RDP | Remote Desktop Protocol | 3389 | TCP | Remote graphical desktop |
 
 ### HTTP – HyperText Transfer Protocol
-The backbone of the World Wide Web. It governs how **browsers (clients)** and **web servers** exchange text, images and multimedia. Port **80**, uses one TCP connection.
-- **Stateless:** each request is independent; the server keeps no memory of earlier requests. Cookies are used to remember users.
+The backbone of the World Wide Web. It governs how **browsers (clients)** and **web servers** exchange text, images and multimedia. Port **80**, runs on TCP.
+- **Stateless:** each request is independent; the server keeps no memory of earlier requests. Cookies (and sessions/tokens) are used to remember users.
 - **Text-based** messages, **client-server** model, **request–response** cycle.
-- **URL** = protocol + domain + path, e.g. `https://example.com/index.html`.
+- **URL (Uniform Resource Locator)** = protocol (scheme) + domain (host) + optional port + path + optional query, e.g. `https://example.com:443/products/index.html?id=5`.
+- Related terms: **URI** (Uniform Resource Identifier, the general name), **HTML** (HyperText Markup Language — the page language), **WWW** (World Wide Web, invented by Tim Berners-Lee, 1989–91).
+
+**HTTP request format**
+```
+GET /index.html HTTP/1.1          <- request line: method, path, version
+Host: www.example.com             <- headers
+User-Agent: Mozilla/5.0
+Accept: text/html
+                                  <- blank line
+(body - empty for GET)
+```
+**HTTP response format**
+```
+HTTP/1.1 200 OK                   <- status line
+Content-Type: text/html
+Content-Length: 1024
+                                  <- blank line
+<html> ... </html>                <- body
+```
 
 **HTTP methods:** `GET` (read data), `POST` (send data / create), `PUT` (create or fully replace), `PATCH` (partial update), `DELETE` (remove), `HEAD` (headers only), `OPTIONS` (list supported methods), `TRACE` (echo for debugging), `CONNECT` (open a tunnel, e.g. for HTTPS through a proxy).
 
-**How a page loads:** the browser sends a request (method, URL, headers, optional body). The server processes it and replies with a **status code**, headers and a body (HTML, CSS, image, JavaScript, JSON). The browser then asks for every extra resource the page needs.
+| GET | POST |
+|---|---|
+| Data in URL query string | Data in request body |
+| Visible, can be bookmarked/cached | Not shown in URL, not cached |
+| Length limited by URL size | Large data allowed |
+| Idempotent (safe to repeat) | Not idempotent |
+| For reading | For sending/creating |
 
-**Status code classes:** `1xx` informational, `2xx` success (`200 OK`), `3xx` redirection, `4xx` client error (`404 Not Found`), `5xx` server error (`500 Internal Server Error`).
+**How a page loads (step by step)**
+1. User types `http://example.com`.
+2. Browser asks **DNS** for the IP address.
+3. Browser opens a **TCP connection** to port 80 (3-way handshake) — for HTTPS, also a **TLS handshake** on 443.
+4. Browser sends the HTTP request (method, URL, headers, optional body).
+5. Server processes it and replies with a **status code**, headers and a body (HTML, CSS, image, JavaScript, JSON).
+6. Browser parses the HTML and asks for every extra resource (images, CSS, JS).
+7. Page is rendered; the connection is kept open (persistent) or closed.
 
-**Versions:** 0.9 (1991), 1.0 (1996, RFC 1945), 1.1 (1997–99, RFC 2068/2616), 2.0 (2015, RFC 7540), 3.0 (2022, over QUIC, RFC 9114).
+**Status code classes:** `1xx` informational, `2xx` success (`200 OK`, `201 Created`), `3xx` redirection (`301 Moved Permanently`, `302 Found`, `304 Not Modified`), `4xx` client error (`400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`), `5xx` server error (`500 Internal Server Error`, `502 Bad Gateway`, `503 Service Unavailable`).
+
+**Persistent vs non-persistent HTTP (GfG)**
+- **Non-persistent (HTTP/1.0 default):** a new TCP connection for **each object** → **2 RTT + transmit time per object** (1 RTT for TCP setup, 1 RTT for request/response). More CPU overhead.
+- **Persistent (HTTP/1.1 default, keep-alive):** the connection stays open for many objects. **Non-pipelined:** 2 RTT first, then 1 RTT per object. **Pipelined:** 2 RTT first, then about 1 RTT for all remaining objects.
+- **Worked example:** a page with 1 HTML file + 10 images, RTT = 10 ms, ignore transmit time.
+  - Non-persistent, no parallel: 11 objects × 2 RTT = 22 RTT = **220 ms**.
+  - Persistent, non-pipelined: 2 RTT + 10 × 1 RTT = 12 RTT = **120 ms**.
+  - Persistent, pipelined: 2 RTT + 1 RTT = 3 RTT = **30 ms**.
+
+**Versions:** 0.9 (1991), 1.0 (1996, RFC 1945), 1.1 (1997–99, RFC 2068/2616 — persistent connections, Host header), 2.0 (2015, RFC 7540 — binary framing, multiplexing, header compression, server push), 3.0 (2022, over **QUIC/UDP**, RFC 9114).
 **Advantages:** works on any OS, works with many protocols, efficient. **Disadvantages:** data is unencrypted, weak for large or many transfers, needs extra tools to keep state, no built-in security.
 
 ### HTTPS
-HTTP over **TLS/SSL**. Encrypts data, so it protects against eavesdropping and man-in-the-middle attacks. Port **443**. It gives **privacy** (encryption), **integrity** (no tampering) and **authentication** (certificate proves the site's identity). Used for banking, shopping, login pages. SSL = Secure Sockets Layer (TLS is its successor).
+**HTTPS = HyperText Transfer Protocol Secure** = HTTP over **TLS/SSL**. Encrypts data, so it protects against eavesdropping and man-in-the-middle attacks. Default port **443** (used by most web servers for secure browsing). It gives **privacy** (encryption), **integrity** (no tampering) and **authentication** (certificate proves the site's identity). Used for banking, shopping, login pages. SSL = Secure Sockets Layer (TLS = Transport Layer Security is its successor). The browser shows a **padlock** icon.
+
+**TLS handshake (simple view)**
+1. Client Hello: supported TLS versions and cipher suites.
+2. Server Hello + **digital certificate** (contains public key, signed by a Certificate Authority).
+3. Client verifies the certificate with the CA's public key.
+4. Both sides agree a **session key** (key exchange, e.g. ECDHE) — asymmetric cryptography used only here.
+5. All further HTTP data is encrypted with the fast **symmetric** session key (e.g. AES).
+
+| Point | HTTP | HTTPS |
+|---|---|---|
+| Port | 80 | 443 |
+| Security | Plain text | Encrypted (TLS/SSL) |
+| Certificate | Not needed | SSL/TLS certificate needed |
+| Layer of security | — | Between Application and Transport |
+| URL starts with | `http://` | `https://` |
+| Speed | Slightly faster | Tiny overhead (handshake) |
+| SEO / browser | "Not secure" warning | Padlock, ranked higher |
 
 ### FTP – File Transfer Protocol
-An Internet standard for **uploading and downloading files** between computers. It is both a protocol and a program. It uses **two TCP connections**: **port 21 = control** (commands) and **port 20 = data** (files). Needs a **username and password**. The site that offers files is called an **FTP site**. Command: `ftp machinename`. **Passive mode** helps through firewalls; **SFTP/FTPS** are secure versions. Data is sent in plain text in normal FTP.
-- **TFTP (Trivial FTP):** a simplified FTP for quick transfers **without authentication**, port **69**, UDP.
+An Internet standard for **uploading and downloading files** between computers. It is both a protocol and a program. It uses **two TCP connections**: **port 21 = control** (commands, login; stays open the whole session) and **port 20 = data** (files, directory lists; opened per transfer). Because control and data travel separately FTP is called **out-of-band**. Needs a **username and password**. The site that offers files is called an **FTP site** (also **FTP server / archive**). Command: `ftp machinename`. Data is sent in plain text in normal FTP.
+- **Active vs passive mode:** in **active** mode the **server** opens the data connection back to the client (from port 20) — often blocked by client firewalls/NAT. In **passive** mode the **client** opens both connections; the server tells it which port to use — works through firewalls (not from GfG for the details).
+- **Data types (GfG):** ASCII, EBCDIC, Image (binary), Local.
+- **Common commands:** `get` (download one file), `mget` (many), `put`/`mput` (upload), `ls`/`dir`, `cd`, `bye`/`quit`. Binary mode `binary`, text mode `ascii`.
+- **Anonymous FTP:** log in with username `anonymous` (email as password) — read-only public downloads.
+- **Secure versions:** **SFTP** (runs inside SSH, port 22) and **FTPS** (FTP + TLS).
+- **TFTP (Trivial FTP):** a simplified FTP for quick transfers **without authentication**, port **69**, UDP. Used to boot diskless machines and to back up router/switch configs.
+
+```mermaid
+flowchart LR
+  C["FTP client"] -->|"control: TCP 21 (USER, PASS, LIST, RETR)"| S["FTP server"]
+  S -->|"data: TCP 20 (file bytes)"| C
+```
 
 ### HTTP vs FTP
 
@@ -6212,16 +6654,22 @@ An Internet standard for **uploading and downloading files** between computers. 
 | Purpose | Transfer web pages to browsers | Upload/download files |
 | Ports | TCP 80 | TCP 20 and 21 |
 | Connections | One (data) | Two (control + data) |
-| Login | Not required | Required |
+| Control info | In-band (headers with data) | Out-of-band (separate control line) |
+| Login | Not required | Required (or anonymous) |
 | Best for | Small files | Large files |
-| State | Stateless | Keeps state |
+| State | Stateless | Keeps state (current directory, login) |
 | Encryption | No (plain text) | No (plain text) |
 
 ### Telnet
-**Telnet** = remote login and terminal emulation on port **23**. Lets you use a far-away server as if you sat in front of it (`telnet RemoteServer`). It sends everything, **including passwords, in plain text**, so it is unsafe and now replaced by SSH.
+**Telnet** (Teletype Network) = remote login and terminal emulation on port **23**. Lets you use a far-away server as if you sat in front of it (`telnet RemoteServer`). It sends everything, **including passwords, in plain text**, so it is unsafe and now replaced by SSH. Still handy to test whether a TCP port is open: `telnet mail.example.com 25`.
 
 ### SSH – Secure Shell
-Secure remote login, command execution and file transfer on port **22**. All traffic is **encrypted** (confidentiality and integrity). Uses password or **public/private key** authentication. Supports **SCP** and **SFTP**. Used for secure administration of servers and network devices.
+Secure remote login, command execution and file transfer on port **22**. All traffic is **encrypted** (confidentiality and integrity). Uses password or **public/private key** authentication. Supports **SCP** and **SFTP**, and **port forwarding (tunnelling)**. Used for secure administration of servers and network devices.
+```
+ssh admin@192.168.1.10          # log in to a remote Linux server
+ssh-keygen -t ed25519           # create a key pair
+scp report.pdf admin@host:/tmp  # copy a file securely
+```
 
 ### SSH vs Telnet
 
@@ -6233,11 +6681,26 @@ Secure remote login, command execution and file transfer on port **22**. All tra
 | File transfer | SCP, SFTP | None |
 | Status | Modern standard | Obsolete |
 
+**Remote access to a computer system** → Telnet / SSH (command line) or **RDP** (Windows graphical desktop, port 3389), VNC (5900), TeamViewer/AnyDesk (apps). For "commonly used to remotely access a computer system" pick **SSH / Remote Desktop** (Telnet if SSH is not listed).
+
 ### Other Application-layer protocols (GfG list)
 SMTP (25, 587), POP3 (110), DNS (53), DHCP (67/68), SNMP (161/162), NFS (2049, mount remote files as local), LPD (515, printer sharing), IRC (6667, chat), MIME (email attachments), NNTP (119, newsgroups), LDAP (389 / 636, directory services), NTP (123, clock sync), MQTT (1883 / 8883, IoT messaging), SIP (5060 / 5061, VoIP sessions), X Window (6000+). **Remote desktop:** RDP on 3389.
 
 ### Web caching
-A **cache** keeps copies of popular web pages closer to the user. Benefits: faster loading and less Internet traffic. Proxy servers and CDNs do this.
+**Web caching** = keeping copies of popular web objects (pages, images, scripts) **closer to the user** — in the browser, in a **proxy server (web cache)** at the ISP/office, or in a **CDN** — so repeated requests do not travel to the original server.
+
+**How a proxy web cache works (GfG)**
+1. The browser sends its HTTP GET to the proxy cache instead of the origin server.
+2. The proxy checks its local cache.
+3. **Cache hit:** it returns the stored copy at once.
+4. **Cache miss:** it may ask neighbouring caches; if none has it, it fetches from the origin server.
+5. It stores a copy and serves the client; later requests are served from the cache.
+- Freshness: the **conditional GET** (`If-Modified-Since` header) asks the server "has it changed?"; the server replies **304 Not Modified** (no body) if not, saving bandwidth. Headers like `Cache-Control: max-age` and `Expires` also control freshness.
+
+**Why we use web caching:** faster page load (lower latency), less **bandwidth use** on the institution's Internet link, **lower load** on origin web servers, better scalability, higher availability (cached copy still served if one server fails), cheaper Internet bills.
+**Limits:** stale (out-of-date) content, not suitable for private/dynamic pages, storage cost.
+
+**Worked example (cache hit ratio):** an office link carries 1000 requests/s; with a 40 % hit rate only 600 requests/s go to the Internet, so link use drops by 40 % and average delay falls.
 
 ```mermaid
 sequenceDiagram
@@ -6248,7 +6711,34 @@ sequenceDiagram
 ```
 The browser asks for a page and the server replies with a status code and the content.
 
-*Source (GfG): protocols-application-layer, what-is-http, difference-between-ftp-and-http, difference-ssh-telnet — https://www.geeksforgeeks.org/computer-networks/protocols-application-layer/*
+### Common exam traps & quick MCQ facts
+- HTTP **80**, HTTPS **443**, FTP **20 data / 21 control**, SSH/SFTP **22**, Telnet **23**, TFTP **69 (UDP)**, RDP **3389**.
+- FTP = **File Transfer Protocol**; uses **TCP**, **two** connections.
+- HTTPS = **HyperText Transfer Protocol Secure**; secure web browsing protocol.
+- URL = **Uniform Resource Locator**.
+- FTP sites are called **FTP servers / archives**.
+- HTTP is **stateless**; FTP keeps state.
+- HTTP/1.1 = persistent connections by default; HTTP/3 runs over **QUIC (UDP)**.
+- `404` = not found; `200` = OK; `500` = server error; `304` = not modified (cache).
+- Telnet sends passwords in **plain text**; SSH encrypts.
+- TFTP has **no authentication**.
+- FTP control info is **out-of-band**; HTTP is **in-band**.
+
+### How to answer the previous questions
+- **"FTP sites are often called"** → FTP servers / archives (the place storing files for download).
+- **"Default port of HTTPS" (for many web servers)** → 443.
+- **"Expansion of FTP"** → File Transfer Protocol.
+- **"HTTPS stands for"** → HyperText Transfer Protocol Secure.
+- **"Commonly used to remotely access a computer"** → SSH / Remote Desktop (Telnet in old option sets).
+- **"Port of FTP" / "ports used for FTP traffic"** → 20 and 21.
+- **"URL stands for"** → Uniform Resource Locator.
+- **"Default port of HTTP"** → 80.
+- **"FTP uses which (protocol)?"** → TCP.
+- **"Protocol for secure web browsing"** → HTTPS (SSL/TLS).
+- **"What is web caching; why use it?"** → definition + 5 working steps + benefits list.
+- **"Protocol for remote computer connection" (Bangla)** → Telnet / SSH (SSH preferred, secure).
+
+*Source (GfG): protocols-application-layer, what-is-http, difference-between-ftp-and-http, difference-ssh-telnet, http-non-persistent-persistent-connection, file-transfer-protocol-ftp-in-application-layer, web-proxy-caching-in-distributed-system — https://www.geeksforgeeks.org/computer-networks/protocols-application-layer/ ; https://www.geeksforgeeks.org/computer-networks/http-non-persistent-persistent-connection/ ; https://www.geeksforgeeks.org/computer-networks/file-transfer-protocol-ftp-in-application-layer/ ; https://www.geeksforgeeks.org/system-design/web-proxy-caching-in-distributed-system/*
 
 **Previous MCQ questions:**
 - **FTP site are often called ________** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 199 (ET: IBA)]*
@@ -6272,17 +6762,31 @@ The browser asks for a page and the server replies with a status code and the co
 ## NAT & PAT (0, 15)
 
 ### What is NAT?
-**NAT (Network Address Translation)** lets many devices in a **private network** reach the Internet using **one (or a few) public IP address(es)**. It is done by a router or firewall at the network border, and it translates **local (private) IPs into global (public) IPs** and back.
+**NAT (Network Address Translation)** lets many devices in a **private network** reach the Internet using **one (or a few) public IP address(es)**. It is done by a router or firewall at the network border, and it translates **local (private) IPs into global (public) IPs** and back. In short, NAT **maps internal networks to the public Internet**, and the link between a public IP and a private IP is called **NAT**.
+**Analogy:** an office with one public phone number and a receptionist. Staff have internal extensions (private IPs). Outgoing calls show the office number (public IP); the receptionist (NAT router) remembers who called whom and connects the reply to the right extension.
 
-### Why is it needed?
-IPv4 has only 2³² (about 4.3 billion) addresses, not enough for all devices. NAT lets many devices **share** public addresses, so it slows the exhaustion of the IPv4 pool. It also **hides the internal network** and gives some privacy and security.
+### Why do we need NAT?
+- IPv4 has only 2³² (about **4.3 billion**) addresses, not enough for all devices. NAT lets many devices **share** public addresses, so it slows the exhaustion of the IPv4 pool.
+- Private addresses (RFC 1918) are free to use inside any organisation but **cannot be routed on the Internet** — NAT is the bridge.
+- It **hides the internal network** and gives some privacy and security (outsiders cannot start connections to inside hosts unless a mapping exists).
+- Lets an organisation **change ISP** without renumbering all internal hosts.
+
+### Private IP address list (RFC 1918)
+
+| Class | Private range | CIDR | Number of addresses |
+|---|---|---|---|
+| A | 10.0.0.0 – 10.255.255.255 | 10.0.0.0/8 | 16,777,216 |
+| B | 172.16.0.0 – 172.31.255.255 | 172.16.0.0/12 | 1,048,576 |
+| C | 192.168.0.0 – 192.168.255.255 | 192.168.0.0/16 | 65,536 |
+
+Also special (not RFC 1918): 127.0.0.0/8 loopback, 169.254.0.0/16 APIPA (link-local), 100.64.0.0/10 carrier-grade NAT shared space.
 
 ### How NAT works
 1. A private device sends a packet to the Internet. It reaches the NAT router.
 2. The router **replaces the private source IP with its public IP** (and assigns a unique port) and records the mapping in the **NAT table**.
 3. The Internet server replies to the public IP and port.
 4. The router looks in the NAT table, **replaces the public IP and port with the original private IP**, and forwards the packet to the right device.
-The private IPs stay hidden from the Internet.
+The private IPs stay hidden from the Internet. The router must also **recompute the IP and TCP/UDP checksums** because the addresses changed.
 
 **Translation table example (public IP `203.0.113.5`)**
 
@@ -6292,41 +6796,39 @@ The private IPs stay hidden from the Internet.
 | 192.168.1.11 : port 443 | 203.0.113.5 : 5002 |
 | 192.168.1.12 : port 443 | 203.0.113.5 : 5003 |
 
+### Translation process of a NAT box (worked example)
+PC `192.168.1.10` opens a web page on server `93.184.216.34:80`. Router public IP = `203.0.113.5`.
+
+| Step | Where | Source | Destination |
+|---|---|---|---|
+| 1 Outgoing, inside | LAN | 192.168.1.10 : 51000 | 93.184.216.34 : 80 |
+| 2 NAT rewrites source | Router | **203.0.113.5 : 62001** | 93.184.216.34 : 80 |
+| 3 Reply from server | Internet | 93.184.216.34 : 80 | 203.0.113.5 : 62001 |
+| 4 NAT rewrites destination | Router | 93.184.216.34 : 80 | **192.168.1.10 : 51000** |
+
+NAT table entry created at step 2: `192.168.1.10:51000 ↔ 203.0.113.5:62001 ↔ 93.184.216.34:80 (TCP)`. The entry times out when the session ends.
+
 ### NAT terminology
-- **Inside addresses** belong to your internal network (translated by NAT). **Outside addresses** belong to external networks. *Inside local* = private address of an inside host. *Inside global* = its public address. *Outside global* = public address of the outside host.
+- **Inside addresses** belong to your internal network (translated by NAT). **Outside addresses** belong to external networks (not controlled by you).
+- **Inside local** = private address of an inside host (192.168.1.10).
+- **Inside global** = the public address that represents that inside host (203.0.113.5).
+- **Outside global** = real public address of the outside host (93.184.216.34).
+- **Outside local** = address of the outside host as seen from inside (usually same as outside global).
 - Private ranges usually translated: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`.
 
-### Types of NAT
-1. **Static NAT:** **one-to-one** fixed mapping of a private IP to a public IP. Simple and predictable; good for servers that must be reachable from outside (web hosting). But it needs one public IP per device.
-2. **Dynamic NAT:** private IPs are mapped to public IPs taken from a **pool**, temporarily, when needed. If the pool is empty, **new requests are denied**. Good when the number of users is predictable.
-3. **PAT (Port Address Translation) / NAT Overload:** **many private IPs share one public IP**, told apart by **port numbers**. The most common and the cheapest; supports thousands of users on one address.
-
-### PAT in three steps
-1. **Port assignment:** each new session gets a unique source port chosen from a pool; private IP + port identify the session.
-2. **Translation table:** the router records private IP:port ↔ public IP:port.
-3. **Dynamic port allocation:** ports are picked from the pool to avoid conflicts.
-PAT benefits: efficient use of one IP, added security (ports are hard to predict), cost saving, simple management.
-
-### NAT vs PAT
-
-| Point | NAT | PAT |
-|---|---|---|
-| Meaning | Translate private IP → public IP | Translate using IP **and port** |
-| Relationship | Broad category | A special kind of NAT |
-| Types | Static, dynamic, overload | Static and overloaded |
-| Public IPs used | One per host (static) or a pool | One for many hosts |
-
-### Advantages
-Saves public IPv4 addresses, lets many devices share one IP, hides internal addresses and topology (privacy), rejects unsolicited incoming packets, reduces routing table size.
-### Disadvantages
-Breaks end-to-end connectivity, trouble for VoIP, gaming and peer-to-peer apps, processing overhead on the router, harder tracing, and packets are dropped when the pool is used up.
-
-### IPv6 and NAT
-IPv6 has so many addresses that NAT is **not needed**.
-
-### Related exam facts
-- The connection between a public IP and a private IP is called **NAT**.
-- NAT works at the Network layer on a router/firewall; PAT also uses Transport-layer port numbers.
+### Topology diagram
+```
+   Private network (inside)                      Public Internet (outside)
+ +------------------+
+ | PC1 192.168.1.10 |---+
+ +------------------+   |   +-----------------------+
+ +------------------+   +---| NAT router            |      +-------------------+
+ | PC2 192.168.1.11 |-------| in: 192.168.1.1       |------| Web server        |
+ +------------------+   +---| out: 203.0.113.5      |      | 93.184.216.34     |
+ +------------------+   |   | NAT table             |      +-------------------+
+ | PC3 192.168.1.12 |---+   +-----------------------+
+ +------------------+
+```
 
 ```mermaid
 flowchart LR
@@ -6336,7 +6838,99 @@ flowchart LR
 ```
 Two PCs with private IPs go out through one router and share the router's single public IP. Port numbers keep their traffic separate.
 
-*Source (GfG): network-address-translation-nat, types-of-network-address-translation-nat, difference-between-network-address-translation-nat-and-port-address-translation-pat, advanced-nat-techniques-port-address-translation — https://www.geeksforgeeks.org/computer-networks/network-address-translation-nat/*
+### Types of NAT
+1. **Static NAT:** **one-to-one** fixed (permanent) mapping of a private IP to a public IP. Simple and predictable; good for servers that must be reachable from outside (web hosting, mail server). But it needs one public IP per device — not cost-effective for big networks.
+2. **Dynamic NAT:** private IPs are mapped to public IPs taken from a **pool**, temporarily, when needed. Mapping is freed when the session ends. If the pool is empty, **new requests are denied**. Good when the number of users is predictable. Needs several public IPs.
+3. **PAT (Port Address Translation) / NAT Overload / IP masquerading:** **many private IPs share one public IP**, told apart by **port numbers**. The most common and the cheapest; supports thousands of users on one address (about 65,000 sessions per public IP per protocol in theory).
+
+| Type | Mapping | Public IPs needed | Typical use |
+|---|---|---|---|
+| Static NAT | 1 private : 1 public (fixed) | One per host | Servers reachable from Internet |
+| Dynamic NAT | Many private : pool (temporary) | A pool | Medium offices |
+| PAT / overload | Many private : 1 public (+ ports) | One | Homes, offices, ISPs |
+
+**Other NAT techniques (GfG):** static mapping, IP masquerading, translation-table mapping, PAT, **round-robin mapping** (spreads incoming connections on one public IP over several inside servers — a simple load balancing), **port forwarding** (fixed public port → inside server, e.g. TCP 80 → 192.168.1.20:80). **Port number masking:** when two inside hosts use the same source port to the same server, PAT changes the port as well so each session stays unique.
+
+### What is PAT and how does it work?
+**PAT** translates **both the IP address and the port number**, so many inside hosts share one public IP.
+1. **Port assignment:** each new session gets a unique source port chosen from a pool; private IP + port identify the session.
+2. **Translation table:** the router records private IP:port ↔ public IP:port.
+3. **Dynamic port allocation:** ports are picked from the pool to avoid conflicts (if two PCs both use source port 51000, one is changed to e.g. 62002).
+4. Returning packets are matched by **destination port** and sent to the right inside host.
+PAT benefits: efficient use of one IP, added security (ports are hard to predict), cost saving, simple management.
+
+**Cisco-style example (not from GfG):**
+```
+interface g0/0
+ ip nat inside                ! LAN side
+interface g0/1
+ ip nat outside               ! Internet side
+access-list 1 permit 192.168.1.0 0.0.0.255
+ip nat inside source list 1 interface g0/1 overload   ! PAT
+ip nat inside source static 192.168.1.20 203.0.113.6  ! static NAT for a server
+show ip nat translations      ! view the NAT table
+```
+
+### NAT vs PAT
+
+| Point | NAT | PAT |
+|---|---|---|
+| Meaning | Translate private IP → public IP | Translate using IP **and port** |
+| Relationship | Broad category | A special kind of NAT |
+| Types | Static, dynamic, overload | Static and overloaded |
+| Public IPs used | One per host (static) or a pool | One for many hosts |
+| Layer info used | Network (IP) | Network + Transport (port) |
+
+### Advantages
+Saves public IPv4 addresses, lets many devices share one IP, hides internal addresses and topology (privacy), rejects unsolicited incoming packets, reduces routing table size, easy ISP change, flexible internal addressing.
+### Disadvantages
+Breaks end-to-end connectivity, trouble for VoIP (SIP), gaming, IPsec and peer-to-peer apps (needs NAT traversal / ALG / STUN), processing overhead on the router (rewriting and checksums), harder tracing and logging of who did what, and packets are dropped when the pool is used up.
+
+### IPv6 and NAT; IPv4 vs IPv6
+IPv6 has so many addresses (2^128) that NAT is **not needed** — every device can have a global address, restoring end-to-end connectivity.
+
+| Point (GfG) | IPv4 | IPv6 |
+|---|---|---|
+| Address size | 32 bits (~4.3 billion) | 128 bits (~3.4 × 10^38) |
+| Notation | Dotted decimal `192.168.0.1` | Hex with colons `2001:db8::1` |
+| Header | Variable 20–60 bytes | Fixed 40 bytes |
+| Checksum in header | Yes | No |
+| IPsec | Optional | Built in (mandatory support) |
+| Configuration | Manual, DHCP | SLAAC, DHCPv6, manual |
+| NAT | Widely used | Not needed |
+| Fragmentation | Sender and routers | Sender only |
+| Broadcast | Yes | No — multicast and anycast instead |
+| ARP | ARP | Neighbor Discovery (ICMPv6) |
+
+### Related exam facts
+- The connection between a public IP and a private IP is called **NAT**.
+- NAT works at the Network layer on a router/firewall; PAT also uses Transport-layer port numbers.
+- NAT is defined in **RFC 1631 / RFC 3022**.
+
+### Common exam traps & quick MCQ facts
+- NAT = **Network Address Translation**; PAT = **Port Address Translation**.
+- PAT = NAT **overload** = IP masquerading.
+- Static NAT = one-to-one; dynamic = pool; PAT = many-to-one.
+- Private ranges: **10/8, 172.16/12, 192.168/16**.
+- Inside local = private IP of an inside host; inside global = its public IP.
+- Dynamic NAT pool empty → new connections **denied**.
+- NAT breaks **end-to-end** connectivity; IPv6 makes NAT unnecessary.
+- PAT can handle about **65,535** sessions per public IP (port space).
+- Servers that must be reachable from outside need **static NAT / port forwarding**.
+- NAT changes addresses so checksums must be recalculated.
+
+### How to answer the previous questions
+- **"NAT maps internal networks to the public Internet" / "Public IP to private IP connection is called" / "NAT stands for"** → Network Address Translation.
+- **"What is NAT? Explain with topology diagram" / "NAT with figure" (Bangla)** → definition + 4 steps + ASCII topology + table.
+- **"Explain NAT; IPv4 vs IPv6"** → NAT section + the IPv4/IPv6 table.
+- **"What is NAT; list private IP addresses"** → definition + RFC 1918 table.
+- **"Briefly explain NAT" / "NAT in computer networking"** → definition, why, how, types.
+- **"What is NAT; advantages"** → definition + advantages list.
+- **"Why do we need NAT; advantages; topology diagram"** → need list + advantages + diagram.
+- **"What is PAT; how does it work?"** → PAT section (4 steps + port masking).
+- **"Show translation process of a NAT box"** → the 4-row worked-example table.
+
+*Source (GfG): network-address-translation-nat, types-of-network-address-translation-nat, difference-between-network-address-translation-nat-and-port-address-translation-pat, advanced-nat-techniques-port-address-translation, differences-between-ipv4-and-ipv6 — https://www.geeksforgeeks.org/computer-networks/network-address-translation-nat/ ; https://www.geeksforgeeks.org/computer-networks/differences-between-ipv4-and-ipv6/*
 
 **Previous Written questions:**
 - **Network Address Translation (NAT) maps internal networks to the public internet.**
