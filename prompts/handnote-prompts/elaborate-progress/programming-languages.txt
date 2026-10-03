@@ -1,1 +1,5 @@
 # programming-languages — 15 topics. One line per finished topic: done <topic#> <heading>
+done 1 .NET Framework & Visual Basic (7, 6)
+done 2 Python Language & Syntax (10, 0)
+done 3 Mobile & Android Development (7, 0)
+done 4 Programming Language Basics (Control Structures & Syntax) (0, 1)

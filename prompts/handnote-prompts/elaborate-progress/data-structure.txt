@@ -1,1 +1,9 @@
 # data-structure — 18 topics. One line per finished topic: done <topic#> <heading>
+done 1 Tree Data Structures (General Tree, Binary Tree) (18, 27)
+done 2 Stack (LIFO, Expression Conversion, Stack vs Queue) (21, 22)
+done 3 Linked List (Singly, Doubly, Circular, vs Array) (14, 15)
+done 4 Data Structure Fundamentals (Linear vs Non-linear, Classification) (20, 6) | NOTE: classification-of-data-structure page 404
+done 5 Binary Search Tree (BST) (6, 9)
+done 6 Priority Queue & Heap (Min-Heap, Max-Heap) (5, 8)
+done 7 Queue (FIFO, Circular Queue, Deque, Priority Queue) (7, 6)
+done 8 Hashing & Hash Tables (Collision Resolution) (2, 7)

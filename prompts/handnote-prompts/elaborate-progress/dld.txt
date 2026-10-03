@@ -4,3 +4,4 @@ done 2 Logic Gates (AND, OR, NOT, NAND, NOR, XOR, XNOR) & Universal Gates (15, 3
 done 3 Combinational Circuits (Half/Full Adder, Multiplexer, Decoder, Encoder) (2, 23)
 done 4 Sequential Circuits (Latches, Flip-Flops, Counters) (6, 18)
 done 5 Boolean Algebra, Laws & De Morgan's Theorem (4, 19)
+done 6 Karnaugh Map (K-Map) Simplification (0, 21)

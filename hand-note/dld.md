@@ -1431,49 +1431,183 @@ So f = Σm(3, 4, 5, 6, 8, 9, 10, 12, 13, 14).
 
 ## Karnaugh Map (K-Map) Simplification (0, 21)
 
-### What is a K-Map?
-- A **Karnaugh Map (K-Map)** is a grid-based, visual way to simplify a Boolean expression, **without** doing long algebraic steps — it works by grouping adjacent 1s (for SOP) or 0s (for POS) in a truth table laid out as a grid.
+### What is a K-Map? (simple idea first)
+- Think of a K-Map as a **truth table redrawn as a grid** so that neighbouring cells differ by only **one variable**. When two neighbours are both 1, that one variable can be thrown away. Doing this visually replaces long Boolean-algebra steps.
+- Technical name: **Karnaugh Map (K-Map)**, a graphical method to minimize a Boolean function in **SOP** (group 1s) or **POS** (group 0s) form.
 
 ```mermaid
 flowchart TD
-    A[Write minterms as 1s in the grid] --> B[Group adjacent 1s in sizes 1,2,4,8...]
-    B --> C[Each group -> one simplified product term]
-    C --> D[OR all terms together = final SOP]
+    A["Write minterms as 1s in the grid"] --> B["Group adjacent 1s in sizes 1, 2, 4, 8, 16"]
+    B --> C["Each group gives one simplified product term"]
+    C --> D["OR all terms together = final SOP"]
 ```
 
-### Steps to solve with a K-Map
-1. Pick the correct K-map size for the number of variables (2, 3, 4 variables → 4, 8, 16 cells).
-2. Mark a **1** in every cell that is a given minterm (for **SOP**) — or a **0** for every maxterm (for **POS**).
-3. Group **adjacent** 1s into rectangles whose size is a **power of 2** (1, 2, 4, 8, 16 cells) — bigger groups give simpler terms.
-4. Each group becomes one product term (keep only the variables that stay **constant** across the whole group; drop the ones that change).
-5. **OR** all the group terms together for the final simplified **SOP** expression (or **AND** them for POS).
+### Grid sizes
+| Variables | Cells | Layout | Row/column order |
+|---|---|---|---|
+| 2 (A,B) | 4 | 2 x 2 | 0, 1 |
+| 3 (A,B,C) | 8 | 2 x 4 | A in rows (0,1); BC in columns **00, 01, 11, 10** |
+| 4 (A,B,C,D) | 16 | 4 x 4 | AB rows and CD columns, both in **00, 01, 11, 10** |
+| 5 | 32 | two 4 x 4 maps | rarely asked |
 
-### Adjacency rule
-- Cells are "adjacent" if their labels differ by exactly **one bit** — this is why K-map rows/columns are ordered `00, 01, 11, 10` (Gray code order), **not** `00, 01, 10, 11`, so that every side-by-side pair really does differ by one bit, including wrap-around from the first to the last column/row.
+- The order `00, 01, 11, 10` is **Gray code**. It makes every neighbour differ by exactly one bit, including the wrap-around.
 
-### Worked example (SOP, 3 variables)
-`F(A,B,C) = Σ(1, 3, 6, 7)`:
-- Group {1,3}: gives term **A'C**.
-- Group {6,7}: gives term **AB**.
-- Final: **F = A'C + AB**.
+#### 4-variable cell numbers (minterm index = ABCD in binary)
+```
+          CD=00  CD=01  CD=11  CD=10
+AB=00  :    0      1      3      2
+AB=01  :    4      5      7      6
+AB=11  :   12     13     15     14
+AB=10  :    8      9     11     10
+```
+- Memorise this grid. Almost every K-map question is solved by placing numbers in it.
 
-### Worked example (SOP, 4 variables)
-`F(A,B,C,D) = Σ(0,1,2,3,12,13,14,15)`:
-- Group {0,1,2,3}: gives **A'B'**.
-- Group {12,13,14,15}: gives **AB**.
-- Final: **F = AB + A'B'**.
+### Steps to solve (SOP)
+1. Choose the grid size from the number of variables.
+2. Write 1 in each given minterm cell (0 elsewhere). If the function is given as an expression, first expand it to minterms (or mark the cells directly: `AB` in a 4-variable map = all cells with A=1,B=1, i.e. 12, 13, 14, 15).
+3. Make groups of 1s. Group size must be a **power of 2** (1, 2, 4, 8, 16). Rectangles or squares only, **no diagonals**.
+4. Make groups as **large** as possible, and use **as few groups** as possible. Every 1 must be covered. A 1 may be used in more than one group (overlap is allowed).
+5. For each group, keep the variables that **do not change** inside the group. Variable constant at 1 is written plain (A); constant at 0 is written complemented (A').
+6. OR all group terms.
+
+### The rules in a table
+| Rule | Detail |
+|---|---|
+| Group sizes | 1, 2, 4, 8, 16 only. Never 3, 5, 6. |
+| Shape | Rectangle/square. Diagonal is illegal. |
+| Wrap-around | Left edge touches right edge; top edge touches bottom edge; the four corners form one group of 4. |
+| Size of group vs term | A group of 2^k cells removes **k** variables. In 4 variables: 1 cell = 4 literals, 2 cells = 3, 4 cells = 2, 8 cells = 1, 16 cells = constant 1. |
+| Overlap | Allowed, and often needed to make bigger groups. |
+| Fewest groups | Do not add a group if all its 1s are already covered (that is a **redundant** group). |
+
+### Prime implicant terms (exam favourite)
+| Term | Meaning |
+|---|---|
+| **Implicant** | Any valid group of 1s. |
+| **Prime implicant (PI)** | A group that cannot be made bigger. |
+| **Essential prime implicant (EPI)** | A PI that covers at least one 1 that **no other PI** covers. It **must** be in the answer. |
+| **Redundant PI** | All its 1s are already covered by EPIs. Leave it out. |
+| **Selective PI** | Non-essential PI that you may choose to cover the remaining 1s. |
+- Method: find all EPIs first, then cover the left-over 1s with the fewest extra PIs.
+- GfG example: F = Sigma(1,5,6,7,11,12,13,15) has 5 PIs, 4 are essential and 1 is redundant. F = Sigma(0,1,5,8,12,13) has 6 PIs, none essential (all selective).
+
+### Worked example 1 (3 variables)
+`F(A,B,C) = Sigma(1, 3, 6, 7)`
+```
+        BC=00  01  11  10
+A=0   :   0    1   1   0      (m1, m3)
+A=1   :   0    0   1   1      (m7, m6)
+```
+- Group {1,3}: A=0, C=1 constant, B changes, so the term is **A'C**.
+- Group {6,7}: A=1, B=1 constant, C changes, so the term is **AB**.
+- **F = A'C + AB**. (Group {3,7} = BC is a valid prime implicant but redundant.)
+
+### Worked example 2 (4 variables, big groups)
+`F(A,B,C,D) = Sigma(0,1,2,3,12,13,14,15)`
+- Group {0,1,2,3} = whole top row: A=0,B=0 constant, term **A'B'**.
+- Group {12,13,14,15} = third row: A=1,B=1, term **AB**.
+- **F = AB + A'B'** (this is XNOR of A and B).
+
+### Worked example 3 (typical 11-minterm exam question)
+`F(A,B,C,D) = Sigma m(0,3,5,7,8,10,11,12,13,14,15)` (asked in Bangladesh Bank SO IT and SO IT 2026)
+```
+          CD=00  01  11  10
+AB=00  :    1    0   1   0
+AB=01  :    0    1   1   0
+AB=11  :    1    1   1   1
+AB=10  :    1    0   1   1
+```
+- Quad {3,7,11,15} (column CD=11): **CD**.
+- Quad {5,7,13,15} (the middle square, B=1, D=1): **BD**.
+- Quad {8,10,12,14} (rows AB=11 and AB=10, columns CD=00 and CD=10 joined by wrap-around; A=1, D=0 constant): **AD'**.
+- Cell 0 is still uncovered. Pair {0,8} (B=0,C=0,D=0): **B'C'D'**.
+- **F = CD + BD + AD' + B'C'D'** (checked with a minimizer program).
+
+### Worked example 4 (6 minterms, 4 variables)
+`F = Sigma(2, 8, 9, 11, 13, 15)`
+- {9,11,13,15} (A=1, D=1): **AD**.
+- {8,9} (A=1,B=0,C=0): **AB'C'**.
+- m2 alone (0010): **A'B'CD'**.
+- **F = AD + AB'C' + A'B'CD'**.
+
+### Worked example 5 (corners + wrap-around)
+`F = Sigma(0,1,2,5,7,8,9,10,13,15)`
+- Four corners {0,2,8,10}: **B'D'**.
+- {1,5,9,13} (CD=01 column): **C'D**.
+- {5,7,13,15}: **BD**.
+- **F = B'D' + C'D + BD**. (Group {0,1,8,9} = B'C' is valid but redundant.)
+
+### Expression given instead of minterms
+Example (BPSC 2022): `F = ACD + AB + D' + ACD'`
+- AB covers 12,13,14,15. D' covers all cells with D=0: 0,2,4,6,8,10,12,14. ACD covers 11,15. ACD' covers 10,14.
+- Minterms: 0,2,4,6,8,10,11,12,13,14,15.
+- Groups: D' (8 cells), AC {10,11,14,15}, AB {12,13,14,15}.
+- **F = D' + AC + AB**. Circuit: two AND gates (AC, AB), a NOT gate on D, and a 3-input OR gate.
+- Variant (BPSC 2019): `ACD + AB + D' + AC'D`. Minterms are 0,2,4,6,8,9,10,11,12,13,14,15, so every cell with A=1 plus every cell with D=0 is covered: **F = A + D'**. Always expand before assuming the expression is already minimal.
+
+### POS (group the 0s)
+- Mark 0 for each maxterm. Group the 0s. For each group: a variable constant at 0 is written plain; constant at 1 is written complemented; the variables in a group are **ORed**; finally **AND** all the sums.
+- GfG: `F(A,B,C) = Pi(0,3,6,7)` gives **(A'+B')(B'+C')(A+B+C)**.
+- GfG 4-variable: `Pi(3,5,7,8,10,11,12,13)` gives (C+D'+B')(C'+D'+A)(A'+C+D)(A'+B+C').
+- Quick trick: group the 0s to get F' as an SOP, then complement it with De Morgan's theorem.
 
 ### Don't-care conditions
-- A "don't care" (marked `X`) is a minterm that **never actually occurs** in practice, so it can be treated as **either 0 or 1** — whichever helps form a **bigger group** and hence a simpler final expression.
+- A **don't care** (X or d) is an input combination that never happens (for example BCD codes 10 to 15). We may treat it as 0 or 1, **whichever gives bigger groups**.
+- Steps: plot 1s, 0s and Xs; include an X in a group only if it makes the group bigger; Xs that remain uncovered are fine.
+- GfG example 1: `f = Sigma m(1,5,6,11,12,13,14) + d(4)` gives **f = BC' + BD' + A'C'D + AB'CD**.
+- GfG example 2: `F = Sigma m(0..5) + d(10..15)` gives **F = (A'+C)(B'+C')** in POS form.
+- Applications: code converters (BCD to Excess-3), FPGA/VLSI design, control systems.
+
+### Is my answer minimal?
+- Minimal SOP = fewest product terms first, then fewest literals. Every doubling of a group saves one literal.
+- Two different groupings can both be minimal (ties). Any one of them is accepted.
+
+### K-Map vs Boolean algebra vs Quine-McCluskey
+| Aspect | K-Map | Boolean algebra | Quine-McCluskey |
+|---|---|---|---|
+| Method | Visual grouping | Laws and identities | Tabular, algorithmic |
+| Best for | 2-4 variables | Small, symbolic | 5+ variables, computer program |
+| Error risk | Wrong grouping | Missed law | Low, but long |
+| Handles don't cares | Yes | Awkward | Yes |
 
 ### Advantages and disadvantages
 | Advantages | Disadvantages |
 |---|---|
-| Fewer gates → simpler, cheaper circuits | Only practical for **2 to 4 variables** |
-| Visual grouping avoids algebra mistakes | Gets hard to read/manage with 5+ variables |
-| Faster than long Boolean-algebra simplification by hand | Larger problems need the Quine-McCluskey tabulation method instead (see Group B) |
+| Fewer gates, cheaper circuits | Practical only for up to 4 (5) variables |
+| Visual, fewer algebra mistakes | Grouping errors are easy to make |
+| Faster than algebra by hand | Not suitable for computer automation |
+| Works for SOP and POS | 5+ variables need Quine-McCluskey |
 
-*Source (GfG): Introduction of K-Map (Karnaugh Map) — https://www.geeksforgeeks.org/digital-logic/introduction-of-k-map-karnaugh-map/*
+### Common exam traps & quick MCQ facts
+- The K-map was introduced by **Maurice Karnaugh** (1953), improving Veitch's diagram.
+- 2, 3, 4 variables give 4, 8, 16 cells.
+- Row/column order is Gray code: 00, 01, 11, 10 (never 00, 01, 10, 11).
+- Groups: powers of 2 only; diagonal groups are not allowed.
+- Wrap-around is allowed; four corners make one group of 4.
+- A group of 2^k cells eliminates k variables.
+- SOP means group 1s; POS means group 0s.
+- Don't care can act as 0 or 1.
+- All cells = 1 gives F = 1; all cells = 0 gives F = 0.
+- An EPI covers a 1 that no other PI covers; it must always be used.
+- Adjacent cells differ in exactly one variable.
+- Two groups may overlap; a group completely inside others is redundant.
+
+### How to answer the previous questions
+- **"Simplify F(A,B,C,D) = Sigma(...) using K-map"** (BPDB, BICIC, BR-Powergen, JOCL, Bangladesh Bank, SO IT): draw the 4x4 grid with the cell numbers above, place the 1s, circle the largest groups, write the terms. Answers: Sigma(2,8,9,11,13,15) = AD + AB'C' + A'B'CD'; Sigma(0,1,2,5,7,8,9,10,13,15) = B'D' + C'D + BD; Sigma(1,3,5,9,11,12,13,14) = C'D + B'D + ABD'; Sigma(0,3,5,7,8,10,11,12,13,14,15) = CD + BD + AD' + B'C'D'.
+- **Expression given in letters** (JGTDSL, Janata, NWPGCL, DESCO, NTRCA): convert each product term to minterms, then plot.
+  - A'B'C' + AB'C' + A'B'C + A'BC + ABC = Sigma(0,4,1,3,7), giving **B'C' + A'C + BC**.
+  - A'B'C' + A'B + ABC' + AC = Sigma(0,2,3,6,5,7), giving **B + A'C' + AC**.
+  - a'bc'd' + a'b'c'd + a'bc'd + abc'd' = Sigma(4,1,5,12), giving **BC'D' + A'C'D** (writing a,b,c,d as A,B,C,D).
+  - A'B'C' + ABC + AB'C' = Sigma(0,7,4), giving **B'C' + ABC** (no larger group exists for 7).
+- **3-variable, 6 terms** (BPSC Ministry of Food): A'B'C' + A'B'C + A'BC + A'BC' + ABC' + ABC = Sigma(0,1,3,2,6,7), giving **A' + B**.
+- **BPSC Assistant Programmer / Assistant DBA** (ACD + AB + D' + ...): see the expression example above; draw the AND, NOT and OR gates.
+- **"Simplify and draw logic circuit"**: after the expression, draw one AND gate per product term and a final OR gate (or a NAND-NAND version).
+- **Comparator A > B** (BPSC Sub-Assistant Engineer): inputs A1A0 and B1B0. Write the 16-row truth table with F = 1 where A > B, then plot the K-map. Minimal SOP: **F = A1B1' + A1A0B0' + A0B1'B0'**.
+- **"What is a minterm? Simplify"** (NTRCA): a minterm is a product term in which every variable appears once (plain or complemented); it equals 1 for exactly one input row. Then expand and group.
+- **"Simplification using K-map?", "Draw the K-map for the equation"**: explain the steps, draw the grid for the given function, group and write the answer.
+- **Image-based questions** (`Simplify the following K-map`): read the 1s from the grid, number the cells, then group as above.
+
+*Source (GfG): Introduction of K-Map (Karnaugh Map) — https://www.geeksforgeeks.org/digital-logic/introduction-of-k-map-karnaugh-map/ ; Don't Care (X) Conditions in K-Maps — https://www.geeksforgeeks.org/digital-logic/dont-care-x-conditions-in-k-maps/ ; Various Implicants in K-Map — https://www.geeksforgeeks.org/various-implicants-in-k-map/*
 
 **Previous Written questions:**
 - **Simplify the following boolean expression using 4 variable K-map: F(A,B,C,D) = ∑ m(0,3,5,7,8,10,11,12,13,14,15). Draw the K-map grid, clearly show your groupings (loops), and write the final simplified Sum-of-Products (SOP) expression.** [SO IT 25-07-2026]

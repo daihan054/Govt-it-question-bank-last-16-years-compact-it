@@ -29,6 +29,28 @@ Source: `all-previous-year-answer/written-answers/programming-languages.md` and 
 
 The **.NET Framework** is Microsoft's platform for building and running applications on Windows: a **runtime** that executes code, plus a huge **class library** of ready-made functionality. Its defining feature is **language independence** — C#, VB.NET and F# all compile down to the same intermediate language, so a class written in one .NET language can be used from another.
 
+*Analogy:* .NET is like a big factory with one common assembly line (the CLR) and one big toolbox (the class library). Workers speaking different languages (C#, VB.NET, F#) all hand the line the same standard parts (CIL).
+
+### Quick facts
+
+- Version 1.0 debuted in **2002**.
+- Supports over **60** languages, 11 developed by Microsoft (as per GfG).
+- Used for form-based (desktop) apps, web applications and web services.
+- Evolved from **OLE** (Object Linking and Embedding) to **COM** (Component Object Model) to **.NET**.
+- Main tool: **Visual Studio**.
+
+### Languages on .NET
+
+| Language | Note |
+|---|---|
+| C# | Modern, object-oriented |
+| VB.NET | Beginner-friendly, Basic-like syntax |
+| F# | Functional-first |
+| C++ (managed) | Managed-code extension of C++ |
+| J# | For Java developers (old) |
+| IronPython, IronRuby | Python and Ruby on .NET |
+| JScript.NET and others | Also supported |
+
 ### The main components
 
 ```
@@ -57,6 +79,21 @@ CAS   Code Access Security             : restricts what code may do,
                                    based on where it came from
 ```
 
+### Inside the CLR (what the CLR contains)
+
+| Part | Job |
+|---|---|
+| Class loader | Loads modules only when needed (saves start-up time and memory) |
+| Type checker | Enforces type safety using CTS and CLS |
+| Exception manager | Handles exceptions whatever language threw them |
+| Security engine | Permissions at code, folder and machine level |
+| Debug engine | Debugging managed code |
+| JIT compiler | MSIL to machine code, results cached |
+| Code manager | Manages managed code |
+| Garbage collector | Frees memory that is no longer used |
+| Thread support | Parallel execution via `System.Threading` |
+| COM marshaller | Interoperability with COM components |
+
 ### The layered architecture
 
 ```
@@ -72,7 +109,15 @@ CAS   Code Access Security             : restricts what code may do,
 +------------------------------------------------+
 ```
 - **Managed code** runs under the CLR, which handles its memory, types and security automatically; **unmanaged code** (like plain C/C++) manages its own memory.
-- The CLR is to .NET roughly what the **JVM** is to Java — but the JVM was built to run *one* language on many platforms, while the CLR was built to run *many* languages on one platform (though `.NET Core`/modern `.NET` made it cross-platform too).
+- The CLR is to .NET roughly what the **JVM** is to Java — but the JVM was built to run *one* language on many platforms, while the CLR was built to run *many* languages on one platform (though `.NET Core`/modern `.NET` and the open-source **Mono** made it cross-platform too).
+
+### How a .NET program runs (step by step)
+
+1. You write source code in C# / VB.NET.
+2. The language compiler produces **CIL (MSIL)** plus metadata, packed in an **assembly** (.exe/.dll).
+3. At run time the CLR loads the assembly.
+4. The **JIT** compiles each method to native code the first time it is called.
+5. The CLR runs it and manages memory, security and exceptions.
 
 ### Garbage collection — a closer look
 
@@ -91,6 +136,7 @@ Phases : MARK (find everything still reachable) -> SWEEP (treat the rest
          as free) -> COMPACT (slide survivors together into one block)
 ```
 - Unmanaged resources (files, sockets, DB connections) are **not** cleaned up by the GC — they still need `Dispose()`/`using`.
+- For the written question "GC in .NET 4 vs earlier": .NET 4 introduced **background (concurrent) garbage collection** for Gen 2, so the app pauses less; older versions used a blocking collection that paused all threads longer. (not from GfG)
 
 ### Practical VB.NET/C# points often asked
 
@@ -103,14 +149,50 @@ Regasm               : registers a .NET assembly's metadata so COM
 Constructor rule       : must have NO return type at all — `public int
                        BankAccount()` is a plain method, not a constructor
 ```
+- "The reference library of Visual Basic books" in the old MSDN sense is the **MSDN Library** (not from GfG).
+
+### Advantages and disadvantages
+
+| Advantages | Disadvantages |
+|---|---|
+| Multi-language support with shared libraries | Some features optimised mainly for Windows |
+| Cross-platform via .NET Core and Mono | Large storage and resource needs |
+| Rich tools and libraries speed up development | Some tools need paid licences |
+| Built-in security (CAS, type safety) | Not ideal for low-level / high-performance work |
+| Automatic memory management | Learning curve for beginners |
 
 ```mermaid
 flowchart TD
-    S["C# / VB.NET source"] -->|compiler| C["CIL + metadata (an Assembly)"]
-    C -->|CLR loads, JIT compiles| N[Native machine code]
-    N -->|managed by| G[Garbage Collector]
+    S["C# or VB.NET source"] -->|"compiler"| C["CIL + metadata (an Assembly)"]
+    C -->|"CLR loads, JIT compiles"| N["Native machine code"]
+    N -->|"managed by"| G["Garbage Collector"]
 ```
 Whatever .NET language the source is written in, it all converges on the same intermediate CIL code, which the CLR then turns into native code and manages for the rest of the program's life.
+
+### Common exam traps & quick MCQ facts
+
+- CLR = **Common Language Runtime** = execution engine / virtual machine of .NET.
+- CTS (types) vs CLS (rules subset) — CLS is a **subset** of CTS.
+- BCL is part of FCL.
+- Compiled output is **CIL/MSIL**, not machine code; JIT converts to native code.
+- Assembly = deployment unit with CIL, metadata, manifest.
+- `.NET` is language-independent; supports C#, VB.NET, F# and more.
+- `ShowDialog()` = modal; `Show()` = modeless.
+- A constructor has no return type and the class's name.
+- `Regasm` registers assemblies for COM.
+- GC generations: Gen 0, 1, 2 plus LOH (85,000 bytes).
+- First released in 2002; developed by Microsoft.
+
+### How to answer the previous questions
+
+- **"What is .NET framework? List its components"** — one-line definition, then CLR, CTS, CLS, BCL/FCL, CIL, assemblies, JIT, CAS (use the component box).
+- **"What is CLR?"** — the runtime/virtual machine that executes managed code and provides memory management, security, exceptions, threads; list its parts.
+- **"Microsoft .NET is ___ / .NET can be used in ___"** — a software framework; used for desktop, web, mobile, cloud apps and services.
+- **"What is garbage collection? .NET 4 vs earlier"** — automatic memory reclaim using generations and mark-sweep-compact; .NET 4 added background GC.
+- **Variable declared inside a method** — local variable.
+- **Display form as modal** — `ShowDialog()`.
+- **Tool to register assembly for COM** — `Regasm`.
+- **BankAccount constructor error** — constructor must not have a return type (`int` is wrong).
 
 *Source (GfG): Introduction to .NET Framework, Architecture of Common Language Runtime (CLR) — https://www.geeksforgeeks.org/c-sharp/introduction-to-net-framework/, https://www.geeksforgeeks.org/c-sharp/architecture-of-common-language-runtime-clr/*
 
@@ -133,7 +215,7 @@ Whatever .NET language the source is written in, it all converges on the same in
 
 ## Python Language & Syntax (10, 0)
 
-**Python** is a high-level, general-purpose language known for being easy to read and write, with syntax that uses **indentation** instead of curly braces to mark blocks of code.
+**Python** is a high-level, general-purpose language known for being easy to read and write, with syntax that uses **indentation** instead of curly braces to mark blocks of code. It is used for web development, data analysis, automation and machine learning.
 
 ### Key language characteristics
 
@@ -152,6 +234,26 @@ Indentation-based      : blocks are marked by CONSISTENT indentation, not
 Starting the interpreter from the command line:  python   (or python3)
 ```
 
+### First program, comments, variables
+
+```python
+print("Hello Geeks, Welcome to Python Basics")   # print() shows output
+# single-line comment
+""" multi-line comment or docstring """
+
+a = 45          # int
+b = 1456.8      # float
+c = "Geek"      # str
+```
+Variable-name rules: start with a letter or underscore, contain only letters/digits/underscores, and are not Python keywords. The same variable can later hold a different type (dynamic typing).
+
+### Input and output
+
+```python
+val = input("Enter your value: ")        # input() ALWAYS returns a string
+age = int(input("Enter your age: "))     # convert with int() / float()
+```
+
 ### Core built-in data types
 
 ```
@@ -166,19 +268,61 @@ bool                          : True / False
 - `{}` in Python builds a **dict** (or a set), not a code block — `A = {'one':1, 'two':2}` is valid, but `if(A>5) {print(...)}` is *not* Python syntax at all.
 - A **class** is a user-defined construct, not one of Python's built-in "core" data types.
 
+| Type | Ordered? | Mutable? | Duplicates? | Example |
+|---|---|---|---|---|
+| list | Yes | Yes | Yes | `[1, 2, 2]` |
+| tuple | Yes | No | Yes | `(1, 2, 2)` |
+| set | No | Yes | No | `{1, 2}` |
+| dict | Insertion-ordered (3.7+) | Yes | Keys unique | `{1: 'a'}` |
+| str | Yes | No | Yes | `'abc'` |
+
+- A single-element tuple needs a trailing comma: `(1,)`.
+- Strings support indexing: `s[1]`, and negative indexing `s[-1]` (last character).
+- Falsy values: `0`, empty string/list, `None`, `False`.
+
 ### Operators and gotchas often tested
 
 ```
 //   : FLOOR division — 9 // 2 = 4  (rounds DOWN to an integer)
 /    : normal (true) division — 9 / 2 = 4.5
+%    : remainder — 9 % 4 = 1
 **   : exponentiation, and it is RIGHT-ASSOCIATIVE:
           2**3**2  means  2**(3**2) = 2**9 = 512
           (2**3)**2  is different: 8**2 = 64
 ```
+Worked example (the 2019 question): `2**(3**2)` = 2**9 = **512**; `(2**3)**2` = 8**2 = **64**; `2**3**2` = **512** (right-to-left).
+
 ```python
 lst = [1, 2, 3, 4, 5]
 lst[3] = lst[1]        # lst[1] is 2, so lst[3] becomes 2
+print(lst)             # [1, 2, 3, 2, 5]   (indexes start at 0)
 ```
+
+Other operator groups: comparison (`== != > < >= <=`), logical (`and or not`), bitwise (`& | ^ ~ << >>`), assignment (`= += -= *= /= %=`).
+`a, b = 9, 4` gives `a+b = 13`, `a%b = 1`, `a**b = 6561`.
+
+### Conditions, loops and functions
+
+```python
+i = 20
+if i < 15:
+    print("smaller")
+elif i == 20:
+    print("i is 20")
+else:
+    print("other")
+
+for i in range(0, 10, 2):    # 0 2 4 6 8
+    print(i)
+
+count = 0
+while count < 3:
+    count += 1
+
+def even_odd(x):
+    print("even" if x % 2 == 0 else "odd")
+```
+The colon `:` and the indentation after it are mandatory.
 
 ### Conversion functions
 
@@ -194,10 +338,38 @@ str(x)        : convert to string
 
 ```mermaid
 flowchart LR
-    S["Python source (.py)"] --> B[Compiled to bytecode]
+    S["Python source (.py)"] --> B["Compiled to bytecode"]
     B --> I["Interpreted by the Python Virtual Machine (CPython)"]
 ```
 Python's "interpreted" reputation is a bit of a simplification — under the hood, CPython compiles source to bytecode first, and only *that* bytecode is interpreted line by line.
+
+### Common exam traps & quick MCQ facts
+
+- Start Python from the command prompt: `python` (or `python3`).
+- Python raises **IndentationError** for wrong indentation (tabs/spaces mix).
+- `9 // 2` = 4; `9 / 2` = 4.5. In Python 3 `print 9//2` must be written `print(9//2)`.
+- `**` is right-associative.
+- `float("3.14")` converts a string to float.
+- List = mutable; tuple = immutable.
+- `{}` creates a dict, not a block.
+- Python is dynamically typed and interpreted (bytecode via CPython).
+- "Not a core data type" — class (user-defined), also functions/modules are not data types.
+- `input()` returns a string.
+- DRY = Don't Repeat Yourself -> reusable code.
+- Indexing starts at 0; negative index counts from the end.
+
+### How to answer the previous questions
+
+- **Command to start Python** — `python`.
+- **"What is the output of the following code?"** — trace line by line; remember `//` floors, `**` is right-associative, list indexes start at 0, and print format.
+- **Which language causes IndentationError?** — Python.
+- **Valid use of `{}`** — the one creating a dict/set, e.g. `A = {'one':1,'two':2}`.
+- **`List[3] = List[1]`** — List[3] becomes 2 (the value at index 1).
+- **DRY makes code** — reusable (less repetitive).
+- **String to float** — `float()`.
+- **`print 9//2`** — 4 (floor division).
+- **Not a core data type** — class (user-defined).
+- **`2**(3**2)`, `(2**3)**2`, `2**3**2`** — 512, 64, 512.
 
 *Source (GfG): Learn Python Basics, Python Data Types — https://www.geeksforgeeks.org/python/python-basics/, https://www.geeksforgeeks.org/python/python-data-types/*
 
@@ -228,6 +400,48 @@ App development   : traditionally JAVA; since Google I/O 2019, Android
 App package format : .apk (Android Package) — the installer format for
                     Android apps only, not compatible with iOS
 ```
+Google announced Kotlin as an official Android language in 2017 (Kotlin was publicly released in 2016 by JetBrains). Languages that help you learn Android programming: **Java** and **Kotlin** (also C/C++ via NDK for native parts).
+
+### Android architecture: five layers (top to bottom)
+
+| Layer | What it holds |
+|---|---|
+| 1. Applications | Pre-installed apps (home, contacts, camera, gallery) and Play Store apps |
+| 2. Application Framework | Activity Manager, Notification Manager, Package Manager, Window Manager, Content Providers, View System |
+| 3. Android Runtime | Core libraries + Dalvik VM (register-based); Android 5.0+ uses **ART** (ahead-of-time compilation) |
+| 4. Platform Libraries | Media, Surface Manager, OpenGL/SGL (graphics), SQLite (database), WebKit (browser), SSL (security) |
+| 5. Linux Kernel | Device drivers (display, camera, Bluetooth, audio), security, memory/process management, networking |
+
+```mermaid
+flowchart TD
+    A["Applications"] --> F["Application Framework"]
+    F --> R["Android Runtime (ART) + Core libraries"]
+    F --> P["Platform Libraries"]
+    R --> K["Linux Kernel"]
+    P --> K
+```
+Every Android app ultimately sits on top of the same Linux kernel foundation, however different its own Java/Kotlin code might look.
+
+### Architecture patterns for apps
+
+- **MVC** — Model (data), View (UI), Controller (mediator).
+- **MVP** — Model, View, Presenter; interface contracts, one-to-one View-Presenter.
+- **MVVM** — ViewModel has no View reference; many-to-one.
+
+### Kotlin vs Java (Android)
+
+| Point | Java | Kotlin |
+|---|---|---|
+| Semicolons | Required | Not required |
+| Verbosity | More verbose | More concise |
+| Null safety | Nullable by default (NullPointerException risk) | Non-null by default; `?` marks nullable |
+| Data classes | Manual constructors/getters/setters | `data class` keyword |
+| Static members | `static` keyword | Companion objects |
+| Type conversion | Some automatic (Int to Long) | Explicit |
+| Smart cast | Manual cast | Automatic after `is` check |
+| Jetpack Compose | Not supported | Fully supported |
+| Creator | Sun / Oracle | JetBrains (open source) |
+
 ```
 Why Kotlin is favoured over Java now:
     Less boilerplate code for the same result
@@ -242,7 +456,9 @@ Why Kotlin is favoured over Java now:
 Built by   : Apple (exclusively — no other manufacturer's hardware runs it)
 Base         : a Unix-like OS, based on Darwin (BSD)
 Languages     : historically Objective-C; modern iOS apps are built in Swift
+Package format : .ipa
 ```
+The Bangla MCQ asks which company markets iOS: **Apple**.
 
 ### Android version naming — a common trivia trap
 
@@ -255,7 +471,17 @@ Example:  Android 8.0 "Oreo"  had the internal codename "Oatmeal Cookie"
           Android 11  =  API level 30 (not 24, 25 or 31 — those belong
           to other versions).
 ```
-- These exact version-number/codename/API-level facts change with every new Android release and are easy to get wrong — always double check the *current* version when a specific number is asked.
+- These exact version-number/codename/API-level facts change with every new Android release and are easy to get wrong — always double check the *current* version when a specific number is asked. (verify for versions other than 8.0 and 11)
+
+| Android version | API level (as commonly listed) |
+|---|---|
+| 7.0 Nougat | 24 |
+| 8.0 Oreo | 26 |
+| 9 Pie | 28 |
+| 10 | 29 |
+| 11 | 30 |
+| 12 | 31 |
+(not from GfG; verify)
 
 | Point | Android | iOS |
 |---|---|---|
@@ -263,15 +489,29 @@ Example:  Android 8.0 "Oreo"  had the internal codename "Oatmeal Cookie"
 | Primary language(s) | Java / Kotlin | Objective-C / Swift |
 | Package format | .apk | .ipa |
 | Openness | Open-source, many manufacturers | Closed, Apple hardware only |
+| Maker | Google (Open Handset Alliance) | Apple |
 
-```mermaid
-flowchart TD
-    K[Linux Kernel] --> HAL[Hardware Abstraction Layer]
-    HAL --> RT[Android Runtime - ART]
-    RT --> FW[Application Framework]
-    FW --> App["Apps (Java/Kotlin)"]
-```
-Every Android app ultimately sits on top of the same Linux kernel foundation, however different its own Java/Kotlin code might look.
+### Common exam traps & quick MCQ facts
+
+- Android OS is built on the **Linux kernel**; system code mostly C/C++ and Java.
+- Android apps: **Java** or **Kotlin** (Kotlin-first since 2019).
+- `.apk` = Android Package; iOS uses `.ipa`.
+- iOS is made by **Apple** (Bangla: অ্যাপল).
+- Android 8.0 internal codename = Oatmeal Cookie; API level 26. Android 11 = API 30.
+- Android 5.0+ uses **ART**, earlier versions used **Dalvik**.
+- Kotlin is fully interoperable with Java.
+- Android Studio is the official IDE (standard fact, not from GfG).
+- iOS languages: Objective-C, Swift.
+
+### How to answer the previous questions
+
+- **API level of Android 11** — 30.
+- **Internal codename of Android 8.0** — Oatmeal Cookie (Oreo is the public name).
+- **Which company markets iOS?** — Apple.
+- **Language used to build Android OS** — Java (with C/C++ under the Linux kernel); if the choice list has Java, choose Java.
+- **Language to learn Android programming** — Java (or Kotlin).
+- **Which program helps you learn Android programming?** — Android Studio / Java/Kotlin, depending on options.
+- **Phones compatible with .apk** — Android phones.
 
 *Source (GfG): Android Architecture, Kotlin vs Java - Which One Should I Choose For Android Development — https://www.geeksforgeeks.org/android/android-architecture/, https://www.geeksforgeeks.org/blogs/kotlin-vs-java/*
 
@@ -298,6 +538,22 @@ Selection    : a CONDITION decides which branch of code runs
 Iteration     : a block of code REPEATS while/until a condition holds
                   for, while, do-while
 ```
+Control structures decide the **flow** of the program (which statement runs next).
+
+### Selection types
+
+| Type | Pattern | C/C++/Java |
+|---|---|---|
+| Single alternative | `If (cond) then [Module A]` | `if` |
+| Double alternative | `If cond A else B` | `if-else` |
+| Multiple alternatives | `If A ... else if B ... else if N` | `if-else-if` ladder (also `switch`) |
+
+### Iteration types
+
+| Type | Pattern | Notes |
+|---|---|---|
+| Repeat-For | `Repeat for i = A to N by I` | Count known in advance |
+| Repeat-While | `Repeat while condition` | Condition must change inside the body or the loop never ends |
 
 ### Conditional logic — the leap year rule as an example
 
@@ -315,6 +571,41 @@ if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)) {
 ```
 - This is a good example of why **operator precedence and grouping** matter: without the parentheses grouping `year % 4 == 0 && year % 100 != 0` together, the logic would evaluate in the wrong order and give wrong answers for some years (e.g. 1900, which is divisible by 4 and by 100 but not by 400, and is correctly *not* a leap year).
 
+**Full C program (answer to the written question):**
+```c
+#include <stdio.h>
+int main() {
+    int year;
+    printf("Enter a year: ");
+    scanf("%d", &year);
+    if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0))
+        printf("%d is a Leap Year.\n", year);
+    else
+        printf("%d is NOT a Leap Year.\n", year);
+    return 0;
+}
+```
+**Java version:**
+```java
+import java.util.Scanner;
+public class Leap {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int year = sc.nextInt();
+        boolean leap = (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0);
+        System.out.println(year + (leap ? " is a Leap Year." : " is NOT a Leap Year."));
+    }
+}
+```
+**Test table:**
+
+| Year | %400 | %4 | %100 | Result |
+|---|---|---|---|---|
+| 2000 | 0 | 0 | 0 | Leap (divisible by 400) |
+| 1900 | 300 | 0 | 0 | Not leap |
+| 2024 | 24 | 0 | 24 | Leap |
+| 2023 | 23 | 3 | 23 | Not leap |
+
 ### The three loop types compared
 
 ```
@@ -329,6 +620,18 @@ do-while  : checks the condition AFTER each pass — always runs AT LEAST ONCE
 | while | Before each pass | 0 |
 | do-while | After each pass | 1 |
 
+### Python loops
+
+```python
+for i in [1, 2, 3]:          # iterates over a sequence
+    print(i)
+cnt = 0
+while cnt < 5:
+    print(cnt)               # 0 1 2 3 4
+    cnt += 1
+```
+Python has no `do-while`.
+
 ### Break, continue and pass — controlling a loop from inside
 
 ```
@@ -338,15 +641,39 @@ continue   : skips the REST of the current iteration only, then continues
 pass        : (Python-specific) does NOTHING — a placeholder where syntax
             requires a statement but no action is needed yet
 ```
+```python
+for i in range(10):
+    if i == 5: break
+    print(i)             # 0 1 2 3 4
+for i in range(10):
+    if i % 2 == 0: continue
+    print(i)             # 1 3 5 7 9
+```
 
 ```mermaid
 flowchart TD
-    Start --> Cond{Condition?}
-    Cond -->|true| Body[Run loop body]
+    Start["Start"] --> Cond{"Condition?"}
+    Cond -->|"true"| Body["Run loop body"]
     Body --> Cond
-    Cond -->|false| End[Exit loop]
+    Cond -->|"false"| End["Exit loop"]
 ```
 Every loop, in every language, is really just this same shape: check a condition, run the body if it holds, and check again — the syntax differs, but the logic never does.
+
+### Common exam traps & quick MCQ facts
+
+- Three control structures: sequence, selection, iteration.
+- `do-while` runs at least once; `while`/`for` may run zero times.
+- Leap year: divisible by 400, or by 4 but not by 100.
+- `break` exits the loop; `continue` skips to next iteration; `pass` does nothing (Python).
+- `%` is the remainder operator; `==` compares, `=` assigns.
+- In C, loop condition errors like `=` instead of `==` are classic bugs.
+- An infinite loop happens when the condition never becomes false.
+- `else if` ladder stops at the first true condition.
+
+### How to answer the previous questions
+
+- **Write a C/Java program for leap year** — use the formula and program above; show the if-else, and mention 1900 and 2000 as test cases.
+- Related possible questions: define control structures (sequence/selection/iteration), compare loops, explain break/continue.
 
 *Source (GfG): Control Structures in Programming Languages, Loops and Control Statements in Python — https://www.geeksforgeeks.org/dsa/control-structures-in-programming-languages/, https://www.geeksforgeeks.org/python/loops-and-control-statements-continue-break-and-pass-in-python/*
 

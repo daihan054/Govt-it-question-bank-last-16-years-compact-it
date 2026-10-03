@@ -6,3 +6,4 @@ done 4 Deadlock & Resource Allocation (6, 25)
 done 5 Virtual Memory & Page Replacement (Thrashing) (10, 17) | NOTE: thrashing-in-operating-system URL 404, used techniques-to-handle-thrashing search summary
 done 6 Process Management & Process States (11, 14)
 done 7 Memory Management & Paging (3, 17)
+done 8 Concurrency, Threads & Multithreading (0, 12)

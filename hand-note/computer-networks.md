@@ -7861,42 +7861,66 @@ The router cuts the big packet into pieces that fit the next link. The destinati
 
 ## Satellite Communication (2, 4)
 
-### What is it?
-A satellite orbits the Earth and **relays radio signals between ground stations**. It can cover a huge area, including places where cables are hard to lay.
-**Working:** ground station → **uplink** (higher frequency) → satellite **transponder** (receives, amplifies, changes frequency) → **downlink** (lower frequency) → another ground station. Frequencies are in the gigahertz range.
+### What is satellite communication?
+A satellite orbits the Earth and **relays radio signals between ground (earth) stations**. It can cover a huge area, including places where cables are hard to lay (oceans, mountains, deserts). A satellite network is a set of nodes (satellites, earth stations, user terminals, phones). Like a cellular network, it divides the Earth into cells.
+- **Working:** ground station → **uplink** (higher frequency) → satellite **transponder** (receives, amplifies, shifts the frequency) → **downlink** (lower frequency) → another ground station. Frequencies are in the gigahertz (microwave) range.
+- **Why uplink is higher:** earth stations have more power than satellites (which run on solar power), and the higher frequency copes with attenuation; up and down frequencies must differ to avoid interference.
+- **Footprint:** the area on Earth that a satellite's antenna beam covers.
+- **Orbit:** the path of the satellite: equatorial, inclined or polar.
+- Analogy: a very tall radio tower in the sky that every ground station can "see".
 
 ### Orbit types (GfG)
 
 | Orbit | Altitude | Orbital period | Notes |
 |---|---|---|---|
-| **LEO** (Low Earth Orbit) | 500–1,200 km | 95–120 minutes | Speed 20,000–25,000 km/h; short delay; gives global coverage with many satellites. Sub-types: little LEOs (< 1 GHz), big LEOs (1–3 GHz), broadband LEOs |
-| **MEO** (Medium Earth Orbit) | about 2,000–35,786 km (GfG page: 5,000–12,000 km) | 6–8 hours | **GPS** (about 24 satellites near 18,000 km) for navigation, positioning and timing |
-| **GEO** (Geostationary) | ~35,786 km (about 36,000 km) | 24 hours | Looks **fixed** in the sky; huge coverage; **at least 3 satellites cover the Earth**; used for TV/radio broadcast; long delay (~250 ms one way) |
+| **LEO** (Low Earth Orbit) | 500–1,200 km | 95–120 minutes | Speed 20,000–25,000 km/h; short delay; needs many satellites for global coverage. Sub-types: little LEOs (< 1 GHz, low-rate messaging), big LEOs (1–3 GHz, voice: Iridium, Globalstar), broadband LEOs (Teledesic) |
+| **MEO** (Medium Earth Orbit) | GfG: 5,000–12,000 km (between the Van Allen belts) | 6–8 hours | **GPS** (24 satellites; 4 visible from any point) for navigation, positioning and timing |
+| **GEO** (Geostationary) | ~35,786 km (about 36,000 km) | 24 hours | Looks **fixed** in the sky above the equator; huge coverage; **at least 3 equidistant satellites cover the Earth**; used for TV/radio broadcast; long delay |
+
+- (Not from GfG) Real GPS altitude is about 20,200 km; textbooks often say MEO up to 20,000 km. Use the figure your book gives.
+- **GEO delay:** one-way ground → satellite → ground ≈ 2 × 36,000 km / 300,000 km/s ≈ **0.24–0.27 s**. A question and its answer therefore take about half a second.
+- **GPS principle:** **trilateration** – if you know your distance from three points you know where you are (a 4th satellite fixes the receiver clock).
 
 ### Satellite systems
-- **Iridium:** 66 satellites in 6 orbits at 750 km; handheld phones; satellites talk to each other (inter-satellite links).
-- **Globalstar:** 48 satellites in 6 polar orbits at about 1,400 km; relays through ground stations.
-- **Teledesic:** planned 288 satellites at 1,350 km as "Internet in the sky"; suspended in 2002 for financial reasons.
+- **Iridium:** started by Motorola in 1990, service in 1998; **66 satellites in 6 orbits (11 per orbit)** at 750 km; handheld phones; satellites relay calls to each other (inter-satellite links).
+- **Globalstar:** **48 satellites in 6 polar orbits** (8 per orbit) at about 1,400 km; relays through satellites **and** ground stations (no direct satellite-to-satellite relay).
+- **Teledesic:** started 1990 by Craig McCaw and Bill Gates; planned **288 satellites in 12 LEO orbits at 1,350 km** as "Internet in the sky" (broadband, fibre-like); suspended on 1 October 2002 after the commercial failure of Iridium and Globalstar.
 
-### Network elements
-**ISL** (inter-satellite link), **UML** (user mobile link: phone ↔ satellite), **GWL** (gateway link: satellite ↔ Earth station).
+### Network elements of a LEO constellation
+**ISL** (inter-satellite link), **UML** (user mobile link: phone ↔ satellite), **GWL** (gateway link: satellite ↔ Earth station). Each satellite works like a switch.
 
 ### Active vs passive satellites
-- **Active:** has a transponder and power; receives, amplifies and re-sends the signal. All modern satellites.
-- **Passive:** only **reflects** the signal like a mirror (early Echo balloon).
+
+| Point | Active | Passive |
+|---|---|---|
+| Action | Receives, **amplifies** and re-sends the signal | Only **reflects** the signal like a mirror |
+| Power | Has power source and transponder | No power |
+| Example | All modern communication satellites | Early Echo balloon |
+| Signal quality | Strong | Weak |
 
 ### Frequency bands
-C band (4/6 GHz), Ku band (12/14 GHz), Ka band (20/30 GHz). The 1–30 GHz range is the **microwave** range. Higher bands give more bandwidth but suffer more **rain fade**.
+
+| Band | Uplink / downlink (approx.) | Note |
+|---|---|---|
+| L band | 1–2 GHz | Mobile, GPS |
+| C band | 6 / 4 GHz | Less rain fade, big dishes |
+| Ku band | 14 / 12 GHz | TV, VSAT |
+| Ka band | 30 / 20 GHz | Broadband; more rain fade |
+
+The **1–30 GHz** range is called the **microwave** range (also called SHF/microwave). Higher bands give more bandwidth but suffer more **rain fade**.
 
 ### VSAT
-**Very Small Aperture Terminal:** a small satellite dish for two-way data at banks, ATMs and remote offices.
+**VSAT = Very Small Aperture Terminal:** a small satellite dish (about 0.75–3 m) used for two-way data, voice and Internet at banks, ATMs, petrol stations and remote offices, usually linked to a central **hub** station in a star network.
 
 ### Advantages and disadvantages
-Advantages: wide coverage, reaches remote areas, fast to deploy for broadcast. Disadvantages: high delay (especially GEO), high cost, weather effects, needs a clear line to the sky.
+- **Advantages:** wide coverage, reaches remote areas, easy broadcast to many receivers at once, quick to deploy, independent of ground infrastructure.
+- **Disadvantages:** high **propagation delay** (especially GEO), high launch cost, weather effects (rain fade), needs a clear line to the sky, signals can be intercepted (needs encryption), limited lifespan (about 10–15 years), poor for real-time use at GEO.
+
+### How does a mobile phone work with satellites? How many satellites cover the Earth?
+Most mobile phones talk to **cell towers** (base stations), not to satellites; the towers connect to the core network by fibre or microwave. Only special **satellite phones** (Iridium, Globalstar) talk to satellites directly. **Three GEO satellites** placed 120° apart can cover almost the whole Earth (except the poles); LEO systems need dozens (66 for Iridium).
 
 ### Fibre vs satellite for submarine links
-Fibre has far more bandwidth, less delay and lower cost per bit, so undersea fibre cables carry most international traffic.
-**How does a mobile phone work with satellites?** Most mobile networks use towers; only special satellite phones talk to satellites directly.
+Undersea fibre has far more bandwidth, much less delay and lower cost per bit, so most international traffic uses submarine fibre. Satellites remain useful for remote areas, ships, aircraft and broadcast.
 
 ```mermaid
 flowchart LR
@@ -7905,7 +7929,26 @@ flowchart LR
 ```
 The ground station sends up on one frequency. The satellite changes the frequency and sends it back down to another station.
 
-*Source (GfG): global-mobile-satellite-system — https://www.geeksforgeeks.org/computer-networks/global-mobile-satellite-system/*
+### Common exam traps & quick MCQ facts
+- **GEO:** about 36,000 km, 24 h, fixed position, 3 satellites for global coverage.
+- **LEO:** 500–1,200 km, least delay, many satellites. **MEO:** GPS.
+- **Uplink > downlink** frequency.
+- **VSAT** = Very Small Aperture Terminal.
+- **1–30 GHz** = microwave range.
+- Iridium = 66 satellites, 750 km; Globalstar = 48 satellites, 1,400 km; Teledesic = 288 satellites, 1,350 km.
+- Active satellite amplifies; passive only reflects.
+- GPS uses trilateration; 24 satellites.
+- Satellite delay is the main disadvantage; GEO ≈ 250 ms one way.
+
+### How to answer the previous questions
+- **"VSAT বলতে কী বুঝায়?"** → Very Small Aperture Terminal: a small satellite dish terminal for two-way data/voice communication.
+- **"1 GHz to 30 GHz is called?"** → Microwave range.
+- **"Active vs passive satellites"** → use the table above.
+- **"Different types of earth orbital satellite"** → LEO, MEO, GEO table with altitude, period and uses.
+- **"A disadvantage of satellite communication" (Bangla question)** → high propagation delay / high cost / weather effects (any one, with one line of explanation).
+- **"How does mobile work? How many satellites to cover Earth?"** → mobile uses towers; three GEO satellites cover the Earth.
+
+*Source (GfG): global-mobile-satellite-system — https://www.geeksforgeeks.org/computer-networks/global-mobile-satellite-system/. VSAT detail, band table, delay calculation and real GPS altitude are standard textbook facts (not from GfG).*
 
 **Previous MCQ questions:**
 - **VSAT বলতে বুঝায়?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*
@@ -7920,23 +7963,31 @@ The ground station sends up on one frequency. The satellite changes the frequenc
 ## Client-Server, Peer-to-Peer & RPC (5, 0)
 
 ### Client-server model
-A network architecture where **clients send requests** for resources or services and **servers process them and reply**.
-- **Client:** a device or program that asks (Chrome, Firefox, Gmail, Outlook). The client program **starts the conversation, sends requests and shows the results**.
-- **Server:** a system that stores resources, manages data and answers requests (Apache, Nginx, mail server, database server). It **listens continuously** and can serve many clients at once.
+A network architecture where **clients send requests** for resources or services and **servers process them and reply**. Analogy: a restaurant – customers (clients) order, the kitchen (server) cooks and serves many customers at once.
+- **Client:** a device or program that asks (Chrome, Firefox, Gmail, Outlook). The client program **starts the conversation, sends requests and shows the results**; it does not wait for others to call it.
+- **Server:** a system that stores resources, manages data and answers requests (Apache, Nginx, mail server, database server). It **listens continuously** (passive open) and can serve many clients at once.
 - Flow: Client → Request → Server → Processing → Response → Client.
 - **Centralised management** gives better security and consistency.
-- Uses: web browsing, email, online banking, social media, cloud storage, database applications.
+- Uses: web browsing, email, online banking, social media, cloud storage, database applications, APIs.
+
+**What happens when you open a web page:** (1) you type a URL; (2) DNS converts the name to an IP address; (3) the browser sends an HTTP/HTTPS request; (4) the server replies with HTML, CSS, JavaScript, images; (5) the browser renders the page.
+
+**Socket steps (GfG C++ example, port 8080):**
+- Server: create socket → bind → listen → accept → receive → send.
+- Client: create socket → connect → send → receive.
 
 **Tiers**
 - **2-tier:** client talks directly to the server (server does processing and storage). Good for small apps; hard to scale.
-- **3-tier:** presentation layer (client UI), application layer (business logic), data layer (database). The client never touches the database directly, which is more secure and scalable.
+- **3-tier:** presentation layer (client UI), application layer (business logic), data layer (database). The client never touches the database directly, which is more secure and scalable. Widely used in web and enterprise systems.
+- **n-tier:** more layers (cache, load balancer, API gateway).
 
-**Advantages:** central data management, better security, many users at once, consistent data, easy maintenance (updates on the server). **Limitations:** server is a single point of failure, bottlenecks under heavy load, high infrastructure cost, needs a network, scaling needs load balancing, replication and backup.
-**Cluster:** a group of servers acting as one; a client-server cluster uses a **load balancer** to share requests.
+**Advantages:** central data management, access control and authentication, many users at once, consistent data, easy maintenance (updates on the server). **Limitations:** server is a single point of failure, bottlenecks under heavy load, high infrastructure cost, needs a network, scaling needs load balancing, replication and backup.
+**Cluster:** a group of servers acting as one; a client-server cluster uses a **load balancer** to share requests among servers (the usual approach in the cluster question).
+**Thin vs fat client:** thin client does little work (browser); fat client does much processing locally.
 
 ### Peer-to-peer (P2P)
-No central server. **Every node is both client and server** and shares resources directly. Examples: BitTorrent, and **Skype** (early Skype used a P2P architecture for conversations).
-- Advantages: cheaper, more capacity as nodes join, no single point of failure. Disadvantages: hard to secure and manage, prone to denial-of-service, less stable as it grows.
+No central server. **Every node is both client and server** and shares resources directly. Examples: BitTorrent, file sharing, blockchain, and **Skype** (early Skype used a P2P architecture for conversations).
+- Advantages: cheaper, more capacity as nodes join, no single point of failure. Disadvantages: hard to secure and manage, prone to denial-of-service and malware spread, less stable as it grows, no central backup.
 
 ### Client-server vs peer-to-peer (GfG)
 
@@ -7948,20 +7999,22 @@ No central server. **Every node is both client and server** and shares resources
 | Service | Server answers requests | All nodes request and respond |
 | Cost | Higher | Lower |
 | Stability | More stable | Less stable as it grows |
-| Best size | Small and large networks | Under 10 computers |
+| Security | Easier to control | Harder |
+| Best size | Small and large networks | Small (under about 10 computers) |
+| Example | Web, email, bank | BitTorrent, Skype (early) |
 
 ### RPC – Remote Procedure Call
-A protocol that lets a program **run a function on another computer as if it were local**.
+A protocol that lets a program **run a function on another computer as if it were local**. It hides the network details.
 1. The client calls a **local stub** function (looks like a normal call).
 2. The client stub **marshals** (packs) the arguments into bytes.
 3. The request goes over the network (TCP/UDP).
 4. The server stub **unmarshals** (unpacks) the arguments.
 5. The real procedure runs on the server.
 6. The result returns through the same steps in reverse.
-RPC gives the client **a stub for each remote procedure** (a separate one for each procedure).
-**Types:** synchronous (client waits), asynchronous, one-way (fire and forget), callback, batch.
-**Advantages:** simple to use, modular, reusable, hides network complexity. **Drawbacks:** error handling and timeouts, latency, marshalling overhead, security needs.
-Sockets and Winsock are programming interfaces for network software.
+- RPC gives the client **a stub for each remote procedure** (a separate one for each procedure).
+- **Types:** synchronous (client waits), asynchronous, one-way (fire and forget), callback, batch.
+- **Advantages:** simple to use, modular, reusable, hides network complexity. **Drawbacks:** error handling and timeouts, latency, marshalling overhead, security needs, harder to debug.
+- Related: sockets and Winsock are programming interfaces for network software; modern relatives are REST APIs, gRPC and Java RMI.
 
 ```mermaid
 flowchart LR
@@ -7972,7 +8025,38 @@ flowchart LR
 ```
 Many clients send requests to one server. The server answers each one and may use a database behind the scenes.
 
-*Source (GfG): client-server-model, difference-between-client-server-and-peer-to-peer-network, what-is-rpc-mechanism-in-distributed-system — https://www.geeksforgeeks.org/client-server-model/*
+```mermaid
+sequenceDiagram
+  participant CA as "Client program"
+  participant CS as "Client stub"
+  participant SS as "Server stub"
+  participant SP as "Server procedure"
+  CA->>CS: call add 2 and 3
+  CS->>SS: marshalled request over network
+  SS->>SP: unmarshal and run add
+  SP-->>SS: result 5
+  SS-->>CS: marshalled reply
+  CS-->>CA: return 5
+```
+
+### Common exam traps & quick MCQ facts
+- Client **initiates** requests; server **waits** and answers.
+- Examples of client-server: web browser + web server, email client + mail server, database client + DB server.
+- Skype (early) = **peer-to-peer**; BitTorrent = P2P.
+- Cluster client-server uses a **load balancer**.
+- RPC: a **stub** per remote procedure on the client; **marshalling** = packing arguments.
+- 3-tier = presentation, application, data.
+- P2P is cheaper but less secure and less stable; client-server is more stable.
+- Server = single point of failure (unless clustered).
+
+### How to answer the previous questions
+- **"RPC provides a(an) ____ on the client side, a separate one for each remote procedure"** → **stub** (client stub).
+- **"Example of a client-server model?"** → web browsing (browser ↔ web server), email, FTP – anything with a central server answering requests.
+- **"In client-server, what does the client program do?"** → sends requests to the server, waits for the response and shows the result to the user (it initiates the communication).
+- **"Skype architecture during conversation?"** → peer-to-peer.
+- **"Approach in client-server model of the cluster?"** → requests are distributed among servers by a load balancer (many servers act as one logical server).
+
+*Source (GfG): client-server-model, difference-between-client-server-and-peer-to-peer-network, what-is-rpc-mechanism-in-distributed-system — https://www.geeksforgeeks.org/client-server-model/. The thin/fat client note, n-tier, RPC sequence diagram and modern RPC relatives are standard knowledge (not from GfG).*
 
 **Previous MCQ questions:**
 - **RPC provides a(an) ________ on the client side, a separate one for each remote procedure.** *[Combined 3 Bank Assistant Programmer 2018 compact it 229 (ET: N/A)]*
@@ -7984,39 +8068,51 @@ Many clients send requests to one server. The server answers each one and may us
 ## SNMP & Network Management (4, 0)
 
 ### What is SNMP?
-**SNMP (Simple Network Management Protocol)** is an Internet-standard, **application-layer** protocol for **managing and monitoring network devices** (routers, switches, servers, printers, firewalls, load balancers) in IP networks. Administrators use it to watch performance, find faults and configure remote devices. It uses **UDP ports 161 (agent) and 162 (traps)**.
+**SNMP (Simple Network Management Protocol)** is an Internet-standard, **application-layer** protocol for **managing and monitoring network devices** (routers, switches, servers, printers, firewalls, load balancers) in IP networks. Administrators use it to watch performance, find faults and configure remote devices. It runs over **UDP**: **port 161** (agent receives requests) and **port 162** (manager receives traps).
+- Analogy: a hospital monitoring room – the central desk (manager) asks each bed's sensor (agent) for readings and gets an alarm (trap) when something goes wrong.
+- Collects information in a **standard** way from devices of any manufacturer.
 
 ### Components
-- **SNMP Manager (NMS – Network Management Station):** the central system that monitors the network and sends commands to agents.
+- **SNMP Manager (NMS – Network Management Station):** the central system running SNMP client software; it monitors the network and sends commands to agents.
 - **SNMP Agent:** software on each managed device. It keeps a database of information about the device and answers the manager.
-- **MIB (Management Information Base):** a database (tree) of the resources to manage, made of objects/variables, each with an **OID**. Eight standard MIB groups: System, Interface, Address Translation, IP, UDP, EGP, ICMP, TCP.
+- **MIB (Management Information Base):** a hierarchical database (tree) of the resources to manage, made of objects/variables, each with an **OID** (object identifier, like `1.3.6.1.2.1`). Eight standard MIB groups: System, Interface, Address Translation, IP, UDP, EGP, ICMP, TCP.
+- **SMI (Structure of Management Information):** rules for naming and defining objects.
 
 ### Operations (messages)
-- **GetRequest:** read a value from the agent.
-- **GetNextRequest:** read the next value in a table (when the index is unknown).
-- **SetRequest:** change a value on the agent.
-- **Response:** the reply (also confirms a change).
-- **Trap:** an **unsolicited** alarm the agent sends when a fault happens.
-- **InformRequest:** (from SNMPv2c) a trap that is acknowledged.
 
-### Versions
+| Message | Function |
+|---|---|
+| GetRequest | Read a value from the agent |
+| GetNextRequest | Read the next value in a table (when the index is unknown) |
+| SetRequest | Change a value on the agent |
+| Response | The reply (also confirms a change) |
+| Trap | An **unsolicited** alarm the agent sends when a fault happens |
+| InformRequest | A trap that is acknowledged (acknowledges trap receipt) |
+| GetBulkRequest | (v2c) read many values in one request |
+
+- **Polling:** the manager regularly asks agents for data. **Traps** are agent-initiated, so they save polling.
+
+### Versions and security
 
 | Version | Security | Notes |
 |---|---|---|
-| SNMPv1 | Community strings (like passwords), UDP only | Simple, weak security |
-| SNMPv2c | Community strings, UDP (TCP optional) | Better MIB structure, adds Inform |
-| SNMPv3 | MD5/SHA authentication and DES encryption | Most secure, allows remote configuration |
+| SNMPv1 | Community strings (like passwords), UDP only | Simple, weak security (RFC 1155/1157) |
+| SNMPv2c | Community strings, UDP (TCP optional) | Better MIB structure, adds Inform and GetBulk |
+| SNMPv3 | HMAC with MD5/SHA authentication and DES-56 encryption | Most secure, allows remote configuration |
+
+**SNMPv3 security levels:** `noAuthNoPriv` (community string only, no encryption), `authNoPriv` (HMAC-MD5 authentication, no encryption), `authPriv` (HMAC-MD5/SHA + DES encryption). Defensive tip: use v3 with `authPriv`, change default community strings ("public"/"private") and restrict who can reach the agent.
 
 ### Advantages
-Easy to implement, agents are widely available, low overhead, extensible, effective manager–agent model.
+Easy to implement, agents are widely available, low agent overhead, extensible, effective manager–agent model for LAN-managed objects.
 ### Disadvantages
-Poor scalability, heavy polling traffic, not object-oriented, no standard control definitions, many proprietary MIB extensions. **Too much polling can overload the CPU of a managed device** (a classic exam question).
+Poor scalability, heavy polling traffic, not object-oriented, no standard control definitions, many proprietary (private) MIB extensions, weak security in v1/v2c. **Too much polling can overload the CPU of a managed device** (a classic exam question: the protocol is SNMP).
 
 ### What it is used for
-Watching bandwidth, finding which user or device uses the most traffic, catching failures early, raising alerts. Related tools: **NetFlow / sFlow** (traffic statistics), **Syslog** (event logs).
+Watching bandwidth, finding which user or device uses the most traffic, catching failures early, raising alerts. Related tools: **NetFlow / sFlow** (traffic statistics per flow), **Syslog** (event logs), **RMON** (remote monitoring).
+- **Monitoring who uses excessive bandwidth on P2P services:** use **traffic/flow monitoring (NetFlow/protocol analyser/SNMP-based bandwidth monitoring)** rather than simply checking logs.
 
 ### FCAPS – five areas of network management (ISO)
-1. **Fault management:** log, detect and respond to faults (link, host or router failure). SNMP helps.
+1. **Fault management:** log, detect and respond to faults (link, host or router failure). SNMP traps help.
 2. **Configuration management:** track devices and their hardware/software settings.
 3. **Accounting management:** specify, log and control user/device access to resources (quotas, usage charging).
 4. **Performance management:** measure, report and control utilisation and throughput of routers and links. SNMP is central.
@@ -8025,6 +8121,7 @@ Watching bandwidth, finding which user or device uses the most traffic, catching
 ### Extra points
 - **Managed switch:** a switch that can be configured and monitored (SNMP, VLANs, port settings). An **unmanaged switch** just works with no control.
 - **SNMP vs SMTP:** SNMP = network management; SMTP = sending email.
+- **SNMP vs ICMP/ping:** ping tests reachability only; SNMP reads detailed device data.
 
 ```mermaid
 flowchart LR
@@ -8034,7 +8131,22 @@ flowchart LR
 ```
 The manager asks and the agent answers from its MIB. The agent can also send a trap by itself when something goes wrong.
 
-*Source (GfG): simple-network-management-protocol-snmp, areas-of-network-management — https://www.geeksforgeeks.org/computer-networks/simple-network-management-protocol-snmp/*
+### Common exam traps & quick MCQ facts
+- SNMP = **Simple Network Management Protocol**; application layer; **UDP 161/162**.
+- Standard protocol for network management = **SNMP**.
+- Manager = NMS; agent = on the device; database = **MIB**.
+- **Trap** = agent-initiated alert; **Get/Set** = manager-initiated.
+- SNMPv3 = authentication + encryption; v1/v2c = community strings only.
+- Excessive polling → CPU overload on the managed device.
+- FCAPS = Fault, Configuration, Accounting, Performance, Security.
+- 8 MIB groups listed above.
+
+### How to answer the previous questions
+- **"Standard protocol for network management features?"** (repeated) → **SNMP**.
+- **"Monitor employees using excessive bandwidth on P2P services — best technique?"** → network traffic/bandwidth monitoring (flow analysis such as NetFlow, SNMP-based monitoring, protocol analyser) that shows usage per user/IP.
+- **"Which protocol can cause overload on the CPU of a managed device?"** → SNMP (heavy polling).
+
+*Source (GfG): simple-network-management-protocol-snmp, areas-of-network-management — https://www.geeksforgeeks.org/computer-networks/simple-network-management-protocol-snmp/. OID example, GetBulk, RMON and the defensive tips are standard knowledge (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the standard protocol for network management features?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 206 (ET: AUST)]*

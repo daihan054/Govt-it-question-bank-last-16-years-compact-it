@@ -2015,7 +2015,25 @@ Difference swapping vs paging: swapping moves a whole process; paging moves indi
 
 ## Concurrency, Threads & Multithreading (0, 12)
 
-A **thread** is the smallest unit of execution *within* a process — several threads inside one process share that process's memory and resources, unlike separate processes which each get their own.
+### What is a thread?
+
+A **thread** is the smallest unit of execution *within* a process — several threads inside one process share that process's memory and resources, unlike separate processes which each get their own. Threads are also called **lightweight processes**.
+
+- Analogy: a process is a kitchen; threads are several cooks working in the same kitchen, sharing the same fridge and tools.
+- What each thread owns privately: **thread ID (TID)**, program counter, register set, **stack**.
+- What threads of the same process share: code, data (global variables), heap, open files, signals.
+
+```
+ Process
+ +----------------------------------------------+
+ | Code | Data | Heap | Open files  (SHARED)     |
+ +----------------------------------------------+
+ | Thread 1        | Thread 2        | Thread 3   |
+ | PC, regs, stack | PC, regs, stack | PC,regs,stk |
+ +----------------------------------------------+
+```
+
+**Multithreading** = a technique where one process is divided into several threads that run concurrently. A **multithreading system** is an OS or program that supports many threads per process.
 
 ### Multithreading vs Multitasking vs Multiprocessing
 
@@ -2028,7 +2046,17 @@ Multiprocessing    : more than one PHYSICAL CPU/core genuinely runs tasks
                     in parallel
 ```
 
-### Why multithreading is used
+| Point | Multithreading | Multitasking |
+|---|---|---|
+| Unit | Threads of one process | Separate processes/programs |
+| Memory | Shared | Separate address spaces |
+| Switching cost | Low | Higher |
+| Communication | Shared memory (fast) | IPC (slow) |
+| Example | Browser: one thread renders, one downloads | Listening to music while using Word |
+
+Example (VLC player): one thread shows the user interface, one decodes/plays the media, one manages the playlist, all in one process.
+
+### Why multithreading is used (benefits / advantages over processes)
 
 ```
 Faster communication   : threads share memory directly, so no slow
@@ -2040,6 +2068,12 @@ Resource sharing          : lighter than spawning a whole new process --
 Better CPU utilisation      : one thread can run while another waits on I/O
 ```
 
+More benefits: **economy** (creating and switching threads costs much less than processes), **scalability** (threads can run on different cores of a multiprocessor), **simpler program structure** for servers (one thread per client request).
+
+Real-world uses: web servers handling many clients, banking and payment transactions, mobile recharge systems, games, word processors (typing, spell-check and auto-save at the same time). Multi-threaded processing and distributed computing are essential for modern software because hardware now has many cores and applications serve thousands of users at once.
+
+Disadvantages: race conditions, deadlocks, harder debugging and testing, one faulty thread can crash the whole process.
+
 ### The thread life cycle
 
 ```
@@ -2047,31 +2081,128 @@ New -> Runnable -> Running -> (Blocked/Waiting) -> Terminated (Dead)
 ```
 Similar in shape to the process life cycle, but all within one process's boundary.
 
-### The main risk: synchronization problems
+| State | Meaning |
+|---|---|
+| New | Thread object created, not started |
+| Runnable (Ready) | Started; waiting for the CPU |
+| Running | Scheduler gave it the CPU |
+| Blocked / Waiting | Waiting for I/O, a lock, or another thread |
+| Terminated (Dead) | Finished run() or killed |
+
+```mermaid
+stateDiagram-v2
+    [*] --> New
+    New --> Runnable : start
+    Runnable --> Running : scheduler picks
+    Running --> Runnable : time slice over
+    Running --> Blocked : waits for I/O or lock
+    Blocked --> Runnable : event done
+    Running --> Terminated : run ends
+    Terminated --> [*]
+```
+
+### User-level vs kernel-level threads
+
+| Point | User-level thread (ULT) | Kernel-level thread (KLT) |
+|---|---|---|
+| Managed by | User-level thread library | Operating system kernel |
+| Creation / switching | Faster (no kernel mode switch) | Slower |
+| Kernel awareness | OS sees one process | OS sees each thread |
+| Blocking system call | Blocks the **whole process** | Only that thread blocks |
+| Multi-CPU parallelism | No | Yes |
+| Portability | Easy | OS-specific |
+
+### Multithreading models (mapping user threads to kernel threads)
+
+| Model | Mapping | Good | Bad |
+|---|---|---|---|
+| Many-to-One | Many user threads -> 1 kernel thread | Efficient, managed in user space | One blocking call blocks all; no multi-core use |
+| One-to-One | Each user thread -> 1 kernel thread | True parallelism, no blocking of others; most common (Linux, Windows) | Many kernel threads = overhead |
+| Many-to-Many | Many user threads -> equal or fewer kernel threads | Flexible, blocking does not stop all | Complex to implement |
+
+### Synchronization problems (the main risk)
 
 Because threads **share memory**, two threads changing the same data at the same time can corrupt it — this is exactly why multithreaded programs are more prone to **race conditions and deadlocks** than single-threaded ones.
+
+Tools: mutex, semaphore, monitor, lock. (See the Process Synchronization topic.)
+
+Small race-condition example: balance = 100. Thread A reads 100 and adds 50; thread B reads 100 and subtracts 30. If both write back, final value is 150 or 70 instead of the correct 120.
+
+### Thread cancellation and target thread
+
+- **Thread cancellation** = terminating a thread before it finishes its work. The thread to be cancelled is the **target thread**.
+- **Asynchronous cancellation:** another thread kills the target immediately. Risky: the target may hold resources/locks.
+- **Deferred cancellation:** the target checks a flag at safe **cancellation points** and ends itself voluntarily. Safer.
+- Example: several threads search a database; when one finds the answer, the others are cancelled. Pressing "Stop" in a browser cancels the page-loading threads.
 
 ### Process vs Thread, revisited
 
 | Point | Process | Thread |
 |---|---|---|
+| Definition | Program in execution | Part of a process |
 | Memory | Separate address space | Shared with sibling threads |
-| Creation | Heavier, slower | Lightweight, fast |
+| Creation | Heavier, slower (system call) | Lightweight, fast (library/API) |
 | Communication | IPC (slow) | Shared memory (fast) |
 | Isolation | Strong — one crash doesn't affect others | Weak — a bad thread can crash the whole process |
 | Context switch cost | Higher | Lower |
+| Control block | PCB | TCB (thread control block) |
+| Id | PID | TID |
 
 ```mermaid
 flowchart TD
-    P[One Process] --> T1[Thread 1]
-    P --> T2[Thread 2]
-    P --> T3[Thread 3]
-    T1 -.shares memory.-> T2
-    T2 -.shares memory.-> T3
+    P["One Process"] --> T1["Thread 1"]
+    P --> T2["Thread 2"]
+    P --> T3["Thread 3"]
+    T1 -.->|"shares memory"| T2
+    T2 -.->|"shares memory"| T3
 ```
 All three threads live inside the same process and can see the same data directly — which is exactly what makes multithreading both fast and risky at the same time.
 
-*Source (GfG): Difference between Process and Thread, Multithreading in OS – Different Models — https://www.geeksforgeeks.org/operating-systems/difference-between-process-and-thread/, https://www.geeksforgeeks.org/operating-systems/multithreading-in-operating-system/*
+### RAID levels (asked together with thread cancellation)
+
+**RAID** = Redundant Array of Independent Disks: several disks combined for speed and/or fault tolerance.
+
+| Level | Technique | Min disks | Usable capacity (N disks) | Fault tolerance |
+|---|---|---|---|---|
+| RAID 0 | Striping | 2 | N x B (all) | None |
+| RAID 1 | Mirroring | 2 | B (half) | 1 disk |
+| RAID 5 | Striping + distributed parity | 3 | (N-1) x B | 1 disk |
+| RAID 6 | Striping + double parity | 4 | (N-2) x B | 2 disks |
+| RAID 10 (1+0) | Mirror then stripe | 4 | N/2 x B | 1 per mirror pair |
+
+Other levels: RAID 2 (bit-level, Hamming code), RAID 3 (byte-level, dedicated parity), RAID 4 (block-level, dedicated parity disk).
+
+### Reading code-output questions
+
+A "what is the output" question with threads or fork: (1) find where the new thread/process starts; (2) remember each fork/thread has its own copy of local variables (fork) or shares globals (threads); (3) with n forks there are 2^n processes; (4) output order of concurrent threads can vary unless join/wait is used. Always state that order is not guaranteed unless synchronized.
+
+### Common exam traps & quick MCQ facts
+
+- Thread = lightweight process; smallest unit of CPU scheduling.
+- Threads share code, data, heap, files; they do NOT share stack, registers, PC.
+- Thread creation/switching is faster than process.
+- A blocking call in a user-level thread (many-to-one) blocks the whole process.
+- Most OSes today use one-to-one.
+- Thread states: new, runnable, running, blocked/waiting, terminated.
+- Multithreading = within one process; multitasking = between processes; multiprocessing = multiple CPUs.
+- Main hazard: race condition and deadlock.
+- Target thread = thread to be cancelled; deferred cancellation is safer.
+- RAID 0 has no redundancy; RAID 1 mirrors; RAID 5 needs 3 disks and survives 1 failure.
+- Java threads are managed by the JVM even if the OS does not know them (not from GfG detail: the JVM may map them to OS threads).
+
+### How to answer the previous questions
+
+- **What is a thread / definition (Bangla too):** definition, what is shared, what is private.
+- **What is multithreading / system; why used; benefits and advantages over processes:** definition + benefits list + real-world uses.
+- **Thread life cycle:** states table and diagram.
+- **Multithreading vs multitasking:** the comparison table with an example.
+- **Thread vs process:** the comparison table (6-8 rows).
+- **Thread cancellation, target thread:** the cancellation section; asynchronous vs deferred.
+- **RAID levels:** the RAID table.
+- **"Multi-threaded processing and distributed computing are essential":** (a statement-type question) explain why: many cores, responsive apps, large-scale servers, plus risks (synchronization).
+- **Output of code:** follow the code-reading steps; state the possible output orders.
+
+*Source (GfG): Multithreading in Operating Systems, Process vs Thread, User Level vs Kernel Level Threads, Threading Issues, RAID — https://www.geeksforgeeks.org/operating-systems/multithreading-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/difference-between-process-and-thread/, https://www.geeksforgeeks.org/operating-systems/difference-between-user-level-thread-and-kernel-level-thread/, https://www.geeksforgeeks.org/operating-systems/threading-issues/, https://www.geeksforgeeks.org/dbms/raid-redundant-arrays-of-independent-disks/. Race-condition numbers, code-reading tips: (not from GfG)*
 
 **Previous Written questions:**
 - **Multi-threaded processing and distributed computing have become essential.** *[Combined Bank Officer (IT) 03.01.2026 debug it (ET: N/A)]*
