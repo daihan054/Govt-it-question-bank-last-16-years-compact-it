@@ -20,3 +20,8 @@ done 18 E-Commerce, E-Business & F-Commerce (0, 7)
 done 19 Keyboard Shortcuts, Function Keys & User Interfaces (CLI vs GUI) (6, 1)
 done 20 ICT in Society: Copyright, Multimedia, GIS, Ergonomics & Viral Content (3, 3) | NOTE: no GfG physical-ergonomics page
 done 21 Information Systems: MIS, DSS, TPS & ERP (0, 4)
+done 22 Digital Banking, Electronic Payment Systems & Banking Software (0, 4)
+done 23 Operating System: Functions & Types (0, 0)
+done 24 Number Systems & Conversions (Binary, Octal, Decimal, Hexadecimal) (0, 0)
+done 25 Computer Virus, Malware & Antivirus (0, 0)
+done 26 Cache Memory & Memory Hierarchy (0, 0)

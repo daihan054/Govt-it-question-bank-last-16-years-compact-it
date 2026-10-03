@@ -3938,6 +3938,42 @@ Data flows upward: transactions become reports, then analysis, then decisions.
 - **E-banking** = banking through electronic channels instead of paper and branch visits.
 - **Types:** **internet/online banking, mobile banking, ATM, direct deposit, EFT (electronic funds transfer), electronic bill payment, online investing**; also cards, wallets, POS.
 
+- **Simple idea:** your bank comes into your phone. Instead of standing in a queue with a deposit slip, you tap a button and the computer system moves the money.
+- **GfG definition:** "Electronic banking is a banking method that relies on electronic technology to conduct financial transactions, replacing traditional paper-based processes."
+
+#### The 7 types of e-banking (GfG) — one line each
+| # | Type | What it means | Example |
+|---|---|---|---|
+| 1 | **Online (internet) banking** | Manage the account from a website: balance, statements, bill pay, transfer | Log in to the bank's web portal |
+| 2 | **Mobile banking** | Same services on a smartphone app; often biometric login | Bank app with fingerprint login |
+| 3 | **ATM banking** | 24/7 cash withdrawal, deposit, balance enquiry; newer cardless withdrawal | Withdraw cash at midnight |
+| 4 | **Direct deposit** | Salary or government benefit is put straight into the account, no cheque | Monthly salary credit |
+| 5 | **EFT (Electronic Funds Transfer)** | Move money between accounts/banks electronically using cards or codes | NPSB, BEFTN, RTGS transfers |
+| 6 | **Electronic bill payment** | Pay utility bills online; schedule or repeat payments | Electricity bill every month |
+| 7 | **Online investing** | Buy shares, bonds, mutual funds online | Online brokerage account |
+
+#### Features of e-banking (GfG)
+| Feature | Meaning |
+|---|---|
+| Convenience | Anytime, anywhere access; no branch visit |
+| Cost-effectiveness | Lower transaction and travel cost |
+| Accessibility | No geographic limit |
+| Efficiency | Automatic scheduled payments and recurring transfers |
+| Security | Encryption, multi-factor authentication (MFA), real-time fraud monitoring |
+| Enhanced services | Bill pay, loans, transfers and investment in one platform |
+| Fewer errors and fraud | Automation cuts human error; alerts expose suspicious activity |
+
+#### Advantages and disadvantages of e-banking (GfG)
+| Advantages | Disadvantages |
+|---|---|
+| Access to money and account information any time | **No personal relationship** with bank staff |
+| **Equity** — reaches underserved people (financial inclusion) | Less flexibility for complex or sensitive matters |
+| **Paperless** — online statements, eco-friendly | **Tech disruptions** — maintenance, cyberattacks, internet outage |
+| Better rates, lower fees (low overhead) | **Identity theft** — phishing, malware, data breaches |
+| Better online experience (good apps/tools) | Needs digital literacy and a device |
+
+(last disadvantage row not from GfG)
+
 ### Digital vs traditional banking (written)
 | Point | Traditional | Digital |
 |---|---|---|
@@ -3962,6 +3998,58 @@ Customer -> Merchant site -> Payment gateway -> Issuing bank
 ```
 - **Five types of EPS:** (1) **Credit/debit cards**, (2) **Mobile financial services / wallets** (bKash, Nagad, Rocket), (3) **Internet/net banking and EFT**, (4) **Payment gateways / online payment**, (5) **UPI/QR and POS**; also e-cheque, e-cash, ATM. (Bangladesh examples are not from GfG; UPI is a GfG example from India.)
 - **Security of gateways:** SSL/TLS, **PCI DSS**, tokenization, AVS, 3-D Secure.
+
+### Payment gateway in more detail (GfG)
+- **Definition:** a **merchant service and interface** that collects the customer's payment information and **authorizes card or direct payments** for online shops. Example: **PayPal** (Bangladesh example: SSLCOMMERZ — not from GfG).
+- **How it works in 3 phases:**
+  1. **Collect** — at checkout the customer is sent to the gateway, which takes card / UPI / bank details.
+  2. **Verify** — the gateway checks with the customer's bank that the account is valid and the balance is enough.
+  3. **Settle** — the bank approves or declines; the merchant accepts or rejects the order; on approval the bank settles with the gateway, the gateway settles with the merchant, and the customer gets a confirmation.
+
+| Type (by provider) | Idea |
+|---|---|
+| Third-party gateway | Private operator, many payment options, easy integration |
+| Bank payment gateway | Run by a bank; high trust and security |
+
+| Type (by payment flow) | Idea |
+|---|---|
+| **Hosted** | Customer is redirected to the provider's page; provider handles everything (most secure for the merchant) |
+| **Self-hosted** | Merchant collects card details on its own page, then sends them to the gateway (faster checkout) |
+| **API-hosted** | Merchant collects and processes via the gateway's API |
+| Local bank integration | Entry-level, basic features |
+| Off-website | Alternative methods such as UPI and wallets |
+
+- **Security features:** **SSL/TLS** (encrypts data in transit), **PCI DSS** (card-data security standard), **tokenization** (replace card number with a surrogate token), **AVS** (Address Verification Service, checks the cardholder), **3-D Secure** (extra step with three domains: acquirer, issuer, interoperability — e.g. OTP).
+- **Cost:** the seller pays a percentage of each sale called **MDR (Merchant Discount Rate)** or **TDR (Transaction Discount Rate)**; GfG gives a general average around **2.8%**.
+- **Benefits:** high success rate, security, customer trust, speed and simplicity.
+
+### Worked examples — which channel to use (not from GfG)
+- **Case 1 (online purchase, Tk 2,000):** customer pays by debit card on a shop's site → gateway (hosted page) encrypts with TLS → issuing bank checks balance, sends OTP (3-D Secure) → approved → acquiring bank credits the merchant later (minus MDR). If MDR = 2%, merchant receives 2,000 − 40 = **Tk 1,960**.
+- **Case 2 (urgent Tk 50 lakh to a supplier):** use **RTGS** — gross, real-time, high value.
+- **Case 3 (salary to 500 staff):** use **BEFTN** — batch, cheap, bulk.
+- **Case 4 (Tk 5,000 to a friend in another bank at 11 pm Friday):** use **NPSB** — instant, 24/7.
+
+### Common exam traps & quick MCQ facts
+- **EFT** = Electronic Funds Transfer; **EPS** = Electronic Payment System.
+- **RTGS** = Real Time **Gross** Settlement — each transaction settled individually, not netted.
+- **BEFTN** works in **batches** → not instant; **NPSB** is instant and 24/7.
+- **NPSB** = National Payment Switch Bangladesh, run by **Bangladesh Bank**.
+- **CBS** = Core Banking System → "Anywhere Banking"; one central database.
+- **ATM** = Automated Teller Machine; **POS** = Point of Sale.
+- **PCI DSS** = Payment Card Industry Data Security Standard.
+- **3-D Secure** adds an extra authentication step (OTP/password) for card-not-present payments.
+- **Tokenization** replaces the card number with a token; **encryption** scrambles it.
+- **MDR / TDR** = fee the merchant pays per transaction.
+- **Issuing bank** = customer's bank (issues the card); **acquiring bank** = merchant's bank.
+- Mobile financial services in Bangladesh: **bKash, Nagad, Rocket** (not from GfG).
+- Three CRM types: **operational, analytical, collaborative**.
+- e-Banking's biggest disadvantage in MCQs: **security risk (phishing, identity theft)**.
+
+### How to answer the previous questions
+- **"Transformative power of ICT with ten innovative applications for online banking"** → 2-line intro (24/7, paperless, inclusion) + the 10-point list (mobile app, QR payment, e-KYC, chatbot, biometric login, instant transfer via NPSB, online loan, card controls, AI fraud detection, open APIs) + 2-line conclusion.
+- **"List banking software used in Bangladesh + essential features"** → names (Flora, T24, Finacle, FLEXCUBE, BankUltimus) + features list (security, availability, real-time, audit trail, reporting, integration, scalability, UI, backup).
+- **"What is digital banking? How does it differ from traditional? How does it promote financial inclusion?"** → GfG definition + 7 types table + the digital vs traditional table + the inclusion bullet (equity advantage).
+- **"Define EPS with diagram; name 5 types"** → definition + parties + the flow diagram (ASCII or mermaid) + the five types list; add the security line for extra marks.
 
 ### Banking software and features (written)
 - **Software in Bangladesh (bank answer, not from GfG):** Flora Bank, Temenos T24, Finacle, Oracle FLEXCUBE, BankUltimus, local core-banking suites.
@@ -4069,7 +4157,7 @@ The gateway carries the request to the customer's bank and brings back approval.
 
 *Source (Huo Academy, huoacademy.com): Digital Banking notes — RTGS, NPSB, BEFTN, HRMS, CBS, CRM (pages 1–6).*
 
-*Source (GfG): Electronic Banking (e-Banking); Payment Gateway; What is Cashless Payment System — https://www.geeksforgeeks.org/finance/electronic-banking-e-banking-types-features-advantages/ ; https://www.geeksforgeeks.org/blogs/payment-gateway/ ; https://www.geeksforgeeks.org/blogs/what-is-cashless-payment-system/. Bangladesh-specific software/EPS types and the ten ICT innovations come from the question bank, not GfG.*
+*Source (GfG): Electronic Banking (e-Banking); Payment Gateway; What is Cashless Payment System — https://www.geeksforgeeks.org/finance/electronic-banking-e-banking-types-features-advantages/ ; https://www.geeksforgeeks.org/blogs/payment-gateway/ ; https://www.geeksforgeeks.org/blogs/what-is-cashless-payment-system/ ; https://www.geeksforgeeks.org/computer-networks/e-commerce/. The worked channel examples and SSLCOMMERZ are the writer's own (not from GfG). Bangladesh-specific software/EPS types and the ten ICT innovations come from the question bank, not GfG.*
 
 **Previous Written questions:**
 - **Describe the transformative power of ICT with ten innovative applications for the online banking system.** *[Combined Bank Assistant Maintenance Engineer/ Assistant Engineer (IT) 24.02.2024 compact it 304 (ET: BIBM)]*
@@ -4082,7 +4170,22 @@ The gateway carries the request to the customer's bank and brings back approval.
 **Why it may come in exams:** Software-types questions already ask "which is an OS?" and "most used OS". The next natural question is "what does an OS do?" and "types of OS".
 
 ### What is an OS?
+- **Simple idea:** the OS is the **manager of a hotel**. Guests (programs) never go into the kitchen or the power room themselves; they ask the manager, and the manager shares the rooms (memory), the staff (CPU) and the facilities (devices) fairly.
+- **Definition (GfG):** an Operating System is **intermediary software between users and computer hardware** that provides an environment in which programs can run efficiently.
 - Software that sits **between the user/apps and the hardware** and manages resources. Examples: Windows, Linux, macOS, Android.
+- **What the OS does in one line each (GfG overview):**
+  - manages **all resources** (CPU, memory, files, devices);
+  - gives **services** to user programs (system calls);
+  - **monitors** running programs to stop errors and misuse;
+  - gives a **user interface** (CLI or GUI) and hides hardware complexity;
+  - supports **two modes** — user mode and kernel mode.
+
+#### Kernel and shell (not from GfG)
+| Part | Role | Example |
+|---|---|---|
+| **Kernel** | Core of the OS, always in memory, talks directly to hardware | Linux kernel, Windows NT kernel |
+| **Shell** | Interface that takes user commands and passes them to the kernel | bash, PowerShell, Windows Explorer (GUI shell) |
+| **System call** | The "door" a program uses to ask the kernel for a service | `open()`, `read()`, `fork()` |
 
 ### Functions
 | Function | What it does |
@@ -4093,6 +4196,32 @@ The gateway carries the request to the customer's bank and brings back approval.
 | **Device management** | Drivers, buffering, **spooling** (print queue) |
 | **Security/protection** | Login (authentication), access control |
 | Others | Performance monitoring, error logging, job accounting |
+
+#### Each function in more detail (GfG)
+1. **Process management** — a process is a program in execution. The OS does:
+   - **Scheduling:** decides which process gets the CPU next (Round Robin, Priority, FCFS, SJF).
+   - **Synchronization:** locks, semaphores, monitors stop **race conditions**.
+   - **Deadlock handling:** detect / prevent processes waiting for each other forever.
+   - **IPC (Inter-Process Communication):** shared memory or message passing.
+2. **Memory management** — controls primary and secondary memory:
+   - allocation and de-allocation; **protection** (one process cannot touch another's memory);
+   - **virtual memory** (uses disk to run programs larger than RAM);
+   - **fragmentation** handling through **compaction**; disk free-space management and backup.
+3. **File system management** — attributes (name, type, size, permissions), types (text, binary, executable), operations (create, read, write, delete), access methods (**sequential, direct, indexed**).
+4. **Device (I/O) management** — **device drivers** (bridge between hardware and OS), **buffering and caching** (match speed of slow and fast devices), **spooling** ("the OS places print jobs in a spool, allowing the CPU to continue other tasks while the printer works through the queue").
+5. **Protection and security** — access control, **authentication** (password, biometrics), resource protection, defence against malware, denial-of-service and data theft.
+6. **Additional (GfG):** **performance monitoring** (find bottlenecks), **job accounting** (record who used how much), **error detection** (logs, traces, dumps).
+
+```mermaid
+flowchart TD
+  U["User + Apps"] --> OS["Operating System"]
+  OS --> P["Process"]
+  OS --> M["Memory"]
+  OS --> F["Files"]
+  OS --> D["Devices"]
+  OS --> H["Hardware"]
+```
+The OS is the manager of the computer. Every request goes through it.
 
 ### Types
 | Type | Idea | Example |
@@ -4106,22 +4235,89 @@ The gateway carries the request to the customer's bank and brings back approval.
 | **Real-time** | Strict time limits (hard/soft) | Robots, medical imaging |
 | **Mobile** | Phones, touch | Android, iOS |
 
-```mermaid
-flowchart TD
-  U["User + Apps"] --> OS["Operating System"]
-  OS --> P["Process"]
-  OS --> M["Memory"]
-  OS --> F["Files"]
-  OS --> D["Devices"]
-  OS --> H["Hardware"]
-```
-The OS is the manager of the computer. Every request goes through it.
+#### Each type with advantages and disadvantages (GfG)
+| Type | How it works | Advantages | Disadvantages | Use / examples |
+|---|---|---|---|---|
+| **Batch** | Similar jobs are grouped and run one after another with **no user interaction** | Less idle time, good for repetitive jobs, higher throughput | CPU idle during I/O, **long response time**, no live feedback | Insurance claims, library records, stock reports |
+| **Multiprogramming** | Several programs sit in memory; when one waits for I/O, CPU switches to another | Better CPU use, jobs run concurrently | Complex design, security issues, needs more memory | Banking systems, railway servers, billing machines |
+| **Time-sharing / multitasking** | **Round robin** — each task gets a fixed slice called a **quantum** | Fair CPU share, little idle CPU | One failure affects all users, security and data-sharing risk | IBM VM/CMS, TSO, Windows Terminal Services |
+| **Multiprocessing** | **More than one CPU** runs processes in parallel | Speed, **fault tolerance** (one CPU fails, others go on) | Costly hardware, complex OS | UNIX, Linux, macOS |
+| **Distributed** | Many **independent computers** over a network act as one system | One failure does not stop others, easy to scale, fast | Network dependency, no standard, costly | LOCUS, MICROS, Amoeba |
+| **Network OS** | Runs on a **server**, manages users, data, security for a private network | Central management, easy upgrades, remote access | Expensive server, server dependency, frequent updates | Windows Server 2003, UNIX/Linux, Mac OS X |
+| **Real-time (RTOS)** | Response time is **very small and fixed** | Max device use, error-free, good memory management | Few tasks at once, complex algorithms | Scientific experiments, medical imaging, robotics |
+| **Mobile** | Built for phones and tablets | Easy touch UI, huge app stores, many connectivity options | Battery limits, malware/phishing, **fragmentation** (Android) | Android, iOS, BlackBerry |
 
-*Source (GfG): Functions of Operating System; Types of Operating Systems; Introduction to Operating System (search summary) — https://www.geeksforgeeks.org/operating-systems/functions-of-operating-system/ ; https://www.geeksforgeeks.org/operating-systems/types-of-operating-systems/*
+- **Hard real-time:** a missed deadline is a failure — **airbags**, parachute systems.
+- **Soft real-time:** small delay is acceptable — **multimedia, online gaming**.
+
+### Multiprogramming vs multitasking vs multiprocessing vs multithreading (GfG)
+| Term | Core idea | CPUs | Key word |
+|---|---|---|---|
+| **Multiprogramming** | Many programs in main memory; when one does I/O, CPU runs another | 1 | Keep CPU busy |
+| **Multitasking** | Multiprogramming + **Round Robin**; time slice and **context switching** | 1 | Time sharing |
+| **Multiprocessing** | **Two or more CPUs** in one computer; true parallel run | 2+ | Parallelism |
+| **Multithreading** | One process has **many threads** sharing the same memory | 1 or more | Threads inside a process |
+
+### Worked example — round-robin time sharing (not from GfG)
+- Three tasks P1 = 5 ms, P2 = 3 ms, P3 = 1 ms of CPU work; **quantum = 2 ms**.
+- Order of CPU use: P1(0-2) → P2(2-4) → P3(4-5, done) → P1(5-7) → P2(7-8, done) → P1(8-9, done).
+- Finish times: P3 = **5**, P2 = **8**, P1 = **9** ms. Every task got the CPU quickly — this is why time-sharing feels "simultaneous".
+
+### Worked example — spooling (not from GfG)
+- Three users print 10-page files at once. Without spooling, the second user waits for the printer. With spooling, all three files go to a **disk queue** in seconds, the users continue working, and the printer prints them one by one.
+
+### Popular OS families (not from GfG)
+| OS | Developer | Note |
+|---|---|---|
+| Windows | Microsoft | GUI; most used desktop OS |
+| Linux | Linus Torvalds (1991) + community | Open source; servers; base of Android |
+| macOS / iOS | Apple | Unix-based (Darwin) |
+| Android | Google | Linux kernel; most used mobile OS |
+| UNIX | Bell Labs (Ken Thompson, Dennis Ritchie) | Written in C; ancestor of many OS |
+| MS-DOS | Microsoft | Single-user, single-tasking, CLI |
+
+### Common exam traps & quick MCQ facts
+- OS is **system software**, not application software.
+- The OS is loaded after BIOS/UEFI by the **bootloader**.
+- **Kernel** = core of the OS; **shell** = command interpreter.
+- **Spooling** = Simultaneous Peripheral Operations On-Line; classic use = **print queue**.
+- **Virtual memory** uses part of the **hard disk** as extra RAM.
+- The time slice in round robin is called a **quantum**.
+- Multitasking = multiprogramming **+ time sharing (round robin)**.
+- Airbag = **hard** real-time; multimedia/gaming = **soft** real-time.
+- LOCUS, MICROS and Amoeba = **distributed** OS examples.
+- **MS-DOS** = single-user, single-tasking; **UNIX** = multi-user, multitasking.
+- Android is based on the **Linux kernel**.
+- **Device driver** = software that lets the OS talk to a hardware device.
+- **Deadlock** = processes waiting for each other forever.
+
+### How to answer the previous questions
+- No previous questions are attached to this topic yet. Likely patterns:
+- **"What is an OS? Write its functions"** → GfG definition + the five-function list (process, memory, file, device, security) + additional functions + the mermaid diagram.
+- **"Classify OS / types of OS with examples"** → the types table with one example each; add hard vs soft real-time.
+- **"Multiprogramming vs multitasking vs multiprocessing"** → the four-row comparison table.
+- **MCQ "Which is not an OS?" / "Android is based on?" / "What is spooling?"** → use the traps list.
+
+*Source (GfG): Functions of Operating System; Types of Operating Systems; Difference between Multiprogramming, multitasking, multithreading and multiprocessing — https://www.geeksforgeeks.org/operating-systems/functions-of-operating-system/ ; https://www.geeksforgeeks.org/operating-systems/types-of-operating-systems/ ; https://www.geeksforgeeks.org/operating-systems/difference-between-multitasking-multithreading-and-multiprocessing/. Kernel/shell table, OS families table and the round-robin and spooling examples are the writer's own (not from GfG).*
 
 ## Number Systems & Conversions (Binary, Octal, Decimal, Hexadecimal) (0, 0)
 
 **Why it may come in exams:** One written item asks "(11111110)₂ = ?" and others ask data units and character codes. Number-system conversion is the standard next question.
+
+### What is a number system?
+- **Simple idea:** a number system is a set of **symbols (digits)** plus a **base** that tells how much each position is worth. We use base 10 because we have 10 fingers; computers use base 2 because a switch has only **two states — ON (1) and OFF (0)**.
+- **GfG:** electronic and digital systems use **decimal, binary, octal and hexadecimal**; octal and hex exist to **write long binary numbers in a short form**.
+- **Base (radix)** = number of different digits allowed. Largest digit = base − 1.
+- **Positional value:** each position is a power of the base. In 352₁₀, 3 is worth 3 × 10², 5 is worth 5 × 10¹, 2 is worth 2 × 10⁰.
+
+#### General notation (GfG)
+```
+(N)b = d(n-1) d(n-2) ... d1 d0 . d(-1) d(-2) ... d(-m)
+
+value = d(n-1)×b^(n-1) + ... + d1×b^1 + d0×b^0 + d(-1)×b^-1 + ... + d(-m)×b^-m
+```
+- **b** = base; **d** = a digit; **n** = number of integer digits; **m** = number of fraction digits.
+- Leftmost digit = **MSB** (Most Significant Bit/digit); rightmost = **LSB** (Least Significant).
 
 ### The four systems
 | System | Base | Digits |
@@ -4130,6 +4326,9 @@ The OS is the manager of the computer. Every request goes through it.
 | Octal | 8 | 0–7 |
 | Decimal | 10 | 0–9 |
 | Hexadecimal | 16 | 0–9, A–F |
+
+- Hex letters: **A = 10, B = 11, C = 12, D = 13, E = 14, F = 15**.
+- **Duodecimal (base 12)** also exists but is rarely used (GfG).
 
 ### Conversion methods
 | From → To | Method |
@@ -4140,6 +4339,13 @@ The OS is the manager of the computer. Every request goes through it.
 | **Binary → Octal** | Group bits in **3s** from the right |
 | **Binary → Hex** | Group bits in **4s** from the right |
 | **Octal / Hex → Binary** | Replace each digit by 3 / 4 bits |
+| **Octal ↔ Hex** | Go **through binary** (octal → binary → hex) |
+
+#### Step-by-step rules (GfG)
+1. **Integer part, decimal → base b:** divide by b again and again; write each remainder; stop when the quotient is 0; read remainders **bottom to top**.
+2. **Fraction part, decimal → base b:** multiply the fraction by b; write the integer part; repeat with the new fraction until it is 0 (or enough digits); read **top to bottom**.
+3. **Base b → decimal:** multiply each digit by b^position (0, 1, 2 … to the left of the point; −1, −2 … to the right) and add.
+4. **Binary → octal/hex:** group from the point outward (3 bits for octal, 4 bits for hex), pad with leading/trailing zeros, replace each group by one digit.
 
 ### Worked examples (GfG)
 - (10.25)₁₀ = (1010.01)₂ = (12.2)₈ = (A.4)₁₆.
@@ -4147,32 +4353,122 @@ The OS is the manager of the computer. Every request goes through it.
 - (111101101)₂ → 111 101 101 = **(755)₈**.
 - (1111011011)₂ → 0011 1101 1011 = **(3DB)₁₆**.
 - **(3A)₁₆** = 0011 1010.
+- **(153)₈** = 001 101 011 = (001101011)₂.
+- (12.2)₈ = 1×8 + 2×1 + 2×8⁻¹ = 8 + 2 + 0.25 = **10.25**.
 - Quick check: **(11111110)₂ = 128+64+32+16+8+4+2 = 254** (worked by the writer, not from GfG).
+
+#### Detailed working of (10.25)₁₀ → binary (GfG)
+```
+Integer part 10:            Fraction part 0.25:
+10 / 2 = 5  rem 0           0.25 x 2 = 0.50 -> 0
+ 5 / 2 = 2  rem 1           0.50 x 2 = 1.00 -> 1   (fraction now 0, stop)
+ 2 / 2 = 1  rem 0
+ 1 / 2 = 0  rem 1           read top to bottom: .01
+read bottom to top: 1010
+Answer: (1010.01)2
+```
+
+### More worked examples of different exam styles (not from GfG)
+1. **Decimal → all bases: 156**
+   - Binary: 156→78 r0, 78→39 r0, 39→19 r1, 19→9 r1, 9→4 r1, 4→2 r0, 2→1 r0, 1→0 r1 → **10011100₂**. Check: 128 + 16 + 8 + 4 = 156.
+   - Octal: 010 011 100 → **234₈** (2×64 + 3×8 + 4 = 156).
+   - Hex: 1001 1100 → **9C₁₆** (9×16 + 12 = 156).
+2. **Other base → decimal:** (745)₈ = 7×64 + 4×8 + 5 = 448 + 32 + 5 = **485**; (2F)₁₆ = 2×16 + 15 = **47**.
+3. **Decimal fraction → binary:** 0.625 × 2 = 1.25 → 1; 0.25 × 2 = 0.5 → 0; 0.5 × 2 = 1.0 → 1 → **0.101₂**.
+4. **Octal → hex:** (234)₈ → 010 011 100 → regroup in 4s: 1001 1100 → **(9C)₁₆**.
 
 ### Hex ↔ binary table
 | Hex | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | A | B | C | D | E | F |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Bin | 0000 | 0001 | 0010 | 0011 | 0100 | 0101 | 0110 | 0111 | 1000 | 1001 | 1010 | 1011 | 1100 | 1101 | 1110 | 1111 |
 
+### Octal ↔ binary table (GfG)
+| Octal | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| Bin | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
+
+### Powers of 2 to remember (not from GfG)
+| 2⁰ | 2¹ | 2² | 2³ | 2⁴ | 2⁵ | 2⁶ | 2⁷ | 2⁸ | 2¹⁰ | 2¹⁶ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | 1024 | 65536 |
+
+### Signed numbers: 1's and 2's complement (GfG)
+- **1's complement:** flip every bit (0 → 1, 1 → 0). 1's complement of 0111 = **1000**.
+- **2's complement:** 1's complement **+ 1**. 2's complement of 0111 = 1000 + 1 = **1001**; of 1100 = 0011 + 1 = **0100**.
+- Computers store negative integers in **2's complement**; the MSB is the **sign bit** (1 = negative).
+
+| Feature | 1's complement | 2's complement |
+|---|---|---|
+| Method | Invert all bits | Invert all bits + add 1 |
+| Zero | **Two zeros** (+0 = 0000, −0 = 1111) | **One zero** |
+| Addition | Needs **end-around carry** | Carry is simply discarded |
+| Range (n bits) | −(2ⁿ⁻¹ − 1) to +(2ⁿ⁻¹ − 1) | **−2ⁿ⁻¹ to +(2ⁿ⁻¹ − 1)** |
+| 8-bit range | −127 to +127 | **−128 to +127** |
+| Use | Rarely used | **Standard in modern systems** |
+
+#### Worked subtraction with 2's complement (8-bit, not from GfG)
+- **9 − 5:** 9 = 00001001; −5 = 2's comp of 00000101 = 11111010 + 1 = 11111011. Add: 00001001 + 11111011 = **1** 00000100 → discard carry → **00000100 = 4**.
+- **5 − 9:** −9 = 11110111. 00000101 + 11110111 = 11111100 (no carry → result is negative). 2's comp of 11111100 = 00000100 → answer **−4**.
+
+### BCD (Binary Coded Decimal) quick note (not from GfG)
+- Each decimal digit is written as its own 4-bit group: **59₁₀ = 0101 1001 (BCD)**, while pure binary of 59 = 111011. Codes 1010–1111 are invalid in BCD.
+
 ```mermaid
 flowchart LR
-  D["Decimal"] -->|divide by 2| B["Binary"]
-  B -->|group 3 bits| O["Octal"]
-  B -->|group 4 bits| H["Hexadecimal"]
-  B -->|multiply by powers of 2| D
+  D["Decimal"] -->|"divide by 2"| B["Binary"]
+  B -->|"group 3 bits"| O["Octal"]
+  B -->|"group 4 bits"| H["Hexadecimal"]
+  B -->|"multiply by powers of 2"| D
 ```
 Binary is the base language. Octal and hex are short forms of it.
 
-*Source (GfG): Base Conversions for Number System — https://www.geeksforgeeks.org/digital-logic/number-system-and-base-conversions/. The 254 check is the writer's own.*
+### Common exam traps & quick MCQ facts
+- Base of binary = **2**, octal = **8**, hex = **16**; largest digit in octal = **7**, in hex = **F (15)**.
+- Digit **8 or 9 cannot appear** in an octal number; "(128)₈" is invalid.
+- 1 octal digit = **3 bits**; 1 hex digit = **4 bits (a nibble)**; 2 hex digits = **1 byte**.
+- (11111111)₂ = **255** = (FF)₁₆ = (377)₈.
+- (11111110)₂ = **254**; (10000000)₂ = **128**.
+- n bits can represent **2ⁿ** values: 0 to 2ⁿ − 1 (unsigned).
+- 8-bit signed (2's complement) range = **−128 to +127**.
+- 1's complement has **two zeros**; 2's complement has **one**.
+- Decimal → binary integer: remainders read **bottom to top**; fraction: integer parts read **top to bottom**.
+- Some decimal fractions (e.g. 0.1) give a **non-terminating** binary fraction.
+- Hex is used for **memory addresses, colour codes (#FF0000), MAC addresses**.
+- BCD uses 4 bits per decimal digit; it is **not** the same as pure binary.
+
+### How to answer the previous questions
+- No previous questions are attached to this topic yet; the related written item "(11111110)₂ = ?" lives in the data-units topic. Likely patterns:
+- **"Convert (X)₁₀ to binary/octal/hex"** → show the division table, read remainders bottom-up; for hex/octal you may convert to binary first and group.
+- **"Convert (X)₂ / (X)₈ / (X)₁₆ to decimal"** → write the positional expansion and add (example 2).
+- **"Convert a fraction"** → multiply-by-base method (0.625 example).
+- **"Find 2's complement / subtract using 2's complement"** → invert + 1, add, discard carry (9 − 5 and 5 − 9 examples).
+- **MCQ "range of 8-bit signed number"** → −128 to +127.
+
+*Source (GfG): Base Conversions for Number System; 1's Complement vs 2's Complement Representation; 1's and 2's complement of a Binary Number — https://www.geeksforgeeks.org/digital-logic/number-system-and-base-conversions/ ; https://www.geeksforgeeks.org/digital-logic/difference-between-1s-complement-representation-and-2s-complement-representation-technique/ ; https://www.geeksforgeeks.org/dsa/1s-2s-complement-binary-number/. The 254 check, the 156/485/47/0.625 examples, the subtraction examples, the powers-of-2 table and the BCD note are the writer's own (not from GfG).*
 
 ## Computer Virus, Malware & Antivirus (0, 0)
 
 **Why it may come in exams:** "Full form of VIRUS" and "What is malware?" were asked in the chapter. Types of virus and protection are the natural follow-ups.
 
+### Malware — the big family
+- **Simple idea:** malware is any **"bad program"** — like a thief who enters your house. A virus is only one kind of thief; others are worms, Trojans, spies and kidnappers (ransomware).
+- **GfG definition:** "Malware (short for **malicious software**) is any program designed to harm, exploit or gain unauthorized access to systems, networks or devices."
+- **Malware** = any harmful software. Virus is one kind of malware.
+
 ### Virus
 - A **virus** is malicious software that **copies itself by attaching to other programs/files** and spreads when the file is run.
+- **GfG:** "A virus is a small piece of code hidden inside a normal program. It can make copies of itself and infect other programs."
+- **VIRUS full form (GfG):** **Vital Information Resources Under Seize**.
+- **Needs a host + user action:** a virus does nothing until the infected file is opened/run (unlike a worm).
 - **Damage:** deletes/corrupts files, slows the PC, steals keystrokes, uses memory and bandwidth.
 - **Spread by:** email attachments, pirated software, free downloads, infected USB/websites.
+- **Virus dropper (GfG):** a program, usually a **Trojan horse**, that installs the virus on the computer.
+
+#### Life cycle of a virus (not from GfG)
+1. **Dormant** — sits quietly inside a host file.
+2. **Propagation** — copies itself into other files/disks.
+3. **Triggering** — a date or event activates it.
+4. **Execution** — the payload runs (deletes files, shows message, steals data).
 
 ### Types of virus
 | Type | Note |
@@ -4184,6 +4480,28 @@ Binary is the base language. Octal and hex are short forms of it.
 | Polymorphic | Changes form to avoid detection |
 | Stealth, encrypted, multipartite, resident, direct-action, browser hijacker | Other types |
 
+#### Each virus type in more detail (GfG)
+| Type | How it works | Key exam point |
+|---|---|---|
+| **File (parasitic) virus** | Attaches to **.exe / .com** files; runs first, then gives control back to the program | Most common type |
+| **Boot sector virus** | Infects the **boot sector / MBR**; loads into memory **before the OS** | Hard to detect; spreads by USB/disks |
+| **Macro virus** | Written in **Visual Basic (VBA)**; lives in Word/Excel files; runs when the document opens | Spreads via documents and email |
+| **Source code virus** | Changes source code files; becomes active on compile/run | Targets developers |
+| **Polymorphic virus** | Uses a **mutation engine**; **signature changes** each copy, function stays the same | Beats signature-based antivirus |
+| **Encrypted virus** | Body is scrambled; a small decryptor unlocks it at run time | Hides from scanners |
+| **Email virus** | Inside attachments or links | Activates on open/click |
+| **Stealth virus** | Hides changes; shows a clean copy of files to the antivirus | "Hides from antivirus" |
+| **Tunneling virus** | Attaches to drivers/interrupt handlers to block antivirus | Persistent |
+| **Multipartite virus** | Infects **many areas at once** — files, boot sector, memory | Hard to remove |
+| **Armored virus** | Protects itself from analysis (obfuscation) | Resists reverse engineering |
+| **Browser hijacker** | Changes browser settings; redirects to bad sites | Home page changes by itself |
+| **Memory resident virus** | Stays in **RAM** after running | Infects files as they open |
+| **Direct action virus** | Acts only when run; infects files in a folder, then exits | Not memory resident |
+| **Overwrite virus** | Overwrites file content | Permanent data loss |
+| **Directory (cluster) virus** | Changes file path/directory entries | Files cannot be found |
+| **Companion virus** | Makes a same-name file with another extension, e.g. **Hello.com beside Hello.exe** | Virus runs instead of the program |
+| **FAT virus** | Damages the **File Allocation Table** | Files lost, system may fail |
+
 ### Malware types
 | Malware | What it does |
 |---|---|
@@ -4194,12 +4512,78 @@ Binary is the base language. Octal and hex are short forms of it.
 | **Spyware** | Secretly watches you |
 | **Adware** | Unwanted ads |
 | **Botnet** | Network of hijacked machines |
-- **Malware** = any harmful software. Virus is one kind of malware.
 - Famous: Morris worm 1988, ILOVEYOU 2000, Stuxnet 2010, WannaCry 2017.
+
+#### Malware types explained (GfG)
+- **Botnet:** many infected devices ("bots/zombies") controlled by one attacker; used for **DDoS** and spam without the owner knowing.
+- **Spyware:** secretly records activity — passwords, browsing history, personal data. A **keylogger** is a spyware that records keystrokes (not from GfG).
+- **Adware:** shows unwanted ads and tracks behaviour to target ads.
+- **Ransomware:** **locks or encrypts files and demands money**; "one of the most dangerous types of malware".
+- **Trojan horse:** looks like a useful program; once installed it gives the attacker access/control. It **does not replicate**.
+- **Worm:** **self-replicating**, spreads across networks **without user action**, eats bandwidth and resources.
+- **Rootkit:** hides deep in the system to keep attacker access (GfG lists it as a malware example).
+
+#### Real-world examples (GfG)
+| Type | Example | Impact |
+|---|---|---|
+| Ransomware | **WannaCry (2017)** | Encrypted hundreds of thousands of systems; hit hospitals |
+| Worm | **Stuxnet** | Attacked industrial (nuclear) control systems |
+| Trojan | **Emotet** | Became a platform delivering ransomware |
+| Spyware | **Pegasus** | Monitored journalists and officials |
+
+### Virus vs worm vs Trojan (exam favourite, not from GfG except the definitions)
+| Point | Virus | Worm | Trojan |
+|---|---|---|---|
+| Needs a host file? | **Yes** | No (standalone) | No (pretends to be a program) |
+| Self-replicates? | Yes | **Yes, by itself** | **No** |
+| Needs user action? | Yes (run the file) | **No** | Yes (user installs it) |
+| Spreads through | Infected files | Networks | Downloads, fake software |
+| Main harm | Corrupt files | Network slowdown, resource use | Back door, data theft |
+
+### Virus vs malware (GfG)
+| Category | Virus | Malware |
+|---|---|---|
+| Full form | Vital Information Resources Under Seize | **Malicious Software** |
+| Meaning | Executable code attached to files; can modify/delete data | Any program for unauthorized access/harm |
+| Types | Resident and non-resident | Viruses, worms, Trojans, ransomware, spyware |
+| Protection | Antivirus | Anti-malware |
+| Relation | **Virus is a type of malware** | Malware is the umbrella term |
+
+### Signs of infection (GfG)
+- Slow performance, programs open slowly, frequent freezing or crash.
+- **Browser redirects** and constant **pop-up ads**.
+- **Fake warnings** asking for payment ("your PC is infected, pay now").
+- Startup/shutdown problems; unexpected restarts.
+- Emails sent from your account without you; security tools turned off by themselves.
+
+### Antivirus — how it detects (GfG)
+- **Antivirus** = a program that **searches for, detects, prevents and removes** software infections; modern ones also catch worms, adware and other threats.
+- **Signature-based detection:** compares files with a **database of known malware signatures** (unique code strings). Fast and accurate for known malware, but **cannot catch new (zero-day) malware** — so the database must be **updated** regularly.
+- **Heuristic detection:** studies code structure and behaviour patterns to spot **suspicious** programs; catches **new/unknown** threats but may give **false positives**.
+- **Sandbox (dynamic) analysis:** runs the suspicious file in an **isolated virtual machine** and watches what it does (file changes, registry, network).
+- Antivirus scans files against a database of known malware and blocks/removes them.
+- **Quarantine** = moving a suspicious file into a locked area so it cannot run, before deleting/cleaning it.
+- **Examples (GfG):** Avast, Bitdefender, Kaspersky, Norton, Malwarebytes, SentinelOne, Microsoft MSRT; Windows Defender is built into Windows (not from GfG).
+
+#### Malware removal steps (GfG)
+1. Install a trusted anti-malware tool (e.g. Malwarebytes).
+2. **Update the definitions.**
+3. Run a **full system scan**.
+4. Review detected threats.
+5. **Quarantine** suspicious files.
+6. Delete or clean the confirmed ones.
+7. Restart if asked.
+8. Scan again to confirm.
 
 ### Protection
 - Install and update **antivirus**; update OS; do not open unknown attachments; strong passwords; **backups**; download from official sites; disable auto-run on USB.
-- **Antivirus** scans files against a database of known malware and blocks/removes them.
+- **GfG prevention checklist:**
+  - **Email:** verify the sender, do not click unknown links/attachments, never send personal data on request.
+  - **Browsing:** visit trusted sites only, prefer **HTTPS**.
+  - **System:** install OS and software **patches** regularly.
+  - **Devices:** disable **auto-run**, scan USB drives before use.
+  - **Apps:** download only from official sources; avoid suspicious pop-ups.
+  - **Network:** protect Wi-Fi with a strong password; use a **firewall** (firewall not from GfG).
 
 ```mermaid
 flowchart TD
@@ -4208,19 +4592,59 @@ flowchart TD
   M --> T["Trojan"]
   M --> R["Ransomware"]
   M --> S["Spyware / Adware"]
+  M --> B["Botnet / Rootkit"]
 ```
 Virus is only one member of the malware family.
 
-*Source (GfG): What is a Computer Virus; Malware and its Types — https://www.geeksforgeeks.org/ethical-hacking/what-is-a-computer-virus/ ; https://www.geeksforgeeks.org/ethical-hacking/malware-and-its-types/*
+### Common exam traps & quick MCQ facts
+- **VIRUS** = Vital Information Resources Under Seize; **Malware** = Malicious Software.
+- First PC virus commonly named: **Brain (1986)**, written in **Pakistan** (not from GfG).
+- **Creeper** (1971) is called the first computer worm/virus experiment (not from GfG).
+- A **worm** spreads **without user action**; a **virus** needs a host and user action.
+- A **Trojan** does **not** replicate.
+- **Macro virus** → Word/Excel documents, written in VBA.
+- **Boot sector virus** loads **before the OS**.
+- **Polymorphic** virus changes its signature every time.
+- **Ransomware** = encrypt + demand payment (WannaCry 2017).
+- **Botnet** computers are called **zombies**; used for **DDoS**.
+- **Keylogger** = records keystrokes (a spyware).
+- Signature-based antivirus **cannot** detect zero-day malware; heuristic can (with false positives).
+- Antivirus must be **updated** to know new signatures.
+- **Firewall ≠ antivirus**: firewall filters network traffic; antivirus scans files.
+
+### How to answer the previous questions
+- No previous questions are attached to this topic yet; the related items ("full form of VIRUS", "what is malware?") live in the acronyms topic. Likely patterns:
+- **"Full form of VIRUS"** → Vital Information Resources Under Seize.
+- **"What is malware? Types"** → GfG definition + the malware table (virus, worm, Trojan, ransomware, spyware, adware, botnet).
+- **"Difference between virus and worm / virus and Trojan"** → the virus vs worm vs Trojan table.
+- **"How does antivirus work?"** → signature, heuristic, sandbox + update + quarantine.
+- **"How to protect a computer from virus?"** → GfG prevention checklist (email, browsing, patches, USB, official apps, backup).
+
+*Source (GfG): What is a Computer Virus; Types of Viruses; Malware and its Types; Difference between Virus and Malware; What is Anti-Malware; Dynamic Malware Analysis (search summaries) — https://www.geeksforgeeks.org/ethical-hacking/what-is-a-computer-virus/ ; https://www.geeksforgeeks.org/computer-networks/types-of-virus/ ; https://www.geeksforgeeks.org/ethical-hacking/malware-and-its-types/ ; https://www.geeksforgeeks.org/computer-networks/difference-between-virus-and-malware/ ; https://www.geeksforgeeks.org/general-knowledge/what-is-anti-malware/ ; https://www.geeksforgeeks.org/ethical-hacking/dynamic-malware-analysis/. Virus life cycle, virus vs worm vs Trojan table, Brain/Creeper facts, keylogger and firewall notes are the writer's own (not from GfG).*
 
 ## Cache Memory & Memory Hierarchy (0, 0)
 
 **Why it may come in exams:** Memory questions (RAM, ROM, registers) already appear. Cache and the hierarchy come next; "LRU" appears in the acronym list.
 
 ### Cache memory
+- **Simple idea:** you keep the **books you use every day on your desk** and the rest in the library. The desk is small but you reach it instantly — that desk is the cache.
+- **GfG definition:** "Cache memory is a small, high-speed storage area in a computer. It stores copies of the data from frequently used main memory locations."
 - A **small, very fast memory between the CPU and RAM** that keeps copies of **frequently used data**.
 - Works because of **locality**: **temporal** (recently used data is used again) and **spatial** (nearby data is used next).
 - **Levels:** L1 (in CPU, fastest, smallest), L2, L3.
+
+#### Characteristics (GfG)
+- Extremely fast **buffer between RAM and CPU**; holds frequently requested data and instructions.
+- **Costlier than main memory, cheaper than CPU registers.**
+- Keeps pace with the high-speed CPU.
+- Built from **SRAM** (static RAM, flip-flops) — main memory is **DRAM** (capacitors, needs refresh).
+
+#### Cache levels (GfG + not from GfG)
+| Level | Where | Size (typical, not from GfG) | Speed |
+|---|---|---|---|
+| **L1 (primary)** | On the processor chip, inside each core | 32–64 KB per core | Close to register speed |
+| **L2 (secondary)** | Between L1 and RAM, usually on-chip | 256 KB – a few MB | Slower than L1 |
+| **L3** | Shared by all cores on the chip | Several MB | Slower than L2, faster than RAM |
 
 ### Hierarchy
 | Level | Memory | Speed | Size |
@@ -4230,10 +4654,55 @@ Virus is only one member of the malware family.
 | 3 | RAM | Fast | Medium |
 | 4 | Disk/SSD | Slow | Large |
 
+#### Memory hierarchy in detail (GfG)
+- **Why it exists:** fast memory is costly and small; big memory is cheap and slow. The hierarchy **mixes both** so the CPU sees memory that is almost as fast as cache and almost as big as disk.
+- **Internal (primary) memory:** registers, cache, main memory — directly accessed by the CPU.
+- **External (secondary) memory:** magnetic disk, optical disk, magnetic tape — accessed through I/O modules.
+- **Registers** — inside the CPU, usually 16–64 bits, fastest.
+- **Cache** — small fast memory close to the CPU.
+- **Main memory (RAM)** — SRAM (fast, used for cache) and DRAM (dense, needs refreshing).
+- **Secondary storage** — HDD, SSD; large, cheap, slow.
+- **Magnetic tape** — used mainly for **backup**; slowest (sequential access).
+
+```
+          /\         Registers   -> fastest, smallest, costliest per bit
+         /  \        Cache (L1, L2, L3)
+        /----\       Main memory (RAM)
+       /      \      SSD / Hard disk
+      /--------\     Optical disk / Magnetic tape -> slowest, largest, cheapest
+```
+
+| Moving DOWN the pyramid | Changes |
+|---|---|
+| Capacity | **Increases** |
+| Access time | **Increases** (slower) |
+| Cost per bit | **Decreases** |
+| Frequency of CPU access | Decreases |
+
+- **Advantages (GfG):** better performance, cost efficiency, good resource use, keeps hot data near the CPU.
+- **Disadvantages (GfG):** complex design, fast parts are expensive, higher latency for data in slow levels, extra management overhead.
+
 ### Hit and miss
 - **Hit:** data found in cache. **Miss:** not found; fetch from RAM.
 - **Hit ratio = hits ÷ (hits + misses)**; **miss ratio = 1 − hit ratio.**
 - Example: 90 hits, 10 misses → hit ratio 0.9.
+- On a miss, a new cache entry is made and the block is copied from main memory (GfG).
+
+#### Formulas (not from GfG except hit/miss ratio)
+- **Average Memory Access Time (AMAT) = Hit time + Miss rate × Miss penalty.**
+- **Simultaneous access:** Tavg = H × Tc + (1 − H) × Tm.
+- **Hierarchical access (look cache first):** Tavg = H × Tc + (1 − H) × (Tc + Tm).
+  - H = hit ratio, Tc = cache access time, Tm = main-memory access time.
+
+#### Worked examples (not from GfG)
+1. **Hit ratio from counts:** 450 hits, 50 misses → H = 450 ÷ 500 = **0.9**; miss ratio = **0.1**.
+2. **Average access time:** Tc = 10 ns, Tm = 100 ns, H = 0.9.
+   - Simultaneous: 0.9 × 10 + 0.1 × 100 = 9 + 10 = **19 ns**.
+   - Hierarchical: 0.9 × 10 + 0.1 × (10 + 100) = 9 + 11 = **20 ns**.
+   - AMAT form: 10 + 0.1 × 100 = **20 ns** (same as hierarchical).
+3. **Benefit of cache:** without cache every access takes 100 ns; with cache only ~20 ns → about **5 times faster**.
+4. **Direct-mapped address split:** main memory 64 KB (16-bit address), cache 2 KB, block 16 bytes.
+   - Lines = 2 KB ÷ 16 B = 128 → **index = 7 bits**; **offset = 4 bits** (16 bytes); **tag = 16 − 7 − 4 = 5 bits**.
 
 ### Mapping
 | Method | Idea |
@@ -4244,16 +4713,60 @@ Virus is only one member of the malware family.
 - Replacement: **LRU** (Least Recently Used) removes the block unused for longest.
 - **Advantages:** faster than RAM, lower access time. **Disadvantages:** costly, small, volatile.
 
+#### Mapping in detail (GfG)
+- **Direct mapping:** **i = j mod m** (i = cache line, j = memory block, m = number of lines). Address = **Tag | Index (line) | Block offset**. Problem: two blocks wanting the same line keep **overwriting** each other → **conflict misses**. Example: 8 blocks, 4 lines → block 4 goes to line 4 mod 4 = **0** and replaces block 0.
+- **Fully associative:** any block in any line. Address = **Tag | Offset** (no index). Tag is compared with **all** lines → best hit ratio but **complex, costly search hardware**.
+- **k-way set associative:** lines grouped into sets. **v = m ÷ k** sets; **set = j mod v**. Address = **Tag | Set index | Offset**. Example: 4 lines, 2-way → 2 sets; block 0 → set 0, block 1 → set 1, block 2 → set 0. Middle ground: fewer conflict misses than direct, smaller search than fully associative.
+
+| Point | Direct | Fully associative | Set associative |
+|---|---|---|---|
+| Where a block can go | One line only | Any line | Any line in one set |
+| Search cost | Lowest | Highest | Medium |
+| Conflict misses | Most | None | Few |
+| Hardware cost | Cheapest | Costliest | Medium |
+
+#### Replacement and write policies (not from GfG)
+| Policy | Meaning |
+|---|---|
+| **LRU** | Remove the block **not used for the longest time** |
+| **FIFO** | Remove the oldest loaded block |
+| **Random** | Remove any block |
+| **Write-through** | Write to cache **and** main memory at once (simple, slower) |
+| **Write-back** | Write only to cache; update memory when the block is removed (uses a **dirty bit**) |
+
 ```mermaid
 flowchart LR
   CPU["CPU"] --> C["Cache"]
-  C -->|hit| CPU
-  C -->|miss| RAM["RAM"]
+  C -->|"hit"| CPU
+  C -->|"miss"| RAM["RAM"]
   RAM --> C
 ```
 The CPU checks cache first. If the data is missing, it is fetched from RAM and kept in cache.
 
-*Source (GfG): Cache Memory in Computer Organization; Computer Memory — https://www.geeksforgeeks.org/computer-organization-architecture/cache-memory-in-computer-organization/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/. The numeric hit-ratio example is the writer's own.*
+### Common exam traps & quick MCQ facts
+- Cache is placed **between the CPU and main memory**.
+- Cache is made of **SRAM**; main memory is **DRAM**.
+- Fastest memory = **registers**; fastest *non-register* memory = **cache (L1)**.
+- Order by speed: **Registers > L1 > L2 > L3 > RAM > SSD > HDD > Tape**.
+- Moving down the hierarchy: size up, speed down, **cost per bit down**.
+- Cache works because of **locality of reference** (temporal + spatial).
+- Loops reuse data → **temporal** locality; arrays read in sequence → **spatial** locality.
+- **Hit ratio = hits / total accesses**; miss ratio = 1 − hit ratio.
+- **LRU** = Least Recently Used (replacement policy).
+- Direct mapping formula: **line = block mod number of lines**.
+- Fully associative has **no index field**.
+- Cache is **volatile** — data is lost at power off.
+- Magnetic tape = **sequential access**, used for backup.
+
+### How to answer the previous questions
+- No previous questions are attached to this topic yet. Likely patterns:
+- **"What is cache memory? Why is it faster?"** → GfG definition + locality + SRAM + levels table.
+- **"Explain the memory hierarchy with a diagram"** → ASCII pyramid + the "moving down" table + advantages.
+- **"Find hit ratio / average access time"** → formulas + worked examples 1-2.
+- **"Explain cache mapping techniques"** → the three mapping paragraphs + comparison table; add the address-split example for full marks.
+- **MCQ "LRU stands for?" / "Which memory is fastest?"** → traps list.
+
+*Source (GfG): Cache Memory in Computer Organization; Memory Hierarchy Design and its Characteristics; Computer Memory — https://www.geeksforgeeks.org/computer-organization-architecture/cache-memory-in-computer-organization/ ; https://www.geeksforgeeks.org/computer-organization-architecture/memory-hierarchy-design-and-its-characteristics/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/. The numeric examples, AMAT formulas, typical cache sizes and the replacement/write-policy table are the writer's own (not from GfG).*
 
 ## RAID (Redundant Array of Independent Disks) (0, 0)
 
