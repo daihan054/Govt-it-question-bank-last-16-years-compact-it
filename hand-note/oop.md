@@ -3204,6 +3204,33 @@ Since this bank already covers the four OOP pillars and class design in depth, d
 
 A **design pattern** is a proven, reusable solution to a commonly occurring software design problem — not finished code, but a template for how to structure a solution.
 
+- **Simple idea:** a recipe. Many cooks have faced "how do I make a fluffy cake?"; the recipe is the tested answer you adapt to your kitchen. A pattern is a tested answer to a design problem you adapt to your program.
+- **Origin (not from GfG):** the 1994 book *Design Patterns: Elements of Reusable Object-Oriented Software* by Gamma, Helm, Johnson and Vlissides — the **Gang of Four (GoF)** — described **23** classic patterns.
+- **Benefits (GfG):** reusability, a **shared vocabulary** for teams ("use an Observer here"), faster development with proven solutions, flexibility.
+
+### Pattern categories
+
+```
+Creational   : concerned with OBJECT CREATION      (Singleton, Factory)
+Structural    : concerned with how classes/objects are COMPOSED
+Behavioural   : concerned with how objects COMMUNICATE and share work
+              (Observer)
+```
+
+**Full list per category (GfG):**
+
+| Creational (how objects are made) | Structural (how objects are combined) | Behavioural (how objects talk) |
+|---|---|---|
+| Singleton | Adapter | Observer |
+| Factory Method | Decorator | Strategy |
+| Abstract Factory | Facade | Command |
+| Builder | Composite | Chain of Responsibility |
+| Prototype | Proxy | Template Method |
+| Object Pool, Lazy Initialization | Bridge | Iterator, State |
+| | Flyweight | Mediator, Memento, Visitor |
+
+- GoF counts: 5 creational, 7 structural, 11 behavioural = 23 (not from GfG).
+
 ### Three of the most commonly asked patterns
 
 ```
@@ -3220,6 +3247,16 @@ Observer (behavioural)    : one object (the "subject") notifies many
                           state changes - e.g. subscribers getting notified
                           when a YouTube channel uploads a new video
 ```
+
+### 1. Singleton pattern
+
+**Definition (GfG):** ensures a class has **only one instance** and provides a **global access point** to it.
+
+**Three components:**
+1. A **private static** variable holding the one instance.
+2. A **private constructor** — blocks `new Singleton()` from outside.
+3. A **public static factory method** `getInstance()` — the gateway that creates the instance once and returns it every time.
+
 ```java
 class Singleton {
     private static Singleton instance;
@@ -3230,15 +3267,139 @@ class Singleton {
     }
 }
 ```
-
-### Pattern categories
-
+**Test:**
+```java
+Singleton a = Singleton.getInstance();
+Singleton b = Singleton.getInstance();
+System.out.println(a == b);     // true  -> same single object
 ```
-Creational   : concerned with OBJECT CREATION      (Singleton, Factory)
-Structural    : concerned with how classes/objects are COMPOSED
-Behavioural   : concerned with how objects COMMUNICATE and share work
-              (Observer)
+
+**Implementation variants (GfG):**
+
+| Variant | Idea | Thread-safe? |
+|---|---|---|
+| Classic lazy | Create on first `getInstance()` call (code above) | **No** |
+| Synchronized method | `public static synchronized Singleton getInstance()` | Yes, but slower (lock on every call) |
+| Eager | `private static final Singleton INSTANCE = new Singleton();` — created at class load | Yes; may waste memory if never used |
+| Double-checked locking | Check `null`, lock, check again; field `volatile` | Yes, efficient |
+| Bill Pugh (static inner class) | Inner holder class creates instance when first accessed | Yes, lazy, no sync cost |
+| Enum singleton | `enum Singleton { INSTANCE; }` | Yes; safe against reflection and serialization |
+
+```java
+// Double-checked locking
+class DB {
+    private static volatile DB instance;
+    private DB() {}
+    static DB getInstance() {
+        if (instance == null) {                 // 1st check, no lock
+            synchronized (DB.class) {
+                if (instance == null)           // 2nd check, with lock
+                    instance = new DB();
+            }
+        }
+        return instance;
+    }
+}
 ```
+- **Uses:** logging, configuration manager, database connection manager, thread pools, caches.
+- **Advantages:** one consistent instance, saves memory, central access.
+- **Disadvantages:** acts like a global variable (tight coupling), hard to unit test, needs care with multiple threads.
+
+### 2. Factory Method pattern
+
+**Definition (GfG):** defines an interface for creating an object but lets **subclasses decide which class to instantiate**. The client asks a factory, not `new ConcreteClass()`.
+
+**Components:** Product (interface/abstract class) → Concrete Products → Creator/Factory interface → Concrete Creators.
+
+```java
+abstract class Vehicle { public abstract void printVehicle(); }          // Product
+class TwoWheeler extends Vehicle { public void printVehicle() { System.out.println("I am two wheeler"); } }
+class FourWheeler extends Vehicle { public void printVehicle() { System.out.println("I am four wheeler"); } }
+
+interface VehicleFactory { Vehicle createVehicle(); }                     // Creator
+class TwoWheelerFactory implements VehicleFactory { public Vehicle createVehicle() { return new TwoWheeler(); } }
+class FourWheelerFactory implements VehicleFactory { public Vehicle createVehicle() { return new FourWheeler(); } }
+
+public class GFG {
+    public static void main(String[] args) {
+        VehicleFactory f1 = new TwoWheelerFactory();
+        f1.createVehicle().printVehicle();          // I am two wheeler
+        VehicleFactory f2 = new FourWheelerFactory();
+        f2.createVehicle().printVehicle();          // I am four wheeler
+    }
+}
+```
+**Simple (static) factory variant — common in exams:**
+```java
+class ShapeFactory {
+    static Shape getShape(String type) {
+        if (type.equals("CIRCLE")) return new Circle();
+        if (type.equals("SQUARE")) return new Square();
+        return null;
+    }
+}
+// Shape s = ShapeFactory.getShape("CIRCLE");  -> caller never writes new Circle()
+```
+
+| Factory Method | Abstract Factory |
+|---|---|
+| Creates **one** product (with variants) | Creates **families** of related products (e.g. Windows button + Windows checkbox) |
+| Simpler | More complex |
+| One factory per product type | One factory per product family |
+
+- **Advantages:** hides creation logic, loose coupling (depends on abstractions), add new products without changing client code (open-closed principle).
+- **Disadvantages:** more classes; overkill for tiny programs.
+
+### 3. Observer pattern
+
+**Definition (GfG):** a **one-to-many** relationship — when the **subject's** state changes, all registered **observers** are notified and updated automatically. Also called **publish–subscribe**.
+
+**Components:** Subject (keeps list, `attach`/`detach`/`notify`), Observer (interface with `update()`), ConcreteSubject, ConcreteObserver.
+
+```java
+import java.util.*;
+interface Observer { void update(String weather); }
+class WeatherStation {                                  // subject
+    private final List<Observer> observers = new ArrayList<>();
+    void addObserver(Observer o) { observers.add(o); }
+    void setWeather(String w) {
+        for (Observer o : observers) o.update(w);       // notify all
+    }
+}
+class PhoneDisplay implements Observer { public void update(String w) { System.out.println("Phone Display: " + w); } }
+class TVDisplay    implements Observer { public void update(String w) { System.out.println("TV Display: " + w); } }
+// WeatherStation s = new WeatherStation();
+// s.addObserver(new PhoneDisplay()); s.addObserver(new TVDisplay());
+// s.setWeather("Sunny");
+// Output:
+// Phone Display: Sunny
+// TV Display: Sunny
+```
+- **Uses:** social-media/YouTube notifications, stock price tickers, GUI event listeners (button click listeners), MVC (model notifies views).
+- **Advantages:** loose coupling, observers can be added/removed at run time, automatic consistent updates.
+- **Disadvantages:** slow with very many observers, harder to debug (indirect calls), unexpected/unnecessary updates.
+
+```mermaid
+flowchart LR
+    S["Subject"] -->|"notifies"| O1["Observer 1"]
+    S -->|"notifies"| O2["Observer 2"]
+    S -->|"notifies"| O3["Observer 3"]
+```
+The Observer pattern's whole point is that the subject knows nothing about what each observer actually does with the notification — it just broadcasts a change.
+
+### Quick look at other frequently named patterns
+
+| Pattern | One-line meaning | Everyday example |
+|---|---|---|
+| Builder | Build a complex object step by step | `StringBuilder`, building a pizza order |
+| Prototype | Create by cloning an existing object | `clone()` |
+| Adapter | Convert one interface into another the client expects | Mobile charger adapter |
+| Decorator | Add behaviour to an object dynamically by wrapping it | Java I/O `BufferedReader(new FileReader())` |
+| Facade | One simple interface over a complex subsystem | "Start computer" button |
+| Proxy | Placeholder that controls access to another object | Lazy-loading image, security proxy |
+| Strategy | Swap algorithms at run time | Different payment methods |
+| Iterator | Walk a collection without exposing its structure | Java `Iterator` |
+| MVC (architectural) | Model–View–Controller separation | Web frameworks |
 
 | Pattern | Category | Solves |
 |---|---|---|
@@ -3246,19 +3407,33 @@ Behavioural   : concerned with how objects COMMUNICATE and share work
 | Factory | Creational | Object creation hidden from the caller |
 | Observer | Behavioural | One-to-many change notification |
 
-```mermaid
-flowchart LR
-    S[Subject] -->|notifies| O1[Observer 1]
-    S -->|notifies| O2[Observer 2]
-    S -->|notifies| O3[Observer 3]
-```
-The Observer pattern's whole point is that the subject knows nothing about what each observer actually does with the notification — it just broadcasts a change.
+### Common exam traps & quick MCQ facts
 
-*Source (GfG): Singleton Method Design Pattern, Design Patterns Tutorial — https://www.geeksforgeeks.org/system-design/singleton-design-pattern/, https://www.geeksforgeeks.org/system-design/software-design-patterns/*
+- GoF = Gang of Four; **23** patterns in 3 categories.
+- Singleton needs a **private constructor** + **static** getInstance().
+- Basic lazy Singleton is **not thread-safe**; fix with synchronized/double-checked locking/enum.
+- Factory = creational; Observer = behavioural; Adapter/Decorator/Facade/Proxy = structural.
+- Observer = publish/subscribe = one-to-many dependency.
+- Abstract Factory = "factory of factories" (families of objects).
+- `java.lang.Runtime.getRuntime()` is a real Singleton example in Java (not from GfG).
+- A pattern is a **template**, not a library or finished code.
+
+### How to answer likely questions
+
+- **What is a design pattern / categories:** definition + recipe analogy + 3-category table + GoF.
+- **Explain Singleton with code:** 3 components + lazy code + `a == b` test + thread-safe variant + uses.
+- **Explain Factory with code:** Vehicle example or simple ShapeFactory + advantages.
+- **Explain Observer with code:** WeatherStation example + diagram + uses.
+- **Factory vs Abstract Factory:** the 2-column table.
+
+*Source (GfG): Singleton Method Design Pattern, Design Patterns Tutorial — https://www.geeksforgeeks.org/system-design/singleton-design-pattern/, https://www.geeksforgeeks.org/system-design/software-design-patterns/, https://www.geeksforgeeks.org/system-design/observer-pattern-set-1-introduction/, https://www.geeksforgeeks.org/system-design/factory-method-for-designing-pattern/*
 
 ## SOLID Principles (0, 0)
 
 Given this bank already asks about the open-closed principle in the context of polymorphism, the full set of SOLID design principles is a plausible, closely related next topic, especially in software-engineering-leaning exam sets.
+
+- **What SOLID is:** five design guidelines for object-oriented classes that keep code **easy to change, easy to test and hard to break**. The acronym was popularised by **Robert C. Martin ("Uncle Bob")**; the name "SOLID" was coined by Michael Feathers (not from GfG).
+- **Simple idea:** OOP gives you tools (classes, inheritance, interfaces); SOLID tells you how to use those tools **well**.
 
 ### The five principles
 
@@ -3277,6 +3452,57 @@ D - Dependency Inversion       : depend on ABSTRACTIONS (interfaces), not on
                               concrete, low-level implementation details
 ```
 
+| Letter | Principle | One-line memory aid |
+|---|---|---|
+| S | Single Responsibility | One class, one job |
+| O | Open/Closed | Extend, don't edit |
+| L | Liskov Substitution | A subclass must not surprise its caller |
+| I | Interface Segregation | Small interfaces beat one big one |
+| D | Dependency Inversion | Depend on interfaces, not concrete classes |
+
+### S — Single Responsibility Principle (SRP)
+
+**Definition (GfG):** "A class should have only one reason to change."
+
+**Real-life (GfG):** in a bakery, one person bakes, another manages stock, another serves customers. If one person did everything, any change in any task would disturb them.
+
+**Violation → fix (Java version of GfG's example):**
+```java
+// BAD: three jobs, three reasons to change
+class Baker {
+    void bakeBread()        { System.out.println("Baking bread..."); }
+    void manageInventory()  { System.out.println("Managing inventory..."); }
+    void serveCustomers()   { System.out.println("Serving customers..."); }
+}
+// GOOD: one job each
+class BreadBaker       { void bakeBread()       { System.out.println("Baking high-quality bread..."); } }
+class InventoryManager { void manageInventory() { System.out.println("Managing inventory..."); } }
+class CustomerService  { void serveCustomer()   { System.out.println("Serving customers..."); } }
+```
+- Typical exam example: an `Invoice` class that calculates totals **and** prints **and** saves to the database → split into `Invoice`, `InvoicePrinter`, `InvoiceRepository`.
+- Benefits: focused classes, easier maintenance, lower coupling.
+
+### O — Open/Closed Principle (OCP)
+
+**Definition (GfG):** "Software entities should be open for extension, but closed for modification."
+
+**Violation:** a growing `if/else` chain that must be edited for every new payment method.
+```java
+// BAD
+class PaymentProcessor {
+    void process(String method, double amt) {
+        if (method.equals("card"))        System.out.println("Processing credit card: " + amt);
+        else if (method.equals("paypal")) System.out.println("Processing PayPal: " + amt);
+        // adding bKash means EDITING this tested method
+    }
+}
+// GOOD
+interface Payment { void process(double amt); }
+class CreditCard implements Payment { public void process(double a) { System.out.println("Processing credit card: " + a); } }
+class PayPal     implements Payment { public void process(double a) { System.out.println("Processing PayPal: " + a); } }
+class BKash      implements Payment { public void process(double a) { System.out.println("Processing bKash: " + a); } } // new class only
+```
+
 ### Worked example — Open/Closed in practice
 
 ```java
@@ -3291,14 +3517,86 @@ double totalArea(Shape[] shapes) {
 }
 // Adding "Triangle extends Shape" needs NO change to totalArea() at all
 ```
+- OCP is achieved with **abstraction + polymorphism** (interfaces/abstract classes and overriding).
 
-| Letter | Principle | One-line memory aid |
-|---|---|---|
-| S | Single Responsibility | One class, one job |
-| O | Open/Closed | Extend, don't edit |
-| L | Liskov Substitution | A subclass must not surprise its caller |
-| I | Interface Segregation | Small interfaces beat one big one |
-| D | Dependency Inversion | Depend on interfaces, not concrete classes |
+### L — Liskov Substitution Principle (LSP)
+
+**Definition (GfG):** child classes must be able to **replace** their parent classes without unexpected behaviour. (Named after Barbara Liskov, 1987 — not from GfG.)
+
+**Classic violation — Square extends Rectangle (GfG):**
+```java
+class Rectangle {
+    protected int w, h;
+    void setWidth(int w)  { this.w = w; }
+    void setHeight(int h) { this.h = h; }
+    int area() { return w * h; }
+}
+class Square extends Rectangle {
+    void setWidth(int w)  { this.w = this.h = w; }   // forces equal sides
+    void setHeight(int h) { this.w = this.h = h; }
+}
+// Caller written for Rectangle:
+Rectangle r = new Square();
+r.setWidth(5);
+r.setHeight(4);
+System.out.println(r.area());   // expected 20, prints 16  -> LSP broken
+```
+**Fix:** make both independent subclasses of an abstract `Shape` with their own `area()` — neither pretends to be the other.
+- Other LSP smells: a subclass that throws `UnsupportedOperationException` for an inherited method (e.g. `Penguin extends Bird` with `fly()`).
+
+### I — Interface Segregation Principle (ISP)
+
+**Definition (GfG):** "Clients should not be forced to depend on methods that are irrelevant to them."
+
+**Real-life (GfG):** give a vegetarian customer a vegetarian menu, not one huge menu with everything.
+```java
+// BAD: a fat interface
+interface Worker { void work(); void eat(); }
+class Robot implements Worker {
+    public void work() { System.out.println("Robot working"); }
+    public void eat()  { /* meaningless for a robot! */ }
+}
+// GOOD: small, focused interfaces
+interface Workable { void work(); }
+interface Eatable  { void eat(); }
+class Human implements Workable, Eatable { public void work(){} public void eat(){} }
+class Robot2 implements Workable         { public void work(){} }
+```
+
+### D — Dependency Inversion Principle (DIP)
+
+**Definition (GfG):** "High-level modules should not depend on low-level modules. Both should depend on abstractions." (Also: abstractions should not depend on details; details depend on abstractions.)
+
+```java
+// BAD: high-level class creates a concrete low-level class itself
+class DevelopmentTeam {
+    private GitVersionControl vc = new GitVersionControl();   // locked to Git
+}
+// GOOD: depend on an interface, receive it from outside (dependency injection)
+interface VersionControl { void commit(String msg); }
+class GitVersionControl implements VersionControl {
+    public void commit(String m) { System.out.println("Committing to Git: " + m); }
+}
+class DevelopmentTeam {
+    private final VersionControl vc;
+    DevelopmentTeam(VersionControl vc) { this.vc = vc; }    // injected
+    void commit(String m) { vc.commit(m); }
+}
+// new DevelopmentTeam(new GitVersionControl()).commit("init");
+// Output: Committing to Git: init
+```
+- **Dependency Injection (DI)** (constructor/setter injection) is the usual technique to apply DIP; frameworks like Spring do it automatically.
+- Benefit: easy testing — pass a fake `VersionControl` in a unit test.
+
+### Which OOP feature supports which principle
+
+| Principle | Main OOP tool used |
+|---|---|
+| SRP | Class decomposition, encapsulation |
+| OCP | Abstraction + polymorphism (overriding) |
+| LSP | Correct inheritance (true is-a) |
+| ISP | Many small interfaces |
+| DIP | Interfaces + dependency injection |
 
 ### Why SOLID matters
 
@@ -3310,16 +3608,44 @@ Looser coupling      : classes depend on abstractions, so one class can be
 Fewer bugs on change  : the open/closed principle means adding a feature
                      rarely risks breaking existing, tested code
 ```
+- GfG overall benefits: **maintainability, scalability, flexibility**; also better **testability** and **readability**.
+- Downsides if over-applied: too many tiny classes/interfaces, extra indirection for simple programs.
 
 ```mermaid
 flowchart TD
-    SOLID --> S[Single Responsibility]
-    SOLID --> O[Open/Closed]
-    SOLID --> L[Liskov Substitution]
-    SOLID --> I[Interface Segregation]
-    SOLID --> D[Dependency Inversion]
+    SO["SOLID"] --> S["Single Responsibility"]
+    SO --> O["Open/Closed"]
+    SO --> L["Liskov Substitution"]
+    SO --> I["Interface Segregation"]
+    SO --> D["Dependency Inversion"]
 ```
 Each SOLID letter is really its own guideline for keeping a class design flexible and hard to accidentally break — together they describe what a well-designed OOP system looks like.
+
+### Related design principles (often in the same question)
+
+- **DRY** — Don't Repeat Yourself.
+- **KISS** — Keep It Simple, Stupid.
+- **YAGNI** — You Aren't Gonna Need It.
+- **High cohesion, low coupling** — classes do one focused thing and depend little on each other.
+- **Composition over inheritance.**
+
+### Common exam traps & quick MCQ facts
+
+- SOLID = **S**ingle responsibility, **O**pen/closed, **L**iskov substitution, **I**nterface segregation, **D**ependency inversion.
+- "One reason to change" = **SRP**.
+- "Open for extension, closed for modification" = **OCP** (Bertrand Meyer, 1988 — not from GfG).
+- "Subtypes must be substitutable for base types" = **LSP**; Square/Rectangle is the classic violation.
+- "No client forced to depend on unused methods" = **ISP**.
+- "Depend on abstractions, not concretions" = **DIP**; implemented via **dependency injection**.
+- DIP ≠ DI: DIP is the principle; DI is a technique.
+- Replacing `if/else` on types with polymorphism is applying OCP.
+
+### How to answer likely questions
+
+- **State/explain SOLID:** the 5-row table + one line each + one example per letter (use the Java snippets).
+- **Explain OCP/LSP with example:** Payment/Shape for OCP; Square/Rectangle with the 20 vs 16 output for LSP.
+- **What is dependency inversion / injection:** DevelopmentTeam example + DIP vs DI line.
+- **Benefits of SOLID:** maintainability, scalability, flexibility, testability, loose coupling.
 
 *Source (GfG): SOLID Principles with Real Life Examples — https://www.geeksforgeeks.org/system-design/solid-principle-in-programming-understand-with-real-life-examples/*
 

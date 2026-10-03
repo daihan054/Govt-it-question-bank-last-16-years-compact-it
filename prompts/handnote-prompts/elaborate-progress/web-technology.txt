@@ -1,1 +1,3 @@
 # web-technology — 18 topics. One line per finished topic: done <topic#> <heading>
+done 1 HTML & Web Fundamentals (15, 30) | NOTE: GfG URL page and localStorage-vs-sessionStorage page returned 404
+done 2 JavaScript & jQuery (DOM, AJAX, Validation) (8, 16)

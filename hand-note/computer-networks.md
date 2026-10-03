@@ -6952,15 +6952,39 @@ IPv6 has so many addresses (2^128) that NAT is **not needed** — every device c
 ## WAN, Telephony & VoIP (SONET, ATM, PSTN, IPTV) (9, 5)
 
 ### WAN technologies
-A WAN connects networks over long distances. Older/typical WAN technologies: **SONET/SDH, ATM, Frame Relay, MPLS, leased lines, packet over SONET (PoS)**.
+A WAN connects networks over long distances (cities, countries). Older/typical WAN technologies: **SONET/SDH, ATM, Frame Relay, MPLS, leased lines (T1/E1), ISDN, packet over SONET (PoS)**, plus DSL, cable, satellite and Metro Ethernet for access.
+
+| WAN technology | Medium | Switching | Typical speed | Note |
+|---|---|---|---|---|
+| Leased line (T1/E1) | Copper/fibre | Dedicated circuit | 1.544 / 2.048 Mbps | Always-on, private |
+| ISDN | Telephone copper | Circuit | 64 kbps per B channel | Digital dial-up |
+| Frame Relay | Leased digital lines | Packet (variable frames) | up to ~45 Mbps | Virtual circuits (DLCI), no error recovery |
+| ATM | Fibre (SONET) / copper | Cell (53-byte fixed) | 155 Mbps – 622 Mbps+ | QoS for voice/video/data |
+| **SONET/SDH** | **Optical fibre only** | TDM, synchronous | 51.84 Mbps – 40 Gbps | Telecom backbone |
+| MPLS | Any | Label switching | Any | Modern carrier WAN |
+| Satellite / VSAT | Radio | — | kbps – Mbps | Remote areas, long delay |
+
+- **WAN that requires fibre optics** → **SONET/SDH** (FDDI is a fibre LAN/MAN).
+- **WAN that does not use Ethernet cable and is used for long distances** → technologies using telephone/fibre/radio links such as SONET, Frame Relay, leased line or satellite — pick the one in the options that is not Ethernet-based (verify against the option set).
 
 ### SONET (Synchronous Optical Network)
-A standard digital protocol from **Bellcore** (standardised by **ANSI**) to send large amounts of data over **optical fibre** over long distances. It carries many digital streams at once using lasers or LEDs. Mainly used in **North America**.
-- **Network elements:** STS multiplexer (electrical → optical and multiplexing), STS demultiplexer (optical → electrical), **regenerator** (repeater), **add/drop multiplexer** (insert or remove signals).
+A standard digital protocol from **Bellcore** (standardised by **ANSI**) to send large amounts of data over **optical fibre** over long distances. It carries many digital streams at once using lasers or LEDs. Mainly used in **North America**; the international equivalent is **SDH**.
+- **Network elements:** STS multiplexer (electrical → optical and multiplexing), STS demultiplexer (optical → electrical), **regenerator** (repeater), **add/drop multiplexer** (insert or remove signals without demultiplexing everything).
 - **Connections:** *section* (between neighbouring devices), *line* (between adjacent multiplexers), *path* (end to end).
-- **Four layers:** **Photonic** (physical; light = 1, no light = 0), **Section**, **Line**, **Path**.
-- **Speeds:** basic unit **OC-1 = 51.84 Mbps**; then OC-3, OC-12, OC-48, OC-192.
-- Advantages: long distance, low EMI, high rates, large bandwidth. Disadvantages: few compatible standards, extra multiplexing needed, high overhead, weak management for DWDM.
+- **Four layers:** **Path** (source to destination), **Line** (across a line between multiplexers), **Section** (across a physical section), **Photonic** (physical; light = 1, no light = 0).
+- **Frame:** STS-1 frame = **9 rows × 90 columns = 810 bytes**, sent every **125 µs** (8000 frames/s) → 810 × 8 × 8000 = **51.84 Mbps**. First 3 columns = transport overhead (9 × 3 = 27 bytes).
+- **Speeds:** basic unit **OC-1/STS-1 = 51.84 Mbps**; OC-n = n × 51.84 Mbps.
+
+| SONET | SDH | Rate |
+|---|---|---|
+| OC-1 / STS-1 | — | 51.84 Mbps |
+| OC-3 | STM-1 | 155.52 Mbps |
+| OC-12 | STM-4 | 622.08 Mbps |
+| OC-48 | STM-16 | 2.488 Gbps |
+| OC-192 | STM-64 | 9.953 Gbps |
+| OC-768 | STM-256 | 39.81 Gbps |
+
+- Advantages: long distance, low EMI, high rates, large bandwidth, self-healing rings (fast protection switching), standard multi-vendor. Disadvantages: few compatible standards, extra multiplexing needed, high overhead, weak management for DWDM.
 
 ### SONET vs SDH
 
@@ -6968,36 +6992,103 @@ A standard digital protocol from **Bellcore** (standardised by **ANSI**) to send
 |---|---|---|
 | Full form | Synchronous Optical Network | Synchronous Digital Hierarchy |
 | Developed by | ANSI | ITU-T |
-| Basic unit | OC-1 | STM-1 (155.52 Mbps) |
+| Basic unit | OC-1 / STS-1 (51.84 Mbps) | STM-1 (155.52 Mbps) |
 | Transport overhead | 9×3 = 27 bytes | 9×9 = 81 bytes |
 | Modes | Synchronous only | Synchronous and asynchronous |
-| Used in | North America | Europe and rest of the world |
+| Used in | North America | Europe, Asia (Bangladesh) and rest of the world |
+
+### WDM technology (short note)
+**WDM (Wavelength Division Multiplexing)** sends many signals on **one fibre using different wavelengths (colours) of light** — FDM for light. A multiplexer (prism/grating) combines them; a demultiplexer separates them. **CWDM** (coarse, ~18 channels, 20 nm spacing, cheap) and **DWDM** (dense, 40–160 channels, 0.8/0.4 nm spacing, long-haul backbones, with EDFA optical amplifiers). It multiplies fibre capacity without laying new cable. (See Multiplexing topic.)
 
 ### ATM (Asynchronous Transfer Mode)
-An **ITU-T** standard. Sends all types of traffic (data, voice, video) in small **fixed-size cells**. Connection-oriented cell switching.
-- **Cell = 53 bytes = 5-byte header + 48-byte payload.**
+An **ITU-T** standard. Sends all types of traffic (data, voice, video) in small **fixed-size cells**. Connection-oriented cell switching ("asynchronous" because cells are sent only when there is data, not in fixed time slots).
+- **Cell = 53 bytes = 5-byte header + 48-byte payload.** Small fixed cells keep delay and jitter low for voice and make hardware switching fast.
+- **Header fields:** GFC (4 bits, UNI only), **VPI** (8 bits UNI / 12 bits NNI), **VCI** (16 bits), **PT** payload type (3), **CLP** cell loss priority (1), **HEC** header error control (8 — CRC on the header).
 - **UNI header** (user–network interface, has a Generic Flow Control field). **NNI header** (between switches, has a 12-bit VPI).
 - **Virtual Path (VPC)** = a bundle of **Virtual Channels (VCC)**, identified by **VPI / VCI**.
-- **Layers:** AAL (ATM Adaptation Layer, makes 48-byte payloads), ATM layer (switching, multiplexing, congestion control), Physical layer.
-- Gives end-to-end quality of service for constant and variable rate traffic. Uses 20-byte NSAP addresses for signalling.
+- **Layers:** AAL (ATM Adaptation Layer, makes 48-byte payloads — AAL1 constant bit-rate voice, AAL2 variable bit-rate, AAL3/4 data, AAL5 IP data), ATM layer (switching, multiplexing, congestion control), Physical layer (often SONET).
+- Gives end-to-end quality of service for constant and variable rate traffic (service classes CBR, VBR, ABR, UBR). Uses 20-byte NSAP addresses for signalling.
+- **Downside:** "cell tax" (5/53 ≈ 9.4 % overhead), complex, path must be set up first; largely replaced by MPLS and Ethernet.
+
+```
+| GFC(4) | VPI(8) | VCI(16) | PT(3) | CLP(1) | HEC(8) |  48-byte payload  |
+|<-------------- 5-byte header (UNI) -------------->|
+```
+
+### PSTN, voice channel and DTMF
+- **PSTN (Public Switched Telephone Network):** the old circuit-switched telephone network. A voice channel is about **300–3400 Hz ≈ 3.1 kHz** wide.
+- **Maximum data rate of a 3.1 kHz voice channel:** by Shannon, C = B log2(1 + SNR). With SNR ≈ 30 dB (1000): C = 3100 × log2(1001) ≈ 3100 × 9.97 ≈ **30.9 kbps ≈ 33.6 kbps** (V.34 modem limit). 56 kbps (V.90) is reached only downstream when one end is digital. (not from GfG)
+- **DTMF (Dual-Tone Multi-Frequency):** each key = one low (row) + one high (column) frequency.
+
+| Hz | 1209 | 1336 | 1477 | 1633 |
+|---|---|---|---|---|
+| **697** | 1 | 2 | **3** | A |
+| **770** | 4 | 5 | 6 | B |
+| **852** | 7 | 8 | 9 | C |
+| **941** | * | 0 | # | D |
+
+So 697 Hz + 1477 Hz = key **3**.
+
+### Jitter and wander
+- **Jitter:** short-term variation of a signal's timing (or of packet delay). In packet networks it is the variation in delay between packets; it hurts voice and video. Measured in ms (packets) or unit intervals (digital lines).
+- **Wander:** slow, long-term timing variation.
+- ITU-T dividing point between jitter and wander = **10 Hz**: phase variation **above 10 Hz = jitter**, **below 10 Hz = wander** (not from GfG).
+- Fix for packet jitter: a **jitter buffer** at the receiver, QoS priority for voice.
 
 ### VoIP – Voice over Internet Protocol
-VoIP sends **voice as digital data packets over the Internet** instead of phone lines.
-- **How it works:** voice → converted to digital signals → sent as packets over broadband → if a normal phone number is called, converted back to analog before reaching it. Calls can start from a PC, smartphone or VoIP phone; also at Wi-Fi hotspots.
-- **Needs:** high-speed Internet, a VoIP phone or adapter (or PC with microphone and software).
-- **Advantages:** cheap long-distance and international calls, extra features (call forwarding, voicemail-to-email, video), no separate phone line. **Disadvantages:** fails in a power cut without backup, emergency-call problems, audio delay, variable quality.
+VoIP sends **voice as digital data packets over the Internet** instead of phone lines. (If an MCQ prints "VOID/VoIP stands for", the answer is **Voice over Internet Protocol**.)
+- **How it works:** voice → converted to digital signals (codec, e.g. G.711 64 kbps, G.729 8 kbps) → put in RTP/UDP/IP packets → sent over broadband → if a normal phone number is called, converted back to analog by a gateway before reaching it. Calls can start from a PC, smartphone or VoIP phone; also at Wi-Fi hotspots.
+- **Equipment needed to run VoIP:** high-speed Internet (cable modem/LAN/fibre), **IP phone** or **ATA (analog telephone adapter)** for an ordinary phone, or a PC/smartphone with **softphone** software, microphone and headset; on the provider side an **IP-PBX / softswitch**, **SIP server**, **VoIP gateway** to the PSTN, QoS-capable router/switch (PoE switch for IP phones), and session border controller (SBC) for security.
+- **Advantages:** cheap long-distance and international calls, extra features (call forwarding, voicemail-to-email, video), no separate phone line, often bundled free with broadband. **Disadvantages:** fails in a power cut without backup, emergency-call problems, audio delay, variable quality.
 - **VoIP vs traditional phone:** VoIP = digital, needs Internet, cheaper long distance, more features; traditional = analog, works in power cuts, direct emergency access.
-- **Protocols:** **SIP** (Session Initiation Protocol – sets up, changes and ends sessions; ports 5060/5061), **H.323** (ITU standard that lets telephones on the public phone network talk to computers on the Internet). **RTP** carries the voice, **RTCP** controls it.
+- **Protocols:** **SIP** (Session Initiation Protocol – sets up, changes and ends sessions; ports 5060/5061), **H.323** (ITU standard that lets telephones on the public phone network talk to computers on the Internet). **RTP** carries the voice, **RTCP** controls it. Others: MGCP, H.248/Megaco, IAX (Asterisk).
 - **H.323 parts:** *Terminal* (end device), *Gateway* (connects Internet and telephone network, translates H.323 ↔ PSTN), *Gatekeeper* (controls terminals in a zone), *MCU* (multi-party conferencing). Protocols: G.711/G.723.1 (compression), H.245 (negotiate compression), Q.931 (call set-up and release), H.225 (talk to the gatekeeper).
-- Voice quality depends on **delay, jitter** (delay variation) and packet loss. **IP telephony** means the same idea.
+- Voice quality depends on **delay** (< 150 ms one-way is good), **jitter** (delay variation) and **packet loss** (< 1 %). **IP telephony** means the same idea (telephone service over IP networks, inside a company or across the Internet).
 
-### Other terms asked in exams (not from GfG; standard telecom knowledge)
-- **PSTN:** the old circuit-switched telephone network. A voice channel of about 3.1 kHz bandwidth carries data through a modem at up to about 33.6–56 kbps.
-- **DTMF:** the dial tones; each key is a pair of frequencies (e.g. 697 Hz + 1477 Hz = key "3").
-- **HFC network:** hybrid fibre-coax cable TV network; a **CMTS** (Cable Modem Termination System) at the hub connects cable modems.
-- **IPTV:** television delivered as IP packets to a set-top box; the operator controls the quality.
-- **IPoE vs PPPoE:** PPPoE needs a username/password for each session; IPoE gets its IP directly by DHCP without login.
-- **Bangladesh terms:** **IIG** (Internet International Gateway), **IGW** (International Gateway for voice), **ICX** (Interconnection Exchange).
+```mermaid
+sequenceDiagram
+  participant A as IP phone A
+  participant P as SIP proxy
+  participant B as IP phone B
+  A->>P: INVITE
+  P->>B: INVITE
+  B->>A: 180 Ringing then 200 OK
+  A->>B: ACK
+  A->>B: RTP voice packets (both ways)
+  A->>B: BYE
+```
+
+### IPTV
+**IPTV (Internet Protocol Television)** delivers TV channels and video-on-demand as **IP packets** over a **managed operator network** to a **set-top box** or smart TV, instead of cable/satellite broadcast.
+- Live channels use **IP multicast** (IGMP join/leave when you change channels) so one stream serves many viewers; VoD uses unicast.
+- Services: live TV, **VoD**, time-shift/catch-up TV, interactive TV, EPG.
+- **IPTV vs OTT:** IPTV runs on the operator's own QoS-controlled network; OTT (YouTube, Netflix) streams over the open Internet with no quality guarantee.
+- Advantages: on-demand content, HD/4K quality, interactivity, triple play (TV + Internet + VoIP on one line). Disadvantages: needs high, stable bandwidth; sensitive to packet loss and jitter.
+
+### HFC and CMTS
+- **HFC (Hybrid Fibre-Coax):** fibre from the cable operator's head-end to neighbourhood nodes, then coaxial cable to homes.
+- **CMTS (Cable Modem Termination System):** installed in the **distribution hub/head-end**; receives data from the Internet and passes it to the **combiner** (which mixes it with TV channels) and talks to the subscribers' cable modems (DOCSIS standard).
+
+### IPoE vs PPPoE
+
+| Point | PPPoE | IPoE |
+|---|---|---|
+| Full form | Point-to-Point Protocol over Ethernet | IP over Ethernet |
+| Login | Username/password per session (PAP/CHAP) | No login; DHCP gives IP (identity by MAC/port, DHCP option 82) |
+| Session | Explicit PPP session (discovery + session stage) | No session layer |
+| Overhead | 8 extra bytes → MTU 1492 | Normal MTU 1500 |
+| Multicast/IPTV | Harder | Easier (good for IPTV) |
+| Use | Traditional DSL/FTTH broadband in BD | Modern FTTH, IPTV, carrier networks |
+
+(not from GfG)
+
+### Bangladesh telecom gateways (licensing terms)
+- **IIG – International Internet Gateway:** licensed operators that connect Bangladesh's Internet to the global Internet (via submarine cables SEA-ME-WE 4/5/6 and ITC); sell bandwidth to ISPs/NIX.
+- **IGW – International Gateway:** handles **international voice calls** in and out of the country.
+- **ICX – Interconnection Exchange:** switches **domestic calls between different operators** (e.g. GP ↔ Robi) and passes international traffic between operators and IGWs; helps BTRC monitor and bill.
+- **NIX – National Internet Exchange:** exchanges local Internet traffic between ISPs inside the country.
+- **TSCM:** commonly Technical Surveillance Counter-Measures — detecting illegal bugs/eavesdropping devices; in BTRC context it may refer to a traffic/spectrum monitoring system (verify).
+(This block is not from GfG; regulator facts — verify current licence details with BTRC.)
 
 ```mermaid
 flowchart LR
@@ -7007,7 +7098,37 @@ flowchart LR
 ```
 Two LANs in different cities are joined by routers over a WAN link.
 
-*Source (GfG): synchronous-optical-network-sonet, difference-between-sonet-and-sdh, asynchronous-transfer-mode-atm-in-computer-network, voice-over-internet-protocol-voip, internet-telephony-protocol-h-323 — https://www.geeksforgeeks.org/computer-networks/synchronous-optical-network-sonet/*
+### Common exam traps & quick MCQ facts
+- ATM cell = **53 bytes** (5 header + 48 payload).
+- SONET OC-1 = **51.84 Mbps**; STM-1 = OC-3 = **155.52 Mbps**; frame every **125 µs**.
+- SONET by ANSI (North America); SDH by ITU-T.
+- **SIP** and **H.323** = VoIP signalling; **RTP** = voice media.
+- H.323 lets PSTN phones talk to Internet computers.
+- DTMF 697 + 1477 Hz = **3**.
+- Voice channel ≈ **3.1 kHz**; modem limit ≈ **33.6 kbps** (56k downstream only).
+- Jitter vs wander dividing point = **10 Hz**.
+- CMTS sits in the HFC hub/head-end.
+- PPPoE needs login; IPoE uses DHCP.
+- IIG = Internet gateway; IGW = international voice; ICX = inter-operator exchange.
+- SONET/SDH **require optical fibre**.
+
+### How to answer the previous questions
+- **"Dividing point between wander and jitter"** → 10 Hz.
+- **"Max data rate of a 3.1 kHz PSTN voice channel"** → Shannon ≈ 30–33.6 kbps (choose 33.6 kbps / the Shannon value in options).
+- **"Common protocol for VoIP"** → SIP (or H.323).
+- **"VOID/VoIP stands for"** → Voice over Internet Protocol.
+- **"HFC device in the distribution hub passing data to the combiner"** → CMTS.
+- **"697 and 1477 Hz punched"** → 3.
+- **"Standard letting PSTN phones talk to Internet computers"** → H.323.
+- **"WAN technology requiring fibre"** → SONET.
+- **"WAN type not using Ethernet cable, long distance"** → SONET/leased line/satellite as per options.
+- **"Short notes: SONET/SDH, IP telephony, WDM, ATM"** → the four sections above.
+- **"Explain IPTV and VoIP"** → IPTV section + VoIP section.
+- **"Full forms and features of ICX, IGW, IIG"** → Bangladesh gateway block.
+- **"Function of TSCM; equipment for VoIP" (Bangla)** → TSCM line (verify) + equipment list.
+- **"IPoE vs PPPoE"** → the comparison table.
+
+*Source (GfG): synchronous-optical-network-sonet, difference-between-sonet-and-sdh, asynchronous-transfer-mode-atm-in-computer-network, voice-over-internet-protocol-voip, internet-telephony-protocol-h-323 — https://www.geeksforgeeks.org/computer-networks/synchronous-optical-network-sonet/ ; https://www.geeksforgeeks.org/computer-networks/asynchronous-transfer-mode-atm-in-computer-network/ ; https://www.geeksforgeeks.org/computer-networks/voice-over-internet-protocol-voip/*
 
 **Previous MCQ questions:**
 - **What is the acceptance value of dividing point between the wonder and jitter?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 201 (ET: IBA)]*

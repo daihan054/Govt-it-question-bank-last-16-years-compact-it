@@ -1042,43 +1042,111 @@ An LLM turns text to numbers, understands context with attention, and builds the
 ## Machine Learning Basics & Applications (2, 3)
 
 ### What is machine learning?
-Machine learning lets computers **learn from data** and make decisions **without being explicitly programmed** for every rule. It finds patterns in data and uses them to predict.
-- **Teaching a computer by example** (not explicit code) = **supervised learning**.
+Machine learning lets computers **learn from data** and make decisions **without being explicitly programmed** for every rule. GfG: ML "allows computers to learn from data and make decisions without explicit programming." It finds patterns in data and uses them to predict.
+- **Teaching a computer by example** (not explicit code) = **machine learning**, specifically **supervised learning** (examples with answers).
 
-### Why do we need ML?
-1. Solve problems too hard for fixed rules (image, speech, translation).
-2. Process very large data (fraud, traffic, demand forecast).
-3. Automate boring work (spam filter, chatbot, invoices).
-4. Personalise (music and product suggestions).
+**Classic definitions (not from GfG):**
+- **Arthur Samuel (1959)** — who also coined the term — "field of study that gives computers the ability to learn without being explicitly programmed."
+- **Tom Mitchell (1997)** — "A program learns from **experience E** with respect to **task T** and performance measure **P** if its performance at T, measured by P, improves with E." Example: spam filter — T = classify emails, E = emails labelled spam/not spam, P = % correctly classified.
 
-### The learning process (5 steps)
-1. **Data:** collect good, relevant data.
-2. **Algorithm:** choose one (classification, regression, clustering).
-3. **Training:** the algorithm learns patterns and builds a **model**.
-4. **Prediction:** the model works on new data.
-5. **Evaluation:** test on unseen data.
+**Analogy:** a child learns what a "cat" is not from a written rule ("4 legs, whiskers, meows") but from seeing many cats. ML does the same with data.
+
+### Traditional programming vs machine learning
+
+| Point | Traditional programming | Machine learning |
+|---|---|---|
+| Input | Data + **rules** (program) | Data + **answers** (labels) |
+| Output | Answers | **Rules** (the model) |
+| Who writes the logic | Programmer | Learned from data |
+| Change in data pattern | Programmer rewrites code | Retrain on new data |
+| Good for | Clear fixed rules (tax calculation) | Fuzzy patterns (face, speech, spam) |
+
+```
+Traditional:  Data + Program  --> Computer --> Output
+ML:           Data + Output   --> Computer --> Program (model)
+```
+
+### Why do we need ML? (GfG)
+1. **Solve complex problems** too hard for fixed rules (image, speech, translation, medical diagnosis).
+2. **Process very large data** — spot patterns, anomalies, forecasts (fraud, traffic, demand).
+3. **Automate** boring work (spam filter, chatbot, document processing).
+4. **Personalise** (music and product suggestions).
+
+### Key terms
+| Term | Meaning | Example (house price) |
+|---|---|---|
+| Dataset | Collection of examples | 5,000 past house sales |
+| Feature (attribute, input x) | A measurable property | Area, rooms, location |
+| Label (target, output y) | The answer to predict | Sale price |
+| Training | Letting the algorithm learn from data | Fitting a regression line |
+| Model | The learned pattern/function | price = 5,000 × area + … |
+| Prediction (inference) | Using the model on new data | Price of a new flat |
+
+### The learning process (5 steps, GfG)
+1. **Data:** collect good, relevant data (text, images, numbers) — quality matters most.
+2. **Algorithm:** choose one by task type (classification, regression, clustering).
+3. **Training:** the algorithm learns patterns from training data and builds a **model**.
+4. **Prediction:** the trained model applies learned patterns to new data.
+5. **Evaluation:** test on unseen data to check generalisation.
+
+(A fuller ML project life-cycle adds data **cleaning/pre-processing** and **feature engineering** before training, and **deployment + monitoring** after evaluation — not from GfG list.)
 
 - MCQ "Which is **not** part of the learning phase?" → **Model**. Collecting data, training data and the algorithm are steps; the **model is the output** of the learning phase.
 
+#### Worked example — learning a simple rule
+Data (hours studied → marks): (1, 35), (2, 45), (3, 55), (4, 65).
+Each extra hour adds 10 marks, starting from 25 → the model learns **marks = 10 × hours + 25**.
+Prediction: 5 hours → 10×5 + 25 = **75 marks**. Nobody wrote this rule; it was learned from data.
+
+```python
+from sklearn.linear_model import LinearRegression
+X = [[1], [2], [3], [4]]          # hours studied (feature)
+y = [35, 45, 55, 65]              # marks (label)
+m = LinearRegression().fit(X, y)  # training
+print(m.coef_, m.intercept_)      # [10.] 25.0  -> the learned rule
+print(m.predict([[5]]))           # [75.]       -> prediction
+```
+
 ### ML vs AI vs DL vs cloud
-- AI ⊃ ML ⊃ DL. ML is **not** a subset of cloud computing (that T/F statement is false). Cloud can only host ML.
+- AI ⊃ ML ⊃ DL. ML is **not** a subset of cloud computing (that T/F statement is **false**). Cloud can only **host** ML (e.g. AWS SageMaker, Google Vertex AI, Azure ML — not from GfG); ML belongs to AI.
+
+| Point | AI | ML | DL |
+|---|---|---|---|
+| Scope | Any technique making machines smart | Learning from data | Many-layer neural networks |
+| Includes rules? | Yes (expert systems) | No — learned | No — learned |
+| Example | Chess engine, chatbot | Spam filter | Face recognition |
 
 ### Common applications (name three)
 | Area | Use |
 |---|---|
-| Daily life | Netflix / YouTube recommendation, spam filter, voice assistant, face unlock |
-| Healthcare | Disease detection from X-ray and scans |
-| Banking | Fraud and unusual-spending detection |
-| Transport | Self-driving cars, traffic optimisation |
-| Shopping | Amazon product suggestions |
+| Daily life | Netflix / YouTube / Spotify recommendation, spam filter, voice assistant (Siri, Alexa, Google Assistant), face unlock |
+| Healthcare | Disease detection from X-ray, mammogram and scans (tumour, pneumonia); treatment planning |
+| Banking / finance | Fraud and unusual-spending detection; **credit scoring** (will the loan be repaid?) |
+| Transport | Self-driving cars, route optimisation (Google Maps traffic), ride pricing |
+| Shopping | Amazon product suggestions; Amazon Go automatic billing by cameras |
 | Security | Phishing and malware detection |
+| Manufacturing | Defect detection, **predictive maintenance** |
+| Language | Google Translate, auto-complete, chatbots |
 
-### Advantages and challenges
-- Good: automation, works on big data, personalisation.
-- Challenges: poor or biased data, **overfitting**, privacy, hard to explain, needs computing power and upkeep.
+**Three daily-life examples for a written answer:**
+1. **Email spam filter** — Gmail learns from spam/not-spam examples and moves junk mail.
+2. **Recommendations** — YouTube/Netflix suggest videos from your watch history.
+3. **Maps / ride apps** — predict traffic and arrival time from past trip data.
+(Others: face unlock, voice assistants, bKash/bank fraud alerts, social-media photo tagging.)
+
+### Advantages and challenges (GfG)
+- Good: automation, handles big data, finds hidden patterns, personalisation, improves with more data.
+- Challenges: poor or **biased** data → wrong results; **overfitting**; privacy of personal data; hard to explain (interpretability); needs computing power plus monitoring and maintenance after deployment.
 
 ### Types (short)
 Supervised, Unsupervised, Reinforcement (and semi-supervised, self-supervised). See the first topic for details.
+
+| Task | Type | Algorithm example |
+|---|---|---|
+| Predict a category | Supervised – classification | Decision tree, Naive Bayes |
+| Predict a number | Supervised – regression | Linear regression |
+| Group similar items | Unsupervised – clustering | K-Means |
+| Learn by reward | Reinforcement | Q-learning |
 
 ```mermaid
 flowchart LR
@@ -1090,7 +1158,26 @@ flowchart LR
 ```
 Data goes through training to make a model. The model is then tested on new data.
 
-*Source (GfG): introduction-machine-learning, types-of-machine-learning, applications-of-machine-learning (search summary) — https://www.geeksforgeeks.org/machine-learning/introduction-machine-learning/*
+### Common exam traps & quick MCQ facts
+- ML = learning from data **without explicit programming**.
+- Term "machine learning" coined by **Arthur Samuel (1959)** (not from GfG).
+- Tom Mitchell's definition uses **E, T, P** (experience, task, performance).
+- Learning by example with answers = **supervised learning**.
+- The **model** is the **output** of training, not a step of it.
+- ML is a subset of **AI**, not of cloud computing.
+- Traditional programming: data + rules → answers; ML: data + answers → rules.
+- Feature = input attribute; label = target output.
+- Overfitting = great on training data, poor on new data.
+- Spam filter, recommendation, face unlock, fraud detection = classic ML applications.
+
+### How to answer the previous questions
+- **"Teaching a computer by example rather than explicit programming"** (MCQ): **Machine learning (supervised learning)**.
+- **"Which is not part of the learning phase?"** (MCQ): **Model** (it is the result of learning).
+- **"ML is a subset of cloud computing (T/F)"**: **False** — ML is a subset of AI; cloud only provides infrastructure to run it.
+- **"What is ML? Name three daily-life applications"**: GfG definition + traditional vs ML table + spam filter, recommendations, maps (with one line each).
+- **"What is ML? Mention real-life applications"**: definition + learning steps + applications table.
+
+*Source (GfG): introduction-machine-learning, types-of-machine-learning, applications-of-machine-learning / real-life-applications-of-machine-learning — https://www.geeksforgeeks.org/machine-learning/introduction-machine-learning/, https://www.geeksforgeeks.org/machine-learning/real-life-applications-of-machine-learning/. Samuel and Mitchell definitions, traditional-vs-ML table, hours-marks example and code, cloud ML service names and the extended life-cycle note are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which AI application involves teaching a computer to perform a task by example,rather than through explicit programming?** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*
@@ -1103,45 +1190,126 @@ Data goes through training to make a model. The model is then tested on new data
 
 ## AI Search & Game Playing (Informed, Hill Climbing, Alpha-Beta) (1, 2)
 
+### Search in AI — the basic idea
+Many AI problems are "find a path from a start state to a goal state": route on a map, solving the 8-puzzle, the next chess move. A **search problem** has:
+- **Initial state** (start), **actions** (moves), **transition model** (what a move does), **goal test**, **path cost**.
+- The set of all states reachable = **state space**, usually drawn as a **search tree**.
+
+**Analogy:** finding a friend's house in a new city. **Uninformed** = walk every street one by one. **Informed** = you know the house is "north, about 2 km" — you walk mostly north (a heuristic).
+
 ### Uninformed vs informed search
-- **Uninformed (blind) search:** uses only the problem definition. No hint about how close the goal is. Examples: **BFS, DFS, DLS (depth-limited), IDDFS, UCS (uniform cost)**.
-- **Informed (heuristic) search:** uses a **heuristic** `h(n)`, an estimate of the distance to the goal. Examples: **A\*, Greedy Best-First Search**.
+- **Uninformed (blind) search:** GfG: "explores the search space without using any heuristic or additional knowledge about the goal." Uses only the problem definition. Examples: **BFS, DFS, DLS (depth-limited), IDDFS, UCS (uniform cost)**.
+- **Informed (heuristic) search:** GfG: "uses additional information called a heuristic to estimate how close a current state is to the goal." Uses `h(n)` = estimated cost from node n to the goal. Examples: **A\*, Greedy Best-First Search**.
 
 | Parameter | Informed | Uninformed |
 |---|---|---|
-| Extra knowledge | Heuristic / evaluation function | None |
+| Extra knowledge | Heuristic / evaluation function | None — only problem definition |
 | Strategy | Follows promising paths | Explores systematically |
 | Speed | Faster | Slower on big spaces |
 | Efficiency | Smaller search space | Explores many useless states |
+| Cost | Lower (guided) | Higher (exhaustive) |
 | Optimality | Optimal with a good (admissible) heuristic | Some (BFS, UCS) are optimal |
 | Memory | Often more (stores heuristic and queue) | Often less |
+| Evaluation function | Yes | No |
 | Best for | Large, complex problems | Small, simple problems |
+| Examples | A*, Greedy best-first | BFS, DFS, UCS, IDDFS |
 
-- Uses: GPS routing, game AI, robot path planning, puzzle solving (8-puzzle, Sudoku), scheduling.
+- Uses (GfG): GPS routing, game AI, robot path planning, search engines, puzzle solving (8-puzzle, Sudoku), scheduling, recommendation.
+
+#### Uninformed algorithms in one line each (properties not from GfG fetch)
+| Algorithm | Data structure | Complete? | Optimal? | Note |
+|---|---|---|---|---|
+| BFS | Queue (FIFO) | Yes | Yes (equal step cost) | Level by level; lots of memory |
+| DFS | Stack (LIFO) | No (infinite paths) | No | Deep first; little memory |
+| DLS | Stack + depth limit | No | No | DFS that stops at depth L |
+| IDDFS | Repeated DLS, L = 0,1,2… | Yes | Yes (equal cost) | BFS's optimality + DFS's memory |
+| UCS | Priority queue by g(n) | Yes | Yes | Expands cheapest path first |
+
+#### Informed algorithms
+- **Greedy best-first:** expand the node with the smallest **h(n)** only. Fast, but not optimal.
+- **A\***: expand the node with the smallest **f(n) = g(n) + h(n)**, where g(n) = cost so far from start, h(n) = estimated cost to goal. A* is optimal if h is **admissible** (never overestimates the true cost) — not from GfG fetch.
+
+**Worked A\* example:** from S, two options:
+- Node A: g = 2, h = 6 → f = 8
+- Node B: g = 4, h = 2 → f = 6
+A* expands **B first** (smaller f). Greedy also picks B (h = 2 < 6). If instead h(A) = 1, greedy picks A (h smallest) while A* compares f(A) = 3 vs f(B) = 6 and picks A too — but A* always accounts for cost already spent.
 
 ### Hill climbing
-- A **local search**, greedy algorithm. Start at any state, move to a **better neighbour**, stop when no neighbour is better.
-- Steps: (1) start with a random solution, (2) find neighbours, (3) move if better, (4) stop when nothing is better.
+- GfG: "a heuristic search algorithm used to find an optimal or near-optimal solution by repeatedly moving from the current state to a better neighbouring state based on an evaluation function."
+- A **local search**, **greedy** algorithm, a variant of **generate-and-test**. It keeps only the current state (no search tree, **no backtracking**).
+- **Analogy:** climbing a mountain in thick fog. You can only feel the ground around your feet, so you always step uphill. When every step goes down, you stop — but you may be on a small hill, not the highest peak.
+- Steps (GfG): (1) start with a random solution, (2) generate neighbours by small changes, (3) move if a neighbour is better, (4) stop when nothing is better.
 - Variants: **Simple** (take the first better neighbour), **Steepest-ascent** (check all neighbours, take the best), **Stochastic** (pick a random neighbour and decide by chance).
-- State-space terms: **local maximum** (better than neighbours but not best overall), **global maximum**, **plateau** (flat area), **ridge**, **shoulder**.
-- **Main problem = getting stuck at a local maximum** (exam answer). Others: plateau, ridge, no backtracking, depends on the start point.
-- Good: very little memory, fast when direction is clear, simple. Uses: scheduling, resource allocation, hyper-parameter search.
-- Fixes: random restart, **simulated annealing**.
+- State-space terms: **local maximum** (better than neighbours but not best overall), **global maximum** (best state), **plateau / flat local maximum** (all neighbours equal), **ridge** (narrow high area, hard to climb with single moves), **shoulder** (plateau with an uphill edge), **current state**.
+
+```
+ value
+   ^          global max
+   |   local     /\
+   |    max     /  \
+   |    /\     /    \___ plateau ___
+   |   /  \___/                     \
+   |  /                              \
+   +----------------------------------------> state
+```
+
+- **Main problem = getting stuck at a local maximum** (exam answer; Bangla MCQ "প্রধান সমস্যা" → **Local maximum**). Others: plateau, ridge, no backtracking, depends on the start point.
+- Good (GfG): very little memory, fast when direction is clear, problem independent, easy to customise. Uses: pathfinding, scheduling, resource allocation, game AI, hyper-parameter search.
+- Fixes: **random restart** (start again from several random points), **simulated annealing** (sometimes accept a worse move to escape), allow sideways moves for plateaus.
+
+**Worked example (GfG code idea):** maximise f(x) = −x² + 5, start x = 2.0, step 0.1.
+- f(2.0) = 1.0; neighbours 2.1 → 0.59, 1.9 → 1.39 → move to 1.9.
+- Keep moving left: 1.8, 1.7 … 0.1, 0.0. At x = 0, f = 5; neighbours ±0.1 give 4.99 → no better → **stop at x = 0, f = 5** (here the global max, because the curve has only one peak).
+
+```python
+def hill_climb(f, x, step=0.1):
+    while True:
+        best = max([x + step, x - step], key=f)   # best neighbour
+        if f(best) <= f(x):                         # no improvement
+            return x
+        x = best                                    # climb
+```
 
 ### Game playing: Minimax
-- Two players: **MAX** (wants a high score) and **MIN** (wants a low score). The game is a tree. MAX levels take the largest child, MIN levels take the smallest child. Values go up from the leaves.
-- Plain minimax checks **every** node.
+- Used for **two-player, zero-sum, perfect-information** games (chess, tic-tac-toe). This is **adversarial search**.
+- Two players: **MAX** (wants a high score) and **MIN** (wants a low score). The game is a tree. MAX levels take the largest child, MIN levels take the smallest child. Values go up from the leaves (computed by a **utility / evaluation function**).
+- Plain minimax checks **every** node: time **O(b^d)** (b = branching factor, d = depth) — not from GfG fetch.
+
+**Worked minimax example:**
+```
+            A (MAX)
+          /         \
+      B (MIN)      C (MIN)
+     /  |  \      /  |  \
+    3   5   6    9   1   2
+```
+B = min(3,5,6) = 3; C = min(9,1,2) = 1; A = max(3,1) = **3**. Minimax looked at all 6 leaves.
 
 ### Alpha-beta pruning
-- An optimisation of minimax. It **cuts branches that cannot change the final decision**.
+- An optimisation of minimax. GfG: it reduces "the number of nodes that Minimax needs to evaluate by skipping branches that cannot affect the final decision."
 - **α** = best value MAX can already guarantee. **β** = best value MIN can already guarantee. Start `α = −∞`, `β = +∞`.
 - **Prune when α ≥ β.**
-- At a MAX node: `α = max(α, child)`. At a MIN node: `β = min(β, child)`.
-- **Example (GfG):** Root A (MAX) has B and C (MIN). B has leaves 3, 5, 6 → B = 3. C has leaves 9, 1, 2. After C sees 9 then 1, β = 1 ≤ α = 3 → the leaf 2 is **pruned**. Answer A = 3.
-- **Why better than minimax:** same result, but fewer nodes are evaluated, so it is faster, uses less memory, and can search **deeper** in the same time.
-- Best case (not from GfG): with good move ordering it needs about `b^(d/2)` nodes instead of `b^d`.
+- At a MAX node: `α = max(α, child)`. At a MIN node: `β = min(β, child)`. α and β are passed **down** to children; values are passed **up**.
+
+**Step-by-step on the same tree:**
+1. Visit B (MIN) with α = −∞, β = +∞. Leaves 3, 5, 6 → β becomes 3 → B = 3.
+2. Back at A (MAX): α = max(−∞, 3) = **3**.
+3. Visit C (MIN) with α = 3, β = +∞. First leaf 9 → β = 9 (9 > 3, continue).
+4. Next leaf 1 → β = 1. Now **α = 3 ≥ β = 1** → **prune**: leaf 2 is never looked at. MIN at C will give at most 1, and MAX already has 3.
+5. A = max(3, 1) = **3** — same answer as minimax with fewer leaves evaluated.
+
+- **Why better than minimax:** same result, but fewer nodes are evaluated, so it is faster, uses less time, and can search **deeper** in the same time (= stronger play).
+- Best case (not from GfG): with good move ordering it needs about `b^(d/2)` nodes instead of `b^d` — effectively doubling search depth. Worst case (bad ordering) = same as minimax.
 - Limits: still costly for huge trees; needs good move ordering and a good evaluation function.
-- Uses: chess, checkers, Othello, tic-tac-toe.
+- Uses: chess, checkers, Othello, tic-tac-toe (IBM Deep Blue used alpha-beta search).
+
+| Point | Minimax | Alpha-beta pruning |
+|---|---|---|
+| Result | Optimal move | **Same** optimal move |
+| Nodes evaluated | All | Fewer (prunes useless branches) |
+| Time | O(b^d) | Best O(b^(d/2)), worst O(b^d) |
+| Extra values | None | α and β |
+| Depth reachable in same time | Less | About double (best case) |
 
 ```mermaid
 flowchart TD
@@ -1152,7 +1320,24 @@ flowchart TD
 ```
 Pick blind search when nothing is known, heuristic search when a distance estimate exists, local search for optimisation, and minimax for two-player games.
 
-*Source (GfG): difference-between-informed-and-uninformed-search-in-ai, introduction-hill-climbing-artificial-intelligence, alpha-beta-pruning-in-adversarial-search-algorithms — https://www.geeksforgeeks.org/artificial-intelligence/difference-between-informed-and-uninformed-search-in-ai/. The `b^(d/2)` point is not from GfG.*
+### Common exam traps & quick MCQ facts
+- Hill climbing's main problem = **local maximum** (also plateau, ridge).
+- Hill climbing is **greedy**, local, keeps no tree, **no backtracking**.
+- Simulated annealing / random restart help escape local maxima.
+- A*: **f(n) = g(n) + h(n)**; optimal with an **admissible** heuristic.
+- Greedy best-first uses only **h(n)**; UCS uses only **g(n)**.
+- BFS uses a **queue**; DFS uses a **stack**.
+- BFS, DFS, DLS, IDDFS, UCS = **uninformed**; A*, greedy = **informed**.
+- Alpha-beta prunes when **α ≥ β**; gives the **same** result as minimax.
+- α starts at −∞ (MAX's best), β at +∞ (MIN's best).
+- Minimax = adversarial search for two-player zero-sum games.
+
+### How to answer the previous questions
+- **"Hill climbing search এর প্রধান সমস্যা কোনটি?"** (MCQ): **Local maximum** (getting stuck at a local optimum).
+- **"Difference between informed and uninformed search"**: definitions + the 10-row table + examples (A* vs BFS/DFS) + when to use each.
+- **"How is α-β pruning better than minimax?"**: explain α, β and the α ≥ β rule, work the A/B/C tree showing the pruned leaf, then the minimax vs alpha-beta table (same answer, fewer nodes, deeper search, b^(d/2)).
+
+*Source (GfG): difference-between-informed-and-uninformed-search-in-ai, introduction-hill-climbing-artificial-intelligence, alpha-beta-pruning-in-adversarial-search-algorithms — https://www.geeksforgeeks.org/artificial-intelligence/difference-between-informed-and-uninformed-search-in-ai/, https://www.geeksforgeeks.org/artificial-intelligence/introduction-hill-climbing-artificial-intelligence/, https://www.geeksforgeeks.org/artificial-intelligence/alpha-beta-pruning-in-adversarial-search-algorithms/. The `b^(d/2)` point, BFS/DFS property table, A* admissibility, O(b^d), the fog analogy and the A* worked numbers are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Hill climbing search এর প্রধান সমস্যা কোনটি?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 188 (ET: N/A)]*

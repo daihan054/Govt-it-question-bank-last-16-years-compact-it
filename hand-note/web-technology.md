@@ -32,6 +32,27 @@ Source: `all-previous-year-answer/written-answers/web-technology.md` and `all-pr
 
 **HTML (HyperText Markup Language)** is the standard language for structuring content on the web — the single biggest topic in this chapter.
 
+### What is HTML? (simple first)
+- Think of a web page as a **house**: **HTML** is the bricks and walls (structure), **CSS** is the paint and decoration (style), **JavaScript** is the electricity (behaviour).
+- **HyperText** = text with **links** to other text. **Markup** = special **tags** around content that tell the browser what each part is ("this is a heading", "this is a list").
+- HTML is **not a programming language** — it has no loops or conditions; it only describes structure.
+- The **browser** (Chrome, Firefox, Edge) reads the HTML file and **converts/renders** it into the visible page.
+- Made by **Tim Berners-Lee** (1991, CERN). Latest version = **HTML5** (W3C recommendation 2014; now maintained by WHATWG as the "HTML Living Standard") *(dates: not from GfG)*.
+
+### Element, tag and attribute
+```html
+<a href="https://www.bb.org.bd" target="_blank">Bangladesh Bank</a>
+```
+| Part | Meaning |
+|---|---|
+| `<a ...>` | **Opening tag** |
+| `href="..."`, `target="_blank"` | **Attributes** — extra information, written as name="value" inside the opening tag |
+| `Bangladesh Bank` | **Content** |
+| `</a>` | **Closing tag** |
+| Whole thing | An **HTML element** = opening tag + content + closing tag |
+- **Empty (void) elements** have no content and no closing tag: `<br>`, `<hr>`, `<img>`, `<input>`, `<meta>`, `<link>`.
+- **Block** elements start on a new line and take full width (`<div>`, `<p>`, `<h1>`, `<ul>`, `<table>`); **inline** elements stay in the line (`<span>`, `<a>`, `<img>`, `<b>`).
+
 ### Basic structure of an HTML page
 
 ```html
@@ -46,8 +67,20 @@ Source: `all-previous-year-answer/written-answers/web-technology.md` and `all-pr
   </body>
 </html>
 ```
+- `<!DOCTYPE html>` tells the browser this is an HTML5 document (it is a declaration, not a tag).
 - `<html>` is the **root tag** — every other element sits inside it.
 - `<head>` holds metadata (title, links to CSS/scripts) that is *not* shown directly on the page; `<body>` holds the visible content.
+- **Minimum tags** for a valid page: `<!DOCTYPE html>`, `<html>`, `<head>`, `<title>`, `<body>`.
+- A fuller head (GfG boilerplate):
+```html
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bank home page">
+  <title>My Bank</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+```
 
 ### Common tags
 
@@ -66,6 +99,94 @@ Source: `all-previous-year-answer/written-answers/web-technology.md` and `all-pr
 ```
 - `alt` on `<img>` is required in practice — it is the text shown if the image fails to load, and it is what screen readers read aloud for accessibility.
 
+| Group | Tags (GfG cheat sheet) |
+|---|---|
+| Headings | `<h1>` (most important) … `<h6>` (least) |
+| Text | `<p>` paragraph, `<br>` line break, `<hr>` horizontal line, `<pre>` preformatted |
+| Formatting | `<b>`/`<strong>` bold/important, `<i>`/`<em>` italic/emphasis, `<u>`, `<sub>` H<sub>2</sub>O, `<sup>` x<sup>2</sup>, `<mark>`, `<code>`, `<small>` |
+| Containers | `<div>` block container, `<span>` inline container |
+| Lists | `<ul>`, `<ol>`, `<li>`, description list `<dl>`, `<dt>`, `<dd>` |
+| Tables | `<table>`, `<tr>`, `<th>`, `<td>`, `<caption>`, `<thead>`, `<tbody>`, `<tfoot>` |
+| Forms | `<form>`, `<input>`, `<textarea>`, `<select>`, `<option>`, `<button>`, `<label>`, `<fieldset>`, `<legend>` |
+| Media | `<img>`, `<audio>`, `<video>`, `<source>`, `<figure>`, `<figcaption>`, `<embed>`, `<object>`, `<iframe>` |
+| Links/resources | `<a href>` navigation, `<link>` CSS/icon, `<script>` JavaScript |
+| Entities | `&lt;` <, `&gt;` >, `&amp;` &, `&copy;` ©, `&nbsp;` space, `&quot;` " |
+- `<marquee>` = **non-standard** (deprecated) tag that makes text **scroll** across the page.
+- `<script>`, `<form>`, `<html>` are all valid built-in tags.
+
+### The `<div>` tag with an example
+- `<div>` = "division": a **block-level generic container** used to group elements so CSS/JS can style or move them together. It has **no meaning** by itself.
+```html
+<div class="card" style="border:1px solid #999; padding:10px;">
+  <h3>Savings Account</h3>
+  <p>Interest: 5% per year</p>
+</div>
+```
+- Output: a bordered box with a heading and a line of text. `<span>` does the same job **inline** (inside a line of text).
+
+### Image and link code (common written question)
+```html
+<!-- show an image -->
+<img src="images/logo.png" alt="Company logo" width="200" height="100">
+
+<!-- show a website URL as a link -->
+<a href="https://www.google.com" target="_blank">Visit Google</a>
+
+<!-- image that is also a link -->
+<a href="https://www.bangladesh.gov.bd"><img src="flag.png" alt="BD flag"></a>
+```
+- `<img>` attributes: **src** (path/URL of image, required), **alt** (alternate text), width, height, title.
+- `<a>` attributes: **href** (target URL), **target="_blank"** (open in new tab).
+
+### Lists — code and output
+```html
+<ol type="1">            <!-- type can be 1, A, a, I, i -->
+  <li>Bangla</li>
+  <li>English</li>
+</ol>
+<ul type="square">       <!-- disc (default), circle, square -->
+  <li>Tea</li>
+  <li>Coffee
+    <ul><li>Black</li><li>Milk</li></ul>   <!-- nested list -->
+  </li>
+</ul>
+```
+Output: `1. Bangla 2. English`, then bullets "Tea", "Coffee" with a nested bullet list "Black", "Milk".
+
+### Tables — code and output
+```html
+<table border="1">
+  <caption>Result Sheet</caption>
+  <tr><th>Roll</th><th>Name</th><th colspan="2">Marks</th></tr>
+  <tr><td rowspan="2">1</td><td>Rahim</td><td>80</td><td>A+</td></tr>
+  <tr><td>Karim</td><td>70</td><td>A</td></tr>
+</table>
+```
+- `<tr>` row, `<th>` header cell (bold, centred), `<td>` data cell, `<caption>` title.
+- **colspan="2"** — cell stretches over 2 **columns**; **rowspan="2"** — cell stretches over 2 **rows**.
+- Method for "write HTML for this table": count rows → one `<tr>` each; count cells → `<th>`/`<td>`; merged cells → colspan/rowspan; add `border="1"`.
+
+### Forms — code (hyperlink + lists + form question)
+```html
+<form action="/submit" method="post">
+  <label>Name:</label> <input type="text" name="name"><br>
+  <label>Password:</label> <input type="password" name="pwd"><br>
+  Hobbies:
+  <input type="checkbox" name="h" value="read"> Reading
+  <input type="checkbox" name="h" value="game"> Gaming<br>
+  Gender:
+  <input type="radio" name="g" value="m"> Male
+  <input type="radio" name="g" value="f"> Female<br>
+  <select name="city"><option>Dhaka</option><option>Khulna</option></select><br>
+  <textarea name="msg" rows="3" cols="30"></textarea><br>
+  <input type="submit" value="Submit">
+</form>
+```
+- **action** = where data goes; **method** = GET (data in URL) or POST (data in request body).
+- `type="password"` **hides characters** — so the attribute that hides password characters is **type**.
+- **Checkbox** = many choices allowed; **radio (option button)** = only one choice in a group (same `name`).
+- Other input types (GfG): email, date, file, number, submit, reset, button.
+
 ### HTML5 semantic elements
 
 Tags that describe their **meaning**, not just their appearance, so both browsers and developers understand the page's structure at a glance.
@@ -77,7 +198,20 @@ Tags that describe their **meaning**, not just their appearance, so both browser
 <section>      : a THEMATIC grouping of content within the page
 <nav>            : a block of navigation links
 ```
+- More (GfG): `<main>` (unique main content, one per page), `<aside>` (sidebar, related info), `<figure>`/`<figcaption>` (image + caption), `<details>`/`<summary>` (collapsible block), `<mark>` (highlight), `<time>`.
+- `<header>` and `<footer>` can appear **many times** (one per article/section), not only once per page.
 - Why they matter: they improve **accessibility** (screen readers understand the page structure), **SEO** (search engines weigh semantic structure), and code readability, compared to a page built entirely from generic `<div>`s.
+```html
+<header><h1>Daily News</h1><nav><a href="/">Home</a> <a href="/sports">Sports</a></nav></header>
+<main>
+  <section>
+    <h2>Sports</h2>
+    <article><h3>Bangladesh wins</h3><p>Full story...</p></article>
+  </section>
+  <aside>Most read</aside>
+</main>
+<footer>&copy; 2024 Daily News</footer>
+```
 
 ### HTML5 media, storage and graphics
 
@@ -93,6 +227,11 @@ localStorage              : persists data in the browser with NO
 sessionStorage              : persists data only for the CURRENT browser
                       tab/session — cleared when the tab closes
 ```
+- **HTML5 media tags:** `<audio>`, `<video>`, `<source>`, `<track>` (subtitles), `<embed>`; graphics `<canvas>`, `<svg>`.
+```html
+<video src="intro.mp4" width="320" controls autoplay muted></video>
+<audio controls><source src="song.mp3" type="audio/mpeg"></audio>
+```
 
 | Point | Canvas | SVG |
 |---|---|---|
@@ -100,6 +239,52 @@ sessionStorage              : persists data only for the CURRENT browser
 | Scaling | Loses quality when scaled up | Scales with NO quality loss |
 | Best for | Games, dynamic animation | Logos, icons, static graphics |
 | Drawn with | JavaScript | XML markup (or JS) |
+| DOM | One single element; can export as PNG/JPG | Every shape is a DOM element (events, CSS) |
+| Performance | Better with **many** objects / small surface | Better with **few** objects / large surface |
+| Modify via | Script only | Script and CSS |
+
+```html
+<canvas id="c" width="200" height="100"></canvas>
+<script>
+  var ctx = document.getElementById("c").getContext("2d");
+  ctx.fillStyle = "green";
+  ctx.fillRect(10, 10, 80, 50);   // draws a green rectangle
+</script>
+<svg width="100" height="100"><circle cx="50" cy="50" r="40" fill="red"/></svg>
+```
+
+#### localStorage vs sessionStorage (Web Storage API)
+| Point | localStorage | sessionStorage |
+|---|---|---|
+| Lifetime | **No expiry** — survives browser close | Until the **tab** is closed |
+| Scope | Same origin, all tabs | Same origin, **one tab** only |
+| Size | About 5 MB | About 5 MB |
+| Sent to server? | No | No |
+```js
+localStorage.setItem("theme", "dark");
+localStorage.getItem("theme");     // "dark"
+sessionStorage.setItem("step", "2");
+sessionStorage.removeItem("step");
+```
+- Both store **string key–value** pairs in plain text — never store passwords there. Cookies (≈4 KB) are different: they are sent with every HTTP request.
+
+### URL — Uniform Resource Locator
+- The **address** of a resource on the web. Example:
+```
+https://www.example.com:443/products/list.php?id=10#reviews
+\___/   \_____________/ \_/ \_______________/ \___/ \_____/
+scheme      host       port      path         query  fragment
+```
+- **scheme/protocol** (http, https, ftp, mailto), **domain/host**, optional **port**, **path** to file, **query string** (`?key=value&...`), **fragment** (`#section`) *(breakdown: not from GfG — GfG URL page 404)*.
+- **URI** is the general name; URL is a URI that gives the location.
+
+### How a browser loads a page (exam order)
+1. **DNS** resolves the domain name to an IP address.
+2. Browser opens a **TCP** connection (plus TLS for HTTPS) to the server.
+3. Browser sends an **HTTP request** (GET).
+4. Server sends the **HTTP response** (HTML page).
+5. Browser parses HTML and sends **more requests** for images, CSS, JS.
+- A page with **one embedded image** needs **at least 2 HTTP requests** (HTML + image), but with **persistent HTTP** a **single TCP connection** is enough.
 
 ### Static vs Dynamic websites
 
@@ -110,6 +295,17 @@ Dynamic website      : content is GENERATED on the fly (often from a
                     database), so different visitors, or the same visitor
                     at different times, can see different content
 ```
+| Aspect (GfG) | Static | Dynamic |
+|---|---|---|
+| Content | Same for all until edited | Changes per visitor/time |
+| Complexity | Simple | More complicated |
+| Update | Rarely | Frequently |
+| Load time | Faster | Slower |
+| Database | Not needed | Needed |
+| Languages | HTML, CSS, JavaScript | PHP, ASP/ASP.NET, CGI, AJAX, JSP, Node.js |
+| Application programs | None | Yes, server-side programs |
+| Cost | Lower | Higher |
+| Example | Personal portfolio | Facebook, online banking, news portal |
 
 ### Comments and website parts
 
@@ -118,18 +314,89 @@ HTML comment: <!-- this is not shown in the browser -->
 A website's basic parts: a DOMAIN NAME, WEB HOSTING (server space),
     web PAGES (HTML/CSS/JS files), and often a DATABASE for dynamic content
 ```
+- Visible parts of a page layout: **header**, **navigation menu**, **content/body**, **sidebar**, **footer**.
+- **Web design** = planning the layout, look and user experience of a website (colours, fonts, structure), done with HTML, CSS, design tools.
+- **Web hosting** = renting space on an always-on internet **server** so the site's files are reachable 24/7. Needed because a home PC is not always on, has no fixed IP, low bandwidth and weak security. Types: shared, VPS, dedicated, cloud *(types: not from GfG)*.
+- **Web portal** = a single gateway site that collects many services/information from different sources with login and personalisation (e.g. Bangladesh National Portal, Yahoo) *(not from GfG)*.
+
+### Website structures (navigation design) *(not from GfG)*
+| Structure | Shape | Use |
+|---|---|---|
+| **Linear / sequential** | Page 1 → 2 → 3 (next/previous) | Tutorials, online forms, slide shows |
+| **Tree / hierarchical** | Home at top, categories below, sub-pages below them | Most websites, e-commerce, university sites |
+| **Webbed / network** | Any page links to any page | Wikipedia |
+| **Hybrid** | Mix of above | Large portals |
+```
+Linear:  [Home] -> [Page 1] -> [Page 2] -> [Page 3]
+
+Tree:            [Home]
+               /   |    \
+         [About] [Products] [Contact]
+                  /     \
+             [Mobile]  [Laptop]
+```
+
+### HTML vs XML
+| HTML | XML |
+|---|---|
+| **Displays** data | **Stores/transports** data |
+| Fixed, predefined tags | User-defined tags |
+| Not case-sensitive, forgiving | Case-sensitive, strict (must be well-formed) |
+| Some closing tags optional | Every tag must close |
+- Advantage of XML: it describes data, so it suits using a **web page as a front end to a database** and data exchange.
+- **XSLT** transforms XML into HTML/other XML; XSLT processors are **context-oriented** (each rule is evaluated relative to the current matched node).
+
+### Role and limits of HTML + CSS only
+- **Role:** HTML gives the structure/content; CSS gives layout, colours, fonts, responsiveness.
+- With only HTML + CSS you can build **static** sites: portfolios, brochure sites, landing pages, documentation.
+- **Limitations:** no database, no login, no server-side processing, no real interactivity (calculations, validation need JavaScript), content must be edited by hand, cannot handle forms by itself.
 
 ```mermaid
 flowchart TD
-    H[html - root] --> He[head - metadata]
-    H --> B[body - visible content]
+    H["html - root"] --> He["head - metadata"]
+    H --> B["body - visible content"]
     B --> S1["header, nav"]
     B --> S2["article, section"]
-    B --> S3[footer]
+    B --> S3["footer"]
 ```
 Semantic HTML5 tags let the page's own markup describe its structure, instead of relying entirely on generic, meaningless `<div>` boxes.
 
-*Source (GfG): HTML5 Semantics, HTML Cheat Sheet - A Complete HTML Guide — https://www.geeksforgeeks.org/html/html5-semantics/, https://www.geeksforgeeks.org/html/html-cheat-sheet/*
+### Common exam traps & quick MCQ facts
+- Root tag = **`<html>`**; paragraph = **`<p>`**; button = **`<button>`** (or `<input type="button">`).
+- Unordered list = **`<ul>`**; ordered = **`<ol>`**; list item = `<li>`.
+- Linking documents = **hyperlink** (`<a href>`).
+- URL = **Uniform** Resource Locator (not "Universal").
+- First search engine = **Archie** (1990).
+- Newest HTML version = **HTML5**.
+- Password hiding attribute = **type** (`type="password"`).
+- Scrolling text = **`<marquee>`** (non-standard).
+- Browser converts/renders HTML documents.
+- `<img>`, `<br>`, `<hr>`, `<input>` are **empty** tags.
+- Comment = `<!-- ... -->`.
+- localStorage = no expiry; sessionStorage = tab only; both ~5 MB.
+- Canvas = raster + JS; SVG = vector + XML.
+- Browser order: **DNS → TCP → HTTP request → HTTP response**.
+- One page + one image: **2 HTTP requests**, one TCP connection is enough (persistent).
+- XSLT processors = **context oriented**.
+
+### How to answer the previous questions
+- **Root tag / ul / p / button / hyperlink / URL full form / HTML5 / marquee / type=password (MCQ)** → see quick facts.
+- **"What is HTML image tag?" / "Write code to show an image and a URL"** → `<img src alt>` + `<a href>` code block above.
+- **"What is URL? Example"** → definition + labelled URL diagram.
+- **"Write HTML code for this table/list"** → follow the table/list method; use colspan/rowspan, nested `<ul>`/`<ol>` with `type`.
+- **"HTML page with hyperlink, ordered list, unordered list, form (text box, check box, option button)"** → combine the list code + form code (radio = option button).
+- **"What is an HTML element?"** → opening tag + content + closing tag; attributes; empty elements.
+- **"Structure of an HTML page / minimum tags / comments"** → skeleton code + `<!-- -->`.
+- **"Static vs dynamic website / web design"** → GfG comparison table.
+- **"Parts of a website" / "Web portal and web hosting, need of hosting"** → domain, hosting, pages, database; hosting definition and reasons.
+- **"Linear vs tree website structure"** → structures table + ASCII drawings.
+- **"HTML and CSS — role and limitations"** → role/limits section.
+- **"header, footer, section, article" / "HTML5 media tags" / "div tag"** → semantic section, media list, div example.
+- **"Canvas vs SVG" / "localStorage vs sessionStorage"** → the two tables.
+- **"XML advantage over HTML" / "XSLT processors"** → HTML vs XML section.
+- **"Page with one embedded image" / "browser–server action order"** → browser-loading section.
+
+*Source (GfG): HTML5 Semantics, HTML Cheat Sheet - A Complete HTML Guide — https://www.geeksforgeeks.org/html/html5-semantics/, https://www.geeksforgeeks.org/html/html-cheat-sheet/ ; Static vs dynamic web pages — https://www.geeksforgeeks.org/html/difference-between-static-and-dynamic-web-pages/ ; SVG vs Canvas — https://www.geeksforgeeks.org/html/difference-between-svg-and-html-5-canvas/ ; HTML Tables — https://www.geeksforgeeks.org/html/html-tables/ ; HTML Forms — https://www.geeksforgeeks.org/html/html-forms/ ; localStorage/sessionStorage (search summary) — https://www.geeksforgeeks.org/javascript/localstorage-and-sessionstorage-web-storage-apis/. URL breakdown, website structures, web portal, hosting types and HTML dates are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the following is the root tag of the HTML document?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 6 (ET: BIBM)]*
@@ -184,45 +451,130 @@ Semantic HTML5 tags let the page's own markup describe its structure, instead of
 
 **JavaScript** makes a web page interactive by running code directly in the browser; **jQuery** is a popular library that makes common JavaScript tasks — especially working with the page's structure — much shorter to write.
 
+### What is JavaScript? (simple first)
+- HTML = structure, CSS = look, **JavaScript (JS) = behaviour** (react to clicks, check forms, change the page, talk to the server).
+- JS is a **scripting language**: a script is a program or sequence of instructions that is **interpreted or carried out by another program** (the browser's JS engine, e.g. V8 in Chrome), not compiled to machine code first.
+- JS runs on the **client side** (in the browser). PHP, ASP.NET, JSP run on the **server side**. (Node.js lets JS run on servers too.)
+- Created by **Brendan Eich** at Netscape in **1995**; standard name **ECMAScript** *(not from GfG)*. JavaScript is **not** Java.
+
+### Where to put JavaScript in HTML
+JS code goes inside the **`<script>`** tag — in the `<head>`, in the `<body>`, or in an **external file**.
+```html
+<head>
+  <script>  function hi() { alert("Hi"); }  </script>       <!-- internal, in head -->
+  <script src="bankScript.js"></script>                       <!-- external file -->
+</head>
+<body>
+  <button onclick="hi()">Click</button>                        <!-- inline event -->
+  <script> document.write("Hello World"); </script>           <!-- in body -->
+</body>
+```
+- Put scripts at the **end of body** or use `defer` so the page loads first *(not from GfG)*.
+- Loading a script named "bankScript" **using JS itself** (dynamic loading):
+```javascript
+var s = document.createElement("script");   // make a new <script> element
+s.src = "bankScript.js";                     // point it at the file
+document.head.appendChild(s);                // add it -> browser downloads and runs it
+```
+
+### Basics of the language
+```javascript
+var a = 10;          // function-scoped, can be re-declared (old style)
+let b = 20;          // block-scoped, can be changed
+const PI = 3.14;     // block-scoped, cannot be re-assigned
+let arr = ['a', 'b', 'c'];            // ARRAY uses square brackets
+let obj = { name: "Rahim", age: 25 }; // OBJECT uses key: value pairs in braces
+document.write("Hello World");        // writes into the page
+console.log("debug");                 // writes to the browser console
+alert("Saved!");                      // popup box
+```
+- `var a = {'a','b','c'}` is **invalid** — braces need `key: value`; a list of values needs `[ ]`.
+- Data types: Number, String, Boolean, Undefined, Null, Object, Symbol, BigInt.
+- `"3" + "4"` → **"34"** (string concatenation). `"3" * "4"` → 12 (converted to numbers). `3 + "4"` → "34".
+- `==` compares value after type conversion (`"5" == 5` true); `===` compares value **and** type (`"5" === 5` false).
+
 ### The DOM (Document Object Model)
 
 The browser represents the whole page as a **tree of objects**, which JavaScript can read and change — this is how a script updates what's on screen without reloading the page.
+```
+document
+  └─ html
+      ├─ head ─ title
+      └─ body
+          ├─ h1
+          └─ div#myDiv ─ "text"
+```
 ```javascript
 document.getElementById("myDiv").innerHTML = "New text";   // change content
 document.getElementById("myDiv").style.color = "red";       // change style
 ```
 
-### jQuery basics
-
-```javascript
-$("#myDiv").html("New text");     // jQuery equivalent - much shorter
-$("p").css("color", "blue");       // change EVERY <p> at once
-$("#btn").click(function() { ... }); // attach a click HANDLER
-```
-- jQuery simplifies DOM selection/manipulation, event handling, animations, and — especially — AJAX calls, compared to writing plain JavaScript.
-
-### AJAX (Asynchronous JavaScript and XML)
-
-Lets a page fetch new data from the server **in the background**, without reloading the whole page.
-```javascript
-$.ajax({
-    url: "data.php",
-    method: "GET",
-    success: function(response) { $("#result").html(response); }
-});
-
-$.get("data.php", function(data) { ... });     // shortcut for a GET request
-$.load("data.php", function() { ... });          // loads a URL's content
-                                                  //   straight into an element
-```
-
-| Method | Purpose |
+#### Selecting elements
+| Method | Returns |
 |---|---|
-| `$.ajax()` | Full control — any HTTP method, headers, error handling |
-| `$.get()` | Shortcut for a simple GET request |
-| `$.load()` | Fetches HTML and inserts it directly into an element |
+| `document.getElementById("id")` | One element with that id |
+| `document.getElementsByClassName("c")` | Collection of elements with the class |
+| `document.getElementsByTagName("p")` | Collection of `<p>` elements |
+| `document.querySelector("#id .c")` | First element matching a CSS selector |
+| `document.querySelectorAll("p")` | All matching elements |
 
-### Common JavaScript concepts asked about
+#### Changing content, value, attributes and style (GfG)
+```javascript
+var el = document.getElementById("demo");
+el.innerHTML   = "<b>Bold</b> text";   // sets HTML (tags are rendered)
+el.textContent = "<b>Bold</b> text";   // sets plain text (tags shown as text)
+document.getElementById("name").value = "Karim";        // change an INPUT's value
+document.getElementById("image").setAttribute("src", "new-image.jpg"); // change attribute
+document.getElementById("image").src = "new-image.jpg";                 // same, shorter
+el.getAttribute("class");  el.removeAttribute("title");
+el.style.color = "red";  el.style.cssText = "color: blue; font-size: 18px;";
+el.classList.add("active"); el.classList.remove("active"); el.classList.toggle("active");
+var p = document.createElement("p"); p.textContent = "New"; el.appendChild(p); // add element
+p.remove();                                                                     // delete element
+```
+- "Display element by id": `document.getElementById("x").style.display = "block";` (hide: `"none"`), or read its content with `.innerHTML`.
+
+#### Events
+`onclick`, `onchange`, `onsubmit`, `onload`, `onmouseover`, `onkeyup`, `onfocus`.
+```javascript
+document.getElementById("btn").addEventListener("click", function () {
+    alert("Clicked!");
+});
+```
+
+### Opening a new window/tab
+```html
+<a href="http://www.example.com" target="_blank">new window/tab</a>
+```
+`window.open("http://www.example.com", "_blank");` does the same in JS. The underscore in `_blank` is required.
+
+### Hoisting (GfG)
+- **Definition:** JavaScript moves **declarations** of variables, functions and classes to the **top of their scope** during the compile phase. Only declarations are hoisted, **not initialisations**.
+```javascript
+console.log(a);   // undefined  (var is hoisted and set to undefined)
+var a = 5;
+
+console.log(b);   // ReferenceError: Cannot access 'b' before initialization
+let b = 10;       // let/const are hoisted but stay in the Temporal Dead Zone (TDZ)
+
+greet();          // "Hello"  -> function declarations are hoisted completely
+function greet() { console.log("Hello"); }
+
+hello();          // TypeError: hello is not a function
+var hello = function () { console.log("Hi"); };  // only the var is hoisted
+```
+- **TDZ** = time between entering the scope and the `let/const` line; any access throws ReferenceError.
+- Classes are hoisted but also in the TDZ.
+| Declared with | Hoisted? | Value before the line |
+|---|---|---|
+| `var` | Yes | `undefined` |
+| `let` / `const` | Yes (TDZ) | ReferenceError |
+| function declaration | Yes, fully | Callable |
+| function expression (`var f = function`) | Only the var | TypeError when called |
+
+### Closure (GfG)
+- **Definition:** a closure is a **function together with its lexical environment**, so an inner function can still use the outer function's variables **after the outer function has finished**.
+- **Lexical scope** = what a function can see depends on **where it is written**, not where it is called.
 
 ```javascript
 // Hoisting: variable/function DECLARATIONS are moved to the top of their
@@ -240,12 +592,87 @@ const counter = outer();
 counter();   // 1
 counter();   // 2
 ```
+- `count` cannot be changed from outside → **data privacy / encapsulation**.
+- Uses: private variables, module pattern/IIFE, callbacks, `setTimeout`, event handlers.
+- Drawbacks: extra memory (possible leaks); the **loop trap** — with `var` in a loop, all closures share one variable (prints 3 3 3); use `let` to fix.
 ```
 "3" + "4"    -> "34"   (string concatenation, NOT addition, since + on two
                         strings joins them)
 ```
 
-### Form validation example
+### jQuery basics
+
+```javascript
+$("#myDiv").html("New text");     // jQuery equivalent - much shorter
+$("p").css("color", "blue");       // change EVERY <p> at once
+$("#btn").click(function() { ... }); // attach a click HANDLER
+```
+- jQuery simplifies DOM selection/manipulation, event handling, animations, and — especially — AJAX calls, compared to writing plain JavaScript.
+- `$` = the jQuery function; selectors are CSS selectors: `#id`, `.class`, `tag`.
+- Wait for the page: `$(document).ready(function(){ ... });`
+- Include it: `<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>` *(version: not from GfG)*.
+| Task | Plain JS | jQuery |
+|---|---|---|
+| Set text | `document.getElementById("d").innerHTML = "Hi"` | `$("#d").html("Hi")` |
+| Read input | `document.getElementById("e").value` | `$("#e").val()` |
+| Change attribute | `el.setAttribute("src","a.png")` | `$("#img").attr("src","a.png")` |
+| Hide | `el.style.display="none"` | `$("#d").hide()` |
+
+### AJAX (Asynchronous JavaScript and XML)
+
+Lets a page fetch new data from the server **in the background**, without reloading the whole page. Example: Google search suggestions, "load more" comments, checking whether a username is free.
+
+#### Working procedure (GfG, five steps)
+1. An **event** happens on the page (click, key press).
+2. JavaScript creates an **XMLHttpRequest** object.
+3. The object **sends a request** to the server.
+4. The **server processes** it and sends back a response (text, HTML, XML or JSON).
+5. JavaScript **reads the response** and **updates part of the page** — no full reload.
+
+```mermaid
+flowchart LR
+    U["User event"] --> X["Create XMLHttpRequest"]
+    X --> R["Send request to server"]
+    R --> S["Server processes, sends response"]
+    S --> J["JS reads response"]
+    J --> D["Update part of page via DOM"]
+```
+
+```javascript
+var req = new XMLHttpRequest();
+req.open("GET", "data.php", true);       // true = asynchronous
+req.onreadystatechange = function () {
+  if (req.readyState === 4 && req.status === 200) {   // 4 = done, 200 = OK
+    document.getElementById("result").innerHTML = req.responseText;
+  }
+};
+req.send();
+```
+- **readyState**: 0 not initialised, 1 connection established, 2 request received, 3 processing, **4 finished and response ready**.
+- Modern alternative: `fetch("data.php").then(r => r.text()).then(t => ...)` *(not from GfG)*.
+
+#### jQuery AJAX methods
+```javascript
+$.ajax({
+    url: "data.php",
+    method: "GET",
+    success: function(response) { $("#result").html(response); },
+    error: function() { alert("Failed"); }
+});
+
+$.get("data.php", function(data) { $("#result").html(data); });   // shortcut for a GET request
+$("#result").load("data.php");     // load() is called ON an element: loads a URL's
+                                    //   content straight into that element
+```
+
+| Method | Purpose |
+|---|---|
+| `$.ajax()` | Full control — any HTTP method, headers, error handling, sync or async |
+| `$.get()` | Shortcut for a simple GET request; you handle the data in a callback |
+| `$(selector).load()` | Fetches HTML/text and inserts it directly into the selected element |
+- Rule of thumb: **ajax = most flexible**, **get = GET only, simpler**, **load = simplest, puts result straight into an element**. (`$.post()` is the POST shortcut.)
+
+### Form validation examples
 
 ```javascript
 function validateEmail(email) {
@@ -254,17 +681,117 @@ function validateEmail(email) {
 }
 ```
 - A regular expression (regex) checks the email has the shape `text@text.text`, with no spaces — a common validation pattern.
+- Regex quick key: `^` start, `$` end, `[A-Z]` one capital letter, `\d` one digit, `{8}` exactly 8 times, `+` one or more, `\s` space, `[^...]` not these.
+
+#### jQuery email validation
+```html
+<input type="text" id="email"> <button id="chk">Check</button> <span id="msg"></span>
+<script>
+$("#chk").click(function () {
+  var email = $("#email").val().trim();
+  var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  $("#msg").text(ok ? "Valid email" : "Invalid email")
+           .css("color", ok ? "green" : "red");
+});
+</script>
+```
+
+#### Customer number = 3 uppercase letters + district code + 8 digits
+(Assuming the district code is 2 digits, e.g. `DHA01` + 8 digits → `DHA0112345678`.)
+```javascript
+function validateCustomer(no) {
+  var pattern = /^[A-Z]{3}\d{2}\d{8}$/;   // 3 capitals, 2-digit district, 8 digits
+  if (pattern.test(no)) { return "Valid customer number"; }
+  else { return "Invalid customer number"; }
+}
+console.log(validateCustomer("DHA0112345678"));  // Valid customer number
+console.log(validateCustomer("dha0112345678"));  // Invalid (lowercase)
+```
+
+#### NID validity (Bangladesh NID has 10, 13 or 17 digits — not from GfG)
+```javascript
+function checkNID(nid) {
+  if (/^\d+$/.test(nid) && (nid.length === 10 || nid.length === 13 || nid.length === 17)) {
+    return "Valid NID";
+  } else {
+    return "Invalid NID";
+  }
+}
+console.log(checkNID("1234567890"));   // Valid NID
+console.log(checkNID("12345abc90"));   // Invalid NID
+```
+
+#### if-else with output (typical "complete the code" question)
+```javascript
+var marks = 72, grade;
+if (marks >= 80)      grade = "A+";
+else if (marks >= 70) grade = "A";
+else if (marks >= 60) grade = "A-";
+else                  grade = "F";
+document.write("Marks: " + marks + ", Grade: " + grade);  // Marks: 72, Grade: A
+```
+
+#### "HTML + JavaScript for a box" (input + button + result)
+```html
+<div style="border:1px solid #333; padding:10px; width:250px;">
+  <input type="number" id="n1"> + <input type="number" id="n2">
+  <button onclick="add()">Sum</button>
+  <p id="out"></p>
+</div>
+<script>
+function add() {
+  var a = Number(document.getElementById("n1").value);
+  var b = Number(document.getElementById("n2").value);
+  document.getElementById("out").innerHTML = "Result: " + (a + b);
+}
+</script>
+```
+- `Number()` converts text to a number; without it `"2" + "3"` gives "23".
 
 ```mermaid
 flowchart LR
-    E[User event - click, submit] --> J[JavaScript / jQuery handler]
+    E["User event - click, submit"] --> J["JavaScript / jQuery handler"]
     J --> D["Modify the DOM (update page)"]
-    J -->|AJAX| S[Server - fetch new data]
+    J -->|"AJAX"| S["Server - fetch new data"]
     S --> D
 ```
 The DOM is the shared target both plain JavaScript and jQuery ultimately update — jQuery just gives a shorter syntax for doing the same underlying job.
 
-*Source (GfG): JavaScript DOM Manipulation, jQuery Tutorial — https://www.geeksforgeeks.org/javascript/how-to-manipulate-dom-elements-in-javascript/, https://www.geeksforgeeks.org/jquery/jquery-tutorial/*
+### Client-side vs server-side scripting
+| Client-side (JavaScript) | Server-side (PHP, ASP.NET, JSP, Node.js) |
+|---|---|
+| Runs in the browser | Runs on the web server |
+| Code visible to user | Code hidden from user |
+| Fast UI feedback, validation | Database access, security checks, business logic |
+| Cannot be trusted alone for security | Final validation must be here |
+
+### Common exam traps & quick MCQ facts
+- JS goes inside **`<script>`**, in **head or body** (both).
+- `"3" + "4"` = **"34"**.
+- Open new tab: `target="_blank"` (with underscore).
+- Array = `[ ]`, object = `{ key: value }`; `var a = {'a','b','c'}` is **not** valid.
+- **JavaScript** runs on the client; PHP/ASP.NET on the server.
+- Script = instructions interpreted by **another program**.
+- `document.write("Hello World")` prints in the page; `echo` is PHP; `Response.Write` is ASP.
+- `getElementById` returns **one** element; `getElementsByClassName` returns a **collection**.
+- `innerHTML` renders tags; `textContent` does not.
+- `var` hoisted as **undefined**; `let/const` → **ReferenceError** (TDZ).
+- AJAX success check: **readyState 4** and **status 200**.
+- `load()` is called on a jQuery **element**, `$.get()`/`$.ajax()` are called on `$`.
+- AJAX = **Asynchronous JavaScript and XML** (data can also be JSON).
+
+### How to answer the previous questions
+- **Where to place JS / which tag / Hello World syntax / client-side language / script definition (MCQ)** → see quick facts.
+- **"jQuery for email validation" / "JS for NID validity" / "customer number validation"** → regex examples above; explain each regex part.
+- **"Explain hoisting"** → definition + var/let/function examples + TDZ table.
+- **"What is closure? Example"** → definition + counter example + uses.
+- **"Display element by id" / "change value of an element" / "change attribute via DOM"** → `getElementById` + `.innerHTML`, `.value`, `setAttribute` / `.style.display`.
+- **"Difference among $.ajax(), $.get(), $.load()"** → method table + code for each.
+- **"Working procedure of AJAX"** → five steps + flowchart + XMLHttpRequest code with readyState.
+- **"Load bankScript using JS"** → `<script src>` or `createElement("script")` code.
+- **"if-else code to produce output" / "HTML + JS for a box"** → if-else grade example and input-button-result box; adapt to the given output.
+
+*Source (GfG): JavaScript DOM Manipulation, jQuery Tutorial — https://www.geeksforgeeks.org/javascript/how-to-manipulate-dom-elements-in-javascript/, https://www.geeksforgeeks.org/jquery/jquery-tutorial/ ; JavaScript Hoisting — https://www.geeksforgeeks.org/javascript/javascript-hoisting/ ; Closure in JavaScript — https://www.geeksforgeeks.org/javascript/closure-in-javascript/ ; AJAX methods in jQuery (search summary) — https://www.geeksforgeeks.org/jquery/what-are-various-methods-to-make-ajax-request-in-jquery/ ; Ajax introduction (search summary) — https://www.geeksforgeeks.org/javascript/ajax-introduction/. NID length rule, script placement tip, fetch(), history are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Where can JavaScript code be placed in an html page?** *[Combined Bank Maintenance Engineer 2018 compact it 228 (ET: N/A)]*

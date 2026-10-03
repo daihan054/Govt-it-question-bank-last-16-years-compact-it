@@ -1203,23 +1203,38 @@ MOD-12 → ⌈log₂ 12⌉ = 4; MOD-60 (seconds counter) → 6; MOD-100 → 7.
 
 ### What is Boolean algebra?
 - **Boolean algebra** is a branch of mathematics where variables can only take **two** values (0/1, True/False) — it is the mathematical foundation behind every logic circuit.
+- Introduced by **George Boole** (1854); applied to switching circuits by Claude Shannon (1938) (not from GfG).
+- Why it exists: to write what a circuit does as a formula, then **simplify** that formula so the circuit needs fewer gates, less power and less cost (GfG).
 
 ```mermaid
 flowchart LR
-    A[Boolean Algebra] --> B[NOT: negation]
-    A --> C[AND: conjunction]
-    A --> D[OR: disjunction]
-    B --> E[Combine with laws to simplify]
+    A["Boolean Algebra"] --> B["NOT: negation"]
+    A --> C["AND: conjunction"]
+    A --> D["OR: disjunction"]
+    B --> E["Combine with laws to simplify"]
     C --> E
     D --> E
 ```
 
-### Three basic operations
-| Operation | Symbol | Rule |
+### Key terms
+| Term | Meaning | Example |
 |---|---|---|
-| NOT | A' or ~A | Flips the value |
-| AND | A·B | True only if **both** are true |
-| OR | A+B | True if **either** is true |
+| Variable | A symbol that is 0 or 1 | A, B, x |
+| Complement | Opposite value | A' (also Ā) |
+| Literal | A variable or its complement | A, B' |
+| Product term | Literals ANDed | AB'C |
+| Sum term | Literals ORed | A + B' + C |
+| Minterm | Product term containing **every** variable once (value 1 in one row) | A'BC = m3 |
+| Maxterm | Sum term containing every variable once (value 0 in one row) | A + B' + C' = M3 |
+| SOP | Sum of products | AB + B'C |
+| POS | Product of sums | (A + B)(B' + C) |
+
+### Three basic operations
+| Operation | Symbol | Rule | Precedence |
+|---|---|---|---|
+| NOT | A' or ~A or ¬A | Flips the value | 1st |
+| AND | A·B or A∧B | True only if **both** are true | 2nd |
+| OR | A+B or A∨B | True if **either** is true | 3rd |
 - **Operator precedence** (highest to lowest): **NOT → AND → OR** (same idea as "multiply before add" in ordinary maths).
 - **Truth table size**: for `n` variables, a truth table has **2ⁿ** rows.
 
@@ -1232,35 +1247,160 @@ flowchart LR
 | Complement | A+A'=1, A·A'=0 |
 | Double negation | (A')' = A |
 | Commutative | A+B=B+A, A·B=B·A |
-| Associative | (A+B)+C=A+(B+C) |
-| Distributive | A·(B+C)=AB+AC |
-| Absorption | A+AB=A |
+| Associative | (A+B)+C=A+(B+C), (AB)C = A(BC) |
+| Distributive | A·(B+C)=AB+AC, **A+BC = (A+B)(A+C)** |
+| Absorption | A+AB=A, A(A+B)=A |
+| Redundancy (very useful) | **A + A'B = A + B**, A(A' + B) = AB |
+| Consensus | AB + A'C + BC = AB + A'C |
 | De Morgan's | see below |
+
+- **Duality principle:** swap AND ↔ OR and 0 ↔ 1 (do not complement variables) — the dual of a true identity is also true. Dual of A + 0 = A is A · 1 = A.
+- **Proof of A + A'B = A + B:** A + A'B = (A + A')(A + B) (distributive) = 1·(A + B) = **A + B**. This answers "X + X'Y = ?" → **X + Y**.
 
 ### De Morgan's Theorems
 - **First Law**: `(A+B)' = A'·B'` — the complement of an OR is the AND of the complements.
 - **Second Law**: `(A·B)' = A'+B'` — the complement of an AND is the OR of the complements.
+
 | A | B | A+B | (A+B)' | A' | B' | A'·B' |
 |---|---|---|---|---|---|---|
 | 0 | 0 | 0 | 1 | 1 | 1 | 1 |
 | 0 | 1 | 1 | 0 | 1 | 0 | 0 |
 | 1 | 0 | 1 | 0 | 0 | 1 | 0 |
 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+
 - In short: **"break the bar, flip the operator."** A long complement bar over a whole expression can be pushed inward one step at a time, flipping every `+` to `·` (and vice versa) as it passes.
+- **Example of the second law:** A = 1, B = 0 → (A·B)' = (0)' = 1; A' + B' = 0 + 1 = 1. ✓
+- **Gate meaning:** a NAND gate = an OR gate with inverted inputs ("bubbled OR"); a NOR gate = a bubbled AND.
+
+#### Three-variable De Morgan (NTRCA)
+- (A + B + C)' = A'·B'·C'  and  (A·B·C)' = A' + B' + C'.
+
+| A | B | C | (A+B+C)' | A'B'C' | (ABC)' | A'+B'+C' |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | 1 | 1 | 1 |
+| 0 | 0 | 1 | 0 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 0 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+The matching columns prove both laws.
 
 ### Worked simplification example
 - Simplify `Y = [(A + B)·C]'`:
-  1. Apply De Morgan's first law to the outer complement: `(A+B)' + C'`
-  2. Apply De Morgan's first law again to `(A+B)'`: `A'·B' + C'`
+  1. Apply De Morgan's second law to the outer complement: `(A+B)' + C'`
+  2. Apply De Morgan's first law to `(A+B)'`: `A'·B' + C'`
   3. Final simplified form: **`Y = A'B' + C'`**
 
 ### Absorption-style worked example
 - `P + P·Q = P` — proven directly by a truth table: whatever Q is, `P + P·Q` always matches the value of `P` alone, so the `P·Q` term is redundant and can be dropped.
 
+### Simplification strategy (step by step)
+1. Remove bars over groups with **De Morgan**.
+2. **Expand** (distribute) if needed.
+3. **Factor** common literals: XY + XY' = X.
+4. Apply **absorption** (X + XY = X) and **redundancy** (X + X'Y = X + Y).
+5. Check with a truth table or K-map if unsure.
+
+### Solved examples from the question list
+| # | Expression | Steps | Answer |
+|---|---|---|---|
+| 1 | (A+B+AB)(A+C) | A+B+AB = A+B (absorption); (A+B)(A+C) = A+BC (distributive) | **A + BC** |
+| 2 | (x+y+xy)(x+z) | same pattern | **x + yz** |
+| 3 | (A+AB)·(B+AB) | A+AB = A; B+AB = B | **AB** |
+| 4 | X + X'Y | redundancy law | **X + Y** |
+| 5 | AB' + (A'+B)'C | (A'+B)' = AB'; AB' + AB'C = AB' | **AB'** |
+| 6 | ABC'D + ABCD + A'BD | ABD(C'+C) + A'BD = ABD + A'BD = BD(A+A') | **BD** |
+| 7 | AB + (A(BC)')(AC + B'C) | (BC)' = B'+C'; (B'+C')·C = B'C; so A·B'C·(A+B')... = AB'C; AB + AB'C = A(B + B'C) = A(B + C) | **AB + AC** |
+| 8 | x'y'z + x'yz + xy' | x'z(y'+y) + xy' | **x'z + xy'** |
+| 9 | [x + y(x+z)]' | x'·[y(x+z)]' = x'(y' + x'z') = x'y' + x'z' | **x'y' + x'z' = x'(y' + z')** |
+| 10 | A'B'C' + B'CD' + A'B'CD' + AB'C' | A'B'C' + AB'C' = B'C'; B'CD' + A'B'CD' = B'CD'; B'C' + B'CD' = B'(C' + D') | **B'C' + B'D'** |
+| 11 | ABC'D + A'B'C'D + ABCD + A'B'CD + ABCD' + A'B'CD' | ABD + A'B'D + ABCD' + A'B'CD' = AB(D + C) + A'B'(D + C) | **(AB + A'B')(C + D)** = (A ⊙ B)(C + D) |
+| 12 | A'C + AB' + BC' + ABC | Truth table: 0 only at A=B=C=0 | **A + B + C** |
+
+Check of #12: A=B=C=0 → every term is 0 → F = 0. Any other row makes at least one term 1 (e.g. A=1,B=1,C=1 → ABC = 1).
+
+#### Converting to SOP (BPSC 2021)
+y(z + w') + x(z' + y')w' + (zw)(xy)'
+- = yz + yw' + xz'w' + xy'w' + zw(x' + y')  (De Morgan on (xy)')
+- = **yz + yw' + xz'w' + xy'w' + x'zw + y'zw** (SOP form).
+- Further minimised (K-map check): **w'x + w'y + wz**.
+
+### XOR and XNOR identities
+- A ⊕ B = **AB' + A'B** (1 when inputs differ).
+- (A ⊕ B)' = **AB + A'B'** (XNOR, 1 when inputs equal).
+- So the NTRCA statement "A ⊕ B = AB + A'B'" is really the identity for **XNOR**; prove (A ⊕ B)' = AB + A'B': (AB' + A'B)' = (AB')'(A'B)' = (A' + B)(A + B') = A'B' + AB. ✓
+- Other facts: A ⊕ 0 = A, A ⊕ 1 = A', A ⊕ A = 0, A ⊕ A' = 1.
+
+#### Truth table — (r ∨ (q ∧ ¬p)) ∧ ¬(r ∧ (q ∧ ¬p)) = r ⊕ (q ∧ ¬p)
+Let t = q ∧ ¬p. The left side is "(r OR t) AND NOT (r AND t)" — the definition of XOR.
+
+| p | q | r | t = q∧¬p | LHS | r ⊕ t |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 1 |
+| 0 | 1 | 1 | 1 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 0 | 1 | 1 |
+
+#### Truth table — f(A,B,C,D) = (A + B) ⊕ (CD)
+f = 1 when exactly one of (A+B) and CD is 1.
+
+| AB \ CD | 00 | 01 | 10 | 11 |
+|---|---|---|---|---|
+| 00 | 0 | 0 | 0 | 1 |
+| 01 | 1 | 1 | 1 | 0 |
+| 10 | 1 | 1 | 1 | 0 |
+| 11 | 1 | 1 | 1 | 0 |
+So f = Σm(3, 4, 5, 6, 8, 9, 10, 12, 13, 14).
+
+### Evaluating an expression for given values
+- Substitute 1/0 and apply NOT → AND → OR. For A = B = C = TRUE, any option containing a complemented literal in **every** product term (e.g. A'B + C' ) is FALSE; options like A + B'C are TRUE. Check each option this way.
+- For "which expression equals this circuit" → write each gate's output from inputs towards the output, then simplify.
+
 ### Why simplification matters
 - Fewer terms → **fewer gates** → cheaper, faster, less power-hungry circuits, and fewer chances for wiring mistakes. Boolean algebra and K-maps (see the K-Map topic) are the two main hand methods for this simplification.
+- Applications (GfG): arithmetic circuits, memory design, circuit optimisation, error detection.
 
-*Source (GfG): Boolean Algebra, De Morgan's Law — https://www.geeksforgeeks.org/boolean-algebra/ , https://www.geeksforgeeks.org/maths/de-morgans-law/*
+| Algebraic method | K-map method |
+|---|---|
+| Uses laws step by step | Uses a visual grid |
+| No variable limit, but easy to miss a step | Practical up to 4–5 variables |
+| Needs skill/insight | Mechanical, gives minimal SOP/POS |
+
+### Common exam traps & quick MCQ facts
+- Precedence: NOT > AND > OR.
+- n variables → 2ⁿ truth-table rows.
+- A + 1 = 1, A · 0 = 0 (annulment).
+- A + AB = A; A(A + B) = A (absorption).
+- A + A'B = A + B (redundancy) — very common MCQ.
+- A + BC = (A + B)(A + C) — distributive law in OR form (no ordinary-algebra equivalent).
+- (A + B)' = A'B'; (AB)' = A' + B'.
+- (A + AB)(B + AB) = AB.
+- A ⊕ B = AB' + A'B; AB + A'B' is XNOR.
+- Duality: swap + ↔ ·, 0 ↔ 1.
+- Consensus term BC in AB + A'C + BC is redundant.
+
+### How to answer the previous questions
+- **"Simplify (A+B+AB)(A+C)" / "(x+y+xy)(x+z)" / "(A+AB)(B+AB)"** → absorption + distributive (#1–#3).
+- **"State De Morgan's law with example / describe De Morgan / 3-variable proof by truth table"** → laws, worked examples and the 3-variable table.
+- **"X + X'Y"** → X + Y. **"AB' + (A'+B)'C"** → AB'.
+- **"AB + (A(BC)')(AC + B'C)"** → #7.
+- **"Simplify ABC'D + ABCD + A'BD" (minimum literals)** → BD.
+- **"Six-term BGDCL expression"** → (AB + A'B')(C + D).
+- **"x'y'z + x'yz + xy'"** → x'z + xy'.
+- **"[x + y(x+z)]'"** → x'y' + x'z'.
+- **"F = A'C + AB' + BC' + ABC"** → A + B + C.
+- **"Convert to SOP"** → expand with De Morgan + distributive (BPSC SOP box).
+- **"Prove A ⊕ B = AB + A'B'"** → point out it is XNOR and prove (A ⊕ B)' = AB + A'B'.
+- **"Truth table for an expression"** → tables above.
+- **"Which is FALSE for A = B = C = TRUE / which expression matches circuit"** → substitution method.
+
+*Source (GfG): Boolean Algebra, De Morgan's Law — https://www.geeksforgeeks.org/digital-logic/boolean-algebra/ , https://www.geeksforgeeks.org/maths/de-morgans-law/ ; Properties of Boolean Algebra — https://www.geeksforgeeks.org/maths/properties-of-boolean-algebra-practice-questions/ ; Consensus Theorem in Digital Logic — https://www.geeksforgeeks.org/consensus-theorem-in-digital-logic/*
 
 **Previous MCQ questions:**
 - **The simplified form of the Boolean expression (A+B+AB) (A+C) is–** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 131 (ET: N/A)]*

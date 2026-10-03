@@ -1,1 +1,3 @@
 # operating-system — 21 topics. One line per finished topic: done <topic#> <heading>
+done 1 Linux/Unix Commands & Shell Administration (10, 48)
+done 2 CPU Scheduling Algorithms (11, 32)

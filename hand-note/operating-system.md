@@ -35,6 +35,32 @@ Source: `all-previous-year-answer/written-answers/operating-system.md` and `all-
 
 Linux/Unix command questions are the single biggest slice of this bank's OS chapter, and the most practical: they ask you to *write* the exact command for a task, not just describe it.
 
+### Basics you must know first
+- **Linux** is a free, open-source, Unix-like operating system. Everything is controlled by typing **commands** in a **terminal**.
+- General command shape: `command [options] [arguments]` → e.g. `ls -l /home` (command `ls`, option `-l`, argument `/home`).
+- Options usually start with `-` (short, `-a`) or `--` (long, `--all`); several short options can be joined: `ls -la` = `ls -l -a`.
+- Linux is **case-sensitive**: `File.txt` and `file.txt` are two different files.
+- Special path symbols:
+| Symbol | Meaning | Example |
+|---|---|---|
+| `/` | Root directory (top of the tree) | `cd /` |
+| `~` | Your home directory (e.g. `/home/rahim`) | `cd ~` |
+| `.` | Current directory | `./script.sh` |
+| `..` | Parent directory | `cd ..` |
+| `*` | Wildcard — any characters | `ls *.txt` |
+| `\|` | Pipe — output of left command goes into right command | `ls \| wc -l` |
+| `>` / `>>` | Redirect output to a file (overwrite / append) | `ls > list.txt` |
+
+### Absolute vs relative path (EGCB question)
+- **Absolute path** starts with `/` — it is measured from the root, so it works from anywhere: `cd /user/desk/home`.
+- **Relative path** has no leading `/` — it is measured from where you are now: `cd usr/desk/home` goes into `usr` **inside the current directory**.
+- `cd` alone (no argument) → goes to your **home directory**.
+| Command | Meaning |
+|---|---|
+| `cd` | Go to home directory (`~`) |
+| `cd usr/desk/home` | Relative: `./usr/desk/home` under the current directory |
+| `cd /user/desk/home` | Absolute: start from root `/` |
+
 ### File and directory commands
 
 ```
@@ -45,6 +71,22 @@ cp <a> <b>   copy a file/folder            cp -r      copy a folder AND its cont
 mv <a> <b>   move OR rename                rm <f>     remove (delete) a file
 rm -r <dir>  remove a folder recursively   ln -s      create a symbolic link
 ```
+More you will need (GfG cheat sheet):
+```
+touch f.txt          create an empty file (or update its timestamp)
+cat > f.txt          create a file and type content; Ctrl+D to save
+echo "hi" > f.txt    create a file containing "hi"
+mkdir -p a/b/c       make nested folders in one go (parents too)
+ls -a                show hidden files (names starting with a dot)
+ls -lh               long listing with human-readable sizes (K, M, G)
+rm -rf dir           force-remove a folder and everything inside (careful!)
+find / -name f.txt   search for a file by name starting from /
+locate f.txt         fast search using a prebuilt database
+```
+- **Hidden file** = a name that starts with `.` (e.g. `.bashrc`); plain `ls` does not show it, `ls -a` does.
+- **Rename** a file = **move** it to a new name: `mv myFile DPDC2.txt` (there is no separate rename command in basic Linux).
+- `rmdir` deletes only an **empty** folder; for a folder with files use `rm -r`.
+- **Links**: `ln -s target linkname` makes a **symbolic (soft) link** — a shortcut; `ln target linkname` makes a **hard link** — another name for the same inode (not from GfG).
 
 ### Viewing and searching file content
 
@@ -55,6 +97,22 @@ tail -f <f>       keep showing NEW lines as a log file grows (continuously updat
 grep "text" <f>   search for a pattern inside a file
 wc <f>            word/line/character count -> wc -lw counts lines AND words
 ```
+| `wc` option | Counts |
+|---|---|
+| `-l` | lines |
+| `-w` | words |
+| `-c` | bytes (characters for plain ASCII) |
+| `-m` | characters |
+| `grep` option | Meaning |
+|---|---|
+| `-i` | ignore case |
+| `-n` | show line numbers |
+| `-r` | search recursively in folders |
+| `-v` | show lines that do **not** match |
+| `-c` | count matching lines |
+- `less f` / `more f` — view a long file page by page.
+- `sed -n '10,15p' f` — print only lines 10 to 15 (not from GfG).
+- `sort`, `uniq`, `cut`, `awk`, `tr` — text processing tools (GfG list).
 
 ### Permissions and ownership
 
@@ -69,6 +127,46 @@ Permission string:  -rwxr-xr--
                        r=read w=write x=execute
 ```
 - The **three user categories** on a Linux file are **owner, group, and others** (everyone else).
+- First character of `ls -l` output: `-` = regular file, `d` = directory, `l` = symbolic link.
+
+#### Octal (number) mode — GfG
+- **r = 4, w = 2, x = 1**; add them per category. rwx = 7, rw- = 6, r-x = 5, r-- = 4, --- = 0.
+| Mode | Owner | Group | Others | Typical use (GfG) |
+|---|---|---|---|---|
+| 777 | rwx | rwx | rwx | Everyone can read, write, execute |
+| 755 | rwx | r-x | r-x | Common: everyone runs, owner edits |
+| 750 | rwx | r-x | --- | Team-only executable |
+| 744 | rwx | r-- | r-- | Owner edits/runs; others read |
+| 700 | rwx | --- | --- | Private (only owner) |
+| 644 | rw- | r-- | r-- | Normal text file |
+| 444 | r-- | r-- | r-- | Read-only for all |
+
+#### Symbolic mode
+- Who: `u` (user/owner), `g` (group), `o` (others), `a` (all). Action: `+` add, `-` remove, `=` set exactly.
+- `chmod u+x s.sh` (owner may execute), `chmod go-rwx f` (remove all rights from group and others), `chmod a=r f` (everyone read-only).
+- `-R` = **recursive**: apply to a folder and **everything inside it**.
+
+#### Worked example 1 — permission questions from this bank
+| Task | Command |
+|---|---|
+| Make all files and sub-directories in `progs` executable by all users | `chmod -R a+x progs` |
+| Give everyone read, write, execute on `apscl.txt` | `chmod 777 apscl.txt` (or `chmod a+rwx apscl.txt`) |
+| Revoke permission from everyone **except** the owner on `jdcl.txt` | `chmod go-rwx jdcl.txt` (or `chmod 700 jdcl.txt`) |
+| Make folder `A` with read permission only | `mkdir A && chmod 444 A` (or `chmod a=r A`) |
+| Change owner and group | `chown rahim:staff file` ; group only: `chgrp staff file` |
+- Calculation check: `chmod 754 f` → 7 = rwx (owner), 5 = r-x (group), 4 = r-- (others) → `-rwxr-xr--`.
+
+### Users, groups and passwords
+```
+useradd rahim        create a new user          passwd rahim   set/change his password
+userdel rahim        delete a user              whoami         show current user name
+groupadd team1       create a group             usermod -aG team1 rahim   add user to group
+groups rahim         show groups of a user      su - / sudo cmd   act as root
+```
+- `adduser` is a friendlier interactive script on Debian/Ubuntu (not from GfG).
+- **Groups** let several users share the same rights: USER150 and USER153 in one group, USER151 and USER152 in another → **two groups** were created.
+- **Where passwords live** (GfG): `/etc/passwd` holds user info with an `x` in the password field; the real **hashed (encrypted) passwords are stored in `/etc/shadow`**, readable only by **root**. A `!` or `*` in that field means a **locked** account.
+- `/etc/group` holds group definitions (not from GfG).
 
 ### Process, network and system info commands
 
@@ -80,6 +178,30 @@ ifconfig / ip addr   show the IP address     ping <host>  test network connectiv
 traceroute <host>    show the path packets take to reach a site
 netstat / ss   show active network connections
 ```
+| Task | Command |
+|---|---|
+| Check whether a website/host is reachable | `ping www.titasgas.org.bd` (Ctrl+C to stop; `ping -c 4 host` sends 4 packets) |
+| Show IP address | `ip addr` or `ifconfig` (Windows: `ipconfig`) |
+| Path that data travels to a site | `traceroute www.bicic.gov.bd` (Windows: `tracert`) |
+| Remote login securely | `ssh user@192.168.1.10` |
+| Copy file to another machine | `scp f.txt user@host:/tmp` |
+| Download a file | `wget URL` or `curl -O URL` |
+| Disk space human readable | `df -h` |
+| Page size of memory | `getconf PAGESIZE` (usually 4096 bytes) (not from GfG) |
+| Kernel / OS info | `uname -a` |
+| Kill by force | `kill -9 PID` |
+- Windows NT question: to check whether IP information has been assigned, use **`ipconfig`** (`ipconfig /all` for full details).
+
+### Printing (BPSC question)
+- `lp file.txt` (System V) or `lpr file.txt` (BSD) sends a file to the printer; `lpq` shows the print queue; `lprm` removes a job (not from GfG).
+
+### Command history
+```bash
+history                 # list recently used commands with numbers
+history | grep ssh      # find previous commands that contained "ssh"
+!45                     # run command number 45 again
+```
+- Ctrl+R also searches history interactively (GfG shortcut list).
 
 ### Scheduling and shell scripting
 
@@ -88,6 +210,23 @@ crontab -e     edit a user's scheduled ("cron") jobs, to run a command at fixed
                times/intervals
 at             run a command ONCE at a specified future time
 ```
+- A job that runs **periodically** at fixed times = a **cron job**; the daemon is **cron**, the table is **crontab**.
+- Crontab line = **5 time fields + command** (GfG): `MIN HOUR DOM MON DOW CMD`.
+| Field | Range |
+|---|---|
+| Minute | 0-59 |
+| Hour | 0-23 |
+| Day of month | 1-31 |
+| Month | 1-12 |
+| Day of week | 0-7 (0 and 7 = Sunday) |
+```
+30 08 10 06 * /home/u/backup.sh     # 10 June, 08:30
+*/10 * * * *  /home/u/check.sh      # every 10 minutes
+00 09-18 * * 1-5 /home/u/job.sh     # every hour 9 AM-6 PM, Monday-Friday
+```
+- `crontab -l` list jobs, `crontab -r` remove all jobs, `@daily`/`@reboot` shortcuts (GfG).
+- `at 10:30 PM` → type the command → Ctrl+D: runs **once** (not from GfG). Use **`at`** when the question says "at a specified time (once)", **`cron`** when it says "periodically".
+
 ```bash
 #!/bin/bash
 # a simple loop script - adds a line to the top of every .txt file
@@ -95,6 +234,74 @@ for f in *.txt; do
     { echo "This is my file"; cat "$f"; } > temp && mv temp "$f"
 done
 ```
+- Line 1 `#!/bin/bash` (shebang) — run with bash. Line 3 loops over every `.txt` file. Line 4 prints the new line, then the old content, into `temp`, and then renames `temp` back over the original → old content now starts from line 2.
+- Pattern script (MRA question type):
+```bash
+#!/bin/bash
+for i in 1 2 3 4 5; do        # rows
+    for ((j=1; j<=i; j++)); do # columns
+        echo -n "* "
+    done
+    echo                       # new line
+done
+```
+Output:
+```
+*
+* *
+* * *
+* * * *
+* * * * *
+```
+
+### Boot, run levels and system files
+- After the kernel loads, **init** (process ID 1) starts. It reads **`/etc/inittab`** to find the **default run level** (GfG). Modern systemd systems use `systemctl get-default` instead.
+| Run level | Meaning (GfG) |
+|---|---|
+| 0 | Halt (shutdown) |
+| 1 | Single-user mode (maintenance) |
+| 2 | Multi-user, no networking |
+| 3 | Multi-user with networking (text mode) |
+| 4 | User-definable |
+| 5 | Multi-user with GUI (X11) |
+| 6 | Reboot |
+- Change run level: `init 3` or `telinit 3`.
+- Login prompt / pre-login message is in **`/etc/issue`**; message after login is in **`/etc/motd`** (not from GfG).
+
+### Inode and maximum file size (Sonali Bank MCQ)
+- An **inode** stores a file's metadata — owner UID/GID, size, type, permissions, timestamps and **pointers to data blocks** — but **not the file name** (GfG).
+- Typical inode: **12 direct** pointers + 1 **single indirect** + 1 **double indirect** + 1 **triple indirect** (GfG).
+- Pointers per block = **block size ÷ pointer size** (GfG formula).
+- **Max file size = (direct + P + P² + P³) × block size**, where P = pointers per block.
+
+#### Worked example 2 — block 4 KB, pointer 4 bytes
+- P = 4096 ÷ 4 = **1024** pointers per block.
+- Direct: 12 × 4 KB = 48 KB.
+- Single: 1024 × 4 KB = 4 MB.
+- Double: 1024² × 4 KB = 4 GB.
+- Triple: 1024³ × 4 KB = **4 TB**.
+- Total ≈ 4 TB + 4 GB + 4 MB + 48 KB ≈ **4 TB** (with only 12 direct + single + double, GfG GATE answer = about **4 GB**).
+
+### Combining commands with pipes — written-question solutions
+| Question | Command |
+|---|---|
+| Characters and words in the first 10 lines of `wasacustomers.txt` | `head -n 10 wasacustomers.txt \| wc -mw` |
+| Last 10 lines of a log that keeps updating | `tail -f /var/log/syslog` (or `tail -n 10 -f file`) |
+| Total number of lines of all `.c` and `.h` files | `wc -l *.c *.h` (last line shows total) or `cat *.c *.h \| wc -l` |
+| List home dir with details and human sizes, show only lines 10-15 | `cd ~ && ls -lh \| head -n 15 \| tail -n 6` |
+| Show all files incl. hidden in home | `ls -a ~` (or `ls -la ~`) |
+| Search a string in a file | `grep "error" app.log` |
+| Search starting from a specific line (e.g. line 20) | `tail -n +20 f.txt \| grep "word"` |
+| Make directory `PSC` | `mkdir PSC` |
+| Copy a directory with all contents into `/home/admin` | `cp -r dir /home/admin` |
+| Copy folder `A` into sibling folder `P` | `cp -r A/* P/` (or `cp -r A P/`) |
+| Create folder inside a sub-directory | `mkdir -p parent/child/newfolder` |
+| Create link `SGFL-Link` to `SGFL` in home | `ln -s ~/SGFL ~/SGFL-Link` |
+| Create file `apscl.txt`; read first 7 lines; delete | `touch apscl.txt` ; `head -n 7 apscl.txt` ; `rm apscl.txt` |
+| Create files (ways) | `touch f`, `cat > f`, `echo "x" > f`, `vi f` / `nano f` |
+| Rename `myFile` to `DPDC2.txt` | `mv myFile DPDC2.txt` |
+| Remove folder | `rm -r foldername` (empty: `rmdir foldername`) |
+| Move a file | `mv a.txt /tmp/` |
 
 ### What bash and the kernel each are
 
@@ -105,16 +312,47 @@ Shell   : the PROGRAM that reads what you type and asks the kernel to do it
           (bash is the most common Linux shell)
 ```
 - The **shell is a user-facing interpreter on top of the kernel** — it is *not* the kernel itself, and a system can have several different shells (bash, zsh, sh) all talking to the same one kernel.
+- **bash** = **Bourne Again SHell**, the GNU replacement for the original Bourne shell (`sh`); default shell on most Linux distributions (not from GfG).
 
 ```mermaid
 flowchart LR
-    U[User types a command] --> S[Shell - e.g. bash]
-    S -->|system call| K[Kernel]
-    K --> H[Hardware]
+    U["User types a command"] --> S["Shell - e.g. bash"]
+    S -->|"system call"| K["Kernel"]
+    K --> H["Hardware"]
 ```
 The shell is the middleman: it turns what you type into the low-level requests the kernel actually understands.
 
-*Source (GfG): Linux Commands Cheat Sheet: Beginner to Advanced, Basic Linux Commands — https://www.geeksforgeeks.org/linux-unix/linux-commands-cheat-sheet/, https://www.geeksforgeeks.org/linux-unix/basic-linux-commands/*
+### Common exam traps & quick MCQ facts
+- Periodic scheduled job = **cron job**; one-time job = **`at`**.
+- Hashed passwords → **`/etc/shadow`**; user list → **`/etc/passwd`**.
+- `rm` removes files; `rmdir` only empty folders; `rm -r` folders with content.
+- `mv` both **moves** and **renames**.
+- `ls -a` shows hidden files; `ls -l` long format; `ls -lh` human sizes.
+- `chmod 777` = rwx for all; r=4, w=2, x=1.
+- `-R` (capital) = recursive for chmod/chown; `-r` for cp/rm.
+- `tail -f` follows a growing file.
+- `traceroute` (Linux) = `tracert` (Windows); `ifconfig`/`ip addr` (Linux) = `ipconfig` (Windows).
+- Three permission classes: **owner (user), group, others**.
+- init reads **`/etc/inittab`** for the default run level; run level 6 = reboot, 0 = halt.
+- Pointers per block = block size / pointer size.
+- **bash = Bourne Again SHell**; the kernel is not the shell.
+- A wrong-syntax MCQ usually hides a missing argument or wrong option order, e.g. `cp file` (no destination) or `chmod file 755` (mode must come first).
+
+### How to answer the previous questions
+- **"Write a Linux command for X"** (most written questions) → find X in the solution tables above (file, permission, network, pipes); always write the full command with the real file name from the question.
+- **Permission questions** (progs, jdcl.txt, apscl.txt, folder A, "ownership and group") → worked example 1 + octal table; mention owner/group/others.
+- **Cron / scheduled job / at** → scheduling section: periodic = cron (`crontab -e`, 5 fields), once = `at`.
+- **Passwords stored / login prompt file / init default run level** → `/etc/shadow`, `/etc/issue`, `/etc/inittab`.
+- **Max file size with block size and pointer size** → worked example 2 (P = block/pointer, sum of direct + P + P² + P³).
+- **Groups question (USER150…)** → two **groups** created.
+- **cd difference** → absolute vs relative table.
+- **history + grep** → `history | grep word`.
+- **Shell script (add line at top, pattern)** → the two scripts with line-by-line notes.
+- **ls, grep, ssh with example / define bash** → command tables + bash definition.
+- **Print command** → `lp` / `lpr`; **IP/connectivity** → `ip addr`, `ping`; **Windows NT IP** → `ipconfig`.
+- **User creation** → `useradd name` then `passwd name`.
+
+*Source (GfG): Linux Commands Cheat Sheet: Beginner to Advanced, Basic Linux Commands, chmod command in Linux, Crontab in Linux with Examples, Inode in Operating System, Understanding the /etc/passwd File, Run Levels in Linux — https://www.geeksforgeeks.org/linux-unix/linux-commands-cheat-sheet/, https://www.geeksforgeeks.org/linux-unix/basic-linux-commands/, https://www.geeksforgeeks.org/linux-unix/chmod-command-linux/, https://www.geeksforgeeks.org/linux-unix/crontab-in-linux-with-examples/, https://www.geeksforgeeks.org/operating-systems/inode-in-operating-system/, https://www.geeksforgeeks.org/linux-unix/understanding-the-etc-passwd-file/, https://www.geeksforgeeks.org/run-levels-linux/ (last two summarised from search results)*
 
 **Previous MCQ questions:**
 - **A job which is schedule to run periodically at fixed times or intervals is known as-** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 99 (ET: N/A)]*
@@ -182,6 +420,12 @@ The shell is the middleman: it turns what you type into the low-level requests t
 
 **CPU scheduling** is how the OS decides which process in the **ready queue** gets the CPU next. The goal is to keep the CPU as busy as possible while being fair and responsive.
 
+### Why CPU scheduling is needed
+- A CPU core can run **only one process at a time**, but many processes are ready (GfG).
+- In **multiprogramming**, when a running process waits for I/O, the CPU would sit idle — the scheduler gives the CPU to another ready process instead.
+- **Analogy:** one doctor, many patients in the waiting room. The receptionist (scheduler) decides who goes in next — first come, shortest check-up first, emergency first, or 10 minutes each in turn.
+- Reasons / advantages (NTRCA, BARI questions): high **CPU utilization**, more **throughput**, shorter **waiting/response time**, **fairness** among users, support for **multitasking/time-sharing**, priority to urgent work.
+
 ### Key timing terms
 
 ```
@@ -192,6 +436,50 @@ Turnaround time (TAT)   = Completion time - Arrival time
 Waiting time (WT)        = Turnaround time - Burst time
 Response time            = time of FIRST response - Arrival time
 ```
+- **Turnaround time** = interval from **submission/arrival to completion** (MCQ favourite).
+- **Burst time** = time during which a job is actually **processed by the CPU** (also called execution/service time).
+- If a process does I/O too: WT = TAT − BT − I/O time.
+
+### Scheduling criteria (GfG)
+| Criterion | Meaning | Want it |
+|---|---|---|
+| **CPU utilization** | % of time CPU is busy (real systems 40-90%) | Maximum |
+| **Throughput** | Processes finished per unit time | Maximum |
+| **Turnaround time** | Arrival → completion | Minimum |
+| **Waiting time** | Time spent in the ready queue | Minimum |
+| **Response time** | Arrival → first response (key for interactive systems) | Minimum |
+
+### Types of OS schedulers (Sonali & Janata / Bangladesh Bank question)
+| Scheduler | Other name | Job | Speed | Effect on multiprogramming |
+|---|---|---|---|---|
+| **Long-term** | Job scheduler | Moves jobs from the **job queue (disk) to the ready queue (memory)**; chooses a good mix of I/O-bound and CPU-bound jobs | Slowest | **Controls** the degree |
+| **Short-term** | CPU scheduler | Picks the next process from the **ready queue** for the CPU, very often (milliseconds) | Fastest | Little control |
+| **Medium-term** | Swapper | **Swaps** processes out to disk and back in to free memory | Medium | **Reduces** the degree |
+- **Dispatcher** — gives the CPU to the process chosen by the short-term scheduler: does the **context switch**, switches to user mode, jumps to the right instruction. Time taken = **dispatch latency** (GfG).
+- Long-term scheduler is almost absent in time-sharing systems like Windows/Unix (GfG).
+- The ready queue is usually stored as a **linked list** of PCBs (header points to first and last PCB) (not from GfG).
+
+```mermaid
+flowchart LR
+    J["Job queue (disk)"] -->|"long-term scheduler"| R["Ready queue (memory)"]
+    R -->|"short-term scheduler + dispatcher"| C["CPU"]
+    C -->|"time slice over"| R
+    C -->|"I/O request"| W["Waiting / I/O queue"]
+    W --> R
+    R -->|"medium-term: swap out"| D["Swapped out (disk)"]
+    D -->|"swap in"| R
+```
+
+### Preemptive vs non-preemptive (GfG)
+| Aspect | Preemptive | Non-preemptive |
+|---|---|---|
+| CPU held | For a limited time; can be taken away | Until the process **finishes or blocks** for I/O |
+| Interruption | Yes | No |
+| Context-switch overhead | Higher | Lower |
+| Average response time | Lower (better) | Higher |
+| Implementation | More complex | Easy |
+| Examples | **Round Robin, SRTF, preemptive Priority** | **FCFS, SJF, non-preemptive Priority** |
+- **SJF is a non-preemptive** algorithm (its preemptive form is SRTF); **Round Robin is preemptive** (BARI questions).
 
 ### The main algorithms
 
@@ -219,21 +507,24 @@ Round Robin (RR)
     quantum wastes time on context switching, and a very large quantum
     behaves just like FCFS.
 ```
+More algorithms (GfG list):
+- **SRTF** — preemptive SJF: whenever a new process arrives, run whichever has the **shortest remaining** time.
+- **HRRN (Highest Response Ratio Next)** — non-preemptive; pick max **Response Ratio = (W + S) / S** (W = waiting time so far, S = service/burst time). Favours short jobs but also ages long ones → **no starvation** (formula not from GfG).
+- **Multilevel Queue (MLQ)** — separate queues (system, interactive, batch), each with its own algorithm; processes never move between queues.
+- **Multilevel Feedback Queue (MLFQ)** — processes **move between** queues based on behaviour (CPU-hungry ones go down, waiting ones go up) — the most flexible and complex.
 
-### Worked example (FCFS vs SJF)
-
-```
-Process  AT  BT
-P1       0   15
-P2       0   2
-P3       0   4
-P4       0   2
-P5       0   8
-
-FCFS (order P1,P2,P3,P4,P5): average waiting time = 15.2 ms
-SJF  (order P2,P4,P3,P5,P1): average waiting time = 6 ms
-```
-SJF gives a lower average waiting time here because the short jobs (P2, P4) no longer wait behind the long job P1.
+### Algorithm comparison (GfG matrix, simplified)
+| Algorithm | Preemptive? | Avg waiting time | Starvation? | Best for / weakness |
+|---|---|---|---|---|
+| FCFS | No | Large | No | Simple; **convoy effect** |
+| SJF | No | **Minimum** (optimal) | Yes | Needs future burst time — practically **impossible to implement exactly** |
+| SRTF | Yes | Very small | Yes | Favours short jobs |
+| Priority | Either | Small | Yes | Urgent tasks first; fix with **aging** |
+| Round Robin | Yes | Larger than SJF | **No** | Time-sharing, best response time |
+| MLQ | Usually no | Small | Yes | Different classes of jobs |
+| MLFQ | Yes | Often smallest | No (with aging) | General purpose, most complex |
+- **Starvation-free** algorithms: **FCFS, Round Robin**, HRRN, MLFQ with aging.
+- **Which has the best performance?** For minimum average waiting time **SJF/SRTF** is optimal in theory; for interactive systems **Round Robin**/MLFQ gives the best response time.
 
 ### Drawing a Gantt chart, step by step
 
@@ -246,6 +537,97 @@ SJF gives a lower average waiting time here because the short jobs (P2, P4) no l
 6. Average = sum / number of processes
 ```
 
+### Worked example 1 (FCFS vs SJF, all arrive at 0)
+
+```
+Process  AT  BT
+P1       0   15
+P2       0   2
+P3       0   4
+P4       0   2
+P5       0   8
+
+FCFS (order P1,P2,P3,P4,P5): average waiting time = 15.2 ms
+SJF  (order P2,P4,P3,P5,P1): average waiting time = 6 ms
+```
+- FCFS waits: P1 0, P2 15, P3 17, P4 21, P5 23 → 76 ÷ 5 = **15.2 ms**.
+- SJF waits: P2 0, P4 2, P3 4, P5 8, P1 16 → 30 ÷ 5 = **6 ms**.
+SJF gives a lower average waiting time here because the short jobs (P2, P4) no longer wait behind the long job P1.
+
+### Worked example 2 — five jobs A-E (Combined Bank 2025, classic Tanenbaum)
+Run times A=10, B=6, C=2, D=4, E=8 minutes; priorities 3, 5, 2, 1, 4 (5 = highest); all arrive at 0. Since AT = 0, TAT = CT.
+- **(c) FCFS** (A, B, C, D, E): CT = 10, 16, 18, 22, 30 → sum 96 → mean TAT = **19.2 min**.
+- **(d) SJF** (C, D, B, E, A): CT = 2, 6, 12, 20, 30 → sum 70 → mean TAT = **14 min**.
+- **(b) Priority** (B5, E4, A3, C2, D1): CT = B 6, E 14, A 24, C 26, D 30 → sum 100 → mean TAT = **20 min**.
+- **(a) Round Robin, q = 2** (queue order A, B, C, D, E):
+```
+| A | B | C | D | E | A | B | D | E | A | B | E | A | E | A |
+0   2   4   6   8   10  12  14  16  18  20  22  24  26  28  30
+```
+  - C finishes at 6, D at 16, B at 22, E at 28, A at 30 → sum 6 + 16 + 22 + 28 + 30 = 102 → mean TAT = **20.4 min**. (Tanenbaum's textbook answer of 20 min assumes ideal processor sharing.)
+
+### Worked example 3 — SJF vs SRTF with different arrival times
+| Process | AT | BT |
+|---|---|---|
+| P1 | 0 | 8 |
+| P2 | 1 | 4 |
+| P3 | 2 | 9 |
+| P4 | 3 | 5 |
+- **Non-preemptive SJF**: only P1 present at 0 → P1 runs 0-8; then shortest among P2(4), P4(5), P3(9):
+```
+| P1 | P2 | P4 | P3 |
+0    8    12   17   26
+```
+  WT: P1 0, P2 8−1 = 7, P4 12−3 = 9, P3 17−2 = 15 → 31 ÷ 4 = **7.75 ms**.
+- **Preemptive SJF (SRTF)**: at t = 1, P2 (4) < P1's remaining 7 → preempt.
+```
+| P1 | P2 | P4 | P1 | P3 |
+0    1    5    10   17   26
+```
+  CT: P1 17, P2 5, P3 26, P4 10. TAT: 17, 4, 24, 7 (avg 13). WT: 9, 0, 15, 2 → 26 ÷ 4 = **6.5 ms** (lower than non-preemptive).
+
+### Worked example 4 — preemptive vs non-preemptive priority (lower number = higher priority)
+| Process | AT | BT | Priority |
+|---|---|---|---|
+| P1 | 0 | 10 | 3 |
+| P2 | 1 | 1 | 1 |
+| P3 | 2 | 2 | 4 |
+| P4 | 3 | 1 | 5 |
+| P5 | 4 | 5 | 2 |
+- **Preemptive priority**: P2 (pr 1) preempts P1 at 1; P5 (pr 2) preempts P1 at 4.
+```
+| P1 | P2 | P1 | P5 | P1 | P3 | P4 |
+0    1    2    4    9    16   18   19
+```
+  CT: P1 16, P2 2, P3 18, P4 19, P5 9. TAT = CT − AT: 16, 1, 16, 16, 5. WT = TAT − BT: 6, 0, 14, 15, 0 → 35 ÷ 5 = **7 ms**.
+- **Non-preemptive priority**: P1 runs 0-10; then P2, P5, P3, P4.
+```
+| P1 | P2 | P5 | P3 | P4 |
+0    10   11   16   18   19
+```
+  WT: P1 0, P2 9, P5 7, P3 14, P4 15 → 45 ÷ 5 = **9 ms**.
+- Always state the convention (is 1 the highest or lowest priority?) before solving.
+
+### Worked example 5 — Round Robin with arrival times, q = 2 (Cadet College question style)
+| Process | AT | BT |
+|---|---|---|
+| P1 | 0 | 5 |
+| P2 | 1 | 3 |
+| P3 | 2 | 1 |
+- Rule used: a newly arrived process joins the ready queue **before** the process whose quantum just ended.
+```
+| P1 | P2 | P3 | P1 | P2 | P1 |
+0    2    4    5    7    8    9
+```
+| Process | CT | TAT = CT − AT | WT = TAT − BT | Response = first run − AT |
+|---|---|---|---|---|
+| P1 | 9 | 9 | 4 | 0 |
+| P2 | 8 | 7 | 4 | 1 |
+| P3 | 5 | 3 | 2 | 2 |
+- Average TAT = 19 ÷ 3 = **6.33**, average WT = 10 ÷ 3 = **3.33**, average response = 1.
+- If the quantum is **larger than every burst** (e.g. quantum = 20 with short tasks), RR behaves **exactly like FCFS**.
+
+### Summary table
 | Algorithm | Preemptive? | Best for | Main weakness |
 |---|---|---|---|
 | FCFS | No | Simplicity | Convoy effect |
@@ -255,14 +637,43 @@ SJF gives a lower average waiting time here because the short jobs (P2, P4) no l
 
 ```mermaid
 flowchart LR
-    R[Ready Queue] --> S{Scheduler}
-    S -->|FCFS| P1[Run in arrival order]
-    S -->|SJF| P2[Run shortest burst first]
-    S -->|RR| P3[Run one time slice each, rotate]
+    R["Ready Queue"] --> S{"Scheduler"}
+    S -->|"FCFS"| P1["Run in arrival order"]
+    S -->|"SJF"| P2["Run shortest burst first"]
+    S -->|"RR"| P3["Run one time slice each, rotate"]
+    S -->|"Priority"| P4["Run highest priority first"]
 ```
 Every scheduling algorithm is really just a different rule for picking the *next* process out of the same ready queue.
 
-*Source (GfG): CPU Scheduling in Operating Systems, CPU Scheduling Criteria — https://www.geeksforgeeks.org/operating-systems/cpu-scheduling-in-operating-systems/, https://www.geeksforgeeks.org/operating-systems/cpu-scheduling-criteria/*
+### Side MCQs listed under this topic
+- **Disadvantage of multithreading** — harder to program and **debug**, needs **synchronization** (race conditions, deadlock), and one faulty thread can crash the whole process (not from GfG).
+- **Large logical address space → best paging** = **multilevel (hierarchical) paging** or an **inverted/hashed page table** — a single flat page table would be too big (not from GfG).
+- **Mounting a file system** = attaching a file system (disk, partition, USB) to a directory (**mount point**) in the existing directory tree so its files become accessible, e.g. `mount /dev/sdb1 /mnt/usb` (not from GfG).
+
+### Common exam traps & quick MCQ facts
+- TAT = CT − AT; WT = TAT − BT; Response = first CPU time − AT.
+- Submission-to-completion interval = **turnaround time**.
+- **FCFS, SJF** = non-preemptive; **RR, SRTF** = preemptive; Priority = either.
+- **SJF** gives the **minimum average waiting time** but is "highly improbable to implement" (burst time unknown).
+- Starvation possible in **SJF, SRTF, Priority**; cure = **aging**.
+- **Convoy effect** belongs to **FCFS**.
+- RR with a **very large quantum = FCFS**; very small quantum → too many **context switches**.
+- RR is best for **time-sharing/interactive** systems.
+- Long-term = job scheduler; short-term = CPU scheduler (fastest); medium-term = swapping.
+- **Dispatcher** performs the context switch; its delay = **dispatch latency**.
+- HRRN ratio = (W + S) / S.
+- Ready queue is commonly implemented as a **linked list** (FIFO queue).
+
+### How to answer the previous questions
+- **Numerical (find AWT/ATAT with FCFS, SJF, SRTF, Priority, RR)** — the majority of written questions: copy the table, draw a Gantt chart, then make a CT/TAT/WT table and average it. Follow worked examples 1 (all AT = 0), 2 (A-E jobs), 3 (SJF vs SRTF with arrivals), 4 (preemptive vs non-preemptive priority), 5 (RR with response time). Show every step — marks are for the chart and the table.
+- **"Define CPU scheduling / why needed / advantages"** → first two sections + criteria table.
+- **"List and define types of OS scheduling"** → long/short/medium-term table + dispatcher.
+- **"Explain FCFS, SJF, RR, Priority" / "best performing method"** → algorithm block + comparison table + "SJF optimal for waiting, RR for response".
+- **"SJF is a ___ / RR is a ___"** → non-preemptive / preemptive.
+- **"Starvation in SJF; starvation-free algorithm"** → SJF starves long jobs; RR/FCFS are starvation-free; aging fixes priority starvation.
+- **MCQs** (turnaround, burst time, improbable algorithm, queue stored as linked list, long-term scheduling) → quick facts list.
+
+*Source (GfG): CPU Scheduling in Operating Systems, CPU Scheduling Criteria, Process Schedulers in Operating System, Preemptive and Non-Preemptive Scheduling — https://www.geeksforgeeks.org/operating-systems/cpu-scheduling-in-operating-systems/, https://www.geeksforgeeks.org/operating-systems/cpu-scheduling-criteria/, https://www.geeksforgeeks.org/operating-systems/process-schedulers-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/preemptive-and-non-preemptive-scheduling/*
 
 **Previous MCQ questions:**
 - **Which of the following scheduling algorithm is non preemptive?** *[NPCBL Executive Trainee (Software) 2023 compact it 37 (ET: N/A)]*

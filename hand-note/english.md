@@ -2846,29 +2846,169 @@ flowchart TD
 
 ## One-Word Substitution (0, 0)
 
-**Why it may come in exams:** it is one of the most common English MCQ types in Bangladeshi bank/BCS-style exams generally, but did not appear at all in this bank's questions yet — a clear gap likely to be filled in future papers.
+**Why it may come in exams:** it is one of the most common English MCQ types in Bangladeshi bank/BCS-style exams generally, but did not appear at all in this bank's questions yet — a clear gap likely to be filled in future papers. (In fact, several "vocabulary" MCQs in this bank are really one-word substitutions — *hangar, nephrologist, elegy, pallbearers, moratorium, misanthropist* — see the Vocabulary topic.)
 
 ### What it tests
 - Replacing a **whole phrase or sentence** with a **single precise word** that carries the same meaning. It checks vocabulary depth more than grammar.
+- Why English has such words: many come from **Latin/Greek roots** that pack a whole idea into one word (*omni* = all + *scient* = knowing → *omniscient* = one who knows everything).
+- Good writers use them to be **concise** — the same skill is rewarded in précis and report writing.
 
 ```mermaid
 flowchart LR
-    A[Long Phrase] --> B[One precise word with the same meaning]
+    A["Long Phrase"] --> B["Find the key idea"]
+    B --> C["Recall the root/suffix"]
+    C --> D["One precise word with the same meaning"]
 ```
 
-### Common examples (standard exam list)
+### How to solve — step by step
+1. Find the **key idea** in the phrase: *person? place? study? government? killing? fear?*
+2. Recall the matching **suffix pattern** (table below): a person who studies → *-logist*, killing → *-cide*, fear → *-phobia*, government → *-cracy*.
+3. Recall the **root** for the object: *bio* (life), *geo* (earth), *theo* (God), *anthropo* (man), *patri* (father), *matri* (mother), *frater* (brother), *homo* (same/man), *poly* (many), *mono* (one).
+4. Check the options for spelling traps (*hangar/hanger*, *philanthropist/philatelist*).
+
+### Root and suffix keys
+| Suffix / root | Meaning | Example |
+|---|---|---|
+| -cide | killing | homicide (man), suicide (self), patricide (father), matricide (mother), fratricide (brother), regicide (king), infanticide (infant), genocide (race), pesticide |
+| -cracy | rule / government | democracy (people), autocracy (one person, absolute), aristocracy (nobles), bureaucracy (officials), plutocracy (the rich), theocracy (religious leaders), monarchy (king/queen) |
+| -logy / -logist | study / one who studies | biology, geology, anthropology (mankind), ornithology (birds), entomology (insects), etymology (word origins), seismology (earthquakes), astrology vs astronomy |
+| -phobia | fear | hydrophobia (water), claustrophobia (closed places), acrophobia (heights), xenophobia (foreigners) |
+| -phile / philo- | lover | bibliophile (books), philanthropist (mankind), Anglophile (England), philatelist (stamps) |
+| -arian | person/thing | vegetarian, octogenarian (in 80s), centenarian (100 years), septuagenarian (70s) |
+| -ism / -ist | belief / believer | atheist (no God), theist (believes in God), agnostic (not sure), optimist, pessimist, fatalist |
+| omni- | all | omnipotent (all-powerful), omniscient (all-knowing), omnipresent (everywhere), omnivorous (eats everything) |
+
+### 1. People
 | Phrase | One word |
 |---|---|
 | A person who loves books | Bibliophile |
 | One who cannot read or write | Illiterate |
-| A place where birds are kept | Aviary |
-| A word that sounds like its meaning | Onomatopoeia |
+| One who hates mankind | Misanthrope |
+| One who loves mankind | Philanthropist |
+| One who collects stamps | Philatelist |
+| One who does not believe in God | Atheist |
+| One who is not sure whether God exists | Agnostic |
+| One who looks on the bright side | Optimist |
+| One who looks on the dark side | Pessimist |
+| One who eats human flesh | Cannibal |
+| One who eats only vegetables | Vegetarian / (no animal product at all) Vegan |
+| One who eats everything | Omnivore |
+| One who walks in sleep | Somnambulist |
+| One who speaks many languages | Polyglot |
+| One who knows everything | Omniscient |
+| A person who is 80–89 years old | Octogenarian |
+| One who lives alone, away from society | Hermit / Recluse |
+| One who leaves his country to live in another | Emigrant (arriving = Immigrant) |
+| One who has no fixed home, moves from place to place | Nomad |
+| A person who pretends to be what he is not | Hypocrite |
+| One who is new to a job | Novice / Neophyte |
+| One who works without pay | Volunteer |
+| One who is present everywhere | Omnipresent |
 | One who studies the stars | Astronomer |
+| One who studies birds | Ornithologist |
+| One who studies insects | Entomologist |
+| One who studies earthquakes | Seismologist |
+| A doctor for children / skin / eyes / teeth / kidneys / heart | Paediatrician / Dermatologist / Ophthalmologist / Dentist / Nephrologist / Cardiologist |
+| One who draws maps | Cartographer |
+| One who can use both hands equally well | Ambidextrous |
+
+### 2. Places
+| Phrase | One word |
+|---|---|
+| A place where birds are kept | Aviary |
+| A place where bees are kept | Apiary |
+| A place where fish are kept | Aquarium |
+| A place where aircraft are kept | Hangar |
+| A place where dead bodies are kept (for identification) | Mortuary / Morgue |
+| A place where orphans live | Orphanage |
+| A place where coins are made | Mint |
+| A place where wild animals are kept for show | Zoo / Menagerie |
+| A place where grain is stored | Granary |
+| A place for keeping books | Library |
+| A place where weapons are stored | Arsenal / Armoury |
+| A burial ground | Cemetery / Graveyard |
+| A house for monks | Monastery (nuns: Convent / Nunnery) |
+| A place where leather is tanned | Tannery |
+
+### 3. Government, law and society
+| Phrase | One word |
+|---|---|
 | Government by the people | Democracy |
+| Government by one person with absolute power | Autocracy / Dictatorship |
+| Government by the rich | Plutocracy |
+| Government by officials | Bureaucracy |
+| Absence of government / law and order | Anarchy |
+| A legal authorisation to postpone payment | Moratorium |
+| A list of items to be discussed at a meeting | Agenda |
+| The minimum number of members needed for a meeting | Quorum |
+| Killing of a king | Regicide |
+| Killing of a whole race/group | Genocide |
+| A law that can no longer be changed / a decision that cannot be reversed | Irrevocable |
+| Murder of a human being | Homicide |
+| Money paid to a wife after divorce/separation | Alimony |
+| Sudden overthrow of a government | Coup (coup d'état) |
+
+### 4. Qualities and other common items
+| Phrase | One word |
+|---|---|
 | Living at the same time | Contemporary |
+| That which cannot be read | Illegible |
+| That which cannot be seen | Invisible |
+| That which cannot be avoided | Inevitable |
+| That which cannot be corrected | Incorrigible |
+| That which cannot be cured | Incurable |
+| That which cannot be described | Indescribable |
+| That which cannot be conquered | Invincible |
+| That which cannot be imitated | Inimitable |
+| That which can be easily broken | Fragile / Brittle |
+| A word that sounds like its meaning | Onomatopoeia |
+| Words having the same meaning | Synonyms |
+| A word opposite in meaning | Antonym |
+| Life story written by oneself | Autobiography |
+| Life story written by another | Biography |
+| A speech made without preparation | Extempore / Impromptu |
+| A medicine that kills germs | Antiseptic |
+| A remedy for all diseases | Panacea |
+| A song/poem of mourning | Elegy / Dirge |
+| A handwritten book or document | Manuscript |
+| A short stay at a place | Sojourn |
+| Happening every year | Annual; every two years → Biennial; twice a year → Biannual; every three months → Quarterly |
+| A period of ten years / hundred years / thousand years | Decade / Century / Millennium |
+| Fear of heights / closed spaces / water | Acrophobia / Claustrophobia / Hydrophobia |
+
+### Worked examples
+1. "One who kills his own brother" → killing = *-cide*, brother = *frater* → **fratricide**.
+2. "Government by the rich" → rule = *-cracy*, rich = *pluto* → **plutocracy**.
+3. "One who studies the origin of words" → study = *-logy*, word origin = *etymo* → **etymologist**.
+4. "That which cannot be corrected" (of a person's bad habits) → **incorrigible**.
+
+### Confusing pairs (comparison)
+| Pair | Difference |
+|---|---|
+| Emigrant vs Immigrant | leaves own country vs enters a new country |
+| Astronomer vs Astrologer | scientist of stars vs fortune-teller by stars |
+| Philanthropist vs Philatelist | lover of mankind vs stamp collector |
+| Biennial vs Biannual | every two years vs twice a year |
+| Illegible vs Ineligible | cannot be read vs not qualified |
+| Atheist vs Agnostic | denies God vs not sure |
+| Hangar vs Hanger | aircraft shed vs cloth hanger |
+
+### Common exam traps & quick MCQ facts
+- *-cide* = killing; *-cracy* = rule; *-logy* = study; *-phobia* = fear; *-phile* = lover.
+- *Aviary* (birds) vs *apiary* (bees) vs *aquarium* (fish).
+- *Octogenarian* = in the 80s; *centenarian* = 100+.
+- *Panacea* = cure for all; *antidote* = medicine against poison.
+- *Quorum* = minimum members; *agenda* = list of topics.
+- *Somnambulist* = sleep-walker; *insomnia* = inability to sleep.
+- *Polyglot* = speaks many languages; *bilingual* = two languages.
+- *Biennial* = every two years; *biannual* = twice a year.
 
 ### How to prepare
 - Group one-word substitutes by theme (people, places, government, law) — this is easier to remember than one long alphabetical list.
+- Learn 10 roots/suffixes (table above); they unlock hundreds of words.
+
+### How to answer the previous questions
+- No question from this exact topic in the bank yet. Expected patterns: (1) MCQ "A person who … is called" → use the people/places tables; (2) "Substitute one word for…" in written papers → root/suffix method; (3) fill-in-the-blank vocabulary that is really a one-word substitute (hangar, nephrologist, elegy, pallbearers, moratorium, misanthropist — already asked in the Vocabulary topic).
 
 *Source: own knowledge (standard English one-word-substitution reference)*
 
