@@ -2182,44 +2182,145 @@ flowchart LR
 ## Number, Plural & Gender (12, 0)
 
 ### Three related grammar categories
-- **Number**: singular vs plural form of a noun. **Gender**: masculine, feminine, common, or neuter. Many exam questions simply test irregular or borrowed plural forms.
+- **Number**: singular (one) vs plural (more than one) form of a noun. **Gender**: masculine, feminine, common, or neuter. Many exam questions simply test irregular or borrowed plural forms and unusual gender pairs.
+- These are **memory** questions (12 MCQ in 16 years, no written): a list revised a few times is enough to score them.
+- Number also affects the **verb**: a singular subject takes a singular verb (*The news **is** good*), a plural subject a plural verb (*The data **are**…* in formal style).
 
 ```mermaid
 flowchart TD
-    A[Noun Form] --> B[Regular Plural: +s/+es]
-    A --> C[Irregular Plural: man-men, mouse-mice]
-    A --> D[Latin/Greek Plural: index-indices, crisis-crises]
-    A --> E[Same in Both Forms: aircraft, sheep]
-    A --> F[Gender: masculine/feminine/common/neuter]
+    A["Noun Form"] --> B["Regular Plural: +s/+es"]
+    A --> C["Irregular Plural: man-men, mouse-mice"]
+    A --> D["Latin/Greek Plural: index-indices, crisis-crises"]
+    A --> E["Same in Both Forms: aircraft, sheep"]
+    A --> F["Always plural / no plural"]
+    A --> G["Gender: masculine/feminine/common/neuter"]
 ```
 
-### Irregular and borrowed plurals (the most-tested group)
+### 1. Regular plural rules (step by step)
+| Rule | Singular → Plural | Examples |
+|---|---|---|
+| Most nouns: add **-s** | book → books | pen, car, boy |
+| Ends in s, ss, sh, ch, x, z: add **-es** | box → boxes | bus → buses, church → churches, dish → dishes |
+| Consonant + y → **-ies** | city → cities | lady → ladies, baby → babies |
+| Vowel + y → add **-s** | boy → boys | key → keys, day → days |
+| Ends in f/fe → **-ves** (many) | knife → knives | leaf → leaves, wife → wives, half → halves, thief → thieves |
+| Exceptions with -f: add **-s** | roof → roofs | chief, belief, proof, cliff, safe |
+| Consonant + o → **-es** (common words) | hero → heroes | potato → potatoes, mango → mangoes |
+| Other -o words → **-s** | photo → photos | piano, radio, kilo, zoo |
+| Compound nouns: pluralise the main word | son-in-law → sons-in-law | passer-by → passers-by, commander-in-chief → commanders-in-chief |
+
+### 2. Irregular plurals (vowel change / -en)
 | Singular | Plural |
 |---|---|
-| index | indices (or indexes) |
-| crisis | crises |
-| analysis | analyses |
-| phenomenon | phenomena |
-| memorandum | memoranda |
-| alumnus (masc.) | alumni |
-| ovum | ova |
-| louse | lice |
+| man / woman | men / women |
+| foot / tooth / goose | feet / teeth / geese |
+| mouse / louse | mice / lice |
+| child / ox | children / oxen |
 
-### Words with no change in the plural
-- **aircraft, sheep, deer, series** — the same spelling is used for both singular and plural; only context or a number tells you which.
+### 3. Latin / Greek borrowed plurals (the most-tested group)
+| Singular | Plural | Pattern |
+|---|---|---|
+| index | indices (or indexes) | -ex/-ix → -ices |
+| appendix | appendices (or appendixes) | |
+| matrix / vertex | matrices / vertices | |
+| crisis | crises | -is → -es |
+| analysis / basis / thesis / hypothesis | analyses / bases / theses / hypotheses | |
+| oasis / axis | oases / axes | |
+| phenomenon / criterion | phenomena / criteria | -on → -a |
+| datum / medium / memorandum / curriculum / bacterium | data / media / memoranda / curricula / bacteria | -um → -a |
+| ovum / stratum | ova / strata | |
+| alumnus (masc.) / radius / stimulus / fungus / syllabus | alumni / radii / stimuli / fungi / syllabi (or syllabuses) | -us → -i |
+| alumna (fem.) / formula / larva | alumnae / formulae (formulas) / larvae | -a → -ae |
+| bureau / plateau | bureaux (bureaus) / plateaux | -eau → -eaux |
+| cherub / seraph | cherubim / seraphim | Hebrew -im |
 
-### Gender pairs
-| Masculine | Feminine |
+### 4. Nouns with the same form in singular and plural
+- **aircraft, sheep, deer, swine, fish (usually), series, species, means, salmon, cod, trout, Chinese, Japanese, Swiss**.
+- "One sheep, ten sheep"; "a new series, two new series".
+
+### 5. Nouns that are always plural / always singular / uncountable
+| Group | Words | Note |
+|---|---|---|
+| Always plural (pair things) | scissors, trousers, spectacles, pliers, tongs, jeans | "a pair of scissors" |
+| Always plural (others) | cattle, police, people, clothes, alms, thanks, riches, premises | *The police **are** coming.* |
+| Plural form, singular meaning | news, mathematics, physics, economics, politics (subject), measles, billiards | *The news **is** good.* |
+| Uncountable (no plural) | information, advice, furniture, luggage, baggage, equipment, scenery, poetry, machinery, knowledge | never *informations*, *furnitures* |
+| Collective nouns | team, army, jury, herd, flock, committee | singular when the group acts as one unit |
+
+### 6. Number in compound / numeral phrases
+- *A five-taka note*, *a ten-mile walk*, *a two-year course* — the noun after a number in a **hyphenated adjective** stays singular.
+- *A dozen eggs* (not *dozens eggs*), *two hundred people* (no -s after hundred/thousand/million when a number precedes).
+
+### 7. Gender
+| Gender | Meaning | Examples |
+|---|---|---|
+| Masculine | male | man, king, lion, stag |
+| Feminine | female | woman, queen, lioness, doe |
+| Common | either male or female | parent, child, friend, teacher, student, baby, cousin |
+| Neuter | neither (things) | book, table, stone, tree |
+
+### 8. Gender pairs (masculine → feminine)
+| Masculine | Feminine | Masculine | Feminine |
+|---|---|---|---|
+| stag / hart (deer) | hind / doe | lad | lass |
+| buck (deer, rabbit) | doe | bachelor | spinster / maid |
+| bull / ox | cow | drake | duck |
+| cock / rooster | hen | gander | goose |
+| dog | bitch | horse / stallion | mare |
+| ram | ewe | boar | sow |
+| fox | vixen | tiger / lion | tigress / lioness |
+| monk | nun | wizard | witch |
+| nephew | niece | sir | madam |
+| hero | heroine | emperor | empress |
+| actor | actress | host | hostess |
+| widower | widow | bridegroom | bride |
+| executor | executrix | testator | testatrix |
+| landlord | landlady | fiancé | fiancée |
+| alumnus | alumna | czar / tsar | czarina / tsarina |
+
+- Note: **widow → widower** and **bride → bridegroom** are the rare cases where the **masculine is formed from the feminine**.
+- Spinster (an unmarried woman) is technically feminine only; its masculine is bachelor.
+- Deer as a general word is common gender; male deer = **stag** (red deer) or **buck** (smaller deer); female = **hind/doe**.
+
+### Worked examples
+1. "Plural of *ovum*?" → Latin -um → -a → **ova**.
+2. "*Alumni* is the plural of…?" → **alumnus** (male/general graduate); female plural = alumnae.
+3. "Which has no plural form?" → an uncountable noun such as **information / advice / furniture / scenery**.
+4. "Which is not plural?" → look for a singular word among plurals (e.g. *datum*, *phenomenon*, *news* (singular meaning)).
+5. "Masculine gender of *deer*?" → **stag** (or *buck* / *hart* depending on options).
+
+### Comparison — similar-looking forms
+| Pair | Difference |
 |---|---|
-| buck (deer) | doe |
-| lad | lass |
-| spinster (unmarried woman — technically feminine only) | — |
+| data vs datum | data = plural (often used as singular in IT); datum = singular |
+| media vs medium | media = plural; medium = singular |
+| criteria vs criterion | criteria = plural |
+| phenomena vs phenomenon | phenomena = plural |
+| alumni vs alumnae | male/mixed vs female plural |
+| people vs peoples | persons vs nations/ethnic groups |
 
-### Collective and abstract nouns don't follow normal plural logic
-- A **collective noun** (herd, team, jury) is already a "group word" — no separate plural form is usually tested; the focus is recognising it as a group.
+### Common exam traps & quick MCQ facts
+- *Ovum → ova*; *index → indices*; *crisis → crises*; *alumnus → alumni*.
+- *Phenomenon, criterion, datum, medium* are **singular**; *phenomena, criteria, data, media* are **plural**.
+- *Aircraft, sheep, deer, series, species* — same in both numbers.
+- *Information, advice, furniture, scenery, luggage* — no plural form.
+- *News, mathematics, physics* — look plural but take a singular verb.
+- *Cattle, police, people* — always plural verbs.
+- Masculine of *deer* = **stag**; feminine = **hind/doe**.
+- *Vixen* = female fox; *ewe* = female sheep; *mare* = female horse; *duck* = female (drake = male).
+- Common gender: *parent, teacher, student, friend, baby*.
+- *Son-in-law → sons-in-law*; *passer-by → passers-by*.
 
 ### How to prepare
 - These are mostly **memorisation items** (Latin/Greek-origin plurals especially) — a short personal list, revised often, works better than trying to "logic" them out.
+
+### How to answer the previous questions
+- **Plural of a word** (ovum → ova; index → indices) → section 3.
+- **"X is the plural of"** (alumni → alumnus) → section 3.
+- **"Which has no plural form?"** → uncountable noun (section 5).
+- **"Which is not plural / which is singular / which is plural?"** → compare with section 3 and 5 lists (datum/phenomenon/criterion = singular; data/phenomena/criteria = plural).
+- **"Which word remains the same in plural?"** → aircraft / sheep / deer / series (section 4).
+- **Gender** ("masculine of deer" → stag; "identify the feminine" → doe, vixen, ewe, mare, lass, spinster…; "which is masculine?" → stag, drake, gander, ram, bachelor…) → sections 7–8.
 
 *Source: own knowledge (standard English number/plural/gender rules)*
 
@@ -2240,41 +2341,118 @@ flowchart TD
 ## Narration (Direct & Indirect Speech) (9, 0)
 
 ### What changes when reporting speech
-- When turning **direct speech** ("He said, 'I am tired.'") into **indirect/reported speech** ("He said that he was tired."), three things typically shift: the **reporting verb**, the **tense** (backshift), and **pronouns/time-place words**.
+- **Narration** means reporting what someone said. **Direct speech** repeats the exact words inside inverted commas: *He said, "I am tired."* **Indirect (reported) speech** gives the meaning without quotation marks: *He said that he was tired.*
+- When turning direct into indirect speech, four things typically shift: the **reporting verb**, the **linker** (that/if/whether/wh-word/to), the **tense** (backshift), and **pronouns/time-place words**.
+- Parts of a direct sentence: *He said to me* = **reporting verb part**; *"I am tired."* = **reported speech**.
 
 ```mermaid
 flowchart TD
-    A[Direct Speech] --> B[Change reporting verb if needed]
-    B --> C[Backshift the tense one step into the past]
-    C --> D[Adjust pronouns to match the reporter]
-    D --> E[Adjust time/place words: now to then, here to there]
+    A["Direct Speech"] --> B["Change reporting verb if needed"]
+    B --> C["Choose linker: that / if / wh-word / to"]
+    C --> D["Backshift the tense one step into the past"]
+    D --> E["Adjust pronouns to match the reporter"]
+    E --> F["Adjust time/place words: now to then, here to there"]
 ```
 
-### Tense backshift table
-| Direct (present) | Indirect (shifts back) |
+### 1. Tense backshift table (when the reporting verb is past)
+| Direct | Indirect (shifts back) |
 |---|---|
 | am/is/are | was/were |
-| do/does | did |
+| do/does (present simple) | did (past simple) |
+| am/is/are + -ing | was/were + -ing |
 | have/has done | had done |
-| will | would |
+| did (past simple) | had done (past perfect) |
+| was/were + -ing | had been + -ing |
+| will / shall | would / should |
 | can | could |
+| may | might |
+| must | had to (or must) |
 
-### Statements, questions, and commands need different reporting verbs
-| Sentence type | Direct example | Reporting pattern |
+- **No backshift** when (a) the reporting verb is present/future (*He says, "I am ill."* → *He says that he is ill.*), (b) the reported speech is a universal truth or proverb (*The teacher said that the earth **moves** round the sun*), (c) *would, could, should, might, ought to, used to* — already past.
+
+### 2. Pronoun and time/place changes
+| Direct | Indirect |
+|---|---|
+| I / me / my | he/she, him/her, his/her (match the speaker) |
+| you / your | I/me/my or he/him/his (match the listener) |
+| now | then |
+| today / tonight | that day / that night |
+| yesterday | the previous day / the day before |
+| tomorrow | the next day / the following day |
+| ago | before |
+| this / these | that / those |
+| here | there |
+| come | go (when meaning changes) |
+
+### 3. Statements, questions, commands, exclamations, wishes
+| Sentence type | Reporting verb | Linker | Direct example | Indirect |
+|---|---|---|---|---|
+| Statement (assertive) | said / told + object | that | He said, "I am tired." | He said that he was tired. |
+| Yes/No question | asked / enquired of | if / whether | He said, "Can you sing?" | He asked (me) if I could sing. |
+| Wh- question | asked | wh-word (question becomes statement order) | He said, "What is your name?" | He asked what my name was. |
+| Command | told / ordered / commanded | to + V1 | He said, "Shut the door." | He ordered me to shut the door. |
+| Request (please) | requested | to + V1 | He said, "Please wait here." | He requested me to wait there. |
+| Negative command | told / forbade | not to + V1 | He said, "Don't go." | He told me not to go. / He forbade me to go. |
+| Advice | advised | to / not to + V1 | "If I were you, I wouldn't go." | I advised him not to go. |
+| Exclamation | exclaimed with joy/sorrow/wonder | that + very/great | "What a nice man you are!" | He exclaimed that I was a very nice man. |
+| Wish / prayer | wished / prayed | that + may/might | "May you be happy!" | He wished that I might be happy. |
+| Let's (proposal) | proposed / suggested | that + should | "Let's go out." | He proposed that we should go out. |
+| Thanks / greeting | thanked / wished / bade | — | "Thank you." / "Good morning." | He thanked me. / He wished me good morning. |
+
+### 4. Special cases (exam favourites)
+- **Yes/No answers**: *He said, "Can you sing?" And I said, "No."* → **He asked me if I could sing and I replied that I could not.**
+- **Polite address words** ("sir", "well", "friends") are dropped and expressed by the reporting verb: *The Manager said, "Well, what can I do for you?"* → **The Manager asked (me politely) what he could do for me.** *"What a nice man you are, sir!"* → **He respectfully exclaimed that I was a very nice man.**
+- **Emphatic "do"** in a command (*"Do read the holy Quran daily"*) → **He advised/urged me to read the holy Quran daily.**
+- **Will you…? (yes/no question)** → *He said, "Will you listen to such a man?"* → **He asked whether I would listen to such a man.** (Rhetorical meaning: "He asked me not to listen to such a man" is also accepted in some keys.)
+- **Earlier past action** → past perfect: *"Why did you telephone earlier?"* → **We asked him why he had telephoned earlier.**
+- **Continuous**: *"I am watching the movie."* → **He told me that he was watching the movie.**
+
+### 5. How to convert — step by step
+1. Identify the sentence type (statement, question, command, exclamation, wish).
+2. Choose the reporting verb (said/told, asked, ordered/requested/advised, exclaimed, wished).
+3. Choose the linker (that, if/whether, wh-word, to-infinitive).
+4. Change pronouns according to who is speaking and who is listening.
+5. Backshift the tense (unless the reporting verb is present or the fact is universal).
+6. Change time/place words; remove inverted commas and the question/exclamation mark.
+
+### Worked examples
+1. **He said to me, "I will help you tomorrow."** → statement → *told me that* → *I → he*, *you → me*, *will → would*, *tomorrow → the next day* → **He told me that he would help me the next day.**
+2. **She said, "Where do you live?"** → wh-question → **She asked me where I lived.** (statement word order: *I lived*, not *did I live*).
+3. **The teacher said, "Don't make a noise."** → negative command → **The teacher told us not to make a noise.**
+4. **He said, "Alas! I am ruined."** → **He exclaimed with sorrow that he was ruined.**
+5. **Indirect → direct**: *He asked me whether I was ill.* → **He said to me, "Are you ill?"**
+
+### Direct vs indirect — comparison
+| Point | Direct | Indirect |
 |---|---|---|
-| Statement | He said, "I am tired." | He said that he was tired. |
-| Yes/No question | He said, "Can you sing?" | He asked if/whether I could sing. |
-| Wh- question | "What is your name?" | He asked what my name was. |
-| Command/Request | "Please wait here." | He requested me to wait there. |
-| Exclamation | "What a nice man you are!" | He exclaimed that I was a very nice man. |
+| Words | Exact words | Meaning only |
+| Punctuation | Comma + inverted commas | No inverted commas |
+| Question mark | Kept inside quotes | Removed; becomes a statement |
+| Tense | As spoken | Usually shifted back |
+| Pronouns | Speaker's point of view | Reporter's point of view |
 
-### Special reporting verbs (an exam favourite)
-- A command → **told/ordered/requested + object + to-infinitive**.
-- Advice ("If I were you, I wouldn't…") → **advised + object + not to + verb**.
-- Thanks/greetings/apology have fixed reporting verbs: *"Thank you"* → **"He thanked me."**
+### Common exam traps & quick MCQ facts
+- *Said to* → **told** (statement) / **asked** (question) / **ordered, requested, advised** (imperative).
+- Yes/No questions use **if/whether**, never *that*.
+- Wh-questions: no *that*, no question word order.
+- *Thank you* → **He thanked me.**
+- *If I were you, I wouldn't…* → **advised … not to…**.
+- *Past simple* in the quote → **past perfect** in reported speech.
+- Universal truths keep the present tense.
+- *Can → could, will → would, may → might, shall → should*.
+- *Tomorrow → the next day; yesterday → the previous day; now → then; here → there*.
+- Exclamations: *What a …!/How …!* → *exclaimed that … very …*.
 
-### Common trap
-- After the reporting verb is past tense, the earlier completed action inside the quote needs the **past perfect**, not just simple past: *"We asked him why he had (not) telephoned earlier."*
+### How to answer the previous questions
+- **"We asked him why he ___ telephoned earlier"** → **had** (past perfect for the earlier action).
+- **"The Manager said, 'Well, what can I do for you?'"** → *The Manager asked (me politely) what he could do for me.*
+- **"He said, 'Can you sing?' And I said, 'No'"** → *He asked me if I could sing and I replied that I could not.*
+- **"He said, 'Will you listen to such a man?'"** → *He asked whether I would listen to such a man.*
+- **"Do read the holy Quran daily"** → *He advised/urged me to read the holy Quran daily.*
+- **"He told me that he ___ watching the movie"** → **was** (backshift of *am watching*).
+- **"What a nice man you are, sir"** → *He respectfully exclaimed that I was a very nice man.*
+- **"Thank you"** → *He thanked me.*
+- **"If I were you, I wouldn't go"** → *I advised him not to go.*
 
 *Source: own knowledge (standard English direct/indirect speech rules)*
 
@@ -2292,16 +2470,17 @@ flowchart TD
 ## Letter & Application Writing (0, 6)
 
 ### Two formats to know
-- **Formal letter** (to an editor, an official, a manager) and **application** (a formal written request, e.g. to a government office) share the same skeleton but differ slightly in tone and closing.
+- **Formal letter** (to an editor, an official, a manager) and **application** (a formal written request, e.g. to a government office) share the same skeleton but differ slightly in tone and closing. A third type, the **personal/informal letter** (to a friend or brother), uses a warm tone and a simpler layout.
+- 6 written questions in the bank — BPSC ministry papers and bank papers (BIBM) ask one letter of 10–15 marks. Marks go to **format (about 30%)**, content/purpose, language and tone.
 
 ```mermaid
 flowchart TD
-    A[Formal Letter/Application] --> B[Date]
-    B --> C[Receiver's Address/Title]
-    C --> D[Subject line]
-    D --> E[Salutation: Sir / Dear Sir]
-    E --> F[Body: 2-3 short paragraphs]
-    F --> G[Closing: Yours faithfully/sincerely + Name]
+    A["Formal Letter/Application"] --> B["Date"]
+    B --> C["Receiver's Address/Title"]
+    C --> D["Subject line"]
+    D --> E["Salutation: Sir / Dear Sir"]
+    E --> F["Body: 2-3 short paragraphs"]
+    F --> G["Closing: Yours faithfully/sincerely + Name"]
 ```
 
 ### Standard skeleton
@@ -2312,18 +2491,100 @@ flowchart TD
 5. **Body** — paragraph 1: state the problem/purpose; paragraph 2: give detail/evidence; paragraph 3: state what action is requested.
 6. **Closing** — "Yours faithfully" (when you don't know the person's name) or "Yours sincerely" (when you do), followed by your name.
 
+### Three types compared
+| Part | Application (to an authority) | Letter to the editor | Personal letter |
+|---|---|---|---|
+| Top | Date, then "To / The Upazila Nirbahi Officer / …" | Date, "To / The Editor / The Daily Star / Dhaka" | Your address + date (top right) |
+| Subject | "Subject: Prayer for repairing the damaged road" | Often a separate "request to publish" letter + the article with a title | No subject |
+| Salutation | Sir, | Sir, | Dear Rafi, / My dear brother, |
+| Body | Introduce yourself (a resident of…), problem, effects, request | Short request to publish → the actual write-up (problem, causes, effects, suggestions) | Greeting → main matter → family news/closing |
+| Closing | Yours faithfully, / Name / On behalf of the residents of … | Yours faithfully, / Name, address | Your loving brother, / Name |
+| Tone | Polite, formal | Formal, public-minded | Warm, informal |
+
 ### Formal vs personal letter tone
 | Formal (to an official/editor/manager) | Personal (to a friend/family) |
 |---|---|
 | "I shall be grateful if you kindly..." | "I hope this letter finds you well." |
 | "Yours faithfully," | "Your loving friend/brother," |
 | No informal contractions | Warm, informal tone is fine |
+| "I would like to draw your kind attention to…" | "I was very glad to get your letter." |
+
+### Useful ready-made sentences
+| Purpose | Sentence |
+|---|---|
+| Opening (application) | "With due respect, I would like to inform you that I am a resident of …" |
+| Opening (editor) | "I shall be grateful if you kindly publish the following write-up in your esteemed daily." |
+| Drawing attention | "I would like to draw the kind attention of the authorities concerned to …" |
+| Explaining effects | "As a result, the people of this area are suffering a lot." |
+| Request | "I, therefore, pray and hope that you would be kind enough to take necessary steps …" |
+| Complaint | "I regret to inform you that the laptop I bought from your showroom is not working properly." |
+| Condolence | "I was deeply shocked to hear of the sudden death of your mother." |
+| Closing (personal) | "Convey my best regards to uncle and aunt." |
 
 ### Common letter/application types in this exam bank
-- **Complaint letter** (e.g. about a faulty product) — state what was bought, what is wrong, and what remedy you want (replacement/refund).
-- **Letter to the editor** — raise a public issue and suggest what should be done.
-- **Application to an authority** — request a specific action (road repair, police patrol) with reasons.
-- **Letter of condolence** — express sympathy briefly and sincerely, without excessive detail.
+- **Complaint letter** (e.g. about a faulty product) — state what was bought, when, the invoice/warranty, what is wrong, and what remedy you want (repair/replacement/refund) with a deadline.
+- **Letter to the editor** — raise a public issue (corruption, illegal chemical storage, road condition) and suggest what should be done.
+- **Application to an authority** — request a specific action (road repair, police patrol, removal of chemical godowns) with reasons.
+- **Letter of condolence** — express sympathy briefly and sincerely, share a good memory, offer help; no excessive detail.
+- **Advice letter to a younger brother/friend** — explain why something matters (vocational training), give examples, encourage.
+
+### Worked example 1 — Application (police patrol)
+```
+21 May 2025
+To
+The Officer-in-Charge
+Mirpur Model Police Station, Dhaka
+
+Subject: Prayer for regular police patrol in our locality.
+
+Sir,
+With due respect, I, on behalf of the residents of Section-10, Mirpur, would like to
+inform you that theft, mugging and drug dealing have increased alarmingly in our area.
+Last week three houses were burgled and two people were mugged at night. As there is
+no regular patrol, criminals move freely and people are afraid to go out after dark.
+
+I, therefore, pray that you would be kind enough to arrange regular police patrol,
+especially at night, to ensure the safety of our lives and property.
+
+Yours faithfully,
+Md. Rakib Hasan
+On behalf of the residents of Section-10, Mirpur, Dhaka
+```
+
+### Worked example 2 — Complaint letter (faulty laptop, outline)
+- **Subject**: Complaint about a defective laptop under warranty.
+- **Para 1**: "I bought a [brand/model] laptop (Invoice No. …) from your showroom on [date]. It is still under the one-year warranty."
+- **Para 2 (problem)**: "Since the third day it has been shutting down automatically, the battery drains within an hour and the keyboard does not respond."
+- **Para 3 (what you want)**: "I request you to replace the laptop or repair it free of cost within seven days; otherwise I shall be compelled to seek a refund / contact the Consumer Rights Protection authority."
+- **Closing**: Yours faithfully, name, phone number, attachment: copy of invoice and warranty card.
+
+### Worked example 3 — Letter to the editor (corruption, outline)
+- Covering note: "Sir, I shall be grateful if you kindly publish the following write-up in your widely read daily. Yours faithfully, …"
+- Title: **Widespread Corruption Must Be Stopped**
+- Body: corruption exists in offices, hospitals, education, tenders → causes (greed, weak accountability, political influence) → effects (poverty, injustice, loss of trust, slow development) → remedies (strict law enforcement, e-governance, Anti-Corruption Commission action, honest leadership, public awareness) → appeal to the authority.
+
+### Worked example 4 — Personal letter (vocational training) and condolence
+- **To a younger brother**: "Dear Rafi, … Professional and vocational training gives practical skills that employers want. It makes you self-reliant, helps you find jobs at home and abroad and even start your own business. Many youths remain unemployed only because they lack such skills. So, besides your studies, join a short course in computing or electrical work at a TTC… Your loving brother, Rakib."
+- **Condolence**: "Dear Nadia, I was deeply shocked to hear of your mother's death. She was so kind to me whenever I visited your house… I pray that Allah grants her eternal peace and gives you strength to bear this loss. Please let me know if I can help in any way. Yours sincerely / Your loving friend, …"
+
+### Common exam traps & quick MCQ facts
+- *Yours faithfully* → when the receiver's name is unknown ("Sir"); *Yours sincerely* → when the name is known ("Dear Mr Karim").
+- No apostrophe in *Yours* (never *Your's*).
+- The **subject line** is required in an application, not in a personal letter.
+- A letter to the editor normally includes a short **covering request** to publish.
+- Do not write your real name/roll number if the exam forbids identification — use "ABC" / "XYZ".
+- Keep paragraphs short; one purpose per paragraph.
+- Use formal words: *request, inform, kindly, necessary steps*; avoid contractions.
+- Give specific details (date, invoice number, location) — they make a complaint believable.
+- Mention what action you want — letters without a clear request lose marks.
+
+### How to answer the previous questions
+- **Letter to the editor on corruption** → Worked example 3 (covering note + titled write-up: causes, effects, remedies).
+- **Complaint to a showroom manager about a laptop under warranty** → Worked example 2 (purchase details, problem, remedy wanted, attachments).
+- **Letter to the OC for police patrol** → Worked example 1.
+- **Letter to a younger brother on vocational training** → Worked example 4 (personal format).
+- **Condolence letter to a friend / application to the UNO for road repair** → Worked example 4 for condolence; for the UNO use the application format of Worked example 1 (problem: broken road, accidents, students and patients suffer; request: repair before monsoon).
+- **Application to the DSCC Mayor against illegal chemical storage** → application format: risk of fire (mention past chemical-fire disasters in Old Dhaka as background), health hazard, request removal/relocation and inspection.
 
 *Source: own knowledge (standard formal letter/application format)*
 
