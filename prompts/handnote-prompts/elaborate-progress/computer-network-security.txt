@@ -23,3 +23,6 @@ done 21 Kerberos Authentication (0, 0)
 done 22 PGP & S/MIME (Secure Email) (0, 0)
 done 23 Penetration Testing & Ethical Hacking Phases (0, 0)
 done 24 Risk Management & Vulnerability Management (0, 0)
+done 25 Zero Trust Security Model (0, 0)
+done 26 Honeypot & Honeynet (0, 0)
+done 27 Security Frameworks & Standards (NIST CSF, ISO 27001) (0, 0) | NOTE: GfG has no ISO 27001 clause/Annex A page; used top web result

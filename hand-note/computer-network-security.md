@@ -4577,49 +4577,166 @@ Senior management, CIO, system/information owners, business managers, **CISO/ISS
 
 ### Idea
 - **"Never trust, always verify."** No user or device is trusted just because it is inside the network.
+- **Simple analogy:** the old model is a **castle with a moat** — once you cross the drawbridge (VPN/firewall), you can walk into every room. Zero Trust is a **modern hotel**: your key card is checked at **every door**, opens only **your** room, expires at checkout, and cameras watch the corridors.
+- **Definition (GfG):** a modern cybersecurity framework that protects against data breaches, ransomware and insider attacks by making **every user, device and application prove it is legitimate before each access, wherever it is located**.
+- Main standard: **NIST SP 800-207** (2020). Term "Zero Trust" made popular by **Forrester** (John Kindervag, 2010 — *not from GfG*).
 
 ```mermaid
 flowchart LR
-    A[User / device] --> B[Verify identity + device]
-    B --> C[Least-privilege access]
-    C --> D[Micro-segment resource]
-    D --> E[Continuous monitoring]
+    A["User / device"] --> B["Verify identity + device"]
+    B --> C["Least-privilege access"]
+    C --> D["Micro-segment resource"]
+    D --> E["Continuous monitoring"]
 ```
 Every request is checked, limited and watched.
 
-### Principles
-1. Never trust, always verify. 2. **Least privilege**. 3. **Microsegmentation** (stops lateral movement). 4. Continuous monitoring. 5. Device security (only compliant devices). 6. Strong authentication (**MFA**).
+### Why the old perimeter model fails
+- In the old model, once someone enters the corporate network (via VPN or past the firewall) they can **move freely** — emails, customer data, finance.
+- Today data and users are **outside** the office: cloud (SaaS), remote work, mobile, BYOD, partners. There is no single "inside" any more.
+- GfG: **more than 45% of breaches** come from stolen or weak passwords — so a login alone must not give wide access.
+- Attackers who get one foothold (phishing) use **lateral movement** to reach critical servers.
+
+### Principles (GfG)
+1. **Never trust, always verify** — no automatic trust.
+2. **Least privilege** — minimum rights; **JIT** (Just-In-Time) and **JEA** (Just-Enough-Access) give temporary, minimal permissions.
+3. **Microsegmentation** — split the network into small isolated zones; stops **lateral movement**.
+4. **Continuous monitoring** — real-time detection of unusual activity.
+5. **Device security** — only compliant, patched, trusted devices connect.
+6. **Strong authentication (MFA)** — several factors, not just a password.
+
+#### NIST 800-207 three core principles (GfG ZTA page)
+| Principle | Meaning |
+|---|---|
+| **Verify explicitly** | Decide on every request using identity, device health, time, location, context |
+| **Use least privilege** | Per-session, minimal, identity-based access; access to one resource does not give access to others |
+| **Assume breach** | Expect attackers inside; micro-segment, encrypt end to end, monitor, have incident response |
+
+### Zero Trust Architecture components (NIST, GfG)
+```mermaid
+flowchart LR
+    S["Subject user or device"] --> P["Policy Enforcement Point"]
+    P --> R["Resource"]
+    P --> A["Policy Administrator"]
+    A --> E["Policy Engine"]
+    I["Identity system, CDM, threat intel"] --> E
+```
+| Component | Job |
+|---|---|
+| **Policy Engine (PE)** | Makes the final allow/deny decision using policy + inputs; logs decisions |
+| **Policy Administrator (PA)** | Opens/closes the path, creates session tokens, tells the PEP |
+| **Policy Enforcement Point (PEP)** | Gateway/agent that actually enables, monitors and ends the connection |
+| **CDM** (Continuous Diagnostics and Mitigation) | Reports device state: patches, software integrity, vulnerabilities |
+| **Threat intelligence feeds** | New attacks, malware, vulnerabilities |
+| **Identity management** | User accounts, roles, attributes |
+- **Trust algorithm** inputs: access request, subject database, asset database, resource requirements, threat intelligence.
+- PE + PA together are the **Policy Decision Point (PDP)** *(not from GfG)*.
+
+### Five pillars (GfG)
+**Identity** (SSO, MFA, IAM), **Devices** (servers, laptops, mobiles, IoT, BYOD), **Networks** (encryption, microsegmentation), **Applications & workloads**, **Data** (at rest, in motion, in use).
+
+### How a request is handled (step by step)
+1. An employee on a laptop requests the HR application.
+2. PEP intercepts and sends the request to the PE.
+3. PE checks: **who** (identity + MFA), **what device** (patched? antivirus on?), **where/when** (usual country and time?), **what** (role allows HR app?), threat intel.
+4. If allowed, PA creates a **short session** only to that app — not the whole network.
+5. Monitoring continues; if behaviour turns risky (e.g. mass download), access is cut immediately.
+
+### Implementation steps (GfG)
+1. **Identify and classify assets** by sensitivity.
+2. **Map the network** — users, devices, applications, data flows.
+3. **Segment** into zones by department/function.
+4. **Configure access controls** — RBAC + MFA.
+5. **Monitor behaviour** — IDS, SIEM, analytics.
+6. **Continuous improvement** — update policies and tools.
+- ZTA phases: **Visualize → Mitigate → Optimize**.
 
 ### Traditional vs zero trust
 | Aspect | Traditional | Zero trust |
 |---|---|---|
-| Access basis | Network perimeter | Identity and behaviour |
+| Trust model | Implicit inside the perimeter | No implicit trust; continuous verification |
+| Access basis | Network perimeter (firewall/VPN) | Identity and behaviour |
 | Inside users | Trusted | Continuously verified |
-| Lateral movement | Free | Blocked |
+| Access scope | Broad after login | Per-session, least privilege |
+| Authentication | Only at login | Continuous |
+| Lateral movement | Free | Blocked by microsegmentation |
+| Device visibility | Limited | Only compliant devices |
 | Cloud fit | Weak | Designed for cloud/hybrid |
 
-### Implementation steps
-Classify assets → map network → segment → set RBAC + MFA → monitor (IDS, SIEM) → improve.
-- **Advantages:** stronger data protection, less risk from ransomware and insiders, better compliance (GDPR, HIPAA, NIST 800-207), no VPN dependence.
-- **Examples:** Google **BeyondCorp**, Netflix, US government plan.
+### ZTNA vs VPN
+| VPN | ZTNA (Zero Trust Network Access) |
+|---|---|
+| Puts the user **on the network** | Connects the user **to one application** only |
+| Trust after login | Verify every request |
+| Lateral movement possible | Not possible |
+| Hard to scale, backhauls traffic | Cloud-delivered, scales easily |
+- GfG: Google **BeyondCorp** replaced VPNs — employees use corporate apps without a VPN.
 
-*Source (GfG): Zero Trust Security Model — https://www.geeksforgeeks.org/ethical-hacking/zero-security-model/*
+### Advantages and challenges
+- **Advantages (GfG):** stronger data protection; fewer ransomware and insider risks; better visibility; limits APTs; scalable; faster incident response; supports remote work and multi-cloud; compliance with **GDPR, HIPAA, PCI-DSS, NIST 800-207**; no VPN dependence.
+- **Challenges** *(not from GfG)*: complex and costly to roll out, legacy systems may not support it, more prompts for users, needs good asset inventory and identity management.
+
+### History and real examples (GfG)
+| Year | Event |
+|---|---|
+| 2004 | Jericho Forum — "de-perimeterisation" |
+| 2014 | Google **BeyondCorp** |
+| 2017 | Gartner **CARTA** |
+| 2018 | Forrester extends Zero Trust to many pillars |
+| 2020 | **NIST SP 800-207** |
+- US government ordered federal agencies to adopt Zero Trust by 2024; **CISA** published the **Zero Trust Maturity Model**. Netflix uses API controls, microsegmentation and AI monitoring.
+
+### Common exam traps & quick MCQ facts
+- Motto: **"Never trust, always verify."**
+- Standard: **NIST SP 800-207**.
+- **Microsegmentation** stops **lateral movement**.
+- Zero Trust does **not** mean "trust nobody, block everything" — it means verify every request and give least privilege.
+- Google's implementation = **BeyondCorp**.
+- Zero Trust's access model fits **ABAC/RBAC + MFA**.
+- **PEP** enforces; **PE** decides; **PA** sets up the session.
+- "Assume breach" is a Zero Trust principle.
+- ZTNA is the Zero Trust alternative to **VPN**.
+- Traditional model = **castle-and-moat / perimeter** security.
+
+### How to answer the previous questions
+- No direct previous question yet; likely patterns:
+- **"What is Zero Trust? State its principles"** → definition + motto + six principles.
+- **"Traditional perimeter security vs Zero Trust"** → comparison table.
+- **"How would you implement Zero Trust in a bank?"** → six implementation steps; mention MFA, RBAC, microsegmentation, SIEM.
+- **"Which principle stops lateral movement?"** → microsegmentation (and least privilege).
+
+*Source (GfG): Zero Trust Security Model — https://www.geeksforgeeks.org/ethical-hacking/zero-security-model/ ; Zero Trust Architecture in Security — https://www.geeksforgeeks.org/ethical-hacking/zero-trust-architecture-in-security/ ; ZTNA vs VPN points from search summary of https://www.geeksforgeeks.org/system-design/zero-trust-architecture-system-design/*
 
 ## Honeypot & Honeynet (0, 0)
 
 **Why it may come:** many exam sets ask deception tools next to firewall and IDS.
 
 ### What is a honeypot?
-- A **decoy system** that looks real to **lure attackers**, so defenders can watch their methods safely.
+- **Simple analogy:** police leave a "bait car" with the keys inside. A thief who steals it is caught on hidden cameras, and the police learn how car thieves work. A honeypot is a bait computer.
+- **Definition (GfG):** "a network-attached system used as a **trap** for cyber-attackers to **detect and study** the tricks and types of attacks used by hackers." It is a **decoy system** that looks real (fake data, weak-looking security) to **lure attackers**, so defenders can watch their methods safely while real assets stay protected.
+- **Key point:** a honeypot has **no real users and no real business purpose**. So **any** traffic to it is suspicious — this gives very few false positives *(reasoning: not from GfG)*.
+- Two core objectives (GfG): **divert attention** away from real assets, and **engage the attacker** long enough to track the threat.
 
 ```mermaid
 flowchart LR
-    A[Attacker] --> B[Honeypot decoy]
-    B --> C[Activity logged]
-    C --> D[Alert + study]
-    A -.-> E[Real system stays safe]
+    A["Attacker"] --> B["Honeypot decoy"]
+    B --> C["Activity logged"]
+    C --> D["Alert + study"]
+    A -.-> E["Real system stays safe"]
 ```
 The attacker wastes time on the trap while real systems stay safe.
+
+### How a honeypot works (GfG, four functions)
+1. **Detection and monitoring** — record every command, file and connection; spot attack patterns and even **zero-day** exploits.
+2. **Diversion** — the attacker spends time and resources on the decoy instead of real servers.
+3. **Research and analysis** — study tools, tactics and malware to improve defences.
+4. **Early warning** — an alert fires the moment someone touches it, so the team reacts quickly.
+
+#### Typical placement *(not from GfG)*
+```
+Internet --> Firewall --> DMZ: [Web server] [Honeypot "db-backup-01"]
+                      --> Internal LAN: real servers  (honeypot isolated, logs to SIEM)
+```
+- Place it where attackers will look (DMZ or inside the LAN), give it an attractive name, keep it **isolated** so it cannot be used to attack real systems, and send its logs to a separate secure server.
 
 ### Types
 | By | Types |
@@ -4627,49 +4744,203 @@ The attacker wastes time on the trap while real systems stay safe.
 | Purpose | **Research** (study attacks) and **production** (distract attackers) |
 | Interaction | **Low** (fake services, easy to spot), **medium**, **high** (real OS, costly, risky) |
 
-### How it helps
-1. Detection and monitoring. 2. Diversion. 3. Research. 4. Early warning.
-- **Advantages:** real-time data, detects malicious activity even with encryption, wastes attacker time.
-- **Disadvantages:** can be recognised by skilled attackers, sees only direct attacks, a hacked honeypot can attack others.
-- Examples: Valve caught 40,000 Dota 2 cheaters; SophosLabs studied the Chalubo botnet.
+#### By purpose
+- **Research honeypot** — used by analysts, universities, security firms to learn attack methods and build prevention strategies. Complex, rich data.
+- **Production honeypot** — placed beside real production servers inside a company as a **front-end decoy**; buys time for admins to patch weak points. Simpler.
 
-*Source (GfG): What is Honeypot? — https://www.geeksforgeeks.org/blogs/what-is-honeypot/*
+#### By interaction level
+| Level | What it offers | Pros | Cons |
+|---|---|---|---|
+| **Low interaction** | Simulates a few common services (e.g. fake SSH/HTTP banner) | Easy, cheap, safe | Little data; experienced attackers detect it |
+| **Medium interaction** | More services and customised responses | More realistic | More work |
+| **High interaction** | Real operating systems and many services | Most data, most convincing | Complex, expensive; **risky** if taken over |
+
+#### Special kinds *(not from GfG)*
+- **Spam trap / email honeypot** — fake email addresses that only spammers collect.
+- **Database honeypot** — fake DB to attract SQL injection.
+- **Honeytoken** — fake record/credential (e.g. a fake admin password in a file); any use of it raises an alarm.
+- **Malware honeypot** — fake vulnerable services to capture malware samples.
+
+### What is a honeynet?
+- **Definition (GfG):** "a network of interconnected honeypots and similar systems and real data". It imitates a whole network so researchers can study attacks **at scale**.
+- **Components (GfG):**
+  - **Honeypots** — computers made for attacker interaction.
+  - **Applications and services** — believable entry points.
+  - **No user authorisation** — only unauthorised people ever enter, so every action is suspicious.
+  - **Honeywall** — gateway that **monitors, records and controls** all traffic in and out of the honeynet (stops the attacker using it to hit others).
+- Advantages: blocks infected connections; combines many threat views → full picture of attacker goals. Disadvantages: compromised honeypots can be launch pads; high cost and maintenance.
+- Example project: **The Honeynet Project** (non-profit research group) *(not from GfG)*.
+
+### Honeypot vs honeynet (GfG)
+| Feature | Honeypot | Honeynet |
+|---|---|---|
+| Scope | Single device | Network of many devices |
+| Hardware | Low capacity | High capacity |
+| Technology | Limited | Multiple (encryption, honeywall, etc.) |
+| Cost and maintenance | Low | High |
+| Accuracy | Moderate | High |
+| Best for | Small organisations, offices | Large enterprises, data centres |
+
+### Honeypot vs IDS vs firewall *(not from GfG)*
+| Tool | Role | Traffic it sees |
+|---|---|---|
+| Firewall | Blocks/permits by rules | All traffic at the boundary |
+| IDS | Detects attacks in real traffic, alerts | Real production traffic (many false positives possible) |
+| Honeypot | Decoy that attracts and records attackers | Only attacker traffic (almost no false positives) |
+- They are **complementary**: honeypot data improves IDS signatures and firewall rules.
+
+### Advantages and disadvantages (GfG)
+- **Advantages:** real-time threat intelligence; detects malicious activity even when communication is **encrypted** (because it sees the end-host actions); wastes attacker time; detects zero-day attacks; low cost (simple honeypots); improves overall security.
+- **Disadvantages:** experienced attackers can **fingerprint** and recognise it; sees **only attacks aimed at it** (not attacks on real systems); a hacked honeypot can be used to **attack others**; analysing data takes effort.
+- **Best practices (GfG):** continuous monitoring; analyse and report the data; keep it isolated from production.
+
+### Legal / ethical note *(not from GfG)*
+- A honeypot must only **observe**; it must not "hack back". Logs may contain personal data, so follow privacy law. Entrapment is generally not an issue because the attacker acts on their own, but get legal advice in your organisation.
+
+### Real examples (GfG)
+- **Valve (2023):** hidden game data reachable only by cheat tools caught and banned **40,000 Dota 2 cheaters**.
+- **SophosLabs (2018):** a honeypot captured the **Chalubo** Linux botnet used for DDoS and revealed its evasion tricks.
+
+### Common exam traps & quick MCQ facts
+- Honeypot = **decoy/trap** system; it is not a firewall and not a normal IDS.
+- **Honeynet** = network of honeypots; **honeywall** = gateway that monitors/controls the honeynet.
+- **High-interaction** = real OS, most data, most risk; **low-interaction** = emulated services, safe, easy to detect.
+- **Research** honeypots study attackers; **production** honeypots protect a company.
+- Any traffic to a honeypot is suspicious → very **low false positives**.
+- A honeypot sees only attacks that **touch it**.
+- **Honeytoken** = fake data item that alarms when used.
+- Spam trap = email honeypot.
+- Honeypots help detect **zero-day** attacks.
+
+### How to answer the previous questions
+- No direct previous question yet; likely patterns:
+- **"What is a honeypot? How does it help security?"** → definition, four functions, diagram.
+- **"Types of honeypot"** → research vs production; low/medium/high interaction table.
+- **"Honeypot vs honeynet"** → GfG comparison table + honeywall.
+- **"Advantages and disadvantages of honeypots"** → lists above.
+
+*Source (GfG): What is Honeypot? — https://www.geeksforgeeks.org/blogs/what-is-honeypot/ ; Honeypot vs Honeynet — https://www.geeksforgeeks.org/ethical-hacking/honeypot-vs-honeynet/. Placement diagram, special kinds, IDS comparison, legal note and Honeynet Project are (not from GfG).*
 
 ## Security Frameworks & Standards (NIST CSF, ISO 27001) (0, 0)
 
 **Why it may come:** bank/CII questions (BDCCL, Bangladesh Bank) ask about compliance and information-security management.
 
 ### Cybersecurity framework
-- A **structured way** to protect digital assets and manage cyber risk. Main parts: **Framework Core**, **Implementation Tiers**, **Profiles**.
+- **Simple idea:** building codes tell engineers how to make a safe building (fire exits, wiring rules). A **security framework** is a "building code" for protecting information: a ready checklist of what to do, in what order, and how to measure it.
+- **Definition (GfG):** a framework helps organisations "protect digital assets and manage evolving cyber risks through a **structured and consistent** approach". A **standard** (like ISO 27001) is a formal document you can be **certified** against; a framework (like NIST CSF) is usually **voluntary guidance**.
+- Main parts (GfG): **Framework Core**, **Implementation Tiers**, **Profiles**.
+
+| Component | Function (GfG) |
+|---|---|
+| **Framework Core** | Lists the security activities/controls and helps find gaps |
+| **Implementation Tiers** | Measure **maturity** (how well practices are done) given mission and risk tolerance |
+| **Profiles** | Customise the framework to the organisation's goals — "current profile" vs "target profile" |
+- NIST tiers *(not from GfG)*: Tier 1 **Partial**, Tier 2 **Risk-informed**, Tier 3 **Repeatable**, Tier 4 **Adaptive**.
+
+### How an organisation uses a framework (GfG process)
+1. **Assess current security** — existing policies, tools, controls.
+2. **Define required guidelines** — the target standard.
+3. **Implement** — new tools, updated policies, fix vulnerabilities.
+4. **Evaluate progress** — checks, tests, audits.
+5. **Analyse risk** continuously — find threats and act early.
+
+### NIST Cybersecurity Framework (CSF)
+- Made by **NIST** (US National Institute of Standards and Technology), first version **2014** *(not from GfG)*, voluntary, used worldwide.
 
 ```mermaid
 flowchart LR
-    A[Identify] --> B[Protect]
-    B --> C[Detect]
-    C --> D[Respond]
-    D --> E[Recover]
+    A["Identify"] --> B["Protect"]
+    B --> C["Detect"]
+    C --> D["Respond"]
+    D --> E["Recover"]
+    E --> A
 ```
 NIST CSF's five functions form a continuous cycle.
 
-### Five functions
-| Function | Purpose |
-|---|---|
-| Identify | Know assets, risks |
-| Protect | Access control, encryption |
-| Detect | Monitor for incidents |
-| Respond | Contain and communicate |
-| Recover | Restore operations |
+#### Five functions
+| Function | Purpose | Examples |
+|---|---|---|
+| **Identify** | Know assets, systems, vulnerabilities, threats, risks | Asset inventory, risk assessment |
+| **Protect** | Put safeguards in place | Access control, MFA, encryption, training, patching |
+| **Detect** | Find incidents early | IDS, SIEM, log monitoring |
+| **Respond** | Act on an incident | Incident response plan, containment, communication |
+| **Recover** | Restore and improve | Backups, disaster recovery, lessons learned |
+- **CSF 2.0 (2024)** added a sixth function, **Govern** (strategy, roles, policy, supply-chain risk) *(not from GfG — verify)*.
+- Memory trick: **"I Prefer Doing Real Research"** → Identify, Protect, Detect, Respond, Recover.
 
-### Framework types and examples
-| Type | Examples |
-|---|---|
-| Risk management | NIST RMF, ISO/IEC 27005 |
-| Compliance | GDPR, HIPAA |
-| Control | CIS Controls, NIST CSF |
-| Governance | COBIT, ITIL |
-| Incident response | NIST SP 800-61, SANS |
-- **ISO 27001** = requirements for an **ISMS** (information security management system): people, process and IT. **ISO 27002** = detailed best-practice controls (search summary).
-- Other names: FISMA, SOC 2, HIPAA.
-- **Benefits:** common standards, lower cost, reusable models, stronger resilience.
+### ISO/IEC 27001 and 27002
+- **ISO 27001** = international standard with the **requirements for an ISMS** (Information Security Management System). An ISMS is a structured set of **policies, procedures and controls** covering **people, process and technology** to protect information (GfG search summary).
+- Organisations can be **certified** against ISO 27001 by an accredited auditor.
+- **ISO 27002** = detailed **best-practice guidance** for the controls (how to implement them).
+- **ISO 27005** = information security **risk management**.
+- Uses the **PDCA** cycle (GfG): **Plan** (set ISMS scope, assess risk) → **Do** (implement controls) → **Check** (monitor, audit) → **Act** (correct and improve).
 
-*Source (GfG): Cybersecurity Framework — https://www.geeksforgeeks.org/computer-networks/what-is-cybersecurity-framework/ ; ISO 27001/27002 details are from a search summary only: https://www.geeksforgeeks.org/blogs/top-cybersecurity-frameworks/*
+#### ISO 27001:2022 structure *(not from GfG — top web results)*
+- **Clauses 4–10** are mandatory requirements: 4 Context, 5 Leadership, 6 Planning (risk assessment and treatment), 7 Support, 8 Operation, 9 Performance evaluation (internal audit, management review), 10 Improvement.
+- **Annex A** has **93 controls** in **4 themes**: Organisational (37), People (8), Physical (14), Technological (34). The 2013 version had 114 controls in 14 domains.
+- New 2022 controls include threat intelligence, cloud security, data masking, data leakage prevention, secure coding, web filtering.
+- **Statement of Applicability (SoA)** — document listing which Annex A controls apply and why.
+
+### Framework types (GfG)
+| Type | Purpose | Examples |
+|---|---|---|
+| Risk management | Identify, assess, treat risk | NIST RMF, ISO/IEC 27005 |
+| Compliance | Meet laws/regulations | GDPR (EU privacy), HIPAA (US health data) |
+| Control | Concrete security controls | CIS Controls, NIST CSF |
+| Governance | Align IT/security with business | COBIT, ITIL |
+| Incident response | Prepare, detect, respond, recover | NIST SP 800-61, SANS |
+- Other common names (GfG): **FISMA** (US federal), **SOC 2** (service organisations' controls report), HIPAA.
+
+### Other important standards *(not from GfG)*
+| Name | Area |
+|---|---|
+| **PCI DSS** | Payment card data — required for banks/merchants handling cards |
+| **CIS Controls** | 18 prioritised technical controls |
+| **COBIT** | IT governance (ISACA) |
+| **ITIL** | IT service management |
+| **GDPR** | EU data protection law |
+| **SWIFT CSP** | Security controls for banks on the SWIFT network |
+| **Bangladesh Bank ICT Security Guideline** | ICT security rules for banks/FIs in Bangladesh (verify latest version) |
+
+### Comparisons
+#### NIST CSF vs ISO 27001
+| Point | NIST CSF | ISO 27001 |
+|---|---|---|
+| Nature | Voluntary framework | International standard |
+| Certification | No | Yes |
+| Structure | Functions → categories → subcategories | Clauses 4–10 + Annex A controls |
+| Origin | USA (NIST) | ISO/IEC (international) |
+| Focus | Cyber-risk outcomes | Management system (ISMS) |
+
+#### Framework vs standard vs policy vs guideline *(not from GfG)*
+- **Policy** = the organisation's own high-level rule ("all laptops must be encrypted").
+- **Standard** = mandatory specific requirement (ISO 27001, PCI DSS).
+- **Guideline** = recommended, optional advice.
+- **Procedure** = step-by-step instructions.
+- **Framework** = overall structure linking all of them.
+
+### Benefits (GfG)
+- Globally recognised common language; better collaboration across teams and industries.
+- Lower cost through structured, reusable models.
+- Stronger resilience and risk management; easier compliance and audits; customer trust.
+
+### Common exam traps & quick MCQ facts
+- NIST CSF five functions: **Identify, Protect, Detect, Respond, Recover** (CSF 2.0 adds **Govern**).
+- **ISO 27001** = ISMS **requirements** (certifiable); **ISO 27002** = control **guidance**; **ISO 27005** = risk management.
+- ISMS = **Information Security Management System**.
+- ISO 27001 follows **PDCA** (Plan-Do-Check-Act).
+- ISO 27001:2022 Annex A = **93 controls, 4 themes**.
+- **COBIT** = IT governance; **ITIL** = IT service management.
+- **PCI DSS** = card payment security; **HIPAA** = health data (US); **GDPR** = EU privacy.
+- NIST SP **800-61** = incident handling; SP **800-30** = risk assessment; SP **800-207** = Zero Trust.
+- NIST CSF parts: Core, **Implementation Tiers**, Profiles.
+- CIA triad is the goal; frameworks are the method.
+
+### How to answer the previous questions
+- No direct previous question yet; likely patterns:
+- **"What is ISO 27001 / ISMS?"** → ISMS definition, certifiable standard, PDCA, clauses 4–10, Annex A 93 controls.
+- **"Explain the NIST Cybersecurity Framework"** → three components + five functions table with examples.
+- **"Name some security standards for banks"** → ISO 27001, PCI DSS, SWIFT CSP, Bangladesh Bank ICT Security Guideline, NIST CSF.
+- **"Which framework is for IT governance?"** → COBIT.
+
+*Source (GfG): Cybersecurity Framework — https://www.geeksforgeeks.org/computer-networks/what-is-cybersecurity-framework/ ; ISO 27001/27002 and ISMS from search summaries: https://www.geeksforgeeks.org/blogs/top-cybersecurity-frameworks/ , https://www.geeksforgeeks.org/software-engineering/overview-of-pdca-cycle/ ; ISO 27001:2022 clause and Annex A details (not from GfG): https://www.dqsglobal.com/en/explore/blog/iso-27001-annex-a*
