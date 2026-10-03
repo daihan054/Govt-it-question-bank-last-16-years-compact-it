@@ -2566,6 +2566,18 @@ void printWidth(Box b) {                // defined like an ORDINARY function
 }
 ```
 
+- **Simple idea:** your house is locked (private). You give a spare key to one trusted friend. The friend is not a family member (not a member function), but can still enter. Only **you** can give the key — the friend cannot take it.
+- **Why it exists:** sometimes a function naturally works on **two classes at once**, or needs the left operand to be something else (like `cout`). Making it a member of one class doesn't fit, and adding public getters for everything would weaken hiding even more. `friend` gives a narrow, explicit exception.
+- `friend` is a **C++ keyword**. Java, C# and Python have **no** friend functions (Java's closest idea is package-private/default access).
+
+### Syntax and how it works (step by step)
+
+1. Inside the class, write the prototype with the `friend` keyword: `friend return_type name(params);`
+2. The declaration can be placed in the **public, protected or private** section — it makes no difference.
+3. Define the function **outside** the class like a normal function — **no** `friend` keyword and **no** `ClassName::` prefix.
+4. Call it like a normal function: `name(obj)` — **not** `obj.name()`.
+5. Because it is not a member, it has **no `this` pointer**; it must receive the object as a parameter and use `obj.member`.
+
 ### Key properties
 
 ```
@@ -2579,6 +2591,95 @@ Not inherited        : friendship is NOT passed down to a derived class
 Declared, not defined, inside the class : the `friend` keyword only appears
                      in the DECLARATION inside the class; the function is
                      defined normally, outside it
+```
+- (A friend function *may* also be defined inline inside the class body, as in the `operator<<` example below — it is still a non-member.)
+
+### Types of friends (GfG)
+
+**1. Global function as friend:**
+```cpp
+#include <iostream>
+using namespace std;
+class base {
+private:   int private_variable;
+protected: int protected_variable;
+public:
+    base() { private_variable = 10; protected_variable = 99; }
+    friend void friendFunction(base& obj);
+};
+void friendFunction(base& obj) {
+    cout << "Private: " << obj.private_variable << endl;
+    cout << "Protected: " << obj.protected_variable;
+}
+int main() { base object1; friendFunction(object1); }
+```
+Output:
+```
+Private: 10
+Protected: 99
+```
+
+**2. Member function of another class as friend:** `friend void GFG::GFG_Function(base&);` — only that one method of `GFG` gets access. Needs a forward declaration `class base;`.
+
+**3. One function friend of multiple classes:**
+```cpp
+class ABC;                                  // forward declaration
+class XYZ {
+    int x;
+public:
+    void set_data(int a) { x = a; }
+    friend void max(XYZ, ABC);
+};
+class ABC {
+    int y;
+public:
+    void set_data(int a) { y = a; }
+    friend void max(XYZ, ABC);
+};
+void max(XYZ t1, ABC t2) { cout << (t1.x > t2.y ? t1.x : t2.y); }
+int main() {
+    ABC _abc; XYZ _xyz;
+    _xyz.set_data(20); _abc.set_data(35);
+    max(_xyz, _abc);                        // Output: 35
+}
+```
+- This is the classic reason for a friend function: comparing private data of two **different** classes.
+
+**4. Friend class:** `friend class GFG;` inside `Geeks` — **every** member function of `GFG` can access `Geeks`'s private and protected members. Output in GfG's example: `Private: 10` / `Protected: 99`.
+
+### Solved written question — `isneg()` friend (BPSC 2025)
+
+Given:
+```cpp
+class myclass {
+    int num;
+public:
+    myclass(int x) { num = x; }
+};
+```
+Add a friend `isneg()` that returns true if `num` is negative:
+```cpp
+#include <iostream>
+using namespace std;
+class myclass {
+    int num;
+public:
+    myclass(int x) { num = x; }
+    friend bool isneg(myclass ob);          // 1. declare as friend
+};
+bool isneg(myclass ob) {                    // 2. define outside, no friend/no ::
+    return ob.num < 0;                      // 3. may read private num
+}
+int main() {
+    myclass a(10), b(-10);
+    cout << (isneg(a) ? "a is negative" : "a is not negative") << endl;
+    cout << (isneg(b) ? "b is negative" : "b is not negative") << endl;
+}
+```
+Output:
+```
+a is not negative
+b is negative
 ```
 
 ### Why it is used
@@ -2594,7 +2695,22 @@ public:
         return out;
     }
 };
+// Point p(3, 4); cout << p;   -> (3, 4)
 ```
+Other uses: functions that operate on objects of two classes (like `max(XYZ, ABC)`), binary operators where the left operand is a built-in type (`2 * obj`), and tightly-coupled helper classes (e.g. a `LinkedList` friend of `Node`).
+
+### Friend function vs member function
+
+| Point | Member function | Friend function |
+|---|---|---|
+| Belongs to class? | Yes | No |
+| Called as | `obj.f()` | `f(obj)` |
+| `this` pointer | Yes | No |
+| Access to private | Yes | Yes (granted) |
+| Inherited | Yes | No |
+| Can access several classes' privates | Only its own class | Yes, if befriended by each |
+| Defined with `ClassName::` outside | Yes | No |
+| Can be virtual | Yes | No |
 
 ### Advantages and disadvantages
 
@@ -2608,13 +2724,39 @@ Disadvantages : weakens encapsulation and data hiding if overused; creates
                  and the class it is granted access to
 ```
 
+| Advantages (GfG) | Disadvantages (GfG) |
+|---|---|
+| Access to private/protected data when truly needed | Overuse breaks data hiding and encapsulation |
+| Lets two or more classes cooperate (one function for many classes) | Strong dependency (tight coupling) between friend and class |
+| Needed for some operator overloading (`<<`, `>>`) | Friendship is not inherited — derived classes must re-declare |
+| Flexible access without inheritance | Changing private members forces changes in friend code |
+| Can be declared anywhere in the class (public/private) | Not a member, so no `this`, cannot be virtual; must get object as argument |
+
 ```mermaid
 flowchart LR
-    C[Class with private data] -->|declares as friend| F[Friend function]
-    F -->|reads/writes private data| C
-    O[Ordinary outside function] -.blocked.-> C
+    C["Class with private data"] -->|"declares as friend"| F["Friend function"]
+    F -->|"reads/writes private data"| C
+    O["Ordinary outside function"] -.->|"blocked"| C
 ```
 Declaring a function a friend is an explicit, one-time exception the class grants — an ordinary outside function still cannot touch the private data at all.
+
+### Common exam traps & quick MCQ facts
+
+- Friend function is **not a member** of the class, yet can access private and protected members.
+- Declared with the keyword **`friend`** inside the class; defined outside without `friend` and without `::`.
+- Called **without** an object and dot: `f(obj)`.
+- Has **no `this` pointer**.
+- Friendship is **not mutual, not transitive, not inherited**.
+- Can be declared in any section (public/private/protected) — same effect.
+- A **friend class** gives all its member functions access.
+- `<<` and `>>` overloads are usually friends.
+- Friend functions cannot be `virtual`; they **can** be friends of several classes at once.
+- Java has no friend keyword.
+
+### How to answer the previous questions
+
+- **What is a friend function + add `isneg()` (BPSC 2025):** definition + 5 syntax steps + the full `isneg` program with output.
+- **Friend function — advantages and disadvantages (NTRCA 2019, 2024; answer may be in Bangla):** definition, Box example, then the advantages/disadvantages table; mention properties (not symmetric/transitive/inherited).
 
 *Source (GfG): Friend Class and Function in C++ — https://www.geeksforgeeks.org/cpp/friend-class-function-cpp/*
 
@@ -2627,6 +2769,9 @@ Declaring a function a friend is an explicit, one-time exception the class grant
 ## Interfaces & Abstract Classes (0, 2)
 
 Both **interfaces** and **abstract classes** are tools for **abstraction** — showing what a class can do without necessarily saying how — but they work differently and suit different situations.
+
+- **Simple idea:** an **interface** is a *job contract* ("whoever takes this job must be able to drive, brake and change gear"); an **abstract class** is a *half-built house* — walls and roof are ready (shared code), but each buyer must finish the rooms (abstract methods).
+- **Why they exist:** to write code against a general type (`Shape`, `Drawable`) so that new concrete classes can plug in later without changing the old code.
 
 ### Abstract class
 
@@ -2643,6 +2788,38 @@ abstract class Shape {
     }
 }
 ```
+**Rules of abstract classes:**
+1. Declared with the `abstract` keyword.
+2. **Cannot create objects** (`new Shape()` is a compile error) — but you can declare references: `Shape s = new Circle();`.
+3. Can have abstract **and** concrete methods, fields, constructors, static methods, `final` methods.
+4. An abstract method has **no body** and ends with `;`.
+5. If a class has even **one** abstract method, the class **must** be declared abstract.
+6. A subclass must implement **all** abstract methods, or itself be declared abstract.
+7. `abstract` cannot be combined with `final`, `static` or `private` on a method (they cannot be overridden).
+
+**GfG example with output:**
+```java
+abstract class Shape {
+    abstract double area();
+    void display() { System.out.println("This is a shape"); }
+}
+class Circle extends Shape {
+    int radius = 5;
+    @Override double area() { return 3.14 * radius * radius; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Shape shape = new Circle();            // parent reference, child object
+        shape.display();
+        System.out.println("Area of Circle: " + shape.area());
+    }
+}
+```
+Output:
+```
+This is a shape
+Area of Circle: 78.5
+```
 
 ### Interface
 
@@ -2655,6 +2832,39 @@ class Circle implements Drawable {
     public void draw() { System.out.println("Drawing a circle"); }
 }
 ```
+**Rules of interfaces (GfG):**
+- Variables are implicitly **`public static final`** (constants) and must be initialised.
+- Methods are implicitly `public abstract`; Java 8 added **default** and **static** methods; Java 9 added **private** methods.
+- No constructors, no instance state.
+- A class **implements** an interface; an interface **extends** other interfaces (even several); an interface can never extend/implement a class.
+- A class can `extends` one class **and** `implements` many interfaces: `class A extends B implements C, D`.
+- The implementing method must be `public` (you cannot reduce visibility).
+
+**Multiple inheritance through interfaces (GfG):**
+```java
+interface Add { int add(int a, int b); }
+interface Sub { int sub(int a, int b); }
+class Cal implements Add, Sub {
+    public int add(int a, int b) { return a + b; }
+    public int sub(int a, int b) { return a - b; }
+}
+// Cal x = new Cal();
+// x.add(2, 1) -> Addition : 3
+// x.sub(2, 1) -> Subtraction : 1
+```
+
+**Default, static and private interface methods:**
+```java
+interface Vehicle {
+    private void startEngine() { System.out.println("Engine started."); }  // Java 9
+    default void drive() { startEngine(); System.out.println("Vehicle is now driving."); } // Java 8
+    static void info() { System.out.println("Vehicle interface"); }        // Java 8, call Vehicle.info()
+}
+class Car implements Vehicle { }
+// new Car().drive();  -> Engine started. / Vehicle is now driving.
+```
+- **Functional interface:** exactly one abstract method (e.g. `Runnable`, `Comparator`), can be used with lambdas; marked `@FunctionalInterface`.
+- **Marker interface:** no methods at all, just "tags" a class (e.g. `Serializable`, `Cloneable`) (not from GfG).
 
 ### Comparison
 
@@ -2667,18 +2877,122 @@ class Circle implements Drawable {
 | A class may have | Only ONE abstract superclass | ANY NUMBER of interfaces |
 | Use when | Classes share significant common code | Unrelated classes must promise the same capability |
 
+**More rows from GfG's table:**
+
+| Feature | Abstract class | Interface |
+|---|---|---|
+| Keyword to use it | `extends` | `implements` |
+| Access modifiers of members | private, protected, public, default | public (private methods from Java 9) |
+| State (instance variables) | Yes | No |
+| `final` methods | Allowed | Not allowed |
+| Inheritance model | Single | Multiple |
+| What subclass must override | Only abstract methods | All abstract methods |
+| Coupling | Tighter | Looser |
+| Abstraction level | 0–100% (partial) | Up to 100% (full, classically) |
+| Use when | Classes are **closely related** (share code) | Classes are **unrelated** but share behaviour |
+
 - **A class with at least one pure virtual function (`virtual double area() = 0;`) is C++'s equivalent of an abstract class** — it cannot be instantiated, and every concrete subclass must implement that function.
 - Since every interface method is (traditionally) abstract, an abstract class **can implement** an interface only partially, leaving the rest for its own subclasses to complete.
+- C++ has no `interface` keyword; a class containing **only** pure virtual functions acts as an interface.
+
+```cpp
+class Shape {                       // abstract class in C++
+public:
+    virtual double area() = 0;      // pure virtual function
+    virtual ~Shape() {}
+};
+class Square : public Shape {
+    double s;
+public:
+    Square(double x) : s(x) {}
+    double area() override { return s * s; }
+};
+// Shape* p = new Square(4); cout << p->area();  -> 16
+```
 
 ```mermaid
 flowchart TD
-    I[Interface - pure behaviour contract] --> C1[Class A implements it]
-    I --> C2[Class B implements it]
-    AB[Abstract class - partial implementation] --> C3[Subclass fills in the rest]
+    I["Interface - pure behaviour contract"] --> C1["Class A implements it"]
+    I --> C2["Class B implements it"]
+    AB["Abstract class - partial implementation"] --> C3["Subclass fills in the rest"]
 ```
 An interface promises *what* a class can do with no code of its own to share; an abstract class can promise the same thing while also sharing real, working code with its subclasses.
 
-*Source (GfG): Difference Between Abstract Class and Interface in Java — https://www.geeksforgeeks.org/java/difference-between-abstract-class-and-interface-in-java/*
+### Solved written question — abstract Player, Bowler, Batsman (Janata Bank)
+
+```java
+abstract class Player {
+    protected String name;
+    Player(String name) { this.name = name; }      // constructor in abstract class
+    abstract double average();                      // abstract method
+    public String toString() {                      // "string function" showing type
+        return name + " (" + getClass().getSimpleName() + ")";
+    }
+}
+class Batsman extends Player {
+    private int runs, matches;
+    Batsman(String name, int runs, int matches) {
+        super(name);                                // calls Player constructor
+        this.runs = runs; this.matches = matches;
+    }
+    double average() { return matches == 0 ? 0 : (double) runs / matches; }
+}
+class Bowler extends Player {
+    private int wickets, matches;
+    Bowler(String name, int wickets, int matches) {
+        super(name); this.wickets = wickets; this.matches = matches;
+    }
+    double average() { return matches == 0 ? 0 : (double) wickets / matches; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Player p = new Batsman("Tamim", 1200, 30);
+        System.out.println(p + " average run: " + p.average());
+    }
+}
+```
+Output:
+```
+Tamim (Batsman) average run: 40.0
+```
+- Explanation: `Player` cannot be instantiated; its constructor still runs via `super(name)`; `average()` is decided at run time (runtime polymorphism).
+
+### Solved — class/interface implementation (BCIC)
+
+```java
+interface Payable { double pay(); }
+abstract class Employee implements Payable {      // abstract class partially implements
+    protected String name;
+    Employee(String n) { name = n; }
+}
+class FullTime extends Employee {
+    private double salary;
+    FullTime(String n, double s) { super(n); salary = s; }
+    public double pay() { return salary; }         // completes the interface
+}
+// Payable e = new FullTime("Rina", 50000); System.out.println(e.pay());  -> 50000.0
+```
+
+### Common exam traps & quick MCQ facts
+
+- Neither an abstract class nor an interface can be instantiated (0 instances), but both can be **reference types**.
+- Abstract class **can** have constructors; interface **cannot**.
+- Interface fields are `public static final` by default; methods `public abstract` by default.
+- A class can extend **one** class but implement **many** interfaces → Java's route to multiple inheritance.
+- Interface extends interface (`extends`, several allowed); class implements interface.
+- An abstract class may have **zero** abstract methods (still cannot be instantiated).
+- `abstract` + `final` together = compile error.
+- Java 8: default + static interface methods; Java 9: private interface methods.
+- C++ abstract class = class with at least one **pure virtual function** (`= 0`).
+- Abstract class gives **partial** abstraction; interface gives **full** abstraction (classic answer).
+
+### How to answer the previous questions
+
+- **Class/interface implementation of code (BCIC):** write an interface, a class (or abstract class) that implements it, and a `main` using an interface reference — e.g. `Payable`/`FullTime` or `Drawable`/`Rectangle`.
+- **Abstract Player with Bowler and Batsman (Janata):** copy the Player program: abstract method `average()`, constructor, `toString()` display, Batsman with runs/matches, output shown.
+- **Any "abstract class vs interface" theory part:** use both comparison tables + "when to use which".
+
+*Source (GfG): Difference Between Abstract Class and Interface in Java — https://www.geeksforgeeks.org/java/difference-between-abstract-class-and-interface-in-java/, https://www.geeksforgeeks.org/java/interfaces-in-java/*
 
 **Previous Written questions:**
 - **Class/Interface implementation of code?** *[BCIC Assistant Programmer 14.02.2025 compact it 1329 (ET: BUET)]*
@@ -2687,6 +3001,10 @@ An interface promises *what* a class can do with no code of its own to share; an
 ## Composition vs Inheritance (Has-A vs Is-A) (0, 0)
 
 This bank already tests inheritance heavily and briefly mentions composition as a related MCQ answer; a dedicated compare-and-contrast question is a very plausible next step, especially since modern interviews favour this exact topic.
+
+- **Simple idea:** there are two ways to reuse another class's code. You can **become** a kind of it (inheritance: "a Dog *is an* Animal"), or you can **own** one and use it (composition: "a Car *has an* Engine").
+- **Real-life analogy:** a smartphone doesn't *inherit* from a camera; it *contains* a camera module. If a better camera comes out, you swap the module — the phone design stays the same. That is composition.
+- **MCQ link:** "Which feature lets a programmer use an object of one class inside another class?" → **composition** (also called **containership** in C++ books).
 
 ### The two relationships
 
@@ -2707,6 +3025,99 @@ class Car {
     void start() { engine.ignite(); }           // delegates to it
 }
 ```
+
+**How to decide (step by step):**
+1. Say the sentence "X **is a** Y". If it is always true for every X (a Savings Account *is an* Account), inheritance may fit.
+2. Say "X **has a** Y". If that sounds right (a Car *has an* Engine, a Library *has* Books), use composition/aggregation.
+3. Check substitution: can an X be used **everywhere** a Y is expected without surprises? If not, don't inherit.
+4. If you only need some of Y's behaviour, compose and **delegate** (call the contained object's methods).
+
+### Inheritance example (GfG)
+
+```java
+class A {
+    int a, b;
+    public void add(int x, int y) {
+        a = x; b = y;
+        System.out.println("addition of a + b is:" + (a + b));
+    }
+}
+class B extends A {                     // B IS-A A
+    public void sum(int x, int y) { add(x, y); }   // reuses inherited add()
+    public static void main(String[] args) {
+        B b1 = new B();
+        b1.sum(5, 6);                   // Output: addition of a + b is:11
+    }
+}
+```
+
+### Composition example (GfG — Library has Books)
+
+```java
+import java.util.*;
+class Book {
+    public String title, author;
+    Book(String t, String a) { title = t; author = a; }
+}
+class Library {
+    private final List<Book> books = new ArrayList<>();   // Library HAS-A list of Books
+    public void add(Book b) { books.add(b); }
+    public List<Book> getTotalBooksInLibrary() { return books; }
+}
+class Main {
+    public static void main(String[] args) {
+        Library library = new Library();
+        library.add(new Book("Effective Java", "Joshua Bloch"));
+        library.add(new Book("Thinking in Java", "Bruce Eckel"));
+        for (Book bk : library.getTotalBooksInLibrary())
+            System.out.println("Title : " + bk.title + " and Author : " + bk.author);
+    }
+}
+```
+Output:
+```
+Title : Effective Java and Author : Joshua Bloch
+Title : Thinking in Java and Author : Bruce Eckel
+```
+- `Library` does **not** extend anything; it reuses `ArrayList` and `Book` by holding them.
+
+### Association, aggregation and composition (the "has-a" family)
+
+| Feature | Association | Aggregation | Composition |
+|---|---|---|---|
+| Relationship | General "uses-a" | "Has-a" (weak) | "Part-of" (strong) |
+| Lifecycle | Independent | Independent — part can live without whole | **Dependent** — part dies with whole |
+| Ownership | None | Shared | Exclusive |
+| Strength | Weak | Moderate | Strong |
+| Example (GfG) | Teacher–Student, Bank–Employee | Library–Books, Department–Students | Car–Engine, House–Rooms |
+| UML symbol (not from GfG) | Plain line | Line with **hollow** diamond at the whole | Line with **filled** diamond at the whole |
+
+- **Association** can be **unidirectional** (one class knows the other) or **bidirectional** (both know each other).
+- **Aggregation** example: if a Department is closed, its Students still exist (they move elsewhere).
+- **Composition** example: if a House is demolished, its Rooms are gone too — rooms are created inside the house:
+```java
+class Room { String name; Room(String n) { name = n; } }
+class House {
+    private final List<Room> rooms = new ArrayList<>();
+    House() {                                  // rooms created BY the house
+        rooms.add(new Room("Living Room"));
+        rooms.add(new Room("Bedroom"));
+        rooms.add(new Room("Kitchen"));
+        rooms.add(new Room("Bathroom"));
+    }
+    int count() { return rooms.size(); }
+}
+// new House().count()  -> Total Rooms: 4
+```
+
+```mermaid
+flowchart LR
+    D["Dog"] -->|"is-a"| A["Animal"]
+    C["Car"] -->|"has-a (composition)"| E["Engine"]
+    L["Library"] -->|"has-a (aggregation)"| B["Book"]
+    T["Teacher"] -->|"uses-a (association)"| S["Student"]
+```
+"Is-a" is a hierarchy relationship built with `extends`; "has-a" is a containment relationship built by simply storing one object inside another.
 
 ### Why composition is often preferred
 
@@ -2729,16 +3140,61 @@ Testability      : the contained object can be swapped for a mock/test
 | Access to internals | Full (protected members) | Only through the object's own public interface |
 | Best when | A genuine subtype relationship exists | One class simply needs to USE another's behaviour |
 
+**Extra rows from GfG's comparison:**
+
+| Aspect | Inheritance | Composition |
+|---|---|---|
+| Reuse from many classes | Cannot extend more than one class (Java) | Can hold objects of many classes |
+| Testing | Child needs the parent class to test | Each class can be tested independently |
+| `final` classes | Cannot extend a `final` class | Can still reuse a `final` class by holding it |
+| Change at runtime | No | Yes |
+
+**Runtime swapping — the key advantage, shown in code:**
+```java
+interface Engine { void start(); }
+class PetrolEngine implements Engine { public void start() { System.out.println("Petrol engine starts"); } }
+class ElectricEngine implements Engine { public void start() { System.out.println("Electric motor hums"); } }
+class Car {
+    private Engine engine;
+    Car(Engine e) { engine = e; }
+    void setEngine(Engine e) { engine = e; }    // swap at runtime
+    void drive() { engine.start(); }
+}
+// Car c = new Car(new PetrolEngine()); c.drive();   -> Petrol engine starts
+// c.setEngine(new ElectricEngine());  c.drive();   -> Electric motor hums
+```
+With inheritance you would need `PetrolCar` and `ElectricCar` subclasses, and a car could never change its engine type.
+
+**The fragile base class problem:** a small change in a parent class (e.g. a method calling another overridable method) can silently break many subclasses. Composition limits this risk because the user only depends on the public interface.
+
 - The standard modern advice, "prefer composition over inheritance," does not mean inheritance is wrong — only that it should be reserved for genuine **is-a** relationships, while **has-a** relationships should default to composition.
 
-```mermaid
-flowchart LR
-    D[Dog] -->|is-a| A[Animal]
-    C[Car] -->|has-a| E[Engine]
-```
-"Is-a" is a hierarchy relationship built with `extends`; "has-a" is a containment relationship built by simply storing one object inside another.
+### Advantages / disadvantages summary
 
-*Source (GfG): Difference between Inheritance and Composition in Java — https://www.geeksforgeeks.org/java/difference-between-inheritance-and-composition-in-java/*
+| | Inheritance | Composition |
+|---|---|---|
+| Advantages | Less code for true subtypes; enables polymorphism directly; simple to write | Flexible, loosely coupled, testable, works with final classes, reuse from many classes |
+| Disadvantages | Tight coupling, fragile hierarchies, single class inheritance only (Java), exposes protected internals | More forwarding (delegation) code; more objects to manage; polymorphism needs interfaces |
+
+### Common exam traps & quick MCQ facts
+
+- Inheritance = **is-a**; composition/aggregation = **has-a**; association = **uses-a**.
+- Using an object of a class inside another class = **composition** (containership).
+- Composition = strong (part dies with whole); aggregation = weak (part survives).
+- UML: filled diamond = composition; hollow diamond = aggregation; hollow triangle arrow = inheritance (generalisation).
+- "Prefer composition over inheritance" is a Gang-of-Four design principle.
+- You can reuse a `final` class only by composition.
+- Composition supports changing behaviour at **run time**; inheritance fixes it at **compile time**.
+- Delegation = composition + forwarding calls to the contained object.
+
+### How to answer likely questions
+
+- **Inheritance vs composition (difference):** both comparison tables + is-a/has-a sentences + Dog/Animal and Car/Engine code.
+- **Association vs aggregation vs composition:** the 3-column table + Library/Books and House/Rooms examples + UML diamonds.
+- **Why prefer composition:** flexibility (swap at runtime code), loose coupling, testability, fragile base class problem.
+- **MCQ "object of class inside other classes":** composition.
+
+*Source (GfG): Difference between Inheritance and Composition in Java — https://www.geeksforgeeks.org/java/difference-between-inheritance-and-composition-in-java/, https://www.geeksforgeeks.org/java/association-composition-aggregation-java/*
 
 ## Design Patterns (Singleton, Factory, Observer) (0, 0)
 
