@@ -4752,21 +4752,86 @@ Since Version Control (Git) is already covered in this bank, Software Configurat
 
 **Software Configuration Management (SCM)** is the umbrella activity of identifying, controlling and tracking every version of a software product's components (code, documentation, tools) throughout its whole life.
 
-### The core SCM activities
+- GfG: "SCM is just like an **umbrella activity** which is to be applied throughout software process. It manages and tracks emerging product and its versions."
+- GfG (formal): SCM is a set of activities that **controls change** by identifying the items for change, setting up relationships between them, defining mechanisms for managing different versions, controlling changes, and **auditing and reporting** on the changes made.
+
+**Simple definition:** SCM answers four questions at any moment: *What* is in our product? *Which version* of each piece? *Who changed what and when*? *Was the change approved*?
+
+**Real-life analogy:** a building project's drawing office. Every drawing has a number and revision letter (A, B, C). Nobody may change an approved drawing without a signed change order from the chief engineer, and a register lists every revision.
+
+### Key terms
+
+| Term | Meaning |
+|---|---|
+| **Software Configuration Item (SCI / CI)** | Any item put under SCM control — source file, SRS, design document, test case, executable, compiler/tool version |
+| **Baseline** (GfG) | "A set of mutually consistent configuration items, which has been **formally reviewed and agreed upon**, and serves as the basis of further development." A milestone/reference point; after it, changes need **formal change control** |
+| **Version** | One instance of an item at a point in time (1.0, 1.1, 2.0) |
+| **Variant / branch** | A parallel version, e.g., Windows build vs Linux build |
+| **Release** | A version delivered to customers |
+| **CR** | Change Request |
+| **CCB** | **Change Control Board** — person/group that approves or rejects changes |
+| **ECR / ECO** | Engineering Change Request / Order — documents an approved change |
+| **Check-out / check-in** | Take an item out of the project database to edit; put it back as a new version |
+
+### The core SCM activities (process steps)
 
 ```
 Configuration identification  : decide WHAT counts as a trackable item
-     ("configuration item") — source files, documents, test cases, tools
+     ("configuration item") — source files, documents, test cases, tools;
+     group them into BASELINES
 Version control                 : track every CHANGE to each item over time
 Change control                    : a formal process for REVIEWING and
-     APPROVING proposed changes before they're made
+     APPROVING proposed changes before they're made (CR -> CCB)
 Configuration auditing               : verify the delivered product
      actually matches what was approved/recorded
-Status accounting                       : keep records of every item's
+Status accounting / reporting           : keep records of every item's
      history, available for reporting
 ```
 
-### Why SCM is necessary
+#### 1. Identification and establishment (GfG)
+Identify configuration items, form **baselines** at specific points (e.g., after SRS approval = requirements baseline), set relationships between items.
+
+#### 2. Version control (GfG)
+Create different iterations of products. Numbering pattern: minor update → decimal increment (**1.1 → 1.1.1**), major change → next whole number (**2.0**), evolutionary paths → **branches**.
+
+#### 3. Change control — step by step (GfG)
+
+1. A **Change Request (CR)** is submitted.
+2. It is **evaluated**: technical merit, side effects, impact on other items, **cost**.
+3. Results go into a **change report**.
+4. The **CCB** decides: approve/reject, status and priority.
+5. If approved → an **ECR** is written.
+6. The object is **checked out** of the project database.
+7. The change is made and the object is **tested again** (SQA).
+8. The object is **checked in** and version control creates the **next version**.
+
+```mermaid
+flowchart TD
+    A["Change request submitted"] --> B["Evaluate: merit, impact, cost"]
+    B --> C["Change report to CCB"]
+    C --> D{"CCB approves?"}
+    D -->|"no"| E["Request rejected, user informed"]
+    D -->|"yes"| F["Create ECR"]
+    F --> G["Check out item"]
+    G --> H["Make change and test"]
+    H --> I["Check in - new version created"]
+```
+
+#### 4. Configuration auditing (GfG)
+"A software configuration audit complements the formal technical review." It checks **completeness, correctness and consistency** — was the approved change made properly? Are all related items updated? Action items are tracked to closure.
+
+#### 5. Status reporting (status accounting) (GfG)
+Distribute accurate status: what changed, who did it, when, what else is affected. Outputs include admin guides, **release notes**, installation guides, FAQs.
+
+### Why SCM is necessary — problems it solves (GfG)
+
+1. **Inconsistency from object duplication** — team members keep personal copies; interface changes are not shared → integration fails.
+2. **Concurrent access** — two engineers edit the same module at once and **overwrite** each other's work.
+3. **Unstable development environment** — the manager "**freezes** objects to a baseline", so developers work against a fixed reference.
+4. **System accounting** — records **who** changed **what** and **when**.
+5. **Variant handling** — a bug found in one version must be fixed in **all** variants.
+
+Also especially important in **outsourced / geographically distributed** teams (GfG).
 
 ```
 Makes builds REPEATABLE  : exact versions of code/libraries are recorded,
@@ -4777,21 +4842,77 @@ Reduces risk of critical bugs  : changes are reviewed and tracked, so
      problems are caught and traced back to their source easily
 ```
 
+### Importance / benefits (GfG table)
+
+| Benefit | Description |
+|---|---|
+| Bug tracking | Links code changes to reported issues |
+| Continuous deployment | Automation for reliable, timely delivery |
+| Risk management | Problems detected and corrected early |
+| Large project support | Orderly code management |
+| Reproducibility | Exact versions recorded → repeatable builds |
+| Parallel development | Many developers on different branches |
+
+**Objectives (GfG):** control evolution of the system; enable team coordination; provide version control; allow replication and distribution; improve quality and reduce error risk.
+
+GfG's "objectives" article also lists **operational** goals of a standard configuration: remote system administration, reduced user downtime (interchangeable machines), reliable data backups (standard user-data directories), easy workstation setup, multi-user support, and remote software installation.
+
+### Advantages and disadvantages (GfG)
+
+| Advantages | Disadvantages |
+|---|---|
+| Higher productivity — less time spent managing changes | Adds **complexity** for large systems |
+| Fewer errors through testing/validation of every change | Hard to manage dependencies and integrations |
+| Better communication through a central repository | Possible conflicts and **delays** in big teams (approval overhead) |
+| More stable software through controlled modifications | Needs tools and training (not from GfG) |
+
+### SCM tools (not from GfG list)
+
+| Purpose | Tools |
+|---|---|
+| Version control | **Git**, SVN (Subversion), Mercurial, CVS |
+| Repository hosting | GitHub, GitLab, Bitbucket |
+| Build / release | Jenkins, Maven, Gradle |
+| Configuration automation (infrastructure) | Ansible, Puppet, Chef |
+| Issue / change tracking | Jira, Bugzilla |
+
 | Point | Version Control (e.g. Git) | Full SCM |
 |---|---|---|
 | Scope | Tracks source code changes | Tracks code, docs, tests, builds, tools — everything |
-| Includes | Commits, branches, merges | Change approval process, audits, status reports |
+| Includes | Commits, branches, merges | Change approval (CCB), baselines, audits, status reports |
 | Relationship | One PART of SCM | The whole discipline |
 
 ```mermaid
 flowchart LR
-    I[Identify configuration items] --> V[Version control]
-    V --> C[Change control - review & approve]
-    C --> A[Audit - verify it matches records]
+    I["Identify configuration items"] --> V["Version control"]
+    V --> C["Change control - review and approve"]
+    C --> A["Audit - verify it matches records"]
+    A --> R["Status reporting"]
 ```
 Version control (Git) answers "what changed and when"; the rest of SCM answers the bigger question of "was this change actually approved, and does the final product match what we recorded."
 
-*Source (GfG): Objectives of Software Configuration Management — https://www.geeksforgeeks.org/software-engineering/objectives-of-software-configuration-management/*
+### Common exam traps & quick MCQ facts
+
+- SCM is an **umbrella activity** applied throughout the whole software process.
+- **Baseline** = formally reviewed and agreed set of configuration items; changes after it need formal change control.
+- **CCB** = Change Control Board — final authority on a change request.
+- SCM tasks: identification, version control, change control, configuration audit, status reporting (accounting).
+- Configuration audit checks **completeness, correctness, consistency**.
+- Version control is **only one part** of SCM.
+- Check-out → change → test → check-in = new version.
+- SCM supports **reproducible builds** and **parallel development**.
+- Git, SVN, CVS, Mercurial are version-control tools used in SCM.
+- Same idea in project management = "configuration management and change control".
+
+### How to answer the previous questions
+
+No previous questions yet. Likely patterns:
+- **"What is SCM? Why is it necessary?":** umbrella-activity definition + the five problems it solves (duplication, concurrent access, baseline, accounting, variants).
+- **"Describe the SCM process / change control process":** list the five activities and draw the change-control flowchart (CR → evaluate → CCB → ECR → check-out → change/test → check-in).
+- **"What is a baseline / configuration item?":** use the key-terms table.
+- **"Version control vs SCM":** use the last table.
+
+*Source (GfG): Objectives of Software Configuration Management, System configuration management - Software Engineering, Why SCM is necessary — https://www.geeksforgeeks.org/software-engineering/objectives-of-software-configuration-management/, https://www.geeksforgeeks.org/software-engineering/software-engineering-system-configuration-management/, https://www.geeksforgeeks.org/software-engineering/why-scm-is-necessary/. Tools table, variant/release definitions and the drawing-office analogy are (not from GfG).*
 
 ## Requirements Elicitation Techniques (0, 0)
 
@@ -4801,26 +4922,107 @@ Since this bank's Requirements Engineering topic already touches on gathering re
 
 **Requirements elicitation** is the process of actively *gathering* requirements from stakeholders — widely considered the most difficult and error-prone part of requirements engineering, since it depends on effective communication between people who think very differently (business users vs. developers).
 
+**Simple definition:** "elicit" means "to draw out". Requirements elicitation = drawing out from customers and users what the software must do (functional requirements) and how well it must do it (non-functional requirements).
+
+**Where it sits:** Requirements engineering = Feasibility study → **Elicitation (and analysis)** → Specification (SRS) → Validation → Management. Elicitation is the second step and feeds the SRS.
+
+**Real-life analogy:** a tailor taking measurements. If the measurements are wrong, no amount of good stitching (coding) will make the shirt fit.
+
+**Stakeholder** = anyone affected by or interested in the system: customers, end users, managers, regulators (e.g., Bangladesh Bank for a bank system), developers, testers.
+
+### Steps of requirements elicitation (GfG)
+
+1. **Identify stakeholders** — everyone who participates in or is affected by the project.
+2. **Gather requirements** — functional and non-functional, via interviews, surveys, discussions, etc.
+3. **Prioritize requirements** — using **MoSCoW**: **M**ust-have, **S**hould-have, **C**ould-have, **W**on't-have (this time).
+4. **Assess feasibility** — classify each requirement as **Achievable, Deferred, or Impossible**.
+
+```mermaid
+flowchart LR
+    S1["Identify stakeholders"] --> S2["Gather requirements"]
+    S2 --> S3["Prioritize - MoSCoW"]
+    S3 --> S4["Assess feasibility"]
+    S4 --> S5["Documented requirements for SRS"]
+```
+
 ### The main techniques
 
+#### 1. Interviews (GfG)
+
+One-on-one (or small group) conversation with a stakeholder to dig into needs in depth.
+
+| Type | Meaning (GfG) | When |
+|---|---|---|
+| **Open-ended (unstructured)** | "No pre-set agenda. Context-free questions may be asked to understand the problem" | Early, problem still unclear |
+| **Structured** | "An agenda of fairly open questions is prepared. Sometimes a proper questionnaire is designed" | Specific details needed, limited time |
+
+Example context-free questions: "Who will use this system? What problem does it solve? What would a successful outcome look like?"
+
+#### 2. Brainstorming sessions (GfG)
+
+- Group technique to "generate lots of new ideas", giving a platform to share views.
+- A **trained facilitator** controls the group, avoids conflicts.
+- **Every idea is documented** (no criticism during the session).
+- At the end, ideas are **prioritised** into a requirements list.
+
+#### 3. FAST — Facilitated Application Specification Technique (GfG)
+
+- Purpose: bridge the **expectation gap** — what developers think vs what customers expect.
+- Customers and developers work **together as one team** in structured meetings with a facilitator.
+- Each participant prepares lists of:
+  1. objects in the **environment** around the system,
+  2. **outputs** produced by the system,
+  3. **inputs** to the system (plus services/operations and constraints — not from GfG).
+- Lists are combined, duplicates removed, then turned into **mini-specifications** and a draft specification.
+
+#### 4. QFD — Quality Function Deployment (GfG)
+
+Focus on **customer satisfaction**. Requirements are classified into three types (based on the Kano idea — not from GfG):
+
+| Type | Meaning | Example (student result system, GfG) |
+|---|---|---|
+| **Normal** | Basic, stated objectives | Entering marks, calculating results |
+| **Expected** | So obvious the customer does not even state them | Protection against unauthorized access |
+| **Exciting** | Beyond expectation; delights the user | SMS alert to parents when results are published (not from GfG) |
+
+#### 5. Use case approach (GfG)
+
+- Combines **text and pictures** to describe **functional** requirements.
+- **Actor** = "the external agent that lies outside the system but interacts with it" — **primary** (starts the use case) or **secondary** (helps).
+- **Use case** = one interaction/goal (e.g., "Withdraw Cash").
+- **Use case diagram** = stick figures (actors), ovals (use cases), lines (associations).
+
+#### 6. Other common techniques (existing note + not from GfG detail)
+
 ```
-Interviews       : one-on-one conversations with a stakeholder, to dig
-                   into their specific needs in depth
 Surveys/Questionnaires : distributed to MANY stakeholders at once, good
                    for gathering breadth of opinion quickly
 Focus Groups        : small groups discuss needs together, surfacing
                    ideas one person alone might miss
-Observation            : watching stakeholders actually DO their current
+Observation (ethnography) : watching stakeholders actually DO their current
                    work, to catch needs they wouldn't think to mention
 Prototyping               : build a rough working MODEL early, to get
                    concrete feedback rather than abstract descriptions
-Brainstorming                : open group idea generation, useful early
-                   when the problem itself isn't fully understood yet
-FAST (Facilitated Application : customers and developers work TOGETHER as
-   Specification Technique)     one team in structured meetings
+Document analysis           : study existing forms, reports, manuals,
+                   old system screens
+JAD (Joint Application   : intensive workshops of users + developers,
+   Development)             similar idea to FAST
 ```
 
-### Why it's hard
+### Comparison of techniques
+
+| Technique | Best when | Strength | Weakness |
+|---|---|---|---|
+| Interview | Deep understanding of one stakeholder | Rich detail | Time-consuming, one person's view |
+| Survey/Questionnaire | Many stakeholders, limited time each | Cheap, wide coverage | Shallow; low response |
+| Brainstorming | Problem unclear, need new ideas | Many ideas fast | Needs good facilitator |
+| FAST / JAD | Customer and developer must agree | Shared understanding quickly | Hard to bring everyone together |
+| QFD | Customer satisfaction is the priority | Separates normal/expected/exciting | Needs analysis effort |
+| Use case | Functional behaviour must be clear | Visual, easy to validate | Weak on non-functional needs |
+| Observation | Users can't clearly describe their workflow | Finds hidden needs | Users may act differently when watched |
+| Prototyping | Requirements vague or hard to describe | Concrete feedback | Users may think prototype = final product |
+
+### Why it's hard (challenges)
 
 ```
 Stakeholders often don't know exactly what they want until they SEE
@@ -4831,6 +5033,8 @@ Business users and developers speak different "languages" — technical
 Requirements change as the business itself changes, even mid-project
 ```
 
+GfG adds: organizational/political influence, dependence on stakeholder commitment, conflicting priorities.
+
 ### Choosing the right technique — a worked scenario
 
 ```
@@ -4839,29 +5043,68 @@ Requirements change as the business itself changes, even mid-project
 Solutions: send a short, focused SURVEY instead of requesting a long
 meeting; offer OBSERVATION of their existing workflow (less of their
 time than an interview); or ask for just 15 minutes for a highly
-structured, prepared interview instead of an open-ended one.
+structured, prepared interview instead of an open-ended one; show a
+quick PROTOTYPE and ask only for yes/no feedback.
 ```
 
-| Technique | Best when |
+**Worked scenario 2 — a bank wants a new mobile banking app:**
+1. Stakeholders: customers, branch staff, IT security, Bangladesh Bank regulations.
+2. Survey 2,000 customers on the features they want (breadth).
+3. Structured interviews with 5 branch managers (depth).
+4. Observe tellers handling fund transfers (hidden steps).
+5. FAST workshop with business + IT to merge the lists.
+6. QFD: Normal = balance check, transfer; Expected = secure login/OTP; Exciting = instant QR payment.
+7. MoSCoW prioritise; feasibility check; write SRS.
+
+### Features, advantages and disadvantages (GfG)
+
+| Advantages | Disadvantages |
 |---|---|
-| Interview | Deep understanding of one stakeholder's needs is needed |
-| Survey | Many stakeholders, limited time each |
-| Observation | Users can't clearly articulate their own workflow |
-| Prototyping | Requirements are vague or hard to describe in words |
+| Clarifies customer requirements | Time-consuming and expensive |
+| Better stakeholder communication | Needs skilled/expert analysts |
+| Higher chance of meeting needs | Requirements may keep changing |
+| Prevents misunderstandings | Political/organizational influence |
+| Finds risks early | Depends on stakeholder commitment |
+| Supports project planning; builds confidence | Conflicting priorities; may still be incomplete |
+
+Key features (GfG): stakeholder engagement, prioritisation, clear documentation, validation with stakeholders, **iterative** refinement, flexibility.
 
 ```mermaid
 flowchart LR
-    S[Stakeholders] --> T{Elicitation technique}
-    T --> I[Interviews]
-    T --> P[Prototyping]
-    T --> O[Observation]
-    I --> R[Documented requirements]
+    S["Stakeholders"] --> T{"Elicitation technique"}
+    T --> I["Interviews"]
+    T --> B["Brainstorming / FAST"]
+    T --> P["Prototyping"]
+    T --> O["Observation"]
+    I --> R["Documented requirements"]
+    B --> R
     P --> R
     O --> R
 ```
 Different techniques suit different situations — a skilled requirements engineer picks (or combines) the technique that fits the stakeholder's availability and how clearly they can already articulate what they need.
 
-*Source (GfG): Requirements Elicitation - Software Engineering — https://www.geeksforgeeks.org/software-engineering/software-engineering-requirements-elicitation/*
+### Common exam traps & quick MCQ facts
+
+- Elicitation = **gathering/discovering** requirements; it comes **after feasibility** and before specification (SRS).
+- FAST = **Facilitated Application Specification Technique**.
+- QFD = **Quality Function Deployment**; requirement types: **normal, expected, exciting**.
+- "Expected" requirements are so obvious the customer does **not state** them.
+- Interview types: **open-ended (unstructured)** and **structured**.
+- In brainstorming, **all ideas are recorded**, no criticism; a facilitator leads.
+- Actor = external entity outside the system; primary vs secondary.
+- **MoSCoW** = Must, Should, Could, Won't.
+- Feasibility categories: Achievable, Deferred, Impossible.
+- Prototyping is best when requirements are **unclear**.
+- Observation is also called **ethnography** (not from GfG).
+
+### How to answer the previous questions
+
+No previous questions on this exact topic yet. Likely patterns:
+- **"What is requirement elicitation? Describe its techniques":** definition + steps + 5 GfG techniques (interview, brainstorming, FAST, QFD, use case) with 2 lines each.
+- **"How will you gather requirements from a busy customer?":** use the worked scenario (survey, observation, short structured interview, prototype).
+- **"Normal vs expected vs exciting requirements":** QFD table with examples.
+
+*Source (GfG): Requirements Elicitation - Software Engineering — https://www.geeksforgeeks.org/software-engineering/software-engineering-requirements-elicitation/. Surveys/focus groups/observation/document analysis/JAD details, Kano link, the comparison table and the mobile-banking scenario are (not from GfG).*
 
 ## Test-Driven Development (TDD) & BDD (0, 0)
 
@@ -4869,17 +5112,110 @@ Since this bank already tests unit and integration testing heavily, TDD and BDD 
 
 ### Test-Driven Development (TDD)
 
+**GfG definition:** "Test-Driven Development (TDD) is a software development method in which you write **automation tests before the actual development** process starts, which is coding."
+
+**Simple idea:** first write the exam question with its correct answer (the test), then study (write code) only enough to pass that exam — then tidy up.
+
+**History (GfG):** TDD grew out of the **test-first programming** idea of **Extreme Programming (XP)**, from about **1999**. Kent Beck is known as the person who popularised it (not from GfG).
+
 Write the **test before** the code — development is driven by a repeating **Red-Green-Refactor** cycle.
 ```
-1. RED       : write a test for a feature that doesn't exist yet -> it FAILS
+1. RED       : write a test for a feature that doesn't exist yet -> run it -> it FAILS
 2. GREEN        : write the MINIMUM code needed to make that test PASS
-3. REFACTOR       : clean up the code, keeping all tests still passing
+3. REFACTOR       : clean up the code (remove duplication, improve structure),
+                    keeping all tests still passing
    (repeat for the next small piece of functionality)
 ```
 
+#### TDD process — 6 steps (GfG)
+
+1. **Add a test case** that defines the expected functionality (it fails at first).
+2. **Run the test** — confirm it fails (proves the test really checks something).
+3. **Write code** — the minimum to pass.
+4. **Run all tests again** — new code must not break old features.
+5. **Refactor** — improve structure without changing behaviour.
+6. **Repeat** for the next feature.
+
+```mermaid
+flowchart LR
+    R["Red - write a failing test"] --> G["Green - write minimum code to pass"]
+    G --> RF["Refactor - clean up, tests still pass"]
+    RF --> R
+```
+The TDD cycle never lets code exist without a test proving it works — the test always comes first, even if it starts out red.
+
+#### Worked example — TDD in Java with JUnit (not from GfG)
+
+**Step 1 — RED:** we want a function that says whether a year is a leap year.
+
+```java
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class LeapYearTest {
+    @Test void divisibleBy4IsLeap()      { assertTrue(LeapYear.isLeap(2024)); }
+    @Test void centuryIsNotLeap()         { assertFalse(LeapYear.isLeap(1900)); }
+    @Test void divisibleBy400IsLeap()    { assertTrue(LeapYear.isLeap(2000)); }
+}
+```
+Running now → **compile error / fail** (class `LeapYear` does not exist). Red.
+
+**Step 2 — GREEN:** write just enough code.
+
+```java
+class LeapYear {
+    static boolean isLeap(int y) {
+        return (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
+    }
+}
+```
+Run → all **3 tests pass**. Green.
+
+**Step 3 — REFACTOR:** e.g., rename variable `y` to `year`, add a comment. Run tests again → still green.
+
+Expected test runner output:
+```
+LeapYearTest > divisibleBy4IsLeap()   PASSED
+LeapYearTest > centuryIsNotLeap()      PASSED
+LeapYearTest > divisibleBy400IsLeap() PASSED
+3 tests completed, 0 failed
+```
+
+#### Two schools of TDD (GfG)
+
+| Point | Inside-Out (Detroit / Classicist) | Outside-In (London / Mockist) |
+|---|---|---|
+| Starts from | Smallest units first | User-facing layer, works inward |
+| Mocks | Few | Heavy use of mocks and stubs |
+| Design | Architecture **emerges** naturally | Aligned with business requirements from the start |
+| Learning | Beginner-friendly, avoids over-engineering | Steeper learning curve |
+
+#### TDD vs traditional testing (GfG)
+
+| Aspect | TDD | Traditional testing |
+|---|---|---|
+| Order | Tests **before** code | Code before tests |
+| Scope | Individual units | Whole system |
+| Method | Small iterative steps | One big testing phase |
+| Bug detection | **Early** | After development |
+| Documentation | Tests act as documentation | Separate system-test documents |
+
+#### Advantages and disadvantages of TDD (GfG)
+
+| Advantages | Disadvantages |
+|---|---|
+| Continuous feedback on functionality | More code (test code enlarges codebase) |
+| Better design and maintainability | **False sense of security** — passing tests ≠ bug-free |
+| "Acts as a **safety net** against bugs" | Maintenance overhead — tests must be updated |
+| Ensures requirements are met | Time-consuming to write tests |
+| Short development cycle; early bug detection | Test environment setup needed |
+
 ### Behavior-Driven Development (BDD)
 
-A **refinement of TDD** that shifts the focus from "does this code work" to "does the system behave the way stakeholders expect" — written so both technical and non-technical people can read it.
+**GfG definition:** BDD "focuses on defining the **behavior of an application from the user's perspective**" and "promotes **collaboration** between developers, testers, and business stakeholders."
+
+A **refinement of TDD** that shifts the focus from "does this code work" to "does the system behave the way stakeholders expect" — written so both technical and non-technical people can read it. BDD was introduced by **Dan North** around 2006 (not from GfG).
+
 ```
 Given <some initial context>
 When  <an event/action occurs>
@@ -4887,19 +5223,51 @@ Then  <an expected outcome should happen>
 ```
 ```
 Example (Gherkin syntax):
+Feature: Login
+  Scenario: Successful login
     Given a user is on the login page
     When they enter valid credentials and click "Log in"
     Then they should be redirected to their dashboard
 ```
 
+```
+Example 2 — ATM withdrawal (not from GfG):
+  Scenario: Withdraw with enough balance
+    Given my account balance is 5000 Taka
+    When I withdraw 2000 Taka
+    Then I should receive 2000 Taka
+    And my balance should be 3000 Taka
+```
+
+Each Given/When/Then line is linked to a small piece of code ("step definition") by a tool such as **Cucumber**, so the plain-English scenario becomes an **executable specification**.
+
+#### BDD process (GfG)
+
+1. **Define behaviour** in simple, user-centred language (scenarios).
+2. **Write test scripts** (automate the scenarios).
+3. **Develop functional code** to satisfy the behaviour.
+4. **Execute and validate** the tests.
+5. **Refactor** the code.
+6. **Repeat** for new features.
+
 ### TDD vs BDD
 
-| Point | TDD | BDD |
+| Aspect | TDD | BDD |
 |---|---|---|
-| Focus | Does the CODE work correctly? | Does the SYSTEM behave as expected? |
-| Written by/for | Developers | Developers AND non-technical stakeholders |
-| Language | Regular test code (e.g. JUnit) | Given-When-Then / Gherkin, human-readable |
-| Level | Usually unit-level | Usually feature/behaviour-level |
+| Focus | Does the CODE work correctly? (implementation through tests) | Does the SYSTEM behave as users expect? |
+| Stakeholders | Primarily **developers** | Developers, testers **and** business stakeholders |
+| Specification | Test cases written before code | **Executable specifications** from behaviour |
+| Level / scope | Usually **unit-level** | Feature / system behaviour level |
+| Language | Programming-language test code (e.g. JUnit) | **Natural language** — Given-When-Then / **Gherkin** |
+| Method | Developer-driven | Collaborative team approach |
+| Tools | **JUnit, TestNG, NUnit** | **Cucumber, SpecFlow, JBehave** |
+
+Both are **test-first**. BDD bridges business and development; TDD guards code quality at unit level (GfG).
+
+| Point | TDD | BDD | ATDD (not from GfG) |
+|---|---|---|---|
+| Test written by | Developer | Whole team | Customer + team |
+| Answers | "Is the code right?" | "Is the behaviour right?" | "Is the feature acceptable?" |
 
 ### Why they're used
 
@@ -4908,20 +5276,34 @@ Tests are written FIRST, so every piece of code has a test from the start
      (rather than tests being an afterthought added later, or skipped)
 Forces clearer thinking about REQUIREMENTS before writing implementation
 Gives a safety net -- changing code later is safer, since existing tests
-     immediately reveal if something broke
+     immediately reveal if something broke (regression)
 BDD specifically improves communication between developers and business
      stakeholders, since everyone can read the same Given-When-Then scenario
 ```
 
-```mermaid
-flowchart LR
-    R[Red - write a failing test] --> G[Green - write minimum code to pass]
-    G --> Ref[Refactor - clean up, tests still pass]
-    Ref --> R
-```
-The TDD cycle never lets code exist without a test proving it works — the test always comes first, even if it starts out red.
+Both fit naturally into **Agile/XP** and **CI/CD** pipelines (tests run automatically on every commit).
 
-*Source (GfG): What is Test Driven Development (TDD)?, Difference between BDD Vs TDD in Software Engineering — https://www.geeksforgeeks.org/software-engineering/test-driven-development-tdd/, https://www.geeksforgeeks.org/software-engineering/difference-between-bdd-vs-tdd-in-software-engineering/*
+### Common exam traps & quick MCQ facts
+
+- TDD = **Test-Driven Development**; tests are written **before** code.
+- TDD cycle = **Red → Green → Refactor**.
+- In the Green step, write the **minimum** code to pass.
+- Refactoring step must **not change behaviour**.
+- TDD came from **Extreme Programming (XP)** test-first idea (~1999).
+- BDD = **Behavior-Driven Development**; format **Given–When–Then**; language **Gherkin**.
+- BDD tool = **Cucumber** (also SpecFlow, JBehave); TDD tools = **JUnit**, TestNG, NUnit.
+- TDD is developer-focused, unit level; BDD is collaborative, behaviour level.
+- Detroit (inside-out) school uses few mocks; London (outside-in) school uses many mocks.
+- Main TDD drawback: more code and a **false sense of security**.
+
+### How to answer the previous questions
+
+No previous questions yet. Likely patterns:
+- **"What is TDD? Explain its cycle":** definition + Red-Green-Refactor diagram + the leap-year example + 3 advantages, 3 disadvantages.
+- **"What is BDD? Give an example":** definition + Given-When-Then login/ATM scenario + tool Cucumber.
+- **"TDD vs BDD" or "TDD vs traditional testing":** use the comparison tables.
+
+*Source (GfG): What is Test Driven Development (TDD)?, Difference between BDD Vs TDD in Software Engineering — https://www.geeksforgeeks.org/software-engineering/test-driven-development-tdd/, https://www.geeksforgeeks.org/software-engineering/difference-between-bdd-vs-tdd-in-software-engineering/. Leap-year JUnit example, ATM scenario, Kent Beck/Dan North credits and the ATDD row are (not from GfG).*
 
 ## Microservices Architecture (0, 0)
 
