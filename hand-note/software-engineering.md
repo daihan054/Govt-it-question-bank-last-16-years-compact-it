@@ -3558,6 +3558,15 @@ A DFD deliberately leaves out timing and decision logic — it answers only "whe
 
 A **code smell** is a surface-level sign in source code that hints at a deeper design problem — the code still *works*, but the smell suggests it will cause bugs or slow development later.
 
+**Simple definition:** a code smell is "bad-looking" code. It runs fine today, but it is hard to read, hard to change and easy to break tomorrow.
+
+**Technical definition (GfG):** code smells are patterns in software that suggest underlying **design weaknesses**, though they do not stop the program from working. They are **indicators that refactoring may improve code quality** and reduce future bug risk.
+
+- The term **"code smell"** was first introduced by **Kent Beck** (American software engineer, creator of **Extreme Programming, XP**) (GfG).
+- It was made popular by **Martin Fowler** in his book *Refactoring* — Fowler's list of smells is used to find code that needs refactoring (GfG).
+
+**Real-life analogy:** a strange smell in your kitchen. The kitchen still works, but the smell tells you something (rotten food, a gas leak) needs attention before it becomes a real problem.
+
 ### What a code smell is (and isn't)
 
 ```
@@ -3566,45 +3575,147 @@ Code smell is NOT : a bug — the program can run perfectly correctly while
                     still smelling badly designed
 ```
 
-### Common code smells
+| Point | Code smell | Bug |
+|---|---|---|
+| Program output | Correct | Wrong / crash |
+| Found by | Code review, static analysis tools | Testing, users |
+| Fix | Refactoring (structure changes, behaviour same) | Debugging (behaviour changes to correct) |
+| Urgency | Medium — technical debt | High |
+
+### Two main categories of code smells (GfG)
 
 ```
-Long Method      : a function doing FAR too much (commonly cited: over ~25
-                   lines is worth questioning)
-Duplicate Code     : the same logic copy-pasted in two or more places
-                   instead of being extracted into one shared function
-Large Class          : a class trying to do too many unrelated things
-                   (low cohesion)
-Dead Code               : code that is never actually called or reached —
-                   safe to delete
-Feature Envy               : a method that uses another class's data far
-                   more than its own — a sign it belongs in that other class
+1. Within Classes   : problems INSIDE one class/method
+                      (long method, long parameter list, large class,
+                       duplicate code, dead code, comments)
+2. Between Classes  : problems in how classes RELATE to each other
+                      (data class, data clumps, refused bequest, lazy class,
+                       shotgun surgery, feature envy, alternative classes
+                       with different interfaces)
 ```
+
+### Code smells within classes — with examples and fixes
+
+| Smell | What it means (simple) | Example | Fix (refactoring) |
+|---|---|---|---|
+| **Comments** | Too many comments explain confusing code. GfG: "The best comment is the name of a class or method." | `// calculate tax for salary above 5 lakh ...` 10 lines of comments over messy code | Extract the logic into a well-named method `calculateHighSalaryTax()` |
+| **Long Method** | One method doing far too much; GfG: over **25 lines** is worth questioning | `processOrder()` that validates, calculates, saves, emails, prints — 200 lines | **Extract Method**, break big expressions into sub-expressions |
+| **Long Parameter List** | Too many parameters; ideal **3–4 maximum** (GfG) | `createUser(name, age, phone, email, city, zip, country, role)` | **Introduce Parameter Object** (`createUser(UserInfo u)`), pass a whole object |
+| **Large Class** ("God class") | One class with too many fields/methods/lines | `BankSystem` class handling login, loans, reports, SMS | **Extract Class, Extract Subclass, Extract Interface**, Extract observed data |
+| **Duplicate Code** | Same code appears 2+ times | Same VAT formula copy-pasted in 5 files | **Extract Method**, Pull-up field, Pull-up constructor body, Form template method, Substitute algorithm |
+| **Dead Code** | Unused functions, unreachable conditions, unused parameters/variables | `if (false) {...}`, a method nobody calls | Simply **delete** it |
+
+### Code smells between classes — with examples and fixes
+
+| Smell | What it means | Example | Fix |
+|---|---|---|---|
+| **Data Class** | Class has only data (fields + getters/setters), no behaviour | `Customer` with only `name`, `id`; all logic lives elsewhere | Encapsulate public data; **Move Method** into the class |
+| **Data Clumps** | Same group of variables always travels together | `(street, city, zip)` passed to 10 methods | **Extract Class** `Address`, introduce parameter object, preserve whole object |
+| **Alternative Classes with Different Interfaces** | Two classes do the same job with different method names | `PdfPrinter.printDoc()` vs `WordPrinter.output()` | Rename method, move, add parameter, give them a common interface |
+| **Refused Bequest** | Subclass inherits from a parent but does not use (refuses) its methods | `Penguin extends Bird` but `fly()` is useless | **Replace inheritance with delegation**, Extract superclass |
+| **Lazy Class** | Class does too little to justify its existence | `TaxHelper` with one 2-line method | **Inline Class**, Collapse hierarchy |
+| **Shotgun Surgery** | One small change forces edits in many classes | Changing currency format needs edits in 12 classes | **Move Method / Move Field** to bring the logic together |
+| **Feature Envy** (not from GfG list) | A method uses another class's data more than its own | `Order.calcDiscount()` reads 6 fields of `Customer` | Move the method to the class it envies |
 
 ### Refactoring
 
-The **systematic process** of improving a program's internal structure **without changing its external behaviour** — the code does exactly the same thing afterward, just more cleanly.
+**GfG definition:** "Refactoring or Code Refactoring is defined as systematic process of improving existing computer code, **without adding new functionality or changing external behaviour** of the code."
+
 ```
 Before: messy, duplicated, hard-to-follow code, but it WORKS
 Refactor: restructure it -> cleaner, more maintainable code, STILL WORKS
           THE SAME WAY
 ```
-```
-Common techniques:
-    Extract Method   : pull a chunk of a long method out into its own,
-                       well-named method
-    Rename            : give a variable/method/class a clearer name
-    Extract Class       : split an overloaded class into two focused ones
+
+#### When to refactor (GfG)
+
+1. **Before adding a new feature** — make sure the current design is sound first.
+2. **During bug fixing** — clean the area you are touching.
+3. **In peer reviews / code reviews** — reviewers point out smells.
+
+#### Steps of a safe refactoring (approach, not from GfG)
+
+1. Find the smell (by reading code or a tool like SonarQube).
+2. Make sure automated tests exist and pass (they prove behaviour).
+3. Apply one small refactoring (e.g., Extract Method).
+4. Run the tests again — they must still pass.
+5. Repeat in small steps; commit often.
+
+#### Common refactoring techniques (GfG)
+
+| # | Technique | What it does |
+|---|---|---|
+| 1 | **Extract Method** | Group related lines into a separate, well-named method |
+| 2 | **Replace Temp with Query** | Turn a temporary variable into a method call |
+| 3 | **Encapsulate Field** | Use getter/setter instead of direct public field access |
+| 4 | **Inline Method** | Remove a method whose body is clearer than its name |
+| 5 | **Move Method** | Move a method to the class that uses it most |
+| 6 | **Replace Conditional with Polymorphism** | Use inheritance + overriding instead of `if/switch` on type |
+| – | Rename, Extract Class | Clearer names; split an overloaded class into two focused ones |
+
+#### Worked example — Extract Method (Java)
+
+Before (one method doing calculation and printing):
+
+```java
+void printInvoice(Order o) {
+    double total = 0;
+    for (Item i : o.items) total += i.price * i.qty;   // calculate total
+    total = total + total * 0.15;                       // add 15% VAT
+    System.out.println("Customer: " + o.customer);
+    System.out.println("Total: " + total);
+}
 ```
 
-### Why refactoring matters
+After (each job in its own method):
+
+```java
+void printInvoice(Order o) {
+    double total = totalWithVat(o);          // line 1: call clear helper
+    printDetails(o.customer, total);          // line 2: printing separated
+}
+double totalWithVat(Order o) {
+    double sum = 0;
+    for (Item i : o.items) sum += i.price * i.qty;
+    return sum * 1.15;                        // same VAT result as before
+}
+void printDetails(String c, double t) {
+    System.out.println("Customer: " + c);
+    System.out.println("Total: " + t);
+}
+```
+
+- **Output is exactly the same** for the same order — that is the rule of refactoring.
+- The code is now shorter per method, readable and reusable.
+
+#### Worked example — Replace Conditional with Polymorphism
+
+```java
+// Before
+double area(Shape s) {
+    if (s.type == CIRCLE) return 3.14 * s.r * s.r;
+    else return s.a * s.a;            // SQUARE
+}
+// After
+abstract class Shape { abstract double area(); }
+class Circle extends Shape { double r; double area() { return 3.14 * r * r; } }
+class Square extends Shape { double a; double area() { return a * a; } }
+```
+
+Adding a new shape now needs a new class, not editing a big `if` chain (Open/Closed principle).
+
+### Why refactoring matters (benefits — GfG)
 
 ```
-Improves readability and maintainability for future changes
-Reduces the risk of bugs hiding in tangled, duplicated code
+Reduces code size; simpler, more readable structure
+Improves maintainability and extensibility
+Improves software design; makes code easier to understand
+Helps find bugs; speeds up future development
 Makes the codebase easier for NEW developers to understand
 Often done as a routine part of Agile/Extreme Programming workflows
 ```
+
+**Disadvantages / risks (not from GfG):** takes time with no new visible feature; can introduce bugs if no tests exist; hard to justify to management.
 
 | Point | Refactoring | Adding a feature |
 |---|---|---|
@@ -3612,14 +3723,116 @@ Often done as a routine part of Agile/Extreme Programming workflows
 | Goal | Improve internal structure | Add new capability |
 | When done | Continuously, as needed | Per requirement/sprint |
 
+### Tools to detect code smells (GfG)
+
+| Tool | Use |
+|---|---|
+| **SonarQube** | Monitors bugs, vulnerabilities and code smells |
+| **PMD** | Finds empty catch blocks, unused variables, etc. |
+| **Checkstyle** | Enforces coding standards |
+| **IntelliJ IDEA / VS Code** | Built-in real-time inspections |
+
+### Prevention practices (GfG)
+
+1. Follow **SOLID principles**.
+2. Use **self-documenting names** (less need for comments).
+3. Keep methods **short**, one task each.
+4. **Refactor frequently** — do not let smells pile up.
+5. Prefer **composition over inheritance**.
+
 ```mermaid
 flowchart LR
-    S[Code smell spotted] --> R[Refactor - restructure internally]
+    S["Code smell spotted"] --> R["Refactor - restructure internally"]
     R --> B["Same behaviour, cleaner code"]
 ```
-Refactoring is a promise: the program's outward behaviour never changes, even though everything about its internal shape might.
 
-*Source (GfG): Code Smells: A General Introduction and Their Types, Refactoring - Introduction and Its Techniques — https://www.geeksforgeeks.org/blogs/code-smell-a-general-introduction-and-its-type/, https://www.geeksforgeeks.org/software-engineering/refactoring-introduction-and-its-techniques/*
+### Reverse engineering, forward engineering and re-engineering
+
+These terms belong to **software maintenance**, close to refactoring.
+
+**Forward engineering (GfG):** creating a new application from **given requirements** → design → code → test. It follows the normal **top-down** SDLC, moving from **high-level abstraction to low-level implementation**.
+
+**Reverse engineering (GfG):** also called **backward engineering** — "the process of forward engineering in reverse". We examine an **existing** software system (its code or binary) to **extract its design, requirements and functionality**. It moves from **low-level code to high-level abstraction** (UML, DFD, flowchart, SRS).
+
+**Re-engineering (not from GfG):** reverse engineering + restructuring + forward engineering — understand an old system, then rebuild it in a better form.
+
+```mermaid
+flowchart LR
+    R1["Requirements"] -->|"forward engineering"| D1["Design"]
+    D1 -->|"forward engineering"| C1["Code / Product"]
+    C1 -->|"reverse engineering"| D2["Recovered design: UML, DFD"]
+    D2 -->|"reverse engineering"| R2["Recovered specification / SRS"]
+```
+
+#### Objectives of reverse engineering (GfG)
+
+1. Understand system complexity (architecture, design patterns, relationships).
+2. **Recover lost information** — rebuild logic when documentation/source is missing.
+3. **Security analysis** — study malware, find vulnerabilities.
+4. **Maintenance and debugging** of legacy systems.
+5. **Integration and reuse** of components.
+6. **Optimization** — find reusable patterns.
+
+#### Eight-step reverse engineering process (GfG)
+
+1. **Collection** of information (source, design documents).
+2. **Examination** of the information.
+3. **Structure extraction** (structure charts).
+4. **Functionality recording** (structured language).
+5. **Data flow recording** (DFDs).
+6. **Control flow recording**.
+7. **Design review** (check consistency and correctness).
+8. **Documentation generation** (SRS, design documents, history).
+
+Abstraction levels analysed: system, program, component, pattern, statement level. Tools: CIAO/CIA, Rigi, Bunch, GEN++, PBS; also decompilers and disassemblers.
+
+#### Forward vs Reverse engineering (GfG table)
+
+| Aspect | Forward Engineering | Reverse Engineering |
+|---|---|---|
+| Process | Build application from given requirements | Collect information from an existing application |
+| Skill | High proficiency | Lower proficiency |
+| Time | More time | Less time |
+| Nature | **Prescriptive** | **Adaptive** |
+| Starts with | Requirements | Existing product |
+| Steps | Requirements → design → implementation → testing | Code analysis → understanding → design recovery → documentation |
+| Abstraction | High-level → detailed implementation | Low-level implementation → high-level abstraction |
+| Tools | IDEs, code generators, testing frameworks | Decompilers, disassemblers, code analyzers |
+| Output | New software system | Documentation (UML, flowchart, specification) |
+| Cost | Generally more | Generally less |
+| SDLC stage | Initial stages | **Maintenance stage** |
+| Example | Building a DC motor / electronic kit | Researching how an instrument works |
+
+| Point | Refactoring | Reverse engineering |
+|---|---|---|
+| Input | Our own source code | Existing code/binary (maybe no docs) |
+| Output | Cleaner code, same behaviour | Design/documentation |
+| Changes code? | Yes (structure only) | No (only analyses) |
+
+### Common exam traps & quick MCQ facts
+
+- "Code smell" term introduced by **Kent Beck**; popularised by **Martin Fowler** (*Refactoring* book).
+- A code smell is **not a bug** — the program still works.
+- Refactoring = improve internal structure, **no change in external behaviour**, no new functionality.
+- Long Method rule of thumb: **> 25 lines**; Long Parameter List: more than **3–4 parameters**.
+- Duplicate Code fix = **Extract Method**; Large Class fix = **Extract Class**.
+- **Refused Bequest** = subclass does not use inherited methods → replace inheritance with delegation.
+- **Shotgun Surgery** = one change needs edits in many classes.
+- **Data Clumps** = same variables always grouped → make a class.
+- **Dead Code** = never executed → delete.
+- Smell-detection tools: SonarQube, PMD, Checkstyle.
+- Reverse engineering = **backward engineering**; output is documentation (UML, DFD, SRS).
+- Forward engineering is **prescriptive**, reverse is **adaptive**.
+- Reverse engineering happens mainly in the **maintenance** stage.
+- Re-engineering = reverse engineering + restructuring + forward engineering.
+
+### How to answer the previous questions
+
+- **"Give examples of the following code smells" (e.g., long method, duplicate code, large class, long parameter list, dead code, feature envy, data clumps, refused bequest, shotgun surgery):** for each one write a one-line meaning + a tiny example from the tables above + its refactoring fix. Mention that a smell is not a bug and that Kent Beck coined the term.
+- **"What is reverse engineering and forward engineering?":** give both definitions (requirements → code vs code → design/documentation), draw the mermaid arrow diagram, list the eight steps of reverse engineering briefly, and finish with 5–6 rows of the Forward vs Reverse table (prescriptive vs adaptive, initial vs maintenance stage, tools, output).
+- **If asked "What is refactoring / when to refactor":** GfG definition + the three "when" points + 3–4 techniques with the Extract Method example.
+
+*Source (GfG): Code Smells: A General Introduction and Their Types, Refactoring - Introduction and Its Techniques, Reverse Engineering - Software Engineering, Difference between Forward Engineering and Reverse Engineering — https://www.geeksforgeeks.org/blogs/code-smell-a-general-introduction-and-its-type/, https://www.geeksforgeeks.org/software-engineering/refactoring-introduction-and-its-techniques/, https://www.geeksforgeeks.org/software-engineering/software-engineering-reverse-engineering/, https://www.geeksforgeeks.org/software-engineering/difference-between-forward-engineering-and-reverse-engineering/. Feature Envy row, refactoring risks, safe-refactoring steps and re-engineering definition are (not from GfG).*
 
 **Previous Written questions:**
 - **Give examples of the following code smells:** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1366 (ET: BUET)]*
@@ -3628,6 +3841,14 @@ Refactoring is a promise: the program's outward behaviour never changes, even th
 ## Open Source Software & Licensing (0, 2)
 
 **Open-source software** makes its source code publicly available; **proprietary (closed-source) software** keeps the source code private, controlled by the owning company.
+
+**Simple definition:** with open source you get the "recipe" (source code) and can cook it your own way. With proprietary software you only get the "cooked dish" (the program) and may not look at or change the recipe.
+
+**GfG definition:**
+- Open-source software is "computer software whose **source code is available openly on the internet**", and programmers can enhance it without cost. It is developed through **open collaboration** and managed by an open-source developer community.
+- Proprietary software is computer software "where the **source codes are publicly not available**", and **only the organization that created it can modify it**. It needs a valid, authenticated **licence** (usually paid).
+
+**Real-life analogy:** a community library cookbook that anyone can copy and improve (open source) vs a secret restaurant recipe protected by the owner (proprietary).
 
 ### Core differences
 
@@ -3640,53 +3861,144 @@ Proprietary       : source code is PRIVATE; only the owning company can
                   requires a paid LICENCE
 ```
 
-| Point | Open Source | Proprietary |
+### Freedoms given by open-source software (GfG)
+
+1. **Use** the program for **any purpose** without restriction.
+2. **Study** how the program works (read the code).
+3. **Modify / improve** the program.
+4. **Redistribute** copies — original or modified — without limitation.
+
+### Restrictions usually found in a proprietary licence (GfG)
+
+1. Limit on the **number of installations** (e.g., 1 PC per licence).
+2. Ban on **sharing / copying** the software illegally.
+3. **Time period** of use (subscription, trial expiry).
+4. Limit on **features** (basic vs pro edition).
+
+### Comparison table — Open Source vs Proprietary (GfG + existing)
+
+| Aspect | Open Source | Proprietary |
 |---|---|---|
-| Source code access | Public | Private |
-| Cost | Usually free | Usually licensed/paid |
-| Customisation | High — anyone can modify it | Limited to what the vendor allows |
-| Support | Community-driven (forums, contributors) | Official vendor support |
-| Development model | Open collaboration | Closed, internal team |
-| Examples | Linux, Firefox, MySQL, Apache | Microsoft Windows, Adobe Photoshop, Oracle Database |
+| Source code access | Public, openly available | Protected, not public |
+| Development | Open collaboration with community | Only the owner individual/organization |
+| Installation | Can install on any computer | Needs a valid licence |
+| Licensing | Optional, not authenticated | Mandatory and authenticated |
+| Management | Community of developers | Closed development team |
+| Cost | Usually free | Usually paid licence |
+| Customisation / flexibility | High — anyone can modify; encourages innovation | Limited to what the vendor allows |
+| Bug fixes | Community-driven, often faster | Vendor is responsible |
+| Support | Community (forums) + sometimes commercial | Official vendor support |
+| Intellectual property | Limited protection | Full protection |
+| Typical owner | Non-profit foundations / communities | For-profit companies |
+| Examples | Linux, Ubuntu, Android, Firefox, OpenOffice/LibreOffice, MySQL, Apache | Microsoft Windows, macOS, MS Office, Adobe Photoshop, Oracle Database, Google Earth, Internet Explorer |
 
-### Advantages and disadvantages of open source
+### Advantages and disadvantages of open-source software
+
+| Advantages | Disadvantages |
+|---|---|
+| **Free** to use, modify and distribute | Support is **not guaranteed** / not official |
+| Fully **customisable** (code is available) | Possible **compatibility** problems with other software/hardware |
+| Large **community** finds and fixes bugs fast | Public code may help attackers find **security** holes |
+| **Transparent** — you can verify exactly what it does | Can be **complex** for non-technical users |
+| **No vendor lock-in** | **Documentation** is sometimes weak |
+| Works across many platforms | Quality varies between projects; may need in-house experts |
+
+**Example answer:** "Linux is open source: a bank can download it free, change the kernel settings and run it on 100 servers without paying licence fees. But if a problem occurs, there is no official helpline unless they buy paid support (e.g., Red Hat)."
+
+### Advantages and disadvantages of proprietary software (not from GfG, derived from the table)
+
+| Advantages | Disadvantages |
+|---|---|
+| Official, guaranteed support and updates | Costly licences |
+| Usually polished and user-friendly | No access to source code; cannot customise |
+| Clear accountability (vendor responsible) | Vendor lock-in |
+| Strong IP protection for the company | Users must trust the vendor about security/privacy |
+
+### Free software vs open-source software — a subtle distinction (GfG)
+
+"Free software" is about **liberty, not price** — "free as in free speech, not free beer" (not from GfG phrase). It gives the freedom "to run, copy, distribute, study, change, and improve the software".
+
+| Aspect | Free Software | Open Source Software |
+|---|---|---|
+| Origin | **Free Software Foundation (FSF)**, 1980s (Richard Stallman, GNU — not from GfG) | Late **1990s** (Open Source Initiative), a practical response |
+| Focus | User **freedom** as an ethical/social value | **Practical** benefit: better code through collaboration |
+| Relationship | **All free software is open source** | **Not all open source is free software** |
+| Licences | Copyleft style, no restrictive licence issues | Many licences with different restrictions |
+| Examples | Linux kernel, GNU Compiler Collection (GCC), BSD, MySQL | Apache HTTP Server, Firefox, Chromium, LibreOffice |
+
+Also note: **Freeware** (e.g., Adobe Reader, Skype) is free of cost but **closed source** — so freeware is NOT open source (not from GfG).
+
+### Software licensing — open-source licence types (GfG)
+
+A **software licence** is a legal document that tells users what they can and cannot do with the software. Copyright law alone is not enough to define usage rights, so licences are used.
+
+Two families:
 
 ```
-Advantages     : free to use; fully customisable; large community finds
-                and fixes bugs fast; no vendor lock-in; transparent (you
-                can verify exactly what it does)
-Disadvantages    : support isn't guaranteed/official; quality can vary
-                between projects; may need in-house expertise to
-                customise or maintain; documentation is sometimes weaker
+Permissive licences : very few conditions; you may even close your
+                      modified version or relicense it (MIT, BSD, Apache 2.0)
+Copyleft licences   : modified/extended versions MUST stay free/open under
+                      the SAME licence (GPL, MPL-2.0)
 ```
 
-### Free software vs open-source software — a subtle distinction
+| Licence | Made by | Key rules |
+|---|---|---|
+| **GPL** (General Public License) | GNU / FSF | **First copyleft licence**; modified code must keep the **same licence**; licence header needed in source |
+| **MIT License** | Massachusetts Institute of Technology | Very few restrictions, great compatibility, protects author from liability, modified version can use a different licence |
+| **BSD License** | Berkeley Software Distribution | Minimal restrictions; free use, redistribution and relicensing |
+| **Apache 2.0** | Apache Software Foundation | Keep copyright notice + disclaimer; include a copy of the licence; document modifications; no royalty |
 
-```
-Free software      : emphasises the user's FREEDOM (to run, study, modify,
-                     share) as a philosophical/ethical stance
-Open-source software : emphasises the PRACTICAL development benefits
-                     (better code through collaboration) — the same
-                     licences often qualify as both
+```mermaid
+flowchart TD
+    L["Software licence"] --> P1["Proprietary licence - paid, closed"]
+    L --> O1["Open-source licence"]
+    O1 --> PM["Permissive: MIT, BSD, Apache 2.0"]
+    O1 --> CL["Copyleft: GPL, MPL"]
 ```
 
-### A worked comparison
+Other licensing terms (not from GfG): **Shareware** (try free, pay later), **Freeware** (free, closed), **Public domain** (no copyright at all), **EULA** (End User License Agreement, the proprietary licence you click "I agree" on).
 
-```
-Open-source OS example  : Linux
-Proprietary OS example    : Microsoft Windows
-```
+### A worked comparison — operating systems
+
+| Point | Open-source OS | Proprietary OS |
+|---|---|---|
+| Example | **Linux** (Ubuntu, Fedora, Debian), Android | **Microsoft Windows**, macOS |
+| Price | Free | Paid licence (Windows) / bundled with hardware (macOS) |
+| Source code | Available (kernel on the internet) | Hidden |
+| Customisation | Can change kernel, desktop | Only settings the vendor allows |
 
 ```mermaid
 flowchart LR
-    O[Open Source] --> P1[Free, public code]
-    O --> P2[Community-driven fixes]
-    C[Proprietary/Closed] --> P3[Paid licence]
-    C --> P4[Official vendor support]
+    O["Open Source"] --> P1["Free, public code"]
+    O --> P2["Community-driven fixes"]
+    C["Proprietary/Closed"] --> P3["Paid licence"]
+    C --> P4["Official vendor support"]
 ```
+
 The core trade-off is transparency and community power versus guaranteed, official support — neither model is universally "better," and many organisations use a mix of both.
 
-*Source (GfG): Difference between Open source Software and Proprietary Software — https://www.geeksforgeeks.org/software-engineering/difference-between-open-source-software-and-proprietary-software/*
+### Common exam traps & quick MCQ facts
+
+- Open source = source code **public**; proprietary = **closed** source, owner only modifies.
+- Android is **open source** (AOSP); Windows, macOS, MS Office are proprietary.
+- **GPL** = General Public License = **first copyleft** licence.
+- **MIT** licence is **permissive**; created by Massachusetts Institute of Technology.
+- **BSD** = Berkeley Software Distribution.
+- Apache 2.0 is from the **Apache Software Foundation**.
+- Copyleft = derivatives must use the **same** licence; permissive = can relicense.
+- "Free software" means **freedom**, not zero price; started by **FSF** in the 1980s.
+- **All free software is open source, but not all open source is free software** (GfG).
+- Freeware ≠ open source (free price, closed code).
+- Open source licensing is optional/not authenticated; proprietary licence is mandatory and authenticated.
+- Main open-source drawback in exams: **no official support**.
+
+### How to answer the previous questions
+
+- **"Advantages and disadvantages of open source software with example":** 1-line definition + the advantages/disadvantages table (5–6 each) + examples Linux, Firefox, MySQL, Apache, Android; add the bank-Linux example sentence.
+- **"Difference between open source and proprietary software; give one open source and one proprietary OS":** draw the comparison table (source code, cost, licence, support, customisation, management, examples) and answer **Linux (Ubuntu)** = open source OS, **Microsoft Windows** = proprietary OS.
+- **If asked about licences / free vs open source:** use the licence table (GPL, MIT, BSD, Apache) with permissive vs copyleft, and the Free vs Open Source table.
+
+*Source (GfG): Difference between Open source Software and Proprietary Software, Licenses of Softwares, Difference between Free Software and Open Source Software — https://www.geeksforgeeks.org/software-engineering/difference-between-open-source-software-and-proprietary-software/, https://www.geeksforgeeks.org/software-engineering/licenses-of-softwares/, https://www.geeksforgeeks.org/software-engineering/difference-between-free-software-and-open-source-software/. Proprietary pros/cons table, freeware/shareware/EULA/public domain, Stallman/GNU and OSI names are (not from GfG).*
 
 **Previous Written questions:**
 - **Write down the advantages and disadvantages of Open source software with example.** *[RAKUB Assistant Network System Engineer 03.11.2023 compact it 549 (ET: BIBM)]*
@@ -3695,6 +4007,12 @@ The core trade-off is transparency and community power versus guaranteed, offici
 ## UI/UX Design (0, 2)
 
 **UI (User Interface)** design is about how a product **looks**; **UX (User Experience)** design is about how it **works and feels** to actually use.
+
+**GfG definitions:**
+- **UI Design** "refers to the interface through which users interact with a website or digital product" — it works with "colors, fonts, buttons, layouts, and other visual elements to make applications attractive and interactive."
+- **UX Design** is a **user-centered** method that makes sure a product is easy to navigate, meets user expectations and achieves business goals; it focuses on "user satisfaction, navigation, accessibility, and ease of use."
+
+**Real-life analogy:** think of a car. The **UI** is the dashboard, steering wheel, seat colour and buttons — what you see and touch. The **UX** is how comfortable and easy the whole drive feels — whether you can find the horn fast, whether the seat hurts your back after an hour.
 
 ### UI vs UX
 
@@ -3706,53 +4024,144 @@ UX Design      : the overall journey — navigation, ease of use,
               whole product
 ```
 ```
-UI is WITHOUT UX  : a beautiful screen that's confusing to actually use
-UX is WITHOUT UI    : a perfectly logical flow presented in an ugly,
+UI WITHOUT good UX  : a beautiful screen that's confusing to actually use
+UX WITHOUT good UI    : a perfectly logical flow presented in an ugly,
                      unpolished interface
 ```
 - The two work together: good UX design decides *what* should happen and *when*; good UI design decides *how that looks* on screen.
 
-| Point | UI | UX |
+#### Comparison table (GfG)
+
+| Aspect | UX Design | UI Design |
 |---|---|---|
-| Focus | Visual, interactive elements | Overall usability and satisfaction |
-| Key principles | Feedback, consistency, visual hierarchy | Clarity, accessibility, ease of navigation |
-| Deliverables | Mockups, style guides, icons | User flows, wireframes, research findings |
+| Primary focus | Smooth, meaningful user experience | Visual appearance and interactive elements |
+| Concentration | **How the product works** | **How the product looks** |
+| Methods / deliverables | Wireframes, prototypes, user flows, research findings | Mockups, colours, fonts, layouts, style guides, icons |
+| Emphasis | Usability, accessibility, user satisfaction | Visual appeal, consistency, responsiveness |
+| Approach | User research, testing, problem-solving | Implementing visual elements, interface styling |
+| Strategy | User-centred | Interface-centred (aesthetics) |
+| Goal | Easy navigation, efficient interaction | Visually engaging, interactive screens |
+| Components | User journey mapping, information architecture | Typography, icons, spacing, animations |
+| Tools | Figma, Adobe XD, Balsamiq | Figma, Sketch, Adobe Photoshop |
 
-### Common UI design mistakes
+### Why UI and UX matter (GfG)
 
-```
-Inconsistent design    : buttons/colours/fonts that behave or look
-                         differently across different screens, confusing users
-Poor visual hierarchy     : nothing draws the eye to what matters MOST —
-                         everything looks equally important (or unimportant)
-Ignoring feedback           : the interface doesn't confirm an action
-                         happened (no confirmation message after a form submits)
-Cluttered screens              : too many elements competing for attention
-                         at once, overwhelming the user
-Not designing for accessibility  : ignoring colour-blind users, screen-
-                         reader compatibility, or keyboard-only navigation
-```
+| UI importance | UX benefits |
+|---|---|
+| **User experience** — smooth navigation | More user engagement and repeat use |
+| **Engagement** — good design brings repeat visits | Better navigation and usability |
+| **Branding** — visual appeal builds recognition and trust | Better brand image |
+| **Efficiency** — less effort for the user | Competitive advantage |
+| | **Lower development cost** — problems found early (before coding) |
 
-### Core principles
+### Core principles (GfG)
 
-```
-Feedback       : the interface confirms what just happened (a message, a
-                 sound, an animation)
-Consistency      : the same action always looks and behaves the same way,
-                 everywhere in the product
-Accessibility       : usable by people with disabilities too (colour
-                 contrast, screen readers, keyboard navigation)
-Clarity                : the user always knows what to do next
-```
+| UI principles | UX principles |
+|---|---|
+| **Simplicity** — remove anything unnecessary | **Clarity** — the user always knows what to do next |
+| **User-centred design** | **Accessibility** — usable by people with disabilities |
+| **Visibility** — important controls easy to see | **Usability** — easy to learn and use |
+| **Consistency** — same action looks/behaves the same everywhere | **Efficiency** — tasks done in few steps |
+| **Feedback** — confirm what just happened | **Delight** — a positive emotional response |
+
+#### Seven key areas of good UX (GfG — the "UX honeycomb" idea)
+
+1. **Useful** — solves a real user need.
+2. **Desirable** — attractive visuals balanced with function.
+3. **Accessible** — works for everyone, including disabled users.
+4. **Credible** — professional, transparent, trustworthy.
+5. **Findable** — logical content structure, good navigation.
+6. **Usable** — intuitive, clear instructions.
+7. **Valuable (value-impact)** — gives real benefit, simplifies tasks.
+
+### UX/UI design process — step by step (not from GfG in this exact form; GfG says research must come before wireframing)
+
+1. **User research** — interviews, surveys, find user needs (GfG: beginners often skip this — a mistake).
+2. **Define** user personas and user journeys.
+3. **Information architecture** — organise content and navigation.
+4. **Wireframe** — rough black-and-white layout (UX).
+5. **Prototype** — clickable model, test with users (UX).
+6. **Visual design / mockup** — colours, fonts, icons (UI).
+7. **Usability testing** and **feedback**, then iterate (GfG: keep iterating after production too).
 
 ```mermaid
 flowchart LR
-    UX[UX - plans the experience] --> UI[UI - designs the visuals]
-    UI --> P[The finished product]
+    R["User research"] --> W["Wireframe"]
+    W --> P["Prototype and test"]
+    P --> V["Visual UI design"]
+    V --> T["Usability test and feedback"]
+    T -->|"iterate"| W
+```
+
+### Best practices for UI/UX in web design (GfG)
+
+1. **Know your audience** — analyse what users demand, their preferences and needs.
+2. **Navigation design** — simple, intuitive menus (top/bottom horizontal, left/right sidebar, drop-down for many pages).
+3. **Simple layouts** — not too much text or images; use **whitespace** and **grid systems**.
+4. **Mobile responsiveness** — layout adapts to desktop, tablet and phone.
+5. **Visual hierarchy** — size, colour and placement guide attention to the most important content.
+6. **Better loading experience** — animations/progress indicators reduce perceived waiting.
+7. **Take feedback** — surveys, then improve.
+
+### Common UI design mistakes
+
+| # | Mistake | Simple explanation | Fix |
+|---|---|---|---|
+| 1 | **Ignoring user demands** (GfG) | Designing for yourself, not for the users | Do user research first |
+| 2 | **Information overload / cluttered screens** (GfG) | Too many elements, no whitespace | Prioritise content, use whitespace |
+| 3 | **Ineffective CTAs** (GfG) | "Call-to-Action" buttons unclear ("Click here") | Clear action words: "Apply for Loan" |
+| 4 | **Poor mobile support** (GfG) | Site breaks on small screens | Responsive design |
+| 5 | **Outdated design** (GfG) | Old look, old tools | Keep learning current trends |
+| 6 | **Skipping user research** (GfG) | Jumping straight to wireframes | Research → wireframe → prototype |
+| 7 | **Feature overload** (GfG) | More features ≠ better UX; causes cognitive overload | Keep only valuable features |
+| 8 | **Inconsistent design** | Buttons/colours/fonts look or behave differently across screens | Use a style guide / design system |
+| 9 | **Poor visual hierarchy** | Everything looks equally important | Bigger/bolder for key items |
+| 10 | **Ignoring feedback** | No confirmation after an action (form submitted?) | Show message, spinner, success tick |
+| 11 | **Not designing for accessibility** | Bad colour contrast, no screen-reader labels, mouse-only | Contrast, alt text, keyboard navigation |
+| 12 | **Unclear error messages** (not from GfG) | "Error 0x45" | "Password must be at least 8 characters" |
+
+**Worked example — a bank login screen:**
+- Bad UI: grey text on grey background, tiny "Login" link, no message after wrong password, page does not fit on mobile.
+- Good UI/UX: high-contrast fields, big "Login" button (clear CTA), "Wrong password — 2 tries left" message (feedback), responsive layout, "Forgot password?" link visible (findable).
+
+```mermaid
+flowchart LR
+    UX["UX - plans the experience"] --> UI["UI - designs the visuals"]
+    UI --> PR["The finished product"]
 ```
 UX decides the *shape* of the experience before UI paints the final visual layer on top of it — skipping either step produces a product that is either ugly or confusing.
 
-*Source (GfG): Principles of UI/UX Design, Difference between UI & UX Design — https://www.geeksforgeeks.org/techtips/principles-of-ui-ux-design/, https://www.geeksforgeeks.org/blogs/difference-between-ui-and-ux-design/*
+### Related terms (not from GfG)
+
+| Term | Meaning |
+|---|---|
+| **Wireframe** | Low-fidelity skeleton layout (boxes and lines) |
+| **Mockup** | High-fidelity static visual (real colours/fonts) |
+| **Prototype** | Interactive, clickable model for testing |
+| **GUI** | Graphical User Interface — windows, icons, menus, pointer (WIMP) |
+| **CLI** | Command Line Interface — typed commands |
+| **HCI** | Human–Computer Interaction — the academic field behind UI/UX |
+
+### Common exam traps & quick MCQ facts
+
+- UI = **User Interface** (look); UX = **User Experience** (feel/how it works).
+- UX deliverables = **wireframes, prototypes, user flows**; UI deliverables = **mockups, style guides, icons**.
+- UX starts with **user research**; skipping it is a classic mistake.
+- **Consistency** and **feedback** are core UI principles.
+- **Accessibility** = usable by people with disabilities (contrast, screen readers, keyboard).
+- CTA = **Call To Action** button.
+- **Responsive design** = layout adapts to screen size.
+- **Visual hierarchy** = using size, colour, position to show importance.
+- Popular tools: **Figma**, Adobe XD, Sketch, Balsamiq.
+- More features does **not** mean better UX (cognitive overload).
+- Good UX finds problems early → **reduces development cost**.
+
+### How to answer the previous questions
+
+- **"What is the common mistake of UI design?":** define UI in one line, then list 6–8 mistakes from the table (ignoring users, clutter, weak CTA, no mobile support, inconsistency, poor hierarchy, no feedback, no accessibility) with one-line fix each; end with the bank login example.
+- **"What is UI/UX? What is the difference between them?":** both definitions + car analogy, then the 6–8 row comparison table (looks vs works, mockup vs wireframe, tools), and one sentence that UX plans and UI paints.
+
+*Source (GfG): Principles of UI/UX Design, Difference between UI & UX Design, Best UI/UX Practices for Web Design — https://www.geeksforgeeks.org/techtips/principles-of-ui-ux-design/, https://www.geeksforgeeks.org/blogs/difference-between-ui-and-ux-design/, https://www.geeksforgeeks.org/best-ui-ux-practices-for-web-design/. Design-process ordering, related-terms table, mistakes 8–12 and the bank login example are (not from GfG).*
 
 **Previous Written questions:**
 - **What is the common mistake of UI design?** *[Microcredit Regulatory Authority Assistant Maintenance Engineer 2020 compact it 1036 (ET: BUET)]*
