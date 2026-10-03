@@ -2841,61 +2841,184 @@ Host A: data --hash--> H1 ----(data + H1)----> Host B: data --hash--> H2
 ## VPN & IPsec (1, 7)
 
 ### What is a VPN?
-- A **Virtual Private Network** makes an **encrypted tunnel** between your device and a VPN server, hides your real IP and protects data on public networks.
-- **Purpose in security:** privacy, safe use of public Wi-Fi, remote access to company systems, avoiding ISP throttling, changing region.
+- **Simple idea:** the Internet is a busy public road. A **VPN** builds a **private, locked tunnel** inside that road, so nobody on the road can see what travels inside.
+- Technical definition (GfG): a **Virtual Private Network** creates an **encrypted tunnel between your device and a VPN server**. Your traffic becomes private and your **real IP address is hidden** (the server's IP is shown instead).
+- "Virtual" = it uses the public Internet, not a dedicated leased line; "Private" = encryption + authentication make it behave like a private network.
 
 ```mermaid
 flowchart LR
-    A[User device] -->|Encrypted tunnel| B[VPN server]
-    B --> C[Internet / Company network]
+    A["User device with VPN client"] -->|"Encrypted tunnel"| B["VPN server or gateway"]
+    B --> C["Internet or company network"]
 ```
-All traffic goes through the tunnel, so outsiders see only unreadable data.
+All traffic goes through the tunnel, so outsiders (Wi-Fi owner, ISP, hacker) see only unreadable data.
 
-### How a VPN works (5 steps)
-1. Client authenticates with the VPN server. 2. Outgoing data is encrypted. 3. Encrypted data travels the tunnel; server IP replaces yours. 4. Server decrypts and forwards; replies return the same way. 5. Confidentiality, integrity and anonymity are kept.
+### Purpose / why we use a VPN (GfG benefits)
+1. **Privacy:** hides your IP and encrypts traffic, so ISPs, advertisers and third parties cannot easily watch your browsing.
+2. **Security on public Wi-Fi:** passwords and bank data stay safe at airports, cafés, hotels.
+3. **Remote access for employees:** staff at home reach internal bank/office systems securely.
+4. **Connect branches:** head office and branch networks talk privately (site-to-site).
+5. **Geographic flexibility:** change your apparent location to reach region-limited services.
+6. **Reduce ISP throttling:** the ISP cannot see which activity to slow down.
+- In computer-security terms a VPN gives **confidentiality** (encryption), **integrity** (hash/MAC on packets), **authentication** (only valid users/gateways join) and some **anonymity**.
+
+### How a VPN works (5 steps, GfG)
+1. **Connection establishment:** the VPN client authenticates (username/password, certificate, pre-shared key) and creates a secure session with the VPN server.
+2. **Data encryption:** outgoing traffic is encrypted (e.g., AES-256), so intercepted packets look like random ciphertext.
+3. **Tunneling:** each encrypted packet is **wrapped (encapsulated) inside a new packet** addressed to the VPN server; the server's IP replaces yours.
+4. **Decryption and forwarding:** the server decrypts and forwards traffic to the destination; replies come back through the same tunnel.
+5. **End-to-end protection:** confidentiality, integrity and anonymity are kept for the whole session.
+
+#### Tunneling = packet inside a packet
+```
+Original packet : [ IP hdr: 10.0.1.5 -> 10.0.2.9 | data ]
+After VPN       : [ New IP hdr: GW1 public IP -> GW2 public IP | VPN hdr | ENCRYPTED(original packet) | trailer ]
+```
+
+### How can a VPN provide a secure communication platform?
+- **Encryption** (AES, ChaCha20) → eavesdroppers cannot read data.
+- **Authentication** (certificates, PSK, user login, MFA) → only trusted users/gateways connect.
+- **Integrity checks** (HMAC with SHA) → modified packets are dropped.
+- **Tunneling** hides internal IP addresses and network structure.
+- **Key exchange** (IKE / TLS handshake, Diffie-Hellman) → fresh session keys; with Perfect Forward Secrecy old sessions stay safe even if a key leaks.
 
 ### VPN types
-| By use | Meaning |
-|---|---|
-| Remote access | One user to private network |
-| Site-to-site | Network to network (branch to head office) |
-| Mobile VPN | Stays connected while switching Wi-Fi/cellular |
-| MPLS VPN | Provider managed, not encrypted by default |
+#### By use / deployment (GfG)
+| Type | Meaning | Example |
+|---|---|---|
+| **Remote access** | One user's device ↔ private network | Bank officer working from home |
+| **Site-to-site** | Network ↔ network (router-to-router) | Head office ↔ branch offices |
+| **Mobile VPN** | Stays connected while device switches Wi-Fi/cellular | Field staff on phones |
+| **MPLS VPN** | Provider-managed, traffic prioritisation, **not encrypted by default** | Enterprise WAN from a telecom |
 
-| By protocol | Note |
-|---|---|
-| PPTP | Old, fast, weak |
-| L2TP/IPsec | Tunnel + encryption, slower |
-| OpenVPN | Open source, SSL/TLS, strong |
-| IKEv2/IPsec | Fast reconnect, mobile friendly |
-| WireGuard | Modern, light |
-| SSTP | Uses TLS on port 443, passes firewalls |
+#### By protocol (GfG)
+| Protocol | Key points | Use |
+|---|---|---|
+| **PPTP** | Old, fast, **weak security** | Legacy only |
+| **L2TP/IPsec** | L2TP tunnel + IPsec encryption; double encapsulation → slower | Cross-platform |
+| **OpenVPN** | Open source, **SSL/TLS**, AES-256/ChaCha20, UDP or TCP | General privacy, remote access |
+| **IKEv2/IPsec** | Fast, **auto-reconnects** when network changes, PFS | Mobile, enterprise |
+| **WireGuard** | Modern, light; ChaCha20, Poly1305, BLAKE2s; low latency | Streaming, gaming |
+| **SSTP** | Microsoft; SSL/TLS over **TCP 443** → passes firewalls | Windows networks |
 
-### Site-to-site vs remote access
+### Site-to-site vs remote-access VPN
+```
+SITE-TO-SITE
+[Head office LAN]--[VPN gateway/router]==== encrypted tunnel over Internet ====[VPN gateway/router]--[Branch LAN]
+
+REMOTE ACCESS
+[Laptop + VPN client]==== encrypted tunnel over Internet ====[VPN concentrator/server]--[Office LAN]
+[Phone  + VPN client]==== encrypted tunnel ==================/
+```
+
 | Aspect | Site-to-site | Remote access |
 |---|---|---|
-| Connects | Network ↔ network | User ↔ network |
-| Client setup | Not per user | Client software needed |
-| Technology | IPsec | SSL and IPsec |
-| Many users | No | Yes |
-| Use | Branch offices | Roaming workers |
-- Site-to-site is also called **router-to-router** VPN.
+| Connects | Network ↔ network | Single user ↔ network |
+| Also called | Router-to-router VPN | Client-to-site VPN |
+| Client software | Not needed on each PC (gateways do it) | Needed on every device |
+| Technology | Mostly **IPsec** | **SSL/TLS** and IPsec |
+| Always on? | Yes, permanent | On demand, when user logs in |
+| Number of users | Whole LANs | Many individual users |
+| Best for | Branch offices | Roaming / home workers |
 
-### VPN limits
-- Slower speed, weak or logging providers, some sites block VPNs, complex setup, free VPNs have limits.
+### VPN drawbacks (GfG)
+- **Slower speed** (encryption + extra routing → latency).
+- Some providers use weak encryption or **keep logs**.
+- Some websites/countries **block VPNs**.
+- Enterprise setup is **complex**.
+- Free VPNs limit bandwidth; good ones cost money.
+- Choosing a VPN (GfG): AES-256, OpenVPN/WireGuard/IKEv2, no-logs policy, fast servers, many locations, device support.
 
 ### IPsec (IP Security)
-- A set of protocols that protects IP packets. **Works at the Network layer** (bank MCQ answer: Network Layer). It gives authentication, encryption and integrity.
-- **Components:**
-  - **AH (Authentication Header):** authentication + integrity, **no encryption**.
-  - **ESP (Encapsulating Security Payload):** encryption + integrity + authentication + anti-replay.
-  - **IKE (Internet Key Exchange):** sets up SAs and exchanges keys.
-  - **SA (Security Association):** agreed security settings.
-- **Modes:** **Transport** (encrypts payload only, host-to-host) and **Tunnel** (encrypts full original packet + new header, site-to-site VPN).
-- **Setup:** Phase 1 – IKE tunnel (Main mode 6 messages, Aggressive mode 3 messages); Phase 2 – IPsec tunnel (Quick mode).
-- **Advantages:** strong protection, wide vendor support, scalable. **Disadvantages:** complex setup, compatibility, overhead, key management.
+- GfG: **a set of network security protocols that protects data sent over an IP network** such as the Internet.
+- Works at the **Network layer (Layer 3)** of OSI — so it protects **all** traffic above it (TCP, UDP, any application) without changing applications. Bank MCQ answer: **Network layer**.
+- Gives **confidentiality, authentication (data origin), integrity and anti-replay** protection.
+- Open standard → works across vendors (Cisco, Juniper, Windows, Linux).
 
-*Source (GfG): What is VPN, Site-to-site vs remote access VPN, IP Security (IPsec) — https://www.geeksforgeeks.org/computer-networks/what-is-vpn-how-it-works-types-of-vpn/ , https://www.geeksforgeeks.org/computer-networks/difference-between-site-to-site-vpn-and-remote-access-vpn/ , https://www.geeksforgeeks.org/computer-networks/ip-security-ipsec/*
+#### IPsec key features (GfG)
+| Feature | Description |
+|---|---|
+| Confidentiality | Encrypts data |
+| Key management | Creates, exchanges, updates keys securely |
+| Tunneling | Encapsulates IP packets |
+| Flexibility | Point-to-point, site-to-site, remote access |
+| Interoperability | Open standard, many vendors |
+
+#### Components of IPsec
+1. **AH (Authentication Header):** gives **authentication + integrity** (and anti-replay) — **no encryption**. (IP protocol 51, not from GfG.)
+2. **ESP (Encapsulating Security Payload):** gives **encryption + integrity + authentication + anti-replay**. Most used. (IP protocol 50, not from GfG.)
+3. **IKE (Internet Key Exchange):** negotiates **Security Associations** and distributes keys (uses UDP 500, not from GfG).
+4. **SA (Security Association):** a one-way agreement on algorithms, keys and lifetime between two peers.
+5. Architecture parts (GfG): protocols and algorithms, **DOI (Domain of Interpretation)**, key management.
+
+| Protocol | Encryption | Integrity / auth | Anti-replay |
+|---|---|---|---|
+| AH | No | Yes | Yes |
+| ESP | Yes | Yes | Yes |
+
+#### How IPsec works (GfG 7 steps)
+1. **Connection establishment** — devices negotiate security parameters.
+2. **Key exchange via IKE** — shared keys created.
+3. **Security protocol** — AH for authentication, ESP for encryption.
+4. **Mode chosen** — transport or tunnel.
+5. **Data protection** — authentication, encryption, integrity applied.
+6. **Secure transmission** to the other end.
+7. **Connection closure** — tunnel is torn down after use.
+
+#### Two phases of setup
+- **Phase 1 – IKE tunnel:** **Main mode** = 6 messages, protects identities, more secure; **Aggressive mode** = 3 messages, faster, less secure.
+- **Phase 2 – IPsec tunnel:** negotiate the IPsec SAs (Quick mode) for actual data.
+
+```mermaid
+flowchart LR
+    P1["Phase 1: IKE SA (main or aggressive mode)"] --> P2["Phase 2: IPsec SA (quick mode)"]
+    P2 --> D["Data sent with AH or ESP"]
+    D --> X["Tunnel closed"]
+```
+
+#### Transport vs tunnel mode (GfG)
+| Aspect | Tunnel mode | Transport mode |
+|---|---|---|
+| Protects | **Whole IP packet** (header + payload) | **Payload only** |
+| IP header | New outer header added | Original header kept |
+| Security | Higher | Lower |
+| Hides source/destination IPs | Yes | No |
+| Overhead | Higher | Lower |
+| Main use | **Site-to-site VPN**, VPN gateways | **Host-to-host** end-to-end |
+
+#### IPsec uses, pros, cons (GfG)
+- **Uses:** VPN tunnels, securing router traffic over public networks, verifying trusted data sources, encrypting application data in transit.
+- **Advantages:** strong cryptographic protection, open standard with broad support, scales from small to large networks, many connection types.
+- **Disadvantages:** complex configuration, device compatibility problems, encryption overhead, strict key management needed, protects only traffic that is configured.
+
+### IPsec VPN vs SSL VPN (not from GfG)
+| Point | IPsec VPN | SSL/TLS VPN |
+|---|---|---|
+| Layer | Network (L3) | Transport/Application |
+| Client | Special client or gateway | Often just a browser or light client |
+| Best for | Site-to-site | Remote access |
+| Firewall friendly | Less (UDP 500/4500, ESP) | Yes (TCP 443) |
+
+### Common exam traps & quick MCQ facts
+- VPN = **Virtual Private Network**; core technique = **tunneling + encryption**.
+- IPsec works at the **Network layer**; SSL/TLS works above transport; PPTP/L2TP are tunneling protocols at the data-link layer (L2) (not from GfG).
+- **AH = no encryption**; **ESP = encryption**. Need confidentiality → ESP.
+- **Tunnel mode** = whole packet, used for site-to-site; **transport mode** = payload only, host-to-host.
+- IKE Phase 1 main mode = **6** messages; aggressive mode = **3** messages.
+- SA is **one-directional**; two SAs needed for two-way traffic.
+- SSTP uses **TCP 443**; WireGuard uses ChaCha20; PPTP is weakest.
+- Site-to-site = **router-to-router**; remote access = **client-to-site**.
+- MPLS VPN is **not encrypted by default**.
+- A VPN does **not** stop malware or phishing by itself.
+
+### How to answer the previous questions
+- **In which layer IPsec works?** → **Network layer (Layer 3)**.
+- **What is IPsec? Describe its components** → definition + AH, ESP, IKE, SA (+ DOI, key management) with the AH-vs-ESP table, then transport vs tunnel modes.
+- **Purpose of VPN in computer security / why use it** → the 6-point purpose list + the C-I-A mapping sentence.
+- **What is VPN, how it works** → definition, mermaid figure, 5 GfG steps, tunneling diagram.
+- **How VPN gives a secure platform + site-to-site and remote-access with figures** → "secure communication platform" list + both ASCII figures + comparison table.
+- **VPN, site-to-site vs remote access difference** → definition + the comparison table.
+
+*Source (GfG): What is VPN, Site-to-site vs remote access VPN, IP Security (IPsec) — https://www.geeksforgeeks.org/computer-networks/what-is-vpn-how-it-works-types-of-vpn/ , https://www.geeksforgeeks.org/computer-networks/difference-between-site-to-site-vpn-and-remote-access-vpn/ , https://www.geeksforgeeks.org/computer-networks/ip-security-ipsec/. Protocol numbers (AH 51, ESP 50, UDP 500), the IPsec-vs-SSL VPN table and the layer of PPTP/L2TP are (not from GfG).*
 
 **Previous MCQ questions:**
 - **In which layer IPsec works?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*
@@ -2912,57 +3035,151 @@ All traffic goes through the tunnel, so outsiders see only unreadable data.
 ## Hashing (MD5, SHA, Avalanche Effect) & Hashing vs Encryption (1, 5)
 
 ### What is a hash?
-- A **hash function** takes input of **any size** and gives a **fixed-size** output (the hash or digest).
-- It is **one-way**: you cannot get the input back from the hash.
-- No key is needed.
+- **Simple idea:** a hash is a **fingerprint of data**. A whole book or a one-word message both give a short fingerprint of the same length. If even one letter of the book changes, the fingerprint changes completely.
+- A **hash function** takes input of **any size** and gives a **fixed-size** output called the **hash value / message digest / checksum**.
+- It is **one-way (irreversible)**: you cannot get the input back from the hash.
+- **No key** is needed (unlike encryption).
+- GfG: hashing is used for **integrity verification** without revealing the original content.
 
 ```mermaid
 flowchart LR
-    A[Message any size] --> B[Hash function]
-    B --> C[Fixed-size digest]
-    C --> D[Compare to detect change]
+    A["Message of any size"] --> B["Hash function"]
+    B --> C["Fixed-size digest"]
+    C --> D["Compare digests to detect change"]
 ```
 The flow shows that the same input always gives the same digest, so any change is easy to spot.
 
-### Properties of a good hash
-- **Deterministic:** same input → same output.
-- **Fast** to compute.
-- **Pre-image resistance:** cannot reverse it.
-- **Second pre-image resistance:** hard to find another input with the same hash.
-- **Collision resistance:** two different inputs should not give one hash.
-- **Avalanche effect:** a tiny change gives a very different hash.
+### How hashing is used to check integrity (step by step)
+1. Sender computes **H1 = hash(message)**.
+2. Sender sends message + H1 (H1 is often signed or sent safely).
+3. Receiver computes **H2 = hash(received message)**.
+4. If **H1 = H2** → message is intact; if not → it was tampered with (GfG: the receiver discards it).
+
+### Properties of a good cryptographic hash
+| Property | Meaning |
+|---|---|
+| Deterministic | Same input → same output every time |
+| Fast | Quick to compute |
+| Fixed output size | 128, 160, 256, 512 bits… regardless of input |
+| Pre-image resistance | Given h, cannot find m with hash(m) = h (one-way) |
+| Second pre-image resistance | Given m1, hard to find m2 ≠ m1 with same hash |
+| Collision resistance | Hard to find **any** two inputs with the same hash |
+| Avalanche effect | Tiny input change → very different hash |
 
 ### Avalanche effect
-- A small change in the key or plaintext must change **about 50% of output bits** (Strict Avalanche Criterion).
-- **Desirable**, because otherwise attackers could use statistics to guess the input.
-- Example (GfG): SHA-256 of "Hello World" and "Hello Wxrld" look completely different.
+- **Definition:** a small change in the input (or key) — even **one bit** — must change **about 50% of the output bits**. This is called the **Strict Avalanche Criterion**.
+- It is **desirable**. Without it, similar inputs would give similar outputs, and an attacker could use statistics to guess the input or find collisions.
+- GfG: "even a small change in the input (like altering a single word or character) will completely change the resulting hash", which makes tampering easy to detect.
+- Example (GfG): SHA-256 of "Hello World" and "Hello Wxrld" look completely unrelated.
+- It also applies to block ciphers like DES and AES (changing 1 plaintext or key bit flips about half the ciphertext bits).
 
-### Hash algorithms
+### SHA (Secure Hash Algorithm)
+- GfG: SHA is a family of hash functions **developed by the NSA** and **standardised by NIST**, used for authentication, message integrity, digital signatures and key derivation.
+- Working (GfG): input message → **preprocessing** (convert to binary, padding) → **hashing** (rounds of mathematical operations) → **fixed-size output**.
+- Inside (not from GfG): the message is padded to a multiple of the block size, split into blocks, and each block passes through a **compression function** with many rounds (Merkle–Damgård design).
+
+#### SHA-256 vs SHA-512
+| Point | SHA-256 | SHA-512 |
+|---|---|---|
+| Family | SHA-2 | SHA-2 |
+| Output | **256 bits** (32 bytes, 64 hex chars) | **512 bits** (64 bytes, 128 hex chars) |
+| Word size | 32-bit words | 64-bit words |
+| Block size | 512 bits (not from GfG) | 1024 bits (not from GfG) |
+| Rounds | 64 (not from GfG) | 80 (not from GfG) |
+| Speed | Faster on 32-bit CPUs | Faster on 64-bit CPUs |
+| Security | Strong, no practical collision | Even larger margin |
+| Common use | TLS certificates, Bitcoin, file checksums | High-security apps, password hashing schemes |
+
+- GfG summary: SHA-512 gives stronger security through larger output and word size; SHA-256 balances security and speed.
+
+### Hash algorithms overview
 | Algorithm | Output | Note |
 |---|---|---|
-| MD5 | 128 bits (32 hex) | Fast, **collision-broken**, insecure |
+| MD5 | **128 bits** (32 hex) | Fast, **collision-broken**, insecure |
 | SHA-1 | 160 bits (40 hex) | Deprecated, collisions found |
-| SHA-256 | 256 bits | Widely used, blockchain |
-| SHA-512 | 512 bits | SHA-2 family |
-| SHA-3 (Keccak) | Variable | Newest NIST standard, sponge design |
+| SHA-224 / SHA-256 | 224 / 256 bits | SHA-2, widely used, blockchain |
+| SHA-384 / SHA-512 | 384 / 512 bits | SHA-2 family |
+| SHA-3 (Keccak) | 224–512 (variable) | Newest NIST standard, sponge design |
 | BLAKE2 / BLAKE3 | — | Very fast, parallel |
-- **MD5 vs SHA-1:** MD5 (1992, Rivest) — 128 bit — collision cost 2⁶⁴ — faster. SHA-1 (1995, NSA) — 160 bit — collision cost 2⁸⁰ — slower but a bit stronger. **Both are deprecated**; use SHA-256.
-- **Answer to "How many bits is MD5?" → 128 bits.** MD5 is a hash, **not** an encryption algorithm.
+- **MD5 vs SHA-1:** MD5 (1992, Rivest) — 128 bit — collision cost 2⁶⁴ — faster. SHA-1 (1995, NSA) — 160 bit — collision cost 2⁸⁰ — slower but a bit stronger. **Both are deprecated**; use SHA-256 or newer.
+- **"How many bits is MD5?" → 128 bits.** MD5 is a **hash**, **not** an encryption algorithm (the question's "MD5 encryption" wording is a trap).
 
-### Hashing vs encryption vs encoding
-| Aspect | Hashing | Encryption | Encoding |
+### Code: hashing in Python (not from GfG)
+```python
+import hashlib
+print(hashlib.md5(b"abc").hexdigest())      # 128-bit -> 32 hex chars
+print(hashlib.sha256(b"abc").hexdigest())   # 256-bit -> 64 hex chars
+print(hashlib.sha256(b"abd").hexdigest())   # one letter changed
+```
+- Line 1: imports the standard hash library.
+- Line 2 output: `900150983cd24fb0d6963f7d28e17f72`.
+- Line 3 output: `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad`.
+- Line 4 output: a completely different 64-hex string → **avalanche effect** in action.
+
+### Hashing vs encryption vs encoding (GfG)
+| Feature | Hashing | Encryption | Encoding |
 |---|---|---|---|
-| Direction | One-way | Two-way | Two-way |
-| Key | No | Yes | No |
-| Goal | Integrity, password check | Secrecy | Format / transport |
-| Output size | Fixed | Same or bigger | Often bigger |
-| Examples | MD5, SHA-256 | AES, RSA | Base64, ASCII |
+| Reversibility | **One-way only** | Reversible **with key** | Reversible **without key** |
+| Purpose | **Integrity** verification | **Confidentiality** | Data format compatibility |
+| Key | No | Yes (encrypt and decrypt) | No |
+| Output size | **Fixed** length | Same or larger than input | Often larger |
+| Security | Verification only | Full protection | **None** (not a security mechanism) |
+| Examples | MD5, SHA-256 | AES, RSA, Blowfish | Base64, URL encoding, ASCII |
+| Use cases | Password storage, tamper detection, fast lookup | Secure communication, sensitive data storage | Web transmission, cross-platform data |
 
-### Uses
-- Password storage (store hash, not password), file integrity check, digital signatures (sign the hash), MAC (message authentication), blockchain.
+#### Operational difference (how each one actually runs)
+- **Hashing:** `digest = H(data)` → store/send digest → later recompute and **compare**. Nothing is ever "decrypted".
+- **Encryption:** `C = E(key, P)` → send C → receiver runs `P = D(key, C)` to **get the original back**.
+- So: if you need the data again → **encrypt**. If you only need to check it (password login, file integrity) → **hash**.
+
+#### Example: storing passwords
+- Bad: store the password encrypted → anyone with the key gets all passwords.
+- Good: store **hash(password + salt)**. At login, hash the typed password with the same salt and compare. A **salt** (random value per user) stops rainbow-table attacks; slow hashes like **bcrypt / Argon2 / PBKDF2** stop brute force (not from GfG).
+
+### SHA vs AES (GfG)
+| Aspect | SHA | AES |
+|---|---|---|
+| Type | Hash function | Symmetric encryption |
+| Purpose | Authentication, integrity | Confidentiality, privacy |
+| Operation | One-way | Two-way with shared key |
+
+### Uses of hashing
+- **Password storage** (store hash, not password).
+- **File/download integrity** (compare published SHA-256 checksum).
+- **Digital signatures** (sign the hash, not the whole file).
+- **MAC / HMAC** (hash + secret key → message authentication).
+- **Blockchain** (each block stores the previous block's hash).
+- Hash tables / fast data lookup (non-cryptographic hashes).
+- GfG real-life case: company ABC sends contracts with SHA-256 digests; the MNC recomputes the hash and accepts only if it matches.
 - **Encryption + hashing + digital signature** together: encryption hides content, hashing detects change, signature proves who sent it (not from GfG for this sentence).
 
-*Source (GfG): Difference between hashing and encryption, Cryptographic hash functions, Avalanche effect, MD5 vs SHA-1 — https://www.geeksforgeeks.org/computer-networks/difference-between-hashing-and-encryption/ , https://www.geeksforgeeks.org/dsa/cryptography-hash-functions/ , https://www.geeksforgeeks.org/computer-networks/avalanche-effect-in-cryptography/ , https://www.geeksforgeeks.org/computer-networks/difference-between-md5-and-sha1/*
+### Advantages and disadvantages of SHA (GfG)
+- **Advantages:** supports non-repudiation (with signatures), collision resistance.
+- **Disadvantages:** fixed-length output; secret keys used with it (HMAC) must still be managed carefully.
+
+### Social engineering (asked with hashing)
+- **Social engineering** = tricking **people** (not machines) into giving secrets or access — e.g., phishing e-mail, fake IT-support phone call (vishing), baiting with a USB drive, tailgating into a server room, pretexting. Defence: awareness training, verify requests by a second channel, MFA (see Phishing topic) (not from GfG in this topic).
+
+### Common exam traps & quick MCQ facts
+- **MD5 = 128-bit**, SHA-1 = 160-bit, SHA-256 = 256-bit, SHA-512 = 512-bit.
+- MD5 and SHA are **hash functions, not encryption algorithms** → "Which is not a data encryption algorithm?" → **MD5 / SHA** (if DES, AES, RSA are the other options).
+- Hashing is **one-way and keyless**; encryption is **two-way and keyed**; encoding (Base64) gives **no security**.
+- Avalanche effect is **desirable**; ideal ≈ **50%** output bits change.
+- SHA was designed by **NSA**, standardised by **NIST**; MD5 by **Ron Rivest**.
+- MD5 and SHA-1 are **broken for collisions**; use SHA-256/SHA-3.
+- SHA-256 output = **64 hex characters**; MD5 = 32 hex.
+- Hash → **integrity**; encryption → **confidentiality**.
+- Salt defeats **rainbow tables**.
+- HMAC = hash + secret key → integrity **and** authentication.
+
+### How to answer the previous questions
+- **Which is not a data encryption algorithm?** → pick the **hash** (MD5/SHA) or encoding (Base64) option; DES, AES, RSA, Blowfish are encryption.
+- **Operational difference between hashing and encryption** → definitions, the "operational difference" paragraph, the GfG comparison table, password-storage example.
+- **What is social engineering? What is hashing? Different from encryption?** → social-engineering paragraph + hash definition + comparison table.
+- **How many bits MD5?** → **128 bits** (and note MD5 is a hash, not encryption).
+- **SHA-256 and SHA-512, avalanche effect, desirable?** → SHA section + SHA-256 vs SHA-512 table; avalanche definition with example; answer "**desirable**, because it hides input patterns and makes tampering obvious".
+
+*Source (GfG): Difference between hashing, encryption and encoding, Cryptographic hash functions, Avalanche effect, MD5 vs SHA-1, How does a secure hash algorithm work, SHA-256 and SHA-3 — https://www.geeksforgeeks.org/computer-networks/difference-between-hashing-and-encryption/ , https://www.geeksforgeeks.org/dsa/cryptography-hash-functions/ , https://www.geeksforgeeks.org/computer-networks/avalanche-effect-in-cryptography/ , https://www.geeksforgeeks.org/computer-networks/difference-between-md5-and-sha1/ , https://www.geeksforgeeks.org/computer-networks/how-does-a-secure-hash-algorithm-work-in-cryptography/ , https://www.geeksforgeeks.org/computer-networks/sha-256-and-sha-3/. Block sizes, round counts, Python code outputs, salt/bcrypt note and the social-engineering paragraph are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the followings is not a data encryption algorithm?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 153 (ET: DU)]*
@@ -2976,43 +3193,125 @@ The flow shows that the same input always gives the same digest, so any change i
 
 ## Email Security & Email Attacks (Spam, Phishing, Malware by Email) (3, 3)
 
-### Email attacks
-- Email is a top target because one message can carry fake links or bad attachments.
+### What is email? (basics, not from GfG)
+- **Electronic mail (email)** = digital messages sent from one user's mailbox to another over the Internet. Address format: `username@domain` (e.g., `officer@bb.org.bd`).
+- Protocols:
+
+| Protocol | Job | Default port |
+|---|---|---|
+| **SMTP** (Simple Mail Transfer Protocol) | **Send** / relay mail between servers | 25 (server), 587 (client submission), 465 (SMTPS) |
+| **POP3** (Post Office Protocol v3) | **Download** mail to one device (usually deletes from server) | 110 / 995 (SSL) |
+| **IMAP** (Internet Message Access Protocol) | **Read mail kept on server**, sync many devices | 143 / 993 (SSL) |
+| **MIME** | Lets email carry attachments, images, non-ASCII text | — |
+
+- Path of an email: sender's mail client → SMTP → sender's mail server → (DNS MX lookup) → receiver's mail server → POP3/IMAP → receiver's client.
+
+### Why is email a big target? (GfG)
+- One message can carry **fake links** or **malicious attachments**; it reaches people directly.
+- It relies on **human error and social engineering**.
+- It targets individuals, businesses and organisations.
+- GfG: email security = technical solutions (encryption, filtering) + smart user habits (strong passwords, spotting threats).
 
 ```mermaid
 flowchart LR
-    A[Attacker] --> B[Email with link / file]
-    B --> C[User clicks / opens]
-    C --> D[Malware or stolen login]
+    A["Attacker"] --> B["Email with link or attachment"]
+    B --> C["User clicks or opens"]
+    C --> D["Malware installed or login stolen"]
 ```
 The flow shows that user action on one email starts most attacks.
 
-| Attack | Meaning |
-|---|---|
-| **Phishing** | Fake mail pretending to be trusted |
-| **Vishing** | Voice call with spoofed caller ID |
-| **Smishing** | SMS with bad link |
-| **Whaling** | Targeted at executives, asks money transfers |
-| **Pharming** | DNS redirect to fake site |
-| **Spyware** | Secretly records keystrokes/info |
-| **Scareware** | Fake warnings to make you install malware |
-| **Adware** | Unwanted ads, tracks browsing |
-| **Spam** | **Unsolicited bulk email** |
+### Email attack types (GfG)
+| Attack | Meaning | Clue / defence |
+|---|---|---|
+| **Phishing** | Fake mail pretending to be a bank/company to steal passwords, card data | Fake links, urgency → check link, report |
+| **Vishing** | **Voice** phishing; spoofed caller ID asks OTP/PIN | Banks never ask OTP on phone |
+| **Smishing** | **SMS** phishing with a bad link | Do not tap unknown links |
+| **Whaling** | Phishing aimed at **CEO/CFO**, asks big money transfers | Verify transfer by a second channel |
+| **Pharming** | **DNS redirect** to a fake site even if URL typed correctly | DNSSEC, HTTPS certificate check |
+| **Spyware** | Secretly records activity, keystrokes | Antivirus, avoid bundled downloads |
+| **Scareware** | Fake "your PC is infected" warnings push malware | Ignore pop-ups, use real AV |
+| **Adware** | Unwanted ads, tracks browsing | Remove unwanted software |
+| **Spam** | **Unsolicited bulk email** (junk), often from **botnets** | Spam filter, block lists |
+
+- Other email threats (not from GfG): **email spoofing** (forged "From" address), **Business Email Compromise (BEC)**, **malicious macros** in Office files, **email bombing** (flooding a mailbox — DoS), **attachment-based ransomware**.
 - **Unsolicited email = spam.** An unsolicited message sent to many people at once is also **spam** (MCQ; the printed option text "spamug" is a typo).
 - **If you download/open a bad email attachment:** you face a **malware** attack, usually through a **phishing** email (ransomware, trojan, keylogger, macro attack possible) — bank answer, not from GfG.
 
-### Prevention
-- Be careful with unknown senders, check spelling and link addresses, use strong passwords + **2FA**, patch software, use antivirus, use spam filter.
-- **Precautions against unwanted email:** do not share email address publicly, do not reply to spam, use filters and block lists, use separate emails for sign-ups (not from GfG).
+### How a malicious-attachment attack happens (step by step, not from GfG)
+1. Attacker sends a convincing mail ("Invoice.pdf.exe", "Salary_update.docm").
+2. User downloads and opens it.
+3. A macro/script runs and downloads the real malware.
+4. Malware steals data, encrypts files (ransomware) or opens a backdoor.
+5. It spreads to contacts by sending more emails.
+- **Defence:** do not open unexpected attachments, disable macros, attachment sandboxing, antivirus, updated software.
 
-### Email spoofing controls
-- **SPF, DKIM, DMARC** and **S/MIME** (GfG spoofing page).
-- **Encryption for email in transit = TLS.** Email security algorithms in MCQ: "all of the above" (bank answer). S/MIME and PGP are covered in the future-topic section.
+### Email security protocols (GfG)
+| Protocol | Full form | What it does |
+|---|---|---|
+| **SPF** | Sender Policy Framework | DNS record listing **which mail servers may send** for a domain |
+| **DKIM** | DomainKeys Identified Mail | Adds a **digital signature** to each mail to prove it is authentic and unchanged |
+| **DMARC** | Domain-based Message Authentication, Reporting & Conformance | Uses SPF + DKIM and tells receivers to **reject, quarantine or allow** failed mail; sends reports |
 
-### What is email? (not from GfG)
-- Electronic mail = messages sent over the internet using SMTP (send) and POP3/IMAP (receive).
+- Together they stop **spoofing** and domain impersonation.
 
-*Source (GfG): Types of email attacks, Spoofing in cyber security — https://www.geeksforgeeks.org/types-of-email-attacks/ , https://www.geeksforgeeks.org/computer-networks/what-is-spoofing-in-cyber-security/. The definition of email, the spam-filter/unwanted-email precautions and the "downloaded email" answer are (not from GfG).*
+### Email encryption
+| Method | Protects | Notes |
+|---|---|---|
+| **TLS (STARTTLS / SMTPS)** | Email **in transit** between client and server, server and server | MCQ: "encryption used for securing emails in transit" → **TLS** |
+| **PGP** (Pretty Good Privacy) | End-to-end: content + signature | Web of trust, user-managed keys |
+| **S/MIME** | End-to-end: content + signature | Uses X.509 certificates from a CA |
+- Algorithms involved in email security (not from GfG): **RSA** (key exchange/signature), **AES / 3DES** (content encryption), **SHA-256** (hash), so the bank MCQ "Which algorithm is used in email security?" answer is **"All of the above"**.
+- **End-to-end** = only sender and receiver can read; **in transit** = protected only while travelling (server can read).
+
+### Benefits of email security (GfG)
+| Benefit | Description |
+|---|---|
+| Phishing prevention | Filters detect suspicious mail before delivery |
+| Access control | Strong authentication + encryption block intruders |
+| Data protection | Encryption keeps content confidential |
+| Malware detection | Attachments and links are scanned |
+| Spam reduction | Smart filters block unwanted mail |
+| Communication security | Stops impersonation and BEC |
+
+### Prevention / best practices (GfG)
+- Be careful with **unknown senders**; check grammar, urgent tone, real link address, unexpected attachments, requests for personal data.
+- **Strong passwords** (12–16+ characters, mixed types) and **2FA** (SMS code, authenticator app, security key).
+- Keep email clients, browsers and OS **updated**.
+- Use **antivirus / anti-malware**.
+- Enable **PGP or S/MIME** for confidential mail; use VPN on public Wi-Fi.
+- Back up important messages; choose providers with spam filtering + MFA.
+- Gmail **Confidential mode**: expiry date, SMS passcode, no forward/copy.
+
+### Precautions against unnecessary / unwanted emails (spam)
+- Do **not publish** your email address openly on websites; write it as "name [at] domain" (not from GfG).
+- **Never reply** to spam or click "unsubscribe" in suspicious mail (it confirms your address is alive) (not from GfG).
+- Use **spam filters**, block lists, "Report spam" button.
+- Use a **separate address** for online sign-ups and shopping (not from GfG).
+- Do not forward chain mails; untick "share my email" boxes on forms (not from GfG).
+- Organisation level: SPF/DKIM/DMARC, mail gateway filtering, staff training.
+
+### Organisational email security policy (GfG)
+- Acceptable use, password + MFA rules, encryption rules, automatic malware/spam scanning, staff training, incident reporting, data retention, compliance (GDPR, HIPAA, PCI-DSS), monitoring and audit.
+
+### Common exam traps & quick MCQ facts
+- **Spam = unsolicited bulk email**.
+- Email **in transit** is protected by **TLS**; **end-to-end** by **PGP/S/MIME**.
+- **SMTP** sends (port 25/587); **POP3** (110) and **IMAP** (143) receive.
+- SPF = allowed sender servers; DKIM = signature; DMARC = policy using both.
+- **Whaling** = targets executives; **smishing** = SMS; **vishing** = voice; **pharming** = DNS redirect.
+- Opening a malicious attachment → **malware attack** (ransomware/trojan).
+- Spam often comes from **botnets**.
+- **MIME** lets email carry attachments; **S/MIME** adds security to MIME.
+- Email bombing is a form of **DoS** on a mailbox.
+
+### How to answer the previous questions
+- **Which algorithm is used in email security?** → bank answer **"All of the above"** (RSA, AES/3DES, SHA used by PGP and S/MIME).
+- **Encryption for securing emails in transit** → **TLS** (STARTTLS).
+- **Unsolicited email to many recipients / unsolicited email is called** → **Spam**.
+- **If you downloaded the email … which attack?** → **malware attack via phishing** (e.g., ransomware/trojan in the attachment); add the 5-step attachment story and defences.
+- **What is email? Precautions to prevent unwanted emails** → email definition + protocol table, then the precaution list (personal + organisational).
+
+*Source (GfG): Types of email attacks, What is email security, What is DMARC, Spoofing in cyber security — https://www.geeksforgeeks.org/types-of-email-attacks/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-email-security/ , https://www.geeksforgeeks.org/techtips/what-is-dmarc/ , https://www.geeksforgeeks.org/computer-networks/what-is-spoofing-in-cyber-security/. The email definition, ports, email path, attachment-attack steps, TLS-in-transit detail, algorithm list, several spam precautions and the "downloaded email" answer are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which algorithm is used in email security?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
