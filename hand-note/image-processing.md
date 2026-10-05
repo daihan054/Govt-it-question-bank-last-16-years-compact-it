@@ -34,35 +34,68 @@ A digital picture is kept in one of two ways. Either as a grid of coloured dots,
 
 - **Raster** = the picture itself is stored, dot by dot.
 - **Vector** = the *recipe* to draw the picture is stored, not the picture.
+- Real-life analogy: a raster image is a **photograph of a drawing**; a vector image is the **written instruction** "draw a red circle, centre (50,50), radius 25". You can zoom the instruction to any size, but you cannot zoom the photograph without it going blurry.
 
 ### Two words you must define first
-- **Pixel** — "a physical point in a picture. A pixel is simply the smallest addressable element of a picture represented on a screen." Pixel is short for *picture element*.
+- **Pixel** — "a physical point in a picture. A pixel is simply the smallest addressable element of a picture represented on a screen." Pixel is short for *picture element*. A digital image is "a finite set of digital values, known as picture elements or pixels".
 - **Bitmap** — "a mapping from some domain (for example, a range of integers) to bits, that is, values which are zero or one." A **pixmap** is the same idea but keeps more than one bit per pixel, so it can hold colour.
+- **Grayscale pixel** = one number. **Colour pixel** = usually three numbers (R, G, B).
 
 ### Raster graphics (bitmap graphics)
 - A raster image is a grid of tiny dots called pixels. Each pixel holds its own colour value. Together they make the picture, like a mosaic made of coloured tiles.
+- Raster images are also called **bitmaps** or **pixmaps**.
 - Most images you see — camera photos, website pictures, screenshots, social media graphics — are raster.
-- **Size grows fast.** GfG's own example: a 640 × 480 image needs data for **307,200 pixels**. Bigger image, more disk space.
+- **Size grows fast.** GfG's examples: a 640 x 480 image needs data for **307,200 pixels**; a 3072 x 2048 image (a 6.3-megapixel camera) needs **6,291,456 pixels**. Bigger image, more disk space.
 - **Scaling.** Making it smaller is easy. Making it bigger is the problem — the fixed pixels are stretched and the picture "can look blurry or pixelated". This is called **pixelation**.
-- **Storage.** The image plane is cut into cells (tessellation), one value per cell, and written out in **row-major order** — left to right, row after row. Compression algorithms are then used to cut the file size.
+- **Storage.** The image plane is cut into cells (tessellation), one value per cell, and written out in **row-major order** — left to right, row after row. Compression algorithms (JPEG, GIF) are then used to cut the file size.
 - **File extensions:** `.BMP`, `.TIF`, `.GIF`, `.JPG` (PNG also).
 - **3-D raster** graphics are used in video games and in medical machines such as MRI scanners.
+- Raster devices: monitors, printers and scanners are all raster devices ("printers and display devices are raster devices" — GfG). That is why every vector picture must finally be turned into pixels.
 
 **Good points (GfG):** looks realistic, captures fine detail and texture; rules the web because screens are pixel devices; easy to edit in Photoshop-type tools; shows millions of colours with smooth gradients.
-**Weak point:** it loses quality when enlarged, so it is poor where scalability and text sharpness matter.
+**Weak points:** it loses quality when enlarged, so it is poor where scalability and text sharpness matter; large files.
 
 ### Vector graphics
 - A vector image is made by "sequential commands or mathematical statements or programs which place lines or shapes in a 2-D or 3-D environment".
 - Each object is a point, line, curve or polygon with its own coordinates, colour and thickness.
 - Because the shapes are **mathematical curves**, the picture is redrawn from the equations every time. So it prints crisp at **any enlargement** — no pixelation.
-- It stores only a few points and their relationships, so files are **much smaller** than the same raster image.
+- It stores only a few points and their relationships, so files are **much smaller** than the same raster image (for simple artwork).
 - **File extensions:** `SVG`, `EPS`, `PDF`, `AI`, `DXF` (CDR also).
+- **Weak points:** poor for photo-realistic images; complex artwork with thousands of objects can make a large, slow file.
+
+### Resolution, PPI/DPI and colour depth (needed to understand raster)
+- **Resolution** = how much detail an image holds = number of pixels across and down (for example 1920 x 1080).
+- **PPI (pixels per inch)** — pixel density on a screen or image. **DPI (dots per inch)** — dots of ink a printer puts in one inch. Print quality is normally 300 DPI or more.
+- **Screen resolution examples:** HD = 1280 x 720, Full HD = 1920 x 1080, 4K = 3840 x 2160.
+- **Screen size is not resolution.** Screen size = diagonal in inches; resolution = pixel count. A bigger resolution gives more sharpness, not a bigger screen.
+- **Colour depth (bit depth)** = bits per pixel (bpp):
+
+| Bits per pixel | Colours possible | Name |
+|---|---|---|
+| 1 bpp | 2 | Black and white |
+| 8 bpp | 256 | Grayscale / indexed colour |
+| 24 bpp | 16.7 million | True colour (8 bits each for R, G, B) |
+
+- Colours = 2^bpp. So 8 bpp gives 2^8 = 256 and 24 bpp gives 2^24 = 16,777,216.
+- **Effect of lower resolution:** loss of detail, blurry or pixelated picture. **Higher resolution:** sharper picture, but bigger file.
+
+### Worked examples (raster size)
+**Example 1 — pixel count.** A photo is 640 x 480. Pixels = 640 x 480 = 307,200.
+
+**Example 2 — raw file size.** A 1024 x 768 true-colour (24-bit) image, uncompressed.
+- Pixels = 1024 x 768 = 786,432
+- Bits = 786,432 x 24 = 18,874,368 bits
+- Bytes = 18,874,368 / 8 = 2,359,296 bytes = 2.25 MB (divide by 1024 x 1024)
+
+**Example 3 — grayscale.** The same image at 8 bpp: 786,432 bytes = 0.75 MB. So colour needs 3 times the space.
+
+**Example 4 — why vector is small.** The red circle needs only: type = circle, centre = (50,50), radius = 25, colour = red — about 20-30 bytes, whatever the size of the circle. A raster circle of radius 25 needs a whole pixel grid, and a raster circle of radius 2500 needs a grid 10,000 times bigger.
 
 ### Converting between them
 | Direction | What happens |
 |---|---|
-| Vector → Raster (rasterising) | Needed for printing and for showing on screen. The chosen resolution decides the output file size. Generally straightforward. |
-| Raster → Vector (image tracing / vectorisation) | File size drops a lot, but the tracing only *approximates* the shapes, so quality is reduced. An exact conversion is **not possible**. |
+| Vector -> Raster (rasterising) | Needed for printing and for showing on screen, because printers and displays are raster devices. The chosen resolution decides the output file size. Generally straightforward. |
+| Raster -> Vector (image tracing / vectorisation) | File size drops a lot, but the tracing only *approximates* the shapes, so quality is reduced. An exact conversion is **not possible**. |
 
 ### Comparison table
 | Point | Vector graphics | Raster graphics |
@@ -76,6 +109,7 @@ A digital picture is kept in one of two ways. Either as a grid of coloured dots,
 | Best for | Logos, icons, text, CAD, maps | Photographs, scans, detailed art |
 | Formats | SVG, EPS, PDF, AI, DXF | BMP, TIF, GIF, JPG, PNG |
 | Software | Illustrator, CorelDRAW, Inkscape | Photoshop, GIMP, MS Paint |
+| Output on printer/screen | Must be rasterised first | Already pixels |
 
 ```
    Vector : circle = centre (50,50), radius 25, red
@@ -92,13 +126,14 @@ A digital picture is kept in one of two ways. Either as a grid of coloured dots,
 ### Applications of computer graphics
 The exam often adds this part to the vector/raster question. GfG's list:
 
-- **Engineering and architecture** — designing cars, electro-mechanical and electronic parts such as gears and bolts.
+- **Engineering and architecture** — designing cars, electro-mechanical and electronic parts such as gears and bolts (CAD).
 - **Computer art** — paint and drawing programs such as MS Paint.
 - **Presentation graphics** — bar charts and line graphs that summarise financial, statistical, scientific or economic data.
 - **Entertainment** — motion pictures, music videos, television, gaming.
 - **Education and training** — explaining complex systems; flight and ship simulators for pilots and captains.
 - **Visualization** — studying trends and patterns, for example analysing satellite imagery.
 - **Interactive graphics** — "a two-way communication concept between users and computers", so the picture updates live from user input.
+- **Medical imaging and remote sensing** — X-ray, MRI, CT scans and satellite pictures are raster images (not from this GfG page; from the digital-image page).
 
 ### Which one to choose
 - **Raster** for rich, detailed images with real colour depth — photographs.
@@ -116,7 +151,26 @@ flowchart LR
 ```
 Raster keeps the picture, vector keeps the instructions — that one difference explains every other row of the table.
 
-*Source (GfG): vector-vs-raster-graphics, raster-graphics, introduction-to-computer-graphics — https://www.geeksforgeeks.org/computer-graphics/vector-vs-raster-graphics/*
+### Common exam traps & quick MCQ facts
+- Raster = pixels = resolution dependent. Vector = paths = resolution independent.
+- Pixel = *picture element*, the smallest addressable element of a picture.
+- Bitmap uses 1 bit per pixel; a pixmap uses more bits per pixel.
+- Enlarging a raster image causes **pixelation / blur**; enlarging a vector image does not.
+- Photographs are raster; logos are vector.
+- Raster extensions: BMP, TIF, GIF, JPG, PNG. Vector extensions: SVG, EPS, PDF, AI, DXF.
+- Vector -> raster conversion is easy (rasterising); raster -> vector is only approximate (tracing/vectorisation).
+- 640 x 480 = 307,200 pixels; 3072 x 2048 = 6,291,456 pixels.
+- 24 bpp = 16.7 million colours (true colour); 8 bpp = 256; 1 bpp = 2.
+- Printers, monitors and scanners are raster devices.
+- Raster images are stored in row-major order (left to right, top to bottom).
+- Common print resolution: 300 DPI or higher.
+
+### How to answer the previous questions
+- **"Vector and raster graphics — definition and difference" (Passport office 2024; BPSC 2021):** (1) Define raster as a pixel grid and vector as mathematical paths. (2) Draw the 8-10 row comparison table above. (3) Close with the one-line rule and examples (photo vs logo).
+- **"Differentiate ... What are the applications of computer graphics?" (BPSC 2021):** give the difference table first, then list the 6-7 application areas (engineering/CAD, computer art, presentation graphics, entertainment, education and training, visualization, interactive graphics), one line each.
+- **"Raster image kakey bole?" (BPSC Women Affairs 2021):** short answer — an image made of a rectangular grid of tiny dots called pixels, each with its own colour value; also called bitmap; examples BMP, JPG, GIF, PNG; loses quality when enlarged. Add the 640 x 480 = 307,200 example and the pixel definition for marks.
+
+*Source (GfG): vector-vs-raster-graphics, raster-graphics, introduction-to-computer-graphics, what-is-a-resolution, what-do-you-mean-by-digital-image — https://www.geeksforgeeks.org/computer-graphics/vector-vs-raster-graphics/ , https://www.geeksforgeeks.org/computer-graphics/what-is-a-resolution/ , https://www.geeksforgeeks.org/computer-vision/what-do-you-mean-by-digital-image/*
 
 **Previous Written questions:**
 - **(ক) Vector এবং Raster graphics- এর সংজ্ঞাসহ পার্থক্য লিখুন।** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
@@ -214,7 +268,109 @@ Every model describes the same colour; the model is chosen by the *device* that 
 - K in CMYK stands for **Key**, the black plate.
 - A design that looks bright on an RGB monitor prints duller, because the CMYK ink range is smaller than the RGB screen range *(not from GfG)*.
 
-*Source (GfG): difference-between-rgb-cmyk-hsv-and-yiq-color-models, computer-graphics-the-rgb-color-model, python-cmy-and-cmyk-color-models, jpeg-full-form — https://www.geeksforgeeks.org/computer-graphics/difference-between-rgb-cmyk-hsv-and-yiq-color-models/*
+### Why do we need more than one colour model?
+- A **monitor** makes colour by sending out light (red, green, blue lamps). Mix more light = brighter. That is **additive**.
+- A **printer** cannot make light. It puts ink on white paper, and ink *absorbs* some light. Add more ink = darker. That is **subtractive**.
+- A **human** thinks "this is a deep red, a bit pale" — not "R = 200, G = 30, B = 40". That is why **HSV** exists.
+- A **TV or a compressor** wants brightness apart from colour. That is why **YIQ / YCbCr** exist.
+- Colour model = coordinate system; colour space = the model plus a specific range of colours it can show (for example sRGB).
+
+### More about RGB
+- Each channel has 8 bits, so 256 levels (0-255). Three channels = 24 bits = 256 x 256 x 256 = **16,777,216 colours** (16.7 million, "true colour").
+- Greys have R = G = B, for example (128,128,128). They lie on the gray axis of the cube.
+- The 8 corners of the colour cube: black (0,0,0), red (1,0,0), green (0,1,0), blue (0,0,1), yellow (1,1,0), cyan (0,1,1), magenta (1,0,1), white (1,1,1).
+- Image size of an RGB image: 3 bytes per pixel (one per channel). A 100 x 100 RGB image = 30,000 bytes.
+
+### RGB to CMY — worked examples
+Normalise first (divide by 255).
+
+**Example A.** RGB (255, 0, 0) pure red -> R=1, G=0, B=0 -> C = 0, M = 1, Y = 1. Red ink = magenta + yellow. Check: magenta absorbs green, yellow absorbs blue, so only red is reflected. 
+
+**Example B.** RGB (0, 169, 86) -> R=0, G=0.663, B=0.337 -> C = 1.0, M = 0.337, Y = 0.663 (the GfG example).
+
+**Example C.** RGB (255, 255, 255) white -> CMY = (0,0,0) = no ink = bare white paper. RGB (0,0,0) black -> CMY = (1,1,1).
+
+**Example D (reverse).** CMY (0.2, 0.5, 0.9) -> R = 0.8, G = 0.5, B = 0.1 -> RGB = (204, 128, 26) after multiplying by 255.
+
+### HSV — conversion from RGB (GfG algorithm)
+1. Divide R, G, B by 255.
+2. `cmax` = largest, `cmin` = smallest, `diff = cmax - cmin`.
+3. **Hue:**
+   - if diff = 0 -> H = 0
+   - if cmax = R -> H = (60 x ((G - B) / diff) + 360) mod 360
+   - if cmax = G -> H = (60 x ((B - R) / diff) + 120) mod 360
+   - if cmax = B -> H = (60 x ((R - G) / diff) + 240) mod 360
+4. **Saturation:** S = 0 if cmax = 0, else S = (diff / cmax) x 100.
+5. **Value:** V = cmax x 100.
+
+**Worked example (GfG).** RGB (129, 88, 47):
+- Normalise: R = 0.506, G = 0.345, B = 0.184.
+- cmax = 0.506 (red), cmin = 0.184, diff = 0.322.
+- H = 60 x ((0.345 - 0.184) / 0.322) = 60 x 0.5 = **30 degrees** (orange-brown).
+- S = 0.322 / 0.506 x 100 = **63.57 %**.
+- V = 0.506 x 100 = **50.59 %**.
+- Answer: HSV = (30, 63.57, 50.59).
+
+**More GfG results:** RGB (45, 215, 0) -> HSV (107.44, 100, 84.31); RGB (31, 52, 29) -> HSV (114.78, 44.23, 20.39).
+
+**Quick check by hand.** Pure red (255,0,0): cmax = R, diff = 1, H = 60 x (0 - 0)/1 = 0, S = 100 %, V = 100 %. Pure green (0,255,0): H = 60 x 0 + 120 = 120. Pure blue: H = 240. Grey: diff = 0 so H = 0, S = 0.
+
+**Why HSV is liked for processing:** changing only V changes brightness without disturbing hue; segmenting a coloured object (a red ball) is easy by picking a hue range, even if the lighting changes. Also, HSV is called **HSB** (brightness) in some tools.
+
+### YIQ / YUV / YCbCr in a little more detail
+- **Y** is a weighted sum of R, G, B: Y = 0.299 R + 0.587 G + 0.114 B. Green gets the biggest weight because the eye is most sensitive to green *(weights not from GfG; standard values)*.
+- **I and Q** (or **Cb and Cr**) are colour-difference signals (blue minus Y, red minus Y style). They carry only colour.
+- **YIQ** was used in the **NTSC** television system (Americas, Japan). **YUV / YCbCr** are the digital cousins used in PAL, JPEG, MPEG, video *(not from GfG)*.
+- Broadcast saving: the colour part can use less bandwidth (chroma sub-sampling, for example 4:2:0) because the eye is less sensitive to colour detail.
+- A grayscale image is just the Y channel.
+
+### RGB to grayscale
+- Simple average: Gray = (R + G + B) / 3.
+- Weighted (luminance) version: Gray = 0.299 R + 0.587 G + 0.114 B *(not from GfG)*.
+- Example: pixel (100, 150, 200). Average = 150. Weighted = 29.9 + 88.05 + 22.8 = 140.75 ~ 141.
+
+### Additive vs subtractive — full comparison
+| Point | RGB (additive) | CMY / CMYK (subtractive) |
+|---|---|---|
+| Starts from | Black (no light) | White (blank paper) |
+| Adding more | Gets brighter | Gets darker |
+| Primaries | Red, Green, Blue | Cyan, Magenta, Yellow |
+| All at maximum | White | Black (muddy, so K is added) |
+| Devices | Monitor, TV, camera, projector | Printer, copier |
+| Relation | CMY = 1 - RGB | RGB = 1 - CMY |
+| Light behaviour | Emits light | Absorbs/reflects light |
+
+Secondary colours of light (cyan, magenta, yellow) are the **primary colours of pigment**, and vice-versa.
+
+### Colour models — big comparison
+| Model | Components | Range | Type | Typical device or task |
+|---|---|---|---|---|
+| RGB | R, G, B | 0-255 each (or 0-1) | Additive | Display, camera, OpenCV |
+| CMY | C, M, Y | 0-1 | Subtractive | Colour printing theory |
+| CMYK | C, M, Y, K | 0-1 | Subtractive | Four-colour printing |
+| HSV / HSB | H (0-360 deg), S (0-1 or %), V (0-100 %) | mixed | Perceptual | Colour pickers, segmentation, histogram equalisation |
+| YIQ | Y, I, Q | luminance + 2 chroma | Broadcast | NTSC television |
+| YCbCr | Y, Cb, Cr | luminance + 2 chroma | Digital video | JPEG, MPEG |
+| Gray | one value | 0-255 | Single channel | Black-and-white images |
+
+### Common exam traps & quick MCQ facts
+- RGB = additive; CMY(K) = subtractive; do not swap.
+- K = Key (black plate). It is *not* "kilo" and not "blue".
+- 24-bit colour = 16,777,216 colours.
+- CMY = 1 - RGB (on 0-1 scale). Cyan = 1 - R, Magenta = 1 - G, Yellow = 1 - B.
+- R + G = yellow; G + B = cyan; R + B = magenta; R + G + B = white (light).
+- Cyan + Magenta + Yellow (ink) in theory = black, in practice muddy dark brown.
+- Hue is an angle 0-360 deg: red 0, green 120, blue 240.
+- Saturation 0 = grey; value 0 = black.
+- YIQ is used in TV broadcast; Y = luminance, so black-and-white TV sets show only Y.
+- Printers / copiers use the CMY model (the exact answer to "use of CMY model").
+- JPEG converts RGB into YCbCr before compressing.
+- HSV is also called HSB.
+
+### How to answer the previous questions
+- **"Name the different colour models. What is the use of the CMY colour model?" (Passport office 2024):** Part 1 - list RGB, CMY/CMYK, HSV (HSB), YIQ (and YUV/YCbCr, HSI, Gray); give one line each (type + use) from the big comparison table. Part 2 - CMY is a subtractive model used in colour printers and copiers; ink is put on white paper and each ink absorbs one primary (cyan absorbs red, magenta absorbs green, yellow absorbs blue); CMY = 1 - RGB; a black ink K is added (CMYK) for real black and cheaper printing. Add the worked example (255,0,0) -> (0,1,1) if marks allow.
+
+*Source (GfG): difference-between-rgb-cmyk-hsv-and-yiq-color-models, computer-graphics-the-rgb-color-model, python-cmy-and-cmyk-color-models, jpeg-full-form, program-change-rgb-color-model-hsv-color-model — https://www.geeksforgeeks.org/computer-graphics/difference-between-rgb-cmyk-hsv-and-yiq-color-models/ , https://www.geeksforgeeks.org/dsa/program-change-rgb-color-model-hsv-color-model/*
 
 **Previous Written questions:**
 - **(ক) বিভিন্ন Color model-এর নাম লিখুন। CMY color model-এর ব্যবহার কী?** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
@@ -337,7 +493,121 @@ A third choice, `H(u,v) = 1 - e^(-D(u,v)^2 / 2D0^2)`, has **no ringing at all** 
 - Because `H = 0` at the centre, a pure high-pass output loses average brightness and looks dark. A **high-frequency emphasis** filter, `H'(u,v) = a + b·H(u,v)`, adds some low frequency back *(not from GfG)*.
 - Uses: sharpening and edge enhancement, removing slow illumination change, medical and satellite image enhancement.
 
-*Source (GfG): matlab-butterworth-highpass-filter-in-image-processing, frequency-domain-filters-and-its-types, matlab-ideal-highpass-filter-in-image-processing, fast-fourier-transform-in-image-processing — https://www.geeksforgeeks.org/computer-graphics/matlab-butterworth-highpass-filter-in-image-processing/*
+### Why work in the frequency domain at all?
+- Filtering in the spatial domain = **convolution** (slide a mask over the image). It is slow for big masks.
+- In the frequency domain, convolution becomes a simple **point-by-point multiplication** `G = H . F`. With the FFT this is fast, and it is easy to *see* and *design* which frequencies you keep.
+- Spatial-domain and frequency-domain filtering give the same result for the same filter (convolution theorem); the frequency view is just a different way to design it.
+
+### Low pass filters — the matching trio (smoothing)
+The high-pass formulas above all come from these by `H_HP = 1 - H_LP`. Formulas below are the standard textbook ones (not from GfG).
+
+| Filter | Transfer function H(u,v) | Transition | Ringing? |
+|---|---|---|---|
+| **Ideal LPF (ILPF)** | 1 if D(u,v) <= D0, else 0 | Brick wall | Yes, strong (and blur) |
+| **Butterworth LPF (BLPF)** | 1 / (1 + [D(u,v)/D0]^(2n)) | Smooth, set by n | Small for n = 1-2, grows with n |
+| **Gaussian LPF (GLPF)** | e^( -D(u,v)^2 / (2 D0^2) ) | Very smooth | None |
+
+Matching **high-pass** versions: IHPF (0 inside D0, 1 outside); BHPF (the formula above); GHPF `1 - e^(-D^2 / 2 D0^2)`.
+
+```
+   Ideal              Butterworth           Gaussian
+   H                  H                     H
+ 1 |-----+            1 |----.               1 |---.
+   |     |              |     '.               |    '.
+   |     +-----         |       '--            |      '---
+   +-----D0---- D       +------D0---- D        +-----D0---- D
+   brick wall           smooth, order n        bell shape, no ringing
+```
+
+### Why ringing happens (very simple)
+- A sharp cut in frequency = a "sinc" shaped wave in space (many ripples).
+- Convolving the image with those ripples puts ripples ("ghost lines") next to every edge.
+- A smooth cut-off gives a smooth spatial mask with almost no ripples.
+- Ideal low pass gives a strong **blur** as well as ringing.
+
+### Worked example 1 — BHPF values (n = 2, D0 = 10)
+Use `H = 1 / (1 + (D0 / D)^(2n))`, here exponent 2n = 4.
+
+| D(u,v) | D0/D | (D0/D)^4 | H |
+|---|---|---|---|
+| 5 | 2 | 16 | 1/17 = 0.059 (almost blocked) |
+| 10 | 1 | 1 | 1/2 = **0.5** (half power at D0) |
+| 20 | 0.5 | 0.0625 | 1/1.0625 = 0.941 (almost passed) |
+| 40 | 0.25 | 0.0039 | 0.996 |
+
+At D = 0 the formula would divide by zero; by definition H(0,0) = 0, so the **DC term (average brightness) is removed**.
+
+### Worked example 2 — effect of the order n (D0 = 10, D = 5)
+- n = 1: H = 1 / (1 + 2^2) = 1/5 = 0.2
+- n = 2: H = 1/17 = 0.059
+- n = 5: H = 1 / (1 + 2^10) = 1/1025 = 0.001
+
+Higher n pushes H closer to 0 below D0 and closer to 1 above D0 — the curve gets steeper and moves toward the ideal filter (and ringing returns).
+
+### Worked example 3 — distance and ideal high pass
+Point (u, v) = (3, 4): D = sqrt(9 + 16) = 5. If D0 = 4 then IHPF gives H = 1 (5 > 4, passed). If D0 = 6 then H = 0 (blocked).
+
+### Worked example 4 — what you see in a real picture
+A photo has a smooth sky (low frequency) and the outline of a building (high frequency). After a high-pass filter the sky becomes nearly black and only a line-drawing of the building edges remains. After a low-pass filter the building edges are blurred and the sky stays.
+
+### MATLAB code (GfG) with line-by-line meaning
+```matlab
+input_image = imread('img.jpg');       % read the image
+[M, N] = size(input_image);            % rows M, columns N
+FT_img = fft2(double(input_image));    % 2-D Fourier transform
+n = 2;  D0 = 10;                       % order and cut-off
+u = 0:(M-1);  v = 0:(N-1);             % frequency coordinates
+idx = find(u > M/2);  u(idx) = u(idx) - M;   % centre the u axis
+idy = find(v > N/2);  v(idy) = v(idy) - N;   % centre the v axis
+[V, U] = meshgrid(v, u);               % make a 2-D grid
+D = sqrt(U.^2 + V.^2);                 % distance from origin
+H = 1./(1 + (D0./D).^(2*n));           % BHPF mask
+G = H.*FT_img;                         % point-by-point multiply
+output_image = real(ifft2(double(G))); % back to spatial domain
+imshow(output_image, []);              % show the sharpened result
+```
+GfG notes that the BHPF result is "much smoother than IHPF", with fewer boundary artifacts. A larger D0 removes more low frequency, so the picture shows only the finest details.
+
+### Choosing D0 and n
+- **Small D0** in a high-pass filter = only the very lowest frequencies are removed; image stays similar, mild sharpening.
+- **Large D0** = only the finest detail survives; image looks like an edge map, noise is also kept.
+- **Small n** (1-2) = gentle, little ringing. **Large n** = steep, ringing returns.
+
+### Filters compared (ideal vs Butterworth vs Gaussian)
+| Point | Ideal | Butterworth | Gaussian |
+|---|---|---|---|
+| Cut-off | Sharp | Smooth, adjustable by n | Smoothest |
+| Ringing | Strong | Moderate (depends on n) | None |
+| Parameters | D0 | D0, n | D0 (sigma) |
+| Computation | Simplest | Medium | Medium |
+| Special case | Butterworth with n -> infinity = ideal | | |
+| Use | Teaching only | General practical choice | When no ringing is allowed |
+
+### Low pass vs high pass vs band pass — applications
+| Type | Output looks | Use |
+|---|---|---|
+| Low pass | Blurred, smooth | Noise removal, pre-processing before thresholding, smoothing |
+| High pass | Edges and fine detail, dark background | Sharpening, edge detection, finding texture |
+| Band pass | Medium detail only | Edge enhancement while reducing noise (GfG) |
+| Band reject / notch (not from GfG) | Missing a band | Remove periodic noise, for example scan lines |
+
+### Common exam traps & quick MCQ facts
+- Filtering equation: G(u,v) = H(u,v) . F(u,v) (point-wise product).
+- High pass = 1 - low pass.
+- LPF = smoothing; HPF = sharpening; band pass = edge enhancement with less noise.
+- Butterworth high-pass: H = 1 / (1 + [D0/D]^(2n)).
+- At D = D0, Butterworth H = 0.5.
+- D(u,v) = sqrt(u^2 + v^2) is the distance from the origin.
+- Ideal filters cause **ringing**; Butterworth reduces it; Gaussian has none.
+- High n = steeper (closer to ideal); low n = smoother.
+- A high-pass output has no DC term, so it looks dark.
+- Frequency-domain steps: FFT -> multiply by mask -> inverse FFT.
+- Low frequency = smooth areas; high frequency = edges and noise.
+
+### How to answer the previous questions
+- **"How does the Butterworth high pass filter work?" (BPSC ICT 2022):** 1) State the idea: remove low frequencies, keep high ones, to sharpen. 2) Write the transfer function with D0 and n explained. 3) Give the three behaviour points (H = 0 at centre, 0.5 at D0, near 1 far away) and sketch the curve. 4) Say why it is better than ideal (smooth transition, no strong ringing). 5) List the 8 steps (read, size, FFT, choose n and D0, make mask, multiply, inverse FFT, display) and optionally draw the flow chart. 6) Mention uses (sharpening, edge enhancement, medical/satellite images). If marks allow, add worked example 1.
+
+*Source (GfG): matlab-butterworth-highpass-filter-in-image-processing, frequency-domain-filters-and-its-types, matlab-ideal-highpass-filter-in-image-processing, fast-fourier-transform-in-image-processing — https://www.geeksforgeeks.org/computer-graphics/matlab-butterworth-highpass-filter-in-image-processing/ , https://www.geeksforgeeks.org/computer-graphics/frequency-domain-filters-and-its-types/ (ideal/Gaussian low-pass formulas and the ringing explanation are standard textbook facts, not from GfG)*
 
 **Previous Written questions:**
 - **How does Butterworth High pass Filter works?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 674 (ET: N/A)]*
@@ -468,7 +738,112 @@ Each step exists to serve one objective: smoothing serves detection, suppression
 ### Applications
 Image segmentation, medical imaging (X-ray, CT, MRI), self-driving cars and robots (lane detection, obstacle detection), surveillance and motion tracking, and industrial defect inspection.
 
-*Source (GfG): comprehensive-guide-to-edge-detection-algorithms, sobel-edge-detection-vs-canny-edge-detection-in-computer-vision, image-processing-algorithms-in-computer-vision — https://www.geeksforgeeks.org/computer-vision/comprehensive-guide-to-edge-detection-algorithms/*
+### What an edge looks like in numbers
+- Along one row of pixels crossing a boundary: `10 10 10 10 200 200 200`. The jump 10 -> 200 is a **step edge**.
+- **First derivative** (difference between neighbours): `0 0 0 190 0 0` — a **peak** at the edge. Gradient methods (Sobel, Prewitt, Roberts) look for this peak.
+- **Second derivative**: positive then negative, so it crosses **zero** exactly at the edge. Laplacian / LoG methods look for this **zero crossing**.
+- Real edges are never perfectly sharp; they are ramps. That is why smoothing and thresholds are needed.
+
+```
+   intensity   ____          first derivative      second derivative
+              |    |___            ^                  +   .
+      ramp -> |    /                |   /\             \ / \
+   ___________|___/___              |__/  \__           ---X---  (zero crossing)
+                                                          / \  -
+```
+
+### Worked example 1 — Sobel on a vertical edge
+3 x 3 patch (left side dark, right side bright):
+```
+   10  10  50
+   10  10  50
+   10  10  50
+```
+- Gx = (-1 x 10 + 0 x 10 + 1 x 50) + (-2 x 10 + 0 + 2 x 50) + (-1 x 10 + 0 + 1 x 50) = 40 + 80 + 40 = **160**
+- Gy = top row weights (-1,-2,-1): -(10 + 20 + 50) = -80; bottom row weights (1,2,1): +(10 + 20 + 50) = +80; total = **0**
+- G = sqrt(160^2 + 0^2) = **160**; direction theta = arctan(0/160) = 0 degrees (gradient points left-to-right, so the edge itself is vertical).
+
+### Worked example 2 — Sobel on a diagonal ramp
+```
+   10  20  30
+   40  50  60
+   70  80  90
+```
+- Gx = (-10 + 30) + (-80 + 120) + (-70 + 90) = 20 + 40 + 20 = **80**
+- Gy = (-10 - 40 - 30) + (70 + 160 + 90) = -80 + 320 = **240**
+- G = sqrt(80^2 + 240^2) = sqrt(64,000) = **253**
+- theta = arctan(240/80) = arctan(3) = **71.6 degrees**.
+
+### Worked example 3 — Prewitt on example 1
+Prewitt Gx = (-10 + 50) x 3 rows = **120** (no extra weight on the middle row), Gy = 0, so G = 120. Same direction as Sobel, smaller number — Sobel gives a stronger response because of the 2-weight.
+
+### Worked example 4 — Canny double threshold + hysteresis
+Take T_low = 30 and T_high = 80, and five edge pixels after non-maximum suppression, in a connected line A-B-C-D plus an isolated pixel E:
+
+| Pixel | Gradient | Class | Kept? |
+|---|---|---|---|
+| A | 95 | strong (>= 80) | yes |
+| B | 50 | weak (30-79) | yes — touches strong A |
+| C | 45 | weak | yes — touches kept B |
+| D | 10 | below T_low | no — discarded |
+| E | 60 | weak | **no** — isolated, not linked to any strong pixel |
+
+This is why hysteresis keeps edge lines continuous but removes lonely noise pixels.
+
+### Non-maximum suppression — how the angle is used
+- The gradient direction is rounded to 0, 45, 90 or 135 degrees (GfG's code uses ranges 0-22.5 / 157.5-180, 22.5-67.5, 67.5-112.5, 112.5-157.5).
+- Each pixel's magnitude is compared with its two neighbours **along that direction**. If a neighbour is bigger, this pixel is set to 0.
+- Result: a thick band of high gradient becomes a **one-pixel-wide** line.
+
+### Canny in Python (GfG code idea, explained)
+```python
+img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)     # 1. grayscale
+img = cv2.GaussianBlur(img, (5, 5), 1.4)         # 2. smoothing: 5x5 kernel, sigma 1.4
+gx = cv2.Sobel(np.float32(img), cv2.CV_64F, 1, 0, 3)   # 3. horizontal gradient
+gy = cv2.Sobel(np.float32(img), cv2.CV_64F, 0, 1, 3)   #    vertical gradient
+mag, ang = cv2.cartToPolar(gx, gy, angleInDegrees=True) # 4. magnitude and angle
+# 5. non-maximum suppression: compare mag with 'before' and 'after'
+#    neighbours along ang; keep only if it is the largest
+# 6. thresholds: weak_th = 0.1 * max(mag), strong_th = 0.5 * max(mag)
+#    strong pixel -> 255, weak pixel -> 75, others -> 0
+```
+Or in one line with the library: `edges = cv2.Canny(blurred, 50, 150)` — the two numbers are T_low and T_high. Gradients below 50 are not edges, above 150 are strong edges, between them are weak and kept only when connected to a strong one.
+
+### Sobel with OpenCV (one-liners, explanation)
+`cv2.Sobel(img, cv2.CV_64F, 1, 0)` = x-derivative (finds **vertical** edges); `cv2.Sobel(img, cv2.CV_64F, 0, 1)` = y-derivative (finds **horizontal** edges). Take the magnitude to combine both.
+
+### First-derivative vs second-derivative methods
+| Point | Gradient (Sobel, Prewitt, Roberts) | Laplacian / LoG |
+|---|---|---|
+| Looks for | Maximum of the first derivative | Zero crossing of the second derivative |
+| Gives direction? | Yes (theta = arctan(Gy/Gx)) | No (isotropic) |
+| Noise | Sensitive | Very sensitive (Laplacian alone), reduced with Gaussian (LoG) |
+| Edge thickness | Thick | Thin, closed contours |
+
+### Roberts vs Prewitt vs Sobel — which to pick
+- **Roberts**: tiny 2 x 2, fastest, best 45-degree response, worst noise behaviour.
+- **Prewitt**: 3 x 3, equal weights, good for horizontal/vertical edges.
+- **Sobel**: 3 x 3 with weight 2 at the centre = a little built-in smoothing, so more noise-tolerant than Prewitt.
+- All three output *thick* edges and need a threshold. **Canny** fixes that.
+
+### Common exam traps & quick MCQ facts
+- Edge detection finds **intensity discontinuities**; it is a pre-processing step for segmentation and object detection.
+- Types of edge: step, line (ridge), junction.
+- Sobel masks have the weights 1-2-1; Prewitt has 1-1-1; Roberts is 2 x 2.
+- Gradient magnitude G = sqrt(Gx^2 + Gy^2); direction = arctan(Gy/Gx).
+- Canny steps: Gaussian smoothing, gradient, non-maximum suppression, double threshold, hysteresis (5 steps).
+- Canny uses **two** thresholds (T_low, T_high); Sobel uses one.
+- Canny gives thin (1-pixel) edges; Sobel gives thick edges.
+- LoG = Gaussian smoothing + Laplacian; it detects **zero crossings**.
+- The Canny algorithm was designed to be optimal: good detection, good localization, single response.
+- Typical Canny Gaussian: 5 x 5 kernel, sigma = 1.4.
+- Roberts operator is the most noise-sensitive.
+- Edge detection applications: lane detection, medical (X-ray/CT/MRI), surveillance, industrial inspection.
+
+### How to answer the previous questions
+- **"What are the basic objectives of the Canny edge detection method?" (BPSC ICT 2022):** write the three objectives — (1) **good detection**: find all real edges with minimum false edges (low error rate, noise robust), (2) **good localization**: the detected edge should be as close as possible to the true edge, (3) **single (minimal) response**: each edge marked only once, one pixel thin. Then show briefly how the five steps deliver them: Gaussian smoothing -> detection; non-maximum suppression -> localization and thin edges; double thresholding and hysteresis -> fewer false edges and connected lines. Add the flow chart and 2-3 lines of pros and cons. (The "three objectives" wording is the classic textbook one; GfG states the same goals as accuracy, localization and noise robustness.)
+
+*Source (GfG): comprehensive-guide-to-edge-detection-algorithms, sobel-edge-detection-vs-canny-edge-detection-in-computer-vision, image-processing-algorithms-in-computer-vision, implement-canny-edge-detector-in-python-using-opencv — https://www.geeksforgeeks.org/computer-vision/comprehensive-guide-to-edge-detection-algorithms/ , https://www.geeksforgeeks.org/machine-learning/implement-canny-edge-detector-in-python-using-opencv/*
 
 **Previous Written questions:**
 - **What are the basic objectives of canny edge detection method?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 674 (ET: N/A)]*
@@ -574,7 +949,123 @@ Opening and closing are just erosion and dilation run one after the other, which
 **Advantages:** computationally cheap and mathematically simple; removes unwanted objects while keeping important structures; gives cleaner boundaries for segmentation; kernel shape and size can be tuned; works on binary and grayscale.
 **Limitations:** the output depends heavily on kernel choice; a large kernel removes fine features along with noise; only spatial shape is used, not texture or colour; too many operations distort the original geometry; different images need different kernel settings.
 
-*Source (GfG): different-morphological-operations-in-image-processing, difference-between-opening-and-closing-in-digital-image-processing, image-processing-techniques-types-applications — https://www.geeksforgeeks.org/computer-vision/different-morphological-operations-in-image-processing/*
+### Set-theory definitions (the formal answer)
+Let **A** = the image (set of foreground pixels), **B** = the structuring element, and `B_z` = B moved so its origin sits at pixel z. (Standard textbook definitions — the formulas are not on the GfG pages.)
+
+| Operation | Formal definition | In words |
+|---|---|---|
+| Erosion A ⊖ B | { z : B_z is a subset of A } | Points where B **fits completely inside** A |
+| Dilation A ⊕ B | { z : (reflection of B)_z overlaps A } | Points where B **touches** A at least once |
+| Opening A ∘ B | (A ⊖ B) ⊕ B | Erode, then dilate |
+| Closing A • B | (A ⊕ B) ⊖ B | Dilate, then erode |
+
+Real-life analogies: **erosion** = sand slowly washing away the edge of an island; **dilation** = a drop of ink spreading on paper; **opening** = sweeping away small dust but leaving big furniture; **closing** = plugging small cracks in a wall.
+
+### Worked example 1 — 1-D erosion and dilation
+Structuring element = three 1s in a row (`1 1 1`). Pixels outside the image are taken as 0.
+```
+   Index :     0 1 2 3 4 5 6 7 8 9 10 11 12
+   A     :     0 1 1 1 0 0 1 0 1 1 1  1  0
+   Erosion :   0 0 1 0 0 0 0 0 0 1 1  0  0
+   Dilation :  1 1 1 1 1 1 1 1 1 1 1  1  1
+```
+- Erosion keeps a 1 only if the pixel **and both neighbours** are 1. The block `1 1 1` (index 1-3) shrinks to one pixel; the lone pixel at index 6 vanishes; the block of four (8-11) shrinks to two pixels.
+- Dilation sets a pixel to 1 if **any** of the three is 1. The holes at index 4, 5 and 7 are filled, and the whole line becomes 1.
+
+### Worked example 2 — 1-D opening and closing (same A)
+```
+   A       : 0 1 1 1 0 0 1 0 1 1 1 1 0
+   Opening : 0 1 1 1 0 0 0 0 1 1 1 1 0     (erosion then dilation)
+   Closing : 0 1 1 1 1 1 1 1 1 1 1 1 0     (dilation then erosion)
+```
+- **Opening** removed the single noise pixel at index 6 but **kept** both big blocks at their original size — exactly the "remove small objects, keep large ones" property.
+- **Closing** filled the gaps at index 4, 5 and 7 and joined everything into one long object, while the overall size stays about the same. (The outer ends stay 0 because pixels outside the image are taken as 0.)
+
+### Worked example 3 — 2-D erosion with a 3 x 3 square
+```
+   Image                    After erosion (3x3 SE)
+   0 0 0 0 0 0              0 0 0 0 0 0
+   0 1 1 1 1 0              0 0 0 0 0 0
+   0 1 1 1 1 0     ->       0 0 1 1 0 0
+   0 1 1 1 1 0              0 0 0 0 0 0
+   0 0 0 0 0 0              0 0 0 0 0 0
+```
+Only pixels whose complete 3 x 3 neighbourhood is 1 survive. A 3 x 4 rectangle shrinks by 1 pixel on every side to 1 x 2.
+
+### Worked example 4 — reading the result by size
+- Object width 7 px, SE = 3 x 3: erosion shrinks it to 5 px, dilation grows it back to 7 px (so opening = original, for big smooth shapes).
+- Object width 2 px, SE = 3 x 3: erosion removes it entirely (2 < 3); dilation afterwards cannot bring it back. So **opening removes any object smaller than the SE**. This is the rule to remember.
+
+### Dual relation and properties (quick list)
+- Erosion and dilation are **duals**: eroding the object = dilating the background (and vice-versa) *(not from GfG)*.
+- Erosion is **anti-extensive** (result inside original, if SE contains origin); dilation is **extensive** (result contains original).
+- Opening: **A ∘ B is a subset of A**. Closing: **A is a subset of A • B**.
+- Opening and closing are **idempotent**: applying them twice gives no further change.
+- Dilation and erosion can be used to get the **boundary**: boundary = A - (A ⊖ B) (inner boundary).
+
+### Boundary extraction and gradient
+- **Boundary of A** = A minus (A eroded by B). The erosion shrinks the object, the difference leaves only the outline. Using a 3 x 3 SE gives a 1-pixel-thick boundary.
+- **Morphological gradient** = dilation - erosion = a thick outline (about 2 pixels wide).
+- **Top-hat** extracts small bright objects smaller than the SE; **black-hat** extracts small dark objects (GfG use-cases: highlight fine details and bright objects; enhance dark features on a brighter background).
+
+### OpenCV (Python) code, explained
+```python
+import cv2, numpy as np
+img = cv2.imread("img.png", 0)                       # 0 = read as grayscale
+bin = cv2.threshold(img, 0, 255,
+        cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1]      # make a binary image (Otsu picks the threshold)
+k   = np.ones((3, 3), np.uint8)                      # 3x3 square structuring element
+ero = cv2.erode(bin, k, 1)                           # erosion, 1 iteration
+dil = cv2.dilate(bin, k, 1)                          # dilation, 1 iteration
+opn = cv2.morphologyEx(bin, cv2.MORPH_OPEN,  k)      # opening
+cls = cv2.morphologyEx(bin, cv2.MORPH_CLOSE, k)      # closing
+grd = cv2.morphologyEx(bin, cv2.MORPH_GRADIENT, k)   # gradient = dilation - erosion
+```
+- GfG inverts the binary image first (`cv2.bitwise_not`) when the object is black on white, because OpenCV treats **white as foreground**.
+- OpenCV gives three ready-made shapes: rectangle, cross, ellipse (`cv2.getStructuringElement`).
+- More iterations = stronger effect. A bigger kernel = stronger effect.
+
+### Effect of the structuring element
+| SE | Effect |
+|---|---|
+| Small (3 x 3) | Removes only tiny noise, keeps detail |
+| Large (9 x 9) | Removes bigger objects, but also fine detail and distorts shape |
+| Square | Keeps horizontal / vertical edges sharp, may create square corners |
+| Cross | Gentler, 4-neighbour growth |
+| Ellipse / disk | Most natural, keeps round shapes round |
+| Line (horizontal) | Removes everything thinner than the line in that direction (used for finding text lines) |
+
+### Which operation fixes which problem?
+| Problem in the binary image | Use |
+|---|---|
+| White specks (salt noise) outside objects | Opening (or erosion) |
+| Black holes / pinholes inside objects | Closing (or dilation) |
+| Two objects joined by a thin bridge | Opening (or erosion) |
+| One object broken by a small gap | Closing (or dilation) |
+| Need only the outline | Gradient or boundary extraction |
+| Bright small details on dark background | White top-hat |
+| Dark small details on bright background | Black top-hat |
+
+### Common exam traps & quick MCQ facts
+- Erosion = **minimum** / "all pixels match"; Dilation = **maximum** / "any pixel matches".
+- Erosion shrinks the object; dilation grows it.
+- Opening = erosion then dilation; closing = dilation then erosion. **Order matters.**
+- Opening removes small objects/noise; closing fills small holes/gaps.
+- Both use the **same** structuring element.
+- Opening and closing are idempotent.
+- Morphological gradient = dilation - erosion; top-hat = original - opening; black-hat = closing - original.
+- Opening: result is a subset of the original; closing: original is a subset of the result.
+- Morphology works mainly on binary images but also on grayscale.
+- Symbols: ⊖ erosion, ⊕ dilation, ∘ opening, • closing.
+- OpenCV treats white as foreground; invert if needed.
+- Erosion = salt-noise remover; closing = pepper-noise remover (pepper = black holes in white objects).
+- Hit-or-miss transform finds an exact pattern.
+- Uses: OCR, fingerprint, medical image clean-up, industrial inspection.
+
+### How to answer the previous questions
+- **"Define: (i) Erosion and Dilation; (ii) Opening and Closing" (BPSC ICT 2022):** Write four short definitions, each with: rule, effect, purpose, symbol, formula. (i) Erosion: slide the SE; output = 1 only when **all** pixels under the SE are foreground; shrinks objects, removes noise and thin lines. Dilation: output = 1 when **any** pixel under the SE is foreground; grows objects, bridges gaps, fills holes. (ii) Opening: erosion then dilation; removes small objects/noise, keeps big shapes and sizes; result is subset of the original. Closing: dilation then erosion; fills small holes and gaps; original is subset of result. Then draw the small 1-D example (worked example 1-2) and the opening-vs-closing table; finish with applications (OCR, medical, fingerprint). Using a 3-4 line diagram usually earns the full marks.
+
+*Source (GfG): different-morphological-operations-in-image-processing, difference-between-opening-and-closing-in-digital-image-processing, image-processing-techniques-types-applications, python-opencv-morphological-operations — https://www.geeksforgeeks.org/computer-vision/different-morphological-operations-in-image-processing/ , https://www.geeksforgeeks.org/python/python-opencv-morphological-operations/ (set-theory definitions, duality and the numeric examples are standard textbook facts/own working, not from GfG)*
 
 **Previous Written questions:**
 - **Define: (i) Erosion and Dilation; (ii) Opening and Closing.** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 674 (ET: N/A)]*

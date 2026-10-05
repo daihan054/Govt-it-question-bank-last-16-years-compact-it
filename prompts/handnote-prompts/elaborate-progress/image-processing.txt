@@ -1,1 +1,6 @@
 # image-processing — 17 topics. One line per finished topic: done <topic#> <heading>
+done 1 Raster & Vector Graphics (Image Representation)
+done 2 Colour Models (RGB, CMY/CMYK, HSV, YIQ)
+done 3 Frequency Domain Filtering (Ideal, Butterworth, Gaussian) | NOTE: GfG ideal/Gaussian low-pass pages not fetched; those formulas marked not from GfG
+done 4 Edge Detection (Canny, Sobel, Prewitt, LoG)
+done 5 Morphological Image Processing (Erosion, Dilation, Opening, Closing)
