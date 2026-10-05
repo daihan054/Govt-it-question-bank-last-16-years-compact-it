@@ -845,24 +845,57 @@ flowchart TD
 - **Generation**: power plants (thermal, hydro, nuclear, etc.) produce electricity, typically at 11–35 kV.
 - **Transmission**: step-up transformers raise voltage to very high levels (230 kV and above) for long-distance travel — high voltage means **lower current for the same power**, which cuts I²R transmission loss.
 - **Distribution**: step-down substations reduce voltage in stages until it reaches safe levels for consumers (400 V three-phase / 230 V single-phase typical).
+- Real-life picture: like a water system - big river (generation), big pipeline (transmission), small street pipes (distribution), taps in the house (consumers).
 
 ```mermaid
 flowchart LR
-    A[Power Plant: Generation 11-35kV] -->|Step-Up Transformer| B[Transmission Lines 230kV+]
-    B -->|Step-Down Transformer| C[Substation]
-    C -->|Distribution Feeders| D[Consumers 230/400V]
+    A["Power Plant: Generation 11-35kV"] -->|"Step-Up Transformer"| B["Transmission Lines 230kV+"]
+    B -->|"Step-Down Transformer"| C["Substation"]
+    C -->|"Distribution Feeders"| D["Consumers 230/400V"]
 ```
 
 ### Why high voltage for transmission?
 - Power P = V × I. For the same P, a higher V means a smaller I, and I²R loss shrinks fast since it depends on the **square** of current. This is the main reason transmission uses very high voltages.
+- Line loss for three-phase: P_loss = 3I²R. Worked example: 100 MW sent at 100 kV (unity pf, single-phase picture) needs I = 1000 A; at 200 kV I = 500 A, so loss falls to **1/4**. Doubling the voltage cuts the loss to one quarter.
+- Also, higher voltage → thinner (cheaper) conductors for the same power and less voltage drop.
+- Why **AC** wins in power systems: voltage is easily stepped up/down by transformers. (High-Voltage DC is used only for very long lines or undersea cables.) Common voltages in Bangladesh grid: 400 kV, 230 kV, 132 kV transmission; 33 kV and 11 kV primary distribution; 400/230 V secondary (not from GfG).
+- The condition for efficient electricity transmission = **high voltage, low current**.
+
+### Power generation - how the plants work
+| Plant | Energy chain | Notes |
+|---|---|---|
+| **Thermal (steam)** | fuel (coal/gas/oil) heat → boiler steam → **steam turbine** (mechanical) → generator | heat is converted into mechanical energy by the turbine; Rankine cycle |
+| **Gas turbine** | gas burns in combustor → hot gas spins turbine → generator | quick start, Brayton cycle |
+| **Combined cycle** | gas turbine + heat recovery steam generator (HRSG) + steam turbine | uses waste heat of gas turbine; ~10% higher efficiency than simple thermal; **a gas turbine is needed to convert a steam cycle into a combined cycle** |
+| **Hydro** | water potential → kinetic → turbine → generator | dam, penstock, turbine; pumped storage stores energy |
+| **Nuclear** | fission heat → steam → turbine → generator | high capital cost, low fuel cost, no air pollution, **base-load plant** |
+| **Diesel** | diesel engine → alternator | small (up to ~50 MW), emergency backup, quick start, costly fuel |
+| **Solar / wind** | PV or turbine | variable, renewable |
+
+- Energy transformation in hydro: potential energy (height) → kinetic (falling water) → mechanical (turbine) → electrical (generator).
+- **Nuclear power plant** is invariably used as a **base-load plant** (runs continuously at constant output; high capital, low running cost, slow to change load). Peak load is met by hydro/gas/diesel.
+- A **power unit of a nuclear plant** is designed for about **50 years** life per the exam key (modern designs claim 60 years - verify); the nuclear plant's output transmission voltage in the exam key is **400 kV**. (Bangladesh's Rooppur NPP: 2 × 1200 MW VVER-1200 units, as of 2026 - verify; not from GfG.)
+- Hydro: advantages - no pollution, renewable, flood control/irrigation; disadvantages - high cost, depends on rainfall, submerges land. Diesel: low maintenance, small area, fast start; high fuel cost, short life, limited capacity.
+
+### Transmission line parameters
+- A line has four parameters: **series resistance R** and **series inductance L**; **shunt capacitance C** and **shunt conductance G (leakage)**.
+- **Impedance and capacitance of a line depend upon the geometry/size of conductors**: conductor radius, spacing between conductors, height above ground and length (not on the load).
+- Classification by length: **short line** (< ~80 km; only R, L), **medium** (~80-250 km; add lumped C, nominal-T or nominal-π), **long** (> ~250 km; distributed parameters).
+- **Shunt capacitance** matters in medium/long lines: it draws a **charging current**, affects **voltage regulation, line efficiency** and causes the **Ferranti effect** (receiving-end voltage higher than sending-end voltage at light/no load).
+- **Skin effect**: AC concentrates at the conductor surface, raising resistance; **corona** is ionisation of air around conductors at very high voltage (power loss + radio noise).
+- Voltage regulation = (V_NL − V_FL)/V_FL × 100%; efficiency = P_receiving/P_sending × 100%.
+- Insulators (pin, suspension, strain) hold the conductors on towers. ACSR (aluminium conductor steel reinforced) is the usual conductor.
 
 ### Distribution system classification
 | Basis | Types |
 |---|---|
-| Current type | AC distribution (standard, easy to transform) vs DC distribution (lower loss, needs conversion equipment) |
+| Current type | AC distribution (standard, easy to transform) vs DC distribution (lower loss, no skin effect, needs conversion equipment) |
 | Voltage stage | Primary distribution (11–33 kV) vs Secondary distribution (400 V / 230 V, direct to consumer) |
 | Construction | Overhead (cheap, weather-exposed) vs Underground (costly, weather-safe, better looking) |
 | Connection layout | Radial (single path, simple, less reliable) vs Ring Main (loop, more reliable) vs Interconnected (multiple substations, most reliable) |
+
+- DC distribution types: unipolar (2-wire) and bipolar (3-wire: two conductors + neutral, lower voltage drop).
+- Consumer 3-phase 4-wire system gives 400 V line-to-line and 230 V line-to-neutral.
 
 ### Key components
 | Component | Function |
@@ -871,12 +904,41 @@ flowchart LR
 | Feeder | carries power from substation towards consumers |
 | Switchgear | circuit breakers/switches that control and protect the flow |
 | Distribution transformer | final step-down to consumer-usable voltage |
+| Busbar | common conductor where feeders connect |
+| Lightning/surge arrester | protects equipment from over-voltages |
 
 ### Advantages / disadvantages
-- **Radial system**: simple and cheap, but a single fault can cut power to everyone downstream (low reliability).
+- **Radial system**: simple and cheap, but a single fault can cut power to everyone downstream (low reliability, higher voltage drop).
 - **Ring main system**: power can reach a point from two directions, so a fault in one section does not cut supply — costs more to build.
+- **Interconnected system**: most reliable and flexible but complex and expensive.
+- **AC**: easy voltage transformation, lower losses over long distance, but skin effect. **DC**: no skin effect, better power-flow control, but conversion losses.
 
-*Source (GfG): Distribution Systems in Power System — https://www.geeksforgeeks.org/electrical-engineering/distribution-systems-in-power-system/*
+### Power measurement in 3-phase (two-wattmeter method)
+- Total power **P = W₁ + W₂**; power factor angle: **tan φ = √3 (W₁ − W₂)/(W₁ + W₂)**.
+- If both wattmeters read the **same**, W₁ = W₂ → tan φ = 0 → φ = 0 → **power factor = 1 (unity)**. If W₁ = 0, pf = 0.5 (lagging or leading); if one reading is negative, pf < 0.5.
+
+### Common exam traps & quick MCQ facts
+- Transmission uses **high voltage, low current** to reduce I²R loss; AC is preferred because transformers can change voltage.
+- Heat → mechanical energy via **turbine** (steam turbine in thermal plants).
+- Combined cycle = gas turbine + steam turbine (needs a gas turbine and HRSG).
+- Nuclear plant = **base-load** plant; exam key: max transmission voltage **400 kV**, power unit life **50 years**.
+- Hydro uses a dam, penstock and turbine; pumped storage stores energy.
+- Diesel plant: small, quick start, emergency use.
+- Ferranti effect: receiving-end voltage > sending-end voltage (light load, shunt capacitance).
+- Line parameters: R, L (series); C, G (shunt). Line impedance/capacitance depend on conductor size, spacing and height.
+- Two wattmeters equal → pf = 1.
+- Primary distribution 11-33 kV; secondary 400/230 V.
+- Ring main more reliable than radial.
+- "DC current invented by" - the exam key is usually Thomas Edison (DC power systems); AC systems are credited to Tesla/Westinghouse (not from GfG, verify; Volta invented the battery/first steady DC source).
+
+### How to answer the previous questions
+- **Who invented DC / condition of transmission / parameters affected by shunt capacitance**: DC systems - Edison (verify); transmission - high voltage and low current (low I²R loss); shunt capacitance affects charging current, voltage regulation, efficiency and causes Ferranti effect.
+- **Impedance and capacitance of a transmission line depend upon**: conductor size, spacing, length and height.
+- **Combined cycle needs which turbine**: gas turbine. **Heat → mechanical energy**: steam/turbine. **Nuclear plant type**: base-load. **Nuclear transmission voltage / life**: 400 kV and 50 years (as in key).
+- **Two-wattmeter identical readings**: pf = unity (1).
+- **Written "BREB power transmission interrupt"**: explain why interruptions happen (faults, overload, lightning, equipment failure, maintenance, weather) and the protection methods (relays, circuit breakers, ring/interconnected network, auto-reclosers, backup generation).
+
+*Source (GfG): Distribution Systems in Power System, Hydroelectric Power, Diesel Power Plant — https://www.geeksforgeeks.org/electrical-engineering/distribution-systems-in-power-system/ , https://www.geeksforgeeks.org/physics/hydroelectric-power/ , https://www.geeksforgeeks.org/diesel-power-plant/ ; transmission-line parameters, Ferranti effect, two-wattmeter method, nuclear/combined-cycle facts and Bangladesh grid voltages are standard theory (not from GfG), the nuclear-plant figures are the exam key (verify).*
 
 **Previous MCQ questions:**
 - **DC current invented by ______.** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 29 (ET: BUET)]*
@@ -899,24 +961,77 @@ flowchart LR
 ## Passive Components (R, L, C & Materials) (10, 1)
 
 ### What makes a component "passive"?
-- A **passive component** does not need an external power supply to do its basic job, and it cannot **amplify** a signal — it can only **resist, store, or release** electrical energy.
-- **Active components** (transistors, diodes) need external power and can amplify/generate signals.
+- A **passive component** does not need an external power supply to do its basic job, and it cannot **amplify** a signal — it can only **resist, store, or release** electrical energy. It can only absorb power and cannot control current flow on its own.
+- **Active components** (transistors, diodes, ICs) need external power and can amplify/generate signals.
+- Real-life analogy: a resistor is a narrow pipe, a capacitor is a water tank (stores charge), an inductor is a heavy flywheel (resists change in current).
 
 ```mermaid
 flowchart TD
-    A[Passive Components] --> B[Resistor: limits current]
-    A --> C[Capacitor: stores electric field energy]
-    A --> D[Inductor: stores magnetic field energy]
-    A --> E[Transformer: transfers power, changes voltage]
+    A["Passive Components"] --> B["Resistor: limits current"]
+    A --> C["Capacitor: stores electric field energy"]
+    A --> D["Inductor: stores magnetic field energy"]
+    A --> E["Transformer: transfers power, changes voltage"]
 ```
 
 ### The four core passive components
-| Component | Stores/does | Formula | Typical use |
-|---|---|---|---|
-| Resistor | limits current, converts energy to heat | V = I × R | current limiting, biasing |
-| Capacitor | stores energy in an **electric field** | I(t) = C·dV/dt | filtering, timing, energy storage |
-| Inductor | stores energy in a **magnetic field** | V(t) = L·di/dt | ripple reduction, RF chokes, resonance |
-| Transformer | transfers power between two coils, changes voltage | I₁/I₂ = N₂/N₁ | voltage step-up/down |
+| Component | Stores/does | Formula | Unit | Typical use |
+|---|---|---|---|---|
+| Resistor | limits current, converts energy to heat | V = I × R | ohm (Ω) | current limiting, biasing |
+| Capacitor | stores energy in an **electric field** | I(t) = C·dV/dt, Q = CV | farad (F) | filtering, timing, energy storage |
+| Inductor | stores energy in a **magnetic field** | V(t) = L·di/dt | henry (H) | ripple reduction, RF chokes, resonance |
+| Transformer | transfers power between two coils, changes voltage | I₁/I₂ = N₂/N₁ | - | voltage step-up/down |
+
+### Resistor
+- Opposes current; R = ρL/A (ρ = resistivity). Made from carbon, metal film, wire-wound (tungsten, constantan, nichrome).
+- Types: fixed, variable (potentiometer, rheostat), thermistor (NTC/PTC), LDR, varistor.
+- Power rating: P = I²R. Series: R = R1 + R2; parallel: 1/R = 1/R1 + 1/R2.
+- **Colour code** (4 bands): digit, digit, multiplier, tolerance (gold ±5%, silver ±10%). Digits: black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8, white 9. Example: brown-black-red-gold = 10 × 10² = **1 kΩ ±5%**.
+- Metals (copper, aluminium) have positive temperature coefficient; carbon and semiconductors have negative.
+
+### Capacitor
+- **Capacitor** = two conducting plates separated by a **dielectric** (insulator). So "two parallel conductors separated by an insulator" = a **capacitor**. Capacitance **C = Q/V**; for a parallel plate: **C = ε A / d** (more plate area or better dielectric → more C; more distance → less C).
+- Energy stored: **E = ½ C V²**. Blocks DC, passes AC (reactance X_C = 1/(2πfC)).
+- **Series**: 1/C_eq = 1/C₁ + 1/C₂ + ... (same charge, less total C). **Parallel**: C_eq = C₁ + C₂ + ... (same voltage, more total C). N identical: C/N (series), N·C (parallel).
+- Worked example 1: 2, 6, 8, 3 µF in series → 1/C = 1/2 + 1/6 + 1/8 + 1/3 = 27/24 → C = 0.89 µF. In parallel → **19 µF**.
+- Worked example 2: C = 100 µF at 10 V → E = ½ × 100×10⁻⁶ × 100 = **5 mJ**.
+- Units: 1 µF = 10⁻⁶ F, 1 nF = 10⁻⁹ F, **1 pF = 10⁻¹² F** (so 1 pico-farad = 10⁻¹² farad).
+- Types: ceramic, electrolytic (polarised, large C), tantalum, film, **variable** (tuning), supercapacitor.
+
+### Inductor
+- A coil of insulated wire storing energy in a magnetic field: **E = ½ L I²**. Opposes sudden change in current (Lenz's law); acts like a short for DC, high impedance for high-frequency AC (X_L = 2πfL).
+- **Inductance L = μ₀ μᵣ N² A / l**. It **depends on**: number of turns N (∝ N²), cross-sectional area A, length l (longer → less L), and **core permeability μ** (iron core gives much more than air). It does **not** depend on the current through it or the applied voltage (for a linear core), nor on the wire's resistance in the ideal case.
+- Series L = L₁ + L₂ (no coupling); parallel 1/L = 1/L₁ + 1/L₂ (like resistors).
+- Uses: filters/chokes, ripple reduction, RF tuning with C (LC resonance), transformers, relays.
+
+### Transformer (as a passive component)
+- Two coils on a magnetic core; transfers power by mutual induction; I₁/I₂ = N₂/N₁; power constant on both sides (ideal). Details are in the Transformers topic.
+
+### Materials and magnetism
+| Class | Meaning | Examples |
+|---|---|---|
+| Conductor | no/small gap, free electrons; high conductivity | copper, silver, aluminium, gold |
+| Semiconductor | small gap; conductivity controllable | Si, Ge, GaAs |
+| **Insulator** | very large gap; no free electrons | porcelain (ceramic), glass, rubber, mica, PVC, paper, dry air |
+| Dielectric | insulator that polarises in an electric field (capacitor material) | mica, ceramic, paper, plastic films, air |
+
+- **Insulators** for overhead lines are made of **porcelain/ceramic or glass** (also polymer); wires are coated with PVC/rubber.
+- **Permeability (μ)** = how easily a material allows magnetic flux. μ₀ (free space) = 4π × 10⁻⁷ H/m.
+  - **Ferromagnetic** (iron, nickel, cobalt): μr ≫ 1, very high; used in transformer cores; show hysteresis and saturation.
+  - **Paramagnetic** (aluminium, platinum): μr slightly **> 1**.
+  - **Diamagnetic** (copper, bismuth, gold, water, silver): μr slightly **< 1**, so permeability is **less than free space**; weakly repelled by magnets.
+- **Piezoelectric effect**: certain crystals (**quartz**, Rochelle salt, some ceramics) generate a voltage when **mechanical pressure/stress** is applied - and vice versa. Cause: mechanical strain that displaces charges in a crystal lattice with no centre of symmetry. Used in crystal oscillators, microphones, lighters, sensors.
+- **Dry but rechargeable cell**: the **nickel-cadmium (Ni-Cd)** cell (also Ni-MH and lithium-ion are dry rechargeable). Ordinary Leclanche (zinc-carbon) dry cells are not rechargeable; lead-acid is wet.
+
+### Battery vs capacitor (written)
+| | Battery | Capacitor |
+|---|---|---|
+| Energy storage | chemical energy | electric field (static charge) |
+| Charge/discharge | slow | very fast |
+| Energy density | high | low |
+| Voltage during discharge | nearly constant | falls steadily |
+| Life | limited charge cycles | very many cycles |
+| Polarity of output | DC only | can couple AC, block DC |
+| Use | long-term power (phones, UPS) | filtering, timing, flash, smoothing |
 
 ### Active vs passive — comparison table
 | Aspect | Active | Passive |
@@ -924,13 +1039,34 @@ flowchart TD
 | External power | Needed | Not needed |
 | Power gain | Can provide | Cannot provide |
 | Role | Produces/controls energy | Stores/dissipates energy |
-| Examples | Transistor, diode, IC | Resistor, capacitor, inductor |
+| Examples | Transistor, diode, IC | Resistor, capacitor, inductor, transformer |
 
 ### Advantages / disadvantages
 - **Advantages**: simple, cheap, reliable, need no power supply, provide isolation and energy storage.
-- **Disadvantages**: cannot amplify signals, offer limited control over a circuit's behaviour compared to active devices.
+- **Disadvantages**: cannot amplify signals, offer limited control over a circuit's behaviour compared to active devices; real parts have parasitic effects (a resistor has small inductance, a capacitor has ESR).
 
-*Source (GfG): Passive Components for Electrical Circuits – Properties, Working & Types — https://www.geeksforgeeks.org/electrical-engineering/passive-components/*
+### Common exam traps & quick MCQ facts
+- Passive = no amplification and no external power: R, L, C, transformer. Transistor/diode = active.
+- C = Q/V, unit farad; 1 pF = 10⁻¹² F; E = ½CV².
+- Capacitors in series add like resistors in parallel; in parallel they add directly.
+- Inductor: V = L di/dt; E = ½LI²; unit henry.
+- Inductance depends on turns, area, length and core permeability - **not** on current.
+- Capacitor = two conductors separated by an insulator (dielectric).
+- Insulator materials: porcelain, glass, rubber, mica.
+- Diamagnetic material has μ less than μ₀; ferromagnetic has very high μ.
+- Piezoelectric effect = voltage from mechanical stress.
+- Dry rechargeable cell = Ni-Cd.
+- Capacitor blocks DC, inductor passes DC.
+
+### How to answer the previous questions
+- **What inductance depends on / does not depend on**: use L = μN²A/l; not on current or voltage.
+- **Insulator material**: porcelain/glass/rubber. **1 pico farad**: 10⁻¹² F.
+- **Cause of piezoelectric effect**: mechanical stress on crystals such as quartz.
+- **Dry rechargeable cell**: Ni-Cd. **Parallel conductors with an insulator**: capacitor.
+- **Permeability less than space**: diamagnetic material.
+- **Battery vs capacitor (written)**: use the comparison table (chemical vs electric-field storage, speed, energy density).
+
+*Source (GfG): Passive Components for Electrical Circuits – Properties, Working & Types, Capacitors in Series and Parallel, Inductance Formula — https://www.geeksforgeeks.org/electrical-engineering/passive-components/ , https://www.geeksforgeeks.org/capacitors-in-series-and-in-parallel/ , https://www.geeksforgeeks.org/inductance-formula/ ; colour code, piezoelectric, magnetic-materials and cell-type facts are standard theory (not from GfG).*
 
 **Previous MCQ questions:**
 - **What does inductance depend on?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
@@ -950,45 +1086,97 @@ flowchart TD
 ## Operational Amplifiers (Op-Amp) (6, 2)
 
 ### What is an op-amp?
-- An **operational amplifier (op-amp)** is a high-gain voltage amplifier with **two inputs** — inverting (−) and non-inverting (+) — and **one output**.
-- **Ideal op-amp** properties: infinite open-loop gain, infinite input impedance (no input current), zero output impedance, infinite bandwidth, infinite CMRR.
+- An **operational amplifier (op-amp)** is a high-gain, direct-coupled **voltage amplifier** with **two inputs** — inverting (−) and non-inverting (+) — and **one output** (it is a three-signal-terminal device; real chips also have two power pins, +Vcc and −Vee). Output: **Vout = A (V₊ − V₋)**, where A is the open-loop gain.
+- Inside, it has a differential input stage, a gain stage and a low-impedance output stage. The common chip is the **741** (8-pin IC).
+- Name origin: first used to perform mathematical **operations** (add, subtract, integrate, differentiate) in analog computers.
+- **Ideal op-amp** properties: infinite open-loop gain, infinite input impedance (no input current), zero output impedance, infinite bandwidth, infinite CMRR, infinite slew rate, zero offset (**output is 0 V when both inputs are 0 V**).
+
+| Characteristic | Ideal | Practical (e.g. 741) |
+|---|---|---|
+| Open-loop gain | infinite | about 10⁵ (hundreds of thousands) |
+| Input impedance | infinite | very high (MΩ) |
+| Output impedance | zero | very low (about 75 Ω) |
+| Bandwidth | infinite | limited (gain-bandwidth ≈ 1 MHz) |
+| CMRR | infinite | very high (≈ 90 dB) |
+| Slew rate | infinite | limited (≈ 0.5 V/µs) |
 
 ```mermaid
 flowchart TD
-    A[Op-Amp] --> B[Open Loop: no feedback, huge gain]
-    A --> C[Closed Loop: negative feedback]
-    C --> D[Inverting Amplifier]
-    C --> E[Non-Inverting Amplifier]
-    C --> F[Voltage Follower/Buffer]
+    A["Op-Amp"] --> B["Open Loop: no feedback, huge gain"]
+    A --> C["Closed Loop: negative feedback"]
+    C --> D["Inverting Amplifier"]
+    C --> E["Non-Inverting Amplifier"]
+    C --> F["Voltage Follower or Buffer"]
 ```
 
 ### Open loop vs closed loop
-- **Open loop**: no feedback path; gain is theoretically infinite (practically very large), so the op-amp is only useful as a **comparator** here.
+- **Open loop**: no feedback path; gain is theoretically infinite (practically very large), so even a tiny input difference saturates the output at +Vsat or −Vsat. Here the op-amp works only as a **comparator**.
 - **Closed loop**: a part of the output is fed back to the inverting input (**negative feedback**). This controls and reduces the gain to a **predictable, stable** value — used for real amplification.
+- **Negative feedback in an amplifier** (exam favourite): it **reduces the gain**, but **increases stability, bandwidth and input impedance (series type), and decreases distortion, noise and output impedance**. Positive feedback increases gain and makes the circuit an **oscillator** (or Schmitt trigger).
+- **Golden rules for ideal op-amp with negative feedback**: (1) no current flows into the inputs; (2) the two inputs are at the same voltage (**virtual short**). In the inverting amplifier the inverting pin is a **virtual ground**.
 
-### Standard configurations & gain formulas (basic, standard EE formulas — not from GfG page but widely used exam facts)
+### Standard configurations & gain formulas
 | Configuration | Gain formula | Note |
 |---|---|---|
-| Inverting amplifier | Vout = −(Rf/Rin)·Vin | output is inverted (180° phase) |
-| Non-inverting amplifier | Vout = (1 + Rf/Rin)·Vin | output in phase with input |
-| Voltage follower/buffer | Vout = Vin (gain = 1) | used for impedance matching, no inversion |
-| Summing amplifier | Vout = −Rf·(V1/R1 + V2/R2 + …) | adds multiple inputs, inverted |
-| Difference amplifier | Vout = (Rf/R1)·(V2 − V1) | amplifies the difference of two inputs |
+| Inverting amplifier | Vout = −(Rf/Rin)·Vin | output inverted (180° phase); input impedance ≈ Rin |
+| Non-inverting amplifier | Vout = (1 + Rf/R₁)·Vin | output in phase; very high input impedance; gain ≥ 1 |
+| Voltage follower/buffer | Vout = Vin (gain = 1) | Rf = 0 and R₁ = ∞; used for impedance matching, no inversion |
+| Summing amplifier | Vout = −Rf·(V1/R1 + V2/R2 + …) | adds multiple inputs, inverted; used as a **DAC** and audio mixer |
+| Difference (subtractor) | Vout = (Rf/R1)·(V2 − V1) | amplifies the difference of two inputs |
+| Integrator | Vout = −(1/RC) ∫Vin dt | **step input gives a ramp (linearly rising/falling) output** |
+| Differentiator | Vout = −RC·dVin/dt | step in → spike; ramp in → constant |
+| Comparator | Vout = +Vsat if V₊ > V₋, else −Vsat | open loop, digital-like output |
+
+- Worked example 1 (non-inverting): R₁ = 10 kΩ, Rf = 20 kΩ → closed-loop gain = 1 + 20/10 = **3**.
+- Worked example 2 (inverting): Rin = 2 kΩ, Rf = 10 kΩ, Vin = 0.5 V → gain = −5, Vout = **−2.5 V**.
+- Worked example 3 (summing): R1 = R2 = R3 = Rf = 10 kΩ, V1 = 1 V, V2 = 2 V, V3 = 3 V → Vout = −(1 + 2 + 3) = **−6 V**.
+- Worked example 4 (cascade/dual stage, written-question style): when a circuit has two op-amps, find each stage gain with the rules above and **multiply**: e.g. stage 1 inverting −Rf1/R1, stage 2 non-inverting 1 + Rf2/R2; V_o/V_i = product. Use virtual short and KCL at the inverting node for odd circuits.
+- Worked example 5 (integrator, R = 10 kΩ, C = 0.1 µF, step 1 V): Vout slope = −1/(RC) = −1/(10⁴ × 10⁻⁷) = **−1000 V/s** (until saturation).
 
 ### Key terminologies
 | Term | Meaning |
 |---|---|
-| Slew Rate (SR) | max rate output voltage can change, in V/µs |
-| Input Offset Voltage | small voltage needed to make output zero when both inputs are equal |
-| Input Bias Current | average of the two input currents |
+| Slew Rate (SR) | max rate output voltage can change, in V/µs; SR = (dVo/dt)max |
+| Input Offset Voltage | small voltage applied between inputs to make output zero |
+| Output Offset Voltage | non-zero output seen with zero input |
+| Input Bias Current | average of the two input currents: (Ib1 + Ib2)/2 |
+| Input Offset Current | |Ib1 − Ib2| |
 | CMRR | ratio of differential gain to common-mode gain — higher is better (rejects noise common to both inputs) |
-| SVRR | how much offset voltage changes when supply voltage changes |
+| SVRR / PSRR | change in offset voltage per change in supply voltage |
+
+### Applications
+- Amplifiers, active filters (LPF, HPF, BPF), comparators, oscillators, rectifiers/peak detectors (precision), integrators/differentiators, voltage-to-current and current-to-voltage converters, logarithmic amplifiers, phase shifters, audio mixers and **digital-to-analog converters** (a **summing amplifier**, i.e. the inverting adder with binary weighted or R-2R resistors).
+- How **AC is converted to DC** (second part of a written question): a transformer steps down the AC, a **rectifier** (diodes) converts it to pulsating DC, a **filter** (capacitor) smooths it and a **regulator** (Zener/IC 78xx) stabilises it - the combined unit is a DC power supply. Op-amps can also build a **precision rectifier**.
 
 ### Advantages / disadvantages
-- **Advantages**: very high gain, flexible (can add, subtract, integrate, differentiate signals), stable in closed loop.
-- **Disadvantages**: real op-amps have finite bandwidth and slew rate, small offset errors, and need a dual/split power supply for many designs.
+- **Advantages**: very high gain, compact, flexible (can add, subtract, integrate, differentiate signals), stable in closed loop, cheap, easy to integrate.
+- **Disadvantages**: real op-amps have finite bandwidth and slew rate, small offset errors, cannot handle high power, and need a dual/split power supply for many designs.
 
-*Source (GfG): Operational Amplifier (op-amp) in Digital Electronics — https://www.geeksforgeeks.org/digital-logic/operational-amplifier-op-amp-in-digital-electronics/*
+### Common exam traps & quick MCQ facts
+- Inverting gain = −Rf/Rin; non-inverting gain = 1 + Rf/R₁.
+- Voltage follower gain = 1; high input and low output impedance.
+- Both inputs at 0 V → ideal output **0 V**.
+- Integrator with a step input → **ramp** output; differentiator with ramp → constant.
+- Summing amplifier is used in a **DAC**.
+- Open-loop op-amp = comparator; closed-loop = amplifier.
+- Negative feedback reduces gain but improves stability and bandwidth.
+- Virtual ground at the inverting input of an inverting amplifier.
+- Ideal op-amp: infinite input impedance, zero output impedance.
+- CMRR high = good; ideal infinite.
+- Slew rate unit = V/µs.
+- Inverting amplifier shifts phase by 180°.
+
+### How to answer the previous questions
+- **Integrator with step input**: ramp (linearly changing) output.
+- **Amplifier in a DAC**: summing (inverting adder) amplifier.
+- **Non-inverting gain with 10 kΩ input, 20 kΩ feedback**: 1 + 20/10 = 3.
+- **Which statement is true for op-amp**: pick the ideal properties (infinite gain/input impedance, zero output impedance).
+- **Zero volts on both inputs**: ideal output 0 V.
+- **Negative feedback in an amplifier**: reduces gain, stabilises, widens bandwidth, reduces distortion.
+- **Find V_o/V_i for ideal op-amps**: replace op-amps by virtual short and no-input-current rules, write node equations, then multiply stage gains.
+- **Main features of op-amp**: the ideal/practical table above; **AC → DC**: transformer, rectifier, filter, regulator.
+
+*Source (GfG): Operational Amplifier (op-amp) in Digital Electronics, Op Amp Applications — https://www.geeksforgeeks.org/digital-logic/operational-amplifier-op-amp-in-digital-electronics/ , https://www.geeksforgeeks.org/electrical-engineering/op-amp-applications/ ; worked examples and the power-supply chain are standard theory (not from GfG).*
 
 **Previous MCQ questions:**
 - **When a step signal input is applying to an-amp integrator, the output will be-** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 47 (ET: N/A)]*
@@ -1004,45 +1192,106 @@ flowchart TD
 
 ## Protection Devices (Fuse, MCB, MCCB, Relay, Circuit Breaker) (4, 2)
 
-### Fuse vs circuit breaker
-- A **fuse** is a thin wire that **melts and breaks** the circuit when current exceeds a safe value — it must be **replaced** after it blows.
-- A **circuit breaker** is a switch that **automatically opens** on overcurrent/short-circuit, and can be **reset/reclosed** without replacing any part.
+### Why protection devices?
+- Faults such as **overload** (too much current for long time), **short circuit** (very large current through a low-resistance path), **earth leakage** and **surges** can burn wires, destroy equipment and cause fire or shock. A protection device senses the abnormal condition and **disconnects the circuit**.
+- Real-life picture: a fuse is like a "sacrificial" thin link - it breaks to save the rest; a circuit breaker is like an automatic switch you can turn back on.
+
+### Fuse
+- A **fuse** is a thin wire/strip (silver, zinc, copper, aluminium, tin-lead alloy) with a **low melting point**. It works on the **heating effect of current**: excess current heats the element until it melts and breaks the circuit. It must be **replaced** after it blows.
+- Parts: fuse element, body, end caps/terminals, optional blow-out vent.
+- **Rating**: a fuse is rated by its **current (amperes)** it can carry continuously (and a voltage rating and breaking capacity). A circuit is normally run at about 75% of fuse rating. Fusing current is greater than rated current (about 1.5-2×).
+- Types: **rewireable (kit-kat)** for homes; **cartridge** (D-type, link type, HRC - high rupturing capacity, sand-filled); **drop-out**; **striker**; **switch fuse**; HV types - cartridge HRC, liquid, **expulsion**. Also AC fuses vs DC fuses (DC fuses are larger because DC arcs persist).
+- Advantages: compact, cheap, simple, low maintenance. Disadvantages: one-time use, downtime for replacement, limited protection range and less precise. (Fuse speed: HRC/fast fuses are quick; rewireable ones are slow - it depends on type.)
+
+### Circuit breaker
+- A **circuit breaker** is a switch that **automatically opens** on overcurrent/short-circuit (a trip coil/relay acts) and can be **reset/reclosed** manually or automatically without replacing any part.
+- It also acts as a manual on/off switch.
 
 ```mermaid
 flowchart TD
-    A[Protection Devices] --> B[Fuse: one-time, melts]
-    A --> C[MCB: low voltage, resettable]
-    A --> D[RCCB: detects earth leakage]
-    A --> E[ACB/VCB/SF6 CB: medium-high voltage]
+    A["Protection Devices"] --> B["Fuse: one-time, melts"]
+    A --> C["MCB: low voltage, resettable"]
+    A --> D["RCCB: detects earth leakage"]
+    A --> E["ACB, VCB, SF6 CB: medium-high voltage"]
+    A --> F["Relay: senses fault and trips breaker"]
 ```
 
 ### Circuit breaker types
 | Type | Voltage range | Arc-quenching medium | Key feature |
 |---|---|---|---|
-| MCB (Miniature CB) | Low (230/400 V) | Air | compact, resettable, home/office use |
-| RCCB (Residual Current CB) | Low | Air | trips on earth-leakage current (as low as mA) — protects against shock |
-| ACB (Air CB) | < 450 V | Air | 800 A–10 kA, fast re-closing |
+| MCB (Miniature CB) | Low (230/400 V), up to ~100 A | Air | compact, resettable, home/office use; thermal + magnetic trip |
+| MCCB (Moulded Case CB) | Low, up to ~1600 A (not from GfG) | Air | adjustable trip settings, higher breaking capacity; industrial panels |
+| RCCB/RCD (Residual Current CB) | Low | Air | trips on earth-leakage current (as low as 30 mA) — protects against shock; does not protect from overload |
+| ACB (Air CB) | < 450 V (low voltage) | Air | 800 A–10 kA, fast re-closing |
 | Oil CB | Medium-High | Transformer oil | oldest type, oil both insulates and quenches arc |
-| VCB (Vacuum CB) | Medium | Vacuum | almost maintenance-free, long life |
+| VCB (Vacuum CB) | Medium (up to ~33 kV) | Vacuum | almost maintenance-free, long life |
 | SF6 CB | Extra High (up to 800 kV) | SF6 gas | best arc-quenching, used for the highest voltages |
+| Air-blast CB | High | compressed air | fast, noisy |
+
+- **MCB** trips by two mechanisms: **thermal** (bimetallic strip - slow, for overload) and **magnetic** (solenoid - instant, for short circuit). **MCB curves**: B, C, D (trip at 3-5×, 5-10×, 10-20× rated current).
+- **High-speed circuit breaker**: opens in a few milliseconds; used for **DC traction systems and to protect rectifiers/semiconductor devices** where very quick interruption limits fault energy (verify, not from GfG).
 
 ### How arc quenching works (concept)
-- When contacts of a breaker separate under load, the current tries to keep flowing through the ionised air/gas gap, forming an **arc**. The breaker's medium (air, oil, vacuum, or SF6 gas) is designed to cool and stretch this arc quickly so it extinguishes.
+- When contacts of a breaker separate under load, the current tries to keep flowing through the ionised air/gas gap, forming an **arc**. The breaker's medium (air, oil, vacuum, or SF6 gas) is designed to cool and stretch this arc quickly so it extinguishes. AC arcs are easier to quench because current crosses zero 100 times a second (at 50 Hz).
 
-### Comparison: Fuse vs MCB
-| Aspect | Fuse | MCB |
+### Relay
+- A **relay** is an electrically operated **switch**: a small current in a **coil** magnetises an iron core, attracts an **armature**, and opens/closes **contacts** (NO = normally open, NC = normally closed); a spring returns the armature when the coil is de-energised.
+- **Functions**: switching, signal amplification (low power controls high power), remote control, **protection** (sensing overcurrent/overvoltage/faults and sending a trip signal to the breaker), time delay, sequence control, interlocking and electrical isolation.
+- Types: electromagnetic (attraction/induction type), **solid-state relay (SSR)** (no moving parts, silent, long life), **reed relay**, polarised/non-polarised, AC/DC. Protection relays: overcurrent, differential, distance, earth-fault, Buchholz.
+- In protection, the **relay detects**, the **circuit breaker interrupts**.
+- **Harmonic restraint** (transformer differential protection): the energising **magnetising inrush current** is rich in the **2nd harmonic**; the relay uses this to **restrain (not trip)** and guards against **false tripping due to inrush current**.
+
+### Surge protection
+- **Surges** (lightning, switching) are short high-voltage spikes. **Surge protective devices (SPD)/surge arresters/MOV (metal oxide varistor), TVS diodes** divert the excess energy to earth. A **surge protector** is the device that "helps prevent power surges".
+
+### Comparison: Fuse vs MCB (also fuse vs breaker)
+| Aspect | Fuse | MCB / Circuit breaker |
 |---|---|---|
+| Operating principle | element melts (heating effect) | trip coil/bimetal/solenoid, switching principle |
 | Reusable? | No (must replace) | Yes (reset switch) |
-| Response | melts on overcurrent | trips (opens) on overcurrent |
-| Cost | very low | higher |
+| Response | depends on type; HRC is quick | fast and adjustable |
+| Cost | very low initial, repeated replacement | higher initial, reusable |
 | Precision | less precise | can be calibrated more precisely |
+| Manual on/off | no | yes |
+| Safety extras | limited | earth-fault/arc-fault options, indicator of trip |
+| Size | compact | larger |
+| Maintenance | regular replacement | minimal |
+
+- **Which is more suitable for modern offices?** The **MCB** (with RCCB): quick restoration after a trip (no spare fuses or downtime), precise and repeatable protection, manual isolation for maintenance, a clear trip indication, and compatibility with distribution boards. Fuses still suit small electronics and as backup (e.g. HRC fuse upstream for high fault levels).
+
+### Functions in one line (written question)
+- **Relay**: senses abnormal condition and gives the trip/control signal (also a remote switch).
+- **Fuse**: melts to break the circuit on overcurrent (one-time).
+- **Circuit breaker**: automatically opens (and can be reset) on fault and also switches load manually.
 
 ### Advantages / disadvantages
 - **Fuse**: cheap and simple, but slow to replace and less precise.
-- **MCB**: reusable and fast, but costs more and limited breaking capacity compared to ACB/VCB/SF6 breakers.
-- **SF6 breaker**: excellent for very high voltage, but expensive and needs gas-leak monitoring.
+- **MCB**: reusable and fast, but costs more and has limited breaking capacity compared to ACB/VCB/SF6 breakers.
+- **SF6 breaker**: excellent for very high voltage, but expensive and needs gas-leak monitoring (SF6 is a strong greenhouse gas).
+- **Relay**: isolation and small control power, but mechanical wear (electromagnetic type) and slower than SSR.
 
-*Source (GfG): Types of Circuit Breakers – Working, Applications, Advantages, Limitations — https://www.geeksforgeeks.org/electrical-engineering/types-of-circuit-breakers/*
+### Common exam traps & quick MCQ facts
+- Fuse rating = **current in amperes**.
+- Fuse works on the heating effect of current; its element has a low melting point.
+- Fuse is connected in **series** with the load (on the live wire).
+- MCB: resettable; thermal + magnetic trip. RCCB: protects against earth-leakage shock.
+- SF6 breaker = highest voltage; VCB = medium voltage, almost maintenance free; oil CB = oldest.
+- Arc is quenched by air/oil/vacuum/SF6.
+- Relay = detects fault; breaker = interrupts.
+- Harmonic restraint stops false tripping on **inrush current**.
+- Surge protector/SPD stops power surges.
+- HRC fuse = sand-filled, high breaking capacity.
+- Solid-state relay has no moving parts.
+
+### How to answer the previous questions
+- **Rating of fuse**: current in amperes (plus voltage/breaking capacity).
+- **High-speed circuit breaker**: quick interruption of faults, especially DC/traction/rectifier circuits.
+- **Prevents power surges**: surge protector (SPD/MOV).
+- **Harmonic restraint in transformer protection**: guards against false operation due to magnetising inrush current (2nd harmonic).
+- **Fuse vs MCB; suitability for offices**: use the comparison table and finish with MCB (+RCCB) with reasons.
+- **Functions of relay, fuse and circuit breaker**: the three one-line functions above.
+
+*Source (GfG): Types of Circuit Breakers, What is a Fuse, Types of Relays, Difference Between Fuse and Circuit Breaker — https://www.geeksforgeeks.org/electrical-engineering/types-of-circuit-breakers/ , https://www.geeksforgeeks.org/electrical-engineering/fuse/ , https://www.geeksforgeeks.org/electronics-engineering/types-of-relays/ , https://www.geeksforgeeks.org/difference-between-fuse-and-circuit-breaker/ ; MCCB, MCB curves, harmonic restraint, high-speed breaker and surge facts are standard theory (not from GfG).*
 
 **Previous MCQ questions:**
 - **The rating of fuse is expressed as ______** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 52 (ET: N/A)]*
@@ -1057,45 +1306,104 @@ flowchart TD
 ## DAC & ADC (Digital-Analog Conversion) (0, 4)
 
 ### Why convert between analog and digital?
-- Real-world quantities (sound, temperature, light) are **analog** (continuous). Computers only understand **digital** (discrete 0/1) data. **ADC** (Analog-to-Digital Converter) and **DAC** (Digital-to-Analog Converter) bridge the two worlds.
+- Real-world quantities (sound, temperature, light, pressure) are **analog** (continuous). Computers only understand **digital** (discrete 0/1) data. **ADC** (Analog-to-Digital Converter) and **DAC** (Digital-to-Analog Converter) bridge the two worlds.
+- Real-life picture: a phone microphone → ADC → bits stored/processed → DAC → loudspeaker.
+- ADC history use: made VoIP, digital PBX, digital audio/video and instrument readouts possible.
 
 ```mermaid
 flowchart LR
-    A[Analog Signal] -->|ADC| B[Digital Data]
-    B -->|Processing| C[Digital System]
-    C -->|DAC| D[Analog Signal Output]
+    A["Analog Signal"] -->|"ADC"| B["Digital Data"]
+    B -->|"Processing"| C["Digital System"]
+    C -->|"DAC"| D["Analog Signal Output"]
 ```
 
 ### Resolution
 - **Resolution** = number of discrete steps a converter can represent, set by the number of bits **n**: total levels = 2ⁿ.
-- Step size = (Vmax − Vmin) / 2ⁿ.
-- Worked example: 8-bit ADC/DAC, Vref = 5 V → 2⁸ = 256 levels → resolution = 5/255 ≈ **19.6 mV** per step. A 10-bit converter gives a finer step (~4.9 mV) — more bits = finer resolution.
+- **Step size (LSB / resolution) = (Vmax − Vmin) / 2ⁿ** (many books use 2ⁿ − 1 for a DAC full-scale of Vref; state which you use - the answers differ only slightly).
+- Worked example 1: 8-bit ADC/DAC, Vref = 5 V → 2⁸ = 256 levels → resolution = 5/255 ≈ **19.6 mV** per step (5/256 = 19.5 mV). A 10-bit converter gives a finer step (~4.9 mV) — more bits = finer resolution.
+- **Worked example 2 (12-bit DAC, 0 to 3.3 V)**: levels = 2¹² = 4096. Resolution = 3.3/(4096 − 1) = 3.3/4095 ≈ **0.806 mV** (3.3/4096 = 0.805 mV; both round to about 0.81 mV). Percentage resolution = 1/4095 ≈ 0.024%.
+- **Worked example 3 (8-bit ADC, full scale 2.56 V, min 0 V, input 1.7 V)**: step = 2.56/256 = **10 mV**. Digital code = 1.7/0.01 = **170** → binary **1010 1010₂** (128 + 32 + 8 + 2). (If step = 2.56/255 = 10.039 mV, code = 169.3 → 169 = 10101001; the usual key uses 2ⁿ = 256 → 10101010.)
+- Full-scale output of an n-bit DAC = Vref × (2ⁿ − 1)/2ⁿ. For a DAC: Vout = (decimal value of input code) × step.
+- Number of bits needed for L levels: **n = log₂ L**.
 
 ### ADC — three steps of Pulse Code Modulation (PCM)
 | Step | What happens |
 |---|---|
-| Sampling | measure the signal at regular intervals; **Nyquist rule**: sampling rate Fs ≥ 2 × highest frequency in the signal |
-| Quantization | round each sample to the nearest of 2ⁿ discrete levels; introduces small "quantization error" |
+| Sampling | measure the signal at regular intervals; **Nyquist rule**: sampling rate Fs ≥ 2 × highest frequency in the signal (ideal, natural, flat-top sampling) |
+| Quantization | round each sample to the nearest of L = 2ⁿ discrete levels; zone size d = (Vmax − Vmin)/L; introduces small "quantization error" (up to ± d/2) |
 | Encoding | convert each quantized level into an n-bit binary code |
+
+- **How an analog signal becomes digital (written answer outline)**: (1) anti-aliasing low-pass filter, (2) sample-and-hold circuit samples the signal, (3) quantizer maps it to one of 2ⁿ levels, (4) encoder outputs an n-bit binary word; draw a block diagram: Analog in → Low-pass filter → Sampler → Quantizer → Encoder → Digital out.
+- Aliasing = distortion when Fs < 2 × f_max (Nyquist violated). Telephone speech: 8 kHz sampling × 8 bits = 64 kbps; audio CD: 44.1 kHz, 16 bits.
 
 ### Types of ADC (exam-relevant)
 | Type | Idea | Speed | Best for |
 |---|---|---|---|
 | Counter-type (digital ramp) | counts up until internal DAC output matches input | slow | simple, low-cost, accurate |
-| Flash ADC | compares input to all levels at once (many comparators) | very fast | high-speed applications |
-| Successive Approximation (SAR) | binary search, halving the range each step | medium | general-purpose, common in microcontrollers |
+| Flash (parallel) ADC | compares input to all levels at once (2ⁿ − 1 comparators) | very fast | high-speed applications (video, radar) |
+| Successive Approximation (SAR) | binary search, halving the range each step; n clock cycles | medium | general-purpose, common in microcontrollers |
+| Dual-slope / integrating | integrates input, then reference | slow, very accurate, noise rejecting | digital multimeters |
+| Sigma-delta | oversampling + filtering | slow, high resolution | audio, precision measurement |
 
-- **Counter-type ADC conversion time** = (2ⁿ − 1) × Tc, where Tc = clock period — worst case when the count must go all the way to full scale.
+#### Counter-type ADC circuit (answer to "draw an ADC")
+```
+ Vin ----->(+)\
+              | Comparator -----> AND gate ---> Counter ---> n-bit digital output
+ DAC out -->(-)/                    ^ (clock)         |
+    ^                                                 |
+    +-------------------------------------------------+
+         (counter output feeds the DAC)
+```
+1. Counter starts at 0, so DAC output = 0 and comparator output is HIGH.
+2. AND gate passes clock pulses; counter counts up; the DAC output rises as a staircase.
+3. When the DAC output exceeds Vin, the comparator goes LOW, the AND gate blocks the clock.
+4. The last count is latched as the digital output.
+- **Counter-type ADC conversion time** = (N − 1) × Tc for N counts; maximum = **(2ⁿ − 1) × Tc**, where Tc = clock period. Example: 8-bit, 1 MHz clock → worst case 255 µs.
 
 ### Delta modulation (simplified alternative to PCM)
 - Instead of sending the full sample value, it sends **1 bit per sample**: 1 if the signal increased since the last step, 0 if it decreased, building a "staircase" approximation.
-- **Adaptive Delta Modulation (ADM)** improves this further by using bigger steps for steep signal changes and smaller steps for gentle changes.
+- The demodulator uses a staircase maker + delay unit followed by a low-pass filter.
+- **Adaptive Delta Modulation (ADM)** improves this further by using bigger steps for steep signal changes and smaller steps for gentle changes (avoids slope overload).
+
+### DAC - Digital to Analog Converter
+- A **DAC** turns an n-bit binary word into an analog voltage/current: **Vout = Vref × (D / 2ⁿ)**, D = decimal value of the code.
+- **Binary-weighted resistor DAC**: an inverting summing op-amp with input resistors R, 2R, 4R, 8R...; each bit switch adds a weighted current. Simple, but needs very wide resistor ranges - impractical beyond about 4 bits.
+- **R-2R ladder DAC**: uses only two resistor values (R and 2R), so it is accurate and the common choice. Each rung adds a current half of the one above it (binary weighted). A summing op-amp turns the current into voltage.
+- Worked example 4 (4-bit R-2R, Vref = 5 V, input 1010₂ = 10): Vout = 5 × 10/16 = **3.125 V**.
+- The **op-amp used in a DAC is the summing (inverting adder) amplifier** (current-to-voltage conversion).
+- DAC settling time, glitches and monotonicity are practical specifications.
 
 ### Advantages / disadvantages
-- **Counter-type ADC**: simple, accurate, but slow — unsuitable for fast-changing signals.
-- **Flash ADC**: very fast, but needs many comparators (expensive, high power) for high resolution.
+- **Counter-type ADC**: simple, accurate, good linearity, but slow - unsuitable for fast-changing signals, and conversion time depends on the input.
+- **Flash ADC**: very fast, but needs 2ⁿ − 1 comparators (expensive, high power, big) for high resolution.
+- **SAR ADC**: good balance of speed, cost and resolution, but needs an accurate DAC inside.
+- **R-2R DAC**: only two resistor values, easy to make in ICs; needs precise resistor matching.
+- **Digital signals**: noise-immune, easy to store and process; ADC adds quantization error.
 
-*Source (GfG): Analog to Digital Conversion, Counter-Type Analog-to-Digital Converter (ADC) — https://www.geeksforgeeks.org/digital-logic/analog-to-digital-conversion/ , https://www.geeksforgeeks.org/digital-logic/counter-type-analog-to-digital-converter-adc/*
+### Applications
+- Digital audio and video, mobile phones, digital multimeters, medical equipment (ECG/EEG), data acquisition, industrial control, automotive sensors, communication systems, microcontroller sensor inputs.
+
+### Common exam traps & quick MCQ facts
+- Levels = 2ⁿ; bits n = log₂ L.
+- Resolution = Vfs/2ⁿ (or Vfs/(2ⁿ − 1)).
+- Nyquist: Fs ≥ 2 f_max.
+- PCM steps: sampling → quantization → encoding.
+- Flash ADC = fastest; counter-type = slow; SAR = binary search in n steps.
+- Counter-type max conversion time = (2ⁿ − 1) Tc.
+- Quantization error is at most ± ½ LSB.
+- Delta modulation uses 1 bit per sample.
+- R-2R ladder needs only two resistor values.
+- DAC output is a staircase; a low-pass filter smooths it.
+- A 10-bit ADC has 1024 levels; 12-bit has 4096; 16-bit has 65 536.
+- Summing amplifier is the op-amp circuit of a DAC.
+
+### How to answer the previous questions
+- **12-bit DAC over 0-3.3 V, resolution**: 3.3/4095 ≈ 0.806 mV (≈ 0.8 mV).
+- **8-bit ADC with 2.56 V full scale, input 1.7 V**: step 10 mV → code 170 = 10101010₂.
+- **Draw an ADC circuit / how an A/D converter works (with diagram)**: draw the counter-type ADC (or the PCM block diagram), then write the sampling-quantization-encoding steps and Nyquist rule.
+- Include a one-line comparison of flash, SAR and counter types if marks allow.
+
+*Source (GfG): Analog to Digital Conversion, Counter-Type Analog-to-Digital Converter (ADC) — https://www.geeksforgeeks.org/digital-logic/analog-to-digital-conversion/ , https://www.geeksforgeeks.org/digital-logic/counter-type-analog-to-digital-converter-adc/ ; the DAC (binary-weighted and R-2R) description, flash/SAR/dual-slope details and worked numeric answers are standard theory (not from GfG; no GfG DAC page was found).*
 
 **Previous Written questions:**
 - **You are required to convert a 12-bit digital number to an analogue voltage over the voltage range of 0 to 3.3V with a Digital-to-Analogue Converter (DAC). What is the resolution of the analogue output?** *[Combined 2 Bank (Sonali & Janata) Officer IT 04.10.2024 compact it 419 (ET: BIBM)]*

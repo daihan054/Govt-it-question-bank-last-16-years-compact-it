@@ -4,3 +4,8 @@ done 2 Transformers & Electrical Machines (Motors & Generators) | NOTE: inductio
 done 3 Diodes & Rectifiers (PN Junction, Zener, LED) | NOTE: LED vs laser + doping facts not from GfG (marked)
 done 4 Transistors (BJT & FET) | NOTE: MOSFET equations/alpha-beta/body effect not from GfG (marked)
 done 5 Signals & Waveforms | NOTE: LTI/transmission-line/Maxwell/dB facts not from GfG (marked)
+done 6 Power Systems & Generation (Transmission & Distribution) | NOTE: no GfG page for thermal/nuclear/combined-cycle/line parameters; marked not from GfG
+done 7 Passive Components (R, L, C & Materials) | NOTE: inductance-formula page only via search snippet; colour code/piezo/magnetic materials not from GfG
+done 8 Operational Amplifiers (Op-Amp)
+done 9 Protection Devices (Fuse, MCB, MCCB, Relay, Circuit Breaker) | NOTE: no GfG for MCCB/harmonic restraint/surge; marked not from GfG
+done 10 DAC & ADC (Digital-Analog Conversion) | NOTE: no GfG DAC page found (search returned patents); DAC/R-2R/flash/SAR marked not from GfG
