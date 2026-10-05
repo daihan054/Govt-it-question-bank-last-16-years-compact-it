@@ -1,1 +1,12 @@
 # cloud-computing — 21 topics. One line per finished topic: done <topic#> <heading>
+done 1 Cloud Computing Fundamentals, Characteristics, Benefits & Risks
+done 2 Cloud Service Models (IaaS, PaaS, SaaS)
+done 3 Virtualization, Virtual Machines & Hypervisors
+done 4 Distributed, Cluster & Grid Computing (with MapReduce)
+done 5 Containers & Docker (VM vs Container)
+done 6 Cloud Storage, Cloud Database & Colocation | NOTE: no GfG colocation page; colocation facts marked not from GfG
+done 7 Multi-Tenancy & SaaS Architecture
+done 8 Scalability & Elasticity (Horizontal and Vertical Scaling)
+done 9 Edge Computing & Fog Computing
+done 10 High Availability, Redundancy & Failover
+done 11 Cloud Security, Audits & Compliance
