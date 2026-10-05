@@ -12,3 +12,9 @@ done 10 Chomsky Hierarchy
 done 11 NFA to DFA Conversion & DFA Minimization
 done 12 Turing Machine
 done 13 Pumping Lemma & Non-Regular Languages
+done 14 Symbol Table in a Compiler
+done 15 Intermediate Code & Three-Address Code
+done 16 FIRST, FOLLOW & LL(1) Parsing Table
+done 17 LR Parsers: LR(0), SLR, CLR, LALR
+done 18 Left Recursion Removal & Left Factoring | NOTE: left factoring from GfG search summary only, page not fetched
+done 19 Decidability, Undecidability & the Halting Problem

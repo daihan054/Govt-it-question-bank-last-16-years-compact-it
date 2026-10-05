@@ -1644,32 +1644,31 @@ If pumping breaks membership, the language cannot be regular.
 
 **Why it may come in exams:** Lexical and semantic analysis questions already appear. The symbol table is used by all phases, so "what is a symbol table?" is a likely short question.
 
-### What is it?
-- A **data structure** used by the compiler to store information about **identifiers**: variables, functions, constants, parameters.
-- **Stored:** name, type, scope, memory location and other attributes.
+### What is a symbol table? (simple idea first)
+- Think of the symbol table as the compiler's **phone book / notebook**. For every name (identifier) in your program it keeps one entry: who it is, what type it has, where it lives.
+- Technical definition: a **data structure** used by the compiler to store information about **identifiers** - variables, functions, constants, parameters, labels, classes.
+- **Stored attributes**: name, type, scope (local/global), category (variable/function/constant/parameter), memory location / offset, size, and for functions the parameter list and return type.
+
+### Example
+For this C code: a constant `pi`, a function `calculateArea`, parameter `radius`, locals `distance` and `area`:
+
+| Name | Type | Scope | Category | Details |
+|---|---|---|---|---|
+| pi | float | Global | Constant | Read-only |
+| calculateArea | float | Global | Function | Returns float |
+| radius | float | Local | Parameter | Function scope |
+| distance | float | Local | Variable | Stack allocated |
+| area | float | Local | Variable | Stack allocated |
 
 ### Use in each phase
-| Phase | Use |
+| Phase | Use of the symbol table |
 |---|---|
-| Lexical | Insert new identifiers |
-| Syntax | Update scope information |
-| Semantic | Type checking, "declared before use", function signatures |
-| Intermediate code | Type/size info; temporary variables |
-| Optimization | Scope and type data |
-| Code generation | Addresses and offsets |
-
-### Operations
-- **Insert** (add name), **lookup** (find name), **delete/scope exit**.
-
-### Implementation choices
-| Structure | Note |
-|---|---|
-| **Hash table** | Fast lookup; best for big programs |
-| Binary search tree | Keeps order |
-| Linear list | Simple, slow for many names |
-
-### Benefits
-- Name resolution, scope management, error detection (undeclared variables, duplicate declarations, type errors).
+| Lexical analysis | **Insert** new identifiers; record token attributes |
+| Syntax analysis | Update scope and structure information |
+| Semantic analysis | Type checking, "declared before use", duplicate declaration, function signatures |
+| Intermediate code generation | Uses type/size info; adds **temporary variables** |
+| Code optimization | Uses scope and type data for memory/register decisions |
+| Target code generation | Uses addresses and offsets to emit machine instructions |
 
 ```mermaid
 flowchart TD
@@ -1680,29 +1679,164 @@ flowchart TD
 ```
 Every phase reads or writes the symbol table. It is the compiler's shared notebook.
 
-*Source (GfG): Symbol Table in Compiler; Phases of a Compiler — https://www.geeksforgeeks.org/compiler-design/symbol-table-compiler/ ; https://www.geeksforgeeks.org/compiler-design/phases-of-a-compiler/*
+### Operations
+| Operation | Meaning |
+|---|---|
+| **Insert** | Add a new name with its attributes |
+| **Lookup** | Search for a name (most frequent operation) |
+| **Delete / scope exit** | Remove or hide names when a block ends |
+| **Modify** | Update an attribute (e.g. add the memory address later) |
+
+### Scope handling (how nested blocks work)
+1. Entering a block: start a new (inner) table or a new scope level.
+2. Declaration in the block: insert into the inner scope.
+3. Lookup: search inner scope first, then outer scopes (so the inner name **hides** the outer one).
+4. Leaving the block: discard the inner scope.
+- Example: a global `x` and a local `x` inside a function: inside the function the local `x` is found first.
+
+### Implementation choices
+| Structure | Lookup speed | Note |
+|---|---|---|
+| **Hash table** | Fast (about O(1) average) | Best for big programs; most common |
+| Binary search tree | O(log n) average | Keeps names in sorted order |
+| Linear list / array | O(n) | Simple, slow for many names |
+| Stack of tables | - | Used for nested scopes |
+
+### Benefits
+- **Name resolution** and **scope management**.
+- **Error detection**: undeclared variables, duplicate declarations, type mismatches.
+- Gives the code generator the type, size and address of every variable.
+- Supports optimization using stored metadata.
+
+### Symbol table vs Literal table (quick)
+| Aspect | Symbol table | Literal (constant) table |
+|---|---|---|
+| Holds | Identifiers and their attributes | Constants / string literals |
+| Used for | Scope, type, address | Avoid storing duplicate constants |
+(The literal table row is general compiler knowledge, not from GfG.)
+
+### Common exam traps & quick MCQ facts
+- The symbol table is used by **all phases**, but it is first filled during **lexical/syntax analysis** and heavily used in **semantic analysis**.
+- Best data structure for speed: **hash table**.
+- Most frequent operation: **lookup**.
+- It stores identifiers, **not** the operators or keywords (keywords are usually in a separate reserved word table).
+- Used to detect "variable not declared" and "multiple declarations" errors.
+- Scope rule: inner declaration hides outer declaration.
+- Symbol table is a **compile-time** structure; it does not exist at run-time (the activation records do).
+- Information such as type and address is attached to each name.
+
+### How to answer the previous questions
+- This topic has no direct previous-year question yet. Likely patterns:
+  - **"What is a symbol table? What does it store?"**: definition + list of attributes + the example table.
+  - **"Role of the symbol table in compiler phases"**: use the phase table.
+  - **"Data structures for implementing a symbol table"**: hash table (best), BST, list - with speed remark.
+  - **"How are errors detected using the symbol table?"**: undeclared / duplicate / type mismatch.
+
+*Source (GfG): Symbol Table in Compiler; Phases of a Compiler — https://www.geeksforgeeks.org/compiler-design/symbol-table-compiler/ ; https://www.geeksforgeeks.org/compiler-design/phases-of-a-compiler/ ; scope-handling steps and the literal-table comparison are general textbook knowledge (not from GfG)*
 
 ## Intermediate Code & Three-Address Code (0, 0)
 
 **Why it may come in exams:** Intermediate code is phase 4 in the "phases of compiler" answer. A worked question "write three-address code for this expression" is a natural follow-up.
 
+### What is intermediate code?
+- After analysis, the compiler translates the program into an **intermediate representation (IR)** that is not tied to any machine. Later, the back end converts the IR to real machine code.
+- Why: one front end can serve many target machines (and many front ends can share one back end), and optimization is easier on a simple IR.
+- Common forms: syntax trees / AST, postfix notation, **three-address code (TAC)**.
+
 ### What is three-address code (TAC)?
 - Intermediate code where each instruction has **at most three addresses**: two operands and one result.
-- Forms: `a = b`, `a = op b`, `a = b op c`. Results go to **temporary variables** (`t1`, `t2` …).
-- **Uses:** optimization, code generation, debugging, and translating between languages.
-- It is **machine independent**.
+- General forms:
+  - `a = b`
+  - `a = op b` (unary)
+  - `a = b op c` (binary)
+- Addresses can be names, constants, or compiler-made **temporaries** (`t1`, `t2`, ...). The order of operations becomes explicit.
+- **Uses**: optimization, code generation, debugging, language translation. It is **machine independent**.
 
-### Examples
-- `a * -(b + c)` → `t1 = b + c` ; `t2 = -t1` ; `t3 = a * t2`.
-- `a + b * c` → `t1 = b * c` ; `t2 = a + t1`.
-- Loop: `i = 1` ; `L1: if i > 10 goto L2` ; `t1 = x * 5` ; `a[i] = t1` ; `i = i + 1` ; `goto L1` ; `L2:`.
+### Worked examples
+**Example 1**: `a * -(b + c)`
+```
+t1 = b + c
+t2 = -t1
+t3 = a * t2
+```
+**Example 2**: `a + b * c` (multiplication first)
+```
+t1 = b * c
+t2 = a + t1
+```
+**Example 3**: `x = (a + b) * (c - d)`
+```
+t1 = a + b
+t2 = c - d
+t3 = t1 * t2
+x = t3
+```
+**Example 4 - loop translation** (`for` becomes labels and jumps):
+```
+i = 1
+L1: if i > 10 goto L2
+    t1 = x * 5
+    a[i] = t1
+    i = i + 1
+    goto L1
+L2:
+```
+**Example 5 - if statement** `if (a < b) x = 1; else x = 2;`
+```
+    if a < b goto L1
+    x = 2
+    goto L2
+L1: x = 1
+L2:
+```
+
+### How TAC is generated (steps)
+1. Lexical analysis makes tokens; syntax analysis builds the **AST**; semantic analysis checks and fills the symbol table.
+2. Traverse the AST; for every operator node create a temporary for its result.
+3. Arithmetic expressions are broken into simple steps; logical expressions (AND/OR/NOT) become conditional jumps.
+4. Control flow: `if` uses conditional jumps; `while` uses a loop label and exit jump; `for` is converted into an equivalent `while`; `goto` is an unconditional jump.
+5. Procedure calls: push arguments, jump to the function, result returned in a temporary.
 
 ### Three ways to store TAC
-| Form | Fields | Good | Bad |
+| Form | Fields | Advantages | Disadvantages |
 |---|---|---|---|
-| **Quadruples** | op, arg1, arg2, result | Easy to reorder code | Many temporaries |
-| **Triples** | op, arg1, arg2 | Less space, no temporaries | Hard to reorder |
-| **Indirect triples** | Pointer list + triples | Easy to reorder, less space | Extra pointer list |
+| **Quadruples** | op, arg1, arg2, result | Easy to reorder code; temporaries found quickly via symbol table | Many temporaries; more time/space |
+| **Triples** | op, arg1, arg2 (result = the triple's own position) | Less space, no explicit temporaries | Hard to reorder; optimization harder; implicit temporaries |
+| **Indirect triples** | A pointer list + triples | Easy to reorder, space-efficient | Extra pointer list; implicit temporaries |
+
+#### Worked example (all three forms)
+Expression `a = b * -c + b * -c`:
+
+Three-address code:
+```
+t1 = uminus c
+t2 = b * t1
+t3 = uminus c
+t4 = b * t3
+t5 = t2 + t4
+a = t5
+```
+**Quadruples**:
+| # | op | arg1 | arg2 | result |
+|---|---|---|---|---|
+| 0 | uminus | c | | t1 |
+| 1 | * | b | t1 | t2 |
+| 2 | uminus | c | | t3 |
+| 3 | * | b | t3 | t4 |
+| 4 | + | t2 | t4 | t5 |
+| 5 | = | t5 | | a |
+
+**Triples** (arguments refer to the number of an earlier triple):
+| # | op | arg1 | arg2 |
+|---|---|---|---|
+| 0 | uminus | c | |
+| 1 | * | b | (0) |
+| 2 | uminus | c | |
+| 3 | * | b | (2) |
+| 4 | + | (1) | (3) |
+| 5 | = | a | (4) |
+
+**Indirect triples**: keep a separate list `35->(0), 36->(1), ...` of pointers; the order of execution is changed by reordering the pointer list, not the triples.
 
 ```mermaid
 flowchart LR
@@ -1713,46 +1847,112 @@ flowchart LR
 ```
 TAC sits between the front end and the back end. It hides the target machine from the earlier phases.
 
-*Source (GfG): Three-Address Code in Compiler; Phases of a Compiler — https://www.geeksforgeeks.org/compiler-design/three-address-code-compiler/ ; https://www.geeksforgeeks.org/compiler-design/phases-of-a-compiler/*
+### Advantages of TAC
+- Machine independent, simple, makes optimization easy, simplifies code generation, readable for debugging.
+- Disadvantage: creates many temporaries and more instructions than the source has statements.
+
+### Common exam traps & quick MCQ facts
+- TAC: **at most 3 addresses** (2 operands + 1 result).
+- Temporaries: `t1, t2, ...`.
+- Quadruple = 4 fields; triple = 3 fields; indirect triple = pointers + triples.
+- Triples have **no result field**; the triple's position is the result.
+- Easy reordering: **quadruples and indirect triples**; hard: **triples**.
+- Intermediate code is **machine independent**; target code is machine dependent.
+- Operator precedence decides the order of the TAC lines (`*` before `+`).
+- Intermediate code generation is the phase **after semantic analysis**, before optimization.
+- Loops/ifs become **labels and goto**.
+
+### How to answer the previous questions
+- This topic has no direct previous-year question yet. Likely patterns:
+  - **"Write three-address code for ..."**: follow precedence, one operator per line, new temporary for every result (examples 1-3).
+  - **"Quadruples, triples, indirect triples"**: draw tables for the same expression (example above).
+  - **"What is intermediate code? Why use it?"**: definition + machine independence + easier optimization.
+  - **"Translate while/if/for"**: labels + conditional/unconditional jumps (examples 4-5).
+
+*Source (GfG): Three-Address Code in Compiler; Phases of a Compiler — https://www.geeksforgeeks.org/compiler-design/three-address-code-compiler/ ; https://www.geeksforgeeks.org/compiler-design/phases-of-a-compiler/ ; the if-statement and (a+b)*(c-d) examples and the triple/indirect-triple tables are standard (not from GfG)*
 
 ## FIRST, FOLLOW & LL(1) Parsing Table (0, 0)
 
 **Why it may come in exams:** "Top-down parsing" is already asked. The computing question after it is "build the LL(1) table" using FIRST and FOLLOW.
 
 ### LL(1) meaning
-- First **L**: read input **left to right**. Second **L**: **leftmost** derivation. **1**: one look-ahead symbol.
-- Also called the **predictive parser** (no backtracking).
+- First **L**: read input **Left to right**. Second **L**: builds a **Leftmost** derivation. **(1)**: one look-ahead symbol.
+- Also called a **predictive parser** (top-down, **no backtracking**). It uses a stack and a parsing table.
 
 ### Conditions for an LL(1) grammar
-- No **left recursion**, no **ambiguity**, and it must be **left factored**.
-- These are necessary but not enough. If the table has **two entries in one cell**, the grammar is not LL(1).
+1. **No left recursion**.
+2. **Unambiguous**.
+3. **Left factored** (no common prefix).
+- These are necessary but **not sufficient**. If any table cell gets **two entries**, the grammar is **not LL(1)**.
+- Equivalent test: for `A -> alpha | beta`, FIRST(alpha) and FIRST(beta) must be **disjoint**; and if one can derive epsilon, FIRST of the other must not overlap FOLLOW(A).
 
-### FIRST and FOLLOW
-- **FIRST(α):** terminals that can appear first in strings derived from α (ε if α can vanish).
-- **FOLLOW(A):** terminals that can appear right after A in some derivation (`$` for the start symbol).
+### FIRST and FOLLOW - rules
+**FIRST(X)** = terminals that can begin strings derived from X (epsilon if X can vanish).
+1. If X is a terminal, FIRST(X) = {X}.
+2. If `X -> epsilon`, add epsilon to FIRST(X).
+3. If `X -> Y1 Y2 ... Yn`, add FIRST(Y1) (minus epsilon). If Y1 can vanish, also add FIRST(Y2), and so on. If all can vanish, add epsilon.
 
-### Building the table
-- For each rule `A → α`:
-  1. For each terminal `a` in FIRST(α), put `A → α` in `M[A, a]`.
-  2. If ε is in FIRST(α), put `A → α` in `M[A, b]` for each `b` in FOLLOW(A) (and `$` if it is in FOLLOW).
+**FOLLOW(A)** = terminals that can appear immediately after A in some derivation.
+1. Put `$` in FOLLOW(start symbol).
+2. If `A -> p B q`, add FIRST(q) minus epsilon to FOLLOW(B).
+3. If `A -> p B`, or `A -> p B q` where q can vanish, add FOLLOW(A) to FOLLOW(B).
+- FOLLOW never contains epsilon.
 
-### Worked example (GfG)
-- Grammar: `E → TE'` ; `E' → +TE' | ε` ; `T → FT'` ; `T' → *FT' | ε` ; `F → id | (E)`.
+### Building the LL(1) table
+For each production `A -> alpha`:
+1. For every terminal `a` in FIRST(alpha), put `A -> alpha` in `M[A, a]`.
+2. If epsilon is in FIRST(alpha), put `A -> alpha` in `M[A, b]` for every `b` in FOLLOW(A) (include `$` if it is in FOLLOW(A)).
+3. Empty cells = syntax error.
+
+### Worked example 1 (expression grammar)
+Grammar: `E -> TE'` ; `E' -> +TE' | epsilon` ; `T -> FT'` ; `T' -> *FT' | epsilon` ; `F -> id | (E)`
+
 | Non-terminal | FIRST | FOLLOW |
 |---|---|---|
 | E | {id, (} | {$, )} |
-| E' | {+, ε} | {$, )} |
+| E' | {+, epsilon} | {$, )} |
 | T | {id, (} | {+, $, )} |
-| T' | {*, ε} | {+, $, )} |
+| T' | {*, epsilon} | {+, $, )} |
 | F | {id, (} | {*, +, $, )} |
+
+Parsing table:
+
 | | id | + | * | ( | ) | $ |
 |---|---|---|---|---|---|---|
 | E | TE' | | | TE' | | |
-| E' | | +TE' | | | ε | ε |
+| E' | | +TE' | | | epsilon | epsilon |
 | T | FT' | | | FT' | | |
-| T' | | ε | *FT' | | ε | ε |
+| T' | | epsilon | *FT' | | epsilon | epsilon |
 | F | id | | | (E) | | |
-- Non-LL(1) example: `S → A | a`, `A → a` gives two entries in `M[S, a]`.
+
+### Worked example 2 - parsing the string `id + id` (table-driven)
+Stack (top at right) starts as `$ E`; input `id + id $`.
+| Stack | Input | Action |
+|---|---|---|
+| $ E | id + id $ | E -> TE' |
+| $ E' T | id + id $ | T -> FT' |
+| $ E' T' F | id + id $ | F -> id |
+| $ E' T' id | id + id $ | match id |
+| $ E' T' | + id $ | T' -> epsilon |
+| $ E' | + id $ | E' -> +TE' |
+| $ E' T + | + id $ | match + |
+| $ E' T | id $ | T -> FT' |
+| $ E' T' F | id $ | F -> id |
+| $ E' T' id | id $ | match id |
+| $ E' T' | $ | T' -> epsilon |
+| $ E' | $ | E' -> epsilon |
+| $ | $ | accept |
+
+### Worked example 3 - non-LL(1) grammars
+- `S -> A | a`, `A -> a`: FIRST(A) = {a} and FIRST(a) = {a} overlap, so `M[S, a]` contains both `S -> A` and `S -> a` - **not LL(1)**.
+- `S -> (L) | a`, `L -> SL'`, `L' -> )SL' | epsilon` (GfG): a conflict appears too, so it is not usable as LL(1) even though it looks well-formed.
+- Lesson: a left-recursion-free, left-factored grammar can still fail LL(1).
+
+### Advantages of LL(1) parsing
+- Decisions with just one look-ahead symbol; no backtracking, so it is fast.
+- Early error detection (empty cell = error immediately).
+- Simple table-driven implementation; predictable.
+- Limitation: cannot handle left-recursive or ambiguous grammars; weaker than LR parsers.
 
 ```mermaid
 flowchart LR
@@ -1763,31 +1963,79 @@ flowchart LR
 ```
 Fix the grammar first, compute the two sets, then fill the table cell by cell.
 
-*Source (GfG): Construction of LL(1) Parsing Table; Types of Parsers in Compiler Design — https://www.geeksforgeeks.org/compiler-design/construction-of-ll1-parsing-table/ ; https://www.geeksforgeeks.org/compiler-design/types-of-parsers-in-compiler-design/*
+### Common exam traps & quick MCQ facts
+- LL(1) = Left-to-right, Leftmost derivation, 1 look-ahead; top-down.
+- FOLLOW of the start symbol always contains `$`.
+- FIRST can contain epsilon; FOLLOW never does.
+- Epsilon productions are placed in the **FOLLOW** columns, others in **FIRST** columns.
+- Two entries in one cell = not LL(1).
+- Left recursion => never LL(1).
+- Every LL(1) grammar is unambiguous; the reverse is not always true.
+- Predictive parser = non-recursive descent using a stack and table.
+
+### How to answer the previous questions
+- This topic has no direct previous-year question yet. Likely patterns:
+  - **"Find FIRST and FOLLOW of the grammar"**: apply the rules, show a table.
+  - **"Construct the LL(1) table"**: use the 3-step table-building rule.
+  - **"Is this grammar LL(1)?"**: check for left recursion/common prefix, then look for multiple entries.
+  - **"Parse the string using the table"**: trace like worked example 2.
+
+*Source (GfG): Construction of LL(1) Parsing Table; FIRST and FOLLOW in Compiler Design; Types of Parsers in Compiler Design — https://www.geeksforgeeks.org/compiler-design/construction-of-ll1-parsing-table/ ; https://www.geeksforgeeks.org/compiler-design/why-first-and-follow-in-compiler-design/ ; https://www.geeksforgeeks.org/compiler-design/types-of-parsers-in-compiler-design/ ; the step-by-step parse trace of id+id is the standard textbook trace (not from GfG)*
 
 ## LR Parsers: LR(0), SLR, CLR, LALR (0, 0)
 
 **Why it may come in exams:** Bottom-up parsing is already asked. Names like SLR, CLR and LALR come up in MCQs about "which parser is used in YACC?".
 
-### LR parsing
-- **L** = left-to-right scan. **R** = **rightmost derivation in reverse**. `LR(k)` uses k look-ahead symbols.
-- Uses a **stack + parsing table** (ACTION and GOTO). Actions: **shift, reduce, accept, error**.
+### LR parsing - the basic idea
+- **L** = scan input **Left to right**. **R** = builds a **Rightmost derivation in reverse**. `LR(k)` = k look-ahead symbols (usually k = 1).
+- It is a **bottom-up** parser: it starts from the input tokens (leaves) and builds the tree up to the start symbol.
+- Parts: an **input buffer**, a **stack** of states, and a **parsing table** with two sections: **ACTION** (for terminals) and **GOTO** (for non-terminals).
+- Actions: **shift** (push next token/state), **reduce** (replace the right side of a rule by its left side), **accept**, **error**.
+- **Handle**: the part of the current string that matches a production's right side and is reduced next.
+- **LR(0) item**: a production with a dot showing how much has been seen, e.g. `E -> E . + T`. The **augmented grammar** adds `S' -> S` so there is one accept state.
 
-### The three main types
+### Four parsers in the family
 | Type | Uses | Table size | Power | Note |
 |---|---|---|---|---|
-| **SLR(1)** | LR(0) items + **FOLLOW** sets for reduce | Smallest | Least | Simple, more conflicts |
-| **CLR(1)** | **LR(1) items** with exact look-ahead | Largest | Most | Hardly used in practice |
-| **LALR(1)** | Merges CLR states with the same LR(0) core | Medium | Nearly CLR | **Used in YACC and Bison** |
+| **LR(0)** | LR(0) items, no look-ahead; reduces on every input | Small | Weakest | Many conflicts |
+| **SLR(1)** | LR(0) items + **FOLLOW** sets for reduce | Smallest | Limited | Simple; more conflicts |
+| **CLR(1)** (Canonical LR) | **LR(1) items** (item + exact look-ahead) | Largest | Most powerful | Mostly theoretical |
+| **LALR(1)** | Merge CLR states with the same LR(0) core | Medium | Nearly CLR | **Used in YACC and Bison** |
+
+### How each is built
+- **SLR(1)**: build LR(0) item sets (CLOSURE and GOTO) from the augmented grammar; shift when the dot is before a terminal; **reduce `A -> alpha` only for terminals in FOLLOW(A)**; GOTO for non-terminals; other entries are errors. Start state: `CLOSURE([S' -> .S])`.
+- **CLR(1)**: build LR(1) item sets; reduce **only on the specific look-ahead symbol**. Start item: `[S' -> .S, $]`.
+- **LALR(1)**: build the LR(1) sets, then **merge states with identical LR(0) cores** by combining their look-aheads; then build ACTION/GOTO from merged states. Merging can introduce reduce-reduce conflicts that CLR did not have, but never new shift-reduce conflicts.
 
 ### Conflicts
-- **Shift-reduce conflict:** parser cannot decide to shift or reduce.
-- **Reduce-reduce conflict:** two rules could be reduced.
-- SLR resolves some using FOLLOW; CLR uses exact look-ahead. LALR merging may add conflicts.
+- **Shift-reduce conflict**: parser cannot decide between shifting and reducing.
+- **Reduce-reduce conflict**: two different rules could be reduced.
+- SLR resolves some LR(0) conflicts using FOLLOW. CLR uses exact look-ahead, so it resolves more.
+- Example: `E -> T + E | T`, `T -> id` is **SLR(1) but not LR(0)** (FOLLOW resolves the conflict).
+- Example for CLR: `S -> AaAb | BbBa`, `A -> epsilon`, `B -> epsilon` - FOLLOW(A) = FOLLOW(B) = {a, b}, so SLR gets a reduce-reduce conflict, but CLR separates them by exact look-ahead (a vs b).
 
-### Compare with other parsers
-- LR is **bottom-up**; handles **left-recursive** grammars; no backtracking.
-- LL is top-down and needs a fixed grammar shape.
+### Language class hierarchy
+`LR(0) < SLR(1) < LALR(1) < CLR(1)` in power (each accepts all grammars of the previous). **Every LL(1) grammar is LR(1)**, but not the reverse.
+
+### Comparison table
+| Feature | SLR(1) | CLR(1) | LALR(1) |
+|---|---|---|---|
+| Table size | Smallest | Largest | Medium (same as SLR) |
+| Grammar power | Limited | Most powerful | Nearly CLR |
+| Decision basis | FOLLOW sets | Exact look-ahead per item | Merged look-aheads |
+| Conflict potential | Higher | Minimal | Moderate |
+| Complexity | Easiest | Most complex | Moderate |
+| Practical use | Educational | Theoretical | **Industry standard (YACC, Bison)** |
+
+### LR vs LL
+| Aspect | LL(1) | LR(1) |
+|---|---|---|
+| Direction | Top-down | Bottom-up |
+| Derivation | Leftmost | Rightmost in reverse |
+| Left recursion | Not allowed | Handled directly |
+| Needs grammar fix | Yes (left factor, remove left recursion) | Usually no |
+| Power | Smaller set of grammars | Larger set |
+| Backtracking | None | None |
 
 ```mermaid
 flowchart LR
@@ -1797,30 +2045,100 @@ flowchart LR
 ```
 Moving right: more power, bigger tables. LALR is the usual practical choice.
 
-*Source (GfG): SLR, CLR and LALR Parsers; Types of Parsers in Compiler Design — https://www.geeksforgeeks.org/compiler-design/slr-clr-and-lalr-parsers-set-3/ ; https://www.geeksforgeeks.org/compiler-design/types-of-parsers-in-compiler-design/*
+### Common exam traps & quick MCQ facts
+- **YACC / Bison use LALR(1).**
+- Most powerful: **CLR(1)**; smallest tables: **SLR(1)** (LALR has the same number of states as SLR).
+- SLR uses **FOLLOW**; CLR uses **LR(1) items with look-ahead**.
+- LR parsing = **rightmost derivation in reverse**.
+- LR parsers can handle **left recursion**; LL cannot.
+- Parser actions: shift, reduce, accept, error.
+- LALR merging can create **reduce-reduce** conflicts, not shift-reduce.
+- Augmented grammar adds `S' -> S`.
+- All LR parsers are bottom-up and deterministic.
+
+### How to answer the previous questions
+- This topic has no direct previous-year question yet. Likely patterns:
+  - **"Which parser does YACC use?"**: LALR(1).
+  - **"Difference between SLR, CLR, LALR"**: comparison table.
+  - **"What are shift-reduce and reduce-reduce conflicts?"**: define both with a one-line example.
+  - **"Why is LR more powerful than LL?"**: handles left recursion, larger grammar class, uses full context.
+
+*Source (GfG): SLR, CLR and LALR Parsers; Types of Parsers in Compiler Design — https://www.geeksforgeeks.org/compiler-design/slr-clr-and-lalr-parsers-set-3/ ; https://www.geeksforgeeks.org/compiler-design/types-of-parsers-in-compiler-design/ ; LR(0) item/handle definitions, the power hierarchy, and the LL-vs-LR table are standard textbook content (not from GfG)*
 
 ## Left Recursion Removal & Left Factoring (0, 0)
 
 **Why it may come in exams:** The chapter asks about top-down parsing and unambiguous grammars. A short grammar-transformation question is a very common follow-up.
 
-### Left recursion
-- A grammar is left recursive if `A → Aα | β` (A appears first on the right side).
-- It makes a top-down parser **loop forever**.
+### Why transform grammars?
+- Top-down parsers (recursive descent, LL(1)) read the input left to right and expand the **leftmost** non-terminal. Two grammar shapes break them: **left recursion** (infinite loop) and **common prefixes** (cannot decide which rule; needs backtracking).
+- So we rewrite the grammar into an equivalent one (same language) that top-down parsers can handle.
 
-### Remove direct left recursion
-- Given `A → Aα | β`, write:
-  - `A → βA'`
-  - `A' → αA' | ε`
-- Example: `S → Sa | Sb | c | d` becomes `S → cS' | dS'` and `S' → aS' | bS' | ε`.
-- **Indirect left recursion** (e.g. `A → Br`, `B → Cd`, `C → At`): substitute productions until it becomes direct, then use the rule above.
+### Left recursion
+- A grammar is **left recursive** if some non-terminal can derive itself as the leftmost symbol: `A -> A alpha | beta`.
+- Why it is bad: to expand A the parser expands A again, and again... an **infinite loop** during parsing.
+- Two kinds:
+  - **Direct (immediate)**: `A -> A alpha`.
+  - **Indirect**: `A -> B r`, `B -> C d`, `C -> A t` - A reaches itself through other non-terminals.
+
+### Removing direct left recursion
+For `A -> A alpha1 | A alpha2 | ... | beta1 | beta2 | ...` (the betas do not start with A), write:
+```
+A  -> beta1 A' | beta2 A' | ...
+A' -> alpha1 A' | alpha2 A' | ... | epsilon
+```
+**Example 1**: `S -> Sa | Sb | c | d`
+- Left-recursive parts: alpha = a, b. Non-recursive parts: beta = c, d.
+- Result: `S -> cS' | dS'` and `S' -> aS' | bS' | epsilon`.
+
+**Example 2** (expression grammar, very common): `E -> E + T | T`
+- alpha = `+T`, beta = `T`.
+- Result: `E -> TE'` and `E' -> +TE' | epsilon`.
+- Similarly `T -> T * F | F` becomes `T -> FT'`, `T' -> *FT' | epsilon`.
+- Check: the new grammar generates `T`, `T+T`, `T+T+T`... the same strings, now **right** recursive.
+
+### Removing indirect left recursion (algorithm)
+1. Order the non-terminals A1, A2, ..., An.
+2. For i = 1..n: for each j < i, **substitute** the productions of Aj into any rule `Ai -> Aj gamma`.
+3. Then remove the **direct** left recursion of Ai with the rule above.
+
+**Example (GfG)**: `A1 -> A2 A3`, `A2 -> A3 A1 | b`, `A3 -> A1 A1 | a`
+- Substitute A1 into A3: `A3 -> A2 A3 A1 | a`.
+- Substitute A2: `A3 -> A3 A1 A3 A1 | b A3 A1 | a` (now direct left recursion).
+- Remove it: `A3 -> b A3 A1 | a | b A3 A1 A' | a A'` and `A' -> A1 A3 A1 | A1 A3 A1 A'`.
+- Final grammar: `A1 -> A2 A3`, `A2 -> A3 A1 | b`, `A3 -> bA3A1 | a | bA3A1A' | aA'`, `A' -> A1A3A1 | A1A3A1A'`.
+- (Time complexity of the algorithm is about O(n.s), n = rules, s = longest rule length.)
 
 ### Left factoring
-- If rules share a prefix: `A → αβ1 | αβ2`, the parser cannot decide which to use.
-- Fix: `A → αA'` and `A' → β1 | β2`.
-- It avoids **backtracking** and helps make the grammar deterministic.
+- If two or more rules for a non-terminal **share a common prefix**: `A -> alpha beta1 | alpha beta2`, the parser cannot tell which rule to choose by looking at the first symbol. Such grammars are called **non-deterministic**.
+- Fix: factor out the **longest common prefix**:
+```
+A  -> alpha A'
+A' -> beta1 | beta2
+```
+- Now the decision is **postponed** until after alpha has been read; no backtracking needed.
 
-### Why needed
-- Required for **LL(1) / recursive descent** parsers. Bottom-up (LR) parsers can handle left recursion directly.
+**Example 1**: `S -> iEtS | iEtSeS | a`
+- Common prefix `iEtS`. Result: `S -> iEtSS' | a` and `S' -> eS | epsilon`.
+
+**Example 2**: `A -> abC | abD | e`
+- Result: `A -> abA' | e`, `A' -> C | D`.
+
+**Example 3**: `Stmt -> if E then Stmt | if E then Stmt else Stmt`
+- Result: `Stmt -> if E then Stmt Stmt'`, `Stmt' -> else Stmt | epsilon`.
+
+### Left recursion vs left factoring
+| Aspect | Left recursion removal | Left factoring |
+|---|---|---|
+| Problem | `A -> A alpha` causes infinite loop | Common prefix causes uncertainty/backtracking |
+| New rule shape | `A -> beta A'`, `A' -> alpha A' / epsilon` | `A -> alpha A'`, `A' -> beta1 / beta2` |
+| Introduces | New non-terminal and epsilon rule | New non-terminal |
+| Needed by | LL(1), recursive descent | LL(1), recursive descent |
+| Order | Usually do first | Then left factor |
+
+### Why needed / who needs it
+- Required for **LL(1) / recursive descent** parsers. They do not work on left-recursive grammars.
+- **Bottom-up (LR) parsers** handle left recursion directly - no removal needed (left recursion is even preferred there).
+- After both transformations the grammar becomes parseable by a recursive descent parser (this does not guarantee LL(1) by itself).
 
 ```mermaid
 flowchart LR
@@ -1830,37 +2148,99 @@ flowchart LR
 ```
 Two small rewrites make a grammar safe for top-down parsers.
 
-*Source (GfG): Removing Direct and Indirect Left Recursion in a Grammar; search summary for Left Factoring — https://www.geeksforgeeks.org/dsa/removing-direct-and-indirect-left-recursion-in-a-grammar/ ; https://www.geeksforgeeks.org/compiler-design/last-minute-notes-compiler-design-gq/ (left factoring taken from search summary only, page not fetched)*
+### Common exam traps & quick MCQ facts
+- Left recursion = non-terminal appears first on the right side of its own rule.
+- After removal, the grammar becomes **right recursive** with an **epsilon** alternative.
+- Left factoring removes **non-determinism** and **backtracking**.
+- Both transformations keep the **same language**.
+- Bottom-up parsers do **not** need left-recursion removal.
+- Indirect left recursion: substitute first, then use the direct rule.
+- A grammar can be left-recursion free yet still not LL(1).
+- `A -> Aa | b` becomes `A -> bA'`, `A' -> aA' | epsilon`.
+
+### How to answer the previous questions
+- This topic has no direct previous-year question yet. Likely patterns:
+  - **"Remove left recursion from ..."**: split alpha/beta, apply the A / A' rule, show the final grammar (examples 1-2).
+  - **"Left factor the grammar"**: find the longest common prefix and apply the rule.
+  - **"What is left recursion? Why a problem?"**: definition + infinite loop for top-down parsers.
+  - **"Which parsers need these?"**: LL(1) and recursive descent; not LR.
+
+*Source (GfG): Removing Direct and Indirect Left Recursion in a Grammar; Left Factoring search summary — https://www.geeksforgeeks.org/dsa/removing-direct-and-indirect-left-recursion-in-a-grammar/ ; https://www.geeksforgeeks.org/videos/left-factoring-left-recursion-and-non-determinism-in-grammar-compiler-design/ (left factoring from search summary only; the page was not fetched) ; left-factoring examples 1-3 and the E -> E+T example are standard textbook examples (not from GfG)*
 
 ## Decidability, Undecidability & the Halting Problem (0, 0)
 
 **Why it may come in exams:** The chapter includes a Turing/PDA-style MCQ. "What is the halting problem?" and "decidable vs undecidable" are short theory questions at the end of any TOC list.
 
+### Key idea (simple first)
+- Some questions about programs have a **yes/no** answer. A problem is **decidable** if some algorithm always finishes and gives the correct yes/no. It is **undecidable** if **no algorithm can ever** do this for all inputs - not because we are not clever enough, but because it is **proven impossible**.
+- In TOC, "problem" and "language" mean the same thing: the language is the set of all "yes" inputs.
+
 ### Three classes
 | Class | Meaning | Machine behaviour |
 |---|---|---|
-| **Decidable** | An algorithm always halts with the right yes/no | TM always halts (recursive language) |
-| **Semi-decidable** | Halts on "yes"; may run forever on "no" | Recursively enumerable |
-| **Undecidable** | No algorithm can answer for all inputs | — |
+| **Decidable** (Recursive, REC) | An algorithm/TM always **halts** with the correct yes/no for every input | TM halts on all inputs |
+| **Semi-decidable / partially decidable** (Recursively enumerable, RE but not REC) | TM halts and accepts "yes" inputs; on "no" inputs it may **run forever** | Halts only on yes |
+| **Undecidable** | No algorithm can answer correctly for all inputs; may still be semi-decidable (or not even RE) | - |
 
-- Every recursive language is also recursively enumerable, but **not every RE language is recursive**.
-
-### Examples
-- **Decidable:** does a DFA accept a string? Is a DFA's language empty? Are two DFAs equivalent?
-- **Undecidable:** the **halting problem**.
-
-### The halting problem
-- Given a program and an input, decide whether the program **halts or runs forever**. **No algorithm can solve it for all programs and inputs.**
-
-### Proving undecidability
-- **Reduction:** if a known undecidable problem P1 reduces to P2, then P2 is also undecidable.
+- A language is **decidable iff it is recursive**.
+- Every **recursive** language is also **recursively enumerable**, but **not every RE language is recursive**.
+- If a language is not even RE, no Turing machine can recognise it.
+- A language is recursive **iff both it and its complement are RE**.
 
 ```mermaid
 flowchart TD
-  P["Problem"] --> D["Decidable: always halts"]
-  P --> S["Semi-decidable: halts on yes"]
-  P --> U["Undecidable: halting problem"]
+  A["All languages"] --> B["Recursively enumerable (RE)"]
+  B --> C["Recursive (decidable)"]
+  C --> D["Context-sensitive, CFL, Regular ..."]
 ```
-Some questions can never be answered by any program. The halting problem is the famous one.
+Regular and context-free languages are inside the decidable class; RE is the bigger circle that includes everything a TM can accept.
 
-*Source (GfG): Decidability and Undecidability in TOC — https://www.geeksforgeeks.org/theory-of-computation/decidability-and-undecidability-in-toc/*
+### Decidable examples
+- **Acceptance** for DFA: given a DFA and a string, does the DFA accept it? (Simulate it - always halts.)
+- **Emptiness** for DFA: does it accept at least one string? (Check reachability of a final state.)
+- **Equivalence** of two DFAs: do they accept the same language?
+- Others (standard): is a string in a CFG's language (CYK algorithm)? Is a CFG's language empty? Is a regular language finite?
+
+### Undecidable examples
+- **The Halting Problem**: given a program (Turing machine M) and an input w, decide whether M **halts or runs forever**. As a language: `L = { <M, w> | M halts on w }`. It is **undecidable** (but semi-decidable: just run M and accept if it halts).
+- **State-entry problem**: does a TM M reach a particular state Q on input w? Undecidable (by reduction from halting).
+- Standard others: whether a TM accepts any string (emptiness for TM), whether two TMs are equivalent, whether a CFG is ambiguous, whether two CFGs are equivalent (not from GfG).
+
+### Why the halting problem is undecidable (proof idea, not from GfG)
+1. Suppose a halting checker `H(P, x)` existed that always answers "halts" or "loops".
+2. Build a program `D(P)` that runs `H(P, P)`; if H says "halts", D loops forever; if H says "loops", D halts.
+3. Run `D(D)`: if D(D) halts then H says halts, so D loops - contradiction. If it loops, H says loops, so D halts - contradiction.
+4. So H cannot exist.
+
+### Reduction method
+- **Principle**: if an undecidable problem **P1 reduces to P2**, then **P2 is also undecidable** (else P1 would be decidable too, a contradiction).
+- **Worked example (GfG) - state entry**: a TM halts when a transition is undefined. Modify M by replacing every undefined transition with a move into state Q. Then M reaches Q iff it would have halted. If state entry were decidable, so would halting be - contradiction. So it is **undecidable**.
+- **Worked example (GfG) - intersection of two regular languages**: given regular L1 and L2 and a string w, is w in both? Simulate both DFAs on w (always halts) and AND the answers. The system always terminates, so the problem is **decidable**.
+
+### Comparison table
+| Property | Decidable | Semi-decidable | Undecidable |
+|---|---|---|---|
+| Halts on yes | Yes | Yes | May not |
+| Halts on no | Yes | Not always | Not always |
+| TM type | Always-halting TM (decider) | Plain TM | None / only semi |
+| Example | DFA acceptance | Halting problem (its yes-set) | Halting problem |
+| Language class | Recursive | RE not recursive | Not recursive |
+
+### Common exam traps & quick MCQ facts
+- Halting problem: **undecidable** but **semi-decidable (RE)**.
+- Recursive languages are closed under **complement**; RE languages are **not**.
+- DFA acceptance, emptiness, equivalence: **decidable**.
+- Decidable = recursive; partially decidable = RE but not recursive.
+- Every regular, context-free and context-sensitive language is decidable.
+- Reduction direction: reduce a **known undecidable** problem **to** the new one.
+- "Does TM M halt on input w?" is undecidable; "Does DFA D accept w?" is decidable.
+- Rice's theorem (non-trivial properties of TM languages are undecidable) - not from GfG.
+
+### How to answer the previous questions
+- This topic has no direct previous-year question yet. Likely patterns:
+  - **"What is the halting problem?"**: definition, language form, undecidable, proof sketch.
+  - **"Decidable vs undecidable"**: three-class table and examples.
+  - **"Is X decidable?"**: if a simulation always halts (DFA-based) it is decidable; if it reduces from halting it is undecidable.
+  - **"Recursive vs recursively enumerable"**: halts always vs may loop; REC is a subset of RE.
+
+*Source (GfG): Decidability and Undecidability in TOC — https://www.geeksforgeeks.org/theory-of-computation/decidability-and-undecidability-in-toc/ ; the halting-problem proof sketch, extra decidable/undecidable examples, complement-closure facts and Rice's theorem are standard TOC textbook content (not from GfG)*
