@@ -1,1 +1,9 @@
 # mechanical-engineering — 17 topics. One line per finished topic: done <topic#> <heading>
+done 1 Engineering Mechanics & Strength of Materials
+done 2 Thermodynamics & Heat Transfer
+done 3 Engineering Materials & Manufacturing | NOTE: no GfG page found for casting/cupola/cast iron; marked not from GfG
+done 4 Machining & Workshop Practice | NOTE: GfG has no lathe/drilling/planer page (404, searches empty); web sources used
+done 5 Industrial & Production Engineering
+done 6 Engineering Drawing
+done 7 Fluid Mechanics
+done 8 Fluid Statics, Bernoulli's Theorem & Flow Measurement
