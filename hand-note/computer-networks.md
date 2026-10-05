@@ -9466,39 +9466,69 @@ This topic has no direct previous question. Likely forms: "Compare WEP, WPA, WPA
 
 ## Spanning Tree Protocol (STP) (0, 0)
 
-### The problem
-When switches are joined with **redundant links** for backup, frames can circle forever. A **broadcast frame** multiplies and eats all bandwidth. This is a **broadcast storm** and can crash the network.
+**Why it may come in exams:** loops, redundancy and switch topics are common; STP appeared as a passing mention in one congestion question, so a direct question is plausible.
+
+### The problem: loops in a switched network
+To get backup, network designers join switches with **redundant links**. But Ethernet frames have **no TTL**, so a frame (especially a **broadcast**) can circle forever. Each loop copies the broadcast again, which eats all bandwidth: a **broadcast storm**. Also the MAC address tables become unstable (MAC flapping). The network can crash within seconds.
+- **Analogy:** a ring road with no exit signs; the same car keeps going around and more cars join until traffic jams.
 
 ### What STP does
-**STP (Spanning Tree Protocol, IEEE 802.1D)** keeps the redundant links but puts some switch ports in **blocking state** so the network becomes a loop-free **tree**. If an active link fails, STP recalculates and unblocks a port. (The word "Bridge" is still used because STP came before switches.)
+**STP (Spanning Tree Protocol, IEEE 802.1D)** keeps the redundant links but puts some switch ports in a **blocking** state, so the network becomes a loop-free **tree**. One switch is elected **root**, shortest paths to it are calculated and the redundant paths stay in **standby**. If an active link fails, STP recalculates and unblocks a port. (The word "Bridge" is used because STP was invented before switches.)
 
 ### Key terms
-- **Bridge ID (BID):** 8 bytes = **2-byte priority + 6-byte MAC address**. Lowest BID wins. If priorities tie, the lower MAC wins.
-- **Path cost:** a number per link based on speed; **faster link = lower cost**.
-- **BPDU (Bridge Protocol Data Unit):** the message switches exchange; the usual one is the **Hello BPDU**, carrying cost and BID.
+- **Bridge ID (BID):** **8 bytes = 2-byte priority + 6-byte MAC address**. **Lowest BID wins.** Default priority = **32768**; if priorities tie, the lower MAC wins.
+- **Path cost:** a number per link from speed; **faster link = lower cost**. Common classic values (not from GfG): 10 Mbps = 100, 100 Mbps = 19, 1 Gbps = 4, 10 Gbps = 2.
+- **BPDU (Bridge Protocol Data Unit):** the message switches exchange; usual is the **Hello BPDU** carrying BID and cost. Sent every **2 s** by default (not from GfG).
+- **Root bridge:** the reference switch. **Root port:** a non-root switch's best port toward the root. **Designated port:** the forwarding port of a segment. **Blocked / alternate port:** does not forward.
 
-### How STP works (three steps)
-1. **Elect the root bridge:** every switch first thinks it is the root; the one with the **lowest BID** wins. **All ports on the root switch forward.**
-2. **Choose root ports:** every other switch picks its **root port** = the port with the **lowest path cost to the root**. It forwards.
-3. **Choose designated ports:** on each segment the switch with the lowest root cost gets the **designated port**, which forwards. **All remaining working ports are blocked** (alternate ports).
+### How STP works (three steps, GfG)
+1. **Elect the root bridge:** every switch first thinks it is the root and sends Hello BPDUs. The one with the **lowest BID** wins. **All ports on the root switch are in forwarding state.**
+2. **Choose root ports:** each non-root switch picks the port with the **minimum path cost to the root** as its **root port** (forwarding).
+3. **Choose designated ports:** on every segment, the switch with the lowest root cost is the designated switch; its port is the **designated port** (forwarding). **All other working ports are blocked.**
 
-### Port states
-**Blocking → Listening → Learning → Forwarding** (and Disabled). Classic STP needs up to about 30–50 seconds to converge (GfG: up to 32 s).
+| Port type | State |
+|---|---|
+| All ports of the root switch | Forwarding |
+| Root port of a non-root switch | Forwarding |
+| Designated ports | Forwarding |
+| All other working ports | Blocking |
+
+### Worked example (three switches, all 100 Mbps)
+SW1, SW2, SW3 are joined in a triangle. All have priority 32768; MACs: SW1 = AA, SW2 = BB, SW3 = CC. Each link costs 19.
+1. **Root:** priorities tie; lowest MAC = AA, so **SW1 is root**. Both its ports forward.
+2. **Root ports:** SW2 reaches SW1 directly (cost 19) or via SW3 (19 + 19 = 38) -> root port = direct link. Same for SW3.
+3. **Segment SW2-SW3:** both have root cost 19; tie broken by lower BID -> **SW2** has the designated port. **SW3's port on this segment is blocked.**
+Result: the triangle becomes a tree (SW2 - SW1 - SW3). If SW1-SW3 fails, SW3's blocked port moves to forwarding via SW2. (Illustrative example, not from GfG.)
+
+### Port states (classic STP, not from GfG)
+**Blocking (20 s) -> Listening (15 s) -> Learning (15 s) -> Forwarding**, plus Disabled. Full convergence takes about **30-50 s** (GfG: up to 32 s for 802.1D; Cisco PVST+ about 50 s).
+- Blocking: receives BPDUs only. Listening: processes BPDUs, no MAC learning. Learning: builds the MAC table, no forwarding. Forwarding: normal.
 
 ### Types of STP (GfG)
 
-| Protocol | Standard | Root bridges | Speed | Load balancing |
-|---|---|---|---|---|
-| STP | IEEE 802.1D | 1 per network | Slowest | No |
-| RSTP (Rapid) | IEEE 802.1w | 1 per network | Fast | No |
-| PVST+ | Cisco | 1 per VLAN | Slow (~50 s) | Yes |
-| RPVST+ | Cisco (802.1w based) | 1 per VLAN | Fast | Yes |
-| MSTP | IEEE 802.1s | 1 per VLAN group | Fast | Yes |
+| Protocol | Standard | Trees | Speed | Load balancing | Vendor |
+|---|---|---|---|---|---|
+| **STP** | IEEE 802.1D | One for the whole network | Slow (up to ~32 s) | No | General |
+| **RSTP** | IEEE **802.1w** | One for the whole network | **Fast** | No | General |
+| **MSTP** | IEEE **802.1s** | One per **group of VLANs** | Fast | Yes | General |
+| **PVST+** | Cisco (802.1D based) | One **per VLAN** | Slow (~50 s) | Yes | Cisco |
+| **RPVST+** | Cisco (802.1w based) | One RSTP **per VLAN** | Fast | Yes | Cisco |
 
-Pros/cons: classic STP is light and widely supported but has no load balancing; RSTP recovers faster but needs more CPU; PVST+/RPVST+ optimise each VLAN but need more resources and are Cisco-only; MSTP groups VLANs (fewer instances) but is harder to set up.
-**Helpers:** **PortFast** (skip the delay on ports with PCs), **BPDU Guard** (shut a port that hears a BPDU).
+**Pros and cons:**
+- **STP:** low CPU/memory, simple, wide support; but no load balancing and the path to root may not be best for all destinations.
+- **RSTP:** loop prevention, much faster, backward compatible with STP; but more CPU/memory, complex in large networks, no per-VLAN load balancing.
+- **MSTP:** groups VLANs and runs RSTP per group; high redundancy, load balancing, lower CPU than per-VLAN; but complex configuration and troubleshooting.
+- **PVST+:** separate tree per VLAN, optimum load balancing, less wasted bandwidth; but slow convergence and more CPU/memory.
+- **RPVST+:** fast recovery plus per-VLAN load balancing; but higher resource use and limited compatibility with non-Cisco devices.
 
-**Why it may come in exams:** loops, redundancy and switch topics are common; STP appeared as a passing mention in one congestion question, so a direct question is plausible.
+### STP protection features (Cisco, not from GfG)
+- **PortFast:** skip the delay on ports with end devices (PCs).
+- **BPDU Guard:** shut a PortFast port that receives a BPDU.
+- **Root Guard:** stop a port from becoming a root port (protects the chosen root).
+- **Loop Guard / UDLD:** protect against one-way link failures.
+
+### STP vs a loop-free design
+Layer-3 routing has a **TTL** field, so loops die out; Layer-2 frames have no TTL, so STP is needed. Link aggregation (LACP) joins parallel links into one logical link so STP sees only one link.
 
 ```mermaid
 flowchart TD
@@ -9508,44 +9538,90 @@ flowchart TD
 ```
 The link between SW2 and SW3 would make a loop, so STP blocks one end. It opens again only if another link fails.
 
-*Source (GfG): working-of-spanning-tree-protocol-stp, types-of-spanning-tree-protocol-stp — https://www.geeksforgeeks.org/working-of-spanning-tree-protocol-stp/*
+### Common exam traps & quick MCQ facts
+- STP = **IEEE 802.1D**; RSTP = **802.1w**; MSTP = **802.1s**.
+- Purpose: **prevent Layer-2 loops** and broadcast storms.
+- Root bridge = **lowest BID** (priority first, then MAC).
+- BID = 2-byte priority + 6-byte MAC (8 bytes).
+- Faster link = **lower path cost**.
+- Blocking ports still receive BPDUs.
+- PVST+ and RPVST+ are **Cisco proprietary**; one tree per VLAN.
+- Only the **root switch** has all ports forwarding.
+- Classic STP is slow (30-50 s); RSTP converges in seconds.
+- Ethernet frames have no TTL, which is why loops are dangerous.
+
+### How to answer the previous questions
+This topic has no direct previous question. Likely forms: "What is STP? Why is it needed?", "How is the root bridge elected?", "Compare STP, RSTP, PVST+, MSTP". Use: loop problem -> STP idea -> 3 steps -> worked example -> types table -> diagram.
+
+*Source (GfG): working-of-spanning-tree-protocol-stp, types-of-spanning-tree-protocol-stp — https://www.geeksforgeeks.org/working-of-spanning-tree-protocol-stp/ , https://www.geeksforgeeks.org/types-of-spanning-tree-protocol-stp/ . Path-cost values, timers, port-state durations, protection features and the worked example are standard knowledge (not from GfG).*
 
 ## Quality of Service (QoS) & Traffic Shaping (0, 0)
 
+**Why it may come in exams:** delay, jitter, VoIP and congestion-control questions already appear.
+
 ### Why QoS?
-Networks carry many kinds of traffic at once. A voice call needs low delay; a file download needs speed. **QoS (Quality of Service)** is a management technique that **prioritises important traffic** so latency-sensitive applications (VoIP, video streaming, gaming) stay reliable.
-**QoS measures:** bandwidth, delay (latency), **jitter** (variation of delay) and packet loss.
+A network carries many kinds of traffic at once. A voice call needs **low delay**; a file download needs **speed and no loss**. **QoS (Quality of Service)** is a set of traffic management and control mechanisms that **give different priority to different applications, users or flows**, or guarantee a performance level (bit rate, delay, jitter, loss) to a flow. It matters most when capacity is not enough, especially for real-time **VoIP, IPTV and video**.
+- **Analogy:** an ambulance lane on a busy road. Ambulances (voice) get priority; trucks (file transfer) can wait.
+
+**QoS measures (flow characteristics):** **bandwidth**, **delay (latency)**, **jitter** (variation in delay) and **packet loss** / reliability.
+
+| Application | Needs |
+|---|---|
+| Voice (VoIP) | Low delay, low jitter; small loss tolerable |
+| Video streaming | High bandwidth, low jitter |
+| Email, file transfer | No loss; delay unimportant |
+| Online gaming | Very low delay |
+
+### How QoS works (GfG mechanisms)
+1. **Packet marking / classification:** packets are labelled (voice, video, data) so devices know their priority. Marks: **DSCP** (IP header) and **CoS** (Ethernet 802.1p).
+2. **Virtual queues:** separate queues per priority; high-priority traffic goes into a faster queue and may get guaranteed bandwidth.
+3. **Bandwidth management:** **shaping** or **policing** keeps each flow within limits so one flow cannot take everything.
+- QoS lowers delay and delay variation, which improves call and video quality.
 
 ### Congestion and traffic shaping
-**Congestion** = too much data at once causing delay, loss or collapse. **Traffic shaping** controls the **amount and rate** of traffic sent into the network. The two main shaping techniques are the leaky bucket and the token bucket.
+**Congestion** = too much data at once causing delay, loss or collapse. **Traffic shaping** controls the **amount and rate** of traffic sent into the network. The two main shaping algorithms are **leaky bucket** and **token bucket**.
 
 ### Leaky bucket
-Data enters a fixed-size buffer (bucket) and is released at a **constant rate**. Excess is discarded when the bucket overflows. It turns bursty input into a smooth output.
-- **Steps (variable-size packets):** at every clock tick set a counter to the capacity; while the counter is bigger than the next packet, send it and subtract its size; wait for the next tick.
-- **Example:** capacity 1000 with packets 200, 400, 450: send 200 (800 left), send 400 (400 left); 400 < 450 so wait for the next tick.
-- Pros: smooth predictable flow, simple. Cons: handles bursts badly, loses packets when full, **wastes bandwidth** when traffic is low.
-- Used in router traffic shaping, QoS bandwidth control, VoIP, streaming, ATM networks.
+Incoming packets are stored in a **fixed-size buffer (bucket)** and released at a **constant rate**. If the bucket is full, new packets are **discarded**. It converts bursty input into smooth, uniform output (like a bucket with a small hole at the bottom).
+- **Steps (variable-size packets, GfG):** at every clock tick set a counter `n` to the capacity; while `n` > size of the head packet, send the packet and subtract its size; when it no longer fits, wait for the next tick.
+- **Worked example 1 (GfG):** `n = 1000`, packets 200, 400, 450.
+  - 1000 > 200 -> send 200, n = 800.
+  - 800 > 400 -> send 400, n = 400.
+  - 400 < 450 -> stop, wait for the next clock tick.
+- **Worked example 2 (GfG simulation):** bucket size = 10 packets, input = 4 per cycle, output = 1 per cycle.
+  - Cycle 1: buffer = 4. Cycle 2: 3 + 4 = 7. Cycle 3: 6 + 4 = 10 (full).
+  - Cycle 4: 9 + 4 = 13 > 10 -> the 4 incoming packets are lost (**packet loss = 4**); buffer = 9 after one packet leaves.
+- **Pros:** prevents spikes, smooth predictable flow, simple, predictable bandwidth. **Cons:** handles bursts badly, loses packets when full, **wastes bandwidth** when traffic is low, poor adaptability.
+- **Uses:** router/switch traffic shaping, QoS bandwidth control, VoIP, video streaming, legacy ATM networks.
 
 ### Token bucket
-**Tokens are added at a constant rate `r`** up to a maximum `B`. A packet can be sent only if a token is available (it uses one). During idle time tokens pile up, so a **burst** can be sent quickly, then the rate falls back to `r`.
-- **Example:** `r = 5 Mbps`, `B = 10 MB`: the sender can burst up to 10 MB immediately, then continues at 5 Mbps.
-- Pros: allows bursts while keeping the average rate under control, tunable, widely used in QoS. Cons: does not guarantee zero loss under heavy congestion; needs careful tuning.
+**Tokens are added at a constant rate `r`** into a bucket up to a maximum capacity **`B`**. A packet can be sent only if enough tokens are available (typically 1 token per byte or per packet) and it **uses** the tokens. During idle time tokens pile up, so a **burst** can be sent fast later, then the rate falls back to `r`.
+- **Steps (GfG):** 1) create bucket; 2) refill tokens at rate `r` until full; 3) packet arrives and token availability is checked; 4) if available, remove a token and transmit; 5) if the bucket is empty, **delay or drop** the packet.
+- **Parameters:** token = permission unit; `r` = average rate; `B` = maximum burst size.
+- **Worked example (GfG):** `r = 5 Mbps`, `B = 10 MB`: after idle time the bucket is full, so the sender can burst **10 MB at once**, then continues at **5 Mbps**.
+- **Small example (ours):** `r = 1 token/s`, `B = 4`, 1 token per packet. Bucket is full; 6 packets arrive at t = 0. Four are sent immediately; the other 2 wait: one is sent at t = 1 s and one at t = 2 s. Average rate stays 1 packet/s after the burst.
+- **Pros:** allows bursts but controls the long-term average; reduces sudden congestion; tunable; widely used in QoS, shaping and policing. **Cons:** no guarantee of zero loss in heavy congestion; needs buffering and careful tuning of `r` and `B`.
+- **Uses:** router/switch QoS, outgoing traffic shaping, ISP bandwidth plans, video bitrate spikes, cloud networking and **API rate limiting**.
+
+### Leaky bucket vs token bucket (GfG)
 
 | Point | Leaky bucket | Token bucket |
 |---|---|---|
-| Output | Constant rate | Allows bursts |
-| When full | Discards packets | Delays or drops if no tokens |
+| What the bucket holds | Packets | Tokens |
+| Output | Constant rate (uniform) | Allows bursts up to `B` |
+| Token dependency | No | Yes |
+| When bucket is full | **Discards packets** | Discards **tokens**, keeps packets |
+| Transmission pattern | Continuous at fixed rate | When tokens are available |
+| Burst handling | Converts to uniform traffic | Allows faster transmission |
 | Flexibility | Rigid | Flexible |
 
 ### Other QoS tools
-- **Classification and marking:** label packets with a class (DSCP in the IP header, CoS in Ethernet).
 - **Queuing:** FIFO, priority queuing, weighted fair queuing, low-latency queuing (strict priority for voice).
-- **Policing:** drops or re-marks traffic above a limit (shaping buffers it instead).
-- **Congestion avoidance:** **RED** (Random Early Detection) drops a few packets early to warn TCP.
-- **Models:** best effort (no guarantee), **IntServ** (reserve resources per flow with RSVP), **DiffServ** (class-based, scalable).
-- Voice/video need low delay and jitter; email and file transfer need no loss but can wait.
-
-**Why it may come in exams:** delay, jitter, VoIP and congestion-control questions already appear.
+- **Policing:** drops or re-marks traffic above a limit (shaping **buffers** it instead).
+- **Congestion avoidance:** **RED** (Random Early Detection) drops a few packets early so TCP slows down.
+- **Models:** **best effort** (no guarantee), **IntServ** (reserve resources per flow with RSVP), **DiffServ** (class-based, scalable).
+- **QoS vs QoE:** QoS is measured in the network (delay, loss); QoE (Quality of Experience) is how happy the user is.
+(Queuing, policing, RED, IntServ/DiffServ notes are standard knowledge, not from the fetched GfG pages.)
 
 ```mermaid
 flowchart LR
@@ -9558,39 +9634,99 @@ flowchart LR
 ```
 Voice packets go into a fast queue and are served first. Normal data waits its turn.
 
-*Source (GfG): leaky-bucket-algorithm, token-bucket-algorithm, congestion-control-in-computer-networks — https://www.geeksforgeeks.org/computer-networks/leaky-bucket-algorithm/*
+### Common exam traps & quick MCQ facts
+- QoS measures: **bandwidth, delay, jitter, packet loss**.
+- **Jitter** = variation of delay; it hurts voice and video most.
+- **Leaky bucket** = constant output, drops packets when full.
+- **Token bucket** = allows bursts; tokens added at rate `r`, capacity `B`.
+- Token bucket full -> tokens are discarded, not packets.
+- Shaping buffers/delays excess traffic; policing drops it.
+- **DSCP** is in the IP header; **DiffServ** uses it.
+- **IntServ** reserves resources (RSVP); **DiffServ** is scalable.
+- VoIP needs low delay; file transfer needs reliability.
+- RED = early random drop for congestion avoidance.
+
+### How to answer the previous questions
+This topic has no direct previous question. Likely forms: "What is QoS?", "Explain leaky bucket / token bucket", "Differentiate them", "Numerical: packets and counter". For numericals use the GfG n = 1000 steps; for theory give the comparison table and the diagram.
+
+*Source (GfG): leaky-bucket-algorithm, token-bucket-algorithm, computer-network-quality-of-service-and-multimedia — https://www.geeksforgeeks.org/computer-networks/leaky-bucket-algorithm/ , https://www.geeksforgeeks.org/computer-networks/token-bucket-algorithm/ , https://www.geeksforgeeks.org/computer-networks/computer-network-quality-of-service-and-multimedia/ (QoS page read via search summary only).*
 
 ## 5G Architecture, Network Slicing & Edge Computing (0, 0)
 
-### 5G basics
-5G is more than a faster 4G. GfG quotes **peak speeds up to 20 Gbps** and average speeds above 100 Mbps (4G max about 1 Gbps), with latency as low as about 1 ms. It uses **OFDM**, **C-RAN** (cloud radio access network) and a **software-based, cloud-built core**.
+**Why it may come in exams:** 5G already appears in MCQ and written questions (launch year, disadvantages, 4G vs 5G); slicing and edge computing are the next-level questions.
 
-### Core network functions (service-based architecture)
-**UDM/UDR** (user data), **AUSF** (authentication), **PCF** (policy rules), **NRF** (directory to find functions), **NSSF** (manages network slicing), **NWDAF** (analytics). Other parts: **UE** (phone), **gNB** (5G base station), **NG-RAN** (radio network), **AMF** (access and mobility), **SMF** (sessions), **UPF** (user data path). **NSA** mode runs 5G radio on a 4G core; **SA** mode is full 5G.
+### 5G basics
+5G is more than a faster 4G. GfG quotes **peak speeds up to 20 Gbps** and average speeds above 100 Mbps (4G max about 1 Gbps), with latency as low as about **1 ms**. It uses **OFDM** over channels of about 100-800 MHz, **C-RAN** (Cloud Radio Access Network) instead of traditional RAN, and a **software-based, cloud-native core** built to the **3GPP** standard. It supports IoT, voice and data together.
+- **Three big service types:** eMBB (fast broadband), URLLC (critical, low delay), mMTC (huge number of IoT devices).
+- **Key technologies:** new spectrum (low, mid and **mmWave** bands), **massive MIMO** and **beamforming**, many **small cells**, network slicing, edge computing.
+
+### 4G vs 5G (GfG table)
+
+| Feature | 4G | 5G |
+|---|---|---|
+| Download speed | 1 Gbps max | 2.5 Gbps max (GfG table); peak up to 20 Gbps in theory |
+| Upload speed | 500 Mbps max | 1.25 Gbps max |
+| RAN | Traditional RAN | **C-RAN** |
+| Latency | About tens of ms (not from GfG) | As low as ~1 ms |
+| Core | EPC (not from GfG) | Cloud-native service-based core |
+GfG itself shows two different speed figures (20 Gbps peak vs 2.5 Gbps in the table), so for exams quote "up to 20 Gbps peak" for 5G and "about 1 Gbps" for 4G.
+
+### 5G system parts
+- **UE:** user equipment (phone). **gNB:** the 5G base station. **NG-RAN:** the radio access network (gNBs).
+- **Core functions (service-based architecture):** NFs expose services to authorised consumers through standard interfaces.
+
+| Function | Purpose |
+|---|---|
+| **AMF** | Access and mobility management (not on the fetched page; standard knowledge) |
+| **SMF** | Session management (standard knowledge) |
+| **UPF** | User-plane path / packet forwarding (standard knowledge) |
+| **NRF** (Network Repository Function) | Directory so network functions can find each other |
+| **PCF** (Policy Control Function) | Policies and access rules |
+| **BSF** (Binding Support Function) | Coordinates multiple PCFs |
+| **SCP** (Service Communication Proxy) | Routes traffic, adds reliability and security |
+| **NSSF** (Network Slice Selection Function) | Chooses the right slice for a service |
+| **UDM / UDR** | User data and authentication credentials |
+| **AUSF** | Authenticates the user |
+| **NWDAF** | Network data analytics for better experience |
+- **NSA vs SA (not from GfG):** **Non-Standalone** uses 5G radio on a 4G core; **Standalone** uses a full 5G core.
 
 ### Network slicing
-A **single physical network is divided into several virtual slices**, each tuned for specific **bandwidth, latency and reliability**.
+GfG: "Network slicing is a 5G technology that allows the creation of **multiple virtual networks over a single shared physical infrastructure**", each slice customised for latency, bandwidth and reliability.
+- **Analogy:** one highway divided into lanes - an ambulance lane (URLLC), a bus lane (eMBB), and a lane for many small scooters (mMTC).
+
 **How it works (three phases):**
-1. **Slice creation and planning:** decide the purpose and needs (bandwidth, latency, reliability, security).
-2. **Resource allocation:** assign compute, spectrum and virtual network functions to each slice.
-3. **Isolation and independent management:** each slice has its own control and management, so a problem in one slice does not hurt the others.
+1. **Slice creation and planning:** the operator defines the purpose from application needs (bandwidth, latency, reliability, security).
+2. **Resource allocation:** spectrum, computing and virtual network functions are assigned to each slice.
+3. **Isolation and management:** each slice has its own control and management; a problem in one slice does not hurt others.
 
 **Three slice categories**
-- **eMBB (enhanced Mobile Broadband):** very high data rates, stable fast Internet – HD video, VR, cloud services.
-- **URLLC (Ultra-Reliable Low-Latency Communication):** extremely low delay and high reliability – autonomous cars, industrial automation, remote surgery, telemedicine.
-- **mMTC (massive Machine-Type Communication):** a huge number of IoT devices at once – smart cities, smart farming.
 
-**Use cases:** smart-city traffic control and lighting, autonomous vehicles (dedicated low-latency resources), Industry 4.0 smart factories.
-**Benefits:** customised resources, better QoS, **multi-tenant** sharing with secure isolation, lower cost, dynamic scaling, contained security incidents.
-**Challenges:** operational complexity and extra signalling, resource competition between slices, interoperability and isolation risks, high upfront investment.
+| Slice | Meaning | Needs | Examples |
+|---|---|---|---|
+| **eMBB** | Enhanced Mobile Broadband | Very high data rate | HD video, VR, cloud services |
+| **URLLC** | Ultra-Reliable Low-Latency Communication | Very low delay, high reliability | Autonomous cars, industrial automation, remote surgery, telemedicine |
+| **mMTC** | Massive Machine-Type Communication | Huge device count, low power | Smart cities, smart farming |
+
+**Use cases:** smart-city traffic and lighting, autonomous vehicles (dedicated low-latency slice), Industry 4.0 smart factories.
+
+| Advantages | Disadvantages |
+|---|---|
+| Customised resources, better performance | Operational complexity, specialist staff needed |
+| Better QoS (low latency, high reliability) | Resource contention if allocation is poor |
+| **Multi-tenancy** with secure isolation | Interoperability and privacy challenges |
+| Lower operating cost | High upfront investment |
+| Dynamic create/modify/scale | Extra signalling |
+| Threats contained by isolation | Isolation risks |
 
 ### Edge computing (MEC)
-**Multi-access Edge Computing** puts computing **close to the user or tower** instead of a far-away cloud. It processes data near where it is created, giving ultra-low latency for critical and interactive applications.
+**Multi-access Edge Computing** places computing **close to the user or the cell tower** instead of a far-away cloud. Data is processed near where it is created, so delay drops to a few milliseconds.
+- **Why:** self-driving cars, AR/VR, factory robots and video analytics cannot wait for a round trip to a distant data centre.
+- In 5G, the core can select a **UPF near the edge** so user traffic goes to a **local data network** (local routing; not from GfG).
+- **Cloud vs edge:** cloud = central, large, higher latency; edge = local, small, very low latency.
+- **Benefits:** low latency, less backbone traffic, better privacy (data stays local). **Limits:** many small sites to manage, limited capacity per site.
 
-### Other 5G technologies
-New spectrum (low, mid and **mmWave** bands), **massive MIMO and beamforming**, and many **small cells**.
-
-**Why it may come in exams:** 5G already appears in MCQ and written questions (launch year, disadvantages, 4G vs 5G); slicing and edge computing are the next-level questions.
+### Worked example: choosing a slice
+A hospital wants remote surgery (needs about 1 ms latency, 99.999% reliability), a campus wants CCTV streaming (needs 100 Mbps) and a farm wants 10,000 soil sensors. Match: surgery -> **URLLC**, CCTV -> **eMBB**, soil sensors -> **mMTC**. (Illustrative example, not from GfG.)
 
 ```mermaid
 flowchart TD
@@ -9603,46 +9739,107 @@ flowchart TD
 ```
 The same core network is cut into slices, each tuned to a different need. Edge servers near the tower cut the delay.
 
-*Source (GfG): network-slicing-in-5g-networks, 5g-network-architecture — https://www.geeksforgeeks.org/computer-networks/network-slicing-in-5g-networks/*
+### Common exam traps & quick MCQ facts
+- 5G peak speed **up to 20 Gbps**; latency about **1 ms**.
+- 5G RAN = **C-RAN**; core = software-based, cloud-native, **service-based**.
+- **eMBB** = broadband; **URLLC** = critical, low delay; **mMTC** = massive IoT.
+- Network slicing = many **virtual networks on one physical network**.
+- **NSSF** selects slices; **NRF** = directory; **PCF** = policy; **AUSF** = authentication; **UDM** = user data.
+- gNB = 5G base station.
+- **MEC** = computing near the tower.
+- mmWave gives speed but short range (needs small cells).
+- Slicing benefits: multi-tenancy and isolation.
+- NSA = 5G radio + 4G core; SA = full 5G.
+
+### How to answer the previous questions
+This topic has no direct previous question. Likely forms: "What is 5G network slicing?", "Explain eMBB, URLLC, mMTC", "What is edge computing?", "4G vs 5G". Use: definition -> 3 slice types table -> 3 phases -> benefits/challenges -> edge computing -> diagram.
+
+*Source (GfG): network-slicing-in-5g-networks, 5g-network-architecture — https://www.geeksforgeeks.org/computer-networks/network-slicing-in-5g-networks/ , https://www.geeksforgeeks.org/computer-networks/5g-network-architecture/ . AMF/SMF/UPF, NSA/SA, edge-computing details and the worked example are standard knowledge (not from GfG).*
 
 ## MPLS (Multiprotocol Label Switching) (0, 0)
 
+**Why it may come in exams:** WAN technologies (SONET, ATM, WDM, VoIP) are already asked; MPLS is the modern WAN core.
+
 ### What is MPLS?
-**MPLS** is a modern packet-forwarding method. Instead of making each router search a big Layer-3 routing table for every packet, MPLS gives packets a **short fixed-length label** and routers forward by the label. Labels create **pre-defined paths** through the network, which gives faster delivery, better QoS, easier traffic engineering and VPN support. MPLS sits **between Layer 2 and Layer 3**, so it is called a **"Layer 2.5" protocol**. It is "multi-protocol" because it can carry many network protocols.
+**MPLS (Multi-Protocol Label Switching)** is an advanced packet-forwarding technique. Instead of every router searching a big Layer-3 routing table for each IP packet, MPLS attaches a **short, fixed-length label** to packets and routers forward by the label alone. Labels create **pre-defined paths** through the network, giving faster delivery, better **QoS**, simpler **traffic engineering** and better **VPN** support.
+- MPLS sits **between Layer 2 (Data Link) and Layer 3 (Network)**, so it is called a **"Layer 2.5" protocol**.
+- It is "multi-protocol" because it can carry many protocols (IP, Ethernet, ATM, Frame Relay) as payload.
+- **Analogy:** a courier sorts parcels by a colour sticker at the first depot; later depots only read the sticker, not the full address.
+
+### Why MPLS? (motivation)
+Traditional IP routing needs a **longest-prefix-match lookup** at every hop. MPLS does a simple **exact-match label lookup**, faster and predictable. It also lets the provider choose paths (traffic engineering) rather than always the shortest path.
 
 ### MPLS header (32 bits)
-Inserted between the Layer-2 and Layer-3 headers:
-- **Label (20 bits):** the identifier for forwarding (0 to 2²⁰ − 1).
-- **EXP (3 bits):** used for QoS/priority.
-- **S – Bottom of Stack (1 bit):** 1 means this is the last label. Labels can be **stacked** for hierarchical routing.
-- **TTL (8 bits):** decremented at each hop; stops endless loops.
+Inserted **between the Layer-2 and Layer-3 headers** (called the "shim" header):
 
-### Router types
-- **CE (Customer Edge) router:** at the customer's border, talks to the provider.
+| Field | Bits | Purpose |
+|---|---|---|
+| **Label** | 20 | Forwarding identifier (0 to 2^20 - 1 = 1,048,575) |
+| **EXP** (Experimental) | 3 | QoS / traffic priority |
+| **S** (Bottom of Stack) | 1 | 1 = last label in the stack |
+| **TTL** | 8 | Decremented each hop; prevents loops |
+Total = 20 + 3 + 1 + 8 = **32 bits (4 bytes)**. Labels can be **stacked** for hierarchical routing (e.g. VPN label + transport label).
+
+```
+| Layer-2 header | MPLS label(s) 32 bits each | IP header | Data |
+```
+
+### Router roles and terms
+- **CE (Customer Edge) router:** at the customer's border; talks to the provider's PE router.
 - **PE (Provider Edge) router:** at the edge of the provider network; **adds and removes labels**.
-- **LSR (Label Switch Router):** inside the core; understands and switches labels. **Ingress LSR** = entry, **Intermediate LSR** = core, **Egress LSR** = exit.
-- Other terms: **LSP** (Label Switched Path – the one-way path a packet follows), **FEC** (Forwarding Equivalence Class – packets treated alike), **LFIB** (label forwarding table).
+- **LSR (Label Switch Router):** core router that understands and switches labels.
+  - **Ingress LSR:** receives packets from CE and starts label assignment (**push**).
+  - **Intermediate (transit) LSR:** swaps labels (**swap**).
+  - **Egress LSR:** ends the MPLS domain and removes the label (**pop**) before sending to CE.
+- **LSP (Label Switched Path):** the one-way path a labelled packet follows.
+- **FEC (Forwarding Equivalence Class):** a group of packets treated the same way (same label/path).
+- **LFIB (Label Forwarding Information Base):** the table mapping incoming label -> outgoing label and interface.
+- **LDP (Label Distribution Protocol):** shares labels between neighbouring routers.
 
 ### Three label operations
 - **Push:** add a label. **Swap:** replace a label with a new one. **Pop:** remove the label.
 
-### Forwarding process
-1. **Ingress (Push):** the CE sends an IP packet to the PE (ingress LSR); the PE picks a label from the destination and adds the MPLS header.
-2. **Core (Swap):** intermediate LSRs look only at the label in their **LFIB**, swap it, and forward.
-3. **Egress (Pop):** the egress PE removes the header and hands the original IP packet to the destination CE.
-Labels are shared between routers using the **Label Distribution Protocol (LDP)**.
+### Forwarding process (step by step)
+1. **Ingress (Push):** the CE sends an IP packet to the PE; the PE decides the FEC from the destination and **pushes** an MPLS header with a label.
+2. **Core (Swap):** each intermediate LSR looks **only at the label** in its LFIB, **swaps** it for the next label and forwards.
+3. **Egress (Pop):** the egress PE **pops** the header and sends the original IP packet to the destination CE.
+Only the edge routers look at the IP header; the core is label-only.
 
-### MPLS VPN
-MPLS separates customers' traffic with separate **label-switched paths**, similar to a VPN but **without encryption**. A normal VPN encrypts data; MPLS isolates it by paths.
+### Worked example (label path)
+Source -> Ingress PE -> LSR1 -> LSR2 -> Egress PE -> Destination.
+
+| Router | Incoming label | Operation | Outgoing label |
+|---|---|---|---|
+| Ingress PE | none (plain IP) | **Push** | 20 |
+| LSR1 | 20 | **Swap** | 35 |
+| LSR2 | 35 | **Swap** | 47 |
+| Egress PE | 47 | **Pop** | none (plain IP) |
+(Numbers are illustrative.) Penultimate hop popping (pop one hop earlier) is used in practice (not from GfG).
+
+### MPLS and VPN
+GfG: "MPLS can separate traffic of different customers similar to VPNs." But MPLS **does not encrypt** data; it **isolates** customer traffic in separate label-switched paths. A normal VPN (IPsec) encrypts data over the public Internet.
+
+| Point | MPLS VPN | Internet (IPsec) VPN |
+|---|---|---|
+| Network | Provider's private network | Public Internet |
+| Encryption | No (isolation only) | Yes |
+| Performance / SLA | Guaranteed, stable, QoS | Best effort |
+| Cost | Higher | Lower |
+| Set-up | Provider-managed | Self-managed |
 
 ### Advantages
-Faster label-based forwarding, supports multiple protocols, **traffic engineering** (steer traffic away from busy links), QoS, scalable Layer-3 VPNs, loop prevention by TTL, fast reroute.
+- Fast label-based forwarding.
+- Supports **multiple protocols**.
+- **Traffic engineering** (steer traffic away from busy links).
+- **QoS** support (EXP bits).
+- Scalable **Layer-3 VPN** support.
+- Reliable: TTL loop prevention, fast reroute.
+
 ### Disadvantages
-Higher cost than plain IP routing, complex configuration and management, weaker security than an encrypted VPN, not suitable for small networks.
-
-**MPLS vs Internet VPN:** MPLS is private, stable, with guaranteed service but costs more; an Internet VPN is cheaper with no guarantee.
-
-**Why it may come in exams:** WAN technologies (SONET, ATM, WDM, VoIP) are already asked; MPLS is the modern WAN core.
+- Higher cost than plain IP routing.
+- Complex configuration and management.
+- **Weaker security** than an encrypted VPN (no encryption).
+- Not practical for small networks.
 
 ```mermaid
 flowchart LR
@@ -9654,42 +9851,106 @@ flowchart LR
 ```
 The label is added once at the entrance, swapped at each hop and removed at the exit.
 
-*Source (GfG): multi-protocol-label-switching-mpls — https://www.geeksforgeeks.org/computer-networks/multi-protocol-label-switching-mpls/*
+### Common exam traps & quick MCQ facts
+- MPLS = **Layer 2.5** (between Data Link and Network).
+- MPLS header = **32 bits**: Label 20, EXP 3, S 1, TTL 8.
+- Operations: **Push, Swap, Pop**.
+- **PE** adds/removes labels; **LSR** swaps labels; **CE** = customer side.
+- Ingress = push; transit = swap; egress = pop.
+- **LDP** distributes labels; **LFIB** is the label table.
+- MPLS VPN = **no encryption**, only isolation.
+- MPLS gives **traffic engineering** and QoS.
+- TTL field stops loops.
+- Label stack is allowed (S bit marks the bottom).
+
+### How to answer the previous questions
+This topic has no direct previous question. Likely forms: "What is MPLS? How does it work?", "Describe the MPLS header", "MPLS vs IP routing", "MPLS VPN". Use: definition + Layer 2.5 -> header table -> roles -> push/swap/pop path table -> advantages/disadvantages.
+
+*Source (GfG): multi-protocol-label-switching-mpls — https://www.geeksforgeeks.org/computer-networks/multi-protocol-label-switching-mpls/ . The worked label table, LFIB/FEC details, penultimate hop popping and the MPLS-vs-IPsec table are standard knowledge (not from GfG).*
 
 ## Load Balancing, Proxy & CDN (0, 0)
 
-### Load balancer
-A **load balancer** is a networking device or software that **distributes incoming traffic among several servers**. Goals: **high availability**, efficient use of servers and high performance. It prevents one server from overloading and crashing.
-- **Algorithms:** round robin (take turns), least connections, IP hash, weighted.
-- **Layer 4 balancer:** uses IP and port. **Layer 7 balancer:** reads HTTP content (URL, cookies).
-- **Health checks:** stop sending traffic to a dead server. Also does SSL termination.
-- Examples: HAProxy, AWS ELB, F5 BIG-IP. Used in clouds, data centres and large web applications.
+**Why it may come in exams:** proxy servers, web caching and clustering have already appeared as one-liners.
 
-### Reverse proxy
-A **reverse proxy** sits between clients and **back-end servers** and forwards requests by rules. Uses: **security** (filters malicious traffic, hides servers), **caching** static content (images, CSS, JavaScript), **SSL/TLS termination**, performance.
-A **forward proxy** sits in front of *users*: hides user IPs, caches pages, filters websites.
+### Load balancer
+A **load balancer** is a networking device or software that **distributes incoming traffic among several backend servers** so no single server is overloaded. Goals: **high availability**, efficient use of servers, high performance and fault tolerance.
+- **Analogy:** the manager of a bank hall who sends each customer to the counter with the shortest queue.
+- **Algorithms:** **round robin** (servers take turns), **weighted round robin** (stronger server gets more), **least connections** (send to the server with fewest active connections), **IP hash** (same client always goes to the same server; useful for sessions).
+- **Layer 4 balancer:** decides by IP address and port (fast). **Layer 7 balancer:** reads HTTP content (URL, cookies, headers) for smarter routing.
+- **Health checks:** the balancer tests servers and **stops sending traffic to a dead one** (automatic failover). It can also do **SSL termination**.
+- **Examples:** HAProxy, **AWS Elastic Load Balancing**, F5 BIG-IP. Used in clouds, data centres and big web applications.
+- **Deployment:** placed between clients and servers.
+
+**Worked example (round robin):** three servers S1, S2, S3 and requests R1-R6 -> R1:S1, R2:S2, R3:S3, R4:S1, R5:S2, R6:S3. If S2 fails a health check, R2 and later go only to S1 and S3. (Example is ours.)
+
+### Proxy server
+- **Forward proxy:** sits in front of **users**. It hides user IP addresses, caches pages, filters websites (e.g. school or office filtering) and can log traffic.
+- **Reverse proxy:** sits in front of **servers**, between clients and back-end servers; forwards requests by configured rules; clients never see the back-end servers.
+  - **Security:** filters malicious traffic, hides server details, DDoS protection, access control.
+  - **Performance:** **caches** static content (images, CSS, JavaScript) and sometimes dynamic content, reducing latency and server load.
+  - **SSL/TLS termination:** does encryption/decryption so back-end servers are relieved.
+
+### Reverse proxy vs load balancer (GfG)
 
 | Point | Reverse proxy | Load balancer |
 |---|---|---|
-| Main goal | Security, performance, caching | Traffic distribution, high availability |
-| Caching | Yes | Usually no |
-| SSL termination | Yes | Yes |
-| Request handling | Routes to the right server | Spreads over many servers |
+| Main goal | Security, performance, caching | Traffic distribution, **high availability** |
+| Functionality | Intermediary handling requests/responses; caching; SSL termination | Spreads traffic over many servers; health checks |
+| Caching | **Yes** (static and some dynamic) | Usually **no** |
+| SSL termination | Yes | Can do |
+| Security | Access control, DDoS protection | Basic IP whitelisting and firewall rules |
+| Placement | In front of web/application servers | Between clients and server farm |
 | Examples | Apache HTTP Server, HAProxy | HAProxy, AWS ELB, F5 BIG-IP |
+They are complementary and are often used together. A reverse proxy with several back-ends is effectively also a load balancer.
 
-### CDN – Content Delivery Network
-A **CDN** is a **distributed network of servers** that improves speed, availability, scalability and reliability of content delivery. **Edge servers** near users cache and serve content.
-**How it works:** 1) user requests content; 2) the CDN finds the user's location; 3) the request goes to the **nearest edge server**; 4) if cached there, it is delivered at once; 5) if not, the edge server fetches it from the **origin server**, stores it and delivers it; 6) later requests are served from the cache.
-- **Components:** edge servers, origin servers, distribution nodes, a control plane (caching, routing, balancing).
-- **Benefits:** faster delivery, better performance, scalability for traffic spikes, redundancy, lower bandwidth cost, security (DDoS protection, encryption).
-- **Types:** public (Cloudflare, Akamai, CloudFront), private (Google Cloud CDN, Netflix Open Connect), P2P, hybrid; **push** CDNs (content uploaded in advance) and **pull** CDNs (fetched on demand).
-- Users: Netflix, YouTube, Amazon, games, software downloads. **Drawbacks:** cost, need for expertise, careful security set-up.
-- A load balancer works at the application/network layer; a CDN works at the content layer.
+### Forward proxy vs reverse proxy
+
+| Point | Forward proxy | Reverse proxy |
+|---|---|---|
+| Represents | The **client** | The **server** |
+| Hides | User identity / IP | Server identity |
+| Typical use | Content filtering, anonymity, caching for users | Protection, caching, load sharing for servers |
+
+### CDN - Content Delivery Network
+A **CDN** is "a distributed network of servers designed to improve the **speed, availability, scalability and reliability** of content delivery." **Edge servers** placed in many regions cache and serve content close to users.
+- **Without CDN:** every request travels to the origin server -> high latency for far users, slowdown in peak traffic, risk of overload and downtime.
+- **With CDN:** requests go to a nearby edge server -> low latency, traffic spread, steady performance in spikes.
+
+**How a CDN works (GfG steps):**
+1. The user requests content from a website.
+2. The CDN finds the user's location and routes the request to the **nearest edge server**.
+3. If the content is **cached** there, it is delivered immediately.
+4. If not, the edge server fetches it from the **origin server**, caches it, and delivers it.
+5. The cached copy stays at the edge for future requests (until it expires).
+
+**Components:** **edge servers** (cache and deliver), **origin server** (the source), **content distribution nodes** (routing/optimisation), **control plane** (software managing caching, routing, load balancing).
+
+**Content types:** **static** (images, logos, CSS, JavaScript; easy to cache) and **dynamic** (social feeds, login data, weather; generated in real time, cached only briefly).
+
+**CDN types:**
+- **Public:** Cloudflare, Akamai, Amazon CloudFront.
+- **Private:** Google Cloud CDN, Netflix Open Connect.
+- **Peer-to-peer:** BitTorrent, webTorrent.
+- **Hybrid:** Microsoft Azure CDN.
+- **Push CDN:** content is **pre-uploaded** to servers (KeyCDN, CDN77). **Pull CDN:** content is **fetched on demand** (CloudFront, Cloudflare).
+
+**Applications:** streaming (Netflix, YouTube), e-commerce (Amazon), software updates, online games, APIs for mobile/web apps.
+
+| CDN benefits | CDN challenges |
+|---|---|
+| Faster load time, lower latency | Extra cost |
+| Better user engagement | Technical expertise and tuning needed |
+| Handles traffic spikes (scalability) | Careful security configuration |
+| Redundancy / reliability | |
+| Lower bandwidth cost at origin | |
+| Security: DDoS protection, TLS, web firewall | |
 
 ### Web caching and clustering
-**Web caching** stores a copy of popular pages closer to the user (proxy servers and CDNs do this). **Clustering** = a group of servers acting as one system for speed or backup.
+- **Web caching** stores a copy of popular pages closer to the user to save time and bandwidth. Proxy servers, browsers and CDNs all cache.
+- **Clustering** = a group of servers working as one system for performance or backup (failover). A load balancer is often the front door of a cluster.
 
-**Why it may come in exams:** proxy servers, web caching and clustering have already appeared as one-liners.
+### Load balancer vs CDN
+A load balancer spreads requests among servers **in one site (or a few)**; a CDN spreads **content** to many geographically distributed edge servers. CDN is about distance and caching; load balancer is about sharing work.
 
 ```mermaid
 flowchart LR
@@ -9700,28 +9961,100 @@ flowchart LR
 ```
 The balancer hands each request to a healthy server so no single server is overloaded.
 
-*Source (GfG): reverse-proxy-vs-load-balancer, what-is-content-delivery-networkcdn-in-system-design, what-is-a-reverse-proxy — https://www.geeksforgeeks.org/system-design/reverse-proxy-vs-load-balancer/*
+### Common exam traps & quick MCQ facts
+- Load balancer goal = **high availability** and even load.
+- Algorithms: round robin, least connections, IP hash, weighted.
+- Forward proxy protects the **client**; reverse proxy protects the **server**.
+- Reverse proxy **caches**; load balancer usually does not.
+- Both can do SSL termination.
+- CDN uses **edge servers** near users; **origin server** holds the original.
+- **Push CDN** = pre-uploaded; **Pull CDN** = on-demand.
+- Examples: Cloudflare, Akamai, CloudFront (public CDNs); HAProxy, AWS ELB, F5 (balancers).
+- Static content is cached easily; dynamic content briefly.
+- CDN reduces latency, origin load and bandwidth cost.
+
+### How to answer the previous questions
+This topic has no direct previous question in its own lists; related one-liners are proxy server, web caching and clustering. Use the forward vs reverse proxy table for "proxy", the CDN steps for "how does a CDN work", and the reverse proxy vs load balancer table for "difference".
+
+*Source (GfG): reverse-proxy-vs-load-balancer, what-is-content-delivery-networkcdn-in-system-design — https://www.geeksforgeeks.org/system-design/reverse-proxy-vs-load-balancer/ , https://www.geeksforgeeks.org/system-design/what-is-content-delivery-networkcdn-in-system-design/ . Algorithm details, forward-proxy table and the round-robin example are standard knowledge (not from GfG).*
 
 ## Link Aggregation (LACP) & Switch Port Security (0, 0)
 
+**Why it may come in exams:** switches, MAC addresses, ARP, VLANs and managed switches appear repeatedly.
+
 ### Link aggregation and LACP
-**LACP (Link Aggregation Control Protocol)** is an **IEEE standard** (802.3ad / 802.1AX) that **combines several physical Ethernet links into one logical link**. It raises bandwidth and reliability, and the group looks like a single interface.
-- **LAG (Link Aggregation Group):** the logical bundle. LACP supports **up to 16 interfaces per group, with a maximum of 8 active** links; the others are **standby**.
-- **Modes:** **Active** – the device starts negotiation by sending **LACPDUs**. **Passive** – it only replies; a bundle forms only if the other side is active.
-- **Load balancing:** traffic is spread over the links by **hashing** MAC, IP or transport-layer information (per packet, flow or socket). One single flow still uses one link.
-- **Benefits:** more capacity (four 1 Gbps links ≈ 4 Gbps), **automatic failover** if a link fails, simpler management, cheaper than buying a faster single link. STP sees the bundle as one link, so nothing is blocked.
-- **LACP vs PAgP:** LACP is the **open IEEE standard**; **PAgP** is Cisco's own. **EtherChannel** is Cisco's name for link aggregation.
-- Works across layers: physical links (L1), MAC and framing (L2), hashing for distribution.
+**Link aggregation** combines several physical Ethernet links into **one logical link**. **LACP (Link Aggregation Control Protocol)** is the **IEEE standard** protocol that **automatically detects and negotiates** this aggregation between connected devices. It raises bandwidth and reliability, and the group looks like a single interface.
+- **Analogy:** four narrow lanes merged into one wide road; if one lane is closed, traffic still flows on the other three.
+- **LAG (Link Aggregation Group):** the logical bundle.
+- **Limits:** up to **16 interfaces** in one group, with a maximum of **8 active** links; the rest are **standby**.
+- **Standards:** **IEEE 802.3ad** (original) and **IEEE 802.1AX** (successor, better fault tolerance, used in data centres).
+- **Modes:**
+  - **Active** - the port sends **LACPDUs** to start and maintain aggregation.
+  - **Passive** - the port only **replies** to LACPDUs; a bundle forms only if the other side is **active**.
+  - Active-active and active-passive form a bundle; **passive-passive does not**.
+- **LACP timers:** **Fast** = LACPDU every **1 s**; **Slow (default)** = every **30 s**. LACP multicast address: **01:80:C2:00:00:02**.
+- **Load balancing:** traffic is spread by **hashing** MAC, IP or TCP/UDP port information (per packet, per flow or per socket). A **single flow still uses one link**, so one download will not exceed one link's speed.
+- **OSI view (GfG):** L1 combines physical links; L2 groups ports and manages MAC addressing; hashing can use L3/L4 info.
+
+### Benefits and limitations
+- **Benefits:** more capacity (four 1 Gbps links = about 4 Gbps total), **automatic failover**, simpler management, cheaper than buying a faster single link. **STP sees the bundle as one link, so no port is blocked** by STP.
+- **Limitations:** needs compatible devices and careful configuration; wrong hashing can cause **packet reordering** or uneven use; strict VLAN handling needed; limited port scalability.
+- **Applications:** switch uplinks in enterprise LANs, data centres, service-provider WAN bundles, high-availability servers (NIC teaming).
+
+### LACP vs PAgP vs EtherChannel
+- **LACP** = open IEEE standard; works across vendors.
+- **PAgP (Port Aggregation Protocol)** = **Cisco proprietary**.
+- **EtherChannel** = Cisco's name for link aggregation (it can use LACP or PAgP).
+(From the earlier GfG search results and standard knowledge.)
+
+### Cisco configuration example (GfG)
+```
+Switch(config)# interface range fa0/0 - 3
+Switch(config-if-range)# channel-group 1 mode active
+Switch(config-if-range)# exit
+Switch# show etherchannel summary
+```
+- Line 1: select interfaces fa0/0 to fa0/3. Line 2: put them into bundle 1 with LACP **active** mode. Line 4: verify the bundle.
+
+### Worked example
+Two switches are joined by 3 x 1 Gbps links in one LAG.
+- Total capacity = 3 Gbps. A single file transfer (one flow) still gets 1 Gbps because its hash picks one link; many flows together can use all 3 Gbps.
+- If one link fails, capacity falls to 2 Gbps automatically; no loop and no outage. (Example is ours.)
 
 ### Switch port security
-Features that protect a switch's ports:
-- **Limit MAC addresses per port** (e.g. max 2) and set a penalty when exceeded: *protect* (drop), *restrict* (drop + log) or *shutdown* (port goes down).
-- **Sticky MAC:** the switch learns and remembers the first MAC addresses.
-- **DHCP snooping:** allow DHCP replies only from trusted ports (stops rogue DHCP servers). **Dynamic ARP Inspection:** stops ARP spoofing.
-- **802.1X:** users must log in before the port works.
-- These stop MAC flooding, ARP spoofing, rogue DHCP servers and unauthorised devices.
+**Port security** is a **Layer-2** defence that restricts unauthorised access to switch ports. GfG: "Ethernet LANs are very much vulnerable to attack as the switch ports are open to use by default." It works in two steps:
+1. **MAC address limiting** - restrict how many MAC addresses can be learned on a port.
+2. **Violation response** - drop traffic or log when an unauthorised device connects.
+- It works **on access ports only** (convert the port to access mode first).
+- Stops **MAC flooding**, unauthorised devices, rogue switches.
 
-**Why it may come in exams:** switches, MAC addresses, ARP, VLANs and managed switches appear repeatedly.
+**Violation modes (GfG)**
+
+| Mode | What happens |
+|---|---|
+| **Protect** | Drops packets from unknown MACs until the count falls below the maximum; **no log** |
+| **Restrict** | Drops like Protect **plus** log message, violation counter and **SNMP trap** |
+| **Shutdown** | Port goes **err-disabled** immediately; stays down until the admin acts (default mode on Cisco) |
+| **Sticky** | **Not a violation mode.** The switch **learns MACs dynamically and saves them** in running config without typing them |
+
+**Configuration (GfG):**
+```
+S1(config)# interface fa0/1
+S1(config-if)# switchport mode access
+S1(config-if)# switchport port-security
+S1(config-if)# switchport port-security mac-address sticky
+S1(config-if)# switchport port-security maximum 2
+S1(config-if)# switchport port-security violation shutdown
+```
+- With maximum 2 and sticky: the **first 2 MACs learned** on the port are stored; a **third** device triggers the configured violation action.
+- Static alternative: `switchport port-security mac-address aa.bb.cc.dd.ee.ff`.
+
+### Other port protection features (not from GfG)
+- **DHCP snooping:** only trusted ports may send DHCP replies (stops rogue DHCP servers).
+- **Dynamic ARP Inspection (DAI):** blocks ARP spoofing.
+- **802.1X:** user must authenticate before the port works.
+- **BPDU Guard / Root Guard:** protect STP.
+- Disable unused ports and put them in an unused VLAN.
 
 ```mermaid
 flowchart LR
@@ -9731,53 +10064,84 @@ flowchart LR
 ```
 Three cables are bundled into one logical link. Traffic is shared between them and continues if one cable fails.
 
-*Source (GfG): link-aggregation-control-protocol (etherchannel-in-computer-network and lacp-vs-pagp seen in search) — https://www.geeksforgeeks.org/computer-networks/link-aggregation-control-protocol/*
+### Common exam traps & quick MCQ facts
+- LACP = **IEEE 802.3ad / 802.1AX**; PAgP = Cisco; EtherChannel = Cisco name.
+- Max **16** links per group, **8 active**.
+- Modes: **Active** starts, **Passive** only replies; **passive-passive fails**.
+- LACP fast = 1 s, slow = 30 s (default).
+- LACP multicast = 01:80:C2:00:00:02.
+- A single flow uses **one** link.
+- Port security works only on **access ports**.
+- Violation modes: **Protect, Restrict, Shutdown**; sticky is not a mode.
+- Shutdown = port disabled until admin re-enables; Restrict = drop + log + SNMP trap.
+- Port security stops MAC flooding and unknown devices.
+
+### How to answer the previous questions
+This topic has no direct previous question. Likely forms: "What is LACP / link aggregation?", "Explain port security and violation modes", "LACP vs PAgP". Use: definition -> modes/limits -> benefits -> config -> port security table.
+
+*Source (GfG): link-aggregation-control-protocol, port-security-in-computer-network — https://www.geeksforgeeks.org/computer-networks/link-aggregation-control-protocol/ , https://www.geeksforgeeks.org/computer-networks/port-security-in-computer-network/ . PAgP/EtherChannel notes, other protection features and the worked example are standard knowledge (not from GfG).*
 
 ## IoT Protocols (MQTT, CoAP, Zigbee, LoRa) (0, 0)
 
-### Why special protocols?
-Small IoT devices have little power, memory and bandwidth, so heavy protocols like plain HTTP are not ideal. Lightweight protocols are used, e.g. **MQTT, CoAP, ZigBee, HTTP and FTP**.
+**Why it may come in exams:** IoT already appears in written questions ("What is IoT?", "components of IoT"); protocol-level questions are the next depth level.
 
-### MQTT – Message Queuing Telemetry Transport
-A communications protocol for IoT devices with **high latency and limited bandwidth**. It is **TCP-based** and uses **publish/subscribe**.
-- **Publisher** sends a message to a **topic**; **subscriber(s)** receive messages from topics they are interested in. They never talk directly; everything goes through a central **broker**.
-- **Broker:** receives messages, filters them by topic and delivers them; it can keep sessions and undelivered messages so subscribers get them after a reconnect.
-- **Topics** are UTF-8 strings with slashes, e.g. `home/kitchen/table`. Wildcards: `+` (one level) and `#` (many levels).
-- **QoS levels:** 0 = at most once, 1 = at least once, 2 = exactly once.
-- Features: retained messages, **Last Will and Testament**, TLS security. Ports **1883** (plain) and **8883** (TLS). Fixed header only **2 bytes**.
-- Pros: light, low power, one-to-many / many-to-one / many-to-many. Cons: slower than CoAP, needs external TLS for encryption, harder to scale globally.
+### Why special IoT protocols?
+Small IoT devices (sensors, wearables) have little **power, memory and bandwidth**. Heavy protocols such as plain HTTP over TCP with big headers are not ideal. So IoT uses **lightweight** protocols: **MQTT, CoAP, Zigbee, HTTP, FTP** and others (GfG IoT page). Both **MQTT and CoAP are application-layer protocols**.
 
-### CoAP – Constrained Application Protocol
-Introduced by the **IETF in 2014**. A **web-like, HTTP-style** application protocol for constrained devices, working over **UDP** (port **5683**). Uses request/response with GET, POST, PUT, DELETE. RESTful, 4-byte header.
+### MQTT - Message Queuing Telemetry Transport
+GfG: "a simple, lightweight messaging protocol used to establish communication between multiple devices", designed for IoT devices with **high latency and limited bandwidth**; a perfect protocol for **machine-to-machine (M2M)** communication. It is **TCP-based** and uses the **publish/subscribe** model.
+- **Analogy:** a newspaper stand. Writers (publishers) drop articles under a heading (topic); readers (subscribers) take the headings they like. They never meet; the stand (broker) does the work.
+- **Publisher:** sends a message on a **topic**. **Subscriber:** receives messages from topics it subscribed to. **Broker:** the central hub that **filters by topic and delivers**; all clients talk **only through the broker**. A broker can handle thousands of clients (depends on implementation).
+- **Decoupling:** publisher and subscriber do not know each other, need not run at the same time.
+- **Offline subscribers:** the broker **buffers messages** and delivers them when the subscriber returns.
+- **Topics:** UTF-8 strings with `/` separators, case-sensitive, e.g. `home/kitchen/table`.
+  - **`+` = single-level wildcard:** `home/+/table` matches kitchen, bedroom and living-room tables.
+  - **`#` = multi-level wildcard:** `home/groundfloor/#` matches everything on that floor.
+- **QoS levels:** **0 = at most once** (fire and forget), **1 = at least once** (may duplicate), **2 = exactly once** (safest, slowest).
+- **Features:** **retained messages** (new subscribers instantly get the last message of a topic), **Last Will and Testament (LWT)** (a pre-set message is sent if a client drops unexpectedly), session management, TLS security with username/password or certificates.
+- **Ports:** **1883** (unencrypted), **8883** (TLS).
+- **Size:** fixed header only **2 bytes**; payload up to **256 MB**.
+- **Pros:** one-to-many, many-to-one, many-to-many; bi-directional; tiny packets; low power; quick delivery.
+- **Cons:** slower send cycles than CoAP; no built-in encryption (needs TLS); topic-based discovery; hard to scale into a global network.
+
+**Worked example:** a temperature sensor publishes `25` to topic `home/livingroom/temp` (QoS 1). A phone app subscribed to `home/+/temp` receives it through the broker. If the app was offline, the broker keeps the message and delivers it on reconnect. (Example is ours, in the style of the GfG JavaScript sample.)
+
+### CoAP - Constrained Application Protocol
+Introduced by the **IETF in 2014** for **constrained environments**. A **web-based, HTTP-like** application protocol that works over **UDP** (port **5683**; not from GfG). Uses **GET, POST, PUT, DELETE**, is **RESTful**, has a **4-byte** header, supports **multicast** (UDP feature) and low overhead. Good for **utility area networks** and LANs.
 
 ### CoAP vs MQTT (GfG)
 
-| Point | CoAP | MQTT |
+| Basis | CoAP | MQTT |
 |---|---|---|
-| Model | Request–response | Publish–subscribe |
+| Full form | Constrained Application Protocol | Message Queuing Telemetry Transport |
+| Model | **Request-response** | **Publish-subscribe** |
 | Messaging | Asynchronous and synchronous | Asynchronous only |
-| Transport | UDP | TCP |
-| Header | 4 bytes | 2 bytes |
+| Transport | **UDP** | **TCP** |
+| Header | **4 bytes** | **2 bytes** |
 | RESTful | Yes | No |
-| Persistence | Not supported | Supported |
+| Persistence | Not supported | Supported (live data) |
+| Message labelling | Yes | No |
+| Use case | Utility area networks | IoT applications |
 | Communication | One-to-one | Many-to-many |
 | LAN effectiveness | Excellent | Low |
 
-### Wireless links for IoT
+### Wireless links for IoT (not from GfG; general knowledge and web summaries)
 
-| Technology | Range | Speed | Power | Use |
+| Technology | Range | Speed | Power | Typical use |
 |---|---|---|---|---|
-| Bluetooth Low Energy | 10–100 m | 1–2 Mbps | Very low | Wearables |
-| Zigbee (IEEE 802.15.4, mesh) | 10–100 m | 250 kbps | Very low | Smart home, lighting |
+| Bluetooth Low Energy | 10-100 m | 1-2 Mbps | Very low | Wearables |
+| **Zigbee** (IEEE 802.15.4, mesh) | 10-100 m | up to **250 kbps** | Very low | Smart home, lighting |
 | Z-Wave | ~30 m mesh | 100 kbps | Low | Home automation |
-| LoRa / LoRaWAN | 2–15 km | 0.3–50 kbps | Very low | Farming, smart meters |
+| **LoRa / LoRaWAN** | **2-15 km** (city-wide per gateway) | up to ~50 kbps | Very low (battery up to ~10 years) | Farming, smart meters |
 | NB-IoT / LTE-M | Cellular | up to ~1 Mbps | Low | City sensors, tracking |
 | Wi-Fi | ~50 m | High | Higher | Cameras, appliances |
 
-**IPv6 and 6LoWPAN:** IoT needs billions of addresses; **6LoWPAN** squeezes IPv6 into tiny 802.15.4 packets.
-**Security issues:** weak default passwords, no updates, botnets (e.g. Mirai). Use encryption, strong logins and updates.
+- **Zigbee:** built on **IEEE 802.15.4** PHY/MAC; adds network layer, application layer and Zigbee Device Objects; **mesh** topology; up to about **65,536** devices; low power, low cost, short range.
+- **LoRa vs LoRaWAN:** **LoRa** = physical layer (license-free sub-GHz bands such as 868/915 MHz) for long-range, low-power links; **LoRaWAN** = MAC/upper layer that manages gateways and end nodes. Good for wide-area (smart city, remote farm) where Zigbee's short range is not enough.
+- **IPv6 and 6LoWPAN:** IoT needs billions of addresses; **6LoWPAN** squeezes IPv6 into tiny 802.15.4 packets.
 
-**Why it may come in exams:** IoT already appears in written questions ("What is IoT?", "components of IoT"); protocol-level questions are the next depth level.
+### Security issues (defensive view)
+Weak default passwords, no updates, open services, **botnets** (e.g. Mirai). Fixes: TLS for MQTT/CoAP (DTLS), strong unique logins, regular firmware updates, network segmentation.
 
 ```mermaid
 flowchart LR
@@ -9786,39 +10150,106 @@ flowchart LR
 ```
 Sensors do not talk to apps directly. They send to the broker, which forwards each message to everyone who subscribed to that topic.
 
-*Source (GfG): introduction-of-message-queue-telemetry-transport-protocol-mqtt, difference-between-coap-and-mqtt-protocols — https://www.geeksforgeeks.org/computer-networks/difference-between-coap-and-mqtt-protocols/*
+### Common exam traps & quick MCQ facts
+- MQTT = **publish/subscribe**, **TCP**, needs a **broker**, header **2 bytes**, ports **1883 / 8883**.
+- CoAP = **request/response**, **UDP**, header **4 bytes**, RESTful, introduced by **IETF 2014**.
+- MQTT QoS: **0, 1, 2** (at most once, at least once, exactly once).
+- Wildcards: **+** one level, **#** many levels.
+- **LWT** = message sent when a client disconnects abnormally.
+- **Retained message** = last message kept for new subscribers.
+- Zigbee = **IEEE 802.15.4**, mesh, 250 kbps; LoRa = long range, low power.
+- 6LoWPAN = IPv6 over low-power wireless.
+- MQTT has no native encryption (use TLS).
+- CoAP is more suited to LAN/utility networks; MQTT to many-to-many M2M.
+
+### How to answer the previous questions
+This topic has no direct previous question. Likely forms: "What is MQTT? Explain publish/subscribe", "Difference between MQTT and CoAP", "Protocols used in IoT". Use: definition -> broker/topic/QoS -> comparison table -> wireless link table.
+
+*Source (GfG): introduction-of-message-queue-telemetry-transport-protocol-mqtt, difference-between-coap-and-mqtt-protocols, introduction-to-internet-of-things-iot-set-1 — https://www.geeksforgeeks.org/computer-networks/introduction-of-message-queue-telemetry-transport-protocol-mqtt/ , https://www.geeksforgeeks.org/computer-networks/difference-between-coap-and-mqtt-protocols/ . Zigbee/LoRa/Z-Wave/NB-IoT table, CoAP port 5683 and the worked example are not from GfG (the GfG search returned no Zigbee/LoRa page; figures were taken from general web summaries and standard knowledge - verify).*
 
 ## Wireshark & Packet Analysis (0, 0)
 
-### What is Wireshark?
-**Wireshark** is a network **protocol analyzer**. It **captures the packets travelling on a network and shows what is inside them**, like an X-ray machine for network communication. It helps you understand traffic flow, find problems and study protocols. Capturing packets is also called **sniffing**. It is free, open source and runs on Windows, macOS and Linux.
-
-### How capturing works
-The network card is put into **promiscuous mode**, so it sees **all packets on the network segment**, not only those addressed to your PC. Captures are saved as **`.pcap` or `.pcapng`** files (Npcap is used on modern Windows). To start, select an interface and click the shark-fin icon.
-
-### Interface (three panes)
-- **Packet List pane:** one line per packet (time, source, destination, protocol, info).
-- **Packet Details pane:** a **layer-by-layer breakdown** of the selected packet (Ethernet → IP → TCP/UDP → application).
-- **Packet Bytes pane:** the raw **hex and ASCII**.
-You can see source and destination addresses (IPv4/IPv6), ports and protocol names.
-
-### Filters
-- **Capture filters:** limit what is **recorded**. Syntax: `host 192.168.1.5`, `net 10.0.0.0/8`, `port 80`, combined with `and`, `or`, `not`.
-- **Display filters:** limit what is **shown** after capture without changing the capture, e.g. `tcp.port == 80 or udp.port == 53`, `ip.addr == 192.168.1.5`, `dns`, `http`.
-- Useful views: **Follow TCP Stream** (see a whole conversation), statistics (protocol hierarchy, conversations, I/O graph).
-
-### What you can see
-The **TCP 3-way handshake**, DNS queries and replies, DHCP DORA, ARP requests and replies, HTTP requests.
-
-### Uses
-Diagnosing network or Wi-Fi problems, finding retransmissions and slow links, spotting unusual or malicious traffic, security investigations and forensics, **testing and debugging network applications**, teaching how protocols work. It can show whether passwords travel in plain text over HTTP or Telnet.
-**Plugins** can add support for new protocols and custom statistics.
-
-### Related tools
-`tcpdump` (command line), NetFlow/sFlow (traffic statistics), SNMP monitors, `nmap` (port scanning).
-**Ethics:** capture only networks you own or have permission to test; sniffing others' traffic is illegal.
-
 **Why it may come in exams:** many questions ask about handshakes, headers, DNS and DHCP, which Wireshark shows directly.
+
+### What is Wireshark?
+**Wireshark** is a network **protocol analyzer**. It **captures the packets travelling on a network and shows what is inside them**, like an **X-ray machine** for network communication. It helps you understand traffic flow, find problems and study protocols. Capturing packets is called **packet sniffing**. It is free, open source and runs on Windows, macOS and Linux.
+- **Analogy:** a post-office inspector who photographs every envelope passing by and lets you read the address labels and contents (if not encrypted).
+- **Key capabilities (GfG):** capture live traffic in **pcap / pcapng** format; detailed packet inspection with powerful filters; troubleshooting, security monitoring and learning.
+
+### How packet capturing works
+- Wireshark puts the **network interface card (NIC) into promiscuous mode**, so it sees **all packets on the network segment**, not only those addressed to your PC. (On a switched network you still see only your own, broadcast and multicast traffic unless the port is mirrored - not from GfG.)
+- Captured traffic is saved as **`.pcap` or `.pcapng`**.
+- Modern Windows uses **Npcap** (Nmap's packet capture library).
+- **Steps to capture:** 1) open Wireshark; 2) select the interface (Wi-Fi/Ethernet); 3) click the **shark-fin** Start button (optionally set a capture filter); 4) generate traffic; 5) stop; 6) analyse and save.
+
+### The three panes (analysis views)
+1. **Packet List pane:** one line per packet - number, time, source, destination, protocol, length, info.
+2. **Packet Details pane:** **layer-by-layer breakdown** of the selected packet (Frame -> Ethernet -> IP -> TCP/UDP -> application).
+3. **Packet Bytes pane:** the raw **hexadecimal and ASCII**.
+You can see source/destination addresses (IPv4/IPv6), ports and protocol names.
+
+### Capture filters vs display filters
+
+| Point | Capture filter | Display filter |
+|---|---|---|
+| When applied | **Before/during** capture | **After** capture |
+| Effect | Limits what is **recorded** | Limits what is **shown**; data is kept |
+| Syntax | BPF style: `host`, `net`, `port` | Wireshark style: `ip.addr ==`, `tcp.port ==` |
+| Use | Save space, reduce noise | Explore the captured data |
+
+**Capture filter types (GfG):**
+
+| Type | Purpose | Example |
+|---|---|---|
+| `host` | Traffic to/from a device | `host 192.168.1.10` |
+| `net` | Traffic in a network | `net 192.168.1.0/24`, `src net 10.0.0.0/8` |
+| `port` | Traffic on a port | `port 80`, `src port 53`, `dst port 443` |
+| Logical operators | Combine conditions | `and`, `or`, `not` |
+Example: `host 10.0.0.5 and not port 22`.
+
+**Display filter examples (GfG):**
+- `tcp.port == 80` - TCP port 80.
+- `ip.addr == 192.168.1.5` - packets from or to that host.
+- `tcp.port == 80 or udp.port == 53` - web or DNS traffic.
+- `http.request.uri contains "login"` - HTTP requests with "login" in the URI.
+- `ip.src == 192.168.0.0/16 and ip.dst == 192.168.0.0/16` - traffic inside the network.
+- Also: `dns`, `http`, `icmp`, `arp`, `tcp.flags.syn == 1`.
+- **Useful views:** **Follow TCP Stream** (read a whole conversation), **Statistics** (protocol hierarchy, conversations, I/O graph).
+
+### Worked example: reading a TCP handshake
+Filter: `tcp.flags.syn == 1 or tcp.flags.ack == 1`. You would see three packets:
+1. Client -> Server: **SYN** (seq = x).
+2. Server -> Client: **SYN, ACK** (seq = y, ack = x + 1).
+3. Client -> Server: **ACK** (ack = y + 1).
+Then HTTP data follows. If the SYN is repeated with no SYN-ACK, the server or port may be unreachable or filtered. (Example is ours.)
+
+### What you can see (protocols)
+The **TCP 3-way handshake**, **DNS** queries and replies, **DHCP DORA** (Discover, Offer, Request, ACK), **ARP** requests and replies, **ICMP** ping, HTTP requests, TLS handshakes (content encrypted).
+
+### Plugins
+Plugins (dissectors) extend Wireshark: deeper insights and custom statistics, support for new or custom protocols, integration with other monitoring tools, better capture-file format handling.
+
+### Applications (GfG)
+- Diagnosing network and **Wi-Fi connectivity** problems.
+- Monitoring devices for **unusual or malicious traffic**.
+- **Testing and debugging** network-enabled applications.
+- **Learning** how protocols work.
+- **Network forensics** and security investigations.
+- Also: finding retransmissions and slow links; checking whether passwords travel in **plain text** over HTTP, FTP or Telnet (not from GfG).
+
+### Related tools (not from GfG)
+`tcpdump` (command-line capture), **tshark** (Wireshark's command-line version), NetFlow/sFlow (traffic statistics), SNMP monitors, **nmap** (port scanning).
+
+### Ethics and law
+Capture only networks you own or have **written permission** to test. Sniffing other people's traffic is illegal in most countries. Encryption (HTTPS, TLS, VPN) protects against sniffing.
+
+### Wireshark vs tcpdump (quick)
+
+| Point | Wireshark | tcpdump |
+|---|---|---|
+| Interface | GUI | Command line |
+| Decoding | Rich, layer-by-layer | Basic text |
+| Best for | Analysis, learning | Quick capture on servers |
 
 ```mermaid
 flowchart LR
@@ -9829,4 +10260,19 @@ flowchart LR
 ```
 The tool copies packets from the wire, applies filters and decodes each layer so a person can read it.
 
-*Source (GfG): wireshark-packet-capturing-and-analyzing — https://www.geeksforgeeks.org/computer-networks/wireshark-packet-capturing-and-analyzing/*
+### Common exam traps & quick MCQ facts
+- Wireshark = **network protocol analyzer / packet sniffer**.
+- NIC in **promiscuous mode** sees all packets on the segment.
+- File formats: **.pcap / .pcapng**; library **Npcap**.
+- **Capture filter** = before capture; **display filter** = after capture.
+- Three panes: **list, details, bytes**.
+- Filter `tcp.port == 80` is a **display** filter; `port 80` is a **capture** filter.
+- Wireshark can show **plain-text passwords** over unencrypted protocols.
+- It shows the TCP handshake, DNS, DHCP, ARP.
+- Use only with permission.
+- Packet sniffing = "X-ray" for the network.
+
+### How to answer the previous questions
+This topic has no direct previous question. Likely forms: "What is Wireshark / packet sniffing?", "Capture vs display filter", "How can you analyse the TCP handshake?". Use: definition -> promiscuous mode -> three panes -> filters table -> uses -> ethics.
+
+*Source (GfG): wireshark-packet-capturing-and-analyzing — https://www.geeksforgeeks.org/computer-networks/wireshark-packet-capturing-and-analyzing/ . Capture steps, switched-network note, handshake and DHCP/ARP details, related tools and the comparison table are standard knowledge (not from GfG).*

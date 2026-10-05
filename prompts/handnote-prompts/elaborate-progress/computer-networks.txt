@@ -48,3 +48,11 @@ done 46 IPv4 to IPv6 Transition Mechanisms (0, 0)
 done 47 Network Virtualization & Cloud Networking (0, 0)
 done 48 VPN & IPsec (0, 0)
 done 49 Wireless Security (WEP, WPA2, WPA3) (0, 0) | NOTE: wpa3-vs-wpa2 page read via search summary only
+done 50 Spanning Tree Protocol (STP) (0, 0)
+done 51 Quality of Service (QoS) & Traffic Shaping (0, 0) | NOTE: QoS multimedia page read via search summary only
+done 52 5G Architecture, Network Slicing & Edge Computing (0, 0) | NOTE: edge computing details not from GfG (search returned patents only)
+done 53 MPLS (Multiprotocol Label Switching) (0, 0)
+done 54 Load Balancing, Proxy & CDN (0, 0)
+done 55 Link Aggregation (LACP) & Switch Port Security (0, 0)
+done 56 IoT Protocols (MQTT, CoAP, Zigbee, LoRa) (0, 0) | NOTE: no GfG page found for Zigbee/LoRa; those facts marked (not from GfG)/(verify)
+done 57 Wireshark & Packet Analysis (0, 0)
