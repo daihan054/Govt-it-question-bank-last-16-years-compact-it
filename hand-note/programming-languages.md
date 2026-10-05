@@ -684,6 +684,13 @@ Every loop, in every language, is really just this same shape: check a condition
 
 This bank's Python topic already touches on Python being "interpreted"; the full comparison of how different language translators actually work is a natural, commonly asked next question.
 
+### Why do we need translators?
+
+- A CPU understands only **machine code** (binary 0s and 1s).
+- Humans write in **high-level languages** (C, Java, Python) or **assembly language** (MOV, ADD).
+- A **language processor (translator)** is a program that converts the human-readable source into machine code.
+- Real-life analogy: a **compiler** is like translating a whole book and then giving you the finished translated book. An **interpreter** is like a live interpreter who translates sentence by sentence while you listen. An **assembler** is like a translator between two very close dialects (assembly and binary).
+
 ### The three kinds of language processor
 
 ```
@@ -698,13 +705,58 @@ Assembler       : translates ASSEMBLY LANGUAGE (human-readable mnemonics
                to the hardware than a compiler's input.
 ```
 
+#### Compiler
+- Reads the complete program, checks it, and produces **object code / executable** (for example `.exe`).
+- Once compiled, the source code is **not needed** to run the program.
+- Compiled code runs **faster** and can be **optimized** well.
+- Shows **all errors after the full scan** (syntax errors and some semantic errors).
+- Disadvantage: compiling a large program takes time; any source change needs **recompilation**.
+- Examples: C, C++, C#, Go, Rust.
+
+#### Interpreter
+- Translates **one statement at a time** and runs it immediately.
+- **No object code is saved**, so the source is needed on every run.
+- Easier to **debug** (it stops at the failing line), more flexible.
+- Slower at run time, because translation happens every time.
+- Examples: Python, Ruby, Perl, MATLAB, PHP (traditionally), JavaScript (traditionally).
+
+#### Assembler
+- Input is **assembly language** (mnemonics such as `MOV AX, 5`), output is **machine code**.
+- Specific to **one CPU architecture** (an x86 assembler cannot be used for ARM).
+- Works in about **two passes**: pass 1 builds the symbol table (labels and addresses), pass 2 generates the machine code.
+- Used in embedded systems, device drivers, boot loaders.
+- Simpler and faster than a compiler, because assembly is almost one-to-one with machine instructions.
+
+### How the three work (step by step)
+
+1. **Compiler:** source -> lexical analysis -> syntax analysis -> semantic analysis -> intermediate code -> optimization -> code generation -> executable.
+2. **Interpreter:** read one statement -> check it -> execute it -> go to the next statement.
+3. **Assembler:** read assembly line -> look up mnemonic in opcode table -> replace labels with addresses -> output binary.
+
+### Comparison table: Compiler vs Interpreter (exam favourite)
+
 | Point | Compiler | Interpreter |
 |---|---|---|
 | Translates | Whole program at once | One statement at a time |
 | Output | A separate executable file | No separate file — runs directly |
 | Speed of the resulting program | Faster (already native code) | Slower (translated on the fly) |
 | Error reporting | All errors after full compilation | Stops at the first error reached |
-| Examples | C, C++ | Classic BASIC, many shells |
+| Source needed to run? | No | Yes, every time |
+| Optimization | Better | Limited |
+| Memory | Needs more (object code is stored) | Less |
+| Best for | Production | Development, learning |
+| Examples | C, C++ | Classic BASIC, many shells, Python |
+
+### Comparison table: Compiler vs Assembler
+
+| Point | Compiler | Assembler |
+|---|---|---|
+| Input | High-level language | Assembly language |
+| Output | Assembly or machine code | Machine code |
+| Phases | Many (lexical, syntax, semantic, ICG, optimization, code gen) | Two passes |
+| Complexity | More complex, more "intelligent" | Simpler |
+| Mapping | One high-level statement -> many machine instructions | About one-to-one |
+| Portability of input | High-level code is portable | Assembly is machine-specific |
 
 ### Hybrid languages
 
@@ -716,6 +768,9 @@ Python  : CPython COMPILES source to bytecode internally, then INTERPRETS
          is usually just called "interpreted"
 ```
 
+- **JIT (Just-In-Time) compiler:** compiles frequently used bytecode into native code at run time, giving near-compiled speed.
+- **Bytecode** is a portable, in-between code. This is how Java achieves "write once, run anywhere".
+
 ```mermaid
 flowchart LR
     S[Source code] --> C{Translator type}
@@ -725,11 +780,60 @@ flowchart LR
 ```
 The one thing all three share is turning something humans can read into something the CPU can actually execute — they just differ in *when* that translation happens and *what* they translate from.
 
-*Source (GfG): Language Processors: Assembler, Compiler and Interpreter, Difference Between Compiler and Interpreter — https://www.geeksforgeeks.org/computer-science-fundamentals/language-processors-assembler-compiler-and-interpreter/, https://www.geeksforgeeks.org/compiler-design/difference-between-compiler-and-interpreter/*
+### Small example: same program, different processing
+
+```c
+#include <stdio.h>
+int main() {
+    printf("Hello");
+    return 0;
+}
+```
+- Compiled: `gcc hello.c -o hello` creates the file `hello`; run `./hello` -> prints `Hello`. The source is no longer needed.
+- If line 3 had a missing `;`, the compiler reports the error **before** anything runs. In an interpreted language the earlier lines would already have run before the faulty line is reached.
+
+### Other related terms
+- **Linker:** joins object files and libraries into one executable.
+- **Loader:** loads the executable into memory to run.
+- **Preprocessor:** handles `#include`, `#define` before compilation (C/C++).
+- **Cross compiler:** runs on one machine but makes code for a different machine.
+- **Decompiler / disassembler:** machine code back to a higher form.
+
+### Common exam traps & quick MCQ facts
+- Compiler = whole program; interpreter = line by line.
+- Assembler converts **assembly -> machine code** (not high-level code).
+- The compiler produces an object/executable file; the interpreter does not.
+- Interpreted programs are slower; compiled programs are faster.
+- Compiler lists all errors together; interpreter stops at the first.
+- C and C++ are compiled; Python, Ruby, Perl are interpreted.
+- Java is both: compiled to bytecode (`.class`), then interpreted/JIT by the JVM.
+- A compiler for one machine producing code for another is a **cross compiler**.
+- Assemblers are architecture-specific.
+- The source code is not required after compilation, but is required for interpretation.
+- Debugging is generally easier with an interpreter.
+- Assembler is usually two-pass.
+
+### How to answer the previous questions
+
+There is no previous question in this exact topic, but these patterns are likely:
+- **"Define compiler / interpreter / assembler."** Give one line each from the three-processor box above.
+- **"Difference between compiler and interpreter."** Draw the comparison table; give at least 5 points (unit translated, output, speed, errors, source needed).
+- **"Which translates assembly to machine code?"** Assembler.
+- **"Is Java compiled or interpreted?"** Both: `javac` -> bytecode -> JVM interprets/JIT.
+- **"Name a compiled and an interpreted language."** C/C++ and Python/Ruby.
+- **"Role of linker/loader?"** See the related terms list.
+
+*Source (GfG): Language Processors: Assembler, Compiler and Interpreter, Difference Between Compiler and Interpreter, Difference between Compiler and Assembler — https://www.geeksforgeeks.org/computer-science-fundamentals/language-processors-assembler-compiler-and-interpreter/, https://www.geeksforgeeks.org/compiler-design/difference-between-compiler-and-interpreter/, https://www.geeksforgeeks.org/compiler-design/difference-between-compiler-and-assembler/*
 
 ## Generations of Programming Languages (1GL–5GL) (0, 0)
 
 Given this bank's mix of Python, .NET/VB and Android-language questions, a question tracing how programming languages evolved into today's high-level languages is a plausible, classic exam topic.
+
+### What is a "generation"?
+
+- A **generation** groups languages by how far they are from the hardware and how close they are to human thinking.
+- Each new generation is **easier for humans** but needs **more translation work** for the machine.
+- Real-life analogy: giving directions. 1GL = "turn the steering 12 degrees", 2GL = "turn left at the mosque", 3GL = "go to the airport by this route", 4GL = "take me to the airport", 5GL = "get me there in the cheapest way before 5 pm".
 
 ### The five generations
 
@@ -772,11 +876,93 @@ flowchart LR
 ```
 Each generation moves further away from what the *hardware* needs to hear, and closer to how a *human* naturally describes the problem.
 
+### Each generation in detail
+
+#### 1GL - Machine language
+- Written in **binary** (or sometimes hex). Example: `10110000 01100001`.
+- **No translator needed** - the CPU runs it directly.
+- Advantages: fastest execution, no translation overhead.
+- Disadvantages: very hard to learn, read, debug; different for every CPU.
+
+#### 2GL - Assembly language
+- Uses **mnemonics**: `MOV AX, 5`, `ADD AX, BX`.
+- Needs an **assembler** to convert to machine code.
+- Advantages: easier than binary, easier to modify and fix errors.
+- Disadvantages: **machine-dependent** (each architecture has its own instruction set), still long and tedious.
+- Used in device drivers, embedded systems, boot loaders.
+
+#### 3GL - High-level (procedural) languages
+- English-like statements: `if`, `while`, `printf`.
+- Languages: C, Pascal, FORTRAN, COBOL; C++, Java are also 3GL.
+- Advantages: easy to read, fewer lines, **portable** to other machines.
+- Disadvantages: needs a **compiler or interpreter**; a different compiler per machine.
+
+#### 4GL - Non-procedural languages
+- Tell the computer **what** result you want, not **how**.
+- Examples: SQL, FoxPro, Focus, report generators.
+- Advantages: easy to learn, **faster application development**, fewer errors.
+- Disadvantages: high memory use, **less control of hardware**, less flexible.
+
+Example (4GL, SQL):
+```sql
+SELECT name FROM student WHERE marks > 80;
+```
+You never write a loop; the database decides how to find the rows.
+
+#### 5GL - Constraint / AI languages
+- Programmer defines **constraints or facts**; the system finds the solution.
+- Examples: **Prolog**, **LISP** (also Mercury, OPS5).
+- Used in artificial intelligence, expert systems, natural-language processing.
+- Advantages: automated decision-making, less programmer effort.
+- Disadvantages: complex, needs expensive resources.
+
+### Low-level vs high-level
+
+| Point | Low-level (1GL, 2GL) | High-level (3GL and above) |
+|---|---|---|
+| Closeness | Near hardware | Near human |
+| Portability | Machine-dependent | Mostly portable |
+| Speed | Fastest | Slower (translation) |
+| Ease | Hard | Easy |
+| Translator | None / assembler | Compiler / interpreter |
+
+### Procedural vs non-procedural
+- **Procedural (3GL):** lists the steps (HOW). Example: C loop to find the maximum.
+- **Non-procedural (4GL):** states the result (WHAT). Example: SQL `SELECT MAX(marks)`.
+
+### Common exam traps & quick MCQ facts
+- 1GL = machine language; 2GL = assembly; 3GL = high-level; 4GL = non-procedural; 5GL = AI.
+- Machine language needs **no translator**.
+- Assembly needs an **assembler**.
+- C, Pascal, FORTRAN, COBOL, C++, Java are **3GL**.
+- SQL and FoxPro are **4GL** (not 3GL).
+- Prolog and LISP are **5GL / AI languages**.
+- Only 1GL and 2GL are **machine-dependent** (low-level).
+- 4GL is also called a **non-procedural** or "very high-level" language.
+- 5GL is based on **constraints/logic**, not algorithms.
+- The fastest generation to execute is 1GL; the easiest to program is the highest.
+- "Which generation does SQL belong to?" -> 4th.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"Name the generations of programming language."** List 1GL-5GL with one example each (table above).
+- **"Which language is machine language / assembly?"** 1GL binary; 2GL mnemonics.
+- **"SQL belongs to which generation?"** 4GL, non-procedural.
+- **"Difference between low-level and high-level language."** Use the comparison table above.
+- **"Write advantages/disadvantages of assembly language."** Use the 2GL bullets.
+- **"What is a 5GL?"** Constraint-based AI languages such as Prolog.
+
 *Source (GfG): Generations of Programming Languages — https://www.geeksforgeeks.org/blogs/generation-programming-languages/*
 
 ## Static vs Dynamic Typing (0, 0)
 
 Since this bank's Python topic already tests that Python is dynamically typed (no type declarations needed), a dedicated compare-and-contrast question against statically typed languages is a plausible next step.
+
+### What is a "type"?
+- A **data type** tells what kind of value a variable holds (integer, string, float) and what you may do with it.
+- **Type checking** = verifying that operations match the types (you cannot subtract a string from a number).
+- The question is **when** the check happens: before running (static) or while running (dynamic).
 
 ### The core difference
 
@@ -800,6 +986,37 @@ Dynamic typing    : a variable's type is checked at RUNTIME, decided by
 | Flexibility | Lower | Higher |
 | Examples | C, C++, Java | Python, JavaScript, Ruby |
 
+### Static typing in more detail
+- Types are known **before** execution; the compiler rejects mismatches.
+- Some languages need **explicit declaration** (C, C++, Java). Others have **type inference** (Scala, Haskell) - still static, but the compiler guesses the type.
+- Java example:
+```java
+String a;
+a = "Java is good";   // OK
+a = 5;                // COMPILE ERROR: int cannot be converted to String
+```
+- Line 3 fails during compilation, so the program never runs.
+
+### Dynamic typing in more detail
+- Types belong to **values**, not variables; a variable can change type.
+- Python example:
+```python
+a = "hello"
+print(type(a))   # <class 'str'>
+a = 5
+print(type(a))   # <class 'int'>
+```
+- Functions work with many types:
+```python
+def add(a, b):
+    return a + b
+
+print(add('hello', 'world'))   # helloworld  (concatenation)
+print(add(2, 4))               # 6           (addition)
+```
+- The risk: `add("a", 4)` crashes with a `TypeError` only **when that line executes**.
+- Without annotations, it is unclear what a function expects.
+
 ### Trade-offs
 
 ```
@@ -812,7 +1029,22 @@ Dynamic typing risk            : a type-related bug can lie hidden until
                               that exact code path finally runs in
                               production
 ```
+
+### Duck typing
 - **Duck typing** (common in Python) takes dynamic typing further: an object is usable wherever its *behaviour* fits ("if it walks like a duck and quacks like a duck..."), regardless of its declared class.
+- It is related to dynamic typing: the **methods an object has** matter more than its class.
+```python
+class Duck:
+    def quack(self): print("Quack")
+class Dog:
+    def bark(self): print("I just bark")
+
+def make_it_quack(animal):
+    animal.quack()
+
+make_it_quack(Duck())   # works
+make_it_quack(Dog())    # AttributeError - no quack()
+```
 
 ```mermaid
 flowchart LR
@@ -821,11 +1053,52 @@ flowchart LR
 ```
 The same underlying question — "what type is this variable?" — is simply answered at a different stage of the program's life by the two approaches.
 
+### Strong vs weak typing (do not confuse!)
+- **Static/dynamic** = WHEN types are checked.
+- **Strong/weak** = how strictly the language stops mixing types.
+- Python is **dynamic and strong** (`"5" + 3` is an error). JavaScript is **dynamic and weak** (`"5" + 3` gives `"53"`). C is **static but fairly weak** (implicit casts allowed).
+
+### Languages quick list
+
+| Static | Dynamic |
+|---|---|
+| C, C++, Java, C#, Go, Rust, Pascal, Scala, Haskell | Python, JavaScript, Ruby, PHP, Perl |
+
+Note: modern Python allows optional **type hints** (`def f(x: int) -> int`), checked only by external tools, not at runtime.
+
+### Common exam traps & quick MCQ facts
+- Static = checked at **compile time**; dynamic = checked at **runtime**.
+- Python is **dynamically typed** (and strongly typed).
+- Java, C, C++ are **statically typed**.
+- Declaring a type is typically required in static languages, not in dynamic ones.
+- Dynamic languages let one variable hold different types over time.
+- Static typing catches type errors **earlier**.
+- Dynamic typing is more flexible but may hide bugs until run time.
+- Duck typing belongs with dynamic typing.
+- Type inference (Haskell, Scala) is **still static**.
+- JavaScript, PHP, Ruby, Perl are dynamic.
+- Static languages are often faster since types are known in advance.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"Python is ___ typed."** Dynamically typed.
+- **"Difference between static and dynamic typing."** Reproduce the table (when checked, declaration, errors, flexibility, examples).
+- **"What is duck typing?"** Give the quote and the quack() example.
+- **"Which of these is statically typed: Python, Java, Ruby?"** Java.
+- **"Write one advantage of each."** Static: early errors; dynamic: flexibility.
+
 *Source (GfG): Type Systems: Dynamic Typing, Static Typing & Duck Typing — https://www.geeksforgeeks.org/python/type-systemsdynamic-typing-static-typing-duck-typing/*
 
 ## Compiled vs Interpreted Languages (0, 0)
 
 This bank's Python and .NET topics already touch on how those specific languages run; a direct compiled-vs-interpreted comparison across languages generally is a natural, closely related next question.
+
+### Big idea: WHEN is the code translated?
+- A computer runs only machine code. High-level source must be translated.
+- **Compiled language:** translated **before** running (ahead of time).
+- **Interpreted language:** translated **while** running (line by line).
+- Analogy: a compiled program is a **printed, translated book**; an interpreted program is a **live translator** who must be present every time.
 
 ### The core difference
 
@@ -845,6 +1118,34 @@ Interpreted language   : the source is translated and run STATEMENT BY
 | Portability | Needs recompiling per platform | Same source often runs anywhere the interpreter exists |
 | Memory management | Manual (in languages like C) | Often automatic |
 
+### More comparison points
+
+| Point | Compiled | Interpreted |
+|---|---|---|
+| Translation tool | Compiler | Interpreter / runtime environment |
+| Output | Standalone executable (`.exe`) | No separate native executable |
+| Error detection | Before the program runs | When the faulty line executes |
+| After changing code | Must recompile | Just run again (no rebuild) |
+| Startup | Fast (already native) | Slower (translation first) |
+| Overhead | Less after compile | Extra overhead at run time |
+| Typical use | Operating systems, games, embedded | Scripting, web, automation, AI |
+
+### Examples and where they are used
+- **Compiled:** C (operating systems, embedded), C++ (games, high-performance apps), Go (cloud, networking), Rust (system programming).
+- **Interpreted:** Python (AI, data analysis, automation), JavaScript (web and server), Ruby (web apps), PHP (server-side web).
+
+### Life cycle of each
+
+**Compiled (C):**
+1. Write `hello.c`.
+2. Compile: `gcc hello.c -o hello` (errors are listed now).
+3. Run `./hello` as many times as you like - no source needed.
+
+**Interpreted (Python):**
+1. Write `hello.py`.
+2. Run: `python hello.py` - the interpreter reads and executes line by line.
+3. Change the file and run again immediately; you must ship the source and an interpreter.
+
 ### The hybrid middle ground
 
 ```
@@ -855,6 +1156,8 @@ Python    : CPython compiles source to bytecode, then interprets it
 C#         : compiled to CIL, then JIT-compiled to native code by the CLR
 ```
 - The clean "compiled vs interpreted" split is really a spectrum in modern languages — most popular languages today use *some* combination of both stages rather than sitting purely at one end.
+- **Bytecode** is a portable intermediate code; **JIT** compiles hot parts to native code at run time.
+- Java's slogan: **"write once, run anywhere"** works because the same bytecode runs on any JVM.
 
 ```mermaid
 flowchart LR
@@ -864,7 +1167,37 @@ flowchart LR
 ```
 Most languages a student meets today — Java, Python, C# — actually live in that hybrid middle category, even though they're often casually labelled "compiled" or "interpreted" for simplicity.
 
-*Source (GfG): Compiled vs Interpreted Language — https://www.geeksforgeeks.org/compiler-design/difference-between-compiled-and-interpreted-language/*
+### Advantages and disadvantages
+
+| | Compiled | Interpreted |
+|---|---|---|
+| Advantages | Fast, optimized, source not needed, harder to copy | Easy to debug, quick testing, portable, flexible |
+| Disadvantages | Compile time, platform-specific build, harder debugging | Slow, source required, more run-time memory/CPU |
+
+### Common exam traps & quick MCQ facts
+- Compiled = translate **before** run; interpreted = **during** run.
+- C, C++, Go, Rust are compiled.
+- Python, Ruby, PHP, JavaScript, Perl are interpreted (traditionally).
+- Java is **both**: bytecode + JVM.
+- C# compiles to CIL; the CLR JIT-compiles it.
+- Compiled programs run faster.
+- Interpreted languages are easier to debug.
+- Interpreted source is needed at every run; compiled executables run without source.
+- Compiled code is platform-specific; interpreted code is portable if an interpreter exists.
+- "Language is compiled or interpreted" is really a property of the **implementation**, not only the language.
+- Error timing: compiled -> before run; interpreted -> at the failing line.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"Differentiate compiled and interpreted languages."** Table above with 5-6 points.
+- **"Name two of each."** C, C++ / Python, Ruby.
+- **"Is Java compiled or interpreted?"** Hybrid: javac -> bytecode -> JVM.
+- **"Which is faster and why?"** Compiled; already native code, optimized.
+- **"Which is easier to debug?"** Interpreted, errors per line.
+- **"What is bytecode / JIT?"** See the hybrid section.
+
+*Source (GfG): Compiled vs Interpreted Language — https://www.geeksforgeeks.org/compiler-design/difference-between-compiled-and-interpreted-language/, https://www.geeksforgeeks.org/difference-between-compiled-and-interpreted-language/*
 
 ## JavaScript & Web Scripting (0, 0)
 
@@ -873,6 +1206,11 @@ Given this bank already covers Python and Android/mobile languages, JavaScript �
 ### What JavaScript is
 
 A lightweight, **interpreted**, single-threaded scripting language that runs directly in the web browser, letting a page respond to clicks, keystrokes and other events **without** needing to reload from the server every time.
+
+- HTML = structure (the skeleton), CSS = style (the clothes), **JavaScript = behaviour (the muscles)**.
+- Created by **Brendan Eich** at Netscape in 1995 (not from GfG). Despite the name, it is **not Java**.
+- Standardised as **ECMAScript** (ES6 / ES2015 added `let`, `const`, arrow functions, classes) (not from GfG).
+- Modern engines (like V8 in Chrome and Node.js) mix interpreting and JIT compiling, so it is "both" in practice.
 
 ### Key characteristics
 
@@ -886,6 +1224,10 @@ Event-driven               : code reacts to things HAPPENING (a click, a
 Supports OOP and functional styles : objects/prototypes AND first-class
                          functions
 ```
+
+- **Single-threaded:** one task at a time, but **asynchronous** operations (timers, fetching data) do not freeze the page.
+- **Asynchronous:** callbacks, promises and `async/await` handle slow work.
+- **Paradigms:** imperative (procedural, object-oriented) and declarative (e.g. arrow functions).
 
 ### Where JavaScript runs today
 
@@ -904,6 +1246,54 @@ Frameworks/libraries       : React, Angular, Vue.js (front-end); Express
 | Common uses | Interactive web pages, servers (Node.js), mobile (React Native) |
 | Key frameworks | React, Angular, Vue, Node.js |
 
+### Hello World
+
+In a browser:
+```html
+<html>
+  <body>
+    <h1>Check the console for the message!</h1>
+    <script>
+      console.log("Hello, World!");
+    </script>
+  </body>
+</html>
+```
+- `<script>` embeds JavaScript in HTML.
+- `console.log()` prints to the developer console (press F12).
+
+On a server with Node.js: save `console.log("Hello, World!");` as `index.js` and run `node index.js`.
+
+### Core language basics (quick)
+
+```javascript
+let name = "Rafi";        // block-scoped, can change
+const PI = 3.14;          // cannot be reassigned
+var old = 10;             // old style, function-scoped
+
+function add(a, b) { return a + b; }
+const add2 = (a, b) => a + b;     // arrow function
+
+if (add(2, 3) > 4) { console.log("big"); }
+for (let i = 0; i < 3; i++) { console.log(i); }   // 0 1 2
+```
+- Data types: Number, String, Boolean, Undefined, Null, Object, Symbol, BigInt.
+- `==` compares after type conversion; `===` compares value **and** type (`5 == "5"` true, `5 === "5"` false).
+
+### Changing a web page (DOM)
+
+```html
+<button onclick="hi()">Click</button>
+<p id="msg"></p>
+<script>
+  function hi() {
+    document.getElementById("msg").innerHTML = "Hello!";
+  }
+</script>
+```
+- The **DOM** (Document Object Model) is the page as a tree of objects; JavaScript can read and change it.
+- Clicking the button changes the paragraph **instantly, with no reload**.
+
 ```mermaid
 flowchart LR
     U[User clicks a button] --> J[JavaScript event handler runs]
@@ -911,11 +1301,50 @@ flowchart LR
 ```
 JavaScript's defining trick is exactly this: reacting to a user action immediately, in the browser itself, without waiting on a trip back to the server.
 
+### Advantages and limits
+- Advantages: fast response, runs everywhere, huge ecosystem (React, Angular, Vue), full-stack with Node.js, easy to learn.
+- Limits: browser code is visible to users (never trust it for security), single-threaded, dynamic typing can hide bugs, behaviour differed across old browsers.
+
+### JavaScript vs Java
+
+| Point | JavaScript | Java |
+|---|---|---|
+| Typing | Dynamic | Static |
+| Execution | Interpreted/JIT in browser | Bytecode on the JVM |
+| Main use | Web interactivity | Enterprise, Android, backend |
+| OOP model | Prototype-based (classes added in ES6) | Class-based |
+
+### Common exam traps & quick MCQ facts
+- JavaScript runs on the **client side** (browser).
+- It is **dynamically typed** and **single-threaded**.
+- It is **not the same as Java**.
+- Embedded using the `<script>` tag.
+- `console.log()` prints to the console.
+- Node.js lets JavaScript run on the **server**.
+- React, Angular, Vue = front-end frameworks; Express = back-end on Node.js.
+- `===` checks type as well as value.
+- JavaScript is **event-driven** and supports **asynchronous** programming.
+- The DOM is how JavaScript accesses the page.
+- JavaScript files use the `.js` extension.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic (the JavaScript, DOM and AJAX questions live in the web-technology note). Likely patterns:
+- **"What is JavaScript?"** First paragraph + key characteristics.
+- **"Is JavaScript client-side or server-side?"** Both: browser originally; Node.js on the server.
+- **"Which tag embeds JavaScript?"** `<script>`.
+- **"Difference between Java and JavaScript."** Table above.
+- **"Name some JavaScript frameworks."** React, Angular, Vue.js, Node.js/Express.
+
 *Source (GfG): Introduction to JavaScript — https://www.geeksforgeeks.org/javascript/introduction-to-javascript/*
 
 ## C/C++ Language Fundamentals (0, 0)
 
 Since this bank's leap-year exercise is a C program and .NET questions reference C#, a dedicated C vs C++ comparison is a plausible, foundational next topic for an IT exam.
+
+### Quick history
+- **C:** created by **Dennis Ritchie** at Bell Labs in **1972**. Procedural, top-down, close to hardware.
+- **C++:** created by **Bjarne Stroustrup** in **1979** (first called "C with Classes") as an extension of C.
 
 ### C vs C++
 
@@ -935,6 +1364,60 @@ C++    : an EXTENSION of C -- adds Object-Oriented Programming (classes,
 | Memory management | Manual (malloc/free) | Manual (new/delete), or automatic via smart pointers |
 | Exception handling | Not built in | Built in (try/catch/throw) |
 | Compiles to | Machine code, via a compiler | Machine code, via a compiler |
+
+### More differences (exam favourites)
+
+| Feature | C | C++ |
+|---|---|---|
+| Developer | Dennis Ritchie | Bjarne Stroustrup |
+| Year | 1972 | 1979 |
+| Approach | Top-down | Bottom-up |
+| Inheritance / polymorphism | Not supported | Supported |
+| Function overloading | No | Yes |
+| Input / output | `scanf()` / `printf()` | `cin` / `cout` |
+| Header example | `<stdio.h>` | `<iostream>` |
+| File extension | `.c` | `.cpp` |
+| Data hiding / encapsulation | No (everything open) | Yes (private/public) |
+| Namespaces, references, templates | No | Yes |
+
+### The same program in both
+
+C:
+```c
+#include <stdio.h>
+int main() {
+    printf("Hello World");
+    return 0;
+}
+```
+Output: `Hello World`
+
+C++:
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hello World";
+    return 0;
+}
+```
+Output: `Hello World`
+
+- Line 1: include the I/O header. `main()` is where execution starts. `return 0` means success.
+- In C++, `cout <<` sends text to the screen; `using namespace std;` avoids writing `std::cout`.
+
+### Features of C++
+
+- **Object-oriented:** classes, objects, encapsulation, inheritance, polymorphism, abstraction.
+- **Machine independent, not platform independent:** source compiles on any OS, but a Linux executable will not run on Windows.
+- **High-level yet low-level access** when needed.
+- **Statically typed:** types checked at compile time.
+- **Case sensitive:** `cin` works, `Cin` does not.
+- **Compiled language:** fast native code.
+- **Dynamic memory:** `new` allocates, `delete` frees.
+- **Rich library (STL):** vector, stack, queue, map, sort, search.
+- **Multithreading** and **templates** (generic code for any data type).
 
 ### Why C still matters
 
@@ -962,6 +1445,51 @@ flowchart LR
 ```
 C++ was deliberately designed as "C with classes" — nearly all valid C code is also valid C++, with object-oriented and modern features layered on top.
 
+### A tiny class (C++ only)
+
+```cpp
+#include <iostream>
+using namespace std;
+
+class Student {
+public:
+    int roll;
+    void show() { cout << "Roll: " << roll; }
+};
+
+int main() {
+    Student s;
+    s.roll = 7;
+    s.show();      // Roll: 7
+    return 0;
+}
+```
+Data (`roll`) and function (`show`) are bound together inside the class - impossible in plain C (a `struct` in C cannot hold member functions).
+
+### Common exam traps & quick MCQ facts
+- C = procedural; C++ = procedural + object-oriented.
+- C was created in **1972** by **Dennis Ritchie**; C++ in **1979** by **Bjarne Stroustrup**.
+- C++ was first named **"C with Classes"**.
+- C uses `printf/scanf`; C++ uses `cout/cin`.
+- C uses `malloc/free`; C++ uses `new/delete`.
+- C has **no** exception handling or function overloading; C++ has both.
+- C is top-down; C++ is bottom-up.
+- C++ has the **STL**.
+- Both are **compiled**, **statically typed** and **case sensitive**.
+- C source ends `.c`; C++ ends `.cpp`.
+- C is used in OS kernels, embedded systems, drivers.
+- Machine independent does not mean platform independent.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"Differences between C and C++."** Reproduce the first table plus 3-4 rows of the second.
+- **"Who developed C / C++?"** Ritchie / Stroustrup.
+- **"Which supports OOP?"** C++.
+- **"What is STL?"** Standard Template Library: ready-made containers and algorithms.
+- **"Write a program to print Hello World in C/C++."** Use the two programs above.
+- **"Why is C faster / closer to hardware?"** No OOP overhead, pointers give direct memory access.
+
 *Source (GfG): Difference between C and C++, Features of C++ — https://www.geeksforgeeks.org/cpp/difference-between-c-and-c/, https://www.geeksforgeeks.org/cpp/features-of-cpp/*
 
 ## Functional Programming Paradigm (0, 0)
@@ -971,6 +1499,9 @@ Since this bank's OOP chapter already contrasts object-oriented with procedural 
 ### What functional programming is
 
 A paradigm built around **mathematical functions**: it focuses on **what** to compute, not **how** (step-by-step) to compute it — the opposite emphasis from procedural/imperative programming.
+
+- Its theoretical base is **lambda calculus** by **Alonzo Church**, equivalent in power to a Turing machine.
+- Analogy: an Excel formula. Same inputs always give the same result and the formula never secretly edits other cells.
 
 ### Core ideas
 
@@ -989,6 +1520,46 @@ First-class functions : functions can be passed as ARGUMENTS, returned
                    like any other value
 ```
 
+Also important:
+- **Referential transparency:** an expression can be replaced by its value without changing the program. Possible because variables never change - "if we need to store a value, we define a new variable".
+- **Higher-order functions:** functions that take or return functions (`map`, `filter`, `reduce`).
+- **Lazy evaluation:** compute a value only when needed (avoids repeated work).
+
+### Pure vs impure (example)
+
+```python
+# PURE: same input -> same output, no side effect
+def add(x, y):
+    return x + y
+
+# IMPURE: depends on and changes outside state
+total = 0
+def add_to_total(x):
+    global total
+    total += x
+    return total
+```
+`add(2, 3)` is always 5. `add_to_total(2)` gives a different answer each time it is called - so it is not pure.
+
+### Recursion instead of loops
+
+```
+fib(n)
+    if (n <= 1) return 1
+    else        return fib(n - 1) + fib(n - 2)
+```
+- Base case `n <= 1` stops the calls.
+- Trace `fib(3)` = `fib(2) + fib(1)` = (`fib(1)+fib(0)`) + 1 = (1+1)+1 = **3**.
+
+### Higher-order function example
+
+```python
+nums = [1, 2, 3, 4]
+squares = list(map(lambda x: x * x, nums))        # [1, 4, 9, 16]
+evens   = list(filter(lambda x: x % 2 == 0, nums)) # [2, 4]
+```
+The original list `nums` is **not changed** (immutability); new lists are created.
+
 ### Functional vs Object-Oriented vs Procedural
 
 | Point | Procedural | Object-Oriented | Functional |
@@ -997,6 +1568,7 @@ First-class functions : functions can be passed as ARGUMENTS, returned
 | State | Mutable, shared | Encapsulated inside objects | Immutable |
 | Repetition | Loops | Loops | Recursion |
 | Side effects | Common | Common (through objects) | Avoided by design |
+| Reuse through | Functions | Inheritance, polymorphism | Higher-order functions |
 
 ### Why it's used
 
@@ -1008,7 +1580,19 @@ Easier to PARALLELISE : since functions don't share mutable state, they
 Predictable          : same input always gives the same output, forever
 ```
 
-Languages that support it: **Haskell** (purely functional), plus functional *features* available in JavaScript, Python, Scala, Java (streams/lambdas) and Lisp.
+### Advantages / disadvantages
+
+| Advantages | Disadvantages |
+|---|---|
+| Pure functions are easy to understand and test | Pure style can reduce readability for beginners |
+| Simple debugging (no hidden state) | Recursion feels less natural than loops |
+| Natural concurrency | Mixing pure functions with I/O is hard |
+| Lazy evaluation avoids useless work | Immutability and recursion may cost performance |
+
+### Languages and real-world use
+Languages that support it: **Haskell** (purely functional), plus functional *features* available in JavaScript, Python, Scala, Java (streams/lambdas) and Lisp. Others: Erlang, ML, Clojure, OCaml, Racket.
+- WhatsApp used **Erlang** to serve about 900 million users with a very small engineering team (as reported by GfG; figure may be outdated, verify).
+- Facebook used **Haskell** in an anti-spam system.
 
 ```mermaid
 flowchart LR
@@ -1016,6 +1600,28 @@ flowchart LR
     F --> O["Output — always the same for the same input"]
 ```
 A pure function is like a mathematical formula: give it the same input a thousand times, and it always returns exactly the same answer, with nothing else in the program affected.
+
+### Common exam traps & quick MCQ facts
+- Functional programming = **what** to compute; imperative = **how**.
+- Pure function = same output for same input + **no side effects**.
+- Based on **lambda calculus** (Alonzo Church).
+- **Immutability:** values never change.
+- Loops are replaced by **recursion**.
+- **First-class / higher-order functions** can be passed and returned.
+- **Haskell** is the classic purely functional language.
+- Python, JavaScript, Java, Scala support functional *features* but are not purely functional.
+- **Referential transparency** = expression can be replaced by its value.
+- Functional code is easy to run in **parallel**.
+- OOP state is mutable inside objects; FP state is immutable.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"What is functional programming?"** First paragraph + four core ideas.
+- **"What is a pure function?"** Same output, no side effects; show `sum(x, y)`.
+- **"Compare OOP and FP."** Table above.
+- **"Which is a functional language?"** Haskell (also Lisp, Erlang, Scala).
+- **"How does FP repeat without loops?"** Recursion with a base case.
 
 *Source (GfG): Functional Programming Paradigm — https://www.geeksforgeeks.org/blogs/functional-programming-paradigm/*
 
@@ -1026,6 +1632,10 @@ Given this bank's Android/iOS questions already ask which language builds which 
 ### Why cross-platform frameworks exist
 
 Building a native Android app (Java/Kotlin) and a native iOS app (Swift) separately means **writing and maintaining the app twice**. Cross-platform frameworks let a developer write the app **once** and deploy it to both platforms.
+
+- Native = one codebase per platform: more code, more people, more money.
+- Cross-platform = one codebase: **lower cost, faster delivery, same features on both**.
+- Trade-off: slightly less access to platform-specific features, and sometimes lower performance than fully native.
 
 ### Flutter (Google)
 
@@ -1040,6 +1650,22 @@ Best for       : apps needing smooth custom UI/animation (games, rich
              multimedia apps)
 ```
 
+- Open-source framework from **Google** for mobile, web and desktop from a single codebase.
+- Everything is a **widget** (button, text, layout) - rich, customizable widgets.
+- **Hot reload** keeps the app state while code changes appear.
+- Compiles to native code for Android and iOS, so performance is generally better than a bridge-based approach.
+- Limitations: smaller access to platform-specific features, steeper curve for people who do not know Dart, larger app size than native.
+
+Tiny Flutter example (Dart):
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(
+  MaterialApp(home: Scaffold(body: Center(child: Text('Hello, World!'))))
+);
+```
+Everything on the screen is a nested widget tree.
+
 ### React Native (Meta/Facebook)
 
 ```
@@ -1051,6 +1677,12 @@ Advantage       : any web developer who already knows JavaScript/React
 Best for          : teams with existing JavaScript/React web expertise
 ```
 
+- Open-source JavaScript framework from **Facebook (Meta)**.
+- Uses the **React** library with a **declarative UI** (you describe the UI; the framework draws it).
+- Large community, many libraries.
+- Supports native modules written in Java, Objective-C and Kotlin.
+- Limitations: lower performance than native for complex apps (traditionally relies on a JavaScript bridge), harder debugging, tricky navigation setup.
+
 | Point | Flutter | React Native |
 |---|---|---|
 | Language | Dart | JavaScript |
@@ -1059,6 +1691,29 @@ Best for          : teams with existing JavaScript/React web expertise
 | Hot reload | Yes, very fast | Yes |
 | Best known for | Custom, pixel-perfect UI | Reusing existing JS/web skills |
 
+### More comparison points
+
+| Criteria | Flutter | React Native |
+|---|---|---|
+| Performance | Generally better (compiles to native code) | Lower (JavaScript bridge) |
+| Tools | Dart SDK, Flutter SDK, IDE plugins | Node.js, npm, any code editor |
+| Community | Growing, smaller | Large and well established |
+| Platforms | Android, iOS, web, desktop | iOS, Android (web/Windows via community) |
+| Learning curve | Steep if you do not know Dart | Easy if you know JavaScript/React |
+
+### Use cases
+- **Flutter:** startups, MVPs (quick prototypes), high-performance and animation-heavy apps, games.
+- **React Native:** social media apps, e-commerce apps, content apps (news, blogs, streaming).
+
+### Native vs cross-platform
+
+| Point | Native (Java/Kotlin, Swift) | Cross-platform (Flutter, React Native) |
+|---|---|---|
+| Codebases | One per platform | One for all |
+| Performance | Best | Good, slightly lower |
+| Cost/time | Higher | Lower |
+| Platform features | Full access | Via plugins/native modules |
+
 ```mermaid
 flowchart TD
     Code["One codebase (Dart or JavaScript)"] --> A[Compiles to Android app]
@@ -1066,11 +1721,37 @@ flowchart TD
 ```
 The entire promise of these frameworks is exactly this: one codebase, maintained once, producing working apps on both major mobile platforms.
 
+### Common exam traps & quick MCQ facts
+- Flutter = **Google**, **Dart**.
+- React Native = **Facebook/Meta**, **JavaScript/React**.
+- Flutter draws its own widgets; React Native uses native components.
+- Both support **hot reload** and are **open source**.
+- Native Android: Java/Kotlin; native iOS: Swift/Objective-C.
+- Flutter targets mobile, web and desktop.
+- React Native is easiest for web (JS/React) developers.
+- Cross-platform goal: **write once, run on Android and iOS**.
+- Flutter is usually faster (compiles to native); React Native relies on a bridge (traditionally).
+- Xamarin is another cross-platform option on .NET (not from GfG).
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"Which language does Flutter use?"** Dart.
+- **"React Native is developed by?"** Facebook (Meta).
+- **"What is cross-platform development?"** One codebase for several platforms; give the reasons above.
+- **"Compare Flutter and React Native."** Use the two tables.
+- **"What is hot reload?"** See changes instantly without a full rebuild.
+
 *Source (GfG): Flutter vs React Native: Key Differences — https://www.geeksforgeeks.org/blogs/flutter-vs-react-native/*
 
 ## Rust & Go (Modern Systems Languages) (0, 0)
 
 Since C/C++ are plausible topics in this bank as classic systems languages, their modern successors — Rust and Go — are a natural, increasingly relevant next question for current IT exams.
+
+### Why these two exist
+- C/C++ are fast but **unsafe**: wrong pointers and memory mistakes cause crashes and security bugs.
+- Newer languages try to keep the speed but fix the safety or complexity problem.
+- Both are **open-source**, compiled, and aimed at high-performance work.
 
 ### Rust
 
@@ -1083,6 +1764,24 @@ Ownership     : every value has exactly ONE owner at a time; the compiler
              needing a runtime garbage collector
 ```
 
+- A **systems programming language**, a modern alternative to C and C++ (GfG says it was introduced in 2006).
+- The compiler is strict: it refuses code with null or dangling pointers and unsafe memory use.
+- Concurrency uses `async/await` with **thread-safety guarantees**.
+- Features: traits, generics, macros, rich built-in types; easy to call C/C++ code.
+- File extension `.rs`.
+- Cons: **steeper learning curve**; compile time is affected by the strict checks.
+
+Mini example:
+```rust
+fn main() {
+    let s = String::from("hi");
+    let t = s;          // ownership MOVES from s to t
+    // println!("{}", s);   // ERROR: s no longer owns the value
+    println!("{}", t);  // OK, prints hi
+}
+```
+The commented line would fail at **compile time** - the bug is caught before the program ever runs.
+
 ### Go (Golang, by Google)
 
 ```
@@ -1094,6 +1793,26 @@ Garbage collected : unlike Rust, Go DOES use a garbage collector, trading
              a little runtime overhead for programmer simplicity
 ```
 
+- Statically typed, **compiled**, needs **no virtual machine**; fast start-up; influenced by C.
+- Used for cloud and networking services, web servers and APIs, DevOps tools.
+- **Garbage collector** frees memory automatically; no dangling pointers, fewer leaks.
+- **Simple, small syntax**, very fast builds.
+- Lacks inheritance and method/operator overloading (generics were historically missing; newer Go versions added them - not from GfG).
+- File extension `.go`.
+
+Mini example:
+```go
+package main
+
+import "fmt"
+
+func main() {
+    go fmt.Println("from goroutine") // runs concurrently
+    fmt.Println("hello")
+}
+```
+The `go` keyword starts a goroutine (the goroutine may not print before `main` ends - real programs wait using a channel or WaitGroup).
+
 | Point | Rust | Go |
 |---|---|---|
 | Memory management | Compile-time ownership rules, no GC | Garbage collected |
@@ -1102,12 +1821,50 @@ Garbage collected : unlike Rust, Go DOES use a garbage collector, trading
 | Typical use | Systems programming, WebAssembly | Cloud/network services, DevOps tools |
 | Created by | Mozilla (open community now) | Google |
 
+### More comparison points
+
+| Aspect | Go | Rust |
+|---|---|---|
+| Type | Statically typed, compiled | Multi-paradigm systems language |
+| Performance | Fast, GC overhead | Rivals C/C++ |
+| Concurrency | Goroutines | async/await + thread safety |
+| Generics | Added later (older Go had none) | Supported from the start |
+| Build speed | Very fast | Slower |
+| Extension | `.go` | `.rs` |
+| Ecosystem | Strong web/API support | Strong for OS, engines, browsers |
+
+### When to choose which
+- **Go:** concurrent servers, web APIs, microservices, teams that want readable code and rapid iteration.
+- **Rust:** operating systems, game engines, browsers, real-time systems, anything where memory safety and top speed matter.
+
 ```mermaid
 flowchart LR
     R[Rust] --> RM["Compile-time ownership - no GC needed"]
     G[Go] --> GM["Garbage collected + goroutines"]
 ```
 Both languages target the same "C/C++ is too dangerous or too slow to use directly" problem, but solve it in opposite ways — Rust with strict compile-time rules, Go with runtime simplicity.
+
+### Common exam traps & quick MCQ facts
+- Go is from **Google**; Rust started at **Mozilla**.
+- Rust has **no garbage collector**; Go **has** one.
+- Rust's key idea: **ownership** (and borrowing).
+- Go's key idea: **goroutines** (lightweight concurrency).
+- Rust: `.rs`; Go: `.go`.
+- Both are **compiled** and **statically typed**.
+- Rust is harder to learn; Go is simpler.
+- Go has no inheritance; Rust has traits instead.
+- Rust prevents **null and dangling pointers** at compile time.
+- Rust suits systems programming; Go suits cloud/network services.
+- Go does not need a virtual machine.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"What is ownership in Rust?"** One owner per value; enforced at compile time; avoids GC.
+- **"What are goroutines?"** Lightweight concurrent functions started with `go`.
+- **"Compare Rust and Go."** Use the two tables.
+- **"Which uses a garbage collector?"** Go.
+- **"Who created Go / Rust?"** Google / Mozilla.
 
 *Source (GfG): Golang vs Rust: Top Differences — https://www.geeksforgeeks.org/blogs/golang-vs-rust-top-differences/*
 
@@ -1118,6 +1875,37 @@ Since 4GL (fourth-generation, non-procedural) languages are a plausible topic in
 ### What makes SQL different
 
 SQL (Structured Query Language) is **non-procedural** (a 4GL): the programmer states **what** data they want, not the step-by-step procedure for fetching it — the database engine works out the "how" on its own.
+
+- SQL is the **standard language for relational databases** (MySQL, PostgreSQL, SQLite, Oracle, SQL Server).
+- It is used to **store, retrieve, update and manage** data with simple commands.
+- Analogy: telling a librarian "bring me all books by this author" instead of walking the shelves yourself.
+
+### How SQL works (5 stages)
+
+| Stage | Description |
+|---|---|
+| Input | User submits a SQL query |
+| Parsing | System checks the syntax |
+| Optimization | Database picks the fastest execution path |
+| Execution | Query runs on the database |
+| Output | Results are returned |
+
+### First program
+
+```sql
+CREATE DATABASE test_db;
+USE test_db;
+CREATE TABLE greetings (
+    id INT PRIMARY KEY,
+    message VARCHAR(255)
+);
+INSERT INTO greetings (id, message) VALUES (1, 'Hello, World!');
+SELECT message FROM greetings;
+```
+Output: `Hello, World!`
+- `CREATE DATABASE` makes a database; `USE` selects it.
+- `CREATE TABLE` defines columns and a primary key.
+- `INSERT` adds a row; `SELECT` reads it back.
 
 ### The core commands
 
@@ -1134,6 +1922,7 @@ FROM employees
 WHERE department = 'IT'
 ORDER BY salary DESC;
 ```
+Meaning: from table `employees`, take rows where department is IT, show name and salary, highest salary first.
 
 ### Key clauses
 
@@ -1146,11 +1935,52 @@ HAVING      : filters groups AFTER a GROUP BY (WHERE cannot do this,
 ORDER BY     : sorts the final result
 ```
 
+Worked example:
+```sql
+SELECT department, COUNT(*) AS total, AVG(salary) AS avg_sal
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 2;
+```
+- Groups employees by department, counts them, averages salary.
+- `HAVING` keeps only departments with more than 2 employees.
+- Aggregate functions: `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`.
+
+### SQL command categories
+
 | SQL command category | Purpose | Example |
 |---|---|---|
 | DQL (Data Query) | Read data | SELECT |
 | DML (Data Manipulation) | Change data | INSERT, UPDATE, DELETE |
 | DDL (Data Definition) | Change structure | CREATE, ALTER, DROP |
+| DCL (Data Control) | Permissions | GRANT, REVOKE |
+| TCL (Transaction Control) | Save/undo work | COMMIT, ROLLBACK |
+
+### Key components of a SQL system
+- **Database / Tables:** data in rows and columns.
+- **Indexes:** speed up retrieval.
+- **Views:** virtual tables from a SELECT.
+- **Stored procedures:** reusable SQL code blocks.
+- **Transactions:** all-or-nothing groups of actions.
+- **Security & permissions:** access control.
+- **Joins:** combine data from several tables.
+
+### Writing rules
+- End statements with a semicolon `;`.
+- Keywords are **case-insensitive** (`select` = `SELECT`).
+- Text values use **single quotes**.
+- Comments: `-- single line` and `/* multi line */`.
+- Do not use reserved words as names.
+- Names start with a letter and use letters, digits and underscores (GfG notes a 30-character limit).
+
+### Advantages and limitations
+
+| Advantages | Limitations |
+|---|---|
+| Efficient (indexes give fast retrieval) | Query tuning is hard for huge data |
+| Standardized across databases | Poor fit for some highly distributed designs |
+| Scalable | Dialects differ between systems |
+| Flexible, procedural extensions | Limited real-time processing |
 
 ```mermaid
 flowchart LR
@@ -1158,6 +1988,28 @@ flowchart LR
     E --> R[Result set returned]
 ```
 The programmer never says *how* to search the table — SQL is a perfect example of a 4GL: describe the destination, and let the engine choose the route.
+
+### Common exam traps & quick MCQ facts
+- SQL = **Structured Query Language**; a **4GL, non-procedural** language.
+- It works on **relational** databases.
+- `SELECT` reads, `INSERT` adds, `UPDATE` changes, `DELETE` removes.
+- `WHERE` filters rows; `HAVING` filters groups.
+- `WHERE` runs **before** grouping; `HAVING` **after**.
+- `ORDER BY` sorts (ascending by default; `DESC` for descending).
+- `CREATE`, `ALTER`, `DROP` are **DDL**.
+- `INSERT`, `UPDATE`, `DELETE` are **DML**.
+- `COMMIT`, `ROLLBACK` are **TCL**; `GRANT`, `REVOKE` are **DCL**.
+- SQL keywords are case-insensitive; strings use single quotes.
+- `DELETE` removes rows; `DROP` removes the whole table.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"Which generation is SQL?"** 4GL, non-procedural.
+- **"Difference between WHERE and HAVING."** Rows before grouping vs groups after grouping.
+- **"Write a query to ..."** Use SELECT-FROM-WHERE-ORDER BY template; add GROUP BY for aggregates.
+- **"Name DDL and DML commands."** See the category table.
+- **"What is SQL?"** Standard language for relational databases to store, retrieve, update, manage data.
 
 *Source (GfG): Structured Query Language (SQL) — https://www.geeksforgeeks.org/sql/what-is-sql/*
 
@@ -1169,6 +2021,11 @@ Given this bank's .NET topic already covers assemblies and deployment, and Pytho
 
 Automates **downloading, installing, updating and removing** external libraries ("packages" or "dependencies") that a project relies on, instead of a developer manually hunting down and copying files.
 
+- A **package** = reusable code someone else wrote (for example `numpy`, `express`).
+- A **dependency** = a package your project needs to run.
+- A **registry** = the online store holding the packages.
+- Analogy: an app store for code libraries.
+
 ### The major package managers, by language
 
 ```
@@ -1178,16 +2035,72 @@ npm      (JavaScript/Node.js) : installs from the npm registry — the
 NuGet     (.NET)   : installs .NET libraries/assemblies into a C#/VB.NET
                     project
 ```
+(GfG describes the npm registry as hosting millions of free packages; the older 800,000+ figure is out of date - verify.)
 
-### Common commands
+| Tool | Language ecosystem | Registry |
+|---|---|---|
+| pip | Python | PyPI |
+| npm | JavaScript/Node.js | npm registry |
+| NuGet | .NET (C#, VB.NET) | NuGet Gallery |
 
+### pip (Python) in detail
+
+pip is the package manager used to install, update and manage Python packages from **PyPI**.
+
+| Task | Command |
+|---|---|
+| Check version | `pip --version` |
+| Install | `pip install numpy` |
+| Install exact version | `pip install numpy==1.26.4` |
+| Show details | `pip show numpy` |
+| List installed | `pip list` |
+| Uninstall | `pip uninstall numpy` |
+| Install from file | `pip install -r requirements.txt` |
+| Export versions | `pip freeze` |
+| Find outdated | `pip list --outdated` |
+| Upgrade | `pip install --upgrade numpy` |
+| Downgrade | `pip install numpy==<older version>` |
+
+- Uninstalling removes only that package, not dependencies installed separately.
+- `requirements.txt` lets anyone rebuild the same environment with one command.
+
+### npm (Node.js) in detail
+
+npm = **Node Package Manager**, installed automatically with Node.js. It manages dependencies, scripts and third-party libraries.
+
+Typical flow:
+1. Install Node.js (npm comes with it).
+2. `npm init -y` creates `package.json` (project info + dependencies).
+3. `npm install express` downloads the package.
+4. Add scripts under `"scripts"` in `package.json` and run `npm start`.
+
+| Task | Command |
+|---|---|
+| Install all dependencies | `npm install` |
+| Install one package | `npm install <name>` |
+| Install as dev dependency | `npm install <name> --save-dev` |
+| Update | `npm update` |
+| Uninstall | `npm uninstall <name>` |
+| Global install | `npm install -g <name>` |
+| Specific version | `npm install express@4.17.1` |
+
+- `dependencies` = needed in production (`--save-prod`, the default).
+- `devDependencies` = needed only while developing (`--save-dev`), such as test tools.
+- Popular packages: Express (web framework), Mongoose (MongoDB), Axios (HTTP client), React (UI), Dotenv, Nodemon, Socket.io.
+
+Code using an installed package:
+```javascript
+const express = require('express');
+const app = express();
+app.get('/', (req, res) => { res.send('Hello, World!'); });
+app.listen(3000, () => console.log('Server running at http://localhost:3000'));
 ```
-pip install requests        # install a Python package
-pip freeze                    # list installed packages + exact versions
+It starts a server on port 3000.
 
-npm install react              # install a JS package into the project
-npm list                         # list installed packages
-```
+### NuGet (.NET) in detail
+- NuGet is the package manager for **.NET** (C#, VB.NET, F#); packages are `.nupkg` files from the **NuGet Gallery** (the `.nupkg` detail is not from GfG).
+- In Visual Studio: right-click project -> *Manage NuGet Packages*; or from CLI: `dotnet add package <Name>`.
+- Dependencies are recorded in the project file (`.csproj`).
 
 ### Why version pinning matters
 
@@ -1197,12 +2110,8 @@ package.json / requirements.txt  : a file listing exactly which packages
      can be recreated on any other machine — critical for making sure
      "it works on my machine" also works on the server
 ```
-
-| Tool | Language ecosystem | Registry |
-|---|---|---|
-| pip | Python | PyPI |
-| npm | JavaScript/Node.js | npm registry |
-| NuGet | .NET (C#, VB.NET) | NuGet Gallery |
+- Without pinning, a new release of a library can silently break your app ("dependency hell").
+- A **virtual environment** (`python -m venv`) keeps each Python project's packages separate.
 
 ```mermaid
 flowchart LR
@@ -1210,5 +2119,27 @@ flowchart LR
     M --> R[Downloads exact packages/versions from the registry]
 ```
 Every one of these tools solves the same problem for its own language: turning a short list of "what this project needs" into the actual, correctly-versioned files sitting on disk.
+
+### Common exam traps & quick MCQ facts
+- pip -> Python -> **PyPI**.
+- npm -> JavaScript/Node.js -> npm registry; comes **with Node.js**.
+- NuGet -> **.NET**.
+- `package.json` (npm) and `requirements.txt` (pip) list dependencies.
+- `pip freeze` prints installed packages with versions.
+- `npm init -y` creates `package.json`.
+- `--save-dev` puts a package in `devDependencies`.
+- `npm install -g` installs globally.
+- `pip install package==1.2.3` pins a version.
+- npm = Node Package Manager; pip = "Pip Installs Packages" (recursive acronym, not from GfG).
+- Uninstalling a pip package does not remove other dependencies.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"Which package manager is used for Python / Node / .NET?"** pip / npm / NuGet.
+- **"Command to install a package."** `pip install name`, `npm install name`.
+- **"What is package.json / requirements.txt?"** Dependency list file for reproducible setups.
+- **"What is PyPI?"** The Python Package Index, the pip registry.
+- **"What is a dependency?"** A library your project needs.
 
 *Source (GfG): Python PIP, NodeJS NPM — https://www.geeksforgeeks.org/python/python-pip/, https://www.geeksforgeeks.org/node-js-npm-node-package-manager/*
