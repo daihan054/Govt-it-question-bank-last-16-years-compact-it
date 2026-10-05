@@ -1757,115 +1757,418 @@ A hash table trades the guaranteed O(log n) of a balanced BST for a much faster 
 
 ## Graph (BFS, DFS, Representation) (0, 0)
 
-A **Graph** is a non-linear data structure made of **vertices (nodes)** connected by **edges**. Unlike a tree, a graph can have **cycles** and there can be more than one path between two nodes — a tree is really just a special, cycle-free graph.
+A **Graph** `G(V, E)` is a non-linear data structure made of a set of **vertices (nodes) V** and a set of **edges E** that connect pairs of vertices. Unlike a tree, a graph has no root, no strict parent-child hierarchy, and it **can have cycles**. A tree is just a special graph: connected, undirected and with no cycle.
 
-### Representing a graph
+**Real-life analogy:** a map of Bangladesh — each district is a vertex, each road between two districts is an edge. Facebook friends, computer networks, GPS routes and web links are all graphs.
 
+### Graph terminology (exam favourites)
+
+| Term | Meaning |
+|---|---|
+| Vertex / Node | A point in the graph |
+| Edge | A link between two vertices |
+| Directed graph (digraph) | Edges have a direction (A -> B is not B -> A) |
+| Undirected graph | Edges have no direction (A - B means both ways) |
+| Weighted graph | Each edge carries a number (cost, distance) |
+| Degree | Number of edges on a vertex (directed: in-degree + out-degree) |
+| Path | A sequence of vertices joined by edges |
+| Cycle | A path that starts and ends at the same vertex |
+| Connected graph | There is a path between every pair of vertices |
+| Complete graph | Every pair of vertices has an edge; edges = n(n-1)/2 (undirected) |
+| Sparse / Dense | Few edges (E close to V) / many edges (E close to V^2) |
+| DAG | Directed Acyclic Graph — directed, no cycle |
+
+**Handshaking rule:** in an undirected graph, the sum of all degrees = 2 x E.
+
+### Representing a graph in memory
+
+**1. Adjacency Matrix** — a V x V 2-D array. `mat[i][j] = 1` if there is an edge from i to j, else 0 (for a weighted graph store the weight).
+
+Example: undirected edges (0-1), (0-2), (1-2)
 ```
-Adjacency Matrix   : a V x V 2-D array; cell [i][j] = 1 if an edge exists
-                     between vertex i and j — easy to check "is there an
-                     edge?" in O(1), but wastes O(V^2) space even for a
-                     sparse graph
-Adjacency List      : an array of V lists; list[i] holds all vertices
-                     directly connected to i — space efficient, O(V+E),
-                     the usual choice for sparse graphs
+      0 1 2
+  0 [ 0 1 1 ]
+  1 [ 1 0 1 ]
+  2 [ 1 1 0 ]
 ```
+- Undirected graph -> matrix is **symmetric**.
+- Directed edges (1->0), (2->0), (1->2) give: row1 = 1 0 1, row2 = 1 0 0, row0 = 0 0 0.
+
+**2. Adjacency List** — an array of V lists; `adj[i]` holds all vertices adjacent to i.
+```
+0 : 1 2
+1 : 0 2
+2 : 0 1
+```
+
+| Point | Adjacency Matrix | Adjacency List |
+|---|---|---|
+| Space | O(V^2) | O(V + E) |
+| Is there an edge (i, j)? | O(1) | O(degree of i) |
+| List all neighbours of i | O(V) | O(degree of i) |
+| Best for | Dense graphs | Sparse graphs (most real graphs) |
+| Add / remove edge | O(1) | O(1) add, O(degree) remove |
+
+### Graph traversal
+
+Traversal = visiting every reachable vertex exactly once. Because a graph can contain cycles, we keep a **visited[] array**; without it we could loop forever.
+
+#### BFS (Breadth-First Search)
+- Explores **level by level**: all neighbours of the start node first, then their neighbours, and so on. Closest vertices are visited first.
+- Uses a **Queue** (FIFO).
+
+Steps:
+1. Create `visited[]` (all false) and an empty queue.
+2. Mark the source visited and enqueue it.
+3. While the queue is not empty: dequeue a vertex `u`, process it, then for every neighbour `v` of `u` that is not visited — mark it visited and enqueue it.
+4. For a **disconnected** graph, repeat BFS from every vertex that is still unvisited.
+
+```python
+from collections import deque
+
+def bfs(adj):
+    visited = [False] * len(adj)
+    res = []
+    q = deque()
+    visited[0] = True      # source = 0
+    q.append(0)
+    while q:
+        curr = q.popleft()
+        res.append(curr)
+        for x in adj[curr]:
+            if not visited[x]:
+                visited[x] = True
+                q.append(x)
+    return res
+```
+Line by line: mark+enqueue source; pop the front; record it; push every unseen neighbour (marking at push time so it is never queued twice).
+
+#### DFS (Depth-First Search)
+- Goes **as deep as possible** along one path, then **backtracks** to try other paths.
+- Uses a **Stack** (or recursion, which uses the system call stack).
+
+```python
+def dfsRec(adj, visited, s, res):
+    visited[s] = True
+    res.append(s)
+    for i in adj[s]:
+        if not visited[i]:
+            dfsRec(adj, visited, i, res)
+
+def dfs(adj):
+    visited = [False] * len(adj)
+    res = []
+    for i in range(len(adj)):        # handles disconnected graphs
+        if not visited[i]:
+            dfsRec(adj, visited, i, res)
+    return res
+```
+
+**Worked example (same graph for both).** Edges: 0-1, 0-2, 1-2, 2-3, 2-4. Adjacency: 0:[1,2], 1:[0,2], 2:[0,1,3,4], 3:[2], 4:[2].
+- **DFS from 0:** 0 -> 1 -> 2 -> 3 (dead end, backtrack) -> 4. Order: **0, 1, 2, 3, 4**.
+- **BFS from 0:** queue [0] -> visit 0, add 1,2 -> visit 1 (0,2 seen) -> visit 2, add 3,4 -> visit 3 -> visit 4. Order: **0, 1, 2, 3, 4**.
+- Different example: edges 0-1, 0-2, 1-3, 1-4. BFS from 0 = 0,1,2,3,4 (level by level). DFS from 0 = 0,1,3,4,2 (deep first).
+
+**Disconnected example:** edges 0-2, 0-3, 1-2, 4-5 has two components {0,1,2,3} and {4,5}; DFS driver loop gives 0, 2, 1, 3, 4, 5.
 
 ### BFS vs DFS
 
-```
-BFS (Breadth-First Search) : explores level by level, visiting all
-                             neighbours of the current node before going
-                             deeper — implemented using a QUEUE
-DFS (Depth-First Search)     : goes as deep as possible along one path
-                             first, then backtracks — implemented using
-                             a STACK (or recursion, which uses the call
-                             stack implicitly)
-```
-Because a graph can have cycles, both BFS and DFS must keep a **visited[] array** so the same node is never processed twice.
+| Point | BFS | DFS |
+|---|---|---|
+| Data structure | Queue | Stack / recursion |
+| Strategy | Level by level | Deep first, then backtrack |
+| Time | O(V + E) | O(V + E) |
+| Space | O(V) (queue) | O(V) (stack / recursion depth) — GfG lists O(V + E) |
+| Shortest path (unweighted) | Yes | No |
+| Typical use | Shortest path, level order, nearest neighbour | Cycle detection, topological sort, mazes, connected components |
+
+Both have **O(V + E)** time with adjacency list; with adjacency matrix they become **O(V^2)**.
 
 ### Applications
-
-BFS is the base of **Dijkstra's shortest path** and **Prim's MST** algorithm style level-exploration; DFS is used for detecting cycles, topological sorting, and solving maze/puzzle problems by backtracking.
+- **BFS:** shortest path in an unweighted graph, base of **Dijkstra**, **Kahn's topological sort**, **Prim's MST**; cycle detection; connected components; web crawlers; peer-to-peer networks; social-network "friends within k steps".
+- **DFS:** cycle detection, topological sorting, strongly connected components, solving mazes/puzzles by backtracking, articulation points and bridges.
+- Other graph topics GfG groups here: shortest path (Dijkstra, Bellman-Ford, Floyd-Warshall), MST (Prim, Kruskal), maximum flow, graph colouring, Travelling Salesman.
 
 ```mermaid
 flowchart TD
-    A --> B
-    A --> C
-    B --> D
+    A["A"] --> B["B"]
+    A --> C["C"]
+    B --> D["D"]
     C --> D
     D --> A
 ```
-This graph has a cycle (A to D and back to A), which is exactly the kind of structure a tree can never have — this is the one-line reason graphs need a visited array while simple tree traversal does not.
+This directed graph has a cycle (A -> B -> D -> A), the structure a tree can never have — the reason a visited array is needed.
 
-*Source (GfG): Breadth First Search or BFS for a Graph, Graph Data Structure and Algorithms — https://www.geeksforgeeks.org/dsa/breadth-first-search-or-bfs-for-a-graph/, https://www.geeksforgeeks.org/dsa/graph-data-structure-and-algorithms/*
+### Common exam traps & quick MCQ facts
+- BFS uses a **queue**; DFS uses a **stack**.
+- BFS gives the **shortest path in an unweighted graph**.
+- Time of BFS/DFS with adjacency list = **O(V + E)**; with matrix = **O(V^2)**.
+- Adjacency matrix space = **O(V^2)**; adjacency list = **O(V + E)**.
+- Adjacency matrix of an undirected graph is **symmetric**.
+- Complete undirected graph with n vertices has **n(n-1)/2** edges.
+- A tree with n vertices has **n - 1** edges.
+- Sum of degrees = **2E**.
+- Graph = non-linear; can have cycles; tree = acyclic connected graph.
+- Topological sort exists only for a **DAG**.
+- Level-order traversal of a tree is the BFS of that tree; pre-order is a kind of DFS.
+- Edge check in matrix is O(1); in list it is O(degree).
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"Which data structure is used in BFS/DFS?"** — Queue / Stack.
+- **"Write BFS/DFS order of this graph."** — start at the given vertex, take neighbours in the given (usually alphabetical/numeric) order; BFS: use a queue and list level by level; DFS: go deep, backtrack at dead ends.
+- **"Matrix vs list representation."** — use the comparison table above, quote space and edge-check complexity.
+- **"Define graph, directed/undirected, weighted."** — use the terminology table.
+- **"Time complexity of BFS."** — O(V + E).
+
+*Source (GfG): Breadth First Search or BFS for a Graph, Graph Data Structure and Algorithms, Depth First Search or DFS for a Graph, Graph and its representations — https://www.geeksforgeeks.org/dsa/breadth-first-search-or-bfs-for-a-graph/, https://www.geeksforgeeks.org/dsa/graph-data-structure-and-algorithms/, https://www.geeksforgeeks.org/dsa/depth-first-search-or-dfs-for-a-graph/, https://www.geeksforgeeks.org/dsa/graph-and-its-representations/. The terminology table, matrix-vs-list table and the extra BFS/DFS example are standard textbook facts (not from GfG).*
 
 ## AVL Tree (Self-Balancing BST) (0, 0)
 
-An **AVL Tree** (named after its inventors, Adelson-Velsky and Landis) is a **self-balancing Binary Search Tree**. It keeps itself balanced automatically, so BST operations stay fast even in the worst case.
+An **AVL Tree** (named after inventors **A**delson-**V**elsky and **L**andis, 1962) is a **self-balancing Binary Search Tree (BST)**. For every node, the heights of its left and right subtrees differ by **at most 1**. Because of this, the tree can never turn into a long "linked-list-like" chain, so search, insert and delete stay fast.
+
+**Why it exists:** in a normal BST, inserting sorted data (10, 20, 30, 40, 50) makes a skewed tree of height n, and every operation costs O(n). An AVL tree repairs itself after each insert/delete so the height stays O(log n).
 
 ### Balance factor
 
 ```
-Balance Factor of a node = height(left subtree) - height(right subtree)
-Allowed values: -1, 0, or +1  only
+Balance Factor (BF) of a node = height(left subtree) - height(right subtree)
+A tree is AVL  <=>  for EVERY node:  -1 <= BF <= +1
 ```
-If any node's balance factor goes outside this range after an insertion or deletion, the tree is **unbalanced** and must be fixed with a rotation.
+- BF = +1 : left subtree is one level taller (left-heavy, still OK)
+- BF = 0  : both sides equal
+- BF = -1 : right subtree is one level taller (right-heavy, still OK)
+- BF = +2 or -2 : **unbalanced** -> needs a rotation
+- Height of an empty tree is taken as 0 (or -1 in some books; the BF result is the same if you stay consistent).
 
-### The four rotation cases
+### Rotations
+
+A rotation re-links a few pointers so the tree becomes balanced while the **BST order is preserved** (in-order traversal stays sorted). A rotation takes **O(1)** time.
+
+- **Right rotation** — fixes a left-heavy node.
+- **Left rotation** — fixes a right-heavy node.
+
+| Case | When it happens | Fix |
+|---|---|---|
+| **LL** (Left-Left) | New key inserted into the **left subtree of the left child**; BF > +1 | One **right** rotation on the unbalanced node |
+| **RR** (Right-Right) | New key inserted into the **right subtree of the right child**; BF < -1 | One **left** rotation |
+| **LR** (Left-Right) | New key inserted into the **right subtree of the left child** | **Left** rotation on the left child, then **right** rotation on the node |
+| **RL** (Right-Left) | New key inserted into the **left subtree of the right child** | **Right** rotation on the right child, then **left** rotation on the node |
+
+Quick decision rule (after inserting key `k`, at the first unbalanced ancestor `z`):
+```
+BF(z) > +1 and k < z.left.key   -> LL -> right rotate z
+BF(z) > +1 and k > z.left.key   -> LR -> left rotate z.left, right rotate z
+BF(z) < -1 and k > z.right.key  -> RR -> left rotate z
+BF(z) < -1 and k < z.right.key  -> RL -> right rotate z.right, left rotate z
+```
+Memory trick: LL and RR are **single** rotations (opposite direction of the heavy side); LR and RL are **double** rotations.
+
+### Insertion algorithm
+
+1. Insert the key exactly as in a normal BST (smaller goes left, larger goes right).
+2. Walk back up toward the root; update the **height** of each ancestor.
+3. Compute the balance factor of each ancestor.
+4. At the **first** ancestor whose BF is outside [-1, +1], apply the correct rotation (LL / RR / LR / RL).
+5. After fixing that one node, the whole tree is balanced again (for insertion, at most one rotation case — single or double — is needed).
+
+Deletion works the same way (BST delete, then rebalance going up) but may need rotations at **several** ancestors, so it is more complex.
+
+### Worked example 1 — insert 10, 20, 30, 40, 50, 25
 
 ```
-LL (Left-Left)   : unbalance caused by insertion into left subtree's
-                   left child   -> fix with a single RIGHT rotation
-RR (Right-Right)  : unbalance caused by insertion into right subtree's
-                   right child  -> fix with a single LEFT rotation
-LR (Left-Right)    : unbalance caused by insertion into left subtree's
-                   right child  -> fix with LEFT rotation on the child,
-                   then RIGHT rotation on the node
-RL (Right-Left)      : unbalance caused by insertion into right subtree's
-                   left child   -> fix with RIGHT rotation on the child,
-                   then LEFT rotation on the node
+Insert 10, 20        :  10 -> right child 20
+Insert 30            :  10 is RR-unbalanced (BF -2) -> LEFT rotation
+                              20
+                             /  \
+                           10    30
+Insert 40            :  30 gets right child 40 (all BF fine)
+Insert 50            :  30 is RR-unbalanced -> LEFT rotation at 30
+                              20
+                             /  \
+                           10    40
+                                /  \
+                              30    50
+Insert 25            :  25 goes 20 -> 40 -> 30 -> left of 30.
+                        Node 20 has BF -2, its right child 40 has BF +1  -> RL case
+                        a) right rotate 40 :  30 becomes the subtree root (25 under 30, 40 on the right)
+                        b) left rotate 20
+                              30
+                            /    \
+                          20      40
+                         /  \       \
+                       10    25      50
+Preorder = 30 20 10 25 40 50
 ```
-Every rotation runs in O(1) time, so rebalancing never breaks the overall O(log n) guarantee.
 
-### Why AVL over a plain BST
+### Worked example 2 — insert 30, 20, 10 (LL)
 
-A plain BST can degrade into a skewed, linked-list-like shape (O(n) operations) if data is inserted in sorted order. An AVL tree never lets this happen — by always keeping the balance factor in {-1, 0, +1}, search/insert/delete stay at a guaranteed **O(log n)**, even in the worst case.
+```
+30            30             20
+/     ->     /      ->      /  \
+20          20             10   30
+           /
+         10   (BF of 30 = +2 : LL case -> right rotate 30)
+```
+
+### Worked example 3 — insert 10, 30, 20 (RL)
+
+```
+10            10             20
+  \             \           /  \
+  30    ->      20    ->  10    30
+  /               \
+20                 30   (10 is right-heavy, child 30 is left-heavy -> RL)
+```
+
+### Complexity
+
+| Operation | Time |
+|---|---|
+| Search | O(log n) |
+| Insert | O(log n) (BST insert + at most O(1) rotation work) |
+| Delete | O(log n) |
+| In-order traversal | O(n) — gives **sorted** order |
+| Space for recursion | O(log n) |
+
+- Minimum number of nodes in an AVL tree of height h: `N(h) = N(h-1) + N(h-2) + 1` (Fibonacci-like), so height is at most about **1.44 log2(n)** (textbook fact, not from GfG).
+
+### Advantages / Disadvantages
+
+| Advantages | Disadvantages |
+|---|---|
+| Guaranteed O(log n) search/insert/delete | More complex to implement than a plain BST |
+| Stays a BST, so in-order gives sorted data | Stricter balancing means **more rotations** on insert/delete |
+| Very strict balance -> shorter tree -> fast lookups | Less used than Red-Black trees in standard libraries |
+| Easier to understand than Red-Black | Extra memory for storing height / balance in every node |
+
+**Applications:** lookup-heavy systems, database indexing, real-time systems needing predictable time, teaching self-balancing BSTs.
+
+### AVL vs Red-Black Tree (short)
+
+| Point | AVL | Red-Black |
+|---|---|---|
+| Balance | Stricter | Looser |
+| Lookup | Faster | Slightly slower |
+| Insert/Delete | More rotations | Fewer rotations |
+| Best when | Many searches, few updates | Many insert/delete |
 
 ```mermaid
 flowchart TD
-    A((30, bf+2)) --> B((20))
-    B --> C((10))
-    note1["Left-heavy: needs a\nRight rotation (LL case)"]
+    A["30 (BF +2)"] --> B["20"]
+    B --> C["10"]
 ```
+Left-heavy chain: this is the LL case, fixed by a single right rotation.
 
-*Source (GfG): AVL Tree Data Structure, Insertion in an AVL Tree — https://www.geeksforgeeks.org/dsa/introduction-to-avl-tree/, https://www.geeksforgeeks.org/dsa/insertion-in-an-avl-tree/*
+### Common exam traps & quick MCQ facts
+- Allowed balance factors: **-1, 0, +1**.
+- BF = height(left) - height(right).
+- AVL = self-balancing **BST**; named after Adelson-Velsky and Landis.
+- Rotations take **O(1)**; overall operations **O(log n)**.
+- LL -> right rotation; RR -> left rotation; LR -> left then right; RL -> right then left.
+- Insertion needs at most one (single or double) rotation to rebalance.
+- A skewed BST has height n; an AVL tree never does.
+- In-order traversal of an AVL tree gives sorted keys.
+- Minimum rotations to fix LR/RL = 2 (a double rotation).
+- AVL is more strictly balanced than Red-Black; Red-Black is preferred for frequent updates.
+- Inserting 10, 20, 30, 40, 50, 25 gives preorder 30 20 10 25 40 50.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"Insert these keys into an AVL tree"** — insert like a BST, compute BF going up, rotate at the first unbalanced node; redraw after every rotation (see worked example 1).
+- **"What is balance factor?"** — formula above with the allowed range.
+- **"Name the rotations / which rotation fixes this?"** — use the LL/RR/LR/RL table.
+- **"AVL vs BST / AVL vs Red-Black"** — use the comparison tables.
+- **"Time complexity of AVL search/insert/delete"** — O(log n) all three.
+
+*Source (GfG): AVL Tree Data Structure, Insertion in an AVL Tree — https://www.geeksforgeeks.org/dsa/introduction-to-avl-tree/, https://www.geeksforgeeks.org/dsa/insertion-in-an-avl-tree/. The three drawn worked examples (examples 2 and 3 and the step drawing of example 1) and the height bound/minimum-nodes recurrence are my own working / standard textbook facts (not from GfG).*
 
 ## B-Tree & B+ Tree (0, 0)
 
-A **B-Tree** is a self-balancing search tree where, unlike a binary tree, **each node can hold multiple keys and have more than two children**. It is designed for systems that read/write large blocks of data from disk, such as databases and file systems.
+A **B-Tree** is a self-balancing, **m-way search tree** built for systems that read and write big blocks of data from **disk** (databases, file systems). Unlike a binary tree, **one node holds many keys and has many children**. A **B+ Tree** is an improved version used by most real databases: all actual data lives only in the **leaf nodes**, and the leaves are linked together like a list.
+
+**Analogy:** a dictionary index. The top page says "A-F, G-M, N-Z"; one look sends you to the right section; a second look to the right page. Few "page turns" (disk reads) find anything.
 
 ### Why not a plain BST for a database index?
 
-A BST's height grows with the number of keys, and each level means one more disk read. A B-Tree keeps many keys per node, so its height stays very small even for millions of records — meaning far fewer disk reads to find anything.
+- A BST's height grows with the number of keys (about log2 n at best, n at worst).
+- Every level = one more **disk read**, and disk reads are very slow compared with memory.
+- A B-Tree packs many keys in each node (one node = one disk block), so its height stays tiny even for millions of records -> **far fewer disk accesses**.
 
-### B-Tree vs B+ Tree
+### B-Tree properties (order m)
+
+Order m = maximum number of children (child pointers) of a node.
+1. All **leaf nodes are at the same depth** (the tree is perfectly height-balanced).
+2. Keys inside a node are in **ascending order**.
+3. A node has at most **m children** and at most **m - 1 keys**.
+4. Every non-root internal node has at least **ceil(m/2) children** and every non-root node at least **ceil(m/2) - 1 keys**.
+5. The root has at least **2 children** (unless it is a leaf) and at least 1 key.
+6. A non-leaf node with k keys has **k + 1** children.
+
+| Order m | Max keys/node | Max children | Min keys (non-root) | Min children (non-root, internal) |
+|---|---|---|---|---|
+| 3 | 2 | 3 | 1 | 2 |
+| 4 | 3 | 4 | 1 | 2 |
+| 5 | 4 | 5 | 2 | 3 |
+| 6 | 5 | 6 | 2 | 3 |
+
+(Min values are textbook ceil(m/2) rules; books differ slightly in how they define "order" — read the question.)
+
+### Search
+
+1. Start at the root.
+2. Find the first key >= the target inside the node.
+3. If equal -> found. Otherwise go down to the child just before that key (or the last child if all keys are smaller).
+4. Reaching a leaf without finding it -> not found.
+
+```python
+def BtreeSearch(x, k):
+    i = 0
+    while i < x.n and k > x.key[i]:
+        i += 1
+    if i < x.n and k == x.key[i]:
+        return x              # found in this node
+    if x.leaf:
+        return None           # reached leaf, not found
+    return BtreeSearch(x.child[i], k)
+```
+
+### Insertion (split rule) — worked example, order m = 3 (max 2 keys)
+
+Insert 10, 20, 30, 40, 50:
+```
+Insert 10, 20  : [10 20]
+Insert 30      : node would be [10 20 30] -> overflow (3 keys > 2)
+                 split: middle key 20 moves UP, left = [10], right = [30]
+                       [20]
+                      /    \
+                  [10]      [30]
+Insert 40      : goes right -> [30 40]
+Insert 50      : right leaf would be [30 40 50] -> overflow
+                 split: middle 40 moves up into the root -> root [20 40]
+                       [20 | 40]
+                      /    |    \
+                  [10]   [30]   [50]
+```
+Rule: **insert in the correct leaf; if it overflows, split it around the middle key and push the middle key to the parent; repeat upward. If the root splits, the tree grows one level taller** (a B-Tree grows at the **root**, not at the leaves — this is why all leaves stay at equal depth).
+
+### Deletion (idea)
+1. Remove the key from its node (for an internal key, replace it by its predecessor/successor from a leaf).
+2. If the node now has too few keys: **borrow** a key from a sibling through the parent, or **merge** with a sibling.
+3. Merges may propagate upward and can shrink the tree height.
+
+### Height formulas and complexity
 
 ```
-B-Tree   : data (values) can be stored in BOTH internal nodes and leaf
-           nodes
-B+ Tree  : data is stored ONLY in the LEAF nodes; internal nodes hold
-           just KEYS, used purely for navigating down to the right leaf
+Minimum height (tree completely full): h_min = ceil( log_m (n + 1) ) - 1
+Maximum height (nodes least filled)   : h_max = floor( log_t ( (n + 1) / 2 ) ),  t = ceil(m/2)
 ```
-
-| Point | B-Tree | B+ Tree |
-|---|---|---|
-| Data location | Internal + leaf nodes | Leaf nodes only |
-| Leaf nodes linked? | No | Yes — leaves are linked in a list |
-| Good for range queries | Slower | Faster (just walk the linked leaves) |
-| Used in | General indexing | Most real database indexes, file systems |
-
-Because B+ Tree leaves are linked together in a chain, a **range query** ("give me all records between X and Y") only needs to find X once and then walk forward — this is the main reason most real databases use B+ Trees rather than plain B-Trees.
+| Operation | Time |
+|---|---|
+| Search | O(log n) |
+| Insert | O(log n) |
+| Delete | O(log n) |
+| Traverse all | O(n) |
 
 ### Order, keys per node, and how many keys fit by height
 
@@ -1895,293 +2198,989 @@ height 2 : 4^2 = 16 nodes x 3 keys = 48
 ```
 Check with the formula: `m^(h+1) - 1 = 4³ - 1 = 64 - 1 = 63` — matches. This max-keys-per-node and max-nodes-per-level relationship is exactly what lets a B-Tree/B+ Tree stay so **shallow** even with millions of keys, which is the whole reason it needs so few disk reads.
 
+**Worked example 2 — order 5, height 0 to 1:** 5^2 - 1 = 24 keys (1 root x 4 + 5 nodes x 4 = 24).
+
+### B+ Tree in detail
+
+- **Internal nodes** store only **keys** (copies used as signposts) and child pointers — no data.
+- **Leaf nodes** store all the **keys + data pointers**, are all at the same level, and are linked by a **next-leaf pointer (Pnext)** in sorted order.
+- Internal node: `<P1, K1, P2, K2, ..., Pc-1, Kc-1, Pc>`, leaf node: `<<K1,D1>, <K2,D2>, ..., Pnext>`.
+- Because internal nodes hold no data, they fit **more keys per node** -> higher fan-out -> shorter tree.
+- Every search walks root -> leaf, so every lookup costs the **same** number of disk reads.
+- **Range query** ("all records from 20 to 80"): find 20 once, then follow the leaf chain — no need to climb back up.
+- Insertion: go to the leaf, insert in order; if it overflows split the leaf, and **copy** the middle key up to the parent (in a B-Tree the middle key moves up; in a B+ Tree it stays in the leaf and is also copied to the parent).
+- Deletion: remove from the leaf, then borrow from a sibling or merge.
+
+### B-Tree vs B+ Tree
+
+| Point | B-Tree | B+ Tree |
+|---|---|---|
+| Data pointers stored in | Internal **and** leaf nodes | **Leaf nodes only** |
+| Key duplication | No duplicate keys | Keys repeated (internal copies + leaves) |
+| Leaf nodes linked? | No | **Yes** (linked list) |
+| Sequential / range access | Hard | **Fast** |
+| Fan-out / height | Lower fan-out, taller | Higher fan-out, shorter |
+| Exact-match search | Can stop early at an internal node | Always goes to a leaf (same cost every time) |
+| Insert / delete | More irregular | Simpler, more predictable (all work at leaves) |
+| Typical use | Some file systems, general indexing | **Database indexes** (MySQL InnoDB, etc.), file systems |
+
+### Advantages and disadvantages
+
+- **B-Tree advantages:** guaranteed O(log n); self-balancing; very few disk reads; efficient storage use; good concurrency.
+- **B-Tree disadvantages:** disk-oriented; for tiny in-memory data a BST can be faster; code is complex.
+- **B+ Tree advantages:** more entries per level, equal-cost lookups, sequential + direct access, great range queries.
+- **B+ Tree disadvantages:** exact-match always reaches a leaf; extra pointers use more space; insert/delete code is intricate.
+
+**Applications:** database indexing, file systems, multilevel indexing, search engines, CAD data, servers.
+
 ```mermaid
 flowchart TD
-    Root["Root: 30 | 60"] --> C1["< 30"]
-    Root --> C2["30-60"]
-    Root --> C3["> 60"]
+    Root["Root: 30 | 60"] --> C1["Keys < 30"]
+    Root --> C2["Keys 30 to 60"]
+    Root --> C3["Keys > 60"]
 ```
 
-*Source (GfG): Introduction of B+ Tree, Difference between B tree and B+ tree, Introduction of B Tree — https://www.geeksforgeeks.org/dbms/introduction-of-b-tree/, https://www.geeksforgeeks.org/dsa/difference-between-b-tree-and-b-tree/, https://www.geeksforgeeks.org/dsa/introduction-of-b-tree-2/. The height-by-height keys-summation table and worked example are my own working (not from GfG), built directly from GfG's "max keys = order - 1" fact.*
+### Common exam traps & quick MCQ facts
+- Order m: **max m children, max m - 1 keys** per node.
+- All leaves are at the **same level** in both B and B+ trees.
+- A B-Tree grows **upward** (at the root) by splitting.
+- Max total keys of a full tree of order m up to height h = **m^(h+1) - 1**.
+- B+ Tree data is only in **leaves**; leaves are **linked**.
+- Range queries -> **B+ Tree**; most DB indexes -> **B+ Tree**.
+- A node with k keys has **k + 1** children.
+- Search/insert/delete in B-Tree = **O(log n)**.
+- Purpose of B-Tree: **reduce disk accesses**.
+- B-Tree is not a binary tree; it is an **m-way** tree.
+- On a split the **middle key** goes up to the parent.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"Difference between B-Tree and B+ Tree"** — use the comparison table (data location, linked leaves, range queries).
+- **"Maximum keys in a B-Tree of order m / height h"** — m^(h+1) - 1 and the worked example above.
+- **"Insert these keys into a B-Tree of order m"** — split on overflow, push the middle key up; draw after each overflow.
+- **"Why is B-Tree used in databases?"** — wide nodes, low height, few disk reads, one node = one disk block.
+
+*Source (GfG): Introduction of B Tree, Introduction of B+ Tree, Difference between B tree and B+ tree — https://www.geeksforgeeks.org/dbms/introduction-of-b-tree/, https://www.geeksforgeeks.org/dsa/difference-between-b-tree-and-b-tree/, https://www.geeksforgeeks.org/dsa/introduction-of-b-tree-2/. The height-by-height keys-summation table and worked examples, the order-3 insertion walk-through and the min-keys table are my own working (not from GfG), built from GfG's "max keys = order - 1" fact.*
 
 ## Trie (Prefix Tree) (0, 0)
 
-A **Trie** (pronounced "try", from re**trie**val) is a tree-like data structure built specifically for storing and searching **strings efficiently**, especially when many strings share common prefixes.
+A **Trie** (pronounced "try", from re**trie**val; also called **Prefix Tree** or **Digital Tree**) is a tree-like data structure made to store and search **strings** quickly, especially when many strings **share the same beginning (prefix)**. It powers autocomplete, spell checkers and IP routing.
+
+**Analogy:** the phone's contact search. As you type "ra", the phone already narrows to Rahim, Rakib, Rana — it follows the path r -> a and lists everything below. A Trie works the same way.
 
 ### Structure
 
-```
-Each node represents ONE character.
-A path from the ROOT down to a node spells out a PREFIX.
-A special flag (endOfWord) marks nodes where a complete word ends.
-```
+- The **root is empty** (it holds no character).
+- Each **edge (or child link) represents one character**; a path from the root to a node spells a **prefix**.
+- Each node has a **children array** (26 pointers for a-z, index 0 = 'a', 25 = 'z') or a hashmap.
+- Each node has a flag **isEndOfWord (isLeaf)**: true if a complete word ends here.
+- Words with a common prefix **share nodes**: "and" and "ant" share the path a -> n, then split into d and t.
 
-### Insert and search
-
-```
-Insert(word) : start at root; for each character, if a child edge for
-              that character doesn't exist, create it; move down; mark
-              the last node's endOfWord = true       — O(L), L=word length
-Search(word)  : same walk as insert, but just follow existing edges; if
-              any character's edge is missing, the word is NOT present;
-              if the walk completes, check endOfWord   — O(L)
+```python
+class TrieNode:
+    def __init__(self):
+        self.children = [None] * 26     # one slot per letter
+        self.isEndOfWord = False        # does a word end here?
 ```
 
-### Why use a Trie instead of a Hash Set of strings?
+### Operations
 
-- **Prefix search / autocomplete**: a Trie can instantly find "all words starting with 'pre'" by just walking to the 'p'-'r'-'e' node and exploring below it — a hash set cannot do this without scanning every entry.
-- **Sorted output**: traversing a Trie naturally lists words in alphabetical order, which a hash-based structure cannot do easily.
+**Insert(word)** — O(L), L = length of the word
+1. Start at the root.
+2. For each character `c`, compute index = `ord(c) - ord('a')`.
+3. If the child at that index is missing, create a new node.
+4. Move to that child.
+5. After the last character set `isEndOfWord = True`.
+
+```python
+def insert(root, key):
+    curr = root
+    for c in key:
+        index = ord(c) - ord('a')
+        if curr.children[index] is None:
+            curr.children[index] = TrieNode()
+        curr = curr.children[index]
+    curr.isEndOfWord = True
+```
+
+**Search(word)** — O(L)
+- Follow the characters; if any child is missing return **False**; at the end return the node's **isEndOfWord** (so "an" is NOT found if only "and" and "ant" were inserted, even though the path exists).
+
+```python
+def search(root, key):
+    curr = root
+    for c in key:
+        index = ord(c) - ord('a')
+        if curr.children[index] is None:
+            return False
+        curr = curr.children[index]
+    return curr.isEndOfWord
+```
+
+**Prefix search (startsWith)** — O(L)
+- Same walk, but at the end just return **True** (no need to check the end flag). Used for autocomplete.
+
+**Delete(word)** — O(L), three cases:
+1. The word is a **prefix of another word** (delete "an" when "and" exists): only unset the end flag / reduce count.
+2. The word **shares a prefix with others** (delete "ant" when "and" exists): remove only the nodes after the shared part (just 't').
+3. The word shares **nothing** with others: remove all its nodes.
+
+### Worked example — insert and, ant, do, dad
+
+```
+root
+ |-- a -- n -- d*      (and)
+ |        `--- t*      (ant)
+ `-- d -- o*            (do)
+      `-- a -- d*       (dad)        * = isEndOfWord
+```
+Number of nodes (excluding root): a, n, d, t, d, o, a, d = **8** (15 letters would be needed to store 3+3+2+3 = 11 letters separately — sharing saves nodes).
+
+Run the tests: search "do" -> True; "gee" -> False; "bat" -> False. Prefix "ge" -> False; "ba" -> False; "do" -> True; "de" -> False. Output: `true false false` then `false false true false`.
+
+Another check: search "an" -> path exists but isEndOfWord = False -> **False**; prefix "an" -> **True**.
+
+### Complexity
+
+| Operation | Time | Space |
+|---|---|---|
+| Insert | O(L) | O(L) |
+| Search | O(L) | O(1) |
+| Prefix search | O(L) | O(1) |
+| Delete | O(L) | O(1) |
+
+Time depends on the **word length L, not on the number of words n** stored. Total memory in the worst case is O(ALPHABET_SIZE x L x N) because each node holds a 26-pointer array.
+
+### Trie vs Hash Table vs BST
+
+| Point | Trie | Hash table | BST of strings |
+|---|---|---|---|
+| Lookup time | O(L) | O(L) to hash + O(1) avg | O(L log n) |
+| Prefix / autocomplete | **Easy** | Not possible without scanning | Hard |
+| Alphabetical listing | **Natural** (DFS in order) | No | In-order |
+| Collisions | **None** | Possible | None |
+| Memory | **High** (many pointers) | Low | Medium |
+
+### Advantages and disadvantages
+
+- **Advantages:** fast insert/search O(L); no hash collisions and no hash function; prints words in alphabetical order; prefix search and autocomplete; longest-prefix matching.
+- **Disadvantages:** uses a lot of memory (up to 26 pointers per node, mostly empty); a well-built hash table can reach O(1) average lookup; not cache friendly.
+
+### Applications
+1. **Autocomplete / search suggestions.**
+2. **Spell checkers** — check dictionary, generate suggestions, rank them.
+3. **IP routing** — **longest prefix match** in routers.
+4. Dictionary / word games (Boggle), sorting strings, phone-book search, pattern searching with suffix tries.
 
 ```mermaid
 flowchart TD
-    Root((root)) --> C[c]
-    C --> A2[a]
-    A2 --> T[t - end of word: CAT]
-    A2 --> R2[r]
-    R2 --> Word["end of word: CAR"]
+    Root(("root")) --> A["a"]
+    A --> N["n"]
+    N --> D["d - word: and"]
+    N --> T["t - word: ant"]
+    Root --> D2["d"]
+    D2 --> O["o - word: do"]
 ```
-The paths "C-A-T" and "C-A-R" share the same "C-A" prefix nodes — this sharing of common prefixes is exactly what makes a Trie so fast for prefix-based operations like autocomplete.
+"and" and "ant" share the "a-n" nodes. This prefix sharing makes prefix operations so fast.
 
-*Source (GfG): Trie Data Structure - Insert and Search, Introduction to Trie Data Structure — https://www.geeksforgeeks.org/dsa/trie-insert-and-search/, https://www.geeksforgeeks.org/dsa/introduction-to-trie-data-structure-and-algorithm-tutorials/*
+### Common exam traps & quick MCQ facts
+- Trie = **retrieval** tree = **prefix tree** = **digital tree**.
+- Search/insert time is **O(L)** (word length), independent of the number of words.
+- Root node holds **no character**.
+- Each node has **26 pointers** for lowercase a-z.
+- Need an **end-of-word flag**; a path alone does not mean the word exists.
+- Best structure for **autocomplete / prefix search** -> Trie.
+- Main drawback -> **memory**.
+- Used in **IP routing** for longest prefix matching.
+- Traversing a Trie in order gives words **sorted alphabetically**.
+- No hash collisions in a Trie.
+- Trie is a **tree**, not a binary tree; each node can have many children.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"Draw a Trie for these words"** — insert letter by letter, share prefixes, mark end nodes (see example above).
+- **"Which structure is best for autocomplete / dictionary?"** — Trie (prefix search O(L), alphabetical order).
+- **"Time complexity of Trie search?"** — O(L), where L is the key length.
+- **"Trie vs hashing"** — use the comparison table.
+- **"Disadvantage of Trie"** — high memory use.
+
+*Source (GfG): Trie Data Structure - Insert and Search, Introduction to Trie Data Structure — https://www.geeksforgeeks.org/dsa/trie-insert-and-search/, https://www.geeksforgeeks.org/dsa/introduction-to-trie-data-structure-and-algorithm-tutorials/. The BST column in the comparison table, the node-count example and the "an" check are my own working (not from GfG).*
 
 ## Sorting Algorithms (Comparison of Time Complexity) (0, 0)
 
-**Sorting** means arranging elements of an array/list into a defined order (usually ascending). Different sorting algorithms trade off simplicity, speed, memory and stability differently.
+**Sorting** means arranging the elements of an array/list in a defined order (usually ascending or descending). Different algorithms trade off **speed, extra memory, simplicity and stability**. In exams you must know each algorithm's idea, its best/average/worst time, its space, and whether it is stable.
 
-### Time complexity comparison
+**Analogy:** arranging playing cards in your hand (insertion sort), or repeatedly picking the smallest card from the table (selection sort).
 
-| Algorithm | Best | Average | Worst | Stable? |
-|---|---|---|---|---|
-| Bubble Sort | O(n) | O(n²) | O(n²) | Yes |
-| Selection Sort | O(n²) | O(n²) | O(n²) | No |
-| Insertion Sort | O(n) | O(n²) | O(n²) | Yes |
-| Merge Sort | O(n log n) | O(n log n) | O(n log n) | Yes |
-| Quick Sort | O(n log n) | O(n log n) | O(n²) | No |
-| Heap Sort | O(n log n) | O(n log n) | O(n log n) | No |
+### Key words
+- **Time complexity:** how the running time grows with input size n (we ignore compiler/CPU speed). Best case = most favourable input; Average = typical random input; Worst = most unfavourable input.
+- **Auxiliary space:** extra memory used besides the input.
+- **In-place:** needs only O(1) (or tiny) extra memory.
+- **Stable:** equal elements keep their original relative order (matters when sorting records by one field after another).
+- **Comparison-based:** decides order by comparing two elements. **Non-comparison:** uses the values themselves (counting, radix, bucket).
+- **Online:** can sort data as it arrives. Only **Insertion Sort** is online.
 
-**Stable** means two equal elements keep their original relative order after sorting — important when sorting records by one field while wanting an earlier sort by another field to survive.
+### Time and space comparison table
 
-### Comparison-based lower bound
+| Algorithm | Best | Average | Worst | Aux. space | Stable? |
+|---|---|---|---|---|---|
+| Bubble Sort | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| Selection Sort | O(n²) | O(n²) | O(n²) | O(1) | No |
+| Insertion Sort | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| Merge Sort | O(n log n) | O(n log n) | O(n log n) | O(n) | Yes |
+| Quick Sort | O(n log n) | O(n log n) | O(n²) | O(log n) stack (GfG's first table says O(n)) | No |
+| Heap Sort | O(n log n) | O(n log n) | O(n log n) | O(1) | No |
+| Shell Sort | O(n log n) | O(n log n) | O(n²) | O(1) | No |
+| Counting Sort | O(n + k) | O(n + k) | O(n + k) | O(k) | Yes |
+| Radix Sort | O(nk) | O(nk) | O(nk) | O(n + k) | Yes (if the digit sort is stable) |
+| Bucket Sort | O(n + k) | O(n + k) | O(n²) | O(n) | Yes |
 
-No comparison-based sorting algorithm can beat **O(n log n)** in the worst case — this is a proven theoretical limit, not just a practical observation.
+(n = number of elements, k = range of values / number of digits / number of buckets.) Bubble's best O(n) needs the "swapped" flag optimisation.
 
-### Non-comparison sorts (can beat O(n log n))
+### How each algorithm works
 
+**Bubble Sort** — repeatedly compare neighbours and swap if out of order; the largest "bubbles" to the end after each pass. n-1 passes.
+Example [5, 1, 4, 2]:
 ```
-Counting Sort : O(n + k), k = range of input values — works by counting
-               occurrences of each value, no comparisons at all
-Radix Sort     : O(n * k), k = number of digits — sorts digit by digit
-               using Counting Sort as a subroutine
-Bucket Sort      : O(n + k) average — distributes elements into k
-               buckets, then sorts each bucket
+Pass 1: 5 1 4 2 -> 1 5 4 2 -> 1 4 5 2 -> 1 4 2 5   (5 is in place)
+Pass 2: 1 4 2 5 -> 1 2 4 5
+Pass 3: no swaps -> sorted [1 2 4 5]
 ```
-These beat the O(n log n) barrier only because they don't compare elements pairwise — they exploit extra knowledge about the data (e.g. a known small range of values).
 
-### Choosing an algorithm
+**Selection Sort** — find the minimum of the unsorted part and swap it to the front. Always O(n²) comparisons; at most n-1 swaps. **Not stable**: array 4a, 4b, 1, 3 -> the first swap moves 1 with 4a, so 4a ends up after 4b.
+```
+[64 25 12 22 11] -> [11 25 12 22 64] -> [11 12 25 22 64] -> [11 12 22 25 64]
+```
 
-Quick Sort is usually fastest in practice for large, general data (good average case, in-place). Merge Sort is preferred when a **guaranteed** O(n log n) and stability matter, at the cost of extra O(n) memory.
+**Insertion Sort** — take the next element and insert it into its correct place in the sorted left part (shifting bigger elements right). Great for **small or nearly sorted** data: O(n) when already sorted or when all elements are equal.
+```
+[12 11 13 5 6] -> [11 12 13 5 6] -> [11 12 13 5 6] -> [5 11 12 13 6] -> [5 6 11 12 13]
+```
+
+**Merge Sort** — divide and conquer: split the array into halves, sort each half recursively, **merge** the two sorted halves. Recurrence `T(n) = 2T(n/2) + O(n)` -> **O(n log n)** in every case; needs O(n) extra memory; stable. Good for linked lists and external (disk) sorting.
+
+**Quick Sort** — choose a **pivot**, **partition** so smaller elements go left and larger go right, then sort both sides recursively. Recurrence `T(n) = T(k) + T(n-k-1) + cn`. Balanced partitions give **O(n log n)**; a bad pivot (already sorted input with first/last element as pivot) gives partitions of size 0 and n-1 -> **O(n²)**. In-place, usually the fastest in practice, not stable.
+
+**Heap Sort** — build a max-heap (O(n)), then repeatedly swap the root (largest) with the last element and re-heapify: **O(n log n)** always, O(1) extra space, not stable.
+
+**Shell Sort** — insertion sort on elements far apart (a gap sequence) that shrinks to 1; faster than plain insertion sort for medium data.
+
+**Counting Sort** (non-comparison) — count how many times each value occurs in a count array of size k, then rebuild the output; O(n + k). Works for small integer ranges.
+Example [2, 5, 3, 0, 2, 3, 0, 3]: counts for 0..5 = [2,0,2,3,0,1] -> output 0 0 2 2 3 3 3 5.
+
+**Radix Sort** — sort digit by digit (least significant digit first) using a stable sort such as counting sort: O(nk), k = digits of the largest number.
+Example [170, 45, 75, 90, 802, 24, 2, 66]: sort by units, tens, hundreds -> 2 24 45 66 75 90 170 802.
+
+**Bucket Sort** — spread elements into buckets by value range, sort each bucket, concatenate. Good when input is uniformly distributed; worst case O(n²) if all elements land in one bucket.
+
+### Lower bound
+No comparison-based sort can beat **O(n log n)** in the worst case (proved using the decision-tree argument). Counting/Radix/Bucket sorts beat it because they do not compare pairs; they use extra knowledge about the data.
+
+### When to use which
+- **Nearly sorted / small data / online data:** Insertion Sort (O(n)).
+- **Need guaranteed O(n log n) and stability:** Merge Sort (costs extra memory).
+- **Need fast average speed, in-place:** Quick Sort.
+- **Need guaranteed O(n log n) with O(1) extra space:** Heap Sort.
+- **Small integer range:** Counting Sort. **Fixed-length keys (numbers, strings):** Radix Sort.
+- **Unknown order:** Merge Sort is the safe choice.
+- Already sorted input: Insertion and Bubble (with flag) give O(n) but Quick Sort (naive pivot) gives O(n²).
+
+### In-place vs out-of-place; stable vs unstable
+| Group | Algorithms |
+|---|---|
+| In-place (comparison) | Bubble, Insertion, Selection, Heap, Quick |
+| Out-of-place | Merge (comparison); Counting, Bucket (non-comparison) |
+| Stable | Bubble, Insertion, Merge, Counting, Bucket, (Radix) |
+| Unstable | Selection, Quick, Heap, Shell |
+
+### Worked mini-question
+*Quick Sort where every partition is at least 1/5 : 4/5?* Recurrence `T(n) = T(n/5) + T(4n/5) + cn` -> it still solves to O(n log n), so the worst case is no longer O(n²).
 
 ```mermaid
 flowchart LR
-    U["Unsorted: 5 2 8 1"] -->|Merge Sort O(n log n)| S["Sorted: 1 2 5 8"]
+    U["Unsorted: 5 2 8 1"] -->|"Merge Sort O(n log n)"| S["Sorted: 1 2 5 8"]
 ```
 
-*Source (GfG): Time Complexities of all Sorting Algorithms, Analysis of different sorting techniques — https://www.geeksforgeeks.org/dsa/time-complexities-of-all-sorting-algorithms/, https://www.geeksforgeeks.org/dsa/analysis-of-different-sorting-techniques/*
+### Common exam traps & quick MCQ facts
+- Best-case **O(n)** -> Bubble (with flag) and **Insertion** sort.
+- **Selection sort** is O(n²) even on sorted input.
+- **Merge sort** worst case O(n log n), but needs **O(n)** extra space.
+- **Quick sort** worst case **O(n²)** (sorted input, bad pivot); average O(n log n).
+- **Heap sort** is in-place with guaranteed O(n log n).
+- Stable: Bubble, Insertion, Merge, Counting. Unstable: Selection, Quick, Heap.
+- Only **Insertion sort** is an online algorithm.
+- Fewest swaps: **Selection sort** (at most n-1).
+- Comparison sorts cannot beat **O(n log n)**.
+- Counting sort O(n + k); Radix O(nk); Bucket worst O(n²).
+- Bubble/Selection/Insertion need **n - 1 passes**.
+- All-identical elements: **Insertion sort** is fastest (O(n)).
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"Time complexity of X sort"** — read from the table; always give best/average/worst.
+- **"Show the steps of bubble/selection/insertion sort on this array"** — write the array after every pass as in the examples.
+- **"Which sort is best for nearly sorted data / for stability / for worst-case guarantee?"** — Insertion / Merge / Merge or Heap.
+- **"Why is Quick Sort O(n²) in the worst case?"** — unbalanced partitions (0 and n-1).
+- **"Compare merge and quick sort"** — merge: stable, always O(n log n), O(n) space; quick: unstable, worst O(n²), in-place, faster in practice.
+
+*Source (GfG): Time Complexities of all Sorting Algorithms, Analysis of different sorting techniques — https://www.geeksforgeeks.org/dsa/time-complexities-of-all-sorting-algorithms/, https://www.geeksforgeeks.org/dsa/analysis-of-different-sorting-techniques/. The per-algorithm step-by-step examples, the Merge/Heap/Shell descriptions and the lower-bound note are standard textbook material added by me (not from GfG).*
 
 ## Searching Algorithms (Linear Search, Binary Search) (0, 0)
 
-**Searching** means finding whether a target value exists in a collection, and if so, where.
+**Searching** means finding out whether a target value (the **key**) exists in a collection, and if yes, **where** (its index). The two classic array searches are **Linear Search** and **Binary Search**.
 
-### Linear Search
+**Analogy:** Finding a name in a messy pile of papers means checking every paper (linear). Finding a word in a dictionary means opening the middle, deciding "before or after", and repeating (binary).
 
+### Linear Search (Sequential Search)
+
+- Start at the **first** element and check each element one by one until the key is found or the list ends.
+- Works on **any** array — sorted or unsorted; also works on linked lists.
+- Return the index if found, else **-1**.
+
+```python
+def search(arr, target):
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
 ```
-Check each element ONE BY ONE from the start until the target is found
-or the list ends.
-Time Complexity : O(n)
-Works on         : ANY array, sorted or unsorted
+Line by line: loop over every index; if the element equals the target return that index; after the loop (no match) return -1.
+
+| Case | Comparisons | Time |
+|---|---|---|
+| Best | 1 (key is first) | O(1) |
+| Average | about n/2 | O(n) |
+| Worst | n (key last or absent) | O(n) |
+
+Space: **O(1)**.
+
+**Worked example:** search 7 in [4, 9, 7, 1] -> compare with 4, 9, 7 -> found at index 2 after **3 comparisons**.
+
+### Binary Search (Half-interval Search)
+
+**Pre-conditions:** (1) the data must be **sorted**, and (2) any element must be reachable in constant time (**random access**, i.e. an array, not a linked list).
+
+Steps:
+1. Set `low = 0`, `high = n - 1`.
+2. Compute `mid = low + (high - low) / 2` (this form avoids integer overflow; `(low + high)/2` is the plain version).
+3. If `arr[mid] == key` -> found.
+4. If `arr[mid] < key` -> search the **right** half: `low = mid + 1`.
+5. If `arr[mid] > key` -> search the **left** half: `high = mid - 1`.
+6. Repeat while `low <= high`; if the range becomes empty -> not found (-1).
+
+**Iterative (O(1) space):**
+```python
+def binarySearch(arr, x):
+    low, high = 0, len(arr) - 1
+    while low <= high:
+        mid = low + (high - low) // 2
+        if arr[mid] == x:
+            return mid
+        elif arr[mid] < x:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
 ```
 
-### Binary Search
-
+**Recursive (O(log n) stack space):**
+```python
+def binarySearch(arr, low, high, x):
+    if high >= low:
+        mid = low + (high - low) // 2
+        if arr[mid] == x:
+            return mid
+        elif arr[mid] > x:
+            return binarySearch(arr, low, mid - 1, x)
+        else:
+            return binarySearch(arr, mid + 1, high, x)
+    return -1
 ```
-Requires a SORTED array. Repeatedly compare the target with the MIDDLE
-element:
-    if target == mid       -> found
-    if target < mid value   -> search only the LEFT half
-    if target > mid value    -> search only the RIGHT half
-Time Complexity : O(log n)
+
+**Worked example 1 — search 23 in [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]** (indices 0-9):
+```
+low=0 high=9  mid=4 -> 16 < 23 -> low=5
+low=5 high=9  mid=7 -> 56 > 23 -> high=6
+low=5 high=6  mid=5 -> 23 == 23 -> FOUND at index 5   (3 comparisons)
 ```
 
-### Why binary search is so much faster
+**Worked example 2 — search 7 in [1, 3, 5, 9, 11] (not present):**
+```
+low=0 high=4 mid=2 -> 5 < 7  -> low=3
+low=3 high=4 mid=3 -> 9 > 7  -> high=2
+low=3 > high=2 -> stop -> return -1
+```
 
-Each comparison in binary search **throws away half** of the remaining search space. For a sorted array of 1,000,000 elements, binary search needs at most about 20 comparisons, while linear search could need up to 1,000,000 — but binary search only works because the data is sorted; on unsorted data you must use linear search (or sort first).
+### Why binary search is so fast
+
+Each comparison **throws away half** of the remaining elements: n -> n/2 -> n/4 -> ... -> 1. The number of halvings is about log2 n.
+- n = 1,000 -> about **10** comparisons (2^10 = 1024).
+- n = 1,000,000 -> about **20** comparisons (2^20 is about 1.05 million).
+- n = 1,000,000,000 -> about **30** comparisons.
+- Maximum comparisons = floor(log2 n) + 1.
+Linear search could need all 1,000,000.
+
+| Case | Binary search time |
+|---|---|
+| Best | O(1) (key at the first middle) |
+| Average | O(log n) |
+| Worst | O(log n) |
+| Space (iterative / recursive) | O(1) / O(log n) |
+
+### Linear vs Binary Search
 
 | Point | Linear Search | Binary Search |
 |---|---|---|
-| Requires sorted data? | No | Yes |
-| Time complexity | O(n) | O(log n) |
-| Extra space | O(1) | O(1) |
-| Simplicity | Simplest possible | Slightly more logic (mid, halves) |
+| Data must be sorted? | **No** | **Yes** |
+| Other names | Sequential search | Half-interval search |
+| Time (worst) | O(n) | O(log n) |
+| Comparison used | Equality (=) | Ordering (<, >, =) |
+| Data structure | Array, linked list, any | Needs random access (array) |
+| Complexity of code | Simplest | Slightly more logic |
+| Extra space | O(1) | O(1) iterative |
+| Best for | Unsorted or very small data | Large sorted data |
+
+If data is unsorted and you will search many times, sort it once (O(n log n)) and then use binary search. For a single search on unsorted data, linear search is cheaper than sorting first.
+
+### Applications of binary search
+Dictionary / phone-book lookup, database indexing (B-trees), `git bisect` bug finding, IP routing lookups, finding first/last occurrence, square root of an integer, searching in rotated sorted arrays, and "binary search on the answer" optimisation problems.
+
+### Other searching methods (for MCQ)
+- **Jump search** O(sqrt n), **interpolation search** O(log log n) for uniform data, **exponential search** — all need sorted data (not from GfG's two pages above; standard textbook facts).
+- Searching a BST: O(log n) average, O(n) worst; hashing: O(1) average.
 
 ```mermaid
 flowchart LR
-    Arr["1 3 5 7 9 11 13"] -->|"target=7, check mid=7"| Found["Found at middle - 1 comparison"]
+    Arr["1 3 5 7 9 11 13"] -->|"target 7, mid is 7"| Found["Found in 1 comparison"]
 ```
 
-*Source (GfG): Linear Search vs Binary Search, Binary Search — https://www.geeksforgeeks.org/dsa/linear-search-vs-binary-search/, https://www.geeksforgeeks.org/dsa/binary-search/*
+### Common exam traps & quick MCQ facts
+- Binary search needs **sorted** data and **random access**.
+- Binary search worst-case time = **O(log n)**; linear = **O(n)**.
+- Best case of both = **O(1)**.
+- `mid = low + (high - low)/2` avoids overflow.
+- Binary search on a **linked list** is not efficient (no O(1) access to the middle).
+- Recursive binary search uses **O(log n)** stack space; iterative uses **O(1)**.
+- For n = 1024 elements binary search needs at most **11** comparisons (log2 1024 + 1).
+- Linear search average comparisons about **n/2**.
+- Linear search = "sequential search"; Binary = "half-interval / logarithmic search".
+- Binary search is an example of **divide and conquer / decrease and conquer**.
+- For unsorted data, binary search gives wrong results.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"Difference between linear and binary search"** — use the comparison table.
+- **"Time complexity of binary search"** — O(log n) worst, O(1) best.
+- **"How many comparisons to find X in this sorted array?"** — trace low/mid/high as in the worked examples.
+- **"Why does binary search need sorted data?"** — because a comparison with mid tells which half cannot contain the key only when order is known.
+- **"Write the algorithm / code for binary search"** — give the iterative code above with line comments.
+
+*Source (GfG): Linear Search vs Binary Search, Binary Search — https://www.geeksforgeeks.org/dsa/linear-search-vs-binary-search/, https://www.geeksforgeeks.org/dsa/binary-search/. The two traced examples and the comparisons-count table are my own working; jump/interpolation/exponential search facts are textbook knowledge (not from GfG).*
 
 ## Array & Sparse Matrix (0, 0)
 
-An **Array** is the simplest data structure: a fixed-size, contiguous block of memory holding elements of the same type, accessed instantly by index. A **Sparse Matrix** is a special case worth knowing separately: a 2-D matrix where **most of the elements are zero**.
+An **Array** is the simplest linear data structure: it stores items of the **same type** at **contiguous (side-by-side) memory locations**, and every item is reached instantly by its **index**. A **Sparse Matrix** is a special 2-D array in which **most elements are zero**, so we store only the non-zero ones.
 
-### Why not just store a sparse matrix as a normal 2-D array?
+**Analogy:** an array is a row of numbered lockers — you jump straight to locker 7. A sparse matrix is a huge seating chart of a stadium where only a few seats are taken; writing down only the taken seats is much shorter than listing every empty one.
 
-Storing every zero wastes both memory and computation time — for a matrix that is, say, 95% zeros, a normal array representation is extremely wasteful.
+### Array basics
 
-### Sparse matrix representations
-
+- Fixed size (in C/C++/Java arrays). Index usually starts at **0**.
+- **Random access in O(1)**: the address of element `i` is computed directly.
 ```
-Array (Triplet) representation : store only NON-ZERO values, each as a
-                                 triplet (Row, Column, Value)
-Linked List representation       : same idea, but each node also stores
-                                 a pointer to the NEXT non-zero node
-CSR (Compressed Sparse Row)        : a more advanced, even more compact
-                                 layout — needs only about
-                                 (2 * NNZ + rows + 1) memory, vs 3 * NNZ
-                                 for the plain triplet array, where NNZ
-                                 is the number of non-zero elements
+Address of A[i]   = Base + i x w                      (w = size of one element in bytes)
 ```
+For a 2-D array `A[m][n]`:
+```
+Row-major    : Address of A[i][j] = Base + (i x n + j) x w      (C, C++, Java)
+Column-major : Address of A[i][j] = Base + (j x m + i) x w      (Fortran, MATLAB)
+```
+**Example:** `int A[3][4]`, base = 1000, w = 4. Row-major address of A[2][1] = 1000 + (2x4 + 1) x 4 = 1000 + 36 = **1036**. Column-major = 1000 + (1x3 + 2) x 4 = **1020**.
 
-### Where sparse matrices show up
+| Operation | Time |
+|---|---|
+| Access by index | O(1) |
+| Search (unsorted) | O(n) |
+| Search (sorted, binary search) | O(log n) |
+| Insert / delete at the end | O(1) |
+| Insert / delete in the middle or front | O(n) (elements must be shifted) |
 
-Sparse matrices appear naturally in graph adjacency matrices for large sparse graphs, in scientific/engineering simulations, and in machine-learning feature matrices (e.g. one-hot encoded data) — anywhere most possible connections/values simply don't exist.
+**Advantages:** O(1) random access; cache-friendly (contiguous memory gives locality of reference); simple; base for stacks, queues, deques, hash tables, graphs.
+**Disadvantages:** fixed size; costly middle insert/delete; wasted memory if declared too big; needs a contiguous block.
+
+**Array vs Linked list:** array = random access, fixed size, contiguous; linked list = sequential access only, dynamic size, extra memory for pointers, O(1) insert once the position is known.
+
+### What is a sparse matrix?
+
+A matrix of m rows and n columns has m x n values. If **most of them are 0** it is called **sparse**. Example (4 x 5, only 6 non-zero values):
+```
+0 0 3 0 4
+0 0 5 7 0
+0 0 0 0 0
+0 2 6 0 0
+```
+(A matrix with mostly non-zero values is called **dense**.)
+
+**Why not store it as a normal 2-D array?**
+- **Storage:** zeros waste memory (the example stores 20 numbers but only 6 matter; for a 1000 x 1000 matrix with 2000 non-zeros, a normal array stores 1,000,000 values).
+- **Computation:** loops over the whole matrix waste time multiplying/adding zeros; visiting only non-zero elements is faster.
+
+### Sparse-matrix representations
+
+The core idea: store each non-zero element as a **triplet (Row, Column, Value)**.
+
+**1. Array (triplet) representation** — a 2-D array with **three rows** (Row, Column, Value) and one column per non-zero element. For the matrix above:
+```
+Row    : 0 0 1 1 3 3
+Column : 2 4 2 3 1 2
+Value  : 3 4 5 7 2 6
+```
+Reading column by column: (0,2,3), (0,4,4), (1,2,5), (1,3,7), (3,1,2), (3,2,6). Many books add a **header triplet** (rows, columns, number of non-zeros) = (4, 5, 6) as the first entry.
+Storage: **3 x NNZ** numbers (NNZ = number of non-zero elements).
+
+```python
+sparse = [[0,0,3,0,4],[0,0,5,7,0],[0,0,0,0,0],[0,2,6,0,0]]
+size = sum(1 for r in sparse for v in r if v != 0)      # count non-zeros
+compact = [[0]*size for _ in range(3)]                   # 3 rows: row, col, value
+k = 0
+for i in range(4):
+    for j in range(5):
+        if sparse[i][j] != 0:
+            compact[0][k] = i
+            compact[1][k] = j
+            compact[2][k] = sparse[i][j]
+            k += 1
+```
+Time O(N x M) to scan the matrix once.
+
+**2. Linked-list representation** — each node has **four fields: Row, Column, Value, Next**. Only non-zero elements get nodes. Extra space O(K), K = number of non-zero elements; easy to insert/delete elements.
+
+**3. CSR (Compressed Sparse Row)** — three arrays: `values[NNZ]`, `col_index[NNZ]`, and `row_ptr[rows + 1]` (where each row starts). Memory about **2 x NNZ + rows + 1** instead of 3 x NNZ. Very common in scientific computing.
+
+**4. Other forms:** dictionary (key = (row, col)), list of lists (one list per row of its non-zero columns).
+
+### When is the triplet form actually smaller?
+Triplet stores 3 x NNZ numbers vs m x n for the plain array. It saves memory only when `3 x NNZ < m x n`, i.e. NNZ < (m x n)/3.
+**Example:** the 4 x 5 matrix above: plain = 20, triplet = 3 x 6 = 18 -> small saving. A 100 x 100 matrix with 50 non-zeros: plain 10,000 vs triplet 150 -> huge saving.
+
+### Operations on triplet form
+- **Transpose:** swap the Row and Column entries of every triplet (then re-sort by new row).
+- **Addition / multiplication:** work only with matching (row, column) triplets, skipping all zeros.
+
+### Where sparse matrices appear
+Adjacency matrices of large sparse graphs (social networks), scientific/engineering simulations (finite-element), machine-learning feature matrices (one-hot encoded text), image processing, search-engine term-document matrices.
 
 ```mermaid
 flowchart LR
-    M["5x5 matrix, mostly 0"] -->|Triplet form| T["(0,2,7) (2,4,3) (3,1,9)"]
+    M["5x5 matrix, mostly 0"] -->|"Triplet form"| T["(0,2,7) (2,4,3) (3,1,9)"]
 ```
 
-*Source (GfG): Sparse Matrix and its representations, What is meant by Sparse Array? — https://www.geeksforgeeks.org/dsa/sparse-matrix-representation/, https://www.geeksforgeeks.org/dsa/what-is-meant-by-sparse-array/*
+### Common exam traps & quick MCQ facts
+- Array elements are stored in **contiguous** memory, accessed in **O(1)**.
+- Array insert/delete in the middle = **O(n)**.
+- Row-major (C) address = Base + (i x n + j) x w.
+- Sparse matrix = **most elements are zero**.
+- Triplet = **(Row, Column, Value)**; array form uses **3 rows** (or 3 columns).
+- Linked-list node for a sparse matrix has **4 fields**: row, column, value, next.
+- Scanning the matrix to build the compact form costs **O(N x M)**.
+- Linked-list form uses **O(K)** space for K non-zeros.
+- CSR needs about 2 x NNZ + rows + 1 numbers.
+- Sparse array: the non-zero elements need not have contiguous indexes.
+- Example from GfG: [[0,0,7,0],[1,0,0,0],[2,0,5,0],[0,8,0,4]] -> rows 0,1,2,2,3,3; columns 2,0,0,2,1,3; values 7,1,2,5,8,4.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"What is a sparse matrix? Why special storage?"** — definition + memory/time reasons above.
+- **"Represent this matrix in triplet form"** — list (row, col, value) of every non-zero in row-major order; optionally add the header (rows, cols, nnz).
+- **"Array vs linked list representation of a sparse matrix"** — array: simple, 3 x NNZ, hard to insert; linked list: 4 fields per node, flexible, extra pointer memory.
+- **"Address of A[i][j]"** — use the row-/column-major formula with the numeric example.
+
+*Source (GfG): Sparse Matrix and its representations, What is meant by Sparse Array?, Array Data Structure — https://www.geeksforgeeks.org/dsa/sparse-matrix-representation/, https://www.geeksforgeeks.org/dsa/what-is-meant-by-sparse-array/, https://www.geeksforgeeks.org/dsa/array-data-structure-guide/. Address formulas, CSR layout (as in the earlier note), operation costs and the saving-threshold example are standard textbook facts / my own working (not from GfG).*
 
 ## Disjoint Set (Union-Find) (0, 0)
 
-A **Disjoint Set** (Union-Find) data structure keeps track of a collection of elements split into a number of **non-overlapping (disjoint) groups**, and answers "are these two elements in the same group?" very efficiently.
+A **Disjoint Set** (also called **Union-Find** or **Merge-Find**) data structure keeps a collection of elements split into **non-overlapping groups (sets)**. Two sets are *disjoint* if they have **no element in common**. It answers one question extremely fast: **"Are these two elements in the same group?"** and lets you **merge** two groups.
 
-### The two core operations
+**Analogy:** friend circles. If a is a friend of b and b is a friend of d, then {a, b, d} is one circle. If c-f and c-i are friends, {c, f, i} is another. Each circle has one **leader (representative)**. Two people are in the same circle exactly when they have the same leader.
 
+### Core operations
+
+| Operation | What it does |
+|---|---|
+| **MakeSet(x)** | Create a new set containing only x (x is its own leader) |
+| **Find(x)** | Return the **representative** (root) of the set containing x |
+| **Union(x, y)** | Merge the sets of x and y into one set (does nothing if already together) |
+| **Membership check** | `Find(x) == Find(y)` -> same set |
+
+### How it is stored
+
+- A **Parent array**: `parent[i]` = the parent of element i.
+- Each set is a **tree** (a "virtual tree"); the **root** is the representative.
+- A root points to itself: **`Parent[i] = i`** means i is the representative.
+- Initially every element is its own set: `parent[i] = i` for all i.
+
+### Basic (naive) code
+
+```python
+class UnionFind:
+    def __init__(self, size):
+        self.parent = list(range(size))     # everybody is their own leader
+
+    def find(self, i):
+        if self.parent[i] == i:             # i is a root -> representative
+            return i
+        return self.find(self.parent[i])    # climb up
+
+    def unite(self, i, j):
+        irep = self.find(i)                 # leader of i's set
+        jrep = self.find(j)                 # leader of j's set
+        self.parent[irep] = jrep            # attach one tree under the other
+
+uf = UnionFind(5)
+uf.unite(1, 2)
+uf.unite(3, 4)
+print(uf.find(1) == uf.find(2))   # True  ("Are 1 and 2 in the same set? Yes")
 ```
-Find(x)     : returns the REPRESENTATIVE (a single unique "leader"
-              element) of the group that x belongs to
-Union(x, y)  : merges the two groups containing x and y into ONE group
+
+**Worked example (trace):** 5 elements 0..4, `parent = [0,1,2,3,4]`.
 ```
-Internally, each group is stored as a tree; the tree's root is the representative. By definition, if `i` is the representative of its own set, then `Parent[i] = i`.
+unite(1,2): find(1)=1, find(2)=2 -> parent[1]=2      parent = [0,2,2,3,4]
+unite(3,4): find(3)=3, find(4)=4 -> parent[3]=4      parent = [0,2,2,4,4]
+unite(1,4): find(1)=2 (1->2), find(4)=4 -> parent[2]=4   parent = [0,2,4,4,4]
+find(1): 1 -> 2 -> 4 (root 4)       so 1 and 3 are in the same set (both reach 4)
+```
+Sets now: {0} and {1,2,3,4}.
+
+**Problem with the naive version:** repeated unions can build a tall, skewed tree (like a linked list), making `find` take **O(n)**.
 
 ### Optimizations
 
+**1. Path Compression** — during `find(x)`, make every node on the path point **directly to the root**. Later finds on these nodes are one step.
+```python
+def find(self, i):
+    if self.parent[i] != i:
+        self.parent[i] = self.find(self.parent[i])   # compress
+    return self.parent[i]
 ```
-Path Compression  : while doing Find(x), make every node on the path
-                    point DIRECTLY to the root — flattens the tree for
-                    all future Find calls
-Union by Rank/Size  : when merging two trees, always attach the SMALLER
-                    (by height/size) tree under the root of the LARGER
-                    one — keeps trees from getting needlessly tall
-```
-With both optimizations together, each operation runs in **amortized O(α(n))** time, where α is the inverse Ackermann function — for any practical input size this is effectively a small constant.
+Example: chain 1 -> 2 -> 4 (root). After `find(1)`: parent[1] = 4 directly.
+
+**2. Union by Rank / Size** — when merging, attach the **smaller (shorter) tree under the root of the larger (taller) one**; the new height only grows when two trees of equal rank are merged. This keeps trees shallow (height O(log n)).
+
+With **both** optimizations, each operation takes **amortized O(alpha(n))** time, where alpha is the **inverse Ackermann function** — it grows so slowly that for any practical input (alpha(n) <= 4 for n up to astronomically large) it is effectively **constant**.
+
+| Version | Find | Union |
+|---|---|---|
+| Naive | O(n) worst | O(n) worst (needs two finds) |
+| Union by rank only | O(log n) | O(log n) |
+| Path compression + union by rank | amortized O(alpha(n)) | amortized O(alpha(n)) |
 
 ### Applications
+1. **Kruskal's Minimum Spanning Tree** — before adding an edge (u, v), check `Find(u) != Find(v)`; if equal, the edge would make a **cycle**, so skip it.
+2. **Cycle detection in an undirected graph.**
+3. **Job sequencing problem.**
+4. Finding connected components / "are two nodes connected?" in networks and image processing.
+5. Tarjan's offline **Lowest Common Ancestor**, finding nodes between two vertices in an acyclic graph.
+6. Other: grouping accounts/emails, counting islands, social-network friend groups.
 
-Disjoint Set is the core of **Kruskal's Minimum Spanning Tree** algorithm (deciding if adding an edge would create a cycle), cycle detection in an undirected graph, and network-connectivity / image-processing "which group is this pixel/node part of" questions.
+**Mini Kruskal example:** edges (A-B, 1), (B-C, 2), (A-C, 3). Take A-B: union. Take B-C: union. Take A-C: Find(A) == Find(C) -> cycle -> reject. MST = A-B, B-C, weight 3.
+
+### Disjoint Set vs other ways to answer "same group?"
+- **BFS/DFS** for each query is O(V + E) every time. **Union-Find** is almost O(1) per query and handles edges arriving one by one (**dynamic connectivity** with only additions).
+- Union-Find cannot easily **split** a set (no "delete edge").
 
 ```mermaid
 flowchart TD
-    subgraph SetA [Set A - rep: 1]
-    N1((1)) --> N2((2))
-    N1 --> N3((3))
-    end
-    subgraph SetB [Set B - rep: 4]
-    N4((4)) --> N5((5))
-    end
+    N1(("1")) --> N2(("2"))
+    N1 --> N3(("3"))
+    N4(("4")) --> N5(("5"))
 ```
+Two trees = two sets: {1, 2, 3} with representative 1 and {4, 5} with representative 4.
 
-*Source (GfG): Introduction to Disjoint Set (Union-Find Data Structure), Disjoint Set Data Structures — https://www.geeksforgeeks.org/dsa/introduction-to-disjoint-set-data-structure-or-union-find-algorithm/, https://www.geeksforgeeks.org/dsa/disjoint-set-data-structures/*
+### Common exam traps & quick MCQ facts
+- Representative (root) satisfies **Parent[i] = i**.
+- Two operations: **Find** and **Union**.
+- Optimizations: **Path compression** and **Union by rank/size**.
+- Optimized time = **amortized O(alpha(n))** (inverse Ackermann) ~ constant.
+- Naive worst-case Find = **O(n)** (skewed tree).
+- Main use: **Kruskal's MST** and **cycle detection** in undirected graphs.
+- Sets are **disjoint** = no common element.
+- Same set <=> **same representative**.
+- Initial state: n sets, each of size 1.
+- Union-Find supports **merging**, not splitting.
+- Data structure used: **array + tree (forest)**.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"What is Union-Find / disjoint set? Operations?"** — definition + Find/Union/MakeSet.
+- **"Show the parent array after these unions"** — follow the trace style above (find both roots, link one to the other).
+- **"How do we make Find faster?"** — path compression + union by rank -> O(alpha(n)).
+- **"Where is it used?"** — Kruskal's MST, cycle detection, connectivity.
+- **"Time complexity"** — naive O(n); optimized amortized O(alpha(n)).
+
+*Source (GfG): Introduction to Disjoint Set (Union-Find Data Structure), Disjoint Set Data Structures — https://www.geeksforgeeks.org/dsa/introduction-to-disjoint-set-data-structure-or-union-find-algorithm/, https://www.geeksforgeeks.org/dsa/disjoint-set-data-structures/. The optimization code, complexity table, traced examples and the mini Kruskal example are standard textbook material / my own working (not from GfG).*
 
 ## Red-Black Tree (0, 0)
 
-A **Red-Black Tree** is another kind of self-balancing Binary Search Tree (an alternative to the AVL tree), where each node stores one extra bit of information: a **colour**, either **red** or **black**.
+A **Red-Black Tree (RB Tree)** is a **self-balancing Binary Search Tree** in which every node carries one extra bit: a **colour, red or black**. By following a few colouring rules, the tree keeps its height at **O(log n)**, so search, insert and delete all take **O(log n)** in the worst case (a plain BST can take O(n)).
 
-### The colouring rules
+**Idea in one line:** instead of measuring heights like AVL, an RB tree uses colours to stop any path from becoming more than **twice as long** as another.
 
+### The five properties (memorise these)
+
+1. Every node is **red or black**.
+2. The **root is always black**.
+3. **No two red nodes are adjacent** — a red node cannot have a red parent or red child.
+4. **Black-height rule:** every path from a node down to any of its descendant NIL leaves contains the **same number of black nodes**.
+5. All **NIL (empty) leaves are black**.
+
+Consequences (inferred properties):
+- Black-height >= h/2 where h = tree height, so the **longest path <= 2 x shortest path**.
+- Height **h <= 2 log2(n + 1)** for n nodes.
+- Search, insert, delete = **O(log n)**.
+
+### Operations
+
+**Search** — same as BST: equal -> found; smaller -> go left; larger -> go right. O(log n).
+
+**Rotations** (keep BST order, O(1)):
+- **Left rotation:** the right child becomes the parent.
+- **Right rotation:** the left child becomes the parent.
+
+**Insertion** — insert like a BST, colour the new node **RED**, then fix any violation (only rule 2 or rule 3 can break). Look at the **uncle** (the parent's sibling):
+
+| Case | Uncle colour | Fix |
+|---|---|---|
+| 1 | **Red** | **Recolour**: parent and uncle -> black, grandparent -> red; repeat the check at the grandparent |
+| 2 | **Black**, "triangle" (new node is an inner child, e.g. left-right) | **Rotate the parent** to turn it into a straight line (case 3) |
+| 3 | **Black**, "line" (new node is an outer child, e.g. left-left) | **Rotate the grandparent** and swap the colours of parent and grandparent |
+
+Finally, make the root black.
+
+**Deletion** — remove as in a BST; if a black node is removed a "double black" problem appears, solved by looking at the sibling:
+- Sibling **red** -> rotate and recolour (then sibling becomes black).
+- Sibling **black with two black children** -> recolour the sibling red and push the problem up.
+- Sibling **black with a red child** -> rotate and recolour.
+Deletion is the hardest part of RB trees.
+
+### Worked example — insert 10, 20, 30, 15
 ```
-1. The root is always BLACK.
-2. A RED node can never have a RED child (no two reds in a row on any
-   path).
-3. Every path from a node down to any of its descendant NIL leaves has
-   the SAME number of black nodes (the "black-height" rule).
-4. All NIL (empty) leaves are considered BLACK.
+Insert 10 : root -> colour BLACK                10(B)
+Insert 20 : new node RED, parent black, OK        10(B)
+                                                      \
+                                                      20(R)
+Insert 30 : red child of red parent 20, uncle = NIL (black), a straight line (right-right)
+            -> case 3: LEFT rotate at 10, recolour
+                                  20(B)
+                                 /     \
+                               10(R)   30(R)
+Insert 15 : goes to the right of 10; parent 10 is RED and uncle 30 is RED -> case 1: recolour
+            10 -> B, 30 -> B, 20 -> R, then root 20 -> B
+                                  20(B)
+                                 /     \
+                               10(B)   30(B)
+                                  \
+                                  15(R)
 ```
-These four rules together guarantee that the longest possible path from root to leaf is never more than **twice as long** as the shortest one — which keeps the tree height bounded at O(log n).
+Black-height check: root-to-NIL paths each contain 2 black nodes (20, 10 or 30) — rule 4 holds.
 
 ### Red-Black Tree vs AVL Tree
 
 | Point | Red-Black Tree | AVL Tree |
 |---|---|---|
-| Balancing strictness | Looser — allows more imbalance | Stricter — near-perfectly balanced |
-| Insertion/deletion speed | Faster (fewer rotations needed) | Slower (more rotations to stay strict) |
-| Search speed | Slightly slower (can be a bit taller) | Slightly faster (shorter tree) |
-| Typical use | Language libraries (e.g. C++ map/set) | Where lookups vastly outnumber inserts |
+| Balancing | Looser (height up to ~2 log n) | Stricter (height up to ~1.44 log n) |
+| Extra info per node | 1 colour bit | Height / balance factor |
+| Search | Slightly slower | Faster (shorter tree) |
+| Insert / delete | **Faster** (fewer rotations; at most 2 rotations on insert, 3 on delete) | Slower (more rotations) |
+| Best for | Frequent insert/delete | Read-heavy, rarely changing data |
+| Implementation | Complex edge cases | Easier to understand |
+| Used in | C++ STL `map`/`set`, Java `TreeMap`/`TreeSet`, Linux kernel | Databases / read-only lookup structures |
+
+### Advantages / Disadvantages
+
+| Advantages | Disadvantages |
+|---|---|
+| Guaranteed O(log n) worst case | More complicated rules and edge cases (usually use a library) |
+| Low rebalancing overhead on updates | Slower lookups than AVL (slightly taller) |
+| Works for maps, sets, priority queues | Not ideal for disk storage (use B-Trees) |
+| Dynamic: handles insert/delete well | Skip lists can do better under heavy concurrency |
 
 ### Applications
-
-Red-Black trees implement the ordered `map`/`set` containers in several standard libraries, and are also used inside graph algorithms such as Prim's MST and Dijkstra's shortest path where an ordered, frequently-updated structure is needed.
+- **C++ STL map/set**, **Java TreeMap/TreeSet**.
+- **Linux kernel** (process scheduling — the CFS scheduler, virtual memory areas).
+- File-system indexing (XFS, Ext4), network routing and packet filtering.
+- Database indexing, key-value stores, graph algorithms like Dijkstra and Prim (ordered structures).
+- Compiler symbol tables; functional-programming data structures (related to **2-4 trees**).
 
 ```mermaid
 flowchart TD
-    B1(("30 - Black")) --> R1(("20 - Red"))
-    B1 --> R2(("40 - Red"))
+    B1["30 - Black"] --> R1["20 - Red"]
+    B1 --> R2["40 - Red"]
 ```
 
-*Source (GfG): Introduction to Red-Black Tree, Applications, Advantages and Disadvantages of Red-Black Tree — https://www.geeksforgeeks.org/dsa/introduction-to-red-black-tree/, https://www.geeksforgeeks.org/dsa/applications-advantages-and-disadvantages-of-red-black-tree/*
+### Common exam traps & quick MCQ facts
+- Root is **always black**.
+- **No two adjacent reds.**
+- Every root-to-leaf path has the **same number of black nodes**.
+- NIL leaves are **black**.
+- A new node is inserted as **red**.
+- Longest path <= **2 x** shortest path; height <= **2 log2(n + 1)**.
+- Insertion fix-up uses the **uncle's colour**: red -> recolour; black -> rotate.
+- RB tree = looser balance than AVL, **faster insert/delete**, slower search.
+- Java **TreeMap** and C++ **map/set** use RB trees.
+- Search/insert/delete = **O(log n)**.
+- A rotation takes **O(1)**.
+- Smallest RB tree: a single black node (root).
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"State the properties of a Red-Black tree"** — the five rules above.
+- **"RB tree vs AVL tree"** — use the comparison table.
+- **"Insert these keys into an RB tree"** — insert red; check uncle; recolour or rotate; make root black (follow the worked example).
+- **"Where are RB trees used?"** — STL map/set, Java TreeMap, Linux kernel scheduler.
+- **"Height of an RB tree?"** — at most 2 log2(n + 1).
+
+*Source (GfG): Introduction to Red-Black Tree, Applications, Advantages and Disadvantages of Red-Black Tree — https://www.geeksforgeeks.org/dsa/introduction-to-red-black-tree/, https://www.geeksforgeeks.org/dsa/applications-advantages-and-disadvantages-of-red-black-tree/. The insertion trace, the rotation-count limits (at most 2 on insert, 3 on delete) and the Linux CFS note are my own working / textbook facts (not from GfG).*
 
 ## Segment Tree (Range Queries) (0, 0)
 
-A **Segment Tree** is a tree built on top of an array to answer **range queries** (like "what is the sum/min/max of elements from index i to j?") quickly, while still allowing individual elements to be **updated** efficiently.
+A **Segment Tree** is a tree built on top of an array that stores information about **intervals (segments)** of the array. It lets you answer **range queries** ("sum / minimum / maximum / GCD of elements from index L to R") in **O(log n)** and also **update** an element in **O(log n)**.
 
-### Why not just a plain array for range queries?
+**Analogy:** a company hierarchy of totals. The CEO knows the total sales of everyone; each manager knows the total of their team; employees know their own. To get the total of a few neighbouring employees you ask only a few managers instead of adding every employee.
 
-On a plain array, a range sum query takes O(n) (add up every element in the range) — too slow if there are many queries. Precomputing all answers ahead of time is fast to query but slow (O(n) per update) to keep up to date when the array changes. A Segment Tree gives a middle ground: both queries and updates run in O(log n).
+### Why not a plain array or prefix sums?
 
-### Structure
+| Approach | Range query | Point update |
+|---|---|---|
+| Plain array (loop from L to R) | O(n) | O(1) |
+| Prefix-sum array | O(1) | O(n) (rebuild) |
+| **Segment tree** | **O(log n)** | **O(log n)** |
 
+Segment tree is the **balanced choice** when there are many queries **and** many updates.
+
+### Which operations does it support?
+Any **associative (binary) operation**: sum, min, max, GCD, LCM, XOR, AND, OR, count of zeros, frequency, etc. You must choose (1) what each node stores and (2) the **merge** rule that combines two children into the parent (e.g., `parent = left + right` for sums, `min(left, right)` for minimum).
+
+### Structure (divide and conquer)
+
+- The **root** represents the whole array [0 .. n-1] and stores the answer for the full range.
+- Each node splits its range into two halves: [L .. mid] (left child) and [mid+1 .. R] (right child), with `mid = (L + R) / 2`.
+- **Leaf nodes** = single array elements. **Internal nodes** = merged value of all leaves beneath.
+- The tree is stored in an **array**. For a node at index `i` (0-indexed array storage):
 ```
-Leaf nodes   : the individual elements of the original array
-Each internal
-node          : stores a combined value (e.g. min, max, or sum) of ALL
-              leaves underneath it
-For a node at index i (0-indexed array storage):
-    left child  at index 2*i + 1
-    right child at index 2*i + 2
-    parent      at index (i - 1) / 2
+left child  at index 2*i + 1
+right child at index 2*i + 2
+parent      at index (i - 1) / 2
 ```
+(1-indexed implementations, such as GfG's C++ code, use children `2*node` and `2*node + 1`.)
+
+**Example — array [1, 4, 5, 9, 10, 12] (range-sum tree):**
+```
+                      [0-5]=41
+                    /          \
+             [0-2]=10          [3-5]=31
+             /      \          /      \
+        [0-1]=5    [2]=5    [3-4]=19   [5]=12
+        /    \              /    \
+     [0]=1  [1]=4        [3]=9  [4]=10
+```
+Check: 1+4 = 5; 5+5 = 10; 9+10 = 19; 19+12 = 31; 10+31 = 41.
+
+### Operations
+
+**1. Build — O(n).** Start from the leaves and fill parents with the merge rule, recursively.
+```cpp
+void build(int node, int L, int R) {
+    if (L == R) { ST[node] = A[L]; }
+    else {
+        int mid = (L + R) / 2;
+        build(2*node, L, mid);
+        build(2*node + 1, mid + 1, R);
+        ST[node] = ST[2*node] + ST[2*node + 1];   // merge
+    }
+}
+```
+
+**2. Range query — O(log n).**
+- If the node's range lies **completely inside** [l, r] -> return its stored value.
+- If it is **completely outside** -> return the neutral element (0 for sum).
+- Otherwise (partial overlap) -> query both children and merge the answers.
+```cpp
+int query(int node, int tl, int tr, int l, int r) {
+    if (r < tl || tr < l) return 0;            // no overlap
+    if (l <= tl && tr <= r) return ST[node];   // full overlap
+    int tm = (tl + tr) / 2;                    // partial overlap
+    return query(2*node, tl, tm, l, r) + query(2*node + 1, tm + 1, tr, l, r);
+}
+```
+At most about two nodes per level are visited, hence O(log n).
+
+**3. Point update — O(log n).** Go down to the leaf of index `idx`, change it, then recompute every ancestor while returning (only the leaf-to-root path is affected).
+
+**Worked example (GfG):** A = {0, 1, 3, 5, -2, 3}, n = 6.
+- Sum of range 0-4 = 0 + 1 + 3 + 5 + (-2) = **7**.
+- Update: add 100 to index 1 -> A = {0, 101, 3, 5, -2, 3}.
+- Sum of range 1-3 = 101 + 3 + 5 = **109**.
 
 ### Complexity
 
 ```
-Build            : O(n)         — one-time cost to build the whole tree
-Range Query        : O(log n)     — combine a small number of segments
-                    that exactly cover the query range
-Point Update          : O(log n)   — update the leaf, then update every
-                    ancestor up to the root
+Build            : O(n)         - one-time cost to build the whole tree
+Range Query      : O(log n)     - combine a small number of segments
+                   that exactly cover the query range
+Point Update     : O(log n)     - update the leaf, then update every
+                   ancestor up to the root
+Space            : O(n), array of size about 4n is allocated
 ```
-For updating a **range** of elements at once (not just one point), a technique called **lazy propagation** is used, which delays pushing an update down until that part of the tree is actually needed by a future query.
+**Why 4n?** A perfect binary tree with 2^x leaves has 2^(x+1) - 1 nodes. If n is not a power of two, round up to the next power of two (up to about 2n leaves), giving about 4n nodes in the worst case.
+
+### Lazy propagation (range updates)
+
+To **update a whole range** (e.g., "add 5 to every element from index 2 to 7") without touching every leaf, keep an extra array `lazy[]` of the same size:
+- `lazy[i] = 0` -> nothing pending at node i.
+- `lazy[i] != 0` -> node i's value still needs `lazy[i]` added (times the segment length for sums), and its children have not been told yet.
+- When a node fully lies inside the update range, update **only that node**, store the pending value in the **lazy** slot of its children, and stop. Push the pending value down **only when a later query or update must go below that node**.
+Result: range update and range query both stay **O(log n)**.
+GfG example output: sum in range = 15, after range update = 45.
+
+### Advantages and disadvantages
+
+| Advantages | Disadvantages |
+|---|---|
+| Queries (sum/min/max/GCD) in O(log n) | Implementation is intricate (especially lazy propagation, 2-D) |
+| Updates in O(log n) (range updates with lazy) | O(log n) is slower than a **Fenwick tree (BIT)** for simple prefix sums |
+| Very flexible — many operations with one design | Memory about 4n |
+
+### Applications
+Range minimum/maximum/sum queries, interval scheduling, statistics over ranges (variance, percentiles), counting primes in a subarray, image processing (segmenting by colour/texture), computational geometry, competitive programming.
 
 ```mermaid
 flowchart TD
-    Root["Sum[0-3]=10"] --> L["Sum[0-1]=4"]
-    Root --> R["Sum[2-3]=6"]
-    L --> L1["a[0]=1"]
-    L --> L2["a[1]=3"]
-    R --> R1["a[2]=2"]
-    R --> R2["a[3]=4"]
+    Root["Sum 0-3 = 10"] --> L["Sum 0-1 = 4"]
+    Root --> R["Sum 2-3 = 6"]
+    L --> L1["a0 = 1"]
+    L --> L2["a1 = 3"]
+    R --> R1["a2 = 2"]
+    R --> R2["a3 = 4"]
 ```
 
-*Source (GfG): Segment Tree - Data Structure, Introduction to Segment Trees — https://www.geeksforgeeks.org/dsa/segment-tree-data-structure/, https://www.geeksforgeeks.org/dsa/introduction-to-segment-trees-2/*
+### Common exam traps & quick MCQ facts
+- Used for **range queries with updates**.
+- Build **O(n)**; query **O(log n)**; update **O(log n)**.
+- Leaves = array elements; internal nodes = merged result of children.
+- 0-indexed array storage: children **2i+1** and **2i+2**; parent **(i-1)/2**.
+- Array size to allocate: about **4n**.
+- Needs an **associative** operation (sum, min, max, GCD, XOR...).
+- **Lazy propagation** = delayed range updates.
+- A segment tree is a **binary tree** (each node splits its range in two).
+- Height = **ceil(log2 n)**.
+- Fenwick tree is simpler/smaller but supports fewer operations.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet. Likely patterns:
+- **"What is a segment tree? Where is it used?"** — definition, range queries + updates, applications.
+- **"Time complexity of build/query/update"** — O(n), O(log n), O(log n).
+- **"Draw the segment tree for this array"** — split ranges in halves, fill sums from leaves up (see the [1,4,5,9,10,12] example).
+- **"Why use it instead of prefix sums?"** — prefix sums make updates O(n); segment tree balances both.
+- **"What is lazy propagation?"** — pending-update trick for range updates.
+
+*Source (GfG): Segment Tree - Data Structure, Introduction to Segment Trees — https://www.geeksforgeeks.org/dsa/segment-tree-data-structure/, https://www.geeksforgeeks.org/dsa/introduction-to-segment-trees-2/. The drawn tree for [1,4,5,9,10,12], the comparison table with prefix sums and the height formula are my own working (not from GfG).*
