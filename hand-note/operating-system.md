@@ -3452,212 +3452,571 @@ Real-time responsiveness, better than polling (CPU is not wasted checking), supp
 
 ## Virtualization & Hypervisors (0, 0)
 
-Since virtual memory and RAID are already covered in this bank, virtualization — running one or more complete "virtual computers" on top of real hardware — is a plausible, increasingly common next topic given how standard cloud computing has become.
+Since virtual memory and RAID are already covered in this bank, virtualization — running one or more complete "virtual computers" on top of real hardware — is a plausible, increasingly common topic, because cloud computing is now standard.
+
+### What is virtualization?
+
+**Virtualization** creates multiple simulated environments (**virtual machines, VMs**) from a single physical computer, using a software layer called a **hypervisor**. Each VM behaves like an independent computer with its own virtual CPU, memory, disk and network card, and runs its own OS, while all of them share the same physical hardware.
+
+Analogy: one big house (the server) divided into several flats (VMs). Each family locks its own door, but all use the same building.
+
+### Three main parts
+
+| Part | Meaning |
+|---|---|
+| Host (physical hardware) | The real server with CPU, RAM, storage, network |
+| Hypervisor (VMM - Virtual Machine Monitor) | Software that creates VMs and gives them slices of the hardware |
+| Guest (VM) | A software computer with its own OS and applications |
 
 ### What a hypervisor does
 
-A **hypervisor** creates and manages **virtual machines (VMs)**, each of which behaves like a complete, independent computer with its own (virtual) CPU, memory and storage, all sharing the same physical hardware underneath.
+- Creates, starts, pauses, snapshots and deletes VMs.
+- **Allocates** CPU, memory, storage and network to each VM and **isolates** them so one VM's crash or attack does not affect another.
+- Gives each guest OS the illusion that it owns the hardware (**hardware abstraction**).
 
 ### Type 1 vs Type 2 hypervisors
 
 ```
-Type 1 (bare-metal)   : runs DIRECTLY on the hardware, with no host OS
-                        underneath it -- faster and more secure, since there
-                        is no extra OS layer to go through
-                        Examples: VMware ESXi, Microsoft Hyper-V, Xen, KVM
-                        Used by: enterprise data centres, cloud providers
+Type 1 (bare-metal / native): runs DIRECTLY on the hardware, no host OS beneath it.
+   Examples: VMware ESXi, Microsoft Hyper-V, Citrix XenServer / Xen, KVM
+   Used by: enterprise data centres, cloud providers (AWS, Azure)
 
-Type 2 (hosted)        : runs AS AN APPLICATION on top of a normal host OS
-                        (Windows/macOS/Linux) -- easier to install and use,
-                        but slower since it goes through the host OS
-                        Examples: VirtualBox, VMware Workstation
-                        Used by: personal desktops, development/testing
+Type 2 (hosted): runs AS AN APPLICATION on top of a normal host OS.
+   Examples: Oracle VirtualBox, VMware Workstation/Player, Parallels Desktop
+   Used by: personal desktops, development, testing, malware analysis
 ```
 
 | Point | Type 1 | Type 2 |
 |---|---|---|
 | Runs on | Bare hardware | A host operating system |
-| Performance | Higher | Lower (extra OS layer) |
-| Setup complexity | Higher | Lower — just install an app |
-| Typical use | Data centres, cloud | Personal dev/test machines |
+| Performance | Higher (direct hardware access) | Lower (extra OS layer) |
+| Security | Stronger (small attack surface) | Depends on host OS; a compromised host affects guests |
+| Setup | Complex, dedicated machine | Easy - install like an app |
+| Typical use | Data centres, cloud | Personal dev/test |
 
 ```mermaid
 flowchart TD
-    H1[Hardware] --> T1[Type 1 Hypervisor]
-    T1 --> VM1[VM 1]
-    T1 --> VM2[VM 2]
-    H2[Hardware] --> OS[Host OS]
-    OS --> T2[Type 2 Hypervisor - an app]
-    T2 --> VM3[VM 3]
+    H1["Hardware"] --> T1["Type 1 Hypervisor"]
+    T1 --> VM1["VM 1"]
+    T1 --> VM2["VM 2"]
+    H2["Hardware"] --> OS["Host OS"]
+    OS --> T2["Type 2 Hypervisor - an app"]
+    T2 --> VM3["VM 3"]
 ```
-The single difference that matters most is whether there is a full host operating system sitting between the hypervisor and the real hardware.
+The one difference that matters most: is there a full host OS between the hypervisor and the real hardware?
 
-*Source (GfG): What is a Hypervisor? — https://www.geeksforgeeks.org/cloud-computing/what-is-a-hypervisor/*
+### Types of virtualization
+
+- By technique: **Full virtualization** (complete hardware simulated, guest OS unmodified), **Partial virtualization** (only part of the hardware simulated), **Paravirtualization** (guest OS is modified to cooperate with the hypervisor - faster; Xen).
+- By what is virtualized: **Server/hardware** virtualization, **storage** virtualization, **network** virtualization (VLAN, SDN), **desktop** virtualization (VDI), **application** virtualization, **OS-level** virtualization (containers - see the Containerization topic).
+- Hardware support: Intel **VT-x** and AMD **AMD-V** make virtualization faster and must usually be enabled in BIOS/UEFI (not from GfG).
+
+### Benefits (why organisations use it)
+
+1. **Server consolidation** - many VMs on one server cut hardware, power and space costs.
+2. **Isolation** - a failure or virus in one VM stays inside it.
+3. **Live migration** - move a running VM between hosts with no downtime.
+4. **Snapshots** - save a VM's state for backup/testing and roll back.
+5. **Disaster recovery** - replicate VMs to another data centre.
+6. **Resource allocation** - dynamic CPU/RAM changes, easy scaling.
+7. **Dev/test sandbox** - try software safely.
+8. **Cross-platform** - Windows and Linux on the same machine.
+9. **Green computing** - less energy.
+
+### Disadvantages
+
+- A hypervisor/host failure affects **all** VMs on it (single point of failure).
+- Some **performance overhead** versus bare hardware.
+- Needs a powerful host with plenty of RAM, and skilled administration.
+- **VM sprawl** and licensing complexity (not from GfG).
+
+### VM vs container (preview)
+
+A VM includes a **whole guest OS** (GBs, minutes to start); a container shares the host kernel (MBs, seconds). VMs give stronger isolation.
+
+### Evolution (brief)
+
+1970s-80s: mainframes (IBM VM/370, CP/CMS). 1990s-2000s: x86 virtualization (VMware, Xen). 2010s-now: cloud and containers (Docker, Kubernetes), open-source KVM and Xen.
+
+### Major vendors
+
+VMware (vSphere/ESXi), Microsoft (Hyper-V), Red Hat/IBM (RHV, KVM), Citrix (XenServer), Oracle (VirtualBox, VM Server), Nutanix (AHV).
+
+### Common exam traps & quick MCQ facts
+
+- Hypervisor = **VMM (Virtual Machine Monitor)**.
+- Type 1 = **bare metal**; Type 2 = **hosted**.
+- ESXi, Hyper-V, Xen, KVM = Type 1; VirtualBox, VMware Workstation = Type 2.
+- Virtualization is the base technology of **cloud computing**.
+- A VM has its own OS; host and guest are different terms.
+- Live migration = moving a running VM with no downtime.
+- A snapshot saves the VM's memory, disk and device state.
+- Paravirtualization needs a **modified guest OS**.
+- Virtualization lowers hardware cost via consolidation.
+- Type 1 performs better and is more secure than Type 2.
+
+### How exam questions on this topic look
+
+- **"What is virtualization / hypervisor?"**: definition, 3 components, analogy.
+- **"Type 1 vs Type 2"**: comparison table + examples.
+- **"Benefits and drawbacks"**: lists above.
+- **"VM vs container"**: preview above (full comparison in Containerization).
+- **"Which one is bare-metal?"**: ESXi, Hyper-V, Xen, KVM.
+
+*Source (GfG): What is a Hypervisor?, Virtualization in Cloud Computing and Types — https://www.geeksforgeeks.org/cloud-computing/what-is-a-hypervisor/, https://www.geeksforgeeks.org/cloud-computing/virtualization-cloud-computing-types/ ; the VT-x note is (not from GfG)*
 
 ## Containerization (Docker & Containers) (0, 0)
 
-Since virtualization is a plausible next topic in this bank, containerization — the lighter-weight modern alternative — is a natural companion question, especially given how standard Docker has become in software deployment.
+Since virtualization is covered in this bank, **containerization** - the lighter-weight modern alternative - is a natural companion topic, especially because Docker is standard in software deployment.
 
-### Containers vs Virtual Machines
+### What is containerization?
 
-```
-Virtual Machine : each VM runs its OWN full operating system on top of a
-                  hypervisor -- strong isolation, but heavy (each VM needs
-                  its own OS, taking gigabytes and minutes to boot)
+**Containerization** is **OS-level virtualization**: it packages an application together with everything it needs (code, libraries, dependencies, configuration) into an isolated unit called a **container**. All containers on a host **share the host operating system's kernel**, but each one has its own isolated user space.
 
-Container        : shares the HOST's kernel, but keeps each app isolated
-                  in its own "user space" -- much lighter (megabytes,
-                  starts in milliseconds), but slightly weaker isolation
-                  since they all share one underlying kernel
-```
-```
-VM boot sequence   :  BIOS -> Bootloader -> full Kernel -> Services -> App
-                       (minutes)
-Container startup   :  Container engine starts the app directly, using the
-                       ALREADY-RUNNING host kernel     (milliseconds)
-```
+Analogy: a shipping container. It holds any cargo, looks the same to every ship, truck or crane, so it moves anywhere unchanged. A software container moves from a developer laptop to a test server to the cloud and works the same.
 
-### Why containers are popular
+**Problem it solves**: "It works on my machine!" - differences in libraries/versions between machines break software. A container carries its own environment.
+
+### How isolation works (Linux)
+
+- **Namespaces**: give each container its own view of processes (PID), network, file system, users, hostname.
+- **cgroups (control groups)**: limit and account CPU, memory and I/O per container (namespaces/cgroups: core Linux features, not from GfG beyond "namespaces and resource limits").
+
+### Containers vs virtual machines
 
 ```
-Lightweight    : far smaller than a VM image, since there's no separate OS
-Fast startup     : milliseconds instead of minutes
-Portable          : "works on my machine" becomes "works everywhere," since
-                  the container packages the app with all its dependencies
-High density        : many more containers than VMs can run on one host,
-                  since there's no hypervisor/guest-OS overhead
+Virtual Machine : each VM runs its OWN full OS on a hypervisor.
+                  Strong isolation, but heavy (GBs, boot in minutes)
+Container       : shares the HOST kernel, each app isolated in its own user space.
+                  Light (MBs, starts in milliseconds to seconds), slightly weaker isolation
+```
+```
+VM boot       : BIOS -> Bootloader -> full Kernel -> Services -> App   (minutes)
+Container     : engine asks the ALREADY-RUNNING host kernel "start this process" (fast)
 ```
 
-| Point | Virtual Machine | Container |
+| Point | Virtual Machine | Container (Docker) |
 |---|---|---|
-| Isolation unit | Full OS | Process, sharing host kernel |
+| Virtualizes | Hardware | Operating system |
+| Contains | Full guest OS + app | App + libraries only |
 | Size | Gigabytes | Megabytes |
-| Boot time | Minutes | Milliseconds |
-| Isolation strength | Stronger | Slightly weaker (shared kernel) |
-| Best for | Running different OSes, strong isolation | Microservices, fast deployment |
+| Startup | Minutes | Milliseconds / seconds |
+| Isolation | Full (separate OS) | Moderate (shared kernel) |
+| Density per host | Few | Many |
+| Portability | Lower (hypervisor-specific) | High (runs anywhere Docker is installed) |
+| Resource use | Higher | Efficient |
+| Best for | Different OSes, strong isolation, legacy apps, malware analysis | Microservices, CI/CD, fast deployment |
+| Host OS | Any | Mostly Linux-based containers (Windows/Mac run them via a small VM or WSL2) |
 
 ```mermaid
 flowchart TD
-    K[Host OS Kernel] --> C1[Container 1 - App A]
-    K --> C2[Container 2 - App B]
-    K --> C3[Container 3 - App C]
+    K["Host OS Kernel"] --> C1["Container 1 - App A"]
+    K --> C2["Container 2 - App B"]
+    K --> C3["Container 3 - App C"]
 ```
-All three containers share exactly one kernel underneath them — that shared kernel is precisely what makes containers so much lighter than virtual machines, each of which would need its own full OS.
+All containers share ONE kernel - that is exactly why they are lighter than VMs, each of which needs its own OS.
 
-*Source (GfG): Difference between Virtual Machines and Containers — https://www.geeksforgeeks.org/operating-systems/difference-between-virtual-machines-and-containers/*
+### Docker
+
+**Docker** is the most popular containerization platform. It makes it easy to create, deploy and run applications using containers.
+
+**Architecture (client-server):**
+1. **Docker Client** - the command-line tool where you type `docker ...`.
+2. **Docker Daemon (dockerd)** - background service that builds, runs and distributes containers.
+3. **Docker Registry** - stores images (e.g. **Docker Hub**).
+
+`docker build` -> client asks daemon -> daemon creates an **image**. `docker run` -> daemon starts a **container**.
+
+### Key Docker terms
+
+| Term | Meaning |
+|---|---|
+| Image | Read-only template with app code, libraries, tools; built in **layers**; immutable (to fix a bug, change the Dockerfile and rebuild) |
+| Container | A **running instance** of an image; has a thin writable layer that disappears when the container is deleted |
+| Dockerfile | Text file of instructions to build an image (FROM, RUN, COPY, CMD) |
+| Registry / Docker Hub | Online store of images |
+| Volume | Storage that outlives a container (persistent data) (not from GfG) |
+| Docker Compose | Tool to run multi-container apps from a `docker-compose.yml` file |
+
+**Sample Dockerfile:**
+```
+FROM python:3.11          # base image (the starting layer)
+COPY app.py /app/app.py   # copy code into the image
+RUN pip install flask     # run a command at build time (new layer)
+CMD ["python", "/app/app.py"]   # default command when a container starts
+```
+Every instruction creates a new layer, read top to bottom.
+
+### Essential Docker commands
+
+| Command | Meaning |
+|---|---|
+| `docker build -t app:v1 .` | Build an image from the Dockerfile in the current folder |
+| `docker pull nginx` | Download an image |
+| `docker run -d -p 80:80 nginx` | Run a container in background (`-d`) mapping host port 80 to container port 80 |
+| `docker ps` | List running containers (`-a` for all) |
+| `docker images` | List images |
+| `docker stop ID` / `docker rm ID` | Stop / delete a container |
+| `docker rmi IMAGE` | Delete an image |
+| `docker logs ID` | Show container output |
+| `docker exec -it ID bash` | Open a shell inside a running container |
+
+### Docker networks
+
+- **Bridge** (default, one host), **Host** (shares the host network stack, high performance), **None** (no network, high security/offline jobs), **Overlay** (multi-host, Swarm/Kubernetes).
+- Port mapping `8000:80` = host port 8000 -> container port 80.
+
+### Orchestration
+
+Running hundreds of containers needs automation for scaling, healing and load balancing: **Kubernetes** (most popular), Docker Swarm (not from GfG).
+
+### Advantages and disadvantages
+
+**Advantages**: speed; portability; scalability; high density; consistent environments; ideal for microservices and CI/CD; easy image replication.
+**Disadvantages**: weaker isolation (shared kernel - a kernel flaw affects all); containers for another OS kernel need extra layers; persistent data needs volumes; security misconfiguration risk (not from GfG).
+
+### Common exam traps & quick MCQ facts
+
+- Container shares the **host kernel**; VM has its **own guest OS**.
+- Containers start in **milliseconds/seconds**; VMs in **minutes**.
+- Container size: **MB**; VM size: **GB**.
+- **Image** = read-only template; **container** = running instance of an image.
+- **Dockerfile** builds an image; **docker-compose.yml** runs multi-container apps.
+- Docker Hub = public **registry**.
+- Docker daemon = `dockerd`.
+- Default network = **bridge**.
+- Containers use **namespaces** (isolation) and **cgroups** (limits).
+- Kubernetes = container **orchestration**.
+- Docker runs best on **Linux**.
+
+### How exam questions on this topic look
+
+- **"Container vs VM"**: use the comparison table and diagrams.
+- **"What is Docker? Its architecture?"**: define, show client-daemon-registry.
+- **"Image vs container"**: template vs running instance.
+- **"Why are containers lightweight/fast?"**: shared kernel, no guest OS boot.
+- **"Advantages of Docker"**: speed, portability, scalability, density.
+
+*Source (GfG): Containerization Using Docker, How Is Docker Different From A Virtual Machine? — https://www.geeksforgeeks.org/blogs/containerization-using-docker/, https://www.geeksforgeeks.org/devops/how-is-docker-different-from-a-virtual-machine/, https://www.geeksforgeeks.org/operating-systems/difference-between-virtual-machines-and-containers/ ; items marked (not from GfG) added from general knowledge*
 
 ## OS Security & Access Control (0, 0)
 
 Given this bank's heavy focus on Linux file permissions (chmod, chown, the owner/group/others model), a dedicated question on the broader OS security and access-control concepts behind those commands is a plausible next step.
 
-### Authentication vs Authorization
+### Security vs protection
+
+- **Protection** = a mechanism that **controls the access of programs, processes or users to the resources** defined by a computer system (an *internal* matter: who inside the system may use what).
+- **Security** = measures that prevent unauthorised use of resources and interference from **outside** as well as inside.
+- **Need for protection**: stop unauthorised access; make sure programs use resources according to policy; improve reliability by catching errors early.
+- Good design **separates mechanism from policy**: the mechanism (how) stays fixed, the policy (what is allowed) can change.
+
+### Goals of security (CIA)
+
+| Goal | Meaning |
+|---|---|
+| Confidentiality / secrecy | Only authorised users can read the data |
+| Integrity | Only authorised users can change vital files and resources |
+| Availability | Authorised users can always use the resources; no one hogs them (denial of service is an attack on this) |
+
+### Authentication vs authorization
 
 ```
-Authentication  : verifying WHO you are (password, biometric, smart card)
-Authorization    : deciding WHAT you're allowed to do, once your identity
-                  is confirmed (read this file? install software?)
+Authentication : verifying WHO you are  (password, PIN, biometric, smart card, OTP)
+Authorization  : deciding WHAT you may do after your identity is confirmed
+                 (read this file? install software?)
+Accounting/Auditing : logging WHAT you did (for later checking)
 ```
+**Authentication factors**: something you **know** (password), something you **have** (token, phone, smart card), something you **are** (fingerprint, face). **Multi-factor authentication (MFA)** combines two or more.
+
+```mermaid
+flowchart LR
+    U["User"] -->|"1 Authenticate"| A["Verify identity"]
+    A -->|"2 Authorize"| P["Check permissions"]
+    P -->|"allowed"| R["Access granted to resource"]
+```
+They are always separate steps, even if both happen at one login prompt.
 
 ### Access control models
 
 ```
-DAC  (Discretionary Access Control) : the resource's OWNER decides who
-     gets access -- this is exactly what Linux's chmod/chown implement
-MAC   (Mandatory Access Control)     : a SYSTEM-WIDE policy decides access,
-     which even the owner cannot override -- used where security must be
-     centrally enforced (SELinux)
-RBAC   (Role-Based Access Control)    : permissions are granted to ROLES
-     (e.g. "Manager"), and users get access by being assigned a role
-ABAC    (Attribute-Based Access Control) : access depends on ATTRIBUTES of
-     the user/resource/context (department, time of day, location...)
+DAC  (Discretionary Access Control) : the resource OWNER decides who gets access.
+     Linux chmod/chown and Windows file sharing work this way.
+MAC  (Mandatory Access Control)     : a SYSTEM-WIDE policy decides; even the owner cannot
+     override it. Uses labels/clearance levels. Example: SELinux, military systems.
+RBAC (Role-Based Access Control)    : permissions go to ROLES (Manager, Teller);
+     users get access by being given a role.
+ABAC (Attribute-Based Access Control): access depends on ATTRIBUTES of user/resource/context
+     (department, time of day, location).
 ```
 
-### System protection mechanisms
-
-```
-Access Control List (ACL)  : a list, attached to a resource, of exactly
-     who/what may access it and how
-Encryption                    : scrambles data so it is unreadable without
-     the correct key, protecting it even if access control is bypassed
-Principle of least privilege    : give every user/process only the MINIMUM
-     access it actually needs, nothing more
-```
-
-| Model | Who decides access | Typical use |
+| Model | Who decides | Typical use |
 |---|---|---|
-| DAC | The resource's owner | Everyday Linux file permissions |
-| MAC | A fixed system-wide policy | High-security systems (SELinux) |
-| RBAC | Role assignment | Corporate/enterprise systems |
+| DAC | Resource owner | Everyday Linux/Windows files |
+| MAC | Fixed system policy | High-security systems (SELinux) |
+| RBAC | Role assignment | Banks, enterprises |
+| ABAC | Attributes and rules | Cloud, fine-grained policies |
 
-```mermaid
-flowchart LR
-    U[User] -->|1. Authenticate| A[Verify identity]
-    A -->|2. Authorize| P[Check permissions]
-    P -->|allowed| R[Access granted to resource]
+### Access matrix, ACL and capabilities
+
+An **access matrix** has rows = domains (users/processes) and columns = objects (files, printers); each cell lists rights.
+
 ```
-Authentication answers "who are you," and only after that succeeds does authorization decide "what are you allowed to touch" — the two steps are always separate, even when they happen in one login prompt.
+              File1     File2     Printer
+User A        read      read,write   -
+User B        -         read         print
+User C        read,write  -          print
+```
+- **Access Control List (ACL)** = store the matrix **by column**: each object keeps a list of who may do what (ACL made of **ACE**s - access control entries). Windows NTFS and Linux (`getfacl`, `setfacl`) use ACLs.
+- **Capability list** = store the matrix **by row**: each user holds a list of objects and rights.
 
-*Source (GfG): Operating System Security, Protection in OS : Domain of Protection, Association, Authentication — https://www.geeksforgeeks.org/operating-systems/operating-system-security/, https://www.geeksforgeeks.org/operating-systems/protection-in-os-domain-of-protection-association-authentication/*
+### Linux file permissions as DAC (recap)
+
+```
+-rwxr-xr--   : type, then owner (rwx), group (r-x), others (r--)
+r = 4, w = 2, x = 1
+chmod 754 file   -> owner 7 (rwx), group 5 (r-x), others 4 (r--)
+chmod u+x file   -> add execute for the owner
+chown user:group file  -> change owner and group
+```
+Special bits: **setuid**, **setgid**, **sticky bit** (on /tmp: only the owner can delete own files). Default permissions are controlled by **umask**.
+
+### Threats (conceptual, for defence)
+
+| Threat | What it is | Main defence |
+|---|---|---|
+| Virus | Malicious code attached to executable files | Antivirus, avoid untrusted files |
+| Trojan horse | Malware disguised as a legitimate program | Install only trusted software |
+| Worm | Self-replicating code that spreads across networks | Patching, firewall |
+| Logic bomb | Malicious code triggered by a specific event/date | Code review, monitoring |
+| Ransomware | Encrypts files and demands payment | Backups, updates |
+| Denial of Service (DoS) | Makes a service unavailable to legitimate users | Rate limiting, firewalls |
+| Buffer overflow | Program does not check input length, so memory next to a buffer is overwritten | Input validation, safe languages, ASLR, stack canaries |
+| Network intrusion | Unauthorised access via the network | **IDS/IPS**, firewall |
+| Password attacks | Guessing/stealing passwords | Strong passwords, hashing, MFA, lockout |
+
+Program threats = virus, trojan, logic bomb; system threats = worm, DoS (GfG grouping).
+
+### Protection mechanisms and best practices
+
+- **User authentication** (username/password, biometrics, MFA).
+- **Access control** with ACLs and file permissions.
+- **Encryption** of data at rest (disk encryption, BitLocker, LUKS) and in transit (TLS).
+- **Firewall**: monitors and controls traffic by security rules.
+- **Antivirus / anti-malware** and **IDS**.
+- **Updates and patches** to close known vulnerabilities.
+- **Principle of least privilege**: give only the minimum access needed.
+- **Backups**, **auditing/logging**, **hashing passwords with salt**, user education.
+- **Dual-mode operation** (user/kernel) and **memory protection** (base/limit registers) protect the OS from user programs.
+
+### Advantages and disadvantages of protection
+
+**Advantages**: keeps system secure and consistent; blocks unauthorised access and misuse; protects sensitive data; safe sharing of resources; malware prevention; compliance with regulations.
+**Disadvantages**: complex to implement and manage; may slow performance; compatibility problems; false sense of security without user education; extra cost.
+
+### Common exam traps & quick MCQ facts
+
+- **Authentication = who are you; Authorization = what can you do.**
+- **DAC = owner decides (Linux chmod); MAC = system policy (SELinux).**
+- CIA triad: **Confidentiality, Integrity, Availability**.
+- Principle of least privilege = minimum necessary access.
+- ACL = access matrix by **column**; capability list = by **row**.
+- Worm spreads **by itself**; virus needs a **host file**.
+- Trojan horse looks legitimate but is malicious.
+- Logic bomb is triggered by a **condition**.
+- Buffer overflow = lack of **input length validation**.
+- `chmod 755` = rwxr-xr-x; `chmod 644` = rw-r--r--.
+- IDS monitors and alerts; firewall filters traffic.
+
+### How exam questions on this topic look
+
+- **"Authentication vs authorization"**: the two definitions with a login example.
+- **"Types of access control / DAC, MAC, RBAC"**: model table.
+- **"What is an ACL?"**: list attached to a resource of who may do what.
+- **"Security threats and countermeasures"**: threat table.
+- **"Explain `chmod 754`"**: owner rwx, group r-x, others r--.
+- **"What is protection? Why needed?"**: definition and needs above.
+
+*Source (GfG): Operating System Security, System Protection in Operating System — https://www.geeksforgeeks.org/operating-systems/operating-system-security/, https://www.geeksforgeeks.org/system-protection-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/protection-in-os-domain-of-protection-association-authentication/ ; access-matrix, MFA, DAC/MAC/RBAC/ABAC detail, ransomware row are (not from GfG)*
 
 ## Shell Scripting & Automation (0, 0)
 
 Given how heavily this bank already tests individual Linux commands, a dedicated question on combining those commands into a reusable shell script is a very plausible, practical next step.
 
-### What a shell script is
+### Shell, terminal, kernel
 
-A plain text file containing a sequence of shell commands, saved and run as one program — used to automate repetitive command-line tasks instead of typing them one by one every time.
+- **Kernel**: core of the OS; manages hardware and resources.
+- **Shell**: a **command interpreter** between the user and the kernel; it reads your command, interprets it and asks the kernel to run it.
+- **Terminal**: the text window used to access the shell.
+- **GNU utilities and libraries**: ls, cp, grep, etc. A complete Linux system = kernel + GNU utilities/libraries + management scripts + installation scripts.
+- **Shell types**: **CLI** (type commands) and **GUI** (windows, mouse).
+- **Common shells**: **Bash** (Bourne Again Shell, default on most Linux), **sh** (Bourne), **csh** (C shell, C-like syntax), **ksh** (Korn shell, basis of the POSIX shell), **zsh** (not from GfG).
 
-### The shebang line
+### What is a shell script?
+
+A **shell script** is a plain **text file** containing a sequence of shell commands, saved (usually with `.sh`) and run as one program. It automates repetitive work. It is **interpreted** - no compile step.
+
+**Advantages**: automates repetitive tasks; reliable and consistent (same steps every time); natively supported on Unix/Linux; links commands together; ideal for administration, DevOps, monitoring, backups, cron jobs; lightweight and quick to write.
+**Disadvantages**: slower than compiled programs; weak for complex logic; errors in scripts can be dangerous if run as root; portability differences between shells (not from GfG).
+
+### Your first script: 5 steps
+
+```
+1. Create    : nano hello.sh
+2. Write     : #!/bin/bash
+               echo "Hello, World!"
+3. Save/exit : Ctrl+O, Enter, Ctrl+X  (in nano)
+4. Permission: chmod +x hello.sh
+5. Run       : ./hello.sh        ->  Hello, World!
+```
+Without execute permission you get **"Permission denied"**. The `.sh` extension only labels the file; it does not make it executable. Avoid spaces in file names. You can also run `bash hello.sh` without the execute bit.
+
+### Structure of a script
+
+- **Shebang** `#!/bin/bash` - first line; names the interpreter.
+- **Comments** - lines starting with `#`.
+- **Commands** - run in order (`pwd`, `ls`, `echo`).
+- **Variables**, **control structures** (if, case, for, while, until) and **functions**.
+
+### Core building blocks (with line-by-line meaning)
 
 ```bash
 #!/bin/bash
-```
-The very first line of a script, telling the system exactly which interpreter (here, bash) should run the rest of the file.
+name="Rahim"                      # variable: NO spaces around =
+echo "Hello, $name"               # $ reads the variable -> Hello, Rahim
 
-### Core building blocks
+read -p "Enter your age: " age    # read user input into 'age'
 
-```bash
-name="Rahim"                    # VARIABLE - no spaces around =
-echo "Hello, $name"              # use it with a $ prefix
-
-read -p "Enter your age: " age   # INPUT from the user
-
-if [ "$age" -ge 18 ]; then       # CONDITIONAL
+if [ "$age" -ge 18 ]; then        # conditional; -ge = greater than or equal
     echo "Adult"
 else
     echo "Minor"
-fi
+fi                                # fi closes the if
 
-for f in *.txt; do               # LOOP over every .txt file
+for f in *.txt; do                # loop over every .txt file
     echo "Processing $f"
 done
 
-greet() {                        # FUNCTION
-    echo "Hi, $1"
+greet() {                         # function definition
+    echo "Hi, $1"                 # $1 = first argument
 }
-greet "Karim"
+greet "Karim"                     # call it -> Hi, Karim
 ```
 
-### Making a script runnable
+### Variables: global and local
 
-```
-chmod +x script.sh      # give it EXECUTE permission
-./script.sh              # run it
+```bash
+total=100                    # global: usable everywhere in the script
+show() {
+  local value=50             # local: exists only inside the function
+  echo "$total $value"
+}
+show
+echo "$value"                # prints nothing - value is not visible here
 ```
 
-| Concept | Purpose |
+### Special variables
+
+| Variable | Meaning |
 |---|---|
-| Shebang (`#!/bin/bash`) | Names the interpreter to run the script |
-| Variable | Stores and reuses a value |
-| Loop (`for`, `while`) | Repeats an action over a list of items |
-| Conditional (`if`) | Branches based on a test |
-| Function | Groups reusable commands under one name |
+| `$0` | Script name |
+| `$1 ... $9` | Command-line arguments |
+| `$#` | Number of arguments |
+| `$@` or `$*` | All arguments |
+| `$?` | Exit status of the last command (0 = success) |
+| `$$` | Process ID of the script |
+
+### Decision making
+
+- **if / elif / else / fi** (also nested).
+- **case** for many fixed values:
+```bash
+case "$Name" in
+    "Gulfam") echo "Software Engineer" ;;
+    "Sahil")  echo "Writer" ;;
+    *)        echo "Unknown" ;;     # default
+esac                                # esac closes the case
+```
+
+### Comparison operators
+
+| Numeric | Meaning | String | Meaning |
+|---|---|---|---|
+| `-eq` | equal | `==` | equal |
+| `-ne` | not equal | `!=` | not equal |
+| `-gt` | greater than | `-n` | not empty |
+| `-ge` | greater or equal | `-z` | empty |
+| `-lt` | less than | | |
+| `-le` | less or equal | | |
+
+File tests: `-e` exists, `-f` regular file, `-d` directory, `-r/-w/-x` readable/writable/executable. Always quote variables: `"$var"`.
+
+### Loops
+
+```bash
+for i in 1 2 3; do echo "Number $i"; done        # for loop
+i=1
+while [ $i -le 3 ]; do echo $i; i=$((i+1)); done # while loop; $(( )) = arithmetic
+```
+**Worked example:** the while loop above prints 1, 2, 3 on separate lines, then stops when i becomes 4.
+
+### Input / output and redirection
+
+| Operator | Meaning |
+|---|---|
+| `>` | send stdout to a file (overwrite) |
+| `>>` | append stdout to a file |
+| `2>` | send stderr (errors) to a file |
+| `&>` | send both stdout and stderr |
+| `<` | take input from a file |
+| `\|` (pipe) | send one command's output as input of the next, e.g. `ls \| wc -l` |
+
+`cat > file` creates a file from typed text (Ctrl+D saves, Ctrl+C cancels).
+
+### Practical example: a backup script
+
+```bash
+#!/bin/bash
+src="/home/user/docs"
+dest="/backup"
+date=$(date +%F)                      # command substitution: today's date
+mkdir -p "$dest"                      # create folder if needed
+tar -czf "$dest/docs-$date.tar.gz" "$src"   # make compressed archive
+echo "Backup done on $date"
+```
+Automate it with **cron**: `crontab -e` then `0 2 * * * /home/user/backup.sh` (runs every day at 2:00 AM; fields = minute hour day month weekday) (cron detail not from GfG).
+
+### Making scripts permanently available
+
+Put the script folder in `PATH`, or add `source ~/path/jump.sh` to `~/.bashrc` so functions load in every new terminal.
 
 ```mermaid
 flowchart LR
-    S[script.sh text file] -->|chmod +x| E[Executable]
-    E -->|./script.sh| R[Shell reads and runs each line in order]
+    S["script.sh text file"] -->|"chmod +x"| E["Executable"]
+    E -->|"./script.sh"| R["Shell reads and runs each line in order"]
 ```
-A shell script is nothing more than the same commands you'd type by hand, saved once and replayed automatically every time the script is run.
+A shell script is the same commands you would type by hand, saved once and replayed on demand.
 
-*Source (GfG): Bash Scripting Fundamentals, Introduction to Linux Shell and Shell Scripting — https://www.geeksforgeeks.org/linux-unix/bash-scripting-introduction-to-bash-and-bash-scripting/, https://www.geeksforgeeks.org/linux-unix/introduction-linux-shell-shell-scripting/*
+### Common exam traps & quick MCQ facts
+
+- Shebang: `#!/bin/bash`; it must be the **first line**.
+- Variable assignment has **no spaces**: `x=5` (not `x = 5`).
+- Read a variable with `$x`; assign without `$`.
+- `chmod +x script.sh` then `./script.sh`.
+- `fi` ends if; `esac` ends case; `done` ends loops.
+- Numeric comparison uses `-eq -gt -lt`; strings use `==`, `!=`.
+- `$?` = exit status; 0 means success.
+- `>` overwrites; `>>` appends.
+- Bash = **Bourne Again Shell**, the default Linux shell.
+- Scripts are **interpreted**, not compiled.
+- `local` keyword limits a variable to a function.
+- Comments begin with `#` (the shebang is the only special `#!` line).
+
+### How exam questions on this topic look
+
+- **"What is a shell script? Write one"**: define; give hello-world or an if/for example with the 5 steps to run it.
+- **"What is a shell? Types?"**: interpreter between user and kernel; bash, csh, ksh, sh.
+- **"Write a script to check even/odd, sum, factorial, file existence"**: use read + if/while with `-eq`, `%`, `$(( ))`, `-e`.
+- **"Explain the shebang / chmod +x"**: interpreter selector / grants execute permission.
+- **"Difference between `>` and `>>`"**: overwrite vs append.
+
+*Source (GfG): Bash Scripting Fundamentals, Introduction to Linux Shell and Shell Scripting — https://www.geeksforgeeks.org/linux-unix/bash-scripting-introduction-to-bash-and-bash-scripting/, https://www.geeksforgeeks.org/linux-unix/introduction-linux-shell-shell-scripting/ ; special variables, while loop, backup/cron examples are (not from GfG)*
