@@ -1135,7 +1135,118 @@ GfG groups all image work into three levels:
 - **Mid level** — segmentation, classification, object identification. Input is an image, output is a set of attributes.
 - **High level** — making sense of the recognised objects; this is computer vision.
 
-*Source (GfG): fundamental-steps-in-digital-image-processing, difference-between-image-sampling-and-quantization, what-is-image-compression, spatial-resolution-down-sampling-and-up-sampling-in-image-processing (search summary) — https://www.geeksforgeeks.org/computer-graphics/difference-between-image-sampling-and-quantization/*
+### Real-life picture of sampling and quantization
+- Imagine a paint-by-number picture. **Sampling** = deciding how many squares the canvas is cut into. **Quantization** = deciding how many different paint colours you are allowed to use.
+- Few squares = blocky picture. Few colours = banded picture. Many of both = a smooth, detailed picture that also needs a big file.
+
+### How a sensor does it (step by step)
+1. Light from the scene falls on a sensor (CCD or CMOS array). Each sensor cell collects light and makes an **analog voltage** (a continuous value).
+2. The sensor array itself gives the **sampling**: one cell = one pixel position. More cells = higher spatial resolution.
+3. An **analog-to-digital converter (ADC)** measures each voltage and rounds it to the nearest of 2^k levels. That is the **quantization**.
+4. The numbers are stored as a matrix: M rows x N columns, each entry from 0 to L - 1.
+
+### The image as a matrix
+```
+   f(x,y) =  | f(0,0)    f(0,1)    ...  f(0,N-1)   |
+             | f(1,0)    f(1,1)    ...  f(1,N-1)   |
+             | ...                                 |
+             | f(M-1,0)  f(M-1,1)  ...  f(M-1,N-1) |
+```
+- M x N = number of pixels. Number of grey levels L = 2^k (k = bits per pixel).
+- A pixel value of 0 = black; L - 1 (255 for 8-bit) = white.
+- Colour image = three such matrices (R, G, B).
+- Origin (0,0) is the **top-left** corner. x runs down the rows, y runs across the columns in most books (check the book's convention) *(not from GfG)*.
+
+### Worked example 1 — storage of an image
+**Question.** How many bits are needed to store a 1024 x 1024 image with 256 grey levels?
+- 256 levels = 2^8, so k = 8 bits per pixel.
+- Bits = M x N x k = 1024 x 1024 x 8 = 8,388,608 bits.
+- Bytes = 8,388,608 / 8 = 1,048,576 bytes = **1 MB**.
+
+### Worked example 2 — GfG's black-and-white example
+GfG says a 1000 x 1000 black-and-white image needs **8 million bits** — that means 8 bits (256 grey levels) per pixel: 1000 x 1000 x 8 = 8,000,000 bits = 1,000,000 bytes. (A strict 1-bit black-and-white image would need only 1,000,000 bits.) A 3-second video at 30 fps is 90 frames, and 90 x 8,000,000 = **720,000,000 bits** — the same figure GfG gives.
+
+### Worked example 3 — true colour
+A 1920 x 1080 true-colour (24 bit) image: 1920 x 1080 = 2,073,600 pixels; x 24 bits = 49,766,400 bits; / 8 = 6,220,800 bytes = about **5.93 MiB** (6.2 MB with 1 MB = 1,000,000 bytes).
+
+### Worked example 4 — find the number of grey levels
+- 4 bits per pixel -> 2^4 = 16 levels.
+- Image with 64 levels -> k = log2(64) = 6 bits.
+- If an 8-bit image is re-quantized to 4 bits, each new level covers 256 / 16 = 16 old levels. The old value 200 maps to level 200 / 16 = 12 (integer part), so the new pixel value is 12 out of 15.
+
+### Worked example 5 — effect of reducing bits
+| Bits per pixel | Levels | Size of a 512 x 512 image |
+|---|---|---|
+| 8 | 256 | 262,144 bytes (256 KB) |
+| 4 | 16 | 131,072 bytes (128 KB) |
+| 2 | 4 | 65,536 bytes (64 KB) |
+| 1 | 2 | 32,768 bytes (32 KB) |
+
+At 1-2 bits a smooth portrait loses its soft shading and looks like a poster — **false contours** appear.
+
+### Spatial resolution vs intensity resolution
+| Point | Spatial resolution | Intensity (grey-level) resolution |
+|---|---|---|
+| Meaning | Smallest visible detail; pixel count | Smallest visible change in grey level; bits per pixel |
+| Controlled by | Sampling | Quantization |
+| Too low gives | Checkerboard / blocky effect, loss of detail | False contouring (bands) |
+| Unit | Pixels, dpi/ppi | Bits (levels) |
+| Typical value | 1920 x 1080 | 8 bits = 256 levels |
+
+### Sampling rate (Nyquist idea, not from GfG)
+- To keep all the detail, you must sample at **at least twice** the highest frequency present (Nyquist theorem).
+- Sampling below this gives **aliasing**: fine patterns turn into wrong, wavy patterns (moire effect), e.g. a striped shirt on TV.
+- Cameras place an anti-aliasing filter before the sensor to avoid this.
+
+### Pixel relationships (basics every course asks)
+For a pixel p at (x, y):
+- **4-neighbours N4(p)**: (x+1,y), (x-1,y), (x,y+1), (x,y-1) — up, down, left, right.
+- **Diagonal neighbours ND(p)**: (x+1,y+1), (x+1,y-1), (x-1,y+1), (x-1,y-1).
+- **8-neighbours N8(p)** = N4 + ND = 8 pixels around p.
+- **Adjacency:** two pixels are 4-adjacent if one is in the other's N4, and 8-adjacent if one is in the other's N8. (Both must have values in the set V, for example V = {1} in a binary image.)
+- **Connectivity / connected component:** a group of pixels linked by a path of adjacent pixels.
+- **Distance measures** between p(x1,y1) and q(x2,y2):
+  - Euclidean: sqrt((x1-x2)^2 + (y1-y2)^2)
+  - City-block (D4): |x1-x2| + |y1-y2|
+  - Chessboard (D8): max(|x1-x2|, |y1-y2|)
+- Example: p(0,0), q(3,4): Euclidean = 5, D4 = 7, D8 = 4.
+
+### Types of images (by bit depth)
+| Type | Bits per pixel | Pixel values |
+|---|---|---|
+| Binary | 1 | 0 or 1 |
+| Grayscale | 8 | 0-255 |
+| Indexed colour | 8 | Index into a palette of 256 colours |
+| True colour (RGB) | 24 | R, G, B each 0-255 |
+| RGBA | 32 | 24-bit colour + 8-bit transparency |
+| Medical (DICOM etc.) | 12-16 | Thousands of grey levels *(not from GfG)* |
+
+### Up-sampling and down-sampling in a bit more detail
+- **Down-sampling** keeps every 2nd (or n-th) pixel; a 1000 x 1000 image becomes 500 x 500 with 4 times fewer pixels. Fine detail is lost forever. Good practice: smooth first to avoid aliasing.
+- **Up-sampling** inserts new pixels and estimates their value by **interpolation** (nearest neighbour, bilinear, bicubic — see the resizing topic). It never adds true detail.
+
+### Common exam traps & quick MCQ facts
+- Image = 2-D function f(x, y); digital image = x, y and f all finite and **discrete**.
+- Sampling digitizes the **coordinates**; quantization digitizes the **amplitude**.
+- Sampling is done **before** quantization.
+- Sampling decides spatial resolution; quantization decides number of grey levels.
+- Grey levels L = 2^k; bits to store = M x N x k.
+- 8-bit = 256 levels; 24-bit = 16.7 million colours.
+- Pixel = picture element = smallest addressable element.
+- Too few grey levels -> false contouring; too few pixels -> pixelation / checkerboard effect.
+- A grayscale image has one channel; an RGB image has three.
+- Low-level processing: image in, image out; mid-level: image in, attributes out; high-level: understanding (computer vision).
+- Nyquist: sample at twice the maximum frequency or get aliasing (not from GfG).
+- 4-neighbours = 4 pixels; 8-neighbours = 8 pixels.
+
+### Likely exam questions and how to answer them
+- **"What is a pixel? What is a digital image?"** Pixel = smallest addressable element; digital image = 2-D function f(x,y) with finite discrete x, y, f; stored as a matrix.
+- **"Differentiate sampling and quantization."** Use the 6-row table above plus the stair-steps and tent-poles pictures.
+- **"Calculate the size of an image ..."** size = width x height x bits per pixel / 8 (bytes). Show units conversion (1 KB = 1024 bytes).
+- **"What happens if we reduce the number of grey levels?"** False contours; file gets smaller.
+- **"Define spatial and intensity resolution."** Use the comparison table.
+
+*Source (GfG): fundamental-steps-in-digital-image-processing, difference-between-image-sampling-and-quantization, what-is-image-compression, spatial-resolution-down-sampling-and-up-sampling-in-image-processing (search summary), what-do-you-mean-by-digital-image — https://www.geeksforgeeks.org/computer-graphics/difference-between-image-sampling-and-quantization/ , https://www.geeksforgeeks.org/fundamental-steps-in-digital-image-processing/ , https://www.geeksforgeeks.org/computer-vision/what-do-you-mean-by-digital-image/ (neighbourhood/adjacency, distance measures and Nyquist are standard textbook facts, not from GfG)*
 
 ## Fundamental Steps in Digital Image Processing (0, 0)
 
@@ -1196,7 +1307,117 @@ The first seven steps take an image in and give an image out; the last three tur
 ### Applications GfG lists
 Medical imaging (X-ray, MRI, ultrasound); satellite and infrared astronomy imaging; biometric forensics (fingerprints, retina scans); manufacturing defect detection; microprocessor circuit board inspection; licence plate recognition for surveillance; social media beautification filters; deep-learning image classification.
 
-*Source (GfG): fundamental-steps-in-digital-image-processing, image-processing-techniques-types-applications — https://www.geeksforgeeks.org/electronics-engineering/fundamental-steps-in-digital-image-processing/*
+### Big picture — what DIP is
+- **Digital image processing (DIP)** = using a computer to change or analyse a digital image: image in, image out (or numbers/labels out).
+- An image is a 2-D function f(x, y); a digital image has finite, discrete x, y and f.
+- Real-life example: a CCTV camera reads a car's number plate. The camera **acquires** the frame, the system **enhances** it, **segments** the plate, **extracts** the characters and **classifies** each letter. Every stage is one of the ten steps.
+
+### Three levels of processing (GfG)
+| Level | Input -> Output | Examples |
+|---|---|---|
+| Low | Image -> Image | Pre-processing, enhancement, restoration, sharpening, noise removal |
+| Mid | Image -> Attributes | Segmentation, classification, object identification, edges, contours |
+| High | Attributes -> Understanding | Interpreting recognised objects = computer vision |
+
+Steps 1-7 are mostly low-level, 8-9 mid-level, 10 and beyond high-level.
+
+### Step 1 in more detail — image acquisition
+- Sensors: **single sensor**, **sensor strip** (line scanner, flatbed scanner, satellite), **sensor array** (CCD/CMOS in cameras).
+- Energy source: visible light, X-ray, gamma ray, ultraviolet, infrared, radio waves (MRI), ultrasound. The scene reflects, absorbs or transmits the energy; the sensor turns it into an electrical signal.
+- Then **sampling** (grid of pixels) and **quantization** (grey levels) make it digital.
+- Pre-processing at this stage: scaling, colour conversion, noise reduction.
+
+### Step 2 in more detail — enhancement filters (GfG)
+| Filter | Does what | Used for |
+|---|---|---|
+| Low-pass | Averages neighbouring pixels; smooths, blurs | Reducing random noise |
+| High-pass | Spatial differentiation; sharpens | Edge and detail emphasis |
+| Median | Replaces pixel with the median of its neighbourhood | Removing salt-and-pepper noise |
+| Butterworth, Gaussian | Frequency-domain filters | Smooth transitions, no ringing (Gaussian) |
+
+- Can work in the **spatial domain** (directly on pixels) or in the **frequency domain** (DFT -> multiply by filter -> inverse DFT).
+- Enhancement is *subjective*: what looks better to the viewer.
+
+### Step 3 in more detail — restoration
+- Image degradation happens through blur (camera shake, defocus), noise and atmosphere. Model: g(x,y) = h(x,y) * f(x,y) + n(x,y) (blurred original plus noise; the formula itself is standard textbook, not on the GfG page).
+- Ways to estimate the degradation (GfG): **observation** (study the damaged image when the setup is unknown), **experimentation** (use the same equipment and find its point spread function), **mathematical modelling** (include the environment, for example atmospheric turbulence).
+- Restoration filters: **inverse filter** (simplest, fails badly with noise), **Wiener filter** (minimises mean square error, handles noise), **constrained least squares filter** (best when constraints are known).
+- Restoration is *objective*.
+
+### Step 4 in more detail — colour image processing
+- Why colour: it makes classification easier, and the eye can tell thousands of colours but only a few dozen grey shades.
+- **Pseudo-colour** (reduced colour): assign colours to grey levels to make small differences visible (e.g. heat maps of X-rays). **Full-colour**: real RGB images from modern cameras.
+- Models: RGB (monitors), CMY (printers), HSI (human perception: hue, saturation, intensity).
+
+### Step 5 in more detail — wavelets
+- Wavelets represent an image at several resolutions at once (a pyramid: coarse overview + layers of detail).
+- Related transforms (all linear and equivalent, just showing information differently): Fourier, cosine, sine, Hartley, Slant, Haar, Walsh-Hadamard.
+- Use: compression (JPEG 2000), noise removal, multi-resolution analysis.
+
+### Step 6 in more detail — compression
+- Goal: reduce storage and transmission bandwidth by removing redundancy and irrelevant data.
+- Encoder stages (GfG): **mapper** (reversible or not, e.g. run-length coding), **quantizer** (irreversible, lowers accuracy), **symbol encoder** (reversible, short codes for frequent values).
+- Decoder: symbol decoder -> inverse mapper.
+- **Lossless**: exact image comes back (Huffman, LZW, run-length). **Lossy**: some loss accepted (JPEG); gives much higher compression.
+
+### Step 7 — morphology (reminder)
+Boundary extraction, hole filling, connected components, convex hull, thinning, thickening, skeletons — all built from erosion and dilation.
+
+### Step 8 in more detail — segmentation
+- Splits the image into regions based on **similarity** (pixels in a region look alike) and **discontinuity** (sudden change = edge).
+- Methods listed by GfG: thresholding, clustering, superpixels, graph cuts, region growing, region splitting and merging, morphological watersheds.
+- Detection tasks: isolated points, lines, edges.
+
+### Step 9 in more detail — feature extraction
+- Turns each region into a small set of numbers: size, shape, texture, colour, corners.
+- Good features are **independent of scale, rotation, translation and illumination**.
+- Descriptors: boundary descriptors (shape numbers, chain codes, Fourier descriptors) and statistical moments.
+
+### Step 10 in more detail — pattern classification
+- Gives a label (cat, digit 7, tumour) from the feature set.
+- Classical: minimum-distance, correlation, Bayes classifier. Modern: neural networks and CNNs.
+
+### Worked example — number-plate reader pipeline
+| Stage | What is done to the picture |
+|---|---|
+| Acquisition | CCTV frame captured, digitised |
+| Enhancement | Contrast stretched, noise reduced with median filter |
+| Restoration | Motion blur of the moving car reduced (Wiener filter) |
+| Colour | Converted to grayscale to save work |
+| Compression | Frame stored as JPEG |
+| Morphology | Opening/closing cleans the binary plate |
+| Segmentation | Plate and each character separated |
+| Features | Shape/pixel features of each character |
+| Classification | OCR labels each character |
+
+### Applications (GfG list, short form)
+Medical diagnosis (gamma-ray, X-ray, ultrasound, MRI); satellite imaging and infrared astronomy; forensics (fingerprint, retina); manufacturing quality control; circuit-board / microprocessor inspection; traffic enforcement (licence plates); social-media beautification filters; deep-learning classification. Common languages: Python, C/C++ with OpenCV, MATLAB, Java.
+
+### Steps that are NOT always used
+- The order is a *guide*. Not every application needs all ten (a simple photo editor uses only enhancement and compression).
+- The output of the first seven steps is an image; the last three give information.
+
+### Common exam traps & quick MCQ facts
+- There are **10** fundamental steps in the GfG list (some books give 8-9).
+- First step = image acquisition; last = (image pattern) classification / recognition.
+- Enhancement = subjective; restoration = objective.
+- Restoration filters: inverse, Wiener, constrained least squares.
+- Median filter kills salt-and-pepper noise.
+- Wavelets = multi-resolution representation.
+- Lossless: Huffman, LZW; lossy: JPEG.
+- Segmentation uses similarity and discontinuity.
+- Feature extraction example: corner detection.
+- RGB = monitors; CMY = printers; HSI = human perception.
+- Compression's quantizer stage is irreversible.
+- Low-level processing: image in, image out.
+
+### Likely exam questions and how to answer them
+- **"Write the fundamental steps of DIP."** List all ten in order with one line each (use the flow chart), then the output of each. If marks are high add the number-plate example.
+- **"Differentiate enhancement and restoration."** Use the 3-row table (goal, basis, example).
+- **"What is image acquisition / compression / segmentation?"** Take the matching section above: definition, methods, one example.
+- **"Draw the block diagram of a DIP system."** Problem domain -> acquisition -> pre-processing (enhancement, restoration) -> segmentation -> representation/description (features) -> recognition -> knowledge base in the centre (diagram form, standard textbook; not on the GfG page).
+
+*Source (GfG): fundamental-steps-in-digital-image-processing, image-processing-techniques-types-applications — https://www.geeksforgeeks.org/fundamental-steps-in-digital-image-processing/ (the g = h*f + n degradation model, sensor/energy-source details and block-diagram answer are standard textbook facts, not from GfG)*
 
 ## Histogram Processing & Histogram Equalization (0, 0)
 
@@ -1282,7 +1503,120 @@ The CDF is the transformation function — that single fact is the whole method.
 - **Adaptive histogram equalization (AHE / CLAHE)** — equalises small tiles instead of the whole image, so local contrast improves without blowing up noise.
 - **Colour images** — `cv2.equalizeHist()` only works on grayscale. For a colour image, convert to a space that separates intensity (such as **YCrCb**) and equalise only the intensity channel; equalising R, G and B separately shifts the colours.
 
-*Source (GfG): histogram-equalization-in-digital-image-processing, histogram-of-an-image, gray-level-transformation, histograms-equalization-opencv (search summary) — https://www.geeksforgeeks.org/computer-graphics/histogram-equalization-in-digital-image-processing/*
+### Why do we need it? (real-life idea)
+A photo taken in a dim room has all its pixels in a narrow dark band, so details look hidden. Histogram equalization is like pulling the crowded pixel values apart so the picture uses the **whole range from black to white**. Nothing new is added; the existing information becomes easier to see.
+
+### Quick summary of the histogram shapes
+| Histogram looks like | Image looks like | Fix |
+|---|---|---|
+| All bars on the left | Dark | Brighten / equalise |
+| All bars on the right | Bright, washed out | Darken / equalise |
+| One narrow hump in the middle | Low contrast, grey, foggy | Equalise / stretch |
+| Spread over the full range | Good contrast | Nothing needed |
+| Two humps | Object + background (bimodal); easy to threshold | Thresholding |
+
+### Related intensity transformations (same GfG page)
+Before equalization the GfG article introduces point transformations `s = T(r)` where r = input intensity, s = output intensity, and `0 <= r <= L - 1`, `L = 2^m`:
+
+| Transformation | Formula | Effect |
+|---|---|---|
+| Image negative | s = L - 1 - r | Reverses grey scale: dark becomes light |
+| Log transform | s = c log(1 + r) | Expands dark values, compresses bright values |
+| Power-law (gamma) | s = c r^gamma | gamma < 1 brightens; gamma > 1 darkens |
+
+Example: 8-bit pixel r = 200: negative gives 255 - 200 = **55**. (See also the gray-level transformation topic below.)
+
+### Conditions on the transformation function T(r) (GfG derivation)
+1. T(r) must be **strictly increasing** — so dark pixels stay darker than bright pixels (order is kept).
+2. T(r) must stay between 0 and L - 1, so the output is a valid grey level.
+3. The CDF satisfies both, and spreads the output towards a **uniform histogram**.
+
+### Worked example 1 — a 4 x 4 image, 3 bits (L = 8)
+Pixel values (16 pixels): counts n_k are level 1:1, level 2:3, level 3:5, level 4:4, level 5:2, level 6:1.
+
+| r_k | n_k | p = n_k/16 | Cumulative n | CDF | s = round(7 x CDF) |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 0.0625 | 1 | 0.0625 | round(0.44) = **0** |
+| 2 | 3 | 0.1875 | 4 | 0.25 | round(1.75) = **2** |
+| 3 | 5 | 0.3125 | 9 | 0.5625 | round(3.94) = **4** |
+| 4 | 4 | 0.25 | 13 | 0.8125 | round(5.69) = **6** |
+| 5 | 2 | 0.125 | 15 | 0.9375 | round(6.56) = **7** |
+| 6 | 1 | 0.0625 | 16 | 1.0 | **7** |
+| 7 | 0 | 0 | 16 | 1.0 | 7 |
+
+New histogram: level 0 has 1 pixel, level 2 has 3, level 4 has 5, level 6 has 4, level 7 has 3 (levels 5 and 6 both map to 7, so 2 + 1 = 3). Total = 16. The image now stretches from 0 to 7 instead of 1 to 6 — higher contrast. Note the new histogram is **not perfectly flat** — equalization of a discrete image is only approximate.
+
+### Worked example 2 — the 64-pixel table (above)
+The table in the previous section is the same method with N^2 = 64: the highest used level 5 reaches CDF = 1, so everything from level 4 up lands on 7.
+
+### Worked example 3 — one pixel by hand (8-bit)
+An 8-bit image has 10,000 pixels. Grey level 100 and all darker levels together hold 3,000 pixels. Then CDF(100) = 3,000 / 10,000 = 0.3 and s = round(255 x 0.3) = round(76.5) = **77** (or 76 depending on rounding rule). Every pixel with value 100 becomes about 77.
+
+### Worked example 4 — contrast stretching (a simpler cousin, not from GfG)
+Input range r_min = 50, r_max = 150; want 0-255:
+`s = (r - r_min) / (r_max - r_min) x 255`
+- r = 50 -> 0; r = 100 -> (50/100) x 255 = 127.5 ~ 128; r = 150 -> 255.
+Stretching is a straight linear map; equalization is a non-linear map shaped by the CDF.
+
+### Equalization vs stretching vs specification (matching)
+| Method | Idea | Output histogram |
+|---|---|---|
+| Contrast stretching | Linear rescale of the used range | Same shape, wider |
+| Histogram equalization | Map with the CDF | Approximately flat/uniform |
+| Histogram specification (matching) | Map so that the histogram matches a chosen shape | A target histogram you pick *(not from GfG)* |
+
+### Code
+**MATLAB (GfG)**
+```matlab
+I = imread("GFG.jfif");   % read image
+imhist(I)                  % show the original histogram
+J = histeq(I);             % equalize (built-in)
+imshow(J)                  % show result
+imhist(J)                  % histogram is now spread out
+```
+**Python / OpenCV (not from GfG page; standard)**
+```python
+import cv2
+img = cv2.imread("dark.jpg", 0)       # grayscale only
+eq  = cv2.equalizeHist(img)           # global equalization
+clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+loc = clahe.apply(img)                # adaptive (local) version
+```
+
+### Pros and cons in one table
+| Pros | Cons |
+|---|---|
+| Automatic, no parameters | May over-brighten, unnatural look |
+| Reveals hidden detail in low-contrast areas | Amplifies noise in flat regions |
+| Uses full dynamic range | Result depends on image content |
+| Simple, fast (one pass + CDF) | Cannot be undone exactly (levels merge) |
+| Good for X-ray, satellite, night photos | Not ideal for images that already have good contrast |
+
+### Applications
+Medical imaging (X-rays, CT), satellite and aerial imaging, night / low-light photography, pre-processing step before thresholding or recognition, face recognition under uneven lighting.
+
+### Common exam traps & quick MCQ facts
+- Histogram h(r_k) = n_k; normalised p(r_k) = n_k / N^2; sum of p = 1.
+- Equalization uses the **CDF** as the mapping function: s_k = (L-1) x sum of p(r_j).
+- Output levels are rounded to integers.
+- Equalization is a **point operation** in the **spatial domain**.
+- Dark image -> histogram on the left; bright -> right; low contrast -> narrow.
+- After equalization the histogram is *approximately* uniform, never perfectly flat.
+- T(r) must be strictly increasing and stay in [0, L-1].
+- Colour images: equalise only the intensity channel, never R, G, B separately.
+- Equalization is **not reversible** exactly because some levels merge.
+- CLAHE = contrast-limited adaptive histogram equalization, works on small tiles.
+- Negative: s = L - 1 - r. Log: s = c log(1 + r). Gamma: s = c r^gamma.
+
+### Likely exam questions and how to answer them
+- **"What is a histogram? What does it tell us?"** Definition h(r_k) = n_k; read the four shapes (dark, bright, low contrast, high contrast).
+- **"Explain histogram equalization with an example."** Definition, formula, 5-step algorithm, then worked example 1 as a table. Finish with pros and cons.
+- **"Equalize this histogram" (numerical).** Always draw the 6-column table: r_k, n_k, p, CDF, (L-1) x CDF, rounded s. Then give the new histogram by adding counts of levels that map to the same value.
+- **"Why is the result not perfectly flat?"** Discrete levels, rounding, merging of levels.
+- **"Difference between enhancement in spatial and frequency domain."** Equalization is spatial (works on pixel values); Butterworth/Gaussian filters are frequency-domain.
+
+*Source (GfG): histogram-equalization-in-digital-image-processing, histogram-of-an-image, gray-level-transformation, histograms-equalization-opencv (search summary) — https://www.geeksforgeeks.org/computer-graphics/histogram-equalization-in-digital-image-processing/ (contrast stretching, histogram specification and the OpenCV snippet are standard textbook/library facts, not from GfG page)*
 
 ## Spatial Filtering — Smoothing & Sharpening (0, 0)
 
@@ -1357,7 +1691,123 @@ One mechanism, three results — everything depends on what the kernel computes.
 - **Advantages:** "simple and easy to implement" and "effective for reducing noise".
 - **Limitations:** averaging blurs fine detail; median costs more processing; too much smoothing of any kind destroys sharpness and clarity.
 
-*Source (GfG): spatial-filters-averaging-filter-and-median-filter-in-image-processing, image-processing-algorithms-in-computer-vision, image-restoration-using-spatial-filtering (search summary) — https://www.geeksforgeeks.org/spatial-filters-averaging-filter-and-median-filter-in-image-processing/*
+### Spatial domain vs frequency domain (quick reminder)
+| Point | Spatial domain | Frequency domain |
+|---|---|---|
+| Works on | The pixels directly | The Fourier transform of the image |
+| Operation | Convolution with a small kernel | Point-by-point multiplication with H(u,v) |
+| Easy for | Small kernels (3 x 3, 5 x 5), local operations | Large filters, designing exact cut-offs |
+| Examples | Mean, median, Gaussian, Laplacian, Sobel | Ideal / Butterworth / Gaussian filters |
+
+### Correlation vs convolution (what "sliding the mask" really means)
+- **Correlation**: slide the mask, multiply each mask entry with the pixel under it, add up.
+- **Convolution**: same, but the mask is first **rotated by 180 degrees**. For symmetric masks (mean, Gaussian, Laplacian) the two give the same result.
+- General formula for a (2a+1) x (2b+1) mask w: `g(x,y) = sum over s, t of w(s,t) f(x+s, y+t)` *(standard textbook, not from GfG)*.
+- **Border problem**: at the image edge the mask hangs outside. Solutions: pad with zeros, replicate the border pixel, mirror the image, or skip the border (output is smaller).
+
+### Smoothing (low-pass) filters — the family
+| Filter | Kernel | Good for | Weak point |
+|---|---|---|---|
+| Averaging / mean (box) | All 1/9 (3 x 3) | Random noise; fast | Blurs edges |
+| Weighted average / Gaussian | Centre has biggest weight | Natural smoothing, less blocky blur | Still blurs edges |
+| Median | No kernel weights; sorts values | Salt-and-pepper noise | Slower; may remove thin lines |
+| Bilateral | Weights by distance and by colour closeness | Noise removal that keeps edges | Slow |
+
+**Common 3 x 3 Gaussian-like kernel** (weights 1-2-1) *(not from GfG)*:
+```
+        1/16 x [1 2 1]
+               [2 4 2]
+               [1 2 1]
+```
+The sum of the weights is 16, so dividing by 16 keeps the average brightness unchanged. **Rule: a smoothing kernel's weights add up to 1.**
+
+### Sharpening (high-pass) filters — the family
+| Filter | Idea | Kernel sum |
+|---|---|---|
+| Laplacian | Second derivative; highlights rapid intensity change | 0 |
+| Sobel / Prewitt | First derivative (gradient); edges | 0 |
+| Unsharp masking | Original + k x (original - blurred) | n/a |
+| High-boost | Unsharp masking with k > 1 | n/a |
+
+**Rule: a sharpening (derivative) kernel's weights add up to 0**, so flat areas become 0 (black) and only edges remain. Add the result back to the original to keep the picture.
+
+### Worked example 1 — mean and median on GfG's neighbourhood
+```
+   12 15 18
+   14 20 22      centre pixel = 20
+   16 19 24
+```
+- **Mean:** sum = 12+15+18+14+20+22+16+19+24 = 160; 160 / 9 = 17.78 ~ **18**. New centre = 18.
+- **Median:** sorted = 12, 14, 15, 16, 18, 19, 20, 22, 24; the 5th value (middle) = **18**. New centre = 18.
+Both give 18 here because there is no noise pixel.
+
+### Worked example 2 — salt-and-pepper noise
+```
+   12  15 200
+   13 255  14      centre = 255 (a "salt" pixel)
+   10  11  18
+```
+- Mean = (12+15+200+13+255+14+10+11+18) / 9 = 548 / 9 = **60.9 ~ 61** — the noise still pollutes the result and the picture gets a grey smudge.
+- Median: sorted 10 11 12 13 14 15 18 200 255 -> 5th = **14**. The outlier 255 is thrown away. Clean result.
+This is the whole reason median is the answer to "which filter removes salt-and-pepper noise?".
+
+### Worked example 3 — weighted (Gaussian-like) kernel on the same neighbourhood as example 1
+- Row 1: 1x12 + 2x15 + 1x18 = 60
+- Row 2: 2x14 + 4x20 + 2x22 = 28 + 80 + 44 = 152
+- Row 3: 1x16 + 2x19 + 1x24 = 78
+- Total = 290; / 16 = **18.1 ~ 18**.
+
+### Worked example 4 — Laplacian sharpening
+Use the 4-neighbour Laplacian (centre +4, four neighbours -1) on the same neighbourhood:
+- Laplacian = 4 x 20 - (15 + 14 + 22 + 19) = 80 - 70 = **10**.
+- Sharpened pixel = original + Laplacian = 20 + 10 = **30** (when the centre is +4 mask; if the book uses the centre -4 mask, subtract instead).
+The centre is brighter than its neighbour average, so the filter boosts it — that is edge/detail emphasis.
+
+### Worked example 5 — an edge and a mean filter (1-D)
+Row: `10 10 10 100 100 100`. A 3-point mean filter:
+- Position 3 (value 10): (10 + 10 + 100)/3 = 40
+- Position 4 (value 100): (10 + 100 + 100)/3 = 70
+New row: `10 10 40 70 100 100` — the sharp step 10 -> 100 became a **ramp**. That is edge blurring in numbers. A 3-point median would give `10 10 10 100 100 100` — the edge is kept perfectly.
+
+### Effect of kernel size
+- 3 x 3: mild smoothing. 5 x 5, 7 x 7: stronger smoothing, more blur, slower. (GfG warns that large kernels may remove important information along with noise.)
+- Number of multiplications per pixel = kernel size squared (3 x 3 = 9; 5 x 5 = 25).
+
+### OpenCV functions (GfG)
+```python
+import cv2
+blur   = cv2.blur(image, (5, 5))          # averaging (box) filter
+med    = cv2.medianBlur(image, 5)         # median filter, kernel 5x5 (must be odd)
+gauss  = cv2.GaussianBlur(image, (5, 5), 0)  # Gaussian blur (not from this GfG page)
+bil    = cv2.bilateralFilter(image, 9, 75, 75) # edge-preserving (not from this GfG page)
+```
+Kernel sizes are normally **odd** (3, 5, 7) so there is one centre pixel.
+
+### Laplacian of Gaussian (LoG) in a line
+Smooth first with a Gaussian (kills noise), then apply the Laplacian (finds edges). A GfG MATLAB page covers it; zero crossings of the result mark edges.
+
+### Common exam traps & quick MCQ facts
+- Spatial filter = kernel/mask moved over the image; output pixel depends on neighbours.
+- Mean filter: **linear**; median: **non-linear**.
+- Median filter is best for **salt-and-pepper (impulse) noise**; mean filter for random/Gaussian noise.
+- Median preserves edges; mean blurs them.
+- Smoothing kernel sums to 1; sharpening (derivative) kernel sums to 0.
+- Averaging 3 x 3 mask = 1/9 for every entry.
+- Laplacian = second-derivative operator, sharpening; its centre weight is +4 or +8 (or -4 / -8 in the opposite sign convention).
+- Median filter needs sorting: slower than mean.
+- Larger kernel = more blur.
+- cv2.blur = mean filter; cv2.medianBlur = median filter.
+- Gaussian filters are low-pass; Laplacian filters are high-pass.
+- Median of an odd number of values is the middle value (9 values -> 5th).
+
+### Likely exam questions and how to answer them
+- **"Differentiate mean and median filter."** Use the 4-row comparison table (type, speed, edge preservation, best against), add worked example 2.
+- **"Which filter removes salt-and-pepper noise and why?"** Median; the extreme value sorts to the end and is never picked.
+- **"Apply a 3 x 3 mean/median filter on this matrix."** Place the mask, add and divide by 9 (mean) or sort and take the 5th (median); mention the border treatment you used.
+- **"What is a spatial filter? Explain smoothing and sharpening."** Definition, 4 steps, smoothing family, sharpening family, with kernels.
+- **"Write the Laplacian mask and its use."** Show both masks (4-neighbour and 8-neighbour) and say: sum 0, sharpening, add back to original.
+
+*Source (GfG): spatial-filters-averaging-filter-and-median-filter-in-image-processing, image-processing-algorithms-in-computer-vision, image-restoration-using-spatial-filtering (search summary), laplacian-of-gaussian-filter-in-matlab (search summary) — https://www.geeksforgeeks.org/spatial-filters-averaging-filter-and-median-filter-in-image-processing/ (correlation vs convolution, Gaussian/unsharp kernels, kernel-sum rules and the Laplacian worked example are standard textbook facts, not from GfG)*
 
 ## Image Compression & JPEG (0, 0)
 
@@ -1431,7 +1881,129 @@ Only the middle box loses information; the first and third are reversible.
 - **Interpixel / spatial redundancy** — neighbouring pixels are similar. Removed by RLE and by transforms.
 - **Psychovisual redundancy** — information the eye cannot see. Removed by quantization.
 
-*Source (GfG): what-is-image-compression, jpeg-full-form, fundamental-steps-in-digital-image-processing, image-formats — https://www.geeksforgeeks.org/what-is-image-compression/*
+### Real-life idea
+Compression is like packing a suitcase. **Lossless** = folding clothes neatly — everything comes out exactly as it went in. **Lossy** = leaving the less important items at home — the suitcase is much smaller, but those items are gone for good.
+
+### Redundancy — what is being squeezed out
+| Redundancy | Meaning | Removed by |
+|---|---|---|
+| Coding | Same number of bits used for common and rare values | Huffman coding |
+| Interpixel (spatial) | Neighbouring pixels have almost the same value | RLE, prediction, transforms (DCT) |
+| Psychovisual | Details the eye cannot notice | Quantization (lossy) |
+
+*(This three-way classification is a standard textbook one; GfG says compression works by "removing redundancy and irrelevant data".)*
+
+### Compression ratio and saving — formulas and worked examples
+```
+   Compression ratio  CR = original size / compressed size
+   Relative redundancy R = 1 - 1/CR
+   Space saving (%)   = (1 - compressed/original) x 100
+```
+**Example 1.** A 6 MB photo becomes 600 KB (0.6 MB). CR = 6 / 0.6 = **10 : 1**; saving = (1 - 0.1) x 100 = **90 %**.
+
+**Example 2.** An image of 1000 x 1000 pixels at 8 bits per pixel = 8,000,000 bits (GfG). If it is compressed to 2,000,000 bits, CR = 4 : 1 and saving = 75 %.
+
+**Example 3 (video, GfG numbers).** 3 s at 30 fps = 90 frames x 8,000,000 bits = 720,000,000 bits = 90 MB. At CR = 30 this is only 3 MB.
+
+### Lossless methods in detail
+
+**1. Run-Length Encoding (RLE)** (GfG: "(0, 12)" for twelve zeros)
+- Idea: write a repeated value once, with a count.
+- Example row: `5 5 5 5 0 0 0 7 7` -> `(5,4) (0,3) (7,2)`: 9 numbers become 6 numbers.
+- Great for: fax pages, icons, cartoons, binary images, long runs of zeros after JPEG quantization.
+- Bad for: noisy photos, where runs are very short (the "compressed" file can even get bigger).
+
+**2. Huffman coding** — shorter codes for frequent symbols; **prefix codes** (no code is the start of another, so decoding is unambiguous).
+
+Algorithm (GfG): build a min-heap of the symbols by frequency; repeatedly take the two smallest nodes, join them into a new node whose frequency is their sum; repeat until one node is left (the root); then label left edges 0 and right edges 1 and read each symbol's code from the root. Time O(n log n).
+
+**Worked example (GfG numbers).** Symbols a, b, c, d, e, f with frequencies 5, 9, 12, 13, 16, 45.
+| Step | Combine | New node |
+|---|---|---|
+| 1 | a(5) + b(9) | 14 |
+| 2 | c(12) + d(13) | 25 |
+| 3 | 14 + e(16) | 30 |
+| 4 | 25 + 30 | 55 |
+| 5 | f(45) + 55 | 100 (root) |
+
+Codes: **f = 0, c = 100, d = 101, a = 1100, b = 1101, e = 111.**
+- Total bits = 45 x 1 + 12 x 3 + 13 x 3 + 5 x 4 + 9 x 4 + 16 x 3 = 45 + 36 + 39 + 20 + 36 + 48 = **224 bits** for 100 symbols.
+- Average = 224 / 100 = **2.24 bits/symbol**, against 3 bits/symbol for a fixed-length code (6 symbols need 3 bits). Saving = (3 - 2.24)/3 = about 25 %.
+
+**3. LZW** — builds a dictionary of repeated patterns while reading the data and replaces patterns by short dictionary numbers. Used in GIF and TIFF. No code table needs to be sent (the decoder rebuilds the dictionary).
+
+**4. PNG** uses *deflate* (LZ77 + Huffman) after a prediction filter *(not from GfG)*.
+
+### Lossy method in detail — how JPEG gets a high ratio
+1. **Colour conversion.** RGB -> Y, Cb, Cr. The eye is sensitive to brightness (Y) but less to colour (Cb, Cr).
+2. **Chroma sub-sampling** (optional, not from GfG): keep Y for every pixel but Cb, Cr for every 2 x 2 group (4:2:0). This alone halves the data.
+3. **Blocking.** Split into 8 x 8 blocks (64 pixels each). A 512 x 512 image has (512/8) x (512/8) = 64 x 64 = **4096 blocks**.
+4. **DCT.** Each 8 x 8 block becomes 64 frequency coefficients. The top-left one is the **DC coefficient** (average brightness); the rest are **AC coefficients** (from low to high frequency). Most of the energy lands in a few low-frequency coefficients.
+5. **Quantization** (the only lossy step). Each coefficient is divided by a number from a **quantization table** and rounded. High-frequency entries have large divisors, so they become 0.
+6. **Zigzag scan.** Read the 8 x 8 block diagonally from the top-left, so the many zeros come out together at the end.
+7. **Entropy coding.** RLE for the runs of zeros, then Huffman coding.
+
+**Quantization example.** Coefficient 83 with divisor 16 -> 83 / 16 = 5.19 -> rounds to **5**. At decoding it comes back as 5 x 16 = **80** (not 83) — the error of 3 is the permanent loss. Coefficient 7 with divisor 40 -> 0.175 -> **0**, and is gone entirely.
+
+**Zigzag example.** After quantization a block may be `[50, 3, 0, 1, 0, 0, 0, 0 ...]` along the zigzag: RLE writes it as a few numbers plus "end of block".
+
+**Quality setting:** a higher JPEG quality uses smaller divisors (less loss, larger file); a lower quality uses larger divisors (more loss, smaller file, visible 8 x 8 **blocking artifacts**).
+
+### JPEG decoding (reverse)
+Entropy decode -> de-quantize (multiply) -> inverse DCT -> assemble blocks -> YCbCr back to RGB. Because quantization cannot be undone, the result is *close* to, but not equal to, the original.
+
+### Image compression standards and formats compared
+| Format | Compression | Colours | Transparency | Animation | Best for |
+|---|---|---|---|---|---|
+| JPEG / JPG | Lossy (DCT) | 24-bit, millions | No | No | Photographs |
+| PNG | Lossless | Up to 24-bit + alpha | Yes | No (basic) | Logos, screenshots, graphics with text |
+| GIF | Lossless (LZW) | 256 colours | 1-bit | Yes | Simple animations, small icons |
+| BMP | None (usually) | Up to 24-bit | No | No | Raw, large files |
+| TIFF | Lossless (or none) | Many | Yes | No | Scanning, printing, archives |
+| WebP | Both | 24-bit + alpha | Yes | Yes | Modern web *(not from GfG)* |
+| JPEG 2000 | Wavelet based | High | Yes | No | Medical, archives *(not from GfG)* |
+
+### JPEG vs PNG vs GIF (exam table)
+| Point | JPEG | PNG | GIF |
+|---|---|---|---|
+| Type | Lossy | Lossless | Lossless |
+| Colours | 16.7 million | 16.7 million | 256 |
+| Size for a photo | Very small | Large | Medium (poor quality) |
+| Repeated editing | Quality drops each save | No drop | No drop |
+| Transparency | No | Yes (alpha) | Yes (1 bit) |
+| Animation | No | No | Yes |
+
+### Lossless vs lossy — when to use
+- **Lossless**: medical images (X-ray), legal documents, text/logo images, anything to be edited again, scientific data.
+- **Lossy**: photographs for the web, social media, video streaming, email attachments, where the eye will not notice the loss.
+
+### Applications
+Web pages and mobile apps (smaller files, faster loading), digital cameras (JPEG output), video streaming, medical image archives (PACS), satellite image transmission, fax, cloud storage.
+
+### Common exam traps & quick MCQ facts
+- JPEG = **Joint Photographic Experts Group**; lossy; uses **DCT** on **8 x 8** blocks.
+- The lossy step in JPEG is **quantization**, not DCT (DCT itself is reversible).
+- Three-step compression: transform -> quantization -> symbol encoding.
+- Lossless examples: Huffman, LZW, RLE; lossy example: JPEG.
+- PNG, GIF, TIFF, BMP are lossless (BMP is usually uncompressed); JPEG is lossy.
+- Huffman: shorter codes for frequent symbols; codes are **prefix codes**.
+- RLE example: (0, 12) means twelve zeros.
+- GIF: only **256 colours**; supports animation.
+- JPEG converts RGB to YCbCr first.
+- Zigzag scan groups the low-frequency coefficients first and zeros last.
+- DC coefficient = average of the block; AC coefficients = the other 63.
+- Compression ratio = original size / compressed size.
+- Every re-save as JPEG lowers quality (generation loss).
+
+### Likely exam questions and how to answer them
+- **"What is image compression? Why needed?"** Definition, then GfG's two numbers (8 million bits; 720 million bits) and a line on storage/bandwidth.
+- **"Lossy vs lossless with examples."** Use the 6-row table plus the "when to use" list.
+- **"Explain the JPEG compression steps."** Write the 7 steps in order with a block diagram (flow chart above); mention which step is lossy.
+- **"Explain Huffman coding with an example."** Frequency table -> merge two smallest repeatedly -> assign 0/1 -> code table -> average length (use the 224-bit example).
+- **"Calculate the compression ratio / saving."** Use CR = original / compressed and the percentage formula; always show units.
+- **"JPEG vs PNG, which is better for a logo?"** PNG: lossless, transparency, sharp edges.
+
+*Source (GfG): what-is-image-compression, jpeg-full-form, fundamental-steps-in-digital-image-processing, image-formats, huffman-coding-greedy-algo-3 — https://www.geeksforgeeks.org/what-is-image-compression/ , https://www.geeksforgeeks.org/dsa/huffman-coding-greedy-algo-3/ (redundancy classification, compression-ratio formulas, chroma sub-sampling, quantization numbers, LZW/PNG/WebP/JPEG 2000 notes are standard facts or own working, not from GfG)*
 
 ## Image Segmentation (Thresholding, Region Growing, Watershed) (0, 0)
 
