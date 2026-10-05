@@ -2220,75 +2220,189 @@ A "what is the output" question with threads or fork: (1) find where the new thr
 
 ## File Systems & Disk Management (4, 7)
 
-A **file system** decides how data is named, stored, organised and retrieved on a storage device.
+A **file system** decides how data is named, stored, organised and retrieved on a storage device. Think of a library: books (files) sit on shelves (disk blocks), and a catalogue (the file system metadata) tells you where each book is.
 
-### The inode
+### Basic ideas
 
-On Unix/Linux file systems, an **inode** is the metadata record for a file: its size, permissions, timestamps and — crucially — **pointers to the actual data blocks** on disk. About 1% of a disk is typically reserved for inodes when a file system is created.
+- **File** = a named collection of related data stored on secondary storage.
+- **Directory (folder)** = a special file that lists other files and their locations.
+- **Block** = the smallest unit the OS reads/writes on disk (for example 4 KB). A file always takes a whole number of blocks.
+- **File attributes**: name, type, location, size, protection (permissions), time/date, owner.
+- **Common file operations**: create, open, read, write, seek (reposition), delete, truncate, close.
+
+### File access methods
+
+| Method | How it works | Example |
+|---|---|---|
+| Sequential access | Read records in order from the start, like a tape | Text file, log file |
+| Direct / Random access | Jump straight to any record using its number/key/index | Database, airline reservation |
+| Indexed access | An index maps a key to the record location, then direct access | Large database files |
+
 ```
-inode  ->  owner, permissions, size, timestamps
-       ->  direct block pointers   (a handful, straight to data)
-       ->  indirect block pointer   (points to a block FULL of more pointers)
-       ->  double/triple indirect    (pointers to blocks of pointers, for
-                                       very large files)
+Direct (Random) access processing:
+  program asks: read record n
+  OS computes:  block = start + (n x record size) / block size
+  disk head jumps straight to that block  -> no need to read records 1..n-1
+  (Sequential access would have to read all earlier records first.)
 ```
+
+### The inode (Unix/Linux)
+
+An **inode** (Index Node) is the metadata record of a file on Unix/Linux file systems (ext2, ext3, ext4). It stores everything about a file **except its name and its content**.
+
+- Stored in the inode: owner (UID/GID), permissions, file type, size, timestamps (modified, accessed, inode-changed), number of hard links, and **pointers to data blocks**.
+- The **file name** lives in the directory entry, which maps *name -> inode number*.
+- Inodes are made when the file system is created. The number of inodes = maximum number of files + directories. About 1% of the disk is usually reserved for inodes.
+- The **superblock** records the file system layout: number of inodes, free inodes, free blocks.
+- The disk is split into: boot block, superblock, inode table, data blocks.
+
+```
+inode  ->  owner, permissions, size, timestamps, link count
+       ->  direct block pointers (typically 10-12, straight to data)
+       ->  single indirect pointer (to a block FULL of data-block addresses)
+       ->  double indirect pointer (to a block of single-indirect blocks)
+       ->  triple indirect pointer (for extremely large files)
+```
+
+Why this design? Small files (most files) need only direct pointers = very fast. Huge files are still possible through indirect levels.
+
+Useful commands: `ls -i` (show inode numbers), `stat file` (show inode details), `df -i` (inode usage). A disk can be "full" even with free space if it runs out of inodes.
+
+### Maximum file size with inode pointers (formula)
+
+```
+Pointers per block        = block size / address size
+Max file size = (D x B) + (P x B) + (P x P x B) + (P x P x P x B)
+  D = number of direct pointers, B = block size,
+  P = pointers per block (only include the levels the system has)
+```
+
+**Worked example 1 (BAUST style):** block = 128 B, address = 8 B, 8 direct + 1 single indirect + 1 double indirect.
+- P = 128 / 8 = 16 pointers per block
+- Direct: 8 x 128 = 1,024 B
+- Single indirect: 16 x 128 = 2,048 B
+- Double indirect: 16 x 16 x 128 = 32,768 B
+- Total = 1,024 + 2,048 + 32,768 = **35,840 B (35 KB)**
+- The "300 GB" disk size is only a distraction; it limits the disk, not this formula (also note 35 KB is far less than 300 GB, so the pointer scheme is the limit).
+
+**Worked example 2:** block 1 KB, address 4 B, 12 direct + 1 single + 1 double + 1 triple.
+- P = 1024/4 = 256
+- 12 KB + 256 KB + 256x256 KB (64 MB) + 256x256x256 KB (16 GB)
+- Total ~ 16 GB + 64 MB + 268 KB.
 
 ### File allocation methods
 
 ```
-Contiguous  : a file occupies a single unbroken RUN of blocks
-              Fast (few disk seeks); but hard to grow a file, and causes
-              external fragmentation over time
-Linked       : each block holds a POINTER to the next block of the same file
-              No external fragmentation; but slow random access (must walk
-              the chain from the start every time)
-Indexed       : a separate INDEX BLOCK lists all the data blocks of a file
-              Supports fast random access; the index block itself is
-              overhead, and very large files need multi-level indexes
-```
-
-### NTFS vs FAT32
-
-```
-FAT32 : older, simple, max FILE size 4 GB, widely compatible across OSes
-NTFS   : modern Windows file system - journaling (crash recovery), file
-         permissions/encryption, no practical 4 GB file-size limit
-```
-
-### Direct vs Random (Indexed) file access
-
-```
-Sequential access  : read records IN ORDER, from the start (like a tape)
-Direct/Random access : jump STRAIGHT to any record, using its key/index --
-                       needed for databases and anything requiring instant
-                       lookup
-```
-
-### Disk I/O utilisation — a worked example
-
-```
-Average 50 I/O requests/second, each takes 10 ms to serve
-
-Utilisation = requests/sec x time per request
-            = 50 x 0.010 s = 0.5 = 50%
+Contiguous : a file occupies a single unbroken RUN of blocks (b, b+1 ... b+n-1)
+             directory stores start block + length
+Linked     : each block holds a POINTER to the next block of the same file
+             directory stores first (and last) block; last pointer = -1 (null)
+Indexed    : a separate INDEX BLOCK lists all data blocks of a file
+             directory stores the address of the index block
 ```
 
 | Point | Contiguous | Linked | Indexed |
 |---|---|---|---|
-| Random access | Fast | Slow | Fast |
-| Fragmentation risk | External | None | Index block overhead |
+| Sequential access | Fast | Good | Good |
+| Random access | Fast | Slow (walk the chain) | Fast |
+| External fragmentation | Yes (also internal) | None | None |
 | Growing a file | Hard | Easy | Easy |
+| Extra overhead | Little | Pointer in every block | Index block per file |
+| Weak point | Needs a big free run | Pointer loss = data loss | Wastes a block for tiny files |
+
+Large files with indexing: **linked scheme** (index blocks chained), **multilevel index** (index of indexes), **combined scheme** (the inode: direct + indirect pointers). The combined scheme is used by ext2/ext3/ext4.
+
+### NTFS vs FAT32 (and exFAT)
+
+| Point | FAT32 | NTFS | exFAT |
+|---|---|---|---|
+| Full form | File Allocation Table 32 | New Technology File System | Extended FAT |
+| Max file size | 4 GB | up to 16 TB (practically very large) | Very large (16 EB) |
+| Journaling | No | Yes (crash recovery) | No |
+| Security (permissions, EFS encryption) | No | Yes | Limited |
+| Compression, quota | No | Yes | No |
+| Compatibility | Very wide (Windows, Mac, Linux, cameras, USB) | Windows (read-only on older Mac) | Wide, modern |
+| Typical use | Small USB drives | Windows system drive | Large USB/SD cards |
+
+- NTFS keeps a **Master File Table (MFT)**; the "My Documents" folder lives on the system drive, normally **C:** (under C:\Users\<name>\Documents).
+
+### Windows drive-letter assignment (MCQ favourite)
+
+Order Windows uses: (1) the **active primary partition of the first disk** gets C:, (2) then the **primary partition of each further disk**, (3) then **logical drives in extended partitions**, disk by disk, (4) then optical/removable drives.
+- Example: two IDE drives, each with a primary + an extended partition. First drive primary = C:, **second drive primary = D:**, first drive logical = E:, second drive logical = F:.
+
+### Disk I/O utilisation (worked example)
+
+```
+Utilisation = (requests per second) x (service time per request)
+Average 50 I/O requests/s, 10 ms (= 0.010 s) each
+Utilisation = 50 x 0.010 = 0.5 = 50%
+```
+Another: 80 requests/s at 5 ms -> 80 x 0.005 = 0.4 = 40%. If the result is more than 100%, the disk is overloaded.
+
+### Common file extensions
+
+| Extension | Meaning |
+|---|---|
+| .bak | Backup copy of another file (also .bk, .old) |
+| .ini | Initialization / configuration settings file |
+| .tmp | Temporary file |
+| .sys | System / driver file |
+| .dll | Dynamic Link Library |
+| .exe, .com | Executable program |
+| .bat | Batch script |
+| .txt, .doc/.docx, .pdf | Text, Word, PDF documents |
+| .jpg, .png, .gif | Images |
+| .mp3, .mp4 | Audio, video |
+| .zip, .rar | Compressed archives |
 
 ```mermaid
 flowchart LR
-    F[File] --> I[Inode - metadata + block pointers]
-    I --> B1[Data Block 1]
-    I --> B2[Data Block 2]
-    I --> B3["Indirect block -> more pointers"]
+    F["File name in directory"] --> I["Inode: metadata + block pointers"]
+    I --> D1["Direct block 1"]
+    I --> D2["Direct block 2"]
+    I --> S["Single indirect block"]
+    S --> D3["Data block"]
+    I --> DD["Double indirect block"]
 ```
-The inode never stores the file's actual content — only the metadata and the map of exactly where that content physically sits on the disk.
+The inode never stores the file's content or its name — only the metadata and the map of where the content sits on disk.
 
-*Source (GfG): Inode in Operating System, File Allocation Methods — https://www.geeksforgeeks.org/operating-systems/inode-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/file-allocation-methods/*
+### Unix file system types (for the "types" question)
+
+- **ext2**: classic Linux, no journal. **ext3**: ext2 + journaling. **ext4**: current default, big files, extents.
+- **XFS, Btrfs, ZFS, JFS, ReiserFS**: other journaling/advanced types.
+- **swap**: space used as virtual memory. **tmpfs / procfs / sysfs**: virtual file systems in memory.
+- **NFS**: network file system. **FAT/NTFS/exFAT** can also be mounted on Linux.
+- Unix file *types* (first letter of `ls -l`): `-` regular, `d` directory, `l` symbolic link, `c` character device, `b` block device, `s` socket, `p` pipe.
+
+### Common exam traps & quick MCQ facts
+
+- NTFS = **New Technology File System**; FAT32 max file size = **4 GB**.
+- Inode stores metadata and pointers, **not the file name** and not the data.
+- About **1%** of disk is reserved for inodes; typical direct pointers = 10-12.
+- Contiguous allocation = fast random access but external fragmentation; linked = no random access; indexed = random access + no external fragmentation.
+- Hard link shares an inode; a soft (symbolic) link has its own inode.
+- Journaling = log changes before commit, for crash recovery (NTFS, ext3/4).
+- Second drive's primary partition gets **D:** (if first drive has C:).
+- `.bak` = backup file; `.ini` = initialization/configuration file.
+- "Which is not true" questions: check whether the statement gives FAT32 journaling, or says inode holds the name — both false.
+- My Documents is on the system drive (usually C:).
+- File system disk full can mean **out of inodes**, not out of space.
+
+### How to answer the previous questions
+
+- **Drive letter of primary partition of second drive**: explain the assignment order; answer D:.
+- **"Which is not a true statement"**: eliminate options using the facts above (FAT32 vs NTFS, inode contents, allocation methods).
+- **Extension of a backup file / INI file**: .bak (or .bk); INI = initialization/configuration settings.
+- **NTFS stands for**: New Technology File System; add 2-3 features (journaling, permissions, encryption, large files).
+- **Unix file system types**: list ext2/ext3/ext4, XFS, Btrfs, JFS, swap, NFS and virtual file systems with one line each; mention file types too.
+- **My Document drive + NTFS**: C: (system drive); define NTFS and its features.
+- **Maximum file size with direct/indirect pointers**: use the formula; P = block size / address size; sum the levels (answer 35,840 B).
+- **Direct/Random access with diagram**: define, show the "jump to record n" diagram, compare with sequential, give database example.
+- **Disk utilisation**: requests/s x service time = 50 x 0.01 = 50%.
+- **Explain inode**: definition, what it stores, direct/indirect pointers diagram, name-in-directory point, `ls -i` and `stat`.
+
+*Source (GfG): Inode in Operating System, File Allocation Methods, Difference Between FAT32 and NTFS — https://www.geeksforgeeks.org/operating-systems/inode-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/file-allocation-methods/, https://www.geeksforgeeks.org/difference-between-fat32-and-ntfs/*
 
 **Previous MCQ questions:**
 - **A system has two IDE hard drives that are each divided into primary and extended partitions, which drive letter is assigned to the primary partition of the second drive?** *[Pubali Bank Limited Hardware Engineer 18.03.2023 compact it 42 (ET: N/A)]*
@@ -2307,71 +2421,176 @@ The inode never stores the file's actual content — only the metadata and the m
 
 ## Process Synchronization (Semaphores & Critical Section) (2, 4)
 
-**Process synchronization** coordinates multiple processes/threads that share data, so they don't interfere with each other and corrupt it.
+**Process synchronization** coordinates multiple processes or threads that share data, so they do not interfere with each other and corrupt it. Real-life analogy: a single-user toilet with a key. Only the person holding the key can enter; others wait outside until the key is returned.
 
-### The critical section problem
+### Why do we need it?
 
-The **critical section** is the part of a program where shared resources (a variable, a file, a data structure) are accessed. If two processes are inside their critical sections for the *same* resource at once, a **race condition** can corrupt the data.
+- Processes run concurrently and may share memory, files or devices.
+- The OS can switch (pre-empt) a process at **any instruction**. So two processes can be half-way through updating the same data.
+- Without control, the result depends on timing. This is called a **race condition**.
+
+### Race condition (with example)
+
 ```
-Requirements for a correct solution:
-   Mutual exclusion  : only ONE process may be in its critical section
-                        at a time
-   Progress           : a process not in its critical section cannot
-                        block others from entering theirs
-   Bounded waiting     : a process must not wait FOREVER to enter
+Shared counter = 5. Two threads each do: counter = counter + 1
+(each "+1" is really: LOAD, ADD, STORE)
+
+Thread A: LOAD 5
+Thread B: LOAD 5        <- reads the same OLD value
+Thread A: ADD -> 6, STORE 6
+Thread B: ADD -> 6, STORE 6   <- overwrites A's work
+Final = 6, but the correct answer is 7. One update is LOST.
 ```
+Other classic cases: two ATMs withdrawing from one account, two clerks booking the same seat, two programs updating one file (**lost update**, **inconsistent data**).
+
+### Structure of a process with a critical section
+
+```
+do {
+    ENTRY SECTION      <- ask permission (lock / wait)
+        CRITICAL SECTION   <- touches shared data
+    EXIT SECTION       <- release (unlock / signal)
+    REMAINDER SECTION  <- everything else
+} while (true);
+```
+
+### The critical section problem: 3 requirements
+
+| Requirement | Meaning |
+|---|---|
+| Mutual exclusion | At most ONE process inside its critical section at a time |
+| Progress | If nobody is inside, a process that wants in must not be postponed forever; processes in the remainder section cannot block others |
+| Bounded waiting | A limit on how many times others may enter before a waiting process gets its turn (no starvation) |
+
+### Solutions to the critical section problem
+
+1. **Software solutions**: Peterson's algorithm (two processes; uses `flag[]` and `turn`).
+2. **Hardware support**: disabling interrupts (single CPU only), atomic instructions `Test-and-Set` and `Compare-and-Swap`.
+3. **OS/Language tools**: mutex lock, semaphore, monitor, condition variable.
+
+```
+Peterson's algorithm for process i (j is the other process):
+   flag[i] = true;        // I want to enter
+   turn = j;              // but you go first if you also want
+   while (flag[j] && turn == j);   // wait
+   ... critical section ...
+   flag[i] = false;       // I am done
+```
+It satisfies mutual exclusion, progress and bounded waiting (for 2 processes).
 
 ### Semaphores
 
-An **integer variable**, accessed only through two **atomic** operations, used to control access to shared resources.
-```
-wait() (also called P or down)  : decrements the semaphore; if it goes
-                                    below 0, the calling process BLOCKS
-signal() (also called V or up)   : increments the semaphore, waking one
-                                    waiting process if any are blocked
-```
-```
-Binary semaphore : only 0 or 1 -- used for MUTUAL EXCLUSION (like a lock)
-Counting semaphore : any integer -- used to manage a POOL of N identical
-                     resources
-```
-
-### Worked example
+A **semaphore** is an **integer variable** accessed only by two **atomic** operations (they cannot be interrupted half-way).
 
 ```
-A counting semaphore starts at 10.
-6 wait() operations, then 4 signal() operations are performed.
-
-Value = 10 - 6 + 4 = 8
+wait(S)   (P, down):   S = S - 1;  if S < 0 -> the process BLOCKS (goes to the waiting queue)
+signal(S) (V, up):     S = S + 1;  if S <= 0 -> wake ONE blocked process
 ```
+(In the simple textbook busy-wait form: `wait: while (S <= 0); S--;` and `signal: S++;`.)
 
-### Race condition — why synchronization matters
+| Type | Values | Use |
+|---|---|---|
+| Binary semaphore | 0 or 1 | Mutual exclusion (lock) |
+| Counting semaphore | 0 to N (any integer) | A pool of N identical resources (printers, buffer slots, DB connections) |
+
+**Two-process example (S starts at 1):**
+1. P1 runs `wait(S)`: S = 0, P1 enters.
+2. P2 runs `wait(S)`: S is 0, so P2 waits.
+3. P1 runs `signal(S)`: S = 1, P2 is woken and enters (S becomes 0).
+
+### Worked examples
+
+**Example 1 (counting semaphore):** initial 10; 6 `wait` and 4 `signal` => 10 - 6 + 4 = **8**.
+
+**Example 2:** semaphore initial 3 (3 printers). 5 processes call wait: values 2, 1, 0, -1, -2. The first 3 enter; 2 block. The negative number's size (2) = number of blocked processes (in the blocking implementation).
+
+**Example 3:** binary semaphore S=1. Three wait() calls, no signal: first succeeds (S=0), other two block.
+
+### Producer-consumer with semaphores (classic)
 
 ```
-Two threads both read a shared counter = 5
-Thread A computes 5+1=6 and writes it back
-Thread B (using the STALE value 5 it read earlier) computes 5+1=6 and
-    writes it back too
-Final value = 6, NOT 7 -- one increment was silently LOST
-```
-This is a **race condition**: the final result depends on the unpredictable *timing* of the two threads, and it is exactly what mutual exclusion (a lock, or a binary semaphore) is used to prevent.
+semaphore mutex = 1;     // protects the buffer
+semaphore empty = N;     // free slots
+semaphore full  = 0;     // filled slots
 
-| Tool | Purpose |
-|---|---|
-| Critical section | The code that must not run in two places at once |
-| Mutex/binary semaphore | Enforces mutual exclusion — a simple lock |
-| Counting semaphore | Manages access to a pool of N resources |
+Producer:  wait(empty); wait(mutex); add item;    signal(mutex); signal(full);
+Consumer:  wait(full);  wait(mutex); remove item; signal(mutex); signal(empty);
+```
+Order matters: doing `wait(mutex)` before `wait(empty)` can cause **deadlock**.
+
+### Mutex vs semaphore
+
+| Point | Mutex | Semaphore |
+|---|---|---|
+| Type | Locking mechanism | Signalling mechanism |
+| Value | Locked / unlocked | Integer (binary or counting) |
+| Ownership | Only the owner can unlock | Any process can signal |
+| Number of holders | One | Up to N (counting) |
+| Typical use | Protect critical section | Pool of resources, ordering/signalling between processes |
+
+Other tools: **spinlock** (busy-wait, good for very short waits on multi-core), **monitor** (language-level, one process active inside at a time, with condition variables), **condition variable** (wait/signal inside a monitor).
+
+### Fixing the "two applications updating one file" problem
+
+```
+Problem type : lost update / race condition / inconsistent data
+               (a data CONSISTENCY / isolation problem)
+Fix          : make the read-modify-write one ATOMIC critical section
+  - exclusive file lock (flock / fcntl / LockFileEx) = advisory or mandatory lock
+  - mutex or binary semaphore (named/system-wide if two processes)
+  - or write to a database with transactions (ACID) and locking
+Best choice  : an exclusive (write) lock held for the whole read-modify-write,
+               released in a finally block; readers can share a read lock.
+```
+Justify: it guarantees mutual exclusion, is simple, and works across independent processes; keep the locked region as small as possible to avoid slowing others.
+
+### Improving semaphore performance
+
+- Use a **blocking (sleep/wakeup) implementation** instead of busy waiting, so no CPU is wasted.
+- Keep the **critical section very short**; do slow work (I/O) outside it.
+- **Fine-grained locking**: many small semaphores instead of one global one.
+- Use **counting semaphores** or **reader-writer locks** to allow concurrency where safe.
+- Use **priority inheritance** to avoid priority inversion.
+- Use spinlocks for tiny waits on multi-core; use lock-free atomics where possible.
+- Always take multiple semaphores in the **same order** to avoid deadlock.
+
+### Problems with semaphores
+
+- **Deadlock** (circular wait), **starvation** (a process waits forever), **priority inversion** (low-priority holder blocks a high-priority task), **busy waiting** in simple versions, and **programmer errors** (forgetting `signal`, wrong order).
 
 ```mermaid
 flowchart LR
-    T1[Thread 1] -->|wait| S{Semaphore}
-    T2[Thread 2] -->|wait| S
-    S -->|only one admitted| CS[Critical Section]
-    CS -->|signal| S
+    T1["Thread 1"] -->|"wait"| S{"Semaphore"}
+    T2["Thread 2"] -->|"wait"| S
+    S -->|"only one admitted"| CS["Critical Section"]
+    CS -->|"signal"| S
 ```
-The semaphore acts as a gatekeeper: whichever thread's `wait()` succeeds gets into the critical section, and every other thread is held back until that one calls `signal()`.
+Whichever thread's `wait()` succeeds enters; the other waits until `signal()`.
 
-*Source (GfG): Semaphores in Process Synchronization, Critical Section in Synchronization — https://www.geeksforgeeks.org/operating-systems/semaphores-in-process-synchronization/, https://www.geeksforgeeks.org/operating-systems/critical-section-in-synchronization/*
+### Common exam traps & quick MCQ facts
+
+- A **critical section** is the program segment that accesses **shared resources** and must not be executed by more than one process at a time.
+- Three requirements: **mutual exclusion, progress, bounded waiting**.
+- `wait` = P = down = decrement; `signal` = V = up = increment (P and V are Dutch words, from Dijkstra).
+- Semaphore operations are **atomic**.
+- Binary semaphore values: 0 and 1; counting semaphore: unrestricted integer.
+- Counting semaphore start 10, 6 waits, 4 signals = **8**.
+- Mutex has **ownership**; semaphore does not.
+- Peterson's algorithm works for **two** processes.
+- Race condition = result depends on the order/timing of execution.
+- Semaphores were invented by **Edsger Dijkstra** (1965).
+- Disabling interrupts works only on a single-processor system.
+
+### How to answer the previous questions
+
+- **Counting semaphore 10, 6 waits, 4 signals**: 10 - 6 + 4 = 8.
+- **A critical section is...**: the code segment where shared data is accessed; only one process at a time.
+- **BUET two applications updating same file**: name the problem (race condition, lost update, inconsistent data); solution = exclusive lock / mutex / binary semaphore / transactions; explain mechanism and justify.
+- **What is a semaphore? Improve performance**: definition, wait/signal, types, then the "Improving semaphore performance" list.
+- **Race condition (Bangla)**: define, give the counter or bank example above, mention prevention.
+- **Critical section problem and its solution**: define, show the entry/critical/exit/remainder structure, the 3 requirements, then Peterson/semaphore/mutex solutions.
+
+*Source (GfG): Semaphores in Process Synchronization, Critical Section in Synchronization, Mutex vs Semaphore — https://www.geeksforgeeks.org/operating-systems/semaphores-in-process-synchronization/, https://www.geeksforgeeks.org/operating-systems/critical-section-in-synchronization/, https://www.geeksforgeeks.org/operating-systems/mutex-vs-semaphore/*
 
 **Previous MCQ questions:**
 - **A counting semaphore was initialized to 10. Then 6 wait operations and 4 signal operations were completed on this semaphore. The resulting value of the semaphore is___** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*
@@ -2385,61 +2604,128 @@ The semaphore acts as a gatekeeper: whichever thread's `wait()` succeeds gets in
 
 ## Windows & System Administration (0, 5)
 
-Alongside Linux, this bank also tests practical Windows-specific system administration knowledge.
+Alongside Linux, this exam bank also tests practical Windows system administration: booting, domain/workgroup, Active Directory, command-line tools and Windows versions.
 
-### The Windows booting process
+### Booting basics
 
-```
-1. Power-On Self-Test (POST) : firmware checks CPU, RAM, storage are OK
-2. Boot device selection       : firmware picks which drive to boot from
-3. Bootloader loads              : reads the Windows boot manager
-4. Kernel initialisation          : the Windows kernel loads into memory
-5. System services start           : drivers and background services launch
-6. Login screen / desktop           : the user can now log in
-```
+**Booting** = the start-up process that loads the operating system from secondary storage (HDD/SSD) into RAM when the computer is powered on. The OS must be in main memory to manage hardware and software.
 
-### Domain vs Workgroup
-
-```
-Workgroup : a small, PEER-TO-PEER group of computers, each managing its
-            OWN local user accounts -- simple, but does not scale
-Domain     : a CENTRALISED network managed by a server (a Domain
-            Controller running Active Directory) -- one place to manage
-            every user account, password policy and permission for the
-            whole organisation
-```
-
-### Active Directory
-
-A Windows service that centrally stores and manages information about users, computers and resources on a network, letting an administrator manage logins, permissions and policies from one place, instead of configuring every machine by hand. It is recommended once an organisation has enough users/computers that per-machine account management becomes impractical (commonly cited around tens of users across multiple departments).
-
-### Useful Windows command-line tools
-
-```
-ipconfig      : show this machine's IP address, subnet mask, gateway
-                (the Windows equivalent of Linux's ifconfig/ip addr)
-ping <host>    : test connectivity to another machine
-tracert <host>  : show the path packets take to reach a destination
-```
-
-| Point | Workgroup | Domain |
+| Type | Meaning | Example |
 |---|---|---|
-| Management | Per-machine, local | Centralised (Active Directory) |
-| Scale | Small (a handful of PCs) | Large organisations |
-| User accounts | Separate on each machine | One shared account works everywhere |
-| Administration effort | Higher, as it grows | Lower, once set up |
+| Cold (hard) boot | Start from a fully powered-off state; full POST | Press the power button |
+| Warm (soft) boot | Restart without cutting power; skips some hardware checks | Start > Restart, Ctrl+Alt+Del |
+
+- **POST (Power-On Self-Test)**: firmware checks CPU, RAM, keyboard, display, storage. Errors show as messages or **beeps**.
+- **BIOS / UEFI**: firmware in ROM/flash that runs POST and finds the boot device by the **boot order**. UEFI is the modern replacement of BIOS (supports GPT disks, Secure Boot, large disks).
+- **Bootstrap loader**: small program in ROM that locates and loads the OS kernel.
+- **MBR (Master Boot Record)**: first sector of the disk; holds the **partition table** and **boot code**. (UEFI/GPT systems use an EFI System Partition instead.)
+
+### The Windows booting process (step by step)
+
+```
+1. Power on        -> CPU starts running firmware (BIOS/UEFI)
+2. POST            -> firmware tests CPU, RAM, storage, keyboard, display
+3. Boot device      -> firmware picks the drive using the boot order
+4. Boot sector/MBR  -> MBR code (or UEFI boot loader) finds the active partition
+5. Boot manager     -> Windows Boot Manager (bootmgr) reads the Boot Configuration Data (BCD);
+                       shows a menu if several OSs exist (dual boot)
+6. OS loader        -> winload.exe loads the Windows kernel (ntoskrnl.exe), HAL and boot drivers
+7. Kernel init      -> kernel starts, loads the registry (SYSTEM hive), drivers and services
+8. Session manager  -> smss.exe starts; winlogon.exe shows the login screen
+9. Login            -> user logs in, explorer.exe starts the desktop
+```
+(Steps 5-9 file names are standard Windows facts, not from GfG.)
 
 ```mermaid
 flowchart TD
-    DC[Domain Controller - Active Directory] --> U1[User account]
-    DC --> U2[Permissions & policy]
-    U1 --> PC1[PC 1]
-    U1 --> PC2[PC 2]
-    U1 --> PC3[PC 3]
+    A["Power on"] --> B["POST by BIOS or UEFI"]
+    B --> C["Select boot device"]
+    C --> D["Read MBR or EFI boot loader"]
+    D --> E["Windows Boot Manager"]
+    E --> F["Kernel loaded into RAM"]
+    F --> G["Drivers and services start"]
+    G --> H["Login screen and desktop"]
 ```
-One central account, managed once on the Domain Controller, controls what that same user can do on every machine in the domain.
 
-*Source (GfG): What Happens When We Turn on Computer?, Booting and Dual Booting of Operating System — https://www.geeksforgeeks.org/operating-systems/what-happens-when-we-turn-on-computer/, https://www.geeksforgeeks.org/operating-systems/booting-and-dual-booting-of-operating-system/*
+### Dual booting
+
+Two or more operating systems on one computer, each normally in its own **partition**. A **boot manager/boot loader** (Windows Boot Manager, GRUB for Linux) shows a menu at start-up so the user picks one. Resources (disk space) are divided between the OSs; only one runs at a time.
+
+### Domain vs Workgroup
+
+| Point | Workgroup | Domain |
+|---|---|---|
+| Model | Peer-to-peer | Client/server |
+| Administration | Distributed - each PC managed separately | Centralised on a Domain Controller |
+| User accounts | Local on every PC | One account works on any PC of the domain |
+| Security | Weak, each PC sets its own | Strong, central policies |
+| Scale | Small LAN (home, small shop, school lab), usually up to ~20 PCs | Large business and public networks |
+| Cost/setup | Cheap, easy | Needs a server and an administrator |
+| Same subnet | Usually required | Not required |
+
+### Active Directory (AD)
+
+- **Definition**: a directory service by Microsoft that **centrally stores information about users, computers, groups, printers and other resources** on a Windows network, and lets an administrator manage logins, permissions and policies from one place.
+- **Domain Controller (DC)**: the server running AD DS; it **authenticates** (who are you?) and **authorises** (what may you do?) users.
+- **Main parts**: domain, organisational unit (OU), user/group/computer objects, **Group Policy**, forest/tree, DNS integration.
+- **Services**: Single sign-on, centralised password policy, software deployment, file/print access rights, auditing.
+
+**Do three departments with 50-70 employees need AD? Yes.** About 150-210 computers is far too many to manage as a workgroup. With AD:
+- one username/password works on every PC;
+- the administrator creates one **OU per department** and applies **Group Policy** (password rules, USB block, wallpaper, software);
+- permissions are given to **groups** (e.g. Accounts can open the finance share, others cannot);
+- a new employee or a leaver is handled once, centrally; audits and backups are easier;
+- if one DC fails, a second DC can take over (replication).
+
+### Useful Windows command-line tools
+
+| Command | Use |
+|---|---|
+| `ipconfig` | Show IP address, subnet mask, default gateway of this PC |
+| `ipconfig /all` | Full details: MAC address, DNS, DHCP |
+| `ipconfig /release` and `/renew` | Drop and renew the DHCP address |
+| `ipconfig /flushdns` | Clear the DNS cache |
+| `ping <host>` | Test connectivity |
+| `tracert <host>` | Show the path (hops) to a destination (Linux: `traceroute`) |
+| `nslookup <name>` | DNS lookup |
+| `netstat -an` | Open connections and ports |
+| `hostname`, `systeminfo` | Computer name; OS and hardware info |
+| `tasklist`, `taskkill` | List / kill processes |
+| `chkdsk`, `sfc /scannow` | Check disk; repair system files |
+| `gpupdate /force` | Refresh Group Policy |
+
+**How to check the IP address in Windows:** open Start, type `cmd`, press Enter, type `ipconfig`, read the **IPv4 Address** line.
+
+### Other administration facts
+
+- **Task Manager** (Ctrl+Shift+Esc): processes, performance, startup apps.
+- **Registry** (`regedit`): database of OS and application settings. **Services** (`services.msc`), **Device Manager** (`devmgmt.msc`), **Disk Management** (`diskmgmt.msc`), **Event Viewer** (`eventvwr`), **Control Panel**.
+- **Safe Mode**: loads only minimum drivers, used for troubleshooting (press F8 on older versions; via Recovery options on newer).
+- **User account types**: Administrator, Standard user, Guest.
+- **Windows versions**: 95, 98, ME, 2000, XP, Vista, 7, 8, 8.1, 10 (2015), **11 (2021)**. As of 2026 the current mainstream desktop version is Windows 11 (verify); Windows 10 reached end of support in October 2025 (verify).
+
+### Common exam traps & quick MCQ facts
+
+- POST comes **first**; it is done by BIOS/UEFI, not by the OS.
+- MBR is the **first sector** of the hard disk; it has the partition table and boot code.
+- Cold boot = from power off; warm boot = restart.
+- `ipconfig` is Windows; `ifconfig`/`ip addr` is Linux. `tracert` is Windows; `traceroute` is Linux.
+- Domain = centralised, client/server; Workgroup = decentralised, peer-to-peer.
+- Domain controller runs **Active Directory**.
+- Workgroup suits up to about 20 PCs; domain suits large organisations.
+- Dual boot uses a boot manager menu (GRUB or Windows Boot Manager).
+- Windows 11 was released in **2021**.
+- Active Directory protocol for directory queries: **LDAP**; authentication protocol: **Kerberos** (not from GfG).
+
+### How to answer the previous questions
+
+- **Check the IP address in Windows CMD**: open cmd, run `ipconfig` (or `ipconfig /all`); read IPv4 address.
+- **What is Active Directory? Do we need it for 3 departments x 50-70 users?**: define AD and DC, say yes, and list the benefits (central login, OU per department, Group Policy, group permissions, easier admin) as shown above.
+- **Describe the Windows booting process**: give the numbered steps POST > boot device > MBR > boot manager > kernel > services > login, with the diagram.
+- **Which Windows version is current?**: Windows 11 (as of 2026, verify); older exam papers may expect Windows 10 or earlier — answer according to the paper's year.
+- **Domain vs workgroup**: use the comparison table (client/server vs peer-to-peer; central vs local accounts; large vs small).
+
+*Source (GfG): What Happens When We Turn on Computer?, Booting and Dual Booting of Operating System, Difference Between Domain and Workgroup — https://www.geeksforgeeks.org/operating-systems/what-happens-when-we-turn-on-computer/, https://www.geeksforgeeks.org/operating-systems/booting-and-dual-booting-of-operating-system/, https://www.geeksforgeeks.org/computer-networks/difference-between-domain-and-workgroup/*
 
 **Previous Written questions:**
 - **How to check the IP address in the Windows Command Prompt?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
@@ -2450,299 +2736,719 @@ One central account, managed once on the Domain Controller, controls what that s
 
 ## Disk Scheduling Algorithms (0, 0)
 
-Since this bank already tests file systems and disk I/O utilization calculations, disk scheduling — how the OS orders competing requests to a mechanical hard disk's read/write head — is a natural, closely related next topic.
+Since this bank already tests file systems and disk I/O utilisation calculations, disk scheduling — how the OS orders competing requests to a mechanical hard disk's read/write head — is a natural, closely related topic. It is also called **I/O scheduling**.
 
 ### Why disk scheduling matters
 
-Moving the disk head (**seek time**) is by far the slowest part of a disk access, so the OS tries to order pending requests to **minimise total head movement**.
+A hard disk has platters divided into **tracks (cylinders)** and **sectors**. The arm must move to the right track before data can be read. The OS usually has many pending requests, and the **order** in which it serves them decides the total head movement.
 
-### The main algorithms
+**Disk access time = Seek time + Rotational latency + Transfer time**
 
-```
-FCFS  : services requests in the order they ARRIVE. Simple and fair, but
-        can cause a lot of unnecessary back-and-forth head movement.
+| Part | Meaning |
+|---|---|
+| Seek time | Time to move the arm to the target track (the slowest part) |
+| Rotational latency | Time for the wanted sector to rotate under the head (average = half a rotation) |
+| Transfer time | Time to actually read/write the data |
 
-SSTF (Shortest Seek Time First)
-      : always services whichever request is CLOSEST to the head's current
-        position. Lower average seek time than FCFS, but a request far
-        from the busy area can be STARVED indefinitely.
+**Goals**: minimise seek time, maximise throughput, keep response time low, be fair (no starvation).
 
-SCAN (the "elevator" algorithm)
-      : the head sweeps in ONE direction, servicing every request along
-        the way, all the way to the end of the disk, then REVERSES and
-        sweeps back. Behaves like a lift, never skipping a floor with a
-        waiting request.
+Note: SSDs have no moving head, so these algorithms matter mainly for mechanical HDDs.
 
-C-SCAN (Circular SCAN)
-      : like SCAN, but after reaching one end it jumps straight BACK to
-        the start without servicing on the return trip, then sweeps
-        forward again -- gives a more UNIFORM wait time across all
-        requests than plain SCAN.
-
-LOOK / C-LOOK
-      : like SCAN/C-SCAN, but the head only goes as far as the LAST
-        request in each direction, instead of always travelling all the
-        way to the physical end of the disk.
-```
-
-### Worked example (SSTF)
+### The algorithms
 
 ```
-Head starts at track 50. Pending requests: 82, 170, 43, 140, 24, 16, 190
+FCFS  : serve requests in ARRIVAL order. Simple, fair, no starvation, but lots of
+        useless back-and-forth movement.
+SSTF  : Shortest Seek Time First - serve the request NEAREST the current head position.
+        Low average seek; but far-away requests may STARVE and variance is high.
+SCAN  : "elevator". Head moves in one direction serving requests, goes to the END of
+        the disk, then reverses and serves on the way back.
+C-SCAN: Circular SCAN. Serve in one direction only; at the end, JUMP back to the other
+        end (no service on the return) and continue. More uniform waiting time.
+LOOK  : like SCAN but go only as far as the LAST request in that direction, then reverse.
+C-LOOK: like C-SCAN but go only to the last request, then jump to the first request
+        at the other end.
+```
+Others: **LIFO** (newest first, good locality, can starve old requests), **RSS** (random), **N-Step SCAN** (queue split into groups of N, no starvation), **F-SCAN** (two queues: serve one while the other fills).
 
-SSTF always jumps to the CLOSEST remaining request:
-50 -> 43 -> 24 -> 16 -> 82 -> 140 -> 170 -> 190
-(each hop picks whichever remaining number is nearest to the current one)
+### Worked example (same data for all algorithms)
+
+Head starts at **50**, disk tracks 0-199, requests in arrival order: **82, 170, 43, 140, 24, 16, 190**. Head moving toward higher numbers for the directional ones.
+
+**FCFS** (with the request list 82,170,43,140,24,16,190):
+```
+50->82 = 32
+82->170 = 88
+170->43 = 127
+43->140 = 97
+140->24 = 116
+24->16 = 8
+16->190 = 174
+Total = 642 tracks
 ```
 
-| Algorithm | Starvation risk | Head movement pattern |
+**SSTF**: order 50 -> 43 -> 24 -> 16 -> 82 -> 140 -> 170 -> 190
+```
+7 + 19 + 8 + 66 + 58 + 30 + 20 = 208 tracks
+```
+
+**SCAN** (towards higher): 50 -> 82 -> 140 -> 170 -> 190 -> 199 (end) -> back 43 -> 24 -> 16
+```
+(199 - 50) + (199 - 16) = 149 + 183 = 332 tracks
+```
+
+**C-SCAN** (towards higher): go up to 199, jump to 0, then up to 43
+```
+(199 - 50) + (199 - 0) + (43 - 0) = 149 + 199 + 43 = 391 tracks
+(The jump is counted here, as GfG does; some books do not count the return jump.)
+```
+
+**LOOK**: 50 up to 190, then back down to 16
+```
+(190 - 50) + (190 - 16) = 140 + 174 = 314 tracks
+```
+
+**C-LOOK**: 50 up to 190, jump to 16, then up to 43
+```
+(190 - 50) + (190 - 16) + (43 - 16) = 140 + 174 + 27 = 341 tracks
+```
+
+| Algorithm | Total movement | Starvation? |
 |---|---|---|
-| FCFS | No | Can be very erratic |
-| SSTF | Yes | Always nearest first |
-| SCAN | No | One direction, then reverse |
-| C-SCAN | No | One direction always, jump back |
+| FCFS | 642 | No |
+| SSTF | 208 (best here) | Yes |
+| SCAN | 332 | No |
+| C-SCAN | 391 | No |
+| LOOK | 314 | No |
+| C-LOOK | 341 | No |
+
+**Second small example:** head at 53, requests 98, 183, 37, 122, 14, 124, 65, 67 (disk 0-199).
+- FCFS: 45+85+146+85+108+110+59+2 = **640**.
+- SSTF order 65, 67, 37, 14, 98, 122, 124, 183 = 12+2+30+23+84+24+2+59 = **236**.
+
+### How to compute (steps)
+
+1. Write the head position and the request list.
+2. Decide the order of service (arrival, nearest, or sweep).
+3. Sum the absolute differences of consecutive positions (include the end track 0 or max for SCAN/C-SCAN; stop at the last request for LOOK/C-LOOK).
+4. Average seek = total / number of requests (if asked).
+
+### Advantages and disadvantages
+
+| Algorithm | Advantage | Disadvantage |
+|---|---|---|
+| FCFS | Fair, simple | Long seeks, poor performance |
+| SSTF | Low average seek | Starvation, high variance |
+| SCAN | High throughput, no starvation | Goes to disk end needlessly; middle tracks served more often |
+| C-SCAN | Uniform wait time | Extra jump, wasted time at light load |
+| LOOK / C-LOOK | No useless trip to the end | Slightly more complex; new requests may wait |
 
 ```mermaid
 flowchart LR
-    H[Disk head] -->|SCAN sweeps one way| E1[End of disk]
-    E1 -->|reverses| E2[Back across all tracks]
+    H["Head at 50"] -->|"SCAN goes up"| E1["Highest request or end of disk"]
+    E1 -->|"reverses"| E2["Serves remaining requests going down"]
 ```
-SCAN's elevator-like sweep is what keeps any one request from waiting an unbounded amount of time, unlike SSTF's purely "nearest first" greedy approach.
+
+### Common exam traps & quick MCQ facts
+
+- Seek time is the **dominant** part of disk access time.
+- **SSTF** can cause starvation; **FCFS** cannot.
+- **SCAN = elevator algorithm**.
+- C-SCAN gives a more **uniform** waiting time than SCAN.
+- LOOK and C-LOOK do **not** travel to the physical end of the disk.
+- Average rotational latency = **half** of one rotation time.
+- Rotation time for 7200 rpm = 60/7200 s = 8.33 ms; average latency = 4.17 ms.
+- Disk scheduling is useful only when **several requests are pending** (with one request all algorithms are equal).
+- Choose SSTF or LOOK for general use; SCAN/C-SCAN for heavy load.
+- FCFS is the baseline against which others are compared.
+
+### How exam questions on this topic look
+
+- **"Find total head movement using FCFS/SSTF/SCAN..."**: follow the computation steps and show a track-by-track sum.
+- **"Which algorithm can cause starvation?"**: SSTF (and LIFO).
+- **"Which is called the elevator algorithm?"**: SCAN.
+- **"Difference between SCAN and C-SCAN / SCAN and LOOK"**: use the descriptions above.
+- **"Define seek time, rotational latency, transfer time"**: use the table at the top.
 
 *Source (GfG): Disk Scheduling Algorithms — https://www.geeksforgeeks.org/operating-systems/disk-scheduling-algorithms/*
 
 ## I/O Systems & Device Management (Buffering & Spooling) (0, 0)
 
-This bank's Process Management topic already touches on I/O-bound processes moving to the Waiting state; how the OS actually manages I/O devices efficiently is a natural, plausible next question.
+This bank's Process Management topic already touches on I/O-bound processes moving to the Waiting state. How the OS actually manages I/O devices efficiently is a natural, plausible next question.
+
+### I/O hardware basics
+
+- **I/O devices** are of three kinds: **block devices** (disk, USB drive - fixed-size blocks, random access), **character devices** (keyboard, mouse, serial port - stream of bytes), and **network devices**.
+- A device connects to the computer through a **port/bus**; a **device controller** (hardware on the device) and a **device driver** (software in the OS) make it work.
+- The CPU talks to a controller through its **registers** (status, command, data-in, data-out). Two ways to address them: **port-mapped I/O** (special I/O instructions and a separate address space) and **memory-mapped I/O** (registers appear as normal memory addresses).
+
+### Three ways to do I/O
+
+| Technique | How it works | CPU involvement |
+|---|---|---|
+| Programmed I/O (polling / busy waiting) | CPU keeps checking the device status bit in a loop | Very high - wastes CPU |
+| Interrupt-driven I/O | CPU starts the I/O and runs other work; the device raises an **interrupt** when ready | Medium - one interrupt per byte/word |
+| DMA (Direct Memory Access) | A **DMA controller** moves a whole block between device and memory; CPU is interrupted only once at the end | Lowest - best for big transfers |
+
+```
+DMA steps:
+ 1. CPU programs the DMA controller: device, memory address, byte count, direction
+ 2. DMA controller takes the bus ("cycle stealing") and moves data straight to/from RAM
+ 3. Controller decrements the count until it reaches 0
+ 4. DMA raises ONE interrupt: "transfer complete"
+```
 
 ### Buffering
 
-A **buffer** is a temporary memory area used to hold data while it moves between a device and a program, smoothing out the speed mismatch between a fast CPU and a slow device (disk, network, printer).
+A **buffer** is a temporary memory area holding data while it moves between a device and a program (or between two devices). It exists because of **speed mismatch** (fast CPU vs slow device), **different transfer sizes**, and to support **copy semantics**.
+
 ```
-Single buffering  : one buffer -- the CPU must wait while it fills/empties
-Double buffering    : TWO buffers -- one is being filled while the other
-                      is being processed, so the CPU rarely has to wait
+No buffering     : the process waits for every device operation
+Single buffering : one buffer - while the CPU processes it, the device cannot fill it
+Double buffering : TWO buffers - device fills one while the CPU works on the other,
+                   so the CPU rarely waits
+Circular buffer  : many buffers in a ring (producer-consumer, e.g. keyboard, network)
+```
+Time example: if reading a block takes T = 5 units and processing takes C = 3, single buffering needs about max(T, C)+... per block approx T + C = 8; double buffering overlaps them, about max(T, C) = 5 per block.
+
+### Caching
+
+A **cache** keeps a **copy** of data in faster memory (e.g. disk blocks in RAM - the **buffer/page cache**). A buffer may hold the only copy; a cache holds a copy of data that also exists elsewhere.
+
+### Spooling (Simultaneous Peripheral Operation On-Line)
+
+Spooling stores the data in a **spool area on disk** until the device is ready. It is used for devices that can serve only **one job at a time**, such as a printer.
+
+```
+Program 1 ┐
+Program 2 ├-> write to SPOOL (disk queue, FIFO) -> printer takes one job at a time
+Program 3 ┘
 ```
 
-### Spooling (Simultaneous Peripheral Operations On-Line)
+**Why needed**: avoids CPU idle time; handles speed mismatch; stops the output of different users from mixing; overlaps CPU work with I/O of **other** jobs.
 
-Used for devices that can only serve **one job at a time** (like a printer). Each job's output is written to a disk queue first, and the device works through that queue on its own — so a program does not have to wait for the slow device directly.
-```
-Program -> writes to a SPOOL (disk queue) -> printer reads from the spool,
-one job at a time, in the background
-```
+**Advantages**: CPU and I/O run in parallel; applications run at CPU speed; orderly FIFO handling; supports remote/multi-user jobs.
+**Disadvantages**: needs a lot of disk space; more disk traffic; when the spool is full, new jobs must wait.
 
 | Point | Buffering | Spooling |
 |---|---|---|
-| Purpose | Smooths a SPEED mismatch between producer/consumer | Manages a device only ONE job can use at a time |
-| Storage | Usually in memory | On disk |
-| Example | Reading a file while the next chunk loads | A print queue |
-
-### Device management
-
-```
-Device driver  : the software translating generic OS calls into the
-                 specific commands a particular piece of hardware understands
-DMA (Direct Memory Access) : lets a device transfer data straight to/from
-                 memory WITHOUT the CPU copying every byte itself, freeing
-                 the CPU for other work during large transfers
-```
+| Overlaps | I/O of a job with the **same** job's execution | I/O of one job with execution of **other** jobs |
+| Storage | Main memory (small) | Disk (large) |
+| Purpose | Smooth the speed mismatch | Serialise access to a one-job-at-a-time device |
+| Efficiency | Less | More |
+| Example | Streaming video buffer, keyboard buffer | Print queue |
 
 ```mermaid
 flowchart LR
-    P1[Print job 1] --> Sp[Spool - disk queue]
-    P2[Print job 2] --> Sp
-    P3[Print job 3] --> Sp
-    Sp -->|one at a time| Pr[Printer]
+    P1["Print job 1"] --> Sp["Spool - disk queue"]
+    P2["Print job 2"] --> Sp
+    P3["Print job 3"] --> Sp
+    Sp -->|"one at a time"| Pr["Printer"]
 ```
-Every program finishes "printing" instantly as far as it's concerned — the actual slow work of feeding the printer happens later, out of the program's way.
+Each program finishes "printing" instantly; the slow work happens later in the background.
 
-*Source (GfG): Spooling in Operating System, I/O buffering and its Various Techniques — https://www.geeksforgeeks.org/operating-systems/spooling-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/i-o-buffering-and-its-various-techniques/*
+### Device drivers and the layered I/O software
+
+```
+User-level I/O library / application
+System call interface (read, write, ioctl)
+Device-independent OS software  (naming, buffering, protection, scheduling, error handling)
+Device drivers                  (hardware-specific commands)
+Interrupt handlers              (handle completion of I/O)
+Hardware (controller + device)
+```
+A **device driver** translates generic OS calls into commands the particular hardware understands. The **kernel I/O subsystem** provides scheduling, buffering, caching, spooling, device reservation and error handling.
+
+### Interrupt basics for I/O
+
+When a device finishes, it sends an **interrupt**; the CPU saves its state, runs the **interrupt service routine (ISR)** from the interrupt vector, then resumes the interrupted program.
+
+### Common exam traps & quick MCQ facts
+
+- **SPOOL = Simultaneous Peripheral Operation On-Line.**
+- Spooling uses **disk**; buffering uses **main memory**.
+- DMA frees the CPU: only **one interrupt per block**, not per byte.
+- Double buffering overlaps filling and processing.
+- Polling = busy waiting; interrupt-driven = device notifies the CPU.
+- Keyboard = character device; disk = block device.
+- A printer queue is the standard example of spooling.
+- **Cycle stealing** = DMA takes bus cycles from the CPU.
+- A **device driver** is hardware-specific; the OS is device-independent above it.
+- A cache holds a **copy**; a buffer may hold the only copy of data.
+
+### How exam questions on this topic look
+
+- **"What is spooling? Why needed?"**: definition (full form), reasons, example with printer, advantages/disadvantages.
+- **"Buffering vs spooling"**: use the comparison table.
+- **"What is DMA?"**: definition, 4 steps, why it saves CPU time.
+- **"Types of buffering"**: single, double, circular.
+- **"Device driver?"**: translates OS calls into hardware commands.
+
+*Source (GfG): Spooling in Operating System, I/O Hardware in Operating System, Kernel I/O Subsystem — https://www.geeksforgeeks.org/operating-systems/spooling-in-operating-system/, https://www.geeksforgeeks.org/operating-systems/i-o-hardware-in-operating-system/, https://www.geeksforgeeks.org/kernel-i-o-subsystem-in-operating-system/*
 
 ## Real-Time Operating Systems (RTOS) (0, 0)
 
-Since this bank's OS Concepts topic already briefly names real-time systems as a type of OS, a dedicated deeper question on RTOS is a plausible, commonly asked next step.
+Since this bank's OS Concepts topic already names real-time systems as a type of OS, a dedicated, deeper question on RTOS is a plausible and commonly asked next step.
 
-### What makes an RTOS different
+### What is an RTOS?
 
-A **Real-Time Operating System** must respond to events within a **guaranteed, predictable deadline** — being fast on average is not enough; being **late even once** can be a failure.
+A **Real-Time Operating System (RTOS)** accepts and processes a large number of events, mostly external to the computer, **within certain deadlines**. Being fast on average is not enough: the **result must be correct AND on time**. Being late even once can be a failure.
 
-### Hard vs Soft real-time
+Analogy: a car airbag. A perfectly computed "inflate now" that arrives 1 second late is useless.
 
-```
-Hard real-time  : missing a deadline is a total system FAILURE
-                  (airbag deployment, flight control, pacemakers)
-Soft real-time   : missing a deadline degrades quality but the system
-                  keeps working (video streaming, online gaming)
-```
+### Key characteristics
 
-### Key design requirements
+- **Deterministic**: response time is predictable and bounded (worst case is known).
+- **Deadline-driven**: every task has a time limit.
+- **Priority-based preemptive scheduling**: a higher-priority task can interrupt a lower one immediately.
+- **Small, fast kernel**: very short context switch and interrupt latency (a few microseconds).
+- **Multitasking** with inter-task communication (queues, semaphores, mutexes, event flags).
+- Usually **embedded** (runs inside a device), small memory footprint, little or no virtual memory.
 
-```
-Preemptive, priority-based scheduling  : a higher-priority task can always
-     interrupt a lower-priority one immediately
-Minimal, predictable overhead           : context switches and interrupt
-     handling must take a bounded, KNOWN amount of time
-Deterministic behaviour                  : the same input must always take
-     the same (bounded) time -- unlike a general-purpose OS, which is
-     optimised for average throughput, not worst-case timing
-```
+### Types of RTOS
 
-| Point | General-purpose OS (Windows/Linux desktop) | RTOS |
+| Type | Deadline miss means | Examples |
 |---|---|---|
-| Goal | Good average throughput | Guaranteed worst-case timing |
-| Scheduling | Fairness-focused | Strict priority, preemptive |
-| Missing a "deadline" | Just feels sluggish | Can be a safety failure (hard RT) |
-| Examples | Windows, standard Linux | VxWorks, FreeRTOS, QNX, RT-Linux |
+| Hard real-time | Total system failure, possibly loss of life | Airbag, pacemaker, flight control, industrial robots, air traffic control, missile guidance |
+| Firm real-time | Result becomes useless, but not catastrophic; the late result is discarded | Some multimedia, transaction systems, assembly-line sorting |
+| Soft real-time | Quality drops, system keeps working | Video streaming, online gaming, digital audio, VoIP |
+
+```
+Value of the result vs time:
+ Hard : value drops to a big NEGATIVE (disaster) after the deadline
+ Firm : value drops to ZERO after the deadline
+ Soft : value DECREASES gradually after the deadline
+```
+
+### Important RTOS terms (not from GfG)
+
+| Term | Meaning |
+|---|---|
+| Deadline | Latest time by which a task must finish |
+| Jitter | Variation in the response/start time of a periodic task |
+| Interrupt latency | Time from the interrupt signal to the first instruction of the handler |
+| Context-switch time | Time to switch from one task to another |
+| Periodic / aperiodic / sporadic task | Repeats at a fixed period / random arrival / random arrival with a hard deadline |
+| Priority inversion | Low-priority task holds a lock needed by a high-priority one; solved by **priority inheritance** |
+
+### Real-time scheduling algorithms (not from GfG)
+
+- **Rate Monotonic Scheduling (RMS)**: static priorities; **shorter period = higher priority**. For n tasks it is guaranteed schedulable if CPU utilisation U <= n(2^(1/n) - 1) (about 69% for large n).
+- **Earliest Deadline First (EDF)**: dynamic priorities; the task with the nearest deadline runs first. Can reach 100% utilisation on one CPU.
+- Utilisation U = sum of (execution time / period) for every task.
+
+**Worked example:** two periodic tasks: T1 runs 1 ms every 4 ms; T2 runs 2 ms every 8 ms.
+- U = 1/4 + 2/8 = 0.25 + 0.25 = **0.5 (50%)**. EDF needs U <= 1 -> schedulable. RMS bound for n=2 is 2(sqrt2 - 1) = 0.828 -> 0.5 <= 0.828, schedulable.
+
+### Hard vs soft vs general-purpose OS
+
+| Point | General-purpose OS (Windows, desktop Linux) | RTOS |
+|---|---|---|
+| Goal | Good average throughput, fairness | Guaranteed worst-case timing |
+| Scheduling | Time-sharing, fairness-focused | Strict priority, preemptive |
+| Missing a deadline | Just feels sluggish | Can be a safety failure (hard RT) |
+| Memory | Virtual memory, big | Small, often no paging (paging causes unpredictable delay) |
+| Examples | Windows, Ubuntu | VxWorks, FreeRTOS, QNX, RTLinux, Zephyr, RTEMS |
+
+### Advantages and disadvantages
+
+**Advantages**: maximum utilisation of devices/system; very low task-switching time; high-priority work always runs first; ideal for embedded systems with small programs; reliable, predictable operation; good memory allocation.
+
+**Disadvantages**: limited number of tasks run at the same time; expensive; complex algorithms needing specialist skill; needs specific device drivers and interrupt signals; thread priority setting is difficult; lower-priority tasks may be starved.
+
+### Applications
+
+Industrial control, medical devices (pacemaker, ventilator), automotive (ABS, airbag, engine control), aerospace and defence, robotics, telecom switches, digital cameras, smart-home gadgets.
 
 ```mermaid
 flowchart LR
-    E[External event] -->|must respond within deadline| RTOS
-    RTOS -->|preempts lower priority| T[Highest-priority task runs]
+    E["External event"] -->|"must respond within deadline"| R["RTOS kernel"]
+    R -->|"preempts lower priority"| T["Highest-priority task runs"]
 ```
-An RTOS is built entirely around that one guarantee: whatever else is running, the highest-priority, most time-critical task gets the CPU immediately.
+An RTOS is built around one guarantee: whatever else is running, the most time-critical task gets the CPU immediately.
 
-*Source (GfG): Real Time Operating System (RTOS) — https://www.geeksforgeeks.org/operating-systems/real-time-operating-system-rtos/*
+### Common exam traps & quick MCQ facts
+
+- Hard RTOS: deadline miss = **failure** (airbag, pacemaker, missile). Soft RTOS: **degraded** quality (video, audio, games).
+- RTOS stresses **predictability (determinism)**, not raw speed.
+- Scheduling: **priority-based, preemptive**.
+- Examples: VxWorks, FreeRTOS, QNX, RTLinux, uC/OS.
+- RTOS usually avoids **virtual memory/paging** because it makes timing unpredictable.
+- RMS = static, shorter period first; EDF = dynamic, earliest deadline first.
+- Firm RTOS: late result is **discarded**.
+- Task-switching time in modern RTOS: about **microseconds**.
+- Used in embedded systems.
+
+### How exam questions on this topic look
+
+- **"What is RTOS? Types?"**: definition + hard/soft/firm table with examples.
+- **"Difference between hard and soft real-time"**: consequence of missing a deadline + examples.
+- **"Why not use Windows for an airbag?"**: no guaranteed worst-case response; fairness scheduling; paging delays.
+- **"Name RTOS examples/applications"**: lists above.
+- **"Advantages/disadvantages"**: lists above.
+
+*Source (GfG): Real Time Operating System (RTOS) — https://www.geeksforgeeks.org/operating-systems/real-time-operating-system-rtos/ ; RMS/EDF section, jitter, latency terms are (not from GfG)*
 
 ## Distributed Operating Systems (0, 0)
 
 This bank's OS Concepts topic already lists "distributed OS" as one type among several; a dedicated question on how it actually works is a plausible next step.
 
-### What it is
+### What is a distributed OS?
 
-A **Distributed Operating System** manages a group of **independent, networked computers** but presents them to the user as though they were **one single system** — the user does not need to know or care which physical machine is actually doing the work.
+A **Distributed Operating System (DOS)** manages a group of **independent, networked computers** and presents them to the user as **one single system**. Applications run on multiple interconnected computers, with better communication and integration than a plain network OS. The user does not need to know which machine does the work.
+
+Analogy: a restaurant chain with many kitchens - you just order; the system decides which kitchen cooks.
+
+### Main components
+
+| Component | Role |
+|---|---|
+| Workstation | General-purpose computer giving the user interface and local resources |
+| Terminal | Simple I/O device that depends on remote processing |
+| File server | Central storage and retrieval of files across the network |
+| Database server | Data consistency, transactions, concurrent access |
+| Computer node | Executes tasks and cooperates on distributed applications |
+| Communication network | LAN, WAN or special network connecting all parts |
 
 ### Key features
 
 ```
-Resource sharing   : files, processors and storage across the whole network
-                     can be used as if local
-Transparency         : hides WHERE a resource physically is, or that a
-                     process migrated between machines, from the user
-Fault tolerance       : if one node fails, the system can often keep working
-                     using the remaining nodes
-Scalability            : new machines can usually be added to grow capacity
+Resource sharing : files, processors, printers and storage usable as if local
+Transparency     : hides WHERE a resource is, or that a process moved
+                   (access, location, migration, replication, concurrency, failure transparency)
+Fault tolerance  : if a node fails, others can continue
+Scalability      : add more machines to grow capacity
+Openness         : standard interfaces allow different hardware/software to join
+Concurrency      : many tasks run on many nodes at the same time
 ```
 
-### Distributed vs Parallel systems — a common confusion
+### Types / system models
+
+- **Client-server**: clients request services; servers provide them (central management).
+- **Peer-to-peer (P2P)**: every node is both client and server; no central control, resilient.
+- **Middleware**: software layer hiding network details with message passing and **RPC (Remote Procedure Call)**.
+- **Three-tier**: presentation (client), logic (processing nodes), data (storage).
+- **N-tier**: more layers that scale independently.
+
+### How it works (simple steps)
+
+1. A user submits a job to the system.
+2. The OS (scheduler) picks a suitable node, considering load.
+3. Data and code move by **message passing** or RPC over the network.
+4. The node runs the job; the result returns to the user.
+5. If the node fails, the job may be restarted on another node.
+
+### Distributed vs parallel vs network OS
 
 ```
-Parallel system      : many processors SHARE memory and work TOGETHER on
-                       one problem (tightly coupled, e.g. inside one machine)
-Distributed system     : many INDEPENDENT computers, each with their own
-                       memory, connected by a network (loosely coupled)
+Parallel system     : many processors SHARE memory and work TOGETHER on one problem
+                      (tightly coupled, inside one machine)
+Distributed system  : many INDEPENDENT computers, each with own memory, connected by a network
+                      (loosely coupled)
+Network OS          : users KNOW about the separate machines and log in to them explicitly
 ```
 
-| Point | Centralised OS | Distributed OS |
-|---|---|---|
-| Hardware | One machine | Many independent machines |
-| Failure impact | Total system failure | Other nodes can often continue |
-| User's view | Sees one machine | Sees one machine (illusion) |
-| Examples | Windows, standard Linux | LOCUS, MICROS |
+| Point | Centralised OS | Network OS | Distributed OS |
+|---|---|---|---|
+| Machines | One | Many, visible to user | Many, appear as one |
+| Transparency | Not applicable | Low | High |
+| Failure impact | Total | Per machine | Others can continue |
+| Examples | Windows, Linux (single PC) | Novell NetWare, Windows Server networking | LOCUS, MICROS, Amoeba (not from GfG) |
+
+### Advantages and disadvantages
+
+**Advantages**: resource sharing; reliability and fault tolerance; speed-up by parallel work; scalability; load balancing; reduced load on any single host.
+**Disadvantages**: complex software; needs a **reliable network** (network failure breaks it); security is harder (authentication, OTP); data consistency and synchronisation (no common clock) are difficult; higher cost; hard to debug.
+
+### Real-world uses
+
+Cloud platforms (AWS, Azure, GCP), IoT networks, distributed databases, CDNs, HPC clusters, distributed file systems (HDFS, GFS, CephFS), banking and airline reservation across branches.
+
+### Security
+
+Authentication using username/password or user keys, and **One Time Passwords (OTP)**; also encryption and access control (not from GfG).
 
 ```mermaid
 flowchart TD
-    U[User] --> V["Single system view (illusion)"]
-    V --> N1[Node 1]
-    V --> N2[Node 2]
-    V --> N3[Node 3]
+    U["User"] --> V["Single system view - illusion"]
+    V --> N1["Node 1"]
+    V --> N2["Node 2"]
+    V --> N3["Node 3"]
 ```
-The whole point of a distributed OS is that this "single system" box is a carefully maintained illusion — underneath it, several independent machines are doing the real work.
+The "single system" box is a carefully maintained illusion; underneath it several independent machines do the work.
 
-*Source (GfG): What is a Distributed Operating System? — https://www.geeksforgeeks.org/operating-systems/what-is-a-distributed-operating-system/*
+### Common exam traps & quick MCQ facts
+
+- Distributed OS = many computers, **one system image**.
+- **Transparency** is its most important goal.
+- Loosely coupled = distributed; tightly coupled = parallel/multiprocessor.
+- Nodes **do not share memory** or a clock.
+- Failure of one node does not stop the whole system (fault tolerance).
+- Communication is by **message passing / RPC**.
+- Cloud computing and HDFS are modern examples.
+- Network OS vs distributed OS: in a network OS the user knows about different machines.
+- Disadvantage: heavy dependence on the network.
+
+### How exam questions on this topic look
+
+- **"What is a distributed OS? Features?"**: definition, features list, example.
+- **"Distributed vs parallel (or network) OS"**: use the comparison tables.
+- **"Advantages / disadvantages"**: lists above.
+- **"What is transparency?"**: hiding location, migration, replication, failures from users.
+- **"Give applications"**: cloud, HDFS, CDN, banking.
+
+*Source (GfG): What is a Distributed Operating System? — https://www.geeksforgeeks.org/operating-systems/what-is-a-distributed-operating-system/ ; examples marked (not from GfG) added from general knowledge*
 
 ## Mobile Operating Systems (Android & iOS) (0, 0)
 
-Since this bank already asks general "types of OS" and Windows-specific questions, mobile operating systems — which every candidate uses daily — are a plausible, practical next topic.
+Since this bank already asks general "types of OS" and Windows-specific questions, mobile operating systems — which every candidate uses daily — are a plausible, practical topic.
 
-### Android architecture
+### What is a mobile OS?
 
-```
-Linux Kernel        : the base layer, handling memory, process and device
-                       management, just like desktop Linux
-Hardware Abstraction Layer (HAL) : a standard interface between hardware
-                       and the rest of Android, so apps don't need to know
-                       the exact chip/hardware they're running on
-Android Runtime (ART) : runs the compiled app code (Java/Kotlin -> bytecode)
-Application Framework   : the APIs apps are built on (Activity Manager,
-                       Notification Manager, etc.)
-Applications             : the apps themselves
-```
+A **mobile operating system** runs on smartphones, tablets and wearables. It manages touch screen, battery, sensors (GPS, accelerometer), camera, mobile network, Wi-Fi/Bluetooth and apps downloaded from an app store. It is lightweight and power-saving compared with a desktop OS.
 
-### iOS architecture
+| Mobile OS | Company | Note |
+|---|---|---|
+| Android | Google (with Open Handset Alliance) | Most used worldwide; Linux-based; open source |
+| iOS | Apple | iPhone only; closed; based on Darwin |
+| HarmonyOS | Huawei | Newer, own ecosystem (not from GfG) |
+| Windows Phone, BlackBerry OS, Symbian, Bada, Tizen | Various | Old or niche, mostly discontinued (not from GfG) |
+
+### Android architecture (5 layers)
 
 ```
-Core OS layer       : Darwin, a UNIX-like (BSD-based) kernel
-Core Services layer   : fundamental services (networking, location...)
-Media layer            : graphics, audio, video frameworks
-Cocoa Touch layer       : the UI framework apps are actually built with
+Applications          : pre-installed (contacts, camera, gallery) + Play Store apps
+Application Framework : Activity Manager, Notification Manager, Package Manager,
+                        Window Manager, Content Providers, View System
+Android Runtime       : core libraries + Dalvik VM; from Android 5.0 ART compiles
+                        bytecode ahead-of-time to native code
+Platform Libraries    : Media, Surface Manager, OpenGL/SGL, SQLite, FreeType, WebKit, SSL
+Linux Kernel          : drivers (display, camera, Bluetooth, audio), memory and process
+                        management, networking, security
 ```
+(The Hardware Abstraction Layer, HAL, sits between the kernel drivers and the upper layers and gives a standard hardware interface - a standard modern-Android fact.)
+
+```mermaid
+flowchart TD
+    App["Applications"] --> FW["Application Framework"]
+    FW --> ART["Android Runtime and Libraries"]
+    ART --> HAL["Hardware Abstraction Layer"]
+    HAL --> K["Linux Kernel"]
+```
+
+**Android app basics**: written in Java/Kotlin; compiled to bytecode; runs in ART; app components are **Activity** (a screen), **Service** (background work), **Broadcast Receiver**, **Content Provider**; apps are packaged as **APK** (or AAB) files; **Intent** is the message used to start components and talk to other apps; permissions are declared in `AndroidManifest.xml`.
+
+### iOS architecture (4 layers)
+
+```
+Cocoa Touch (application layer) : UI, touch and motion events, gestures (UIKit, MapKit,
+                                   GameKit, EventKit, PushKit)
+Media layer                      : graphics, audio, video (Core Graphics, Core Animation,
+                                   AV Kit, OpenAL, Core Image, GL Kit)
+Core Services layer              : Foundation, Core Data, Core Location, Core Motion, Cloud Kit,
+                                   HealthKit, HomeKit, StoreKit, Address Book
+Core OS layer (lowest)           : 64-bit support, Bluetooth, security, accelerate frameworks;
+                                   built on the Darwin (BSD-based, hybrid) kernel
+```
+Layers do not talk to hardware directly; each uses the layer below via frameworks.
+
+```mermaid
+flowchart TD
+    CT["Cocoa Touch"] --> ML["Media layer"]
+    ML --> CS["Core Services"]
+    CS --> CO["Core OS - Darwin kernel"]
+```
+
+**iOS features**: strong security, smooth multitasking, gesture controls (swipe, tap, pinch), Safari browser, Siri, tight hardware-software integration, apps written in **Swift** or Objective-C using Xcode; apps installed from the **App Store** only (unless jailbroken).
 
 ### Android vs iOS
 
 | Point | Android | iOS |
 |---|---|---|
-| Kernel base | Linux | Darwin (BSD-based) |
-| Openness | Open-source, many manufacturers | Closed, only Apple hardware |
-| App language | Kotlin/Java (compiled by ART) | Swift/Objective-C |
-| Customisation | High | Limited, more controlled |
-| Security model | More open, more variation across devices | More restrictive, generally considered more secure |
+| Developer | Google & Open Handset Alliance | Apple Inc. |
+| First release | 2008 (Android 1.0) | 2007 (iPhone OS 1) |
+| Kernel | Linux-based (modified for ARM mobiles) | Hybrid (Darwin, BSD-based) |
+| Source model | Open source (Apache 2.0, GPLv2) | Proprietary (with some open parts) |
+| Devices | Many manufacturers (Samsung, Xiaomi...) | Apple devices only |
+| App languages | Java, Kotlin (C/C++ native) | Swift, Objective-C |
+| App store | Google Play plus third-party stores allowed | Apple App Store (third-party blocked, region rules may change - verify) |
+| Customisation | High | Limited |
+| Voice assistant | Google Assistant | Siri |
+| Default browser | Chrome | Safari |
+| File transfer | Easier | Harder |
+| Security | Open, variable across makers | More restricted, generally seen as more secure |
+| Cost | Wide price range, cheaper phones | Higher cost |
 
-```mermaid
-flowchart TD
-    App[Applications] --> FW[Application Framework]
-    FW --> ART[Android Runtime]
-    ART --> HAL[Hardware Abstraction Layer]
-    HAL --> K[Linux Kernel]
-```
-Android is layered exactly like desktop Linux at its base, with mobile-specific layers (HAL, ART, the app framework) built on top to suit phones and tablets.
+### Advantages and disadvantages
 
-*Source (GfG): Android Architecture, Architecture of IOS Operating System — https://www.geeksforgeeks.org/android/android-architecture/, https://www.geeksforgeeks.org/operating-systems/architecture-of-ios-operating-system/*
+**Android**: + open, customisable, many price ranges, many languages, easy file transfer. - fragmentation (many versions/devices), slower updates on some phones, more malware exposure.
+**iOS**: + security, smooth UI, fast updates, business-friendly, good hardware-software integration. - expensive, limited flexibility, only Apple devices, battery decline over time.
+
+### Rooting and jailbreaking
+
+- **Rooting** (Android) and **jailbreaking** (iOS) = gaining administrator access to remove vendor limits. They void warranty and weaken security (not from GfG).
+
+### Common exam traps & quick MCQ facts
+
+- Android = **Linux kernel**; iOS = **Darwin/BSD (Unix-like)** kernel.
+- Android developer: **Google**; iOS: **Apple**.
+- Android release **2008**; iOS release **2007**.
+- Android layers: Applications, Framework, Runtime (and libraries), Linux Kernel.
+- iOS layers (top to bottom): **Cocoa Touch, Media, Core Services, Core OS**.
+- Android apps: **Java/Kotlin**; iOS apps: **Swift/Objective-C**.
+- Android runtime: Dalvik, replaced by **ART** from Android 5.0 (Lollipop).
+- Android package file: **.apk**; iOS package file: **.ipa** (not from GfG).
+- Cocoa Touch = top application/UI layer of iOS.
+- Android is the most widely used mobile OS; iOS is second.
+
+### How exam questions on this topic look
+
+- **"Explain Android architecture"**: draw the layer diagram and list each layer's content.
+- **"Explain iOS architecture"**: four layers with example frameworks.
+- **"Android vs iOS"**: comparison table.
+- **"Name mobile OSs"**: Android, iOS, HarmonyOS, etc.
+- **"Which kernel does Android use?"**: Linux.
+
+*Source (GfG): Android Architecture, Architecture of IOS Operating System, Difference between iOS and Android — https://www.geeksforgeeks.org/android/android-architecture/, https://www.geeksforgeeks.org/operating-systems/architecture-of-ios-operating-system/, https://www.geeksforgeeks.org/operating-systems/difference-between-ios-and-android/ ; items marked (not from GfG) or (verify) added from general knowledge*
 
 ## System Calls & Interrupts (0, 0)
 
-Since this bank's Deadlock and Process Synchronization topics already mention system calls in passing (e.g. resource requests going through them), a dedicated question on system calls and interrupts is a plausible next step.
+Since this bank's Deadlock and Process Synchronization topics already mention system calls in passing, a dedicated question on system calls and interrupts is a plausible next step.
+
+### User mode vs kernel mode
+
+- **User mode**: normal programs run here with restricted rights; they cannot touch hardware or other processes' memory directly.
+- **Kernel mode (supervisor mode)**: the OS kernel runs here with full rights.
+- A **mode bit** in the CPU tells which mode is active (commonly 0 = kernel, 1 = user).
+- This split keeps the system stable and secure: a buggy app cannot crash the whole machine.
 
 ### System calls
 
-A **system call** is the controlled entry point a user-level program uses to ask the kernel for a privileged service — reading a file, allocating memory, creating a process.
+A **system call** is the controlled entry point (an interface) through which a user program asks the kernel for a privileged service - reading a file, allocating memory, creating a process. User programs cannot access hardware or critical OS resources directly.
+
 ```
-User program -> system call (e.g. fork(), read(), write()) -> CPU switches
-   from USER MODE to KERNEL MODE -> kernel performs the privileged
-   operation -> control returns to the program, back in user mode
+How a system call works:
+ 1. User program calls a library function (e.g. printf, fopen, fork)
+ 2. The library places the system-call NUMBER and arguments in registers
+ 3. A special instruction (syscall / int 0x80 / trap) switches the CPU to KERNEL mode
+ 4. Kernel looks up the call number in the system-call table and runs the service
+ 5. Kernel puts the result in a register and returns to USER mode
+ 6. The program continues with the result
 ```
+Important: a system call is a **mode switch** (user -> kernel), and does **not always** cause a full process context switch.
+
+Examples: `fopen()` internally uses `open()`; `printf()` ends in `write()`; `fork()` and `exec()` create/run processes.
+
+### The five (six) categories of system calls
+
+| Category | Purpose | Example calls (Linux/Windows) |
+|---|---|---|
+| Process control | Create, run, wait, end processes | fork, exec, wait, exit, abort / CreateProcess, ExitProcess |
+| File management | Create, open, read, write, close, delete files | open, read, write, close, unlink / CreateFile, ReadFile |
+| Device management | Request/release devices, read/write, ioctl | ioctl, read, write / SetConsoleMode |
+| Information maintenance | Get/set time, date, system data, process attributes | getpid, time, alarm, sleep / GetCurrentProcessId |
+| Communication (IPC) | Pipes, message queues, shared memory, sockets | pipe, shmget, mmap, socket / CreatePipe |
+| Protection | Permissions and access control | chmod, chown, umask / SetFileSecurity |
+
+(GfG lists five: file system, process control, memory management, IPC, device management.)
+
+### API vs system call
+
+An **API** (e.g. the C library, POSIX, Win32) is the function set the programmer calls; the API function usually calls the real **system call** inside. The programmer rarely calls system calls directly.
+
+### Small C example (Linux)
+
+```c
+#include <unistd.h>
+int main() {
+    write(1, "Hello\n", 6);   // system call: file descriptor 1 = screen
+    return 0;
+}
+```
+Line by line: `write` asks the kernel to send 6 bytes to file descriptor 1 (standard output). Output: `Hello`.
 
 ### Interrupts
 
-A signal that makes the CPU **immediately stop** what it's doing and jump to special code (an **interrupt handler**) to deal with the event, then resume where it left off.
-```
-Hardware interrupt  : raised by a physical device (keyboard press, disk
-                      transfer complete, timer)
-Software interrupt (trap) : raised by a program itself, usually to REQUEST
-                      a system call -- this is exactly the mechanism that
-                      switches the CPU from user mode into kernel mode
-```
+An **interrupt** is a signal from hardware or software demanding immediate CPU attention. The CPU pauses its current work, runs special code called the **Interrupt Service Routine (ISR / interrupt handler)**, then resumes. The CPU normally **finishes the current instruction** first.
 
-### How they connect
+Analogy: you are reading; the phone rings; you put a bookmark, answer, then continue from the bookmark.
 
-Many system calls are implemented using a software interrupt: calling `fork()` in code internally triggers a trap, which switches the CPU to kernel mode and runs the OS's fork-handling code, before returning control to the program.
-
-| Point | Interrupt | System call |
+| Type | Raised by | Example |
 |---|---|---|
-| Triggered by | Hardware device, or the CPU itself (trap) | A running program, deliberately |
-| Purpose | React to an external/internal EVENT | REQUEST an OS service |
-| Timing | Can happen at any moment | Only when the program's code calls one |
+| Hardware interrupt | A device, through the **IRQ** line and interrupt controller | Keyboard key, disk transfer complete, timer tick, network packet |
+| Software interrupt (trap / exception) | A program instruction or error | System call, divide by zero, page fault, invalid memory access |
+
+More hardware categories: **maskable** (can be disabled with the interrupt mask; INTR) vs **non-maskable (NMI)** (cannot be ignored, e.g. power failure, memory error); **spurious** (ghost) interrupts with no real source.
+
+### Interrupt handling steps
+
+```
+1. Device (or program) raises the interrupt
+2. CPU finishes the current instruction and acknowledges the interrupt
+3. CPU SAVES the state (program counter, registers) on the stack
+4. CPU finds the handler address in the INTERRUPT VECTOR TABLE
+5. Control jumps to the ISR in kernel space; the ISR does the work
+6. Saved state is RESTORED
+7. CPU returns to the interrupted program (return from interrupt)
+```
 
 ```mermaid
 flowchart LR
-    U[User program] -->|system call| T[Software interrupt / trap]
-    T --> M[Switch to kernel mode]
-    M --> K[Kernel performs the service]
-    K --> R[Return to user mode]
+    D["Device raises IRQ"] --> S["CPU saves state"]
+    S --> V["Look up vector table"]
+    V --> I["Run ISR"]
+    I --> R["Restore state and resume"]
 ```
-Whether the interrupt comes from hardware or from a program's own system call, the CPU's response is the same shape: stop, handle it in a privileged mode, then resume.
 
-*Source (GfG): Traps and System Calls in Operating System (OS), Interrupt In Operating System — https://www.geeksforgeeks.org/traps-and-system-calls-in-operating-system-os/, https://www.geeksforgeeks.org/operating-systems/interrupts/*
+### Handling many devices
+
+- **Polling**: check devices one by one; simple but slow.
+- **Vectored interrupt**: the device sends a code identifying itself (the ISR address), so the CPU jumps straight to it.
+- **Interrupt nesting**: higher-priority interrupts can interrupt a running lower-priority ISR.
+- **Priority schemes**: fixed, dynamic, vectored, priority masking, round-robin.
+- **Triggering**: **level-triggered** (signal held at active level) vs **edge-triggered** (signal change - rising/falling edge).
+
+**Interrupt latency** = time from the occurrence of the interrupt to the start of its ISR. Lower is better (very important in real-time systems).
+
+### Interrupt vs system call vs trap
+
+| Point | Interrupt | System call |
+|---|---|---|
+| Triggered by | Hardware device, or CPU/error (trap) | A running program, deliberately |
+| Purpose | React to an EVENT | REQUEST an OS service |
+| Timing | Asynchronous - any moment | Synchronous - when code calls it |
+| Mode change | Yes, to kernel | Yes, to kernel (via trap) |
+| Example | Key press, timer | fork(), read() |
+
+A **trap** is a synchronous software interrupt (system call, error); an **exception** is a trap caused by an error such as divide-by-zero or page fault.
+
+### Why interrupts are useful
+
+Real-time responsiveness, better than polling (CPU is not wasted checking), supports multitasking (timer interrupt drives time slicing/preemption), overlaps CPU work with I/O.
+
+### Common exam traps & quick MCQ facts
+
+- A system call switches **user mode -> kernel mode**.
+- System calls are implemented with a **software interrupt (trap)**.
+- `fork()` creates a new process; `exec()` replaces a process's image; `wait()` waits for a child.
+- IRQ = Interrupt Request; ISR = Interrupt Service Routine.
+- Interrupt vector table stores **ISR addresses**.
+- The CPU saves the **program counter and registers** before running the ISR.
+- NMI cannot be masked.
+- Timer interrupt makes **preemptive scheduling** possible.
+- Interrupt latency = delay until the ISR starts.
+- Division by zero and page fault are **software interrupts (traps/exceptions)**.
+- Polling vs interrupt: interrupt is more efficient.
+
+### How exam questions on this topic look
+
+- **"What is a system call? Types? Example"**: definition, steps, category table, `fork/exec/read/write`.
+- **"Interrupt vs system call (or trap)"**: comparison table.
+- **"How are interrupts handled?"**: the 7 steps with diagram.
+- **"Types of interrupts"**: hardware (maskable, non-maskable, spurious) and software.
+- **"Why dual mode operation?"**: protection of OS and hardware.
+
+*Source (GfG): Introduction of System Call, Interrupt In Operating System, Traps and System Calls — https://www.geeksforgeeks.org/operating-systems/introduction-of-system-call/, https://www.geeksforgeeks.org/operating-systems/interrupts/ ; call-category table with Windows names and NMI details are (not from GfG)*
 
 ## Virtualization & Hypervisors (0, 0)
 
