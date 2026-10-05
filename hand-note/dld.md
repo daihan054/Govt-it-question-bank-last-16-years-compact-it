@@ -2449,142 +2449,392 @@ flowchart LR
 **Why it may come:** BCD, Excess-3, and base conversions already appear in this bank's Number Systems questions; a dedicated topic on the **circuits** that convert between these codes (not just doing it by hand) is the natural combinational-circuit-design follow-up.
 
 ### What is a code converter?
-- A **code converter** is a combinational circuit that translates data from one binary code to another (e.g. plain binary ↔ Gray code, or BCD ↔ Excess-3).
+- A **code converter** is a combinational circuit that translates data from one binary code to another (e.g. plain binary to Gray code, or BCD to Excess-3).
+- Real-life idea: a language translator - same information, different "spelling".
 
 ```mermaid
 flowchart LR
-    A[Binary code] -->|XOR chain| B[Gray code]
-    B -->|XOR chain| A
+    A["Binary code"] -->|"XOR chain"| B["Gray code"]
+    B -->|"XOR chain"| A
 ```
 
-### Binary → Gray code
+### Binary code vs Gray code
+- **Binary**: weighted positional code, each bit has weight 2^i.
+- **Gray code** (also called *reflected code*, *cyclic code*, *unit-distance code*, *Unity Hamming Distance code*): **every successive pair of numbers differs in exactly one bit**. It is **unweighted**.
+- Why useful: in a rotary (shaft-position) encoder, if two bits changed at once the sensor could read a wrong value during the change; with Gray code only one bit changes, so errors are avoided. Also used in K-maps and in some ADCs.
+
+### 4-bit Binary to Gray truth table
+| Decimal | Binary B3B2B1B0 | Gray G3G2G1G0 |
+|---|---|---|
+| 0 | 0000 | 0000 |
+| 1 | 0001 | 0001 |
+| 2 | 0010 | 0011 |
+| 3 | 0011 | 0010 |
+| 4 | 0100 | 0110 |
+| 5 | 0101 | 0111 |
+| 6 | 0110 | 0101 |
+| 7 | 0111 | 0100 |
+| 8 | 1000 | 1100 |
+| 9 | 1001 | 1101 |
+| 10 | 1010 | 1111 |
+| 11 | 1011 | 1110 |
+| 12 | 1100 | 1010 |
+| 13 | 1101 | 1011 |
+| 14 | 1110 | 1001 |
+| 15 | 1111 | 1000 |
+
+### Binary to Gray - rule and circuit
 - **Rule**: the **MSB stays the same**; every other Gray bit = **XOR** of that binary bit with the binary bit just to its left.
-- Formula: `g_n = b_n`, and `g_i = b_i ⊕ b_{i+1}` for the rest.
-- Example (4-bit): binary `0110` → Gray `0101`.
+- 4-bit equations: `G3 = B3`, `G2 = B3 xor B2`, `G1 = B2 xor B1`, `G0 = B1 xor B0`.
+- General n-bit: `g_n = b_n`, `g_i = b_(i+1) xor b_i`.
+- Circuit: **3 XOR gates** for 4 bits (n-1 gates for n bits); G3 is just a wire.
+- **Example**: binary `0110` -> G3 = 0; G2 = 0 xor 1 = 1; G1 = 1 xor 1 = 0; G0 = 1 xor 0 = 1 -> Gray `0101`.
 
-### Gray → Binary code
-- **Rule**: the **MSB stays the same**; every other binary bit = **XOR** of that Gray bit with the **binary** bit just computed to its left (i.e. a running/cascading XOR).
-- Formula: `b_n = g_n`, and `b_i = b_{i+1} ⊕ g_i`.
+### Gray to Binary - rule and circuit
+- **Rule**: the **MSB stays the same**; every other binary bit = (binary bit just computed to its left) XOR (this Gray bit). It is a **cascading** XOR.
+- 4-bit equations: `B3 = G3`, `B2 = B3 xor G2 = G3 xor G2`, `B1 = B2 xor G1`, `B0 = B1 xor G0`.
+- **Example**: Gray `1110` -> B3 = 1; B2 = 1 xor 1 = 0; B1 = 0 xor 1 = 1; B0 = 1 xor 0 = 1 -> Binary `1011` (11) - matches the table.
+- **Example 2**: Gray `0111` -> B3 = 0; B2 = 0 xor 1 = 1; B1 = 1 xor 1 = 0; B0 = 0 xor 1 = 1 -> `0101` (5).
+- Note: Binary-to-Gray gates work in **parallel** (fast); Gray-to-binary is a **chain** (each bit waits for the previous one, so slower).
 
-### Why Gray code needs converting at all
-- Gray code changes only **one bit** between consecutive values, which avoids glitches in hardware like **rotary encoders**, but arithmetic (add/subtract/compare) is far easier in plain binary — so systems convert Gray → binary before doing maths, and binary → Gray before sending to Gray-code-based hardware.
+### BCD (8421) and Excess-3
+| Decimal | BCD (A B C D) | Excess-3 (w x y z) |
+|---|---|---|
+| 0 | 0000 | 0011 |
+| 1 | 0001 | 0100 |
+| 2 | 0010 | 0101 |
+| 3 | 0011 | 0110 |
+| 4 | 0100 | 0111 |
+| 5 | 0101 | 1000 |
+| 6 | 0110 | 1001 |
+| 7 | 0111 | 1010 |
+| 8 | 1000 | 1011 |
+| 9 | 1001 | 1100 |
+- **BCD** = each decimal digit as its own 4-bit binary (59 -> `0101 1001`).
+- **Excess-3** = BCD + 3 (so the code for digit d is d+3 in binary). It is **unweighted** and **self-complementing**: the 1's complement of the Excess-3 code of a digit is the Excess-3 code of its 9's complement (e.g. 3 -> 0110; invert -> 1001 = Excess-3 of 6 = 9-3). This makes decimal subtraction easy.
 
-### BCD ↔ Excess-3 converter
-- Since Excess-3 = BCD + 3 (see the Number Systems topic), a **BCD-to-Excess-3 converter** is simply a small combinational adder circuit that adds the constant `0011` to a 4-bit BCD input.
+### BCD to Excess-3 converter (K-map design)
+- Inputs A (MSB), B, C, D (LSB); outputs w, x, y, z. Input codes 1010 to 1111 never occur in BCD, so they are **don't-care** (X) conditions on the K-map.
+- Minimised equations (from the K-maps):
+  - `w = A + BC + BD`
+  - `x = B'C + B'D + BC'D'`
+  - `y = CD + C'D'`
+  - `z = D'`
+- **Check**: BCD 0101 (5): B=1 and D=1 so BD = 1, hence w = 1; x = B'C(0)+B'D(0)+BC'D'(0) = 0; y = CD(0)+C'D'(0) = 0 (C=0,D=1 so C'D' = 0); z = D' = 0 -> `1000` = Excess-3 of 5. Correct.
+- Alternative: add the constant `0011` to the BCD input using a 4-bit adder.
 
-*Source (GfG): Code Converters - Binary to/from Gray Code — https://www.geeksforgeeks.org/digital-logic/code-converters-binary-to-from-gray-code/*
+### Excess-3 to BCD converter
+- Subtract 3 from the Excess-3 code. Inputs w, x, y, z; outputs A, B, C, D. Codes 0000-0010 and 1101-1111 are don't-cares.
+- Minimised equations:
+  - `A = wx + wyz`
+  - `B = x'y' + x'z' + xyz`
+  - `C = y'z + yz'` (that is, y XOR z)
+  - `D = z'`
+- **Check**: Excess-3 `1011` (w=1,x=0,y=1,z=1) -> A = 0+1 = 1; B = 0 + 0 + 0 = 0 (x'y'=0, x'z'=0, xyz=0); C = 0 + 0 = 0; D = 0 -> `1000` = 8. Correct.
+
+### Steps to design any code converter (exam recipe)
+1. Write the truth table (input code, output code).
+2. Mark unused input combinations as don't-cares.
+3. Draw a K-map for each output bit.
+4. Simplify to minimum SOP.
+5. Draw the gate circuit (AND-OR / XOR gates).
+
+### Comparison
+| Aspect | Binary-Gray | BCD-Excess-3 |
+|---|---|---|
+| Nature | Both 4-bit, all 16 codes used | Only 10 of 16 codes used (don't-cares) |
+| Hardware | XOR gates only | AND-OR logic (or a +3 adder) |
+| Property | Unit distance | Self-complementing |
+| Weighted? | Gray: no | Excess-3: no; BCD: yes |
+
+### Applications
+- Rotary encoders / shaft position sensors, Gray-coded ADC outputs, control systems and signal processing, calculators, digital clocks and displays, error-detection circuits.
+
+### Common exam traps & quick MCQ facts
+- Gray code: only **one bit** changes between consecutive values; it is **unweighted**.
+- Binary to Gray: MSB copied, others `b_i xor b_(i+1)`. Gray to binary: running XOR from the MSB.
+- Gray code of 7 = `0100`, of 8 = `1100`, of 15 = `1000`.
+- Excess-3 = BCD + 3; self-complementing; unweighted.
+- BCD uses 0000-1001; 1010-1111 are invalid (don't care).
+- 4-bit binary-to-Gray needs 3 XOR gates.
+- Excess-3 of 0 is `0011`; of 9 is `1100`.
+- Gray is also called reflected / cyclic / unit-distance code.
+- Excess-3 to BCD: `D = z'`.
+
+### How to answer the previous questions
+- This topic has no direct previous-year question yet. Likely patterns:
+  - **"Convert binary X to Gray (or Gray to binary)"**: apply the XOR rules above step by step and verify with the table.
+  - **"Design a BCD to Excess-3 converter"**: draw the truth table, K-map with don't-cares, give w, x, y, z equations and the circuit.
+  - **"Why is Gray code used?"**: single-bit change avoids errors in rotary encoders/ADCs.
+
+*Source (GfG): Code Converters - Binary to/from Gray Code — https://www.geeksforgeeks.org/digital-logic/code-converters-binary-to-from-gray-code/ ; Code Converters - BCD(8421) to/from Excess-3 — https://www.geeksforgeeks.org/digital-logic/code-converters-bcd8421-to-from-excess-3/ ; the equations y = CD + C'D' and the worked checks are standard (not from GfG)*
 
 ## Arithmetic Logic Unit (ALU) Design (0, 0)
 
 **Why it may come:** Half/Full adders (the arithmetic building block of an ALU) are already tested heavily in this bank; the ALU is the natural "put it all together" next-level question, connecting Digital Logic to how a real CPU is built.
 
 ### What is an ALU?
-- The **Arithmetic Logic Unit (ALU)** is the digital circuit inside a CPU that actually performs all arithmetic and logic **operations** on data.
+- The **Arithmetic Logic Unit (ALU)** is the digital circuit inside the CPU that performs all arithmetic and logic **operations** on data taken from registers. The result goes to a destination register or memory.
+- Analogy: the ALU is the "calculator" of the CPU; the control unit tells it which button (operation) to press.
 
 ```mermaid
 flowchart LR
-    A[Operand 1] --> C[ALU]
-    B[Operand 2] --> C
-    D[Function code] --> C
-    C --> E[Result]
-    C --> F[Status flags]
+    A["Operand 1"] --> C["ALU"]
+    B["Operand 2"] --> C
+    D["Function / opcode"] --> C
+    C --> E["Result"]
+    C --> F["Status flags"]
 ```
 
-### Four operation categories
-| Category | Examples |
-|---|---|
-| **Arithmetic** | Add, subtract, increment, decrement — built from chained full adders |
-| **Logical** | AND, OR, XOR, NOT — bitwise, using ordinary logic gates |
-| **Shift** | Logical shift, arithmetic shift, rotate — used for fast ×2/÷2 and bit manipulation |
-| **Comparison** | Equal to, greater than, less than — used for branching/conditional instructions |
+### Five core functions
+| Category | Examples | Built from |
+|---|---|---|
+| **Arithmetic** | Add, subtract, increment, decrement | Chained full adders (ripple-carry or look-ahead) |
+| **Logical** | AND, OR, XOR, NOT - used for masking, setting, clearing, toggling bits | Ordinary gates, bit by bit |
+| **Shift** | Logical shift, arithmetic shift, rotate - quick x2 / divide by 2 | Multiplexers / shifter |
+| **Comparison** | Equal, greater, less - supports branching | Subtract and look at flags |
+| **Status flag generation** | Sets Z, C, S, V flags | Extra logic on the result |
 
 ### Status flags
-- The ALU also sets **flags** describing the result, commonly: **Zero (Z)**, **Carry (C)**, **Sign (S)**, **Overflow (V)** — these flags let the CPU make decisions (e.g. "jump if zero").
+| Flag | Name | Set when |
+|---|---|---|
+| **Z** | Zero | Result is all zeros |
+| **C** | Carry | Carry out of the MSB (unsigned overflow) |
+| **S** | Sign | MSB of result is 1 (negative in 2's complement) |
+| **V** | Overflow | Signed result out of range |
+- The CPU uses flags for decisions such as "jump if zero".
 
-### Bus organisation (how the ALU connects to the rest of the CPU)
+### How a 1-bit ALU slice is designed (not from GfG)
+1. Take inputs A, B and carry-in Cin.
+2. Compute AND, OR, XOR, and the **full adder** sum/carry in parallel.
+3. A **multiplexer** driven by select lines picks which result goes to the output.
+4. Connect n slices (Cout of one to Cin of the next) to build an n-bit ALU.
+- **Subtraction** `A - B` = `A + (B's 1's complement) + 1` - XOR each B bit with a Subtract control and feed Subtract as the first Cin. So the same adder does both add and subtract.
+- **Example**: 4-bit, A = 0110 (6), B = 0011 (3), subtract: invert B = 1100, add 1 -> 0110 + 1100 + 1 = (1) 0011 -> result 0011 = 3, carry out 1 ignored.
+- **Example overflow**: 0111 + 0001 = 1000 in 4-bit signed -> V = 1 (7 + 1 does not fit), S = 1.
+
+### Data path and buses
+- A **bus** carries data, addresses, and control signals between CPU parts: **data bus, address bus, control bus**.
+- **Data path** = ALU + registers + buses that execute instructions by moving and transforming data under control signals.
+- Registers (accumulator, program counter, general-purpose) are small and faster than main memory.
+
+### Bus organisation
 | Design | How it works | Trade-off |
 |---|---|---|
-| **One-bus** | All data shares a single path | Simple/cheap, but only one transfer at a time (slow) |
-| **Two-bus** | Two buses feed operands into the ALU together | Faster — both operands read at once |
-| **Three-bus** | Two buses in, one bus out | Fastest — read both operands **and** write the result in one clock cycle |
+| **One-bus** | A single bus for all transfers; needs temporary registers for intermediate values | Simple and cheap, but only one transfer at a time (slow) |
+| **Two-bus** | Two buses feed both operands to the ALU together; output to a result path (or Bus-In / Bus-Out version allowing simultaneous read and write) | Faster, moderate hardware |
+| **Three-bus** | Two buses into the ALU, one bus for output | Fastest: read two operands and write result in **one clock cycle**; needs most hardware and control logic |
+- **Advantages of multiple buses**: fewer execution cycles, faster execution, no need for many temporary registers.
 
-*Source (GfG): ALU Functions and Bus Organization — https://www.geeksforgeeks.org/computer-organization-architecture/introduction-of-alu-and-data-path/*
+### Comparison: one-bus vs three-bus
+| Aspect | One-bus | Three-bus |
+|---|---|---|
+| Transfers per cycle | 1 | up to 3 |
+| Temp registers | Needed | Rarely |
+| Speed | Slowest | Fastest |
+| Cost | Lowest | Highest |
+
+### Common exam traps & quick MCQ facts
+- The ALU is part of the CPU; the **control unit** decides what it does.
+- Four common flags: **Z, C, S, V**.
+- Subtraction is done by **2's complement addition**.
+- Three-bus = two inputs + one output; fastest.
+- Shift left by 1 = multiply by 2; shift right by 1 = divide by 2.
+- ALU does bitwise logic: AND, OR, XOR, NOT.
+- Carry flag = unsigned overflow; Overflow flag = signed overflow.
+- Full adders chained = ripple-carry adder (slow because of carry propagation).
+- Buses: data, address, control.
+
+### How to answer the previous questions
+- This topic has no direct previous-year question yet. Likely patterns:
+  - **"What is an ALU? List its functions"**: definition + the five functions table.
+  - **"Explain bus organisation"**: one/two/three-bus table.
+  - **"How is subtraction done in an ALU?"**: 2's complement with XOR on B and Cin = 1.
+  - **"What are flags?"**: Z, C, S, V table.
+
+*Source (GfG): ALU Functions and Bus Organization — https://www.geeksforgeeks.org/computer-organization-architecture/introduction-of-alu-and-data-path/ ; the 1-bit slice design and worked examples are standard textbook material (not from GfG)*
 
 ## Quine-McCluskey Tabulation Method (0, 0)
 
-**Why it may come:** K-Map simplification is already one of the biggest topics in this bank; Quine-McCluskey is the standard next-level method taught right alongside K-maps for when a function has **more than 4 variables** (where K-maps stop being practical) — a very natural follow-up question.
+**Why it may come:** K-Map simplification is already one of the biggest topics in this bank; Quine-McCluskey is the standard next-level method taught right alongside K-maps for functions with **more than 4 variables** (where K-maps stop being practical) - a very natural follow-up question.
 
 ### Why this method exists
-- **K-maps** are easy to use for 2–4 variables, but become unmanageable for **5 or more**. The **Quine-McCluskey (tabulation) method** solves the same simplification problem using a **systematic table**, not a visual grid, so it scales to more variables (and can even be programmed into a computer).
+- **K-maps** are easy for 2-4 variables but hard for **5 or more**. The **Quine-McCluskey (QM) / tabulation method** solves the same simplification problem with a **systematic table** instead of a visual grid, so it scales to many variables and can be programmed.
 
 ```mermaid
 flowchart TD
-    A[List minterms in binary, grouped by number of 1s] --> B[Combine pairs differing by 1 bit]
-    B --> C[Repeat until no more combining possible]
-    C --> D[Remaining terms = Prime Implicants]
-    D --> E[Build Prime Implicant table, pick Essential ones]
+    A["List minterms in binary, grouped by number of 1s"] --> B["Combine pairs that differ by 1 bit"]
+    B --> C["Repeat until no more combining is possible"]
+    C --> D["Leftover terms are Prime Implicants"]
+    D --> E["Build PI table and pick Essential PIs"]
+    E --> F["Write minimal expression"]
 ```
 
 ### Key terms
 | Term | Meaning |
 |---|---|
-| **Implicant** | A group of adjacent minterms — a candidate product term |
-| **Prime Implicant (PI)** | The **largest** implicant that cannot be combined any further |
-| **Essential Prime Implicant (EPI)** | A PI that is the **only** one covering some particular minterm — it **must** be included in the final answer |
+| **Minterm** | Product term containing every variable (a row where F = 1) |
+| **Implicant** | A group of adjacent 1s - a product term that implies F |
+| **Prime Implicant (PI)** | Largest implicant that cannot be combined further |
+| **Essential Prime Implicant (EPI)** | A PI that is the **only** one covering some minterm - must be in the answer |
+| **Don't-care** | Input combination whose output does not matter; used when combining, but **not** required to be covered |
 
 ### Steps
-1. Write every minterm in binary and group them by their **count of 1-bits**.
-2. Compare terms in **adjacent** groups; if they differ by exactly **one** bit, combine them (replace that bit with a dash `-`).
-3. Repeat step 2 on the newly combined terms until nothing more can be combined — the terms left over are the **Prime Implicants**.
-4. Build a **Prime Implicant table**: rows = prime implicants, columns = original minterms; mark which PI covers which minterm.
-5. Any minterm covered by only **one** PI makes that PI **essential** — include all essential PIs in the answer.
-6. Combine the essential PIs (and any extra PIs still needed to cover leftover minterms) into the final simplified expression.
+1. Convert each minterm to binary and **group by the number of 1s**.
+2. Compare terms in **adjacent groups**; if they differ in exactly **one** bit, combine them and put a dash `-` in that bit. Tick the terms used.
+3. Repeat step 2 on the new terms (dashes must be in the same position) until nothing combines.
+4. Un-ticked terms are the **Prime Implicants**.
+5. Build the **PI table** (rows = PIs, columns = minterms) and mark coverage.
+6. A column with a single mark gives an **Essential PI**; take all EPIs.
+7. Cover any minterm still left with the fewest extra PIs.
+8. Write the final SOP; a dash means that variable is dropped; 1 = variable, 0 = complemented variable.
 
-### Worked example (summary)
-- `F(A,B,C,D) = Σm(0,1,2,4,6,8,9,11,13,15)` simplifies, after grouping and combining through the tabulation steps, to: **F = B'C' + A'D' + AD**.
+### Worked example 1 (4 variables)
+Simplify `F(A,B,C,D) = Sum m(0,1,2,4,6,8,9,11,13,15)`.
+
+**Column 1** (grouped by count of 1s):
+| Group | Minterm | Binary |
+|---|---|---|
+| 0 | 0 | 0000 |
+| 1 | 1 | 0001 |
+| 1 | 2 | 0010 |
+| 1 | 4 | 0100 |
+| 1 | 8 | 1000 |
+| 2 | 6 | 0110 |
+| 2 | 9 | 1001 |
+| 3 | 11 | 1011 |
+| 3 | 13 | 1101 |
+| 4 | 15 | 1111 |
+
+**Column 2** (pairs differing by one bit): 0-1 (000-), 0-2 (00-0), 0-4 (0-00), 0-8 (-000), 2-6 (0-10), 4-6 (01-0), 1-9 (-001), 8-9 (100-), 9-11 (10-1), 9-13 (1-01), 11-15 (1-11), 13-15 (11-1).
+
+**Column 3**: 0,1,8,9 (-00-); 0,2,4,6 (0--0); 9,11,13,15 (1--1). Nothing more combines, so these three are the **prime implicants**:
+- `-00-` = **B'C'** (minterms 0,1,8,9)
+- `0--0` = **A'D'** (minterms 0,2,4,6)
+- `1--1` = **AD** (minterms 9,11,13,15)
+
+**PI table**: minterm 1 only in B'C'; minterms 2, 4, 6 only in A'D'; minterms 11, 13, 15 only in AD - all three are essential and together cover every minterm.
+
+**Result: F = B'C' + A'D' + AD**
+
+### Worked example 2 (7 variables, single PI)
+`F(A,B,C,D,E,F,G) = Sum m(20,28,52,60)` -> all four minterms combine into one implicant, giving **F = A'CEF'G'** (from the GfG worked example). This shows QM works where a K-map cannot easily.
+
+### Worked example 3 (with don't-cares, own example)
+`F = Sum m(1,3,7) + d(5)` (3 variables A,B,C): binaries 001, 011, 101(d), 111. Combine 1-3 (0-1), 1-5 (-01), 3-7 (-11), 5-7 (1-1); then 1,3,5,7 -> `--1` = C. So **F = C**. The don't-care 5 helped make a bigger group.
+
+### K-map vs QM
+| Aspect | K-map | Quine-McCluskey |
+|---|---|---|
+| Method | Visual grouping | Tabular, algorithmic |
+| Best for | Up to 4 (maybe 5-6) variables | Any number of variables |
+| Computer-friendly | No | Yes |
+| Speed for small problems | Faster | Slower |
+| Error risk | Missed groups | Arithmetic/tabulation slips |
 
 ### Advantages and disadvantages
 | Advantages | Disadvantages |
 |---|---|
-| Works for **any** number of variables, unlike K-maps | Table size grows fast — many comparisons needed |
-| No visual pattern-spotting needed — fully systematic | Slower than a K-map for small (≤4-variable) problems |
-| Guarantees the true minimal SOP/POS | Manual use becomes impractical beyond ~6–7 variables — better suited to computer programs |
+| Works for **any** number of variables | Comparisons grow rapidly with variables |
+| Fully systematic, no pattern-spotting | Slower than K-map for <= 4 variables |
+| Guarantees the true minimal SOP/POS | Tables get huge; manual use impractical beyond ~6-7 variables |
+| Easy to program | Better suited for computers than hand work |
 
-*Source (GfG): Quine McCluskey Method — https://www.geeksforgeeks.org/quine-mccluskey-method/*
+### Common exam traps & quick MCQ facts
+- QM is also called the **tabulation method**.
+- First step: group minterms by the **number of 1s** in the binary code.
+- Only terms in **adjacent groups** that differ by **exactly one bit** can combine.
+- A dash `-` marks an eliminated variable.
+- Un-combined terms = **prime implicants**; EPI covers a minterm no other PI covers.
+- Don't-cares are used for combining but are not listed as columns in the PI table.
+- QM is preferred over K-map for **5+ variables**.
+- QM gives minimal SOP, and (using zeros) minimal POS.
+- Result of example: F = B'C' + A'D' + AD.
+
+### How to answer the previous questions
+- This topic has no direct previous-year question yet. Likely patterns:
+  - **"Simplify F using Quine-McCluskey"**: group, combine, find PIs, PI table, EPIs, write answer (follow worked example 1).
+  - **"Define prime implicant / essential prime implicant"**: use the key-terms table.
+  - **"Compare K-map and QM"**: use the comparison table.
+
+*Source (GfG): Quine McCluskey Method — https://www.geeksforgeeks.org/quine-mccluskey-method/ ; worked example 3 is the author's own simple example (not from GfG)*
 
 ## Hazards in Digital Circuits (Static & Dynamic) (0, 0)
 
 **Why it may come:** propagation delay and timing are natural exam extensions once K-map/Boolean simplification and flip-flop timing are already tested; "hazards" is the standard next concept explaining **why** real circuits can briefly glitch even when the logic is correct on paper.
 
 ### What is a hazard?
-- A **hazard** is a **temporary, unwanted glitch** in a circuit's output, caused by different signal paths having **different propagation delays** — so a change doesn't reach every part of the circuit at exactly the same instant.
+- A **hazard** is a **temporary, unwanted glitch** in the output of a combinational circuit. It happens because signals travel through different paths with **different propagation delays** (a race condition), so a change does not reach every gate at the same instant.
+- Hazards are about **timing**, not about wrong Boolean logic. The final (steady) output is still correct; only the transition is wrong.
 
 ```mermaid
 flowchart LR
-    A[Input changes] --> B[Path 1: short delay]
-    A --> C[Path 2: longer delay]
-    B --> D[Output momentarily wrong]
+    A["Input changes"] --> B["Path 1: short delay"]
+    A --> C["Path 2: longer delay"]
+    B --> D["Gate: output momentarily wrong"]
     C --> D
 ```
 
 ### Static hazard
-- Output is **supposed to stay the same**, but **briefly glitches** before settling back to the correct value.
+- The output is **supposed to stay constant** but **briefly changes** and returns.
+
 | Type | What happens |
 |---|---|
-| **Static-1 hazard** | Output should stay **1**, but dips to 0 momentarily |
-| **Static-0 hazard** | Output should stay **0**, but jumps to 1 momentarily |
-- Occurs in ordinary **combinational** circuits and is usually **easy to fix**: add a small **redundant gate/term** (a "consensus" term) that covers the transition, or add a delay buffer.
+| **Static-1 hazard** | Output should stay 1, but dips 1 -> 0 -> 1 |
+| **Static-0 hazard** | Output should stay 0, but jumps 0 -> 1 -> 0 |
+
+- Occurs in ordinary **combinational** circuits; **easy to fix**.
+
+#### Worked example (static-1)
+`F = AB + A'C` with B = C = 1. F should stay 1 when A changes 1 -> 0.
+1. When A = 1: AB = 1, so F = 1.
+2. When A = 0: A'C = 1, so F = 1.
+3. But A' is produced by an inverter, so A' rises **later** than A falls. For a short moment AB has already gone 0 while A'C is not yet 1, so F is briefly 0. This is a static-1 hazard.
+4. **Fix**: add the redundant (consensus) term **BC**: `F = AB + A'C + BC`. BC stays 1 during the change and covers the gap.
+- In a **K-map**, a static-1 hazard exists when two adjacent 1s are in **different** groups; adding a group that overlaps both removes it.
 
 ### Dynamic hazard
-- Output is supposed to change **once** (0→1 or 1→0) but instead **oscillates multiple times** before settling on the correct final value.
-- Happens only in **multilevel** circuits (more than 2 levels of gates), where several different-delay paths interact.
-- **Much harder to fix** than a static hazard — cannot be removed with simple delay elements; needs careful redesign (or a fully synchronous design with edge-triggered flip-flops so glitches settle before the next clock edge is sampled).
+- The output should change **once** (0 -> 1 or 1 -> 0) but instead changes **several times** (for example 0 -> 1 -> 0 -> 1) before settling.
+- Occurs only in **multilevel** circuits (more than two levels of gates), where three or more paths with different delays interact.
+- **Hard to fix**; cannot be removed by simply adding delay elements. It is removed by removing the static-1 hazards and by proper **synchronous** design with edge-triggered flip-flops so glitches settle before the next clock edge.
 
 ### Comparison
-| Aspect | Static Hazard | Dynamic Hazard |
+| Aspect | Static hazard | Dynamic hazard |
 |---|---|---|
 | Output should | Stay constant | Change exactly once |
+| What is seen | A single momentary glitch | Multiple transitions before settling |
 | Occurs in | Any combinational circuit | Only multilevel circuits |
-| Fix difficulty | Easy (extra gate/delay) | Hard |
+| Fix difficulty | Easy (redundant gate, buffer/delay) | Complex (synchronous design) |
+| Elimination method | Redundant gates or buffers | Proper synchronous circuit design |
 
-*Source (GfG): Difference Between Static and Dynamic Hazard — https://www.geeksforgeeks.org/digital-logic/difference-between-static-and-dynamic-hazard-need-updated-diagrams/*
+### Hazard-free design / prevention
+- Add **redundant (consensus) product terms** for adjacent minterms in different groups.
+- Use fewer gate levels and simpler gates.
+- Use **synchronous** circuits with proper clocking and **edge-triggered** flip-flops.
+- Do timing analysis during design.
+- Hazards matter when the output drives a clock, set/reset or asynchronous input (a glitch can falsely trigger it).
+
+### Related terms
+| Term | Meaning |
+|---|---|
+| **Propagation delay** | Time for an input change to reach the output |
+| **Glitch** | The short unwanted pulse itself |
+| **Race condition** | Two signals racing along different-delay paths |
+
+### Common exam traps & quick MCQ facts
+- Hazard = glitch caused by **unequal path delays**.
+- Static-1: should be 1, dips to 0. Static-0: should be 0, spikes to 1.
+- Static hazards occur in **combinational** circuits; dynamic hazards only in **multilevel** circuits.
+- Static hazard fix: **redundant gate / consensus term** (or a buffer delay).
+- Dynamic hazard fix: **synchronous design**, remove static-1 hazards.
+- Adding delay elements does **not** cure dynamic hazards.
+- A static-1 hazard in a K-map appears when adjacent 1s are not covered by a common group.
+- Hazards do not change the steady-state output.
+
+### How to answer the previous questions
+- This topic has no direct previous-year question yet. Likely patterns:
+  - **"What is a hazard? Types?"**: definition + static (0/1) + dynamic.
+  - **"Difference between static and dynamic hazard"**: the comparison table.
+  - **"How to remove a static hazard from F = AB + A'C?"**: add BC (worked example).
+
+*Source (GfG): Difference Between Static and Dynamic Hazard — https://www.geeksforgeeks.org/digital-logic/difference-between-static-and-dynamic-hazard-need-updated-diagrams/ ; the F = AB + A'C worked example is standard textbook material (not from GfG)*
