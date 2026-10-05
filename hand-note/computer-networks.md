@@ -8881,42 +8881,71 @@ The controller decides. The switches only carry out its rules.
 ## First-Hop Redundancy (VRRP & HSRP) (0, 1)
 
 ### Why is it needed?
-Hosts in a LAN use one **default gateway** (a router). If that router fails, all hosts lose access outside the LAN. **First-Hop Redundancy Protocols (FHRP)** remove this **single point of failure**. Two or more routers share a **virtual IP address and a virtual MAC address**. Hosts use the virtual IP as their gateway, so if one router dies another takes over automatically and the hosts do not change any setting.
+Hosts in a LAN use one **default gateway** (a router). If that router fails, every host loses access outside the LAN: a **single point of failure**. **First-Hop Redundancy Protocols (FHRP)** automatically replace a failed gateway router with a working backup. They are a *class* of protocols, not one protocol: **HSRP, VRRP and GLBP**.
+- **Analogy:** a school with one main gate guard. If he is sick, nobody can leave. With FHRP there are two guards but students always say "the gate guard" (the virtual identity); if one is absent, the other answers.
+- **Core mechanism:** two or more routers share a **virtual IP address and virtual MAC address**. Hosts use the virtual IP as their default gateway. If the active router dies, the standby takes over the virtual addresses and hosts change **no** setting.
 
-### HSRP – Hot Standby Router Protocol
+### How it works (step by step)
+1. Routers R1 and R2 are configured in one group with virtual IP 192.168.1.1.
+2. Routers exchange **hello / advertisement** messages and **elect** one forwarder (highest priority; tie = highest interface IP).
+3. The winner answers ARP for the virtual IP with the virtual MAC and forwards traffic.
+4. The other router monitors the hellos.
+5. If the hellos stop (hold time expires), the backup becomes the forwarder and keeps the same virtual IP/MAC. Failover takes only seconds.
+6. With **preemption**, a recovered higher-priority router takes the role back.
+
+### HSRP - Hot Standby Router Protocol
 - **Cisco proprietary** (RFC 2281), UDP port **1985**.
-- Roles: one **Active** router forwards traffic; one **Standby** router is ready to take over; other routers are in **Listen** state.
-- Hello messages go to multicast **224.0.0.2** every **3 s** (hold time 10 s).
-- **Election:** highest priority (1–255, default 100), then highest interface IP. Preemption is **off by default**.
-- Virtual MAC: `0000.0c07.acXX`.
+- Roles: one **Active** router forwards traffic; one **Standby** is ready; other routers are in **Listen** state.
+- States (GfG): Disabled -> Init -> Listen -> Speak -> Standby -> Active.
+- **Hello** to multicast **224.0.0.2** every **3 s** (hold time 10 s).
+- **Election:** highest priority (1-255, **default 100**), then highest interface IP.
+- **Preemption: disabled by default.**
+- Virtual MAC: `0000.0c07.acXX` (XX = group number).
 
-### VRRP – Virtual Router Redundancy Protocol
-- **Open standard** (RFC 5798). IP **protocol number 112**, multicast **224.0.0.18**.
-- Roles: one **Master** router forwards traffic; all others are **Backup**.
-- The Master sends **advertisements every 1 second**; if backups stop hearing them, a Backup becomes Master.
-- **Election:** highest priority (1–255, default 100), then highest IP. **Preemption is on by default.**
-- The virtual IP can even be the same as a router's real IP. VRRPv2 is IPv4 only; VRRPv3 supports IPv4 and IPv6.
+### VRRP - Virtual Router Redundancy Protocol
+- **Open standard** (RFC 5798). Uses IP **protocol number 112**, multicast **224.0.0.18**.
+- Roles: one **Master** forwards traffic; all others are **Backup**.
+- The Master sends **advertisements every 1 second**; if backups stop hearing them, one becomes Master.
+- **Election:** highest priority (1-255, default 100), then highest IP. **Preemption: enabled by default.**
+- The virtual IP **can be the same as a router's real IP** (that router becomes Master with priority 255).
+- **VRRPv2 = IPv4 only; VRRPv3 = IPv4 and IPv6.**
 - Virtual MAC: `0000.5e00.01XX`.
 
-### GLBP – Gateway Load Balancing Protocol
-- Cisco proprietary, port 3222, multicast **224.0.0.102**, hello every 3 s.
-- Unlike HSRP and VRRP it does **real load balancing**: all routers in the group can forward traffic (up to 4 **AVFs – Active Virtual Forwarders**). The **AVG (Active Virtual Gateway)** answers ARP requests and gives each AVF its own virtual MAC, so hosts spread over several routers.
-- Load-balancing schemes: round-robin, weighted, host-dependent.
+### GLBP - Gateway Load Balancing Protocol
+- **Cisco proprietary**, port **3222**, multicast **224.0.0.102**, hello every 3 s, preemption disabled by default.
+- Unlike HSRP and VRRP, it does **real load balancing**: all routers in the group forward traffic.
+
+| Component | Function | Quantity |
+|---|---|---|
+| **AVG** (Active Virtual Gateway) | Answers ARP requests; assigns a virtual MAC to each AVF | 1 per group |
+| **AVF** (Active Virtual Forwarder) | Forwards data traffic | Up to **4** per group |
+- The AVG hands out different virtual MACs in ARP replies, so hosts spread across several routers while keeping a **single virtual IP**.
+- Load-balancing schemes (not from GfG): round-robin, weighted, host-dependent.
 
 ### HSRP vs VRRP vs GLBP
 
 | Point | HSRP | VRRP | GLBP |
 |---|---|---|---|
-| Standard | Cisco proprietary | Open (RFC 5798) | Cisco proprietary |
-| Roles | Active / Standby | Master / Backup | AVG / AVF / AVS |
+| Standard | Cisco proprietary | **Open (RFC 5798)** | Cisco proprietary |
+| Roles | Active / Standby | Master / Backup | AVG / AVF |
 | Multicast | 224.0.0.2 | 224.0.0.18 | 224.0.0.102 |
-| Default preemption | Disabled | Enabled | Disabled |
+| Port / protocol | UDP 1985 | IP protocol 112 | UDP 3222 |
+| Default preemption | Disabled | **Enabled** | Disabled |
 | Active forwarders | 1 | 1 | Up to 4 |
-| Load balancing | No | No | Yes |
+| Load balancing | No | No | **Yes** |
 | Hello timer | 3 s | 1 s | 3 s |
+| Default priority | 100 | 100 | 100 |
 | Virtual IP | Separate address | Can equal a real IP | Separate address |
 
-**Benefit:** high availability. No PC needs a new gateway setting when a router fails.
+### Worked example (election)
+Routers: R1 priority 110 IP 192.168.1.2; R2 priority 100 IP 192.168.1.3; R3 priority 100 IP 192.168.1.4.
+- Highest priority = R1 -> **Active / Master**.
+- Between R2 and R3 (tie on 100), the higher IP wins -> R3 is **Standby** (HSRP) or the next Backup candidate (VRRP).
+- If R1 fails, R3 takes over. If R1 returns: VRRP (preemption on) gives the role back to R1; HSRP (preemption off) keeps R3 unless preemption is configured.
+
+### Benefits and limits
+- **Benefits:** high availability, automatic failover, no host reconfiguration, one stable gateway address.
+- **Limits:** HSRP and GLBP are Cisco-only; HSRP/VRRP leave the standby router idle (wasted capacity); needs careful priority and tracking design.
 
 ```mermaid
 flowchart TD
@@ -8928,93 +8957,167 @@ flowchart TD
 ```
 PCs always use the virtual IP. Router B silently takes over if Router A stops answering.
 
-*Source (GfG): firsthop-redundancy-protocol, hsrp-vs-vrrp-vs-glbp-protocols — https://www.geeksforgeeks.org/computer-networks/firsthop-redundancy-protocol/*
+### Common exam traps & quick MCQ facts
+- FHRP removes the **default gateway single point of failure**.
+- **VRRP = open standard** (RFC 5798); HSRP and GLBP = Cisco proprietary.
+- VRRP roles: **Master / Backup**; HSRP: **Active / Standby**.
+- VRRP uses **IP protocol 112**, multicast **224.0.0.18**; HSRP uses UDP **1985**, 224.0.0.2; GLBP UDP 3222, 224.0.0.102.
+- VRRP preemption is **on by default**; HSRP/GLBP **off**.
+- Only **GLBP load-balances** (up to 4 AVFs).
+- Default priority = **100**; range 1-255.
+- VRRP hello (advertisement) = **1 s**; HSRP/GLBP = 3 s.
+- VRRPv3 supports IPv6.
+- Hosts use the **virtual IP** as default gateway.
+
+### How to answer the previous questions
+- **"State the network protocol of VRRP"** -> VRRP (Virtual Router Redundancy Protocol): open standard RFC 5798, IP protocol 112, multicast 224.0.0.18; Master/Backup routers share a virtual IP; Master advertises every second; election by priority then IP; preemption on by default. Add one line on HSRP/GLBP for contrast and the diagram.
+
+*Source (GfG): firsthop-redundancy-protocol, hsrp-vs-vrrp-vs-glbp-protocols — https://www.geeksforgeeks.org/computer-networks/firsthop-redundancy-protocol/ . The election example, HSRP hold time, virtual MAC formats and the limits list are standard knowledge (not from GfG).*
 
 **Previous Written questions:**
 - **State the network protocol of VRRP?** *[DESCO Sub-Assistant Engineer 20.06.2025 compact it 1359 (ET: BUET)]*
 ## Network Design (Hierarchical Model, Redundancy & High Availability) (0, 0)
 
-**Why it may come in exams:** the syllabus already asks Subnetting, VLSM, Routing and Topologies one by one — "network designing" is the natural combined question that ties all of them together (design a campus/office network, or explain how to make one reliable). Several banks (Bangladesh Bank, combined bank exams) like scenario-style design questions.
+**Why it may come in exams:** the syllabus already asks Subnetting, VLSM, Routing and Topologies one by one - "network designing" is the natural combined question that ties all of them together (design a campus/office network, or explain how to make one reliable). Several banks like scenario-style design questions.
 
 ### What network design means
-- Network design is the process of **placing devices and links** in a network so it follows structured engineering principles: **hierarchy**, **modularity**, **resiliency**, and **flexibility**.
-- Old, flat designs (every device plugged into a shared hub/switch) become hard to manage as the network grows — broadcast traffic and unwanted traffic are hard to control or filter. A **hierarchical design** breaks the network into layers so each layer has one clear job, which makes the whole network easier to plan, secure, and expand.
+- Network design is the process of **placing devices and links** so the network follows structured engineering principles. GfG lists four: 
+  - **Hierarchy** - divide a complex network into manageable layers.
+  - **Modularity** - use specialised functional modules so each is easy to build and replace.
+  - **Resiliency** - cope with expected events (maintenance) and unexpected ones (failures, attacks).
+  - **Flexibility** - expand without rebuilding.
+- **Why hierarchical?** Old **flat** designs (every device on shared hubs/switches) become slow as they grow; broadcast and unwanted traffic is hard to control or filter. A **hierarchical design** gives each layer one clear job, so the network is easier to plan, secure, troubleshoot and expand. It is the industry best practice for networks that are **reliable, resilient, scalable and cost-effective**.
+- **Analogy:** a country road system - village roads (access), district roads (distribution), highways (core).
 
 ### The 3-layer hierarchical model
+
 | Layer | Job | Typical features |
 |---|---|---|
-| **Access layer** | Where end-user devices (PC, printer, phone) connect to the network — the network's "edge" | Layer 2 switching, port security, QoS, ARP inspection |
-| **Distribution layer** | The boundary between access and core; aggregates traffic from many access switches | Routing (OSPF/EIGRP), access control lists (policy-based filtering), redundancy, load balancing |
-| **Core layer** | The network's backbone — moves traffic between distribution blocks as fast as possible | High-speed switching only; avoids heavy security/filtering work so it stays fast; built for reliability and fault tolerance |
+| **Access layer** | Where end-user devices (PC, printer, phone, AP) connect - the network edge | Layer 2 switching, **port security**, QoS, ARP inspection, discovery protocols (CDP/LLDP) |
+| **Distribution layer** | Boundary between access and core; **aggregates** traffic from many access switches | Routing (OSPF/EIGRP), **ACLs** (policy-based filtering), redundancy, load balancing, inter-VLAN routing |
+| **Core layer** | The **backbone**; moves traffic between distribution blocks as fast as possible | High-speed switching only; avoids CPU-heavy security/filtering; built for reliability and fault tolerance |
 
 ```mermaid
 flowchart TD
-    Core["Core Layer — high-speed backbone"]
-    D1["Distribution Layer — routing, ACL, redundancy"]
-    D2["Distribution Layer — routing, ACL, redundancy"]
-    A1["Access Layer — end-user switches"]
-    A2["Access Layer — end-user switches"]
+    Core["Core Layer - high-speed backbone"]
+    D1["Distribution Layer - routing, ACL, redundancy"]
+    D2["Distribution Layer - routing, ACL, redundancy"]
+    A1["Access Layer - end-user switches"]
+    A2["Access Layer - end-user switches"]
     Core --> D1
     Core --> D2
     D1 --> A1
     D2 --> A2
 ```
 
-- **Collapsed core (2-tier design):** for a small office/branch, the distribution and core layers are merged into a single device. This is cheaper and simpler while keeping most of the benefits of the full 3-tier design — common in small-scale enterprise design questions.
+- **Collapsed core (2-tier design):** in a small office or branch, distribution and core are merged into one device. Cheaper and simpler but keeps most benefits of the 3-tier model.
+- **Benefits of the hierarchy:** easier fault isolation, simpler troubleshooting, scalability (add a block without touching others), predictable performance, cost saving (use cheap switches at the access layer), policy applied in one layer.
 
 ### Redundancy and high availability
-- **High Availability (HA)** means the network keeps serving users without going down. It is measured as: `Availability = (Minutes in month − Downtime minutes) × 100 / Minutes in month`.
-- **Redundancy** means adding backup paths, devices, or resources so one failure does not bring the network down. Four common types:
+- **High Availability (HA):** the network keeps serving users with minimal downtime.
+  - Formula (GfG): `Availability % = (Minutes in month - Downtime minutes) x 100 / Minutes in month`.
+  - **Worked example:** a 30-day month has 30 x 24 x 60 = 43,200 minutes. With 43.2 minutes of downtime: (43,200 - 43.2) x 100 / 43,200 = **99.9%** ("three nines"). 99.99% allows only about 4.3 minutes per month. (Calculation is ours, not from GfG.)
+- **Redundancy:** adding backup paths, devices or resources so a single failure does not stop the network.
 
 | Redundancy type | Protects against |
 |---|---|
-| **Power redundancy** | Power supply/electricity failure |
-| **Data redundancy** | Data loss (backups/secondary storage) |
-| **Geographic redundancy** | A disaster at one site (network spans multiple locations) |
-| **Pathway redundancy** | A single link/route failing (multiple alternate paths exist) |
+| **Power redundancy** | Electricity or power-supply failure (UPS, generator, dual PSU) |
+| **Data redundancy** | Data loss (backups, RAID, secondary storage) |
+| **Geographic redundancy** | A disaster at one site (multiple locations, disaster-recovery site) |
+| **Pathway redundancy** | A single link or route failing (multiple alternate paths) |
 
-- **Design principles that support HA:**
-  - **Load balancing** — spread traffic across multiple servers/links (Round Robin, Source-IP Hash, Least Connections).
-  - **Failover** — a standby device automatically takes over the instant the active one fails, with no manual action needed.
-  - **Redundancy protocols by layer** — Layer 1/2 uses Link Aggregation (LACP) and Spanning Tree Protocol (STP/RSTP) so backup links don't cause loops; Layer 3 uses First-Hop Redundancy Protocols like HSRP and dynamic routing (OSPF, EIGRP, BGP) so a router failure doesn't strand a subnet.
-  - **Security in the design** — firewalls at the boundary, secured Wi-Fi, and controlled device access are part of the design, not an afterthought.
-  - **Regular testing** — failover and load tests, plus documentation, so the redundancy actually works when it is needed.
+### Design principles that support HA
+- **Load balancing** - spread traffic over multiple servers or links (Round Robin, Source-IP Hash, Least Connections).
+- **Failover** - a standby device automatically takes over the instant the active one fails, with no manual action.
+- **Redundancy protocols by layer:**
+  - Layer 1/2: **Link Aggregation (LACP)** and **Spanning Tree Protocol (STP/RSTP)** so backup links do not cause loops.
+  - Layer 3: **First-Hop Redundancy Protocols (HSRP, VRRP)** and dynamic routing (**OSPF, EIGRP, BGP**) so a router failure does not strand a subnet.
+- **Security in the design** - firewalls at the boundary, secured Wi-Fi, controlled device access.
+- **Regular testing and documentation** - failover and load tests so redundancy works when needed.
 
-*Source (GfG): Hierarchical Network Design, Network Design Principles for High Availability and Redundancy — https://www.geeksforgeeks.org/computer-networks/hierarchical-network-design/ , https://www.geeksforgeeks.org/network-design-principles-for-high-availability-and-redundancy/*
+### Worked design scenario (answer template)
+"Design a network for a 3-floor office with 150 users and a server room."
+1. **Access:** one managed switch per floor (VLAN per department, port security).
+2. **Distribution/core (collapsed):** two Layer-3 switches linked together; each access switch connects to **both** (pathway redundancy); STP/LACP prevent loops; HSRP/VRRP gives a redundant default gateway.
+3. **Servers:** in a separate VLAN/DMZ behind a firewall; dual power supply and UPS.
+4. **Internet:** two ISP links with failover; firewall at the edge.
+5. **Addressing:** one subnet per VLAN (VLSM), DHCP for users, static IPs for servers.
+6. **Backup:** daily data backup and an off-site copy.
+(Scenario is an illustrative template, not from GfG.)
+
+### Common exam traps & quick MCQ facts
+- 3 layers: **Access, Distribution, Core**.
+- Access = end devices, port security; Distribution = policy, ACLs, routing, aggregation; Core = fast backbone, no heavy filtering.
+- **Collapsed core** = 2-tier for small networks.
+- Four design principles: hierarchy, modularity, resiliency, flexibility.
+- Four redundancy types: power, data, geographic, pathway.
+- Redundant links need **STP** to avoid loops.
+- Redundant gateways use **HSRP / VRRP**.
+- More "nines" = less downtime (99.999% about 5 min per year).
+- Core layer should **not** apply CPU-heavy security services.
+- Failover = automatic switchover to the standby.
+
+### How to answer the previous questions
+This topic has no direct past question. Likely forms: "Explain the 3-layer hierarchical model", "How do you make a network highly available?", "Design a network for an organisation". Answer with: principles -> 3-layer table and diagram -> collapsed core -> redundancy types -> HA protocols -> the scenario template above.
+
+*Source (GfG): Hierarchical Network Design, Network Design Principles for High Availability and Redundancy — https://www.geeksforgeeks.org/computer-networks/hierarchical-network-design/ , https://www.geeksforgeeks.org/network-design-principles-for-high-availability-and-redundancy/ . The availability worked example and the design scenario are our own illustrations (not from GfG).*
 
 ## IPv4 to IPv6 Transition Mechanisms (0, 0)
 
+**Why it may come in exams:** IPv6 already has many MCQ and written questions, so the next step is asking *how* the two versions coexist.
+
 ### The problem
-IPv4 and IPv6 **cannot talk to each other directly**, and IPv6 cannot run on IPv4-only hardware. The world cannot switch in one day, so **transition mechanisms** let both live together while networks migrate.
+IPv4 uses **32-bit** addresses and is running out; IPv6 uses **128-bit** addresses ("trillions" of unique IPs). But IPv4 and IPv6 **cannot talk to each other directly**, and IPv6 cannot run on IPv4-only hardware. The world cannot switch in one day, so **transition means co-existence, not replacement** (GfG). Transition mechanisms let both live together while networks migrate.
+- **Analogy:** two countries with different languages need an interpreter (translation), a bilingual person (dual stack) or a sealed envelope carried through the other country (tunneling).
+
+GfG names **three primary technologies**: dual-stack, tunneling, NAT-PT.
 
 ### 1. Dual stack
-A device or router runs **both IPv4 and IPv6 at the same time**. A router interface can hold both an IPv4 and an IPv6 address. The host uses whichever version the other side supports.
-- Pros: devices keep their original IP addresses, direct communication with both kinds of hosts, little disruption. Cons: needs dual-capable routers, more complex configuration, needs both address types.
+A device or router runs **both IPv4 and IPv6 at the same time**. A router interface holds both an IPv4 and an IPv6 address, so hosts of either version can reach a common dual-configured server without changing their own addresses. The host uses whichever version the other side supports (DNS tells it which).
+- **Pros:** devices keep their original addresses, direct communication with both kinds of hosts, little disruption, easy to understand.
+- **Cons:** needs dual-capable routers and hosts, more complex configuration, needs **both** address types (IPv4 shortage remains), more memory and processing.
 
 ### 2. Tunneling
-**Encapsulating** packets of one version inside packets of the other (usually **IPv6 inside IPv4**) so they can cross an incompatible network. The tunnel entry adds an outer IPv4 header; the exit removes it.
-- Pros: isolated IPv6 networks can communicate across IPv4, uses existing infrastructure. Cons: extra overhead and processing delay.
-- **6to4:** forwards IPv6 over an IPv4 network **without manual tunnel configuration**. 6to4 routers automatically encapsulate and use the prefix **`2002::/16`**. Simple, but needs public IPv4 addresses and struggles with NAT.
-- **Teredo:** gives IPv6 connectivity to hosts **behind an IPv4 NAT**. It wraps IPv6 packets in **UDP** packets; a **Teredo server** helps set up the tunnel and a **Teredo relay** routes the traffic. Good for home networks.
-- **ISATAP (Intra-Site Automatic Tunnel Addressing Protocol):** IPv6-in-IPv4 tunnels **inside one organisation**, letting hosts talk to both IPv6 and IPv4 devices through an ISATAP router. Not for communication between organisations.
-- Also: manual tunnels (6in4) and **GRE** tunnels.
+**Encapsulating** packets of one version inside packets of the other (usually **IPv6 inside IPv4**; the reverse is also possible) so they can cross an incompatible transit network. The **tunnel entry** router adds an outer IPv4 header; the **tunnel exit** router removes it.
+- **Pros:** isolated IPv6 networks can communicate across IPv4; uses existing infrastructure.
+- **Cons:** extra header overhead (for IPv6-in-IPv4, 20 extra bytes) and processing delay; harder troubleshooting; MTU/fragmentation issues.
+- **Common tunnel types (not from GfG):**
+  - **Manual tunnels (6in4)** and **GRE** tunnels: configured by hand between two endpoints.
+  - **6to4:** automatic tunneling over IPv4 using the prefix **`2002::/16`** (the 32-bit IPv4 address of the router is embedded in the IPv6 prefix). Needs public IPv4 addresses and struggles with NAT.
+  - **Teredo:** IPv6 for hosts **behind an IPv4 NAT**; wraps IPv6 packets in **UDP**; uses a **Teredo server** and **relay**.
+  - **ISATAP (Intra-Site Automatic Tunnel Addressing Protocol):** IPv6-in-IPv4 inside one organisation through an ISATAP router; not for communication between organisations.
 
 ### 3. Translation (NAT-PT)
-**NAT Protocol Translation** removes the header of one IP version and adds the other, so each end thinks the other uses its own version. Newer versions: **NAT64 with DNS64** (lets IPv6-only clients reach IPv4 servers) and **464XLAT** (common on mobile networks).
-- Pros: communication without dual stack, networks need little awareness. Cons: header changes can break some applications, needs dedicated translators in the path.
+**NAT Protocol Translation (NAT-PT)** is a device that **removes the header of the first (sender) IP version and adds the header of the second (receiver) version**. Each side believes the other uses its own version. It allows IPv6-only and IPv4-only hosts to talk without either being dual-stack.
+- **Pros:** communication without dual stack; hosts need little awareness.
+- **Cons:** header changes can break some applications (e.g. those that carry IP addresses in data); needs dedicated translators in the path; single point of failure.
+- **Newer forms (not from GfG):** **NAT64 with DNS64** (lets IPv6-only clients reach IPv4 servers; DNS64 makes fake AAAA records) and **464XLAT** (common on mobile networks). NAT-PT itself was later deprecated in favour of NAT64.
 
 ### Comparison
 
-| Method | Idea | Use case |
-|---|---|---|
-| Dual stack | Run both protocols | Best when possible |
-| Tunneling | Wrap IPv6 in IPv4 | Cross IPv4-only links |
-| Translation | Convert packets | IPv6-only ↔ IPv4-only hosts |
+| Method | Idea | Use case | Main drawback |
+|---|---|---|---|
+| Dual stack | Run both protocols | Best option when possible | Needs both address types, more complexity |
+| Tunneling | Wrap IPv6 in IPv4 (or reverse) | Cross IPv4-only links | Overhead, delay |
+| Translation (NAT-PT / NAT64) | Convert headers | IPv6-only <-> IPv4-only hosts | May break applications |
+
+### Worked example: 6to4 prefix (not from GfG)
+Router public IPv4 = **192.0.2.1**.
+1. Convert each byte to hex: 192 = C0, 0 = 00, 2 = 02, 1 = 01 -> `C000:0201`.
+2. 6to4 prefix = `2002:` + `C000:0201` -> **`2002:C000:0201::/48`**.
+3. The site's IPv6 network sits under this /48, and IPv4 networks route the encapsulated packets to 192.0.2.1.
+
+### Packet picture of tunneling
+```
+[ Outer IPv4 header | IPv6 header | TCP/UDP data ]
+   added at tunnel entry, removed at tunnel exit
+```
+The IPv4 network only sees and routes the outer IPv4 header (IP protocol number **41** for IPv6-in-IPv4; not from GfG).
 
 ### Useful IPv6 facts for this topic
-IPv6 header: fixed 40 bytes, no checksum, fragmentation only by the sender. IPv6 has 128-bit addresses and needs no NAT. One past MCQ asked for the name of IPv4 packets encapsulated in IPv6 (tunneling).
-
-**Why it may come in exams:** IPv6 already has 13 MCQ and 13 written questions, so the next step is asking *how* the two versions coexist.
+- IPv6 header: fixed **40 bytes**, no header checksum, routers do not fragment (only the sender does).
+- 128-bit addresses, so **no NAT needed**.
+- Past MCQ: the technique of carrying one version's packets inside the other = **tunneling**.
 
 ```mermaid
 flowchart LR
@@ -9025,32 +9128,106 @@ flowchart LR
 ```
 The IPv6 packet rides inside an IPv4 wrapper across the old network and is unwrapped at the other side.
 
-*Source (GfG): transition-from-ipv4-to-ipv6-address, ipv6-transition-mechanisms — https://www.geeksforgeeks.org/transition-from-ipv4-to-ipv6-address/*
+### Common exam traps & quick MCQ facts
+- Three GfG methods: **dual stack, tunneling, NAT-PT**.
+- Transition = **co-existence**, not replacement.
+- IPv4 and IPv6 are **not directly compatible**.
+- **Tunneling = encapsulation** of one IP version in another.
+- **Dual stack** = both protocols on the same device; keeps original addresses.
+- **NAT-PT** swaps the IP headers between versions.
+- 6to4 prefix = **2002::/16**; Teredo uses **UDP** and works behind NAT.
+- IPv4 = 32 bits; IPv6 = 128 bits.
+- Dual stack needs both IPv4 and IPv6 addresses.
+- IPv6-in-IPv4 tunnel adds an outer IPv4 header.
+
+### How to answer the previous questions
+- **MCQ "IPv4 packets carried inside IPv6 packets is called?"** -> **Tunneling** (encapsulation).
+- **"How do IPv4 and IPv6 coexist / transition methods?"** -> three methods with one-line idea, pros and cons, comparison table, tunnel diagram.
+- If asked about a specific tunnel (6to4/Teredo/ISATAP) -> use the bullets above.
+
+*Source (GfG): transition-from-ipv4-to-ipv6-address, ipv6-transition-mechanisms — https://www.geeksforgeeks.org/transition-from-ipv4-to-ipv6-address/ . 6to4 / Teredo / ISATAP details, NAT64, the worked 6to4 example and protocol 41 are standard knowledge (not from GfG).*
 
 ## Network Virtualization & Cloud Networking (0, 0)
 
-(Two GfG pages for this topic, *network-functions-virtualization* and *network-virtualization-in-cloud-computing*, could not be opened in full because the fetch was blocked. This note uses the GfG search-result summaries of those pages plus the SDN, VLAN and VPN pages that were read in full.)
+**Why it may come in exams:** cloud, virtualisation and SDN are in newer IT syllabi; so far only "What is SDN?" has appeared.
 
 ### What is network virtualization?
-**Network virtualization abstracts networking functions from the underlying hardware**, so **many virtual networks can run on one shared physical network**. Each virtual network behaves as if it had its own switches, routers and firewalls. It is the base of **virtualisation in cloud computing**.
+GfG: "Network virtualization is a process of **logically grouping physical networks and making them operate as single or multiple independent networks** called **virtual networks**." It **abstracts networking functions from the hardware**, so **many virtual networks run on one shared physical network**. Each virtual network behaves as if it had its own switches, routers and firewalls. It is the base of virtualisation in cloud computing.
+- **Analogy:** one big building (physical network) divided into many private flats (virtual networks) with their own locks.
+
+### Tools of network virtualization (GfG)
+1. **Physical switch OS** - a switch operating system with built-in virtualization features.
+2. **Hypervisor** - creates **virtual switches** and virtual networks (using third-party software or native networking), letting many VMs share one hardware device.
+
+### Functions of network virtualization
+- Group nodes functionally into virtual networks.
+- Share resources among virtual networks.
+- Let nodes communicate without frame routing; manage and restrict traffic.
+- Enforce routing between virtual network segments.
 
 ### Key ideas
-- **Virtual machine (VM):** a software computer on a physical host, managed by a **hypervisor** (VMware, KVM, Hyper-V). Containers (Docker, Kubernetes) have their own virtual networks too.
+- **Virtual machine (VM):** a software computer on a physical host, managed by a **hypervisor** (VMware, KVM, Hyper-V). **Containers** (Docker, Kubernetes) have their own virtual networks too.
 - **Virtual switch (vSwitch):** software switch connecting the VMs inside one host.
-- **VLAN, VPN** are simple older forms of network virtualisation (a VLAN splits a switch; a VPN builds a private network over a public one).
-- **VXLAN (Virtual Extensible LAN):** wraps Ethernet frames in **UDP** packets and adds a **24-bit segment ID** (about **16 million** networks, versus the 4,096 VLAN limit). It stretches Layer-2 networks across a Layer-3 data centre and separates tenants. Related tunnels: **NVGRE, GRE**.
-- **NFV (Network Functions Virtualization):** run functions such as **routing, switching, firewalls, load balancers, VPNs and intrusion detection as software (VNFs)** on standard servers instead of separate hardware boxes. Three parts: the **virtualised infrastructure** (compute, storage, network, using hypervisors or containers), the **VNFs**, and **management and orchestration**.
-- **SDN vs NFV:** SDN separates control from forwarding. NFV moves the network *functions* to software. They complement each other.
+- **VLAN, VPN:** simple older forms of virtualisation (VLAN splits a switch; VPN builds a private network over a public one).
+- **Network overlays:** **VXLAN** and **GENEVE** give Layer-2 virtualization over a Layer-3 network. **VXLAN** wraps Ethernet frames in **UDP** and adds a **24-bit segment ID** (about 16 million networks vs 4,096 VLANs; not from GfG page). Related: **NVGRE, GRE**.
+- **VMware NSX:** an example product giving software-defined networking, switching, firewalling and routing.
+
+### Network virtualization in a virtual data centre (GfG)
+- **Physical network layer:** adapters, switches, bridges, repeaters, routers, hubs connecting servers, storage and clients.
+- **Virtual machine network layer:** **virtual switches** that give VMs and the hypervisor kernel connectivity and link to the physical network.
+
+### NFV - Network Functions Virtualization
+NFV **virtualizes traditional network functions** (routing, load balancing, firewalls, VPN, intrusion detection) so they run **as software on standard servers** instead of dedicated hardware boxes. These software functions are **VNFs (Virtual Network Functions)**.
+
+**Three architecture parts:**
+- **NFVI / virtualised infrastructure:** compute, storage and networking (using hypervisors or containers) that host the VNFs.
+- **VNFs:** the software functions; each can be deployed and scaled independently.
+- **MANO (Management and Orchestration):** handles VNF life cycle, resources and automation through the **NFV Orchestrator (NFVO)**, **VNF Manager (VNFM)** and **Virtualized Infrastructure Manager (VIM)**.
+
+**How NFV works (4 steps, GfG):** 1) functions run as software on VMs/containers; 2) hypervisors and SDN controllers handle provisioning and orchestration; 3) services deploy, update or scale automatically without physical set-up; 4) central orchestration optimises resources.
+
+**Applications:** telecom networks (IMS, EPC, 5G core), **vCPE**, security services, load balancing, cloud data centres, enterprise WAN and VPN.
+
+| NFV advantage | NFV challenge |
+|---|---|
+| Cost saving (commodity servers, pay-as-you-go) | Weaker physical security on shared servers |
+| Faster deployment (hours not weeks) | Malware can spread between VNFs on the same host |
+| Dynamic scalability | Reduced visibility of east-west traffic |
+| Simpler management | Dependence on hypervisor/orchestrator flaws |
+| Flexibility | Performance overhead (latency, contention) |
+
+### NFV vs SDN (GfG)
+
+| Aspect | NFV | SDN |
+|---|---|---|
+| Main function | Virtualises network **functions** as software | Separates **control plane from data plane** |
+| Approach | Replace hardware devices with virtual services | Central controller manages traffic |
+| Focus | Service deployment | Network behaviour control |
+| Infrastructure | Standard general-purpose servers | Programmable network devices |
+| Components | VNFs, NFVI, MANO | Controller, switches, APIs |
+| Benefit | Service flexibility, scalability | Control and automation |
+They are often combined.
 
 ### Cloud networking
-- **Cloud models:** IaaS (raw servers/network), PaaS (platform to run apps), SaaS (finished apps like Gmail); public, private and hybrid clouds.
-- Parts: **VPC** (Virtual Private Cloud – your private network inside a public cloud), subnets, security groups (virtual firewalls), virtual routers, gateways, load balancers, and VPN or direct links to on-premises offices.
-- Uses tunnelling protocols (VXLAN, NVGRE, GRE) to link virtual switches for **multi-tenant** data centres.
+- **Service models:** **IaaS** (raw servers/network), **PaaS** (platform to run apps), **SaaS** (finished apps like Gmail). Deployment: public, private, hybrid cloud (not from GfG).
+- **Parts:** **VPC** (Virtual Private Cloud, your private network inside a public cloud), subnets, **security groups** (virtual firewalls), virtual routers, gateways, load balancers, VPN or direct links to on-premises offices.
+- Uses tunnelling (VXLAN, NVGRE, GRE) to link virtual switches for **multi-tenant** data centres.
 
-### Benefits and risks
-Benefits: quick set-up, lower hardware cost, easy scaling, isolation between customers. Risks: misconfiguration, VM escape, attacks through shared hosts, complexity.
+### Advantages of network virtualization (GfG)
 
-**Why it may come in exams:** cloud, virtualisation and SDN are in newer IT syllabi; so far only "What is SDN?" has appeared.
+| Benefit | Detail |
+|---|---|
+| Manageability | Easy node grouping, central VM configuration |
+| Cost reduction | No separate physical network per group |
+| Resource utilisation | Many VMs share the physical network |
+| Performance | Restricted broadcasts make VMs efficient |
+| Security | Data isolation between VMs |
+
+### Disadvantages
+Needs abstract IT management; must coexist with physical devices (hybrid); more system complexity; initial investment; learning curve. Risks: misconfiguration, VM escape, attacks through shared hosts.
+
+### Applications
+Application testing, network consolidation and segmentation, performance engineering, faster application deployment, testing congestion and connectivity problems.
 
 ```mermaid
 flowchart TD
@@ -9062,54 +9239,110 @@ flowchart TD
 ```
 One real server hosts many VMs. A virtual switch links them to each other and to the real network.
 
-*Source (GfG, partly from search summaries): network-functions-virtualization, network-virtualization-in-cloud-computing, vxlan-vs-nvgre-whats-the-difference — https://www.geeksforgeeks.org/computer-networks/network-functions-virtualization/*
+### Common exam traps & quick MCQ facts
+- Network virtualization = many **virtual networks on one physical network**.
+- **Hypervisor** creates virtual switches and VMs.
+- **NFV** = network functions as software (VNFs); **SDN** = control/data plane separation.
+- NFV parts: **NFVI, VNF, MANO** (NFVO, VNFM, VIM).
+- **VXLAN** = Layer-2 over Layer-3 using UDP; 24-bit ID (~16 M segments); VLAN = 12-bit (4096).
+- **VPC** = private network in a public cloud.
+- IaaS / PaaS / SaaS: infrastructure / platform / software.
+- VLAN and VPN are early virtualization forms.
+- Main NFV risk: shared-host security and reduced east-west visibility.
+
+### How to answer the previous questions
+This topic has no direct previous question (only "What is SDN?" is in the SDN topic). Likely forms: "What is network virtualization?", "Explain NFV", "NFV vs SDN", "What is VXLAN / VPC?". Use: definition -> tools (hypervisor, vSwitch) -> NFV architecture -> NFV vs SDN table -> benefits and risks.
+
+*Source (GfG): network-functions-virtualization, network-virtualization-in-cloud-computing — https://www.geeksforgeeks.org/computer-networks/network-functions-virtualization/ , https://www.geeksforgeeks.org/network-virtualization-in-cloud-computing/ . VXLAN 24-bit detail and cloud service-model notes are standard knowledge (not from GfG).*
 
 ## VPN & IPsec (0, 0)
 
-### What is a VPN?
-A **Virtual Private Network** creates an **encrypted tunnel** between your device and a VPN server over the Internet, so traffic travels privately and your real IP is hidden.
+**Why it may come in exams:** tunneling and "private network over a public network" already appear in questions; the next step is how a VPN or IPsec works.
 
-### How it works (five steps)
-1. **Connection:** the client software authenticates the user and starts a secure session with the VPN server.
-2. **Encryption:** outgoing data is encrypted so eavesdroppers (ISPs, attackers on public Wi-Fi) cannot read it.
-3. **Tunneling:** the encrypted data moves through the tunnel to the VPN server, which uses **its own public IP**, hiding yours.
-4. **Decryption and forwarding:** the server decrypts and sends the data to the target website; replies return through the tunnel.
+### What is a VPN?
+A **Virtual Private Network** is "a security technology that creates an **encrypted tunnel** between your device and a VPN server over the Internet, so your traffic travels privately and your real IP address is hidden."
+- **Analogy:** a sealed, armoured pipe through a public road. People can see a pipe going by, but not what is inside.
+- **Why use it:** privacy (hides IP, ISP and advertisers cannot watch), safety on **public Wi-Fi**, access to region-locked content, less ISP throttling, and **secure remote access** to a company LAN.
+
+### How a VPN works (five steps, GfG)
+1. **Connection:** the VPN client authenticates the user and starts a secure session with the VPN server.
+2. **Encryption:** outgoing data is encrypted so intercepted packets are unreadable.
+3. **Tunneling:** encrypted data moves through the tunnel; the server uses **its own public IP**, hiding yours.
+4. **Decryption and forwarding:** the server decrypts and sends data to the target; replies return through the tunnel.
 5. **Protection:** you get confidentiality, integrity (no tampering) and some anonymity.
 
-### Types
-- **Remote-access VPN:** one user ↔ company network (remote workers).
-- **Site-to-site VPN:** links two networks (head office ↔ branch) through gateways.
-- **Mobile VPN:** stays connected while a phone switches between Wi-Fi and cellular.
-- **MPLS VPN:** a provider-managed business VPN with traffic priority, usually **without encryption** by default.
+### Types by deployment
+
+| Type | Purpose |
+|---|---|
+| **Remote-access VPN** | One user <-> company network (remote workers) |
+| **Site-to-site VPN** | Connects two networks (head office <-> branch) through gateways |
+| **Mobile VPN** | Keeps the session alive while a phone switches between Wi-Fi and cellular |
+| **MPLS VPN** | Provider-managed business VPN with scalability and traffic priority; usually **no encryption** by default |
 
 ### VPN protocols
-- **PPTP:** old, fast but weak security. **L2TP/IPsec:** stronger, but double encapsulation reduces speed. **OpenVPN:** open source, SSL/TLS, UDP or TCP, AES-256 or ChaCha20. **IKEv2/IPsec:** fast and reconnects quickly (good for mobiles), supports perfect forward secrecy. **WireGuard:** modern, light, fast. **SSTP:** Microsoft, tunnels over SSL/TLS on TCP **443** so it passes most firewalls. **GRE:** a tunnel without encryption.
+
+| Protocol | Notes |
+|---|---|
+| **PPTP** | Old, fast, weak security; legacy only; not for sensitive data |
+| **L2TP/IPsec** | Better than PPTP; **double encapsulation** reduces speed |
+| **OpenVPN** | Open source, SSL/TLS; UDP (speed) or TCP (reliability); AES-256, ChaCha20 |
+| **IKEv2/IPsec** | Secure and fast; **re-connects quickly** (good for mobiles); AES-256, Perfect Forward Secrecy |
+| **WireGuard** | Modern, lightweight, fast, low latency; ChaCha20, Poly1305, BLAKE2s |
+| **SSTP** | Microsoft; tunnels over SSL/TLS on **TCP 443** so it passes most firewalls; mainly Windows |
+| **GRE** | A tunnel **without** encryption (not from GfG page) |
 
 ### IPsec (IP Security)
-A set of protocols that protects data on an IP network. It works at the **Network layer**. It authenticates, encrypts and checks integrity.
-- **AH (Authentication Header):** authentication and integrity, **no encryption**.
-- **ESP (Encapsulating Security Payload):** integrity, **encryption**, authentication and anti-replay.
-- **IKE (Internet Key Exchange):** sets up the **Security Association (SA)** and swaps keys. An SA is the agreed set of security parameters.
+"IPsec is a set of network security protocols used to protect data transmitted over an IP network." It works at the **Network layer** and gives **confidentiality, authentication and integrity**.
+- Features: confidentiality, key management, tunneling, flexibility (point-to-point, site-to-site, remote access), interoperability (open standard).
+- **Three main protocols:**
+  - **AH (Authentication Header):** authentication and integrity, **no encryption**.
+  - **ESP (Encapsulating Security Payload):** integrity, **encryption**, authentication and anti-replay.
+  - **IKE (Internet Key Exchange):** sets up the **Security Association (SA)** and exchanges keys. An SA is the agreed set of security parameters (algorithms, keys, lifetime).
+- Architecture: protocols + algorithms + **DOI (Domain of Interpretation)** + key management.
 
-**Tunnel mode vs transport mode**
+### How IPsec works (GfG steps)
+1) devices start a secure connection; 2) keys exchanged by **IKE**; 3) **AH / ESP** applied; 4) works in **transport or tunnel mode**; 5) authentication and encryption; 6) integrity check; 7) data flows through the tunnel; 8) connection closes.
+
+**IKE phases:**
+- **Phase 1 - IKE tunnel:** **Main mode** (six messages, identity protected, more secure) or **Aggressive mode** (three messages, faster, less secure).
+- **Phase 2 - IPsec tunnel (Quick mode):** negotiates the IPsec SAs and how the data is protected.
+
+### Tunnel mode vs transport mode
 
 | Point | Tunnel mode | Transport mode |
 |---|---|---|
-| Protects | The **entire original IP packet** (header + data) | Only the **payload** |
-| Header | New outer IP header added | Original header stays |
-| Use | Site-to-site VPN | Host-to-host |
+| Protects | **Entire original IP packet** (header + data) | Only the **payload** |
+| IP header | New outer IP header added | Original header stays |
+| Security level | Higher | Lower |
+| Use | **Site-to-site VPN** | **Host-to-host** |
 | IP addresses | Hidden | Visible |
+| Overhead | Higher (extra header) | Lower |
 
-**Working steps:** 1) devices start and negotiate security; 2) IKE creates and shares keys; 3) AH/ESP protect the data; 4) protected data flows in the tunnel; 5) the connection closes.
-**IKE phases:** *Phase 1* builds the IKE tunnel (Main mode – six messages, more secure; Aggressive mode – three messages, faster but less secure). *Phase 2* (Quick mode) negotiates the IPsec SAs and the mode used for the data.
+### AH vs ESP
 
-**IPsec pros:** strong cryptography, open standard with wide vendor support, scales well. **Cons:** complex set-up, compatibility problems, encryption slows traffic, needs careful key management, protects only traffic configured for IPsec.
+| Point | AH | ESP |
+|---|---|---|
+| Encryption | No | **Yes** |
+| Authentication | Yes (header + payload) | Yes (payload) |
+| Integrity | Yes | Yes |
+| Anti-replay | Yes | Yes |
+| IP protocol number (not from GfG) | 51 | 50 |
 
-### VPN advantages and disadvantages
-Advantages: privacy, safety on public Wi-Fi, bypass of geo-blocks, less ISP throttling, secure remote work. Disadvantages: slower speed, provider quality varies (weak encryption or logging), some sites block VPNs, complex enterprise set-up, cost of good services.
-The three security goals (**CIA**): Confidentiality, Integrity, Authentication.
+### Worked example: branch to head-office VPN
+Branch router (203.0.113.1) and head-office router (198.51.100.1) form a **site-to-site IPsec tunnel-mode** VPN.
+1. IKE Phase 1 builds a secure control channel; Phase 2 creates the SAs.
+2. A PC at the branch sends a packet 192.168.10.5 -> 192.168.20.8.
+3. The branch router **encrypts the whole packet (ESP)** and adds a **new outer header** 203.0.113.1 -> 198.51.100.1.
+4. The head-office router verifies, decrypts and delivers the original packet inside the LAN.
+The Internet only ever sees the two gateway addresses. (Example addresses are ours.)
 
-**Why it may come in exams:** tunneling and "private network on a public network" already appear in questions; the next step is how a VPN or IPsec works.
+### IPsec and VPN advantages / disadvantages
+- **IPsec pros:** strong cryptography, open standard, many vendors, scalable. **Cons:** complex set-up, compatibility problems, encryption overhead, rigorous key management, protects only traffic configured for IPsec.
+- **VPN pros:** privacy, public Wi-Fi safety, bypass geo-blocks, less throttling, secure remote work. **Cons:** slower speed, provider quality varies (weak encryption or logging), websites block VPNs, complex enterprise set-up, cost (free VPNs have limits).
+- **Choosing a VPN (GfG):** strong encryption (AES-256), secure protocol (OpenVPN, WireGuard, IKEv2), no-logs policy, performance, server coverage, device compatibility, support.
+
+The three security goals (**CIA**): Confidentiality, Integrity, Authentication (availability is the fourth "A" in the CIA triad).
 
 ```mermaid
 flowchart LR
@@ -9118,57 +9351,90 @@ flowchart LR
 ```
 The user's traffic is wrapped and encrypted, crosses the open Internet, and is unwrapped at the company gateway.
 
-*Source (GfG): what-is-vpn-how-it-works-types-of-vpn, ip-security-ipsec — https://www.geeksforgeeks.org/computer-networks/what-is-vpn-how-it-works-types-of-vpn/*
+### Common exam traps & quick MCQ facts
+- VPN = encrypted **tunnel** over a public network.
+- IPsec works at the **Network layer (Layer 3)**.
+- **AH = no encryption**; **ESP = encryption**.
+- **IKE** builds SAs and exchanges keys.
+- **Tunnel mode** protects the whole packet (site-to-site); **transport mode** protects payload only (host-to-host).
+- IKE Main mode = 6 messages; Aggressive = 3.
+- PPTP = weak; OpenVPN = SSL/TLS; SSTP = TCP 443; WireGuard = newest and light.
+- MPLS VPN = provider-managed, not encrypted by default.
+- Site-to-site VPN joins two networks; remote-access joins a user to a network.
+- A VPN hides your IP from the destination (shows the VPN server's IP).
+
+### How to answer the previous questions
+This topic has no direct previous question. Likely forms: "What is a VPN? How does it work?", "Types of VPN", "What is IPsec? AH vs ESP; tunnel vs transport mode". Use: definition -> 5 steps -> types table -> protocols -> IPsec components -> mode table -> diagram.
+
+*Source (GfG): what-is-vpn-how-it-works-types-of-vpn, ip-security-ipsec — https://www.geeksforgeeks.org/computer-networks/what-is-vpn-how-it-works-types-of-vpn/ , https://www.geeksforgeeks.org/computer-networks/ip-security-ipsec/ . GRE note, AH/ESP protocol numbers and the worked example are standard knowledge (not from GfG).*
 
 ## Wireless Security (WEP, WPA2, WPA3) (0, 0)
 
+**Why it may come in exams:** Wi-Fi questions are common but so far ask only about speed, range and definitions, not security.
+
 ### Why wireless needs security
-Wi-Fi signals travel through the air, so anyone nearby can capture them. Wi-Fi security uses **encryption** and **authentication**.
+Wi-Fi signals travel through the air, so anyone within range can capture them (unlike a cable). Wi-Fi security therefore uses **encryption** (scramble the data) and **authentication** (prove who you are).
+- **Analogy:** a wired LAN is a private phone line; Wi-Fi is shouting across a room, so you must speak in a secret code.
+- Evolution: **WEP (1999) -> WPA (2003) -> WPA2 (2004) -> WPA3 (2018)**.
 
-### WEP – Wired Equivalent Privacy
-- Introduced in **1999** (GfG), one of the first Wi-Fi security standards. Uses the **RC4 stream cipher** with a **40-bit or 104-bit key** plus a **24-bit initialisation vector**. Integrity check: **CRC-32**. Authentication: open system or shared key.
-- **Broken:** a 2001 disclosure showed serious design flaws (weak IV, no key management, no replay protection). **Deprecated. Never use it.**
+### WEP - Wired Equivalent Privacy
+- Introduced **1999**; aims for confidentiality "comparable to a traditional wired network".
+- Encryption: **RC4 stream cipher** with a **40-bit or 104-bit key** + a **24-bit initialisation vector (IV)**.
+- Integrity check: **CRC-32** checksum. Authentication: open system or shared key.
+- **Broken:** severe design flaws exposed in **2001** (short, reused IV; no key management; no replay protection). **Deprecated in 2003. Never use it.**
 
-### WPA – Wi-Fi Protected Access
-- Made by the **Wi-Fi Alliance** in **2003** (with 802.11i) to replace WEP. Uses **RC4 with TKIP** (Temporal Key Integrity Protocol) and 256-bit keys; **keys change for every packet** (dynamic keying).
-- Adds a **Message Integrity Check (MIC)**, **replay protection** (sequence counter), authentication by **EAP**, **WPA-PSK** or **WPA-Enterprise**, and a **4-way handshake** for key management.
+### WPA - Wi-Fi Protected Access
+- Developed by the **Wi-Fi Alliance in 2003** (based on draft 802.11i) to replace WEP without new hardware.
+- **RC4 with TKIP** (Temporal Key Integrity Protocol), **256-bit** keys; **dynamic keying - a new key for every packet**.
+- **MIC (Message Integrity Check)**, **replay protection** by a sequence counter, authentication by **EAP**, **WPA-PSK** (home) or **WPA-Enterprise**, key management by the **4-way handshake**. Password minimum **8 characters**. Backward compatible with WEP hardware.
 
 ### WEP vs WPA (GfG)
 
 | Point | WEP | WPA |
 |---|---|---|
+| Full form | Wired Equivalent Privacy | Wi-Fi Protected Access |
 | Introduced | 1999 | 2003 |
-| Encryption | RC4 | RC4 / TKIP (later AES) |
+| Encryption | RC4 only | RC4 + TKIP (or AES) |
 | Key size | 40 or 104 bits | 256 bits |
+| Authentication | Open system / shared key | WPA-PSK / WPA-Enterprise |
 | Integrity | CRC-32 | MIC |
+| Replay protection | None | Sequence counter |
 | Key management | None | 4-way handshake |
-| Replay attacks | Not protected | Protected |
-| Status | Deprecated | Current standard (then WPA2/3) |
+| Status | Deprecated | Superseded by WPA2/3 |
 
 ### WPA2
-Uses **AES (with CCMP)** for encryption and a **4-way handshake** for authentication. Widely supported, but the **KRACK** attack exposed a weakness in the handshake.
+Uses **AES with CCMP** for encryption (much stronger than RC4/TKIP) and the **4-way handshake** for authentication. Mandatory for Wi-Fi certified devices since about 2006 (not from GfG). Widely supported, but the **KRACK** attack exposed a weakness in the handshake.
 
 ### WPA3 (announced January 2018)
-- **SAE (Simultaneous Authentication of Equals):** a stronger handshake than WPA2's 4-way handshake.
-- **Individualised encryption:** each device gets its own keys.
-- **Forward secrecy:** even if a key is broken later, **past traffic cannot be decrypted**.
-- **Dictionary-attack protection:** detects and blocks repeated wrong password attempts.
-- **Wi-Fi Easy Connect** for easier provisioning. Uses GCMP. Needs updated hardware.
+- **SAE (Simultaneous Authentication of Equals):** a stronger handshake than WPA2's 4-way handshake; protects against offline password guessing.
+- **Individualised encryption:** each device gets its own keys (useful on open networks - "Enhanced Open", not from GfG).
+- **Forward secrecy:** even if a key is cracked later, **past traffic cannot be decrypted** (every session key is unique).
+- **Dictionary-attack protection:** repeated wrong password attempts are detected and blocked.
+- **Wi-Fi Easy Connect:** easier, secure device provisioning (good for IoT).
+- Needs updated hardware and software; still being adopted.
 
 | Point | WPA3 | WPA2 |
 |---|---|---|
-| Encryption | Individualised per device | AES |
-| Authentication | SAE | 4-way handshake |
-| Security | Resists modern attacks | Vulnerable (e.g. KRACK) |
-| Status | Gradual adoption | Widely deployed |
+| Encryption | Individualised per device (GCMP in the standard; not from GfG) | AES (CCMP) |
+| Authentication | **SAE** | 4-way handshake (PSK) |
+| Attack resistance | Resists modern attacks, forward secrecy | KRACK-vulnerable |
+| Dictionary attacks | Blocked by design | Possible offline |
+| Provisioning | Wi-Fi Easy Connect | Traditional PSK |
+| Deployment | Gradual | Widely deployed |
 
-### Modes
-**Personal (PSK):** one shared password (homes). **Enterprise (802.1X):** each user has an own login checked by a **RADIUS** server (companies).
+### Personal vs enterprise mode
+- **Personal (PSK):** one shared password for all users; used at home.
+- **Enterprise (802.1X):** each user has their own login checked by a **RADIUS** server using EAP; used in companies.
 
-### Common attacks and good practice
-Attacks: eavesdropping, **evil twin** (fake access point), deauthentication attack, KRACK, dictionary/password cracking, rogue access points. Practice: use WPA2/WPA3 with a long passphrase, turn off WPS, change default router passwords, update firmware, use a guest network, MAC filtering (weak help only).
+### How the 4-way handshake idea works (conceptual)
+1. Client and access point (AP) already know the passphrase (never sent over the air).
+2. They exchange random numbers and each builds the same session key.
+3. They prove to each other they have the key without sending it.
+4. Encrypted data starts. (Simplified description; not from GfG.)
 
-**Why it may come in exams:** Wi-Fi questions are common but so far ask only about speed, range and definitions, not security.
+### Common attacks and good practice (defensive)
+- **Attacks:** eavesdropping, **evil twin** (fake access point with the same name), **deauthentication** attack, KRACK, dictionary/password cracking, rogue access points.
+- **Good practice:** use **WPA2/WPA3** with a long, random passphrase; turn off **WPS**; change default router admin password; update firmware; use a separate **guest network**; hide nothing on SSID (hiding SSID and MAC filtering give only weak help); use VPN on public Wi-Fi.
 
 ```mermaid
 sequenceDiagram
@@ -9181,7 +9447,22 @@ sequenceDiagram
 ```
 After the handshake both sides hold the same key and all data over the air is encrypted.
 
-*Source (GfG): difference-between-wep-and-wpa, what-is-wpa3-vs-wpa2 — https://www.geeksforgeeks.org/computer-networks/difference-between-wep-and-wpa/*
+### Common exam traps & quick MCQ facts
+- Order of strength: **WEP < WPA < WPA2 < WPA3**.
+- WEP = **RC4**, 40/104-bit key + 24-bit IV, CRC-32.
+- WPA = **TKIP**, per-packet key, MIC.
+- WPA2 = **AES (CCMP)**; weakness **KRACK**.
+- WPA3 = **SAE**, forward secrecy, individual encryption.
+- WEP year 1999; WPA 2003; WPA3 2018.
+- WEP was deprecated because of **IV and key weaknesses**.
+- **4-way handshake** is used by WPA and WPA2; SAE replaces it in WPA3.
+- Enterprise Wi-Fi uses **802.1X + RADIUS**.
+- Evil twin = fake AP with a real network name.
+
+### How to answer the previous questions
+This topic has no direct previous question. Likely forms: "Compare WEP, WPA, WPA2, WPA3", "Why is WEP insecure?", "What is the 4-way handshake / SAE?". Use the WEP vs WPA table, then the WPA3 vs WPA2 table, then a closing recommendation (use WPA3, or WPA2-AES at minimum).
+
+*Source (GfG): difference-between-wep-and-wpa, what-is-wpa3-vs-wpa2 — https://www.geeksforgeeks.org/computer-networks/difference-between-wep-and-wpa/ , https://www.geeksforgeeks.org/computer-networks/what-is-wpa3-vs-wpa2/ (the WPA3 page was read via the search summary only). WPA2 year, GCMP, Enhanced Open and the handshake outline are standard knowledge (not from GfG).*
 
 ## Spanning Tree Protocol (STP) (0, 0)
 
