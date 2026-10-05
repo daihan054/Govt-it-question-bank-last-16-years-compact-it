@@ -2802,216 +2802,722 @@ No direct previous question, but it supports the written question on highly/slig
 
 **Why it may come:** SVM is one of the top supervised algorithms. It is listed next to Decision Tree and KNN in many papers.
 
-### Idea
-SVM finds the **best boundary (hyperplane)** that separates classes with the **largest margin**. A larger margin gives better results on new data.
+### Idea in simple words
+
+**Support Vector Machine (SVM)** is a **supervised** learning algorithm used for **classification** and also **regression** (SVR). It finds the **best boundary (hyperplane)** that separates classes with the **largest margin**. A larger margin gives better results on new, unseen data.
+
+Analogy: two groups of people stand in a field. SVM builds the **widest possible road** between them. The people standing at the road edge are the **support vectors**. Only they decide where the road goes; people far away do not matter.
 
 ### Key terms
-- **Hyperplane:** decision boundary `w·x + b = 0`.
-- **Support vectors:** the points **closest** to the hyperplane. They alone decide the boundary.
-- **Margin:** distance between the hyperplane and the support vectors. SVM **maximises** it.
-- **Hard margin:** no mistakes allowed. Only for perfectly separable data.
-- **Soft margin:** allows some mistakes using **slack variables**; parameter **C** trades margin width against errors (high C = strict).
+
+| Term | Meaning |
+|---|---|
+| Hyperplane | Decision boundary `w·x + b = 0` (a line in 2D, a plane in 3D, a hyperplane in higher dimensions) |
+| Support vectors | The points **closest** to the hyperplane. They alone decide the boundary |
+| Margin | Distance between the hyperplane and the support vectors (total street width = 2/‖w‖). SVM **maximises** it |
+| Hard margin | No mistakes allowed. Only for perfectly separable data |
+| Soft margin | Allows some mistakes using **slack variables** ζ; works for noisy data |
+| C parameter | Trade-off between wide margin and few errors. **High C** = strict (small margin, risk of overfitting); **low C** = tolerant (wide margin, risk of underfitting) |
+| Hinge loss | 0 if a point is correct and outside the margin; grows linearly if it is wrong or inside the margin |
+| Kernel | Function that lets SVM work as if data were in a higher dimension |
+| Dual problem | Rewriting the optimisation with Lagrange multipliers α so kernels can be used |
+
+### How SVM works (steps)
+
+1. Take labelled training data with classes +1 and -1.
+2. Try to find a hyperplane `w·x + b = 0` that separates them.
+3. Among all separating hyperplanes choose the one with the **maximum margin**.
+4. Identify the support vectors (points with `yi(w·xi + b) = 1`).
+5. For a new point compute `w·x + b`: positive -> class +1, negative -> class -1.
+6. If data is not linearly separable, use a **soft margin** and/or a **kernel**.
 
 ### Maths (short)
-- Hard margin: minimise `½‖w‖²` subject to `yi(w·xi + b) ≥ 1`.
-- Soft margin: minimise `½‖w‖² + C Σ ζi`.
-- **Hinge loss:** 0 if a point is correct and outside the margin; grows if it is wrong or inside.
+
+- Decision boundary: `wᵀx + b = 0`
+- Distance of a point from the hyperplane: `d = (wᵀxi + b) / ‖w‖`
+- Classification rule: `ŷ = +1 if wᵀx + b ≥ 0, else -1`
+- Hard margin: minimise `½‖w‖²` subject to `yi(wᵀxi + b) ≥ 1`
+- Soft margin: minimise `½‖w‖² + C Σ ζi` subject to `yi(wᵀxi + b) ≥ 1 - ζi`, `ζi ≥ 0`
+- Margin width = `2 / ‖w‖` (so **minimising ‖w‖ = maximising margin**)
+
+**Worked example 1 (classify a point):** w = (1, 1), b = -4.
+- Point (3, 3): 3 + 3 - 4 = **2 > 0** -> class +1.
+- Point (1, 1): 1 + 1 - 4 = **-2 < 0** -> class -1.
+- ‖w‖ = √2 ≈ 1.414, so distance of (3,3) = 2/1.414 ≈ **1.41**, and margin width = 2/1.414 ≈ 1.41.
+
+**Worked example 2 (margin):** w = (3, 4). ‖w‖ = √(9+16) = 5, so margin width = 2/5 = **0.4**. If w doubles to (6, 8), ‖w‖ = 10 and the margin becomes 0.2 (smaller).
+
+**Worked example 3 (hinge loss):** hinge = max(0, 1 - y·(w·x+b)). For y=+1 and score 2.5: max(0, -1.5) = **0** (correct, outside margin). For score 0.4: max(0, 0.6) = **0.6** (inside margin). For score -1: max(0, 2) = **2** (wrong side).
 
 ### Non-linear data: the kernel trick
-A **kernel** maps data to a higher dimension **without computing the new coordinates**, so a straight boundary can separate it. Kernels: **Linear**, **Polynomial**, **RBF**.
 
-### Good and bad
-- Good: works in high dimensions, non-linear via kernels, handles outliers with soft margin, memory-light (uses support vectors).
-- Bad: slow on huge data, hard to tune kernel and C, weak with noise/overlap, hard to interpret, needs feature scaling.
-- Uses: image classification, gene expression, spam vs not spam.
+When no straight line can separate the classes (e.g. one class forms a circle around the other), a **kernel** maps data to a higher dimension **without computing the new coordinates**, so a straight hyperplane can separate it there.
+
+| Kernel | Use |
+|---|---|
+| Linear | Linearly separable data, many features (text) |
+| Polynomial | Curved boundaries, polynomial feature interaction |
+| RBF (Radial Basis Function / Gaussian) | Default for complex non-linear data; depends on distance between points |
+| Sigmoid | Neural-network-like boundary (not from GfG) |
+
+- **Linear SVM**: straight boundary. **Non-linear SVM**: kernel boundary.
+- RBF has a parameter **gamma**: high gamma = narrow influence (overfit); low gamma = broad influence (underfit) (not from GfG).
+
+### Code (scikit-learn)
+
+```python
+from sklearn.svm import SVC
+from sklearn.datasets import load_breast_cancer
+cancer = load_breast_cancer()
+X = cancer.data[:, :2]          # first two features
+y = cancer.target
+svm = SVC(kernel="linear", C=1) # linear kernel, regularisation C = 1
+svm.fit(X, y)                    # train
+print(svm.predict([[14.0, 20.0]]))   # predict the class of a new point
+```
+`SVC(kernel="linear", C=1)` builds the classifier; `fit` learns the hyperplane; `predict` gives the class. Scale features first (`StandardScaler`) for best results.
+
+### SVM vs other classifiers
+
+| Point | SVM | Decision Tree | KNN | Naive Bayes |
+|---|---|---|---|---|
+| Idea | Max-margin hyperplane | Rules / splits | Nearest neighbours vote | Bayes' theorem |
+| Non-linear | Kernel | Yes | Yes | Limited |
+| Training speed | Slow on big data | Fast | None (lazy) | Very fast |
+| Interpretability | Low | High | Medium | Medium |
+| Needs scaling | Yes | No | Yes | No |
+
+### Advantages and limitations
+
+- **Good:** works well in high dimensions (image classification, gene expression); handles non-linear data via kernels; soft margin handles outliers; memory-light (only support vectors are kept); works for binary and multiclass (one-vs-one / one-vs-rest) and text.
+- **Bad:** slow training on huge data; hard to tune kernel and C; weak with noise and heavily overlapping classes; hard to interpret; sensitive to feature scaling.
+- **Uses:** image classification, face detection, gene/protein classification, spam vs not spam, text categorisation, handwriting recognition.
 
 ```mermaid
 flowchart LR
-  D["Labelled data"] --> H["Find hyperplane"]
-  H --> M["Maximise margin using support vectors"]
-  M --> K["Kernel for non-linear data"]
-  K --> P["Predict class"]
+    D["Labelled data"] --> H["Find hyperplane"]
+    H --> M["Maximise margin using support vectors"]
+    M --> K["Kernel for non-linear data"]
+    K --> P["Predict class"]
 ```
 SVM draws the widest possible street between two classes.
 
-*Source (GfG): support-vector-machine-algorithm — https://www.geeksforgeeks.org/machine-learning/support-vector-machine-algorithm/*
+### Common exam traps & quick MCQ facts
+
+- SVM is **supervised**; it is for classification and regression.
+- **Support vectors** = points closest to the boundary; removing other points does not change the model.
+- Goal: **maximise the margin** (= minimise ‖w‖).
+- Margin width = **2/‖w‖**.
+- **Hard margin** = no errors; **soft margin** = some errors via slack variables.
+- Large **C** -> less tolerance for mistakes -> may overfit.
+- **Kernel trick** = implicit mapping to higher dimensions.
+- Common kernels: **linear, polynomial, RBF**.
+- Loss function: **hinge loss**.
+- SVM needs **feature scaling**.
+- Original SVM is a **binary** classifier; multiclass uses one-vs-one or one-vs-rest.
+- A hyperplane in n dimensions has n-1 dimensions.
+
+### How exam questions on this topic look
+
+- **"What is SVM? What are support vectors?"**: definition + analogy + support vectors = closest points.
+- **"Explain hyperplane, margin, kernel"**: key terms table.
+- **"Hard vs soft margin; role of C"**: use the table and C explanation.
+- **"What is the kernel trick? Name kernels"**: higher-dimension mapping without computing coordinates; linear, polynomial, RBF.
+- **"Advantages/disadvantages and applications"**: lists above.
+- **Numeric**: compute `w·x + b` sign, distance `|w·x+b|/‖w‖`, margin `2/‖w‖`.
+
+*Source (GfG): support-vector-machine-algorithm — https://www.geeksforgeeks.org/machine-learning/support-vector-machine-algorithm/ ; sigmoid kernel, gamma and the comparison table are (not from GfG)*
 
 ## Naive Bayes Classifier (0, 0)
 
 **Why it may come:** it is a common supervised classifier for spam and text, and it tests Bayes' theorem.
 
-### Idea
-A **probabilistic classifier** based on **Bayes' theorem**. "Naive" means it **assumes all features are independent** of each other.
+### Idea in simple words
+
+**Naive Bayes** is a **probabilistic classifier** based on **Bayes' theorem**. It predicts the category of a data point using probability. "**Naive**" means it **assumes all features are independent** of each other (the presence of one feature does not affect another). "**Bayes**" comes from Bayes' theorem.
+
+Analogy: a doctor sees fever, cough and headache. For each disease the doctor asks "how often does this disease show fever? cough? headache?", multiplies those chances with how common the disease is, and picks the disease with the highest score.
 
 ### Formula
-`P(y|X) = P(X|y) · P(y) / P(X)`
-- P(y|X) posterior, P(X|y) likelihood, P(y) prior, P(X) evidence.
-- Naive assumption: `P(x1,…,xn | y) = P(x1|y) · P(x2|y) · … · P(xn|y)`.
-- Predict the class with the **highest posterior**.
 
-### Worked example (GfG)
-Golf. Today = (Sunny, Hot, Normal, No wind). Result: P(Yes) ≈ 0.673, P(No) ≈ 0.327 → predict **Yes (play)**.
+```
+P(y|X) = P(X|y) · P(y) / P(X)
+```
+| Symbol | Name | Meaning |
+|---|---|---|
+| P(y\|X) | Posterior | Probability of class y given the features X (what we want) |
+| P(X\|y) | Likelihood | Probability of the features given class y |
+| P(y) | Prior | How common class y is overall |
+| P(X) | Evidence (marginal) | Probability of the features; same for all classes, so it can be ignored when comparing |
 
-### Types
-| Type | Data |
-|---|---|
-| **Gaussian** | Continuous, bell-shaped |
-| **Multinomial** | Counts, e.g. word frequency (text) |
-| **Bernoulli** | Binary yes/no features |
+**Naive assumption:** `P(x1,…,xn | y) = P(x1|y) · P(x2|y) · … · P(xn|y)`
 
-### Good and bad
-- Good: simple, fast, needs little data, many features OK, good with categories.
-- Bad: independence rarely true, irrelevant attributes hurt, a **zero probability** for an unseen value ruins the product (fixed by Laplace smoothing — not from GfG).
-- Uses: spam filter, sentiment and topic classification, disease prediction, credit scoring, weather classes.
+**Decision rule:** `ŷ = argmax over y of  P(y) · Π P(xi | y)` - predict the class with the **highest posterior**.
+
+### Steps
+
+1. Count how often each class appears -> **priors** P(y).
+2. For each feature value and class, compute **likelihoods** P(xi | y) from the table.
+3. For a new sample, **multiply** prior x all likelihoods, for every class.
+4. (Optional) **Normalise**: divide each score by the sum of all scores.
+5. Choose the class with the **largest** value.
+
+### Worked example 1 (GfG golf data, 14 rows)
+
+P(Yes) = 9/14, P(No) = 5/14. New day: **X = (Sunny, Hot, Normal, Windy = False)**.
+
+```
+For Yes: P(Sunny|Yes)=2/9, P(Hot|Yes)=2/9, P(Normal|Yes)=6/9, P(False|Yes)=6/9
+   score(Yes) = (2/9)(2/9)(6/9)(6/9)(9/14) = 0.01411
+For No : P(Sunny|No)=3/5, P(Hot|No)=2/5, P(Normal|No)=1/5, P(False|No)=2/5
+   score(No)  = (3/5)(2/5)(1/5)(2/5)(5/14) = 0.00686
+Normalise: P(Yes) = 0.01411 / (0.01411+0.00686) = 0.673
+           P(No)  = 0.00686 / 0.02097          = 0.327
+Prediction: YES (play golf)
+```
+
+### Worked example 2 (spam filter with Bayes' theorem)
+
+40% of emails are spam. The word "free" appears in 50% of spam and 5% of normal (ham) emails. What is P(spam | "free")?
+```
+P(free) = 0.5 x 0.4 + 0.05 x 0.6 = 0.20 + 0.03 = 0.23
+P(spam | free) = (0.5 x 0.4) / 0.23 = 0.20 / 0.23 = 0.8696  (about 87%)
+```
+
+### Worked example 3 (medical test)
+
+1% of people have a disease. Test: 90% sensitive (positive if sick), 9% false positive. P(disease | positive)?
+```
+P(pos) = 0.9 x 0.01 + 0.09 x 0.99 = 0.009 + 0.0891 = 0.0981
+P(disease | pos) = 0.009 / 0.0981 = 0.0917  (about 9%)
+```
+Lesson: a rare event's prior matters a lot. (Not from GfG.)
+
+### Zero-frequency problem and Laplace smoothing (not from GfG)
+
+If a feature value never appears with a class in training, its likelihood is 0 and the whole product becomes 0. **Laplace (add-one) smoothing** adds 1 to every count: `P(x|y) = (count + 1) / (N_y + k)` where k = number of possible values. This removes zeros.
+
+### Types of Naive Bayes
+
+| Type | Feature data | Typical use |
+|---|---|---|
+| **Gaussian** | Continuous, assumed bell-shaped; `P(x|y)` uses class mean μ and variance σ² | Measurements (height, sensor values) |
+| **Multinomial** | Counts / word frequencies | Text classification, topic categorisation |
+| **Bernoulli** | Binary 0/1 (word present or not) | Short text, spam with presence/absence features |
+
+Gaussian formula: `P(xi | y) = (1 / √(2πσy²)) · exp( -(xi - μy)² / (2σy²) )`
+
+### Assumptions
+
+Feature independence; continuous features normal per class (Gaussian NB); discrete features multinomial; all features equally important; no missing values.
+
+### Code (scikit-learn)
+
+```python
+from sklearn.naive_bayes import GaussianNB
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+X, y = load_iris(return_X_y=True)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=1)
+model = GaussianNB()         # Gaussian Naive Bayes
+model.fit(X_tr, y_tr)        # learn class priors, means, variances
+print(model.score(X_te, y_te))   # accuracy on test data
+```
+
+### Advantages and disadvantages
+
+- **Good:** simple and very fast; needs little training data; works with many features (text); good with categorical variables; few parameters; good baseline.
+- **Bad:** independence is rarely true; irrelevant attributes hurt; a **zero probability** for an unseen value ruins the product (fix: Laplace smoothing); probability estimates can be poor.
+- **Uses:** spam filtering, sentiment analysis, article/topic classification, disease prediction, credit scoring, weather classification.
+
+### Naive Bayes vs other classifiers
+
+| Point | Naive Bayes | Logistic Regression | Decision Tree |
+|---|---|---|---|
+| Type | Generative (models P(X|y)) | Discriminative | Rule-based |
+| Speed | Very fast | Fast | Fast |
+| Needs independence | Yes | No | No |
+| Small data | Works well | Needs more | Overfits |
 
 ```mermaid
 flowchart LR
-  F["Features"] --> L["Likelihood P(X|y)"]
-  Pr["Prior P(y)"] --> Po["Posterior"]
-  L --> Po
-  Po --> C["Pick highest class"]
+    F["Features X"] --> L["Likelihood P(X given y)"]
+    Pr["Prior P(y)"] --> Po["Posterior"]
+    L --> Po
+    Po --> C["Pick the highest class"]
 ```
 Multiply the prior with each feature's likelihood, then choose the most likely class.
 
-*Source (GfG): naive-bayes-classifiers — https://www.geeksforgeeks.org/machine-learning/naive-bayes-classifiers/. Laplace smoothing is not from GfG.*
+### Common exam traps & quick MCQ facts
+
+- Naive Bayes is **supervised** and **probabilistic**.
+- "Naive" = **features are independent** given the class.
+- Posterior = likelihood x prior / evidence.
+- P(X) is the same for all classes, so it is dropped when only comparing.
+- Three types: **Gaussian, Multinomial, Bernoulli**.
+- Text classification: **Multinomial** (counts) or **Bernoulli** (presence).
+- **Laplace smoothing** fixes zero probabilities.
+- Naive Bayes is a **generative** model and **fast**, needs little data.
+- Bayes' theorem was by **Thomas Bayes**.
+- If features are strongly correlated, accuracy falls.
+
+### How exam questions on this topic look
+
+- **"State Bayes' theorem / why naive?"**: formula with symbol meanings; independence assumption.
+- **"Classify a new sample using Naive Bayes"**: follow the 5 steps (priors, likelihoods, multiply, compare).
+- **"Types of Naive Bayes"**: Gaussian, Multinomial, Bernoulli table.
+- **"Advantages / disadvantages / applications"**: lists above.
+- **"Zero-frequency problem"**: Laplace smoothing.
+
+*Source (GfG): naive-bayes-classifiers — https://www.geeksforgeeks.org/machine-learning/naive-bayes-classifiers/ ; Laplace smoothing, spam/medical examples, comparison table are (not from GfG)*
 
 ## Explainable AI (XAI) & the Black-Box Problem (0, 0)
 
-**Why it may come:** the question bank already has "Generative AI & Explainable AI" as a group name, and banks and government want AI decisions to be explained.
+**Why it may come:** the question bank already has "Generative AI & Explainable AI" as a group name, and banks and governments want AI decisions to be explained.
 
 ### Definition
-XAI = methods that make ML results **understandable and trustworthy** to humans. It attacks the **black-box problem**: deep models give answers but cannot show why.
+
+**Explainable AI (XAI)** is a set of procedures and techniques that let machine learning algorithms produce output that is **understandable and reliable for human users**. It attacks the **black-box problem**: complex models (deep neural networks, large ensembles) give accurate answers, but nobody can see **why** they decided that way.
+
+Analogy: a bank rejects your loan. A black box says only "Rejected". An explainable system says "Rejected because income is low and you have two overdue loans".
+
+### Why XAI is needed
+
+- **Trust and acceptance**: people use a system they can understand.
+- **Better decisions**: shows the most relevant factors behind a prediction.
+- **Regulation and law**: e.g. the right to an explanation for automated decisions (GDPR-style rules) (not from GfG).
+- **Finding bias and errors**: reveals if a model uses an unfair or wrong feature.
+- **Reduced risk and liability** in medicine, finance, law.
+- **Debugging**: developers can fix the model.
+
+### Black box vs glass box
+
+| Point | Black-box model | Glass-box (interpretable) model |
+|---|---|---|
+| Examples | Deep neural network, random forest, boosted trees | Linear/logistic regression, decision tree, rule list |
+| Accuracy | Often higher | Often lower on complex data |
+| Explainability | Needs extra tools (LIME, SHAP) | Built in |
 
 ### Three principles
-1. **Transparency:** show which factors drive a prediction.
-2. **Interpretability:** explain results in clear terms.
-3. **Accountability:** support ethics and regulation.
 
-### Components
-The ML model + an **explanation algorithm** (feature importance, attribution, visualisation) + a **user interface** (dashboard).
+1. **Transparency**: show which factors drive a prediction.
+2. **Interpretability**: explain results in clear, intuitive terms.
+3. **Accountability**: support ethics, responsibility and regulation.
+
+### Core components (architecture)
+
+1. The **machine learning model** (produces predictions).
+2. An **explanation algorithm** (feature importance, attribution or visualisation).
+3. An **interface** (dashboard/report) that shows the explanation to users.
+
+### Primary approaches
+
+| Approach | Idea |
+|---|---|
+| Feature importance | Ranks how much each input variable contributes overall |
+| Attribution | Measures each feature's contribution to **one specific** prediction |
+| Visualisation | Graphs/heat-maps of model structure, parameters, outputs |
 
 ### Techniques
-| Technique | Idea |
-|---|---|
-| **LIME** | Explains one prediction with a simple local model (works on any model) |
-| **SHAP** | Uses game theory **Shapley values** to score each feature's contribution |
-| **ELI5** | Simple, plain-language explanations |
 
-### Uses
-Medical imaging (which region shows disease), NLP (which words made the sentiment), computer vision, loan approval, legal decisions.
+| Technique | Full form | Idea |
+|---|---|---|
+| **LIME** | Local Interpretable Model-agnostic Explanations | Explains **one prediction** by fitting a simple local model around it; works with **any** model |
+| **SHAP** | SHapley Additive exPlanations | Uses game-theory **Shapley values** to give each feature a fair contribution score |
+| **ELI5** | Explain Like I'm 5 | Plain, non-technical explanations |
+| Grad-CAM, saliency maps | - | Highlight image regions that influenced a CNN (not from GfG) |
+| Partial dependence plots | - | Show effect of one feature on output (not from GfG) |
+
+- **Local vs global explanation**: local = why this one prediction; global = how the whole model behaves. LIME is local; SHAP can give both.
+- **Model-agnostic** = works for any model; **model-specific** = only for one type.
+
+### Code: LIME example (from GfG)
+
+```python
+import lime, lime.lime_tabular
+import sklearn.ensemble, sklearn.datasets
+X, y = sklearn.datasets.load_iris(return_X_y=True)
+model = sklearn.ensemble.RandomForestClassifier()
+model.fit(X, y)                                     # train a black-box model
+explainer = lime.lime_tabular.LimeTabularExplainer(
+    X,
+    feature_names=['sepal length', 'sepal width', 'petal length', 'petal width'],
+    class_names=['setosa', 'versicolor', 'virginica'])
+exp = explainer.explain_instance(X[0], model.predict_proba, num_features=4)
+```
+Line by line: train a random forest; build a LIME explainer with feature and class names; `explain_instance` explains the prediction for the first flower and shows which of the 4 features pushed the model toward the predicted class. Install with `pip install lime`.
+
+### Real-world uses
+
+- **Medical imaging**: which image region shows disease.
+- **NLP**: which words made a review "positive".
+- **Computer vision**: which pixels identified the object.
+- **Loan approval, insurance, hiring, legal decisions**: reasons for each decision.
+- **Companies**: Google (medical imaging, NLP), Apple (Core ML, reducing bias), Microsoft (Explainable Boosting Machine).
 
 ### Limits
-Heavy computation, model-specific, no common standard.
+
+- Heavy computation (hard for real-time use).
+- Many methods are model-specific; limited scope.
+- No common standard or metric to compare explanations.
+- An explanation may be an approximation, not the true reasoning (not from GfG).
+- Trade-off: accuracy vs interpretability.
 
 ```mermaid
 flowchart LR
-  M["Black-box model"] --> P["Prediction"]
-  M --> X["Explanation algorithm: LIME / SHAP"]
-  X --> U["Human-readable reason"]
+    M["Black-box model"] --> P["Prediction"]
+    M --> X["Explanation algorithm: LIME or SHAP"]
+    X --> U["Human-readable reason"]
 ```
 XAI adds a layer that tells the user why the model decided that way.
 
-*Source (GfG): explainable-artificial-intelligencexai — https://www.geeksforgeeks.org/artificial-intelligence/explainable-artificial-intelligencexai/*
+### Common exam traps & quick MCQ facts
+
+- XAI = **Explainable AI**; it solves the **black-box** problem.
+- LIME = **Local Interpretable Model-agnostic Explanations**; SHAP = **SHapley Additive exPlanations**; ELI5 = Explain Like I'm 5.
+- SHAP is based on **game theory (Shapley values)**.
+- LIME explains a **single prediction locally**, for **any** model.
+- XAI principles: **transparency, interpretability, accountability**.
+- Three components: **model, explanation algorithm, interface**.
+- Decision trees and linear regression are **interpretable by design**.
+- More complex models are usually more accurate but less explainable.
+- Judea Pearl's work on causality is part of XAI's background.
+
+### How exam questions on this topic look
+
+- **"What is XAI? Why needed?"**: definition, black-box problem, trust, regulation, bias detection.
+- **"Explain LIME and SHAP"**: use the technique table.
+- **"Principles/components of XAI"**: lists above.
+- **"Applications / limitations"**: lists above.
+- **"Black-box vs interpretable model"**: comparison table.
+
+*Source (GfG): explainable-artificial-intelligencexai — https://www.geeksforgeeks.org/artificial-intelligence/explainable-artificial-intelligencexai/ ; items marked (not from GfG) added from general knowledge*
 
 ## Knowledge Representation & Logic in AI (0, 0)
 
 **Why it may come:** the paper already asks "What is Knowledge? Show a flow diagram to put human knowledge in a computer". Types of representation are the natural follow-up.
 
 ### What is knowledge representation (KR)?
-How a machine **stores and organises real-world information** so it can reason and decide.
+
+**Knowledge representation** is how a machine **stores and organises real-world information** in a structured, computer-processable form, so it can **reason, learn and make decisions** like a human. "Without knowledge, an AI system cannot display intelligent behaviour": an agent responds correctly only if it has relevant knowledge or prior experience.
+
+Analogy: a library. Books alone are not enough; you need a catalogue (structure) and a librarian (reasoner) to find and use the answer.
 
 ### Kinds of knowledge
+
 | Kind | Meaning | Example |
 |---|---|---|
 | Declarative | Facts: "what" | Paris is the capital of France |
-| Procedural | "How" | Steps of a sorting algorithm |
-| Meta | Knowledge about knowledge | Which rule fits which problem |
-| Heuristic | Experience rules | Doctor's judgement |
-| Structural | Relations | A car is a vehicle |
+| Procedural | "How" to do a task | Steps of a sorting algorithm |
+| Meta | Knowledge about knowledge | Which rule fits which kind of problem |
+| Heuristic | Experience-based rules of thumb | A doctor diagnosing from experience |
+| Structural | Relations between concepts | A car is a type of vehicle |
 
-### Techniques
+### Knowledge representation techniques
+
 | Technique | Idea | Good | Bad |
 |---|---|---|---|
-| **Logical** (propositional, first-order) | Formal logic | Sound reasoning | Hard to read, can be slow |
-| **Semantic network** | Graph: nodes = concepts, arcs = relations (IS-A) | Simple to see | Big networks slow to search |
-| **Frames** | Slots and values (Book: title, author) | Groups related facts | Reasoning not always efficient |
-| **Production rules** | IF–THEN | Modular, easy | Does not learn; many active rules slow it |
+| **Logical** (propositional, first-order) | Formal logic with syntax (how to write) and semantics (what it means) | Sound reasoning; basis of many programming languages | Hard to read/implement; reasoning can be slow |
+| **Semantic network** | Graph: nodes = concepts/objects, arcs = relations (IS-A, kind-of) | Natural, easy to see and expand | Big networks slow to search; no standard link names; weak for complex memory |
+| **Frames** | Data structure of **slots (attributes) and values** for an object or situation | Groups related facts; flexible; intuitive | Inference not always efficient; can be overgeneralised |
+| **Production rules** | **IF-THEN** rules + working memory + recognize-act cycle | Easy to understand; modular | Does not learn; many active rules slow it |
 
-- **Propositional logic:** true/false statements joined by AND, OR, NOT. Simple but limited. **First-order logic (predicate logic)** adds **variables, quantifiers and predicates** to express objects and relations.
+**Semantic network example:** `Cat --IS-A--> Mammal --IS-A--> Animal`; `Cat --has--> Tail`. So "Cat is an Animal" follows by inheritance.
 
-### Uses and challenges
-Uses: expert systems, chatbots, robot navigation, semantic web. Challenges: complexity, ambiguity, scale, getting knowledge from experts.
+**Frame example (Book):** `Title: AI Basics | Author: Rahim | Year: 2020 | Pages: 300`.
+
+**Production rule example:** `IF (bus arrives) THEN (get into the bus)`.
+
+### Propositional logic
+
+- A **proposition** is a statement that is either **true or false** ("It is raining").
+- **Connectives**: AND (conjunction, ∧), OR (disjunction, ∨), NOT (negation, ¬), IMPLIES (→), IF AND ONLY IF (↔).
+- Simple, but limited: it cannot talk about "all" or "some" objects or about relations.
+
+**Truth table for implication P → Q:**
+
+| P | Q | P → Q |
+|---|---|---|
+| T | T | T |
+| T | F | **F** |
+| F | T | T |
+| F | F | T |
+
+**Worked example:** "If it rains (P), the road is wet (Q)". P = T and Q = F is the only case where the statement is false.
+
+### First-order logic (FOL, predicate logic)
+
+FOL extends propositional logic with **objects, predicates and quantifiers**, so it can express relations and general rules.
+
+| Component | Meaning | Example |
+|---|---|---|
+| Constants | Specific objects | Alice, 2, NewYork |
+| Variables | Unspecified objects | x, y, z |
+| Predicates | Properties or relations | Likes(Alice, Bob) |
+| Functions | Map objects to objects | MotherOf(x) |
+| Quantifiers | **∀** (for all), **∃** (there exists) | ∀x Cat(x) → Mammal(x) |
+| Connectives | ∧, ∨, ¬, →, ↔ | |
+
+**Inference example:** All cats are mammals; all mammals are animals; Tom is a cat. Therefore Tom is a mammal, and Tom is an animal.
+```
+∀x Cat(x) → Mammal(x)
+∀x Mammal(x) → Animal(x)
+Cat(Tom)
+-------------------------
+Mammal(Tom), Animal(Tom)
+```
+
+**Translating English to FOL:** "Every student likes some teacher" = ∀x (Student(x) → ∃y (Teacher(y) ∧ Likes(x, y))).
+
+Advanced ideas: **unification** (find substitutions that make two expressions identical), **resolution** (inference rule for proofs), **model checking**, **logic programming** (Prolog).
+
+| Parameter | Propositional logic | First-order logic |
+|---|---|---|
+| Represents | Whole statements true/false | Objects, properties, relations |
+| Quantifiers | No | ∀ and ∃ |
+| Expressiveness | Limited | High |
+| Reasoning | Simple | Complex |
+| Use | Simple logical systems | AI, NLP, expert systems |
+
+FOL limits: expensive for large knowledge bases; cannot handle uncertainty without extensions; some problems are undecidable.
+
+### Putting human knowledge in a computer (flow)
 
 ```mermaid
 flowchart LR
-  H["Human expert knowledge"] --> A["Knowledge acquisition"]
-  A --> R["Representation: rules / frames / logic"]
-  R --> K["Knowledge base"]
-  K --> I["Inference engine"]
-  I --> O["Answer"]
+    H["Human expert knowledge"] --> A["Knowledge acquisition"]
+    A --> R["Representation: rules, frames, logic"]
+    R --> K["Knowledge base"]
+    K --> I["Inference engine"]
+    I --> O["Answer"]
 ```
-Human knowledge is collected, written in a formal form, stored, and used by a reasoner.
+Knowledge is collected from experts, written in a formal form, stored in a knowledge base, and used by an inference engine to give answers.
 
-*Source (GfG): knowledge-representation-in-ai, propositional-logic and first-order-logic pages (search summary) — https://www.geeksforgeeks.org/knowledge-representation-in-ai/*
+### Properties of a good KR scheme (not from GfG)
+
+- **Representational adequacy** (can represent all needed knowledge), **inferential adequacy** (can derive new knowledge), **inferential efficiency**, **acquisitional efficiency** (easy to add new knowledge).
+
+### Applications and challenges
+
+- **Applications:** expert systems (medical diagnosis), NLP (chatbots, translation), robotics (navigation, obstacle avoidance), semantic web, cognitive computing in healthcare.
+- **Challenges:** complexity of capturing a whole domain; ambiguity (words with many meanings); scalability; **knowledge acquisition** from experts is hard.
+
+### Common exam traps & quick MCQ facts
+
+- Four main techniques: **logical, semantic network, frames, production rules**.
+- Five kinds of knowledge: **declarative, procedural, meta, heuristic, structural**.
+- **IS-A** link = inheritance in a semantic network.
+- Frame = **slots + values**.
+- Production rule = **IF-THEN**; parts = rule set, working memory, recognize-act cycle.
+- Propositional logic: true/false only; FOL adds **quantifiers (∀, ∃)** and predicates.
+- **Syntax** = how to write sentences; **semantics** = meaning.
+- ∀ = for all; ∃ = there exists.
+- P → Q is false only when P is true and Q is false.
+- Knowledge acquisition is a major KR bottleneck.
+
+### How exam questions on this topic look
+
+- **"What is knowledge? Show a diagram of putting knowledge in a computer"**: definition + knowledge types + flow diagram above.
+- **"Describe KR techniques"**: table with example for each.
+- **"Propositional vs predicate logic"**: comparison table.
+- **"Convert a sentence to logic"**: use predicates and quantifiers as in the example.
+- **"Challenges / applications"**: lists above.
+
+*Source (GfG): knowledge-representation-in-ai, first-order-logic-in-artificial-intelligence — https://www.geeksforgeeks.org/artificial-intelligence/knowledge-representation-in-ai/, https://www.geeksforgeeks.org/artificial-intelligence/first-order-logic-in-artificial-intelligence/ ; truth table, propositional detail and properties of KR are (not from GfG)*
 
 ## Computer Vision & CNN (0, 0)
 
 **Why it may come:** the paper already has "machine vision" as an option and CNN in neural-network questions.
 
 ### Definition
-Computer vision (CV) lets machines **understand images and videos**: detect objects, recognise patterns and decide.
 
-### How it works
-1. **Image acquisition** (camera/sensor). 2. **Pre-processing** (noise removal, brightness, sharpening). 3. **Feature detection** (edges, shapes, textures). 4. **Pattern recognition** with an ML model. 5. **Decision**.
+**Computer vision (CV)** is a branch of AI that enables machines to **understand and analyse images and videos**: identify objects, recognise patterns and make decisions from visual data. Analogy: giving a computer "eyes" (camera) plus a "brain" (model) that knows what it sees.
 
-### Main tasks
-Object detection (bounding boxes), face recognition, image classification, **image segmentation**, **OCR**, pose estimation, medical image analysis.
+CV vs image processing: image processing changes an image (denoise, sharpen); computer vision **understands** it (what is in the picture).
 
-### CNN – the main tool
-- **Convolution layers** slide small filters to find edges and patterns.
-- **Pooling layers** shrink the data.
-- **Fully connected layers** give the final class.
+### Main components (techniques)
 
-### Uses and limits
-- Uses: medical imaging, self-driving cars, surveillance, farming, factory inspection.
-- Good: fast, tireless, accurate.
-- Limits: bad light, hidden objects, cluttered backgrounds, needs large labelled data, fails on very different images.
+1. **Image processing** - remove noise, improve contrast, adjust brightness/colour.
+2. **Object detection** - find and locate objects.
+3. **Image classification** - give the whole image a label (cat/dog).
+4. **Feature extraction** - find edges, shapes, colours, textures.
+
+### How computer vision works (5 steps)
+
+1. **Image acquisition** - camera or sensor captures the image.
+2. **Pre-processing** - noise removal, brightness, sharpening, resizing.
+3. **Feature detection** - edges, shapes, textures.
+4. **Pattern recognition** - an ML model compares features with learned patterns.
+5. **Decision** - prediction or action.
+
+An image is just a grid of numbers: a grayscale pixel is 0 (black) to 255 (white); a colour image has 3 channels (R, G, B), so a 224x224 colour image has 224 x 224 x 3 = 150,528 numbers.
+
+### Core tasks
+
+| Task | What it does |
+|---|---|
+| Image classification | One label per image |
+| Object detection | Boxes + labels for every object (YOLO, Faster R-CNN - not from GfG) |
+| Face recognition | Identify/verify a person from the face |
+| Image segmentation | Label every pixel/region (semantic or instance segmentation) |
+| OCR | Extract text from images/documents |
+| Pose estimation | Track body positions and movements |
+| Medical image analysis | Find disease in X-ray, CT, MRI |
+
+### CNN - the main tool (Convolutional Neural Network)
+
+A **CNN** is a deep learning architecture designed for **grid-like data such as images**. It learns features automatically instead of humans hand-designing them.
+
+| Layer | Job |
+|---|---|
+| **Convolution layer** | Slides small **filters (kernels)** over the image to detect edges, textures, patterns; keeps spatial relationships |
+| **Activation (ReLU)** | Adds non-linearity so the network can learn complex patterns |
+| **Pooling layer** | **Downsamples** feature maps (max pooling keeps the largest value in each window) -> fewer parameters, less computation |
+| **Flatten + Fully connected layer** | Every neuron connects to every neuron of the next layer; combines features |
+| **Output (softmax)** | Probability for each class |
+
+**How a CNN works:** input image -> feature extraction (early layers find edges, middle layers find shapes, deep layers find whole objects) -> dimensionality reduction -> classification -> prediction. Trained with **supervised learning**: compute loss, use **backpropagation** and an optimiser to update weights.
+
+**Formulas and worked examples (output size)**
+
+```
+Output size = (N - F + 2P) / S + 1
+ N = input size, F = filter size, P = padding, S = stride
+```
+- Example 1: input 5x5, filter 3x3, P = 0, S = 1 -> (5 - 3 + 0)/1 + 1 = **3**, so a 3x3 feature map.
+- Example 2: input 32x32, filter 5x5, P = 0, S = 1 -> 28x28; then 2x2 max pooling (stride 2) -> **14x14**.
+- Example 3 (parameters): 16 filters of size 3x3 on an RGB image = (3x3x3 + 1 bias) x 16 = 28 x 16 = **448 parameters**.
+
+**Max-pooling example:** window 2x2 of [1, 3 / 2, 4] -> output **4**.
+
+### Evaluation metrics
+
+Accuracy, **precision** (of predicted positives, how many are right), **recall** (of real positives, how many found), **F1 score** (harmonic mean of precision and recall; good for imbalanced data).
+
+### Famous CNN architectures
+
+| Network | Note |
+|---|---|
+| **LeNet** | 1990s, Yann LeCun, handwritten digits (MNIST, 70,000 images of digits 0-9) |
+| **AlexNet** | 2012 ImageNet winner; 5 conv + 3 pooling + 3 fully connected layers |
+| **VGG (16, 19)** | Oxford; small **3x3** filters stacked deeply |
+| **GoogLeNet / Inception** | Multi-scale features; fewer parameters |
+| **ResNet** | **Skip (residual) connections** make very deep networks trainable |
+
+### Applications
+
+- **Healthcare**: disease detection in medical images.
+- **Autonomous vehicles**: road, traffic sign and obstacle recognition.
+- **Security**: surveillance, face recognition.
+- **Agriculture**: crop monitoring, pest detection.
+- **Manufacturing**: quality inspection, defect detection.
+- Also: OCR, video analysis, retail, augmented reality (not from GfG).
+
+### Advantages and limitations
+
+- **Good:** fast, tireless, consistent; high accuracy; handles large visual data; CNNs are GPU-friendly and robust to noise/variation; automates inspection.
+- **Limits:** bad light, shadows, glare; hidden (occluded) objects; cluttered backgrounds; needs **large labelled data**; fails when test images differ from training images; heavy computation; low interpretability (see XAI).
 
 ```mermaid
 flowchart LR
-  I["Image"] --> P["Pre-process"]
-  P --> F["Convolution + Pooling"]
-  F --> D["Fully connected"]
-  D --> O["Class / objects"]
+    I["Image"] --> P["Pre-process"]
+    P --> F["Convolution and Pooling"]
+    F --> D["Fully connected"]
+    D --> O["Class or objects"]
 ```
 A CNN reads an image layer by layer, from edges to whole objects.
 
-*Source (GfG): computer-vision-introduction, convolutional-neural-network-cnn-in-machine-learning (search summary) — https://www.geeksforgeeks.org/computer-vision/computer-vision-introduction/*
+### Common exam traps & quick MCQ facts
+
+- CV = AI field for understanding **images and videos**.
+- 5 steps: **acquisition, pre-processing, feature detection, pattern recognition, decision**.
+- CNN layers: **convolution, pooling, fully connected** (+ activation).
+- **Filter/kernel** slides over the image; pooling **reduces size**.
+- Max pooling keeps the **maximum** value.
+- Output size = (N - F + 2P)/S + 1.
+- **LeNet** = digits; **AlexNet** = ImageNet 2012; **ResNet** = skip connections; **VGG** = 3x3 filters.
+- **Segmentation** labels pixels; **detection** gives bounding boxes; **classification** gives one label.
+- **OCR** = Optical Character Recognition.
+- CNNs need big labelled datasets and use supervised learning.
+
+### How exam questions on this topic look
+
+- **"What is computer vision? Steps? Applications?"**: definition, 5 steps, application list.
+- **"Explain CNN and its layers"**: layer table + flow diagram.
+- **"Calculate output size / parameters"**: use the formulas above.
+- **"Object detection vs classification vs segmentation"**: core task table.
+- **"Limitations of computer vision"**: lighting, occlusion, data need.
+
+*Source (GfG): computer-vision-introduction, convolutional-neural-network-cnn-in-machine-learning — https://www.geeksforgeeks.org/computer-vision/computer-vision-introduction/, https://www.geeksforgeeks.org/deep-learning/convolutional-neural-network-cnn-in-machine-learning/ ; formulas, worked examples, YOLO and pixel facts are (not from GfG)*
 
 ## Feature Engineering & Data Preprocessing (0, 0)
 
 **Why it may come:** "data", "training data" and "learning phase" questions exist. Data preparation is the base of every ML project.
 
 ### Definition
-Feature engineering = **selecting, creating or changing input variables** so a model learns better.
 
-### Why
-Better accuracy, less overfitting, easier to explain, faster training.
+**Feature engineering** = **selecting, creating or changing input variables (features)** so that a model learns patterns better. It turns raw data into meaningful inputs. **Data preprocessing** is the cleaning and preparation that comes before (missing values, noise, scaling, encoding). Analogy: cooking - washing and cutting the vegetables (preprocessing) and choosing the right ingredients (features) before the chef (model) starts.
+
+Rule of thumb: "garbage in, garbage out" - good features make a simple model strong.
+
+### Why it matters
+
+1. **Better accuracy** - right features help the model learn better patterns.
+2. **Less overfitting** - fewer, well-chosen features stop memorising.
+3. **Easier to explain** - clear features make decisions understandable.
+4. **Faster training and prediction** - saves computing resources.
 
 ### Five core processes
+
 | Process | What |
 |---|---|
-| **Creation** | Make new features (e.g. age from birth date) |
+| **Creation** | Make new features (age from birth date; BMI = weight/height²; day-of-week from date) using domain knowledge or by combining features |
 | **Transformation** | Normalise, scale, **encode** categories, log transform |
-| **Extraction** | Reduce to fewer informative features (PCA) |
-| **Selection** | Keep useful features: filter, wrapper, embedded |
-| **Scaling** | **Min-Max** (0–1) or **standardisation** (mean 0, variance 1) |
+| **Extraction** | Reduce to fewer informative features (PCA), aggregate/combine |
+| **Selection** | Keep useful features: **filter** (statistics, correlation), **wrapper** (model performance, e.g. forward/backward selection), **embedded** (inside training, e.g. Lasso, tree importance) |
+| **Scaling** | **Min-Max** (0 to 1) or **standardisation** (mean 0, variance 1) |
 
 ### Steps
-Clean data → transform → extract → select → iterate.
 
-### Common techniques
-**One-hot encoding** (category → binary columns), **binning**, **feature splitting**, text pre-processing (stop-words, stemming, vectorising). Handling **missing values** is also part of preprocessing.
+Clean data -> transform -> extract -> select (correlation, mutual information) -> **iterate** based on model performance.
+
+### Scaling formulas and worked examples
+
+```
+Min-Max   : x' = (x - min) / (max - min)          range 0 to 1
+Z-score   : z  = (x - mean) / standard deviation    mean 0, SD 1
+```
+- Example 1: marks range 10 to 50; x = 30 -> (30-10)/(50-10) = 20/40 = **0.5**.
+- Example 2: mean 60, SD 5, x = 70 -> (70-60)/5 = **2** (two SDs above the mean).
+- Why scale? KNN, SVM, gradient descent and neural networks are sensitive to feature size (salary 50,000 would dominate age 30).
+
+### Common techniques with examples
+
+**One-hot encoding** (category -> binary columns):
+```
+Color: Red, Blue, Green, Blue
+ ->  Color_Red  Color_Blue  Color_Green
+        1          0           0
+        0          1           0
+        0          0           1
+        0          1           0
+```
+```python
+import pandas as pd
+df = pd.DataFrame({'Color': ['Red', 'Blue', 'Green', 'Blue']})
+df_encoded = pd.get_dummies(df, columns=['Color'], prefix='Color')
+```
+Other encodings: **label encoding** (Red=0, Blue=1) - for ordered categories; **target encoding** (not from GfG).
+
+**Binning** (continuous -> groups):
+```python
+bins = [0, 20, 40, 60, 100]
+labels = ['0-20', '21-40', '41-60', '61+']
+df['Age_Group'] = pd.cut(df['Age'], bins=bins, labels=labels, right=False)
+```
+**Feature splitting**: split "123 Elm St, Springfield, 12345" into Street, City, Zipcode.
+**Text preprocessing**: remove stop-words (the, is), **stemming** (running -> run), **vectorising** (CountVectorizer, TF-IDF) to turn words into numbers.
+**Log transform**: compresses large values.
 
 ### Handling missing values (the three types)
 
@@ -3049,6 +3555,7 @@ KNN / regression imputation  : predict the missing value from other,
                        similar rows — more accurate than mean/median,
                        but slower and more complex
 ```
+**Worked example:** ages = 20, 25, 30, ?, 100. Mean of known = 175/4 = 43.75; median = (25+30)/2 = **27.5**. The median is safer because 100 is an outlier.
 
 ### Fixing noise (bad/extreme values)
 
@@ -3060,63 +3567,163 @@ Binning               : replace each value with its BIN's mean/median,
 Log transform           : compresses very large values, reducing the
                      effect of extreme outliers on the whole distribution
 ```
+IQR rule: IQR = Q3 - Q1; outliers lie below **Q1 - 1.5 x IQR** or above **Q3 + 1.5 x IQR**. Example: Q1 = 20, Q3 = 40, IQR = 20 -> limits -10 and 70; a value 100 is an outlier.
 
 ### A critical leakage rule
 
 Any imputer or scaler must be **fit only on the training data**, then applied unchanged to the validation/test data. Fitting it on the whole dataset (train + test combined) lets information from the test set leak into training, giving an overly optimistic — and wrong — accuracy estimate.
 
+### Other preprocessing topics (not from GfG)
+
+- **Duplicates**: remove repeated rows. **Imbalanced data**: oversample (SMOTE), undersample, or use class weights. **Train/test split** (e.g. 80/20) before fitting scalers.
+- **Curse of dimensionality**: too many features -> need dimensionality reduction (PCA).
+
+### Tools
+
+Featuretools (automatic feature creation), TPOT (pipeline search using genetic algorithms), DataRobot, Alteryx, H2O.ai; in Python: pandas, scikit-learn.
+
 ```mermaid
 flowchart LR
-  R["Raw data"] --> C["Clean"]
-  C --> T["Transform / scale"]
-  T --> S["Select / extract"]
-  S --> M["Model"]
+    R["Raw data"] --> C["Clean"]
+    C --> T["Transform and scale"]
+    T --> S["Select or extract"]
+    S --> M["Model"]
 ```
 Good features make a simple model strong.
 
-*Source (GfG): what-is-feature-engineering, Handling Missing Values in Machine Learning, Types of Missing Data in Machine Learning (search summary) — https://www.geeksforgeeks.org/machine-learning/what-is-feature-engineering/, https://www.geeksforgeeks.org/data-analysis/handling-missing-values-machine-learning/, https://www.geeksforgeeks.org/machine-learning/types-of-missing-data-in-machine-learning/*
+### Common exam traps & quick MCQ facts
+
+- Feature engineering = **select, create, transform** features.
+- Five processes: creation, transformation, extraction, selection, scaling.
+- Selection methods: **filter, wrapper, embedded**.
+- **PCA** is feature **extraction**; one-hot is **encoding**.
+- Min-Max range = **0 to 1**; standardisation = **mean 0, variance 1**.
+- **MCAR / MAR / MNAR** definitions; MNAR is the hardest.
+- **Median** is robust to outliers; mean is not.
+- Mode imputation for **categorical** data.
+- Fit scalers/imputers on **training data only** (avoid data leakage).
+- Outlier rules: IQR (1.5 x IQR) and Z-score > 3.
+
+### How exam questions on this topic look
+
+- **"What is feature engineering? Why?"**: definition + 4 benefits.
+- **"Explain feature scaling / normalization"**: Min-Max and Z-score formulas with an example.
+- **"How to handle missing values / outliers"**: types, then the fix lists.
+- **"One-hot encoding"**: definition + table example.
+- **"Filter vs wrapper vs embedded"**: one line each.
+
+*Source (GfG): what-is-feature-engineering, Handling Missing Values in Machine Learning, Types of Missing Data in Machine Learning (search summary) — https://www.geeksforgeeks.org/machine-learning/what-is-feature-engineering/, https://www.geeksforgeeks.org/data-analysis/handling-missing-values-machine-learning/, https://www.geeksforgeeks.org/machine-learning/types-of-missing-data-in-machine-learning/ ; worked numeric examples, IQR details and "other preprocessing topics" are (not from GfG)*
 
 ## AI Ethics, Bias & Fairness (0, 0)
 
 **Why it may come:** the paper has "AI skill and ethics" as an essay and asks about AI risks. Government exams like ethics questions.
 
 ### What is AI ethics?
-Guidelines to keep AI **reliable, responsible and safe**.
 
-### Core principles
-Guiding principles, responsible behaviour, **fair outcomes**, **transparency**, and awareness of **societal impact** (jobs, culture, human rights).
+**AI ethics** is the set of **guiding principles, values and moral concepts** that shape how intelligent systems should be designed and used, so that AI is **reliable, responsible and safe**. Analogy: traffic rules for AI. Powerful machines need rules so that they help people and do not harm them.
+
+### Core aspects
+
+1. **Guiding principles** - values that influence design and deployment.
+2. **Responsible behaviour** - models work safely and cause no real-world harm.
+3. **Fair outcomes** - equal treatment of all user groups; no discrimination.
+4. **Transparency and clarity** - decisions can be understood by users and auditors.
+5. **Societal considerations** - effect on jobs, culture, human rights.
+
+### Why it matters
+
+- Removes discriminatory patterns in sensitive areas (healthcare, finance, hiring).
+- Lets users and regulators understand AI decisions.
+- Helps comply with privacy laws and global regulations.
+- Builds **trust** through safe, transparent behaviour.
+- Prevents unintended harm: discrimination, misinformation.
 
 ### AI bias
-- AI learns from data. **Biased or unrepresentative data → biased AI**, which can discriminate.
-- Example (GfG search): a hiring AI tool that appeared biased against women was stopped.
-- Reduce bias: diverse data, regular audits, fairness metrics before launch, diverse teams.
+
+- AI **learns from data**. **Biased or unrepresentative data -> biased AI**, which can discriminate.
+- Example: a hiring AI tool that appeared biased against women was stopped.
+- **Where bias comes from** (not from GfG):
+
+| Source | Meaning |
+|---|---|
+| Data bias | Training data lacks some groups or reflects past prejudice |
+| Selection / sampling bias | Data collected from only one kind of people |
+| Label bias | Human labellers were biased |
+| Algorithm bias | Model design favours some outcomes |
+| Feedback-loop bias | Biased outputs create more biased data |
+
+- **Reduce bias:** diverse and audited data, fairness metrics before launch (e.g. compare approval rates across groups), regular audits, diverse development teams, human review.
+
+**Worked example (fairness check):** a loan model approves 60 of 100 men (60%) and 30 of 100 women (30%). The ratio 30/60 = **0.5**, far below the common "four-fifths (0.8) rule" -> evidence of possible bias to investigate (not from GfG).
 
 ### Main concerns
-Privacy, **lack of transparency (black box)**, accountability, job loss, misinformation, deepfakes, security.
 
-### Good practice
-- **Data stewardship**: diverse, audited datasets.
-- **Explainability** (see XAI).
-- **Privacy protection**: anonymise, encrypt, differential privacy.
-- **Human oversight** for critical decisions.
+Privacy and data misuse; **lack of transparency (black box)**; **accountability** (who is responsible when AI errs?); **job loss**; **misinformation and deepfakes**; security and misuse (cyber attacks, surveillance); copyright of training data; environmental cost of large models; autonomous weapons (not from GfG for the last three).
+
+### Implementation practices
+
+- **Data collection**: diverse datasets, audited for bias (**data stewardship**).
+- **Bias testing**: evaluate with fairness metrics before deployment.
+- **Explainability**: give clear reasons (see XAI).
+- **Privacy protection**: **anonymisation, encryption, differential privacy**.
+- **Human oversight**: experts review critical automated decisions (**human in the loop**).
 
 | Domain | Ethical use |
 |---|---|
-| Healthcare | Fair diagnosis advice |
+| Healthcare | Fair diagnosis advice for every group |
 | Finance | Unbiased loan approval |
-| Hiring | Fair candidate checking |
+| Hiring | Fair candidate screening |
 | Transport | Safe autonomous vehicles |
+| Surveillance | Balance privacy with security |
 
-### Limits
-Fairness vs accuracy trade-off, cost, different rules in different countries.
+### Common ethical principles (widely used lists, not from GfG)
+
+Fairness, accountability, transparency, privacy, safety/robustness, human-centred values, non-maleficence (do no harm), beneficence (do good). Many frameworks (OECD, EU AI Act, UNESCO) are built on these.
+
+### Advantages of ethical AI
+
+Trustworthy and fair systems; fewer legal and regulatory problems; equal access in critical sectors; easier auditing; sustainable innovation and public acceptance.
+
+### Challenges / limits
+
+- Balancing **fairness, accuracy and efficiency** is a trade-off.
+- Extra cost and longer development time.
+- **Different laws** in different countries make universal compliance hard.
+- Deep neural networks are hard to interpret.
+- Ethical review slows deployment.
+- Hidden bias in datasets can still undermine "ethical" systems.
+
+### Future directions
+
+AI-based auditing tools that check fairness automatically; globally unified guidelines; better explainability research; ethical certification of products; real-time monitoring for violations; human-AI collaboration frameworks.
 
 ```mermaid
 flowchart LR
-  D["Diverse data"] --> M["Model"]
-  M --> A["Audit and fairness check"]
-  A --> H["Human oversight"]
-  H --> U["Trusted AI"]
+    D["Diverse data"] --> M["Model"]
+    M --> A["Audit and fairness check"]
+    A --> H["Human oversight"]
+    H --> U["Trusted AI"]
 ```
 Fair AI needs good data, checking, and humans in the loop.
 
-*Source (GfG): ai-ethics, bias-and-ethical-concerns-in-machine-learning (search summary) — https://www.geeksforgeeks.org/artificial-intelligence/ai-ethics/*
+### Common exam traps & quick MCQ facts
+
+- Biased data produces **biased AI** - "garbage in, garbage out".
+- Core ideas: **fairness, transparency, accountability, privacy, safety**.
+- Black-box models cause a **transparency** problem; **XAI** helps.
+- **Differential privacy** protects individuals inside a dataset.
+- **Human-in-the-loop** = human review of critical decisions.
+- Deepfakes and misinformation are AI misuse concerns.
+- Fairness vs accuracy is a **trade-off**.
+- Bias is reduced by **diverse data, audits, fairness metrics**.
+- Accountability = deciding **who is responsible** for AI decisions.
+
+### How exam questions on this topic look
+
+- **"What is AI ethics? Why important?"**: definition + 5 aspects + importance list.
+- **"What is AI bias? How to reduce it?"**: causes, example, reduction steps.
+- **"Risks / concerns of AI"**: concern list above.
+- **"AI skill and ethics (essay)"**: intro, principles, risks, practices, conclusion with human oversight.
+- **"Ethical use in healthcare/finance/hiring"**: use the domain table.
+
+*Source (GfG): ai-ethics, bias-and-ethical-concerns-in-machine-learning — https://www.geeksforgeeks.org/artificial-intelligence/ai-ethics/ ; bias-source table, fairness example, principle lists marked (not from GfG)*
