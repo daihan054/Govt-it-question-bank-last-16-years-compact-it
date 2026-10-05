@@ -1634,46 +1634,146 @@ Example (BPSC 2022): `F = ACD + AB + D' + ACD'`
 
 ## Logic Families (TTL vs CMOS), IC Characteristics & Fan-in/Fan-out (1, 6)
 
-### What is a logic family?
-- A **logic family** is a group of compatible ICs (chips) built with the same underlying semiconductor technology, sharing the same supply voltage and logic voltage levels, so chips from the same family can be wired together directly.
+### What is a logic family? (simple idea first)
+- Digital chips (NAND, NOR, flip-flops ...) can be built using different **technologies**. Chips built with the **same technology**, with the same supply voltage and the same voltage levels for 0 and 1, form a **logic family**. Chips of one family can be wired together directly.
+- Technical: "a group of compatible ICs with the same logic levels and supply voltages fabricated for performing various logical functions."
+- **Positive logic**: low voltage = 0, high voltage = 1. **Negative logic**: high voltage = 0, low voltage = 1.
 
 ```mermaid
 flowchart TD
-    A[Logic Families] --> B[Bipolar: TTL, ECL, DTL, RTL]
-    A --> C[Unipolar MOS: NMOS, PMOS, CMOS]
+    A["Logic Families"] --> B["Bipolar (BJT, diodes)"]
+    A --> C["Unipolar (MOSFET)"]
+    B --> D["Saturated: RTL, DTL, DCTL, HTL, TTL, I2L"]
+    B --> E["Non-saturated: Schottky TTL, ECL"]
+    C --> F["PMOS, NMOS, CMOS"]
 ```
 
-### TTL vs CMOS (the two most-asked families)
-| Aspect | TTL (Transistor-Transistor Logic) | CMOS (Complementary MOS) |
+- **Bipolar** = both electrons and holes carry current. **Unipolar** = only one carrier type (MOS technology).
+- **Saturated** bipolar: transistors driven fully ON (saturation); fast to turn on, slower to turn off, more power. **Non-saturated**: transistors kept in the active region, so switching is faster, as in ECL and Schottky TTL.
+
+### The main families in a few lines
+| Family | Key facts |
+|---|---|
+| **RTL** (Resistor-Transistor Logic) | First monolithic IC family (1961). Simple but high power, poor noise margin, slow. Practically obsolete. |
+| **DTL** (Diode-Transistor Logic) | Diodes do AND/OR, transistor inverts. Better noise performance than RTL, high fan-out, delay about 9 ns. |
+| **TTL** (Transistor-Transistor Logic) | Introduced 1961. 5 V supply (4.75 to 5.25 V). Basic gate NAND. Fast. |
+| **Schottky TTL** | TTL with a Schottky diode across base-collector. Transistor never saturates, so switching is faster. |
+| **ECL** (Emitter-Coupled Logic) | Fastest family (< 1 ns). Invented at IBM (1956). Non-saturated, small voltage swing (about 0.8 V), gives OR and NOR outputs together. High power, poor noise immunity. |
+| **NMOS / PMOS** | Single-type MOS. NMOS is faster than PMOS (electrons move faster than holes, roughly twice). |
+| **CMOS** | Uses NMOS and PMOS in pairs. Very low power, highest noise immunity, high fan-out. Vulnerable to static discharge. |
+
+### TTL parameters (standard values)
+| Parameter | Value |
+|---|---|
+| Logic high | 2 V to 5 V |
+| Logic low | 0 V to 0.8 V |
+| Supply | 4.75 V to 5.25 V (nominal 5 V) |
+| Propagation delay | about 10 ns |
+| Power per gate | about 10 mW |
+| Fan-out | 10 |
+| Noise margin | about 0.4 V |
+
+### TTL vs CMOS (the most-asked comparison)
+| Aspect | TTL | CMOS |
 |---|---|---|
 | Built from | Bipolar transistors | Paired NMOS + PMOS transistors |
-| Power use | Higher (~10 mW per gate) | Very low (~0.1 mW per gate) — power mainly used only while switching |
-| Speed | Fast, moderate propagation delay (~10 ns) | Historically slower (~70 ns), though modern CMOS is fast too |
-| Fan-out | ~10 | Very high, ~50 |
-| Noise immunity | Moderate | Best among common families |
-| ESD sensitivity | Less sensitive | **Very** sensitive to static discharge |
-| Common use | Legacy industrial systems, test instruments | Microprocessors, memory chips, almost all modern ICs |
+| Power use | High, about 10 mW per gate | Very low, about 0.1 mW; power used mainly while switching |
+| Speed (propagation delay) | Fast, about 10 ns | Slower in the classic comparison, about 70 ns (GfG quotes 50 to 70 ns); modern CMOS is much faster |
+| Fan-out | about 10 | very high, about 50 |
+| Noise immunity | Moderate | Best of common families |
+| ESD sensitivity | Less sensitive | Very sensitive |
+| Supply voltage | Fixed 5 V | Wide range |
+| Basic gate | NAND | NAND / NOR |
+| Temperature range | Prone to variation | Wide (-55 to 125 C) |
+| Uses | Legacy industrial systems, oscilloscopes, test instruments | Microprocessors, memory, mobile and battery devices, medical devices |
 
-### Analog vs Digital circuits
-- **Analog** circuits work with a **continuous** range of voltage values; **digital** circuits work with only **two** discrete levels (0/1, HIGH/LOW) — digital is more noise-resistant and easier to store/process exactly, at the cost of needing conversion (ADC/DAC) to interact with the real (analog) world.
+### Four-family comparison (GfG table)
+| Parameter | TTL | CMOS | ECL | RTL |
+|---|---|---|---|---|
+| Fan-out | Moderate | Highest (about 50) | High | Low |
+| Propagation delay | 10 ns | 70 ns | 2 ns | 12 ns |
+| Noise margin | Moderate | High | Low | Poor |
+| Power dissipation | 10 mW | 0.1 mW | 40 to 50 mW | 30 mW |
+| Basic gate | NAND | NAND/NOR | OR/NOR | NOR |
 
-### Key IC characteristics
+### Key IC characteristics (what a "describe digital IC characteristics" answer needs)
 | Term | Meaning |
 |---|---|
-| **Fan-in** | The number of inputs a single gate can accept |
-| **Fan-out** | The maximum number of similar gate inputs one gate's output can safely **drive** without the signal degrading |
-| **Propagation delay** | Time from an input change to the output responding (split into t_PLH low→high and t_PHL high→low) |
-| **Noise margin** | How much unwanted noise voltage a circuit can tolerate before it misreads a 0 as a 1 (or vice versa) |
-| **Power dissipation** | Average power = Vcc × average supply current |
-- Devices from a **weaker-fan-out family driving too many gates** causes the voltage levels to degrade below what the receiving gates can reliably read.
+| **Speed of operation / propagation delay** | Time between an input change and the output change, measured at the 50% points. **tPLH** = Low to High delay, **tPHL** = High to Low delay. Average tpd = (tPLH + tPHL) / 2. |
+| **Power dissipation** | P = VCC x ICC. Average current ICC(avg) = (ICCH + ICCL) / 2, so P(avg) = VCC x ICC(avg). Static power (steady state) and dynamic power (switching) are the two kinds. |
+| **Figure of merit** | Speed-power product = propagation delay x power dissipation (unit: pJ, "gate-nanoseconds"). Smaller is better. |
+| **Fan-in** | Number of inputs a gate has. AND gate: 2; NOT gate: 1; 7400 NAND: 2. |
+| **Fan-out** | Maximum number of similar gate inputs one gate output can drive without the voltage level degrading. |
+| **Noise margin / immunity** | How much unwanted voltage the circuit tolerates. High-state margin = VOH(min) - VIH(min). Low-state margin = VIL(max) - VOL(max). |
+| **Operating temperature** | Commercial: 0 to +70 C. Military: -55 to +125 C. |
+| **Current/voltage parameters** | VIH(min), VIL(max), VOH(min), VOL(max), IIH, IIL, IOH, IOL. |
+- Fan-out calculation idea: Fan-out = IOL(max) / IIL(max) for low state, or IOH(max) / IIH(max) for high state; take the smaller.
+- **Worked example**: A gate gives IOL = 16 mA and drives loads that each need IIL = 1.6 mA, and IOH = 400 uA with IIH = 40 uA. Low state: 16 / 1.6 = 10. High state: 400 / 40 = 10. Fan-out = **10** (standard TTL).
+- **Worked example (power)**: VCC = 5 V, ICCH = 1 mA, ICCL = 2 mA. ICC(avg) = 1.5 mA, P = 5 x 1.5 = **7.5 mW**.
+- **Worked example (noise margin)**: VOH(min) = 2.4 V, VIH(min) = 2.0 V gives high-state margin 0.4 V. VIL(max) = 0.8 V, VOL(max) = 0.4 V gives low-state margin 0.4 V.
 
-### Why ICs over separate (discrete) components
-- **Advantages**: far smaller size, lower cost at scale, lower power use, higher reliability (no soldered joints to fail).
-- **Disadvantages**: one faulty component means replacing the **whole chip**; not good for very high-power jobs; cannot build inductors/transformers on-chip; limited flexibility once fabricated.
+### Why do ICs need only a small power? (BTRC question)
+- All components are tiny, packed 50 to 100 micrometres apart; very small junction areas need very small currents.
+- No long wires or soldered joints, so almost no resistive losses.
+- Short interconnections mean less capacitance to charge, so less switching energy.
+- CMOS ICs use power mainly when switching.
 
-### Faults in digital systems (brief)
-- **Transient faults**: temporary, often caused by noise/interference (a stray voltage spike flips one bit).
-- **Permanent faults**: a physically broken component (a burnt-out gate, a cut wire) — these need repair/replacement to fix, unlike transient faults which usually clear on their own.
+### What is an IC? Advantages over discrete circuits
+- An **IC (Integrated Circuit)** is a complete electronic circuit (transistors, diodes, resistors, capacitors) fabricated on a single small piece of silicon (the chip).
+- Scale: SSI (< 12 gates), MSI (12 to 99), LSI (100 to 9999), VLSI (10,000+), ULSI. (Standard classification, not from GfG.)
+
+| Advantages | Disadvantages |
+|---|---|
+| Very small size and weight | Whole IC must be replaced if one part fails |
+| Low cost at volume | Not suitable for high power |
+| Low power use | Cannot make inductors and transformers on-chip |
+| High reliability (no soldered joints) | Less flexibility once fabricated |
+| Fast, short interconnects (metallization) | Complex to manufacture |
+
+Applications: radar, watches, computers, memories, amplifiers, voltage regulators, timers, microcontrollers, counters, flip-flops.
+
+### Analog vs digital circuits
+| Aspect | Analog | Digital |
+|---|---|---|
+| Signal | Continuous range of values | Two discrete levels (0 and 1) |
+| Noise | Affects accuracy directly | Much more noise-resistant |
+| Storage/processing | Hard to store exactly | Easy to store, copy, process exactly |
+| Components | Op-amps, transistors, R, L, C | Logic gates, flip-flops |
+| Accuracy | Limited by drift | Set by number of bits |
+| Examples | Radio, microphone, thermometer | Computer, calculator |
+- ADC and DAC connect the analog world to digital systems.
+
+### Faults in digital systems
+| Fault | Meaning | Hardware example | Software example |
+|---|---|---|---|
+| **Transient** | Temporary, disappears by itself | Voltage spike or cosmic ray flips a bit | Race condition, timing bug that appears rarely |
+| **Intermittent** | Comes and goes repeatedly | Loose connection, ageing component | Bug that depends on input or load |
+| **Permanent** | Stays until repaired | Burnt gate, broken wire, stuck-at-0 or stuck-at-1 | Logic error in code that always fails |
+- Sources: noise, radiation, power fluctuation, manufacturing defects, wear-out (hardware); coding mistakes, wrong specification, memory leaks (software). (Examples are standard knowledge, not from GfG.)
+
+### Common exam traps & quick MCQ facts
+- Logic family = ICs with same technology, voltage levels and supply.
+- **ECL is the fastest** (propagation under 1 ns, non-saturated).
+- **CMOS has the lowest power and highest noise immunity and fan-out (about 50)**.
+- TTL fan-out is 10; TTL basic gate is NAND; TTL supply is 5 V.
+- TTL logic low is 0 to 0.8 V; logic high is 2 to 5 V.
+- Unipolar families use MOSFETs: PMOS, NMOS, CMOS. Bipolar families use BJTs.
+- Schottky diode cut-in voltage is about 0.3 V (normal diode about 0.6 V).
+- NMOS is faster than PMOS because electrons are faster than holes.
+- CMOS is easily damaged by static electricity.
+- Fan-in = number of inputs; fan-out = number of gates driven.
+- Speed-power product = delay x power.
+- tPLH and tPHL are the two propagation delays.
+- Standard commercial range 0 to 70 C, military -55 to 125 C.
+
+### How to answer the previous questions
+- **"Compare TTL and CMOS in terms of ..."** (BPSC Power Ministry): use the TTL vs CMOS table; cover power, speed, fan-out, noise immunity, cost, supply and applications.
+- **"Describe the important characteristics of digital ICs"** (Combined Bank): list speed (propagation delay), power dissipation, fan-in, fan-out, noise margin, figure of merit, temperature range, with formulas.
+- **"Difference between analog and digital circuit"** (SPCBL): use the analog vs digital table.
+- **"What is fan-in and fan-out?"** (BPSC Security Services): definitions plus the fan-out calculation example.
+- **"Sources of transient and permanent faults, hardware and software examples"** (Microcredit Regulatory Authority): use the fault table.
+- **"What is IC? Advantages over discrete; why small power?"** (BTRC): definition, advantages table, and the small-power reasons above.
+- **MCQ "name of the following symbol?"** (BREB): image-based; identify the gate from its shape (AND = flat back, OR = curved back, NOT = triangle with bubble, bubble = inversion, XOR = extra curve).
 
 *Source (GfG): Introduction to logic family, Characteristics of Digital ICs — https://www.geeksforgeeks.org/digital-logic/introduction-to-logic-family/ , https://www.geeksforgeeks.org/electronics-engineering/characteristics-of-digital-ics/*
 
@@ -1692,122 +1792,379 @@ flowchart TD
 
 **Why it may come:** Decoders and Multiplexers already appear heavily in this bank's Combinational Circuits questions; Encoders are the direct logical "reverse" of decoders and a very natural next question.
 
-### What is an encoder?
-- An **encoder** is the reverse of a decoder: it takes **2ⁿ** input lines (normally only **one** active at a time) and compresses them into an **n**-bit binary output code.
+### What is an encoder? (simple idea first)
+- Think of a keypad with 8 buttons. Pressing one button must tell the computer "button number k was pressed" using only a few wires. An **encoder** does this: it **compresses** many input lines into a short **binary code**.
+- Technical: an **encoder** is a combinational circuit with **2^n inputs** (normally only **one active** at a time) and **n outputs**. It is the **reverse of a decoder**.
 
 ```mermaid
 flowchart LR
-    A["8 input lines (1 active)"] --> B[Encoder]
+    A["8 input lines (1 active)"] --> B["Encoder"]
     B --> C["3-bit binary code"]
 ```
 
+| Circuit | Inputs | Outputs |
+|---|---|---|
+| Decoder | n | 2^n (one active) |
+| Encoder | 2^n (one active) | n |
+
+### 4-to-2 encoder
+- Inputs Y3, Y2, Y1, Y0; outputs A1, A0. Active-high inputs.
+
+| Y3 | Y2 | Y1 | Y0 | A1 | A0 |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 1 | 1 |
+
+- From the table: **A1 = Y3 + Y2**, **A0 = Y3 + Y1**. Just two OR gates.
+- Trick to write equations: for each output bit, OR together every input whose code has a **1** in that bit position.
+
 ### Octal-to-Binary encoder (8-to-3)
-- 8 inputs (Y7...Y0) → 3 outputs (A2, A1, A0).
-- `A2 = Y4+Y5+Y6+Y7`, `A1 = Y2+Y3+Y6+Y7`, `A0 = Y1+Y3+Y5+Y7` — built entirely from OR gates.
+- 8 inputs (Y7...Y0) and 3 outputs (A2, A1, A0).
 
-### Decimal-to-BCD encoder
-- 10 inputs (one per decimal digit 0–9) → 4-bit BCD output, using the same "OR the right inputs together" idea.
+| Input active | A2 | A1 | A0 |
+|---|---|---|---|
+| Y0 | 0 | 0 | 0 |
+| Y1 | 0 | 0 | 1 |
+| Y2 | 0 | 1 | 0 |
+| Y3 | 0 | 1 | 1 |
+| Y4 | 1 | 0 | 0 |
+| Y5 | 1 | 0 | 1 |
+| Y6 | 1 | 1 | 0 |
+| Y7 | 1 | 1 | 1 |
 
-### Problems with a plain encoder
+- **A2 = Y4 + Y5 + Y6 + Y7**
+- **A1 = Y2 + Y3 + Y6 + Y7**
+- **A0 = Y1 + Y3 + Y5 + Y7**
+- Three 4-input OR gates. Y0 needs no gate (all outputs 0 for Y0 or no input).
+
+### Decimal-to-BCD encoder (10-to-4)
+- 10 inputs (digits 0 to 9) and 4 BCD outputs.
+- **A3 = Y9 + Y8**
+- **A2 = Y7 + Y6 + Y5 + Y4**
+- **A1 = Y7 + Y6 + Y3 + Y2**
+- **A0 = Y9 + Y7 + Y5 + Y3 + Y1**
+- This is the circuit inside a calculator keypad.
+
+### Problems of a plain encoder
 | Problem | Cause | Fix |
 |---|---|---|
-| All-zero output is ambiguous | Can't tell "no input active" from "input 0 active" | Add an extra **valid bit** |
-| Undefined output | **More than one** input active at once | Use a **priority encoder** instead |
+| All-zero output is ambiguous | Output 00...0 can mean "input 0 active" or "no input active" | Add a **valid bit V** |
+| Wrong output | **More than one** input HIGH at once, so outputs are ORed together (for example Y3 and Y1 together give 11 | Use a **priority encoder** |
+- Worked example: in a 4-to-2 encoder, if Y1 = 1 and Y2 = 1, then A1 = 1 and A0 = 1, i.e. code 11, which wrongly means Y3.
 
-### Priority Encoder
-- Assigns each input a **priority**; if several inputs are active together, only the **highest-priority** one is encoded.
-- **4-to-2 priority encoder** example: D3 has the highest priority, D0 the lowest. Output: `X = D2+D3`, `Y = D1D2'+D3`, and a **valid bit** `V = D0+D1+D2+D3`.
-- **Application**: microprocessors use priority encoders to decide which **interrupt** to service first when several interrupts arrive at once.
+### Priority encoder
+- Gives each input a priority. If several inputs are 1, **only the highest priority** one is encoded. Lower inputs become don't-cares.
 
-*Source (GfG): Encoders in Digital Logic — https://www.geeksforgeeks.org/digital-logic/encoder-in-digital-logic/*
+#### 4-to-2 priority encoder (Y3 highest, Y0 lowest)
+| Y3 | Y2 | Y1 | Y0 | A1 | A0 | V |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | X | X | 0 |
+| 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| 0 | 0 | 1 | X | 0 | 1 | 1 |
+| 0 | 1 | X | X | 1 | 0 | 1 |
+| 1 | X | X | X | 1 | 1 | 1 |
+
+- Simplified: **A1 = Y3 + Y2**, **A0 = Y3 + Y2'Y1**, **V = Y3 + Y2 + Y1 + Y0**.
+- The valid bit V = 0 only when no input is active, so the output code is ignored. This fixes the ambiguity.
+- Worked example: inputs Y3 Y2 Y1 Y0 = 0110. Y2 has the higher priority, so A1A0 = 10, V = 1.
+- Worked example: inputs 1111, so Y3 wins, output 11.
+- **Applications**: interrupt controllers in microprocessors (decide which interrupt is served first), keyboard encoding, ADC (flash converter output stage), position encoding. The 74148 is the well-known 8-to-3 priority encoder IC (not from GfG).
+
+### Encoder vs Decoder vs Multiplexer
+| Item | Encoder | Decoder | Multiplexer |
+|---|---|---|---|
+| Direction | 2^n lines to n bits | n bits to 2^n lines | many data inputs to 1 output |
+| Select lines | None | Input code | Yes |
+| Built with | OR gates | AND gates | AND-OR |
+| Use | Keypad, interrupt | Address decoding, display | Data routing |
+
+### Common exam traps & quick MCQ facts
+- An encoder with 2^n inputs has **n** outputs: 8-to-3, 4-to-2, 16-to-4, 10-to-4 (decimal to BCD).
+- Encoders are made with **OR gates**; decoders with **AND gates**.
+- Basic encoder assumes **only one** input active.
+- A0 of the 8-to-3 encoder = Y1 + Y3 + Y5 + Y7 (odd inputs).
+- The 4-to-2 encoder: A1 = Y3 + Y2, A0 = Y3 + Y1.
+- Priority encoder: highest priority wins; V (valid bit) shows whether any input is active.
+- Decimal-to-BCD: A3 = Y9 + Y8.
+- Number of OR gates in an 8-to-3 encoder = 3 (four inputs each).
+- Priority encoder use: interrupt handling.
+
+### How to answer the previous questions
+- This topic has no direct past questions yet. Expected types: "design a 4-to-2 / 8-to-3 encoder" (truth table, equations, OR-gate circuit), "what is a priority encoder and why needed" (ambiguity problems, valid bit, interrupt use), "difference between encoder and decoder" (table above), and "decimal to BCD encoder" (four equations above).
+
+*Source (GfG): Encoders in Digital Logic — https://www.geeksforgeeks.org/digital-logic/encoder-in-digital-logic/ ; 4-to-2 priority encoder truth table via GfG search result (https://www.geeksforgeeks.org/encoder-in-digital-logic/)*
 
 ## Shift Registers (SISO, SIPO, PISO, PIPO) (0, 0)
 
-**Why it may come:** Flip-flops and counters are already core topics here; shift registers are the natural next building block — a group of flip-flops that moves stored bits left/right on every clock, a very standard exam item.
+**Why it may come:** Flip-flops and counters are already core topics here; shift registers are the natural next building block, a group of flip-flops that moves stored bits left or right on every clock, a very standard exam item.
 
-### What is a shift register?
-- A **shift register** is a chain of flip-flops (usually D flip-flops) sharing one clock, where data **shifts** one position with every clock pulse.
+### What is a shift register? (simple idea first)
+- Imagine people standing in a queue where, at every whistle, each person passes a card to the next. A **shift register** is the same: a chain of flip-flops (usually **D flip-flops**) sharing **one clock**; at each clock pulse every bit moves one position.
+- Technical: "a group of flip-flops connected in series to store and shift multiple bits of data either left or right with clock pulses." An n-bit register needs **n flip-flops** and stores n bits.
 
 ```mermaid
 flowchart LR
-    A[Input] --> B[FF1]
-    B --> C[FF2]
-    C --> D[FF3]
-    D --> E[FF4]
-    E --> F[Output]
+    A["Serial In"] --> B["FF1"]
+    B --> C["FF2"]
+    C --> D["FF3"]
+    D --> E["FF4"]
+    E --> F["Serial Out"]
 ```
+
+### How a 4-bit serial shift works (worked example)
+Register starts at 0000 (Q0 Q1 Q2 Q3, input enters at Q0). Serial input stream: 1, 0, 1, 1.
+
+| Clock pulse | Input | Q0 Q1 Q2 Q3 |
+|---|---|---|
+| start | - | 0 0 0 0 |
+| 1 | 1 | 1 0 0 0 |
+| 2 | 0 | 0 1 0 0 |
+| 3 | 1 | 1 0 1 0 |
+| 4 | 1 | 1 1 0 1 |
+
+- After 4 clock pulses the whole 4-bit word is inside. To read it **serially** you need 4 more pulses; to read it **in parallel** you read all Q outputs at once.
+- Rule: serial input of n bits needs **n clock pulses**; a SISO register takes **n pulses to load + n pulses to unload** (or n pulses to see the first bit delayed).
 
 ### Four basic types
 | Type | Input | Output | Typical use |
 |---|---|---|---|
-| **SISO** (Serial-In Serial-Out) | One bit at a time | One bit at a time | Simple time-delay element |
-| **SIPO** (Serial-In Parallel-Out) | One bit at a time | All bits at once | **Serial → parallel** converter |
-| **PISO** (Parallel-In Serial-Out) | All bits at once | One bit at a time | **Parallel → serial** converter |
-| **PIPO** (Parallel-In Parallel-Out) | All bits at once | All bits at once | Fast temporary storage/buffer |
-- A **bidirectional** shift register can shift **left** (≈ multiply by 2) or **right** (≈ divide by 2), chosen by a mode-select signal.
-- A **universal** shift register combines all of the above — it can shift left, shift right, load in parallel, or hold — selected by control lines.
+| **SISO** (Serial-In Serial-Out) | One bit at a time | One bit at a time | Delay element |
+| **SIPO** (Serial-In Parallel-Out) | One bit at a time | All bits at once | **Serial to parallel** converter (receiver side of serial communication) |
+| **PISO** (Parallel-In Serial-Out) | All bits at once | One bit at a time | **Parallel to serial** converter (transmitter), uses MUX to choose load or shift |
+| **PIPO** (Parallel-In Parallel-Out) | All bits at once | All bits at once | Temporary storage / buffer, no shifting, flip-flops are not connected to each other |
+
+- **SIPO** has a clear (CLR) line to reset all flip-flops.
+- **PISO** uses a control signal (Shift/Load) with a multiplexer in front of each flip-flop: load = 1 stores parallel data, load = 0 shifts.
+
+### Bidirectional and universal shift registers
+| Type | Behaviour |
+|---|---|
+| **Bidirectional** | Shifts **left or right** depending on a mode input. Mode = 1: shift right (divide by 2). Mode = 0: shift left (multiply by 2). Built from D flip-flops with multiplexers; has serial inputs at both ends. |
+| **Universal** | N-bit register using N flip-flops and N multiplexers. Can **shift left, shift right, load in parallel or hold**, chosen by select lines S1 S0. |
+
+- **Multiply/divide by 2**: shifting the binary number 0110 (6) left by one bit gives 1100 (12); shifting right gives 0011 (3).
+
+| S1 | S0 | Universal register action |
+|---|---|---|
+| 0 | 0 | Hold (no change) |
+| 0 | 1 | Shift right |
+| 1 | 0 | Shift left |
+| 1 | 1 | Parallel load |
+(The usual textbook convention; the exact assignment can differ between books.)
 
 ### Shift-register counters
-| Type | How it's wired | States for n flip-flops |
+| Type | How it is wired | States for n flip-flops |
 |---|---|---|
-| **Ring counter** | Last flip-flop's output feeds straight back to the first | n states, self-decoding |
-| **Johnson (twisted-ring) counter** | Last flip-flop's **inverted** output feeds back to the first | **2n** states — twice as many as a ring counter for the same flip-flop count |
+| **Ring counter** (straight ring / one-hot) | Output Q of the last flip-flop feeds the input of the first | **n** states |
+| **Johnson counter** (twisted ring / switch-tail) | **Inverted** output Q' of the last flip-flop feeds the first | **2n** states, a mod-2n counter |
 
-*Source (GfG): Shift Registers in Digital Logic — https://www.geeksforgeeks.org/digital-logic/shift-registers-in-digital-logic/*
+#### 4-bit ring counter (start 1000)
+| Clock | State |
+|---|---|
+| 0 | 1000 |
+| 1 | 0100 |
+| 2 | 0010 |
+| 3 | 0001 |
+| 4 | 1000 (repeats) |
+- Only **one bit is 1** at any time; self-decoding (each state is already a one-hot signal); needs PRESET/CLEAR initialisation (first flip-flop preset, others cleared).
+- Disadvantage: many flip-flops for few states; if initialised wrongly it can get stuck in an invalid state.
+
+#### 4-bit Johnson counter (start 0000)
+| Clock | State |
+|---|---|
+| 0 | 0000 |
+| 1 | 1000 |
+| 2 | 1100 |
+| 3 | 1110 |
+| 4 | 1111 |
+| 5 | 0111 |
+| 6 | 0011 |
+| 7 | 0001 |
+| 8 | 0000 (repeats) |
+- 4 flip-flops give **8 states**, so it is a **mod-8** counter; each state differs from the next in only one bit (glitch-free decoding, needs a 2-input AND gate per state).
+
+| Feature | Ring counter | Johnson counter |
+|---|---|---|
+| Feedback | Q of last FF | Q' of last FF |
+| States (n FFs) | n | 2n |
+| Decoding | No gate needed | 2-input gate |
+| Modulus | n | 2n |
+
+### Advantages / disadvantages / applications
+| Advantages | Disadvantages |
+|---|---|
+| Simple design, cheap | Serial transfer is slower than parallel |
+| Easy serial/parallel conversion | Data lost if shifted out without recirculation |
+| Ring/Johnson counters are glitch-free | Limited states for ring counter |
+
+Applications: serial-to-parallel and parallel-to-serial conversion (UART), delay lines, multiplication/division by 2, sequence generators, timing and control circuits, ring counters in vending machines and elevator controllers (FSMs), temporary data storage.
+
+### Common exam traps & quick MCQ facts
+- A shift register is made of flip-flops (usually D type) with a common clock.
+- n flip-flops store n bits.
+- SIPO: serial to parallel; PISO: parallel to serial.
+- PIPO flip-flops are **not** interconnected.
+- Shift left = multiply by 2; shift right = divide by 2.
+- Universal shift register: shift left, shift right, parallel load, hold.
+- Ring counter: n FFs give n states. Johnson counter: n FFs give **2n** states.
+- Johnson counter feeds back the **inverted** output; also called twisted ring or switch-tail counter.
+- Ring counter is self-decoding and only one bit is 1.
+- Time to load n bits serially = n clock pulses.
+- A mod-8 ring counter needs 8 FFs; a mod-8 Johnson counter needs 4 FFs.
+- SISO is mainly a delay element.
+
+### How to answer the previous questions
+- No direct past questions in the bank yet. Likely patterns: "types of shift registers with diagram" (use the table plus a block diagram), "show contents after n clock pulses" (use the step table), "difference between ring and Johnson counters" (comparison table), "design a SIPO/PISO converter", "how does shift register multiply by 2".
+
+*Source (GfG): Shift Registers in Digital Logic — https://www.geeksforgeeks.org/digital-logic/shift-registers-in-digital-logic/ ; Ring Counter in Digital Logic — https://www.geeksforgeeks.org/digital-logic/ring-counter-in-digital-logic/ . The Johnson 8-state sequence table and the S1S0 universal-register table are standard textbook content (not from GfG).*
 
 ## Programmable Logic Devices (PLA, PAL, ROM as Logic) (0, 0)
 
 **Why it may come:** K-map/Boolean simplification is already heavily tested; PLDs are the natural "how do we actually build this in hardware efficiently" follow-up, and a common Digital Logic Design chapter topic.
 
-### What is a PLD?
-- A **Programmable Logic Device** lets a designer **configure** a general-purpose chip to implement custom logic functions, instead of hand-wiring individual gates.
+### What is a PLD? (simple idea first)
+- A normal logic chip does one fixed job (for example a 7400 is four NAND gates). A **Programmable Logic Device (PLD)** is a "blank" chip: the designer **programs** which connections to keep, so the same chip can implement many different Boolean functions.
+- Every PLD has the same skeleton: an **AND array** (makes product terms) followed by an **OR array** (adds product terms). That is exactly the **sum-of-products (SOP)** form.
 
 ```mermaid
 flowchart LR
-    A[Inputs] --> B[AND array]
-    B --> C[OR array]
-    C --> D[Outputs]
+    A["Inputs"] --> B["AND array (product terms)"]
+    B --> C["OR array (sum terms)"]
+    C --> D["Outputs"]
 ```
 
+- "Programmable" means some connections can be burned or switched (fuse links, anti-fuse, EPROM cells). A cross mark (X) on the diagram marks a connection that is kept.
+
 ### PLA (Programmable Logic Array)
-- Has **both** the AND array and the OR array **programmable** — most flexible, can implement almost any set of Boolean functions efficiently (it only generates the product terms it actually needs, unlike a ROM which generates every possible minterm).
+- **Both** the AND array and the OR array are programmable.
+- It builds only the product terms that are **needed** ("partial minterm generation"), unlike a ROM that decodes **all** 2^n minterms. This is why it is compact.
+- Three steps: (1) program the connections, (2) inputs go through the AND array to give product terms, (3) product terms go through the OR array to give outputs.
+- Product terms can be **shared** between outputs. This sharing is what makes PLAs efficient.
+
+#### Worked example: implement F1 and F2 with a PLA
+Truth table inputs A, B, C.
+- F1 = AB'C' + ABC' + ABC. K-map: groups {100,110} and {110,111}, so **F1 = AC' + AB**.
+- F2 = A'BC + AB'C + ABC. Groups {011,111} and {101,111}, so **F2 = BC + AC**.
+- Product terms needed: **AC', AB, BC, AC** (4 AND gates inside the AND array).
+- OR array: F1 = AC' + AB (connect terms 1 and 2); F2 = BC + AC (connect terms 3 and 4).
+
+PLA program table:
+| Product term | A | B | C | F1 | F2 |
+|---|---|---|---|---|---|
+| AC' | 1 | - | 0 | 1 | - |
+| AB | 1 | 1 | - | 1 | - |
+| BC | - | 1 | 1 | - | 1 |
+| AC | 1 | - | 1 | - | 1 |
+(1 = true input, 0 = complemented input, - = not connected.)
+
+- **PLA size** is given by (number of inputs, number of product terms, number of outputs). Here: 3 x 4 x 2.
 
 ### PAL (Programmable Array Logic)
-- Has a programmable **AND** array but a **fixed** OR array — less flexible than a PLA, but simpler, faster, and cheaper.
+- **AND array programmable, OR array fixed.** Each output has a fixed number of product terms wired to its OR gate.
+- Less flexible (no sharing of product terms between outputs), but **faster, cheaper, simpler** to design.
+- Most popular in practice in the 1980s; the base for later GAL and CPLD devices.
+
+### ROM as a logic device
+- A **ROM** has a **fixed AND array** (a full decoder that creates all 2^n minterms) and a **programmable OR array**.
+- A ROM with n address lines and m data outputs implements **m functions of n variables**; size = 2^n x m bits.
+- Example: a 3-input function with 2 outputs needs a 2^3 x 2 = 8 x 2 ROM, even if only 4 minterms are needed. A PLA would use only 4 AND gates.
 
 ### Comparison
-| Device | AND array | OR array |
-|---|---|---|
-| **PLA** | Programmable | Programmable |
-| **PAL** | Programmable | Fixed |
-| **ROM** (used as logic) | Fixed (all minterms) | Programmable |
+| Device | AND array | OR array | Flexibility | Speed | Cost |
+|---|---|---|---|---|---|
+| **PLA** | Programmable | Programmable | Highest | Lower | Higher |
+| **PAL** | Programmable | Fixed | Medium | Higher | Lower |
+| **ROM** | Fixed (all minterms) | Programmable | Low for logic | Medium | Medium |
 
-### Advantages and disadvantages
 | | Advantages | Disadvantages |
 |---|---|---|
-| PLA | Very flexible, efficient minterm usage | More complex, more expensive |
-| PAL | Faster, cheaper, simpler to design | Less flexible than a PLA |
+| PLA | Very flexible; only needed minterms; reconfigurable | More complex, more expensive, slower |
+| PAL | Faster, cheaper, simpler to design, widely available | Less flexible (fixed OR array) |
+| ROM | Simple, any truth table | Wastes gates (all minterms), size doubles with each input |
 
-*Source (GfG): Programmable Logic Array — https://www.geeksforgeeks.org/digital-logic/programmable-logic-array/*
+### Other programmable devices (brief, not from GfG)
+- **GAL** (Generic Array Logic): re-programmable electrically erasable PAL.
+- **CPLD**: several PAL-like blocks on one chip with interconnect.
+- **FPGA**: array of configurable logic blocks (lookup tables) plus routing; the most flexible, used for large designs.
+
+### Applications of PLAs
+- Datapath control, counters, decoders, address decoding, bus interface in programmed I/O, replacing many small logic ICs ("glue logic"), prototyping.
+
+### Common exam traps & quick MCQ facts
+- PLA: programmable AND and programmable OR.
+- PAL: programmable AND, fixed OR.
+- ROM: fixed AND, programmable OR.
+- PLA uses only the required minterms; ROM generates all minterms.
+- PAL is faster and cheaper; PLA is more flexible.
+- PLDs implement logic in **SOP** form.
+- ROM with n address lines and m outputs: size 2^n x m.
+- PLA is characterised by number of inputs, product terms and outputs.
+- A PLA can share a product term between outputs; a PAL cannot.
+- GAL is a re-programmable PAL.
+
+### How to answer the previous questions
+- No direct past questions in the bank yet. Likely patterns: "Differentiate PLA and PAL" (table above), "Implement the given functions with a PLA" (simplify each function, list product terms, draw program table), "what is a PLD" (definition and block diagram), and "ROM size for a given logic" (2^n x m).
+
+*Source (GfG): Programmable Logic Array — https://www.geeksforgeeks.org/digital-logic/programmable-logic-array/ ; PLA vs PAL — https://www.geeksforgeeks.org/digital-logic/difference-between-programmable-logic-array-and-programming-array-logic/*
 
 ## Master-Slave Flip-Flop & Race-Around Condition (0, 0)
 
 **Why it may come:** the plain JK flip-flop and its race-around problem are already tested in this bank; the Master-Slave design is the standard textbook **solution** to that exact problem, making it a very natural next question.
 
+### Quick recap: the JK flip-flop
+| J | K | Q(next) | Action |
+|---|---|---|---|
+| 0 | 0 | Q | Hold |
+| 0 | 1 | 0 | Reset |
+| 1 | 0 | 1 | Set |
+| 1 | 1 | Q' | **Toggle** |
+- Characteristic equation: **Q(next) = J Q' + K' Q**.
+- The J = K = 1 case is the useful improvement over the SR flip-flop (which has an invalid state), but it is also the source of the problem below.
+
 ### The problem: race-around condition
-- In a basic JK flip-flop, if **J=K=1** and the clock stays **HIGH** for longer than the gate delay, the output keeps **toggling uncontrollably** for as long as the clock is high — this is the **race-around condition**.
+- In a **level-triggered** JK flip-flop with **J = K = 1**, the output must toggle. While the clock stays HIGH, the new Q is fed back to the inputs and it toggles **again**, and again, and again.
+- So the output keeps flipping between 0 and 1 for as long as the clock is high. The final state is **uncertain**, which is why it is called a **race**.
+- GfG: "if J=K=1 and the clock input remains high for a long period of time, the Q output will toggle as long as the clock is high, making the output unstable or uncertain."
+
+#### Why exactly does it happen? (timing view, not from GfG)
+- Let **tp** = width of the clock pulse (time it stays HIGH) and **tpd** = propagation delay of the flip-flop.
+- If **tp > tpd**, the output changes before the clock goes low, and the new value races back, so multiple toggles occur. About tp / tpd toggles happen.
+- Race-around occurs only when **J = K = 1** and the clock is a **level** (not an edge) trigger.
+
+```
+Clock :  ___|‾‾‾‾‾‾‾‾‾‾‾‾|___
+Q     :  ___|‾‾|__|‾‾|__|‾‾|__   (toggles several times, uncertain final value)
+```
+
+### Ways to avoid race-around
+| Method | Idea |
+|---|---|
+| Keep the clock pulse very **short** | Make tp < tpd (hard to control, depends on temperature and device) |
+| **Edge triggering** | The flip-flop reacts only at the rising or falling edge, so it can toggle once per clock |
+| **Master-Slave** flip-flop | Two flip-flops in series, only one active at a time (the standard answer) |
+
+### Master-Slave JK flip-flop
+- Built from **two JK flip-flops in series**: a **Master** and a **Slave**.
+- The Master gets the clock directly; the Slave gets the **inverted clock** (through a NOT gate).
+- The Master's outputs Q and Q' go to the Slave's J and K inputs.
+- The Slave's outputs are fed back to the Master's inputs (to give toggle).
+- The final outputs Q and Q' are taken from the **Slave**.
 
 ```mermaid
 flowchart LR
-    A[Master JK: active when CLK=1] --> B[Slave JK: active when CLK=0]
-    B -->|feedback| A
+    A["J, K inputs"] --> B["Master JK (active when CLK = 1)"]
+    B --> C["Slave JK (active when CLK = 0)"]
+    C --> D["Outputs Q, Q'"]
+    C -->|"feedback"| B
 ```
 
-### Master-Slave JK Flip-Flop
-- Built from **two** JK flip-flops in series: a **Master** and a **Slave**, with the Slave's clock **inverted** relative to the Master's.
-- **When clock = 1**: the Master reads J and K and updates; the Slave is **isolated** (frozen).
-- **When clock = 0**: the Master is isolated (frozen); the Slave copies the Master's new state to the output.
-- Because the two halves are never active at the same time, the output changes **only once per clock cycle** — the race-around problem disappears.
+#### Working, step by step
+1. **Clock = 1 (positive level):** the Master is enabled and reads J and K. The Slave is **isolated** (its clock is 0) and keeps the old output.
+2. During the whole HIGH period the Master stores its new state. Even if J = K = 1, the Master toggles only once, because the Slave (which feeds back) has not changed yet.
+3. **Clock = 0 (negative level):** the Master is **isolated** (frozen). The Slave is enabled and **copies the Master's state** to the output.
+4. Therefore the output changes **only once per clock cycle**, at the falling edge of the clock pulse. No race-around.
 
 | J | K | Behaviour |
 |---|---|---|
@@ -1816,75 +2173,276 @@ flowchart LR
 | 1 | 0 | Set |
 | 1 | 1 | Toggle (safely, once per clock) |
 
-*Source (GfG): Master-Slave JK Flip Flop — https://www.geeksforgeeks.org/master-slave-jk-flip-flop/*
+#### Worked example (J = K = 1, Q starts at 0)
+| Clock phase | Master | Slave / output Q |
+|---|---|---|
+| Before | 0 | 0 |
+| CLK = 1 | Master toggles to 1 (once) | Slave isolated, Q = 0 |
+| CLK = 0 | Master frozen at 1 | Slave copies, Q = **1** |
+| Next CLK = 1 | Master toggles to 0 | Q stays 1 |
+| Next CLK = 0 | frozen at 0 | Q = **0** |
+- The output toggles once per full clock cycle; the toggle frequency is half the clock frequency.
+
+#### Clock edge note
+- The Master is **positive-level triggered**, the Slave is **negative-level triggered**. Seen from outside, the output changes on the **falling (negative) edge** of the clock (it looks like negative-edge-triggered behaviour).
+- GfG: the device is "synchronous" because "it only passes data with the timing of the clock signal".
+
+### Master-Slave vs plain JK vs edge-triggered
+| Aspect | Plain level-triggered JK | Master-Slave JK | Edge-triggered JK |
+|---|---|---|---|
+| Race-around | Yes (J = K = 1) | No | No |
+| Flip-flops used | 1 | 2 (plus inverter) | 1 (with edge-detector) |
+| Output changes | Any time clock is high | Once, at clock falling edge | Once, at the edge |
+| Speed/cost | Simple | More gates, slower | Preferred in modern ICs |
+
+- **Drawback of master-slave (not from GfG):** the Master can catch a glitch (a short unwanted pulse on J or K) while the clock is high ("1s catching"). Edge-triggered flip-flops fix this.
+
+### Advantages / disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Removes race-around | Uses two flip-flops, more hardware |
+| Output stable, changes once per cycle | Slower; glitches on J,K can be caught |
+| Synchronous, predictable | Largely replaced by edge-triggered designs |
+
+### Applications
+- Counters (toggle mode J = K = 1 divides frequency by 2), shift registers, registers, frequency dividers, state machines.
+
+### Common exam traps & quick MCQ facts
+- Race-around happens only when **J = K = 1** with a level-triggered clock held high long.
+- Master-Slave JK = **two JK flip-flops in series**, Master clocked directly, Slave by inverted clock.
+- Master is active when CLK = 1; Slave is active when CLK = 0.
+- Output is taken from the **Slave**.
+- Output changes only once per clock cycle.
+- Race-around does **not** occur in SR flip-flops (no toggle mode).
+- Race-around does not occur in edge-triggered flip-flops.
+- Condition for race-around: tp > tpd (clock pulse width greater than propagation delay).
+- A T flip-flop is a JK with J = K tied together.
+- Characteristic equation of JK: Q+ = JQ' + K'Q.
+
+### How to answer the previous questions
+- No direct past questions in the bank yet. Likely patterns: "What is race-around condition? How to remove it?" (definition, timing sketch, three remedies, Master-Slave); "Draw and explain master-slave JK flip-flop" (block diagram, working steps, truth table); "Why is the slave clock inverted?" (so only one half is active at a time); "Compare level and edge triggering".
+
+*Source (GfG): Master-Slave JK Flip Flop — https://www.geeksforgeeks.org/master-slave-jk-flip-flop/ ; Race-around condition (GfG search result) — https://www.geeksforgeeks.org/digital-logic/master-slave-jk-flip-flop/ . Timing explanation (tp vs tpd) and the 1s-catching note are standard textbook content (not from GfG).*
 
 ## Propagation Delay, Timing Diagrams & Setup/Hold Time (0, 0)
 
 **Why it may come:** timing diagrams and clock signals are already mentioned in this bank's Sequential Circuits questions (e.g. deriving clock frequencies with T flip-flops); the underlying timing vocabulary (propagation delay, setup/hold time) is the natural deeper follow-up.
 
-### Propagation delay
-- **Propagation delay** is the time between an input changing and the output finally responding — every real gate takes **some** time to react, it is never instant.
-- **Formula (general form)**: `Propagation Delay = Distance ÷ Signal Speed` (for signals travelling along a wire/medium); inside a chip, it is dominated instead by transistor switching speed.
-- Two components are usually named: **t_PLH** (delay from Low to High output) and **t_PHL** (delay from High to Low output).
+### Propagation delay (simple idea first)
+- Real gates are not instant. Like a pipe filled with water, when you push at one end it takes a moment before water comes out at the other end. **Propagation delay** is the time between an input change and the output responding.
+- GfG (general definition): "the time required by a signal to travel through a guide or free medium."
+- **General formula (GfG):** `PD = Distance / Propagation speed`.
+  - **Worked example (GfG):** sender and receiver 500 km apart, signal speed 200,000 km/s. PD = 500 / 200,000 = 0.0025 s = **2.5 ms**.
+  - **Another example:** a 2 m cable with signal speed 2 x 10^8 m/s gives PD = 2 / (2 x 10^8) = 10 ns.
+- **Inside a chip** the delay mainly comes from transistor switching and wire capacitance, not from distance.
 
 ```mermaid
 flowchart LR
-    A[Input changes] -->|propagation delay| B[Output finally changes]
+    A["Input changes"] -->|"propagation delay"| B["Output finally changes"]
 ```
 
-### Setup time and hold time (for flip-flops)
+#### Gate-level definitions
 | Term | Meaning |
 |---|---|
-| **Setup time** | Minimum time the data input must stay **stable BEFORE** the active clock edge |
-| **Hold time** | Minimum time the data input must stay **stable AFTER** the active clock edge |
-- If data changes **too close** to the clock edge (violating setup or hold time), the flip-flop's output becomes **unpredictable** (a "timing violation").
+| **tPLH** | Delay when output goes from LOW to HIGH (measured at 50% points) |
+| **tPHL** | Delay when output goes from HIGH to LOW |
+| **tpd (average)** | (tPLH + tPHL) / 2 |
+| **Rise time / fall time** | Time for the output to go 10% to 90% (or reverse) |
 
-### Why this matters for circuit design
-- Every path in a real circuit has some propagation delay; if different paths reach a gate at different times, the output can **glitch** temporarily before settling — this ties directly into the idea of **hazards** (see the Group B Hazards topic).
-- **Clock skew**: the same clock edge arriving at different flip-flops at slightly different times (due to wire-length differences), which can also break setup/hold timing.
+- Typical gate delays: TTL about 10 ns, CMOS about 50 to 70 ns (older families), ECL under 1 to 2 ns.
+- **Total delay of a path** = sum of the gate delays along the path. The longest path is the **critical path**.
 
-*Source (GfG): Propagation Delay — https://www.geeksforgeeks.org/electronics-engineering/propagation-delay/. Setup-time/hold-time and clock-skew details are standard sequential-circuit-design facts (not from this exact GfG page, which focuses on general signal propagation).*
+### Factors that affect propagation delay (GfG list, adapted)
+- Transmission medium (fibre vs copper), circuit components (transistors, resistors, capacitors), signal processing (amplifier, filter), distance travelled, signal velocity.
+- Transmission delay vs propagation delay (networking context):
+
+| Factor | Transmission delay | Propagation delay |
+|---|---|---|
+| Meaning | Time to push all bits of a packet onto the link | Time for a signal to travel along the medium |
+| Depends on | Packet size, bandwidth | Distance, medium speed |
+| Formula | Size / Bandwidth | Distance / Speed |
+
+### Setup time and hold time (flip-flops)
+- A flip-flop samples its D (or J, K) input at the **active clock edge**. To sample correctly, the data must be steady **around** the edge.
+
+| Term | Meaning |
+|---|---|
+| **Setup time (tsu)** | Minimum time the data must be **stable BEFORE** the active clock edge |
+| **Hold time (th)** | Minimum time the data must stay **stable AFTER** the active clock edge |
+| **Clock-to-Q delay (tcq)** | Delay from the clock edge to the new output Q appearing |
+
+```
+              <-- tsu --><-- th -->
+Data   : ------xxxxxxxxxx|stable region|xxxxxxxxx-----
+Clock  : ______________/‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾   (active edge in the middle)
+```
+
+- The time window tsu + th around the edge is a "forbidden zone" for data changes.
+- **Violation:** if data changes inside the window, the flip-flop output is uncertain and may become **metastable** (hovering between 0 and 1 for a while). (Standard textbook content, not from GfG.)
+- Fix for setup violation: slow the clock, shorten the logic. Fix for hold violation: add delay to the data path.
+
+### Maximum clock frequency (formulas, not from GfG)
+For a path from one flip-flop through combinational logic to another flip-flop:
+
+**Tclk >= tcq + tlogic + tsu**  and  **fmax = 1 / (tcq + tlogic + tsu)** (ignoring clock skew)
+
+- **Worked example 1:** tcq = 2 ns, logic = 5 ns, tsu = 1 ns. Tclk(min) = 8 ns, so fmax = 1 / 8 ns = **125 MHz**.
+- **Worked example 2 (ripple counter):** a 4-bit asynchronous counter built from flip-flops with tpd = 20 ns each. Worst-case delay for the output to settle = 4 x 20 = 80 ns, so the clock period must be longer than 80 ns, fmax about **12.5 MHz**. A synchronous counter updates all bits together, so its limit is only about one flip-flop delay (plus logic).
+- GfG note: asynchronous (ripple) counters have a **large propagation delay** for many bits, and counting errors may occur at high clock frequencies.
+- **Worked example 3 (T flip-flop divider):** each T flip-flop (J = K = 1) divides the frequency by 2. With 3 flip-flops in a chain, f_out = f_clk / 8. If f_clk = 80 MHz, then 40 MHz, 20 MHz, 10 MHz at the three stages.
+
+| Counter type | Delay to settle | Max frequency |
+|---|---|---|
+| Asynchronous (ripple), n bits | about n x tpd | Low |
+| Synchronous | about one tpd (plus gates) | High |
+
+### Timing diagrams
+- A **timing diagram** shows signals versus time. Rules for reading one:
+  1. The horizontal axis is time; each signal has its own row.
+  2. Draw a vertical line at every active clock edge; look at the inputs just **before** the edge.
+  3. The output changes just **after** the edge (after tcq), and stays until the next edge.
+  4. For a positive-edge-triggered flip-flop use the rising edges only.
+- **Example (D flip-flop):** D = 1 before edge 1, 0 before edge 2, 1 before edge 3. Q = 1 after edge 1, 0 after edge 2, 1 after edge 3. Q is simply D delayed by one clock.
+- **T flip-flop with T = 1:** Q toggles at every rising edge, so its frequency is half of the clock; the duty cycle is 50%.
+
+### Why delays matter: glitches and clock skew
+- Different paths with different delays reach a gate at different times, so the output may show a short wrong pulse (a **glitch** or **hazard**). See the Hazards topic.
+- **Clock skew:** the same clock edge reaches different flip-flops at slightly different times because of wire-length differences. It can cause setup or hold violations.
+- **Race condition:** two signals compete; the result depends on which arrives first.
+
+### Common exam traps & quick MCQ facts
+- Propagation delay = Distance / Speed (networking); in gates: input change to output change.
+- tPLH is the Low-to-High delay; tPHL is the High-to-Low delay.
+- Setup time is **before** the clock edge; hold time is **after** it.
+- Violating setup/hold gives unpredictable output (metastability).
+- Ripple (asynchronous) counters have larger delay than synchronous counters.
+- Total ripple counter delay = n x tpd.
+- A T flip-flop (T=1) halves the clock frequency; n stages divide by 2^n.
+- Faster logic families: ECL < TTL < CMOS (delay, smaller is faster).
+- Signal velocity in copper/fibre is about 2 x 10^8 m/s (about two-thirds of light speed).
+- Speed of light is 3 x 10^8 m/s.
+- Clock skew = difference in clock arrival times.
+- Different path delays cause glitches (hazards).
+
+### How to answer the previous questions
+- No direct past questions in the bank yet; related Sequential Circuits questions ask for clock-frequency derivations with T flip-flops. Use: f_out = f_clk / 2^n for n T flip-flops in series, and the timing-diagram rules above.
+- Likely patterns: "Define propagation delay and setup/hold time" (tables above), "find maximum clock frequency" (fmax formula with worked example), "draw the timing diagram of a flip-flop", "explain why asynchronous counters are slow", "calculate propagation delay of a link" (Distance / Speed).
+
+*Source (GfG): Propagation Delay — https://www.geeksforgeeks.org/electronics-engineering/propagation-delay/ ; Ripple Counter in Digital Logic — https://www.geeksforgeeks.org/digital-logic/ripple-counter-in-digital-logic/ . Setup/hold time, tcq, fmax formulas, metastability and clock skew are standard sequential-circuit-design facts (not from GfG).*
 
 ## Memory Devices (RAM vs ROM Types) (0, 0)
 
 **Why it may come:** this bank already asks BCD/number-representation and IC/logic-family questions; memory devices (how binary data is actually **stored**, not just processed) are a standard, closely related DLD/computer-architecture topic likely to appear next.
 
-### RAM vs ROM
-| Aspect | RAM (Random Access Memory) | ROM (Read Only Memory) |
-|---|---|---|
-| Volatility | **Volatile** — loses data when power is off | **Non-volatile** — keeps data without power |
-| Read/Write | Both | Normally **read-only** |
-| Speed | Faster | Slower |
-| Use | Temporary working data while a program runs | Permanent firmware/boot instructions |
+### What is memory? (simple idea first)
+- A memory device is like a **cupboard with numbered drawers**. Each drawer (a **location** or **word**) holds a fixed number of bits, and the **address** is the drawer number.
+- Two big families: **RAM** (you can read and write quickly, but it forgets when the power goes off) and **ROM** (it keeps its data without power and is mostly read only).
 
 ```mermaid
 flowchart LR
-    A[Memory] --> B[RAM: volatile, read/write]
-    A --> C[ROM: non-volatile, mostly read-only]
-    B --> D[SRAM]
-    B --> E[DRAM]
-    C --> F[PROM / EPROM / EEPROM]
+    A["Memory"] --> B["RAM: volatile, read/write"]
+    A --> C["ROM: non-volatile, mostly read-only"]
+    B --> D["SRAM"]
+    B --> E["DRAM"]
+    C --> F["MROM, PROM, EPROM, EEPROM, Flash"]
 ```
 
-### Types of RAM
-| Type | Cell design | Speed | Use |
-|---|---|---|---|
-| **SRAM** (Static) | 4–6 transistors per bit, no refresh needed | Faster | CPU cache |
-| **DRAM** (Dynamic) | 1 transistor + 1 capacitor per bit, needs periodic **refresh** | Slower, cheaper, denser | Main memory |
+### Memory size and addressing (formulas)
+- A memory chip with **k address lines** and **n data lines** has **2^k words**, each **n bits**, written **2^k x n**.
+- **Capacity (bits) = 2^k x n.** Number of address lines needed for N words = log2(N).
+- Worked example 1: 12 address lines, 8 data lines, giving 2^12 = 4096 words x 8 bits = 4096 bytes = **4 KB**.
+- Worked example 2: a 512 x 8 RAM needs 9 address lines (512 = 2^9); capacity 4096 bits.
+- Worked example 3: build 512 x 8 RAM from 128 x 8 chips: 512 / 128 = **4 chips**; the 2 extra address bits go to a 2-to-4 decoder to select one chip, the remaining 7 bits address the words inside each chip.
+- Worked example 4: to make a 1K x 16 memory from 1K x 4 chips, use 16 / 4 = 4 chips in parallel (widen the word).
+- Units: 1 KB = 2^10 bytes, 1 MB = 2^20 bytes, 1 GB = 2^30 bytes.
+- Read operation: put the address on the address lines, activate Read, the data appears on data lines. Write: address + data + Write signal.
 
-### Types of ROM
-| Type | Programmed | Erasable? |
+### RAM vs ROM (GfG comparison)
+| Aspect | RAM (Random Access Memory) | ROM (Read Only Memory) |
 |---|---|---|
-| **Mask ROM** | At the factory | No |
-| **PROM** | Once, by the user (fuses) | No |
-| **EPROM** | By the user | Yes — with **UV light** |
-| **EEPROM** | By the user | Yes — **electrically**, in-circuit |
-| **Flash memory** | By the user | Yes — electrically, in large **blocks** (fast) |
+| Volatility | **Volatile**, loses data when power is off | **Non-volatile**, keeps data without power |
+| Read/Write | Both | Normally **read-only** |
+| Speed | Faster | Slower |
+| Cost | More expensive | Cheaper |
+| Typical capacity | Several GB | Megabytes |
+| Use | Temporary working data while a program runs | Permanent firmware, BIOS, boot instructions |
+- RAM is called **read-write memory**. "Random access" means any location takes the same time to reach.
+
+### RAM types
+| Type | Cell design | Speed | Refresh? | Use |
+|---|---|---|---|---|
+| **SRAM** (Static) | 4 to 6 transistors per bit (flip-flop, CMOS) | Fastest | No | CPU cache |
+| **DRAM** (Dynamic) | 1 transistor + 1 capacitor per bit | Slower | **Yes**, capacitor leaks charge so it must be refreshed periodically | Main memory |
+
+| SRAM | DRAM |
+|---|---|
+| Faster | Slower |
+| Higher cost, lower density | Cheaper, higher density |
+| More power at high frequency, more heat | Lower power, less heat |
+| No refresh | Needs refresh cycles |
+
+- **DRAM subtypes:** SDRAM (synchronised with system clock), **DDR SDRAM** (data on both clock edges), DDR2, DDR3, DDR4 (each generation faster and more energy-efficient), ECC DRAM (error detection and correction), RDRAM.
+- **SRAM variants:** asynchronous, synchronous, pseudo-static (DRAM-based with self-refresh), non-volatile (battery-backed), multi-port.
+- RAM timeline (GfG): DRAM invented 1968 (Robert Dennard); Intel 1103, first commercial DRAM, 1969; SDRAM 1993; DDR 1996; DDR2 2003; DDR3 2007; DDR4 2014.
+
+### ROM types
+| Type | Programmed | Erasable? | Notes |
+|---|---|---|---|
+| **MROM** (Mask ROM) | At the factory | No | Cheap in mass production, expensive for small runs |
+| **PROM** | Once, by the user (fuse / anti-fuse) | No | One-time programmable |
+| **EPROM** | By the user | Yes, with **ultraviolet light** | Chip has a quartz window; needs removal from the board |
+| **EEPROM** | By the user | Yes, **electrically**, byte by byte | About 10,000 write cycles; erase/write 4 to 10 ms; microcontrollers, key fobs |
+| **Flash** | By the user | Yes, electrically, in **blocks** | Fast; USB drives, SSDs, smartphones |
+| **PLD-ROM** | Configurable | - | Used in FPGAs and CPLDs |
+
+- GfG timeline: mask ROM and PROM 1956, EPROM 1971, EEPROM 1983, flash 1984.
+
+### Internal structure of a ROM
+- A ROM has two parts: a **decoder** (turns the k address bits into 2^k word lines, one active at a time) and an **OR-gate array** (diodes or transistors connect the active word line to the output bits that must be 1).
+- A **2^k x n ROM** has k input lines and n output lines. It is also a combinational logic device that can implement **n Boolean functions of k variables** (see the PLD topic).
+- **Worked example:** a 3-input, 2-output function needs a 8 x 2 ROM (8 words of 2 bits each).
+
+### Volatile vs non-volatile and other comparisons
+| Compare | Fact |
+|---|---|
+| ROM vs hard drive | ROM holds firmware (MB), hard drive holds OS and files (GB/TB), and is writable and slower |
+| RAM vs virtual memory | Virtual memory uses disk space when physical RAM is full, and is much slower |
+| Cache vs main memory | Cache = SRAM (fast, small); main = DRAM (slower, large) |
+
+### Advantages and disadvantages
+| ROM advantages | ROM disadvantages |
+|---|---|
+| Non-volatile, secure | Hard to modify |
+| Reliable, cheap in volume | Low capacity |
+| Fast access | Slow writes, wear in EPROM/EEPROM |
+
+| RAM advantages | RAM disadvantages |
+|---|---|
+| Very fast read and write | Volatile |
+| Easy CPU access | Costly per bit |
 
 ### Why both are needed
-- **RAM** is used for anything the CPU is actively working on right now (fast, but forgotten on power-off). **ROM** stores the instructions needed to **start up** the system in the first place, since that must survive power being switched off.
+- **RAM** holds what the CPU is working on now (fast, forgotten at power off). **ROM** holds the start-up instructions (BIOS or boot code), which must survive power-off, so the computer knows how to start.
 
-*Source (GfG): Read-Only Memory (ROM), Random Access Memory (RAM) — https://www.geeksforgeeks.org/computer-organization-architecture/read-only-memory-rom/ , https://www.geeksforgeeks.org/computer-science-fundamentals/random-access-memory-ram/*
+### Common exam traps & quick MCQ facts
+- RAM is volatile; ROM is non-volatile.
+- SRAM is faster and costlier; used for **cache**. DRAM is cheaper; used as **main memory**.
+- DRAM cell = 1 transistor + 1 capacitor and needs refresh; SRAM cell = 4 to 6 transistors.
+- EPROM is erased by **ultraviolet light**; EEPROM electrically.
+- Flash erases in **blocks**; EEPROM erases byte by byte.
+- PROM can be programmed only **once**.
+- Mask ROM is programmed at manufacture.
+- 2^k x n memory: k address lines, n data lines.
+- 64K x 8 memory: 16 address lines (64K = 2^16), 8 data lines.
+- ROM structure = decoder + OR gates.
+- Sequential access (tape) vs random access (RAM).
+- BIOS is stored in ROM (flash today).
+- DDR means Double Data Rate.
+
+### How to answer the previous questions
+- No direct past questions in the bank yet. Likely patterns: "Differentiate RAM and ROM" (table), "types of ROM / RAM" (type tables), "SRAM vs DRAM" (table), "how many address lines for a 4K x 8 memory?" (4K = 2^12, so 12), "capacity of 2^k x n memory", "design a larger memory from smaller chips" (chips = total / chip size; decoder for chip select).
+
+*Source (GfG): Read-Only Memory (ROM), Random Access Memory (RAM) — https://www.geeksforgeeks.org/computer-organization-architecture/read-only-memory-rom/ , https://www.geeksforgeeks.org/digital-logic/random-access-memory-ram/ ; memory addressing (GfG search result) — https://www.geeksforgeeks.org/design-of-512x8-ram-using-128x8-ram/*
 
 ## Code Converters (Binary–Gray, BCD–Excess-3) (0, 0)
 
