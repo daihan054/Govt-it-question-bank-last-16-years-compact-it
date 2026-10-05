@@ -1975,6 +1975,11 @@ As the scope widens from inline to external, maintainability improves — changi
 
 Browsers enforce strict rules about which web pages may access which resources, specifically to stop one malicious site from stealing another site's data.
 
+### Why this topic exists
+- Your browser holds cookies, tokens and sessions for many sites at once (bank, email, social media).
+- Every request a browser sends carries those credentials automatically.
+- Without rules, a malicious page open in another tab could read your bank data. The **Same-Origin Policy** is the basic rule that prevents this. **CORS** is the controlled way to relax it.
+
 ### The Same-Origin Policy (SOP)
 
 A browser security rule: a web page can only freely access resources (cookies, DOM content, data) that share its **exact same origin**.
@@ -1988,6 +1993,28 @@ https://example.com    and    http://example.com              -> DIFFERENT
     origins (different protocol)
 ```
 - Why it matters: without SOP, a malicious page in one tab could freely read your logged-in banking session's data in another tab, just because both happen to be open in the same browser.
+- Definition (GfG): a browser security feature that restricts a document or script loaded by one origin from accessing or interacting with documents or scripts of another origin.
+
+#### Origin comparison (base URL `https://geeksforgeeks.com/`)
+
+| URL | Same origin? | Reason |
+|---|---|---|
+| `https://geeksforgeeks.com/example1` | Yes | Only the path differs |
+| `https://geeksforgeeks.com/example/example.html` | Yes | Only the path differs |
+| `http://geeksforgeeks.com/example` | No | Protocol differs |
+| `https://practice.geeksforgeeks.com/example` | No | Host (subdomain) differs |
+| `http://www.geeksforgeeks.com/example` | No | Host and protocol differ |
+| `https://geeksforgeeks.com:81/example` | No | Port differs |
+
+- Path, query string and fragment **never** matter.
+- Default ports: HTTP 80, HTTPS 443.
+- Old Internet Explorer did not check the port (GfG note).
+
+#### What SOP blocks and allows
+- **Blocks:** reading an iframe's content from another origin, XMLHttpRequest/fetch responses from another origin, sharing cookies/session data across origins.
+- **Allows (loading, not reading):** embedding images, scripts, stylesheets and videos from other sites - but JavaScript cannot read their contents.
+- Cookies are checked by **host only** (not protocol or port).
+- **Limits of SOP:** it does not stop CSRF (use anti-CSRF tokens) or XSS (restrict external scripts, escape output).
 
 ### CORS (Cross-Origin Resource Sharing)
 
@@ -2003,6 +2030,60 @@ Access-Control-Allow-Origin: https://trusted-site.com
 4. Browser only lets the page's JavaScript read the response if that
    header matches
 ```
+
+Example: page at `http://localhost:3000` calls an API at `http://localhost:5000` (different port, so cross-origin).
+```
+GET /api/users HTTP/1.1
+Host: localhost:5000
+Origin: http://localhost:3000
+
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: http://localhost:3000
+```
+
+#### Simple vs preflight requests
+
+| Point | Simple request | Preflight request |
+|---|---|---|
+| Sent | Directly | Browser first sends an automatic `OPTIONS` request |
+| Methods | GET, HEAD, POST | PUT, PATCH, DELETE (and others) |
+| Headers | Only CORS-safelisted | Custom headers such as `Authorization` |
+| Content-Type | text/plain, form-urlencoded, multipart/form-data | `application/json` |
+
+Preflight exchange:
+```
+OPTIONS /api/users
+Origin: http://localhost:3000
+Access-Control-Request-Method: PUT
+
+204 No Content
+Access-Control-Allow-Origin: http://localhost:3000
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE
+Access-Control-Allow-Headers: Authorization, Content-Type
+```
+
+#### Common CORS headers
+
+| Header | Purpose |
+|---|---|
+| `Access-Control-Allow-Origin` | Which origins are allowed |
+| `Access-Control-Allow-Methods` | Which HTTP methods are allowed |
+| `Access-Control-Allow-Headers` | Which request headers are allowed |
+| `Access-Control-Allow-Credentials` | Allow cookies/credentials |
+| `Access-Control-Expose-Headers` | Which response headers JS may read |
+| `Access-Control-Max-Age` | How long the preflight result is cached |
+
+#### Fixing a CORS error (Express.js)
+```javascript
+import express from "express";
+import cors from "cors";
+const app = express();
+app.use(cors({ origin: "http://localhost:3000", methods: ["GET","POST"] }));
+app.listen(5000);
+```
+- Install with `npm install cors`.
+- A CORS error is **fixed on the server**, not in the front-end code.
+- CORS is enforced **only by browsers**. Postman, cURL and server-to-server calls ignore it - so "works in Postman, fails in browser" is a classic symptom.
 
 ### Iframes and same-origin
 
@@ -2030,6 +2111,8 @@ The Same-Origin Policy's default is always "no" — CORS is simply the server's 
 ### Clickjacking and frame-navigation policy
 
 **Clickjacking (UI redressing):** an attacker hides a malicious page (or a specific button on it) behind — or inside — an invisible frame layered over a legitimate-looking page, tricking the user into clicking something they never intended to click.
+- Example scenario (GfG): a spam page shows a "Free iPhone" button, but a bank's fund-transfer page is hidden behind it in an `<iframe>`. The click triggers the hidden action.
+- The attack relies on the HTML `<iframe>` tag with the target URL in `src`.
 ```
 Defences (GfG):
     X-Frame-Options header   : tells the browser whether the page is
@@ -2042,6 +2125,14 @@ Defences (GfG):
                               replaced by the header-based defences above)
 ```
 
+| X-Frame-Options value | Effect |
+|---|---|
+| `DENY` | Page can never be framed, even by the same domain |
+| `SAMEORIGIN` | Framing allowed only within the same domain |
+| `ALLOW-FROM uri` | A specific domain may frame it (obsolete in modern browsers - not from GfG) |
+
+- User awareness: be careful clicking on unfamiliar or ad-heavy pages; avoid opening email from untrusted senders.
+
 **Frame-navigation policy (not from GfG — a browser security-course concept explaining WHY a specific SOP rule is safe, not itself a GfG page):** browsers must also decide when one frame (A) is allowed to **navigate** (redirect) another frame (B) to a new URL — not just read its content. The rule browsers settled on is the **descendant policy**: a frame may navigate another frame only if that frame is its own descendant (nested inside it).
 - **Why this specific rule is safe:** frame A already fully controls every pixel inside the on-screen area it owns. So if frame B is drawn *inside* the region that A owns on the page, A could already remove B entirely and draw its own replacement content in that exact same space — the user would see no difference either way. Letting A also navigate B (instead of replacing it) therefore grants A no *new* power it didn't already have — this is sometimes called **"pixel delegation."**
 - **Why it must be restricted to descendants:** if B sits **outside** the area A visually owns, A has no legitimate claim over those pixels — letting A navigate a same-page sibling or an unrelated top-level frame would let a malicious page silently replace another, unrelated site's content the user is looking at, which is exactly the **frame-navigation / clickjacking-style phishing attack** this policy exists to prevent.
@@ -2053,6 +2144,30 @@ flowchart TD
     A -.->|"NOT allowed to navigate an unrelated frame C"| C["Frame C, outside A's area"]
 ```
 A frame may only navigate frames it visually contains — never a sibling or unrelated frame elsewhere on the page.
+
+### Other web security basics (short)
+- **XSS:** attacker's script runs in a victim's page; defend by escaping output and using CSP.
+- **CSRF:** a malicious site makes your browser send an authenticated request; defend with anti-CSRF tokens and SameSite cookies.
+- **HTTPS** protects data in transit; **HttpOnly** cookies hide cookies from JavaScript.
+
+### Common exam traps & quick MCQ facts
+- Origin = **protocol + host + port**.
+- Path/query/fragment differences do **not** change the origin.
+- `http` vs `https` = different origins; different port = different origin; subdomain = different origin.
+- SOP is enforced by the **browser**; CORS is enabled by the **server**.
+- CORS header: `Access-Control-Allow-Origin`.
+- Preflight uses the **OPTIONS** method.
+- CORS does not apply to Postman/cURL/server-to-server requests.
+- SOP allows **loading** cross-origin images/scripts but not **reading** them with JavaScript.
+- SOP alone does not stop CSRF or XSS.
+- Clickjacking = **UI redressing**; defend with **X-Frame-Options** or CSP `frame-ancestors`.
+- `X-Frame-Options: DENY` blocks all framing.
+- A frame may navigate only its **descendant** frames (descendant policy).
+
+### How to answer the previous questions
+
+- **"What is CORS in web development?"** (BIWTA 2022) Give the definition (controlled exception to SOP), the Origin / `Access-Control-Allow-Origin` 4-step flow, simple vs preflight, and the Express `cors` fix. Add the SOP definition first.
+- **"Frames A and B from different origins - why is it reasonable to allow A to navigate B only based on display-area ownership?"** (Combined Bank 2023) Use the frame-navigation section: A controls all pixels in its own area, so navigating a nested B gives it no new power (pixel delegation); outside its area, navigation would let A replace unrelated content and enable phishing/clickjacking-style attacks. Hence the **descendant policy**. Mention the diagram.
 
 *Source (GfG): What is Same Origin Policy (SOP)?, Understanding CORS and Resolving CORS Errors, Clickjacking / UI Redressing — https://www.geeksforgeeks.org/what-is-same-origin-policy-sop/, https://www.geeksforgeeks.org/web-tech/understanding-cors-and-resolving-cors-errors/, https://www.geeksforgeeks.org/ethical-hacking/clickjacking-ui-redressing/. The descendant frame-navigation policy and "pixel delegation" reasoning are (not from GfG) — a browser-security-course explanation of why that specific navigation rule is safe.*
 
@@ -2079,6 +2194,40 @@ Vue                           : a "progressive" framework — start small
      generally considered the EASIEST of the three to learn
 ```
 
+### Why frameworks exist at all
+
+```
+Plain JavaScript/jQuery updating the DOM directly becomes hard to manage
+    as an app grows -- code turns into a tangle of manual DOM edits
+Frameworks organise the UI into COMPONENTS, each managing its own small
+    piece of state and markup, making large applications maintainable
+```
+- A **component** = a reusable piece of UI (a button, a navbar, a product card) with its own markup, logic and state.
+- Analogy: building with LEGO bricks instead of carving one big block.
+
+### React in detail
+- "The JavaScript library of User Interfaces", created by **Facebook** (2011; first public release 2013).
+- **Component-based**, **Virtual DOM**, **JSX** (HTML-like syntax inside JavaScript), **one-way data binding**, **React Native** for mobile.
+- It is a *library*: routing and state need extra packages (React Router, Redux, Context API).
+
+```jsx
+function Hello({ name }) {
+  return <h1>Hello, {name}!</h1>;
+}
+```
+This component returns an `<h1>`; `{name}` inserts a JavaScript value.
+
+### Angular in detail
+- Developed by **Google** (2010 as AngularJS). A **TypeScript-based full framework** that uses the regular DOM.
+- **Two-way data binding** (model and view stay in sync), **MVC**-style structure, **dependency injection**, **Angular CLI**, built-in routing, forms, HTTP, PWA support.
+- Best for large enterprise single-page applications. Steepest learning curve.
+
+### Vue in detail
+- Created by **Evan You**, a former Google employee, in **2014**; lightest of the three (about 23 KB core per GfG).
+- **Progressive:** use as a small library or a full framework.
+- **Reactivity** (DOM updates automatically when data changes), **Single File Components** (template + script + style in one `.vue` file), official **Vue Router** and **Vuex**.
+- Follows MVVM; easiest to learn.
+
 ### Comparison
 
 | Point | React | Angular | Vue |
@@ -2089,14 +2238,27 @@ Vue                           : a "progressive" framework — start small
 | Best for | Flexible, high-performance UIs | Large enterprise apps | Quick adoption, smaller teams |
 | Mobile | React Native | Ionic/NativeScript | NativeScript/Capacitor |
 
-### Why frameworks exist at all
+More points (GfG):
 
-```
-Plain JavaScript/jQuery updating the DOM directly becomes hard to manage
-    as an app grows -- code turns into a tangle of manual DOM edits
-Frameworks organise the UI into COMPONENTS, each managing its own small
-    piece of state and markup, making large applications maintainable
-```
+| Feature | React | Angular | Vue |
+|---|---|---|---|
+| Initial release | 2011 | 2010 | 2014 |
+| Developer | Facebook | Google | Evan You |
+| Architecture | Component-based | MVC | MVVM |
+| DOM | Virtual DOM | Regular DOM | Virtual DOM |
+| Data binding | One-way | Two-way | One-way |
+| State management | Redux, Context API | RxJS, NgRx | Vuex |
+| Tooling | React Dev Tools | Angular CLI | Vue Devtools |
+| Used by | Facebook, Airbnb, Netflix | Google, Upwork, MS Office | Upwork, Netflix, Nintendo |
+
+Note: version numbers and sizes in GfG are dated; treat them as "as of the article" (verify).
+
+### Virtual DOM explained
+1. State changes.
+2. The framework builds a new lightweight copy of the DOM in memory (**Virtual DOM**).
+3. It **diffs** the new copy against the old one.
+4. Only the **changed** parts are written to the real DOM.
+- Real DOM updates are slow; the Virtual DOM cuts them to the minimum.
 
 ```mermaid
 flowchart LR
@@ -2104,6 +2266,31 @@ flowchart LR
     V --> U[Only the CHANGED parts of the real DOM update]
 ```
 React's Virtual DOM is exactly why frameworks outperform naive manual DOM updates at scale — it calculates the smallest possible real-DOM change needed, instead of re-rendering everything.
+
+### One-way vs two-way data binding
+- **One-way:** data flows model -> view only (React, Vue by default); predictable.
+- **Two-way:** changes in the view update the model and vice versa (Angular); convenient but harder to trace.
+
+### Common exam traps & quick MCQ facts
+- React = **library** by Facebook; Angular = **framework** by Google; Vue = by **Evan You**.
+- Angular uses **TypeScript**.
+- React uses **JSX** and the **Virtual DOM**.
+- Angular uses **two-way** data binding; React uses **one-way**.
+- Vue is the lightest and easiest; Angular is the steepest.
+- React Native builds mobile apps with React.
+- Redux is for React state; Vuex for Vue; NgRx/RxJS for Angular.
+- Angular follows **MVC**; Vue follows **MVVM**.
+- All three are JavaScript-based and build **component-based** UIs, usually for **SPAs**.
+- Vue Router / React Router / Angular Router handle routing.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"Name three JS frameworks."** React, Angular, Vue.
+- **"Library vs framework."** React is a library; Angular a full framework.
+- **"What is the Virtual DOM?"** Use the four steps above.
+- **"Compare React and Angular."** Use the tables (language, binding, DOM, learning curve).
+- **"Why use a framework?"** Components keep large UIs maintainable.
 
 *Source (GfG): React VS Angular VS Vue - Which Framework is the Best? — https://www.geeksforgeeks.org/blogs/react-vs-angular-vs-vue-which-framework-is-the-best/*
 
@@ -2114,6 +2301,9 @@ Since this bank's chapter already contrasts client-side JavaScript with server-s
 ### What Node.js is
 
 A **runtime environment** that lets JavaScript run **outside the browser**, on a server, built on Google Chrome's V8 JavaScript engine.
+
+- Node.js is **not a language** and **not a framework** - it is a runtime (like the JVM for Java).
+- Three main features (GfG): built on the **V8 engine**, **asynchronous/event-driven (non-blocking)** architecture, **scalable** network applications.
 
 ### Why it matters
 
@@ -2137,6 +2327,15 @@ Single-threaded event loop     : one thread handles many connections by
      hands the slow work off and moves on to the next request
 ```
 
+Analogy: a waiter in a restaurant takes order A, passes it to the kitchen, and immediately takes order B instead of standing and waiting for A's food. That waiter is the **event loop**.
+
+### Hello World and running
+
+```javascript
+console.log("Hello, World!");
+```
+Save as `index.js` and run `node index.js`. No browser is needed.
+
 ### A minimal Node.js web server
 
 ```javascript
@@ -2147,7 +2346,37 @@ const server = http.createServer((req, res) => {
 });
 server.listen(3000);
 ```
+- `require('http')` loads the built-in HTTP module.
+- `createServer` runs the callback for each request (`req`) and sends a response (`res`).
+- `writeHead(200, ...)` sets status 200 OK and a header; `res.end()` sends the body.
+- `listen(3000)` waits on port 3000. Visit `http://localhost:3000`.
 - In practice, most real projects use **Express.js**, a framework on top of Node.js, for easier routing and middleware, rather than the raw `http` module.
+
+Express version:
+```javascript
+const express = require('express');
+const app = express();
+app.get('/', (req, res) => res.send('Hello, World!'));
+app.listen(3000);
+```
+
+### Node.js building blocks
+- **Modules:** reusable code files (`require` / `import`); built-ins like `http`, `fs`, `path`.
+- **npm:** the package manager and registry (`npm install express`).
+- **Asynchronous patterns:** callbacks, **Promises**, **async/await**.
+- **Buffers and Streams:** handle binary data and large files piece by piece.
+- **package.json:** project metadata and dependency list.
+- **REPL:** type `node` for an interactive prompt.
+
+### Node.js vs browser JavaScript
+
+| Point | Browser JS | Node.js |
+|---|---|---|
+| Runs in | Web browser | Server / command line |
+| Has | DOM, `window`, `document` | File system, network, OS access (`fs`, `http`) |
+| Typical use | Interactive pages | APIs, servers, tools |
+
+### Traditional server-side vs Node.js
 
 | Point | Traditional server-side (PHP) | Node.js |
 |---|---|---|
@@ -2164,6 +2393,31 @@ flowchart LR
 ```
 The event loop is Node's whole trick: instead of dedicating a thread to each connection and waiting, it juggles many connections on one thread, moving to the next as soon as one starts waiting on something slow.
 
+### Advantages and disadvantages
+- Advantages: one language everywhere, fast for I/O, huge npm ecosystem, great for real-time apps (chat, streaming), easy to scale.
+- Disadvantages: poor fit for **CPU-heavy** work (a long calculation blocks the single thread), callback-style code can get messy, rapidly changing libraries.
+
+### Common exam traps & quick MCQ facts
+- Node.js = **runtime environment**, not a language or framework.
+- Built on Chrome's **V8** engine.
+- **Non-blocking, event-driven, single-threaded** (with an event loop).
+- Lets JavaScript run **server-side**.
+- Default package manager: **npm**.
+- Express.js is the most popular Node framework.
+- Run a file with `node file.js`.
+- Good for **I/O-heavy** apps; weak for **CPU-heavy** tasks.
+- `require()` loads modules (CommonJS); `import` is the ES module form.
+- Node.js was created by Ryan Dahl (2009) (not from GfG).
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"What is Node.js?"** Runtime environment running JavaScript outside the browser on V8.
+- **"Why is Node.js fast?"** Non-blocking event loop, V8 engine.
+- **"Node.js vs PHP."** Use the second table.
+- **"Which engine does Node use?"** V8.
+- **"Write a simple Node server."** Use the 6-line `http` example.
+
 *Source (GfG): Node.js Introduction, Node.js and Modern Server-Side Development — https://www.geeksforgeeks.org/node-js/node-js-introduction/, https://www.geeksforgeeks.org/node-js/node-js-and-modern-server-side-development/*
 
 ## Responsive Web Design & Media Queries (0, 0)
@@ -2174,9 +2428,25 @@ Since CSS is already covered in this bank, responsive design — making that CSS
 
 A design approach where a **single** website layout automatically adjusts to look good on any screen size — desktop, tablet or phone — instead of building a separate site for each device.
 
+- Analogy: water takes the shape of any container; a responsive page takes the shape of any screen.
+- Three classic ingredients: **fluid grids**, **flexible images**, **media queries** (the term comes from Ethan Marcotte, not from GfG).
+- Needs the **viewport meta tag** in `<head>`:
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+```
+Without it, mobile browsers pretend the screen is about 980 px wide and zoom out.
+
 ### Media queries
 
-CSS rules that apply only when the browser/screen matches certain conditions.
+CSS3 rules that apply only when the browser/screen matches certain conditions ("rules based on the characteristics of the user's device or viewport").
+
+Syntax:
+```css
+@media mediaType and (condition) {
+  /* CSS rules applied if the condition is true */
+}
+```
+
 ```css
 /* Default styles for larger screens */
 .container { width: 1000px; }
@@ -2190,6 +2460,24 @@ CSS rules that apply only when the browser/screen matches certain conditions.
 min-width   : applies when the screen is AT LEAST this wide
 max-width     : applies when the screen is AT MOST this wide
 orientation     : portrait or landscape
+```
+
+#### Media types
+
+| Type | Targets |
+|---|---|
+| `all` | All devices (the default when omitted) |
+| `print` | Printers / print preview |
+| `screen` | Phones, tablets, TVs, computer screens |
+| `speech` | Screen readers |
+
+#### Common media features
+- **Width/height:** `(max-width: 800px)`, `(min-width: 768px)`.
+- **Orientation:** `(orientation: landscape)` or `portrait`.
+```css
+@media (orientation: landscape) {
+  .container { background-color: #b3ffcc; }
+}
 ```
 
 ### Common responsive techniques
@@ -2206,10 +2494,66 @@ Breakpoints               : the specific screen widths where the layout
                      changes (commonly around 480px, 768px, 1024px)
 ```
 
+Typical breakpoints (GfG):
+
+| Device | Width range |
+|---|---|
+| Mobile | 320px - 480px |
+| Tablets | 481px - 768px |
+| Laptops | 769px - 1024px |
+| Desktops | 1025px - 1200px |
+
+### The five steps of responsive design
+1. **Define breakpoints.**
+2. **Write media queries** using `min-width` / `max-width`.
+3. **Adjust layouts** with **Flexbox** and **CSS Grid**.
+4. **Test** on many devices.
+5. **Refine** - responsive design is an ongoing process.
+
+### Full worked example
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media Query Example</title>
+  <style>
+    .container {
+      width: 90%;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: white;
+      border: 1px solid #ccc;
+    }
+    @media (max-width: 800px) {
+      .container { background-color: #ffcccb; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container"><h2>Responsive Media Query Test</h2></div>
+</body>
+</html>
+```
+- On a wide screen the box is white; shrink the window to 800 px or less and it turns pink.
+- `width: 90%` makes the box fluid.
+
+### Mobile-first example
+
+```css
+.menu { display: block; }               /* phones: stacked */
+@media (min-width: 768px) {
+  .menu { display: flex; }              /* tablets+: side by side */
+}
+```
+
 | Point | Desktop-first | Mobile-first |
 |---|---|---|
 | Base styles for | Large screens | Small screens |
 | Media queries add | Complexity is REMOVED for small screens | Complexity is ADDED for large screens |
+| Query type | Usually `max-width` | Usually `min-width` |
 | Generally recommended? | Older approach | Yes — matches how most users browse today |
 
 ```mermaid
@@ -2220,6 +2564,33 @@ flowchart LR
 ```
 Responsive design's whole point is that this is the *same* underlying page — media queries are just CSS rules deciding which styles apply at which screen width.
 
+### Responsive vs adaptive vs separate mobile site
+- **Responsive:** one fluid layout that adapts continuously.
+- **Adaptive:** several fixed layouts chosen per screen size (not from GfG).
+- **Separate mobile site (m.example.com):** two codebases - costly to maintain.
+
+### Common exam traps & quick MCQ facts
+- Media queries are a **CSS3** feature.
+- Keyword: `@media`.
+- `min-width` = at least; `max-width` = at most.
+- Viewport meta tag: `width=device-width, initial-scale=1`.
+- Default media type = **all**.
+- `speech` media type targets screen readers.
+- Percentages (%) give fluid layouts; `max-width: 100%` makes images flexible.
+- Mobile-first uses `min-width` queries.
+- Flexbox and CSS Grid are the layout tools for responsive design.
+- Breakpoints are widths where the layout changes.
+- Responsive design = one site for all devices.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"What is responsive web design?"** First paragraph + fluid grids/flexible images/media queries.
+- **"Write a media query for screens up to 600px."** `@media (max-width: 600px) { ... }`.
+- **"What is a breakpoint / viewport?"** See above.
+- **"Mobile-first vs desktop-first."** Use the table.
+- **"Which meta tag makes a page responsive?"** The viewport meta tag.
+
 *Source (GfG): Responsive Web Design Using Media Queries — https://www.geeksforgeeks.org/html/responsive-web-design-using-media-queries/*
 
 ## Web Accessibility (WCAG) (0, 0)
@@ -2229,6 +2600,10 @@ Since this bank's HTML topic already touches on accessibility benefits of semant
 ### What WCAG is
 
 The **Web Content Accessibility Guidelines**, published by the **W3C's Web Accessibility Initiative (WAI)**, define how to make web content usable by people with disabilities (visual, hearing, motor, cognitive).
+
+- W3C = **World Wide Web Consortium**; WAI = **Web Accessibility Initiative**.
+- Audience: designers, developers, content creators, organisations needing legal compliance, policy makers, and users.
+- Accessibility also helps everyone: captions help in a noisy bus, keyboard shortcuts help power users, good contrast helps in sunlight.
 
 ### The four WCAG principles (POUR)
 
@@ -2242,6 +2617,15 @@ Robust              : content must work reliably across current AND
                future browsers/assistive technologies
 ```
 
+Examples for each:
+
+| Principle | Example success criteria |
+|---|---|
+| Perceivable | Alt text for images, captions/transcripts, sufficient contrast, resizable text |
+| Operable | Everything usable by keyboard, no keyboard traps, enough time to read, no flashing content |
+| Understandable | Clear language, predictable navigation, helpful form error messages and labels |
+| Robust | Valid HTML, proper ARIA roles, works with screen readers |
+
 ### Conformance levels
 
 ```
@@ -2251,6 +2635,15 @@ Level AA     : addresses a WIDER range of barriers — most organisations
 Level AAA      : the HIGHEST, strictest level — not always achievable for
              every piece of content
 ```
+
+### Version timeline
+
+| Version | Year | Note |
+|---|---|---|
+| WCAG 1.0 | 1999 | Foundation |
+| WCAG 2.0 | 2008 | Four POUR principles, detailed success criteria |
+| WCAG 2.1 | 2018 | Added cognitive-disability and mobile criteria |
+| WCAG 2.2 | (GfG: "in development") | Newer; it has since been published (not from GfG, verify) |
 
 ### Practical accessibility techniques
 
@@ -2263,6 +2656,28 @@ Keyboard navigability                     : every interactive element
 Semantic HTML (header, nav, main...)        : lets assistive technology
                                         understand the page's structure
 ```
+
+Code examples:
+```html
+<img src="dog.jpg" alt="A brown dog catching a frisbee">
+<label for="email">Email</label>
+<input type="email" id="email">
+<button aria-label="Close dialog">X</button>
+<nav> ... </nav>  <main> ... </main>
+```
+- `alt` text describes the image; use `alt=""` for purely decorative images.
+- `<label for>` ties a label to an input so screen readers announce it.
+- **ARIA** attributes (`aria-label`, `role`) add meaning when plain HTML is not enough (not from GfG).
+- Contrast: WCAG AA asks for about 4.5:1 for normal text (not from GfG).
+
+### Assistive technologies
+- **Screen readers** (NVDA, JAWS, VoiceOver) read the page aloud.
+- Screen magnifiers, voice control, switch devices, braille displays.
+
+### How compliance is checked
+- **Automated tools** (fast, catch only some issues).
+- **Manual testing** with assistive technologies (keyboard-only, screen reader).
+- **User testing** with people with disabilities.
 
 | Level | Requirement strictness | Typical target |
 |---|---|---|
@@ -2279,6 +2694,28 @@ flowchart TD
 ```
 These four principles (POUR) cover every angle of accessibility — whether the *content* can be perceived, whether the *interface* can be operated, whether it can be *understood*, and whether it stays *robust* as technology changes.
 
+### Common exam traps & quick MCQ facts
+- WCAG = **Web Content Accessibility Guidelines**.
+- Published by **W3C** through the **WAI**.
+- Principles: **POUR** = Perceivable, Operable, Understandable, Robust.
+- Levels: **A** (basic), **AA** (most common target), **AAA** (highest).
+- WCAG 1.0 = 1999; 2.0 = 2008; 2.1 = 2018.
+- `alt` attribute gives text alternatives for images.
+- Keyboard accessibility belongs to **Operable**.
+- Captions for video belong to **Perceivable**.
+- Semantic HTML helps screen readers.
+- Compatibility with future technologies = **Robust**.
+- Screen readers are an example of assistive technology.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"What is WCAG?"** First paragraph; name W3C WAI.
+- **"Explain POUR."** List the four principles with one example each.
+- **"What are conformance levels?"** A, AA, AAA with meaning.
+- **"How to make a page accessible?"** Alt text, contrast, keyboard use, semantic HTML.
+- **"Which tag/attribute describes an image to screen readers?"** `alt`.
+
 *Source (GfG): What is WCAG? — https://www.geeksforgeeks.org/html/what-is-wcag/*
 
 ## Progressive Web Apps (PWA) (0, 0)
@@ -2288,6 +2725,18 @@ Since this bank already covers localStorage/sessionStorage and HTML5 features, P
 ### What a PWA is
 
 A web application, built with standard HTML/CSS/JavaScript, that behaves like a **native mobile app** — installable, works offline, and can send push notifications — while still being just a website underneath.
+
+- GfG: a modern web app giving a native-app-like experience across devices and browsers, merging web and mobile capabilities.
+- Supported by Google, Microsoft and Apple.
+- Analogy: a website that "graduated" into an app without ever visiting the app store.
+
+### Key characteristics
+- **Progressive enhancement:** basic features work on every browser; newer browsers get extra features.
+- **Responsive:** adapts to desktop, tablet, phone.
+- **App-like feel:** smooth navigation, gestures, transitions, often an **app shell** architecture (a minimal UI frame that loads instantly).
+- **Offline capability:** via service workers and caching.
+- **Installable:** via the web app manifest.
+- (Commonly also: served over **HTTPS**, discoverable by search engines, linkable by URL - not from GfG.)
 
 ### The core components
 
@@ -2301,6 +2750,47 @@ Web App Manifest    : a JSON file describing the app (name, icons, theme
                     colour, start URL) so the browser can offer to
                     "install" it like a native app
 ```
+
+Manifest example:
+```json
+{
+  "name": "My Shop",
+  "short_name": "Shop",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a7",
+  "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+}
+```
+Link it in HTML: `<link rel="manifest" href="/manifest.json">`.
+
+Service worker example:
+```javascript
+// register (in the page)
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js');
+}
+
+// sw.js
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open('v1').then(c => c.addAll(['/', '/app.js', '/style.css'])));
+});
+self.addEventListener('fetch', e => {
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+});
+```
+- `install`: cache the important files.
+- `fetch`: answer from the cache if present, else go to the network.
+- This is why the app opens with **no internet**.
+
+### How a PWA works (step by step)
+1. User opens the site; the browser downloads the page.
+2. JavaScript **registers the service worker**.
+3. The service worker **caches** shell files.
+4. Later requests pass through the service worker.
+5. Offline? It serves cached files. Online? It fetches fresh data and updates the cache.
+6. The manifest lets the browser show an **"Add to Home Screen / Install"** prompt.
 
 ### Why PWAs are used
 
@@ -2319,6 +2809,15 @@ Can send PUSH NOTIFICATIONS, even when not actively open
 | Works offline | Yes | Yes, via Service Worker caching |
 | Cross-platform | Needs separate builds | One codebase, any modern browser |
 
+More comparison (regular website vs PWA):
+
+| Point | Regular website | PWA |
+|---|---|---|
+| Offline | No | Yes |
+| Installable | No | Yes |
+| Push notifications | Limited | Yes |
+| Needs HTTPS | Not required | Required for service workers |
+
 ```mermaid
 flowchart LR
     B[Browser] --> SW[Service Worker]
@@ -2327,6 +2826,31 @@ flowchart LR
     SW -->|offline| C
 ```
 The Service Worker is what makes offline use possible at all — it intercepts every network request and decides whether to serve a cached copy or actually go fetch fresh data.
+
+### Advantages and disadvantages
+- Advantages: one codebase, no app store, small size, fast loading, offline, push notifications, easy updates.
+- Disadvantages: less access to some device features than native, support differs on some platforms, no app-store visibility (not from GfG).
+
+### Common exam traps & quick MCQ facts
+- Two core pieces: **Service Worker** and **Web App Manifest**.
+- Service workers run in the **background** and can intercept network requests.
+- The manifest is a **JSON** file (name, icons, start URL).
+- PWAs work **offline** and are **installable**.
+- Built with HTML, CSS, JavaScript - no special language.
+- Service workers need **HTTPS** (localhost is exempt) (not from GfG).
+- Google, Microsoft and Apple support PWAs.
+- PWA = progressive enhancement + responsive + app-like.
+- No app store is required to install.
+- Cache storage is used by service workers to store files.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"What is a PWA?"** First paragraph + characteristics.
+- **"What is a service worker / manifest?"** Use the component box.
+- **"PWA vs native app."** Use the comparison table.
+- **"How can a web app work offline?"** Service worker caches files and serves them.
+- **"Name the file format of the manifest."** JSON.
 
 *Source (GfG): What is a Progressive Web App (PWA)? — https://www.geeksforgeeks.org/websites-apps/what-is-a-progressive-web-app-pwa/*
 
@@ -2342,9 +2866,18 @@ Plain HTTP : each request needs a NEW connection/handshake, and the
     cannot push new data to the client on its own
 ```
 
+- HTTP is **stateless**, runs over TCP, and **closes after each request-response**.
+- Full headers travel with every request, adding overhead.
+- To fake "live" updates, HTTP apps must **poll** (ask again and again, e.g. every 10 seconds) - wasteful and slow.
+- Analogy: HTTP is sending letters (write, wait for reply). WebSocket is a **phone call** - line stays open, both can talk any time.
+
 ### What a WebSocket is
 
 A protocol providing a **single, long-lived, full-duplex** (two-way) connection between client and server — either side can send a message to the other at any time, with no repeated handshakes.
+
+- **Stateful** (the connection remembers it is open).
+- Sends only message data - no repeated heavy headers - so **low overhead and low latency**.
+- URL schemes: `ws://` (plain) and `wss://` (secure, over TLS).
 
 ### How the connection starts
 
@@ -2356,6 +2889,27 @@ A protocol providing a **single, long-lived, full-duplex** (two-way) connection 
    can send messages whenever needed
 ```
 
+Full life cycle (GfG):
+1. **Connection initiation:** client sends an HTTP request with `Upgrade: websocket`.
+2. **Handshake:** server replies `101 Switching Protocols`.
+3. **Persistent connection:** protocol upgraded from HTTP to WebSocket.
+4. **Full-duplex communication:** both sides send independently.
+5. **Data frames:** messages travel as text or binary frames.
+6. **Close handshake:** either side starts closing; the TCP connection ends gracefully.
+
+### Tiny browser example
+
+```javascript
+const ws = new WebSocket("wss://example.com/chat");
+
+ws.onopen    = () => ws.send("Hello server");      // connection ready
+ws.onmessage = (e) => console.log("Got:", e.data); // server pushed data
+ws.onclose   = () => console.log("Closed");
+```
+- `onopen` fires after the handshake succeeds.
+- `onmessage` fires whenever the server pushes data - **no new request needed**.
+- `ws.send()` sends from client to server at any time.
+
 ### WebSocket vs HTTP
 
 | Point | HTTP | WebSocket |
@@ -2365,6 +2919,16 @@ A protocol providing a **single, long-lived, full-duplex** (two-way) connection 
 | Overhead | A new handshake every request | One handshake, then reused |
 | Best for | Regular page loads, REST APIs | Chat, live notifications, live prices, collaborative editing |
 
+More points (GfG):
+
+| Feature | HTTP | WebSocket |
+|---|---|---|
+| Connection model | Closes after each request | Persistent until closed |
+| Communication | Request-response only | Full-duplex bidirectional |
+| Headers | Repeated every request (high overhead) | Message data only (low overhead) |
+| Latency | Higher for frequent updates | Low, near real-time |
+| State | Stateless | Stateful |
+
 ### Common use cases
 
 ```
@@ -2373,12 +2937,45 @@ Collaborative tools (e.g. Google Docs style live editing)
 Live stock price / trading dashboards
 Multiplayer games and live sports scores
 ```
+Also: video conferencing (Zoom, Teams), ride tracking (Uber), TradingView-style financial platforms, WhatsApp Web, Slack.
+
+### Alternatives (for comparison, not from GfG)
+- **Polling:** client asks repeatedly - simple but wasteful.
+- **Long polling:** server holds the request open until data arrives.
+- **Server-Sent Events (SSE):** server pushes one-way to the browser over HTTP.
+- WebSocket is the only one that is truly **two-way** and persistent.
 
 ```mermaid
 flowchart LR
     C[Client] <-->|single persistent connection| S[Server]
 ```
 Once the WebSocket handshake finishes, this single connection stays open for as long as needed — a fundamentally different shape from HTTP's "ask, then wait for one answer" pattern.
+
+### When to use which
+- **WebSocket:** live updates, continuous feeds, interactive apps needing near real-time.
+- **HTTP:** one-time requests, rarely changing data, static content, regular APIs.
+
+### Common exam traps & quick MCQ facts
+- WebSocket = **full-duplex**, persistent, bidirectional.
+- HTTP = request-response, **stateless**.
+- Handshake: `Upgrade: websocket` request, **101 Switching Protocols** reply.
+- 101 is the status code to remember.
+- Schemes: `ws://` and `wss://`.
+- WebSocket starts life as an **HTTP request**, then upgrades.
+- Runs over **TCP**.
+- Low overhead because headers are not repeated.
+- Best for chat, games, live dashboards, collaborative editing.
+- WebSocket is **stateful**; HTTP is **stateless**.
+- Messages are sent as **frames** (text or binary).
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"What is a WebSocket?"** Persistent full-duplex connection; give the box above.
+- **"HTTP vs WebSocket."** Use the table (connection, direction, overhead, latency, use).
+- **"Which status code does the server send in the handshake?"** 101.
+- **"Name applications using WebSockets."** Chat, live prices, collaborative editing, games.
+- **"Why not just poll with HTTP?"** Wasteful headers, higher latency, server cannot push.
 
 *Source (GfG): WebSocket and Its Difference from HTTP — https://www.geeksforgeeks.org/web-tech/what-is-web-socket-and-how-it-is-different-from-the-http/*
 
@@ -2390,6 +2987,10 @@ Since REST and SOAP are already covered in this bank as ways to build APIs, Grap
 
 A **query language for APIs**, created by Facebook, that lets the **client** specify exactly what data it needs, in a single request — instead of the server deciding what each fixed endpoint returns.
 
+- Open-source; developed by Facebook, later open-sourced.
+- It is **not a database** and not a storage engine - it is a way to ask an API for data.
+- Analogy: REST is a fixed set menu; GraphQL is an a-la-carte order where you choose exactly the dishes.
+
 ### The problem it solves
 
 ```
@@ -2399,6 +3000,8 @@ REST : often needs MULTIPLE endpoints/requests to gather related data
 GraphQL : ONE request, ONE endpoint, with the client specifying EXACTLY
        which fields it wants -- no more, no less
 ```
+- **Over-fetching:** endpoint returns 20 fields, you need 2.
+- **Under-fetching:** endpoint lacks related data (e.g. the author), so a second request is needed.
 
 ### A worked example
 
@@ -2416,6 +3019,44 @@ query {
 { "data": { "user": { "name": "Rahim", "email": "rahim@example.com" } } }
 ```
 
+Nested example (one request replaces two REST calls):
+```graphql
+query {
+  post(id: "1") {
+    title
+    author { name email }
+  }
+}
+```
+
+### Core components
+
+- **Schema:** defines the types and operations, written in SDL (Schema Definition Language).
+- **Types:** scalar (Int, String, Boolean, Float, ID) and object types (e.g. `User` with `id`, `name`, `email`).
+- **Queries:** read data.
+- **Mutations:** change data.
+- **Resolvers:** server functions that fetch each field's data from a database or another API.
+
+Schema example:
+```graphql
+type Book {
+  id: ID!
+  title: String!
+  author: String!
+}
+
+type Query {
+  books: [Book!]!
+  book(id: ID!): Book
+}
+
+type Mutation {
+  createBook(title: String!, author: String!): Book
+  deleteBook(id: ID!): Boolean
+}
+```
+`!` means **non-null** (required); `[Book!]!` is a non-null list of non-null books.
+
 ### The three operation types
 
 ```
@@ -2426,12 +3067,25 @@ Subscription       : SUBSCRIBE to real-time updates — the server pushes
                  new data whenever it changes
 ```
 
+### How GraphQL works (5 steps)
+1. Client sends a query naming the fields it needs.
+2. Server **validates** the query against the schema.
+3. **Resolvers** fetch data from databases/APIs.
+4. Server arranges the data in the shape of the query.
+5. A JSON response with **only the requested fields** goes back.
+
+### Key features
+Flexible querying, strongly typed schema, real-time updates (subscriptions), single endpoint, **introspection** (clients can ask the schema what it supports), query batching, efficient for mobile, **no versioning needed** (add fields without breaking old clients).
+
 | Point | REST | GraphQL |
 |---|---|---|
 | Endpoints | Many (one per resource/action) | Usually just ONE |
 | Data returned | Fixed shape per endpoint | Exactly what the client asks for |
 | Over/under-fetching | A common problem | Avoided by design |
 | Real-time updates | Needs a separate mechanism | Built in, via Subscriptions |
+| Versioning | Often v1, v2 | Not required |
+| Schema | Not strictly enforced | Strongly typed |
+| Maturity | Large, mature ecosystem | Newer, growing |
 
 ```mermaid
 flowchart LR
@@ -2439,6 +3093,32 @@ flowchart LR
     G --> R["Response - exactly those fields, nothing more"]
 ```
 GraphQL flips REST's model: instead of the server deciding what shape each endpoint returns, the client describes the exact shape it wants, every time.
+
+### Advantages and disadvantages
+- Advantages: no over/under-fetching, one endpoint, fewer network requests, strong typing, great tooling (GraphQL Playground).
+- Disadvantages (not from GfG): HTTP caching is harder than REST, complex queries can overload the server, steeper learning curve, file upload needs extra handling.
+
+### Common exam traps & quick MCQ facts
+- GraphQL = **query language for APIs**, created by **Facebook**.
+- **Single endpoint**; the client chooses the fields.
+- Solves **over-fetching and under-fetching**.
+- Operations: **Query, Mutation, Subscription**.
+- Query ~ GET; Mutation ~ POST/PUT/DELETE.
+- Schema is written in **SDL** and is **strongly typed**.
+- `!` means non-null.
+- **Resolvers** fetch the data.
+- Responses are **JSON**.
+- No versioning needed.
+- GraphQL is not a database.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"What is GraphQL?"** First paragraph.
+- **"GraphQL vs REST."** Use the table.
+- **"Write a GraphQL query for name and email of a user."** Use the user example.
+- **"What are mutations and subscriptions?"** Change data / real-time push.
+- **"What is over-fetching?"** Receiving more fields than needed.
 
 *Source (GfG): GraphQL Introduction — https://www.geeksforgeeks.org/graphql/what-is-graphql/*
 
@@ -2450,6 +3130,10 @@ Since HTTP performance and web servers are already covered in this bank, Content
 
 A **distributed network of servers**, placed in many geographic locations, that cache and deliver a website's content from whichever server is **physically closest** to each visitor — instead of every visitor fetching everything from one single, possibly far-away, origin server.
 
+- CDN = **Content Delivery Network**; it speeds up web page loading.
+- Analogy: instead of one central warehouse shipping every parcel worldwide, a company keeps stock in local shops in every city.
+- What CDNs typically cache: images, CSS, JavaScript, videos, fonts, downloads.
+
 ### Key components
 
 ```
@@ -2458,6 +3142,7 @@ Origin Server    : the main server holding the TRUE, up-to-date version
 Edge Servers        : servers spread across many regions, each holding a
                    CACHED copy of content, serving nearby users directly
 ```
+Third component (GfG): the **DNS server**, which maps the domain name to an IP address and steers the user toward the **nearest edge server**.
 
 ### How it works
 
@@ -2469,6 +3154,10 @@ Edge Servers        : servers spread across many regions, each holding a
 4. If not, it fetches once from the origin, caches it, and serves it --
    the NEXT nearby visitor gets it from cache too
 ```
+- **Cache hit:** edge has the file - fast.
+- **Cache miss:** edge must fetch from origin first - slower, only once.
+- **TTL (time to live):** how long an edge keeps a cached copy before refreshing it (not from GfG).
+- **Cache invalidation / purge:** forcing edges to drop old copies after you update a file (not from GfG).
 
 ### Benefits of a CDN
 
@@ -2481,6 +3170,7 @@ Higher availability   : if one edge server or region has trouble, traffic
 Better security   : many CDNs absorb/filter large-scale attacks (like
     DDoS) before they reach the origin server
 ```
+Also (GfG): **reduced costs** - caching cuts bandwidth and data-transfer use.
 
 | Point | Without a CDN | With a CDN |
 |---|---|---|
@@ -2488,6 +3178,24 @@ Better security   : many CDNs absorb/filter large-scale attacks (like
 | Speed for distant users | Slower | Much faster |
 | Origin server load | High | Reduced (edges absorb most requests) |
 | Examples | — | Cloudflare, Akamai, Amazon CloudFront |
+
+### Using a CDN in code (jQuery example)
+
+```html
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+  $(document).ready(function () {
+    $("body").append("<p>Loaded jQuery from a CDN!</p>");
+  });
+</script>
+```
+- The library is downloaded from Cloudflare's CDN, not your own server.
+- It may already be cached in the visitor's browser from another site - another speed gain (not from GfG).
+- `$(document).ready()` waits for the page to finish loading; `append` adds content.
+
+### Types of CDN content (not from GfG)
+- **Static content** (images, CSS, JS): ideal for caching.
+- **Dynamic content** (personalised pages): harder to cache; some CDNs accelerate it with optimised routes.
 
 ```mermaid
 flowchart TD
@@ -2499,11 +3207,37 @@ flowchart TD
 ```
 A CDN's whole benefit comes from geography: caching the same content in many places means most users are served by a nearby copy, instead of every single request crossing the globe to one origin server.
 
+### Common exam traps & quick MCQ facts
+- CDN = **Content Delivery Network**.
+- Main goal: **reduce latency** by serving from a nearby server.
+- Parts: **origin server, edge servers, DNS**.
+- Edge servers hold **cached** copies.
+- CDNs also help with **DDoS protection** and **bandwidth cost**.
+- Examples: **Cloudflare, Akamai, Amazon CloudFront**.
+- Libraries like jQuery can be loaded from a CDN with a `<script src="...">` URL.
+- Cache hit = served from edge; cache miss = fetched from origin.
+- A CDN is **not** a hosting replacement; the origin still holds the master copy.
+- Updating a file may need a cache purge.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"What is a CDN?"** First paragraph.
+- **"How does a CDN work?"** Use the 4-step box.
+- **"Benefits of a CDN."** Latency, load, availability, security, cost.
+- **"Name some CDN providers."** Cloudflare, Akamai, CloudFront.
+- **"Why load jQuery from a CDN?"** Faster delivery and less load on your own server.
+
 *Source (GfG): Content Delivery Network (CDN) — https://www.geeksforgeeks.org/websites-apps/what-is-cdn/*
 
 ## OAuth & JWT (Web Authentication) (0, 0)
 
 Since HTTP cookies and sessions are already covered in this bank as ways to track a user, OAuth and JWT — the modern standards for authenticating API/web requests — are a very plausible, closely related next topic.
+
+### Authentication vs authorization (the base idea)
+- **Authentication (AuthN):** WHO are you? (login)
+- **Authorization (AuthZ):** WHAT may you do/access?
+- JWT mainly carries identity/claims; OAuth mainly delegates **access**.
 
 ### JWT (JSON Web Token)
 
@@ -2516,6 +3250,39 @@ Header      : metadata (which signing algorithm was used)
 Payload       : the CLAIMS — e.g. user ID, role, expiry time
 Signature       : proves the token hasn't been TAMPERED WITH
 ```
+- Stateless authentication: user info lives in the token, so the server need not keep session storage.
+- Works across languages and platforms.
+
+#### The three parts in detail
+
+Header:
+```json
+{ "alg": "HS256", "typ": "JWT" }
+```
+`alg` = signing algorithm (HS256, RS256...); `typ` = "JWT".
+
+Payload:
+```json
+{ "userId": 123, "role": "admin", "exp": 1672531199 }
+```
+
+| Standard claim | Meaning |
+|---|---|
+| `iss` | Issuer |
+| `sub` | Subject (user) |
+| `aud` | Audience (intended recipient) |
+| `exp` | Expiration time |
+| `iat` | Issued at |
+| `nbf` | Not before |
+
+Signature:
+```
+HMACSHA256( base64UrlEncode(header) + "." + base64UrlEncode(payload), secret )
+```
+Final token shape: `xxxxx.yyyyy.zzzzz`.
+
+**Important trap:** the header and payload are only **encoded**, NOT encrypted - anyone can decode and read them. The signature only proves they were **not changed**. Never put passwords or secrets in a JWT payload.
+
 ```
 1. User logs in with username/password
 2. Server verifies credentials, then issues a SIGNED JWT
@@ -2524,6 +3291,26 @@ Signature       : proves the token hasn't been TAMPERED WITH
 4. Server verifies the SIGNATURE on each request -- no database lookup
    needed to confirm who the user is
 ```
+Request header format: `Authorization: Bearer <token>`.
+
+#### Best practices (GfG)
+- Use **HTTPS**.
+- Store tokens in **HttpOnly cookies** rather than Local Storage.
+- Short expiry (15-60 minutes) plus **refresh tokens**.
+- Keep secrets in environment variables.
+- Always verify the signature and check `exp`, `iss`, `aud`, `nbf`.
+- Keep the payload small.
+
+#### Common JWT errors
+
+| Error | Meaning |
+|---|---|
+| Invalid signature | Signing and verification keys do not match |
+| Token expired | Past `exp` |
+| Malformed token | Incomplete or corrupted |
+| Missing Authorization header | Header not sent |
+| Invalid Bearer token | Missing `Bearer` prefix |
+| Insufficient scope | Token lacks required permission |
 
 ### OAuth 2.0
 
@@ -2539,12 +3326,30 @@ Client            : the application requesting access
 Authorization Server : issues the access token (e.g. Google's own servers)
 Resource Server        : holds the actual protected data
 ```
+- GfG's simpler wording: **OAuth provider** (Google, Facebook), **OAuth client** (the website requesting access), **owner** (the user who approves).
+- OAuth is a **delegation protocol**: permission without password sharing. For authentication on top of OAuth, **OpenID Connect** is used (GfG: "OpenID can be used for authentication").
+
+#### Typical flow ("Login with Google")
+1. The app sends the user to the provider (Google).
+2. The user logs in **at Google** and approves the requested permissions (scopes).
+3. Google gives the app a temporary **authorization code**.
+4. The app exchanges the code for an **access token** (and maybe a **refresh token**).
+5. The app calls the API with the access token.
+6. Setup: obtain a **Client ID** from the Google API Console.
 
 | Point | JWT | OAuth 2.0 |
 |---|---|---|
 | What it is | A TOKEN FORMAT | An AUTHORIZATION FRAMEWORK |
 | Solves | How to represent/verify identity compactly | How to grant limited access without sharing passwords |
 | Relationship | Often used AS the access token inside OAuth | Can use JWT, or other token formats |
+
+### Cookies/sessions vs JWT
+
+| Point | Session + cookie | JWT |
+|---|---|---|
+| State stored | On the server | In the token (stateless) |
+| Scaling | Needs shared session store | Easy across servers |
+| Revocation | Easy (delete session) | Harder (wait for expiry or keep a blocklist) |
 
 ```mermaid
 flowchart LR
@@ -2555,6 +3360,28 @@ flowchart LR
 ```
 OAuth's whole point is that the password never leaves the identity provider (Google, Facebook...) — the client app only ever receives a limited, revocable token, never the user's actual credentials.
 
+### Common exam traps & quick MCQ facts
+- JWT has **3 parts**: header, payload, signature, separated by **dots**.
+- JWT parts are **Base64URL-encoded**, not encrypted.
+- JWT enables **stateless** authentication.
+- Sent as `Authorization: Bearer <token>`.
+- `exp` claim = expiry time.
+- OAuth is for **authorization** (delegated access), not authentication.
+- OAuth lets apps access data **without the user's password**.
+- OAuth 2.0 roles: resource owner, client, authorization server, resource server.
+- "Login with Google" uses OAuth 2.0 (with OpenID Connect for identity).
+- JWT is a token format; OAuth is a framework - they work together.
+- Signature algorithm example: HS256 (HMAC SHA-256).
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"What is JWT / explain its structure?"** Three parts + one-line purpose each.
+- **"What is OAuth?"** Authorization framework that avoids password sharing; list the roles.
+- **"Difference between JWT and OAuth."** Use the table.
+- **"How does token-based login work?"** The four-step JWT flow.
+- **"Authentication vs authorization."** WHO vs WHAT.
+
 *Source (GfG): JSON Web Token (JWT), Explain OAuth (Open Authorization) — https://www.geeksforgeeks.org/web-tech/json-web-token-jwt/, https://www.geeksforgeeks.org/explain-oauth-open-authorization/*
 
 ## Single Page Applications (SPA) (0, 0)
@@ -2564,6 +3391,9 @@ Since AJAX and modern JS frameworks are plausible topics in this bank, Single Pa
 ### What an SPA is
 
 A web application that loads **one single HTML page**, and then updates the content **dynamically with JavaScript** as the user navigates — instead of requesting and loading a brand-new HTML page from the server for every click.
+
+- Analogy: a traditional site is a book where every page turn fetches a new book from the library; an SPA is one notebook where the writer just erases and rewrites parts of the page.
+- Examples: Gmail, Google Maps, Twitter/X, Facebook.
 
 ### How an SPA works
 
@@ -2579,6 +3409,22 @@ A web application that loads **one single HTML page**, and then updates the cont
 
 Since the browser never reloads the actual page, the SPA's own JavaScript (often via a library like React Router or Vue Router) must handle **which "page" is being shown**, and keep the URL bar in sync, without triggering a real page reload.
 
+```javascript
+// simplified idea
+history.pushState({}, "", "/profile");   // change URL with no reload
+renderProfile();                          // JS draws the profile view
+```
+
+### Rendering methods (GfG)
+
+| Method | How it works | Trade-off |
+|---|---|---|
+| **CSR** (Client-Side Rendering) | Server sends a basic HTML shell + scripts; browser JavaScript fetches data and builds the view | Blank/loader at first; uses device resources |
+| **SSR** (Server-Side Rendering) | Server builds the HTML with data and sends it ready; JS then "hydrates" it | Faster first view, better SEO; more server work |
+| **SSG** (Static Site Generator) | Pre-built static pages served instantly; JS adds dynamic parts | Great for static content; poor for highly dynamic content |
+
+CSR steps: request HTML -> basic HTML received -> user sees blank/loader while JS runs -> app fetches data, creates views, injects into the DOM.
+
 ### SPA vs traditional multi-page website
 
 | Point | Traditional (multi-page) | SPA |
@@ -2588,6 +3434,14 @@ Since the browser never reloads the actual page, the SPA's own JavaScript (often
 | Initial load | Fast (small first page) | Can be SLOWER (loads more upfront) |
 | SEO | Naturally search-engine friendly | Needs extra work (server-side rendering) |
 | Examples | Traditional blogs, older sites | Gmail, Google Maps, Twitter/X |
+
+### When to use an SPA (GfG)
+Dynamic interactions, real-time updates, mobile-like apps, rich interfaces/animations, reducing server load, cohesive single-page content, consistent cross-device experience.
+
+### Technology and team
+- Core: HTML, CSS, JavaScript; frameworks **React, Angular, Vue.js**; **AJAX** for data.
+- Backend: PHP, Node.js; databases: MongoDB, MySQL.
+- Team: front-end, back-end, UX/UI designers.
 
 ### Advantages and disadvantages
 
@@ -2601,6 +3455,10 @@ Disadvantages    : slower initial load (more JS to download upfront);
                 browser back/forward button needs careful handling
 ```
 
+More (GfG):
+- Advantages: offline access via caching, lower bandwidth (only data moves), highly responsive, smooth navigation, multi-device.
+- Disadvantages: limited support in old browsers, **XSS** risk, heavy client-side processing on old devices.
+
 ```mermaid
 flowchart LR
     L[Initial full page load] --> N[User navigates]
@@ -2608,5 +3466,27 @@ flowchart LR
     U --> N
 ```
 After that single initial load, an SPA never truly "goes" anywhere else — it just keeps redrawing pieces of the same page based on data it fetches in the background.
+
+### Common exam traps & quick MCQ facts
+- SPA loads **one HTML page** and updates with JavaScript.
+- Data is fetched with **AJAX/fetch**, usually as **JSON**.
+- Frameworks: **React, Angular, Vue**.
+- Biggest drawbacks: **initial load time** and **SEO**.
+- Fix for SEO: **server-side rendering (SSR)**.
+- Routing is done on the **client side** (React Router, Vue Router).
+- CSR = browser builds the page; SSR = server builds the page.
+- SPAs reduce server requests and bandwidth.
+- Gmail and Google Maps are classic SPA examples.
+- SPAs can be vulnerable to **XSS**.
+- Back/forward buttons need the History API.
+
+### How to answer the previous questions
+
+No previous question exists in this exact topic. Likely patterns:
+- **"What is an SPA?"** First paragraph.
+- **"SPA vs multi-page application."** Use the table.
+- **"Advantages and disadvantages of SPA."** Use the lists.
+- **"What is client-side routing?"** JS shows different views and updates the URL without reload.
+- **"CSR vs SSR."** Use the rendering table.
 
 *Source (GfG): Single Page Application — https://www.geeksforgeeks.org/javascript/what-is-single-page-application/*
