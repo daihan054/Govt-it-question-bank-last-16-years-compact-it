@@ -1,1 +1,6 @@
 # electrical-and-electronics — 22 topics. One line per finished topic: done <topic#> <heading>
+done 1 Circuit Analysis & Network Theorems (Thevenin, Norton, Superposition)
+done 2 Transformers & Electrical Machines (Motors & Generators) | NOTE: induction-motor slip/EMF equation/parallel facts partly not from GfG (marked)
+done 3 Diodes & Rectifiers (PN Junction, Zener, LED) | NOTE: LED vs laser + doping facts not from GfG (marked)
+done 4 Transistors (BJT & FET) | NOTE: MOSFET equations/alpha-beta/body effect not from GfG (marked)
+done 5 Signals & Waveforms | NOTE: LTI/transmission-line/Maxwell/dB facts not from GfG (marked)

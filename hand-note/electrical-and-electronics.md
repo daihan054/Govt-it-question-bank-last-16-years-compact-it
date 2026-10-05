@@ -36,44 +36,106 @@ Source: `all-previous-year-answer/written-answers/electrical-and-electronics.md`
 
 ### What is network analysis?
 - **Network analysis** means finding unknown values (voltage, current, power) in a circuit made of resistors, sources and other components. The basic tools are **Ohm's Law**, **Kirchhoff's Laws**, and simplification **theorems**.
-- Key words: a **node** is a point where two or more components meet; a **branch** connects two nodes; a **mesh/loop** is a closed path with no smaller loop inside it.
+- Key words: a **node** is a point where two or more components meet; a **branch** connects two nodes; a **mesh/loop** is a closed path with no smaller loop inside it; a **port** is a pair of terminals where the current entering one equals the current leaving the other.
 - **Active elements** (voltage source, current source) supply energy. **Passive elements** (resistor, inductor, capacitor) only consume or store it.
+- Real-life picture: a house is a network. The mains is the source, every lamp and fan is a branch, and each one needs the full mains voltage - so they are connected in **parallel**.
 
 ```mermaid
 flowchart TD
-    A[Network Analysis] --> B[Ohm's Law]
-    A --> C[Kirchhoff's Laws KCL/KVL]
-    A --> D[Superposition Theorem]
-    A --> E[Thevenin's Theorem]
-    A --> F[Norton's Theorem]
+    A["Network Analysis"] --> B["Ohm's Law"]
+    A --> C["Kirchhoff's Laws KCL and KVL"]
+    A --> D["Superposition Theorem"]
+    A --> E["Thevenin's Theorem"]
+    A --> F["Norton's Theorem"]
+    A --> G["Maximum Power Transfer"]
 ```
+
+### Basic quantities and formulas
+| Quantity | Symbol / Unit | Formula |
+|---|---|---|
+| Current | I (ampere) | I = dq/dt = Q/t |
+| Voltage | V (volt) | V = W/Q |
+| Resistance | R (ohm) | R = V/I = ρL/A |
+| Power | P (watt) | P = VI = I²R = V²/R |
+| Energy | E (joule or kWh) | E = P × t |
+
+- **1 kWh = 1 unit = 3.6 × 10⁶ J**.
+- Resistance of a wire: **R = ρL/A**. If length rises, R rises; if cross-section area (A = πd²/4) rises, R falls. So R ∝ L/d².
+- Bulb rating "P watt - V volt" means R = V²/P (the bulb's hot resistance).
 
 ### Ohm's Law
 - Statement: voltage across a conductor is directly proportional to current through it, at constant temperature.
 - Formula: **V = I × R**
 - Example: R = 500 Ω, V = 10 V → I = 10/500 = **0.02 A**.
 
+### Series and parallel connections
+| | Series | Parallel |
+|---|---|---|
+| Current | same in all parts | divides among branches |
+| Voltage | divides | same across all branches |
+| Total R | R = R1 + R2 + ... | 1/R = 1/R1 + 1/R2 + ... |
+| Two resistors | sum | R = R1R2/(R1+R2) |
+| Effect of one part failing | whole circuit stops | other branches keep working |
+| Used in | fuse with load, old Christmas lights | house wiring, street lights |
+
+- In parallel, total resistance is **always smaller than the smallest** resistor. With R1 < R2, R_total < R1.
+- **Voltage divider** (series): V_k = V × R_k / R_total. **Current divider** (two parallel): I1 = I × R2/(R1+R2).
+- n equal resistors R in parallel give R/n.
+- **Voltage sources**: series-aiding add (6 V + 9 V = 15 V); series-opposing subtract (9 − 6 = 3 V).
+
 ### Kirchhoff's Laws
-- **KCL (Current Law)**: total current entering a node equals total current leaving it — Σi = 0. Based on conservation of charge.
-- **KVL (Voltage Law)**: the algebraic sum of voltages around any closed loop is zero — Σv = 0. Based on conservation of energy.
+- **KCL (Current Law)**: total current entering a node equals total current leaving it - Σi = 0. Based on conservation of charge.
+- **KVL (Voltage Law)**: the algebraic sum of voltages around any closed loop is zero - Σv = 0. Based on conservation of energy.
 - Worked example (KVL): going around a loop, Vs + 10 − 20 − 50 + 30 = 0 → **Vs = 30 V**.
+- **Node method** (uses KCL) and **mesh method** (uses KVL) are the two systematic ways to solve any multi-source circuit: write one equation per unknown node voltage / mesh current and solve.
+
+### Worked example 1 - parallel resistors
+Three resistors 10 Ω, 20 Ω, 30 Ω in parallel across 60 V. Total current = V/10 + V/20 + V/30 = 6 + 3 + 2 = **11 A** (R_eq = 60/11 = 5.45 Ω).
+
+### Worked example 2 - power and energy
+A resistor takes 5 A at 220 V; heat needed is 99 kJ. P = 220 × 5 = 1100 W. t = E/P = 99000/1100 = **90 s**.
 
 ### Superposition Theorem
 - In a linear circuit with **more than one independent source**, the response (current/voltage) in any branch = algebraic sum of the responses caused by **each source acting alone** (all other voltage sources shorted, all other current sources opened).
-- Steps: (1) deactivate all but one source, (2) find the response, (3) repeat for every source, (4) add all responses algebraically.
-- Worked example: V₁ (voltage source alone) = 2 V; V₂ (current source alone) = 8 V → total V = 2 + 8 = **10 V**.
-- Limitation: only valid for **linear** circuits, fails for non-linear elements (diodes, transistors in non-linear region).
+- Steps: (1) deactivate all but one source, (2) find the response, (3) repeat for every source, (4) add all responses algebraically (watch the direction/sign).
+- Worked example: V₁ (voltage source alone) = 4 × 6/12 = 2 V; V₂ (current source alone) = 8 V → total V = 2 + 8 = **10 V**.
+- Based on the property of **linearity** (additivity + homogeneity).
+- Limitation: only valid for **linear** circuits; fails for non-linear elements (diodes, transistors in non-linear region). **Power cannot be superposed** because P = I²R is not linear - add currents/voltages first, then compute power.
+- Dependent sources are never deactivated.
 
 ### Thevenin's Theorem
 - Statement: any linear two-terminal circuit can be replaced by one voltage source **V_th** in series with one resistance **R_th**, connected to the load.
 - Steps: (1) remove the load, (2) find open-circuit voltage across the open terminals = V_th, (3) deactivate all sources (short voltage sources, open current sources) and find resistance seen from the terminals = R_th, (4) redraw as V_th in series with R_th and reconnect the load.
 - Worked example: V_th = 40 V, R_th = 8 Ω, load R_L = 2 Ω → I_L = 40/(8+2) = **4 A**.
+- Typical R_th calculation: a 12 V source with R1 = 2 Ω in series then R2 = 3 Ω in parallel branch, etc. Use V_th = V × R2/(R1+R2) and R_th = R3 + R1R2/(R1+R2).
 
 ### Norton's Theorem
-- Statement: "dual" of Thevenin's theorem — any linear two-terminal circuit can be replaced by one current source **I_N** in **parallel** with one resistance **R_N**.
-- Steps: (1) short the load terminals and find the short-circuit current = I_N, (2) deactivate all sources and find resistance seen from terminals = R_N (this always equals R_th), (3) redraw as I_N parallel with R_N.
-- Relation between the two theorems: I_N = V_th / R_th, and R_N = R_th.
-- Worked example: I_N = 2 A, R_N = 4.5 Ω, load R_L = 1.5 Ω → I_L = I_N × R_N/(R_N+R_L) = 2 × 4.5/6 = **1.5 A**.
+- Statement: "dual" of Thevenin's theorem - any linear two-terminal circuit can be replaced by one current source **I_N** in **parallel** with one resistance **R_N**.
+- Steps: (1) short the load terminals and find the short-circuit current = I_N, (2) deactivate all sources and find resistance seen from terminals = R_N (this always equals R_th), (3) redraw as I_N parallel with R_N, (4) find load current by current division.
+- Relation between the two theorems: **I_N = V_th / R_th**, **R_N = R_th**, V_th = I_N × R_N.
+- Worked example: I_N = 2 A, R_N = 4.5 Ω, load R_L = 1.5 Ω → I_L = I_N × R_N/(R_N+R_L) = 2 × 4.5/6 = **1.5 A**; load voltage = 1.5 × 1.5 = 2.25 V.
+
+```
+   Thevenin                       Norton
+  Rth                         ---------------
+ --/\/\/--+--                 |      |      |
+  |       |                  (IN)    RN     RL
+ (Vth)    RL                  |      |      |
+  |       |                   ---------------
+```
+
+### Maximum Power Transfer Theorem
+- Statement: maximum power is delivered to a load when the **load resistance equals the Thevenin resistance** of the source (R_L = R_th).
+- **P_max = V_th² / (4 R_th)**.
+- Efficiency at maximum power = **50%** (half the power is lost inside the source). So it is used in communication/electronics, not in power systems.
+- AC case: maximum power when **Z_L = Z_th\*** (complex conjugate), i.e. R_L = R_th and X_L = −X_th.
+- Example: R_th = 10 Ω, V_th = 40 V → P_max = 1600/40 = **40 W**.
+
+### Worked example 3 - Norton from two measurements
+A DC supply gives 30 V at 400 mA and 28 V at 600 mA. The internal (Thevenin/Norton) resistance R = ΔV/ΔI = (30−28)/(0.6−0.4) = 2/0.2 = **10 Ω**. Open-circuit voltage V_th = 30 + 0.4 × 10 = **34 V**. So Norton: **I_N = 34/10 = 3.4 A in parallel with R_N = 10 Ω**.
+
+### Worked example 4 - AC power
+200 V, 25 A, phase angle 25°: P = VI cos φ = 200 × 25 × cos 25° = 5000 × 0.9063 ≈ **4531 W** (apparent power S = 5000 VA).
 
 ### Comparison table
 | Theorem | Equivalent form | Best used for |
@@ -81,12 +143,42 @@ flowchart TD
 | Superposition | sum of individual-source responses | circuits with 2+ independent sources |
 | Thevenin | single V source + series R | finding current/voltage across **one** changing load |
 | Norton | single I source + parallel R | same as Thevenin, current-source form |
+| Max. power transfer | R_L = R_th | choosing the load for most power |
 
-### Advantages / disadvantages
-- **Advantages**: simplify a complex network to a single source + resistor before studying one branch; help predict circuit behaviour and design power/load matching.
-- **Disadvantages**: only apply to **linear** circuits; results are ideal-case and can be inaccurate for real, non-linear circuits; get harder to apply as circuits grow very large.
+### Advantages / disadvantages / applications
+- **Advantages**: simplify a complex network to a single source + resistor before studying one branch; help predict circuit behaviour and design power/load matching; isolate one element for analysis.
+- **Disadvantages**: only apply to **linear** circuits; results are ideal-case and can be inaccurate for real, non-linear circuits; harder to apply as circuits grow very large; focus on steady state.
+- **Applications**: finding voltage/current/power, load matching in telecom, audio and antenna systems, fault finding, power distribution studies.
 
-*Source (GfG): Network Analysis in Electric Circuits, Norton's Theorem — https://www.geeksforgeeks.org/electrical-engineering/network-analysis-in-electric-circuits/ , https://www.geeksforgeeks.org/nortons-theorem/*
+### Common exam traps & quick MCQ facts
+- Bulbs in street lighting and house appliances are connected in **parallel**.
+- Parallel total resistance is **less than the smallest** resistor.
+- Series-opposing sources: **subtract** (9 V − 6 V = 3 V).
+- Wire diameter ×2 and length ×4 → R ∝ L/d² = 4/4 → **same resistance**.
+- 60 W, 220 V bulb: R = 220²/60 ≈ **807 Ω**. 100 W, 200 V: R = **400 Ω**.
+- A 12 Ω wire cut in two equal halves and paralleled: 6 || 6 = **3 Ω**.
+- Superposition is based on **linearity**; voltage sources → short, current sources → open.
+- Thevenin R_th = Norton R_N; I_N = V_th/R_th.
+- Maximum power transfer: R_L = R_th, efficiency 50%, P_max = V_th²/4R_th.
+- What drives current in a circuit: **potential difference (EMF/voltage source)**.
+- 1 kWh = 1 Board of Trade unit; February 2020 had **29 days** (leap year).
+- KCL = charge conservation; KVL = energy conservation.
+- Current from charge: i = dq/dt (differentiate q, then substitute t).
+
+### How to answer the previous questions
+- **Parallel resistor current (10/20/30 Ω, 60 V)** and "R1 < R2 parallel": sum V/R for each branch (11 A); total R is less than R1.
+- **House/street-light wiring**: parallel (same voltage to each, independent switching).
+- **Charge to current (q = 5t sin 4πt mC)**: i = dq/dt = 5 sin 4πt + 20πt cos 4πt mA; at t = 0.5 s → 0 + 10π × 1 ≈ 31.4 mA (the printed formula is garbled; use the product rule).
+- **Boil water**: P = VI, t = E/P = 90 s.
+- **Wire resistance with changed dimensions**: R = ρL/A, A ∝ d²; the 2d, 4L case gives same R.
+- **Series-opposing sources**: subtract. **Bulb rating → resistance**: R = V²/P. **Ohm's law (33 Ω, 2 A)**: V = 66 V.
+- **Monthly energy**: P × hours × days / 1000 = 100 × 7 × 29 / 1000 = 20.3 kWh.
+- **Superposition basis / Rth, Vth max power**: linearity; P_max = V_th²/4R_th = 40 W.
+- **AC power question**: P = VI cos φ.
+- **Written "Find I / R / I_ab / current across 2 Ω"**: pick the method that fits - simplify series/parallel first; for a single changing branch use Thevenin (remove branch, find V_th, R_th, I = V_th/(R_th+R)); for a current-source form use Norton; for several sources use superposition or mesh/node equations. Always show the redrawn equivalent circuit and the final substitution.
+- **Norton from two load readings**: use R = ΔV/ΔI, then V_th, then I_N = V_th/R (example 3).
+
+*Source (GfG): Network Analysis in Electric Circuits, Norton's Theorem, Maximum Power Transfer Theorem — https://www.geeksforgeeks.org/electrical-engineering/network-analysis-in-electric-circuits/ , https://www.geeksforgeeks.org/nortons-theorem/ , https://www.geeksforgeeks.org/maximum-power-transfer-theorem/*
 
 **Previous MCQ questions:**
 - **In the given circuit, resistors of 10$\Omega$, 20$\Omega$, and 30$\Omega$ are connected in parallel, and a voltage source of 60V is applied across them. What is the equivalent current flowing from the voltage source?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
@@ -120,52 +212,154 @@ flowchart TD
 
 ### What is a transformer?
 - A **transformer** is a static (no moving parts) AC device that transfers electrical energy from one circuit to another at the **same frequency**, but can change the **voltage level**. It works by **mutual induction** (Faraday's Law) between a primary and a secondary winding sharing one magnetic core.
+- It **transforms voltage and current** (not power, not frequency). It does **not work on DC** - a steady DC gives no changing flux, so no induced EMF. It also blocks DC and electrically isolates two circuits.
+- Real-life use: the phone charger and computer power supply (step-down + isolation), the pole-top transformer outside your house (11 kV → 400/230 V), the power-plant transformer (step-up for transmission).
 
 ```mermaid
 flowchart LR
-    A[AC Primary Winding] -->|magnetic flux| B[Iron Core]
-    B --> C[Secondary Winding]
-    C --> D[Step-up: Vs > Vp]
-    C --> E[Step-down: Vs < Vp]
+    A["AC Primary Winding"] -->|"magnetic flux"| B["Iron Core"]
+    B --> C["Secondary Winding"]
+    C --> D["Step-up: Vs greater than Vp"]
+    C --> E["Step-down: Vs less than Vp"]
 ```
+
+### How a transformer works (steps)
+1. AC voltage is applied to the **primary** winding.
+2. The primary current produces an **alternating magnetic flux** in the iron core.
+3. The core carries almost all flux to the **secondary** winding.
+4. The changing flux induces an **EMF in the secondary** (Faraday's law).
+5. If a load is connected, secondary current flows, and the primary draws extra current to balance it.
 
 ### EMF equation and turn ratio
 - E₁ = −N₁(dΦ/dt), E₂ = −N₂(dΦ/dt) → **E₁/E₂ = N₁/N₂**
-- **Turn ratio K = N₂/N₁ = V₂/V₁ = I₁/I₂** (ideal transformer, equal input/output power).
-- Step-up: N₂ > N₁ so V₂ > V₁. Step-down: N₂ < N₁ so V₂ < V₁.
-- Worked example: Vp = 120 V, turn ratio = 10 → Vs = 120 × 10 = **1200 V**.
-- Worked example: primary turns N₁ = 1000, output 10 kW at Vs = 1000 V → Is = 10 A → N₂ = (Ip/Is)×N₁; with Ip = 8 A, N₂ = (8/10)×1000 = **800 turns**.
+- **Turn ratio K = N₂/N₁ = V₂/V₁ = I₁/I₂** (ideal transformer, equal input/output power: V₁I₁ = V₂I₂).
+- Step-up: N₂ > N₁ so V₂ > V₁ and I₂ < I₁. Step-down: N₂ < N₁ so V₂ < V₁ and I₂ > I₁.
+- The **high-voltage winding always has more turns** (thin wire); the low-voltage winding has fewer turns (thick wire). So in a step-up transformer the secondary has more turns; in a step-down one the primary has more turns.
+- EMF equation: **E = 4.44 f N Φm** (volts), where f = frequency, N = turns, Φm = maximum flux. Since Φm = Bm × A, flux density **Bm ∝ V/f**.
+- Worked example 1: Vp = 120 V, turn ratio = 10 → Vs = 120 × 10 = **1200 V**.
+- Worked example 2: primary turns N₁ = 1000, output 10 kW at Vs = 1000 V → Is = 10 A; with Ip = 8 A, N₂ = (Ip/Is)×N₁ = (8/10)×1000 = **800 turns**.
+- Worked example 3: 22 kVA, 2200/220 V, secondary 50 turns → K = 10, primary turns = 10 × 50 = **500**.
+- Worked example 4 (step-down current change): load current changes by 15 A; supply current changes by 15 × (N₂/N₁), which is **less than 15 A** for a step-down transformer (e.g. ratio 10:1 → 1.5 A).
+- Worked example 5 (V and f change): voltage ↑ 50% (×1.5), frequency ↓ 50% (×0.5) → Bm ∝ V/f = 1.5/0.5 = **3 times** (core saturates, magnetising current rises sharply).
 
 ### Transformer parts
 | Part | Job |
 |---|---|
-| Core (laminated steel) | low-resistance path for flux, laminated to cut eddy-current loss |
+| Core (laminated silicon steel) | low-reluctance path for flux, laminated to cut eddy-current loss |
 | Windings (copper) | primary (input) and secondary (output) coils |
-| Insulation | keeps primary/secondary separate |
+| Insulation | keeps primary/secondary separate (paper, tape, oil) |
 | Tank + oil | protection + cooling + insulation (oil-filled types) |
-| Breather | keeps moisture out of the oil |
+| Conservator | holds extra oil as it expands when hot |
+| Breather | keeps moisture out of the oil (silica gel) |
+| Radiators/fans | remove heat |
+
+### Types of transformers
+| Basis | Types |
+|---|---|
+| Voltage | step-up, step-down |
+| Core | iron core, ferrite core (SMPS, high frequency), toroidal, air core (RF) |
+| Winding | two-winding, **auto-transformer** (one winding, tapped; e.g. VARIAC) |
+| Use | power, distribution, measurement (CT, PT), pulse, audio/output (impedance matching) |
+| Phase | single-phase, three-phase |
+
+- **Which transformer is used in a computer?** The power supply (SMPS) uses a **step-down transformer with a ferrite core** (high frequency); old linear adaptors use a laminated-iron step-down transformer.
+- Auto-transformer: smaller, cheaper, better efficiency, but **no electrical isolation**.
+- CT (current transformer) steps current down for ammeters; PT (potential transformer) steps voltage down for voltmeters. Never open-circuit a CT secondary.
+
+### Ideal vs practical transformer
+- **Ideal**: no winding resistance, no leakage flux, no core loss, infinite permeability, 100% efficiency.
+- **Practical**: has copper loss, core loss, leakage flux and magnetising current.
 
 ### Efficiency and losses
-- η = Output Power / Input Power = Output / (Output + Losses).
-- **Copper loss** (I²R heating in windings) and **core/iron loss** (hysteresis + eddy current in the core) are the two main losses.
-- **Flux leakage**: fixed by tighter winding and better core shape. **Eddy current**: fixed by laminating the core. **Hysteresis**: fixed by choosing low-hysteresis core material.
+- η = Output Power / Input Power = Output / (Output + Losses) × 100%.
+- **Copper loss** (I²R heating in windings, depends on load, **variable**) and **core/iron loss** (hysteresis + eddy current, depends on voltage and frequency, **constant**) are the two main losses.
+- **Flux leakage**: fixed by tighter winding and better core shape. **Eddy current**: fixed by **laminating** the core (this is why cores are laminated). **Hysteresis**: fixed by choosing low-hysteresis core material (silicon steel).
+- **Condition for maximum efficiency**: **copper loss = iron (core) loss** (variable loss = constant loss). Load at maximum efficiency = full load × √(Pi/Pcu).
+- **Voltage regulation** = (V_no-load − V_full-load)/V_full-load × 100%.
+- **Parallel operation of single-phase transformers**: the most essential condition is **same polarity** (and same voltage ratio; ideally equal per-unit impedance for load sharing). Three-phase transformers also need the same phase sequence and phase-angle shift.
+- **Three-phase connections**: Y-Y, Δ-Δ, Y-Δ, Δ-Y. In **Y-Y**, the **neutral** is made available so that unbalanced load current and third-harmonic currents have a path, the phase voltages stay stable and the system can be earthed / give a 4-wire supply.
 
 ### Electrical machines: motors and generators
-- **Electric machine** = device converting electrical ⇄ mechanical energy.
-- **Motor**: electrical energy → mechanical energy (rotation). A current-carrying rotor coil placed in a magnetic field feels a force and turns.
-- **Generator**: mechanical energy → electrical energy, using electromagnetic induction (a coil rotating in a magnetic field induces EMF).
-- Both share: **stator** (stationary part) and **rotor** (rotating part); DC machines additionally use a **commutator** and **brushes**.
+- **Electric machine** = device converting electrical ⇄ mechanical energy. Stationary machine: transformer. Dynamic (rotating) machines: motors and generators.
+- **Motor**: electrical energy → mechanical energy (rotation). A current-carrying rotor coil placed in a magnetic field feels a force and turns (Fleming's left-hand rule).
+- **Generator**: mechanical energy → electrical energy, using electromagnetic induction (a coil rotating in a magnetic field induces EMF; Fleming's right-hand rule). So the device that converts mechanical into electrical energy is a **generator (dynamo / alternator)**.
+- Both share: **stator** (stationary part) and **rotor** (rotating part); DC machines additionally use a **commutator** and **brushes**. A generator needs a **prime mover** (turbine/engine).
 
 | Machine type | Power source | Example use |
 |---|---|---|
-| DC motor/generator | direct current | robotics, old power plants |
-| AC motor/generator (induction, synchronous) | alternating current | industrial drives, modern power plants |
+| DC motor/generator | direct current | robotics, traction, old power plants |
+| AC induction motor | alternating current | industrial drives, fans, pumps |
+| Synchronous motor/alternator | alternating current | power plants, power-factor correction |
+
+### DC generator facts
+- EMF equation: **E = (P Φ Z N)/(60 A)**. So generated EMF is directly proportional to **flux per pole (Φ) and speed (N)**.
+- **Commutator**: converts the alternating EMF induced in the armature into **unidirectional (DC)** output - its sole purpose.
+- Two DC generators in parallel: if the field of one is weakened too much, its EMF drops below the bus voltage; it stops supplying, takes **no load (the other takes the whole load)** and may even **run as a motor** (current reverses).
+
+### AC machines - alternator and induction motor
+- **Synchronous speed**: **Ns = 120 f / P** (rpm), f = frequency (Hz), P = number of poles. So **more poles → lower speed** for the same frequency (alternator speed falls if pole number is increased at fixed f; or frequency falls if speed is fixed).
+- **Slip**: s = (Ns − N)/Ns. Rotor speed N = Ns(1 − s). An induction motor always runs a little **below** Ns (slip 0.5%-5% at full load); slip = 1 at start.
+- Speed of the stator field **relative to the rotor** = Ns − N (this is the slip speed).
+- **Synchronous motor**: runs at exactly Ns (slip 0), **not self-starting**. **Under-excited → lagging power factor; over-excited → leading power factor** (used as a synchronous condenser to correct PF).
+- **Single-phase induction motor**: **zero starting torque** (two equal opposite rotating fields), so it needs an extra **starting winding** (auxiliary winding about 90° electrical from the main winding), capacitor or shading coil. Types: split-phase, capacitor-start, capacitor-run, shaded-pole.
+- **Three-phase induction motor**: self-starting, rugged, cheap - the industrial workhorse. Max torque is independent of rotor resistance, but the slip at max torque is s = R₂/X₂; adding rotor resistance increases starting torque (slip-ring motor).
+- Raising an induction motor's efficiency or power factor does not noticeably change its speed - speed depends mainly on frequency, poles and load (slip), and stays slightly below Ns.
+
+### Worked example 6 - induction motor relative speed
+4-pole, 50 Hz induction motor running at 1300 rpm. Ns = 120×50/4 = 1500 rpm. Speed of stator field relative to rotor = 1500 − 1300 = **200 rpm** (slip = 200/1500 = 13.3%).
+
+### Worked example 7 - alternator feeding a motor (written question)
+12-pole alternator at 500 rpm: f = PN/120 = 12 × 500/120 = **50 Hz**. 8-pole induction motor: Ns = 120 × 50/8 = **750 rpm**. Slip 3% → full-load speed N = 750 × (1 − 0.03) = **727.5 rpm**.
+
+### Comparison table
+| | Transformer | Motor | Generator |
+|---|---|---|---|
+| Moving parts | none | yes | yes |
+| Energy | AC voltage level change | electrical → mechanical | mechanical → electrical |
+| Principle | mutual induction | force on conductor | electromagnetic induction |
+| Efficiency | very high (95-99%) | 80-95% | 85-98% |
+
+### DC motor speed
+- Speed of a DC shunt motor can be raised **above full-load speed by weakening the field** (field rheostat / field control) since N ∝ V/Φ. Below base speed: armature voltage control or armature rheostat.
 
 ### Advantages / disadvantages of electric machines
-- **Advantages**: high efficiency, low running cost, precise speed/torque control, low maintenance (fewer moving parts than engines).
+- **Advantages**: high efficiency, low running cost, precise speed/torque control, low maintenance (fewer moving parts than engines), clean.
 - **Disadvantages**: high upfront cost, depends on stable power supply, complex machines need trained operators.
 
-*Source (GfG): Transformer – Definition, Types, Working Principle, Equations & Examples, Types of Electric Machines — https://www.geeksforgeeks.org/physics/transformer/ , https://www.geeksforgeeks.org/electrical-engineering/types-of-electric-machines/*
+### Common exam traps & quick MCQ facts
+- Transformer changes **voltage and current**; frequency and power (ideally) stay the same.
+- Transformer does not work on DC.
+- Core is **laminated to reduce eddy-current loss**.
+- Maximum efficiency when **copper loss = iron loss**.
+- High-voltage winding = more turns.
+- Parallel transformers: **same polarity** is essential.
+- Ns = 120f/P; more poles → less speed.
+- Induction motor never reaches Ns; synchronous motor does.
+- Under-excited synchronous motor → lagging PF; over-excited → leading.
+- Commutator = converts AC to DC in a DC generator.
+- DC generator EMF ∝ flux × speed.
+- Single-phase induction motor is not self-starting.
+- Weak field in DC shunt motor → higher speed (a broken field circuit makes it race dangerously).
+- Generator = mechanical → electrical; motor = electrical → mechanical.
+
+### How to answer the previous questions
+- **Step-down transformer, load current changes 15 A**: supply current change = 15 × N₂/N₁ (smaller than 15 A).
+- **EMF of DC generator is proportional to**: flux per pole and speed.
+- **Parallel transformers' essential condition**: same polarity (and same voltage ratio).
+- **V up 50%, f down 50%**: Bm ∝ V/f → becomes 3 times.
+- **Which winding has more turns**: the high-voltage one (secondary for step-up, primary for step-down; the Bangla key given secondary).
+- **Why laminate the core**: to reduce eddy-current loss.
+- **Why neutral in Y-Y**: path for unbalanced/triplen-harmonic currents, stable phase voltages, earthing and 4-wire supply.
+- **Efficiency/PF up, induction motor speed?** Speed stays almost the same (slightly higher as slip drops) - the question text is garbled (verify).
+- **Single-phase motor stator winding question** (text garbled, verify): the single-phase motor stator has a main (running) winding and an auxiliary (starting) winding displaced by 90 electrical degrees.
+- **Synchronous motor at under-excitation**: lagging PF.
+- **Alternator pole number increased**: speed decreases (N = 120f/P).
+- **Mechanical → electrical device**: generator/alternator. **A transformer transforms**: voltage (and current) levels.
+- **Induction motor relative speed / alternator-motor slip** (written): Ns = 120f/P, then N = Ns(1 − s) - see examples 6 and 7.
+- **DC shunt motor speed above full load**: field weakening. **Max efficiency**: Pcu = Pi. **Two generators in parallel, weak field**: it stops generating/acts as motor. **Commutator**: AC → DC.
+- **Transformer in computer**: step-down (SMPS ferrite-core) transformer.
+
+*Source (GfG): Transformer – Definition, Types, Working Principle, Equations & Examples, Types of Electric Machines, Torque Slip Characteristics of Induction Motor — https://www.geeksforgeeks.org/physics/transformer/ , https://www.geeksforgeeks.org/transformer/ , https://www.geeksforgeeks.org/electrical-engineering/types-of-electric-machines/ , https://www.geeksforgeeks.org/electrical-engineering/torque-slip-characteristics-of-induction-motor/ ; EMF equation, Ns = 120f/P, parallel-operation and synchronous-motor excitation facts are standard theory (not from GfG).*
 
 **Previous MCQ questions:**
 - **In a step down transformer, there is a change of 15A in the load current. This results in changing of supply current of -** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 47 (ET: N/A)]*
@@ -194,52 +388,129 @@ flowchart LR
 
 ## Diodes & Rectifiers (PN Junction, Zener, LED) (15, 6)
 
+### Semiconductor basics (needed for diode questions)
+- **Conductor**: no forbidden gap (conduction and valence bands overlap). **Insulator**: very large gap (> ~5 eV). **Semiconductor**: small gap (Si 1.1 eV, Ge 0.67 eV).
+- At **absolute zero (0 K)** a pure semiconductor behaves like an **insulator** (no free electrons). Heat raises conductivity - semiconductors have a **negative temperature coefficient** of resistance.
+- **Doping** adds impurities: **n-type** uses **pentavalent** atoms (P, As, Sb) → extra electrons (majority carriers = electrons). **p-type** uses **trivalent** atoms (Boron, Aluminium, Gallium, Indium) → holes (majority carriers = holes). So adding boron to silicon makes it **p-type**.
+
 ### PN junction diode
-- A **PN junction diode** is a two-terminal semiconductor made by joining **p-type** and **n-type** material. It conducts current mainly in **one direction**.
-- **Zero bias**: no external voltage; a small built-in potential barrier (depletion region) stops current.
-- **Forward bias**: p-side to (+), n-side to (−). The barrier shrinks; current flows easily once the barrier is overcome (~0.7 V silicon, ~0.3 V germanium).
-- **Reverse bias**: p-side to (−), n-side to (+). The barrier widens; almost no current flows (only a tiny leakage current) until **breakdown voltage**.
+- A **PN junction diode** is a two-terminal semiconductor made by joining **p-type** and **n-type** material. It conducts current mainly in **one direction**. Terminals: **anode (P)** and **cathode (N)**.
+- **Symbol**: a triangle with a bar; the **arrow shows the direction of conventional current flow (anode → cathode)**, the bar is the cathode.
+- **Formation**: holes diffuse from p to n and electrons from n to p. Near the junction they recombine and leave fixed ions - this is the **depletion region** (no free carriers). It forms **as soon as the p and n regions are joined (even with zero bias)** and creates a **built-in potential barrier** (E₀ = V_T ln(N_D N_A / n_i²)).
+- **Zero bias**: no external voltage; the barrier stops current.
+- **Forward bias**: p-side to (+), n-side to (−). The barrier shrinks, the depletion region becomes thin; current flows easily once the barrier is overcome (~0.7 V silicon, ~0.3 V germanium).
+- **Reverse bias**: p-side to (−), n-side to (+). The barrier widens; almost no current flows (only a tiny leakage current of minority carriers) until **breakdown voltage**.
 
 ```mermaid
 flowchart LR
-    A[PN Junction Diode] --> B[Zero Bias: barrier blocks current]
-    A --> C[Forward Bias: conducts]
-    A --> D[Reverse Bias: blocks, tiny leakage]
-    D --> E[Breakdown Voltage]
+    A["PN Junction Diode"] --> B["Zero Bias: barrier blocks current"]
+    A --> C["Forward Bias: conducts"]
+    A --> D["Reverse Bias: blocks, tiny leakage"]
+    D --> E["Breakdown Voltage"]
 ```
 
+| Bias | Depletion width | Current | Capacitance type |
+|---|---|---|---|
+| Forward | narrow | large | **diffusion capacitance** |
+| Reverse | wide | tiny leakage | **transition (depletion) capacitance** (varactor use) |
+
 ### V-I characteristic (three zones)
-1. Zero bias — no current.
-2. Forward bias — current rises slowly, then steeply once barrier voltage is crossed.
-3. Reverse bias — tiny reverse-saturation current until breakdown.
+1. Zero bias - no current.
+2. Forward bias - current rises slowly, then steeply once the knee (cut-in) voltage is crossed.
+3. Reverse bias - tiny reverse-saturation current until breakdown.
+- Ideal diode = closed switch when forward biased, open switch when reverse biased.
+
+### Diode current - worked example (written question type)
+A diode (forward drop 0.75 V) is in series with a 10 kΩ resistor and a source Vs: **I = (Vs − 0.75 V)/10 kΩ**. For Vs = 10 V → I = 9.25/10 000 = **0.925 mA**. Steps: (1) check the diode is forward biased, (2) replace it by a 0.75 V drop, (3) apply KVL, (4) Ohm's law. If the source were reversed, I ≈ 0.
 
 ### Rectifiers (Diode application: AC → DC)
-- A **rectifier** converts AC to DC using one or more diodes.
-- **Half-wave rectifier**: single diode; only one half-cycle of AC passes; the other half is blocked (output = 0). Simple but has high ripple.
-- **Full-wave rectifier / bridge rectifier**: uses 2 or 4 diodes so **both** half-cycles contribute to the output; smoother DC than half-wave.
+- A **rectifier** converts AC to DC using one or more diodes. It is the device that makes **DC from AC**; the reverse job (DC → AC) is done by an **inverter**.
+- **Half-wave rectifier**: single diode; only the positive half-cycle passes, the other half is blocked (output = 0). Simple but has high ripple. Output frequency = input frequency.
+- **Full-wave centre-tapped rectifier**: 2 diodes + centre-tapped transformer; **PIV = 2Vm**.
+- **Bridge rectifier**: 4 diodes, no centre tap; **PIV = Vm**; two diodes conduct in each half-cycle; output frequency = **2 × input frequency**.
 
-| Formula | Meaning |
-|---|---|
-| PIV = Vm | Peak Inverse Voltage the diode must withstand |
-| Vout = Vp/π − Vd | average output of half-wave rectifier |
-| Ripple Factor γ = √[(Vrms/Vavg)² − 1] | measure of AC "ripple" left in the DC output |
-| η = (Pout/Pin) × 100 | rectifier efficiency |
+```
+Half-wave:  input  /\  /\      output  /\    /\
+                  /  \/  \            /  \__/  \
+Full-wave:  output /\/\/\/\   (both halves positive)
+```
 
-- Worked example (half-wave): Pout = 15 W, Pin = 40 W → η = (15/40)×100 = **37.5%**.
-- **Adding a filter capacitor** across the load smooths the output further, reducing ripple.
+| Formula | Half-wave | Full-wave |
+|---|---|---|
+| Vdc | Vm/π (≈0.318 Vm) | 2Vm/π (≈0.636 Vm) |
+| Vrms | Vm/2 | Vm/√2 |
+| Idc | Im/π | 2Im/π |
+| Ripple factor γ | **1.21** | **0.482** |
+| Max. efficiency | **40.6%** | **81.2%** |
+| Form factor | 1.57 | 1.11 |
+| Output with diode drop | Vp/π − Vd | bridge: Vm − 2Vd |
 
-### Other important diode types (exam facts)
+- General: Ripple Factor γ = √[(Vrms/Vavg)² − 1]; η = (Pout/Pin) × 100.
+- Worked example 1 (half-wave): Pout = 15 W, Pin = 40 W → η = (15/40)×100 = **37.5%**.
+- Worked example 2 (bridge): input 10 sin(2π·60t) V → Vm = 10 V; Vout peak = 10 − 2(0.7) = **8.6 V**; Vrms(input) = 7.07 V; output ripple frequency = 120 Hz.
+- Worked example 3 (half-wave, 6 V peak, RL = 100 Ω, diode RD = 6 Ω): Im = 6/106 ≈ 57 mA, Idc = Im/π ≈ 18.1 mA, Vdc ≈ 1.81 V, η ≈ 37%.
+- **Filter**: a capacitor across the load charges at the peaks and discharges in the gaps, reducing ripple (larger C → smaller ripple; ripple voltage ≈ I/(2fC) for full-wave). Other filters: choke (inductor), LC, π-filter.
+
+### Zener diode
+- A heavily doped PN junction designed to work in **reverse breakdown**. It conducts in the **reverse** direction at a fixed breakdown voltage **Vz** (2.4 V to 200 V), so it is used as a **shunt voltage regulator**. In forward bias it behaves like a normal diode.
+- **During breakdown the voltage across the Zener stays almost constant** while the current changes a lot - the key property.
+- Two breakdown mechanisms: **Zener breakdown** (tunnelling, heavy doping, thin depletion layer, Vz below about 5-6 V, negative temperature coefficient) and **Avalanche breakdown** (collision ionisation, light doping, above ~6 V, positive temperature coefficient). Around 5-6 V the temperature effects cancel (most stable).
+- Needs a **series resistor** to limit current; the Zener must be in **reverse bias** and operate between Iz(min) and Iz(max); power rating Pz = Vz × Iz(max).
+- Uses: voltage regulation, over-voltage protection, clipping circuits, reference voltage.
+- Series resistor: Rs = (Vin − Vz)/(Iz + IL).
+
+### LED and other special diodes
 | Type | Special property | Common use |
 |---|---|---|
 | Zener diode | operated in reverse breakdown at a fixed voltage | voltage regulation |
-| LED (Light Emitting Diode) | forward-biased, emits light | indicators, displays |
-| Schottky diode | very low forward voltage drop | high-speed switching/rectification |
+| LED (Light Emitting Diode) | forward-biased, emits light by electron-hole recombination (GaAs, GaP, GaN) | indicators, displays, lighting |
+| Photodiode | reverse-biased, current rises with light | sensors, optical receivers |
+| Schottky diode | metal-semiconductor junction; very low forward drop (0.2-0.3 V), fast | high-speed switching/rectification |
+| Varactor | reverse-bias capacitance varies with voltage | tuners, oscillators |
+| Tunnel diode | negative resistance | microwave oscillators |
+| Laser diode | LED with an optical resonator; coherent light | fibre optics, CD/DVD, laser pointers |
+
+**LED vs Laser diode** (not from GfG): LED light is incoherent, wide spectrum (20-40 nm), diverging, low power, simple, cheap, long-lived; laser diode has mirrors (resonator), emits narrow, coherent, directional beam, higher power, needs a threshold current and driver, costs more.
+
+**Functions of a diode**: rectification, clipping/clamping, voltage regulation (Zener), switching, demodulation, protection (freewheeling/flyback), logic gates, light emission/detection.
+
+**Four-layer device**: **SCR/thyristor (PNPN)**, Shockley diode - a three-layer device is a BJT, two-layer is a diode.
+
+**Integrated circuit (IC)**: a complete circuit of transistors with diodes, resistors and capacitors built on one chip.
+
+**Diode vs inductor** (written "What is Diode and Inductor?"): a diode is a one-way semiconductor device (current only anode → cathode); an inductor is a passive coil that stores energy in a magnetic field and opposes change in current (V = L di/dt, unit henry).
 
 ### Advantages / disadvantages
-- **Half-wave**: simple, cheap, but low efficiency (~40.6% max) and high ripple.
-- **Full-wave/bridge**: higher efficiency (~81.2% max), lower ripple, but needs more diodes.
+- **Half-wave**: simple, cheap, but low efficiency (~40.6% max), high ripple, wastes half the cycle, DC saturates transformer.
+- **Full-wave/bridge**: higher efficiency (~81.2% max), lower ripple, double ripple frequency; bridge needs 4 diodes (two drops, Vm − 2Vd); centre-tapped needs a special transformer and PIV = 2Vm.
+- Applications of rectifiers: chargers, power supplies, AM demodulation, peak detectors.
 
-*Source (GfG): PN Junction Diode, Half Wave Rectifier — https://www.geeksforgeeks.org/physics/p-n-junction-diode/ , https://www.geeksforgeeks.org/electronics-engineering/half-wave-rectifier/*
+### Common exam traps & quick MCQ facts
+- Depletion layer forms at the junction as soon as p and n are joined.
+- Diode arrow = conventional current direction (anode to cathode).
+- Si cut-in 0.7 V, Ge 0.3 V.
+- Half-wave efficiency 40.6%, full-wave 81.2%; ripple 1.21 vs 0.482.
+- Bridge PIV = Vm; centre-tap PIV = 2Vm.
+- Full-wave output frequency = 2 × input frequency.
+- Zener works in **reverse breakdown**; the voltage across it stays nearly constant.
+- Forward-bias capacitance = **diffusion capacitance**; reverse = transition/depletion capacitance.
+- p-type dopant = trivalent (boron, Al, Ga, In); n-type = pentavalent (P, As, Sb).
+- Pure semiconductor at 0 K = insulator. No forbidden gap = conductor.
+- SCR is the four-layer device. Rectifier = AC → DC. Inverter = DC → AC.
+- Capacitor filter reduces ripple factor but cannot remove it completely.
+
+### How to answer the previous questions
+- **Arrow in diode symbol**: shows conventional current direction.
+- **When is the depletion layer formed**: on joining p and n (diffusion and recombination at the junction).
+- **What stays constant in Zener breakdown**: the voltage across the diode. **Zener is a ___ conducting device / what must be true**: conducts in reverse breakdown; reverse biased and with a series resistor.
+- **Full-wave efficiency**: 81.2%. **Four-layer device**: SCR (thyristor). **AC → DC device / work of a rectifier / how to convert AC to DC**: rectifier (transformer → rectifier diodes → filter capacitor → regulator).
+- **Complete circuit with transistors, diodes, R, C**: integrated circuit (IC).
+- **Silicon + what becomes p-type**: boron (trivalent). **Forward-bias capacitance**: diffusion. **No forbidden region**: conductor. **Semiconductor at absolute zero**: insulator.
+- **Explain PN junction working with symbol, forward vs reverse**: draw symbol; define depletion region, barrier; give table of forward vs reverse bias and V-I curve.
+- **Current through 10 kΩ with 0.75 V drop**: KVL, I = (V − 0.75)/10k.
+- **LED vs laser diode / functions of diode**: use the comparison above. **Name of AC to DC**: rectification.
+
+*Source (GfG): PN Junction Diode, Half Wave Rectifier, Full Wave Rectifier, Zener Diode — https://www.geeksforgeeks.org/physics/p-n-junction-diode/ , https://www.geeksforgeeks.org/electronics-engineering/half-wave-rectifier/ , https://www.geeksforgeeks.org/physics/full-wave-rectifier/ , https://www.geeksforgeeks.org/zener-diode/ ; LED vs laser diode and doping facts are standard theory (not from GfG).*
 
 **Previous MCQ questions:**
 - **একটি ডায়োডের সাংকেতিক চিত্রে দেখানো তীর চিহ্নটি কী নির্দেশ করে?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*
@@ -268,35 +539,77 @@ flowchart LR
 
 ## Transistors (BJT & FET) (12, 9)
 
+### What is a transistor?
+- A **transistor** is a three-terminal semiconductor device that works as an **amplifier** (small signal → big signal) and as an **electronic switch**. The word comes from "transfer resistor". It is the building block of every IC, CPU and memory chip.
+- Two big families: **BJT** (Bipolar Junction Transistor - current-controlled) and **FET** (Field Effect Transistor - voltage-controlled).
+
 ### BJT (Bipolar Junction Transistor)
-- A **BJT** is a 3-terminal, 2-junction semiconductor device: **Emitter (E)**, **Base (B, thin & lightly doped)**, **Collector (C)**. It comes in **NPN** and **PNP** types.
-- Core rule: **I_C = β × I_B** — a small base current controls a much larger collector current (current-controlled device).
+- **BJT** = **B**ipolar **J**unction **T**ransistor. It has **3 terminals** and **2 PN junctions**: **Emitter (E)**, **Base (B)**, **Collector (C)**. It comes in **NPN** and **PNP** types. "Bipolar" because both electrons and holes carry current.
+- **Doping/size**: Emitter = heavily doped (emits carriers); **Base = very thin and lightly doped**; Collector = moderately doped and physically the largest (collects carriers, dissipates heat).
+- In an **n-p-n** transistor the middle **P** part is the **base**. In a **p-n-p** transistor the middle N part is the base.
+- Core rule: **I_C = β × I_B** - a small base current controls a much larger collector current (current-controlled device). Also **I_E = I_B + I_C**.
+- **Current flow**: in an NPN transistor, electrons flow from the **emitter to the collector** (conventional current flows collector → emitter); in a PNP, holes flow from emitter to collector. Normal operation: **emitter-base junction forward biased, collector-base junction reverse biased**.
 
 ```mermaid
 flowchart TD
-    A[BJT Regions] --> B[Active: amplifier, BE fwd / CB rev]
-    A --> C[Saturation: switch ON, both fwd]
-    A --> D[Cut-off: switch OFF, both rev]
+    A["BJT Regions"] --> B["Active: amplifier, BE forward and CB reverse"]
+    A --> C["Saturation: switch ON, both forward"]
+    A --> D["Cut-off: switch OFF, both reverse"]
 ```
 
 ### BJT operating regions
 | Region | Junction bias | Use |
 |---|---|---|
 | Active | Base-Emitter forward, Collector-Base reverse | amplification |
-| Saturation | both junctions forward | transistor fully ON (switch) |
-| Cut-off | both junctions reverse | transistor fully OFF (switch) |
+| Saturation | both junctions forward | transistor fully ON (closed switch), VCE(sat) ≈ 0.2 V |
+| Cut-off | both junctions reverse | transistor fully OFF (open switch), IB = 0, IC ≈ 0 |
+
+### Current gains and their relations
+- **α (alpha)** = I_C/I_E (always slightly **< 1**, e.g. 0.95-0.99) - used in common base.
+- **β (beta)** = I_C/I_B (typically 20-500) - used in common emitter.
+- **γ (gamma)** = I_E/I_B = β + 1 - used in common collector.
+- Relations: **β = α/(1 − α)**, **α = β/(1 + β)**, **I_E = I_B(1 + β)**.
 
 ### BJT configurations
-| Configuration | Input/Output/Ground | Voltage gain | Current gain | Phase shift |
-|---|---|---|---|---|
-| Common Emitter (CE) | Base/Collector/Emitter | Medium | Medium (β) | 180° |
-| Common Base (CB) | Emitter/Collector/Base | High | Low (α) | 0° |
-| Common Collector (CC) | Base/Emitter/Collector | Low (~1) | High | 0° |
+| Configuration | Input/Output/Common | Voltage gain | Current gain | Power gain | Input Z | Output Z | Phase shift |
+|---|---|---|---|---|---|---|---|
+| Common Emitter (CE) | Base/Collector/Emitter | Medium-high | Medium (β) | **Highest** | Medium | Medium-high | 180° |
+| Common Base (CB) | Emitter/Collector/Base | High | Low (α < 1) | Medium | Low | Very high | 0° |
+| Common Collector (CC) | Base/Emitter/Collector | Low (≈1) | High (γ) | Medium | **High** | **Low** | 0° |
+
+- **Common collector = emitter follower = voltage follower** (output follows input; voltage gain just under 1). Main purpose: **impedance matching / buffering** - connect a high-impedance source to a low-impedance load.
+- **CE** is the most widely used amplifier (audio). **CB** is used at high frequencies (RF) and for impedance matching. Maximum **voltage gain** is the question's twist: CB can give high voltage gain, CE gives high voltage **and** highest power gain - read the question: usually "CE gives maximum voltage gain" in textbooks with loads; the GfG table lists CB as high voltage gain and CE medium. State the one your key uses (verify).
+
+### Biasing and frequency response
+- **Biasing** sets the DC operating point (Q-point) in the middle of the active region. If the circuit is **not biased correctly**, the signal is **distorted/clipped**, the transistor may go into saturation/cut-off, and a hot transistor may suffer **thermal runaway**. Methods: fixed bias, collector-to-base bias, voltage-divider bias (most stable), emitter bias.
+- The gain of a transistor amplifier **falls at high frequency** because of **internal junction (inter-electrode) and stray/wiring capacitances** (and transit time). Gain falls at low frequency because of coupling and bypass capacitors.
+
+### BJT as switch and amplifier
+- **Switch**: IB = 0 → cut-off (OFF); enough IB → saturation (ON). Used in logic gates, relay drivers.
+- **Amplifier**: biased in active region; a small base signal gives a large collector signal.
+- Worked example 1: CB circuit, α = 0.95, I_B = 0.2 mA. I_E = I_B/(1 − α) = 0.2/0.05 = **4 mA**; I_C = α I_E = 3.8 mA.
+- Worked example 2: I_E = 1 A, I_C = 0.95 A → I_B = I_E − I_C = **0.05 A** (50 mA); α = 0.95, β = 19.
+- Worked example 3: β = 100, I_B = 20 µA → I_C = 2 mA, I_E = 2.02 mA.
 
 ### FET (Field Effect Transistor)
-- A **FET** is a **voltage-controlled** device with terminals **Gate (G), Drain (D), Source (S)**. The gate voltage creates an electric field that controls current flow in the channel — no gate current flows (very high input impedance).
-- **JFET**: PN-junction gate on a doped silicon bar; pinches the channel off as gate voltage increases.
-- **MOSFET**: gate is insulated from the channel by an oxide layer; can work in **depletion mode** (conducts at zero gate voltage, gate voltage reduces current) or **enhancement mode** (needs gate voltage to start conducting).
+- A **FET** is a **voltage-controlled, unipolar** device (only majority carriers) with terminals **Gate (G), Drain (D), Source (S)**. The gate voltage creates an electric field that controls current in the channel - almost **no gate current** (very high input impedance, low noise, small size, low power).
+- **JFET**: PN-junction gate on a doped silicon bar; the reverse-biased gate depletion region **pinches off** the channel as |VGS| increases. It is **voltage controlled**, not current controlled.
+- **MOSFET** (Metal Oxide Semiconductor FET): gate insulated from channel by SiO₂, so input resistance is even higher than JFET. Types: **depletion mode** (conducts at VGS = 0; gate voltage reduces current) and **enhancement mode** (needs gate voltage > threshold V_T to form a channel). **NMOS** channel = electrons (n-channel), **PMOS** = holes. CMOS = NMOS + PMOS together (basis of digital ICs).
+- **Body effect**: for an n-channel enhancement MOSFET, if the source is at a higher potential than the bulk (V_SB > 0), the **threshold voltage V_T increases**.
+
+#### How an n-channel JFET works with various VGS and VDS
+1. **VGS = 0, small VDS**: channel fully open; I_D rises linearly with VDS (ohmic region).
+2. **VGS = 0, VDS increases to pinch-off (V_P)**: depletion layers touch near the drain; I_D stops growing and becomes constant **I_DSS** (saturation).
+3. **VGS negative**: reverse bias widens depletion regions, narrowing the channel; I_D falls and pinch-off happens at smaller VDS.
+4. **VGS = V_GS(off) (= −V_P)**: channel closed, I_D = 0 (cut-off).
+5. Very large VDS: **breakdown**. Drain current in saturation: **I_D = I_DSS (1 − VGS/V_P)²**.
+
+#### NMOS working (enhancement)
+- Structure: p-type substrate, two heavily doped n+ regions (source and drain), thin oxide layer and metal/poly-Si gate on top.
+- VGS < V_T: no channel, **cut-off**. VGS > V_T: electrons are attracted under the oxide, forming an **n-channel** (inversion layer); then current flows from drain to source.
+- **Triode (linear) region** (V_DS < V_GS − V_T): **I_D = k[(V_GS − V_T)V_DS − V_DS²/2]**, where k = μnCox(W/L). Acts like a voltage-controlled resistor.
+- **Saturation region** (V_DS ≥ V_GS − V_T): **I_D = (k/2)(V_GS − V_T)²** - constant current, used for amplifiers.
+- Worked example 4 (written): k = 1.3 mA/V², V_GS = 2.5 V, V_t = 0.95 V; assume V_DS = 0.5 V (a reasonable linear-region value, V_DS < V_GS − V_t = 1.55 V). I_D = 1.3[(1.55)(0.5) − 0.5²/2] = 1.3 × (0.775 − 0.125) = **0.845 mA**. (Always state the assumed V_DS.)
 
 ### FET operating regions
 | Region | Condition | Behaviour |
@@ -304,21 +617,58 @@ flowchart TD
 | Ohmic | VDS < pinch-off | acts as voltage-controlled resistor |
 | Saturation | VDS > (VGS−VP) | constant current, used for amplification |
 | Cut-off | VGS < pinch-off voltage | current = 0, device OFF |
+| Breakdown | VDS very high | uncontrolled current, can damage the device |
 
-### BJT vs FET — comparison table
+- **JFET amplifier configurations**: common source (180° shift, most used), common drain/**source follower** (buffer, gain ≈ 1), common gate.
+- JFET parameters: **transconductance g_m = ΔI_D/ΔV_GS**, drain resistance r_d = ΔV_DS/ΔI_D, amplification factor μ = g_m × r_d.
+
+### BJT vs FET - comparison table
 | Feature | BJT | FET |
 |---|---|---|
 | Control | Current-controlled | Voltage-controlled |
-| Input impedance | Low | High |
+| Carriers | Bipolar (electrons + holes) | Unipolar (one type) |
+| Input impedance | Low | Very high |
 | Noise | Higher | Lower |
 | Terminals | Emitter, Base, Collector | Source, Gate, Drain |
-| Speed / size | Larger, higher gain-bandwidth | Smaller, good for low power |
+| Gain-bandwidth | Higher | Lower |
+| Size / ICs | Larger | Smaller; ideal for VLSI |
+| Thermal stability | Less (thermal runaway) | Better |
+| Switching speed | Slower | Faster, low power |
 
-### Advantages / disadvantages
-- **BJT**: high gain and good high-frequency performance, but more noise and lower switching speed than FET.
-- **FET**: very high input impedance and low power/noise, but generally lower gain-bandwidth than BJT.
+### Advantages / disadvantages / applications
+- **BJT**: high gain and good high-frequency performance, but more noise, higher power use and lower thermal stability. Uses: audio amplifiers, switches, oscillators, logic gates.
+- **FET**: very high input impedance, low power/noise, tiny - but generally lower gain-bandwidth than BJT and the MOS gate is fragile against static charge. Uses: buffers, RF stages, power switches, memory, CPUs.
 
-*Source (GfG): Bipolar Junction Transistor – Types, Construction and Operation, FET Transistor – Definition, Working, Types and Applications — https://www.geeksforgeeks.org/electronics-engineering/bipolar-junction-transistor/ , https://www.geeksforgeeks.org/electrical-engineering/fet-transistor/*
+### Common exam traps & quick MCQ facts
+- BJT = Bipolar Junction Transistor; 3 terminals; 2 junctions.
+- Middle layer (base) of n-p-n is **P**, thin and lightly doped.
+- Active region: **BE forward, BC reverse**. Saturation: both forward. Cut-off: both reverse.
+- I_C = β I_B; α < 1; β = α/(1 − α).
+- Common collector = emitter follower = voltage follower; high Z in, low Z out; no phase shift.
+- CE: 180° phase shift; CB and CC: 0°.
+- FET and JFET are **voltage controlled** (not current controlled).
+- MOSFET has the highest input impedance (insulated gate).
+- Body effect: V_SB > 0 raises V_T.
+- Gain drops at high frequency due to junction/stray capacitance.
+- Wrong biasing → distortion, bad Q-point, thermal runaway.
+- Saturation = ON switch, cut-off = OFF switch.
+- Electrons flow from emitter to collector in an NPN transistor.
+
+### How to answer the previous questions
+- **Voltage follower / emitter follower / common collector**: CC configuration; purpose is impedance matching/buffering.
+- **Gain falls at high frequency**: internal and stray capacitances.
+- **JFET: current controlled?** No - voltage controlled, unipolar, high input impedance. **BJT**: bipolar, current-controlled, 3 terminals.
+- **Wrong biasing result**: distortion / wrong Q-point / transistor not in active region.
+- **P part of n-p-n**: base. **Active region biasing**: BE forward, BC reverse.
+- **MOSFET V_SB > 0**: threshold voltage rises.
+- **CB, α = 0.95, I_B = 0.2 mA, find I_E**: I_E = I_B/(1 − α) = 4 mA.
+- **I_E = 1 A, I_C = 0.95 A, find I_B**: 0.05 A.
+- **Written short questions**: BJT = Bipolar Junction Transistor; 3 terminals; in NPN current (electrons) flows emitter → collector; I_C = β I_B; max voltage gain - see the CB/CE note above (verify with your key).
+- **NMOS linear current**: use I_D = k[(V_GS − V_t)V_DS − V_DS²/2] with a stated V_DS.
+- **Describe cut-off, saturation, active + n-channel JFET**: use the region table plus the five JFET steps; draw the output characteristic (I_D versus V_DS curves for different V_GS) and a BJT output curve with the three regions labelled.
+- **Draw and explain NMOS**: structure + cut-off/triode/saturation equations above.
+
+*Source (GfG): Bipolar Junction Transistor – Types, Construction and Operation, FET Transistor – Definition, Working, Types and Applications — https://www.geeksforgeeks.org/electronics-engineering/bipolar-junction-transistor/ , https://www.geeksforgeeks.org/electrical-engineering/fet-transistor/ ; MOSFET square-law equations, α/β relations, body effect, JFET steps are standard theory (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which configuration of Bipolar Junction Transistor is known as voltage follower?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 55 (ET: N/A)]*
@@ -348,18 +698,36 @@ flowchart TD
 ## Signals & Waveforms (14, 1)
 
 ### What is a signal?
-- A **signal** is a physical quantity (like voltage or current) that **varies with time** and carries information.
-- Three main characteristics: **Amplitude** (maximum displacement from the axis), **Frequency** (cycles per second), **Time period** (duration of one cycle).
+- A **signal** is a physical quantity (like voltage or current) that **varies with time** and carries information. Example: your voice turns into a changing voltage inside a microphone.
+- Three main characteristics: **Amplitude** (maximum displacement from the axis, tells strength), **Frequency** (cycles per second, unit hertz), **Time period** (duration of one cycle).
 
 ```mermaid
 flowchart TD
-    A[Signal] --> B[Analog: continuous values]
-    A --> C[Digital: only 2 values]
-    A --> D[Periodic: repeats]
-    A --> E[Aperiodic: does not repeat]
-    A --> F[Deterministic: predictable]
-    A --> G[Random: unpredictable]
+    A["Signal"] --> B["Analog: continuous values"]
+    A --> C["Digital: only 2 values"]
+    A --> D["Periodic: repeats"]
+    A --> E["Aperiodic: does not repeat"]
+    A --> F["Deterministic: predictable"]
+    A --> G["Random: unpredictable"]
 ```
+
+### Basic wave formulas
+| Quantity | Formula |
+|---|---|
+| Frequency and period | **f = 1/T** |
+| Wavelength | **λ = v/f** (for radio waves v = c = 3 × 10⁸ m/s) |
+| Angular frequency | ω = 2πf |
+| Sine wave | v(t) = Vm sin(ωt + φ) |
+| Peak-to-peak | Vpp = 2 Vm |
+| RMS of sine | Vrms = Vm/√2 = 0.707 Vm |
+| Average (half cycle) | Vavg = 2Vm/π = 0.637 Vm |
+| Form factor | Vrms/Vavg = 1.11 (sine) |
+| Peak factor | Vm/Vrms = 1.414 (sine) |
+
+- **Wavelength** = the distance a wave travels in **one cycle**.
+- Worked example 1: peak-to-peak 20 V sine wave → Vm = 10 V, Vrms = 7.07 V, Vavg = 6.37 V.
+- Worked example 2: period T = 10 ms → f = 1/0.01 = **100 Hz**.
+- Worked example 3: station broadcasts at 630 kHz: λ = c/f = 3×10⁸/630 000 = **476 m**. (The question text says "630 Hz" - a typo for kHz; if literally 630 Hz, λ = 4.76 × 10⁵ m.)
 
 ### Main classifications
 | Basis | Types | Meaning |
@@ -370,8 +738,12 @@ flowchart TD
 | Predictability | Deterministic vs Random | fixed known pattern vs cannot be exactly predicted |
 | Symmetry | Even f(t) = f(-t) vs Odd f(t) = -f(-t) | symmetric about y-axis (e.g. cosine) vs symmetric about origin (e.g. sine) |
 
+- Continuous-time signals are analysed with **Fourier/Laplace** transforms; discrete-time with **DFT/z-transform**.
+- Digital signals are more noise-resistant; analog signals can carry more detail but degrade easily.
+
 ### Common periodic waveforms
-- **Sine wave**, **square wave**, **triangular wave**, **sawtooth wave** — these are the standard shapes seen in exam diagrams and signal generators.
+- **Sine wave**, **square wave**, **triangular wave**, **sawtooth wave** - the standard shapes in exam diagrams and signal generators.
+- Square wave = odd harmonics of a sine; sawtooth/triangle have different harmonic content. The unit-step u(t), unit impulse δ(t) and ramp are common test signals in system analysis.
 
 ### Operations performed on signals
 | Operation | What it does |
@@ -382,14 +754,71 @@ flowchart TD
 | Encoding | applies a special code for security/compactness |
 | Decoding | recovers the original signal from an encoded one |
 
-### Advantages / disadvantages
-- **Advantages**: signals allow very fast (near light-speed) communication; can convert easily between analog and digital forms.
-- **Disadvantages**: signals lose strength over distance (**attenuation**) and can pick up **noise**/interference, causing information loss.
+- **Gain in multi-stage systems**: overall gain = product of stage gains (ratios) or **sum of gains in dB**. Output power = input power × G1 × G2 × G3. Example: input 1 mW, gains 10, 5 and 0.5 → 25 mW. (The "three-stage" figure in the question is missing - apply this rule; dB add, ratios multiply.)
+- **Decibel**: dB = 10 log₁₀(P2/P1) = 20 log₁₀(V2/V1). +3 dB ≈ ×2 power; +20 dB = ×10 voltage.
+- **SNR** (signal-to-noise ratio) = signal power/noise power (SNR dB = 10 log₁₀ of the ratio). Higher SNR is better; a usable link needs a minimum SNR (the exam question is garbled - verify).
 
-### Applications
-- Telecommunication, radar and satellite systems, medical instruments (ECG), broadcasting (TV/radio).
+### Audio frequency vs radio frequency
+| | Audio Frequency (AF) | Radio Frequency (RF) |
+|---|---|---|
+| Range | about **20 Hz - 20 kHz** (human hearing) | about **3 kHz - 300 GHz** |
+| Nature | sound/baseband signals | high-frequency carriers radiated by antennas |
+| Travels far? | no, needs conversion | yes, by modulation onto RF carrier |
 
-*Source (GfG): What are the Different Types of Signals? — https://www.geeksforgeeks.org/electrical-engineering/what-are-the-different-types-of-signals/*
+- The second part of that written question (ten 10 Ω resistors in series; "transistor" is a typo for resistor): R = 10 × 10 = **100 Ω**.
+
+### Modulation (why and AM)
+- **Why modulate**: low-frequency signals need huge antennas (antenna length ≈ λ/4), would overlap with each other, and cannot travel far. Modulation shifts them onto a high-frequency **carrier**, allows many stations (frequency-division sharing) and uses short antennas.
+- **Amplitude Modulation (AM)**: the **amplitude of the carrier changes in proportion to the message signal; carrier frequency stays constant**.
+- AM wave: C_m(t) = (A_c + A_m sin ω_m t) sin ω_c t. **Modulation index μ = A_m/A_c**. μ < 1 = linear modulation; **μ > 1 = over-modulation (distortion)**.
+- AM frequencies: carrier f_c, upper sideband f_c + f_m, lower sideband f_c − f_m. **Bandwidth BW = 2 f_m**. Sideband power efficiency η = μ²/(2 + μ²) × 100% (max 33.3% at μ = 1).
+- Worked example 4: carrier 3 MHz, 30 V; message 2 kHz, 25 V → μ = 25/30 = 0.83, USB = 3002 kHz, LSB = 2998 kHz, BW = 4 kHz.
+- Types: DSB-FC (standard AM), **DSB-SC**, **SSB** (one sideband - saves bandwidth/power), **VSB** (TV video).
+- AM vs FM: AM is cheaper, simpler, longer range, noisier and poorer quality; FM changes the carrier **frequency**, has better quality and noise immunity but needs more bandwidth. **PM** changes the phase.
+- Demodulation of AM: envelope (diode) detector.
+
+### System and transmission-line facts seen in the questions
+- **LTI system**: H(s) = Laplace transform of impulse response h(t). For H(s) = 1/(s + 2): h(t) = e^(−2t) u(t) → **h(0) = 1**. Conversely, for c(t) = 0.5 e^(−0.5t): H(s) = 0.5/(s + 0.5) = **1/(2s + 1)**.
+- **Lossless transmission line**: characteristic impedance **Z₀ = √(L/C)**. L = 8.5 nH/m, C = 300 pF/m: Z₀ = √(8.5×10⁻⁹/300×10⁻¹²) = √28.33 ≈ **5.3 Ω**.
+- **Maxwell's divergence laws**: **∇·D = ρ** (electric flux lines begin and end on charges - divergence is the charge density) and **∇·B = 0** (magnetic flux density has **zero divergence**; no magnetic monopoles, flux lines are closed loops).
+- **Filters**: an RC **low-pass** filter fed with constant-amplitude signal from 0 to 40 kHz gives the **maximum load voltage at the lowest frequency (0 Hz/DC)**; the output falls above the cut-off f_c = 1/(2πRC). A filter with a single transmission band where neither cut-off is zero or infinite is a **band-pass filter**.
+- **Signal conversion between forms** (question "সিগন্যালের পারস্পরিক রূপান্তর করে"): the **transducer** converts one form of signal/energy to another (e.g. sound ⇄ electrical); ADC/DAC convert analog ⇄ digital; a modem converts digital ⇄ analog for lines (verify which option your key lists).
+
+### Advantages / disadvantages / applications
+- **Advantages**: very fast (near light-speed) communication; easy analog/digital conversion; instruments can be calibrated.
+- **Disadvantages**: signals lose strength over distance (**attenuation**), pick up **noise**/interference, can be misused/intercepted, and distort in propagation.
+- **Applications**: telecommunication, radar and satellite systems, medical (ECG, ultrasound, CT), weather monitoring, TV/radio broadcasting.
+
+### Common exam traps & quick MCQ facts
+- f = 1/T; 10 ms → 100 Hz.
+- Vpp = 2 Vm; Vrms = 0.707 Vm; average (half-cycle) 0.637 Vm.
+- Wavelength = distance travelled in one cycle = v/f.
+- AM changes the **amplitude** of the carrier; carrier frequency constant. FM changes frequency.
+- AM bandwidth = 2 f_m; μ must be ≤ 1.
+- Audio range 20 Hz-20 kHz.
+- Cosine = even signal; sine = odd signal.
+- Z₀ = √(L/C) for a lossless line.
+- ∇·B = 0 always.
+- Decibels add for cascaded stages; ratios multiply.
+- Low-pass passes low frequencies; maximum output at 0 Hz.
+- Band-pass = single band with both cut-offs finite and non-zero.
+- Digital signal = two levels; more noise-immune.
+- Attenuation = loss of strength; amplification = gain.
+
+### How to answer the previous questions
+- **Peak-to-peak 20 V sine**: Vm = 10 V, Vrms = 7.07 V. **Period 10 ms**: 100 Hz.
+- **Wavelength of radio station**: λ = c/f. **Distance covered in one cycle**: wavelength.
+- **What happens in AM**: carrier amplitude varies with the message; frequency constant.
+- **Impulse response / transfer function questions**: use the Laplace pair e^(−at)u(t) ↔ 1/(s + a).
+- **Characteristic impedance**: √(L/C) ≈ 5.3 Ω.
+- **RC low-pass, max voltage**: at the lowest frequency (0 Hz).
+- **Divergence of electric/magnetic flux density**: ∇·D = ρ, ∇·B = 0.
+- **Three-stage system output**: multiply gains (add dB).
+- **Single-band filter**: band-pass.
+- **AF vs RF; resistors in series**: use the AF/RF table; 10 × 10 Ω = 100 Ω.
+- **Minimum SNR question** is garbled - write the SNR definition and say higher is better (verify).
+
+*Source (GfG): What are the Different Types of Signals?, Amplitude Modulation — https://www.geeksforgeeks.org/electrical-engineering/what-are-the-different-types-of-signals/ , https://www.geeksforgeeks.org/physics/amplitude-modulation-definition-types-expression/ ; formulas for RMS/average, LTI, transmission line, Maxwell divergence and dB are standard theory (not from GfG).*
 
 **Previous MCQ questions:**
 - **একটি সূষম সাইন তরঙ্গের পিক-টু-পিক ভোল্টেজ ২০ ভোল্ট হলে-** *[BDCCL Assistant Manager (Transmission) 2022 compact it 70 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 34 (ET: BUET)]*
