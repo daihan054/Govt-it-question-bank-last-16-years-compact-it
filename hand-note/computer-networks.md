@@ -8157,42 +8157,95 @@ The manager asks and the agent answers from its MIB. The agent can also send a t
 ## IoT & mmWave (0, 3)
 
 ### What is IoT?
-The **Internet of Things** is a network of **physical objects embedded with sensors, software and communication technology** that exchange data automatically without human help. It extends Internet connectivity from computers to everyday devices, machines and systems.
+The **Internet of Things (IoT)** is "a network of physical objects embedded with sensors, software and communication technology" that **connect to the Internet and exchange data automatically** without human help. It extends Internet connectivity from computers and phones to everyday devices, machines and systems.
+- **Real-life picture:** a smart AC measures room temperature (sensor), sends it to the cloud, the cloud rule says "too hot", and the AC compressor starts (actuator). You never touched it.
+- **Why it exists:** cheap sensors, cheap chips and wide wireless coverage make it easy to collect real-world data and act on it automatically.
+- Core ideas: real-time data collection, monitoring, automated response, better efficiency, accuracy and convenience.
 
-### Basic components
-1. **IoT devices ("things")**: physical objects that can sense (appliances, machines, vehicles, wearables).
-2. **Sensors and actuators:** sensors collect data (temperature, humidity, motion, sound, pressure, gas, infrared, ultrasonic distance, light, images, gyroscope); actuators turn electrical signals into action (switch on/off, run motors, valves).
-3. **Embedded processing units:** microcontrollers that run the device logic.
+### Basic components of an IoT system (answer to "What are the basic components of IoT?")
+1. **IoT devices ("things")**: physical objects that sense or act (appliances, machines, vehicles, wearables).
+2. **Sensors and actuators:** sensors collect data (temperature, humidity, motion, sound, pressure, gas, infrared, ultrasonic distance, light, images, gyroscope); **actuators receive control signals and convert them into physical action** (switch on/off, run motors, open valves).
+3. **Embedded processing units:** microcontrollers or microprocessors that run the device logic.
 4. **Connectivity modules:** Wi-Fi, Bluetooth, Zigbee, LoRaWAN, cellular, LPWAN.
-5. **IoT gateways:** collect data from many devices, translate protocols and send it to the cloud/edge.
-6. **Cloud or edge platforms:** store and analyse data. **User interface:** dashboards and mobile apps.
+5. **IoT gateways:** collect data from many devices, **translate protocols** and send it securely to cloud or edge.
+6. **Cloud or edge platforms:** store and analyse the big data. Edge computing processes data near the source to reduce delay.
+7. **User interface and applications:** dashboards, mobile apps and web pages for monitoring, control and alerts.
 
-### How IoT works (four stages)
-1) Devices **sense** the environment and send the data. 2) The data is **analysed** and rules decide a response. 3) **Actuators act** (motor, switch). 4) The system learns from outside information and improves.
+### Common sensors and what they do
+
+| Sensor | Function |
+|---|---|
+| Temperature | Measures heat changes |
+| Image | Captures pictures for cameras / computer vision |
+| Gyro | Detects angular velocity and orientation |
+| Obstacle | Detects obstacles to prevent collision |
+| RF | Detects and tracks by radio frequency |
+| IR (infrared) | Detects heat signature and motion |
+| Gas (MQ-02 / MQ-05) | Senses carbon monoxide, methane, smoke |
+| LDR | Measures light intensity |
+| Ultrasonic | Measures distance by reflected sound waves |
+
+### How an IoT device works (step by step)
+1. **Data collection and transmission:** sensors read the environment and send data to a gateway or processor.
+2. **Processing and trigger generation:** the data is analysed; a **trigger** is made when a pre-set condition is true (e.g. temperature > 30 C).
+3. **Actuation:** the actuator performs the action (fan ON).
+4. **Information reception:** the device also receives information and settings from the network.
+5. **Device-to-network communication:** using MQTT, CoAP, Zigbee, HTTP, FTP and similar protocols.
+The system can also learn from outside information and improve over time.
 
 ### IoT architecture (four layers)
-- **Sensing (perception) layer:** sensors, actuators, microcontrollers, RFID tags. Collects raw data and sends it up by wired or wireless links.
-- **Network layer:** carries the data securely to processing platforms; routing, addressing. Technologies: Wi-Fi, Bluetooth, Zigbee, LoRaWAN, Ethernet, satellite, routers and switches.
-- **Data-processing layer:** cleans and formats data, finds patterns and anomalies, stores history. Components: IoT cloud platforms, data lakes/warehouses, stream processing, machine learning. Output: alerts and automation rules.
-- **Application layer:** dashboards, web/mobile apps to monitor and control devices remotely.
+- **Perception / sensing layer:** sensors, actuators, microcontrollers, RFID and NFC tags. Collects raw data and identifies objects.
+- **Network / transport layer:** carries data securely to gateways, edge nodes or cloud; routing and addressing. Technologies: Wi-Fi, Bluetooth, Zigbee, LoRaWAN, Ethernet, satellite, routers and switches.
+- **Processing / middleware layer:** cleans, filters, analyses and stores data; manages devices, scalability, authentication. Uses IoT cloud platforms, data lakes, stream processing, machine learning. Output: alerts and automation rules.
+- **Application layer:** dashboards and web/mobile apps; domain-specific solutions (smart home, health).
+Some books use a 3-layer model (perception, network, application) or 5 layers; GfG uses 4.
 
-### Protocols and technologies
-MQTT (publish/subscribe), CoAP (light web-like protocol over UDP), HTTP, TCP/UDP, IPv6 with **6LoWPAN**; RFID and NFC for identification; wireless sensor networks; cloud and big data; **edge and fog computing** (process data near the source to cut delay).
+### Enabling technologies
+- **RFID and NFC:** automatic identification and short-range data exchange.
+- **Embedded systems:** dedicated computing units that control sensors and actuators.
+- **Wireless Sensor Networks (WSN):** many wireless sensor nodes for environment and industry monitoring.
+- **Cloud computing and big data:** scalable storage and analysis.
+- **Edge and fog computing:** process near the source, less latency and bandwidth.
+
+### IoT communication protocols
+
+| Layer | Protocol | Note |
+|---|---|---|
+| Application | **MQTT** | Lightweight publish/subscribe; remote, low-power devices |
+| Application | **CoAP** | Simple web-like protocol for constrained devices; uses **UDP** |
+| Application | **HTTP** | Connects devices to web servers and cloud |
+| Transport | **TCP** | Reliable, ordered delivery |
+| Transport | **UDP** | Fast, connectionless; real-time data |
+| Network | **IPv6** | Large address space for billions of devices |
+| Network | **6LoWPAN** | IPv6 over low-power wireless networks |
 
 ### Applications
-Smart homes, smart cities (traffic, waste, lighting), healthcare (remote vital-sign monitoring), industrial IoT (predictive maintenance), agriculture (soil and irrigation), transport and logistics (vehicle tracking).
+- **Smart home:** remote control of lights, heating, appliances, security.
+- **Smart city:** traffic, waste, street lighting, environment monitoring.
+- **Healthcare / wearables:** remote vital-sign monitoring, personal care.
+- **Industrial IoT (IIoT):** factory optimisation, predictive maintenance, machine-to-machine talk.
+- **Agriculture:** soil, crop and irrigation monitoring.
+- **Transport / logistics:** vehicle tracking, fleet and cargo monitoring.
 
-### Advantages
-Automation and efficiency, real-time monitoring, resource optimisation, data-driven decisions, less downtime.
-### Disadvantages
-Large **attack surface** (weak security, botnets), privacy concerns, dependence on Internet/cloud, interoperability problems between vendors, hard to manage updates, batteries and device life cycles.
+### Advantages and disadvantages
+
+| Advantages | Disadvantages |
+|---|---|
+| Automation and efficiency | Large **attack surface**; weak security, botnets |
+| Real-time monitoring | **Privacy** risk (always-on sensors) |
+| Resource optimisation (energy, water) | Depends on Internet / cloud availability |
+| Data-driven decisions | **Interoperability** problems between vendors |
+| Cost reduction, less downtime | Hard to manage updates, patches, batteries |
 
 ### mmWave (millimetre wave) and IoT
-mmWave is radio in the **30–300 GHz** range (wavelength 1–10 mm); 5G uses parts of it (about 24–100 GHz).
-- **Pros:** huge bandwidth, multi-Gbps speed, very low delay.
-- **Cons:** short range, blocked easily by walls, rain and even leaves, so many small cells are needed.
-- **Uses for IoT:** fast data for dense sensors in factories and cities, precise **radar sensing** (motion, gestures, distance, vital signs), wireless backhaul for small cells, narrow beams with little interference (using **beamforming**).
-- **Challenges:** line-of-sight need, hardware cost and power use, securing huge numbers of devices.
+mmWave is radio spectrum of about **30-300 GHz** (wavelength 1-10 mm). 5G uses parts of it (roughly 24-100 GHz, "as of 2024" - verify exact bands).
+- **Why "millimetre":** wavelength = c / f. At 30 GHz, 3x10^8 / 30x10^9 = 0.01 m = 10 mm; at 300 GHz it is 1 mm.
+- **Pros:** huge bandwidth, speeds above 1 Gbps (tests up to about 20 Gbit/s in 5G high band), latency as low as about 1 ms, tiny antennas (hundreds of elements fit on a small base station).
+- **Cons:** short range, **cannot pass obstacles** (walls, rain, leaves), so many **small cells** are placed close together; high hardware cost and power use.
+- **5G pillars (GfG):** mmWave, small cells, **massive MIMO** (about 100 antennas instead of about 12 on a 4G tower), **beamforming** (aims the signal and switches to a stronger tower when blocked), full duplex.
+- **5G bands (GfG):** low band (best coverage, up to about 100 Mbps), mid band (faster, less coverage, good for factories), high band = mmWave (fastest, very limited coverage).
+- **Uses for IoT:** fast data for dense sensors in factories and cities; precise **radar sensing** (motion, gesture, distance, vital signs) using mmWave radar; wireless backhaul for small cells; narrow beams give little interference.
+- **Challenges:** line-of-sight need, hardware cost, securing huge numbers of devices.
 
 ```mermaid
 flowchart LR
@@ -8203,7 +8256,25 @@ flowchart LR
 ```
 A sensor sends data through a gateway to the cloud. The user sees it and can send a command back to a device.
 
-*Source (GfG): introduction-to-internet-of-things-iot-set-1, architecture-of-internet-of-things-iot — https://www.geeksforgeeks.org/computer-networks/introduction-to-internet-of-things-iot-set-1/*
+### Common exam traps & quick MCQ facts
+- IoT = physical objects + sensors + software + connectivity.
+- **Sensor** senses; **actuator** acts. Do not mix them up.
+- **Gateway** translates protocols between devices and the cloud.
+- MQTT = publish/subscribe; CoAP = UDP-based, web-like; 6LoWPAN = IPv6 for low-power devices.
+- IoT architecture in GfG = 4 layers: perception, network, processing, application.
+- mmWave range = 30-300 GHz; short range, high speed, low latency.
+- mmWave is blocked by walls and rain, so 5G needs **small cells**.
+- Edge computing = processing near the device to reduce latency.
+- Main IoT risks: security, privacy, interoperability.
+- RFID and NFC = identification technologies of the perception layer.
+
+### How to answer the previous questions
+- **"What is IoT? Briefly explain."** -> one-line definition, 3-4 components, one example (smart AC), then list applications.
+- **"How can you define IoT? What are the basic components?"** -> definition plus the 7-point component list above.
+- **"What is the use of mmWave in IoT?"** -> define mmWave (30-300 GHz); uses: high-speed links for dense sensors, radar sensing, small-cell backhaul, low latency; add short-range drawback and beamforming/small cells as the fix.
+- If asked for architecture, draw the 4-layer flowchart and give two lines per layer.
+
+*Source (GfG): introduction-to-internet-of-things-iot-set-1, architecture-of-internet-of-things-iot, 5g-technology-and-its-significance — https://www.geeksforgeeks.org/computer-networks/introduction-to-internet-of-things-iot-set-1/ , https://geeksforgeeks.org/5g-technology-and-its-significance . The wavelength calculation is standard physics (not from GfG).*
 
 **Previous Written questions:**
 - **What is the use of mmWave in IoT?** *[Bangladesh Oil Gas Mineral Corporation (PetroBangla) Assistant Manager (CSE/IT) 31.06.2024 compact it 1454 (ET: BUET)]*
@@ -8213,21 +8284,38 @@ A sensor sends data through a gateway to the cloud. The user sees it and can sen
 ## Spread Spectrum & CDMA (0, 3)
 
 ### Spread spectrum
-**Spread spectrum** is a wireless technique that **spreads a signal over a much wider bandwidth than it really needs**. It was first developed for the military.
-**Why use it:** more resistance to interference and **jamming**, better privacy and security (hard to intercept), immunity to **multipath** distortion, and it allows many users to share a band.
+**Spread spectrum** is a wireless technique that **spreads the transmitted signal over a much wider bandwidth than the original signal needs**. It was first developed for the military.
+- **Analogy:** instead of whispering one clear message on one channel (easy to hear or jam), you scatter the message across a huge band so it looks like noise to outsiders.
+- **How:** a **spread code** (pseudo-noise / pseudo-random code) enlarges the bandwidth. The **receiver must use the same code** to "despread" the signal back to the original.
+- **Principles:** the bandwidth given to each station must be much larger than needed; spreading happens **after** the source makes its signal.
+- **Conditions:** bandwidth of the spread signal >> bandwidth of the baseband signal; a pseudo-noise code does the spreading and is repeated exactly at the receiver.
 
-### FHSS – Frequency Hopping Spread Spectrum
-The transmitter **rapidly changes its carrier frequency** among many channels. A **pseudo-random code** (known to both ends) chooses the frequency for each hop; a frequency synthesiser makes the carrier.
-- Pros: synchronisation not affected by distance, higher processing gain, less affected by multipath fading, resistant to narrow-band interference. Cons: needs very wide bandwidth (GHz), complex and costly synthesisers.
-- Speed: low, **up to about 3 Mbps**. Modulation: multilevel FSK.
-- Uses: **Bluetooth**, military links, walkie-talkies, WLANs, remote controls.
+**Why use it (characteristics):**
+- Resistance to **interference and jamming**.
+- **Security / privacy** - hard to intercept.
+- Immunity to **multipath** distortion.
+- Higher channel capacity and **multiple access** (many users share a band).
 
-### DSSS – Direct Sequence Spread Spectrum
-Each data bit is **replaced by `n` bits called chips** using a spreading code (a pseudo-random sequence). The **chip rate** is higher than the data rate (about 11 times in wireless LANs). The data is multiplied by the code to make the spread signal; the receiver multiplies by the same code to recover the data.
-- Pros: best resistance to jamming, better noise performance than FHSS, low interference to others. Cons: lower processing gain than FHSS, synchronisation depends on distance, more affected by multipath fading.
-- Speed: high, **up to about 11 Mbps**. Modulation: BPSK.
-- Uses: **GPS**, **CDMA cellular**, satellite links, wireless sensor networks, 802.11b.
-- **Processing gain** = spread bandwidth ÷ original bandwidth.
+### Two main techniques: FHSS and DSSS
+
+#### FHSS - Frequency Hopping Spread Spectrum
+The transmitter **rapidly switches its carrier frequency** among many channels. A **pseudo-random code**, known to both ends, decides the frequency of each hop (the pattern is the **hopset**). A frequency synthesiser makes each carrier.
+- **Pros:** synchronisation is not affected by distance, higher processing gain than DSSS, less affected by multipath fading, resists narrow-band interference.
+- **Cons:** needs very wide bandwidth (GHz range), complex and expensive digital frequency synthesisers.
+- Speed about **up to 3 Mbps**; modulation multilevel FSK.
+- **Uses:** **Bluetooth**, military links, walkie-talkies, WLANs, remote controls.
+
+#### DSSS - Direct Sequence Spread Spectrum
+Each data bit is **replaced by `n` bits called chips** using a spreading code. The **chip rate** = n x data bit rate. Wireless LANs use **n = 11**, so 11 times the original bandwidth.
+- The data is multiplied (XOR) with the code to make the wide signal; the receiver multiplies again with the same code to recover the data.
+- **Pros:** best against jamming, better noise performance than FHSS, low interference to others.
+- **Cons:** lower processing gain than FHSS, smaller channel bandwidth than FHSS, synchronisation depends on transmitter-receiver distance, more affected by multipath fading.
+- Speed about **up to 11 Mbps**; modulation BPSK.
+- **Uses:** **GPS**, **CDMA cellular**, satellite links, wireless sensor networks, 802.11b.
+- **Processing gain** = spread bandwidth / original bandwidth (not from GfG as a formula).
+
+#### Tiny DSSS example (XOR)
+Data bit = 1, chip code (n = 4) = `1011`. Spread = data XOR code per chip: `1 XOR 1,0,1,1` -> `0100`. The receiver XORs again with `1011` -> `1111`, which means bit 1. (Illustrative example, not from GfG.)
 
 ### FHSS vs DSSS (GfG)
 
@@ -8237,21 +8325,46 @@ Each data bit is **replaced by `n` bits called chips** using a spreading code (a
 | Band | Narrow carrier that switches channels | One wide band |
 | Interference resistance | Higher (hopping makes interception hard) | Lower (wide band) |
 | Multipath fading | Less affected | More affected |
+| Synchronisation | Not affected by distance | Affected by distance |
 | Speed | Up to 3 Mbps | Up to 11 Mbps |
 | Modulation | Multilevel FSK | BPSK |
-| Bandwidth efficiency | Generally more efficient | Less efficient |
+| Processing gain | Higher | Lower |
+| Bandwidth need | Very wide (GHz) | Chip rate x data rate |
 | Used in | Bluetooth, military, WLAN | GPS, CDMA, satellite |
 
-### CDMA – Code Division Multiple Access
-In CDMA **all stations transmit at the same time over the entire frequency band**. Each user has a **unique code sequence** (like people speaking different languages in one room). The receiver uses the matching code to pick its own signal out.
-- **Compared with FDMA (GfG):** FDMA shares only bandwidth (bands per user, guard bands, low capacity, no codes). CDMA shares bandwidth and time using codewords, supports variable rates easily, has large capacity and is more flexible, but has the near-far problem.
-- **CDMA vs FDMA vs TDMA:** FDMA = frequency slices, TDMA = time slices (needs sync), CDMA = codes (no sync needed, high data rate). CDMA is dominant in modern cellular systems for its capacity.
+### Multiple access: FDMA, TDMA, CDMA
+- **FDMA (Frequency Division Multiple Access):** the band is split into frequency bands, one per station. Small unused **guard bands** separate them. Simple, low receiver processing, users transmit continuously without sync. Wastes spectrum when users are idle; adjacent-channel interference.
+- **TDMA:** each user gets a **time slot** on the same frequency; needs time synchronisation.
+- **CDMA (Code Division Multiple Access):** **all stations transmit at the same time over the entire frequency band**. Each user has a **unique code sequence**. The receiver uses the matching code to pick its own signal.
+- **Analogy (GfG):** FDMA = each person gets their own radio station; CDMA = everyone on the same station but in different languages.
 
-### Limitations of CDMA
+| Feature | FDMA | CDMA |
+|---|---|---|
+| Bandwidth sharing | Divided among stations | Shared by all stations |
+| Codeword | Not required | Necessary |
+| Guard | Guard bands only | Guard bands and guard time |
+| Variable rate | Difficult | Easy |
+| Near-far problem | Absent | Present |
+| Capacity | Low | Large |
+| Flexibility | Less | More |
+| Cost | Generally costly | Installation costly; low operating cost |
+
+CDMA advantages: higher capacity, better security (spread spectrum), **soft handoff** between cells.
+
+### How CDMA separates users (worked example, not from GfG)
+Use orthogonal chip codes: A = `[+1 +1 +1 +1]`, B = `[+1 -1 +1 -1]`.
+1. A sends bit 1 (+1) and B sends bit 0 (-1) at the same time.
+2. Signals add on the air: A = [1 1 1 1], B = [-1 1 -1 1]; sum = **[0 2 0 2]**.
+3. Receiver A takes the inner product with A's code: 0+2+0+2 = 4; 4/4 = +1 -> bit **1**.
+4. Receiver B: 0 - 2 + 0 - 2 = -4; -4/4 = -1 -> bit **0**.
+Because codes are orthogonal (inner product 0), the other user's signal cancels out.
+
+### Limitations of CDMA (exam favourite)
 - **Near-far problem:** a nearby user's strong signal drowns a far user's, so careful **power control** is needed.
-- **Complex** hardware and infrastructure.
+- **Complex** hardware and infrastructure, higher installation cost.
 - Needs **precise synchronisation**, hard in mobile environments.
-- Soft capacity: more users mean poorer quality for all; wide bandwidth needed.
+- **Soft capacity:** more users means poorer quality for everyone.
+- Needs wide bandwidth.
 
 ```mermaid
 flowchart LR
@@ -8262,7 +8375,24 @@ flowchart LR
 ```
 The code spreads the signal wide. Only a receiver with the same code can squeeze it back into the original data.
 
-*Source (GfG): what-is-spread-spectrum, fhss-vs-dsss, difference-between-fdma-and-cdma — https://www.geeksforgeeks.org/computer-networks/what-is-spread-spectrum/*
+### Common exam traps & quick MCQ facts
+- Spread spectrum: signal bandwidth >> needed bandwidth.
+- FHSS = hopping carrier (Bluetooth); DSSS = chip code (GPS, CDMA, 802.11b).
+- FHSS up to ~3 Mbps; DSSS up to ~11 Mbps.
+- DSSS chip rate = n x bit rate; WLAN n = 11.
+- FHSS has higher processing gain; DSSS has better noise performance.
+- CDMA uses codes, FDMA uses frequency slices, TDMA uses time slices.
+- CDMA's main problem = **near-far problem**.
+- CDMA needs no guard bands between users in frequency but needs power control and code sync.
+- Receiver must use the **same code** to despread.
+- Spread spectrum came from the military.
+
+### How to answer the previous questions
+- **"What are the limitations of CDMA?"** -> near-far problem, complex hardware, precise synchronisation, soft capacity, wide bandwidth.
+- **"Differences between FHSS and DSSS"** -> comparison table: hopping vs chips, speed 3 vs 11 Mbps, FSK vs BPSK, processing gain, multipath, uses.
+- **"What is CDMA? Briefly explain."** -> all users transmit together over the full band with unique codes; receiver picks its signal with the matching code; add the FDMA analogy, advantages (capacity, security, soft handoff) and one limitation.
+
+*Source (GfG): what-is-spread-spectrum, fhss-vs-dsss, difference-between-fdma-and-cdma — https://www.geeksforgeeks.org/computer-networks/what-is-spread-spectrum/ , https://www.geeksforgeeks.org/computer-networks/difference-between-fdma-and-cdma/ . The XOR and orthogonal-code worked examples are illustrative (not from GfG).*
 
 **Previous Written questions:**
 - **What are the limitaions of CDMA?** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 675 (ET: N/A)]*
@@ -8272,41 +8402,90 @@ The code spreads the signal wide. Only a receiver with the same code can squeeze
 ## Line Coding & Digital Encoding (1, 2)
 
 ### What is line coding?
-**Line coding is converting digital data into a digital signal** (voltage levels) so it can travel on a wire and the receiver can get the original bits back.
+**Line coding = converting digital data (bits) into a digital signal (voltage levels)** so it can travel on a wire and the receiver can get the original bits back. It is also called **digital-to-digital conversion** and is a **baseband** technique. Example: a computer sending data to a printer. It prevents pulse overlap and signal distortion.
 
-**Good line code goals:** no DC component, **self-synchronisation** (receiver can find the clock), low bandwidth, error detection, noise resistance. Poor codes suffer from **DC component** and **loss of synchronisation** in long runs of identical bits.
+**Goals of a good line code:**
+- No **DC component** (average voltage should be zero; some media cannot carry DC).
+- **Self-synchronisation:** the receiver can recover the clock from the signal itself.
+- **Low bandwidth** use.
+- Some **error detection** ability and **noise** resistance.
+Poor codes suffer from **DC component** and **loss of synchronisation** when many identical bits come in a row (the receiver cannot tell where one bit ends).
 
 ### Three categories
-**1. Unipolar** – one voltage level. Bit 1 = positive voltage, bit 0 = zero (idle). Problems: DC component and sync loss when the signal stays constant.
 
-**2. Polar** – two voltage levels (positive and negative); less DC problem.
-- **NRZ-L (Non-Return to Zero – Level):** the **level** gives the bit (e.g. high = 1, low = 0).
-- **NRZ-I (Inverted):** a **transition at the start** of the bit = 1; no transition = 0.
-- **RZ (Return to Zero):** three levels; the signal **returns to zero in the middle** of every bit.
-- **Manchester:** a **mid-bit transition** in every bit. **Low-to-high = 1, high-to-low = 0.** Gives good synchronisation. Used in **IEEE 802.3 Ethernet**. Also used in RFID and NFC. Needs twice the bandwidth of NRZ.
-- **Differential Manchester:** always a mid-bit transition; the bit is decided by the **start of the bit: a transition = 0, no transition = 1**. Used in **IEEE 802.5 Token Ring**; robust against polarity reversal, needs more bandwidth.
+```
+Line coding
+ |- Unipolar  : Unipolar NRZ
+ |- Polar     : NRZ-L, NRZ-I, RZ, Manchester, Differential Manchester
+ |- Bipolar   : AMI, Pseudoternary
+```
 
-**3. Bipolar** – three levels (positive, negative, zero).
-- **AMI (Alternate Mark Inversion):** 0 = zero volts; **1s alternate between positive and negative** voltage, which stops DC build-up.
+**1. Unipolar** - one voltage polarity. Bit 1 = positive voltage, bit 0 = zero (idle). Also called **on-off signalling** or unipolar NRZ.
+- Problems: **DC component** (average is not zero) and **synchronisation** loss in long constant runs.
+
+**2. Polar** - two voltage levels (positive and negative); much less DC problem.
+- **NRZ-L (Non-Return to Zero, Level):** the **level** gives the bit (e.g. high = 1, low = 0). Voltage changes only when a different bit comes.
+- **NRZ-I (Non-Return to Zero, Inverted):** a **transition at the start of the bit = 1**; no transition = 0. Gives some synchronisation on every 1.
+- **RZ (Return to Zero):** three levels (positive, negative, zero). The signal **returns to zero in the middle** of every bit. Problem: two signal changes per bit, so **more bandwidth**.
+- **Manchester:** a **mid-bit transition in every bit**. **Low-to-high = 1, high-to-low = 0** (IEEE 802.3 convention; Thomas convention is the opposite). Self-clocking. Used in **IEEE 802.3 Ethernet (10 Mbps)**, RFID, NFC, IR protocols. Needs **twice the bandwidth** of NRZ.
+- **Differential Manchester:** always a mid-bit transition (used for clock); the bit is decided by the **start of the bit: a transition = 0, no transition = 1**. Also called biphase mark code. Used in **IEEE 802.5 Token Ring**. Robust against polarity reversal, but more complex.
+
+**3. Bipolar** - three levels (+, -, 0).
+- **AMI (Alternate Mark Inversion):** 0 = zero volts; **1s alternate between + and -**, so DC never builds up. **Pseudoternary** is the reverse (1 = zero, 0 alternates).
+
+### Comparison table (GfG)
+
+| Technique | Levels | Advantages | Disadvantages |
+|---|---|---|---|
+| Unipolar | 2 (0, +) | Easy to implement | DC component, sync loss |
+| Polar NRZ | 2 (+, -) | Less DC, some sync | Long runs of 0s or 1s lose sync |
+| RZ | 3 | Sync | More bandwidth |
+| Manchester | 2 | Self-clocking, sync | Needs 2x bandwidth |
+| Differential Manchester | 2 | Self-clocking, polarity-proof | Complex encode/decode |
+| Bipolar AMI | 3 | No DC, some sync | Complex; long 0 runs lose sync |
 
 ### Manchester vs Differential Manchester (GfG)
 
 | Point | Manchester | Differential Manchester |
 |---|---|---|
-| Bit rule | Low→high = 1; high→low = 0 | No transition at start = 1; transition at start = 0 |
-| Synchronisation | Excellent | Slightly less effective |
-| Bandwidth | One mid-bit transition (maybe one at the end) | At least one transition per bit; more bandwidth |
+| Bit rule | Low to high = 1; high to low = 0 | No transition at start = 1; transition at start = 0 |
+| Synchronisation | Better | Less effective |
+| Signal rate | One transition per bit (maybe one more at the end) | At least one, possibly two per bit |
+| Bandwidth | Needs more than NRZ | 2x NRZ; more |
 | Standard | IEEE 802.3 (Ethernet) | IEEE 802.5 (Token Ring) |
+| Implementation | Simpler | More complex |
 
-### Example
-The bit string `01001110` in **NRZ-L** (1 = high, 0 = low): low, high, low, low, high, high, high, low. In **Manchester**, each bit has a mid-bit change, so 0 = high→low and 1 = low→high.
+### Worked example 1: bit string `01001110`
+Convention: NRZ-L 1 = high (H), 0 = low (L). Manchester IEEE: 1 = L then H, 0 = H then L. Unipolar RZ: 1 = high for first half then zero, 0 = zero all bit.
+
+| Bit | 0 | 1 | 0 | 0 | 1 | 1 | 1 | 0 |
+|---|---|---|---|---|---|---|---|---|
+| NRZ-L | L | H | L | L | H | H | H | L |
+| Manchester (halves) | HL | LH | HL | HL | LH | LH | LH | HL |
+| Unipolar RZ (halves) | 00 | H0 | 00 | 00 | H0 | H0 | H0 | 00 |
+| NRZ-I (start low) | L | H | H | H | L | H | L | L |
+| AMI | 0 | + | 0 | 0 | - | + | - | 0 |
+
+Rule check: NRZ-I flips on every 1 (bit 2, 5, 6, 7). AMI 1s alternate +, -, +, -.
+
+### Worked example 2: bit string `11011000100`
+- **NRZ-L:** H H L H H L L L H L L.
+- **Manchester (IEEE):** LH LH HL LH LH HL HL HL LH HL HL.
+- **Unipolar RZ:** H0 H0 00 H0 H0 00 00 00 H0 00 00.
+Draw each as a step waveform: for Manchester every bit cell has a change in the middle.
+
+### Worked example 3: Differential Manchester of `01001110`
+Assume the line was low before the first bit. Always a mid-bit change; start-of-bit change for 0, none for 1.
+Result: HL LH LH LH HL LH HL HL (steps: bit 0 changes at start so goes up then down mid-bit, bit 1 has no start change, and so on).
 
 ### Trade-offs
-NRZ is simple but a long run of the same bit loses sync. Manchester is easy to sync but uses twice the bandwidth. AMI avoids DC but a run of zeros can lose sync (fixed by scrambling B8ZS/HDB3, not in GfG).
-**Block coding** (4B/5B, 8B/10B) is a helper step that adds extra bits so there are enough transitions.
+- NRZ is simple but a long run of the same bit loses sync.
+- Manchester syncs easily but uses **twice** the bandwidth (baud rate = 2 x bit rate).
+- AMI avoids DC but a long run of zeros can lose sync; fixed by scrambling (**B8ZS, HDB3** - not from GfG).
+- **Block coding** (4B/5B, 8B/10B) adds extra bits so enough transitions exist (not from GfG).
 
 ### Line coding vs modulation
-Line coding: digital data → digital signal (baseband). Modulation: data → analog carrier wave.
+Line coding: digital data -> **digital signal** (baseband). Modulation (ASK, FSK, PSK): data -> **analog** carrier wave. Both are "digital data" conversions, differing in the output signal.
 
 ```mermaid
 flowchart LR
@@ -8317,7 +8496,24 @@ flowchart LR
 ```
 The encoder maps bits to voltage levels. The decoder at the other end maps the voltages back to bits.
 
-*Source (GfG): digital-to-digital-conversion-in-computer-network, difference-between-manchester-and-differential-manchester-encoding — https://www.geeksforgeeks.org/computer-networks/digital-to-digital-conversion-in-computer-network/*
+### Common exam traps & quick MCQ facts
+- Line coding = **digital data to digital signal**.
+- Manchester: low-to-high = 1 (IEEE 802.3); Ethernet uses Manchester.
+- Differential Manchester: **transition = 0**, no transition = 1; Token Ring (802.5).
+- NRZ-I: transition = 1. NRZ-L: level decides.
+- RZ returns to zero in mid-bit; uses 3 levels.
+- Bipolar AMI: alternate 1s +/-; 0 = zero volt.
+- Unipolar suffers DC component.
+- Manchester bandwidth is 2x NRZ.
+- Both Manchester types are **self-synchronising**.
+- To identify a coding from a waveform: mid-bit transition in every bit = Manchester family; three levels with zero = RZ or bipolar.
+
+### How to answer the previous questions
+- **"What is line coding? Different techniques?"** -> definition, goals, three categories with sub-types (the tree above), comparison table.
+- **"Show the signal for 01001110 using NRZ-L, Manchester, Unipolar RZ" (and 11011000100)** -> use the worked tables; draw step waveforms with a clock grid, state the convention you use.
+- **MCQ "name of this line coding technique (waveform given)"** -> look for: constant level per bit = NRZ-L; transition only on 1 = NRZ-I; mid-bit transition every bit = Manchester; three levels alternating = AMI.
+
+*Source (GfG): digital-to-digital-conversion-in-computer-network, difference-between-manchester-and-differential-manchester-encoding — https://www.geeksforgeeks.org/computer-networks/digital-to-digital-conversion-in-computer-network/ , https://www.geeksforgeeks.org/computer-networks/difference-between-manchester-and-differential-manchester-encoding/ . The worked waveforms, B8ZS/HDB3 and block coding notes are standard knowledge (not from GfG).*
 
 **Previous MCQ questions:**
 - **A line coding scheme of digital to digital conversion in given below. What is the name of this line coding technique?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 151 (ET: DU)]*
@@ -8329,48 +8525,99 @@ The encoder maps bits to voltage levels. The decoder at the other end maps the v
 ## VLAN (1, 2)
 
 ### What is a VLAN?
-A **VLAN (Virtual LAN)** splits one physical switch (or network) into several **separate logical networks**. It is defined by **IEEE 802.1Q** and works at **Layer 2**. Devices in different VLANs cannot talk directly even when plugged into the same switch. Grouping is done in software, without changing cables.
+A **VLAN (Virtual LAN)** is "a logical grouping of devices within a network that allows them to communicate as if they are on the same local network, even if they are physically connected to different switches". It splits one physical switch (or network) into several **separate logical networks**. It is defined by **IEEE 802.1Q** and works at **Layer 2**. Devices in different VLANs cannot talk directly even when plugged into the same switch. Grouping is done in software, without changing cables.
+- **Analogy:** one office building (physical switch) with locked floors (VLANs). People on the HR floor cannot walk into Finance without going through reception (the router).
+- A **VLAN = one broadcast domain**. A broadcast sent in VLAN 10 never reaches VLAN 20.
 
-### Why use VLANs?
-- **Security:** isolate departments (HR, Finance, IT).
-- **Less broadcast traffic:** each VLAN is its **own broadcast domain**.
-- **Easy management:** move a user by changing a setting, not cables.
-- **Lower cost:** one switch serves many groups.
-- Flexibility: users of one VLAN can sit in different places.
+### Why use VLANs? (GfG benefits)
+- **Security:** isolate departments (HR, Finance, IT), sensitive traffic stays separate.
+- **Performance:** less broadcast and multicast traffic because each VLAN is its own broadcast domain.
+- **Management:** move a user by changing a setting, not cables; logical grouping.
+- **Flexibility:** users of one VLAN can sit in different rooms or buildings.
+- **Cost:** one switch serves many groups, fewer routers and switches.
+- **Scalability:** a big network becomes smaller segments.
 
-### Types of VLAN (GfG)
-- **Default VLAN:** all ports start in it (VLAN 1 on most switches). It cannot be renamed or deleted.
+### Types of VLAN
+- **Default VLAN:** all ports start in it (**VLAN 1** on most switches). Cannot be renamed or deleted.
 - **Data VLAN:** carries only user-generated traffic.
-- **Voice VLAN:** high priority for VoIP, for good quality and low latency.
-- **Management VLAN:** for switch administration (monitoring, logging).
-- **Native VLAN:** used on **802.1Q trunk** ports; untagged frames arriving on the trunk go here.
+- **Voice VLAN:** high priority for VoIP, for good call quality and low latency.
+- **Management VLAN:** for switch administration (SSH, SNMP, logging).
+- **Native VLAN:** used on **802.1Q trunk** ports; untagged frames arriving on the trunk belong to it.
 - **Port-based (static) VLAN:** the admin assigns each **port** to a VLAN by hand.
-- **Dynamic VLAN:** the VLAN is chosen automatically from the device's **MAC address** or user login (VMPS/RADIUS).
+- **Dynamic VLAN:** the VLAN is chosen automatically from the device's **MAC address**, user login or policy (VMPS / RADIUS).
 - **Tagged VLAN:** many VLANs share one port by tagging frames with a VLAN ID.
-- **Protocol-based VLAN:** the VLAN is chosen from Layer-3 protocol information (rare).
+- **Protocol-based VLAN:** the VLAN is chosen from Layer-3 protocol type (rare).
 
-### Ports and trunking
-- **Access port:** belongs to **one** VLAN (used for a PC).
-- **Trunk port:** carries traffic of **many** VLANs between switches, using **IEEE 802.1Q tagging**.
-- **802.1Q:** inserts a **4-byte tag** into the frame and recomputes the FCS; supports up to **4,096 VLANs** (IDs 1–4094). Cisco's older tagging was **ISL**. **VTP** (VLAN Trunking Protocol, Cisco) shares the VLAN list between switches.
+### Static vs dynamic VLAN (written-question favourite)
+
+| Point | Static (port-based) VLAN | Dynamic VLAN |
+|---|---|---|
+| Membership based on | **Switch port** | **MAC address**, user ID / authentication, protocol |
+| Configuration | Manual by admin on each port | Automatic by policy server (VMPS / RADIUS) |
+| User moves to another port | Admin must reassign the port | VLAN follows the user automatically |
+| Flexibility | Low | High |
+| Admin work | More for big, changing networks | Less once set up |
+| Standard support | Well supported | Vendor-specific, weaker standard |
+| Persistence | Part of switch configuration (stays after reboot) | Assigned when the device connects |
+| Cost / complexity | Simple, cheap | Needs extra server and database |
+
+### VLAN ID ranges (Cisco, GfG)
+
+| Range | Purpose |
+|---|---|
+| 0, 4095 | Reserved for 802.1Q; cannot be configured |
+| 1 | Default VLAN (carries STP, CDP, VTP traffic) |
+| 2-1001 | Normal range; fully configurable |
+| 1002-1005 | Legacy FDDI / Token Ring; cannot be removed |
+| 1006-4094 | Extended range for large networks |
+
+### Ports, links and trunking
+- **Access link / port:** belongs to **one** VLAN; connects untagged end devices such as PCs.
+- **Trunk link / port:** carries traffic of **many** VLANs between switches using **IEEE 802.1Q tagging**.
+- **Hybrid link:** carries both tagged and untagged frames (vendor-specific).
+- **802.1Q tag:** a **4-byte** field inserted in the Ethernet frame (the FCS is recomputed); 12-bit VLAN ID gives 4096 values, usable IDs **1-4094**. Cisco's older tagging was **ISL**.
+- **VTP** (VLAN Trunking Protocol, Cisco) shares the VLAN list between switches.
+
+### Basic configuration (Cisco style, GfG)
+```
+Switch(config)# vlan 2
+Switch(config-vlan)# name Accounts
+Switch(config)# interface fa0/0
+Switch(config-if)# switchport mode access
+Switch(config-if)# switchport access vlan 2
+```
+- Lines 1-2: create VLAN 2 and name it. Lines 3-5: put port fa0/0 into VLAN 2 as an access port.
 
 ### Inter-VLAN routing
-VLANs cannot reach each other without Layer-3 help: a **router ("router-on-a-stick")** or a **Layer-3 switch**.
+Different VLANs cannot reach each other without Layer-3 help: a **router ("router-on-a-stick")** with one trunk link and sub-interfaces, or a **Layer-3 switch**. Same VLAN = direct switching; different VLAN = routing.
 
-### VLAN vs subnet (GfG)
+### VLAN vs subnet (subnetting vs VLAN)
 
 | Point | VLAN | Subnet |
 |---|---|---|
 | Layer | 2 (Data Link) | 3 (Network) |
 | Works with | MAC addresses / switch ports | IP addresses |
 | Configured | On the switch, by port | By IP address and mask |
-| Broadcast domain | Each VLAN has its own | Subnetting shrinks the domain |
+| Broadcast domain | Each VLAN has its own | Subnetting also shrinks the domain |
 | Location | Can span physical areas | Set by IP assignment |
+| Hardware | Managed switch | Router or L3 device |
 | Between them | Needs router / L3 switch | Needs a router |
-Usually one VLAN maps to one subnet (e.g. VLAN 10 ↔ `192.168.10.0/24`).
+Usually **one VLAN maps to one subnet** (VLAN 10 <-> `192.168.10.0/24`). In practice both are used together.
+
+**Scenario answer (isolate departments for security and less broadcast):** best choice = **VLANs plus one subnet per VLAN**. VLANs give Layer-2 isolation and flexible membership (move a user without rewiring); subnetting alone needs separate physical wiring or router ports and cannot group scattered users. Use ACLs on the router / L3 switch to control inter-VLAN traffic.
+
+### Real-time applications
+VoIP with QoS (voice VLAN), video conferencing, cloud / data-centre tenant isolation, IoT segmentation, gaming traffic priority, secure remote access.
+
+### Disadvantages
+- Planning and configuration are more complex.
+- 4094-ID limit in very large networks.
+- **VLAN hopping** attacks if misconfigured (defence: disable unused ports, do not use VLAN 1 as native, set ports to access mode).
+- Legacy devices may not understand tags.
+- Troubleshooting is harder because traffic is isolated.
 
 ### To create VLANs you need
-A **managed switch** (an unmanaged switch cannot do VLANs).
+A **managed switch** (an unmanaged switch cannot do VLANs). Hubs and simple switches cannot.
 
 ```mermaid
 flowchart TD
@@ -8381,7 +8628,24 @@ flowchart TD
 ```
 One switch, three separate logical networks. Only the router can pass traffic between them.
 
-*Source (GfG): types-of-virtual-lan-vlan, difference-between-vlan-and-subnet (the main virtual-lan-vlan page could not be fetched; also inter-switch-link-isl-ieee-802-1q seen in search) — https://www.geeksforgeeks.org/computer-networks/types-of-virtual-lan-vlan/*
+### Common exam traps & quick MCQ facts
+- VLAN = logical segmentation at **Layer 2**; standard **IEEE 802.1Q**.
+- Each VLAN = a separate **broadcast domain**.
+- 802.1Q tag = **4 bytes**; usable VLAN IDs 1-4094.
+- Default VLAN = **VLAN 1**; cannot be deleted.
+- Access port = one VLAN; trunk port = many VLANs.
+- Component needed to create VLANs = **managed (Layer-2/3) switch**.
+- Inter-VLAN communication needs a **router or Layer-3 switch**.
+- Static = port-based; dynamic = MAC / user-based.
+- Cisco's older trunk tagging = ISL; VTP = shares VLAN info.
+- VLAN hopping is the main VLAN attack.
+
+### How to answer the previous questions
+- **MCQ "Which component creates VLANs?"** -> a managed switch (Layer 2 / Layer 3 switch).
+- **"What is VLAN? Difference between static and dynamic VLAN"** -> definition + benefits, then the static vs dynamic table.
+- **"Compare subnetting and VLANs for isolating departments"** -> use the VLAN vs subnet table and the scenario answer above (use both; VLAN for isolation, one subnet per VLAN, router/ACL between).
+
+*Source (GfG): types-of-virtual-lan-vlan, difference-between-vlan-and-subnet, virtual-lan-vlan — https://www.geeksforgeeks.org/computer-networks/types-of-virtual-lan-vlan/ , https://www.geeksforgeeks.org/computer-networks/virtual-lan-vlan/ . The static-vs-dynamic table partly follows a general web search result (not GfG).*
 
 **Previous MCQ questions:**
 - **Which of the following network components would be used to create VLANs?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*
@@ -8393,43 +8657,81 @@ One switch, three separate logical networks. Only the router can pass traffic be
 ## Firewall & Network Security (1, 1)
 
 ### What is a firewall?
-A **firewall** is a network security system, available as **hardware or software**, that **monitors and controls incoming and outgoing traffic based on predefined rules**. It acts as a digital gatekeeper between a trusted network (your LAN) and an untrusted one (the Internet).
-For every packet it can: **Accept** (allow), **Reject** (block and send an error back) or **Drop** (block silently).
+A **firewall** is a network security system, available as **hardware or software**, that **monitors and controls incoming and outgoing traffic based on predefined rules**. It is a digital gatekeeper between a trusted network (your LAN) and an untrusted one (the Internet).
+- **Analogy:** the security guard at a building gate who checks every visitor against a list. Names on the list pass; unknown or banned people are stopped.
+- For every packet it can do one of three actions:
+  - **Accept** - allow the traffic.
+  - **Reject** - block and **send an error** back to the sender.
+  - **Drop** - block **silently**, no reply.
 
-### How it works
-Every packet is compared with the security rules (an **ACL – Access Control List**). Matching traffic passes; suspicious or blacklisted traffic is blocked. Blocked or unusual traffic is **logged** and serious threats can raise alerts.
-**Default policy:** since you cannot write a rule for everything, the firewall needs a default action for unmatched traffic. Best practice: **drop or reject by default, allow only what is needed.**
-Rule example: `allow tcp any → 192.168.1.10 port 443`, then `deny all`.
+### Why do we need a firewall? (importance)
+1. **Prevent unauthorised access** - only trusted users and verified traffic pass.
+2. **Block malicious traffic** - viruses, phishing, denial-of-service attacks.
+3. **Protect sensitive information** - personal and company data.
+4. **Control network use** - enforce policies (workplace limits, parental control).
+5. **Mitigate insider risk** - spot suspicious applications and data leaving the network.
+
+### How a firewall works (step by step)
+1. Every packet entering or leaving the network must pass through the firewall.
+2. Each packet is compared with the security rules, the **ACL (Access Control List)**, from top to bottom.
+3. Safe packets are allowed; suspicious or blacklisted packets are blocked.
+4. Blocked or unusual traffic is **logged**; serious threats raise real-time alerts.
+5. A **default policy** (accept, reject or drop) handles traffic that matches no rule. **Best practice: default = drop or reject, allow only what is needed.**
+
+**Example rule set (read top to bottom, first match wins):**
+
+| # | Action | Protocol | Source | Destination | Port |
+|---|---|---|---|---|---|
+| 1 | Allow | TCP | any | 192.168.1.10 (web server) | 443 |
+| 2 | Allow | TCP | 10.0.0.0/24 (admin LAN) | 192.168.1.10 | 22 |
+| 3 | Deny | any | any | any | any |
+A web request to port 443 matches rule 1 and passes. A Telnet attempt (port 23) matches only rule 3 and is dropped.
 
 ### Types by filtering method (GfG)
 
-| Type | How it works | Layer | Pros | Cons |
+| Type | How it works | OSI layer | Pros | Cons |
 |---|---|---|---|---|
-| **Packet-filtering** | Checks IP, port and protocol of each packet alone | Network (3) | Very fast, light | Does not inspect data inside, limited threat detection |
-| **Stateful inspection** | Tracks active connections in a **state table** and decides with context | Transport (3–4) | More secure, remembers past traffic | Uses more resources, cannot see application threats |
-| **Proxy (application-level)** | Acts as a **middleman** between user and server; inspects application data; hides the internal network | Application (7) | Deepest filtering, hides internal details | Slower, complex |
-| **Circuit-level gateway** | Validates session set-up (e.g. TCP handshake) without inspecting data | Session (5) | Low overhead | Does not see threats inside packets |
-| **Next-generation firewall (NGFW)** | Combines several methods: intrusion prevention, malware detection, can inspect encrypted traffic | Layers 3–7 | Very strong | Can slow the network, costly |
-| **Web application firewall (WAF)** | Protects web apps from application-layer attacks | 7 | Stops web attacks | Web only |
-
-**A stateless packet filter** checks each packet alone (fast); **a stateful firewall** (Layers 3 and 4) remembers connection details and spots forged packets.
+| **Packet-filtering** | Checks source/destination IP, port and protocol of each packet alone (stateless) | Network (3) | Very fast, light | Cannot inspect data inside; limited threat detection |
+| **Stateful inspection** | Tracks active connections in a **state table**; decides with context | Transport (3-4) | More secure; remembers past traffic; spots forged packets | More resources; cannot see application threats |
+| **Proxy (application-level)** | Acts as a **middleman**; inspects application data; hides the internal network | Application (7) | Deepest filtering | Slower, complex |
+| **Circuit-level gateway** | Validates session set-up (e.g. TCP handshake) without inspecting data | Session (5) | Low overhead | Cannot see threats inside packets |
+| **Next-generation firewall (NGFW)** | Combines methods: intrusion prevention, malware detection, can inspect encrypted traffic | 3-7 | Very strong | Costly; may slow the network |
+| **Web application firewall (WAF)** | Protects web apps from application-layer attacks (e.g. SQL injection, XSS) | 7 | Stops web attacks | Web traffic only |
 
 ### Types by placement and form
-- **Network (perimeter) firewall:** protects the whole network at its boundary. **Host-based firewall:** installed on one computer or server. **Internal / distributed firewalls** protect segments or many locations.
-- **Hardware firewall:** a box at the network entry point. **Software firewall:** a program on one machine.
+- **By systems protected:** **network firewall** (guards a whole network at its boundary) and **host-based firewall** (installed on one computer or server).
+- **By location:** **perimeter**, **internal** (protects segments inside) and **distributed** firewalls.
+- **By form factor:** **hardware firewall** (a box at the network entry) and **software firewall** (a program on one machine).
 
-### Benefits
-Blocks unauthorised access, stops viruses and phishing before they arrive, protects sensitive data, enforces policies (workplace or parental controls), helps spot suspicious internal activity.
-### Limits
-Bad rules can block legitimate work; needs regular updates; cannot stop everything, especially threats hidden in encrypted traffic or application flaws. Complex rule sets are hard to manage.
+### Stateless vs stateful (exam favourite)
 
-### Firewall vs gateway
-Firewall filters traffic for **security**. A gateway connects **different networks/protocols** and translates. One device can do both, but the jobs differ.
+| Point | Stateless packet filter | Stateful firewall |
+|---|---|---|
+| Looks at | Each packet alone | Packet + connection state |
+| Memory | None | State table (source, destination, ports, TCP state) |
+| Speed | Faster | Slightly slower |
+| Security | Weaker (can be fooled by forged replies) | Better |
+| Return traffic | Needs explicit rule | Allowed automatically for established connections |
+
+### Benefits and limits
+- **Benefits:** blocks unauthorised access, stops threats early, protects data, enforces policy, helps spot internal problems.
+- **Limits:** bad rules can block legitimate work; needs regular updates; cannot stop everything (threats hidden in encrypted traffic, application flaws, a user who is tricked); complex rule sets are hard to manage; cannot protect against a threat that does not cross it (e.g. infected USB).
+
+### Firewall vs gateway (written-question favourite)
+
+| Point | Firewall | Gateway |
+|---|---|---|
+| Main job | **Security**: filter allowed/blocked traffic | **Connectivity**: join two different networks or protocols and translate |
+| Works on | Rules (ACL), state, application data | Protocol conversion, routing between networks |
+| Form | Hardware or software | Hardware or software (router often acts as one) |
+| Example | Blocks port 23 from the Internet | Connects a LAN to the Internet or an SMTP gateway to another mail system |
+| Decision | Allow / reject / drop | Convert and forward |
+One device (a router with firewall features) may do both, but the jobs differ.
 
 ### DMZ and threats by OSI layer
-- **DMZ (demilitarised zone):** a middle network where public servers (web, mail) sit, so if they are hacked the inner LAN stays safe.
-- Threat examples by layer: Application – SQL injection, phishing; Presentation – SSL stripping; Session – hijacking; Transport – SYN flood, port scan; Network – IP spoofing, ping flood; Data Link – MAC flooding, ARP spoofing; Physical – cable tapping, jamming.
-- **SSL/TLS:** encrypts connections and is the base of HTTPS. A packet-filtering firewall works at OSI layer 3/4.
+- **DMZ (demilitarised zone):** a middle network where public servers (web, mail, DNS) sit. If they are hacked, the inner LAN stays safe. A common set-up uses two firewalls or one with three interfaces.
+- **Threat examples by layer (defensive view):** Application - SQL injection, phishing; Presentation - SSL stripping; Session - session hijacking; Transport - SYN flood, port scan; Network - IP spoofing, ping flood; Data Link - MAC flooding, ARP spoofing; Physical - cable tapping, jamming.
+- **SSL/TLS:** encrypts a connection and is the base of HTTPS.
 
 ```mermaid
 flowchart LR
@@ -8439,7 +8741,24 @@ flowchart LR
 ```
 Every packet from the Internet meets the firewall rules first. Public servers sit in the DMZ and the private LAN is kept behind.
 
-*Source (GfG): introduction-of-firewall-in-computer-network, types-of-network-firewall — https://www.geeksforgeeks.org/computer-networks/introduction-of-firewall-in-computer-network/*
+### Common exam traps & quick MCQ facts
+- A **basic packet-filtering firewall works at the Network layer (Layer 3)** of OSI; it also looks at ports, so some books say Layer 3/4. In GfG's table: packet filtering = network layer.
+- Stateful inspection = Layers 3-4 (transport); proxy = Layer 7; circuit-level = session layer (5).
+- Three actions: **Accept, Reject, Drop**. Reject sends an error; Drop is silent.
+- Best default policy = **deny/drop all**, then allow needed traffic.
+- ACL rules are checked **in order**; first match wins.
+- Proxy firewall hides internal IP addresses.
+- NGFW = firewall + IPS + deep inspection + malware filtering.
+- WAF protects web applications (HTTP).
+- Host-based firewall = on one device; network firewall = at the boundary.
+- DMZ = zone for public-facing servers.
+
+### How to answer the previous questions
+- **MCQ "In which layer does a basic packet filtering firewall work?"** -> Network layer (Layer 3); it filters on IP address, port, protocol.
+- **"Difference between gateway and firewall"** -> use the firewall vs gateway table: security filter vs network/protocol connector.
+- If asked "what is a firewall and its types" -> definition, three actions, then the six-type table.
+
+*Source (GfG): introduction-of-firewall-in-computer-network, types-of-network-firewall — https://www.geeksforgeeks.org/computer-networks/introduction-of-firewall-in-computer-network/ . The example ACL, stateless-vs-stateful table and firewall-vs-gateway table are standard knowledge (not from GfG).*
 
 **Previous MCQ questions:**
 - **In Which layer basic packet filtering firewall works of OSI model?** *[Pubali Bank Limited Officer (IT) 2012 compact it 267 (ET: N/A)]*
@@ -8450,46 +8769,85 @@ Every packet from the Internet meets the firewall rules first. Public servers si
 ## Software Defined Networking (SDN) (0, 1)
 
 ### What is SDN?
-**SDN (Software Defined Networking)** is a network management approach that uses **software-based controllers to control network behaviour centrally and dynamically**. It **separates the control plane from the data plane**. Switches become simple forwarding elements that follow the controller's instructions.
+**SDN (Software Defined Networking)** is a network management approach that uses **software-based controllers to control network behaviour centrally and dynamically**, improving flexibility, performance and monitoring. Its key idea is to **separate the control plane from the data plane**. The network devices become simple forwarding elements that follow the controller's instructions.
+- **Analogy:** in a traditional network every traffic policeman (router) decides alone. In SDN one central control room sees all roads and tells every policeman what to do.
 
-### Control plane vs data plane
-- **Control plane** = the brain. Decides **routing paths and policies** and keeps a **global view** of the network. In SDN this lives in the central **controller**.
-- **Data plane** = the muscle. **Forwards packets** according to given rules and has only a local view. In SDN the switches only forward.
-- In a **traditional network** both planes are inside every device.
+### Why SDN is needed
+Traditional networks need **device-by-device** configuration, which is slow and error-prone. SDN gives:
+- **Centralised control:** one controller enforces the same policy everywhere.
+- **Programmability:** automated configuration, faster deployment, fewer mistakes.
+- **Flexibility and agility:** adapt to traffic changes without touching every device.
+
+### Control plane vs data plane (GfG table)
+
+| Aspect | Control plane | Data plane |
+|---|---|---|
+| Purpose | Decision-making and control logic | Actual packet forwarding |
+| Function | Decides routing paths and policies | Forwards packets by the rules |
+| Location in SDN | Central **controller** | Switches and routers |
+| Decision making | Makes forwarding decisions | Follows instructions |
+| Network view | **Global** | Local (device level) |
+| Programmability | High | Limited |
+| Complexity | Logically complex | Simple and fast |
+In a **traditional network** both planes live inside every device. There is also a **management plane** (configuration/monitoring) - not from GfG.
 
 ### Three-layer architecture
-1. **Application layer:** network apps such as traffic control, firewall, load balancing, intrusion detection, monitoring. They set policy through **northbound APIs**.
-2. **Control layer:** the **SDN controller** (e.g. OpenDaylight, ONOS). Translates application needs into forwarding rules and knows the whole topology.
-3. **Infrastructure layer:** physical and virtual switches/routers (the data plane).
+1. **Application layer:** network apps such as traffic management, firewall, load balancing, intrusion detection, monitoring. They define policy and talk to the controller by **northbound APIs**.
+2. **Control layer:** the **SDN controller** (the brain; e.g. OpenDaylight, ONOS). Translates application needs into forwarding rules and keeps the global topology view.
+3. **Infrastructure layer (data plane):** physical and virtual switches/routers. They forward packets and make no independent decisions.
 
 ### APIs
-- **Northbound API:** applications ↔ controller. Usually **REST**.
-- **Southbound API:** controller ↔ switches. **OpenFlow** is the best known: it lets the controller program the **flow tables** of switches directly.
-- **OpenFlow flow table:** each entry is *match → action*. If a packet matches, the action is applied (forward, drop, modify). If not, the switch asks the controller, which installs a new rule.
+- **Northbound API:** applications <-> controller; usually **REST**. Lets applications state high-level policy (routing, load balancing) without low-level details.
+- **Southbound API:** controller <-> network devices. **OpenFlow** is the best-known protocol; it lets the controller program the **flow tables** of switches directly.
+- Memory trick: **N**orth = **N**etwork applications above; **S**outh = **S**witches below. (East-west APIs link controllers to each other - not from GfG.)
 
-### SDN implementation models
-- **Open SDN:** standard protocols like OpenFlow, vendor-neutral. **API-based SDN:** REST, gRPC or NETCONF. **Overlay SDN:** virtual networks over existing hardware using **VXLAN, NVGRE or GRE**. **Hybrid SDN:** mix of traditional and SDN devices for gradual migration.
+### How OpenFlow forwarding works (step by step)
+1. A packet arrives at a switch.
+2. The switch looks in its **flow table**. Each entry is *match -> action* (match on ports, IP, MAC...; action = forward, drop, modify).
+3. If an entry matches, the action is done at wire speed.
+4. If there is **no match** (table miss), the switch sends the packet (or its header) to the controller (a "packet-in" message).
+5. The controller decides and **installs a new flow entry** in the switch (and maybe on the path); later packets of that flow match directly.
+(Steps 4-5 wording are standard OpenFlow knowledge, not from GfG.)
 
-### SDN vs traditional network
+### SDN components
+- **SDN applications:** define policy (traffic, security, load balancing).
+- **SDN controller:** global view, makes decisions, converts policy to device rules.
+- **SDN networking devices:** physical or virtual switches/routers in the data plane.
 
-| Point | Traditional | SDN |
+### Models of SDN implementation
+- **Open SDN:** standard protocols such as OpenFlow; "dumb" switches, intelligence in the controller; vendor-neutral; good for research and multi-vendor networks.
+- **API-based SDN:** devices expose APIs; the controller configures them via **REST, gRPC or NETCONF**; good for automation.
+- **Overlay SDN:** builds virtual networks over existing physical hardware using tunnels (**VXLAN, NVGRE, GRE**); good for multi-tenancy and data centres; underlying devices unchanged.
+- **Hybrid SDN:** traditional + SDN devices together; allows step-by-step migration; needs careful policy management.
+
+### SDN vs traditional network (GfG)
+
+| Aspect | Traditional | SDN |
 |---|---|---|
-| Control | In every device | Central controller |
-| Configuration | Device by device (CLI) | Automated, central (APIs) |
-| Scalability | Limited by devices | Central control of many devices |
-| New services | Hardware upgrades | Software deployment, cheaper |
-| Vendors | Hard interoperability | Vendor-neutral protocols |
-| Fault recovery | Slow, per device | Controller reroutes traffic quickly |
+| Architecture | Control and data planes in each device | Separated, central control |
+| Device role | Forwarding and decisions | Forwarding only |
+| Management | Manual, device by device | Automated, central |
+| Configuration | CLI (slow, error-prone) | API-based (fast, flexible) |
+| Scalability | Limited by devices | High; one controller, many devices |
+| Behaviour | Hardware-dependent, mostly fixed | Dynamic, software-controlled |
+| Interoperability | Vendor-dependent | Vendor-neutral protocols |
+| Fault recovery | Slow, per device | Controller reroutes quickly |
+| New services | Hardware changes (costly) | Software deployment (cheaper) |
 
 ### Advantages
-Centralised control and consistent policy, **automation** (fewer manual errors), **programmability**, flexibility, better scalability, lower cost with commodity hardware, quick fault handling, faster innovation.
-### Challenges
-The **controller is a single point of failure** (needs redundancy), can be a bottleneck, and is a **security target**; migration from old networks is complex; needs new skills.
+Centralised control, **automation**, **programmability**, flexibility, scalability, **cost efficiency** (commodity hardware), better fault handling, faster innovation.
+
+### Disadvantages / challenges
+- The **controller is a single point of failure** - use redundant (clustered) controllers.
+- Possible **bottleneck** in very large networks.
+- Reliability depends on controller availability and failover design.
+- The controller is a **high-value security target** - needs strong authentication, access control and monitoring.
+- Migration from legacy networks is complex; new skills needed.
 
 ### Use cases
-Data centres (dynamic provisioning), cloud networking (multi-tenant virtual networks), traffic management (real-time load balancing), network virtualisation, centralised security policy.
+Data centres (automatic provisioning), cloud networking (multi-tenant virtual networks), traffic management (real-time load balancing), network virtualisation, centralised security policy and quick threat response. SDN is also the base of **SD-WAN** (not from GfG).
 
-**SDN vs NFV:** SDN separates control from forwarding. **NFV** runs network functions (firewall, router) as software. They work well together.
+**SDN vs NFV (not from GfG):** SDN separates control from forwarding. **NFV (Network Functions Virtualization)** runs functions such as firewall and router as software on standard servers. They complement each other.
 
 ```mermaid
 flowchart TD
@@ -8500,7 +8858,22 @@ flowchart TD
 ```
 The controller decides. The switches only carry out its rules.
 
-*Source (GfG): software-defined-networking, architecture-of-software-defined-networks-sdn — https://www.geeksforgeeks.org/computer-networks/software-defined-networking/*
+### Common exam traps & quick MCQ facts
+- SDN = **separate control plane from data plane**; central controller.
+- Controller = the **brain**; switches = forwarding only.
+- Northbound = apps to controller (REST); Southbound = controller to switches (**OpenFlow**).
+- OpenFlow programs the **flow tables** of switches.
+- Three layers: application, control, infrastructure.
+- Four models: Open, API-based, Overlay, Hybrid.
+- Main weakness: **single point of failure** of the controller.
+- Overlay SDN uses VXLAN/NVGRE/GRE tunnels.
+- SDN lowers cost by using commodity hardware.
+- SDN gives a **global view**; each traditional device has only a local view.
+
+### How to answer the previous questions
+- **"What is SDN?"** -> definition (software controller, centralised, control/data plane separation), the 3-layer architecture with a diagram, northbound/southbound APIs (OpenFlow), 3-4 advantages and the controller-failure disadvantage. A comparison with traditional networks adds marks.
+
+*Source (GfG): software-defined-networking, architecture-of-software-defined-networks-sdn — https://www.geeksforgeeks.org/computer-networks/software-defined-networking/ . The OpenFlow step list, management plane, SDN vs NFV and SD-WAN notes are standard knowledge (not from GfG).*
 
 **Previous Written questions:**
 - **What is SDN?** *[IDRA Assistant Network Administrator 2022 compact it 727 (ET: N/A)]*
