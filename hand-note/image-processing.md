@@ -2091,7 +2091,132 @@ Every segmentation method is either grouping pixels that are alike or cutting wh
 **Applications:** self-driving cars (lanes, vehicles, traffic signs), medical imaging (organ and tumour segmentation from X-ray and CT), satellite analysis (landcover classification, urban planning), security (person detection, anomaly detection).
 **Challenges:** complex backgrounds and low contrast; appearance changing with lighting; heavy computation for deep models; overlapping and partly hidden objects.
 
-*Source (GfG): image-segmentation-techniques-and-applications, thresholding-based-image-segmentation, region-and-edge-based-segmentaion (search summary) — https://www.geeksforgeeks.org/computer-vision/image-segmentation-techniques-and-applications/*
+### Real-life idea
+Segmentation is like cutting a pizza photo into pieces: "cheese", "crust", "plate", "table". Every pixel gets a label. Once the pieces are separate, a computer can measure, count or recognise each one.
+
+### Formal definition (GfG)
+Divide the whole image region **R** into sub-regions R1, R2, ..., Rn so that:
+1. The union of all Ri = R (every pixel belongs to some region — nothing is left out).
+2. Each Ri is a **connected** set.
+3. Ri and Rj do **not overlap** (their intersection is empty).
+4. Q(Ri) = TRUE — all pixels inside one region satisfy a property (for example, same intensity range).
+5. Q(Ri union Rj) = FALSE for two **adjacent** regions — merging two neighbouring regions would break the property.
+
+GfG's warning: "Segmentation accuracy determines the eventual success or failure of computerized analysis procedures."
+
+### Two approaches (GfG)
+| Approach | Idea | Techniques |
+|---|---|---|
+| **Similarity** | Group pixels that share a property | Thresholding, region growing, clustering (K-means, mean shift), graph-based (normalised cuts, min-cut/max-flow) |
+| **Discontinuity** | Find abrupt changes = boundaries | Edge detection (Sobel, Canny), line detection (Hough transform), corner detection (Harris) |
+
+### Global thresholding — worked example 1
+Pixel values: `10, 12, 11, 50, 52, 55, 9, 53`.
+1. Start with T = mean of all = (10+12+11+50+52+55+9+53) / 8 = 252 / 8 = **31.5**.
+2. G1 (> 31.5) = 50, 52, 55, 53 -> m1 = 210 / 4 = 52.5. G2 (<= 31.5) = 10, 12, 11, 9 -> m2 = 42 / 4 = 10.5.
+3. New T = (52.5 + 10.5) / 2 = **31.5** — no change, so stop.
+4. Output: pixels > 31.5 become 1 (white): `0 0 0 1 1 1 0 1`.
+
+### Otsu's method — worked example 2
+Goal: choose T that makes the two classes (background, object) as different as possible. Between-class variance: `sigma_B^2 = w1 x w2 x (mu1 - mu2)^2` where w = fraction of pixels in each class and mu = class mean intensity. Choose the T with the **largest** sigma_B^2. (GfG: Otsu "maximizes the between-class variance"; the other GfG page says "minimizing intra-class variance" — the two are equivalent.)
+
+Image of 16 pixels: levels 1, 2, 6, 7 with 4 pixels each.
+| Trial T | Class 1 | Class 2 | w1 | w2 | mu1 | mu2 | sigma_B^2 |
+|---|---|---|---|---|---|---|---|
+| 1 | {1} | {2,6,7} | 0.25 | 0.75 | 1 | 5 | 0.25 x 0.75 x 16 = 3.0 |
+| 2 (or 3, 4, 5) | {1,2} | {6,7} | 0.5 | 0.5 | 1.5 | 6.5 | 0.25 x 25 = **6.25** |
+| 6 | {1,2,6} | {7} | 0.75 | 0.25 | 3 | 7 | 0.1875 x 16 = 3.0 |
+The best T is anywhere from 2 to 5 (the empty gap between the two humps). Otsu automatically finds the valley.
+
+### Variable (adaptive) thresholding — worked example 3
+Neighbourhood mean m_xy = 100, standard deviation sigma_xy = 20, constants a = 1, b = 0.5 (not typical, just for the arithmetic): T_xy = a x sigma + b x m = 20 + 50 = 70. Pixel f = 85 > 70 -> output 1; pixel f = 60 -> output 0. Because T changes from place to place, shadows and uneven lighting do not ruin the result.
+
+### Multiple thresholding
+Use two thresholds T1 and T2 to split into three classes: f <= T1 -> class A; T1 < f <= T2 -> class B; f > T2 -> class C (e.g. background, soft tissue, bone).
+
+### What makes thresholding succeed? (GfG)
+- "The more widely the two peaks in the histogram are separated, the better thresholding ... will work."
+- Noise fills the valley between peaks, so **smooth the image first**.
+- The relative size of object and background matters: a tiny object gives a small second peak that is hard to see.
+
+### Region growing — worked example 4
+Rules: seed = the pixel 54 at row 1, column 1 (0-based); a pixel joins if its difference from the seed value 54 is at most 6; 4-connectivity.
+```
+   52 55 10 12
+   50 54 11 13
+   49 15 10 52
+   48 51 12 11
+```
+- From the seed 54 look at the 4-neighbours: 55 (difference 1) joins, 50 (4) joins, 11 (43) fails, 15 (39) fails.
+- From 50: 52 above (2) joins, 49 below (5) joins.
+- From 49: 48 below (6) joins. From 48: 51 on its right (3) joins.
+- From 55 and 52 (top row) the next neighbours are 10 and 12 — they fail, so growth stops.
+- Final region = {52, 55, 50, 54, 49, 48, 51}. The **other 52** at row 2, column 3 is *not* included, because it is not connected to the region (it is surrounded by 13, 10, 11 and 12). This shows why region growing keeps regions **connected**, and why the seed and the similarity rule matter.
+
+### Region splitting and merging
+1. Treat the whole image as one region. If it fails the property Q, **split** it into four quadrants (a quadtree).
+2. Keep splitting each quadrant until every piece passes Q.
+3. Then **merge** neighbouring pieces whose union still passes Q.
+Top-down splitting plus bottom-up merging.
+
+### Watershed segmentation
+- GfG: "treats the image as a topographic surface, where pixel values represent the elevation". Bright = high ridges, dark = valleys (basins).
+- Think of rain filling every valley with water of a different colour. As the water rises, colours from different valleys meet; build a **dam** (the *watershed line*) where they would merge. The dams are the boundaries between objects.
+- Typically used on the gradient image (edges = ridges) or on a distance transform of a binary image to split touching coins/cells.
+- **Good:** separates touching or overlapping objects; gives closed contours.
+- **Bad:** **over-segmentation** from noise (every small dip becomes a basin) — fix with *marker-controlled watershed*: you give the algorithm a few starting markers.
+
+### Clustering-based segmentation (GfG)
+- **K-means:** choose k; assign each pixel (by colour or intensity) to the nearest cluster centre; move centres to the cluster means; repeat. Simple and fast; you must choose k.
+- **Mean shift:** shifts a window to the densest region; **no need to give k**.
+- **Fuzzy C-means:** each pixel belongs to several clusters with membership degrees; good for ambiguous areas, used in medical images.
+
+**K-means mini example.** Values 1, 2, 3, 10, 11, 12 with k = 2, initial centres 1 and 12: cluster A = {1,2,3} mean 2; cluster B = {10,11,12} mean 11. Re-assigning changes nothing — done.
+
+### Edge-based segmentation (GfG)
+Detect edges (Sobel, Canny, LoG), then link broken edges into closed boundaries. See the Edge Detection topic.
+
+### Deep-learning segmentation (GfG, in short)
+- **U-Net:** fully convolutional network for biomedical images; contracting path (context) + expanding path (precise location) with skip connections; works with little training data.
+- **SegNet:** encoder-decoder; decoder up-samples to pixel-wise output.
+- Others in the older list: FCN, Mask R-CNN (instance), Vision Transformer, DeepLab.
+
+### Comparison of the classical techniques
+| Technique | Group | Needs training? | Speed | Weak point |
+|---|---|---|---|---|
+| Thresholding | Similarity | No | Very fast | Noise, no clear valley |
+| Otsu | Similarity | No | Very fast | Assumes two classes |
+| Region growing | Similarity | No | Medium | Depends on seed and rule, noise |
+| Split and merge | Similarity | No | Medium | Blocky boundaries |
+| K-means | Similarity | No | Fast | Must choose k |
+| Edge-based | Discontinuity | No | Fast | Broken edges, noise |
+| Watershed | Region | No | Medium | Over-segmentation |
+| U-Net / CNN | Learning | Yes (labelled data) | Needs GPU | Needs a lot of data |
+
+### Common exam traps & quick MCQ facts
+- Segmentation = dividing an image into regions of meaningful pixels; step 8 of DIP.
+- Two principles: **similarity** and **discontinuity**.
+- Global threshold: g = 1 if f > T else 0.
+- Iterative threshold: T = (m1 + m2) / 2 until change < delta.
+- **Otsu** = automatic threshold by maximising between-class variance (equivalently minimising within-class variance).
+- Adaptive threshold: T_xy = a x sigma_xy + b x m_xy.
+- Thresholding works best with a **bimodal** histogram (two peaks and a valley).
+- Region growing needs **seeds**; result depends on seed choice.
+- Watershed = topographic surface; suffers over-segmentation.
+- Semantic vs instance vs panoptic segmentation.
+- Metrics: IoU, Dice, pixel accuracy.
+- U-Net is the standard medical segmentation CNN.
+- Segmentation output = pixel-wise masks; detection = bounding boxes; classification = one label.
+
+### Likely exam questions and how to answer them
+- **"What is image segmentation? Why is it important?"** Definition + five formal conditions (or just the idea) + importance (accuracy decides everything after) + applications.
+- **"Explain thresholding. What are global, adaptive, Otsu?"** Formula, three variants, the 6-step iterative algorithm, one numeric example (worked example 1).
+- **"Explain Otsu's method."** Define by between-class variance, formula, small table (worked example 2).
+- **"Explain region growing."** Seed, similarity rule, stop rule, worked example 4, advantages (connected regions) and disadvantages (seed, noise).
+- **"Compare edge-based and region-based segmentation."** Discontinuity vs similarity; closed regions vs broken edges.
+- **"Application of segmentation."** Tumour detection, self-driving, satellite landcover, document OCR (Otsu), industrial inspection.
+
+*Source (GfG): image-segmentation-techniques-and-applications, thresholding-based-image-segmentation, image-segmentation-approaches-and-techniques-in-computer-vision, region-and-edge-based-segmentaion (search summary) — https://www.geeksforgeeks.org/computer-vision/image-segmentation-techniques-and-applications/ , https://www.geeksforgeeks.org/computer-vision/thresholding-based-image-segmentation/ , https://www.geeksforgeeks.org/computer-vision/image-segmentation-approaches-and-techniques-in-computer-vision/ (numeric examples, split-and-merge quadtree detail, watershed marker note and the Otsu variance formula are standard facts/own working, not from GfG)*
 
 ## Image Enhancement & Gray Level Transformations (0, 0)
 
@@ -2169,39 +2294,198 @@ Every gray level transformation is just a different curve mapping input intensit
 **Advantages:** improves visibility, clarifies detail, makes later analysis easier, and the point operations are cheap.
 **Disadvantages:** may amplify noise and artifacts; the "right" setting is subjective, so results are inconsistent between operators.
 
-*Source (GfG): gray-level-transformation, histogram-equalization-in-digital-image-processing, image-processing-techniques-types-applications — https://www.geeksforgeeks.org/electronics-engineering/gray-level-transformation/*
+### Why enhance? (idea)
+A raw photo is often too dark, too bright, too flat or noisy. Enhancement is like adjusting the brightness and contrast knobs on a TV: nothing new is added, we only make the useful details easier to see for **one particular purpose**. It is **subjective** — "better" depends on the viewer and the task.
+
+### Enhancement in two domains (GfG)
+- **Spatial domain:** works directly on pixel values. Point operations `s = T(r)` (this topic), neighbourhood filtering (mean, median, Laplacian — see the Spatial Filtering topic) and histogram methods.
+- **Frequency domain:** transform with DFT, change the coefficients (low-pass, high-pass, Butterworth, Gaussian), then inverse transform.
+
+### Types of point operations
+| Type | Examples |
+|---|---|
+| Linear | Negative, identity |
+| Logarithmic | Log, inverse-log |
+| Power-law | nth power, nth root (gamma) |
+| Piecewise linear | Contrast stretching, clipping, thresholding, slicing, bit extraction |
+
+### Summary of the four basic curves (GfG table)
+| Technique | Primary use | Key behaviour |
+|---|---|---|
+| Image negative | Reveal detail in dark regions | Inverts every value |
+| Log transform | Low-light enhancement | Expands dark values, compresses bright ones |
+| Gamma (power-law) | Brightness adjustment, display correction | Curve shape set by gamma |
+| Contrast stretching | Contrast improvement | Expands the used intensity range |
+
+### Worked example 1 — negative
+8-bit image (L = 256): s = 255 - r. Pixels 0, 50, 128, 255 -> 255, **205**, 127, 0. Code: `negative = 255 - img` (GfG).
+
+### Worked example 2 — log transform
+With c chosen so that the largest value stays 255 (GfG code: `c = 255 / log(1 + max)`), here max = 255 and natural log: c = 255 / ln(256) = 255 / 5.545 = **45.99**.
+| r | ln(1 + r) | s = c ln(1 + r) |
+|---|---|---|
+| 0 | 0 | 0 |
+| 15 | 2.773 | **127.5** |
+| 100 | 4.615 | 212 |
+| 255 | 5.545 | 255 |
+A very dark pixel (15) is lifted to about 128 — the dark region becomes visible. Bright pixels are barely changed. That is "expand dark, compress bright".
+
+**Inverse log** does the opposite: expands bright values, compresses dark.
+
+**When to use log:** Fourier spectra whose values run from 0 to 10^6 — they are impossible to see without log compression.
+
+### Worked example 3 — gamma (power law)
+Normalise r to 0-1, apply r^gamma, multiply by 255 (c = 1). Take r = 64 (0.251) and r = 128 (0.502):
+| gamma | r = 64 | r = 128 | Effect |
+|---|---|---|---|
+| 0.5 | sqrt(0.251) = 0.501 -> **128** | sqrt(0.502) = 0.709 -> **181** | Brighter |
+| 1.0 | 64 | 128 | No change |
+| 2.2 | 0.251^2.2 = 0.048 -> **12** | 0.502^2.2 = 0.219 -> **56** | Darker |
+Rule: **gamma < 1 brightens, gamma > 1 darkens** (GfG: 0.1 and 0.5 gave brighter images; 1.2 and 2.2 darker).
+
+### Gamma correction (the application)
+- Screens do not show brightness linearly: displayed brightness is roughly (signal)^gamma with gamma about **1.8 - 2.5** (CRT; sRGB uses about 2.2).
+- To get a true picture we pre-apply the **inverse gamma**: s = r^(1/gamma). Example: gamma = 2.2, so the encoder applies r^(1/2.2) = r^0.4545; the display then applies ^2.2 and the product is linear.
+- Without correction a picture looks too dark.
+
+### Worked example 4 — contrast stretching (GfG function)
+Piecewise linear with control points (r1, s1) = (70, 0) and (r2, s2) = (140, 255):
+- For 0 <= r <= 70: s = (s1/r1) x r = 0 -> all dark pixels become black.
+- For 70 < r <= 140: s = ((255 - 0)/(140 - 70)) x (r - 70) + 0 = 3.643 x (r - 70).
+- For r > 140: s = ((255 - 255)/(255 - 140)) x (r - 140) + 255 = 255 -> all bright pixels become white.
+| r | s |
+|---|---|
+| 50 | 0 |
+| 70 | 0 |
+| 100 | 109 |
+| 105 | 128 |
+| 140 | 255 |
+| 200 | 255 |
+So the narrow range 70-140 is spread over the whole range 0-255. GfG gives a contrast measure: Contrast = (Imax - Imin) / (Imax + Imin). Before: (140 - 70)/(140 + 70) = **0.33**; after: (255 - 0)/(255 + 0) = **1.0**.
+
+**Generic three-segment form (GfG):** S = l.r for 0 <= r < a; S = m(r - a) + v for a <= r < b; S = n(r - b) + w for b <= r <= L - 1 (l, m, n are slopes).
+- Slope **> 1** in a segment = that range is stretched (contrast increased). Slope **< 1** = compressed.
+
+### Clipping and thresholding as special cases (GfG)
+- **Clipping:** a special case of contrast stretching where some slopes are 0: everything below r1 -> 0 (black) and above r2 -> white. Used for **noise reduction**.
+- **Thresholding:** the two slopes are equal / only two output levels. Output is binary: s = 0 if r < T, else L - 1.
+
+### Gray level slicing (highlighting a range)
+- **Case I:** show a chosen band as white and everything else black (binary slicing). Example: highlight 100-150.
+- **Case II:** brighten the band but keep the rest as it was (selective slicing).
+- Use: highlight tumours in an X-ray, find water bodies in satellite images.
+
+### Bit-plane slicing / bit extraction (GfG)
+An 8-bit pixel is 8 binary digits; each bit position is a **plane** (plane 7 = most significant).
+Example pixel 200 = 11001000: plane7 = 1, plane6 = 1, plane5 = 0, plane4 = 0, plane3 = 1, planes 2-0 = 0.
+- Planes 7 to 4 carry the visually important structure; planes 3 to 0 carry fine detail and noise.
+- Using only the top 4 planes: 11000000 = **192** (close to the 200).
+- Uses: compression, steganography (hiding data in the lowest bit plane), analysing which bits matter.
+
+### Image enhancement techniques — a quick map
+| Goal | Technique |
+|---|---|
+| Reveal dark detail | Log, gamma < 1 |
+| Reduce washed-out look | Gamma > 1, contrast stretch |
+| Spread over full range automatically | Histogram equalization |
+| Highlight a band of values | Gray-level slicing |
+| Remove noise | Mean / median filter, low-pass |
+| Sharpen | Laplacian, high-pass, unsharp masking |
+| See bright details inside dark region | Negative |
+
+### Enhancement vs restoration (again)
+| Point | Enhancement | Restoration |
+|---|---|---|
+| Aim | Look better | Recover the original |
+| Model | None needed | Degradation model needed |
+| Nature | Subjective | Objective |
+| Example | Gamma, equalization | Wiener filter, inverse filter |
+
+### Common exam traps & quick MCQ facts
+- Point operation: s = T(r); T works on 1 x 1 neighbourhood.
+- Negative: s = L - 1 - r. For 8-bit: s = 255 - r.
+- Log: s = c log(1 + r) — expands dark values, compresses bright.
+- Power law: s = c r^gamma. gamma < 1 brightens, gamma > 1 darkens, gamma = 1 identity.
+- CRT gamma is about 1.8 to 2.5; correction applies 1/gamma.
+- Contrast stretching = piecewise linear; fixes low-contrast images from poor lighting.
+- Clipping and thresholding are special cases of contrast stretching.
+- Bit planes 7-4 are visually significant.
+- The negative is used for X-ray style images with bright detail in dark areas.
+- Spatial domain methods work on pixels; frequency domain methods work on Fourier coefficients.
+- Contrast = (Imax - Imin) / (Imax + Imin) (GfG formula).
+- Log transform for Fourier spectra display.
+
+### Likely exam questions and how to answer them
+- **"What is image enhancement? Name some techniques."** Define, then list spatial vs frequency domain and the five point operations.
+- **"Write and explain negative, log and power-law transforms."** Formula, symbols, effect, use, with a small numeric table.
+- **"What is gamma correction?"** Display non-linearity (1.8-2.5), pre-correct with 1/gamma; show the two-gamma table.
+- **"Explain contrast stretching with a graph."** Draw the 3-segment curve with control points (r1,s1), (r2,s2), write the three equations.
+- **"What is bit-plane slicing? Why useful?"** 8 planes; top planes hold the structure; compression/steganography.
+- **"Compute the output of the log transform / negative for the given matrix."** Apply the formula to each pixel, round, and clip to 0-255.
+
+*Source (GfG): gray-level-transformation, histogram-equalization-in-digital-image-processing, image-processing-techniques-types-applications, python-intensity-transformation-operations-on-images, piece-wise-linear-transformation — https://www.geeksforgeeks.org/electronics-engineering/gray-level-transformation/ , https://www.geeksforgeeks.org/python/python-intensity-transformation-operations-on-images/ , https://www.geeksforgeeks.org/piece-wise-linear-transformation/ (numeric tables, gamma-correction numbers and the bit-plane example are own working, not from GfG)*
 
 ## Fourier Transform & the Frequency Domain (0, 0)
 
 **Why it may come:** the Butterworth filter question already assumes the Fourier transform. A direct "what is the frequency domain / why FFT" question is the obvious next step, and the O(N log N) fact is a common MCQ.
 
-### Spatial domain vs frequency domain
+### What is the frequency domain? (simple idea first)
+Think of music. You can look at a song as a wave drawn over time, or as a list of notes (bass, middle, treble) that make it up. An image works the same way. Instead of listing the brightness of every pixel, we can list **how fast the brightness changes** across the picture. That second view is the **frequency domain**.
+
 - **Spatial domain** "represents an image using pixel values."
 - **Frequency domain** "represents an image using intensity variation patterns."
 
 | Frequency | What it corresponds to |
 |---|---|
-| **Low frequency** | Smooth regions, gradual intensity changes, background |
+| **Low frequency** | Smooth regions, gradual intensity changes, background, overall shape |
 | **High frequency** | Edges, fine details, sharp transitions, noise |
 
-This is the single fact that explains all frequency filtering: cut the highs → the image blurs; cut the lows → the image sharpens.
+This is the single fact that explains all frequency filtering: cut the highs and the image blurs; cut the lows and the image sharpens (only edges remain).
 
-### DFT and FFT
-- The **Discrete Fourier Transform (DFT)** converts a discrete signal from the time/space domain into the frequency domain, expressing it as a combination of **sinusoidal frequency components**.
+### Why bother with the frequency domain?
+- Some jobs are very hard in pixels but easy in frequencies (removing a repeating stripe pattern, for example).
+- **Convolution in the spatial domain = simple multiplication in the frequency domain.** A big filter mask is slow to slide over an image; multiplying two arrays is fast.
+- It gives a clear picture of "how much detail" an image holds.
+
+### Fourier transform, DFT and FFT
+- The **Fourier transform** says: any signal can be built by adding sine and cosine waves of different frequencies.
+- The **Discrete Fourier Transform (DFT)** does this for a discrete (sampled) signal, expressing it as a combination of **sinusoidal frequency components**. Images are discrete, so DFT is what we use.
 - The **Fast Fourier Transform (FFT)** is an algorithm that computes the same DFT much faster by factorising the DFT matrix into sparse factors. It reduces the complexity from **O(n²) to O(N log N)**.
 - FFT is "a mathematical algorithm that converts an image between the spatial domain and the frequency domain, helping with image filtering, compression and enhancement."
 
+| Point | DFT (direct) | FFT |
+|---|---|---|
+| Result | Same | Same |
+| Complexity | O(n²) | O(N log N) |
+| Nature | Definition / transform | Fast algorithm for the DFT |
+
+Example of the speed gain: for N = 1024 samples, O(N²) is about 1,048,576 operations, while N log₂ N is about 1024 × 10 = 10,240 operations. That is roughly 100 times fewer.
+
+### The 2-D DFT formula
+For an M × N image f(x, y) *(formula not from GfG)*:
+```
+   F(u, v) = SUM over x = 0..M-1, y = 0..N-1  of
+             f(x, y) * e^( -j 2 pi ( u x / M + v y / N ) )
+```
+- `f(x,y)` = pixel value at position (x, y)
+- `F(u,v)` = the frequency coefficient at frequency (u, v)
+- `j` = square root of -1
+- `F(0,0)` is the **DC term**: the sum of all pixels, i.e. the average brightness times M·N. It is by far the largest value in the spectrum.
+
 ### The three-step process
 ```
-   1. Forward FFT       spatial -> frequency, using the 2-D DFT
-   2. Frequency processing  apply a filter H(u,v) to modify chosen
-                            frequency components
-   3. Inverse FFT       frequency -> spatial, giving the output image
+   1. Forward FFT          spatial -> frequency, using the 2-D DFT
+   2. Frequency processing apply a filter H(u,v) to modify chosen
+                           frequency components
+   3. Inverse FFT          frequency -> spatial, giving the output image
 ```
+
+Filtering formula: `G(u, v) = H(u, v) . F(u, v)`, where H is the filter and G is the filtered spectrum.
 
 ### Magnitude and phase
 - **Magnitude spectrum** — the strength of each frequency component. It is displayed on a log scale, `20 * log(|F(u,v)|)`, because the DC term is enormous compared with everything else.
 - **Phase spectrum** — carries orientation/position information. It is used less often in classical image processing, but it is what actually holds the structure of the picture.
+- **Centring:** the raw FFT puts low frequencies in the corners. `fftshift()` moves them to the centre so the spectrum looks like a bright dot in the middle with frequency rising outward.
 
 ```mermaid
 flowchart LR
@@ -2213,35 +2497,70 @@ flowchart LR
 ```
 Convolution in the spatial domain becomes simple multiplication in the frequency domain — that is why the detour is worth taking.
 
-### Applications
-- **Low-pass filtering** — remove high frequencies for noise reduction and blurring.
-- **High-pass filtering** — remove low frequencies to enhance edges and detail.
-- **Image compression** — drop the less important frequency components (this is exactly what JPEG's DCT step does).
-- **Edge detection** — emphasise high-frequency components, e.g. with a Laplacian.
-- **Pattern recognition** — correlate images in the frequency domain to find a template.
-- **Blur detection** — measure the high-frequency energy to judge whether an image is sharp.
+### The three filter families (GfG)
+| Filter | Keeps | Removes | Effect | Formula idea |
+|---|---|---|---|---|
+| **Low-pass** | Low frequencies | High | Smoothing, blur, noise reduction | `G = H . F` |
+| **High-pass** | High frequencies | Low | Sharpening, edges | `H_hp = 1 - H_lp` |
+| **Band-pass** | A middle band | Very low and very high | Edge enhancement with less noise | combination |
+
+Each of low-pass and high-pass has three types: **Ideal, Butterworth, Gaussian**. Ideal has a sharp cut-off (causes ringing); Butterworth is smooth with an order n; Gaussian is smoothest with no ringing.
+
+### How the FFT is used in practice (GfG steps)
+**1. Image transformation** — convert to grayscale, apply `fft2()`, use `fftshift()` to centre low frequencies, compute the magnitude spectrum.
+**2. Low-pass filtering** — transform; build a mask keeping only the low-frequency centre; zero out the outside; inverse FFT. Result: smoother, less noisy, less detailed.
+**3. High-pass filtering** — transform; build a mask removing the centre; keep the periphery; inverse FFT. Result: edges, textures, structure.
+**4. Image compression** — transform; drop low-importance frequencies using a threshold; inverse FFT. Trade-off: smaller data, slight blur.
+**5. Edge detection** — transform; apply a Laplacian filter; inverse FFT.
+**6. Pattern recognition** — transform image and template; compute correlation; compare with a threshold.
+**7. Blur detection** — transform; measure the high-frequency energy; compare with a threshold. Principle: "Blurred images contain fewer high-frequency components than sharp images."
+
+### Worked example (low-pass idea, in numbers)
+A tiny 1-D row of pixels `[10, 10, 10, 10]` is perfectly flat. Its spectrum has **only a DC term** (sum = 40); all other frequencies are 0. Now take `[10, 0, 10, 0]`, which alternates fast. Its DC term is 20 and it has a strong energy at the highest frequency. A low-pass filter would keep the 20 (average level) and kill the alternation, giving roughly `[5, 5, 5, 5]`-style smoothing. This is exactly "blur = remove high frequencies". *(own working, not from GfG)*
 
 ### Advantages
-Efficient frequency analysis; effective noise removal through selective filtering; smaller storage by keeping only significant components; good for pattern and feature detection; far faster than computing the DFT directly.
+Efficient frequency analysis; effective noise removal through selective filtering; smaller storage by keeping only significant components; good for pattern and feature detection; improves quality through enhancement; far faster than computing the DFT directly.
 
 ### Limitations
 High memory and computation for large images; quality is lost if important frequencies are removed; the spectrum is hard to interpret compared with the picture itself; filter parameters need careful tuning; it is a **global** transform, so it works poorly when features vary from region to region.
 
-*Source (GfG): fast-fourier-transform-in-image-processing, frequency-domain-filters-and-its-types, fourier-transform, discrete-fourier-transform-dft-using-scipy (search summary) — https://www.geeksforgeeks.org/computer-vision/fast-fourier-transform-in-image-processing/*
+### Common exam traps & quick MCQ facts
+- Low frequency = smooth areas; high frequency = edges, noise, fine detail.
+- FFT complexity is **O(N log N)**; direct DFT is **O(n²)**.
+- FFT does not change the answer; it only computes the DFT faster.
+- Steps: forward FFT, filter, inverse FFT.
+- Spatial convolution = frequency-domain multiplication.
+- Low-pass = smoothing/blurring; high-pass = sharpening; band-pass = middle band.
+- High-pass filter: `H = 1 - H'` (H' is the matching low-pass).
+- Magnitude is shown on a log scale because the DC term dominates.
+- `F(0,0)` is the DC term (average brightness).
+- Blurred images have less high-frequency energy than sharp ones.
+- JPEG compression drops frequency components (DCT).
+- FFT is a global transform; it is weak for region-varying features.
+
+### How to answer the previous questions
+- **"What is the frequency domain / difference from the spatial domain?"** Give the two GfG definitions, then the low-vs-high-frequency table.
+- **"What is FFT? Why is it used?"** DFT in sinusoids, FFT = fast algorithm, O(n²) to O(N log N); list filtering, compression, enhancement.
+- **"Explain the steps of frequency-domain filtering."** Draw the flowchart: forward FFT, multiply by H(u,v), inverse FFT.
+- **"Name the applications of FFT."** Low-pass, high-pass, compression, edge detection, pattern recognition, blur detection (one line each).
+- **"Advantages and limitations."** Use the two lists above.
+- **"Low-pass vs high-pass vs band-pass."** Use the filter-family table.
+
+*Source (GfG): fast-fourier-transform-in-image-processing, frequency-domain-filters-and-its-types, fourier-transform, discrete-fourier-transform-dft-using-scipy (search summary) — https://www.geeksforgeeks.org/computer-vision/fast-fourier-transform-in-image-processing/ , https://www.geeksforgeeks.org/computer-vision/frequency-domain-filters-and-its-types/ (2-D DFT formula, FFT speed example and the numeric row example are own working, not from GfG)*
 
 ## Noise Models & Image Restoration (0, 0)
 
 **Why it may come:** "which filter removes salt-and-pepper noise" is a classic MCQ, and "difference between image enhancement and image restoration" is a classic written question. Both sit directly on top of the filtering topics the paper already covers.
 
-### Where noise comes from
-"The principal source of noise in digital images arises during image acquisition and transmission." Sensors, poor light, high temperature and transmission errors all add random variation to the pixel values.
+### What is noise? (simple idea first)
+Noise is unwanted random variation in pixel values, like static on an old TV or grain in a photo taken in the dark. "The principal source of noise in digital images arises during image acquisition and transmission." Sensors affected by poor light or high temperature, electronic circuits, and faulty transmission channels all add random changes. Because the noise is random, it is described with **probability density functions (PDFs)**: "the external noise is probabilistic in nature".
 
 ### The degradation model
 ```
    g(x, y) = h(x, y) * f(x, y) + n(x, y)
 ```
 - `f(x,y)` = the original clean image
-- `h(x,y)` = the degradation function (blur), applied by convolution
+- `h(x,y)` = the degradation function (blur), applied by convolution (`*` means convolution)
 - `n(x,y)` = additive noise
 - `g(x,y)` = the degraded image we actually have
 
@@ -2249,7 +2568,7 @@ In the frequency domain the same model is:
 ```
    G(u, v) = F(u, v) . H(u, v) + N(u, v)
 ```
-Restoration means estimating `f` from `g`, given whatever is known about `h` and `n`.
+Restoration means estimating `f` from `g`, given whatever is known about `h` and `n`. The goal is a replica F'(x,y) that approximates the original as closely as possible.
 
 ### Noise models and their PDFs
 | Noise | PDF | Mean / variance | Where it comes from |
@@ -2261,33 +2580,67 @@ Restoration means estimating `f` from `g`, given whatever is known about `h` and
 | **Uniform** | `p(z) = 1/(b-a)` for a ≤ z ≤ b | `m = (a+b)/2`, `sigma^2 = (b-a)^2/12` | "Not practically present but is often used in numerical simulations" |
 | **Impulse (salt-and-pepper)** | `p(z) = Pa` at z=a; `Pb` at z=b; 0 otherwise | — | "Quick transients such as faulty switching in cameras" |
 
-- Gaussian is used constantly because it is mathematically simple.
-- Impulse noise looks like "white and black dots in the image resembles to salt-and-pepper granules". When only `Pa` or only `Pb` is non-zero it is called **unipolar** noise.
+- Gaussian noise "is often used in practice and even in situations where they are marginally applicable" because it is mathematically simple.
+- Impulse noise looks like "white and black dots in the image resembles to salt-and-pepper granules". When b > a, intensity b shows as a bright dot (salt) and a as a dark dot (pepper). When only `Pa` or only `Pb` is non-zero it is called **unipolar** noise; both non-zero is **bipolar**.
 - The standard cure for salt-and-pepper noise is the **median filter**, a non-linear filter that also preserves edges while removing the noise.
 
+### Which filter for which noise? (GfG denoising table)
+| Method | How it works | Best for |
+|---|---|---|
+| **Gaussian blur** | Smooths with a Gaussian function | Gaussian noise |
+| **Median filter** | Replaces the pixel with the median of its neighbours | Salt-and-pepper noise |
+| **Bilateral filter** | Averages but respects edges | Noise reduction with edge preservation |
+
+**Worked example (median filter, 3 x 3)** *(own working, not from GfG)*: the neighbourhood of a pixel is
+```
+   12  14  13
+   11 255  12
+   13  12  14
+```
+Sorted: 11, 12, 12, 12, 13, 13, 14, 14, 255. The median (5th value) is **13**. The 255 "salt" pixel is replaced by 13 and disappears. A mean filter would give about 40 — it smears the spike instead of removing it. That is why median beats mean for impulse noise.
+
 ### Image restoration
-Image restoration is recovering an image degraded by noise, blur, motion or distortion, using mathematical and statistical models of the degradation. Unlike enhancement, which is **subjective and visual**, restoration is **objective and model-driven** — it tries to estimate the original image as accurately as possible.
+Image restoration is recovering an image degraded by noise, blur, motion or distortion, using mathematical and statistical models of the degradation. "Restoration Filters are the type of filters that are used for operation of noisy image and estimating the clean and original image."
+
+| Point | Enhancement | Restoration |
+|---|---|---|
+| Aim | Look better | Recover the original |
+| Model | None needed | Degradation model needed |
+| Nature | Subjective, visual | Objective, model-driven |
+| Example | Gamma, equalization | Wiener filter, inverse filter |
 
 ### The three restoration filters
 **1. Inverse filter** — the simplest, used when the degradation is known:
 ```
    H'(u, v) = 1 / H(u, v)
    F'(u, v) = G(u, v) / H(u, v)
+   F'(u, v) = F(u, v) - N(u, v) / H(u, v)      (what really happens)
 ```
-"Inverse filtering is not regularly used in its original form" because wherever `H(u,v)` is small, dividing by it **amplifies the noise enormously**.
+`F'` is the Fourier transform of the restored image, `G` of the degraded image, `H` the degradation function, `N` the noise. "Inverse filtering is not regularly used in its original form" because wherever `H(u,v)` is small, the term `N/H` becomes huge and **amplifies the noise enormously**. It cannot be used when noise is present.
 
-**2. Pseudo inverse filter** — a stabilised version: apply `1/H(u,v)` only where `H(u,v) ≠ 0`, and set the filter to 0 elsewhere. Better than the plain inverse, but still noise sensitive.
+**2. Pseudo inverse filter** — a stabilised inverse filter:
+```
+   H'(u, v) = 1 / H(u, v)   when H(u, v) is not 0
+   H'(u, v) = 0             otherwise
+```
+Better than the plain inverse, but still noise sensitive.
 
-**3. Wiener filter** — gives the "optimal trade off between filtering and noise smoothing" by minimising the mean square error:
+**3. Wiener filter (minimum mean square error filter)** — gives the "optimal trade off between filtering and noise smoothing" by minimising the mean square error. It uses the statistics of both noise and original image:
 ```
                        H'(u, v)
    H(u, v) = -----------------------------------
               |H(u, v)|^2 + Sn(u, v) / Sf(u, v)
 
-   Noise only:  W(u,v) = SNR / (1 + SNR)
-   Blur only:   W(u,v) = 1 / H(u,v)
+   Noise only (no blur):  W(u,v) = 1 / (1 + Sn/Sf) = SNR / (1 + SNR)
+   Blur only (no noise):  W(u,v) = 1 / H(u,v)
 ```
-It adapts to both the noise and the blur. `Sn/Sf` is the noise-to-signal power ratio.
+`Sn` = noise power spectrum, `Sf` = signal power spectrum, `Sn/Sf` = noise-to-signal ratio. Note that with zero noise the Wiener filter becomes the plain inverse filter.
+
+| Filter | Handles noise? | Idea |
+|---|---|---|
+| Inverse | No | Divide by H |
+| Pseudo inverse | Poorly | Divide by H only where H is not 0 |
+| Wiener | Yes (best) | Minimise mean square error |
 
 ```mermaid
 flowchart LR
@@ -2300,13 +2653,42 @@ flowchart LR
 Restoration runs the degradation model backwards — which is why you must know the model before you can restore.
 
 ### Limitations of these filters
-They are not matched to human visual perception; they cannot handle **non-stationary** noise (noise whose statistics change across the image); and they struggle with **spatially variant** blur (blur that differs from region to region).
+They are not matched to human visual perception; they cannot handle **non-stationary** noise (noise whose statistics change across the image); and they struggle with **spatially variant** blur (blur that differs from region to region). Other restoration filters in the literature are constrained least squares (CLS) and the geometric mean filter *(from search summary)*.
 
-*Source (GfG): noise-models-in-digital-image-processing, types-of-restoration-filters, image-restoration-using-spatial-filtering (search summary), image-processing-techniques-types-applications — https://www.geeksforgeeks.org/computer-vision/noise-models-in-digital-image-processing/*
+### Common exam traps & quick MCQ facts
+- Degradation model: `g = h * f + n`.
+- Gaussian noise: sensor / electronic noise, poor light, high temperature.
+- Salt-and-pepper = impulse noise; remove with the **median filter**.
+- Rayleigh noise: range imaging. Erlang/exponential: laser imaging.
+- Exponential noise is a special case of gamma with b = 1.
+- Uniform noise: rarely real, used in simulations.
+- Uniform variance = (b-a)^2 / 12; exponential mean = 1/a.
+- Unipolar impulse noise: only Pa or only Pb is non-zero.
+- Inverse filtering amplifies noise where H is small.
+- Wiener = minimum mean square error filter.
+- Wiener with no blur: `SNR / (1 + SNR)`.
+- Enhancement is subjective; restoration is objective.
+
+### How to answer the previous questions
+- **"Name and explain noise models."** Write the degradation equation, then the six-row PDF table, one line on the source of each.
+- **"Which filter removes salt-and-pepper noise?"** Median filter; show the small 3 x 3 example.
+- **"Difference between enhancement and restoration."** Use the comparison table.
+- **"Explain the inverse, pseudo inverse and Wiener filters."** Give each formula and the noise weakness; Wiener = optimal MSE.
+- **"What are the limitations of restoration filters?"** Visual perception, non-stationary noise, spatially variant blur.
+
+*Source (GfG): noise-models-in-digital-image-processing, types-of-restoration-filters, image-restoration-using-spatial-filtering (search summary), image-processing-algorithms-in-computer-vision, image-processing-techniques-types-applications — https://www.geeksforgeeks.org/computer-vision/noise-models-in-digital-image-processing/ , https://www.geeksforgeeks.org/computer-vision/types-of-restoration-filters/ , https://www.geeksforgeeks.org/computer-vision/image-processing-algorithms-in-computer-vision/ (the median-filter worked example is own working, not from GfG)*
 
 ## Image File Formats & File Size Calculation (0, 0)
 
 **Why it may come:** the paper already asks what a raster image is and lists formats. "Difference between JPEG and PNG", "which format supports transparency / animation", and the image-size numerical are all natural follow-ups and are easy marks.
+
+### Why file formats matter (simple idea)
+A file format is the "container" that decides how pixel data is stored. Image formats determine how visual content is stored, displayed and shared. The choice affects quality, file size, loading speed and device compatibility. Two big questions decide everything: is it **lossy or lossless**, and is it **raster or vector**?
+
+- **Lossless** — every pixel can be recovered exactly (PNG, GIF, TIFF, BMP).
+- **Lossy** — some information is thrown away to get a smaller file (JPEG, lossy WebP).
+- **Raster** — a grid of pixels; pixelates when enlarged.
+- **Vector** — shapes and equations (lines, curves); stays sharp at any size.
 
 ### Comparison of the common formats
 | Format | Compression | Colours | Transparency | Animation | Best use |
@@ -2323,12 +2705,28 @@ They are not matched to human visual perception; they cannot handle **non-statio
 | **EPS / SVG** | Vector | Unlimited | N/A | No | Logos, print-ready design |
 
 ### The key distinctions
-- **JPEG** is lossy — "some data is lost but that loss is very less". It handles millions of colours, so it is the right choice for photographs, but it is poor for transparency and for crisp edges such as text.
-- **PNG** is lossless and was designed to **replace GIF**, because GIF supports only 256 colours while PNG supports 16 million. PNG keeps transparency, so it is right for logos, icons and screenshots.
+- **JPEG** (Joint Photographic Experts Group; `.jpg`, `.jpeg`) is lossy — "some data is lost but that loss is very less". It handles millions of colours, so it is the right choice for photographs, but it is poor for transparency and for crisp edges such as text.
+- **PNG** (Portable Network Graphics) is lossless and was designed to **replace GIF**, because GIF supports only 256 colours while PNG supports 16 million. PNG keeps transparency, so it is right for logos, icons and screenshots. "Retains all the image data and quality without losing any details."
 - **GIF** is lossless, small, and the only one of the classic three that supports **animation**. Its 256-colour limit rules it out for detailed pictures.
-- **TIFF** stores image data without losing anything and typically performs no compression at all. Quality is high, size is large — used in professional printing.
-- **WebP and AVIF** are modern formats giving better compression than the traditional ones, which speeds up websites without losing quality.
-- **Vector formats (EPS, SVG)** stay sharp at any size; every raster format above pixelates when enlarged.
+- **TIFF** stores image data without losing anything and typically performs no compression at all ("no compression, highest image quality"). Quality is high, size is large — used in professional printing and archiving.
+- **BMP** (bitmap) was developed by Microsoft for Windows; usually uncompressed, so files are large.
+- **WebP** was created by Google to replace JPEG-style formats; **AVIF** compresses better than both WebP and JPEG. Both speed up websites without visible loss.
+- **HEIF** can store multiple images in one file (bursts, Live Photos) — popular on phones.
+- **RAW** holds the maximum sensor data, like a digital negative, for professional editing.
+- **Vector formats (EPS, SVG)** "scale infinitely without quality loss"; every raster format above pixelates when enlarged.
+
+### JPEG vs PNG (the favourite comparison)
+| Aspect | JPEG | PNG |
+|---|---|---|
+| Full name | Joint Photographic Experts Group | Portable Network Graphics |
+| Compression | Lossy | Lossless |
+| Data loss | Yes | No |
+| File size | Generally smaller | Larger |
+| Transparency | Not supported | Supported |
+| Extension | .jpg, .jpeg | .png |
+| Primary use | Photography | Graphics, logos, text, icons |
+
+Formats that support transparency: **PNG, SVG, WebP, GIF**. JPEG shows a solid background.
 
 ### File size calculation
 An uncompressed raster image's size follows directly from its resolution and bit depth:
@@ -2337,17 +2735,24 @@ An uncompressed raster image's size follows directly from its resolution and bit
    Size (bits)  = width x height x bit-depth
    Size (bytes) = width x height x bit-depth / 8
 ```
+Bit depth = bits per pixel: 1 for black/white, 8 for grayscale, 24 for true colour (8 each for R, G, B).
 
 GfG's own example confirms it: a **1000 × 1000 black-and-white image = 8 million bits** (that is 1000 × 1000 × 8).
 
 Worked examples *(arithmetic worked out here, formula from GfG's example)*:
 ```
-   1920 x 1080, 24-bit colour  = 1920 x 1080 x 24 / 8
-                               = 6,220,800 bytes  ~= 6 MB
+   1. 1920 x 1080, 24-bit colour  = 1920 x 1080 x 24 / 8
+                                  = 6,220,800 bytes  ~= 6 MB
 
-   640 x 480, 8-bit grayscale  = 640 x 480 x 8 / 8
-                               = 307,200 bytes   ~= 300 KB
+   2. 640 x 480, 8-bit grayscale  = 640 x 480 x 8 / 8
+                                  = 307,200 bytes   ~= 300 KB
+
+   3. 800 x 600, 1-bit binary     = 800 x 600 x 1 / 8
+                                  = 60,000 bytes    ~= 58.6 KB
+
+   4. Number of colours for n bits = 2^n   (8 bits -> 256, 24 bits -> 16,777,216)
 ```
+Compression ratio (own working): `ratio = original size / compressed size`. If the 6.2 MB image becomes a 620 KB JPEG, the ratio is about 10 : 1.
 
 ```mermaid
 flowchart LR
@@ -2366,7 +2771,28 @@ The first question about any format is always the same: does it throw informatio
 - Print or archive master → **TIFF** or **RAW**.
 - Anything that must scale (logo on a billboard and on a card) → **SVG / EPS**, a vector format.
 
-*Source (GfG): image-formats, difference-between-jpeg-and-png, difference-between-jpeg-and-gif, difference-between-png-and-gif (search summary), what-is-image-compression — https://www.geeksforgeeks.org/techtips/image-formats/*
+### Common exam traps & quick MCQ facts
+- JPEG = lossy; PNG, GIF, TIFF, BMP = lossless.
+- PNG supports up to **16 million** colours; GIF only **256**.
+- GIF is the classic format that supports **animation** (WebP and AVIF do too).
+- PNG was made to replace GIF.
+- TIFF: no compression, highest quality, large size.
+- BMP: developed by Microsoft for Windows.
+- WebP: created by Google.
+- JPEG does not support transparency.
+- Vector formats: SVG, EPS — no quality loss on scaling.
+- Size in bytes = width × height × bits per pixel / 8.
+- 24-bit colour = 16,777,216 colours (2^24).
+
+### How to answer the previous questions
+- **"JPEG vs PNG."** Use the comparison table: lossy vs lossless, size, transparency, use.
+- **"Which format supports transparency / animation?"** PNG, SVG, WebP, GIF for transparency; GIF (and WebP, AVIF) for animation.
+- **"List image formats with features."** Reproduce the main table, one line each.
+- **"Compute the file size of an image."** Multiply width × height × bit depth, divide by 8, convert to KB/MB (divide by 1024).
+- **"Lossy vs lossless."** Define both and give examples from the table.
+- **"Raster vs vector."** Pixels vs mathematical shapes; scaling behaviour.
+
+*Source (GfG): image-formats, difference-between-jpeg-and-png, difference-between-jpeg-and-gif, difference-between-png-and-gif (search summary), what-is-image-compression — https://www.geeksforgeeks.org/techtips/image-formats/ , https://www.geeksforgeeks.org/computer-graphics/difference-between-jpeg-and-png/ (worked file-size examples 2-4 and the compression ratio are own working, not from GfG)*
 
 ## Image Resizing, Interpolation & Geometric Transformations (0, 0)
 
@@ -2376,13 +2802,22 @@ The first question about any format is always the same: does it throw informatio
 A geometric transformation changes **where** pixels are, not what colour they are. The usual ones are:
 - **Translation** — shifting the image.
 - **Rotation** — turning it about a point. "The rotation of an image is a geometric transformation."
-- **Scaling** — making it bigger or smaller.
-- **Flipping** — mirroring it.
+- **Scaling** — making it bigger or smaller (resizing).
+- **Flipping** — mirroring it, horizontally or vertically.
 - **Cropping** — keeping a part of it.
 
-These are the core operations of **image augmentation**, where a dataset is enlarged by producing rotated, flipped, scaled and cropped copies of the training images, along with colour adjustments (brightness, contrast, saturation, hue) and added noise.
+Coordinate formulas *(own working, not from GfG)*:
+```
+   Translation : x' = x + tx,         y' = y + ty
+   Scaling     : x' = sx * x,         y' = sy * y
+   Rotation    : x' = x cos(t) - y sin(t)
+                 y' = x sin(t) + y cos(t)
+```
+Example: rotating point (1, 0) by 90 degrees gives x' = 0, y' = 1.
 
-The problem in every one of them is the same: after the transformation, a destination pixel usually lands **between** source pixels. Its value must be guessed. That guessing is **interpolation**.
+These are also the core operations of **image augmentation**, where a dataset is enlarged by producing rotated, flipped, scaled and cropped copies of the training images, along with colour adjustments (brightness, contrast, saturation, hue) and added random noise.
+
+The problem in every one of them is the same: after the transformation, a destination pixel usually lands **between** source pixels. Its value must be guessed. That guessing is **interpolation**. Two ways to map: *forward mapping* (push each source pixel to the output; leaves holes) and *backward mapping* (for each output pixel, look back into the source; no holes — preferred) *(own working, not from GfG)*.
 
 ### The three interpolation methods
 **1. Nearest neighbour**
@@ -2391,9 +2826,10 @@ The problem in every one of them is the same: after the transformation, a destin
 - Result is **blocky**; it produces "mosaic and saw tooth phenomena" — visible staircase edges.
 
 **2. Bilinear**
-- "An extension of linear interpolation to a two-dimensional space" — approximates the value by sampling **4 nearest** grid points and taking their weighted average.
+- "An extension of linear interpolation to a two-dimensional space" — approximates the value by sampling the **4 nearest** grid points and taking their weighted average.
+- Linear interpolation is applied first in the x direction, then in the y direction.
 - Gives "a more gradual change of pixel values as opposed to nearest-neighbor interpolation; there are fewer sharp corners, fewer pivot points".
-- Middle ground on both speed and quality.
+- Middle ground on both speed and quality. Weakness: it **blurs** edges and fine detail.
 
 **3. Bicubic**
 - Goes one step further: "considering the closest 4x4 neighborhood of known pixels — for a complete of 16 pixels".
@@ -2405,6 +2841,32 @@ The problem in every one of them is the same: after the transformation, a destin
 | Nearest neighbour | 1 | Fastest | Blocky, staircase edges |
 | Bilinear | 4 | Medium | Smooth, slightly soft |
 | Bicubic | 16 | Slowest | Best for photographs |
+
+### Bilinear formula and a worked example
+For a new pixel with fractional offsets `xdiff` and `ydiff` inside a cell whose four corners are A (top-left), B (top-right), C (bottom-left), D (bottom-right):
+```
+   New = A(1 - xdiff)(1 - ydiff) + B(xdiff)(1 - ydiff)
+       + C(ydiff)(1 - xdiff)      + D(xdiff)(ydiff)
+```
+**Example** *(numbers are own working; formula from GfG's search summary)*: A = 10, B = 20, C = 30, D = 40, xdiff = 0.5, ydiff = 0.5.
+```
+   New = 10(0.5)(0.5) + 20(0.5)(0.5) + 30(0.5)(0.5) + 40(0.5)(0.5)
+       = 2.5 + 5 + 7.5 + 10
+       = 25
+```
+The point is dead-centre, so the result is the plain average of the four corners. If xdiff = 0.25 and ydiff = 0: New = 10(0.75) + 20(0.25) = 12.5 (it leans towards A).
+
+Nearest neighbour for the same point would simply copy one corner value (for example 10 or 40), which is why edges look jagged.
+
+### Bilinear vs nearest neighbour (GfG)
+| Feature | Bilinear | Nearest neighbour |
+|---|---|---|
+| Pixels used | Four closest | Single nearest |
+| Output | Smooth, continuous | Blocky, jagged |
+| Cost | More work | Very simple, fast |
+| Blurring | Slight | None, sharp transitions |
+| Edges | Smoothed | Stair-step effect |
+| Accuracy | Higher | Lower |
 
 ```mermaid
 flowchart LR
@@ -2418,46 +2880,87 @@ flowchart LR
 ```
 Interpolation never adds real detail — it only decides how convincingly the missing values are invented.
 
+### Code (OpenCV, GfG)
+```python
+import cv2
+nn       = cv2.resize(image, (800, 600), interpolation=cv2.INTER_NEAREST)
+bilinear = cv2.resize(image, (800, 600), interpolation=cv2.INTER_LINEAR)
+bicubic  = cv2.resize(image, (800, 600), interpolation=cv2.INTER_CUBIC)
+```
+Line by line: `cv2.resize` changes the image to the target size; the `interpolation` flag chooses the method. Rotation uses `cv2.getRotationMatrix2D((cols/2, rows/2), 45, 1)` then `cv2.warpAffine`; flipping uses `cv2.flip(image, 1)` for horizontal.
+
 ### Image normalization (the other half of resizing work)
 Before an image goes into a model it is usually rescaled in value as well as in size:
-- **Min-Max scaling** — `(x - min) / (max - min)`, puts values in the range [0, 1].
-- **Z-score normalization** — `(x - mean) / standard_deviation`.
+- **Min-Max scaling** — `(x - min) / (max - min)`, puts values in the range [0, 1]. Example: pixel 100 in an image with min 0, max 200 gives 0.5.
+- **Z-score normalization** — `(x - mean) / standard_deviation`, giving mean 0 and standard deviation 1.
 - **Histogram equalization** — spreads frequent intensity values to enhance contrast.
 
 ### Binarization
 Turning a grayscale image into black and white:
-- **Global thresholding** — one threshold for the whole image; **Otsu's method** finds it automatically.
+- **Global thresholding** — one threshold for the whole image; **Otsu's method** finds it automatically. Best for uniform lighting.
 - **Adaptive thresholding** — region-specific thresholds, needed when illumination varies across the picture.
 
 ### Why this matters
 Up-sampling can never recover lost information. Enlarging a small raster image only spreads the existing pixels further apart and fills the gaps with guesses — which is exactly why vector graphics scale perfectly and raster graphics do not.
 
-*Source (GfG): image-processing-algorithms-in-computer-vision, python-opencv-bicubic-interpolation-for-resizing-image, what-is-bilinear-interpolation (search summary) — https://www.geeksforgeeks.org/computer-vision/image-processing-algorithms-in-computer-vision/*
+### Advantages and limitations of bilinear (GfG)
+Advantages: smoother results, simple and efficient for real-time use, widely applicable (image processing, graphics, GIS). Limitations: blurs high-frequency regions and edges, lower accuracy than bicubic, can lose fine detail. Applications: resizing, rotation, texture mapping in 3-D graphics, zooming.
+
+### Common exam traps & quick MCQ facts
+- Nearest neighbour: 1 pixel, fastest, blocky (staircase / mosaic).
+- Bilinear: 4 pixels, weighted average, smoother, a bit blurry.
+- Bicubic: 4 x 4 = 16 pixels, nearer pixels weigh more, best quality, slowest.
+- OpenCV flags: INTER_NEAREST, INTER_LINEAR, INTER_CUBIC.
+- Geometric transformations move pixels; they do not change colour.
+- Augmentation = rotate, flip, scale, crop + colour changes + noise.
+- Min-Max range is [0, 1]; Z-score gives mean 0, std 1.
+- Otsu = automatic global threshold; adaptive = local thresholds.
+- Enlarging a raster image cannot add real detail.
+- Vector graphics scale without loss; raster graphics pixelate.
+
+### How to answer the previous questions
+- **"Explain nearest neighbour, bilinear and bicubic interpolation."** Three short paragraphs plus the comparison table (1 / 4 / 16 pixels).
+- **"Compute a bilinear value."** Use the four-term formula with the given corner values and offsets.
+- **"Why do images pixelate when enlarged?"** Raster = fixed pixels; interpolation only guesses; vector scales fine.
+- **"What are geometric transformations?"** List translation, rotation, scaling, flipping, cropping; mention coordinate formulas.
+- **"What is image augmentation / normalization?"** Use the sections above.
+
+*Source (GfG): image-processing-algorithms-in-computer-vision, python-opencv-bicubic-interpolation-for-resizing-image, what-is-bilinear-interpolation — https://www.geeksforgeeks.org/computer-vision/image-processing-algorithms-in-computer-vision/ , https://www.geeksforgeeks.org/maths/what-is-bilinear-interpolation/ (coordinate formulas, forward/backward mapping and the numeric examples are own working, not from GfG)*
 
 ## CNN & Deep Learning for Images (0, 0)
 
 **Why it may come:** modern IT papers mix AI into every subject, and step 10 of the fundamental steps explicitly names deep convolutional neural networks as the modern classification method. A short "what is a CNN and what are its layers" answer covers it.
 
-### Why CNNs for images
-CNNs are "a class of deep learning models widely used in computer vision to process and analyze image data". They are inspired by the human visual system and are designed to **keep the spatial relationship between pixels**, which an ordinary fully-connected network throws away.
+### Why CNNs for images (simple idea first)
+A normal neural network treats an image as one long list of numbers and forgets which pixel was next to which. A CNN keeps the neighbourhood. CNNs are "neural network architectures inspired by the human visual system, designed to process image data by capturing spatial relationships between pixels".
+
+Real-life analogy: to recognise a face you first notice small things (edges, curves), then bigger parts (eye, nose), then the whole face. A CNN builds the same hierarchy automatically.
+
+CNNs excel at: learning hierarchical features from edges to complex objects; capturing spatial patterns through convolution; detecting objects regardless of position; and reducing computation by focusing on local regions.
 
 The big gain: they "automatically learn important features from images, videos or audio without manual extraction". Classical image processing needs a human to design an edge detector or a texture descriptor; a CNN learns the equivalent filters from data.
 
-### The layers
+### The layers (GfG)
 | Layer | What it does |
 |---|---|
-| **Input layer** | Takes the image as a 3-D volume (width × height × depth), keeping the spatial structure |
-| **Convolutional layer** | "Applies a set of learnable filters (kernels) that slide over the image and compute the dot product between the filter weights and corresponding image patches" |
-| **Activation layer** | Adds non-linearity element by element — ReLU, Tanh, Leaky ReLU — so the network can learn patterns beyond straight lines |
-| **Pooling layer** | "Reduces width and height while keeping depth unchanged" — max pooling or average pooling; speeds up computation and reduces overfitting |
-| **Flattening** | Turns the multi-dimensional feature maps into a 1-D vector |
+| **Input layer** | Takes the raw image as a 3-D volume (width × height × depth), keeping the spatial structure. Example: 32 × 32 × 3 for an RGB image |
+| **Convolutional layer** | "Applies a set of learnable filters (kernels) that slide over the image and compute the dot product between the filter weights and corresponding image patches". Example: 12 filters give a 32 × 32 × 12 output |
+| **Activation layer** | Adds non-linearity element by element — ReLU, Tanh, Leaky ReLU — so the network can learn patterns beyond straight lines. Size unchanged |
+| **Pooling layer** | "Reduces width and height while keeping depth unchanged" — max pooling or average pooling; speeds up computation and reduces overfitting. Example: 2 × 2 max pool, stride 2: 32 × 32 × 12 becomes 16 × 16 × 12 |
+| **Flattening** | Turns the multi-dimensional feature maps into a 1-D vector. Example: 16 × 16 × 12 becomes 3,072 values |
 | **Fully connected layer** | High-level reasoning on the extracted features; produces class scores |
 | **Output layer** | Sigmoid for two classes, Softmax for many classes, turning scores into probabilities |
 
-### The convolution operation
-A small filter — typically 2×2, 3×3 or 5×5 — slides across the input with a chosen **stride**. At each position there is "element-wise multiplication with the image patch", and the products are summed into one output number. Repeating this across the whole image gives a **feature map**.
+### The convolution operation, step by step
+A small filter — typically 2×2, 3×3 or 5×5 — slides across the input with a chosen **stride**.
+1. Place the filter over an image patch.
+2. Multiply element by element ("element-wise multiplication with the image patch").
+3. Add all the products into one number.
+4. Slide by the stride and repeat. The grid of results is a **feature map**.
 
-Early layers learn **edges**; middle layers learn **textures and shapes**; deep layers learn whole object parts. This is the same hierarchy that classical image processing builds by hand with Sobel masks and morphological operators.
+Multiple filters capture different features. The process keeps spatial relationships while using far fewer learnable parameters than a fully connected network.
+
+**Worked example** *(own working, not from GfG)*: patch `[[1,2],[3,4]]` and filter `[[1,0],[0,1]]`. Products: 1x1 + 2x0 + 3x0 + 4x1 = 1 + 4 = **5**.
 
 **Output size** *(formula not from GfG)*:
 ```
@@ -2465,6 +2968,18 @@ Early layers learn **edges**; middle layers learn **textures and shapes**; deep 
 
    W = input size, F = filter size, P = padding, S = stride
 ```
+Example: W = 32, F = 3, P = 1, S = 1 gives (32 - 3 + 2)/1 + 1 = **32** (same size, called "same" padding). Example 2: W = 7, F = 3, P = 0, S = 2 gives (7 - 3)/2 + 1 = **3**.
+
+Early layers learn **edges**; middle layers learn **textures and shapes**; deep layers learn whole object parts. This is the same hierarchy that classical image processing builds by hand with Sobel masks and morphological operators.
+
+### Edge-detecting kernel (GfG code idea)
+GfG's example uses the Laplacian-style kernel:
+```
+   -1 -1 -1
+   -1  8 -1
+   -1 -1 -1
+```
+Applied as a convolution (`tf.nn.conv2d`, stride 1, padding SAME), it highlights edges. Then ReLU keeps positive values, max pooling (2 × 2, stride 2) shrinks the map, Flatten gives a vector (in GfG's run on a 300 × 300 image: 22,500 values), and a Dense layer with 64 units and ReLU produces a (1, 64) output. This pipeline is the same one the diagram shows.
 
 ```mermaid
 flowchart LR
@@ -2477,11 +2992,30 @@ flowchart LR
 ```
 Convolution extracts features, pooling shrinks them, the dense layers decide what the picture is.
 
+### Pooling example (own working, not from GfG)
+Max pooling 2 × 2, stride 2 on
+```
+   1 3 | 2 4
+   5 6 | 1 0
+   ----+----
+   7 2 | 9 8
+   3 1 | 4 5
+```
+gives `[[6, 4], [7, 9]]` — the largest value from each 2 × 2 block. Average pooling would give the mean of each block instead.
+
 ### Well-known architectures
 **AlexNet**, **VGG-16**, **GoogLeNet / Inception**, **ResNet** (residual connections that allow very deep networks), and **ConvNeXt**. For segmentation: **U-Net**, **FCN**, **SegNet**, **Mask R-CNN**.
 
 ### What CNNs are used for
 Image classification, object detection, image segmentation, face recognition, medical image analysis, and autonomous driving.
+
+### CNN vs classical image processing
+| Point | Classical | CNN |
+|---|---|---|
+| Features | Hand-designed (Sobel, histogram) | Learned from data |
+| Data needed | Little | A lot of labelled data |
+| Interpretability | High | Low (black box) |
+| Accuracy on complex tasks | Limited | High |
 
 ### Advantages
 - Learn features automatically, no manual feature engineering.
@@ -2492,9 +3026,30 @@ Image classification, object detection, image segmentation, face recognition, me
 
 ### Limitations
 - Training is computationally heavy and needs a lot of memory.
-- Overfits easily when data is limited.
+- Overfits easily when data is limited or regularisation is weak.
 - Needs large **labelled** datasets, which are expensive to build.
 - Learned features are hard to interpret — the black-box problem.
 - Sensitive to adversarial examples and to noise.
 
-*Source (GfG): introduction-convolution-neural-network, how-do-convolutional-neural-networks-cnns-work, convolutional-neural-network-cnn-in-machine-learning (search summary), image-segmentation-techniques-and-applications — https://www.geeksforgeeks.org/machine-learning/introduction-convolution-neural-network/*
+### Common exam traps & quick MCQ facts
+- CNN layers in order: input, convolution, activation, pooling, flatten, fully connected, output.
+- Convolution layer = learnable filters (kernels); output = feature maps.
+- Typical kernel sizes: 2×2, 3×3, 5×5.
+- ReLU, Tanh, Leaky ReLU are activations; they add non-linearity.
+- Pooling reduces width and height, not depth.
+- Max pooling 2 × 2, stride 2 halves each spatial size.
+- Sigmoid for binary output; Softmax for multi-class.
+- Flatten converts feature maps to a 1-D vector.
+- ResNet uses residual connections; U-Net is for segmentation.
+- CNNs learn features automatically; classical methods need hand-made features.
+- Main weaknesses: heavy computation, needs labelled data, overfitting, black box.
+
+### How to answer the previous questions
+- **"What is a CNN? Explain its layers."** Definition, then the seven-row layer table and the flowchart.
+- **"How does convolution work?"** Four steps above plus the small numeric example.
+- **"Role of pooling / activation?"** Pooling shrinks and reduces overfitting; activation adds non-linearity.
+- **"Advantages and limitations of CNN."** Use the two lists.
+- **"Applications / famous architectures."** Classification, detection, segmentation, medical, driving; AlexNet, VGG, ResNet, U-Net.
+- **"Compute the output size."** `(W - F + 2P)/S + 1`.
+
+*Source (GfG): introduction-convolution-neural-network, how-do-convolutional-neural-networks-cnns-work, convolutional-neural-network-cnn-in-machine-learning (search summary), image-segmentation-techniques-and-applications — https://www.geeksforgeeks.org/machine-learning/introduction-convolution-neural-network/ (output-size formula, numeric convolution and pooling examples, and the comparison table are own working, not from GfG)*

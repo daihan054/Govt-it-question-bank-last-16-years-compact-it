@@ -9,3 +9,10 @@ done 7 Fundamental Steps in Digital Image Processing
 done 8 Histogram Processing & Histogram Equalization
 done 9 Spatial Filtering - Smoothing & Sharpening
 done 10 Image Compression & JPEG
+done 11 Image Segmentation (Thresholding, Region Growing, Watershed)
+done 12 Image Enhancement & Gray Level Transformations
+done 13 Fourier Transform & the Frequency Domain
+done 14 Noise Models & Image Restoration
+done 15 Image File Formats & File Size Calculation
+done 16 Image Resizing, Interpolation & Geometric Transformations
+done 17 CNN & Deep Learning for Images
