@@ -748,476 +748,1430 @@ Tables hold the data; queries pull out exactly what is needed; forms and reports
 
 ## Excel Cell Referencing (Relative, Absolute & Mixed) (0, 0)
 
-This bank already asks about the formula bar and basic formulas; how a formula's cell references behave when *copied* to other cells is one of the most commonly tested Excel concepts and a very natural next question.
+This bank already asks about the formula bar and basic formulas. How a formula's cell references behave when the formula is *copied* to other cells is one of the most commonly tested Excel ideas, so it is a very natural next question.
+
+### What is a cell reference?
+
+- A **cell** is the box where one row and one column meet. Its **address** is the column letter followed by the row number, e.g. `A2` = column A, row 2.
+- A **cell reference** is that address used inside a formula so Excel knows which data to use. Example: `=A2*B2`.
+- A **range** is a block of cells, written `A1:B5` (top-left : bottom-right).
+- A reference to another sheet uses `!`, e.g. `=Sheet2!A1`.
+
+**Real-life analogy:** a relative reference is like saying "the house next door"; an absolute reference is like giving a full street address. "Next door" changes depending on where you stand; the street address never changes.
 
 ### The three kinds of reference
 
-```
-Relative reference  : e.g. A1 — CHANGES automatically when the formula is
-                       copied to another cell, keeping the same relative
-                       position (default behaviour)
-
-Absolute reference   : e.g. $A$1 — LOCKED with dollar signs on both the column
-                       and the row; stays exactly the same no matter where
-                       the formula is copied
-
-Mixed reference       : e.g. $A1 or A$1 — only the COLUMN or only the ROW is
-                       locked; the other part still moves when copied
-```
-
-### Worked example
+| Type | Example | Column locked? | Row locked? | When copied |
+|---|---|---|---|---|
+| Relative | `A1` | No | No | Both column and row shift |
+| Absolute | `$A$1` | Yes | Yes | Nothing changes |
+| Mixed (column locked) | `$A1` | Yes | No | Only the row shifts |
+| Mixed (row locked) | `A$1` | No | Yes | Only the column shifts |
 
 ```
-Cell B2 contains:  =A2*$D$1     (a price in A2 times a fixed tax rate in D1)
-
-Copied down to B3:  =A3*$D$1    -> A2 became A3 (relative), but $D$1 stayed
-                                   fixed (absolute) — exactly the intended
-                                   behaviour for a constant like a tax rate
+Relative reference  : A1   - CHANGES when the formula is copied, keeping the
+                             same relative position (this is the DEFAULT)
+Absolute reference  : $A$1 - the dollar signs LOCK both column and row
+Mixed reference     : $A1 or A$1 - only one part is locked
 ```
-- Forgetting to lock a reference that should stay fixed (like a tax rate or a fixed total) is one of the most common real-world Excel mistakes, and a favourite exam trap.
 
-| Type | Example | Column locked? | Row locked? |
-|---|---|---|---|
-| Relative | A1 | No | No |
-| Absolute | $A$1 | Yes | Yes |
-| Mixed (column) | $A1 | Yes | No |
-| Mixed (row) | A$1 | No | Yes |
+- The **$ sign** is just a "freeze" switch placed in front of the part of the address that must not move.
+- Relative references have **no** dollar sign. Everything is relative unless you add `$`.
+
+### How copying works (the rule)
+
+When you copy a formula, Excel does **not** copy the text. It remembers the *distance* (how many rows/columns away) of each referenced cell and rebuilds the formula at the new place.
+
+1. Excel notes: "the cell I refer to is 2 columns left and 0 rows up".
+2. You paste the formula into a new cell.
+3. Excel counts the same distance from the **new** cell for every relative part.
+4. Any part with `$` is **not** recalculated; it stays as typed.
 
 ```mermaid
 flowchart LR
-    F[Formula in B2] -->|copy down| C1[B3: relative part shifts]
-    F -->|copy down| C2[B3: absolute part $ stays fixed]
+    F["Formula in E2: =C2/A2"] -->|"copy down one row"| G["E3: =C3/A3"]
+    F -->|"copy right one column"| H["F2: =D2/B2"]
 ```
-The dollar sign is simply a "freeze" switch — put it in front of the part of the address that must never change when the formula is copied elsewhere.
 
-*Source (GfG): Excel Relative and Absolute Cell References — https://www.geeksforgeeks.org/excel/relative-and-absolute-cell-references-in-ms-excel/*
+### Worked example 1 - Relative (default)
+
+```
+E2 contains  =C2/A2
+Copy E2 to E3 -> =C3/A3
+Copy E2 to E4 -> =C4/A4
+```
+Every row gets its own matching numbers. This is what we want when each row has its own data.
+
+### Worked example 2 - Absolute (fixed tax rate)
+
+```
+A: Price     B: Price with tax            D1 = 0.15 (tax rate)
+A2 = 200     B2 = A2*(1+$D$1)
+A3 = 350     B3 = A3*(1+$D$1)   <- copied down from B2
+```
+- `A2` became `A3` (relative part moved).
+- `$D$1` stayed `$D$1` (absolute part locked).
+- Result: B2 = 200 x 1.15 = **230**, B3 = 350 x 1.15 = **402.5**.
+- **Without** the `$` signs, B3 would become `=A3*(1+D2)` and D2 is empty, so the answer would be wrong (just 350). This is the most common real-world Excel mistake.
+
+### Worked example 3 - Mixed (multiplication table)
+
+Build a table with numbers 1-3 down column A and 1-3 across row 1:
+
+```
+        A    B    C    D
+  1          1    2    3
+  2    1
+  3    2
+  4    3
+```
+Type in B2: `=$A2*B$1` then copy to the whole block.
+- `$A2`: column A is locked (always read the row-header), row moves.
+- `B$1`: row 1 is locked (always read the top header), column moves.
+- B2 = 1x1 = 1, C2 = `=$A2*C$1` = 1x2 = 2, B3 = `=$A3*B$1` = 2x1 = 2, D4 = `=$A4*D$1` = 3x3 = 9.
+
+One formula fills the whole table. Using only relative or only absolute references could not do this.
+
+### Worked example 4 - Mixed from the GfG source
+
+```
+Without lock : =B2+A2  copied down -> =B3+A3   (A2 moves to A3)
+Row locked   : =B2+A$2 copied down -> =B3+A$2  (A2 stays fixed)
+```
+
+### The F4 key (very exam friendly)
+
+Edit a formula (press **F2** or double-click), put the cursor on a reference, then press **F4** repeatedly:
+
+| Press | Result | Meaning |
+|---|---|---|
+| Start | `B2` | Relative |
+| 1st F4 | `$B$2` | Absolute |
+| 2nd F4 | `B$2` | Row locked |
+| 3rd F4 | `$B2` | Column locked |
+| 4th F4 | `B2` | Back to relative |
+
+(On many laptops you may need Fn+F4.) *(Laptop note not from GfG.)*
+
+### Whole column / whole row references
+
+- `=SUM(B:B)` adds the entire column B; new numbers you add later are included automatically.
+- `=SUM(2:2)` adds the whole row 2.
+- Excel has **1,048,576 rows**, so "sum from row 6 downward" can be `=SUM(B6:B1048576)`.
+- Cross-sheet: `=Sheet2!A1`.
+
+### Relative vs Absolute vs Mixed - comparison
+
+| Point | Relative | Absolute | Mixed |
+|---|---|---|---|
+| Symbol | none | `$` before column and row | `$` before column OR row |
+| Changes on copy | Yes, both | No | One of them |
+| Typical use | Row-by-row calculation | Constants: tax rate, total, exchange rate | Two-way tables (multiplication table, price grids) |
+| Default? | Yes | No | No |
+
+### Advantages and applications
+
+- Copy one formula to thousands of rows (fast, fewer mistakes).
+- Absolute references keep constants safe (tax, discount, rate, total for percentage = `=B2/$B$10`).
+- Mixed references build cross-tables.
+- Date calculation example from GfG: `=Order Date + Days to Deliver` (relative, one answer per product).
+
+### Common exam traps & quick MCQ facts
+
+- The **default** reference type is **relative**.
+- A dollar sign **before the column letter** locks the column; before the **row number** locks the row.
+- `$A$1` = absolute, `A$1` = mixed (row locked), `$A1` = mixed (column locked).
+- **F4** cycles: `B2` -> `$B$2` -> `B$2` -> `$B2` -> `B2`.
+- If a copied formula gives wrong/zero results because it points to an empty cell, the reference should have been **absolute**.
+- Copying `=C2/A2` from E2 to E3 gives `=C3/A3`.
+- Copying `=C2/$A$2` to row 3 gives `=C3/$A$2`.
+- `Sheet2!A1` refers to a cell on another sheet.
+- Cut-and-paste (move) does **not** change references; **copy**-and-paste does (for relative ones). *(not from GfG)*
+- `A:A` = whole column, `1:1` = whole row.
+- Excel's last row is 1,048,576.
+
+### How to answer the likely questions
+
+- **"What is a relative/absolute/mixed reference?"** - Definition + symbol + one example each (use the table above).
+- **"What does `$A$1` mean?"** - Absolute reference: column and row both locked; it does not change when copied.
+- **"What happens when `=A1+B1` in C1 is copied to C2?"** - It becomes `=A2+B2`.
+- **"Which key toggles between reference types?"** - **F4**.
+- **"Write a formula that multiplies each price by a fixed tax rate in D1."** - `=A2*$D$1`, copy down.
+- **"How can you sum a whole column?"** - `=SUM(B:B)`.
+
+*Source (GfG): Excel Relative and Absolute Cell References, Relative, Absolute and Mixed Cell Reference in Excel, Mixed Cell References in MS Excel — https://www.geeksforgeeks.org/excel/relative-and-absolute-cell-references-in-ms-excel/, https://www.geeksforgeeks.org/excel/cell-references-in-excel/, https://www.geeksforgeeks.org/excel/mixed-cell-references-in-ms-excel/. The multiplication-table example, F2/Fn note and copy-vs-move note are common knowledge (not from GfG).*
 
 ## Excel Pivot Tables & Data Analysis (0, 0)
 
-Once basic formulas and functions are covered, summarising large datasets is the natural next Excel skill exams test, making Pivot Tables a plausible next question.
+Once basic formulas and functions are covered, summarising large datasets is the natural next Excel skill that exams test, which makes Pivot Tables a plausible next question.
 
-### What a Pivot Table does
+### What is a Pivot Table?
 
-A **Pivot Table** summarises, groups and analyses a large dataset using a simple drag-and-drop interface, without writing any formulas.
+A **Pivot Table** is an Excel tool that **summarises, groups, filters and analyses** a large dataset using simple **drag-and-drop**, without writing formulas.
+
+**Analogy:** you have 500 shop receipts on the floor. A pivot table is like sorting them into neat piles by salesperson and writing the total on each pile, in a few seconds.
+
+### Step-by-step: creating a Pivot Table
+
+1. **Prepare data:** put it in a table (rows and columns), give every column a **header**, remove blank rows and blank columns.
+2. **Select** any cell in the data (or highlight the range).
+3. **Insert tab -> PivotTable.** A dialog opens.
+4. Check the **range** and choose where to put it: **New Worksheet** (recommended) or Existing Worksheet.
+5. The **PivotTable Field List** pane appears. **Drag** field names into four areas.
+6. **Format / customise:** Design tab styles, sort and filter arrows, grouping, **Slicers**.
+7. **Refresh** whenever source data changes (**PivotTable Analyze -> Refresh**).
+
+Keyboard shortcut for the insert dialog on Windows: **Alt + N + V**. **Ctrl + A** inside a pivot selects the whole pivot table.
+
+### The four areas
+
+| Area | What it does | Example |
+|---|---|---|
+| **Rows** | Each unique item becomes a row | Salesperson |
+| **Columns** | Each unique item becomes a column | Month |
+| **Values** | Numbers to calculate: Sum, Count, Average, Max, Min | Sum of Amount |
+| **Filters** | Narrow the whole report | Region = Dhaka |
 
 ```
-Insert tab -> PivotTable -> choose the data range -> build the table by
-dragging fields into four areas:
-
-    Rows     : groups data into rows (e.g. by product name)
-    Columns   : groups data into columns (e.g. by month)
-    Values    : the numbers to calculate (sum, count, average...)
-    Filters    : narrows the whole table down (e.g. only one region)
+Insert tab -> PivotTable -> choose range -> drag fields into
+   Rows / Columns / Values / Filters
 ```
-
-### Worked example
-
-```
-Raw data: 500 sales rows with Salesperson, Region, Product, Amount
-
-Pivot Table setup:
-    Rows   = Salesperson
-    Values = Sum of Amount
-
-Result: one row per salesperson, showing their total sales instantly —
-no manual SUMIF needed for each person
-```
-- A pivot table can be **sorted**, **filtered**, and its summary can be recalculated instantly if the source data changes and the table is refreshed.
-- **Pivot Charts** are the chart form of the same summarised data, updating automatically alongside the pivot table.
 
 ```mermaid
 flowchart LR
-    D[Raw data - 100s of rows] --> P[Pivot Table]
-    P --> Rw[Rows - grouping]
-    P --> Vl[Values - sum/count/avg]
-    P --> Fl[Filters - narrow the view]
+    D["Raw data - hundreds of rows"] --> P["Pivot Table"]
+    P --> Rw["Rows - grouping"]
+    P --> Cl["Columns - second grouping"]
+    P --> Vl["Values - sum, count, average"]
+    P --> Fl["Filters - narrow the view"]
 ```
-A pivot table turns a long, unreadable list of raw rows into a short, meaningful summary table in a few clicks.
 
-*Source (GfG): How to Create a Pivot Table in Excel: A Step-by-Step Guide — https://www.geeksforgeeks.org/excel/pivot-tables-in-excel/*
+### Worked example 1 - total per salesperson
+
+Raw data (shortened):
+
+| Salesperson | Region | Product | Amount |
+|---|---|---|---|
+| Rafiq | Dhaka | Pen | 100 |
+| Karim | Dhaka | Book | 300 |
+| Rafiq | Khulna | Book | 200 |
+| Karim | Dhaka | Pen | 50 |
+
+Setup: **Rows = Salesperson**, **Values = Sum of Amount**.
+
+| Row Labels | Sum of Amount |
+|---|---|
+| Karim | 350 |
+| Rafiq | 300 |
+| **Grand Total** | **650** |
+
+No SUMIF needed for each person.
+
+### Worked example 2 - two-way table
+
+Setup: Rows = Salesperson, **Columns = Region**, Values = Sum of Amount.
+
+| | Dhaka | Khulna | Grand Total |
+|---|---|---|---|
+| Karim | 350 | | 350 |
+| Rafiq | 100 | 200 | 300 |
+| **Grand Total** | 450 | 200 | 650 |
+
+### Worked example 3 - change the calculation
+
+Right-click a value -> **Value Field Settings** -> choose **Count**, **Average**, etc. With **Average of Amount**, Karim = (300+50)/2 = **175**, Rafiq = (100+200)/2 = **150**.
+
+### Useful features
+
+- **Sort and filter** using drop-down arrows on the row/column labels.
+- **Grouping:** group dates into months/quarters/years, or numbers into ranges. *(grouping dates is listed by GfG as "group data by dates or number ranges")*
+- **Slicer** (Insert -> Slicer): clickable buttons that filter the pivot.
+- **Pivot Chart:** a chart made from the pivot; it updates with the pivot.
+- **Refresh:** a pivot does **not** auto-update when the source cells change; use **Refresh**. *(not from GfG for the "does not auto-update" detail beyond Step 6)*
+- Pivot styles: Design -> PivotTable Styles.
+
+### Pivot Table vs ordinary formulas / filter
+
+| Point | Pivot Table | Formulas (SUMIF etc.) | AutoFilter |
+|---|---|---|---|
+| Needs formulas? | No | Yes | No |
+| Summarises many groups at once | Yes | One formula per group | No (just hides rows) |
+| Rearrange layout | Drag fields | Rewrite formulas | No |
+| Best for | Reports | Single custom calculations | Looking at a subset |
+
+### Advantages / disadvantages
+
+- Advantages: very fast summaries, no formulas, flexible re-arranging, works on big data, interactive.
+- Disadvantages: needs clean tabular data with headers; must be refreshed after source changes; cannot be built on data with merged/blank header cells. *(last point not from GfG)*
+
+### Common exam traps & quick MCQ facts
+
+- Pivot tables are created from the **Insert** tab.
+- The four field areas: **Rows, Columns, Values, Filters**.
+- Default calculation for numbers is **Sum**; for text it is **Count**. *(not from GfG)*
+- Source data must have **headers** and no blank columns.
+- Update after data change: **PivotTable Analyze -> Refresh**.
+- A **Slicer** is a visual filter.
+- **Pivot Chart** = chart version of a pivot.
+- Pivot table summarises data **without formulas**.
+- Windows shortcut for the dialog: **Alt + N + V**.
+- Best placement choice: **New Worksheet**.
+
+### How to answer the likely questions
+
+- **"What is a Pivot Table? Why use it?"** - Definition + drag-and-drop + four areas + example.
+- **"How do you create one?"** - Give the 7 steps above.
+- **"Which tab has PivotTable?"** - Insert.
+- **"What are Rows, Columns, Values, Filters?"** - Use the table.
+- **"How do you update it?"** - Refresh.
+
+*Source (GfG): How to Create a Pivot Table in Excel: A Step-by-Step Guide — https://www.geeksforgeeks.org/excel/pivot-tables-in-excel/. Worked data examples, default Sum/Count behaviour and comparison table are common knowledge (not from GfG).*
 
 ## Excel Charts & Data Visualization (0, 0)
 
-Since this bank's Excel questions already cover formulas and the interface, turning that data into a visual chart is a natural next practical skill to be tested.
+Since this bank's Excel questions already cover formulas and the interface, turning that data into a visual chart is a natural practical skill to be tested.
 
-### Common chart types
+### What is a chart?
+
+A **chart** is a **visual representation of data**. It turns rows of numbers into a picture so patterns, trends and comparisons are easy to see.
+
+**Analogy:** a table of marks is like a list of names; a column chart is like asking the class to stand in a line sorted by height - you see who is tallest at once.
+
+### Main chart types
+
+| Chart | Shape | Best for | Example |
+|---|---|---|---|
+| **Column** | Vertical bars | Comparing categories | Sales of 5 products |
+| **Bar** | Horizontal bars | Comparing categories (long names) | Country population |
+| **Line** | Points joined by a line | Trend over time | Monthly rainfall |
+| **Pie** | Circle cut into slices | Share of one whole (sums to 100%) | Budget split |
+| **Area** | Line chart with filled area | Trend + total size | Cumulative sales |
+| **Surface** | 3-D landscape | Large data with many variables | Best combinations of two factors |
+| **Combo** | Two chart types mixed | Different kinds of data together | Columns (sales) + line (profit %) |
+| **Scatter, Bubble, Radar, Stock** | Other types | Relationships, 3 variables, multi-criteria, share prices | (GfG lists bubble, stock, radar, PivotChart as other types) |
 
 ```
-Column Chart  : vertical bars, compares values across categories
-Bar Chart     : same idea, but horizontal bars
-Line Chart    : shows a trend over time (e.g. sales over 12 months)
-Pie Chart     : shows each part's share of one whole (must sum to 100%)
-Combo Chart   : mixes two chart types together (e.g. columns + a line)
+Column Chart : vertical bars, compares values across categories
+Bar Chart    : same idea, but horizontal bars
+Line Chart   : shows a trend over time
+Pie Chart    : shows each part's share of one whole
+Area Chart   : line chart with the area under the line filled
+Combo Chart  : mixes two chart types in one chart
 ```
 
-### Creating a chart
+### Creating a chart - step by step
 
-```
-1. Select the data range (including its labels/headers)
-2. Go to the Insert tab -> Charts group
-3. Pick a chart type
-4. Excel builds the chart automatically from the selected data
-```
-
-| Chart type | Best for |
-|---|---|
-| Column/Bar | Comparing categories side by side |
-| Line | Showing a trend over time |
-| Pie | Showing proportions of a whole |
-| Combo | Comparing two different kinds of data together |
-
-- An **interactive chart** can be linked to controls like dropdown lists, slicers or a pivot table, so the chart's data updates automatically based on what the user selects — rather than a fixed, "static" picture.
+1. **Select** the data (include the headers/labels).
+2. Go to the **Insert** tab.
+3. In the **Charts** group, click the chart type you want.
+4. Excel builds the chart automatically from the selected data.
+5. Use **Chart Design** and **Format** tabs (appear when the chart is selected) to change style, colours, add title, axis titles, data labels and legend. *(tab names not from GfG)*
 
 ```mermaid
 flowchart LR
-    D[Selected data range] --> I[Insert tab -> Charts]
-    I --> C1[Column/Bar]
-    I --> C2[Line]
-    I --> C3[Pie]
+    D["Select data range"] --> I["Insert tab - Charts group"]
+    I --> C1["Column or Bar"]
+    I --> C2["Line"]
+    I --> C3["Pie"]
+    I --> C4["Area, Surface, Combo"]
 ```
-Picking the right chart type is really about picking the right *question* the chart should answer — comparison, trend, or proportion.
 
-*Source (GfG): Excel Charts — https://www.geeksforgeeks.org/excel/charts-in-excel/*
+### Parts of a chart
+
+| Part | Meaning |
+|---|---|
+| Chart title | Name of the chart |
+| X-axis (category axis) | Horizontal axis - categories/time |
+| Y-axis (value axis) | Vertical axis - numbers |
+| Legend | Key explaining colours/series |
+| Data series | One set of related values (one column of numbers) |
+| Data labels | Numbers shown on bars/slices |
+| Gridlines | Light lines helping read values |
+
+*(Parts table is common knowledge, not from GfG.)*
+
+### Worked example 1 - which chart?
+
+| Need | Choose |
+|---|---|
+| Compare marks of 6 students | Column chart |
+| Show temperature through 12 months | Line chart |
+| Show that Rent is 40%, Food 30%, Others 30% of income | Pie chart |
+| Show total sales over time with volume emphasised | Area chart |
+
+### Worked example 2 - pie chart arithmetic
+
+Sales: A = 50, B = 30, C = 20 (total 100).
+- Slice sizes: A = 50%, B = 30%, C = 20%.
+- Angles: A = 0.5 x 360 = **180 degrees**, B = 108 degrees, C = 72 degrees (sum 360).
+Pie charts work only with **one data series** of non-negative values. *(angles and single-series rule not from GfG)*
+
+### Worked example 3 - building a quick column chart
+
+Data: A1:B4 with `Month / Sales`, Jan 120, Feb 150, Mar 90.
+Select A1:B4 -> Insert -> Column chart. Result: three vertical bars - Feb tallest.
+
+### Interactive charts
+
+An **interactive chart** is linked to controls such as **drop-down lists, slicers or a pivot table**, so the chart updates when the user chooses something. A normal chart is "static" and stays fixed. A **PivotChart** is the chart form of a pivot table and updates along with it.
+
+### Advantages / disadvantages
+
+- Advantages: easier to understand than numbers, shows trends, good for presentations and reports.
+- Disadvantages: too many categories make a pie chart unreadable; wrong chart type misleads; 3-D effects can distort values. *(not from GfG)*
+
+### Common exam traps & quick MCQ facts
+
+- Charts are inserted from the **Insert** tab -> **Charts** group.
+- **Pie chart** = parts of a whole; one series only.
+- **Line chart** = trend over time.
+- **Column** = vertical bars; **Bar** = horizontal bars (a common trick).
+- **Area chart** = filled line chart.
+- **Surface chart** = 3-D chart.
+- **Combo chart** = two chart types together.
+- Select the data **with headers** before inserting.
+- Shortcut: select data and press **F11** creates a chart on a new sheet; **Alt + F1** creates an embedded chart. *(not from GfG)*
+- **PivotChart** is built from a pivot table.
+
+### How to answer the likely questions
+
+- **"Name the types of chart in Excel."** - List column, bar, line, pie, area, surface (plus combo, scatter, bubble, radar, stock).
+- **"Which chart is best for showing percentages?"** - Pie.
+- **"Which shows change over time?"** - Line.
+- **"How do you create a chart?"** - Select data -> Insert -> Charts group -> pick type.
+- **"Difference between column and bar chart?"** - Vertical vs horizontal bars.
+
+*Source (GfG): Excel Charts, Types of Charts in Excel — https://www.geeksforgeeks.org/excel/charts-in-excel/, https://www.geeksforgeeks.org/excel/types-of-charts-in-excel/ (the second page and the "how to create charts" search results were read; the pie-angle example, chart-parts table, F11/Alt+F1 are common knowledge (not from GfG)).*
 
 ## MS Word Mail Merge (0, 0)
 
-Given this bank's questions on Word's basic features (AutoCorrect, footers, closing the app), Mail Merge — one of Word's most exam-relevant productivity features — is a very plausible next question.
+Given this bank's questions on Word's basic features (AutoCorrect, footers, closing the app), Mail Merge - one of Word's most exam-relevant productivity features - is a very plausible next question.
 
-### What Mail Merge does
+### What is Mail Merge?
 
-**Mail Merge** creates many personalised documents (letters, invitations, labels) from ONE template, automatically pulling each person's details from a data source (a list of names/addresses).
+**Mail Merge** is a Word feature that creates **many personalised documents** (letters, invitations, certificates, labels, envelopes, e-mails) from **one template**, by automatically inserting each person's details from a **data source**.
 
-```
-1. Open the Mailings tab -> Start Mail Merge -> choose the document type
-2. Select Recipients -> Type a New List (or use an existing Excel sheet)
-3. In "Write & Insert Fields", click Insert Merge Field to place placeholders
-   like «FirstName» and «Address» into the template text
-4. Preview Results to check how one real letter will look
-5. Finish & Merge -> Edit Individual Documents -> "All" — creates one
-   separate, personalised letter for every person in the list
-```
-
-### Why it matters
+**Analogy:** a printed wedding card with blank spaces for the guest's name. Mail merge fills the blank for each guest automatically.
 
 ```
 Without Mail Merge : write and edit 100 letters by hand, one at a time
-With Mail Merge     : write ONE template + ONE recipient list -> 100
-                       personalised letters generated automatically
+With Mail Merge    : write ONE template + ONE recipient list ->
+                     100 personalised letters generated automatically
 ```
-- The recipient list is commonly an Excel spreadsheet or an Access table — this is exactly why Mail Merge is often asked together with Excel/Access in the same exam paper.
+
+### The two files / parts
+
+| Part | Also called | Contents |
+|---|---|---|
+| **Main document** | Master document / template | The fixed text of the letter plus **merge fields** |
+| **Data source** | Recipient list | Table of names, addresses etc.; each **row = one record**, each **column = one field** |
+| **Merge field** | Placeholder | Shown like «FirstName»; replaced by data for each record |
+
+The data source can be a **Word table, Excel sheet, Access table, Outlook contacts** or a list typed inside Word. (Excel/Access/Outlook options not from GfG.)
+
+### Step-by-step (as in GfG)
+
+1. **Create the data source:** Mailings tab -> Start Mail Merge group -> **Select Recipients** -> **Type a New List**. In the *New Address List* dialog fill in fields; click **New Entry** for each new record; click OK and save.
+2. **Master document:** open a blank document -> Mailings -> **Start Mail Merge** -> **Letters**.
+3. **Link the data:** Select Recipients -> **Use an Existing List** (choose your file).
+4. **Type the letter** and insert fields: **Write & Insert Fields** group -> **Insert Merge Field** -> choose FirstName, then a space, LastName, press Enter, Address, etc.
+5. **Preview:** **Preview Results** group -> Preview Results to see real data in place of fields.
+6. **Finish:** **Finish group** -> **Finish & Merge** -> **Edit Individual Documents** -> in "Merge to New Document" choose **All** -> OK.
+7. Word makes a new document with **one page per person**. **Save** it.
 
 ```mermaid
 flowchart LR
-    T[One Word Template] --> M[Mail Merge]
-    L[Recipient List - Excel/Access] --> M
-    M --> O1[Letter 1]
-    M --> O2[Letter 2]
-    M --> O3[Letter 3 ...]
+    T["Main document - template"] --> M["Mail Merge"]
+    L["Recipient list - Word, Excel, Access"] --> M
+    M --> O1["Letter 1"]
+    M --> O2["Letter 2"]
+    M --> O3["Letter 3 and so on"]
 ```
-One template plus one data list produces as many personalised documents as there are rows in that list.
 
-*Source (GfG): How to use Mail Merge in MS Word — https://www.geeksforgeeks.org/ms-word/how-to-use-mail-merge-in-ms-word/*
+### Mailings tab groups
+
+| Group | Main commands |
+|---|---|
+| Create | Envelopes, Labels |
+| Start Mail Merge | Start Mail Merge, Select Recipients, Edit Recipient List |
+| Write & Insert Fields | Highlight Merge Fields, Address Block, Greeting Line, Insert Merge Field, Rules |
+| Preview Results | Preview Results, Find Recipient, Check for Errors |
+| Finish | Finish & Merge |
+
+(Group list from general knowledge, not GfG.)
+
+### Document types you can start
+
+Letters, E-mail Messages, Envelopes, Labels, Directory (a catalogue-style list), and Normal Word Document. Choose from **Start Mail Merge**.
+
+### Worked example - invitation letters
+
+Data (Excel): `Name, Address` - Nila / Dhaka; Rahim / Sylhet; Tania / Bogura.
+Template: "Dear «Name», You are invited to our seminar. Venue: «Address» campus."
+Result: **3 letters** (3 records = 3 pages): "Dear Nila ... Dhaka", "Dear Rahim ... Sylhet", "Dear Tania ... Bogura".
+If the list has **n** records, the result has **n** letters.
+
+### Related: Finish & Merge options
+
+| Option | Result |
+|---|---|
+| Edit Individual Documents | Creates one new document with all letters; editable |
+| Print Documents | Sends letters straight to the printer |
+| Send Email Messages | Sends each as an e-mail (needs Outlook) |
+
+### Advantages / disadvantages
+
+- Advantages: saves a lot of time, personalised, fewer typing errors, one change in template changes all letters.
+- Disadvantages: data source must be clean and have proper headers; wrong field names give blanks; needs both files to stay linked. *(not from GfG)*
+
+### Common exam traps & quick MCQ facts
+
+- Mail Merge is on the **Mailings** tab.
+- Two things needed: **main document** and **data source**.
+- A **record** is one row (one person); a **field** is one column.
+- Merge fields look like **«FieldName»**.
+- Use **Preview Results** before merging.
+- **Finish & Merge** completes the merge.
+- Mail merge can make letters, labels, envelopes, emails and directories.
+- The number of output letters = number of records chosen.
+- Data source is often an **Excel sheet** or **Access table**.
+- Mail merge is **not** on the Review or Insert tab.
+
+### How to answer the likely questions
+
+- **"What is Mail Merge? Why use it?"** - Definition + analogy + example (one template, many letters).
+- **"What are the main components?"** - Main document, data source, merge fields.
+- **"Steps of Mail Merge"** - List the 7 steps.
+- **"Which tab?"** - Mailings.
+
+*Source (GfG): How to use Mail Merge in MS Word — https://www.geeksforgeeks.org/ms-word/how-to-use-mail-merge-in-ms-word/. Mailings groups table, finishing options and document-type list are common knowledge (not from GfG).*
 
 ## MS Word Styles, Templates & Track Changes (0, 0)
 
-This bank's Word questions already touch on formatting and document structure (fonts, footers); Styles and collaboration tools are the natural professional-document skills that follow.
+This bank's Word questions already touch on formatting and document structure (fonts, footers). Styles, Templates and review tools are the natural professional-document skills that follow.
 
-### Styles and Templates
+### Styles
 
-```
-Style     : a saved SET of formatting choices (font, size, colour, spacing)
-             given one name, e.g. "Heading 1" — applying it to text changes
-             all those properties at once, and consistently, everywhere it
-             is used
-Template  : a whole pre-built DOCUMENT layout (a resume, a report, a letter)
-             that a new document can be started from, instead of formatting
-             from a blank page every time
-```
-Using Styles instead of manual formatting means changing "Heading 1" once automatically updates *every* heading in the whole document — the same idea as CSS classes in web design.
+A **style** is a **set of predefined formatting instructions** (font, size, colour, spacing, alignment) saved under one name, e.g. "Heading 1". You can use it again and again.
 
-### Track Changes and Review tools
+**Analogy:** a school uniform. Instead of choosing every item for each student, one name ("uniform") applies all of them.
 
-```
-Track Changes  : every edit (insertion, deletion, formatting change) is
-                 recorded with the editor's name and shown in a different
-                 colour, instead of silently overwriting the original text
-Comments       : notes attached to a specific piece of text, for discussion,
-                 without changing the document text itself
-Compare/Combine : Word can compare two versions of the same document and
-                 show exactly what changed between them
-```
+#### Four general types of style
 
-| Feature | What it's for |
-|---|---|
-| Style | Consistent, reusable formatting |
-| Template | A ready-made document starting point |
-| Track Changes | Recording *who* changed *what* |
-| Comments | Discussion without editing the actual text |
+| Type | What it controls | Example |
+|---|---|---|
+| **Paragraph style** | Whole paragraph look (may include character formatting) | Heading 1, Normal, Title |
+| **Character style** | Small parts of text (a word/phrase) | Emphasis, Strong |
+| **Table style** | Header rows, gridlines, accent colours | Grid Table 4 |
+| **List style** | Bullets, numbering, indentation | Bulleted list |
+
+#### Applying a style
+
+1. Select text (character style) or click in the paragraph (paragraph style).
+2. **Home tab** -> **Styles** group (right side). Hover to preview, click to apply.
+3. Keyboard: **Ctrl + Shift + S** opens the Apply Styles box.
+
+#### Changing a style
+
+Modify the style once (right-click -> Modify, or change text and "Update Heading 1 to Match Selection") and **all text using it changes automatically**.
 
 ```mermaid
 flowchart LR
-    S[Style defined once] --> H1[Heading 1 everywhere]
-    S --> H2[Heading 2 everywhere]
-    D[Document] --> TC[Track Changes - edits shown in colour]
+    S["Style Heading 1 defined once"] --> H1["Chapter 1 heading"]
+    S --> H2["Chapter 2 heading"]
+    S --> H3["Chapter 3 heading"]
 ```
-Styles keep formatting consistent across a whole document; Track Changes keeps a transparent record of who changed what — both are essential once a document is shared with more than one person.
 
-*Source (GfG): Introduction to Microsoft Word, Creating New Styles in MS Word — https://www.geeksforgeeks.org/ms-word/introduction-to-microsoft-word/, https://www.geeksforgeeks.org/creating-new-styles-in-ms-word/*
+#### Why use styles (5 benefits, GfG)
+
+1. **Efficiency** - define once, apply many times.
+2. **Easy modification** - edit the style, all instances update.
+3. **Consistency** - clean, professional look.
+4. **Table of Contents** - automatic TOC is built from Heading styles.
+5. **Outline organisation** - easy to see and move sections (Navigation Pane).
+
+### Templates
+
+A **template** is a **ready-made document layout** (with styles, headers, footers, page settings, sometimes text) from which new documents are started.
+
+- Template file extension: **.dotx** (macro-enabled **.dotm**; old Word 97-2003 **.dot**).
+- To create: set up the document -> **File -> Save As -> Word Template (.dotx)**.
+- The default blank document is based on **Normal.dotm**. *(not from GfG)*
+- Examples: resume, report, letter, brochure, invoice.
+
+| Style | Template |
+|---|---|
+| Set of formatting for text | Whole document design |
+| Part of a document | Starting point of a document |
+| Applied inside a document | Chosen when creating a new document |
+
+### Track Changes
+
+**Track Changes** records every edit made to a document - **insertions, deletions, formatting changes and comments** - and shows them in a colour per reviewer so the original text is not silently lost.
+
+#### Steps (GfG)
+
+1. **Review tab -> Tracking group -> Track Changes** (shortcut **Ctrl + Shift + E**).
+2. Choose what to display: **Show Markup** drop-down.
+3. Make edits; they appear coloured. Use **Next / Previous** to move between changes.
+4. **Accept** or **Reject** each change (or all at once).
+5. Switch tracking off, accept/reject all, and save a clean copy.
+6. Optional: **Review -> Protect -> Restrict Editing** so only tracked changes are allowed (can have a password).
+
+#### Markup views
+
+| View | What you see |
+|---|---|
+| **All Markup** | Every change with markers |
+| **Simple Markup** | Clean text with a red line in the margin where changes exist |
+| **No Markup** | Final-looking text; changes hidden but tracking still on |
+| **Original** | The document as it was before changes |
+
+Set your name and initials under **File -> Options -> User Information** so reviewers are identified.
+
+### Comments and Compare
+
+- **Comments:** notes attached to text for discussion (Review -> New Comment) without changing the text.
+- **Compare:** Review -> Compare shows the differences between two versions; **Combine** merges changes from several reviewers into one document. *(not from GfG)*
+
+### Worked example - review workflow
+
+1. Teacher writes report and saves as `report.docx`.
+2. Student turns on Track Changes (Ctrl+Shift+E), deletes a sentence, adds another.
+3. Word shows the deletion struck through and the new text underlined in the student's colour.
+4. Teacher opens it, clicks **Accept** on good edits, **Reject** on bad ones.
+5. Teacher turns off tracking and saves the final clean copy.
+
+### Worked example - style change
+
+A 40-page report has 25 headings in Heading 1 (Arial 14 black). You modify Heading 1 to Times New Roman 16 blue once -> all 25 headings update. Doing this by hand would take 25 edits and could miss some.
+
+### Common exam traps & quick MCQ facts
+
+- Track Changes is on the **Review** tab; shortcut **Ctrl + Shift + E**.
+- Template extension: **.dotx**.
+- Style types: paragraph, character, table, list.
+- Styles are in the **Home** tab; **Ctrl + Shift + S** applies a style.
+- **Heading styles** are needed for an automatic **Table of Contents**.
+- Turning Track Changes off does **not** remove existing tracked changes; you must accept or reject them.
+- **No Markup** hides changes but they still exist.
+- **Accept** keeps the edit, **Reject** restores the original.
+- A comment does not change the text.
+- Styles give **consistency**; templates give a **starting layout**.
+
+### How to answer the likely questions
+
+- **"What is a style in Word? Types?"** - Definition + four types + benefits.
+- **"What is a template? Its extension?"** - Reusable layout; .dotx.
+- **"What is Track Changes? How to turn it on?"** - Records edits; Review -> Track Changes (Ctrl+Shift+E).
+- **"Difference between style and template?"** - Use the table above.
+- **"Which feature builds a Table of Contents automatically?"** - Heading styles.
+
+*Source (GfG): Applying Styles in MS Word, Track Changes in MS Word, Customizing Styles in MS Word (search result), Introduction to Microsoft Word — https://www.geeksforgeeks.org/ms-word/applying-styles-in-ms-word/, https://www.geeksforgeeks.org/ms-word/track-changes-in-ms-word/, https://www.geeksforgeeks.org/ms-word/customizing-styles-in-ms-word/, https://www.geeksforgeeks.org/ms-word/introduction-to-microsoft-word/. Template extensions (.dotm/.dot), Normal.dotm, Compare/Combine details are common knowledge (not from GfG).*
 
 ## PowerPoint Animations, Transitions & Slide Master (0, 0)
 
-This bank's PowerPoint questions already mention file formats and the F5 shortcut; the natural next step is the design tools that make a presentation look professional and consistent.
+This bank's PowerPoint questions already mention file formats and the F5 shortcut. The natural next step is the design tools that make a presentation look professional and consistent: Slide Master, Transitions and Animations.
 
-### Slide Master — one change, every slide
+### Slide Master - one change, every slide
 
-The **Slide Master** is the single most powerful design tool in PowerPoint: any change made here (font, colour scheme, logo, background) is automatically applied to **every slide** using that layout.
+The **Slide Master** is the top slide in a hidden "design layer" of the presentation. GfG calls it "the most powerful tool in PowerPoint for creating a consistent look". Any change made here is **automatically applied to all slides** that use it.
 
-```
-View tab -> Slide Master -> edit the master slide at the TOP (controls the
-                              whole design) -> individual LAYOUTS below it
-                              (Title Slide, Title and Content, etc.)
+**Analogy:** a school's letterhead paper. Print the logo once on the paper and every letter carries it.
 
-Add a logo/footer here once -> it appears on EVERY slide automatically
-Close Master View -> returns to the Normal editing view
-```
+#### How to open it
 
-### Animations vs Transitions (recap with more detail)
+1. **View tab -> Slide Master.**
+2. At the top is the **main Slide Master** (controls the overall design).
+3. Below it are many **layouts**: Title Slide, Title and Content, Two Content, etc.
 
-```
-Animation   : movement of ONE object on a slide — entrance, emphasis, or
-              exit effects (fly in, fade, spin...)
-Transition   : the effect used when moving from ONE SLIDE to the NEXT
-              (fade, wipe, push, morph...)
-```
-- Both are controlled from their own ribbon tabs (**Animations** tab for objects, **Transitions** tab for slide changes), and both can be set to trigger automatically after a timed delay, or on a mouse click.
+#### What you can customise
+
+| Task | How |
+|---|---|
+| Fonts and colours | Select the main master -> Slide Master tab -> **Colors** / **Fonts** |
+| Logo or footer | Insert -> Pictures (logo) or Text Box -> place it; it appears on every slide |
+| Background | Right-click -> **Format Background** -> solid, gradient or picture; **Apply to All** |
+| One layout only | Click the layout -> move/resize/remove placeholders, add elements |
+| Placeholders shown | Slide Master tab -> tick/untick **Title, Footers, Date** |
+
+#### Finishing
+
+Click **Close Master View** (Slide Master tab) to return to **Normal** view. All existing and new slides now follow the new design.
 
 ```mermaid
 flowchart TD
-    SM[Slide Master] --> L1[Layout: Title Slide]
-    SM --> L2[Layout: Title and Content]
-    SM -->|logo/font/colour set once| All[Applied to every slide]
+    SM["Slide Master - top"] --> L1["Layout: Title Slide"]
+    SM --> L2["Layout: Title and Content"]
+    SM --> L3["Layout: Two Content"]
+    SM -->|"logo, font and colour set once"| All["Applied to every slide"]
 ```
-Editing the Slide Master is like editing a template that every other slide inherits from — the fastest way to keep a whole deck visually consistent.
 
-*Source (GfG): How to use Slide Master PowerPoint — https://www.geeksforgeeks.org/powerpoint/how-to-use-slide-master-in-powerpoint/*
+#### Three master types
+
+| Master | Controls |
+|---|---|
+| **Slide Master** | Look of slides on screen |
+| **Handout Master** | Printed handouts (e.g. 6 slides per page) |
+| **Notes Master** | Printed notes pages |
+
+### Transitions vs Animations
+
+| Point | **Transition** | **Animation** |
+|---|---|---|
+| What moves | The change from **one slide to the next** | An **object** (text, picture, shape, chart) **inside** a slide |
+| Ribbon tab | **Transitions** | **Animations** |
+| Examples | Fade, Push, Wipe, Morph | Fly In, Appear, Spin, Fade |
+| Applies to | The whole slide | One selected object |
+
+### Transitions - steps (GfG)
+
+1. Select a slide in the left panel.
+2. **Transitions tab** -> **Transition to This Slide** group -> click an effect (preview plays).
+3. Customise: **Duration** (seconds), **Effect Options** (direction), sound.
+4. **Apply To All** to use it on every slide.
+5. Advance: **On Mouse Click** (manual) and/or **After: 00:05** (automatic timer).
+6. **Preview** to test.
+
+### Animations - steps (GfG)
+
+1. Click the text, picture, shape or chart.
+2. **Animations tab** -> pick an effect from the gallery.
+3. Change **Effect Options**, duration, **Start** (On Click, With Previous, After Previous), delay.
+4. **Add Animation** to put more than one effect on the same object.
+5. Open the **Animation Pane** to see order and timing of all effects.
+6. **Preview** before presenting.
+7. To copy an animation to another object use **Animation Painter**. *(Animation Painter is mentioned by GfG for applying across slides.)*
+
+#### Four animation types
+
+| Type | Meaning | Colour in many versions |
+|---|---|---|
+| **Entrance** | Object appears | Green |
+| **Emphasis** | Highlights an object already on slide | Yellow |
+| **Exit** | Object disappears | Red |
+| **Motion Paths** | Object moves along a path | (lines) |
+
+(Colour coding not from GfG.)
+
+### Worked example - a consistent 20-slide deck
+
+1. View -> Slide Master.
+2. Click the top master. Set Fonts = Arial, Colors = Blue.
+3. Insert -> Pictures: put the college logo in the top-right corner.
+4. Format Background -> light grey, Apply to All.
+5. Close Master View.
+Result: all 20 slides now have the same font, colours, logo and background. If the logo changes later, you replace it once.
+
+### Worked example - bullet points appearing one by one
+
+1. Click the bullet text box.
+2. Animations -> **Appear** (or Fade).
+3. Effect Options -> **By Paragraph**; Start = On Click.
+4. In slide show each click shows the next bullet.
+
+### Best practices (GfG)
+
+- Do not overuse effects.
+- Keep consistency (same transition throughout).
+- Time animations properly.
+- Always preview before presenting.
+- Use simple transitions like Fade or Morph for a polished look.
+
+### Common exam traps & quick MCQ facts
+
+- Slide Master: **View tab -> Slide Master**.
+- Changes in the master apply to **all slides**.
+- Transitions are **between slides**; animations are **on objects**.
+- Four animation types: **Entrance, Emphasis, Exit, Motion Paths**.
+- **Apply To All** (Transitions tab) uses one transition everywhere.
+- Timing options: **On Mouse Click** and **After**.
+- **Animation Pane** lists effects in order.
+- Close Slide Master with **Close Master View**.
+- **Handout Master** = printing handouts.
+- F5 = start show from first slide; Shift+F5 = from current slide.
+
+### How to answer the likely questions
+
+- **"What is Slide Master? Why use it?"** - Definition + logo/font example + steps.
+- **"Difference between animation and transition?"** - Table above.
+- **"Name the types of animation."** - Entrance, Emphasis, Exit, Motion Paths.
+- **"How to add a logo to all slides?"** - Put it on the Slide Master.
+- **"Which tab applies slide-change effects?"** - Transitions.
+
+*Source (GfG): How to use Slide Master PowerPoint, How to Apply Transitions to Slides in MS PowerPoint, How to Add Animation to a PowerPoint — https://www.geeksforgeeks.org/powerpoint/how-to-use-slide-master-in-powerpoint/, https://www.geeksforgeeks.org/applying-transitions-to-slides-in-ms-powerpoint/, https://www.geeksforgeeks.org/powerpoint/how-to-use-animation-pane-in-ms-powerpoint/. Handout/Notes master table, animation colour coding and the worked examples are common knowledge (not from GfG).*
 
 ## MS Access Queries & SQL Functions (0, 0)
 
-Since this bank's one Access question already tests knowledge of Access's *objects* (including Query), a deeper question on how queries actually retrieve data is a plausible next step.
+Since this bank's one Access question already tests the *objects* of Access (including Query), a deeper question on how queries retrieve data and which built-in functions exist is a plausible next step.
 
-### What a query does
+### What is a query?
 
-A **query** asks a specific question of the database and returns only the matching records — instead of scrolling through a whole table by hand.
+A **query** asks a specific question of the database and returns **only the matching records**, instead of scrolling through a whole table by hand.
 
 ```
 Example: "show all customers from Dhaka who ordered more than 5 items"
--> a query with two CONDITIONS, built visually (drag-and-drop) or in SQL
+-> a query with two CONDITIONS, built visually (Design View) or in SQL
 ```
 
-### Useful built-in Access functions
+**Analogy:** asking the librarian "bring me all books by this author after 2015" rather than searching every shelf yourself.
 
-```
-Avg()        : average of a set of numbers
-First() / Last() : the value from the first / last record in a result set
-DSum() / DAvg()   : sum / average calculated dynamically ACROSS a whole
-                     table or query, based on given criteria — useful
-                     directly inside forms and reports
-LCase() / UCase() : convert text to lower-case / UPPER-CASE
-Split()            : breaks one text string into multiple parts
-```
-
-- Access queries can also **modify** data (update, delete, append records), not only retrieve it — which is why the source material describes them as commands that "retrieve, modify, and insert data."
-- Under the hood, every visual query in Access is really just an SQL statement — Access simply gives it a graphical builder so the user doesn't have to type SQL directly, though the raw SQL can still be viewed and edited.
+- Access queries can also **modify** data (update, delete, append, make table), not only retrieve it.
+- Every visual query is really an **SQL statement**; Access gives a drag-and-drop grid (**Design View**) and you can switch to **SQL View** to see or edit the code.
+- A saved query can be re-run later; it fetches whatever matches *at that moment*.
 
 ```mermaid
 flowchart LR
-    T1[Table: Customers] --> Q[Query - conditions]
-    T2[Table: Orders] --> Q
-    Q --> R[Matching records only]
+    T1["Table: Customers"] --> Q["Query with conditions"]
+    T2["Table: Orders"] --> Q
+    Q --> R["Matching records only"]
 ```
-A query is simply a saved filter/question aimed at one or more tables — run it again later and it re-fetches whatever currently matches.
 
-*Source (GfG): MS Access – A GUI Database, DSum() and DAvg() Functions MS Access — https://www.geeksforgeeks.org/dbms/ms-access-a-gui-database/, https://www.geeksforgeeks.org/sql/dsum-and-davg-functions-ms-access/*
+### Types of Access queries
+
+| Query | Purpose | SQL keyword |
+|---|---|---|
+| **Select** | Read/retrieve data (the default) | SELECT |
+| **Parameter** | Asks the user for a value when run | WHERE x = [Enter value] |
+| **Crosstab** | Summarises in rows and columns (like a pivot) | TRANSFORM ... PIVOT |
+| **Make-Table** | Saves result as a new table | SELECT ... INTO |
+| **Append** | Adds records to an existing table | INSERT INTO |
+| **Update** | Changes values in many records | UPDATE ... SET |
+| **Delete** | Removes records | DELETE FROM |
+
+(Types table is common knowledge, not from GfG.)
+
+### Basic SQL pattern
+
+```sql
+SELECT Name, City
+FROM Customers
+WHERE City = "Dhaka" AND Orders > 5
+ORDER BY Name;
+```
+- `SELECT` chooses columns, `FROM` chooses the table, `WHERE` filters rows, `ORDER BY` sorts.
+- Output: only the Dhaka customers with more than 5 orders, sorted by name.
+- In Access, dates use `#` (e.g. `#2024-09-20#`) and text uses quotes.
+
+### Built-in functions (from GfG)
+
+| Group | Function | What it does |
+|---|---|---|
+| Aggregate | `Avg()` | Average of numbers |
+| Aggregate | `First(expr)` / `Last(expr)` | Value from the **first / last record** of the result |
+| Domain aggregate | `DSum(expr, domain, [criteria])` | Sum over a table/query with a condition |
+| Domain aggregate | `DAvg(expr, domain, [criteria])` | Average over a table/query with a condition |
+| Maths | `Abs()` | Positive (absolute) value |
+| Date | `Date()` | Current system date (no time) |
+| Date | `Now()` | Current date **and time** |
+| Date | `DateAdd(interval, number, date)` | Add/subtract a time interval |
+| Date | `Day()`, `Hour()`, `MonthName()` | Parts of a date |
+| Text | `Left(str, n)` / `Right(str, n)` | First / last n characters |
+| Text | `InStr()` / `InStrRev()` | Position of first / last occurrence of a substring |
+| Text | `LCase()` / `UCase()` | Lower / UPPER case |
+| Text | `Split()` | Breaks a string into parts |
+| Format | `Fix()`, `Format()` | Integer part (truncate) / format values |
+| Finance | `SLN()` | Straight-line depreciation for one period |
+
+### Worked examples (outputs from GfG)
+
+**Left / Right**
+```sql
+SELECT Left("GEEKSFORGEEKS", 3)  AS ExtractString;   -- GEE
+SELECT Right("GEEKSFORGEEKS", 4) AS ExtractString;   -- EEKS
+```
+
+**DSum / DAvg** (table "Product Details")
+```sql
+SELECT DSum("Product_Price", "Product Details") AS Total_Price;                       -- 42000
+SELECT DSum("Product_Price", "Product Details", "Product_Id < 103") AS Total_Price;  -- 25000
+```
+Returns **Null** if no record matches the criteria.
+
+**First / Last** (Employee_Details: 101 Amit, 102 Rahul, 103 Suhani)
+```sql
+SELECT First(Emp_Name) AS FirstEmployee FROM Employee_Details;  -- Amit
+SELECT Last(Emp_Name)  AS LastEmployee  FROM Employee_Details;  -- Suhani
+```
+
+**Date / DateAdd**
+```sql
+SELECT DateAdd("d", 10, Date());        -- today + 10 days
+SELECT DateAdd("m", -3, #2024-09-20#);  -- June 20, 2024
+```
+DateAdd intervals: `yyyy` year, `q` quarter, `m` month, `y` day of year, `d` day, `w` weekday, `ww` week, `h` hour, `n` **minute** (not m!), `s` second.
+
+### Comparison - Date() vs Now(), Left() vs Right()
+
+| Pair | Difference |
+|---|---|
+| `Date()` vs `Now()` | Date only vs date plus time |
+| `Left()` vs `Right()` | Characters taken from the start vs the end |
+| `InStr()` vs `InStrRev()` | Search from the beginning vs from the end |
+| `DSum()` vs `Sum()` | DSum works on any table/query from anywhere (forms/reports) with criteria; Sum is an aggregate inside a GROUP BY query. *(not from GfG)* |
+
+### Common exam traps & quick MCQ facts
+
+- A **Select query** is the default and does not change data.
+- `Date()` has **no time**; `Now()` has date + time.
+- In `DateAdd`, **"m" = month** but **"n" = minute**.
+- `DSum` returns **Null** when nothing matches.
+- `Left("ABCDE", 2)` = AB; `Right("ABCDE", 2)` = DE.
+- `First()` and `Last()` return values from the first/last record.
+- `Abs(-5)` = 5.
+- `LCase` / `UCase` change letter case.
+- Queries are Access **objects** (table, query, form, report, macro, module).
+- Query design uses **Design View** or **SQL View**.
+
+### How to answer the likely questions
+
+- **"What is a query in Access?"** - Definition + example with conditions.
+- **"Types of queries?"** - Table above.
+- **"What does DSum do?"** - Syntax + example output 25000.
+- **"What is the output of `Left("GEEKSFORGEEKS",3)`?"** - GEE.
+- **"Difference between Date() and Now()?"** - Time component.
+
+*Source (GfG): MS Access – A GUI Database, DSum() and DAvg(), First() and Last(), Left() and Right(), Date() and DateAdd() Functions in MS Access — https://www.geeksforgeeks.org/dbms/ms-access-a-gui-database/, https://www.geeksforgeeks.org/sql/dsum-and-davg-functions-ms-access/, https://www.geeksforgeeks.org/sql/first-and-lastfunction-in-ms-access/, https://www.geeksforgeeks.org/sql/left-and-right-function-in-ms-access/, https://www.geeksforgeeks.org/sql/date-and-dateadd-function-in-ms-access/. The query-type table, SQL pattern and DSum-vs-Sum note are common knowledge (not from GfG); Abs/Avg/InStr/MonthName/Now/SLN descriptions come from GfG search-result summaries only.*
 
 ## MS Outlook & Email Basics (0, 0)
 
-MS Outlook is part of the same Microsoft Office suite as Word, Excel, PowerPoint and Access, and is a common general-IT-knowledge topic in Bangladeshi exams, making it a plausible extension once the other Office apps are covered.
+MS Outlook is part of the same Microsoft Office suite as Word, Excel, PowerPoint and Access, and it is a common general-IT topic in Bangladeshi exams, so it is a plausible extension once the other Office apps are covered.
 
-### What Outlook is
+### What is Outlook?
 
-**Microsoft Outlook** is an **email client** — a program that lets a user send, receive and organise email, alongside a calendar, task list and contacts manager, all in one application.
+**Microsoft Outlook** is a **Personal Information Manager (PIM)** from Microsoft. It is most used as an **email client**, together with a **calendar, task list and contacts** manager in one program. It first became available to the public in **1997**.
+
+**Analogy:** Outlook is like a post-office counter window. The letters are kept in the post office (mail server); the window is where you read, send and sort them.
+
+### Forms of Outlook
+
+| Form | Where it runs |
+|---|---|
+| **Desktop app** | Windows / macOS, part of Microsoft 365 / Office |
+| **Outlook Web App (OWA)** | In a web browser, from anywhere |
+| **Mobile app** | iOS and Android |
+
+### Main features
+
+| Area | What it offers |
+|---|---|
+| **Email** | Send, receive, organise; multiple accounts (Gmail, Yahoo, Exchange, IMAP/POP3); rules and filters; **Focused Inbox**; search; flags; folders; schedule send |
+| **Calendar** | Meetings, appointments, reminders, recurring events, multiple calendars, Teams/Zoom links |
+| **Tasks** | Set priority, deadlines, assign, track progress |
+| **Contacts (People)** | Store and sync contact details, contact groups |
+| **Collaboration** | File sharing, group scheduling |
+| **Security** | Two-factor authentication, encryption, spam and phishing protection |
+| **Add-ins** | Small extensions for extra features (task tools, CRM) |
+
+### Client vs server
 
 ```
-Email management  : multiple accounts (Gmail, Yahoo, Exchange, IMAP/POP3);
-                    filters and rules sort incoming mail automatically;
-                    "Focused Inbox" separates important mail from clutter
-Calendar           : schedule meetings, appointments and reminders; can
-                    integrate with tools like Microsoft Teams for video calls
-Tasks               : set priorities and track deadlines
-Contacts (People)   : store and sync contact details
+Email SERVER : where the mailbox really lives (company mail server, Gmail)
+Email CLIENT : the program a user runs to read/send that mail
+               (Outlook is one; a web browser reading Gmail is another)
 ```
-
-### Why it's a "client," specifically
-
-```
-Email SERVER    : where the mailbox actually lives (e.g. a company's mail
-                   server, or Gmail's servers)
-Email CLIENT     : the program a user runs to read/send that mail — Outlook
-                   is one such client; a web browser reading Gmail online is
-                   another
-```
-- Outlook supports add-ins — small extensions that add extra features (task management, CRM integration) directly inside the inbox.
-- Security features include end-to-end encryption options and phishing protection for sensitive mail.
 
 ```mermaid
 flowchart LR
-    U[User] --> O[Outlook - email client]
-    O <--> S[Mail Server - IMAP/POP3/Exchange]
-    O --> C[Calendar]
-    O --> T[Tasks]
+    U["User"] --> O["Outlook - email client"]
+    O <-->|"IMAP, POP3, Exchange, SMTP"| S["Mail server"]
+    O --> C["Calendar"]
+    O --> T["Tasks"]
+    O --> P["Contacts"]
 ```
-Outlook itself stores nothing permanently on the server side — it is the window through which a user reads and manages mail that actually lives on a server.
 
-*Source (GfG): What is Microsoft Outlook? Features, Benefits, History — https://www.geeksforgeeks.org/websites-apps/what-is-microsoft-outlook/*
+### Email protocols (basic)
+
+| Protocol | Job |
+|---|---|
+| **SMTP** | **Sends** mail (client to server, server to server) |
+| **POP3** | **Downloads** mail to the computer (usually removes from server) |
+| **IMAP** | **Syncs** mail; messages stay on the server, many devices see the same mailbox |
+
+(Protocol roles are standard networking facts, not from GfG; GfG's results mention IMAP as an Outlook topic.)
+
+### Parts of an email
+
+| Field | Meaning |
+|---|---|
+| **To** | Main recipient |
+| **Cc** | Carbon copy - visible to everybody |
+| **Bcc** | Blind carbon copy - hidden recipients |
+| **Subject** | Short topic line |
+| **Attachment** | File sent with the mail |
+| **Signature** | Auto-added text at the end |
+
+Address format: `username@domain.com`.
+
+### Outlook folders (usual)
+
+Inbox, Drafts, Sent Items, Deleted Items, Junk Email, Outbox. *(Standard knowledge, not GfG.)*
+
+### Keyboard shortcuts (GfG)
+
+| Action | Windows shortcut |
+|---|---|
+| New email | **Ctrl + N** |
+| Send email | **Ctrl + Enter** |
+| Reply | **Ctrl + R** |
+| Reply All | **Ctrl + Shift + R** |
+| Forward | **Ctrl + F** |
+| Move to folder | Ctrl + Shift + V |
+| Search | **Ctrl + E** |
+| Switch to Calendar | **Ctrl + 2** |
+| Contacts | Ctrl + 3 |
+| Tasks | Ctrl + 4 |
+| Flag for follow up | Ctrl + Shift + G |
+
+### Worked example - sending a meeting mail
+
+1. Ctrl + N for a new message.
+2. To = manager, Cc = team lead, Bcc = HR (hidden).
+3. Subject: "Meeting at 3 pm". Attach agenda.pdf.
+4. Ctrl + Enter to send. Copy lands in **Sent Items**.
+5. Replies by "Reply All" go to To and Cc people (not to Bcc people unless they reply).
+
+### Worked example - organising mail with a rule
+
+Rule: "If sender is newsletter@site.com, move to folder Newsletters." Result: new mails from that address skip the Inbox automatically. Rules, filters and Focused Inbox keep the inbox tidy.
+
+### History (GfG)
+
+Public release 1997 (Outlook 97); cached Exchange mode in 2003; **Ribbon interface in 2007**; cloud-based collaboration in Office 365. Outlook data files use **.pst** (personal folders) and **.ost** (offline). *(.pst/.ost not from GfG)*
+
+### Advantages / disadvantages
+
+- Advantages: all-in-one (mail + calendar + tasks + contacts), multi-account, strong rules and security, works offline with cached mode.
+- Disadvantages: heavy for simple use, paid (part of Microsoft 365), large data files can slow it. *(not from GfG)*
+
+### Common exam traps & quick MCQ facts
+
+- Outlook is an **email client / PIM**, not an email server.
+- Outlook is **not** the same as **Outlook Express** (an old free Windows mail program). *(not from GfG)*
+- **Cc** is visible; **Bcc** is hidden.
+- Sending protocol **SMTP**; receiving **POP3 / IMAP**.
+- First public release: **1997**.
+- **Ctrl + N** new mail; **Ctrl + R** reply; **Ctrl + Shift + R** reply all.
+- **Ctrl + 2** = Calendar.
+- Focused Inbox separates important mail from clutter.
+- Data file extension **.pst**.
+- Outlook has a desktop, web (OWA) and mobile version.
+
+### How to answer the likely questions
+
+- **"What is MS Outlook? Uses?"** - PIM/email client + email, calendar, tasks, contacts.
+- **"Difference between Cc and Bcc?"** - Visible vs hidden copy.
+- **"Which Office program is used for email?"** - Outlook.
+- **"Features of Outlook"** - Use the feature table.
+
+*Source (GfG): What is Microsoft Outlook? Features, Benefits, History; Microsoft Outlook Tutorial: Basic to Advanced (search result); Microsoft Office Keyboard Shortcuts — https://www.geeksforgeeks.org/websites-apps/what-is-microsoft-outlook/, https://www.geeksforgeeks.org/websites-apps/microsoft-outlook-tutorial/, https://www.geeksforgeeks.org/websites-apps/microsoft-office-keyboard-shortcuts/. Protocol table, email fields, folders, .pst, worked examples are common knowledge (not from GfG). The tutorial page was seen only in search results.*
 
 ## Macros & VBA Automation (0, 0)
 
-Since this bank's Excel questions already touch practical productivity (formulas, shortcuts), automating repeated Excel/Word tasks with Macros is a natural, commonly tested next step, especially for "advanced" exam sets.
+Since this bank's Excel questions already touch practical productivity (formulas, shortcuts), automating repeated Excel or Word tasks with Macros is a natural, commonly tested next step, especially for "advanced" exam sets.
 
-### What a macro is
+### What is a macro?
 
-A **macro** is a saved set of instructions that automates a repetitive task — instead of manually repeating the same clicks and formatting every time, the macro replays them with a single click.
+A **macro** is a **saved set of instructions** that automates a repetitive task. Instead of repeating the same clicks every time, you run the macro with one click or a shortcut key.
 
-```
-Recording a macro : perform the actions once while Excel "records" them ->
-                     Excel automatically writes the equivalent VBA code
-Writing manually    : open the VBA Editor and write the code directly, for
-                     more control than recording alone allows
-```
+**Analogy:** a tape recorder for your mouse and keyboard. Record once, play back many times.
 
-### VBA (Visual Basic for Applications)
+### Two ways to create a macro
 
-```
-VBA        : the programming language behind every Office macro
-Module      : a container inside the VBA Editor where macros, subroutines
-              and functions are written and stored
-Workbook_Open() : a special VBA event that can run a macro AUTOMATICALLY
-              every time a workbook is opened
-```
+| Way | How | Best for |
+|---|---|---|
+| **Record** | Do the steps once while Excel records; it writes the VBA code for you | Beginners, simple tasks |
+| **Write** | Open the VBA Editor and type code | Complex logic (loops, conditions) |
 
-### Saving a macro-enabled file
+### Step 1: show the Developer tab
 
-A workbook containing macros must be saved in a **special format** — `.xlsm` (Excel Macro-Enabled Workbook) — instead of the normal `.xlsx`, otherwise the macro code is stripped out when saving.
+The Developer tab is **hidden by default**.
+**File -> Options -> Customize Ribbon -> tick Developer -> OK** (or right-click the ribbon -> Customize the Ribbon).
 
-| Term | Meaning |
+### Step 2: record a macro (GfG)
+
+1. **View tab -> Macros -> Record Macro** (or Developer -> Record Macro).
+2. In the dialog fill four items:
+
+| Field | Details |
 |---|---|
-| Macro | A recorded/written sequence of actions |
-| VBA | The language the macro is written in |
-| Module | Where the VBA code lives |
-| .xlsm | The file format needed to keep macros |
+| **Macro name** | Short; **no spaces** (use underscore) |
+| **Shortcut key** | Optional, e.g. Ctrl + Shift + letter |
+| **Store macro in** | **This Workbook**, **Personal Macro Workbook** (available in all workbooks), or **New Workbook** |
+| **Description** | What the macro does |
+
+3. Click OK and perform your actions.
+4. **Stop Recording** (button at bottom-left of the status bar, or View -> Macros -> Stop Recording).
+
+### Absolute vs relative recording
+
+- **Absolute (default):** steps are repeated in the **exact same cells** as recorded.
+- **Relative:** steps are repeated **relative to the active cell**. Turn on **Developer -> Use Relative References** (button turns green) *before* recording.
+
+### Step 3: run a macro
+
+| Method | How |
+|---|---|
+| Ribbon | Developer -> Macros -> choose -> **Run** |
+| Shortcut | **Alt + F8** opens the Macro dialog |
+| Shape / button | Insert a shape -> right-click -> **Assign Macro** |
+| Form-control button | Developer -> Insert -> Button -> Assign Macro |
+| Automatic | A `Workbook_Open()` event runs a macro whenever the workbook opens |
+
+### The VBA Editor
+
+**VBA** = **Visual Basic for Applications**, the programming language behind every Office macro.
+
+Open it: **Developer -> Visual Basic** or **Alt + F11**.
+
+| Window | Purpose |
+|---|---|
+| **Project Explorer** (left) | Tree of open workbooks, sheets, modules, user forms |
+| **Code window** (centre) | Where code is written and edited |
+| **Immediate window** (bottom) | Run single lines, print values, debug |
+| **Toolbar / menu** | Run, stop, etc. |
+
+- **Module:** container for macros, subs and functions. Add via **Insert -> Module**. Remove or Export File via right-click.
+- Run code inside the editor with **F5** or **Run Sub**.
+- Debug using **breakpoints**, step through line by line, and **error handling**.
+
+### A small macro (what recording produces)
+
+```vba
+Sub MakeBold()
+    ' Makes the selected cells bold and yellow
+    Selection.Font.Bold = True
+    Selection.Interior.Color = vbYellow
+End Sub
+```
+Line by line:
+1. `Sub MakeBold()` starts a macro named MakeBold.
+2. The line starting with `'` is a **comment** (ignored).
+3. `Selection.Font.Bold = True` bolds the selected cells.
+4. `Selection.Interior.Color = vbYellow` fills them yellow.
+5. `End Sub` ends the macro.
+Output: select any cells, run MakeBold -> they turn bold with yellow background.
+
+```vba
+Sub Workbook_Open()
+    MsgBox "Welcome!"
+End Sub
+```
+(Placed in the ThisWorkbook code module, `Workbook_Open` runs automatically on opening and shows a "Welcome!" message box.)
 
 ```mermaid
 flowchart LR
-    A[Record or write actions] --> M[Macro in VBA]
-    M --> R[Run with one click / automatically on open]
+    A["Record or write actions"] --> M["Macro stored in VBA module"]
+    M --> R["Run: button, shortcut or on open"]
 ```
-A macro is simply "do these exact steps again," written once in VBA and replayed as many times as needed — the core of Office automation.
 
-*Source (GfG): Macros In Excel With Examples — https://www.geeksforgeeks.org/excel/macros-in-excel/*
+### Saving: macro-enabled formats
+
+A normal **.xlsx** file **cannot store macros** (they are removed). Use:
+
+| Format | Extension |
+|---|---|
+| Excel Macro-Enabled Workbook | **.xlsm** |
+| Excel Binary Workbook | .xlsb (supports macros) |
+| Macro-Enabled Template | .xltm |
+
+Word has **.docm** (document) and **.dotm** (template); PowerPoint has **.pptm**. *(Word/PowerPoint ones not from GfG.)*
+
+### Macro security (Trust Center)
+
+**File -> Options -> Trust Center -> Trust Center Settings -> Macro Settings:**
+1. Disable all macros **without** notification.
+2. Disable all macros **with notification** (**recommended** default).
+3. Disable all macros **except digitally signed** macros.
+4. Enable all macros (**risky**).
+
+Only enable macros from **trusted sources** - macros can carry malware (macro viruses). *(malware remark is common knowledge)*
+
+### Advantages / disadvantages
+
+- Advantages: saves time, removes human error, repeatable, reports/formatting/sorting/filtering/importing automated.
+- Disadvantages: security risk if from unknown sources; recorded macros can be clumsy; need .xlsm; may not work on other versions/online editors. *(last parts not from GfG)*
+
+### Common exam traps & quick MCQ facts
+
+- Macro language: **VBA**.
+- Macro file format in Excel: **.xlsm**.
+- Developer tab is **hidden by default**.
+- VBA Editor: **Alt + F11**; Macro dialog: **Alt + F8**.
+- Macro names **cannot contain spaces**.
+- Recording is **absolute** by default.
+- **Personal Macro Workbook** makes a macro available in **all** workbooks.
+- Recommended security setting: **Disable all macros with notification**.
+- A **module** stores VBA code.
+- Recording creates VBA code **automatically**.
+
+### How to answer the likely questions
+
+- **"What is a macro?"** - Definition + analogy + uses.
+- **"How to record a macro?"** - Developer tab -> Record Macro -> name/shortcut/store -> actions -> Stop.
+- **"Which file extension saves macros?"** - .xlsm.
+- **"What is VBA?"** - Language behind macros; editor opened with Alt + F11.
+- **"Why are macros a security risk?"** - They can run harmful code; keep default setting.
+
+*Source (GfG): Macros In Excel With Examples, How to Record a Macro in Excel, How to Use the VBA Editor in Excel — https://www.geeksforgeeks.org/excel/macros-in-excel/, https://www.geeksforgeeks.org/excel/how-to-record-a-macro-in-excel/, https://www.geeksforgeeks.org/excel/how-to-use-the-vba-editor-in-excel/. The VBA code examples, Word/PowerPoint macro formats and malware note are common knowledge (not from GfG).*
 
 ## MS Office File Formats & Compatibility (0, 0)
 
-This bank's questions already reference saving/creating documents in each app; the specific file extensions and their compatibility is a common, easy-to-ask exam fact.
+This bank's questions already reference saving and creating documents in each app. The file extensions and their compatibility are a common, easy-to-ask exam fact.
 
-### Default modern formats (Office 2007 onward)
+### What is a file format / extension?
 
-```
-Word        : .docx
-Excel       : .xlsx
-PowerPoint  : .pptx
-Access      : .accdb
-```
-The trailing "x" in `.docx`/`.xlsx`/`.pptx` marks the newer **XML-based** format, replacing the older binary formats (`.doc`, `.xls`, `.ppt`) used before Office 2007.
+A **file extension** is the short code after the dot in a file name (`report.docx`). It tells the computer **which program** can open the file and **how the data is stored**.
 
-### Special-purpose formats
+### Default formats
 
-```
-.xlsm / .docm / .pptm : "macro-enabled" versions — needed whenever the file
-                          contains VBA macros, so they aren't silently
-                          stripped out on save
-.pdf                    : any Office app can EXPORT to PDF (File > Save As
-                          / Export), for a fixed, non-editable, universally
-                          readable copy
-.csv                    : a plain-text, comma-separated format Excel can
-                          open and save — good for exchanging simple tabular
-                          data with other programs and databases
-```
+| Application | Modern (2007 onward) | Old (97-2003) |
+|---|---|---|
+| **Word** | **.docx** | .doc |
+| **Excel** | **.xlsx** | .xls |
+| **PowerPoint** | **.pptx** | .ppt |
+| **Access** | **.accdb** | .mdb |
 
-### Compatibility
+- The trailing **"x"** marks the newer **XML-based** format (**Office Open XML**). Old formats were binary.
+- DOCX supports rich formatting, images, tables and advanced features like SmartArt, and files are smaller (compressed) than DOC.
+- Newer formats open in Google Docs and LibreOffice too.
 
 ```
-Opening an old .doc/.xls/.ppt file in a modern Office app -> opens fine,
-    but Word/Excel/PowerPoint show "[Compatibility Mode]" in the title bar,
-    since some newer features may not be available until it is re-saved in
-    the modern format
+Word        : .docx   (old .doc)
+Excel       : .xlsx   (old .xls)
+PowerPoint  : .pptx   (old .ppt)
+Access      : .accdb  (old .mdb)
 ```
+
+### Templates, show and macro formats
+
+| Extension | Meaning |
+|---|---|
+| **.dotx** / .dot | Word template / old Word template |
+| **.dotm** | Word macro-enabled template |
+| **.docm** | Word macro-enabled document |
+| **.xlsm** | Excel **macro-enabled** workbook |
+| **.xlsb** | Excel binary workbook (macros allowed) |
+| **.xltx** / **.xltm** | Excel template / macro-enabled template |
+| **.pptm** | PowerPoint macro-enabled presentation |
+| **.ppsx** | PowerPoint **slide show** (opens directly in show mode) |
+| **.potx** | PowerPoint template |
+| **.csv** | Plain-text, comma-separated values; Excel can open and save it |
+
+Macro-enabled versions are needed whenever the file contains VBA macros; in a normal x-format the macros are removed on save. *(Word/PowerPoint extension list not all from GfG.)*
+
+### Other Word formats (GfG)
+
+| Format | Notes | When to use |
+|---|---|---|
+| **DOC** | Legacy Word 97-2003, larger file, limited modern support | Old systems |
+| **DOCX** | Modern standard, smaller, rich features | Editing, collaboration |
+| **PDF** | Keeps layout, fonts, images exactly; **not editable by default** | Final distribution, contracts, print |
+| **RTF** | Cross-platform; basic formatting only | Moving text between programs |
+| **TXT** | Plain text; smallest; **loses all formatting** | Simple notes |
+| Others | XML, ODT, HTML, MHT/MHTML, WPS, DOT/DOTX | Special uses |
+
+### Compatibility mode
+
+Opening an old `.doc`, `.xls` or `.ppt` file in a modern Office app works, but the title bar shows **[Compatibility Mode]**. Some new features are disabled until you **save in the modern format** (File -> Info -> Convert, or Save As). Opening a new `.docx` in Word 2003 needs the Microsoft **Compatibility Pack**. *(Compatibility pack note not from GfG.)*
+
+### Exporting to PDF
+
+Any Office app can export to PDF: **File -> Save As** (choose PDF) or **File -> Export -> Create PDF/XPS**. The result is a **fixed, universally readable, non-editable** copy.
 
 ```mermaid
 flowchart LR
-    W[.docx - Word] --> P[.pdf - export, read-only]
-    E[.xlsx - Excel] --> P
-    S[.pptx - PowerPoint] --> P
+    W["docx - Word"] --> P["pdf - fixed copy"]
+    E["xlsx - Excel"] --> P
+    S["pptx - PowerPoint"] --> P
 ```
-Every Office app can create its own native, editable format and also export a fixed, universal PDF copy for sharing with anyone, regardless of what software they have installed.
 
-*Source (GfG): How to Convert a Document to PDF using MS Word? — https://www.geeksforgeeks.org/how-to-convert-a-document-to-pdf-using-ms-word/*
+### Choosing a format - worked examples
+
+| Situation | Best format |
+|---|---|
+| Send a job application that must not change | **PDF** |
+| Co-author an essay with a friend | **DOCX** |
+| Open an old school file on an old PC | **DOC** |
+| Share a plain list of data with a database | **CSV** |
+| Save a workbook with a macro | **XLSM** |
+| Give a presentation that starts immediately as a show | **PPSX** |
+| Move text between very different programs | **RTF** or TXT |
+
+### Worked example - file size and format
+
+The same 10-page report saved as TXT might be 20 KB, DOCX about 40-60 KB, DOC larger than DOCX, PDF depends on images. (Illustrative sizes; DOCX smaller than DOC is from GfG.)
+
+### Common exam traps & quick MCQ facts
+
+- Word **.docx**, Excel **.xlsx**, PowerPoint **.pptx**, Access **.accdb**.
+- Pre-2007 extensions: **.doc, .xls, .ppt, .mdb**.
+- **.xlsm** = macros allowed; **.xlsx** = no macros.
+- **.ppsx** opens directly as a slide show.
+- **.dotx** = Word template.
+- **PDF** is read-only by default and keeps layout.
+- **TXT** loses all formatting; **RTF** keeps basic formatting.
+- **CSV** = comma separated values, plain text.
+- DOCX is based on **Office Open XML**; smaller than DOC.
+- **[Compatibility Mode]** appears when opening an older format.
+
+### How to answer the likely questions
+
+- **"What is the default extension of Word/Excel/PowerPoint?"** - docx / xlsx / pptx.
+- **"Difference between .doc and .docx?"** - Binary old vs XML new, size, features.
+- **"Which format keeps macros?"** - .xlsm (.docm/.pptm).
+- **"What is PDF used for?"** - Final, fixed, non-editable sharing.
+- **"What does .ppsx do?"** - Opens as a slide show.
+
+*Source (GfG): File Formats in MS Word, DOCX File Format (search result), How to Convert a Document to PDF using MS Word?, How to Record a Macro in Excel — https://www.geeksforgeeks.org/ms-word/file-formats-in-ms-word/, https://www.geeksforgeeks.org/techtips/docx-text-format/, https://www.geeksforgeeks.org/how-to-convert-a-document-to-pdf-using-ms-word/, https://www.geeksforgeeks.org/excel/how-to-record-a-macro-in-excel/. The .accdb/.mdb, template and slide-show extensions, Compatibility Pack note and file-size illustration are common knowledge (not from GfG); the PDF-conversion page was not re-fetched.*
 
 ## MS Office Keyboard Shortcuts & Productivity (0, 0)
 
-This bank's chapter already includes one shortcut question (Ctrl+Shift+C for copying formatting); keyboard shortcuts are a classic, easy-to-write exam MCQ topic across all Office apps.
+This bank's chapter already includes shortcut questions (for example Ctrl+Shift+C for copying formatting). Keyboard shortcuts are a classic, easy-to-write exam MCQ topic across all Office apps.
+
+### Why shortcuts?
+
+A **keyboard shortcut** is a key combination that performs a command without using the mouse or menus. It saves time and reduces menu hunting. The `+` means "press together".
+
+**Memory trick:** `Ctrl` shortcuts are usually the first letter of the action - **C**opy, **P**rint, **S**ave, **B**old, **F**ind, **N**ew, **O**pen.
 
 ### Shortcuts common to every Office app
 
-```
-Ctrl+C / Ctrl+X / Ctrl+V   : Copy / Cut / Paste
-Ctrl+Z / Ctrl+Y             : Undo / Redo
-Ctrl+S                       : Save
-Ctrl+P                       : Print
-Ctrl+B / Ctrl+I / Ctrl+U     : Bold / Italic / Underline
-Ctrl+Shift+C / Ctrl+Shift+V  : Copy formatting only / Paste formatting only
-                                (the "Format Painter" shortcut)
-```
+| Action | Windows |
+|---|---|
+| Copy / Cut / Paste | **Ctrl+C / Ctrl+X / Ctrl+V** |
+| Undo / Redo | **Ctrl+Z / Ctrl+Y** |
+| Select all | **Ctrl+A** |
+| Save | **Ctrl+S** |
+| Open | **Ctrl+O** |
+| New document | **Ctrl+N** |
+| Close document | **Ctrl+W** |
+| Print | **Ctrl+P** |
+| Find | **Ctrl+F** |
+| Replace | **Ctrl+H** |
+| Bold / Italic / Underline | **Ctrl+B / Ctrl+I / Ctrl+U** |
+| Help | **F1** |
+| Copy formatting (Format Painter) | **Ctrl+Shift+C** |
+| Paste formatting | **Ctrl+Shift+V** |
 
-### App-specific shortcuts asked about in this bank and beyond
+On Mac, **Ctrl** is replaced by **Command** (e.g. Command+C); Redo is Command+Shift+Z.
 
-```
-Excel:
-    Ctrl+Arrow key   : jump to the edge of a block of data
-    F2               : edit the currently selected cell
-    Ctrl+1            : open Format Cells dialog
+### Ribbon navigation
 
-Word:
-    Ctrl+Enter        : insert a page break
-    Ctrl+F             : Find text
+| Action | Shortcut |
+|---|---|
+| Activate ribbon key tips | **Alt** |
+| File tab (Backstage) | Alt + F |
+| Home tab | Alt + H |
+| Insert tab | Alt + N |
+| Design tab | Alt + G |
+| Hide / show ribbon | Ctrl + F1 |
 
-PowerPoint:
-    F5                : start the slide show from the first slide
-    Shift+F5           : start the slide show from the CURRENT slide
-    Esc                : end the running slide show
-```
+### Excel shortcuts
 
-| Shortcut | Action | App |
-|---|---|---|
-| Ctrl+Shift+C | Copy formatting | All (Format Painter) |
-| F5 | Start slide show from slide 1 | PowerPoint |
-| Ctrl+Enter | Page break | Word |
-| F2 | Edit active cell | Excel |
+| Action | Shortcut |
+|---|---|
+| Insert current **date** | **Ctrl + ;** |
+| Insert current **time** | **Ctrl + Shift + ;** |
+| **AutoSum** | **Alt + =** |
+| Edit active cell | **F2** |
+| Format Cells dialog | **Ctrl + 1** |
+| Strikethrough | Ctrl + 5 |
+| Repeat last action / toggle reference type | **F4** |
+| New worksheet | Shift + F11 |
+| Next / previous sheet | Ctrl + PgDn / Ctrl + PgUp |
+| Select entire row | **Shift + Space** |
+| Select entire column | **Ctrl + Space** |
+| Jump to edge of data block | Ctrl + Arrow key |
+| Copy formula from cell above | Ctrl + ' |
+| Add borders | Ctrl + Shift + & |
+| Enter / Tab | Input and move down / right |
+| Macro dialog / VBA editor | Alt + F8 / Alt + F11 |
+
+### Word shortcuts
+
+| Action | Shortcut |
+|---|---|
+| Page break | **Ctrl + Enter** |
+| Track Changes | Ctrl + Shift + E |
+| Apply styles | Ctrl + Shift + S |
+| Left / Center / Right / Justify | Ctrl + L / E / R / J *(not from GfG)* |
+| Select text | Shift + Arrow keys |
+| Find and Replace | Ctrl + H |
+
+### PowerPoint shortcuts
+
+| Action | Shortcut |
+|---|---|
+| Start show from first slide | **F5** |
+| Start show from current slide | **Shift + F5** |
+| End the show | **Esc** |
+| New slide | **Ctrl + M** |
+| Insert hyperlink | **Ctrl + K** |
+
+### Outlook shortcuts
+
+| Action | Shortcut |
+|---|---|
+| New email | Ctrl + N |
+| Send | Ctrl + Enter |
+| Reply / Reply All | Ctrl + R / Ctrl + Shift + R |
+| Forward | Ctrl + F |
+| Search | Ctrl + E |
+| Calendar / Contacts / Tasks | Ctrl + 2 / 3 / 4 |
+| Flag for follow-up | Ctrl + Shift + G |
+
+### Function keys (Office-wide)
+
+| Key | Common use |
+|---|---|
+| F1 | Help |
+| F2 | Edit cell (Excel) |
+| F4 | Repeat last action; cycle reference types in a formula |
+| F5 | Start slide show (PowerPoint); Go To (Excel/Word) |
+| F7 | Spelling check *(not from GfG)* |
+| F12 | Save As *(not from GfG)* |
 
 ```mermaid
 flowchart LR
-    K[Keyboard Shortcut] --> C[Common across Word/Excel/PowerPoint]
-    K --> S[App-specific, e.g. F5 in PowerPoint]
+    K["Keyboard shortcut"] --> C["Common across Word, Excel, PowerPoint"]
+    K --> S["App-specific, for example F5 in PowerPoint"]
 ```
-Learning the shortcuts that are shared across every Office app first gives the biggest speed boost for the least memorisation effort.
 
-*Source (GfG): Top 100+ Excel Shortcut Keys List (A to Z), Microsoft Office Keyboard Shortcuts — https://www.geeksforgeeks.org/excel/excel-shortcuts/, https://www.geeksforgeeks.org/websites-apps/microsoft-office-keyboard-shortcuts/*
+### Worked examples
+
+1. **Fast formatting of a heading in Word:** type text, press Ctrl+B, Ctrl+U, then Ctrl+Shift+C to copy the format; select another heading; press Ctrl+Shift+V to paste the format.
+2. **Excel quick total:** click the cell under a column of numbers, press **Alt + =** and Enter -> the SUM formula is inserted.
+3. **Stamp today's date:** in Excel press **Ctrl + ;** -> shows the current date (it stays fixed; not a live TODAY() formula). *(fixed-value remark not from GfG)*
+4. **Present from the current slide:** click slide 7 and press **Shift + F5**, not F5.
+
+### Productivity tips (GfG)
+
+- Learn frequently-used shortcuts to avoid menu navigation.
+- Use pre-designed templates.
+- Keep multiple documents open in tabs/windows for quick switching.
+
+### Common exam traps & quick MCQ facts
+
+- Copy **Ctrl+C**, Cut **Ctrl+X**, Paste **Ctrl+V**, Undo **Ctrl+Z**, Redo **Ctrl+Y**.
+- **Ctrl+Shift+C** copies formatting; **Ctrl+Shift+V** pastes it.
+- **Ctrl+Enter** = page break in Word (but **Send** in Outlook).
+- **F5** = slide show from the first slide; **Shift+F5** = current slide.
+- **Ctrl+;** = date, **Ctrl+Shift+;** = time (Excel).
+- **Alt+=** = AutoSum.
+- **F2** = edit cell; **F4** = repeat / toggle references.
+- **Ctrl+P** print, **Ctrl+S** save, **Ctrl+A** select all.
+- **Ctrl+H** = Replace, **Ctrl+F** = Find (but Ctrl+F is Forward in Outlook).
+- **Ctrl+N** = new; **Ctrl+W** = close; **Ctrl+O** = open.
+- **Esc** ends the slide show.
+
+### How to answer the likely questions
+
+- **"Shortcut to copy formatting?"** - Ctrl+Shift+C.
+- **"Shortcut to start slide show from the beginning?"** - F5.
+- **"Shortcut to insert page break in Word?"** - Ctrl+Enter.
+- **"Shortcut for AutoSum?"** - Alt+=.
+- **"Which key edits the active cell?"** - F2.
+- **"Select entire row/column?"** - Shift+Space / Ctrl+Space.
+
+*Source (GfG): Top 100+ Excel Shortcut Keys List (A to Z), Microsoft Office Keyboard Shortcuts, Microsoft Word Shortcut Keys, Top PowerPoint Shortcut Keys List (the last two seen only in search results) — https://www.geeksforgeeks.org/excel/excel-shortcuts/, https://www.geeksforgeeks.org/websites-apps/microsoft-office-keyboard-shortcuts/, https://www.geeksforgeeks.org/ms-word/microsoft-word-shortcut-keys-command-list/, https://www.geeksforgeeks.org/techtips/top-powerpoint-shortcut-keys-list/. Alignment shortcuts, F7/F12, Ctrl+W/Ctrl+Enter overlap notes and worked examples are common knowledge (not from GfG).*
