@@ -18,13 +18,15 @@ Extracted from `hand-note/database.md` — only the topics from Sir's short sugg
 
 ### Why keys matter
 - **Keys** are attributes (or sets of attributes) that make each row **uniquely identifiable**, keep data consistent, and let tables **link together**.
+- GfG lists four jobs of keys: **uniqueness**, **data integrity** (no duplicates), **efficient retrieval** (fast lookups and joins), **manageability** of large data.
+- **Real-life analogy:** in a class, many students may share the name "Rahim", but every student has a different **roll number**. The roll number is the key.
 
 ```mermaid
 flowchart TD
-    A[Super Key: any unique combo] --> B[Candidate Key: minimal super key]
-    B --> C[Primary Key: the chosen candidate key]
-    B --> D[Alternate Key: unused candidate keys]
-    E[Foreign Key: points to another table's primary key]
+    A["Super Key: any unique combo"] --> B["Candidate Key: minimal super key"]
+    B --> C["Primary Key: the chosen candidate key"]
+    B --> D["Alternate Key: unused candidate keys"]
+    E["Foreign Key: points to another table's primary key"]
 ```
 Every primary key is a candidate key, and every candidate key is a super key — but not the other way round.
 
@@ -41,6 +43,53 @@ Every primary key is a candidate key, and every candidate key is a super key —
 | **Surrogate Key** | An artificial, system-generated key (like an auto-increment ID) with no real-world meaning, used when no natural key is convenient |
 - Relationship: **Primary key ⊂ Candidate key ⊂ Super key** (every smaller set is also a member of the larger idea).
 
+#### Each key with the GfG STUDENT example
+Tables: `STUDENT(STUD_NO, SNAME, ADDRESS, PHONE, EMAIL)` and `STUDENT_COURSE(STUD_NO, COURSE_NO, GRADE)`.
+
+| Key | Example | Note |
+|---|---|---|
+| Super key | {STUD_NO}, {STUD_NO, PHONE}, {STUD_NO, SNAME} | Extra attributes allowed |
+| Candidate key | {STUD_NO}, {PHONE} (if every phone is unique) | Minimal; at least one per table |
+| Primary key | STUD_NO | Chosen by the designer, NOT NULL |
+| Alternate key | PHONE | Candidate key that lost the election |
+| Foreign key | STUD_NO in STUDENT_COURSE → STUDENT.STUD_NO | Can repeat, can be NULL |
+| Composite key | {STUD_NO, COURSE_NO} in STUDENT_COURSE | Neither column is unique alone |
+| Partial key | Discriminator of a weak entity (e.g. dependent's name) | Unique only together with owner's key |
+| Secondary (search) key | SNAME | Used for searching/indexing, not unique |
+| Unique key | EMAIL | Unique, one NULL allowed |
+| Surrogate key | auto-increment `ID` | No real-world meaning |
+
+- **"Subset of a super key is a candidate key when"** → **no proper subset of it is a super key** (it is minimal).
+- **Primary key is selected from** the **candidate keys**.
+- The **key used to represent a relationship between tables** = **foreign key**.
+
+### SQL: declaring keys
+```sql
+CREATE TABLE Department (
+    dept_id   INT PRIMARY KEY,                 -- primary key
+    dept_name VARCHAR(50) UNIQUE NOT NULL      -- unique key (alternate key)
+);
+
+CREATE TABLE Employee (
+    emp_id   INT AUTO_INCREMENT,               -- surrogate key
+    nid      CHAR(17) UNIQUE,                  -- unique key, one NULL allowed
+    name     VARCHAR(100) NOT NULL,
+    dept_id  INT,
+    PRIMARY KEY (emp_id),
+    FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
+        ON DELETE SET NULL ON UPDATE CASCADE   -- referential action
+);
+
+CREATE TABLE Enroll (
+    stud_no   INT,
+    course_no VARCHAR(10),
+    grade     CHAR(2),
+    PRIMARY KEY (stud_no, course_no)           -- composite key
+);
+```
+- `PRIMARY KEY` = `UNIQUE` + `NOT NULL`. `FOREIGN KEY … REFERENCES` creates the link.
+- Inserting `Employee(dept_id = 99)` when department 99 does not exist → **error** (referential integrity violated).
+
 ### Primary key vs foreign key vs candidate key
 | Aspect | Primary Key | Foreign Key | Candidate Key |
 |---|---|---|---|
@@ -49,18 +98,135 @@ Every primary key is a candidate key, and every candidate key is a super key —
 | Role | Identifies rows in **its own** table | Links to **another** table | Could have been the primary key |
 | Count per table | Exactly one | Can be several | Can be several |
 
+### Primary key vs unique key (GfG)
+| Aspect | Primary Key | Unique Key |
+|---|---|---|
+| Purpose | Main row identifier | Prevents duplicates in other columns |
+| NULL | Not allowed | One NULL allowed |
+| Per table | Only one | Many |
+| Default index | Clustered | Non-clustered |
+| Auto-increment | Supported | Not supported |
+| Referenced by FK | Usually yes | Possible, less common |
+
+- The constraint that prevents **duplicate entries** in a column is the **UNIQUE** constraint (primary key also prevents them, plus forbids NULL).
+
+### Super key vs candidate key vs primary key
+| Super key | Candidate key | Primary key |
+|---|---|---|
+| Any set that uniquely identifies rows | Minimal super key | One chosen candidate key |
+| May have extra attributes | No extra attribute | No extra attribute |
+| Many per table | One or more | Exactly one |
+| {ID, Name} is a super key | {ID} is a candidate key | ID chosen as PK |
+
+**Super key vs unique key:** a super key is a *theoretical* idea (any identifying set, maybe with extra attributes, never NULL); a unique key is an *SQL constraint* put on one column/set, which allows one NULL.
+
+### Counting super keys (formula)
+- Formula: **number of super keys = 2^(n − k)** where **n** = number of attributes in the relation and **k** = number of attributes in the candidate key.
+- Why: the candidate key's k attributes must be present; each of the other n − k attributes can be "in" or "out" → 2^(n−k) ways.
+- **Maximum** super keys when every attribute alone is a key = **2^n − 1** (all non-empty subsets).
+- More than one candidate key → use **inclusion–exclusion**: |A ∪ B| = |A| + |B| − |A ∩ B|.
+
+#### Worked example 1 — one key
+R(E, F, G, H) with E as the key → n = 4, k = 1 → 2^(4−1) = **8** super keys: {E}, {E,F}, {E,G}, {E,H}, {E,F,G}, {E,F,H}, {E,G,H}, {E,F,G,H}.
+
+#### Worked example 2 — composite key
+R(A, B, C, D, E) with candidate key {A, B} → 2^(5−2) = **8** super keys.
+
+#### Worked example 3 — two candidate keys
+R(A, B, C, D) with candidate keys {A} and {B}:
+- From A: 2^3 = 8. From B: 2^3 = 8. Containing both A and B: 2^2 = 4.
+- Total = 8 + 8 − 4 = **12**.
+
+#### Worked example 4 — exam question (PGCB 2024)
+`Employee(NID, Company_ID, Name, Mobile)`; NID, Company_ID and Mobile are each unique.
+- **Candidate keys**: {NID}, {Company_ID}, {Mobile} → **3** (two examples: {NID}, {Mobile}).
+- Super keys by inclusion–exclusion with n = 4: 3·2^3 − 3·2^2 + 2^1 = 24 − 12 + 2 = **14**.
+- Check another way: 2^4 = 16 subsets; only {} and {Name} do not contain a key → 16 − 2 = 14. ✔
+- **Super keys** (listing): {NID}, {Company_ID}, {Mobile}, {NID, Name}, {NID, Company_ID}, ... (any set containing a unique attribute).
+- **Primary key**: whichever one the designer picks, commonly {NID}.
+
+#### Worked example 5 — candidate key from functional dependencies
+R(A, B, C, D), FDs: A → B, B → C, C → D.
+1. Find attributes never on the right side: **A** → A must be in every key.
+2. Closure A⁺ = {A, B, C, D} = all attributes → **A is a candidate key**.
+3. No other attribute can reach A → A is the **only** candidate key; super keys = 2^(4−1) = 8.
+- Rule: compute the **closure X⁺**; if X⁺ contains all attributes, X is a super key; if no proper subset of X does that, X is a candidate key.
+
 ### Referential integrity
 - **Referential integrity** means a foreign key value must either be **NULL** or match an existing primary-key value in the referenced table — you cannot point to a row that does not exist.
 - **Deleting a referenced row**: if other rows still point to it via a foreign key, the database either **blocks** the delete (`RESTRICT`), **deletes the children too** (`CASCADE`), or **sets the foreign key to NULL** (`SET NULL`), depending on the constraint defined.
 - **Integrity rules** overall: **entity integrity** (primary key cannot be NULL/duplicate) and **referential integrity** (foreign key must match a real row or be NULL).
 
-### Worked example
-`Employee(NID, Company_ID, Name, Mobile)` where every Mobile number is unique:
-- **Super keys**: {NID}, {Company_ID}, {Mobile}, {NID, Name}, {NID, Company_ID}, ... (any set containing a unique attribute).
-- **Candidate keys**: {NID}, {Company_ID}, {Mobile} — each alone is already unique and minimal.
-- **Primary key**: whichever one the designer picks, commonly {NID}.
+#### Worked example 6 — delete with referential integrity
+Department(10 'IT'), Employee(1, 'Rafi', dept_id 10).
+- `DELETE FROM Department WHERE dept_id = 10;`
+  - `ON DELETE RESTRICT / NO ACTION` (default) → **error**, delete refused.
+  - `ON DELETE CASCADE` → Department 10 **and** Rafi's row are deleted.
+  - `ON DELETE SET NULL` → Department deleted; Rafi's `dept_id` becomes NULL.
+- **How to impose it in design:** declare `FOREIGN KEY (dept_id) REFERENCES Department(dept_id)` and choose the ON DELETE / ON UPDATE action.
 
-*Source (GfG): Keys in Relational Model (candidate, super, primary, alternate, foreign) — https://www.geeksforgeeks.org/dbms/types-of-keys-in-relational-model-candidate-super-primary-alternate-and-foreign/*
+#### All integrity constraints
+| Constraint | Rule | SQL |
+|---|---|---|
+| Domain | Value must be of the column's type/range | data type, `CHECK (age >= 18)` |
+| Not null | Value must be present | `NOT NULL` |
+| Unique | No duplicates | `UNIQUE` |
+| Entity integrity | PK unique and not NULL | `PRIMARY KEY` |
+| Referential integrity | FK matches a PK or is NULL | `FOREIGN KEY … REFERENCES` |
+| Key constraint | No two tuples share a key value | `PRIMARY KEY` / `UNIQUE` |
+| Check / assertion | Any custom predicate | `CHECK`, `CREATE ASSERTION` |
+- "Positive" is **not** an SQL integrity constraint keyword.
+- Referential integrity is a form of **referential constraint** (enforced through foreign keys).
+- After normalization there are more tables and more foreign keys, so **checking referential integrity is a disadvantage (overhead) of normalization**.
+
+### Purpose / use of a foreign key
+- Links two tables (one-to-many, many-to-many through a junction table).
+- Stops "orphan" rows — an order cannot refer to a non-existent customer.
+- Lets you JOIN tables: `SELECT e.name, d.dept_name FROM Employee e JOIN Department d ON e.dept_id = d.dept_id;`
+- Used whenever a column must take its value **only from another table's key**.
+
+### Related DDL comparisons (asked with keys)
+| | DELETE | TRUNCATE | DROP |
+|---|---|---|---|
+| Type | DML | DDL | DDL |
+| Removes | Selected rows (`WHERE`) | All rows | Whole table (structure + data) |
+| Rollback | Yes | Usually no (auto-commit) | No |
+| Triggers fire | Yes | No | No |
+- **DROP vs PURGE (Oracle):** `DROP TABLE t` moves it to the **recycle bin** (can `FLASHBACK`); `DROP TABLE t PURGE` deletes it **permanently** (*not from GfG*).
+
+### Minimum cardinality fact
+- Each side of a relationship has a minimum cardinality of **0 (optional) or 1 (mandatory)** → 2 × 2 = **4 possible sets**.
+
+### Common exam traps & quick MCQ facts
+- Primary key = **unique + NOT NULL**; only **one** per table, but it may be composite.
+- Primary key is chosen **from candidate keys**; leftovers are **alternate keys**.
+- Candidate key = **minimal super key** (no proper subset is a super key).
+- Foreign key **can be NULL and can repeat**.
+- Unique key allows **one NULL** (SQL Server; Oracle/MySQL allow many NULLs — *not from GfG*) and many unique keys per table.
+- Super keys with one single-attribute key among n attributes = **2^(n−1)**; max = **2^n − 1**.
+- Key that links tables = **foreign key**; group of attributes uniquely identifying a row = **super key** (minimal one = candidate key).
+- Uniqueness in a table is ensured by **primary key / UNIQUE constraint**.
+- Integrity rules = **entity integrity + referential integrity** (+ domain).
+- `Student(ID, name, dept_name, tot_credit)` → primary key is **ID**.
+- Surrogate key = system-generated, meaningless ID.
+
+### How to answer the previous questions
+- **Define / differentiate primary, foreign, candidate, super, unique, composite keys** → definition table + the matching comparison table + one SQL example each.
+- **Primary key vs super key / super key vs candidate key** → the 3-column super/candidate/primary table; add "{ID, Name} is super, {ID} is candidate".
+- **Primary key vs unique key** → GfG PK vs UK table.
+- **Purpose of PK and FK with example / when FK is used** → Department–Employee SQL example and the "Purpose of FK" bullets.
+- **Find super keys / candidate keys from a table or FDs; count super keys** → formula 2^(n−k), inclusion–exclusion, worked examples 1–5.
+- **Referential integrity: what, how to impose, what happens on delete** → Worked example 6 (RESTRICT / CASCADE / SET NULL).
+- **Integrity rules** → entity + referential (+ domain) and the constraint table.
+- **Primary key selected from / must be / property** → candidate keys / unique / must be unique, not NULL.
+- **Which is not an integrity constraint** → "Positive".
+- **Constraint preventing duplicates** → UNIQUE.
+- **Minimum cardinality sets** → four.
+- **Delete vs Truncate, Drop vs Purge** → the DDL comparison table.
+- **Weak entity (asked with keys)** → entity without its own primary key, identified by owner's key + partial key (see ER topic).
+- **Horizontal scaling (asked with keys)** → adding more servers/machines instead of a bigger machine (*not from GfG*).
+
+*Source (GfG): Keys in Relational Model (candidate, super, primary, alternate, foreign) — https://www.geeksforgeeks.org/dbms/types-of-keys-in-relational-model-candidate-super-primary-alternate-and-foreign/ , https://www.geeksforgeeks.org/sql/difference-between-primary-key-and-unique-key/ , https://www.geeksforgeeks.org/dbms/number-of-possible-superkeys-in-dbms/*
 
 **Previous MCQ questions:**
 - **কোনটি দিয়ে Database Table এ uniqueness নিশ্চিত করা হয়?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 188 (ET: N/A)], [BPSC Assistant Network Engineer 2019 compact it 195 (ET: N/A)]*
@@ -124,36 +290,147 @@ Every primary key is a candidate key, and every candidate key is a super key —
 
 ### Why normalize?
 - **Normalization** organises a database into smaller, well-structured tables to **reduce redundancy** and **prevent anomalies** (insertion, update and deletion problems) caused by repeated data.
+- GfG calls normal forms "a set of progressive rules (design checkpoints)". Each higher form is stricter, and a higher form automatically satisfies all the lower ones.
 - It is based on **functional dependency**: `X → Y` means knowing the value of `X` tells you the value of `Y`.
+- **Real-life analogy:** a messy notebook where you write a friend's phone number on every page you mention them. If the number changes, you must fix every page — miss one and the notebook "lies". Normalization keeps the number in **one** place (a contacts page) and only refers to it elsewhere.
 
 ```mermaid
 flowchart TD
-    A[1NF: atomic values] --> B[2NF: no partial dependency]
-    B --> C[3NF: no transitive dependency]
-    C --> D[BCNF: every determinant is a key]
+    U["Unnormalized table (repeating groups)"] --> A["1NF: atomic values"]
+    A --> B["2NF: no partial dependency"]
+    B --> C["3NF: no transitive dependency"]
+    C --> D["BCNF: every determinant is a super key"]
+    D --> E4["4NF: no multivalued dependency"]
+    E4 --> F5["5NF: no join dependency"]
 ```
 Each normal form is **stricter** than the one before it — a table in 3NF is automatically in 2NF and 1NF too.
 
+### The three anomalies (the "why" behind normalization)
+Take one un-normalized table `StudentCourse(StudentID, StudentName, CourseID, CourseName, Instructor)`:
+
+| Anomaly | What goes wrong | Example |
+|---|---|---|
+| **Insertion anomaly** | You cannot insert some data without other unrelated data | Cannot add a new course until at least one student enrols |
+| **Update anomaly** | Same fact stored many times; updating one copy leaves the others wrong (inconsistency) | Instructor of CSE101 changes; 50 rows must be updated |
+| **Deletion anomaly** | Deleting one fact accidentally deletes another | Last student of a course leaves → course info is lost too |
+
+- "Repeated data" (redundancy) lives in an **un-normalized / poorly normalized** table; redundancy is the root cause of all three anomalies.
+
 ### Functional dependency
-- `X → Y`: **X is the determinant, Y is the dependent.** For every value of X there is exactly one value of Y.
+- `X → Y`: **X is the determinant, Y is the dependent.** Two rows with the same X value must have the same Y value.
 - Example table `Students(StudentID, StudentName, StudentAge)`: `StudentID → StudentName` and `StudentID → StudentAge` hold, but `StudentName → StudentAge` does **not** (two students can share a name but have different ages).
-- **Partial dependency**: a non-key attribute depends on only **part** of a composite key.
-- **Transitive dependency**: `A → B` and `B → C`, so indirectly `A → C`, where B is not a key.
+
+| StudentID | StudentName | StudentAge |
+|---|---|---|
+| 101 | Rahul | 23 |
+| 102 | Ankit | 22 |
+| 105 | Ankit | 23 |
+- "Ankit" appears with ages 22 and 23 → `StudentName → StudentAge` fails.
+
+#### Types of functional dependency
+| Type | Meaning | Example |
+|---|---|---|
+| **Trivial** | Y is a subset of X, so it always holds | `{E-ID, E-NAME} → E-ID` |
+| **Non-trivial** | Y is not a subset of X | `E-ID → E-NAME` |
+| **Full (fully functional)** | Y depends on the whole of X, not on any proper part | `(StudentID, CourseID) → Grade` |
+| **Partial** | A non-key attribute depends on only **part** of a composite key | `(StudentID, CourseID)` key, but `StudentID → StudentName` |
+| **Transitive** | `A → B` and `B → C`, so indirectly `A → C`, where B is not a key | `EmpID → DeptID → DeptName` |
+| **Multivalued** | `X →→ Y`: one X gives a *set* of Y values independent of other columns | `Student →→ Hobby` (used in 4NF) |
+
+#### Armstrong's axioms (inference rules)
+Used to derive new FDs from given ones. They are **sound** (never produce a wrong FD) and **complete** (can produce every implied FD, i.e. the closure F⁺).
+
+| Rule | Statement |
+|---|---|
+| Reflexivity | If `Y ⊆ X` then `X → Y` (trivial FD) |
+| Augmentation | If `X → Y` then `XZ → YZ` |
+| Transitivity | If `X → Y` and `Y → Z` then `X → Z` |
+| Union (derived) | If `X → Y` and `X → Z` then `X → YZ` |
+| Decomposition (derived) | If `X → YZ` then `X → Y` and `X → Z` |
+| Pseudo-transitivity (derived) | If `X → Y` and `YZ → W` then `XZ → W` |
+| Composition (derived) | If `A → B` and `X → Y` then `AX → BY` |
+
+- So "If A determines both B and C" → `A → BC` (union), and also `A → B`, `A → C` (decomposition).
+- **Not** valid: from `AB → C` you can **not** conclude `A → C` or `B → C`. (Left side cannot be split — a classic "which is not true" option.)
+
+#### Attribute closure X⁺ (to test an FD or find keys)
+Steps:
+1. Start with `S = X`.
+2. For every FD `L → R`, if all of L is inside S, add R to S.
+3. Repeat until nothing new is added. The final S is `X⁺`.
+- `X → Y` is implied **iff** `Y ⊆ X⁺`.
+- X is a **super key** iff `X⁺` = all attributes; a **minimal** such X is a **candidate key**.
+
+**Worked example 1 (GfG):** R(A,B,C,D,E), F = {AB→C, B→D, C→E, D→A}. Find B⁺.
+
+| Closure so far | FD used |
+|---|---|
+| {B} | start |
+| {B, D} | B → D |
+| {B, D, A} | D → A |
+| {B, D, A, C} | AB → C |
+| {A, B, C, D, E} | C → E |
+- B⁺ = all attributes → **B is a candidate key**.
+
+**Worked example 2 (exam question):** R(A,B,C,D,E), F = {A→B, A→C, CD→E, B→D, E→A}. Which FD is **not** implied?
+- `CD⁺` = {C,D} → E → A → B ⇒ {A,B,C,D,E} so `CD → AC` is implied.
+- `BC⁺` = {B,C} → D → (CD) E → A ⇒ all, so `BC → CD` is implied.
+- `AC⁺` = all (A gives B, C; B gives D; CD gives E), so `AC → BC` is implied.
+- `BD⁺` = {B, D} only (no FD starts with B or D alone except B→D) → C is missing, so **`BD → CD` is NOT implied**.
 
 ### The normal forms
 | Form | Rule | Fixes |
 |---|---|---|
-| **1NF** | Every column holds a single, **atomic** (indivisible) value; no repeating groups | Multi-valued cells, e.g. one "Phone Numbers" cell with several numbers |
+| **1NF** | Every column holds a single, **atomic** (indivisible) value; no repeating groups; rows unique; column names distinct | Multi-valued cells, e.g. one "Phone Numbers" cell with several numbers; **composite attribute split into individual attributes** |
 | **2NF** | 1NF + every non-key attribute depends on the **whole** primary key, not part of it | Partial dependency (only relevant when the key is composite) |
 | **3NF** | 2NF + no non-key attribute depends on **another non-key** attribute | Transitive dependency |
-| **BCNF** | For every functional dependency `X → Y`, **X must be a super key** | Stricter version of 3NF; fixes cases 3NF misses |
+| **BCNF** | For every non-trivial functional dependency `X → Y`, **X must be a super key** | Stricter version of 3NF; fixes cases 3NF misses |
+| **4NF** | BCNF + no multivalued dependency | Independent multi-valued facts in one table |
+| **5NF** | 4NF + no join dependency | Table can't be split further without losing information |
 - **BCNF is stricter than 3NF**: every relation in BCNF is in 3NF, but a relation can satisfy 3NF and still break BCNF when a determinant is not a candidate key.
+- Formal 3NF test (not from GfG page, standard textbook): for every FD `X → A`, either X is a super key **or** A is a **prime attribute** (part of some candidate key). BCNF removes the "or A is prime" escape.
+- In practice **3NF** (sometimes BCNF) is considered **adequate** for normal relational database design.
 
-### Worked example
-`StudentCourse(StudentID, CourseID, StudentName, Instructor)` with key `(StudentID, CourseID)`:
+### Worked example — step-by-step normalization
+**Start (un-normalized):**
+
+| StudentID | StudentName | CourseID | Instructor | Phones |
+|---|---|---|---|---|
+| 1 | Rina | C1 | Karim | 017.., 018.. |
+| 1 | Rina | C2 | Hasan | 017.., 018.. |
+| 2 | Tamim | C1 | Karim | 019.. |
+
+**Step 1 → 1NF:** the `Phones` cell has two values. Move phones to `StudentPhone(StudentID, Phone)` (one phone per row). Now every cell is atomic.
+
+**Step 2 → 2NF:** key of `StudentCourse(StudentID, CourseID, StudentName, Instructor)` is `(StudentID, CourseID)`.
 - `StudentID → StudentName` is a **partial** dependency (StudentName depends on only part of the key) → violates 2NF.
 - Fix: split into `Student(StudentID, StudentName)` and `Enrollment(StudentID, CourseID, Instructor)`.
-- If `CourseID → Instructor` (Instructor depends on Course, a non-key attribute) that is a **transitive** dependency → violates 3NF; split Instructor into its own `Course(CourseID, Instructor)` table.
+
+**Step 3 → 3NF:** if `CourseID → Instructor` (Instructor depends on Course, not on the whole enrollment) — move it to its own `Course(CourseID, Instructor)` table. The same idea applies to a classic transitive chain like `Employee(EmpID, DeptID, DeptName)`: `EmpID → DeptID → DeptName` → split into `Employee(EmpID, DeptID)` + `Department(DeptID, DeptName)`.
+
+**Final tables:** `Student(StudentID, StudentName)`, `StudentPhone(StudentID, Phone)`, `Course(CourseID, Instructor)`, `Enrollment(StudentID, CourseID)`.
+
+### "BCNF is stricter than 3NF" — classic example
+`Teaching(Student, Subject, Teacher)` with FDs: `(Student, Subject) → Teacher` and `Teacher → Subject` (each teacher teaches one subject).
+- Candidate keys: `(Student, Subject)` and `(Student, Teacher)`. So Student, Subject and Teacher are all **prime**.
+- `Teacher → Subject`: Teacher is not a super key, but Subject is prime → **3NF holds**.
+- BCNF needs Teacher to be a super key → **BCNF fails**.
+- Fix: decompose into `(Teacher, Subject)` and `(Student, Teacher)`. (Example: not from GfG.)
+
+### 2NF vs 3NF vs BCNF
+| Point | 2NF | 3NF | BCNF |
+|---|---|---|---|
+| Removes | Partial dependency | Transitive dependency | Any FD whose left side is not a super key |
+| Needs composite key to matter? | Yes | No | No |
+| Prerequisite | 1NF | 2NF | 3NF |
+| Always dependency-preserving? | Yes | Yes | Not always |
+
+### Normalization vs denormalization
+| Normalization | Denormalization |
+|---|---|
+| Splits tables, removes redundancy | Merges tables, adds controlled redundancy |
+| Best for OLTP (banking, transactions) | Best for read-heavy reporting / data warehouses |
+| More JOINs, more integrity | Fewer JOINs, faster reads |
 
 ### Advantages and disadvantages of normalization
 | Advantages | Disadvantages |
@@ -161,9 +438,40 @@ Each normal form is **stricter** than the one before it — a table in 3NF is au
 | Less redundant data, less storage | More tables → more `JOIN`s needed |
 | Prevents insert/update/delete anomalies | Complex queries can run slower |
 | Easier, safer updates (change data in one place only) | Over-normalizing can hurt performance on read-heavy systems |
+| Better consistency and integrity; easier schema change | Harder to manage very large schemas |
 - **Normalization** suits transactional systems (banking); **denormalization** (deliberately allowing some redundancy) suits read-heavy reporting/data-warehouse systems for speed.
 
-*Source (GfG): Normal Forms in DBMS, Functional Dependency in DBMS — https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/ , https://www.geeksforgeeks.org/dbms/what-is-functional-dependency-in-dbms/*
+### Common exam traps & quick MCQ facts
+- Order: **1NF → 2NF → 3NF → BCNF → 4NF → 5NF**; BCNF is also called **3.5NF**.
+- Partial dependency removed by **2NF**; transitive dependency removed by **3NF**; multivalued by **4NF**; join dependency by **5NF**.
+- "All determinants are candidate keys" = **BCNF**.
+- Composite / multi-valued attribute broken into atomic values = **1NF**.
+- 3NF is "based on" **transitive dependency**; 2NF on **full functional dependency**.
+- A table with a **single-column primary key** that is in 1NF is automatically in **2NF**.
+- Normalization is based on **functional dependency** (used in 2NF, 3NF and BCNF).
+- `AB → C` does **not** imply `A → C`; but `A → BC` **does** imply `A → B` and `A → C`.
+- Trivial FD: right side ⊆ left side.
+- Armstrong's axioms: reflexivity, augmentation, transitivity — sound and complete.
+- 3NF decomposition is always lossless **and** dependency-preserving; BCNF is lossless but may lose dependencies.
+- Logical database design output = the **logical schema** (relations/tables); normalization is applied at the logical design step.
+- Normalization reduces redundancy; it does **not** speed up every query (more joins).
+
+### How to answer the previous questions
+- **"What is normalization / why needed / purpose?"** → definition + three anomalies table + benefits list; mention 1NF–BCNF briefly.
+- **"Types of normalization"** → list 1NF, 2NF, 3NF, BCNF, 4NF, 5NF with one-line rule each (normal forms table).
+- **"Explain 1NF and 2NF / 2NF vs 3NF with examples"** → use the StudentCourse step-by-step example; give the 2NF vs 3NF table.
+- **"Write shortly about 3NF"** → 2NF + no transitive dependency; Employee/Department example.
+- **"BCNF is stricter than 3NF"** → definitions + Teaching(Student, Subject, Teacher) example.
+- **Which NF removes partial / transitive dependency? determinants are candidate keys?** → 2NF / 3NF / BCNF.
+- **"A determines B and C, then…"** → `A → BC`, `A → B`, `A → C` (union/decomposition).
+- **"Which FD is not implied?" / "Write Yes or No for each FD" on R(A,B,C,D,E)** → compute the left side's closure for each option; if right side ⊆ closure → Yes, else No (see worked example 2).
+- **"Table violates which NF?"** → check atomic values (1NF), partial dependency on composite key (2NF), non-key → non-key (3NF), non-super-key determinant (BCNF).
+- **"Repeated data exist at…"** → un-normalized / poorly normalized tables; redundancy causes anomalies.
+- **"Remove inconsistency / partial dependency — which technique?"** → normalization (2NF for partial dependency).
+- **"Explain composite key with normalization"** → composite key = key of 2+ columns, e.g. (StudentID, CourseID); 2NF is about partial dependency on such a key.
+- **Bank schema / ER + normalize** → identify FDs, find candidate keys with closure, decompose to 3NF, then draw tables/ER.
+
+*Source (GfG): Normal Forms in DBMS, Functional Dependency in DBMS, Armstrong's Axioms in Functional Dependency, Finding Attribute Closure and Candidate Keys — https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/ , https://www.geeksforgeeks.org/dbms/what-is-functional-dependency-in-dbms/ , https://www.geeksforgeeks.org/dbms/armstrongs-axioms-in-functional-dependency-in-dbms/ , https://www.geeksforgeeks.org/dbms/finding-attribute-closure-and-candidate-keys-using-functional-dependencies/*
 
 **Previous MCQ questions:**
 - **Which statement is not true for functional dependency?** *[Coaching Exam: BB AD (ICT) EXAM TWO]*
@@ -215,13 +523,16 @@ Each normal form is **stricter** than the one before it — a table in 3NF is au
 ### What is the ER Model?
 - The **Entity-Relationship (ER) Model** is a **conceptual** design used to plan a database before building it, showing entities, their properties, and how they connect.
 - Drawn as an **ER Diagram (ERD)**: rectangles = entities, ovals = attributes, diamonds = relationships.
+- Proposed by **Peter Chen (1976)** (*not from GfG*).
+- **Why use an ER diagram?** It is a picture of the data that both users and developers can understand; it finds entities, keys and relationships early; it converts almost mechanically into tables; it reduces design mistakes and redundancy.
+- **Real-life analogy:** an ER diagram is the **architect's drawing** of a building; the tables are the building itself.
 
 ```mermaid
 flowchart LR
-    A[(Student)] -- Enrolls --> B{{Relationship}}
-    B --> C[(Course)]
-    A --> D((StudentID))
-    A --> E((Name))
+    A[("Student")] -- Enrolls --> B{{"Relationship"}}
+    B --> C[("Course")]
+    A --> D(("StudentID"))
+    A --> E(("Name"))
 ```
 An entity (Student) links to another entity (Course) through a relationship (Enrolls), and each entity carries its own attributes.
 
@@ -233,6 +544,25 @@ An entity (Student) links to another entity (Course) through a relationship (Enr
 | **Attribute** | A property describing an entity | Oval |
 | **Relationship** | An association between entities | Diamond |
 | **Relationship Set** | Collection of relationships of one type | — |
+- The **three core components** of an ER model: **entity, attribute, relationship**.
+
+#### Full symbol list
+| Symbol | Meaning |
+|---|---|
+| Rectangle | Strong entity |
+| Double rectangle | Weak entity |
+| Diamond | Relationship |
+| Double diamond | Identifying relationship (weak entity's link to owner) |
+| Oval | Attribute |
+| Underlined oval | Key attribute |
+| Dashed-underlined oval | Partial key (discriminator) of weak entity |
+| Double oval | Multivalued attribute |
+| Dashed oval | Derived attribute |
+| Oval with sub-ovals | Composite attribute |
+| Single line | Partial participation |
+| Double line | Total participation |
+| Triangle (ISA) | Generalization / specialization |
+| Arrow / "1", "N", "M" labels | Cardinality |
 
 ### Types of attributes
 | Type | Meaning | Symbol |
@@ -241,6 +571,9 @@ An entity (Student) links to another entity (Course) through a relationship (Enr
 | Composite | Made of smaller parts (Address = Street+City) | Nested ovals |
 | Multivalued | Can hold more than one value (Phone numbers) | Double oval |
 | Derived | Calculated from another attribute (Age from DOB) | Dashed oval |
+- **Simple (atomic)** attribute cannot be divided (Roll, Gender). **Single-valued** has one value (DOB).
+- **CGPA calculated from course GPAs is a derived attribute.** Age from DOB is derived.
+- **Descriptive attribute**: an attribute of a **relationship** (e.g. `Start_Date`, `Num_Days` on *Assignment*; `grade` on *Enrolls*).
 
 ### Strong vs weak entity
 | | Strong Entity | Weak Entity |
@@ -250,9 +583,20 @@ An entity (Student) links to another entity (Course) through a relationship (Enr
 | Identified by | Its own key | Owner's key + its own **partial key** |
 | Symbol | Single rectangle | **Double** rectangle |
 - Example: a `Dependent` of an employee cannot exist in the database without that `Employee` — so `Dependent` is a **weak entity**, and `Employee` is its owner.
+- The weak entity always has **total participation** in its **identifying relationship** (double diamond).
+- **Primary key of a weak entity set = primary key of owner (strong) entity + partial key (discriminator) of the weak entity.** Example: `Dependent(E_Id, D_Name, age)` → PK = (E_Id, D_Name).
+- More examples: `Loan` (strong) – `Payment` (weak, partial key payment_no); `Book` (strong) – `Copy` (weak, partial key copy_no); `Building` – `Room` (room_no).
+- **School database (BCC 2021):** Student, Teacher, Course each have their own ID → all are **strong**. A weak entity would be, for example, `Guardian(guardian_name)` depending on Student, or `Section(section_no)` depending on Course (*example not from GfG*).
 
 ### Degree of a relationship
 - **Unary/recursive** (one entity set relates to itself, e.g. Employee manages Employee), **binary** (two entity sets — most common), **ternary** (three entity sets), **n-ary** (many).
+
+| Degree | Entity sets | Example |
+|---|---|---|
+| Unary (recursive) | 1 | Employee *supervises* Employee; Person *marries* Person |
+| Binary | 2 | Student *enrolls* Course |
+| Ternary | 3 | Supplier *supplies* Part to Project |
+| N-ary | n | Doctor, Patient, Medicine, Hospital in *Prescribes* |
 
 ### Cardinality (how many on each side)
 | Cardinality | Meaning | Example |
@@ -261,10 +605,15 @@ An entity (Student) links to another entity (Course) through a relationship (Enr
 | One-to-Many (1:M) | One on left, many on right | Department – Employees |
 | Many-to-One (M:1) | Many on left, one on right | Employees – Department |
 | Many-to-Many (M:N) | Many on both sides | Student – Course |
+- GfG definition: cardinality = the **maximum** number of times an entity of an entity set takes part in a relationship.
+- **Modality (ordinality)** = the **minimum** number (0 = optional, 1 = mandatory). So: **cardinality = max, modality = min**. Each side can be 0 or 1 → **4 sets of minimum cardinalities**.
+- Crow's-foot notation (used in modern tools): `||` exactly one, `o|` zero or one, `}|` one or many, `}o` zero or many.
 
 ### Participation constraint
 - **Total participation** (double line): every entity **must** take part in the relationship.
 - **Partial participation** (single line): entities **may or may not** take part.
+- Example: every *Loan* must belong to a *Customer* (Loan → total); a Customer may have no loan (Customer → partial).
+- **MCQ logic:** R is many-to-one from E1 to E2 and both participate totally → **every entity in E1 is associated with exactly one entity in E2** (and |E1| ≥ |E2|).
 
 ### Generalization, Specialization, Aggregation
 | Concept | Direction | Idea |
@@ -273,9 +622,14 @@ An entity (Student) links to another entity (Course) through a relationship (Enr
 | **Specialization** | Top-down | Split one entity into sub-entities by distinguishing feature (Employee → Developer, Tester) |
 | **Aggregation** | — | Treats a **relationship** (with its entities) as a single higher-level entity, so it can itself take part in another relationship |
 - **Inheritance** lets a specialised sub-entity reuse the parent entity's attributes and relationships.
+- In an ER diagram, generalization/specialization is drawn with a **triangle labelled "ISA"**.
+- GfG inheritance types: **attribute inheritance, relationship inheritance, overriding inheritance, participation inheritance**.
+- **Aggregation example (GfG):** EMPLOYEE *works_for* PROJECT; this whole relationship is boxed as one entity, which then *requires* MACHINERY.
+- Constraints on specialization (*not from GfG*): **disjoint** (an entity belongs to at most one subclass) vs **overlapping**; **total** (every superclass entity must be in some subclass) vs **partial**.
 
 ### Steps to draw an ER diagram
 1. Identify entities → draw rectangles. 2. Identify relationships → draw diamonds. 3. Attach attributes with ovals. 4. Underline the primary key. 5. Remove redundant entities/relationships. 6. Review for clarity.
+- Story-to-ER trick: **nouns → entities/attributes**, **verbs → relationships**, phrases like "each", "only one", "many", "at least one" → **cardinality and participation**.
 
 ### Converting an ER diagram into relational tables (mapping rules)
 
@@ -321,7 +675,138 @@ flowchart LR
 ```
 A junction table sits in the middle and is on the "many" (foreign-key) side of two separate 1:M relationships — one to each original entity — which together recreate the original M:N relationship.
 
-*Source (GfG): Introduction of ER Model, Mapping from ER Model to Relational Model, Generalization, Specialization and Aggregation in ER Model — https://www.geeksforgeeks.org/dbms/introduction-of-er-model/, https://www.geeksforgeeks.org/dbms/mapping-from-er-model-to-relational-model/, https://www.geeksforgeeks.org/dbms/generalization-specialization-and-aggregation-in-er-model/*
+#### Minimum tables — GfG cases
+| Case | Minimum tables | Result |
+|---|---|---|
+| 1:1, at least one side **total** participation | **1** | Merge everything: Person(Per_Id, …, Pass_No) |
+| 1:1, **both partial** | **2** | Male(M_Id, …, F_Id), Female(F_Id, …) |
+| 1:N or N:1 | **2** | FK on the many side: Student(S_Id, …, E_Id), Elective_Course(E_Id, …) |
+| M:N | **3** | Student, Enrolls(S_Id, C_Id), Course |
+| Weak entity + identifying relationship | **2** | Employee(E_Id, …), Dependent(D_Name, E_Id, …) |
+- 2 entities + 1 relationship, both **partial**: **min 2, max 3** tables (3 if you keep the relationship as its own table).
+- **Other attribute rules:** composite attribute → store only its simple parts (street, city); multivalued attribute → a **separate table** (EmpPhone(emp_id, phone)); derived attribute → usually **not stored** (compute it).
+- Mapping of model to implementation: **relation → table, tuple → row, attribute → column, domain → data type**.
+
+#### Worked example — table count MCQ
+E1 and E2 with R1 (1:M) and R2 (M:N), no attributes on relationships:
+- E1 table, E2 table (R1 folded as FK into the many side), R2 junction table → **3 tables**.
+
+### Worked ER designs (exam style)
+#### (a) BSCPL job portal — Applicant applies for one Job; a Job gets many applicants
+```mermaid
+erDiagram
+    JOB ||--o{ APPLICANT : "receives application"
+    JOB {
+        int job_id PK
+        string job_title
+        decimal starting_salary
+        string job_description
+    }
+    APPLICANT {
+        int applicant_id PK
+        string name
+        date dob
+        date joining_date
+        string contact
+        int job_id FK
+    }
+```
+- Cardinality **1:N** (Job : Applicant). Participation: Applicant **total** (must apply to one job), Job **partial** (a job may get no applicant yet).
+- Tables: `Job(job_id PK, …)`, `Applicant(applicant_id PK, …, job_id FK)` → 2 tables.
+
+#### (b) Library — library has many books; each book has many copies
+```mermaid
+erDiagram
+    LIBRARY ||--|{ BOOK : has
+    BOOK ||--|{ BOOK_COPY : "has copies"
+    MEMBER ||--o{ LOAN : makes
+    BOOK_COPY ||--o{ LOAN : "is borrowed in"
+    LIBRARY {
+        int library_id PK
+        string name
+    }
+    BOOK {
+        string isbn PK
+        string title
+        string author
+    }
+    BOOK_COPY {
+        string isbn PK
+        int copy_no PK
+        string status
+    }
+    MEMBER {
+        int member_id PK
+        string name
+    }
+    LOAN {
+        int loan_id PK
+        date issue_date
+        date due_date
+    }
+```
+- `BOOK_COPY` is a **weak entity**: PK = (isbn, copy_no). Member–Copy is effectively M:N over time, so `LOAN` is the junction.
+
+#### (c) Gas company (BGDCL) — generalization + derived attribute
+- `Customer(customer_id PK, name, DOB, age*)` — `age` derived (dashed oval).
+- ISA triangle → `General_Customer` and `Industrial_Customer(tax_no)`; industrial inherits all customer attributes.
+- `Meter(meter_id PK, model, producer)`; Customer **has** Meter = **1:1**, total on Customer → FK `meter_id` in Customer (or merge).
+
+#### (d) Employee–Equipment hire (BAPEX) — M:N + query
+- `employee(id, name, salary)` M:N `equipment(id, name, price)` through `hire(employee_id, equipment_id)`.
+```sql
+SELECT e.name, COUNT(*) AS total_borrowed
+FROM employee e JOIN hire h ON h.employee_id = e.id
+GROUP BY e.id, e.name
+ORDER BY total_borrowed DESC
+LIMIT 1;           -- employee who borrowed the maximum equipment
+```
+
+#### (e) Worker–Building assignment (NTRCA)
+- Worker(Worker_ID, Worker_Name, Hour_Rate, Skill_Type) **M:N** Building(Building_ID, Address, Building_Type) via relationship **Assignment** with descriptive attributes Start_Date, Num_Days.
+
+#### (f) Football (Team, Player, Match, Referee, Stadium) → tables
+- Team 1:N Player → `Player(player_id, name, position, team_id FK)`.
+- Match M:N Team (home/away) → `Match(match_id, match_date, result, home_team_id FK, away_team_id FK, referee_id FK, stadium_id FK)`.
+- Referee 1:N Match, Stadium 1:N Match → FKs in Match.
+
+### Types of relationships in a relational database (with examples)
+| Type | Implemented by | Example |
+|---|---|---|
+| One-to-one | FK + UNIQUE on one side (or merge) | Person – Passport, Customer – Meter |
+| One-to-many | FK in the "many" table | Department – Employee, Customer – Orders |
+| Many-to-many | Junction table with composite PK | Student – Course via Enrollment |
+| Self-referencing | FK to the same table | Employee.manager_id → Employee.emp_id |
+
+### Common exam traps & quick MCQ facts
+- Core ER components: **entity, attribute, relationship**.
+- Weak entity = **double rectangle**; identifying relationship = **double diamond**; multivalued = **double oval**; derived = **dashed oval**; key = **underlined**; generalization = **triangle (ISA)**.
+- CGPA from course GPAs = **derived** attribute.
+- M:N relationship → becomes a **table** (junction) in the real database.
+- Minimum tables: 1:1 total → 1; 1:1 partial → 2; 1:N → 2; M:N → 3; weak entity → 2.
+- Weak entity PK = **owner's PK + partial key**.
+- Generalization = **bottom-up**; specialization = **top-down**; aggregation = relationship treated as entity.
+- Cardinality = **maximum**, modality = **minimum** participation.
+- Total participation = **double line**.
+- Degree of relationship = **number of entity sets** taking part (unary, binary, ternary, n-ary).
+- Relation ↔ table, tuple ↔ row, attribute ↔ column.
+
+### How to answer the previous questions
+- **Define ER model / why use ER diagram / ER with example** → definition + "why" bullets + Student–Course diagram + symbol table.
+- **Draw ER for a story (job portal, library, hospital, bank, gas company, railway, Daraz, online exam, football, order processing)** → follow the 6 steps; list entities with PK, relationships with cardinality (1:N / M:N) and participation; turn M:N into a junction table; see worked designs (a)–(f). For Daraz: ShippedItem(item_no PK, weight, dimensions, insurance, destination, delivery_date) N:1 RetailCenter(id PK, type, address); ShippedItem M:N TransportationEvent(schedule_no PK, type, route) via *ShippedVia*.
+- **Convert ER to tables / how is M:N converted** → mapping rules + junction table with composite key.
+- **How many tables (min/max) MCQs** → GfG minimum-tables table; many-to-one advisor → 2 tables.
+- **Weak vs strong entity, examples, how weak PK is formed, find weak entity in school DB** → strong vs weak table + PK rule + examples.
+- **Relationship degree and types** → degree table.
+- **One-to-one and one-to-many with examples / types of relationships** → cardinality table + relational-implementation table.
+- **Cardinality and modality** → max vs min participation.
+- **Generalization symbol / generalization vs specialization** → triangle; bottom-up vs top-down.
+- **Attribute type of CGPA** → derived.
+- **Total participation + many-to-one MCQ** → every E1 entity links to exactly one E2 entity.
+- **Relational model ↔ database mapping** → relation is mapped to a table.
+- **ERD + "who borrowed maximum equipment" SQL** → worked design (d).
+
+*Source (GfG): Introduction of ER Model, Mapping from ER Model to Relational Model, Generalization, Specialization and Aggregation in ER Model — https://www.geeksforgeeks.org/dbms/introduction-of-er-model/, https://www.geeksforgeeks.org/dbms/mapping-from-er-model-to-relational-model/, https://www.geeksforgeeks.org/dbms/generalization-specialization-and-aggregation-in-er-model/ , https://www.geeksforgeeks.org/dbms/minimization-of-er-diagrams/*
 
 **Previous MCQ questions:**
 - **Assume that in a table named “student” the cgpa is calculated using the all course’s gpa. What kind of attribute cgpa is?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 168 (ET: N/A)]*
@@ -379,16 +864,33 @@ A junction table sits in the middle and is on the "many" (foreign-key) side of t
 - **SELECT** retrieves data from one or more tables and shows it as rows and columns.
 - Basic form: `SELECT column1, column2 FROM table_name WHERE condition;`
 - `SELECT *` gets every column; naming columns gets only those columns.
+- The **result of a SELECT is itself a table** (a relation / "result set"). That is why a SELECT can be put inside another SELECT (a subquery) or inside `FROM` (a derived table).
+- SELECT is a **DML** command (some books call it **DQL – Data Query Language**). It only **reads** data; it never changes the table.
+- **Real-life analogy:** a table is a big register book. `SELECT` is you asking a clerk: "From the *Employee* register (FROM), only look at Dhaka people (WHERE), make piles by department (GROUP BY), keep only piles bigger than 5 (HAVING), read out name and salary (SELECT), sorted by salary (ORDER BY)."
 
 ```mermaid
 flowchart TD
-    A[FROM: pick table] --> B[WHERE: filter rows]
-    B --> C[GROUP BY: make groups]
-    C --> D[HAVING: filter groups]
-    D --> E[SELECT: pick columns]
-    E --> F[ORDER BY: sort]
+    A["FROM: pick table"] --> B["WHERE: filter rows"]
+    B --> C["GROUP BY: make groups"]
+    C --> D["HAVING: filter groups"]
+    D --> E["SELECT: pick columns"]
+    E --> F["ORDER BY: sort"]
 ```
 This is the **logical order** a SELECT query is worked out in — not the order it is typed in.
+
+#### Written order vs execution order
+| Step | Order you **write** | Order SQL **executes** (logical) |
+|---|---|---|
+| 1 | `SELECT` | `FROM` (and `JOIN … ON`) |
+| 2 | `FROM` | `WHERE` |
+| 3 | `WHERE` | `GROUP BY` |
+| 4 | `GROUP BY` | `HAVING` |
+| 5 | `HAVING` | `SELECT` (+ `DISTINCT`) |
+| 6 | `ORDER BY` | `ORDER BY` |
+| 7 | `LIMIT` / `TOP` | `LIMIT` / `TOP` |
+
+- So the clause **executed first** is `FROM`. The clause that **must be present** to get data is `SELECT … FROM`.
+- Because `WHERE` runs before `SELECT`, a column alias made in `SELECT` cannot be used in `WHERE` — but it can be used in `ORDER BY`.
 
 ### Main clauses
 | Clause | Job |
@@ -401,8 +903,43 @@ This is the **logical order** a SELECT query is worked out in — not the order 
 | `DISTINCT` | Remove duplicate rows from the result |
 | `LIMIT` | Restrict the number of rows returned |
 
+- `ORDER BY` default is **ASC** (ascending). `ORDER BY salary DESC, name ASC` sorts by salary first, then by name for ties.
+- `LIMIT 3` (MySQL/PostgreSQL) = `TOP 3` (SQL Server) = `FETCH FIRST 3 ROWS ONLY` / `ROWNUM <= 3` (Oracle).
+- `DISTINCT` is the **qualifier/modifier/keyword** that removes duplicate rows from the output. `SELECT DISTINCT country FROM customers;`
+
+#### GfG examples of each clause
+```sql
+SELECT first_name, last_name FROM customers;          -- specific columns
+SELECT * FROM customers;                              -- all columns
+SELECT first_name FROM customers WHERE age = 21;      -- filter rows
+SELECT country, COUNT(*) AS customer_count
+FROM customers GROUP BY country;                      -- group + aggregate
+SELECT DISTINCT country FROM customers;               -- unique values
+SELECT country, COUNT(*) AS customer_count
+FROM customers GROUP BY country HAVING COUNT(*) >= 2; -- filter groups
+SELECT * FROM customers ORDER BY age DESC;            -- sort
+SELECT * FROM customers LIMIT 3;                      -- first 3 rows
+```
+
+### Operators used in WHERE
+| Kind | Operators | Example |
+|---|---|---|
+| Comparison | `=`, `<>` / `!=`, `>`, `<`, `>=`, `<=` | `salary >= 30000` |
+| Logical connectives | `AND`, `OR`, `NOT` | `city='Dhaka' AND salary>20000` |
+| Range | `BETWEEN a AND b` (both ends **included**) | `salary BETWEEN 25000 AND 50000` |
+| List | `IN (...)`, `NOT IN (...)` | `dept IN ('IT','HR')` |
+| Pattern | `LIKE`, `NOT LIKE` | `name LIKE 'A%'` |
+| NULL test | `IS NULL`, `IS NOT NULL` | `commission_pct IS NULL` |
+| Subquery | `EXISTS`, `ANY`/`SOME`, `ALL` | `salary > ALL (SELECT ...)` |
+
+- SQL logical connectives are only **AND, OR, NOT**. `XOR`/`NAND`/`IF` are **not** standard SQL connectives (MySQL has `XOR` as an extension, *not from GfG*).
+- When three or more `OR` conditions test the **same column**, use `IN` — it is shorter and easier: `WHERE dept='IT' OR dept='HR' OR dept='Admin'` = `WHERE dept IN ('IT','HR','Admin')`.
+- **NULL trap:** `WHERE salary = NULL` is **syntactically valid** but always returns **no rows**, because any comparison with NULL gives UNKNOWN. Always write `salary IS NULL`.
+- `SELECT NULL FROM EMPLOYEE;` is also valid — it prints one NULL per row.
+
 ### Aggregate functions
 - Aggregate functions take **many rows** and return **one value**. They ignore `NULL`s (except `COUNT(*)`).
+
 | Function | Meaning |
 |---|---|
 | `COUNT(*)` | Count all rows, `NULL`s included |
@@ -411,31 +948,253 @@ This is the **logical order** a SELECT query is worked out in — not the order 
 | `SUM(col)` | Total of non-NULL values |
 | `AVG(col)` | Average of non-NULL values |
 | `MIN(col)` / `MAX(col)` | Smallest / largest value |
+
 - Example: `SELECT department, AVG(salary) FROM Employee GROUP BY department HAVING AVG(salary) > 30000;` — average salary **per department**, keeping only departments whose average is above 30000.
+- The **five built-in aggregate functions** of SQL: **COUNT, SUM, AVG, MIN, MAX**. `SUM`, `AVG`, `MAX` are all members (subset) of **aggregate** functions.
+- Functions like `UPPER`, `LOWER`, `ROUND`, `SUBSTR`, `LENGTH`, `NOW` are **scalar (single-row) functions**, *not* aggregate. Typical "which is NOT an aggregate function?" answer: `UPPER()`, `ROUND()`, `MID()`, `TOTAL()`.
+- **Where can aggregates go?** In the `SELECT` list and in the `HAVING` clause (and `ORDER BY`). They **cannot** be used in the `WHERE` clause.
+- `AVG(col) = SUM(col) / COUNT(col)` — NULL rows are left out of both the top and the bottom.
+- `SUM(DISTINCT col)` and `AVG(DISTINCT col)` add/average only the unique values.
+
+#### Worked example 1 — aggregates with NULL
+Table `Employee`:
+
+| id | name | salary |
+|---|---|---|
+| 1 | Rafi | 20000 |
+| 2 | Mina | 30000 |
+| 3 | Joy | NULL |
+| 4 | Tuli | 30000 |
+
+| Query | Result | Why |
+|---|---|---|
+| `COUNT(*)` | 4 | all rows |
+| `COUNT(salary)` | 3 | NULL skipped |
+| `COUNT(DISTINCT salary)` | 2 | 20000, 30000 |
+| `SUM(salary)` | 80000 | 20000+30000+30000 |
+| `AVG(salary)` | 26666.67 | 80000 / 3 (not / 4) |
+| `MAX(salary)` / `MIN(salary)` | 30000 / 20000 | NULL ignored |
+
+### GROUP BY and HAVING
+- `GROUP BY col` puts all rows with the same value of `col` into one group. Every column in `SELECT` must be **either in GROUP BY or inside an aggregate**.
+- `HAVING` filters **groups**; `WHERE` filters **rows**.
+
+| Aspect | WHERE | HAVING |
+|---|---|---|
+| Timing | Before grouping/aggregation | After aggregation |
+| GROUP BY needed? | No | Normally used with GROUP BY |
+| Works on | Individual rows | Groups (aggregated values) |
+| Aggregate functions | Cannot contain | Can contain |
+| Statements | SELECT, UPDATE, DELETE | SELECT only |
+| Function type | Single-row (UPPER, LOWER) | Multi-row (SUM, COUNT) |
+
+#### Worked example 2 — department summary (most asked written question)
+`Employee(EmpID, Name, Department, Salary)` — show each department, number of employees and average salary.
+```sql
+SELECT Department,
+       COUNT(*)     AS Total_Employees,
+       AVG(Salary)  AS Avg_Salary
+FROM   Employee
+GROUP  BY Department;
+```
+- Line 1–3: the output columns; `AS` gives a nice column name.
+- `GROUP BY Department` → one output row per department.
+- Data: IT(40000, 60000), HR(30000) → output: `IT | 2 | 50000`, `HR | 1 | 30000`.
+- Add `HAVING AVG(Salary) > 42000` → only `IT` remains.
+
+#### Worked example 3 — WHERE + GROUP BY + HAVING together
+Sales(sales_id, salesman, region, sales_amount): regions with at least 5 sales and average sale above 50000, showing the biggest sale.
+```sql
+SELECT region, MAX(sales_amount) AS max_sale
+FROM   Sales
+WHERE  sales_amount > 0          -- row filter (runs first)
+GROUP  BY region
+HAVING COUNT(*) >= 5 AND AVG(sales_amount) > 50000;   -- group filter
+```
 
 ### Filtering with LIKE and wildcards
 - `WHERE name LIKE 'A%'` — starts with A. `'%A'` — ends with A. `'%A%'` — contains A. `_` matches exactly one character.
 - `LIKE` is for **pattern matching text**; `=` is for an **exact match**. Use `IN (...)` instead of many `OR`s: `WHERE dept IN ('IT','HR')`.
 
+| Wildcard | Meaning |
+|---|---|
+| `%` | zero or more characters |
+| `_` | exactly one character |
+| `[abc]` | any one character inside the brackets (SQL Server) |
+| `[a-f]` | any one character in the range (hyphen inside brackets) |
+
+| Pattern | Matches |
+|---|---|
+| `'a%'` | starts with a |
+| `'%a'` | ends with a |
+| `'a%t'` | starts with a and ends with t |
+| `'%wow%'` | contains wow anywhere |
+| `'_a%'` | a in the **second** position |
+| `'a__%'` | starts with a and has at least 3 characters |
+
+```sql
+SELECT * FROM student  WHERE name LIKE 'r%';      -- name starts with r
+SELECT * FROM Employee WHERE name LIKE 'A%Y';     -- starts with A and ends with Y
+SELECT * FROM Employee WHERE name LIKE '_a%';     -- 2nd letter is a
+SELECT * FROM supplier WHERE name NOT LIKE '%Co%';-- does not contain Co
+```
+- Case sensitivity of LIKE depends on the DBMS (MySQL is case-insensitive by default with normal collation; PostgreSQL `LIKE` is case-sensitive and `ILIKE` is not).
+
+**`=` vs `LIKE`**
+
+| `=` | `LIKE` |
+|---|---|
+| Exact match of the whole value | Pattern match with `%` and `_` |
+| `name = 'Rahim'` | `name LIKE 'Ra%'` |
+| Wildcards have no special meaning | `%` and `_` are wildcards |
+| Can use an index fully; faster | Leading `%` usually prevents index use |
+
 ### Subqueries
 - A **subquery** is a query written **inside** another query, in the `WHERE`, `FROM` or `HAVING` clause.
+
 | Type | Returns | Used with |
 |---|---|---|
 | Single-row | Exactly one value | `=`, `>`, `<` |
 | Multi-row | Many values | `IN`, `ANY`, `ALL` |
 | Correlated | Depends on the outer query's current row; runs once per outer row | `EXISTS`, comparisons |
+
 - **Second-highest salary** (classic exam query, subquery style): `SELECT MAX(salary) FROM Employee WHERE salary < (SELECT MAX(salary) FROM Employee);`
 - **Employees earning more than their department's average** (correlated subquery): `SELECT * FROM Employee e WHERE salary > (SELECT AVG(salary) FROM Employee WHERE department = e.department);`
 - A subquery in the `FROM` clause acts like a small temporary table (also called a **derived table**).
+- **How a subquery runs (non-correlated):** 1) inner query runs once, 2) its result is plugged into the outer query, 3) outer query runs. **Correlated:** inner query re-runs for every outer row (slower on big tables).
+- Subqueries also work inside `UPDATE`, `DELETE` and `INSERT`.
+
+| Operator | Meaning | Example |
+|---|---|---|
+| `IN` | equal to any value in the list | `dept_id IN (SELECT dept_id FROM Dept WHERE city='Dhaka')` |
+| `> ANY` / `> SOME` | greater than **at least one** value (> the minimum) | salary greater than *some* CSE instructor |
+| `> ALL` | greater than **every** value (> the maximum) | salary greater than all CSE instructors |
+| `EXISTS` | true if the subquery returns at least one row | customers who have an order |
+
+#### Nth highest value — four methods
+```sql
+-- (a) 2nd highest, subquery
+SELECT MAX(salary) FROM Employee
+WHERE salary < (SELECT MAX(salary) FROM Employee);
+
+-- (b) Nth highest, LIMIT/OFFSET (MySQL): skip N-1, take 1
+SELECT DISTINCT salary FROM Employee
+ORDER BY salary DESC LIMIT 1 OFFSET 1;      -- N = 2
+
+-- (c) Nth highest, correlated COUNT(DISTINCT)
+SELECT DISTINCT salary FROM Employee e1
+WHERE 2-1 = (SELECT COUNT(DISTINCT salary)
+             FROM Employee e2 WHERE e2.salary > e1.salary);
+
+-- (d) Nth highest, DENSE_RANK
+SELECT * FROM (SELECT name, salary,
+        DENSE_RANK() OVER (ORDER BY salary DESC) AS r
+        FROM Employee) t
+WHERE r = 2;
+```
+- Data salaries 9000, 7000, 7000, 5000 → 2nd highest = **7000** by all four methods (DISTINCT / DENSE_RANK handle the tie).
 
 ### Finding duplicates
 - `SELECT name, COUNT(*) FROM Employee GROUP BY name HAVING COUNT(*) > 1;` — names that appear more than once.
 - `SELECT DISTINCT name FROM Employee;` removes duplicate rows from the **output**, but does not delete them from the table.
+- **Delete duplicates but keep one copy** (keep the smallest id):
+```sql
+DELETE FROM Employee
+WHERE id NOT IN (SELECT MIN(id) FROM Employee GROUP BY name);
+```
+(MySQL needs the subquery wrapped in a derived table: `SELECT * FROM (SELECT MIN(id) ...) t` — *not from GfG*.)
 
 ### Common exam query patterns in this bank
 - Second/Nth highest value, duplicate rows, department-wise average/max, top 10%/N% rows, employees earning more than their manager, common values between two tables — all built from `SELECT` + `WHERE`/`HAVING` + a subquery or `GROUP BY`.
 
-*Source (GfG): SQL SELECT Query, SQL Aggregate functions, SQL Subquery — https://www.geeksforgeeks.org/sql/sql-select-query/ , https://www.geeksforgeeks.org/sql/aggregate-functions-in-sql/ , https://www.geeksforgeeks.org/sql/sql-subquery/*
+| Question asks | Query skeleton |
+|---|---|
+| Employees earning more than average | `WHERE salary > (SELECT AVG(salary) FROM Employee)` |
+| Highest salary in each department | `SELECT dept_id, name, salary FROM Employee e WHERE salary = (SELECT MAX(salary) FROM Employee WHERE dept_id = e.dept_id)` |
+| Dept name + average salary (2 tables) | `SELECT d.dept_name, AVG(e.salary) FROM Employee e JOIN Department d ON e.dept_id=d.dept_id GROUP BY d.dept_name` |
+| Salary greater than manager | `SELECT e.name FROM Employee e JOIN Employee m ON e.manager_id=m.emp_id WHERE e.salary > m.salary` (self join) |
+| Same salary, different job | `SELECT a.name FROM Emp a JOIN Emp b ON a.salary=b.salary AND a.job<>b.job` |
+| Even ids | `WHERE MOD(id,2)=0` (or `id % 2 = 0`) |
+| Top 10% rows | `SELECT TOP 10 PERCENT * FROM grade ORDER BY gpa DESC` (SQL Server) |
+| Uncommon names of two tables | `(SELECT name FROM A EXCEPT SELECT name FROM B) UNION (SELECT name FROM B EXCEPT SELECT name FROM A)` |
+| Company payroll < 100000 | `SELECT cname FROM Works GROUP BY cname HAVING SUM(salary) < 100000` |
+| Give 10% raise | `UPDATE Works SET salary = salary*1.10 WHERE cname='First Century Bank'` |
+| Joined between two years | `WHERE hire_date BETWEEN '2002-01-01' AND '2005-12-31'` |
+| Round salary to thousands | `ROUND(salary, -3)` |
+| First letter capital | `INITCAP(first_name)` (Oracle) |
+
+#### Worked example 4 — customer total over 5000 (3 tables)
+`Customer(customerID, name)`, `Accounts(accountID, customerID)`, `Orders(orderID, accountID, orderAmount)`
+```sql
+SELECT c.customerID, c.name, SUM(o.orderAmount) AS total_amount
+FROM   Customer c
+JOIN   Accounts a ON a.customerID = c.customerID
+JOIN   Orders   o ON o.accountID  = a.accountID
+GROUP  BY c.customerID, c.name
+HAVING SUM(o.orderAmount) > 5000;
+```
+- Joins connect customer → account → order. `GROUP BY` makes one row per customer. `HAVING` keeps totals above 5000 (cannot use `WHERE` because it is an aggregate).
+
+#### Worked example 5 — CASE inside UPDATE
+```sql
+UPDATE Employee
+SET salary = CASE WHEN dept='IT' THEN salary*1.10
+                  WHEN dept='HR' THEN salary*1.05
+                  ELSE salary END;
+```
+- Advantage of `CASE` in update: **different rows get different new values in a single statement / single table scan**, instead of writing many separate UPDATE statements.
+
+### SQL query processing steps
+```mermaid
+flowchart LR
+    Q["SQL query"] --> P["Parsing & translation"]
+    P --> O["Optimization"]
+    O --> E["Evaluation / Execution"]
+    E --> R["Result"]
+```
+- Steps: **parsing & translation → optimization → evaluation (execution plan run)**. Things like "compilation to machine code" or "normalization" are **not** steps of query processing.
+
+### Common exam traps & quick MCQ facts
+- Clause executed **first**: `FROM`. Clause executed last: `ORDER BY` (then LIMIT).
+- Clause required to get data: `SELECT` (with `FROM`).
+- Sorting rows: `ORDER BY` (default ASC). Grouping rows: `GROUP BY`.
+- Remove duplicate rows from output: `DISTINCT`.
+- Five built-in aggregate functions: `COUNT, SUM, AVG, MIN, MAX`.
+- Aggregates allowed in `SELECT` list and `HAVING`; **not allowed in `WHERE`**.
+- `COUNT(*)` counts NULLs; `COUNT(col)` does not.
+- `= NULL` is valid syntax but useless — use `IS NULL`.
+- `BETWEEN 10 AND 20` includes 10 and 20.
+- Result of a SELECT is a **table (relation)**.
+- Many ORs on one column → use `IN`.
+- `%` = any number of characters, `_` = exactly one.
+- Logical connectives in SQL: AND, OR, NOT only.
+- DML = query + insert + delete + update tuples. Insert a value: `INSERT INTO Persons (LastName) VALUES ('Olsen');`
+- `> ANY` = greater than the minimum; `> ALL` = greater than the maximum.
+
+### How to answer the previous questions
+- **Which clause runs first / is required / sorts / groups / removes duplicates?** → FROM / SELECT…FROM / ORDER BY / GROUP BY / DISTINCT.
+- **Ability to query, insert, delete, modify tuples** → DML (Data Manipulation Language).
+- **Second / Nth highest mark or salary** → `MAX(...) WHERE x < (SELECT MAX(x) ...)` or `LIMIT 1 OFFSET N-1` or `DENSE_RANK()`; show one method and mention the tie case.
+- **Many AND/OR conditions** → use `IN` (and `BETWEEN` for ranges).
+- **Names starting with 'r' / starting A ending Y / 2nd letter a** → `LIKE 'r%'`, `LIKE 'A%Y'`, `LIKE '_a%'`.
+- **Five built-in functions / which is NOT aggregate / SUM-AVG-MAX belong to?** → COUNT, SUM, AVG, MIN, MAX; scalar functions are not aggregate; they are aggregate functions.
+- **Aggregates usable in ___ but not in ___** → SELECT list / HAVING; not WHERE.
+- **Which statements are syntactically valid (= NULL etc.)** → all five are valid syntax; `= NULL` just returns no rows.
+- **Comparison operator / database comparison** → `=, <>, >, <, >=, <=` (and `BETWEEN`, `LIKE`, `IN`).
+- **Advantage of CASE in UPDATE** → many conditional changes in one statement.
+- **Department-wise count/avg/max, dept name with avg (2 tables)** → `JOIN` + `GROUP BY` (Worked example 2 and the pattern table).
+- **Total > 5000 / avg > 2000 / payroll < 100000 / at least 5 leaves** → `GROUP BY` + `HAVING` (Worked examples 3, 4).
+- **Duplicates: show / remove** → `GROUP BY name HAVING COUNT(*) > 1`; delete with `NOT IN (SELECT MIN(id) … GROUP BY name)`; `DISTINCT` only hides them.
+- **More than average / highest in each department / lower than overall average dept** → single-row subquery or correlated subquery.
+- **Salary greater than manager / manager's region same / report to manager 'abc'** → self join `Employee e JOIN Employee m ON e.manager_id = m.emp_id`.
+- **Salary > some/all CSE instructor** → `> ANY` / `> ALL` subquery.
+- **Top 10% / even numbers / uncommon names / round / initcap / between years** → see the pattern table.
+- **Copy parent table to child table splitting one column into 3** → `INSERT INTO Child(c1,c2,c3) SELECT SUBSTR(col,1,3), SUBSTR(col,4,3), SUBSTR(col,7) FROM Parent;` (`INSERT … SELECT` pattern).
+- **`=` vs `LIKE` for string matching** → use the `=` vs `LIKE` table with one example each.
+- **Full form of SQL** → Structured Query Language.
+- **Steps of query processing (which is not)** → parsing, optimization, evaluation; anything else is the wrong option.
+
+*Source (GfG): SQL SELECT Query, SQL Aggregate functions, SQL Subquery — https://www.geeksforgeeks.org/sql/sql-select-query/ , https://www.geeksforgeeks.org/sql/aggregate-functions-in-sql/ , https://www.geeksforgeeks.org/sql/sql-subquery/ , https://www.geeksforgeeks.org/sql/difference-between-where-and-having-clause-in-sql/ , https://www.geeksforgeeks.org/sql/sql-like/ , https://www.geeksforgeeks.org/sql/find-nth-highest-salary-table/*
 
 **Previous MCQ questions:**
 - **Which clause is executed first in an SQL query?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
@@ -556,6 +1315,13 @@ This is the **logical order** a SELECT query is worked out in — not the order 
 
 ## SQL Commands: DDL, DML, DCL, TCL, Views & Data Types (15, 27)
 
+### What is SQL?
+- **SQL = Structured Query Language.** It is the standard language to create, read, change and control data in a **relational** database (MySQL, Oracle, SQL Server, PostgreSQL).
+- SQL is **declarative / non-procedural**: you say **what** you want, not **how** to get it. The DBMS optimizer decides the "how".
+- SQL is **not case-sensitive** for keywords (`select` = `SELECT`), but string data may be.
+- Statements end with `;`.
+- **CRUD** = **Create, Read, Update, Delete** — the four basic data operations. In SQL: **INSERT, SELECT, UPDATE, DELETE**. Every application (bank, shop, hospital) is built on CRUD.
+
 ### Five SQL command families
 | Family | Full name | Job | Commands |
 |---|---|---|---|
@@ -567,12 +1333,14 @@ This is the **logical order** a SELECT query is worked out in — not the order 
 
 ```mermaid
 flowchart LR
-    A[SQL Commands] --> B[DDL: structure]
-    A --> C[DML: data]
-    A --> D[DCL: permissions]
-    A --> E[TCL: transactions]
-    A --> F[DQL: SELECT]
+    A["SQL Commands"] --> B["DDL: structure"]
+    A --> C["DML: data"]
+    A --> D["DCL: permissions"]
+    A --> E["TCL: transactions"]
+    A --> F["DQL: SELECT"]
 ```
+- GfG also lists `COMMENT` as DDL, `MERGE` as DML, and `BEGIN TRANSACTION` as TCL.
+- Many textbooks put `SELECT` under **DML** (no separate DQL). If an MCQ has no DQL option, choose DML for SELECT.
 
 ### DDL commands
 - `CREATE TABLE Employee (id INT PRIMARY KEY, name VARCHAR(50));` — makes a new table.
@@ -580,20 +1348,119 @@ flowchart LR
 - `DROP TABLE Employee;` — deletes the **table and its structure** completely.
 - `TRUNCATE TABLE Employee;` — removes **all rows** but **keeps the table structure** (faster than `DELETE`, cannot be filtered with `WHERE`).
 - **DROP vs TRUNCATE vs DELETE**: `DROP` removes the table itself; `TRUNCATE` empties the table but keeps its structure; `DELETE` (a DML command) removes rows one at a time and **can** use `WHERE`.
+- DDL statements are **auto-committed** in Oracle/MySQL — they cannot be rolled back (*not from GfG*).
+
+#### More ALTER / RENAME examples
+```sql
+ALTER TABLE Employee ADD salary DECIMAL(10,2);           -- add column
+ALTER TABLE Employee MODIFY name VARCHAR(100);           -- change type (MySQL/Oracle)
+ALTER TABLE Employee DROP COLUMN email;                  -- remove column
+ALTER TABLE Employee ADD CONSTRAINT chk_sal CHECK (salary > 0);  -- add a domain rule
+ALTER TABLE Employee RENAME TO Staff;                    -- rename table
+RENAME TABLE Staff TO Employee;                          -- MySQL style
+COMMENT ON TABLE Employee IS 'All staff';                -- Oracle/PostgreSQL
+```
+
+#### DELETE vs TRUNCATE vs DROP
+| | DELETE | TRUNCATE | DROP |
+|---|---|---|---|
+| Family | DML | DDL | DDL |
+| Removes | Chosen rows (`WHERE`) or all rows | All rows | Table structure + data + indexes |
+| `WHERE` allowed | Yes | No | No |
+| Structure kept | Yes | Yes | **No** |
+| Rollback | Yes (before COMMIT) | Usually no | No (Oracle: recycle bin / FLASHBACK) |
+| Speed | Slow (row by row, logged) | Fast | Fast |
+| Triggers fire | Yes | No | No |
+- "Remove all rows but keep structure" → `TRUNCATE`. "Remove a relational table" → `DROP TABLE`. "Delete only the structure" → `DROP TABLE` (it removes structure and data together; to keep structure and remove data use TRUNCATE).
+- `DELETE FROM t` vs `DROP TABLE t`: the first empties rows but the table still exists (`SELECT * FROM t` returns 0 rows); after the second, `SELECT * FROM t` gives "table does not exist".
 
 ### DML commands
 - `INSERT INTO Employee (id, name) VALUES (1, 'Karim');`
 - `UPDATE Employee SET salary = 50000 WHERE id = 1;`
 - `DELETE FROM Employee WHERE id = 1;`
 
+#### Worked example 1 — CREATE, INSERT, SELECT (most common written question)
+```sql
+CREATE TABLE student_info (
+    std_id        INT          PRIMARY KEY,
+    name          VARCHAR(50)  NOT NULL,
+    department    VARCHAR(20),
+    phone_number  VARCHAR(15)  UNIQUE
+);
+
+INSERT INTO student_info VALUES (1, 'Rahim', 'CSE', '01711000001');
+INSERT INTO student_info (std_id, name, department, phone_number)
+VALUES (2, 'Karima', 'EEE', '01811000002');
+
+SELECT name FROM student_info WHERE department = 'CSE';
+```
+- Line 1–6: table with a primary key, a NOT NULL and a UNIQUE column.
+- First INSERT gives values for all columns in order; second names the columns (safer).
+- Output of SELECT: `Rahim`.
+- Insert several rows at once (MySQL/PostgreSQL): `INSERT INTO t VALUES (1,'A'),(2,'B'),(3,'C');`
+
+#### Worked example 2 — Emp table + department-wise salary
+```sql
+CREATE TABLE Emp (id INT PRIMARY KEY, name VARCHAR(50), designation VARCHAR(30),
+                  dept_name VARCHAR(30), salary DECIMAL(10,2));
+INSERT INTO Emp VALUES (1,'Rafi','Officer','IT',40000),(2,'Mina','Manager','IT',60000),
+                       (3,'Joy','Officer','HR',30000);
+SELECT dept_name, SUM(salary) AS total_salary FROM Emp GROUP BY dept_name;
+-- IT 100000 | HR 30000
+UPDATE Emp SET name = 'Mr.X' WHERE id = 2;     -- update one row
+```
+
 ### DCL commands
 - `GRANT SELECT, UPDATE ON Employee TO user_name;` — gives permission.
 - `REVOKE UPDATE ON Employee FROM user_name;` — takes permission away.
+- Revoke everything: `REVOKE ALL PRIVILEGES ON Employee FROM user_name;`
+- `GRANT … WITH GRANT OPTION` lets the receiver pass the privilege on to others.
+- Privileges: `SELECT, INSERT, UPDATE, DELETE, REFERENCES, ALL`.
 
 ### TCL commands
 - `COMMIT;` saves all changes made since the last commit **permanently**.
 - `ROLLBACK;` undoes all changes since the last commit.
 - `SAVEPOINT sp1;` marks a point to which a **partial** rollback can later return, without undoing the whole transaction.
+```sql
+BEGIN TRANSACTION;
+UPDATE Account SET bal = bal - 500 WHERE id = 1;
+SAVEPOINT after_debit;
+UPDATE Account SET bal = bal + 500 WHERE id = 2;
+ROLLBACK TO after_debit;   -- undo only the credit
+COMMIT;                    -- debit is now permanent
+```
+
+### DDL vs DML vs DCL
+| | DDL | DML | DCL |
+|---|---|---|---|
+| Works on | Schema / structure | Rows (data) | Permissions |
+| Commands | CREATE, ALTER, DROP, TRUNCATE, RENAME | INSERT, UPDATE, DELETE (SELECT) | GRANT, REVOKE |
+| `WHERE` used? | No | Yes | No |
+| Rollback | No (auto-commit) | Yes | No (mostly) |
+| Who uses | DBA / designer | Users / programs | DBA / security admin |
+| Example | `CREATE TABLE t(...)` | `UPDATE t SET ...` | `GRANT SELECT ON t TO u` |
+
+### Constraints
+- A **constraint** is a rule on a column/table that stops wrong data from entering — it keeps **accuracy, consistency, integrity**.
+- Six common constraints (GfG): **NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT**.
+
+| Constraint | Rule | Example |
+|---|---|---|
+| NOT NULL | Value required | `name VARCHAR(50) NOT NULL` |
+| UNIQUE | No duplicates | `email VARCHAR(80) UNIQUE` |
+| PRIMARY KEY | Unique + not null | `id INT PRIMARY KEY` |
+| FOREIGN KEY | Must match parent key | `FOREIGN KEY (dept_id) REFERENCES Dept(dept_id)` |
+| CHECK | Condition must be true | `CHECK (age >= 18)` |
+| DEFAULT | Value when none given | `city VARCHAR(20) DEFAULT 'Dhaka'` |
+
+**Column-level vs table-level constraint**
+
+| Column-level | Table-level |
+|---|---|
+| Written right after the column definition | Written after all columns, as a separate line |
+| Applies to **one** column | Can cover **several** columns |
+| `id INT PRIMARY KEY` | `PRIMARY KEY (stud_no, course_no)` |
+| NOT NULL can **only** be column-level | Composite keys and multi-column CHECK must be table-level |
 
 ### Views
 - A **view** is a **virtual table** built from a stored `SELECT` query — it does **not** store data itself; it re-runs the query each time it is used.
@@ -603,6 +1470,40 @@ SELECT product_id, product_name, price FROM products WHERE price > 100;
 ```
 - Uses: simplify a complex/repeated query, and **restrict** what columns or rows a user is allowed to see (security).
 - A view built from **only one table** can usually be updated (`INSERT`/`UPDATE` through it); a view joining **multiple tables** usually cannot.
+- A view **is visible to users** and behaves like a table in queries, but it belongs to the **external level**, not the logical (conceptual) model.
+
+#### Create, use, update and drop a view
+```sql
+-- create (GfG join example)
+CREATE VIEW emp_dept AS
+SELECT e.emp_id, e.name, d.dept_name
+FROM Employee e INNER JOIN Department d ON e.dept_id = d.dept_id;
+
+SELECT * FROM emp_dept WHERE dept_name = 'IT';   -- use like a table
+
+-- change the definition
+CREATE OR REPLACE VIEW emp_dept AS
+SELECT e.emp_id, e.name, e.salary, d.dept_name
+FROM Employee e JOIN Department d ON e.dept_id = d.dept_id;
+
+-- update data through a single-table view
+CREATE VIEW it_emp AS SELECT emp_id, name, salary FROM Employee WHERE dept_id = 10
+WITH CHECK OPTION;          -- rows changed through the view must still satisfy WHERE
+UPDATE it_emp SET salary = salary * 1.1 WHERE emp_id = 5;
+
+ALTER VIEW it_emp COMPILE;  -- Oracle: recompile a view
+DROP VIEW emp_dept;         -- remove the view (base tables untouched)
+```
+(`CREATE OR REPLACE`, `WITH CHECK OPTION`, `ALTER VIEW … COMPILE`, `DROP VIEW` details are *not from GfG*.)
+
+#### Worked example 3 — view of employees with max, min or average salary
+```sql
+CREATE VIEW salary_extremes AS
+SELECT * FROM Employee
+WHERE salary = (SELECT MAX(salary) FROM Employee)
+   OR salary = (SELECT MIN(salary) FROM Employee)
+   OR salary = (SELECT AVG(salary) FROM Employee);
+```
 
 ### Common data types
 | Type | Stores |
@@ -615,7 +1516,71 @@ SELECT product_id, product_name, price FROM products WHERE price > 100;
 - **CHAR vs VARCHAR**: `CHAR(10)` always uses 10 characters of storage (padding short values with spaces); `VARCHAR(10)` uses only as much space as the actual text needs (plus a little overhead) — `VARCHAR` is normally better for text of varying length.
 - The **domain** of a column is the set of legal values it may hold (e.g. `Age INT CHECK (Age > 0)`); `ALTER TABLE` can add such constraints later.
 
-*Source (GfG): SQL Commands: DDL, DQL, DML, DCL and TCL With Examples, SQL CREATE VIEW Statement — https://www.geeksforgeeks.org/sql/sql-ddl-dql-dml-dcl-tcl-commands/ , https://www.geeksforgeeks.org/sql/sql-create-view-statement/*
+| | CHAR(n) | VARCHAR(n) |
+|---|---|---|
+| Length | Fixed | Variable |
+| Storage for 'Hi' in (10) | 10 bytes | 2 bytes + 1–2 length bytes |
+| Padding | Right-padded with spaces | No padding |
+| Speed | Slightly faster for fixed data | Saves space |
+| Best for | Codes: gender 'M', country 'BD', NID of fixed length | Names, emails, addresses |
+| Max (MySQL) | 255 | 65,535 bytes (row limit) |
+- Other valid SQL types: `CHARACTER`, `NUMERIC`, `FLOAT`, `REAL`, `SMALLINT`, `BIGINT`, `BOOLEAN`, `TEXT`, `BLOB`, `TIMESTAMP`, `TIME`.
+- Oracle uses `VARCHAR2` (max 4000 bytes, or 32767 with extended size) and `NUMBER(p,s)` (*not from GfG*).
+
+#### Worked example 4 — choose data types (STUDENT table)
+```sql
+CREATE TABLE STUDENT (
+    roll_number    INT           PRIMARY KEY,   -- unique, never NULL, short number
+    name           VARCHAR(100)  NOT NULL,      -- names vary in length
+    department     VARCHAR(30),
+    email          VARCHAR(100)  UNIQUE,        -- unique but may change
+    admission_date DATE
+);
+```
+- **Roll Number is the primary key** — it is unique for each student, never empty, short and stable. Email is unique too but can change or be missing, so it is better as a UNIQUE (alternate) key.
+
+#### Worked example 5 — domain with ALTER TABLE
+- **Domain** = set of allowed values of an attribute. Example: domain of `cgpa` = real numbers 0.00–4.00.
+```sql
+ALTER TABLE Student ADD CONSTRAINT chk_cgpa CHECK (cgpa BETWEEN 0 AND 4);
+-- standard SQL also has: CREATE DOMAIN cgpa_dom AS DECIMAL(3,2) CHECK (VALUE BETWEEN 0 AND 4);
+```
+
+### Relational algebra for the power company question (written)
+- (i) Customers with yearly bill > 5000: π name (σ yearly_bill > 5000 (Customer ⋈ Customer_usage_profile ⋈ Powerplant)), where yearly_bill = monthly_demand × unit_price summed over 12 months (aggregation γ).
+- (ii) Nuclear in December with bill < 500: π name (σ type='nuclear' ∧ month_name='December' ∧ monthly_demand × unit_price < 500 (Customer ⋈ Customer_usage_profile ⋈ Powerplant)).
+
+### Common exam traps & quick MCQ facts
+- DDL: CREATE, ALTER, DROP, TRUNCATE, RENAME, COMMENT. **UPDATE and SELECT are not DDL.**
+- DML: INSERT, UPDATE, DELETE (MERGE). DQL: SELECT. DCL: **GRANT, REVOKE**. TCL: COMMIT, ROLLBACK, SAVEPOINT.
+- `CREATE TABLE employee (name VARCHAR, id INTEGER)` is a **DDL** statement.
+- Create database structure → **DDL**.
+- Remove a table → `DROP TABLE`; remove all rows, keep structure → `TRUNCATE`.
+- DELETE can be rolled back; TRUNCATE/DROP generally cannot.
+- Recompile a view → `ALTER VIEW` (Oracle `ALTER VIEW v COMPILE`).
+- A view is a **virtual table**, visible to users, updatable in simple cases, not part of the logical model.
+- Max VARCHAR length in MySQL ≈ **65,535** bytes.
+- CHAR is fixed length, VARCHAR is variable length.
+- NOT NULL can only be declared at column level.
+- CRUD = Create, Read, Update, Delete.
+
+### How to answer the previous questions
+- **Which is DML / DDL / DCL; which is not DDL; create structure** → family table; UPDATE/SELECT are not DDL; GRANT is DCL.
+- **Examples of DDL, DML, DCL / differences** → family table + DDL vs DML vs DCL table + one SQL line each.
+- **What is SQL; CRUD** → "What is SQL?" section.
+- **Remove table / delete only structure / remove all rows keeping structure / delete from vs drop table** → DELETE vs TRUNCATE vs DROP table.
+- **Create table + insert rows + select (student_info, Employee, Customer with PK)** → Worked examples 1, 2, 4.
+- **Revoke permissions** → `REVOKE privilege ON table FROM user;`
+- **View: what, uses, create/update/drop, view with max/min/avg** → Views section + worked example 3.
+- **Recompile view / correct option about view** → ALTER VIEW; view is virtual, not part of the logical model.
+- **CHAR vs VARCHAR / max varchar / valid SQL type** → CHAR vs VARCHAR table; 65535; all of CHARACTER, NUMERIC, FLOAT.
+- **Domain + ALTER TABLE** → worked example 5.
+- **Constraints, why, column vs table level** → constraints section.
+- **Choose data types + PK justification** → worked example 4.
+- **Find duplicate data** → `GROUP BY col HAVING COUNT(*) > 1` (see SELECT topic).
+- **Relational algebra for power company queries** → selection σ, projection π and join ⋈ expressions above.
+
+*Source (GfG): SQL Commands: DDL, DQL, DML, DCL and TCL With Examples, SQL CREATE VIEW Statement — https://www.geeksforgeeks.org/sql/sql-ddl-dql-dml-dcl-tcl-commands/ , https://www.geeksforgeeks.org/sql/sql-create-view-statement/ , https://www.geeksforgeeks.org/sql/sql-constraints/ , https://www.geeksforgeeks.org/sql/difference-between-primary-key-and-unique-key/*
 
 **Previous MCQ questions:**
 - **Which of the following is a DML (Data Manipulation Language) command?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xix (ET: DU)]*
@@ -667,61 +1632,252 @@ SELECT product_id, product_name, price FROM products WHERE price > 100;
 
 ### What is PL/SQL?
 - **PL/SQL** (Procedural Language/SQL) is Oracle's extension of SQL that adds **procedural** features: variables, loops, conditions, and error handling, letting many SQL statements run together as one program block.
+- **Why it exists:** plain SQL can say *what* data you want, but it cannot say "for each customer, if balance > 1 lakh then add 5% interest, else add 3%". PL/SQL adds that programming logic **inside the database**.
+- The **PL/SQL engine runs inside the Oracle database engine**; a whole block is sent in **one request**, so network traffic is reduced.
+
+#### Features
+- Block structure; procedures, functions, **packages** (groups of related procedures/functions), triggers, cursors.
+- Variables, constants, `IF`, `CASE`, `LOOP`, `WHILE`, `FOR`.
+- **Exception handling** for run-time errors.
+- Reusable stored code → better performance and security.
 
 ```mermaid
 flowchart TD
-    A[DECLARE: variables, optional] --> B[BEGIN: main logic, required]
-    B --> C[EXCEPTION: error handling, optional]
-    C --> D[END]
+    A["DECLARE: variables, optional"] --> B["BEGIN: main logic, required"]
+    B --> C["EXCEPTION: error handling, optional"]
+    C --> D["END"]
 ```
 
 ### PL/SQL block structure
 ```
 DECLARE
-   -- variables, constants (optional)
+   -- variables, constants, cursors (optional)
 BEGIN
    -- SQL + procedural statements (required)
 EXCEPTION
    -- error handling (optional)
 END;
+/
 ```
-- `DBMS_OUTPUT.PUT_LINE(var);` prints output/debug messages.
+- `DBMS_OUTPUT.PUT_LINE(var);` prints output/**debug messages** (turn on with `SET SERVEROUTPUT ON`). This is how you "generate debugging output from PL/SQL".
 - Comments: `-- single line` or `/* multi line */`.
+- `/` on its own line runs the block in SQL*Plus.
+
+#### Example 1 — sum of two numbers (GfG)
+```sql
+SET SERVEROUTPUT ON;
+DECLARE
+    a INTEGER := &a;      -- & asks the user for a value
+    b INTEGER := &b;
+    c INTEGER;
+BEGIN
+    c := a + b;           -- := is assignment
+    DBMS_OUTPUT.PUT_LINE('Sum of ' || a || ' and ' || b || ' is = ' || c);   -- || joins strings
+END;
+/
+```
+Output for a = 2, b = 3: `Sum of 2 and 3 is = 5` then `PL/SQL procedure successfully completed.`
+
+#### Example 2 — highest paid employees into another table (written question)
+```sql
+CREATE TABLE HighestPaidEmp AS SELECT * FROM employee WHERE 1 = 0;  -- empty copy
+
+DECLARE
+    v_max employee.salary%TYPE;          -- same type as the salary column
+BEGIN
+    SELECT MAX(salary) INTO v_max FROM employee;           -- 1. find top salary
+    INSERT INTO HighestPaidEmp
+        SELECT * FROM employee WHERE salary = v_max;       -- 2. copy all who earn it
+    DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || ' employee(s) stored');  -- 3. implicit cursor count
+    COMMIT;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Employee table is empty');
+END;
+/
+```
+- `%TYPE` copies a column's data type; `SELECT … INTO` puts a single value into a variable; `SQL%ROWCOUNT` = rows affected by the last statement. (Program written for this note, not from GfG.)
+
+#### Example 3 — interest from a table (written question)
+`Account(acc_no, balance, rate)` — compute interest for each account:
+```sql
+-- pure SQL (high-level, set-based)
+SELECT acc_no, balance, rate, balance * rate / 100 AS interest FROM Account;
+
+-- PL/SQL with an explicit cursor (row by row)
+DECLARE
+    CURSOR c_acc IS SELECT acc_no, balance, rate FROM Account;
+    v_int NUMBER(12,2);
+BEGIN
+    FOR r IN c_acc LOOP                       -- cursor FOR loop opens, fetches, closes
+        v_int := r.balance * r.rate / 100;
+        DBMS_OUTPUT.PUT_LINE(r.acc_no || ' interest = ' || v_int);
+    END LOOP;
+END;
+/
+```
+For balance 10000 at 5% → `interest = 500`. (Not from GfG.)
 
 ### SQL vs PL/SQL
 | Aspect | SQL | PL/SQL |
 |---|---|---|
 | Type | Declarative (says **what** you want) | Procedural (says **how**, step by step) |
 | Runs | One statement at a time | A whole block of statements together |
-| Control flow | No loops/conditions | Has loops, `IF`, exception handling |
+| Control flow | No loops/conditions/variables | Has loops, `IF`, variables, exception handling |
+| Error handling | Limited | Full exception handling |
+| Network traffic | One round trip per statement | One round trip per block |
 | Use | Querying/updating data | Building complete stored programs |
 
 ### Triggers
-- A **trigger** is a block of code the database runs **automatically** when a specified event happens — the programmer never calls it directly.
-- Events: **DML** (`INSERT`, `UPDATE`, `DELETE`), **DDL** (`CREATE`, `ALTER`, `DROP`), or database events (`LOGON`, `STARTUP`).
-- Timing: **BEFORE** (runs before the change is applied — good for validating/adjusting data) or **AFTER** (runs once the change is done — good for logging/auditing).
+- A **trigger** is a block of code the database runs **automatically** when a specified event happens — the programmer never calls it directly. ("A statement executed automatically by the system as a side effect of a modification" = **trigger**.)
+- Events (GfG): **DML** (`INSERT`, `UPDATE`, `DELETE`), **DDL** (`CREATE`, `ALTER`, `DROP`), or database events (`LOGON`, `LOGOFF`, `STARTUP`, `SHUTDOWN`).
+- Timing: **BEFORE** (runs before the change is applied — good for validating/adjusting data), **AFTER** (runs once the change is done — good for logging/auditing), or **INSTEAD OF** (used on **views**, runs in place of the DML).
 - `FOR EACH ROW` makes it a **row-level** trigger (once per affected row); without it, it is a **statement-level** trigger (once per statement, no matter how many rows).
+
+#### Full syntax
+```sql
+CREATE OR REPLACE TRIGGER trigger_name
+{BEFORE | AFTER | INSTEAD OF}
+{INSERT | UPDATE [OF column] | DELETE}
+ON table_name
+[FOR EACH ROW]
+[WHEN (condition)]
+DECLARE
+   -- declarations
+BEGIN
+   -- action
+EXCEPTION
+   -- handlers
+END;
+/
+```
+
+#### Example 1 — copy each new row into an audit table (GfG)
 ```sql
 CREATE OR REPLACE TRIGGER before_insert
 BEFORE INSERT ON Geeks
 FOR EACH ROW
 BEGIN
-   INSERT INTO Affect(Id, Name) VALUES (:NEW.Id, :NEW.Name);
+   INSERT INTO Affect(Id, Name, Score) VALUES (:NEW.Id, :NEW.Name, :NEW.Score);
 END;
+/
+INSERT INTO Geeks VALUES (6, 'Arjun', 500);   -- Affect also gets (6, 'Arjun', 500)
 ```
-- `:NEW` refers to the row's value **after** the change; `:OLD` refers to it **before** the change (available in `UPDATE`/`DELETE` triggers).
+- `:NEW` refers to the row's value **after** the change; `:OLD` refers to it **before** the change.
 
-### Why use triggers
+| Event | :OLD available? | :NEW available? |
+|---|---|---|
+| INSERT | No (NULL) | Yes |
+| UPDATE | Yes | Yes |
+| DELETE | Yes | No (NULL) |
+- GfG also shows BEFORE DELETE / BEFORE UPDATE triggers saving `:OLD` values (keep a copy of deleted/old data) and AFTER UPDATE saving `:NEW` values.
+
+#### Example 2 — raise salary by 10% if salary > 30000 (PGCB question)
+```sql
+CREATE OR REPLACE TRIGGER trg_salary_increment
+BEFORE INSERT OR UPDATE OF salary ON Employee
+FOR EACH ROW
+WHEN (NEW.salary > 30000)          -- no colon inside WHEN
+BEGIN
+   :NEW.salary := :NEW.salary * 1.10;   -- change the value before it is saved
+END;
+/
+INSERT INTO Employee VALUES (101, 'Rafi', 10, 40000);   -- stored salary = 44000
+INSERT INTO Employee VALUES (102, 'Mita', 10, 25000);   -- stored salary = 25000
+```
+- Line by line: fires **before** the row is written, once **per row**, only when the new salary is above 30000, and modifies `:NEW.salary` so the stored value is 10% higher.
+- Why BEFORE + `:NEW` and not an `UPDATE Employee` inside the trigger? Updating the same table from its own row trigger causes the Oracle **mutating table** error (not from GfG).
+
+#### Applications / why use triggers
 - **Automation**: react to an event without extra application code.
-- **Data integrity**: enforce business rules (e.g. block a salary update that goes below zero).
+- **Data integrity**: enforce business rules (e.g. block a salary update that goes below zero) and referential integrity.
 - **Auditing**: log who changed what and when, automatically.
-- A trigger can be **enabled** or **disabled**; it is enabled by default when created.
+- **Derived values**: keep a total/stock column up to date; generate keys.
+- **Security**: block DML outside office hours.
+- A trigger can be **enabled** or **disabled** (`ALTER TRIGGER t DISABLE;`); it is enabled by default when created.
+- Limitation (GfG): triggers act on **new** data only; they don't change existing rows. Too many triggers make debugging hard and slow down DML.
 
-### Stored procedures, functions, cursors (brief)
-- A **procedure** is a named PL/SQL block that performs a task and may or may not return a value; a **function** always returns exactly one value and can be used inside an expression.
-- A **cursor** lets a program process a query's result **one row at a time**, useful when row-by-row logic (not a single set-based statement) is needed.
+### Stored procedures and functions
+- A **procedure** is a named PL/SQL block that performs a task and may or may not return a value (via OUT parameters); a **function** always returns exactly one value and can be used inside an expression or a SELECT.
+```sql
+CREATE OR REPLACE FUNCTION get_interest(p_bal NUMBER, p_rate NUMBER)
+RETURN NUMBER IS
+BEGIN
+   RETURN p_bal * p_rate / 100;
+END;
+/
+SELECT acc_no, get_interest(balance, rate) FROM Account;
+```
 
-*Source (GfG): PL/SQL Introduction, PL/SQL Triggers — https://www.geeksforgeeks.org/plsql/plsql-introduction/ , https://www.geeksforgeeks.org/plsql/plsql-triggers/*
+| Procedure | Function | Trigger |
+|---|---|---|
+| Called explicitly (`EXEC proc`) | Called in expressions/SELECT | Fired automatically by an event |
+| Returns 0 or more values via OUT params | Returns exactly one value | Returns nothing |
+| Can take parameters | Can take parameters | No parameters |
+
+### Cursors
+- A **cursor** is a pointer to a query's result set that lets a program process it **one row at a time**.
+- **Implicit cursor** — created automatically by Oracle for every DML and single-row SELECT; check it with `SQL%FOUND`, `SQL%NOTFOUND`, `SQL%ROWCOUNT`, `SQL%ISOPEN`.
+- **Explicit cursor** — declared by the programmer for a SELECT that returns many rows. Four steps: **DECLARE → OPEN → FETCH → CLOSE**.
+```sql
+DECLARE
+   CURSOR c IS SELECT name, salary FROM employee;
+   v_name employee.name%TYPE;  v_sal employee.salary%TYPE;
+BEGIN
+   OPEN c;
+   LOOP
+      FETCH c INTO v_name, v_sal;
+      EXIT WHEN c%NOTFOUND;
+      DBMS_OUTPUT.PUT_LINE(v_name || ' ' || v_sal);
+   END LOOP;
+   CLOSE c;
+END;
+/
+```
+- **COMMIT and cursors:** in standard SQL a COMMIT **closes open cursors** (unless declared `WITH HOLD`); in Oracle, a COMMIT releases the locks of a `FOR UPDATE` cursor, so further fetches from it fail (not from GfG).
+
+### Dynamic SQL
+- **Static (embedded) SQL**: statement text is fixed when the program is written — faster, checked at compile time.
+- **Dynamic SQL**: the SQL text is **built and executed at run time** (table/column names or filters not known in advance). Oracle: `EXECUTE IMMEDIATE`; SQL Server: `EXEC` / `sp_executesql`.
+```sql
+DECLARE
+   v_tab VARCHAR2(30) := 'EMPLOYEE';
+   v_cnt NUMBER;
+BEGIN
+   EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM ' || v_tab INTO v_cnt;
+   DBMS_OUTPUT.PUT_LINE(v_cnt);
+END;
+/
+```
+- Risk: building SQL from user input can cause **SQL injection** — use bind parameters.
+
+### Oracle utility packages (MCQ area, not from GfG)
+- **UTL_FILE** lets PL/SQL read/write OS text files: `FOPEN`, `IS_OPEN`, `GET_LINE`, `PUT`, `PUT_LINE`, `NEW_LINE`, `PUTF`, `FFLUSH`, `FCLOSE`, `FCLOSE_ALL`.
+- **DBMS_OUTPUT**: `PUT_LINE`, `ENABLE`, `GET_LINE`.
+- **GET_BLOCK_PROPERTY** (Oracle Forms built-in) returns information about a specified **block** property, e.g. current record, status, number of records.
+
+### Common exam traps & quick MCQ facts
+- PL/SQL block sections: **DECLARE (optional), BEGIN (mandatory), EXCEPTION (optional), END**.
+- Debug output: **DBMS_OUTPUT.PUT_LINE** (with SERVEROUTPUT ON).
+- Trigger events: **INSERT, UPDATE, DELETE** (+ DDL and LOGON/STARTUP events).
+- Trigger timing: **BEFORE, AFTER, INSTEAD OF** (INSTEAD OF for views).
+- Row-level = `FOR EACH ROW`; default = statement-level.
+- `:NEW` / `:OLD` pseudo-records; `:OLD` is NULL for INSERT.
+- A function must **RETURN** a value; a procedure need not.
+- Explicit cursor steps: declare, open, fetch, close; attributes %FOUND, %NOTFOUND, %ROWCOUNT, %ISOPEN.
+- `:=` is assignment, `||` is concatenation, `%TYPE` copies a column type.
+- Dynamic SQL in Oracle = `EXECUTE IMMEDIATE`.
+
+### How to answer the previous questions
+- **"Explain database trigger with example" / "purpose" / "application"** → definition, events, BEFORE/AFTER, row vs statement, syntax + Example 1, applications list.
+- **"Create a trigger to increment salary by 10% if > 30000"** → Example 2 with line-by-line explanation.
+- **"Define dynamic SQL and trigger with examples"** → dynamic SQL section + trigger example.
+- **"PL/SQL program for highest paid employees"** → Program Example 2.
+- **"Program with base and high-level language (SQL) to find interest rate"** → Example 3 (SQL query + PL/SQL cursor loop).
+- **MCQs on events, debugging output, automatic statement** → traps list.
+- **COMMIT on a cursor / GET_BLOCK / UTL_FILE** → cursor section and Oracle utility list.
+
+*Source (GfG): PL/SQL Introduction, PL/SQL Triggers, Cursors in PL/SQL, Dynamic SQL / Static vs Dynamic SQL — https://www.geeksforgeeks.org/plsql/plsql-introduction/ , https://www.geeksforgeeks.org/plsql/plsql-triggers/ , https://www.geeksforgeeks.org/sql/cursors-in-pl-sql/ , https://www.geeksforgeeks.org/sql/dynamic-sql/ , https://www.geeksforgeeks.org/sql/difference-static-dynamic-sql/*
 
 **Previous MCQ questions:**
 - **What are the different events in Triggers?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 113 (ET: N/A)]*
@@ -746,57 +1902,159 @@ END;
 ### What is a transaction?
 - A **transaction** is a group of database operations treated as **one single unit of work** — either **all** of them succeed, or **none** of them take effect.
 - Classic example: transferring money — deduct from Account A, add to Account B — both steps must happen together.
+- **Analogy:** buying from a shop — you pay **and** you get the item. If the shop takes your money but gives no item, the deal is broken. A transaction makes sure the "deal" is complete or cancelled.
+- Basic operations inside a transaction: **Read(X)** (bring X from disk to memory buffer), **Write(X)** (write the changed X back), then **Commit** or **Rollback (Abort)**.
 
+**Example — transfer 100 Tk from A to B:**
+```
+T1:
+1. Read(A)          -- A = 500
+2. A := A - 100     -- A = 400
+3. Write(A)
+4. Read(B)          -- B = 200
+5. B := B + 100     -- B = 300
+6. Write(B)
+7. Commit
+```
+- Total before = 500 + 200 = 700; total after = 400 + 300 = 700 → consistent.
+- If power fails after step 3, A has lost 100 but B never got it → atomicity says **roll back** step 3.
+
+### Transaction states
 ```mermaid
 flowchart LR
-    A[Active] --> B[Partially Committed]
-    B --> C[Committed]
-    A --> D[Failed]
+    A["Active"] --> B["Partially Committed"]
+    B --> C["Committed"]
+    A --> D["Failed"]
     B --> D
-    D --> E[Aborted]
-    C --> F[Terminated]
+    D --> E["Aborted"]
+    C --> F["Terminated"]
     E --> F
 ```
 
-### ACID properties
-| Property | Meaning |
-|---|---|
-| **Atomicity** | All-or-nothing — if any step fails, everything already done is rolled back |
-| **Consistency** | The database moves from one **valid** state to another valid state; all constraints (keys, etc.) still hold |
-| **Isolation** | Concurrent transactions do not see each other's **unfinished** work |
-| **Durability** | Once **committed**, changes survive even a crash right afterwards |
-- Who is responsible: Atomicity → Transaction Manager; Consistency → the application/programmer; Isolation → Concurrency Control Manager; Durability → Recovery system.
-- Isolation problems it prevents: **dirty read** (reading uncommitted data), **non-repeatable read** (data changes between two reads in the same transaction), **phantom read** (new rows appear during the transaction).
-
-### Transaction states
 | State | Meaning |
 |---|---|
-| **Active** | Executing; reads/writes happen, kept in a buffer |
-| **Partially Committed** | All operations done, but not yet permanently saved |
-| **Committed** | Saved to the database **permanently** |
-| **Failed** | An error stopped it; recovery system steps in |
-| **Aborted** | Rolled back to its state before it began, or restarted |
+| **Active** | First state; executing; reads/writes happen, kept in a memory buffer |
+| **Partially Committed** | All operations done (last statement executed), but changes still only in main memory, not yet permanently saved |
+| **Committed** | All operations + Commit succeeded; saved to the database **permanently** |
+| **Failed** | An error stopped normal execution; recovery system steps in |
+| **Aborted** | Rolled back to its state before it began; then either **restarted** or **killed** |
 | **Terminated** | The final state — either committed or aborted, nothing more to do |
+- "A transaction that completes its execution successfully is said to be **committed**."
+- "How many states/process?" → **6 states** in GfG's list (Active, Partially Committed, Committed, Failed, Aborted, Terminated). Many textbooks list 5 (without Terminated).
 
-### Rollback / Roll forward / Commit
-- **COMMIT** saves all changes of the current transaction permanently.
-- **ROLLBACK** undoes all changes of the current transaction, restoring the previous state.
-- **Roll forward** (used in recovery) **re-applies** the changes of a transaction that had already committed, from the log, after a crash.
+### ACID properties
+| Property | Meaning | Who is responsible (GfG) |
+|---|---|---|
+| **Atomicity** | All-or-nothing — if any step fails, everything already done is rolled back | Transaction Manager |
+| **Consistency** | The database moves from one **valid** state to another valid state; all constraints (keys, etc.) still hold | Application programmer |
+| **Isolation** | Concurrent transactions do not see each other's **unfinished** work; result is as if they ran one by one | Concurrency Control Manager |
+| **Durability** | Once **committed**, changes survive even a crash right afterwards (stored in non-volatile memory) | Recovery Manager |
+
+Explanation with the bank example:
+- **Atomicity** — "A transferred but B never received" is exactly what atomicity prevents (rollback the debit).
+- **Consistency** — sum of A + B stays 700; a rule like "balance ≥ 0" or a foreign key must never be broken.
+- **Isolation** — while T moves 50 Tk from X (500→450) to Y (500→550), another transaction T'' reading X + Y must not see 450 + 500 = 950 (a half-done value).
+- **Durability** — after the "Transfer successful" message, a crash must not undo it; the log is used to redo it.
+
+Isolation problems it prevents: **dirty read** (reading uncommitted data), **non-repeatable read** (data changes between two reads in the same transaction), **phantom read** (new rows appear during the transaction).
+
+### Concurrency problems (what goes wrong without control)
+| Problem | What happens |
+|---|---|
+| **Lost update** | T1 and T2 both read X = 100; T1 writes 150, T2 writes 80 — T1's update is overwritten (lost) |
+| **Dirty read / temporary update** | T2 reads a value written by T1, then T1 fails and rolls back — T2 used a value that never "existed" |
+| **Incorrect summary** | One transaction sums many rows while another is updating them — the total is wrong |
+| **Unrepeatable read** | T1 reads X twice and gets different values because T2 updated X in between |
+| **Phantom read** | T1 runs the same query twice and new rows (inserted by T2) appear |
+
+### Isolation levels (SQL standard)
+| Isolation level | Dirty read | Non-repeatable read | Phantom read |
+|---|---|---|---|
+| Read Uncommitted | Allowed | Allowed | Allowed |
+| Read Committed | Prevented | Allowed | Allowed |
+| Repeatable Read | Prevented | Prevented | Allowed |
+| Serializable | Prevented | Prevented | Prevented |
+- Higher level = more consistency but less concurrency (slower). Serializable = as if each transaction ran alone.
+- In Oracle, `SET TRANSACTION` is used at the start of a transaction to set it **READ ONLY** or **READ WRITE**, set its **isolation level** (`SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;`), or assign a rollback segment (not from GfG).
+
+### Ending a transaction: COMMIT, ROLLBACK, SAVEPOINT, roll forward
+```sql
+START TRANSACTION;               -- or BEGIN; Oracle starts one implicitly
+UPDATE account SET bal = bal - 100 WHERE id = 'A';
+SAVEPOINT s1;                    -- a bookmark inside the transaction
+UPDATE account SET bal = bal + 100 WHERE id = 'B';
+ROLLBACK TO s1;                  -- undo only the work after s1
+COMMIT;                          -- make the remaining work permanent
+```
+| Statement | Function |
+|---|---|
+| **COMMIT** | Ends the transaction and saves all its changes **permanently** |
+| **ROLLBACK** | Ends the transaction and **undoes** all its changes → database goes back to the **last committed state** |
+| **SAVEPOINT name** | Marks a point so you can do a partial `ROLLBACK TO name` (does not end the transaction) |
+- **COMMIT** and **ROLLBACK** are the two SQL statements that end a transaction (TCL commands).
+- **Roll back** = undo (use the "before" images in the log). **Roll forward** = redo: after a crash, the recovery system **re-applies** the logged changes of transactions that had already committed, so durability is kept.
+- A **committed** transaction can **not** be rolled back with ROLLBACK. To reverse it you run a new **compensating transaction** (or use features such as Oracle Flashback) (not from GfG).
+- In Oracle Forms, the packaged procedure that makes form data permanent in the database is **COMMIT_FORM** (not from GfG).
+
+### Types of failure (why recovery is needed)
+| Failure | Example |
+|---|---|
+| Transaction failure | Logical error (divide by zero, constraint violation) or system error (deadlock victim) |
+| System crash | Power cut, OS crash — main memory lost, disk safe |
+| Disk (media) failure | Head crash, disk corruption — data on disk lost; needs backup |
 
 ### Concurrency control & locking
-- Multiple transactions running **at the same time** can conflict; **concurrency control** stops that from corrupting data.
-- **Shared lock (S)** — read-only, several transactions can hold it together. **Exclusive lock (X)** — read+write, only one transaction may hold it, and no other lock (shared or exclusive) can coexist with it.
+- Multiple transactions running **at the same time** can conflict; **concurrency control** (handled by the **concurrency control manager / lock manager**) stops that from corrupting data and keeps the schedule **serializable**.
+- **Shared lock (S)** — read-only lock, several transactions can hold it together. **Exclusive lock (X)** — read+write lock, only one transaction may hold it, and **no other lock** (shared or exclusive) can coexist with it. So the lock that "locks the item from access of any type" is the **exclusive lock**.
+
 | Requested | Shared held | Exclusive held |
 |---|---|---|
 | Shared | OK | Wait |
 | Exclusive | Wait | Wait |
-- **Two-Phase Locking (2PL)**: a **Growing phase** (only acquire locks, never release) followed by a **Shrinking phase** (only release locks, never acquire) — guarantees safe, serializable schedules.
-- **Strict 2PL**: exclusive locks are held until the transaction **commits**, avoiding cascading rollbacks.
+
+#### Lock-based protocols
+| Protocol | Idea |
+|---|---|
+| Simplistic | Lock before each operation, unlock after; does not stop deadlocks |
+| Pre-claiming | Ask for **all** locks before starting; if all granted run, else wait — avoids deadlock, lowers concurrency |
+| **Two-Phase Locking (2PL)** | **Growing phase** (only acquire locks, never release) then **Shrinking phase** (only release, never acquire) — guarantees **conflict-serializable** schedules |
+| **Strict 2PL** | 2PL + all **exclusive** locks held until the transaction **commits/aborts** → avoids **cascading rollbacks** |
+| **Rigorous 2PL** | 2PL + **all** locks (S and X) held until commit |
+| Conservative 2PL | Like pre-claiming: take all locks at the start → deadlock-free |
+- Problems of locking: **deadlock** (circular wait) and **starvation** (a transaction waiting for an X-lock keeps losing to new S-lock requests).
+- Other techniques: **timestamp ordering**, **optimistic (validation)**, **multiversion (MVCC)** — see the Group B deadlock/timestamp topic.
 
 ### Deadlock (brief)
 - A **deadlock** happens when transactions wait for each other's locks in a **cycle**, e.g. T1 holds X and wants Y, while T2 holds Y and wants X — both wait forever. (See the Group B "Deadlock" topic for detection/prevention.)
+- Prevention in a database: lock all items in a fixed order; pre-claim locks; use **wait-die / wound-wait** timestamps; use lock **timeouts**; keep transactions short. Detection: build a **wait-for graph**; a cycle = deadlock → abort a **victim** and roll it back.
 
-*Source (GfG): ACID Properties in DBMS, Transaction States in DBMS, Lock Based Concurrency Control Protocol in DBMS — https://www.geeksforgeeks.org/dbms/acid-properties-in-dbms/ , https://www.geeksforgeeks.org/dbms/transaction-states-in-dbms/ , https://www.geeksforgeeks.org/dbms/lock-based-concurrency-control-protocol-in-dbms/*
+### Common exam traps & quick MCQ facts
+- ACID = **Atomicity, Consistency, Isolation, Durability**. "Concurrency", "Deadlock", "Integrity" are **not** ACID letters.
+- **D** in ACID = **Durability** — committed changes persist after system failure.
+- "Guaranteed to complete or never started" = **Atomicity**.
+- "A to B transfer but not received by B" = violation of **Atomicity**.
+- What makes transactions processed reliably = **ACID properties**.
+- **ROLLBACK** restores the database to the **last committed state**; it undoes changes of the **current (uncommitted) transaction**.
+- Exclusive lock = **write lock**, blocks all other access; shared lock = **read lock**, allows only reads.
+- Strict 2PL: exclusive locks released **only after commit/abort**.
+- 2PL guarantees serializability but **not** freedom from deadlock.
+- Read Uncommitted is the only level that allows **dirty reads**; Serializable is the **highest** level.
+- Consistency is the job of the **programmer**; atomicity → transaction manager; isolation → concurrency-control manager; durability → recovery manager.
+- Locking = the technology used to **prevent logical contradictions** when many transactions update the same data.
+
+### How to answer the previous questions
+- **"Explain / describe ACID properties" (most frequent)** → define each with the bank-transfer example, plus the responsibility table; end with "together they ensure reliability and integrity".
+- **"ACID-based case study"** → map each failure in the case to the property it breaks (half transfer → atomicity, negative balance → consistency, two tellers see half values → isolation, lost after crash → durability).
+- **"What is a transaction? / how many processes or states?"** → definition + Read/Write/Commit + state diagram with 6 states.
+- **"Rollback and roll forward"** → rollback = undo uncommitted work using before-images; roll forward = redo committed work from log after crash.
+- **"SQL statements that end a transaction"** → COMMIT and ROLLBACK with functions (+ SAVEPOINT as helper).
+- **MCQs on lock types / 2PL / strict 2PL / shared lock** → use the lock table and protocol table.
+- **"Which component controls simultaneous transactions?"** → concurrency control manager (lock manager).
+- **"Can you rollback a committed transaction?"** → no; only by a compensating transaction or flashback/backup restore.
+- **"Failure to a system"** → transaction failure, system crash, disk failure.
+- **"When does deadlock occur and how to prevent it?"** → circular wait on locks; prevention list above.
+
+*Source (GfG): ACID Properties in DBMS, Transaction States in DBMS, Lock Based Concurrency Control Protocol in DBMS, Transaction Isolation Levels in DBMS, Concurrency problems in DBMS Transactions — https://www.geeksforgeeks.org/dbms/acid-properties-in-dbms/ , https://www.geeksforgeeks.org/dbms/transaction-states-in-dbms/ , https://www.geeksforgeeks.org/dbms/lock-based-concurrency-control-protocol-in-dbms/ , https://www.geeksforgeeks.org/dbms/transaction-isolation-levels-dbms/ , https://www.geeksforgeeks.org/dbms/concurrency-problems-in-dbms-transactions/*
 
 **Previous MCQ questions:**
 - **A transaction for which all committed changes are permanent is called ________** *[Bangladesh Bank Assistant Programmer 2011 compact it 273 (ET: N/A)]*

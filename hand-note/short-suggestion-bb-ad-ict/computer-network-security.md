@@ -20,26 +20,101 @@ Extracted from `hand-note/computer-network-security.md` — only the topics from
 ## Cryptography Basics (Encryption, Symmetric/Asymmetric, Ciphers, DES/AES) (5, 19)
 
 ### What is cryptography?
-- **Cryptography** turns readable data into unreadable form so only the right person can read it.
+- **Simple idea:** cryptography is the science of **locking a message** so that only the right person can unlock and read it.
+- **Technical definition (GfG):** cryptography is a mathematical science that turns readable data (**plaintext**) into unreadable data (**ciphertext**) using an **algorithm** and a **key**, to stop unauthorized access.
+- **Real-life analogy:** you put a letter in a box and lock it. The lock design = algorithm, the key = key. Anyone can see the box (ciphertext), but only the key holder can open it.
 - It gives **confidentiality, integrity, authentication and non-repudiation**.
-- **Plaintext** = original message. **Ciphertext** = coded message. **Key** = secret value used by the algorithm. **Encryption** = plaintext → ciphertext. **Decryption** = ciphertext → plaintext.
+
+| Term | Meaning | Example |
+|---|---|---|
+| **Plaintext** | Original readable message | `HELLO` |
+| **Ciphertext** | Scrambled, unreadable message | `KHOOR` |
+| **Key** | Secret value that controls the algorithm | shift = 3 |
+| **Cipher / algorithm** | The rule used to encrypt/decrypt | Caesar, AES, RSA |
+| **Encryption** | Plaintext → ciphertext | `E(K, P) = C` |
+| **Decryption** | Ciphertext → plaintext | `D(K, C) = P` |
+| **Cryptanalysis** | Breaking ciphers without the key (not from GfG) | brute force |
 
 ```mermaid
 flowchart LR
-    A[Plaintext] -->|Encrypt with key| B[Ciphertext]
-    B -->|Decrypt with key| C[Plaintext]
+    A["Plaintext"] -->|"Encrypt with key"| B["Ciphertext"]
+    B -->|"Decrypt with key"| C["Plaintext"]
 ```
 The diagram shows the two-way process; the key controls both steps.
 
-### Working steps
-1. Write the plaintext. 2. Choose an algorithm (AES, RSA…). 3. Apply a key. 4. Encrypt. 5. Send ciphertext. 6. Decrypt with the correct key. 7. Use a hash to check integrity.
-
-### Three families
-| Family | Keys | Examples |
+#### Plaintext vs ciphertext (NTRCA favourite)
+| Point | Plaintext | Ciphertext |
 |---|---|---|
-| Symmetric | One shared key | DES, 3DES, AES, Blowfish, RC4 |
-| Asymmetric | Public + private key | RSA, ECC, Diffie-Hellman, ElGamal, DSA |
-| Hash | No key | MD5, SHA-1, SHA-256 |
+| Readable? | Yes, by anyone | No, looks random |
+| Stage | Input of encryption / output of decryption | Output of encryption / input of decryption |
+| Safe to send on open network? | No | Yes (if algorithm and key are strong) |
+| Example | `ATTACK AT DAWN` | `DWWDFN DW GDZQ` (Caesar, shift 3) |
+
+### Features of cryptography (GfG)
+| Feature | Meaning |
+|---|---|
+| Confidentiality | Only the intended receiver can read the data |
+| Integrity | Data cannot be changed without being detected |
+| Authentication | Sender and receiver identities are confirmed |
+| Non-repudiation | Sender cannot later deny sending the message |
+| Adaptability | Evolves against new threats |
+| Interoperability | Works across different systems |
+
+### How cryptography works (7 steps, GfG)
+1. Write the **plaintext** (e.g. "Hello").
+2. Choose an **algorithm** (AES, RSA, SHA-256).
+3. Apply a **key**.
+4. **Encrypt** → ciphertext (GfG example: "Hello" → "jknnq").
+5. **Send or store** the ciphertext safely.
+6. Receiver **decrypts** with the correct key → "Hello".
+7. Use a **hash** to check that nothing changed (integrity).
+
+### Role of encryption in security
+- **Data in transit:** HTTPS/TLS, VPN, Wi-Fi (WPA2 uses AES) — a sniffer sees only ciphertext.
+- **Data at rest:** disk/file/database encryption — a stolen laptop or DB dump is useless without the key.
+- **Authentication & signatures:** private-key operations prove identity (digital signature).
+- **Compliance & trust:** banks must encrypt card and customer data.
+- Encryption **does not** stop DoS (availability) — it protects confidentiality.
+
+### Three families (types of cryptography)
+| Family | Keys | Examples | Main job |
+|---|---|---|---|
+| **Symmetric (secret-key)** | One shared key | DES, 3DES, AES, Blowfish, RC4 | Fast bulk encryption |
+| **Asymmetric (public-key)** | Public + private key pair | RSA, ECC, Diffie-Hellman, ElGamal, DSA | Key exchange, signatures |
+| **Hash function** | No key | MD5 (128-bit), SHA-1 (160-bit), SHA-256 (256-bit) | Integrity, password storage |
+
+#### 1. Symmetric key cryptography
+- Same key encrypts and decrypts: `P = D(K, E(K, P))`.
+- **Fast and simple**, good for large files, disks, VPN tunnels.
+- **Problem:** the key must be shared secretly first (key distribution problem). For n users, each pair needs a key → **n(n−1)/2 keys** (not from GfG). Example: 10 users → 10 × 9 / 2 = 45 keys.
+- "Write two symmetric algorithms" → **AES and DES** (also 3DES, Blowfish, RC4).
+
+#### 2. Asymmetric key cryptography
+- Two keys: **public key** (shared with everyone) and **private key** (kept secret): `P = D(Kd, E(Ke, P))`.
+- Encrypt with receiver's **public** key → only receiver's **private** key decrypts → confidentiality.
+- Sign with sender's **private** key → anyone verifies with sender's **public** key → authentication + non-repudiation.
+- n users need only **2n keys** (one pair each; not from GfG). Example: 10 users → 20 keys.
+
+**RSA worked example (GfG):**
+| Step | Calculation | Result |
+|---|---|---|
+| Choose primes | p = 3, q = 11 | — |
+| n | 3 × 11 | 33 |
+| φ(n) | (3−1)(11−1) | 20 |
+| Choose e | 1 < e < 20, gcd(e, 20) = 1 | 7 |
+| Find d | (d × 7) mod 20 = 1 | 3 |
+| Public / private key | (7, 33) / (3, 33) | — |
+| Encrypt M = 4 | C = 4^7 mod 33 = 16384 mod 33 | **16** |
+| Decrypt | M = 16^3 mod 33 = 4096 mod 33 | **4** |
+
+- Note: the GfG page prints C = 31 here, which is an arithmetic slip (4^7 = 16384 = 33 × 496 + 16). C = 31 is the answer when e = 3 (4³ = 64 mod 33 = 31), as in the Public-Key Cryptography topic.
+
+- **ECC** gives the same strength as RSA with much **smaller keys**; curve `y² = x³ + ax + b mod p`; used in phones, IoT, TLS, Bitcoin.
+
+#### 3. Hash functions
+- Turn input of any length into a **fixed-length digest**; one-way, no key.
+- MD5 = **128-bit** (32 hex chars), SHA-1 = **160-bit** (NSA, NIST 1995), SHA-256 = **256-bit** (SHA-2 family). MD6 by Ron Rivest (2008).
+- Example (GfG): SHA-256("geeksforgeeks") = `f8d59362da74ffe8...fced78`.
 
 ### Symmetric vs asymmetric
 | Feature | Symmetric | Asymmetric |
@@ -50,16 +125,109 @@ The diagram shows the two-way process; the key controls both steps.
 | Key length | 128 / 256 bits | 2048 bits or more |
 | Security features | Confidentiality | Confidentiality + authenticity + non-repudiation |
 | Key sharing | Must share secret safely | Public key can be open |
+| Keys for n users | n(n−1)/2 | 2n |
 | Use | Files, VPN, database | TLS, signatures, secure email |
+| Examples | DES, 3DES, AES, RC4, Blowfish | RSA, ECC, DH, ElGamal, DSA |
 - Formula (GfG): symmetric `P = D(K, E(K, P))`; asymmetric `P = D(Kd, E(Ke, P))`.
 - **Hybrid approach:** asymmetric encryption exchanges a **symmetric session key**, then symmetric encryption protects the data (HTTPS/TLS).
 
-### Classical ciphers
-- **Substitution:** replace letters (Caesar, simple substitution, Vigenère).
-- **Transposition:** move letter positions (Rail Fence, columnar).
-- **Caesar cipher:** shift each letter by a fixed number. `E(x) = (x + n) mod 26`, `D(x) = (x − n) mod 26`. Example: HELLO with shift 3 = **KHOOR**. Only 26 keys → easy brute force.
-- **Vigenère cipher:** polyalphabetic; the keyword repeats. `Ei = (Pi + Ki) mod 26`, `Di = (Ei − Ki + 26) mod 26`. Example: GEEKSFORGEEKS with key AYUSH → **GCYCZFMLYLEIM**.
-- To solve a Vigenère MCQ: repeat the key under the text, add letter numbers (A=0…Z=25) mod 26.
+**Example to write in an answer:** Alice wants to send "PAY 500" to Bob.
+- Symmetric: Alice and Bob already share key K. Alice sends `AES(K, "PAY 500")`. Bob decrypts with the same K.
+- Asymmetric: Alice gets Bob's public key, sends `RSA(Bob_public, "PAY 500")`. Only Bob's private key opens it.
+
+### Types of ciphers
+| Basis | Types | Example |
+|---|---|---|
+| How letters change | **Substitution** (replace) | Caesar, Vigenère, Atbash, ROT13 |
+| | **Transposition** (reorder) | Rail Fence, columnar |
+| How much data at a time | **Block cipher** (fixed blocks) | DES (64-bit), AES (128-bit) |
+| | **Stream cipher** (bit/byte at a time, not from GfG) | RC4 |
+| Number of alphabets | **Monoalphabetic** | Caesar |
+| | **Polyalphabetic** | Vigenère |
+| Keys | Symmetric / asymmetric | AES / RSA |
+
+#### Classical ciphers (GfG table)
+| Cipher | Idea |
+|---|---|
+| Caesar | Shift every letter by a fixed number |
+| Vigenère | Keyword decides the shift for each letter |
+| Atbash | Reverse alphabet (A↔Z, B↔Y) |
+| ROT13 | Caesar with shift 13 (applying it twice gives back the text) |
+| Rail Fence | Write in zig-zag rows, read row by row (transposition) |
+
+#### Caesar / shift cipher
+- Key K is an integer **0 to 25**. Letters A=0 … Z=25.
+- **Encrypt:** `E(x) = (x + K) mod 26`. **Decrypt:** `D(x) = (x − K) mod 26` (add 26 if negative).
+- **Worked example 1:** HELLO, K = 3 → H(7)+3=10=K, E(4)+3=7=H, L(11)+3=14=O, L→O, O(14)+3=17=R → **KHOOR**.
+- **Worked example 2 (decrypt with wrap-around):** ciphertext `C`, K = 5 → (2 − 5) = −3 → −3 + 26 = 23 = **X**.
+- Weak: only 26 possible keys → brute force in seconds; letter frequency also reveals it.
+
+```c
+/* Caesar shift cipher in C (uppercase only) */
+#include <stdio.h>
+int main(void) {
+    char s[] = "HELLO";
+    int k = 3, i;
+    for (i = 0; s[i]; i++)
+        s[i] = (s[i] - 'A' + k) % 26 + 'A';      /* encrypt */
+    printf("%s\n", s);                            /* KHOOR */
+    for (i = 0; s[i]; i++)
+        s[i] = (s[i] - 'A' - k + 26) % 26 + 'A'; /* decrypt */
+    printf("%s\n", s);                            /* HELLO */
+    return 0;
+}
+```
+- Line by line: `s[i] - 'A'` makes a number 0–25; `+ k` shifts; `% 26` wraps Z back to A; `+ 'A'` turns it into a letter again. The `+ 26` in decrypt avoids negative numbers. Output: `KHOOR` then `HELLO`. (Code is not from GfG.)
+
+#### Vigenère cipher (polyalphabetic)
+- Repeat the keyword under the plaintext. `Ei = (Pi + Ki) mod 26`, `Di = (Ei − Ki + 26) mod 26`.
+- GfG example: GEEKSFORGEEKS with key AYUSH → **GCYCZFMLYLEIM**.
+- **Worked example (exam question): plaintext `mypassword`, key `stream`**
+
+| Plain | m | y | p | a | s | s | w | o | r | d |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P value | 12 | 24 | 15 | 0 | 18 | 18 | 22 | 14 | 17 | 3 |
+| Key | s | t | r | e | a | m | s | t | r | e |
+| K value | 18 | 19 | 17 | 4 | 0 | 12 | 18 | 19 | 17 | 4 |
+| (P+K) mod 26 | 4 | 17 | 6 | 4 | 18 | 4 | 14 | 7 | 8 | 7 |
+| Cipher | e | r | g | e | s | e | o | h | i | h |
+
+- Answer: **ERGESEOHIH** (calculated with the GfG formula).
+
+### DES (Data Encryption Standard) — high-level method
+- Symmetric **block cipher**, **64-bit block**, **64-bit key of which 56 bits are used** (every 8th bit = parity), **16 rounds**, each round uses a **48-bit subkey**, **Feistel structure**.
+
+```mermaid
+flowchart TD
+    A["64-bit plaintext"] --> B["Initial Permutation IP"]
+    B --> C["Split into L0 and R0, 32 bits each"]
+    C --> D["16 Feistel rounds with subkeys K1 to K16"]
+    D --> E["32-bit swap"]
+    E --> F["Final Permutation, IP inverse"]
+    F --> G["64-bit ciphertext"]
+    K["64-bit key"] --> K1["PC-1: drop parity bits, 56 bits"]
+    K1 --> K2["Left shift + PC-2: 48-bit subkey per round"]
+    K2 --> D
+```
+
+**Steps (GfG):**
+1. **Initial Permutation (IP)** rearranges the 64 bits (first output bit = input bit 58).
+2. Split into **left (32)** and **right (32)** halves.
+3. **Key schedule:** PC-1 drops the 8 parity bits → 56 bits → two 28-bit halves; each round left-shift by 1 (rounds 1, 2, 9, 16) or by 2 (others); **PC-2** picks 48 bits = round key.
+4. **Each round (function F):** expansion E-box 32 → 48 bits → **XOR** with the 48-bit key → **8 S-boxes** (6 bits in, 4 bits out, 48 → 32) → **P-box** permutation.
+5. Round equations: `Li = Ri−1`, `Ri = Li−1 XOR F(Ri−1, Ki)`.
+6. After 16 rounds swap halves and apply **inverse IP** → ciphertext.
+7. **Decryption** = same steps, subkeys in **reverse order (K16 → K1)**.
+- S-box lookup: for 6 bits `101010`, outer bits `10` = row 2, inner bits `0101` = column 5.
+- GfG test vector: plaintext `123456ABCD132536`, key `AABB09182736CCDD` → ciphertext `C0B7A8D05F3A829C`.
+- Weakness: 56-bit key is brute-forceable, small 64-bit block; replaced by AES. **3DES** = DES applied three times (encrypt-decrypt-encrypt) for a longer effective key.
+- DES uses **confusion** (substitution, S-box) and **diffusion** (permutation, P-box).
+
+### AES (Advanced Encryption Standard)
+- NIST standard (2001), Rijndael by Rijmen & Daemen. **128-bit block** (4×4 byte "state" grid).
+- Key 128 / 192 / 256 bits → **10 / 12 / 14 rounds**.
+- Each round: **SubBytes** (S-box) → **ShiftRows** (rows shifted 0, 1, 2, 3) → **MixColumns** (skipped in the last round) → **AddRoundKey** (XOR).
+- Decryption uses the inverse steps in reverse order. Used in Wi-Fi, VPN, disk/file encryption, databases, password protection.
 
 ### DES vs AES
 | Aspect | DES | AES |
@@ -71,19 +239,92 @@ The diagram shows the two-way process; the key controls both steps.
 | Rounds | 16 | 10 / 12 / 14 |
 | Structure | Feistel network | Substitution-permutation |
 | Security | Weak, deprecated | Strong, world standard |
-- DES round work: expansion, XOR with round key, substitution, permutation (high-level: split block in 2 halves, work on each). **3DES** repeats DES for extra safety.
+- DES round work: expansion, XOR with round key, substitution, permutation. **3DES** repeats DES for extra safety.
 - AES round work: byte substitution, shift rows, mix columns, add round key.
 
+### Encryption vs hashing vs digital signature
+| Point | Encryption | Hashing | Digital signature |
+|---|---|---|---|
+| Goal | Confidentiality | Integrity | Authentication + integrity + non-repudiation |
+| Reversible? | Yes (with key) | No (one-way) | Verified, not "decrypted to read" |
+| Key | Secret key or public/private | None | Signer's **private** key; verify with **public** key |
+| Output size | About the same as input | Fixed (e.g. 256 bits) | Fixed-size signature |
+| Examples | AES, RSA | MD5, SHA-256 | RSA signature, DSA, ECDSA |
+| Cyber use | HTTPS, VPN, disk | Password storage, file checksum | Software signing, e-documents, certificates |
+- Digital signature = **hash the message, then encrypt the hash with the sender's private key**.
+
 ### Encoding vs encryption
-- **Encoding** (Base64, ASCII) changes format only. It is **not security** and needs no key. That is why the MCQ "transformation of a message into encoded form" is **encoding**, while security uses encryption.
+- **Encoding** (Base64, ASCII) changes format only. It is **not security** and needs no key. That is why the MCQ "transformation of a message into an encoded form" is **encoding**, while security uses encryption.
 
 ### Steganography
-- Hides a secret message **inside an ordinary file** (image, audio) so nobody knows a secret exists. The GfG cryptography page only mentions it briefly (details not from GfG).
+- Hides a secret message **inside an ordinary, non-secret file** (image, audio, video, text) so nobody knows a secret exists; extracted at the destination (GfG).
+- Types (GfG): **image (LSB)**, text, audio, video, metadata (EXIF). Tools: Steghide, zsteg, ExifTool, binwalk.
+- Cryptography hides the **meaning**; steganography hides the **existence** of the message. They are often used together.
+
+### Factors for cryptographic strength
+- **Key length** (longer key → more brute-force work; 2^56 for DES vs 2^128 for AES-128).
+- **Algorithm strength** — public, well-studied, no known shortcut attack.
+- **Key secrecy and key management** — safe generation, storage, distribution, rotation.
+- **Randomness** of keys and IVs.
+- **Confusion and diffusion** (enough rounds).
+- **Block size** (64-bit blocks are weaker on large data — GfG DES disadvantages).
+- Correct **implementation** (no side channels, no hard-coded keys).
+(This list is mostly not from GfG; the key length, rounds and block-size facts are from the GfG DES/AES pages.)
+
+### Designing a secure transmission (multi-path) protocol
+1. Do a **key exchange** first (Diffie-Hellman / receiver's public key) to agree on a session key.
+2. **Encrypt** the whole message with AES using that session key.
+3. **Split** the ciphertext into packets (or use secret sharing so k of n parts are needed).
+4. Add a **sequence number** and an **HMAC / hash** to every packet.
+5. Send packets over **different routes** (multipath routing, different VPN tunnels).
+6. Receiver checks each HMAC, reorders by sequence number, joins, decrypts.
+7. An attacker on one path gets only part of the ciphertext → cannot decrypt. (Design is not from GfG.)
 
 ### Uses
-- Password storage, HTTPS, digital currency, e-signatures, bank login, end-to-end chat encryption.
+- Password storage, HTTPS, digital currency, e-signatures, bank login, end-to-end chat encryption (WhatsApp, Signal).
 
-*Source (GfG): Cryptography and its types, Symmetric vs asymmetric encryption, What is cipher, Caesar cipher, Vigenère cipher, AES vs DES, Hashing vs encryption — https://www.geeksforgeeks.org/computer-networks/cryptography-and-its-types/ , https://www.geeksforgeeks.org/computer-networks/difference-between-symmetric-and-asymmetric-key-encryption/ , https://www.geeksforgeeks.org/computer-networks/what-is-cipher/ , https://www.geeksforgeeks.org/caesar-cipher-in-cryptography/ , https://www.geeksforgeeks.org/dsa/vigenere-cipher/ , https://www.geeksforgeeks.org/computer-networks/difference-between-aes-and-des-ciphers/ , https://www.geeksforgeeks.org/computer-networks/difference-between-hashing-and-encryption/. Steganography details and the Base64/encoding exam link are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- DES: 64-bit block, **56-bit** effective key, **16** rounds, 48-bit subkeys, 8 S-boxes, Feistel.
+- AES: 128-bit block, 128/192/256 key, **10/12/14** rounds; no MixColumns in the last round.
+- MD5 = 128 bits, SHA-1 = 160 bits, SHA-256 = 256 bits; a hash uses **no key**.
+- RSA, Diffie-Hellman, ECC, DSA = asymmetric; AES, DES, 3DES, RC4, Blowfish = symmetric; MD5/SHA = hash.
+- Diffie-Hellman is for **key exchange**, not for encrypting data directly.
+- Caesar key range 0–25; ROT13 is Caesar with 13.
+- Vigenère = **polyalphabetic** substitution; Caesar = **monoalphabetic**.
+- Transposition changes **position**, substitution changes **letters**.
+- Encoding (Base64) is not encryption.
+- Hiding data inside an image = **steganography**.
+- Symmetric needs n(n−1)/2 keys; asymmetric needs 2n keys.
+- A "false about cryptography" option usually says something like "asymmetric is faster" or "hashing is reversible".
+- Encryption alone does not give **availability**.
+
+### How to answer the previous questions
+- **Hiding data in an ordinary file** → steganography.
+- **Which one is an encryption function** → pick the reversible keyed function (AES/RSA, `E(K,P)`); MD5/SHA are hash functions, not encryption.
+- **False statement about cryptography** → check each option against the features table and the symmetric/asymmetric table.
+- **Vigenère `mypassword` + `stream`** → worked table: **ERGESEOHIH**.
+- **Transformation into encoded form** → encoding.
+- **Encryption and decryption with example / what is encryption, types, role** → definition, terms table, flow diagram, symmetric + asymmetric + hash types, Caesar example, "Role of encryption" bullets.
+- **Encryption vs hashing vs digital signature** → the three-column table + uses.
+- **Symmetric vs asymmetric with example** → comparison table + Alice/Bob example; examples AES/DES vs RSA/ECC.
+- **Types of ciphers + factors for strength** → "Types of ciphers" table + strength list.
+- **Draw public-key encryption using a hash function** → sender computes H(M), appends it, encrypts M‖H(M) with the receiver's public key; receiver decrypts with the private key and recomputes the hash to compare.
+- **E-commerce transaction diagram** → customer browser → HTTPS/TLS → merchant server → payment gateway → card network/bank → approval back; TLS hybrid encryption protects each hop (not from GfG).
+- **High-level method of DES** → the DES diagram + 7 steps.
+- **Identify the type: MD5, AES, RSA, Diffie-Hellman** → hash; symmetric block cipher; asymmetric encryption/signature; asymmetric key-exchange.
+- **Plaintext vs ciphertext** → the comparison table.
+- **Two symmetric algorithms** → AES, DES.
+- **Caesar/shift cipher encrypt & decrypt** → formulas + KHOOR example + wrap-around example + C code.
+- **Cox's Bazar → Kuakata scenario:**
+  - (a)/(e) **No digital signature**: only the receiver's public key Ku is used and the hash is not signed. To add one: compute H(M), encrypt H(M) with Cox's Bazar private key Kc⁻¹ (= signature), send `E_Ku(M ‖ Sig)`; Kuakata decrypts with Ku⁻¹, verifies Sig with Kc and compares hashes.
+  - (b) Attack = **interception + blocking** → an active man-in-the-middle causing **interruption / denial of service** (attack on **availability**).
+  - (c) Origin cannot be proved (anyone can encrypt with the public Ku); use signatures, certificates or mutual TLS. Trace the attacker with IDS logs and route/packet tracing.
+  - (d)/(g) Manage: acknowledgements + timeouts + retransmission, multiple/redundant paths, VPN/IPsec tunnel, IDS/IPS, digital signatures + timestamps/nonces against replay.
+  - (f) Provided: **confidentiality** (plus integrity against accidental change). Not provided: authentication, non-repudiation, availability (message blocked).
+  - (h) Diagram: `M → H(M) → M‖H‖routing → encrypt with Ku → [attacker blocks] → Kuakata → decrypt with Ku⁻¹ → verify hash`.
+- **Secure multi-path transmission protocol** → the 7-step design above.
+
+*Source (GfG): Cryptography and its types, Symmetric vs asymmetric encryption, What is cipher, Caesar cipher, Vigenère cipher, AES vs DES, Hashing vs encryption, DES, AES — https://www.geeksforgeeks.org/computer-networks/cryptography-and-its-types/ , https://www.geeksforgeeks.org/computer-networks/difference-between-symmetric-and-asymmetric-key-encryption/ , https://www.geeksforgeeks.org/computer-networks/what-is-cipher/ , https://www.geeksforgeeks.org/caesar-cipher-in-cryptography/ , https://www.geeksforgeeks.org/dsa/vigenere-cipher/ , https://www.geeksforgeeks.org/computer-networks/difference-between-aes-and-des-ciphers/ , https://www.geeksforgeeks.org/computer-networks/difference-between-hashing-and-encryption/ , https://www.geeksforgeeks.org/computer-networks/data-encryption-standard-des-set-1/ , https://www.geeksforgeeks.org/computer-networks/advanced-encryption-standard-aes/. The C code, key-count formulas, strength-factor list, multipath design, e-commerce flow and scenario analysis are (not from GfG).*
 
 **Previous MCQ questions:**
 - **________ is the technique of hiding secret data within an ordinary, non-secret, file or message in order to avoid detection; the secret data is then extracted at its destination.** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 178 (ET: N/A)]*
@@ -115,71 +356,236 @@ The diagram shows the two-way process; the key controls both steps.
 
 ## Public-Key Cryptography (RSA, Diffie-Hellman, PKI) (3, 9)
 
-### Public/private key idea
-- Each user has a **key pair**. **Public key** is shared with everyone. **Private key** stays secret.
-- Encrypt with the **public key** → only the **private key** can decrypt (secrecy).
-- Sign with the **private key** → anyone can verify with the **public key** (authenticity).
-- In an asymmetric process, the key used to **encrypt** is the **public key**. In PKI the message is decrypted with the **private key**.
+### Public/private key idea (simple first)
+- Think of a **padlock and key**. You give open padlocks (public key) to everyone. Anyone can lock a box with your padlock, but **only you** have the key (private key) that opens it.
+- Technical name: **public-key cryptography = asymmetric cryptography**. Each user has a **key pair** that is mathematically linked.
+- **Public key** is shared with everyone. **Private key** stays secret with the owner.
+- Encrypt with the **public key** → only the matching **private key** can decrypt (secrecy / confidentiality).
+- Sign with the **private key** → anyone can verify with the **public key** (authenticity, non-repudiation).
+- In an asymmetric process, the key used to **encrypt** data is the **public key**. In PKI the message is **decrypted with the private key** of the receiver.
+- Main security fact (GfG): it is **computationally infeasible** to find the private key from the public key.
+
+### Why does it exist?
+- Symmetric encryption (DES, AES) uses **one shared secret key**. The big problem is **key distribution**: how do two strangers on the Internet share that key safely?
+- Public-key cryptography solves this: you can publish your public key openly; nothing secret travels on the network.
+- With n users, symmetric needs **n(n−1)/2** keys; public-key needs only **2n** keys (one pair each) (not from GfG).
+
+### Five elements of public-key encryption (GfG)
+| Element | Meaning |
+|---|---|
+| Plain text | Original readable message |
+| Cipher text | Scrambled, unreadable output |
+| Encryption algorithm | Turns plain text into cipher text using one key |
+| Decryption algorithm | Turns cipher text back into plain text using the other key |
+| Key pair | Public key + private key; one encrypts, the other decrypts |
+
+### How it works — step by step
+1. **Key pair generation:** the receiver (Bob) creates a public key and a private key.
+2. Bob **publishes** the public key (for websites, inside an SSL certificate).
+3. **Encryption:** the sender (Alice) takes Bob's public key and encrypts the message.
+4. Ciphertext travels over the open Internet. An attacker who copies it cannot read it.
+5. **Decryption:** Bob uses **his own private key** to recover the plain text.
 
 ```mermaid
 flowchart LR
-    A[Sender] -->|Encrypt with receiver public key| B[Ciphertext]
-    B -->|Decrypt with receiver private key| C[Receiver]
+    A["Sender Alice"] -->|"Encrypt with Bob public key"| B["Ciphertext"]
+    B -->|"Decrypt with Bob private key"| C["Receiver Bob"]
 ```
 The picture shows that only the receiver's private key can open the message.
+
+#### Two directions of use
+| Goal | Encrypt / sign with | Decrypt / verify with | Gives |
+|---|---|---|---|
+| Secret message | Receiver's **public** key | Receiver's **private** key | Confidentiality |
+| Digital signature | Sender's **private** key | Sender's **public** key | Authentication + integrity + non-repudiation |
+
+#### Real example: HTTPS banking (GfG)
+1. The bank server holds a private key; its public key is inside its SSL certificate.
+2. Your browser reads the bank's public key from the certificate.
+3. The browser makes a random **symmetric session key** and encrypts it with the bank's public key.
+4. Only the bank can decrypt that session key (with its private key).
+5. Both sides now use the fast symmetric key for the rest of the session. This mix is called **hybrid encryption**.
 
 ### Public vs private key
 | Point | Public key | Private key |
 |---|---|---|
-| Shared? | Yes | Never |
+| Shared? | Yes, with anyone | Never |
 | Used for | Encrypt / verify signature | Decrypt / create signature |
-| Held by | Anyone | Only owner |
+| Held by | Anyone | Only the owner |
+| If lost | Just publish again | Data and identity lost (irrecoverable) |
+| Example | Slot of a letter box | Key that opens the letter box |
+
+### Secret-key (symmetric) vs public-key (asymmetric) encryption
+| Point | Secret key (symmetric) | Public key (asymmetric) |
+|---|---|---|
+| Keys | 1 shared key | 2 keys (pair) |
+| Speed | Fast | Slow |
+| Key distribution | Hard problem | Easy (public key is public) |
+| Key length | 128/256 bit (AES) | 2048+ bit (RSA) |
+| Gives non-repudiation | No | Yes (signatures) |
+| Examples | DES, 3DES, AES, Blowfish, RC4 | RSA, Diffie-Hellman, ECC, ElGamal, DSA |
+| Used for | Bulk data | Key exchange, signatures |
 
 ### RSA (Rivest–Shamir–Adleman)
-- **Asymmetric** algorithm; its strength is that **factoring a large number is hard**. It supports encryption and digital signatures.
-- The GfG comparison page lists RSA parts: **p, q, n, φ(n), e, d**. (The full GfG RSA page returned HTTP 502 and was **not fetched**; the steps below are **not from GfG**.)
-- Standard steps (not from GfG): choose two large primes p and q → n = p × q → φ(n) = (p−1)(q−1) → choose e with gcd(e, φ) = 1 → find d with d·e ≡ 1 (mod φ) → public key (e, n), private key (d, n) → **C = Mᵉ mod n**, **M = Cᵈ mod n**.
-- Small example (not from GfG): p = 3, q = 11 → n = 33, φ = 20, e = 3, d = 7. M = 4 → C = 4³ mod 33 = 31 → M = 31⁷ mod 33 = 4.
-- Use: TLS, S/MIME, PGP, VPN, digital signatures, software deployment.
+- **Asymmetric** algorithm published in **1977** by Ron **R**ivest, Adi **S**hamir and Leonard **A**dleman.
+- Security idea: **factoring a very large number n = p × q is hard**. If someone learns p and q, they can calculate d and decrypt.
+- Supports **both encryption and digital signatures**. Typical key size **1024 or 2048 bits** (1024 is now considered weak).
+- Three stages: **key generation → encryption → decryption**.
+
+#### RSA key generation (GfG steps)
+1. Choose two large primes **p** and **q** (kept secret).
+2. Compute **n = p × q** (part of both keys).
+3. Compute Euler's totient **Φ(n) = (p − 1)(q − 1)**.
+4. Choose **e** such that **1 < e < Φ(n)** and **gcd(e, Φ(n)) = 1**.
+5. Compute **d** so that **(d × e) ≡ 1 (mod Φ(n))** — d is the modular inverse of e (Extended Euclidean algorithm).
+6. **Public key = (n, e)**, **Private key = (n, d)**.
+
+#### RSA formulas
+- **Encryption:** C = Mᵉ mod n
+- **Decryption:** M = Cᵈ mod n
+- Symbols: M = message as a number (must be < n), C = ciphertext, e = public exponent, d = private exponent, n = modulus.
+
+#### Worked example 1 (small numbers)
+- p = 3, q = 11 → n = 33, Φ = 2 × 10 = 20.
+- Choose e = 3 (gcd(3, 20) = 1). Find d: 3 × 7 = 21 = 1 (mod 20) → **d = 7**.
+- Public (3, 33), private (7, 33).
+- M = 4 → C = 4³ mod 33 = 64 mod 33 = **31**.
+- Decrypt: 31⁷ mod 33 = **4** ✓.
+
+#### Worked example 2 (exam style "find d and C")
+- p = 7, q = 13 → n = 91, Φ = 6 × 12 = 72.
+- e = 5 (gcd(5, 72) = 1). Need 5d ≡ 1 (mod 72): 5 × 29 = 145 = 2 × 72 + 1 → **d = 29**.
+- M = 10: 10² mod 91 = 9; 10⁴ = 9² = 81; 10⁵ = 81 × 10 = 810 mod 91 = 810 − 728 = **82** → C = 82.
+- Tip: break large powers into squares (square-and-multiply), take mod at every step.
+
+#### RSA code (Python, from GfG)
+```python
+def power(base, expo, m):          # fast modular exponentiation
+    res = 1
+    base = base % m
+    while expo > 0:
+        if expo & 1:               # if current bit is 1, multiply
+            res = (res * base) % m
+        base = (base * base) % m   # square the base
+        expo = expo // 2
+    return res
+
+def gcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+def modInverse(e, phi):            # find d with (e*d) % phi == 1
+    for d in range(2, phi):
+        if (e * d) % phi == 1:
+            return d
+    return -1
+
+p, q = 7919, 1009
+n = p * q                          # 7990271
+phi = (p - 1) * (q - 1)
+e = next(x for x in range(2, phi) if gcd(x, phi) == 1)   # smallest valid e = 5
+d = modInverse(e, phi)
+C = power(123, e, n)               # encrypt M = 123
+print(e, d, n, C, power(C, d, n))
+```
+- Expected output (GfG): public key (5, 7990271), private key (1596269, 7990271), encrypted 3332110, decrypted **123**.
+
+#### RSA advantages / disadvantages (GfG)
+| Advantages | Disadvantages |
+|---|---|
+| Widely trusted, secure | **Slow**, not good for large data |
+| Separate public and private keys | Needs **large keys** (storage, CPU) |
+| Safe key exchange without sending the secret | Side-channel attacks (timing, power) |
+| Digital signatures | Complex mathematics |
+| Used in banking, e-commerce, TLS, SSH, PGP | Private-key management is hard; **quantum computers** threaten it |
 
 ### Diffie-Hellman key exchange
-- Lets two people create the **same secret key over an open channel**. It does not encrypt messages itself.
+- Lets two people create the **same secret key over an open channel**. It does **not** encrypt messages itself; the result is used as a symmetric key.
 - Public values: prime **P** and primitive root **G**. Private: **a** (Alice), **b** (Bob).
+
 | Step | Alice | Bob |
 |---|---|---|
 | 1 | Knows P, G | Knows P, G |
-| 2 | Picks a | Picks b |
+| 2 | Picks secret a | Picks secret b |
 | 3 | x = Gᵃ mod P | y = Gᵇ mod P |
 | 4 | Sends x | Sends y |
 | 5 | k = yᵃ mod P | k = xᵇ mod P |
-- **Example:** P = 23, G = 5, a = 4, b = 3 → x = 4, y = 10 → shared secret = **18**.
-- MCQ hint: the key is **K = G^(xy) mod N** → this is **Diffie-Hellman**.
+
+- **Example 1:** P = 23, G = 5, a = 4, b = 3 → x = 5⁴ mod 23 = 4, y = 5³ mod 23 = 10 → shared secret = 10⁴ mod 23 = 4³ mod 23 = **18**.
+- **Example 2:** P = 23, G = 9, a = 4, b = 3 → x = 9⁴ mod 23 = 6, y = 9³ mod 23 = 16 → k = 16⁴ mod 23 = 6³ mod 23 = **9**.
+- Why both get the same key: yᵃ = G^(ab) = xᵇ (mod P).
+- MCQ hint: "symmetric key is **K = G^(xy) mod N**, G and N public" → this is **Diffie-Hellman**.
+- Security base: the **discrete logarithm problem** (hard to find a from Gᵃ mod P).
 - **Weakness:** it does **not authenticate** the users, so a **MITM** attack works.
 
-### MITM on Diffie-Hellman
-1. Alice and Bob agree on p and g.
-2. Alice picks a, Bob picks b, attacker Malory picks two numbers c and d.
-3. Malory blocks the real exchange. She sends Bob gᶜ mod p and sends Alice gᵈ mod p.
-4. Alice's key S1 = g^(da) mod p. Bob's key S2 = g^(cb) mod p. Malory can compute both.
-5. Malory decrypts Alice's message with S1, re-encrypts with S2 and forwards it.
-- Result: **two separate secure channels** (Alice–Malory, Malory–Bob), and neither victim notices. Fix (not from GfG): authenticate public values with certificates/signatures.
+### MITM on Diffie-Hellman (adversary uses two key pairs)
+1. Alice and Bob agree on p and g in public.
+2. Alice picks a, Bob picks b. Attacker Malory picks **two secrets c and d** (her two key pairs).
+3. Malory intercepts the real exchange. She sends **Bob gᶜ mod p** (pretending to be Alice) and sends **Alice gᵈ mod p** (pretending to be Bob).
+4. Alice computes S1 = g^(da) mod p. Bob computes S2 = g^(cb) mod p. Malory can compute **both** S1 (from gᵃ and d) and S2 (from gᵇ and c).
+5. Malory decrypts Alice's message with S1, reads/changes it, re-encrypts with S2 and forwards it to Bob (and the same in reverse).
+- Result: **two separate secure channels** (Alice–Malory, Malory–Bob); neither victim notices.
+
+```
+Alice --(g^a)--> Malory --(g^c)--> Bob
+Alice <--(g^d)-- Malory <--(g^b)-- Bob
+Key S1 = g^(ad)            Key S2 = g^(bc)
+```
+- **Prevention** (not from GfG): authenticate public values with **digital signatures / certificates** (authenticated DH as in TLS, station-to-station protocol), or verify key fingerprints.
 
 ### Diffie-Hellman vs RSA
 | Feature | Diffie-Hellman | RSA |
 |---|---|---|
-| Purpose | Key exchange | Encryption + signatures |
-| Authenticates users | No | Yes |
-| Weak point | Discrete logarithm | Integer factoring |
-| Perfect forward secrecy | Yes | No |
+| Purpose | Key exchange only | Encryption + signatures + key exchange |
+| Authenticates users | No | Yes (with signatures) |
+| Hard problem | Discrete logarithm | Integer factoring |
+| Perfect forward secrecy | Yes (ephemeral DH) | No |
+| Year | 1976 (not from GfG) | 1977 |
 
 ### PKI (Public Key Infrastructure)
-- A framework that **issues and manages digital certificates** so we know a public key really belongs to a person or server.
-- **Parts:** **CA** (issues and signs certificates, revokes bad ones), **RA** (checks identity first), **digital certificate (X.509)**, **certificate management system**, **private-key token**.
-- **Certificate classes:** 1 (email only), 2 (more personal info), 3 (identity verified), 4 (organisations/governments).
-- **Certificate creation:** make keys → CA asks for identity → build a **CSR** → owner signs CSR → CA signs certificate.
-- PKI stops MITM by proving key ownership.
+- A framework that **issues and manages digital certificates**, so we know a public key really belongs to a person or server. Without it, public keys could be faked (MITM).
+- **Parts:** **CA** (issues and signs certificates, revokes bad ones), **RA** (Registration Authority — checks identity first), **digital certificate (X.509)**, **certificate management system**, **private-key token**.
+- **Certificate classes:** 1 (email only), 2 (more personal info), 3 (identity verified in person), 4 (organisations/governments).
+- **Certificate creation:** make key pair → CA asks for identity proof → build a **CSR** (certificate signing request) → owner signs CSR with private key → CA verifies and signs the certificate.
+- GfG limitation: if a higher-level CA in the PKI chain is compromised, **all certificates under it become untrusted**.
 
-*Source (GfG): Diffie-Hellman implementation, MITM on Diffie-Hellman, Diffie-Hellman vs RSA, Public Key Infrastructure, Symmetric vs asymmetric — https://www.geeksforgeeks.org/implementation-diffie-hellman-algorithm/ , https://www.geeksforgeeks.org/python/man-in-the-middle-attack-in-diffie-hellman-key-exchange/ , https://www.geeksforgeeks.org/computer-networks/difference-between-diffie-hellman-and-rsa/ , https://www.geeksforgeeks.org/computer-networks/public-key-infrastructure/ , https://www.geeksforgeeks.org/computer-networks/difference-between-symmetric-and-asymmetric-key-encryption/. NOT FETCHED: https://www.geeksforgeeks.org/rsa-algorithm-cryptography/ (HTTP 502) — RSA steps and the numeric example above are (not from GfG).*
+### Applications of public-key cryptography (GfG)
+- **SSL/TLS** (exchange session keys), **digital signatures**, **SSH keys** for server login, **blockchain** wallets (private key controls the wallet, public key is the address), secure email (PGP, S/MIME), VPN key exchange.
+
+### Limitations (GfG)
+- Short keys can be brute-forced; quantum computers are a future threat.
+- Losing the private key → data and identity lost.
+- MITM is possible if public keys are not verified.
+- Much slower than symmetric encryption, so it is used only for small data (keys, hashes).
+
+### Common exam traps & quick MCQ facts
+- RSA = **asymmetric (public-key)** algorithm; DES/AES = symmetric.
+- RSA full form: **Rivest–Shamir–Adleman**; year **1977**.
+- Encrypt for secrecy with the **receiver's public key**; decrypt with the **receiver's private key**.
+- Sign with **sender's private key**; verify with **sender's public key**.
+- RSA public key = **(e, n)**, private key = **(d, n)**; **n = p × q**, **Φ(n) = (p−1)(q−1)**, **e·d ≡ 1 mod Φ(n)**.
+- RSA security = difficulty of **factoring**; DH security = **discrete logarithm**; ECC = elliptic-curve discrete log.
+- **K = G^(xy) mod N** → Diffie-Hellman.
+- Diffie-Hellman is for **key exchange**, not message encryption, and has **no authentication** → MITM.
+- Public-key systems are **slower**, so real systems use **hybrid** encryption (asymmetric for key, symmetric for data).
+- PKI parts: CA, RA, certificate (**X.509**), CRL; CSR = Certificate Signing Request.
+- "Which is not asymmetric?" → DES / AES / 3DES / Blowfish.
+- Key count: symmetric n(n−1)/2, asymmetric 2n (not from GfG).
+
+### How to answer the previous questions
+- **"In cryptography, RSA is-"** → an **asymmetric / public-key** encryption algorithm.
+- **"Key used to encrypt in asymmetric encryption"** → **public key** (of the receiver).
+- **"K = G^{xy} mod N … protocol"** → **Diffie-Hellman** key exchange.
+- **MITM on Diffie-Hellman with two key pairs** → write the 5 steps above + ASCII figure; say the attacker keeps two keys S1, S2 and relays; end with the fix (signed/authenticated DH).
+- **"Key used to decrypt a PKI message"** → the receiver's **private key**.
+- **Explain asymmetric encryption / public key cryptography কীভাবে কাজ করে** → definition, five elements, 5-step working, mermaid figure, HTTPS example, pros/cons.
+- **Describe RSA and how it works** → 3 stages, 6 key-generation steps, two formulas, worked example 1 or 2, advantages/disadvantages.
+- **Private key vs public key with example / difference** → public-vs-private table + padlock analogy + Alice/Bob example.
+- **Secret key vs public key encryption** → symmetric-vs-asymmetric table with examples (AES vs RSA).
+- **Public key encryption + digital signature with example** → this topic's working steps + "Two directions of use" table; details of signing are in the Digital Signature topic.
+
+*Source (GfG): RSA algorithm, Public key encryption, Diffie-Hellman implementation, MITM on Diffie-Hellman, Diffie-Hellman vs RSA, Public Key Infrastructure, Symmetric vs asymmetric — https://www.geeksforgeeks.org/computer-networks/rsa-algorithm-cryptography/ , https://www.geeksforgeeks.org/computer-networks/public-key-encryption/ , https://www.geeksforgeeks.org/implementation-diffie-hellman-algorithm/ , https://www.geeksforgeeks.org/python/man-in-the-middle-attack-in-diffie-hellman-key-exchange/ , https://www.geeksforgeeks.org/computer-networks/difference-between-diffie-hellman-and-rsa/ , https://www.geeksforgeeks.org/computer-networks/public-key-infrastructure/ , https://www.geeksforgeeks.org/computer-networks/difference-between-symmetric-and-asymmetric-key-encryption/. The p=7/q=13 example, key-count formula, DH prevention and DH year are (not from GfG).*
 
 **Previous MCQ questions:**
 - **In cryptography, RSA is-** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 52 (ET: N/A)]*
@@ -200,57 +606,151 @@ The picture shows that only the receiver's private key can open the message.
 ## Hashing (MD5, SHA, Avalanche Effect) & Hashing vs Encryption (1, 5)
 
 ### What is a hash?
-- A **hash function** takes input of **any size** and gives a **fixed-size** output (the hash or digest).
-- It is **one-way**: you cannot get the input back from the hash.
-- No key is needed.
+- **Simple idea:** a hash is a **fingerprint of data**. A whole book or a one-word message both give a short fingerprint of the same length. If even one letter of the book changes, the fingerprint changes completely.
+- A **hash function** takes input of **any size** and gives a **fixed-size** output called the **hash value / message digest / checksum**.
+- It is **one-way (irreversible)**: you cannot get the input back from the hash.
+- **No key** is needed (unlike encryption).
+- GfG: hashing is used for **integrity verification** without revealing the original content.
 
 ```mermaid
 flowchart LR
-    A[Message any size] --> B[Hash function]
-    B --> C[Fixed-size digest]
-    C --> D[Compare to detect change]
+    A["Message of any size"] --> B["Hash function"]
+    B --> C["Fixed-size digest"]
+    C --> D["Compare digests to detect change"]
 ```
 The flow shows that the same input always gives the same digest, so any change is easy to spot.
 
-### Properties of a good hash
-- **Deterministic:** same input → same output.
-- **Fast** to compute.
-- **Pre-image resistance:** cannot reverse it.
-- **Second pre-image resistance:** hard to find another input with the same hash.
-- **Collision resistance:** two different inputs should not give one hash.
-- **Avalanche effect:** a tiny change gives a very different hash.
+### How hashing is used to check integrity (step by step)
+1. Sender computes **H1 = hash(message)**.
+2. Sender sends message + H1 (H1 is often signed or sent safely).
+3. Receiver computes **H2 = hash(received message)**.
+4. If **H1 = H2** → message is intact; if not → it was tampered with (GfG: the receiver discards it).
+
+### Properties of a good cryptographic hash
+| Property | Meaning |
+|---|---|
+| Deterministic | Same input → same output every time |
+| Fast | Quick to compute |
+| Fixed output size | 128, 160, 256, 512 bits… regardless of input |
+| Pre-image resistance | Given h, cannot find m with hash(m) = h (one-way) |
+| Second pre-image resistance | Given m1, hard to find m2 ≠ m1 with same hash |
+| Collision resistance | Hard to find **any** two inputs with the same hash |
+| Avalanche effect | Tiny input change → very different hash |
 
 ### Avalanche effect
-- A small change in the key or plaintext must change **about 50% of output bits** (Strict Avalanche Criterion).
-- **Desirable**, because otherwise attackers could use statistics to guess the input.
-- Example (GfG): SHA-256 of "Hello World" and "Hello Wxrld" look completely different.
+- **Definition:** a small change in the input (or key) — even **one bit** — must change **about 50% of the output bits**. This is called the **Strict Avalanche Criterion**.
+- It is **desirable**. Without it, similar inputs would give similar outputs, and an attacker could use statistics to guess the input or find collisions.
+- GfG: "even a small change in the input (like altering a single word or character) will completely change the resulting hash", which makes tampering easy to detect.
+- Example (GfG): SHA-256 of "Hello World" and "Hello Wxrld" look completely unrelated.
+- It also applies to block ciphers like DES and AES (changing 1 plaintext or key bit flips about half the ciphertext bits).
 
-### Hash algorithms
+### SHA (Secure Hash Algorithm)
+- GfG: SHA is a family of hash functions **developed by the NSA** and **standardised by NIST**, used for authentication, message integrity, digital signatures and key derivation.
+- Working (GfG): input message → **preprocessing** (convert to binary, padding) → **hashing** (rounds of mathematical operations) → **fixed-size output**.
+- Inside (not from GfG): the message is padded to a multiple of the block size, split into blocks, and each block passes through a **compression function** with many rounds (Merkle–Damgård design).
+
+#### SHA-256 vs SHA-512
+| Point | SHA-256 | SHA-512 |
+|---|---|---|
+| Family | SHA-2 | SHA-2 |
+| Output | **256 bits** (32 bytes, 64 hex chars) | **512 bits** (64 bytes, 128 hex chars) |
+| Word size | 32-bit words | 64-bit words |
+| Block size | 512 bits (not from GfG) | 1024 bits (not from GfG) |
+| Rounds | 64 (not from GfG) | 80 (not from GfG) |
+| Speed | Faster on 32-bit CPUs | Faster on 64-bit CPUs |
+| Security | Strong, no practical collision | Even larger margin |
+| Common use | TLS certificates, Bitcoin, file checksums | High-security apps, password hashing schemes |
+
+- GfG summary: SHA-512 gives stronger security through larger output and word size; SHA-256 balances security and speed.
+
+### Hash algorithms overview
 | Algorithm | Output | Note |
 |---|---|---|
-| MD5 | 128 bits (32 hex) | Fast, **collision-broken**, insecure |
+| MD5 | **128 bits** (32 hex) | Fast, **collision-broken**, insecure |
 | SHA-1 | 160 bits (40 hex) | Deprecated, collisions found |
-| SHA-256 | 256 bits | Widely used, blockchain |
-| SHA-512 | 512 bits | SHA-2 family |
-| SHA-3 (Keccak) | Variable | Newest NIST standard, sponge design |
+| SHA-224 / SHA-256 | 224 / 256 bits | SHA-2, widely used, blockchain |
+| SHA-384 / SHA-512 | 384 / 512 bits | SHA-2 family |
+| SHA-3 (Keccak) | 224–512 (variable) | Newest NIST standard, sponge design |
 | BLAKE2 / BLAKE3 | — | Very fast, parallel |
-- **MD5 vs SHA-1:** MD5 (1992, Rivest) — 128 bit — collision cost 2⁶⁴ — faster. SHA-1 (1995, NSA) — 160 bit — collision cost 2⁸⁰ — slower but a bit stronger. **Both are deprecated**; use SHA-256.
-- **Answer to "How many bits is MD5?" → 128 bits.** MD5 is a hash, **not** an encryption algorithm.
+- **MD5 vs SHA-1:** MD5 (1992, Rivest) — 128 bit — collision cost 2⁶⁴ — faster. SHA-1 (1995, NSA) — 160 bit — collision cost 2⁸⁰ — slower but a bit stronger. **Both are deprecated**; use SHA-256 or newer.
+- **"How many bits is MD5?" → 128 bits.** MD5 is a **hash**, **not** an encryption algorithm (the question's "MD5 encryption" wording is a trap).
 
-### Hashing vs encryption vs encoding
-| Aspect | Hashing | Encryption | Encoding |
+### Code: hashing in Python (not from GfG)
+```python
+import hashlib
+print(hashlib.md5(b"abc").hexdigest())      # 128-bit -> 32 hex chars
+print(hashlib.sha256(b"abc").hexdigest())   # 256-bit -> 64 hex chars
+print(hashlib.sha256(b"abd").hexdigest())   # one letter changed
+```
+- Line 1: imports the standard hash library.
+- Line 2 output: `900150983cd24fb0d6963f7d28e17f72`.
+- Line 3 output: `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad`.
+- Line 4 output: a completely different 64-hex string → **avalanche effect** in action.
+
+### Hashing vs encryption vs encoding (GfG)
+| Feature | Hashing | Encryption | Encoding |
 |---|---|---|---|
-| Direction | One-way | Two-way | Two-way |
-| Key | No | Yes | No |
-| Goal | Integrity, password check | Secrecy | Format / transport |
-| Output size | Fixed | Same or bigger | Often bigger |
-| Examples | MD5, SHA-256 | AES, RSA | Base64, ASCII |
+| Reversibility | **One-way only** | Reversible **with key** | Reversible **without key** |
+| Purpose | **Integrity** verification | **Confidentiality** | Data format compatibility |
+| Key | No | Yes (encrypt and decrypt) | No |
+| Output size | **Fixed** length | Same or larger than input | Often larger |
+| Security | Verification only | Full protection | **None** (not a security mechanism) |
+| Examples | MD5, SHA-256 | AES, RSA, Blowfish | Base64, URL encoding, ASCII |
+| Use cases | Password storage, tamper detection, fast lookup | Secure communication, sensitive data storage | Web transmission, cross-platform data |
 
-### Uses
-- Password storage (store hash, not password), file integrity check, digital signatures (sign the hash), MAC (message authentication), blockchain.
+#### Operational difference (how each one actually runs)
+- **Hashing:** `digest = H(data)` → store/send digest → later recompute and **compare**. Nothing is ever "decrypted".
+- **Encryption:** `C = E(key, P)` → send C → receiver runs `P = D(key, C)` to **get the original back**.
+- So: if you need the data again → **encrypt**. If you only need to check it (password login, file integrity) → **hash**.
+
+#### Example: storing passwords
+- Bad: store the password encrypted → anyone with the key gets all passwords.
+- Good: store **hash(password + salt)**. At login, hash the typed password with the same salt and compare. A **salt** (random value per user) stops rainbow-table attacks; slow hashes like **bcrypt / Argon2 / PBKDF2** stop brute force (not from GfG).
+
+### SHA vs AES (GfG)
+| Aspect | SHA | AES |
+|---|---|---|
+| Type | Hash function | Symmetric encryption |
+| Purpose | Authentication, integrity | Confidentiality, privacy |
+| Operation | One-way | Two-way with shared key |
+
+### Uses of hashing
+- **Password storage** (store hash, not password).
+- **File/download integrity** (compare published SHA-256 checksum).
+- **Digital signatures** (sign the hash, not the whole file).
+- **MAC / HMAC** (hash + secret key → message authentication).
+- **Blockchain** (each block stores the previous block's hash).
+- Hash tables / fast data lookup (non-cryptographic hashes).
+- GfG real-life case: company ABC sends contracts with SHA-256 digests; the MNC recomputes the hash and accepts only if it matches.
 - **Encryption + hashing + digital signature** together: encryption hides content, hashing detects change, signature proves who sent it (not from GfG for this sentence).
 
-*Source (GfG): Difference between hashing and encryption, Cryptographic hash functions, Avalanche effect, MD5 vs SHA-1 — https://www.geeksforgeeks.org/computer-networks/difference-between-hashing-and-encryption/ , https://www.geeksforgeeks.org/dsa/cryptography-hash-functions/ , https://www.geeksforgeeks.org/computer-networks/avalanche-effect-in-cryptography/ , https://www.geeksforgeeks.org/computer-networks/difference-between-md5-and-sha1/*
+### Advantages and disadvantages of SHA (GfG)
+- **Advantages:** supports non-repudiation (with signatures), collision resistance.
+- **Disadvantages:** fixed-length output; secret keys used with it (HMAC) must still be managed carefully.
+
+### Social engineering (asked with hashing)
+- **Social engineering** = tricking **people** (not machines) into giving secrets or access — e.g., phishing e-mail, fake IT-support phone call (vishing), baiting with a USB drive, tailgating into a server room, pretexting. Defence: awareness training, verify requests by a second channel, MFA (see Phishing topic) (not from GfG in this topic).
+
+### Common exam traps & quick MCQ facts
+- **MD5 = 128-bit**, SHA-1 = 160-bit, SHA-256 = 256-bit, SHA-512 = 512-bit.
+- MD5 and SHA are **hash functions, not encryption algorithms** → "Which is not a data encryption algorithm?" → **MD5 / SHA** (if DES, AES, RSA are the other options).
+- Hashing is **one-way and keyless**; encryption is **two-way and keyed**; encoding (Base64) gives **no security**.
+- Avalanche effect is **desirable**; ideal ≈ **50%** output bits change.
+- SHA was designed by **NSA**, standardised by **NIST**; MD5 by **Ron Rivest**.
+- MD5 and SHA-1 are **broken for collisions**; use SHA-256/SHA-3.
+- SHA-256 output = **64 hex characters**; MD5 = 32 hex.
+- Hash → **integrity**; encryption → **confidentiality**.
+- Salt defeats **rainbow tables**.
+- HMAC = hash + secret key → integrity **and** authentication.
+
+### How to answer the previous questions
+- **Which is not a data encryption algorithm?** → pick the **hash** (MD5/SHA) or encoding (Base64) option; DES, AES, RSA, Blowfish are encryption.
+- **Operational difference between hashing and encryption** → definitions, the "operational difference" paragraph, the GfG comparison table, password-storage example.
+- **What is social engineering? What is hashing? Different from encryption?** → social-engineering paragraph + hash definition + comparison table.
+- **How many bits MD5?** → **128 bits** (and note MD5 is a hash, not encryption).
+- **SHA-256 and SHA-512, avalanche effect, desirable?** → SHA section + SHA-256 vs SHA-512 table; avalanche definition with example; answer "**desirable**, because it hides input patterns and makes tampering obvious".
+
+*Source (GfG): Difference between hashing, encryption and encoding, Cryptographic hash functions, Avalanche effect, MD5 vs SHA-1, How does a secure hash algorithm work, SHA-256 and SHA-3 — https://www.geeksforgeeks.org/computer-networks/difference-between-hashing-and-encryption/ , https://www.geeksforgeeks.org/dsa/cryptography-hash-functions/ , https://www.geeksforgeeks.org/computer-networks/avalanche-effect-in-cryptography/ , https://www.geeksforgeeks.org/computer-networks/difference-between-md5-and-sha1/ , https://www.geeksforgeeks.org/computer-networks/how-does-a-secure-hash-algorithm-work-in-cryptography/ , https://www.geeksforgeeks.org/computer-networks/sha-256-and-sha-3/. Block sizes, round counts, Python code outputs, salt/bcrypt note and the social-engineering paragraph are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the followings is not a data encryption algorithm?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 153 (ET: DU)]*
@@ -265,52 +765,171 @@ The flow shows that the same input always gives the same digest, so any change i
 ## Digital Signature, Digital Certificate & Certificate Authority (5, 7)
 
 ### What is a digital signature?
-- A **digital signature** is a cryptographic proof that a message is **authentic, unchanged, and cannot be denied** by the sender (authenticity, integrity, non-repudiation).
-- It uses **asymmetric cryptography** (MCQ: RSA / asymmetric key algorithm).
+- **Simple idea:** a handwritten signature proves "I wrote this". A **digital signature** does the same for e-mail, PDF, software or a bank transaction — but it is made with mathematics, so it cannot be copied to another document.
+- GfG definition: a **cryptographic technique that verifies the authenticity, integrity and non-repudiation** of a digital message or document.
+  - **Authenticity** → the message really came from the claimed sender.
+  - **Integrity** → the message was not changed on the way.
+  - **Non-repudiation** → the sender cannot later deny sending it.
+- It uses **asymmetric (public-key) cryptography** together with a **hash function**. MCQ answer for "Digital signature uses which algorithm?" → an **asymmetric / public-key algorithm such as RSA** (also DSA, ECDSA) plus a hash like SHA-256.
+- Note: a digital signature does **not** give confidentiality by itself (the message may still be readable).
+
+### Three parts (algorithms) of a digital signature (GfG)
+1. **Key generation algorithm:** makes a **private key** (secret, used to sign) and a **public key** (shared, used to verify).
+2. **Signing algorithm:** hash the message → a fixed-length **message digest** → encrypt the digest with the **sender's private key** → that encrypted digest is the **signature**.
+3. **Verification algorithm:** decrypt the signature with the **sender's public key** → get the original digest → hash the received message again → compare. Same → valid.
+
+#### Why only the hash is signed (GfG)
+- A hash is **much shorter** than the message.
+- Hashing is **faster** than public-key encryption.
+- Security stays the same because a one-way hash cannot be reversed and any change gives a different hash.
+
+### Working steps (step by step)
+1. Sender creates a **message digest** with a one-way hash (e.g., SHA-256).
+2. `Signature = Encrypt(sender private key, digest)`.
+3. Message + signature are sent together (often with the sender's certificate).
+4. Receiver decrypts the signature with the sender's **public key** → digest D1.
+5. Receiver hashes the received message → digest D2.
+6. If **D1 = D2** → message is genuine and unchanged. If not → forged or modified.
 
 ```mermaid
 flowchart LR
-    A[Message] --> B[Hash]
-    B --> C[Encrypt hash with sender private key]
-    C --> D[Digital signature]
-    D --> E[Send message + signature]
-    E --> F[Receiver verifies with sender public key]
+    A["Message"] --> B["Hash function"]
+    B --> C["Message digest"]
+    C --> D["Encrypt with sender private key"]
+    D --> E["Digital signature"]
+    E --> F["Send message plus signature"]
+    F --> G["Receiver decrypts with sender public key"]
+    G --> H{"Digests equal?"}
+    H -->|"yes"| I["Valid signature"]
+    H -->|"no"| J["Reject"]
 ```
 The sender signs the hash with a private key; the receiver checks it with the public key.
 
-### Three parts
-1. **Key generation:** a private key (secret) and a public key (shared).
-2. **Signing:** hash the message → encrypt the digest with the **private key**.
-3. **Verification:** decrypt the signature with the **public key**, hash the received message yourself, and compare.
-- Only the **hash** is encrypted (not the whole message) because it is faster.
+ASCII view (GfG style):
+```
+Sender  : Message -> Hash -> Digest -> (encrypt with PRIVATE key) -> Signature
+Receiver: Signature -> (decrypt with sender PUBLIC key) -> Digest D1
+          Message   -> Hash -> Digest D2
+          D1 == D2 ?  valid : invalid
+```
 
-### Working steps
-1. Sender creates a message digest with a one-way hash. 2. `Signature = Encrypt(private key, digest)`. 3. Message + signature go together. 4. Receiver decrypts the signature with the sender's **public key**. 5. Receiver makes a fresh digest. 6. Same digests → message is genuine and unchanged.
-- MCQ: to verify a signature made by Laili, Mojnu needs **Laili's public key**.
+#### Worked example (toy RSA numbers, not from GfG)
+- Sender's RSA keys: n = 33, public e = 3, private d = 7.
+- Suppose hash(message) = **5**.
+- Sign: s = 5⁷ mod 33. 5² = 25, 5⁴ = 625 mod 33 = 31, 5⁷ = 31 × 25 × 5 = 3875 mod 33 = **14** → signature = 14.
+- Verify: 14³ mod 33 = 2744 mod 33 = **5** = hash of received message → valid ✓.
+- If an attacker changes the message, its hash becomes (say) 8 ≠ 5 → rejected.
 
-### Why it is important / where used
-- Proves identity, protects integrity, builds trust in e-commerce and banking, used in secure email, HTTPS websites, software downloads and document signing, e-tender.
-- **Advantages:** strong authentication, integrity, non-repudiation.
-- **Disadvantages:** certificate cost, key management and renewal, setup complexity, trust in the CA, **private-key theft is severe**.
+#### MCQ story: Laili and Mojnu
+- Laili signs with **Laili's private key**. Mojnu verifies with **Laili's public key**. (Mojnu's own keys are not used for verifying.)
+
+### Why is it important? Role in digital security
+- Proves the **identity** of the signer (authentication).
+- Detects any **tampering** (integrity).
+- Gives **non-repudiation** → useful as legal proof (in Bangladesh, the **ICT Act 2006** gives legal value to digital signatures issued under the **CCA**, Controller of Certifying Authorities) (not from GfG).
+- Builds **trust** in e-commerce, online banking, e-tender (e-GP), e-government.
+- Saves time and paper: documents are signed remotely.
+
+### Where is it used? (applications)
+- Secure **e-mail** (S/MIME, PGP).
+- **HTTPS websites** (server's certificate is signed by a CA).
+- **Software / code signing** (Windows updates, mobile apps).
+- **Document signing** (PDF contracts, government letters), **e-tender**, **e-banking**, SWIFT messages.
+- Blockchain transactions (signed with the wallet's private key).
+
+### Advantages and disadvantages (GfG)
+| Advantages | Disadvantages |
+|---|---|
+| Strong authentication of user or website | CA fees (cost) |
+| Integrity — stops unauthorised changes | Must be managed and **renewed before expiry** |
+| Non-repudiation | Complex installation and configuration |
+| Builds trust in e-commerce and banking | Depends on trusting the CA |
+| Supports secure email, HTTPS, document signing | **Private key compromise** is very serious |
+
+### Digital signature vs electronic signature (GfG)
+| Aspect | Digital signature | Electronic signature |
+|---|---|---|
+| Mechanism | Cryptographic, uses PKI | Any electronic sign of consent (typed name, scanned image, "I agree" tick) |
+| Keys | Public–private key pair | May not use cryptography |
+| Services | Authentication, integrity, non-repudiation | Shows intent/approval |
+| Security | High, tamper-evident | Depends on implementation |
+| Use | Legally sensitive transactions | General agreements |
 
 ### Digital certificate and CA
-- A **digital certificate** is an electronic document issued by a trusted **Certificate Authority (CA)**. It binds an identity (person/organisation/website) to a **public key**.
-- **Contents:** holder name, serial number, validity dates, holder's public key, **CA's digital signature**.
-- **Role of a CA:** verify identity, **issue and sign** certificates, publish them, revoke bad ones, help others verify certificates. (MCQ: CA's role = issue a digital certificate.)
-- Certificate benefits: stops MITM/impersonation, authentication, browser trust, encryption, integrity. Problems: fake sites can also get certificates, old algorithms, misconfiguration, cost, expiry.
+- A **digital certificate** is an electronic document issued by a trusted third party called a **Certificate Authority (CA)**. It **binds an identity** (person, organisation, website) **to a public key** — like a national ID card for a public key.
+- **Contents:** holder name, unique serial number, validity period, holder's public key, **CA's digital signature**.
+- Standard: **X.509** (ITU-T).
+
+#### X.509 certificate fields (GfG)
+| Field | Purpose |
+|---|---|
+| Version number | X.509 version |
+| Serial number | Unique number given by the CA |
+| Signature algorithm identifier | Algorithm used to sign (e.g., SHA256withRSA) |
+| Issuer name | Which CA issued it |
+| Period of validity | Not-before and not-after dates |
+| Subject name | Owner of the certificate |
+| Subject's public key info | The public key + its algorithm |
+| Extension block | Extra info (key usage, alternative names) |
+| Signature | Hash of the certificate encrypted with the **CA's private key** |
+
+#### Role / purpose of a Certificate Authority (CA)
+1. **Verifies identity** of the applicant (often via an RA — Registration Authority).
+2. **Issues** the digital certificate after validation (MCQ: role of CA in e-commerce = **issue digital certificates / vouch that a public key belongs to a party**).
+3. **Digitally signs** each certificate with the CA's private key so anyone can check it with the CA's public key.
+4. **Publishes** certificates in directories.
+5. **Revokes** compromised certificates (CRL or OCSP).
+6. Builds a **chain of trust**: root CA → intermediate CA → end-entity certificate. Browsers ship with trusted root CAs.
+- Process: owner makes key pair → CA asks identity → **CSR** created → owner signs CSR (proves private-key possession) → CA validates and signs the certificate.
+- Examples (not from GfG): DigiCert, Let's Encrypt, GlobalSign; in Bangladesh, licensed CAs work under the CCA.
+
+#### Certificate advantages / disadvantages (GfG)
+- **Advantages:** stops MITM and impersonation, authentication, browser trust (padlock), encryption, integrity.
+- **Disadvantages:** phishing sites can also get certificates, old certificates may use weak algorithms, misconfiguration, cost, expiry issues.
 
 ### Digital signature vs digital certificate
 | Aspect | Digital signature | Digital certificate |
 |---|---|---|
-| What is it | A value made from message + private key | An ID document for a public key |
-| Made by | Sender | CA |
-| Proves | Message origin and integrity | Owner of the public key |
-| Uses | Signing documents/messages | Trust in websites and signers |
+| What is it | A value made from message hash + private key | An ID document for a public key |
+| Purpose | Verify a **message/document** | Verify the **identity** of an entity |
+| Made by | **Sender** (with own private key) | **Certificate Authority** |
+| Standard | DSS (Digital Signature Standard) | **X.509** |
+| Security services | Integrity, authenticity, non-repudiation | Authentication and trust |
+| Relation | Verified using the public key… | …which comes from the certificate |
 
 ### Encryption vs hashing vs signature
-- **Encryption** hides content. **Hashing** checks change. **Signature** proves who sent it and stops denial. Together they give CIA + authenticity (not from GfG for this sentence).
+| Tool | Gives | Key used |
+|---|---|---|
+| Encryption | Confidentiality (hides content) | Receiver's public key / shared key |
+| Hashing | Integrity (detects change) | No key |
+| Digital signature | Authenticity + integrity + non-repudiation | Sender's private key to sign |
+- Together they give CIA + authenticity (not from GfG for this sentence).
 
-*Source (GfG): Digital signatures and certificates, Public Key Infrastructure, Cryptographic hash functions — https://www.geeksforgeeks.org/computer-networks/digital-signatures-certificates/ , https://www.geeksforgeeks.org/computer-networks/public-key-infrastructure/ , https://www.geeksforgeeks.org/dsa/cryptography-hash-functions/. The signature-vs-certificate table is summarised from the GfG page plus (not from GfG) common exam framing.*
+### Common exam traps & quick MCQ facts
+- Digital signature = **hash + asymmetric encryption of the hash with the sender's private key**.
+- Verification needs the **sender's public key** (Laili's public key).
+- Gives **authentication, integrity, non-repudiation** — NOT confidentiality.
+- Only the **hash/digest** is signed, because it is short and fast.
+- Common algorithms: **RSA, DSA, ECDSA**; hash: SHA-256 (MD5/SHA-1 are now weak).
+- Certificate standard = **X.509**; signature standard = **DSS**.
+- CA = trusted third party that **issues and signs** certificates; RA verifies identity; CRL/OCSP = revocation.
+- Certificate contains the owner's **public key**, never the private key.
+- CA signs certificates with the **CA's private key**.
+- CSR = Certificate Signing Request.
+- Electronic signature ≠ digital signature (electronic may have no cryptography).
+
+### How to answer the previous questions
+- **"Digital Signature uses which algorithm (for encryption)?"** → **asymmetric (public-key) algorithm, e.g., RSA**; the digest is encrypted with the sender's **private key**.
+- **Laili signs, Mojnu verifies — needs?** → **Laili's public key**.
+- **Role of CA in e-commerce** → issue/sign digital certificates that bind a public key to an identity (vouch for the key owner).
+- **"Digital signature ensures-"** → authentication, integrity and **non-repudiation**.
+- **What is a digital signature, why important / role in digital security / functionality (কার্যকারিতা)** → definition, 3 parts, 6 working steps, mermaid diagram, importance list, advantages.
+- **What is digital signature, where used** → definition + applications list.
+- **Explain shortly** → 3-4 lines: hash, sign with private key, verify with public key, gives CIA-style guarantees.
+- **Digital signature vs digital certificate** → the comparison table above.
+- **Purpose of CA in digital signature** → the 6-point CA role list + chain of trust.
+
+*Source (GfG): Digital signatures and certificates, Public Key Infrastructure, X.509 authentication service, Cryptographic hash functions, What are digital certificates — https://www.geeksforgeeks.org/computer-networks/digital-signatures-certificates/ , https://www.geeksforgeeks.org/computer-networks/public-key-infrastructure/ , https://www.geeksforgeeks.org/computer-networks/x-509-authentication-service/ , https://www.geeksforgeeks.org/dsa/cryptography-hash-functions/ , https://www.geeksforgeeks.org/computer-networks/what-are-digital-certificates/. The toy RSA signing example, ICT Act/CCA note, CA brand examples and encryption-vs-hash-vs-signature table are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Digital Signature uses which algorithm?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xx (ET: DU)]*
@@ -331,55 +950,117 @@ The sender signs the hash with a private key; the receiver checks it with the pu
 ## Firewall, DMZ, Proxy, Blacklist/Whitelist, ACL (5, 21)
 
 ### What is a firewall?
-- A **firewall** is hardware or software that **watches and controls incoming and outgoing traffic** using rules.
-- Each packet gets one decision: **Accept** (allow), **Reject** (block and send error), **Drop** (block silently).
-- A **default policy** handles packets that match no rule; best to set it to drop/reject.
+- A **firewall** is hardware or software (or both) that **watches and controls incoming and outgoing traffic** using predefined rules.
+- It is a barrier between a **trusted** internal network and an **untrusted** outside network (the Internet).
+- **Analogy (GfG):** a security guard at the gate of a minister's house — he checks every visitor and lets in only the allowed ones.
+- Each packet gets one decision: **Accept** (allow), **Reject** (block and send an error back), **Drop** (block silently, no reply).
+- A **default policy** handles packets that match no rule; best to set it to drop/reject ("default deny").
 
 ```mermaid
 flowchart LR
-    A[Internet] --> B[Firewall]
-    B -->|Allowed| C[Internal LAN]
-    B -->|Blocked| D[Log / Alert]
+    A["Internet"] --> B["Firewall"]
+    B -->|Allowed| C["Internal LAN"]
+    B -->|Blocked| D["Log / Alert"]
 ```
 The firewall sits between the internet and the LAN and checks every packet.
 
 ### How it works
-1. Every packet passes the firewall. 2. It is compared with rules. 3. Safe packets go on; bad ones are blocked. 4. Blocked/odd traffic is logged and may raise an alert. 5. Default policy handles the rest.
+1. Every packet entering or leaving the network passes the firewall.
+2. The firewall reads the packet header (source/destination IP, port, protocol) and sometimes the content.
+3. It compares the packet with the rules **from top to bottom**; the **first matching rule** decides.
+4. Safe packets go on; suspicious, blacklisted or malicious ones are blocked.
+5. Blocked/odd traffic is logged and may raise an alert.
+6. Packets that match no rule get the default policy.
+
+**Example rule table (packet filter):**
+| # | Source IP | Dest IP | Protocol | Dest port | Action |
+|---|---|---|---|---|---|
+| 1 | Any | 203.0.113.10 (web server) | TCP | 80, 443 | Accept |
+| 2 | Any | 203.0.113.11 (mail) | TCP | 25 | Accept |
+| 3 | Any | Any | TCP | 23 (Telnet) | Drop |
+| 4 | Any | Any | UDP | Any | Drop |
+| 5 | Any | Any | Any | Any | Drop (default) |
+- GfG example: a filter that **blocks all UDP and all Telnet** stops outsiders from logging in to inside hosts with Telnet, and insiders from Telnet-ing out.
 
 ### Functions (why used)
 - Stop unauthorised access, block malware/phishing/DoS, protect data, control network use (parental/work rules), detect insider misuse. It is the **first line of defence**.
+- Hides internal network details (with NAT/proxy), enforces security policy in one place, logs and audits traffic.
 - Where to put it in a LAN diagram: **between the router/internet and the internal switch**; servers for the public go in a DMZ.
 
-### Types
-| Type | Layer | Idea | Pros / Cons |
+```mermaid
+flowchart LR
+    I(("Internet")) --> R["Router"]
+    R --> FW["Firewall"]
+    FW --> SW["Switch"]
+    SW --> P1["PC 1"]
+    SW --> P2["PC 2"]
+    SW --> S["File / DB server"]
+```
+
+### Advantages and disadvantages (GfG)
+| Advantages | Disadvantages |
+|---|---|
+| Protects from unauthorised access | Can slow the network (inspection) |
+| Prevents malware and attacks | Hardware firewalls are expensive |
+| Easy to enforce security policy | May block legitimate traffic by mistake |
+| Works with other tools (IDS, AV) | Needs regular updates and maintenance |
+| Logs traffic for audit | Cannot stop insider attacks that never cross it, or malware on USB (not from GfG) |
+
+### Types of firewall
+**A. By filtering method (GfG):**
+| Type | OSI layer | Idea | Pros / Cons |
 |---|---|---|---|
-| Packet filtering | Network | Checks IP, port, protocol | Very fast / basic |
-| Stateful inspection | Transport | Remembers connections in a state table | Safer / heavier |
-| Proxy (application) | Application | Middleman that reads app data | Deep check / slow |
-| Circuit-level gateway | Session | Checks TCP handshake only | Light / cannot see data |
-| NGFW | 3–7 | DPI + IPS + app control | Strong / costly |
-| WAF | 7 | Protects web apps | Blocks SQLi/XSS |
-- Other classification: **network vs host-based**, **perimeter / internal / distributed**, **hardware vs software**.
+| **Packet filtering** | Network (3) (+4) | Checks IP, port, protocol of each packet alone | Very fast, cheap / no content check, cannot hide topology |
+| **Stateful inspection** | Transport (4) | Remembers connections in a **state table** | Safer, context-aware / heavier |
+| **Proxy (application-level gateway)** | **Application (7)** | Middleman that reads app data; hides internal network | Deepest check, can audit / slow, not transparent |
+| **Circuit-level gateway** | Session (5) | Checks only the TCP handshake is valid | Light / cannot see data inside |
+| **NGFW** | 3–7 | DPI + IPS + malware detection + app control, can inspect encrypted traffic | Strong / costly |
+| **WAF** | 7 | Protects web apps (HTTP) | Blocks SQLi/XSS |
+
+**B. By deployment:** **network firewall** (perimeter, protects the whole network) vs **host-based firewall** (on one PC/server, e.g. Windows Defender Firewall).
+**C. By architecture:** **perimeter** (edge), **internal** (between departments like HR/finance — stops insider threats, micro-segmentation), **distributed** (policy on every endpoint, no single point of failure).
+**D. By form:** **hardware** (appliance, fast, reliable, costly — for offices) vs **software** (program, easy, cheap — for individuals and VMs).
 - Proxy firewall filters at the **application layer** (MCQ).
+
+### Packet filter firewall (in detail)
+- Works at the **network layer**; uses IP and transport header fields.
+- Each packet is examined **in isolation** — it remembers nothing, so it is very fast. That is why it is also called **stateless** and is basically an **ACL**.
+- Checks: source IP, destination IP, source port, destination port, protocol (TCP/UDP/ICMP), interface, direction.
+
+**Packet filter vs application-level gateway (GfG):**
+| Aspect | Packet filter | Application-level gateway (proxy, bastion host) |
+|---|---|---|
+| Complexity | Simplest | More complex |
+| Works at | Network layer | Application layer |
+| Sees | Only addresses and protocol | Full data part of the packet |
+| Audit | Difficult | Can audit user activity |
+| Performance impact | Low | High |
+| Hides topology? | No | Yes |
+| Transparent to user? | Yes | No (user talks to proxy) |
+- **Application gateway steps:** user connects (e.g. HTTP/FTP) → gateway asks for destination, user ID, password → after authentication it connects to the remote host **on the user's behalf**. Example: allow FTP **GET** but block **PUT**.
 
 ### Stateless vs stateful
 | Aspect | Stateless | Stateful |
 |---|---|---|
 | Uses | Static header data (ACL) | Full connection context |
+| Memory | No state table | **State table** of active connections |
 | Security | Lower | Higher |
 | Speed | Faster | Slower |
 | Cost | Cheaper | More |
 | Best for | Small business | Large business |
 - State = last known status of a connection. TCP flags used: SYN, ACK, FIN, RST. A firewall is either stateless or stateful, **not both**.
+- Example: a stateful firewall allows a reply packet from a web server **only if** an inside PC first sent the request; an unexpected "reply" is dropped.
 
 ### Traditional firewall vs NGFW
 | Feature | Traditional | NGFW |
 |---|---|---|
-| Layer | 3 | 3–7 |
+| Layer | 3 (–4) | 3–7 |
 | Deep packet inspection | No | Yes |
-| App awareness | No | Yes |
-| IPS | No | Yes |
+| App awareness / control | No | Yes |
+| IPS | No | Yes (built in) |
 | User identity | No | Yes |
+| SSL/TLS inspection | No | Yes |
+| Threat intelligence / sandbox | No | Yes |
 | Cost | Low | High |
 
 ### WAF vs network firewall
@@ -391,6 +1072,16 @@ The firewall sits between the internet and the LAN and checks every packet.
 | Main job | Content analysis | Access control |
 - The bank question "WPA firewall vs network firewall" means **WAF** (Web Application Firewall).
 
+### NGFW vs WAF (not from GfG — built from the two tables above)
+| Aspect | NGFW | WAF |
+|---|---|---|
+| Protects | Whole network, all protocols | Only web applications |
+| Placement | Network perimeter | In front of web servers (often reverse proxy) |
+| Layers | 3–7 | 7 (HTTP/HTTPS) |
+| Typical blocks | Port/app misuse, intrusions, malware | SQL injection, XSS, CSRF, OWASP Top 10 |
+| Rules based on | IP, port, app, user | HTTP request content |
+| Use together? | Yes — NGFW at edge, WAF before web servers | |
+
 ### Firewall vs antivirus
 | Aspect | Firewall | Antivirus |
 |---|---|---|
@@ -398,32 +1089,122 @@ The firewall sits between the internet and the LAN and checks every packet.
 | Watches | Network traffic | Files and programs |
 | Stops | Threats coming in | Removes infected files |
 | Threat scope | External | External + internal |
+| Layer | Network | Host / file |
 
 ### DMZ (Demilitarized Zone)
-- A **buffer network** between the trusted internal network and the untrusted internet. It holds **public servers** (web, mail, DNS).
+- A **buffer network** between the trusted internal network and the untrusted internet. It holds **public servers** (web, mail, DNS, FTP).
 - If a DMZ server is hacked, the inner network is still protected.
-- **Single-firewall** DMZ: one firewall with three legs. **Dual-firewall** DMZ: external firewall + internal firewall (safer).
-- **Parts:** perimeter router, external firewall, DMZ servers, internal firewall.
-- Bank example: mail, DNS and web servers of Bangladesh Bank go in the DMZ; the core banking network stays inside.
-- **Sandbox** (not from GfG): an isolated safe area to run untrusted code for testing.
+- **Single-firewall** DMZ: one firewall with three legs (Internet, DMZ, LAN). **Dual-firewall** DMZ: external firewall + internal firewall (safer; use two vendors).
+- **Parts / devices (GfG):** perimeter router (basic filtering), external firewall (allows only needed protocols like HTTP/HTTPS to the DMZ), DMZ servers, internal firewall (blocks DMZ → LAN). Also switches; often IDS/IPS (not from GfG).
+- **How it works:** an outside user asks for the web server → external firewall allows it → the internal firewall **blocks** any attempt to go further into the LAN.
+
+```mermaid
+flowchart LR
+    I(("Internet")) --> PR["Perimeter router"]
+    PR --> EF["External firewall"]
+    EF --> DMZ["DMZ: Web, Mail, DNS servers"]
+    DMZ --> IF["Internal firewall"]
+    IF --> LAN["Internal LAN: clients, core banking, DB"]
+```
+- **Bank scenario diagram (Bangladesh Bank):** Internet → router → external firewall → DMZ (Mail server, DNS server, Web server) → internal firewall → internal switch → client PCs and core servers. Rules: Internet may reach only ports 25/53/80/443 in the DMZ; DMZ may not start connections into the LAN; clients reach DMZ servers through the internal firewall.
+- **DMZ in a data center:** same idea — public-facing load balancers, web and reverse-proxy servers in the DMZ; app and database tiers behind the internal firewall.
+- **Advantages:** protects the internal network, safe public services, shows only intended public data, works with firewalls/routers.
+- **Disadvantages:** weak DMZ services can still be exploited; a hacked DMZ host may be used to attack further; authenticated attackers look like real users.
+- **Sandbox** (not from GfG): an isolated safe area (VM/container) to run untrusted code or files for testing; anything it does cannot harm the real system. Used by AV and NGFWs to "detonate" suspicious attachments.
 
 ### Proxy server
 - Sits between user and internet, **hides the user's IP**, caches pages, filters sites.
-- Flow: user → proxy → target server → proxy → user (proxy checks response).
-- Types: forward, reverse, transparent, anonymous, elite, DNS, rotating, Tor and more.
+- **Steps (GfG):** 1) user requests a website → 2) request goes to the proxy → 3) proxy forwards it to the target server → 4) server replies to the proxy → 5) proxy checks the response and then sends it to the user.
+- **Uses:** privacy, content control (office/parents), caching (faster, saves bandwidth), web scraping, accessing region-locked content.
 
-### Blacklist vs whitelist (not from GfG)
+| Proxy type | Meaning |
+|---|---|
+| **Forward** | Between users and internet; hides client identity |
+| **Reverse** | In front of servers; load balancing, caching, protection |
+| Web | Only HTTP/HTTPS |
+| Anonymous | Hides IP but shows it is a proxy |
+| High-anonymity (elite) | Hides IP **and** proxy use |
+| **Transparent** | No anonymity; caching without user knowing |
+| CGI / Suffix | Web-form based / adds URL suffix |
+| Distorting | Sends a false IP |
+| Tor onion / I2P | Multi-layer encrypted, decentralised |
+| DNS proxy | Caches/filters DNS |
+| Rotating | New IP for each request |
+
+### Blacklist vs whitelist
+- **Blacklisting (GfG wording in SSRF/DDoS pages):** block the IPs, URLs, domains listed; **allow everything else**.
+- **Whitelisting:** allow only the listed IPs, URLs, domains; **deny everything else**.
+
 | Point | Blacklist | Whitelist |
 |---|---|---|
 | Rule | Block listed items, allow rest | Allow listed items, block rest |
-| Security | Lower | **Higher** (default deny) |
-| Effort | Less | More |
+| Default | Default allow | **Default deny** |
+| New/unknown threat | Gets through | Blocked |
+| Security | Lower | **Higher** |
+| Effort | Less (list of bad) | More (keep list of good) |
+| Usability | Flexible | May block legitimate new items |
+| Example | Spam filter blocking known bad senders | Only company apps may run on PCs |
+- **Which is more secure?** Whitelist, because anything not explicitly trusted is denied — including zero-day threats that no blacklist knows yet.
 
-### ACL and IDS (not from GfG unless said)
-- **ACL** (Access Control List) types: **Standard and Extended** (MCQ answer). Stateless firewalls are also called ACLs (GfG).
-- **IDS** only detects and alerts; **IPS** also blocks (see the IDS/IPS future topic). IPS is a security device.
+### ACL (Access Control List)
+- **Definition (GfG):** a set of rules for controlling network traffic and reducing attacks (on routers/firewalls).
+- **Features:** rules checked **in order**; **first match** stops checking; **implicit deny** at the end (unmatched packets dropped).
+- **Inbound ACL:** checked before routing. **Outbound ACL:** checked after routing, at the exit interface.
 
-*Source (GfG): Firewall in computer network, Types of network firewall, Stateless vs stateful, Traditional vs NGFW, WAF vs firewall, DMZ, Proxy server, Firewall vs antivirus — https://www.geeksforgeeks.org/computer-networks/introduction-of-firewall-in-computer-network/ , https://www.geeksforgeeks.org/computer-networks/types-of-network-firewall/ , https://www.geeksforgeeks.org/computer-networks/stateless-vs-stateful-packet-filtering-firewalls/ , https://www.geeksforgeeks.org/computer-networks/difference-between-traditional-firewall-and-next-generation-firewall/ , https://www.geeksforgeeks.org/computer-networks/difference-between-waf-and-firewall/ , https://www.geeksforgeeks.org/computer-networks/what-is-demiltarized-zone/ , https://www.geeksforgeeks.org/computer-networks/what-is-proxy-server/ , https://www.geeksforgeeks.org/difference-between-firewall-and-antivirus/. Blacklist/whitelist and sandbox have no GfG page fetched, so they are (not from GfG).*
+| ACL type | Filters on | Number range (Cisco) | Place it |
+|---|---|---|---|
+| **Standard** | **Source IP only** | 1–99, 1300–1999 | Near the **destination** |
+| **Extended** | Source + destination IP, ports, protocol | 100–199, 2000–2699 | Near the **source** |
+| Numbered | Identified by number; cannot delete one line | — | — |
+| Named | Identified by name; can delete one line | — | — |
+- Rules: one ACL per interface, per protocol, per direction; new lines go to the bottom; include at least one `permit`.
+- **MCQ: two main types of ACL = Standard and Extended.**
+```
+access-list 10 deny 192.168.1.5        ! standard: block one host
+access-list 10 permit any              ! allow the rest
+access-list 110 deny tcp any host 10.0.0.2 eq 23   ! extended: block Telnet to 10.0.0.2
+access-list 110 permit ip any any
+interface g0/0
+ ip access-group 110 in                ! apply inbound
+```
+
+### IDS / IPS link
+- **IDS** only detects and alerts (passive); **IPS** sits inline and also blocks. IPS is a **security device** (MCQ "security equipment").
+- **Critical site (e.g. nuclear power plant) IDS strategy (not from GfG):** segment IT and OT/SCADA networks with firewalls + DMZ; put **network IDS** at the boundary and inside the control network; use **host IDS** on key servers; use both **signature** and **anomaly** detection (baseline normal SCADA traffic); central logging/SIEM with 24×7 monitoring; incident-response plan; regular rule updates and audits; strict access control and no direct Internet to control systems. Details in the IDS & IPS topic.
+
+### Common exam traps & quick MCQ facts
+- Proxy / application-level firewall = **application layer**; packet filter = **network layer**; circuit-level = **session layer**.
+- Stateless firewall = basically an **ACL**; stateful keeps a **state table**.
+- Reject sends an error back; **Drop** is silent.
+- NGFW = firewall + **DPI + IPS + app awareness**.
+- WAF protects **web apps** from SQLi/XSS; works at layer 7.
+- DMZ hosts **public** servers (web, mail, DNS); internal DB never in DMZ.
+- Dual-firewall DMZ is safer than single-firewall.
+- Whitelist = default deny = more secure.
+- ACL types: **Standard (source IP)** and **Extended**; implicit **deny all** at the end.
+- Standard ACL near destination; extended ACL near source.
+- Firewall is used to **prevent unauthorised access**; antivirus removes malware.
+- Firewall cannot stop a virus already on a USB stick or an insider who does not cross it.
+- Application-level gateway is also called **bastion host**.
+
+### How to answer the previous questions
+- **Why firewall is used / to prevent we use firewall / function of firewall** → to prevent unauthorised access and control traffic by rules; list the functions.
+- **Proxy firewall filters at** → application layer.
+- **Security equipment** → firewall / IPS (choose the security device from the options).
+- **Two main types of ACL** → Standard and Extended (plus numbered/named).
+- **IDS strategy for nuclear power plant** → the critical-site IDS paragraph above.
+- **Packet filter of firewall** → network-layer, header-based, stateless rule table + example.
+- **NGFW vs WAF; WPA (WAF) vs network firewall** → the two tables.
+- **Bangladesh Bank servers with firewall diagram / DMZ and firewall placement / DMZ in data center + devices / DMZ with figure** → DMZ mermaid diagram, list router, external firewall, DMZ servers, internal firewall, switch.
+- **DMZ and sandbox** → DMZ section + sandbox definition.
+- **Types of firewall; NGFW vs traditional** → type table + NGFW table.
+- **Draw LAN with firewall + why important + 5 types** → LAN mermaid diagram; functions; packet filter, stateful, proxy, circuit-level, NGFW.
+- **Blacklist vs whitelist; which more secure** → table + "whitelist, default deny".
+- **Antivirus vs firewall** → table.
+- **Proxy server** → steps + type table.
+- **Stateful vs stateless** → table + example.
+
+*Source (GfG): Firewall in computer network, Types of network firewall, Packet filter firewall and application level gateway, Stateless vs stateful, Traditional vs NGFW, WAF vs firewall, DMZ, Proxy server, Firewall vs antivirus, Access-lists (ACL), SSRF (whitelist/blacklist wording) — https://www.geeksforgeeks.org/computer-networks/introduction-of-firewall-in-computer-network/ , https://www.geeksforgeeks.org/computer-networks/types-of-network-firewall/ , https://www.geeksforgeeks.org/computer-networks/types-of-firewall-and-possible-attacks/ , https://www.geeksforgeeks.org/computer-networks/stateless-vs-stateful-packet-filtering-firewalls/ , https://www.geeksforgeeks.org/computer-networks/difference-between-traditional-firewall-and-next-generation-firewall/ , https://www.geeksforgeeks.org/computer-networks/difference-between-waf-and-firewall/ , https://www.geeksforgeeks.org/computer-networks/what-is-demiltarized-zone/ , https://www.geeksforgeeks.org/computer-networks/what-is-proxy-server/ , https://www.geeksforgeeks.org/difference-between-firewall-and-antivirus/ , https://www.geeksforgeeks.org/computer-networks/access-lists-acl/ , https://www.geeksforgeeks.org/ethical-hacking/server-side-request-forgery-ssrf/. Sandbox, NGFW-vs-WAF table, the nuclear-plant IDS strategy, the sample rule table and the Cisco ACL commands are (not from GfG).*
 
 **Previous MCQ questions:**
 - **In computers, why is Firewall used for?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 161 (ET: N/A)]*
@@ -460,93 +1241,328 @@ The firewall sits between the internet and the LAN and checks every packet.
 **Why it may come:** Firewall questions already appear often, and one written question asked for IDS strategy at a power plant; IPS was also an MCQ option.
 
 ### Definitions
-- **IDS** = hardware/software that **monitors** network or system activity for unauthorised access or policy violation, and **sends alerts**. It does **not** block traffic.
-- **IPS** = detects **and prevents** attacks in real time. It sits **inline**, so it can drop packets or block connections.
+- **Simple idea:** an IDS is like a **CCTV camera with an alarm** in a building. It watches and shouts when it sees a thief, but it does not lock the door. An IPS is like a **security guard at the gate** who sees the thief and also stops him.
+- **IDS (Intrusion Detection System)** = hardware/software that **monitors** network or system activity for unauthorised access or policy violation, and **sends alerts**. It does **not** block traffic. GfG calls it a "watchdog".
+- **IPS (Intrusion Prevention System)** = detects **and prevents** attacks in real time. It sits **inline** (traffic must pass through it), so it can drop packets or block connections.
+- **Intrusion** = any action that tries to break confidentiality, integrity or availability (CIA) of a system, e.g. port scanning, malware, brute-force login, DoS/DDoS.
 
 ```mermaid
 flowchart LR
-    A[Traffic] --> B{IDS or IPS}
-    B -->|IDS| C[Alert admin]
-    B -->|IPS| D[Block / drop packet]
-    B --> E[Clean traffic passes]
+    A["Traffic"] --> B{"IDS or IPS"}
+    B -->|"IDS"| C["Alert admin"]
+    B -->|"IPS"| D["Block / drop packet"]
+    B --> E["Clean traffic passes"]
 ```
 IDS only warns; IPS also stops the bad packet.
 
+### Why do we need IDS/IPS if we have a firewall?
+- A firewall allows or blocks traffic using **rules** (IP, port, protocol). If an attack comes through an **allowed** port (e.g. port 80/443), the firewall lets it in.
+- A firewall usually does **not look inside** the packet deeply and does not watch **internal** traffic.
+- IDS/IPS inspects packet **content and behaviour**, so it catches attacks that look like normal allowed traffic, and also attacks from **inside** the network.
+
+### How an IDS works (step by step)
+1. **Traffic monitoring** — capture packets from the network (NIDS) or read logs/files on a host (HIDS).
+2. **Analysis / pattern matching** — compare the data with known attack signatures or with a "normal" profile.
+3. **Alerting** — if something matches, raise an alert and write a log entry.
+4. **Administrator action** — a human investigates and responds (IDS itself takes no action).
+
+An **IPS** adds one more step: after analysis it **automatically acts** — drops the packet, resets the connection, blocks the source IP or updates firewall rules.
+
+### Types of IDS (by where it is placed)
+| Type | Full name | Where it runs | What it watches | Example idea |
+|---|---|---|---|---|
+| **NIDS** | Network IDS | Strategic points of the network (near router, firewall, switch SPAN port) | Traffic of the whole subnet | Detects a port scan against many servers |
+| **HIDS** | Host IDS | On each single computer/server | Files, logs, processes of that host; compares file **snapshots** | Alerts when a system file is changed |
+| **Hybrid IDS** | NIDS + HIDS | Both | Combines host and network data | Prelude |
+| **APIDS** | Application Protocol-based IDS | Near a group of servers | Application protocol, e.g. **SQL** traffic to a database | Flags strange SQL queries |
+| **PIDS** | Protocol-based IDS | In front of a web server | Protocol like **HTTP/HTTPS** | Flags abnormal HTTP requests |
+
+#### HIDS vs NIDS
+| Category | HIDS | NIDS |
+|---|---|---|
+| Concern | Single host | Entire network |
+| Installed at | Every computer/server | Network junction points (router, server) |
+| Method | Snapshot comparison with stored data | Live traffic examination |
+| Operation | Non-real-time | Real-time |
+| Detail of attack info | More detailed (file/process level) | Less detailed |
+| Installation | Time-consuming (many places) | Simpler (few points) |
+| Response | Slow | Fast |
+| Weakness | Cannot see network-level attacks; must install everywhere | Hard to inspect encrypted traffic; may be slower than link speed |
+| Host performance | Uses host resources | Does not affect hosts |
+
 ### Detection methods
-- **Signature-based:** matches known attack patterns.
-- **Anomaly-based:** flags behaviour that differs from normal.
-- **Behaviour-based** (IPS): watches actions of users/programs.
+| Method | How it works | Good at | Weak at |
+|---|---|---|---|
+| **Signature-based** (misuse) | Matches known attack patterns (like antivirus signatures) | Known attacks, few false alarms, easy to implement | **Zero-day / new** attacks until signature is updated |
+| **Anomaly-based** | Learns "normal" behaviour (often with machine learning) and flags deviations | **Unknown** attacks | **High false positives** if badly tuned |
+| **Behaviour-based** (used in IPS) | Watches actions of users/programs | Insider misuse, odd program actions | Needs good baseline |
+
+- **False positive** = alarm on harmless traffic. **False negative** = a real attack is missed (more dangerous).
+
+### Types of IPS (by placement)
+- **NIPS** (Network-based IPS) — inline on the network, protects a whole segment.
+- **HIPS** (Host-based IPS) — software on one host that blocks bad actions there.
+- **WIPS** (Wireless IPS) — watches the Wi-Fi spectrum for rogue access points.
+- **NBA** (Network Behaviour Analysis) — looks for unusual traffic flows such as DDoS. *(IPS sub-types list: not from GfG)*
+
+### How attackers try to evade an IDS (concept only)
+| Technique | Idea | Defence |
+|---|---|---|
+| **Fragmentation** | Split a bad packet into small pieces | IDS reassembles fragments before checking |
+| **Packet encoding** | Hide content using Base64/hex | Decode/normalise before matching |
+| **Traffic obfuscation** | Change packet structure | Protocol normalisation |
+| **Encryption** | Hide payload inside encrypted traffic | TLS inspection at a proxy, HIDS on endpoint |
+| **Address spoofing** | Fake source address / proxies | Correlate logs, ingress filtering |
+| **Coordinated attack** | Many attackers / ports to confuse IDS | SIEM correlation |
+| **Pattern evasion** | Slightly change attack to avoid signature | Add anomaly detection |
 
 ### IDS vs IPS
 | Feature | IDS | IPS |
 |---|---|---|
 | Job | Detect and alert | Detect, alert and block |
+| Placement | Out-of-band (gets a **copy** of traffic) | **Inline** (traffic passes through it) |
 | Action | Alerts only | Blocks/neutralises |
 | Response | After detection (passive) | Real time (active) |
+| Effect if it fails | Network keeps working | Can stop traffic (single point of failure) |
+| Risk of false positive | Only a wrong alert | Can block **legitimate** users |
 | Use | Monitoring | Prevent breaches |
 - Example (GfG): IDS alerts staff about odd traffic spikes at night. IPS sees a malicious payload and blocks it at once.
-- Steps for a critical site (not from GfG): place sensors at the network edge and inside zones, tune rules, keep signatures updated, connect alerts to a SIEM, respond fast.
 
-*Source (GfG): IDS vs IPS — https://www.geeksforgeeks.org/ethical-hacking/intrusion-detection-systems-ids-vs-intrusion-prevention-systems-ips/. The critical-site steps are (not from GfG).*
+### Firewall vs IDS vs IPS
+| Aspect | Firewall | IDS | IPS |
+|---|---|---|---|
+| Main function | Allow/deny traffic by rules | Detect and alert | Detect and block |
+| Looks at | Headers (IP, port, protocol) | Headers + content + behaviour | Headers + content + behaviour |
+| Internal threats | No internal monitoring | Alerts on internal attacks | Can block internal attacks |
+| Nature | Preventive | Detective (passive) | Preventive (active) |
+
+```
+Internet --> [Router] --> [Firewall] --> [IPS inline] --> Switch --> Servers
+                                              |
+                                  SPAN copy --> [NIDS] --> SIEM / admin
+                                                        (HIDS agents on servers)
+```
+
+### Advantages and limitations
+- **Benefits (GfG):** detects malicious activity before big damage; finds network performance issues; helps **compliance** by recording activity; gives insight into weak points.
+- **Limitations (GfG):** false alarms; resource intensive; needs regular signature updates and tuning; IDS does not prevent; complex to manage, needs skilled staff.
+- Well-known tools *(not from GfG)*: **Snort**, **Suricata** (NIDS/NIPS), **OSSEC**, **Tripwire** (HIDS/file integrity), **Zeek**.
+
+### IDS strategy for a critical site (e.g. power plant / bank)
+*(not from GfG — standard practice)*
+1. **Know the assets** — list control systems (SCADA/ICS), servers, critical data.
+2. **Segment the network** — separate IT network and plant control (OT) network with firewalls and a DMZ.
+3. **Place NIDS sensors** at the internet edge, at the IT/OT boundary and inside critical zones.
+4. **Install HIDS** on critical servers and engineering workstations (file integrity monitoring).
+5. **Use both detection methods** — signatures for known attacks + anomaly detection for unusual commands.
+6. **Use IPS inline** where blocking is safe; for sensitive control traffic, prefer IDS (alert only) so a false positive does not stop the plant.
+7. **Centralise logs in a SIEM**, correlate alerts, and keep signatures updated.
+8. **Incident response plan** — who acts, how fast, how to isolate; test with drills.
+
+### Common exam traps & quick MCQ facts
+- IDS **detects**; IPS **detects and prevents** — "which one blocks?" → IPS.
+- IDS is **passive** and **out-of-band**; IPS is **active** and **inline**.
+- **HIDS** = on a host, uses file snapshots; **NIDS** = on the network, watches live packets.
+- Signature-based cannot catch **zero-day** attacks; anomaly-based can, but gives more **false positives**.
+- False negative (missed attack) is worse than false positive.
+- An IDS cannot easily inspect **encrypted** traffic.
+- Prelude = example of **hybrid** IDS (GfG). Snort = popular open-source NIDS/NIPS (not from GfG).
+- APIDS watches application protocols such as **SQL**; PIDS watches **HTTP/HTTPS**.
+- A firewall does not watch internal traffic; an IDS does.
+- IPS failure can block the network (single point of failure) — IDS failure does not.
+- Honeypot is a **decoy**, not an IDS, but it feeds intrusion information.
+- SIEM = Security Information and Event Management — collects alerts from IDS/IPS, firewalls and logs.
+
+### How to answer the previous questions
+- **"Suggest an intrusion detection strategy for a power plant/critical site" (written):** define IDS, then list the 8-step strategy above (assets, segmentation, NIDS placement, HIDS, signature + anomaly, careful IPS, SIEM, incident response). Draw the placement diagram.
+- **"Which device detects and blocks attacks?" (MCQ with IPS option):** IPS. If the option says "only alerts" → IDS.
+- **"Difference between IDS and IPS / Firewall and IDS":** use the comparison tables (placement, action, passive vs active).
+- **"Types of IDS" / "HIDS vs NIDS":** use the types table and HIDS vs NIDS table.
+- **"Signature vs anomaly detection":** signature = known patterns, misses zero-day; anomaly = baseline deviation, catches new attacks, more false alarms.
+
+*Source (GfG): IDS vs IPS — https://www.geeksforgeeks.org/ethical-hacking/intrusion-detection-systems-ids-vs-intrusion-prevention-systems-ips/ ; Intrusion Detection System (IDS) — https://www.geeksforgeeks.org/ethical-hacking/intrusion-detection-system-ids/ ; Difference between HIDS and NIDS — https://www.geeksforgeeks.org/computer-networks/difference-between-hids-and-nids/. The critical-site steps, IPS sub-types and tool names are (not from GfG).*
 
 ## VPN & IPsec (1, 7)
 
 ### What is a VPN?
-- A **Virtual Private Network** makes an **encrypted tunnel** between your device and a VPN server, hides your real IP and protects data on public networks.
-- **Purpose in security:** privacy, safe use of public Wi-Fi, remote access to company systems, avoiding ISP throttling, changing region.
+- **Simple idea:** the Internet is a busy public road. A **VPN** builds a **private, locked tunnel** inside that road, so nobody on the road can see what travels inside.
+- Technical definition (GfG): a **Virtual Private Network** creates an **encrypted tunnel between your device and a VPN server**. Your traffic becomes private and your **real IP address is hidden** (the server's IP is shown instead).
+- "Virtual" = it uses the public Internet, not a dedicated leased line; "Private" = encryption + authentication make it behave like a private network.
 
 ```mermaid
 flowchart LR
-    A[User device] -->|Encrypted tunnel| B[VPN server]
-    B --> C[Internet / Company network]
+    A["User device with VPN client"] -->|"Encrypted tunnel"| B["VPN server or gateway"]
+    B --> C["Internet or company network"]
 ```
-All traffic goes through the tunnel, so outsiders see only unreadable data.
+All traffic goes through the tunnel, so outsiders (Wi-Fi owner, ISP, hacker) see only unreadable data.
 
-### How a VPN works (5 steps)
-1. Client authenticates with the VPN server. 2. Outgoing data is encrypted. 3. Encrypted data travels the tunnel; server IP replaces yours. 4. Server decrypts and forwards; replies return the same way. 5. Confidentiality, integrity and anonymity are kept.
+### Purpose / why we use a VPN (GfG benefits)
+1. **Privacy:** hides your IP and encrypts traffic, so ISPs, advertisers and third parties cannot easily watch your browsing.
+2. **Security on public Wi-Fi:** passwords and bank data stay safe at airports, cafés, hotels.
+3. **Remote access for employees:** staff at home reach internal bank/office systems securely.
+4. **Connect branches:** head office and branch networks talk privately (site-to-site).
+5. **Geographic flexibility:** change your apparent location to reach region-limited services.
+6. **Reduce ISP throttling:** the ISP cannot see which activity to slow down.
+- In computer-security terms a VPN gives **confidentiality** (encryption), **integrity** (hash/MAC on packets), **authentication** (only valid users/gateways join) and some **anonymity**.
+
+### How a VPN works (5 steps, GfG)
+1. **Connection establishment:** the VPN client authenticates (username/password, certificate, pre-shared key) and creates a secure session with the VPN server.
+2. **Data encryption:** outgoing traffic is encrypted (e.g., AES-256), so intercepted packets look like random ciphertext.
+3. **Tunneling:** each encrypted packet is **wrapped (encapsulated) inside a new packet** addressed to the VPN server; the server's IP replaces yours.
+4. **Decryption and forwarding:** the server decrypts and forwards traffic to the destination; replies come back through the same tunnel.
+5. **End-to-end protection:** confidentiality, integrity and anonymity are kept for the whole session.
+
+#### Tunneling = packet inside a packet
+```
+Original packet : [ IP hdr: 10.0.1.5 -> 10.0.2.9 | data ]
+After VPN       : [ New IP hdr: GW1 public IP -> GW2 public IP | VPN hdr | ENCRYPTED(original packet) | trailer ]
+```
+
+### How can a VPN provide a secure communication platform?
+- **Encryption** (AES, ChaCha20) → eavesdroppers cannot read data.
+- **Authentication** (certificates, PSK, user login, MFA) → only trusted users/gateways connect.
+- **Integrity checks** (HMAC with SHA) → modified packets are dropped.
+- **Tunneling** hides internal IP addresses and network structure.
+- **Key exchange** (IKE / TLS handshake, Diffie-Hellman) → fresh session keys; with Perfect Forward Secrecy old sessions stay safe even if a key leaks.
 
 ### VPN types
-| By use | Meaning |
-|---|---|
-| Remote access | One user to private network |
-| Site-to-site | Network to network (branch to head office) |
-| Mobile VPN | Stays connected while switching Wi-Fi/cellular |
-| MPLS VPN | Provider managed, not encrypted by default |
+#### By use / deployment (GfG)
+| Type | Meaning | Example |
+|---|---|---|
+| **Remote access** | One user's device ↔ private network | Bank officer working from home |
+| **Site-to-site** | Network ↔ network (router-to-router) | Head office ↔ branch offices |
+| **Mobile VPN** | Stays connected while device switches Wi-Fi/cellular | Field staff on phones |
+| **MPLS VPN** | Provider-managed, traffic prioritisation, **not encrypted by default** | Enterprise WAN from a telecom |
 
-| By protocol | Note |
-|---|---|
-| PPTP | Old, fast, weak |
-| L2TP/IPsec | Tunnel + encryption, slower |
-| OpenVPN | Open source, SSL/TLS, strong |
-| IKEv2/IPsec | Fast reconnect, mobile friendly |
-| WireGuard | Modern, light |
-| SSTP | Uses TLS on port 443, passes firewalls |
+#### By protocol (GfG)
+| Protocol | Key points | Use |
+|---|---|---|
+| **PPTP** | Old, fast, **weak security** | Legacy only |
+| **L2TP/IPsec** | L2TP tunnel + IPsec encryption; double encapsulation → slower | Cross-platform |
+| **OpenVPN** | Open source, **SSL/TLS**, AES-256/ChaCha20, UDP or TCP | General privacy, remote access |
+| **IKEv2/IPsec** | Fast, **auto-reconnects** when network changes, PFS | Mobile, enterprise |
+| **WireGuard** | Modern, light; ChaCha20, Poly1305, BLAKE2s; low latency | Streaming, gaming |
+| **SSTP** | Microsoft; SSL/TLS over **TCP 443** → passes firewalls | Windows networks |
 
-### Site-to-site vs remote access
+### Site-to-site vs remote-access VPN
+```
+SITE-TO-SITE
+[Head office LAN]--[VPN gateway/router]==== encrypted tunnel over Internet ====[VPN gateway/router]--[Branch LAN]
+
+REMOTE ACCESS
+[Laptop + VPN client]==== encrypted tunnel over Internet ====[VPN concentrator/server]--[Office LAN]
+[Phone  + VPN client]==== encrypted tunnel ==================/
+```
+
 | Aspect | Site-to-site | Remote access |
 |---|---|---|
-| Connects | Network ↔ network | User ↔ network |
-| Client setup | Not per user | Client software needed |
-| Technology | IPsec | SSL and IPsec |
-| Many users | No | Yes |
-| Use | Branch offices | Roaming workers |
-- Site-to-site is also called **router-to-router** VPN.
+| Connects | Network ↔ network | Single user ↔ network |
+| Also called | Router-to-router VPN | Client-to-site VPN |
+| Client software | Not needed on each PC (gateways do it) | Needed on every device |
+| Technology | Mostly **IPsec** | **SSL/TLS** and IPsec |
+| Always on? | Yes, permanent | On demand, when user logs in |
+| Number of users | Whole LANs | Many individual users |
+| Best for | Branch offices | Roaming / home workers |
 
-### VPN limits
-- Slower speed, weak or logging providers, some sites block VPNs, complex setup, free VPNs have limits.
+### VPN drawbacks (GfG)
+- **Slower speed** (encryption + extra routing → latency).
+- Some providers use weak encryption or **keep logs**.
+- Some websites/countries **block VPNs**.
+- Enterprise setup is **complex**.
+- Free VPNs limit bandwidth; good ones cost money.
+- Choosing a VPN (GfG): AES-256, OpenVPN/WireGuard/IKEv2, no-logs policy, fast servers, many locations, device support.
 
 ### IPsec (IP Security)
-- A set of protocols that protects IP packets. **Works at the Network layer** (bank MCQ answer: Network Layer). It gives authentication, encryption and integrity.
-- **Components:**
-  - **AH (Authentication Header):** authentication + integrity, **no encryption**.
-  - **ESP (Encapsulating Security Payload):** encryption + integrity + authentication + anti-replay.
-  - **IKE (Internet Key Exchange):** sets up SAs and exchanges keys.
-  - **SA (Security Association):** agreed security settings.
-- **Modes:** **Transport** (encrypts payload only, host-to-host) and **Tunnel** (encrypts full original packet + new header, site-to-site VPN).
-- **Setup:** Phase 1 – IKE tunnel (Main mode 6 messages, Aggressive mode 3 messages); Phase 2 – IPsec tunnel (Quick mode).
-- **Advantages:** strong protection, wide vendor support, scalable. **Disadvantages:** complex setup, compatibility, overhead, key management.
+- GfG: **a set of network security protocols that protects data sent over an IP network** such as the Internet.
+- Works at the **Network layer (Layer 3)** of OSI — so it protects **all** traffic above it (TCP, UDP, any application) without changing applications. Bank MCQ answer: **Network layer**.
+- Gives **confidentiality, authentication (data origin), integrity and anti-replay** protection.
+- Open standard → works across vendors (Cisco, Juniper, Windows, Linux).
 
-*Source (GfG): What is VPN, Site-to-site vs remote access VPN, IP Security (IPsec) — https://www.geeksforgeeks.org/computer-networks/what-is-vpn-how-it-works-types-of-vpn/ , https://www.geeksforgeeks.org/computer-networks/difference-between-site-to-site-vpn-and-remote-access-vpn/ , https://www.geeksforgeeks.org/computer-networks/ip-security-ipsec/*
+#### IPsec key features (GfG)
+| Feature | Description |
+|---|---|
+| Confidentiality | Encrypts data |
+| Key management | Creates, exchanges, updates keys securely |
+| Tunneling | Encapsulates IP packets |
+| Flexibility | Point-to-point, site-to-site, remote access |
+| Interoperability | Open standard, many vendors |
+
+#### Components of IPsec
+1. **AH (Authentication Header):** gives **authentication + integrity** (and anti-replay) — **no encryption**. (IP protocol 51, not from GfG.)
+2. **ESP (Encapsulating Security Payload):** gives **encryption + integrity + authentication + anti-replay**. Most used. (IP protocol 50, not from GfG.)
+3. **IKE (Internet Key Exchange):** negotiates **Security Associations** and distributes keys (uses UDP 500, not from GfG).
+4. **SA (Security Association):** a one-way agreement on algorithms, keys and lifetime between two peers.
+5. Architecture parts (GfG): protocols and algorithms, **DOI (Domain of Interpretation)**, key management.
+
+| Protocol | Encryption | Integrity / auth | Anti-replay |
+|---|---|---|---|
+| AH | No | Yes | Yes |
+| ESP | Yes | Yes | Yes |
+
+#### How IPsec works (GfG 7 steps)
+1. **Connection establishment** — devices negotiate security parameters.
+2. **Key exchange via IKE** — shared keys created.
+3. **Security protocol** — AH for authentication, ESP for encryption.
+4. **Mode chosen** — transport or tunnel.
+5. **Data protection** — authentication, encryption, integrity applied.
+6. **Secure transmission** to the other end.
+7. **Connection closure** — tunnel is torn down after use.
+
+#### Two phases of setup
+- **Phase 1 – IKE tunnel:** **Main mode** = 6 messages, protects identities, more secure; **Aggressive mode** = 3 messages, faster, less secure.
+- **Phase 2 – IPsec tunnel:** negotiate the IPsec SAs (Quick mode) for actual data.
+
+```mermaid
+flowchart LR
+    P1["Phase 1: IKE SA (main or aggressive mode)"] --> P2["Phase 2: IPsec SA (quick mode)"]
+    P2 --> D["Data sent with AH or ESP"]
+    D --> X["Tunnel closed"]
+```
+
+#### Transport vs tunnel mode (GfG)
+| Aspect | Tunnel mode | Transport mode |
+|---|---|---|
+| Protects | **Whole IP packet** (header + payload) | **Payload only** |
+| IP header | New outer header added | Original header kept |
+| Security | Higher | Lower |
+| Hides source/destination IPs | Yes | No |
+| Overhead | Higher | Lower |
+| Main use | **Site-to-site VPN**, VPN gateways | **Host-to-host** end-to-end |
+
+#### IPsec uses, pros, cons (GfG)
+- **Uses:** VPN tunnels, securing router traffic over public networks, verifying trusted data sources, encrypting application data in transit.
+- **Advantages:** strong cryptographic protection, open standard with broad support, scales from small to large networks, many connection types.
+- **Disadvantages:** complex configuration, device compatibility problems, encryption overhead, strict key management needed, protects only traffic that is configured.
+
+### IPsec VPN vs SSL VPN (not from GfG)
+| Point | IPsec VPN | SSL/TLS VPN |
+|---|---|---|
+| Layer | Network (L3) | Transport/Application |
+| Client | Special client or gateway | Often just a browser or light client |
+| Best for | Site-to-site | Remote access |
+| Firewall friendly | Less (UDP 500/4500, ESP) | Yes (TCP 443) |
+
+### Common exam traps & quick MCQ facts
+- VPN = **Virtual Private Network**; core technique = **tunneling + encryption**.
+- IPsec works at the **Network layer**; SSL/TLS works above transport; PPTP/L2TP are tunneling protocols at the data-link layer (L2) (not from GfG).
+- **AH = no encryption**; **ESP = encryption**. Need confidentiality → ESP.
+- **Tunnel mode** = whole packet, used for site-to-site; **transport mode** = payload only, host-to-host.
+- IKE Phase 1 main mode = **6** messages; aggressive mode = **3** messages.
+- SA is **one-directional**; two SAs needed for two-way traffic.
+- SSTP uses **TCP 443**; WireGuard uses ChaCha20; PPTP is weakest.
+- Site-to-site = **router-to-router**; remote access = **client-to-site**.
+- MPLS VPN is **not encrypted by default**.
+- A VPN does **not** stop malware or phishing by itself.
+
+### How to answer the previous questions
+- **In which layer IPsec works?** → **Network layer (Layer 3)**.
+- **What is IPsec? Describe its components** → definition + AH, ESP, IKE, SA (+ DOI, key management) with the AH-vs-ESP table, then transport vs tunnel modes.
+- **Purpose of VPN in computer security / why use it** → the 6-point purpose list + the C-I-A mapping sentence.
+- **What is VPN, how it works** → definition, mermaid figure, 5 GfG steps, tunneling diagram.
+- **How VPN gives a secure platform + site-to-site and remote-access with figures** → "secure communication platform" list + both ASCII figures + comparison table.
+- **VPN, site-to-site vs remote access difference** → definition + the comparison table.
+
+*Source (GfG): What is VPN, Site-to-site vs remote access VPN, IP Security (IPsec) — https://www.geeksforgeeks.org/computer-networks/what-is-vpn-how-it-works-types-of-vpn/ , https://www.geeksforgeeks.org/computer-networks/difference-between-site-to-site-vpn-and-remote-access-vpn/ , https://www.geeksforgeeks.org/computer-networks/ip-security-ipsec/. Protocol numbers (AH 51, ESP 50, UDP 500), the IPsec-vs-SSL VPN table and the layer of PPTP/L2TP are (not from GfG).*
 
 **Previous MCQ questions:**
 - **In which layer IPsec works?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*
@@ -563,64 +1579,157 @@ All traffic goes through the tunnel, so outsiders see only unreadable data.
 ## Phishing, Cyber Attack Types & Hackers (1, 11)
 
 ### Phishing
-- **Phishing** = a fake message (email, SMS, call, social post) that tricks a person into giving passwords, card numbers or other secrets.
+- **Simple idea:** phishing = **"fishing" for passwords** — the attacker throws a fake bait (email, SMS, call, post) and waits for someone to bite.
+- **Definition (GfG):** phishing is a cyber attack used to **steal users' information** such as login details and credit card numbers, by pretending to be a trusted organisation.
 - The attacker uses **urgency, fear and trust**. Stolen data leads to identity theft, money fraud and account takeover.
+- MCQ: "an email sent with web links that direct users to malicious websites" = **phishing**.
 
 ```mermaid
 flowchart LR
-    A[Attacker sends fake message] --> B[Victim clicks link]
-    B --> C[Fake login page]
-    C --> D[Credentials stolen]
-    D --> E[Fraud / account takeover]
+    A["Attacker sends fake message"] --> B["Victim clicks link"]
+    B --> C["Fake login page"]
+    C --> D["Credentials stolen"]
+    D --> E["Fraud or account takeover"]
 ```
 The flow shows how one click on a fake link can end in stolen accounts.
 
-### Types of phishing
-| Type | Meaning |
-|---|---|
-| Email phishing | Fake mail pretending to be a real company |
-| Spear phishing | Targeted at one person after research |
-| Whaling | Targeted at top executives |
-| Vishing | Voice call phishing |
-| Smishing | SMS phishing |
-| Clone phishing | Copy of a real email with a bad link/attachment |
-| Angler phishing | Fake customer-service accounts on social media |
-| Pharming | DNS is changed so a correct URL opens a fake site |
-| HTTPS phishing | Fake site that also has a padlock/SSL |
-| Pop-up phishing | Fake browser pop-ups |
-| Evil twin | Fake Wi-Fi hotspot |
+#### How a phishing attack is carried out (step by step)
+1. **Research:** attacker picks a target brand (e.g. a bank) or a person (LinkedIn, Facebook).
+2. **Bait:** builds a look-alike domain (`dutchbangla-bank-verify.com`) and a cloned login page.
+3. **Delivery:** sends email/SMS/call with urgency: "Your account will be blocked in 24 hours".
+4. **Hook:** victim clicks, types username, password, OTP or card number.
+5. **Use:** attacker logs in to the real site, moves money, or sells the data.
+6. **Cover:** page redirects the victim to the real site so they suspect nothing.
+
+#### Damage caused by phishing (Bangla question "কী ক্ষতি হতে পারে")
+- Money loss from bank/mobile-banking accounts; identity theft; account takeover (email, social media).
+- **Malware/ransomware** installed from attachments → whole office network infected.
+- Data breach of company secrets → fines, lawsuits, reputation loss.
+- Used as the first step of bigger attacks (e.g. the 2016 Bangladesh Bank heist began with spear-phishing emails — not from GfG).
+
+### Types of phishing (GfG — 11 types)
+| Type | Method | Target |
+|---|---|---|
+| **Email phishing** | Fake mail pretending to be a real company; urgency; bad attachment | General users |
+| **Spear phishing** | Highly personalised after research | One person / department |
+| **Whaling** | CEO fraud, researched on LinkedIn | Top executives (CEO, CFO) |
+| **Vishing** | Voice call, spoofed caller ID | Account holders |
+| **Smishing** | SMS with a bad link | Mobile users |
+| **Clone phishing** | Copy of a real earlier email with link/attachment swapped | Previous recipients |
+| **Angler phishing** | Fake customer-service accounts on social media | Platform users |
+| **Pharming** | DNS poisoning; correct URL opens a fake site | All visitors |
+| **HTTPS phishing** | Fake site that also has a padlock/SSL certificate | Security-aware users |
+| **Pop-up phishing** | Fake "security alert" pop-ups | Web browsers |
+| **Evil twin** | Fake Wi-Fi hotspot ("Cafe_WiFi_Free") → MITM | Public Wi-Fi users |
+- Real case (GfG): **2016 Snapchat** — scammer impersonated the CEO (whaling) and got payroll data.
 
 ### Warning signs and prevention
-- Urgent or threatening language, generic greeting, spelling mistakes, sender domain slightly wrong, link text ≠ real link, unexpected attachment.
-- Prevention: verify the sender, enable **MFA**, keep software/browser updated, avoid public Wi-Fi for banking, never give passwords by email, report the message, train staff.
+- **Warning signs:** urgent or threatening language, generic greeting ("Dear customer"), spelling mistakes, sender domain slightly wrong (`amazon@domainregistrar.com`), link text ≠ real link (hover to see), unexpected attachment, request for OTP/PIN.
+- **Prevention:** verify the sender, **hover over links**, enable **MFA**, keep software/browser updated, avoid public Wi-Fi for banking, never give passwords/OTP by email or phone, report the message, train staff (phishing simulations), use email filters with **SPF/DKIM/DMARC** (not from GfG), AI-based email security (GfG threats page).
 
 ### Phishing vs pharming
 | Aspect | Phishing | Pharming |
 |---|---|---|
-| Method | Fake email / message | DNS manipulation → redirect to fake site |
+| Method | Fake email / message with a link | DNS manipulation → redirect to fake site |
+| User action needed | Must click the bait | Types the correct URL — no bait needed |
 | Target | One person at a time | Many people together |
 | Detection | Easier | Harder |
-| Tool | Bad links, attachments | DNS server poisoning |
+| Tool | Bad links, attachments | DNS server / hosts-file poisoning |
+| Defence | Awareness, mail filters, MFA | DNSSEC, HTTPS certificate check, patched DNS (not from GfG) |
 - Example (bank): a mail "your account is locked, click here" = phishing. Typing the real bank URL but landing on a fake page because DNS is poisoned = pharming.
 
-### Other common cyber attacks (GfG list)
-- **Malware, Phishing, Ransomware** (e.g. WannaCry demands Bitcoin), **DDoS** (botnet), **SQL injection**, **Zero-day** (unknown flaw, no patch yet), **MITM**, **Password attacks** (brute force, dictionary).
-- **Top threats 2025 (GfG blog):** phishing, social engineering, SQL injection, cloud vulnerabilities, IoT attacks, weak data management, DDoS, ransomware, mobile attacks, third-party risk.
-- **Ransomware:** encrypts files and asks money. Types: crypto, locker, scareware, RaaS, doxware. Protect with offline backups, patches, MFA.
+### DoS / DDoS (short, for the "phishing and DoS" question)
+- **DoS:** one machine floods a server so real users cannot get service (attack on **availability**).
+- **DDoS:** many infected devices (**botnet**) flood at once — e.g. millions of HTTP requests.
+- Prevention: DDoS protection service/CDN, firewall, IPS, rate limiting, traffic monitoring, extra bandwidth. (Full detail in the Network Attacks topic.)
 
-### Hackers by hat colour
+### Common cyber attacks (GfG list — with example and prevention)
+| # | Attack | Example (GfG) | Prevention |
+|---|---|---|---|
+| 1 | **Malware** | Trojan inside cracked software steals saved passwords | Antivirus, real-time protection, avoid suspicious downloads |
+| 2 | **Phishing** | Fake Microsoft 365 login page | Check sender, hover links |
+| 3 | **Ransomware** | **WannaCry** encrypts files, asks Bitcoin | Updates, MFA, backups, firewall |
+| 4 | **DDoS** | Botnet sends millions of HTTP requests | DDoS protection, monitoring |
+| 5 | **SQL injection** | `' OR '1'='1` login bypass | Parameterised queries, WAF |
+| 6 | **Zero-day** | Unknown browser bug exploited before a patch | Auto-updates, vendor advisories |
+| 7 | **MITM** | Sniffing credentials on public Wi-Fi | VPN, HTTPS |
+| 8 | **Password attack** | Brute force on SSH | Strong passwords, MFA |
+| 9 | **XSS** | Script injected into a web page steals cookies | Output encoding, CSP (not from this GfG page) |
+| 10 | **DNS spoofing / session hijacking / insider / supply-chain / IoT** | — | See Network Attacks topic |
+- **Top 10 for written answer:** malware, phishing, ransomware, DDoS, SQL injection, zero-day, MITM, password attack, XSS, social engineering (also: DNS spoofing, session hijacking, drive-by download, insider threat, IoT/botnet attack).
+- **Top threats 2025 (GfG blog):** phishing, social engineering, SQL injection, cloud vulnerabilities, IoT attacks, weak data management, DDoS, ransomware, mobile attacks, third-party risk.
+
+### Ransomware (detail)
+- Malware that **encrypts** files or **locks** the system, then demands a ransom (usually crypto).
+- Types: **crypto** (encrypts files), **locker** (locks screen), **scareware** (fake alerts), **RaaS** (ransomware-as-a-service), **doxware** (threatens to leak data).
+- How it spreads: phishing attachments, RDP brute force, unpatched bugs (WannaCry used SMB/EternalBlue — not from GfG).
+- Protect: **offline backups** (3-2-1 rule — not from GfG), patches, MFA, email filtering, least privilege, network segmentation. Average downtime ~**21 days** (GfG).
+
+### Hackers by hat colour (GfG)
 | Aspect | White hat | Black hat | Gray hat |
 |---|---|---|---|
 | Permission | Yes (ethical) | No | No, but no bad intent |
-| Goal | Protect systems | Steal / damage | Find flaws, may ask for a fee |
+| Goal | Protect systems | Steal / damage / blackmail | Find flaws, report, may ask a fee |
 | Law | Legal | Illegal | Sometimes illegal |
-| Example | Charlie Miller | Albert Gonzalez | LulzSec |
+| Employer | Companies, governments | Criminal groups | Independent |
+| Pay | Salary / bug bounty | Sale of stolen data | Sometimes asks for payment |
+| Example | **Charlie Miller** (Apple bugs) | **Albert Gonzalez** (card theft) | **LulzSec** |
+- Names come from old Western movies: hero = light hat, villain = dark hat.
+- Other names (not from GfG): **script kiddie** (uses ready tools), **hacktivist** (political motive), **state-sponsored** hacker, **red team / blue team**.
 
 ### Cyber security basics
 - **Cyber security** protects networks, systems, apps and data from attacks, keeping **CIA** (confidentiality, integrity, availability).
-- **Seven types:** network, application, data, cloud, endpoint, operational, IoT security.
+- **Seven types:** network, application, data (information), cloud, endpoint, operational, IoT security.
 
-*Source (GfG): Types of phishing attacks, Phishing vs pharming, Types of cyber attacks, Cyber security intro, White/Gray/Black hat hackers, Cybersecurity threats 2025, Ransomware — https://www.geeksforgeeks.org/ethical-hacking/types-of-phishing-attacks-and-how-to-identify-them/ , https://www.geeksforgeeks.org/difference-between-phishing-and-pharming/ , https://www.geeksforgeeks.org/cybersecurity/types-of-cyber-attacks/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-cyber-security/ , https://www.geeksforgeeks.org/computer-networks/what-are-white-hat-gray-hat-and-black-hat-hackers/ , https://www.geeksforgeeks.org/blogs/cybersecurity-threats/ , https://www.geeksforgeeks.org/computer-networks/ransomware-explained-how-it-works-and-how-to-prevent-it/*
+### Threats to a microfinance app hosted in your own data centre (scenario)
+| Threat | Mitigation |
+|---|---|
+| SQL injection / XSS in the app | Secure coding, parameterised queries, WAF, pen test before go-live |
+| Weak / default passwords, stolen credentials | Strong policy, MFA for staff and admins, lockout |
+| Phishing of staff | Awareness training, mail filtering |
+| Ransomware / malware | EDR/antivirus, patching, **offline backups**, segmentation |
+| DDoS on the public portal | ISP/CDN DDoS protection, rate limiting |
+| Insider fraud | Least privilege, maker-checker, audit logs, separation of duties |
+| Unpatched OS/DB/vendor software | Patch management, vulnerability scanning |
+| Data leakage / sniffing | TLS everywhere, DB encryption, DLP |
+| Physical threats (fire, power, theft) | UPS/generator, fire suppression, CCTV, access control, DR site |
+| Third-party (vendor) risk | Vendor security assessment, contract SLAs, source-code escrow |
+- Architecture: app server in a **DMZ** behind a firewall, DB server in an internal zone, IDS/IPS + SIEM monitoring, incident-response plan. (Scenario answer not from GfG; threat list is GfG-based.)
+
+### How to explain a cyber attack scenario (template, not from GfG)
+1. **Identify** the attack type (phishing, DDoS, ransomware, MITM, SQLi…).
+2. **Kill chain:** reconnaissance → delivery → exploitation → installation → command & control → action (theft/encryption).
+3. **CIA impact:** which of confidentiality / integrity / availability was hit.
+4. **Detection:** logs, IDS alerts, unusual traffic, user reports.
+5. **Response:** isolate, eradicate, recover from backup, report.
+6. **Prevention:** technical + human controls from the tables above.
+
+### Common exam traps & quick MCQ facts
+- Phishing by **SMS = smishing**, by **voice = vishing**, at **executives = whaling**, at a **specific person = spear phishing**.
+- **Pharming** needs no bait email — DNS is poisoned.
+- A padlock (HTTPS) does **not** prove a site is genuine (HTTPS phishing).
+- Evil twin = fake Wi-Fi access point.
+- Clone phishing re-sends a real past email with a changed link.
+- WannaCry = ransomware asking for Bitcoin.
+- Zero-day = no patch exists yet.
+- White hat = legal with permission; grey hat = no permission, no malice; black hat = criminal.
+- DDoS uses a **botnet**; it attacks availability.
+- 2FA/MFA greatly reduces phishing damage, but users must never share OTPs.
+
+### How to answer the previous questions
+- **Email with links to malicious websites** → phishing.
+- **What is phishing, types, prevention** → definition + 11-type table + warning signs + prevention.
+- **Phishing and DoS briefly** → phishing definition + DoS/DDoS section.
+- **Phishing vs pharming with examples** → comparison table + bank example.
+- **How phishing attack is done + damage (Bangla)** → 6-step process + damage list.
+- **Microfinance app threats + mitigation** → scenario table + architecture line.
+- **10 most cyber attacks + black/grey/white hat** → top-10 list + hat table.
+- **Cyber security + top 10 attacks + ransomware and DDoS** → cyber security basics + top-10 table + ransomware detail + DoS/DDoS section.
+- **Encryption/decryption + cyber security + top 10 attacks** → encryption from Cryptography topic, then this topic's sections.
+- **Ten attacks through the Internet** → the top-10 written list.
+- **Explain a cyber attack scenario** → the 6-step scenario template.
+
+*Source (GfG): Types of phishing attacks, Phishing vs pharming, Types of cyber attacks, Cyber security intro, White/Gray/Black hat hackers, Cybersecurity threats 2025, Ransomware — https://www.geeksforgeeks.org/ethical-hacking/types-of-phishing-attacks-and-how-to-identify-them/ , https://www.geeksforgeeks.org/difference-between-phishing-and-pharming/ , https://www.geeksforgeeks.org/cybersecurity/types-of-cyber-attacks/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-cyber-security/ , https://www.geeksforgeeks.org/computer-networks/what-are-white-hat-gray-hat-and-black-hat-hackers/ , https://www.geeksforgeeks.org/blogs/cybersecurity-threats/ , https://www.geeksforgeeks.org/computer-networks/ransomware-explained-how-it-works-and-how-to-prevent-it/. The step-by-step phishing process, damage list, microfinance scenario table, scenario template, SPF/DKIM/DMARC, DNSSEC, 3-2-1 backup, EternalBlue and extra hacker names are (not from GfG).*
 
 **Previous MCQ questions:**
 - **Which of the following describes an email that is sent to users with web links that direct them to malicious websites?** *[Pubali Bank Limited Officer (IT) 2012 compact it 263 (ET: N/A)]*
@@ -643,17 +1752,30 @@ The flow shows how one click on a fake link can end in stolen accounts.
 ### Big picture
 - A **network attack** tries to steal, change or block data that moves through a network.
 - Two big groups: **passive** (only watch) and **active** (change or block).
+- **Analogy:** a passive attacker is someone who quietly reads your letters at the post office; an active attacker opens the letters, changes them, or burns the whole post office.
+- Most layer-2 attacks (ARP, MAC, DHCP) work **only inside the same LAN**. DNS, DoS and IP spoofing work across the Internet.
 
 ```mermaid
 flowchart TD
-    A[Network attacks] --> B[Passive]
-    A --> C[Active]
-    B --> D[Sniffing / Eavesdropping]
-    C --> E[MITM, ARP, DNS spoofing]
-    C --> F[DoS / DDoS]
-    C --> G[DHCP starvation / MAC flooding]
+    A["Network attacks"] --> B["Passive"]
+    A --> C["Active"]
+    B --> D["Sniffing / Eavesdropping"]
+    B --> D2["Traffic analysis"]
+    C --> E["MITM, ARP, DNS spoofing"]
+    C --> F["DoS / DDoS"]
+    C --> G["DHCP starvation / MAC flooding"]
+    C --> H["Session hijacking, Replay"]
 ```
 The tree shows that sniffing only watches, while all other attacks change or block traffic.
+
+### Which layer does each attack hit?
+| OSI layer | Attack | Protocol abused |
+|---|---|---|
+| Layer 2 (Data link) | MAC flooding, ARP spoofing, DHCP starvation (L2+L7) | Switch CAM table, ARP |
+| Layer 3 (Network) | IP spoofing, ICMP flood, Ping of Death, Smurf | IP, ICMP |
+| Layer 4 (Transport) | SYN flood, UDP flood, TCP session hijacking | TCP, UDP |
+| Layer 7 (Application) | DNS spoofing, HTTP flood, Slowloris, cookie hijacking | DNS, HTTP |
+(Layer mapping is standard, not from GfG.)
 
 ### Active vs passive attacks
 | Aspect | Active attack | Passive attack |
@@ -661,7 +1783,9 @@ The tree shows that sniffing only watches, while all other attacks change or blo
 | Data changed? | Yes | No |
 | Effect on system | Disturbs work | No disturbance |
 | Detection | Usually easy | Hard |
+| Defence focus | Detection + recovery | **Prevention** (encryption) |
 | Main goal | Damage / access | Collect information |
+| CIA target | Integrity, availability | Confidentiality |
 | Examples | DoS, masquerade, replay, modification | Eavesdropping, traffic analysis |
 - **Active types:** masquerade (pretend to be someone), message modification, repudiation (denying an action), replay (re-send captured data), DoS.
 - **Passive types:** release of message contents, traffic analysis (study size, timing, who talks to whom).
@@ -670,63 +1794,149 @@ The tree shows that sniffing only watches, while all other attacks change or blo
 - Exam trick (not from GfG): "Attacker captures data and sends it again later **without change**" = **replay** (a masquerade-type active attack).
 
 ### Man-in-the-Middle (MITM)
-- The attacker secretly sits **between two parties**, reads the messages and may change them.
+- **Definition:** the attacker secretly sits **between two parties**, reads the messages and may change them. Both sides think they are talking directly to each other.
+- **Analogy:** a postman who opens every letter, reads it, maybe edits it, then seals it again and delivers it.
+
+```mermaid
+sequenceDiagram
+    participant A as Client (Alice)
+    participant M as Attacker
+    participant B as Server (Bob)
+    A->>M: "Hello Bob" (thinks it goes to Bob)
+    M->>B: "Hello Bob" (forwarded / changed)
+    B->>M: Reply + session cookie
+    M->>A: Reply (attacker kept a copy)
+```
+- **How it happens (steps):**
+  1. **Interception** — attacker puts himself in the path (ARP poisoning, rogue Wi-Fi, DNS spoofing).
+  2. **Decryption / reading** — attacker reads traffic; with SSL stripping he downgrades HTTPS to HTTP.
+  3. **Optional change** — inject scripts, change account numbers, steal cookies.
+  4. **Forwarding** — passes traffic on so the victim notices nothing.
 - **Ways to do it:** ARP cache poisoning, DNS spoofing, IP spoofing, rogue Wi-Fi access point, SSL stripping (downgrade HTTPS to HTTP).
 - **Types:** rogue access point, ARP spoofing, DNS spoofing, email phishing, router spoofing.
 - **Techniques:** sniffing, packet injection, SSL stripping, eavesdropping.
 - **Warning signs:** browser certificate warnings, sudden traffic spikes, login errors with the right password, fake-looking sites.
-- **Prevention:** avoid public Wi-Fi, use HTTPS/TLS correctly, verify certificates, use VPN, use nonces (one-time values) against replay, encrypt traffic. **Encryption is the most effective single defence.**
+- **Prevention (countermeasures):**
+  1. **Strong encryption** — HTTPS/TLS everywhere, WPA2/WPA3 on Wi-Fi. **Encryption is the most effective single defence.**
+  2. **Verify certificates**; use **HSTS** so the browser never falls back to HTTP.
+  3. **VPN** on public Wi-Fi.
+  4. **Mutual authentication / PKI**, nonces (one-time values) against replay.
+  5. Static ARP / Dynamic ARP Inspection, DNSSEC, MFA.
 
 ### ARP spoofing / ARP poisoning
-- ARP maps **IP address → MAC address** inside a LAN. ARP has **no authentication**, so any device can answer.
+- ARP maps **IP address → MAC address** inside a LAN. ARP has **no authentication**, so any device can answer — this is the weakness the attack uses.
 - Attack steps:
-  1. Pick a target (often the **gateway/router**).
-  2. Send **fake ARP replies** that link the attacker's MAC with the victim's/gateway's IP.
-  3. All traffic now flows through the attacker, who can **read, change or drop** it.
-- **Active ARP poisoning:** sends forged replies. **Passive:** only listens and records IP–MAC pairs.
-- Tools named by GfG: Arpspoof, Driftnet.
-- Why used for MITM: it puts the attacker *between* the two hosts without touching either.
-- Defence: static ARP entries, HTTPS/SSH/VPN, packet filters, monitoring, segmentation. Dynamic ARP inspection on switches (not from GfG).
+  1. **Target selection** — pick a host or (often) the **gateway/router**, because poisoning the router affects the whole subnet.
+  2. **Launch** — with tools (Arpspoof, Driftnet) send **fake ARP replies** that link the attacker's MAC with the victim's/gateway's IP. Both sides get false data.
+  3. All traffic now flows through the attacker, who can **inspect** (steal), **modify** (inject scripts) or **block** (DoS) it.
+
+```
+Normal:     PC (10.0.0.5) ---> Gateway 10.0.0.1 = MAC GG:GG
+Poisoned:   Attacker says "10.0.0.1 is at AA:AA" (his own MAC)
+            PC ---> Attacker (AA:AA) ---> real Gateway (GG:GG)
+            Attacker also tells gateway "10.0.0.5 is at AA:AA"
+```
+- **Active ARP poisoning:** sends forged replies. **Passive:** only listens and records IP–MAC pairs for later.
+- **Why used for MITM:** it puts the attacker *between* the two hosts without touching either host's software.
+- Defence: static ARP entries, HTTPS/SSH/VPN, packet filters, monitoring (arpwatch), segmentation. Dynamic ARP inspection on switches (not from GfG).
+- Check ARP cache: `arp -a` (Windows/Linux). Two IPs showing the **same MAC** is a sign of poisoning (not from GfG).
 
 ### DoS and DDoS
+- **DoS (Denial of Service):** an attempt to make a service unavailable by flooding it with traffic or crashing it, **from a single source**.
+- **DDoS (Distributed DoS):** the same, but from **many computers** (hundreds or thousands) at once, usually a **botnet**.
+- **How a DDoS works:**
+  1. Attacker infects many PCs/IoT devices with malware → they become **bots/zombies**.
+  2. Bots are controlled by a **command-and-control (C&C)** server.
+  3. On command, all bots send requests to the victim at the same time.
+  4. The victim's bandwidth, CPU or memory is used up → real users cannot connect.
+
+```mermaid
+flowchart LR
+    AT["Attacker"] --> CC["C&C server"]
+    CC --> B1["Bot 1"]
+    CC --> B2["Bot 2"]
+    CC --> B3["Bot 3 ... N"]
+    B1 --> V["Victim server"]
+    B2 --> V
+    B3 --> V
+```
+
 | Aspect | DoS | DDoS |
 |---|---|---|
 | Source | One system | Many systems (botnet) |
 | Traffic | Limited | Huge |
-| Blocking | Easy (one source) | Hard |
+| Speed | Slower | Faster |
+| Blocking | Easy (block one IP) | Hard (thousands of IPs) |
 | Tracing | Easier | Very hard |
 | Impact | Moderate | Severe |
 - **DoS examples:** buffer overflow, ICMP flood / Ping of Death, Teardrop.
 - **DDoS examples:** volumetric, fragmentation, application-layer, protocol attacks.
-- **Six categories (GfG):** volume-based (UDP/ICMP flood), protocol (SYN flood, Ping of Death), application-layer (HTTP flood, **Slowloris**), DDoS, resource exhaustion, reflection (DNS/NTP reflection using a spoofed victim IP).
-- **SYN flood:** many SYN requests, handshake never finished → half-open connections fill the server.
-- **Impact:** lost revenue, bad reputation, mitigation cost, critical services stopped.
-- **Defence:** firewall, IPS, WAF, rate limiting, DDoS protection service, patching, monitoring traffic.
+- **Six categories (GfG):**
+  1. **Volume-based** — UDP flood (packets to random ports), ICMP flood.
+  2. **Protocol** — **SYN flood** (half-open connections), **Ping of Death** (oversized packets).
+  3. **Application layer** — HTTP flood, **Slowloris** (keeps many incomplete HTTP connections open).
+  4. **DDoS** — amplification and botnet-based.
+  5. **Resource exhaustion** — repeated requests to one resource until the app crashes.
+  6. **Reflection** — spoof the victim's IP and ask third-party servers (DNS/NTP); the replies go to the victim.
+- **SYN flood:** TCP needs SYN → SYN-ACK → ACK. Attacker sends many SYNs (often spoofed) and never sends ACK → half-open connections fill the server's backlog.
+- **Amplification factor (not from GfG):** response size ÷ request size. Example: a 60-byte DNS query that triggers a 3,000-byte answer → factor = 3000/60 = **50×**. 1 Mbps of queries → 50 Mbps at the victim.
+- **Other DoS effects (GfG):** browser redirection, closing connections, destroying data, resource starvation.
+- **Impact:** lost revenue, bad reputation, mitigation cost, critical services (hospital, emergency) stopped, data loss.
+- **Defence:** firewall, IPS, WAF, rate limiting, real-time DDoS protection / scrubbing service, CDN, patching, MFA, monitoring traffic.
 - **NAT** (asked with DoS in one question) is *not from GfG*: Network Address Translation changes private IP to public IP; it also hides internal hosts.
 
-### DHCP starvation
+### DHCP starvation (and DHCP-based MITM)
 - DHCP gives IPs using **DORA**: Discover, Offer, Request, Acknowledge.
-- Attacker sends **many fake DHCP Discover messages with spoofed MAC addresses**. The server's IP pool becomes empty.
-- **Result 1 – DoS:** real users get no IP.
-- **Result 2 – MITM:** attacker then runs a **rogue DHCP server** and gives victims its own gateway and DNS.
-- **Defence:** **port security** on switches (limit MAC addresses per port).
+- **Attack steps:**
+  1. Attacker sends **many fake DHCP Discover messages with spoofed MAC addresses**.
+  2. The server gives a lease to each fake client, and its IP pool becomes empty in seconds.
+  3. **Result 1 – DoS:** real users get no IP.
+  4. Attacker now runs a **rogue DHCP server**, answering real clients.
+  5. **Result 2 – MITM:** the rogue server gives the attacker's IP as **default gateway** and **DNS server**, so all traffic passes through the attacker.
+
+```mermaid
+sequenceDiagram
+    participant AT as Attacker
+    participant DS as Real DHCP server
+    participant V as Victim PC
+    AT->>DS: 1000s of DISCOVER (fake MACs)
+    DS-->>AT: OFFERs until pool empty
+    V->>DS: DISCOVER
+    DS--xV: no free IP
+    AT->>V: Rogue OFFER (gateway = attacker)
+    V->>AT: All traffic now via attacker
+```
+- **Defence:** **port security** on switches (limit MAC addresses per port); **DHCP snooping** (trusted ports only may send OFFER) (not from GfG).
 - Tool: **Yersinia** (layer-2 attack tool), packets seen in Wireshark.
 
 ### MAC flooding
 - Attacker sends a huge number of frames with **false source MAC addresses**, so the switch's table fills and normal delivery fails.
 - GfG page adds: people forget to change default MAC settings; attackers use laptops/wireless cards to send the false data.
 - **Prevention (GfG):** strong device passwords, updated antivirus, OS updates, install vendor patches.
-- Impact on switch (not from GfG): the **CAM table** becomes full, the switch starts to **broadcast frames like a hub**, so the attacker can sniff other users' traffic. Fix: **port security**.
+- Impact on switch (not from GfG): the **CAM table** (MAC address table) becomes full, the switch cannot learn new MACs, so it **floods every frame out of all ports like a hub** ("fail-open"). The attacker can now **sniff** other users' traffic (passwords, sessions) — that is how he benefits. Fix: **port security** (max MACs per port, sticky MAC, shutdown on violation). Tool: `macof`.
 
-### DNS spoofing / cache poisoning
-- Victim asks for a website's IP, but the DNS gives a **wrong IP** and the user lands on the attacker's site.
-- Steps: user request → attacker injects false record into DNS cache → user redirected to fake site.
-- **Prevention:** **DNSSEC** (digital signing of DNS data), IPsec/TLS source authentication, response rate limiting, DNS filtering (black/white lists), monitoring, software updates.
+### DNS attacks
+- DNS turns names (www.bank.com) into IP addresses. Attacking it can send users to fake sites or make sites unreachable.
+- **Types (GfG):**
+  1. **DoS** on DNS servers.
+  2. **DDoS** on DNS servers.
+  3. **DNS spoofing / cache poisoning** — traffic is sent to a "pirate" server.
+  4. **Fast flux** — attacker keeps changing IP records to hide the real source (single flux / double flux).
+  5. **Reflected attacks** — queries with the victim's IP as source; replies flood the victim.
+  6. **Reflective amplification** — small query, very large answer.
+  7. **DNS tunneling** — hides other data inside DNS queries/answers to bypass firewalls and exfiltrate data.
+- **CSRF is NOT a DNS attack** (it is a web attack) — MCQ.
+- **DNS spoofing / poisoning steps:** user asks resolver for IP → attacker injects a false record into the resolver's cache → every user of that resolver is redirected to the fake site (often a phishing page).
+- **Prevention:** **DNSSEC** (digital signing of DNS data), IPsec/TLS source authentication, updated BIND software, patches, replicate DNS on many servers, block redundant queries, limit query rate, DNS filtering, monitoring.
 
 ### IP spoofing and spoofed packets
-- Attacker **changes the source IP in the packet header** so it looks like a trusted host.
-- Uses: DoS (flood with fake sources), unauthorised access, data interception, damaging a company's reputation.
-- **Protection:** hide internal IPs, filter packets that claim an internal source but arrive from outside, monitor packets, disable source-routed packets.
+- **Spoofed packet** = a packet whose **source IP in the header is forged** so it looks like it came from a trusted host.
+- **Uses in attacks:**
+  - DoS / DDoS — flood with fake sources so the attacker cannot be traced or blocked.
+  - Reflection — put the victim's IP as source so replies hit the victim.
+  - Unauthorised access — bypass IP-based trust rules.
+  - Data interception / session hijacking, damaging a company's reputation.
+- **Protection:** hide internal IPs, **ingress/egress filtering** (drop packets that claim an internal source but arrive from outside), monitor packets, disable source-routed packets, use encryption and authentication instead of IP trust.
 
 ### Spoofing vs sniffing
 | Point | Spoofing | Sniffing |
@@ -734,16 +1944,76 @@ The tree shows that sniffing only watches, while all other attacks change or blo
 | Meaning | **Forging** an identity (IP, MAC, email, site, DNS) | **Capturing** network traffic |
 | Type | Active | Mostly passive |
 | Goal | Pretend to be trusted | Read data (passwords, tokens) |
+| Needs to be on path? | No | Yes (same LAN / tap) |
 | Tools | Arpspoof, forged headers | Wireshark, tcpdump, tcpflow |
-- **Spoofing types:** IP, ARP, email, website, DNS. Email spoofing is stopped with **SPF, DKIM, DMARC**, S/MIME.
+| Defence | Authentication, filtering, SPF/DKIM | Encryption (TLS, SSH, VPN) |
+- **Spoofing types:** IP, ARP, email, website, DNS, caller-ID. Email spoofing is stopped with **SPF, DKIM, DMARC**, S/MIME.
 - Sniffers can also recover SSH passphrases offline and help session hijacking.
+- MCQ: protocol that "sends data packets over an unprotected system" (no handshake, no ACK) → **UDP** (connectionless).
 
 ### Session hijacking
 - Login usually happens **only at the start** of a TCP/web session. If the attacker gets the **session ID/cookie**, they can act as the user.
-- **Techniques:** packet sniffing, XSS (steal cookies), IP spoofing, MITM.
-- **Prevention:** HTTPS + HSTS, long random session IDs with expiry and regeneration, cookie flags `Secure` and `HttpOnly`, MFA, avoid public Wi-Fi.
+- **Steps (GfG):** 1) identify an active session → 2) intercept the session ID/token → 3) impersonate the user with it → 4) exploit (read data, transfer money).
+- **Techniques:** packet sniffing (Wireshark, tcpdump), **XSS** (`document.cookie` sent to the attacker), IP spoofing, MITM, **session fixation** (attacker sets a known session ID before the victim logs in).
+- Active hijacking = attacker takes over and kicks the user out; passive = attacker only watches the session (not from GfG).
+- **Real cases (GfG):** Zoom-bombing (2020), Slack cookie bug (2019), GitLab tokens in URLs (2017).
+- **Prevention:** HTTPS + HSTS, long random session IDs with expiry and regeneration after login, cookie flags `Secure` and `HttpOnly`, MFA, avoid public Wi-Fi, use VPN, log out properly.
 
-*Source (GfG): ARP spoofing, Session hijacking, MITM prevention, DoS vs DDoS, Types of DoS, DHCP starvation, MAC flooding prevention, DNS spoofing, IP spoofing, Spoofing, Sniffing attack, Active and passive attacks — https://www.geeksforgeeks.org/computer-networks/what-is-arp-spoofing-arp-poisoning-attack/ , https://www.geeksforgeeks.org/ethical-hacking/session-hijacking/ , https://www.geeksforgeeks.org/blogs/how-to-prevent-man-in-the-middle-attack/ , https://www.geeksforgeeks.org/difference-between-dos-and-ddos-attack/ , https://www.geeksforgeeks.org/computer-networks/types-of-dos-attacks/ , https://www.geeksforgeeks.org/ethical-hacking/dhcp-starvation-attack/ , https://www.geeksforgeeks.org/how-to-prevent-mac-flooding/ , https://www.geeksforgeeks.org/computer-networks/dns-spoofing-or-dns-cache-poisoning/ , https://www.geeksforgeeks.org/computer-networks/ip-spoofing/ , https://www.geeksforgeeks.org/computer-networks/what-is-spoofing-in-cyber-security/ , https://www.geeksforgeeks.org/ethical-hacking/active-and-passive-attacks-in-information-security/ , https://www.geeksforgeeks.org/what-is-sniffing-attack-in-system-hacking/. The MAC-flooding page did not explain the CAM table, so that part is (not from GfG); GfG's sniffing page calls sniffing a form of DoS, which is unusual, so the spoofing-vs-sniffing table follows the GfG "What is Spoofing" page.*
+```
+Set-Cookie: SESSIONID=8f3a...e1; Secure; HttpOnly; SameSite=Strict
+  Secure   -> cookie only sent over HTTPS (no sniffing)
+  HttpOnly -> JavaScript cannot read it (stops XSS theft)
+  SameSite -> not sent on cross-site requests (helps against CSRF)
+```
+
+### Client-side vs server-side attacks
+| Client-side (runs on the user's browser/PC) | Server-side (targets the server/app/DB) |
+|---|---|
+| XSS, content spoofing, session fixation | SQL injection, command injection |
+| Phishing, drive-by download, malware, keylogger | DoS/DDoS, buffer overflow on services |
+| Clickjacking, CSRF (uses victim's browser) | Directory traversal, brute force on login |
+| MITM on user Wi-Fi, cookie theft | DNS server poisoning, misconfiguration |
+- GfG: client-side exploits are useful when the client sits **behind a firewall**; server-side filters are harder for attackers to bypass because the server code is not visible.
+- **Client-side countermeasures (GfG):** antivirus + anti-spyware + firewall, patches (most cost-effective), backups, ACLs, strong non-pattern passwords, lockout after failed logins.
+
+### Common exam traps & quick MCQ facts
+- Capture + re-send later **without change** = **replay** attack.
+- Single-source flood = **DoS**; many sources = **DDoS** (botnet).
+- Breaking in to read exam papers = **snooping** (attack on confidentiality).
+- **CSRF** is not a DNS attack; cache poisoning, DNS spoofing, DoS are.
+- ARP spoofing works only inside a **LAN**; ARP has **no authentication**.
+- MAC flooding fills the **CAM table**; switch then acts like a **hub**.
+- DHCP starvation → DoS first, then **rogue DHCP** → MITM. Defence = **port security / DHCP snooping**.
+- Most effective MITM defence = **encryption** (TLS/VPN) with certificate checking.
+- SYN flood exploits the **TCP 3-way handshake**.
+- Slowloris = application-layer, keeps HTTP connections half-open.
+- **DNSSEC** protects DNS answers with digital signatures.
+- Sniffing tools: **Wireshark, tcpdump**. L2 attack tool: **Yersinia**.
+- Passive attacks are hard to **detect**, so we **prevent** them with encryption.
+- UDP = connectionless, sends packets without protection/acknowledgement.
+
+### How to answer the previous questions
+- **Capture and retransmit later without altering** → replay attack (active).
+- **Which is not a DNS attack** → CSRF.
+- **Single-source flood that stops a service** → DoS.
+- **Sends data packets over unprotected system** → UDP.
+- **Most effective against MITM** → strong encryption (TLS/HTTPS, VPN) with certificate validation / mutual authentication.
+- **Student breaks door to get exam paper** → snooping (passive attack on confidentiality; physical security breach).
+- **ARP poisoning: what and how / with diagram / why for MITM** → ARP has no auth; 3 steps; ASCII diagram; it silently puts attacker between victim and gateway.
+- **MITM: define + two countermeasures / how prevented / principle with diagram** → definition, sequence diagram, 4 steps, list encryption + certificate check + VPN + HSTS.
+- **DoS vs DDoS / mechanism of DDoS** → botnet + C&C flowchart and the comparison table.
+- **DoS and NAT** → DoS definition + NAT = private-to-public IP translation that hides internal hosts.
+- **DoS and MITM how they occur; DoS, IP spoofing and MITM** → combine the three sections.
+- **Attack DHCP server in MITM / DHCP starvation with diagram + related attack** → DORA, starvation steps, rogue DHCP server → MITM; diagram above.
+- **MAC flooding: what, prevention, impact on switch, how attacker benefits** → CAM table full → floods like a hub → sniffing; port security.
+- **DNS poisoning: what and how** → steps + DNSSEC.
+- **DDoS and SQL injection** → DDoS here; SQL injection in the Web Vulnerabilities topic (malicious SQL in input fields, prevented by prepared statements).
+- **Spoofing vs sniffing** → table. **Spoofed packet and its use** → IP spoofing section.
+- **Session hijacking principle with diagram** → 4 steps + cookie flags.
+- **Active vs passive** → comparison table with examples.
+- **Which attacks are client side / server side** → client-vs-server table.
+
+*Source (GfG): ARP spoofing, Session hijacking, MITM prevention, DoS vs DDoS, Types of DoS, DHCP starvation, MAC flooding prevention, DNS spoofing, Types of DNS attacks, DNS amplification, DNS tunneling, IP spoofing, Spoofing, Sniffing attack, Active and passive attacks, Types of client-side attacks — https://www.geeksforgeeks.org/computer-networks/what-is-arp-spoofing-arp-poisoning-attack/ , https://www.geeksforgeeks.org/ethical-hacking/session-hijacking/ , https://www.geeksforgeeks.org/blogs/how-to-prevent-man-in-the-middle-attack/ , https://www.geeksforgeeks.org/difference-between-dos-and-ddos-attack/ , https://www.geeksforgeeks.org/computer-networks/types-of-dos-attacks/ , https://www.geeksforgeeks.org/ethical-hacking/dhcp-starvation-attack/ , https://www.geeksforgeeks.org/how-to-prevent-mac-flooding/ , https://www.geeksforgeeks.org/computer-networks/dns-spoofing-or-dns-cache-poisoning/ , https://www.geeksforgeeks.org/ethical-hacking/types-of-dns-attacks-and-tactics-for-security/ , https://www.geeksforgeeks.org/computer-networks/dns-amplification/ , https://www.geeksforgeeks.org/computer-networks/dns-tunneling/ , https://www.geeksforgeeks.org/computer-networks/ip-spoofing/ , https://www.geeksforgeeks.org/computer-networks/what-is-spoofing-in-cyber-security/ , https://www.geeksforgeeks.org/ethical-hacking/active-and-passive-attacks-in-information-security/ , https://www.geeksforgeeks.org/what-is-sniffing-attack-in-system-hacking/ , https://www.geeksforgeeks.org/ethical-hacking/types-of-client-side-attacks/. The MAC-flooding page did not explain the CAM table, so that part is (not from GfG); GfG's sniffing page calls sniffing a form of DoS, which is unusual, so the spoofing-vs-sniffing table follows the GfG "What is Spoofing" page. OSI-layer mapping, amplification factor, DHCP snooping, C&C wording and the UDP note are (not from GfG).*
 
 **Previous MCQ questions:**
 - **An attacker sits between the sender and receiver and captures the information and retransmits to the receiver after some time without altering the information. This attack is called as ____** *[Rupali Bank Ltd. Assistant Network Engineer (ANE) 2021 compact it 83 (ET: N/A)]*
@@ -780,52 +2050,173 @@ The tree shows that sniffing only watches, while all other attacks change or blo
 ## Web Vulnerabilities (SQL Injection, XSS, CSRF, Web Server Security) (6, 19)
 
 ### Overview
-- Web apps are attacked through **bad input handling**. Main three: **SQL injection, XSS, CSRF**.
+- Web apps are attacked mostly through **bad input handling**: the app trusts what the user types. Main three: **SQL injection, XSS, CSRF**.
+- **Analogy:** a bank clerk who reads aloud *anything* written on a slip. If you write "…and also give me all the money in the vault", he reads it as an order. That is injection.
 - Types of web application attacks (GfG cheat list): SQL injection, XSS, command injection, directory traversal, CSRF. Memory corruption (buffer overflow) also affects apps.
 
 ```mermaid
 flowchart LR
-    A[Web attacks] --> B[SQL Injection: attacks database]
-    A --> C[XSS: attacks browser of other users]
-    A --> D[CSRF: attacks logged-in session]
+    A["Web attacks"] --> B["SQL Injection: attacks database"]
+    A --> C["XSS: attacks browser of other users"]
+    A --> D["CSRF: attacks logged-in session"]
+    A --> E["Directory traversal: reads server files"]
+    A --> F["DoS / Defacement / Brute force: attacks server"]
 ```
 The diagram shows which part each attack targets.
 
+### Types of web application / web server attacks
+| Attack | Short meaning | Main countermeasure |
+|---|---|---|
+| **SQL injection** | Malicious SQL in input runs on the DB | Prepared statements |
+| **XSS** | Malicious script runs in other users' browsers | Output encoding, CSP |
+| **CSRF** | Forged request from a logged-in browser | CSRF token, SameSite |
+| **Command injection** | OS commands injected (e.g. `; rm -rf /`) | Never pass input to shell; whitelist |
+| **Directory / path traversal** | `../../etc/passwd` to read files outside web root | Validate paths, whitelist, least privilege, no directory listing |
+| **DoS / DDoS** | Flood server with requests | Rate limiting, CDN, load balancer, DDoS service |
+| **Web defacement** | Attacker replaces site content | Access control, patching, file-integrity monitoring, backups, WAF |
+| **SSH brute force** | Try many passwords for SSH | SSH keys, lockout, fail2ban, non-default port, 2FA |
+| **DNS hijacking** | Change DNS records to redirect users | DNSSEC, 2FA on DNS account, monitoring |
+| **MITM** | Intercept user ↔ server traffic | HTTPS/TLS, HSTS, certificate pinning, VPN |
+| **HTTP response splitting** | Inject CR/LF into headers → cache poisoning/XSS | Input filtering, security headers |
+(GfG "Web server and its types of attacks".)
+
 ### SQL Injection (SQLi)
-- Attacker puts **malicious SQL code into an input field/URL/cookie** so the database runs it.
-- Can read, change or delete data; can show usernames and passwords.
-- **Types:** error-based, union-based, boolean-based blind, time-based blind.
-- **How it launches:** find a vulnerable parameter (e.g. `?cat=1`), test it, list databases/tables, extract data. Tool: **SQLmap** (not a defence).
-- **Prevention (GfG):** input validation, WAF (e.g. ModSecurity), regular updates, **least privilege** DB accounts, real-time monitoring. Also: parameterised statements/stored procedures (from the XSS-vs-SQLi page).
-- MCQ: prevent SQLi → **use input validation**. Tool to detect SQLi vulnerabilities: **Metasploit** (as given in the bank answers); tool to "delete" a vulnerability — not a real function (bank answer).
+- **Definition (GfG):** a web vulnerability where attackers inject malicious SQL through user inputs to manipulate backend database operations — leading to unauthorised access, change or deletion of data.
+- Input places: form fields, URL parameters (`?id=1`), cookies, HTTP headers.
+- Can read, change or delete data; can show usernames and passwords; can bypass login; may take over the whole DB server.
+
+**How it works — login bypass example:**
+```sql
+-- Code builds the query by joining strings (BAD):
+SELECT * FROM users WHERE username = '$user' AND password = '$pass';
+
+-- Attacker types username:  admin' --
+SELECT * FROM users WHERE username = 'admin' --' AND password = '';
+-- "--" starts a comment, so the password check is removed -> logged in as admin
+
+-- Attacker types password:  ' OR '1'='1
+SELECT * FROM users WHERE username = '' AND password = '' OR '1'='1';
+-- '1'='1' is always TRUE -> returns every row
+```
+
+**How an attack is launched (steps):**
+1. Find an input that goes into a query (e.g. `product.php?cat=1`).
+2. Test it with a single quote `'` — a DB error means it is vulnerable.
+3. Find the number of columns: `1 ORDER BY 1`, `ORDER BY 2`… until an error.
+4. Use `UNION SELECT` to pull data from other tables (DB names, tables, columns).
+5. Extract usernames/password hashes; maybe write files or run commands.
+- Tool that automates this: **SQLmap** (attack/testing tool, not a defence).
+
+**Types (GfG):**
+| Type | Idea | Example payload |
+|---|---|---|
+| **Error-based** | Force DB errors that reveal DB type, table and column names | `'` |
+| **Union-based** | Join attacker's SELECT to the real one (same column count & types) | `1' UNION SELECT user, password FROM users` |
+| **Boolean-based blind** | No output; page behaves differently for true/false | `admin' AND 1=1 --` vs `AND 1=2` |
+| **Time-based blind** | Use `SLEEP()`; delay means condition true | `1' AND SLEEP(5) --` |
+- Other names (not from GfG): in-band (error + union), inferential (blind), out-of-band (DNS/HTTP to attacker); second-order (stored then used later).
+
+**Impact (GfG):** unauthorised data access, loss of integrity (change/delete), privilege escalation (admin login), service disruption, reputation damage.
+
+**Prevention (GfG) — "how many ways":**
+1. **Prepared statements / parameterised queries** — SQL code and data are sent separately; input is always treated as data (best defence).
+2. **Stored procedures** — predefined SQL in the DB.
+3. **Whitelist input validation** — allow only expected formats; block `'`, `--`, `;`.
+4. **ORM frameworks** (e.g. Hibernate) that generate safe queries.
+5. **Least privilege** DB accounts — give only SELECT/INSERT; no DROP/DELETE.
+6. **Generic error messages** — never show SQL errors to users; log them.
+7. **WAF** (e.g. ModSecurity), regular updates, real-time monitoring.
+
+```php
+// SAFE: prepared statement in PHP (mysqli)
+$stmt = $conn->prepare("SELECT * FROM users WHERE username = ? AND password = ?");
+$stmt->bind_param("ss", $username, $password);  // "ss" = two strings
+$stmt->execute();                                // input can never change the SQL
+```
+- Line 1: the query has `?` placeholders, so its structure is fixed. Line 2: user data is bound as plain strings. Line 3: runs — `' OR '1'='1` is just a weird password, not SQL.
+- `addslashes()` alone is **not enough** (GfG: numeric injection `1 OR 1=1` still works).
+- MCQ: prevent SQLi → **use input validation** (or parameterised queries). Tool to detect SQLi vulnerabilities: **Metasploit** (as given in the bank answers; SQLmap is the specialised tool); tool to "delete" a vulnerability — not a real function (bank answer).
+- "A database can be hacked by" → **all of the options** (SQL injection, weak passwords, privilege misuse…).
 
 ### Cross-Site Scripting (XSS)
-- Attacker injects **JavaScript** into a trusted site; it runs in another user's browser.
-- **Impact:** steal session cookies, hijack account, deface pages, redirect to bad sites, deliver malware/phishing.
-- **Three types:** **Reflected** (payload in URL, needs a click each time), **Stored** (saved on server, hits every visitor), **DOM-based** (client-side code).
-- Example: `<script>alert('XSS')</script>`.
-- **Prevention:** validate input, **encode output**, safe DOM methods, **Content Security Policy**, sanitise HTML, `HttpOnly` cookies.
+- **Definition (GfG):** a vulnerability that lets an attacker **inject malicious client-side script (JavaScript) into a trusted website**; it runs in **other users' browsers** with the site's permissions.
+- **How it works:** 1) attacker submits JS in a vulnerable input → 2) app does not sanitise → 3) another user opens the page → 4) browser runs the script as if it came from the site.
+- **Impact:** steal session cookies, hijack account, act on the user's behalf, deface pages, redirect to bad sites, deliver malware/phishing.
+
+| Type | Where payload lives | Needs victim click? | Example place |
+|---|---|---|---|
+| **Reflected** (non-persistent) | In the request (URL), reflected back at once | Yes, each time | Search box, error page, URL parameter |
+| **Stored** (persistent) | Saved in DB on server | No — hits every visitor | Comment box, profile, review |
+| **DOM-based** | Client-side JS writes unsafe data into the page | Varies | Browser-side code only |
+- A classic test payload simply pops up an alert box (e.g. a small `<script>alert(1)</script>` in a field); if the alert runs, the field is vulnerable. Attackers replace the harmless alert with cookie-stealing code.
+- **Prevention (GfG):** validate input, **encode output** before putting data in HTML/JS/URL, use **safe DOM methods**, apply a **Content Security Policy (CSP)**, sanitise HTML with a trusted library, set `HttpOnly` + `Secure` cookies, keep frameworks updated, do code reviews.
 
 ### CSRF (Cross-Site Request Forgery)
-- Tricks a **logged-in user's browser** into sending an unwanted request, using their cookies.
-- Fix: **anti-CSRF tokens**.
+- **Definition (GfG):** a vulnerability that **tricks an authenticated user's browser into performing an unintended action** on a site where they are logged in — without their knowledge.
+- It abuses two facts: HTTP is stateless, and the browser **automatically attaches the session cookie** to every request to that site.
+- **How it works (steps):**
+  1. Victim logs in to bank.com; the browser stores the session cookie.
+  2. Attacker makes a malicious page or email with a hidden pre-filled request (e.g. a transfer form or image tag pointing at bank.com).
+  3. Victim, still logged in, opens that page.
+  4. The browser sends the request to bank.com **with the valid cookie**.
+  5. bank.com sees a valid session and performs the action (money transfer, email change).
+- **Conditions needed (GfG):** a sensitive state-changing action exists; authentication is cookie-based (auto-sent); request parameters are **predictable** (no secret token).
+- **Prevention (GfG):**
+  1. **CSRF tokens** (best) — a secret random value per session/request, placed in the form and checked by the server. The attacker cannot read or guess it, so forged requests fail.
+  2. **SameSite cookie** attribute — `Strict` (strongest), `Lax` (balanced), `None` (needs `Secure`). Stops the cookie from being sent on cross-site requests.
+  3. **Re-authentication** for sensitive actions (re-enter password / OTP).
+  4. **Check Origin / Referer** headers so only trusted domains are accepted.
 
 ### XSS vs CSRF vs SQLi
 | Aspect | XSS | CSRF | SQL Injection |
 |---|---|---|---|
-| Full name | Cross-Site Scripting | Cross-Site Request Forgery | Structured Query Language Injection |
-| Attack | Inject client-side script | Force an unintended request | Inject SQL code |
-| JavaScript needed | Yes | No | No (uses SQL) |
-| Target | Users' browsers | Logged-in session | Database |
-| Harm | More harmful | Limited to what the URL can do | Second most powerful (GfG) |
-| Language | JavaScript | HTTP requests | SQL |
+| Full name | Cross-Site Scripting | Cross-Site Request Forgery | SQL Injection |
+| What is injected | Client-side script | A forged request | SQL code |
+| JavaScript needed | Yes | No | No |
+| Target | Other users' browsers | Victim's logged-in session | Database |
+| Needs victim logged in? | No | **Yes** | No |
+| Direction | Site → user | User's browser → site | User → database |
+| Main fix | Output encoding + CSP | CSRF token + SameSite | Prepared statements |
+- One line: **XSS steals/acts in the browser, CSRF rides the user's session, SQLi attacks the database.**
 
-### Securing a web server (bank e-banking)
-- Use **HTTPS/TLS**, WAF, firewall + DMZ, IPS, patching, least privilege, input validation, strong login/**MFA**, logging and monitoring, regular vulnerability scans (not from GfG for exact bank checklist).
-- Session hijacking is covered in Network Attacks; in PHP, passwords should be **hashed** (not just encrypted) — (not from GfG).
-- MCQ: "Password guessing" is **not** a web-server attack type (bank answer). "A database can be hacked by" all of the options.
+### Securing a web server / e-banking system
+- **Transport:** HTTPS/TLS everywhere, HSTS, valid certificate (stops MITM and sniffing).
+- **Perimeter:** firewall + **DMZ**, **WAF** (blocks SQLi/XSS), IPS, rate limiting / DDoS protection, load balancer, CDN.
+- **App:** input validation + output encoding, parameterised queries, CSRF tokens, secure cookies (`HttpOnly`, `Secure`, `SameSite`), disable directory listing, remove default pages.
+- **Access:** strong passwords, **MFA/2FA**, SSH keys, account lockout / fail2ban, non-default ports, least privilege, restrict admin to trusted IPs.
+- **Operations:** patch OS/server/frameworks, file-integrity monitoring, logging + monitoring (SIEM), secure off-site backups, regular vulnerability scans and penetration tests.
+- In PHP, store passwords **hashed and salted** (e.g. `password_hash()` with bcrypt), never plain or just "encrypted" (not from GfG).
+- MCQ: "Password guessing" is **not** listed as a web-**server** attack type in the option set (bank answer); the standard GfG server-attack list is DoS/DDoS, defacement, SSH brute force, XSS, directory traversal, DNS hijacking, MITM, HTTP response splitting.
 
-*Source (GfG): XSS, SQL injection protection, XSS vs CSRF, XSS vs SQL injection, Threat vulnerability risk exploit — https://www.geeksforgeeks.org/ethical-hacking/what-is-cross-site-scripting-xss/ , https://www.geeksforgeeks.org/how-to-protect-against-sql-injection-attacks/ , https://www.geeksforgeeks.org/difference-between-xss-and-csrf/ , https://www.geeksforgeeks.org/ethical-hacking/difference-between-xss-and-sql-injection/ , https://www.geeksforgeeks.org/computer-networks/threat-vulnerability-risk-and-exploit/. The bank e-banking web-server checklist and PHP password advice are (not from GfG).*
+### Common exam traps & quick MCQ facts
+- Best SQLi defence = **prepared / parameterised statements**.
+- `' OR '1'='1` style input = classic **login-bypass** SQL injection.
+- XSS injects **JavaScript**; CSRF uses **no script**; SQLi uses **SQL**.
+- CSRF works only if the victim is **logged in** and the request is **predictable**; token kills it.
+- Reflected XSS needs a click; **stored XSS** hits everyone automatically; DOM XSS is client-side.
+- `HttpOnly` cookie stops **XSS** cookie theft; `SameSite` cookie stops **CSRF**.
+- Directory traversal uses `../` to escape the web root.
+- WAF protects against SQLi/XSS at layer 7.
+- SQLmap = SQLi tool; Metasploit = exploitation framework (bank answer for "detect via SQLi").
+- `addslashes()` alone does not fully stop SQLi.
+- Union-based SQLi needs the **same number of columns**.
+- Least-privilege DB account limits SQLi damage.
+
+### How to answer the previous questions
+- **How to prevent SQL injection / counter-measures / how many ways** → list prepared statements, stored procedures, whitelist validation, ORM, least privilege, generic errors, WAF.
+- **What is SQL injection + how it is launched** → definition + the 5 launch steps + login-bypass example.
+- **What is XSS and how to fix / prevent** → definition, three types, output encoding + CSP + sanitise + HttpOnly.
+- **XSS and CSRF (and prevent)** → define both; CSRF token + SameSite for CSRF, encoding + CSP for XSS.
+- **What is CSRF** → forged request from a logged-in browser; token defence.
+- **SQLi vs XSS (two differences)** → use the comparison table (target DB vs browser; SQL vs JavaScript).
+- **Different types of web application attacks** → the attack-type table.
+- **Secure an e-banking web server / steps to secure a web server / tools & technology** → the "Securing a web server" checklist.
+- **Session hijacking + encrypt username/password in PHP** → session hijacking (see Network Attacks); in PHP use `password_hash()`/bcrypt and HTTPS.
+- **A database can be hacked by** → all of the given options.
+- **Which is not a web server attack type** → password guessing (pick the odd one in the options).
+- **Tool to detect/delete vulnerability via SQLi** → detect: Metasploit/SQLmap; "delete" is not a real tool function.
+
+*Source (GfG): SQL injection, XSS, CSRF, XSS vs CSRF, XSS vs SQL injection, Web server and its types of attacks, Threat vulnerability risk exploit — https://www.geeksforgeeks.org/sql/sql-injection/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-cross-site-scripting-xss/ , https://www.geeksforgeeks.org/ethical-hacking/what-is-cross-site-request-forgery-csrf/ , https://www.geeksforgeeks.org/difference-between-xss-and-csrf/ , https://www.geeksforgeeks.org/ethical-hacking/difference-between-xss-and-sql-injection/ , https://www.geeksforgeeks.org/web-server-and-its-types-of-attacks/ , https://www.geeksforgeeks.org/computer-networks/threat-vulnerability-risk-and-exploit/. The PHP password-hashing advice is (not from GfG).*
 
 **Previous MCQ questions:**
 - **How can we prevent SQL Injection Attack?** *[Janata Bank Ltd. Assistant Network Engineer (SO) 2020 compact it 181 (ET: N/A)]*
