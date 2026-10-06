@@ -7,3 +7,12 @@ done 5 Industrial & Production Engineering
 done 6 Engineering Drawing
 done 7 Fluid Mechanics
 done 8 Fluid Statics, Bernoulli's Theorem & Flow Measurement
+done 9 IC Engines & Automobile Fundamentals (Otto & Diesel Cycles) | NOTE: efficiency formulas/compression ratios not on GfG page; marked not from GfG
+done 10 Power Plant Engineering (Rankine & Brayton Cycles) | NOTE: only GfG thermodynamic-cycles page; extras marked not from GfG
+done 11 Machine Design (Gears, Bearings, Springs & Fasteners) | NOTE: no GfG pages (404/unrelated); web sources, marked not from GfG
+done 12 CNC Machines & Computer-Aided Manufacturing (CAM)
+done 13 Robotics & Mechatronics | NOTE: no GfG mechatronics page; Industrial Robots and Mobile Robots pages used
+done 14 Renewable Energy Systems (Solar & Wind)
+done 15 Welding & Joining Processes | NOTE: no GfG page for gas/resistance welding; marked not from GfG
+done 16 Quality Control & Total Quality Management (TQM) | NOTE: no GfG page for SPC/Six Sigma/PDCA; marked not from GfG
+done 17 HVAC (Heating, Ventilation & Air Conditioning) Systems | NOTE: no GfG page for psychrometrics/COP; marked not from GfG

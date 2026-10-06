@@ -1035,77 +1035,276 @@ flowchart LR
 
 ## IC Engines & Automobile Fundamentals (Otto & Diesel Cycles) (0, 0)
 
-**Why it may come in exams:** the Thermodynamics topic already covers IC engine combustion location briefly — the actual thermodynamic cycles (Otto for petrol, Diesel for diesel engines) are the natural next-level exam topic.
+**Why it may come in exams:** the Thermodynamics topic already covers IC engine combustion location briefly — the actual thermodynamic cycles (Otto for petrol, Diesel for diesel engines) are the natural next-level exam topic. Questions are usually "which cycle is used in ...", "which engine has higher compression ratio", "what are the four processes", "which has a spark plug", or a small numeric on efficiency.
 
-### Otto cycle (petrol/spark-ignition engines)
-1. Isentropic compression of air-fuel mixture (no heat exchange).
-2. Constant-volume heat addition — spark plug ignites the mixture.
-3. Isentropic expansion — hot gas pushes the piston, producing work.
-4. Constant-volume heat rejection — exhaust released.
+### 1. Basic ideas first
+- A **thermodynamic cycle** is a series of processes in which a system returns to its initial state after changes in temperature, pressure and volume. (GfG)
+- A **heat engine** takes heat from a hot source, converts part of it into work, and rejects the rest to a cold sink. Work = Q_in - Q_out. Efficiency = Work / Q_in.
+- An **internal combustion (IC) engine** burns fuel *inside* the cylinder. Two main families:
+  - **Spark-Ignition (SI) engine** — petrol/gasoline, works on the **Otto cycle**.
+  - **Compression-Ignition (CI) engine** — diesel, works on the **Diesel cycle**.
+- Real-life analogy: a bicycle pump gets warm when you compress air quickly. A diesel engine uses exactly this heating to light the fuel, with no spark.
 
-```mermaid
-flowchart LR
-    A[Compression] --> B[Spark Ignition: constant volume]
-    B --> C[Power Expansion Stroke]
-    C --> D[Exhaust: constant volume]
-```
+**Key terms**
+| Term | Meaning |
+|---|---|
+| TDC / BDC | Top / Bottom Dead Centre — highest / lowest piston positions |
+| Stroke | Piston travel from TDC to BDC (or back) |
+| Compression ratio (r) | Volume at start of compression / volume at end of compression |
+| Cut-off ratio (r_c) | Diesel only: volume after heat addition / volume before = V3 / V2 |
+| Isentropic | Reversible adiabatic (no heat exchange, no friction) |
+| gamma | Ratio of specific heats Cp / Cv (about 1.4 for air) |
 
-### Diesel cycle (diesel/compression-ignition engines)
-1. Intake stroke — air only drawn in.
-2. Compression stroke — air alone compressed to a very high ratio, heating it enough to self-ignite fuel later (**no spark plug needed**).
-3. Combustion/power stroke — fuel injected, ignites from the heat, pushes the piston.
-4. Exhaust stroke — burnt gases removed.
-
-### Otto vs Diesel — quick comparison
-| Aspect | Otto (petrol) | Diesel |
-|---|---|---|
-| Ignition | Spark plug | Compression heat (self-ignition) |
-| Compression ratio | Lower | Higher |
-| Efficiency | Lower | Higher (generally) |
-| Common use | Cars, motorcycles | Trucks, buses, heavy vehicles |
-
-### How to prepare
-- Memorise the **4-step sequence** for each cycle and the one key difference (spark vs. compression ignition) — most MCQs test exactly this distinction.
-
-*Source (GfG): What are Thermodynamic Cycles? Carnot, Rankine, Otto, and Diesel — https://www.geeksforgeeks.org/thermodynamic-cycles/*
-
-## Power Plant Engineering (Rankine & Brayton Cycles) (0, 0)
-
-**Why it may come in exams:** thermodynamic cycles for engines (Otto/Diesel) naturally pair with the cycles behind large-scale power generation (steam and gas turbines) — a common companion exam topic.
-
-### Rankine cycle (steam power plants)
-1. Isentropic compression — pump raises water to high pressure.
-2. Heat addition — boiler turns high-pressure water into steam.
-3. Isentropic expansion — steam expands through the turbine, producing work.
-4. Condensation — steam cools back into water in the condenser.
+### 2. Otto cycle (petrol / spark-ignition engines)
+Named after Nikolaus August Otto (1876). Four ideal processes:
+1. **1-2 Isentropic compression** of the air-fuel mixture (no heat exchange).
+2. **2-3 Constant-volume heat addition** — the spark plug ignites the mixture; combustion is so fast the piston has no time to move.
+3. **3-4 Isentropic expansion** — hot gas pushes the piston down; this is where work is produced.
+4. **4-1 Constant-volume heat rejection** — exhaust gas is released.
 
 ```mermaid
 flowchart LR
-    A[Pump: raise pressure] --> B[Boiler: heat to steam]
-    B --> C[Turbine: expand, produce work]
-    C --> D[Condenser: cool to water]
+    A["1-2 Isentropic Compression"] --> B["2-3 Spark Ignition: constant volume heat in"]
+    B --> C["3-4 Isentropic Expansion: power"]
+    C --> D["4-1 Constant volume heat out: exhaust"]
     D --> A
 ```
 
-### Brayton cycle (gas turbines & jet engines)
-1. Isentropic compression of air.
-2. Constant-pressure heat addition — fuel burns.
-3. Isentropic expansion through the turbine — produces work.
-4. Constant-pressure heat rejection.
+**Efficiency (standard air-cycle result, not from GfG):**
 
-### Real-world efficiency
-- Real Rankine-cycle steam power plants typically achieve **30–40%** efficiency; supercritical, reheat, and regenerative variants push this higher.
+**eta_Otto = 1 - 1 / r^(gamma - 1)**
 
-### How to prepare
-- Rankine = **steam** power plants (water is the working fluid, changes phase). Brayton = **gas turbine/jet** engines (air/gas stays gaseous throughout) — this single distinction answers most basic questions.
+- r = compression ratio, gamma = 1.4 for air.
+- Efficiency depends **only on the compression ratio** (and gamma). A higher r gives a higher efficiency (GfG says the same in words).
+- Why can't r be raised forever in a petrol engine? The fuel-air mixture would self-ignite too early (**knocking / detonation**). Typical petrol r is about 6-12 (not from GfG).
 
-*Source (GfG): What are Thermodynamic Cycles? Carnot, Rankine, Otto, and Diesel — https://www.geeksforgeeks.org/thermodynamic-cycles/*
+### 3. Diesel cycle (compression-ignition engines)
+Used in trucks, buses and other heavy vehicles. A four-stroke diesel engine goes through:
+1. **Intake stroke** — only **air** is drawn into the cylinder (no fuel yet).
+2. **Compression stroke** — air is compressed to a very high ratio; its temperature and pressure rise high enough to ignite diesel fuel (**no spark plug**).
+3. **Combustion (power) stroke** — fuel is injected, burns on contact with the hot air, and pushes the piston down.
+4. **Exhaust stroke** — burnt gases are pushed out.
+
+In the *ideal* Diesel cycle the heat addition is at **constant pressure** (Otto: constant volume), and heat rejection is at constant volume (not from GfG).
+
+```mermaid
+flowchart LR
+    A["1-2 Isentropic Compression of air only"] --> B["2-3 Fuel injected: constant pressure heat in"]
+    B --> C["3-4 Isentropic Expansion: power"]
+    C --> D["4-1 Constant volume heat out: exhaust"]
+    D --> A
+```
+
+**Efficiency (not from GfG):**
+
+**eta_Diesel = 1 - (1 / r^(gamma - 1)) x [ (r_c^gamma - 1) / (gamma (r_c - 1)) ]**
+
+- r_c = cut-off ratio (V3 / V2). The bracket is always greater than 1, so at the **same compression ratio, Otto is more efficient than Diesel**.
+- But Diesel engines run at a **much higher compression ratio (about 14-22)**, so in practice they are **more efficient overall** — GfG: "more efficient than the Otto cycle due to its higher compression ratio and self-ignition process (no spark plug)".
+- As r_c tends to 1, Diesel efficiency tends to the Otto formula.
+
+### 4. Otto vs Diesel — quick comparison
+| Aspect | Otto (petrol / SI) | Diesel (CI) |
+|---|---|---|
+| Ignition | Spark plug | Self-ignition by compression heat |
+| Content during compression | Air + fuel mixture | Air only |
+| Heat addition | Constant volume | Constant pressure |
+| Heat rejection | Constant volume | Constant volume |
+| Compression ratio | Lower (about 6-12) | Higher (about 14-22) |
+| Efficiency (real engine) | Lower | Higher (generally) |
+| Fuel supply | Carburettor / injection into intake | Injector directly into cylinder |
+| Typical use | Cars, motorcycles | Trucks, buses, tractors, generators |
+| Weight / noise | Lighter, smoother | Heavier, noisier |
+| Risk at high r | Knocking | None — high r is needed |
+
+### 5. Worked examples
+**Example 1 — Otto efficiency.** r = 8, gamma = 1.4.
+- 8^0.4 = 2.297.
+- eta = 1 - 1/2.297 = 1 - 0.435 = **0.565 = 56.5%**.
+
+**Example 2 — Effect of raising r.** Same engine, r = 10.
+- 10^0.4 = 2.512; eta = 1 - 0.398 = **60.2%**. Going from r = 8 to 10 gives about +3.7 percentage points.
+
+**Example 3 — Diesel efficiency.** r = 18, r_c = 2, gamma = 1.4.
+- 18^0.4 = 3.18.
+- bracket = (2^1.4 - 1) / (1.4 x 1) = (2.639 - 1) / 1.4 = 1.171.
+- eta = 1 - (1/3.18) x 1.171 = 1 - 0.368 = **0.632 = 63.2%**.
+
+**Example 4 — From heat values (GfG style).** Engine absorbs 1500 J and produces 450 J work: eta = 450 / 1500 = **30%**. Heat rejected = 1500 - 450 = **1050 J**.
+
+**Example 5 — Carnot limit (GfG).** Hot 600 K, cold 300 K: eta = 1 - 300/600 = **50%**. No engine can beat this between the same two temperatures.
+
+### 6. Advantages and disadvantages (not from GfG)
+- **Petrol (Otto):** light, smooth, cheap to build, good for small vehicles; lower efficiency, knocking limit.
+- **Diesel:** high efficiency, good torque, no ignition system; heavier, noisier, more NOx and soot emissions.
+
+### Common exam traps & quick MCQ facts
+- Otto cycle = **petrol / spark-ignition** engine. Diesel cycle = **diesel / compression-ignition** engine.
+- Otto heat addition = **constant volume**; Diesel heat addition = **constant pressure**; both reject heat at **constant volume**.
+- Diesel engine has **no spark plug** — fuel self-ignites from hot compressed air.
+- In the intake stroke of a diesel engine only **air** enters.
+- Otto efficiency depends on **compression ratio** only; Diesel also depends on **cut-off ratio**.
+- At the same compression ratio Otto > Diesel; at real working ratios Diesel > Otto.
+- Higher compression ratio -> higher efficiency (both cycles).
+- Four strokes: **suction (intake), compression, power (expansion), exhaust**.
+- Four-stroke engine: one power stroke per **two crankshaft revolutions**; two-stroke: one per revolution.
+- Carnot cycle gives the **maximum possible** efficiency: 1 - Tc/Th (temperatures in Kelvin).
+- Diesel engines are used in **trucks and buses**; petrol in **cars and motorcycles**.
+- Knocking is a problem of **petrol** engines.
+- Efficiency is always less than 100%; Q_out can never be zero (second law).
+
+### How to answer the previous questions
+There are no previous questions listed for this topic yet, so prepare for these likely patterns:
+- **"Which cycle is used in petrol / diesel engine?"** — Otto / Diesel.
+- **"Name the four processes of the Otto cycle."** — isentropic compression, constant-volume heat addition, isentropic expansion, constant-volume heat rejection.
+- **"Why does a diesel engine not need a spark plug?"** — compressed air becomes hot enough to ignite the injected fuel.
+- **"Compare Otto and Diesel."** — reproduce the comparison table.
+- **"Which has the higher compression ratio / efficiency?"** — Diesel.
+- **Numeric:** use eta = 1 - 1/r^(gamma-1) with gamma = 1.4; or eta = W / Q_in and W = Q_in - Q_out.
+
+*Source (GfG): What are Thermodynamic Cycles? Carnot, Rankine, Otto, and Diesel — https://www.geeksforgeeks.org/thermodynamic-cycles/ . Efficiency formulas with gamma and cut-off ratio, typical compression ratios, knocking and 4-stroke/2-stroke notes are standard engineering facts (not from GfG; a GfG search returned no dedicated page).*
+
+## Power Plant Engineering (Rankine & Brayton Cycles) (0, 0)
+
+**Why it may come in exams:** thermodynamic cycles for engines (Otto/Diesel) naturally pair with the cycles behind large-scale power generation (steam and gas turbines) — a common companion exam topic. Typical questions: "which cycle is used in a steam power plant", "name the components", "which cycle for jet engines", "efficiency of a steam plant", "how to improve Rankine efficiency".
+
+### 1. Big picture
+- A **power plant** converts a fuel's energy (coal, gas, nuclear, solar heat) into electricity: fuel energy -> heat -> mechanical work (turbine) -> electrical energy (generator).
+- Two ideal cycles describe the heat-to-work part:
+  - **Rankine cycle** — steam power plants (working fluid is **water**, which changes phase: liquid <-> vapour).
+  - **Brayton cycle** — gas turbines and jet engines (working fluid is **air/gas**, always gaseous).
+- Analogy: Rankine is like a kettle that keeps being refilled — water boils to steam, the steam spins a wheel, then condenses back to water. Brayton is like a jet engine — air in, squeezed, heated, blown out through a turbine.
+
+### 2. Rankine cycle (steam power plants)
+Explains how steam turbines convert heat energy into mechanical work. Four steps (GfG):
+1. **1-2 Isentropic compression** — the **pump** raises water to high pressure (no heat exchange).
+2. **2-3 Heat addition** — in the **boiler**, high-pressure water is heated and turned into steam (a superheater can raise its temperature further).
+3. **3-4 Isentropic expansion** — steam expands in the **turbine**, producing mechanical work (the generator turns this into electricity).
+4. **4-1 Condensation** — the **condenser** cools steam back into water, which returns to the pump.
+
+```mermaid
+flowchart LR
+    A["Pump: raise pressure"] --> B["Boiler: heat to steam"]
+    B --> C["Turbine: expand, produce work"]
+    C --> D["Condenser: cool to water"]
+    D --> A
+```
+
+**Main components**
+| Component | Job | Process |
+|---|---|---|
+| Feed pump | raises liquid water pressure (needs very little work) | isentropic compression |
+| Boiler (and superheater) | adds heat from fuel | constant-pressure heat addition |
+| Turbine | steam expands, shaft work is produced | isentropic expansion |
+| Condenser | rejects heat to cooling water/air, makes liquid | constant-pressure heat rejection |
+
+- Used in **all steam power plants** — coal, gas-fired steam, nuclear, and also solar thermal and geothermal plants (GfG).
+- **Efficiency:** W_net = W_turbine - W_pump; eta = W_net / Q_in (heat added in boiler) (not from GfG). Pump work is tiny because liquid is nearly incompressible, so most turbine work is net work.
+- **Real efficiency:** "In real systems, losses like friction and heat transfer reduce efficiency to about 30-40%." (GfG)
+- A modern coal-fired station with turbine inlet about 565 degrees C and condenser about 30 degrees C reaches around 42% (not from GfG).
+
+**How to raise Rankine efficiency (GfG lists the three variants)**
+| Method | Idea |
+|---|---|
+| Supercritical cycle | operate above the critical pressure/temperature of water, so heat is added at a higher average temperature |
+| Reheat cycle | steam is sent back to the boiler for re-heating between turbine stages (also keeps steam dry) |
+| Regenerative cycle | steam is bled from the turbine to pre-heat the feed water, reducing heat rejection |
+| Also (not from GfG) | higher boiler pressure/temperature, lower condenser pressure |
+
+### 3. Brayton cycle (gas turbines and jet engines)
+Four processes (GfG):
+1. **1-2 Isentropic compression** — the **compressor** raises air pressure and temperature.
+2. **2-3 Constant-pressure heat addition** — fuel burns in the **combustion chamber**; temperature rises further.
+3. **3-4 Isentropic expansion** — hot gas expands through the **turbine**, producing work (part of it drives the compressor).
+4. **4-1 Constant-pressure heat rejection** — heat is released through a heat exchanger (or the exhaust leaves to the atmosphere in an open cycle).
+
+```mermaid
+flowchart LR
+    A["Compressor: air pressure up"] --> B["Combustor: fuel burns at constant pressure"]
+    B --> C["Turbine: expand, produce work"]
+    C --> D["Exhaust / heat rejection"]
+    D --> A
+```
+
+- **Applications (GfG):** jet engines, gas turbines, turbochargers, air compressors and spacecraft power systems.
+- **Limitation (GfG):** efficiency is limited by the **maximum temperature the turbine materials can tolerate**, and real compressors/turbines have friction losses.
+- **Ideal efficiency (not from GfG):** eta_Brayton = 1 - 1 / r_p^((gamma-1)/gamma), where r_p = pressure ratio P2/P1. Higher pressure ratio -> higher efficiency.
+- Back work ratio (compressor work / turbine work) is **large** in a gas turbine (often 40-60%), but tiny in a steam plant (not from GfG).
+- **Combined cycle:** the hot gas-turbine exhaust makes steam for a Rankine cycle -> higher overall efficiency (not from GfG).
+
+### 4. Rankine vs Brayton
+| Aspect | Rankine | Brayton |
+|---|---|---|
+| Used in | Steam power plants | Gas turbines, jet engines |
+| Working fluid | Water / steam (phase change) | Air / gas (no phase change) |
+| Compression device | Pump (liquid) | Compressor (gas) |
+| Heat addition | Boiler (constant pressure) | Combustor (constant pressure) |
+| Expansion device | Steam turbine | Gas turbine |
+| Heat rejection | Condenser | Exhaust / heat exchanger |
+| Compression work | Very small | Large |
+| Real efficiency | about 30-40% | about 30-40% simple cycle (not from GfG) |
+
+### 5. Carnot cycle — the benchmark (GfG)
+- Four reversible processes: isothermal expansion, adiabatic expansion, isothermal compression, adiabatic compression.
+- **eta = 1 - Tc / Th** (Kelvin). It is the **maximum** efficiency any engine can reach between two temperatures.
+
+### 6. Worked examples
+**Example 1 — Carnot limit.** Th = 600 K, Tc = 300 K: eta = 1 - 0.5 = **50%** (GfG). Real Rankine plants (30-40%) stay below it.
+
+**Example 2 — Work and heat rejected.** Plant absorbs 1200 J and rejects 700 J: W = 1200 - 700 = **500 J**; eta = 500/1200 = **41.7%**.
+
+**Example 3 — Heat rejected from efficiency.** eta = 40%, Q_in = 2000 J. W = 0.4 x 2000 = 800 J; Q_out = 2000 - 800 = **1200 J** (GfG).
+
+**Example 4 — Brayton efficiency.** Pressure ratio 10, gamma = 1.4: exponent 0.4/1.4 = 0.2857; 10^0.2857 = 1.93; eta = 1 - 1/1.93 = **48.2%** (ideal; real engines are lower).
+
+**Example 5 — Rankine net work.** Turbine gives 800 kJ/kg, pump takes 8 kJ/kg, boiler adds 2400 kJ/kg: W_net = 792; eta = 792/2400 = **33%**.
+
+### Common exam traps & quick MCQ facts
+- **Rankine = steam power plant; Brayton = gas turbine / jet engine.**
+- Rankine order: **pump -> boiler -> turbine -> condenser**.
+- Brayton order: **compressor -> combustion chamber -> turbine -> exhaust**.
+- Rankine heat addition and rejection happen at **constant pressure**; Brayton too (both **isobaric**).
+- Compression and expansion in the ideal cycles are **isentropic**.
+- Real Rankine efficiency is about **30-40%**.
+- Improvements: **supercritical, reheat, regenerative**.
+- Rankine working fluid changes phase; Brayton fluid does **not**.
+- Brayton efficiency is limited by **turbine material temperature**.
+- Carnot efficiency uses **Kelvin**; it is the upper limit.
+- Condenser lowers exhaust pressure -> more turbine work.
+- Brayton uses: jet engines, turbochargers, gas turbines, spacecraft power.
+- Otto/Diesel (reciprocating engines) vs Rankine/Brayton (turbine plants) — don't mix.
+- Pump work in Rankine is very small compared with turbine work.
+
+### How to answer the previous questions
+There are no previous questions listed yet. Likely patterns:
+- **"Which cycle is used in steam power plant / jet engine?"** — Rankine / Brayton.
+- **"Draw / describe the Rankine cycle."** — give the 4 steps with components (pump, boiler, turbine, condenser) and the flow diagram above.
+- **"How can Rankine efficiency be improved?"** — supercritical, reheat, regenerative (plus higher boiler T/P, lower condenser pressure).
+- **"Limitation of Brayton cycle?"** — material temperature limit and friction losses.
+- **"Compare Rankine and Brayton."** — use the comparison table.
+- **Numeric:** eta = W/Q_in, W = Q_in - Q_out; Carnot eta = 1 - Tc/Th in Kelvin.
+
+*Source (GfG): What are Thermodynamic Cycles? Carnot, Rankine, Otto, and Diesel — https://www.geeksforgeeks.org/thermodynamic-cycles/ . Brayton pressure-ratio formula, back work ratio, combined cycle, plant efficiency figures (about 42% coal) and component details are standard facts (not from GfG).*
 
 ## Machine Design (Gears, Bearings, Springs & Fasteners) (0, 0)
 
-**Why it may come in exams:** Engineering Mechanics & SOM already tests shaft design and section modulus — machine design (the components built onto those shafts) is a natural, currently-light next topic.
+**Why it may come in exams:** Engineering Mechanics & SOM already tests shaft design and section modulus — machine design (the components built onto those shafts) is a natural, currently-light next topic. Typical questions: "which element transmits motion between shafts", "which gear for right-angle drive / large speed reduction", "difference between bolt and screw", "type of bearing", "spring rate", "gear ratio calculation".
 
-### Core machine elements
+**Note on sources:** GfG has no dedicated article for these machine elements (searches returned unrelated pages and two guessed URLs gave 404). Content below comes from top web results (Fictiv fasteners guide, igus/Machine Design/KHK gear articles, Roy Mech / spring-design pages) and standard textbook facts — all **(not from GfG)**.
+
+### 1. What is machine design?
+- **Machine design** = choosing the shape, size and material of machine parts so they carry loads safely, last long, and cost little.
+- A machine is built from **machine elements**: shafts, gears, bearings, springs, fasteners, couplings, clutches, brakes, belts, chains.
+- Basic design check: **working stress <= allowable stress = (yield or ultimate strength) / factor of safety (FOS)**. FOS = strength / working stress; FOS is always greater than 1.
+
+```mermaid
+flowchart LR
+    A["Machine Design Elements"] --> B["Gears: transmit motion"]
+    A --> C["Bearings: support and reduce friction"]
+    A --> D["Springs: store or release energy"]
+    A --> E["Fasteners: join parts"]
+```
+
 | Element | Purpose |
 |---|---|
 | Gear | transmits rotational motion/torque between shafts, can change speed or direction |
@@ -1113,196 +1312,905 @@ flowchart LR
 | Spring | stores and releases mechanical energy, absorbs shock (torsional, compression, tension types) |
 | Fastener | joins parts together (bolts, nuts, screws, rivets) |
 
-```mermaid
-flowchart LR
-    A[Machine Design Elements] --> B[Gears: transmit motion]
-    A --> C[Bearings: support & reduce friction]
-    A --> D[Springs: store/release energy]
-    A --> E[Fasteners: join parts]
-```
+### 2. Gears
+A **gear** is a toothed wheel that meshes with another to transmit motion and torque without slipping.
 
-### Bearing basics
-- A **ball bearing** has a stationary inner/outer ring arrangement (one ring fixed, one rotates) with balls reducing sliding friction to rolling friction — used in motors, fans, and wheels.
-- Bearing quality and lubrication directly affect how much friction (and heat/wear) a rotating machine part experiences.
+**Key terms**
+| Term | Meaning |
+|---|---|
+| Pinion | the smaller gear of a pair |
+| Pitch circle | imaginary circle where gears effectively roll on each other; diameter D |
+| Module (m) | m = D / T (pitch diameter in mm divided by number of teeth T); two gears must have the **same module** to mesh |
+| Circular pitch | distance between corresponding points of adjacent teeth = pi x m |
+| Pressure angle | angle of tooth force line; standard 20 degrees (14.5 degrees older) |
+| Gear ratio (speed ratio) | N_driver / N_driven = T_driven / T_driver |
 
-### How to prepare
-- Learn each element by its **one core job** (gear = transmit motion, bearing = reduce friction & support load, spring = store energy, fastener = join) — most basic MCQs test exactly this functional identification.
+**Types of gears**
+| Gear | Shaft arrangement | Features | Typical ratio |
+|---|---|---|---|
+| **Spur** | parallel | straight teeth, simplest, cheap, noisy at speed, no axial thrust | 1:1 to 6:1 |
+| **Helical** | parallel (or crossed) | angled teeth engage gradually, smooth, quiet, strong; produces **axial thrust** | 3:2 to 10:1 |
+| **Double helical (herringbone)** | parallel | two opposite helices cancel axial thrust | high |
+| **Bevel** | intersecting (usually 90 degrees) | conical shape, changes direction | 3:2 to 5:1 |
+| **Worm and worm wheel** | non-intersecting, perpendicular | large speed reduction, **self-locking**, low efficiency, heat | 5:1 to 300:1 |
+| **Rack and pinion** | rotary <-> linear | converts rotation to straight-line motion (steering, lathe carriage) | - |
+| **Planetary (epicyclic)** | co-axial | compact, high ratio, used in automatic transmissions | - |
 
-*Source: own knowledge (standard machine-design reference; no single dedicated GfG article covers all four elements together — compiled from GfG's related mechanical-systems search results)*
+**Gear ratio rules**
+- **Speed ratio = N1 / N2 = T2 / T1** (N = rpm, T = teeth). Bigger driven gear -> slower, **more torque**.
+- Gear ratio > 1 (driver faster) = speed **increase**; < 1 = speed **reduction**. Torque changes inversely: T_out = T_in x (T_driven / T_driver) (ideal, no loss).
+- **Compound train:** overall ratio = product of stage ratios.
+- Idler gear changes only the **direction**, not the ratio.
+
+### 3. Bearings
+A **bearing** supports a rotating (or sliding) part, keeps its position, and **reduces friction and wear**.
+
+**Classification**
+| Type | How it works | Examples / use |
+|---|---|---|
+| **Sliding (plain / journal / sleeve)** | shaft slides in a lubricated bush; oil film separates surfaces | engine crankshaft, large heavy shafts, quiet running |
+| **Rolling-element (anti-friction)** | balls or rollers roll between an inner and outer ring (race) -> rolling friction instead of sliding | motors, fans, wheels, gearboxes |
+
+**Rolling-element types**
+- **Ball bearing** — balls between races. The **deep-groove ball bearing** is the most common; handles radial and some axial load.
+- **Cylindrical roller bearing** — larger contact area, **high radial load**, poor axial load.
+- **Tapered roller bearing** — conical rollers, handles **combined radial + axial** load (car wheel hubs, heavy machinery).
+- **Needle roller bearing** — thin long rollers, compact, high radial load.
+- **Thrust bearing** — takes mainly **axial** load.
+- A ball bearing has one ring fixed and one rotating; the balls turn sliding friction into rolling friction.
+
+**Bearing basics**
+- Lubrication (oil/grease) reduces friction, heat and wear. Poor lubrication is the commonest bearing failure.
+- Bearing life: L10 life = (C / P)^3 million revolutions for ball bearings (C = dynamic load rating, P = equivalent load); exponent is 10/3 for roller bearings.
+- Ball bearings: lower friction, higher speed; roller bearings: higher load capacity.
+
+### 4. Springs
+A **spring** is an elastic element that deflects under load and returns to shape, so it **stores energy**, absorbs shock and vibration, and provides force.
+
+| Spring | Description | Use |
+|---|---|---|
+| **Helical compression** | coil, resists axial push | vehicle suspension, pens, valves |
+| **Helical extension (tension)** | coil with end hooks | trampolines, garage doors |
+| **Torsion** | coil loaded by a twisting moment | clothes pegs, door hinges |
+| **Leaf (laminated)** | stack of flat curved plates | truck and rail-wagon suspension |
+| **Belleville (disc)** | conical disc | very high load in small space |
+| **Spiral / flat** | flat strip wound as spiral | clocks, watches |
+
+**Key formulas (helical compression spring)**
+- **Stiffness (spring rate) k = G d^4 / (8 D^3 n)**, where G = shear modulus of wire, d = wire diameter, D = mean coil diameter, n = number of active coils.
+- **Deflection delta = F / k = 8 F D^3 n / (G d^4)**.
+- **Spring index C = D / d** (usually 4-12).
+- Energy stored = 1/2 F delta = 1/2 k delta^2.
+- Springs in **parallel**: k = k1 + k2 (stiffer). Springs in **series**: 1/k = 1/k1 + 1/k2 (softer).
+- Torsion spring (wire in bending) uses Young's modulus E, not G: k = E d^4 / (64 D n) per radian.
+
+### 5. Fasteners
+**Fasteners** join parts. They may be **permanent** (rivets, welds), **semi-permanent** (dowel pins, threaded inserts) or **removable/non-permanent** (bolts, nuts, screws).
+
+| Fastener | Notes | Removable? |
+|---|---|---|
+| **Bolt + nut** | passes through both parts, tightened by a nut; high tensile strength, needs access to both sides | Yes |
+| **Screw** | threads cut into one part (tapped hole); tightened by head | Yes |
+| **Stud** | threaded at both ends, one end fixed in a part | Yes |
+| **Rivet** | headed pin deformed to form a second head; light, fatigue-resistant, aircraft and boilers | **No (permanent)** |
+| **Washer** | spreads load, protects surface, locking washers resist vibration | - |
+| **Dowel pin / key / cotter** | alignment, shear resistance, transmit torque (key on shaft) | Semi |
+| **Snap fit / clip** | fast assembly in plastics, low strength | Limited |
+
+- **Threads:** metric (60 degrees, ISO) and Whitworth (55 degrees); square/ACME/buttress for **power transmission** (screw jack, lead screw).
+- **Preload:** a good target is 65-80% of the bolt's proof load; e.g. an M6 steel bolt needs about 7-8 N.m torque.
+- **Thread engagement:** about 1 x diameter in steel, 1.5 x in aluminium, 2 x in plastic.
+- **Spacing:** hole spacing >= 2 x diameter; edge distance >= 1.5 x diameter.
+- **Preventing loosening:** lock nuts (nylon-insert), lock washers, split pins, threadlocker adhesive.
+- **Rivet failure modes:** shearing of rivet, crushing of rivet or plate, tearing of plate between holes and at edge.
+- Mechanical fastening vs welding: fastening is reworkable and good for dissimilar materials; welding gives a stronger, leak-proof but permanent joint.
+
+### 6. Worked examples
+**Example 1 — Gear ratio and torque.** Pinion 20 teeth at 1200 rpm drives gear of 60 teeth.
+- Ratio = 60 / 20 = **3:1**. Output speed = 1200 / 3 = **400 rpm**.
+- If input torque is 10 N.m, output torque (ideal) = 10 x 3 = **30 N.m**.
+
+**Example 2 — Module and pitch diameter.** Gear has 40 teeth, module 3 mm: D = m x T = 3 x 40 = **120 mm**. Two meshing gears (T1 = 20, T2 = 40, m = 3): centre distance = m (T1 + T2) / 2 = 3 x 60 / 2 = **90 mm**.
+
+**Example 3 — Compound gear train.** Stage 1 ratio 4:1, stage 2 ratio 3:1 -> overall 12:1. Input 1800 rpm -> output **150 rpm**.
+
+**Example 4 — Spring rate.** d = 4 mm, D = 32 mm, n = 8, G = 80 GPa (steel).
+- k = G d^4 / (8 D^3 n) = (80 000 N/mm^2 x 256) / (8 x 32768 x 8) = 20 480 000 / 2 097 152 = **9.77 N/mm**.
+- A 100 N load compresses it 100 / 9.77 = **10.2 mm**.
+
+**Example 5 — Springs in series/parallel.** k1 = 10, k2 = 20 N/mm. Parallel: **30 N/mm**. Series: 1/k = 1/10 + 1/20 = 0.15 -> **6.67 N/mm**.
+
+**Example 6 — Factor of safety.** Yield strength 250 MPa, allowable working stress 100 MPa: FOS = 250 / 100 = **2.5**.
+
+### Common exam traps & quick MCQ facts
+- Gear = transmits motion/torque; bearing = supports shaft and **reduces friction**; spring = **stores energy**; fastener = joins.
+- **Worm gear** gives the highest speed reduction in one stage and can be **self-locking**.
+- **Bevel gear** — shafts meeting at an angle (usually 90 degrees).
+- **Spur gear** — parallel shafts, straight teeth; **helical** — smoother and quieter, but produces **axial thrust**.
+- **Herringbone** gear cancels axial thrust.
+- **Rack and pinion** converts rotary to linear motion.
+- Gears meshing must have the **same module** (and pressure angle).
+- Speed ratio = T_driven / T_driver; higher ratio -> lower output speed, higher torque.
+- Idler gear: direction only, not speed ratio.
+- **Ball bearing** = rolling friction; **sleeve bearing** = sliding with oil film.
+- **Tapered roller bearing** carries both radial and axial loads.
+- Spring in **parallel adds** stiffness; in **series** reduces it.
+- **Rivet** is a permanent fastener; **bolt/nut/screw** are removable.
+- **Square / ACME threads** transmit power; **V (metric) threads** are for fastening.
+- FOS is based on yield strength for ductile material and ultimate strength for brittle material.
+
+### How to answer the previous questions
+There are no previous questions listed for this topic yet; prepare for these patterns:
+- **"Function of a gear / bearing / spring / fastener?"** — one-line job from the table in section 1.
+- **"Which gear for right-angle shafts / large reduction / parallel shafts?"** — bevel / worm / spur or helical.
+- **"Types of bearings; difference between ball and roller bearing."** — rolling vs sliding; ball = lower friction and higher speed; roller = heavier radial load.
+- **Gear numeric:** ratio = T2/T1; N2 = N1 x T1/T2; torque scales inversely.
+- **Spring numeric:** k = G d^4 / (8 D^3 n); series/parallel formulas.
+- **"Permanent vs removable fastener?"** — rivet/weld vs bolt/screw.
+
+*Source: own knowledge and non-GfG web sources — Fictiv "Mechanical Fasteners: A Complete Hardware Guide" https://www.fictiv.com/articles/mechanical-fasteners-guide ; igus gear types https://toolbox.igus.com/motion-plastics-blog/types-of-gears/ ; Machine Design "Spur, Helical, Bevel, and Worm Gears" https://www.machinedesign.com/learning-resources/whats-the-difference-between/article/21832142/whats-the-difference-between-spur-helical-bevel-and-worm-gears ; Roy Mech helical springs https://roymech.org/Useful_Tables/Springs/Springs_helical . No GfG article found for these machine elements (not from GfG).*
 
 ## CNC Machines & Computer-Aided Manufacturing (CAM) (0, 0)
 
-**Why it may come in exams:** Machining & Workshop Practice already covers manual machines (lathe, drilling) — CNC/CAM is the modern, computer-controlled evolution of the same subject, a very natural exam progression.
+**Why it may come in exams:** Machining & Workshop Practice already covers manual machines (lathe, drilling) — CNC/CAM is the modern, computer-controlled evolution of the same subject, a very natural exam progression. Typical questions: "full form of NC/CNC/CAD/CAM", "NC vs CNC", "what does CAM produce", "what is G-code", "which is used to make drawings".
 
-### NC vs CNC
+### 1. Basic idea
+- Old (conventional) machines are run by a skilled operator turning handwheels. **Numerical-control machines** are run by **coded instructions** (numbers, letters, symbols) that tell the tool where to go, how fast, and how deep.
+- Analogy: manual machine = driving a car yourself; CNC = a self-driving car following a stored route (the program).
+- Evolution: **Manual -> NC (punch card) -> CNC (computer inside) -> DNC / networked -> CAD/CAM integrated factory**.
+
+### 2. NC (Numerical Control) — GfG
+- A conventional automation method for machine tools that works through **numbers, letters and symbols** following programmed instructions.
+- Instructions are given with **punch cards** (hardwired logic).
+- Changing a program means changing the punch-card data — **low flexibility**.
+- Limited computational capability; cannot run continuously for long periods.
+- **Non-programmable / hardwired**; economical, low maintenance; high accuracy.
+
+### 3. CNC (Computer Numerical Control) — GfG
+- An improved control system with a **microcomputer built into the machine**, programmed in **alphanumeric code**.
+- Instructions go in through the **keyboard** attached to the computer; program changes are made **directly on the computer**.
+- Much greater computational capability and flexibility; can **run continuously up to 24 hours**.
+- **Programmable / softwired**; costly with higher maintenance. Programs are produced with the help of **CAD**.
+- GfG's comparison table lists CNC accuracy as lower than NC — this is how the GfG page puts it; do not argue in an MCQ, but note that in industry CNC is regarded as highly accurate (not from GfG).
+
+### 4. NC vs CNC (exam favourite)
 | Aspect | NC (Numerical Control) | CNC (Computer Numerical Control) |
 |---|---|---|
 | Control | Hardwired, punch-card instructions | Microcomputer built into the machine |
+| Instruction input | Punch cards | Keyboard / computer (CAD generated) |
 | Flexibility | Low — changing a program means changing the punch card | High — program is edited directly in software |
+| Programmability | Non-programmable (hardwired) | Programmable (softwired) |
 | Computation | Limited | Much greater |
 | Operation | Cannot run continuously for long | Can run continuously (up to 24 hours) |
+| Cost / maintenance | Low | Higher |
+| Examples (GfG) | 3D printers, boring tools | Lasers, mills |
+
+### 5. How a CNC machine works (not from GfG)
+1. Part is designed in CAD.
+2. A part program (**G-code**) is written or generated.
+3. Machine control unit (MCU) reads the program line by line.
+4. MCU sends signals to **servo motors / stepper motors** that move each axis.
+5. **Feedback devices** (encoders, resolvers) report the real position (closed-loop) so error is corrected.
+6. The tool cuts the workpiece; coolant and tool changer work automatically.
+
+**Parts of a CNC system:** input device, MCU (the "brain"), drive system (motors + lead screws), machine tool (bed, spindle), feedback system.
+
+**Programming codes**
+| Code | Meaning | Examples |
+|---|---|---|
+| **G-code** | geometric / preparatory moves | G00 rapid move, G01 linear cutting move, G02/G03 circular arc CW/CCW |
+| **M-code** | miscellaneous machine functions | M03 spindle on (CW), M05 spindle stop, M08 coolant on, M30 program end |
+| N, T, S, F | block number, tool, spindle speed, feed rate | S1200 = 1200 rpm, F100 = feed 100 |
+
+**Axes:** X (left-right), Y (front-back), Z (up-down, along spindle). 3-axis mill = X, Y, Z. **Multi-axis (4-/5-axis)** machining adds rotation and makes complex shapes (GfG mentions multi-axis machining).
+**Open-loop** uses stepper motor without feedback (cheaper); **closed-loop** uses feedback (accurate).
+
+### 6. CAD (Computer-Aided Design) — GfG
+- Use of computers to **design** models of physical products: creating, modifying and analysing designs; makes **2D drawings and 3D models**.
+- Examples: **AutoCAD, Autodesk Inventor, CATIA, SolidWorks**.
+- Features: 2D/3D modelling, visualisation, simulation, collaboration.
+- Applications: solid modelling, drafting, surface modelling, animation, assembly.
+
+### 7. CAM (Computer-Aided Manufacturing) — GfG
+- Software that **automates manufacturing** by converting a CAD model into machine-readable instructions (**G-code**) that control CNC machines.
+- Examples: Work NC, Siemens NX, Power MILL, SolidCAM.
+- **Key functions:** toolpath optimisation, multi-axis machining, simulation and validation (catching collisions before cutting), CAD integration.
+- **Applications:** laser cutting, metal working, 3D milling, metal spinning, wood turning, glass working; automotive parts, medical implants, electronics, tool and die making.
 
 ```mermaid
 flowchart LR
-    A[CAD Model] --> B[CAM Software: generates toolpath/G-code]
-    B --> C[CNC Machine: executes the code]
-    C --> D[Finished Part]
+    A["CAD Model"] --> B["CAM Software: generates toolpath and G-code"]
+    B --> C["CNC Machine: executes the code"]
+    C --> D["Finished Part"]
 ```
 
-### Computer-Aided Manufacturing (CAM)
-- **CAM** software converts a CAD (Computer-Aided Design) model into **G-code** toolpaths that tell a CNC machine exactly how to cut/shape the material.
-- Benefits: higher precision, repeatability, and the ability to make complex shapes that would be very hard to cut by hand.
+**CAD-to-CAM workflow (GfG, 10 steps):** CAD design -> export file (STL, STEP) -> import into CAM -> CAM programming (tools, feeds, speeds) -> simulation -> **G-code generation** -> machine setup -> manufacturing -> quality control -> iterative improvement.
 
-### How to prepare
-- Remember: **NC** is older/hardwired, **CNC** adds a computer for flexible, reprogrammable control; **CAM** is the software layer that turns a design into machine instructions.
+**Terms (GfG):** **Toolpath** = pre-planned route of the cutting tool; **Post-processor** = converts toolpath data into G-code for a specific CNC controller.
 
-*Source (GfG): Numeric Control (NC) and Computer Numeric Control (CNC) — https://www.geeksforgeeks.org/software-engineering/numeric-control-nc-and-computer-numeric-control-cnc/*
+### 8. CAD vs CAM
+| Aspect | CAD | CAM |
+|---|---|---|
+| Full form | Computer-Aided Design | Computer-Aided Manufacturing |
+| Purpose | Make 2D drawings and 3D models | Plan the machining process using the model |
+| Output | Digital model / drawing | Machine-readable G-code |
+| Main users | Design engineers | Trained machinists / programmers |
+| Focus | Creativity, shape | Efficiency, precision |
+| Equipment | Computer + CAD software | Computer + CAM software + machine |
+
+Together they form **CAD/CAM**.
+
+### 9. Advantages and disadvantages
+**Advantages of CAM / CNC (GfG):** accuracy, complex geometry, efficiency and productivity, cost saving, safety, consistent batches.
+**Disadvantages (GfG):** high initial investment, complexity and training, technology dependency, limited flexibility mid-production, maintenance cost, compatibility issues between vendors.
+Also (not from GfG): skilled programmers still needed; not cost-effective for one-off simple parts.
+
+### 10. Worked examples
+**Example 1 — Spindle speed.** Cut a 50 mm diameter job at cutting speed 30 m/min: N = 1000 V / (pi D) = 1000 x 30 / (3.1416 x 50) = **191 rpm** -> program `S191 M03`.
+
+**Example 2 — Feed time.** Length of cut 120 mm, feed 0.2 mm/rev, N = 400 rpm: feed rate = 0.2 x 400 = 80 mm/min; time = 120 / 80 = **1.5 min**.
+
+**Example 3 — Reading a G-code block.** `G01 X50 Y20 F100` = move in a straight line cutting to X = 50, Y = 20 at feed 100 mm/min. `G00 Z5` = rapid move up to Z = 5. `M30` = end of program.
+
+**Example 4 — Choose NC or CNC.** A shop must change its part program every day and run 24 hours -> **CNC** (flexible, softwired, continuous).
+
+### Common exam traps & quick MCQ facts
+- **NC** = Numerical Control; **CNC** = Computer Numerical Control; **DNC** = Direct/Distributed Numerical Control.
+- NC uses **punch cards**; CNC uses a **built-in microcomputer** and keyboard.
+- NC is **hardwired**; CNC is **softwired / programmable**.
+- CNC can run **continuously up to 24 hours** (GfG).
+- **CAD** designs; **CAM** manufactures. CAM output = **G-code**.
+- **G-code** = geometry/motion; **M-code** = machine functions (spindle, coolant).
+- **G00** = rapid traverse, **G01** = linear interpolation, **G02/G03** = circular interpolation CW/CCW.
+- **Toolpath** = route of the cutting tool; **post-processor** adapts it to a specific controller.
+- Common CAD files: **STL, STEP**.
+- Examples: AutoCAD, SolidWorks, CATIA (CAD); Siemens NX, Power MILL, SolidCAM (CAM).
+- 3 basic axes: **X, Y, Z**; 5-axis machines make complex surfaces.
+- CNC feedback: **encoder** gives position; closed-loop is more accurate than open-loop.
+- Main CAM disadvantage: **high initial cost**.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet; expect these patterns:
+- **"Full form of CNC / CAD / CAM / G-code use?"** — as above.
+- **"Differentiate NC and CNC."** — use the NC vs CNC table (punch card vs computer, hardwired vs softwired, flexibility, 24-hour operation).
+- **"Role of CAM?"** — converts CAD model to toolpath and G-code for the CNC.
+- **"Advantages of CNC?"** — accuracy, repeatability, complex shapes, productivity, safety, consistency.
+- **Numeric:** N = 1000 V / (pi D); time = length / (feed x rpm).
+
+*Source (GfG): Numeric Control (NC) and Computer Numeric Control (CNC) — https://www.geeksforgeeks.org/software-engineering/numeric-control-nc-and-computer-numeric-control-cnc/ , What is CAM — https://www.geeksforgeeks.org/software-engineering/what-is-cam-computer-aided-manufacturing/ , Difference between CAD and CAM — https://www.geeksforgeeks.org/difference-between-cad-and-cam/ . G-code/M-code lists, working of the MCU/feedback, axes and the spindle-speed numerics are standard facts (not from GfG).*
 
 ## Robotics & Mechatronics (0, 0)
 
-**Why it may come in exams:** modern mechanical-engineering exams increasingly blend in automation/robotics content, and CNC/manufacturing topics already tested here are a natural stepping stone toward this currently-untested area.
+**Why it may come in exams:** modern mechanical-engineering exams increasingly blend in automation/robotics content, and CNC/manufacturing topics already tested here are a natural stepping stone toward this currently-untested area. Typical questions: "what is mechatronics", "components of a robot", "degrees of freedom of an industrial robot", "types of industrial robots", "function of a sensor / actuator / end effector", "three laws of robotics".
 
-### What is mechatronics?
-- **Mechatronics** combines mechanical, electrical, computer and control engineering into one integrated system design approach — the discipline behind most modern robots and automated machines.
+### 1. What is mechatronics?
+- **Mechatronics** = **Mecha**nical + Elec**tronics** engineering, combined with computer/software and control engineering, to design **smart, integrated** products. Term first used in Japan (1969, Yaskawa) (not from GfG).
+- A normal machine only moves; a mechatronic machine **senses, thinks, and acts** (e.g. washing machine, ABS brakes, CNC machine, drone, robot, 3D printer).
 
 ```mermaid
 flowchart TD
-    A[Mechatronics] --> B[Mechanical: structure, motion]
-    A --> C[Electrical/Electronic: sensors, motors]
-    A --> D[Computer: control software]
-    A --> E[Control Engineering: feedback loops]
+    A["Mechatronics"] --> B["Mechanical: structure, motion"]
+    A --> C["Electrical/Electronic: sensors, motors"]
+    A --> D["Computer: control software"]
+    A --> E["Control Engineering: feedback loops"]
 ```
 
-### Basic robot components
-| Component | Role |
+**Four building blocks of a mechatronic system (not from GfG):** sensors, actuators, controllers, and mechanical components.
+
+### 2. What is a robot?
+- A **robot** is a programmable machine that can carry out a series of actions automatically. **Industrial robots** are programmed mechanical devices that replace humans in dangerous, repetitive tasks with higher accuracy and no fatigue (GfG).
+- **Robotics** = the branch combining mechanical, electrical and computer engineering to design, build and use robots.
+- The word "robot" came from Karel Capek's 1920 play (Czech *robota* = forced labour). Isaac Asimov's **Three Laws of Robotics**: (1) do not harm a human; (2) obey humans unless this breaks law 1; (3) protect itself unless this breaks laws 1-2 (not from GfG).
+
+### 3. Basic robot components
+| Component | Role | Examples |
+|---|---|---|
+| **Sensor** | gathers information from the environment or the robot itself (the "eyes and ears") | proximity, ultrasonic, infrared, light, touch, force, encoder, camera |
+| **Actuator** | produces motion (the "muscles") | electric motors (DC, servo, stepper), hydraulic and pneumatic cylinders |
+| **Controller / Program** | decides what the robot does and when, based on sensor input (the "brain") | microcontroller, PLC, computer |
+| **End effector** | the "hand" that does the work | gripper, welding torch, spray gun, suction cup |
+| **Manipulator (arm)** | jointed links that move the end effector | arm + wrist |
+| **Power supply** | energy source | battery, mains, hydraulic pump, compressed air |
+| **Structure / frame** | mechanical body | links, base, joints |
+
+**Sense -> decide -> act loop**
+
+```mermaid
+flowchart LR
+    A["Sensor: reads environment"] --> B["Controller: decides"]
+    B --> C["Actuator: moves"]
+    C --> D["Environment changes"]
+    D --> A
+```
+
+- **Open-loop** control: no feedback (a stepper motor executes steps blindly). **Closed-loop** control: sensor feedback corrects error (servo motor with encoder) — more accurate.
+- **Controller types (not from GfG):** P, PI, PID (PID = proportional + integral + derivative action).
+
+### 4. Industrial robots (GfG)
+- An industrial robot arm needs **six joints (six degrees of freedom / axes)** to put a tool at **any position and any angle**. Each joint gets signals from the controller; sensors give feedback.
+- **Degrees of freedom (DOF)** = number of independent motions. Three give position (x, y, z), three give orientation (roll, pitch, yaw). A **joint** may be **revolute (rotary)** or **prismatic (linear)**.
+
+**Classification by control method (GfG)**
+| Type | How it moves |
 |---|---|
-| Sensor | gathers information from the environment (e.g. distance, light, touch) |
-| Actuator | produces motion (motors, pumps, pneumatic/hydraulic cylinders) |
-| Controller/Program | decides what the robot does and when, based on sensor input |
+| **Pick and place** | mechanical end stops fix two stopping positions per axis; moves between adjustable stops |
+| **Point to point** | servo position control; moves through programmed points, each with all joint angles defined |
+| **Continuous path** | smooth paths of any shape, speed varies continuously (e.g. painting, arc welding) |
 
-### How to prepare
-- Learn the **sense → decide → act** loop (sensor → controller → actuator) that underlies every robot — most basic exam questions test recognition of this structure and its components.
+**Classification by programming (teaching) method (GfG)**
+- **Pick-and-place programming:** set mechanical stops, program the sequence.
+- **Walk-through / lead-through teaching:** operator physically moves the arm (or a handheld device) and the path is recorded.
+- **Off-line programming:** program written on a computer in a robot language ("move axis A through distance D").
 
-*Source: own knowledge (standard robotics/mechatronics reference; no single dedicated GfG "fundamentals" article — compiled from GfG's robotics-engineering-career and related search results)*
+**Classification by arm geometry (GfG)**
+| Type | Characteristics |
+|---|---|
+| **Cartesian / rectilinear / gantry** | three linear joints (x, y, z) |
+| **SCARA** | cylindrical arm with two parallel rotary joints; common in **assembly** |
+| **Articulated arm** | rotary joints, 2 to 10+ joints on a rotating base; most flexible |
+| **Polar / spherical** | twisting base + 2 rotary and 1 linear joint |
+| Cylindrical (not from GfG) | one rotary base + 2 linear (height and reach) |
+
+**Industrial applications (GfG):** die casting, spot and arc welding, injection moulding, foundry work, machine tool loading, heat treatment, brick and glass manufacturing, forging.
+
+### 5. Mobile robots (GfG)
+- Machines controlled by software that use **sensors** (and AI) to move around and decide in their environment.
+- **By environment:** aerial (**UAV**, drones), land (**UGV**), underwater (**AUV**).
+- **By locomotion:** wheeled (AIV), humanoid, legged (e.g. hexapod).
+- **Features:** wireless communication, locomotion-control software, hierarchical control.
+- **Applications:** education and research, handling explosives, military, firefighting and rescue, mining, construction, photography, planetary exploration.
+- Other types (not from GfG): **cobots** (collaborative robots that work safely beside humans), service robots, medical robots.
+
+### 6. Advantages and disadvantages of robots (not from GfG)
+- **Advantages:** repeatability and accuracy, work in hazardous places, no fatigue, 24 hours a day, consistent quality.
+- **Disadvantages:** high initial cost, needs programming/maintenance skills, limited adaptability to unexpected situations, can displace manual jobs.
+
+### 7. Worked examples
+**Example 1 — Degrees of freedom.** A robot arm with 6 revolute joints has **6 DOF**; it can reach any point in space with any orientation. A SCARA with 4 axes has 4 DOF — enough for pick-and-place assembly but not for arbitrary tilting.
+
+**Example 2 — Identify the loop.** A line-following robot reads an infrared sensor, the microcontroller compares it with the line position, and motors steer. Sensor = IR, controller = microcontroller, actuator = motors; feedback present -> **closed-loop**.
+
+**Example 3 — Choose the robot type.** Painting a car body needs a smooth path of any shape -> **continuous path**, articulated arm. Moving boxes between two conveyors using two fixed positions -> **pick and place**.
+
+**Example 4 — Servo speed from gear.** Motor 3000 rpm with a 50:1 reduction gearbox -> joint speed = 3000 / 50 = **60 rpm**; joint torque rises about 50 times (ideal) — links back to Machine Design.
+
+### Common exam traps & quick MCQ facts
+- **Mechatronics = mechanical + electronics + computer + control.**
+- Every robot: **sense -> decide -> act** (sensor -> controller -> actuator).
+- Sensor = senses; **actuator = produces motion**; controller = brain; **end effector = hand/tool**.
+- Industrial arm needs **six joints (6 DOF)** for any position + orientation.
+- Joint types: **revolute (rotary)** and **prismatic (linear)**.
+- Cartesian robot = **3 linear axes**; SCARA = assembly work; articulated = rotary joints, most flexible.
+- **Pick and place** = two end stops per axis; **point to point** = servo through programmed points; **continuous path** = smooth curves.
+- Teaching methods: **lead-through, walk-through, off-line programming**.
+- **UAV** = aerial, **UGV** = ground, **AUV** = underwater.
+- Actuator power sources: **electric, hydraulic, pneumatic**.
+- **Cobot** = robot designed to work safely with humans.
+- Closed-loop control uses **feedback**; open-loop does not.
+- Typical uses of industrial robots: **welding, painting, assembly, material handling, machine loading**.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet; expect these patterns:
+- **"What is mechatronics?"** — mechanical + electronic + computer + control integration; give one example.
+- **"Components of a robot?"** — sensor, actuator, controller, end effector, power, structure with roles.
+- **"Types of industrial robots / classification?"** — arm geometry table or control-method table.
+- **"What is DOF? How many for an industrial arm?"** — independent motions; six.
+- **"Applications of robots?"** — welding, assembly, painting, loading, hazardous work, exploration.
+- **"Open vs closed loop?"** — feedback or not.
+
+*Source (GfG): Industrial Robots — https://www.geeksforgeeks.org/industrial-robots/ , Mobile Robots — https://www.geeksforgeeks.org/artificial-intelligence/mobile-robots/ . Mechatronics definition and building blocks, sensor/actuator example lists, control-loop theory, Asimov's laws, cobots and advantages/disadvantages are standard facts (not from GfG; no GfG mechatronics-fundamentals page found).*
 
 ## Renewable Energy Systems (Solar & Wind) (0, 0)
 
-**Why it may come in exams:** power-related content (thermodynamics, power plants) is already tested — renewable energy is the modern, increasingly common extension of power-generation topics in engineering exams.
+**Why it may come in exams:** power-related content (thermodynamics, power plants) is already tested — renewable energy is the modern, increasingly common extension of power-generation topics in engineering exams. Typical questions: "which is a renewable source", "how does a PV cell work", "parts of a wind turbine", "types of solar cell and efficiency", "advantages/disadvantages of solar", "HAWT vs VAWT".
 
-### Solar energy
-- **Photovoltaic (PV) panels** convert sunlight directly into electricity using the photoelectric effect in semiconductor cells.
-- **Concentrated Solar Power (CSP)** uses mirrors/lenses to focus sunlight, heating a fluid to produce steam that drives a turbine — this is a Rankine-cycle-style system.
+### 1. What is renewable energy? (GfG)
+- Energy from natural resources that are **constantly replenished**: sunlight, wind, rain, tides, waves, geothermal heat. It is sustainable and emits minimal greenhouse gases compared with fossil fuels.
+- Analogy: fossil fuel is a bank deposit being spent; renewable energy is a salary that arrives again every month.
+
+| Source | How it works (GfG) |
+|---|---|
+| **Solar** | photovoltaic panels or concentrated solar power turn sunlight into electricity |
+| **Wind** | turbine blades turn wind kinetic energy into electrical power |
+| **Hydroelectric** | flowing water through dams drives turbines connected to generators |
+| **Geothermal** | taps Earth's subsurface heat (volcanic/active regions) for electricity and heating/cooling |
+| **Biomass** | wood, crop residues, waste burned for heat or converted to biofuel |
+| **Wave and tidal** | energy from ocean waves and tides |
+
+**Renewable vs non-renewable (GfG)**
+| Aspect | Renewable | Non-renewable |
+|---|---|---|
+| Sources | Wind, solar, water | Coal, petroleum |
+| Availability | Unlimited / reusable | Limited, finite |
+| Sustainability | Long-term | Not sustainable |
+| Cost | Lower running cost | Higher (extraction costs) |
+
+**Key advantages:** inexhaustible, carbon-free generation, low maintenance, improving affordability, job creation.
+
+### 2. Solar energy
+Solar energy is renewable power from the sun's radiant energy.
 
 ```mermaid
 flowchart LR
-    A[Sunlight] --> B[PV Panel: direct electricity]
-    A --> C[CSP Mirrors: heat fluid to steam]
-    C --> D[Turbine: generates electricity]
-    E[Wind] --> F[Turbine Blades rotate]
-    F --> G[Generator: electricity]
+    A["Sunlight"] --> B["PV Panel: direct electricity"]
+    A --> C["CSP Mirrors: heat fluid to steam"]
+    C --> D["Turbine: generates electricity"]
+    E["Wind"] --> F["Turbine Blades rotate"]
+    F --> G["Generator: electricity"]
 ```
 
-### Wind energy
-- A wind turbine has three main parts: the **tower**, the **rotor blades**, and the **nacelle** (houses the gearbox and generator).
-- Wind's kinetic energy turns the blades, which drive a generator through a gearbox to produce electricity.
+**Five types of solar energy (GfG)**
+| Type | Idea |
+|---|---|
+| **Photovoltaic (PV)** | semiconductor panels absorb photons and release electrons -> electric current; modular, scalable, no emissions |
+| **Solar thermal** | collectors capture radiation as heat, mainly for water heating |
+| **Concentrated Solar Power (CSP)** | mirrors/lenses focus sunlight on a receiver, heating a fluid -> steam -> turbine (a Rankine-cycle-style plant); can store heat |
+| **Passive solar** | building design (big windows, thermal mass, shading) uses sunlight without machines |
+| **BIPV** | PV integrated into roofs, walls, windows |
 
-### Advantages / disadvantages
-- **Advantages**: renewable sources never run out, and they greatly cut carbon emissions compared with fossil fuels.
-- **Disadvantages**: output depends on weather/sunlight/wind availability (intermittent), and upfront installation cost is high.
+**Photovoltaic effect — 3 steps (GfG)**
+1. **Absorption** of photons by semiconductor (usually crystalline silicon).
+2. **Electron-hole pairs** created: photon energy frees electrons, leaving holes.
+3. **Current** — electrons move; metal plates collect it for an external load.
 
-### How to prepare
-- Learn each system's **energy conversion chain** (sunlight → PV → electricity; wind → blades → generator → electricity) — questions often test one link in this chain.
+**Solar cell (PV cell)**
+- A solar cell is a **p-n junction diode**: p-type silicon + n-type silicon. Light creates electron-hole pairs; electrons move to the n side, holes to the p side; this charge separation creates **photovoltage** (like a battery). Output is **DC**.
+- Construction (GfG): anti-reflective cover glass, metallic grid strips, thin p-layer, p-n junction, thicker n-layer, collecting electrode, rear metal electrode, reflective layer.
+- Terms: **solar cell -> solar panel (module) -> solar array**.
 
-*Source (GfG): Renewable Energy, Wind Turbine — How it Works? — https://www.geeksforgeeks.org/physics/renewable-energy/ , https://www.geeksforgeeks.org/social-science/how-wind-turbine-works/*
+| Aspect | Monocrystalline | Polycrystalline | Thin film |
+|---|---|---|---|
+| Made from | single silicon crystal | melted silicon cast in square moulds | CdTe or CIGS |
+| Efficiency (GfG) | 14-18% | 12-14% | 5-6% |
+| Colour | black | bluish | - |
+| Lifetime | 25-30 years | 20-25 years | 15-20 years |
+| Merit | highest efficiency, good in low light | cheaper, less waste | light, flexible |
+| Demerit | costly | needs more space | lowest efficiency, shorter life |
+
+**Solar system block diagram (GfG)**
+- **Solar panels** -> **charge controller** (stops overcharging; off-grid) -> **battery bank** (stores energy) -> **inverter** (DC to AC) -> **load**. Grid-connected systems add transformer, substation, power lines.
+
+**Applications (GfG):** solar electricity (irrigation, commercial grid), solar distillation, solar water heating, solar furnaces, solar greenhouses, street lights, calculators.
+
+### 3. Wind energy
+- A wind turbine converts the **kinetic energy of wind** into mechanical energy, then into electricity.
+- **Three main parts (GfG):** **tower**, **rotor blades**, **nacelle** (houses the gearbox and generator).
+- **Origin of wind (GfG):** uneven heating of the atmosphere by the sun, irregular earth surface, and Earth's rotation.
+- **Working:** wind flows over the blades -> pressure difference creates **lift and drag**; lift is larger than drag, so the rotor turns -> shaft (via gearbox) drives the generator.
+
+**Types (GfG)**
+| Type | Note |
+|---|---|
+| **HAWT** (horizontal axis) | most common, blades spin on a horizontal shaft facing the wind (yaw control needed) |
+| **VAWT** (vertical axis) | shaft vertical, accepts wind from any direction (not from GfG detail) |
+| **Hybrid** | combination |
+By installation: **land-based, offshore, distributed**.
+
+**Windmill vs wind turbine (GfG)**
+| Aspect | Windmill | Wind turbine |
+|---|---|---|
+| Function | wind -> rotational mechanical energy | wind -> electricity |
+| Blades | massive circular blade set | two or three blades |
+| Principle | pressure differences | lift and drag |
+| Use | water pumping, grain grinding | residential/commercial electricity |
+
+**Power in the wind (not from GfG):** P = 1/2 x rho x A x v^3 (rho = air density about 1.2 kg/m^3, A = swept area, v = wind speed). Power rises with the **cube** of speed. **Betz limit:** a turbine can extract at most **59.3%** of this power.
+
+### 4. Advantages and disadvantages
+- **Advantages:** renewable and never run out; greatly cut carbon emissions; low operating cost (no fuel); decentralised generation; job creation, energy security.
+- **Disadvantages:** **intermittent** (weather, night, calm wind); **high initial cost**; storage challenge; land/space need; wind turbines cause some environmental concerns (noise, birds) (GfG mentions environmental concerns).
+
+### 5. Worked examples
+**Example 1 — Solar cell output (not from GfG).** Panel area 1.6 m^2, irradiance 1000 W/m^2, efficiency 18%: P = 1000 x 1.6 x 0.18 = **288 W**.
+
+**Example 2 — Daily energy.** The 288 W panel gets 5 peak sun hours: E = 288 x 5 = 1440 Wh = **1.44 kWh/day**.
+
+**Example 3 — Wind power.** Rotor radius 20 m (A = pi r^2 = 1257 m^2), v = 10 m/s, rho = 1.2: P = 0.5 x 1.2 x 1257 x 1000 = **754 kW** available; Betz limit max = 0.593 x 754 = **447 kW**.
+
+**Example 4 — Speed doubling.** If v doubles, P rises 2^3 = **8 times**.
+
+**Example 5 — Choose a cell.** Roof space limited, best efficiency wanted -> **monocrystalline**; low budget with large area -> **polycrystalline**; flexible/lightweight -> **thin film**.
+
+### Common exam traps & quick MCQ facts
+- Renewable examples: solar, wind, hydro, geothermal, biomass, tidal. **Coal, petroleum, natural gas are non-renewable.**
+- PV cell works on the **photovoltaic effect** and is a **p-n junction**; it gives **DC**.
+- **Inverter** converts DC to AC; **charge controller** protects the battery from overcharging.
+- Monocrystalline = highest efficiency (14-18%, GfG); thin film = lowest (5-6%).
+- **CSP** uses mirrors/lenses and a steam turbine (thermal route); **PV** is a direct electrical route.
+- Wind turbine parts: **tower, rotor blades, nacelle (gearbox + generator)**.
+- Wind turbine works by **lift and drag** forces; lift > drag.
+- Windmill = mechanical work (pumping, grinding); wind turbine = electricity.
+- **HAWT** is the common type; wind power proportional to **v^3**.
+- Betz limit = **59.3%**.
+- Main drawbacks: **intermittency and high initial cost**.
+- Solar material: **silicon**; thin films: **CdTe, CIGS**.
+- Hydroelectric uses a dam and turbine-generator; geothermal uses Earth's internal heat.
+
+### How to answer the previous questions
+No previous questions are listed for this topic yet; expect these patterns:
+- **"Define renewable energy and give examples."** — natural replenishing source; the six sources table.
+- **"How does a solar cell produce electricity?"** — photovoltaic effect in 3 steps with p-n junction.
+- **"Types of solar cell / compare."** — mono, poly, thin film table.
+- **"Parts and working of a wind turbine."** — tower, blades, nacelle; lift and drag spin the rotor, gearbox, generator.
+- **"Advantages / disadvantages."** — carbon-free and inexhaustible vs intermittent and costly.
+- **Numeric:** P = irradiance x area x efficiency; wind P = 1/2 rho A v^3.
+
+*Source (GfG): Renewable Energy, Wind Turbine — How it Works?, Solar Energy, Solar Cell — https://www.geeksforgeeks.org/physics/renewable-energy/ , https://www.geeksforgeeks.org/social-science/how-wind-turbine-works/ , https://www.geeksforgeeks.org/electrical-engineering/solar-energy/ , https://www.geeksforgeeks.org/electrical-engineering/solar-cell/ . Wind power formula, Betz limit, VAWT detail and numeric examples are standard facts (not from GfG).*
 
 ## Welding & Joining Processes (0, 0)
 
-**Why it may come in exams:** Engineering Materials & Manufacturing already covers casting as a shaping method — welding is the natural companion joining process, commonly tested alongside casting/manufacturing topics.
+**Why it may come in exams:** Engineering Materials & Manufacturing already covers casting as a shaping method — welding is the natural companion joining process, commonly tested alongside casting/manufacturing topics. Typical questions: "arc temperature", "which welding uses a tungsten electrode", "which gas is used in MIG", "oxy-acetylene flame types", "welding defects", "welding vs riveting".
 
-### Electric arc welding
-- Uses a high-intensity electric **arc** (up to ~3700–4500°C) between an electrode and the workpiece to melt and fuse metal — electrical energy converts to heat energy.
+### 1. What is welding?
+- **Welding** is a **permanent joining** process in which two or more parts are joined by heat (with or without pressure and filler metal) so that they become one continuous piece.
+- Analogy: like melting two candles' ends together so they set as one.
+- **Classification (not from GfG):**
+  | Group | Idea | Examples |
+  |---|---|---|
+  | **Fusion welding** | base metal is melted (filler optional), no pressure | arc welding, gas welding, laser, electron beam |
+  | **Pressure (solid-state) welding** | heat + pressure, little or no melting | resistance (spot, seam), forge, friction, ultrasonic |
+  | **Brazing / soldering** | only filler melts, base metal does not | brazing above 450 degrees C, soldering below 450 degrees C |
+
+### 2. Electric arc welding (GfG)
+- Two metals are welded with the help of a very hot **arc**; electrical energy converts to heat energy.
+- Works with **AC or DC** supply. AC can be used directly (no fixed polarity); DC has fixed polarity so connections matter.
+
+**Working principle**
+1. Current flows; the **gases in the air gap** between electrode and work **ionize**.
+2. Oppositely charged particles collide at high speed, producing intense heat (the arc).
+3. Arc melts both the electrode tip and the base metal; they fuse and solidify into the joint.
+4. **Air gap (arc length) about 3-6 mm**; arc temperature **about 3700-4500 degrees C (~4000 degrees C)** (GfG; the same page also quotes about 5600 degrees C in its intro — exam answer is usually 3500-4000 degrees C range).
+- **Short arc:** length less than electrode diameter. **Long arc:** length greater than electrode diameter (GfG).
 
 ```mermaid
 flowchart LR
-    A[Electrode] -->|Electric Arc, high heat| B[Workpiece]
-    B --> C[Metal Melts & Fuses]
-    C --> D[Welded Joint]
+    A["Electrode"] -->|"Electric Arc, high heat"| B["Workpiece"]
+    B --> C["Metal Melts and Fuses"]
+    C --> D["Welded Joint"]
 ```
 
-### Common arc welding types
+**Equipment (not from GfG):** power source (AC transformer or DC generator/rectifier), electrode holder, earth clamp, cables, helmet with filter glass, gloves, chipping hammer, wire brush.
+
+### 3. Types of electric arc welding (GfG list)
 | Type | Key feature |
 |---|---|
-| Shielded Metal Arc Welding (SMAW) | consumable electrode, simple, widely used |
-| MIG (Metal Inert Gas) | bare wire electrode, shielded by inert gas, fast |
-| TIG (Tungsten Inert Gas) | non-consumable tungsten electrode, very precise, used for thin/exotic metals |
-| Submerged Arc Welding (SAW) | electrode submerged in granular flux, used for thick plates |
+| **Shielded Metal Arc Welding (SMAW / stick)** | consumable coated electrode; flux coating gives shielding gas and slag; simple, widely used |
+| **MIG (Metal Inert Gas, GMAW)** | bare consumable wire electrode, shielded by **inert gas** (argon/helium), prevents oxidation, fast |
+| **TIG (Tungsten Inert Gas, GTAW)** | **non-consumable tungsten** electrode in inert gas; filler rod optional; precise, clean, thin/exotic metals |
+| **Carbon arc welding** | non-consumable carbon electrode makes the heat |
+| **Plasma arc welding** | hot ionised gas (plasma) gives extreme heat and a narrow arc |
+| **Submerged arc welding (SAW)** | continuously fed electrode **submerged in granular flux**; deep penetration, thick plates, no visible arc |
+| **AC arc welding** | transformer-based, cheaper, coated electrodes |
+| **DC metallic arc welding** | generator/motor based, higher initial cost, accepts any electrode type |
+| **Atomic hydrogen welding** | arc between two non-consumable electrodes in a hydrogen atmosphere |
 
-### Advantages / disadvantages
-- **Advantages**: works at high speed on thick and thin metals, usable in any position, relatively inexpensive equipment.
-- **Disadvantages**: not ideal for reactive metals (aluminium, titanium) without extra shielding, needs a skilled operator, and produces fumes/spatter requiring safety precautions.
+**MIG vs TIG (quick)**
+| Aspect | MIG | TIG |
+|---|---|---|
+| Electrode | consumable wire (also filler) | non-consumable tungsten |
+| Speed | fast | slow |
+| Precision / finish | less precise | very precise, high quality |
+| Skill needed | lower | higher |
+| Use | production, thick steel, aluminium | thin sheets, stainless, exotic metals |
 
-### How to prepare
-- Learn the **electrode type** for each welding process (consumable vs non-consumable) and its **shielding method** (gas, flux, none) — this is the fastest way to tell the types apart in an MCQ.
+### 4. Other common processes (not from GfG)
+- **Gas welding (oxy-acetylene):** acetylene + oxygen flame about **3200 degrees C**.
+  - **Neutral flame** (equal gases) — most steels.
+  - **Carburising (reducing)** flame (excess acetylene) — hard-facing, high-carbon.
+  - **Oxidising flame** (excess oxygen) — brass/bronze.
+- **Resistance welding:** heat from I^2 R; **spot welding** (car body sheets), seam, projection. Heat H = I^2 R t.
+- **Brazing / soldering:** filler only melts; soldering below 450 degrees C (tin-lead / lead-free), brazing above.
+- **Flux:** cleans oxide and protects the weld pool.
 
-*Source (GfG): Electric Arc Welding — https://www.geeksforgeeks.org/electrical-engineering/electric-arc-welding/*
+### 5. Applications (GfG)
+Repair of broken machine parts, bridge construction, shipbuilding, robotics automation and mass production, artistic work, building construction, sculptures, pipelines and tanks.
+
+### 6. Advantages and disadvantages (GfG)
+- **Advantages:** high speed; welds thick and thin metals; high-intensity heat; no specific welding angle needed; works with AC and DC; relatively inexpensive equipment.
+- **Disadvantages:** produces more waste than some methods; cannot weld **reactive metals (aluminium, titanium)** without special shielding; needs a highly skilled operator; needs extensive safety equipment; harmful gases and spatter.
+
+**Arc vs spark (GfG)**
+| Feature | Arc | Spark |
+|---|---|---|
+| Nature | continuous electric discharge | momentary discharge |
+| Duration | long | brief |
+| Energy | high | low |
+| Light | bright | dimmer |
+
+### 7. Weld joints and defects (not from GfG)
+- **Joint types:** butt, lap, T, corner, edge.
+- **Common defects:** porosity (gas holes), slag inclusion, **undercut**, incomplete penetration, lack of fusion, cracks, spatter, distortion.
+- **Safety:** use a welding helmet (UV/IR protection), gloves, ventilation for fumes.
+
+### 8. Worked examples
+**Example 1 — Heat input.** Arc welding at 25 V, 200 A, travel speed 5 mm/s: heat input = V x I / speed = 5000 W / 5 mm/s = **1000 J/mm** (ideal, before efficiency).
+
+**Example 2 — Resistance spot weld.** I = 8000 A, R = 100 micro-ohm, t = 0.2 s: H = I^2 R t = 64 x 10^6 x 100 x 10^-6 x 0.2 = **1280 J**.
+
+**Example 3 — Choose the process.** Thin stainless-steel sheet needing a clean precise weld -> **TIG**. Thick structural plates, high deposition -> **SAW**. Field repair with simple equipment -> **SMAW**. Aluminium production welding -> **MIG**.
+
+**Example 4 — Arc length class.** Electrode diameter 4 mm: arc 3 mm = short arc; arc 6 mm = long arc.
+
+### Common exam traps & quick MCQ facts
+- Arc welding converts **electrical energy to heat**; arc temperature about **3700-4500 degrees C**; air gap **3-6 mm** (GfG).
+- **TIG** = **non-consumable tungsten** electrode + inert gas; **MIG** = **consumable bare wire** + inert gas.
+- **SMAW** electrode is **flux coated**; **SAW** electrode is covered by **granular flux** (arc invisible).
+- Inert shielding gases: **argon, helium**.
+- Reactive metals (**aluminium, titanium**) are hard for plain arc welding (GfG).
+- Arc welding works on **AC or DC**.
+- Short arc < electrode diameter; long arc > electrode diameter.
+- Oxy-acetylene flame ~ **3200 degrees C**; neutral flame for mild steel.
+- **Spot welding** = resistance welding for sheets.
+- Welding is a **permanent** joint; bolts are not.
+- **Fusion welding** melts the base metal; **brazing/soldering** do not.
+- Flux protects the molten pool from oxidation.
+- Disadvantage list: fumes, spatter, skill, safety gear.
+
+### How to answer the previous questions
+No previous questions are listed yet; expect these patterns:
+- **"What is arc welding / how does it work?"** — ionised gap, arc heat, melt and fuse; 3-6 mm gap, ~4000 degrees C.
+- **"Name types of arc welding."** — SMAW, MIG, TIG, carbon, plasma, SAW, AC, DC, atomic hydrogen.
+- **"Difference between MIG and TIG / consumable vs non-consumable electrode."** — table above.
+- **"Advantages / disadvantages."** — use section 6.
+- **"Gas welding flames?"** — neutral, carburising, oxidising.
+- **"Welding vs casting / riveting."** — welding = permanent, strong, leak-proof, no holes weakening the plate; riveting needs holes.
+
+*Source (GfG): Electric Arc Welding — https://www.geeksforgeeks.org/electrical-engineering/electric-arc-welding/ . Classification of welding, gas-welding flames, resistance-welding formula, defects, joint types and heat-input examples are standard facts (not from GfG; GfG search for gas/resistance welding found no dedicated page).*
 
 ## Quality Control & Total Quality Management (TQM) (0, 0)
 
-**Why it may come in exams:** Industrial & Production Engineering already covers productivity and the product life cycle — quality management is the natural companion topic in industrial/production-engineering exam sections.
+**Why it may come in exams:** Industrial & Production Engineering already covers productivity and the product life cycle — quality management is the natural companion topic in industrial/production-engineering exam sections. Typical questions: "full form of TQM/JIT/SPC", "principles of TQM", "TQM vs QC", "who is the father of quality / PDCA", "what is Kaizen / Kanban / Six Sigma", "types of control chart".
 
-### What is TQM?
-- **Total Quality Management (TQM)** is a management philosophy focused on continuous improvement, customer satisfaction, and getting every employee involved in quality.
+### 1. Basic ideas
+- **Quality** = how well a product or service meets customer needs ("fitness for use").
+- **Quality Control (QC)** = the operational activity of **inspecting and testing** products to **detect defective items** and find their cause.
+- **Quality Assurance (QA)** = planned activity to **prevent** defects in the process (not from GfG).
+- **Total Quality Management (TQM)** = "a management approach that focuses on continuous improvement, customer satisfaction, and employee participation" (GfG). It improves products, services and work processes by understanding customer needs and keeping quality standards.
+- Analogy: QC is the teacher who marks wrong answers at the end; TQM is the whole school culture that helps students avoid mistakes in the first place.
 
 ```mermaid
 flowchart TD
-    A[TQM] --> B[Customer Focus]
-    A --> C[Continuous Improvement]
-    A --> D[Employee Involvement]
-    A --> E[Quality Control: detect & fix defects]
+    A["TQM"] --> B["Customer Focus"]
+    A --> C["Continuous Improvement"]
+    A --> D["Employee Involvement"]
+    A --> E["Quality Control: detect and fix defects"]
 ```
 
-### Core TQM principles
+### 2. Seven core principles of TQM (GfG)
 | Principle | Meaning |
 |---|---|
-| Customer focus | understand and meet customer needs through feedback and market research |
-| Continuous improvement | constantly look for small ways to reduce waste and improve quality |
-| Employee involvement | every worker takes responsibility for quality, not just a separate QC department |
+| **1. Customer focus** | understand and meet customer needs through feedback and market analysis |
+| **2. Continuous improvement** | culture of constant small gains; all staff spot chances, cut waste |
+| **3. Employee involvement** | every worker takes responsibility for quality, shares ideas, joins decisions |
+| **4. Process-oriented approach** | manage and improve whole workflows (document, analyse, perfect) not isolated tasks |
+| **5. Data-driven decision making** | use facts and data to find improvements and track progress |
+| **6. Supplier relationships** | cooperate with suppliers for good materials and value chain |
+| **7. Leadership commitment** | managers champion quality, set standards, provide resources |
 
-### Quality control vs TQM
-- **Quality control (QC)** is the narrower task of **detecting defective items** and finding their cause.
-- **TQM** is the broader philosophy that continuously improves the *whole* process so fewer defects happen in the first place.
+### 3. Quality control vs TQM
+| Aspect | Quality Control (QC) | TQM |
+|---|---|---|
+| Nature | inspection activity | management philosophy / culture |
+| Focus | **detect** defects after/while making | **prevent** defects, improve everything |
+| Scope | production floor, product | whole organisation, all employees, suppliers, customers |
+| Responsibility | QC department | everyone |
+| Time view | short-term | continuous, long-term |
 
-### How to prepare
-- Remember TQM = **philosophy/culture** (prevent defects), QC = **inspection activity** (catch defects) — exams often test this exact distinction.
+### 4. Tools and ideas of quality management (not from GfG unless marked)
+**PDCA / Deming cycle:** **Plan -> Do -> Check -> Act**, repeated for continuous improvement (Shewhart/Deming).
 
-*Source (GfG): Total Quality Management (TQM), Just in Time (JIT) & KANBAN — https://www.geeksforgeeks.org/business-studies/what-is-total-quality-management-tqm-and-just-in-time-jit-kanban/*
+```mermaid
+flowchart LR
+    A["Plan"] --> B["Do"]
+    B --> C["Check"]
+    C --> D["Act"]
+    D --> A
+```
+
+**Seven basic QC tools:** check sheet, histogram, Pareto chart (80/20 rule: few causes give most defects), cause-and-effect (fishbone/Ishikawa) diagram, scatter diagram, control chart, flow chart.
+
+**Statistical Process Control (SPC) and control charts:**
+- SPC monitors process variability. Control charts were proposed by **Walter Shewhart in 1924**.
+- A chart has a **centre line (mean)**, **UCL** and **LCL** (usually mean +/- 3 sigma). A point outside the limits = special (assignable) cause.
+- **Variable charts:** X-bar chart (mean) and R chart (range). **Attribute charts:** p chart (fraction defective), np, c chart (number of defects), u chart.
+- **Common cause** variation = random, built into the process; **special cause** = identifiable, must be fixed.
+
+**Six Sigma:** target of **3.4 defects per million opportunities (DPMO)**; improvement method **DMAIC** = Define, Measure, Analyse, Improve, Control.
+
+**Acceptance sampling:** inspecting a sample from a lot to accept or reject the whole lot (producer's and consumer's risk).
+
+**Quality gurus:** Deming (PDCA, 14 points), Juran (quality trilogy), Crosby ("zero defects", quality is free), Ishikawa (fishbone, quality circles), Taguchi (loss function, robust design), Shewhart (control chart).
+
+**ISO 9000 family:** international quality management system standards.
+
+**Cost of quality:** prevention cost + appraisal cost + failure cost (internal + external).
+
+### 5. Just in Time (JIT) — GfG
+- "A production and inventory management method that focuses on reducing waste and improving efficiency by producing goods **only when they are needed**."
+- **Five techniques:** demand-driven production, **lean manufacturing** (value stream mapping), **quick changeover (SMED — Single-Minute Exchange of Die)**, continuous improvement (**Kaizen** = small steady improvement; **Poka-Yoke** = mistake-proofing), supplier coordination.
+- Benefit: low stock, low cost, fewer delays. Originated in Toyota (not from GfG).
+
+### 6. Kanban — GfG
+- "A visual scheduling system that supports JIT production", using cards or signals to manage flow of work and materials.
+- **Four techniques:** visual boards, **pull system** (work moves based on actual demand; downstream signals upstream), **limited work in progress (WIP)**, continuous flow.
+- The word Kanban means "signboard / card" in Japanese (not from GfG).
+
+### 7. Benefits and difficulties of TQM (not from GfG)
+- **Benefits:** higher customer satisfaction, fewer defects and rework, lower cost, better employee morale, competitive advantage.
+- **Difficulties:** needs long-term top-management commitment, training cost, resistance to change, slow results.
+
+### 8. Worked examples
+**Example 1 — Control limits.** Process mean = 50 mm, sigma = 0.3 mm: UCL = 50 + 3 x 0.3 = **50.9**, LCL = 50 - 0.9 = **49.1**. A part at 51.0 mm is out of control -> look for a special cause.
+
+**Example 2 — Fraction defective.** 500 items inspected, 20 defective: p = 20 / 500 = **0.04 = 4%**.
+
+**Example 3 — Six Sigma.** 1,000,000 opportunities, 3.4 defects = Six Sigma level; 34 defects would be about 5 sigma.
+
+**Example 4 — Pareto idea.** Defects: A 60, B 25, C 10, D 5. Cumulative: A = 60%, A+B = 85% -> fix A and B first (vital few).
+
+**Example 5 — TQM or QC?** A worker suggests a jig to stop a repeating error -> **TQM / continuous improvement**. An inspector rejects 3 bad parts at the end of the line -> **QC**.
+
+### Common exam traps & quick MCQ facts
+- **TQM = Total Quality Management** (philosophy); **QC = inspection to detect defects**.
+- TQM pillars: **customer focus, continuous improvement, employee involvement** (+ process approach, data decisions, suppliers, leadership = 7 principles, GfG).
+- **PDCA = Plan, Do, Check, Act** (Deming/Shewhart cycle).
+- **Control chart** by **Shewhart (1924)**; limits are mean +/- 3 sigma.
+- **Pareto chart** = 80/20; **fishbone** = cause and effect (Ishikawa).
+- **Six Sigma = 3.4 DPMO; DMAIC**.
+- **JIT** = produce only when needed; reduces inventory waste.
+- **Kanban** = visual card system, **pull** system; **Kaizen** = continuous improvement; **Poka-Yoke** = mistake-proofing; **SMED** = quick changeover.
+- Kaizen and Kanban are **Japanese** terms.
+- **Zero defects** — Crosby; **Quality trilogy** — Juran; **14 points** — Deming.
+- **ISO 9001** — quality management system standard.
+- Prevention cost is cheaper than failure cost.
+- **p chart** attributes; **X-bar/R chart** variables.
+
+### How to answer the previous questions
+No previous questions are listed yet; expect these patterns:
+- **"What is TQM? List its principles."** — GfG definition + seven principles table.
+- **"Difference between QC and TQM."** — detect vs prevent; inspection vs philosophy; department vs everyone.
+- **"What is JIT / Kanban / Kaizen?"** — one-line definitions above.
+- **"Describe control chart / SPC."** — centre line, UCL, LCL, special cause.
+- **"What is PDCA?"** — four steps in a loop.
+- **Numeric:** UCL/LCL = mean +/- 3 sigma; p = defective / inspected.
+
+*Source (GfG): Total Quality Management (TQM), Just in Time (JIT) & KANBAN — https://www.geeksforgeeks.org/business-studies/what-is-total-quality-management-tqm-and-just-in-time-jit-kanban/ . PDCA, SPC/control charts (Shewhart 1924), Six Sigma/DMAIC, gurus, ISO 9000 and the numeric examples are standard facts (not from GfG; a GfG search for them returned no dedicated page).*
 
 ## HVAC (Heating, Ventilation & Air Conditioning) Systems (0, 0)
 
-**Why it may come in exams:** Thermodynamics & Heat Transfer already covers the refrigeration cycle and COP — HVAC (building-scale climate control) is the direct, currently-light practical application of that same cycle.
+**Why it may come in exams:** Thermodynamics & Heat Transfer already covers the refrigeration cycle and COP — HVAC (building-scale climate control) is the direct, currently-light practical application of that same cycle. Typical questions: "full form of HVAC", "parts of a refrigeration cycle in order", "split vs window AC", "which refrigerant is toxic / flammable", "COP calculation", "dew point / humidity".
 
-### The three HVAC functions
+### 1. What is HVAC?
+- **HVAC = Heating, Ventilation and Air Conditioning.** It controls the **temperature, humidity, air quality and air movement** of a building.
+- Analogy: it is the "breathing and weather system" of a building.
+
 | Function | Purpose |
 |---|---|
-| Heating | raises indoor temperature |
-| Ventilation | brings in fresh air, removes stale/contaminated air |
+| Heating | raises indoor temperature (furnace, boiler, heat pump, heater) |
+| Ventilation | brings in fresh air, removes stale/contaminated air (fans, ducts, vents) |
 | Air Conditioning | cools and dehumidifies indoor air |
 
 ```mermaid
 flowchart LR
-    A[HVAC System] --> B[Heating]
-    A --> C[Ventilation: fresh air exchange]
-    A --> D[Air Conditioning: cooling + dehumidify]
+    A["HVAC System"] --> B["Heating"]
+    A --> C["Ventilation: fresh air exchange"]
+    A --> D["Air Conditioning: cooling + dehumidify"]
 ```
 
-### Types of AC systems
-| Type | Layout |
+GfG: air conditioning "creates survivable environments through monitoring temperature, humidity and quality of the air" and uses refrigeration principles to cool and dehumidify indoor spaces.
+
+### 2. Refrigeration basics (GfG)
+- **Refrigeration** = removing heat from a space, substance or system to cool it, through evaporation and condensation cycles.
+- Heat flows from the cold space to the hot surroundings only if work is supplied (second law — Clausius statement).
+
+**Five main parts**
+| Part | Job |
 |---|---|
-| Window AC | all components (compressor, condenser, evaporator) in a single housing |
-| Split AC | indoor unit (evaporator) separate from outdoor unit (compressor + condenser), connected by tubing |
-| Central AC | one large outdoor unit cools air distributed to many rooms via ductwork |
+| **Compressor** | raises refrigerant gas pressure and temperature (the only part that uses work) |
+| **Condenser** | high-pressure gas turns to liquid, **releasing heat** to surroundings |
+| **Expansion valve** | drops refrigerant pressure and temperature (throttling) |
+| **Evaporator** | low-pressure liquid **absorbs heat** from the space and vaporises (cooling effect) |
+| **Refrigerant** | working fluid circulating continuously |
 
-### How to prepare
-- HVAC reuses the **same vapour-compression cycle** as a refrigerator (compressor → condenser → expansion valve → evaporator) — learning that cycle once (already covered under Thermodynamics) answers most HVAC questions too.
+**Vapour-compression cycle (four stages, GfG)**
+1. **Compression** — gas pressurised and heated.
+2. **Condensation** — hot gas cools and becomes liquid.
+3. **Expansion** — pressure and temperature fall.
+4. **Evaporation** — low-pressure liquid absorbs heat, turns to gas.
 
-*Source (GfG): Refrigeration and Air Conditioning — https://www.geeksforgeeks.org/electrical-engineering/refrigeration-and-air-conditioning/*
+```mermaid
+flowchart LR
+    A["Compressor"] --> B["Condenser: heat rejected"]
+    B --> C["Expansion Valve"]
+    C --> D["Evaporator: heat absorbed"]
+    D --> A
+```
+
+**Coefficient of Performance (not from GfG)**
+- **COP (refrigerator) = Q_L / W** = heat removed from the cold space / work input.
+- **COP (heat pump) = Q_H / W** = COP_ref + 1.
+- Carnot (maximum) COP_ref = T_L / (T_H - T_L), temperatures in Kelvin.
+- COP can be greater than 1 (it is not an efficiency). Typical air conditioner COP is about 3 (not from GfG).
+- **1 ton of refrigeration** = 3.5 kW (12 000 BTU/h) (not from GfG).
+
+### 3. Refrigerants (GfG)
+| Type | Characteristics |
+|---|---|
+| **CFCs** | effective but harm the ozone layer; largely phased out |
+| **HCFCs** | lower ozone impact than CFCs; still add to global warming |
+| **HFCs** | common modern choice; minimal ozone depletion but high global warming potential |
+| **Hydrocarbons (HCs)** | natural, low environmental impact but **flammable** (propane R-290, isobutane R-600a) |
+| **Ammonia (NH3)** | natural, zero ozone depletion, used in industry, but **toxic** |
+
+- **Properties:** good thermodynamic properties, chemical stability, low **ODP** (Ozone Depletion Potential), low **GWP** (Global Warming Potential, relative to CO2), and safety (flammability, toxicity).
+- Water as a refrigerant number is R-718 and CO2 is R-744 (not from GfG).
+
+### 4. Types of air-conditioning systems (GfG)
+| Type | Layout | Notes |
+|---|---|---|
+| **Window AC** | all components (compressor, condenser, evaporator) in **one housing** in window/wall | warm room air passes over evaporator coils; cheaper, noisier |
+| **Split AC** | indoor unit (evaporator coils + air handler) separate from outdoor unit (compressor + condenser), joined by copper tubing and wiring | **more efficient and quieter** than window |
+| **Central AC** | one large cooling unit, cold air distributed by **ductwork**, warm air returns through return vents | for large spaces / whole buildings |
+
+Also (not from GfG): VRF/VRV systems, chillers with air-handling units (AHU) for big buildings, evaporative coolers (work well in dry climates).
+
+### 5. Heat exchangers (GfG)
+- Transfer heat between two fluids **without mixing**: two fluids flow on separate paths, heat moves through a metal surface from hot to cold until equilibrium or design criteria are met. The condenser and evaporator are heat exchangers.
+
+### 6. Psychrometrics — humidity basics (not from GfG)
+- **Dry-bulb temperature** = ordinary air temperature; **wet-bulb temperature** = reading of a wetted thermometer (lower than dry bulb unless air is saturated).
+- **Relative humidity (RH)** = actual vapour pressure / saturation vapour pressure at the same temperature.
+- **Dew point** = temperature at which air becomes saturated (condensation starts). Cooling air below its dew point **removes moisture** — this is how an AC dehumidifies.
+- **Sensible heat** changes temperature; **latent heat** changes moisture content. Total load = sensible + latent.
+- Comfort zone: roughly 22-26 degrees C and 40-60% RH.
+- Ventilation: fresh-air exchange (air changes per hour) removes CO2, odours, pollutants.
+
+### 7. Refrigeration vs air conditioning (GfG)
+| Aspect | Refrigeration | Air conditioning |
+|---|---|---|
+| Purpose | cooling specific spaces/storage | cooling and dehumidifying buildings for comfort |
+| Applications | refrigerators, freezers, cold rooms | homes, offices, industries |
+| Humidity control | application-dependent | normally includes dehumidification |
+| Components | compressor, condenser, expansion valve, evaporator | same core components |
+
+### 8. Applications, advantages, disadvantages (GfG)
+- **Applications:** food preservation and storage; building HVAC; medical (vaccine) storage; data-centre cooling; industrial processes (petrochemical reactors, moulding, heat treatment).
+- **Advantages:** comfortable environment, perishable goods preserved, industrial temperature control, energy-efficient modern systems (variable-speed compressors), reliable data centres.
+- **Disadvantages:** environmental impact of old refrigerants (ozone depletion, global warming), high energy use, maintenance (filters, coils, recharge), high initial cost, noise and outdoor-unit appearance.
+
+### 9. Worked examples
+**Example 1 — COP.** A refrigerator removes 900 J from the cold space using 300 J of work: COP = 900 / 300 = **3**. Heat rejected at condenser = 900 + 300 = **1200 J**.
+
+**Example 2 — Heat pump COP.** Same cycle as a heat pump: COP_HP = Q_H / W = 1200 / 300 = **4** (= 3 + 1).
+
+**Example 3 — Carnot limit.** Cold space 270 K, surroundings 300 K: COP_max = 270 / (300 - 270) = **9**. Real systems stay below it.
+
+**Example 4 — Tons.** An AC removes 10.5 kW of heat: tons = 10.5 / 3.5 = **3 tons**. If COP = 3, electric input = 10.5 / 3 = **3.5 kW**.
+
+**Example 5 — Order the cycle.** Compressor -> condenser -> expansion valve -> evaporator -> back to compressor. Where does cooling happen? **Evaporator**. Where is heat rejected? **Condenser**.
+
+### Common exam traps & quick MCQ facts
+- **HVAC = Heating, Ventilation, Air Conditioning.**
+- Cycle order: **compressor -> condenser -> expansion valve -> evaporator**.
+- **Cooling effect is produced in the evaporator**; heat is rejected in the condenser.
+- The **compressor** needs the work input; expansion valve (throttling) is **isenthalpic** (not from GfG).
+- **Window AC** = one unit; **split AC** = indoor + outdoor units (quieter, more efficient); **central AC** = ducted.
+- In a split AC, the **compressor and condenser are outdoors**; the evaporator is indoors.
+- **CFCs** damage the ozone layer; **HFCs** have high GWP; **ammonia** is toxic but ozone-friendly; **R-290 / R-600a** are flammable hydrocarbons.
+- COP = refrigeration effect / work; **COP_HP = COP_ref + 1**.
+- 1 ton of refrigeration = **3.5 kW**.
+- AC both **cools and dehumidifies**.
+- Cooling below dew point removes moisture.
+- Ventilation = fresh air supply and stale-air removal.
+- HVAC reuses the same cycle as a refrigerator (also a heat pump when run in reverse).
+
+### How to answer the previous questions
+No previous questions are listed yet; expect these patterns:
+- **"Full form / functions of HVAC?"** — heating, ventilation, air conditioning; table in section 1.
+- **"Explain the vapour-compression cycle / name the parts."** — five parts and four stages, with flow diagram.
+- **"Types of AC; difference between window and split AC."** — layout table (one box vs indoor/outdoor).
+- **"Refrigerants and their problems?"** — CFC ozone, HFC GWP, HC flammable, ammonia toxic.
+- **"COP numeric."** — COP = Q_L / W; Carnot COP = T_L / (T_H - T_L).
+- **"Refrigeration vs air conditioning."** — GfG comparison table.
+
+*Source (GfG): Refrigeration and Air Conditioning — https://www.geeksforgeeks.org/electrical-engineering/refrigeration-and-air-conditioning/ . COP formulas, ton of refrigeration, psychrometric terms, comfort range, VRF/AHU and numeric examples are standard facts (not from GfG; a GfG search for HVAC psychrometrics found no dedicated page).*
