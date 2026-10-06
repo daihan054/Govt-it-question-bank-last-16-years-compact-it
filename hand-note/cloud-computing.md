@@ -1462,43 +1462,74 @@ Assess, report, fix, prove compliance, then repeat. This loop keeps the cloud se
 **Why it may come in exams:** Questions already ask about "types of cloud computing" and "service models". Deployment models are the natural companion and are asked in almost every cloud paper.
 
 ### What is a deployment model?
-- It says **where the cloud runs and who can use it**. (Service models say **what** is delivered.)
+- A cloud deployment model defines **where your cloud infrastructure lives, who owns and manages it, and who can access it**. (Service models say **what** is delivered; deployment models say **where and for whom**.)
+- Each model is a trade-off between cost, control, security, scalability and management effort.
+- **Analogy:** public cloud = a **public bus** (shared, cheap); private cloud = your **own car** (full control, costly); hybrid = own car for daily use, taxi for rare big trips; community = a **shared minibus** owned by a group with the same route; multi-cloud = using several taxi companies.
 
 ### The five models
 | Model | Who owns/uses | Examples |
 |---|---|---|
-| **Public cloud** | Third party owns; open to anyone over the internet; **multi-tenant**; pay-as-you-go | AWS EC2, Azure, GCP |
-| **Private cloud** | One organization only; dedicated infrastructure | VMware vCloud, OpenStack |
-| **Hybrid cloud** | Public + private connected together | AWS Outposts, Azure Stack, Google Anthos |
-| **Community cloud** | Shared by organizations with common needs (e.g. banks, government, research) | CloudSigma, Nextcloud |
-| **Multi-cloud** | Several public providers used together | Kubernetes, Red Hat OpenShift |
+| **Public cloud** | Third party owns; open to anyone over the internet; **multi-tenant**; pay-as-you-go | AWS EC2, Azure, GCP, IBM |
+| **Private cloud** | One organization only (single-tenant); dedicated infrastructure; on-site or hosted | VMware vCloud Suite, OpenStack, Cisco Secure Cloud, Dell Cloud, Eucalyptus |
+| **Hybrid cloud** | Public + private connected together by software | AWS Outposts, Azure Stack, Google Anthos, IBM Cloud Satellite |
+| **Community cloud** | Shared by organizations with common needs (banks, government, research, healthcare) | CloudSigma, Nextcloud, Synology C2, OwnCloud |
+| **Multi-cloud** | Several public providers used together | Kubernetes, Red Hat OpenShift, Cloud Foundry, Docker Swarm (tools) |
 
 ### Public cloud
-- **Good:** easy scaling, no big upfront cost, good for startups.
-- **Bad:** less control, shared infrastructure raises breach risk, low transparency.
+- Infrastructure delivered over the internet to the general public, fully managed by a provider. Key feature: **multi-tenancy** with isolated virtual environments.
+- **Good:** easy and near-unlimited scaling, no big upfront cost (pay-per-use), provider does all hardware setup and maintenance, good for startups.
+- **Bad:** less control, limited customization, shared infrastructure raises breach risk, low transparency about the underlying system, trust concerns.
 
 ### Private cloud
-- **Good:** data stays inside, highest security and control, can follow special rules (compliance).
-- **Bad:** high setup and running cost, needs skilled staff, limited reach.
+- Single-tenant environment dedicated to one organization, with its own hardware and internal (or hosted) IT management. Billing is not pay-as-you-go.
+- **Good:** complete control and customization, data stays inside, highest security and privacy, SLA support (clustering, replication, monitoring, DR), meets compliance, supports legacy apps.
+- **Bad:** high setup and running cost, scalability limited by own hardware, needs skilled staff, restricted access area.
+- Typical users: banks, hospitals, defence.
 
 ### Hybrid cloud
-- Keep **sensitive data in private cloud**, use **public cloud for extra capacity** (cloud bursting).
-- **Good:** lower cost, faster, flexible security. **Bad:** hard to manage, needs skills, mixed security levels.
+- Combines public and private clouds through software so the two work as one system.
+- Keep **sensitive data in the private cloud**, use the **public cloud for extra capacity**.
+- **Cloud bursting:** an app runs in the private cloud normally and "bursts" into the public cloud when demand exceeds private capacity; you pay for the extra capacity only during the spike.
+- **Good:** lower cost than all-private, faster operation, flexible security, critical assets stay isolated.
+- **Bad:** hard to manage, needs skilled staff, mixed security levels, possible latency when data crosses the public cloud.
 
 ### Community cloud
-- **Good:** cost shared, more secure than public, less than private. **Bad:** not for all businesses, hard to share responsibility.
-- Uses: media, healthcare, energy, scientific research.
+- Shared infrastructure among organizations with similar concerns, compliance rules or mission (managed by one of them or a third party).
+- **Good:** cost shared among members, more secure than public (less than private), enables collaboration and resource sharing.
+- **Bad:** not for every business, limited scale, rigid customization (changes affect all members), hard to share responsibility.
+- Uses: media (shared content creation), healthcare (share sensitive data), energy industries, scientific research.
 
 ### Multi-cloud
-- **Good:** avoids **vendor lock-in**, picks best service, better availability. **Bad:** complex, higher cost, compatibility problems.
+- Using several public cloud providers at once (for example AWS for storage, Google Cloud for ML, Azure for directory services).
+- **Good:** avoids **vendor lock-in**, picks the best service, better availability and disaster recovery, lower latency by region.
+- **Bad:** complex, higher management cost, compatibility and interoperability problems, bigger security surface.
+- **Hybrid vs multi-cloud:** hybrid = private + public; multi-cloud = more than one public cloud (can also include private).
 
-### Comparison
-| Aspect | Public | Private | Hybrid |
-|---|---|---|---|
-| Infrastructure | Shared | Dedicated | Mix |
-| Cost | Pay-as-you-go | High upfront | Variable |
-| Security / control | Lower | Highest | Shared, complex |
-| Scalability | Very high | Limited | High |
+### Comparison (public, private, hybrid, community)
+| Factor | Public | Private | Community | Hybrid |
+|---|---|---|---|---|
+| Initial setup | Easy | Complex | Complex | Complex |
+| Scalability | High | Limited (hardware) / high in large ones | Fixed / limited | High |
+| Cost | Cost-effective | Costly | Shared among members | Between both |
+| Reliability | Lower | Lower | High | High |
+| Data security | Lower | High | High | High |
+| Data privacy | Lower | High | High | High |
+| Tenancy | Multi-tenant | Single-tenant | Group of tenants | Mixed |
+
+(GfG table says reliability of a private cloud is "low" and community/hybrid "high"; exam keys may differ slightly.)
+
+### How to choose a deployment model
+1. **Cost:** upfront capital vs running cost.
+2. **Scalability:** current traffic and future growth.
+3. **Ease of use:** IT staff skill and management ability.
+4. **Compliance:** rules such as HIPAA, GDPR.
+5. **Privacy:** classify data as public or confidential.
+- **Quick guide:** startup with little money -> public. Bank with strict rules -> private (or hybrid). Sensitive data + seasonal spikes -> hybrid. Group of universities sharing research -> community. Avoid one-vendor dependence -> multi-cloud.
+
+### Service model vs deployment model (do not mix up)
+| Service models (what) | Deployment models (where) |
+|---|---|
+| IaaS, PaaS, SaaS, FaaS | Public, private, hybrid, community, multi-cloud |
 
 ```mermaid
 flowchart TD
@@ -1510,39 +1541,134 @@ flowchart TD
 ```
 Pick a model based on cost, control, security and how much you need to scale.
 
-*Source (GfG): Cloud Computing Service & Deployment Model; Cloud Computing Security — https://www.geeksforgeeks.org/cloud-computing/types-of-cloud/ ; https://www.geeksforgeeks.org/software-engineering/cloud-computing-security/*
+### Common exam traps & quick MCQ facts
+- Deployment models = **public, private, hybrid, community** (+ multi-cloud in newer lists). IaaS/PaaS/SaaS are **service** models.
+- **Hybrid = public + private.** Cloud bursting is a hybrid idea.
+- **Private cloud = highest security and control, single organization.**
+- **Public cloud = multi-tenant, pay-as-you-go, cheapest start.**
+- **Community cloud** = shared by organizations with common concerns; between public and private in security.
+- **Multi-cloud avoids vendor lock-in.**
+- Private cloud may be on-site or hosted by a third party, but never shared.
+- SaaS is about 60 percent of cloud solutions (GfG remark).
+- Banks usually pick private or hybrid because of data rules.
+- "Types of cloud" in an exam = say both service and deployment types.
+
+### How to answer the related previous questions
+- **"What is cloud computing? ... types of cloud computing" (written)** -> give the three service models and then the four or five deployment models, one line each, with an example.
+- **"Mention its service models"** -> IaaS, PaaS, SaaS (see service models topic). If asked "types", add deployment models too.
+- **MCQ "which is not a cloud service/layer"** -> remember deployment models are not service layers.
+- **New-style question "compare public, private and hybrid cloud"** -> use the comparison table above.
+
+*Source (GfG): Cloud Computing Service & Deployment Model; Cloud Deployment Models; Cloud Computing Security — https://www.geeksforgeeks.org/cloud-computing/types-of-cloud/ ; https://www.geeksforgeeks.org/computer-science-fundamentals/cloud-deployment-models/ ; https://www.geeksforgeeks.org/software-engineering/cloud-computing-security/. The analogies and quick guide are not from GfG.*
 
 ## Kubernetes & Container Orchestration (0, 0)
 
-**Why it may come in exams:** The chapter already asks about Docker and containers. The next standard question is "how do you manage many containers?" — Kubernetes.
+**Why it may come in exams:** The chapter already asks about Docker and containers. The next standard question is "how do you manage many containers?" - Kubernetes.
+
+### The problem before Kubernetes
+- Docker made deployment easy by packing apps in containers. But at scale (hundreds or thousands of containers) manual work breaks down:
+  - hard to run and track so many containers,
+  - hard to stay consistent across several clouds,
+  - hard to control access, resources and security,
+  - hard to update without downtime.
+- **Container orchestration** = automating deployment, scaling, networking and repair of many containers. Kubernetes is the most popular orchestrator.
 
 ### What is Kubernetes (K8s)?
-- Open-source platform that **automates deployment, scaling and management of containerized apps**. Made by Google, released 2014, given to CNCF in 2015. Name means "helmsman" (Greek).
-- **Why needed:** Docker runs a few containers well. With hundreds of containers you need scaling, self-healing, updates and networking automatically.
-- **Analogy:** an orchestra conductor; each container is a musician.
+- Open-source platform that **automates deployment, scaling and management of containerized apps**. Made by Google, released 2014, given to CNCF (Cloud Native Computing Foundation) in 2015. Name means "helmsman" (Greek). "K8s" = K + 8 letters + s.
+- **Analogy:** an orchestra conductor; each container is a musician. Or a port manager who decides which crane (node) lifts which box (container).
 
 ### Key features
-- Automated scheduling, **self-healing** (restart/replace failed containers), rollouts and rollbacks, scaling and load balancing, resource optimization.
+1. **Automated scheduling** - places containers on the best node.
+2. **Self-healing** - restarts or reschedules failed containers.
+3. **Rollouts and rollbacks** - update step by step and revert if something breaks.
+4. **Scaling and load balancing** - horizontal scaling with traffic spread.
+5. **Resource optimization** - monitors and uses resources efficiently.
+- Also: service discovery, secret and config management, storage orchestration.
 
-### Terms
+### Monolithic vs microservices (why K8s fits)
+| Aspect | Monolithic | Microservices |
+|---|---|---|
+| Structure | One unified codebase | Many small independent services |
+| Scaling | Copy the whole app | Scale only the busy service |
+| Deployment | All-or-nothing | Per service |
+| Resilience | One failure can break all | Failures usually isolated |
+| Tech stack | One language | Different per service |
+| Complexity | Simple at first | More setup |
+
+### Core terms
 | Term | Meaning |
 |---|---|
 | **Pod** | Smallest deployable unit; one or more containers sharing network and storage |
 | **Node** | Machine (physical/virtual) that runs pods |
-| **Cluster** | Group of nodes: control plane + workers |
-| **Deployment** | Manages a set of pods with declarative updates |
-| **ReplicaSet** | Keeps the right number of identical pods |
-| **Service** | Stable network address for pods |
-| **Ingress** | HTTP/HTTPS access from outside |
-| **ConfigMap / Secret** | Settings / sensitive data |
-| **Persistent Volume** | Storage that survives pod restarts |
+| **Cluster** | Group of nodes: control plane (master) + workers |
+| **Deployment** | Manages a set of pods with declarative updates (you state the desired state) |
+| **ReplicaSet** | Keeps the right number of identical pods running |
+| **Service** | Stable network address for pods (pods come and go) |
+| **Ingress** | HTTP/HTTPS access from outside; reverse proxy |
+| **ConfigMap** | Settings stored apart from code |
+| **Secret** | Sensitive data: passwords, API keys, tokens |
+| **Persistent Volume (PV)** | Storage that survives pod restarts |
+| **Kubelet** | Agent on each worker node making sure pods run as specified |
+| **Kube-proxy** | Handles networking rules and pod-to-pod communication |
 
-### Architecture (client–server)
-- **Control plane (master):** kube-API server (gateway), scheduler (picks node), controller manager (keeps desired state), **etcd** (key-value store of cluster data).
-- **Worker node:** container runtime (containerd, CRI-O), **kubelet** (agent), **kube-proxy** (network rules).
+### Architecture (client-server)
+- **Control plane (master node):**
+  - **kube-API server:** entry point; `kubectl` talks to it; validates and forwards requests. Nothing reaches the cluster except through it.
+  - **kube-scheduler:** picks the best worker node for a new pod (resources, policies, constraints).
+  - **kube-controller-manager:** keeps the desired state (node controller watches node health; replication controller keeps pod count).
+  - **etcd:** consistent, highly available **key-value store** holding the whole cluster state. If it is not in etcd, it does not exist in Kubernetes.
+- **Worker node:**
+  - **Container runtime:** runs containers (containerd, CRI-O).
+  - **kubelet:** follows PodSpecs from the control plane, reports health.
+  - **kube-proxy:** network rules, service discovery, load balancing.
+- **Add-ons:** CoreDNS (DNS), Calico (network policy), KubeVirt (VMs).
+
+### How a deployment works (step by step)
+1. You write a manifest (desired state: "run 3 copies of my app") and run `kubectl apply`.
+2. The **API server** stores it in **etcd**.
+3. The **controller manager** sees 0 pods but 3 wanted, so it creates pod objects.
+4. The **scheduler** assigns each pod to a node.
+5. The **kubelet** on that node asks the runtime to start the containers.
+6. If a pod crashes, the controller notices and makes a new one (self-healing).
+
+Example manifest (concept; not from GfG):
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+```
+- `replicas: 3` = the ReplicaSet keeps 3 identical pods. `image: nginx:latest` = the container image. Useful commands: `kubectl apply -f file.yaml`, `kubectl get pods`, `kubectl scale deployment web --replicas=5`.
 
 ### Docker vs Kubernetes
-- Docker **builds and runs containers**. Kubernetes **orchestrates many containers across many machines**. They work together.
+| Docker | Kubernetes |
+|---|---|
+| Builds and runs containers on one host | Orchestrates many containers across many machines |
+| Docker Swarm is its own simple orchestrator | Does scaling, self-healing, rolling updates |
+They work together: Docker (or another runtime) runs containers; Kubernetes manages them.
+
+### Advantages and disadvantages
+| Good | Bad |
+|---|---|
+| Auto scaling and self-healing | Steep learning curve, complex setup |
+| Works on any cloud or on-premise (portable) | Needs skilled staff and monitoring |
+| Rolling updates and rollbacks | Overkill for a tiny app |
+| Efficient resource use | Security needs careful configuration |
 
 ```mermaid
 flowchart TD
@@ -1554,21 +1680,62 @@ flowchart TD
 ```
 The control plane decides; worker nodes run the pods.
 
-*Source (GfG): Introduction to Kubernetes (K8s); Kubernetes – Architecture — https://www.geeksforgeeks.org/devops/introduction-to-kubernetes-k8s/ ; https://www.geeksforgeeks.org/devops/kubernetes-architecture/*
+### Common exam traps & quick MCQ facts
+- Kubernetes = container **orchestration**; Docker = container **platform**.
+- Created by **Google**; now under **CNCF**.
+- Smallest unit = **Pod** (not container).
+- **etcd** stores cluster state; **API server** is the gateway.
+- Scheduler picks the node; kubelet runs pods on the node; kube-proxy handles networking.
+- Deployment -> ReplicaSet -> Pods.
+- Service gives a stable address; Ingress gives outside HTTP/HTTPS access.
+- ConfigMap = settings; Secret = sensitive data; PV = lasting storage.
+- Control plane = master; workers run applications.
+- Self-healing = auto restart of failed containers.
+
+### How to answer likely questions
+- **"What is Kubernetes? Why needed?"** -> definition, the many-containers problem, 5 key features.
+- **"Explain Kubernetes architecture"** -> control plane (API server, scheduler, controller manager, etcd) + worker (runtime, kubelet, kube-proxy); draw the diagram.
+- **"Docker vs Kubernetes" / "VM vs container follow-up"** -> Docker runs containers; Kubernetes manages them at scale.
+- **"Define Pod, Node, Cluster, Service"** -> use the terms table.
+
+*Source (GfG): Introduction to Kubernetes (K8s); Kubernetes – Architecture — https://www.geeksforgeeks.org/devops/introduction-to-kubernetes-k8s/ ; https://www.geeksforgeeks.org/devops/kubernetes-architecture/. The YAML example, commands and analogies are not from GfG.*
 
 ## Serverless Computing & FaaS (0, 0)
 
 **Why it may come in exams:** Service models (IaaS/PaaS/SaaS) are asked often; the modern fourth model, FaaS/serverless, is a common follow-up.
 
 ### Definition
-- Serverless is an execution model where you **write and run code without managing servers**. Servers still exist, but the provider handles provisioning, scaling and patching.
-- **FaaS (Function as a Service):** code is split into small **functions** that run when an **event** happens (API request, file upload, timer). You pay **per execution**.
+- Serverless is an execution model where you **write and run code without managing servers**. Servers still exist, but the cloud provider handles provisioning, scaling, patching and the whole infrastructure.
+- It is **event-driven**: code runs only when something (an event) triggers it. No cost while idle.
+- **FaaS (Function as a Service):** code is split into small single-purpose **functions** that run when an **event** happens (API request, database change, file upload, timer). You pay **per execution**.
 - Examples: **AWS Lambda**, Azure Functions, Google Cloud Functions.
+- **Analogy:** a taxi instead of owning a car. You pay only for the ride (execution), not for parking and servicing (servers).
 
-### Key facts
-- FaaS is **stateless**: functions run in temporary containers, so save data in outside storage (Amazon S3, DynamoDB).
-- Scales automatically per request, even to zero when idle.
-- Lambda free tier example: 1 million requests per month (may change) (verify).
+### Key features
+- **No server management** - no provisioning or scaling work.
+- **Event-driven architecture** - triggered, not always running.
+- **Automatic scaling** - provisions and removes resources with demand, even down to zero when idle.
+- **Pay-per-use** - billed by actual consumption (execution time and requests).
+- **Rapid development** - focus on code only.
+
+### How FaaS works (step by step)
+1. You write a small function and upload it (for example "resize image").
+2. You attach a **trigger** (file uploaded to S3, HTTP request through API Gateway, schedule).
+3. When the event happens, the provider starts a short-lived **container** with your function.
+4. The function runs, reads/writes data in outside storage, returns the result.
+5. The container stops. You pay only for the milliseconds used.
+
+### FaaS is stateless
+- Functions run in **ephemeral (temporary) containers**, so a new run cannot see state from a previous run.
+- Save data in outside services: Amazon S3, DynamoDB, databases.
+
+Example (Python, concept; not from GfG):
+```python
+def lambda_handler(event, context):
+    name = event.get("name", "world")
+    return {"statusCode": 200, "body": "Hello " + name}
+```
+- `event` = the trigger data; `context` = runtime info; the returned dictionary is the HTTP response. Calling it with `{"name":"Rahim"}` gives `Hello Rahim`.
 
 ### Serverless vs traditional
 | Element | Traditional | Serverless |
@@ -1576,20 +1743,48 @@ The control plane decides; worker nodes run the pods.
 | Servers | You manage | Provider manages |
 | Price | Fixed / always-on | Pay per use |
 | Design | Always running | Event-driven |
-| Scaling | Manual | Automatic |
+| Scaling | Manual or configured | Automatic |
 | Control | Full | Limited |
+| Idle cost | You pay | Zero |
 
 ### FaaS vs PaaS
-- PaaS app runs continuously. FaaS code starts and stops per request.
+| PaaS | FaaS |
+|---|---|
+| App runs continuously on provided platform | Code starts and stops per request/event |
+| Scaling depends on platform setup | Scales per individual request |
+| Billed for running time | Billed per execution |
+
+### Where serverless sits in the service models
+| Model | You manage |
+|---|---|
+| IaaS | OS, runtime, app, data |
+| PaaS | App and data |
+| FaaS / serverless | Only function code |
+| SaaS | Nothing (use the software) |
 
 ### Advantages
-- Lower cost, faster development, auto scaling, easy deployment.
+- Lower operating cost (pay only when running), faster development, automatic horizontal scaling, simpler deployment.
 
 ### Disadvantages
-- **Cold start** delay after idle time; no control over infrastructure; **timeouts** (bad for long jobs); **vendor lock-in**; shared infrastructure risks.
+- **Cold start** delay (first call after idle time; the platform must create an environment, load code and start the runtime). Reduce with provisioned concurrency (AWS) or lighter runtimes (Node.js, Python).
+- Limited control over infrastructure.
+- **Timeouts**: not for long-running jobs.
+- **Vendor lock-in**.
+- Shared infrastructure: neighbours may affect performance.
 
-### AWS serverless services
-- Compute: Lambda, Fargate. Storage: S3, EFS. Data: DynamoDB, Aurora Serverless. Integration: API Gateway, SNS/SQS, Step Functions, EventBridge.
+### AWS serverless services (GfG)
+| Category | Services |
+|---|---|
+| Compute | Lambda, Lambda@Edge, Fargate (containers) |
+| Storage | S3 (object), EFS (file) |
+| Data | DynamoDB (NoSQL), Aurora Serverless, RDS Proxy |
+| Integration | API Gateway, SNS (pub/sub), SQS (queue), AppSync, EventBridge |
+| Orchestration | Step Functions |
+| Analytics | Kinesis (streaming), Athena (queries) |
+- Lambda free tier example: 1 million requests per month (may change) (verify; from a GfG search summary only).
+
+### Use cases
+- Image/video processing on upload, REST APIs behind API Gateway, scheduled jobs, chat bots, IoT event handling, data pipelines.
 
 ```mermaid
 flowchart LR
@@ -1599,45 +1794,102 @@ flowchart LR
 ```
 An event triggers a short function. It saves data outside and finishes.
 
-*Source (GfG): Serverless Computing and FaaS Model; Introduction to Cloud Computing — https://www.geeksforgeeks.org/cloud-computing/serverless-computing-and-faas-model-the-next-stage-in-cloud-computing/ ; https://www.geeksforgeeks.org/cloud-computing/cloud-computing/. Lambda free-tier figure came from a GfG search summary only.*
+### Common exam traps & quick MCQ facts
+- Serverless does **not** mean no servers; the provider manages them.
+- FaaS = Function as a Service = event-triggered functions, pay per execution.
+- FaaS is **stateless**; use external storage.
+- AWS Lambda = FaaS; Elastic Beanstalk = PaaS; EC2 = IaaS.
+- Biggest drawbacks: **cold start**, vendor lock-in, timeouts, limited control.
+- Idle serverless apps cost nothing.
+- Fargate runs containers without managing servers (serverless containers).
+- Lambda@Edge runs code for CloudFront events.
+- DynamoDB is NoSQL; Aurora Serverless scales automatically.
+- Serverless scales automatically, even to zero.
+
+### How to answer likely questions
+- **"What is serverless / FaaS? Examples"** -> definition, event-driven, pay per execution, Lambda/Azure Functions/Google Cloud Functions.
+- **"Serverless vs traditional" or "FaaS vs PaaS"** -> use the tables.
+- **"Advantages and limitations"** -> 4 advantages, 5 limitations above.
+- **"Service models of cloud"** -> include FaaS as the fourth model after IaaS, PaaS, SaaS.
+
+*Source (GfG): Serverless Computing and FaaS Model; Introduction to Cloud Computing; What is Serverless Computing — https://www.geeksforgeeks.org/cloud-computing/serverless-computing-and-faas-model-the-next-stage-in-cloud-computing/ ; https://www.geeksforgeeks.org/cloud-computing/cloud-computing/ ; https://www.geeksforgeeks.org/blogs/what-is-serverless-computing/. Lambda free-tier figure came from a GfG search summary only. The Python example and analogy are not from GfG.*
 
 ## Load Balancing in Cloud Computing (0, 0)
 
 **Why it may come in exams:** Scalability, high availability and horizontal scaling questions all need a load balancer. Bank and BUET papers ask about it in system-design style questions.
 
 ### What is load balancing?
-- Sharing work (traffic) **across many servers, VMs or containers** so that no single one is overloaded.
+- Cloud load balancing = distributing workloads and traffic **across many resources (servers, VMs or containers)** so that no single one is overloaded.
 - Goal: better performance, **high availability** and scalability.
+- **Analogy:** a supermarket manager who sends each new customer to the shortest checkout queue.
 - Needed for **horizontal scaling**; usually not needed for vertical scaling.
 
+### The server overload problem
+- Internet traffic keeps growing. Two fixes:
+  - **Vertical scaling:** buy a stronger server. Costly and has a limit.
+  - **Horizontal scaling:** add more servers and share traffic. Cheaper and scalable, **but needs a load balancer**.
+
+### How a load balancer works (step by step)
+1. **Listener:** receives traffic on a port and protocol (HTTP, HTTPS, TCP, UDP).
+2. **Health check:** it keeps checking which servers are alive.
+3. **Target selection:** chooses a healthy server using an algorithm (round robin, least connections, IP hash).
+4. **Forward:** sends the request to that server.
+5. **Response:** the server replies; the balancer returns it to the client.
+- If a server dies, the balancer stops sending traffic to it. This gives fault tolerance.
+
 ### Levels
-- **Network (Layer 4):** balances at the transport level.
-- **Application (Layer 7):** looks at content (URL, headers) and routes.
-- **Database load balancing:** spreads queries.
+| Level | What it does |
+|---|---|
+| **Network (Layer 4)** | Balances at transport level (IP + port, TCP/UDP), very fast |
+| **Application (Layer 7)** | Looks at content (URL, headers, cookies) and routes accordingly |
+| **Database load balancing** | Spreads queries over database servers |
 
 ### Types
 | Type | Notes |
 |---|---|
-| Software-based | Runs on normal hardware; flexible |
-| Hardware-based | Dedicated device; fast |
-| Static algorithms | Fixed rules using knowledge of servers |
-| Dynamic algorithms | Decide using current load |
+| Software-based | Runs on normal hardware/OS; flexible and configurable (HAProxy, Nginx) |
+| Hardware-based | Dedicated boxes with ASICs; faster packet forwarding, good for transport-level |
+| Static algorithms | Fixed rules, do not look at live load |
+| Dynamic algorithms | Decide using current server load |
 
 ### Common algorithms
-| Algorithm | Idea |
-|---|---|
-| Round robin | Send requests to servers in circular order |
-| Weighted round robin | Stronger servers get more requests |
-| Least connections | Send to server with fewest active connections |
-| Source IP hash | Same client IP → same server |
+| Algorithm | Idea | Best when |
+|---|---|---|
+| Round robin | Send requests to servers in circular order | Servers are equal and requests similar |
+| Weighted round robin | Stronger servers get more requests (weight) | Servers have different capacity |
+| Least connections | Send to server with fewest active connections | Requests vary in length |
+| Source IP hash | Hash of client IP picks the server, so same client -> same server | Need sticky sessions |
+
+**Worked example (3 servers, 6 requests):**
+- **Round robin:** R1->S1, R2->S2, R3->S3, R4->S1, R5->S2, R6->S3. Each gets 2.
+- **Weighted round robin** with weights S1=3, S2=2, S3=1 over 6 requests: S1 gets 3, S2 gets 2, S3 gets 1.
+- **Least connections:** if S1 has 5 active connections, S2 has 2, S3 has 4, the next request goes to **S2**.
+- **IP hash:** if hash(IP) mod 3 = 1, that client always goes to the server at index 1. (These small examples are not from GfG.)
+
+### Load balancing techniques (GfG)
+- **Direct routing (request dispatching):** load balancer and real servers share a virtual IP; packets are routed directly.
+- **Dispatcher-based cluster:** a smart dispatcher checks server availability, workload and capability and presents the cluster as one virtual service.
+- **Linux Virtual Server (LVS):** open-source, uses IPVS for Layer-4 switching to build scalable services.
+
+### AWS Elastic Load Balancing (ELB) types
+| Type | Layer | Protocols | Use |
+|---|---|---|---|
+| **Application (ALB)** | 7 | HTTP, HTTPS, WebSocket | Path/host/header routing, microservices, containers |
+| **Network (NLB)** | 4 | TCP, TLS, UDP | Millions of requests per second, ultra-low latency, static IP, gaming/streaming |
+| **Gateway (GLB)** | 3 | GRE | Firewalls, IDS/IPS, deep packet inspection appliances |
+| **Classic (CLB)** | 4 (and basic 7) | TCP, HTTP, HTTPS | Older, simple use |
+- Example (ALB): route `/static/*` to a front-end target group and `/api/*` to a back-end target group.
+- Benefits: avoid overload, high availability and fault tolerance, send traffic only to healthy targets, spread across **Availability Zones**, remove single points of failure.
 
 ### Advantages / disadvantages
 | Advantages | Disadvantages |
 |---|---|
-| Better performance | Planning and setup complexity |
-| High availability | Extra cost |
-| Dynamic scaling | Load balancer can be a single point of failure |
-| Efficient resource use | Security risks if wrongly set |
+| Better performance (load reduced per server) | Planning and setup complexity in large systems |
+| High availability (no single point of failure) | Extra cost for special hardware/software |
+| Dynamic scaling for spikes | Load balancer itself can be a bottleneck or single point of failure if misconfigured |
+| Efficient resource use | Security risks if wrongly set up |
+
+- **Fixing the load balancer's own SPOF:** run two load balancers (active-passive or active-active) or use a cloud-managed one.
 
 ```mermaid
 flowchart TD
@@ -1648,41 +1900,96 @@ flowchart TD
 ```
 The load balancer picks a healthy server for each request.
 
-*Source (GfG): Load Balancing in Cloud Computing; Active-Passive & Active-Active Architecture — https://www.geeksforgeeks.org/load-balancing-in-cloud-computing/ ; https://www.geeksforgeeks.org/system-design/active-passive-active-active-architecture-for-high-availability-system/*
+### Common exam traps & quick MCQ facts
+- Load balancer = shares traffic over many servers; key for horizontal scaling and HA.
+- Layer 4 = transport (IP/port); Layer 7 = application (URL/content).
+- Round robin = circular order; least connections = fewest active; IP hash = same client same server (sticky).
+- Weighted algorithms are for servers of unequal power.
+- AWS: ALB (Layer 7), NLB (Layer 4), GLB (Layer 3), CLB (old).
+- Health checks remove failed servers automatically.
+- The load balancer can become a single point of failure.
+- Hardware balancers are faster; software balancers are flexible.
+- Sticky session = a client stays on one server.
+- Active-active designs need a load balancer.
+
+### How to answer likely questions
+- **"What is load balancing? Why needed?"** -> definition, overload problem, horizontal scaling, benefits.
+- **"Explain load balancing algorithms"** -> table + the 6-request example.
+- **"Scalability / HA design question"** -> mention a load balancer in front of several servers with health checks.
+- **"Layer 4 vs Layer 7"** -> transport-level speed vs content-aware routing.
+
+*Source (GfG): Load Balancing in Cloud Computing; Active-Passive & Active-Active Architecture; AWS Load Balancer Types; Load Balancing Algorithms — https://www.geeksforgeeks.org/load-balancing-in-cloud-computing/ ; https://www.geeksforgeeks.org/system-design/active-passive-active-active-architecture-for-high-availability-system/ ; https://www.geeksforgeeks.org/cloud-computing/what-are-aws-load-balancer-types/. The worked examples and analogy are not from GfG.*
 
 ## Major Cloud Providers: AWS, Azure & Google Cloud (0, 0)
 
 **Why it may come in exams:** Existing MCQs ask "Microsoft cloud platform?" and "iAWSManager". Provider names and their services are easy MCQ material.
 
-### Big three
+### Why providers matter
+- Cloud lets you get resources in **5-10 minutes** instead of the old **30-40 days** needed to buy and set up hardware (GfG). The three biggest providers are **AWS, Microsoft Azure and Google Cloud Platform (GCP)**.
+- Others: Alibaba Cloud, Oracle Cloud, IBM Cloud, Salesforce (SaaS).
+
+### Big three at a glance
 | Aspect | AWS | Microsoft Azure | Google Cloud (GCP) |
 |---|---|---|---|
+| Owner | Amazon | Microsoft | Google |
 | Launched | 2006 | 2010 | 2008 |
-| Storage | S3 | Blob storage | Cloud Storage |
-| Block storage | EBS | Page blobs | Persistent Disk |
+| Object storage | S3 | Blob storage | Cloud Storage |
+| Block storage | EBS | Page blobs (managed disks) | Persistent Disk |
 | Monitoring | CloudWatch | Application Insights | Stackdriver |
 | DNS | Route 53 | Traffic Manager | Cloud DNS |
-| DDoS | AWS Shield | Azure DDoS Protection | Cloud Armor |
+| DDoS protection | AWS Shield | Azure DDoS Protection | Cloud Armor |
+| Automation | AWS OpsWorks | Azure Automation | Compute Engine management |
+| Security center | AWS Security Hub | Azure Security Centre | Cloud Security Command Centre |
 | Market share (GfG, older) | ~33% | ~22% | ~9% |
+| Global regions (GfG, older) | 26 | 60+ | 22 (61 zones) |
 
-- Market share and region numbers change every year (as of 2026, verify).
+- The market share and region numbers change every year (as of the GfG page; as of 2026 verify). The GfG table has some wording slips for Azure storage and DDoS names; rely on the main names above.
+
+### Key services by category
+| Category | AWS | Azure | GCP |
+|---|---|---|---|
+| Virtual machines (IaaS) | EC2 | Azure Virtual Machines | Compute Engine |
+| PaaS / app hosting | Elastic Beanstalk | App Service | App Engine |
+| Serverless (FaaS) | Lambda | Azure Functions | Cloud Functions |
+| Containers | ECS, EKS, Fargate | AKS, Container service | GKE (Kubernetes) |
+| Object storage | S3 | Blob Storage | Cloud Storage |
+| Relational DB | RDS, Aurora | Azure SQL Database | Cloud SQL |
+| NoSQL | DynamoDB | Cosmos DB | Bigtable |
+| Data warehouse | Redshift | Synapse | BigQuery |
+| Virtual network | VPC | Virtual Network | VPC |
+| Hybrid | Outposts | Azure Stack / Arc | Anthos |
+(Compute, storage and DB rows come from GfG; the Redshift/Synapse/ECS/EKS/AKS/GKE entries are standard names not taken from the fetched pages (verify).)
 
 ### Strengths
-- **AWS:** biggest ecosystem, 200+ services, flexible, pay-as-you-go, reserved instances.
-- **Azure:** best **hybrid** and Windows/Microsoft integration.
-- **GCP:** data analytics, **AI/ML**, big data, Kubernetes, per-second billing.
+- **AWS:** biggest ecosystem, 200+ services, flexible and scalable, pay-as-you-go, reserved instances and savings plans; leader in innovation and market share.
+- **Azure:** best **hybrid** and Windows/Microsoft integration (Active Directory, Office 365), strong built-in security, 200+ services.
+- **GCP:** data analytics, **AI/ML**, big data, Kubernetes (created by Google), per-second billing, sustained-use and committed-use discounts.
 
 ### Weak points
-- AWS: complex, some services costly. Azure: dependence on Microsoft stack. GCP: smaller market and community.
+- **AWS:** complex because of so many services, some services costly, customer service quality can vary.
+- **Azure:** often more expensive, depends on Microsoft ecosystem, Linux support seen as weaker than Windows (GfG view).
+- **GCP:** pricing can be higher than alternatives, many services = complexity, dependency on Google ecosystem, smaller market share.
+
+### Use cases (GfG)
+- **AWS:** web app hosting, backup and recovery, load balancing across instances.
+- **Azure:** website/web app hosting, building and deploying machine-learning models, blockchain apps.
+- **GCP:** multiplayer gaming infrastructure, virtual desktops, big data processing and analysis.
+
+### Pricing models
+- All three: **pay-as-you-go** plus discounts for commitment.
+- **AWS:** pricing calculator, reserved instances, savings plans.
+- **Azure:** pricing calculator, reserved instances, **Azure Hybrid Benefit** (reuse existing Microsoft licenses).
+- **GCP:** **per-second billing**, sustained-use discounts, committed-use discounts.
 
 ### Service examples by model
-- IaaS: EC2, Azure VMs, Compute Engine. PaaS: Elastic Beanstalk, App Service, App Engine. Serverless: Lambda, Functions. Database: RDS, Azure SQL, Cloud SQL.
+- **IaaS:** EC2, Azure VMs, Compute Engine. **PaaS:** Elastic Beanstalk, App Service, App Engine. **FaaS:** Lambda, Azure Functions, Cloud Functions. **Database:** RDS, Azure SQL, Cloud SQL. **SaaS (by these vendors):** Microsoft 365 / Office (Microsoft), Google Workspace (Google).
 
-### Others
-- Alibaba Cloud, Oracle Cloud, IBM Cloud, Salesforce.
+### How to choose a provider (11 criteria, GfG)
+Service range, scalability, performance and reliability (uptime), security and compliance, cost, support and SLA, geographic presence, integration with existing systems, community and ecosystem, vendor lock-in, innovation roadmap.
+- Quick rule: need widest choice -> AWS; Microsoft shop or hybrid -> Azure; AI/data analytics -> GCP.
 
-### How to choose
-- Service range, price, security and compliance, regions, support and SLA, integration with current systems, lock-in risk.
+### Mobile app fact (from the note's MCQ)
+- **iAWSManager** is an iPhone app that controls AWS services (EC2, S3 and more) from the phone (**not from GfG**; question-bank fact).
 
 ```mermaid
 flowchart LR
@@ -1692,169 +1999,371 @@ flowchart LR
 ```
 Each provider is strong in a different area. Match the provider to your need.
 
-*Source (GfG): AWS vs Google Cloud Platform vs Azure; Introduction to Cloud Computing — https://www.geeksforgeeks.org/devops/aws-vs-google-cloud-platform-vs-azure/ ; https://www.geeksforgeeks.org/cloud-computing/cloud-computing/*
+### Common exam traps & quick MCQ facts
+- **Azure = Microsoft's** cloud platform. **GCP = Google's**. **AWS = Amazon's**.
+- AWS launched **2006**, GCP **2008**, Azure **2010**.
+- AWS is the **market leader** (about 33 percent in GfG's older figure).
+- S3 = object storage; EC2 = virtual servers; EBS = block storage; Route 53 = DNS; CloudWatch = monitoring; Lambda = FaaS.
+- Azure's strength = hybrid + Microsoft integration.
+- GCP's strength = AI/ML, analytics; BigQuery = data warehouse.
+- Elastic Beanstalk (AWS), App Service (Azure), App Engine (Google) = PaaS.
+- Per-second billing is a GCP highlight; Azure Hybrid Benefit is an Azure highlight.
+- Dropbox, Salesforce, Google Docs are SaaS products, not the "big three" IaaS providers.
+- Region/market-share numbers change; do not memorize them as fixed (verify).
+
+### How to answer likely questions
+- **"Which is Microsoft's cloud platform?"** -> Azure.
+- **"Name three cloud providers and a service of each"** -> AWS (EC2/S3), Azure (VMs/Blob), Google Cloud (Compute Engine/BigQuery).
+- **"Compare AWS, Azure and GCP"** -> use the at-a-glance table and the strengths list.
+- **"Which services can iAWSManager control?"** -> AWS services such as EC2 and S3.
+
+*Source (GfG): AWS vs Google Cloud Platform vs Azure; Introduction to Cloud Computing; search summary of AWS/Azure/GCP service comparisons — https://www.geeksforgeeks.org/devops/aws-vs-google-cloud-platform-vs-azure/ ; https://www.geeksforgeeks.org/cloud-computing/cloud-computing/ ; https://www.geeksforgeeks.org/blogs/aws-vs-azure/. Some service names in the category table and the iAWSManager fact are not from GfG (verify).*
 
 ## Backup, Disaster Recovery, RPO & RTO (0, 0)
 
 **Why it may come in exams:** The chapter already has a colocation-for-disaster-recovery MCQ and HA/failover questions. RPO/RTO and backup types are a standard next question.
 
 ### Backup vs disaster recovery
-- **Backup:** a copy of data. **Disaster recovery (DR):** a plan and tools to restore **systems and operations** after a failure.
-- **3-2-1 rule:** 3 copies, 2 different media, 1 off-site.
+| Point | Backup | Disaster recovery (DR) |
+|---|---|---|
+| What | A **copy of data** | A **plan, process and tools** to restore systems, apps and data |
+| Goal | Get lost data back | Get the whole service running again |
+| Scope | Files, databases | Servers, network, apps, people, procedures |
+- **Disaster causes:** regional outages, cyberattacks and ransomware, hardware failure, human error, natural disasters, power or network failure.
+- **BDR** = Backup and Disaster Recovery together; cloud BDR is automated.
+- **3-2-1 rule:** **3** copies of data, on **2** different media, **1** copy off-site (in another location or cloud region).
+- **Analogy:** backup = photocopy of your certificates; DR = the plan for getting a new house ready after a fire.
 
 ### RPO and RTO
 | Term | Meaning | Example |
 |---|---|---|
-| **RPO** (Recovery Point Objective) | Max data you can lose (time) | RPO 4 h → back up at least every 4 h |
-| **RTO** (Recovery Time Objective) | Max downtime allowed | RTO 1 h → restore within 60 min |
+| **RPO** (Recovery Point Objective) | Max data you can lose, measured in time | RPO 4 h -> back up at least every 4 hours |
+| **RTO** (Recovery Time Objective) | Max downtime allowed | RTO 1 h -> restore within 60 minutes |
+- A smaller RTO/RPO needs more frequent replication and standby systems, so it **costs more**.
+- Memory trick: **RPO = Point (how far back, data)**; **RTO = Time (how long to recover)**.
+
+**Worked example 1:** A bank takes backups every night at 12:00 am. A crash happens at 6:00 pm. Data since 12:00 am (18 hours) is lost, so the real RPO is 18 h worst case 24 h. To get an RPO of 1 hour you must back up or replicate at least hourly.
+**Worked example 2:** Servers fail at 10:00. Service is back at 13:30. Downtime = 3.5 h. If the RTO target was 2 h, the target is **missed**. (Examples not from GfG.)
 
 ### Backup types
-| Type | What is copied | Restore speed |
-|---|---|---|
-| Full | Everything | Fastest, but slow to make |
-| Incremental | Changes since last backup (any type) | Slower restore |
-| Differential | Changes since last **full** backup | Medium |
+| Type | What is copied | Backup speed | Restore speed |
+|---|---|---|---|
+| **Full** | Everything | Slowest | Fastest |
+| **Incremental** | Changes since the **last backup** (any type) | Fastest, smallest | Slowest (needs full + all increments) |
+| **Differential** | Changes since the last **full** backup | Medium | Medium (needs full + latest differential) |
 
-### Steps
-1. Classify data (tier 1 critical, tier 2 essential, tier 3 non-essential).
-2. Encrypt (AES-256 at rest, TLS in transit); use **immutable** backups.
-3. Test restores regularly.
-- Process: deduplication → compression → checksum validation → **failover** (switch to backup) → **failback** (return to original).
+**Worked example (not from GfG):** Full on Sunday. Monday changes 2 GB, Tuesday 3 GB, Wednesday 1 GB.
+- Incremental sizes: Mon 2, Tue 3, Wed 1 GB. To restore Wednesday: full + Mon + Tue + Wed.
+- Differential sizes: Mon 2, Tue 5, Wed 6 GB. To restore Wednesday: full + Wed differential only.
 
-### Cloud DR
-- Copies in **multiple regions/availability zones** (geo-redundant). If one data center fails, another takes over.
+### Implementation roadmap (3 phases)
+1. **Strategy and identification:** classify data in tiers (Tier 1 mission critical, Tier 2 essential, Tier 3 non-essential); choose backup types.
+2. **Execution and security:** **golden copy rule** - encrypt (AES-256 at rest, TLS/SSL in transit); **immutable backups** with Object Lock to stop tampering and ransomware.
+3. **Testing and maintenance:** restoration drills in a sandbox; manage configuration drift (update backup agents as infrastructure changes).
 
-### Benefits
-- Multi-location protection, pay-as-you-go, automation, quick recovery.
+### Process flow in a cloud backup system
+1. **Deduplication** - remove duplicate blocks (save storage).
+2. **Compression** - shrink size (save bandwidth).
+3. **Validation (checksum)** - detect corruption during transfer.
+4. **Failover** - switch to the backup system when the primary fails.
+5. **Failback** - return to the primary after it recovers.
+
+### Four DR strategies (GfG/AWS)
+| Strategy | How it works | RTO | RPO | Cost | Best for |
+|---|---|---|---|---|---|
+| **Backup and restore** | Copies stored; rebuild new infrastructure after failure | 12-24 h | ~24 h | Lowest | Non-critical, dev/test |
+| **Pilot light** | Database replicated live; app servers are dormant images started at failover | 1-10 h | Seconds-minutes | Low-moderate | Business-critical, tolerates hours of downtime |
+| **Warm standby** | Scaled-down full copy always running; scale up at failover | Under 1 h | Seconds-minutes | Moderate-high | Mission-critical |
+| **Multi-site (active-active)** | Full production in 2+ regions at once | Near zero | Near zero | Highest | Global platforms, payments, streaming |
+- Analogy: **pilot light** = the small flame in a gas heater that can light the whole burner quickly.
+
+### AWS services for DR
+| Service | Function |
+|---|---|
+| AWS Elastic Disaster Recovery | Continuous replication of servers for fast failover |
+| AWS Backup | Central, scheduled, automated backups (S3, EBS, RDS, EFS, DynamoDB) |
+| CloudFormation | Infrastructure-as-code; rebuild environments quickly |
+| Route 53 | DNS health checks and failover to a healthy region |
+| RDS | Replication across availability zones and regions |
+| DynamoDB Global Tables | Multi-region multi-master NoSQL (near-zero RTO/RPO) |
+| S3 and Glacier | Cross-region replication; cheap archive |
+- **Testing:** scheduled DR drills; AWS Fault Injection Simulator (chaos engineering).
+- **Best practices:** automate everything (IaC), multi-region replication, use AWS Backup, monitor replica lag.
+
+### Cloud DR and colocation
+- Cloud DR copies data to **multiple regions or availability zones** (geo-redundant). If one data center fails, another takes over.
+- Colocation: rent space in another provider's data center for a DR site (lower cost than building your own, ready power and network, geographic separation). See the cloud storage topic for the MCQ.
+
+### Benefits of cloud BDR
+- Protection across multiple locations, scalable storage without new hardware, pay-as-you-use cost, access from any device, automation, business continuity, no secondary physical data center needed.
 
 ```mermaid
 flowchart LR
-  P["Primary site"] -->|replicate| B["Backup / DR site"]
-  P -->|failure| F["Failover"]
+  P["Primary site"] -->|"replicate"| B["Backup / DR site"]
+  P -->|"failure"| F["Failover"]
   F --> B
-  B -->|recovered| FB["Failback to primary"]
+  B -->|"recovered"| FB["Failback to primary"]
 ```
 Data is copied to a second site. On failure you fail over, then fail back after recovery.
 
-*Source (GfG): Data Backup and Disaster Recovery; High Availability in System Design — https://www.geeksforgeeks.org/cloud-computing/what-is-data-backup-and-disaster-recovery/ ; https://www.geeksforgeeks.org/system-design/what-is-high-availability-in-system-design/*
+### Common exam traps & quick MCQ facts
+- **RPO = data loss tolerance; RTO = downtime tolerance.**
+- 3-2-1 rule: 3 copies, 2 media, 1 off-site.
+- Full backup: slow to make, fast to restore. Incremental: since last backup. Differential: since last full.
+- Failover = switch to backup; failback = return to primary.
+- Immutable backups protect against ransomware.
+- Cost order of DR strategies: backup-restore < pilot light < warm standby < multi-site.
+- Lower RTO/RPO = higher cost.
+- Backup alone is not DR.
+- Test restores regularly; an untested backup is not a backup.
+- HA keeps the system running through small faults; DR restores after big disasters.
+
+### How to answer likely questions
+- **"Colocation not a reason for DR" (existing MCQ)** -> see the storage topic; note DR benefits from geographic separation.
+- **"Define RPO and RTO with example"** -> use the two definitions plus the 4-hour/1-hour examples.
+- **"Types of backup"** -> table + the Sunday example.
+- **"Explain disaster recovery strategies in cloud"** -> four strategies table.
+
+*Source (GfG): Data Backup and Disaster Recovery; AWS Disaster Recovery Strategies; High Availability in System Design — https://www.geeksforgeeks.org/cloud-computing/what-is-data-backup-and-disaster-recovery/ ; https://www.geeksforgeeks.org/devops/aws-disaster-recovery-strategies/ ; https://www.geeksforgeeks.org/system-design/what-is-high-availability-in-system-design/. The worked examples and analogies are not from GfG.*
 
 ## Cloud Architecture: Front End, Back End & Service-Oriented Design (0, 0)
 
-**Why it may come in exams:** An MCQ already asks what cloud architecture is combined from. Written papers often say "draw and explain cloud architecture".
+**Why it may come in exams:** An MCQ already asks what cloud architecture is combined from. Written papers often say "draw and explain cloud architecture", "name the components of cloud architecture" or "what are the front end and back end?".
 
-### Two parts
-- **Front end (client side):** devices, browsers and apps users see.
-- **Back end (provider side):** everything that runs the cloud.
-- Both talk over the **internet/intranet/intercloud**.
+### What is cloud architecture?
+- Cloud architecture is the **blueprint** that shows how hardware, software, storage, networking and services are put together to deliver cloud computing.
+- Cloud computing gives **on-demand access to virtualized resources over the internet** with a **pay-as-you-go** model. Architecture explains *how* that is built.
+- Analogy: a restaurant. The **dining hall** (front end) is what customers see. The **kitchen** (back end) does the real work. Waiters (the internet) carry orders between them.
 
-### Back-end components
-| Component | Role |
-|---|---|
-| Application | Software the client uses |
-| Service | Delivers SaaS, PaaS, IaaS |
-| Runtime cloud | Where VMs/containers run (often Kubernetes) |
-| Storage | Object or block storage |
-| Infrastructure | Hardware and virtualization |
-| Management | Resource allocation and monitoring |
-| Security | IAM, authorization |
-| Database | SQL and NoSQL |
-| Networking | Load balancers, DNS, VPN/VPC |
-| Analytics | Data warehouse, BI, ML |
+### Two main parts
+| Part | Also called | What it contains |
+|---|---|---|
+| **Front end** | Client side | Laptop, mobile phone, web browser, apps, and the **GUI** the user sees |
+| **Back end** | Provider side (cloud side) | Servers, storage, databases, virtualization, security and management software |
 
-### Design style
-- Cloud architecture = **Service-Oriented Architecture (SOA) + Event-Driven Architecture (EDA)**.
+- Both talk to each other over the **internet** (or intranet / inter-cloud).
+- The user never sees the back end. This hiding of complexity is the main idea of cloud.
 
-### Examples
-- Learning platform: video in S3, processing with Lambda, login with IAM.
-- E-commerce: load balancing, managed database, image storage.
-- Food delivery: real-time notifications, payment services.
-
-### Benefits
-- Lower cost, scalability, reliability and disaster recovery, centralized security, simpler management.
+### How a request travels (step by step)
+1. The user opens a browser or app (front end) and sends a request.
+2. The request goes over the internet to the cloud provider.
+3. A **load balancer / network layer** picks a suitable server.
+4. The **service** and **application** layers process the request in the **runtime cloud** (VMs or containers).
+5. Data is read or written in **storage / database**.
+6. **Security** checks identity and permission; **management** monitors resources.
+7. The result returns over the internet and the front end shows it.
 
 ```mermaid
 flowchart LR
-  FE["Front End: browser, app"] --> NET["Internet"]
+  FE["Front End: browser, app, mobile"] --> NET["Internet"]
   NET --> BE["Back End"]
-  BE --> A["Service + Runtime"]
+  BE --> A["Application + Service"]
+  BE --> R["Runtime cloud (VM, container)"]
   BE --> B["Storage + Database"]
   BE --> C["Security + Management"]
 ```
 The front end asks; the back end does the work and returns the result.
 
-*Source (GfG): Architecture of Cloud Computing; Introduction to Cloud Computing — https://www.geeksforgeeks.org/cloud-computing/architecture-of-cloud-computing/ ; https://www.geeksforgeeks.org/cloud-computing/cloud-computing/*
+### Back-end components (exam favourite)
+| Component | Role |
+|---|---|
+| **Application** | Software or platform that serves the user's request |
+| **Service** | Delivers the service models: SaaS, PaaS, IaaS |
+| **Runtime cloud** | Execution environment where VMs/containers run (often orchestrated with Kubernetes) |
+| **Storage** | Scalable data storage: object storage, block storage |
+| **Infrastructure** | Physical hardware and virtualization; often managed as **Infrastructure as Code** |
+| **Management** | Control plane: resource allocation and monitoring |
+| **Security** | Identity and Access Management (IAM), protection |
+| **Database** | Managed SQL and NoSQL databases |
+| **Networking** | Load balancers, DNS, VPN, VPC |
+| **Analytics** | Data warehouse, business intelligence, machine learning |
+
+### Design style: SOA + EDA
+- **Service-Oriented Architecture (SOA):** the system is split into services that talk through well-defined interfaces.
+- **Event-Driven Architecture (EDA):** parts react to **events** (a file uploaded, an order placed).
+- Cloud architecture is the **combination of SOA and EDA**. This is the answer to the existing MCQ.
+
+| SOA | EDA |
+|---|---|
+| Request and response between services | Producer sends event, consumers react |
+| Services call each other directly | Loose coupling through event channels |
+| Example: payment service called by order service | Example: image upload triggers a resize function |
+
+### Real-life examples
+| System | How the architecture is used |
+|---|---|
+| Online learning platform | Videos stored in object storage (e.g. Amazon S3); serverless functions grade quizzes; IAM controls login |
+| E-commerce site | Load balancer spreads traffic; managed database keeps cart and payments; storage serves product images |
+| Food delivery app | Back-end services notify restaurant, assign driver, process payment; push notifications reach phones |
+
+### Benefits
+- **Cost efficiency:** less capital and operating cost.
+- **Scalability:** resources grow or shrink instantly.
+- **Reliability:** servers in many regions keep the service available.
+- **Security:** centralized, enterprise-grade protection.
+- **Simple management:** modular system, each part managed separately.
+
+### Common exam traps & quick MCQ facts
+- Two parts: **front end** and **back end** only.
+- Front end = **client side**; back end = **cloud/provider side**.
+- Cloud architecture = **SOA + EDA** (not SOA + OOP, not client-server only).
+- The link between front end and back end is the **internet**.
+- **Runtime cloud** = execution environment for virtual machines.
+- **Management** component allocates and monitors resources; **Security** component handles IAM.
+- Object storage example: **Amazon S3**. Block storage example: EBS disks.
+- Infrastructure is often managed with **Infrastructure as Code (IaC)**.
+- The user's device, browser and GUI belong to the **front end**, not the back end.
+- Back end has about **ten** listed components (application, service, runtime cloud, storage, infrastructure, management, security, database, networking, analytics).
+
+### How to answer the previous questions
+- **"Cloud architecture is combination of which two?"** -> Service-Oriented Architecture and Event-Driven Architecture.
+- **"Draw and explain cloud architecture"** -> draw the front end -> internet -> back end figure; list the back-end components table; add one real example.
+- **"Differentiate front end and back end"** -> use the first table: who sees it, who owns it, what it contains.
+- **"Benefits of cloud architecture"** -> cost, scalability, reliability, security, simple management.
+- **"Explain with an example"** -> use the e-commerce example (load balancer, database, image storage).
+
+*Source (GfG): Architecture of Cloud Computing; Introduction to Cloud Computing — https://www.geeksforgeeks.org/cloud-computing/architecture-of-cloud-computing/ ; https://www.geeksforgeeks.org/cloud-computing/cloud-computing/. The restaurant analogy, request-flow steps and the SOA vs EDA table are not from GfG.*
 
 ## Service Level Agreement (SLA) & Pricing (0, 0)
 
-**Why it may come in exams:** Bank and government exams like contract-style questions: uptime guarantees, penalties, pay-as-you-go pricing.
+**Why it may come in exams:** Bank and government exams like contract-style questions: uptime guarantees, penalties, pay-as-you-go pricing, "what is SLA and why is it needed?".
 
 ### What is an SLA?
-- An SLA is the **performance contract between cloud provider and customer**. It says what service level is promised and what happens if it is missed.
-- If the provider misses targets, it pays a **penalty** (like insurance).
+- A **Service Level Agreement (SLA)** is the **performance contract between the cloud provider and the customer**. It states what service level is promised and what happens if it is missed.
+- Big providers usually offer a **standard SLA** to everyone. Only very large customers can negotiate custom terms.
+- If the provider misses the target, it pays a **penalty** (usually service credit or refund). Think of it like insurance or a delivery guarantee: "arrive in 30 minutes or get a refund".
 
-### Key parameters
-- **Availability** (uptime), **latency**, **reliability**, **accountability**, **warranties**.
-- Examples: Azure compute SLA 99.95% external connectivity; SQL Azure 99.9% monthly availability.
+### Key parameters inside an SLA
+1. **Availability (uptime)** of the service.
+2. **Latency / response time**.
+3. **Reliability** of service components.
+4. **Accountability** of each party (who does what).
+5. **Warranties** (promises and guarantees).
 
 ### SLA levels
-- Customer-based, service-based and multilevel SLA.
+| Level | Meaning |
+|---|---|
+| **Customer-based SLA** | One agreement covering all services for one customer |
+| **Service-based SLA** | One agreement for one service, same for all customers |
+| **Multilevel SLA** | Layers: corporate level, customer level, service level |
+
+### Real provider examples
+- **Windows Azure compute:** external connectivity at least **99.95%** of the time when instances run in separate fault domains; **99.9%** detection of role-instance process failure.
+- **SQL Azure:** **99.9% Monthly Availability** = (time database was available) / (total time in a month).
+- Unavailable means connection attempts are rejected by the gateway.
+
+### Uptime calculation (worked examples)
+Formula: **Availability % = (Total time - Downtime) / Total time x 100**. Allowed downtime = Total time x (1 - SLA%).
+
+**Example 1.** A 30-day month has 30 x 24 x 60 = **43,200 minutes**. For **99.9%** SLA: allowed downtime = 43,200 x 0.001 = **43.2 minutes**.
+
+**Example 2.** Same month, **99.95%** SLA: 43,200 x 0.0005 = **21.6 minutes**.
+
+**Example 3.** A database was down for 90 minutes in that month. Availability = (43,200 - 90) / 43,200 x 100 = **99.79%**. This is below 99.9%, so the SLA is **violated** and the customer may claim a credit.
+
+| SLA | Approx. downtime per year |
+|---|---|
+| 99% | 3.65 days |
+| 99.9% ("three nines") | 8.76 hours |
+| 99.99% ("four nines") | 52.6 minutes |
+| 99.999% ("five nines") | 5.26 minutes |
 
 ### SLA life cycle (6 steps)
-1. Discover provider → 2. Define SLA → 3. Establish agreement → 4. Monitor violations → 5. Terminate SLA → 6. Enforce penalties.
-
-### Pros and cons
-| Advantages | Disadvantages |
-|---|---|
-| Clear expectations | Complex to enforce |
-| Accountability and recourse | Rigid, limited options |
-| Less downtime | Provider may focus on compliance only |
-| Cost control | Liability often limited |
-
-### Pricing models
-- **Pay-as-you-go**, subscription, reserved instances (discount for commitment), spot pricing.
-- **CapEx → OpEx** shift. FinOps means managing cloud spending well.
+1. **Discover** the service provider.
+2. **Define** the SLA (objectives and metrics).
+3. **Establish** the agreement (terms, conditions, penalties).
+4. **Monitor** SLA violations.
+5. **Terminate** the SLA if objectives are not met.
+6. **Enforce** penalties.
 
 ```mermaid
 flowchart LR
   D["Define SLA"] --> M["Monitor"]
   M --> V{"Target missed?"}
-  V -->|Yes| P["Penalty / credit"]
-  V -->|No| OK["Continue service"]
+  V -->|"Yes"| P["Penalty / credit"]
+  V -->|"No"| OK["Continue service"]
 ```
 The SLA sets targets. Monitoring checks them and penalties follow if they are missed.
 
-*Source (GfG): Service Level Agreements in Cloud Computing; Advantages of Cloud Computing — https://www.geeksforgeeks.org/cloud-computing/service-level-agreements-in-cloud-computing/ ; https://www.geeksforgeeks.org/cloud-computing/advantages-of-cloud-computing/*
+### Advantages and disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Clear expectations, better communication | Complex and costly to enforce |
+| Accountability and recourse | Rigid, limited flexibility |
+| Services match business goals | Limited to specifically listed services |
+| Less downtime (defined fix procedures) | Provider may focus on metrics, not real quality |
+| Cost control and value tracking | Provider liability is often limited |
+
+### Pricing models
+| Model | Meaning | Good for |
+|---|---|---|
+| **Pay-as-you-go** | Pay only for what you use | Unpredictable load |
+| **Subscription** | Fixed monthly/yearly fee for a tier | Steady use, predictable bill |
+| **Reserved instances** | Commit for 1-3 years, get a discount | Always-on workloads |
+| **Spot pricing** | Cheap spare capacity that may be taken back | Fault-tolerant batch jobs |
+
+- **CapEx -> OpEx:** no big hardware purchase (capital expense); you pay running cost (operating expense) instead.
+- **FinOps** = managing and optimizing cloud spending.
+- Pay-as-you-use resources usually get a **standard SLA**; subscription tiers can have **different terms** based on guaranteed resource levels.
+- Cost-effectiveness: you avoid housing and maintaining your own data center.
+
+### Common exam traps & quick MCQ facts
+- SLA = contract about **service level** between **provider and customer**.
+- Typical parameters: availability, latency, reliability, accountability, warranties.
+- Three SLA levels: customer-based, service-based, multilevel.
+- SLA life cycle has **6** steps, ending with enforcing penalties.
+- Azure compute SLA: **99.95%**; SQL Azure: **99.9%** monthly.
+- Penalty is usually **service credit**, not unlimited damages.
+- More nines = less downtime = higher price.
+- Pay-as-you-go turns **CapEx into OpEx**.
+- Reserved = discount for commitment; spot = cheap but can be interrupted.
+- SLA does not guarantee zero downtime; it defines the compensation.
+
+### How to answer the previous questions
+- **"What is SLA? Why is it needed?"** -> definition + key parameters + penalty idea.
+- **"Explain SLA life cycle"** -> six steps in order with one line each.
+- **"Calculate allowed downtime for 99.9%"** -> use the formula above (43.2 min per 30-day month).
+- **"Pros and cons of SLA"** -> use the comparison table.
+- **"Pricing models in cloud"** -> pay-as-you-go, subscription, reserved, spot; mention CapEx to OpEx.
+
+*Source (GfG): Service Level Agreements in Cloud Computing; Advantages of Cloud Computing — https://www.geeksforgeeks.org/cloud-computing/service-level-agreements-in-cloud-computing/ ; https://www.geeksforgeeks.org/cloud-computing/advantages-of-cloud-computing/. SLA levels explanation, uptime calculations, nines table and reserved/spot pricing details are not from GfG.*
 
 ## Cloud Migration Strategies (6 Rs) (0, 0)
 
-**Why it may come in exams:** Banks are moving to cloud. "How will you move an existing app to cloud?" is a natural exam question after the fundamentals.
+**Why it may come in exams:** Banks are moving to the cloud. "How will you move an existing application to the cloud?" and "explain the 6 Rs" are natural questions after the fundamentals.
 
 ### What is cloud migration?
-- Moving **data, applications and IT systems** from on-premises data centers to the cloud.
-- **Why:** lower cost, flexibility, better reliability, and access to AI and analytics.
+- **Cloud migration** is moving **data, applications and other business elements** from on-premises infrastructure or a traditional data center to a cloud such as AWS, Microsoft Azure or Google Cloud.
+- Analogy: shifting from your own house to a rented apartment in a managed building. Some furniture you carry as it is, some you replace, some you throw away.
 
-### Migration strategies
-| Strategy | Meaning |
-|---|---|
-| **Rehost (lift and shift)** | Move as-is to IaaS; fastest |
-| **Replatform** | Small changes to suit the cloud |
-| **Repurchase** | Replace old system with SaaS |
-| **Refactor** | Rewrite code for cloud-native/PaaS |
-| **Retire** | Turn off apps no longer needed |
-| **Retain** | Keep some apps on-premises |
-| Hybrid migration | Mix of on-premises and cloud |
+### Why organizations migrate
+- **Flexibility:** on-demand resources, quick scaling.
+- **Cost reduction:** pay-as-you-go, no big upfront hardware purchase.
+- **Performance:** high availability and disaster recovery.
+- **Innovation:** access to machine learning, big data and AI services.
+- Also: faster deployment, easy team collaboration from anywhere, strong data protection and quick recovery.
+
+### Migration strategies (the Rs)
+| Strategy | Meaning | Effort | Example |
+|---|---|---|---|
+| **Rehost (lift and shift)** | Move the app as-is to IaaS with minimal change | Lowest, fastest | Copy a VM to cloud VM |
+| **Replatform** | Small tuning to use cloud benefits, core stays same | Low-medium | Move a self-run database to a managed database |
+| **Repurchase** | Drop the old system, buy a SaaS product | Medium | Old CRM to Salesforce-type SaaS |
+| **Refactor** | Rewrite/adapt code for cloud-native or PaaS | Highest, most benefit | Monolith to microservices |
+| **Retire** | Turn off apps no longer needed | Saves cost | Unused legacy report tool |
+| **Retain** | Keep some apps on-premises (law, compatibility) | None | Core banking with strict rules |
+| **Hybrid migration** | Mix of on-premises and cloud | Varies | Data local, web front on cloud |
+
+- GfG lists **seven** items (including hybrid). Many books call the first six "**6 Rs**".
 
 ### Five phases
 | Phase | Work |
 |---|---|
-| Prepare | Assess systems, choose provider |
-| Plan | Roadmap, tools, timeline |
-| Migrate | Move data and apps |
-| Operate | Monitor and manage |
-| Optimize | Cut cost, improve performance and security |
-
-### Challenges
-- No clear strategy, cost control, **vendor lock-in**, data security and compliance.
+| **Prepare** | Assess current systems and readiness; choose provider |
+| **Plan** | Roadmap, tools, timeline, resources |
+| **Migrate** | Move data and apps with needed optimization |
+| **Operate** | Monitor and manage performance |
+| **Optimize** | Reduce cost; improve performance, security, compliance |
 
 ```mermaid
 flowchart LR
@@ -1865,31 +2374,96 @@ flowchart LR
 ```
 Migration is a cycle. After optimizing, you keep improving.
 
-*Source (GfG): What is Cloud Migration? — https://www.geeksforgeeks.org/cloud-computing/cloud-migration/*
+### Choosing a strategy (decision hints)
+```
+Need it fast, little change?        -> Rehost
+Small tweaks give big gain?         -> Replatform
+Good SaaS product exists?           -> Repurchase
+Need full cloud benefits, have time?-> Refactor
+Nobody uses it?                     -> Retire
+Law/hardware forbids cloud?         -> Retain
+```
+
+### Challenges
+| Challenge | Detail |
+|---|---|
+| No clear strategy | Delays and cost overruns |
+| Cost control | Uncontrolled spending without governance |
+| **Vendor lock-in** | Hard to switch provider later |
+| Security and compliance | Protect sensitive data and follow laws |
+| Downtime / data loss risk | Poor planning during the move |
+| Skill gap | Staff untrained in cloud tools |
+
+### Common exam traps & quick MCQ facts
+- **Lift and shift = Rehost** (IaaS, no code change).
+- **Refactor** gives the most cloud benefit but needs the most work.
+- **Repurchase** = replace with **SaaS**.
+- **Retire** = shut down; **Retain** = keep on-premises.
+- Five phases order: Prepare, Plan, Migrate, Operate, Optimize.
+- Main long-term risk: **vendor lock-in**.
+- Migration source is typically an on-premises **data center**.
+- Rehosting is the **fastest and cheapest to start**, but may not reduce long-run cost.
+- Replatform is sometimes called "lift, tinker and shift" (not from GfG).
+- Hybrid migration keeps part of the system on-premises.
+
+### How to answer the previous questions
+- **"What is cloud migration? Why do it?"** -> definition + four reasons.
+- **"Explain migration strategies / 6 Rs"** -> table, one line each with an example.
+- **"Phases of migration"** -> five phases with one task each.
+- **"Challenges of migration"** -> strategy gaps, cost, vendor lock-in, security.
+- **"Which strategy for an old unused app?"** -> Retire; for a law-bound system -> Retain.
+
+*Source (GfG): What is Cloud Migration? — https://www.geeksforgeeks.org/cloud-computing/cloud-migration/. The analogy, effort/example columns, decision hints, extra challenges and the "lift, tinker and shift" phrase are not from GfG.*
 
 ## Cloud Security Threats & Privacy Risks (0, 0)
 
-**Why it may come in exams:** "Main threat of cloud-based provisioning" and "five threats of cloud computing" are already asked. A fuller threat list will help with new wording.
+**Why it may come in exams:** "Main threat of cloud-based provisioning" and "five threats of cloud computing" are already asked. A fuller threat list with defenses helps with any new wording.
+
+### Why cloud has special security issues
+- Your data lives on **someone else's servers**, shared with other customers, and reached through **public interfaces (APIs)** over the internet.
+- So you lose some control, and one weak point can expose many users.
+- Defense is a **shared responsibility**: the provider secures the cloud itself; the customer secures its own data, accounts and settings.
 
 ### Common threats
-| Threat | Meaning |
-|---|---|
-| Data loss / leakage | Sensitive data exposed or lost |
-| Insecure APIs / hacker interference | Public interfaces used to attack |
-| Account hijacking | Stolen credentials, phishing |
-| Denial of Service (DoS) | Traffic flood makes service unavailable |
-| Shared resources | One tenant's compromise can affect others |
-| Misconfiguration | Public storage bucket left open |
-| Insider threat | Staff or provider misuses access |
-| Vendor lock-in | Hard to move away |
-| Compliance and data location | Laws differ by country |
-| Loss of control | Data is in a third party's hands |
-| Weak monitoring | Late detection of attacks |
-| Skill gap | Not enough trained staff |
-| Ransomware | Data encrypted, payment demanded |
+| Threat | Meaning | Simple example |
+|---|---|---|
+| **Data loss / leakage** | Sensitive data exposed or lost | Customer records leaked from a third-party store |
+| **Insecure APIs / hacker interference** | Public interfaces are the easiest way in | Weak API key lets attacker read data |
+| **Account hijacking** | Stolen credentials give full control; GfG calls it the most serious issue | Phishing email steals admin password |
+| **Denial of Service (DoS)** | Traffic flood makes service unavailable | Site down; recovery costs time and money |
+| **Shared resources (multi-tenancy)** | One tenant's compromise can affect others | Weak isolation between customers |
+| **Misconfiguration** | Wrong settings | Public storage bucket left open |
+| **Insider threat** | Staff or provider misuses access | Employee copies data |
+| **Vendor lock-in** | Hard to move away | Different formats and prices block migration |
+| **Compliance and data location** | Laws differ by country | Data stored in another country |
+| **Loss of control** | Third party holds your data | Unclear ownership and access |
+| **Weak monitoring** | Late attack detection | Breach found after months |
+| **Skill gap** | Too few trained staff | Wrong security setup |
+| **Weak encryption** | Data in transit is protected but stored data is not | Unencrypted disk |
+| **Incident response complexity** | Hard to investigate in distributed systems | Unclear who is responsible |
+| **Backup and recovery risk** | Depending only on the provider | No independent copy during outage |
+| **Social engineering / phishing** | Trick users into giving access | Fake login page |
+| **IoT / edge growth** | More weak devices = more attack surface | Insecure sensor |
+| **Ransomware** | Data encrypted, payment demanded (not from GfG) | Files locked |
 
-### Defenses
-- MFA, encryption at rest and in transit, least privilege, monitoring and SIEM, backups (offline), regular patching, security awareness training, CSPM tools.
+### Privacy risks
+- Data stored in other countries may fall under **foreign law**.
+- Provider staff or other tenants might access data without permission.
+- Data may remain after deletion if not wiped properly.
+- Good privacy needs **encryption, access control, clear contracts and audits**.
+
+### Defenses (prevention and detection)
+| Defense | What it does |
+|---|---|
+| **Multi-factor authentication (MFA)** | Stops stolen passwords from being enough |
+| **Encryption** at rest and in transit | Makes stolen data unreadable |
+| **Least privilege / IAM** | Give each user only the access needed |
+| **Monitoring, logging, SIEM** | Detect attacks early |
+| **Offline / independent backups** | Recover from ransomware or outage |
+| **Patching and configuration checks (CSPM)** | Fix and detect misconfiguration |
+| **Security training** | Reduces phishing and social-engineering success |
+| **Review provider certifications and SLA** | Check vendor security level |
+| **DDoS protection and rate limiting** | Reduce effect of floods |
 
 ```mermaid
 flowchart TD
@@ -1901,4 +2475,34 @@ flowchart TD
 ```
 Most cloud incidents come from people and settings, not from the cloud technology itself.
 
-*Source (GfG): Security Issues in Cloud Computing; Cloud Security Architecture — https://www.geeksforgeeks.org/cloud-computing/security-issues-in-cloud-computing/ ; https://www.geeksforgeeks.org/devops/cloud-security-architecture/*
+### Threat to defense map
+```
+Account hijacking   -> MFA, strong passwords, training
+Data leakage        -> Encryption, access control
+Insecure API        -> Authentication, rate limits, testing
+DoS                 -> DDoS protection, scaling, load balancer
+Misconfiguration    -> CSPM, configuration reviews
+Insider threat      -> Least privilege, logging
+Lock-in             -> Open standards, multi-cloud plan
+```
+
+### Common exam traps & quick MCQ facts
+- Data loss is also called **data leakage**.
+- Most serious issue per GfG: **account hijacking**.
+- Easiest way to talk to the cloud (and attack it): **API**.
+- DoS affects **availability**; data leakage affects **confidentiality**.
+- Multi-tenancy risk = **shared resources**.
+- Lock-in = difficulty switching **provider**.
+- **MFA** and **encryption** are the two most-cited defenses.
+- Cloud security is a **shared responsibility**.
+- Misconfiguration (open bucket) is a customer-side error.
+- Stored data needs encryption too, not only transmitted data.
+
+### How to answer the previous questions
+- **"Main threat of cloud-based provisioning"** -> data loss/leakage and account hijacking; add one line why.
+- **"Write five threats of cloud computing"** -> pick data loss, insecure APIs, account hijacking, DoS, shared resources; one line each.
+- **"How to protect cloud data?"** -> MFA, encryption, least privilege, monitoring, backups.
+- **"Privacy issues in cloud"** -> data location, third-party access, compliance.
+- **"Explain vendor lock-in"** -> migration difficulty, different technical approaches and pricing.
+
+*Source (GfG): Security Issues in Cloud Computing; Cloud Security Architecture — https://www.geeksforgeeks.org/cloud-computing/security-issues-in-cloud-computing/ ; https://www.geeksforgeeks.org/devops/cloud-security-architecture/. The examples, privacy risks, shared-responsibility note, defense tables and ransomware row are not from GfG.*

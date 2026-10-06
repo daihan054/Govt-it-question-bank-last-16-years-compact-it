@@ -10,3 +10,13 @@ done 8 Scalability & Elasticity (Horizontal and Vertical Scaling)
 done 9 Edge Computing & Fog Computing
 done 10 High Availability, Redundancy & Failover
 done 11 Cloud Security, Audits & Compliance
+done 12 Cloud Deployment Models (Public, Private, Hybrid, Community, Multi-cloud)
+done 13 Kubernetes & Container Orchestration
+done 14 Serverless Computing & FaaS
+done 15 Load Balancing in Cloud Computing
+done 16 Major Cloud Providers: AWS, Azure & Google Cloud
+done 17 Backup, Disaster Recovery, RPO & RTO
+done 18 Cloud Architecture: Front End, Back End & Service-Oriented Design
+done 19 Service Level Agreement (SLA) & Pricing
+done 20 Cloud Migration Strategies (6 Rs)
+done 21 Cloud Security Threats & Privacy Risks | NOTE: cloud-security-architecture page not fetched; its URL kept in Source from earlier
