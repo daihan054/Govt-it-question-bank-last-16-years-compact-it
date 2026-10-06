@@ -9,3 +9,9 @@ done 7 Passive Components (R, L, C & Materials) | NOTE: inductance-formula page 
 done 8 Operational Amplifiers (Op-Amp)
 done 9 Protection Devices (Fuse, MCB, MCCB, Relay, Circuit Breaker) | NOTE: no GfG for MCCB/harmonic restraint/surge; marked not from GfG
 done 10 DAC & ADC (Digital-Analog Conversion) | NOTE: no GfG DAC page found (search returned patents); DAC/R-2R/flash/SAR marked not from GfG
+done 11 AC Circuits & Power Analysis (RLC, Power Factor) | NOTE: skin-effect depth/transistor role not from GfG; GfG PF example 0.999 corrected to 0.54
+done 12 Sensor Circuits & Automated Control Systems | NOTE: PIR/hysteresis/MQ output/divider numbers not from GfG (marked)
+done 13 Electrical Safety, Earthing & Shock Protection | NOTE: no GfG page for shock current thresholds/rod-mesh earthing/colour codes; marked not from GfG
+done 14 Battery Types & Charging | NOTE: lead-acid reactions/charging methods/BMS not from GfG (search returned patents); marked
+done 15 DC Motor Types, Starters & Speed Control | NOTE: no GfG page for speed control/series-shunt characteristics; marked not from GfG
+done 16 Power Factor Correction & Improvement Methods | NOTE: Qc formula examples not from GfG (marked)

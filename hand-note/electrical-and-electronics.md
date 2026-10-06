@@ -1413,52 +1413,148 @@ flowchart LR
 
 ## AC Circuits & Power Analysis (RLC, Power Factor) (2, 2)
 
-### AC basics
-- AC voltage/current alternate direction periodically: **v = V₀sin(ωt)**, **i = I₀sin(ωt)**, where ω = 2πf.
-- **RMS value** = V₀/√2 — the "effective" DC-equivalent value of an AC quantity.
+### What is an AC circuit? (simple idea first)
+- In **DC** the current flows one way only. In **AC** the voltage and current keep changing direction again and again, like a swing going forward and backward.
+- Standard form: **v = Vm sin(ωt)**, **i = Im sin(ωt ± φ)**, where **ω = 2πf** (angular frequency, rad/s) and f is frequency in Hz (Bangladesh supply = **50 Hz**, 220 V RMS single-phase, 400 V three-phase).
+- **RMS value** = Vm/√2 ≈ 0.707 Vm. It is the "effective" value: the DC value that gives the same heating in a resistor.
+- **Average value** of a full sine cycle = 0; of a half cycle = 0.637 Vm. **Form factor** = RMS/average = 1.11. **Peak factor** = Vm/RMS = 1.414.
 
 ```mermaid
 flowchart TD
-    A[AC Circuit Elements] --> B[Resistor R: no phase shift]
-    A --> C[Inductor L: current lags voltage 90°]
-    A --> D[Capacitor C: current leads voltage 90°]
-    B --> E[RLC Circuit: combined phase angle phi]
+    A["AC Circuit Elements"] --> B["Resistor R: no phase shift"]
+    A --> C["Inductor L: current lags voltage by 90 deg"]
+    A --> D["Capacitor C: current leads voltage by 90 deg"]
+    B --> E["RLC Circuit: combined phase angle phi"]
     C --> E
     D --> E
 ```
 
+Memory trick: **ELI the ICE man** - in an Inductor (L) the voltage (E) comes before current (I): **E leads I**. In a Capacitor (C) the current (I) leads voltage (E).
+
 ### Reactance and impedance
+- **Resistance (R)** opposes both AC and DC. Voltage and current are **in phase**.
+- **Reactance (X)** opposes only AC and stores energy instead of wasting it.
+- **Impedance (Z)** is the total opposition (resistance + reactance). Unit of all three: **ohm (Ω)**.
+
 | Quantity | Formula | Meaning |
 |---|---|---|
-| Inductive reactance | XL = 2πfL | inductor's "resistance" to AC, grows with frequency |
-| Capacitive reactance | XC = 1/(2πfC) | capacitor's "resistance" to AC, shrinks with frequency |
-| Impedance (RLC series) | Z = √[R² + (XL−XC)²] | total opposition to AC current |
-| Phase angle | φ = tan⁻¹[(XL−XC)/R] | angle between voltage and current |
+| Inductive reactance | XL = ωL = 2πfL | grows with frequency (inductor passes DC, blocks high-f AC) |
+| Capacitive reactance | XC = 1/(ωC) = 1/(2πfC) | falls with frequency (capacitor blocks DC, passes high-f AC) |
+| Series RLC impedance | Z = √[R² + (XL − XC)²] | total opposition |
+| Phase angle | φ = tan⁻¹[(XL − XC)/R] | angle between V and I |
+| Ohm's law (AC) | I = V/Z | use RMS values |
+| Admittance | Y = 1/Z (siemens) | used in parallel circuits |
 
-### Power in AC circuits
-- **Real/Active power**: P = VI cos φ (watts) — the power actually doing useful work.
-- **Reactive power**: Q = VI sin φ (VAR) — power that oscillates between source and L/C, does no net work.
-- **Apparent power**: S = VI (VA); power triangle relation: **S² = P² + Q²**.
-- **Power factor**: PF = cos φ = P/S. Range 0 (purely reactive) to 1 (purely resistive).
+### Behaviour of the series RLC circuit
+Same current flows through R, L and C (series). Voltages add as phasors: VR in phase with I, VL leads by 90°, VC lags by 90°.
+
+| Condition | Nature of circuit | Phase angle |
+|---|---|---|
+| XL > XC | inductive (current lags) | φ > 0 (lagging) |
+| XL < XC | capacitive (current leads) | φ < 0 (leading) |
+| XL = XC | purely resistive = **resonance** | φ = 0 |
+
+Steps to solve any series RLC problem:
+1. Find ω = 2πf.
+2. Find XL and XC.
+3. Find Z = √[R² + (XL−XC)²].
+4. Find I = V/Z, then φ and power factor cos φ = R/Z.
+5. Find power P = I²R (only the resistor consumes real power).
+
+### Resonance in RLC circuits
+- **Resonance** happens when **XL = XC**. The reactive effects cancel each other.
+- **Resonant frequency: f₀ = 1/(2π√(LC))**, i.e. ω₀ = 1/√(LC).
+- **Quality factor** Q = ω₀L/R = (1/R)√(L/C). Bandwidth BW = f₀/Q. High Q = sharp, narrow, selective circuit.
+
+| Property | Series resonance | Parallel resonance |
+|---|---|---|
+| Impedance at f₀ | **minimum** (= R) | **maximum** (very large) |
+| Current at f₀ | **maximum** (= V/R) | **minimum** |
+| Circuit name | acceptor circuit | rejector circuit |
+| Magnifies | voltage (VL = VC = Q·V) | current |
+| Power factor | unity | unity |
+| Use | radio tuning, oscillators | RF filters, induction heating |
+
+Disadvantage: very high voltage across L and C at series resonance can overheat or damage components.
+
+### Power in AC circuits (power triangle)
+| Power | Formula | Unit | Meaning |
+|---|---|---|---|
+| Real / active | P = VI cos φ | watt (W) | does useful work |
+| Reactive | Q = VI sin φ | VAR | goes back and forth between source and L/C |
+| Apparent | S = VI | VA | total supplied |
+| Complex | S = P + jQ | VA | vector form |
+
+- **Power triangle: S² = P² + Q²**. Power factor **PF = cos φ = P/S = R/Z**.
+- PF is between 0 and 1. Purely resistive = 1. Purely inductive/capacitive = 0. Inductive load gives *lagging* PF; capacitive load gives *leading* PF.
+- Low PF means more current for the same real power, so more line loss (I²R) and bigger cables/transformers. This is why industries must keep PF near 0.95 (see the Power Factor Correction topic).
 
 ### Worked examples
-- P = 300 W, S = 600 VA → PF = 300/600 = **0.5**.
-- P = 12 W, Q = 5 VAR → S = √(12²+5²) = 13 VA → PF = 12/13 = **0.923**.
-- At **resonance** (XL = XC), φ = 0, so PF = 1 and power transfer is maximum.
+**Example 1 (series RLC, current).** R = 30 Ω, L = 15 mH, C = 51 μF, V = 12 V, f = 60 Hz.
+- XL = 2π·60·0.015 = 5.655 Ω; XC = 1/(2π·60·51×10⁻⁶) = 52.07 Ω.
+- Z = √[30² + (5.655 − 52.07)²] = √(900 + 2154) = **55.2 Ω**.
+- I = 12/55.2 = **217 mA**. Since XC > XL the circuit is capacitive (current leads).
 
-### AC vs DC — quick comparison
+**Example 2 (power triangle).** P = 12 W, Q = 5 VAR → S = √(144+25) = 13 VA, PF = 12/13 = **0.923**. If S = 5 VA and Q = 4 VAR → P = √(25−16) = 3 W, PF = **0.6**.
+
+**Example 3 (resonant frequency).** L = 0.08 H, C = 8 μF → f₀ = 1/(2π√(0.08×8×10⁻⁶)) = 1/(2π × 0.0008) = **199 Hz**. At 50 Hz (V = 240 V, R = 4 Ω): XL = 25.12 Ω, XC = 398.1 Ω, Z ≈ **373 Ω** - far from resonance, so little current.
+
+**Example 4 (PF of RLC).** L = 0.2 H, C = 200 μF, R = 30 Ω, f = 50 Hz.
+- XL = 62.83 Ω, XC = 15.92 Ω, net X = 46.91 Ω inductive.
+- φ = tan⁻¹(46.91/30) = 57.4°, so **PF = cos 57.4° ≈ 0.54 lagging**. (Note: the GfG page prints 0.999 here; that is a slip - cos(1.0019 rad) is 0.54. Always check by PF = R/Z = 30/55.7 = 0.54.)
+
+**Example 5 (the written question).** Two-element series circuit, P = 940 W, PF = 0.707 leading, v = 99 cos(600t + 30°) V.
+- P = (Vm·Im/2)·cos φ → 940 = (99·Im/2)(0.707) → Im = **26.9 A**.
+- |Z| = Vm/Im = 99/26.9 = **3.69 Ω**. φ = cos⁻¹0.707 = 45°.
+- R = Z cos φ = **2.61 Ω**; |X| = Z sin φ = **2.61 Ω**.
+- Leading means capacitive, so the elements are a **resistor 2.61 Ω and a capacitor**: XC = 1/(ωC) → C = 1/(600 × 2.61) = **639 μF**.
+
+### Skin effect (AC conductor behaviour)
+- With AC, the changing magnetic field inside a conductor induces eddy currents that push the current towards the **surface** ("skin"). The core carries little current.
+- Effect grows with **frequency, conductivity, permeability and diameter**. **Skin depth δ = 1/√(π f μ σ)** falls as f rises (copper: about 8.5 mm at 60 Hz, 0.25 mm at 60 kHz) (not from GfG).
+- Result: effective AC resistance **> DC resistance**. Remedies: hollow or stranded conductors, **ACSR** (steel core for strength, aluminium outside for current), Litz wire at high frequency.
+- Related effect: **proximity effect** (nearby conductors distort current distribution).
+
+### Role of a transistor in a circuit (short answer for the written question)
+- A transistor works as a **switch** (cut-off/saturation) and as an **amplifier** (active region), controlling a large current with a small base/gate signal. It is the building block of logic gates, amplifiers, oscillators and power supplies. RLC networks are used with transistors to set frequency, filter and tune.
+
+### AC vs DC
 | Aspect | AC | DC |
 |---|---|---|
-| Direction | alternates periodically | one direction |
-| Long-distance loss | low (can step up voltage) | high |
-| Transformer use | yes, easy voltage change | no |
-| Common source | AC generator/alternator | battery |
+| Direction | alternates | one direction |
+| Frequency | 50/60 Hz | 0 |
+| Transformer use | yes - easy step up/down | no |
+| Long-distance loss | low (high voltage) | high (unless HVDC) |
+| Source | alternator | battery, solar cell |
+| Power factor | exists | none |
 
-### Advantages / disadvantages
-- **Advantages of AC**: easy voltage transformation, low transmission loss, easy generation.
-- **Disadvantages of AC**: skin effect at high frequency, cannot directly charge DC devices, more hazardous handling voltage regulation.
+### Advantages / disadvantages of AC
+- **Advantages**: voltage easily changed by transformers, cheap generation and low-loss transmission, AC motors simple and rugged.
+- **Disadvantages**: skin effect, reactive power and PF issues, more dangerous at the same voltage level, cannot be stored directly.
 
-*Source (GfG): AC Circuits, Power Factor - AC circuit | Types, Analysis & Power Consumption — https://www.geeksforgeeks.org/ac-circuits/ , https://www.geeksforgeeks.org/power-factor-in-ac-circuit/*
+### Common exam traps & quick MCQ facts
+- Power factor = cos φ = real power / apparent power = R/Z. Range 0 to 1.
+- Unity power factor = purely resistive load, or resonance.
+- Inductor: current **lags** voltage 90°. Capacitor: current **leads** 90°.
+- XL = 2πfL (up with f); XC = 1/(2πfC) (down with f).
+- At series resonance: Z minimum = R, I maximum, PF = 1, φ = 0.
+- At parallel resonance: Z maximum, I minimum.
+- f₀ = 1/(2π√LC) does not depend on R.
+- Real power in kW, reactive in kVAR, apparent in kVA.
+- Only the resistor dissipates real power; L and C only store/return energy.
+- The fact that AC current flows mostly near the conductor surface is the **skin effect**.
+- Skin effect increases with frequency, so effective AC resistance exceeds DC resistance.
+- RMS = 0.707 × peak; average of half-cycle = 0.637 × peak.
+- Time constant of RL = L/R; of RC = RC (transient, not AC steady state).
+- DC circuits have no power factor.
+
+### How to answer the previous questions
+- **"What is power factor?"** (Bangla MCQ): cos φ, the ratio of real power (kW) to apparent power (kVA); also the cosine of the angle between voltage and current. Give the formula, range 0-1, and lagging/leading idea.
+- **"Current mostly on the surface of conductor is called…"**: **skin effect**. Mention frequency dependence and ACSR as the remedy.
+- **"Two-element series circuit with power and PF given"**: use Example 5. Steps: Im from P = (VmIm/2)cos φ, then Z, then R = Z cos φ, X = Z sin φ, leading = capacitor, lagging = inductor.
+- **"What is an RLC circuit? Role of a transistor?"**: define series/parallel RLC with Z formula, resonance f₀ and Q; then give the transistor switch/amplifier role above.
+
+*Source (GfG): Series LCR Circuits, Resonance in Electric Circuits, Power Factor in AC Circuit — https://www.geeksforgeeks.org/physics/series-lcr-circuits/ , https://www.geeksforgeeks.org/electrical-engineering/resonance-in-electric-circuits/ , https://www.geeksforgeeks.org/ac-circuits/ , https://www.geeksforgeeks.org/power-factor-in-ac-circuit/ ; skin-effect depth figures and transistor role not from GfG*
 
 **Previous MCQ questions:**
 - **পাওয়ার ফ্যাক্টর কি?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*
@@ -1470,42 +1566,149 @@ flowchart TD
 
 ## Sensor Circuits & Automated Control Systems (0, 2)
 
-### What is a sensor?
-- A **sensor** detects a change in the physical environment (light, heat, pressure, motion, gas, etc.) and converts it into a machine-readable electrical signal.
-- **Active sensors** generate their own signal energy (e.g. ultrasonic, LiDAR). **Passive sensors** only detect existing energy (e.g. LDR, thermometer, PIR).
+### What is a sensor? (simple idea first)
+- A **sensor** is the "sense organ" of a machine. It detects a change in the physical world (light, heat, pressure, motion, gas, sound) and converts it into an **electrical signal** that a circuit or microcontroller can read.
+- Real-life analogy: your eye is a light sensor, your skin a temperature/pressure sensor, and your brain the controller that decides what to do.
+- A **transducer** converts one form of energy into another; a sensor is a transducer whose output is an electrical signal. An **actuator** does the reverse job: it takes a signal and makes something happen (motor turns, lamp glows, relay clicks).
 
 ```mermaid
 flowchart LR
-    A[Physical Change] --> B[Sensor]
-    B --> C[Electrical Signal]
-    C --> D[Controller e.g. Arduino/Microcontroller]
-    D --> E[Actuator e.g. Relay, Motor, LED]
+    A["Physical Change"] --> B["Sensor"]
+    B --> C["Electrical Signal"]
+    C --> D["Controller e.g. Arduino"]
+    D --> E["Actuator e.g. Relay, Motor, LED"]
 ```
 
 ### Key sensor terms
 | Term | Meaning |
 |---|---|
 | Resolution | smallest change the sensor can detect |
-| Sensitivity | how strongly output responds to a small input change |
-| Deviation/Error | difference between measured and true value |
+| Sensitivity | how strongly the output responds to a small input change |
+| Deviation / error | difference between measured value and true value |
+| Range | minimum to maximum input the sensor can measure |
+| Accuracy | closeness to the true value |
+| Response time | how fast the output follows the input |
+
+### Classification of sensors
+| Based on | Types | Examples |
+|---|---|---|
+| Power | **Active** (makes its own signal) / **Passive** (only receives) | Active: ultrasonic, LiDAR. Passive: PIR, thermometer, LDR |
+| Detection means | Radiological, chemical, biological | UV/X-ray sensor; gas, pH sensor; biosensor, glucose, EEG |
+| Conversion | Thermal, electromagnetic | thermocouple, RTD, thermistor; Hall effect, current sensor |
+| Output signal | **Analog** (continuous voltage) / **Digital** (0 or 1) | thermistor (analog); digital temperature sensor |
+
+- Analog sensors are more exposed to noise; digital outputs are cleaner.
 
 ### Common sensor types (exam-relevant)
 | Sensor | Principle | Typical use |
 |---|---|---|
-| LDR (photoresistor) | resistance falls as light increases | automatic street lights, light meters |
-| Temperature sensor (thermocouple/RTD/thermistor) | resistance or voltage changes with temperature | thermostats, industrial monitoring |
-| Gas sensor (e.g. MQ-series) | resistance changes on contact with target gas | leak detection, air-quality monitors |
-| IR sensor | emitter + receiver pair detects reflected/blocked infrared light | obstacle detection, proximity |
-| Ultrasonic sensor | measures echo time of sound pulses; Distance = (Speed × Time)/2 | distance measurement, parking sensors |
+| **LDR** (light dependent resistor, CdS) | resistance **falls** when light **rises** | street lights, light meters, alarms |
+| **Thermocouple** | two different metals give a voltage proportional to temperature difference | furnaces, industry |
+| **RTD** | pure-metal resistance rises with temperature (accurate, costly) | industrial |
+| **Thermistor** | semiconductor resistance changes strongly with temperature (NTC / PTC) | thermostats, fans |
+| **Gas sensor** (e.g. MQ-series) | sensing-layer resistance changes in presence of the gas (methane, propane, CO, LPG) | leakage alarms, air quality |
+| **Smoke sensor** | ionization or photoelectric | fire alarms |
+| **IR sensor** | IR LED emitter + receiver; reflected/blocked light | obstacle detection, line follower |
+| **PIR sensor** | detects change in infrared heat from moving bodies (passive) | motion lights, burglar alarms |
+| **Ultrasonic sensor** | sends ~40 kHz sound pulse, measures echo time | parking sensors, distance meters |
+| **Proximity - inductive** | electromagnetic induction; detects metal only | conveyor belts |
+| **Proximity - capacitive** | capacitance change; detects plastic, liquid | liquid level, touchscreen |
+| **Touch sensor** | capacitive or resistive (pressure presses two layers together) | phone screens |
+| **Pressure sensor** | piezoelectric / resistive / capacitive | automotive, aerospace |
+| **Hall sensor** | voltage across a conductor in a magnetic field | speed sensing, current sensing |
+
+**Ultrasonic distance:** Distance = (Speed of sound × Time)/2. We divide by 2 because the pulse travels to the object **and back**.
+Example: echo time 5.8 ms, speed 340 m/s → d = 340 × 0.0058 / 2 = **0.986 m (about 1 m)**.
+
+### LDR in a voltage divider (how a controller reads it)
+- A microcontroller reads **voltage**, not resistance. So we connect the LDR in series with a fixed resistor (say 10 kΩ) between 5 V and GND and read the junction.
+- With LDR on the top: **bright light → LDR resistance small → junction voltage high**; **dark → LDR resistance large → junction voltage low**. (If you swap their places the logic reverses - always check the wiring.)
+- Example: LDR = 1 kΩ (bright), R = 10 kΩ: V_out = 5 × 10/(1+10) = **4.55 V**. LDR = 100 kΩ (dark): V_out = 5 × 10/110 = **0.45 V**.
+
+### Worked design: automatic street light (previous written question)
+**Requirement:** lamp OFF in sunlight, automatically ON at night.
+
+**Components:** LDR, 10 kΩ resistor (or potentiometer to set the threshold), microcontroller (Arduino) **or** a comparator (LM358/LM393) / NPN transistor (BC547), relay module, lamp, 5 V supply, flyback diode across relay coil.
+
+**Block diagram:**
+
+```mermaid
+flowchart LR
+    A["Sunlight / Darkness"] --> B["LDR + 10k divider"]
+    B --> C["Arduino analog pin A0"]
+    C --> D["Compare with threshold"]
+    D --> E["Relay driver transistor"]
+    E --> F["Relay"]
+    F --> G["Street lamp 220 V"]
+```
+
+**Steps:**
+1. Connect LDR between 5 V and A0; connect 10 kΩ from A0 to GND.
+2. Read `analogRead(A0)` (0-1023). In daylight value is high; at night it is low (with this wiring).
+3. If value is below a threshold (set by experiment, e.g. 300) → output pin HIGH → transistor drives relay → lamp ON. Else lamp OFF.
+4. Add a little **hysteresis** (turn ON below 300, OFF above 400) so the lamp does not flicker at dawn/dusk or when a car headlight shines on the LDR.
+
+**Code (Arduino, based on the GfG sunlight-detection program but with the logic reversed for a lamp):**
+
+```cpp
+const int LDR_PIN = A0;      // sensor input
+const int RELAY_PIN = 13;    // output to relay driver
+
+void setup() {
+  pinMode(LDR_PIN, INPUT);
+  pinMode(RELAY_PIN, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int value = analogRead(LDR_PIN);   // 0..1023
+  Serial.println(value);
+  if (value < 300) {                 // dark
+    digitalWrite(RELAY_PIN, HIGH);   // lamp ON
+  } else if (value > 400) {          // bright
+    digitalWrite(RELAY_PIN, LOW);    // lamp OFF
+  }
+}
+```
+- GfG's original program turns pin 13 HIGH when `value > 500` (buzzer/light on when it is bright). For a street light we reverse the test so that **dark → ON**.
+- Without a microcontroller: LDR + potentiometer feed an LM358 comparator; its output drives the transistor and relay. Cheaper and needs no code.
+
+**Advantages:** no manual switching, saves energy, long life. **Disadvantages:** dust on the LDR, sensitivity to rain/moisture, false trigger from headlights, needs maintenance (battery/backup).
+
+### Gas-leakage detection (previous written question)
+- A **gas sensor (MQ-2 / MQ-5, MQ-6 for LPG/methane)** has a heated sensing layer whose resistance falls when gas touches it. A built-in divider turns this into an **analog voltage (AO)** that rises with gas concentration. A comparator on the module also gives a **digital output (DO)**: HIGH/LOW when concentration crosses a threshold set by the potentiometer.
+- So the signal sent to the microcontroller is an **analog voltage proportional to gas concentration** (read by ADC pin) or a **digital 0/1 alarm signal** (read by a digital pin).
+- The controller compares the value with a safe limit and switches on a **buzzer, LED, exhaust fan, and gas valve (solenoid) closing relay**, and may send an SMS (GSM module).
 
 ### A simple automated control loop
-- A **sensor** reads the environment → a **microcontroller** (e.g. Arduino) reads the sensor value and decides → an **actuator** (relay, motor, LED) acts on that decision. Example: LDR-based streetlight — when the LDR resistance is high (dark), the controller switches the relay ON to power the light; in daylight (low resistance) it switches OFF.
+1. **Sense** (sensor) → 2. **Decide** (microcontroller compares with set point) → 3. **Act** (actuator). When the loop checks the result again and corrects itself it is a **closed-loop (feedback)** system; if it never checks the result it is **open-loop**.
+- Example closed loop: thermostat - temperature sensor → controller → heater relay; the heater switches off when the set temperature is reached.
 
 ### Advantages / disadvantages
-- **Advantages**: automation reduces manual work, improves consistency/safety, enables real-time monitoring.
-- **Disadvantages**: sensors can be costly, consume power (a concern for battery/IoT devices), and their accuracy is affected by temperature/humidity/ageing.
+- **Advantages**: automation, consistent quality, safety/security (alarms), cost saving, precise research data.
+- **Disadvantages**: high-quality sensors are costly, power use (a problem for battery/IoT), affected by temperature, humidity and ageing, false alarms, privacy issues with smart devices.
+- **Future**: IoT, miniaturization (wearables, implants), AI/ML for predictive maintenance.
 
-*Source (GfG): Sensors in Electrical Engineering — https://www.geeksforgeeks.org/electronics-engineering/sensors-in-electrical-engineering/*
+### Common exam traps & quick MCQ facts
+- LDR: light up → resistance down (inverse relation).
+- Ultrasonic: Distance = (speed × time)/2; frequency above 20 kHz (typically 40 kHz).
+- Active sensors emit energy (ultrasonic, LiDAR); passive only detect (PIR, thermometer, LDR).
+- PIR detects motion by sensing change in infrared radiation from warm bodies.
+- Thermocouple: two dissimilar metals; RTD: platinum, accurate; thermistor: NTC resistance falls as temperature rises.
+- Inductive proximity sensor detects only **metal**; capacitive detects metal and non-metal.
+- Analog sensor gives continuous voltage; digital gives 0/1.
+- Arduino `analogRead` returns **0-1023** (10-bit ADC for 0-5 V).
+- Resolution = smallest detectable change; sensitivity = output change per input change.
+- A relay is needed because a microcontroller pin gives only about 20-40 mA at 5 V and cannot drive a 220 V lamp directly.
+- Gas leak sensor output to MCU: analog voltage (via ADC) or a digital alarm signal.
+- Hall effect sensor works with magnetic fields; also used to measure current without contact.
+- Piezoelectric sensors convert pressure/vibration into voltage.
+
+### How to answer the previous questions
+- **"Design an automated street light (OFF in sunlight, ON at night)"**: draw the block diagram and give the LDR + 10 kΩ divider, Arduino/comparator, transistor + relay, lamp; explain steps, give the code and mention hysteresis. Marks come from: sensor choice, working logic, circuit blocks, and one limitation.
+- **"Which signal does a gas sensor send to the microcontroller on a leak?"**: an **analog voltage** proportional to gas concentration (or digital HIGH/LOW alarm from its comparator output); the MCU then triggers buzzer/valve/fan. Name MQ-series sensor as the example.
+
+*Source (GfG): Sensors in Electrical Engineering, Smart SunLight Detection using Arduino — https://www.geeksforgeeks.org/electronics-engineering/sensors-in-electrical-engineering/ , https://www.geeksforgeeks.org/electronics-engineering/smart-sunlight-detection-using-arduino/ ; PIR/hysteresis/MQ-sensor output details and voltage-divider values not from GfG*
 
 **Previous Written questions:**
 - **Design and implement an automated street light control system. The system should ensure that the street lights remain off during the presence of sunlight and automatically turn on in the absence of sunlight (i.e., during nighttime or low ambient light conditions).** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1365 (ET: BUET)]*
@@ -1515,146 +1718,410 @@ flowchart LR
 
 **Why it may come in exams:** earthing/grounding is a classic safety topic in electrical job exams (BREB, PGCB, PDB, REB-type IT/electrical posts often quiz basic safety); it is closely related to the Protection Devices topic already seen above.
 
-### What is earthing?
-- **Earthing (grounding)** connects the non-current-carrying metal parts of equipment (or a circuit's neutral) to the **earth**, through a low-resistance path, so that any fault current flows safely into the ground instead of through a person.
+### What is earthing? (simple idea first)
+- **Earthing (grounding)** connects the **non-current-carrying metal parts** of equipment (or the neutral of a system) to the **earth** through a **low-resistance path**.
+- Idea: electricity always takes the easiest path. If a live wire touches a metal body, a person touching the body could become that path. Earthing gives the current a much easier path into the ground, so the person stays safe and the fuse/MCB trips.
+- Analogy: a drain pipe on a roof - without it, water (fault current) goes wherever it likes; with it, water goes safely to the ground.
+
+### How earthing protects (step by step)
+1. A live wire loses insulation and touches the metal casing (a **fault**).
+2. The casing is bonded to the earth wire, so a **large fault current** flows through it to the earth electrode.
+3. The large current blows the **fuse / trips the MCB / RCD** within a short time.
+4. Meanwhile the casing stays at nearly **0 V**, so touching it is safe.
 
 ```mermaid
 flowchart TD
-    A[Earthing] --> B[Neutral/System Earthing]
-    A --> C[Equipment Earthing]
-    C --> D[Pipe Earthing]
-    C --> E[Plate Earthing]
-    C --> F[Strip Earthing]
+    A["Earthing"] --> B["System or Neutral Earthing"]
+    A --> C["Equipment Earthing"]
+    C --> D["Pipe Earthing"]
+    C --> E["Plate Earthing"]
+    C --> F["Strip Earthing"]
 ```
 
 ### Types of earthing
-| Type | Method |
-|---|---|
-| Pipe earthing | galvanized steel pipe buried vertically in soil |
-| Plate earthing | metal plate (copper/iron) buried at a set depth |
-| Strip earthing | horizontal metal strip, used in industrial/transmission areas |
-| Neutral earthing | system neutral connected to earth |
-| Equipment earthing | metal body/casing of equipment connected to earth |
+**By what is earthed**
+| Type | What is connected to earth | Note |
+|---|---|---|
+| **Equipment earthing** | metal body/casing of appliances | protects people from shock; most common in homes |
+| **System / neutral earthing** | neutral of the supply (star point of transformer/generator) | stabilises voltage, helps protective devices work |
 
-### Earthing vs Neutral (common exam confusion)
+**By electrode (method)**
+| Type | Method | Notes |
+|---|---|---|
+| **Pipe earthing** | galvanized-steel perforated pipe buried vertically | cheap, most common; water poured to keep soil moist |
+| **Plate earthing** | copper or galvanized-iron plate buried vertically at depth (about 3 m) | size/depth chosen using soil resistivity |
+| **Strip / wire earthing** | long metal strip buried horizontally in a trench | good where soil is rocky or space is limited; industry, transmission lines |
+| **Rod earthing** | copper-bonded rod driven into ground | common for modern buildings, with a chemical/bentonite backfill (not from GfG) |
+| **Mesh / grid earthing** | network of buried conductors | substations; keeps touch and step voltage low (not from GfG) |
+
+### Components of an earthing system
+- **Earthing electrode** - the metal part in the soil (pipe, plate, rod, strip).
+- **Earthing conductor** - copper/aluminium wire joining equipment to the electrode.
+- **Bonding** - joins all metal parts so they stay at the same potential (no sparks between them).
+- **Earth pit / inspection chamber** - lets you test and water the electrode.
+
+### Installation and testing (maintenance)
+- Place electrodes at the specified depth, connect all non-current-carrying parts, and ensure continuous fault-current path.
+- In a 3-pin plug: **Live**, **Neutral** and **Earth** pins - the earth pin is longer and connects to the metal body.
+- **Soil resistivity test** - check soil moisture and chemistry before and after installation.
+- **Fall-of-potential test** - measures earth resistance: pass a known current and measure the voltage drop. Good earth resistance is generally **a few ohms or less** (commonly under 5 ohm for buildings, under 1 ohm for big substations) (not from GfG, check local code).
+- **Visual inspection** for corrosion and loose joints; corrosion-resistant materials extend life.
+
+### Worked example (voltage on a faulty body)
+- Earth resistance Re = 5 Ω, fault current to earth If = 10 A → body potential = If × Re = **50 V** (still high - this is why a fuse/RCD must trip quickly and why low Re matters).
+- Same fault with Re = 1 Ω → only **10 V**. Lower earth resistance = safer.
+- With no earth at all, the casing floats at **220 V** and a person touching it could receive a lethal shock.
+
+### Electric shock basics (related)
+- Dangerous effects depend on **current** through the body, not voltage alone: about **1 mA** is just felt, **5-10 mA** gives the "let-go" limit, **above ~15 mA** causes muscle convulsions, **above ~50 mA** may be fatal (ventricular fibrillation) (not from GfG, approximate).
+- Body resistance changes: dry skin is high (about 100 kΩ), wet skin much lower, so wet hands are very dangerous.
+- **RCD / ELCB / GFCI** trips at about **30 mA** leakage and gives extra protection beyond earthing.
+- First aid: switch off supply first, never touch the victim directly, use dry insulator, then CPR if not breathing.
+
+### Earthing vs neutral (common exam confusion)
 | Aspect | Earth wire | Neutral wire |
 |---|---|---|
-| Normal current | none (except during a fault) | carries the operating current |
-| Purpose | safety — drains fault current away from people | completes the operating circuit |
+| Normal current | none (only during a fault) | carries the normal return current |
+| Purpose | safety - drains fault current | completes the circuit |
+| Connected to | metal body / earth electrode | transformer star point, switches off with the phase in double-pole breakers |
+| Colour (Bangladesh/IEC) | green/yellow | blue (older: black) (not from GfG) |
+
+### Earthing vs grounding vs bonding
+- In British/Asian usage **earthing** = connecting to the ground; in American usage **grounding** is the same thing.
+- **Bonding** only joins metal parts to each other so they stay at equal potential; it may or may not connect to ground.
+
+### Applications
+- Lightning protection (down conductor to earth), surge protection, noise reduction in audio/data cables, static-charge control (fuel stations), medical facilities (potential equalisation), earth-fault current path in transformers and substations, safety of computer/server rooms.
 
 ### Advantages / disadvantages
-- **Advantages**: prevents electric shock and fire from leakage current, protects against lightning and surges, reduces electrical noise.
-- **Disadvantages**: earthing conductors corrode over time (resistance increases), poor installation gives false sense of safety, needs periodic testing (soil resistivity test).
+- **Advantages**: prevents shocks and fires from leakage, protects equipment from surges and lightning, reduces electrical noise, keeps metal parts at safe potential.
+- **Disadvantages**: electrodes corrode and resistance rises with time, poor installation gives a false sense of safety, needs regular testing, installation and maintenance are costly, expertise needed in design.
 
-*Source (GfG): Earthing – Types, Components, Testing and Maintenance — https://www.geeksforgeeks.org/electrical-engineering/earthing/*
+### Common exam traps & quick MCQ facts
+- Earthing connects metal parts to the earth via **low resistance**; the earth wire does not carry current in normal conditions.
+- Pipe earthing: galvanized-steel perforated pipe, vertical, economical. Plate earthing: copper or iron plate. Strip earthing: horizontal strip.
+- Neutral earthing is also called **system earthing**; used in star-connected systems.
+- Equipment earthing = metal casings; protects people.
+- The **earth pin** of a 3-pin plug is the longest and thickest.
+- Earthing helps the fuse/MCB blow when a fault occurs.
+- Fall-of-potential test measures earth resistance; soil moisture lowers resistance.
+- Lower earth resistance = better earthing.
+- Earth wire colour: green-yellow in IEC (not from GfG).
+- Pipe/plate earth resistance is reduced by adding salt and charcoal layers around the electrode (not from GfG).
+- ELCB/RCD trips at about 30 mA leakage (not from GfG).
+- Earthing does not stop shock alone - protective devices (fuse, MCB, RCD) must also operate.
+
+### How to answer the previous questions
+- This topic has no direct past question, so be ready for: **"What is earthing? Why needed?"** (definition + 4-step protection + low-resistance path), **"Types of earthing"** (pipe/plate/strip; neutral vs equipment), **"Earth vs neutral"** (use the table), **"Fall-of-potential/soil test"**, and **"Which wire is the longest pin?"** (earth). For numeric ones use V = I × Re.
+
+*Source (GfG): Earthing - Types, Components, Testing and Maintenance — https://www.geeksforgeeks.org/electrical-engineering/earthing/ ; shock-current thresholds, rod/mesh earthing, colour codes and resistance limits not from GfG*
 
 ## Battery Types & Charging (0, 0)
 
 **Why it may come in exams:** batteries appear across many chapters (UPS/inverter, embedded systems, IoT devices) and basic chemistry-of-batteries questions are a common general-electrical exam pattern.
 
-### What is a battery?
-- A **battery** produces electrical energy from a chemical (redox) reaction between a **cathode** (positive, gains electrons) and an **anode** (negative, loses electrons), separated by an **electrolyte**.
+### What is a battery? (simple idea first)
+- A **cell** is one electrochemical unit. A **battery** is one or more cells joined together (series to raise voltage, parallel to raise current/capacity).
+- It makes electricity from a **redox (chemical) reaction** between two electrodes in an **electrolyte**. Analogy: a water tank on a roof - stored chemical energy pushes electrons out when you open the tap (close the circuit).
+- **Anode** (negative terminal in discharge) loses electrons (oxidation). **Cathode** (positive terminal in discharge) gains electrons (reduction). **Electrolyte** lets ions move between them so charge stays balanced.
+- Example (Daniell cell): Anode Zn → Zn²⁺ + 2e⁻; Cathode Cu²⁺ + 2e⁻ → Cu; electrolytes ZnSO₄ and CuSO₄.
+
+### How a battery works (steps)
+1. Connect a load across the terminals.
+2. Electrons flow from the anode through the external circuit to the cathode (this is the current).
+3. Ions move inside the electrolyte to complete the loop.
+4. Reactants slowly get used up, so voltage drops. A primary cell is then "dead"; a secondary cell can be **recharged** by forcing current backward, reversing the reaction.
 
 ```mermaid
 flowchart LR
-    A[Battery] --> B[Primary Cell: non-rechargeable]
-    A --> C[Secondary Cell: rechargeable]
-    C --> D[Lead-Acid]
-    C --> E[Lithium-Ion]
-    C --> F[Nickel-Cadmium]
+    A["Battery"] --> B["Primary cell: non-rechargeable"]
+    A --> C["Secondary cell: rechargeable"]
+    C --> D["Lead-Acid"]
+    C --> E["Lithium-Ion"]
+    C --> F["Nickel-Cadmium"]
 ```
-
-### Primary vs secondary cells
-| Aspect | Primary (non-rechargeable) | Secondary (rechargeable) |
-|---|---|---|
-| Reuse | single use only | can recharge many times |
-| Examples | alkaline cell, zinc-carbon | lead-acid, Li-ion, NiCd |
-| Typical voltage | ~1.5 V | varies: Li-ion 3.7 V, NiCd 1.2 V, Lead-acid 2.1 V/cell |
-| Best for | low-drain, long shelf-life devices | high-drain, repeat-use devices (phones, EVs, UPS) |
 
 ### Key battery terms
 | Term | Meaning |
 |---|---|
 | Voltage | potential difference between terminals |
-| Capacity | charge storage, measured in Ah/mAh |
-| Energy density | energy stored per unit weight/volume |
+| Capacity | charge stored, in **Ah** or **mAh** |
+| Energy | Wh = V × Ah |
+| Energy density | energy per unit weight (Wh/kg) or volume (Wh/L) |
+| C-rate | charging/discharging current relative to capacity (1C = capacity in A) |
+| Cycle life | number of charge-discharge cycles before capacity falls (e.g. to 80%) |
+| Self-discharge | loss of charge when not in use |
+| Depth of discharge (DoD) | % of capacity used |
+| Internal resistance | causes voltage drop and heating under load |
+
+### Primary vs secondary cells
+| Aspect | Primary (non-rechargeable) | Secondary (rechargeable) |
+|---|---|---|
+| Reuse | single use | many cycles |
+| Examples | zinc-carbon, alkaline, lithium coin, Daniell cell, atomic battery, Al-air | lead-acid, Li-ion, NiCd, NiMH, Ni-Fe, sodium-ion |
+| Typical voltage | about 1.5 V | Li-ion 3.6-3.7 V, NiCd/NiMH 1.2 V, lead-acid 2 V (2.1 V) per cell |
+| Capacity | lower | higher, suits high drain |
+| Cost | lower at first | higher at first, cheaper long-term |
+| Maintenance | none | needs proper charging |
+| Uses | remotes, clocks, toys, hearing aids, emergency lights, space probes | phones, laptops, EVs, UPS, solar storage |
+
+### Common secondary batteries
+| Battery | Voltage/cell | Electrodes / electrolyte | Notes |
+|---|---|---|---|
+| **Lead-acid** | 2.1 V (nominal 2 V) | Pb (negative), PbO₂ (positive), dilute H₂SO₄ | invented 1859 by Gaston Plante; cheap, heavy, high surge current - cars, UPS, inverters |
+| **Nickel-Cadmium (NiCd)** | 1.2 V | Ni oxide-hydroxide / Cd, KOH | about 2000 cycles; memory effect; cadmium is toxic |
+| **Nickel-Metal Hydride (NiMH)** | 1.2 V | NiOOH / metal hydride | higher capacity than NiCd, less toxic (not from GfG) |
+| **Nickel-Iron (Ni-Fe)** | 1.2 V | Ni / Fe | very long life - railways, forklifts, mines |
+| **Lithium-ion** | 3.6-3.7 V | graphite anode, lithium metal-oxide cathode, lithium salt electrolyte | highest energy density, no memory effect, slow self-discharge; phones, laptops, EVs |
+| **Sodium-ion** | about 3 V (not from GfG) | sodium as charge carrier | cheaper alternative, newer |
+
+### Lead-acid battery reactions (a favourite)
+- Discharge: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O. Both plates become lead sulphate, acid gets weaker, electrolyte density falls.
+- Charge: reverse reaction; acid strength and density rise. Charging produces hydrogen gas - ventilation needed (not from GfG).
+- A 12 V car battery has **6 cells × 2 V** in series. A fully charged cell reads about 2.1-2.2 V, specific gravity about 1.28 (not from GfG).
+
+### Charging methods
+| Method | How | Note |
+|---|---|---|
+| **Constant current (CC)** | fixed current; voltage adjusts | simple; risk of overcharge if not stopped |
+| **Constant voltage (CV)** | fixed voltage per cell; current is high at first and falls as battery fills | gentle ending |
+| **CC-CV (two-stage)** | CC until a voltage limit, then CV until current tapers | standard for **Li-ion** |
+| **Trickle / float** | tiny current to cancel self-discharge | UPS lead-acid batteries |
+| **Fast charging** | high current | heats the battery, shortens life |
+
+- Overcharging Li-ion is dangerous (heat, fire) so a **BMS (battery management system)** protects against overcharge, deep discharge, over-current and imbalance (not from GfG).
+- Never deep-discharge lead-acid: **sulphation** (hard PbSO₄ crystals) permanently reduces capacity.
+
+### Worked examples
+1. **Energy.** 12 V, 100 Ah battery stores 12 × 100 = **1200 Wh (1.2 kWh)**.
+2. **Backup time.** A 12 V 100 Ah battery supplies a 120 W load: current = 120/12 = 10 A, ideal time = 100/10 = **10 h**. In practice only 50% DoD is used for lead-acid, so about **5 h**, and inverter losses reduce it further.
+3. **Series/parallel.** Four 1.5 V cells in series = **6 V**, same capacity. Four in parallel = **1.5 V**, four times the capacity (current).
+4. **Charging time.** 60 Ah battery charged at 6 A: ideal time = 60/6 = **10 h**; with ~80% charge efficiency about **12.5 h**.
 
 ### Advantages / disadvantages
-- **Primary cells**: ready to use, long shelf life, but cannot be recharged and cause more waste.
-- **Secondary cells**: reusable and cost-effective long-term, but higher upfront cost and finite charge cycles (capacity fades over time).
+- **Primary cells**: ready to use, long shelf life, low self-discharge, wide temperature range; but cannot be recharged, limited capacity, heavy-metal pollution, repeated replacement cost.
+- **Secondary cells**: reusable, cost-effective long term, higher capacity, less waste; but charging time, finite cycles, higher initial price, a little lower voltage than primary cells.
 
-*Source (GfG): What is Battery and its Types? — https://www.geeksforgeeks.org/what-is-a-battery-and-its-types/*
+### Common exam traps & quick MCQ facts
+- Anode loses electrons (oxidation); cathode gains electrons (reduction) - in a galvanic cell/battery during discharge.
+- Primary = non-rechargeable; secondary = rechargeable.
+- Lead-acid: 2.1 V per cell, electrolyte dilute sulphuric acid, invented 1859 (Gaston Plante).
+- Li-ion: 3.7 V nominal, highest energy density, no memory effect.
+- NiCd: 1.2 V, memory effect, toxic cadmium.
+- Capacity unit: Ah/mAh; energy unit: Wh.
+- Cells in series add voltage; in parallel add capacity.
+- Alkaline cell electrolyte: KOH (potassium hydroxide); pH above 7.
+- Atomic (nuclear) battery uses radioactive decay - spacecraft, pacemakers.
+- UPS and inverter use lead-acid (VRLA) batteries; most phones use Li-ion/Li-polymer.
+- A dry cell (Leclanche) is a primary cell; Daniell cell = Zn and Cu.
+- Lead-acid discharge: acid density falls, both plates become PbSO₄.
+
+### How to answer the previous questions
+- No past questions are recorded, so prepare patterns: **"Primary vs secondary battery"** (use the table), **"Name the parts and working of a battery"** (anode/cathode/electrolyte + 4 steps), **"Lead-acid reaction and charging"** (reactions + CC-CV), **"Which battery in phone/UPS/EV?"** (Li-ion / lead-acid / Li-ion), and numeric **"battery backup time"** (use Wh = V × Ah ÷ load, apply DoD).
+
+*Source (GfG): Types of Battery, What is Battery and its Types — https://www.geeksforgeeks.org/battery-types/ , https://www.geeksforgeeks.org/what-is-a-battery-and-its-types/ ; lead-acid reactions, BMS, backup-time examples and NiMH/sodium-ion voltage not from GfG*
 
 ## DC Motor Types, Starters & Speed Control (0, 0)
 
 **Why it may come in exams:** DC motors and their starters are a standard electrical-machines topic, and a natural extension of the Transformers & Machines topic already asked about in past papers.
 
-### DC motor types (by field-winding connection)
-| Type | Field winding | Key trait |
-|---|---|---|
-| Series motor | in series with armature | very high starting torque (used for trains, cranes) |
-| Shunt motor | in parallel with armature | near-constant speed under varying load |
-| Compound motor | mix of series + shunt | balances torque and speed regulation |
-| Permanent Magnet DC motor | permanent magnet instead of winding | simple, used in small appliances |
+### What is a DC motor? (simple idea first)
+- A **DC motor** converts **DC electrical energy into mechanical rotation**.
+- Principle: a current-carrying conductor in a magnetic field feels a force (**F = B I L sin θ**). Direction is given by **Fleming's left-hand rule** (First finger = Field, seCond finger = Current, thuMb = Motion). A generator uses the right-hand rule.
+- Analogy: two magnets pushing on each other keep a wheel turning; the commutator keeps flipping the current so the push is always in the same direction.
+
+### Main parts
+| Part | Job |
+|---|---|
+| **Yoke (frame)** | outer body, carries magnetic flux, protects the machine |
+| **Field poles and winding (stator)** | produce the main magnetic field |
+| **Armature (rotor)** | laminated silicon-steel core (0.3-0.5 mm laminations) with conductors; produces torque |
+| **Commutator** | copper segments that reverse the armature current every half turn, giving unidirectional torque |
+| **Brushes** | graphite blocks that carry current between the fixed supply and the rotating commutator |
+| **Bearings / end plates** | support the shaft and enclose the motor |
+
+### Key equations (all symbols explained)
+- **Voltage equation:** V = Eb + Ia·Ra. (V = supply voltage, Eb = back EMF, Ia = armature current, Ra = armature resistance.)
+- **Back EMF:** Eb = (P Φ Z N)/(60 A). (P = poles, Φ = flux per pole in Wb, Z = total conductors, N = rpm, A = parallel paths: A = P for lap, A = 2 for wave winding.)
+- **Speed:** N ∝ Eb/Φ, so N = K·Eb/Φ.
+- **Torque:** T = 0.159 (P Z/A) Φ Ia N·m, so **T ∝ Φ·Ia**.
+- **Mechanical power developed:** Pm = Eb·Ia = T·ω.
+- **Efficiency** η = output/input; input = V·I (line current).
+- **Starting current** (Eb = 0): Ia(start) = V/Ra - very large because Ra is tiny.
+
+### Types of DC motors (by field-winding connection)
+| Type | Field winding | Key trait | Uses |
+|---|---|---|---|
+| **Series** | in **series** with armature (few thick turns) | very high starting torque, T ∝ Ia²; speed falls sharply with load; **never start with no load - runs away** | trains, trams, cranes, hoists, electric traction |
+| **Shunt** | in **parallel** (many thin turns) | nearly **constant speed** (1-5% drop), moderate starting torque | lathes, fans, pumps, machine tools |
+| **Compound - cumulative** | both series + shunt, fluxes add | high starting torque and fairly steady speed | rolling mills, presses, elevators |
+| **Compound - differential** | fluxes oppose | poor starting torque; rarely used | - |
+| **Separately excited** | field from separate source | best speed control | Ward-Leonard systems |
+| **PMDC** | permanent magnet | simple, small, no field loss | toys, small appliances, wipers |
 
 ```mermaid
 flowchart TD
-    A[DC Motor Starter] --> B[Purpose: limit high starting current]
-    B --> C[3-Point Starter: L, A, F terminals]
-    B --> D[4-Point Starter: separate NVC branch]
-    C --> E[Studs cut resistance as motor speeds up]
+    A["DC Motors"] --> B["Series"]
+    A --> C["Shunt"]
+    A --> D["Compound"]
+    A --> E["Separately excited"]
+    A --> F["PMDC"]
 ```
 
+### Characteristic comparison
+| Quantity | Series | Shunt | Compound |
+|---|---|---|---|
+| Starting torque | highest | medium | high |
+| No-load speed | dangerously high | steady | steady (limited) |
+| Speed regulation | poor | very good | moderate |
+| Speed control | difficult | easy | moderate |
+
 ### Why a starter is needed
-- At start, back-EMF (Eb) = 0, so starting current Ia = E/Ra is dangerously large (armature resistance Ra is very small). A **starter** adds resistance in series with the armature at start, then gradually removes it as the motor speeds up (and back-EMF rises), using a handle moving across resistance "studs".
+- At standstill **Eb = 0**, so Ia = V/Ra. Example: V = 220 V, Ra = 0.5 Ω → Ia = **440 A**, many times full-load current - it would burn the armature and damage the commutator/supply.
+- A **starter** adds resistance **Rst** in series with the armature at start: Ia = V/(Ra + Rst). As the motor speeds up Eb rises and the resistance is cut out step by step. At full speed all of it is removed (RUN position).
+- Example: to limit starting current to 30 A on 220 V with Ra = 0.5 Ω: Ra + Rst = 220/30 = 7.33 Ω → **Rst = 6.83 Ω**.
 
-### 3-point vs 4-point starter
-| Feature | 3-Point Starter | 4-Point Starter |
+### 3-point starter
+- Terminals **L** (line), **A** (armature), **F** (field). Parts: variable starting resistance with studs (OFF, 1, 2, ... RUN), handle (lever) with spring, **no-volt coil (NVC)**, **overload release (OLR)**, soft-iron keeper, brass **arc** that connects the NVC/field to supply while the handle moves.
+- Working: move handle from OFF to stud 1 → Ia = V/(Ra + Rst). Move step by step to RUN; the NVC electromagnet holds the handle on the keeper.
+- **No-volt release:** if supply fails, the NVC loses magnetism and the spring returns the handle to OFF, so the motor does not restart suddenly at full voltage when power returns. It also protects against **open-circuit of the shunt field**.
+- **Overload release:** current flows through the OLR electromagnet; if it exceeds the limit the armature of OLR lifts and **short-circuits the NVC**, so the handle returns to OFF.
+- Weakness: the NVC is in series with the field, so when the field rheostat reduces the field current for high speed, the NVC may lose its holding force and drop the handle.
+
+### 4-point starter
+- Has a 4th terminal **N**: the NVC is connected **independently of the field circuit** across the supply, so changing the field-rheostat setting does not affect the NVC. So a 4-point starter suits motors needing **wide speed control by field weakening**.
+
+| Feature | 3-point | 4-point |
 |---|---|---|
-| Terminals | L, A, F | L, A, F, plus separate NVC line |
-| No-Volt Coil (NVC) | in series with field | connected independently of field |
-| Best for | fixed-speed shunt/compound motors | motors needing field-speed control |
+| Terminals | L, A, F | L, A, F + N (4th for NVC) |
+| NVC | in series with field | separate shunt circuit |
+| Speed range by field control | limited | large |
+| Cost / size | lower | higher |
+| Best for | constant-speed shunt and compound motors | variable-speed shunt motors |
 
-### Protective parts of a starter
-- **No-Volt Release (NVC)**: an electromagnet that holds the handle in RUN position; if supply fails, it demagnetizes and a spring pulls the handle back to OFF, cutting power automatically.
-- **Over-Load Release (OLR)**: trips (short-circuits the NVC) if current exceeds a safe limit, disconnecting the motor to prevent damage.
+### Speed control of DC motors (from N ∝ Eb/Φ)
+| Method | Idea | Applies to |
+|---|---|---|
+| **Flux (field) control** | rheostat in series with shunt field - weaker flux → **higher** speed (above base speed) | shunt |
+| **Armature (rheostat) control** | resistance in series with armature - **lower** speed (below base), wasteful | shunt, series |
+| **Armature voltage control** | vary armature voltage (e.g. **Ward-Leonard**, thyristor/chopper) - smooth speed from zero to base | separately excited, shunt |
+| **Field diverter / tapped field / series-parallel** | adjust series field strength | series (traction) |
+
+- Note the trick: **weaker flux → higher speed** (N ∝ 1/Φ); but torque falls as T ∝ Φ·Ia.
+- Modern drives use **PWM choppers / thyristor converters** for efficient control (not from GfG).
+
+### Worked examples
+1. **Back EMF (from GfG).** P = 4, Φ = 0.02 Wb, Z = 400, A = 2, N = 600 rpm → Eb = (4 × 0.02 × 400 × 600)/(60 × 2) = **160 V**.
+2. **Torque (from GfG).** P = 4, Φ = 0.02 Wb, Z = 300, A = 2, Ia = 10 A → T = 0.159 × 4 × 0.02 × 300/2 × 10 = **19.08 N·m**.
+3. **Armature current.** V = 220 V, Eb = 200 V, Ra = 0.5 Ω → Ia = (220 − 200)/0.5 = **40 A**; input power to armature = 220 × 40 = 8800 W; mechanical power = Eb·Ia = 200 × 40 = **8000 W**; copper loss = Ia²Ra = **800 W**.
+4. **Speed change.** Weaken the flux by 10% with Eb about constant: N2 = N1 × Φ1/Φ2 = N1/0.9 = **1.11 N1** (11% faster).
+5. **Force on conductor (from GfG).** B = 0.8 T, I = 3 A, L = 0.5 m, θ = 90° → F = 0.8 × 3 × 0.5 = **1.2 N**.
 
 ### Advantages / disadvantages
-- **Series motor**: excellent starting torque, but speed can become dangerously high with no load ("runs away") — must never be started unloaded.
-- **Shunt motor**: stable speed, but lower starting torque than series motor.
+- **Series motor**: huge starting torque; but dangerous overspeed at no load, must be geared/coupled to a load.
+- **Shunt motor**: steady speed and easy control; but lower starting torque.
+- **DC motors overall**: excellent speed control and torque; but **commutator and brushes need maintenance**, sparking, higher cost than induction motors, not for explosive areas.
 
-*Source (GfG): 3 Point Starter – Construction, Working and Applications — https://www.geeksforgeeks.org/electrical-engineering/3-point-starter/*
+### Common exam traps & quick MCQ facts
+- Back EMF is zero at start, so starting current is very high - hence the **starter**.
+- Eb = V − Ia·Ra; motor develops mechanical power Eb·Ia.
+- **Series motor** = highest starting torque; must not run unloaded.
+- **Shunt motor** = nearly constant speed.
+- Fleming's **left-hand** rule for motor; **right-hand** rule for generator.
+- N ∝ Eb/Φ; T ∝ Φ·Ia; for series motor T ∝ Ia²; for shunt motor T ∝ Ia.
+- 3-point starter: terminals L, A, F; 4-point has an extra terminal for NVC.
+- **NVC (no-volt release)** returns the handle to OFF on supply failure; **OLR** protects against overload.
+- Starter handle in the **RUN** position has all starting resistance cut out.
+- Commutator converts AC inside the armature into DC output in a generator and reverses current in a motor.
+- Weaken the field of a shunt motor and speed **rises** (field loss with open shunt field can cause dangerous overspeed).
+- Ward-Leonard method gives smooth wide-range speed control.
+- Lap winding A = P; wave winding A = 2.
+- 3-point starter is used for shunt and compound motors.
+
+### How to answer the previous questions
+- No past questions are recorded for this topic. Expect: **"Types of DC motor and uses"** (table), **"Why a starter?"** (Eb = 0 → Ia = V/Ra, example 220 V/0.5 Ω = 440 A), **"3-point vs 4-point starter"** (table), **"Functions of NVC and OLR"**, **"Speed control methods"** and numeric **back-EMF / torque / armature-current** problems (examples 1-3).
+
+*Source (GfG): DC Motor, 3 Point Starter — https://www.geeksforgeeks.org/electrical-engineering/dc-motor/ , https://www.geeksforgeeks.org/electrical-engineering/3-point-starter/ ; no GfG page found for speed-control methods, series/shunt characteristics, starting resistance example, lap/wave and Ward-Leonard (marked not from GfG)*
 
 ## Power Factor Correction & Improvement Methods (0, 0)
 
 **Why it may come in exams:** this directly extends the AC Circuits & Power Analysis topic (power factor definition already asked) into its practical fix, a common follow-up exam angle.
 
-### Why correct power factor?
-- Since Real Power P = VI cos φ, a **low power factor** means more current I is needed to deliver the same real power — this increases **I²R losses** and requires larger (costlier) cables and transformers. Correcting (raising) the power factor towards 1 reduces current for the same useful power.
+### What is power factor? (quick recap)
+- **Power factor (PF) = cos φ = real power P (kW) ÷ apparent power S (kVA).** φ is the angle between voltage and current. Range: 0 to 1 (ideal = 1, "unity").
+- Power triangle: **S² = P² + Q²**; P = S cos φ; Q = S sin φ = P tan φ.
+- Most factory loads (induction motors, transformers, arc furnaces, discharge lamps) are **inductive**, so current **lags** voltage and PF is **lagging**.
+
+### Why is low power factor bad?
+- Real power P = V I cos φ → **I = P/(V cos φ)**. For the same useful power, a low PF means **more current**.
+- More current causes: larger **I²R copper loss**, bigger **voltage drop** (poor voltage regulation), thicker cables, and larger generators/transformers (rated in kVA = kW/cos φ).
+- Utilities often charge a **penalty** for PF below about 0.85-0.95 and give a rebate for high PF.
+- Analogy: a beer mug with foam - you pay for the whole mug (kVA) but only drink the beer (kW). The foam is reactive power (kVAR).
+
+### Causes of low power factor
+- Lightly loaded induction motors (they still draw magnetising current).
+- Industrial heating furnaces (arc/induction), arc lamps and discharge lamps (tube lights without capacitors).
+- Variable loads causing magnetising-current changes.
 
 ```mermaid
 flowchart TD
-    A[Low Power Factor lagging] --> B[Add Capacitor in parallel]
-    B --> C[Capacitor supplies leading current]
-    C --> D[Cancels lagging reactive current]
-    D --> E[Power Factor closer to 1]
+    A["Low lagging power factor"] --> B["Connect capacitor in parallel with load"]
+    B --> C["Capacitor supplies leading reactive current"]
+    C --> D["Cancels lagging reactive current"]
+    D --> E["Power factor closer to 1"]
 ```
 
+### How improvement works
+- The inductive load needs lagging reactive power Q. A **capacitor** (leading current, 90° ahead of voltage) supplies Q **locally**, so the supply does not have to carry it. **Real power P stays the same; only Q and S fall.**
+
 ### Methods of power factor improvement
-| Method | How it works | Trade-off |
-|---|---|---|
-| Static capacitor | connected in parallel with inductive load, supplies leading current | low loss, cheap, but needs manual/automatic switching as load changes |
-| Synchronous condenser | over-excited synchronous motor run at no load, acts like a variable capacitor | very reliable, long life, but expensive |
-| Phase advancer | AC exciter mounted on an induction motor shaft | good for motor-heavy plants, uneconomical for small motors (<~150 kW) |
+| Method | How it works | Pros | Cons |
+|---|---|---|---|
+| **Static capacitor (capacitor bank)** | connected in parallel with the load; supplies leading current | low loss, no moving parts, little maintenance, light, no foundation | life about 8-10 years, switching surges, damaged by over-voltage, repair cost |
+| **Synchronous condenser** | over-excited synchronous motor running at **no load**; acts like a variable capacitor, DC excitation controls PF from lagging to leading | long life, reliable, no harmonics, smooth adjustment | high cost, not self-starting (needs a starting device), noisy |
+| **Phase advancer** | AC exciter on the shaft of an induction motor, supplies rotor excitation at slip frequency | good where synchronous motors cannot be used | uneconomical below about 150 kW (200 HP) |
 
-### Worked example
-- Connected load = 500 kW; improving PF from 0.85 to 0.95 reduces apparent power S from 588.24 kVA to 526.32 kVA — this directly lowers the kVA-based electricity demand charge.
+- Capacitors may be fixed at the load, or as an **automatic power factor correction (APFC) panel** that switches banks in steps to follow the load (not from GfG).
 
-### Advantages / disadvantages
-- **Advantages**: lower electricity bills (many utilities penalise low PF), smaller/cheaper cabling and transformers for the same load, less voltage drop.
-- **Disadvantages**: capacitor banks need upfront investment and maintenance; **over-correction** (too much capacitance) can push PF leading and cause voltage rise/instability.
+### Formula to find the capacitor size
+- Load P (kW) with PF cos φ1, to be raised to cos φ2:
+  **Qc (kVAR) = P (tan φ1 − tan φ2)**
+- Capacitance per phase (single-phase view): Qc = V² ω C → **C = Qc/(2π f V²)**.
 
-*Source (GfG): Power Factor Improvement – Definition, Derivations and Methods — https://www.geeksforgeeks.org/electrical-engineering/power-factor-improvement/*
+### Worked examples
+1. **Apparent power fall (from GfG).** Factory load 500 kW. At PF 0.85: S1 = 500/0.85 = **588.24 kVA**. At PF 0.95: S2 = 500/0.95 = **526.32 kVA**. The kVA drops by **61.9 kVA (10.5%)**, so the same transformer can carry more load and the demand charge falls. (GfG then prices this at Rs 9.60 per unit and finds about Rs 594 saving per month; billing details differ by utility.)
+2. **Capacitor needed (same load).** φ1 = cos⁻¹0.85 = 31.79°, tan = 0.6197; φ2 = cos⁻¹0.95 = 18.19°, tan = 0.3287. Qc = 500 × (0.6197 − 0.3287) = **145.5 kVAR**.
+3. **Capacitor in farads.** Single-phase, 230 V, 50 Hz, Qc = 5 kVAR: C = 5000/(2π × 50 × 230²) = 5000/16 619 000 ≈ **301 μF**.
+4. **Current reduction.** 10 kW single-phase load at 230 V. PF 0.7: I = 10000/(230 × 0.7) = **62.1 A**. PF 0.95: I = 10000/(230 × 0.95) = **45.8 A**. Current falls by 26%, so I²R loss falls by about **46%** (ratio (45.8/62.1)² = 0.544).
+5. **Find PF from P and Q.** P = 80 kW, Q = 60 kVAR → S = 100 kVA, PF = **0.8 lagging**.
+
+### Over-correction
+- Adding too much capacitance makes the net load **capacitive** (leading PF). This can cause **over-voltage**, resonance with the supply inductance and extra losses. Aim for 0.95-0.98, not above 1.
+- At **no load** capacitors should be disconnected (or APFC switches them off) to avoid leading PF and voltage rise.
+
+### Advantages / disadvantages of PF improvement
+- **Advantages**: lower electricity bills, less I²R loss, better voltage regulation, smaller conductors/transformers/switchgear for the same kW, extra capacity in existing equipment.
+- **Disadvantages**: capital cost, maintenance of capacitor banks, over-correction risk, harmonic resonance risk, inrush current when switching.
+
+### Common exam traps & quick MCQ facts
+- Low power factor means higher current, not higher real power.
+- PF is improved by **adding capacitors in parallel** with an inductive load.
+- Capacitor current **leads** voltage by 90°.
+- Synchronous motor, **over-excited** and at no-load = **synchronous condenser** (leading PF).
+- Phase advancer is used with **induction motors** only.
+- kVA = kW/cos φ; bigger machines are needed at low PF.
+- Industrial inductive loads give a **lagging** PF.
+- Power factor improvement does not change real power (kW); it reduces kVAR and kVA.
+- Capacitor bank life about 8-10 years; synchronous condenser lasts longer but costs more.
+- Qc = P (tan φ1 − tan φ2).
+- Over-correction causes a leading PF and voltage rise.
+- Phase advancer is uneconomical below ~150 kW.
+- Utilities penalise PF below the set limit (often 0.85-0.9; not from GfG, differs by country).
+
+### How to answer the previous questions
+- No past questions are recorded for this topic itself. Related past questions are: **"What is power factor?"** (see the AC Circuits topic) and the AC power problem there. Be ready for **"Why improve PF? List methods"** (low current, losses, three methods with pros/cons), **"Capacitor needed to raise PF from x to y"** (Qc = P(tan φ1 − tan φ2), example 2) and **"Advantages and disadvantages of the three methods"** (table).
+
+*Source (GfG): Power Factor Improvement - Definition, Derivations and Methods — https://www.geeksforgeeks.org/electrical-engineering/power-factor-improvement/ ; Qc formula worked examples 2-5 and APFC details not from GfG*
 
 ## Filters (Passive & Active, LPF/HPF/BPF/BSF) (0, 0)
 
