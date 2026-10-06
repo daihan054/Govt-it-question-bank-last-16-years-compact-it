@@ -15,3 +15,9 @@ done 13 Electrical Safety, Earthing & Shock Protection | NOTE: no GfG page for s
 done 14 Battery Types & Charging | NOTE: lead-acid reactions/charging methods/BMS not from GfG (search returned patents); marked
 done 15 DC Motor Types, Starters & Speed Control | NOTE: no GfG page for speed control/series-shunt characteristics; marked not from GfG
 done 16 Power Factor Correction & Improvement Methods | NOTE: Qc formula examples not from GfG (marked)
+done 17 Filters (Passive & Active, LPF/HPF/BPF/BSF) | NOTE: RC/RL cutoff formulas, roll-off, Q, Butterworth/Chebyshev not from GfG (marked); GfG rc-filter search returned patents
+done 18 Oscillators (RC, LC, Crystal) | NOTE: Colpitts/crystal formulas not from GfG (marked); GfG Hartley example 1.146 MHz is a slip, corrected to 421 Hz
+done 19 Three-Phase Systems (Star & Delta Connections) | NOTE: power formulas, two-wattmeter, star-delta starter not from GfG (marked)
+done 20 Electrical Measuring Instruments (Ammeter, Voltmeter, Wattmeter) | NOTE: shunt/multiplier formulas, loading effect, extra-instrument table not from GfG (marked)
+done 21 Renewable Energy & Solar PV Systems | NOTE: system types/sizing/Bangladesh facts not from GfG; Bangladesh facts left (verify)
+done 22 UPS, Inverters & Backup Power Systems | NOTE: GfG UPS search returned patents only; UPS topologies/backup-time marked not from GfG

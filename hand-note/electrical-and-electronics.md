@@ -2127,217 +2127,588 @@ flowchart TD
 
 **Why it may come in exams:** filters connect directly to two already-tested topics (Op-Amp and Passive Components: R, L, C), making them a natural "next" exam question once those basics are known.
 
-### What is a filter circuit?
-- A **filter** is a circuit that lets some **frequencies** of a signal pass through while blocking others, built from R, L, C (passive) or op-amps + R, C (active).
+### What is a filter circuit? (simple idea first)
+- A **filter** lets some **frequencies** of a signal pass and blocks (attenuates) others. Analogy: a tea strainer - water (wanted) passes, tea leaves (unwanted) stay.
+- It uses the fact that **XL = 2πfL rises** with frequency and **XC = 1/(2πfC) falls** with frequency, so L and C treat low and high frequencies differently.
+- Why needed: remove **noise**, smooth **power-supply ripple**, shape audio (bass/treble), select a radio station, stop **aliasing** before an ADC.
 
 ```mermaid
 flowchart LR
-    A[Filter Circuit] --> B[Low-Pass: passes low f, blocks high f]
-    A --> C[High-Pass: passes high f, blocks low f]
-    A --> D[Band-Pass: passes a range]
-    A --> E[Band-Stop/Notch: blocks a range]
+    A["Filter Circuit"] --> B["Low-Pass: passes low f, blocks high f"]
+    A --> C["High-Pass: passes high f, blocks low f"]
+    A --> D["Band-Pass: passes a range"]
+    A --> E["Band-Stop or Notch: blocks a range"]
 ```
 
 ### Four basic filter types
-| Filter | Passes | Blocks |
-|---|---|---|
-| Low-Pass (LPF) | frequencies below cutoff fc | frequencies above fc |
-| High-Pass (HPF) | frequencies above fc | frequencies below fc |
-| Band-Pass (BPF) | a range between two cutoff frequencies | everything outside that range |
-| Band-Stop/Notch (BSF) | everything except a narrow band | one specific unwanted frequency band |
+| Filter | Passes | Blocks | Key parameters |
+|---|---|---|---|
+| **Low-Pass (LPF)** | below cutoff fc | above fc | fc, roll-off (dB/decade) |
+| **High-Pass (HPF)** | above fc | below fc | fc, roll-off |
+| **Band-Pass (BPF)** | between f_low and f_high | outside the band | centre frequency, bandwidth BW = f_high − f_low |
+| **Band-Stop / Notch (BSF)** | all except a narrow band | the band (e.g. 50 Hz hum) | centre frequency, BW |
+
+- **Cutoff frequency fc** = frequency where output power falls to half, i.e. **−3 dB** point; output voltage = **0.707** of the maximum.
+- **Centre frequency** of a band filter = √(f_low × f_high) (geometric mean).
+- **Roll-off:** first-order filter = **20 dB/decade (6 dB/octave)**; each added order adds another 20 dB/decade (not from GfG).
+- **Order** = number of reactive parts (L or C); higher order gives a sharper cut but more phase shift and more parts.
+- **Q factor** of a band-pass filter = f_centre / BW. High Q = narrow, selective.
+
+### Simple passive RC filters
+- **RC low-pass:** output taken across the **capacitor**. At low f, XC is large so the signal passes; at high f, XC is small so the signal is shorted to ground.
+- **RC high-pass:** output taken across the **resistor** (capacitor in series). The capacitor blocks DC and low f.
+- **Cutoff: fc = 1/(2πRC)** for both (RL filters: fc = R/(2πL)).
+- **RL low-pass:** output across the resistor; **RL high-pass:** output across the inductor (not from GfG).
+- **Series LC resonant band-pass / parallel LC band-pass** use resonance f₀ = 1/(2π√LC).
+
+### Components used (from GfG)
+| Component | Role |
+|---|---|
+| Resistor | limits current; sets time constant with C |
+| Capacitor | passes AC, blocks DC |
+| Inductor | blocks high-frequency, passes low-frequency (and DC) |
 
 ### Passive vs active filters
 | Aspect | Passive filter | Active filter |
 |---|---|---|
-| Components | R, L, C only | R, C + op-amp |
-| Needs power supply | No | Yes |
-| Can amplify | No | Yes (gain in addition to filtering) |
-| Cost | cheap, simple | more complex, more expensive |
+| Components | R, L, C only | R, C + **op-amp/transistor** (usually no inductor) |
+| Power supply | not needed | needed |
+| Gain | none (loss, gain < 1) | can amplify (gain > 1) |
+| Q factor | very low | high |
+| Weight/size | larger (inductors) | smaller, light |
+| Cost / complexity | cheap, simple | costlier, more complex |
+| Loading | affected by the load | op-amp isolates the load (high input, low output impedance) |
+| Frequency limit | works at high frequency (RF) | limited by op-amp gain-bandwidth (not from GfG) |
+
+- Common active designs: **Butterworth** (maximally flat pass-band), **Chebyshev** (steeper but with ripple), **Bessel** (best phase/linear delay), **Sallen-Key** topology (not from GfG).
+- **Digital (DSP) filters**: ADC samples the signal, a processor does multiply-add maths (FIR/IIR), a DAC returns an analog output if needed.
+
+### Worked examples
+1. **LPF cutoff.** R = 1 kΩ, C = 0.1 μF → fc = 1/(2π × 1000 × 0.1×10⁻⁶) = 1/(6.283×10⁻⁴) = **1592 Hz (1.59 kHz)**. A 10 kHz noise component is attenuated about 16 dB (first order: |H| = 1/√(1+(f/fc)²) = 1/√(1+39.5) = 0.157).
+2. **Design HPF for 50 Hz.** Choose C = 1 μF → R = 1/(2π × 50 × 1×10⁻⁶) = **3.18 kΩ**.
+3. **Band-pass.** f_low = 300 Hz, f_high = 3400 Hz (voice band) → BW = **3100 Hz**; centre = √(300 × 3400) = **1010 Hz**; Q = 1010/3100 = **0.33**.
+4. **Power supply ripple.** A rectifier output has 100 Hz ripple (full-wave, 50 Hz mains). A capacitor filter is a low-pass filter that bypasses the ripple to ground; larger C → lower ripple.
+5. **Notch for mains hum.** To remove 50 Hz hum from an ECG, use a notch (BSF) tuned to 50 Hz.
+
+### Applications
+- **Audio**: bass/treble, speaker crossover (LPF to woofer, HPF to tweeter).
+- **Power supplies**: smoothing ripple after rectification (capacitor/LC/π filters).
+- **Communication**: tuning to a station (BPF), carrier selection.
+- **ADC front-end**: **anti-aliasing LPF** before sampling.
+- **Noise/interference rejection**; reducing hum by notch filters.
 
 ### Advantages / disadvantages
-- **Advantages**: remove unwanted noise, smooth power-supply ripple, shape audio/RF signals for a specific frequency band.
-- **Disadvantages**: real components have tolerances (imperfect cutoff), sharper filters need more complex circuits and can cause phase delay/ringing.
+- **Advantages**: precise control of frequency content, removes noise/ripple, improves signal quality, can be customised, used from DSP to power electronics.
+- **Disadvantages**: component tolerance changes fc, sharp filters need complex circuits, active filters add non-linearity and power use, some desired signal inevitably lost, phase delay/ringing with steep filters.
 
-*Source (GfG): Filter Circuit – Components, Types, Characteristics, Applications — https://www.geeksforgeeks.org/electrical-engineering/filter-circuit/*
+### Common exam traps & quick MCQ facts
+- LPF passes low and blocks high frequencies; HPF is the opposite.
+- fc = 1/(2πRC); at fc the output is 0.707 of input (−3 dB).
+- A capacitor in series with the signal gives high-pass; capacitor to ground gives low-pass.
+- An inductor in series gives low-pass; inductor to ground gives high-pass (not from GfG).
+- Band-pass bandwidth BW = f_high − f_low.
+- Notch filter = band-stop; removes 50/60 Hz hum.
+- Active filters need a supply and use op-amps; passive ones need no power and cannot amplify.
+- Passive filters have very low Q; active filters high Q.
+- Anti-aliasing filter is a low-pass filter placed before an ADC.
+- Filter order = number of reactive components; each order adds 20 dB/decade roll-off.
+- A capacitor filter after a rectifier is a low-pass filter smoothing ripple.
+- Active filters avoid bulky inductors, so are lighter.
+- Butterworth = flat pass-band; Chebyshev = steeper with ripple (not from GfG).
+
+### How to answer the previous questions
+- No past questions are recorded for this topic. Be ready for: **"Types of filter and what they pass"** (table), **"Passive vs active"** (table), **"Cutoff frequency / design a filter"** (fc = 1/2πRC, examples 1-2), **"Which filter removes noise / hum / ripple / aliasing?"** (LPF/notch/capacitor filter/anti-alias LPF), and **"bandwidth/Q of a BPF"** (example 3).
+
+*Source (GfG): Filter Circuit — Components, Types, Characteristics, Applications — https://www.geeksforgeeks.org/electrical-engineering/filter-circuit/ ; RC/RL cutoff formulas, roll-off, Q and Butterworth/Chebyshev facts not from GfG (marked)*
 
 ## Oscillators (RC, LC, Crystal) (0, 0)
 
 **Why it may come in exams:** oscillators are the natural companion topic to Op-Amps and Transistors (both already tested), since real oscillator circuits are built from exactly those components.
 
-### What is an oscillator?
-- An **oscillator** is a circuit that generates a continuous, repeating waveform (sine, square, etc.) **without needing an external input signal** — it converts DC power into an AC waveform of a set frequency, using **positive feedback**.
+### What is an oscillator? (simple idea first)
+- An **oscillator** makes a continuous, repeating waveform (sine, square, triangle) **without any input signal**. It turns **DC power into an AC signal** of a chosen frequency using an amplifier and **positive feedback**.
+- Analogy: a child on a swing - small pushes (feedback) at the right moment keep the swing going. Positive feedback = push in phase with the motion.
+- **Feedback** means sending part of the output back to the input. With amplifier gain A and feedback fraction β: the gain with positive feedback is **A/(1 − Aβ)**.
+- How does it start with no input? Tiny **thermal noise** in the circuit contains all frequencies; the circuit picks the right one and amplifies it until it settles.
 
 ```mermaid
 flowchart LR
-    A[DC Power] --> B[Amplifier]
-    B --> C[Output Signal]
-    C -->|Feedback Network beta| B
-    B --> D[Barkhausen Criterion: loop gain = 1, phase = 0/360 deg]
+    A["DC Power"] --> B["Amplifier gain A"]
+    B --> C["Output Signal"]
+    C --> D["Feedback Network beta"]
+    D --> B
 ```
 
-### Barkhausen Criterion (the rule every oscillator must satisfy)
-1. The **total phase shift** around the feedback loop must be **0° or 360°**.
-2. The **loop gain** (amplifier gain × feedback fraction, Aβ) must equal **exactly 1**.
-- If Aβ < 1: oscillations die out. If Aβ > 1: oscillations grow (and then get clipped/distorted). Only Aβ = 1 gives a **stable, continuous** oscillation.
+### Barkhausen criterion (the rule every oscillator must satisfy)
+1. **Phase:** total phase shift around the loop = **0° or 360°** (feedback is positive).
+2. **Magnitude:** loop gain **|Aβ| = 1**.
+
+| Condition | Result |
+|---|---|
+| Aβ < 1 | oscillations **die out** (decaying) |
+| Aβ = 1 | **sustained**, constant amplitude |
+| Aβ > 1 | amplitude **grows** until the circuit clips (distorts) |
+
+- In practice the circuit starts with Aβ slightly > 1 so oscillation builds up, then non-linearity/AGC brings it back to exactly 1.
+
+### Classification
+| Group | Output | Examples |
+|---|---|---|
+| **Sinusoidal (harmonic)** | sine wave | RC (phase-shift, Wien bridge), LC (Hartley, Colpitts), crystal |
+| **Non-sinusoidal (relaxation)** | square, triangular, saw-tooth | multivibrators (astable), 555 timer, UJT oscillator |
 
 ### Common oscillator types
-| Type | Frequency-setting elements | Note |
+| Type | Frequency-setting elements | Frequency formula | Notes |
+|---|---|---|---|
+| **RC phase-shift** | 3 RC sections (60° each = 180°) + CE transistor (180°) | **f = 1/(2πRC√6)** | audio range; needs gain **≥ 29** |
+| **Wien bridge** | lead-lag RC network + non-inverting op-amp | **f = 1/(2πRC)** | phase 0°; gain **≥ 3**; 1 Hz-1 MHz; low distortion |
+| **Hartley** | **two inductors** (L1, L2 tapped coil) + one capacitor | f = 1/(2π√((L1+L2)C)) | RF; feedback from inductive divider; 1915 by Ralph Hartley |
+| **Colpitts** | **two capacitors** (C1, C2) + one inductor | f = 1/(2π√(L·Ceq)), Ceq = C1C2/(C1+C2) | RF; capacitive divider feedback |
+| **Crystal** | quartz crystal (piezoelectric) | series f_s = 1/(2π√(LC)) of crystal's equivalent circuit | extremely stable (ppm accuracy); clocks, watches, microprocessors |
+
+- Remember: **Hartley = two L's, Colpitts = two C's.**
+- **Tank circuit** = L and C in parallel; energy swings between them (like a pendulum). The amplifier replaces the small resistive losses so the swing never dies.
+- **Hartley working (from GfG):** the capacitor charges and discharges through L2 → magnetic field builds and collapses → back EMF recharges the capacitor; L2's oscillation passes to L1 with 180° shift, the transistor adds another 180°, total 360° = Barkhausen satisfied.
+
+### Wien bridge details (from GfG)
+- Series R1-C1 and parallel R2-C2 form a **lead-lag** network. At high frequency C2 shorts the output (lag); at low frequency C1 blocks (lead); at the resonant frequency Xc = R and phase shift = 0°, attenuation β = 1/3.
+- The op-amp must supply gain **Av = 1 + R3/R4 ≥ 3** (so R3 = 2·R4 gives exactly 3).
+- Compare:
+
+| Feature | RC phase-shift | Wien bridge |
 |---|---|---|
-| RC Phase-Shift Oscillator | 3 RC sections (60° each) + transistor (180°) = 360° total | audio-frequency range |
-| Hartley Oscillator | inductor(s) + capacitor (LC) | classic radio-frequency oscillator |
-| Colpitts Oscillator | capacitive voltage divider + inductor (LC) | common in RF circuits |
-| Wien Bridge Oscillator | R-C bridge network + op-amp | popular audio sine-wave source |
-| Crystal Oscillator | quartz crystal | very stable/precise frequency (clocks, watches) |
+| Phase shift | 360° (180° + 180°) | 0° |
+| Op-amp mode | inverting | non-inverting |
+| Minimum gain | ≥ 29 | ≥ 3 |
+| Frequency | 1/(2πRC√6) | 1/(2πRC) |
+| Tuning | difficult (3 parts to change) | easy |
+
+### Worked examples
+1. **RC phase-shift.** R = 10 kΩ, C = 0.01 μF → f = 1/(2π × 10⁴ × 10⁻⁸ × 2.449) = 1/(1.539×10⁻³) = **650 Hz**.
+2. **Wien bridge (from GfG).** R1 = R2 = 200 kΩ, C1 = C2 = 600 pF → f = 1/(2π × 200×10³ × 600×10⁻¹²) = **1.326 kHz**. Design for 3.2 kHz with C = 3.8 nF → R = **13.1 kΩ**; choose R3 = 80 kΩ, R4 = 40 kΩ for gain 3.
+3. **Colpitts.** L = 1 mH, C1 = 0.5 mF, C2 = 0.2 mF → Ceq = (0.5×0.2)/(0.7) = 0.1429 mF; f = 1/(2π√(10⁻³ × 1.429×10⁻⁴)) = **421 Hz**. (GfG's Hartley page prints this same expression and quotes 1.146 MHz, which is a calculation slip; the value that follows from the formula is about 421 Hz.)
+4. **Hartley.** L1 = 20 μH, L2 = 30 μH, C = 100 pF → f = 1/(2π√(50×10⁻⁶ × 100×10⁻¹²)); the product is 5×10⁻¹⁵, its square root is 7.07×10⁻⁸, and 2π × 7.07×10⁻⁸ = 4.44×10⁻⁷, so f = **2.25 MHz** (not from GfG).
+5. **Crystal.** A 32.768 kHz watch crystal is divided by 2¹⁵ (15 flip-flops) to give exactly **1 Hz** (not from GfG).
+
+### Applications
+- **Clock pulses** in microprocessors and computers, **signal generators** in labs, radio and TV transmitters/receivers (local oscillator), quartz watches, metal detectors, inverters, audio/video equipment.
 
 ### Advantages / disadvantages
-- **RC oscillators**: simple, good for low/audio frequencies, but less frequency-stable.
-- **LC oscillators**: good for radio frequencies, more stable than RC.
-- **Crystal oscillators**: extremely accurate and stable, but limited to a fixed frequency and costlier.
+- **RC oscillators**: simple, cheap, good for low/audio frequencies; poor frequency stability, not for RF.
+- **LC oscillators**: good for radio frequency, better stability than RC; bulky inductors, harder to tune over a wide range.
+- **Crystal oscillators**: highly accurate and stable; fixed frequency, costlier, fragile.
+- **Wien bridge**: low distortion, easy tuning; lowish amplitude, limited to about 1 MHz.
+- **Hartley**: simple, wide tuning range; harmonic-rich output (not from GfG).
 
-*Source (GfG): What is Oscillator – Electronic Oscillator Circuit — https://www.geeksforgeeks.org/electronics-engineering/what-is-oscillator-electronic-oscillator-circuit/*
+### Common exam traps & quick MCQ facts
+- Oscillator uses **positive feedback**; amplifier uses negative feedback.
+- Barkhausen: loop phase 0°/360° and |Aβ| = 1.
+- Aβ < 1 decaying; Aβ > 1 growing; Aβ = 1 sustained.
+- RC phase-shift: three RC stages × 60° = 180° + transistor 180°; f = 1/(2πRC√6); gain ≥ 29.
+- Wien bridge: 0° shift, gain ≥ 3, f = 1/(2πRC).
+- Hartley = two inductors; Colpitts = two capacitors.
+- Crystal oscillator is the most stable; works on the piezoelectric effect.
+- Thermal noise starts oscillation.
+- 555 timer in astable mode is a square-wave (relaxation) oscillator.
+- Colpitts and Hartley are used for RF (above ~1 MHz); RC types for audio.
+- Tank circuit f = 1/(2π√LC).
+- Oscillators convert DC into AC.
+
+### How to answer the previous questions
+- No past questions are recorded for this topic. Be ready for: **"What is an oscillator? Barkhausen criterion?"** (definition + two conditions + table), **"Name types"** (classification table), **"RC phase-shift frequency / Wien bridge"** (formulas, examples 1-2), **"Why crystal oscillator?"** (stability), and **"Hartley vs Colpitts"** (two L vs two C).
+
+*Source (GfG): What is Oscillator, Hartley Oscillator, Wien Bridge Oscillator — https://www.geeksforgeeks.org/electronics-engineering/what-is-oscillator-electronic-oscillator-circuit/ , https://www.geeksforgeeks.org/hartley-oscillator/ , https://www.geeksforgeeks.org/wien-bridge-oscillator/ ; Colpitts/crystal formulas, examples 4-5 and relaxation oscillators not from GfG*
 
 ## Three-Phase Systems (Star & Delta Connections) (0, 0)
 
-**Why it may come in exams:** three-phase power is the backbone of real power systems (already a tested topic — Power Systems & Generation), and star/delta connection is the standard next-level question in that area.
+**Why it may come in exams:** three-phase power is the backbone of real power systems (already a tested topic - Power Systems & Generation), and star/delta connection is the standard next-level question in that area.
 
-### Star (Y) vs Delta (Δ) connection
-- **Star connection**: 4-wire system (3 phase + 1 neutral); has a common **neutral/star point**.
-- **Delta connection**: 3-wire system (3 phase only); no neutral; wires form a closed triangle.
+### What is a three-phase system? (simple idea first)
+- A **three-phase supply** has **three AC voltages of equal magnitude, 120° apart** in time (phases R, Y, B or A, B, C; Bangladesh uses 50 Hz). Phase sequence R → Y → B.
+- Why three? Power from a single-phase supply pulsates to zero twice per cycle; three-phase power is **constant (smooth)**. A three-phase system also carries more power with less copper, and three-phase motors are **self-starting** and rugged.
+- Analogy: three people pushing a merry-go-round one after another - it never stops being pushed.
+- **Balanced load** = same impedance in all three phases; the three currents then sum to zero.
 
 ```mermaid
 flowchart LR
-    A[Three-Phase System] --> B[Star/Y Connection: 4-wire, has neutral]
-    A --> C[Delta Connection: 3-wire, no neutral]
-    B --> D[Line V = root3 x Phase V]
-    C --> E[Line I = root3 x Phase I]
+    A["Three-Phase System"] --> B["Star or Y: 4-wire, has neutral"]
+    A --> C["Delta: 3-wire, no neutral"]
+    B --> D["Line V = root3 x Phase V"]
+    C --> E["Line I = root3 x Phase I"]
 ```
 
-### Voltage/current relations
-| Connection | Line Voltage | Line Current |
+### Star (Y) and Delta (Δ) connection
+- **Star:** one end of each of the three windings is joined at a common **neutral (star) point**; the other ends go to the lines. Either 3-wire or **4-wire** (with neutral).
+- **Delta:** the three windings are joined end to start forming a closed triangle; the lines come from the three corners. **3-wire**, no neutral. Also called **mesh** connection.
+- **Phase** quantities = across/through one winding. **Line** quantities = between two lines / in a line wire.
+
+### Voltage/current relations (balanced)
+| Connection | Line voltage | Line current | Phase voltage | Phase current |
+|---|---|---|---|---|
+| **Star** | VL = **√3** VP | IL = IP | VP = VL/√3 | same as line |
+| **Delta** | VL = VP | IL = **√3** IP | same as line | IP = IL/√3 |
+
+- In star, the line voltage **leads** the phase voltage by 30°. In delta, line current lags phase current by 30°.
+- Bangladesh supply: **400 V line-to-line, 230 V line-to-neutral** (400/√3 = 231 V).
+
+### Power in three-phase (both connections, balanced)
+- **Real power: P = √3 VL IL cos φ**  (= 3 VP IP cos φ).
+- **Reactive power: Q = √3 VL IL sin φ**. **Apparent power: S = √3 VL IL.**
+- cos φ is the power factor of **each phase** (the load), not the line.
+- **Two-wattmeter method:** P = W1 + W2; power factor from tan φ = √3 (W1 − W2)/(W1 + W2). Equal readings means unity PF; one reading zero means PF 0.5 (not from GfG).
+
+### Star ↔ Delta conversion (resistance networks)
+**Delta → Star** (RAB, RBC, RCA in delta):
+- RA = (RAB × RCA)/(RAB + RBC + RCA); RB = (RAB × RBC)/(sum); RC = (RBC × RCA)/(sum).
+**Star → Delta** (RA, RB, RC in star):
+- RAB = RA + RB + (RA·RB)/RC; RBC = RB + RC + (RB·RC)/RA; RCA = RC + RA + (RC·RA)/RB.
+- **Shortcut for equal resistors:** R_delta = **3 R_star** and R_star = R_delta/3.
+- Memory trick: Delta→Star: product of the two **adjacent** resistors ÷ sum. Star→Delta: sum of pairs + product ÷ the **opposite** one.
+
+### Worked examples
+1. **Star→Delta (from GfG).** RA = 2 Ω, RB = 4 Ω, RC = 6 Ω → RAB = 2 + 4 + (2×4)/6 = **22/3 Ω ≈ 7.33 Ω**; RBC = 4 + 6 + (4×6)/2 = **22 Ω**; RCA = 6 + 2 + (6×2)/4 = **11 Ω**.
+2. **Star load power.** 400 V line, line current 10 A, PF 0.8 → P = √3 × 400 × 10 × 0.8 = **5.54 kW**; S = 6.93 kVA; Q = 4.16 kVAR. Phase voltage = 400/√3 = 231 V.
+3. **Delta currents.** Delta load, line current 17.32 A → phase current = 17.32/√3 = **10 A**. If the line voltage is 400 V, each winding gets the full 400 V.
+4. **Delta→Star equal.** Three 30 Ω resistors in delta → each star arm = 30/3 = **10 Ω**.
+5. **Same load, star vs delta.** A load connected in delta draws **3 times** the line current and **3 times** the power of the same load in star (P_delta = 3 P_star) - the basis of star-delta motor starters (not from GfG).
+
+### Star vs delta - comparison
+| Feature | Star (Y) | Delta (Δ) |
 |---|---|---|
-| Star (Y) | VL = √3 × VP | IL = IP |
-| Delta (Δ) | VL = VP | IL = √3 × IP |
+| Also called | wye | mesh |
+| Wires | 4 (3 phase + neutral) | 3 |
+| Neutral point | available | absent |
+| VL, IL | VL = √3 VP, IL = IP | VL = VP, IL = √3 IP |
+| Distance | long-distance transmission, distribution | short distance |
+| Load types | single-phase and three-phase (using neutral) | three-phase only |
+| Unbalanced load | handles well | harder to balance |
+| Insulation per winding | low (sees VL/√3) | high (full VL) |
+| Turns needed | fewer (for same line voltage) | more |
+| Current per winding | higher | lower (IL/√3) |
 
-### Star ↔ Delta resistance conversion (for circuit simplification)
-- Delta → Star: RA = (RAB×RCA)/(RAB+RBC+RCA), and similarly for RB, RC.
-- Star → Delta: RAB = RA + RB + (RA×RB)/RC, and similarly for RBC, RCA.
-
-### When each is used
-| Connection | Typical use |
-|---|---|
-| Star | long-distance power transmission (less insulation needed, handles unbalanced load well) |
-| Delta | short-distance distribution, high-torque motor windings, generator windings |
+### Where used
+- **Star**: generator windings (earthed neutral), transmission, distribution transformers' secondary (415/230 V four-wire), starting of motors (low voltage across each winding).
+- **Delta**: transformer primaries and some secondaries, short distribution, motor running connection for high-torque, closed delta stops third-harmonic circulation problems (not from GfG).
+- **Star-delta starter**: motor starts in star (1/√3 voltage per winding, 1/3 starting current), then switches to delta for running.
+- Common transformer groups: **Dyn11** (delta primary, star secondary with neutral) is typical for distribution (not from GfG).
 
 ### Advantages / disadvantages
-- **Star**: good for unbalanced loads and long distances, but each winding only sees phase voltage (lower per-winding stress).
-- **Delta**: simple, no neutral needed, but cannot supply single-phase loads directly and load balancing is harder.
+- **Star**: neutral available for single-phase supply, lower insulation cost, suits unbalanced loads and long lines; faults diagnosis; has third-harmonic problems if neutral is not earthed.
+- **Delta**: simple, no neutral cost, lower winding current, circulates third harmonics inside the loop; but no neutral, hard to balance, cannot serve single-phase loads directly, and one open phase still runs in "open delta" at 57.7% capacity (not from GfG).
 
-*Source (GfG): Star and Delta Connection – Conversions and Solved Examples — https://www.geeksforgeeks.org/electronics-engineering/star-and-delta-connection/*
+### Common exam traps & quick MCQ facts
+- Star: VL = √3 VP, IL = IP. Delta: VL = VP, IL = √3 IP.
+- Three phases are **120°** apart; sum of balanced phasors = 0.
+- Star has a **neutral**; delta does not.
+- P = √3 VL IL cos φ for balanced load in both star and delta.
+- Delta resistance = 3 × star resistance (equal resistors).
+- Neutral current in a balanced star load = 0.
+- Delta is commonly called mesh connection.
+- Bangladesh: 400 V line, 230 V phase, 50 Hz.
+- Star-delta starter reduces starting current to one-third.
+- Two-wattmeter method measures three-phase power.
+- Single-phase 3-wire domestic supply is taken from one phase and neutral of a star system.
+- Power in a balanced three-phase system is constant (no pulsation).
+- Line voltage in star leads the phase voltage by 30°.
+
+### How to answer the previous questions
+- No past questions are recorded for this topic. Be ready for: **"Star vs delta"** (table), **"Relation between line and phase quantities"** (table, derive VL = √3 VP from phasor difference of two 120°-apart voltages), **"Convert delta to star / star to delta"** (formulas, example 1), **"Power in three-phase"** (P = √3 VL IL cos φ, example 2), and **"Why three-phase?"** (constant power, less copper, self-starting motors).
+
+*Source (GfG): Star and Delta Connection — Conversions and Solved Examples — https://www.geeksforgeeks.org/electronics-engineering/star-and-delta-connection/ ; power formulas, two-wattmeter, star-delta starter, transformer groups and open-delta facts not from GfG*
 
 ## Electrical Measuring Instruments (Ammeter, Voltmeter, Wattmeter) (0, 0)
 
-**Why it may come in exams:** every electrical exam eventually tests "how do you measure X" — these three instruments are the most basic and most likely to appear once circuit-theory basics (already tested) are known.
+**Why it may come in exams:** every electrical exam eventually tests "how do you measure X" - these three instruments are the most basic and most likely to appear once circuit-theory basics (already tested) are known.
+
+### Why we need instruments (simple idea first)
+- To know what a circuit is doing we measure **current, voltage, power, resistance**. The key idea: **an instrument must not disturb the circuit it measures.** So an ammeter should have **very low resistance** and a voltmeter **very high resistance**.
 
 ### The three basic instruments
-| Instrument | Measures | Connected | Unit |
-|---|---|---|---|
-| Ammeter | current | in **series** with the circuit | Ampere (A) |
-| Voltmeter | potential difference (voltage) | in **parallel** across two points | Volt (V) |
-| Wattmeter | electric power | current coil in series + potential/voltage coil in parallel | Watt (W) |
+| Instrument | Measures | Connected | Ideal resistance | Unit | Symbol |
+|---|---|---|---|---|---|
+| **Ammeter** | current | in **series** | zero (very low) | ampere (A) | circle with A |
+| **Voltmeter** | potential difference | in **parallel** (across) | infinite (very high) | volt (V) | circle with V |
+| **Wattmeter** | power | CC in series + PC in parallel | CC low, PC high | watt (W) | W |
 
 ```mermaid
 flowchart TD
-    A[Measuring Instruments] --> B[Ammeter: series, low resistance]
-    A --> C[Voltmeter: parallel, high resistance]
-    A --> D[Wattmeter: Current Coil + Potential Coil]
+    A["Measuring Instruments"] --> B["Ammeter: series, low resistance"]
+    A --> C["Voltmeter: parallel, high resistance"]
+    A --> D["Wattmeter: Current Coil + Potential Coil"]
 ```
 
-### Wattmeter working (dynamometer type)
-- A wattmeter has a **Current Coil (CC)**, in series with the load (carries load current), and a **Potential Coil (PC)**, in parallel with the load (proportional to load voltage). The interaction of their magnetic fields produces a **torque proportional to power (P = VI cos φ)**, moving the pointer.
+Why this connection: an ammeter must carry the whole circuit current, so it goes in series. A voltmeter must read the voltage across a component and draw almost no current, so it goes in parallel with it. A voltmeter wrongly put in series blocks the current (very high resistance); an ammeter wrongly put in parallel is a short circuit that can burn it out.
 
-### Analog vs digital instruments
+### Ammeter
+- Measures DC or AC current, from milliamps to kiloamps.
+- **Types (from GfG):** moving coil (PMMC, DC only in practice), electrodynamic (AC, lab accuracy), **moving iron (AC and DC, industrial)**, digital (ADC reading voltage across a shunt), hot-wire (AC, heating effect), integrating (energy meter, ampere-hour meter).
+- **Range extension - shunt:** a low resistance in **parallel** with the meter movement. **Rsh = Im Rm/(I − Im)** where Im = full-scale current of the movement, Rm = its resistance, I = new full-scale current.
+- Example: Im = 1 mA, Rm = 50 Ω, extend to 1 A → Rsh = 0.001 × 50/(1 − 0.001) = **0.05005 Ω**.
+
+### Voltmeter
+- Measures potential difference between two points; AC or DC; DC range about 10 mV to 1000 V (GfG).
+- **Types:** analog (galvanometer + high series resistance), digital, amplified (milli/micro-voltmeter), **moving iron (AC & DC, deflection ∝ V²)**, **PMMC / D'Arsonval (DC only, deflection ∝ current)**, rectifier type (rectifier + PMMC for AC).
+- **Range extension - multiplier:** high resistance in **series**. **Rs = V/Im − Rm**.
+- Example: Im = 1 mA, Rm = 50 Ω, want 100 V range → Rs = 100/0.001 − 50 = **99 950 Ω**.
+- **Sensitivity (Ω/V)** = 1/Im: a 1 mA movement gives 1000 Ω/V. Higher sensitivity = less loading.
+- **Loading effect:** meter with finite resistance changes the circuit and reads low. Example: measuring across one 100 kΩ resistor of a 100 kΩ-100 kΩ divider on a 10 V supply with a 10 kΩ/V meter on a 10 V range (100 kΩ meter) gives 3.33 V instead of 5 V.
+
+### Wattmeter
+- Measures **power**. It has two coils:
+  - **Current coil (CC):** fixed, **low resistance, in series** with the load, carries the load current.
+  - **Potential (pressure) coil (PC):** moving, **high resistance, in parallel** with the load, carries current proportional to the voltage.
+- Torque on the pointer ∝ V × I × cos φ = **real power**. Reading = P = VI cos φ.
+- **Types (from GfG):** analog (pointer), digital (data logging, RS-485/Modbus), **induction type** (disk, AC only), **dynamometer/electrodynamic type** (most common, AC and DC), electronic (CT/PT + processor).
+- Two-element wattmeters measure active power only; three-element ones measure active and reactive.
+- Applications: residential energy monitoring, industrial power management, solar/wind monitoring, lab work, power quality analysis.
+
+### Other important instruments (extra exam coverage; not from GfG unless noted)
+| Instrument | Use |
+|---|---|
+| **Multimeter** | voltage, current, resistance in one (AVO meter) |
+| **Energy meter (kWh meter)** | measures energy = power × time (induction disk or electronic) |
+| **Megger** | measures very high insulation resistance (MΩ) |
+| **Clamp meter** | current without breaking the circuit (current transformer / Hall) |
+| **CRO / oscilloscope** | shows waveform, frequency, amplitude |
+| **Galvanometer** | detects small currents (moving-coil); base of ammeter/voltmeter |
+| **Wheatstone bridge** | measures unknown resistance |
+| **Earth tester** | earth resistance |
+| **Frequency meter / power factor meter** | frequency / PF |
+
+### Analog vs digital
 | Aspect | Analog | Digital |
 |---|---|---|
-| Display | pointer + scale | numeric display |
-| Precision | lower | higher |
-| Extra features | none | data logging, communication interfaces |
+| Display | pointer + scale | numeric |
+| Precision | lower, parallax error | higher |
+| Extras | none | data logging, communication, auto-range |
+| Power | none for basic | battery/supply needed |
+| Cost | cheaper (basic) | more |
+
+### Instrument types by principle (quick)
+| Type | Works on | AC/DC |
+|---|---|---|
+| PMMC | magnet + moving coil | DC only |
+| Moving iron (MI) | iron vane in coil field | AC and DC |
+| Dynamometer | fixed + moving coil | AC and DC |
+| Hot wire | heating effect | AC and DC |
+| Induction | eddy-current torque | AC only |
+| Rectifier | rectifier + PMMC | AC |
+
+### Worked examples
+1. **Shunt:** shown above, **Rsh ≈ 0.05 Ω** for 1 A range.
+2. **Multiplier:** shown above, **99.95 kΩ** for 100 V.
+3. **Power by wattmeter:** V = 230 V, I = 5 A, PF = 0.8 → reading = 230 × 5 × 0.8 = **920 W**.
+4. **Energy:** a 1.5 kW heater runs 4 h → energy = 6 kWh; at Tk 8/unit = Tk 48 (tariff illustrative).
+5. **Voltmeter from Ohm's law (GfG):** V = Im × Rse + Vm; for Im = 1 mA, Vm = 0.05 V and V = 100 V → Rse = (100 − 0.05)/0.001 = 99 950 Ω.
 
 ### Advantages / disadvantages
-- **Advantages**: give direct, real-time readings for troubleshooting and monitoring; digital versions add logging/precision.
-- **Disadvantages**: adding an ammeter/voltmeter into a circuit slightly changes the circuit itself (ammeter should have near-zero resistance, voltmeter near-infinite) — a non-ideal meter introduces measurement error.
+- **Advantages**: direct real-time readings for testing, troubleshooting and monitoring; digital types add logging and precision.
+- **Disadvantages**: instruments load the circuit, causing error (ammeter resistance, voltmeter current); analog types have limited resolution and parallax; need regular calibration; costly high-quality types.
 
-*Source (GfG): Wattmeter – Definition, Types, Working and Properties — https://www.geeksforgeeks.org/electronics-engineering/wattmeter/*
+### Common exam traps & quick MCQ facts
+- Ammeter in **series** (low R); voltmeter in **parallel** (high R).
+- Ideal ammeter resistance = 0; ideal voltmeter resistance = infinity.
+- **Shunt** (parallel, low R) converts galvanometer to ammeter; **multiplier** (series, high R) converts to voltmeter.
+- Wattmeter: CC in series, PC in parallel; reads VI cos φ.
+- PMMC works only on DC; moving iron works on AC and DC.
+- Induction-type meters work only on AC.
+- Energy meter measures kWh; unit of electricity (1 unit) = 1 kWh.
+- Megger measures insulation resistance.
+- Voltmeter sensitivity = 1/full-scale current in Ω/V.
+- Wrongly putting an ammeter in parallel causes a short circuit.
+- A digital ammeter measures voltage across a known shunt.
+- Clamp meter measures current without breaking the circuit.
+- Deflection in MI instrument ∝ I² (square-law scale) (not from GfG).
+
+### How to answer the previous questions
+- No past questions are recorded for this topic. Expect: **"How are ammeter, voltmeter, wattmeter connected and why?"** (table and reasoning), **"Convert galvanometer to ammeter/voltmeter"** (Rsh and Rs formulas, examples 1-2), **"Working of a wattmeter"** (CC and PC, torque ∝ VI cos φ), **"Types of ammeter/voltmeter"** (lists), and **"Which meter measures insulation / energy?"** (megger / kWh meter).
+
+*Source (GfG): Wattmeter, Ammeter, Voltmeter — https://www.geeksforgeeks.org/electronics-engineering/wattmeter/ , https://www.geeksforgeeks.org/electrical-engineering/ammeter-in-electrical-circuits/ , https://www.geeksforgeeks.org/physics/voltmeter/ ; shunt/multiplier derivations, loading effect and the extra-instrument table not from GfG*
 
 ## Renewable Energy & Solar PV Systems (0, 0)
 
 **Why it may come in exams:** renewable energy/solar is an increasingly common current-affairs-meets-technical topic in Bangladeshi government exams, and connects directly to the Diodes topic (a solar cell is a PN-junction device).
 
-### How a solar PV cell works
-- A **solar cell** is a **PN-junction diode** that generates current when light hits it. Photons striking the junction create **electron-hole pairs**; the junction's built-in field separates them, pushing electrons to the n-side and holes to the p-side, producing a voltage (**photovoltaic effect**).
+### What is solar energy? (simple idea first)
+- **Solar energy** is energy from the sun's radiation - **renewable** (never runs out), **clean** (no emissions while running) and free.
+- Two main technologies: **photovoltaic (PV)** = sunlight → electricity directly; **solar thermal** = sunlight → heat (hot water, steam to drive a turbine).
+- Analogy: a solar panel is like a leaf, but it makes electricity instead of sugar.
+
+### How a solar PV cell works (photovoltaic effect)
+1. Sunlight is made of **photons**. They hit a **p-n junction** made of semiconductor (usually **silicon**).
+2. A photon with enough energy knocks an electron free, creating an **electron-hole pair** (photogeneration).
+3. The junction's **built-in electric field** pushes electrons to the **n-side** and holes to the **p-side** (charge separation, barrier potential).
+4. This separation creates a **photovoltage** (about 0.5-0.6 V per silicon cell, not from GfG).
+5. Connect a load and the electrons flow through the external circuit as **DC current**.
 
 ```mermaid
 flowchart LR
-    A[Sunlight Photons] --> B[PN Junction Solar Cell]
-    B --> C[DC Electricity]
-    C --> D[Charge Controller]
-    D --> E[Battery Bank]
-    C --> F[Inverter: DC to AC]
-    F --> G[AC Load / Grid]
+    A["Sunlight Photons"] --> B["PN Junction Solar Cell"]
+    B --> C["DC Electricity"]
+    C --> D["Charge Controller"]
+    D --> E["Battery Bank"]
+    C --> F["Inverter: DC to AC"]
+    F --> G["AC Load or Grid"]
 ```
+
+- A solar cell works like a **diode that is lit up**: in the dark it behaves as a normal diode, in light its I-V curve shifts down into the fourth quadrant and it delivers power.
+- Cell → **module (panel)** (cells in series, e.g. 36-72 cells) → **string/array** (modules in series for voltage, parallel for current).
+- Key parameters: **open-circuit voltage Voc**, **short-circuit current Isc**, **maximum power point (MPP)**, **fill factor FF = Pmax/(Voc × Isc)**, **efficiency η = Pmax/(irradiance × area)** (not from GfG).
+- Standard test: **1000 W/m², 25 °C, AM 1.5** (STC); panel rating in **Wp (watt-peak)** (not from GfG).
 
 ### Main components of a solar PV system
 | Component | Role |
 |---|---|
-| Solar panel (PV module) | converts sunlight to DC electricity |
-| Charge controller | regulates battery charging, prevents overcharge |
-| Battery bank | stores excess energy for night/cloudy use |
-| Inverter | converts DC to AC for normal appliances/grid |
+| **Solar panel (PV module)** | sunlight → DC |
+| **Charge controller** | protects battery from overcharge/deep discharge; MPPT type tracks maximum power |
+| **Battery bank** | stores energy for night/cloudy days (lead-acid or Li-ion) |
+| **Inverter** | DC → AC for normal appliances / grid |
+| **Load** | the appliances using the power |
+| **Mounting, cables, protection** | frames, DC/AC breakers, surge protection, earthing |
 
-### Types of solar energy technology
+### Types of solar energy (GfG lists five)
 | Type | Idea |
 |---|---|
-| Photovoltaic (PV) | direct sunlight → electricity via semiconductor cells |
-| Solar thermal | sunlight → heat (e.g. water heating) |
-| Concentrated Solar Power (CSP) | mirrors focus sunlight to heat fluid, drive a turbine; can store heat for later use |
-| Building-Integrated PV (BIPV) | PV panels built into roofs/walls/windows |
+| **Photovoltaic (PV)** | semiconductor cells → electricity directly |
+| **Solar thermal** | collectors heat water for homes/industry |
+| **Concentrated Solar Power (CSP)** | mirrors/lenses focus sunlight to make very hot fluid → steam → turbine; can store heat |
+| **Passive solar** | building design (windows, thermal mass) without machines |
+| **Building-Integrated PV (BIPV)** | panels built into roofs, walls, windows |
+
+### Types of PV systems
+| System | Idea | Battery? |
+|---|---|---|
+| **Off-grid (stand-alone)** | panels + charge controller + battery + inverter; for remote areas | yes |
+| **Grid-tied (on-grid)** | inverter synchronises with the utility; can export extra power (net metering) | usually no |
+| **Hybrid** | grid + battery + panels; backup during outage | yes |
+
+- **Solar Home System (SHS)** is widespread in rural Bangladesh for off-grid homes (IDCOL programme) (verify).
+- **Cell technologies:** monocrystalline (highest efficiency, costly), polycrystalline (cheaper), thin-film such as CdTe, CIGS (flexible, lower efficiency) (efficiency numbers not from GfG).
+
+### How solar power reaches users (distribution)
+1. Panels make DC. 2. Inverter converts DC to AC. 3. Transformer steps voltage to the grid level. 4. Grid-tied power goes into the utility network; substations adjust voltage; lines carry power to homes and industry. 5. Off-grid systems send the power to batteries. 6. A smart grid monitors and balances supply and demand.
+
+### Worked examples
+1. **Daily energy.** One 300 Wp panel, 5 peak-sun-hours per day, system derating 0.75 → energy = 300 × 5 × 0.75 = **1125 Wh ≈ 1.1 kWh/day**. (Peak-sun-hours for Bangladesh about 4-5 (verify).)
+2. **Number of panels.** Load = 3 kWh/day → panels = 3000/1125 = 2.67 → **3 panels**.
+3. **Battery size.** 3 kWh/day, 1 day autonomy, 12 V lead-acid with 50% DoD → capacity = 3000/(12 × 0.5) = **500 Ah** (24 V system: 250 Ah).
+4. **Efficiency.** A 1.6 m² panel in 1000 W/m² gives 300 W → η = 300/(1000 × 1.6) = **18.75%**.
+5. **Series/parallel.** Panels of 20 V, 8 A: two in series = 40 V, 8 A; two in parallel = 20 V, 16 A.
+
+### Characteristics and applications
+- Inexhaustible, no greenhouse gases, no fuel cost, ideal for remote/off-grid sites, short construction time, long panel life (about 25 years, not from GfG).
+- Applications: **solar electricity** (irrigation pumps, grid, homes), **solar water heaters**, **solar furnaces**, **solar greenhouses**, **solar distillation** (saline → distilled water), street lights, satellites.
 
 ### Advantages / disadvantages
-- **Advantages**: clean, renewable, no fuel cost, good for remote areas without grid access, low maintenance once installed.
-- **Disadvantages**: output depends on sunlight (intermittent — none at night, low on cloudy days), high upfront installation cost, needs batteries to store energy for low-sun periods.
+- **Advantages**: clean and renewable, energy independence, lowers fossil-fuel import and electricity bills, low maintenance, scalable (rooftop to solar park), helps grid stability through distributed generation.
+- **Disadvantages**: **intermittent** (none at night, less on cloudy days), high upfront cost, storage is costly and technically hard, needs large area, panel efficiency 15-22% only, dust/heat reduce output, e-waste from batteries/panels.
 
-*Source (GfG): Solar Energy – Types, Working Principles and Block Diagram — https://www.geeksforgeeks.org/electrical-engineering/solar-energy/*
+### Common exam traps & quick MCQ facts
+- A solar cell is a **p-n junction diode**; works on the **photovoltaic effect**.
+- Solar PV output is **DC**; an inverter makes AC.
+- Charge controller prevents battery overcharge; MPPT = maximum power point tracker.
+- CSP uses mirrors/lenses to make steam; PV uses semiconductors.
+- Silicon cell about 0.5-0.6 V; panel of 36 cells about 12 V class (not from GfG).
+- Panel rating unit: **Wp**.
+- Off-grid system needs battery; grid-tied does not (normally).
+- Passive solar = building design with no mechanical parts; BIPV = panels inside building.
+- Solar thermal is for heat; PV is for electricity.
+- Anti-islanding: a grid-tied inverter must switch off during a grid outage (for lineman safety).
+- Efficiency is affected by temperature (output **falls** as cell temperature rises) (not from GfG).
+- Bangladesh sunshine is plentiful, so solar home systems and rooftop programmes are promoted (verify current figures).
+
+### How to answer the previous questions
+- No past questions are recorded for this topic. Be ready for: **"How does a solar cell work?"** (5 steps above), **"Components of a solar system"** (table + block diagram), **"Types of solar energy"** (five types), **"Advantages/disadvantages"**, **"Off-grid vs grid-tied"**, and numeric **panel/battery sizing** (examples 1-3).
+
+*Source (GfG): Solar Energy - Types, Working Principles and Block Diagram — https://www.geeksforgeeks.org/electrical-engineering/solar-energy/ ; system types, cell parameters, sizing examples and Bangladesh facts not from GfG (Bangladesh facts verify)*
 
 ## UPS, Inverters & Backup Power Systems (0, 0)
 
 **Why it may come in exams:** UPS/inverter is one of the most practical, everyday IT-office electrical devices, and a natural extension once DC/AC conversion basics (DAC/ADC, diodes/rectifiers) are already tested.
 
-### What is a UPS?
-- A **UPS (Uninterruptible Power Supply)** keeps connected equipment powered during a mains failure, using a battery plus an **inverter** to convert the battery's DC into usable AC — with no (or near-zero) break in supply.
+### What is a UPS? (simple idea first)
+- A **UPS (Uninterruptible Power Supply)** keeps connected equipment (computers, servers, network gear) running when the mains power fails, using a **battery + inverter**, with no or very short break (a few milliseconds).
+- It also protects against **voltage sags, surges, spikes and noise** (depending on type).
+- Analogy: a spare tyre already mounted and spinning - when the main supply fails the car keeps moving at once.
+- **Inverter** = converts DC to AC. **Rectifier/charger** = converts AC to DC. **UPS = rectifier + battery + inverter + (static switch)**.
+- Difference between UPS and a plain **home inverter**: a UPS switches in a few ms (or zero) so computers do not reboot; a home inverter/IPS typically takes 10-20 ms or more to switch (not from GfG).
 
 ```mermaid
 flowchart LR
-    A[AC Mains] --> B[Rectifier: AC to DC]
-    B --> C[Battery: stores DC]
-    C --> D[Inverter: DC to AC]
-    D --> E[Load: e.g. Computer]
-    A -.bypass when mains OK.-> E
+    A["AC Mains"] --> B["Rectifier: AC to DC"]
+    B --> C["Battery: stores DC"]
+    C --> D["Inverter: DC to AC"]
+    D --> E["Load e.g. Computer"]
+    A -.->|"bypass when mains OK"| E
 ```
 
-### Inverter output waveform types
-| Type | Waveform quality | Cost | Best for |
-|---|---|---|---|
-| Square wave | rough rectangular wave | cheapest | basic, non-sensitive loads |
-| Modified sine wave | stepped approximation of a sine wave | medium | most household appliances |
-| Pure sine wave | smooth, matches grid AC quality | most expensive | sensitive electronics, medical equipment |
+### Working of an inverter (from GfG)
+1. **DC source** (battery or solar panel) feeds the inverter.
+2. **Switching circuit** - transistors/MOSFETs/IGBTs turn the DC on and off very fast (H-bridge).
+3. **Control circuit** makes the **PWM (pulse width modulation)** pattern - the width of pulses is varied so the average output looks like a sine wave.
+4. **Filter** removes harmonics; an optional **transformer** steps the voltage up to 220/230 V.
+5. **Output** feeds the AC load.
 
-### Inverter classification by DC source connection
-| Type | Idea | Used for |
-|---|---|---|
-| Voltage Source Inverter (VSI) | DC source acts as constant voltage; output controlled by PWM | UPS, renewable energy, motor drives (most common) |
-| Current Source Inverter (CSI) | DC source acts as constant current (via inductor) | large industrial motor drives |
+### Types of UPS (by topology; not from GfG)
+| Type | How it works | Protection | Switch time | Cost / use |
+|---|---|---|---|---|
+| **Offline (standby)** | mains goes straight to load; inverter wakes up only when mains fails | basic | about 5-10 ms | cheap; home PCs |
+| **Line-interactive** | like offline plus an **AVR (multi-tap autotransformer)** that corrects under/over-voltage without using the battery | good voltage regulation | about 2-4 ms | small offices, networks |
+| **Online (double conversion)** | load is **always** fed by the inverter; AC → DC → AC all the time | best - isolates load from all mains problems | **zero** | servers, data centres, hospitals; costly, less efficient, more heat |
+
+- The online UPS is also called **double-conversion** UPS. It gives perfectly clean, constant-frequency power.
+
+### Inverter output waveform types (from GfG)
+| Type | Waveform | Cost | Best for | Drawback |
+|---|---|---|---|---|
+| **Square wave** | rectangular | cheapest | simple loads (bulbs, heaters) | high harmonic distortion, can damage electronics |
+| **Modified sine wave** | stepped approximation | medium | most household appliances | some devices hum/heat; motors run less efficiently |
+| **Pure sine wave** | smooth like grid | highest | sensitive electronics, medical, motors, computers | costlier, heavier |
+
+### Inverter classification (GfG)
+| Basis | Types |
+|---|---|
+| By DC source | **VSI** (voltage source - constant DC voltage, PWM control; most common in UPS, solar, motor drives) / **CSI** (current source - inductor in DC link, large industrial motor drives) |
+| By phase | single-phase (homes, offices) / three-phase (industry, solar farms; 120° apart) |
+| By PWM technique | PWM inverters (efficient, flexible voltage/frequency) |
+| By voltage levels | two-level / **multilevel** (low harmonic, high power, but complex and costly) |
+| Special | **Grid-tie** inverter (synchronises with grid, **MPPT**, anti-islanding) / **Off-grid** inverter (battery charger, standalone) |
+
+### Battery backup time
+- **Backup time (h) = (Battery voltage × Ah × efficiency × usable DoD) / Load (W)**.
+- Typical values: inverter efficiency about 85-90%, lead-acid usable DoD about 50%, Li-ion about 80-90% (not from GfG).
+- **UPS rating:** VA vs W - **W = VA × power factor** (typical PC UPS PF 0.6-0.8; modern online UPS PF up to 0.9-1.0). Pick a UPS about **25-30% bigger** than the load.
+
+### Worked examples
+1. **Backup time.** 12 V, 100 Ah lead-acid battery, 200 W load, inverter efficiency 85%, DoD 50% → T = (12 × 100 × 0.85 × 0.5)/200 = **2.55 h**.
+2. **Load sizing.** PC 300 W + monitor 100 W + router 20 W = 420 W. Divide by PF 0.7 → **600 VA** needed; add 25% margin → choose **750-1000 VA** UPS.
+3. **Battery current.** 500 W load on a 24 V system at 90% efficiency → I = 500/(24 × 0.9) = **23.1 A** from the battery.
+4. **Number of batteries.** A 24 V system built from 12 V batteries = **2 in series**; to double the Ah, add two more in parallel (series-parallel bank).
+5. **Charging time.** 100 Ah battery with a 10 A charger: about 100/10 = 10 h, practically **12-14 h** with losses.
+
+### Where used
+- Computer rooms, servers, ATM/banking, hospitals, telecom towers, CCTV, home inverters/IPS during load-shedding (very common in Bangladesh), solar systems (inverter), electric vehicles (motor drives), industrial drives (VSI/CSI).
 
 ### Advantages / disadvantages
-- **Advantages**: protects against data loss/equipment damage during power cuts, pure sine wave types are safe for all electronics.
-- **Disadvantages**: battery backup time is limited, batteries need periodic replacement/maintenance, pure sine wave UPS costs significantly more than square/modified-sine types.
+- **Advantages**: prevents data loss and hardware damage during power cuts, gives time for **safe shutdown** or generator start, filters voltage problems, pure-sine units suit all electronics.
+- **Disadvantages**: limited backup time, batteries need periodic replacement (3-5 years for lead-acid, not from GfG) and maintenance, extra cost (pure sine, online UPS much more), generates heat and fan noise, online UPS is less energy-efficient.
 
-*Source (GfG): Types of Inverters — https://www.geeksforgeeks.org/electrical-engineering/types-of-inverters/*
+### Common exam traps & quick MCQ facts
+- UPS = Uninterruptible Power Supply; keeps load powered during mains failure.
+- Inverter converts **DC to AC**; rectifier AC to DC.
+- Online UPS = zero transfer time (double conversion); offline = short switch-over.
+- Pure sine wave = best quality; square wave = cheapest and worst.
+- VSI is the most common inverter type in UPS and solar systems.
+- PWM = pulse width modulation controls inverter output.
+- Switches in inverters: MOSFET/IGBT.
+- Grid-tie inverters must have anti-islanding protection and MPPT.
+- UPS rating in VA; real power in W = VA × PF.
+- Battery backup time = (V × Ah) / load (with derating).
+- Line-interactive UPS has AVR; offline does not.
+- A UPS battery is usually sealed lead-acid (VRLA).
+- CSI uses an inductor (current source); VSI uses a capacitor (voltage source) in the DC link (not from GfG).
+
+### How to answer the previous questions
+- No past questions are recorded for this topic. Be ready for: **"What is UPS? Types and working"** (definition + block diagram + three types), **"UPS vs inverter"**, **"Types of inverter by waveform"** (table), **"Compute backup time / UPS size"** (examples 1-2), and **"Where is online UPS used?"** (servers, hospitals).
+
+*Source (GfG): Types of Inverters — https://www.geeksforgeeks.org/electrical-engineering/types-of-inverters/ ; UPS topologies (offline/line-interactive/online), backup-time formula and sizing examples not from GfG (GfG search for UPS returned only patents)*
