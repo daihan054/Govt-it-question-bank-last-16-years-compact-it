@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 157 questions
+**Table of Contents** — 10 subtopics · 158 questions
 
 - [Logic Gates & Universal Gates (34)](#logic-gates--universal-gates-34)
   - [Universal Gates (NAND & NOR) Proofs & Implementation (22)](#universal-gates-nand--nor-proofs--implementation-22)
@@ -8,8 +8,8 @@
 - [Karnaugh Map (K-Map) (24)](#karnaugh-map-k-map-24)
   - [Karnaugh Map Simplification (21)](#karnaugh-map-simplification-21)
   - [Miscellaneous Off-Topic Content (3)](#miscellaneous-off-topic-content-3)
-- [Combinational Circuits (Adders, Encoders, MUX) (23)](#combinational-circuits-adders-encoders-mux-23)
-  - [Adders & Custom Combinational Logic Design (11)](#adders--custom-combinational-logic-design-11)
+- [Combinational Circuits (Adders, Encoders, MUX) (24)](#combinational-circuits-adders-encoders-mux-24)
+  - [Adders & Custom Combinational Logic Design (12)](#adders--custom-combinational-logic-design-12)
   - [Multiplexers, Decoders & Displays (12)](#multiplexers-decoders--displays-12)
 - [Boolean Algebra & De Morgan’s Theorem (19)](#boolean-algebra--de-morgans-theorem-19)
 - [Sequential Circuits (Latches & Flip-Flops) (17)](#sequential-circuits-latches--flip-flops-17)
@@ -223,9 +223,9 @@
 
 3. **Traversing the tree and calculate Pre-order and post-order from below Tree.** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 397]]*
 
-## Combinational Circuits (Adders, Encoders, MUX) (23)
+## Combinational Circuits (Adders, Encoders, MUX) (24)
 
-### Adders & Custom Combinational Logic Design (11)
+### Adders & Custom Combinational Logic Design (12)
 
 1. **Design a Full Adder circuit using basic logic gates (AND, OR, NOT). Draw the truth table, derive the Boolean expressions for the Sum (S) and Carry (C_{out}), and draw the complete circuit diagram.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1423 (ET: E-Zone)]*
 
@@ -248,6 +248,8 @@
 10. **Half adder এর সাহায্যে Full adder বাস্তবায়ন করুন।** *[16th NTRCA Lecturer (ICT) (CSE): 2019 compact it 1080 (ET: N/A)]*
 
 11. **দুটি 1-bit full adder এর মাধ্যমে 2-bit full adder তৈরি করুন।** *[NPCBL Junior Technical Engineer 2019 compact it 1149 (ET: BUET)]*
+
+12. **A 3-bit input (ABC) is given to a combinational logic circuit. The output (D) should be 1 when the number of 1s in the input combination (ABC) is odd; otherwise, (D) should be 0. Construct the truth table and determine the Boolean expression for the output (D).** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
 ### Multiplexers, Decoders & Displays (12)
 
@@ -397,6 +399,7 @@
 4. **How many bits have to change to convert int A to int B. Sample A=31 and B=14.** *[Combined Bank (HBFC and BKB) Assistant Programmer 2018 compact it 1164 (ET: N/A)]*
 
 ## Number Systems & Codes (3)
+
 1. **(b) Represent - 25 in 8 bit binary using 2's complement.** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 76]]*
 
 2. **X = 00110, Y = 11100 are represented in 5-bit signed 2's complement system. Then their sum X + Y in 6-bit signed 2's complemented representation is? (05)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 310]]*

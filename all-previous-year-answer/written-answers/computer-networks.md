@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 33 subtopics · 546 questions
+**Table of Contents** — 33 subtopics · 547 questions
 
 - [Subnetting & IP Addressing (120)](#subnetting--ip-addressing-120)
   - [Subnetting & CIDR Calculations (81)](#subnetting--cidr-calculations-81)
@@ -33,7 +33,7 @@
   - [NAT & PAT (13)](#nat--pat-13)
   - [Off-topic (English/GK/math) (4)](#off-topic-englishgkmath-4)
 - [Data Rate & Channel Capacity (Nyquist, Shannon) (16)](#data-rate--channel-capacity-nyquist-shannon-16)
-- [Error Detection & Data Communication (CRC, Throughput) (14)](#error-detection--data-communication-crc-throughput-14)
+- [Error Detection & Data Communication (CRC, Throughput) (15)](#error-detection--data-communication-crc-throughput-15)
 - [Network Topologies (14)](#network-topologies-14)
 - [IPv6 Addressing (13)](#ipv6-addressing-13)
 - [Physical Layer & Optical Fiber (Attenuation & Power Budget) (13)](#physical-layer--optical-fiber-attenuation--power-budget-13)
@@ -9889,7 +9889,7 @@ Answer:
 
     - With 4 signal levels the same channel would give 2 × 3000 × 2 = 12,000 bps, showing that doubling the levels adds one bit per signal element.
 
-## Error Detection & Data Communication (CRC, Throughput) (14)
+## Error Detection & Data Communication (CRC, Throughput) (15)
 
 1. (a) CMY color model এর উপাদানগুলো লিখুন (CMY color model এর কাজ কী?)
    (b) CRC এর কাজ কী? (IIB CRC-16 এর ক্ষেত্র এবং প্রশ্নগুলো আলোচনা করুন)
@@ -10268,6 +10268,8 @@ Answer:
     ```
 
     The message that should be transmitted is 11001001011
+
+15. **Networking Related Math: (just figure is given)** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
 ## Network Topologies (14)
 
@@ -12566,6 +12568,7 @@ Answer:
    - If a multilevel scheme with L levels were used, the bandwidth would fall to B = R / (2 log2 L); for example 4 levels would need only 10 kHz.
 
 ## Switching Techniques (Circuit vs Packet Switching) (5)
+
 1. **Why is packet switching more suitable for internet communication?** *[NPCBL Sub Assistant Engineer: Cyber Security Analyst Date: 11 July 2026 (ET: N/A)]*
 
 Answer:

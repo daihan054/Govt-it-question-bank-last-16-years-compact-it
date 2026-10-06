@@ -1,9 +1,9 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 301 questions
+**Table of Contents** — 10 subtopics · 302 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
-| 1 | [Basic Programs & Control Statements](#basic-programs--control-statements-134) | 134 |
+| 1 | [Basic Programs & Control Statements](#basic-programs--control-statements-135) | 135 |
 | 2 | [Output Tracing & Control Flow](#output-tracing--control-flow-57) | 57 |
 | 3 | [Recursion & Functions](#recursion--functions-39) | 39 |
 | 4 | [Operators, Data Types & Language Concepts](#operators-data-types--language-concepts-25) | 25 |
@@ -18,7 +18,7 @@
 
 ---
 
-## Basic Programs & Control Statements (134)
+## Basic Programs & Control Statements (135)
 
 1. **Write a C program to check the number in EVEN or ODD.** *[BCC CA Monitoring System Project 2021 compact it 830 (ET: N/A)], [BEPRC Assistant Programmer 08.08.2026 (ET: N/A)]*
 
@@ -4489,6 +4489,37 @@ Answer:
     ```
     - The two `break` statements plus the `&& isIdentity` in the outer loop make it exit as soon as one bad cell is found, instead of scanning the rest pointlessly.
     - Multiplying any matrix A by I leaves A unchanged (`A × I = I × A = A`), which is why I is the multiplicative identity for matrices.
+
+135. **Given the following examples, write a program in C, C++, or Java that takes an array of integers as input and determines whether the array is sorted in ascending order, descending order, or is unordered.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+    arr[] = {-3, -2, -1, 0, 1, 2} -> Ascending order
+    arr[] = {2, 1, 0, -1, -2, -3} -> Descending order
+    arr[] = {2, 1, -3, 0, -2, -1} -> Unordered
+
+    Answer: Idea: scan the array once. Keep two flags, `asc` and `desc`, both 1 at the start. If any element is smaller than the one before it, `asc` becomes 0. If any element is bigger than the one before it, `desc` becomes 0.
+    ```c
+       #include <stdio.h>
+
+       int main(void) {
+           int n, i;
+           int asc = 1, desc = 1;
+           scanf("%d", &n);
+           int arr[n];
+           for (i = 0; i < n; i++)
+               scanf("%d", &arr[i]);
+
+           for (i = 1; i < n; i++) {
+               if (arr[i] < arr[i - 1]) asc = 0;
+               if (arr[i] > arr[i - 1]) desc = 0;
+           }
+
+           if (asc)       printf("Ascending order\n");
+           else if (desc) printf("Descending order\n");
+           else           printf("Unordered\n");
+           return 0;
+       }
+    ```
+    - Trace for {2, 1, -3, 0, -2, -1}: 1 < 2 sets `asc = 0`; 0 > -3 sets `desc = 0`; both are 0, so the output is Unordered.
+    - Time O(n), space O(1). If all elements are equal, the code prints Ascending (non-decreasing).
 
 ## Output Tracing & Control Flow (57)
 

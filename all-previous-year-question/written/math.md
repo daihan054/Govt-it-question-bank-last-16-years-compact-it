@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 99 questions
+**Table of Contents** — 15 subtopics · 100 questions
 
 - [Arithmetic & Algebra Problems (17)](#arithmetic--algebra-problems-17)
   - [Word Problems (Linear Equations, Ages, Population, Loans) (7)](#word-problems-linear-equations-ages-population-loans-7)
@@ -17,8 +17,8 @@
   - [Number Series (1)](#number-series-1)
 - [Geometry & Coordinate Geometry (10)](#geometry--coordinate-geometry-10)
 - [Permutations & Combinations (6)](#permutations--combinations-6)
-- [Probability & Statistics (5)](#probability--statistics-5)
-  - [Probability (4)](#probability-4)
+- [Probability & Statistics (6)](#probability--statistics-6)
+  - [Probability (5)](#probability-5)
   - [Statistics (Mean, Median, Mode) (1)](#statistics-mean-median-mode-1)
 - [Propositional Logic & Logical Equivalence (5)](#propositional-logic--logical-equivalence-5)
 - [Ratio, Proportion & Mixtures (4)](#ratio-proportion--mixtures-4)
@@ -207,9 +207,9 @@
 
 6. **If 10 people meet each other and each shakes hands only once with each of the others, how many handshakes will there be?** *[Pubali Bank Ltd. Senior Officer (SD) 2018 compact it 1173 (ET: N/A)]*
 
-## Probability & Statistics (5)
+## Probability & Statistics (6)
 
-### Probability (4)
+### Probability (5)
 
 1. **(b)** In Bangladesh Bank, there are 6 Assistant Directors (ADs) and 4 Deputy Directors (DDs). Each AD brings a bag, while only half of the DDs bring a bag. If a bag is selected at random from all the bags, what is the probability that the chosen bag belongs to a Deputy Director (DD)? *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it 1324 (ET: DU)]*
 
@@ -219,6 +219,8 @@
 
 4. **Server X handles 60% of the traffic and has a 2% failure rate. Server Y handles 40% of the traffic and has a 5% failure rate.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 a. Find the probability of total failure. b. Find the probability that a failed request belongs to Server Y.
+
+5. **In a survey of 500 people, 180 are smokers, 90 have lung cancer, and 54 are both smokers and diagnosed with lung cancer. Determine the probability that a randomly selected smoker has lung cancer. Determine the probability, P(Lung Cancer | Smoker).** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
 ### Statistics (Mean, Median, Mode) (1)
 

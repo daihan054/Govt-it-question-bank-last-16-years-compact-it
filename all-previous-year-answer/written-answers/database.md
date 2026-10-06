@@ -1,17 +1,17 @@
 <!-- TOC START -->
-**Table of Contents** — 20 subtopics · 307 questions
+**Table of Contents** — 20 subtopics · 309 questions
 
-- [SQL Queries (96)](#sql-queries-96)
+- [SQL Queries (97)](#sql-queries-97)
   - [SQL Query Writing Practice (83)](#sql-query-writing-practice-83)
   - [SQL Output Analysis & Query Tracing (8)](#sql-output-analysis--query-tracing-8)
-  - [Views, DDL & Relational Algebra Concepts (5)](#views-ddl--relational-algebra-concepts-5)
+  - [Views, DDL & Relational Algebra Concepts (6)](#views-ddl--relational-algebra-concepts-6)
 - [Keys in DBMS (34)](#keys-in-dbms-34)
 - [DBMS Architecture & Features (26)](#dbms-architecture--features-26)
   - [DBMS Fundamentals & Advantages (13)](#dbms-fundamentals--advantages-13)
   - [Database Administrator Roles & Responsibilities (6)](#database-administrator-roles--responsibilities-6)
   - [DBMS Architecture (3-Tier, Client-Server, Data Independence, Schema) (4)](#dbms-architecture-3-tier-client-server-data-independence-schema-4)
   - [Table vs View & Materialized View (3)](#table-vs-view--materialized-view-3)
-- [ER Diagram & Database Design (25)](#er-diagram--database-design-25)
+- [ER Diagram & Database Design (26)](#er-diagram--database-design-26)
 - [Normalization & Database Design (23)](#normalization--database-design-23)
   - [Normalization Concepts (1NF/2NF/3NF/BCNF, Functional Dependency) (22)](#normalization-concepts-1nf2nf3nfbcnf-functional-dependency-22)
   - [Off-topic / Misplaced (duplicate ER-diagram question) (1)](#off-topic--misplaced-duplicate-er-diagram-question-1)
@@ -35,7 +35,7 @@
 
 ---
 
-## SQL Queries (96)
+## SQL Queries (97)
 
 ### SQL Query Writing Practice (83)
 
@@ -6574,7 +6574,7 @@ SELECT *FROM students ORDER BY ID, NAME DESC
     - Sorting by column position is also legal but discouraged: `ORDER BY 1, 2 DESC` means the first and second selected columns.
     - NULL ordering differs by system: MySQL and PostgreSQL place NULLs first in ascending order by default, Oracle places them last. `NULLS FIRST` or `NULLS LAST` makes it explicit where supported.
 
-### Views, DDL & Relational Algebra Concepts (5)
+### Views, DDL & Relational Algebra Concepts (6)
 
 1. **Write SQL Query For create, insert of a table Emp (id, name, designation, Dept_name, Salary). Write SQL Query that show department wise salary of Employee.** *[BKSP Assistant Programmer 13.07.2024 compact it 1459 (ET: N/A)]*
 
@@ -6885,6 +6885,20 @@ Answer:
     -- 3. Drop a View
     DROP VIEW HighSalaryEmployees;
     ```
+
+6. **$\Pi_{\text{s.name, s.id}}(\sigma_{\text{d.name='ECE'}}(\text{Student } s \bowtie_{\text{s.dept\_id=d.dept\_id}} \text{Department } d))$ Write the equivalent SQL query for the given relational algebra expression.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+
+   Answer: Read the expression from the inside: join, then select rows, then project columns.
+   ```sql
+      SELECT s.name, s.id
+      FROM Student s
+      JOIN Department d ON s.dept_id = d.dept_id
+      WHERE d.name = 'ECE';
+   ```
+   - Join (⋈ on dept_id) becomes `JOIN ... ON`
+   - Selection (σ d.name = 'ECE') becomes `WHERE`
+   - Projection (Π s.name, s.id) becomes the `SELECT` list
+   - Relational algebra removes duplicate rows; SQL does not, so add `DISTINCT` if duplicates are possible.
 
 ## Keys in DBMS (34)
 
@@ -7510,7 +7524,7 @@ Answer:
     | Query speed | Same cost as the underlying query every time | Fast — reads pre-computed data |
     | Usage | Simplifying queries, restricting access to columns | Speeding up expensive aggregate reports/dashboards that do not need second-by-second accuracy |
 
-## ER Diagram & Database Design (25)
+## ER Diagram & Database Design (26)
 
 1. **BSCPL regularly publishes multiple job vacancies, where each Job is identified by a unique Job ID and contains information such as Job Title, Starting Salary, Job Description, and other relevant attributes. An Applicant is identified by a unique Applicant ID and has attributes such as Name, Date of Birth, Starting/Joining Date, Contact Information, and other details. An applicant can apply for only one job, while a particular job can receive applications from many applicants. Design the ER diagram for this system, showing the entities, attributes, primary keys, relationship, cardinalities, and participation constraints.** *[BSCCPL AME 21-08-2026 (BUET)]*
 
@@ -8198,6 +8212,42 @@ Answer:
     ```
     - Every entity holds only attributes that depend solely on its own primary key (2NF/3NF respected) — for example, `SOLUTION`'s correct answer sits with `QUESTION` (1:1), not repeated inside every `SUBMISSION` row.
     - Foreign keys: `SUBMISSION.student_id -> STUDENT`, `SUBMISSION.exam_id -> EXAMINATION`, `QUESTION.exam_id -> EXAMINATION`, `SOLUTION.question_id -> QUESTION`.
+
+26. **Given the entities: Course (c_id, c_name, total_credit) and Program (prog_no, prog_name). Assuming a relationship where a Course can be part of multiple Programs, but a Program contains only one Course:** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+    (a) Draw an ER Diagram (ERD).
+    (b) Write the relational Database Schema including primary and foreign keys.
+
+    Answer: (a) ERD. One Course is part of many Programs, and each Program has exactly one Course, so the relationship is one-to-many (1 : N) from Course to Program.
+    ```mermaid
+    erDiagram
+        COURSE ||--o{ PROGRAM : "part of"
+        COURSE {
+            int c_id PK
+            string c_name
+            int total_credit
+        }
+        PROGRAM {
+            int prog_no PK
+            string prog_name
+            int c_id FK
+        }
+    ```
+    (b) Relational schema. Each entity becomes a table with its key as primary key. For a 1 : N (N : 1) relationship, add the primary key of the "one" side (Course) to the "many" side table (Program) as a foreign key. This needs only 2 tables.
+    - Course(c_id PK, c_name, total_credit)
+    - Program(prog_no PK, prog_name, c_id FK references Course(c_id))
+    ```sql
+       CREATE TABLE Course (
+           c_id         INT PRIMARY KEY,
+           c_name       VARCHAR(50),
+           total_credit INT
+       );
+       CREATE TABLE Program (
+           prog_no   INT PRIMARY KEY,
+           prog_name VARCHAR(50),
+           c_id      INT NOT NULL,
+           FOREIGN KEY (c_id) REFERENCES Course(c_id)
+       );
+    ```
 
 ## Normalization & Database Design (23)
 

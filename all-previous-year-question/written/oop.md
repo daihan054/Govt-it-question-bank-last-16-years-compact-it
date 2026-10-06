@@ -1,7 +1,7 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 128 questions
+**Table of Contents** — 10 subtopics · 129 questions
 
-- [OOP Concepts (Inheritance & Polymorphism) (54)](#oop-concepts-inheritance--polymorphism-54)
+- [OOP Concepts (Inheritance & Polymorphism) (55)](#oop-concepts-inheritance--polymorphism-55)
 - [Java Programming & Methods (18)](#java-programming--methods-18)
   - [Java/C# Coding Exercises (11)](#javac-coding-exercises-11)
   - [Java Platform Concepts (JVM/JDK/JRE/GC) (7)](#java-platform-concepts-jvmjdkjregc-7)
@@ -22,7 +22,7 @@
 
 ---
 
-## OOP Concepts (Inheritance & Polymorphism) (54)
+## OOP Concepts (Inheritance & Polymorphism) (55)
 
 1. Explain the concepts of Inheritance and Polymorphism in Java. Write a Java program to demonstrate method overriding. *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
 
@@ -165,6 +165,8 @@ public class main{
 53. **Difference between method overloading and overriding in java.** *[Agrani Bank Ltd. Senior Officer (IT) 2017 compact it 1220 (ET: N/A)]*
 
 54. **What is polymorphism? What is the difference between method overriding and method overloading?** *[Bangladesh Bank Assistant Programmer 2016 compact it 1265 (ET: N/A)]*
+
+55. **What is compile-time polymorphism in Object-Oriented Programming (OOP)? Explain how it is achieved and illustrate the concept with a suitable code example.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
 ## Java Programming & Methods (18)
 

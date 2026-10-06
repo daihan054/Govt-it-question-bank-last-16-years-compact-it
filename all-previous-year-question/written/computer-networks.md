@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 33 subtopics · 546 questions
+**Table of Contents** — 33 subtopics · 547 questions
 
 - [Subnetting & IP Addressing (120)](#subnetting--ip-addressing-120)
   - [Subnetting & CIDR Calculations (81)](#subnetting--cidr-calculations-81)
@@ -33,7 +33,7 @@
   - [NAT & PAT (13)](#nat--pat-13)
   - [Off-topic (English/GK/math) (4)](#off-topic-englishgkmath-4)
 - [Data Rate & Channel Capacity (Nyquist, Shannon) (16)](#data-rate--channel-capacity-nyquist-shannon-16)
-- [Error Detection & Data Communication (CRC, Throughput) (14)](#error-detection--data-communication-crc-throughput-14)
+- [Error Detection & Data Communication (CRC, Throughput) (15)](#error-detection--data-communication-crc-throughput-15)
 - [Network Topologies (14)](#network-topologies-14)
 - [IPv6 Addressing (13)](#ipv6-addressing-13)
 - [Physical Layer & Optical Fiber (Attenuation & Power Budget) (13)](#physical-layer--optical-fiber-attenuation--power-budget-13)
@@ -641,6 +641,7 @@ True Positive (TP) = 560 True Negative (TN) = 330 False Positive (FP) = 60 False
 (খ) STP কত সালে প্রনয়ন করা হয়? এর সাথে মেট্রোরেলের সম্পর্ক কি? __(Bangladesh Bridge Authority Post: Assistant Programmer; Date: 12 July, 2025 Exam Taker: IBA; Written: 80 Marks Tech: 3\*10=30, Non-Tech: Bangla 10, Math 10, English 15, GK 15) [bitbox it book 92]__
 
 ## Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (23)
+
 1. [http://BSCPL.bd.gov](http://BSCPL.bd.gov) is connected to multiple international ISPs, and users can successfully access other websites, but they are unable to access the [http://BSCPL.bd.gov](http://BSCPL.bd.gov) website. The network uses essential services such as DNS, DHCP, and HTTPS, each performing different functions in the communication process. Identify the roles of DNS, DHCP, and HTTPS, determine which component or configuration could be responsible for this site-specific failure, and explain the possible causes and troubleshooting steps. [BSCCPL AME 21-08-2026 (BUET)]
 
 2. **Write down the DNS function.** *[National Legal Aid Services Organization Assistant Maintenance Engineer 18.10.2025 compact it 1449 (ET: N/A)]*
@@ -690,6 +691,7 @@ True Positive (TP) = 560 True Negative (TN) = 330 False Positive (FP) = 60 False
 23. **a. What is SQL, b. What is API c. What is recursion d. DNS port number?** *[Bangladesh Bridge Authority Post: Assistant Programmer; Date: 12 July, 2025 Exam Taker: IBA; Written: 80 Marks Tech: 3\*10=30, Non-Tech: Bangla 10, Math 10, English 15, GK 15 [bitbox it book 91-92]]*
 
 ## Transport Layer (TCP & UDP) (22)
+
 1. A client needs to send 4000\text{ bytes} of data to a database server. The client divides the data into packets of 500\text{ bytes} each. The sequence number of the first packet is 3001. After 2500\text{ bytes} have been successfully sent, 2 packets are lost/failed. Assuming TCP cumulative ACK, complete the following table: [BSCCPL AME 21-08-2026 (BUET)]
 
 | SL | Client Packet Sequence No. | DB Server Sequence No. | ACK Sequence No. |
@@ -1125,7 +1127,7 @@ What is the output of V_o, and I_D
 
 16. **Consider a noiseless channel with a bandwidth of 3 KHz transmitting a signal with two signal levels. What is the maximum bit rate?** *[Multiple Ministry Assistant Programmer 2017 compact it 1232 (ET: N/A)]*
 
-## Error Detection & Data Communication (CRC, Throughput) (14)
+## Error Detection & Data Communication (CRC, Throughput) (15)
 
 1. (a) CMY color model এর উপাদানগুলো লিখুন (CMY color model এর কাজ কী?)
    (b) CRC এর কাজ কী? (IIB CRC-16 এর ক্ষেত্র এবং প্রশ্নগুলো আলোচনা করুন)
@@ -1159,6 +1161,8 @@ What is the output of V_o, and I_D
 13. **An end system sends 50 packets per second using the User Datagram Protocol (UDP) over a full duplex 100 Mbps ethernet LAN connection. Each packet consists 1500B of ethernet frame payload data. What is the throughput, when measured at the UDP layer?** *[Microcredit Regulatory Authority (MRA) Assistant Maintenance Engineer 2022 compact it 718 (ET: N/A)]*
 
 14. **The message 11001001 is to be transmitted using the CRC polynomial x^3+1 to protect it from the errors. Now find out the message that should be transmitted.** *[BAUST Assistant Programmer 2021 compact it 917-918 (ET: N/A)]*
+
+15. **Networking Related Math: (just figure is given)** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
 ## Network Topologies (14)
 
@@ -1377,6 +1381,7 @@ What is the output of V_o, and I_D
    b) Calculate the minimum channel bandwidth required for transmission of such a PCM signal.
 
 ## Switching Techniques (Circuit vs Packet Switching) (5)
+
 1. **Why is packet switching more suitable for internet communication?** *[NPCBL Sub Assistant Engineer: Cyber Security Analyst Date: 11 July 2026 (ET: N/A)]*
 
 2. **Difference between circuit switching and packet switching. Identify which of the two is predominantly used in Internet communication and justify why?** *[BUET Assistant Programmer 21.06.2025 compact it 1435 (ET: BUET)]*

@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 157 questions
+**Table of Contents** — 10 subtopics · 158 questions
 
 - [Logic Gates & Universal Gates (34)](#logic-gates--universal-gates-34)
   - [Universal Gates (NAND & NOR) Proofs & Implementation (22)](#universal-gates-nand--nor-proofs--implementation-22)
@@ -8,8 +8,8 @@
 - [Karnaugh Map (K-Map) (24)](#karnaugh-map-k-map-24)
   - [Karnaugh Map Simplification (21)](#karnaugh-map-simplification-21)
   - [Miscellaneous Off-Topic Content (3)](#miscellaneous-off-topic-content-3)
-- [Combinational Circuits (Adders, Encoders, MUX) (23)](#combinational-circuits-adders-encoders-mux-23)
-  - [Adders & Custom Combinational Logic Design (11)](#adders--custom-combinational-logic-design-11)
+- [Combinational Circuits (Adders, Encoders, MUX) (24)](#combinational-circuits-adders-encoders-mux-24)
+  - [Adders & Custom Combinational Logic Design (12)](#adders--custom-combinational-logic-design-12)
   - [Multiplexers, Decoders & Displays (12)](#multiplexers-decoders--displays-12)
 - [Boolean Algebra & De Morgan’s Theorem (19)](#boolean-algebra--de-morgans-theorem-19)
 - [Sequential Circuits (Latches & Flip-Flops) (17)](#sequential-circuits-latches--flip-flops-17)
@@ -4927,9 +4927,9 @@ Answer:
     - Post-order Traversal (Left $\to$ Right $\to$ Root): Traverse left subtree recursively, traverse right subtree recursively, then visit root last.
     - In-order Traversal (Left $\to$ Root $\to$ Right): Left subtree $\to$ Root $\to$ Right subtree.
 
-## Combinational Circuits (Adders, Encoders, MUX) (23)
+## Combinational Circuits (Adders, Encoders, MUX) (24)
 
-### Adders & Custom Combinational Logic Design (11)
+### Adders & Custom Combinational Logic Design (12)
 
 1. **Design a Full Adder circuit using basic logic gates (AND, OR, NOT). Draw the truth table, derive the Boolean expressions for the Sum (S) and Carry (C_{out}), and draw the complete circuit diagram.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1423 (ET: E-Zone)]*
 
@@ -5654,6 +5654,32 @@ Answer: (Answered in English, as required for IT topics.) A 2-bit adder adds two
     ```
 
     - `n` full adders in a chain make an `n-bit ripple carry adder` (four form the 7483 IC), but delay grows with bit count since each stage waits for the previous carry — solved in wide adders by `carry look-ahead` logic. Setting `C0=1` with B complemented turns the same circuit into a subtractor (`A-B = A+B'+1`).
+
+12. **A 3-bit input (ABC) is given to a combinational logic circuit. The output (D) should be 1 when the number of 1s in the input combination (ABC) is odd; otherwise, (D) should be 0. Construct the truth table and determine the Boolean expression for the output (D).** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+
+    Answer: This is an odd-parity circuit. Truth table:
+    | A | B | C | D |
+    |---|---|---|---|
+    | 0 | 0 | 0 | 0 |
+    | 0 | 0 | 1 | 1 |
+    | 0 | 1 | 0 | 1 |
+    | 0 | 1 | 1 | 0 |
+    | 1 | 0 | 0 | 1 |
+    | 1 | 0 | 1 | 0 |
+    | 1 | 1 | 0 | 0 |
+    | 1 | 1 | 1 | 1 |
+    - D = 1 for minterms 1, 2, 4, 7
+    - D = A'B'C + A'BC' + AB'C' + ABC
+    - Group: D = A'(B'C + BC') + A(B'C' + BC) = A'(B xor C) + A(B xor C)'
+    - So D = A xor B xor C
+    - The K-map is a checkerboard, so no grouping is possible; the XOR form is the simplest.
+    ```
+       A --\
+            XOR --- X --\
+       B --/             XOR --- D
+       C ---------------/
+    ```
+    - Two XOR gates are enough: X = A xor B, then D = X xor C.
 
 ### Multiplexers, Decoders & Displays (12)
 

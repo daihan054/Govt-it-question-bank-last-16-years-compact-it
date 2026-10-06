@@ -1,15 +1,15 @@
 # Written Question Count (Last 16 Years)
 
 Category and subcategory wise question count from every written paper in the [`written/`](../) folder.
-Sorted by count, highest first. Total **3429** questions.
+Sorted by count, highest first. Total **3443** questions.
 
 ## IT questions
 
-Total: **2861** questions.
+Total: **2874** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
-| **Computer Networks** | **— all subcategories —** | **546** |
+| **Computer Networks** | **— all subcategories —** | **547** |
 | | Subnetting & IP Addressing | 120 |
 | | OSI & TCP/IP Reference Model | 57 |
 | | Networking Fundamentals & Terminology | 32 |
@@ -23,7 +23,7 @@ Total: **2861** questions.
 | | Communication System & Transmission Modes | 17 |
 | | Network Address Translation (NAT) | 17 |
 | | Data Rate & Channel Capacity (Nyquist, Shannon) | 16 |
-| | Error Detection & Data Communication (CRC, Throughput) | 14 |
+| | Error Detection & Data Communication (CRC, Throughput) | 15 |
 | | Network Topologies | 14 |
 | | IPv6 Addressing | 13 |
 | | Physical Layer & Optical Fiber (Attenuation & Power Budget) | 13 |
@@ -43,11 +43,11 @@ Total: **2861** questions.
 | | Address Resolution (ARP & RARP) | 2 |
 | | VLANs & Subnetting Comparison | 2 |
 | | High Availability & Redundancy Protocols (VRRP, HSRP) | 1 |
-| **Database** | **— all subcategories —** | **306** |
-| | SQL Queries | 96 |
+| **Database** | **— all subcategories —** | **308** |
+| | SQL Queries | 97 |
 | | Keys in DBMS | 34 |
 | | DBMS Architecture & Features | 26 |
-| | ER Diagram & Database Design | 25 |
+| | ER Diagram & Database Design | 26 |
 | | Normalization & Database Design | 23 |
 | | SQL Commands (DDL, DML, DCL, TCL) | 18 |
 | | Transaction Management & ACID Properties | 15 |
@@ -64,8 +64,8 @@ Total: **2861** questions.
 | | Relational Keys (Candidate, Super, Primary, Foreign Key) | 1 |
 | | Indexing in DBMS | 1 |
 | | Keys, Constraints & Database Objects | 0 |
-| **C Programming** | **— all subcategories —** | **301** |
-| | Basic Programs & Control Statements | 134 |
+| **C Programming** | **— all subcategories —** | **302** |
+| | Basic Programs & Control Statements | 135 |
 | | Output Tracing & Control Flow | 57 |
 | | Recursion & Functions | 39 |
 | | Operators, Data Types & Language Concepts | 25 |
@@ -75,19 +75,8 @@ Total: **2861** questions.
 | | File Handling | 4 |
 | | Pointers | 4 |
 | | Command Line Arguments & Basic Programs | 1 |
-| **Computer Fundamentals** | **— all subcategories —** | **208** |
-| | Computer Fundamentals & Acronyms | 114 |
-| | ICT in Society & Governance | 24 |
-| | Hardware Components & BIOS (CMOS Battery) | 24 |
-| | Software Types & Classification | 17 |
-| | Data Center Infrastructure & Power Management | 10 |
-| | Blockchain & Emerging Technologies | 8 |
-| | Server Hardware & Enterprise Systems | 5 |
-| | Quantum Computing & Emerging Technologies | 3 |
-| | Digital Banking & Financial Inclusion | 2 |
-| | User Interfaces (CLI vs GUI) | 1 |
-| **Operating System** | **— all subcategories —** | **208** |
-| | Linux / Unix Commands & Administration | 47 |
+| **Operating System** | **— all subcategories —** | **209** |
+| | Linux / Unix Commands & Administration | 48 |
 | | CPU Scheduling Algorithms | 26 |
 | | OS Concepts & System Software | 24 |
 | | Deadlock & Resource Allocation | 23 |
@@ -102,6 +91,17 @@ Total: **2861** questions.
 | | Process Synchronization & Concurrency | 4 |
 | | Deadlock & Concurrency Control | 2 |
 | | Linux, Shell & System Commands | 0 |
+| **Computer Fundamentals** | **— all subcategories —** | **208** |
+| | Computer Fundamentals & Acronyms | 114 |
+| | ICT in Society & Governance | 24 |
+| | Hardware Components & BIOS (CMOS Battery) | 24 |
+| | Software Types & Classification | 17 |
+| | Data Center Infrastructure & Power Management | 10 |
+| | Blockchain & Emerging Technologies | 8 |
+| | Server Hardware & Enterprise Systems | 5 |
+| | Quantum Computing & Emerging Technologies | 3 |
+| | Digital Banking & Financial Inclusion | 2 |
+| | User Interfaces (CLI vs GUI) | 1 |
 | **Computer & Network Security** | **— all subcategories —** | **199** |
 | | Social Engineering & Cyber Attacks | 33 |
 | | Cryptography | 31 |
@@ -118,11 +118,11 @@ Total: **2861** questions.
 | | Cryptography & Network Security Scenarios | 3 |
 | | Email & Messaging Security (Spam, Phishing) | 3 |
 | | Buffer Overflow & Software Vulnerabilities | 1 |
-| **Digital Logic Design (DLD)** | **— all subcategories —** | **157** |
+| **Digital Logic Design (DLD)** | **— all subcategories —** | **158** |
 | | Logic Gates & Universal Gates | 34 |
 | | Number Systems & Base Conversions | 26 |
 | | Karnaugh Map (K-Map) | 24 |
-| | Combinational Circuits (Adders, Encoders, MUX) | 23 |
+| | Combinational Circuits (Adders, Encoders, MUX) | 24 |
 | | Boolean Algebra & De Morgan’s Theorem | 19 |
 | | Sequential Circuits (Latches & Flip-Flops) | 17 |
 | | Logic Families (TTL vs CMOS) | 6 |
@@ -145,12 +145,12 @@ Total: **2861** questions.
 | | CI/CD & DevOps Methodologies | 1 |
 | | UI/UX Design | 1 |
 | | Software Design, Architecture & Patterns | 0 |
-| **Algorithm** | **— all subcategories —** | **144** |
+| **Algorithm** | **— all subcategories —** | **146** |
 | | Sorting Algorithms & Complexity | 40 |
 | | Graph Traversal Algorithms (BFS & DFS) | 17 |
-| | Graph Algorithms (Shortest Path & Minimum Spanning Tree) | 15 |
+| | Graph Algorithms (Shortest Path & Minimum Spanning Tree) | 16 |
+| | Algorithm Analysis & Asymptotic Complexity | 15 |
 | | Searching Algorithms | 14 |
-| | Algorithm Analysis & Asymptotic Complexity | 14 |
 | | Dynamic Programming & Greedy Algorithms | 9 |
 | | Graph Theory & Isomorphism | 7 |
 | | Greedy Algorithms (Fractional Knapsack) | 6 |
@@ -161,8 +161,8 @@ Total: **2861** questions.
 | | Heap & Priority Queue | 2 |
 | | Huffman Coding & Data Compression | 1 |
 | | NP-Completeness & Complexity Reduction | 1 |
-| **Microprocessor & Computer Architecture** | **— all subcategories —** | **137** |
-| | Microprocessor Architecture & Functions | 36 |
+| **Microprocessor & Computer Architecture** | **— all subcategories —** | **139** |
+| | Microprocessor Architecture & Functions | 38 |
 | | Memory Hierarchy & Storage | 27 |
 | | RAID Architecture & Storage | 15 |
 | | Cache Memory | 14 |
@@ -173,8 +173,8 @@ Total: **2861** questions.
 | | Multi-Core & Multi-Threading | 5 |
 | | RISC vs CISC Architecture | 4 |
 | | 8085 Microprocessor & Edge Computing | 3 |
-| **Object Oriented Programming (OOP)** | **— all subcategories —** | **128** |
-| | OOP Concepts (Inheritance & Polymorphism) | 54 |
+| **Object Oriented Programming (OOP)** | **— all subcategories —** | **129** |
+| | OOP Concepts (Inheritance & Polymorphism) | 55 |
 | | Java Programming & Methods | 18 |
 | | Class Design & Object-Oriented Modeling | 11 |
 | | OOP Concepts (Inheritance, Polymorphism, Encapsulation) | 11 |
@@ -203,17 +203,17 @@ Total: **2861** questions.
 | | Full Stack & Backend Web Development | 7 |
 | | CSS & Styling (Inline, Internal, External) | 4 |
 | | Web Security & Browser Same-Origin Policy (Iframe) | 2 |
-| **AI & Machine Learning** | **— all subcategories —** | **66** |
+| **AI & Machine Learning** | **— all subcategories —** | **68** |
 | | Artificial Intelligence & Machine Learning | 23 |
 | | Artificial Intelligence & Expert Systems | 8 |
 | | Deep Learning & Neural Networks (ANN, CNN, RNN) | 8 |
 | | Machine Learning Paradigms (Supervised vs Unsupervised) | 6 |
 | | Model Evaluation & Datasets | 5 |
+| | Generative AI & Explainable AI (XAI) | 5 |
 | | Supervised Learning (Decision Trees) | 4 |
-| | Generative AI & Explainable AI (XAI) | 4 |
 | | Advanced Machine Learning & Deep Learning (RL, DL, Federated Learning) | 3 |
 | | Search Algorithms (Informed vs Uninformed Search) | 2 |
-| | Overfitting, Underfitting & Model Generalization | 1 |
+| | Overfitting, Underfitting & Model Generalization | 2 |
 | | Association Rule Learning (Market Basket Analysis) | 1 |
 | | Clustering & Unsupervised Learning (K-Means, Hierarchical) | 1 |
 | **Electrical & Electronics** | **— all subcategories —** | **39** |
@@ -257,7 +257,7 @@ Total: **2861** questions.
 
 ## General Questions
 
-Total: **568** questions.
+Total: **569** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
@@ -282,14 +282,14 @@ Total: **568** questions.
 | | Letter & Application Writing | 6 |
 | | Reading Comprehension | 5 |
 | | English Literature & Authors | 1 |
-| **Math** | **— all subcategories —** | **99** |
+| **Math** | **— all subcategories —** | **100** |
 | | Arithmetic & Algebra Problems | 17 |
 | | Set Theory & Discrete Math | 13 |
 | | Percentage, Profit & Loss, Simple & Compound Interest | 12 |
 | | Basic Arithmetic & Average | 11 |
 | | Geometry & Coordinate Geometry | 10 |
 | | Permutations & Combinations | 6 |
-| | Probability & Statistics | 5 |
+| | Probability & Statistics | 6 |
 | | Propositional Logic & Logical Equivalence | 5 |
 | | Ratio, Proportion & Mixtures | 4 |
 | | Speed, Time, Distance & Boats | 4 |

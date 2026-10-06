@@ -1,7 +1,7 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 209 questions
+**Table of Contents** — 15 subtopics · 210 questions
 
-- [Linux / Unix Commands & Administration (47)](#linux--unix-commands--administration-47)
+- [Linux / Unix Commands & Administration (48)](#linux--unix-commands--administration-48)
 - [CPU Scheduling Algorithms (26)](#cpu-scheduling-algorithms-26)
 - [OS Concepts & System Software (24)](#os-concepts--system-software-24)
 - [Deadlock & Resource Allocation (23)](#deadlock--resource-allocation-23)
@@ -24,7 +24,7 @@
 
 ---
 
-## Linux / Unix Commands & Administration (47)
+## Linux / Unix Commands & Administration (48)
 
 1. **Write Linux command:** *[Islami Bank PLC Senior Officer (Network/System) 14.03.2025 compact it 1331 (ET: BUET)]*
    (a) Give a file Read Write and Execute permission.
@@ -3645,6 +3645,37 @@ Answer: (Answered in English, as required for IT topics.) Several commands creat
     | `ls` | List directory contents |
     | `ping` | Test network connectivity |
     | `su` | Switch to another user |
+
+48. **Write shell commands to perform the following tasks:** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+    (a) Search for a specific word or pattern in a text file.
+    (b) Change the ownership of a file or directory.
+    (c) Terminate a running process.
+    (d) Display the first 10 lines of a text file.
+
+    Answer: (a) Search a word or pattern in a file
+    ```bash
+       grep "word" file.txt
+       grep -i "word" file.txt      # ignore case
+       grep -n "word" file.txt      # show line numbers
+    ```
+    (b) Change ownership
+    ```bash
+       sudo chown user file.txt             # change owner
+       sudo chown user:group file.txt       # owner and group
+       sudo chown -R user:group mydir       # directory and everything inside
+    ```
+    (c) Terminate a process
+    ```bash
+       ps aux | grep firefox     # find the PID
+       kill 1234                 # ask politely (SIGTERM)
+       kill -9 1234              # force kill (SIGKILL)
+       pkill firefox             # kill by name
+    ```
+    (d) First 10 lines of a file
+    ```bash
+       head file.txt             # default is 10 lines
+       head -n 10 file.txt       # same, written explicitly
+    ```
 
 ## CPU Scheduling Algorithms (26)
 

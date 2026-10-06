@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 12 subtopics · 66 questions
+**Table of Contents** — 12 subtopics · 68 questions
 
 - [Artificial Intelligence & Machine Learning (23)](#artificial-intelligence--machine-learning-23)
   - [Cybersecurity & Information Security (6)](#cybersecurity--information-security-6)
@@ -15,11 +15,11 @@
 - [Deep Learning & Neural Networks (ANN, CNN, RNN) (8)](#deep-learning--neural-networks-ann-cnn-rnn-8)
 - [Machine Learning Paradigms (Supervised vs Unsupervised) (6)](#machine-learning-paradigms-supervised-vs-unsupervised-6)
 - [Model Evaluation & Datasets (5)](#model-evaluation--datasets-5)
+- [Generative AI & Explainable AI (XAI) (5)](#generative-ai--explainable-ai-xai-5)
 - [Supervised Learning (Decision Trees) (4)](#supervised-learning-decision-trees-4)
-- [Generative AI & Explainable AI (XAI) (4)](#generative-ai--explainable-ai-xai-4)
 - [Advanced Machine Learning & Deep Learning (RL, DL, Federated Learning) (3)](#advanced-machine-learning--deep-learning-rl-dl-federated-learning-3)
 - [Search Algorithms (Informed vs Uninformed Search) (2)](#search-algorithms-informed-vs-uninformed-search-2)
-- [Overfitting, Underfitting & Model Generalization (1)](#overfitting-underfitting--model-generalization-1)
+- [Overfitting, Underfitting & Model Generalization (2)](#overfitting-underfitting--model-generalization-2)
 - [Association Rule Learning (Market Basket Analysis) (1)](#association-rule-learning-market-basket-analysis-1)
 - [Clustering & Unsupervised Learning (K-Means, Hierarchical) (1)](#clustering--unsupervised-learning-k-means-hierarchical-1)
 
@@ -942,6 +942,100 @@ Answer:
    - Both sets are held out of training, but they answer different questions. Validation asks "which settings are best?", test asks "how good is the finished model on data nobody tuned against?".
    - Cross-validation scores tend to be slightly optimistic, which is exactly why a separate untouched test set is still needed at the end.
 
+## Generative AI & Explainable AI (XAI) (5)
+
+1. **Imagine a government agency is developing an AI-based citizen service chatbot that can automatically generate responses, summarize documents, and provide policy information to citizens. Explain how Generative AI can be used to power such a system, and how Explainable AI (XAI) techniques can ensure that its responses are transparent, reliable, and accountable.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1428 (ET: E-Zone)]*
+
+Answer:
+
+   (a) How Generative AI powers the chatbot
+   - A Large Language Model built on the Transformer architecture can write a fresh reply for each citizen question instead of picking from fixed templates.
+   - Response generation — the model understands the query in Bangla or English and answers in natural language.
+   - Document summarization — long circulars, gazettes and policy papers are compressed into short readable points.
+   - RAG (Retrieval Augmented Generation) — before answering, the system searches the agency's own approved documents and feeds them to the model, so the answer stays inside official policy and hallucination drops sharply.
+   - Fine-tuning on past citizen queries teaches the model the right tone and local terminology.
+   - Multi-turn memory lets a citizen ask follow-up questions in the same conversation.
+
+   (b) How XAI keeps it transparent and accountable
+   - XAI is the set of techniques that make a model's decision understandable to a human, answering the black-box problem.
+   - Its three pillars are transparency (show what influenced the output), interpretability (present it in a form a person can use) and accountability (leave a trail for regulatory and ethical review).
+   - Source citation — every answer names the circular or clause it came from, so the citizen can verify it.
+   - LIME explains a single answer by approximating the model locally; SHAP uses Shapley values from game theory to score how much each input contributed.
+   - Attention visualisation shows which words of the query the model weighted most.
+   - Confidence score — a low-confidence answer is routed to a human officer instead of being sent out.
+   - Audit log — query, retrieved documents, generated answer and model version are stored for later review.
+   - Bias and fairness testing before release, plus a feedback button so wrong answers get reported and corrected.
+
+2. **b) Briefly discuss "Generative Artificial Intelligence (GAI)" & "Large Language Models (LLMs)".** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1346 (ET: N/A)]*
+
+Answer:
+
+   Generative AI (GAI)
+   - AI that creates original content — text, image, audio, video or code — in response to a user's prompt, rather than only classifying or predicting.
+   - It learns the pattern and distribution of its training data, then produces new samples that follow the same distribution.
+   - Main model families:
+   - GAN — a generator and a discriminator compete; the generator makes fakes, the discriminator detects them. Gives sharp images but training can be unstable.
+   - VAE — encodes data into a compressed latent space and decodes it back, good for smooth, controllable generation.
+   - Diffusion model — starts from random noise and removes it step by step. Gives high quality and stable, diverse output.
+   - Transformer — the base of text generation, using self-attention.
+   - Examples: ChatGPT for text, DALL-E and Midjourney for images, GitHub Copilot for code.
+
+   Large Language Models (LLMs)
+   - A type of generative AI built for language, trained on a very large text corpus with billions of parameters.
+   - Built on the Transformer architecture, whose self-attention mechanism weighs the importance of every word against all the others.
+   - Trained by next-token prediction — repeatedly guessing the next word across huge amounts of text.
+   - Abilities: answering, summarizing, translating, writing code, reasoning over text.
+   - Examples: GPT, Claude, Gemini, LLaMA, BERT.
+   - Limitations: can hallucinate false facts, carries bias from training data, has a knowledge cut-off date, and training costs are very high.
+
+3. **LLM stands for __________.** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
+
+Answer: Large Language Model.
+
+4. **What is ChatGPT? Write down the Pros and cons of ChatGPT.** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 521 (ET: MIST)]*
+
+Answer: ChatGPT is a conversational AI chatbot developed by OpenAI. It is built on the GPT (Generative Pre-trained Transformer) family of large language models and replies to questions in natural language.
+
+   - It is pre-trained on a very large text corpus, then refined with RLHF (Reinforcement Learning from Human Feedback) so its replies stay helpful and safe.
+   - It keeps conversation context, so follow-up questions work naturally.
+
+   Pros
+   - Instant answers, available round the clock, in many languages.
+   - Helps with writing, summarizing, translation, coding and debugging.
+   - Explains a difficult topic in simple words, which is useful for learning.
+   - Cuts cost and time in customer support and routine drafting work.
+   - Can generate ideas, outlines and first drafts very quickly.
+
+   Cons
+   - Can hallucinate — states wrong facts with full confidence.
+   - Knowledge has a cut-off date, so recent events may be missing or wrong.
+   - Reflects bias present in its training data.
+   - Privacy risk if users paste confidential or personal data into it.
+   - Encourages over-dependence and can be misused for plagiarism or exam cheating.
+   - It predicts likely text rather than truly understanding meaning, so its reasoning can fail on unusual problems.
+
+5. **What is Agentive AI? Compare Agentive AI with traditional Chatbot AI.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+
+   Answer: Agentive (agentic) AI is an AI system that takes a goal, plans the steps, uses tools by itself, acts, checks the result and repeats until the goal is done.
+   ```mermaid
+   flowchart LR
+       A["Goal"] --> B["Plan steps"]
+       B --> C["Act with tools / APIs"]
+       C --> D["Check result"]
+       D -->|"not done"| B
+       D -->|"done"| E["Report"]
+   ```
+   | Point | Agentic AI | Traditional chatbot / AI |
+   |---|---|---|
+   | Core function | Runs tasks on its own to reach a goal | Does specific pre-programmed tasks |
+   | Output | Actions, decisions, multi-step workflows | Answers, classifications, predictions |
+   | Autonomy | High: plans and decides with little human help | Low: needs clear instructions, stays inside set limits |
+   | Learning | Learns from experience, adapts in real time | Learns from labeled data, needs retraining for new cases |
+   | Adaptability | Handles changing situations | Struggles with unexpected changes |
+   | Behaviour | Proactive | Reactive, replies to each prompt |
+   | Tools | Calls APIs, databases, code, web | Mostly text replies |
+   - Example: an agentic system watches servers and fixes problems by itself; a traditional chatbot gives preset replies such as "what is the refund policy?".
+
 ## Supervised Learning (Decision Trees) (4)
 
 1. **What is Machine Learning? Mention some real-life applications.** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
@@ -1020,78 +1114,6 @@ Answer: A decision tree is a supervised learning model that reaches a decision b
    - An applicant earning 80,000 with a good credit history and no existing loan follows the right-hand path and reaches "Approve".
    - The feature at each node is picked by Information Gain or Gini Index, so the question that separates the classes best is always asked first.
    - If the tree is allowed to grow until every leaf is pure, it memorises the training data. Pruning removes weak branches and restores generalisation.
-
-## Generative AI & Explainable AI (XAI) (4)
-
-1. **Imagine a government agency is developing an AI-based citizen service chatbot that can automatically generate responses, summarize documents, and provide policy information to citizens. Explain how Generative AI can be used to power such a system, and how Explainable AI (XAI) techniques can ensure that its responses are transparent, reliable, and accountable.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1428 (ET: E-Zone)]*
-
-Answer:
-
-   (a) How Generative AI powers the chatbot
-   - A Large Language Model built on the Transformer architecture can write a fresh reply for each citizen question instead of picking from fixed templates.
-   - Response generation — the model understands the query in Bangla or English and answers in natural language.
-   - Document summarization — long circulars, gazettes and policy papers are compressed into short readable points.
-   - RAG (Retrieval Augmented Generation) — before answering, the system searches the agency's own approved documents and feeds them to the model, so the answer stays inside official policy and hallucination drops sharply.
-   - Fine-tuning on past citizen queries teaches the model the right tone and local terminology.
-   - Multi-turn memory lets a citizen ask follow-up questions in the same conversation.
-
-   (b) How XAI keeps it transparent and accountable
-   - XAI is the set of techniques that make a model's decision understandable to a human, answering the black-box problem.
-   - Its three pillars are transparency (show what influenced the output), interpretability (present it in a form a person can use) and accountability (leave a trail for regulatory and ethical review).
-   - Source citation — every answer names the circular or clause it came from, so the citizen can verify it.
-   - LIME explains a single answer by approximating the model locally; SHAP uses Shapley values from game theory to score how much each input contributed.
-   - Attention visualisation shows which words of the query the model weighted most.
-   - Confidence score — a low-confidence answer is routed to a human officer instead of being sent out.
-   - Audit log — query, retrieved documents, generated answer and model version are stored for later review.
-   - Bias and fairness testing before release, plus a feedback button so wrong answers get reported and corrected.
-
-2. **b) Briefly discuss "Generative Artificial Intelligence (GAI)" & "Large Language Models (LLMs)".** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1346 (ET: N/A)]*
-
-Answer:
-
-   Generative AI (GAI)
-   - AI that creates original content — text, image, audio, video or code — in response to a user's prompt, rather than only classifying or predicting.
-   - It learns the pattern and distribution of its training data, then produces new samples that follow the same distribution.
-   - Main model families:
-   - GAN — a generator and a discriminator compete; the generator makes fakes, the discriminator detects them. Gives sharp images but training can be unstable.
-   - VAE — encodes data into a compressed latent space and decodes it back, good for smooth, controllable generation.
-   - Diffusion model — starts from random noise and removes it step by step. Gives high quality and stable, diverse output.
-   - Transformer — the base of text generation, using self-attention.
-   - Examples: ChatGPT for text, DALL-E and Midjourney for images, GitHub Copilot for code.
-
-   Large Language Models (LLMs)
-   - A type of generative AI built for language, trained on a very large text corpus with billions of parameters.
-   - Built on the Transformer architecture, whose self-attention mechanism weighs the importance of every word against all the others.
-   - Trained by next-token prediction — repeatedly guessing the next word across huge amounts of text.
-   - Abilities: answering, summarizing, translating, writing code, reasoning over text.
-   - Examples: GPT, Claude, Gemini, LLaMA, BERT.
-   - Limitations: can hallucinate false facts, carries bias from training data, has a knowledge cut-off date, and training costs are very high.
-
-3. **LLM stands for __________.** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
-
-Answer: Large Language Model.
-
-4. **What is ChatGPT? Write down the Pros and cons of ChatGPT.** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 521 (ET: MIST)]*
-
-Answer: ChatGPT is a conversational AI chatbot developed by OpenAI. It is built on the GPT (Generative Pre-trained Transformer) family of large language models and replies to questions in natural language.
-
-   - It is pre-trained on a very large text corpus, then refined with RLHF (Reinforcement Learning from Human Feedback) so its replies stay helpful and safe.
-   - It keeps conversation context, so follow-up questions work naturally.
-
-   Pros
-   - Instant answers, available round the clock, in many languages.
-   - Helps with writing, summarizing, translation, coding and debugging.
-   - Explains a difficult topic in simple words, which is useful for learning.
-   - Cuts cost and time in customer support and routine drafting work.
-   - Can generate ideas, outlines and first drafts very quickly.
-
-   Cons
-   - Can hallucinate — states wrong facts with full confidence.
-   - Knowledge has a cut-off date, so recent events may be missing or wrong.
-   - Reflects bias present in its training data.
-   - Privacy risk if users paste confidential or personal data into it.
-   - Encourages over-dependence and can be misused for plagiarism or exam cheating.
-   - It predicts likely text rather than truly understanding meaning, so its reasoning can fail on unusual problems.
 
 ## Advanced Machine Learning & Deep Learning (RL, DL, Federated Learning) (3)
 
@@ -1209,7 +1231,7 @@ Answer: Alpha-beta pruning is minimax with a cut-off rule. It returns exactly th
 
    - Its gain depends on move ordering. If the best move is examined first, pruning is maximum; with the worst ordering it degrades to plain minimax. Engines therefore use heuristics to try promising moves first.
 
-## Overfitting, Underfitting & Model Generalization (1)
+## Overfitting, Underfitting & Model Generalization (2)
 
 1. **In machine learning. What will happen, when a machine is highly trained up a slight trained up?** *[BPDB Assistant Engineer (CSE) 10.05.2024 compact it 395 (ET: BUET)]*
 
@@ -1233,6 +1255,23 @@ Answer: Training a model too much causes overfitting, and training it too little
    - The target is the balance in the middle — complex enough to capture the real pattern, but not so complex that it memorises noise.
    - Training error and validation error are both low and close to each other.
    - This balance is known as the bias-variance trade-off.
+
+2. **What causes high training accuracy but low testing accuracy in a machine learning model, and what are its reasons and mitigation techniques?** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+
+   Answer: This is overfitting. The model memorizes the training data, noise included, so it does very well on training data but badly on new data. It means low bias and high variance.
+   - Reasons:
+     - Model is too complex (too many layers, parameters or features) for the data
+     - Too little training data
+     - Noisy or irrelevant features and wrong labels
+     - Training for too many epochs
+     - No regularization
+   - Mitigation:
+     - Collect more data or use data augmentation
+     - Use a simpler model, feature selection, pruning (for trees)
+     - Regularization: L1 (Lasso) and L2 (Ridge)
+     - Dropout (neural networks)
+     - Early stopping when validation error starts to rise
+     - k-fold cross-validation to check generalization
 
 ## Association Rule Learning (Market Basket Analysis) (1)
 

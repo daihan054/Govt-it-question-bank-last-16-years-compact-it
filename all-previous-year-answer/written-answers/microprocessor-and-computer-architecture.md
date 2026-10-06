@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 11 subtopics · 137 questions
+**Table of Contents** — 11 subtopics · 139 questions
 
-- [Microprocessor Architecture & Functions (36)](#microprocessor-architecture--functions-36)
+- [Microprocessor Architecture & Functions (38)](#microprocessor-architecture--functions-38)
+  - [Microprocessor vs Microcontroller (6)](#microprocessor-vs-microcontroller-6)
   - [Microprocessor Definition & Functions (4)](#microprocessor-definition--functions-4)
-  - [Microprocessor vs Microcontroller (5)](#microprocessor-vs-microcontroller-5)
   - [CPU, ALU & Control Unit (5)](#cpu-alu--control-unit-5)
   - [Registers & Flag Register (6)](#registers--flag-register-6)
   - [Bus Architecture (System/Data/USB) (4)](#bus-architecture-systemdatausb-4)
+  - [Bit-Width & Speed Comparisons (4)](#bit-width--speed-comparisons-4)
   - [GPU (3)](#gpu-3)
-  - [Bit-Width & Speed Comparisons (3)](#bit-width--speed-comparisons-3)
   - [8086/8088 Architecture (2)](#80868088-architecture-2)
   - [I/O & Peripheral Interfacing (DMA, PPI, SPI) (3)](#io--peripheral-interfacing-dma-ppi-spi-3)
   - [Cache Memory (1)](#cache-memory-1)
@@ -27,216 +27,9 @@
 
 ---
 
-## Microprocessor Architecture & Functions (36)
+## Microprocessor Architecture & Functions (38)
 
-### Microprocessor Definition & Functions (4)
-
-1. **ছোট প্রসেসরের (Microprocessor) কাজ এক নজরে এবং কী কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
-
-Answer: (Answered in English, as required for IT topics.) A `microprocessor` is a single integrated circuit that contains the entire central processing unit of a computer — the ALU, the control unit and the registers. It fetches instructions from memory, decodes them and executes them.
-
-   Main functions
-   - `Fetch` — read the next instruction from memory, using the address held in the program counter.
-   - `Decode` — work out what the instruction means and which units are needed.
-   - `Execute` — perform the operation, then store the result.
-   - `Write back / store` — put the result into a register or into memory.
-   ```
-      Fetch -> Decode -> Execute -> Store , repeated for every instruction.
-      This is the INSTRUCTION CYCLE (also called the machine cycle).
-   ```
-
-   Detailed functions
-   - `Arithmetic operations` — addition, subtraction, multiplication, division, increment, decrement, performed by the ALU.
-   - `Logical operations` — AND, OR, NOT, XOR, and comparison, also in the ALU.
-   - `Data transfer` — moving data between registers, memory and I/O devices.
-   - `Control and timing` — the control unit generates the signals that tell every other part when to act, all synchronised to the clock.
-   - `Program flow control` — jumps, branches, loops, procedure calls and returns, by changing the program counter.
-   - `Interrupt handling` — suspending the current program to service an urgent event, then resuming it exactly where it left off.
-   - `Bus control` — driving the address bus, data bus and control bus to reach memory and peripherals.
-   - `Status reporting` — setting the flags (zero, carry, sign, overflow, parity) that later instructions test.
-   - `I/O coordination` — reading from and writing to peripherals, and granting the bus to a DMA controller when a fast device needs it.
-
-   Main parts
-   ```
-           +---------------------------------------+
-           |            MICROPROCESSOR             |
-           |                                       |
-           |   +----------+     +-------------+    |
-           |   |   ALU    |     |  Registers  |    |
-           |   +----------+     +-------------+    |
-           |            \        /                 |
-           |          +--------------+             |
-           |          | Control Unit |             |
-           |          +--------------+             |
-           +---------------|-----------------------+
-                           |
-           Address bus  ---+---  Data bus  ---  Control bus
-                           |
-                     Memory and I/O
-   ```
-
-   - `ALU` does the arithmetic and logic. `Registers` hold data and addresses temporarily — PC, IR, accumulator, MAR, MDR, flags. `Control unit` decodes instructions and issues timing signals.
-   - Examples: Intel 8085, 8086, Pentium, Core i7; AMD Ryzen; ARM Cortex.
-
-2. **What is Microprocessor?** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
-
-Answer: A `microprocessor` is a single integrated circuit that contains the complete central processing unit of a computer — the arithmetic logic unit, the control unit and the registers. It fetches instructions from memory, decodes them and executes them, and it is often called the `brain` of the computer.
-
-    - The first one was the `Intel 4004` (1971), a 4-bit chip. Modern examples are the Intel Core i7, AMD Ryzen and the ARM Cortex family.
-
-    Main parts
-    ```
-            +---------------------------------------+
-            |            MICROPROCESSOR             |
-            |                                       |
-            |   +----------+     +-------------+    |
-            |   |   ALU    |     |  Registers  |    |
-            |   +----------+     +-------------+    |
-            |            \        /                 |
-            |          +--------------+             |
-            |          | Control Unit |             |
-            |          +--------------+             |
-            +---------------|-----------------------+
-                            |
-            Address bus  ---+---  Data bus  ---  Control bus
-    ```
-    - `ALU` — performs arithmetic (add, subtract, multiply, divide) and logic (AND, OR, NOT, XOR, compare).
-    - `Control unit` — decodes each instruction and generates the timing and control signals that make every other part act at the right moment.
-    - `Registers` — very fast internal storage: program counter, instruction register, accumulator, general-purpose registers and the flag register.
-
-    How it works — the instruction cycle
-    ```
-       FETCH   : read the instruction at the address in the program counter
-       DECODE  : work out what it means
-       EXECUTE : perform the operation
-       STORE   : write the result back
-
-       ... and repeat, millions of times per second.
-    ```
-
-    Characteristics that describe a microprocessor
-    ```
-       Word size   : 8, 16, 32 or 64 bits - how much data it handles at once
-       Clock speed : in MHz or GHz - how many cycles per second
-       Address bus width : decides how much memory it can address
-       Instruction set   : RISC or CISC
-       Number of cores   : how many independent execution units
-       Cache size        : the fast memory built into the chip
-    ```
-
-    - It is `general purpose`: it runs an operating system and any program loaded into it, which is why RAM, ROM and I/O chips must be added around it. A `microcontroller`, by contrast, has all of those already on the same chip and runs one fixed embedded program.
-
-3. **Microprocessor কি? এর আবিষ্কারে তথ্য ও যোগাযোগ প্রযুক্তিতে কি ধরনের অগ্রগতি সাধিত হয়েছে ব্যাখ্যা করুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 827 (ET: N/A)]*
-
-Answer: (Answered in English, as required for IT topics.) What a microprocessor is
-    - A `microprocessor` is a single integrated circuit containing the complete CPU — ALU, control unit and registers — that fetches, decodes and executes instructions.
-    - The first was the `Intel 4004` (1971): a 4-bit chip with 2,300 transistors at 740 kHz; a modern processor has tens of billions of transistors at several GHz.
-    ```
-       ALU           : arithmetic and logic operations
-       Control unit  : decodes instructions, generates timing signals
-       Registers     : PC, IR, accumulator, flags, general purpose
-    ```
-
-    Advances it brought to ICT
-    - Miniaturisation and the PC: putting the whole CPU on one chip moved computing from room-sized institutional machines to every desk and home.
-    - Falling cost, rising power: Moore's law (transistors doubling roughly every 2 years) made computing cheap enough for ordinary people — the single biggest driver of ICT's spread.
-    - Telecom and the Internet: routers, switches, modems and digital exchanges are all microprocessor-based, making packet switching and the Internet practical.
-    - Mobile and embedded computing: a smartphone is a microprocessor with a radio (mobile banking, bKash/Nagad, video calling); microcontrollers now run washing machines, cars, medical devices and industrial plants — most processors made today go into embedded systems, not PCs.
-    - Automation, new services and AI: PLCs, CNC and robots raised manufacturing productivity; e-governance, online banking, e-commerce and telemedicine emerged; in Bangladesh this underpins Digital Bangladesh (NID, e-passport, mobile financial services); modern processors/GPUs also made machine learning and big data practical.
-
-    Cost of the advance
-    - New risks: cybercrime, privacy loss, the digital divide, e-waste, and dependence on foreign chip supply chains.
-
-    - Summary: the microprocessor turned computing from a rare institutional resource into a cheap component usable anywhere — the PC, the Internet, mobile phones, embedded automation and AI all followed from that one change.
-
-4. **What is Microprocessor? Explain basic component of Microprocessor.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 868-869 (ET: N/A)]*
-
-Answer: A `microprocessor` is a single integrated circuit containing the complete central processing unit of a computer — the arithmetic logic unit, the control unit and the registers. It fetches instructions from memory, decodes them and executes them, and it is often called the brain of the computer.
-
-    Basic components
-
-    1. Arithmetic Logic Unit (ALU)
-    - Performs every calculation and comparison.
-    ```
-       Arithmetic : ADD, SUB, MUL, DIV, INC, DEC
-       Logical    : AND, OR, NOT, XOR
-       Comparison and shift operations
-    ```
-    - It is purely combinational — it holds nothing itself; operands come from registers and results go back to them.
-    - It also produces the `flags` (zero, carry, sign, overflow, parity) that later instructions test.
-
-    2. Control Unit (CU)
-    - Directs every other part but computes nothing itself.
-    ```
-       Fetches the instruction pointed to by the program counter
-       Decodes it to determine the operation and the operands
-       Generates the timing and control signals for the ALU, the registers,
-           memory and I/O
-       Manages the buses and handles interrupts
-    ```
-    - It may be `hardwired` (fast, used in RISC) or `microprogrammed` (flexible, used in CISC).
-
-    3. Registers
-    - Very fast internal storage — one clock cycle to access, against hundreds for main memory.
-    ```
-       Program Counter (PC)      : address of the next instruction
-       Instruction Register (IR) : the instruction currently being decoded
-       Accumulator (AC)          : main working register for the ALU
-       MAR / MDR                 : memory address and data buffers
-       General-purpose registers : AX, BX, CX, DX
-       Stack Pointer (SP)        : top of the stack
-       Flag register             : status and control bits
-    ```
-
-    4. Buses (the internal and external interconnect)
-    ```
-       Address bus : unidirectional, carries the location
-       Data bus    : bidirectional, carries the information
-       Control bus : carries read, write, clock, interrupt and reset signals
-    ```
-
-    5. Clock and timing circuit
-    - Supplies the pulse that synchronises every operation. Its frequency, in GHz, is the clock speed.
-
-    6. Instruction decoder
-    - Part of the control unit; translates the opcode into the specific set of control signals needed.
-
-    7. Cache memory (in modern processors)
-    - Small, very fast memory built onto the chip, holding recently used instructions and data so the CPU is not forced to wait for main memory.
-
-    Block diagram
-    ```
-         +-------------------------------------------------+
-         |                 MICROPROCESSOR                  |
-         |                                                 |
-         |  +----------+   +-------------+   +----------+  |
-         |  |   ALU    |<->|  Registers  |<->|  Cache   |  |
-         |  +----------+   +-------------+   +----------+  |
-         |        ^               ^                        |
-         |        |               |                        |
-         |  +-----+---------------+---------------------+  |
-         |  |  Control Unit  +  Instruction Decoder     |  |
-         |  +--------------------------------------------+ |
-         |                     ^                           |
-         |                  Clock                          |
-         +---------------------|---------------------------+
-                               |
-         Address bus  ---------+------- Data bus ------- Control bus
-                               |
-                        Memory and I/O devices
-    ```
-
-    Working — the instruction cycle
-    ```
-       FETCH   : the CU uses the PC to read the next instruction into the IR
-       DECODE  : the instruction decoder works out what is required
-       EXECUTE : the ALU performs the operation on register data
-       STORE   : the result is written back, and the PC advances
-    ```
-
-    - Characteristics used to describe a microprocessor: `word size` (8, 16, 32, 64 bits), `clock speed`, `address bus width`, `instruction set` (RISC or CISC), `number of cores` and `cache size`.
-
-### Microprocessor vs Microcontroller (5)
+### Microprocessor vs Microcontroller (6)
 
 1. **What exactly is a microcontroller? What distinguishes a microprocessor from a microcontroller? Mention the differences between RISC and CISC microprocessors.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 323 (ET: BIBM)]*
 
@@ -506,6 +299,226 @@ Answer: A `microprocessor` contains only the CPU — the ALU, control unit and r
     | Used in | PC, laptop, server | Washing machine, car ECU, IoT device |
 
     - The clearest one-line statement: a `microprocessor is the brain alone and needs a body built around it`; a `microcontroller is brain plus body already on a single chip`.
+
+6. **Differentiate between a microprocessor and a microcontroller.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+
+   Answer:
+   | Point | Microprocessor | Microcontroller |
+   |---|---|---|
+   | Definition | CPU on one chip | CPU + RAM + ROM + I/O + timers on one chip |
+   | Use | General-purpose computing | Specific embedded tasks |
+   | Memory and I/O | External chips needed | Built in |
+   | Cost and power | Higher | Lower |
+   | Speed | High (GHz range) | Lower (MHz range) |
+   | Architecture | Usually Von Neumann | Usually Harvard |
+   | Example | Intel Core i7, in a laptop | 8051, AVR, in a washing machine |
+
+### Microprocessor Definition & Functions (4)
+
+1. **ছোট প্রসেসরের (Microprocessor) কাজ এক নজরে এবং কী কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
+
+Answer: (Answered in English, as required for IT topics.) A `microprocessor` is a single integrated circuit that contains the entire central processing unit of a computer — the ALU, the control unit and the registers. It fetches instructions from memory, decodes them and executes them.
+
+   Main functions
+   - `Fetch` — read the next instruction from memory, using the address held in the program counter.
+   - `Decode` — work out what the instruction means and which units are needed.
+   - `Execute` — perform the operation, then store the result.
+   - `Write back / store` — put the result into a register or into memory.
+   ```
+      Fetch -> Decode -> Execute -> Store , repeated for every instruction.
+      This is the INSTRUCTION CYCLE (also called the machine cycle).
+   ```
+
+   Detailed functions
+   - `Arithmetic operations` — addition, subtraction, multiplication, division, increment, decrement, performed by the ALU.
+   - `Logical operations` — AND, OR, NOT, XOR, and comparison, also in the ALU.
+   - `Data transfer` — moving data between registers, memory and I/O devices.
+   - `Control and timing` — the control unit generates the signals that tell every other part when to act, all synchronised to the clock.
+   - `Program flow control` — jumps, branches, loops, procedure calls and returns, by changing the program counter.
+   - `Interrupt handling` — suspending the current program to service an urgent event, then resuming it exactly where it left off.
+   - `Bus control` — driving the address bus, data bus and control bus to reach memory and peripherals.
+   - `Status reporting` — setting the flags (zero, carry, sign, overflow, parity) that later instructions test.
+   - `I/O coordination` — reading from and writing to peripherals, and granting the bus to a DMA controller when a fast device needs it.
+
+   Main parts
+   ```
+           +---------------------------------------+
+           |            MICROPROCESSOR             |
+           |                                       |
+           |   +----------+     +-------------+    |
+           |   |   ALU    |     |  Registers  |    |
+           |   +----------+     +-------------+    |
+           |            \        /                 |
+           |          +--------------+             |
+           |          | Control Unit |             |
+           |          +--------------+             |
+           +---------------|-----------------------+
+                           |
+           Address bus  ---+---  Data bus  ---  Control bus
+                           |
+                     Memory and I/O
+   ```
+
+   - `ALU` does the arithmetic and logic. `Registers` hold data and addresses temporarily — PC, IR, accumulator, MAR, MDR, flags. `Control unit` decodes instructions and issues timing signals.
+   - Examples: Intel 8085, 8086, Pentium, Core i7; AMD Ryzen; ARM Cortex.
+
+2. **What is Microprocessor?** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
+
+Answer: A `microprocessor` is a single integrated circuit that contains the complete central processing unit of a computer — the arithmetic logic unit, the control unit and the registers. It fetches instructions from memory, decodes them and executes them, and it is often called the `brain` of the computer.
+
+    - The first one was the `Intel 4004` (1971), a 4-bit chip. Modern examples are the Intel Core i7, AMD Ryzen and the ARM Cortex family.
+
+    Main parts
+    ```
+            +---------------------------------------+
+            |            MICROPROCESSOR             |
+            |                                       |
+            |   +----------+     +-------------+    |
+            |   |   ALU    |     |  Registers  |    |
+            |   +----------+     +-------------+    |
+            |            \        /                 |
+            |          +--------------+             |
+            |          | Control Unit |             |
+            |          +--------------+             |
+            +---------------|-----------------------+
+                            |
+            Address bus  ---+---  Data bus  ---  Control bus
+    ```
+    - `ALU` — performs arithmetic (add, subtract, multiply, divide) and logic (AND, OR, NOT, XOR, compare).
+    - `Control unit` — decodes each instruction and generates the timing and control signals that make every other part act at the right moment.
+    - `Registers` — very fast internal storage: program counter, instruction register, accumulator, general-purpose registers and the flag register.
+
+    How it works — the instruction cycle
+    ```
+       FETCH   : read the instruction at the address in the program counter
+       DECODE  : work out what it means
+       EXECUTE : perform the operation
+       STORE   : write the result back
+
+       ... and repeat, millions of times per second.
+    ```
+
+    Characteristics that describe a microprocessor
+    ```
+       Word size   : 8, 16, 32 or 64 bits - how much data it handles at once
+       Clock speed : in MHz or GHz - how many cycles per second
+       Address bus width : decides how much memory it can address
+       Instruction set   : RISC or CISC
+       Number of cores   : how many independent execution units
+       Cache size        : the fast memory built into the chip
+    ```
+
+    - It is `general purpose`: it runs an operating system and any program loaded into it, which is why RAM, ROM and I/O chips must be added around it. A `microcontroller`, by contrast, has all of those already on the same chip and runs one fixed embedded program.
+
+3. **Microprocessor কি? এর আবিষ্কারে তথ্য ও যোগাযোগ প্রযুক্তিতে কি ধরনের অগ্রগতি সাধিত হয়েছে ব্যাখ্যা করুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 827 (ET: N/A)]*
+
+Answer: (Answered in English, as required for IT topics.) What a microprocessor is
+    - A `microprocessor` is a single integrated circuit containing the complete CPU — ALU, control unit and registers — that fetches, decodes and executes instructions.
+    - The first was the `Intel 4004` (1971): a 4-bit chip with 2,300 transistors at 740 kHz; a modern processor has tens of billions of transistors at several GHz.
+    ```
+       ALU           : arithmetic and logic operations
+       Control unit  : decodes instructions, generates timing signals
+       Registers     : PC, IR, accumulator, flags, general purpose
+    ```
+
+    Advances it brought to ICT
+    - Miniaturisation and the PC: putting the whole CPU on one chip moved computing from room-sized institutional machines to every desk and home.
+    - Falling cost, rising power: Moore's law (transistors doubling roughly every 2 years) made computing cheap enough for ordinary people — the single biggest driver of ICT's spread.
+    - Telecom and the Internet: routers, switches, modems and digital exchanges are all microprocessor-based, making packet switching and the Internet practical.
+    - Mobile and embedded computing: a smartphone is a microprocessor with a radio (mobile banking, bKash/Nagad, video calling); microcontrollers now run washing machines, cars, medical devices and industrial plants — most processors made today go into embedded systems, not PCs.
+    - Automation, new services and AI: PLCs, CNC and robots raised manufacturing productivity; e-governance, online banking, e-commerce and telemedicine emerged; in Bangladesh this underpins Digital Bangladesh (NID, e-passport, mobile financial services); modern processors/GPUs also made machine learning and big data practical.
+
+    Cost of the advance
+    - New risks: cybercrime, privacy loss, the digital divide, e-waste, and dependence on foreign chip supply chains.
+
+    - Summary: the microprocessor turned computing from a rare institutional resource into a cheap component usable anywhere — the PC, the Internet, mobile phones, embedded automation and AI all followed from that one change.
+
+4. **What is Microprocessor? Explain basic component of Microprocessor.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 868-869 (ET: N/A)]*
+
+Answer: A `microprocessor` is a single integrated circuit containing the complete central processing unit of a computer — the arithmetic logic unit, the control unit and the registers. It fetches instructions from memory, decodes them and executes them, and it is often called the brain of the computer.
+
+    Basic components
+
+    1. Arithmetic Logic Unit (ALU)
+    - Performs every calculation and comparison.
+    ```
+       Arithmetic : ADD, SUB, MUL, DIV, INC, DEC
+       Logical    : AND, OR, NOT, XOR
+       Comparison and shift operations
+    ```
+    - It is purely combinational — it holds nothing itself; operands come from registers and results go back to them.
+    - It also produces the `flags` (zero, carry, sign, overflow, parity) that later instructions test.
+
+    2. Control Unit (CU)
+    - Directs every other part but computes nothing itself.
+    ```
+       Fetches the instruction pointed to by the program counter
+       Decodes it to determine the operation and the operands
+       Generates the timing and control signals for the ALU, the registers,
+           memory and I/O
+       Manages the buses and handles interrupts
+    ```
+    - It may be `hardwired` (fast, used in RISC) or `microprogrammed` (flexible, used in CISC).
+
+    3. Registers
+    - Very fast internal storage — one clock cycle to access, against hundreds for main memory.
+    ```
+       Program Counter (PC)      : address of the next instruction
+       Instruction Register (IR) : the instruction currently being decoded
+       Accumulator (AC)          : main working register for the ALU
+       MAR / MDR                 : memory address and data buffers
+       General-purpose registers : AX, BX, CX, DX
+       Stack Pointer (SP)        : top of the stack
+       Flag register             : status and control bits
+    ```
+
+    4. Buses (the internal and external interconnect)
+    ```
+       Address bus : unidirectional, carries the location
+       Data bus    : bidirectional, carries the information
+       Control bus : carries read, write, clock, interrupt and reset signals
+    ```
+
+    5. Clock and timing circuit
+    - Supplies the pulse that synchronises every operation. Its frequency, in GHz, is the clock speed.
+
+    6. Instruction decoder
+    - Part of the control unit; translates the opcode into the specific set of control signals needed.
+
+    7. Cache memory (in modern processors)
+    - Small, very fast memory built onto the chip, holding recently used instructions and data so the CPU is not forced to wait for main memory.
+
+    Block diagram
+    ```
+         +-------------------------------------------------+
+         |                 MICROPROCESSOR                  |
+         |                                                 |
+         |  +----------+   +-------------+   +----------+  |
+         |  |   ALU    |<->|  Registers  |<->|  Cache   |  |
+         |  +----------+   +-------------+   +----------+  |
+         |        ^               ^                        |
+         |        |               |                        |
+         |  +-----+---------------+---------------------+  |
+         |  |  Control Unit  +  Instruction Decoder     |  |
+         |  +--------------------------------------------+ |
+         |                     ^                           |
+         |                  Clock                          |
+         +---------------------|---------------------------+
+                               |
+         Address bus  ---------+------- Data bus ------- Control bus
+                               |
+                        Memory and I/O devices
+    ```
+
+    Working — the instruction cycle
+    ```
+       FETCH   : the CU uses the PC to read the next instruction into the IR
+       DECODE  : the instruction decoder works out what is required
+       EXECUTE : the ALU performs the operation on register data
+       STORE   : the result is written back, and the PC advances
+    ```
+
+    - Characteristics used to describe a microprocessor: `word size` (8, 16, 32, 64 bits), `clock speed`, `address bus width`, `instruction set` (RISC or CISC), `number of cores` and `cache size`.
 
 ### CPU, ALU & Control Unit (5)
 
@@ -1513,131 +1526,7 @@ Answer: `USB` (Universal Serial Bus) is a serial interface standard for connecti
 
     - Why USB replaced the old serial and parallel ports: one standard connector for every device, hot pluggable, self-configuring, supplies power, and up to 127 devices on one bus instead of one device per dedicated port.
 
-### GPU (3)
-
-1. **b) Compare and contrast between CPU and GPU.** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1342 (ET: N/A)]*
-
-Answer: A `CPU` is a general-purpose processor built to run a few complex tasks quickly, one after another. A `GPU` is built to run thousands of simple, identical tasks at the same time.
-
-   CPU (Central Processing Unit)
-   - A `few powerful cores` — typically 4 to 16 — each with a large instruction set, deep pipelines, branch prediction and out-of-order execution.
-   - Large caches (L1, L2, L3) and a very high clock speed.
-   - Optimised for `low latency`: finish one task as fast as possible.
-   - Good at branching, decision-making and irregular code — anything with lots of `if` statements.
-
-   GPU (Graphics Processing Unit)
-   - `Thousands of simple cores` — an RTX-class chip has over 10,000. Each is weak on its own.
-   - Small caches, lower clock speed, but very wide memory bandwidth.
-   - Optimised for `high throughput`: run the same instruction on thousands of data items at once. This is the `SIMD` model.
-   - Poor at branching, because the cores in a group must all execute the same instruction.
-
-   ```
-      CPU                            GPU
-      +------+------+                +--+--+--+--+--+--+--+--+
-      | Core | Core |                |c |c |c |c |c |c |c |c |
-      +------+------+                +--+--+--+--+--+--+--+--+
-      | Core | Core |                |c |c |c |c |c |c |c |c |
-      +------+------+                +--+--+--+--+--+--+--+--+
-      +-------------+                |c |c |c |c |c |c |c |c |
-      |  large cache|                +--+--+--+--+--+--+--+--+
-      +-------------+                    (many small cores)
-
-      few strong cores               many weak cores
-   ```
-
-   Comparison
-
-   | Point | CPU | GPU |
-   |---|---|---|
-   | Number of cores | Few (4 to 64) | Thousands |
-   | Core strength | Very powerful | Simple and weak |
-   | Optimised for | Low latency | High throughput |
-   | Execution model | Sequential, task parallel | Massively parallel, SIMD |
-   | Cache | Large | Small per core |
-   | Memory bandwidth | Moderate (~50-100 GB/s) | Very high (~500-1000 GB/s) |
-   | Branching | Handles it well | Handles it badly |
-   | Clock speed | Higher (3-5 GHz) | Lower (1-2 GHz) |
-   | Power per chip | 65-150 W | 200-450 W |
-   | Best for | OS, applications, databases, logic | Graphics, matrix maths, AI training, video encoding |
-
-   Why the GPU wins on parallel work
-   ```
-      Adding two arrays of one million elements :
-
-      CPU : loop one million times on a few cores       -> slow
-      GPU : launch one million threads, run thousands
-            of them simultaneously                       -> far faster
-   ```
-   - This is exactly the shape of matrix multiplication, which is why the GPU became the standard hardware for `deep learning`. Training a neural network is billions of independent multiply-and-add operations.
-
-   - They are used `together`, not as alternatives: the CPU runs the operating system and the program logic and decides what to do, then hands the heavy uniform number-crunching to the GPU. The CPU is the manager, the GPU is the workforce.
-
-2. **GPU stands for __________?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
-
-Answer: `GPU` stands for `Graphics Processing Unit`.
-
-   - It is a specialised processor built to perform many simple calculations at the same time. It was originally designed to render images, video and 3D graphics for the display.
-   - A GPU has `thousands of small cores`, against a CPU's handful of powerful ones, so it excels at doing the same operation on thousands of data items simultaneously — the `SIMD` model.
-   ```
-      CPU : few strong cores  -> low latency, good at logic and branching
-      GPU : many weak cores   -> high throughput, good at uniform parallel maths
-   ```
-
-   Types
-   ```
-      Integrated GPU : built into the CPU chip, shares system RAM,
-                       low power, adequate for office work
-      Dedicated GPU  : a separate card with its own high-speed VRAM,
-                       used for gaming, design and AI
-   ```
-
-   Modern uses beyond graphics
-   - `Deep learning` — training a neural network is billions of independent multiply-and-add operations, exactly the shape a GPU is built for. This is why NVIDIA GPUs dominate AI.
-   - `Scientific computing` — weather models, molecular dynamics, finite element analysis. Known as `GPGPU`, general-purpose computing on a GPU.
-   - `Video encoding and decoding`, image processing, and cryptocurrency mining.
-
-   - Manufacturers: `NVIDIA` (GeForce, RTX, Tesla), `AMD` (Radeon), `Intel` (Arc, and the integrated UHD graphics).
-
-3. **What is the function of GPU?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 676 (ET: N/A)]*
-
-Answer: A `GPU (Graphics Processing Unit)` is a specialised processor with thousands of small cores, built to perform many simple calculations at the same time.
-
-    Original function — graphics rendering
-    - `Geometry processing` — transforming 3D vertex coordinates, applying rotation, scaling and perspective projection.
-    - `Rasterization` — converting the resulting triangles into pixels on the screen.
-    - `Shading and texturing` — computing the colour of every pixel, applying textures, lighting, shadows and reflections. This is the heaviest work, and it is identical for millions of pixels, which is exactly what a GPU is built for.
-    - `Frame buffer output` — assembling the finished image and sending it to the display, 60 or more times a second.
-    - `Video decoding and encoding` — dedicated hardware blocks for H.264, H.265 and AV1, so video playback costs almost no CPU time.
-
-    Modern function — general-purpose parallel computing (GPGPU)
-    - `Deep learning` — training and running a neural network is billions of independent multiply-and-add operations on matrices, which maps perfectly onto a GPU. This is why GPUs became the standard hardware for AI.
-    - `Scientific computing` — weather simulation, computational fluid dynamics, molecular dynamics, finite element analysis, genome sequencing.
-    - `Image and signal processing` — filtering, convolution, medical image reconstruction.
-    - `Cryptography and mining` — hashing is highly parallel.
-    - `Physics simulation` in games — cloth, fluid, particle systems.
-    - Programmed with `CUDA` (NVIDIA) or `OpenCL` (open standard).
-
-    Why it is good at this
-    ```
-       CPU : a few powerful cores  -> optimised for LOW LATENCY, one task fast
-       GPU : thousands of small cores -> optimised for HIGH THROUGHPUT,
-                                         the same operation on many data items
-
-       Adding two arrays of a million elements :
-          CPU loops a million times on a few cores
-          GPU launches a million threads and runs thousands at once
-    ```
-    - The model is `SIMD` — Single Instruction, Multiple Data. Its weakness is branching: cores in a group must all execute the same instruction, so heavy `if` logic wastes most of them.
-
-    Types
-    ```
-       Integrated GPU : inside the CPU package, shares system RAM, low power
-       Dedicated GPU  : a separate card with its own fast VRAM, far more powerful
-    ```
-
-    - The CPU and GPU work `together`: the CPU runs the operating system and decides what to do, then hands the large uniform number-crunching to the GPU.
-
-### Bit-Width & Speed Comparisons (3)
+### Bit-Width & Speed Comparisons (4)
 
 1. **Discuss the factors that affect the Speed of a CPU.** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 541 (ET: MIST)]*
 
@@ -1761,6 +1650,142 @@ Answer: The `data bus width` is how many bits the processor transfers at once. T
     ```
 
     - The point to state clearly: the `data bus` decides how much information moves per transfer, and therefore the speed; the `address bus` decides how much memory the processor can reach, and therefore the capacity. The two are independent — the 8085 has an 8-bit data bus but a 16-bit address bus.
+
+4. **What is a 32-bit microprocessor? Explain its key characteristics.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+
+   Answer: A 32-bit microprocessor processes 32 bits of data at a time. Its ALU and registers are 32 bits wide. Intel 80386 (1985) was the first 32-bit x86 chip.
+   - Key characteristics:
+     - 32-bit data bus and 32-bit address bus
+     - Can address 2^32 = 4 GB of physical memory
+     - 32-bit protected mode, multitasking support
+     - Virtual memory through paging (32-bit virtual address to 32-bit physical address)
+     - Later chips (80486) added on-chip cache, instruction pipelining and a built-in math coprocessor
+     - Backward compatible with older 16-bit code (8086)
+   - Examples: Intel 80386, 80486; Pentium kept the 32-bit address bus but widened the data bus to 64 bits.
+
+### GPU (3)
+
+1. **b) Compare and contrast between CPU and GPU.** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1342 (ET: N/A)]*
+
+Answer: A `CPU` is a general-purpose processor built to run a few complex tasks quickly, one after another. A `GPU` is built to run thousands of simple, identical tasks at the same time.
+
+   CPU (Central Processing Unit)
+   - A `few powerful cores` — typically 4 to 16 — each with a large instruction set, deep pipelines, branch prediction and out-of-order execution.
+   - Large caches (L1, L2, L3) and a very high clock speed.
+   - Optimised for `low latency`: finish one task as fast as possible.
+   - Good at branching, decision-making and irregular code — anything with lots of `if` statements.
+
+   GPU (Graphics Processing Unit)
+   - `Thousands of simple cores` — an RTX-class chip has over 10,000. Each is weak on its own.
+   - Small caches, lower clock speed, but very wide memory bandwidth.
+   - Optimised for `high throughput`: run the same instruction on thousands of data items at once. This is the `SIMD` model.
+   - Poor at branching, because the cores in a group must all execute the same instruction.
+
+   ```
+      CPU                            GPU
+      +------+------+                +--+--+--+--+--+--+--+--+
+      | Core | Core |                |c |c |c |c |c |c |c |c |
+      +------+------+                +--+--+--+--+--+--+--+--+
+      | Core | Core |                |c |c |c |c |c |c |c |c |
+      +------+------+                +--+--+--+--+--+--+--+--+
+      +-------------+                |c |c |c |c |c |c |c |c |
+      |  large cache|                +--+--+--+--+--+--+--+--+
+      +-------------+                    (many small cores)
+
+      few strong cores               many weak cores
+   ```
+
+   Comparison
+
+   | Point | CPU | GPU |
+   |---|---|---|
+   | Number of cores | Few (4 to 64) | Thousands |
+   | Core strength | Very powerful | Simple and weak |
+   | Optimised for | Low latency | High throughput |
+   | Execution model | Sequential, task parallel | Massively parallel, SIMD |
+   | Cache | Large | Small per core |
+   | Memory bandwidth | Moderate (~50-100 GB/s) | Very high (~500-1000 GB/s) |
+   | Branching | Handles it well | Handles it badly |
+   | Clock speed | Higher (3-5 GHz) | Lower (1-2 GHz) |
+   | Power per chip | 65-150 W | 200-450 W |
+   | Best for | OS, applications, databases, logic | Graphics, matrix maths, AI training, video encoding |
+
+   Why the GPU wins on parallel work
+   ```
+      Adding two arrays of one million elements :
+
+      CPU : loop one million times on a few cores       -> slow
+      GPU : launch one million threads, run thousands
+            of them simultaneously                       -> far faster
+   ```
+   - This is exactly the shape of matrix multiplication, which is why the GPU became the standard hardware for `deep learning`. Training a neural network is billions of independent multiply-and-add operations.
+
+   - They are used `together`, not as alternatives: the CPU runs the operating system and the program logic and decides what to do, then hands the heavy uniform number-crunching to the GPU. The CPU is the manager, the GPU is the workforce.
+
+2. **GPU stands for __________?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
+
+Answer: `GPU` stands for `Graphics Processing Unit`.
+
+   - It is a specialised processor built to perform many simple calculations at the same time. It was originally designed to render images, video and 3D graphics for the display.
+   - A GPU has `thousands of small cores`, against a CPU's handful of powerful ones, so it excels at doing the same operation on thousands of data items simultaneously — the `SIMD` model.
+   ```
+      CPU : few strong cores  -> low latency, good at logic and branching
+      GPU : many weak cores   -> high throughput, good at uniform parallel maths
+   ```
+
+   Types
+   ```
+      Integrated GPU : built into the CPU chip, shares system RAM,
+                       low power, adequate for office work
+      Dedicated GPU  : a separate card with its own high-speed VRAM,
+                       used for gaming, design and AI
+   ```
+
+   Modern uses beyond graphics
+   - `Deep learning` — training a neural network is billions of independent multiply-and-add operations, exactly the shape a GPU is built for. This is why NVIDIA GPUs dominate AI.
+   - `Scientific computing` — weather models, molecular dynamics, finite element analysis. Known as `GPGPU`, general-purpose computing on a GPU.
+   - `Video encoding and decoding`, image processing, and cryptocurrency mining.
+
+   - Manufacturers: `NVIDIA` (GeForce, RTX, Tesla), `AMD` (Radeon), `Intel` (Arc, and the integrated UHD graphics).
+
+3. **What is the function of GPU?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 676 (ET: N/A)]*
+
+Answer: A `GPU (Graphics Processing Unit)` is a specialised processor with thousands of small cores, built to perform many simple calculations at the same time.
+
+    Original function — graphics rendering
+    - `Geometry processing` — transforming 3D vertex coordinates, applying rotation, scaling and perspective projection.
+    - `Rasterization` — converting the resulting triangles into pixels on the screen.
+    - `Shading and texturing` — computing the colour of every pixel, applying textures, lighting, shadows and reflections. This is the heaviest work, and it is identical for millions of pixels, which is exactly what a GPU is built for.
+    - `Frame buffer output` — assembling the finished image and sending it to the display, 60 or more times a second.
+    - `Video decoding and encoding` — dedicated hardware blocks for H.264, H.265 and AV1, so video playback costs almost no CPU time.
+
+    Modern function — general-purpose parallel computing (GPGPU)
+    - `Deep learning` — training and running a neural network is billions of independent multiply-and-add operations on matrices, which maps perfectly onto a GPU. This is why GPUs became the standard hardware for AI.
+    - `Scientific computing` — weather simulation, computational fluid dynamics, molecular dynamics, finite element analysis, genome sequencing.
+    - `Image and signal processing` — filtering, convolution, medical image reconstruction.
+    - `Cryptography and mining` — hashing is highly parallel.
+    - `Physics simulation` in games — cloth, fluid, particle systems.
+    - Programmed with `CUDA` (NVIDIA) or `OpenCL` (open standard).
+
+    Why it is good at this
+    ```
+       CPU : a few powerful cores  -> optimised for LOW LATENCY, one task fast
+       GPU : thousands of small cores -> optimised for HIGH THROUGHPUT,
+                                         the same operation on many data items
+
+       Adding two arrays of a million elements :
+          CPU loops a million times on a few cores
+          GPU launches a million threads and runs thousands at once
+    ```
+    - The model is `SIMD` — Single Instruction, Multiple Data. Its weakness is branching: cores in a group must all execute the same instruction, so heavy `if` logic wastes most of them.
+
+    Types
+    ```
+       Integrated GPU : inside the CPU package, shares system RAM, low power
+       Dedicated GPU  : a separate card with its own fast VRAM, far more powerful
+    ```
+
+    - The CPU and GPU work `together`: the CPU runs the operating system and decides what to do, then hands the large uniform number-crunching to the GPU.
 
 ### 8086/8088 Architecture (2)
 

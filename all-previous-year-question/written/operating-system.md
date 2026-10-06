@@ -1,7 +1,7 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 208 questions
+**Table of Contents** — 15 subtopics · 209 questions
 
-- [Linux / Unix Commands & Administration (47)](#linux--unix-commands--administration-47)
+- [Linux / Unix Commands & Administration (48)](#linux--unix-commands--administration-48)
 - [CPU Scheduling Algorithms (26)](#cpu-scheduling-algorithms-26)
 - [OS Concepts & System Software (24)](#os-concepts--system-software-24)
 - [Deadlock & Resource Allocation (23)](#deadlock--resource-allocation-23)
@@ -24,7 +24,7 @@
 
 ---
 
-## Linux / Unix Commands & Administration (47)
+## Linux / Unix Commands & Administration (48)
 
 1. **Write Linux command:** *[Islami Bank PLC Senior Officer (Network/System) 14.03.2025 compact it 1331 (ET: BUET)]*
    (a) Give a file Read Write and Execute permission.
@@ -157,7 +157,14 @@
    vii) nslookup
    viii) mkdir
 
+48. **Write shell commands to perform the following tasks:** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+    (a) Search for a specific word or pattern in a text file.
+    (b) Change the ownership of a file or directory.
+    (c) Terminate a running process.
+    (d) Display the first 10 lines of a text file.
+
 ## CPU Scheduling Algorithms (26)
+
 1. A CPU scheduling algorithm must choose a process from the ready queue to execute. *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
 
 2. **Five jobs A, B, C, D, and E arrive at a compute center at approximately the same time. Their estimated running times are 10, 6, 2, 4, and 8 minutes, respectively. Their (externally defined) priorities are 3, 5, 2, 1, and 4, respectively, with 5 being the highest priority. For each of the following scheduling algorithms, determine the mean process turnaround time. (Ignore process switching overhead.) (a) Round-robin (quantum = 2 minutes), (b) Priority scheduling, (c) First-come, first-served (run in order 10, 6, 2, 4, 8), (d) Shortest job first.** *[Combined Bank Senior Officer (IT) 17.10.2025 compact it 1421 (ET: E-Zone)]*
@@ -356,6 +363,7 @@ The content of the matrix. Need is defined to be Max – Allocation.
 23. **(b) What are the conditions for a deadlock situation?** *[BPSC Assistant Programmer (CSE) 2019 compact it 1130 (ET: N/A)]*
 
 ## Memory Management & Paging (18)
+
 1. **A system uses 16 bit logical address and a page size of 1 KB.**
    **(i) How many pages are in logical address space?**
    **(ii) How many bits are used for the page number and offset?** *[Dhaka WASA Assistant Maintenance Engineer (Network) 04.07.2025 compact it 1437 (ET: BUET)]*
@@ -625,9 +633,11 @@ Using the First-Come, First-Served (FCFS) CPU scheduling algorithm calculate the
 4. **(ক) Critical Section Problem কী? ইহা কীভাবে সমাধান করা যায়?** *[Software Assistant Programmer 13.10.2022 compact it 710 (ET: N/A)]*
 
 ## Deadlock & Concurrency Control (2)
+
 1. **Describe three basic techniques that exist to control deadlocks in databases. (05)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 312-313]]*
 
 2. **What are the four necessary conditions for a deadlock to occur?** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 439]]*
 
 ## Linux, Shell & System Commands (0)
+
 **Answer the following Linux Command.** *[BR-Powergen Post: Assistant Engineer Date: 29 March, 2024 Exam Taker: BUET Marks: GK:60; Written: 5\*8=40 [bitbox it book 386]]*

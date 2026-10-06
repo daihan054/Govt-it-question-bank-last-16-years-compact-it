@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 11 subtopics · 137 questions
+**Table of Contents** — 11 subtopics · 139 questions
 
-- [Microprocessor Architecture & Functions (36)](#microprocessor-architecture--functions-36)
+- [Microprocessor Architecture & Functions (38)](#microprocessor-architecture--functions-38)
+  - [Microprocessor vs Microcontroller (6)](#microprocessor-vs-microcontroller-6)
   - [Microprocessor Definition & Functions (4)](#microprocessor-definition--functions-4)
-  - [Microprocessor vs Microcontroller (5)](#microprocessor-vs-microcontroller-5)
   - [CPU, ALU & Control Unit (5)](#cpu-alu--control-unit-5)
   - [Registers & Flag Register (6)](#registers--flag-register-6)
   - [Bus Architecture (System/Data/USB) (4)](#bus-architecture-systemdatausb-4)
+  - [Bit-Width & Speed Comparisons (4)](#bit-width--speed-comparisons-4)
   - [GPU (3)](#gpu-3)
-  - [Bit-Width & Speed Comparisons (3)](#bit-width--speed-comparisons-3)
   - [8086/8088 Architecture (2)](#80868088-architecture-2)
   - [I/O & Peripheral Interfacing (DMA, PPI, SPI) (3)](#io--peripheral-interfacing-dma-ppi-spi-3)
   - [Cache Memory (1)](#cache-memory-1)
@@ -27,19 +27,9 @@
 
 ---
 
-## Microprocessor Architecture & Functions (36)
+## Microprocessor Architecture & Functions (38)
 
-### Microprocessor Definition & Functions (4)
-
-1. **ছোট প্রসেসরের (Microprocessor) কাজ এক নজরে এবং কী কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
-
-2. **What is Microprocessor?** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
-
-3. **Microprocessor কি? এর আবিষ্কারে তথ্য ও যোগাযোগ প্রযুক্তিতে কি ধরনের অগ্রগতি সাধিত হয়েছে ব্যাখ্যা করুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 827 (ET: N/A)]*
-
-4. **What is Microprocessor? Explain basic component of Microprocessor.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 868-869 (ET: N/A)]*
-
-### Microprocessor vs Microcontroller (5)
+### Microprocessor vs Microcontroller (6)
 
 1. **What exactly is a microcontroller? What distinguishes a microprocessor from a microcontroller? Mention the differences between RISC and CISC microprocessors.** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 323 (ET: BIBM)]*
 
@@ -50,6 +40,18 @@
 4. **Microcontroller এবং Microprocessor এর মধ্যে Hardware Related পার্থক্য গুলো লিখুন।** *[NWPGCL Assistant Manager(ICT) 2020 compact it 1041 (ET: DPI)]*
 
 5. **Difference between microprocessor and micro-controller.** *[Multiple Ministry Assistant Programmer 2017 compact it 1233 (ET: N/A)]*
+
+6. **Differentiate between a microprocessor and a microcontroller.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+
+### Microprocessor Definition & Functions (4)
+
+1. **ছোট প্রসেসরের (Microprocessor) কাজ এক নজরে এবং কী কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
+
+2. **What is Microprocessor?** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
+
+3. **Microprocessor কি? এর আবিষ্কারে তথ্য ও যোগাযোগ প্রযুক্তিতে কি ধরনের অগ্রগতি সাধিত হয়েছে ব্যাখ্যা করুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 827 (ET: N/A)]*
+
+4. **What is Microprocessor? Explain basic component of Microprocessor.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 868-869 (ET: N/A)]*
 
 ### CPU, ALU & Control Unit (5)
 
@@ -95,6 +97,16 @@
 
 4. **Write down the necessary components of a USB bus with block diagram.** *[ICT Ministry Assistant Programmer 2017 compact it 1237 (ET: N/A)]*
 
+### Bit-Width & Speed Comparisons (4)
+
+1. **Discuss the factors that affect the Speed of a CPU.** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 541 (ET: MIST)]*
+
+2. **Difference between 32 bit Microprocessor and 64 bit Microprocessor with example. What is the meaning of 2.40GHz Microprocessor? Differentiate among Core Intel i3, i5 and i7 processor. Why do you prefer SSD instead of HD?** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 508 (ET: MIST)]*
+
+3. **8-bit microprocessor and 16-bit microprocessor write the data and address widths?** *[PGCB Assistant Engineer (CSE) 30.09.2021 compact it 864 (ET: BUET)]*
+
+4. **What is a 32-bit microprocessor? Explain its key characteristics.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+
 ### GPU (3)
 
 1. **b) Compare and contrast between CPU and GPU.** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1342 (ET: N/A)]*
@@ -102,14 +114,6 @@
 2. **GPU stands for __________?** *[BARI Assistant Maintenance Engineer 10.05.2024 compact it 1461 (ET: N/A)]*
 
 3. **What is the function of GPU?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 676 (ET: N/A)]*
-
-### Bit-Width & Speed Comparisons (3)
-
-1. **Discuss the factors that affect the Speed of a CPU.** *[Rupali Bank Ltd. Assistant Network Engineer 04.11.2023 compact it 541 (ET: MIST)]*
-
-2. **Difference between 32 bit Microprocessor and 64 bit Microprocessor with example. What is the meaning of 2.40GHz Microprocessor? Differentiate among Core Intel i3, i5 and i7 processor. Why do you prefer SSD instead of HD?** *[Combined Bank Senior Officer (IT) 13.10.2023 compact it 508 (ET: MIST)]*
-
-3. **8-bit microprocessor and 16-bit microprocessor write the data and address widths?** *[PGCB Assistant Engineer (CSE) 30.09.2021 compact it 864 (ET: BUET)]*
 
 ### 8086/8088 Architecture (2)
 

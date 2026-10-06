@@ -1,7 +1,7 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 128 questions
+**Table of Contents** — 10 subtopics · 129 questions
 
-- [OOP Concepts (Inheritance & Polymorphism) (54)](#oop-concepts-inheritance--polymorphism-54)
+- [OOP Concepts (Inheritance & Polymorphism) (55)](#oop-concepts-inheritance--polymorphism-55)
 - [Java Programming & Methods (18)](#java-programming--methods-18)
   - [Java/C# Coding Exercises (11)](#javac-coding-exercises-11)
   - [Java Platform Concepts (JVM/JDK/JRE/GC) (7)](#java-platform-concepts-jvmjdkjregc-7)
@@ -22,7 +22,7 @@
 
 ---
 
-## OOP Concepts (Inheritance & Polymorphism) (54)
+## OOP Concepts (Inheritance & Polymorphism) (55)
 
 1. **Explain the concepts of Inheritance and Polymorphism in Java. Write a Java program to demonstrate method overriding.** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
 
@@ -4914,6 +4914,29 @@ Answer: What polymorphism is
 
     - Memory aid: `overriding changes the body, overloading changes the parameters`.
     - Why overriding matters more: it lets code written today work with classes written tomorrow. A loop over `Animal` objects needs no change when a new subclass is added — the `open-closed principle`.
+
+55. **What is compile-time polymorphism in Object-Oriented Programming (OOP)? Explain how it is achieved and illustrate the concept with a suitable code example.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
+
+    Answer: Compile-time (static) polymorphism means one name, many forms, and the compiler decides which one to call while compiling. It is also called early binding.
+    - How it is achieved:
+      - Method (function) overloading: same method name, different parameter list (number, type or order)
+      - Operator overloading (C++, C#): an operator gets a new meaning for user-defined types
+    - Rule: only a different return type is not enough to overload.
+    ```java
+       class Calc {
+           int add(int a, int b)           { return a + b; }
+           double add(double a, double b)  { return a + b; }
+           int add(int a, int b, int c)    { return a + b + c; }
+
+           public static void main(String[] args) {
+               Calc c = new Calc();
+               System.out.println(c.add(2, 3));       // 5
+               System.out.println(c.add(2.5, 3.5));   // 6.0
+               System.out.println(c.add(1, 2, 3));    // 6
+           }
+       }
+    ```
+    - The compiler picks the version from the argument list, so it is fast. Run-time polymorphism (method overriding) is decided at run time instead.
 
 ## Java Programming & Methods (18)
 
