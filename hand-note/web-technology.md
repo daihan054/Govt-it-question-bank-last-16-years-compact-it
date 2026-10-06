@@ -2558,9 +2558,9 @@ Typical breakpoints (GfG):
 
 ```mermaid
 flowchart LR
-    S[Same HTML/CSS] --> D[Desktop - full layout]
-    S --> T[Tablet - adjusted layout]
-    S --> M[Mobile - stacked, simplified layout]
+    S["Same HTML/CSS"] --> D["Desktop - full layout"]
+    S --> T["Tablet - adjusted layout"]
+    S --> M["Mobile - stacked, simplified layout"]
 ```
 Responsive design's whole point is that this is the *same* underlying page — media queries are just CSS rules deciding which styles apply at which screen width.
 
@@ -2820,9 +2820,9 @@ More comparison (regular website vs PWA):
 
 ```mermaid
 flowchart LR
-    B[Browser] --> SW[Service Worker]
-    SW -->|caches| C[(Cached resources)]
-    SW -->|online| N[Network]
+    B["Browser"] --> SW["Service Worker"]
+    SW -->|caches| C[("Cached resources")]
+    SW -->|online| N["Network"]
     SW -->|offline| C
 ```
 The Service Worker is what makes offline use possible at all — it intercepts every network request and decides whether to serve a cached copy or actually go fetch fresh data.
@@ -3353,10 +3353,10 @@ Resource Server        : holds the actual protected data
 
 ```mermaid
 flowchart LR
-    U[User] -->|logs in via Google| A[Authorization Server]
-    A -->|issues token| C[Client App]
-    C -->|sends token| R[Resource Server]
-    R -->|verifies & returns data| C
+    U["User"] -->|logs in via Google| A["Authorization Server"]
+    A -->|issues token| C["Client App"]
+    C -->|sends token| R["Resource Server"]
+    R -->|"verifies & returns data"| C
 ```
 OAuth's whole point is that the password never leaves the identity provider (Google, Facebook...) — the client app only ever receives a limited, revocable token, never the user's actual credentials.
 

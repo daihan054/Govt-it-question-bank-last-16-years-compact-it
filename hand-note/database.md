@@ -49,11 +49,11 @@ Source: `all-previous-year-answer/written-answers/database.md` and `all-previous
 
 ```mermaid
 flowchart TD
-    A[FROM: pick table] --> B[WHERE: filter rows]
-    B --> C[GROUP BY: make groups]
-    C --> D[HAVING: filter groups]
-    D --> E[SELECT: pick columns]
-    E --> F[ORDER BY: sort]
+    A["FROM: pick table"] --> B["WHERE: filter rows"]
+    B --> C["GROUP BY: make groups"]
+    C --> D["HAVING: filter groups"]
+    D --> E["SELECT: pick columns"]
+    E --> F["ORDER BY: sort"]
 ```
 This is the **logical order** a SELECT query is worked out in — not the order it is typed in.
 
@@ -326,10 +326,10 @@ SET salary = CASE WHEN dept='IT' THEN salary*1.10
 ### SQL query processing steps
 ```mermaid
 flowchart LR
-    Q[SQL query] --> P[Parsing & translation]
-    P --> O[Optimization]
-    O --> E[Evaluation / Execution]
-    E --> R[Result]
+    Q["SQL query"] --> P["Parsing & translation"]
+    P --> O["Optimization"]
+    O --> E["Evaluation / Execution"]
+    E --> R["Result"]
 ```
 - Steps: **parsing & translation → optimization → evaluation (execution plan run)**. Things like "compilation to machine code" or "normalization" are **not** steps of query processing.
 
@@ -505,10 +505,10 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A[Users / Applications] --> B[DBMS]
-    B --> C[External Level: user views]
-    B --> D[Conceptual Level: logical schema]
-    B --> E[Internal Level: physical storage]
+    A["Users / Applications"] --> B["DBMS"]
+    B --> C["External Level: user views"]
+    B --> D["Conceptual Level: logical schema"]
+    B --> E["Internal Level: physical storage"]
 ```
 The DBMS sits between people and the physical data, offering three separated "views" of it.
 
@@ -617,14 +617,14 @@ The DBMS sits between people and the physical data, offering three separated "vi
 ### DBMS architecture: 1-tier, 2-tier, 3-tier
 ```mermaid
 flowchart LR
-    subgraph T1[1-tier]
-      U1[User + App + DB on one PC]
+    subgraph T1["1-tier"]
+      U1["User + App + DB on one PC"]
     end
-    subgraph T2[2-tier]
-      C2[Client: UI + application logic] -->|ODBC/JDBC| S2[(DB server)]
+    subgraph T2["2-tier"]
+      C2["Client: UI + application logic"] -->|ODBC/JDBC| S2[("DB server")]
     end
-    subgraph T3[3-tier]
-      C3[Client: UI] --> A3[Application server: business logic] --> S3[(DB server)]
+    subgraph T3["3-tier"]
+      C3["Client: UI"] --> A3["Application server: business logic"] --> S3[("DB server")]
     end
 ```
 | | 1-tier | 2-tier (client/server) | 3-tier |
@@ -849,10 +849,10 @@ REFRESH MATERIALIZED VIEW dept_total;   -- PostgreSQL syntax
 
 ```mermaid
 flowchart TD
-    A[Super Key: any unique combo] --> B[Candidate Key: minimal super key]
-    B --> C[Primary Key: the chosen candidate key]
-    B --> D[Alternate Key: unused candidate keys]
-    E[Foreign Key: points to another table's primary key]
+    A["Super Key: any unique combo"] --> B["Candidate Key: minimal super key"]
+    B --> C["Primary Key: the chosen candidate key"]
+    B --> D["Alternate Key: unused candidate keys"]
+    E["Foreign Key: points to another table's primary key"]
 ```
 Every primary key is a candidate key, and every candidate key is a super key — but not the other way round.
 
@@ -1123,10 +1123,10 @@ Department(10 'IT'), Employee(1, 'Rafi', dept_id 10).
 
 ```mermaid
 flowchart LR
-    A[(Student)] -- Enrolls --> B{{Relationship}}
-    B --> C[(Course)]
-    A --> D((StudentID))
-    A --> E((Name))
+    A[("Student")] -- Enrolls --> B{{"Relationship"}}
+    B --> C[("Course")]
+    A --> D(("StudentID"))
+    A --> E(("Name"))
 ```
 An entity (Student) links to another entity (Course) through a relationship (Enrolls), and each entity carries its own attributes.
 
@@ -1472,11 +1472,11 @@ LIMIT 1;           -- employee who borrowed the maximum equipment
 
 ```mermaid
 flowchart LR
-    A[SQL Commands] --> B[DDL: structure]
-    A --> C[DML: data]
-    A --> D[DCL: permissions]
-    A --> E[TCL: transactions]
-    A --> F[DQL: SELECT]
+    A["SQL Commands"] --> B["DDL: structure"]
+    A --> C["DML: data"]
+    A --> D["DCL: permissions"]
+    A --> E["TCL: transactions"]
+    A --> F["DQL: SELECT"]
 ```
 - GfG also lists `COMMENT` as DDL, `MERGE` as DML, and `BEGIN TRANSACTION` as TCL.
 - Many textbooks put `SELECT` under **DML** (no separate DQL). If an MCQ has no DQL option, choose DML for SELECT.

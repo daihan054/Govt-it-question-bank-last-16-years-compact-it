@@ -291,10 +291,10 @@ Memory can be classified by:
 
 ```mermaid
 flowchart TD
-    A[CPU Registers] --> B[Cache L1/L2/L3]
-    B --> C[Main Memory - RAM]
-    C --> D[Secondary Storage - SSD/HDD]
-    D --> E[Tape / Optical Backup]
+    A["CPU Registers"] --> B["Cache L1/L2/L3"]
+    B --> C["Main Memory - RAM"]
+    C --> D["Secondary Storage - SSD/HDD"]
+    D --> E["Tape / Optical Backup"]
 ```
 As the diagram shows, data drifts down this ladder when it is not needed soon, and is pulled back up whenever the CPU asks for it again.
 
@@ -922,12 +922,12 @@ A shorter laser wavelength focuses to a smaller spot, so more pits fit in the sa
 
 ```mermaid
 flowchart TD
-    A[Secondary Storage] --> B[HDD - magnetic platters]
-    A --> C[SSD - NAND flash]
-    A --> D[Optical - CD/DVD/Blu-ray]
-    B --> E[Cheap, large, slower]
-    C --> F[Fast, durable, costlier]
-    D --> G[Removable, low capacity]
+    A["Secondary Storage"] --> B["HDD - magnetic platters"]
+    A --> C["SSD - NAND flash"]
+    A --> D["Optical - CD/DVD/Blu-ray"]
+    B --> E["Cheap, large, slower"]
+    C --> F["Fast, durable, costlier"]
+    D --> G["Removable, low capacity"]
 ```
 Each branch trades speed and durability against cost and capacity differently.
 

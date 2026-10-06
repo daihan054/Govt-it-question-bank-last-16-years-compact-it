@@ -56,12 +56,12 @@ Source: `all-previous-year-answer/written-answers/computer-network-security.md` 
 
 ```mermaid
 flowchart TD
-    A[Malware] --> B[Virus]
-    A --> C[Worm]
-    A --> D[Trojan]
-    A --> E[Ransomware]
-    A --> F[Spyware / Adware]
-    A --> G[Rootkit / Botnet]
+    A["Malware"] --> B["Virus"]
+    A --> C["Worm"]
+    A --> D["Trojan"]
+    A --> E["Ransomware"]
+    A --> F["Spyware / Adware"]
+    A --> G["Rootkit / Botnet"]
 ```
 The tree shows the main malware families; each has a different way to spread or hide.
 
@@ -295,14 +295,14 @@ A common 4-phase textbook model (not from GfG): **Dormant → Propagation → Tr
 
 ```mermaid
 flowchart TD
-    A[Network attacks] --> B[Passive]
-    A --> C[Active]
-    B --> D[Sniffing / Eavesdropping]
-    B --> D2[Traffic analysis]
-    C --> E[MITM, ARP, DNS spoofing]
-    C --> F[DoS / DDoS]
-    C --> G[DHCP starvation / MAC flooding]
-    C --> H[Session hijacking, Replay]
+    A["Network attacks"] --> B["Passive"]
+    A --> C["Active"]
+    B --> D["Sniffing / Eavesdropping"]
+    B --> D2["Traffic analysis"]
+    C --> E["MITM, ARP, DNS spoofing"]
+    C --> F["DoS / DDoS"]
+    C --> G["DHCP starvation / MAC flooding"]
+    C --> H["Session hijacking, Replay"]
 ```
 The tree shows that sniffing only watches, while all other attacks change or block traffic.
 
@@ -390,11 +390,11 @@ Poisoned:   Attacker says "10.0.0.1 is at AA:AA" (his own MAC)
 
 ```mermaid
 flowchart LR
-    AT[Attacker] --> CC[C&C server]
-    CC --> B1[Bot 1]
-    CC --> B2[Bot 2]
-    CC --> B3[Bot 3 ... N]
-    B1 --> V[Victim server]
+    AT["Attacker"] --> CC["C&C server"]
+    CC --> B1["Bot 1"]
+    CC --> B2["Bot 2"]
+    CC --> B3["Bot 3 ... N"]
+    B1 --> V["Victim server"]
     B2 --> V
     B3 --> V
 ```
@@ -596,9 +596,9 @@ Set-Cookie: SESSIONID=8f3a...e1; Secure; HttpOnly; SameSite=Strict
 
 ```mermaid
 flowchart LR
-    A[Internet] --> B[Firewall]
-    B -->|Allowed| C[Internal LAN]
-    B -->|Blocked| D[Log / Alert]
+    A["Internet"] --> B["Firewall"]
+    B -->|Allowed| C["Internal LAN"]
+    B -->|Blocked| D["Log / Alert"]
 ```
 The firewall sits between the internet and the LAN and checks every packet.
 
@@ -627,12 +627,12 @@ The firewall sits between the internet and the LAN and checks every packet.
 
 ```mermaid
 flowchart LR
-    I((Internet)) --> R[Router]
-    R --> FW[Firewall]
-    FW --> SW[Switch]
-    SW --> P1[PC 1]
-    SW --> P2[PC 2]
-    SW --> S[File / DB server]
+    I(("Internet")) --> R["Router"]
+    R --> FW["Firewall"]
+    FW --> SW["Switch"]
+    SW --> P1["PC 1"]
+    SW --> P2["PC 2"]
+    SW --> S["File / DB server"]
 ```
 
 ### Advantages and disadvantages (GfG)
@@ -738,11 +738,11 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    I((Internet)) --> PR[Perimeter router]
-    PR --> EF[External firewall]
-    EF --> DMZ[DMZ: Web, Mail, DNS servers]
-    DMZ --> IF[Internal firewall]
-    IF --> LAN[Internal LAN: clients, core banking, DB]
+    I(("Internet")) --> PR["Perimeter router"]
+    PR --> EF["External firewall"]
+    EF --> DMZ["DMZ: Web, Mail, DNS servers"]
+    DMZ --> IF["Internal firewall"]
+    IF --> LAN["Internal LAN: clients, core banking, DB"]
 ```
 - **Bank scenario diagram (Bangladesh Bank):** Internet → router → external firewall → DMZ (Mail server, DNS server, Web server) → internal firewall → internal switch → client PCs and core servers. Rules: Internet may reach only ports 25/53/80/443 in the DMZ; DMZ may not start connections into the LAN; clients reach DMZ servers through the internal firewall.
 - **DMZ in a data center:** same idea — public-facing load balancers, web and reverse-proxy servers in the DMZ; app and database tiers behind the internal firewall.
@@ -883,11 +883,11 @@ interface g0/0
 
 ```mermaid
 flowchart LR
-    A[Web attacks] --> B[SQL Injection: attacks database]
-    A --> C[XSS: attacks browser of other users]
-    A --> D[CSRF: attacks logged-in session]
-    A --> E[Directory traversal: reads server files]
-    A --> F[DoS / Defacement / Brute force: attacks server]
+    A["Web attacks"] --> B["SQL Injection: attacks database"]
+    A --> C["XSS: attacks browser of other users"]
+    A --> D["CSRF: attacks logged-in session"]
+    A --> E["Directory traversal: reads server files"]
+    A --> F["DoS / Defacement / Brute force: attacks server"]
 ```
 The diagram shows which part each attack targets.
 

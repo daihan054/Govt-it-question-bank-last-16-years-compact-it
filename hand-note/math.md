@@ -3422,7 +3422,7 @@ A 10 m ladder making 60° with the ground reaches `10 sin 60 = 5√3 ≈ 8.66 m`
 flowchart LR
     Q["Height / distance question"] --> D["Draw the right triangle"]
     D --> M["Mark the angle, the height and the base"]
-    M --> T["Use tan if base and height; sin/cos if hypotenuse"]
+    M --> T["Use tan if base and height#59; sin/cos if hypotenuse"]
     T --> A["Substitute the standard value"]
 ```
 Drawing the triangle and labelling which side is which decides the ratio for you.

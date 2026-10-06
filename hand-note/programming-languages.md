@@ -1161,9 +1161,9 @@ C#         : compiled to CIL, then JIT-compiled to native code by the CLR
 
 ```mermaid
 flowchart LR
-    C[Compiled: C, C++] --> E[Native executable - fast, platform-specific]
-    I[Interpreted: classic BASIC, shells] --> L[Run line by line - flexible, slower]
-    H["Hybrid: Java, Python, C#"] --> B[Compile to bytecode, then interpret/JIT]
+    C["Compiled: C, C++"] --> E["Native executable - fast, platform-specific"]
+    I["Interpreted: classic BASIC, shells"] --> L["Run line by line - flexible, slower"]
+    H["Hybrid: Java, Python, C#"] --> B["Compile to bytecode, then interpret/JIT"]
 ```
 Most languages a student meets today — Java, Python, C# — actually live in that hybrid middle category, even though they're often casually labelled "compiled" or "interpreted" for simplicity.
 
@@ -2115,8 +2115,8 @@ package.json / requirements.txt  : a file listing exactly which packages
 
 ```mermaid
 flowchart LR
-    D["Dependency list (requirements.txt / package.json)"] --> M[Package manager]
-    M --> R[Downloads exact packages/versions from the registry]
+    D["Dependency list (requirements.txt / package.json)"] --> M["Package manager"]
+    M --> R["Downloads exact packages/versions from the registry"]
 ```
 Every one of these tools solves the same problem for its own language: turning a short list of "what this project needs" into the actual, correctly-versioned files sitting on disk.
 

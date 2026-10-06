@@ -1860,7 +1860,7 @@ flowchart LR
     I["Input: dx, dy"] --> T["translate(dx, dy)"]
     S["Current state: x, y"] --> T
     T --> N["x = x + dx, y = y + dy"]
-    N --> O["New state stored in object; radius unchanged"]
+    N --> O["New state stored in object#59; radius unchanged"]
 ```
 - Worked numbers: circle at (2, 3), r = 1. `translate(4, -1)` → centre becomes (6, 2). Perimeter = 2 × 3.1416 × 1 = 6.283; area = 3.1416 — translation never changes perimeter or area.
 

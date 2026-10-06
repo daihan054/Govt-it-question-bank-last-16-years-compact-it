@@ -1413,10 +1413,10 @@ A design tool showing a program broken down into a **hierarchy** of modules — 
 
 ```mermaid
 flowchart TD
-    U[User] --> C[Controller]
-    C --> M[Model - data & logic]
+    U["User"] --> C["Controller"]
+    C --> M["Model - data & logic"]
     M --> C
-    C --> V[View - UI]
+    C --> V["View - UI"]
 ```
 The Controller is the only part that talks to both the Model and the View directly, keeping the data logic and the display logic from ever depending on each other.
 

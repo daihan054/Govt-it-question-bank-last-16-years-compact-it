@@ -42,11 +42,11 @@ Source: `all-previous-year-answer/written-answers/c-programming.md` and `all-pre
 
 ```mermaid
 flowchart TD
-    A[Loops in C] --> B[for: entry-controlled]
-    A --> C[while: entry-controlled]
-    A --> D[do-while: exit-controlled]
-    A --> E[switch: multi-way choice]
-    A --> F[break / continue: loop control]
+    A["Loops in C"] --> B["for: entry-controlled"]
+    A --> C["while: entry-controlled"]
+    A --> D["do-while: exit-controlled"]
+    A --> E["switch: multi-way choice"]
+    A --> F["break / continue: loop control"]
 ```
 The diagram splits loops by *when* the condition is checked, plus the two jump statements that change loop flow.
 
@@ -894,9 +894,9 @@ int fun(int x, int y) {
 
 ```mermaid
 flowchart TD
-    A[Data types in C] --> B[Primitive: int, char, float, double, void]
-    A --> C[Derived: array, pointer, function]
-    A --> D[User-defined: struct, union, enum]
+    A["Data types in C"] --> B["Primitive: int, char, float, double, void"]
+    A --> C["Derived: array, pointer, function"]
+    A --> D["User-defined: struct, union, enum"]
 ```
 Every C variable belongs to one of these three families.
 
@@ -1781,7 +1781,7 @@ Output for n = 3 (7 moves): `1 A→C, 2 A→B, 1 C→B, 3 A→C, 1 B→A, 2 B→
 
 ```mermaid
 flowchart LR
-    A[Caller: main] -->|passes arguments| B[Function]
+    A["Caller: main"] -->|passes arguments| B["Function"]
     B -->|does work| B
     B -->|returns a value or void| A
 ```
@@ -4008,7 +4008,7 @@ arr a3 = {10, 20, 30, 40};       // a3 is int[4]
 
 ```mermaid
 flowchart LR
-    A["typedef struct {...} Student;"] --> B["Student s; (no need for 'struct' keyword)"]
+    A["typedef struct {...} Student#59;"] --> B["Student s#59; (no need for 'struct' keyword)"]
 ```
 
 #### A complete program (GfG example)
@@ -4673,7 +4673,7 @@ No question in this topic's own list yet (related MCQs appear in Output Tracing 
 
 ```mermaid
 flowchart LR
-    A["src.c: int ext_var = 22;"] -.->|"declared as extern int ext_var in"| B["main.c: uses ext_var"]
+    A["src.c: int ext_var = 22#59;"] -.->|"declared as extern int ext_var in"| B["main.c: uses ext_var"]
     B --> C["gcc main.c src.c -o main"]
 ```
 `extern` tells the compiler "trust me, this exists elsewhere" — the **linker** then connects the two files.
