@@ -743,7 +743,7 @@
    D) Child class
 
    answer: B — Only from its own class  
-   explanation: Properties are normally declared private, so only the class's own methods can reach them directly; getters and setters expose them safely. <!-- verify -->
+   explanation: Properties are normally declared private, so only the class's own methods can reach them directly; getters and setters expose them safely. 
 
 ## Encapsulation & Access Modifiers (7)
 
