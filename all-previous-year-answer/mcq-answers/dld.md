@@ -61,7 +61,7 @@
    (d) 1537
 
    answer: 1021 — none of the printed options matches  
-   explanation: 1111111101₂ = 512+256+128+64+32+16+8+4+1 = 1021; the four choices (1511, 1510, 1500, 1537) belong to a different number. <!-- verify -->
+   explanation: 1111111101₂ = 512+256+128+64+32+16+8+4+1 = 1021; the four choices (1511, 1510, 1500, 1537) belong to a different number. 
 
 6. **Find out 2's complement value of 11100101.** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*  
    (a) 00011011  
@@ -220,7 +220,7 @@
    d) 111111111011010000110
 
    answer: a — 100101101011010000000  
-   explanation: 1234567 is exactly 100101101011010000111; option (a) is the same string with the final 111 dropped, so it is the intended choice. <!-- verify -->
+   explanation: 1234567 is exactly 100101101011010000111; option (a) is the same string with the final 111 dropped, so it is the intended choice. 
 
 22. **Convert the binary number (1011010)_2 into hexadecimal?** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 172 (ET: N/A)]*  
    a) 5B  
@@ -748,7 +748,7 @@
    d. X = (\bar{A} + B).(A + \bar{B})
 
    answer: c — X = A.B̄ + Ā.B  
-   explanation: Options a, b and d all simplify to the same expression A.B+Ā.B̄ (expanding d gives AB+ĀB̄), so they cannot be the unique correct choice; c (the XOR form) is the only option that stands apart. <!-- verify -->
+   explanation: Options a, b and d all simplify to the same expression A.B+Ā.B̄ (expanding d gives AB+ĀB̄), so they cannot be the unique correct choice; c (the XOR form) is the only option that stands apart. 
 
 4. **According to Boolean algebra the value of: (A + AB) \cdot (B + AB) is-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 249 (ET: N/A)], [Combined Bank Maintenance Engineer 2018 compact it 227 (ET: N/A)]*  
    A) A  
