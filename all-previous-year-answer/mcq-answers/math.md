@@ -83,7 +83,7 @@
    (d) 3^{60}
 
    answer: 3²¹ — ছাপা কোনো অপশনেই এটি নেই  
-   explanation: 3²⁰ + 3²⁰ + 3²⁰ = 3 × 3²⁰ = 3²¹; বিকল্পগুলো ভিন্ন কোনো প্রশ্নের। <!-- verify -->
+   explanation: 3²⁰ + 3²⁰ + 3²⁰ = 3 × 3²⁰ = 3²¹; বিকল্পগুলো ভিন্ন কোনো প্রশ্নের। 
 
 7. **x+y = 7, xy = 10, (x-y)^2 এর মান কত?** *[BREB Assistant Programmer 2023 compact it 33 (ET: N/A)]*  
    **Ans:** 9
@@ -219,7 +219,7 @@
    b) (a - 1) (-2) (a - 3)
 
    answer: a³ - 7a - 6 = (a+1)(a+2)(a-3)  
-   explanation: a = -1 বসালে রাশিটি শূন্য হয়, তাই (a+1) একটি উৎপাদক; ভাগ করে বাকিটা a²-a-6 = (a+2)(a-3) পাওয়া যায় (ছাপা রাশি ও বিকল্প দুটোই বিকৃত)। <!-- verify -->
+   explanation: a = -1 বসালে রাশিটি শূন্য হয়, তাই (a+1) একটি উৎপাদক; ভাগ করে বাকিটা a²-a-6 = (a+2)(a-3) পাওয়া যায় (ছাপা রাশি ও বিকল্প দুটোই বিকৃত)। 
 
 23. **A leading library charges c cents for the first week that a book is loaned and f cents for each day over one week. What is the cost for taking out a book for days, where d is greater than 7?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 119 (ET: N/A)]*  
    a) C+f(d-7)  
@@ -327,7 +327,7 @@
    d. (2x² + 3x + 1) (2x² - 2x + 1)
 
    answer: 4x⁴ + 1 = (2x² + 2x + 1)(2x² - 2x + 1)  
-   explanation: Writing it as (2x²+1)² - (2x)² and using the difference of squares gives these two factors; none of the printed options states this correctly. <!-- verify -->
+   explanation: Writing it as (2x²+1)² - (2x)² and using the difference of squares gives these two factors; none of the printed options states this correctly. 
 
 35. **If \log 2 = a and \log 5 = b, then \log 50 =?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 135 (ET: N/A)]*  
    a) a + b  
@@ -1082,7 +1082,7 @@
    ঘ. 64
 
    answer: ক — 216  
-   explanation: প্রশ্নটি ছাপায় অসম্পূর্ণ; ছাপা বিকল্পগুলোর মধ্যে ৬³ = ২১৬-ই উদ্দিষ্ট। <!-- verify -->
+   explanation: প্রশ্নটি ছাপায় অসম্পূর্ণ; ছাপা বিকল্পগুলোর মধ্যে ৬³ = ২১৬-ই উদ্দিষ্ট। 
 
 15. **Which one is the smallest?** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*  
    ক. 0.02  
@@ -1377,7 +1377,7 @@
    iii. কোন একটি গ্রামের জনসংখ্যার ৯০% পুরুষ ৫০% যদি ৩০% পুরুষ বিবাহিত তাহলে ঐ গ্রামের মোট জনসংখ্যার কত ভাগ মহিলা অবিবাহিত।
 
    answer: i. ab + bc + ca = 0  ii. ৮ বর্গ সেন্টিমিটার  iii. প্রশ্নটি ছাপায় অসম্পূর্ণ  
-   explanation: x^a = y^b = z^c = k ধরলে xyz = k^(1/a+1/b+1/c) = 1 দেয় 1/a+1/b+1/c = 0, অর্থাৎ ab+bc+ca = 0; আর ২ সেমি ব্যাসার্ধের বৃত্তে অন্তর্লিখিত বর্গের কর্ণ ৪ সেমি, তাই বাহু 2√2 ও ক্ষেত্রফল ৮ বর্গ সেমি। <!-- verify -->
+   explanation: x^a = y^b = z^c = k ধরলে xyz = k^(1/a+1/b+1/c) = 1 দেয় 1/a+1/b+1/c = 0, অর্থাৎ ab+bc+ca = 0; আর ২ সেমি ব্যাসার্ধের বৃত্তে অন্তর্লিখিত বর্গের কর্ণ ৪ সেমি, তাই বাহু 2√2 ও ক্ষেত্রফল ৮ বর্গ সেমি। 
 
 4. **A man borrowed some money for 120 days. He asked the banker for the money and the banker charged Tk. 360 interest @ 6% per annum. What is the amount he borrowed?[ একজন ব্যক্তি ১২০ দিনের জন্য কিছু টাকা ধার নিলেন। ব্যাংক 6% বার্ষিক হারে 360 টাকা সুদ চার্জ করল। তিনি কত টাকা ধার নিয়েছিলেন? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 496]]*  
    (a) Tk.  
