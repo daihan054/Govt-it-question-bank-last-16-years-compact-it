@@ -317,7 +317,7 @@
    D) UDP
 
    answer: C — TCP  
-   explanation: The TCP/IP suite defines how hosts and processes are addressed on a network. <!-- verify -->
+   explanation: The TCP/IP suite defines how hosts and processes are addressed on a network. 
 
 32. **How many layers are there in the software part of networking framework?** *[Combined Bank Senior Officer (IT) 2018 compact it 223 (ET: DU)]*  
    A) Three  
@@ -724,7 +724,7 @@
    x. As per the declaration of the government, Bangladesh will turn into ‘Smart Bangladesh’ by which year?
 
    answer: i. Bangla Academy; ii. USA (New York); iii. 28 September; iv. 2020; v. Matir Moina (The Clay Bird); vi. ICAN; vii. September on Jessore Road; viii. 6; ix. Diamond; x. 2041  
-   explanation: Payra was the first ultra-supercritical coal plant to supply the national grid, ICAN is the International Campaign to Abolish Nuclear Weapons, and Allen Ginsberg wrote his 1971 refugee poem about the Jessore Road exodus. <!-- verify -->
+   explanation: Payra was the first ultra-supercritical coal plant to supply the national grid, ICAN is the International Campaign to Abolish Nuclear Weapons, and Allen Ginsberg wrote his 1971 refugee poem about the Jessore Road exodus. 
 
 ## Application Layer Protocols (58)
 
@@ -1508,7 +1508,7 @@
    D) Host
 
    answer: B — Client  
-   explanation: In the client-server model the server exists to answer requests from its clients over the network. <!-- verify -->
+   explanation: In the client-server model the server exists to answer requests from its clients over the network. 
 
 26. **Which of the following devices can be used to break-up a broadcast domain?** *[Pubali Bank Limited Officer (IT) 2012 compact it 262 (ET: N/A)]*  
    a. Unmanaged switch  
@@ -2070,7 +2070,7 @@
    d) Frequency Modulation
 
    answer: c — Phase Modulation  
-   explanation: Modems carry digital data mainly with phase shift keying and QAM; amplitude and frequency shift keying are also used, so the option set is loose. <!-- verify -->
+   explanation: Modems carry digital data mainly with phase shift keying and QAM; amplitude and frequency shift keying are also used, so the option set is loose. 
 
 16. **What is the current popular technology for Maintaining smooth Wi-Fi performance and throughput for gaming, video streaming, and smart home devices?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 178 (ET: N/A)]*  
    a) Wi-Fi Star Network Systems  
@@ -2454,7 +2454,7 @@
    d) 10000 bps
 
    answer: 1.536 Mbps — none of the four options matches  
-   explanation: 100 pages × 24 lines × 80 characters × 8 bits = 1,536,000 bps; the printed options (25600, 25800, 4000, 10000 bps) belong to a different question. <!-- verify -->
+   explanation: 100 pages × 24 lines × 80 characters × 8 bits = 1,536,000 bps; the printed options (25600, 25800, 4000, 10000 bps) belong to a different question. 
 
 3. **What is the propagation time for a 2.5-kbyte message (an e-mail) if the bandwidth of the network is 1Gbps? Assume that the distance between the sender and the receiver is 12,000 km and that light travels at 2.4 \times 10^8\text{ m/s}.** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 100 (ET: N/A)]*  
    (a) 50ms  
@@ -2924,7 +2924,7 @@
    d. Static Router
 
    answer: a — Call router  
-   explanation: In Cisco ICM the Call Router makes the routing decisions and the Logger writes those records into the SQL Server database. <!-- verify -->
+   explanation: In Cisco ICM the Call Router makes the routing decisions and the Logger writes those records into the SQL Server database. 
 
 13. **Which of the following routing protocols uses As-path as one of the methods to build the routing table?** *[Pubali Bank Limited Officer (IT) 2012 compact it 268 (ET: N/A)]*  
    a. OSPF  
