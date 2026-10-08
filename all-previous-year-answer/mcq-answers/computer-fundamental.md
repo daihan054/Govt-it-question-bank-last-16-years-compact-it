@@ -116,7 +116,7 @@
    d) 16 bits
 
    answer: c — 64 bits  
-   explanation: Modern personal computers use 64-bit processors, so the word length is 64 bits. <!-- verify -->
+   explanation: Modern personal computers use 64-bit processors, so the word length is 64 bits. 
 
 12. **Which one is output device?** *[BREB Assistant Enforcement Coordinator 2021 compact it 140 (ET: N/A)]*  
    ক. Microphone  
@@ -424,7 +424,7 @@
    ঘ. MPSU
 
    answer: ঘ — MPSU  
-   explanation: The power supply unit feeding the motherboard regulates and distributes the voltages the board needs; BIOS is firmware, a UPS is external backup power and the CPU is the processor. <!-- verify -->
+   explanation: The power supply unit feeding the motherboard regulates and distributes the voltages the board needs; BIOS is firmware, a UPS is external backup power and the CPU is the processor. 
 
 46. **c) তিনটি Optical Storage এর নাম লিখুন** *[Titas Gas Distribution Company Limited Post: Sub Assistant Enginner; Date: 24 May, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [compact it 450]]*
 
@@ -1374,7 +1374,7 @@ int main ()\{
    D) A Bangladeshi Game App
 
    answer: C — A Bangladeshi Browser  
-   explanation: Pipilika was actually Bangladesh's own Bangla search engine, built at SUST; none of the four options names it correctly, and the key treats it as the Bangladeshi web product. <!-- verify -->
+   explanation: Pipilika was actually Bangladesh's own Bangla search engine, built at SUST; none of the four options names it correctly, and the key treats it as the Bangladeshi web product. 
 
 15. **Which one is government base procurement website in Bangladesh?** *[BREB Assistant General Manager (IT) 2016 compact it 254 (ET: N/A)]*  
    A) egp.gov.bd  
@@ -1484,7 +1484,7 @@ int main ()\{
    d. A recovery tool
 
    answer: b — A diagnostic tool  
-   explanation: TEST SYNC is used to check and diagnose synchronisation on a line rather than to track or recover data. <!-- verify -->
+   explanation: TEST SYNC is used to check and diagnose synchronisation on a line rather than to track or recover data. 
 
 11. **What is the full form ICM?** *[Pubali Bank Limited Officer (IT) 2012 compact it 269 (ET: N/A)]*  
    a. Cisco Intelligent Contact Management  
