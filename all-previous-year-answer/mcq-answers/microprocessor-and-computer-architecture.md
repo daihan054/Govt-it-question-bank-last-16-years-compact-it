@@ -265,7 +265,7 @@
    D) Hub
 
    answer: B — Data Bus  
-   explanation: The bus is the physical set of lines joining processor, memory and peripherals, and the data bus carries the actual information between them. <!-- verify -->
+   explanation: The bus is the physical set of lines joining processor, memory and peripherals, and the data bus carries the actual information between them. 
 
 6. **A single communication system that transfers and connects the data between major components inside a computer is-** *[Combined Bank Senior Officer (IT) 2018 compact it 223 (ET: DU)]*  
    A) Address Bus  
@@ -388,7 +388,7 @@
    (ঘ) DMA
 
    answer: ঘ — DMA  
-   explanation: Direct Memory Access lets a device move a block straight to or from memory without the CPU handling each word. <!-- verify -->
+   explanation: Direct Memory Access lets a device move a block straight to or from memory without the CPU handling each word. 
 
 6. **Which of the following causes the average memory access time to increase in a memory system with cache memory?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*  
    a) Reduction of access time to cache memory  
