@@ -1122,7 +1122,7 @@
    D) Currency
 
    answer: D — Currency  
-   explanation: Logical, text and number are the basic categories of data, while currency is a formatted number rather than a distinct kind of data type. <!-- verify -->
+   explanation: Logical, text and number are the basic categories of data, while currency is a formatted number rather than a distinct kind of data type. 
 
 9. **Which keyword is used in C language?** *[BREB Assistant General Manager (IT) 2016 compact it 255 (ET: N/A)]*  
    A) ing  
@@ -1367,4 +1367,4 @@
    d. Process
 
    answer: c — Terminal  
-   explanation: The parentheses mark rounded left and right ends on a flat-topped box, which is the stadium shape used for the Terminal (start/stop) symbol; a process is a plain rectangle and a database is a cylinder. <!-- verify -->
+   explanation: The parentheses mark rounded left and right ends on a flat-topped box, which is the stadium shape used for the Terminal (start/stop) symbol; a process is a plain rectangle and a database is a cylinder. 
