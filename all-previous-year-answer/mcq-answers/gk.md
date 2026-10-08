@@ -154,7 +154,7 @@
    **উত্তর: ক**
 
    answer: খ — ৪ টি  
-   explanation: মৌলিক বল চারটি — মহাকর্ষ, তড়িৎচুম্বকীয়, সবল নিউক্লিয় ও দুর্বল নিউক্লিয় বল (ছাপা উত্তরে ক দেওয়া আছে)। <!-- verify -->
+   explanation: মৌলিক বল চারটি — মহাকর্ষ, তড়িৎচুম্বকীয়, সবল নিউক্লিয় ও দুর্বল নিউক্লিয় বল (ছাপা উত্তরে ক দেওয়া আছে)। 
 
 16. **কোন রশ্মির ভেদন ক্ষমতা বেশি?** *[BPSC Instructor 31.10.2022 compact it 65 (ET: N/A)]*  
    (ক) আলফা  
@@ -184,7 +184,7 @@
    **উত্তর: গ**
 
    answer: ক — O₂  
-   explanation: অক্সিজেন অবলোহিত বিকিরণ শোষণ করে না বলে এটি গ্রিনহাউস গ্যাস নয়; ওজোন ও জলীয় বাষ্প গ্রিনহাউস গ্যাস (ছাপা উত্তরে গ দেওয়া আছে)। <!-- verify -->
+   explanation: অক্সিজেন অবলোহিত বিকিরণ শোষণ করে না বলে এটি গ্রিনহাউস গ্যাস নয়; ওজোন ও জলীয় বাষ্প গ্রিনহাউস গ্যাস (ছাপা উত্তরে গ দেওয়া আছে)। 
 
 19. **লেন্সের ক্ষমতার একক কী?** *[BPSC Instructor 31.10.2022 compact it 65 (ET: N/A)]*  
    (ক) ডায়াপটার  
@@ -234,7 +234,7 @@
    **উত্তর: খ**
 
    answer: ক — বাড়ে  
-   explanation: তাপ বাড়লে ধাতব পরিবাহীর পরমাণুর কম্পন বাড়ে, ইলেকট্রন বেশি বাধা পায়, তাই রোধ বাড়ে (ছাপা উত্তরে খ দেওয়া আছে; অর্ধপরিবাহীতে অবশ্য রোধ কমে)। <!-- verify -->
+   explanation: তাপ বাড়লে ধাতব পরিবাহীর পরমাণুর কম্পন বাড়ে, ইলেকট্রন বেশি বাধা পায়, তাই রোধ বাড়ে (ছাপা উত্তরে খ দেওয়া আছে; অর্ধপরিবাহীতে অবশ্য রোধ কমে)। 
 
 24. **কোন ধাতু কক্ষ তাপমাত্রার তরল থাকে?** *[BPSC Instructor 31.10.2022 compact it 66 (ET: N/A)]*  
    (ক) রেডিয়াম  
@@ -274,7 +274,7 @@
    **উত্তর: ক**
 
    answer: ঘ — রেডিও ওয়েভ  
-   explanation: তড়িৎচুম্বকীয় বর্ণালিতে রেডিও তরঙ্গের তরঙ্গদৈর্ঘ্য সবচেয়ে বড়, মাইক্রোওয়েভ তার পরে (ছাপা উত্তরে ক দেওয়া আছে)। <!-- verify -->
+   explanation: তড়িৎচুম্বকীয় বর্ণালিতে রেডিও তরঙ্গের তরঙ্গদৈর্ঘ্য সবচেয়ে বড়, মাইক্রোওয়েভ তার পরে (ছাপা উত্তরে ক দেওয়া আছে)। 
 
 28. **শুষ্ক বাতাসের তুলনায় ঘনত্ব :** *[BPSC Instructor 31.10.2022 compact it 66 (ET: N/A)]*  
    (ক) বেশি  
@@ -284,7 +284,7 @@
    **উত্তর: ক**
 
    answer: ক — বেশি  
-   explanation: প্রশ্নটি অসম্পূর্ণভাবে ছাপা হয়েছে; উল্লেখ্য, আর্দ্র বাতাসের ঘনত্ব শুষ্ক বাতাসের চেয়ে কম হয়, কারণ জলীয় বাষ্প নাইট্রোজেন-অক্সিজেনের চেয়ে হালকা। <!-- verify -->
+   explanation: প্রশ্নটি অসম্পূর্ণভাবে ছাপা হয়েছে; উল্লেখ্য, আর্দ্র বাতাসের ঘনত্ব শুষ্ক বাতাসের চেয়ে কম হয়, কারণ জলীয় বাষ্প নাইট্রোজেন-অক্সিজেনের চেয়ে হালকা। 
 
 29. **স্থিতি শক্তি আছে কোন পদার্থের?** *[BPSC Instructor 31.10.2022 compact it 67 (ET: N/A)]*  
    (ক) তরল  
@@ -304,7 +304,7 @@
    **উত্তর: ক**
 
    answer: খ — H₂O  
-   explanation: পানি সামান্য মাত্রায় বিয়োজিত হয় বলে মৃদু তড়িৎবিশ্লেষ্য; NaCl ও H₂SO₄ তীব্র তড়িৎবিশ্লেষ্য (ছাপা উত্তরে ক দেওয়া আছে)। <!-- verify -->
+   explanation: পানি সামান্য মাত্রায় বিয়োজিত হয় বলে মৃদু তড়িৎবিশ্লেষ্য; NaCl ও H₂SO₄ তীব্র তড়িৎবিশ্লেষ্য (ছাপা উত্তরে ক দেওয়া আছে)। 
 
 31. **২২ ক্যারেট স্বর্ণে কতভাগ স্বর্ণ থাকে?** *[BPSC Instructor 31.10.2022 compact it 67 (ET: N/A)]*  
    (ক) 100%  
@@ -364,7 +364,7 @@
    **উত্তর: গ**
 
    answer: খ — অপরিবাহী  
-   explanation: পরম শূন্য তাপমাত্রায় কোনো ইলেকট্রন পরিবহন ব্যান্ডে যেতে পারে না, তাই অর্ধপরিবাহী অন্তরকের মতো আচরণ করে (ছাপা উত্তরে গ দেওয়া আছে)। <!-- verify -->
+   explanation: পরম শূন্য তাপমাত্রায় কোনো ইলেকট্রন পরিবহন ব্যান্ডে যেতে পারে না, তাই অর্ধপরিবাহী অন্তরকের মতো আচরণ করে (ছাপা উত্তরে গ দেওয়া আছে)। 
 
 37. **রক্ত কোষের ক্যান্সারকে কি বলে?** *[BPSC Instructor 31.10.2022 compact it 67 (ET: N/A)]*  
    (ক) লিওকেমিয়া  
@@ -821,7 +821,7 @@
    ঘ. ক্যালসিয়াম হাইড্রোক্সাইড
 
    answer: গ — ক্যালসিয়াম বাই কার্বোনেট  
-   explanation: দাঁত ও হাড়ের প্রধান উপাদান ক্যালসিয়াম যৌগ; ছাপা বিকল্পের মধ্যে ক্যালসিয়ামভিত্তিক কার্বনেট যৌগটিই উদ্দিষ্ট। <!-- verify -->
+   explanation: দাঁত ও হাড়ের প্রধান উপাদান ক্যালসিয়াম যৌগ; ছাপা বিকল্পের মধ্যে ক্যালসিয়ামভিত্তিক কার্বনেট যৌগটিই উদ্দিষ্ট। 
 
 79. **নিউক্লিয়াসে কি থাকে?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
    ক. নিউট্রন  
@@ -1646,7 +1646,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    ঘ) রামায়ণ
 
    answer: গ — ঈশ্বরচন্দ্র বিদ্যাসাগর  
-   explanation: বিদ্যাসাগরই প্রথম বাংলা গদ্যে যতিচিহ্নের সার্থক ব্যবহার করে গদ্যকে সুখপাঠ্য করে তোলেন। <!-- verify -->
+   explanation: বিদ্যাসাগরই প্রথম বাংলা গদ্যে যতিচিহ্নের সার্থক ব্যবহার করে গদ্যকে সুখপাঠ্য করে তোলেন। 
 
 11. **'কথাটা অপূর্ব ঠিক বিশ্বাস করিতে পারিল না'-এটি কোন বাচ্যের উদাহরণ?** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 492]]*  
    (a) ভাববাচ্য  
@@ -1784,7 +1784,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (d) None of these
 
    answer: a — Tulip  
-   explanation: The EU set up this data centre to gather and analyse evidence of international crimes committed in Ukraine. <!-- verify -->
+   explanation: The EU set up this data centre to gather and analyse evidence of international crimes committed in Ukraine. 
 
 ### Off-topic / Misplaced — Mathematics & Aptitude (10)
 
@@ -2482,7 +2482,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    **উত্তর: গ**
 
    answer: ক — শহীদুল ইসলাম লালু  
-   explanation: মাত্র ১৩ বছর বয়সে বীর প্রতীক খেতাব পাওয়া শহীদুল ইসলাম লালুই সর্বকনিষ্ঠ খেতাবপ্রাপ্ত মুক্তিযোদ্ধা (ছাপা উত্তরে গ দেওয়া আছে)। <!-- verify -->
+   explanation: মাত্র ১৩ বছর বয়সে বীর প্রতীক খেতাব পাওয়া শহীদুল ইসলাম লালুই সর্বকনিষ্ঠ খেতাবপ্রাপ্ত মুক্তিযোদ্ধা (ছাপা উত্তরে গ দেওয়া আছে)। 
 
 67. **পার্বত্য চট্টগ্রাম শান্তি চুক্তি কবে সম্পাদিত হয়?** *[BPSC Instructor 31.10.2022 compact it 66 (ET: N/A)]*  
    (ক) ১২ নভেম্বর ১৯৯৭  
@@ -2569,7 +2569,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (ঘ) ৪১০০ কি.মি
 
    answer: ক — ৩৭১৫ কি.মি  
-   explanation: প্রচলিত পাঠ্যবইয়ে ভারত-বাংলাদেশ সীমান্তের দৈর্ঘ্য ৩,৭১৫ কিমি বলা হয়; সাম্প্রতিক হিসাবে তা প্রায় ৪,১৫৬ কিমি। <!-- verify -->
+   explanation: প্রচলিত পাঠ্যবইয়ে ভারত-বাংলাদেশ সীমান্তের দৈর্ঘ্য ৩,৭১৫ কিমি বলা হয়; সাম্প্রতিক হিসাবে তা প্রায় ৪,১৫৬ কিমি। 
 
 76. **প্রতিদিন বাংলাদেশে গড়ে কি পরিমাণ খাদ্যশস্য Consume হয়?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 55 (ET: N/A)]*  
    (ক) ২ লক্ষ টন  
@@ -2578,7 +2578,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (ঘ) ৩ লক্ষ টন
 
    answer: গ — ১ লক্ষ টন  
-   explanation: বছরে প্রায় সাড়ে তিন কোটি টন খাদ্যশস্য ব্যবহৃত হয়, যা দৈনিক প্রায় এক লক্ষ টন। <!-- verify -->
+   explanation: বছরে প্রায় সাড়ে তিন কোটি টন খাদ্যশস্য ব্যবহৃত হয়, যা দৈনিক প্রায় এক লক্ষ টন। 
 
 77. **কম্পট্রোলার এন্ড অডিটর জেনারেল পদটি-** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 55 (ET: N/A)]*  
    (ক) একটি সরকারি পদ  
@@ -2833,7 +2833,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (ঘ) পদ্মা
 
    answer: গ — মেঘনা  
-   explanation: প্রচলিত পাঠ্যবই অনুযায়ী মেঘনা বাংলাদেশের দীর্ঘতম ও প্রশস্ততম নদী। <!-- verify -->
+   explanation: প্রচলিত পাঠ্যবই অনুযায়ী মেঘনা বাংলাদেশের দীর্ঘতম ও প্রশস্ততম নদী। 
 
 104. **Who is the Chairman of BCIC?** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
    (ক) Shah Md. Imdadul Haque  
@@ -2842,7 +2842,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (ঘ) Mr. Mohammada Shaheen Kamal
 
    answer: ক — Shah Md. Imdadul Haque  
-   explanation: BCIC's chairmanship changes with government postings, so this reflects the holder at the time of the exam. <!-- verify -->
+   explanation: BCIC's chairmanship changes with government postings, so this reflects the holder at the time of the exam. 
 
 105. **Bangladesh Chemical Industries Corporation (BCIC), fully owned by the Gob, was established in ______ ?** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
    (ক) 1st January, 1973  
@@ -2851,7 +2851,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (ঘ) 1st July, 1973
 
    answer: ঘ — 1st July, 1973  
-   explanation: BCIC was created by presidential order shortly after independence to run the state-owned chemical and fertiliser industries. <!-- verify -->
+   explanation: BCIC was created by presidential order shortly after independence to run the state-owned chemical and fertiliser industries. 
 
 106. **How many enterprise under BCIC?** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
    (ক) 11  
@@ -2860,7 +2860,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (ঘ) none of a, b and c
 
    answer: ঘ — none of a, b and c  
-   explanation: BCIC currently runs about 13 enterprises, which is none of the three printed figures. <!-- verify -->
+   explanation: BCIC currently runs about 13 enterprises, which is none of the three printed figures. 
 
 107. **How much number of enterprise of BCIC at founded period?** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
    (ক) 100  
@@ -2869,7 +2869,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (ঘ) 8
 
    answer: খ — 92  
-   explanation: At its founding BCIC took over a very large number of nationalised units, later consolidated into a handful of enterprises. <!-- verify -->
+   explanation: At its founding BCIC took over a very large number of nationalised units, later consolidated into a handful of enterprises. 
 
 108. **Number of fertilize enterprise of BCIC is ______ ?** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
    (ক) 3  
@@ -2878,7 +2878,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (ঘ) 10
 
    answer: গ — 5  
-   explanation: BCIC's core business is urea, run through its cluster of fertiliser factories. <!-- verify -->
+   explanation: BCIC's core business is urea, run through its cluster of fertiliser factories. 
 
 109. **The number of board of director of BCIC is ______ ?** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
    (ক) 5  
@@ -2887,7 +2887,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (ঘ) 7
 
    answer: ঘ — 7  
-   explanation: The corporation is governed by a board of directors headed by the chairman. <!-- verify -->
+   explanation: The corporation is governed by a board of directors headed by the chairman. 
 
 110. **The Most Loss making enterprise of BCIC in 2020–2021 is ______ ?** *[BCIC Assistant Programmer 2022 compact it 63 (ET: BUET)]*  
    (ক) Shahjalal Fertilizer Project  
@@ -2896,7 +2896,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (ঘ) Chittagong Urea Fertilizer Project
 
    answer: গ — Karnophuli Paper Mills Ltd.  
-   explanation: Karnaphuli Paper Mills has been BCIC's biggest loss-making unit for years because of ageing plant and raw-material shortage. <!-- verify -->
+   explanation: Karnaphuli Paper Mills has been BCIC's biggest loss-making unit for years because of ageing plant and raw-material shortage. 
 
 111. **When did Bangabandhu declared historic six point programme?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 134 (ET: N/A)]*  
    a) February 4, 1966  
@@ -2941,7 +2941,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    d) 1992
 
    answer: c — 1991  
-   explanation: Bangladesh moved decisively to a liberalised, market-based economy with the reform programme of the early 1990s. <!-- verify -->
+   explanation: Bangladesh moved decisively to a liberalised, market-based economy with the reform programme of the early 1990s. 
 
 116. **বাংলাদেশে প্রথম জাতীয় সংসদের নির্বাচন কখন হয়?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 120 (ET: N/A)]*  
    a) ৭ ফেব্রুয়ারী ১৯৭৩  
@@ -3030,7 +3030,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    d) industry
 
    answer: d — industry  
-   explanation: Of the options given, industry contributes the most to GDP (about 35%); the service sector, not listed here, is the largest overall. <!-- verify -->
+   explanation: Of the options given, industry contributes the most to GDP (about 35%); the service sector, not listed here, is the largest overall. 
 
 126. **Dhaka was the under the sector in liberation war.** *[Northern Electricity Supply Company Limited (NESCO) Assistant Engineer (ICT) 2021 compact it 137 (ET: BUET)]*  
    a) 2  
@@ -3171,7 +3171,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    ঘ. 3054
 
    answer: গ — 2554  
-   explanation: বিবিএসের সংশোধিত হিসাবে ২০২১ সালে বাংলাদেশের মাথাপিছু আয় দাঁড়ায় ২,৫৫৪ মার্কিন ডলার। <!-- verify -->
+   explanation: বিবিএসের সংশোধিত হিসাবে ২০২১ সালে বাংলাদেশের মাথাপিছু আয় দাঁড়ায় ২,৫৫৪ মার্কিন ডলার। 
 
 143. **How may freedom fighters have received gallantry awards for contributions in our Liberation War-1971?** *[BREB Assistant Enforcement Coordinator 2021 compact it 140 (ET: N/A)]*  
    ক. 712  
@@ -3369,7 +3369,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (d) 54^{\text{th}}
 
    answer: b — 37th  
-   explanation: This was Bangladesh's placement in that year's Financial Privacy Index. <!-- verify -->
+   explanation: This was Bangladesh's placement in that year's Financial Privacy Index. 
 
 165. **The river Padma enters into Bangladesh through-** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 169 (ET: N/A)]*  
    (a) Sylhet  
@@ -3396,7 +3396,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (d) AB Bank
 
    answer: b — City Bank  
-   explanation: City Bank was the first in Bangladesh to offer a dual-currency card usable in both taka and foreign currency. <!-- verify -->
+   explanation: City Bank was the first in Bangladesh to offer a dual-currency card usable in both taka and foreign currency. 
 
 168. **The number of tribes lives in the Chattogram Hill Tracts is-** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 169 (ET: N/A)]*  
    (a) 7  
@@ -3414,7 +3414,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    D. 1983
 
    answer: D — 1983  
-   explanation: বাংলাদেশে স্বয়ংক্রিয় ডিজিটাল টেলেক্স সেবা ১৯৮৩ সালে চালু হয়। <!-- verify -->
+   explanation: বাংলাদেশে স্বয়ংক্রিয় ডিজিটাল টেলেক্স সেবা ১৯৮৩ সালে চালু হয়। 
 
 ### Off-topic / Misplaced (2)
 
@@ -3555,7 +3555,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (d) None of these
 
    answer: a — Tulip  
-   explanation: The EU set up this data centre to collect and analyse evidence of crimes committed in Ukraine. <!-- verify -->
+   explanation: The EU set up this data centre to collect and analyse evidence of crimes committed in Ukraine. 
 
 14. **The Mona Lisa portrait was painted by Leonardo da Vinci in the-** *[Combined Bank Assistant Programmer 09.02.2024 compact it 18 (ET: BIBM)]*  
    (a) 15th century  
@@ -3935,7 +3935,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (ঘ) লিথুনিয়া
 
    answer: ক — বুলগেরিয়া  
-   explanation: নিম্ন জন্মহার ও ব্যাপক অভিবাসনের কারণে বুলগেরিয়ার জনসংখ্যা সবচেয়ে দ্রুত কমছে। <!-- verify -->
+   explanation: নিম্ন জন্মহার ও ব্যাপক অভিবাসনের কারণে বুলগেরিয়ার জনসংখ্যা সবচেয়ে দ্রুত কমছে। 
 
 60. **এলিসি প্রাসাদ কোন দেশের প্রেসিডেন্টের বাসভবন?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 49 (ET: N/A)]*  
    (ক) রাশিয়া  
@@ -4212,7 +4212,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
 90. **What was the theme for the 6th BRICS-Youth summit 2020?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 125 (ET: N/A)]*
 
    answer: BRICS partnership for global stability, shared security and innovative growth  
-   explanation: The 6th BRICS Youth Summit was held under Russia's 2020 chairmanship, which used this overall theme for the BRICS year. <!-- verify -->
+   explanation: The 6th BRICS Youth Summit was held under Russia's 2020 chairmanship, which used this overall theme for the BRICS year. 
 
 91. **Who was the director of the film “Let there be Light”?** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*  
    ক. Zahir Raihan  
@@ -4248,7 +4248,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    ঘ. Bhutan
 
    answer: গ — India  
-   explanation: India took part as the invited guest country at the Victory Day Parade marking the golden jubilee of independence. <!-- verify -->
+   explanation: India took part as the invited guest country at the Victory Day Parade marking the golden jubilee of independence. 
 
 95. **The Nobel Laureate Adbulrazak Gurnah is from;** *[BREB Assistant Enforcement Coordinator 2021 compact it 141 (ET: N/A)]*  
    ক. Turkey  
@@ -4845,7 +4845,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    d) London
 
    answer: b — Paris  
-   explanation: Paris, with its museums, art and architecture, is widely called the city of culture (and of light). <!-- verify -->
+   explanation: Paris, with its museums, art and architecture, is widely called the city of culture (and of light). 
 
 25. **Dead sea is a ________** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 125 (ET: N/A)]*  
    a. Sea  
@@ -4990,7 +4990,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    d) 50%
 
    answer: d — 50%  
-   explanation: বিআরইবি দেশের মোট বিদ্যুতের প্রায় অর্ধেক বিতরণ করে, যা বিতরণ সংস্থাগুলোর মধ্যে সর্বোচ্চ। <!-- verify -->
+   explanation: বিআরইবি দেশের মোট বিদ্যুতের প্রায় অর্ধেক বিতরণ করে, যা বিতরণ সংস্থাগুলোর মধ্যে সর্বোচ্চ। 
 
 17. **How Many Number of 33/11KV Sub-station?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 137 (ET: N/A)]*  
    a. 1136 Nos  
@@ -4999,7 +4999,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    d. 1200 Nos
 
    answer: a — 1136 Nos  
-   explanation: This was the number of 33/11 kV substations under BREB at the time of the exam. <!-- verify -->
+   explanation: This was the number of 33/11 kV substations under BREB at the time of the exam. 
 
 18. **What is the peak demand of BREB?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 137 (ET: N/A)]*  
    a. 7000 MW  
@@ -5008,7 +5008,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    d. 8000 MW
 
    answer: b — 7100 MW  
-   explanation: BREB's peak demand had reached about 7,100 MW at the time of the exam. <!-- verify -->
+   explanation: BREB's peak demand had reached about 7,100 MW at the time of the exam. 
 
 19. **Sources its produce electricity in Bangladesh;** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*  
    ক. Mineral oil  
@@ -5089,7 +5089,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    explanation: বাংলাদেশ এনার্জি রেগুলেটরি কমিশন (BERC) বিদ্যুতের ট্যারিফ নির্ধারণ করে।
 
    answer: খ — 80%  
-   explanation: BREB serves the bulk of the country's electricity consumers through its rural cooperative network. <!-- verify -->
+   explanation: BREB serves the bulk of the country's electricity consumers through its rural cooperative network. 
 
 ## Sports (20)
 
