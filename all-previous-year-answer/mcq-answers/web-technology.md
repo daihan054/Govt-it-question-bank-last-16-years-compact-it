@@ -199,7 +199,7 @@
    D) $add. = +1;
 
    answer: D — $add. = +1;  
-   explanation: PHP joins strings with the dot, and the concatenating assignment is written .= — the option is the garbled form of $add .= 1. <!-- verify -->
+   explanation: PHP joins strings with the dot, and the concatenating assignment is written .= — the option is the garbled form of $add .= 1. 
 
 5. **Which is used for adding two or more string in PHP?** *[Bangladesh Bank Assistant Programmer 2016 compact it 244 (ET: N/A)]*  
    A) +  
