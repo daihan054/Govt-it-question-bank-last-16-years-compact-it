@@ -184,7 +184,7 @@
    (d) Kernel
 
    answer: c — Virtual processors  
-   explanation: Multiprogramming gives each running program the illusion of having its own processor, which the OS multiplexes onto the real CPU. <!-- verify -->
+   explanation: Multiprogramming gives each running program the illusion of having its own processor, which the OS multiplexes onto the real CPU. 
 
 18. **What is long term scheduling?** *[Combined 3 Bank Assistant Programmer 2018 compact it 230 (ET: N/A)]*  
    A) It selects which process has to be brought into the ready queue  
@@ -440,7 +440,7 @@
    (ঘ) Both have the same concepts
 
    answer: গ — Virtual memory can never be implemented without paging  
-   explanation: The exam key treats paging as the mechanism virtual memory depends on; strictly, segmentation is another way to implement it. <!-- verify -->
+   explanation: The exam key treats paging as the mechanism virtual memory depends on; strictly, segmentation is another way to implement it. 
 
 6. **Consider a virtual memory system with FIFO page replacement policy. For an arbitrary page access pattern, increasing the number of page frames in main memory will–** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*  
    a) Always decrease the number of page faults  
@@ -532,7 +532,7 @@
    (d) None of the above
 
    answer: c — chmoda+rx viewer.sh  
-   explanation: The command name and its mode argument must be separated, so it should read chmod a+rx viewer.sh. <!-- verify -->
+   explanation: The command name and its mode argument must be separated, so it should read chmod a+rx viewer.sh. 
 
 3. **What is the maximum size of a file allowed in Linux with the following data Block Size = 4KB, inode data pointer size = 4 byte?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*  
    (a) 1 TB  
