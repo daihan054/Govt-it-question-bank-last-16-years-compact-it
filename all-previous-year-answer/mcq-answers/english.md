@@ -285,8 +285,8 @@
    I will always remember you standing by me and offering me encouragement.  
    (a) (b) (c) (d)
 
-   answer: [Missing]
-   explanation: [Content missing in source]
+   answer: [None/Missing]
+   explanation: অসম্পূর্ণ প্রশ্ন (প্রয়োজনীয় চিত্র, কোড বা ডেটা দেওয়া নেই), তাই সঠিক উত্তর দেওয়া সম্ভব নয়।
 
 2. **Select the correct sentence from the following options.** *[Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)]*  
    (a) The man was tall who stole my bag  

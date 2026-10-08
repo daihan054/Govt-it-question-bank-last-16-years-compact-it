@@ -520,8 +520,8 @@
    C) NAND  
    D) None
 
-   answer: [Missing]
-   explanation: [Content missing in source]
+   answer: [None/Missing]
+   explanation: অসম্পূর্ণ প্রশ্ন (প্রয়োজনীয় চিত্র, কোড বা ডেটা দেওয়া নেই), তাই সঠিক উত্তর দেওয়া সম্ভব নয়।
 
 10. **The OR, XOR & AND functions can be performed by ____ of the computer in a CPU.** *[BREB Assistant Junior Engineer (IT) 2019 compact it 219 (ET: N/A)]*  
    A) ALU  
@@ -585,8 +585,8 @@
    c) Schottky Diode  
    d) SCR
 
-   answer: [Missing]
-   explanation: [Content missing in source]
+   answer: [None/Missing]
+   explanation: অসম্পূর্ণ প্রশ্ন (প্রয়োজনীয় চিত্র, কোড বা ডেটা দেওয়া নেই), তাই সঠিক উত্তর দেওয়া সম্ভব নয়।
 
 ## Sequential Circuits (Flip-Flops) (6)
 
@@ -649,8 +649,8 @@
    c) AC+A(B+C) + B(B+C)  
    d) BC+C(B+C) + B(B+C)
 
-   answer: [Missing]
-   explanation: [Content missing in source]
+   answer: [None/Missing]
+   explanation: অসম্পূর্ণ প্রশ্ন (প্রয়োজনীয় চিত্র, কোড বা ডেটা দেওয়া নেই), তাই সঠিক উত্তর দেওয়া সম্ভব নয়।
 
 6. **যে বর্তনী ১-বিট ডাটা সংরক্ষণ করতে পারে তা হলো-** *[BPSC Assistant Network Engineer 2019 compact it 195 (ET: N/A)]*  
    A) রেজিস্টার  

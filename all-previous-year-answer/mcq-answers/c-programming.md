@@ -227,8 +227,8 @@
    (c) 8  
    (d) infinite
 
-   answer: [Missing]
-   explanation: [Content missing in source]
+   answer: [None/Missing]
+   explanation: অসম্পূর্ণ প্রশ্ন (প্রয়োজনীয় চিত্র, কোড বা ডেটা দেওয়া নেই), তাই সঠিক উত্তর দেওয়া সম্ভব নয়।
 
 13. **What will be the output of the following “C” code fragment?** *[NPCBL Executive Trainee (Software) 2023 compact it 40 (ET: N/A)]*
    ```c
