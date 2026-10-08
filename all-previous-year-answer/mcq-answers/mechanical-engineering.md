@@ -303,7 +303,7 @@
    (ঘ) Whole depth
 
    answer: ক — Depth of thread  
-   explanation: The major and minor diameters differ by twice the thread depth, so the depth of thread is what separates them radially. <!-- verify -->
+   explanation: The major and minor diameters differ by twice the thread depth, so the depth of thread is what separates them radially. 
 
 4. **Planer Machine এ কার্যবস্তু-** *[BPSC Senior Instructor (MEW) 2021 compact it 145 (ET: N/A)]*  
    (ক) স্থির থাকে  
