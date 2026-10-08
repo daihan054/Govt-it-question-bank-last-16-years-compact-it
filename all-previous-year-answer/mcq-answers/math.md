@@ -412,6 +412,8 @@
    খ. ১০
    গ. ১৭
    ঘ. ২০
+   answer: ক — ৩
+   explanation: ধরি সংখ্যাটি x। x + ১৭ = ৬০/x => x^2 + ১৭x - ৬০ = ০। উৎপাদকে বিশ্লেষণ করলে (x+২০)(x-৩) = ০। সংখ্যাটি ধনাত্মক হওয়ায় x = ৩।
 
    answer: A — the maximal set of numbers for which function is defined  
    explanation: The domain is the set of all inputs for which the function gives a defined value; the outputs form the range.
@@ -686,6 +688,8 @@
    খ. ৪.৪৬
    গ ৬.৪৫
    ঘ ৫.৪৫
+   answer: গ — ৬.৪৫
+   explanation: ১ ইঞ্চি = ২.৫৪ সে.মি.। ১ বর্গ ইঞ্চি = ২.৫৪ * ২.৫৪ = ৬.৪৫১৬ বর্গ সে.মি.।
 
    answer: C — 2  
    explanation: For parallel lines the distance is |c₁ - c₂| / √(a²+b²) = |−17 + 37| / √(64+36) = 20/10 = 2.
@@ -748,7 +752,9 @@
    ক. ৭৪  
    খ. ১১১  
    গ. ১৪৮  
-   ঘ. ২০০
+   ঘ. ২০
+   answer: ক — ৩
+   explanation: ধরি সংখ্যাটি x। x + ১৭ = ৬০/x => x^2 + ১৭x - ৬০ = ০। উৎপাদকে বিশ্লেষণ করলে (x+২০)(x-৩) = ০। সংখ্যাটি ধনাত্মক হওয়ায় x = ৩।০
 
    answer: ঘ — ২০০  
    explanation: 0.37x - 37 = 37 থেকে 0.37x = 74, তাই x = 200।
@@ -916,6 +922,8 @@
    খ. ২২০০ টাকা
    গ. ২৪০০ টাকা
    ঘ. ২৩০০ টাকা
+   answer: ক — ২০০০ টাকা
+   explanation: দ্রব্যটির ক্রয়মূল্য = (১৯২০ + ১২৮০) / ২ = ১৬০০ টাকা। ২৫% লাভে বিক্রয়মূল্য = ১৬০০ * ১.২৫ = ২০০০ টাকা।
 
    answer: ঘ — 0.0021  
    explanation: 3% of 0.07 = 0.03 × 0.07 = 0.0021.
@@ -1224,36 +1232,48 @@
    খ. ৩য়
    গ. ৬ষ্ঠ
    ঘ. ৪র্থ
+   answer: ক — ২য়
+   explanation: বিদ্যুৎ আবিষ্কার ২য় শিল্প বিপ্লবের (Second Industrial Revolution) অন্যতম প্রধান চালিকাশক্তি ছিল।
 
 **ম্যারাথন যেমন একটি দৌড়, ঠিক তেমনি শীতঘুমদাতা (hibernation) হলো-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
    ক. শীত
    খ. গ্রীষ্ম
    গ. ঘুম
    ঘ. জেগে থাকা
+   answer: গ — ঘুম
+   explanation: ম্যারাথন হলো এক প্রকার দৌড়, আর হাইবারনেশন (hibernation) হলো শীতকালীন ঘুম (winter sleep)।
 
 **রামন বলছে 'অনূজের মা হলো আমার মায়ের একমাত্র মেয়ে' তাহলে রামনের সাথে অনূজের সম্পর্ক কি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
    ক ভাই
    খ ভাগিনা
    গ বাবা
    ঘ কোনটি নয়
+   answer: খ — ভাগিনা
+   explanation: রামনের মায়ের একমাত্র মেয়ে হলো রামনের বোন। রামনের বোন যদি অনূজের মা হয়, তবে রামন অনূজের মামা, এবং অনূজ রামনের ভাগিনা।
 
 **এই চিত্রটিতে মোট কতটি ত্রিভুজ আছে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
    ক. ২০
    খ. ২০ এর অধিক
    গ. ১৬
    ঘ. ১৮
+   answer: [None/Missing]
+   explanation: চিত্রটি অনুপস্থিত থাকায় সঠিক উত্তর দেওয়া সম্ভব নয়।
 
 **নিচের সংখ্যার ধারাটিতে ভুল সংখ্যা খুঁজে বের করুন: ৮,১৩, ২১, ৩২, ৪৭, ৬৩, ৮৩** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
    ক. ৪৭
    খ. ৬৩
    গ. ৩২
    ঘ. ৮৩
+   answer: ক — ৪৭
+   explanation: পার্থক্যগুলো হলো ৫, ৮, ১১, ১৪, ১৭, ২০ (৩ করে বাড়ছে)। ৩২ + ১৪ = ৪৬ হওয়ার কথা, কিন্তু আছে ৪৭।
 
 **একটি সারিতে ব্যক্তিদের মধ্যে, সাবিকের অবস্থান বাম দিক থেকে ২৬তম এবং ডান দিক থেকে ৩৫তম। তাহলে সারিতে মোট ছাত্রছাত্রীর সংখ্যা হবে:** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
    ক. ৩২
    খ. ৪৬
    গ. ৬০
    ঘ. ৭২
+   answer: গ — ৬০
+   explanation: মোট ছাত্রছাত্রী = বাম থেকে অবস্থান + ডান থেকে অবস্থান - ১ = ২৬ + ৩৫ - ১ = ৬০ জন।
 
    answer: Syllogism  
    explanation: Two premises leading to a necessary conclusion about the subject is the classic form of a syllogism.
@@ -1733,6 +1753,8 @@
    খ. ২২৪ কি.মি.
    গ. ২৩০ কি.মি.
    ঘ. ২৩৪ কি.মি.
+   answer: খ — ২২৪ কি.মি.
+   explanation: ধরি মোট দূরত্ব D। (D/২)/২১ + (D/২)/২৪ = ১০ => D/৪২ + D/৪৮ = ১০ => D = ২২৪ কি.মি.।
 
    answer: গ — তরলের প্রবাহে বাধা দেওয়ার ধর্ম  
    explanation: সান্দ্রতা হলো তরলের স্তরগুলোর পারস্পরিক আপেক্ষিক গতিতে বাধা দেওয়ার ধর্ম — যত বেশি সান্দ্রতা, তরল তত ঘন ও ধীরে বয়।

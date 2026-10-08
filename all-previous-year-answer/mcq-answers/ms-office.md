@@ -155,8 +155,8 @@
 ## MS Office & Shortcuts (4)
 1. **(a) Write the Linux/Unix commands.** *[Dhaka Power Distribution Company Limited Assistant Engineer (ICT) Exam Date: 17.10.2025 Time: 1 Hour, Total Marks: 100 (MCQ: 20, Written: 8×10 = 80) [bitbox it book 235]]*
 
-   answer: [Missing]
-   explanation: [Content missing in source]
+   answer: [None/Missing]
+   explanation: এটি একটি লিখিত (Written) প্রশ্ন, এমসিকিউ (MCQ) নয়, তাই এর কোনো অপশন বা উত্তর দেওয়া হয়নি।
 
 2. **Which of the following is an example of system software? [ নিচের কোনটি সিস্টেম সফটওয়্যারের উদাহরণ? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 349]]*  
    (a) MS Word  

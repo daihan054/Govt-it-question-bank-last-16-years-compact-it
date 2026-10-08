@@ -4334,11 +4334,17 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ. ২৫ জুন
    ঘ. ২০ জুন
 
+   answer: ঘ — ২০ জুন
+   explanation: ২০ জুন বিশ্ব শরণার্থী দিবস পালন করা হয়।
+
 **আন্তর্জাতিক ধান গবেষণা ইনিস্টিউট অবস্থিত-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. টোকিও
    খ. ম্যানিলা
    গ. নয়াদিল্লি
    ঘ. কাঠমান্ডু
+
+   answer: খ — ম্যানিলা
+   explanation: আন্তর্জাতিক ধান গবেষণা ইনিস্টিউট (IRRI) ফিলিপাইনের ম্যানিলায় (লস ব্যানোস) অবস্থিত।
 
 **মার্কিন প্রেসিডেন্ট 'ডোনাল্ড ট্রাম্প' কততম প্রেসিডেন্ট?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. ৪৩ তম
@@ -4346,11 +4352,17 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ. ৪৮তম
    ঘ. ৪৯তম
 
+   answer: খ — ৪৭তম
+   explanation: ডোনাল্ড ট্রাম্প যুক্তরাষ্ট্রের ৪৭তম প্রেসিডেন্ট।
+
 **বাংলাদেশের জাতীয় প্রতীকের ডিজাইনার কে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. জয়নুল আবেদীন
    খ. কামরুল হাসান
    গ. নভেরা আহমেদ
    ঘ. শামিম সিকদার
+
+   answer: খ — কামরুল হাসান
+   explanation: বাংলাদেশের জাতীয় প্রতীকের নকশাকার শিল্পী কামরুল হাসান।
 
 **বাংলাদেশ স্ট্রিট কোথায় অবস্থিত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. সিয়েরালিওন
@@ -4358,11 +4370,17 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ. তানজানিয়া
    ঘ. কঙ্গো
 
+   answer: [None/Missing]
+   explanation: বাংলাদেশ স্ট্রিট আইভরি কোস্টে অবস্থিত। কিন্তু অপশনগুলোতে আইভরি কোস্ট নেই। উল্লেখ্য, লাইবেরিয়ায় রয়েছে "বাংলাদেশ স্কয়ার"।
+
 **প্রফেসর ড. মুহাম্মদ ইউনুস কত সালে নোবেল পুরষ্কার লাভ** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. ২০০৬
    খ. ২০০৭
    গ. ২০০৮
    ঘ. ২০১২
+
+   answer: ক — ২০০৬
+   explanation: ড. মুহাম্মদ ইউনূস এবং গ্রামীণ ব্যাংক ২০০৬ সালে শান্তিতে নোবেল পুরস্কার লাভ করেন।
 
 **খ্রিস্টান ধর্মের ধর্মীয় গুরু পোপ ফ্রান্সিস মারা যান--** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. ২০ এপ্রিল ২০২৫
@@ -4370,11 +4388,17 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ ২২ এপ্রিল ২০২৫
    ঘ. ২৩ এপ্রিল ২০২৫
 
+   answer: খ — ২১ এপ্রিল ২০২৫
+   explanation: পোপ ফ্রান্সিস মারা যান ২১ এপ্রিল ২০২৫ সালে। তাই সঠিক উত্তর অপশন খ।
+
 **বাংলাদেশে পারমাণবিক বিদ্যুৎ কেন্দ্র স্থাপিত হয় –** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. রামপাল
    খ. মাতারবাড়ি
    গ রুপপুর
    ঘ. সোনাদিয়া
+
+   answer: গ — রুপপুর
+   explanation: বাংলাদেশের প্রথম পারমাণবিক বিদ্যুৎ কেন্দ্র পাবনার রূপপুরে স্থাপিত হচ্ছে।
 
 **বর্তমানে দেশে কত শতাংশ বিদ্যুৎ গ্যাসের মাধ্যমে উৎপাদিত হয়?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. ৩৮%
@@ -4382,11 +4406,17 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ. ৪৭%
    ঘ. ৫২%
 
+   answer: গ — ৪৭%
+   explanation: বর্তমানে দেশের বিদ্যুৎ উৎপাদনের প্রায় অর্ধেক (৪৭%-৫২%) প্রাকৃতিক গ্যাস ব্যবহার করে উৎপাদিত হয়।
+
 **ভারত থেকে আমদানিকৃত বিদ্যুৎ HVDC লাইন দেশের কোন জেলা দিয়ে প্রবেশ করেছে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. কুমিল্লা
    খ. পঞ্চগড়
    গ. কুড়িগ্রাম
    ঘ. কুষ্টিয়া
+
+   answer: ঘ — কুষ্টিয়া
+   explanation: ভারত থেকে আমদানিকৃত বিদ্যুৎ ভেড়ামারা, কুষ্টিয়া (HVDC) সাবস্টেশন দিয়ে বাংলাদেশে প্রবেশ করেছে।
 
 **বাংলাদেশে নবায়নযোগ্য জ্বালানির প্রধান উৎস কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. সৌর বিদ্যুৎ
@@ -4394,11 +4424,17 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ. বায়ু বিদ্যুৎ
    ঘ. বর্জ্য থেকে বিদ্যুৎ
 
+   answer: ক — সৌর বিদ্যুৎ
+   explanation: বাংলাদেশে নবায়নযোগ্য জ্বালানির প্রধান উৎস হলো সৌর বিদ্যুৎ (সোলার পাওয়ার)।
+
 **বাংলাদেশে সর্বোচ্চ ভোল্টেজ লেভেল সঞ্চালন লাইন কোনটি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. ৭৬৫ কেভি
    খ. ৪০০ কেভি
    গ. ২৩০ কেভি
    ঘ. ১৩২ কেভি
+
+   answer: খ — ৪০০ কেভি
+   explanation: বর্তমানে বাংলাদেশে সর্বোচ্চ ভোল্টেজ লেভেল সঞ্চালন লাইন হলো ৪০০ কেভি (400 kV)।
 
    answer: c — Portuguese  
    explanation: The six official UN languages are Arabic, Chinese, English, French, Russian and Spanish.
@@ -5040,11 +5076,17 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ. গ্যাস
    ঘ. জল বিদ্যুৎ
 
+   answer: খ — তরল জ্বালানি
+   explanation: ফার্নেস অয়েল বা ডিজেলের মতো তরল জ্বালানি দিয়ে বিদ্যুৎ উৎপাদনের খরচ সবচেয়ে বেশি।
+
 **কোন সংস্থা কর্তৃক বিদ্যুতের ট্যারিফ নির্ধারিত হয়?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. বিপিডিবি
    খ. পেট্রোবাংলা
    গ. বিইআরসি
    ঘ. বিপিএমআই
+
+   answer: গ — বিইআরসি
+   explanation: বাংলাদেশ এনার্জি রেগুলেটরি কমিশন (BERC) বিদ্যুতের ট্যারিফ নির্ধারণ করে।
 
    answer: খ — 80%  
    explanation: BREB serves the bulk of the country's electricity consumers through its rural cooperative network. <!-- verify -->

@@ -1356,6 +1356,11 @@
    b) Test serial and parallel port  
    c) Check series connectivity  
    d) Check resistivity
+
+   answer: b — Test serial and parallel port  
+   explanation: A loopback plug feeds a port's output back to its own input to check that the port sends and receives correctly.
+
+**Which one is the output of the above program?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 176 (ET: N/A)]*  
    ```c
    #include<stdio.h>
    struct Testnode {
@@ -1368,14 +1373,13 @@
    return 0;
    }
    ```
-   Which one is the output of the above program? *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 176 (ET: N/A)]*  
    a) 0, f  
    b) 0, c+3  
    c) ‘0’, ‘c+6’  
    d) ‘0’, ‘f’
 
-   answer: b — Test serial and parallel port  
-   explanation: A loopback plug feeds a port's output back to its own input to check that the port sends and receives correctly. The embedded C program answers (a) 0, f, since 'c'+3 = 102 which %c prints as f.
+   answer: a — 0, f  
+   explanation: The embedded C program prints the characters at offset 1 and 2 of the struct. The value 'c'+3 is 99+3 = 102, which is the ASCII code for 'f'.
 
 13. **The BNC connector is a miniature quick connect/disconnect connector that is used for ________ cable.** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 178 (ET: N/A)]*  
    a) Ribbon Electric  
@@ -2211,8 +2215,8 @@
    c) Manchester  
    d) AMI
 
-   answer: [Missing]
-   explanation: [Content missing in source]
+   answer: [None/Missing]
+   explanation: প্রশ্নের সাথে প্রয়োজনীয় চিত্র বা ডায়াগ্রাম অনুপস্থিত থাকায় সঠিক উত্তর দেওয়া সম্ভব নয়।
 
 9. **ইন্টারনেটে নেটওয়ার্কে Media Access করার জন্য কোন পদ্ধতি ব্যবহৃত হয়?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 188 (ET: N/A)], [BPSC Assistant Network Engineer 2019 compact it 196 (ET: N/A)]*  
    A) CSMA/CD  
