@@ -155,7 +155,7 @@
    d) কোনটি নয়
 
    answer: c — বিদ্যুৎ প্রবাহের হার সমান রাখার জন্য  
-   explanation: The neutral wire carries the unbalanced current and holds the star point steady, keeping the three phase voltages balanced. <!-- verify -->
+   explanation: The neutral wire carries the unbalanced current and holds the star point steady, keeping the three phase voltages balanced. 
 
 17. **Efficiency এবং power factor বাড়ালে induction motor Gi speed কি হবে?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 136 (ET: N/A)]*  
    a) Neutral  
@@ -271,7 +271,7 @@
 6. **জাংশন ফিল্ড ইফেক্ট ট্রানজিস্টর- কারেন্ট নিয়ন্ত্রিত** *[BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*
 
    answer: ভোল্টেজ নিয়ন্ত্রিত (voltage controlled)  
-   explanation: A JFET's drain current is set by the reverse-biased gate-source voltage and the gate draws almost no current, so it is a voltage-controlled device (the printed key says current-controlled). <!-- verify -->
+   explanation: A JFET's drain current is set by the reverse-biased gate-source voltage and the gate draws almost no current, so it is a voltage-controlled device (the printed key says current-controlled). 
 
 7. **বাইপোলার জংশন ট্রানজিস্টরের-** *[BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)]*  
    (ক) মাঝের লেয়ারটি সর্বদা N টাইপ  
@@ -286,7 +286,7 @@
    **Ans:** কারেন্ট নিয়ন্ত্রিত
 
    answer: ভোল্টেজ নিয়ন্ত্রিত (voltage controlled)  
-   explanation: The gate-source voltage controls the JFET channel while the gate current is negligible (the printed key says current-controlled). <!-- verify -->
+   explanation: The gate-source voltage controls the JFET channel while the gate current is negligible (the printed key says current-controlled). 
 
 9. **ইমিটার ফলোয়ার ব্যবহারের প্রধান উদ্দেশ্য কি?-** *[BDCCL Assistant Manager (Transmission) 2022 compact it 35 (ET: BUET)], [BDCCL Assistant Manager (Transmission) 2022 compact it 71 (ET: N/A)]*  
    **Ans:** কারেন্ট গেইন
@@ -445,7 +445,7 @@
    **Ans: গ**
 
    answer: ঘ — একই থাকবে  
-   explanation: R = ρL/A; doubling the diameter multiplies area by 4 and quadrupling the length multiplies L by 4, so the two cancel and R is unchanged (the printed key says গ). <!-- verify -->
+   explanation: R = ρL/A; doubling the diameter multiplies area by 4 and quadrupling the length multiplies L by 4, so the two cancel and R is unchanged (the printed key says গ). 
 
 8. **A circuit has two different voltage sources that are connected in a series-opposing form. If the sources are rated at 6V and 9V, what is the total source voltage?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 102 (ET: N/A)]*  
    (a) 3 V  
@@ -740,7 +740,7 @@
    **Ans: ঘ**
 
    answer: ঘ — তরঙ্গটির আর.এম.এস মান ১৪.১৪ ভোল্ট  
-   explanation: This is the printed key, which treats 20 V as the peak; for a true peak-to-peak of 20 V the peak is 10 V, so RMS = 7.07 V and average = 6.37 V. <!-- verify -->
+   explanation: This is the printed key, which treats 20 V as the peak; for a true peak-to-peak of 20 V the peak is 10 V, so RMS = 7.07 V and average = 6.37 V. 
 
 2. **একটি তরঙ্গের পিরিয়ড ১০ মিলি সেকেন্ড হলে এটির ফ্রিকুয়েন্সি কত?** *[BDCCL Assistant Manager (Transmission) 2022 compact it 70 (ET: N/A)], [BDCCL Assistant Manager (Transmission) 2022 compact it 34 (ET: BUET)]*  
    (ক) ১০ হার্টজ  
