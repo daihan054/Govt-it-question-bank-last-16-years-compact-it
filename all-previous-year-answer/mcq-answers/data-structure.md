@@ -713,27 +713,21 @@
    answer: d — 5  
    explanation: 11 nodes in a full binary tree means 5 internal nodes, and putting one internal node per level stretches the height to 5.
 
-11. **The following method, which is intended to find the maximum element of the integer array, is incorrect.[ অ্যারোর সর্বোচ্চ মান খুঁজে বের করার নিচের মেথডটি ভুল কেন? ] public int max(int[]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 511-512]]*  
-   a) \{
-
-    int max = 0;
-
-    for(int i = 0; i <
-   a. length; i++) \{
-
-        if(a[i] > max)
-
-            max = a[i];
-
-    \}
-
-    return max;
-
-\}
-   (a) It fails whenever the array contains a 0
-   (b) It fails whenever the array contains a negative number
-   (c) It fails whenever the array contains only negative numbers
-   (d) It fails whenever the first element of the array is the largest
+11. **The following method, which is intended to find the maximum element of the integer array, is incorrect.[ অ্যারোর সর্বোচ্চ মান খুঁজে বের করার নিচের মেথডটি ভুল কেন? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 511-512]]*  
+    ```java
+    public int max(int[] a) {
+        int max = 0;
+        for(int i = 0; i < a.length; i++) {
+            if(a[i] > max)
+                max = a[i];
+        }
+        return max;
+    }
+    ```
+    (a) It fails whenever the array contains a 0
+    (b) It fails whenever the array contains a negative number
+    (c) It fails whenever the array contains only negative numbers
+    (d) It fails whenever the first element of the array is the largest
 
    answer: c — It fails whenever the array contains only negative numbers  
    explanation: max starts at 0, so if every element is below 0 no element ever beats it and the method wrongly returns 0; it should start from a[0].

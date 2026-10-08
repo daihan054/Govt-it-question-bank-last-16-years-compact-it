@@ -700,6 +700,9 @@
 
 9. **নিচের কোনটি সরল বাক্য?** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 31 (ET: BUET)]*
 
+   answer: [Missing]
+   explanation: [Content missing in source]
+
 10. **সাধুভাষা থেকে চলিত বাংলায় লিখতে কোন পদযুগলের পরিবর্তন ঘটে?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*  
    a) বিশেষ্য ও বিশেষণ  
    b) সর্বনাম ও ক্রিয়া  

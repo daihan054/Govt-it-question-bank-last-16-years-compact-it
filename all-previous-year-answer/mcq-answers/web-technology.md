@@ -175,19 +175,22 @@
    explanation: Laravel is a PHP MVC framework; Django is Python and Spring is Java.
 
 3. **What will be the output of the following PHP code? <?php "Hello World" ?>** *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*  
-   A) Error  
-   B) Hello World  
-   C) Nothing  
-   D) None of this  
-   16. What is the output of the code shown?  
-   %(qty)d more %(food)s'%{'qty':1,'food':'spam'} *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*  
-   A) Error  
-   B) 1 more spam  
-   C) No output  
-   D) 1 more foods
+    A) Error  
+    B) Hello World  
+    C) Nothing  
+    D) None of this  
 
-   answer: C — Nothing  
-   explanation: The string is just an expression that is never echoed or printed, so the page stays blank. The stray Python item pasted here answers (B) 1 more spam, since the dictionary fills the named format fields.
+    answer: C — Nothing  
+    explanation: The string is just an expression that is never echoed or printed, so the page stays blank.
+
+3.1. **What is the output of the code shown? `%(qty)d more %(food)s'%{'qty':1,'food':'spam'}`** *[Probashi Kallyan Bank Programmer: 2019 compact it 211 (ET: AUST)]*  
+    A) Error  
+    B) 1 more spam  
+    C) No output  
+    D) 1 more foods
+
+    answer: B — 1 more spam  
+    explanation: In Python, the dictionary fills the named format fields.
 
 4. **Which is correct for concatenation in PHP?** *[Bangladesh Bank Assistant Programmer 2016 compact it 244 (ET: N/A)]*  
    A) $add = Sadd+1  

@@ -41,6 +41,9 @@
    (গ) ১১টি  
    (ঘ) ১৮টি
 
+   answer: [Missing]
+   explanation: [Content missing in source]
+
 4. **Lami's Theorem কি ধরনের বলের ক্ষেত্রে প্রযোজ্য?** *[BPSC Senior Instructor (MEW) 2021 compact it 143 (ET: N/A)]*  
    (ক) সমতলীয় বল  
    (খ) সমবিন্দু বল  
@@ -176,15 +179,17 @@
    (b) \text{PV}^\gamma = \text{constant}  
    (c) \text{PV}^\alpha = \text{constant}  
    (d) \text{PV}^\circ = \text{constant}
-
-**আপেক্ষিক তাপের একক কি ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
-   ক. \\text\{J/Kg\}
-   খ. \\text\{Pa-5\}
-   গ. \\text\{J/Kg-K\}
-   ঘ. উপরের সবগুলি
-
    answer: b — PV^γ = constant  
    explanation: In an adiabatic process no heat is exchanged, and the pressure-volume relation follows PV^γ = constant with γ = Cp/Cv.
+
+9. **আপেক্ষিক তাপের একক কি ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
+   ক. \text{J/Kg}
+   খ. \text{Pa-5}
+   গ. \text{J/Kg-K}
+   ঘ. উপরের সবগুলি
+
+   answer: গ — J/Kg-K
+   explanation: Specific heat capacity is the amount of heat energy required to raise the temperature of a substance per unit of mass, measured in J/(kg·K).
 
 ### Off-topic / Misplaced (2)
 

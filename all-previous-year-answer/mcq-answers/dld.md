@@ -152,19 +152,21 @@
    a) An exclusive logical sum of N with 0Fh  
    b) A negative logical product of N with 0Fh  
    c) A logical product of N with 0Fh  
-   d) A logical sum of N with 0Fh  
-   60. Consider the following relational database–  
-   *Order (OrderNumber, OrderDate, Promised Date)*  
-   *Orderline (OrderNumber, ProductID, QuantityOrdered)*  
-   *Product (Product ID Description, Price)*  
-   What types of relationship exists in the following Order line table? *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 132 (ET: N/A)]*  
-   a) One to One  
-   b) One to Many  
-   c) Many to Many  
-   d) Many to One
+    answer: c — A logical product of N with 0Fh  
+    explanation: ANDing with 0Fh keeps every lower bit as it was and clears only the upper four.
 
-   answer: c — A logical product of N with 0Fh  
-   explanation: ANDing with 0Fh keeps every lower bit as it was and clears only the upper four. The stray item pasted here answers (c) Many to Many, since Orderline is the junction table between Order and Product.
+15.1. **Consider the following relational database–**
+    *Order (OrderNumber, OrderDate, Promised Date)*  
+    *Orderline (OrderNumber, ProductID, QuantityOrdered)*  
+    *Product (Product ID Description, Price)*  
+    **What types of relationship exists in the following Order line table?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 132 (ET: N/A)]*  
+    a) One to One  
+    b) One to Many  
+    c) Many to Many  
+    d) Many to One
+
+    answer: c — Many to Many
+    explanation: Orderline is the junction table between Order and Product, establishing a Many to Many relationship between them.
 
 16. **Which of the following values is the correct value of this hexadecimal code 1F.01B?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 137 (ET: N/A)]*  
    a. 35.0065918  
@@ -518,6 +520,9 @@
    C) NAND  
    D) None
 
+   answer: [Missing]
+   explanation: [Content missing in source]
+
 10. **The OR, XOR & AND functions can be performed by ____ of the computer in a CPU.** *[BREB Assistant Junior Engineer (IT) 2019 compact it 219 (ET: N/A)]*  
    A) ALU  
    B) CU  
@@ -580,6 +585,9 @@
    c) Schottky Diode  
    d) SCR
 
+   answer: [Missing]
+   explanation: [Content missing in source]
+
 ## Sequential Circuits (Flip-Flops) (6)
 
 1. **In which flip flop the present input will be the next output?** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*  
@@ -640,6 +648,9 @@
    b) AB+A(B+C) + B(B+C)  
    c) AC+A(B+C) + B(B+C)  
    d) BC+C(B+C) + B(B+C)
+
+   answer: [Missing]
+   explanation: [Content missing in source]
 
 6. **যে বর্তনী ১-বিট ডাটা সংরক্ষণ করতে পারে তা হলো-** *[BPSC Assistant Network Engineer 2019 compact it 195 (ET: N/A)]*  
    A) রেজিস্টার  

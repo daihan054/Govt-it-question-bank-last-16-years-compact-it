@@ -95,20 +95,22 @@
    explanation: ARP maps a known layer-3 IP address to the layer-2 MAC address needed to build the frame.
 
 8. **The combination of an IP address and a port number is known as ____.** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 86 (ET: N/A)]*  
-   a. network number  
-   b. socket address  
-   c. subnet mask number  
-   d. MAC address  
-   16. An n x n array v is- defined as follows;  
-   v[i, j]=i-j for all i, j, 1<=i <=n, 1<=j <=n  
-   The sum of the elements of the array v is- *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 86 (ET: N/A)]*  
-   a. 0  
-   b. n-1  
-   c. n^2-3n+2  
-   d. n^2(n+1)/2
+    a. network number  
+    b. socket address  
+    c. subnet mask number  
+    d. MAC address  
 
-   answer: b — socket address  
-   explanation: IP address plus port number is called a socket address. The stray item pasted here: the sum of v[i,j] = i-j is (a) 0, because every (i-j) cancels with (j-i).
+    answer: b — socket address  
+    explanation: IP address plus port number is called a socket address.
+
+8.1. **An n x n array v is- defined as follows; v[i, j]=i-j for all i, j, 1<=i <=n, 1<=j <=n. The sum of the elements of the array v is-** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 86 (ET: N/A)]*  
+    a. 0  
+    b. n-1  
+    c. n^2-3n+2  
+    d. n^2(n+1)/2
+
+    answer: a — 0  
+    explanation: The sum of v[i,j] = i-j is 0, because every (i-j) cancels with (j-i).
 
 9. **Handshaking procedure takes place in ________.** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 179 (ET: N/A)]*  
    a) TCP  
@@ -2208,6 +2210,9 @@
    b) RZ  
    c) Manchester  
    d) AMI
+
+   answer: [Missing]
+   explanation: [Content missing in source]
 
 9. **ইন্টারনেটে নেটওয়ার্কে Media Access করার জন্য কোন পদ্ধতি ব্যবহৃত হয়?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 188 (ET: N/A)], [BPSC Assistant Network Engineer 2019 compact it 196 (ET: N/A)]*  
    A) CSMA/CD  

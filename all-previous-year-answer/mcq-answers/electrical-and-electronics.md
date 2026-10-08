@@ -755,6 +755,9 @@
    c) Higher Signal Power  
    d) None
 
+   answer: [Missing]
+   explanation: [Content missing in source]
+
 ### Off-topic / Misplaced (1)
 
 1. **In a two-level memory hierarchy, the access time of the memory is 12 nanoseconds, and the access time of the main memory is 1.5 microseconds. The hit ratio is 0.98. What is the average access time of the two-level memory system?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*  
@@ -984,6 +987,9 @@
    b) 0.5\text{ Watt}  
    c) 18\text{ Watt}  
    d) 0.0631\text{ Watt}
+
+   answer: [Missing]
+   explanation: [Content missing in source]
 
 8. **সিগন্যালের পারস্পরিক রূপান্তর করে-** *[BREB Assistant Junior Engineer (IT) 2019 compact it 218 (ET: N/A)]*  
    A) মডেম  

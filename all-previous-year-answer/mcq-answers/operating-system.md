@@ -652,18 +652,22 @@
    b) 3  
    c) 2  
    d) None  
-   5. Consider the following table named “Course”-  
-   | Course Title | Content |  
-   |---|---|  
-   | Web Programming | Python, CSS, JS |  
-   What is the main problem/anomalies in the Course table? *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 164 (ET: N/A)]*  
+
+   answer: c — 2  
+   explanation: Deadlock is impossible while 6 ≥ N(3-1)+1, so 2N ≤ 5 and N can be at most 2.
+
+6. **Consider the following table named “Course”-**  
+    | Course Title | Content |  
+    |---|---|  
+    | Web Programming | Python, CSS, JS |  
+    **What is the main problem/anomalies in the Course table?** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 164 (ET: N/A)]*  
    a) Attribute name is not correct  
    b) Table is larger  
    c) Attribute has multiple value  
    d) It has functional dependency
 
-   answer: c — 2  
-   explanation: Deadlock is impossible while 6 ≥ N(3-1)+1, so 2N ≤ 5 and N can be at most 2. The stray item pasted here answers (c) — the Content attribute holds multiple values, breaking 1NF.
+   answer: c — Attribute has multiple value
+   explanation: The Content attribute holds multiple values, breaking 1NF.
 
 6. **The request and release of resources are-** *[BPSC Assistant Maintenance Engineer 2019 compact it 194 (ET: N/A)]*  
    (a) Command line  

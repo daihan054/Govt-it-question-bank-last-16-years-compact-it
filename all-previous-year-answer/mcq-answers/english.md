@@ -285,6 +285,9 @@
    I will always remember you standing by me and offering me encouragement.  
    (a) (b) (c) (d)
 
+   answer: [Missing]
+   explanation: [Content missing in source]
+
 2. **Select the correct sentence from the following options.** *[Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)]*  
    (a) The man was tall who stole my bag  
    (b) The man stole my bag who was tall  

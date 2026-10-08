@@ -1003,9 +1003,7 @@
    explanation: Alice encrypts with the recipient's freely published public key, and only Bob's matching private key can decrypt it.
 
 19. **** *[Dhaka Power Distribution Company Limited Assistant Engineer (ICT) Exam Date: 17.10.2025 Time: 1 Hour, Total Marks: 100 (MCQ: 20, Written: 8×10 = 80) [bitbox it book 233]]*  
-   (a) Given the following traversals of a binary tree: Preorder: 3, 9, 20, 17,  
-   6. In order: 9, 3, 17, 20,  
-   6. Determine whether a binary tree can be constructed from the given traversals. If possible, construct the tree.
+    (a) Given the following traversals of a binary tree: Preorder: 3, 9, 20, 17, 6. In order: 9, 3, 17, 20, 6. Determine whether a binary tree can be constructed from the given traversals. If possible, construct the tree.
 
    answer: Yes — root 3, with 9 on the left and 20 on the right; 20 has 17 on its left and 6 on its right  
    explanation: Preorder gives the root first and inorder splits the remaining nodes into left and right subtrees, and a preorder plus inorder pair always determines the tree uniquely.
@@ -1160,12 +1158,18 @@ int main() \{
 
 31. **Query.** *[Bakhrabad Gas Distribution Company limited (BGDCL) Post: Assistant Engineer Date: 15 March, 2024 Exam Taker: BUET Marks: 20 MCQ; Written: 5\*8=40 [bitbox it book 381]]*
 
+   answer: [Missing]
+   explanation: [Content missing in source]
+
 32. **We have a library and library has number of books. Each book has a title, an ISBN number, and an author. You are asked to design a software system for managing a library. The system should be able to keep track of the total number of books in the library and the number of books that have been borrowed.** *[Bakhrabad Gas Distribution Company limited (BGDCL) Post: Assistant Engineer Date: 15 March, 2024 Exam Taker: BUET Marks: 20 MCQ; Written: 5\*8=40 [bitbox it book 383]]*
 
    answer: A Book class (title, ISBN, author, isBorrowed) and a Library class holding a collection of books with counters  
    explanation: Library keeps totalBooks and borrowedCount, and its borrow(isbn) and return(isbn) methods flip the book's isBorrowed flag and adjust the counters, so available = totalBooks - borrowedCount.
 
 33. **Find the shortest path.** *[Bangladesh Power Development Board Post: Assistant Engineer (ICT); Date: 10 May, 2024; Exam Taker: BUET MCQ:60, Dept:40 [bitbox it book 395-396]]*
+
+   answer: [Missing]
+   explanation: [Content missing in source]
 
 34. **৩ ইনপুট বিশিষ্ট NAND গেট এর একটি ইনপুট ০ হলে আউটপুট কত?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 404]]*  
    ক. ০  
@@ -1211,6 +1215,9 @@ int main() \{
    explanation: বারবার লাগে এমন নির্দেশ ও ডেটা ক্যাশে রাখা হয়; ক্যাশ ছোট হলে হিট রেশিও কমে, বেশি বার ধীরগতির RAM থেকে আনতে হয় এবং প্রসেসর অপেক্ষায় বসে থেকে সামগ্রিক গতি কমে যায়।
 
 41. **নিম্নে অঙ্কিত 4x1 Multiplexer এর আউটপুট লিখুন।** *[Petro bangla (Bangladesh Oil, Gas & Mineral Corporation) Post: Sub Assistant Enginner; Date: 07 June, 2024 Exam Taker: BUET; Total:MCQ:20, Written:40 [bitbox it book 477]]*
+
+   answer: [Missing]
+   explanation: [Content missing in source]
 
 42. **In which flip-flop will be the next output?[ কোন ফ্লিপ-ফ্লপে পরবর্তী আউটপুট (Next Output) নির্ধারিত হবে? ] __D-input__
 

@@ -227,6 +227,9 @@
    (c) 8  
    (d) infinite
 
+   answer: [Missing]
+   explanation: [Content missing in source]
+
 13. **What will be the output of the following “C” code fragment?** *[NPCBL Executive Trainee (Software) 2023 compact it 40 (ET: N/A)]*
    ```c
    x=0;
@@ -665,30 +668,38 @@
    explanation: The do-while body runs before the condition is tested, guaranteeing one execution.
 
 11. **Which of the following correctly shows the hierarchy of algorithm operation in C?** *[Combined Bank Maintenance Engineer 2018 compact it 227 (ET: N/A)]*  
-   A) /*+-  
-   B) *-/+  
-   C) +-/*  
-   D) /*+-  
-   25. Consider the following code
-   ```c
-   #include<stdio.h>
-   int main (int argc, char *argv[]){
-   return 0;}
-   ```
-   What is the maximum length of character array argv in the above code? *[Combined Bank Maintenance Engineer 2018 compact it 227 (ET: N/A)]*  
-   A) 0  
-   B) 1  
-   C) Undefined  
-   D) -1  
-   26. Which is the value of “d” after this line of code has been executed?  
-   double d = Math.round(2.5+math.random()); *[Combined Bank Maintenance Engineer 2018 compact it 227 (ET: N/A)]*  
-   A) 2  
-   B) 2.5  
-   C) 3  
-   D) 4
+    A) /*+-  
+    B) *-/+  
+    C) +-/*  
+    D) /*+-  
 
-   answer: A — /*+-  
-   explanation: In C, * and / share the highest precedence here, then + and -, so the order is / * + - (option D is the same text). The two stray items pasted into this entry answer as: argv length — C (Undefined), and Math.round(2.5+Math.random()) — C (3).
+    answer: A — /*+-  
+    explanation: In C, * and / share the highest precedence here, then + and -, so the order is / * + - (option D is the same text).
+
+12. **Consider the following code**
+    ```c
+    #include<stdio.h>
+    int main (int argc, char *argv[]){
+    return 0;}
+    ```
+    **What is the maximum length of character array argv in the above code?** *[Combined Bank Maintenance Engineer 2018 compact it 227 (ET: N/A)]*  
+    A) 0  
+    B) 1  
+    C) Undefined  
+    D) -1  
+
+    answer: C — Undefined  
+    explanation: The length of the array depends on the command line arguments passed to the program, so it is undefined at compile time.
+
+13. **Which is the value of “d” after this line of code has been executed?**
+    `double d = Math.round(2.5+math.random());` *[Combined Bank Maintenance Engineer 2018 compact it 227 (ET: N/A)]*  
+    A) 2  
+    B) 2.5  
+    C) 3  
+    D) 4
+
+    answer: C — 3  
+    explanation: math.random() returns a value between 0.0 and 1.0. So 2.5 + math.random() is between 2.5 and 3.5. Math.round() rounds it to the nearest integer, which will be 3.
 
 12. **What is an example of iteration in C?** *[Combined 3 Bank Assistant Programmer 2018 compact it 231 (ET: N/A)]*  
    A) for  
@@ -933,22 +944,22 @@
    explanation: Any switch can be rewritten as a chain of if-else statements testing the same expression against each case value.
 
 7. **Suppose a C program has floating constant 1.414, what's the best way to convert it as a float data type?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 203 (ET: AUST)]*  
-   A) (float)1.414  
-   B) float (1.414)  
-   C) 1.414f or 1.414F  
-   D) None of these  
-   3. Consider the following variable declarations and definitions in C:  
-   (i) int var_9=1  
-   (ii) int 9_var=2  
-   (iii) int _=3  
-   Choose the correct statement w.r.t above variables. *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 203 (ET: AUST)]*  
-   A) Both (i) and (ii) are valid  
-   B) Only (i) is valid  
-   C) Both (i) and (iii) are valid  
-   D) All of these
+    A) (float)1.414  
+    B) float (1.414)  
+    C) 1.414f or 1.414F  
+    D) None of these  
 
-   answer: C — 1.414f or 1.414F  
-   explanation: An unsuffixed floating constant is a double; the f or F suffix makes it a float without a cast. For the stray item pasted here: C — both (i) and (iii) are valid, since an identifier cannot begin with a digit but _ alone is legal.
+    answer: C — 1.414f or 1.414F  
+    explanation: An unsuffixed floating constant is a double; the f or F suffix makes it a float without a cast.
+
+8. **Consider the following variable declarations and definitions in C: (i) int var_9=1 (ii) int 9_var=2 (iii) int _=3. Choose the correct statement w.r.t above variables.** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 203 (ET: AUST)]*  
+    A) Both (i) and (ii) are valid  
+    B) Only (i) is valid  
+    C) Both (i) and (iii) are valid  
+    D) All of these
+
+    answer: C — Both (i) and (iii) are valid  
+    explanation: An identifier cannot begin with a digit but _ alone is legal. So (i) and (iii) are valid, but (ii) is not.
 
 8. **Variable which use same name in whole program and in its all routines thus best classified as-** *[Probashi Kallyan Bank Programmer: 2019 compact it 213 (ET: AUST)]*  
    A) middle variable  
@@ -969,31 +980,39 @@
    explanation: scanf needs %lf for a double; %f reads a float.
 
 10. **Which one of the following is not a valid identifier?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 235 (ET: N/A)]*  
-   A) _compact  
-   B) compact  
-   C) com-pact  
-   D) com_pact  
-   17. Consider the following code
-   ```c
-   #include<stdio.h>
-   int main (int argc, char *argv[]){
-   return 0;
-   }
-   ```
-   What is the maximum length of character array argv in the above code? *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 236 (ET: N/A)]*  
-   A) 0  
-   B) 1  
-   C) Undefined  
-   D) -1  
-   18. Which is the value of “d” after this line of code has been executed?  
-   double d=Math.round(2.5+Math.random()); *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 236 (ET: N/A)]*  
-   A) 2  
-   B) 2.5  
-   C) 3  
-   D) 4
+    A) _compact  
+    B) compact  
+    C) com-pact  
+    D) com_pact  
 
-   answer: C — com-pact  
-   explanation: A hyphen is not allowed in an identifier — only letters, digits and underscore, and it may not start with a digit. The two stray items pasted here answer as: argv length — C (Undefined), and Math.round(2.5+Math.random()) — C (3).
+    answer: C — com-pact  
+    explanation: A hyphen is not allowed in an identifier — only letters, digits and underscore, and it may not start with a digit.
+
+10.1. **Consider the following code**
+    ```c
+    #include<stdio.h>
+    int main (int argc, char *argv[]){
+    return 0;
+    }
+    ```
+    **What is the maximum length of character array argv in the above code?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 236 (ET: N/A)]*  
+    A) 0  
+    B) 1  
+    C) Undefined  
+    D) -1  
+
+    answer: C — Undefined  
+    explanation: The length of the array depends on the command line arguments passed to the program, so it is undefined at compile time.
+
+10.2. **Which is the value of “d” after this line of code has been executed?**
+    `double d=Math.round(2.5+Math.random());` *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 236 (ET: N/A)]*  
+    A) 2  
+    B) 2.5  
+    C) 3  
+    D) 4
+
+    answer: C — 3  
+    explanation: Math.random() returns a value between 0.0 and 1.0. So 2.5 + Math.random() is between 2.5 and 3.5. Math.round() rounds it to the nearest integer, which will be 3.
 
 11. **Which of the following correctly shows the hierarchy of algorithm operation in C?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 236 (ET: N/A)]*  
    A) /*+-  

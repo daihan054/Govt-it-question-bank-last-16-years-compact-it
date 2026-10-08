@@ -130,21 +130,22 @@
    explanation: DROP TABLE removes the whole table and its structure; DELETE only removes rows.
 
 11. **Which of the following command is a type of Data Definition language command?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 128 (ET: N/A)]*  
-   a) Create  
-   b) Update  
-   c) Deleted  
-   d) Select  
-   24. Let transaction T1 has obtained a shared mode lock S on data item Q and transaction T2 has obtained an exclusive mode lock X on data item R. Consider the following statement.  
-   I: T1 can read Q but cannot write Q.  
-   II: T2 can read R but cannot write R.  
-   Which of the above statements is / are valid? *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 128 (ET: N/A)]*  
-   a) Only I  
-   b) Only II  
-   c) Both I and II  
-   d) Neither I nor II
+    a) Create  
+    b) Update  
+    c) Deleted  
+    d) Select  
 
-   answer: a — Create  
-   explanation: CREATE defines a new object, which is DDL. The stray item pasted here answers (a) Only I: a shared lock allows reading but not writing, while an exclusive lock allows both reading and writing.
+    answer: a — Create  
+    explanation: CREATE defines a new object, which is DDL.
+
+12. **Let transaction T1 has obtained a shared mode lock S on data item Q and transaction T2 has obtained an exclusive mode lock X on data item R. Consider the following statement. I: T1 can read Q but cannot write Q. II: T2 can read R but cannot write R. Which of the above statements is / are valid?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 128 (ET: N/A)]*  
+    a) Only I  
+    b) Only II  
+    c) Both I and II  
+    d) Neither I nor II
+
+    answer: a — Only I  
+    explanation: A shared lock allows reading but not writing, while an exclusive lock allows both reading and writing. So statement I is valid and statement II is invalid.
 
 12. **Which one is the correct SQL statement to find the second highest mark from STUDENT database contains the marks of all students?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)]*  
    a) Select MAX(marks) from *STUDENT* WHERE marks NOT IN (select MAX(marks) from *STUDENT*  
@@ -1343,6 +1344,9 @@
    c) 2NF  
    d) 1NF
 
+   answer: [Missing]
+   explanation: [Content missing in source]
+
 13. **Why do we need to normalize a database?** *[Sonali & Janata Bank Assistant Programmer 2018 compact it 240 (ET: N/A)]*  
    A) To remove redundancy  
    B) To make data meaningful  
@@ -1823,6 +1827,9 @@
    c) 19.02  
    d) 1.03
 
+   answer: [Missing]
+   explanation: [Content missing in source]
+
 4. **Which one is not unary operator in relational algebra?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 157 (ET: N/A)]*  
    A) Select  
    B) Project  
@@ -1993,26 +2000,30 @@
 ## Indexing & Query Optimization (6)
 
 1. **Which one make data access from a database faster?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xx (ET: DU)]*  
-   (a) Indexing  
-   (b) Normalization  
-   (c) Denormalization  
-   (d) All of the above  
-   25. Priority Scheduling (Non-Preemptive) with No Arrival Time Consider the following set of processes with their burst times and priorities:  
-   | Process | Burst Time (BT) | Priority |  
-   |---|---|---|  
-   | P1 | 10 | 3 |  
-   | P2 | 1 | 1 |  
-   | P3 | 2 | 4 |  
-   | P4 | 1 | 5 |  
-   | P5 | 5 | 2 |  
-   Using Non-Preemptive Priority Scheduling (lower number = higher priority), what is the Average Turnaround Time (TAT)? *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xx (ET: DU)]*  
-   (a) 10  
-   (b) 8.6  
-   (c) 12  
-   (d) 9.2
+    (a) Indexing  
+    (b) Normalization  
+    (c) Denormalization  
+    (d) All of the above  
 
-   answer: a — Indexing  
-   explanation: An index gives a direct path to matching rows instead of scanning the table. The stray scheduling item pasted here answers (c) 12: running P2, P5, P1, P3, P4 by priority gives completion times 1, 6, 16, 18, 19 and an average TAT of 60/5 = 12.
+    answer: a — Indexing  
+    explanation: An index gives a direct path to matching rows instead of scanning the table.
+
+1.1. **Priority Scheduling (Non-Preemptive) with No Arrival Time Consider the following set of processes with their burst times and priorities:**
+    | Process | Burst Time (BT) | Priority |  
+    |---|---|---|  
+    | P1 | 10 | 3 |  
+    | P2 | 1 | 1 |  
+    | P3 | 2 | 4 |  
+    | P4 | 1 | 5 |  
+    | P5 | 5 | 2 |  
+    **Using Non-Preemptive Priority Scheduling (lower number = higher priority), what is the Average Turnaround Time (TAT)?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xx (ET: DU)]*  
+    (a) 10  
+    (b) 8.6  
+    (c) 12  
+    (d) 9.2
+
+    answer: c — 12
+    explanation: running P2, P5, P1, P3, P4 by priority gives completion times 1, 6, 16, 18, 19 and an average TAT of 60/5 = 12.
 
 2. **Related records of the different relations can be stored on the same block using which file organization technique?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 130 (ET: N/A)]*  
    a) Heap file organization  
