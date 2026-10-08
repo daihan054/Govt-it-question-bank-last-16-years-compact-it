@@ -276,7 +276,7 @@
    D) COMPARE
 
    answer: B — ANY  
-   explanation: ANY compares a value against every value a subquery returns and is true if the comparison holds for at least one of them. <!-- verify -->
+   explanation: ANY compares a value against every value a subquery returns and is true if the comparison holds for at least one of them. 
 
 26. **In SQL, the ________ command is used to recompile a view.** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 206 (ET: AUST)], [Probashi Kallyan Bank Assistant Programmer: 2019 compact it 216 (ET: AUST)]*  
    A) COMPILE VIEW  
@@ -429,7 +429,7 @@
    d. 64
 
    answer: d — 64  
-   explanation: Listing the table three times makes a Cartesian product, so the count is n³; with 4 rows in Employee that is 64. <!-- verify -->
+   explanation: Listing the table three times makes a Cartesian product, so the count is n³; with 4 rows in Employee that is 64. 
 
 6. **Table Employee has 10 records. It has a non-NULL SALARY column which is also UNIQUE. The SQL statement** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 88 (ET: N/A)]*
    ```sql
@@ -982,7 +982,7 @@
    d) None of the above
 
    answer: c — Host side  
-   explanation: In a two-tier design the client host runs the user interface and application logic while the server only manages the data. <!-- verify -->
+   explanation: In a two-tier design the client host runs the user interface and application logic while the server only manages the data. 
 
 7. **LGWR process writes information into-** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 112 (ET: N/A)]*  
    a) Database files  
@@ -1081,7 +1081,7 @@
    (d) Candidate keys and Primary keys are similar
 
    answer: b — Candidate keys and Unique Keys are similar  
-   explanation: Every candidate key uniquely identifies a row and is enforced by a UNIQUE constraint; a super key need not be minimal and a primary key is just the one candidate key chosen. <!-- verify -->
+   explanation: Every candidate key uniquely identifies a row and is enforced by a UNIQUE constraint; a super key need not be minimal and a primary key is just the one candidate key chosen. 
 
 18. **The collection of information stored in the database at a particular moment is called-** *[Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 165 (ET: N/A)]*  
    a) Schema  
@@ -1541,7 +1541,7 @@
    d) Referential constraint
 
    answer: d — Referential constraint  
-   explanation: Referential integrity is the constraint that a foreign key value must match an existing primary key value or be null, and it is enforced through foreign keys. <!-- verify -->
+   explanation: Referential integrity is the constraint that a foreign key value must match an existing primary key value or be null, and it is enforced through foreign keys. 
 
 4. **Needing to assess the validity of assumed referential integrity constraints on foreign keys is a(n) _________ of normalization.** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 113 (ET: N/A)]*  
    a) advantage  
