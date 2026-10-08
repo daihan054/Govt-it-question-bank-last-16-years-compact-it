@@ -1429,50 +1429,71 @@
    (c) সংলাপের অনুপযোগী  
    (d) শব্দবিন্যাস সুনির্দিষ্ট
 
-**কোনটি ফারসি শব্দ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
+   answer: b — তদ্ভব শব্দবহুল  
+   explanation: সাধু রীতি তৎসম শব্দবহুল ও গুরুগম্ভীর; তদ্ভব ও চলিত শব্দের প্রাধান্য চলিত রীতির বৈশিষ্ট্য।
+
+3. **কোনটি ফারসি শব্দ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
    ক. মুসাফির
    খ. তকদির
    গ. পেরেশান
    ঘ. মজলুম
 
-**নিচের কোন শব্দটি অন্যদের সঙ্গে সঙ্গতিপূর্ণ নয়?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. ত্রিভুজ
-   খ বৃত্ত
-   গ. ডিম্বাকার
-   ঘ গোলক
+   answer: [None/Missing]
+   explanation: [None/Missing]
 
-**সঙ্গতিপূর্ণ শব্দ দিয়ে শূন্যস্থান পূরণ করুন- কাপ : ঠোঁট :: পাখি : ...?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+4. **নিচের কোন শব্দটি অন্যদের সঙ্গে সঙ্গতিপূর্ণ নয়?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. ত্রিভুজ
+   খ. বৃত্ত
+   গ. ডিম্বাকার
+   ঘ. গোলক
+
+   answer: ঘ — গোলক
+   explanation: ত্রিভুজ, বৃত্ত ও ডিম্বাকার হলো দ্বিমাত্রিক (2D) আকৃতি, কিন্তু গোলক ত্রিমাত্রিক (3D) বস্তু।
+
+5. **সঙ্গতিপূর্ণ শব্দ দিয়ে শূন্যস্থান পূরণ করুন- কাপ : ঠোঁট :: পাখি : ...?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
    ক. ঘাস
    খ. বন
    গ. ঠোঁট
-   ঘ ঝোপঝাড়
+   ঘ. ঝোপঝাড়
 
-**সঙ্গতিপূর্ণ শব্দ দিয়ে শূন্যস্থান পূরণ কর- দ্বিপদ : চতুষ্পদ :: উটপাখি : ........?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   answer: গ — ঠোঁট
+   explanation: মানুষ কাপ থেকে ঠোঁট দিয়ে পান করে, তেমনি পাখির ঠোঁট (beak) হলো তার গ্রহণ করার অঙ্গ।
+
+6. **সঙ্গতিপূর্ণ শব্দ দিয়ে শূন্যস্থান পূরণ কর- দ্বিপদ : চতুষ্পদ :: উটপাখি : ........?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
    ক. বিড়াল
-   খ ক্যাঙ্গারু
+   খ. ক্যাঙ্গারু
    গ. পেঙ্গুইন
-   ঘ হাঁস
+   ঘ. হাঁস
 
-**নিচের বিকল্পগুলোর মধ্যে থেকে প্রদত্ত শব্দটির সমার্থক শব্দ বেছে নিন। 'Autopsy'** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   answer: ক — বিড়াল
+   explanation: উটপাখি হলো দ্বিপদ প্রাণীর উদাহরণ, তাই শূন্যস্থানে একটি চতুষ্পদ প্রাণীর উদাহরণ হিসেবে 'বিড়াল' বসবে।
+
+7. **নিচের বিকল্পগুলোর মধ্যে থেকে প্রদত্ত শব্দটির সমার্থক শব্দ বেছে নিন। 'Autopsy'** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
    ক. Diagnosis
-   খ Rebuild
+   খ. Rebuild
    গ. Manufacture
-   ঘ Postmortem
+   ঘ. Postmortem
 
-**নিচে প্রদত্ত শব্দটির সম্পূর্ণ বিপরীত অর্থ প্রকাশ করে এমন শব্দটি নির্বাচন করুন। 'FRAUDULENT'** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   answer: ঘ — Postmortem
+   explanation: Autopsy মানে ময়নাতদন্ত, যা Postmortem-এর সমার্থক।
+
+8. **নিচে প্রদত্ত শব্দটির সম্পূর্ণ বিপরীত অর্থ প্রকাশ করে এমন শব্দটি নির্বাচন করুন। 'FRAUDULENT'** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
    ক. Candid
    খ. Direct
    গ. Forthright
    ঘ. Genuine
 
-**নিচের শব্দজোড়াগুলোর মধ্যে কোনটি ভিন্ন ধরনের সম্পর্কযুক্ত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   answer: ঘ — Genuine
+   explanation: Fraudulent মানে প্রতারণাপূর্ণ বা জাল, এর বিপরীত হলো Genuine বা খাঁটি।
+
+9. **নিচের শব্দজোড়াগুলোর মধ্যে কোনটি ভিন্ন ধরনের সম্পর্কযুক্ত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
    ক. Kind : Cruel
    খ. Slow : Sluggish
    গ. Stale : Fresh
    ঘ. Truth : Lie
 
-   answer: b — তদ্ভব শব্দবহুল  
-   explanation: সাধু রীতি তৎসম শব্দবহুল ও গুরুগম্ভীর; তদ্ভব ও চলিত শব্দের প্রাধান্য চলিত রীতির বৈশিষ্ট্য।
+   answer: খ — Slow : Sluggish
+   explanation: Kind:Cruel, Stale:Fresh, Truth:Lie বিপরীতার্থক জোড়া, কিন্তু Slow ও Sluggish সমার্থক।
 
 3. **The poem 'Shadhinota Tumi' is written by— [ ‘স্বাধীনতা তুমি’ কবিতাটি কার লেখা? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 343]]*  
    (a) Kazi Nazrul Islam  
@@ -2483,14 +2504,17 @@
    (c) সেলিম আল দীন  
    (d) মুনীর চৌধুরী
 
-**কোনটি রবীন্দ্রনাথ ঠাকুরের প্রবন্ধগ্রন্থ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
+   answer: d — মুনীর চৌধুরী  
+   explanation: মুনীর চৌধুরী কারাবন্দি অবস্থায় ভাষা আন্দোলনের পটভূমিতে 'কবর' নাটকটি লেখেন।
+
+108. **কোনটি রবীন্দ্রনাথ ঠাকুরের প্রবন্ধগ্রন্থ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
    ক. কালান্তর
    খ. চিত্রা
    গ. বলাকা
    ঘ. সোনার তরি
 
-   answer: d — মুনীর চৌধুরী  
-   explanation: মুনীর চৌধুরী কারাবন্দি অবস্থায় ভাষা আন্দোলনের পটভূমিতে 'কবর' নাটকটি লেখেন।
+   answer: ক — কালান্তর
+   explanation: কালান্তর রবীন্দ্রনাথের একটি প্রবন্ধগ্রন্থ। চিত্রা, বলাকা, ও সোনার তরী কাব্যগ্রন্থ।
 
 108. **‘জীবন আমার বোন’ কোন ধরণের সাহিত্যকর্ম?** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 341]]*  
    (a) নাটক  
