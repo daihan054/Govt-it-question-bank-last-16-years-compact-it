@@ -369,14 +369,17 @@
    c. Is harmful  
    d. Converts the amplifier into an oscillator
 
-**আদর্শ ভোল্টেজ উৎসের অভ্যন্তরীণ রোধ কত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   answer: a — Reduces the gain  
+   explanation: Negative feedback trades gain for benefits — better stability, wider bandwidth and lower distortion.
+
+19. **আদর্শ ভোল্টেজ উৎসের অভ্যন্তরীণ রোধ কত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
    ক. অসীম
    খ. অতি ক্ষুদ্র
    গ. শূন্য
    ঘ. অনেক বড়
 
-   answer: a — Reduces the gain  
-   explanation: Negative feedback trades gain for benefits — better stability, wider bandwidth and lower distortion.
+   answer: গ — শূন্য
+   explanation: An ideal voltage source has zero internal resistance, so its output voltage remains constant regardless of the current drawn.
 
 ### Circuit Analysis & Network Theorems (17)
 
