@@ -132,7 +132,7 @@
    **উত্তর: ঘ**
 
    answer: ক — by  
-   explanation: A change in amount takes "by" — prices decreased by 13% (the printed key marks ঘ). <!-- verify -->
+   explanation: A change in amount takes "by" — prices decreased by 13% (the printed key marks ঘ). 
 
 14. **Choose the right preposition: Rice sells ______ 50 TK a kg.** *[BPSC Instructor 31.10.2022 compact it 70 (ET: N/A)]*  
    (ক) over  
@@ -315,7 +315,7 @@
    **উত্তর: খ**
 
    answer: ক — Younger than  
-   explanation: The comparison needs "younger than he looks"; the printed key marks খ, which would need a second "as". <!-- verify -->
+   explanation: The comparison needs "younger than he looks"; the printed key marks খ, which would need a second "as". 
 
 5. **Fill the blank: No Sooner had I reached the station ______ the train left** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 52 (ET: N/A)]*  
    (ক) then  
