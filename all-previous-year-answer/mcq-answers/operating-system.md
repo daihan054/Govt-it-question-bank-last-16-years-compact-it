@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 7 subtopics · 74 questions
+**Table of Contents** — 7 subtopics · 75 questions
 
 | # | Subtopic | Questions |
 |---|---|---|
@@ -7,7 +7,7 @@
 | 2 | [OS Concepts & Multiprogramming](#os-concepts--multiprogramming-16) | 16 |
 | 3 | [Virtual Memory & Paging](#virtual-memory--paging-13) | 13 |
 | 4 | [Linux Commands & Administration](#linux-commands--administration-9) | 9 |
-| 5 | [Deadlock](#deadlock-6) | 6 |
+| 5 | [Deadlock](#deadlock-7) | 7 |
 | 6 | [File Systems & Disk Management](#file-systems--disk-management-4) | 4 |
 | 7 | [Process Synchronization](#process-synchronization-2) | 2 |
 
@@ -609,7 +609,7 @@
    answer: C — IPCONFIG  
    explanation: ipconfig displays the IP address, subnet mask and default gateway assigned to each interface.
 
-## Deadlock (6)
+## Deadlock (7)
 
 1. **A system has 6 identical resources and N processes competing for them. Each process can request at most 2 resources. Which one of the following values of N could lead to a deadlock?** *[Combined Bank Officer (IT) 04.10.2024 compact it 12 (ET: BIBM)]*  
    (a) 1  
@@ -669,7 +669,7 @@
    answer: c — Attribute has multiple value
    explanation: The Content attribute holds multiple values, breaking 1NF.
 
-6. **The request and release of resources are-** *[BPSC Assistant Maintenance Engineer 2019 compact it 194 (ET: N/A)]*  
+7. **The request and release of resources are-** *[BPSC Assistant Maintenance Engineer 2019 compact it 194 (ET: N/A)]*  
    (a) Command line  
    (b) Interrupts statements  
    (c) System calls  

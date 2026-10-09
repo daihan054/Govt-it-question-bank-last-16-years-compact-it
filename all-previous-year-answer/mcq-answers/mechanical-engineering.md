@@ -340,8 +340,8 @@
    (গ) ১৮টি  
    (ঘ) ১৫টি
 
-   answer: খ — ১৭টি  
-   explanation: Frank and Lillian Gilbreth defined 17 therbligs, the elementary hand motions used in motion study.
+   answer: গ — ১৮টি  
+   explanation: Frank and Lillian Gilbreth defined 18 therbligs, the elementary hand motions used in motion study.
 
 2. **Product life cycle এর পর্যায় কতটি?** *[BPSC Senior Instructor (MEW) 2021 compact it 144 (ET: N/A)]*  
    (ক) ৫টি  

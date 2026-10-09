@@ -5,7 +5,7 @@
 |---|---|---|
 | 1 | [MS Excel](#ms-excel-10) | 10 |
 | 2 | [MS Word](#ms-word-5) | 5 |
-| 3 | [MS Office & Shortcuts](#ms-office--shortcuts-4) | 4 |
+| 3 | [Off-topic / Misplaced Questions](#off-topic--misplaced-questions-4) | 4 |
 | 4 | [MS PowerPoint](#ms-powerpoint-3) | 3 |
 | 5 | [MS Access](#ms-access-1) | 1 |
 
@@ -152,7 +152,7 @@
    answer: b — From File Menu choose close Sub Menu  
    explanation: File > Close only closes the current document and leaves Word running; Exit, the X button and Alt+F4 all close the application.
 
-## MS Office & Shortcuts (4)
+## Off-topic / Misplaced Questions (4)
 1. **(a) Write the Linux/Unix commands.** *[Dhaka Power Distribution Company Limited Assistant Engineer (ICT) Exam Date: 17.10.2025 Time: 1 Hour, Total Marks: 100 (MCQ: 20, Written: 8×10 = 80) [bitbox it book 235]]*
 
    answer: [None/Missing]

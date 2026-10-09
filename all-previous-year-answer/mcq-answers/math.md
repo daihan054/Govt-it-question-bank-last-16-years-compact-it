@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 186 questions
+**Table of Contents** — 15 subtopics · 191 questions
 
-- [Algebra (48)](#algebra-48)
-  - [Core Algebra & Equations (42)](#core-algebra--equations-42)
+- [Algebra (50)](#algebra-50)
+  - [Core Algebra & Equations (44)](#core-algebra--equations-44)
   - [Off-topic / Misplaced (CS, OS & Security) (6)](#off-topic--misplaced-cs-os--security-6)
 - [Geometry (27)](#geometry-27)
 - [Percentage, Profit & Loss (25)](#percentage-profit--loss-25)
   - [Percentage, Profit, Loss & Interest (22)](#percentage-profit-loss--interest-22)
   - [Off-topic / Misplaced (GK, Web & Security) (3)](#off-topic--misplaced-gk-web--security-3)
-- [Arithmetic & Number Series (16)](#arithmetic--number-series-16)
+- [Arithmetic & Number Series (17)](#arithmetic--number-series-17)
 - [Time, Work & Distance (11)](#time-work--distance-11)
 - [Analytical Reasoning (10)](#analytical-reasoning-10)
   - [Analytical Reasoning Puzzles (4)](#analytical-reasoning-puzzles-4)
@@ -23,17 +23,17 @@
 - [Trigonometry (4)](#trigonometry-4)
 - [Probability & Statistics (4)](#probability--statistics-4)
 - [Speed, Time & Distance (4)](#speed-time--distance-4)
-- [Basic Arithmetic (3)](#basic-arithmetic-3)
-  - [Basic Arithmetic Problems (2)](#basic-arithmetic-problems-2)
+- [Basic Arithmetic (5)](#basic-arithmetic-5)
+  - [Basic Arithmetic Problems (4)](#basic-arithmetic-problems-4)
   - [Off-topic / Misplaced (Bangla Vocabulary) (1)](#off-topic--misplaced-bangla-vocabulary-1)
 
 <!-- TOC END -->
 
 ---
 
-## Algebra (48)
+## Algebra (50)
 
-### Core Algebra & Equations (42)
+### Core Algebra & Equations (44)
 
 1. **২০ মিটার দৈর্ঘ্যের একটি মেঝেতে কার্পেট বিছাতে ৭৫০০ টাকা খরচ হয়। যদি প্রস্থ ৪ মিটার কম হতো, তাহলে ৬০০০ টাকা খরচ হতো। মেঝেটির প্রস্থ কত?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*
 
@@ -389,32 +389,6 @@
    C) it is the set of natural numbers for which a function is defined  
    D) Any set of positive number
 
-**(১১.৯৮ \\times ১১.৯৮ + ১১.৯৮ \\times X + ০.০২ \\times ০.০২) এই রাশিটি একটি নিখুঁত বর্গ হবে যদি X এর মান হয়:** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. ০.২
-   খ. ১/০.২
-   গ. ০.২/১
-   ঘ. ০.২ \\times ০.২
-
-**একটি দুই অঙ্কের সংখ্যা এবং তার অঙ্কদ্বয়ের অবস্থান পরিবর্তন করে গঠিত সংখ্যার মধ্যে পার্থক্য ৩৬। ওই সংখ্যাটির দুই অঙ্কের মধ্যে পার্থক্য কত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. ৩
-   খ. ৪
-   গ. ৯
-   ঘ. কোনোটিই নয়
-
-**৪.০০৬ কে ০.০৪ দিয়ে ভাগ করলে ফলাফল হবে-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. ১.০০৯
-   খ. ১০.০৯
-   গ. ১০০.৯
-   ঘ. কোনোটিই নয়
-
-**'একটি ধনাত্মক সংখ্যা নির্ণয় কর যা ১৭ যোগ করলে, সংখ্যাটির বিপরীতের ৬০ গুণের সমান হয়'** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. ৩
-   খ. ১০
-   গ. ১৭
-   ঘ. ২০
-   answer: ক — ৩
-   explanation: ধরি সংখ্যাটি x। x + ১৭ = ৬০/x => x^2 + ১৭x - ৬০ = ০। উৎপাদকে বিশ্লেষণ করলে (x+২০)(x-৩) = ০। সংখ্যাটি ধনাত্মক হওয়ায় x = ৩।
-
    answer: A — the maximal set of numbers for which function is defined  
    explanation: The domain is the set of all inputs for which the function gives a defined value; the outputs form the range.
 
@@ -426,6 +400,24 @@
 
    answer: c — 23  
    explanation: b = 3×2 + 1 = 7, so a = 3×7 + 2 = 23.
+
+43. **(১১.৯৮ \times ১১.৯৮ + ১১.৯৮ \times X + ০.০২ \times ০.০২) এই রাশিটি একটি নিখুঁত বর্গ হবে যদি X এর মান হয়:** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. ০.২
+   খ. ১/০.২
+   গ. ০.২/১
+   ঘ. ০.২ \times ০.২
+
+   answer: ঘ — ০.২ \times ০.২
+   explanation: (১১.৯৮)² + ২(১১.৯৮)(০.০২) + (০.০২)² একটি নিখুঁত বর্গ, তাই X = ২(০.০২) = ০.০৪ = ০.২ \times ০.২।
+
+44. **'একটি ধনাত্মক সংখ্যা নির্ণয় কর যা ১৭ যোগ করলে, সংখ্যাটির বিপরীতের ৬০ গুণের সমান হয়'** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. ৩
+   খ. ১০
+   গ. ১৭
+   ঘ. ২০
+
+   answer: ক — ৩
+   explanation: ধরি সংখ্যাটি x। x + ১৭ = ৬০/x => x² + ১৭x - ৬০ = ০। উৎপাদকে বিশ্লেষণ করলে (x+২০)(x-৩) = ০। সংখ্যাটি ধনাত্মক হওয়ায় x = ৩।
 
 ### Off-topic / Misplaced (CS, OS & Security) (6)
 
@@ -683,14 +675,6 @@
    C. 2  
    D. 6
 
-**১ বর্গ ইঞ্চি সমান কত বর্গ সেন্টিমিটার?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. ১
-   খ. ৪.৪৬
-   গ ৬.৪৫
-   ঘ ৫.৪৫
-   answer: গ — ৬.৪৫
-   explanation: ১ ইঞ্চি = ২.৫৪ সে.মি.। ১ বর্গ ইঞ্চি = ২.৫৪ * ২.৫৪ = ৬.৪৫১৬ বর্গ সে.মি.।
-
    answer: C — 2  
    explanation: For parallel lines the distance is |c₁ - c₂| / √(a²+b²) = |−17 + 37| / √(64+36) = 20/10 = 2.
 
@@ -753,11 +737,9 @@
    খ. ১১১  
    গ. ১৪৮  
    ঘ. ২০
-   answer: ক — ৩
-   explanation: ধরি সংখ্যাটি x। x + ১৭ = ৬০/x => x^2 + ১৭x - ৬০ = ০। উৎপাদকে বিশ্লেষণ করলে (x+২০)(x-৩) = ০। সংখ্যাটি ধনাত্মক হওয়ায় x = ৩।০
 
    answer: ঘ — ২০০  
-   explanation: 0.37x - 37 = 37 থেকে 0.37x = 74, তাই x = 200।
+   explanation: 0.37x - 37 = 37 থেকে 0.37x = 74, তাই x = 200.
 
 4. **A man borrowed some money for 120 days. He asked the banker for the money and the banker charged Tk.360 interest @6% per annum. What was the amount heborrowed?** *[Combined Bank Officer (IT) 04.10.2024 compact it 11 (ET: BIBM)]*  
    (a) Tk. 18,000  
@@ -958,7 +940,7 @@
    answer: SQL ইনজেকশন হলো ইনপুট ফিল্ডে দূষিত SQL কোড ঢুকিয়ে কুয়েরির অর্থ বদলে দেওয়া  
    explanation: ব্যবহারকারীর ইনপুট সরাসরি কুয়েরিতে জোড়া লাগানো হলে ' OR '1'='1 জাতীয় ইনপুট শর্তকে সবসময় সত্য বানিয়ে দেয়, ফলে লগইন বাইপাস, গোপন তথ্য চুরি বা টেবিল মুছে ফেলা সম্ভব হয়; প্রতিকার হলো প্যারামিটারাইজড কুয়েরি ও ইনপুট ভ্যালিডেশন।
 
-## Arithmetic & Number Series (16)
+## Arithmetic & Number Series (17)
 
 1. **তিন ক্রমের ম্যাজিক বর্গে ম্যাজিক সংখ্যা কোনটি?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
    a) ১২  
@@ -1782,9 +1764,9 @@
    answer: d — 45  
    explanation: Maximum cohesion means every method connects to every other, giving n(n-1)/2 = 10 × 9 / 2 = 45 connections.
 
-## Basic Arithmetic (3)
+## Basic Arithmetic (5)
 
-### Basic Arithmetic Problems (2)
+### Basic Arithmetic Problems (4)
 
 1. **তিন বছর আগে স্বামী, স্ত্রী ও তাদের সন্তানের গড় বয়স ছিল ২৭ বছর এবং পাঁচ বছর আগে স্ত্রী ও সন্তানের গড় বয়স ছিল ২০ বছর। স্বামীর বর্তমান বয়স কত?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*  
    ক. ৩৫ বছর  
@@ -1803,6 +1785,24 @@
 
    answer: b — o > m > n  
    explanation: M is older than N and younger than O, so O is oldest and N youngest.
+
+3. **৪.০০৬ কে ০.০৪ দিয়ে ভাগ করলে ফলাফল হবে-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. ১.০০৯
+   খ. ১০.০৯
+   গ. ১০০.৯
+   ঘ. কোনোটিই নয়
+
+   answer: ঘ — কোনোটিই নয়
+   explanation: ৪.০০৬ কে ০.০৪ দিয়ে ভাগ করলে পাওয়া যায় ১০০.১৫। তাই সঠিক উত্তর কোনোটিই নয়।
+
+4. **১ বর্গ ইঞ্চি সমান কত বর্গ সেন্টিমিটার?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. ১
+   খ. ৪.৪৬
+   গ ৬.৪৫
+   ঘ ৫.৪৫
+
+   answer: গ — ৬.৪৫
+   explanation: ১ ইঞ্চি = ২.৫৪ সে.মি.। ১ বর্গ ইঞ্চি = ২.৫৪ × ২.৫৪ = ৬.৪৫১৬ বর্গ সে.মি.।
 
 ### Off-topic / Misplaced (Bangla Vocabulary) (1)
 
