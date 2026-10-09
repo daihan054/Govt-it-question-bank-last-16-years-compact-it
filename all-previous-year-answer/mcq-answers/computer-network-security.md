@@ -194,8 +194,8 @@
    (c) Unauthorized attack  
    (d) All
 
-   answer: d — All  
-   explanation: A firewall filters traffic by rule, which blocks unauthorised access, data-driven exploits and malware coming over the network.
+   answer: c — Unauthorized attack  
+   explanation: A firewall enforces an access-control rule set at the network boundary, so it stops unauthorised access; standard texts list data-driven attacks and virus-carrying content among the things a firewall cannot block, so "All" is wrong. <!-- corrected: key was d -->
 
 4. **Which of the following is the security equipment?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 248 (ET: N/A)]*  
    A) Router  
@@ -379,7 +379,7 @@
    (d) FTP
 
    answer: a — HTTPs  
-   explanation: HTTPS wraps HTTP inside TLS so the data is encrypted in transit; DNS, SMTP and FTP send data in the clear.
+   explanation: HTTPS is the only listed protocol that encrypts data in transit (HTTP inside TLS); DNS, SMTP and FTP send data in the clear, so it is the intended answer even though TLS strictly sits above the network layer.
 
 3. **In which layer IPsec works?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
    **Ans:** Network Layer
