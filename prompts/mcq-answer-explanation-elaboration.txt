@@ -1,0 +1,61 @@
+Task: Existing answer er nicher explanation gula elaborately lekha. 
+Details: 
+"E:\Govt job\Daihan GOVT Job\last 16 years question\all-previous-year-answer\mcq-answers" ei folder e previous year er question ase. Ekhon shudhu protita answer er nicher explanation gula ektu elaborately likhte hobe jate explanation porle ei type er mcq ashle easily answer korte pari. You will do the task like below, its a continuous loop task. This task will continue untill all the file finished.  
+
+Ei task korte ekta md file e ekta agent chalabi, 24 ta md file er jonno 24 ta alada agent parallely cholbe. Commit and push hobe ekdom sheshe.
+
+The algo:
+
+```
+index = 0
+
+const fileNameArray = [
+  "ai-and-ml.md",
+  "algorithm.md",
+  "bangla.md",
+  "c-programming.md",
+  "cloud-computing.md",
+  "compiler-and-toc.md",
+  "computer-fundamental.md",
+  "computer-network-security.md",
+  "computer-networks.md",
+  "data-structure.md",
+  "database.md",
+  "dld.md",
+  "electrical-and-electronics.md",
+  "english.md",
+  "gk.md",
+  "math.md",
+  "mechanical-engineering.md",
+  "microprocessor-and-computer-architecture.md",
+  "ms-office.md",
+  "oop.md",
+  "operating-system.md",
+  "programming-languages.md",
+  "software-engineering.md",
+  "web-technology.md"
+]
+
+while index < fileNameArray.count {
+  algo:
+    1) pick one file at a time.
+    2) currentFile = fileNameArray[index]
+    3) solutionVerify(fileName: currentFile)
+    4) index += 1
+}
+
+func solutionVerify(fileName: String) {
+  algo:
+    questionsWithOptionsWithExistingAnswerArray[] = [all the questions with options and answers]
+
+    j = 0
+
+    while (j < questionsWithOptionsWithExistingAnswerArray.count) {
+      1) Pick one question at a time. so pick questionAndOptionAndANswer = questionsWithOptionsWithExistingAnswerArray[j]
+      2) read the existing answer, explanation. Then elaborate the existing answer so that, by reading it i can answer similar type of mcq question in exam, if it appears.
+      3) j += 1
+    }
+}
+```
+
+Sesson limit shesh hole: by doing this task if session limit reached, and say the session will reset at xx:yy time you will auto resume from xx:yy+1 time. For instance: By doing this long running task you paused because of session limit reached, and the system is saying it will resets after 4 hour 09:30 pm, you will auto start the task 09:31 pm, don't wait for my command.
