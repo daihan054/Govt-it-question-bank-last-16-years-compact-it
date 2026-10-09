@@ -27,7 +27,7 @@
    (d) Merge sort
 
    answer: d — Merge sort  
-   explanation: Merge sort needs only pointer changes and no random access, so it sorts a linked list in O(n log n) with O(1) extra space; quick sort and heap sort need random access and degrade on lists.
+   explanation: Linked List সর্ট করার জন্য Merge sort হলো সবচেয়ে কার্যকর। কারণ, Merge sort এ সরাসরি নির্দিষ্ট ইনডেক্সে (random access) যাওয়ার প্রয়োজন হয় না, শুধু পয়েন্টারগুলো পরিবর্তন করে লিস্টগুলোকে ভাগ এবং যুক্ত (merge) করা যায়। এটি O(n log n) টাইমে কাজ করে এবং Linked List এর ক্ষেত্রে অতিরিক্ত কোনো মেমোরি বা স্পেসের (O(1) extra space) প্রয়োজন হয় না। অন্যদিকে Quick sort এবং Heap sort এ random access এর প্রয়োজন হয়, যা array এর জন্য ভালো হলেও linked list এ ধীরগতি সম্পন্ন।
 
 2. **Which of the following sorting algorithms is a divide and conquer algorithm?** *[NPCBL Executive Trainee (Software) 2023 compact it 41 (ET: N/A)]*  
    a) merge sort  
@@ -36,7 +36,7 @@
    d) Counting sort
 
    answer: a — merge sort  
-   explanation: Merge sort divides the array in half, sorts each half recursively and merges the two sorted halves, which is the classic divide and conquer pattern.
+   explanation: Merge sort হলো একটি "Divide and Conquer" (ভাগ করো এবং জয় করো) অ্যালগরিদম। এটি প্রথমে একটি বড় array কে সমান দুই ভাগে ভাগ (Divide) করে, এরপর প্রতিটি ভাগকে আলাদাভাবে সর্ট করে (Conquer), এবং সবশেষে সর্ট করা ভাগগুলোকে একত্রিত (Merge) করে সম্পূর্ণ array টি সর্ট করে।
 
 3. **What is the complexity of Merge sort?** *[Bangladesh Bank Assistant Programmer 03.02.2023 compact it 25 (ET: BIBM)]*  
    (a) O(n^2 \log n)  
@@ -45,7 +45,7 @@
    (d) O(n)
 
    answer: b — O(n log n)  
-   explanation: Merge sort always splits into log n levels and does O(n) merging work per level, in best, average and worst case alike.
+   explanation: Merge sort এর Time Complexity সব ক্ষেত্রেই (Best, Average, এবং Worst case) O(n log n)। কারণ এটি সবসময় ডেটাকে সমান দুই ভাগে ভাগ করতে থাকে, যার ফলে ট্রি (Tree) এর লেভেল হয় log n, আর প্রতি লেভেলে মার্জ (Merge) করতে মোট n সময় লাগে। তাই গুণফল হিসেবে n log n পাওয়া যায়।
 
 4. **Which of the following sort algorithms has execution time that is least dependent on initial ordering of the input?** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*  
    (a) Merge Sort  
@@ -54,7 +54,7 @@
    (d) Quick Sort
 
    answer: c — Selection Sort  
-   explanation: Selection sort always makes exactly n(n-1)/2 comparisons and n-1 swaps whatever the input order, so its running time is the least sensitive to initial ordering.
+   explanation: Selection Sort এমন একটি অ্যালগরিদম যা ডেটা আগে থেকেই সাজানো (sorted) থাকুক বা না থাকুক, সবসময় একই সময় নেয়। এটি সবসময় পুরো array স্ক্যান করে সবচেয়ে ছোট উপাদানটি খুঁজে বের করে, যার কারণে এর Comparison এর সংখ্যা সবসময় n(n-1)/2 হয়। তাই ইনপুটের initial order এর ওপর এটি সবচেয়ে কম নির্ভরশীল।
 
 5. **If we have a very small amount of additional memory, but a large number of items to sort, which of the following sorting algorithm should we use?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 44 (ET: N/A)]*  
    (ক) Merge sort  
@@ -63,7 +63,7 @@
    (ঘ) Bogo sort
 
    answer: খ — Heap sort  
-   explanation: Heap sort is in-place and runs in O(n log n), so it handles many items with almost no extra memory; merge sort would need O(n) extra space.
+   explanation: Heap sort হলো একটি 'in-place' সর্টিং অ্যালগরিদম, অর্থাৎ এটি মূল array এর মধ্যেই কাজ করে এবং আলাদা কোনো বড় মেমোরির প্রয়োজন হয় না (O(1) extra space)। একই সাথে এটি O(n log n) টাইমে খুব দ্রুত কাজ করে। তাই যখন আমাদের কাছে মেমোরি কম থাকে কিন্তু অনেক বেশি ডেটা সর্ট করতে হয়, তখন Heap sort সবচেয়ে ভালো পছন্দ। Merge sort এর জন্য O(n) extra space লাগে।
 
 6. **Which is correct characteristic of Selection Sort?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 129 (ET: N/A)]*  
    a) Time complexity O(n)  
@@ -72,7 +72,7 @@
    d) It is not in place sort
 
    answer: c — Time complexity O(n²)  
-   explanation: Selection sort scans the unsorted part for the minimum on every pass, giving O(n²) comparisons; it is comparison-based and in-place.
+   explanation: Selection sort এর Time Complexity হলো O(n²)। কারণ এটি প্রতি ধাপে (pass) আনসর্টেড অংশ থেকে সবচেয়ে ছোট (minimum) উপাদানটি খোঁজে এবং সেটি সঠিক জায়গায় বসায়। এর জন্য এটিকে nested loop ব্যবহার করতে হয়। এটি একটি comparison-based এবং in-place সর্টিং অ্যালগরিদম।
 
 7. **Which is correct for Merge sort–** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 130 (ET: N/A)]*  
    a) Time complexity, O(n²)  
@@ -81,7 +81,7 @@
    d) Not stable sort
 
    answer: b — Time complexity, O (n log n)  
-   explanation: Merge sort is O(n log n) in all cases and is a stable sort.
+   explanation: Merge sort এর টাইম কমপ্লেক্সিটি সব ক্ষেত্রেই (Best, Average, Worst) O(n log n)। এটি একটি 'Stable sort' অ্যালগরিদম, যার অর্থ হলো সমান ভ্যালু সম্পন্ন উপাদানগুলোর আপেক্ষিক অবস্থান (relative order) সর্ট করার পরও একই থাকে।
 
 8. **Which of the following is not an in-place algorithm?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 87 (ET: N/A)]*  
    a. Insertion sort  
@@ -90,7 +90,7 @@
    d. Heap sort
 
    answer: c — Merge sort  
-   explanation: Merge sort needs an O(n) auxiliary array to merge, so it is not in-place; insertion, selection and heap sort all sort within the original array.
+   explanation: "In-place" অ্যালগরিদম বলতে বোঝায় যা সর্ট করার জন্য অতিরিক্ত কোনো মেমোরি বা array ব্যবহার করে না। Insertion sort, Selection sort এবং Heap sort হলো in-place অ্যালগরিদম। কিন্তু Merge sort এ ডেটা মার্জ (merge) করার সময় আলাদা একটি array (অক্সিলিয়ারি array) এর প্রয়োজন হয়, যা O(n) মেমোরি নেয়। তাই এটি in-place নয়।
 
 9. **An inversion in an array A[] is a pair (A[i], A[j]) such that A[i]>A[j] and i<j. An array will have maximum number of inversions if it is-** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 87 (ET: N/A)]*  
    a. Sorted in increasing order  
@@ -99,7 +99,7 @@
    d. Both A and B
 
    answer: b — Sorted in decreasing order  
-   explanation: If every earlier element is greater than every later one, all n(n-1)/2 pairs are inversions, which is the maximum possible.
+   explanation: 'Inversion' বলতে বোঝায় যখন একটি array তে আগের সংখ্যাটি পরের সংখ্যার চেয়ে বড় হয় (অর্থাৎ A[i] > A[j] এবং i < j)। যদি একটি array পুরোপুরি বড় থেকে ছোট (decreasing order) সাজানো থাকে, তবে প্রতিটি উপাদানই তার পরের সমস্ত উপাদানের চেয়ে বড় হবে। এই অবস্থায় ইনভার্সনের সংখ্যা সর্বোচ্চ (Maximum) হবে, যার মান n(n-1)/2।
 
 10. **Given a sequence, S= {1, 2, 3, 8, 15, 10}; which of the following algorithms will be the fastest to sort this sequence in ascending order?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 153 (ET: DU)]*  
    a) Bubble sort  
@@ -108,7 +108,7 @@
    d) Heap sort
 
    answer: a — Bubble sort  
-   explanation: The sequence is tiny and almost sorted, and bubble sort with an early-exit flag finishes such input in about O(n) passes with no recursion overhead.
+   explanation: দেওয়া সিকোয়েন্স S= {1, 2, 3, 8, 15, 10} প্রায় পুরোপুরি সাজানো (almost sorted) এবং সাইজে অনেক ছোট। এই ধরনের ছোট ও প্রায়-সাজানো ডেটার ক্ষেত্রে Bubble sort সবচেয়ে দ্রুত কাজ করে (best case O(n)), কারণ এতে কোনো রিকার্সনের ওভারহেড নেই। যদি কোনো ধাপে swap না হয়, তবে এটি দ্রুত বন্ধ হয়ে যায়।
 
 11. **কোন Algorithm টি দ্রুত sorting করে?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 188 (ET: N/A)]*  
    A) Bubble sort  
@@ -117,7 +117,7 @@
    D) Insertion sort
 
    answer: C — Quick sort  
-   explanation: Quick sort averages O(n log n) with small constants and good cache behaviour, so in practice it is faster than the O(n²) bubble, selection and insertion sorts.
+   explanation: সাধারণ অবস্থায় (Average case) Quick sort এর টাইম কমপ্লেক্সিটি O(n log n) এবং এর hidden constant factor খুবই ছোট। এছাড়াও এর cache locality খুব ভালো হওয়ায় বাস্তবে বড় ডেটাসেটের ক্ষেত্রে এটি Bubble sort, Selection sort বা Insertion sort (যাদের complexity O(n²)) এর চেয়ে অনেক দ্রুত কাজ করে।
 
 12. **Which of the following is not a stable sorting algorithm in its typical implementation?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 204 (ET: AUST)]*  
    A) Selection Sort  
@@ -126,7 +126,7 @@
    D) Insertion Sort
 
    answer: B — Quick Sort  
-   explanation: Typical in-place quick sort swaps far-apart elements, so equal keys can change relative order; note selection sort is also unstable, so the option set is loose.
+   explanation: "Stable sort" বলতে বোঝায় যেখানে সমান মানের উপাদানগুলোর আগের ও পরের ক্রম (relative order) সর্ট করার পরও অপরিবর্তিত থাকে। Merge sort এবং Insertion sort হলো stable। কিন্তু Quick sort এ ইন-প্লেস পার্টিশনিংয়ের সময় দূরবর্তী উপাদানগুলোর মধ্যে swap করা হয়, যার ফলে সমান উপাদানের ক্রম পরিবর্তন হতে পারে, তাই এটি Unstable sort।
 
 13. **You have to sort 1GB of data with only 100MB of available main memory. Which sorting technique will be more appropriate?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 204 (ET: AUST)]*  
    A) Heap sort  
@@ -135,7 +135,7 @@
    D) Merge sort
 
    answer: D — Merge sort  
-   explanation: Data far larger than memory is handled by external merge sort, which sorts memory-sized chunks, writes them to disk and merges the runs sequentially.
+   explanation: যখন সর্ট করার ডেটা সাইজ (১ জিবি) মূল মেমোরি (১০০ এমবি) এর চেয়ে অনেক বড় হয়, তখন আমরা পুরো ডেটা একসাথে RAM এ লোড করতে পারি না। এই ধরনের ক্ষেত্রে External Sorting অ্যালগরিদম ব্যবহৃত হয়। Merge sort (বিশেষ করে External Merge Sort) এর জন্য সবচেয়ে উপযুক্ত। এটি ডেটাকে ছোট ছোট ব্লকে (chunks) ভাগ করে সর্ট করে হার্ডডিস্কে রাখে এবং পরে সেগুলো পর্যায়ক্রমে মার্জ করে।
 
 14. **Randomized quicksort is an extension of quicksort where the pivot is chosen randomly. What is the worst-case complexity of sorting n numbers using randomized quicksort?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 204 (ET: AUST)]*  
    A) \text{O(n)}  
@@ -144,7 +144,7 @@
    D) \text{O(n!)}
 
    answer: B — O(n²)  
-   explanation: Random pivots only improve the expected time to O(n log n); the worst case is still O(n²) when every pivot splits off one element.
+   explanation: Randomized Quick Sort এ পিভট (pivot) র‍্যান্ডমভাবে বেছে নেওয়া হয় যাতে সচরাচর Worst case এড়াতে পারে। এর Average বা Expected complexity O(n log n)। কিন্তু থিওরিটিক্যালি যদি দুর্ভাগ্যবশত প্রতিবারই র‍্যান্ডম পিভটটি সবচেয়ে ছোট বা বড় উপাদানটিই হয় (worst split), তবে এর Worst-case Time Complexity ও O(n²) ই থাকে।
 
 15. **The complexity of Bubble sort algorithm is-** *[Combined Bank Maintenance Engineer 2018 compact it 225 (ET: N/A)], [Probashi Kallyan Bank Assistant Programmer: 2019 compact it 217 (ET: AUST)]*  
    A) O(n)  
@@ -153,7 +153,7 @@
    D) O(n \log n)
 
    answer: C — O(n²)  
-   explanation: Bubble sort compares adjacent pairs over n passes of up to n comparisons each, giving O(n²) in average and worst case.
+   explanation: Bubble sort অ্যালগরিদমে পাশাপাশি দুটি উপাদানের মধ্যে তুলনা করা হয়। এটি মোট n বার লুপ চালায় এবং প্রতিবার লুপে n টি উপাদান চেক করে। তাই এর Average এবং Worst case Time Complexity হলো O(n²)।
 
 16. **Bubble sort algorithm sorts n data items using?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 235 (ET: N/A)]*  
    A) O(n^2) Comparisons  
@@ -162,7 +162,7 @@
    D) O(n) Comparisons
 
    answer: A — O(n²) Comparisons  
-   explanation: Bubble sort makes about n(n-1)/2 comparisons, which is O(n²).
+   explanation: Bubble sort একটি array কে সর্ট করতে গিয়ে প্রথম ধাপে n-1 টি, দ্বিতীয় ধাপে n-2 টি... এভাবে তুলনা (comparisons) করে। মোট তুলনার পরিমাণ দাঁড়ায় n(n-1)/2, যাকে Big-O নোটেশনে O(n²) বলা হয়।
 
 17. **Quicksort can be categorized as:** *[Combined 3 Bank Assistant Programmer 2018 compact it 231 (ET: N/A)]*  
    A) Brute force technique  
@@ -171,7 +171,7 @@
    D) Dynamic programming
 
    answer: B — Divide and conquer  
-   explanation: Quicksort partitions the array around a pivot and recursively sorts the two parts, so it follows the divide and conquer paradigm.
+   explanation: Quick sort একটি "Divide and Conquer" বা ভাগ করো এবং জয় করো পদ্ধতির উদাহরণ। এটি প্রথমে একটি 'পিভট' (pivot) উপাদান নির্বাচন করে array কে দুই ভাগে ভাগ (divide) করে। এরপর এই দুই ভাগকে আলাদাভাবে সর্ট (conquer) করে।
 
 18. **The complexity of Bubble sort algorithm is-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 248 (ET: N/A)]*  
    A) O(n)  
@@ -180,7 +180,7 @@
    D) O(n \log n)
 
    answer: C — O(n²)  
-   explanation: Bubble sort's average and worst case running time is O(n²).
+   explanation: Bubble sort পাশাপাশি দুটি উপাদান তুলনা ও অদলবদল (swap) করার মাধ্যমে কাজ করে। এর Best case (যদি আগে থেকেই সর্ট করা থাকে) O(n) হলেও, Average এবং Worst case Time Complexity হলো O(n²)।
 
 19. **Which is the slowest algorithm?** *[Bangladesh Bank Assistant Programmer 2016 compact it 244 (ET: N/A)]*  
    A) Bubble Sort  
@@ -189,7 +189,7 @@
    D) None
 
    answer: A — Bubble Sort  
-   explanation: Bubble sort is O(n²) with heavy adjacent swapping, while quick sort and heap sort run in O(n log n).
+   explanation: অপশনে দেওয়া অ্যালগরিদমগুলোর মধ্যে Bubble sort হলো সবচেয়ে ধীরগতির। কারণ এর Average এবং Worst case টাইম কমপ্লেক্সিটি হলো O(n²) এবং এতে অনেক বেশিবার সোয়াপিং (swapping) করতে হয়। অন্যদিকে Quick sort এবং Heap sort এর এভারেজ কমপ্লেক্সিটি O(n log n), যা অনেক দ্রুত।
 
 ### Off-topic / Misplaced (Data Compression) (1)
 
@@ -200,7 +200,7 @@
    d) Red Black Tree
 
    answer: c — Huffman Coding  
-   explanation: Huffman coding builds a variable-length prefix code that gives short codes to frequent symbols, which is a standard lossless compression technique.
+   explanation: Huffman Coding হলো একটি অত্যন্ত জনপ্রিয় "Lossless Data Compression" টেকনিক। এটি ডেটা কমপ্রেস বা ছোট করতে ব্যবহৃত হয়। এর মূল ভিত্তি হলো, যে ক্যারেক্টার বা অক্ষরটি ফাইলে বেশিবার আছে তাকে ছোট কোড দেওয়া হয়, আর যেটা কমবার আছে তাকে বড় কোড দেওয়া হয়। এর ফলে পুরো ফাইলের সাইজ কমে যায়।
 
 ## Searching Algorithms (18)
 
