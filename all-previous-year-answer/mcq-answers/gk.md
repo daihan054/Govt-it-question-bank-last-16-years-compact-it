@@ -151,7 +151,7 @@
    (খ) ৪ টি  
    (গ) ৫ টি  
    (ঘ) ৬ টি  
-   **উত্তর: ক**
+   **উত্তর: খ**
 
    answer: খ — ৪ টি  
    explanation: মৌলিক বল চারটি — মহাকর্ষ, তড়িৎচুম্বকীয়, সবল নিউক্লিয় ও দুর্বল নিউক্লিয় বল (ছাপা উত্তরে ক দেওয়া আছে)। 
@@ -179,9 +179,9 @@
 18. **কোনটি গ্রীন হাউজ গ্যাস নয়?** *[BPSC Instructor 31.10.2022 compact it 65 (ET: N/A)]*  
    (ক) \text{O}_2  
    (খ) \text{O}_3  
-   (গ) \text{CO}_3  
+   (গ) \text{CO}_2  
    (ঘ) Water Vapor  
-   **উত্তর: গ**
+   **উত্তর: ক**
 
    answer: ক — O₂  
    explanation: অক্সিজেন অবলোহিত বিকিরণ শোষণ করে না বলে এটি গ্রিনহাউস গ্যাস নয়; ওজোন ও জলীয় বাষ্প গ্রিনহাউস গ্যাস (ছাপা উত্তরে গ দেওয়া আছে)। 
@@ -231,7 +231,7 @@
    (খ) কমে  
    (গ) অপরিবর্তিত থাকে  
    (ঘ) শূন্যহয়  
-   **উত্তর: খ**
+   **উত্তর: ক**
 
    answer: ক — বাড়ে  
    explanation: তাপ বাড়লে ধাতব পরিবাহীর পরমাণুর কম্পন বাড়ে, ইলেকট্রন বেশি বাধা পায়, তাই রোধ বাড়ে (ছাপা উত্তরে খ দেওয়া আছে; অর্ধপরিবাহীতে অবশ্য রোধ কমে)। 
@@ -271,20 +271,20 @@
    (খ) নীল আলো  
    (গ) মাইক্রোওয়েভ  
    (ঘ) রেডিও ওয়েভ  
-   **উত্তর: ক**
+   **উত্তর: ঘ**
 
    answer: ঘ — রেডিও ওয়েভ  
    explanation: তড়িৎচুম্বকীয় বর্ণালিতে রেডিও তরঙ্গের তরঙ্গদৈর্ঘ্য সবচেয়ে বড়, মাইক্রোওয়েভ তার পরে (ছাপা উত্তরে ক দেওয়া আছে)। 
 
-28. **শুষ্ক বাতাসের তুলনায় ঘনত্ব :** *[BPSC Instructor 31.10.2022 compact it 66 (ET: N/A)]*  
+28. **শুষ্ক বাতাসের তুলনায় আর্দ্র বাতাসের ঘনত্ব :** *[BPSC Instructor 31.10.2022 compact it 66 (ET: N/A)]*  
    (ক) বেশি  
    (খ) কম  
    (গ) সমান  
    (ঘ) কোন সম্পর্ক নেই  
-   **উত্তর: ক**
+   **উত্তর: খ**
 
-   answer: ক — বেশি  
-   explanation: প্রশ্নটি অসম্পূর্ণভাবে ছাপা হয়েছে; উল্লেখ্য, আর্দ্র বাতাসের ঘনত্ব শুষ্ক বাতাসের চেয়ে কম হয়, কারণ জলীয় বাষ্প নাইট্রোজেন-অক্সিজেনের চেয়ে হালকা। 
+   answer: খ — কম  
+   explanation: আর্দ্র বাতাসের ঘনত্ব শুষ্ক বাতাসের চেয়ে কম হয়, কারণ জলীয় বাষ্প নাইট্রোজেন-অক্সিজেনের চেয়ে হালকা। 
 
 29. **স্থিতি শক্তি আছে কোন পদার্থের?** *[BPSC Instructor 31.10.2022 compact it 67 (ET: N/A)]*  
    (ক) তরল  
@@ -301,7 +301,7 @@
    (খ) \text{H}_2\text{O}  
    (গ) \text{CaSO}_4  
    (ঘ) \text{H}_2\text{SO}_4  
-   **উত্তর: ক**
+   **উত্তর: খ**
 
    answer: খ — H₂O  
    explanation: পানি সামান্য মাত্রায় বিয়োজিত হয় বলে মৃদু তড়িৎবিশ্লেষ্য; NaCl ও H₂SO₄ তীব্র তড়িৎবিশ্লেষ্য (ছাপা উত্তরে ক দেওয়া আছে)। 
@@ -361,7 +361,7 @@
    (খ) অপরিবাহী  
    (গ) অর্ধপরিবাহী  
    (ঘ) কোনটিই নয়  
-   **উত্তর: গ**
+   **উত্তর: খ**
 
    answer: খ — অপরিবাহী  
    explanation: পরম শূন্য তাপমাত্রায় কোনো ইলেকট্রন পরিবহন ব্যান্ডে যেতে পারে না, তাই অর্ধপরিবাহী অন্তরকের মতো আচরণ করে (ছাপা উত্তরে গ দেওয়া আছে)। 
@@ -428,9 +428,17 @@
 
 43. **কোনটি ক্ষার?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*  
    (ক) \text{NH}_3  
-   (খ) \text{NaSO}_4  
+   (খ) \text{Na}_2\text{SO}_4  
    (গ) \text{NaCl}  
-   (ঘ) \text{HN   D. 2\pi/\text{h}   (খ) \text{C}_6\text{H}_6\text{O}  
+   (ঘ) \text{HNO}_3  
+   **উত্তর: ক**
+
+   answer: ক — NH₃
+   explanation: অ্যামোনিয়া জলীয় দ্রবণে ক্ষারীয় ধর্ম প্রদর্শন করে।
+
+49. **ব্লিচিং পাউডারের সংকেত কোনটি?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*  
+   (ক) \text{Ca(OCl)Cl}  
+   (খ) \text{C}_6\text{H}_6\text{O}  
    (গ) \text{CaCO}_3  
    (ঘ) \text{HCl}  
    **উত্তর: ক**
@@ -672,77 +680,7 @@
    C. \text{h}/2\pi  
    D. 2\pi/\text{h}
 
-**Answer the following questions, Assume table name: Employee** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 25 April, 2025 Exam Taker: BPSC; Lab [bitbox it book 44]]*
-   a. Find the details of employees whose name starts with "A".
-   b. Find the details employes whose name ended with "y".
-   c. Find the name and phone of employees who lives in "Savar"?
-   d. Find the name, phone number and salary of employees whose salary is greater than 40000 tk and who live in "Dhaka"? e. Find all the details of employees, displaying the name as "My Name", who live in "Savar".
 
-**তরল পদার্থে তাপ স্থানান্তর প্রক্রিয়ার নাম কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
-   ক. পরিচালন
-   খ. পরিবহন
-   গ. বিকিরণ
-   ঘ. উপরের সবগুলি
-
-**'কপর্দকহীন' অর্থ-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
-   ক. বোকা
-   খ. নিঃস্ব
-   গ. অসহায়
-   ঘ. মলিন
-
-**Please look ... the word in the dictionary.** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
-   ক. Up
-   খ. into
-   গ. To
-   ঘ for
-
-**I took an aspirin to ... the pain in my knee.** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
-   ক. accelerate
-   খ. deviate
-   গ. alleviate
-   ঘ. Accompany
-
-**Omar Khayyam is seldom born.** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. A
-   খ. The
-   গ. An
-   ঘ. Only
-
-**পরম শূন্য তাপমাত্রা কোনটি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. ২৭৩± সেন্টিগ্রেড
-   খ. -২৭৩± ফারেনহাইট
-   গ. ০± সেন্টিগ্রেড
-   ঘ. ০± কেলভিন
-
-**বাতাসের আর্দ্রতা মাপার যন্ত্রের নাম কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. মাইক্রোমিটার
-   খ. জেনারেটর
-   গ. আর্দ্রতামিটার
-   ঘ. হাইগ্রোমিটার
-
-**আকাশে রংধনু সৃষ্টির কারণ-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. ধূলিকণা
-   খ. বৃষ্টির কণা
-   গ. বায়োস্তর
-   ঘ. অতিবেগুনি রশ্মি
-
-**কোনটি মৌলিক পদার্থ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. লোহা
-   খ. ব্রোঞ্জ
-   গ. পানি
-   ঘ. ইস্পাত
-
-**কোনটি চুম্বক পদার্থ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. পারদ
-   খ. কোবাল্ট
-   গ. বিসমাথ
-   ঘ. অ্যান্টিমনি
-
-**কোন ঋতুতে শব্দ বায়ু মাধ্যমে দ্রুততম চলে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
-   ক. শীতকালে
-   খ. গ্রীষ্মকালে
-   গ. বর্ষাকালে
-   ঘ. বসন্তকালে
 
    answer: C — h/2π  
    explanation: Bohr's condition gives L = nh/2π, and for the lowest orbit n = 1.
@@ -1608,7 +1546,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: ঘ — পার্থক্য  
    explanation: 'ইতর-বিশেষ' বাগ্‌ধারার অর্থ পার্থক্য বা তফাত।
 
-5. **বড্ড থেকে বড্ড কোন ধরনের পরিবর্তন?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 405]]*  
+5. **বড় থেকে বড্ড কোন ধরনের পরিবর্তন?** *[Bankers' Selection Committee Secretariat Post: Senior Office (ICT); Date: 17 May, 2024 Exam Taker: ANZA; Post: 156, MCQ [compact it 405]]*  
    ক. বিষমীভবন  
    খ. সমীভবন  
    গ. ব্যঞ্জন বিকৃতি  
@@ -1674,10 +1612,10 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
 12. **কোন কবিকে 'নির্জনতার কবি' বলা হয়?** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 492]]*  
    (a) বুদ্ধদেব বসু  
    (b) বিভূতিভূষণ  
-   (c) কর্মবাস  
+   (c) জীবনানন্দ দাশ  
    (d) জসিমউদ্দীন
 
-   answer: c — জীবনানন্দ দাশ (ছাপায় বিকৃত)  
+   answer: c — জীবনানন্দ দাশ  
    explanation: নিঃসঙ্গতা ও প্রকৃতিমগ্নতার জন্য জীবনানন্দ দাশকে 'নির্জনতার কবি' বলা হয়।
 
 13. **নিচের কোনটি শুদ্ধ বাক্য?** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 493]]*  
@@ -2529,7 +2467,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (খ) হামিদুর রহমান  
    (গ) নূর মোহাম্মদ শেখ  
    (ঘ) মোস্তফা কামাল  
-   **উত্তর: গ**
+   **উত্তর: ক**
 
    answer: ক — শহীদুল ইসলাম লালু  
    explanation: মাত্র ১৩ বছর বয়সে বীর প্রতীক খেতাব পাওয়া শহীদুল ইসলাম লালুই সর্বকনিষ্ঠ খেতাবপ্রাপ্ত মুক্তিযোদ্ধা (ছাপা উত্তরে গ দেওয়া আছে)। 
@@ -3012,7 +2950,8 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    explanation: ১৯৬৬ সালের ফেব্রুয়ারিতে লাহোরে ছয় দফা পেশ করা হয়।
 
 118. **নির্বাহী বিভাগ থেকে বিচার বিভাগ পৃথক করার বিষয়টি সংবিধানের কোন অনুচ্ছেদে উল্লেখ রয়েছে?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 120 (ET: N/A)]*  
-   a) অনুচ্ছেদ ২৩b) অনুচ্ছেদ ২৪  
+   a) অনুচ্ছেদ ২৩  
+   b) অনুচ্ছেদ ২৪  
    c) অনুচ্ছেদ ২১  
    d) অনুচ্ছেদ ২২
 
@@ -4568,8 +4507,8 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (c) United Kingdom  
    (d) United States
 
-   answer: Paris  
-   explanation: The 2024 Summer Olympics were held in Paris, a century after the city last hosted the Games.
+   answer: b — France  
+   explanation: The 2024 Summer Olympics were held in Paris, France, a century after the city last hosted the Games.
 
 ### Off-topic / Misplaced (7)
 
@@ -4666,7 +4605,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (c) Parameter related to the loss function  
    (d) Parameter related to make prediction
 
-   answer: Parameter that defines the structure of the model  
+   answer: b — Parameter that defines the structure of the model  
    explanation: Hyperparameters such as learning rate, number of layers or k in k-NN are set before training; weights learned during training are ordinary parameters.
 
 7. **Objective of integration testing is to find—[ ইন্টিগ্রেশন টেস্টিং (Integration testing)-এর উদ্দেশ্য কী খুঁজে বের করা? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 504]]*  
@@ -4675,7 +4614,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    (c) interface error  
    (d) coding error
 
-   answer: interface error  
+   answer: c — interface error  
    explanation: Integration testing combines modules to check that they pass data and call each other correctly across their interfaces.
 
 ## Geography & Environment (26)
@@ -5120,7 +5059,10 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ. 85%  
    ঘ. 90%
 
-**কোন জ্বালানিতে বিদ্যুৎ উৎপাদন খরচ সবচেয়ে বেশি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
+   answer: খ — 80%  
+   explanation: BREB serves the bulk of the country's electricity consumers through its rural cooperative network. 
+
+26. **কোন জ্বালানিতে বিদ্যুৎ উৎপাদন খরচ সবচেয়ে বেশি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. কয়লা
    খ. তরল জ্বালানি
    গ. গ্যাস
@@ -5129,7 +5071,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: খ — তরল জ্বালানি
    explanation: ফার্নেস অয়েল বা ডিজেলের মতো তরল জ্বালানি দিয়ে বিদ্যুৎ উৎপাদনের খরচ সবচেয়ে বেশি।
 
-**কোন সংস্থা কর্তৃক বিদ্যুতের ট্যারিফ নির্ধারিত হয়?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
+27. **কোন সংস্থা কর্তৃক বিদ্যুতের ট্যারিফ নির্ধারিত হয়?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 45]]*
    ক. বিপিডিবি
    খ. পেট্রোবাংলা
    গ. বিইআরসি
@@ -5137,9 +5079,6 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
 
    answer: গ — বিইআরসি
    explanation: বাংলাদেশ এনার্জি রেগুলেটরি কমিশন (BERC) বিদ্যুতের ট্যারিফ নির্ধারণ করে।
-
-   answer: খ — 80%  
-   explanation: BREB serves the bulk of the country's electricity consumers through its rural cooperative network. 
 
 ## Sports (20)
 
@@ -5253,8 +5192,8 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    C. মেহেদি হাসান মিরাজ  
    D. তাইজুল ইসলাম
 
-   answer: A — সাকিব আল হাসান  
-   explanation: সাকিব আল হাসান সবচেয়ে কম টেস্ট খেলে ১০০ উইকেটের মাইলফলকে পৌঁছান।
+   answer: D — তাইজুল ইসলাম  
+   explanation: তাইজুল ইসলাম সবচেয়ে কম টেস্ট (২৫টি) খেলে ১০০ উইকেটের মাইলফলকে পৌঁছান (সাকিব আল হাসান নিয়েছিলেন ২৮টি টেস্ট)।
 
 15. **২০২২ ফুটবল বিশ্বকাপ কোথায় হবে?** *[BREB Assistant General Manager (O&M/E&C) 2021 compact it 134 (ET: N/A)]*  
    a) কাতার  
@@ -5289,8 +5228,8 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    গ. Maria Mauda  
    ঘ. Anishka
 
-   answer: ক — Shaheda Akter Ripa  
-   explanation: Shaheda Akter Ripa scored the lone goal in the 2021 SAFF U-19 Women's Championship final.
+   answer: খ — Anai Mogini  
+   explanation: Anai Mogini scored the lone goal in the 2021 SAFF U-19 Women's Championship final against India.
 
 19. **Ping Pong means;** *[BREB Assistant Enforcement Coordinator 2021 compact it 140 (ET: N/A)]*  
    ক. Volleyball  

@@ -400,7 +400,7 @@
    ```sql
    SELECT employee_number, name FROM
    employees AS Parent WHERE salary> (SELECT AVG (salary)
-   FROM employee WHWRE department= Parent department) ,
+   FROM employee WHERE department= Parent department) ,
    ```
    a) Finds the name and ID of employees who get more than average  
    b) Finds the employee's name and ID of those who gets more than average salaries of all the departments' salaries.  
@@ -445,15 +445,15 @@
    explanation: "> ANY" means greater than at least one salary, which every row satisfies except the smallest, leaving 9 of the 10.
 
 7. **Following table shows the delivery record of an online shop. Which of the SQL statements results in the largest value?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 91 (ET: N/A)]*  
-   | Product ID | Delivery Data | Quantity |  
+   | Product ID | Delivery Date | Quantity |  
    |---|---|---|  
    | F101 | 2021-03-17 | 3 |  
    | H201 | 2021-03-17 | 2 |  
    | F101 | 2021-03-16 | 1 |  
    | H201 | 2021-03-16 | 2 |  
-   a. SELECT AVE(Quantity) FROM Delivery Record WHERE Product No. = 'F101'  
+   a. SELECT AVG(Quantity) FROM Delivery Record WHERE Product No. = 'F101'  
    b. SELECT COUNT (*) FROM Delivery Record  
-   c. SELECT SUM (Quantity) FROM Delivery Record WHERE data = '2021-03-16'  
+   c. SELECT SUM (Quantity) FROM Delivery Record WHERE Date = '2021-03-16'  
    d. SELECT MAX (Quantity) FROM Delivery Record
 
    answer: b — SELECT COUNT (*) FROM Delivery Record  
@@ -485,7 +485,7 @@
    | H201 | 2020-10-17 | 2 |  
    | F101 | 2020-10-16 | 1 |  
    | H201 | 2020-10-16 | 2 |  
-   a) SELECT AVE(Quantity) FROM Delivery Record WHERE Product id='F101'  
+   a) SELECT AVG(Quantity) FROM Delivery Record WHERE Product id='F101'  
    b) SELECT COUNT (*) FROM Delivery Record  
    c) SELECT SUM (Quantity) FROM Delivery Record WHERE Date = '2020-10-16'  
    d) SELECT MAX (Quantity) FROM Delivery Record
@@ -1503,7 +1503,7 @@
 
 ### Off-topic / Misplaced (SQL Clause) (1)
 
-1. **Which SQL keyword is used to short the result set?** *[Bangladesh Bank Assistant Programmer 2011 compact it 273 (ET: N/A)]*  
+1. **Which SQL keyword is used to sort the result set?** *[Bangladesh Bank Assistant Programmer 2011 compact it 273 (ET: N/A)]*  
    a. ORDER  
    b. SORT  
    c. ORDER BY  
@@ -1868,7 +1868,7 @@
 
 ### Off-topic / Misplaced (Networking/Hardware) (1)
 
-1. **Which one is TRUE for FIRD?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 158 (ET: N/A)]*  
+1. **Which one is TRUE for RFID?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 158 (ET: N/A)]*  
    A) Uses electromagnetic signal  
    B) Uses laser beam  
    C) Uses optical signal  
@@ -2110,11 +2110,11 @@
 
 5. **In your program you want to use the JDBC-ODBC bridge drive. What code do you use?** *[Bangladesh Bank Assistant Programmer 2011 compact it 273 (ET: N/A)]*  
    a. Class.callName("sun.jdbc.odbc.jdbcOdbcDriver")  
-   b. Class.forName("sun.jdbc.odbc.jdbcOdbcDriver")  
+   b. Class.forName("sun.jdbc.odbc.JdbcOdbcDriver")  
    c. Class.callFunc("JdbcOdbcDriver")  
    d. Class.Name.init("sun.jdbc.odbc.JdbcOdbcDriver")
 
-   answer: b — Class.forName("sun.jdbc.odbc.jdbcOdbcDriver")  
+   answer: b — Class.forName("sun.jdbc.odbc.JdbcOdbcDriver")  
    explanation: Class.forName loads and registers the JDBC driver class at runtime before DriverManager.getConnection is called.
 
 ## Concurrency Control & Locking (5)

@@ -258,7 +258,7 @@
    answer: খ — Elastomer  
    explanation: Rubber is an elastomer — a polymer that stretches greatly and returns to its original shape.
 
-6. **কান ধাতুর Duetility সর্বোচ্চ?** *[BPSC Senior Instructor (MEW) 2021 compact it 146 (ET: N/A)]*  
+6. **কোন ধাতুর Ductility সর্বোচ্চ?** *[BPSC Senior Instructor (MEW) 2021 compact it 146 (ET: N/A)]*  
    (ক) Mild steel  
    (খ) Copper  
    (গ) Zinc  
@@ -278,7 +278,7 @@
 
 ## Machining & Workshop Practice (6)
 
-1. **ডিলিং মেসিন কর্তৃক কোন অপারেশন সম্পন্ন করা হয়-** *[BPSC Senior Instructor (MEW) 2021 compact it 142 (ET: N/A)]*  
+1. **ড্রিলিং মেশিন কর্তৃক কোন অপারেশন সম্পন্ন করা হয়-** *[BPSC Senior Instructor (MEW) 2021 compact it 142 (ET: N/A)]*  
    (ক) Spot facing  
    (খ) Reaming  
    (গ) Boring  
@@ -363,7 +363,7 @@
 
 ## Engineering Drawing (1)
 
-1. **কোন Technical drawing এর ক্ষেত্রে উর্ধ্বরিহম এ দৈর্ঘ্য ও বস্তুর প্রকৃত দৈর্ঘ্যের অনুপাতকে বলে-** *[BPSC Senior Instructor (MEW) 2021 compact it 142 (ET: N/A)]*  
+1. **কোন Technical drawing এর ক্ষেত্রে অঙ্কিত দৈর্ঘ্য ও বস্তুর প্রকৃত দৈর্ঘ্যের অনুপাতকে বলে-** *[BPSC Senior Instructor (MEW) 2021 compact it 142 (ET: N/A)]*  
    (ক) Representative fraction  
    (খ) Scale  
    (গ) Dimension ratio  

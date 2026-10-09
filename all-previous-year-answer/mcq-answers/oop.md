@@ -722,7 +722,7 @@
    A) Inheritance  
    B) Encapsulation  
    C) Recursion  
-   B) Abstraction
+   D) Abstraction
 
    answer: C — Recursion  
    explanation: Inheritance, encapsulation and abstraction are OOP features; recursion is not.
@@ -756,8 +756,8 @@
    answer: d — Using global variables  
    explanation: A global variable is reachable from anywhere, which is the opposite of keeping data private inside its class.
 
-2. **Which variable violates the principle of ecvapsulation?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
-   **Ans:** Gobal variable
+2. **Which variable violates the principle of encapsulation?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
+   **Ans:** Global variable
 
    answer: Global variable  
    explanation: A global variable exposes data to the whole program, breaking the data hiding that encapsulation is meant to provide.
@@ -915,7 +915,7 @@
 ## Exception Handling (6)
 
 1. **The statements that allows you to define a block of code to be tested for exceptions while it is being executed.** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
-   **Ans:** Try-cache
+   **Ans:** Try-catch
 
    answer: try-catch  
    explanation: The try block holds the code being watched and the catch block receives any exception it throws.

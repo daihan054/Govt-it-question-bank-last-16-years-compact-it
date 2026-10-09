@@ -67,7 +67,7 @@
    answer: a — in  
    explanation: The fixed collocation is "absorbed in" something.
 
-6. **Fill in the blank with right option: 'I am looking forward-you.'** *[Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)]*  
+6. **Fill in the blank with right option: 'I am looking forward ___ you.'** *[Combined Bank Officer (IT) 04.10.2024 compact it 10 (ET: BIBM)]*  
    (a) to seeing  
    (b) seeing  
    (c) to see  
@@ -814,7 +814,7 @@
    answer: গ — Making  
    explanation: The fixed collocation is "make progress".
 
-16. **While living in poverty, the poet had to a great deal of suffering.** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 132 (ET: N/A)]*  
+16. **While living in poverty, the poet had to ____ a great deal of suffering.** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 132 (ET: N/A)]*  
    a) see through  
    b) put up with  
    c) pass by  
@@ -1679,7 +1679,7 @@
    answer: Theft of ideas  
    explanation: Plagiarism is presenting someone else's work or ideas as one's own without acknowledgement.
 
-14. **Could: Rain :: Vapour : **Ans: Moistrue**** *[EGCB Assistant Engineer (ICT) 2022 compact it 72 (ET: BUET)]*
+14. **Cloud: Rain :: Vapour : **Ans: Moisture**** *[EGCB Assistant Engineer (ICT) 2022 compact it 72 (ET: BUET)]*
 
    answer: Moisture  
    explanation: A cloud brings rain just as vapour brings moisture.
@@ -2075,16 +2075,19 @@
    (c) Stipulation  
    (d) Confrontations
 
-**The synonym of 'Mutiny'** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
+   answer: c — Stipulation  
+   explanation: A bargain is an agreement with agreed terms, and a stipulation is such an agreed condition.
+
+58. **The synonym of 'Mutiny'** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
    ক. Malignity
    খ. Revolt
    গ. Moron
    ঘ. Deep
 
-   answer: c — Stipulation  
-   explanation: A bargain is an agreement with agreed terms, and a stipulation is such an agreed condition.
+   answer: খ — Revolt
+   explanation: Mutiny means an open rebellion against the proper authorities, which is a revolt.
 
-58. **Make sentences with meaning: (03)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 316]]*  
+59. **Make sentences with meaning: (03)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 316]]*  
    (a) Look up from  
    (b) In the face of  
    (c) Barking on
@@ -2176,7 +2179,7 @@
    answer: খ — for an uncertain period  
    explanation: "Sine die" means adjourned without fixing a day to resume.
 
-11. **'A cook and bull story' means —** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 48 (ET: N/A)]*  
+11. **'A cock and bull story' means —** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 48 (ET: N/A)]*  
    (ক) An animal story  
    (খ) A comedy  
    (গ) A story about birds  
@@ -2303,7 +2306,7 @@
    explanation: "Bear out" means to support or confirm a statement.
 
 25. **Phrase and idioms:** *[National Skills Development Authority – NSDA Post: Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:90 GK:60, T:30 [bitbox it book 376]]*  
-   a) Black Ship  
+   a) Black Sheep  
    b) Ins and Outs  
    c) Fresh Blood
 
@@ -2436,7 +2439,7 @@
    answer: c — Samuel Johnson  
    explanation: Samuel Johnson compiled the first comprehensive English dictionary in 1755.
 
-14. **"Glimpes of world history " was written by** *[Northern Electricity Supply Company Limited (NESCO) Assistant Engineer (ICT) 2021 compact it 137 (ET: BUET)]*  
+14. **"Glimpses of world history " was written by** *[Northern Electricity Supply Company Limited (NESCO) Assistant Engineer (ICT) 2021 compact it 137 (ET: BUET)]*  
    a) leo Tolstoy  
    b) Jawaharlal Nehru  
    c) A.P.J abdul kalam  
@@ -2585,13 +2588,13 @@
    explanation: "Won" and "one" are homophones, both pronounced /wʌn/.
 
 13. **Choose the correct spelling.** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 123 (ET: N/A)]*  
-   a. Onomatopeia  
+   a. Onomatopoeia  
    b. Onamatopoeia  
    c. Onamotopoeia  
    d. Anomatopoeia
 
-   answer: a — Onomatopeia  
-   explanation: The true spelling is "onomatopoeia"; option (a) is the closest of the printed choices.
+   answer: a — Onomatopoeia  
+   explanation: The true spelling is "onomatopoeia".
 
 14. **Find the correctly spelt word.** *[BTRC Sub-Assistant Director (Tech.) 2021 compact it 147 (ET: IBA)]*  
    A. Abeyence  

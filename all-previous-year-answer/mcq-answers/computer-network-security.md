@@ -230,7 +230,7 @@
    (a) Symmetric Key Algorithm  
    (b) Asymmetric Key Algorithm  
    (c) Hashing Algorithm only  
-   (d) Stream Ciphe
+   (d) Stream Cipher
 
    answer: b — Asymmetric Key Algorithm  
    explanation: Signing uses a key pair — the private key creates the signature and the public key verifies it — which is asymmetric cryptography.
@@ -641,7 +641,7 @@
    answer: B — metasploit  
    explanation: Metasploit carries SQL injection modules for probing and exploiting database flaws; nmap only scans ports and Bitdefender is antivirus.
 
-4. **Which tool could be used for deleting vulnerability through SQL Injection?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 247 (ET: N/A)]*  
+4. **Which tool could be used for detecting vulnerability through SQL Injection?** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 247 (ET: N/A)]*  
    A) Nmap  
    B) Metasploit  
    C) Bitdefender  
@@ -665,7 +665,7 @@
    (a) worm  
    (b) virus  
    (c) threat  
-   (d) spamug
+   (d) spam
 
-   answer: d — spamug  
-   explanation: The garbled option stands for spam — unsolicited bulk email sent to many recipients at once.
+   answer: d — spam  
+   explanation: Spam is unsolicited bulk email sent to many recipients at once.

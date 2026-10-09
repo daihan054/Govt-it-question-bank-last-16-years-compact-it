@@ -60,7 +60,7 @@
 
 4. **Mapping of a known IP address to a MAC layer address is done by which of the following protocols?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 128 (ET: N/A)]*  
    a) Dynamic Host Control Protocol (DHCP)  
-   b) Open Shorts Path First (OSP) Protocol  
+   b) Open Shortest Path First (OSPF) Protocol  
    c) Address Resolution Protocol (ARP)  
    d) Network Address Translation (NAT)
 
@@ -89,9 +89,9 @@
    a. Finding the IP address from the DNS  
    b. Finding the IP address of the default gateway  
    c. Finding the IP address that corresponds to a MAC address  
-   d. Finding the MAC address the corresponds to an IP address
+   d. Finding the MAC address that corresponds to an IP address
 
-   answer: d — Finding the MAC address the corresponds to an IP address  
+   answer: d — Finding the MAC address that corresponds to an IP address  
    explanation: ARP maps a known layer-3 IP address to the layer-2 MAC address needed to build the frame.
 
 8. **The combination of an IP address and a port number is known as ____.** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 86 (ET: N/A)]*  
@@ -265,7 +265,7 @@
    answer: D — API  
    explanation: Sockets and Winsock are programming interfaces that let applications call network services, which makes them APIs.
 
-26. **The ration of number of successful calls to the number of all call attempts is known as:** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*  
+26. **The ratio of number of successful calls to the number of all call attempts is known as:** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 200 (ET: IBA)]*  
    A. Call back rate (CBR)  
    B. Call completion rate (CCR)  
    C. Busy hour call rate (BHCR)  
@@ -274,7 +274,7 @@
    answer: B — Call completion rate (CCR)  
    explanation: CCR is the proportion of attempted calls that are successfully connected.
 
-27. **What is the acceptance value of dividing point between the wonder and jitter?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 201 (ET: IBA)]*  
+27. **What is the acceptance value of dividing point between the wander and jitter?** *[BTRC Sub-Assistant Director (Technical) 2019 compact it 201 (ET: IBA)]*  
    A. 200 Hz  
    B. 50 Hz  
    C. 20 Hz  
@@ -764,7 +764,7 @@
    answer: b — POP3  
    explanation: POP3 downloads mail from the server to the client; SMTP is for sending.
 
-5. **Which of these is the default port number for many web servers when suing HTTPS?** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*  
+5. **Which of these is the default port number for many web servers when using HTTPS?** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*  
    (a) 443  
    (b) 80  
    (c) 20  
@@ -2099,7 +2099,7 @@
    answer: c — Long Term Evolution  
    explanation: LTE is the 4G standard developed by 3GPP.
 
-19. **What is hotpot?** *[BREB Assistant General Manager (IT) 2016 compact it 255 (ET: N/A)]*  
+19. **What is hotspot?** *[BREB Assistant General Manager (IT) 2016 compact it 255 (ET: N/A)]*  
    A) Special Security System  
    B) Cable connected internet system  
    C) Wireless internet system  
@@ -2281,7 +2281,7 @@
    answer: c — PSK  
    explanation: Phase Shift Keying varies the carrier phase to carry digital bits; DM and PCM are techniques for digitising an analog signal, not modulation of a carrier.
 
-16. **A The three major components of a communication system are ________.** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)]*  
+16. **The three major components of a communication system are ________.** *[Bangladesh Bank Assistant Maintenance Engineer 2013 compact it 262 (ET: N/A)]*  
    a. Source, data rate and response time  
    b. Source, Link and receiver  
    c. Transmitter, link and receiver  
@@ -2601,7 +2601,7 @@
    explanation: Optical fibre works on total internal reflection at the core-cladding boundary.
 
 4. **Which of the following communication medium requires ‘line-of-sight’?** *[BPSC (Ministry) Assistant Programmer 21.09.2022 compact it 54 (ET: N/A)]*  
-   (ক) Micro wate  
+   (ক) Micro wave  
    (খ) Fiber optic cable  
    (গ) Twisted-pair cable  
    (ঘ) Co-axial cable

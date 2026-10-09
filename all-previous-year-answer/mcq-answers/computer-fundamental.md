@@ -1283,7 +1283,7 @@ int main ()\{
    answer: Blockchain  
    explanation: A blockchain is a distributed ledger replicated across a peer-to-peer network, where every node holds and verifies the same chain of blocks.
 
-4. **In which way blockchain data can be modifued?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
+4. **In which way blockchain data can be modified?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
    **Ans:** Cannot Modify
 
    answer: It cannot be modified  
@@ -1370,7 +1370,7 @@ int main ()\{
    answer: D — Augmented Reality  
    explanation: AR overlays computer-generated images on the live view of the real world.
 
-14. **What is pipilika form www.pipilika.com?** *[BREB Assistant General Manager (IT) 2016 compact it 253 (ET: N/A)]*  
+14. **What is pipilika from www.pipilika.com?** *[BREB Assistant General Manager (IT) 2016 compact it 253 (ET: N/A)]*  
    A) A Bangla Font  
    B) A Bangladeshi graphic Software  
    C) A Bangladeshi Browser  
@@ -1527,7 +1527,7 @@ int main ()\{
    answer: b — Ctrl + W  
    explanation: Ctrl+W closes the current tab; Ctrl+T opens a new one and Ctrl+N opens a new window.
 
-2. **Which operation dose F1 key perform for all types of application?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 20 (ET: BIBM)], [Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 160 (ET: N/A)]*  
+2. **Which operation does F1 key perform for all types of application?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 20 (ET: BIBM)], [Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 160 (ET: N/A)]*  
    A) Windows shut down  
    B) File open  
    C) Help  
@@ -1542,7 +1542,7 @@ int main ()\{
    answer: কার্সরের ডান পাশের অক্ষরটি মুছে যায়  
    explanation: Del removes the character to the right of the cursor, while Backspace removes the one to the left.
 
-4. **In the keyboard of a computer processing F8 Key for three times selects?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 125 (ET: N/A)]*  
+4. **In the keyboard of a computer pressing F8 Key for three times selects?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 125 (ET: N/A)]*  
    a. A paragraph  
    b. A sentence  
    c. Entire document  

@@ -45,9 +45,9 @@
    (ক) Ampere-hours  
    (খ) Ampere-volts  
    (গ) KWH  
-   (ঘ) Ampers
+   (ঘ) Amperes
 
-   answer: ঘ — Ampers  
+   answer: ঘ — Amperes  
    explanation: A fuse is rated by the current it can carry continuously, measured in amperes.
 
 4. **The use of a high speed circuit breaker-** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 43 (ET: N/A)]*  
@@ -97,11 +97,11 @@
 
 9. **For successful operation of two single phase transformers connected in parallel, the most essential condition is that them** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 48 (ET: N/A)]*  
    (ক) Percentage independence are equal  
-   (খ) Polaritles me properly connected  
+   (খ) Polarities are properly connected  
    (গ) Turns ration are exactly equal  
    (ঘ) KVA rating are equal
 
-   answer: খ — Polarities me properly connected  
+   answer: খ — Polarities are properly connected  
    explanation: Wrong polarity creates a dead short between the two secondaries, so correct polarity is the one condition that cannot be relaxed.
 
 10. **The affected parameter by shunt capacitance are ______** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 48 (ET: N/A)]*  
@@ -874,7 +874,7 @@
 
 13. **The ordinary efficiency of a given transformer is maximum when-** *[BPSC Assistant Maintenance Engineer 2019 compact it 189 (ET: N/A)]*  
    (a) It runs at half-load  
-   (b) Its nuns at full-load  
+   (b) It runs at full-load  
    (c) Its copper loss is equal to iron loss  
    (d) It runs slightly overload
 
@@ -911,12 +911,12 @@
    explanation: One revolution moves the belt πD, and N rpm is N/60 revolutions per second, so the linear speed is πDN/60.
 
 2. **কোন বস্তুকে টানা বল (tension force) দিয়ে ভাঙ্গা হলে, সেই বস্তুর শূন্য লোড থেকে ব্রেকিং লোড পর্যন্ত স্ট্রেইস, স্ট্রেইন কার্ডের অন্তর্গত এরিয়াকে কী বলা হয়?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 60 (ET: BUET)]*  
-   a) মডুলার অব ইলাস্টিসিটি  
-   b) মডুলার অব ট্রাফনেস  
-   c) মডুলার অব রিজিডিটি  
+   a) মডুলাস অব ইলাস্টিসিটি  
+   b) মডুলাস অব টাফনেস  
+   c) মডুলাস অব রিজিডিটি  
    d) উপরের কোনটিই নয়
 
-   answer: b — মডুলার অব ট্রাফনেস  
+   answer: b — মডুলাস অব টাফনেস  
    explanation: The total area under the stress-strain curve up to fracture is the energy absorbed per unit volume, called the modulus of toughness.
 
 3. **একটি পাতলা বেলনাকার (cylindrical) প্রেসার ভেসেলের লঙ্গিটিউডিনাল স্ট্রেস ও সারকামফারেনশিয়াল স্ট্রেস এর অনুপাত কত হয়?** *[BTCL Junior Assistant Manager (JAM) 2022 compact it 61 (ET: BUET)]*  

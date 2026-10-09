@@ -214,7 +214,7 @@
    answer: d — 18√3  
    explanation: 1/a = √3-√2 হওয়ায় a + 1/a = 2√3, আর a³ + 1/a³ = (2√3)³ - 3(2√3) = 24√3 - 6√3 = 18√3।
 
-22. **Factorize a^3 - 70a - 6** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*  
+22. **Factorize a^3 - 7a - 6** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*  
    a) (a + 1) (a - 2) (a - 3)  
    b) (a - 1) (-2) (a - 3)
 
@@ -284,7 +284,7 @@
    answer: c — 1/3  
    explanation: For a proper fraction between 0 and 1, each higher power is smaller, so x³ < x² < x.
 
-30. **x+y=535, x+4y=4, what is the value of 4x² + 20xy + 16y²?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 123 (ET: N/A)]*  
+30. **x+y=5, x+4y=4, what is the value of 4x² + 20xy + 16y²?** *[National Security Intelligence (NSI) Assistant Programmer 08.10.2021 compact it 123 (ET: N/A)]*  
    a. 60  
    b. 40  
    c. 20  
@@ -338,7 +338,7 @@
    answer: d — a + 2b  
    explanation: log 10 = a + b = 1, so log 50 = log 5 + log 10 = b + (a+b) = a + 2b.
 
-36. **If, xy = 5, xy = 6, then x+y=?** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*  
+36. **If, x-y = 5, xy = 6, then x+y=?** *[BREB Assistant Enforcement Coordinator 2021 compact it 139 (ET: N/A)]*  
    ক. 7  
    খ. \pm 7  
    গ. 1  
@@ -736,7 +736,7 @@
    ক. ৭৪  
    খ. ১১১  
    গ. ১৪৮  
-   ঘ. ২০
+   ঘ. ২০০
 
    answer: ঘ — ২০০  
    explanation: 0.37x - 37 = 37 থেকে 0.37x = 74, তাই x = 200.
@@ -1198,7 +1198,7 @@
    answer: a — 4.24 meters  
    explanation: 5 m north minus 2 m south leaves 3 m north plus 3 m east, so the straight distance is √(3²+3²) = √18 ≈ 4.24 m.
 
-2. **There are 8 balls, and one of them is heavier than the other 7, which are of the same weight. How many weddings are required to guarantee finding the heavier ball?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
+2. **There are 8 balls, and one of them is heavier than the other 7, which are of the same weight. How many weighings are required to guarantee finding the heavier ball?** *[Bangladesh Bank Assistant Director (ICT) 07.02.2025 compact it xxi (ET: DU)]*  
    (a) 1  
    (b) 2  
    (c) 3  
@@ -1335,14 +1335,17 @@
    গ. ৬ দিন  
    ঘ. ৭ দিন
 
+   answer: ক — ৪ দিন  
+   explanation: সমীকরণ দুটি মিলিয়ে পাওয়া যায় ১ জন পুরুষ = ২ জন ছেলের সমান কাজ; তখন পুরুষের হার ১/১০০ ও ছেলের ১/২০০, তাই ১৫ পুরুষ + ২০ ছেলে = ০.২৫ অর্থাৎ ৪ দিন।
+
 **পাইপ A একটি ট্যাঙ্ক ২০ মিনিটে ভর্তি করতে পারে, পাইপ B ৩০ মিনিটে ভর্তি করতে পারে এবং পাইপ C সেই ট্যাঙ্কটি ৪০ মিনিটে খালি করতে পারে। যদি এই তিনটি পাইপ একসাথে চালু করা হয়, তাহলে ট্যাঙ্কটি ভর্তি হতে কত সময় লাগবে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
    ক. ১৭.১৪ মিনিট
    খ. ২০ মিনিট
    গ. ৮ মিনিট
    ঘ. কোনোটিই নয়
 
-   answer: ক — ৪ দিন  
-   explanation: সমীকরণ দুটি মিলিয়ে পাওয়া যায় ১ জন পুরুষ = ২ জন ছেলের সমান কাজ; তখন পুরুষের হার ১/১০০ ও ছেলের ১/২০০, তাই ১৫ পুরুষ + ২০ ছেলে = ০.২৫ অর্থাৎ ৪ দিন।
+   answer: ক — ১৭.১৪ মিনিট
+   explanation: ১ মিনিটে ট্যাঙ্কটি ভর্তি হয় ১/২০ + ১/৩০ - ১/৪০ = ৭/১২০ অংশ। সম্পূর্ণ ভর্তি হতে সময় লাগবে ১২০/৭ = ১৭.১৪ মিনিট।
 
 2. **In how many ways can a group of 5 men and 2 women be made out of a total of 7 men and 3 women? [ ৭ জন পুরুষ এবং ৩ জন মহিলার মধ্য থেকে ৫ জন পুরুষ ও ২ জন মহিলার একটি দল কতভাবে গঠন করা যাবে? ]** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 345]]*  
    (a) 45  
@@ -1362,8 +1365,7 @@
    explanation: x^a = y^b = z^c = k ধরলে xyz = k^(1/a+1/b+1/c) = 1 দেয় 1/a+1/b+1/c = 0, অর্থাৎ ab+bc+ca = 0; আর ২ সেমি ব্যাসার্ধের বৃত্তে অন্তর্লিখিত বর্গের কর্ণ ৪ সেমি, তাই বাহু 2√2 ও ক্ষেত্রফল ৮ বর্গ সেমি। 
 
 4. **A man borrowed some money for 120 days. He asked the banker for the money and the banker charged Tk. 360 interest @ 6% per annum. What is the amount he borrowed?[ একজন ব্যক্তি ১২০ দিনের জন্য কিছু টাকা ধার নিলেন। ব্যাংক 6% বার্ষিক হারে 360 টাকা সুদ চার্জ করল। তিনি কত টাকা ধার নিয়েছিলেন? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 496]]*  
-   (a) Tk.  
-   18. 000  
+   (a) Tk. 18,000  
    (b) Tk. 16,000  
    (c) Tk. 15,000  
    (d) None of these
@@ -1425,7 +1427,7 @@
    answer: গ — Intersection  
    explanation: Disjoint sets share no element, so their intersection is empty.
 
-2. **Of 100 students 90 passed in Bangla, 85 in Mathematics and 80 in both subjects. How many students fasted in both subjects?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*  
+2. **Of 100 students 90 passed in Bangla, 85 in Mathematics and 80 in both subjects. How many students failed in both subjects?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 133 (ET: N/A)]*  
    a) 7  
    b) 5  
    c) 15  
@@ -1599,7 +1601,8 @@
    d. 114
 
    answer: a — 78  
-   explanation: Removing the teacher, administrator and 30 evaluators leaves 192 students, and 13/32 of 192 is 78 male students.
+   explanation: The number of students is 224 - (1 + 1 + 30) = 192. The fraction of male students is 13/(13+19) = 13/32. So male students = 192 * (13/32) = 78.
+
 
 ## Permutation & Combination (5)
 

@@ -35,7 +35,7 @@
    (a) Virtualization  
    (b) Polymorphism  
    (c) Abstraction  
-   (d) None of the avobe
+   (d) None of the above
 
    answer: a — Virtualization  
    explanation: Virtualization splits physical servers into virtual machines, which is what lets one pool of hardware be shared among many tenants.
@@ -121,7 +121,7 @@
    answer: C — rental  
    explanation: Small firms rent computing on a pay-as-you-go basis instead of buying servers, which avoids large upfront capital cost.
 
-13. **The main thread of cloud-based provisioning is-?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 238 (ET: N/A)]*  
+13. **The main threat of cloud-based provisioning is-?** *[Probashi Kallyan Bank Assistant Programmer 2018 compact it 238 (ET: N/A)]*  
    A) Cost  
    B) Security  
    C) Visualization  
@@ -131,7 +131,7 @@
    explanation: Handing data to a third-party provider raises the main concern of cloud provisioning — data security, privacy and access control.
 
 14. **The main threat of cloud-based provisioning is—** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 246 (ET: N/A)]*  
-   A) Coast  
+   A) Cost  
    B) Security  
    C) Virtualization  
    D) All of the above

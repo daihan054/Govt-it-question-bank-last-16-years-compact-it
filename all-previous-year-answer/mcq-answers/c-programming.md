@@ -397,9 +397,9 @@
 24. **Find Output:** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 90 (ET: N/A)]*
    ```c
    #include<stdio.h>
-   struct Testnode(char x, y, z;);
+   struct Testnode { char x, y, z; };
    int main() {
-   struct Trstnode node1 = {'1', '2', 'c'+3};
+   struct Testnode node1 = {'1', '0', 'c'+3};
    struct Testnode *node2 = &node1;
    printf("%c, %c", *((char*)node2+1),*((char*)node2+2));
    return 0;
@@ -1219,10 +1219,10 @@
 4. **What is the main goal of reinforcement learning?[ রিইনফোর্সমেন্ট লার্নিং (Reinforcement learning) এর প্রধান লক্ষ্য কী? ]** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 502]]*  
    (a) To classify data into categories  
    (b) To optimize a system for maximum efficiency  
-   (c) To make predinction based on historical data  
-   (d) To learn optima actions through trail and error
+   (c) To make prediction based on historical data  
+   (d) To learn optimal actions through trial and error
 
-   answer: d — To learn optima actions through trail and error  
+   answer: d — To learn optimal actions through trial and error  
    explanation: A reinforcement learning agent explores an environment and uses reward and penalty signals to discover the actions that maximise long-term reward.
 
 ## Pointers & Memory Allocation (5)
@@ -1334,7 +1334,7 @@
    explanation: The storage classes are auto, register, static and extern; volatile is a type qualifier that tells the compiler the value may change unexpectedly.
 
 2. **In C, static storage class cannot be used with:** *[Combined Bank Assistant Programmer 09.02.2024 compact it 21 (ET: BIBM)]*  
-   (A) Global variabl  
+   (A) Global variable  
    (B) Function parameter  
    (C) Function name  
    (D) Local variable

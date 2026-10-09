@@ -92,7 +92,7 @@
    answer: c — Merge sort  
    explanation: Merge sort needs an O(n) auxiliary array to merge, so it is not in-place; insertion, selection and heap sort all sort within the original array.
 
-9. **An inversion in a an array A[] is a pair (A[i], A[j] such that A[i]>A[j} and i<j. An array will have maximum number of inversions if it is-** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 87 (ET: N/A)]*  
+9. **An inversion in an array A[] is a pair (A[i], A[j]) such that A[i]>A[j] and i<j. An array will have maximum number of inversions if it is-** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 87 (ET: N/A)]*  
    a. Sorted in increasing order  
    b. Sorted in decreasing order  
    c. Sorted in alternate fashion  
@@ -101,7 +101,7 @@
    answer: b — Sorted in decreasing order  
    explanation: If every earlier element is greater than every later one, all n(n-1)/2 pairs are inversions, which is the maximum possible.
 
-10. **Given a sequence, S= {1, 2, 3, 8, 15, 10}; which of the following algorithms will be the fasted to sort this sequence in ascending order?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 153 (ET: DU)]*  
+10. **Given a sequence, S= {1, 2, 3, 8, 15, 10}; which of the following algorithms will be the fastest to sort this sequence in ascending order?** *[Combined 4 Bank Assistant Programmer (AP) 2020 compact it 153 (ET: DU)]*  
    a) Bubble sort  
    b) Merge sort  
    c) Quick sort  
@@ -122,7 +122,7 @@
 12. **Which of the following is not a stable sorting algorithm in its typical implementation?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 204 (ET: AUST)]*  
    A) Selection Sort  
    B) Quick Sort  
-   C) Marge sort  
+   C) Merge sort  
    D) Insertion Sort
 
    answer: B — Quick Sort  
@@ -132,9 +132,9 @@
    A) Heap sort  
    B) Insertion sort  
    C) Quick sort  
-   D) Marge sort
+   D) Merge sort
 
-   answer: D — Marge sort  
+   answer: D — Merge sort  
    explanation: Data far larger than memory is handled by external merge sort, which sorts memory-sized chunks, writes them to disk and merges the runs sequentially.
 
 14. **Randomized quicksort is an extension of quicksort where the pivot is chosen randomly. What is the worst-case complexity of sorting n numbers using randomized quicksort?** *[Sonali & Janata Bank Officer (IT/ICT)- 2019 compact it 204 (ET: AUST)]*  
@@ -146,7 +146,7 @@
    answer: B — O(n²)  
    explanation: Random pivots only improve the expected time to O(n log n); the worst case is still O(n²) when every pivot splits off one element.
 
-15. **The complexity of Bubble short algorithm is-** *[Combined Bank Maintenance Engineer 2018 compact it 225 (ET: N/A)], [Probashi Kallyan Bank Assistant Programmer: 2019 compact it 217 (ET: AUST)]*  
+15. **The complexity of Bubble sort algorithm is-** *[Combined Bank Maintenance Engineer 2018 compact it 225 (ET: N/A)], [Probashi Kallyan Bank Assistant Programmer: 2019 compact it 217 (ET: AUST)]*  
    A) O(n)  
    B) O(\log n)  
    C) O(n^2)  
@@ -175,7 +175,7 @@
 
 18. **The complexity of Bubble sort algorithm is-** *[Sonali Bank Limited Assistant Engineer (IT) 2016 compact it 248 (ET: N/A)]*  
    A) O(n)  
-   B) O(\text{long } n)  
+   B) O(\log n)  
    C) O(n^2)  
    D) O(n \log n)
 
@@ -258,7 +258,7 @@
    answer: d — Hashing  
    explanation: A hash function computes the slot address directly, so a lookup takes O(1) on average with no comparisons of other elements.
 
-7. **In binary search, what is the average number of comparison required for search an element in a list is the element number is–** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*  
+7. **In binary search, what is the average number of comparison required for search an element in a list if the number of elements is n–** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*  
    a) 2/n  
    b) n  
    c) log2n  
@@ -603,7 +603,7 @@
    answer: a — Dynamic programming  
    explanation: The all-pairs shortest path is solved by Floyd-Warshall, which builds dist[i][j] from smaller subproblems using intermediate vertices.
 
-3. **Which algorithm used in memorization?** *[BREB Assistant Programmer 2023 compact it 31 (ET: N/A)]*  
+3. **Which algorithm used in memoization?** *[BREB Assistant Programmer 2023 compact it 31 (ET: N/A)]*  
    (a) Dynamic Programming  
    (b) Backtraking  
    (c) Static Programming  
@@ -612,7 +612,7 @@
    answer: a — Dynamic Programming  
    explanation: Memoization caches the result of each subproblem so it is computed once, which is the top-down form of dynamic programming.
 
-4. **Which of the following technique uses memorizations?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*  
+4. **Which of the following technique uses memoization?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 127 (ET: N/A)]*  
    a) Greedy algorithms  
    b) Dynamic Programming  
    c) Divide and Conquer approach  

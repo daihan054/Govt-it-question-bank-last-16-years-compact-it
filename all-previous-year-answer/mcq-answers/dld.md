@@ -179,11 +179,11 @@
 
 17. **Suppose you have an 8-bit binary number N. Which of the following operations does not change its lower 4 bits?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 89 (ET: N/A)]*  
    a. An exclusive logical sum of N with 0Fh  
-   b. A logical product of N with 0Fn  
-   c. A negative logical product of N with 0Fn  
+   b. A logical product of N with 0Fh  
+   c. A negative logical product of N with 0Fh  
    d. A logical sum of N with 0Fh
 
-   answer: b — A logical product of N with 0Fn  
+   answer: b — A logical product of N with 0Fh  
    explanation: The AND operation with 0Fh leaves the low nibble untouched while zeroing the high nibble.
 
 18. **Suppose, Y is an integer variable whose value is either 0 or 1. Which of the following is the equivalent of the statement. if(Y==0) Y=1; else Y=0;?** *[6 Banks & Financial Institutions Assistant Programmer 18.03.2021 compact it 90 (ET: N/A)], [Sonali Bank Ltd. Assistant Database Administrator 2020 compact it 167 (ET: N/A)]*  
@@ -498,7 +498,7 @@
 
 7. **A technician testing a logic circuit sees that the output of a particular INVERTER is stuck LOW while its input is pulsing. Which one of the following is the possible reason for this faulty operation?** *[Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 174 (ET: N/A)]*  
    a) The output of the INVERTER is internally grounded  
-   b) The output of the INERTER is externally grounded  
+   b) The output of the INVERTER is externally grounded  
    c) The input being driven by output of the INVERTER is internally grounded  
    d) All of the above
 
