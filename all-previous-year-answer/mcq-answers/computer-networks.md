@@ -495,9 +495,9 @@
 51. **You are given the IP address 192.168.10.100/26. Answer the following question.** *[National Skills Development Authority – NSDA Post: Assistant Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:100 GK:60, T:40 [bitbox it book 378]]*  
    a) What is the subnet address?  
    b) What is the first valid host address?  
-   b) What is the last valid host address?  
-   c) What is the broadcast address?  
-   d) What is the subnet mask?
+   c) What is the last valid host address?  
+   d) What is the broadcast address?  
+   e) What is the subnet mask?
 
    answer: Subnet 192.168.10.64; first host 192.168.10.65; last host 192.168.10.126; broadcast 192.168.10.127; mask 255.255.255.192  
    explanation: /26 leaves 6 host bits, so the block size is 64 and .100 falls in the 64–127 block.

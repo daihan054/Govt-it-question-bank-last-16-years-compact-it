@@ -1,13 +1,13 @@
 <!-- TOC START -->
-**Table of Contents** — 6 subtopics · 555 questions
+**Table of Contents** — 6 subtopics · 567 questions
 
-- [Everyday Science (194)](#everyday-science-194)
-  - [Everyday Science (Physics, Chemistry, Biology & Astronomy) (81)](#everyday-science-physics-chemistry-biology--astronomy-81)
-  - [Off-topic / Misplaced — Computer Science & IT Questions (71)](#off-topic--misplaced--computer-science--it-questions-71)
-  - [Off-topic / Misplaced — Bangla Language & Literature (13)](#off-topic--misplaced--bangla-language--literature-13)
+- [Everyday Science (206)](#everyday-science-206)
+  - [Everyday Science (Physics, Chemistry, Biology & Astronomy) (88)](#everyday-science-physics-chemistry-biology--astronomy-88)
+  - [Off-topic / Misplaced — Computer Science & IT Questions (72)](#off-topic--misplaced--computer-science--it-questions-72)
+  - [Off-topic / Misplaced — Bangla Language & Literature (14)](#off-topic--misplaced--bangla-language--literature-14)
   - [Off-topic / Misplaced — General Knowledge & Current Affairs (12)](#off-topic--misplaced--general-knowledge--current-affairs-12)
   - [Off-topic / Misplaced — Mathematics & Aptitude (10)](#off-topic--misplaced--mathematics--aptitude-10)
-  - [Off-topic / Misplaced — English Language & Grammar (7)](#off-topic--misplaced--english-language--grammar-7)
+  - [Off-topic / Misplaced — English Language & Grammar (10)](#off-topic--misplaced--english-language--grammar-10)
 - [Bangladesh Affairs (171)](#bangladesh-affairs-171)
   - [Bangladesh Affairs (169)](#bangladesh-affairs-169)
   - [Off-topic / Misplaced (2)](#off-topic--misplaced-2)
@@ -22,9 +22,9 @@
 
 ---
 
-## Everyday Science (194)
+## Everyday Science (206)
 
-### Everyday Science (Physics, Chemistry, Biology & Astronomy) (81)
+### Everyday Science (Physics, Chemistry, Biology & Astronomy) (88)
 
 1. **ফটোগ্রাফিক প্লেটে আবরণ থাকে-** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 2 (ET: BUET)]*  
    ক. সিলভার ব্রোমাইড  
@@ -430,65 +430,7 @@
    (ক) \text{NH}_3  
    (খ) \text{NaSO}_4  
    (গ) \text{NaCl}  
-   (ঘ) \text{HNO}_2  
-   **উত্তর: ক**
-
-   answer: ক — NH₃  
-   explanation: অ্যামোনিয়া পানিতে দ্রবীভূত হয়ে OH⁻ দেয়, তাই এটি ক্ষার; বাকিগুলো লবণ ও অ্যাসিড।
-
-44. **কোন গ্যাসের ব্যাপন হার বেশি?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*  
-   (ক) \text{N}_2  
-   (খ) \text{O}_2  
-   (গ) \text{CO}_2  
-   (ঘ) \text{H}_2  
-   **উত্তর: ঘ**
-
-   answer: ঘ — H₂  
-   explanation: গ্রাহামের সূত্রে ব্যাপন হার আণবিক ভরের বর্গমূলের ব্যস্তানুপাতিক, আর হাইড্রোজেন সবচেয়ে হালকা।
-
-45. **কোনটি ভেক্টর রাশি?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*  
-   (ক) চাপ  
-   (খ) ভরবেগ  
-   (গ) কাজ  
-   (ঘ) বল  
-   **উত্তর: খ**
-
-   answer: খ — ভরবেগ  
-   explanation: ভরবেগের মান ও দিক দুই-ই আছে, তাই এটি ভেক্টর; চাপ ও কাজ স্কেলার (উল্লেখ্য, 'বল'-ও ভেক্টর, তাই অপশনসেট শিথিল)।
-
-46. **কোন পদার্থের আপেক্ষিক তাপ সর্বাধিক?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*  
-   (ক) বায়ু  
-   (খ) পানি  
-   (গ) লোহা  
-   (ঘ) তামা  
-   **উত্তর: খ**
-
-   answer: খ — পানি  
-   explanation: পানির আপেক্ষিক তাপ ৪২০০ J/kg·K, যা সাধারণ পদার্থের মধ্যে সর্বোচ্চ — এজন্যই এটি ভালো শীতলক।
-
-47. **প্রকৃতিতে প্রাপ্ত হাইড্রোজেনের আইসোটোপ কয়টি?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*  
-   (ক) ২টি  
-   (খ) ৩টি  
-   (গ) ৪টি  
-   (ঘ) ৫টি  
-   **উত্তর: খ**
-
-   answer: খ — ৩টি  
-   explanation: হাইড্রোজেনের তিনটি আইসোটোপ — প্রোটিয়াম, ডিউটেরিয়াম ও ট্রিটিয়াম।
-
-48. **কত তাপমাত্রায় পানির ঘনত্ব বেশি?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*  
-   (ক) 10^\circ\text{C}  
-   (খ) 4^\circ\text{C}  
-   (গ) 85^\circ\text{C}  
-   (ঘ) 100^\circ\text{C}  
-   **উত্তর: খ**
-
-   answer: খ — 4°C  
-   explanation: ৪ ডিগ্রি সেলসিয়াসে পানির আয়তন সবচেয়ে কম হয়, তাই ঘনত্ব সর্বাধিক।
-
-49. **ব্লিচিং পাউডারের সংকেত কোনটি?** *[BPSC Instructor 31.10.2022 compact it 69 (ET: N/A)]*  
-   (ক) \text{Ca(OCI)Cl}  
-   (খ) \text{C}_6\text{H}_6\text{O}  
+   (ঘ) \text{HN   D. 2\pi/\text{h}   (খ) \text{C}_6\text{H}_6\text{O}  
    (গ) \text{CaCO}_3  
    (ঘ) \text{HCl}  
    **উত্তর: ক**
@@ -850,7 +792,70 @@
    answer: a — Blood  
    explanation: Thalassaemia is an inherited disorder of haemoglobin production, so it affects the blood.
 
-### Off-topic / Misplaced — Computer Science & IT Questions (71)
+82. **তরল পদার্থে তাপ স্থানান্তর প্রক্রিয়ার নাম কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
+   ক. পরিচালন
+   খ. পরিবহন
+   গ. বিকিরণ
+   ঘ. উপরের সবগুলি
+
+   answer: ক — পরিচালন
+   explanation: তরল ও বায়বীয় পদার্থে তাপ প্রধানত পরিচলন প্রক্রিয়ায় এক স্থান থেকে অন্য স্থানে যায়।
+
+83. **পরম শূন্য তাপমাত্রা কোনটি?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. ২৭৩± সেন্টিগ্রেড
+   খ. -২৭৩± ফারেনহাইট
+   গ. ০± সেন্টিগ্রেড
+   ঘ. ০± কেলভিন
+
+   answer: ঘ — ০± কেলভিন
+   explanation: পরম শূন্য তাপমাত্রা হলো ০ কেলভিন বা -২৭৩.১৫ ডিগ্রি সেলসিয়াস।
+
+84. **বাতাসের আর্দ্রতা মাপার যন্ত্রের নাম কী?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. মাইক্রোমিটার
+   খ. জেনারেটর
+   গ. আর্দ্রতামিটার
+   ঘ. হাইগ্রোমিটার
+
+   answer: ঘ — হাইগ্রোমিটার
+   explanation: হাইগ্রোমিটার দিয়ে বায়ুর আর্দ্রতা পরিমাপ করা হয়।
+
+85. **আকাশে রংধনু সৃষ্টির কারণ-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. ধূলিকণা
+   খ. বৃষ্টির কণা
+   গ. বায়োস্তর
+   ঘ. অতিবেগুনি রশ্মি
+
+   answer: খ — বৃষ্টির কণা
+   explanation: বাতাসে ভাসমান বৃষ্টির কণা প্রিজমের মতো কাজ করে আলোর বিচ্ছুরণ ঘটালে রংধনু সৃষ্টি হয়।
+
+86. **কোনটি মৌলিক পদার্থ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. লোহা
+   খ. ব্রোঞ্জ
+   গ. পানি
+   ঘ. ইস্পাত
+
+   answer: ক — লোহা
+   explanation: লোহা একটি মৌলিক পদার্থ; পানি যৌগিক পদার্থ এবং ব্রোঞ্জ ও ইস্পাত সংকর ধাতু।
+
+87. **কোনটি চুম্বক পদার্থ?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. পারদ
+   খ. কোবাল্ট
+   গ. বিসমাথ
+   ঘ. অ্যান্টিমনি
+
+   answer: খ — কোবাল্ট
+   explanation: লোহা, নিকেল ও কোবাল্ট হলো ফেরোম্যাগনেটিক বা চৌম্বক পদার্থ।
+
+88. **কোন ঋতুতে শব্দ বায়ু মাধ্যমে দ্রুততম চলে?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
+   ক. শীতকালে
+   খ. গ্রীষ্মকালে
+   গ. বর্ষাকালে
+   ঘ. বসন্তকালে
+
+   answer: গ — বর্ষাকালে
+   explanation: বাতাসে জলীয় বাষ্প বেশি থাকলে বায়ুর ঘনত্ব কমে যায় এবং শব্দের বেগ বৃদ্ধি পায়, যা বর্ষাকালে বেশি দেখা যায়।
+
+### Off-topic / Misplaced — Computer Science & IT Questions (72)
 
 1. **নিচের কোনটি সর্বোচ্চ?** *[BCIC Assistant Programmer 2022 compact it 62 (ET: BUET)]*  
    (ক) ১ গিগাবাইট  
@@ -1556,7 +1561,16 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: c — dive must be a method  
    explanation: The parentheses after dive make it a method call; submarine could be a variable or a class, and depth could be any type the method accepts.
 
-### Off-topic / Misplaced — Bangla Language & Literature (13)
+72. **Answer the following questions, Assume table name: Employee** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 25 April, 2025 Exam Taker: BPSC; Lab [bitbox it book 44]]*
+   a. Find the details of employees whose name starts with "A".
+   b. Find the details employes whose name ended with "y".
+   c. Find the name and phone of employees who lives in "Savar"?
+   d. Find the name, phone number and salary of employees whose salary is greater than 40000 tk and who live in "Dhaka"? e. Find all the details of employees, displaying the name as "My Name", who live in "Savar".
+
+   answer: [None/Missing]
+   explanation: অসম্পূর্ণ প্রশ্ন (প্রয়োজনীয় চিত্র, কোড বা ডেটা দেওয়া নেই), তাই সঠিক উত্তর দেওয়া সম্ভব নয়।
+
+### Off-topic / Misplaced — Bangla Language & Literature (14)
 
 1. **একাধিক স্বাধীন বাক্যকে একটি বাক্যে লিখলে সেগুলোর মাঝখানে কোন চিহ্ন বসে?** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 341]]*  
    (a) হাইফেন  
@@ -1674,6 +1688,15 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
 
    answer: a — ইহার আবশ্যকতা নাই  
    explanation: বাকিগুলোর শুদ্ধ রূপ হবে 'ইহা প্রমাণিত হইয়াছে', 'আমি সন্তুষ্ট হইলাম' ও 'তুমি নির্দোষ'।
+
+14. **'কপর্দকহীন' অর্থ-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
+   ক. বোকা
+   খ. নিঃস্ব
+   গ. অসহায়
+   ঘ. মলিন
+
+   answer: খ — নিঃস্ব
+   explanation: 'কপর্দকহীন' অর্থ হলো যার কাছে একটি কড়িও নেই, অর্থাৎ সম্পূর্ণ নিঃস্ব।
 
 ### Off-topic / Misplaced — General Knowledge & Current Affairs (12)
 
@@ -1881,7 +1904,7 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
    answer: b — 41.8°C  
    explanation: The first four sum to 160.8 and the last four to 165.2, total 326.0, while the week is 7 × 40.6 = 284.2; the fourth day is counted twice, so it is 326.0 - 284.2 = 41.8°C.
 
-### Off-topic / Misplaced — English Language & Grammar (7)
+### Off-topic / Misplaced — English Language & Grammar (10)
 
 1. **He said, “Can you sing?” And I said, “No.”** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 344]]*  
    (a) He asked me that could I sing and I refused.  
@@ -1945,6 +1968,33 @@ return 0;** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT);
 
    answer: d — standing  
    explanation: A gerund after an object needs the possessive, so it should read "remember your standing by me".
+
+8. **Please look ... the word in the dictionary.** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
+   ক. Up
+   খ. into
+   গ. To
+   ঘ for
+
+   answer: ক — Up
+   explanation: The phrasal verb "look up" means to search for a word in a dictionary.
+
+9. **I took an aspirin to ... the pain in my knee.** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
+   ক. accelerate
+   খ. deviate
+   গ. alleviate
+   ঘ. Accompany
+
+   answer: গ — alleviate
+   explanation: The word "alleviate" means to make pain or suffering less severe.
+
+10. **Omar Khayyam is seldom born.** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. A
+   খ. The
+   গ. An
+   ঘ. Only
+
+   answer: গ — An
+   explanation: A proper noun used descriptively acts as a common noun. Since "Omar" begins with a vowel sound, it takes "An".
 
 ## Bangladesh Affairs (171)
 

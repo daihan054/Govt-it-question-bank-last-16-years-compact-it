@@ -385,14 +385,17 @@
    c. Disabling the power system  
    d. Disabling some of driver software
 
+   answer: d — Disabling some of driver software  
+   explanation: Simplifying the configuration means stripping the machine back to essentials by disabling non-critical drivers and devices to isolate a fault.
+
 **নিচের কোনটি output device নয়?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 48]]*
    ক. monitor
    খ. microphone
    গ. printer
    ঘ. Speaker
 
-   answer: d — Disabling some of driver software  
-   explanation: Simplifying the configuration means stripping the machine back to essentials by disabling non-critical drivers and devices to isolate a fault.
+   answer: খ — microphone
+   explanation: Microphone is an input device used to input audio; monitor, printer and speaker are output devices.
 
 42. **In a CPU, which of the following is a special register that contains the address of the next instruction to be fetched? [ CPU-তে কোনটি এমন একটি বিশেষ রেজিস্টার যা পরবর্তী যে instructionটি fetch করা হবে তার ঠিকানা (address) সংরক্ষণ করে?]** *[Combined Bank Senior Officer (IT) Date: 17.10.2025 [bitbox it book 213]]*  
    (a) Instruction Register  

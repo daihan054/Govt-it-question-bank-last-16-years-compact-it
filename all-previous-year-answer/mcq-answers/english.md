@@ -1,15 +1,15 @@
 <!-- TOC START -->
-**Table of Contents** — 5 subtopics · 286 questions
+**Table of Contents** — 5 subtopics · 289 questions
 
-- [English Grammar (168)](#english-grammar-168)
+- [English Grammar (171)](#english-grammar-171)
   - [Prepositions (27)](#prepositions-27)
   - [Sentence Correction, Transformation & Structure (24)](#sentence-correction-transformation--structure-24)
   - [Tenses, Verb Forms & Conditionals (23)](#tenses-verb-forms--conditionals-23)
   - [Idioms, Phrasal Verbs & Vocabulary Usage (22)](#idioms-phrasal-verbs--vocabulary-usage-22)
-  - [Parts of Speech & Sentence Elements (19)](#parts-of-speech--sentence-elements-19)
+  - [Parts of Speech & Sentence Elements (20)](#parts-of-speech--sentence-elements-20)
   - [Articles & Determiners (13)](#articles--determiners-13)
-  - [Number, Plural & Gender (12)](#number-plural--gender-12)
-  - [Active & Passive Voice (11)](#active--passive-voice-11)
+  - [Number, Plural & Gender (13)](#number-plural--gender-13)
+  - [Active & Passive Voice (12)](#active--passive-voice-12)
   - [Narration (Direct & Indirect Speech) (9)](#narration-direct--indirect-speech-9)
   - [Word Formation (Noun, Verb & Adjective Derivatives) (5)](#word-formation-noun-verb--adjective-derivatives-5)
   - [Off-topic / Misplaced (3)](#off-topic--misplaced-3)
@@ -22,7 +22,7 @@
 
 ---
 
-## English Grammar (168)
+## English Grammar (171)
 
 ### Prepositions (27)
 
@@ -248,24 +248,6 @@
    (b) on  
    (c) for  
    (d) in
-
-**What is the plural of the word 'index'?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
-   ক. indices
-   খ. Indexes
-   গ. Index
-   ঘ Indexs
-
-**The word 'Friendly' is-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
-   ক. adverb
-   খ. adjective
-   গ. noun
-   ঘ. Verb
-
-**The correct passive form of 'Someone has stolen his pen'.** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
-   ক. His pen was stolen.
-   খ. His pen has been stolen.
-   গ. His pen was being stolen.
-   ঘ. None of above.
 
    answer: c — for  
    explanation: "Good for" is used when something benefits someone or something.
@@ -895,7 +877,7 @@
    answer: a — complicated  
    explanation: The sentence sets up a parallel — the more convoluted the structure, the more complicated the ideas are assumed to be.
 
-### Parts of Speech & Sentence Elements (19)
+### Parts of Speech & Sentence Elements (20)
 
 1. **A clause must have.** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 5 (ET: BUET)]*  
    ক. A subject  
@@ -1069,6 +1051,15 @@
    answer: b — which  
    explanation: A non-defining relative clause referring back to the whole idea takes "which" after the comma.
 
+20. **The word 'Friendly' is-** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
+   ক. adverb
+   খ. adjective
+   গ. noun
+   ঘ. Verb
+
+   answer: খ — adjective  
+   explanation: Though it ends in '-ly', 'friendly' modifies nouns (e.g., 'a friendly person') and is therefore an adjective.
+
 ### Articles & Determiners (13)
 
 1. **_____ sugar do you want in your tea?** *[DPDC Assistant Manager (ICT) 27.06.2025 compact it 1 (ET: BUET)]*  
@@ -1189,7 +1180,7 @@
    answer: a — more/less  
    explanation: The idiom is "no more and no less", meaning exactly that number.
 
-### Number, Plural & Gender (12)
+### Number, Plural & Gender (13)
 
 1. **What is the plural number of 'Ovum'?** *[PGCB Assistant Engineer (CSE) 05.04.2024 compact it 4 (ET: BUET)]*  
    ক. Ovams  
@@ -1299,7 +1290,16 @@
    answer: a — Phenomenon  
    explanation: Phenomenon is singular (plural phenomena); lice, mice and crises are all plural.
 
-### Active & Passive Voice (11)
+13. **What is the plural of the word 'index'?** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 46]]*
+   ক. indices
+   খ. Indexes
+   গ. Index
+   ঘ Indexs
+
+   answer: ক — indices  
+   explanation: The formal plural of 'index' is 'indices' (though 'indexes' is also sometimes used in publishing).
+
+### Active & Passive Voice (12)
 
 1. **Who taught her such things?** *[Combined Bank Assistant Programmer 09.02.2024 compact it 19 (ET: BIBM)]*  
    (a) Who was she taught such things by?  
@@ -1402,6 +1402,15 @@
 
    answer: b — It is hoped that the match will be won by us  
    explanation: Both clauses go passive — "we hope" becomes "it is hoped" and "we shall win" becomes "will be won by us".
+
+12. **The correct passive form of 'Someone has stolen his pen'.** *[Rural Power Company Limited (RPCL) Sub Assistant Engineer; Date: 25 April, 2025 Exam Taker: BUET; Total: MCQ:50 [bitbox it book 47]]*
+   ক. His pen was stolen.
+   খ. His pen has been stolen.
+   গ. His pen was being stolen.
+   ঘ. None of above.
+
+   answer: খ — His pen has been stolen.  
+   explanation: The active sentence uses the present perfect ('has stolen'), so the passive uses 'has been' + past participle ('has been stolen').
 
 ### Narration (Direct & Indirect Speech) (9)
 
