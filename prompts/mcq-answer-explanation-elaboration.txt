@@ -1,8 +1,8 @@
 Task: Existing answer er nicher explanation gula elaborately lekha. 
 Details: 
-"E:\Govt job\Daihan GOVT Job\last 16 years question\all-previous-year-answer\mcq-answers" ei folder e previous year er question ase. Ekhon shudhu protita answer er nicher explanation gula ektu elaborately likhte hobe jate explanation porle ei type er mcq ashle easily answer korte pari. You will do the task like below, its a continuous loop task. This task will continue untill all the file finished.  
+"E:\Govt job\Daihan GOVT Job\last 16 years question\all-previous-year-answer\mcq-answers" ei folder e previous year er question ase. Ekhon shudhu protita answer er nicher explanation gula ektu elaborately likhte hobe jate explanation porle ei type er mcq ashle easily answer korte pari. Elaboration beshi boro hobena, single paragraph, paragraph e emon info thakbe jate ei related mcq ashle oigulao cover hoye jay You will do the task like below, its a continuous loop task. This task will continue untill all the file finished.  
 
-Ei task korte ekta md file e ekta agent chalabi, 24 ta md file er jonno 24 ta alada agent parallely cholbe. Commit and push hobe ekdom sheshe.
+Ei task korte ektai agent cholbe, sequentially kaj korbe. Commit and push hobe ekdom sheshe. Protita change jate shathe shathe git status e ashe. 
 
 The algo:
 
@@ -52,10 +52,10 @@ func solutionVerify(fileName: String) {
 
     while (j < questionsWithOptionsWithExistingAnswerArray.count) {
       1) Pick one question at a time. so pick questionAndOptionAndANswer = questionsWithOptionsWithExistingAnswerArray[j]
-      2) read the existing answer, explanation. Then elaborate the existing answer so that, by reading it i can answer similar type of mcq question in exam, if it appears.
+      2) read the existing answer, explanation. Elaborate the existing explanation in one paragraph so that, by reading it i can answer similar type of mcq question in exam, if it appears.
       3) j += 1
     }
 }
 ```
 
-Sesson limit shesh hole: by doing this task if session limit reached, and say the session will reset at xx:yy time you will auto resume from xx:yy+1 time. For instance: By doing this long running task you paused because of session limit reached, and the system is saying it will resets after 4 hour 09:30 pm, you will auto start the task 09:31 pm, don't wait for my command.
+Sesson limit shesh hole: by doing this task if session limit reached, and say the session will reset at xx:yy time you will auto resume from xx:yy+1 time. For instance: By doing this long running task you paused because of session limit reached, and the system is saying it will resets after 4 hour 09:30 pm, you will auto start the task 09:31 pm, don't wait for my command. Proti 30 minutes por por check dibi session limit cross korse kina, jodi cross kore tahole kon time e reset hobe, oi reset time e abar task chalu hobe jekhane pause hoisilo.
