@@ -18,7 +18,7 @@
    (d)Machine vision
 
    answer: c — Supervised learning  
-   explanation: Supervised learning (তত্ত্বাবধায়ক শিখন) হলো মেশিন লার্নিং এর এমন একটি পদ্ধতি যেখানে মডেলকে ইনপুট এবং আউটপুট (লেবেল করা ডেটা বা example) একসাথে দিয়ে ট্রেইন করানো হয়। অর্থাৎ, এটি উদাহরণের মাধ্যমে শেখে। উদাহরণস্বরূপ, বিড়াল এবং কুকুরের ছবি দিয়ে আগেই বলে দেওয়া হয় কোনটি বিড়াল আর কোনটি কুকুর। অন্যদিকে Unsupervised learning এ কোনো লেবেল থাকে না, আর Reinforcement learning ট্রায়াল এবং এরর (trial and error) এর মাধ্যমে শেখে।
+   explanation: Supervised learning (তত্ত্বাবধায়ক শিখন) হলো মেশিন লার্নিং এর এমন একটি পদ্ধতি যেখানে মডেলকে ইনপুট এবং আউটপুট (লেবেল করা ডেটা বা example) একসাথে দিয়ে ট্রেইন করানো হয় — অর্থাৎ এটি "উদাহরণের মাধ্যমে শেখে" এবং এটিই explicit programming ছাড়া কাজ করার মূল বৈশিষ্ট্য। উদাহরণস্বরূপ, বিড়াল ও কুকুরের হাজার হাজার লেবেলযুক্ত ছবি দেখিয়ে মডেলকে শেখানো হয় কোনটি বিড়াল, কোনটি কুকুর — পরে নতুন ছবি দিলে মডেল নিজে চিনতে পারে। অন্যদিকে Unsupervised learning এ কোনো লেবেল থাকে না (মডেল নিজে প্যাটার্ন খোঁজে), Reinforcement learning এ ট্রায়াল-এরর ও রিওয়ার্ড-পেনাল্টির মাধ্যমে শেখা হয়, এবং Machine vision হলো AI এর একটি application যা ছবি বা ভিডিও বিশ্লেষণ করে — কিন্তু এটি নিজে কোনো লার্নিং পদ্ধতি নয়।
 
 2. **What is the main goal of reinforcement learning?** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*  
    (a) To classify data into categories  
@@ -27,7 +27,7 @@
    (d) To learn optimal actions through trial and error
 
    answer: d — To learn optimal actions through trial and error  
-   explanation: Reinforcement Learning (RL) এর মূল লক্ষ্য হলো 'trial and error' (চেষ্টা এবং ভুল) এর মাধ্যমে সবচেয়ে ভালো সিদ্ধান্ত নিতে শেখা। এই পদ্ধতিতে একটি 'Agent' পরিবেশের (environment) সাথে কাজ করে। সঠিক কাজের জন্য সে রিওয়ার্ড (reward) পায় এবং ভুলের জন্য পেনাল্টি (penalty) পায়। এর মাধ্যমে সে নিজে নিজেই সবচেয়ে লাভজনক পথটি খুঁজে বের করে (যেমন- গেম খেলা, রোবোটিক্স)।
+   explanation: Reinforcement Learning (RL) এর মূল লক্ষ্য হলো 'trial and error' (চেষ্টা এবং ভুল) এর মাধ্যমে সবচেয়ে ভালো সিদ্ধান্ত (optimal action) নিতে শেখা। এই পদ্ধতিতে একটি 'Agent' পরিবেশের (Environment) সাথে ইন্টার‍্যাক্ট করে — সঠিক কাজের জন্য সে Reward পায় এবং ভুলের জন্য Penalty পায়; এভাবে সময়ের সাথে সে সর্বোচ্চ সঞ্চিত পুরস্কার পাওয়ার পথ (policy) শিখে নেয়। Data classification করা Supervised learning এর কাজ, historical data দিয়ে prediction করা Supervised/Regression এর কাজ, এবং maximum efficiency অপ্টিমাইজেশন RL এর একটি ফলাফল হতে পারে তবে এটি মূল সংজ্ঞা নয় — RL এর সংজ্ঞায়ন সবসময় trial-and-error interaction দিয়ে করা হয় (যেমন — AlphaGo গেম খেলে শেখা, রোবোটিক হাঁটা শেখা)।
 
 3. **What does cross-validation mean in AI?** *[Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)]*  
    (a) The process of validating the results of a neural network  
@@ -36,7 +36,7 @@
    (d) The technique for evaluating model performance using multiple subsets of data
 
    answer: d — The technique for evaluating model performance using multiple subsets of data  
-   explanation: Cross-validation হলো একটি মেশিন লার্নিং মডেল কতটা ভালোভাবে কাজ করবে তা মূল্যায়ন করার একটি কৌশল। এখানে মূল ডেটাসেটকে কয়েকটি ভাগে (subsets বা folds) ভাগ করা হয়। মডেলটিকে ডেটার একটি অংশ দিয়ে ট্রেইন করানো হয় এবং অন্য অংশ দিয়ে টেস্ট করা হয়। এই প্রক্রিয়াটি বিভিন্ন অংশের জন্য বারবার করা হয়, যাতে মডেলটি নতুন কোনো ডেটায় কেমন পারফর্ম করবে তার একটি নির্ভরযোগ্য ধারণা পাওয়া যায়।
+   explanation: Cross-validation হলো একটি মেশিন লার্নিং মডেল কতটা ভালোভাবে কাজ করবে তা নির্ভরযোগ্যভাবে মূল্যায়ন করার একটি কৌশল। এখানে মূল ডেটাসেটকে k-টি সমান ভাগে (folds) ভাগ করা হয়; প্রতিটি পুনরাবৃত্তিতে (k-1)টি fold দিয়ে training এবং বাকি ১টি fold দিয়ে testing করা হয়, এই প্রক্রিয়া k বার চলে। সবশেষে সব পুনরাবৃত্তির ফলাফল গড় করলে মডেলের একটি নির্ভরযোগ্য performance estimate পাওয়া যায় যা overfitting ধরতে সাহায্য করে। সাধারণ train-test split (option c) এক বারই করা হয় তাই কম নির্ভরযোগ্য; cross-validation multiple subsets ব্যবহার করে বলেই এটি সবচেয়ে কার্যকর।
 
 4. **What is the process of reducing the dimensionality of data while maintaining itsessential characteristics-** *[Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)]*  
    (a) Gradient Boosting oldeara  
@@ -45,7 +45,7 @@
    (d) Regression
 
    answer: c — Principal component Analysis  
-   explanation: Principal Component Analysis (PCA) হলো একটি Dimensionality Reduction টেকনিক। যখন ডেটাসেটে অনেক বেশি ভেরিয়েবল বা ফিচার থাকে, তখন মডেল ট্রেইন করা কঠিন হয়ে যায়। PCA ডেটার মূল বৈশিষ্ট্যগুলো (variance) অক্ষুণ্ণ রেখে অদরকারি বা কম গুরুত্বপূর্ণ ফিচারগুলো কমিয়ে ডেটার আকার ছোট করে আনে। এটি মূলত Unsupervised learning এর একটি অংশ।
+   explanation: Principal Component Analysis (PCA) হলো একটি Dimensionality Reduction টেকনিক যা ডেটার মূল variance (তথ্যের সারাংশ) অক্ষুণ্ণ রেখে কম গুরুত্বপূর্ণ ফিচারগুলো বাদ দিয়ে ডেটার মাত্রা (dimension) কমিয়ে আনে। যেমন, ১০০টি ফিচার থাকলে PCA সেগুলোকে ২০টি Principal Component-এ সংকুচিত করতে পারে যা মূল তথ্যের ৯৫%+ ধারণ করে। এটি মূলত Unsupervised learning এর অংশ এবং visualization, noise reduction ও model speed বাড়াতে ব্যবহৃত হয়। K-means clustering ডেটাকে গ্রুপে ভাগ করে (dimensionality কমায় না), Gradient Boosting একটি ensemble learning method, এবং Regression একটি prediction technique — কোনোটিই dimensionality reduction নয়।
 
 5. **What does the term 'hyperparameter' refer in AI?** *[Combined Bank Officer (IT) 04.10.2024 compact it 14 (ET: BIBM)]*  
    (a) Parameter learned by the model during training  
@@ -54,7 +54,7 @@
    (d) Parameter related to the loss function
 
    answer: b — Parameter that define the structure of the model  
-   explanation: মেশিন লার্নিং এ 'Hyperparameter' হলো এমন প্যারামিটার যার মান মডেল ট্রেইন করার আগেই নির্ধারণ করে দিতে হয়। এগুলো মডেলের গঠন (structure) এবং কীভাবে শিখবে তা নিয়ন্ত্রণ করে। যেমন- learning rate, neural network এর hidden layer এর সংখ্যা, বা k-NN অ্যালগরিদমের 'k' এর মান। অন্যদিকে সাধারণ 'Parameter' (যেমন- weights) মডেল নিজে নিজে ট্রেইনিংয়ের সময় শেখে।
+   explanation: মেশিন লার্নিং এ Hyperparameter হলো এমন প্যারামিটার যার মান মডেল ট্রেইন করার আগেই মানুষ (developer) নির্ধারণ করে দেয় — এগুলো মডেলের গঠন (structure) ও শেখার প্রক্রিয়া নিয়ন্ত্রণ করে। উদাহরণ: neural network-এর layer সংখ্যা, প্রতিটি layer-এ neuron সংখ্যা, learning rate, k-NN এ k-এর মান, decision tree-তে max depth। অন্যদিকে সাধারণ Parameter (যেমন — weights, biases) মডেল নিজে ট্রেইনিং প্রক্রিয়ায় ডেটা থেকে শেখে। Hyperparameter tuning (সঠিক মান খোঁজা) মডেলের পারফরম্যান্সে বড় ভূমিকা রাখে এবং Grid Search, Random Search বা Bayesian Optimization দিয়ে করা হয়।
 
 6. **GPT stands for-** *[Combined Bank Assistant Programmer 09.02.2024 compact it 18 (ET: BIBM)]*  
    (a) General Pre-trained Transformer.  
@@ -63,10 +63,7 @@
    (d) Generative Pre-trained Transformer.
 
    answer: d — Generative Pre-trained Transformer  
-   explanation: GPT এর পূর্ণরূপ হলো Generative Pre-trained Transformer। এটি OpenAI দ্বারা তৈরি একটি লার্জ ল্যাঙ্গুয়েজ মডেল (LLM)। 
-   - Generative: এটি নতুন টেক্সট বা উত্তর তৈরি করতে পারে। 
-   - Pre-trained: এটিকে আগে থেকেই বিশাল পরিমাণ টেক্সট ডেটা দিয়ে শেখানো হয়েছে। 
-   - Transformer: এটি একটি ডিপ লার্নিং আর্কিটেকচার যা ন্যাচারাল ল্যাঙ্গুয়েজ প্রসেসিং (NLP) এর জন্য ব্যবহৃত হয়।
+   explanation: GPT-এর পূর্ণরূপ Generative Pre-trained Transformer — এটি OpenAI তৈরি একটি Large Language Model (LLM) যা তিনটি মূল বৈশিষ্ট্যের সমন্বয়: Generative মানে এটি নতুন টেক্সট, কোড, অনুবাদ ইত্যাদি তৈরি করতে পারে; Pre-trained মানে বিশাল পরিমাণ ইন্টারনেট টেক্সট দিয়ে আগেই শেখানো হয়েছে; Transformer মানে এটি Attention mechanism ভিত্তিক একটি ডিপ লার্নিং আর্কিটেকচার যা NLP-তে বিপ্লব এনেছে (2017 সালে Google এর "Attention is All You Need" পেপার থেকে)। ChatGPT, GPT-4 ইত্যাদি এই মডেলের ব্যবহারিক প্রয়োগ। এই ধরনের প্রশ্নে সবসময় "Generative" এবং "Pre-trained" শব্দ দুটো মনে রাখাই যথেষ্ট।
 
 7. **Which language uses in AI?** *[BREB Assistant Programmer 2023 compact it 32 (ET: N/A)]*  
    (a) Prolog  
@@ -75,101 +72,97 @@
    (d) C
 
    answer: a — Prolog  
-   explanation: Prolog (Programming in Logic) হলো আর্টিফিশিয়াল ইন্টেলিজেন্স (AI) এর জন্য ব্যবহৃত একটি ক্লাসিক লজিক-প্রোগ্রামিং ল্যাঙ্গুয়েজ। এটি মূলত নলেজ রিপ্রেজেন্টেশন, এক্সপার্ট সিস্টেম এবং ন্যাচারাল ল্যাঙ্গুয়েজ প্রসেসিং এ ব্যবহৃত হতো। যদিও বর্তমানে AI বা মেশিন লার্নিং এর জন্য Python সবচেয়ে বেশি জনপ্রিয়, তবে ঐতিহ্যগত AI ল্যাঙ্গুয়েজ হিসেবে Prolog ও LISP এর নাম উল্লেখযোগ্য।
+   explanation: Prolog (Programming in Logic) হলো আর্টিফিশিয়াল ইন্টেলিজেন্স (AI) এর জন্য বিশেষভাবে ডিজাইন করা একটি ক্লাসিক লজিক-প্রোগ্রামিং ল্যাঙ্গুয়েজ, যা ১৯৭০ এর দশকে তৈরি হয় এবং মূলত নলেজ রিপ্রেজেন্টেশন, এক্সপার্ট সিস্টেম, প্রাকৃতিক ভাষা প্রক্রিয়াকরণ (NLP) ও থিওরেম প্রুভিংয়ে ব্যবহৃত হতো। পরীক্ষায় এই প্রশ্নের উত্তর Prolog কারণ এটি traditional/classical AI-এর ভাষা এবং অপশনগুলোতে Python না থাকলে Prolog-ই সঠিক। যদিও বর্তমান সময়ে Python তার বিশাল library ecosystem (TensorFlow, PyTorch, scikit-learn) এর কারণে AI ও ML-এ সবচেয়ে জনপ্রিয়, কিন্তু traditional AI-এর ভাষা হিসেবে Prolog এবং LISP-কেই স্বীকৃতি দেওয়া হয়।
 
 8. **What is ChatGPT?** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 29 (ET: BUET)]*  
    Chatboot
 
    answer: ChatGPT is an AI chatbot  
-   explanation: ChatGPT হলো একটি আর্টিফিশিয়াল ইন্টেলিজেন্স নির্ভর চ্যাটবট, যা OpenAI তৈরি করেছে। এটি মূলত GPT (Generative Pre-trained Transformer) মডেলের ওপর ভিত্তি করে কাজ করে। ইউজার কোনো প্রশ্ন করলে বা প্রম্পট দিলে, এটি মানুষের মতো করে কথোপকথন করতে এবং বুদ্ধিমান উত্তর জেনারেট করতে পারে।
+   explanation: ChatGPT হলো OpenAI তৈরি একটি AI-চালিত conversational chatbot যা GPT (Generative Pre-trained Transformer) মডেলের উপর ভিত্তি করে কাজ করে এবং RLHF (Reinforcement Learning from Human Feedback) পদ্ধতিতে fine-tune করা হয়েছে। ইউজার যেকোনো প্রশ্ন বা নির্দেশ (prompt) দিলে এটি মানুষের মতো সাবলীল ভাষায় উত্তর, ব্যাখ্যা, কোড, অনুবাদ, সারাংশ ইত্যাদি তৈরি করতে পারে। এটি একটি "generative AI" এর উদাহরণ কারণ এটি নতুন কন্টেন্ট তৈরি করে। পরীক্ষায় "chatbot", "AI assistant", "LLM-based tool" — এই ধারণাগুলো ChatGPT-এর সাথে সম্পর্কিত।
 
 9. **What s the axon of neural network do?** *[BCC Assistant Programmer 11.11.2023 compact it 36 (ET: N/A)]*  
    **Ans:** The function of the axon to transmit information to different neurons.
 
    answer: The axon transmits the neuron's output signal to other neurons  
-   explanation: বায়োলজিক্যাল নিউরাল নেটওয়ার্কে বা কৃত্রিম নিউরাল নেটওয়ার্কে (ANN) Axon হলো নিউরনের এমন একটি অংশ যা সিগন্যাল বা তথ্যকে এক নিউরন থেকে অন্য নিউরনে বা পরবর্তী লেয়ারে পৌঁছে দেয়। অন্যদিকে Dendrites অন্য নিউরন থেকে তথ্য গ্রহণ করে।
+   explanation: বায়োলজিক্যাল নিউরনে Axon হলো সেই লম্বা তন্তু (fiber) যা নিউরনের body থেকে output সিগন্যাল বহন করে পরবর্তী নিউরনের Dendrite-এ পৌঁছে দেয়। Artificial Neural Network (ANN)-এ এই ধারণাটি অনুকরণ করা হয়েছে — একটি নিউরনের output পরবর্তী লেয়ারের নিউরনগুলোতে weighted connection-এর মাধ্যমে পৌঁছায়। অন্যদিকে Dendrites অন্য নিউরন থেকে input সংগ্রহ করে এবং Cell body (Soma) সিগন্যাল প্রক্রিয়া করে। পরীক্ষায় যদি জিজ্ঞেস করে "কোন অংশ signal receive করে?" — উত্তর Dendrite; "কোন অংশ signal transmit করে?" — উত্তর Axon।
 
 10. **What is Artificial Intelligence?** *[BPSC (Ministry) Assistant Maintenance Engineer 2022 compact it 45 (ET: N/A)]*  
-   (ক) Making a machine intelligent  
-   (খ) Putting your intelligence into computer  
-   (গ) Programming with you own intelligence  
-   (ঘ) Putting more memory into computer
+    (ক) Making a machine intelligent  
+    (খ) Putting your intelligence into computer  
+    (গ) Programming with you own intelligence  
+    (ঘ) Putting more memory into computer
 
-   answer: ক — Making a machine intelligent  
-   explanation: Artificial Intelligence (AI) বা কৃত্রিম বুদ্ধিমত্তা হলো কম্পিউটার বিজ্ঞানের এমন একটি শাখা, যার মাধ্যমে মেশিন বা কম্পিউটারকে মানুষের মতো চিন্তাভাবনা, শেখা, সিদ্ধান্ত নেওয়া এবং সমস্যা সমাধানের ক্ষমতা প্রদান করা হয়। অর্থাৎ, একটি মেশিনকে বুদ্ধিমত্তা প্রদান করাই হলো AI এর মূল কাজ।
+    answer: ক — Making a machine intelligent  
+    explanation: Artificial Intelligence (AI) বা কৃত্রিম বুদ্ধিমত্তা হলো কম্পিউটার বিজ্ঞানের একটি শাখা যার লক্ষ্য হলো মেশিনকে এমনভাবে তৈরি করা যাতে সে মানুষের মতো বুদ্ধিবৃত্তিক কাজ — যেমন চিন্তাভাবনা, শেখা, সিদ্ধান্ত নেওয়া, ভাষা বোঝা, সমস্যা সমাধান করতে পারে। সহজ কথায়, একটি মেশিনকে intelligent করে তোলাই AI-এর মূল উদ্দেশ্য। option (খ) ভুল কারণ AI মানুষের মস্তিষ্ক computer-এ ঢোকানো নয়, বরং machine-এ intelligence তৈরি করা। ১৯৫৬ সালে John McCarthy প্রথম "Artificial Intelligence" শব্দটি ব্যবহার করেন।
 
 11. **Which of the following neural networks uses supervised learning?** *[Sonali Bank and BDBL Senior Officer (IT) 25.09.2021 compact it 106 (ET: N/A)]*  
-   (a) Multilayer perceptron  
-   (b) Self organizing feature map  
-   (c) Hopfield network  
-   (d) a and c
+    (a) Multilayer perceptron  
+    (b) Self organizing feature map  
+    (c) Hopfield network  
+    (d) a and c
 
-   answer: a — Multilayer perceptron  
-   explanation: Multilayer Perceptron (MLP) হলো একটি ফিডফরোয়ার্ড আর্টিফিশিয়াল নিউরাল নেটওয়ার্ক, যা মূলত Supervised Learning (যেখানে ইনপুট এবং সঠিক আউটপুট লেবেল দেওয়া থাকে) ব্যবহার করে। এটি Backpropagation অ্যালগরিদম ব্যবহার করে ট্রেইন করা হয়। অন্যদিকে Self-organizing map (SOM) এবং Hopfield network মূলত Unsupervised learning এর উদাহরণ।
+    answer: a — Multilayer perceptron  
+    explanation: Multilayer Perceptron (MLP) হলো একটি feedforward artificial neural network যা Input layer, একাধিক Hidden layer এবং Output layer নিয়ে গঠিত এবং এটি Supervised Learning (labeled data দিয়ে training) ব্যবহার করে — Backpropagation অ্যালগরিদমের মাধ্যমে weights আপডেট হয়। অন্যদিকে Self-Organizing Map (SOM) বা Kohonen Network হলো Unsupervised learning-এর উদাহরণ যা ডেটার ক্লাস্টার খোঁজে, আর Hopfield Network হলো Recurrent Network যা associative memory হিসেবে কাজ করে এবং এটিও unsupervised। পরীক্ষায় "supervised neural network" বললে MLP বা Perceptron মনে রাখবে।
 
 12. **Which one is not part of learning phase of machine learning?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 157 (ET: N/A)]*  
-   A) Collect data  
-   B) Training data  
-   C) Algorithm  
-   D) Model
+    A) Collect data  
+    B) Training data  
+    C) Algorithm  
+    D) Model
 
-   answer: D — Model  
-   explanation: মেশিন লার্নিং এর লার্নিং ফেজ (Learning phase) বা ট্রেইনিং এর মূল ধাপগুলো হলো: ডেটা কালেকশন (Collect data), ডেটা প্রি-প্রসেসিং, অ্যালগরিদম নির্বাচন (Algorithm) এবং মডেলকে ট্রেইন করানো (Training data)। 'Model' কোনো ধাপ নয়, বরং এটি হলো ট্রেইনিং ফেজ সম্পন্ন হওয়ার পরের চূড়ান্ত ফলাফল (Result), যা দিয়ে পরবর্তীতে প্রেডিকশন করা হয়।
+    answer: D — Model  
+    explanation: মেশিন লার্নিং-এর Learning Phase (ট্রেইনিং ফেজ)-এ মূল ধাপগুলো হলো: (১) Data Collection — বিভিন্ন উৎস থেকে raw data সংগ্রহ, (২) Data Preprocessing — data পরিষ্কার করা ও রূপান্তর করা, (৩) Algorithm নির্বাচন — কোন learning algorithm ব্যবহার হবে তা ঠিক করা, (৪) Training — algorithm কে data দিয়ে শেখানো। 'Model' হলো এই সম্পূর্ণ learning phase-এর শেষ ফলাফল বা output — এটি কোনো ধাপ নয়, বরং ধাপগুলো সম্পন্ন হওয়ার পরে যা পাওয়া যায়। Trained model পরবর্তীতে নতুন data-তে prediction বা inference করার জন্য ব্যবহৃত হয়।
 
 13. **Market basket analysis is part of:** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 157 (ET: N/A)]*  
-   A) Classification  
-   B) Regression  
-   C) Clustering  
-   D) Association
+    A) Classification  
+    B) Regression  
+    C) Clustering  
+    D) Association
 
-   answer: D — Association  
-   explanation: Market basket analysis হলো একটি ডেটা মাইনিং টেকনিক যা Association rule learning এর ওপর ভিত্তি করে কাজ করে। সুপারশপে ক্রেতারা কোন পণ্যের সাথে কোন পণ্য বেশি কেনে (যেমন- ব্রেড কিনলে বাটারও কেনে), তা বিশ্লেষণ করতে এটি ব্যবহৃত হয়। এর জনপ্রিয় অ্যালগরিদম হলো Apriori অ্যালগরিদম।
+    answer: D — Association  
+    explanation: Market Basket Analysis হলো একটি ডেটা মাইনিং টেকনিক যা Association Rule Learning-এর উপর ভিত্তি করে কাজ করে — এটি বিশ্লেষণ করে কোন পণ্যগুলো একসাথে কেনা হওয়ার সম্ভাবনা বেশি (যেমন: যারা ব্রেড কেনে তারা ৭০% ক্ষেত্রে বাটারও কেনে)। এর জনপ্রিয় অ্যালগরিদম হলো Apriori এবং FP-Growth। এটি e-commerce recommendation (Amazon-এর "Customers who bought this also bought"), supermarket shelf arrangement-এ ব্যবহৃত হয়। Classification labeled data কে ভাগ করে, Regression সংখ্যাসূচক মান পূর্বাভাস দেয়, Clustering unlabeled data কে গ্রুপ করে — এগুলো Association এর কাজ নয়।
 
 14. **Which programming language is used extensively for Artificial Intelligence (AI)?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 160 (ET: N/A)]*  
-   A) C  
-   B) Java  
-   C) J2EE  
-   D) Prolog
+    A) C  
+    B) Java  
+    C) J2EE  
+    D) Prolog
 
-   answer: D — Prolog  
-   explanation: Prolog (Programming in Logic) হলো আর্টিফিশিয়াল ইন্টেলিজেন্সের জন্য ব্যাপকভাবে ব্যবহৃত একটি লজিক্যাল প্রোগ্রামিং ল্যাঙ্গুয়েজ। এক্সপার্ট সিস্টেম তৈরি, থিওরেম প্রুভিং এবং নলেজ রিপ্রেজেন্টেশনের জন্য এটি ব্যবহৃত হয়। (বর্তমান সময়ে যদিও পাইথন বেশি ব্যবহার হয়, তবে অপশনগুলোর মধ্যে Prolog হলো ক্লাসিক AI ল্যাঙ্গুয়েজ)।
+    answer: D — Prolog  
+    explanation: Prolog (Programming in Logic) হলো ঐতিহ্যগতভাবে AI-এর জন্য ব্যাপকভাবে ব্যবহৃত একটি declarative logic programming language, যেখানে programmer facts ও rules সংজ্ঞায়িত করে এবং Prolog নিজে সমাধান খোঁজে। এটি Expert System (যেমন চিকিৎসা রোগ নির্ণয় সিস্টেম), natural language processing, theorem proving ইত্যাদিতে ব্যবহৃত হয়। J2EE হলো Java EE framework (web/enterprise), C ও Java general-purpose language। বর্তমানে Python ML/AI-এ সবচেয়ে বেশি ব্যবহৃত হলেও, এই অপশন সেটে Prolog-ই সঠিক কারণ এটি classical AI-এর জন্য specially designed।
 
 15. **K nearest neighbor algorithm is part of:** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 172 (ET: N/A)]*  
-   a) Clustering algorithm  
-   b) classification algorithm  
-   c) association algorithm  
-   d) None of these
+    a) Clustering algorithm  
+    b) classification algorithm  
+    c) association algorithm  
+    d) None of these
 
-   answer: b — classification algorithm  
-   explanation: K-Nearest Neighbor (KNN) হলো একটি Supervised Machine Learning অ্যালগরিদম যা মূলত Classification (যেমন: কোনো ইমেইল স্প্যাম কি না তা নির্ণয়) এবং Regression এর কাজে ব্যবহৃত হয়। এটি একটি নতুন ডেটা পয়েন্টকে তার সবচেয়ে কাছের (nearest) 'K' সংখ্যক প্রতিবেশী ডেটার ওপর ভিত্তি করে ক্লাসিফাই করে।
+    answer: b — classification algorithm  
+    explanation: K-Nearest Neighbor (KNN) হলো একটি simple কিন্তু কার্যকর Supervised Machine Learning অ্যালগরিদম যা Classification এবং Regression উভয় কাজে ব্যবহৃত হয়, তবে মূলত classification-এর জন্য পরিচিত। এটি কাজ করে এভাবে: একটি নতুন ডেটা পয়েন্ট আসলে training data-র মধ্যে সবচেয়ে কাছের K-টি প্রতিবেশী (neighbor) খোঁজে (Euclidean distance বা অন্য metric দিয়ে) এবং সেই K-টির মধ্যে সংখ্যাগরিষ্ঠ class-কে নতুন পয়েন্টের class হিসেবে নির্ধারণ করে। এটি "lazy learner" কারণ training-এ কোনো model তৈরি করে না, বরং সরাসরি data store করে রাখে।
 
 16. **If the class levels of training data set are unknown in machine learning, then it is called:** *[Combined 2 Banks Senior Officer (IT) 2020 compact it 172 (ET: N/A)]*  
-   a) classification  
-   b) clustering  
-   c) association  
-   d) reinforcement learning
+    a) classification  
+    b) clustering  
+    c) association  
+    d) reinforcement learning
 
-   answer: b — clustering  
-   explanation: যখন ট্রেইনিং ডেটাসেটে কোনো নির্দিষ্ট আউটপুট লেবেল বা ক্লাস লেবেল দেওয়া থাকে না, তখন তাকে Unsupervised Learning বলে। এই পদ্ধতিতে অ্যালগরিদম ডেটার মধ্যে থাকা প্যাটার্ন বা সাদৃশ্য খুঁজে বের করে ডেটাকে বিভিন্ন গ্রুপে ভাগ করে। এই গ্রুপ করার প্রক্রিয়াকেই Clustering বলা হয় (যেমন: K-Means Clustering)।
+    answer: b — clustering  
+    explanation: যখন training dataset-এ আউটপুট লেবেল বা class level জানা থাকে না (অর্থাৎ labeled data নেই), তখন তা Unsupervised Learning-এর আওতায় পড়ে এবং এই ধরনের task-কে Clustering বলা হয়। Clustering অ্যালগরিদম ডেটার মধ্যে স্বাভাবিক প্যাটার্ন ও সাদৃশ্য খুঁজে বের করে ডেটাকে অর্থবহ গ্রুপে (clusters) ভাগ করে — কোনো পূর্বনির্ধারিত লেবেল ছাড়াই। উদাহরণ: K-Means, DBSCAN, Hierarchical Clustering। Classification-এ লেবেল জানা থাকে (Supervised), Association পণ্য সম্পর্ক খোঁজে, Reinforcement Learning-এ reward system থাকে — কিন্তু unknown class level মানেই Clustering।
 
 17. **Hill climbing search এর প্রধান সমস্যা কোনটি?** *[BPSC Assistant Programmer (Dept. of ICT) 2020 compact it 188 (ET: N/A)]*  
-   A) Local Maxima  
-   B) Infinite loop  
-   C) No Solution  
-   D) Slowness
+    A) Local Maxima  
+    B) Infinite loop  
+    C) No Solution  
+    D) Slowness
 
-   answer: A — Local Maxima  
-   explanation: Hill climbing সার্চ অ্যালগরিদমের প্রধান সমস্যা হলো এটি প্রায়শই 'Local Maxima' (আশেপাশের মধ্যে সর্বোচ্চ বিন্দু কিন্তু সম্পূর্ণ গ্রাফের সর্বোচ্চ নয়) তে আটকে যায়। যেহেতু এটি সব সময় শুধু উপরের দিকে বা ভালো সমাধানের দিকে এগোতে চায়, তাই একবার Local Maxima তে পৌঁছে গেলে এটি আর অন্য কোনো পথে যেতে পারে না, ফলে আসল বা সেরা সমাধান (Global Maxima) আর খুঁজে পাওয়া যায় না।
+    answer: A — Local Maxima  
+    explanation: Hill Climbing হলো একটি heuristic search অ্যালগরিদম যা সবসময় বর্তমান অবস্থান থেকে সবচেয়ে ভালো পরবর্তী পদক্ষেপ নেয় (greedy approach)। এর প্রধান সমস্যা হলো Local Maxima — এমন একটি বিন্দু যেটি তার আশেপাশের বিন্দুগুলোর মধ্যে সর্বোচ্চ কিন্তু সম্পূর্ণ search space-এর সর্বোচ্চ (Global Maxima) নয়। একবার Local Maxima-তে পৌঁছালে অ্যালগরিদম আর এগোতে পারে না এবং সেখানেই আটকে যায়, ফলে optimal solution মিস হয়। এছাড়া Plateaus (সমতল অঞ্চল যেখানে সব দিকের মান সমান) এবং Ridges-ও সমস্যা তৈরি করে। এই সমস্যা সমাধানে Simulated Annealing বা Random Restart Hill Climbing ব্যবহার করা হয়।
 
 18. **নিচের কোনটি Genetic algorithm এর একটি operator?** *[BPSC Assistant Network Engineer 2019 compact it 196 (ET: N/A)]*  
-   A) Mutation  
-   B) Population  
-   C) Gene  
-   D) Individual
+    A) Mutation  
+    B) Population  
+    C) Gene  
+    D) Individual
 
-   answer: A — Mutation  
-   explanation: Genetic Algorithm (GA) ডারউইনের বিবর্তনবাদের (Theory of Evolution) ওপর ভিত্তি করে কাজ করে। এর প্রধান তিনটি অপারেটর (Operator) হলো: 
-   ১. Selection (সবচেয়ে যোগ্য সমাধান বেছে নেওয়া) 
-   ২. Crossover / Recombination (দুটি সমাধানকে মিলিয়ে নতুন সমাধান তৈরি) 
-   ৩. Mutation (সমাধানের মধ্যে সামান্য র‍্যান্ডম পরিবর্তন আনা, যাতে বৈচিত্র্য বজায় থাকে)। 
-   Population, Gene ইত্যাদি হলো এর উপাদান বা ডেটা।
+    answer: A — Mutation  
+    explanation: Genetic Algorithm (GA) হলো ডারউইনের বিবর্তনবাদ (Theory of Evolution) থেকে অনুপ্রাণিত একটি optimization অ্যালগরিদম। এর তিনটি মূল Operator হলো: (১) Selection — সবচেয়ে যোগ্য সমাধান (fittest individuals) বেছে নেওয়া, (২) Crossover/Recombination — দুটি parent সমাধান মিলিয়ে নতুন offspring সমাধান তৈরি করা, (৩) Mutation — সমাধানের মধ্যে র‍্যান্ডম ছোট পরিবর্তন আনা যাতে diversity বজায় থাকে এবং local optima থেকে বের হওয়া যায়। Population (সমাধানের সমষ্টি), Gene (সমাধানের উপাদান), Individual (একটি সমাধান) হলো GA-র উপাদান বা terminology, কিন্তু operator নয় — Operator মানে যে কর্মকাণ্ড সম্পন্ন হয়।
