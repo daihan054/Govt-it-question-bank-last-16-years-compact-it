@@ -65,10 +65,10 @@
 <tr>
 <td rowspan="13" align="center" valign="middle"><strong>বাংলা ব্যাকরণ</strong></td>
 <td>১. এক কথায় প্রকাশ ***</td>
-<td rowspan="13" valign="middle"></td>
+<td rowspan="3" valign="middle">শিকড় প্রশ্নপাঠের শুধু বিগত সালের প্রশ্ন</td>
 </tr>
 <tr><td>২. বাগধারা***, প্রবাদ-প্রবচন, পারিভাষিক শব্দ</td></tr>
-<tr><td>৩. বিপরীতার্থক শব্দ</td></tr>
+<tr><td>৩. বিপরীতার্থক শব্দ</td><td rowspan="10" valign="middle">Step 1: 9-10 ব্যাকরণ বই<br>Step 2: অগ্রদূত MCQ<br>Step 3: Diagonal Job Solution প্রশ্ন solve</td></tr>
 <tr><td>৪. বানান শুদ্ধি ***</td></tr>
 <tr><td>৫. সমার্থক শব্দ</td></tr>
 <tr><td>৬. ভাষা, ব্যাকরণ, ধ্বনি *** (mp3 থেকে পড়)</td></tr>
@@ -83,10 +83,10 @@
 <tr>
 <td rowspan="16" align="center" valign="middle"><strong>বাংলা সাহিত্য</strong></td>
 <td>১. প্রাচীন যুগ</td>
-<td rowspan="16" valign="middle"></td>
+<td rowspan="2" valign="middle">Step 1: Digest পড়ো<br>Step 2: অগ্রদূত/MP3 এর চ্যাপ্টার শেষের প্রশ্ন</td>
 </tr>
 <tr><td>২. মধ্যযুগ</td></tr>
-<tr><td>৩. রবীন্দ্রনাথ ঠাকুর</td></tr>
+<tr><td>৩. রবীন্দ্রনাথ ঠাকুর</td><td rowspan="13" valign="middle">Step 1: Digest পড়ো<br>Step 2: অগ্রদূত/MP3 এর চ্যাপ্টার শেষের প্রশ্ন</td></tr>
 <tr><td>৪. কাজী নজরুল ইসলাম</td></tr>
 <tr><td>৫. শরৎচন্দ্র চট্টোপাধ্যায়</td></tr>
 <tr><td>৬. শামসুর রাহমান</td></tr>
@@ -115,7 +115,7 @@
 <tr>
 <td rowspan="18" align="center" valign="middle"><strong>English</strong></td>
 <td>১. Synonym ***</td>
-<td rowspan="18" valign="middle"></td>
+<td rowspan="18" valign="middle">Step 1: Digest পড়ো<br>Step 2: Diagonal</td>
 </tr>
 <tr><td>২. Antonym ***</td></tr>
 <tr><td>৩. Article, Determiner **</td></tr>
@@ -149,7 +149,7 @@
 <tr>
 <td rowspan="18" align="center" valign="middle"><strong>Math (মূল ১৮)</strong></td>
 <td>১. ঐকিক নিয়ম</td>
-<td rowspan="18" valign="middle"></td>
+<td rowspan="18" valign="middle">Diagonal solve করলেই হবে</td>
 </tr>
 <tr><td>২. শতকরা</td></tr>
 <tr><td>৩. ট্রেন ও নৌকার বেগ</td></tr>
@@ -171,7 +171,7 @@
 <tr>
 <td rowspan="8" align="center" valign="middle"><strong>Math (Extra)</strong></td>
 <td>Mixture &amp; Allegation</td>
-<td rowspan="8" valign="middle"></td>
+<td rowspan="8" valign="middle">Diagonal solve করলেই হবে</td>
 </tr>
 <tr><td>Pipe &amp; Cistern</td></tr>
 <tr><td>Chain Rule</td></tr>
