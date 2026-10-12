@@ -68,8 +68,8 @@
 <td rowspan="3" valign="middle">শিকড় প্রশ্নপাঠের শুধু বিগত সালের প্রশ্ন</td>
 </tr>
 <tr><td>২. বাগধারা***, প্রবাদ-প্রবচন, পারিভাষিক শব্দ</td></tr>
-<tr><td>৩. বিপরীতার্থক শব্দ</td><td rowspan="10" valign="middle">Step 1: 9-10 ব্যাকরণ বই<br>Step 2: অগ্রদূত MCQ<br>Step 3: Diagonal Job Solution প্রশ্ন solve</td></tr>
-<tr><td>৪. বানান শুদ্ধি ***</td></tr>
+<tr><td>৩. বিপরীতার্থক শব্দ</td></tr>
+<tr><td>৪. বানান শুদ্ধি ***</td><td rowspan="10" valign="middle">Step 1: 9-10 ব্যাকরণ বই<br>Step 2: অগ্রদূত MCQ<br>Step 3: Diagonal Job Solution প্রশ্ন solve</td></tr>
 <tr><td>৫. সমার্থক শব্দ</td></tr>
 <tr><td>৬. ভাষা, ব্যাকরণ, ধ্বনি *** (mp3 থেকে পড়)</td></tr>
 <tr><td>৭. সন্ধি বিচ্ছেদ ***</td></tr>
