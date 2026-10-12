@@ -17,7 +17,7 @@
 <tr>
 <td rowspan="32" align="center" valign="middle"><strong>General Knowledge</strong></td>
 <td>১. History of BD (ঢাকার প্রাচীন নাম, বাংলা সনের প্রবর্তক, অসহযোগ আন্দোলন ইত্যাদি) , Liberation War (১৯৪৭–১৯৭১)**, Language Movement  — </td>
-<td rowspan="32" valign="middle"></td>
+<td rowspan="32" valign="middle">Step 1: Digest পড়ো<br>Step 2: Diagonal</td>
 </tr>
 <tr><td>২. Constitution (সংবিধান) — ইতিহাস, সংশোধনী, গুরুত্বপূর্ণ ধারা, তফসিল</td></tr>
 <tr><td>৩. সরকার ব্যবস্থা ও নির্বাচন — আইনসভা, বাসভবন, নির্বাচন তাং, হাইকমিশনার ইত্যাদি</td></tr>
