@@ -64,6 +64,9 @@ Source: `all-previous-year-answer/written-answers/computer-networks.md` and `all
 11. [Link Aggregation (LACP) & Switch Port Security](#link-aggregation-lacp--switch-port-security-0-0)
 12. [IoT Protocols (MQTT, CoAP, Zigbee, LoRa)](#iot-protocols-mqtt-coap-zigbee-lora-0-0)
 13. [Wireshark & Packet Analysis](#wireshark--packet-analysis-0-0)
+14. [Evolution from Circuit Switching to Packet Core (EPC & 5GC) (for BTCL AM syllabus)](#evolution-from-circuit-switching-to-packet-core-epc--5gc-for-btcl-am-syllabus-0-0)
+15. [Call Flow, Session Management & Mobility Control (for BTCL AM syllabus)](#call-flow-session-management--mobility-control-for-btcl-am-syllabus-0-0)
+16. [IMS Architecture for Voice & Multimedia Switching (for BTCL AM syllabus)](#ims-architecture-for-voice--multimedia-switching-for-btcl-am-syllabus-0-0)
 
 ---
 
@@ -10276,3 +10279,451 @@ The tool copies packets from the wire, applies filters and decodes each layer so
 This topic has no direct previous question. Likely forms: "What is Wireshark / packet sniffing?", "Capture vs display filter", "How can you analyse the TCP handshake?". Use: definition -> promiscuous mode -> three panes -> filters table -> uses -> ethics.
 
 *Source (GfG): wireshark-packet-capturing-and-analyzing — https://www.geeksforgeeks.org/computer-networks/wireshark-packet-capturing-and-analyzing/ . Capture steps, switched-network note, handshake and DHCP/ARP details, related tools and the comparison table are standard knowledge (not from GfG).*
+
+## Evolution from Circuit Switching to Packet Core (EPC & 5GC) (for BTCL AM syllabus) (0, 0)
+
+**Why it may come in exams:** this is the backbone topic of the BTCL Assistant Manager (Technical) syllabus. Almost every "which node does what" MCQ comes from the tables in this section.
+
+### The big picture — why the core kept changing
+In the beginning a mobile network was built to carry **voice only**. A voice call needs a path that stays reserved from start to finish, so 2G used **circuit switching**: the **MSC (Mobile Switching Centre)** reserved a 64 kbps channel for your call and held it until you hung up. That is simple and gives steady quality, but it wastes the channel whenever nobody is speaking, and it is very bad for data (web browsing is bursty — busy for a moment, idle for a while).
+
+So the core network was rebuilt step by step, and every step moved it further towards **packet switching**, where data is cut into packets and each packet is forwarded independently over a shared link.
+
+| Step | Generation | What changed in the core |
+|---|---|---|
+| 1 | 2G (GSM) | **Circuit-switched only**. MSC + HLR/VLR carry voice. Data is 9.6 kbps over a circuit. |
+| 2 | 2.5G (GPRS) | A **parallel packet core** is bolted on: **SGSN + GGSN**. Voice still goes through the MSC, data now goes through the packet nodes. |
+| 3 | 3G (UMTS) | Same two-domain idea, faster radio (WCDMA). CS domain + PS domain side by side. |
+| 4 | 4G (LTE / EPC) | The circuit domain is **removed**. The core becomes **all-IP** — even voice is packets (VoLTE). Nodes: MME, S-GW, P-GW, HSS, PCRF. |
+| 5 | 4.5G (CUPS) | **Control and User Plane Separation** (3GPP Release 14) splits the gateways into control and user halves. This is the rehearsal for 5G. |
+| 6 | 5G (5GC) | The core is broken into many small **network functions** that talk over a web-style **service bus** instead of fixed links. Cloud-native. |
+
+**Analogy for the whole journey:** 2G is like a telephone operator who physically plugs your line into the receiver's line and leaves the plug in. GPRS adds a separate postal service beside the operator for letters (data). LTE closes the switchboard and sends everything by post, including voice. 5GC turns the post office into many small specialist desks that anyone can walk up to and request a service from.
+
+### Stage 2 — the GPRS packet core (2.5G)
+GPRS did not replace GSM; it added a **packet-switched data path** next to the circuit-switched voice path.
+- **PCU (Packet Control Unit)** sits at the BSC and decides: voice traffic to the MSC, data traffic to the SGSN.
+- **SGSN (Serving GPRS Support Node)** is the "MSC for data". It does mobility management (attach/detach, tracking which routing area you are in), authentication, and charging records for data.
+- **GGSN (Gateway GPRS Support Node)** is the **gateway to the outside IP world**. It gives the phone an IP address, converts GPRS packets into plain IP packets, and acts like a router/firewall towards the Internet.
+- Data path: `Phone -> BTS -> BSC (PCU) -> SGSN -> GGSN -> Internet`
+
+### Stage 4 — EPC, the 4G packet core
+In LTE the whole system is called **EPS (Evolved Packet System) = E-UTRAN (radio) + EPC (core)**. The core has only packet nodes.
+
+| Node | Full name | What it does |
+|---|---|---|
+| **eNodeB** | Evolved Node B | The LTE base station. Unlike GSM there is **no BSC** — the eNodeB schedules users and decides handovers itself, which is why LTE is called a **flat architecture**. |
+| **MME** | Mobility Management Entity | **Control plane only — it never touches user data.** Handles attach, authentication (with the HSS), NAS signalling, bearer set-up, tracking areas, paging of idle phones, and choosing the gateways. The "brain". |
+| **S-GW** | Serving Gateway | **User plane.** The local **mobility anchor**: when you move from one eNodeB to another the S-GW stays fixed, so the data path does not break. Forwards packets through GTP tunnels. |
+| **P-GW** | PDN Gateway | **User plane.** The **exit door to the outside** (Internet, operator services). Allocates the phone's IP address, enforces policy and charging, does packet inspection and lawful intercept. |
+| **HSS** | Home Subscriber Server | The subscriber database = **old HLR + AuC merged**, now speaking **Diameter** instead of SS7. |
+| **PCRF** | Policy and Charging Rules Function | Decides the QoS and charging rules for each data flow (for example, give VoLTE a guaranteed bit rate). |
+
+**Main EPC interfaces (very common MCQ):**
+
+| Interface | Between | Carries |
+|---|---|---|
+| **S1-MME** | eNodeB <-> MME | Control signalling (S1-AP) |
+| **S1-U** | eNodeB <-> S-GW | User data (GTP-U tunnel) |
+| **S11** | MME <-> S-GW | Session control (GTP-C) |
+| **S5 / S8** | S-GW <-> P-GW | User data + control. **S5 when both are in the same operator, S8 when roaming** (different operators). |
+| **S6a** | MME <-> HSS | Authentication and subscription data, over **Diameter** |
+| **Gx** | PCRF <-> P-GW | Policy and charging rules |
+| **SGi** | P-GW <-> Internet | Plain IP to the outside network |
+| **X2** | eNodeB <-> eNodeB | Direct link between neighbours, used for fast handover |
+| **S10** | MME <-> MME | Between two MMEs, used when the phone moves to an area served by a different MME |
+
+**Two protocol names worth memorising:** **GTP-C** carries control messages between core nodes, **GTP-U** carries the user's actual data inside a tunnel.
+
+![Functional architecture of the EPS network — UE, E-UTRAN (eNodeB, X2) and EPC (MME, SGW, PGW, HSS, PCRF) with the LTE-Uu, S1-MME, S1-U, S6a, S10, S11, S5, Gx and SGi interfaces](images/epc-eps-architecture.png)
+
+*EPS = E-UTRAN + EPC. Note the dashed boxes: the left one is the radio side, the right one is the core. Trace the two paths with your finger — control goes eNodeB -> S1-MME -> MME -> S11 -> SGW, and user data goes eNodeB -> S1-U -> SGW -> S5 -> PGW -> SGi -> Internet. (Diagram: TELCOMA Certifications, via TelecomTrainer, "Understanding the Functional Architecture of the EPS Network in LTE".)*
+
+### Stage 5 — CUPS (the bridge to 5G)
+Up to Release 13 control and data sat inside the same box, so to add capacity you had to add whole nodes, and you could not push the data path close to the user. **CUPS (Release 14)** split the gateways into a control part and a user part (P-GW-C / P-GW-U, S-GW-C / S-GW-U). Now each part scales separately and the user part can sit at the network edge. 5G simply makes this split permanent.
+
+### Stage 6 — 5GC, the 5G core
+The 5G core is **not** a set of big boxes. It is a set of small **Network Functions (NFs)**, each offering its services through a web-style API. This design is called **SBA (Service Based Architecture)**: GfG states that network functions offer services to authorised consumers through service-based interfaces, and each service is made of procedures. The NFs talk over **HTTP/2 with JSON**, the same technology web servers use — not old point-to-point telecom links.
+
+| NF | Full name | What it does (and the 4G node it replaces) |
+|---|---|---|
+| **gNodeB** | Next-generation Node B | The 5G base station |
+| **AMF** | Access and Mobility Management Function | Registration, connection, mobility, paging — the **MME's control role** |
+| **SMF** | Session Management Function | Creates and manages PDU sessions, allocates IP, controls the UPF — the **control half of S-GW/P-GW** |
+| **UPF** | User Plane Function | Forwards all user packets, enforces policy, connects to data networks — the **user half of S-GW + P-GW**. Note: **5GC has no S-GW at all.** |
+| **AUSF** | Authentication Server Function | Runs authentication (the old **AuC** role). The AMF selects the AUSF during registration. |
+| **UDM** | Unified Data Management | Manages subscriber identity, keys and access |
+| **UDR** | Unified Data Repository | **Stores** the subscriber data that UDM uses. UDM is the stateless front desk, UDR is the filing cabinet. |
+| **PCF** | Policy Control Function | Policy and charging rules — replaces **PCRF** |
+| **NRF** | Network Repository Function | The **directory**: every NF registers here, and other NFs look here to discover it |
+| **NSSF** | Network Slice Selection Function | Picks which **network slice** serves the user |
+| **NEF** | Network Exposure Function | Safely exposes network capability to outside applications |
+| **AF** | Application Function | An application (operator's own or a trusted third party) that asks the network for special treatment, for example low latency for a game |
+| **NSSAAF** | Network Slice Specific Authentication and Authorization Function | Extra authentication when a particular slice needs it |
+| **NWDAF** | Network Data Analytics Function | Analyses network data to improve performance and user experience |
+| **SCP** | Service Communication Proxy | Routes traffic between NFs and adds reliability |
+| **BSF** | Binding Support Function | Helps several PCFs work together |
+| **SIDF** | Subscription Identifier De-concealing Function | Part of UDM; decrypts the hidden subscriber identity (SUCI back to SUPI) |
+
+**Main 5GC interfaces (called reference points N1–N6):**
+
+| Interface | Between | Carries |
+|---|---|---|
+| **N1** | UE <-> AMF | NAS signalling from the phone |
+| **N2** | gNodeB <-> AMF | RAN control signalling (NG-AP) — replaces S1-MME |
+| **N3** | gNodeB <-> UPF | User data (GTP-U) — replaces S1-U |
+| **N4** | SMF <-> UPF | Control of the user plane, using the **PFCP** protocol |
+| **N6** | UPF <-> Data Network | Plain IP to the Internet — replaces SGi |
+| **N9** | UPF <-> UPF | Between two user-plane functions |
+| **N11** | AMF <-> SMF | Session request signalling |
+| **N26** | MME <-> AMF | **Interworking** so a session can move between EPC and 5GC |
+
+### 4G EPC vs 5G 5GC — the comparison that gets asked
+
+| Point | EPC (4G) | 5GC (5G) |
+|---|---|---|
+| Design style | A few large monolithic nodes | Many small **network functions** |
+| How nodes talk | Fixed point-to-point interfaces (Diameter, GTP-C) | **Service bus, HTTP/2 + JSON REST APIs** |
+| Control/user split | Combined (until CUPS) | **Fully separated** by design |
+| Subscriber database | HSS | **UDM + UDR** split, with **AUSF** for authentication |
+| Mobility anchor | S-GW | **UPF** |
+| Gateways | S-GW + P-GW | **UPF only** (no S-GW) |
+| Where it runs | Mostly dedicated telecom hardware | **Cloud-native**, containers, can sit at the edge |
+| Slicing | Not supported | **Native network slicing** (NSSF) |
+| Scaling | Add a whole node | Scale one function only |
+| Access types | 3GPP radio access | Also **non-3GPP access** (for example fixed line, Wi-Fi) |
+
+### NSA vs SA (a favourite trick question)
+- **NSA (Non-Standalone):** the 5G radio (gNodeB) is used for speed, but the **control plane still runs on the LTE eNodeB and the EPC core**. This is how almost every operator launched 5G first, because it is cheap and quick.
+- **SA (Standalone):** a real 5G core (5GC) with gNodeB only. Only SA gives true low latency, network slicing and edge computing.
+
+![5G core service-based architecture — control plane functions NSSF, NEF, NRF, PCF, UDM, AF on the service bus with Nnssf, Nnef, Nnrf, Npcf, Nudm, Naf interfaces, second row NSSAAF, AUSF, AMF, SMF, SCP, and the user plane showing UE, RAN, UPF and DN linked by N1, N2, N3, N4 and N6](images/5gc-sba-architecture.png)
+
+*Read this diagram in two halves. **Above the dashed line** is the control plane: every network function hangs off one common bus, and each one's own interface is simply the letter **N** plus its name in small letters (**Namf** for AMF, **Nsmf** for SMF, **Nudm** for UDM, and so on) — that is what "service-based" means. **Below the dashed line** is the user plane, and it is remarkably short: **UE -> RAN -> UPF -> DN**, joined by **N3** and **N6**, with **N1** and **N2** carrying signalling up to the AMF and **N4** letting the SMF steer the UPF. Control messages climb to AMF and SMF; the user's real traffic goes straight through the UPF to the Internet. That is why the 5G data path is called **flat**. (Diagram: GeeksforGeeks, "5G Network Architecture".)*
+
+### Common exam traps & quick MCQ facts
+- Circuit switching reserves a path; packet switching shares the link. **2G = circuit, GPRS onward = packet, LTE = all-IP.**
+- **MME is control plane only** — it never carries user data. User data goes S-GW then P-GW.
+- **S-GW** = mobility anchor (inside the network); **P-GW** = gateway to the outside and the node that gives the **IP address**.
+- **S5 = non-roaming, S8 = roaming** (same S-GW to P-GW link).
+- **S6a** is MME to HSS and runs **Diameter**. HSS = HLR + AuC, Diameter-based; HLR was SS7/MAP-based.
+- EPC has **no MSC** and no circuit-switched domain.
+- In 5GC: **MME becomes AMF (mobility) + SMF (session)**; **S-GW + P-GW become UPF**; **HSS becomes UDM + UDR + AUSF**; **PCRF becomes PCF**.
+- **5GC has no S-GW.**
+- 5GC transport = **HTTP/2 + JSON (SBA)**; EPC = Diameter and GTP.
+- **N2 = gNB to AMF**, **N3 = gNB to UPF (user data)**, **N4 = SMF to UPF (PFCP)**, **N6 = UPF to Internet**.
+- **NRF** = where network functions discover each other. **NSSF** = slice selection. **NWDAF** = analytics. **SIDF** = SUCI decryption.
+- **GTP-U** carries user data; **GTP-C** carries control.
+- **CUPS = Release 14**, the control/user plane split before 5G.
+- **NSA uses the 4G core; SA uses the 5G core.**
+- **N26** is the EPC to 5GC interworking interface.
+
+### How to answer the previous questions
+This topic has no direct previous question in the bank yet, but the BTCL AM (Technical) syllabus names it three times (packet-switched mobile networks, packet switching and call control, and evolution from circuit switching to packet core). Likely MCQ forms: "Which node allocates the IP address?" (P-GW / UPF), "MME belongs to which plane?" (control), "Which 5G function replaces the MME?" (AMF), "Which interface connects gNB and UPF?" (N3). For a written answer use: why the core evolved -> the six-step table -> EPC node table -> 5GC node table -> EPC vs 5GC comparison -> NSA vs SA.
+
+*Source (GfG): 5g-network-architecture (service-based architecture statement, and the NRF, PCF, BSF, SCP, NSSF, UDM/UDR, AUSF, NWDAF descriptions), 4g-to-5g-transformation — https://www.geeksforgeeks.org/computer-networks/5g-network-architecture/ , https://www.geeksforgeeks.org/computer-networks/4g-to-5g-transformation/ . GfG has no article on the EPC itself, so the EPC node/interface tables and the EPC-to-5GC mapping come from the best available internet sources: Nick vs Networking "5GC for EPC Folks" — https://nickvsnetworking.com/5gc-for-epc-folks-control-plane-signalling/ , RF Essentials 5G Core glossary — https://rfessentials.com/resources/rf-glossary/5g-core/ , and Lund University mobile-core lecture notes — https://www.eit.lth.se/fileadmin/eit/courses/eitp30/Lp1-2022/L-MobileCore.pdf . The authoritative specifications are 3GPP TS 23.401 (EPC) and TS 23.501 (5GC).*
+
+## Call Flow, Session Management & Mobility Control (for BTCL AM syllabus) (0, 0)
+
+**Why it may come in exams:** the BTCL AM (Technical) syllabus asks for this by name. Questions are usually "which message comes first", "which node pages the phone", or "which handover type is faster".
+
+### Three jobs that must happen before you can use your phone
+1. **Attach / Registration** — the phone tells the network "I am here, let me in", the network checks who it is, and gives it an IP address.
+2. **Session management** — the network builds a pipe (bearer or PDU session) with the right quality for the service you use.
+3. **Mobility control** — while you move, the network keeps track of where you are and moves your connection from tower to tower without dropping it.
+
+### A. Mobile-originated call in GSM (the classic exam flow)
+1. The phone asks for a channel on the **RACH** (Random Access Channel).
+2. The network answers on **AGCH** and gives a signalling channel (**SDCCH**).
+3. On the SDCCH the phone does **authentication, ciphering and the call set-up request**.
+4. The **MSC** checks the subscriber's data in the **VLR** (is this service allowed?).
+5. The MSC routes the call out towards the PSTN or another mobile.
+6. A **traffic channel (TCH)** is assigned and voice starts flowing.
+
+### B. Mobile-terminated (incoming) call in GSM
+GfG gives this flow directly:
+1. The **country code of the dialled number** is used to find the receiver's location and the MSC the subscriber belongs to.
+2. The **HLR keeps track of which MSC/VLR the phone is visiting**, which makes authentication easier.
+3. The MSC generates a temporary **MSRN (Mobile Station Roaming Number)** so the call can be routed to the correct MSC.
+4. The MSC **pages all the BSCs**, and each BSC pages its BTSs.
+5. A **radio channel is established** between the phone and the BTS.
+6. The phone replies to the MSC, the MSC starts call encoding and sends a call confirmation, and the phone **rings**.
+
+The **GMSC (Gateway MSC)** is the node that receives the call from outside and asks the HLR where the subscriber is; the HLR answers with the MSRN.
+
+### C. LTE Attach procedure (the most important flow to memorise)
+| Step | What happens |
+|---|---|
+| 1 | **Random access.** The phone picks one of the **64 RACH preambles** in the cell. The eNodeB replies with a Random Access Response and a temporary **C-RNTI**. |
+| 2 | **RRC connection** is set up between phone and eNodeB. |
+| 3 | **Attach Request** (a NAS message containing the **IMSI** and the PLMN id) goes to the eNodeB, which forwards it to the **MME**. |
+| 4 | **Authentication.** The MME fetches authentication vectors from the **HSS over S6a** and runs **EPS-AKA** with the phone. |
+| 5 | **Security set-up.** NAS ciphering and integrity protection are switched on. |
+| 6 | **Session creation.** The MME asks the **S-GW** to create a GTP tunnel; the S-GW forwards a Create Session Request to the **P-GW**, which makes an EPS bearer context entry, allocates the **IP address** and generates a Charging Id. |
+| 7 | **Default bearer activation.** The MME sends the eNodeB an Initial Context Setup Request containing the **QCI** and the maximum uplink/downlink bit rate, together with NAS Attach Accept. The eNodeB sets up radio resources from that QoS information. |
+| 8 | **Attach Complete.** The phone confirms, the MME sends a Modify Bearer Request to the S-GW, and user data can flow. |
+
+**Memory hook for the order:** *Random access -> RRC -> Attach Request -> Authenticate -> Secure -> Create Session -> Bearer -> Complete.*
+
+### D. 5G Registration procedure (same idea, new names)
+1. The phone sends a **Registration Request** to the **AMF** over **N1** (through the gNodeB over N2). Instead of a plain IMSI it sends a **SUCI**, the encrypted form of its permanent identity.
+2. The AMF selects an **AUSF**; the **UDM/SIDF** decrypts the SUCI into the **SUPI**.
+3. **5G-AKA** authentication runs, keys are derived, security is switched on.
+4. The AMF assigns a **5G-GUTI** (a temporary identity used from now on).
+5. For data the phone asks for a **PDU Session Establishment**. The AMF picks an **SMF** (over N11); the SMF picks a **UPF** (over N4 using PFCP) and allocates the IP address.
+6. User traffic now flows gNodeB -> UPF (N3) -> Internet (N6).
+
+**One-line difference:** in LTE the phone's first message carries the IMSI in the clear; in 5G it carries the **encrypted SUCI**, which is the main privacy improvement.
+
+### E. Session management — bearers and QoS
+A **bearer** is a logical pipe with an agreed quality between the phone and the gateway. In 5G the same idea is called a **PDU session** with **QoS flows**.
+
+| Type | Meaning |
+|---|---|
+| **Default bearer** | Created during attach and kept for the whole time you are attached. **Non-GBR** (no guaranteed bit rate) — best-effort, used for general Internet traffic. |
+| **Dedicated bearer** | Created on demand for a service that needs special treatment, for example VoLTE voice or video streaming. Can be **GBR** (guaranteed bit rate). |
+
+- **QCI (QoS Class Identifier)** in LTE is a number that tells the network the priority, delay budget and loss rate for that bearer. **QCI 1 = IMS voice (GBR)**, **QCI 9 = general best-effort data (non-GBR)**.
+- In 5G the same number is called **5QI (5G QoS Identifier)**.
+- **APN-AMBR** limits the total bit rate of all non-GBR bearers for one APN; the subscription data in the HSS carries the **EPS subscribed QoS profile** and the subscribed APN-AMBR.
+- **APN (Access Point Name)** in LTE names which external network the P-GW should connect you to (internet, MMS, operator service). In 5G the equivalent is the **DNN (Data Network Name)**.
+
+### F. Mobility control — idle mode (location management)
+When your phone is not actively sending data it goes to **idle mode** to save battery. The network then does not know your exact cell, only a bigger area.
+
+| Term | Meaning |
+|---|---|
+| **Location Area (LA)** | 2G/3G grouping of cells, tracked by the VLR |
+| **Routing Area (RA)** | GPRS equivalent for packet data, tracked by the SGSN |
+| **Tracking Area (TA)** | LTE grouping of cells. While idle, the network knows the phone only at **TA level, not cell level**. |
+| **TAI list** | The list of tracking areas the phone may roam inside **without** reporting |
+| **TAU (Tracking Area Update)** | Sent when the phone leaves its TAI list, or periodically |
+| **Paging** | When downlink data arrives for an idle phone, the network broadcasts a paging message **across the whole tracking area** to wake it up. The phone wakes at fixed intervals to check for pages. |
+
+**The trade-off that gets asked:** a **small** TA list means the phone must do TAU often (more signalling from the phone, battery drain). A **large** TA list reduces TAU, but paging must then be broadcast over a bigger area, so the network signalling load goes up. Without tracking areas the MME would have to page the entire network.
+
+**Mobility states in LTE:** **EMM-Registered / EMM-Deregistered** (is the phone attached?) and **ECM-Idle / ECM-Connected** (is there an active signalling connection?).
+
+### G. Mobility control — connected mode (handover)
+**Handover (handoff)** = moving an ongoing call or data session from one base station to another as the user moves, without the user noticing. The network watches the signal falling in the old cell and rising in the new one, then switches.
+
+| Handover type | Path | Note |
+|---|---|---|
+| **X2 handover** (LTE) | eNodeB talks **directly** to the neighbour eNodeB over **X2** | **Faster**, the usual case; core is only told afterwards |
+| **S1 handover** (LTE) | Goes **through the MME** | Used when there is no X2 link between the two eNodeBs |
+| **Xn handover** (5G) | gNodeB to gNodeB directly | 5G equivalent of X2 |
+| **N2 handover** (5G) | Through the AMF | 5G equivalent of S1 |
+| **Hard handover** | Old link is **broken before** the new one is made ("break before make") | GSM, LTE |
+| **Soft handover** | Phone talks to **two base stations at once** during the move ("make before break") | **CDMA / 3G only** |
+| **Intra-frequency / inter-frequency** | Same carrier frequency or a different one | — |
+| **Intra-RAT / inter-RAT** | Inside one technology, or between technologies (LTE to 3G) | — |
+
+- **Mobility anchor:** the node that stays fixed so the data path survives the move — **S-GW in LTE**, **UPF in 5G**, **GGSN in GPRS**.
+- GfG adds the general wireless view: **roaming** is the ability to keep wireless connectivity while moving between access points in an area, and **handover protocols** provide a smooth transition between access points without interruption.
+- **Mobile IP** solves the same problem at the IP layer: a **home agent** and **foreign agent** keep the phone reachable at its **home address** while it uses a temporary **care-of address**, giving very small packet loss and low latency during handover.
+
+### H. Voice in an all-IP network (call control)
+Because LTE removed the circuit-switched domain, voice needed a new answer:
+- **CSFB (Circuit Switched Fallback):** when you make a call, the phone **drops back to 2G/3G** for voice and returns to LTE afterwards. Simple but slow to set up calls.
+- **VoLTE (Voice over LTE):** voice is carried as IP packets on a **dedicated GBR bearer with QCI 1**, controlled by **IMS**. Call set-up is fast and voice quality is higher.
+- **SRVCC (Single Radio Voice Call Continuity):** if you walk out of LTE coverage **during** a VoLTE call, SRVCC hands the live call over to the 2G/3G circuit network so it does not drop.
+- **VoNR (Voice over New Radio):** the same idea on 5G SA.
+
+### The LTE attach as a message ladder
+No freely licensed picture of this flow was available, so here it is drawn as a sequence. The three blocks match the three phases used in the standard references: **RRC connection establishment**, then **attach and authentication**, then **default bearer setup**.
+
+```mermaid
+sequenceDiagram
+  participant UE as UE (phone)
+  participant EN as eNodeB
+  participant MME as MME
+  participant HSS as HSS
+  participant SGW as S-GW
+  participant PGW as P-GW
+  UE->>EN: 1. RACH preamble (1 of 64)
+  EN->>UE: 2. Random Access Response + C-RNTI
+  UE->>EN: 3. RRC Connection Request / Setup
+  UE->>MME: 4. Attach Request (NAS, carries IMSI) via eNodeB
+  MME->>HSS: 5. Authentication Information Request (S6a, Diameter)
+  HSS->>MME: 6. Authentication vectors
+  MME->>UE: 7. Authentication + NAS Security Mode (EPS-AKA)
+  MME->>HSS: 8. Update Location, HSS returns subscription + QoS profile
+  MME->>SGW: 9. Create Session Request (S11, GTP-C)
+  SGW->>PGW: 10. Create Session Request (S5/S8)
+  PGW->>SGW: 11. Create Session Response + IP address + Charging Id
+  SGW->>MME: 12. Create Session Response
+  MME->>EN: 13. Initial Context Setup Request + Attach Accept + Activate Default Bearer (carries QCI, max bit rates)
+  EN->>UE: 14. RRC Connection Reconfiguration (radio resources set up)
+  UE->>MME: 15. Attach Complete
+  MME->>SGW: 16. Modify Bearer Request - user data now flows
+```
+
+**Read it top to bottom once, then cover the right half and try to name the next message.** The three things to remember are: the **IMSI travels in step 4**, the **IP address is born in step 11 at the P-GW**, and **data cannot flow until step 16**.
+
+### Common exam traps & quick MCQ facts
+- First uplink message of any connection = on the **RACH**. LTE has **64 RACH preambles**.
+- The **Attach Request** goes to the **MME**; in 5G the **Registration Request** goes to the **AMF**.
+- The **IP address** is given by the **P-GW** (LTE) or **UPF** (5G), never by the MME/AMF.
+- **Default bearer = non-GBR**, created at attach. **Dedicated bearer** can be **GBR**, created on demand.
+- **QCI 1 = IMS voice**, **QCI 9 = default data**. In 5G the name is **5QI**.
+- **APN** (LTE) = **DNN** (5G).
+- In idle mode the network knows the phone at **tracking area level, not cell level**.
+- **Paging** is done over the **whole tracking area**.
+- **TAU** happens when the phone leaves its **TAI list**, or periodically.
+- **X2/Xn handover is faster** than S1/N2 because it skips the core.
+- **CDMA uses soft handover ("make before break"); GSM/LTE use hard handover ("break before make").**
+- Mobility anchor: **GGSN (GPRS) -> S-GW (LTE) -> UPF (5G)**.
+- **MSRN** is the temporary number used to route an incoming GSM call to the right MSC.
+- Voice on LTE: **CSFB** (fall back before the call), **VoLTE** (IMS over LTE), **SRVCC** (hand a live call down to 2G/3G), **VoNR** (voice on 5G).
+
+### How to answer the previous questions
+This topic has no direct previous question in the bank. The nearest existing material is the "Handoff (handover)" part of the Cellular Networks topic. Likely MCQ forms: "Which node pages the UE?", "What is the first message in LTE attach?", "Which handover is faster, X2 or S1?", "What is QCI 1 used for?". For a written answer use: three jobs (attach, session, mobility) -> LTE attach table -> bearer and QCI table -> tracking area and paging -> handover table -> CSFB/VoLTE/SRVCC.
+
+*Source (GfG): how-incoming-calls-to-a-mobile-phone-are-handled-in-gsm (the six-step mobile-terminated flow and the HLR/MSRN roles), how-gsm-works (RACH, AGCH, SDCCH, SACCH, FACCH channel roles), wireless-network-roaming-and-handover-protocols (roaming and handover definitions), mobile-ip-and-network-mobility-protocols (Mobile IP, home/foreign agent, low handover loss), technical-challenges-of-mobile-computing (location management) — https://www.geeksforgeeks.org/how-incoming-calls-to-a-mobile-phone-are-handled-in-gsm/ , https://www.geeksforgeeks.org/computer-networks/how-gsm-works/ , https://www.geeksforgeeks.org/computer-networks/wireless-network-roaming-and-handover-protocols/ , https://www.geeksforgeeks.org/computer-networks/mobile-ip-and-network-mobility-protocols/ , https://www.geeksforgeeks.org/computer-networks/technical-challenges-of-mobile-computing/ . GfG has no LTE attach or 5G registration article, so those flows come from the best internet sources: EventHelix LTE attach call flow — https://www.eventhelix.com/lte/attach/lte-attach.pdf , RCR Wireless LTE attach walk-through — https://rcrwireless.com/20140509/fundamentals/lte-attach-procedure , Netmanias LTE tracking area and TAU — https://netmanias.com/en/post/blog/5930/lte-tau/lte-tracking-area-ta-and-tracking-area-update-tau , TelecomTrainer LTE paging — https://www.telecomtrainer.com/how-does-lte-handle-the-paging-mechanism-to-notify-ues-of-incoming-calls-or-messages . Authoritative specs: 3GPP TS 23.401 and TS 24.301 (LTE), TS 23.502 (5G procedures).*
+
+## IMS Architecture for Voice & Multimedia Switching (for BTCL AM syllabus) (0, 0)
+
+**Why it may come in exams:** named directly in the BTCL AM (Technical) syllabus. The classic MCQ is "which CSCF is the first point of contact?" — the answer is **P-CSCF**.
+
+### What is IMS?
+**IMS = IP Multimedia Subsystem.** It is a **standardised framework made by 3GPP** for delivering multimedia services (voice, video, messaging, presence) **over IP**, across both fixed and mobile networks. Its key idea is that it **separates control, session and media functions**, which makes the network modular, flexible and ready for the cloud.
+
+**Why it was needed:** when LTE removed the circuit-switched domain, there was no MSC left to set up a voice call. IMS is the replacement "switchboard", but it works on IP and it is **access independent** — the same IMS core serves a call whether you arrive over LTE, 5G, Wi-Fi or fixed broadband. That is why one IMS gives you **VoLTE, VoWiFi, VoNR and RCS** all at once.
+
+**Analogy:** think of IMS as the receptionist, switchboard and operator of a large office, sitting on top of a plain IP network. The IP network only moves packets; IMS decides who is calling whom, whether they are allowed, which services apply, and where the media should flow.
+
+### The three layers
+| Layer | Also called | What sits there |
+|---|---|---|
+| **Access / Transport layer** | Connectivity layer | The access network (LTE, 5G NR, Wi-Fi, fixed broadband) plus media gateways. Connects the user and converts media. |
+| **Control layer** | Session layer | The **CSCFs**, **HSS** and **SBC**. Does session control, signalling, authentication and policy. **This is the heart of IMS.** |
+| **Application / Service layer** | Service layer | **Application servers** such as **MTAS/TAS** and the **MRF**. Provides the actual features (call forwarding, conferencing, announcements). |
+
+### The three CSCFs — the exam favourite
+**CSCF = Call Session Control Function.** It is a SIP server, and there are three kinds. Remembering which is which is worth several marks.
+
+| CSCF | Full name | Role | Memory hook |
+|---|---|---|---|
+| **P-CSCF** | **Proxy** CSCF | The **first point of contact** for the user's phone inside IMS. It is a **stateful SIP proxy** for all messages going to and from that phone, is allocated at registration and **does not change for the whole registration**. It applies **IPSec security and QoS policy** and stops unauthorised access to the IMS core. | **P = Phone's door** |
+| **I-CSCF** | **Interrogating** CSCF | The **entry point from outside** (other IMS networks, or the incoming side of the home network). It is a **stateless SIP proxy**. Its main job is to **query the HSS** (over Diameter) and **find/select which S-CSCF** should serve this user, then forward the message there. | **I = Information desk, asks the HSS** |
+| **S-CSCF** | **Serving** CSCF | The **central node of the signalling plane**. Acts as the **SIP registrar**: it registers users and keeps the binding between the public user identity and the user profile. Downloads the **service profile** from the HSS and decides **which application servers** a SIP request must be routed through. | **S = Serves the subscriber, the brain** |
+
+### Other IMS nodes
+| Node | Full name | What it does |
+|---|---|---|
+| **HSS** | Home Subscriber Server | The central subscriber database: **private and public user identities, IMS access parameters, authentication data and service triggering information**. Talks to I-CSCF and S-CSCF. |
+| **SLF** | Subscription Locator Function | Needed only when there is **more than one HSS** — it maps a user address to the correct HSS. |
+| **MGCF** | Media Gateway Control Function | Controls the media gateway and **translates SIP signalling into ISUP** so IMS can talk to the old PSTN. |
+| **IM-MGW / MGW** | (IMS) Media Gateway | Converts the **media itself** (RTP packets to PCM voice) and does transcoding between IMS and circuit-switched networks. |
+| **BGCF** | Breakout Gateway Control Function | Decides **where** a call to the PSTN should leave the IMS network (which MGCF / which network). |
+| **MRF** | Multimedia Resource Function | Provides **announcements, conference audio mixing and transcoding**. Split into **MRFC** (controller, handles SIP) and **MRFP** (processor, handles the media). |
+| **SBC** | Session Border Controller | Sits at the border. **A-SBC** on the access side protects against subscriber-side threats; **N-SBC** faces other providers. Does **media anchoring, NAT traversal and topology hiding**. |
+| **BGF** | Border Gateway Function | Controls media streams at the network border; works with MRF and SBC for policy, NAT and QoS. |
+| **AS** | Application Server | Hosts the services. **MTAS/TAS (Multimedia Telephony Application Server)** gives call forwarding, call waiting and conferencing, and is the **service enabler for VoLTE and VoWiFi**. |
+| **CUDb** | Centralized User Database | Stores subscriber and service data that does not need authentication, complementing the HSS. |
+
+### Protocols used in IMS
+| Protocol | Used for | Key detail |
+|---|---|---|
+| **SIP** | Session signalling (set up, modify, end a session) | **RFC 3261**, port **5060** (TCP/UDP), **5061** for SIP over TLS. Methods: REGISTER, INVITE, ACK, BYE, CANCEL, OPTIONS |
+| **SDP** | Describing the media (codec, IP, port) inside SIP messages | Carried in the SIP body |
+| **Diameter** | Talking to the HSS | **Cx/Dx** between CSCF and HSS/SLF, **Sh** between application server and HSS |
+| **RTP / RTCP** | Carrying the actual voice and video packets | RTP = media, RTCP = quality reports |
+| **ENUM** | Translating an **E.164 telephone number into a SIP URI** | Uses DNS |
+| **H.248 / Megaco** | MGCF controlling the media gateway | — |
+
+**Reference points (interface names) — a full list worth one careful read:**
+
+| Reference point | Between | Protocol |
+|---|---|---|
+| **Gm** | UE / VoIP gateway <-> P-CSCF | SIP |
+| **Mw** | CSCF <-> CSCF | SIP |
+| **Cx** | I-CSCF / S-CSCF <-> HSS | Diameter |
+| **Dx** | I-CSCF / S-CSCF <-> SLF | Diameter |
+| **Sh** | Application server <-> HSS | Diameter |
+| **ISC** | S-CSCF <-> application server | SIP |
+| **Mg** | MGCF <-> I/S-CSCF | SIP (ISUP converted to SIP) |
+| **Mi** | S-CSCF <-> BGCF | SIP |
+| **Mj** | BGCF <-> MGCF | SIP |
+| **Mn** | MGCF <-> IM-MGW | H.248 |
+| **Mr / Mr'** | S-CSCF or AS <-> MRFC | SIP |
+| **Mp** | MRFC <-> MRFP | H.248 |
+
+**Memory hook for the PSTN breakout chain:** **Mi -> Mj -> Mn**, which is S-CSCF -> BGCF -> MGCF -> media gateway. The letters run in alphabetical order along the path.
+
+**Two more nodes named in the standard:** **IBCF (Interconnection Border Control Function)** is the gateway to external IMS networks, and **MRB (Media Resource Broker)** selects which media resource (MRF) to use. The **SGW (Signalling Gateway)** converts the lower-layer signalling transport towards the PSTN.
+
+### IMS user identities
+- **IMPI (IP Multimedia Private Identity):** one permanent identity per subscription, used for **authentication**. It is like the IMSI — the user never sees it.
+- **IMPU (IP Multimedia Public Identity):** the identity **others use to reach you**. It is a **SIP URI** (`sip:daihan@operator.com`) or a **tel URI** (`tel:+8801...`). One subscription can have **several IMPUs**.
+- **Memory hook:** IMPI = **I**nternal (private, for login). IMPU = **P**ublic (for the public to dial).
+
+### IMS registration flow (step by step)
+1. **P-CSCF discovery** — the phone learns a P-CSCF address, through DHCP, DNS, or the PDN connection set-up.
+2. The phone sends a **SIP REGISTER** to the **P-CSCF**.
+3. Using the **home domain name** inside the REGISTER, the P-CSCF forwards the registration to an **I-CSCF** of the home network.
+4. The **I-CSCF queries the HSS over Cx** for capabilities and **selects an S-CSCF**, then forwards the REGISTER there.
+5. The **S-CSCF fetches authentication vectors from the HSS** and challenges the phone (**IMS-AKA**). The phone answers with a second REGISTER containing the response.
+6. The S-CSCF checks the answer, **downloads the user's service profile** and sends **200 OK** back through I-CSCF and P-CSCF to the phone.
+7. The phone **re-registers periodically** to refresh; later it can de-register.
+
+### IMS call (session) flow
+1. The caller's phone sends a **SIP INVITE** (with SDP describing the media) to its **P-CSCF**.
+2. The P-CSCF forwards it to the **S-CSCF**, which checks the service profile and routes the request through any **application server** that applies (MTAS for telephony features).
+3. To reach the called party the S-CSCF uses the **I-CSCF** of the destination network, which asks the **HSS** which S-CSCF serves that user.
+4. The called side's S-CSCF and P-CSCF deliver the INVITE to the called phone; **180 Ringing** and then **200 OK** come back.
+5. **Media resources** are allocated through the **MRF**, directed by the **BGF**, and **RTP media flows through the SBC/BGF** — note that media does **not** follow the signalling path through the CSCFs.
+6. If the call must go to a landline, the **BGCF** chooses the breakout point and the **MGCF + MGW** convert SIP to ISUP and RTP to PCM.
+7. **BYE** ends the session.
+
+![3GPP / TISPAN IMS architectural overview showing three layers: the Service/Application layer with application servers on top, the IMS layer in the middle containing HSS, SLF, the CSCF block with S-CSCF, I-CSCF and P-CSCF, plus BGCF and MGCF, and the Transport layer below with RAN, SGSN, GGSN, DSLAM, WLAN access, MRF (MRFC and MRFP), IMS-MGW and SGW connecting out to the CS networks (PSTN) and IPv4/IPv6 data networks](images/ims-architecture.png)
+
+*This is the standard picture, and the **three slanted boxes are exactly the three layers** from the table above. Follow a VoLTE call upward: your phone enters at the bottom **Transport layer** through the RAN, climbs into the **IMS layer** where the **P-CSCF** catches it first and the **S-CSCF** runs the session (with the **HSS** and **SLF** beside them holding the subscriber data), and services are added from the **Service/Application layer** at the top. On the right edge, **BGCF -> MGCF -> SGW/IMS-MGW** is the escape route to the old **CS networks (PSTN)**. (Diagram: Wikipedia / Wikimedia Commons, "IP Multimedia Subsystem", 3GPP-TISPAN IMS architectural overview.)*
+
+![IMS call flow as a message ladder across two operator networks: columns for UE-1, P-CSCF-1, S-CSCF-1, I-CSCF-2, S-CSCF-2, P-CSCF-2 and UE-2 with two HSS boxes on top, showing INVITE, 100 Trying, 183 Session processing, PRACK, 180 Ringing, 200 OK and ACK passing along the chain, then a direct RTP/RTCP media stream between the two phones, and finally BYE and 200 OK](images/ims-call-flow.png)
+
+*The same call drawn as a message ladder, and it is worth studying slowly because it shows a call **between two different operators**. Read the column headings first: the caller's side is **UE-1 -> P-CSCF-1 -> S-CSCF-1**, then the call crosses into the other network through **I-CSCF-2** (the entry point, exactly as described above), and comes down the far side as **S-CSCF-2 -> P-CSCF-2 -> UE-2**. Each HSS sits above its own network's CSCFs.*
+
+*Two things to take away. First, the message order: **INVITE -> 100 Trying -> 183 Session processing -> PRACK -> 180 Ringing -> 200 OK -> ACK**, and **BYE -> 200 OK** to hang up. Second, and most importantly, look at the wide arrow across the middle — the caption inside it says the conversation runs on a **direct RTP/RTCP connection between the two SIP phones**. So the **signalling zig-zags through every CSCF, but the voice itself does not**. That is the single most commonly tested idea about IMS. (Diagram: Wikipedia / Wikimedia Commons, "IP Multimedia Subsystem", IMS call flow with SIP messages.)*
+
+### Voice over LTE and its relatives
+| Term | Meaning |
+|---|---|
+| **VoLTE** | Voice over LTE: voice as IP packets on a **dedicated GBR bearer (QCI 1)**, controlled by IMS. GfG notes the audio band widens from **300–3400 Hz to about 50–7000 Hz**, giving HD voice, with faster call set-up and lower battery use than apps like Skype. |
+| **VoWiFi** | The same IMS voice service carried over Wi-Fi |
+| **VoNR** | Voice over New Radio: IMS voice on 5G standalone |
+| **CSFB** | Circuit Switched Fallback: the phone leaves LTE and uses 2G/3G for the call |
+| **SRVCC** | Single Radio Voice Call Continuity: hands an **ongoing** VoLTE call down to the 2G/3G circuit network when LTE coverage ends |
+| **RCS** | Rich Communication Services: IMS-based messaging that replaces SMS |
+
+**Note on mixed calls:** a VoIP-to-VoIP call stays inside the LTE/IMS network. A call towards a circuit-switched network is handed by IMS to the legacy network through a legacy MSC and the media gateway.
+
+### Advantages and disadvantages
+| Advantage | Disadvantage / challenge |
+|---|---|
+| Access independent — one core for LTE, 5G, Wi-Fi, fixed | Many nodes, so the architecture is complex to design and operate |
+| Standard SIP, so multi-vendor equipment works together | Needs careful QoS or voice quality falls |
+| Easy to add new services at the application layer | Needs IMS-capable handsets (early VoLTE had device restrictions and call drops) |
+| One subscriber database (HSS) for all services | Security must be handled at the border (hence the SBC) |
+| Charging and lawful intercept built in | Higher initial investment than reusing the old MSC |
+
+### Common exam traps & quick MCQ facts
+- **IMS is a 3GPP framework** and is **access independent**.
+- **P-CSCF = first point of contact for the phone** (stateful proxy, fixed for the registration).
+- **I-CSCF = entry point from outside, queries the HSS, selects the S-CSCF** (stateless proxy).
+- **S-CSCF = SIP registrar and central session controller**, holds the service profile.
+- **HSS** stores private and public identities, authentication data and service triggers. **SLF** is needed only with multiple HSSs.
+- **SIP = RFC 3261, port 5060 (5061 with TLS)**. **SDP** describes the media, **RTP** carries it.
+- Diameter interfaces: **Cx/Dx** to HSS/SLF, **Sh** to application server.
+- **MGCF** converts **SIP to ISUP**; the **MGW** converts the **media**; **BGCF** chooses the **breakout point**.
+- **MRF = MRFC (control) + MRFP (media)** for conference, announcement, transcoding.
+- **IMPI = private (authentication)**, **IMPU = public (SIP URI or tel URI)**; one subscription can have many IMPUs.
+- **ENUM** maps an **E.164 number to a SIP URI**.
+- **Media does not flow through the CSCFs** — only signalling does.
+- **VoLTE uses QCI 1**. **CSFB** falls back before the call; **SRVCC** moves a live call.
+- IMS registration uses **IMS-AKA**; the first REGISTER is challenged and a second REGISTER carries the response.
+
+### How to answer the previous questions
+This topic has no direct previous question in the bank. Likely MCQ forms: "Which is the first point of contact in IMS?" (P-CSCF), "Which node acts as SIP registrar?" (S-CSCF), "Which protocol does IMS use for session control?" (SIP), "Which node interworks with PSTN signalling?" (MGCF). For a written answer use: definition and why it was needed -> three layers -> the three CSCFs table -> other nodes -> protocols -> registration flow -> call flow -> VoLTE/SRVCC/CSFB.
+
+*Source: GfG has no IMS architecture article, so this section is built from the best available internet sources. TelecomTrainer, "Understanding the IMS Core Network Architecture" (three layers, P/I/S-CSCF roles, SBC, MRF, HSS, MTAS, CUDb, BGF, registration and session flow) — https://www.telecomtrainer.com/understanding-the-ims-core-network-architecture-key-components-and-functional-flow-explained ; TelecomTrainer, "IMS (IP multimedia sub-system)" (3GPP framework, separation of control/session/media, SIP basis) — https://www.telecomtrainer.com/ims-ip-multimedia-sub-system/ ; Cloudifying the 3GPP IP Multimedia Subsystem survey (stateful/stateless proxy roles, HSS and SLF) — https://arxiv.org/pdf/1512.00434 ; SlideShare IMS Registration Flow (P-CSCF discovery and the REGISTER sequence) — https://www.slideshare.net/slideshow/ims-registration-flow/36834982 . GfG was used for the VoLTE facts only: difference-between-lte-and-volte and advantages-and-disadvantages-of-volte (audio band 300-3400 Hz widening to 50-7000 Hz, faster set-up, lower battery, device restrictions, IMS handover to legacy MSC) — https://www.geeksforgeeks.org/computer-networks/difference-between-lte-and-volte/ , https://www.geeksforgeeks.org/advantages-and-disadvantages-of-volte/ . Authoritative specs: 3GPP TS 23.228 (IMS architecture), TS 24.229 (SIP call control), TS 23.216 (SRVCC), TS 23.272 (CSFB).*
