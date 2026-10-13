@@ -4083,17 +4083,9 @@ A **DNS client** is called a **resolver**. A DNS server stores records like A, A
 7. The resolver sends the IP back to the browser (and caches it).
 8. The browser connects to the web server and the page loads.
 
-```mermaid
-flowchart LR
-  B["Browser"] -->|"1. IP of www.example.com?"| R["Resolver (ISP)"]
-  R -->|"2. ask"| RT["Root server"]
-  RT -->|"3. go to .com TLD"| R
-  R -->|"4. ask"| T["TLD server (.com)"]
-  T -->|"5. go to authoritative"| R
-  R -->|"6. ask"| A["Authoritative server"]
-  A -->|"7. 93.184.x.x"| R
-  R -->|"8. 93.184.x.x"| B
-```
+![Address resolution in DNS: in the top row a computer sends the name example.com to a DNS Server, which returns the address 132.34.45.121 and the request reaches the server in the cloud; in the bottom row the reverse is shown, with example.com going in and 132.34.45.121 coming back to the computer](images/dns-resolution.webp)
+
+*The picture shows the outcome — **a name goes in, an IP address comes back** — but in reality that middle box is a chain, and the chain is what gets examined. The resolver works down the hierarchy: **browser cache -> OS cache -> ISP resolver -> root server -> TLD server (.com, .org) -> authoritative server**, and only the authoritative server actually holds the record. The **root server does not know the address**; it only says which TLD server to ask next. A **recursive** query means the resolver chases the whole chain for you; an **iterative** query means each server just returns its best referral. Answers are cached for the duration of the record's **TTL**. (Diagram: GeeksforGeeks, "Address Resolution in DNS".)*
 The resolver walks down the tree, asking one level at a time, and returns the final IP to the browser.
 
 **Worked example: hierarchical resolution of `xyz.uv.gov.bd`**
@@ -7458,14 +7450,9 @@ Based on **binary (modulo-2) division**, not addition. Very strong: detects sing
 | Checksum | Sum of data | Most simple errors | Errors that cancel out |
 | CRC | Remainder of division | Burst and multi-bit errors | Very rare patterns |
 
-```mermaid
-flowchart LR
-  D["Data"] --> G["Sender adds check bits (CRC)"]
-  G --> CH["Noisy channel"]
-  CH --> V["Receiver divides again"]
-  V -->|"Remainder 0"| OK["Accept"]
-  V -->|"Remainder not 0"| ER["Reject / resend"]
-```
+![Worked CRC example: original message 1010000 with generator polynomial x cubed plus 1 giving the 4-bit CRC generator 1001; the sender appends three zeros and divides 1010000000 by 1001 to get remainder 0011, so the transmitted message becomes 1010000011; the receiver divides 1010000011 by the same 1001 and gets remainder 0000, meaning the data is accepted](images/crc-working.webp)
+
+*Work through the two columns side by side and CRC stops being mysterious. **Sender:** append **(n-1) zeros** for an n-bit generator (here 4-bit generator 1001, so three zeros), divide using XOR, and **append the remainder** instead of the zeros — giving 1010000011. **Receiver:** divide the received bits by the *same* generator. **A remainder of zero means no error was detected**; any non-zero remainder means the frame is discarded. Note the division is modulo-2 (plain XOR), with no carries or borrows. (Diagram: GeeksforGeeks, "Error Detection in Computer Networks".)*
 The receiver repeats the same division. A zero remainder means the data most likely arrived intact.
 
 ### Related calculations seen in this topic's questions
