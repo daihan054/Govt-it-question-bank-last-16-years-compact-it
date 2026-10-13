@@ -1257,20 +1257,9 @@ Intermediate devices only go up to the layer they need: a **switch** opens the f
 *Read it top to bottom and learn the one-line job of each layer written on the right — that single sentence per layer answers most OSI questions. Memory aid downward: **A**ll **P**eople **S**eem **T**o **N**eed **D**ata **P**rocessing. (Diagram: GeeksforGeeks, "OSI Full Form — Open System Interconnection".)*
 On the sender's side data moves down the stack to the wire. On the receiver's side it moves back up.
 
-```mermaid
-flowchart LR
-  subgraph A["Host A"]
-    A7["7-5 App/Pres/Sess"] --> A4["4 Transport"] --> A3["3 Network"] --> A2["2 Data Link"] --> A1["1 Physical"]
-  end
-  subgraph R["Router"]
-    R1["1 Physical"] --> R2["2 Data Link"] --> R3["3 Network"] --> R2b["2 Data Link"] --> R1b["1 Physical"]
-  end
-  subgraph B["Host B"]
-    B1["1 Physical"] --> B2["2 Data Link"] --> B3["3 Network"] --> B4["4 Transport"] --> B7["7-5 App/Pres/Sess"]
-  end
-  A1 --> R1
-  R1b --> B1
-```
+![Data flow through the OSI model: the Sender's seven layers run down the left side and the Receiver's seven layers up the right side; in the middle the packet grows a new header box at each layer going down, from plain Data at the Application layer to Data wrapped in six headers at the Physical layer, then travels across and is unwrapped on the way up](images/osi-data-flow.png)
+
+*This single picture explains **encapsulation**, which is the heart of every layered-model question. Going **down the sender's stack, each layer adds its own header** to what it received from above — watch the boxes accumulate in the middle column. The Physical layer finally puts the bits on the wire. Going **up the receiver's stack, each layer strips off only its own header** and hands the rest upward, which is why a layer only ever talks to its **peer layer** on the other side. Note the vocabulary that goes with it: the unit is called a **segment at Transport, packet at Network, frame at Data Link and bits at Physical**. (Diagram: GeeksforGeeks, "OSI Full Form - Open System Interconnection".)*
 A router only climbs up to Layer 3 to read the IP address; the end hosts use all seven layers.
 
 ### Advantages and disadvantages of the OSI model
@@ -3246,16 +3235,15 @@ DHCP removes all of these: central management, no duplicates, address reuse thro
 3. **Request:** the client picks one offer and **broadcasts** a request naming that server. This tells the chosen server to allocate it and tells **other servers to withdraw** their offers.
 4. **Acknowledge (ACK):** the chosen server confirms and gives the full configuration. Only now does the client use the address (it may first send an ARP probe to be sure nobody else has it).
 
-```mermaid
-sequenceDiagram
-  participant C as Client (no IP)
-  participant S as DHCP Server
-  C->>S: DHCPDISCOVER (broadcast, 0.0.0.0 to 255.255.255.255)
-  S->>C: DHCPOFFER (IP + mask + gateway + DNS + lease)
-  C->>S: DHCPREQUEST (broadcast: I choose this server)
-  S->>C: DHCPACK (IP is yours for the lease time)
-  Note over C: Uses IP, renews at T1 = 50 percent of lease
-```
+![Step 1 DHCP DISCOVER: the client broadcasts with destination MAC FFFFFFFFFFFF, source IP 0.0.0.0 and destination IP 255.255.255.255](images/dhcp-1-discover.webp)
+
+![Step 2 DHCP OFFER: the server offers an IP address to the client](images/dhcp-2-offer.webp)
+
+![Step 3 DHCP REQUEST: the client requests the specific offered IP address](images/dhcp-3-request.webp)
+
+![Step 4 DHCP ACK: the server confirms and assigns the IP address](images/dhcp-4-ack.webp)
+
+*The four steps spell **DORA — Discover, Offer, Request, Acknowledge**. Read the address box in the first picture carefully, because that is what gets examined: the client has no address yet, so it sends from **source IP 0.0.0.0** to **destination 255.255.255.255** with destination MAC **FF:FF:FF:FF:FF:FF** — a full broadcast. The server **offers** an address, the client **requests** that specific one (broadcast again, which is how the *other* DHCP servers learn their offers were refused and can release them), and the server **acknowledges**, handing over the IP, subnet mask, default gateway, DNS servers and the **lease time**. DHCP runs over **UDP ports 67 (server) and 68 (client)**, and because DISCOVER is a broadcast it cannot cross a router — that is why remote subnets need a **DHCP relay agent**. If no server answers at all, the host falls back to **APIPA, 169.254.x.x**. (Diagrams: GeeksforGeeks, "Dynamic Host Configuration Protocol (DHCP)".)*
 The four messages spell **DORA**. After the ACK the device uses the IP until the lease ends, then renews it.
 
 **Timing diagram (ASCII) for written answers**
@@ -8367,13 +8355,9 @@ Result: HL LH LH LH HL LH HL HL (steps: bit 0 changes at start so goes up then d
 ### Line coding vs modulation
 Line coding: digital data -> **digital signal** (baseband). Modulation (ASK, FSK, PSK): data -> **analog** carrier wave. Both are "digital data" conversions, differing in the output signal.
 
-```mermaid
-flowchart LR
-  D["Digital data 01001110"] --> E["Line encoder"]
-  E --> S["Voltage signal on the wire"]
-  S --> DEC["Line decoder"]
-  DEC --> O["Digital data"]
-```
+![Line coding diagram showing a sequence of binary bits being converted into a digital voltage signal waveform on the transmission line](images/line-coding.png)
+
+***Line coding converts a string of bits into the actual voltage pattern** that travels on the wire — digital data in, digital signal out. A good scheme has to do three jobs at once: keep the **DC component** near zero, provide enough transitions for the receiver to **recover the clock** and stay synchronised, and use bandwidth efficiently. That is why the common schemes differ: **NRZ-L** is simplest but loses synchronisation on a long run of identical bits; **NRZ-I** inverts on a 1; **Manchester** guarantees a transition in the middle of every bit (self-clocking, but needs double the bandwidth); **Differential Manchester** does the same using transitions at the start; and **AMI** alternates the polarity of 1s to cancel the DC component. (Diagram: GeeksforGeeks, "Line Coding".)*
 The encoder maps bits to voltage levels. The decoder at the other end maps the voltages back to bits.
 
 ### Common exam traps & quick MCQ facts
