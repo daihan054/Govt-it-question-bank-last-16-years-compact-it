@@ -9000,13 +9000,9 @@ The IPv4 network only sees and routes the outer IPv4 header (IP protocol number 
 - 128-bit addresses, so **no NAT needed**.
 - Past MCQ: the technique of carrying one version's packets inside the other = **tunneling**.
 
-```mermaid
-flowchart LR
-  A["IPv6 host"] --> R1["Tunnel entry router"]
-  R1 -->|"IPv6 packet inside an IPv4 packet"| I["IPv4-only network"]
-  I --> R2["Tunnel exit router"]
-  R2 --> B["IPv6 host"]
-```
+![IPv6 tunneling diagram showing IPv6 networks at each end connected across an intermediate IPv4 network, with the IPv6 packets encapsulated inside IPv4 packets for the journey through the tunnel](images/ipv6-tunneling.webp)
+
+***Tunneling** is one of the three ways IPv4 and IPv6 coexist. The entry router **encapsulates the whole IPv6 packet inside an IPv4 packet**, the IPv4-only network in the middle forwards it like any ordinary IPv4 traffic without knowing what is inside, and the exit router **strips the outer header** and delivers the original IPv6 packet. The named tunneling schemes are **6to4** (automatic, no manual tunnel configuration), **Teredo** (wraps IPv6 in UDP so it can cross NAT devices) and **ISATAP** (for inside an organisation, not the global Internet). The other two coexistence methods are **dual stack** (devices run both protocols at once) and **NAT-PT / translation** (rewriting one protocol's header into the other). (Diagram: GeeksforGeeks, "Transition From IPv4 to IPv6 Address".)*
 The IPv6 packet rides inside an IPv4 wrapper across the old network and is unwrapped at the other side.
 
 ### Common exam traps & quick MCQ facts
@@ -9110,14 +9106,9 @@ Needs abstract IT management; must coexist with physical devices (hybrid); more 
 ### Applications
 Application testing, network consolidation and segmentation, performance engineering, faster application deployment, testing congestion and connectivity problems.
 
-```mermaid
-flowchart TD
-  H["Physical server"] --> HV["Hypervisor"]
-  HV --> V1["VM 1"]
-  HV --> V2["VM 2"]
-  HV --> VS["Virtual switch"]
-  VS --> NIC["Physical network card to the real network"]
-```
+![Bare-metal virtualization architecture: Hardware at the bottom, the Hypervisor (VMM) directly above it, then VM1, VM2 and VMn side by side, each carrying its own Guest OS and application on top](images/virtualization-bare-metal.png)
+
+*Notice what is missing between **Hardware** and **Hypervisor** — there is no host operating system. That is what makes this a **Type 1 or bare-metal hypervisor** (VMware ESXi, Hyper-V, KVM, Xen), and why it is faster and used in data centres. A **Type 2 or hosted hypervisor** (VirtualBox, VMware Workstation) inserts a host OS in that gap, so every guest instruction passes through it — fine for a laptop, too slow for production. Also note **each VM carries its own full Guest OS**; that is the key difference from **containers**, which share the host kernel and are therefore much lighter. (Diagram: GeeksforGeeks, "The Architecture of Virtualization in Cloud Computing".)*
 One real server hosts many VMs. A virtual switch links them to each other and to the real network.
 
 ### Common exam traps & quick MCQ facts
@@ -9409,12 +9400,9 @@ Result: the triangle becomes a tree (SW2 - SW1 - SW3). If SW1-SW3 fails, SW3's b
 ### STP vs a loop-free design
 Layer-3 routing has a **TTL** field, so loops die out; Layer-2 frames have no TTL, so STP is needed. Link aggregation (LACP) joins parallel links into one logical link so STP sees only one link.
 
-```mermaid
-flowchart TD
-  R["Root Bridge (SW1)"] --> A["SW2 (forwarding)"]
-  R --> B["SW3 (forwarding)"]
-  A -.->|"Blocked port"| B
-```
+![Spanning Tree Protocol topology: three switches in a triangle, Switch1 with priority 24577 wins the root bridge election and both its ports are marked DP (Designated Port); Switch2 and Switch3 both have priority 34769 and each has a port marked RP (Root Port) facing Switch1, while the link between Switch2 and Switch3 carries the remaining ports](images/stp-root-bridge.jpg)
+
+*Read the election first: **the lowest Bridge ID wins**, and the Bridge ID is **priority followed by MAC address**. Switch1's priority is **24577** against 34769 for the other two, so it becomes the **Root Bridge** — and every port on a root bridge is a **Designated Port (DP)**, always forwarding. Each non-root switch then picks exactly **one Root Port (RP)**, the port with the lowest path cost back to the root. On the remaining link one side becomes designated and the other is **blocked**, which is how STP breaks the physical loop while keeping it available as a standby path. Without STP a Layer 2 loop causes a **broadcast storm**. Classic STP takes about **50 seconds** to converge; **RSTP** is the faster replacement. (Diagram: GeeksforGeeks, "Spanning Tree Protocol in CCNA".)*
 The link between SW2 and SW3 would make a loop, so STP blocks one end. It opens again only if another link fails.
 
 ### Common exam traps & quick MCQ facts
