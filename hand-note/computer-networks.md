@@ -8573,13 +8573,9 @@ VoIP with QoS (voice VLAN), video conferencing, cloud / data-centre tenant isola
 ### To create VLANs you need
 A **managed switch** (an unmanaged switch cannot do VLANs). Hubs and simple switches cannot.
 
-```mermaid
-flowchart TD
-  SW["Managed switch"] --> V10["VLAN 10: HR"]
-  SW --> V20["VLAN 20: Finance"]
-  SW --> V30["VLAN 30: IT"]
-  R["Router / Layer-3 switch"] -.->|"Inter-VLAN routing"| SW
-```
+![VLAN configuration diagram: a Router connects down to a Layer 2 Switch over a trunk link labelled IEEE 802.1Q, and the switch's ports Fa0/0, Fa0/1 and Fa0/2 connect to hosts, two of which are in VLAN 2 on 192.168.1.x and one in VLAN 3 on 192.168.2.x](images/vlan-configuration.webp)
+
+*Three things to take from this picture. First, **ports on one physical switch are assigned to different VLANs**, so VLAN membership is logical, not physical. Second, the link up to the router is a **trunk carrying IEEE 802.1Q tags**, which is how several VLANs share one cable. Third, notice the two VLAN 2 hosts share a subnet while VLAN 3 has its own — **each VLAN is a separate broadcast domain, so traffic between VLANs must go up to the router** (inter-VLAN routing, or "router on a stick"). (Diagram: GeeksforGeeks, "Virtual LAN (VLAN)".)*
 One switch, three separate logical networks. Only the router can pass traffic between them.
 
 ### Common exam traps & quick MCQ facts
@@ -8687,12 +8683,9 @@ One device (a router with firewall features) may do both, but the jobs differ.
 - **Threat examples by layer (defensive view):** Application - SQL injection, phishing; Presentation - SSL stripping; Session - session hijacking; Transport - SYN flood, port scan; Network - IP spoofing, ping flood; Data Link - MAC flooding, ARP spoofing; Physical - cable tapping, jamming.
 - **SSL/TLS:** encrypts a connection and is the base of HTTPS.
 
-```mermaid
-flowchart LR
-  I["Internet"] --> F["Firewall (rules)"]
-  F --> D["DMZ: web, mail servers"]
-  F --> L["Inner LAN"]
-```
+![DMZ architecture diagram: the Private Network on the left is separated by a firewall from a middle zone containing the mail server, web server and a router, which is separated by a second firewall from the Internet on the right](images/dmz-architecture.png)
+
+*Read it right to left. The **DMZ sits between two firewalls**, so the public can reach the web and mail servers without ever touching the private network. The rule to remember is that **a session can be opened from the outside into the DMZ, but the DMZ cannot open a session into the private LAN** — that one-way property is the whole point of a demilitarised zone. (Diagram: GeeksforGeeks, "What is Demilitarized Zone?".)*
 Every packet from the Internet meets the firewall rules first. Public servers sit in the DMZ and the private LAN is kept behind.
 
 ### Common exam traps & quick MCQ facts
@@ -9294,11 +9287,9 @@ The Internet only ever sees the two gateway addresses. (Example addresses are ou
 
 The three security goals (**CIA**): Confidentiality, Integrity, Authentication (availability is the fourth "A" in the CIA triad).
 
-```mermaid
-flowchart LR
-  U["Remote user"] -->|"Encrypted tunnel over the Internet"| G["VPN gateway"]
-  G --> L["Company LAN"]
-```
+![VPN concept diagram: two tunnel mouths on either side of an Internet cloud joined by a dark band labelled VPN Tunnel carrying Encrypted Data in both directions](images/vpn-tunnel.webp)
+
+*The picture shows the one idea that matters: **a VPN builds an encrypted tunnel across the public Internet**, so the traffic inside it is unreadable to anyone in between. In practice the left mouth is the **remote user's VPN client** and the right mouth is the **VPN gateway at the company LAN**; once the tunnel is up, the remote machine behaves as if it were sitting inside the office network. The gateway also replaces the user's public IP with its own. Common protocols: **IPsec, L2TP, PPTP, SSTP, SSH**. (Diagram: GeeksforGeeks, "Virtual Private Network (VPN)".)*
 The user's traffic is wrapped and encrypted, crosses the open Internet, and is unwrapped at the company gateway.
 
 ### Common exam traps & quick MCQ facts
