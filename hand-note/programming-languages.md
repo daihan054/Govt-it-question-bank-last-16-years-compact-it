@@ -22,6 +22,7 @@ Source: `all-previous-year-answer/written-answers/programming-languages.md` and 
 9. [Rust & Go (Modern Systems Languages)](#rust--go-modern-systems-languages-0-0)
 10. [SQL as a Query Language](#sql-as-a-query-language-0-0)
 11. [Package Managers & Dependency Management (pip, npm, NuGet)](#package-managers--dependency-management-pip-npm-nuget-0-0)
+12. [Scripting for Simulation, Modeling & Configuration of Cellular Systems (for BTCL AM syllabus)](#scripting-for-simulation-modeling--configuration-of-cellular-systems-for-btcl-am-syllabus-0-0)
 
 ---
 
@@ -2143,3 +2144,153 @@ No previous question exists in this exact topic. Likely patterns:
 - **"What is a dependency?"** A library your project needs.
 
 *Source (GfG): Python PIP, NodeJS NPM — https://www.geeksforgeeks.org/python/python-pip/, https://www.geeksforgeeks.org/node-js-npm-node-package-manager/*
+
+## Scripting for Simulation, Modeling & Configuration of Cellular Systems (for BTCL AM syllabus) (0, 0)
+
+**Why it may come in exams:** this is its own line in the BTCL AM (Technical) syllabus. The questions will be **tool-name recognition** — which language a simulator is scripted in, what a tool is for — rather than real coding. Memorise the table in Part B and you have the marks.
+
+### Why an operator writes scripts at all
+Three different jobs, and the syllabus title names all three:
+
+| Job | Meaning | Typical tools |
+|---|---|---|
+| **Simulation** | Build a model of a network **before** it exists, run virtual traffic through it, and measure what happens | ns-3, OMNeT++, MATLAB |
+| **Modeling** | Represent the radio channel, traffic pattern or user behaviour mathematically | Python, MATLAB |
+| **Configuration** | Apply settings to **thousands of real nodes** automatically instead of by hand | Bash, Python, Ansible |
+
+**Why not just build the real thing and test it?** Because a cellular network costs crores of taka and covers a whole country. You cannot "try" a new handover parameter on a live network serving millions of subscribers. So you **simulate first**, and only then configure the real network — and because there are thousands of base stations, that configuration must also be **scripted**, not typed by hand.
+
+---
+
+### Part A — Python, the general-purpose tool
+
+**Python** is the default language for modelling and analysing results, because it is easy to read and has ready-made mathematical libraries.
+
+| Library | Used for |
+|---|---|
+| **NumPy** | Fast arrays and matrix maths |
+| **SciPy** | Scientific functions, statistics, optimisation |
+| **Matplotlib** | Drawing graphs of the results |
+| **pandas** | Handling tables of measurement data (CSV logs from the network) |
+| **Jupyter Notebook** | Running code and showing graphs together, good for reports |
+
+A tiny example of the kind of modelling script that is written in practice — computing free-space path loss over a range of distances:
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+f_mhz = 1800                      # carrier frequency in MHz
+d_km = np.linspace(0.1, 10, 100)  # distance from 100 m to 10 km
+
+fspl = 32.44 + 20*np.log10(d_km) + 20*np.log10(f_mhz)
+
+plt.plot(d_km, fspl)
+plt.xlabel("Distance (km)")
+plt.ylabel("Path loss (dB)")
+plt.show()
+```
+
+Notice that this is exactly the formula from the **Radio Communication Basics** topic — scripting is simply doing that calculation a hundred times instead of once.
+
+---
+
+### Part B — the network simulators (the table to memorise)
+
+| Simulator | Scripted in | Level | Notes |
+|---|---|---|---|
+| **ns-2** | **OTcl / TCL** | Packet level | The old classic. Simulation scripts are written in **Tcl**, the models in C++ |
+| **ns-3** | **C++, with Python bindings** | Packet / system level | The modern replacement for ns-2. **Not backward compatible with ns-2** |
+| **LENA** | (ns-3 module) | System level | The **LTE/EPC** module of ns-3 |
+| **5G-LENA** | (ns-3 module) | System level | The **5G NR** module of ns-3, evolved from LENA, developed and maintained by **CTTC** |
+| **OMNeT++** | **NED language + C++** | Component level | A modular discrete-event framework; network topology is described in **NED** files |
+| **SimuLTE** | (OMNeT++ model) | System level | LTE/LTE-A for OMNeT++ |
+| **Simu5G** | (OMNeT++ model) | System level | 5G NR for **OMNeT++ and INET**, built from SimuLTE, licensed **LGPL** |
+| **MATLAB / Simulink** | **MATLAB .m scripts** | Link and system level | With the **LTE Toolbox** and **5G Toolbox** |
+| **Vienna 5G Simulator** | MATLAB | **Link level** | Multi-link, several waveforms, flexible numerology |
+| **5G-air-simulator** | C++ | System level | Open source, free for academic use |
+
+### ns-3 and 5G-LENA in a little more detail
+- **5G-LENA is a 5G NR module for ns-3 that evolved from LENA, the LTE/EPC Network Simulator**, and is currently developed and maintained by **CTTC (Centre Tecnològic de Telecomunicacions de Catalunya)**.
+- Its **PHY and MAC follow 3GPP NR Release-15**, and it covers **mmWave, MIMO, beamforming and 3GPP-compliant channel models**.
+- In one published survey it was **the only tool compared that supports a full protocol stack and end-to-end simulation**, with calibrated **rural-eMBB and dense-urban-eMBB** environments.
+- Calibration work from CTTC shows that **its performance resembles that of simulators used as references by 3GPP** — in other words, its results can be trusted.
+- **Known limitations** reported in the literature: it **lacks device-to-device (D2D) communication and dual connectivity**, and **mainly lacks handling of handovers**; one 2025 paper notes the implementation **operates in a non-standalone (NSA) configuration, relying on the LTE EPC for control and QoS handling**, which limits exploring standalone NR features.
+
+### Simu5G in a little more detail
+- It is a simulator for **5G New Radio and LTE/LTE-A networks for the OMNeT++ and INET frameworks**, built from **SimuLTE**, so it **allows simulation of 4G-5G coexistence and transition scenarios**.
+- It supports **both FDD and TDD**, and **heterogeneous gNBs (macro, micro, pico)** that can communicate over the **X2 interface** to support **handover and inter-cell interference coordination**.
+- It offers **device-to-device communication and dual connectivity between an eNB and a gNB** — exactly the features the 5G-LENA evaluation found missing.
+- It is used for **end-to-end scenarios involving communication and computation**, for example with **MEC (Multi-access Edge Computing)** applications.
+- Licensing: **Simu5G is LGPL**, and OMNeT++ itself is available under an **Academic Public License** and a commercial licence.
+
+### Which tool for which job?
+- **Open-source, 3GPP-calibrated NR system-level study with a full stack** -> **5G-LENA (ns-3)**
+- **OMNeT++ workflow, or you need MEC, dual connectivity, D2D, or 4G/5G transition** -> **Simu5G**
+- **Link-level or MATLAB-based work** -> **MATLAB 5G Toolbox** or the **Vienna** simulator
+
+---
+
+### Part C — simulation concepts you should be able to explain
+
+| Concept | Meaning |
+|---|---|
+| **Discrete-event simulation** | The simulator jumps from event to event (packet sent, packet received) rather than ticking through every microsecond. This is how ns-3 and OMNeT++ work |
+| **Monte Carlo simulation** | Run the same scenario **many times with random inputs** and average the results, because radio behaviour is random |
+| **Random seed** | The number that starts the random generator. **Fixing the seed makes a run exactly repeatable**; changing it gives an independent run. Essential for reproducible research |
+| **Confidence interval** | Because each run differs, results are reported as a mean plus a confidence range, not a single number |
+| **Link level vs system level** | **Link level** simulates one radio link in detail (bits, waveform). **System level** simulates a whole network of many cells and users |
+| **Calibration** | Checking that your simulator reproduces the results that 3GPP reference scenarios expect |
+| **Digital twin** | The newest idea: a continuously updated simulation that mirrors the **live** network, so changes can be tested on the twin before the real network |
+
+**Channel and traffic models** used inside these simulations are the ones from the Radio Communication Basics topic: **Rayleigh** (NLOS), **Rician** (LOS), **Okumura-Hata** and **COST-231** path loss, plus Poisson traffic arrivals.
+
+---
+
+### Part D — scripting for configuration and automation
+
+Simulation is only half the syllabus item. The other half is **configuring real equipment**.
+
+| Tool | What it is | Key point |
+|---|---|---|
+| **Bash / shell scripting** | The Linux command language | Used for batch jobs, log processing, backups. Combined with **cron** for scheduling |
+| **cron** | The Linux scheduler | Runs a script automatically at a set time, e.g. nightly configuration backup |
+| **Python + Netmiko** | A Python library that logs into network devices over **SSH** | The usual way to push a command to hundreds of routers |
+| **Paramiko** | The lower-level Python SSH library that Netmiko is built on | — |
+| **Expect** | An older scripting tool that automates interactive terminal sessions | Answers prompts automatically |
+| **Ansible** | A configuration management tool | **Agentless** (needs only SSH), uses **YAML playbooks**, and is **idempotent** — running it twice leaves the same result |
+| **SNMP** | Simple Network Management Protocol | For **monitoring**: polling device counters, receiving traps/alarms |
+| **NETCONF + YANG** | The modern standard pair | **NETCONF** is the protocol, **YANG** is the data model language. Replaces screen-scraping the CLI |
+| **REST APIs / JSON** | How modern 5G functions are configured | 5GC uses **HTTP/2 + JSON**, so configuration is naturally API-driven |
+
+### Why 5G makes this essential
+Because the **5G core is cloud-native**, it is not configured by typing into a box at all. It is deployed and configured **as code**:
+- Network functions run in **containers**, orchestrated by **Kubernetes**.
+- Deployment is automated by **CI/CD pipelines**.
+- The whole configuration lives in version control, so it can be reviewed and rolled back.
+- This is the practical face of **NFV MANO** (see the *Network Virtualization & Cloud Networking* topic in `computer-networks.md`) and of the **SMO / rApps** idea in O-RAN.
+
+**Memory hook: simulate with ns-3 or OMNeT++, model with Python or MATLAB, configure with Ansible or Netmiko, monitor with SNMP.**
+
+### Common exam traps & quick MCQ facts
+- **ns-2 is scripted in OTcl / TCL**; **ns-3 uses C++ with Python bindings**. ns-3 is **not** backward compatible with ns-2.
+- **LENA = the LTE/EPC module of ns-3**; **5G-LENA = the 5G NR module**, maintained by **CTTC**.
+- **5G-LENA follows 3GPP NR Release-15** and is **calibrated against 3GPP reference scenarios**.
+- **OMNeT++ models are written in the NED language plus C++.**
+- **SimuLTE = LTE for OMNeT++; Simu5G = 5G for OMNeT++/INET**, built from SimuLTE, **LGPL licensed**.
+- **Simu5G supports D2D, dual connectivity, X2 handover and MEC** — the things 5G-LENA lacks.
+- **MATLAB has an LTE Toolbox and a 5G Toolbox**; the **Vienna** simulator is MATLAB-based and **link level**.
+- **Link level = one radio link in detail; system level = a whole network of cells.**
+- **Monte Carlo** = many random repetitions; the **random seed** makes a run repeatable.
+- These simulators are **discrete-event** simulators.
+- **Ansible is agentless, uses YAML playbooks, and is idempotent.**
+- **Netmiko and Paramiko are Python SSH libraries** for device configuration.
+- **SNMP is for monitoring; NETCONF/YANG is for configuration.**
+- **cron** schedules scripts on Linux.
+- The **5G core is configured through HTTP/2 REST APIs**, with containers and **Kubernetes**.
+- A **digital twin** is a live-updating simulation of the real network.
+
+### How to answer the previous questions
+This topic has no direct previous question in the bank, although the existing **Python Language & Syntax** topic in this file covers the language itself. Likely MCQ forms: "ns-2 scripts are written in which language?" (TCL/OTcl), "Which module gives ns-3 its 5G NR capability?" (5G-LENA), "OMNeT++ uses which description language?" (NED), "Which automation tool is agentless?" (Ansible), "Which protocol is used for network monitoring?" (SNMP). For a written answer use: the three jobs (simulate, model, configure) -> why simulate before building -> Python and its libraries with a small example -> the simulator comparison table -> ns-3/5G-LENA and Simu5G in detail -> simulation concepts (discrete event, Monte Carlo, seed, link vs system level) -> the configuration and automation tool table -> why cloud-native 5G makes this essential.
+
+*Source: GeeksforGeeks has no article covering cellular network simulators or telecom configuration automation as a topic, so this section is built from the best available internet sources, all read for this note. "From Simulators to Digital Twins for Enabling Emerging Cellular Networks: A Tutorial and Survey" (the comparison of simulators, 5G-LENA being the only compared tool supporting a full protocol stack and end-to-end simulation with rural-eMBB and dense-urban-eMBB calibration, its lack of D2D, dual connectivity and handover handling, the list of fully calibrated tools, and the digital-twin concept) — https://arxiv.org/pdf/2411.08907 ; "Simu5G: A System-level Simulator for 5G Networks" and the Simu5G repository (5G NR and LTE/LTE-A for OMNeT++ and INET, built from SimuLTE, 4G-5G coexistence, FDD and TDD, heterogeneous gNBs with X2 handover and inter-cell interference coordination, D2D and dual connectivity, MEC end-to-end scenarios, and the LGPL/Academic Public License position) — https://www.scitepress.org/Papers/2020/98264/pdf/index.html , https://github.com/Unipisa/Simu5G , https://omnetpp.org/download-items/Simu5G.html ; "Calibration of the 5G-LENA System Level Simulator in 3GPP reference scenarios" (5G-LENA evolving from LENA, maintained by CTTC, NR Release-15 PHY/MAC, and performance resembling 3GPP reference simulators) — https://arxiv.org/pdf/2205.03278 ; "QoS-Aware Proportional Fairness Scheduling for Multi-Flow 5G UEs" (the note that the current implementation operates in a non-standalone configuration relying on the LTE EPC) — https://arxiv.org/pdf/2508.21783 ; "Versatile Mobile Communications Simulation: The Vienna 5G Link Level Simulator" (MATLAB-based, link level, multi-link, flexible numerology) — https://arxiv.org/pdf/1806.03929 . The Python library list, the Bash/cron/Ansible/Netmiko/Paramiko/Expect/SNMP/NETCONF-YANG automation table, and the Kubernetes/CI-CD note on cloud-native 5G are standard working knowledge; the Monte Carlo, random seed, discrete-event and link-versus-system-level definitions are standard simulation theory.*
