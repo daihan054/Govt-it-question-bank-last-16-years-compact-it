@@ -6952,12 +6952,9 @@ VoIP sends **voice as digital data packets over the Internet** instead of phone 
 - **TSCM:** commonly Technical Surveillance Counter-Measures — detecting illegal bugs/eavesdropping devices; in BTRC context it may refer to a traffic/spectrum monitoring system (verify).
 (This block is not from GfG; regulator facts — verify current licence details with BTRC.)
 
-```mermaid
-flowchart LR
-  H["Head Office LAN"] --> R1["Router"]
-  R1 -->|"WAN link (SONET / MPLS / leased line)"| R2["Router"]
-  R2 --> B["Branch Office LAN"]
-```
+![Wide Area Network diagram: a cloud labelled Wide Area Network containing interconnected provider switches, with a router at each of four sites outside it — Data Center, Branch Office, Remote Office and Regional Office — each joined to the cloud by a WAN link](images/wan-diagram.webp)
+
+*The shape to notice is that **each site has its own LAN and its own router, and the router is the only door out**. Between those routers sits the **WAN**, which the organisation does not own — it leases capacity across it. That is the defining difference from a LAN: a **LAN is privately owned and covers a building or campus; a WAN crosses cities or countries using a carrier's infrastructure**, which is why it costs more and is normally slower per rupee. The link technologies drawn inside that cloud are **leased lines, MPLS, SONET/SDH, metro Ethernet** or, increasingly, encrypted **VPN tunnels over the public Internet**. (Diagram: GeeksforGeeks, "Types of Area Networks - LAN, MAN and WAN".)*
 Two LANs in different cities are joined by routers over a WAN link.
 
 ### Common exam traps & quick MCQ facts
@@ -7080,13 +7077,9 @@ Sends only **1 bit per sample**: `1` if the signal went up compared to the stair
 
 **Codec (coder-decoder):** the device that digitises (A/D) and converts back (D/A).
 
-```mermaid
-flowchart LR
-  A["Analog signal"] --> S["Sampling"]
-  S --> Q["Quantization"]
-  Q --> E["Encoding"]
-  E --> D["Digital bits"]
-```
+![PCM quantization diagram: the amplitude range between Vmax and Vmin is divided into L horizontal zones each of height d, and the sampled values are mapped to the level at the middle of whichever zone they fall in](images/pcm-quantization.png)
+
+*PCM turns an analogue wave into bits in **three steps: sampling -> quantization -> encoding**, and this picture shows the middle one, which is where the error comes from. The amplitude range is split into **L zones each of height d = (Vmax - Vmin) / L**, and every sample is rounded to the **mid-point of its zone** — the gap between the true value and that mid-point is the **quantization error**, and it is the only step of the three that loses information. More levels means smaller zones and less error: **L = 2^n for n bits**, and each extra bit improves the signal-to-quantization-noise ratio by about **6 dB**. For telephone speech the chain is **8000 samples/s x 8 bits = 64 kbps**, the standard DS0 channel, and **non-uniform quantization (A-law in Europe and Bangladesh, mu-law in North America)** gives quiet sounds finer zones than loud ones. (Diagram: GeeksforGeeks, "Analog to Digital Conversion".)*
 The smooth wave is measured, rounded to levels, and written as binary numbers.
 
 ### Worked examples
@@ -8172,13 +8165,9 @@ Because codes are orthogonal (inner product 0), the other user's signal cancels 
 - **Soft capacity:** more users means poorer quality for everyone.
 - Needs wide bandwidth.
 
-```mermaid
-flowchart LR
-  D["Data bits"] --> X["Multiply by chip code"]
-  X --> W["Wide-band signal"]
-  W --> R["Receiver applies the same code"]
-  R --> O["Original data"]
-```
+![Direct Sequence Spread Spectrum block diagram: an Original Signal of bandwidth B enters a Spreading block that is driven from below by a Chip generator, and emerges as a Spreaded Signal of much wider bandwidth Bss](images/dsss-block.png)
+
+*Compare the two red bandwidth arrows and the whole idea is visible: a **narrow signal of bandwidth B goes in and a much wider signal Bss comes out**. The spreading is done by multiplying each data bit by a fast **pseudo-random chip code** from the chip generator, so one bit becomes **n chips** and the **chip rate is n times the bit rate** (Wi-Fi 802.11b used n = 11). Spreading the same power over a wide band pushes the signal down near the noise floor, which makes it **hard to intercept and hard to jam**. The receiver multiplies by the **same code** to despread it; anyone without the code sees only noise. Because different users can be given **different orthogonal codes on the same frequency at the same time**, DSSS is the basis of **CDMA**. The alternative scheme, **FHSS**, instead hops the carrier rapidly between frequencies following a pseudo-random pattern. (Diagram: GeeksforGeeks, "What is Spread Spectrum?".)*
 The code spreads the signal wide. Only a receiver with the same code can squeeze it back into the original data.
 
 ### Common exam traps & quick MCQ facts
