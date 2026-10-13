@@ -6916,18 +6916,9 @@ VoIP sends **voice as digital data packets over the Internet** instead of phone 
 - **H.323 parts:** *Terminal* (end device), *Gateway* (connects Internet and telephone network, translates H.323 ↔ PSTN), *Gatekeeper* (controls terminals in a zone), *MCU* (multi-party conferencing). Protocols: G.711/G.723.1 (compression), H.245 (negotiate compression), Q.931 (call set-up and release), H.225 (talk to the gatekeeper).
 - Voice quality depends on **delay** (< 150 ms one-way is good), **jitter** (delay variation) and **packet loss** (< 1 %). **IP telephony** means the same idea (telephone service over IP networks, inside a company or across the Internet).
 
-```mermaid
-sequenceDiagram
-  participant A as IP phone A
-  participant P as SIP proxy
-  participant B as IP phone B
-  A->>P: INVITE
-  P->>B: INVITE
-  B->>A: 180 Ringing then 200 OK
-  A->>B: ACK
-  A->>B: RTP voice packets (both ways)
-  A->>B: BYE
-```
+![SIP call flow in three labelled phases: Establishing, where the caller sends INVITE with address and options, receives OK with address, and replies ACK; Communication, a wide band labelled Exchange audio; and Terminating, where BYE is sent](images/sip-call-flow.webp)
+
+*Three phases, and the message names are what get asked. **Establishing: INVITE -> 200 OK -> ACK** — the same three-step pattern as a TCP handshake, with the media capabilities (codec, IP, port) carried inside the INVITE and the OK as **SDP**. **Communication:** notice the audio band is drawn as a single block separate from the signalling — the voice travels as **RTP**, directly between the endpoints, **not through the SIP proxy**. **Terminating: BYE**, acknowledged with 200 OK. Other methods worth knowing: **REGISTER** (tell the registrar where you are), **CANCEL** (abandon a call still ringing) and the provisional replies **100 Trying / 180 Ringing**. SIP uses **port 5060**, or **5061** with TLS. (The right-hand party is mislabelled "Text" in the original diagram; it is the callee.) (Diagram: GeeksforGeeks, "Session Initiation Protocol (SIP)".)*
 
 ### IPTV
 **IPTV (Internet Protocol Television)** delivers TV channels and video-on-demand as **IP packets** over a **managed operator network** to a **set-top box** or smart TV, instead of cable/satellite broadcast.
@@ -9395,15 +9386,9 @@ Incoming packets are stored in a **fixed-size buffer (bucket)** and released at 
 - **QoS vs QoE:** QoS is measured in the network (delay, loss); QoE (Quality of Experience) is how happy the user is.
 (Queuing, policing, RED, IntServ/DiffServ notes are standard knowledge, not from the fetched GfG pages.)
 
-```mermaid
-flowchart LR
-  P["Incoming packets"] --> C["Classifier: mark DSCP"]
-  C --> Q1["Voice queue (high priority)"]
-  C --> Q2["Data queue (normal)"]
-  Q1 --> S["Scheduler"]
-  Q2 --> S
-  S --> O["Outgoing link"]
-```
+![Diagram of the techniques used to implement Quality of Service in a network, covering classification and marking of traffic, queuing and scheduling, and bandwidth shaping and policing](images/qos-implementing.webp)
+
+*QoS exists because a link treats every packet equally by default, yet **a voice packet 200 ms late is useless while a file-download packet 200 ms late is harmless**. The implementation is a pipeline. First **classify and mark** — identify the traffic and stamp it, in IP with a **DSCP** value in the ToS byte (for example **EF, Expedited Forwarding, for voice**). Then **queue and schedule** — put each class in its own queue and serve the high-priority queue first (priority queuing, weighted fair queuing). Finally **shape or police** — shaping buffers traffic that exceeds its rate and releases it smoothly, while **policing simply drops or demotes the excess**. The four parameters being protected are **bandwidth, delay, jitter and packet loss**. (Diagram: GeeksforGeeks, "Quality of Service and Multimedia".)*
 Voice packets go into a fast queue and are served first. Normal data waits its turn.
 
 ### Common exam traps & quick MCQ facts
