@@ -3454,16 +3454,9 @@ Uses (GfG):
 
 So the MCQ *"A device that allows one of several analog or digital input signals to be selected and transmits the selected input into a single medium"* → **Multiplexer (MUX)**. And *"What technique allows simultaneous transmission of multiple signals across a single data link?"* → **Multiplexing**.
 
-```mermaid
-flowchart LR
-  A["Input 1"] --> M["MUX"]
-  B["Input 2"] --> M
-  C["Input 3"] --> M
-  M -->|"One shared link"| D["DEMUX"]
-  D --> X["Output 1"]
-  D --> Y["Output 2"]
-  D --> Z["Output 3"]
-```
+![Multiplexing concept diagram: n input lines enter a MUX block on the left, a single link labelled '1 link, n channels' carries them across, and a DEMUX block on the right splits them back into n output lines](images/multiplexing-mux-demux.png)
+
+*The idea behind every multiplexing scheme in one picture: **n separate inputs share one physical link, then are separated again at the far end**. FDM gives each input its own frequency band, TDM gives each its own time slot, and WDM gives each its own wavelength of light on a fibre — but the MUX/DEMUX shape above stays the same in all three. (Diagram: GeeksforGeeks, "Types of Multiplexing in Data Communications".)*
 Three inputs share one link and are separated again at the far end.
 
 ### Main types at a glance
@@ -5605,12 +5598,9 @@ The receiver attaches its ACK to a **data frame it is sending back** (in a full-
 **Other methods:** load shedding (drop packets on purpose), traffic shaping, **RED** (random early detection). **TCP** does congestion control with **slow start** (cwnd doubles each RTT), **congestion avoidance** (cwnd +1 per RTT after ssthresh), **fast retransmit** (3 duplicate ACKs) and fast recovery.
 - Congestion control is mainly a **Network/Transport layer** job (TCP at Transport; router queue management at Network).
 
-```mermaid
-flowchart LR
-  A["Bursty input"] --> B["Bucket (queue)"]
-  B --> C["Fixed-rate output"]
-  B --> D["Overflow dropped"]
-```
+![Leaky bucket diagram: a tap pours an irregular bursty flow into a bucket labelled Leaky Bucket, which drips out at a steady fixed flow; beside it two charts contrast bursty data alternating between 12 Mbps and 2 Mbps with fixed data at a constant 3 Mbps](images/leaky-bucket.webp)
+
+*The whole algorithm in one picture: **traffic arrives in bursts, the bucket absorbs them, and output leaves at a constant rate**. The two charts on the right make the point — 12 Mbps and 2 Mbps spikes going in become a steady 3 Mbps coming out. If the bucket overflows, the excess packets are simply dropped. Contrast this with the **token bucket**, which does allow a controlled burst. (Diagram: GeeksforGeeks, "Leaky Bucket Algorithm".)*
 
 ### Flow control vs congestion control
 
@@ -6813,12 +6803,9 @@ NAT table entry created at step 2: `192.168.1.10:51000 ↔ 203.0.113.5:62001 ↔
  +------------------+
 ```
 
-```mermaid
-flowchart LR
-  P1["PC 192.168.1.10"] --> R["NAT router"]
-  P2["PC 192.168.1.11"] --> R
-  R -->|"Public IP 203.0.113.5"| I["Internet"]
-```
+![Diagram of how NAT works: private hosts with 192.168.x.x addresses on the inside send traffic to a NAT router, which rewrites the private source address into a single public address before forwarding the traffic to the Internet, and reverses the translation on the way back](images/nat-working.webp)
+
+*Follow a packet left to right. Going out, the **NAT router rewrites the private source address into the public one**; coming back, it looks up its translation table and rewrites the destination back to the correct private host. This is why many devices can share one public IPv4 address, and it is the main reason IPv4 has survived its address exhaustion. (Diagram: GeeksforGeeks, "Network Address Translation (NAT)".)*
 Two PCs with private IPs go out through one router and share the router's single public IP. Port numbers keep their traffic separate.
 
 ### Types of NAT
@@ -8816,13 +8803,9 @@ Data centres (automatic provisioning), cloud networking (multi-tenant virtual ne
 
 **SDN vs NFV (not from GfG):** SDN separates control from forwarding. **NFV (Network Functions Virtualization)** runs functions such as firewall and router as software on standard servers. They complement each other.
 
-```mermaid
-flowchart TD
-  APP["Applications"] -->|"Northbound API (REST)"| C["SDN Controller"]
-  C -->|"Southbound API (OpenFlow)"| S1["Switch 1"]
-  C --> S2["Switch 2"]
-  C --> S3["Switch 3"]
-```
+![SDN architecture diagram with three stacked layers: Application Layer at the top, Control Layer in the middle and Infrastructure Layer at the bottom, with Northbound APIs joining the application and control layers and Southbound APIs joining the control and infrastructure layers](images/sdn-architecture.webp)
+
+*The two API names are the part examiners ask about. **Northbound APIs face upwards** from the controller to the applications ("what do you want the network to do?"), and **Southbound APIs face downwards** to the actual switches and routers ("here is how to forward it") — OpenFlow is the classic southbound protocol. The Infrastructure Layer is simply the data plane that has had its brain removed. (Diagram: GeeksforGeeks, "Software Defined Networking".)*
 The controller decides. The switches only carry out its rules.
 
 ### Common exam traps & quick MCQ facts
