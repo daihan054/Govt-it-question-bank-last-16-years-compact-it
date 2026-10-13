@@ -7784,11 +7784,9 @@ Most mobile phones talk to **cell towers** (base stations), not to satellites; t
 ### Fibre vs satellite for submarine links
 Undersea fibre has far more bandwidth, much less delay and lower cost per bit, so most international traffic uses submarine fibre. Satellites remain useful for remote areas, ships, aircraft and broadcast.
 
-```mermaid
-flowchart LR
-  G1["Ground station A"] -->|"Uplink"| SAT["Satellite transponder"]
-  SAT -->|"Downlink"| G2["Ground station B"]
-```
+![Satellite communication diagram with the Space Segment Subsystem at the top and the Earth Segment Subsystem at the bottom, joined by two Communication Links, one arrow pointing up and one pointing down](images/satellite-subsystem.png)
+
+*Those two arrows are the whole of satellite communication, and they have names: the **uplink** goes earth station to satellite, the **downlink** goes satellite back to earth. **The two must use different frequencies**, otherwise the satellite's own powerful transmitter would drown the faint signal it is trying to receive — so the satellite performs **frequency conversion**. The device on board that receives, amplifies, converts and retransmits is the **transponder**; a plain one is called **bent pipe**, while a **regenerative** transponder also decodes and re-encodes the signal. The **earth segment** is the ground stations with their antennas and transceivers. For a geostationary satellite at about **36,000 km**, the round trip imposes roughly **250 ms of propagation delay**, which is why satellite links are poor for interactive traffic. (Diagram: GeeksforGeeks, "What is Satellite Subsystem?".)*
 The ground station sends up on one frequency. The satellite changes the frequency and sends it back down to another station.
 
 ### Common exam traps & quick MCQ facts
@@ -7883,19 +7881,9 @@ A protocol that lets a program **run a function on another computer as if it wer
 *The defining feature is that **clients never talk to each other directly — every exchange goes through the server**, which holds the shared resource and decides what each client may have. Compare this with **peer-to-peer**, where every node is both client and server, and there is no central point. The weakness of the client-server model is the mirror image of its strength: the server is a **single point of failure** and a bottleneck under load. (Diagram: GeeksforGeeks, "Client-Server Model".)*
 Many clients send requests to one server. The server answers each one and may use a database behind the scenes.
 
-```mermaid
-sequenceDiagram
-  participant CA as "Client program"
-  participant CS as "Client stub"
-  participant SS as "Server stub"
-  participant SP as "Server procedure"
-  CA->>CS: call add 2 and 3
-  CS->>SS: marshalled request over network
-  SS->>SP: unmarshal and run add
-  SP-->>SS: result 5
-  SS-->>CS: marshalled reply
-  CS-->>CA: return 5
-```
+![Remote Procedure Call working diagram: the client program calls a local client stub, which marshals the parameters and sends them over the network to the server stub, which unmarshals them and calls the actual server procedure; the result travels back the same way](images/rpc-working.png)
+
+*The point of RPC is that **the client program calls a remote procedure as if it were a local function** — the network is hidden. The hiding is done by the **stubs**. The **client stub** takes the call, packs the parameters into a message (**marshalling**) and sends it; the **server stub** unpacks them (**unmarshalling**), calls the real procedure, and sends the result back the same way. Marshalling matters because the two machines may store numbers differently, so a common representation is needed. RPC is **synchronous** — the caller blocks until the reply arrives — and it is the ancestor of today's **REST and gRPC** APIs. (Diagram: GeeksforGeeks, "Remote Procedure Call (RPC)".)*
 
 ### Common exam traps & quick MCQ facts
 - Client **initiates** requests; server **waits** and answers.
