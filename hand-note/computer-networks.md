@@ -2242,11 +2242,9 @@ Examples: IP, TCP, UDP, HTTP, FTP, SMTP, DNS, DHCP.
 6. **Switches and routers** forward packets along the best path.
 7. **Firewalls** watch the traffic and allow or deny it by security rules.
 
-```mermaid
-flowchart LR
-  A["Computer A (node)"] -->|"Link + protocol rules"| B["Switch / Router"]
-  B -->|"Link + protocol rules"| C["Computer B (node)"]
-```
+![Chart titled Basic of Computer Networks with four building blocks around it: Node, Transmission Media, Networking Devices and Service Provider Networks](images/network-basics.webp)
+
+*Every network, from two laptops in a room to the whole Internet, is built from these four things. A **node** is any device that sends or receives (computer, phone, server). **Transmission media** is what carries the signal (copper, fibre, air). **Networking devices** are the boxes in between (switch, router, hub). **Service provider networks** are the carriers you lease capacity from when the distance is too great to cover yourself. So "Computer A talks to Computer B through a switch" is simply **node -> device -> media -> device -> node**. (Diagram: GeeksforGeeks, "Basics of Computer Networking".)*
 Two nodes talk through links and network devices, and both follow the same protocol so they understand each other.
 
 ### Network architectures
@@ -3792,13 +3790,9 @@ Single-band routers use one band; dual-band use 2.4 + 5 GHz; tri-band add 6 GHz.
 - A **hotspot** is a public place (café, airport) where an AP gives **wireless Internet access**.
 - The MAC layer offers services such as association, authentication, distribution, integration and privacy.
 
-```mermaid
-flowchart LR
-  L["Laptop"] -.->|"Radio"| AP["Access Point (BSS)"]
-  P["Phone"] -.->|"Radio"| AP
-  AP --> DS["Distribution system / wired LAN"]
-  DS --> I["Internet"]
-```
+![IEEE 802.11 infrastructure network diagram: a Wired Network at the top forms the Distributed System; below it two Access Points each connect wirelessly to two Devices, and the whole collection of both APs and their devices is bracketed as the ESS](images/wifi-infrastructure-bss.png)
+
+*Three terms live in this one picture, and exams ask you to tell them apart. One **AP plus the devices associated with it is a BSS (Basic Service Set)** — that is "infrastructure mode". **Two or more BSSs joined by the distribution system form an ESS (Extended Service Set)**, which is why a laptop can walk across an office and roam from one AP to the next without dropping. The **distribution system** is simply the wired backbone, normally plain Ethernet. If there is **no AP at all** and devices talk directly, that is an **ad-hoc network or IBSS (Independent BSS)**. (Diagram: GeeksforGeeks, "IEEE 802.11 Architecture".)*
 Wireless devices reach the Access Point by radio. The AP joins them to the wired network and the Internet.
 
 **Infrastructure vs Ad hoc mode**
