@@ -29,6 +29,7 @@ Source: `all-previous-year-answer/written-answers/electrical-and-electronics.md`
 8. [Electrical Measuring Instruments (Ammeter, Voltmeter, Wattmeter)](#electrical-measuring-instruments-ammeter-voltmeter-wattmeter-0-0)
 9. [Renewable Energy & Solar PV Systems](#renewable-energy--solar-pv-systems-0-0)
 10. [UPS, Inverters & Backup Power Systems](#ups-inverters--backup-power-systems-0-0)
+11. [Power System for Telecom (-48V DC Plant, Rectifier & Battery Backup) (for BTCL AM syllabus)](#power-system-for-telecom--48v-dc-plant-rectifier--battery-backup-for-btcl-am-syllabus-0-0)
 
 ---
 
@@ -2712,3 +2713,144 @@ flowchart LR
 - No past questions are recorded for this topic. Be ready for: **"What is UPS? Types and working"** (definition + block diagram + three types), **"UPS vs inverter"**, **"Types of inverter by waveform"** (table), **"Compute backup time / UPS size"** (examples 1-2), and **"Where is online UPS used?"** (servers, hospitals).
 
 *Source (GfG): Types of Inverters — https://www.geeksforgeeks.org/electrical-engineering/types-of-inverters/ ; UPS topologies (offline/line-interactive/online), backup-time formula and sizing examples not from GfG (GfG search for UPS returned only patents)*
+
+## Power System for Telecom (-48V DC Plant, Rectifier & Battery Backup) (for BTCL AM syllabus) (0, 0)
+
+**Why it may come in exams:** "Power System for Telecom" is its own line in the BTCL AM (Technical) syllabus, and BTCL runs thousands of exchange and tower sites. The single most likely question is **why telecom equipment uses −48 V DC**.
+
+### The one-sentence summary
+A telecom site takes ordinary AC mains, converts it to **−48 volts DC** with rectifiers, runs the equipment from that DC bus, and keeps a **battery bank floating across the same bus** so that if the mains fails the batteries carry the load **instantly, with no break at all**. In other words, **the whole power plant behaves like one very large UPS**.
+
+### Why DC, and why −48 V in particular?
+This is the question that gets asked, so learn all five reasons:
+
+1. **Telecom equipment natively runs on DC.** Supplying DC directly **avoids an inversion stage**, which improves efficiency.
+2. **Zero switching delay.** Because the battery is already connected to the bus, there is **no transfer time** when the mains fails — unlike an AC UPS, which must switch over. There are also **no frequency or phase synchronisation problems**.
+3. **Less corrosion.** The **positive pole is earthed**, so the equipment and the lines sit at a **negative potential**. In electrolysis it is the **positive electrode that corrodes**, so keeping the lines negative **minimises corrosion** of cables and connectors buried in the ground. This is the classic textbook reason.
+4. **Safety.** 48 V is below the usual 50 V extra-low-voltage safety threshold, so it is much safer for technicians than mains voltage.
+5. **Practical wiring.** Earthing the positive pole allows **single-pole switching**, and it helps **avoid crosstalk and other disturbances** on the lines.
+
+**Why 48 and not some other number?** It is the highest convenient voltage that is still "safe to touch", and it is built from **24 lead-acid cells of 2 V each**. Higher voltage also means lower current for the same power, so thinner copper.
+
+### The power chain, block by block
+A telecom base-station or exchange power plant has five or six stages:
+
+| # | Block | What it does |
+|---|---|---|
+| 1 | **AC source + ATS** | Mains grid, with a **diesel generator (DG)** as backup. An **ATS (Automatic Transfer Switch)** moves the load between them automatically |
+| 2 | **AC input distribution** | Accepts **220 V / 380 V AC**, with circuit breakers, **surge and lightning protection**, filtering, and dual-input switching at some sites |
+| 3 | **Rectifier system** | **High-frequency SMPS rectifier modules** convert AC to **−48 V DC**. **Hot-swappable**, operate **in parallel with load sharing**, with **voltage regulation and current limiting**. Efficiency **up to 95%+** |
+| 4 | **−48 V DC bus** | Feeds the load, and keeps the **battery on float charge** during normal operation |
+| 5 | **Battery bank** | Stores energy, supplies the load during an outage, and **stabilises the DC voltage** |
+| 6 | **DC distribution** | Splits the output into branches, each protected by its own **breaker or fuse**, plus the **LVD** contactors |
+| 7 | **Monitoring and control** | Tracks AC input, DC output, and battery voltage, current and temperature; controls the charging mode; raises **alarms**; coordinates rectifiers and load balancing |
+
+**What the site actually powers:** the **BBU**, the **RRU**, transmission equipment, monitoring systems, and cooling and auxiliary devices. (Note that air-conditioning is usually an **AC** load, not a DC one, so it is normally *not* protected by the DC battery — a practical detail worth knowing.)
+
+```mermaid
+flowchart LR
+  G["AC mains grid"] --> ATS["ATS - automatic transfer switch"]
+  DG["Diesel generator"] --> ATS
+  SOL["Solar array (off-grid sites)"] -.-> CTRL["Charge controller"]
+  ATS --> ACD["AC input distribution: breakers, SPD, lightning protection"]
+  ACD --> R["SMPS rectifier modules (N+1, hot-swap, load sharing)"]
+  R --> BUS["minus 48 V DC bus"]
+  CTRL -.-> BUS
+  BUS --> BAT["Battery bank: 24 VRLA cells of 2 V"]
+  BUS --> BLVD["BLVD / LLVD low voltage disconnect"]
+  BLVD --> DCD["DC distribution: branch breakers and fuses"]
+  DCD --> L1["BBU and RRU"]
+  DCD --> L2["Transmission equipment"]
+  DCD --> L3["Monitoring and auxiliary"]
+  MON["Monitoring and control unit"] -.-> R
+  MON -.-> BAT
+  MON -.-> BLVD
+```
+*No freely licensed block diagram of a −48 V plant could be found online (the good ones are inside vendor manuals from Vertiv, Eltek and Huawei), so this one is drawn from the written sources cited at the end. Note the key feature: the **battery hangs directly on the DC bus**, it is not switched in — that is what gives zero changeover time.*
+
+### The three operating modes
+| Mode | What happens |
+|---|---|
+| **Normal** | The **rectifiers power the load** and the batteries sit on **float charge**. In a typical site the rectifiers supply power about **95% of the time** |
+| **Outage** | The rectifiers stop; the **batteries take over instantly**, and the monitoring system estimates the remaining capacity |
+| **Recovery** | The rectifiers restart, the load returns to them, and the batteries recharge — **fast/equalization charging first if deeply discharged, then back to float** |
+
+### The battery bank
+- Type: **VRLA (Valve Regulated Lead Acid)** is the telecom standard; lithium-ion is increasingly used at new sites.
+- Construction: cells of **2 V each**, connected in series. **24 cells × 2 V = 48 V** (sources also quote strings of 24 to 26 cells).
+- Typical backup time: **3 to 8 hours**, depending on configuration.
+
+#### Charging modes
+| Mode | Purpose | Typical voltage |
+|---|---|---|
+| **Float** | Holds the battery full and offsets self-discharge during normal operation | About **2.15 V/cell**, giving a regulated **51.5 V ± 0.5 V** in one common (Indian-style) specification; a US-style plant quotes about **53.5 V** |
+| **Equalization / boost** | **Fast charge after a discharge**, and balances differences between cells | Up to about **56 V** in the US-style plant |
+| **Temperature compensation** | Adjusts the charging voltage as temperature changes (hot batteries need less voltage) | Varies |
+
+**Be honest in an exam that the exact numbers differ by standard.** Different national specifications and different battery makers quote different float voltages — roughly **2.15 to 2.25 V per cell**. The right answer in practice always comes from the **battery manufacturer's datasheet and the operator's site standard**.
+
+#### LVD — low voltage disconnect (an easy mark)
+If a long outage is allowed to drain the battery completely, the battery is permanently damaged. So a contactor called an **LVD** opens at a preset voltage:
+
+| Term | Meaning |
+|---|---|
+| **LVD** | **Low Voltage Disconnect** — a contactor that **opens when the bus voltage falls to a preset threshold**, shedding load to protect the battery |
+| **BLVD** | **Battery-side LVD** — sits between the **battery and the bus** |
+| **LLVD** | **Load-side LVD** — sits in the **load path**, and is set to trip **first**, so that **non-critical loads are shed before critical ones** |
+| **UVD** | Under-Voltage Disconnect — another name for the same protection |
+
+A typical low-voltage cutoff for the load is around **42 V**. Importantly, the **LVD does not reconnect the load until the rectifier voltage has climbed back to a preset restore point** — otherwise the system would oscillate on and off.
+
+**Memory hook: LLVD sheds the Less important Load first; BLVD finally disconnects the Battery itself.**
+
+#### Sizing the battery — the calculation to practise
+```
+Required capacity (Ah) = Load current (A) × Backup time (hours) ÷ derating factors
+```
+
+**Worked example 1.** A site draws **50 A** and needs **4 hours** of backup.
+`50 × 4 = 200 Ah` — and because you must not discharge a lead-acid battery fully, and capacity falls with age and temperature, a real design would choose perhaps **250–300 Ah**.
+
+**Worked example 2 — sizing the rectifier.** A vendor example: a BTS site with a **400 Ah battery set**, a **50 A site load** and **40 A for battery charging** needs:
+`50 + 40 = 90 A`, so a **100 A rectifier capacity** is specified.
+**The rule to remember: rectifier capacity must cover the load *plus* the battery recharge current**, not just the load.
+
+### Redundancy, protection and reliability
+- **N+1 redundancy:** one more rectifier module than strictly needed, so that **even if one module fails the others continue supplying power without interruption**. Modules are **hot-swappable**, so a faulty one is replaced without switching the site off.
+- **Protections built into the plant:** input over/under-voltage, output overload and short-circuit, **battery over-discharge** protection, surge and lightning protection, and module redundancy.
+- **Earthing and lightning:** telecom sites use a low-resistance earth (commonly specified at **≤ 5 Ω**, and **≤ 1 Ω** for sensitive sites), with a **lightning arrester** on the tower and **SPDs (Surge Protection Devices)** on incoming AC and signal lines. The **positive pole of the DC plant is bonded to earth**.
+- **Monitoring parameters:** battery voltage, float voltage, battery current, temperature, battery health and alarm conditions — alongside battery testing and preventive maintenance.
+- **Reliability terms:** **MTBF** (Mean Time Between Failures), **MTTR** (Mean Time To Repair), and **availability = MTBF / (MTBF + MTTR)**, usually quoted as "five nines" (99.999%).
+- **Power quality terms:** **power factor** and **THD (Total Harmonic Distortion)** — modern rectifiers include power factor correction to avoid polluting the AC supply.
+
+### Off-grid and green sites
+Many rural Bangladeshi tower sites have poor or no grid supply, so they use:
+- **Solar PV arrays** with a charge controller feeding the same −48 V bus (a **solar hybrid** site),
+- a **DG set** that runs only when needed,
+- deep-cycle batteries sized for longer autonomy,
+- and sometimes **site sharing** between operators to cut total power consumption.
+
+### Related topics already in this file
+The component-level theory behind this section is covered elsewhere in this hand-note: **Diodes & Rectifiers (PN Junction, Zener, LED)** for how rectification works, **Battery Types & Charging**, **UPS, Inverters & Backup Power Systems**, **Electrical Safety, Earthing & Shock Protection**, and **Renewable Energy & Solar PV Systems**. Read this section as the *telecom application* of those.
+
+### Common exam traps & quick MCQ facts
+- Telecom equipment runs on **−48 V DC** with the **positive pole earthed**.
+- The main reason given for the negative polarity is **reduced corrosion** (in electrolysis the positive electrode corrodes).
+- Other reasons: **no inversion stage (efficiency)**, **zero switching delay**, **no frequency/phase sync problem**, **safety below 50 V**, **single-pole switching**, **less crosstalk**.
+- **48 V = 24 lead-acid cells × 2 V.**
+- The chain is **AC mains or DG -> ATS -> AC distribution -> SMPS rectifier -> −48 V bus -> DC distribution -> load**, with the **battery floating on the bus**.
+- The plant **behaves like a large UPS**; the battery is **always connected**, so there is **no changeover time**.
+- Rectifiers are **hot-swappable, parallel, load-sharing**, with **N+1 redundancy** and efficiency **above 95%**.
+- **Float charging** keeps the battery topped up; **equalization/boost** charges fast after a discharge; **temperature compensation** adjusts for heat.
+- Float is roughly **2.15–2.25 V per cell**; typical plant float figures quoted are **51.5 V** or **53.5 V**, equalize up to **56 V**, load cutoff around **42 V**.
+- **LVD protects the battery from deep discharge**; **LLVD sheds non-critical load first**, **BLVD disconnects the battery**; it **will not reconnect until a preset restore voltage**.
+- **Battery Ah = load current × backup hours** (then derate).
+- **Rectifier capacity = site load + battery recharge current.**
+- Typical backup is **3 to 8 hours**.
+- Earth resistance target is commonly **≤ 5 Ω**; lightning arrester and **SPD** protect the site.
+- **Availability = MTBF / (MTBF + MTTR).**
+
+### How to answer the previous questions
+This topic has no direct previous question in the bank, but the existing **Power Systems & Generation**, **Diodes & Rectifiers**, **Battery Types & Charging** and **UPS, Inverters & Backup Power Systems** topics in this file carry the underlying theory. Likely MCQ forms: "Telecom equipment uses which voltage?" (−48 V DC), "Why is the positive terminal earthed?" (corrosion), "How many 2 V cells make a 48 V string?" (24), "What does LVD protect?" (the battery from deep discharge), "A 50 A load needs 4 hours backup — what battery capacity?" (200 Ah). For a written answer use: why DC and why −48 V (five reasons) -> the block chain with the diagram -> three operating modes -> battery and charging modes -> LVD/BLVD/LLVD -> sizing calculations -> redundancy, earthing and protection -> off-grid solar hybrid.
+
+*Source: GeeksforGeeks has no article on telecom DC power plants, so this section is built from the best available internet sources, all read for this note. EverExceed, "Understanding Telecom Base Station Power Systems: Structure and Working Logic of 48V DC UPS" (why DC avoids an inversion stage, zero switching delay and no frequency/phase sync issue, the five-stage chain of AC input distribution, high-frequency rectifiers, battery storage, DC output distribution and monitoring, 220/380 V AC input, hot-swap and parallel load-sharing rectifiers with 95%+ efficiency, the three operating modes, float/equalization/temperature-compensated charging, the protection list, 3–8 hour backup, and the ~95% of the time figure) — https://www.everexceed.com/blog/understanding-telecom-base-station-power-systems-structure-and-working-logic-of-48v-dc-ups_b815 ; Vertiv/BATTCON, "To LVD or not to LVD… that is the question" (the LVD as a contactor opening at a preset threshold to shed load and preserve the battery, the battery-side versus load-side LVD distinction, and no reconnection until the rectifier reaches its restore point) — https://www.vertiv.com/48dd3b/globalassets/documents/battcon-static-assets/2000/to-lvd-or-not-to-lvd...that-is-the-question.pdf ; Analog Devices, "Building a Better −48 VDC Power Supply for 5G and Next Generation Telecom" (the grid/diesel/ATS/rectifier/battery chain, redundant rectifiers trickle-charging the batteries while supporting the critical load, the plant working as a large UPS, and −48 V remaining the standard because it is perceived to cause less metal corrosion) — https://www.analog.com/media/en/analog-dialogue/volume-57/number-3/building-a-better--48-vdc-power-supply-for-5g-and-next-generation-telecom.pdf ; Yarchive central-office battery notes (float about 53.5 V, equalize up to 56 V, load cutoff about 42 V, and the 24 V bus variant with DC-DC converters) — https://www.yarchive.net/phone/co_battery.html ; an Indian-style telecom SMPS specification (float regulated at 51.5 ± 0.5 V, the corrosion and single-pole-switching and crosstalk reasons for earthing the positive pole, and the battery under-voltage disconnect switch in the distribution shelf) — https://www.scribd.com/document/251528097/SMPS ; a telecom power-plant paper with the rectifier/battery/UVD/breaker block layout — https://arvc.umh.es/documentos/articulos/01295948.pdf ; and a telecomhall practitioner thread for the rectifier sizing example of a 400 Ah battery set with 50 A load plus 40 A charging needing 100 A — https://www.telecomhall.net/t/how-rectifier-module-works/15376 . The earthing resistance targets, MTBF/MTTR availability formula, power factor and THD notes, and the Bangladesh off-grid solar hybrid context are standard knowledge.*
