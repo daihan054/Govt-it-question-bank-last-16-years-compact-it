@@ -67,6 +67,11 @@ Source: `all-previous-year-answer/written-answers/computer-networks.md` and `all
 14. [Evolution from Circuit Switching to Packet Core (EPC & 5GC) (for BTCL AM syllabus)](#evolution-from-circuit-switching-to-packet-core-epc--5gc-for-btcl-am-syllabus-0-0)
 15. [Call Flow, Session Management & Mobility Control (for BTCL AM syllabus)](#call-flow-session-management--mobility-control-for-btcl-am-syllabus-0-0)
 16. [IMS Architecture for Voice & Multimedia Switching (for BTCL AM syllabus)](#ims-architecture-for-voice--multimedia-switching-for-btcl-am-syllabus-0-0)
+17. [Mobile Core & Backhaul Architectures (Fronthaul, Midhaul, Backhaul) (for BTCL AM syllabus)](#mobile-core--backhaul-architectures-fronthaul-midhaul-backhaul-for-btcl-am-syllabus-0-0)
+18. [Cloud RAN (C-RAN) & Open RAN (O-RAN) (for BTCL AM syllabus)](#cloud-ran-c-ran--open-ran-o-ran-for-btcl-am-syllabus-0-0)
+19. [Mobile User Data Management & Authentication (for BTCL AM syllabus)](#mobile-user-data-management--authentication-for-btcl-am-syllabus-0-0)
+20. [HLR, HSS & Registry Systems for Mobile Communication (for BTCL AM syllabus)](#hlr-hss--registry-systems-for-mobile-communication-for-btcl-am-syllabus-0-0)
+21. [Radio Communication Basics (dB, Link Budget, Propagation & Fading) (for BTCL AM syllabus)](#radio-communication-basics-db-link-budget-propagation--fading-for-btcl-am-syllabus-0-0)
 
 ---
 
@@ -10727,3 +10732,964 @@ This topic has no direct previous question in the bank. The nearest existing mat
 This topic has no direct previous question in the bank. Likely MCQ forms: "Which is the first point of contact in IMS?" (P-CSCF), "Which node acts as SIP registrar?" (S-CSCF), "Which protocol does IMS use for session control?" (SIP), "Which node interworks with PSTN signalling?" (MGCF). For a written answer use: definition and why it was needed -> three layers -> the three CSCFs table -> other nodes -> protocols -> registration flow -> call flow -> VoLTE/SRVCC/CSFB.
 
 *Source: GfG has no IMS architecture article, so this section is built from the best available internet sources. TelecomTrainer, "Understanding the IMS Core Network Architecture" (three layers, P/I/S-CSCF roles, SBC, MRF, HSS, MTAS, CUDb, BGF, registration and session flow) — https://www.telecomtrainer.com/understanding-the-ims-core-network-architecture-key-components-and-functional-flow-explained ; TelecomTrainer, "IMS (IP multimedia sub-system)" (3GPP framework, separation of control/session/media, SIP basis) — https://www.telecomtrainer.com/ims-ip-multimedia-sub-system/ ; Cloudifying the 3GPP IP Multimedia Subsystem survey (stateful/stateless proxy roles, HSS and SLF) — https://arxiv.org/pdf/1512.00434 ; SlideShare IMS Registration Flow (P-CSCF discovery and the REGISTER sequence) — https://www.slideshare.net/slideshow/ims-registration-flow/36834982 . GfG was used for the VoLTE facts only: difference-between-lte-and-volte and advantages-and-disadvantages-of-volte (audio band 300-3400 Hz widening to 50-7000 Hz, faster set-up, lower battery, device restrictions, IMS handover to legacy MSC) — https://www.geeksforgeeks.org/computer-networks/difference-between-lte-and-volte/ , https://www.geeksforgeeks.org/advantages-and-disadvantages-of-volte/ . Authoritative specs: 3GPP TS 23.228 (IMS architecture), TS 24.229 (SIP call control), TS 23.216 (SRVCC), TS 23.272 (CSFB).*
+
+## Mobile Core & Backhaul Architectures (Fronthaul, Midhaul, Backhaul) (for BTCL AM syllabus) (0, 0)
+
+**Why it may come in exams:** named directly in the BTCL AM (Technical) syllabus. The classic MCQ is "which segment connects the DU and the CU?" (midhaul, over F1) or "which interface is used in fronthaul?" (CPRI/eCPRI).
+
+### The one idea behind this whole topic
+A mobile tower is not a single box any more. In old 2G/3G networks the tower had **one cabinet** that did everything, and a single cable called the **backhaul** carried its traffic to the core network. In 4G and especially 5G the base station is **split into three pieces** that can sit in three different places:
+
+- **RU (Radio Unit)** — on the tower, with the antenna. Does the radio and the lowest part of the physical layer.
+- **DU (Distributed Unit)** — nearby (tower base or a small local room). Does the time-critical work: scheduling, MAC, RLC, upper physical layer.
+- **CU (Central Unit)** — far away in a regional data centre. Does the non-time-critical work: PDCP, RRC, SDAP.
+
+Once the base station is cut into three, the **links between the pieces need names**, and that is exactly what this topic is:
+
+| Segment | Connects | Interface used |
+|---|---|---|
+| **Fronthaul (FH)** | **RU <-> DU** | **CPRI / eCPRI / O-RAN Open Fronthaul** |
+| **Midhaul (MH)** | **DU <-> CU** | **F1** (3GPP defined) |
+| **Backhaul (BH)** | **CU <-> packet core** (EPC in 4G, 5GC in 5G) | **S1** in 4G; **N2 and N3** in 5G |
+
+All three together are called **X-haul** (also written "xhaul" or "crosshaul") — one transport network carrying all of them.
+
+**Analogy:** think of a restaurant chain. The **waiter at the table** is the RU. The **kitchen in that branch** is the DU — it must be close, because hot food cannot travel far. The **central office that plans menus and prices** is the CU — it can be in another city, because those decisions are not urgent. Fronthaul is the walk from table to kitchen (must be very fast), midhaul is the branch-to-head-office line, and backhaul is head office to the company's main servers.
+
+![X-haul evolution in 5G networks: a map-style diagram showing 5G RAN sites with RU, DU and CU/DU nodes joined by fronthaul rings, a midhaul network through a regional MTSO/MEC site, a backhaul aggregation network, a C-RAN site, and a 4G RAN, all leading to the EPC/NGC core, with a summary box giving fronthaul DU-RU using CPRI/eCPRI/ORAN at under 20 km and microseconds latency, midhaul CU-DU using F1 at under 80 km and low milliseconds, and backhaul CU-packet core using S1 for 4G and N1, N2, N3 for 5G at under 200 km and tens of milliseconds](images/xhaul-fronthaul-midhaul-backhaul.png)
+
+*The box at the bottom of this diagram is the single most exam-worthy thing in the section — **memorise those three rows**. Also notice in the picture that some sites are drawn as **CU/DU** together and others have the **DU separate near the towers**: that is the whole point of a flexible split, the operator chooses where to cut depending on how much fibre is available. (Diagram: TELCOMA Certifications, via TelecomTrainer, "X-Haul Evolution in 5G Networks".)*
+
+### The numbers table (memorise this)
+
+| | Fronthaul | Midhaul | Backhaul |
+|---|---|---|---|
+| **Connects** | RU to DU | DU to CU | CU to packet core |
+| **Interfaces** | CPRI, eCPRI, O-RAN Open Fronthaul | F1 (F1-C and F1-U) | S1 (4G); N1, N2, N3 (5G) |
+| **Range** | **under 20 km** | **under 80 km** | **under 200 km** |
+| **Latency allowed** | **microseconds** | **low milliseconds** | **tens of milliseconds** |
+| **Bandwidth need** | **Very heavy** (worst of the three, especially with massive MIMO) | Medium | Large volume but less latency-sensitive |
+| **Usual medium** | Fibre (dark fibre, WDM, PON) | Fibre | Fibre, microwave, satellite |
+
+**Why fronthaul is the hardest:** it carries the radio signal itself, before it has been compressed into user data. Classic **CPRI sends time-domain IQ samples for every antenna**, so the bit rate goes up with the number of antennas and does not go down when the cell is empty. A massive-MIMO 5G radio would need an impossible amount of CPRI bandwidth — this is the problem that forced the industry to invent eCPRI.
+
+### CPRI vs eCPRI
+
+| Point | CPRI | eCPRI |
+|---|---|---|
+| Full name | Common Public Radio Interface | enhanced CPRI |
+| What it carries | **Time-domain IQ samples per antenna** | **Layer data** between the radio and the compute node (a higher point in the stack) |
+| Bandwidth | Very high, fixed, grows with antennas | Much lower, and it **varies with real traffic** |
+| Technology | Dedicated constant-bit-rate link | **Packet-based**; no physical layer is mandated, and **Ethernet is the expected choice** |
+| Statistical sharing | Not possible | Possible, so links can be shared |
+| Used in | 4G C-RAN | 5G, O-RAN Open Fronthaul (split 7-2x) |
+
+Older equipment is handled by converting it: a converged access switch can carry **CPRI over Ethernet using IEEE 1914.3 (Radio over Ethernet, RoE)**, which lets legacy CPRI and new eCPRI share one transport network. Two other older fronthaul interfaces worth knowing by name are **OBSAI** and **ORI**.
+
+### The functional split — why midhaul exists at all
+3GPP defined several possible points at which to cut the base station protocol stack. Two matter for this topic:
+
+- **Option 2 (PDCP / RLC split)** — the cut between **CU and DU**. Everything above the split (PDCP, RRC, SDAP) goes to the CU, everything below (RLC, MAC, High-PHY) stays in the DU. The link across this cut is **F1**, which is **midhaul**. This split is tolerant of delay, which is why the CU can be 80 km away.
+- **Option 7-2x (intra-PHY split)** — the cut between **DU and RU**, used by **O-RAN Open Fronthaul**. The RU keeps only Low-PHY and RF (FFT/iFFT, PRACH extraction) and everything else goes to the DU. This split is very delay-sensitive, which is why fronthaul is limited to about 20 km.
+
+**Simple way to remember:** the **higher up the stack you cut, the further apart the two pieces may sit**. Option 2 is a high cut, so midhaul is long. Option 7-2x is a low cut, so fronthaul is short.
+
+**F1 has two halves:** **F1-C** carries control signalling between CU-CP and DU, and **F1-U** carries user data between CU-UP and DU.
+
+### Transport media used for backhaul
+| Medium | Where it is used | Notes |
+|---|---|---|
+| **Optical fibre** | The preferred choice everywhere, and the only realistic one for fronthaul | Highest capacity, lowest latency. Delivered as dark fibre, **GPON**, **IP/MPLS**, **OTN/DWDM** |
+| **Microwave radio** | Very common for backhaul and midhaul where fibre is not available | Licensed or unlicensed bands; capacity limited by spectrum and weather (rain fade) |
+| **Satellite / VSAT** | Remote areas, islands, chars, disaster recovery | High latency, so poor for fronthaul |
+| **Copper (xDSL)** | Legacy small sites | Low capacity, being retired |
+
+**Bangladesh context:** operators mostly do not build their own long-distance fibre. The national fibre transmission is carried by **NTTN (Nationwide Telecommunication Transmission Network) operators** — **Fiber@Home**, **Summit Communications** and **BTCL** — while **tower companies** own and share the physical BTS sites. Knowing this fits both this topic and the "Telecom industry of Bangladesh" syllabus item.
+
+### Synchronisation — the quiet requirement everyone forgets
+Radio units must agree on **time and frequency** very precisely, otherwise cells interfere with each other. This matters more in 5G because:
+- **TDD** (uplink and downlink share one frequency and take turns) only works if every radio starts its turn at the same instant.
+- Features such as **carrier aggregation, MIMO and CoMP** need radios to be phase-aligned.
+
+| Method | What it gives |
+|---|---|
+| **SyncE (Synchronous Ethernet)** | **Frequency** synchronisation, carried in the Ethernet physical layer |
+| **IEEE 1588v2 PTP (Precision Time Protocol)** | **Phase and time** synchronisation over a packet network |
+| **GNSS / GPS receiver at the site** | Direct time reference from satellites, commonly used for TDD |
+| **Boundary clock / transparent clock** | Functions placed inside switches to stop delay variation from spoiling PTP |
+
+**Memory hook:** **SyncE = frequency, PTP (1588v2) = time and phase, GNSS = the satellite reference.**
+
+### 4G transport vs 5G transport
+
+| Parameter | 4G transport | 5G transport (X-haul) |
+|---|---|---|
+| Architecture | Mainly just backhaul | **Fronthaul + midhaul + backhaul** |
+| Interfaces | S1, CPRI | CPRI, **eCPRI**, O-RAN, **F1**, N1/N2/N3 |
+| Latency need | Tens of ms | **Microseconds to ms** |
+| Bandwidth need | Moderate | **Extremely high** (5G NR, massive MIMO) |
+| Flexibility | Limited | Highly flexible and disaggregated |
+
+### Where the core sits in all this
+The backhaul ends at the **packet core** — **EPC** in 4G (MME, S-GW, P-GW) or **5GC** in 5G (AMF, SMF, UPF). Those nodes are covered in detail in the *Evolution from Circuit Switching to Packet Core (EPC & 5GC)* topic in this same file. The one new idea 5G adds here is that the **UPF can be moved out of the central core and placed at the edge**, next to the CU in a regional site (an **MEC** site). When that happens, user traffic leaves towards the Internet from the edge and never travels all the way to the central core, which is how 5G reaches very low latency.
+
+### Challenges in building X-haul
+- **Fibre cost**, especially outside cities — this is the single biggest practical problem.
+- Holding microsecond fronthaul latency over distance.
+- **Multi-vendor integration** when O-RAN open interfaces are used.
+- **Power and space limits** at DU/CU sites.
+- A **wider security attack surface**, because there are now many more links and sites to protect.
+- Synchronisation accuracy must be maintained end to end.
+
+### Common exam traps & quick MCQ facts
+- **Fronthaul = RU to DU. Midhaul = DU to CU. Backhaul = CU to core.** This one line answers most questions.
+- All three together are called **X-haul / crosshaul**.
+- **Fronthaul interface = CPRI or eCPRI**; **midhaul interface = F1**; **backhaul = S1 (4G), N2/N3 (5G)**.
+- Range: **FH under 20 km, MH under 80 km, BH under 200 km**.
+- Latency: **FH microseconds, MH low milliseconds, BH tens of milliseconds**.
+- **Fronthaul needs the most bandwidth** of the three.
+- **CPRI carries time-domain IQ samples per antenna** and is constant bit rate; **eCPRI is packet-based, usually over Ethernet**, and its rate varies with traffic.
+- **IEEE 1914.3 = Radio over Ethernet (RoE)**, used to carry CPRI over Ethernet.
+- **Option 2 = CU/DU split (F1, midhaul)**; **option 7-2x = DU/RU split (Open Fronthaul)**.
+- **F1-C = control, F1-U = user data.**
+- **SyncE gives frequency; IEEE 1588v2 PTP gives phase/time; GNSS gives the satellite reference.** TDD cannot work without accurate time sync.
+- Fibre is the only practical fronthaul medium; **microwave is mainly a backhaul option**; satellite has too much latency for fronthaul.
+- **OBSAI and ORI** are older fronthaul interfaces alongside CPRI.
+- In 5G the **UPF can be placed at the edge (MEC)** so traffic exits locally.
+- In Bangladesh, long-distance transmission is provided by **NTTN operators (Fiber@Home, Summit Communications, BTCL)**.
+
+### How to answer the previous questions
+This topic has no direct previous question in the bank. Likely MCQ forms: "Fronthaul connects which two units?", "Which interface connects DU and CU?", "Which has the strictest latency requirement?", "CPRI vs eCPRI — which is packet based?", "Which protocol gives phase synchronisation?". For a written answer use: why the base station was split into RU/DU/CU -> the three-segment table -> the range/latency/bandwidth table -> CPRI vs eCPRI -> functional split options -> transport media -> synchronisation -> challenges.
+
+*Source: GeeksforGeeks has no article on mobile backhaul, fronthaul or midhaul, so this section is built from the best available internet sources, all read for this note. TelecomTrainer, "X-Haul Evolution in 5G Networks: Fronthaul, Midhaul, and Backhaul Explained" (segment definitions, the interface/range/latency table, the 4G vs 5G transport comparison, media and challenges, and the diagram) — https://www.telecomtrainer.com/x-haul-evolution-in-5g-networks-fronthaul-midhaul-and-backhaul-explained/ ; IEEE Future Networks, 5G Transport Seminar and Optical Transport Networks decks (CPRI/OBSAI/ORI, the lower-layer split, F1 placement) — https://5g.ieee.org/images/files/pdf/SummerSchool/Winter2019/IEEE_5G_Transport_Seminar_March_2019.pdf , https://5g.ieee.org/images/files/pdf/SummerSchool/Winter2020/IEEE_Future_Networks_Optical_Transport_Networks_Feb_2020.pdf ; Cisco, "Best Practices Guide for Cisco Network Converged Fronthaul Systems" (eCPRI being packet-based and Ethernet-oriented, CPRI-to-Ethernet conversion with IEEE 1914.3) — https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/fronthaul/BestPracticesGuide-CiscoFrontHaul.html ; Nokia Bell Labs, "Efficient transport of enhanced CPRI fronthaul over PON" (fronthaul over PON) — https://www.nokia.com/bell-labs/publications-and-media/publications/efficient-transport-of-enhanced-cpri-fronthaul-over-pon/ ; Ericsson, "Packet fronthaul" white paper — https://www.ericsson.com/48dc39/assets/local/reports-papers/white-papers/2026/packet-fronthaul.pdf . The synchronisation details (SyncE, IEEE 1588v2 PTP, GNSS, boundary and transparent clocks) and the Bangladesh NTTN note are standard knowledge, not taken from the pages above.*
+
+## Cloud RAN (C-RAN) & Open RAN (O-RAN) (for BTCL AM syllabus) (0, 0)
+
+**Why it may come in exams:** named directly in the BTCL AM (Technical) syllabus. These are "new technology" topics, so the questions are almost always **definitions and abbreviations** — easy marks if the acronyms are memorised.
+
+### Start here: what RAN means
+**RAN = Radio Access Network** — everything between the phone and the core network: the antenna, the radio, and the equipment that processes the radio signal. There are three ways to build it, and they are the whole of this topic:
+
+| Style | Full name | Idea |
+|---|---|---|
+| **D-RAN** | Distributed RAN | The **traditional** way. Every tower has its own complete base station cabinet at its base. |
+| **C-RAN** | **Centralized / Cloud** RAN | The processing is **taken away from the towers** and pooled in one central place. |
+| **O-RAN** | **Open** RAN | The base station is **split into standard pieces with open interfaces**, so different vendors' boxes work together, and an **AI controller** is added. |
+
+**They are not rivals.** C-RAN is about *where* the processing sits; O-RAN is about *who may supply the boxes and how they talk*. A modern 5G network is usually both at once.
+
+---
+
+### Part A — C-RAN (Cloud Radio Access Network)
+
+### What it is
+In a traditional RAN each tower runs its own equipment. GfG explains that in C-RAN, **several towers instead connect to a shared, centralized cloud-based data centre which handles the processing for all of them**. This makes the network more efficient and saves energy, and the towers themselves become **simpler and cheaper**.
+
+The reason it was invented: traditional RANs use many independent base stations, and **as you add more of them the interference grows**, because they reuse the same frequencies and nobody coordinates them.
+
+### The BBU / RRH split
+C-RAN separates the base station into two parts:
+
+| Part | Full name | Where it sits | What it does |
+|---|---|---|---|
+| **RRH / RRU** | Remote Radio Head / Remote Radio Unit | **On the tower**, next to the antenna | The radio itself: amplification, filtering, analog-to-digital conversion |
+| **BBU** | **Baseband Unit** | **Centralised in a BBU pool** at a data centre | All the digital signal processing and protocol work |
+
+The link between them is the **fronthaul** (see the *Mobile Core & Backhaul Architectures* topic in this file), carried by **CPRI or eCPRI**.
+
+**Analogy:** instead of every village having its own small power generator (D-RAN), you build one big power station and run cables out to the villages (C-RAN). The villages still need the sockets (RRH), but the heavy machinery is in one place where it can be shared, cooled and maintained cheaply.
+
+### The three C-RAN structures (a likely MCQ)
+GfG lists three, and they differ in **how much of the protocol stack is moved to the BBU**:
+
+| Structure | Physical layer | MAC layer | Effect |
+|---|---|---|---|
+| **Fully centralized** | At the **BBU** | At the **BBU** (plus network layer) | Easiest operation and maintenance; **heaviest fronthaul load** |
+| **Partially centralized** | At the **BBU** | At the **RRU** | **Reduces the RRU-to-BBU communication overhead** |
+| **Hybrid centralized** | At the **RRU** | At the **BBU** | A middle option |
+
+### Virtualization in the BBU pool
+GfG states that **network virtualization happens at the BBU pool level**: the remote units are distributed across **virtual machines sharing CPU resources**. Each BBU behaves as a **virtual node** and the links to the remote radio units are **virtual links**, all running on shared physical hardware. Because the BBUs are virtual machines, they are **far easier to start and stop than physical equipment**, which is what makes the network cheap to scale and change.
+
+![Virtualization of the BBU in C-RAN: three RRU boxes at the top, each connected down to its own BBU; the three BBUs sit inside a box labelled "Virtual machines"; below them a wide block labelled "BBU POOL OPERATING SYSTEM" rests on three "physical resources" blocks inside a box labelled "Physical Machines"](images/cran-bbu-pool.png)
+
+*Read this bottom-up and the idea becomes obvious. At the very bottom there is just **ordinary shared hardware** ("physical resources"). On top of it runs the **BBU pool operating system**. That operating system creates **virtual machines**, and each virtual machine is one **BBU**. Each BBU then serves one **RRU** out on a tower. So a "base station" is now just software running in a data centre — which is exactly why you can add, remove or move one without climbing a tower. (Diagram: GeeksforGeeks, "Cloud Radio Access Network (C-RAN)".)*
+
+### C-RAN advantages (GfG list)
+- **Scalability** — new access points can be added without extra hardware at each one.
+- **Energy efficiency** — the remote heads can be simple, and one central unit can be optimised and cooled properly.
+- **Resource sharing and virtualization** — resources are allocated flexibly and on demand ("pooling gain": a pool sized for the busy hour of the *whole city* is far smaller than the sum of each tower's busy hour).
+- **Better resource utilisation**, with less load on backbone servers.
+- **Lower latency**, through advanced optimisation techniques.
+- **Simplified, centralised management** of deployment and operations.
+- Supports **advanced technologies and edge service deployment** — because the BBUs sit together, they can coordinate, which is what makes **CoMP (Coordinated Multi-Point)** and joint interference handling possible.
+
+### C-RAN challenges (GfG list)
+- **High bandwidth requirement** on the fronthaul, which can itself add latency.
+- **High hardware and maintenance cost** for the central baseband equipment.
+- A **single point of failure** at the central unit.
+- **Security risk** — a breach at the centre can compromise the whole network.
+- **Poor fit for low-traffic or rural areas**, where the fibre cost cannot be justified.
+- **Interference** when many remote heads are deployed in one location.
+
+GfG notes the natural places to use it: dense urban areas, high-traffic locations such as transport hubs and large commercial complexes, and real-time services like video streaming and online gaming.
+
+---
+
+### Part B — O-RAN (Open Radio Access Network)
+
+### Why O-RAN exists
+Traditional RAN equipment **tightly couples hardware and software, usually from a single vendor**. If an operator buys radios from one company, it must usually buy that company's baseband and software too. This closed model **stifles innovation, raises costs and limits operator control** — it is called *vendor lock-in*.
+
+O-RAN answers this with four moves:
+1. **Separate hardware from software.**
+2. **Standardise the interfaces** between the components.
+3. **Allow multi-vendor interoperability** — mix and match boxes.
+4. **Add AI/ML** for network optimisation.
+
+The work is done by the **O-RAN Alliance**, an operator-led industry body formed in 2018.
+
+### The components
+O-RAN takes the 5G base station and **disaggregates** it into named logical nodes. The O-RAN Software Community defines them as follows:
+
+| Node | Full name | Hosts (protocol layers) |
+|---|---|---|
+| **O-RU** | O-RAN **Radio** Unit | **Low-PHY layer and RF processing** (FFT/iFFT, PRACH extraction), based on a lower-layer functional split |
+| **O-DU** | O-RAN **Distributed** Unit | **RLC, MAC and High-PHY** layers. Does real-time scheduling, HARQ, resource allocation |
+| **O-CU-CP** | O-RAN Central Unit — **Control Plane** | **RRC and the control-plane part of PDCP**. Connection setup/teardown, mobility signalling |
+| **O-CU-UP** | O-RAN Central Unit — **User Plane** | **The user-plane part of PDCP, and SDAP**. Header compression, security |
+| **Near-RT RIC** | Near-Real-Time RAN Intelligent Controller | Near-real-time control and optimisation of O-RAN elements through fine-grained data collection and action over E2 |
+| **Non-RT RIC** | Non-Real-Time RAN Intelligent Controller | Non-real-time control, **AI/ML model training and updating**, and policy-based guidance to the Near-RT RIC. **It lives inside the SMO.** |
+| **SMO** | Service Management and Orchestration Framework | The management plane: configuration, monitoring, lifecycle management, onboarding of rApps/xApps. Merges traditional OSS/NMS roles with cloud-native management |
+| **O-Cloud** | O-RAN Cloud platform | The virtualised compute, storage and networking (VMs and containers) that the O-CU, O-DU and RIC run on |
+| **O-eNB** | O-RAN eNodeB | A 4G base station brought into the O-RAN framework |
+
+**Memory hook for the stack order, top to bottom: CU -> DU -> RU.** The **CU does the slow, clever work**, the **DU does the fast, time-critical work**, and the **RU does the radio**.
+
+![O-RAN architecture from the O-RAN Alliance: the Service Management and Orchestration Framework box at the top containing the Non-Real-Time RIC, with O1 links down to the Near-Real-Time RAN Intelligent Controller, O-eNB, O-CU-CP, O-CU-UP and O-DU, an O2 link down to O-Cloud, an A1 link from the Non-RT RIC to the Near-RT RIC, E2 links from the Near-RT RIC to O-eNB, O-CU-CP, O-CU-UP and O-DU, E1 between O-CU-CP and O-CU-UP, F1-c and F1-u down to the O-DU, Open Fronthaul CUS-Plane and M-Plane between O-DU and O-RU, and external X2-c, X2-u, Xn-c, Xn-u, NG-c and NG-u interfaces](images/oran-architecture.png)
+
+*This is the official picture and it is worth five minutes of your time. Read it in three passes. **First pass — the vertical order:** SMO at the top, then Near-RT RIC, then O-CU-CP and O-CU-UP, then O-DU, then O-RU at the bottom, with O-Cloud underneath everything. **Second pass — the two intelligence loops:** the orange **A1** line carries policy down from the Non-RT RIC to the Near-RT RIC, and the orange **E2** lines let the Near-RT RIC reach into the O-CU and O-DU. **Third pass — the management lines:** the long **O1** lines run from the SMO to almost every node (that is plain management, FCAPS), and **O2** goes to the O-Cloud. Everything on the right edge (X2, Xn, NG) is just the normal 3GPP connection to neighbours and to the core. (Diagram: O-RAN Alliance, via TELCOMA Certifications.)*
+
+### The interfaces (the highest-value table in this section)
+
+| Interface | Between | What it carries |
+|---|---|---|
+| **A1** | **Non-RT RIC <-> Near-RT RIC** | **Policies**, AI/ML models and aggregated KPIs — policy-driven optimisation |
+| **E2** | **Near-RT RIC <-> O-CU-CP, O-CU-UP, O-DU, O-eNB** | **Near-real-time telemetry and control**; the endpoints are called **"E2 nodes"** and are controlled by **xApps** |
+| **O1** | **SMO <-> O-RAN managed elements** (Near-RT RIC, O-CU, O-DU, O-eNB) | **FCAPS** management — Fault, Configuration, Accounting, Performance, Security — plus software and file management |
+| **O2** | **SMO <-> O-Cloud** | Orchestration of the virtualised RAN resources |
+| **E1** | **O-CU-CP <-> O-CU-UP** | Coordination between the control and user halves of the CU |
+| **F1-C / F1-U** | **O-CU <-> O-DU** | 3GPP-defined; F1-C control signalling, F1-U user data (this is the **midhaul**) |
+| **Open Fronthaul CUS-Plane** | **O-DU <-> O-RU** | **C**ontrol, **U**ser and **S**ynchronisation planes of the fronthaul |
+| **Open Fronthaul M-Plane** | **SMO / O-DU <-> O-RU** | **M**anagement plane of the fronthaul: configuration, monitoring |
+| **NG-c / NG-u, Xn-c / Xn-u, X2-c / X2-u** | O-CU <-> core or neighbouring base stations | Standard 3GPP interfaces to the 5G core, to neighbour gNBs, and to LTE eNBs |
+
+**Memory hook for the four O-RAN-only letters:**
+- **A1 = policy** (A for *Advice* from above)
+- **E2 = real-time control** (E for *Execute* on the RAN)
+- **O1 = management** (O for *Operations*)
+- **O2 = cloud** (the second O is the *O-Cloud*)
+
+### The two RICs and the two control loops
+This is the heart of O-RAN and the most likely written question.
+
+| | **Non-RT RIC** | **Near-RT RIC** |
+|---|---|---|
+| Timescale | **More than 1 second** | **About 10 ms to 1 second** |
+| Lives in | **Inside the SMO** | Separate node |
+| Apps it hosts | **rApps** | **xApps** |
+| What it does | Long-term optimisation, analytics, **AI/ML model training**, policy creation | Fine-grained real-time control: **load balancing, interference management, mobility optimisation, radio-bearer optimisation** |
+| Talks through | A1 (to Near-RT RIC), plus O1, O2 and the Open FH M-Plane via SMO services | **E2** (to O-CU and O-DU) |
+
+**How the closed loop works:** the Non-RT RIC collects network-wide data and **trains** an AI model, then pushes the model or a policy down over **A1**. The Near-RT RIC runs **xApps** that apply that model in real time, reaching into the O-CU and O-DU over **E2**. Meanwhile the SMO manages everything over **O1** and **O2**. The result is a network that optimises itself.
+
+**Memory hook:** **rApps are slow and clever (Non-RT RIC); xApps are fast and reactive (Near-RT RIC).**
+
+### Functional splits used by O-RAN
+- **Option 2 (PDCP/RLC)** — the **CU-to-DU** cut, carried by **F1**. A high cut, so the CU can be far away (midhaul, under 80 km).
+- **Option 7-2x (intra-PHY)** — the **DU-to-RU** cut, carried by the **Open Fronthaul**. A low cut, so the RU must be close (fronthaul, under 20 km). This is the split that makes eCPRI practical instead of raw CPRI.
+
+### O-RAN benefits and challenges
+
+| Benefits | Challenges |
+|---|---|
+| **Vendor interoperability** — mix components from different suppliers | **Multi-vendor integration** is genuinely hard |
+| **Intelligent control** through RIC-driven AI/ML | **Interoperability testing** of every open interface |
+| **Cost saving** — cheaper commodity hardware, lower CAPEX and OPEX | **Security and compliance risk** spread across many vendors |
+| **Scalability** — cloud-native design scales dynamically | **Real-time performance** is harder to guarantee once boxes are split |
+| **Faster innovation** — third parties can write rApps and xApps | More interfaces means a **wider attack surface** |
+
+The O-RAN Alliance works with **3GPP and ETSI** standardisation to reduce these problems.
+
+### D-RAN vs C-RAN vs O-RAN — the summary table
+
+| Point | **D-RAN** | **C-RAN** | **O-RAN** |
+|---|---|---|---|
+| Main idea | Everything at the tower | **Processing centralised** in a BBU pool | **Open interfaces + disaggregation + AI** |
+| Units | One integrated base station | **BBU + RRH** | **O-CU + O-DU + O-RU** |
+| Vendors | Single vendor | Usually single vendor | **Multi-vendor by design** |
+| Intelligence | Local, fixed | Centralised coordination (CoMP) | **RIC with xApps and rApps** |
+| Standard body | 3GPP | 3GPP / industry | **O-RAN Alliance** (with 3GPP, ETSI) |
+| Fronthaul | Short internal cable | **CPRI / eCPRI** | **Open Fronthaul (7-2x)** |
+| Main weakness | Costly, no coordination | Fronthaul bandwidth, single point of failure | Integration and testing complexity |
+
+### Common exam traps & quick MCQ facts
+- **C-RAN = Centralized or Cloud Radio Access Network**; **O-RAN = Open Radio Access Network**.
+- **C-RAN splits the base station into BBU + RRH/RRU**; the **BBU is centralised into a pool**.
+- The link between **RRH and BBU is the fronthaul**, carried by **CPRI/eCPRI**.
+- The **three C-RAN structures** are **fully centralized** (PHY + MAC at the BBU), **partially centralized** (PHY at BBU, MAC at RRU), and **hybrid** (PHY at RRU, rest at BBU).
+- In C-RAN, **virtualization happens at the BBU pool**, each BBU being a virtual machine on shared hardware.
+- C-RAN's biggest problems: **fronthaul bandwidth, cost, and a single point of failure**.
+- **D-RAN** is the opposite of C-RAN (every tower keeps its own equipment).
+- **O-RAN Alliance was formed in 2018** and is operator-led.
+- O-RAN nodes: **O-RU (Low-PHY + RF), O-DU (RLC/MAC/High-PHY), O-CU-CP (RRC + PDCP-C), O-CU-UP (PDCP-U + SDAP)**.
+- **A1 = Non-RT RIC to Near-RT RIC (policy). E2 = Near-RT RIC to O-CU/O-DU (real-time control). O1 = SMO management (FCAPS). O2 = SMO to O-Cloud.**
+- **E1 connects O-CU-CP and O-CU-UP. F1 connects O-CU and O-DU.**
+- **Near-RT RIC = 10 ms to 1 s, hosts xApps. Non-RT RIC = above 1 s, hosts rApps, sits inside the SMO.**
+- **SMO** = Service Management and Orchestration; **O-Cloud** = the virtualisation platform.
+- **Option 2 = CU/DU split; option 7-2x = DU/RU split (Open Fronthaul).**
+- **FCAPS** = Fault, Configuration, Accounting, Performance, Security — carried on **O1**.
+- O-RAN's purpose is to **end vendor lock-in** and add **AI/ML-driven optimisation**.
+
+### How to answer the previous questions
+This topic has no direct previous question in the bank, though the existing *5G Architecture, Network Slicing & Edge Computing* topic already mentions that 5G uses C-RAN instead of a traditional RAN. Likely MCQ forms: "C-RAN stands for?", "Which two parts does C-RAN split a base station into?", "Which interface connects the Non-RT RIC and Near-RT RIC?" (A1), "xApps run on which controller?" (Near-RT RIC), "What is the timescale of the Near-RT RIC?" (10 ms to 1 s). For a written answer use: what RAN means -> D-RAN vs C-RAN vs O-RAN -> C-RAN BBU/RRH split and the three structures -> virtualization diagram -> C-RAN advantages and challenges -> why O-RAN exists -> O-RAN node table -> interface table -> the two RICs and the control loop -> benefits and challenges -> the summary comparison table.
+
+*Source (GfG): cloud-radio-access-network-c-ran (the C-RAN definition, the motivation about interference, the BBU/RRH split, the three centralization structures, BBU-pool virtualization with virtual nodes and virtual links, the advantages and challenges lists, and the BBU virtualization diagram) — https://www.geeksforgeeks.org/cloud-radio-access-network-c-ran/ ; 5g-network-architecture (4G traditional RAN versus 5G C-RAN) — https://www.geeksforgeeks.org/computer-networks/5g-network-architecture/ . GeeksforGeeks has no O-RAN article, so Part B comes from the best available internet sources, all read for this note: O-RAN Software Community, "O-RAN Architecture Overview" (the authoritative definitions of O-RU, O-DU, O-CU-CP, O-CU-UP, Near-RT RIC, Non-RT RIC, SMO, and the E2, O1 and O1* interfaces, and xApps as plug-ins) — https://docs.o-ran-sc.org/en/latest/architecture/architecture.html ; TelecomTrainer, "O-RAN Architecture Explained" and "Understanding O-RAN Architecture" (why O-RAN exists, the component responsibilities, the full interface table, O-Cloud, benefits and challenges, and the architecture diagram) — https://www.telecomtrainer.com/o-ran-architecture-explained-key-components-interfaces-and-functionality/ , https://www.telecomtrainer.com/understanding-o-ran-architecture-components-interfaces-functional-split-explained/ ; "Toward Next Generation Open Radio Access Network — What O-RAN Can and Cannot Do!" (control-loop timescales, rApps and xApps roles) — https://arxiv.org/pdf/2111.13754 . The functional split option numbers (2 and 7-2x) are standard O-RAN/3GPP knowledge.*
+
+## Mobile User Data Management & Authentication (for BTCL AM syllabus) (0, 0)
+
+**Why it may come in exams:** named directly in the BTCL AM (Technical) syllabus. The reliable MCQs here are **IMSI has how many digits**, **what A3/A5/A8 do**, and **what SUCI is for**. (The databases that store all this — HLR, VLR, HSS, UDM — are covered in the next topic, *HLR, HSS & Registry Systems*.)
+
+### The problem being solved
+A mobile network is a radio network, and **anybody can transmit on radio**. So before the network gives you service it must answer two questions:
+1. **Who are you?** — identity
+2. **Can you prove it?** — authentication
+
+And there is a third question that only became important later:
+3. **Can an eavesdropper tell who you are?** — privacy
+
+This topic is those three questions in order.
+
+---
+
+### Part A — the SIM card
+
+| Term | Meaning |
+|---|---|
+| **MS (Mobile Station)** | The whole phone = **ME (Mobile Equipment)** + **SIM** |
+| **SIM** | **Subscriber Identity Module** — a small smart card holding the subscriber's identity (**IMSI**) and a **secret key Ki** |
+| **USIM** | The 3G/4G/5G version of the SIM, with stronger algorithms and **mutual authentication**. The key is called **K**. |
+| **eSIM** | An **embedded** SIM soldered into the device and programmed over the air — no plastic card |
+
+**The single most important fact about the SIM:** the **secret key (Ki or K) never leaves the SIM card**. It is also stored in exactly one other place in the world — the operator's **AuC (Authentication Centre)**. Authentication works by both sides doing the same sum with that key and comparing answers; the key itself is never transmitted.
+
+**Why the SIM matters conceptually:** it separates the **subscriber** from the **device**. Move the SIM to another phone and your number moves with it. That is why the network has two different identities — one for the person (IMSI) and one for the handset (IMEI).
+
+---
+
+### Part B — the identities (a very common MCQ area)
+
+| Identity | Full name | What it identifies | Length / form |
+|---|---|---|---|
+| **IMSI** | International Mobile Subscriber Identity | **The subscriber** (the SIM) | **15 digits**, stored in the SIM and the HLR |
+| **IMEI** | International Mobile Equipment Identity | **The handset**, not the person | **15 digits**, checked against the EIR |
+| **MSISDN** | Mobile Station ISDN Number | **The dialable phone number** | E.164 format, e.g. +8801XXXXXXXXX |
+| **TMSI** | Temporary Mobile Subscriber Identity | A **temporary stand-in for the IMSI** | Assigned by the VLR, changes often |
+| **P-TMSI** | Packet TMSI | The same idea for GPRS packet service | Assigned by the SGSN |
+| **GUTI** | Globally Unique Temporary Identity | The LTE version of TMSI | Assigned by the MME |
+| **5G-GUTI** | 5G GUTI | The 5G version | Assigned by the AMF |
+| **SUPI** | Subscription Permanent Identifier | **The 5G replacement for the IMSI** | Permanent, never sent over the air in the clear |
+| **SUCI** | Subscription Concealed Identifier | **The encrypted form of the SUPI** | What the phone actually sends |
+| **MSRN** | Mobile Station Roaming Number | A temporary number used to **route an incoming call** to the right MSC | Given out by the VLR on request |
+
+#### IMSI structure — know how to break it apart
+An IMSI is **15 digits** made of three parts:
+
+```
+IMSI  =  MCC  +  MNC  +  MSIN
+          (3)   (2-3)   (rest)
+```
+
+| Part | Full name | Meaning |
+|---|---|---|
+| **MCC** | Mobile Country Code | **3 digits**, identifies the country. **Bangladesh = 470** |
+| **MNC** | Mobile Network Code | **2 or 3 digits**, identifies the operator inside that country |
+| **MSIN** | Mobile Subscriber Identification Number | The rest — the individual subscriber |
+
+**Worked example.** Take the IMSI `470015123456789`:
+- `470` = **MCC** -> Bangladesh
+- `01` = **MNC** -> that operator inside Bangladesh
+- `5123456789` = **MSIN** -> this particular subscriber
+
+**Remember the pattern as "country, company, customer".**
+
+#### Why temporary identities exist
+If the phone sent its permanent IMSI every single time, anyone with a radio receiver could sit outside a building and record exactly which subscribers are inside. So after the first contact the network issues a **TMSI / GUTI**, a temporary number that is **changed regularly**, and the phone uses that instead. The mapping from TMSI back to IMSI is known only to the VLR (or MME/AMF).
+
+---
+
+### Part C — authentication in GSM (2G)
+
+GSM uses three algorithms. Their names are nearly guaranteed MCQ material:
+
+| Algorithm | Job | Where it runs |
+|---|---|---|
+| **A3** | **Authentication** — proves the SIM knows Ki | SIM and AuC |
+| **A8** | **Key generation** — produces the ciphering key **Kc** | SIM and AuC |
+| **A5** | **Ciphering (encryption)** of the radio link | ME (the handset) and the BTS |
+
+**Memory hook: A3 Authenticates, A8 makes the key (Kc), A5 Scrambles the air.**
+
+#### The GSM authentication steps
+1. The phone presents its identity (IMSI or TMSI).
+2. The **AuC** picks a random number **RAND** and, using **Ki**, computes:
+   - **SRES** (Signed RESponse) with **A3**
+   - **Kc** (ciphering key) with **A8**
+   These three values **(RAND, SRES, Kc)** together are called the **GSM triplet**, and they are passed to the VLR.
+3. The network sends **RAND** to the phone.
+4. The SIM does the same sums with its own Ki and returns its own **SRES**.
+5. The VLR compares the two SRES values. If they match, the subscriber is genuine.
+6. **Kc** is then used with **A5** to encrypt the conversation on the radio path.
+
+#### The great weakness of GSM — one-way authentication
+In GSM **only the network authenticates the phone**. The phone has **no way to check that the network is genuine**. This is a real, exploitable flaw:
+
+- A criminal can set up a **fake base station** with a strong signal. Phones nearby will attach to it because they cannot tell it is fake.
+- The fake station can then ask each phone for its **IMSI in plain text**, because in 2G, 3G and 4G the IMSI is **not encrypted and is transmitted in plain text** during the first attach.
+- Such a device is called an **IMSI catcher** (or "stingray"). It can track who is present in an area, and in 2G it can also force the phone to turn encryption off.
+
+**This single flaw is the reason for everything in Part E below.**
+
+---
+
+### Part D — authentication in 3G, 4G: AKA and mutual authentication
+
+From UMTS onwards the protocol is called **AKA (Authentication and Key Agreement)**, and the crucial change is that it is **mutual** — the phone also verifies the network.
+
+The GSM triplet grows into the **UMTS quintet**, five values instead of three:
+
+| Value | Meaning |
+|---|---|
+| **RAND** | Random challenge |
+| **XRES** | Expected RESponse — what the network expects back |
+| **CK** | Cipher Key (for encryption) |
+| **IK** | Integrity Key (to prove messages were not altered) |
+| **AUTN** | **AUTHentication tokeN — this is the new one.** The phone checks AUTN to confirm the *network* is genuine |
+
+**Memory hook: triplet (3) in GSM = one-way; quintet (5) in UMTS/LTE = mutual, and the extra value that makes it mutual is AUTN.**
+
+#### LTE — EPS-AKA
+LTE uses **EPS-AKA**, run between the phone and the **MME**, with vectors fetched from the **HSS** over the **S6a** interface (Diameter).
+- A master key called **K_ASME** is derived, and from it separate keys are produced for:
+  - **NAS security** — protecting signalling between phone and MME
+  - **AS security** — protecting the radio link between phone and eNodeB
+- Both **ciphering** and **integrity protection** are applied. The algorithm families are named **EEA** (EPS Encryption Algorithm) and **EIA** (EPS Integrity Algorithm).
+- Note the layered design: **signalling is both encrypted and integrity-protected, while user data is encrypted** — this is a frequent exam detail.
+
+---
+
+### Part E — 5G: SUPI, SUCI and the privacy fix
+
+5G finally closes the IMSI-catcher hole.
+
+- The permanent identity is now called the **SUPI (Subscription Permanent Identifier)**, and **the device does not send it directly**.
+- Instead the phone sends the **SUCI (Subscription Concealed Identifier)** — the SUPI **encrypted with the home network's public key**, together with a random nonce so that the result looks different every time.
+- **Only part is encrypted.** Operators usually encrypt **only the MSIN**, while the **MCC and MNC are left in the clear**, because the serving network needs them to know which home network to forward the message to.
+- On the network side, the **SIDF (Subscription Identifier De-concealing Function)**, which sits inside the **UDM**, decrypts the SUCI and recovers the SUPI.
+- Authentication then runs as **5G-AKA** (or **EAP-AKA'** for non-3GPP access), coordinated by the **AUSF**.
+
+#### Why the very first registration must use SUCI
+During **initial registration** the phone does **not yet hold a 5G-GUTI or any valid security context** — there is no shared temporary identity and no agreed key. The SUCI is therefore the **only identity it can safely offer**. After successful authentication the AMF assigns a **5G-GUTI**, which is used for later registrations and is refreshed regularly for extra privacy.
+
+#### Honest limits of the protection
+This is worth knowing because it shows real understanding:
+- A **"null scheme"** exists in the standard, which applies **no encryption at all**. If an operator configured that, the protection would be lost.
+- Research on **"SUCI-catchers"** has shown that by exploiting known weaknesses in the AKA procedure, an attacker can capture encrypted SUCIs and **link them across sessions**. That lets the attacker ask "is this particular user present in this area?" even without ever learning the permanent identity.
+
+So 5G makes passive IMSI harvesting far harder, but it is **not a complete cure**.
+
+---
+
+### Generation-by-generation summary (the table to memorise)
+
+| Point | **GSM (2G)** | **UMTS (3G) / LTE (4G)** | **5G** |
+|---|---|---|---|
+| Permanent identity | **IMSI** | IMSI | **SUPI** |
+| Sent over the air as | **IMSI in plain text** | IMSI in plain text | **SUCI (encrypted)** |
+| Temporary identity | **TMSI** | TMSI / **GUTI** | **5G-GUTI** |
+| Secret key | **Ki** | **K** | **K** |
+| Algorithms | **A3, A8, A5** | AKA (f1–f5), with KASME in LTE | **5G-AKA, EAP-AKA'** |
+| Vectors | **Triplet** (RAND, SRES, Kc) | **Quintet** (RAND, XRES, CK, IK, **AUTN**) | 5G vectors |
+| Authentication direction | **One-way** (network checks phone only) | **Mutual** | **Mutual** |
+| Authentication node | **AuC** | **AuC / HSS** | **AUSF + UDM (SIDF)** |
+| Vulnerable to IMSI catcher? | **Yes, badly** | **Yes** (identity still in the clear) | **Much harder**, but SUCI-catcher research exists |
+
+### Common exam traps & quick MCQ facts
+- **IMSI = 15 digits = MCC (3) + MNC (2-3) + MSIN.** **Bangladesh MCC = 470.**
+- **IMEI identifies the handset; IMSI identifies the subscriber; MSISDN is the dialable number.** Do not mix these up — this is the most common trap in the whole topic.
+- **IMEI is also 15 digits** and is checked against the **EIR**.
+- The **secret key Ki/K never leaves the SIM**, and exists only in the SIM and the **AuC**.
+- **A3 = authentication, A8 = key generation (Kc), A5 = ciphering.**
+- **GSM triplet = RAND, SRES, Kc.** **UMTS quintet = RAND, XRES, CK, IK, AUTN.**
+- **AUTN is what makes authentication mutual.**
+- **GSM authentication is one-way** — that is why **fake base stations / IMSI catchers** work.
+- In **2G, 3G and 4G the IMSI is sent in plain text** at first attach.
+- **TMSI/GUTI exist for privacy**, and are changed regularly.
+- **5G: SUPI is permanent, SUCI is the encrypted version sent over the air.**
+- SUCI encrypts the **MSIN only**; **MCC and MNC stay readable** so the message can be routed.
+- The **SIDF inside the UDM** de-conceals SUCI back to SUPI.
+- 5G authentication = **5G-AKA** (or **EAP-AKA'**), run via the **AUSF**.
+- The first registration must use **SUCI** because no 5G-GUTI or security context exists yet.
+- LTE derives **K_ASME**, and protects **NAS** (phone-MME) and **AS** (phone-eNodeB) separately, using **EEA** (encryption) and **EIA** (integrity) algorithms.
+- **eSIM** is an embedded SIM programmed over the air.
+
+### How to answer the previous questions
+This topic has no direct previous question in the bank, but the Cellular Networks topic already mentions the SIM holding IMSI and Ki. Likely MCQ forms: "How many digits is an IMSI?", "Which algorithm does ciphering in GSM?", "Which identity belongs to the handset?", "What does SUCI protect against?", "Which 5G function de-conceals the SUPI?". For a written answer use: the three questions (who/prove/privacy) -> SIM and the secret key -> the identity table with the IMSI breakdown -> GSM A3/A8/A5 and the triplet -> the one-way weakness and IMSI catchers -> AKA, the quintet and AUTN -> LTE EPS-AKA and KASME -> 5G SUPI/SUCI/SIDF -> the generation summary table.
+
+*Source (GfG): gsm-in-wireless-communication and traditional-wireless-mobile-communication (the SIM holding IMSI and the authentication key, the AuC performing subscriber authentication, the EIR holding valid equipment identities, and the HLR storing IMSI and subscribed services) — https://www.geeksforgeeks.org/gsm-in-wireless-communication/ , https://geeksforgeeks.org/traditional-wireless-mobile-communication ; how-gsm-works (the SDCCH carrying call set-up, authentication, ciphering and location update) — https://www.geeksforgeeks.org/computer-networks/how-gsm-works/ . GeeksforGeeks has no article on SUPI/SUCI, 5G-AKA or the EPS key hierarchy, so Parts D and E come from the best available internet sources, all read for this note: TelecomTrainer, "5G Identity Exchange Explained: SUPI, SUCI, and GUTI Authentication" and "Understanding SUCI in 5G" — https://www.telecomtrainer.com/5g-identity-exchange-explained-supi-suci-and-guti-authentication-in-5g-networks , https://www.telecomtrainer.com/understanding-suci-in-5g-subscription-concealed-identifiers-explained/ ; 5G Hub, "Subscriber privacy in 5G network" (IMSIs transmitted in plain text on 2G/3G/4G, SUCI construction with nonce and public key, only MSIN concealed, SIDF in the UDM) — https://5ghub.us/subscriber-privacy-in-5g-network/ ; Mpirical, "5G anonymity and the SUCI" — https://www.mpirical.com/blog/5g-anonymity-and-the-suci ; "5G System Security Analysis" (registration triggered before any GUTI or security context exists) — https://arxiv.org/pdf/2108.08700 ; the SUCI-catcher linkability research — https://montsecure.com/files/5g_suci_catcher.pdf . The GSM triplet/UMTS quintet contents, the A3/A5/A8 split and the KASME/EEA/EIA key hierarchy are standard 3GPP knowledge (TS 33.102 for UMTS, TS 33.401 for LTE, TS 33.501 for 5G).*
+
+## HLR, HSS & Registry Systems for Mobile Communication (for BTCL AM syllabus) (0, 0)
+
+**Why it may come in exams:** named directly in the BTCL AM (Technical) syllabus. The guaranteed question is **HLR vs VLR** — permanent versus temporary. (The identities and algorithms these databases store are covered in the previous topic, *Mobile User Data Management & Authentication*.)
+
+### Why a mobile network needs databases at all
+A fixed telephone never moves, so the exchange always knows where the line is. A **mobile** subscriber moves constantly, so the network must continuously answer:
+- Who is this subscriber and what services have they paid for?
+- **Where are they right now?**
+- Is their handset a legal, non-stolen one?
+- Is the secret key correct?
+
+Each of those questions is answered by its own database — a **register**. Together they are the "registry systems" of the syllabus.
+
+**Analogy:** think of a university. The **HLR** is the central student records office — permanent, one record per student, kept for years. The **VLR** is the attendance register of whichever classroom the student happens to be sitting in today — temporary, thrown away when they leave. The **AuC** is the sealed cupboard holding the answer key to the exam. The **EIR** is the gate register of banned ID cards.
+
+---
+
+### Part A — the four GSM registers
+
+#### 1. HLR — Home Location Register
+The **master, permanent database** of the operator. GfG describes it as **the reference database for subscriber parameters such as the subscriber's ID, location and authentication key**, and notes that a single HLR database stores **the MS-specific information such as IMSI and subscribed services as well as the current location area**.
+
+What it holds:
+- **IMSI** (the permanent subscriber identity)
+- **MSISDN** (the dialable phone number)
+- **Subscribed services** — which features the subscriber has paid for (call waiting, roaming, data)
+- **Authentication key** reference
+- **The current location area**, and crucially **which MSC/VLR the subscriber is visiting right now**
+
+GfG makes the key operational point: **it is the job of the HLR to keep track of the MSC/VLR the MS visits, so that the authentication process of the subscriber becomes easier.** Each subscriber belongs to **exactly one HLR for life** — their "home".
+
+#### 2. VLR — Visitor Location Register
+The **temporary** database attached to an MSC. GfG defines it as **a database with the exact location of all mobile subscribers currently present in the service area of the MSC**, and says it **contains a copy of most of the data stored in the HLR, which is temporary and exists only until the subscriber is active** in that area.
+
+What it does:
+- Holds a **downloaded copy** of the subscriber's HLR record while they are in this MSC's area
+- Stores temporary data: location, preferences, allowed services, and the **TMSI**
+- **Works with the MSC to run authentication** — before setting up a call, the MSC checks subscriber data in the VLR
+- Allocates the **MSRN** when an incoming call must be routed
+
+When the subscriber leaves the area, the VLR record is deleted and the new VLR downloads a fresh copy from the HLR.
+
+#### 3. AuC — Authentication Centre
+GfG says simply that it **performs authentication of subscribers**. In detail it is a **protected database that stores a copy of the secret key held on each subscriber's SIM**, used for **authentication and ciphering of the radio channel**.
+
+It is usually built physically together with the HLR, but it is logically separate and far more heavily protected, because the secret keys are the crown jewels of the operator.
+
+#### 4. EIR — Equipment Identity Register
+GfG describes it as **a database of valid mobile equipment on the network**. It checks the **IMEI** — the handset, not the person — and classically holds three lists:
+
+| List | Meaning |
+|---|---|
+| **White list** | Approved handsets, allowed on the network |
+| **Grey list** | Handsets under observation (faulty, or being monitored) |
+| **Black list** | **Stolen or barred** handsets, refused service |
+
+**This is how a stolen phone can be blocked even when the thief inserts a new SIM** — because the block is on the IMEI, not the IMSI.
+
+### HLR vs VLR — the comparison that is always asked
+
+| Point | **HLR** | **VLR** |
+|---|---|---|
+| Full name | Home Location Register | Visitor Location Register |
+| Data lifetime | **Permanent** | **Temporary** — only while the subscriber is active in that area |
+| How many per operator | Usually **one logical HLR** per subscriber (their home) | **One per MSC** area |
+| What it stores | IMSI, MSISDN, subscribed services, authentication key, current MSC/VLR | A **copy of most HLR data**, plus TMSI and exact location |
+| Knows location to | Which **MSC/VLR area** the subscriber is in | The **exact location** within that area |
+| Who it serves | All of that operator's subscribers, wherever they are | Only the subscribers **currently present** in this area |
+| Source of its data | The operator's own records | **Downloaded from the HLR** |
+
+**One-line memory hook: HLR = permanent home record; VLR = temporary visitor copy.**
+
+### How the registers cooperate — an incoming call
+This is the classic written question, and GfG's mobile-terminated call article gives the sequence:
+1. The dialled number's **country code is used to find the subscriber's location** and the MSC they are linked to.
+2. The **GMSC** (the gateway MSC that receives the call from outside) asks the **HLR**: "where is this subscriber?"
+3. Because the **HLR tracks which MSC/VLR the phone is visiting**, it can ask that VLR for a temporary routing number.
+4. The MSC generates an **MSRN (Mobile Station Roaming Number)** so the call can be routed to the correct MSC.
+5. That MSC **pages all its BSCs**, and each BSC pages its BTSs.
+6. A **radio channel is established**, the phone replies, and it **rings**.
+
+```mermaid
+flowchart LR
+  IN["Incoming call from PSTN"] --> G["GMSC"]
+  G -->|"where is this subscriber?"| H["HLR (permanent record)"]
+  H -->|"he is in MSC-2 area"| G
+  H -->|"give me a routing number"| V["VLR of MSC-2 (temporary copy)"]
+  V -->|"MSRN"| H
+  G -->|"route using MSRN"| M["MSC-2"]
+  M -->|"page"| B["BSC and BTS"]
+  B --> P["Phone rings"]
+  A["AuC (secret keys)"] -.->|"authentication vectors"| V
+  E["EIR (IMEI lists)"] -.->|"is the handset allowed?"| M
+```
+*No freely licensed diagram of this register interaction was available, so it is drawn here. The solid line is the call path; the dotted lines are the two checking registers.*
+
+---
+
+### Part B — how the registers evolved into HSS and UDM
+
+As networks moved to all-IP, the old SS7-based registers were replaced.
+
+#### HSS — Home Subscriber Server (3G IMS, 4G LTE)
+The **HSS is the HLR and the AuC merged into one node**, rebuilt for an IP network.
+
+- It is **the central database of the mobile network containing user-related information such as subscription, location and identification information**.
+- It speaks **Diameter** instead of the old **SS7/MAP** protocol.
+- In LTE it connects to the **MME over the S6a interface**, supplying authentication vectors and the subscriber's **EPS subscribed QoS profile** and **APN-AMBR**.
+- In **IMS** it additionally stores **private and public user identities (IMPI/IMPU), IMS access parameters and service triggering information**, and is reached by the I-CSCF and S-CSCF over the **Cx** interface and by application servers over **Sh**.
+- **SLF (Subscription Locator Function):** when a network has **more than one HSS**, the SLF maps a user address to the right HSS. (If there is only one HSS, no SLF is needed.)
+
+#### UDM + UDR + AUSF (5G)
+5G splits the HSS into separate functions, following the general 5G principle of separating logic from data:
+
+| Function | Role |
+|---|---|
+| **UDM (Unified Data Management)** | The **stateless front-end logic** — manages identity, access authorisation and which functions serve a user |
+| **UDR (Unified Data Repository)** | The **storage** — actually holds the subscriber data that UDM works with |
+| **AUSF (Authentication Server Function)** | Performs the **authentication** (the old AuC job) |
+| **SIDF (Subscription Identifier De-concealing Function)** | Sits **inside the UDM**; decrypts **SUCI back to SUPI** |
+
+**Why split UDM from UDR?** Because a stateless front end can be scaled up and down freely in a cloud, while the data sits safely in one place. This is the same thinking behind the control/user plane split elsewhere in 5G.
+
+### HLR vs HSS vs UDM+UDR — the evolution table
+
+| Point | **HLR (2G/3G)** | **HSS (4G LTE / IMS)** | **UDM + UDR (5G)** |
+|---|---|---|---|
+| What it is | Subscriber master database | **HLR + AuC merged** | **HSS split into logic + storage** |
+| Protocol | **SS7 / MAP** | **Diameter** | **HTTP/2 service-based (SBA)** |
+| Main interface | MAP to MSC/VLR | **S6a** to MME; **Cx/Sh** in IMS | **N8, N10, N13** service interfaces |
+| Authentication done by | **AuC** (separate) | **Built into the HSS** | **AUSF** (separate function again) |
+| Privacy function | None | None | **SIDF** inside UDM (SUCI to SUPI) |
+| Data and logic | Together | Together | **Separated** (UDM logic, UDR data) |
+| Multi-database locator | — | **SLF** | **NRF** discovery |
+
+**The one-line story to remember: HLR + AuC -> HSS -> UDM + UDR + AUSF.**
+
+### Part C — other registry systems worth naming
+- **EIR** survives into 5G as the **5G-EIR**, still checking the IMEI (called **PEI**, Permanent Equipment Identifier, in 5G).
+- **SPR (Subscription Profile Repository)** stores policy and charging subscription data used by the PCRF/PCF.
+- **MNP (Mobile Number Portability) database** — when a subscriber keeps their number but changes operator, the number no longer reveals the operator, so a central database must be queried to find out which network now owns that number. **Bangladesh launched MNP in October 2018.**
+- **ENUM** — maps an **E.164 telephone number to a SIP URI** using DNS, used in IMS.
+- **NRF (Network Repository Function)** — not a subscriber register, but the 5G *directory of network functions*; mentioning the difference shows good understanding.
+
+### Common exam traps & quick MCQ facts
+- **HLR = permanent, one home per subscriber. VLR = temporary, one per MSC area.**
+- The **VLR holds a copy of most of the HLR data**, and only while the subscriber is active there.
+- The **HLR tracks which MSC/VLR the subscriber is visiting** — that is how incoming calls are routed.
+- **MSRN** is the temporary routing number used to deliver an incoming call.
+- **AuC** stores a **copy of the SIM's secret key** and is used for **authentication and radio ciphering**.
+- **EIR checks the IMEI** (the handset) with **white / grey / black lists** — this is how **stolen phones are blocked**.
+- **HSS = HLR + AuC merged**, uses **Diameter**; **HLR used SS7/MAP**.
+- **S6a** connects **MME and HSS**. In IMS, **Cx** connects CSCF to HSS, **Sh** connects application server to HSS.
+- **SLF is needed only when there is more than one HSS.**
+- In 5G: **UDM = stateless logic, UDR = data storage, AUSF = authentication, SIDF = SUCI de-concealment.**
+- 5G replaces IMEI with **PEI**, still checked by the **5G-EIR**.
+- Before setting up a call the **MSC checks the subscriber data in the VLR**.
+- **NRF is a network-function directory, not a subscriber database** — do not confuse it with UDR.
+
+### How to answer the previous questions
+This topic has no direct previous question in the bank, although the Cellular Networks topic already lists HLR, VLR, AuC and EIR as parts of the GSM NSS. Likely MCQ forms: "Which register is temporary?" (VLR), "Which database stores the IMEI lists?" (EIR), "HSS is a combination of which two?" (HLR + AuC), "Which protocol does the HSS use?" (Diameter), "Which 5G function stores subscriber data?" (UDR). For a written answer use: why mobile networks need registers -> the four GSM registers one by one -> the HLR vs VLR table -> the incoming-call cooperation flow -> HSS as HLR+AuC with Diameter -> the 5G split into UDM/UDR/AUSF/SIDF -> the evolution table.
+
+*Source (GfG): gsm-in-wireless-communication (the HLR as reference database for subscriber ID, location and authentication key; the VLR as a database of the exact location of subscribers in the MSC service area holding a temporary copy of HLR data; the EIR as a database of valid mobile equipment; the AuC performing authentication), traditional-wireless-mobile-communication (the HLR storing IMSI, subscribed services and current location area), how-incoming-calls-to-a-mobile-phone-are-handled-in-gsm (the HLR tracking the visited MSC/VLR to ease authentication, MSRN generation, the paging sequence, and the MSC checking subscriber data in the VLR before call set-up) — https://www.geeksforgeeks.org/gsm-in-wireless-communication/ , https://geeksforgeeks.org/traditional-wireless-mobile-communication , https://www.geeksforgeeks.org/how-incoming-calls-to-a-mobile-phone-are-handled-in-gsm/ . GeeksforGeeks has no article on the HSS, UDM or UDR, so Part B comes from the best available internet sources, all read for this note: the IMS HSS description (central database of subscription, location and identification information; private and public identities; IMS access parameters and service triggering information; SLF needed when more than one HSS exists) in "Cloudifying the 3GPP IP Multimedia Subsystem" — https://arxiv.org/pdf/1512.00434 ; Nick vs Networking, "5GC for EPC Folks" (HSS functions now split across UDM and AUSF) — https://nickvsnetworking.com/5gc-for-epc-folks-control-plane-signalling/ ; GfG 5G Network Architecture (UDM managing identity and access while UDR stores the data UDM uses; AUSF handling authentication and privacy) — https://www.geeksforgeeks.org/computer-networks/5g-network-architecture/ ; 5G Hub on the SIDF inside the UDM — https://5ghub.us/subscriber-privacy-in-5g-network/ ; the AuC storing a copy of the SIM secret key for authentication and radio-channel ciphering, from a USPTO authentication-centre patent background — https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/H1918 . The EIR white/grey/black list breakdown, SPR, ENUM, PEI and the Bangladesh MNP date are standard knowledge.*
+
+## Radio Communication Basics (dB, Link Budget, Propagation & Fading) (for BTCL AM syllabus) (0, 0)
+
+**Why it may come in exams:** "Radio Communication Basics" is its own line in the BTCL AM (Technical) syllabus. The marks here come from **small numerical questions** (dB conversions, path loss, Shannon capacity) and from **fading type definitions**. Both are easy once the few formulas below are memorised.
+
+*(Modulation schemes, multiplexing and spread spectrum are already covered in this file under **Signals & Modulation**, **Multiplexing** and **Spread Spectrum & CDMA** — this topic covers what those sections do not: power maths, link budget, propagation and fading.)*
+
+---
+
+### Part A — the decibel, and why engineers love it
+
+Radio powers vary enormously: a transmitter may send 20 watts and the receiver may get 0.000000001 watts. Writing those numbers is painful, so engineers use **logarithms**. The benefit is that **multiplication becomes addition** — a whole link can be worked out by adding and subtracting.
+
+| Unit | Meaning | Reference |
+|---|---|---|
+| **dB** | A **ratio** between two powers — a gain or a loss | No reference; it is relative |
+| **dBm** | An **absolute power**, referenced to **1 milliwatt** | **0 dBm = 1 mW** |
+| **dBW** | An absolute power referenced to **1 watt** | 0 dBW = 1 W = **30 dBm** |
+| **dBi** | Antenna gain compared with an **isotropic** (perfect point) radiator | — |
+| **dBd** | Antenna gain compared with a **half-wave dipole** | **dBi = dBd + 2.15** |
+
+**The formula:** `power in dB = 10 × log10(P2 / P1)`
+
+**The three numbers that answer most MCQs:**
+
+| Change | Means |
+|---|---|
+| **+3 dB** | Power **doubled** |
+| **-3 dB** | Power **halved** |
+| **+10 dB** | Power **×10** |
+| **+20 dB** | Power **×100** |
+| **0 dBm** | **1 mW** |
+
+**Worked example 1.** A transmitter outputs 2 W. What is that in dBm?
+2 W = 2000 mW. `10 × log10(2000) = 10 × 3.301 = **33 dBm**`.
+Quick check without a calculator: 1 W = 1000 mW = 30 dBm, and doubling adds 3 dB, so 2 W = 33 dBm. ✔
+
+**Worked example 2.** An amplifier has 13 dB gain and the input is 0 dBm. Output?
+`0 + 13 = 13 dBm`. And 13 dB = 10 dB + 3 dB = ×10 then ×2 = **×20**, so 1 mW becomes 20 mW. ✔
+
+**Worked example 3.** A cable loses 3 dB and an antenna gives 17 dBi. Net?
+`-3 + 17 = +14 dB`. **This is the whole point of dB — you just add.**
+
+---
+
+### Part B — free space path loss and the Friis equation
+
+As a radio wave spreads out, its power thins over the surface of an expanding sphere, so the received power falls with the **square of the distance**.
+
+**The Friis form, as GfG writes it:**
+
+```
+Pt / Pr = (4πd)² / (Gt · Gr · λ²)  =  (4πfd)² / (Gt · Gr · c²)
+```
+
+where **Pt** = transmit power, **Pr** = receive power, **d** = distance between the antennas, **λ** = wavelength, **f** = frequency, **Gt / Gr** = transmit and receive antenna gains, **c** = speed of light (≈ 3 × 10⁸ m/s).
+
+*(Note: GfG writes the ratio as Pt/Pr, which is the loss. The same relation written the other way round, Pr/Pt, is the gain. Check which way round a question wants before substituting.)*
+
+**The practical dB version — memorise this one:**
+
+```
+FSPL (dB) = 32.44 + 20·log10( d in km ) + 20·log10( f in MHz )
+```
+
+**Worked example.** A link runs 10 km at 900 MHz.
+- `20 × log10(10) = 20`
+- `20 × log10(900) = 20 × 2.954 = 59.1`
+- `FSPL = 32.44 + 20 + 59.1 = **111.5 dB**`
+
+**Two facts that fall straight out of the formula and are often asked:**
+- **Double the distance -> +6 dB more loss** (because 20·log10(2) = 6).
+- **Double the frequency -> +6 dB more loss.** This is exactly why **high-frequency mmWave 5G needs many small cells** while 900 MHz travels far — a point worth writing in any 5G answer.
+
+---
+
+### Part C — the link budget
+
+A **link budget** is an accounting of **all the gains and losses from the transmitter, through the medium, to the receiver**. Because everything is in dB, it is one addition sum:
+
+```
+Pr (dBm) = Pt (dBm) + Gt (dBi) + Gr (dBi) − FSPL (dB) − other losses (dB) − fade margin (dB)
+```
+
+| Term | Meaning |
+|---|---|
+| **Pt** | Transmit power |
+| **Gt, Gr** | Transmit and receive **antenna gains** |
+| **FSPL** | Free space path loss |
+| **Other losses** | Feeder/cable loss, connector loss, body loss, atmospheric and rain absorption |
+| **Fade margin** | Extra decibels kept in hand to survive **fading** |
+| **Receiver sensitivity** | The weakest signal the receiver can still decode |
+
+**The link works if `Pr` is greater than the receiver sensitivity.** The difference between them is the **system margin**.
+
+**Worked example.** Pt = 43 dBm, Gt = 17 dBi, Gr = 2 dBi, FSPL = 111.5 dB, cable loss 3 dB, fade margin 10 dB.
+`Pr = 43 + 17 + 2 − 111.5 − 3 − 10 = **−62.5 dBm**`
+If the receiver sensitivity is −100 dBm, there is **37.5 dB of margin**, so the link is comfortable.
+
+**Why a fade margin at all?** Because fading is random. Rather than predicting every fade, engineers simply **add some margin depending on the expected severity**. Mitigation techniques such as **antenna diversity or frequency hopping** reduce how much margin is needed.
+
+#### Noise — the floor you cannot go below
+Every resistor and every receiver generates **thermal noise**:
+
+```
+N = k · T · B
+```
+where **k = 1.38 × 10⁻²³ J/K** (Boltzmann's constant), **T** = temperature in kelvin, **B** = bandwidth in Hz.
+
+At room temperature this works out to a **noise floor of −174 dBm per hertz**. So:
+`Noise power (dBm) = −174 + 10·log10(B in Hz) + NF`, where **NF (noise figure)** is how much extra noise the receiver itself adds.
+
+**Worked example.** For a 20 MHz LTE channel: `−174 + 10·log10(20,000,000) = −174 + 73 = −101 dBm`. With a 5 dB noise figure the real floor is about **−96 dBm**.
+
+#### The quality measures
+
+| Term | Meaning |
+|---|---|
+| **SNR** | **S**ignal-to-**N**oise **R**atio |
+| **SINR** | Signal to **Interference + Noise** Ratio — the one that matters in cellular, because other cells interfere |
+| **C/I** | Carrier-to-Interference ratio |
+| **BER** | **B**it **E**rror **R**ate — fraction of bits received wrongly |
+| **EVM** | Error Vector Magnitude — how far the received symbol sits from where it should be |
+| **RSSI / RSRP / RSRQ** | Received signal strength indicators used in LTE measurement reports |
+
+---
+
+### Part D — channel capacity: Shannon vs Nyquist
+
+These two are constantly confused, and telling them apart is worth easy marks.
+
+| | **Nyquist** | **Shannon** |
+|---|---|---|
+| Formula | `C = 2 · B · log2(M)` | `C = B · log2(1 + S/N)` |
+| Assumes | A **noiseless** channel | A **noisy** channel |
+| Depends on | **Number of signal levels M** | **Signal-to-noise ratio** |
+| Tells you | The maximum rate for a given number of levels | The absolute theoretical ceiling |
+
+**Memory hook: Nyquist counts *levels*, Shannon counts *noise*.**
+
+**Worked example (Shannon).** B = 20 MHz, SNR = 30 dB.
+30 dB as a plain ratio = 10³ = 1000.
+`C = 20 × 10⁶ × log2(1001) ≈ 20 × 10⁶ × 9.97 ≈ **199 Mbps**`
+
+**Worked example (Nyquist).** B = 3000 Hz, 16 levels.
+`C = 2 × 3000 × log2(16) = 2 × 3000 × 4 = **24,000 bps**`
+
+**Useful shortcut:** SNR in dB divided by 3 gives roughly the bits per second per hertz, so 30 dB ≈ 10 bps/Hz. ✔ (matches the answer above)
+
+---
+
+### Part E — fading
+
+**Fading is the fluctuation of a radio signal's strength and quality over time and distance.** GfG attributes it to **multipath propagation, atmospheric conditions and moving objects in the transmission path**, and notes that the effect is **especially significant in high-frequency bands**.
+
+![Classification tree of fading: the box "Fading" splits into "Small Scale Fading" and "Large Scale Fading"; small scale fading splits further into "Multipath delay spread" and "Dopplers Spread", while large scale fading splits into "Path Loss" and "Shadowing"](images/fading-types-gfg.png)
+
+*This single tree is the skeleton of the whole topic, and if you can redraw it from memory you can answer almost any fading question. **Left branch = small scale**, caused by the signal arriving by several paths at once, changing over centimetres and microseconds. **Right branch = large scale**, caused by distance and big obstacles, changing over kilometres and minutes. (Diagram: GeeksforGeeks, "Fading in Wireless Communication".)*
+
+#### Small-scale fading
+Caused mainly by **multipath propagation** — reflection, diffraction and scattering. Signal strength varies over **short distances, from a few centimetres to a few metres**, and can change **within microseconds or less**. The effects are interference and distortion.
+
+**1. Multipath delay spread.** Copies of the signal arrive at different times, causing rapid amplitude and phase variation. If one symbol's echo overlaps the next symbol, you get **ISI (Inter-Symbol Interference)**. The **RMS delay spread** measures how spread out the arrivals are:
+- **Large RMS delay spread -> more frequency-selective channel**
+- **Small RMS delay spread -> flatter channel**
+
+**2. Doppler spread.** Relative motion between transmitter and receiver **shifts the signal frequency** (Doppler shift), producing rapid amplitude and phase change. **Doppler spread** measures how fast that shift is changing: **larger spread means the channel varies faster**.
+
+The Doppler shift itself is:
+```
+fd = (v · f) / c            (or equivalently v / λ)
+```
+**Worked example.** A train at 30 m/s (108 km/h) using a 1800 MHz carrier:
+`fd = (30 × 1800×10⁶) / (3×10⁸) = **180 Hz**`
+
+#### Large-scale fading
+Occurs when **obstacles block or shadow the wave**, causing large signal loss. It varies over **long distances (typically kilometres)** and changes **slowly, over seconds to minutes**. It affects the **whole signal**, not individual bits.
+
+**1. Path loss.** The reduction in power as the signal travels, depending on distance, frequency, obstacles and environment (the FSPL formula in Part B). **Mitigation:** raise transmit power, use directional antennas, or shorten the distance.
+
+**2. Shadowing.** Obstacles make the received power vary as the receiver moves. It is normally modelled as **log-normal**, with a mean and standard deviation set by the environment. **Mitigation:** diversity, or signal processing that estimates and compensates for it.
+
+#### Small-scale vs large-scale — GfG's comparison table
+
+| Parameter | **Small-Scale** | **Large-Scale** |
+|---|---|---|
+| Time variation | **Rapid** | **Slow** |
+| Cause | **Multipath** | **Obstacles and distance** |
+| Typical scale | **Centimetres to metres** | **Kilometres** |
+| Effect | Deep fades, interference, distortion | Reduced overall received power |
+| Mitigation | Equalization, diversity, adaptive modulation | Power control, antenna placement, repeaters, site diversity |
+
+#### Statistical fading models
+
+| Model | When it applies | Typical environment |
+|---|---|---|
+| **Rayleigh** | **No line of sight (NLOS)** — only scattered paths | **Dense urban areas** |
+| **Rician** | **A dominant line-of-sight component plus weaker multipath** | Indoors with reflective surfaces, open areas |
+| **Nakagami** | Moderate-to-severe multipath, a flexible general model | Mobile communication, satellite links |
+| **Weibull** | Channels whose fading conditions change over time | Varying environments |
+
+**The one-line exam answer: Rayleigh = NLOS, Rician = LOS present.**
+
+#### Two more classifications (not on the GfG page, but standard and often asked)
+| Pair | Distinction |
+|---|---|
+| **Flat vs frequency-selective** | **Flat**: the whole signal bandwidth fades together (delay spread small). **Frequency-selective**: some frequencies fade while others do not (delay spread large, causes ISI) |
+| **Fast vs slow** | **Fast**: the channel changes within one symbol (high Doppler). **Slow**: the channel stays steady over many symbols |
+
+#### Mitigation techniques (GfG list)
+- **Diversity** — combine several antennas, channels or paths carrying the same transmission (space, frequency, time and polarization diversity).
+- **Equalization** — digital signal processing that undoes the time dispersion caused by multipath or Doppler.
+- **Power control** — adjust transmit power to hold quality steady.
+- **Robust modulation and coding** — schemes such as QPSK or 16-QAM that tolerate more noise and distortion.
+- **Adaptive modulation** — change the modulation and data rate to match the channel.
+- **Antenna placement, repeaters and site diversity** — for large-scale fading.
+- (Standard additions: **OFDM**, which splits the channel into many narrow sub-carriers so that a frequency-selective channel looks flat to each one, and **MIMO / beamforming**.)
+
+#### Empirical propagation models to know by name
+- **Okumura-Hata** — the classic model for urban/suburban/rural path loss in the 150–1500 MHz range.
+- **COST-231 Hata** — the extension to 2000 MHz, used for PCS/3G planning.
+- **Friis** — free space only, the ideal case.
+
+---
+
+### Part F — antennas, bands and duplexing (quick reference)
+
+| Antenna term | Meaning |
+|---|---|
+| **Gain** | Combines the antenna's **directivity and efficiency**; how well it concentrates power in a chosen direction (transmit) or collects it (receive). Measured in **dBi** |
+| **Directivity** | How focused the radiation pattern is, ignoring losses |
+| **Beamwidth** | The angular width of the main lobe (usually at the −3 dB points) |
+| **VSWR** | Voltage Standing Wave Ratio — how well the antenna is matched. **Ideal = 1:1**, acceptable **below 1.5** |
+| **Return loss** | The dB version of the same idea — higher is better |
+| **Polarization** | Orientation of the wave: vertical, horizontal, or **cross/slant (±45°)** as used on mobile sectors |
+| **Isotropic** | A theoretical point source radiating equally in all directions — the 0 dBi reference |
+| **Half-wave dipole** | The practical reference antenna, **2.15 dBi** |
+| **Yagi** | Directional, used for point-to-point |
+| **Parabolic dish** | Very high gain, narrow beam, used for microwave backhaul |
+| **Sectoral panel** | What is actually on a mobile tower, typically covering 120° |
+
+**Frequency bands:**
+
+| Band | Range | Typical use |
+|---|---|---|
+| **HF** | 3–30 MHz | Long-distance shortwave |
+| **VHF** | **30–300 MHz** | FM radio, TV |
+| **UHF** | **300 MHz – 3 GHz** | **Most mobile: GSM 900/1800, LTE, sub-3 GHz 5G**, Wi-Fi 2.4 GHz |
+| **SHF** | **3–30 GHz** | Microwave backhaul, satellite, Wi-Fi 5 GHz, 5G mid-band |
+| **EHF** | **30–300 GHz** | **mmWave 5G**, very short range |
+
+**Duplexing and access:**
+- **FDD (Frequency Division Duplex):** uplink and downlink use **different frequencies**, simultaneously. Needs paired spectrum.
+- **TDD (Time Division Duplex):** uplink and downlink use the **same frequency at different times**. Needs accurate time synchronisation (see the backhaul topic).
+- **Multiple access:** **FDMA** (split by frequency), **TDMA** (split by time slots), **CDMA** (all share the band, separated by codes), **OFDMA** (many orthogonal sub-carriers — LTE and 5G).
+
+### Common exam traps & quick MCQ facts
+- **0 dBm = 1 mW. 30 dBm = 1 W.** **dB is a ratio; dBm is an absolute power.**
+- **+3 dB = double, −3 dB = half, +10 dB = ten times, +20 dB = hundred times.**
+- **dBi = dBd + 2.15.** A **half-wave dipole = 2.15 dBi**; an **isotropic antenna = 0 dBi**.
+- **FSPL (dB) = 32.44 + 20log10(d in km) + 20log10(f in MHz).**
+- **Doubling distance or doubling frequency each add 6 dB of loss.**
+- A link budget is just **addition in dB**; the link works if received power exceeds **receiver sensitivity**.
+- **Fade margin** is spare dB kept for fading; diversity and frequency hopping reduce how much is needed.
+- **Thermal noise N = kTB**, k = 1.38×10⁻²³; the **noise floor is −174 dBm/Hz**.
+- **Nyquist C = 2B·log2(M)** is for a **noiseless** channel; **Shannon C = B·log2(1+S/N)** is for a **noisy** one.
+- **Fading splits into small-scale (multipath delay spread, Doppler spread) and large-scale (path loss, shadowing).**
+- **Small-scale varies over centimetres-to-metres and microseconds; large-scale over kilometres and minutes.**
+- **Shadowing is modelled as log-normal.**
+- **Rayleigh = NLOS; Rician = LOS present.** Nakagami and Weibull are the flexible general models.
+- **Large RMS delay spread -> frequency-selective channel; small -> flat.**
+- **Doppler shift fd = v·f/c.** Higher speed or higher frequency means more Doppler.
+- **ISI is caused by multipath delay spread**, and **OFDM** is the standard cure.
+- **VSWR ideal is 1:1**, acceptable below 1.5.
+- **UHF = 300 MHz to 3 GHz** and carries most mobile service; **EHF = 30-300 GHz** is mmWave.
+- **FDD uses different frequencies; TDD uses different times** and therefore needs time synchronisation.
+- **Okumura-Hata** (150-1500 MHz) and **COST-231** (up to 2000 MHz) are the empirical path-loss models.
+
+### How to answer the previous questions
+This topic has no direct previous question of its own, but the existing **Bandwidth, Data Rate, Delay & Noise (Nyquist, Shannon)** topic in this file already carries many related numerical questions, and **Signals & Modulation** covers the waveform side. Likely MCQ forms here: "0 dBm equals?", "+3 dB means?", "Rayleigh fading occurs when?", "Which fading is caused by obstacles?", "Doppler shift formula?", "Shannon vs Nyquist — which uses SNR?". For a written answer use: why dB is used -> the dB table with a worked example -> FSPL formula and example -> the link budget sum with an example -> noise floor -> Shannon vs Nyquist -> the fading tree -> small vs large scale table -> fading models -> mitigation -> antenna and band reference.
+
+*Source (GfG): fading-in-wireless-communication (the definition of fading and its causes; the small-scale and large-scale split with the classification diagram; multipath delay spread, RMS delay spread and ISI; Doppler spread; path loss with the Friis/free-space formula in both λ and f forms; shadowing as log-normal; the Rayleigh, Rician, Nakagami and Weibull models; the small-scale versus large-scale comparison table; and the mitigation list of diversity, equalization, power control, robust and adaptive modulation, antenna placement, repeaters and site diversity) — https://www.geeksforgeeks.org/fading-in-wireless-communication/ . GeeksforGeeks has no dedicated link-budget or decibel article, so Parts A, C and D come from the best available internet sources, all read for this note: the link budget as an accounting of all gains and losses through the medium including propagation attenuation, antenna gains and feedline losses, and antenna gain as directivity combined with electrical efficiency — https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10390317 ; the Friis equation written in log scale (received dBm = transmit dBm + gains in dBi + 20log10(λ/4πd)) and the practice of adding a margin for randomly varying fading — https://arxiv.org/pdf/2211.16850 , https://arxiv.org/pdf/0804.2708 . The 32.44 constant form of FSPL, the kTB noise floor of −174 dBm/Hz, the Shannon and Nyquist formulas, the flat/frequency-selective and fast/slow classifications, the antenna reference table, the frequency band ranges, FDD/TDD and the Okumura-Hata and COST-231 model names are standard textbook knowledge.*
