@@ -9826,13 +9826,9 @@ A **CDN** is "a distributed network of servers designed to improve the **speed, 
 ### Load balancer vs CDN
 A load balancer spreads requests among servers **in one site (or a few)**; a CDN spreads **content** to many geographically distributed edge servers. CDN is about distance and caching; load balancer is about sharing work.
 
-```mermaid
-flowchart LR
-  U["Users"] --> LB["Load balancer"]
-  LB --> S1["Server 1"]
-  LB --> S2["Server 2"]
-  LB --> S3["Server 3"]
-```
+![Load balancing diagram titled With Load Balancing: five client laptops on the left all send their requests into a single load balancer in the middle, which distributes them outward to Server 1, Server 2, Server 3 and Server 4 on the right](images/load-balancer.webp)
+
+*Every client talks to **one address — the load balancer** — and never knows which server actually answered. That gives three things at once: **scalability** (add Server 5 without telling the clients), **availability** (if Server 2 dies the balancer stops sending it traffic) and **even load**. Common distribution algorithms are **round robin, least connections, weighted round robin and IP hash**; health checks are what let it detect a dead server. A **reverse proxy** sits in the same place but its purpose is caching, TLS termination and hiding the servers, while a **CDN** pushes copies of static content to edge locations near the user. (Diagram: GeeksforGeeks, "What is Load Balancer?".)*
 The balancer hands each request to a healthy server so no single server is overloaded.
 
 ### Common exam traps & quick MCQ facts
@@ -10123,13 +10119,9 @@ Capture only networks you own or have **written permission** to test. Sniffing o
 | Decoding | Rich, layer-by-layer | Basic text |
 | Best for | Analysis, learning | Quick capture on servers |
 
-```mermaid
-flowchart LR
-  N["Network traffic"] --> NIC["Network card in promiscuous mode"]
-  NIC --> W["Wireshark capture (.pcap)"]
-  W --> F["Filter and decode by layer"]
-  F --> A["Analysis"]
-```
+![Wireshark capture window showing the three standard panes: the top packet list pane with one row per captured packet, the middle packet details pane showing the protocol layers of the selected packet expanded as a tree, and the bottom packet bytes pane showing the raw hexadecimal and ASCII data](images/wireshark-capture.webp)
+
+*This is the window you are asked to describe. **Top pane — packet list**, one line per packet with time, source, destination and protocol. **Middle pane — packet details**, the selected packet broken open layer by layer (Ethernet, IP, TCP, application), which is the OSI model made visible. **Bottom pane — packet bytes**, the raw hex and ASCII. To capture every packet on the segment and not just your own, the network card must be in **promiscuous mode**, and captures are saved in **.pcap** files. Note the difference: a **capture filter** decides what is recorded in the first place, while a **display filter** only hides what is already recorded. (Screenshot: GeeksforGeeks, "Wireshark - Packet Capturing and Analyzing".)*
 The tool copies packets from the wire, applies filters and decodes each layer so a person can read it.
 
 ### Common exam traps & quick MCQ facts
