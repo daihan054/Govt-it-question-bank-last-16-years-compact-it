@@ -8157,13 +8157,9 @@ mmWave is radio spectrum of about **30-300 GHz** (wavelength 1-10 mm). 5G uses p
 - **Uses for IoT:** fast data for dense sensors in factories and cities; precise **radar sensing** (motion, gesture, distance, vital signs) using mmWave radar; wireless backhaul for small cells; narrow beams give little interference.
 - **Challenges:** line-of-sight need, hardware cost, securing huge numbers of devices.
 
-```mermaid
-flowchart LR
-  S["Sensor (sensing layer)"] --> G["Gateway (network layer)"]
-  G --> C["Cloud (processing layer)"]
-  C --> U["User app (application layer)"]
-  U --> A["Actuator (control)"]
-```
+![Four stage IoT architecture stacked from bottom to top: Sensing Layer (physical object, sensor and actuator) for data gathering, Network Layer (Internet gateway and network technology) for data transmission, Data Processing Layer (processing unit, data analytics and decision unit) to process information, and Application Layer (smart applications and management); an arrow on the left shows data flowing in both directions](images/iot-architecture.webp)
+
+*Read it bottom to top and the labels on the right tell you each layer's one job: **gather, transmit, process, present**. The **Sensing Layer** is the physical sensors and actuators; the **Network Layer** is the gateway and the connectivity (Wi-Fi, Zigbee, LoRaWAN, 5G); the **Data Processing Layer** is where analytics and decisions happen, at the edge or in the cloud; the **Application Layer** is the app the user actually touches. Note the arrow runs **both ways** — sensors send data up, and commands travel back down to actuators. Some books collapse this into a **3-layer model** (perception, network, application) by folding processing into the network layer. (Diagram: GeeksforGeeks, "Architecture of Internet of Things (IoT)".)*
 A sensor sends data through a gateway to the cloud. The user sees it and can send a command back to a device.
 
 ### Common exam traps & quick MCQ facts
@@ -8891,18 +8887,9 @@ PCs always use the virtual IP. Router B silently takes over if Router A stops an
 | **Distribution layer** | Boundary between access and core; **aggregates** traffic from many access switches | Routing (OSPF/EIGRP), **ACLs** (policy-based filtering), redundancy, load balancing, inter-VLAN routing |
 | **Core layer** | The **backbone**; moves traffic between distribution blocks as fast as possible | High-speed switching only; avoids CPU-heavy security/filtering; built for reliability and fault tolerance |
 
-```mermaid
-flowchart TD
-    Core["Core Layer - high-speed backbone"]
-    D1["Distribution Layer - routing, ACL, redundancy"]
-    D2["Distribution Layer - routing, ACL, redundancy"]
-    A1["Access Layer - end-user switches"]
-    A2["Access Layer - end-user switches"]
-    Core --> D1
-    Core --> D2
-    D1 --> A1
-    D2 --> A2
-```
+![Three-layer hierarchical network design: at the top the Core Layer with high-speed servers connecting to the Internet, in the middle the Distribution Layer with two routers cross-linked redundantly to the core, and at the bottom the Access Layer with switches and access points connecting end-user laptops](images/hierarchical-network-design.png)
+
+*Each layer has exactly one job, and exams ask you to match them. **Access Layer** — plugs the end users in (Layer 2 switches, access points, port security). **Distribution Layer** — the policy layer, doing routing between VLANs, ACLs and filtering, and aggregating the access switches. **Core Layer** — the backbone, built for nothing but **switching large volumes as fast as possible**, so no filtering is done here. Notice the **crossed links between distribution and core**: that redundancy is deliberate, so any single device or link can fail without cutting the network. In small offices the distribution and core are merged into one device, which is called a **collapsed core**. (Diagram: GeeksforGeeks, "Three-Layer Hierarchical Model in Cisco".)*
 
 - **Collapsed core (2-tier design):** in a small office or branch, distribution and core are merged into one device. Cheaper and simpler but keeps most benefits of the 3-tier model.
 - **Benefits of the hierarchy:** easier fault isolation, simpler troubleshooting, scalability (add a block without touching others), predictable performance, cost saving (use cheap switches at the access layer), policy applied in one layer.
@@ -10030,11 +10017,9 @@ Introduced by the **IETF in 2014** for **constrained environments**. A **web-bas
 ### Security issues (defensive view)
 Weak default passwords, no updates, open services, **botnets** (e.g. Mirai). Fixes: TLS for MQTT/CoAP (DTLS), strong unique logins, regular firmware updates, network segmentation.
 
-```mermaid
-flowchart LR
-  P["Sensor (publisher)"] -->|"publish topic: temp"| B["MQTT broker"]
-  B -->|"deliver"| S["App (subscriber)"]
-```
+![MQTT publish-subscribe model diagram: publishers send messages on a topic to a central broker, and the broker forwards each message to the clients that have subscribed to that topic](images/mqtt-pub-sub.png)
+
+*The point of publish-subscribe is that **the publisher and the subscriber never know about each other** — they only know the **broker** and the **topic** name. A sensor publishes to a topic such as `home/room1/temperature`; anything subscribed to that topic receives it. This decoupling is why MQTT suits IoT: a sensor can be asleep or offline and the broker will **buffer messages** for it. MQTT runs **over TCP**, is deliberately lightweight for low-bandwidth devices, and offers three **QoS levels — 0 at most once, 1 at least once, 2 exactly once**. Compare with **CoAP**, which is UDP-based and uses a request-response style instead. (Diagram: GeeksforGeeks, "Message Queue Telemetry Transport Protocol (MQTT)".)*
 Sensors do not talk to apps directly. They send to the broker, which forwards each message to everyone who subscribed to that topic.
 
 ### Common exam traps & quick MCQ facts
