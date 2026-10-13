@@ -16,7 +16,7 @@
 - Technical questions in this bank are **83% in English** (266 of 320 in the networks MCQ file), so this digest is written in English. General-knowledge questions on BTCL papers are usually in Bangla — topic 18 therefore keeps Bangla terms.
 - Negative marking is expected, so each question has exactly one defensible answer; the distractors are plausible, not silly.
 
-**Progress:** topics 1–7 of 20 complete (140 of 400 questions).
+**Progress:** topics 1–10 of 20 complete (200 of 400 questions).
 
 ---
 
@@ -1305,5 +1305,557 @@
 
     answer: d — NFVI  
     explanation: NFVI is the infrastructure being managed, not part of the management and orchestration layer itself. This is the most common trap in NFV questions.
+
+---
+
+## 8. Cloud Radio Access Networks (C-RAN) & Open Radio Access Networks (O-RAN) (20) [hand-note/computer-networks.md → Cloud RAN (C-RAN) & Open RAN (O-RAN)]
+
+1. **In C-RAN, which element performs the centralized baseband processing?**  
+   (a) RRH  
+   (b) BBU  
+   (c) Antenna  
+   (d) Optical splitter
+
+   answer: b — BBU  
+   explanation: The Baseband Unit is pooled centrally, while the RRH stays on the tower and handles the radio frequency front end.
+
+2. **The two parts into which C-RAN splits a traditional base station are —**  
+   (a) CU and DU  
+   (b) BBU and RRH  
+   (c) MME and S-GW  
+   (d) NFVO and VIM
+
+   answer: b — BBU and RRH  
+   explanation: CU and DU is the later 5G/O-RAN disaggregation; C-RAN's original split is BBU and RRH, joined by fronthaul.
+
+3. **In the "fully centralized" C-RAN structure —**  
+   (a) the physical and MAC layers both move to the BBU  
+   (b) the physical layer stays at the RRU  
+   (c) nothing is centralized  
+   (d) only the antenna is centralized
+
+   answer: a — the physical and MAC layers both move to the BBU  
+   explanation: This eases operation and maintenance but places the heaviest load on the fronthaul.
+
+4. **In the "partially centralized" C-RAN structure, the MAC layer runs at the —**  
+   (a) BBU  
+   (b) RRU  
+   (c) core network  
+   (d) handset
+
+   answer: b — RRU  
+   explanation: Keeping MAC at the RRU reduces the RRU-to-BBU communication overhead.
+
+5. **Network virtualization in C-RAN happens at the level of the —**  
+   (a) antenna  
+   (b) BBU pool  
+   (c) handset  
+   (d) core router
+
+   answer: b — BBU pool  
+   explanation: Each BBU becomes a virtual node on shared physical hardware, with virtual links to the remote radio units.
+
+6. **Which is NOT an advantage of C-RAN?**  
+   (a) Energy efficiency  
+   (b) Resource pooling and sharing  
+   (c) Very low fronthaul bandwidth requirement  
+   (d) Centralized management
+
+   answer: c — Very low fronthaul bandwidth requirement  
+   explanation: High fronthaul bandwidth is C-RAN's biggest *problem*, not a benefit.
+
+7. **The main risk of centralizing baseband processing in C-RAN is —**  
+   (a) a single point of failure at the central unit  
+   (b) weaker antennas  
+   (c) more spectrum needed  
+   (d) shorter battery life in handsets
+
+   answer: a — a single point of failure at the central unit  
+   explanation: A failure or security breach at the centre can affect every connected site.
+
+8. **The opposite of C-RAN, where each tower keeps its own full base station, is called —**  
+   (a) D-RAN  
+   (b) V-RAN  
+   (c) O-RAN  
+   (d) E-RAN
+
+   answer: a — D-RAN  
+   explanation: Distributed RAN is the traditional arrangement.
+
+9. **The O-RAN Alliance was formed in —**  
+   (a) 2008  
+   (b) 2012  
+   (c) 2018  
+   (d) 2022
+
+   answer: c — 2018  
+   explanation: It is an operator-led body created to open up RAN interfaces and end vendor lock-in.
+
+10. **The primary motivation behind O-RAN is to —**  
+    (a) increase transmitter power  
+    (b) end vendor lock-in through open, standardized interfaces  
+    (c) replace optical fibre  
+    (d) remove the core network
+
+    answer: b — end vendor lock-in through open, standardized interfaces  
+    explanation: Traditional RAN tightly couples hardware and software from one vendor, which raises cost and slows innovation.
+
+11. **In O-RAN, the O-RU hosts —**  
+    (a) RRC and PDCP  
+    (b) RLC, MAC and High-PHY  
+    (c) Low-PHY and RF processing  
+    (d) the 5G core functions
+
+    answer: c — Low-PHY and RF processing  
+    explanation: The O-RU handles FFT/iFFT and PRACH extraction based on the lower-layer functional split.
+
+12. **The O-DU hosts which protocol layers?**  
+    (a) RRC and SDAP  
+    (b) RLC, MAC and High-PHY  
+    (c) Low-PHY and RF  
+    (d) NAS
+
+    answer: b — RLC, MAC and High-PHY  
+    explanation: The O-DU does the time-critical work such as scheduling and HARQ.
+
+13. **The O-CU-CP hosts —**  
+    (a) RRC and the control-plane part of PDCP  
+    (b) SDAP and user-plane PDCP  
+    (c) Low-PHY  
+    (d) MAC
+
+    answer: a — RRC and the control-plane part of PDCP  
+    explanation: The O-CU-UP hosts the user-plane PDCP and SDAP instead.
+
+14. **Which interface carries policies from the Non-RT RIC to the Near-RT RIC?**  
+    (a) E2  
+    (b) A1  
+    (c) O1  
+    (d) F1
+
+    answer: b — A1  
+    explanation: A1 lets the Non-RT RIC supply policies, AI/ML models and enrichment information.
+
+15. **Which interface connects the Near-RT RIC to the E2 nodes (O-CU and O-DU)?**  
+    (a) A1  
+    (b) O1  
+    (c) E2  
+    (d) O2
+
+    answer: c — E2  
+    explanation: E2 carries near-real-time telemetry and control actions driven by xApps.
+
+16. **The O1 interface is used for —**  
+    (a) FCAPS management of O-RAN elements from the SMO  
+    (b) carrying user data  
+    (c) radio transmission  
+    (d) billing
+
+    answer: a — FCAPS management of O-RAN elements from the SMO  
+    explanation: FCAPS means Fault, Configuration, Accounting, Performance and Security.
+
+17. **The O2 interface connects the SMO to the —**  
+    (a) O-RU  
+    (b) O-Cloud  
+    (c) handset  
+    (d) HSS
+
+    answer: b — O-Cloud  
+    explanation: O2 orchestrates the virtualised cloud resources on which the O-CU, O-DU and RIC run.
+
+18. **xApps run on which controller, and over what timescale?**  
+    (a) Non-RT RIC, above 1 second  
+    (b) Near-RT RIC, about 10 ms to 1 second  
+    (c) SMO, hours  
+    (d) O-RU, microseconds
+
+    answer: b — Near-RT RIC, about 10 ms to 1 second  
+    explanation: rApps are the slower counterpart, running on the Non-RT RIC above 1 second.
+
+19. **The Non-RT RIC is located inside the —**  
+    (a) O-DU  
+    (b) SMO  
+    (c) O-Cloud  
+    (d) O-RU
+
+    answer: b — SMO  
+    explanation: The Non-RT RIC is a component service of the Service Management and Orchestration framework, and it handles AI/ML training and policy creation.
+
+20. **The functional split used on the O-RAN Open Fronthaul is —**  
+    (a) Option 2  
+    (b) Option 7-2x  
+    (c) Option 1  
+    (d) Option 8 only
+
+    answer: b — Option 7-2x  
+    explanation: Option 7-2x is an intra-PHY split between O-DU and O-RU. Option 2 (PDCP/RLC) is the CU-to-DU split carried by F1.
+
+---
+
+## 9. 5G Network Slicing (20) [hand-note/computer-networks.md → 5G Architecture, Network Slicing & Edge Computing]
+
+1. **Network slicing means —**  
+   (a) splitting a physical network into multiple logical networks, each tuned to a service  
+   (b) cutting optical fibre into segments  
+   (c) dividing spectrum into channels  
+   (d) splitting a cell into sectors
+
+   answer: a — splitting a physical network into multiple logical networks, each tuned to a service  
+   explanation: Each slice can have its own bandwidth, delay, security and mobility characteristics.
+
+2. **The standardized SST value for eMBB is —**  
+   (a) 1  
+   (b) 2  
+   (c) 3  
+   (d) 4
+
+   answer: a — 1  
+   explanation: 3GPP TS 23.501 §5.15.2.2 defines SST 1 = eMBB, 2 = URLLC, 3 = MIoT, 4 = V2X, 5 = HMTC, 6 = HDLLC, 7 = GBRSS. Some lecture slides swap 2 and 3 — follow the specification.
+
+3. **The standardized SST value for URLLC is —**  
+   (a) 1  
+   (b) 2  
+   (c) 3  
+   (d) 5
+
+   answer: b — 2  
+   explanation: SST 2 is Ultra-Reliable Low-Latency Communication, for robotics, smart grid and remote control.
+
+4. **The standardized SST value for massive IoT (MIoT / mMTC) is —**  
+   (a) 1  
+   (b) 2  
+   (c) 3  
+   (d) 4
+
+   answer: c — 3  
+   explanation: MIoT serves high connection-density services such as smart city and smart agriculture.
+
+5. **S-NSSAI consists of —**  
+   (a) SST only  
+   (b) SST and SD  
+   (c) SD only  
+   (d) MCC and MNC
+
+   answer: b — SST and SD  
+   explanation: The Slice/Service Type is mandatory; the Slice Differentiator is optional.
+
+6. **Two slices with the same SST are distinguished by their —**  
+   (a) SST  
+   (b) SD (Slice Differentiator)  
+   (c) NSSF  
+   (d) GUTI
+
+   answer: b — SD (Slice Differentiator)  
+   explanation: The SD complements the SST to separate multiple slices of the same type, for example two eMBB slices for different enterprise customers.
+
+7. **The maximum number of S-NSSAIs in an NSSAI signalled between the UE and the network is —**  
+   (a) 4  
+   (b) 8  
+   (c) 16  
+   (d) 32
+
+   answer: b — 8  
+   explanation: 3GPP allows up to eight S-NSSAIs in the NSSAI carried in signalling between the UE and the network.
+
+8. **Which 5G core function selects the network slice for a subscriber?**  
+   (a) AMF  
+   (b) SMF  
+   (c) NSSF  
+   (d) NRF
+
+   answer: c — NSSF  
+   explanation: The Network Slice Selection Function picks the slice; the NRF is the directory of network functions.
+
+9. **Which pair of technologies makes network slicing possible?**  
+   (a) SDN and NFV  
+   (b) GSM and GPRS  
+   (c) CPRI and eCPRI  
+   (d) SS7 and ISUP
+
+   answer: a — SDN and NFV  
+   explanation: Together they create and manage multiple virtual networks over shared physical infrastructure.
+
+10. **End-to-end slicing covers which three domains?**  
+    (a) RAN, transport and core  
+    (b) Handset, SIM and tower  
+    (c) Voice, data and SMS  
+    (d) CAPEX, OPEX and billing
+
+    answer: a — RAN, transport and core  
+    explanation: Each of the three can be sliced independently, and a true slice spans all three.
+
+11. **Which slice type suits remote robotic surgery?**  
+    (a) eMBB  
+    (b) URLLC  
+    (c) mMTC  
+    (d) GBRSS
+
+    answer: b — URLLC  
+    explanation: Surgery needs ultra-low latency and extreme reliability rather than raw throughput.
+
+12. **Which slice type suits a city-wide smart water-meter deployment?**  
+    (a) eMBB  
+    (b) URLLC  
+    (c) mMTC / MIoT  
+    (d) V2X
+
+    answer: c — mMTC / MIoT  
+    explanation: Huge numbers of low-power devices sending tiny messages is exactly the mMTC profile.
+
+13. **The URLLC latency and reliability targets are approximately —**  
+    (a) 1 ms and 99.999%  
+    (b) 100 ms and 90%  
+    (c) 1 s and 99%  
+    (d) 10 ms and 50%
+
+    answer: a — 1 ms and 99.999%  
+    explanation: These are the headline IMT-2020 targets for ultra-reliable low-latency communication.
+
+14. **mMTC targets a connection density of about —**  
+    (a) 1,000 devices per km²  
+    (b) 10,000 devices per km²  
+    (c) 1,000,000 devices per km²  
+    (d) 100 devices per km²
+
+    answer: c — 1,000,000 devices per km²  
+    explanation: One million devices per square kilometre is the IMT-2020 mMTC target.
+
+15. **Slice isolation means that —**  
+    (a) one slice cannot be accessed from another without authorization  
+    (b) slices use separate physical fibre  
+    (c) slices cannot use the same base station  
+    (d) each slice needs its own spectrum licence
+
+    answer: a — one slice cannot be accessed from another without authorization  
+    explanation: Slices are logically separated, which is a key security benefit for critical applications.
+
+16. **Which statement about slicing and physical infrastructure is TRUE?**  
+    (a) Every slice needs its own physical network  
+    (b) Many slices share the same physical infrastructure  
+    (c) Slicing works only in the RAN  
+    (d) Slicing requires 2G fallback
+
+    answer: b — Many slices share the same physical infrastructure  
+    explanation: That shared-infrastructure efficiency is the whole commercial point of slicing.
+
+17. **The SST value standardized for V2X is —**  
+    (a) 2  
+    (b) 3  
+    (c) 4  
+    (d) 6
+
+    answer: c — 4  
+    explanation: SST 4 is Vehicle-to-Everything in TS 23.501.
+
+18. **MEC stands for —**  
+    (a) Multi-access Edge Computing  
+    (b) Mobile Equipment Controller  
+    (c) Media Encoding Codec  
+    (d) Modulation Error Correction
+
+    answer: a — Multi-access Edge Computing  
+    explanation: Defined by ETSI, it places computing at the network edge and is often combined with slicing for low-latency services.
+
+19. **Network slicing supports a business model in which an MVNO —**  
+    (a) gets its own logical network without owning physical infrastructure  
+    (b) must build its own towers  
+    (c) must buy spectrum  
+    (d) can only resell SIM cards
+
+    answer: a — gets its own logical network without owning physical infrastructure  
+    explanation: Slicing lets operators offer tailored virtual networks to MVNOs and enterprise customers, reducing time to market.
+
+20. **A challenge of network slicing is —**  
+    (a) the management complexity of shared network functions and lifecycle orchestration  
+    (b) that it needs analogue radios  
+    (c) that it cannot work with NFV  
+    (d) that it reduces security
+
+    answer: a — the management complexity of shared network functions and lifecycle orchestration  
+    explanation: Sharing a function across slices saves resources but complicates management; dedicated functions simplify things but waste resources.
+
+---
+
+## 10. Packet Switching and Call Control (20) [hand-note/computer-networks.md → Switching (Circuit vs Packet) · Call Flow, Session Management & Mobility Control · IMS Architecture for Voice & Multimedia Switching]
+
+1. **In the datagram approach to packet switching —**  
+   (a) a path is set up before transmission  
+   (b) each packet is routed independently and may take a different path  
+   (c) all packets follow one fixed circuit  
+   (d) no addressing is needed
+
+   answer: b — each packet is routed independently and may take a different path  
+   explanation: The virtual-circuit approach instead fixes one path for all packets of a session.
+
+2. **Packet switching uses which forwarding technique at each node?**  
+   (a) Store-and-forward  
+   (b) Cut-through only  
+   (c) Analogue relay  
+   (d) Frequency conversion
+
+   answer: a — Store-and-forward  
+   explanation: Each node receives the whole packet, checks it, then forwards it.
+
+3. **Which delay exists in packet switching but NOT in circuit switching once the circuit is set up?**  
+   (a) Propagation delay  
+   (b) Queuing delay  
+   (c) Transmission delay  
+   (d) Signal delay
+
+   answer: b — Queuing delay  
+   explanation: Packets wait in buffers when a link is busy; a reserved circuit has no such contention.
+
+4. **The main disadvantage of circuit switching is —**  
+   (a) poor voice quality  
+   (b) wasted capacity when the channel is idle  
+   (c) variable delay  
+   (d) packet loss
+
+   answer: b — wasted capacity when the channel is idle  
+   explanation: The circuit stays reserved even during silence, which is why it suits voice but not bursty data.
+
+5. **In the PSTN, which signalling system sets up and tears down calls?**  
+   (a) SS7 with ISUP  
+   (b) SIP  
+   (c) Diameter  
+   (d) RTP
+
+   answer: a — SS7 with ISUP  
+   explanation: ISUP is the ISDN User Part of SS7, used for trunk call control between exchanges.
+
+6. **In an all-IP network, the protocol used to set up, modify and end multimedia sessions is —**  
+   (a) SIP  
+   (b) RTP  
+   (c) SNMP  
+   (d) FTP
+
+   answer: a — SIP  
+   explanation: SIP is signalling only; the media itself travels over RTP.
+
+7. **SIP is defined in which RFC, and uses which default port?**  
+   (a) RFC 3261, port 5060  
+   (b) RFC 791, port 80  
+   (c) RFC 2616, port 443  
+   (d) RFC 1034, port 53
+
+   answer: a — RFC 3261, port 5060  
+   explanation: Port 5061 is used for SIP over TLS.
+
+8. **Which protocol actually carries the voice packets in a VoIP call?**  
+   (a) SIP  
+   (b) RTP  
+   (c) SDP  
+   (d) Diameter
+
+   answer: b — RTP  
+   explanation: RTP carries the media and RTCP reports on its quality; SDP describes the media inside SIP messages.
+
+9. **The SIP method used to initiate a call is —**  
+   (a) REGISTER  
+   (b) INVITE  
+   (c) BYE  
+   (d) OPTIONS
+
+   answer: b — INVITE  
+   explanation: REGISTER binds a user to a location, INVITE starts a session and BYE ends it.
+
+10. **The SIP response "180" means —**  
+    (a) Trying  
+    (b) Ringing  
+    (c) OK  
+    (d) Busy
+
+    answer: b — Ringing  
+    explanation: 100 Trying, 180 Ringing, 183 Session Progress and 200 OK are the common provisional and final responses.
+
+11. **In a SIP call, the final acknowledgement that completes the three-way handshake is —**  
+    (a) ACK  
+    (b) BYE  
+    (c) CANCEL  
+    (d) PRACK
+
+    answer: a — ACK  
+    explanation: The sequence is INVITE → 200 OK → ACK; BYE ends the established session.
+
+12. **SDP inside a SIP message is used to —**  
+    (a) describe the media: codec, IP address and port  
+    (b) encrypt the call  
+    (c) authenticate the subscriber  
+    (d) route the packets
+
+    answer: a — describe the media: codec, IP address and port  
+    explanation: SDP is the Session Description Protocol, carried in the SIP message body.
+
+13. **In IMS, the first point of contact for the user's handset is the —**  
+    (a) P-CSCF  
+    (b) I-CSCF  
+    (c) S-CSCF  
+    (d) HSS
+
+    answer: a — P-CSCF  
+    explanation: The P-CSCF is the gateway into the IMS core, applies IPSec security and does not change for the whole registration.
+
+14. **Which CSCF queries the HSS to find out which S-CSCF serves a subscriber?**  
+    (a) P-CSCF  
+    (b) I-CSCF  
+    (c) S-CSCF  
+    (d) BGCF
+
+    answer: b — I-CSCF  
+    explanation: The I-CSCF is the entry point from outside and performs the HSS lookup over the Cx interface. It also provides topology hiding.
+
+15. **The SIP registrar and central session controller in IMS is the —**  
+    (a) P-CSCF  
+    (b) I-CSCF  
+    (c) S-CSCF  
+    (d) MGCF
+
+    answer: c — S-CSCF  
+    explanation: The S-CSCF registers users, holds the service profile and decides which application servers a request must pass through.
+
+16. **In VoLTE, the dedicated bearer carrying the voice media uses —**  
+    (a) QCI 1  
+    (b) QCI 5  
+    (c) QCI 9  
+    (d) QCI 8
+
+    answer: a — QCI 1  
+    explanation: QCI 1 is the GBR conversational-voice bearer. QCI 5 is the non-GBR bearer used for IMS *signalling*, and QCI 9 is default best-effort data.
+
+17. **CSFB (Circuit Switched Fallback) means the handset —**  
+    (a) drops to 2G/3G to make a voice call, then returns to LTE  
+    (b) keeps the call on LTE  
+    (c) uses Wi-Fi for voice  
+    (d) rejects the call
+
+    answer: a — drops to 2G/3G to make a voice call, then returns to LTE  
+    explanation: It is simple but gives slow call setup, which is why operators moved to VoLTE.
+
+18. **SRVCC is used to —**  
+    (a) hand an ongoing VoLTE call down to the 2G/3G circuit network  
+    (b) start a video call  
+    (c) register a subscriber  
+    (d) compress voice
+
+    answer: a — hand an ongoing VoLTE call down to the 2G/3G circuit network  
+    explanation: Single Radio Voice Call Continuity prevents a drop when the user leaves LTE coverage mid-call.
+
+19. **Which node converts SIP signalling to ISUP so IMS can interwork with the PSTN?**  
+    (a) MGCF  
+    (b) BGCF  
+    (c) P-CSCF  
+    (d) MRF
+
+    answer: a — MGCF  
+    explanation: The BGCF only chooses *where* to break out; the MGCF does the signalling conversion and the media gateway converts the media.
+
+20. **In an IMS call, the voice media between two handsets travels —**  
+    (a) through every CSCF in the signalling path  
+    (b) directly between the endpoints over RTP, not through the CSCFs  
+    (c) through the HSS  
+    (d) over SS7 links
+
+    answer: b — directly between the endpoints over RTP, not through the CSCFs  
+    explanation: Signalling zig-zags through the CSCFs, but the media takes a direct path. This separation of signalling and media is the single most tested idea about IMS.
 
 ---
