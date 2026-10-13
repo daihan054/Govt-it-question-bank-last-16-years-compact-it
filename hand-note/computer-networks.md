@@ -7649,14 +7649,9 @@ Data is bursty (short bursts, long silence). Packet switching lets many users sh
 - **First WAN packet-switching network with distributed control:** **ARPANET** (one of the first to use TCP/IP).
 - **"Delivery delayed because data must be stored at each node"** = message switching / store-and-forward.
 
-```mermaid
-flowchart LR
-  A["Sender"] --> N1["Switch 1"]
-  N1 --> N2["Switch 2"]
-  N2 --> B["Receiver"]
-  N1 -.-> N3["Switch 3"]
-  N3 -.-> N2
-```
+![Circuit switching diagram: node A connects through switch P1, then P2, then P4, then P6 to node B, forming one dedicated path through the network while the alternative route through P3 and P5 stays unused](images/circuit-switching.webp)
+
+*Trace the single bold path **A -> P1 -> P2 -> P4 -> P6 -> B**: in **circuit switching** that path is reserved for the whole call and no one else may use it, even during silence. The lower route through P3 and P5 sits idle. In **packet switching** there is no reservation — each packet is forwarded independently and successive packets may take different routes, so the link is shared and nothing is wasted during pauses. That is the entire trade-off: **circuit switching gives guaranteed, steady quality but wastes capacity; packet switching uses capacity efficiently but adds variable queuing delay**. (Diagram: GeeksforGeeks, "Circuit Switching in Computer Network".)*
 In circuit switching only the solid path is reserved. In packet switching packets may also take the dotted path.
 
 ### Common exam traps & quick MCQ facts
@@ -8851,14 +8846,9 @@ Routers: R1 priority 110 IP 192.168.1.2; R2 priority 100 IP 192.168.1.3; R3 prio
 - **Benefits:** high availability, automatic failover, no host reconfiguration, one stable gateway address.
 - **Limits:** HSRP and GLBP are Cisco-only; HSRP/VRRP leave the standby router idle (wasted capacity); needs careful priority and tracking design.
 
-```mermaid
-flowchart TD
-  PC["PCs (gateway = virtual IP)"] --> V["Virtual IP 192.168.1.1"]
-  V --> M["Router A (Master / Active)"]
-  V -.-> B["Router B (Backup / Standby)"]
-  M --> I["Internet"]
-  B -.-> I
-```
+![First-hop redundancy topology: a client PC with IP 10.1.1.128 and gateway 10.1.1.100 connects through Switch 0 to two routers, R1 on 10.1.1.1/24 and R2 on 10.1.1.2/24, both of which share the virtual IP 10.1.1.100 and connect upward to the cloud](images/hsrp-virtual-ip.png)
+
+*The key detail is in the client's settings: its **default gateway is 10.1.1.100, which is not the real address of either router** — it is a **virtual IP shared by R1 and R2**. One router is **Active (HSRP) or Master (VRRP)** and actually forwards; the other sits as **Standby or Backup**, listening to hello messages. If the active router dies, the standby takes over the same virtual IP **and the same virtual MAC**, so the client never notices and never has to change its configuration. The router with the **higher priority wins** the election. HSRP is Cisco-proprietary; **VRRP is the open standard** doing the same job. (Diagram: GeeksforGeeks, "Hot Standby Router Protocol (HSRP)".)*
 PCs always use the virtual IP. Router B silently takes over if Router A stops answering.
 
 ### Common exam traps & quick MCQ facts
