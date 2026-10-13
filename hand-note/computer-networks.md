@@ -258,13 +258,9 @@ Worked examples from GfG for host counting:
 **VLSM advantages:** efficient use of IPs, flexible design, easy growth, less broadcast, very important for public IPs.
 **VLSM disadvantages:** needs careful planning and skill, more configuration and documentation, risk of IP conflicts if done wrongly, old hardware or protocols may not support it, needs trained staff. VLSM needs a **classless routing protocol** that carries the mask (RIPv2, OSPF, EIGRP), not RIPv1.
 
-```mermaid
-flowchart LR
-  A["192.168.1.0/24 (256 addresses)"] --> B["Sales /25 (126 hosts)"]
-  A --> C["Development /26 (62 hosts)"]
-  A --> D["Accounts /27 (30 hosts)"]
-  A --> E["Management /29 (6 hosts)"]
-```
+![Subnetting example: the block 192.168.1.0/24 branches down into three departments, Sales with 20 devices, HR with 10 devices and IT with 50 devices](images/subnetting-example.webp)
+
+*Work this example through and VLSM becomes mechanical. One **/24 gives 256 addresses (254 usable)**, and the three departments need very different amounts, so giving each an equal share would waste most of them. The VLSM rule is **allocate the largest requirement first**: **IT needs 50**, so it gets a **/26** (62 usable) covering .0-.63; **Sales needs 20**, so it gets a **/27** (30 usable) covering .64-.95; **HR needs 10**, so it gets a **/28** (14 usable) covering .96-.111. Everything from .112 onward is still free for growth. Remember the two addresses you can never assign to a host in each subnet — the **all-zeros network address** and the **all-ones broadcast address** — which is why usable hosts are always **2^n - 2**. (Diagram: GeeksforGeeks, "Introduction to Subnetting".)*
 The big block is cut into pieces of different sizes. The biggest need is served first and each next block starts where the last one ended.
 
 ### CIDR (Classless Inter-Domain Routing)
@@ -491,12 +487,9 @@ Network devices are physical appliances that let computers on a network communic
 
 \*A modem is usually placed at Layer 1 because it changes the signal form (some books put it at Layer 1–2).
 
-```mermaid
-flowchart TB
-  L7["Layer 4-7: Gateway, Firewall, Proxy"] --> L3["Layer 3: Router, Brouter, L3 switch"]
-  L3 --> L2["Layer 2: Switch, Bridge, Access Point, NIC"]
-  L2 --> L1["Layer 1: Repeater, Hub, Modem"]
-```
+![Common types of network devices shown as labelled icons: Hub, Router, Gateway, NIC, Modem on the top row and Repeater, WAP, Firewall, IDPS, VPN on the bottom row](images/network-devices-icons.png)
+
+*These are the devices, but the examinable question is always **which OSI layer each one works at**, so learn them in this order. **Layer 1 (Physical) — Repeater, Hub, Modem, cables:** they only regenerate or pass signals and understand no addresses at all, so a hub forwards every frame to every port. **Layer 2 (Data Link) — Switch, Bridge, NIC, Wireless Access Point:** these read **MAC addresses** and forward a frame only to the right port. **Layer 3 (Network) — Router, Brouter, Layer-3 switch:** these read **IP addresses** and move traffic between different networks. **Layer 4-7 — Gateway, Firewall, Proxy:** these look into ports, sessions and even application content; a **gateway is a protocol converter and can work at any layer**. One line worth memorising: **hub = one collision domain, switch = one collision domain per port, router = separate broadcast domains**. (Diagram: GeeksforGeeks, "Network Devices".)*
 Higher-layer devices are smarter: they look deeper into the data before deciding what to do.
 
 ### Layer 1 – Physical layer devices
@@ -659,14 +652,9 @@ Example network: Router with 2 interfaces → each goes to a 4-port switch → o
 ### Benefits of network devices (GfG)
 1. Enable communication by sending and receiving data. 2. Give efficient and secure connections. 3. Improve performance by managing traffic. 4. Extend coverage and fix attenuation.
 
-```mermaid
-flowchart LR
-  PC1["PC 1"] --> SW["Switch (Layer 2)"]
-  PC2["PC 2"] --> SW
-  SW --> R["Router (Layer 3)"]
-  R --> M["Modem"]
-  M --> I["Internet / ISP"]
-```
+![Typical interconnection of network devices: a Router at the top connects down to Switch 1 and Switch 2; each switch connects to a Hub (Hub A and Hub B) which in turn connects to several PCs, and a Bridge joins one group of PCs to another segment](images/network-devices-interconnect.jpg)
+
+*This is how the devices actually stack up in a real network, and the shape tells you the hierarchy. **PCs connect to a hub or switch, switches connect to a router, and the router is the only device that reaches another network.** Note the **bridge** joining two segments — a bridge is essentially a two-port switch, built to connect segments rather than hosts. Trace any packet upward and you can see the rule in action: it stays at Layer 2 while it is inside one network, and only when it must leave does it reach the **router at Layer 3**. In a home setup the **modem** sits above the router, converting the ISP's signal to Ethernet. (Diagram: GeeksforGeeks, "Devices used in each layer of TCP/IP model".)*
 PCs in one LAN talk through the switch by MAC address. Traffic to another network goes to the router, then through the modem to the ISP.
 
 ### Common exam traps & quick MCQ facts
