@@ -7766,16 +7766,9 @@ Every router reduces the packet's **TTL** by 1. At 0 the packet is dropped and I
 ### Packets and layers
 A packet visits the **network layer at every router and at both hosts**, and the **data link layer at every hop**. For source S → router R → destination D: network layer visited 3 times (S, R, D); data link layer 4 times (S, R in, R out, D).
 
-```mermaid
-flowchart LR
-  P["4000-byte datagram"] --> R["Router (MTU 1500)"]
-  R --> F1["Fragment 1"]
-  R --> F2["Fragment 2"]
-  R --> F3["Fragment 3"]
-  F1 --> D["Destination joins them"]
-  F2 --> D
-  F3 --> D
-```
+![IP fragmentation worked example: an original 4020-byte datagram carrying bytes 0000-3999 with identification 14,567 and offset 000 is split into Fragment 1 (bytes 0000-1399, MF=1, offset 000), Fragment 2 (bytes 1400-2799, MF=1, offset 175) and Fragment 3 (bytes 2800-3999, MF=0, offset 350); Fragment 2 is then split again into Fragment 2.1 (bytes 1400-2199, offset 175) and Fragment 2.2 (bytes 2200-2799, offset 275)](images/ip-fragmentation.webp)
+
+*Follow the numbers and the whole mechanism becomes clear. **All fragments keep the same Identification (14,567)** — that is how the destination knows they belong together. The **MF (More Fragments) flag is 1 on every fragment except the last**, where it is 0, which is how the receiver knows it has them all. The **fragment offset is measured in units of 8 bytes**, which is why 1400 bytes becomes offset 175 (1400 divided by 8) and 2800 becomes 350. Notice that **Fragment 2 is fragmented again** further along the path — fragmentation can happen at any router, but **reassembly happens only at the destination**. (Diagram: GeeksforGeeks, "Fragmentation in Network Layer".)*
 The router cuts the big packet into pieces that fit the next link. The destination puts the pieces back together.
 
 ### Common exam traps & quick MCQ facts
@@ -7964,13 +7957,9 @@ A protocol that lets a program **run a function on another computer as if it wer
 - **Advantages:** simple to use, modular, reusable, hides network complexity. **Drawbacks:** error handling and timeouts, latency, marshalling overhead, security needs, harder to debug.
 - Related: sockets and Winsock are programming interfaces for network software; modern relatives are REST APIs, gRPC and Java RMI.
 
-```mermaid
-flowchart LR
-  C1["Client 1"] --> S["Server"]
-  C2["Client 2"] --> S
-  C3["Client 3"] --> S
-  S --> DB["Database"]
-```
+![Client-server model diagram showing clients sending requests to a central server and the server returning responses](images/client-server-model.png)
+
+*The defining feature is that **clients never talk to each other directly — every exchange goes through the server**, which holds the shared resource and decides what each client may have. Compare this with **peer-to-peer**, where every node is both client and server, and there is no central point. The weakness of the client-server model is the mirror image of its strength: the server is a **single point of failure** and a bottleneck under load. (Diagram: GeeksforGeeks, "Client-Server Model".)*
 Many clients send requests to one server. The server answers each one and may use a database behind the scenes.
 
 ```mermaid
@@ -9773,14 +9762,9 @@ GfG: "MPLS can separate traffic of different customers similar to VPNs." But MPL
 - **Weaker security** than an encrypted VPN (no encryption).
 - Not practical for small networks.
 
-```mermaid
-flowchart LR
-  A["Source"] --> E1["Ingress PE: push label 20"]
-  E1 --> L1["LSR: swap 20 to 35"]
-  L1 --> L2["LSR: swap 35 to 47"]
-  L2 --> E2["Egress PE: pop label"]
-  E2 --> B["Destination"]
-```
+![MPLS network diagram: four customer routers sit outside a cloud labelled MPLS Network containing six routers, all of which are labelled LSR, with the routers at the edge of the cloud identified as Provider's Edge (PE) routers connecting to the customers](images/mpls-network.webp)
+
+*Learn the two router roles from this picture, then the three label actions. **PE (Provider Edge)** routers sit at the border and face the customer; **LSR (Label Switch Router)** routers sit in the core. Now the mechanic: the **ingress PE pushes** a label onto the packet, each **LSR swaps** that label for the next one as it hops along the path, and the **egress PE pops** the label off and delivers a normal IP packet. Because the core routers only read a short label instead of doing a full routing-table lookup, forwarding is fast — MPLS is often called a "layer 2.5" technology since its **32-bit header sits between the Layer 2 and Layer 3 headers**. (Diagram: GeeksforGeeks, "Multi Protocol Label Switching (MPLS)".)*
 The label is added once at the entrance, swapped at each hop and removed at the exit.
 
 ### Common exam traps & quick MCQ facts
