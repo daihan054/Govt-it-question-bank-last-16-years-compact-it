@@ -5307,13 +5307,9 @@ An **IP address** is the logical 32-bit (IPv4) or 128-bit (IPv6) number that ide
 - **Extranet** (GfG): *a controlled extension of an organization's Intranet that gives authorised external users access to selected resources*. So **extranet allows outsiders (partners/vendors/customers) limited access to the company intranet**.
 - **VPN (Virtual Private Network):** a private network built over the public Internet using encryption ("a private network based on a public network"). Extranets are often reached over VPN.
 
-```mermaid
-flowchart LR
-  P["Public users"] --> I["Internet"]
-  I --> FW["Firewall"]
-  FW --> EX["Extranet zone (partners)"]
-  EX --> IN["Intranet (employees only)"]
-```
+![Three concentric circles: the outermost is the Internet, labelled The World; inside it the Extranet, reaching suppliers, customers and collaborators; and at the centre the Intranet, marked the company only](images/intranet-extranet.png)
+
+*Three rings, three audiences — that is the entire distinction. The **Intranet** is the innermost circle, reachable by **employees only**, and it is the company's private network. The **Extranet** extends a controlled slice of that outward to **trusted outsiders — suppliers, customers, partners** — usually through a login or a VPN, so it is an intranet with selected doors opened. The **Internet** is everything, open to the world. The key exam line: **an extranet is a part of the intranet deliberately exposed to specific external parties, not a separate network**. (Diagram: GeeksforGeeks, "Difference between Intranet and Extranet".)*
 
 ### Access network
 An **access network** is the part that **physically connects an end system (home/office PC) to its first router — the edge router of the ISP**. It is the "last mile".
@@ -6608,13 +6604,9 @@ SMTP (25, 587), POP3 (110), DNS (53), DHCP (67/68), SNMP (161/162), NFS (2049, m
 
 **Worked example (cache hit ratio):** an office link carries 1000 requests/s; with a 40 % hit rate only 600 requests/s go to the Internet, so link use drops by 40 % and average delay falls.
 
-```mermaid
-sequenceDiagram
-  participant B as Browser
-  participant S as Web server
-  B->>S: GET /index.html (HTTP request)
-  S->>B: 200 OK + page (HTTP response)
-```
+![HTTP request-response diagram showing a client browser sending an HTTP request to a web server and the server returning an HTTP response with a status code and the requested content](images/http-request-response.webp)
+
+*HTTP is a **request-response** protocol and it is **stateless** — the server keeps no memory of previous requests, which is exactly why **cookies and sessions** had to be invented. A request carries a **method** (GET to fetch, POST to submit, PUT, DELETE), a URL and headers; the response carries a **status code** and the content. Learn the status families: **2xx success** (200 OK), **3xx redirect** (301, 302), **4xx client error** (400, 401, 403, **404 Not Found**) and **5xx server error** (500, 502, 503). HTTP runs on **TCP port 80** and **HTTPS on 443**, where the same messages travel inside a **TLS** tunnel. (Diagram: GeeksforGeeks, "HTTP Full Form".)*
 The browser asks for a page and the server replies with a status code and the content.
 
 ### Common exam traps & quick MCQ facts
