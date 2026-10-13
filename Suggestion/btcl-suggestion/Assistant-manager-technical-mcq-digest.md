@@ -16,7 +16,53 @@
 - Technical questions in this bank are **83% in English** (266 of 320 in the networks MCQ file), so this digest is written in English. General-knowledge questions on BTCL papers are usually in Bangla — topic 18 therefore keeps Bangla terms.
 - Negative marking is expected, so each question has exactly one defensible answer; the distractors are plausible, not silly.
 
-**Progress:** topics 1–13 of 20 complete (260 of 400 questions).
+**Status:** all 20 topics complete — 400 questions.
+
+<!-- TOC START -->
+## Table of Contents
+
+- [1. Technical Topics related to Cellular Communications (20)](#1-technical-topics-related-to-cellular-communications-20-hand-notecomputer-networksmd--cellular-networks-gsm-gprs-lte-4g-5g)  
+  <sub>theory: `hand-note/computer-networks.md → Cellular Networks (GSM, GPRS, LTE, 4G, 5G)`</sub>
+- [2. Telecom Basics (20)](#2-telecom-basics-20-hand-notecomputer-networksmd--pcm--sampling--wan-telephony--voip-sonet-atm-pstn-iptv--multiplexing-fdm-tdm-wdm)  
+  <sub>theory: `hand-note/computer-networks.md → PCM & Sampling · WAN, Telephony & VoIP (SONET, ATM, PSTN, IPTV) · Multiplexing (FDM, TDM, WDM)`</sub>
+- [3. Radio Communication Basics (20)](#3-radio-communication-basics-20-hand-notecomputer-networksmd--radio-communication-basics-db-link-budget-propagation--fading--signals--modulation)  
+  <sub>theory: `hand-note/computer-networks.md → Radio Communication Basics (dB, Link Budget, Propagation & Fading) · Signals & Modulation`</sub>
+- [4. Basic Concept of Cellular Networks (20)](#4-basic-concept-of-cellular-networks-20-hand-notecomputer-networksmd--cellular-networks-gsm-gprs-lte-4g-5g--call-flow-session-management--mobility-control)  
+  <sub>theory: `hand-note/computer-networks.md → Cellular Networks (GSM, GPRS, LTE, 4G, 5G) · Call Flow, Session Management & Mobility Control`</sub>
+- [5. Mobile Core and Backhaul Architectures (20)](#5-mobile-core-and-backhaul-architectures-20-hand-notecomputer-networksmd--mobile-core--backhaul-architectures-fronthaul-midhaul-backhaul)  
+  <sub>theory: `hand-note/computer-networks.md → Mobile Core & Backhaul Architectures (Fronthaul, Midhaul, Backhaul)`</sub>
+- [6. Packet-Switched Mobile Networks (20)](#6-packet-switched-mobile-networks-20-hand-notecomputer-networksmd--evolution-from-circuit-switching-to-packet-core-epc--5gc--switching-circuit-vs-packet)  
+  <sub>theory: `hand-note/computer-networks.md → Evolution from Circuit Switching to Packet Core (EPC & 5GC) · Switching (Circuit vs Packet)`</sub>
+- [7. Network Function Virtualization (NFV) in Cellular Systems (20)](#7-network-function-virtualization-nfv-in-cellular-systems-20-hand-notecomputer-networksmd--network-virtualization--cloud-networking-nfv-section--software-defined-networking-sdn)  
+  <sub>theory: `hand-note/computer-networks.md → Network Virtualization & Cloud Networking (NFV section) · Software Defined Networking (SDN)`</sub>
+- [8. Cloud Radio Access Networks (C-RAN) & Open Radio Access Networks (O-RAN) (20)](#8-cloud-radio-access-networks-c-ran--open-radio-access-networks-o-ran-20-hand-notecomputer-networksmd--cloud-ran-c-ran--open-ran-o-ran)  
+  <sub>theory: `hand-note/computer-networks.md → Cloud RAN (C-RAN) & Open RAN (O-RAN)`</sub>
+- [9. 5G Network Slicing (20)](#9-5g-network-slicing-20-hand-notecomputer-networksmd--5g-architecture-network-slicing--edge-computing)  
+  <sub>theory: `hand-note/computer-networks.md → 5G Architecture, Network Slicing & Edge Computing`</sub>
+- [10. Packet Switching and Call Control (20)](#10-packet-switching-and-call-control-20-hand-notecomputer-networksmd--switching-circuit-vs-packet--call-flow-session-management--mobility-control--ims-architecture-for-voice--multimedia-switching)  
+  <sub>theory: `hand-note/computer-networks.md → Switching (Circuit vs Packet) · Call Flow, Session Management & Mobility Control · IMS Architecture for Voice & Multimedia Switching`</sub>
+- [11. Evolution from Circuit Switching to Packet Core (EPC & 5GC) (20)](#11-evolution-from-circuit-switching-to-packet-core-epc--5gc-20-hand-notecomputer-networksmd--evolution-from-circuit-switching-to-packet-core-epc--5gc)  
+  <sub>theory: `hand-note/computer-networks.md → Evolution from Circuit Switching to Packet Core (EPC & 5GC)`</sub>
+- [12. Call Flow, Session Management, and Mobility Control (20)](#12-call-flow-session-management-and-mobility-control-20-hand-notecomputer-networksmd--call-flow-session-management--mobility-control)  
+  <sub>theory: `hand-note/computer-networks.md → Call Flow, Session Management & Mobility Control`</sub>
+- [13. IMS Architecture for Voice and Multimedia Switching (20)](#13-ims-architecture-for-voice-and-multimedia-switching-20-hand-notecomputer-networksmd--ims-architecture-for-voice--multimedia-switching)  
+  <sub>theory: `hand-note/computer-networks.md → IMS Architecture for Voice & Multimedia Switching`</sub>
+- [14. Mobile User Data Management & Authentication (20)](#14-mobile-user-data-management--authentication-20-hand-notecomputer-networksmd--mobile-user-data-management--authentication)  
+  <sub>theory: `hand-note/computer-networks.md → Mobile User Data Management & Authentication`</sub>
+- [15. HLR, HSS, and Registry Systems for Mobile Communication (20)](#15-hlr-hss-and-registry-systems-for-mobile-communication-20-hand-notecomputer-networksmd--hlr-hss--registry-systems-for-mobile-communication)  
+  <sub>theory: `hand-note/computer-networks.md → HLR, HSS & Registry Systems for Mobile Communication`</sub>
+- [16. Power System for Telecom (20)](#16-power-system-for-telecom-20-hand-noteelectrical-and-electronicsmd--power-system-for-telecom--48v-dc-plant-rectifier--battery-backup--diodes--rectifiers--battery-types--charging--ups-inverters--backup-power-systems)  
+  <sub>theory: `hand-note/electrical-and-electronics.md → Power System for Telecom (-48V DC Plant, Rectifier & Battery Backup) · Diodes & Rectifiers · Battery Types & Charging · UPS, Inverters & Backup Power Systems`</sub>
+- [17. Scripting for Simulation, Modeling and Configuration of Cellular Systems (20)](#17-scripting-for-simulation-modeling-and-configuration-of-cellular-systems-20-hand-noteprogramming-languagesmd--scripting-for-simulation-modeling--configuration-of-cellular-systems--python-language--syntax)  
+  <sub>theory: `hand-note/programming-languages.md → Scripting for Simulation, Modeling & Configuration of Cellular Systems · Python Language & Syntax`</sub>
+- [18. Basic knowledge about Telecom industry of Bangladesh (20)](#18-basic-knowledge-about-telecom-industry-of-bangladesh-20-hand-notegkmd--বাংলাদেশের-টেলিযোগাযোগ-শিল্প-btcl-btrc-সাবমেরিন-কেবল-ও-মোবাইল-অপারেটর--ব্যাংকিং-ও-আইসিটি-সংক্ষিপ্তরূপ)  
+  <sub>theory: `hand-note/gk.md → বাংলাদেশের টেলিযোগাযোগ শিল্প (BTCL, BTRC, সাবমেরিন কেবল ও মোবাইল অপারেটর) · ব্যাংকিং ও আইসিটি সংক্ষিপ্তরূপ`</sub>
+- [19. Communication skill related topic (20)](#19-communication-skill-related-topic-20-hand-noteenglishmd--vocabulary-synonyms-antonyms--idioms--prepositions--sentence-correction-transformation--structure--tenses-verb-forms--conditionals)  
+  <sub>theory: `hand-note/english.md → Vocabulary, Synonyms, Antonyms & Idioms · Prepositions · Sentence Correction, Transformation & Structure · Tenses, Verb Forms & Conditionals`</sub>
+- [20. Aptitude related topic (20)](#20-aptitude-related-topic-20-hand-notemathmd--percentage-profit--loss--average--age-problems--ratio-proportion--mixtures--speed-time-distance--time--work--number-series--analytical-reasoning)  
+  <sub>theory: `hand-note/math.md → Percentage, Profit & Loss · Average & Age Problems · Ratio, Proportion & Mixtures · Speed, Time, Distance · Time & Work · Number Series · Analytical Reasoning`</sub>
+
+<!-- TOC END -->
 
 ---
 
@@ -2411,3 +2457,1293 @@
     explanation: The P-CSCF forwards the REGISTER to an I-CSCF of the home network, which queries the HSS and selects the S-CSCF. Authentication then runs as IMS-AKA with a second REGISTER.
 
 ---
+
+## 14. Mobile User Data Management & Authentication (20) [hand-note/computer-networks.md → Mobile User Data Management & Authentication]
+
+1. **An IMSI consists of how many digits?**  
+   (a) 10  
+   (b) 13  
+   (c) 15  
+   (d) 20
+
+   answer: c — 15  
+   explanation: IMSI = MCC (3) + MNC (2 or 3) + MSIN. IMEI is also 15 digits, which is why the two are often confused.
+
+2. **The Mobile Country Code (MCC) for Bangladesh is —**  
+   (a) 404  
+   (b) 470  
+   (c) 880  
+   (d) 410
+
+   answer: b — 470  
+   explanation: 880 is the telephone country calling code, not the MCC. This is a classic trap.
+
+3. **Which identity belongs to the handset rather than the subscriber?**  
+   (a) IMSI  
+   (b) IMEI  
+   (c) MSISDN  
+   (d) TMSI
+
+   answer: b — IMEI  
+   explanation: IMEI identifies the equipment and is checked against the EIR; IMSI and MSISDN belong to the subscription.
+
+4. **MSISDN is —**  
+   (a) the dialable telephone number of the subscriber  
+   (b) the handset serial number  
+   (c) the encryption key  
+   (d) the base station identity
+
+   answer: a — the dialable telephone number of the subscriber  
+   explanation: It follows the ITU-T E.164 format.
+
+5. **The secret key stored in the SIM card is called —**  
+   (a) Ki  
+   (b) Kc  
+   (c) IMSI  
+   (d) TMSI
+
+   answer: a — Ki  
+   explanation: Ki never leaves the SIM; it exists only in the SIM and the operator's AuC. Kc is the derived ciphering key.
+
+6. **In GSM, which algorithm performs authentication?**  
+   (a) A3  
+   (b) A5  
+   (c) A8  
+   (d) A9
+
+   answer: a — A3  
+   explanation: A3 authenticates, A8 generates the ciphering key Kc and A5 encrypts the radio link.
+
+7. **In GSM, which algorithm encrypts the radio channel?**  
+   (a) A3  
+   (b) A5  
+   (c) A8  
+   (d) RSA
+
+   answer: b — A5  
+   explanation: A5 runs in the handset and the BTS, using the key Kc produced by A8.
+
+8. **The GSM authentication triplet consists of —**  
+   (a) RAND, SRES, Kc  
+   (b) RAND, XRES, AUTN  
+   (c) IMSI, Ki, Kc  
+   (d) CK, IK, AUTN
+
+   answer: a — RAND, SRES, Kc  
+   explanation: The AuC generates it and passes it to the VLR. UMTS replaced it with a five-value quintet.
+
+9. **The UMTS/LTE authentication quintet adds which value that makes authentication mutual?**  
+   (a) AUTN  
+   (b) SRES  
+   (c) Kc  
+   (d) TMSI
+
+   answer: a — AUTN  
+   explanation: The quintet is RAND, XRES, CK, IK and AUTN. The phone checks AUTN to verify that the network is genuine.
+
+10. **The biggest security weakness of GSM is that —**  
+    (a) authentication is one-way, so the phone cannot verify the network  
+    (b) it uses too many digits  
+    (c) it has no SIM card  
+    (d) it cannot send SMS
+
+    answer: a — authentication is one-way, so the phone cannot verify the network  
+    explanation: This is precisely what allows fake base stations and IMSI catchers to work.
+
+11. **An IMSI catcher works because, in 2G, 3G and 4G, the IMSI is —**  
+    (a) transmitted in plain text during the first attach  
+    (b) never transmitted  
+    (c) always encrypted  
+    (d) stored only in the EIR
+
+    answer: a — transmitted in plain text during the first attach  
+    explanation: 5G fixes this by replacing the clear IMSI with the concealed SUCI.
+
+12. **The permanent subscriber identity in 5G is called —**  
+    (a) SUPI  
+    (b) SUCI  
+    (c) GUTI  
+    (d) IMEI
+
+    answer: a — SUPI  
+    explanation: SUCI is the *concealed* (encrypted) form of the SUPI that is actually sent over the air.
+
+13. **In the SUCI, which part of the identity is left unencrypted?**  
+    (a) MCC and MNC  
+    (b) MSIN  
+    (c) the whole SUPI  
+    (d) nothing is left unencrypted
+
+    answer: a — MCC and MNC  
+    explanation: The serving network needs the country and operator codes to route the message to the right home network; only the MSIN is concealed.
+
+14. **Which 5G function de-conceals the SUCI back into the SUPI?**  
+    (a) SIDF inside the UDM  
+    (b) AMF  
+    (c) NRF  
+    (d) UPF
+
+    answer: a — SIDF inside the UDM  
+    explanation: The Subscription Identifier De-concealing Function holds the home network private key.
+
+15. **The temporary identity assigned after successful 5G registration is the —**  
+    (a) 5G-GUTI  
+    (b) SUCI  
+    (c) IMEI  
+    (d) MSRN
+
+    answer: a — 5G-GUTI  
+    explanation: It is used for later registrations and refreshed regularly for privacy. The LTE equivalent is the GUTI and the GSM equivalent is the TMSI.
+
+16. **The LTE authentication procedure is called —**  
+    (a) EPS-AKA  
+    (b) GSM-A3  
+    (c) 5G-AKA  
+    (d) WPA2
+
+    answer: a — EPS-AKA  
+    explanation: It derives the master key K_ASME, from which NAS and AS keys are produced.
+
+17. **In LTE security, the EEA and EIA algorithm families provide —**  
+    (a) encryption and integrity protection respectively  
+    (b) modulation and coding  
+    (c) handover and paging  
+    (d) billing and charging
+
+    answer: a — encryption and integrity protection respectively  
+    explanation: EPS Encryption Algorithm and EPS Integrity Algorithm. Signalling gets both; user data is encrypted.
+
+18. **A USIM differs from a plain SIM mainly because it supports —**  
+    (a) mutual authentication with stronger algorithms  
+    (b) a larger physical size  
+    (c) analogue voice  
+    (d) no encryption
+
+    answer: a — mutual authentication with stronger algorithms  
+    explanation: The USIM is the 3G/4G/5G application; its key is called K.
+
+19. **An eSIM is —**  
+    (a) an embedded SIM soldered into the device and programmed over the air  
+    (b) an extra-large SIM card  
+    (c) an encrypted SMS  
+    (d) an emergency SIM
+
+    answer: a — an embedded SIM soldered into the device and programmed over the air  
+    explanation: It removes the plastic card and allows remote provisioning of the subscription.
+
+20. **Why must the very first 5G registration use SUCI rather than 5G-GUTI?**  
+    (a) Because no 5G-GUTI or security context exists yet at that moment  
+    (b) Because GUTI is longer  
+    (c) Because SUCI is faster  
+    (d) Because the network rejects GUTI
+
+    answer: a — Because no 5G-GUTI or security context exists yet at that moment  
+    explanation: The GUTI is only assigned *after* successful authentication, so the phone has nothing else to present.
+
+---
+
+## 15. HLR, HSS, and Registry Systems for Mobile Communication (20) [hand-note/computer-networks.md → HLR, HSS & Registry Systems for Mobile Communication]
+
+1. **The HLR is best described as —**  
+   (a) the permanent master database of an operator's subscribers  
+   (b) a temporary database at each MSC  
+   (c) a radio transmitter  
+   (d) a billing gateway
+
+   answer: a — the permanent master database of an operator's subscribers  
+   explanation: Each subscriber belongs to exactly one HLR for life — their "home".
+
+2. **The VLR holds —**  
+   (a) a temporary copy of most HLR data for subscribers currently in that MSC area  
+   (b) the permanent record of all subscribers  
+   (c) IMEI black lists  
+   (d) the ciphering algorithms only
+
+   answer: a — a temporary copy of most HLR data for subscribers currently in that MSC area  
+   explanation: The record is deleted when the subscriber leaves the area.
+
+3. **Which database stores a copy of the SIM's secret key and is used for authentication and ciphering?**  
+   (a) AuC  
+   (b) EIR  
+   (c) VLR  
+   (d) SLF
+
+   answer: a — AuC  
+   explanation: The Authentication Centre is usually built together with the HLR but is logically separate and much more heavily protected.
+
+4. **The EIR holds which three lists?**  
+   (a) White, grey and black  
+   (b) Red, green and blue  
+   (c) Home, visitor and roaming  
+   (d) Voice, data and SMS
+
+   answer: a — White, grey and black  
+   explanation: White means approved, grey means under observation and black means stolen or barred.
+
+5. **Blocking a stolen handset works even with a new SIM because the block is applied to the —**  
+   (a) IMEI  
+   (b) IMSI  
+   (c) MSISDN  
+   (d) TMSI
+
+   answer: a — IMEI  
+   explanation: The IMEI identifies the equipment, so changing the SIM does not help the thief.
+
+6. **How many HLRs does a given subscriber normally belong to?**  
+   (a) Exactly one  
+   (b) One per city  
+   (c) One per MSC  
+   (d) As many as the number of roaming partners
+
+   answer: a — Exactly one  
+   explanation: There is one VLR per MSC area, but only one home HLR per subscriber.
+
+7. **When a subscriber moves to a new MSC area, the new VLR —**  
+   (a) downloads a copy of the subscription from the HLR, and the HLR tells the old VLR to delete its record  
+   (b) creates a new IMSI  
+   (c) rejects the subscriber  
+   (d) does nothing
+
+   answer: a — downloads a copy of the subscription from the HLR, and the HLR tells the old VLR to delete its record  
+   explanation: This keeps exactly one active VLR record per subscriber.
+
+8. **The HSS used in LTE and IMS is essentially —**  
+   (a) HLR and AuC merged  
+   (b) VLR and EIR merged  
+   (c) a replacement for the MSC  
+   (d) a radio controller
+
+   answer: a — HLR and AuC merged  
+   explanation: It was rebuilt for an IP network and speaks Diameter instead of SS7/MAP.
+
+9. **The HLR communicates using which protocol family?**  
+   (a) SS7 / MAP  
+   (b) Diameter  
+   (c) HTTP/2  
+   (d) SIP
+
+   answer: a — SS7 / MAP  
+   explanation: The move to Diameter came with the HSS, and the move to HTTP/2 came with 5G.
+
+10. **Which interface connects the HSS to the MME in LTE?**  
+    (a) S6a  
+    (b) Cx  
+    (c) Sh  
+    (d) Gx
+
+    answer: a — S6a  
+    explanation: Cx connects the CSCFs to the HSS in IMS, and Sh connects an application server to the HSS.
+
+11. **In 5G, the subscriber data storage function is called —**  
+    (a) UDR  
+    (b) UDM  
+    (c) AUSF  
+    (d) NRF
+
+    answer: a — UDR  
+    explanation: UDM is the stateless front-end logic and UDR is the actual data repository behind it.
+
+12. **Why is UDM separated from UDR in 5G?**  
+    (a) So the stateless logic can be scaled freely in the cloud while data stays in one place  
+    (b) To save spectrum  
+    (c) To reduce handset cost  
+    (d) To avoid using Diameter
+
+    answer: a — So the stateless logic can be scaled freely in the cloud while data stays in one place  
+    explanation: It mirrors the control/user plane separation philosophy used elsewhere in 5G.
+
+13. **Which 5G function performs the authentication role that the AuC performed in GSM?**  
+    (a) AUSF  
+    (b) AMF  
+    (c) SMF  
+    (d) NSSF
+
+    answer: a — AUSF  
+    explanation: The Authentication Server Function works with the UDM, which contains the SIDF.
+
+14. **The SLF is used to —**  
+    (a) map a user address to the correct HSS when several HSSs exist  
+    (b) store IMEIs  
+    (c) allocate IP addresses  
+    (d) control radio power
+
+    answer: a — map a user address to the correct HSS when several HSSs exist  
+    explanation: With a single HSS it is unnecessary.
+
+15. **In 5G, the handset equipment identity is called —**  
+    (a) PEI  
+    (b) SUPI  
+    (c) GUTI  
+    (d) MSISDN
+
+    answer: a — PEI  
+    explanation: The Permanent Equipment Identifier replaces the IMEI name and is checked by the 5G-EIR.
+
+16. **Which register does the MSC consult before setting up a call, to check the subscriber's allowed services?**  
+    (a) VLR  
+    (b) EIR  
+    (c) AuC  
+    (d) SLF
+
+    answer: a — VLR  
+    explanation: The VLR holds the locally cached subscription data and works with the MSC on authentication.
+
+17. **Mobile Number Portability requires a central database because —**  
+    (a) the number no longer reveals which operator owns the subscriber  
+    (b) numbers become longer  
+    (c) SIM cards change size  
+    (d) IMEIs change
+
+    answer: a — the number no longer reveals which operator owns the subscriber  
+    explanation: Bangladesh launched MNP in October 2018.
+
+18. **Which of these is NOT a subscriber database?**  
+    (a) NRF  
+    (b) HLR  
+    (c) HSS  
+    (d) UDR
+
+    answer: a — NRF  
+    explanation: The Network Repository Function is a directory of *network functions*, not of subscribers. This is a common trap.
+
+19. **The SPR (Subscription Profile Repository) mainly stores —**  
+    (a) policy and charging subscription data used by PCRF/PCF  
+    (b) IMEI lists  
+    (c) radio measurements  
+    (d) SIP registrations
+
+    answer: a — policy and charging subscription data used by PCRF/PCF  
+    explanation: It complements the HSS on the policy side.
+
+20. **The correct evolution of the subscriber database is —**  
+    (a) HLR + AuC → HSS → UDM + UDR + AUSF  
+    (b) HSS → HLR → UDR  
+    (c) UDM → HSS → HLR  
+    (d) VLR → HLR → HSS
+
+    answer: a — HLR + AuC → HSS → UDM + UDR + AUSF  
+    explanation: Each step moved from SS7 to Diameter and finally to a cloud-native service-based design.
+
+---
+
+## 16. Power System for Telecom (20) [hand-note/electrical-and-electronics.md → Power System for Telecom (-48V DC Plant, Rectifier & Battery Backup) · Diodes & Rectifiers · Battery Types & Charging · UPS, Inverters & Backup Power Systems]
+
+1. **Telecom equipment is normally powered by —**  
+   (a) −48 V DC  
+   (b) +48 V DC  
+   (c) 230 V AC  
+   (d) 12 V DC
+
+   answer: a — −48 V DC  
+   explanation: The positive pole is earthed, so the equipment sits at a negative potential.
+
+2. **The main classical reason for earthing the positive pole in a telecom DC plant is —**  
+   (a) reduced corrosion of cables and connectors  
+   (b) cheaper batteries  
+   (c) higher voltage  
+   (d) better radio coverage
+
+   answer: a — reduced corrosion of cables and connectors  
+   explanation: In electrolysis it is the positive electrode that corrodes, so keeping the lines negative minimises corrosion.
+
+3. **A 48 V battery string is normally built from —**  
+   (a) 24 cells of 2 V  
+   (b) 12 cells of 4 V  
+   (c) 48 cells of 1 V  
+   (d) 4 cells of 12 V
+
+   answer: a — 24 cells of 2 V  
+   explanation: Lead-acid cells are nominally 2 V, so 24 in series give 48 V. Sources also quote strings of 24 to 26 cells.
+
+4. **The device that converts AC mains into −48 V DC in a telecom plant is the —**  
+   (a) SMPS rectifier  
+   (b) inverter  
+   (c) transformer only  
+   (d) UPS bypass
+
+   answer: a — SMPS rectifier  
+   explanation: An inverter does the opposite, converting DC to AC.
+
+5. **A telecom DC power plant behaves essentially like —**  
+   (a) a very large UPS  
+   (b) a generator  
+   (c) a transformer  
+   (d) a capacitor bank
+
+   answer: a — a very large UPS  
+   explanation: The battery is permanently connected to the DC bus, so there is zero changeover time when the mains fails.
+
+6. **Which charging mode keeps a fully charged battery topped up during normal operation?**  
+   (a) Float charging  
+   (b) Boost charging  
+   (c) Trickle discharge  
+   (d) Equalisation only
+
+   answer: a — Float charging  
+   explanation: Typical float is about 2.15–2.25 V per cell. Boost or equalisation charging is used after a discharge.
+
+7. **The typical float voltage per lead-acid cell is approximately —**  
+   (a) 1.2 V  
+   (b) 2.15–2.25 V  
+   (c) 3.7 V  
+   (d) 6 V
+
+   answer: b — 2.15–2.25 V  
+   explanation: For a 24-cell string this gives roughly 51.5 V to 54 V, depending on the standard used.
+
+8. **LVD in a telecom power plant stands for —**  
+   (a) Low Voltage Disconnect  
+   (b) Line Voltage Detector  
+   (c) Load Variation Device  
+   (d) Local Volt Divider
+
+   answer: a — Low Voltage Disconnect  
+   explanation: It is a contactor that opens at a preset voltage to protect the battery from deep discharge.
+
+9. **Which disconnect is designed to trip FIRST, shedding non-critical load?**  
+   (a) LLVD (load-side)  
+   (b) BLVD (battery-side)  
+   (c) Both at once  
+   (d) Neither
+
+   answer: a — LLVD (load-side)  
+   explanation: LLVD sheds the less important load first; BLVD finally disconnects the battery itself.
+
+10. **A site draws 50 A and needs 4 hours of backup. The minimum battery capacity is —**  
+    (a) 100 Ah  
+    (b) 200 Ah  
+    (c) 400 Ah  
+    (d) 12.5 Ah
+
+    answer: b — 200 Ah  
+    explanation: Ah = current × hours = 50 × 4 = 200 Ah. In practice a larger battery is chosen to allow for derating and ageing.
+
+11. **A site has a 50 A load and needs 40 A to recharge its batteries. The rectifier capacity required is at least —**  
+    (a) 50 A  
+    (b) 40 A  
+    (c) 90 A, so a 100 A rectifier is chosen  
+    (d) 10 A
+
+    answer: c — 90 A, so a 100 A rectifier is chosen  
+    explanation: Rectifier capacity must cover the load *plus* the battery recharge current — a very common exam trap.
+
+12. **N+1 redundancy in a rectifier system means —**  
+    (a) one more module than strictly required, so one failure does not interrupt supply  
+    (b) one module only  
+    (c) doubling the battery  
+    (d) two separate buildings
+
+    answer: a — one more module than strictly required, so one failure does not interrupt supply  
+    explanation: Modules are hot-swappable, so a faulty one is replaced without switching the site off.
+
+13. **An ATS at a telecom site is used to —**  
+    (a) switch the load automatically between mains and generator  
+    (b) convert DC to AC  
+    (c) measure signal strength  
+    (d) charge handsets
+
+    answer: a — switch the load automatically between mains and generator  
+    explanation: Automatic Transfer Switch; the generator usually starts after a short mains-failure delay.
+
+14. **The battery type most commonly used at telecom sites is —**  
+    (a) VRLA lead-acid  
+    (b) zinc-carbon  
+    (c) alkaline primary  
+    (d) nickel-cadmium only
+
+    answer: a — VRLA lead-acid  
+    explanation: Valve Regulated Lead Acid; lithium-ion is increasingly used at newer sites.
+
+15. **Typical battery backup time designed at a telecom site is —**  
+    (a) 3 to 8 hours  
+    (b) 5 minutes  
+    (c) 3 days  
+    (d) 1 month
+
+    answer: a — 3 to 8 hours  
+    explanation: Longer autonomy is provided by a diesel generator or a solar hybrid arrangement.
+
+16. **The earth resistance target commonly specified at a telecom site is —**  
+    (a) less than or equal to about 5 Ω  
+    (b) 100 Ω  
+    (c) 1000 Ω  
+    (d) 0 Ω exactly
+
+    answer: a — less than or equal to about 5 Ω  
+    explanation: One ohm or less is specified for sensitive installations. Good earthing is essential for lightning protection.
+
+17. **An SPD at a telecom site protects against —**  
+    (a) surges and lightning-induced transients  
+    (b) low battery  
+    (c) fibre cuts  
+    (d) software faults
+
+    answer: a — surges and lightning-induced transients  
+    explanation: Surge Protection Devices are fitted on incoming AC and signal lines, alongside a lightning arrester on the tower.
+
+18. **Rectifier efficiency in a modern telecom plant is typically —**  
+    (a) above 95%  
+    (b) about 50%  
+    (c) about 70%  
+    (d) exactly 100%
+
+    answer: a — above 95%  
+    explanation: High-frequency switching rectifiers reach 95% and above, which matters because sites run continuously.
+
+19. **System availability is calculated as —**  
+    (a) MTBF / (MTBF + MTTR)  
+    (b) MTTR / MTBF  
+    (c) MTBF × MTTR  
+    (d) MTBF − MTTR
+
+    answer: a — MTBF / (MTBF + MTTR)  
+    explanation: Telecom targets are often quoted as "five nines", meaning 99.999% availability.
+
+20. **At an off-grid rural tower, the solar array normally feeds —**  
+    (a) the same −48 V DC bus through a charge controller  
+    (b) the AC mains directly  
+    (c) the antenna  
+    (d) the handset
+
+    answer: a — the same −48 V DC bus through a charge controller  
+    explanation: Because the site already runs on DC, solar integrates naturally, making a solar-diesel hybrid site straightforward.
+
+---
+
+## 17. Scripting for Simulation, Modeling and Configuration of Cellular Systems (20) [hand-note/programming-languages.md → Scripting for Simulation, Modeling & Configuration of Cellular Systems · Python Language & Syntax]
+
+1. **Simulation scripts for the ns-2 network simulator are written in —**  
+   (a) OTcl / TCL  
+   (b) Java  
+   (c) Python only  
+   (d) MATLAB
+
+   answer: a — OTcl / TCL  
+   explanation: ns-2 models are written in C++ while the simulation scripts are in OTcl. ns-3 replaced this with C++ plus Python bindings.
+
+2. **ns-3 simulation programs are normally written in —**  
+   (a) C++, with Python bindings available  
+   (b) TCL only  
+   (c) Perl  
+   (d) Assembly
+
+   answer: a — C++, with Python bindings available  
+   explanation: ns-3 is not backward compatible with ns-2.
+
+3. **The ns-3 module that provides LTE and EPC simulation is called —**  
+   (a) LENA  
+   (b) INET  
+   (c) Simu5G  
+   (d) NED
+
+   answer: a — LENA  
+   explanation: 5G-LENA is the 5G NR evolution of LENA.
+
+4. **5G-LENA is developed and maintained mainly by —**  
+   (a) CTTC  
+   (b) MathWorks  
+   (c) Cisco  
+   (d) ETSI
+
+   answer: a — CTTC  
+   explanation: The Centre Tecnològic de Telecomunicacions de Catalunya maintains it, and its PHY/MAC follow 3GPP NR Release-15.
+
+5. **OMNeT++ describes network topology using which language?**  
+   (a) NED  
+   (b) YAML  
+   (c) TCL  
+   (d) XML only
+
+   answer: a — NED  
+   explanation: NED (NEtwork Description) defines the modules and connections, while behaviour is coded in C++.
+
+6. **Simu5G is built on top of which framework, and evolved from which earlier simulator?**  
+   (a) OMNeT++/INET, evolved from SimuLTE  
+   (b) ns-3, evolved from LENA  
+   (c) MATLAB, evolved from Vienna  
+   (d) Python, evolved from SciPy
+
+   answer: a — OMNeT++/INET, evolved from SimuLTE  
+   explanation: Because it grew from SimuLTE it can simulate 4G–5G coexistence and transition scenarios.
+
+7. **Which feature is supported by Simu5G but reported as missing in 5G-LENA?**  
+   (a) Device-to-device communication and dual connectivity  
+   (b) OFDM modulation  
+   (c) IP addressing  
+   (d) Packet tracing
+
+   answer: a — Device-to-device communication and dual connectivity  
+   explanation: Published evaluations note that 5G-LENA lacks D2D and dual connectivity and mainly lacks handover handling.
+
+8. **The MATLAB product used for 5G physical-layer modelling is the —**  
+   (a) 5G Toolbox  
+   (b) Simulink Control Design  
+   (c) Image Processing Toolbox  
+   (d) Statistics Toolbox
+
+   answer: a — 5G Toolbox  
+   explanation: MATLAB also has an LTE Toolbox, and the Vienna simulators are MATLAB-based link-level tools.
+
+9. **Which Python library is used for fast numerical arrays and matrix mathematics?**  
+   (a) NumPy  
+   (b) Django  
+   (c) Flask  
+   (d) BeautifulSoup
+
+   answer: a — NumPy  
+   explanation: Matplotlib draws the graphs, pandas handles measurement tables and SciPy adds scientific functions.
+
+10. **Running the same scenario many times with random inputs and averaging the results is called —**  
+    (a) Monte Carlo simulation  
+    (b) regression testing  
+    (c) linear programming  
+    (d) ray tracing
+
+    answer: a — Monte Carlo simulation  
+    explanation: Radio behaviour is random, so a single run is not trustworthy.
+
+11. **Fixing the random seed in a simulation makes the run —**  
+    (a) exactly repeatable  
+    (b) faster  
+    (c) more accurate physically  
+    (d) independent of the model
+
+    answer: a — exactly repeatable  
+    explanation: Reproducibility is essential when results must be verified by someone else.
+
+12. **ns-3 and OMNeT++ are both examples of —**  
+    (a) discrete-event simulators  
+    (b) circuit simulators  
+    (c) compilers  
+    (d) databases
+
+    answer: a — discrete-event simulators  
+    explanation: They jump from event to event instead of ticking through every microsecond.
+
+13. **A link-level simulator differs from a system-level simulator in that link level —**  
+    (a) simulates one radio link in detail, including waveform and bits  
+    (b) simulates the whole country  
+    (c) ignores the physical layer  
+    (d) only models billing
+
+    answer: a — simulates one radio link in detail, including waveform and bits  
+    explanation: System level simulates many cells and users, usually abstracting the physical layer.
+
+14. **Which configuration-management tool is agentless and uses YAML playbooks?**  
+    (a) Ansible  
+    (b) Netmiko  
+    (c) Expect  
+    (d) SNMP
+
+    answer: a — Ansible  
+    explanation: It needs only SSH on the target, and its playbooks are idempotent — running twice gives the same result.
+
+15. **Netmiko and Paramiko are Python libraries used to —**  
+    (a) connect to network devices over SSH and push configuration  
+    (b) draw graphs  
+    (c) compile C code  
+    (d) manage databases
+
+    answer: a — connect to network devices over SSH and push configuration  
+    explanation: Netmiko is built on top of Paramiko and simplifies multi-vendor CLI handling.
+
+16. **Which protocol is used mainly for monitoring devices and receiving alarm traps?**  
+    (a) SNMP  
+    (b) NETCONF  
+    (c) SIP  
+    (d) GTP
+
+    answer: a — SNMP  
+    explanation: NETCONF, with YANG data models, is the modern standard for *configuration* rather than monitoring.
+
+17. **YANG is —**  
+    (a) a data modelling language used with NETCONF  
+    (b) a transport protocol  
+    (c) a cellular standard  
+    (d) a simulation tool
+
+    answer: a — a data modelling language used with NETCONF  
+    explanation: Together they replace fragile screen-scraping of the device CLI.
+
+18. **On Linux, the standard way to run a script automatically at a fixed time is —**  
+    (a) cron  
+    (b) grep  
+    (c) chmod  
+    (d) ping
+
+    answer: a — cron  
+    explanation: It is commonly used for nightly configuration backups and log processing.
+
+19. **The 5G core is configured largely through —**  
+    (a) HTTP/2 REST APIs, with containers orchestrated by Kubernetes  
+    (b) manual CLI only  
+    (c) punch cards  
+    (d) SS7 commands
+
+    answer: a — HTTP/2 REST APIs, with containers orchestrated by Kubernetes  
+    explanation: Being cloud-native, the 5G core is deployed and configured as code through CI/CD pipelines.
+
+20. **A "digital twin" of a mobile network means —**  
+    (a) a continuously updated simulation mirroring the live network, used to test changes safely  
+    (b) a backup SIM card  
+    (c) two identical base stations  
+    (d) a duplicate database
+
+    answer: a — a continuously updated simulation mirroring the live network, used to test changes safely  
+    explanation: It is the natural next step beyond offline simulators.
+
+---
+
+## 18. Basic knowledge about Telecom industry of Bangladesh (20) [hand-note/gk.md → বাংলাদেশের টেলিযোগাযোগ শিল্প (BTCL, BTRC, সাবমেরিন কেবল ও মোবাইল অপারেটর) · ব্যাংকিং ও আইসিটি সংক্ষিপ্তরূপ]
+
+1. **BTCL was formed in which year, by converting which organisation?**  
+   (a) 2008, from BTTB  
+   (b) 2002, from BTRC  
+   (c) 1979, from T&T Board  
+   (d) 2012, from BSCCL
+
+   answer: a — 2008, from BTTB  
+   explanation: BTTB itself was created in 1979. BTCL is 100% government owned.
+
+2. **BTRC started functioning on —**  
+   (a) 31 January 2002  
+   (b) 1 July 2008  
+   (c) 12 April 2012  
+   (d) 19 February 2018
+
+   answer: a — 31 January 2002  
+   explanation: It was established under the Bangladesh Telecommunication Act, 2001 — note the law is 2001 but operations began in 2002.
+
+3. **Which organisation manages the .bd country-code top-level domain?**  
+   (a) BTCL  
+   (b) BTRC  
+   (c) BSCCL  
+   (d) BCC
+
+   answer: a — BTCL  
+   explanation: BTCL also runs the PSTN landline network, ADSL/GPON broadband and the Alaap IP-calling app.
+
+4. **"Alaap" is —**  
+   (a) BTCL's IP calling application  
+   (b) a submarine cable  
+   (c) a satellite  
+   (d) a mobile operator
+
+   answer: a — BTCL's IP calling application  
+   explanation: It allows low-cost calling over the Internet using BTCL's network.
+
+5. **Bangladesh's first submarine cable, SEA-ME-WE 4, lands at —**  
+   (a) Cox's Bazar  
+   (b) Kuakata  
+   (c) Chattogram  
+   (d) Mongla
+
+   answer: a — Cox's Bazar  
+   explanation: SMW-4 connected in 2006. SMW-5 lands at Kuakata and connected in 2017.
+
+6. **SEA-ME-WE 5 lands at —**  
+   (a) Kuakata  
+   (b) Cox's Bazar  
+   (c) Patuakhali town  
+   (d) Barishal
+
+   answer: a — Kuakata  
+   explanation: Swapping the two landing stations is one of the most common traps on this topic.
+
+7. **The organisation that operates Bangladesh's submarine cables is —**  
+   (a) BSCCL  
+   (b) BTCL  
+   (c) BTRC  
+   (d) Fiber@Home
+
+   answer: a — BSCCL  
+   explanation: Formed in 2008 from the Submarine Cable Project, it is the country's only submarine cable operator.
+
+8. **Which licence category carries international voice calls into and out of Bangladesh?**  
+   (a) IGW  
+   (b) IIG  
+   (c) ICX  
+   (d) NTTN
+
+   answer: a — IGW  
+   explanation: IIG handles international Internet bandwidth and ICX interconnects domestic calls between operators.
+
+9. **IIG stands for —**  
+   (a) International Internet Gateway  
+   (b) Internal Internet Gateway  
+   (c) International IP Grid  
+   (d) Integrated Internet Group
+
+   answer: a — International Internet Gateway  
+   explanation: IIGs take bandwidth from the submarine and terrestrial cables and distribute it to ISPs and mobile operators.
+
+10. **NTTN operators in Bangladesh provide —**  
+    (a) nationwide fibre-optic transmission networks  
+    (b) international voice  
+    (c) handset manufacturing  
+    (d) satellite TV
+
+    answer: a — nationwide fibre-optic transmission networks  
+    explanation: Fiber@Home, Summit Communications and BTCL are the main NTTN operators.
+
+11. **The only state-owned mobile operator in Bangladesh is —**  
+    (a) Teletalk  
+    (b) Grameenphone  
+    (c) Robi  
+    (d) Banglalink
+
+    answer: a — Teletalk  
+    explanation: Teletalk launched in 2004 and was first to offer both 3G and 5G in the country.
+
+12. **4G service was commercially launched in Bangladesh on —**  
+    (a) 19 February 2018  
+    (b) 14 October 2012  
+    (c) 12 December 2021  
+    (d) 31 March 2022
+
+    answer: a — 19 February 2018  
+    explanation: Teletalk launched 3G in October 2012 and 5G on 12 December 2021; the 5G auction was held on 31 March 2022.
+
+13. **Teletalk launched 5G in Bangladesh on —**  
+    (a) 12 December 2021  
+    (b) 19 February 2018  
+    (c) 31 March 2022  
+    (d) 1 November 2023
+
+    answer: a — 12 December 2021  
+    explanation: The 5G spectrum auction for all operators followed on 31 March 2022.
+
+14. **Robi merged with which operator in November 2016?**  
+    (a) Airtel  
+    (b) Citycell  
+    (c) Banglalink  
+    (d) Teletalk
+
+    answer: a — Airtel  
+    explanation: The merger took effect on 16 November 2016. Robi was previously known as Aktel.
+
+15. **Citycell, Bangladesh's first mobile operator, ceased operations in —**  
+    (a) 2016  
+    (b) 2008  
+    (c) 2012  
+    (d) 2020
+
+    answer: a — 2016  
+    explanation: It operated on CDMA technology under Pacific Bangladesh Telephone Ltd.
+
+16. **Bangabandhu Satellite-1 was launched in —**  
+    (a) May 2018  
+    (b) February 2018  
+    (c) December 2021  
+    (d) October 2012
+
+    answer: a — May 2018  
+    explanation: Launched on 11–12 May 2018 into the orbital slot 119.1° East.
+
+17. **Mobile Number Portability (MNP) was introduced in Bangladesh in —**  
+    (a) October 2018  
+    (b) 2012  
+    (c) 2008  
+    (d) 2021
+
+    answer: a — October 2018  
+    explanation: It lets a subscriber keep the same number while changing operator, which is why a central database is required.
+
+18. **The country calling code of Bangladesh is —**  
+    (a) +880  
+    (b) +470  
+    (c) +91  
+    (d) +800
+
+    answer: a — +880  
+    explanation: 470 is the Mobile Country Code (MCC), a different thing entirely.
+
+19. **BTRC's draft 2025 licensing reform proposes reducing the licence layers to —**  
+    (a) three main categories  
+    (b) ten categories  
+    (c) one category  
+    (d) twenty categories
+
+    answer: a — three main categories  
+    explanation: International connectivity service providers, national infrastructure and connectivity service providers, and access network service providers. IGW and IIG licences would end on expiry, mostly by 2027.
+
+20. **As of June 2026, the mobile operator with the largest subscriber base in Bangladesh is —**  
+    (a) Grameenphone  
+    (b) Robi  
+    (c) Banglalink  
+    (d) Teletalk
+
+    answer: a — Grameenphone  
+    explanation: Around 86.6 million subscribers, ahead of Robi (about 58.6 million), Banglalink (about 37.9 million) and Teletalk (about 6.8 million). Total mobile subscribers were about 189.83 million and Internet subscribers about 135.94 million. Check BTRC's latest monthly report before the exam, as these move every month.
+
+---
+
+## 19. Communication skill related topic (20) [hand-note/english.md → Vocabulary, Synonyms, Antonyms & Idioms · Prepositions · Sentence Correction, Transformation & Structure · Tenses, Verb Forms & Conditionals]
+
+1. **Choose the correct sentence —**  
+   (a) He is senior than me.  
+   (b) He is senior to me.  
+   (c) He is more senior than me.  
+   (d) He is senior from me.
+
+   answer: b — He is senior to me.  
+   explanation: Latin comparatives (senior, junior, superior, inferior, prior) take **to**, never *than*.
+
+2. **The engineer, along with his assistants, ______ present at the site.**  
+   (a) were  
+   (b) was  
+   (c) have been  
+   (d) are
+
+   answer: b — was  
+   explanation: A phrase introduced by *along with* does not change the number of the subject, which here is singular.
+
+3. **Choose the correct preposition: "The committee consists ______ seven members."**  
+   (a) in  
+   (b) of  
+   (c) with  
+   (d) from
+
+   answer: b — of  
+   explanation: *Consist of* means "be made up of". *Consist in* means "have its essence in".
+
+4. **The synonym of "augment" is —**  
+   (a) increase  
+   (b) decrease  
+   (c) ignore  
+   (d) destroy
+
+   answer: a — increase  
+   explanation: To augment is to make greater, as in augmenting network capacity.
+
+5. **The antonym of "obsolete" is —**  
+   (a) modern  
+   (b) ancient  
+   (c) outdated  
+   (d) rusty
+
+   answer: a — modern  
+   explanation: Obsolete means no longer in use, so its opposite is current or modern.
+
+6. **"Redundant" in a telecom context means —**  
+   (a) duplicated for backup  
+   (b) broken  
+   (c) expensive  
+   (d) illegal
+
+   answer: a — duplicated for backup  
+   explanation: In everyday English it can mean "unnecessary", but in engineering it means a spare provided for reliability, as in N+1 redundancy.
+
+7. **Choose the correctly spelt word —**  
+   (a) Maintenence  
+   (b) Maintainance  
+   (c) Maintenance  
+   (d) Maintanance
+
+   answer: c — Maintenance  
+   explanation: Note it is spelt *maintenance* even though the verb is *maintain*.
+
+8. **The passive voice of "The engineer repaired the fault" is —**  
+   (a) The fault was repaired by the engineer.  
+   (b) The fault is repaired by the engineer.  
+   (c) The fault has repaired by the engineer.  
+   (d) The fault repaired by the engineer.
+
+   answer: a — The fault was repaired by the engineer.  
+   explanation: Simple past active becomes *was/were + past participle* in the passive.
+
+9. **"He said, 'I am testing the link.'" In indirect speech this becomes —**  
+   (a) He said that he was testing the link.  
+   (b) He said that he is testing the link.  
+   (c) He said that I was testing the link.  
+   (d) He says that he was testing the link.
+
+   answer: a — He said that he was testing the link.  
+   explanation: When the reporting verb is past, the present continuous shifts to past continuous and the pronoun changes.
+
+10. **The idiom "to call it a day" means —**  
+    (a) to stop working for the time being  
+    (b) to name a date  
+    (c) to work overtime  
+    (d) to postpone forever
+
+    answer: a — to stop working for the time being  
+    explanation: It is used when work is suspended for the day.
+
+11. **Choose the correct form: "If the power ______ , the battery takes over."**  
+    (a) fail  
+    (b) fails  
+    (c) failed  
+    (d) will fail
+
+    answer: b — fails  
+    explanation: In a first/zero conditional the *if* clause uses the simple present, never *will*.
+
+12. **One-word substitution for "a person who speaks many languages" —**  
+    (a) polyglot  
+    (b) monologue  
+    (c) linguist only  
+    (d) philologist
+
+    answer: a — polyglot  
+    explanation: A philologist studies the history of language, which is a different thing.
+
+13. **Choose the correct sentence —**  
+    (a) Each of the routers have a backup.  
+    (b) Each of the routers has a backup.  
+    (c) Each of the router have a backup.  
+    (d) Each of the router has backup.
+
+    answer: b — Each of the routers has a backup.  
+    explanation: *Each* is singular, so it takes a singular verb regardless of the plural noun after *of*.
+
+14. **The meaning of the prefix "tele-" is —**  
+    (a) distant  
+    (b) small  
+    (c) fast  
+    (d) electric
+
+    answer: a — distant  
+    explanation: Telecommunication therefore means communication over a distance.
+
+15. **Choose the right word: "The two systems are not ______ with each other."**  
+    (a) compatible  
+    (b) comparable only  
+    (c) competitive  
+    (d) complimentary
+
+    answer: a — compatible  
+    explanation: *Complimentary* means praising or free of charge; the engineering term is *compatible*.
+
+16. **In formal report writing, the best practice is to —**  
+    (a) use clear, concise and objective language  
+    (b) use slang for readability  
+    (c) write very long sentences  
+    (d) avoid any headings
+
+    answer: a — use clear, concise and objective language  
+    explanation: Official correspondence favours precision and neutrality over colourful style.
+
+17. **An "agenda" in a meeting means —**  
+    (a) the list of items to be discussed  
+    (b) the record of what was said  
+    (c) the list of attendees  
+    (d) the decision taken
+
+    answer: a — the list of items to be discussed  
+    explanation: The record of what was said is called the minutes.
+
+18. **The correct order for official letter writing is —**  
+    (a) Subject → Salutation → Body → Complimentary close  
+    (b) Body → Subject → Salutation → Close  
+    (c) Salutation → Close → Subject → Body  
+    (d) Close → Body → Subject → Salutation
+
+    answer: a — Subject → Salutation → Body → Complimentary close  
+    explanation: The reference and date normally appear above the subject line.
+
+19. **Choose the correct preposition: "He is responsible ______ the maintenance of the network."**  
+    (a) for  
+    (b) of  
+    (c) with  
+    (d) about
+
+    answer: a — for  
+    explanation: *Responsible for* a task; *responsible to* a person or authority.
+
+20. **"Feedback" in communication means —**  
+    (a) the receiver's response that tells the sender the message was understood  
+    (b) the noise in the channel  
+    (c) the encoding process  
+    (d) the medium used
+
+    answer: a — the receiver's response that tells the sender the message was understood  
+    explanation: The communication cycle is sender → encoding → channel → receiver → decoding → feedback, with noise as a possible disturbance at any stage.
+
+---
+
+## 20. Aptitude related topic (20) [hand-note/math.md → Percentage, Profit & Loss · Average & Age Problems · Ratio, Proportion & Mixtures · Speed, Time, Distance · Time & Work · Number Series · Analytical Reasoning]
+
+1. **If the price of a SIM is increased by 25% and then decreased by 20%, the net change is —**  
+   (a) no change  
+   (b) 5% increase  
+   (c) 5% decrease  
+   (d) 10% increase
+
+   answer: a — no change  
+   explanation: Take 100 → 125 → 125 × 0.8 = 100. The two changes cancel exactly.
+
+2. **A tower's shadow is 15 m when the tower is 20 m high. At the same time, a pole casts a 6 m shadow. The pole's height is —**  
+   (a) 8 m  
+   (b) 7.5 m  
+   (c) 9 m  
+   (d) 10 m
+
+   answer: a — 8 m  
+   explanation: Similar triangles: 20/15 = h/6, so h = 8 m.
+
+3. **The average of five numbers is 30. If one number, 20, is removed, the new average is —**  
+   (a) 32.5  
+   (b) 30  
+   (c) 35  
+   (d) 28
+
+   answer: a — 32.5  
+   explanation: Total = 150; after removing 20 the total is 130 over 4 numbers, giving 32.5.
+
+4. **A and B can finish a job in 12 and 18 days respectively. Working together they finish it in —**  
+   (a) 7.2 days  
+   (b) 15 days  
+   (c) 6 days  
+   (d) 30 days
+
+   answer: a — 7.2 days  
+   explanation: Combined rate = 1/12 + 1/18 = 5/36, so time = 36/5 = 7.2 days.
+
+5. **A train 120 m long passes a pole in 6 seconds. Its speed is —**  
+   (a) 72 km/h  
+   (b) 20 km/h  
+   (c) 60 km/h  
+   (d) 36 km/h
+
+   answer: a — 72 km/h  
+   explanation: 120/6 = 20 m/s; 20 × 18/5 = 72 km/h.
+
+6. **The ratio of two numbers is 3 : 5 and their sum is 80. The larger number is —**  
+   (a) 50  
+   (b) 30  
+   (c) 48  
+   (d) 45
+
+   answer: a — 50  
+   explanation: 8 parts = 80, so one part = 10 and the larger is 5 × 10 = 50.
+
+7. **Find the next term: 2, 6, 12, 20, 30, ___**  
+   (a) 42  
+   (b) 40  
+   (c) 36  
+   (d) 44
+
+   answer: a — 42  
+   explanation: Differences are 4, 6, 8, 10, 12. Equivalently the terms are n(n+1).
+
+8. **A shopkeeper sells an item for Tk 480 at a 20% profit. The cost price was —**  
+   (a) Tk 400  
+   (b) Tk 384  
+   (c) Tk 420  
+   (d) Tk 460
+
+   answer: a — Tk 400  
+   explanation: CP = 480 / 1.20 = 400.
+
+9. **12% of 250 is —**  
+   (a) 30  
+   (b) 25  
+   (c) 36  
+   (d) 28
+
+   answer: a — 30  
+   explanation: 250 × 0.12 = 30.
+
+10. **Simple interest on Tk 5000 at 8% for 3 years is —**  
+    (a) Tk 1200  
+    (b) Tk 1500  
+    (c) Tk 400  
+    (d) Tk 800
+
+    answer: a — Tk 1200  
+    explanation: SI = PRT/100 = 5000 × 8 × 3 / 100 = 1200.
+
+11. **If 5 machines make 5 units in 5 minutes, how long do 100 machines take to make 100 units?**  
+    (a) 5 minutes  
+    (b) 100 minutes  
+    (c) 20 minutes  
+    (d) 1 minute
+
+    answer: a — 5 minutes  
+    explanation: Each machine makes 1 unit in 5 minutes, so 100 machines make 100 units in the same 5 minutes. A classic trap.
+
+12. **The LCM of 12 and 18 is —**  
+    (a) 36  
+    (b) 6  
+    (c) 72  
+    (d) 54
+
+    answer: a — 36  
+    explanation: 12 = 2²×3 and 18 = 2×3², so LCM = 2²×3² = 36 and HCF = 6.
+
+13. **A number is increased by 20% and the result is 96. The original number was —**  
+    (a) 80  
+    (b) 76  
+    (c) 84  
+    (d) 76.8
+
+    answer: a — 80  
+    explanation: 96 / 1.2 = 80.
+
+14. **If a:b = 2:3 and b:c = 4:5, then a:c is —**  
+    (a) 8:15  
+    (b) 2:5  
+    (c) 6:20  
+    (d) 3:10
+
+    answer: a — 8:15  
+    explanation: Make b common: a:b = 8:12 and b:c = 12:15, so a:c = 8:15.
+
+15. **A man is 3 times as old as his son. In 10 years he will be twice as old. The son's present age is —**  
+    (a) 10 years  
+    (b) 12 years  
+    (c) 15 years  
+    (d) 8 years
+
+    answer: a — 10 years  
+    explanation: 3x + 10 = 2(x + 10) gives x = 10.
+
+16. **The probability of getting a head twice in two fair coin tosses is —**  
+    (a) 1/4  
+    (b) 1/2  
+    (c) 1/3  
+    (d) 3/4
+
+    answer: a — 1/4  
+    explanation: The four equally likely outcomes are HH, HT, TH, TT.
+
+17. **Two pipes fill a tank in 10 and 15 hours. Together they fill it in —**  
+    (a) 6 hours  
+    (b) 12.5 hours  
+    (c) 25 hours  
+    (d) 5 hours
+
+    answer: a — 6 hours  
+    explanation: 1/10 + 1/15 = 1/6.
+
+18. **How many numbers between 1 and 100 are divisible by both 3 and 4?**  
+    (a) 8  
+    (b) 12  
+    (c) 16  
+    (d) 25
+
+    answer: a — 8  
+    explanation: Divisible by both means divisible by 12: 12, 24, 36, 48, 60, 72, 84, 96 — eight numbers.
+
+19. **Find the odd one out: 2, 3, 5, 7, 9, 11**  
+    (a) 9  
+    (b) 2  
+    (c) 7  
+    (d) 11
+
+    answer: a — 9  
+    explanation: All the others are prime; 9 = 3 × 3.
+
+20. **A clock shows 3:00. The angle between the hands is —**  
+    (a) 90°  
+    (b) 60°  
+    (c) 120°  
+    (d) 45°
+
+    answer: a — 90°  
+    explanation: Each hour mark is 30°, and at 3:00 the hands are three marks apart, giving 90°. The general formula is |30H − 5.5M|.
+
+---
+
+*End of digest — 20 topics, 400 questions.*
