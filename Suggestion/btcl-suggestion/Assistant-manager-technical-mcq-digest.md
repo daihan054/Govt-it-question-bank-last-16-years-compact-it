@@ -16,7 +16,7 @@
 - Technical questions in this bank are **83% in English** (266 of 320 in the networks MCQ file), so this digest is written in English. General-knowledge questions on BTCL papers are usually in Bangla — topic 18 therefore keeps Bangla terms.
 - Negative marking is expected, so each question has exactly one defensible answer; the distractors are plausible, not silly.
 
-**Progress:** topics 1–10 of 20 complete (200 of 400 questions).
+**Progress:** topics 1–13 of 20 complete (260 of 400 questions).
 
 ---
 
@@ -1857,5 +1857,557 @@
 
     answer: b — directly between the endpoints over RTP, not through the CSCFs  
     explanation: Signalling zig-zags through the CSCFs, but the media takes a direct path. This separation of signalling and media is the single most tested idea about IMS.
+
+---
+
+## 11. Evolution from Circuit Switching to Packet Core (EPC & 5GC) (20) [hand-note/computer-networks.md → Evolution from Circuit Switching to Packet Core (EPC & 5GC)]
+
+1. **In LTE, EPS stands for Evolved Packet System and consists of —**  
+   (a) E-UTRAN + EPC  
+   (b) BSS + NSS  
+   (c) SGSN + GGSN  
+   (d) RAN + IMS
+
+   answer: a — E-UTRAN + EPC  
+   explanation: E-UTRAN is the radio access part and EPC is the core.
+
+2. **Which EPC node is a control-plane-only node that never carries user data?**  
+   (a) MME  
+   (b) S-GW  
+   (c) P-GW  
+   (d) HSS
+
+   answer: a — MME  
+   explanation: The MME handles attach, authentication, NAS signalling, bearers, tracking areas and paging, but all user data flows through S-GW and P-GW.
+
+3. **Which EPC interface connects the eNodeB to the MME?**  
+   (a) S1-MME  
+   (b) S1-U  
+   (c) S11  
+   (d) S5
+
+   answer: a — S1-MME  
+   explanation: S1-MME carries S1-AP control signalling; S1-U carries user data to the S-GW.
+
+4. **Which EPC interface links the MME and the S-GW for control signalling?**  
+   (a) S1-U  
+   (b) S5/S8  
+   (c) S11  
+   (d) SGi
+
+   answer: c — S11  
+   explanation: S11 uses GTP-C between MME and S-GW.
+
+5. **Which interface connects the S-GW and the P-GW?**  
+   (a) S6a  
+   (b) S5/S8  
+   (c) S1-MME  
+   (d) S11
+
+   answer: b — S5/S8  
+   explanation: S5 is used when both gateways belong to the same operator; S8 is the roaming version when they belong to different operators.
+
+6. **Which interface connects the P-GW to external packet data networks?**  
+   (a) SGi  
+   (b) S6a  
+   (c) S1-U  
+   (d) Gx
+
+   answer: a — SGi  
+   explanation: SGi is plain IP towards the Internet. Its 5G equivalent is N6.
+
+7. **Which interface connects the MME and the HSS, and which protocol does it use?**  
+   (a) S6a, Diameter  
+   (b) S11, GTP-C  
+   (c) Gx, RADIUS  
+   (d) S1-U, GTP-U
+
+   answer: a — S6a, Diameter  
+   explanation: S6a transfers subscription and authentication data. The older HLR used SS7/MAP instead.
+
+8. **The interface directly between two neighbouring eNodeBs is —**  
+   (a) X2  
+   (b) S1  
+   (c) S10  
+   (d) Gx
+
+   answer: a — X2  
+   explanation: X2 enables fast handover without involving the core. S10 is the MME-to-MME interface.
+
+9. **Which 5G function takes over the registration and mobility role of the LTE MME?**  
+   (a) SMF  
+   (b) AMF  
+   (c) UPF  
+   (d) PCF
+
+   answer: b — AMF  
+   explanation: The AMF manages registration, connection, mobility, context and access authentication.
+
+10. **Which 5G function handles session setup, IP address allocation and policy enforcement?**  
+    (a) AMF  
+    (b) UPF  
+    (c) SMF  
+    (d) NRF
+
+    answer: c — SMF  
+    explanation: The SMF performs the control-plane half of the old S-GW and P-GW roles.
+
+11. **Which 5G function replaces the user-plane roles of both S-GW and P-GW?**  
+    (a) UPF  
+    (b) AMF  
+    (c) SMF  
+    (d) AUSF
+
+    answer: a — UPF  
+    explanation: 5GC has no S-GW at all; the UPF performs packet routing and forwarding.
+
+12. **The 5G interface between the gNodeB and the AMF is —**  
+    (a) N1  
+    (b) N2  
+    (c) N3  
+    (d) N4
+
+    answer: b — N2  
+    explanation: N1 is UE-to-AMF NAS signalling, N2 is gNB-to-AMF, N3 is gNB-to-UPF and N4 is SMF-to-UPF.
+
+13. **The 5G interface carrying user data between gNodeB and UPF is —**  
+    (a) N2  
+    (b) N3  
+    (c) N6  
+    (d) N11
+
+    answer: b — N3  
+    explanation: N3 replaces the LTE S1-U and uses GTP-U. N6 is UPF to the data network.
+
+14. **The 5G interface between AMF and SMF is —**  
+    (a) N4  
+    (b) N6  
+    (c) N11  
+    (d) N9
+
+    answer: c — N11  
+    explanation: N9 is between two UPFs, and N4 is SMF to UPF.
+
+15. **The HSS of LTE is split in 5G into —**  
+    (a) UDM, UDR and AUSF  
+    (b) AMF and SMF  
+    (c) NRF and NSSF  
+    (d) PCF and BSF
+
+    answer: a — UDM, UDR and AUSF  
+    explanation: UDM is the stateless logic, UDR the data storage and AUSF the authentication function.
+
+16. **The LTE PCRF becomes which function in 5G?**  
+    (a) PCF  
+    (b) NRF  
+    (c) NEF  
+    (d) AUSF
+
+    answer: a — PCF  
+    explanation: The Policy Control Function performs the same policy and charging-rule role.
+
+17. **In 5GC, network functions communicate over a service-based architecture using —**  
+    (a) HTTP/2 with JSON  
+    (b) SS7  
+    (c) GTP-C only  
+    (d) X.25
+
+    answer: a — HTTP/2 with JSON  
+    explanation: EPC used fixed point-to-point interfaces with Diameter and GTP-C; 5GC uses web-style REST APIs on a common bus.
+
+18. **Which 5G function acts as the directory where network functions register and discover each other?**  
+    (a) NSSF  
+    (b) NRF  
+    (c) NEF  
+    (d) NWDAF
+
+    answer: b — NRF  
+    explanation: NSSF selects slices, NEF exposes capability to outside applications and NWDAF does analytics.
+
+19. **In a Non-Standalone (NSA) 5G deployment —**  
+    (a) the 5G radio is used but the control plane and core remain LTE/EPC  
+    (b) only the 5G core is used  
+    (c) no LTE equipment is needed  
+    (d) network slicing is fully supported
+
+    answer: a — the 5G radio is used but the control plane and core remain LTE/EPC  
+    explanation: Only Standalone (SA) with a real 5GC gives true low latency, slicing and edge computing.
+
+20. **Which interface allows interworking between EPC and 5GC so a session can move between them?**  
+    (a) N26  
+    (b) S6a  
+    (c) X2  
+    (d) N9
+
+    answer: a — N26  
+    explanation: N26 connects the MME and the AMF for EPC-to-5GC interworking.
+
+---
+
+## 12. Call Flow, Session Management, and Mobility Control (20) [hand-note/computer-networks.md → Call Flow, Session Management & Mobility Control]
+
+1. **The very first uplink message a phone sends to start any connection is on the —**  
+   (a) RACH  
+   (b) BCCH  
+   (c) PCH  
+   (d) SDCCH
+
+   answer: a — RACH  
+   explanation: The Random Access Channel carries the initial access attempt; LTE offers 64 RACH preambles per cell.
+
+2. **In LTE, the NAS Attach Request is sent by the phone to the —**  
+   (a) eNodeB  
+   (b) MME  
+   (c) S-GW  
+   (d) HSS
+
+   answer: b — MME  
+   explanation: The eNodeB only relays it; the Attach Request is a NAS message terminated at the MME.
+
+3. **During LTE attach, the MME obtains authentication vectors from the HSS over —**  
+   (a) S6a  
+   (b) S11  
+   (c) S1-U  
+   (d) Gx
+
+   answer: a — S6a  
+   explanation: S6a is the Diameter interface between MME and HSS.
+
+4. **In the LTE attach procedure, which node finally allocates the UE's IP address?**  
+   (a) MME  
+   (b) eNodeB  
+   (c) P-GW  
+   (d) HSS
+
+   answer: c — P-GW  
+   explanation: The P-GW creates the EPS bearer context, allocates the IP address and generates the Charging Id.
+
+5. **The correct order of the LTE attach steps is —**  
+   (a) Random access → RRC connection → Attach Request → Authentication → Create Session → Attach Complete  
+   (b) Attach Request → Random access → Create Session → Authentication  
+   (c) Authentication → Random access → Attach Request → Create Session  
+   (d) Create Session → Attach Request → Random access → Authentication
+
+   answer: a — Random access → RRC connection → Attach Request → Authentication → Create Session → Attach Complete  
+   explanation: Nothing can be sent before random access, and no session can be created before the subscriber is authenticated.
+
+6. **In 5G, the first registration message from the UE carries which identity?**  
+   (a) IMSI in clear text  
+   (b) SUCI  
+   (c) 5G-GUTI  
+   (d) IMEI
+
+   answer: b — SUCI  
+   explanation: On initial registration there is no 5G-GUTI or security context yet, so the concealed SUCI is the only identity the phone can safely offer.
+
+7. **The 5G Registration Request is sent to the —**  
+   (a) AMF  
+   (b) SMF  
+   (c) UPF  
+   (d) NRF
+
+   answer: a — AMF  
+   explanation: It travels over N1 (NAS) through the gNodeB, which relays it over N2.
+
+8. **In 5G, data connectivity is established by a —**  
+   (a) PDU Session Establishment procedure  
+   (b) circuit setup  
+   (c) PDP context only  
+   (d) RRC release
+
+   answer: a — PDU Session Establishment procedure  
+   explanation: The AMF selects an SMF over N11, and the SMF selects a UPF over N4 using PFCP.
+
+9. **The default bearer in LTE is created —**  
+   (a) only when a voice call starts  
+   (b) during the attach procedure, and lasts as long as the UE is attached  
+   (c) only for video streaming  
+   (d) by the handset itself
+
+   answer: b — during the attach procedure, and lasts as long as the UE is attached  
+   explanation: Dedicated bearers are added later on demand for services needing special QoS.
+
+10. **APN-AMBR limits —**  
+    (a) the total bit rate of all non-GBR bearers for one APN  
+    (b) the transmit power  
+    (c) the number of handovers  
+    (d) the paging area size
+
+    answer: a — the total bit rate of all non-GBR bearers for one APN  
+    explanation: The subscribed QoS profile and APN-AMBR come from the HSS during attach.
+
+11. **While a phone is in idle mode in LTE, the network knows its location at the level of —**  
+    (a) the exact cell  
+    (b) the tracking area  
+    (c) the country  
+    (d) the sector
+
+    answer: b — the tracking area  
+    explanation: Cell-level tracking in idle mode would waste battery and signalling.
+
+12. **A Tracking Area Update (TAU) is triggered when —**  
+    (a) the phone leaves its TAI list, or periodically  
+    (b) a call ends  
+    (c) the battery is low  
+    (d) the phone is switched off only
+
+    answer: a — the phone leaves its TAI list, or periodically  
+    explanation: The TAI list is the set of tracking areas the UE may roam inside without reporting.
+
+13. **Making the tracking area list larger has which effect?**  
+    (a) Fewer TAUs from the UE, but heavier paging load on the network  
+    (b) More TAUs and less paging  
+    (c) No effect at all  
+    (d) Fewer handovers
+
+    answer: a — Fewer TAUs from the UE, but heavier paging load on the network  
+    explanation: This is the classic trade-off in tracking-area planning.
+
+14. **Paging in LTE is broadcast over —**  
+    (a) one cell only  
+    (b) the whole tracking area  
+    (c) the whole country  
+    (d) the handset's last sector only
+
+    answer: b — the whole tracking area  
+    explanation: Without tracking areas the MME would have to page the entire network.
+
+15. **Which LTE handover is faster because it bypasses the core network?**  
+    (a) S1 handover  
+    (b) X2 handover  
+    (c) Inter-RAT handover  
+    (d) CSFB
+
+    answer: b — X2 handover  
+    explanation: X2 runs directly between eNodeBs; S1 handover is used when no X2 link exists between them.
+
+16. **The 5G equivalents of X2 and S1 handover are —**  
+    (a) Xn and N2  
+    (b) N3 and N6  
+    (c) F1 and E1  
+    (d) A1 and E2
+
+    answer: a — Xn and N2  
+    explanation: Xn is direct gNB-to-gNB; N2 handover goes through the AMF.
+
+17. **The LTE mobility states ECM-Idle and ECM-Connected describe —**  
+    (a) whether an active signalling connection exists  
+    (b) whether the handset is charged  
+    (c) the type of SIM  
+    (d) the radio frequency band
+
+    answer: a — whether an active signalling connection exists  
+    explanation: EMM-Registered and EMM-Deregistered separately describe whether the UE is attached at all.
+
+18. **Which node is the mobility anchor that keeps the user-plane path stable during an LTE handover?**  
+    (a) MME  
+    (b) S-GW  
+    (c) eNodeB  
+    (d) HSS
+
+    answer: b — S-GW  
+    explanation: The S-GW stays fixed while the radio side changes. In GPRS the anchor was the GGSN and in 5G it is the UPF.
+
+19. **In the GSM mobile-terminated call flow, the temporary number used to route the call to the serving MSC is the —**  
+    (a) MSRN  
+    (b) TMSI  
+    (c) IMEI  
+    (d) MSISDN
+
+    answer: a — MSRN  
+    explanation: The GMSC asks the HLR, which obtains the MSRN from the serving VLR.
+
+20. **In the LTE attach, the message that carries the QCI and maximum bit rates to the eNodeB is the —**  
+    (a) Initial Context Setup Request  
+    (b) Attach Complete  
+    (c) RACH preamble  
+    (d) Paging message
+
+    answer: a — Initial Context Setup Request  
+    explanation: The eNodeB uses the QoS information in it to set up the radio resources, and it also carries the NAS Attach Accept.
+
+---
+
+## 13. IMS Architecture for Voice and Multimedia Switching (20) [hand-note/computer-networks.md → IMS Architecture for Voice & Multimedia Switching]
+
+1. **IMS stands for —**  
+   (a) IP Multimedia Subsystem  
+   (b) Integrated Mobile Service  
+   (c) International Mobile Standard  
+   (d) Internet Message Service
+
+   answer: a — IP Multimedia Subsystem  
+   explanation: It is the 3GPP framework for delivering multimedia services over IP.
+
+2. **A key property of IMS is that it is —**  
+   (a) access independent, serving LTE, 5G, Wi-Fi and fixed broadband alike  
+   (b) usable only over LTE  
+   (c) a radio technology  
+   (d) a billing system only
+
+   answer: a — access independent, serving LTE, 5G, Wi-Fi and fixed broadband alike  
+   explanation: This is why one IMS core delivers VoLTE, VoWiFi, VoNR and RCS together.
+
+3. **The three layers of IMS are —**  
+   (a) Transport/Access, Control, and Application/Service  
+   (b) Physical, Data link, Network  
+   (c) RAN, Core, Billing  
+   (d) CU, DU, RU
+
+   answer: a — Transport/Access, Control, and Application/Service  
+   explanation: The CSCFs and HSS sit in the Control layer, which is the heart of IMS.
+
+4. **The first point of contact for a handset entering the IMS core is the —**  
+   (a) P-CSCF  
+   (b) I-CSCF  
+   (c) S-CSCF  
+   (d) HSS
+
+   answer: a — P-CSCF  
+   explanation: It is a stateful SIP proxy allocated at registration, applying IPSec security and QoS policy, and it does not change for the whole registration.
+
+5. **Which CSCF is a stateless proxy that queries the HSS and selects the S-CSCF?**  
+   (a) P-CSCF  
+   (b) I-CSCF  
+   (c) S-CSCF  
+   (d) E-CSCF
+
+   answer: b — I-CSCF  
+   explanation: It is the entry point from external networks and also provides topology hiding.
+
+6. **The SIP registrar and central session controller of IMS is the —**  
+   (a) P-CSCF  
+   (b) I-CSCF  
+   (c) S-CSCF  
+   (d) BGCF
+
+   answer: c — S-CSCF  
+   explanation: It registers users, keeps the binding between public identity and user profile, and triggers application servers.
+
+7. **Which protocol does IMS use between a CSCF and the HSS?**  
+   (a) SIP  
+   (b) Diameter  
+   (c) RTP  
+   (d) GTP
+
+   answer: b — Diameter  
+   explanation: Cx and Dx connect CSCF to HSS and SLF; Sh connects an application server to the HSS.
+
+8. **The Gm reference point connects —**  
+   (a) UE and P-CSCF  
+   (b) two CSCFs  
+   (c) S-CSCF and HSS  
+   (d) MGCF and MGW
+
+   answer: a — UE and P-CSCF  
+   explanation: Mw connects CSCFs to each other, and Mn connects MGCF to the media gateway using H.248.
+
+9. **An SLF is needed in an IMS network only when —**  
+   (a) there is more than one HSS  
+   (b) there is more than one P-CSCF  
+   (c) roaming is disabled  
+   (d) VoLTE is not used
+
+   answer: a — there is more than one HSS  
+   explanation: The Subscription Locator Function maps a user address to the correct HSS.
+
+10. **Which node decides where a call should leave the IMS network towards the PSTN?**  
+    (a) BGCF  
+    (b) MGCF  
+    (c) MRFC  
+    (d) P-CSCF
+
+    answer: a — BGCF  
+    explanation: The Breakout Gateway Control Function chooses the breakout point; the MGCF then performs the SIP-to-ISUP conversion.
+
+11. **The MRF in IMS provides —**  
+    (a) announcements, conference mixing and transcoding  
+    (b) subscriber authentication  
+    (c) radio transmission  
+    (d) IP address allocation
+
+    answer: a — announcements, conference mixing and transcoding  
+    explanation: It is split into MRFC (control, handles SIP) and MRFP (media processing).
+
+12. **IMPI and IMPU differ in that —**  
+    (a) IMPI is the private identity used for authentication and IMPU is the public identity others dial  
+    (b) IMPU is secret and IMPI is public  
+    (c) both are public  
+    (d) IMPI is the handset serial number
+
+    answer: a — IMPI is the private identity used for authentication and IMPU is the public identity others dial  
+    explanation: One subscription has one IMPI but may have several IMPUs, which are SIP URIs or tel URIs.
+
+13. **ENUM in IMS is used to —**  
+    (a) map an E.164 telephone number to a SIP URI using DNS  
+    (b) encrypt media  
+    (c) allocate bearers  
+    (d) measure call quality
+
+    answer: a — map an E.164 telephone number to a SIP URI using DNS  
+    explanation: It bridges traditional dialled numbers and IP-style addressing.
+
+14. **VoLTE voice quality is better than legacy 2G/3G voice mainly because the audio band widens from —**  
+    (a) 300–3400 Hz to about 50–7000 Hz  
+    (b) 50–7000 Hz to 300–3400 Hz  
+    (c) 20–20000 Hz to 300–3400 Hz  
+    (d) it does not change
+
+    answer: a — 300–3400 Hz to about 50–7000 Hz  
+    explanation: This wideband audio is what gives VoLTE its "HD voice" label, along with faster call setup.
+
+15. **In VoLTE, the IMS signalling bearer normally uses —**  
+    (a) QCI 5  
+    (b) QCI 1  
+    (c) QCI 9  
+    (d) QCI 2
+
+    answer: a — QCI 5  
+    explanation: QCI 5 is the non-GBR IMS signalling bearer; QCI 1 is the GBR bearer that carries the voice media itself.
+
+16. **SRVCC stands for —**  
+    (a) Single Radio Voice Call Continuity  
+    (b) Secure Radio Voice Call Control  
+    (c) Switched Routing Voice Connection Control  
+    (d) Session Recovery Voice Call Channel
+
+    answer: a — Single Radio Voice Call Continuity  
+    explanation: It hands a live VoLTE call down to a 2G/3G circuit network when LTE coverage ends.
+
+17. **Voice over 5G standalone is called —**  
+    (a) VoNR  
+    (b) VoLTE  
+    (c) VoWiFi  
+    (d) CSFB
+
+    answer: a — VoNR  
+    explanation: Voice over New Radio uses the same IMS core over the 5G SA network.
+
+18. **The Session Border Controller (SBC) in IMS performs —**  
+    (a) media anchoring, NAT traversal and topology hiding  
+    (b) radio scheduling  
+    (c) battery management  
+    (d) spectrum allocation
+
+    answer: a — media anchoring, NAT traversal and topology hiding  
+    explanation: The access-side A-SBC protects against subscriber-side threats and the N-SBC faces other operators.
+
+19. **RCS, delivered over IMS, is the modern replacement for —**  
+    (a) SMS  
+    (b) HTTP  
+    (c) DNS  
+    (d) SNMP
+
+    answer: a — SMS  
+    explanation: Rich Communication Services adds images, read receipts and group chat over IP.
+
+20. **In the IMS registration flow, the correct order of nodes is —**  
+    (a) UE → P-CSCF → I-CSCF → S-CSCF  
+    (b) UE → S-CSCF → I-CSCF → P-CSCF  
+    (c) UE → I-CSCF → P-CSCF → S-CSCF  
+    (d) UE → HSS → P-CSCF → S-CSCF
+
+    answer: a — UE → P-CSCF → I-CSCF → S-CSCF  
+    explanation: The P-CSCF forwards the REGISTER to an I-CSCF of the home network, which queries the HSS and selects the S-CSCF. Authentication then runs as IMS-AKA with a second REGISTER.
 
 ---
