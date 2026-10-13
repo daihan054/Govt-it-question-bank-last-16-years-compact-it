@@ -4237,13 +4237,9 @@ Data communication is **transferring data between two or more devices, systems o
 4. **Transmission medium:** the physical or wireless path between them (cable, fibre, radio).
 5. **Protocol:** the set of rules both sides follow so the data format is understood (e.g. TCP/IP). Without a protocol, two connected devices are like two people speaking different languages.
 
-```mermaid
-flowchart LR
-  S["Sender (computer)"] -->|"Message"| M["Transmission medium"]
-  M --> R["Receiver"]
-  P1["Protocol (rules)"] -.-> S
-  P2["Protocol (rules)"] -.-> R
-```
+![The five components of a data communication system: a Sender on the left and a Receiver on the right, joined by a Transmission medium, with a Message travelling between them, and a Set of rules (Protocol) listed as Rule 1, Rule 2 to Rule n held by both sides](images/data-communication-components.png)
+
+*Five components, and exams ask you to list them: **message** (the information itself), **sender**, **receiver**, **transmission medium** (the physical path) and **protocol** (the agreed rules). Notice the picture gives the **same rule book to both ends** — that is the point of a protocol. Without a shared protocol the signal still arrives but neither side can interpret it, which is why two devices using different protocols cannot communicate even on a perfect cable. (Diagram: GeeksforGeeks, "Components of Data Communication System".)*
 Both sender and receiver follow the same protocol; the message travels through the medium.
 
 ### Characteristics (qualities) of good data communication
@@ -4870,14 +4866,13 @@ Applications: military, mobile networks, digital broadcasting (DAB, DVB), radar.
 ### Line coding vs modulation
 **Line coding** maps digital data to a **digital** signal (NRZ, Manchester) for baseband. **Modulation** maps data onto an **analog carrier** for passband.
 
-```mermaid
-flowchart LR
-  M["Message signal"] --> MOD["Modulator"]
-  C["Carrier wave"] --> MOD
-  MOD --> CH["Channel"]
-  CH --> DEM["Demodulator"]
-  DEM --> O["Recovered message"]
-```
+![Amplitude Modulation: three stacked waveforms showing the slow Modulating Signal on top, the fast Carrier Signal in the middle, and the Amplitude Modulation result at the bottom where the carrier's envelope traces the shape of the modulating signal](images/modulation-am.png)
+
+![Frequency Modulation: the modulating signal, the carrier, and the FM result where the carrier's spacing tightens and loosens with the message while its height stays constant](images/modulation-fm.png)
+
+![Phase Modulation: the modulating signal, the carrier, and the PM result where the carrier's phase shifts according to the message amplitude](images/modulation-pm.png)
+
+*The chain is always **message signal + carrier wave -> modulator -> channel -> demodulator**, and the only question is **which of the carrier's three properties is varied**. Compare the bottom trace in each picture. **AM** varies the carrier's **amplitude** — notice the envelope copying the message shape, while the spacing of the cycles never changes. **FM** varies the **frequency** — the cycles bunch up and spread out while the height stays constant, which is why FM resists amplitude noise and sounds cleaner than AM. **PM** varies the **phase**, which is why FM and PM waveforms look so similar. Why modulate at all? To shift the signal to a frequency that can actually radiate from a reasonably sized antenna, and to let many signals share one medium at different carrier frequencies. The digital equivalents are **ASK, FSK and PSK**, which switch the same three properties between discrete levels instead of varying them smoothly. (Diagrams: GeeksforGeeks, "Analog to Analog Conversion (Modulation)".)*
 The modulator mixes the message with the carrier. The demodulator at the far end pulls the original message out again.
 
 ### Common exam traps & quick MCQ facts
