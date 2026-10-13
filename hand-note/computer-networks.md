@@ -9191,15 +9191,9 @@ Uses **AES with CCMP** for encryption (much stronger than RC4/TKIP) and the **4-
 - **Attacks:** eavesdropping, **evil twin** (fake access point with the same name), **deauthentication** attack, KRACK, dictionary/password cracking, rogue access points.
 - **Good practice:** use **WPA2/WPA3** with a long, random passphrase; turn off **WPS**; change default router admin password; update firmware; use a separate **guest network**; hide nothing on SSID (hiding SSID and MAC filtering give only weak help); use VPN on public Wi-Fi.
 
-```mermaid
-sequenceDiagram
-  participant C as Client
-  participant AP as Access point
-  C->>AP: Probe and connect request
-  AP->>C: Ask for authentication
-  C->>AP: Password proof (handshake)
-  AP->>C: Keys agreed, encrypted link starts
-```
+![802.1X EAP authentication chain: a laptop labelled Supplicant on the left, a wireless LAN controller labelled WLC in the middle, and an Authentication server on the right, with arrows running left to right](images/wireless-eap-auth.png)
+
+*Enterprise Wi-Fi authentication has **three roles, not two**, and this is the picture of it. The **supplicant** is the client device, the **authenticator** is the access point or wireless LAN controller, and the **authentication server** (normally **RADIUS**) is what actually decides. The AP merely relays **EAP** messages until the server says yes, then installs the keys — this is **WPA2/WPA3-Enterprise (802.1X)**, where every user has their own credentials. The simpler home mode is **WPA2-Personal (PSK)**, where everyone shares one passphrase and the client and AP run a **4-way handshake** to derive the session keys; capturing that handshake is exactly what lets an attacker run an offline dictionary attack on a weak passphrase. Know the generations in order: **WEP** (RC4, static key, broken), **WPA** (RC4 + TKIP, a stop-gap), **WPA2** (**AES-CCMP**, 4-way handshake) and **WPA3** (replaces the handshake with **SAE**, which resists offline guessing). (Diagram: GeeksforGeeks, "Wireless Security".)*
 After the handshake both sides hold the same key and all data over the air is encrypted.
 
 ### Common exam traps & quick MCQ facts
@@ -9474,15 +9468,9 @@ GfG: "Network slicing is a 5G technology that allows the creation of **multiple 
 ### Worked example: choosing a slice
 A hospital wants remote surgery (needs about 1 ms latency, 99.999% reliability), a campus wants CCTV streaming (needs 100 Mbps) and a farm wants 10,000 soil sensors. Match: surgery -> **URLLC**, CCTV -> **eMBB**, soil sensors -> **mMTC**. (Illustrative example, not from GfG.)
 
-```mermaid
-flowchart TD
-  U["Devices (phone, car, sensor)"] --> G["gNB base station"]
-  G --> E["Edge computing (MEC)"]
-  G --> C["5G Core"]
-  C --> S1["Slice: eMBB (video)"]
-  C --> S2["Slice: mMTC (IoT)"]
-  C --> S3["Slice: URLLC (critical)"]
-```
+![5G system architecture: the user plane along the bottom runs UE to RAN to UPF to DN joined by N1, N2, N3 and N6, while the control plane above the dashed line holds NSSF, NEF, NRF, PCF, UDM and AF on a service bus with NSSAAF, AUSF, AMF, SMF and SCP beneath them](images/5gc-sba-architecture.png)
+
+*Follow the bottom row and you have the whole data path: **device (UE) -> RAN (the gNB) -> UPF -> Data Network**. Everything above the dashed line is **control only** and never touches user traffic. Two things make 5G different from 4G here. First, **the UPF can be placed wherever the operator likes** — pull it out to a regional site next to the base station and traffic reaches the Internet from the edge instead of crossing the country, which is **MEC (Multi-access Edge Computing)** and is how 5G reaches ~1 ms latency. Second, the control functions sit on a **common service bus (SBA)** rather than fixed point-to-point links, so a slice can be assembled from whichever functions it needs. (Diagram: GeeksforGeeks, "5G Network Architecture".)*
 The same core network is cut into slices, each tuned to a different need. Edge servers near the tower cut the delay.
 
 ### Common exam traps & quick MCQ facts
