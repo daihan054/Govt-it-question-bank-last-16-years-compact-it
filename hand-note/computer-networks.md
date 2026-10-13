@@ -5468,15 +5468,9 @@ Flow control **controls the speed of sending so the receiver is not overwhelmed*
 - Efficiency: one frame per round-trip time (RTT). `Efficiency = 1 / (1 + 2a)`, where `a = propagation time / transmission time`.
 - Pros: simple, reliable, fine for LANs. Cons: poor use of the link, bad for satellite/high-delay links.
 
-```mermaid
-sequenceDiagram
-  participant S as Sender
-  participant R as Receiver
-  S->>R: Frame 0
-  R->>S: ACK 1
-  S->>R: Frame 1
-  R->>S: ACK 0
-```
+![Stop-and-Wait ARQ timing diagram showing the sender transmitting a numbered frame, starting a timer, waiting for the acknowledgement from the receiver, and only then sending the next frame; if the timer expires before the ACK arrives the same frame is retransmitted](images/stop-and-wait-arq.png)
+
+*The rule is in the name: **send one frame, then stop and wait for its acknowledgement before sending the next**. Three mechanisms make it reliable. A **timer** starts with each frame — if it expires, the frame is **retransmitted**. **Sequence numbers** (alternating 0 and 1) let the receiver spot a duplicate when an ACK was lost rather than the frame. And the **ACK number tells the sender which frame is expected next**. The weakness is efficiency: the link sits idle during the whole round-trip, which is why **Go-Back-N** and **Selective Repeat** sliding-window protocols allow several frames in flight at once. (Diagram: GeeksforGeeks, "Stop and Wait ARQ".)*
 In Stop-and-Wait every frame waits for its acknowledgement before the next one is sent.
 
 **Sliding Window**
@@ -5785,12 +5779,9 @@ flowchart LR
 - **IMEI** = phone identity (15 digits); **IMSI** = subscriber identity in the SIM.
 - **VSAT:** small satellite dish terminal (see Satellite topic).
 
-```mermaid
-flowchart LR
-  P["Mobile phone"] -.->|"Radio"| B["Base station (BTS / eNodeB)"]
-  B --> C["BSC / MSC"]
-  C --> N["Phone network / Internet"]
-```
+![GSM architecture diagram divided into three vertical sections: Mobile Station on the left with two MS units crossing the Radio Air interface, Base Station in the middle where several BTS units feed into two BSCs across the Abis interface, and Network Switching on the right where the A interface leads to the MSC, with HLR, VLR and AUC above it, EIR and PSTN below it, and the OMC of the Operational Support Subsystem on the far right](images/gsm-architecture.png)
+
+*This is the diagram to redraw from memory, because the dotted vertical lines are the exam's favourite dividing points. **MS (Mobile Station)** = handset + SIM, talking over the **radio air interface**. **BSS (Base Station Subsystem)** = the **BTS** towers plus the **BSC** that controls them, joined by the **Abis interface**; the BSC handles channel allocation and handover between its BTSs. The **A interface** carries that into the **NSS (Network Switching Subsystem)**, built around the **MSC**, with its four databases: **HLR** (permanent subscriber record), **VLR** (temporary copy for visitors), **AUC** (authentication keys) and **EIR** (IMEI black/white lists). The **PSTN** link is how a mobile call reaches a landline, and the **OMC** is the operations and maintenance centre. (Diagram: GeeksforGeeks, "GSM in Wireless Communication".)*
 The phone talks by radio to the nearest tower. The core network then connects the call or data to the wider world.
 
 ### Common exam traps & quick MCQ facts
