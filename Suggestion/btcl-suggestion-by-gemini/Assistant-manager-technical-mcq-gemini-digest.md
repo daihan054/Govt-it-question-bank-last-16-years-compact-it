@@ -1,36 +1,32 @@
-# BTCL Assistant Manager (Technical) MCQ Exam Digest & Question Bank
-### Examination Conducting Body Pattern: BUET (Bangladesh University of Engineering and Technology)
-### Curated & Technical Double-Checked by Gemini for BTCL Technical Recruitment Examination
-### Total Questions: 400 MCQs (20 Core Syllabus Topics x 20 High-Yield MCQs Each)
+<!-- TOC START -->
+**Table of Contents** — 20 topics · 400 questions
+
+- [Topic 01: Technical Topics related to Cellular Communications (20)](#topic-01-technical-topics-related-to-cellular-communications-20)
+- [Topic 02: Telecom Basics (20)](#topic-02-telecom-basics-20)
+- [Topic 03: Radio Communication Basics (20)](#topic-03-radio-communication-basics-20)
+- [Topic 04: Basic Concept of Cellular Networks (20)](#topic-04-basic-concept-of-cellular-networks-20)
+- [Topic 05: Mobile Core and Backhaul Architectures (20)](#topic-05-mobile-core-and-backhaul-architectures-20)
+- [Topic 06: Packet-Switched Mobile Networks (20)](#topic-06-packet-switched-mobile-networks-20)
+- [Topic 07: Network Function Virtualization (NFV) in Cellular Systems (20)](#topic-07-network-function-virtualization-nfv-in-cellular-systems-20)
+- [Topic 08: Cloud Radio Access Networks (C-RAN) & Open Radio Access Networks (O-RAN) (20)](#topic-08-cloud-radio-access-networks-c-ran--open-radio-access-networks-o-ran-20)
+- [Topic 09: 5G Network Slicing (20)](#topic-09-5g-network-slicing-20)
+- [Topic 10: Packet Switching and Call Control (20)](#topic-10-packet-switching-and-call-control-20)
+- [Topic 11: Evolution from Circuit Switching to Packet Core (EPC & 5GC) (20)](#topic-11-evolution-from-circuit-switching-to-packet-core-epc--5gc-20)
+- [Topic 12: Call Flow, Session Management, and Mobility Control (20)](#topic-12-call-flow-session-management-and-mobility-control-20)
+- [Topic 13: IMS Architecture for Voice and Multimedia Switching (20)](#topic-13-ims-architecture-for-voice-and-multimedia-switching-20)
+- [Topic 14: Mobile User Data Management & Authentication (20)](#topic-14-mobile-user-data-management--authentication-20)
+- [Topic 15: HLR, HSS, and Registry Systems for Mobile Communication (20)](#topic-15-hlr-hss-and-registry-systems-for-mobile-communication-20)
+- [Topic 16: Power System for Telecom (20)](#topic-16-power-system-for-telecom-20)
+- [Topic 17: Scripting for Simulation, Modeling and Configuration of Cellular Systems (20)](#topic-17-scripting-for-simulation-modeling-and-configuration-of-cellular-systems-20)
+- [Topic 18: Basic knowledge about Telecom industry of Bangladesh (20)](#topic-18-basic-knowledge-about-telecom-industry-of-bangladesh-20)
+- [Topic 19: Communication skill related topic (20)](#topic-19-communication-skill-related-topic-20)
+- [Topic 20: Aptitude related topic (20)](#topic-20-aptitude-related-topic-20)
+
+<!-- TOC END -->
 
 ---
 
-## SYLLABUS BREAKDOWN & HIGH-YIELD TOPIC INDEX
-
-1. [Topic 01: Technical Topics related to Cellular Communications](#topic-01-technical-topics-related-to-cellular-communications) (Q001 - Q020)
-2. [Topic 02: Telecom Basics](#topic-02-telecom-basics) (Q021 - Q040)
-3. [Topic 03: Radio Communication Basics](#topic-03-radio-communication-basics) (Q041 - Q060)
-4. [Topic 04: Basic Concept of Cellular Networks](#topic-04-basic-concept-of-cellular-networks) (Q061 - Q080)
-5. [Topic 05: Mobile Core and Backhaul Architectures](#topic-05-mobile-core-and-backhaul-architectures) (Q081 - Q100)
-6. [Topic 06: Packet-Switched Mobile Networks](#topic-06-packet-switched-mobile-networks) (Q101 - Q120)
-7. [Topic 07: Network Function Virtualization (NFV) in Cellular Systems](#topic-07-network-function-virtualization-nfv-in-cellular-systems) (Q121 - Q140)
-8. [Topic 08: Cloud Radio Access Networks (C-RAN) & Open Radio Access Networks (O-RAN)](#topic-08-cloud-radio-access-networks-c-ran--open-radio-access-networks-o-ran) (Q141 - Q160)
-9. [Topic 09: 5G Network Slicing](#topic-09-5g-network-slicing) (Q181 - Q200)
-10. [Topic 10: Packet Switching and Call Control](#topic-10-packet-switching-and-call-control) (Q181 - Q200)
-11. [Topic 11: Evolution from Circuit Switching to Packet Core (EPC & 5GC)](#topic-11-evolution-from-circuit-switching-to-packet-core-epc--5gc) (Q201 - Q220)
-12. [Topic 12: Call Flow, Session Management, and Mobility Control](#topic-12-call-flow-session-management-and-mobility-control) (Q221 - Q240)
-13. [Topic 13: IMS Architecture for Voice and Multimedia Switching](#topic-13-ims-architecture-for-voice-and-multimedia-switching) (Q241 - Q260)
-14. [Topic 14: Mobile User Data Management & Authentication](#topic-14-mobile-user-data-management--authentication) (Q261 - Q280)
-15. [Topic 15: HLR, HSS, and Registry Systems for Mobile Communication](#topic-15-hlr-hss-and-registry-systems-for-mobile-communication) (Q281 - Q300)
-16. [Topic 16: Power System for Telecom](#topic-16-power-system-for-telecom) (Q301 - Q320)
-17. [Topic 17: Scripting for Simulation, Modeling and Configuration of Cellular Systems](#topic-17-scripting-for-simulation-modeling-and-configuration-of-cellular-systems) (Q321 - Q340)
-18. [Topic 18: Basic knowledge about Telecom industry of Bangladesh](#topic-18-basic-knowledge-about-telecom-industry-of-bangladesh) (Q341 - Q360)
-19. [Topic 19: Communication skill related topic](#topic-19-communication-skill-related-topic) (Q361 - Q380)
-20. [Topic 20: Aptitude related topic](#topic-20-aptitude-related-topic) (Q381 - Q400)
-
----
-
-## Topic 01: Technical Topics related to Cellular Communications
+## Topic 01: Technical Topics related to Cellular Communications (20)
 
 1. **What multiple access technique was fundamentally used in first-generation (1G) analog cellular systems such as AMPS and TACS?** *(hand-note/computer-networks.md/cellular-networks-generations-2g-3g-4g-5g)*  
    a) Time Division Multiple Access (TDMA)  
@@ -212,8 +208,9 @@
    answer: a — 256-QAM transmits 8 bits per symbol versus 6 bits per symbol in 64-QAM (33.3% increase)  
    explanation: The number of bits carried per modulation symbol is $\log_2(M)$. For 64-QAM ($2^6$), each symbol carries 6 bits. For 256-QAM ($2^8$), each symbol carries 8 bits. Thus, $(8-6)/6 = 33.33\%$ higher peak theoretical data rate under excellent radio conditions (high SINR).
 
+---
 
-## Topic 02: Telecom Basics
+## Topic 02: Telecom Basics (20)
 
 21. **According to the Nyquist Sampling Theorem, to avoid aliasing when digitizing an analog telephone signal band-limited to 4 kHz, what must be the minimum sampling rate?** *(hand-note/computer-networks.md/telecom-basics-switching-transmission-multiplexing)*  
    a) 4,000 samples/second  
@@ -395,8 +392,9 @@
    answer: b — ~0.2 dB/km  
    explanation: Standard silica single-mode fiber exhibits its minimum theoretical attenuation loss of approximately 0.18 to 0.22 dB/km in the 1550 nm C-band window, which is why long-haul DWDM and telecom transmission systems operate at 1550 nm.
 
+---
 
-## Topic 03: Radio Communication Basics
+## Topic 03: Radio Communication Basics (20)
 
 41. **In free-space radio propagation, according to the Friis transmission equation, how does received power ($P_r$) scale with distance ($d$)?** *(hand-note/electrical-and-electronics.md/radio-communication-propagation-antennas)*  
    a) Inversely proportional to distance ($P_r \propto 1/d$)  
@@ -578,8 +576,9 @@
    answer: a — Absorption and scattering of electromagnetic energy by raindrops whose physical size is comparable to the wavelength; severe above 10 GHz  
    explanation: Raindrops absorb and scatter RF energy when raindrop sizes (1 to 5 mm) become comparable to the signal's wavelength. While negligible below 5 GHz, rain attenuation becomes significant above 10 GHz and severely impacts 18 GHz, 23 GHz, and 70/80 GHz E-band backhaul links.
 
+---
 
-## Topic 04: Basic Concept of Cellular Networks
+## Topic 04: Basic Concept of Cellular Networks (20)
 
 61. **In cellular network engineering, what is the primary fundamental objective of replacing a single high-power transmitter with a network of low-power hexagonal cells?** *(hand-note/computer-networks.md/cellular-concepts-frequency-reuse-handover-interference)*  
    a) To eliminate all base station maintenance costs  
@@ -761,7 +760,9 @@
    answer: a — To shut off the UE's receiver circuitry during predefined periods when no data is scheduled, significantly conserving battery power  
    explanation: Discontinuous Reception (DRX) allows the mobile station to power down its RF receiver for scheduled intervals, waking up periodically only at defined paging occasions to check for paging messages or scheduled downlink data, dramatically extending battery life in idle and connected states.
 
-## Topic 05: Mobile Core and Backhaul Architectures
+---
+
+## Topic 05: Mobile Core and Backhaul Architectures (20)
 
 81. **In cellular network transport terminology, which link represents the "Backhaul" connection?** *(hand-note/computer-networks.md/mobile-core-backhaul-fronthaul-transport-ip-mpls)*  
    a) The RF link between the mobile handset (UE) and the antenna  
@@ -943,8 +944,9 @@
    answer: b — A point-to-point Ethernet Virtual Connection (EVC) connecting a cell site directly to the core aggregation switch  
    explanation: Metro Ethernet Forum (MEF) defines E-Line as an Ethernet point-to-point service (EPL or EVPL) connecting two User Network Interfaces (UNIs), standardly used to connect individual cell site routers directly to a centralized aggregation node.
 
+---
 
-## Topic 06: Packet-Switched Mobile Networks
+## Topic 06: Packet-Switched Mobile Networks (20)
 
 101. **What was the first packet-switched mobile data technology introduced as an overlay on GSM (2.5G) networks?** *(hand-note/computer-networks.md/packet-switched-mobile-networks-gprs-edge-epc)*  
    a) High-Speed Downlink Packet Access (HSDPA)  
@@ -1126,8 +1128,9 @@
    answer: a — Examining packet headers and payload contents up to Layer 7 (Application layer) to identify specific application traffic (e.g., YouTube, WhatsApp) for QoS prioritization, zero-rating, and security filtering  
    explanation: Deep Packet Inspection (DPI) evaluates packet payloads beyond basic IP/port headers up to Layer 7. This allows mobile operators to classify application types, enforce fair usage policies, prioritize interactive traffic, and implement zero-rated data plans.
 
+---
 
-## Topic 07: Network Function Virtualization (NFV) in Cellular Systems
+## Topic 07: Network Function Virtualization (NFV) in Cellular Systems (20)
 
 121. **What is the primary objective of Network Function Virtualization (NFV) in telecommunications networks?** *(hand-note/cloud-computing.md/nfv-vnf-mano-orchestration-cellular-virtualization)*  
    a) To replace dedicated proprietary hardware telecom appliances with software running on standard commercial off-the-shelf (COTS) high-volume servers  
@@ -1309,8 +1312,9 @@
    answer: c — 99.999% (less than 5.26 minutes of unscheduled downtime per year)  
    explanation: Carrier-grade telecommunications networks mandate "five nines" (99.999%) availability, which equates to a maximum allowable unplanned downtime of no more than 5 minutes and 15 seconds per entire year across all services.
 
+---
 
-## Topic 08: Cloud Radio Access Networks (C-RAN) & Open Radio Access Networks (O-RAN)
+## Topic 08: Cloud Radio Access Networks (C-RAN) & Open Radio Access Networks (O-RAN) (20)
 
 141. **What is the fundamental architecture of a traditional Cloud Radio Access Network (C-RAN)?** *(hand-note/computer-networks.md/c-ran-o-ran-fronthaul-split-ric-e2-open-interfaces)*  
    a) Centralizing Baseband Units (BBUs) from multiple cell sites into a shared centralized BBU pool, connecting to Remote Radio Heads (RRHs) via high-speed optical fronthaul links  
@@ -1492,7 +1496,9 @@
    answer: a — C-Plane carries scheduling commands/beamforming weights; U-Plane carries user IQ data; S-Plane carries timing/synchronization (IEEE 1588); M-Plane carries management/configuration (NETCONF)  
    explanation: O-RAN WG4 defines four planes across the Open Fronthaul: Control (C-Plane) for scheduling/beamforming directives; User (U-Plane) for IQ user data transfer; Synchronization (S-Plane) for precise phase/frequency alignment using IEEE 1588v2/SyncE; and Management (M-Plane) for FCAPS configuration using NETCONF/YANG.
 
-## Topic 09: 5G Network Slicing
+---
+
+## Topic 09: 5G Network Slicing (20)
 
 161. **What is the fundamental concept of 5G Network Slicing as defined by 3GPP?** *(hand-note/computer-networks.md/5g-network-slicing-nssai-nssf-embb-urllc-mmtc)*  
    a) Dividing physical optical cables into smaller copper wires  
@@ -1674,8 +1680,9 @@
    answer: a — URSP (UE Route Selection Policy) rules provisioned by the PCF  
    explanation: URSP (UE Route Selection Policy) rules are sent by the Policy Control Function (PCF) to the UE. The UE OS uses URSP traffic descriptors (Application ID, IP 5-tuple, domain) to route application traffic to the corresponding S-NSSAI, DNN, and PDU session.
 
+---
 
-## Topic 10: Packet Switching and Call Control
+## Topic 10: Packet Switching and Call Control (20)
 
 181. **What is the fundamental difference between Datagram Packet Switching and Virtual Circuit Packet Switching?** *(hand-note/computer-networks.md/packet-switching-call-control-sip-sdp-diameter-gtp)*  
    a) In datagram switching, every packet is treated independently and routed individually based on destination IP; in virtual circuit switching, a logical connection path is pre-established before data transmission, and all packets follow that path using connection identifiers  
@@ -1857,8 +1864,9 @@
    answer: a — Periodic SIP keep-alive messages (CRLF or OPTIONS) and STUN/TURN/ICE protocols  
    explanation: NAT devices close idle UDP pinholes after 30-60 seconds. SIP endpoints employ periodic keep-alive pings (SIP OPTIONS, empty CRLF packets) along with STUN (Session Traversal Utilities for NAT), TURN, and ICE to discover public bindings and keep firewall pinholes open.
 
+---
 
-## Topic 11: Evolution from Circuit Switching to Packet Core (EPC & 5GC)
+## Topic 11: Evolution from Circuit Switching to Packet Core (EPC & 5GC) (20)
 
 201. **In legacy 2G/3G mobile networks, how were voice calls and mobile data handled architecturally?** *(hand-note/computer-networks.md/evolution-circuit-switching-to-packet-core-epc-5gc-sba)*  
    a) Dual-domain architecture: Circuit-Switched (CS) domain via MSC/VLR for voice calls, and Packet-Switched (PS) domain via SGSN/GGSN for data  
@@ -2040,8 +2048,9 @@
    answer: a — Storing dynamic, unstructured session and context data for stateless Network Functions  
    explanation: The UDSF (Unstructured Data Storage Function) is standardized in 3GPP TS 23.501 to store transient, dynamic unstructured operational state and session data for any 5G NF, enabling full NF statelessness and instant scaling.
 
+---
 
-## Topic 12: Call Flow, Session Management, and Mobility Control
+## Topic 12: Call Flow, Session Management, and Mobility Control (20)
 
 221. **In 4G LTE, what is the initial signaling procedure executed by a UE upon powering on to register with the network and obtain an IP address?** *(hand-note/computer-networks.md/call-flow-session-management-mobility-paging-handover)*  
    a) Initial Attach Procedure  
@@ -2223,7 +2232,9 @@
    answer: a — "Make-Before-Break": the network establishes a new PDU session with a new IP address via the new UPF before terminating the old PDU session and old IP address  
    explanation: SSC Mode 3 provides "Make-Before-Break" session continuity. The network establishes connectivity via the new UPF and assigns a second IP address while maintaining the previous session for a grace period, allowing applications to migrate connections smoothly.
 
-## Topic 13: IMS Architecture for Voice and Multimedia Switching
+---
+
+## Topic 13: IMS Architecture for Voice and Multimedia Switching (20)
 
 241. **What is the fundamental purpose of the IP Multimedia Subsystem (IMS) in 4G LTE and 5G networks?** *(hand-note/computer-networks.md/ims-architecture-pcscf-scscf-icscf-volte-sip)*  
    a) Providing an architectural framework for delivering standardized, carrier-grade, real-time multimedia services (voice over LTE/VoNR, video calling, Rich Communication Services) over an all-IP packet core  
@@ -2405,8 +2416,9 @@
    answer: a — Real-time voice calls carried natively as IP packets over the 5G NR radio and 5G Core, anchored by the IMS core  
    explanation: Voice over New Radio (VoNR) provides native, carrier-grade voice service over 5G Standalone (SA) radio and 5GC using an IMS core, delivering sub-second call setup times, ultra-low latency, and superior high-definition audio quality via the EVS codec without EPS fallback.
 
+---
 
-## Topic 14: Mobile User Data Management & Authentication
+## Topic 14: Mobile User Data Management & Authentication (20)
 
 261. **What does the acronym IMSI stand for in cellular telecommunications?** *(hand-note/computer-network-security.md/mobile-authentication-aka-udm-ausf-sim-keys)*  
    a) International Mobile Subscriber Identity  
@@ -2588,8 +2600,9 @@
    answer: a — 128-bit and 256-bit SNOW 3G, AES (CTR/GCM), and ZUC stream ciphers  
    explanation: 3GPP specifies three standardized cryptographic suites for 5G encryption (NEA1, NEA2, NEA3) and integrity (NIA1, NIA2, NIA3): 128-bit and 256-bit versions of SNOW 3G, AES (Advanced Encryption Standard), and ZUC stream ciphers.
 
+---
 
-## Topic 15: HLR, HSS, and Registry Systems for Mobile Communication
+## Topic 15: HLR, HSS, and Registry Systems for Mobile Communication (20)
 
 281. **In 2G GSM and 3G UMTS networks, what is the primary role of the Home Location Register (HLR)?** *(hand-note/database.md/hlr-hss-eir-auc-udr-subscriber-registries)*  
    a) The central master database that permanently stores subscriber profiles, authorized telecom services, and the current location (VLR address) of all mobile subscribers  
@@ -2771,8 +2784,9 @@
    answer: a — Provisioning creates and configures the subscriber's account and profile parameters in the HLR/HSS/BSS; activation enables network service access and authorizes network usage  
    explanation: Provisioning involves writing and configuring subscriber records, IMSI, MSISDN, QoS profiles, and service entitlements into core registries (HLR/HSS/UDM/PCRF). Activation is the subsequent operational step that enables the line on the network, validating credentials for live traffic.
 
+---
 
-## Topic 16: Power System for Telecom
+## Topic 16: Power System for Telecom (20)
 
 301. **What is the standard nominal direct current (DC) operating voltage utilized in telecommunication central offices and cellular base station sites worldwide?** *(hand-note/electrical-and-electronics.md/telecom-power-systems-48v-smps-ups-battery-vrla-lifepo4)*  
    a) +12V DC  
@@ -2954,7 +2968,9 @@
    answer: a — A destructive self-reinforcing condition where internal battery heat increases charging current absorption, which generates even more internal heat, culminating in battery swelling, melting, or fire  
    explanation: In sealed VRLA batteries, recombination reactions generate heat. In high ambient temperatures with inadequate ventilation or overcharging, internal battery resistance drops, drawing higher current. This generates more heat in a destructive positive feedback loop, leading to cell swelling, melting, or catastrophic fire.
 
-## Topic 17: Scripting for Simulation, Modeling and Configuration of Cellular Systems
+---
+
+## Topic 17: Scripting for Simulation, Modeling and Configuration of Cellular Systems (20)
 
 321. **In Python-based network automation, what is the core architectural difference between the `paramiko` library and the `netmiko` library?** *(hand-note/c-programming.md/telecom-scripting-python-linux-bash-ns3-matlab-automation)*  
    a) `paramiko` is a general-purpose, low-level SSHv2 client library; `netmiko` is built on top of `paramiko` specifically tailored to manage multi-vendor network device CLIs by automatically handling terminal prompts, paging, and configuration modes  
@@ -3136,8 +3152,9 @@
    answer: a — An agentless open-source automation engine utilizing YAML-based Playbooks to configure servers, deploy NFV virtual machines, and manage network device states over SSH  
    explanation: Ansible is an agentless infrastructure automation and configuration management tool. It uses declarative YAML "Playbooks" and modules over SSH to provision virtualized infrastructure (OpenStack/K8s), configure switches, and automate telecom VNF deployments.
 
+---
 
-## Topic 18: Basic knowledge about Telecom industry of Bangladesh
+## Topic 18: Basic knowledge about Telecom industry of Bangladesh (20)
 
 341. **Under which statutory legislation was the Bangladesh Telecommunication Regulatory Commission (BTRC) established?** *(hand-note/gk.md/bangladesh-telecom-industry-btcl-btrc-teletalk-submarine-cable-bs1)*  
    a) Bangladesh Telecommunication Act, 2001  
@@ -3319,8 +3336,9 @@
    answer: a — A license permitting private operators to import cross-border terrestrial fiber-optic internet bandwidth overland via India, providing redundancy to submarine cables  
    explanation: International Terrestrial Cable (ITC) operators (such as Summit, Fiber@Home, Mango, Novocom) import international IP bandwidth terrestrially via optical fiber across Bangladesh-India border land customs stations, providing critical geographic redundancy during submarine cable cuts.
 
+---
 
-## Topic 19: Communication skill related topic
+## Topic 19: Communication skill related topic (20)
 
 361. **Which of the following correctly lists the universally recognized "7 Cs" of effective professional communication?** *(hand-note/english.md/technical-and-professional-communication-skills)*  
    a) Clear, Concise, Concrete, Correct, Coherent, Complete, and Courteous  
@@ -3502,8 +3520,9 @@
    answer: a — A foundational document defining the purpose, scope of work, operational duties, deliverables, and timeline of a technical project or committee  
    explanation: Terms of Reference (ToR) define the scope, objectives, responsibilities, deliverables, resource allocation, and reporting structure for an investigation, committee, or engineering project.
 
+---
 
-## Topic 20: Aptitude related topic
+## Topic 20: Aptitude related topic (20)
 
 381. **What is the next number in the sequence: 3, 7, 15, 31, 63, ___?** *(hand-note/math.md/quantitative-and-analytical-aptitude)*  
    a) 95  
