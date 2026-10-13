@@ -16,7 +16,7 @@
 - Technical questions in this bank are **83% in English** (266 of 320 in the networks MCQ file), so this digest is written in English. General-knowledge questions on BTCL papers are usually in Bangla — topic 18 therefore keeps Bangla terms.
 - Negative marking is expected, so each question has exactly one defensible answer; the distractors are plausible, not silly.
 
-**Progress:** topics 1–4 of 20 complete (80 of 400 questions).
+**Progress:** topics 1–7 of 20 complete (140 of 400 questions).
 
 ---
 
@@ -753,5 +753,557 @@
 
     answer: b — X2 handover  
     explanation: X2 runs directly between eNodeBs, while S1 handover goes through the MME. In 5G the equivalents are Xn and N2.
+
+---
+
+## 5. Mobile Core and Backhaul Architectures (20) [hand-note/computer-networks.md → Mobile Core & Backhaul Architectures (Fronthaul, Midhaul, Backhaul)]
+
+1. **In a disaggregated 5G base station, the fronthaul connects —**  
+   (a) CU and the core network  
+   (b) DU and CU  
+   (c) RU and DU  
+   (d) two neighbouring gNodeBs
+
+   answer: c — RU and DU  
+   explanation: Fronthaul is RU to DU, midhaul is DU to CU, and backhaul is CU to the packet core.
+
+2. **The midhaul segment uses which 3GPP-defined interface?**  
+   (a) S1  
+   (b) F1  
+   (c) X2  
+   (d) eCPRI
+
+   answer: b — F1  
+   explanation: F1 connects the CU and the DU, with F1-C for control and F1-U for user data.
+
+3. **Backhaul in a 5G network connects —**  
+   (a) RU to DU  
+   (b) DU to CU  
+   (c) CU to the packet core (EPC or 5GC)  
+   (d) UE to RU
+
+   answer: c — CU to the packet core (EPC or 5GC)  
+   explanation: Backhaul carries all subscriber and enterprise traffic from the CU into the core.
+
+4. **Which segment has the strictest latency requirement?**  
+   (a) Fronthaul  
+   (b) Midhaul  
+   (c) Backhaul  
+   (d) All are equal
+
+   answer: a — Fronthaul  
+   explanation: Fronthaul latency is measured in microseconds, midhaul in low milliseconds and backhaul in tens of milliseconds.
+
+5. **The typical maximum reach of the fronthaul segment is about —**  
+   (a) 20 km  
+   (b) 80 km  
+   (c) 200 km  
+   (d) 500 km
+
+   answer: a — 20 km  
+   explanation: Fronthaul is under about 20 km, midhaul under 80 km and backhaul under 200 km.
+
+6. **Classic CPRI carries —**  
+   (a) IP packets  
+   (b) time-domain IQ samples per antenna  
+   (c) Ethernet frames only  
+   (d) compressed user data
+
+   answer: b — time-domain IQ samples per antenna  
+   explanation: Because it sends raw radio samples, CPRI bandwidth grows with the number of antennas and does not fall when the cell is idle.
+
+7. **The main advantage of eCPRI over CPRI is that eCPRI is —**  
+   (a) analogue  
+   (b) packet-based, so it can run over Ethernet and its rate varies with traffic  
+   (c) slower but cheaper  
+   (d) used only in 2G networks
+
+   answer: b — packet-based, so it can run over Ethernet and its rate varies with traffic  
+   explanation: eCPRI does not mandate a physical layer and Ethernet is the expected choice, which allows statistical sharing of the link.
+
+8. **Which standard allows legacy CPRI to be carried over an Ethernet transport?**  
+   (a) IEEE 802.3  
+   (b) IEEE 1914.3 (Radio over Ethernet)  
+   (c) IEEE 802.1Q  
+   (d) IEEE 1588v2
+
+   answer: b — IEEE 1914.3 (Radio over Ethernet)  
+   explanation: RoE lets legacy CPRI and new eCPRI share one packet transport network.
+
+9. **Which protocol provides phase and time synchronisation over a packet network?**  
+   (a) NTP  
+   (b) IEEE 1588v2 PTP  
+   (c) SyncE  
+   (d) BGP
+
+   answer: b — IEEE 1588v2 PTP  
+   explanation: PTP carries phase and time. SyncE carries frequency only, and GNSS provides a direct satellite time reference.
+
+10. **Synchronous Ethernet (SyncE) provides —**  
+    (a) phase synchronisation  
+    (b) frequency synchronisation  
+    (c) time-of-day synchronisation  
+    (d) packet ordering
+
+    answer: b — frequency synchronisation  
+    explanation: SyncE delivers frequency through the Ethernet physical layer; phase and time need PTP or GNSS.
+
+11. **Accurate time synchronisation is essential mainly for which duplexing scheme?**  
+    (a) FDD  
+    (b) TDD  
+    (c) Both equally  
+    (d) Neither
+
+    answer: b — TDD  
+    explanation: In TDD, uplink and downlink share one frequency and take turns, so every radio must start its turn at the same instant.
+
+12. **The functional split used between CU and DU is commonly —**  
+    (a) Option 2 (PDCP/RLC)  
+    (b) Option 7-2x  
+    (c) Option 8  
+    (d) Option 1
+
+    answer: a — Option 2 (PDCP/RLC)  
+    explanation: Option 2 is a high split that tolerates delay, which is why the CU can sit up to 80 km away. Option 7-2x is the DU-to-RU split used by Open Fronthaul.
+
+13. **F1-U carries —**  
+    (a) control signalling  
+    (b) user-plane data  
+    (c) synchronisation  
+    (d) management data
+
+    answer: b — user-plane data  
+    explanation: F1-C carries control signalling and F1-U carries user data between CU and DU.
+
+14. **All three transport segments taken together are collectively called —**  
+    (a) X-haul (or crosshaul)  
+    (b) Metro Ethernet  
+    (c) SD-WAN  
+    (d) Backbone
+
+    answer: a — X-haul (or crosshaul)  
+    explanation: X-haul means one converged transport network carrying fronthaul, midhaul and backhaul.
+
+15. **Which medium is the only practical choice for fronthaul?**  
+    (a) Microwave  
+    (b) Satellite  
+    (c) Optical fibre  
+    (d) Copper xDSL
+
+    answer: c — Optical fibre  
+    explanation: Only fibre offers the bandwidth and microsecond latency fronthaul needs. Microwave is common for backhaul and satellite has far too much latency.
+
+16. **In Bangladesh, nationwide fibre transmission for operators is provided mainly by —**  
+    (a) NTTN operators such as Fiber@Home, Summit Communications and BTCL  
+    (b) IGW operators  
+    (c) ICX operators  
+    (d) IIG operators
+
+    answer: a — NTTN operators such as Fiber@Home, Summit Communications and BTCL  
+    explanation: NTTN means Nationwide Telecommunication Transmission Network. IGW handles international voice, IIG international Internet and ICX interconnection of domestic calls.
+
+17. **Placing the UPF at a regional edge site instead of the central core mainly achieves —**  
+    (a) lower latency and local traffic breakout  
+    (b) higher transmit power  
+    (c) more spectrum  
+    (d) simpler billing
+
+    answer: a — lower latency and local traffic breakout  
+    explanation: This is the basis of MEC, where traffic reaches the Internet from the edge instead of travelling to the central core.
+
+18. **Which segment typically carries the largest raw bandwidth per cell site?**  
+    (a) Fronthaul  
+    (b) Midhaul  
+    (c) Backhaul  
+    (d) The core network
+
+    answer: a — Fronthaul  
+    explanation: Fronthaul carries the radio signal before it is reduced to user data, so massive MIMO makes it extremely bandwidth-heavy.
+
+19. **A boundary clock or transparent clock inside a switch is used to —**  
+    (a) increase bandwidth  
+    (b) reduce packet delay variation so PTP stays accurate  
+    (c) encrypt the fronthaul  
+    (d) compress IQ samples
+
+    answer: b — reduce packet delay variation so PTP stays accurate  
+    explanation: Without them, queueing delay in switches would spoil the timing accuracy that PTP delivers.
+
+20. **In 4G, the backhaul interface from the base station towards the core is —**  
+    (a) S1  
+    (b) F1  
+    (c) N3  
+    (d) X2
+
+    answer: a — S1  
+    explanation: S1 is the 4G backhaul interface (S1-MME for control, S1-U for user data). In 5G the equivalents are N2 and N3. X2 is between neighbouring eNodeBs, not towards the core.
+
+---
+
+## 6. Packet-Switched Mobile Networks (20) [hand-note/computer-networks.md → Evolution from Circuit Switching to Packet Core (EPC & 5GC) · Switching (Circuit vs Packet)]
+
+1. **The main difference between circuit switching and packet switching is that circuit switching —**  
+   (a) sends data in packets  
+   (b) reserves a dedicated path for the whole session  
+   (c) is always faster  
+   (d) needs no signalling
+
+   answer: b — reserves a dedicated path for the whole session  
+   explanation: The reserved circuit gives steady quality but wastes capacity during silence, which is why data services moved to packet switching.
+
+2. **Which generation first introduced packet-switched data to GSM?**  
+   (a) 1G  
+   (b) 2.5G (GPRS)  
+   (c) 3G  
+   (d) 4G
+
+   answer: b — 2.5G (GPRS)  
+   explanation: GPRS added a packet core (SGSN and GGSN) beside the existing circuit-switched voice path.
+
+3. **In GPRS, which element sits at the BSC and separates data traffic from voice traffic?**  
+   (a) PCU  
+   (b) SGSN  
+   (c) GGSN  
+   (d) MSC
+
+   answer: a — PCU  
+   explanation: The Packet Control Unit sends data to the SGSN while voice continues to the MSC.
+
+4. **The SGSN in GPRS is best described as —**  
+   (a) the gateway to the Internet  
+   (b) the "MSC for data" handling mobility, authentication and charging  
+   (c) a radio transmitter  
+   (d) a subscriber database
+
+   answer: b — the "MSC for data" handling mobility, authentication and charging  
+   explanation: The GGSN is the Internet gateway; the SGSN manages the subscriber within its service area.
+
+5. **The correct GPRS data path is —**  
+   (a) Phone → BTS → BSC (PCU) → SGSN → GGSN → Internet  
+   (b) Phone → BTS → MSC → HLR → Internet  
+   (c) Phone → BSC → GGSN → SGSN → Internet  
+   (d) Phone → SGSN → BTS → GGSN → Internet
+
+   answer: a — Phone → BTS → BSC (PCU) → SGSN → GGSN → Internet  
+   explanation: Data leaves the radio side at the PCU, is handled by the SGSN, and exits through the GGSN.
+
+6. **EDGE (2.75G) achieves higher data rates than GPRS mainly by using —**  
+   (a) 8-PSK modulation  
+   (b) more time slots only  
+   (c) CDMA  
+   (d) OFDM
+
+   answer: a — 8-PSK modulation  
+   explanation: 8-PSK carries 3 bits per symbol instead of GMSK's 1, lifting rates to about 384 kbps.
+
+7. **LTE is described as an "all-IP" network because —**  
+   (a) it has no base stations  
+   (b) the circuit-switched domain is removed and even voice travels as IP packets  
+   (c) it uses only IPv6  
+   (d) it has no core network
+
+   answer: b — the circuit-switched domain is removed and even voice travels as IP packets  
+   explanation: There is no MSC in the EPC, so voice is carried by VoLTE over IMS.
+
+8. **A bearer in LTE is best described as —**  
+   (a) a physical cable  
+   (b) a logical pipe with an agreed quality of service between the UE and the gateway  
+   (c) a type of antenna  
+   (d) a billing record
+
+   answer: b — a logical pipe with an agreed quality of service between the UE and the gateway  
+   explanation: In 5G the same idea is called a PDU session carrying QoS flows.
+
+9. **The default bearer created during LTE attach is —**  
+   (a) GBR  
+   (b) non-GBR  
+   (c) always encrypted only  
+   (d) used for voice only
+
+   answer: b — non-GBR  
+   explanation: The default bearer is best-effort with no guaranteed bit rate. Dedicated bearers may be GBR.
+
+10. **QCI 1 in LTE is normally used for —**  
+    (a) best-effort Internet browsing  
+    (b) IMS voice (VoLTE)  
+    (c) file download  
+    (d) SMS
+
+    answer: b — IMS voice (VoLTE)  
+    explanation: QCI 1 is a GBR class reserved for conversational voice. QCI 9 is the usual best-effort default.
+
+11. **The 5G equivalent of the LTE QCI is called —**  
+    (a) 5QI  
+    (b) 5GC  
+    (c) QFI only  
+    (d) GBR
+
+    answer: a — 5QI  
+    explanation: The 5G QoS Identifier plays the same role, identifying the treatment a QoS flow receives.
+
+12. **APN in LTE specifies —**  
+    (a) the radio frequency to use  
+    (b) which external packet data network the P-GW should connect the user to  
+    (c) the handset model  
+    (d) the encryption key
+
+    answer: b — which external packet data network the P-GW should connect the user to  
+    explanation: In 5G the equivalent parameter is the DNN (Data Network Name).
+
+13. **Which protocol tunnels user data between EPC nodes?**  
+    (a) GTP-U  
+    (b) GTP-C  
+    (c) Diameter  
+    (d) SIP
+
+    answer: a — GTP-U  
+    explanation: GTP-U carries user data in a tunnel; GTP-C carries the control messages that set the tunnel up.
+
+14. **In 5G, the protocol used on the N4 interface between SMF and UPF is —**  
+    (a) GTP-C  
+    (b) PFCP  
+    (c) Diameter  
+    (d) SIP
+
+    answer: b — PFCP  
+    explanation: Packet Forwarding Control Protocol lets the SMF program the UPF's forwarding rules.
+
+15. **Which statement about packet switching is TRUE?**  
+    (a) Bandwidth is reserved for the whole session  
+    (b) Packets may take different routes and are forwarded independently  
+    (c) It cannot carry voice  
+    (d) It requires a dedicated physical circuit
+
+    answer: b — Packets may take different routes and are forwarded independently  
+    explanation: This statistical sharing is exactly why packet switching suits bursty data traffic.
+
+16. **CUPS, introduced in 3GPP Release 14, stands for —**  
+    (a) Control and User Plane Separation  
+    (b) Common User Packet Service  
+    (c) Centralised Unit Packet Switching  
+    (d) Core Unified Packet System
+
+    answer: a — Control and User Plane Separation  
+    explanation: It split the gateways into control and user halves, and was the rehearsal for the 5G architecture.
+
+17. **In 5GC, the node that forwards all user-plane packets is —**  
+    (a) AMF  
+    (b) SMF  
+    (c) UPF  
+    (d) NRF
+
+    answer: c — UPF  
+    explanation: The UPF absorbs the user-plane roles of both the S-GW and the P-GW. Note that 5GC has no S-GW at all.
+
+18. **Which node allocates the IP address to the user equipment in LTE?**  
+    (a) MME  
+    (b) S-GW  
+    (c) P-GW  
+    (d) HSS
+
+    answer: c — P-GW  
+    explanation: The PDN Gateway allocates the IP address, enforces QoS and connects to external networks. In 5G the UPF, directed by the SMF, performs this role.
+
+19. **Mobile broadband data in 5G is carried inside a —**  
+    (a) PDU session  
+    (b) circuit  
+    (c) time slot  
+    (d) frequency band only
+
+    answer: a — PDU session  
+    explanation: A PDU session replaces the LTE EPS bearer concept and contains one or more QoS flows.
+
+20. **Which of the following is NOT part of the GPRS packet core?**  
+    (a) SGSN  
+    (b) GGSN  
+    (c) PCU  
+    (d) BSC alone without PCU
+
+    answer: d — BSC alone without PCU  
+    explanation: A plain BSC belongs to the circuit-switched GSM radio network; only when a PCU is added does it feed the packet core.
+
+---
+
+## 7. Network Function Virtualization (NFV) in Cellular Systems (20) [hand-note/computer-networks.md → Network Virtualization & Cloud Networking (NFV section) · Software Defined Networking (SDN)]
+
+1. **NFV stands for —**  
+   (a) Network Function Virtualization  
+   (b) New Frequency Variation  
+   (c) Network Fibre Validation  
+   (d) Node Failure Verification
+
+   answer: a — Network Function Virtualization  
+   explanation: It runs network functions as software on standard servers instead of dedicated hardware boxes.
+
+2. **Which standards body defined the NFV architectural framework?**  
+   (a) IEEE  
+   (b) ETSI  
+   (c) IETF  
+   (d) ITU-R
+
+   answer: b — ETSI  
+   explanation: The ETSI NFV Industry Specification Group defined NFVI, VNF and MANO.
+
+3. **The three main blocks of the ETSI NFV framework are —**  
+   (a) NFVI, VNF and MANO  
+   (b) RAN, core and transport  
+   (c) CU, DU and RU  
+   (d) NFVO, VNFM and VIM
+
+   answer: a — NFVI, VNF and MANO  
+   explanation: NFVO, VNFM and VIM are the three parts *inside* MANO, not the top-level blocks.
+
+4. **NFVI refers to —**  
+   (a) the compute, storage and network resources plus the virtualization layer that VNFs run on  
+   (b) the orchestrator  
+   (c) the software network function itself  
+   (d) the radio unit
+
+   answer: a — the compute, storage and network resources plus the virtualization layer that VNFs run on  
+   explanation: NFVI is the foundation on which every VNF executes.
+
+5. **A VNF is —**  
+   (a) a dedicated hardware appliance  
+   (b) a software application providing one or more network functions, running on virtualized infrastructure  
+   (c) a type of optical fibre  
+   (d) a radio frequency band
+
+   answer: b — a software application providing one or more network functions, running on virtualized infrastructure  
+   explanation: Firewalls, routers and even core nodes such as the MME can be delivered as VNFs.
+
+6. **MANO consists of —**  
+   (a) NFVO, VNFM and VIM  
+   (b) NFVI, VNF and VIM  
+   (c) NFVO, NFVI and VNF  
+   (d) VNFM, VNF and NFVI
+
+   answer: a — NFVO, VNFM and VIM  
+   explanation: NFVI is not part of MANO; MANO is purely the management and orchestration layer.
+
+7. **Which component manages the lifecycle of an individual VNF, including instantiation, scaling and termination?**  
+   (a) NFVO  
+   (b) VNFM  
+   (c) VIM  
+   (d) NFVI
+
+   answer: b — VNFM  
+   explanation: The VNF Manager handles one VNF's lifecycle; the NFVO coordinates whole services.
+
+8. **The VIM is responsible for —**  
+   (a) controlling how VNFs use compute, storage and network resources  
+   (b) writing the VNF software  
+   (c) transmitting radio signals  
+   (d) billing subscribers
+
+   answer: a — controlling how VNFs use compute, storage and network resources  
+   explanation: OpenStack is the most common VIM implementation.
+
+9. **Which component orchestrates resources across several VIMs and builds end-to-end network services?**  
+   (a) VNFM  
+   (b) NFVO  
+   (c) VIM  
+   (d) NFVI
+
+   answer: b — NFVO  
+   explanation: The NFV Orchestrator performs both resource orchestration and network service orchestration.
+
+10. **The main difference between NFV and SDN is that NFV —**  
+    (a) separates the control plane from the data plane  
+    (b) virtualizes network functions as software, while SDN separates control from forwarding  
+    (c) is a type of radio access technology  
+    (d) only applies to Wi-Fi
+
+    answer: b — virtualizes network functions as software, while SDN separates control from forwarding  
+    explanation: They are complementary and are often deployed together.
+
+11. **Which of these is a typical benefit of NFV?**  
+    (a) Higher hardware cost  
+    (b) Faster service deployment, in hours rather than weeks  
+    (c) More physical appliances  
+    (d) Vendor lock-in
+
+    answer: b — Faster service deployment, in hours rather than weeks  
+    explanation: Software can be instantiated on existing commodity servers without new hardware installation.
+
+12. **A significant security risk introduced by NFV is —**  
+    (a) higher antenna gain  
+    (b) malware spreading between VNFs sharing the same physical host  
+    (c) longer cable runs  
+    (d) higher spectrum cost
+
+    answer: b — malware spreading between VNFs sharing the same physical host  
+    explanation: Shared infrastructure also reduces visibility of east-west traffic between VNFs.
+
+13. **A CNF differs from a VNF in that a CNF runs in —**  
+    (a) containers, typically orchestrated by Kubernetes  
+    (b) dedicated hardware  
+    (c) analogue circuits  
+    (d) the radio unit only
+
+    answer: a — containers, typically orchestrated by Kubernetes  
+    explanation: Cloud-native Network Functions are the container-based evolution of VNFs, and the 5G core is built this way.
+
+14. **vEPC means —**  
+    (a) a virtualized Evolved Packet Core running as software  
+    (b) a very efficient power converter  
+    (c) a virtual end-point controller  
+    (d) a voice encoding protocol
+
+    answer: a — a virtualized Evolved Packet Core running as software  
+    explanation: Telecom applications of NFV include IMS, EPC and the 5G core, plus vCPE and security services.
+
+15. **Service Function Chaining (SFC) in NFV means —**  
+    (a) linking VNFs in a defined sequence so traffic passes through them in order  
+    (b) joining optical fibres  
+    (c) chaining base stations together  
+    (d) encrypting a data chain
+
+    answer: a — linking VNFs in a defined sequence so traffic passes through them in order  
+    explanation: For example traffic may pass firewall → load balancer → NAT, each as a separate VNF.
+
+16. **PNF stands for —**  
+    (a) Physical Network Function  
+    (b) Packet Network Filter  
+    (c) Private Network Framework  
+    (d) Protocol Negotiation Function
+
+    answer: a — Physical Network Function  
+    explanation: A PNF is the traditional hardware appliance that a VNF replaces; real networks often run both together.
+
+17. **Which hypervisor-based concept lets many VNFs share one physical server?**  
+    (a) Virtual machine  
+    (b) Optical splitter  
+    (c) Duplexer  
+    (d) Repeater
+
+    answer: a — Virtual machine  
+    explanation: The hypervisor creates virtual machines and virtual switches so VNFs share one hardware device.
+
+18. **NFV mainly reduces which type of operator cost?**  
+    (a) Only spectrum licence cost  
+    (b) Both CAPEX and OPEX, by replacing proprietary appliances with commodity servers  
+    (c) Only tower rental  
+    (d) Only electricity
+
+    answer: b — Both CAPEX and OPEX, by replacing proprietary appliances with commodity servers  
+    explanation: Standard servers are cheaper to buy and a software upgrade is cheaper than a hardware swap.
+
+19. **In 5G, NFV is essential mainly because —**  
+    (a) the 5G core is cloud-native and its functions run as software  
+    (b) 5G uses analogue radios  
+    (c) 5G has no core network  
+    (d) 5G does not need orchestration
+
+    answer: a — the 5G core is cloud-native and its functions run as software  
+    explanation: Network slicing in particular depends on being able to instantiate function instances on demand.
+
+20. **Which is NOT a part of MANO?**  
+    (a) NFVO  
+    (b) VNFM  
+    (c) VIM  
+    (d) NFVI
+
+    answer: d — NFVI  
+    explanation: NFVI is the infrastructure being managed, not part of the management and orchestration layer itself. This is the most common trap in NFV questions.
 
 ---
