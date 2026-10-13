@@ -2662,16 +2662,9 @@ So email is an **application-layer** service that relies on TCP at the transport
 - **ICMP** = Internet Control Message Protocol (error/diagnostic messages, used by `ping`) — see the ARP/ICMP topic.
 - **MX record** in DNS tells which server accepts mail for a domain.
 
-```mermaid
-sequenceDiagram
-  participant S as Sender (MUA)
-  participant SM as Sender mail server (MTA)
-  participant RM as Receiver mail server (MTA)
-  participant R as Receiver (MUA)
-  S->>SM: SMTP send (587)
-  SM->>RM: SMTP relay (port 25)
-  R->>RM: POP3 (110) or IMAP (143) fetch
-```
+![The basic SMTP model: a sender at a terminal passes mail to a User Agent, which places it in a queue of mail to be sent, which is picked up by the client Message Transfer Agent; that MTA opens a TCP connection on TCP Port 25 to the server Message Transfer Agent, carrying SMTP commands, replies and mail; the server MTA deposits the mail in user mailboxes, from which the receiver's User Agent fetches it for the user at a terminal](images/smtp-model.webp)
+
+*Follow the mail left to right along the top, then right to left along the bottom. The **User Agent (MUA)** is your mail program; the **Message Transfer Agent (MTA)** is the mail server. **SMTP is a push protocol** and does the whole upper path, using **TCP port 25** between servers (modern clients submit on **587**, or **465** with implicit TLS). But notice the bottom row: once mail lands in the **user mailbox**, SMTP's job is over — the recipient **pulls** it down with **POP3 (port 110)** or **IMAP (port 143)**. That push/pull split is the single most tested fact about email protocols: **POP3 usually downloads and deletes, while IMAP keeps mail on the server and syncs across devices**. (Diagram: GeeksforGeeks, "Simple Mail Transfer Protocol (SMTP)".)*
 The sender pushes mail out with SMTP. The receiver pulls mail in with POP3 or IMAP.
 
 ### Common exam traps & quick MCQ facts
@@ -6026,14 +6019,9 @@ ICMP is a Layer-3 helper protocol for **error reporting and network diagnostics*
 | IGMP | Multicast groups | 3 | IP (protocol 2) |
 | DHCP | Full IP configuration | 7 | UDP 67/68 |
 
-```mermaid
-sequenceDiagram
-  participant A as Host A
-  participant All as All hosts on the LAN
-  participant B as Host B
-  A->>All: ARP request (broadcast): who has IP of B?
-  B->>A: ARP reply (unicast): my MAC is xx
-```
+![ARP diagram showing a host that knows the destination IP address but needs the matching MAC address, sending an ARP request onto the local network and receiving an ARP reply containing the hardware address](images/arp-overview.webp)
+
+*ARP exists because of a mismatch: a host knows the destination's **IP address** but an Ethernet frame must carry a **MAC address**. So the sender shouts an **ARP request as a broadcast** to every device on the LAN — *who has this IP?* — and only the owner answers, with an **ARP reply sent as a unicast** straight back. The answer is kept in the **ARP cache** for a short time so the question is not repeated for every packet. Remember the direction of the related protocols: **ARP maps IP to MAC, RARP maps MAC to IP**, and ARP works only **within one local network** — it never crosses a router. (Diagram: GeeksforGeeks, "How Address Resolution Protocol (ARP) Works".)*
 Only the owner of the asked IP answers. Host A saves that MAC and then sends frames directly.
 
 ### Common exam traps & quick MCQ facts
@@ -6594,11 +6582,9 @@ An Internet standard for **uploading and downloading files** between computers. 
 - **Secure versions:** **SFTP** (runs inside SSH, port 22) and **FTPS** (FTP + TLS).
 - **TFTP (Trivial FTP):** a simplified FTP for quick transfers **without authentication**, port **69**, UDP. Used to boot diskless machines and to back up router/switch configs.
 
-```mermaid
-flowchart LR
-  C["FTP client"] -->|"control: TCP 21 (USER, PASS, LIST, RETR)"| S["FTP server"]
-  S -->|"data: TCP 20 (file bytes)"| C
-```
+![FTP diagram showing a client laptop on the left and a server on the right, joined by two separate arrows: a solid Control Channel from client to server and a dashed Data Channel back from server to client](images/ftp-channels.webp)
+
+*The examinable feature of FTP is that it uses **two separate TCP connections at the same time**. The **control channel on TCP port 21** stays open for the whole session and carries only commands and replies (USER, PASS, LIST, RETR). The **data channel on TCP port 20** is opened separately and carries the actual file bytes, then closes. In **active mode** the server opens the data connection back to the client (which firewalls often block); in **passive mode** the client opens both, which is why passive FTP is the norm today. Plain FTP sends the password in clear text — **FTPS or SFTP** are the secure replacements. (Diagram: GeeksforGeeks, "File Transfer Protocol (FTP)".)*
 
 ### HTTP vs FTP
 
