@@ -4631,11 +4631,9 @@ Data ─▶ Encoder/Modulator ─▶ Laser (TX) ─▶ ══fibre══ ─▶ 
 ```
 Each transmitter uses a different wavelength; the MUX combines them; in-line EDFAs boost all wavelengths together (every ~80–100 km); the DEMUX separates them.
 
-```mermaid
-flowchart LR
-  T["Transmitter (laser or LED)"] --> F["Fibre: core + cladding"]
-  F --> RX["Receiver (photodetector)"]
-```
+![Cut-away diagram of an optical fibre cable showing, from the centre outwards, the Core, then the Cladding, then the Coating, then the Strength Member, then the Outer Jacket](images/optical-fiber-structure.png)
+
+*The complete optical link runs **transmitter (laser or LED) -> fibre -> receiver (photodetector)**, and this picture opens up the middle part. Light travels only in the **core**; the **cladding** has a slightly lower refractive index, which is what causes **total internal reflection** and keeps the light trapped inside. The **coating, strength member and outer jacket** add no optical function at all — they exist purely to protect the glass from moisture and from being pulled apart during installation. (Diagram: GeeksforGeeks, "Optical Fibre Cable".)*
 Electrical data becomes light at the transmitter, the fibre guides the light, and the receiver turns it back into electrical data.
 
 ### Decibel basics
@@ -5390,13 +5388,9 @@ An **access network** is the part that **physically connects an end system (home
 - **Advantages:** resource sharing, communication, central data storage, backup, cost saving, flexibility, remote access.
 - **Disadvantages:** security threats (virus, hacking), setup cost, needs skilled admin, single point of failure (central server/switch), privacy issues.
 
-```mermaid
-flowchart TD
-  PAN["PAN (metres)"] --> LAN["LAN (building)"]
-  LAN --> CAN["CAN (campus)"]
-  CAN --> MAN["MAN (city)"]
-  MAN --> WAN["WAN (country / world)"]
-```
+![Types of Networks chart in three columns: Based on Area Covered lists Personal Area Network, Local Area Network, Metropolitan Area Network and Wide Area Network; Based on Types of Communication lists Point-to-Point, Multipoint and Broadcast Networks; Based on Type of Architecture lists Peer-to-Peer, Client-Server and Hybrid Networks](images/network-types.webp)
+
+*Networks are classified three different ways, and exam questions can come from any column. The **first column is the one asked most often** — learn it with the distances attached: **PAN under 10 m** (Bluetooth, personal devices), **LAN up to about 2 km** (a building or campus, usually Ethernet), **MAN about 5-50 km** (a city), **WAN over 50 km** (countries and continents, using leased lines, radio or satellite). A **CAN (Campus Area Network)** sits between LAN and MAN. (Diagram: GeeksforGeeks, "Types of Area Networks - LAN, MAN and WAN".)*
 Each step covers a larger area than the one before. The Internet is the biggest WAN.
 
 ### Common exam traps & quick MCQ facts
@@ -8077,12 +8071,9 @@ Watching bandwidth, finding which user or device uses the most traffic, catching
 - **SNMP vs SMTP:** SNMP = network management; SMTP = sending email.
 - **SNMP vs ICMP/ping:** ping tests reachability only; SNMP reads detailed device data.
 
-```mermaid
-flowchart LR
-  M["SNMP Manager (NMS)"] -->|"GetRequest / SetRequest"| A["Agent in router or switch"]
-  A -->|"Response / Trap"| M
-  A --- MIB["MIB database"]
-```
+![SNMP architecture diagram: on the left an agent device such as a router or switch contains SNMP Agent Software and a MIB Database; on the right the SNMP Manager contains the NMS and SNMP Manager Software; between them an Internet or intranet cloud carries SNMP Commands from manager to agent and SNMP Responses back](images/snmp-architecture.jpg)
+
+*Three parts and two directions. The **manager (NMS)** asks, the **agent** inside each router or switch answers, and the **MIB** is the structured database of everything the agent can report. Commands flow left-to-right as **GET / GETNEXT / SET**, responses flow back, and the one exception is the **TRAP**, which the agent sends on its own when something goes wrong without being asked. SNMP uses **UDP ports 161 (agent) and 162 (traps)**. (Diagram: GeeksforGeeks, "Simple Network Management Protocol (SNMP)".)*
 The manager asks and the agent answers from its MIB. The agent can also send a trap by itself when something goes wrong.
 
 ### Common exam traps & quick MCQ facts
