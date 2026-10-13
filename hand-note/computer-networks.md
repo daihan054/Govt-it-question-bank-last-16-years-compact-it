@@ -1710,16 +1710,9 @@ The process repeats until no table changes (**convergence**).
 - **EGP (Exterior Gateway Protocol)** – between autonomous systems: **BGP**. An AS is a group of networks under one administration (e.g. one ISP). These are **inter-domain** protocols.
 - **Autonomous System:** a set of routers and networks run by **one organization with one routing policy**, identified by an **AS number** (ASN, 16-bit or 32-bit, e.g., AS 65000 private). Example: a whole ISP or a big bank.
 
-```mermaid
-flowchart LR
-  subgraph AS1["AS 100 (ISP-1) - IGP: OSPF"]
-    A1["R1"] --- A2["R2"]
-  end
-  subgraph AS2["AS 200 (ISP-2) - IGP: RIP/EIGRP"]
-    B1["R3"] --- B2["R4"]
-  end
-  A2 ==>|"eBGP (EGP)"| B1
-```
+![External BGP diagram: a box labelled 1st Autonomous System contains Router 1 with two internal routers, a box labelled 2nd Autonomous System contains Router 2 with two internal routers, and a link between Router 1 and Router 2 is labelled Sharing of routing information](images/bgp-ebgp.png)
+
+*The boxes are the key idea: an **Autonomous System (AS)** is one organisation's network under a single routing policy, identified by an **AS number**. Inside each box an **IGP (Interior Gateway Protocol)** such as **OSPF, RIP or EIGRP** finds the best paths. Between the boxes, the border routers speak **BGP**, the **EGP (Exterior Gateway Protocol)** that glues the whole Internet together. The link drawn here, between two routers in *different* ASes, is **eBGP**; when BGP runs between routers *inside* the same AS to carry those learned routes across, it is called **iBGP**. BGP is a **path-vector** protocol — it advertises the full AS-path, which is also how it detects and avoids loops — and it chooses routes by **policy**, not merely by shortest distance. It runs over **TCP port 179**. (Diagram: GeeksforGeeks, "Border Gateway Protocol (BGP)".)*
 Inside each AS an IGP finds paths; between ASes BGP exchanges reachability.
 
 ### RIP (Routing Information Protocol)
@@ -9826,12 +9819,9 @@ S1(config-if)# switchport port-security violation shutdown
 - **BPDU Guard / Root Guard:** protect STP.
 - Disable unused ports and put them in an unused VLAN.
 
-```mermaid
-flowchart LR
-  A["Switch A"] ==>|"Link 1"| B["Switch B"]
-  A ==>|"Link 2"| B
-  A ==>|"Link 3"| B
-```
+![LACP port selection diagram showing several physical switch ports, fa0/0 to fa0/3, bundled together into a single logical link aggregation group LAG 1 between two switches](images/lacp-port-selection.png)
+
+***Link aggregation bundles several physical links into one logical link**, and the picture shows ports fa0/0 to fa0/3 combined into a single group. Two benefits at once: the **bandwidth adds up** (four 1 Gbps links behave as one 4 Gbps pipe) and you get **redundancy** — if one cable fails the group keeps running on the rest, with no spanning-tree reconvergence because the bundle already looks like a single link to STP. The standard protocol is **LACP (IEEE 802.3ad / 802.1AX)**, where ports are set to **active** or **passive** mode; Cisco's proprietary equivalent is **PAgP**, and the general feature name is **EtherChannel**. For the bundle to form, every member port must match in **speed, duplex and VLAN configuration**. (Diagram: GeeksforGeeks, "Link Aggregation Control Protocol (LACP)".)*
 Three cables are bundled into one logical link. Traffic is shared between them and continues if one cable fails.
 
 ### Common exam traps & quick MCQ facts
