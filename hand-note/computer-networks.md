@@ -972,13 +972,9 @@ Directed broadcast reaches all hosts of one **specific** network (routers may fo
 - IPv4 header is 20–60 bytes; it has fields like version, header length, TTL, protocol, header checksum, source IP, destination IP (not from GfG).
 IPv4: 32 bits, decimal, about 4.3 billion addresses, IPsec optional. IPv6: 128 bits, hexadecimal, about 340 undecillion addresses, IPsec built in. (See the IPv6 topic.)
 
-```mermaid
-flowchart TD
-  IP["IPv4 address (32 bits)"] --> N["Network ID"]
-  IP --> H["Host ID"]
-  N --> C["Class A, B, C decides how many bits"]
-  H --> S["All 0s = network address, all 1s = broadcast"]
-```
+![Diagram showing how the 32 bits of an IPv4 address split into Network ID and Host ID for each class: Class A starts with 0 and uses 8 bits for network, Class B starts with 10 and uses 16, Class C starts with 110 and uses 24, while Class D starts with 1110 and Class E with 1111 and have no host part](images/ipv4-network-id-host-id.webp)
+
+*Notice two things. First, the **leading bits** (0, 10, 110, 1110, 1111) are what actually identify the class. Second, **the split point moves right as you go from A to C** — more network bits means more networks but fewer hosts in each. Class D (multicast) and Class E (reserved) have no host portion at all. Remember separately that in any network the **all-zero host part is the network address and the all-ones host part is the broadcast address**. (Diagram: GeeksforGeeks, "Introduction to Subnetting".)*
 The class (or the CIDR mask) decides where the line between network and host falls.
 
 ### Common exam traps & quick MCQ facts
@@ -1256,15 +1252,9 @@ Intermediate devices only go up to the layer they need: a **switch** opens the f
 
 *Source (GfG): What is E2EE (End to End Encryption)?, IP Security (IPSec), Difference between IPSec and SSL — https://www.geeksforgeeks.org/computer-networks/what-is-e2eeend-to-end-encryption/, https://www.geeksforgeeks.org/computer-networks/ip-security-ipsec/, https://www.geeksforgeeks.org/difference-between-ipsec-and-ssl/. The layer-by-layer cost and maintainability comparison is my own reasoning (not from GfG).*
 
-```mermaid
-flowchart TD
-  L7["7 Application"] --> L6["6 Presentation"]
-  L6 --> L5["5 Session"]
-  L5 --> L4["4 Transport"]
-  L4 --> L3["3 Network"]
-  L3 --> L2["2 Data Link"]
-  L2 --> L1["1 Physical"]
-```
+![The seven layers of the OSI model stacked from Application at the top down to Physical at the bottom, each with its responsibility written beside it: Application provides services to the user, Presentation handles syntax and semantics, Session establishes and terminates interaction, Transport does process-to-process delivery, Network delivers packets source to destination, Data Link moves frames hop to hop, and Physical moves individual bits](images/osi-seven-layers.png)
+
+*Read it top to bottom and learn the one-line job of each layer written on the right — that single sentence per layer answers most OSI questions. Memory aid downward: **A**ll **P**eople **S**eem **T**o **N**eed **D**ata **P**rocessing. (Diagram: GeeksforGeeks, "OSI Full Form — Open System Interconnection".)*
 On the sender's side data moves down the stack to the wire. On the receiver's side it moves back up.
 
 ```mermaid
@@ -1947,17 +1937,9 @@ When choosing media we look at four things:
 
 There are two groups: **guided** (wired) and **unguided** (wireless).
 
-```mermaid
-flowchart TD
-  M["Transmission Media"] --> G["Guided (wired)"]
-  M --> U["Unguided (wireless)"]
-  G --> TP["Twisted pair: UTP, STP"]
-  G --> CX["Coaxial"]
-  G --> FB["Optical fibre"]
-  U --> RD["Radio waves"]
-  U --> MW["Microwaves"]
-  U --> IR["Infrared"]
-```
+![Tree diagram of transmission media types: Types of Transmission Media splits into Guided Media, which branches to Twisted Pair Cable, Coaxial Cable and Optical Fiber Cable, and Unguided Media, which branches to Radiowaves, Microwaves and Infrared](images/transmission-media-types.webp)
+
+*The whole topic in one picture. **Guided means the signal is confined inside a physical conductor** (copper or glass), **unguided means it travels through air**. If you can redraw these six leaves you can answer almost any transmission-media question. (Diagram: GeeksforGeeks, "Types of Transmission Media".)*
 Wired media guide the signal along a cable. Wireless media send it through open space.
 
 ### Guided media (wired)
@@ -6280,12 +6262,9 @@ Foundation of the Internet, platform independent, dependable (TCP), scalable fro
 ### Disadvantages
 Hard to learn all the protocols, **loose layer boundaries**, TCP overhead, weak built-in security (TLS/SSL had to be added), not originally built for real-time audio/video, does not separate service/interface/protocol clearly.
 
-```mermaid
-flowchart TD
-  A["Application: HTTP, DNS, SMTP"] --> T["Transport: TCP, UDP"]
-  T --> I["Internet: IP, ICMP, ARP"]
-  I --> N["Network Access: Ethernet, Wi-Fi"]
-```
+![The four layers of the TCP/IP model stacked in order: Application Layer at the top, then Transport Layer, then Internet Layer, then Network Access or Link Layer at the bottom](images/tcpip-four-layers.webp)
+
+*The practical stack that the Internet actually runs on. Going down: **Application** (HTTP, DNS, SMTP, FTP), **Transport** (TCP, UDP), **Internet** (IP, ICMP, ARP) and **Network Access** (Ethernet, Wi-Fi, the cable itself). (Diagram: GeeksforGeeks, "TCP/IP Model".)*
 Data starts at the Application layer and each lower layer adds its own header before the bits reach the wire.
 
 ### Common exam traps & quick MCQ facts
@@ -6489,13 +6468,9 @@ Cost (devices + cable), cable length and building layout, reliability / fault to
 ### IEEE 802.11 committee — purpose
 The **IEEE 802.11 working group** makes the standards for **Wireless LANs (Wi-Fi)**: the physical layer and MAC sublayer rules (CSMA/CA, frequencies 2.4/5/6 GHz, data rates) — 802.11a/b/g/n (Wi-Fi 4)/ac (Wi-Fi 5)/ax (Wi-Fi 6/6E)/be (Wi-Fi 7) — plus security (802.11i → WPA2). Its goal is interoperable wireless devices from different vendors. (Related: 802.3 Ethernet, 802.5 Token Ring, 802.15 PAN/Bluetooth, 802.16 WiMAX.)
 
-```mermaid
-flowchart TD
-  SW["Central switch"] --- A["PC 1"]
-  SW --- B["PC 2"]
-  SW --- C["PC 3"]
-  SW --- D["PC 4"]
-```
+![Star topology diagram showing several computers each connected by its own separate cable to one central switch or hub in the middle](images/topology-star.webp)
+
+*In a **star** every node has its own cable to a central device, so one broken cable affects only that one node — but the central device is a single point of failure for the whole network. This is the topology almost every modern office LAN actually uses. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
 This is a star topology. Each PC has its own cable to the switch, so a broken cable affects only that one PC.
 
 ### Common exam traps & quick MCQ facts
@@ -7623,25 +7598,9 @@ Data → **Segment** (Transport; "datagram" for UDP) → **Packet** (Network/Int
 | Internet | Addressing, routing, fragmentation | IP, ICMP, ARP, IGMP |
 | Network Access | Frames, MAC, physical signalling | Ethernet, Wi-Fi, PPP |
 
-```mermaid
-flowchart LR
-  subgraph OSI
-    O7["Application / Presentation / Session"]
-    O4["Transport"]
-    O3["Network"]
-    O2["Data Link / Physical"]
-  end
-  subgraph TCPIP
-    T4["Application"]
-    T3["Transport"]
-    T2["Internet"]
-    T1["Network Access"]
-  end
-  O7 --- T4
-  O4 --- T3
-  O3 --- T2
-  O2 --- T1
-```
+![Side-by-side comparison of the OSI and TCP/IP models: the OSI Application, Presentation and Session layers all map to the single TCP/IP Application Layer; OSI Transport maps to TCP/IP Transport; OSI Network maps to the Internet Layer; and OSI Data Link and Physical together map to the TCP/IP Network Access or Link Layer](images/osi-vs-tcpip.webp)
+
+*This is the comparison worth memorising as a picture rather than as a list. **Three OSI layers collapse into one TCP/IP Application layer at the top, and two collapse into one Network Access layer at the bottom**, which is exactly why OSI has 7 layers and TCP/IP has 4. The middle two map one to one, with only the name changing (Network becomes Internet). (Diagram: GeeksforGeeks, "TCP/IP Model".)*
 Seven OSI layers fold into four TCP/IP layers. The top three OSI layers become one, and the bottom two become one.
 
 ### Common exam traps & quick MCQ facts
