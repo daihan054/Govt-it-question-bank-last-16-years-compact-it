@@ -1,0 +1,38 @@
+AUTO RESUME ON SESSION / RATE LIMIT
+
+Kaj korte korte jodi session limit ba rate limit e atke jao, amake chat e
+explicitly bola lagbe na. Nije theke resume korba. Niyom ta erokom:
+
+1. LIMIT DHORA
+   Error message tatei reset time lekha thake, jemon:
+   "You've hit your session limit · resets 3:40am (Asia/Dhaka)"
+   Oi time ta error theke pore nao. Time ta protibar alada hoy --
+   kokhono hardcode korba na.
+
+2. EK-SHOT SCHEDULE (POLL KORBA NA)
+   Reset time + 1 minute e EKTA matro one-shot wakeup set koro
+   (CronCreate, recurring: false, minute/hour/day-of-month/month pin kora).
+   Oi ek-shot tai resume korabe.
+
+   10 minute por por poll KORBA NA. Cron shudhu tokhoni fire hoy jokhon
+   REPL idle thake, tai lomba busy turn er shomoy firing gula jome jay ar
+   pore eksathe eshe pore -- ekbar ~25 ta firing eksathe eshe thik oi budget
+   tai sesh kore felechilo jetar jonno opekkha kora hochchilo. Error e
+   reset time already lekha ache, tai ek-shot i shosta ar nirbhorjoggo.
+
+3. SCHEDULE ER AGE STATE SAVE
+   Jate thanda obosthay resume kora jay, scratchpad e likhe rakho:
+   - kon unit/section gula sesh hoyeche
+   - kon gula majh pothe more geche
+   - ki ki post-processing (TOC, count sync, verify, commit, push) baki
+   Mora worker abar cholale somossha nei -- verification kaj idempotent.
+
+4. RESET ER POR
+   Wakeup fire korle aga theke shuru korba na -- save kora state theke
+   jekhane theme chilo shekhan theke continue korba, tarpor commit o push
+   kore sesh korba (CLAUDE.md RULE 2: body te "Committed by Daihan",
+   kono AI/Claude reference thakbe na).
+
+5. JODI TIME AGEI PAR HOYE JAY
+   User jodi reset time er porei fire ashe, tahole kono schedule korar
+   dorkar nei -- shathe shathe resume koro.
