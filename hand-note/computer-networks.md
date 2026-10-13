@@ -2794,15 +2794,9 @@ A **connection-oriented, reliable, byte-stream** protocol. A connection is set u
 
 **Why three steps?** Both sides must announce and confirm their starting sequence numbers. Two steps would not let the server know its own ISN was received; three is the minimum. It also prevents an old, delayed SYN from opening a false connection.
 
-```mermaid
-sequenceDiagram
-  participant C as Client
-  participant S as Server
-  C->>S: SYN (seq = 1000)
-  S->>C: SYN-ACK (seq = 5000, ack = 1001)
-  C->>S: ACK (seq = 1001, ack = 5001)
-  Note over C,S: Connection ESTABLISHED
-```
+![TCP three-way handshake diagram: the TCP Client sends SYN to the TCP Server, the server replies with SYN/ACK, and the client answers with ACK; the client side is labelled Client Ports and the server side Service ports](images/tcp-three-way-handshake.png)
+
+*Three messages, and you must be able to name them in order: **SYN -> SYN/ACK -> ACK**, after which the connection is **ESTABLISHED**. The sequence numbers matter in exams: the client sends SYN with its own **seq**, the server replies with its own seq plus **ack = client seq + 1**, and the client finishes with **ack = server seq + 1**. Note the bottom of the picture — the client uses a temporary high-numbered **ephemeral port** while the server listens on a fixed **well-known service port** (80, 443, 25). Closing a connection takes **four** messages (FIN, ACK, FIN, ACK), not three. **UDP has no handshake at all**, which is exactly why it is faster and connectionless. (Diagram: GeeksforGeeks, "TCP 3-Way Handshake Process".)*
 Three messages set up a reliable channel before any real data is sent.
 
 **ASCII version for a written paper:**
@@ -3076,15 +3070,9 @@ An IPv6 host can get an address three ways: **manual**, **SLAAC (stateless)**, o
 
 Purpose of each step: link-local gives the host a way to talk on the link at all; DAD prevents two devices using one address; RS/RA find the router and the network prefix; the final address lets the host reach the Internet.
 
-```mermaid
-sequenceDiagram
-  participant H as Host
-  participant R as Router
-  H->>H: Make link-local fe80::IID and run DAD (NS)
-  H->>R: Router Solicitation to ff02::2
-  R->>H: Router Advertisement (prefix, gateway, M/O flags)
-  H->>H: Global address = prefix + IID, DAD again
-```
+![Wireshark capture of a real ICMPv6 Router Advertisement: source fe80::c805:16ff:fe70:1c, destination ff02::1, ICMPv6 type Router Advertisement (134), with the Managed address configuration and Other configuration flags both Not set, a router lifetime of 1800 seconds, and ICMPv6 options carrying the source link-layer address, MTU 1500 and Prefix information 2001:db8:6783:57::/64](images/ipv6-slaac.png)
+
+*This is an actual **Router Advertisement** captured on the wire, and it shows every piece SLAAC needs. The steps are: the host first builds a **link-local address (fe80::)** and runs **Duplicate Address Detection**; it may send a **Router Solicitation to ff02::2** (all routers); the router answers with a **Router Advertisement to ff02::1** (all nodes), exactly as in the Src and Dst lines above. Look at the bottom line — **Prefix information 2001:db8:6783:57::/64** — the host takes that **/64 prefix and appends its own interface ID** to form a global address, then runs DAD again. The two highlighted flags decide how much DHCPv6 is needed: with **M (Managed) and O (Other) both "Not set"**, as here, the host configures itself entirely by SLAAC with no DHCPv6 server at all. (Screenshot: GeeksforGeeks, "What is IPv6 Stateless Address Autoconfiguration?".)*
 SLAAC needs no DHCP server: the router gives the prefix, the host builds the rest.
 
 #### EUI-64 worked example (GfG)
