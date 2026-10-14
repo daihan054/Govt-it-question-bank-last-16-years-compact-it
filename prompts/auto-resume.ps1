@@ -12,8 +12,12 @@
 # Polling beats a single alarm set to the reset time, because it does not depend
 # on parsing that time correctly. Every 30 minutes it simply tries again:
 #
-#   if Claude says "session limited"  -> do nothing, the next tick retries
-#   else                              -> resume the work where it paused
+#   every 30 minutes:
+#       if the work is finished            -> unregister the task, stop for good
+#       else if claude is ALREADY RUNNING  -> do nothing, retry in 30 min
+#       else if claude says it is LIMITED  -> do nothing, retry in 30 min
+#       else (it was limited and the session has since reset)
+#                                          -> AUTO RESUME where it paused
 #
 # So ten limits in a row means ten automatic restarts, with nothing to get wrong.
 #
@@ -51,10 +55,22 @@ try {
         exit 0
     }
 
+    # --- 2a. is Claude ALREADY RUNNING? then do nothing this tick -------------
+    # The direct signal, checked before the commit-time proxy below: if any
+    # claude.exe is alive (the user's interactive session, or a child of an
+    # earlier tick that outlived its lock), a second one on the same repo would
+    # fight it for the same files. Nothing to do but wait for the next tick.
+    $running = @(Get-Process -Name 'claude' -ErrorAction SilentlyContinue)
+    if ($running.Count -gt 0) {
+        Log ("skip - claude is ALREADY RUNNING ({0} process(es), pid {1}) - retry in 30 min" -f `
+             $running.Count, ($running.Id -join ','))
+        exit 0
+    }
+
     # --- 2b. is a live session already working? then stay out of its way ------
-    # The poll exists to restart STALLED work. If a commit landed recently, work
-    # is plainly still moving, so launching a second Claude on the same repo
-    # would only cause conflicting edits.
+    # Second line of defence, in case Claude runs under another process name:
+    # if a commit landed recently, work is plainly still moving, so launching a
+    # second Claude on the same repo would only cause conflicting edits.
     Push-Location $Repo
     $lastCommit = & git log -1 --format=%ct 2>$null
     Pop-Location
