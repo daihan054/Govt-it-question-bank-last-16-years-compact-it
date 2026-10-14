@@ -5656,20 +5656,9 @@ Shared responsibility means developers, not just a separate security
 | Responsibility | Dev + Ops | Dev + Ops + Security, shared by all |
 | Culture | Less security emphasis | Strong security culture |
 
-```mermaid
-flowchart LR
-    D["Design"] --> C["Code"]
-    C --> B["Build"]
-    B --> T["Test"]
-    T --> P["Deploy"]
-    P --> O["Operate"]
-    S["Automated security checks"] -.-> D
-    S -.-> C
-    S -.-> B
-    S -.-> T
-    S -.-> P
-    S -.-> O
-```
+![DevSecOps infinity loop with six numbered stages and the security activity at each: 1 Plan (pre-production) threat modeling and change impact analysis, 2 Build (pre-production) pre-commit hooks, software composition analysis, SAST, code review, container security, vulnerability scanning and DAST, 3 Test (pre-production) DAST, 4 Monitor (production) SIEM, vulnerability monitoring and access control, 5 Operate (production) log collection, RASP, patching and WAF, 6 Deploy (production) access and configuration management, chaos engineering and pen testing](images/devsecops.png)
+
+*DevSecOps means **"shift security left"** — stop treating security as a gate at the end and build it into every stage instead. Read the labels around the loop: threat modelling during **Plan**, **SAST** (static analysis, scanning source code) and dependency scanning during **Build**, **DAST** (dynamic analysis, attacking the running application) during **Test**, pen testing at **Deploy**, then **WAF** and **RASP** protecting the live system while **SIEM** watches during **Operate** and **Monitor**. The left lobe is **pre-production**, the right lobe is **production**, and the loop never closes. The economic argument is the same one behind early testing: **a vulnerability caught in the Plan or Build stage costs a fraction of one found after release**. (Diagram: GeeksforGeeks, "DevSecOps".)*
 The defining idea of DevSecOps is that dotted line: a security check attached to *every* stage, not one big check bolted on at the very end.
 
 ### Challenges (not from GfG)
