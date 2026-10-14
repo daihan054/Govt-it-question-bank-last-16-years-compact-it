@@ -615,18 +615,9 @@ The DBMS sits between people and the physical data, offering three separated "vi
 - **Logical independence is harder** because application programs depend much more on the logical structure than on storage.
 
 ### DBMS architecture: 1-tier, 2-tier, 3-tier
-```mermaid
-flowchart LR
-    subgraph T1["1-tier"]
-      U1["User + App + DB on one PC"]
-    end
-    subgraph T2["2-tier"]
-      C2["Client: UI + application logic"] -->|ODBC/JDBC| S2[("DB server")]
-    end
-    subgraph T3["3-tier"]
-      C3["Client: UI"] --> A3["Application server: business logic"] --> S3[("DB server")]
-    end
-```
+![DBMS 3-tier architecture diagram with a presentation tier of client machines at the top, an application or business logic tier in the middle, and a database tier at the bottom](images/dbms-3tier.webp)
+
+*The tiers count **how many layers separate the user from the data**. **1-tier:** user, application and database all on one machine — a developer's local setup, no network. **2-tier:** the client application talks **directly** to the database server over a connection such as ODBC/JDBC; simple and fast, but every client holds database credentials and the design scales badly. **3-tier:** a **middle application tier** is inserted, so the client never touches the database at all — it talks to the application server, which talks to the database. That middle layer is what gives **security** (credentials live in one place), **scalability** (add more application servers) and **maintainability** (business logic changes in one place). This is the standard shape of every web application. (Diagram: GeeksforGeeks, "DBMS Architecture - 2-Level and 3-Level".)*
 | | 1-tier | 2-tier (client/server) | 3-tier |
 |---|---|---|---|
 | Layout | Client, server, DB on the same machine | Client app talks **directly** to DB server | Client → **application server** → DB server |
@@ -847,13 +838,9 @@ REFRESH MATERIALIZED VIEW dept_total;   -- PostgreSQL syntax
 - GfG lists four jobs of keys: **uniqueness**, **data integrity** (no duplicates), **efficient retrieval** (fast lookups and joins), **manageability** of large data.
 - **Real-life analogy:** in a class, many students may share the name "Rahim", but every student has a different **roll number**. The roll number is the key.
 
-```mermaid
-flowchart TD
-    A["Super Key: any unique combo"] --> B["Candidate Key: minimal super key"]
-    B --> C["Primary Key: the chosen candidate key"]
-    B --> D["Alternate Key: unused candidate keys"]
-    E["Foreign Key: points to another table's primary key"]
-```
+![Three nested ellipses showing the relationship between key types: the outermost is Super Key, inside it is Candidate Key, and innermost is Primary Key](images/dbms-keys-relation.jpg)
+
+*The nesting *is* the definition, so read it outward-in. A **super key** is **any** set of attributes that uniquely identifies a row — it may contain extra, useless attributes. A **candidate key** is a **minimal** super key: remove any attribute and it stops being unique. The **primary key** is simply **the one candidate key the designer chose**; the candidate keys not chosen are called **alternate keys**. Hence every primary key is a candidate key, and every candidate key is a super key, but not the reverse. Two more to keep separate: a **foreign key** is an attribute in one table that refers to the primary key of another (this is what enforces **referential integrity**), and a **composite key** is simply a key made of more than one attribute. (Diagram: GeeksforGeeks, "Types of Keys in Relational Model".)*
 Every primary key is a candidate key, and every candidate key is a super key — but not the other way round.
 
 ### Types of keys
@@ -1771,15 +1758,9 @@ ALTER TABLE Student ADD CONSTRAINT chk_cgpa CHECK (cgpa BETWEEN 0 AND 4);
 - It is based on **functional dependency**: `X → Y` means knowing the value of `X` tells you the value of `Y`.
 - **Real-life analogy:** a messy notebook where you write a friend's phone number on every page you mention them. If the number changes, you must fix every page — miss one and the notebook "lies". Normalization keeps the number in **one** place (a contacts page) and only refers to it elsewhere.
 
-```mermaid
-flowchart TD
-    U["Unnormalized table (repeating groups)"] --> A["1NF: atomic values"]
-    A --> B["2NF: no partial dependency"]
-    B --> C["3NF: no transitive dependency"]
-    C --> D["BCNF: every determinant is a super key"]
-    D --> E4["4NF: no multivalued dependency"]
-    E4 --> F5["5NF: no join dependency"]
-```
+![Hierarchy of database normal forms drawn as nested circles: 1NF is the outermost, with 2NF inside it, then 3NF, then BCNF, then 4NF and 5NF innermost, showing that each form satisfies all the ones outside it](images/normalization-hierarchy.webp)
+
+*The nesting means **each normal form includes the ones outside it** — a table in 3NF is automatically in 2NF and 1NF. Working inward, each step removes a specific kind of redundancy. **1NF:** every value is **atomic**, no repeating groups or multi-valued cells. **2NF:** 1NF plus **no partial dependency** — no non-key attribute depends on only *part* of a composite primary key (so a table with a single-attribute key is already in 2NF). **3NF:** 2NF plus **no transitive dependency** — a non-key attribute must not depend on another non-key attribute. **BCNF:** a stricter 3NF where **every determinant must be a candidate key**. **4NF:** removes **multivalued dependencies**; **5NF** removes join dependencies. Moving inward **reduces redundancy and update anomalies but increases the number of joins** needed at query time, which is exactly why data warehouses deliberately **denormalise**. (Diagram: GeeksforGeeks, "Normal Forms in DBMS".)*
 Each normal form is **stricter** than the one before it — a table in 3NF is automatically in 2NF and 1NF too.
 
 ### The three anomalies (the "why" behind normalization)
