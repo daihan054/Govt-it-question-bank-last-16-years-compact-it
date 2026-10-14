@@ -3,7 +3,7 @@
 *Regenerated from the repo by `progress.py` - never hand-edited, never
 remembered. If context was lost, trust this file over any recollection.*
 
-Last written: 2026-10-14 17:47
+Last written: 2026-10-14 22:14
 
 ## The task (user instruction, no exceptions)
 
@@ -19,10 +19,10 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 ## Progress
 
 - Started with **857** mermaid blocks.
-- Remaining now: **541**
-- Replaced so far: **316**
-- Image files in `hand-note/images/`: **283**
-- Last commit: `ee983b5 c-programming.md`
+- Remaining now: **515**
+- Replaced so far: **342**
+- Image files in `hand-note/images/`: **292**
+- Last commit: `ab53638 microprocessor-and-computer-architecture.md`
 - Working tree: clean
 
 | File | mermaid left | images placed |
@@ -30,7 +30,6 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 | bangla.md | 39 | 0 |
 | math.md | 39 | 0 |
 | english.md | 28 | 0 |
-| microprocessor-and-computer-architecture.md | 26 | 0 |
 | electrical-and-electronics.md | 24 | 0 |
 | oop.md | 24 | 0 |
 | database.md | 22 | 21 |
@@ -67,6 +66,7 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 | computer-fundamental.md | 0 | 16 |
 | computer-network-security.md | 0 | 24 |
 | data-structure.md | 0 | 25 |
+| microprocessor-and-computer-architecture.md | 0 | 12 |
 
 ## Method per diagram (what has been working)
 
