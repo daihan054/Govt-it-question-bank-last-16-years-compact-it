@@ -324,13 +324,9 @@ SET salary = CASE WHEN dept='IT' THEN salary*1.10
 - Advantage of `CASE` in update: **different rows get different new values in a single statement / single table scan**, instead of writing many separate UPDATE statements.
 
 ### SQL query processing steps
-```mermaid
-flowchart LR
-    Q["SQL query"] --> P["Parsing & translation"]
-    P --> O["Optimization"]
-    O --> E["Evaluation / Execution"]
-    E --> R["Result"]
-```
+![Query processing block diagram: SQL QUERY feeds into PARSER/TRANSLATOR, which feeds the OPTIMIZER; the OPTIMIZER also reads the DATABASE CATALOG; its output goes to the EXECUTION ENGINE, which reads DATA](images/query-processing.webp)
+
+*Three stages, and the two side boxes explain how the middle one works. **Parser/Translator** checks the SQL is syntactically valid and that the tables and columns actually exist, then converts it into **relational algebra**. The **Optimizer** generates several equivalent execution plans and picks the cheapest — and it can only do that because it consults the **database catalog**, which holds the statistics (table sizes, index availability, value distributions). That is why **stale statistics cause bad query plans**. The **Execution Engine** then runs the chosen plan against the **data** and returns the result. The practical lesson: **SQL is declarative — you state what you want, the optimizer decides how**, which is why the same query can be fast on one day and slow on another. (Diagram: GeeksforGeeks, "SQL Query Processing".)*
 - Steps: **parsing & translation → optimization → evaluation (execution plan run)**. Things like "compilation to machine code" or "normalization" are **not** steps of query processing.
 
 ### Common exam traps & quick MCQ facts
@@ -2534,15 +2530,9 @@ n = 4 → max 4 pointers, **max 3 keys** per node. Insert emp_id: 10, 20, 30, 40
 | Example | ATM withdrawal record | Yearly sales trend report | "Customers who buy X also buy Y" |
 | Real bank example | Core banking system posting today's deposits | 10 years of deposits from all branches, ATM and mobile banking | Detecting fraud patterns or which customers are likely to take a loan |
 
-```mermaid
-flowchart LR
-    A["OLTP systems"] -->|"Extract-Transform-Load"| B["Data Warehouse"]
-    B --> M["Data Marts"]
-    B --> C["OLAP analysis"]
-    B --> D["Data Mining"]
-    C --> R["BI reports and dashboards"]
-    D --> R
-```
+![Data warehouse architecture diagram showing operational source systems feeding an ETL layer, which loads the central data warehouse, with data marts and OLAP analysis and reporting tools on top](images/data-warehouse-architecture.webp)
+
+*Follow the arrows left to right. **Operational (OLTP) systems** are the day-to-day databases. **ETL — Extract, Transform, Load** pulls data out of them, cleans and conforms it (fixing formats, removing duplicates, resolving conflicting codes), and loads it into the **warehouse**. **Data marts** are subject-specific slices for one department, and **OLAP** tools sit on top for analysis. The distinction that gets examined: **OLTP is for running the business** — many small, short, write-heavy transactions, highly **normalised**; **OLAP is for understanding the business** — few, large, read-heavy analytical queries over historical data, deliberately **denormalised** into **star or snowflake schemas** so that fewer joins are needed. A warehouse is **subject-oriented, integrated, time-variant and non-volatile** (Inmon's four properties). (Diagram: GeeksforGeeks, "Data Warehousing".)*
 
 ### Data warehouse
 - **Definition (GfG):** collecting, integrating, storing and managing data from **multiple sources** in a **central repository** to give clean, consistent, timely data for decision-making. Term popularised by **Bill Inmon** (not from GfG).
@@ -4644,14 +4634,9 @@ SELECT name, (addr).city, phones[1] FROM student;
 2. **Optimization** — the optimizer compares several possible **execution plans** and picks the cheapest one.
 3. **Execution** — the chosen plan actually runs and returns results.
 
-```mermaid
-flowchart LR
-    A["SQL Query"] --> B["Parse to relational algebra"]
-    B --> C["Generate candidate plans"]
-    C --> D["Cost estimation"]
-    D --> E["Pick cheapest plan"]
-    E --> F["Execute"]
-```
+![Query processing block diagram: SQL QUERY feeds into PARSER/TRANSLATOR, which feeds the OPTIMIZER; the OPTIMIZER also reads the DATABASE CATALOG; its output goes to the EXECUTION ENGINE, which reads DATA](images/query-processing.webp)
+
+*The same pipeline seen from the optimizer's side. After parsing, the query becomes a **relational algebra expression**, and the optimizer rewrites it into cheaper but equivalent forms. The classic rewrites are worth naming: **push selections down** (filter rows as early as possible, so fewer rows travel up the tree), **push projections down** (drop unneeded columns early), and **choose the join order and join algorithm** — nested loop, sort-merge or hash join — based on the catalog statistics. Cost is estimated mainly in **disk I/O**, since that dominates. This is also why an **index** changes everything: it gives the optimizer a cheaper access path than a full table scan. (Diagram: GeeksforGeeks, "SQL Query Processing".)*
 
 ### Step 1 in detail — Parsing (GfG)
 | Check | What it does | Example of failure |
