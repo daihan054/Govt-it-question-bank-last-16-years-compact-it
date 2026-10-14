@@ -1592,46 +1592,9 @@ Exact answer: **aggregation** (hollow diamond on CarFleet) with multiplicity **1
 
 #### (c) Library management class diagram
 
-```mermaid
-classDiagram
-    class Library {
-        -String name
-        +addBook()
-        +searchBook()
-    }
-    class Book {
-        -String isbn
-        -String title
-        -String author
-        -bool available
-    }
-    class Member {
-        -int memberId
-        -String name
-        +borrow()
-        +returnBook()
-    }
-    class Student
-    class Teacher
-    class Librarian {
-        -int staffId
-        +issueBook()
-        +collectFine()
-    }
-    class Loan {
-        -Date issueDate
-        -Date dueDate
-        -double fine
-        +calcFine()
-    }
-    Library "1" o-- "*" Book
-    Library "1" o-- "*" Member
-    Member <|-- Student
-    Member <|-- Teacher
-    Member "1" -- "0..*" Loan
-    Loan "*" --> "1" Book
-    Librarian "1" -- "*" Loan : manages
-```
+![UML class diagram example showing an Animal superclass with subclasses connected by inheritance arrows, each class box divided into name, attributes and operations compartments](images/uml-class-example.webp)
+
+*A worked class diagram. Each box carries the three compartments (**name, attributes, operations**) and the lines between boxes state the relationship. Reading one of these is a standard exam task, so practise naming three things at once: **the classes**, **the multiplicity on each association** (`1`, `0..1`, `1..*`, `*`), and **the relationship type** from the arrowhead — a **hollow triangle for inheritance**, a **hollow diamond for aggregation**, a **filled diamond for composition**. The class diagram is the most used UML diagram because it maps almost directly onto code: classes become classes, attributes become fields, operations become methods. (Diagram: GeeksforGeeks, "UML Class Diagrams".)*
 
 #### (d) Token-ring LAN (Bangladesh Bank 2023)
 
@@ -1773,30 +1736,9 @@ LoginPage --> Customer : show result
 
 #### (j) Typical web-based login sequence diagram
 
-```mermaid
-sequenceDiagram
-    actor U as User
-    participant B as Browser (LoginPage)
-    participant S as Web Server / Controller
-    participant A as AuthService
-    participant D as Database
-    U->>B: enter username + password, click Login
-    B->>S: POST /login (username, password)
-    S->>A: authenticate(username, password)
-    A->>D: SELECT password_hash WHERE username = ?
-    D-->>A: hash (or no row)
-    A->>A: compare hash
-    alt credentials valid
-        A-->>S: success
-        S->>S: create session / token
-        S-->>B: 302 redirect to /dashboard + session cookie
-        B-->>U: show dashboard
-    else invalid
-        A-->>S: failure
-        S-->>B: 401 "Invalid username or password"
-        B-->>U: show error
-    end
-```
+![UML sequence diagram example for an emotion-based music player, with lifelines for the user, the device or app, the webcam and the database; solid arrows carry synchronous calls, dashed arrows carry replies, and one self-message shows the device performing face detection internally](images/uml-sequence-example.webp)
+
+*A sequence diagram answers **"in what order do the objects talk?"**. The vertical dashed line under each box is a **lifeline** (time runs downward); the narrow rectangle on it is an **activation bar**, showing when that object is busy. The arrow styles are examined: a **solid arrowhead is a synchronous call** (the sender waits for the reply), an **open arrowhead is asynchronous** (the sender carries on), and a **dashed arrow is the return message**. An arrow that loops back to its own lifeline is a **self message** — here the device runs face detection on itself. Conditions are written in square brackets as **guards**. (Diagram: GeeksforGeeks, "UML Sequence Diagrams".)*
 
 ### Activity and state diagrams (short — often asked as "other UML diagrams")
 
@@ -1838,11 +1780,9 @@ classDiagram
 
 The Composite holds a list of Components (aggregation) and is itself a Component, so trees of any depth can be built (e.g. Folder contains Files and Folders).
 
-```mermaid
-flowchart LR
-    A[Class Diagram - structure] --> B[Use Case Diagram - scope]
-    B --> C[Sequence Diagram - detailed behaviour]
-```
+![UML diagram classification tree: UML Diagrams split into Behavioral and Structural; Behavioral branches to Use Case, Activity, State and Interaction, where Interaction further branches to Sequence, Communication, Interaction and Timing; Structural branches to Implementation (Component, Deployment) and to Package, Class, Object and Composite](images/uml-diagram-types.webp)
+
+*Learn this split first, because the usual exam question is simply "which category does X belong to?". **Structural diagrams show what the system IS** — the static parts and how they are arranged: **Class, Object, Component, Deployment, Package, Composite Structure**. **Behavioural diagrams show what the system DOES** — how it behaves over time: **Use Case, Activity, State Machine**, plus the **Interaction** family (**Sequence, Communication, Timing, Interaction Overview**). Note that **Sequence and Communication are both interaction diagrams showing the same information differently** — sequence emphasises time order down the page, communication emphasises the links between objects. (Diagram: GeeksforGeeks, "Unified Modeling Language (UML) - Introduction".)*
 A typical design flow moves from the big picture (what the system must do) down to the fine detail (exactly how objects talk to each other to do it).
 
 ### Advantages of UML
