@@ -3,7 +3,7 @@
 *Regenerated from the repo by `progress.py` - never hand-edited, never
 remembered. If context was lost, trust this file over any recollection.*
 
-Last written: 2026-10-14 22:44
+Last written: 2026-10-14 22:51
 
 ## The task (user instruction, no exceptions)
 
@@ -19,10 +19,10 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 ## Progress
 
 - Started with **857** mermaid blocks.
-- Remaining now: **469**
-- Replaced so far: **388**
-- Image files in `hand-note/images/`: **308**
-- Last commit: `0a2e40b database.md`
+- Remaining now: **447**
+- Replaced so far: **410**
+- Image files in `hand-note/images/`: **314**
+- Last commit: `365779a dld.md`
 - Working tree: clean
 
 | File | mermaid left | images placed |
@@ -31,7 +31,6 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 | math.md | 39 | 0 |
 | english.md | 28 | 0 |
 | electrical-and-electronics.md | 24 | 0 |
-| dld.md | 22 | 0 |
 | mechanical-engineering.md | 22 | 0 |
 | cloud-computing.md | 21 | 0 |
 | web-technology.md | 21 | 0 |
@@ -65,6 +64,7 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 | computer-network-security.md | 0 | 24 |
 | data-structure.md | 0 | 25 |
 | database.md | 0 | 25 |
+| dld.md | 0 | 8 |
 | microprocessor-and-computer-architecture.md | 0 | 12 |
 | oop.md | 0 | 12 |
 
