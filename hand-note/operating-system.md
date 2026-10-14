@@ -1381,13 +1381,9 @@ Steps of page-fault handling:
 4. OS reads the needed page from disk into the frame.
 5. Page table is updated; the instruction restarts.
 
-```mermaid
-flowchart LR
-    P["Process references a page"] --> C{"In RAM?"}
-    C -->|"Yes - hit"| Use["Use it directly"]
-    C -->|"No - PAGE FAULT"| F["Fetch from disk, evict a page if full"]
-    F --> Use
-```
+![Virtual memory diagram showing a process's virtual address space mapped by the memory management unit onto physical RAM frames, with pages not currently in RAM held in secondary storage on disk](images/virtual-memory.webp)
+
+*Virtual memory lets a process **run even though only part of it is in RAM**. Follow a reference: the page is either **present in RAM** (the page table entry's **valid bit** is set) and the access completes, or it is **not**, which raises a **page fault** — the OS then finds the page on disk, loads it into a free frame, updates the page table and **restarts the instruction**. Loading pages only when they are referenced is **demand paging**. If a frame must be freed first, a **page replacement algorithm** chooses the victim: **FIFO** (simple, but suffers **Belady's anomaly** where more frames can mean more faults), **Optimal** (replace the page needed furthest in the future — unimplementable, used as the benchmark) and **LRU** (replace the least recently used, the practical approximation). The effective access time is **(p x page-fault service time) + (1 - p) x memory access time**, so even a tiny fault rate dominates. Too many faults and the system **thrashes** — it spends all its time paging and none computing. (Diagram: GeeksforGeeks, "Virtual Memory in Operating System".)*
 Every reference either hits directly in RAM, or triggers the whole fetch-and-possibly-evict cycle that page replacement algorithms are designed to make as cheap as possible.
 
 ```
@@ -2340,15 +2336,9 @@ Another: 80 requests/s at 5 ms -> 80 x 0.005 = 0.4 = 40%. If the result is more 
 | .mp3, .mp4 | Audio, video |
 | .zip, .rar | Compressed archives |
 
-```mermaid
-flowchart LR
-    F["File name in directory"] --> I["Inode: metadata + block pointers"]
-    I --> D1["Direct block 1"]
-    I --> D2["Direct block 2"]
-    I --> S["Single indirect block"]
-    S --> D3["Data block"]
-    I --> DD["Double indirect block"]
-```
+![Inode structure diagram: a block containing Attributes, then a set of Direct Block pointers, then a Single Indirect pointer leading to a block of pointers, a Double Indirect pointer leading to two levels of pointer blocks, and a Triple Indirect pointer leading to three levels](images/inode-structure.webp)
+
+*An **inode holds everything about a file except its name** — the name lives in the directory, which simply maps a name to an inode number. That is why **hard links work**: several names can point at the same inode. The **Attributes** area holds size, owner, permissions, timestamps and link count. The rest is the clever part: a few **direct block pointers** give instant access to small files, while the **single, double and triple indirect** pointers chain through extra blocks of pointers so that very large files are still addressable. The design is deliberately **asymmetric — small files cost one lookup, huge files cost a few more**, which is the right trade-off because most files are small. Note what is *not* in the inode: **the filename, and the file's data itself**. (Diagram: GeeksforGeeks, "Inode in Operating System".)*
 The inode never stores the file's content or its name — only the metadata and the map of where the content sits on disk.
 
 ### Unix file system types (for the "types" question)
