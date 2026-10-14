@@ -1453,14 +1453,9 @@ LIMIT 1;           -- employee who borrowed the maximum equipment
 | **DCL** | Data Control Language | Manage **permissions** | `GRANT`, `REVOKE` |
 | **TCL** | Transaction Control Language | Manage **transactions** | `COMMIT`, `ROLLBACK`, `SAVEPOINT` |
 
-```mermaid
-flowchart LR
-    A["SQL Commands"] --> B["DDL: structure"]
-    A --> C["DML: data"]
-    A --> D["DCL: permissions"]
-    A --> E["TCL: transactions"]
-    A --> F["DQL: SELECT"]
-```
+![SQL commands classification diagram showing the categories DDL, DML, DCL, TCL and DQL with the statements that belong to each](images/sql-command-types.webp)
+
+*Five families, and the trick is matching each command to the right one. **DDL (Data Definition Language)** defines **structure**: CREATE, ALTER, DROP, TRUNCATE, RENAME — these are **auto-committed**, so you cannot roll them back. **DML (Data Manipulation Language)** changes **data**: INSERT, UPDATE, DELETE. **DQL (Data Query Language)** is just SELECT. **DCL (Data Control Language)** handles **permissions**: GRANT, REVOKE. **TCL (Transaction Control Language)** handles **transactions**: COMMIT, ROLLBACK, SAVEPOINT. Two exam favourites live here: **DELETE is DML and can be rolled back, while TRUNCATE is DDL and cannot**; and **DROP removes the table itself, TRUNCATE empties it but keeps the structure**. (Diagram: GeeksforGeeks, "SQL DDL, DML, DCL and TCL Commands".)*
 - GfG also lists `COMMENT` as DDL, `MERGE` as DML, and `BEGIN TRANSACTION` as TCL.
 - Many textbooks put `SELECT` under **DML** (no separate DQL). If an MCQ has no DQL option, choose DML for SELECT.
 
@@ -2360,14 +2355,9 @@ Relational algebra is a **procedural** query language: a set of operations that 
 | 102 | block 3, row 5 |
 - Cost: an index **speeds up reads** (`SELECT`, `WHERE`, `JOIN`, `ORDER BY`), but **slows down writes** slightly (the index itself must be updated too) and uses extra storage.
 
-```mermaid
-flowchart TD
-    A["Root node: keys only"] --> B["Internal node: keys only"]
-    A --> C["Internal node: keys only"]
-    B --> D["Leaf: data + next-leaf pointer"]
-    B --> E["Leaf: data + next-leaf pointer"]
-    C --> F["Leaf: data + next-leaf pointer"]
-```
+![Example of a B-Tree of order 5, showing a root node, internal nodes and leaf nodes, each holding several keys in sorted order with child pointers between them](images/btree-structure.png)
+
+*This is why database indexes are **shallow and wide** rather than deep. Each node holds **many keys**, so a tree holding millions of rows is only three or four levels tall — and since each level is one disk read, a lookup costs a handful of I/Os. A B-tree of order **m** keeps all leaves at the **same depth** (it is always balanced), and every node except the root is at least **half full**, which is what the split and merge operations maintain. The variant databases actually use for indexes is the **B+ tree**, and the difference is examinable: in a **B+ tree all the actual data pointers live in the leaves only**, the internal nodes hold **keys for navigation only**, and the **leaves are linked together in a chain** — which is what makes **range queries and ORDER BY** fast, since you find the start and then walk sideways. (Diagram: GeeksforGeeks, "Introduction of B-Tree".)*
 B+ Trees keep all actual data in the **leaves**, which are linked together for fast range scans.
 
 ### How an index improves query performance
@@ -5323,14 +5313,9 @@ CREATE INDEX idx_loan_member ON Loan(MemberID);
 - Proposed by **Eric Brewer** (so also called **Brewer's theorem**); later proved by **Seth Gilbert and Nancy Lynch** (GfG).
 - Since network partitions **will** eventually happen in any real distributed system, the real-world choice is usually between **CP** (consistent but may refuse some requests) and **AP** (always responds, but might serve slightly stale data).
 
-```mermaid
-flowchart TD
-    A(("CAP")) --> C["Consistency"]
-    A --> P["Partition Tolerance"]
-    A --> Av["Availability"]
-    C -.-|"pick 2 of 3"| P
-    P -.-|"pick 2 of 3"| Av
-```
+![CAP Theorem diagram with a central box labelled CAP Theorem and arrows pointing to its three properties: Consistency, Availability and Partition](images/cap-theorem.webp)
+
+*The theorem says a distributed database can guarantee **at most two of these three at once**. **Consistency** — every read sees the most recent write, so all nodes agree. **Availability** — every request gets a response, even if it is not the newest data. **Partition tolerance** — the system keeps working when the network between nodes breaks. The practical point students miss: **partitions will happen in any real distributed system, so P is not optional** — the real choice is between **CP** (refuse to answer rather than give stale data, as in HBase or MongoDB's default) and **AP** (always answer, accept temporary disagreement, as in Cassandra or DynamoDB). A single-node relational database is **CA** only because it has no partitions to tolerate. This is also why many NoSQL systems offer **BASE** (Basically Available, Soft state, Eventual consistency) instead of strict **ACID**. (Diagram: GeeksforGeeks, "CAP Theorem".)*
 
 ### The three properties in simple words (GfG)
 | Letter | Property | Simple meaning | If missing |
