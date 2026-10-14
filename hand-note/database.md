@@ -47,14 +47,33 @@ Source: `all-previous-year-answer/written-answers/database.md` and `all-previous
 - SELECT is a **DML** command (some books call it **DQL – Data Query Language**). It only **reads** data; it never changes the table.
 - **Real-life analogy:** a table is a big register book. `SELECT` is you asking a clerk: "From the *Employee* register (FROM), only look at Dhaka people (WHERE), make piles by department (GROUP BY), keep only piles bigger than 5 (HAVING), read out name and salary (SELECT), sorted by salary (ORDER BY)."
 
-```mermaid
-flowchart TD
-    A["FROM: pick table"] --> B["WHERE: filter rows"]
-    B --> C["GROUP BY: make groups"]
-    C --> D["HAVING: filter groups"]
-    D --> E["SELECT: pick columns"]
-    E --> F["ORDER BY: sort"]
-```
+| Order **written** | Order **executed** | What it does |
+|---|---|---|
+| 1. `SELECT` | **5** | pick the columns — **runs almost last** |
+| 2. `FROM` / `JOIN` | **1** | read and combine the rows |
+| 3. `WHERE` | **2** | filter **individual rows**, **before** any grouping |
+| 4. `GROUP BY` | **3** | collapse rows into groups |
+| 5. `HAVING` | **4** | filter the **groups** |
+| 6. `ORDER BY` | **6** | sort the result |
+| 7. `LIMIT` | **7** | take the first n |
+
+**SQL is written in one order and executed in another**, and nearly every exam question on
+this topic falls out of that mismatch:
+
+- **`WHERE` vs `HAVING`** — `WHERE` filters **rows before grouping** and therefore **cannot
+  contain an aggregate**; `HAVING` filters **groups after** and is the only place
+  `COUNT(*) > 5` may appear.
+- **A column alias defined in `SELECT` cannot be used in `WHERE`**, because `WHERE` runs
+  first and the alias does not exist yet — but it **can** be used in `ORDER BY`, which runs
+  after.
+- Every column in `SELECT` must either be **in the `GROUP BY`** or **inside an aggregate**.
+
+**Aggregates:** `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`. The one that is always asked:
+**`COUNT(*)` counts every row including NULLs, while `COUNT(column)` skips NULLs** — and
+`SUM` and `AVG` ignore NULLs too, so `AVG` divides by the non-null count, not the row count.
+
+**`LIKE` wildcards:** **`%`** matches any number of characters, **`_`** matches exactly one.
+So `'A%'` is "starts with A", `'%a%'` is "contains a", and `'_a%'` is "second letter is a".
 This is the **logical order** a SELECT query is worked out in — not the order it is typed in.
 
 #### Written order vs execution order
@@ -499,13 +518,9 @@ SET salary = CASE WHEN dept='IT' THEN salary*1.10
 - Examples of DBMS: **MySQL, Oracle, PostgreSQL, SQL Server, MS Access, IBM DB2, SQLite, MongoDB (NoSQL)**. MS Word / Excel / Windows are **not** DBMS.
 - **MS Access is an RDBMS** (desktop, 1-tier). **FoxPro** is an older xBase-family DBMS from Microsoft that uses `.dbf` files and its own procedural language; Access uses the Jet/ACE engine, a GUI, forms/reports and SQL (*comparison not from GfG*).
 
-```mermaid
-flowchart TD
-    A["Users / Applications"] --> B["DBMS"]
-    B --> C["External Level: user views"]
-    B --> D["Conceptual Level: logical schema"]
-    B --> E["Internal Level: physical storage"]
-```
+![Data independence in DBMS: the External level sits above the Conceptual level, separated by logical data independence, and the Conceptual level sits above the Physical level, separated by physical data independence, with the physical level resting on the stored database](images/three-schema-gfg.webp)
+
+*The **three-schema (ANSI/SPARC) architecture**, and the two labels between the boxes are the whole reason it exists. **External level** — what each user or application sees; there are **many external schemas**, one per user group, each showing only the relevant part and hiding the rest. **Conceptual (logical) level** — **one** schema describing *all* the data, its tables, relationships and constraints, with no mention of how it is stored. **Internal (physical) level** — **one** schema describing *how* it is actually stored: files, indexes, compression, block layout. Now the arrows: **logical data independence** means you can change the **conceptual** schema — add a table, add a column — **without rewriting the external views**, and **physical data independence** means you can change the **storage** — add an index, move to a new disk, repartition — **without touching the conceptual schema**. Keep the exam point straight: **physical data independence is easier to achieve than logical**, because changes to the logical structure often genuinely alter what the views must show. The mapping between each pair of levels is what the DBMS maintains to make this possible. (Diagram: GeeksforGeeks, "Data Abstraction and Data Independence".)*
 The DBMS sits between people and the physical data, offering three separated "views" of it.
 
 ### Key capabilities / characteristics of a DBMS
@@ -1241,11 +1256,11 @@ One M:N relationship becomes **two** 1:M relationships once the junction table e
 
 - This is exactly why the minimum number of tables needed for an ER diagram with just 2 entities and 1 M:N relationship between them is **3** (the two entity tables plus the junction table) — while a 1:M relationship between the same two entities would need only **2** tables.
 
-```mermaid
-flowchart LR
-    S["Student (M side)"] -->|1| E["Enrollment (junction table)\nstudent_id FK, course_id FK"]
-    C["Course (M side)"] -->|1| E
-```
+![ER model components: Entity splits into strong entity and weak entity; Attribute splits into key, composite, multivalued and derived attributes; Relationship splits into one-to-one, one-to-many, many-to-one and many-to-many](images/er-model-gfg.webp)
+
+*The vocabulary of ER modelling, and the symbols that go with it: an **entity** is a **rectangle** (a **weak entity**, which has no key of its own and depends on an owner, is a **double rectangle**), an **attribute** is an **ellipse**, and a **relationship** is a **diamond**. The attribute types each have their own notation — a **key attribute is underlined**, a **composite attribute** branches into sub-ellipses (Name → First, Last), a **multivalued attribute** is a **double ellipse** (one person, several phone numbers) and a **derived attribute** is a **dashed ellipse** (age, computed from date of birth). **Cardinality** is the ratio on the relationship: **1:1, 1:M, M:1, M:N**.
+
+**Converting to tables is where the marks are**, and the rule differs by cardinality. **1:1** — put the foreign key on either side. **1:M** — put the **foreign key on the M side** (each `Employee` row carries its `dept_id`). **M:N — you cannot represent it with foreign keys at all; it must be broken into a third table.** `Student` and `Course` become three tables: `Student`, `Course`, and a **junction (bridge) table** `Enrollment` holding `student_id` and `course_id` as foreign keys, whose **composite primary key is the pair**. That turns one M:N into **two 1:M relationships**, which is the standard answer. A **multivalued attribute** also becomes its own table, and a **weak entity** becomes a table whose primary key is **its own partial key plus the owner's key**. (Diagram: GeeksforGeeks, "Introduction of ER Model".)*
 A junction table sits in the middle and is on the "many" (foreign-key) side of two separate 1:M relationships — one to each original entity — which together recreate the original M:N relationship.
 
 #### Minimum tables — GfG cases
@@ -1266,58 +1281,79 @@ E1 and E2 with R1 (1:M) and R2 (M:N), no attributes on relationships:
 
 ### Worked ER designs (exam style)
 #### (a) BSCPL job portal — Applicant applies for one Job; a Job gets many applicants
-```mermaid
-erDiagram
-    JOB ||--o{ APPLICANT : "receives application"
-    JOB {
-        int job_id PK
-        string job_title
-        decimal starting_salary
-        string job_description
-    }
-    APPLICANT {
-        int applicant_id PK
-        string name
-        date dob
-        date joining_date
-        string contact
-        int job_id FK
-    }
 ```
+   +---------------------------+              +----------------------------+
+   |           JOB             |              |         APPLICANT          |
+   +---------------------------+              +----------------------------+
+   | job_id          PK        |1            *| applicant_id    PK         |
+   | job_title                 |--------------| name                       |
+   | starting_salary           |  receives    | dob                        |
+   | job_description           |  application | joining_date               |
+   +---------------------------+              | contact                    |
+                                              | job_id          FK  ------>|
+                                              +----------------------------+
+
+   Cardinality:  one JOB  receives  many APPLICANTs      (1 : M)
+```
+
+*The answer to that question. The relationship is **1:M — one job receives many
+applicants** — so by the conversion rule the **foreign key goes on the "many" side**:
+`APPLICANT.job_id` references `JOB.job_id`. No third table is needed, because only an
+**M:N** relationship requires one.*
+
+*Two details worth stating in an answer. `job_id` in APPLICANT is a **foreign key, not part
+of its primary key** — `applicant_id` alone identifies an applicant, which makes APPLICANT a
+**strong entity**, not a weak one. And `joining_date` would be **NULL until the applicant is
+actually hired**, which is exactly the kind of column a strict design would move into a
+separate `APPOINTMENT` table to avoid storing nulls for every rejected candidate.*
 - Cardinality **1:N** (Job : Applicant). Participation: Applicant **total** (must apply to one job), Job **partial** (a job may get no applicant yet).
 - Tables: `Job(job_id PK, …)`, `Applicant(applicant_id PK, …, job_id FK)` → 2 tables.
 
 #### (b) Library — library has many books; each book has many copies
-```mermaid
-erDiagram
-    LIBRARY ||--|{ BOOK : has
-    BOOK ||--|{ BOOK_COPY : "has copies"
-    MEMBER ||--o{ LOAN : makes
-    BOOK_COPY ||--o{ LOAN : "is borrowed in"
-    LIBRARY {
-        int library_id PK
-        string name
-    }
-    BOOK {
-        string isbn PK
-        string title
-        string author
-    }
-    BOOK_COPY {
-        string isbn PK
-        int copy_no PK
-        string status
-    }
-    MEMBER {
-        int member_id PK
-        string name
-    }
-    LOAN {
-        int loan_id PK
-        date issue_date
-        date due_date
-    }
 ```
+   +------------------+
+   |     LIBRARY      |
+   | library_id   PK  |
+   | name             |
+   +--------+---------+
+            |1
+            | has
+            |*
+   +--------+---------+                      +--------------------+
+   |       BOOK       |                      |       MEMBER       |
+   | isbn         PK  |                      | member_id      PK  |
+   | title            |                      | name               |
+   | author           |                      +----------+---------+
+   +--------+---------+                                 |1
+            |1                                          | makes
+            | has copies                                 |*
+            |*                                 +---------+----------+
+   +--------+------------------+      1      *|        LOAN         |
+   |        BOOK_COPY          |--------------| loan_id         PK  |
+   | isbn         PK, FK ----->|  is borrowed | issue_date          |
+   | copy_no      PK           |      in      | due_date            |
+   | status                    |              | isbn, copy_no   FK  |
+   +---------------------------+              | member_id       FK  |
+                                              +---------------------+
+
+   BOOK_COPY is a WEAK ENTITY:  PK = (isbn, copy_no)  <- owner's key + partial key
+```
+
+*The library schema, and the piece that earns the marks is **BOOK_COPY**. A library owns
+**several physical copies of the same title**, so `BOOK` (the title, identified by **ISBN**)
+and `BOOK_COPY` (one shelf item) must be separate — a single table could not record that
+copy 2 is on loan while copy 3 is available.*
+
+*`BOOK_COPY` is a **weak entity**: `copy_no` is only a **partial key** (every book has a copy
+1), so it cannot identify a row by itself. Its primary key is therefore the **owner's key
+plus the partial key — (isbn, copy_no)** — which is the standard weak-entity conversion rule.
+In ER notation a weak entity is drawn as a **double rectangle** with a **double diamond**
+identifying relationship, and its existence depends on the owner: delete the BOOK and its
+copies must go too.*
+
+*Note also that **LOAN borrows a BOOK_COPY, not a BOOK** — you issue a physical item, not a
+title — so its foreign key is the **composite (isbn, copy_no)**. A real system would add
+`return_date` and keep historical loans rather than deleting them.*
 - `BOOK_COPY` is a **weak entity**: PK = (isbn, copy_no). Member–Copy is effectively M:N over time, so `LOAN` is the junction.
 
 #### (c) Gas company (BGDCL) — generalization + derived attribute
@@ -2712,15 +2748,36 @@ Dim_Branch(branch_id,  -- Fact_Transaction(time_id, branch_id, customer_id,
 - These questions give a table and one or more SQL statements, and ask **what result set comes out** — testing whether a student can mentally "run" a query step by step, in the same logical order it is actually evaluated: `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `DISTINCT` → `ORDER BY` → `LIMIT`.
 - GfG note: this is the **logical** order. The real execution plan is chosen by the **query optimizer**, but the result is always the same as if this order were followed.
 
-```mermaid
-flowchart LR
-    A["FROM / JOIN: read rows"] --> B["WHERE: filter rows"]
-    B --> C["GROUP BY: make groups"]
-    C --> D["HAVING: filter groups"]
-    D --> E["SELECT: pick columns"]
-    E --> F["DISTINCT"]
-    F --> G["ORDER BY then LIMIT"]
-```
+**Trace any query by walking these seven stages in this order, writing down the intermediate
+result each time:**
+
+| # | Stage | What leaves this stage |
+|---|---|---|
+| 1 | **FROM / JOIN** | the combined row set — work out the join result **first** |
+| 2 | **WHERE** | fewer **rows** (no aggregates allowed here) |
+| 3 | **GROUP BY** | one row **per group** |
+| 4 | **HAVING** | fewer **groups** (aggregates allowed) |
+| 5 | **SELECT** | the chosen columns; aggregates are computed here |
+| 6 | **DISTINCT** | duplicate rows removed |
+| 7 | **ORDER BY → LIMIT** | sorted, then truncated — **sorting happens before limiting** |
+
+**The join behaviour you must know cold**, because step 1 decides everything after it:
+
+| Join | Keeps |
+|---|---|
+| **INNER JOIN** | only rows that **match in both** tables |
+| **LEFT JOIN** | **all left rows**; unmatched right columns come back **NULL** |
+| **RIGHT JOIN** | all right rows, unmatched left columns NULL |
+| **FULL OUTER JOIN** | all rows from both sides |
+| **CROSS JOIN** | every combination — **m × n rows** |
+
+**The traps that produce wrong traced output.** A **`WHERE` condition on the right table of
+a LEFT JOIN silently turns it into an INNER JOIN**, because NULL fails the comparison — put
+that condition in the `ON` clause instead. **NULL is not equal to anything, not even NULL**,
+so you must use `IS NULL` / `IS NOT NULL`, and any arithmetic involving NULL yields NULL.
+**`COUNT(*)` counts NULL rows but `COUNT(col)` does not.** And a **subquery in `WHERE` runs
+first** — a correlated subquery, which references the outer query, re-runs **once per outer
+row**, which is both the slow case and the one that is easiest to trace wrongly.
 
 ### How to trace a query by hand
 1. Start from the table(s) in `FROM`.
@@ -2905,12 +2962,13 @@ SELECT SUM(x) FROM t;                  -- 31
 - **Exception handling** for run-time errors.
 - Reusable stored code → better performance and security.
 
-```mermaid
-flowchart TD
-    A["DECLARE: variables, optional"] --> B["BEGIN: main logic, required"]
-    B --> C["EXCEPTION: error handling, optional"]
-    C --> D["END"]
-```
+![PL/SQL structure: PL/SQL comprises the PL/SQL Block, the PL/SQL Engine and the Database Server, and the block itself consists of DECLARE, BEGIN, EXCEPTION and END sections](images/plsql-block-gfg.webp)
+
+***PL/SQL is procedural SQL** — Oracle's extension adding variables, `IF`, loops, cursors and exception handling to a language that otherwise has none. Its unit is the **block**, with four sections in a fixed order: **`DECLARE`** (variables and cursors — **optional**), **`BEGIN`** (the executable logic — **the only required part**), **`EXCEPTION`** (error handling — **optional**) and **`END;`**. A block with no name is **anonymous** and runs once; give it a name and it becomes a **procedure** (performs an action) or a **function** (**must return a value**).
+
+**Why use it at all** is the examined point: plain SQL sends **one statement at a time** across the network, while a PL/SQL block sends **the whole procedure at once** and the **PL/SQL engine** executes it inside the server — far fewer round trips, and the logic lives with the data where every application shares it.
+
+A **trigger** is a block that **fires automatically** when a specified event happens on a table, and its definition carries three choices: the **event** (`INSERT`, `UPDATE`, `DELETE`), the **timing** (`BEFORE` or `AFTER`), and the **level** (`FOR EACH ROW` — a **row-level** trigger firing once per affected row, versus a **statement-level** trigger firing once for the whole statement). Inside a row trigger, **`:NEW` and `:OLD`** hold the incoming and previous values — `:NEW` is meaningless on DELETE and `:OLD` on INSERT. Triggers are used for auditing, enforcing complex rules and maintaining derived columns; the caution is that they run **invisibly**, so excessive triggers make behaviour hard to trace and can cascade. (Diagram: GeeksforGeeks, "PL/SQL Introduction".)*
 
 ### PL/SQL block structure
 ```
@@ -3379,11 +3437,28 @@ WHERE sc.roll_no IS NULL;          -- Sumi, Nila
 - GfG definition: backup is "the process of creating duplicate copies of data to ensure availability and integrity" so that the data can go back to its original or a previous state.
 - **Real-life analogy:** a photocopy of your certificates kept at home. If the originals are lost on the bus, you still have the copy. If the house burns, a second copy kept at a relative's house (offsite) still survives.
 
-```mermaid
-flowchart LR
-    A["Full Backup: everything"] --> B["Incremental: only changes since LAST backup of any kind"]
-    A --> C["Differential: all changes since last FULL backup"]
-```
+| Type | What it copies | Backup time | Restore time | Restore needs |
+|---|---|---|---|---|
+| **Full** | **everything**, every time | **slowest** | **fastest** | just the one full backup |
+| **Incremental** | only what changed **since the last backup of any kind** | **fastest**, smallest | **slowest** | the **full + every incremental in order** |
+| **Differential** | everything changed **since the last FULL backup** | middle, and grows each day | middle | the **full + the latest differential only** |
+
+**Worked example — full on Sunday, then daily backups, and the disk dies on Thursday:**
+
+- **Incremental:** Mon holds Sun→Mon, Tue holds Mon→Tue, Wed holds Tue→Wed. To restore you
+  need **Sunday + Mon + Tue + Wed, applied in order** — and **if any one of them is corrupt,
+  the chain breaks** and everything after it is lost.
+- **Differential:** Wednesday's backup already contains **every change since Sunday**, so you
+  need **Sunday + Wednesday only** — two files, no chain.
+
+**That is the whole trade-off: incremental is cheapest to take and riskiest to restore;
+differential costs more storage each day but restores from just two files.**
+
+The related terms: a **hot backup** is taken while the database is running, a **cold backup**
+with it shut down; **RPO (Recovery Point Objective)** is how much data you can afford to
+lose, **RTO (Recovery Time Objective)** is how long you can afford to be down; and the
+**3-2-1 rule** is **3 copies, on 2 different media, with 1 off-site**. A backup that has
+never been **test-restored** should not be counted as a backup.
 
 ### Why databases need backups
 - **Hardware failure** — a disk crashes.
@@ -3552,12 +3627,28 @@ RESTORE DATABASE bankdb FROM DISK = 'D:\backup\bankdb.bak';
 | Warm Standby | Scaled-down full copy always running | < 1 hour | Seconds–minutes |
 | Multi-site (Active-Active) | Two live sites, multi-master replication | Near zero | Near zero |
 
-```mermaid
-flowchart LR
-    DC["Primary Data Centre"] -->|"synchronous replication"| NDR["Near DR site"]
-    DC -->|"asynchronous replication"| FDR["Far DR site"]
-    DC -->|"nightly full + log backups"| BK["Offsite / Cloud backup"]
-```
+| Tier | Distance | Replication | RPO (data loss) | Protects against |
+|---|---|---|---|---|
+| **Primary data centre** | — | — | — | — |
+| **Near DR site** | tens of km | **synchronous** — the commit waits for the copy | **zero** | a building or hardware failure |
+| **Far DR site** | hundreds of km | **asynchronous** — the commit returns immediately | seconds to minutes | a regional disaster: flood, cyclone, grid failure |
+| **Offsite / cloud backup** | anywhere | nightly full + periodic log backups | hours | **ransomware, corruption and human error** — the replicas would faithfully copy all three |
+
+**The reason the near site is synchronous and the far site is not** is physics: a synchronous
+commit must wait for the remote acknowledgement, and **light takes about 1 ms per 200 km
+round trip** — so replicating synchronously over hundreds of kilometres would slow every
+single transaction. Hence **near = zero data loss, far = survives a regional disaster**, and
+serious institutions keep both.
+
+**Why backups remain essential even with two replicas** is the line most answers miss:
+**replication copies corruption just as faithfully as it copies good data.** A `DROP TABLE`,
+a bad deployment or ransomware encryption reaches every replica within seconds. Only a
+**point-in-time backup** can go back to before the damage.
+
+In Bangladesh this matters directly: **Bangladesh Bank requires scheduled banks to maintain a
+DR site**, and the usual pattern is a primary data centre in Dhaka with DR in **Chattogram or
+another district**. The complementary term is **High Availability** — HA handles a *component*
+failing within one site (clustering, failover); **DR** handles the *whole site* being lost.
 
 ### "0-bit data loss" for a 24×7×365 bank — what to use
 - **"0-bit data loss" target** (used by 24×7 banks) needs: continuous/near-real-time replication to a secondary site, transaction log shipping, and automatic failover — not just periodic backups.
@@ -4094,12 +4185,29 @@ speed |        / linear                 T_small/T_large
 - **NewSQL database** — keeps the **relational model + SQL + ACID** but adds the **horizontal scalability and speed** of NoSQL. Examples: VoltDB, CockroachDB, NuoDB, MemSQL (SingleStore), SAP HANA, Google Spanner.
 - **Analogy:** SQL = a government office file cabinet with fixed printed forms; NoSQL = a big box where each folder can hold any kind of paper; NewSQL = many identical file cabinets in different buildings that still follow the strict printed-form rules.
 
-```mermaid
-flowchart LR
-    A["Databases"] --> B["SQL: relational, ACID"]
-    A --> C["NoSQL: flexible schema, BASE"]
-    A --> D["NewSQL: relational model + horizontal scaling"]
-```
+| | **SQL (relational)** | **NoSQL** | **NewSQL** |
+|---|---|---|---|
+| Schema | **fixed**, defined up front | **flexible / schema-less** | fixed |
+| Guarantees | **ACID** | **BASE** (eventually consistent) | **ACID** |
+| Scaling | **vertical** — a bigger server | **horizontal** — more cheap nodes | **horizontal** |
+| Query language | **SQL** | varies per product | **SQL** |
+| Best for | transactions, reporting, anything needing correctness | huge volume, varied or rapidly changing data | both at once |
+| Examples | MySQL, PostgreSQL, Oracle, SQL Server | MongoDB, Cassandra, Redis, Neo4j | **Google Spanner, CockroachDB, VoltDB** |
+
+**NewSQL exists because the first two forced a choice nobody wanted to make:** classic RDBMS
+give **ACID but scale only vertically**, NoSQL **scales horizontally but gives up strong
+consistency**. NewSQL keeps the **relational model, SQL and ACID** while distributing across
+nodes like NoSQL — which is what a bank needs when it outgrows one machine.
+
+**ACID vs BASE** is the pairing to have ready. **ACID** — **Atomicity** (all of a transaction
+or none), **Consistency** (it moves the database from one valid state to another),
+**Isolation** (concurrent transactions do not see each other's partial work), **Durability**
+(once committed, it survives a crash). **BASE** — **Basically Available**, **Soft state**,
+**Eventually consistent**: the system stays up and the copies converge *afterwards*.
+
+The deciding question in an exam answer: **if the data is money, inventory or anything where
+a temporarily wrong read is unacceptable, you need ACID.** If it is a social feed, a product
+catalogue or sensor telemetry, eventual consistency is a fair price for scale.
 
 ### Structured vs semi-structured vs unstructured data
 | Kind | Meaning | Example | Best store |
@@ -4271,13 +4379,32 @@ db.products.find({ size: "L" })      // MongoDB query = SQL: SELECT * FROM produ
 | Backup theft (not from GfG) | Unencrypted backup tapes/files stolen |
 
 ### Layers of security controls
-```mermaid
-flowchart LR
-    U["User"] --> AUTH["Authentication: who are you?"]
-    AUTH --> AZ["Authorization: what may you do?"]
-    AZ --> DB[("Database")]
-    DB --> AUD["Audit log: what did you do?"]
-```
+| Stage | Question it answers | In SQL |
+|---|---|---|
+| **Authentication** | **who are you?** | login, password, certificate, OS/LDAP authentication |
+| **Authorization** | **what are you allowed to do?** | **`GRANT`** and **`REVOKE`** on tables, columns and views |
+| **Audit** | **what did you actually do?** | audit tables, triggers, server audit logs |
+
+**Keep the first two apart** — the commonest definition question in the topic.
+Authentication **proves identity**; authorization **grants permission**, and only after
+authentication has succeeded. Being refused a table after a successful login is
+**authorization** failing, not authentication.
+
+**The privilege mechanics:** `GRANT SELECT, INSERT ON employees TO rahim;` and
+`REVOKE INSERT ON employees FROM rahim;`. **`WITH GRANT OPTION`** lets the grantee pass the
+privilege on to others. **Roles** group privileges so they can be granted as a unit, which is
+**RBAC**. The guiding rule is **least privilege** — an application account should never
+connect as **DBA**. A **view** is the standard way to give **column- and row-level** access:
+grant `SELECT` on a view exposing only the non-sensitive columns, not on the base table.
+
+**SQL injection is the attack this chain is defended against**, and the fix is not in this
+diagram at all — it is in the application. Input concatenated into a query lets
+`' OR '1'='1` turn a login check into "always true". The defences, in order of importance:
+**parameterized queries / prepared statements** (the only real fix — the input can never be
+parsed as SQL), then **input validation**, **stored procedures**, a **least-privilege database
+account** so a successful injection can do little, and **error messages that do not leak
+schema details**. Encryption completes the picture: **TLS for data in transit, TDE for data
+at rest**, and sensitive columns **hashed with a salt** rather than encrypted.
 1. **Authentication** — prove identity: strong passwords with rotation, **MFA**, account lockout.
 2. **Authorization / access control** — decide permissions (DAC, MAC, RBAC, `GRANT`/`REVOKE`, views).
 3. **Encryption** — data **at rest** (TDE, encrypted backups) and **in transit** (TLS/SSL); secure key rotation.
@@ -4455,12 +4582,29 @@ ResultSet rs = ps.executeQuery();
 - `Object Oriented Data Model = Object Oriented Programming + Relational Database Model` (informally).
 - GfG: real-world problems are represented as **objects with different attributes**; objects **encapsulate data and code into a single unit**.
 
-```mermaid
-flowchart LR
-    A["Class: Student"] -->|"instance of"| B["Object: S1"]
-    A -->|"instance of"| C["Object: S2"]
-    A --> D["Attributes + Methods"]
-```
+| | **RDBMS** | **OODBMS** | **ORDBMS** |
+|---|---|---|---|
+| Stores | **rows in tables** | **objects**, with attributes **and methods** | tables **plus** user-defined types and objects |
+| Identity | by **primary key value** | by a system-generated **OID (object identifier)** |  both |
+| Complex data | must be flattened across tables | **stored directly** | supported through user-defined types |
+| Language | **SQL** | the host language (C++, Java) | **SQL with object extensions (SQL:1999)** |
+| Examples | MySQL, Oracle | ObjectDB, db4o, Versant | **Oracle, PostgreSQL** |
+
+**The problem OODBMS set out to solve is the "impedance mismatch"**: application code thinks
+in **objects with inheritance and methods**, while an RDBMS thinks in **flat rows**, so every
+program spends effort converting between the two. An OODBMS stores the object as it is —
+**data and behaviour together** — so there is nothing to translate, which suits CAD, GIS,
+multimedia and engineering data where one "record" is a deeply nested structure.
+
+**Why it did not replace the RDBMS** is the honest second half of the answer: relational
+databases have **a mathematical foundation, a standard query language, decades of tuning and
+a huge supply of trained staff**, and OODBMS products had none of those. What won instead was
+the compromise — **ORDBMS**, which keeps tables and SQL but adds **user-defined types,
+inheritance, arrays and methods**, which is why **Oracle and PostgreSQL are object-relational
+rather than purely relational**. In application code the mismatch is handled by an **ORM**
+(Hibernate, JPA, Django ORM) instead. The vocabulary carries over intact: a **class** is the
+blueprint, an **object** is an instance of it with its own attribute values, and the methods
+are shared by all instances.
 
 ### Key OOP concepts inside a database
 | Concept | Meaning | Database example |
@@ -4488,12 +4632,37 @@ class student {
 - `Name`, `roll_no` = attributes; `search()`, `update()` = methods. Every stored student object carries both.
 
 **Inheritance diagram:**
-```mermaid
-flowchart TD
-    P["Person: name, address"] --> S["Student: roll_no"]
-    P --> D["Doctor: speciality"]
-    P --> E["Engineer: field"]
 ```
+                      PERSON  (superclass)
+                   name, address, dob
+                            |
+            +---------------+---------------+
+            |               |               |
+        STUDENT          DOCTOR         ENGINEER     (subclasses)
+        roll_no         speciality         field
+
+   Each subclass INHERITS name, address, dob and adds its own attributes.
+```
+
+This is **generalization / specialization** — the ER model's version of inheritance, drawn
+with a **triangle** pointing at the superclass and known as an **ISA relationship**.
+**Specialization** is top-down (start with PERSON, split out the kinds); **generalization** is
+bottom-up (notice STUDENT, DOCTOR and ENGINEER share attributes, factor out PERSON).
+
+**The two constraints that get asked:**
+
+- **Disjoint vs overlapping** — *disjoint* means an entity belongs to **at most one**
+  subclass; *overlapping* allows several (someone could be both a Doctor and an Engineer).
+- **Total vs partial** — *total* means **every** PERSON must belong to some subclass (drawn
+  as a double line); *partial* means some need not.
+
+**Mapping it to tables gives three options**, and naming them is usually the question:
+
+| Approach | Tables created | Trade-off |
+|---|---|---|
+| **One table per hierarchy** | **one** wide PERSON table with a `type` column | simple, **no joins** — but many **NULLs** |
+| **One table per subclass** | STUDENT, DOCTOR, ENGINEER, each repeating name/address | no nulls — but the shared columns are **duplicated**, and querying all persons needs a UNION |
+| **One table per class** | PERSON **plus** one table per subclass holding only its extra columns, sharing the PK | **normalized, no nulls, no duplication** — but every subclass query needs a **join** |
 
 ### OODBMS
 - **OODBMS (Object-Oriented DBMS)**: GfG — an extension of object-oriented programming that "includes object-oriented concepts with the database system itself", adding **persistent objects**, integrity constraints and **transaction management**.
@@ -4804,12 +4973,31 @@ for each row r in Outer          /* outer loop: once per outer row   */
 | Abort | `<Tn, Abort>` | Transaction Tn was rolled back (not from GfG) |
 - GfG example of an update record: `<T1, City, 'Gorakhpur', 'Noida'>` — T1 changed City from Gorakhpur to Noida.
 
-```mermaid
-flowchart LR
-    A["Crash"] --> B["Scan the log"]
-    B --> C["Committed txns: REDO"]
-    B --> D["Uncommitted txns: UNDO"]
-```
+| Found in the log | Action | Why |
+|---|---|---|
+| `<T, start>` **and** `<T, commit>` | **REDO** T | it was committed, so **durability** demands its effects survive — even if they were still only in the buffer |
+| `<T, start>` but **no** `<T, commit>` | **UNDO** T | it never committed, so **atomicity** demands none of its effects remain |
+
+**The log is written before the data — that is the whole mechanism.** Under **WAL
+(Write-Ahead Logging)**, the log record reaches stable storage **before** the corresponding
+data page does, so after a crash the log always knows at least as much as the database files.
+Each record holds **(transaction id, data item, old value, new value)**, which is exactly what
+UNDO and REDO need.
+
+**A checkpoint is what stops recovery taking forever.** Periodically the DBMS flushes the
+buffers and writes a `<checkpoint>` record listing the transactions active at that moment.
+On restart, **recovery need only scan backwards to the last checkpoint** rather than reading
+the entire log from the beginning — anything committed before it is already safely on disk.
+
+**Deferred vs immediate update** is the related comparison: under **deferred** update,
+changes are written to the database **only after commit**, so recovery **never needs UNDO**;
+under **immediate** update, changes may reach the database **before** commit, so recovery
+needs **both UNDO and REDO**. Real systems use immediate update with WAL.
+
+The failures this protects against are **transaction failure** (an error or deadlock —
+roll back one transaction), **system crash** (power or software — log-based recovery as
+above) and **media failure** (the disk itself — log replay cannot help, you need the
+**backup** plus the archived logs).
 
 ### Write-Ahead Logging (WAL) rule
 - **WAL**: the log record of a change must reach **stable storage before** the changed data page is written to disk (GfG, ARIES).
@@ -5104,14 +5292,34 @@ T4:                    Start ......... (no commit)    crash
 - Other names: **system catalog**, **metadata repository** (system catalog naming not from GfG).
 - **Analogy:** a library's **catalogue card box** does not hold the books — it describes each book (title, shelf, author). The data dictionary describes each table and column the same way.
 
-```mermaid
-flowchart LR
-    A["Data Dictionary"] --> B["Table metadata"]
-    A --> C["Column names and types"]
-    A --> D["Constraints: PK, FK"]
-    A --> E["Index info"]
-    A --> F["Users and privileges"]
-```
+**A data dictionary is "data about the data" — the database's own catalogue of itself**,
+and the DBMS keeps it automatically.
+
+| It records | Examples |
+|---|---|
+| **Tables** | name, owner, row count, storage location |
+| **Columns** | name, **data type**, length, nullable, default |
+| **Constraints** | primary keys, foreign keys, unique, check |
+| **Indexes** | which columns, which type, whether unique |
+| **Views, procedures, triggers** | their definitions |
+| **Users and privileges** | who exists, what each may do |
+| **Statistics** | row counts and value distributions — used by the **query optimizer** |
+
+**Where to find it:** in Oracle through views such as `USER_TABLES`, `ALL_TAB_COLUMNS` and
+`DBA_USERS`; in MySQL, SQL Server and PostgreSQL through the SQL-standard
+**`INFORMATION_SCHEMA`**.
+
+**Two points that get examined.** It is **maintained by the DBMS, not by users** — it updates
+itself whenever you run a `CREATE`, `ALTER` or `GRANT`, and it is **read-only** to ordinary
+users; writing to it directly would corrupt the database. And it is **not optional plumbing**:
+the **query optimizer reads its statistics to choose an execution plan**, which is why a
+table whose statistics are stale can suddenly produce slow queries until they are regathered.
+
+The related distinction is **active vs passive**: an **active** data dictionary is the one
+the DBMS itself maintains and consults (every modern database), while a **passive** one is a
+separate document kept by hand, which goes out of date the moment someone forgets to update
+it. The **metadata** it holds is also what lets a tool reverse-engineer an ER diagram from
+an existing database.
 
 ### What it contains (GfG)
 | Component | Stored information |
@@ -5185,13 +5393,28 @@ DESCRIBE Employee;
 - **Database design** = "the process of creating a detailed data model of a database" (GfG). Goals: **reduce redundancy, keep integrity/consistency, fast retrieval (indexing), security**.
 
 ### Phases of database design (lifecycle)
-```mermaid
-flowchart TD
-    R["1. Requirement analysis"] --> C["2. Conceptual design (ER diagram)"]
-    C --> L["3. Logical design (tables, keys, normalization)"]
-    L --> P["4. Physical design (indexes, storage, partitions)"]
-    P --> T["5. Implementation, data loading and testing"]
-```
+| # | Phase | What is produced | Depends on the DBMS? |
+|---|---|---|---|
+| 1 | **Requirement analysis** | what data must be stored, who uses it, what questions it must answer | no |
+| 2 | **Conceptual design** | the **ER diagram** — entities, attributes, relationships | **no** — deliberately product-independent |
+| 3 | **Logical design** | **tables, keys, normalized to 3NF/BCNF** | partly — relational model, but not a specific product |
+| 4 | **Physical design** | **indexes, storage, partitioning, tablespaces, denormalization for speed** | **yes** — tuned to Oracle, MySQL, etc. |
+| 5 | **Implementation and testing** | the real database, loaded data, tested queries | yes |
+
+**The ordering is the lesson: understand the data before choosing the product.** Phases 1-3
+are about **what is true of the business**, and phase 4 is the first point at which the
+specific DBMS matters — which is why an ER diagram drawn in phase 2 remains valid if the
+organisation later switches from Oracle to PostgreSQL.
+
+**Where normalization sits** is a standard question: **logical design, phase 3** — after the
+ER diagram has been converted into tables. And **denormalization**, if it is needed at all,
+belongs in **phase 4**, as a deliberate, measured trade of redundancy for read speed — never
+as an excuse for a design that was never normalized in the first place.
+
+The discipline the whole list enforces is that **a design mistake caught in phase 2 costs
+minutes, while the same mistake found in phase 5 — after data has been loaded and
+applications written against the schema — costs weeks**, since every dependent query and
+report must change with it.
 1. **Requirement analysis** — interviews, surveys, reading existing documents to learn what data is needed and how it is used.
 2. **Conceptual design** — DBMS-independent ER model of entities, attributes, relationships.
 3. **Logical design** — converts the ER model into a relational schema (tables, PK/FK); **normalization** happens here.
@@ -5360,12 +5583,13 @@ GET session:1001        -> "user=rahim;cart=3"
 #### 4. Graph database
 - Stores **nodes** (entities), **edges** (relationships) and **properties**; best when **relationships matter most** (GfG).
 - Examples: **Neo4j** (fraud detection, social networks), **Amazon Neptune** (knowledge graphs), **ArangoDB** (multi-model).
-```mermaid
-flowchart LR
-    U1["Rahim"] -->|"FRIEND_OF"| U2["Karim"]
-    U2 -->|"FRIEND_OF"| U3["Sumi"]
-    U1 -->|"LIKES"| P1["Post 42"]
-```
+![The CAP theorem drawn as three overlapping circles labelled Consistency, Availability and Partition Tolerance, with the pairwise overlaps labelled CP, CA and AP](images/cap-theorem-gfg.webp)
+
+***The CAP theorem: a distributed data store can guarantee at most two of the three.** **Consistency** — every read returns the most recent write, so all nodes agree. **Availability** — every request gets a response, even if it is not the newest data. **Partition tolerance** — the system keeps working when the network between nodes breaks.
+
+**The point most answers miss: in a real distributed system, P is not optional.** Networks do fail, so partition tolerance must be designed in — which means the genuine choice is only ever **CP or AP**. **CP** systems (MongoDB, HBase, Redis) **refuse requests** during a partition rather than serve stale data — right for banking and inventory. **AP** systems (Cassandra, DynamoDB, CouchDB) **keep answering** and reconcile later — right for social feeds and shopping carts. **CA** only exists in a **single-node or non-distributed** system, which is where traditional RDBMS sit.
+
+That trade-off is why NoSQL stores swapped **ACID for BASE** — **Basically Available, Soft state, Eventually consistent**. The four NoSQL families: **key-value** (Redis, DynamoDB — fastest, simplest), **document** (MongoDB, CouchDB — JSON-like documents, flexible schema), **column-family** (Cassandra, HBase — huge sparse tables, fast column scans) and **graph** (Neo4j — **nodes and edges**, where the relationship itself carries data, so "friends of Rahim's friends who like Post 42" is a cheap traversal instead of the many self-joins an RDBMS would need). (Diagram: GeeksforGeeks, "The CAP Theorem in DBMS".)*
 - Query "friends of friends of Rahim" is a short graph walk, while in SQL it needs several self-joins.
 
 ### Why these models exist
@@ -5436,11 +5660,35 @@ flowchart LR
 - **Trivial MVD:** A →→ B is trivial if B ⊆ A, or A ∪ B = all attributes of R (not from GfG).
 - **Complementation rule:** if A →→ B holds in R(A, B, C), then A →→ C also holds (not from GfG; GfG examples show both Course →→ Instructor and Course →→ TextBook_Author).
 
-```mermaid
-flowchart LR
-    A["Course"] -->|"multivalued"| B["Instructor: many, independent"]
-    A -->|"multivalued"| C["TextBook_Author: many, independent"]
+**A multivalued dependency (MVD) arises when one attribute determines a *set* of values
+independently of another such set** — written **A ↠↠ B**.
+
 ```
+   COURSE          INSTRUCTOR        TEXTBOOK
+   ------------------------------------------
+   Database        Rahim             Korth
+   Database        Rahim             Navathe
+   Database        Karim             Korth
+   Database        Karim             Navathe      <- 2 instructors x 2 books = 4 rows
+```
+
+The instructors who teach Database have **nothing to do with** which textbooks it uses — yet
+the table is forced to store **every combination**. Add a third instructor and you must add
+**two more rows**, or the table becomes inconsistent. That redundancy is what **4NF** removes.
+
+| Normal form | Requires | Removes |
+|---|---|---|
+| **1NF** | atomic values, no repeating groups | multivalued cells |
+| **2NF** | 1NF + **no partial dependency** on part of a composite key | partial dependencies |
+| **3NF** | 2NF + **no transitive dependency** (non-key → non-key) | transitive dependencies |
+| **BCNF** | every determinant is a **candidate key** | the remaining anomalies 3NF allows |
+| **4NF** | BCNF + **no non-trivial multivalued dependency** | **MVDs** |
+| **5NF (PJNF)** | 4NF + no **join dependency** not implied by the candidate keys | join dependencies |
+
+**The fix for the table above is to split it in two** — `(Course, Instructor)` and
+`(Course, Textbook)` — after which adding an instructor costs **one row**, not two, and
+joining the two tables reproduces the original exactly. The memory hook for the sequence:
+**1NF atomic → 2NF partial → 3NF transitive → BCNF determinant → 4NF multivalued → 5NF join**.
 
 ### Formal test for an MVD (GfG)
 For A →→ B in R(A, B, C): whenever two tuples t1 and t2 have the **same A**, there must also exist tuples t3 and t4 with:
@@ -5520,15 +5768,39 @@ Original R:
 | science | yash |
 - R1 ⋈ R2 ⋈ R3 → exactly the 4 original rows; (science, kartik) is removed because R3 has no such pair → **lossless**, so the table is decomposed into 5NF.
 
-```mermaid
-flowchart LR
-    R["R(Subject, Class, Teacher)"] --> R1["R1(Subject, Class)"]
-    R --> R2["R2(Class, Teacher)"]
-    R --> R3["R3(Subject, Teacher)"]
-    R1 --> J["R1 join R2 join R3 = R exactly"]
-    R2 --> J
-    R3 --> J
 ```
+        R (Subject, Class, Teacher)
+                   |
+        +----------+----------+
+        |          |          |
+   R1(Subject,  R2(Class,  R3(Subject,
+       Class)     Teacher)    Teacher)
+        |          |          |
+        +----------+----------+
+                   |
+        R1 |><| R2 |><| R3  ==  R exactly
+          (no spurious rows, nothing lost)
+```
+
+**5NF (Project-Join Normal Form) deals with a join dependency: a table that cannot be
+losslessly split into two, but can be split into three.** That is the distinguishing feature —
+**if decomposing into any two tables loses information or creates spurious rows, but
+decomposing into three reproduces the original exactly, the table was in 4NF but not 5NF.**
+
+The condition for 5NF is that **every join dependency in the table is implied by its
+candidate keys**. Decomposing R into R1, R2 and R3 above is **lossless** — joining all three
+back gives exactly R, with no row invented and none lost.
+
+**Why you will rarely meet it in practice:** genuine join dependencies that are not already
+implied by the keys are **uncommon in real schemas**, and the decomposition costs a
+**three-way join** on every query. Most production databases stop at **3NF or BCNF**, and
+deliberately denormalize from there for read performance. 4NF and 5NF are mainly theoretical
+completeness — which is exactly why exams ask for the definition rather than the application.
+
+The two properties any decomposition must have, and which this one does: it must be
+**lossless-join** (the natural join restores the original) and ideally
+**dependency-preserving** (every original functional dependency can still be enforced without
+joining tables back together).
 
 ### 4NF vs 5NF
 - **4NF vs 5NF**: 4NF removes multivalued dependencies; 5NF removes **join** dependencies (a different, subtler kind of redundancy that only shows up when 3+ tables are involved together).
@@ -5581,12 +5853,38 @@ flowchart LR
 - GfG: "SQL window functions allow performing calculations across a set of rows that are related to the current row, without collapsing the result into a single value."
 - **Analogy:** a class result sheet. `GROUP BY` gives you only "class average = 65". A window function keeps every student's row and writes the class average (or the student's merit position) **next to each name**.
 
-```mermaid
-flowchart LR
-    A["Rows"] --> B["PARTITION BY: split into groups"]
-    B --> C["ORDER BY: order within each group"]
-    C --> D["Window function: RANK, SUM, etc. per row"]
+```sql
+SELECT name, dept, salary,
+       RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rank_in_dept
+FROM employees;
 ```
+
+| Clause | What it does |
+|---|---|
+| **`OVER()`** | marks this as a **window function** |
+| **`PARTITION BY`** | splits the rows into groups — the function restarts in each |
+| **`ORDER BY`** | orders the rows **within** each partition |
+| **frame** (`ROWS BETWEEN ...`) | narrows the window further, e.g. a running total |
+
+**The one thing to understand: a window function does NOT collapse rows.** `GROUP BY` turns
+ten employees into one row per department; a window function **keeps all ten rows and adds a
+column** computed over each row's partition. That is why you can show every employee **next
+to** their department's average — something `GROUP BY` alone cannot do.
+
+| Function | Returns |
+|---|---|
+| **`ROW_NUMBER()`** | 1, 2, 3, 4 — **always unique**, ties broken arbitrarily |
+| **`RANK()`** | 1, 2, **2, 4** — ties share a rank and the next rank **skips** |
+| **`DENSE_RANK()`** | 1, 2, **2, 3** — ties share a rank and **no gap** follows |
+| **`NTILE(n)`** | splits the partition into n buckets (quartiles, deciles) |
+| **`LAG()` / `LEAD()`** | the value from the **previous / next** row — for month-on-month change |
+| **`SUM() OVER (ORDER BY ...)`** | a **running total** |
+
+**ROW_NUMBER vs RANK vs DENSE_RANK on tied values is the standard exam question** — memorise
+the three sequences above. The other recurring one: because window functions are evaluated
+**after `WHERE` and `GROUP BY` but before `ORDER BY`**, you **cannot filter on one in the
+`WHERE` clause** — wrap the query in a subquery or CTE and filter outside it. "Top 3 per
+department" is exactly that pattern.
 
 ### Syntax
 ```sql
@@ -5771,13 +6069,30 @@ SELECT name, department, salary FROM ranked WHERE r = 1;
 - GfG: DBaaS is "also known as **Managed Database Service**" — a cloud computing service that lets users access databases **without purchasing infrastructure**.
 - DBaaS is usually treated as a specialised form of **PaaS** (not from GfG).
 
-```mermaid
-flowchart LR
-    A["Organisation"] -->|"pays per use"| B["Cloud Provider"]
-    B --> C["Managed Database"]
-    B --> D["Automatic Backups"]
-    B --> E["Auto Scaling"]
-```
+| | **On-premise database** | **DBaaS (managed cloud database)** |
+|---|---|---|
+| Hardware | **you buy, house, power and cool it** | the provider's |
+| Patching, backups, upgrades | **your DBA does them** | **automatic** |
+| Scaling | buy a bigger server, weeks of lead time | **change a setting**, minutes |
+| High availability | you design and build it | **built in**, multi-AZ |
+| Cost model | **large up-front capital (CapEx)** | **pay-as-you-go (OpEx)** |
+| Control | **total** — OS, version, tuning, physical location | limited to what the provider exposes |
+
+**Examples:** Amazon **RDS** and **Aurora**, Azure **SQL Database**, Google **Cloud SQL** and
+**Spanner**, MongoDB **Atlas**.
+
+**What you are really buying is the removal of routine DBA work** — patching, backup
+scheduling, replica setup and failover testing — so a small team can run a database that
+would otherwise need dedicated staff.
+
+**What you give up, and why it matters here:** **control and portability**. You cannot always
+choose the exact version or install arbitrary extensions, deep OS-level tuning is
+unavailable, costs grow with usage rather than stopping once hardware is paid for, and
+**vendor lock-in** is real, since a proprietary engine like Aurora or Spanner is not trivially
+moved elsewhere. The decisive constraint for Bangladeshi banks and government bodies is
+**data residency** — regulations may require data to remain **inside the country**, which
+rules out a provider with no local region and is why **private or hybrid cloud** is the
+common answer in that sector.
 
 ### How DBaaS works (step by step)
 1. User signs up and chooses a **database engine** (MySQL, PostgreSQL, MongoDB …), size and region through a **web console or API** (GfG).
@@ -5815,13 +6130,29 @@ flowchart LR
 - **Automated backups + point-in-time recovery** — restore to any second inside the retention period.
 - **Encryption** at rest and in transit built in.
 
-```mermaid
-flowchart LR
-    App["Application"] --> P["Primary DB (AZ-1)"]
-    P -->|"synchronous copy"| S["Standby DB (AZ-2)"]
-    P -->|"asynchronous copy"| R["Read replica"]
-    App -->|"read-only queries"| R
-```
+| Node | Replication | Purpose | Can the app read from it? |
+|---|---|---|---|
+| **Primary (AZ-1)** | — | takes **all writes** and most reads | yes, reads and writes |
+| **Standby (AZ-2)** | **synchronous** — the commit waits for it | **high availability**: automatic failover if the primary dies | **no** — it sits idle until promoted |
+| **Read replica** | **asynchronous** — the commit does not wait | **scaling reads**: reports and dashboards | **read-only** |
+
+**The two are solving different problems, and that is the examined point.** The **standby is
+for availability** — it is a hot spare in a **different Availability Zone**, kept in exact
+step by synchronous replication so a failover loses **no data (RPO = 0)**; you cannot query
+it, and it earns its cost only on the day the primary fails. The **read replica is for
+performance** — it moves heavy read traffic off the primary so reporting cannot slow down
+transactions.
+
+**The catch with read replicas is replication lag.** Because the copy is **asynchronous**,
+a replica can be **seconds behind**, so an application that writes a row and immediately
+reads it back **from the replica may not find it**. Anything needing read-your-own-writes
+must go to the primary.
+
+**Why a different AZ:** an Availability Zone is a separate physical data centre, so putting
+the standby in AZ-2 means a **power, cooling or network failure in AZ-1 does not take both
+copies out**. The same reasoning scales up to **cross-region** replicas for regional
+disasters. And the familiar caution still applies: **replication is not a backup** — a
+`DROP TABLE` replicates faithfully to the standby and every replica within seconds.
 
 ### RDS (DBaaS) vs EC2 (self-managed) — GfG
 | Feature | EC2 (self-managed) | RDS (DBaaS) |
