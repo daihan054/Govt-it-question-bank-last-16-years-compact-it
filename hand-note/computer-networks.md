@@ -1808,14 +1808,9 @@ Cisco's **hybrid** protocol: mixes distance vector and link state. Metric uses b
 ### Advantages and disadvantages of routing
 Advantages: sends data by the best path, automatic algorithms cut admin work, scalable, load balancing lowers loss. Disadvantages: static routing does not scale or adapt; dynamic routing uses bandwidth and CPU; a bad default route breaks delivery.
 
-```mermaid
-flowchart LR
-  PC["PC 1"] --> R1["Router R1"]
-  R1 -->|"Best path"| R2["Router R2"]
-  R1 -.->|"Backup path"| R3["Router R3"]
-  R2 --> S["Server"]
-  R3 -.-> S
-```
+![Routing working example: a Sender on the left and a Receiver on the right with a mesh of routers between them; several possible paths are drawn as dotted black lines while one chosen path through the lower routers is highlighted in red](images/routing-best-path.webp)
+
+*Several paths exist, but only one is chosen — that choice is **routing**. Each router reads the packet's **destination IP**, looks it up in its **routing table** and forwards it one hop onward; no single router knows the whole path. The winner is decided by a **metric**: **hop count** (RIP), **bandwidth and delay** (OSPF, EIGRP) or administrative **policy** (BGP). The unused black paths are not wasted — if the red path breaks, the protocol **reconverges** and a backup becomes the new best path, which is why redundant links are built in the first place. Remember the two families: **distance-vector** (RIP, EIGRP — tell your neighbours everything you know) versus **link-state** (OSPF — tell everyone what your neighbours are, then each router computes the whole map with Dijkstra). (Diagram: GeeksforGeeks, "What is Routing?".)*
 R1 checks its routing table and sends the packet on the cheapest path. If R2 fails, a dynamic protocol switches to the backup through R3.
 
 ### Common exam traps & quick MCQ facts
@@ -4273,11 +4268,9 @@ Full-duplex:  A ───────────────▶ B   (same time)
               A ◀─────────────── B
 ```
 
-```mermaid
-flowchart LR
-  S["Sender"] -->|"Message over medium (following protocol)"| R["Receiver"]
-  R -->|"Reply (full duplex only)"| S
-```
+![Transmission modes diagram showing the three types: Simplex with data flowing one way only, Half Duplex with data flowing both ways but only one direction at a time, and Full Duplex with data flowing in both directions simultaneously](images/transmission-modes.webp)
+
+*Three modes, and the exam wants the everyday example with each. **Simplex — one direction only**, the receiver can never reply: a keyboard to a computer, a monitor, radio and TV broadcast. **Half duplex — both directions, but only one at a time**, so the line must be turned around: a walkie-talkie, and old Ethernet on a hub. **Full duplex — both directions at the same time**, which needs either two separate channels or enough capacity to share: a telephone call, and modern switched Ethernet. Capacity follows from this: in half duplex the whole bandwidth belongs to whoever is currently sending, while in full duplex it is effectively doubled. (Diagram: GeeksforGeeks, "Transmission Modes in Computer Networks".)*
 In full-duplex both arrows work together. In half-duplex only one works at a time. In simplex only the top arrow exists.
 
 | Point | Simplex | Half-duplex | Full-duplex |
@@ -4991,18 +4984,9 @@ So the answer to "which layer delivers data to the receiving **port**?" is the *
 | `read()` / `recv()` | Receive data | Both |
 | `close()` | Close the connection | Both |
 
-```mermaid
-sequenceDiagram
-  participant S as Server
-  participant C as Client
-  S->>S: socket(), bind(port 80), listen()
-  C->>C: socket()
-  C->>S: connect() - TCP 3-way handshake
-  S->>S: accept() returns new socket
-  C->>S: write() request
-  S->>C: write() reply
-  C->>S: close()
-```
+![State diagram for the server and client model of sockets: the server calls socket, then bind, then listen, then accept and blocks waiting; the client calls socket then connect; once connected both sides exchange data with read and write and finish with close](images/socket-state-diagram.png)
+
+*Learn the two columns as a pair, because the order is what gets asked. **Server: socket() -> bind() -> listen() -> accept()**, then it blocks until someone arrives. **Client: socket() -> connect()**. The **bind()** is what ties the server to a **well-known port** (80, 443, 25) so clients know where to find it; a client normally skips bind and is given a temporary **ephemeral port** automatically. **accept() returns a brand-new socket** dedicated to that one client, leaving the original listening socket free for the next arrival — that is how one server handles many clients at once. After that both sides just **read()/write()** and finally **close()**. The pair **(IP address + port number)** is what defines a socket, and a connection is identified by the four-tuple of both ends. (Diagram: GeeksforGeeks, "Socket Programming in C/C++".)*
 
 #### Small Python example (TCP echo)
 ```python
@@ -5686,15 +5670,9 @@ If 700 channels are available with N = 7 → **100 channels per cell**.
 | **PCRF** (Policy and Charging Rules Function) | QoS and charging rules |
 | IMS (optional) | Carries VoLTE voice/video calls |
 
-```mermaid
-flowchart LR
-  UE["UE (phone)"] -.->|"radio"| ENB["eNodeB"]
-  ENB --> MME["MME (control)"]
-  ENB --> SGW["S-GW (user data)"]
-  MME --> HSS["HSS"]
-  SGW --> PGW["P-GW"]
-  PGW --> NET["Internet"]
-```
+![Functional architecture of the EPS network: UE connects over LTE-Uu to eNodeBs inside the E-UTRAN box, which are linked to each other by X2; S1-MME runs to the MME and S1-U to the SGW inside the EPC box; the MME connects to the HSS over S6a and to another MME over S10, and to the SGW over S11; the SGW connects to the PGW over S5, the PGW reaches the PDN over SGi, and the PCRF attaches to the PGW over Gx](images/epc-eps-architecture.png)
+
+*Trace the **two separate paths** and LTE's structure becomes clear. **Control path:** UE -> eNodeB -> **S1-MME** -> **MME**, which authenticates you against the **HSS over S6a** and sets up bearers. **User-data path:** UE -> eNodeB -> **S1-U** -> **SGW** -> **S5** -> **PGW** -> **SGi** -> Internet. The **MME never carries user data** — that split is the single most tested fact here. The **SGW is the mobility anchor** (it stays fixed while you move between eNodeBs, which is why **X2** exists for direct eNodeB-to-eNodeB handover), and the **PGW allocates your IP address** and applies the policy rules the **PCRF** sends over **Gx**. (Diagram: TELCOMA Certifications, via TelecomTrainer, "Functional Architecture of the EPS Network in LTE".)*
 
 ### GSM vs LTE (GfG)
 
