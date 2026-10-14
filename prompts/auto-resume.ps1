@@ -59,7 +59,11 @@ try {
     $lastCommit = & git log -1 --format=%ct 2>$null
     Pop-Location
     if ($lastCommit) {
-        $mins = ([int][double]::Parse((Get-Date -UFormat %s)) - [int]$lastCommit) / 60
+        # git's %ct is a UTC epoch. Get-Date -UFormat %s is NOT reliably UTC on
+        # PowerShell 5.1, which made this read ~6 h (the +06 offset) too old and
+        # stopped the guard ever firing. DateTimeOffset is unambiguous.
+        $nowEpoch = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+        $mins = ($nowEpoch - [int64]$lastCommit) / 60
         if ($mins -lt 25) {
             Log ("skip - last commit was {0:N0} min ago, a session is still working" -f $mins)
             exit 0
