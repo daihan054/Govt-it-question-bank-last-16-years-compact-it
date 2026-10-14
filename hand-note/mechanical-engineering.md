@@ -34,16 +34,33 @@ Source: `all-previous-year-answer/mcq-answers/mechanical-engineering.md` (no all
 - **Strength of materials (SOM)** studies how a loaded part (rod, shaft, beam) resists breaking, stretching, twisting or bending.
 - Real-life picture: a bridge cable, a car axle (shaft) and a shelf (beam) all need SOM. The cable is in tension, the axle is twisted, the shelf is bent.
 
-```mermaid
-flowchart TD
-    A["Engineering Mechanics & SOM"] --> B["Statics: forces in equilibrium"]
-    A --> C["Dynamics: velocity, acceleration"]
-    A --> D["Stress & Strain: how material responds"]
-    A --> E["Shaft & Beam Design"]
-    B --> F["Lami's theorem, free body diagram"]
-    D --> G["E, G, K, Poisson's ratio"]
-    E --> H["Shear force, bending moment, section modulus"]
-```
+| Branch | Studies | Key tools |
+|---|---|---|
+| **Statics** | bodies **at rest** — forces in equilibrium | **ΣF = 0 and ΣM = 0**, free-body diagrams, **Lami's theorem** (three concurrent forces: F₁/sinα = F₂/sinβ = F₃/sinγ) |
+| **Dynamics** | bodies **in motion** | kinematics (v, a), kinetics (**F = ma**) |
+| **Strength of materials** | how a material **deforms and fails** under load | stress, strain, elastic constants |
+| **Shaft & beam design** | sizing real members | shear force and bending moment diagrams, **section modulus** |
+
+**The definitions that carry most marks:**
+- **Stress σ = Force / Area** (N/m² = Pa) · **Strain ε = change in length / original length** (dimensionless)
+- **Hooke's law: σ = Eε** — valid only up to the **proportional limit**
+- **E** = Young's modulus (tension) · **G** = modulus of rigidity (shear) · **K** = bulk modulus (volume)
+- **Poisson's ratio ν = lateral strain / longitudinal strain**, about **0.25-0.35** for metals, max **0.5**
+- **E = 2G(1 + ν) = 3K(1 − 2ν)**
+
+**The stress-strain curve** in order: **proportional limit → elastic limit → yield point →
+ultimate tensile strength → breaking point**. Up to the **elastic limit** the deformation
+**fully recovers**; past it, permanent **plastic** deformation remains — that boundary is the
+single most asked feature of the curve. Note that the **UTS is the highest point**, yet
+fracture happens later at a *lower* stress, because **necking** reduces the cross-section.
+
+**Factor of safety = ultimate stress / working (allowable) stress** — always greater than 1,
+to cover overloads, material variation and unknowns.
+
+**For beams:** bending stress **σ = M·y / I**, and the **section modulus Z = I/y**, so
+**σ = M/Z** — which is why an **I-section** is so efficient: it puts material far from the
+neutral axis where y is largest. **Bending moment is maximum where shear force crosses
+zero**, which is how the two diagrams are linked.
 
 ### 1. Statics basics
 **Force and equilibrium**
@@ -216,13 +233,40 @@ flowchart TD
 - Together they explain engines, refrigerators, boilers, compressors and AC. These are classic mechanical-engineering exam favourites.
 - Analogy: a car engine turns fuel heat into motion (First Law); a fridge pumps heat from inside to outside using electricity.
 
-```mermaid
-flowchart LR
-    A["Heat Q in"] --> B["System"]
-    B --> C["Internal Energy Change dU"]
-    B --> D["Work W out"]
-    A --> E["First Law: Q = dU + W"]
 ```
+              Q in                                  W out
+        ------------->  [  SYSTEM   ]  ------------->
+         heat added      dU = change      work done
+                        in internal       by the system
+                           energy
+
+                    Q  =  dU  +  W          <-- FIRST LAW
+              (energy in = energy stored + energy out)
+```
+
+| Law | Statement | What it really says |
+|---|---|---|
+| **Zeroth** | if A is in thermal equilibrium with C, and B with C, then **A and B are in equilibrium with each other** | this is what makes a **thermometer** possible |
+| **First** | **Q = ΔU + W** | **energy is conserved** — a machine cannot create energy, so a **100%-efficient perpetual motion machine of the first kind is impossible** |
+| **Second** | heat cannot flow **by itself** from a colder to a hotter body (Clausius); **no engine can convert all heat into work** (Kelvin-Planck) | **entropy of the universe always increases**; efficiency < 100% always |
+| **Third** | entropy approaches a constant as temperature → **absolute zero** | absolute zero is unreachable |
+
+**Sign convention that trips people up:** **heat added to** the system is **positive**, and
+**work done by** the system is **positive**.
+
+**Carnot efficiency — the ceiling no real engine can beat:**
+> **η = 1 − T_cold / T_hot**, with temperatures in **kelvin**
+
+**The three modes of heat transfer:**
+
+| Mode | Needs a medium? | Mechanism | Law |
+|---|---|---|---|
+| **Conduction** | **yes**, solids mainly | molecule-to-molecule, no bulk movement | **Fourier: Q = −kA(dT/dx)** |
+| **Convection** | **yes**, fluids | the **fluid itself moves**, carrying heat | **Newton: Q = hAΔT** |
+| **Radiation** | **no** — works through vacuum | electromagnetic waves | **Stefan-Boltzmann: Q = σεAT⁴** |
+
+That middle column is the usual question: **only radiation needs no medium**, which is how
+the sun's heat reaches the earth.
 
 ### 1. Basic terms
 | Term | Meaning |
@@ -366,15 +410,38 @@ flowchart LR
 - The **mechanical properties** of engineering materials (how a material reacts to force), the **families of materials** (metals, polymers, ceramics, composites) and basic **manufacturing / casting** methods used to shape them.
 - Analogy: choosing a material is like choosing a shoe. Rubber stretches, glass cracks, steel carries load. You pick the property you need.
 
-```mermaid
-flowchart TD
-    A["Engineering Materials"] --> B["Ductility: draws into wire"]
-    A --> C["Malleability: hammers into sheet"]
-    A --> D["Hardness: resists indentation"]
-    A --> E["Toughness: absorbs impact energy"]
-    A --> F["Manufacturing: casting, forming"]
-    A --> G["Families: metals, polymers, ceramics, composites"]
-```
+| Property | Definition | Test / example |
+|---|---|---|
+| **Ductility** | can be drawn into a **wire** (large plastic deformation in **tension**) | copper, aluminium |
+| **Malleability** | can be hammered into **sheets** (plastic deformation in **compression**) | gold, lead |
+| **Hardness** | resists **indentation, scratching and wear** | **Brinell, Rockwell, Vickers** |
+| **Toughness** | absorbs **energy** before fracturing — strength **and** ductility together | **Izod, Charpy** impact tests |
+| **Brittleness** | fractures with **little or no** plastic deformation — the opposite of ductility | cast iron, glass |
+| **Elasticity** | returns to its original shape when unloaded | rubber, spring steel |
+| **Plasticity** | retains the deformed shape permanently | clay, hot metal |
+| **Stiffness** | resists elastic deformation — measured by **Young's modulus E** | steel is stiffer than aluminium |
+| **Fatigue** | fails under **repeated cyclic loading** well below the static strength | rotating shafts |
+| **Creep** | slowly deforms under a **constant load at high temperature** | turbine blades |
+
+**The pairs examiners deliberately confuse:** **ductility is tension, malleability is
+compression** — lead is very malleable but not very ductile. **Hardness is resistance to a
+surface dent; toughness is energy absorbed before breaking** — and they often oppose each
+other, since a very hard material (glass, hardened steel) is usually **brittle**. **Strength
+is the stress it can carry; stiffness is how little it stretches.**
+
+| Family | Bonding | Character | Examples |
+|---|---|---|---|
+| **Metals** | metallic | **ductile, tough, conductive** | steel, aluminium, copper |
+| **Polymers** | covalent chains | light, corrosion-proof, **low strength and melting point** | plastics, rubber |
+| **Ceramics** | ionic/covalent | **very hard, heat-resistant, brittle** | glass, brick, alumina |
+| **Composites** | two or more combined | **best of both** — high strength-to-weight | **FRP**, concrete, carbon fibre |
+
+**Steel is iron + carbon**, and the carbon content decides everything: **low carbon
+(<0.3%)** is soft and weldable, **medium (0.3-0.6%)** is stronger, **high (0.6-1.5%)** is
+hard but brittle, and above about **2% it is cast iron** — hard, brittle and good in
+compression. **Heat treatments:** **annealing** softens and relieves stress, **hardening**
+(quenching) makes it hard and brittle, **tempering** after hardening restores some toughness,
+and **normalising** refines the grain.
 
 ### 1. Mechanical vs physical properties
 - **Mechanical properties** describe response to load: strength, hardness, ductility, malleability, toughness, brittleness, stiffness, resilience, creep, fatigue, wear resistance.
@@ -496,17 +563,32 @@ flowchart TD
 - The common **machine tools** (lathe, drilling machine, shaper, planer, milling, grinding) and **workshop concepts** (tool material, screw threads, centres, kinematic pairs) used to physically shape metal parts by removing chips.
 - Analogy: a lathe is like a potter's wheel for metal. The work spins and a fixed tool shaves it. A planer is like a carpenter's plane fixed in place while the wood slides under it.
 
-```mermaid
-flowchart LR
-    A["Raw Workpiece"] --> B["Lathe: turning, facing, threading"]
-    A --> C["Drilling Machine: holes, reaming, boring"]
-    A --> D["Planer or Shaper: flat surfaces"]
-    A --> G["Milling: slots, gears, flats"]
-    B --> E["Finished Part"]
-    C --> E
-    D --> E
-    G --> E
-```
+| Machine | What moves | Operations | Produces |
+|---|---|---|---|
+| **Lathe** | the **workpiece rotates**, the tool is fed | **turning, facing, threading, knurling, parting, taper turning** | **cylindrical** parts |
+| **Drilling machine** | the **tool rotates** | **drilling, reaming** (finishing a hole), **boring** (enlarging), **counterboring, tapping** | holes |
+| **Milling machine** | the **multi-point cutter rotates**, the table feeds | slots, flats, **gears**, keyways | flat and formed surfaces |
+| **Shaper** | the **tool reciprocates** | flat surfaces | **small** flat work |
+| **Planer** | the **workpiece reciprocates** | flat surfaces | **large** flat work |
+| **Grinding machine** | abrasive wheel rotates | finishing | **very smooth, accurate** surfaces |
+
+**Lathe vs drilling is the classic one-liner: on a lathe the *job* rotates and the tool is
+stationary; on a drill the *tool* rotates and the job is clamped still.** And **shaper vs
+planer: in a shaper the tool reciprocates (small jobs), in a planer the table reciprocates
+(large jobs)** — which is the other pair reliably asked.
+
+**Single-point vs multi-point cutting:** a lathe and a shaper use a **single-point** tool;
+milling, drilling and grinding use **multi-point** cutters, which remove material faster.
+
+**The main parts of a lathe** — often asked directly: **bed, headstock** (holds the spindle
+and drive), **tailstock** (supports the far end, holds drills), **carriage** (carries the
+tool and feeds it), and the **lead screw** (drives the carriage for threading). Work is held
+in a **3-jaw self-centring chuck** (round work) or a **4-jaw independent chuck** (irregular
+work).
+
+**Cutting speed V = πDN/1000 m/min**, where D is in mm and N in rpm. **Coolant** is used to
+remove heat, reduce friction and extend tool life; **tool materials** in order of capability
+are **HSS → carbide → ceramic → diamond**.
 
 ### 1. Basic idea of machining
 - **Machining** removes extra material (chips) with a harder cutting tool to get the final size and finish.
@@ -637,12 +719,33 @@ flowchart LR
 - The **management side of manufacturing**: how a product moves from idea to retirement (**product life cycle**), how work is studied and improved (**method study, motion study, time study, Therbligs**), and how **productivity** is measured.
 - Analogy: a factory is a kitchen. Production engineering decides the recipe order (process), who stands where (layout), how fast each step is (time study) and whether you waste moves (motion study).
 
-```mermaid
-flowchart LR
-    A["Introduction"] --> B["Growth"]
-    B --> C["Maturity"]
-    C --> D["Decline"]
-```
+| Stage | Sales | Profit | Strategy |
+|---|---|---|---|
+| **Introduction** | low, growing slowly | **negative** — development and launch costs | build awareness; heavy promotion |
+| **Growth** | **rising fast** | rising | expand capacity and distribution; competitors appear |
+| **Maturity** | **peak, then flat** | **highest, then falling** | defend share, cut cost, differentiate |
+| **Decline** | **falling** | falling | harvest, or **withdraw** the product |
+
+**That is the Product Life Cycle**, and the examinable point is that **profit peaks before
+sales do** — in maturity, competition forces prices down even while volume is still at its
+highest.
+
+**The other production-engineering terms in this section:**
+
+| Term | Meaning |
+|---|---|
+| **EOQ** (Economic Order Quantity) | the order size that **minimises total cost** — **EOQ = √(2DS/H)**, where D is annual demand, S the ordering cost and H the holding cost per unit |
+| **JIT** (Just In Time) | materials arrive **exactly when needed**, so inventory is near zero — Toyota's system; efficient but **vulnerable to supply disruption** |
+| **Break-even point** | **fixed cost ÷ (selling price − variable cost)** — the output at which **profit is zero** |
+| **Productivity** | **output ÷ input** |
+| **PERT / CPM** | project network scheduling — **CPM** is deterministic (known durations), **PERT** probabilistic (three time estimates); the **critical path** is the longest path and so the **shortest possible project duration**, with **zero float** |
+| **Value engineering** | achieving the same function at **lower cost** |
+
+**Plant layout types:** **product (line) layout** — machines in the sequence of operations,
+best for **mass production**; **process (functional) layout** — similar machines grouped
+together, best for **job/batch work**; **fixed-position layout** — the product stays put and
+resources come to it (**shipbuilding, aircraft, construction**); and **cellular layout**,
+a hybrid.
 
 ### 1. Product life cycle (PLC)
 - The PLC shows the sales and profit of a product from launch to withdrawal.
@@ -748,14 +851,36 @@ sales
 - Engineering drawing is the **language of engineers**: it shows a 3D object accurately on 2D paper so that anyone can make it.
 - Main exam ideas: **scale and representative fraction (RF)**, **orthographic projection** (first-angle vs third-angle), views, line types, dimensioning and sections.
 
-```mermaid
-flowchart TD
-    A["Engineering Drawing"] --> B["Scale: drawing size vs real size"]
-    A --> C["Orthographic Projection"]
-    C --> D["First-Angle: object in front of plane"]
-    C --> E["Third-Angle: plane in front of object"]
-    A --> F["Lines, dimensions, sections"]
-```
+| | **First-angle projection** | **Third-angle projection** |
+|---|---|---|
+| Order | **object between observer and plane** | **plane between observer and object** |
+| Right-side view is placed | **on the LEFT** of the front view | **on the RIGHT** |
+| Top view is placed | **BELOW** the front view | **ABOVE** |
+| Used in | **Europe, India, Bangladesh (ISO)** | **USA, Canada, Japan** |
+| Symbol | truncated cone with the **small circle on the right** | small circle on the **left** |
+
+**The memory hook: in first angle the views fall "away" from the observer (right view goes
+left, top view goes down); in third angle each view sits on the side it was seen from.**
+Mixing the two is the classic drawing error, which is why every sheet must carry the
+projection symbol in its title block.
+
+**Scale** is written as **drawing : object** — so **1:2 is half size (reduction)**, **2:1 is
+twice size (enlargement)**, and **1:1 is full size**.
+
+| Line type | Used for |
+|---|---|
+| **Continuous thick** | **visible outlines** and edges |
+| **Continuous thin** | dimension, extension, leader and **hatching** lines |
+| **Short dashes** | **hidden** edges |
+| **Long chain (dash-dot), thin** | **centre lines**, axes of symmetry |
+| **Long chain, thick at ends** | **cutting plane** for a section |
+| **Continuous thin wavy / zig-zag** | a **short break** in a long part |
+
+**Sectional views** cut the object open to reveal internal detail, with the cut material
+shown by **hatching at 45°**; adjacent parts are hatched in **opposite directions**, and
+**ribs, webs, shafts, bolts and nuts are never hatched** even when the cutting plane passes
+through them. The three principal orthographic views are **front, top and side**; an
+**isometric** view shows all three axes at **120°** in one pictorial drawing.
 
 ### 1. Scale and Representative Fraction
 - Large objects (a ship, a building) cannot be drawn full size, and tiny ones (a watch gear) are too small. So we draw them **to scale**.
@@ -851,14 +976,34 @@ flowchart TD
 - A **fluid** is a substance that **flows and takes the shape of its container**. Key exam fact: a fluid at rest cannot carry shear stress.
 - Analogy: pour honey and water. Both flow, but honey resists more (higher viscosity).
 
-```mermaid
-flowchart TD
-    A["Fluid Mechanics"] --> B["Fluid Statics: fluid at rest"]
-    A --> C["Fluid Dynamics: fluid in motion"]
-    B --> D["Pressure acts, no shear stress"]
-    C --> E["Bernoulli's Equation, Continuity"]
-    A --> F["Fluid properties: density, viscosity, surface tension"]
-```
+| Branch | Studies | Governing ideas |
+|---|---|---|
+| **Fluid statics** | fluid **at rest** | **pressure acts equally in all directions and there is no shear stress**; **P = ρgh**; **Pascal's law**; **Archimedes' principle** |
+| **Fluid kinematics** | motion **without** considering forces | streamlines, flow types |
+| **Fluid dynamics** | motion **with** forces | **continuity**, **Bernoulli**, momentum |
+
+**The defining property of a fluid** is in that first row: a fluid **cannot resist shear at
+rest** — apply any shear stress, however small, and it keeps deforming. That is exactly what
+separates it from a solid.
+
+| Property | Meaning | Note |
+|---|---|---|
+| **Density ρ** | mass per unit volume (kg/m³) | **water = 1000 kg/m³** |
+| **Specific weight w** | weight per unit volume = **ρg** | water ≈ 9810 N/m³ |
+| **Specific gravity** | density **relative to water** | **dimensionless** |
+| **Dynamic viscosity μ** | resistance to shear — **Newton's law: τ = μ(du/dy)** | Pa·s |
+| **Kinematic viscosity ν** | **μ/ρ** | m²/s (stokes) |
+| **Surface tension** | the "skin" from cohesion at a free surface | lets a needle float |
+| **Capillarity** | rise or fall in a narrow tube | water **rises**, mercury **falls** |
+
+**Viscosity with temperature behaves oppositely in the two phases** — a favourite question:
+for a **liquid, viscosity falls as temperature rises** (cohesion weakens), but for a **gas it
+rises** (molecular collisions increase). A **Newtonian** fluid has constant μ (water, air);
+a **non-Newtonian** one does not (blood, paint, ketchup). An **ideal fluid** is
+incompressible with **zero viscosity** — a useful fiction, since every real fluid has some.
+
+**Reynolds number Re = ρVD/μ** classifies the flow: in a pipe, **Re < 2000 is laminar**,
+**2000-4000 transitional**, and **> 4000 turbulent**.
 
 ### 1. What is a fluid? (classification)
 | Type | Property | Examples |
@@ -978,11 +1123,43 @@ flowchart TD
 - Derivation idea: work done by pressure forces = change of kinetic + potential energy (conservation of energy).
 - **Assumptions:** steady, incompressible, non-viscous, irrotational, along a streamline, no energy added or removed (no pump or turbine).
 
-```mermaid
-flowchart LR
-    A["Wide Pipe: low velocity, high pressure"] --> B["Narrow Pipe: high velocity, low pressure"]
-    B --> C["Wide Pipe: returns to low velocity, high pressure"]
 ```
+   ==========+                        +==========
+    A1, V1    \                      /    A3, V3
+    LOW  V     \      A2, V2        /     LOW  V
+    HIGH P      +==================+      HIGH P
+                     HIGH V
+                     LOW  P        <-- venturi throat
+                +==================+
+               /                    \
+   ==========+                        +==========
+
+   CONTINUITY:  A1 V1  =  A2 V2      (narrower => faster)
+   BERNOULLI :  P/ρg + V²/2g + z  =  constant   (faster => lower pressure)
+```
+
+**Two equations, read together, explain the whole picture.** The **continuity equation
+(A₁V₁ = A₂V₂)** says the same mass must pass every section each second, so **squeezing the
+area forces the velocity up**. **Bernoulli's equation** says the total head is constant, so
+if the **velocity head (V²/2g) rises, the pressure head (P/ρg) must fall** to compensate.
+Hence the counter-intuitive result: **the pressure is lowest where the pipe is narrowest and
+the fluid is fastest**.
+
+**Bernoulli's three heads:** **pressure head P/ρg + velocity head V²/2g + datum head z =
+constant**, each with units of **metres**. Its assumptions are the examinable part: the flow
+must be **steady, incompressible, non-viscous (frictionless) and along a single streamline**.
+
+**Everyday consequences**, often asked: an **aeroplane wing** (faster flow over the curved
+upper surface → lower pressure → lift), a **carburettor and a spray gun**, the **swing of a
+cricket ball**, and two ships moving side by side being drawn together.
+
+| Flow-measuring device | How it works |
+|---|---|
+| **Venturimeter** | the shape above — measures the **pressure drop at a throat**; **low head loss**, accurate, costly |
+| **Orifice meter** | a plate with a hole — **cheap and compact**, but **high head loss** |
+| **Pitot tube** | measures **stagnation minus static pressure** to give velocity — used for aircraft airspeed |
+| **Rotameter** | a float in a tapered tube — direct visual reading |
+| **Weir / notch** | measures flow in an **open channel** |
 
 **Worked examples**
 1. **Pipe narrowing.** Water 1000 kg/m^3, 2 m/s in a 1 m pipe at 80 kPa narrows to 0.5 m. v2 = 2 x (1/0.5)^2 = 8 m/s. P2 = 80 000 + 500 x (4 - 64) = **50 000 Pa**.
@@ -1062,13 +1239,35 @@ Named after Nikolaus August Otto (1876). Four ideal processes:
 3. **3-4 Isentropic expansion** — hot gas pushes the piston down; this is where work is produced.
 4. **4-1 Constant-volume heat rejection** — exhaust gas is released.
 
-```mermaid
-flowchart LR
-    A["1-2 Isentropic Compression"] --> B["2-3 Spark Ignition: constant volume heat in"]
-    B --> C["3-4 Isentropic Expansion: power"]
-    C --> D["4-1 Constant volume heat out: exhaust"]
-    D --> A
 ```
+   P ^
+     |        3
+     |        |\                     1-2  isentropic COMPRESSION
+     |        | \                    2-3  heat IN at CONSTANT VOLUME (spark)
+     |        |  \                   3-4  isentropic EXPANSION  (power stroke)
+     |        2   \ 4                4-1  heat OUT at CONSTANT VOLUME (exhaust)
+     |         \   |
+     |          \  |
+     |           \ |
+     |            \|
+     |             1
+     +--------------------> V
+```
+
+**The Otto cycle — the petrol (spark-ignition) engine.** Both heat addition **and** heat
+rejection happen at **constant volume**, which is the signature of the cycle: the two
+vertical lines in the P-V diagram.
+
+> **Efficiency η = 1 − 1/r^(γ−1)**, where **r is the compression ratio** and **γ ≈ 1.4** for air
+
+So efficiency depends **only on the compression ratio** — raise r and efficiency rises. The
+limit is **knocking (pre-ignition)**: compress a petrol-air mixture too far and it
+self-ignites before the spark, which caps petrol engines at about **r = 8-11**.
+
+**The four strokes** of a practical engine are **suction → compression → power → exhaust**,
+and in a **four-stroke** engine that takes **two crankshaft revolutions** with **one power
+stroke**; a **two-stroke** gets one power stroke **every** revolution — more power per litre,
+but poorer efficiency and higher emissions.
 
 **Efficiency (standard air-cycle result, not from GfG):**
 
@@ -1087,13 +1286,39 @@ Used in trucks, buses and other heavy vehicles. A four-stroke diesel engine goes
 
 In the *ideal* Diesel cycle the heat addition is at **constant pressure** (Otto: constant volume), and heat rejection is at constant volume (not from GfG).
 
-```mermaid
-flowchart LR
-    A["1-2 Isentropic Compression of air only"] --> B["2-3 Fuel injected: constant pressure heat in"]
-    B --> C["3-4 Isentropic Expansion: power"]
-    C --> D["4-1 Constant volume heat out: exhaust"]
-    D --> A
 ```
+   P ^
+     |      2______3                 1-2  isentropic COMPRESSION of AIR ONLY
+     |      |      \                 2-3  heat IN at CONSTANT PRESSURE (fuel injected)
+     |      |       \                3-4  isentropic EXPANSION (power stroke)
+     |      |        \ 4             4-1  heat OUT at CONSTANT VOLUME
+     |      |        |
+     |       \       |
+     |        \      |
+     |         \     |
+     |          1----+
+     +--------------------> V
+```
+
+**The Diesel cycle — the compression-ignition engine.** The flat top (2-3) is the
+difference: **heat is added at constant pressure**, not constant volume.
+
+| | **Otto (petrol)** | **Diesel** |
+|---|---|---|
+| What is compressed | **air + fuel mixture** | **air only** |
+| Ignition | **spark plug** | **heat of compression** alone — fuel is **injected** at the end |
+| Heat added at | **constant volume** | **constant pressure** |
+| Compression ratio | **8-11** (limited by knocking) | **14-25** |
+| Efficiency | lower | **higher**, because r is higher |
+| Weight / cost | lighter, cheaper | heavier, costlier, noisier |
+
+> **η_Diesel = 1 − (1/r^(γ−1)) × [(ρ^γ − 1) / (γ(ρ − 1))]**, where ρ is the cut-off ratio
+
+**The comparison examiners want stated carefully:** **at the same compression ratio the Otto
+cycle is more efficient** — but a real diesel engine **is** more efficient, because
+compressing air alone lets it run at a **far higher compression ratio** without any risk of
+knocking. The **dual (mixed) cycle**, with heat added partly at constant volume and partly
+at constant pressure, is the closest model of a real engine.
 
 **Efficiency (not from GfG):**
 
@@ -1182,13 +1407,32 @@ Explains how steam turbines convert heat energy into mechanical work. Four steps
 3. **3-4 Isentropic expansion** — steam expands in the **turbine**, producing mechanical work (the generator turns this into electricity).
 4. **4-1 Condensation** — the **condenser** cools steam back into water, which returns to the pump.
 
-```mermaid
-flowchart LR
-    A["Pump: raise pressure"] --> B["Boiler: heat to steam"]
-    B --> C["Turbine: expand, produce work"]
-    C --> D["Condenser: cool to water"]
-    D --> A
 ```
+            +---------------[ BOILER ]---------------+
+            |              heat IN (fuel)            |
+            |                                        v
+       [ PUMP ]                                 [ TURBINE ] ---> WORK OUT
+       work IN                                       |
+       (small)                                       v
+            ^                                        |
+            +--------------[ CONDENSER ]<------------+
+                           heat OUT (cooling water)
+
+   1-2 pump: compress water      2-3 boiler: heat at constant pressure -> steam
+   3-4 turbine: expand (work)    4-1 condenser: reject heat -> back to water
+```
+
+**The Rankine cycle — every steam/thermal power station.** The working fluid is **water,
+which changes phase**: liquid through the pump, steam through the turbine.
+
+**Why water is condensed back to liquid before pumping** is the key question: **compressing a
+liquid takes far less work than compressing a vapour**, so the pump consumes only a tiny
+fraction of what the turbine produces. That is the whole reason the condenser is there.
+
+**Improving the efficiency:** **superheating** (heat the steam beyond saturation — more work
+and less moisture damaging the turbine blades), **reheating** (expand partly, reheat, expand
+again), **regeneration** (bleed steam to preheat the feedwater) and **raising boiler
+pressure** or **lowering condenser pressure**.
 
 **Main components**
 | Component | Job | Process |
@@ -1218,13 +1462,40 @@ Four processes (GfG):
 3. **3-4 Isentropic expansion** — hot gas expands through the **turbine**, producing work (part of it drives the compressor).
 4. **4-1 Constant-pressure heat rejection** — heat is released through a heat exchanger (or the exhaust leaves to the atmosphere in an open cycle).
 
-```mermaid
-flowchart LR
-    A["Compressor: air pressure up"] --> B["Combustor: fuel burns at constant pressure"]
-    B --> C["Turbine: expand, produce work"]
-    C --> D["Exhaust / heat rejection"]
-    D --> A
 ```
+     air in                                              exhaust out
+        |                                                     ^
+        v                                                     |
+   [ COMPRESSOR ]====shaft====[ TURBINE ] ---> NET WORK OUT   |
+        |          (turbine drives          |                 |
+        v           the compressor)         |                 |
+   [ COMBUSTION CHAMBER ] -----------------+------------------+
+        ^  fuel in, burns at CONSTANT PRESSURE
+
+   1-2 compress   2-3 heat in at constant P   3-4 expand   4-1 heat out
+```
+
+**The Brayton cycle — the gas turbine and the jet engine.** The working fluid is **air,
+which stays a gas throughout** — that is the structural difference from Rankine.
+
+> **η = 1 − 1/r_p^((γ−1)/γ)**, where **r_p is the pressure ratio**
+
+**The feature to note is the shaft linking turbine and compressor:** a large share of the
+turbine's output is consumed driving the compressor, so the **net** work is what is left —
+the **back-work ratio** is high, much higher than in a steam plant where pumping a liquid is
+nearly free.
+
+| | **Rankine** | **Brayton** |
+|---|---|---|
+| Working fluid | **water/steam — changes phase** | **air — gas throughout** |
+| Compression device | **pump** (liquid, cheap) | **compressor** (gas, expensive) |
+| Heat rejection | in a **condenser** (closed loop) | usually **exhausted to atmosphere** (open) |
+| Used in | **thermal power stations** | **gas turbines, jet aircraft** |
+| Start-up | slow (hours) | **fast (minutes)** |
+
+**A combined-cycle plant** uses the hot Brayton **exhaust to raise steam for a Rankine
+cycle**, pushing overall efficiency to about **55-60%** — far above either cycle alone,
+and the reason most modern gas-fired stations in Bangladesh are combined-cycle.
 
 - **Applications (GfG):** jet engines, gas turbines, turbochargers, air compressors and spacecraft power systems.
 - **Limitation (GfG):** efficiency is limited by the **maximum temperature the turbine materials can tolerate**, and real compressors/turbines have friction losses.
@@ -1297,13 +1568,29 @@ There are no previous questions listed yet. Likely patterns:
 - A machine is built from **machine elements**: shafts, gears, bearings, springs, fasteners, couplings, clutches, brakes, belts, chains.
 - Basic design check: **working stress <= allowable stress = (yield or ultimate strength) / factor of safety (FOS)**. FOS = strength / working stress; FOS is always greater than 1.
 
-```mermaid
-flowchart LR
-    A["Machine Design Elements"] --> B["Gears: transmit motion"]
-    A --> C["Bearings: support and reduce friction"]
-    A --> D["Springs: store or release energy"]
-    A --> E["Fasteners: join parts"]
-```
+| Element | Function | Types |
+|---|---|---|
+| **Gears** | transmit **motion and torque** with **no slip** | **spur** (parallel shafts, straight teeth), **helical** (angled teeth — quieter, stronger), **bevel** (intersecting shafts), **worm** (perpendicular, **very high reduction, self-locking**), **rack and pinion** (rotary → linear) |
+| **Bearings** | support a shaft and **reduce friction** | **ball, roller** (rolling contact — low friction, high speed), **journal/sleeve** (sliding contact — heavy loads, quiet), **thrust** (axial loads) |
+| **Springs** | **store and release energy**, absorb shock | **helical** (compression, tension), **leaf** (vehicle suspension), **torsion**, **spiral** (clocks) |
+| **Fasteners** | join parts | **temporary — bolts, screws, keys, pins, cotters**; **permanent — welding, riveting, brazing** |
+
+**Gear relations**, which is where the numericals come from:
+> **Gear ratio = N₁/N₂ = T₂/T₁** (speed is inverse to tooth count)
+> **Module m = D/T**, and **circular pitch = πD/T = πm**
+
+**Two gears mesh only if they have the same module.** A **larger driven gear turns slower but
+with more torque** — speed and torque always trade against each other, since power is
+conserved.
+
+**Why a worm gear is special:** it gives a **very large reduction in one stage** and is
+usually **self-locking** — the worm can drive the wheel, but the wheel cannot drive the worm
+back, which is why it is used in hoists and lifts where a load must not run away.
+
+**Belt vs gear drive** is the standard comparison: a **belt** is cheap, quiet, absorbs shock
+and tolerates **long centre distances**, but it **slips** so the ratio is not exact; a **gear**
+gives an **exact ratio** and handles high torque, but needs precise alignment and
+lubrication. **Spring stiffness k = F/x**, and energy stored **= ½kx²**.
 
 | Element | Purpose |
 |---|---|
@@ -1517,12 +1804,32 @@ There are no previous questions listed for this topic yet; prepare for these pat
 - **Key functions:** toolpath optimisation, multi-axis machining, simulation and validation (catching collisions before cutting), CAD integration.
 - **Applications:** laser cutting, metal working, 3D milling, metal spinning, wood turning, glass working; automotive parts, medical implants, electronics, tool and die making.
 
-```mermaid
-flowchart LR
-    A["CAD Model"] --> B["CAM Software: generates toolpath and G-code"]
-    B --> C["CNC Machine: executes the code"]
-    C --> D["Finished Part"]
-```
+| Step | What happens | Tool |
+|---|---|---|
+| **1. CAD** | the part is **designed as a 3-D model** | AutoCAD, SolidWorks, CATIA, Fusion 360 |
+| **2. CAM** | the model is converted into a **toolpath**, then **post-processed into G-code** | Mastercam, Fusion CAM |
+| **3. CNC** | the machine's controller **executes the G-code**, driving the axes by servo motors | CNC lathe, CNC mill, machining centre |
+| **4. Part** | finished to within tolerance, **repeatably** | |
+
+**CNC = Computer Numerical Control** — a machine tool whose movements are directed by a
+stored program rather than by a human turning handwheels.
+
+| Code | Meaning | Examples |
+|---|---|---|
+| **G-code** | **geometry / motion** | **G00** rapid move · **G01** linear feed · **G02/G03** circular CW/CCW · **G20/G21** inch/mm · **G90/G91** absolute/incremental |
+| **M-code** | **miscellaneous / machine functions** | **M03/M04** spindle on CW/CCW · **M05** spindle stop · **M06** tool change · **M08** coolant on · **M30** program end |
+
+**That G versus M distinction is the standard question: G-codes control *movement*, M-codes
+control *machine functions*.** The other pair is **G90 absolute** (every coordinate measured
+from one fixed origin) versus **G91 incremental** (each measured from the previous point).
+
+**Why CNC over manual machining:** **high accuracy and repeatability**, **complex shapes** a
+human could not cut, **less labour and less skill per part**, and continuous operation — at
+the cost of **high initial investment** and the need for programming skill. It only pays
+for **medium to large batches**; a single simple part is still faster on a manual machine.
+Related terms: **CIM** (Computer Integrated Manufacturing — the whole plant integrated),
+**FMS** (Flexible Manufacturing System) and **additive manufacturing (3-D printing)**, which
+**adds** material instead of cutting it away.
 
 **CAD-to-CAM workflow (GfG, 10 steps):** CAD design -> export file (STL, STEP) -> import into CAM -> CAM programming (tools, feeds, speeds) -> simulation -> **G-code generation** -> machine setup -> manufacturing -> quality control -> iterative improvement.
 
@@ -1587,13 +1894,35 @@ No previous questions are listed for this topic yet; expect these patterns:
 - **Mechatronics** = **Mecha**nical + Elec**tronics** engineering, combined with computer/software and control engineering, to design **smart, integrated** products. Term first used in Japan (1969, Yaskawa) (not from GfG).
 - A normal machine only moves; a mechatronic machine **senses, thinks, and acts** (e.g. washing machine, ABS brakes, CNC machine, drone, robot, 3D printer).
 
-```mermaid
-flowchart TD
-    A["Mechatronics"] --> B["Mechanical: structure, motion"]
-    A --> C["Electrical/Electronic: sensors, motors"]
-    A --> D["Computer: control software"]
-    A --> E["Control Engineering: feedback loops"]
-```
+**Mechatronics is the deliberate integration of four disciplines into one design:**
+
+| Discipline | Contributes |
+|---|---|
+| **Mechanical** | structure, linkages, transmission, motion |
+| **Electrical / electronic** | **sensors**, **actuators**, motors, power circuits |
+| **Computer** | the **control software** and embedded processing |
+| **Control engineering** | **feedback loops**, stability, PID tuning |
+
+The point is that these are **designed together rather than bolted together** — a modern
+camera, washing machine, antilock braking system, CNC machine, drone or robot cannot be
+designed well by treating the mechanism, the electronics and the software as separate
+projects.
+
+**Robotics terminology** that goes with it:
+
+| Term | Meaning |
+|---|---|
+| **Degrees of freedom (DOF)** | the number of **independent movements** the robot can make — an industrial arm typically has **6** |
+| **End effector** | the tool at the wrist — gripper, welding torch, spray head |
+| **Manipulator** | the arm itself: links joined by joints |
+| **Payload** | the maximum weight it can carry |
+| **Repeatability** | how closely it **returns to the same point** — usually better than its absolute accuracy |
+| **Work envelope** | the volume of space it can reach |
+
+**Robot configurations:** **cartesian** (three linear axes), **cylindrical**, **spherical**,
+**SCARA** (fast, for assembly and pick-and-place) and **articulated** (the jointed arm, most
+flexible). The classic industrial applications are the **3 Ds — dull, dirty and dangerous**:
+welding, painting, material handling, assembly and inspection.
 
 **Four building blocks of a mechatronic system (not from GfG):** sensors, actuators, controllers, and mechanical components.
 
@@ -1615,13 +1944,38 @@ flowchart TD
 
 **Sense -> decide -> act loop**
 
-```mermaid
-flowchart LR
-    A["Sensor: reads environment"] --> B["Controller: decides"]
-    B --> C["Actuator: moves"]
-    C --> D["Environment changes"]
-    D --> A
 ```
+        +----------------------------------------------------+
+        |                                                    |
+        v                                                    |
+   [ SENSOR ] --> [ CONTROLLER ] --> [ ACTUATOR ] --> [ ENVIRONMENT ]
+    measures         compares with      moves,           changes,
+    the state        the set point      heats,           and is measured
+                     and decides        switches         again  ...
+        ^                                                    |
+        +--------------------- FEEDBACK ---------------------+
+```
+
+**This closed loop is the core of every automated system.** The sensor measures, the
+controller **compares the measurement with the desired set point** and computes the
+**error**, the actuator acts to reduce that error, the environment changes, and the sensor
+measures again — continuously.
+
+| | **Open loop** | **Closed loop (feedback)** |
+|---|---|---|
+| Checks the output? | **no** | **yes** |
+| Corrects disturbances? | **no** | **yes** |
+| Accuracy | depends entirely on calibration | **self-correcting** |
+| Complexity / cost | **simple, cheap** | more complex |
+| Stability | always stable | **can oscillate or go unstable** if badly tuned |
+| Example | a toaster on a timer; a washing machine running a fixed cycle | a thermostat; **cruise control**; a servo motor |
+
+**The PID controller** is the standard industrial answer, and each term does a distinct job:
+**P (proportional)** reacts to the **present** error — bigger error, bigger correction;
+**I (integral)** accumulates **past** error and so removes the residual **steady-state
+offset** that P alone leaves; **D (derivative)** reacts to the **rate of change**, damping
+overshoot and oscillation. Tuning is the trade-off between a **fast response** and
+**stability**.
 
 - **Open-loop** control: no feedback (a stepper motor executes steps blindly). **Closed-loop** control: sensor feedback corrects error (servo motor with encoder) — more accurate.
 - **Controller types (not from GfG):** P, PI, PID (PID = proportional + integral + derivative action).
@@ -1730,14 +2084,35 @@ No previous questions are listed for this topic yet; expect these patterns:
 ### 2. Solar energy
 Solar energy is renewable power from the sun's radiant energy.
 
-```mermaid
-flowchart LR
-    A["Sunlight"] --> B["PV Panel: direct electricity"]
-    A --> C["CSP Mirrors: heat fluid to steam"]
-    C --> D["Turbine: generates electricity"]
-    E["Wind"] --> F["Turbine Blades rotate"]
-    F --> G["Generator: electricity"]
-```
+| Route | How it works | Output |
+|---|---|---|
+| **Solar PV** | the **photovoltaic effect** in a PN junction turns photons **directly into electricity** | **DC**, needing an inverter |
+| **Solar thermal / CSP** | **mirrors concentrate sunlight** to heat a fluid → steam → **Rankine cycle** | AC, via a turbine |
+| **Wind** | moving air turns the **blades** → gearbox → **generator** | AC |
+
+**PV converts light straight to electricity with no moving parts; CSP and wind both end in a
+spinning generator.** That is the structural distinction worth stating.
+
+**Wind power formula — the one that is calculated:**
+> **P = ½ × ρ × A × V³ × Cp**
+
+Power depends on the **cube of the wind speed**, so **doubling the wind speed gives eight
+times the power** — which is why site selection dominates wind economics. **Cp** is the power
+coefficient, and the **Betz limit caps it at 59.3%** — no turbine can extract more, because
+the air must retain enough energy to keep moving out of the way.
+
+| | **Renewable** | **Non-renewable** |
+|---|---|---|
+| Examples | solar, wind, hydro, biomass, geothermal, tidal | coal, oil, **natural gas**, nuclear |
+| Replenishes | **naturally, continuously** | finite |
+| Emissions | very low in operation | high (except nuclear) |
+| Drawback | **intermittent** — needs storage or backup; low energy density; high initial cost | pollution, depletion |
+
+**In Bangladesh:** **natural gas** dominates generation; the renewable share is small and is
+led by **Solar Home Systems (SHS)**, one of the largest off-grid programmes in the world,
+plus the **Kaptai hydro** plant (~230 MW) and the **Rooppur nuclear** project. **Wind
+potential is limited** to the coastal belt, because average inland wind speeds are low — and
+the V³ relationship above is exactly why that matters so much.
 
 **Five types of solar energy (GfG)**
 | Type | Idea |
@@ -1862,12 +2237,32 @@ No previous questions are listed for this topic yet; expect these patterns:
 4. **Air gap (arc length) about 3-6 mm**; arc temperature **about 3700-4500 degrees C (~4000 degrees C)** (GfG; the same page also quotes about 5600 degrees C in its intro — exam answer is usually 3500-4000 degrees C range).
 - **Short arc:** length less than electrode diameter. **Long arc:** length greater than electrode diameter (GfG).
 
-```mermaid
-flowchart LR
-    A["Electrode"] -->|"Electric Arc, high heat"| B["Workpiece"]
-    B --> C["Metal Melts and Fuses"]
-    C --> D["Welded Joint"]
-```
+| Process | Heat source | Filler | Notes |
+|---|---|---|---|
+| **SMAW / arc (stick)** | electric arc | **flux-coated electrode** | cheapest and most portable; **slag must be chipped off** |
+| **MIG / GMAW** | arc | **continuous wire** + shielding gas | **fast**, easy to learn, good for production |
+| **TIG / GTAW** | arc from a **non-consumable tungsten** electrode | separate rod, inert gas | **highest quality**, slowest, used for thin and non-ferrous work |
+| **Gas (oxy-acetylene)** | a **flame** (~3200 °C) | rod | also used for cutting; portable, no electricity |
+| **Resistance (spot)** | **I²R heating** at the joint | none | sheet metal, **car bodies** |
+| **Soldering** | below **450 °C** | solder | **base metal does NOT melt**; weak joint, used in electronics |
+| **Brazing** | above **450 °C** | filler | **base metal does NOT melt**; stronger than soldering |
+| **Welding** | high | optional | **the base metal DOES melt and fuse** — strongest joint |
+
+**That last group of three rows is the examiner's favourite comparison, and the dividing
+line is simple: in welding the parent metal melts; in brazing and soldering it does not** —
+only the filler does, and the joint is held by adhesion. **Brazing above 450 °C, soldering
+below** is the standard temperature boundary.
+
+**Why shielding is needed at all:** molten metal reacts eagerly with **oxygen and nitrogen**
+in the air, producing a porous, brittle joint. The **flux coating** (in stick welding) or an
+**inert gas** such as argon or CO₂ (in MIG/TIG) blankets the weld pool and keeps the
+atmosphere out.
+
+**Weld defects** worth naming: **porosity** (trapped gas), **undercut** (a groove melted into
+the parent metal), **slag inclusion**, **incomplete penetration**, **cracks** and
+**distortion** from uneven heating. **Non-destructive testing** methods are **visual, dye
+penetrant, magnetic particle, ultrasonic and radiographic (X-ray)** — all of which check the
+joint **without damaging it**.
 
 **Equipment (not from GfG):** power source (AC transformer or DC generator/rectifier), electrode holder, earth clamp, cables, helmet with filter glass, gloves, chipping hammer, wire brush.
 
@@ -1968,13 +2363,32 @@ No previous questions are listed yet; expect these patterns:
 - **Total Quality Management (TQM)** = "a management approach that focuses on continuous improvement, customer satisfaction, and employee participation" (GfG). It improves products, services and work processes by understanding customer needs and keeping quality standards.
 - Analogy: QC is the teacher who marks wrong answers at the end; TQM is the whole school culture that helps students avoid mistakes in the first place.
 
-```mermaid
-flowchart TD
-    A["TQM"] --> B["Customer Focus"]
-    A --> C["Continuous Improvement"]
-    A --> D["Employee Involvement"]
-    A --> E["Quality Control: detect and fix defects"]
-```
+| Principle | What it means |
+|---|---|
+| **Customer focus** | quality is defined by the **customer**, not by the factory |
+| **Continuous improvement** | **Kaizen** — many small ongoing improvements, never a one-off fix |
+| **Total employee involvement** | **everyone** is responsible for quality, not just an inspection department |
+| **Process-centred** | improve the **process**, and good output follows |
+| **Fact-based decisions** | measure, chart and decide from **data** |
+
+| | **Quality Control (QC)** | **Quality Assurance (QA)** | **TQM** |
+|---|---|---|---|
+| Focus | the **product** | the **process** | the whole **organisation** |
+| Timing | **after** production — detect defects | **during** — prevent defects | continuous, company-wide |
+| Approach | **detection** | **prevention** | **culture** |
+
+**QC detects, QA prevents** — that is the one-line answer, and TQM extends prevention into a
+company-wide culture.
+
+**The seven QC tools** are a standard list: **check sheet, histogram, Pareto chart,
+cause-and-effect (Ishikawa/fishbone) diagram, scatter diagram, control chart and
+stratification/flow chart**. The **Pareto principle (80/20)** says roughly **80% of problems
+come from 20% of causes**, so fixing the vital few gives most of the benefit.
+
+**Six Sigma** aims at no more than **3.4 defects per million opportunities**, following the
+**DMAIC** cycle — Define, Measure, Analyze, Improve, Control. **ISO 9001** is the
+international standard for a **quality management system**, and the **5S** workplace method
+is **Sort, Set in order, Shine, Standardize, Sustain**.
 
 ### 2. Seven core principles of TQM (GfG)
 | Principle | Meaning |
@@ -1999,13 +2413,37 @@ flowchart TD
 ### 4. Tools and ideas of quality management (not from GfG unless marked)
 **PDCA / Deming cycle:** **Plan -> Do -> Check -> Act**, repeated for continuous improvement (Shewhart/Deming).
 
-```mermaid
-flowchart LR
-    A["Plan"] --> B["Do"]
-    B --> C["Check"]
-    C --> D["Act"]
-    D --> A
 ```
+            +-------> [ PLAN ] -------+
+            |      identify problem,  |
+            |      set the target     v
+       [ ACT ]                    [ DO ]
+   standardise it,            try it on a
+   or try again               small scale
+            ^                        |
+            |      [ CHECK ] <-------+
+            +----  measure the  -----+
+                   actual result
+```
+
+| Stage | What you do |
+|---|---|
+| **Plan** | identify the problem, analyse the cause, and **plan a change with a measurable target** |
+| **Do** | **implement it on a small scale** — a trial, not a full rollout |
+| **Check** | **measure the actual result** against the target — did it work? |
+| **Act** | if it worked, **standardise and roll it out**; if not, **go round again** with what you learned |
+
+**This is the PDCA cycle — also called the Deming cycle or the Shewhart cycle** — and it is
+the engine of **continuous improvement (Kaizen)** in TQM, ISO 9001 and lean manufacturing.
+
+**Why it is drawn as a circle, which is the point of the question:** improvement is **never
+finished**. Each completed turn raises the standard, and the next turn starts from that new
+level — so the cycle is often pictured as a wheel rolling **uphill**, with standardisation
+acting as the chock that stops it rolling back.
+
+**The two habits it is designed to prevent** are worth stating: acting without planning
+(changing things on a hunch), and **planning without checking** — rolling out a change
+company-wide without ever measuring whether it actually helped.
 
 **Seven basic QC tools:** check sheet, histogram, Pareto chart (80/20 rule: few causes give most defects), cause-and-effect (fishbone/Ishikawa) diagram, scatter diagram, control chart, flow chart.
 
@@ -2090,12 +2528,28 @@ No previous questions are listed yet; expect these patterns:
 | Ventilation | brings in fresh air, removes stale/contaminated air (fans, ducts, vents) |
 | Air Conditioning | cools and dehumidifies indoor air |
 
-```mermaid
-flowchart LR
-    A["HVAC System"] --> B["Heating"]
-    A --> C["Ventilation: fresh air exchange"]
-    A --> D["Air Conditioning: cooling + dehumidify"]
-```
+| Letter | Function | Purpose |
+|---|---|---|
+| **H — Heating** | raises air temperature | furnace, boiler, heat pump, radiator |
+| **V — Ventilation** | **exchanges stale indoor air for fresh outdoor air** | removes CO₂, odours, moisture and pollutants; supplies oxygen |
+| **AC — Air Conditioning** | **cools *and* dehumidifies**, and filters | comfort and equipment protection |
+
+**Air conditioning is not merely cooling** — that is the definition point. A proper system
+controls **four things at once: temperature, humidity, air purity (filtration) and air
+movement/distribution**. Removing moisture matters as much as removing heat, because comfort
+depends on humidity and because condensation damages equipment.
+
+**Why ventilation cannot be skipped:** a sealed, air-conditioned room recirculating the same
+air accumulates **CO₂ and volatile pollutants**, producing "**sick building syndrome**".
+Standards therefore specify a minimum fresh-air change rate per person.
+
+**Units and terms:** cooling capacity is measured in **tons of refrigeration (TR)**, where
+**1 TR = 3.517 kW = 12,000 BTU/hr** — originally the rate of cooling given by melting one
+ton of ice in 24 hours. Efficiency is quoted as **COP (Coefficient of Performance) =
+cooling effect ÷ work input**, or as **EER/SEER**; a COP **above 1 is normal and not a
+violation of energy conservation**, because the machine **moves** heat rather than creating
+it. A **psychrometric chart** relates dry-bulb temperature, wet-bulb temperature, humidity
+and dew point, and is the main design tool.
 
 GfG: air conditioning "creates survivable environments through monitoring temperature, humidity and quality of the air" and uses refrigeration principles to cool and dehumidify indoor spaces.
 
@@ -2118,13 +2572,43 @@ GfG: air conditioning "creates survivable environments through monitoring temper
 3. **Expansion** — pressure and temperature fall.
 4. **Evaporation** — low-pressure liquid absorbs heat, turns to gas.
 
-```mermaid
-flowchart LR
-    A["Compressor"] --> B["Condenser: heat rejected"]
-    B --> C["Expansion Valve"]
-    C --> D["Evaporator: heat absorbed"]
-    D --> A
 ```
+            HEAT OUT (to outside air)
+                   ^
+                   |
+          [ CONDENSER ]  high pressure, hot gas -> liquid
+            ^            |
+            |            v
+   [ COMPRESSOR ]   [ EXPANSION VALVE ]   pressure drops sharply
+    work IN  ^            |
+             |            v
+          [ EVAPORATOR ]  low pressure, cold liquid -> gas
+                   ^
+                   |
+            HEAT IN (from the room)   <-- this is the cooling effect
+```
+
+| Component | What happens to the refrigerant | Pressure | Heat |
+|---|---|---|---|
+| **Compressor** | low-pressure gas → **high-pressure, high-temperature gas** | **raised** | work **in** |
+| **Condenser** (outdoor coil) | hot gas **condenses to liquid** | high | **heat rejected outside** |
+| **Expansion valve / capillary** | liquid passes a restriction and **flashes cold** | **dropped sharply** | — |
+| **Evaporator** (indoor coil) | cold liquid **evaporates to gas** | low | **heat absorbed from the room** |
+
+**This is the vapour-compression refrigeration cycle, and the thing to understand is that a
+refrigerator does not create cold — it *moves* heat** from inside to outside, using the
+**latent heat of evaporation**. The refrigerant absorbs a large amount of heat in the
+evaporator simply by changing from liquid to gas at low temperature, and releases it again
+in the condenser by changing back.
+
+**Why the expansion valve is essential:** without that sudden pressure drop the refrigerant
+could not reach a temperature **below room temperature**, and no heat would flow into it.
+
+**Refrigerants:** **CFCs (R-12) are banned** for destroying the ozone layer, **HCFCs (R-22)**
+are being phased out, and **HFCs (R-134a, R-410a)** are ozone-safe but have **high global
+warming potential**, so natural refrigerants (R-290, CO₂, ammonia) are replacing them.
+The agreements to name are the **Montreal Protocol** (ozone) and the **Kigali Amendment**
+(HFC phase-down).
 
 **Coefficient of Performance (not from GfG)**
 - **COP (refrigerator) = Q_L / W** = heat removed from the cold space / work input.
