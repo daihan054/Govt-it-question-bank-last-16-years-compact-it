@@ -351,14 +351,42 @@ Tree:            [Home]
 - With only HTML + CSS you can build **static** sites: portfolios, brochure sites, landing pages, documentation.
 - **Limitations:** no database, no login, no server-side processing, no real interactivity (calculations, validation need JavaScript), content must be edited by hand, cannot handle forms by itself.
 
-```mermaid
-flowchart TD
-    H["html - root"] --> He["head - metadata"]
-    H --> B["body - visible content"]
-    B --> S1["header, nav"]
-    B --> S2["article, section"]
-    B --> S3["footer"]
+```html
+<!DOCTYPE html>              <!-- HTML5 declaration, must be first -->
+<html>                       <!-- ROOT element -->
+  <head>                     <!-- METADATA - not shown on the page -->
+    <title>...</title>       <!-- shown on the browser TAB -->
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>                     <!-- everything VISIBLE -->
+    <header> ... </header>   <!-- semantic structure tags (HTML5) -->
+    <nav>    ... </nav>
+    <section><article> ... </article></section>
+    <footer> ... </footer>
+  </body>
+</html>
 ```
+
+| Part | Holds |
+|---|---|
+| **`<!DOCTYPE html>`** | tells the browser this is **HTML5** — omit it and the browser falls into **quirks mode** |
+| **`<html>`** | the **root** element; everything lives inside it |
+| **`<head>`** | **metadata**: title, charset, CSS links, scripts, viewport — **none of it is displayed** |
+| **`<body>`** | all **visible** content |
+
+**The semantic tags introduced in HTML5** — `<header>`, `<nav>`, `<section>`, `<article>`,
+`<aside>`, `<footer>` — are the examinable addition. They replace a page built entirely from
+`<div>`s, and the reason matters: a `<div>` tells the browser **nothing**, while a `<nav>`
+tells **search engines and screen readers** what the block *is*. That is better for **SEO and
+accessibility** at no cost.
+
+**Tags that get asked:** `<p>` paragraph, `<h1>`-`<h6>` headings (**only one `<h1>` per
+page**), `<a href>` link, `<img src alt>` image (**`alt` is required for accessibility**),
+`<ul>/<ol>/<li>` lists, `<table>/<tr>/<td>` tables, `<form>/<input>` forms.
+**Empty (void) tags** have no closing tag: `<br>`, `<hr>`, `<img>`, `<input>`, `<meta>`.
+And keep the three languages apart: **HTML is structure, CSS is presentation, JavaScript is
+behaviour.**
 Semantic HTML5 tags let the page's own markup describe its structure, instead of relying entirely on generic, meaningless `<div>` boxes.
 
 ### Common exam traps & quick MCQ facts
@@ -629,14 +657,43 @@ Lets a page fetch new data from the server **in the background**, without reload
 4. The **server processes** it and sends back a response (text, HTML, XML or JSON).
 5. JavaScript **reads the response** and **updates part of the page** — no full reload.
 
-```mermaid
-flowchart LR
-    U["User event"] --> X["Create XMLHttpRequest"]
-    X --> R["Send request to server"]
-    R --> S["Server processes, sends response"]
-    S --> J["JS reads response"]
-    J --> D["Update part of page via DOM"]
 ```
+   WITHOUT AJAX                          WITH AJAX
+
+   user clicks                           user clicks
+        |                                     |
+        v                                     v
+   WHOLE PAGE request              JS sends a background request
+        |                                     |
+        v                                     v
+   server returns a FULL page       server returns only DATA (JSON)
+        |                                     |
+        v                                     v
+   BROWSER RELOADS - screen         JS updates ONE PART of the DOM
+   flashes, scroll position lost         - no reload, nothing lost
+```
+
+| Step | What happens |
+|---|---|
+| 1 | a **user event** fires — a click, a keystroke, a form submit |
+| 2 | JavaScript creates an **`XMLHttpRequest`** (or calls the modern **`fetch()`**) |
+| 3 | the request goes to the server **in the background** — the page stays live and usable |
+| 4 | the server processes it and returns **data only**, usually **JSON** |
+| 5 | the callback reads the response and **updates part of the page through the DOM** |
+
+**AJAX = Asynchronous JavaScript And XML**, though in practice the payload is almost always
+**JSON**, not XML. **The whole point is in the last row: only the part that changed is
+redrawn, and the page never reloads** — which is what makes live search suggestions,
+infinite scroll, chat and form validation possible.
+
+**"Asynchronous" is the key word:** the browser does **not freeze** waiting for the reply; it
+carries on, and the **callback** runs whenever the response arrives. That is why AJAX code is
+written with callbacks, Promises or `async/await`.
+
+The jQuery shorthand is `$.ajax()`, `$.get()` and `$.post()`; plain modern JavaScript uses
+**`fetch()`**, which returns a Promise. The usual limitation to mention is the
+**same-origin policy**: an AJAX call to another domain is blocked unless that server sends
+**CORS** headers.
 
 ```javascript
 var req = new XMLHttpRequest();
@@ -748,13 +805,37 @@ function add() {
 ```
 - `Number()` converts text to a number; without it `"2" + "3"` gives "23".
 
-```mermaid
-flowchart LR
-    E["User event - click, submit"] --> J["JavaScript / jQuery handler"]
-    J --> D["Modify the DOM (update page)"]
-    J -->|"AJAX"| S["Server - fetch new data"]
-    S --> D
-```
+| Stage | What happens | Code |
+|---|---|---|
+| **Event** | the user clicks, types or submits | `addEventListener('click', fn)` · jQuery `$('#id').click(fn)` |
+| **Handler** | a JavaScript function runs | the **callback** |
+| **DOM update** | the page changes **without reloading** | `getElementById`, `innerHTML`, `classList` · jQuery `$('#id').html(...)` |
+| **AJAX (optional)** | fresh data is fetched from the server first | `fetch()` · `$.get()` |
+
+**The DOM — Document Object Model — is the tree of objects the browser builds from your
+HTML**, and it is what JavaScript actually manipulates. Changing the DOM changes the page
+immediately; the HTML file on disk is never touched.
+
+| Selector | Returns |
+|---|---|
+| `getElementById('x')` | **one** element |
+| `getElementsByClassName` / `getElementsByTagName` | a **live HTMLCollection** |
+| `querySelector('.c')` | the **first** match, using CSS syntax |
+| `querySelectorAll('.c')` | **all** matches, as a static NodeList |
+
+**Event bubbling** is the behaviour to know: an event fires on the target element and then
+**propagates upward** through its ancestors — which is what allows **event delegation**, a
+single handler on a parent serving many children, including ones added later.
+`event.stopPropagation()` halts it, and `event.preventDefault()` cancels the default action
+(such as a form actually submitting).
+
+**jQuery vs plain JavaScript:** jQuery (`$`) existed to paper over **browser
+incompatibilities** and to shorten DOM code. Modern browsers are consistent and
+`querySelector`/`fetch` are built in, so **jQuery is largely obsolete in new projects** — but
+it still appears in exams and in a great deal of existing code.
+
+**Client-side validation improves user experience but is never security** — anyone can
+disable JavaScript, so **the server must validate everything again**.
 The DOM is the shared target both plain JavaScript and jQuery ultimately update — jQuery just gives a shorter syntax for doing the same underlying job.
 
 ### Client-side vs server-side scripting
@@ -1006,13 +1087,36 @@ Uses standard HTTP  : any HTTP client (a browser, curl, any language's
               library) can call a REST API with no special tooling
 ```
 
-```mermaid
-flowchart LR
-    C["Client"] -->|"GET /users/42"| R["REST API"]
-    R -->|"JSON response"| C
-    C2["Client"] -->|"XML SOAP envelope"| S["SOAP Service"]
-    S -->|"XML SOAP envelope"| C2
-```
+| | **REST** | **SOAP** |
+|---|---|---|
+| What it is | an **architectural style** | a **strict protocol** |
+| Data format | **JSON** (also XML, text, anything) | **XML only**, wrapped in an envelope |
+| Transport | **HTTP/HTTPS only** | HTTP, **SMTP, TCP** and others |
+| Message size | **light** | **heavy** — lots of XML overhead |
+| Contract | informal (OpenAPI/Swagger) | **formal — WSDL** |
+| Built-in security | relies on HTTPS, OAuth, JWT | **WS-Security**, built into the standard |
+| State | **stateless** by design | can be stateful |
+| Speed / caching | **faster, cacheable** | slower, not cacheable |
+| Used for | **public web and mobile APIs** | **enterprise, banking, telecom** — where formal contracts and transactions matter |
+
+**REST's six constraints** — the examinable list: **client-server**, **stateless**,
+**cacheable**, **uniform interface**, **layered system** and **code on demand** (optional).
+
+**Statelessness is the one that gets asked:** **every request must carry everything the
+server needs**, because the server keeps no memory of previous requests. That is what lets
+any server in a cluster answer any request, which is why REST scales so well.
+
+| HTTP method | Does | Idempotent? | Safe? |
+|---|---|---|---|
+| **GET** | read | **yes** | **yes** — changes nothing |
+| **POST** | create | **no** — twice makes two records | no |
+| **PUT** | replace/update | **yes** — same result however many times | no |
+| **PATCH** | partial update | usually not | no |
+| **DELETE** | remove | **yes** | no |
+
+**Status codes:** **2xx** success (200 OK, 201 Created), **3xx** redirect (301, 304 Not
+Modified), **4xx** client error (**400** bad request, **401** unauthenticated, **403**
+forbidden, **404** not found), **5xx** server error (**500**, 503).
 REST speaks the web's own native language (plain HTTP + JSON); SOAP wraps everything in a formal XML envelope, trading simplicity for stricter, more formal guarantees.
 
 ### Web Application Firewall (WAF) - the first MCQ
@@ -1238,23 +1342,71 @@ Session    : data stored on the SERVER, linked to the client only by a
 
 **Cookie security flags:** `HttpOnly` (JavaScript cannot read it, stops XSS theft), `Secure` (sent only over HTTPS), `SameSite` (limits cross-site sending, helps against CSRF), `Expires/Max-Age` (when it dies).
 
-```mermaid
-flowchart LR
-    B["Browser"] -->|"1 DNS lookup"| D["DNS Server"]
-    B -->|"2 TCP connect + 3 HTTP GET"| S["Web Server"]
-    S -->|"4 HTTP response"| B
-```
+| Step | What happens | Protocol / port |
+|---|---|---|
+| **1. DNS lookup** | the **domain name is resolved to an IP address** | DNS, **UDP/TCP 53** |
+| **2. TCP connection** | **three-way handshake** — SYN, SYN-ACK, ACK | TCP, **port 80** (HTTP) or **443** (HTTPS) |
+| **2b. TLS handshake** | for HTTPS only — certificate check, session keys agreed | TLS |
+| **3. HTTP request** | `GET /page HTTP/1.1` plus headers | HTTP |
+| **4. HTTP response** | status line, headers, then the HTML body | HTTP |
+| **5. Render** | the browser parses the HTML and **fetches CSS, JS and images** — each a further request | |
+
+**HTTP is stateless** — the single most important property, and the reason cookies exist.
+Each request is independent and the server remembers **nothing** about the last one.
+
+**An HTTP message has four parts:** a **start line** (method + path + version, or status
+code), **headers** (`Host`, `User-Agent`, `Content-Type`, `Cookie`, `Authorization`), a
+**blank line**, and an optional **body**.
+
+| | **HTTP** | **HTTPS** |
+|---|---|---|
+| Port | **80** | **443** |
+| Encryption | **none** — plain text, readable by anyone on the path | **TLS encrypted** |
+| Certificate | not needed | **required**, from a CA |
+| Protects against | nothing | eavesdropping, tampering, **man-in-the-middle** |
+
+**Versions:** **HTTP/1.1** opens persistent connections but suffers **head-of-line
+blocking**; **HTTP/2** adds **multiplexing** over one connection plus header compression;
+**HTTP/3** runs over **QUIC (UDP)** to remove the blocking entirely.
 Every single page load repeats this same four-step dance — DNS, connect, request, response — even though the browser hides all of it behind one address bar.
 
-```mermaid
-sequenceDiagram
-    participant B as "Browser"
-    participant S as "Server"
-    B->>S: "Login (username + password)"
-    S-->>B: "Set-Cookie: sessionid=abc123"
-    B->>S: "Next request + Cookie: sessionid=abc123"
-    S-->>B: "Page for the logged-in user"
 ```
+   BROWSER                                              SERVER
+      |                                                    |
+      |  1. POST /login   username + password              |
+      | -------------------------------------------------> |  checks credentials,
+      |                                                    |  creates a SESSION
+      |  2. Set-Cookie: sessionid=abc123                   |  and stores its data
+      | <------------------------------------------------- |
+      |     (browser stores the cookie)                    |
+      |                                                    |
+      |  3. GET /dashboard   Cookie: sessionid=abc123      |
+      | -------------------------------------------------> |  looks up abc123,
+      |                                                    |  recognises the user
+      |  4. the logged-in user's page                      |
+      | <------------------------------------------------- |
+```
+
+**This exchange exists because HTTP is stateless.** Without it, step 3 would arrive as a
+complete stranger and the user would have to log in again on **every single click**. The
+cookie is the thread that ties the requests together.
+
+| | **Cookie** | **Session** |
+|---|---|---|
+| Stored on | the **client (browser)** | the **server** |
+| Holds | a small amount of data, **≤ 4 KB** | as much as you like |
+| Lifetime | until its **expiry date**; a **session cookie** dies when the browser closes | until timeout or logout |
+| Security | **visible and editable by the user** — never trust it | **safer** — the browser only ever holds the ID |
+
+**So the session ID is kept in a cookie, but the actual data stays on the server** — that
+split is the exam answer.
+
+**Cookie security flags**, each defeating one attack: **`HttpOnly`** blocks JavaScript from
+reading the cookie, so **XSS cannot steal the session**; **`Secure`** sends it only over
+HTTPS; **`SameSite`** stops it being attached to cross-site requests, which defeats
+**CSRF**. The attack to name is **session hijacking** — stealing the ID and impersonating
+the user — countered by HTTPS, HttpOnly, short timeouts and **regenerating the session ID**
+on login.
 The server keeps the real data (session); the browser only keeps the small ID (cookie).
 
 ### Related client-side storage
@@ -1523,12 +1675,42 @@ Laravel  : the most popular modern PHP MVC framework — routing, an ORM
 - Reduces server load and works with HTML (structure) and CSS (style). PHP cannot do these browser-side jobs.
 - Also used on the server (Node.js) and in frameworks (React, Angular, Vue).
 
-```mermaid
-flowchart LR
-    B["Browser sends request"] --> S["Server runs PHP"]
-    S --> D[("Database")]
-    S -->|"generated HTML only"| B
 ```
+   BROWSER                SERVER                        DATABASE
+      |                      |                              |
+      |  request .php        |                              |
+      | -------------------> | PHP engine RUNS the script   |
+      |                      | ---------------------------> | SQL query
+      |                      | <--------------------------- | rows
+      |                      | builds HTML from the data    |
+      |  plain HTML only     |                              |
+      | <------------------- |                              |
+      |                      |                              |
+   the browser NEVER sees the PHP source or the SQL - only the finished HTML
+```
+
+**That last line is the whole point of server-side scripting**, and it is why database
+credentials can safely live in a PHP file but never in JavaScript.
+
+| | **Client-side** (JavaScript) | **Server-side** (PHP, Node, Python) |
+|---|---|---|
+| Runs on | the **user's browser** | the **web server** |
+| Source code | **visible** — anyone can View Source | **never sent to the browser** |
+| Can reach the database? | **no** | **yes** |
+| Good for | instant interactivity, validation, animation | authentication, business logic, data |
+| Security | **never trust it** — it can be disabled or edited | the real security boundary |
+
+**PHP essentials:** code sits between **`<?php ... ?>`**; variables start with **`$`** and
+need no type declaration; **`echo`** outputs; strings join with **`.`** (not `+`).
+**`$_GET`** reads query-string data (**visible in the URL, limited length, bookmarkable**
+— for searches), **`$_POST`** reads form-body data (**not in the URL, no size limit** — for
+logins and uploads), **`$_SESSION`** holds per-user server data after `session_start()`,
+and **`$_COOKIE`** reads cookies.
+
+**The security rule that is always examined: never put user input straight into an SQL
+query.** Use **prepared statements** with **PDO** or **MySQLi**, or the site is open to
+**SQL injection**. Equally, escape anything you echo back to the page (`htmlspecialchars`)
+or it becomes **XSS**.
 The browser never sees the PHP code itself — only the finished HTML that PHP generated, which is exactly why server-side logic stays hidden from the end user.
 
 ### Common exam traps & quick MCQ facts
@@ -1927,12 +2109,30 @@ Bulma            : a modern, Flexbox-based framework
 ```
 Other names: Foundation, Materialize, Semantic UI. Advantages: fast development, responsive grid, consistent look, cross-browser. Disadvantages: larger file size, sites look alike, learning each framework's classes.
 
-```mermaid
-flowchart LR
-    I["Inline - one element"] --> Sc1["Narrowest scope"]
-    In["Internal - one page"] --> Sc2["Medium scope"]
-    E["External - all linked pages"] --> Sc3["Widest scope, best maintainability"]
-```
+| Type | Written | Scope | Priority | Use it when |
+|---|---|---|---|---|
+| **Inline** | `style="..."` **on the element** | that **one element** | **highest** | a one-off override; **avoid in general** |
+| **Internal** | `<style>` in the **`<head>`** | **that one page** | middle | a single page with unique styling |
+| **External** | a separate **`.css`** file linked with `<link>` | **every page that links it** | lowest | **almost always — the professional choice** |
+
+**Why external wins:** one file styles the whole site, so a change is made **once**; and the
+browser **caches it**, so it is downloaded once rather than with every page. That is better
+for both maintenance and speed.
+
+**The cascade** decides who wins when rules conflict, in this order:
+**`!important` → inline style → ID (`#id`) → class/attribute/pseudo-class (`.class`) →
+element (`p`) → browser default**; and when two rules have **equal specificity, the one
+written later wins**.
+
+**Specificity is scored** as (inline, id, class, element): `#nav .item a` scores 0-1-1-1 and
+beats `.item a` at 0-0-1-1 regardless of order.
+
+**The box model**, the other certainty: every element is **content → padding → border →
+margin**, from inside out. By default **width applies to the content only**, so padding and
+border are *added* to it — which is why **`box-sizing: border-box`** is set in almost every
+modern stylesheet, making width include padding and border. **Padding is inside the border,
+margin is outside it** is the standard one-line distinction. For layout, **Flexbox** handles
+one dimension (a row or a column) and **Grid** handles two at once.
 As the scope widens from inline to external, maintainability improves — changing one external stylesheet updates every page that links to it, instead of hunting through inline styles scattered across the whole site.
 
 ### Common exam traps & quick MCQ facts
@@ -2099,11 +2299,35 @@ postMessage(), a safe cross-origin messaging API)
 | Purpose | Protect user data by default | Allow SPECIFIC, trusted cross-origin sharing |
 | Controlled by | The browser (always enforced) | The SERVER (opts in via headers) |
 
-```mermaid
-flowchart LR
-    A[Page from origin A] -->|blocked by default| B[Resource on origin B]
-    A -->|allowed, if B sends CORS header| B
-```
+**An "origin" is the triple scheme + host + port.** All three must match, or it is a
+different origin:
+
+| Compared with `https://site.com/a` | Same origin? | Why |
+|---|---|---|
+| `https://site.com/b/c` | **yes** | only the path differs, and the path is not part of the origin |
+| `http://site.com/a` | **no** | different **scheme** |
+| `https://api.site.com/a` | **no** | different **host** — a subdomain counts as different |
+| `https://site.com:8080/a` | **no** | different **port** |
+
+**The Same-Origin Policy** stops a script on one origin from **reading** data from another.
+Without it, a malicious page you visited could quietly issue requests to your bank in
+another tab **with your cookies attached** and read the replies — so the policy is the
+foundation of browser security.
+
+**CORS (Cross-Origin Resource Sharing) is the controlled exception.** The **server being
+called** decides, by sending **`Access-Control-Allow-Origin`**. For anything beyond a
+simple GET or POST, the browser first sends a **preflight `OPTIONS` request** asking whether
+the real request is permitted.
+
+**The point students most often get backwards: CORS is a relaxation of security, not a
+security feature, and it is enforced by the *browser*, granted by the *server*.** A CORS
+error is the browser refusing to hand the response to your JavaScript — the request may
+well have reached the server and been processed. And because it is browser-enforced, CORS
+offers **no protection against curl, Postman or a server-to-server call**.
+
+Note too that the policy blocks **reading**, not **loading**: `<img>`, `<script>`, `<link>`
+and `<iframe>` may freely load cross-origin resources — which is exactly why **CSRF** is
+still possible and needs its own defence (**SameSite cookies** and **anti-CSRF tokens**).
 The Same-Origin Policy's default is always "no" — CORS is simply the server's way of explicitly saying "yes, but only for these specific trusted origins."
 
 ### Clickjacking and frame-navigation policy
@@ -2135,12 +2359,29 @@ Defences (GfG):
 - **Why this specific rule is safe:** frame A already fully controls every pixel inside the on-screen area it owns. So if frame B is drawn *inside* the region that A owns on the page, A could already remove B entirely and draw its own replacement content in that exact same space — the user would see no difference either way. Letting A also navigate B (instead of replacing it) therefore grants A no *new* power it didn't already have — this is sometimes called **"pixel delegation."**
 - **Why it must be restricted to descendants:** if B sits **outside** the area A visually owns, A has no legitimate claim over those pixels — letting A navigate a same-page sibling or an unrelated top-level frame would let a malicious page silently replace another, unrelated site's content the user is looking at, which is exactly the **frame-navigation / clickjacking-style phishing attack** this policy exists to prevent.
 
-```mermaid
-flowchart TD
-    A["Frame A"] -->|"owns this screen area"| B["Frame B, nested inside A"]
-    A -->|"allowed to navigate B (descendant)"| B
-    A -.->|"NOT allowed to navigate an unrelated frame C"| C["Frame C, outside A's area"]
-```
+| Relationship | May frame A navigate it? | Why |
+|---|---|---|
+| **A → its own descendant frame B** | **yes** | A owns that region of the screen, so it may decide what appears there |
+| **A → an unrelated frame C** | **no** | C belongs to another part of the page; letting A redirect it would allow one site to silently swap another site's content |
+| **A → read B's content (different origin)** | **no** | the **Same-Origin Policy** still applies — navigating is not reading |
+
+**The distinction is between *navigating* a frame and *reading* it.** A parent may point a
+child frame at a new URL, but it still **cannot see inside** that frame if the origin
+differs. That is what makes embedded payment forms and OAuth popups workable **and** safe.
+
+**Clickjacking** is the attack this area is really about: an attacker loads **your** site in
+a **transparent iframe** over their own page, so the victim thinks they are clicking the
+attacker's harmless button while actually clicking **"Transfer money" or "Delete account"**
+on yours.
+
+**The defences**, which are the examinable answer:
+
+| Header / attribute | Effect |
+|---|---|
+| **`X-Frame-Options: DENY`** or **`SAMEORIGIN`** | the browser **refuses to render your page in a frame** at all, or only on your own site |
+| **CSP `frame-ancestors 'self'`** | the modern replacement, with finer control |
+| **`sandbox`** on an iframe | strips scripts, forms and navigation from embedded content unless explicitly re-allowed |
+| **Frame-busting JavaScript** | the old method — **unreliable**, and bypassable |
 A frame may only navigate frames it visually contains — never a sibling or unrelated frame elsewhere on the page.
 
 ### Other web security basics (short)
@@ -2258,11 +2499,43 @@ Note: version numbers and sizes in GfG are dated; treat them as "as of the artic
 4. Only the **changed** parts are written to the real DOM.
 - Real DOM updates are slow; the Virtual DOM cuts them to the minimum.
 
-```mermaid
-flowchart LR
-    S[App State changes] --> V["Virtual DOM diff (React)"]
-    V --> U[Only the CHANGED parts of the real DOM update]
 ```
+   state changes
+        |
+        v
+   build a NEW virtual DOM (a lightweight JS copy of the tree)
+        |
+        v
+   DIFF it against the previous virtual DOM      <-- "reconciliation"
+        |
+        v
+   patch ONLY the changed nodes into the REAL DOM
+```
+
+**Why this is faster, which is the question:** touching the **real DOM is expensive** — each
+change can force the browser to recalculate layout and repaint. The **virtual DOM is just a
+JavaScript object**, so building and comparing it is cheap. React therefore does the
+expensive work **once, in batch, on the few nodes that actually changed**, instead of many
+times on the whole tree.
+
+| | **React** | **Angular** | **Vue** |
+|---|---|---|---|
+| It is a | **library** (UI only) | **full framework** | progressive framework |
+| By | **Meta** | **Google** | Evan You |
+| Language | JavaScript + **JSX** | **TypeScript** | JavaScript |
+| Data binding | **one-way** | **two-way** | **two-way** |
+| DOM | **virtual DOM** | real DOM + change detection | virtual DOM |
+| Learning curve | moderate | **steep** | **easiest** |
+
+**One-way vs two-way binding** is the other standard comparison: React's **one-way** flow
+means data moves **parent → child** only, and a child changes things by calling a callback —
+more code, but the data flow stays **predictable and debuggable**. Angular and Vue's
+**two-way** binding keeps the model and view in sync automatically — less code, but harder
+to trace when something changes unexpectedly.
+
+Other React vocabulary: **components** (reusable pieces of UI), **props** (data passed
+**in**, read-only), **state** (data owned and changed by the component), and **hooks**
+(`useState`, `useEffect`) for state and lifecycle in function components.
 React's Virtual DOM is exactly why frameworks outperform naive manual DOM updates at scale — it calculates the smallest possible real-DOM change needed, instead of re-rendering everything.
 
 ### One-way vs two-way data binding
@@ -2550,12 +2823,39 @@ Typical breakpoints (GfG):
 | Query type | Usually `max-width` | Usually `min-width` |
 | Generally recommended? | Older approach | Yes — matches how most users browse today |
 
-```mermaid
-flowchart LR
-    S["Same HTML/CSS"] --> D["Desktop - full layout"]
-    S --> T["Tablet - adjusted layout"]
-    S --> M["Mobile - stacked, simplified layout"]
+```css
+/* mobile first: write the base styles for the SMALLEST screen ... */
+.container { display: block; }
+
+/* ... then ADD complexity as the screen grows */
+@media (min-width: 768px)  { .container { display: flex; } }      /* tablet  */
+@media (min-width: 1024px) { .container { max-width: 1200px; } }  /* desktop */
 ```
+
+| Device | Typical breakpoint | Layout |
+|---|---|---|
+| **Mobile** | **< 768px** | single column, **stacked**, hamburger menu |
+| **Tablet** | **768-1024px** | two columns, adjusted spacing |
+| **Desktop** | **> 1024px** | full multi-column layout |
+
+**One HTML document and one stylesheet serve every device** — that is what makes it
+*responsive*, as opposed to maintaining a separate `m.site.com`.
+
+**The three ingredients of responsive design:**
+**1. Fluid grids** — widths in **% , `rem`, `vw`, `fr`** rather than fixed pixels.
+**2. Flexible images** — `max-width: 100%` so an image never overflows its container.
+**3. Media queries** — different CSS at different widths.
+
+**The viewport meta tag is mandatory and is the most common omission:**
+`<meta name="viewport" content="width=device-width, initial-scale=1">` — without it a phone
+pretends to be about 980px wide and renders a shrunken desktop page, and **the media queries
+never fire**.
+
+**Mobile-first** means writing the base CSS for the smallest screen and using **`min-width`**
+queries to add complexity upward. It is preferred because it forces you to decide what
+genuinely matters, and it keeps phones — the majority of traffic — from downloading and
+overriding desktop styles. **Responsive vs adaptive:** responsive **flows continuously** at
+any width; adaptive snaps between a few **fixed layouts**.
 Responsive design's whole point is that this is the *same* underlying page — media queries are just CSS rules deciding which styles apply at which screen width.
 
 ### Responsive vs adaptive vs separate mobile site
@@ -2679,13 +2979,31 @@ Code examples:
 | AA | Wider coverage | Most organisations' actual target |
 | AAA | Strictest | Specialised, high-accessibility-need content |
 
-```mermaid
-flowchart TD
-    W[WCAG] --> P[Perceivable]
-    W --> O[Operable]
-    W --> U[Understandable]
-    W --> R[Robust]
-```
+| Principle (**POUR**) | Means | In practice |
+|---|---|---|
+| **Perceivable** | users must be able to **sense** the content | **`alt` text** on images, captions on video, **sufficient colour contrast**, never convey meaning by **colour alone** |
+| **Operable** | the interface must be **usable** | **full keyboard access**, no keyboard traps, visible focus, enough time, no flashing that could trigger seizures |
+| **Understandable** | content and behaviour must be **predictable** | plain language, declare the page `lang`, consistent navigation, **clear error messages** |
+| **Robust** | it must work with **assistive technology** | **valid semantic HTML**, correct **ARIA** roles, works across browsers and screen readers |
+
+**WCAG = Web Content Accessibility Guidelines**, from the **W3C**, with three conformance
+levels: **A** (minimum), **AA** (the usual legal and practical target) and **AAA**
+(strictest). The **AA contrast requirement is 4.5:1** for normal text.
+
+**The most examinable single practice is `alt` text:** a screen reader announces it in place
+of the image, so it must **describe the image's purpose**. A **decorative** image should have
+an **empty `alt=""`**, which tells the reader to skip it — and that is **not** the same as
+omitting the attribute, which makes the reader fall back to reading out the file name.
+
+**Why semantic HTML matters here** ties back to the earlier section: `<nav>`, `<button>` and
+`<h1>` tell assistive technology what a thing **is**, while a `<div>` dressed up with CSS
+tells it nothing — a `<div onclick>` cannot be reached by keyboard, where a real `<button>`
+can.
+
+**Who it helps:** permanent disabilities (blindness, deafness, motor and cognitive
+impairment), but also **temporary** ones (a broken arm) and **situational** ones (bright
+sunlight, a noisy room) — plus it improves **SEO**, since search engines parse pages much
+the way a screen reader does.
 These four principles (POUR) cover every angle of accessibility — whether the *content* can be perceived, whether the *interface* can be operated, whether it can be *understood*, and whether it stays *robust* as technology changes.
 
 ### Common exam traps & quick MCQ facts
@@ -2812,13 +3130,44 @@ More comparison (regular website vs PWA):
 | Push notifications | Limited | Yes |
 | Needs HTTPS | Not required | Required for service workers |
 
-```mermaid
-flowchart LR
-    B["Browser"] --> SW["Service Worker"]
-    SW -->|caches| C[("Cached resources")]
-    SW -->|online| N["Network"]
-    SW -->|offline| C
 ```
+                     +-----------------+
+   BROWSER  ------>  | SERVICE WORKER  |  a script that sits BETWEEN the page
+   fetch()           +--------+--------+  and the network, intercepting requests
+                              |
+                 online?  ----+----  offline?
+                    |                   |
+                    v                   v
+              [ NETWORK ]         [ CACHE ]  --> page still works
+                    |
+                    +--> response also stored in the CACHE for next time
+```
+
+**A service worker is a background script that acts as a programmable network proxy for your
+site.** Because it intercepts every `fetch`, it can answer from the cache when the network
+is unavailable — which is what makes a **PWA work offline**.
+
+| Requirement | Why |
+|---|---|
+| **HTTPS only** | a script that can rewrite every response would be devastating if injected over plain HTTP |
+| **Web App Manifest** | a JSON file giving the name, icons, theme colour and `display: standalone` — what lets it be **installed to the home screen** |
+| **Service worker** | offline caching, background sync, **push notifications** |
+
+**A PWA is a website that behaves like an installed app:** it has an icon, launches
+full-screen without browser chrome, works offline and can send push notifications — while
+still being **a URL that needs no app store**.
+
+| | **PWA** | **Native app** |
+|---|---|---|
+| Install | **from the browser**, no store | app store, approval process |
+| Codebase | **one, for every platform** | one per platform |
+| Updates | **instant** — just deploy | user must update |
+| Device access | limited (improving) | **full** — Bluetooth, sensors, background work |
+| Performance | good | **best** |
+
+**Caching strategies** worth naming: **cache-first** (fast, for static assets),
+**network-first** (fresh, for API data), and **stale-while-revalidate** (serve the cache
+immediately, update it in the background).
 The Service Worker is what makes offline use possible at all — it intercepts every network request and decides whether to serve a cached copy or actually go fetch fresh data.
 
 ### Advantages and disadvantages
@@ -2939,10 +3288,41 @@ Also: video conferencing (Zoom, Teams), ride tracking (Uber), TradingView-style 
 - **Server-Sent Events (SSE):** server pushes one-way to the browser over HTTP.
 - WebSocket is the only one that is truly **two-way** and persistent.
 
-```mermaid
-flowchart LR
-    C[Client] <-->|single persistent connection| S[Server]
 ```
+   HTTP POLLING                           WEBSOCKET
+
+   client: any news? --> server           client: ---- handshake ----> server
+   client: any news? --> server                   (HTTP Upgrade, 101)
+   client: any news? --> server
+   client: any news? --> server           then ONE connection stays OPEN:
+        ...every few seconds,                server ---> client   (any time)
+        mostly for nothing                   client ---> server   (any time)
+
+   wasteful, high latency                 instant, full-duplex, low overhead
+```
+
+| | **HTTP** | **WebSocket** |
+|---|---|---|
+| Connection | **new request each time**, then closed | **one persistent** connection |
+| Direction | **client must ask first** (half-duplex) | **full-duplex** — either side may send at any moment |
+| Server push | **impossible** without polling | **native** |
+| Overhead | full headers on every request | headers **once**, then ~2-byte frames |
+| URL scheme | `http://` / `https://` | **`ws://` / `wss://`** |
+
+**The problem WebSockets solve:** plain HTTP has no way for a server to **start** a
+conversation. Before WebSockets, "real time" meant **polling** (ask repeatedly — wasteful
+and still laggy) or **long polling** (hold the request open until there is news — better,
+but still one request per message).
+
+**How the connection starts** is the detail that gets asked: it **begins as an ordinary HTTP
+request carrying `Upgrade: websocket`**, the server replies **`101 Switching Protocols`**,
+and from that point the same TCP connection carries WebSocket frames instead of HTTP. That
+is why it works through most firewalls and proxies on ports 80/443.
+
+**Used for:** chat, multiplayer games, live sports and share prices, collaborative editing,
+live dashboards and notifications. **Socket.IO** is the common library, adding automatic
+reconnection and fallbacks. The alternative worth contrasting is **SSE (Server-Sent
+Events)**, which is **one-way, server → client only**, but simpler and auto-reconnecting.
 Once the WebSocket handshake finishes, this single connection stays open for as long as needed — a fundamentally different shape from HTTP's "ask, then wait for one answer" pattern.
 
 ### When to use which
@@ -3081,11 +3461,41 @@ Flexible querying, strongly typed schema, real-time updates (subscriptions), sin
 | Schema | Not strictly enforced | Strongly typed |
 | Maturity | Large, mature ecosystem | Newer, growing |
 
-```mermaid
-flowchart LR
-    C[Client - specifies exact fields needed] --> G[GraphQL Server]
-    G --> R["Response - exactly those fields, nothing more"]
+```graphql
+# the client asks for EXACTLY what it needs ...
+query {
+  user(id: 42) {
+    name
+    posts { title }
+  }
+}
+
+# ... and gets exactly that, in the same shape, in ONE request
+{ "user": { "name": "Rahim", "posts": [ { "title": "Hello" } ] } }
 ```
+
+| | **REST** | **GraphQL** |
+|---|---|---|
+| Endpoints | **many** — `/users`, `/users/42/posts` | **one**, usually `/graphql` |
+| What you get back | whatever the endpoint returns | **exactly the fields you asked for** |
+| Over-fetching | common — the endpoint sends fields you ignore | **eliminated** |
+| Under-fetching | common — **several round trips** to assemble one screen | **one request** gets it all |
+| HTTP method | GET, POST, PUT, DELETE | usually **POST** for everything |
+| Caching | **easy** — standard HTTP caching by URL | **harder** — one URL for every query |
+| Versioning | `/v1/`, `/v2/` | **not needed** — add fields, deprecate old ones |
+
+**Over-fetching and under-fetching are the two problems GraphQL was built to solve**, and
+they are what the question is really about. **Over-fetching:** `/users/42` returns thirty
+fields when the screen needs two — wasted bandwidth, which matters on mobile.
+**Under-fetching:** the screen needs the user *and* their posts *and* each post's comments,
+so REST needs three or more round trips, each costing latency.
+
+**The cost side**, which a good answer mentions: **HTTP caching is much harder** because
+every query hits the same URL by POST; a careless client can issue a **hugely expensive
+deeply nested query**, so servers need depth and complexity limits; and the server is more
+complex to build. GraphQL came from **Facebook (2015)**. Its three operation types are
+**query** (read), **mutation** (write) and **subscription** (real-time updates, over
+WebSockets), and everything is defined by a strongly typed **schema**.
 GraphQL flips REST's model: instead of the server deciding what shape each endpoint returns, the client describes the exact shape it wants, every time.
 
 ### Advantages and disadvantages
@@ -3191,14 +3601,42 @@ Also (GfG): **reduced costs** - caching cuts bandwidth and data-transfer use.
 - **Static content** (images, CSS, JS): ideal for caching.
 - **Dynamic content** (personalised pages): harder to cache; some CDNs accelerate it with optimised routes.
 
-```mermaid
-flowchart TD
-    O[Origin Server] --> E1[Edge Server - Asia]
-    O --> E2[Edge Server - Europe]
-    O --> E3[Edge Server - N. America]
-    E1 --> U1[Nearby users]
-    E2 --> U2[Nearby users]
 ```
+                        [ ORIGIN SERVER ]   (one location - say Dhaka)
+                               |
+            +------------------+------------------+
+            v                  v                  v
+      [ EDGE: Asia ]    [ EDGE: Europe ]   [ EDGE: N. America ]
+            |                  |                  |
+        nearby users       nearby users       nearby users
+
+   a user in Singapore is served from the Asian edge, NOT from Dhaka
+```
+
+**A CDN is a network of geographically distributed cache servers ("edge servers" or "PoPs")
+that serve content from the location nearest the user.**
+
+| Benefit | Why |
+|---|---|
+| **Lower latency** | distance costs time — serving from the same continent removes hundreds of milliseconds |
+| **Less origin load** | the edges absorb most requests, so the origin handles only cache misses |
+| **Higher availability** | if the origin is down, edges can still serve cached content |
+| **DDoS absorption** | a huge distributed network soaks up attack traffic |
+| **Bandwidth saving** | the origin's bandwidth bill falls sharply |
+
+**What it caches:** **static** assets — images, CSS, JavaScript, fonts, video. **Dynamic,
+user-specific** pages generally cannot be cached, though modern CDNs can run code at the
+edge to handle some of it.
+
+**Terms that get asked:** a **cache hit** is served by the edge, a **cache miss** is fetched
+from the origin and then stored; **TTL** decides how long an edge keeps a copy; **purging**
+forces an early refresh after a deploy. **Cloudflare, Akamai, AWS CloudFront and Fastly** are
+the usual providers.
+
+**Why it matters for Bangladesh specifically:** without a CDN every request for a locally
+hosted site travels to and from the origin, and international links are the slow part —
+which is also why **BdIX**, the national internet exchange, and local CDN caches make
+domestic traffic noticeably faster.
 A CDN's whole benefit comes from geography: caching the same content in many places means most users are served by a nearby copy, instead of every single request crossing the globe to one origin server.
 
 ### Common exam traps & quick MCQ facts
@@ -3345,13 +3783,38 @@ Resource Server        : holds the actual protected data
 | Scaling | Needs shared session store | Easy across servers |
 | Revocation | Easy (delete session) | Harder (wait for expiry or keep a blocklist) |
 
-```mermaid
-flowchart LR
-    U["User"] -->|logs in via Google| A["Authorization Server"]
-    A -->|issues token| C["Client App"]
-    C -->|sends token| R["Resource Server"]
-    R -->|"verifies & returns data"| C
-```
+| Step | What happens |
+|---|---|
+| 1 | the user clicks **"Sign in with Google"** on a third-party app |
+| 2 | they are redirected to **Google (the authorization server)** and log in **there** |
+| 3 | Google asks the user to **consent** to the specific permissions requested |
+| 4 | Google issues an **access token** to the app — **never the password** |
+| 5 | the app presents that token to the **resource server** (the API) |
+| 6 | the resource server **verifies the token** and returns the data |
+
+**The point of OAuth 2.0 is in step 4: the third-party app never sees your password.** It
+receives a **scoped, expiring token** instead — permission to read your contacts, say, but
+nothing else — and you can **revoke it at any time** without changing your password.
+
+**OAuth is authorization (what may you do); OpenID Connect is the authentication layer
+(who are you) built on top of it** — a distinction examiners like.
+
+**JWT (JSON Web Token)** is the usual token format, and it has **three dot-separated parts**:
+
+> **`header.payload.signature`**
+
+| Part | Contains |
+|---|---|
+| **Header** | the algorithm, e.g. HS256 |
+| **Payload** | the **claims** — user id, roles, **`exp`** expiry |
+| **Signature** | header + payload signed with a secret or private key |
+
+**The property that matters: a JWT is signed, not encrypted.** Anyone can **base64-decode and
+read the payload**, so **never put a password or sensitive data in it** — the signature only
+proves it has not been **altered**. Because the server can verify it with a key alone, JWTs
+are **stateless**: no session store is needed, which scales well but means a token **cannot
+easily be revoked before it expires** — hence short-lived access tokens plus a **refresh
+token**.
 OAuth's whole point is that the password never leaves the identity provider (Google, Facebook...) — the client app only ever receives a limited, revocable token, never the user's actual credentials.
 
 ### Common exam traps & quick MCQ facts
@@ -3453,12 +3916,37 @@ More (GfG):
 - Advantages: offline access via caching, lower bandwidth (only data moves), highly responsive, smooth navigation, multi-device.
 - Disadvantages: limited support in old browsers, **XSS** risk, heavy client-side processing on old devices.
 
-```mermaid
-flowchart LR
-    L[Initial full page load] --> N[User navigates]
-    N -->|JS fetches only data, JSON| U[DOM updates - no reload]
-    U --> N
 ```
+   TRADITIONAL (MPA)                      SINGLE PAGE APP (SPA)
+
+   click -> full page from server         ONE initial load (HTML + JS bundle)
+   click -> full page from server                    |
+   click -> full page from server         click -> fetch JSON only
+        (white flash every time)          click -> fetch JSON only
+                                                   |
+                                          JS rewrites part of the DOM
+                                              - no reload, no flash
+```
+
+| | **SPA** | **MPA (traditional)** |
+|---|---|---|
+| Page loads | **one**, at the start | **one per navigation** |
+| Later requests fetch | **data only (JSON)** | **full HTML pages** |
+| Feel | **app-like**, instant, no flicker | slower, with a visible reload |
+| Initial load | **slower** — the whole JS bundle downloads first | **fast** — only that page |
+| SEO | **harder** — content is rendered by JavaScript | **easy** — the server sends real HTML |
+| Server load | **lower** — it only sends data | higher |
+| Examples | Gmail, Facebook, Trello | a news site, a blog, most e-commerce |
+
+**The trade-off is the examinable part: an SPA buys a smooth, app-like experience at the
+cost of a heavier first load and weaker SEO.** Search crawlers historically saw an almost
+empty HTML shell, since the content only appears after JavaScript runs.
+
+**The fix for both problems is server-side rendering (SSR)** — render the first page on the
+server so the browser and the crawler get real HTML immediately, then let the JavaScript
+take over for subsequent navigation ("hydration"). **Next.js** for React and **Nuxt** for
+Vue exist for exactly this. **Client-side routing** (the History API) is what changes the
+URL without a reload, and **code splitting / lazy loading** reduces that first bundle.
 After that single initial load, an SPA never truly "goes" anywhere else — it just keeps redrawing pieces of the same page based on data it fetches in the background.
 
 ### Common exam traps & quick MCQ facts
