@@ -4691,17 +4691,9 @@ Create different iterations of products. Numbering pattern: minor update → dec
 7. The change is made and the object is **tested again** (SQA).
 8. The object is **checked in** and version control creates the **next version**.
 
-```mermaid
-flowchart TD
-    A["Change request submitted"] --> B["Evaluate: merit, impact, cost"]
-    B --> C["Change report to CCB"]
-    C --> D{"CCB approves?"}
-    D -->|"no"| E["Request rejected, user informed"]
-    D -->|"yes"| F["Create ECR"]
-    F --> G["Check out item"]
-    G --> H["Make change and test"]
-    H --> I["Check in - new version created"]
-```
+![Change control process diagram: a change request is submitted and evaluated, a change control board decides its status and priority, an engineering change request is generated for approved changes, the object is checked out, modified, retested and checked back in as a new version](images/scm-change-control.jpg)
+
+*The gate in the middle is the point of the whole process: **nobody edits a baselined item directly**. A **change request** is raised, its **merit, impact and cost** are evaluated, and a **CCB (Change Control Board)** makes the final call on status and priority. Only then is an **ECR (Engineering Change Request)** issued, the item **checked out**, changed, **retested**, and **checked back in**, producing the next version. The check-out/check-in pair is what prevents two engineers overwriting each other. This is what separates a controlled project from chaos: without it, nobody can say which version of which component is in the released product. (Diagram: GeeksforGeeks, "System Configuration Management".)*
 
 #### 4. Configuration auditing (GfG)
 "A software configuration audit complements the formal technical review." It checks **completeness, correctness and consistency** — was the approved change made properly? Are all related items updated? Action items are tracked to closure.
@@ -4768,13 +4760,9 @@ GfG's "objectives" article also lists **operational** goals of a standard config
 | Includes | Commits, branches, merges | Change approval (CCB), baselines, audits, status reports |
 | Relationship | One PART of SCM | The whole discipline |
 
-```mermaid
-flowchart LR
-    I["Identify configuration items"] --> V["Version control"]
-    V --> C["Change control - review and approve"]
-    C --> A["Audit - verify it matches records"]
-    A --> R["Status reporting"]
-```
+![Version numbering diagram for a configuration object: an evolution path running 1.0 to 1.1, branching to 1.1.1 and 1.1.2 for minor fixes, continuing to 1.2, 1.3 and 1.4, and a significant change starting a new evolutionary path at 2.0](images/scm-version-control.png)
+
+*Version control gives every configuration item an identity over time, and the numbering carries meaning. A **minor change** bumps the second digit (1.1 -> 1.2); a **patch or fix** adds a third (1.1 -> 1.1.1); a **major, incompatible change** starts a whole new evolutionary path (**2.0**). Note the branching — several variants can live at once, which is exactly why you need the tool: it answers *which exact set of item versions went into the release we shipped?* That frozen, approved set is called a **baseline**, and the five SCM activities around it are **identification, version control, change control, configuration auditing and status reporting**. (Diagram: GeeksforGeeks, "System Configuration Management".)*
 Version control (Git) answers "what changed and when"; the rest of SCM answers the bigger question of "was this change actually approved, and does the final product match what we recorded."
 
 ### Common exam traps & quick MCQ facts
@@ -5550,13 +5538,9 @@ Step by step: run P → check its result with T → if accepted, done → else r
 | Real-time suitability | Generally unsuitable | Better for critical real-time systems |
 | Resource cost | Lower (alternates run only when needed) | Higher (N versions always run) |
 
-```mermaid
-flowchart LR
-    C1["Copy 1 of component"] --> V{"Voter"}
-    C2["Copy 2 of component"] --> V
-    C3["Copy 3 of component"] --> V
-    V --> R["Majority result used"]
-```
+![N-version programming diagram: a single Input feeds Version 1, Version 2 and Version n in parallel; all three outputs go into a Voter, which produces the final Output](images/nversion-programming.png)
+
+*The idea is **design diversity**: the same specification is implemented **n separate times by independent teams**, and at runtime all versions run on the same input. The **Voter** compares their results and takes the **majority**, so a bug in any one version is outvoted and never reaches the output. This defends against **design faults**, which plain hardware duplication cannot — copying the same buggy program three times just gives you the same bug three times. With three versions this is **TMR (Triple Modular Redundancy)**, which survives one faulty version. The alternative technique on the same page is the **recovery block**: run the primary, test the result with an **acceptance test**, and if it fails, roll back and try an alternate implementation — that one is sequential, while N-version is parallel. The cost of both is obvious: several times the development effort. (Diagram: GeeksforGeeks, "Basic Fault Tolerant Software Techniques".)*
 Triple Modular Redundancy accepts that any one copy might occasionally be wrong, and simply outvotes it — the system stays correct as long as at least two of the three copies agree.
 
 ### Reliability vs Availability vs Robustness
