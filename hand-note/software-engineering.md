@@ -824,13 +824,9 @@ GfG: a **risk-driven** model, also called a **meta-model** because it combines W
                   (4)   |   (3) develop+test angle = progress
 ```
 
-```mermaid
-flowchart LR
-    P[1 Objective setting] --> R[2 Risk analysis and prototype]
-    R --> E[3 Develop and test]
-    E --> V[4 Customer review and plan next loop]
-    V --> P
-```
+![Spiral model diagram: a spiral crossing four quadrants labelled 1. Objectives determination and identify alternative solutions, 2. Identify and resolve Risks, 3. Develop next version of the Product, and 4. Review and plan for the next Phase](images/spiral-model.webp)
+
+*The spiral is the point of the picture: **each loop is one complete pass through all four quadrants, and the loop gets bigger every time** as the product grows. Going clockwise from the top left: **set objectives**, **identify and resolve risks** (usually by building a prototype), **develop and test this version**, then **review with the customer and plan the next loop**. What makes the spiral model distinctive is **quadrant 2 — it is the only classical model with risk analysis built into every cycle**, which is why it suits large, expensive, high-risk projects. The cost of that is heavy effort in planning and the need for genuine risk-assessment expertise, so it is overkill for small projects. (Diagram: GeeksforGeeks, "Software Engineering - Spiral Model".)*
 
 - **Advantages (GfG):** best risk handling; good for large projects; flexible requirements; early customer feedback; high quality.
 - **Disadvantages (GfG):** complex; costly — not for small projects; depends heavily on expert risk analysis; hard to estimate time.
@@ -899,14 +895,9 @@ Preventive        : restructuring code now to prevent future problems
 
 **Software evolution (Lehman's laws, not from GfG):** software that is used in the real world **must keep changing** or it becomes less useful (continuing change); as it changes, its **complexity grows** unless work is done to reduce it (increasing complexity). Evolution process from a diagram: change request → impact analysis → release planning (fault repair / platform adaptation / system enhancement) → change implementation → system release → new change requests.
 
-```mermaid
-flowchart LR
-    R[Requirements] --> D[Design]
-    D --> I[Implementation]
-    I --> T[Testing]
-    T --> Dep[Deployment]
-    Dep --> M[Maintenance]
-```
+![Software Development Life Cycle diagram showing the phases in order: planning and requirement analysis, defining requirements, design, development or coding, testing, and deployment and maintenance](images/sdlc-phases.webp)
+
+*The **SDLC** is the backbone every process model rearranges. The phases run **requirements -> design -> implementation (coding) -> testing -> deployment -> maintenance**. What separates the models is *how* they traverse these phases: the **Waterfall** model goes through them once, strictly in order, with no going back — simple and easy to manage, but a requirement discovered late is very expensive. **Iterative and Incremental** models repeat the cycle, delivering a working slice each time. The **Spiral** adds risk analysis to every loop. **Agile** runs very short cycles with constant customer feedback. One figure worth remembering: **maintenance typically consumes the largest share of a system's total lifetime cost**, which is why design quality matters far more than coding speed. (Diagram: GeeksforGeeks, "Software Development Life Cycle (SDLC)".)*
 Waterfall walks this exact chain once, start to finish; Agile repeats a small version of this same chain over and over, one sprint at a time.
 
 ### Common exam traps & quick MCQ facts
