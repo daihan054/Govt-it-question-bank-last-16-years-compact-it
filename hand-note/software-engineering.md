@@ -4741,13 +4741,9 @@ Since this bank's Requirements Engineering topic already touches on gathering re
 3. **Prioritize requirements** — using **MoSCoW**: **M**ust-have, **S**hould-have, **C**ould-have, **W**on't-have (this time).
 4. **Assess feasibility** — classify each requirement as **Achievable, Deferred, or Impossible**.
 
-```mermaid
-flowchart LR
-    S1["Identify stakeholders"] --> S2["Gather requirements"]
-    S2 --> S3["Prioritize - MoSCoW"]
-    S3 --> S4["Assess feasibility"]
-    S4 --> S5["Documented requirements for SRS"]
-```
+![Steps of requirement elicitation shown in sequence: identifying stakeholders, gathering requirements, documenting them, prioritising and then validating](images/elicitation-steps.webp)
+
+*Elicitation is not one conversation, it is a **process with an order**. **Identify the stakeholders first** — miss one group and you will discover their requirements only after release. **Gather** the requirements using the techniques above. **Document** them so they can be reviewed. **Prioritise**, because no project can build everything (the common scheme is **MoSCoW — Must have, Should have, Could have, Won't have**). Finally **validate** with the stakeholders that what you wrote is what they meant. The reason this is genuinely hard is captured by GfG's own article title *"Why requirement elicitation is difficult"*: **users often cannot state what they want, different stakeholders want contradictory things, and requirements change while you are collecting them**. (Diagram: GeeksforGeeks, "Requirements Elicitation".)*
 
 ### The main techniques
 
@@ -4873,18 +4869,9 @@ quick PROTOTYPE and ask only for yes/no feedback.
 
 Key features (GfG): stakeholder engagement, prioritisation, clear documentation, validation with stakeholders, **iterative** refinement, flexibility.
 
-```mermaid
-flowchart LR
-    S["Stakeholders"] --> T{"Elicitation technique"}
-    T --> I["Interviews"]
-    T --> B["Brainstorming / FAST"]
-    T --> P["Prototyping"]
-    T --> O["Observation"]
-    I --> R["Documented requirements"]
-    B --> R
-    P --> R
-    O --> R
-```
+![Requirements Elicitation Techniques shown as five linked icons along a wave: Interviews, Brainstorming Sessions, Facilitated Application Specification Technique, Quality Function Deployment and Use Case Approach](images/elicitation-techniques.webp)
+
+*Five named techniques, and the two with long names are the ones students forget. **Interviews** — open-ended (no fixed agenda, good for exploring) or structured (a prepared set of questions, sometimes a formal questionnaire). **Brainstorming** — a group generates ideas freely first and judges them afterwards. **FAST (Facilitated Application Specification Technique)** — a facilitated workshop where customers and developers sit together and build a combined list on the spot, which resolves conflicts in the room. **QFD (Quality Function Deployment)** — ranks requirements by what the customer actually values, sorting them into **normal, expected and exciting** requirements. **Use Case Approach** — describe the system as the sequence of interactions a user has with it. Add to these: **questionnaires** (cheap, reaches many people), **observation**, **document analysis** and **prototyping** (best when the customer cannot articulate what they want until they see something). (Diagram: GeeksforGeeks, "Requirements Elicitation".)*
 Different techniques suit different situations — a skilled requirements engineer picks (or combines) the technique that fits the stakeholder's availability and how clearly they can already articulate what they need.
 
 ### Common exam traps & quick MCQ facts
