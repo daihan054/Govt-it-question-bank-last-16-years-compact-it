@@ -3,7 +3,7 @@
 *Regenerated from the repo by `progress.py` - never hand-edited, never
 remembered. If context was lost, trust this file over any recollection.*
 
-Last written: 2026-10-14 17:01
+Last written: 2026-10-14 17:23
 
 ## The task (user instruction, no exceptions)
 
@@ -19,18 +19,16 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 ## Progress
 
 - Started with **857** mermaid blocks.
-- Remaining now: **709**
-- Replaced so far: **148**
-- Image files in `hand-note/images/`: **174**
-- Last commit: `b6995b0 data-structure.md`
+- Remaining now: **636**
+- Replaced so far: **221**
+- Image files in `hand-note/images/`: **237**
+- Last commit: `6522015 computer-network-security.md`
 - Working tree: **dirty - commit before stopping**
 
 | File | mermaid left | images placed |
 |---|---|---|
 | bangla.md | 39 | 0 |
 | math.md | 39 | 0 |
-| algorithm.md | 37 | 0 |
-| computer-network-security.md | 36 | 0 |
 | computer-fundamental.md | 35 | 0 |
 | ai-and-ml.md | 33 | 0 |
 | english.md | 28 | 0 |
@@ -66,6 +64,8 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 | computer-networks.md | 2 | 80 |
 | Petrobangla-short-suggestion-hand-note/general-part-discussion.md | 2 | 0 |
 | Petrobangla-short-suggestion-hand-note/banking-related-topics.md | 1 | 0 |
+| algorithm.md | 0 | 41 |
+| computer-network-security.md | 0 | 24 |
 | data-structure.md | 0 | 25 |
 
 ## Method per diagram (what has been working)
