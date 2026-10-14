@@ -40,14 +40,9 @@ Source: `all-previous-year-answer/written-answers/c-programming.md` and `all-pre
 - C gives three loops: **for**, **while**, **do-while**. It also gives **if-else** and **switch** to choose between paths, and **break / continue / goto** to change the normal flow.
 - Loops + decisions are the base of **structured programming** (sequence, selection, iteration). Iteration = repetition = looping.
 
-```mermaid
-flowchart TD
-    A["Loops in C"] --> B["for: entry-controlled"]
-    A --> C["while: entry-controlled"]
-    A --> D["do-while: exit-controlled"]
-    A --> E["switch: multi-way choice"]
-    A --> F["break / continue: loop control"]
-```
+![Loops in C: entry-controlled loops are for and while with their syntax shown, and the exit-controlled loop is do-while](images/c-loops-gfg.webp)
+
+*The split that every loop question turns on. **Entry-controlled (`for`, `while`)** test the condition **before** the body, so if the condition is false at the start the body runs **zero times**. **Exit-controlled (`do-while`)** tests it **after**, so the body **always runs at least once** — and note the semicolon: `}while(condition);`. That is why `do-while` is the right choice for a menu that must be shown before the user can choose to quit. Use **`for`** when you know the number of iterations in advance (all three parts — initialisation, condition, update — sit in one line), **`while`** when you do not. All three parts of `for` are **optional**, so `for(;;)` is an infinite loop, as is `while(1)`. The two controls that go with them: **`break` leaves the loop entirely**, while **`continue` skips the rest of this iteration and jumps to the next one** — and in a `for` loop `continue` still runs the update expression, which is the detail that catches people out. (Diagram: GeeksforGeeks, "C Loops".)*
 The diagram splits loops by *when* the condition is checked, plus the two jump statements that change loop flow.
 
 ### Control statements at a glance
@@ -540,14 +535,23 @@ else             { printf("Imaginary roots"); }
 - Most mistakes come from **assuming** how C behaves instead of **checking the rule**. The sub-sections below cover the rules that trip students up most often in this exam bank.
 - Analogy: you are a "human CPU". You keep a small notebook (a **trace table**) with one column per variable and update it after every statement.
 
-```mermaid
-flowchart TD
-    A["Read the code line by line"] --> B["Substitute the current value of every variable"]
-    B --> C["Apply operator precedence & associativity"]
-    C --> D["Apply type conversion rules (char/int/float mixing)"]
-    D --> E["Update variables in the exact order the operators run"]
-    E --> F["Write down what printf/cout actually prints"]
-```
+| # | Step | What to watch for |
+|---|---|---|
+| 1 | **Read line by line** and keep a **variable table** on paper | never trace in your head — write every variable's current value down |
+| 2 | **Substitute the current value** of every variable into the expression | the value *at that moment*, not its final value |
+| 3 | Apply **precedence and associativity** | `*` `/` `%` before `+` `-`; **assignment is right-associative**; `++`/`--` bind tighter than arithmetic |
+| 4 | Apply **type conversion** | mixing `int` with `float` promotes to `float`; **`5/2` is `2` but `5.0/2` is `2.5`**; `char` is promoted to `int` |
+| 5 | **Update variables in the order the operators actually run** | **`i++` uses the old value then increments; `++i` increments first** |
+| 6 | Write down **exactly what `printf` prints** | the format specifier decides: `%d` on a float, or a missing argument, prints garbage |
+
+**The traps that account for most output-tracing marks.** `i++` vs `++i` — `x = i++` gives x
+the **old** i. **Integer division truncates**, so `7/2` is `3`, never `3.5`. **`%` works only
+on integers.** A **`char` promoted to `int`** prints its ASCII code with `%d` (`'A'` → 65).
+A **missing `break` in a `switch` falls through** into the next case and keeps executing.
+`=` (assign) is not `==` (compare), and `if (x = 5)` is always true. **`&&` and `||`
+short-circuit**, so the right-hand side may never run — `if (p != NULL && p->x)` is safe for
+exactly that reason. And in a `for` loop, **`continue` still runs the update expression**
+while in a `while` loop it does not, which is how accidental infinite loops are written.
 
 ### Step-by-step method for any "find the output" question
 1. **Check for errors first.** Missing `;`, undeclared variable, `case` with a variable, `float` in switch, `const` changed → the answer is "compile error", not an output.
@@ -892,12 +896,9 @@ int fun(int x, int y) {
 - **User-defined types**: `struct`, `union`, `enum` (also `typedef` names).
 - `sizeof()` returns the size of a type or variable in bytes, e.g. `sizeof(int)` is usually 4.
 
-```mermaid
-flowchart TD
-    A["Data types in C"] --> B["Primitive: int, char, float, double, void"]
-    A --> C["Derived: array, pointer, function"]
-    A --> D["User-defined: struct, union, enum"]
-```
+![Data types in C grouped into three columns: basic types int, float, double, char, bool and void; derived types array, pointer and function; and user-defined types union, structure and enum](images/c-data-types-gfg.webp)
+
+*Three families, and the exam asks which type belongs where. **Basic (primitive)**: `int`, `float`, `double`, `char`, `bool`, `void`. **Derived** — built *from* other types: **array, pointer, function**. **User-defined** — you declare the shape yourself: **struct, union, enum** (and `typedef`, which renames rather than creates). Typical sizes on a 64-bit compiler: **char 1 byte, int 4, float 4, double 8, long 8** — and `sizeof` is the only reliable way to know, since the standard fixes only the **minimum** sizes. Remember that **`char` is an integer type in C** (it holds a small number that happens to be interpreted as a character), that **`void` means "no type"** and exists for functions returning nothing and for the generic `void*` pointer, and the **modifiers** `signed`, `unsigned`, `short` and `long` change range but not kind — an `unsigned int` cannot be negative, which is why a loop counting down with `unsigned` never terminates. (Diagram: GeeksforGeeks, "Data Types in C".)*
 Every C variable belongs to one of these three families.
 
 **Size, range and format specifier (typical 32/64-bit compiler, GfG table):**
@@ -1178,13 +1179,9 @@ r = a + b * c - 10 / 5 % 3;
 - Declaration: `data_type array_name[size];` — e.g. `int arr[5];`.
 - Initialization: `int arr[5] = {2, 4, 8, 12, 16};`. An **uninitialized local array holds garbage**; a static/global array defaults to 0.
 
-```mermaid
-flowchart LR
-    A[Array arr] --> B["arr[0]"]
-    A --> C["arr[1]"]
-    A --> D["arr[2]"]
-    A --> E["... arr[n-1]"]
-```
+![Accessing an array element in C: the array arr holds 2, 4, 8, 12, 16 at indexes 0 to 4, and the expression arr[0] is labelled with the array name and the index of the element to be accessed](images/c-array-access-gfg.webp)
+
+*An array is a **contiguous block of memory holding elements of one type**, reached by **`arrayName[index]`**. The single most important fact is in the index row: **indexing starts at 0**, so an array of **n** elements runs from **`arr[0]` to `arr[n-1]`** — writing `arr[n]` is **out of bounds**, and **C does not check this for you**. It will not crash politely; it will quietly read or overwrite whatever lives next in memory, which is exactly how buffer overflows happen. The address of an element is computed, not searched for — **`address = base + index × sizeof(type)`** — which is why access is **O(1)** no matter how large the array. Two consequences worth memorising: **the array name itself behaves as a pointer to its first element**, so `arr` and `&arr[0]` are the same thing and **arrays are always effectively passed to functions by reference** (the function receives the address, so changes made inside *do* affect the caller's array); and for that same reason **`sizeof(arr)` inside a function gives the pointer's size, not the array's**. (Diagram: GeeksforGeeks, "C Arrays".)*
 All elements sit one after another in memory, which is why index-based access is instant (random access).
 
 **Memory picture of `int arr[5] = {2,4,8,12,16};` (base address 1000, 4-byte int):**
@@ -1483,14 +1480,33 @@ for (j = 0; j < n; j++) {
   - **Base case** — the simplest input, answered directly, with **no further recursive call**.
   - **Recursive case** — calls the function again with a **smaller/simpler** input, moving it closer to the base case.
 
-```mermaid
-flowchart TD
-    A["fact(3)"] --> B["fact(2)"]
-    B --> C["fact(1)"]
-    C --> D["base case: return 1"]
-    D --> E["fact(2) returns 2*1=2"]
-    E --> F["fact(3) returns 3*2=6"]
 ```
+  winding down (calls pile up on the stack)      unwinding (values return)
+
+  fact(3)  -> 3 * fact(2)
+               |                                 fact(3) returns 3 * 2 = 6   <-- answer
+               v                                        ^
+            fact(2)  -> 2 * fact(1)                      |
+                          |                       fact(2) returns 2 * 1 = 2
+                          v                              ^
+                       fact(1)  -> BASE CASE ----------> returns 1
+```
+
+*Read the left column downwards, then the right column upwards. **Nothing is computed on the
+way down** — each call just suspends itself and calls a smaller version, piling a new
+**stack frame** on top. Only the **base case** returns an actual value, and the multiplication
+happens on the way back **up**.*
+
+*Every recursive function needs exactly two things: a **base case** that returns without
+recursing, and a **recursive case that moves towards it**. Omit or never reach the base case
+and the frames keep piling until the process dies — a **stack overflow**, which is the
+practical meaning of "infinite recursion". Note the cost the diagram makes visible: recursion
+uses **O(n) stack space** for n calls, where the equivalent loop uses O(1); it is slower
+because of the call overhead, but shorter and far clearer for naturally recursive problems
+(factorial, Fibonacci, Tower of Hanoi, tree traversal, DFS, binary search). **Tower of Hanoi
+with n discs takes 2ⁿ − 1 moves.** A function that calls itself is **direct** recursion;
+A calling B calling A is **indirect**; and when the recursive call is the very last operation,
+it is **tail recursion**, which a compiler can turn back into a loop.*
 Calls go **down** to the base case, then answers come back **up**, combining on the way.
 
 **Simple GfG example (print levels):**
@@ -1779,12 +1795,29 @@ Output for n = 3 (7 moves): `1 A→C, 2 A→B, 1 C→B, 3 A→C, 1 B→A, 2 B→
 - Syntax: `return_type function_name(parameter_list) { body }`. Use `void` as the return type if nothing is returned.
 - **Declaration** (also called a **prototype**) tells the compiler the function's name, return type and parameters **before** it is used — no body, ends with `;`. **Definition** provides the full body.
 
-```mermaid
-flowchart LR
-    A["Caller: main"] -->|passes arguments| B["Function"]
-    B -->|does work| B
-    B -->|returns a value or void| A
-```
+| | **Call by value** | **Call by reference** (in C: passing a pointer) |
+|---|---|---|
+| What is passed | a **copy** of the argument's value | the argument's **address** |
+| Can the function change the caller's variable? | **no** — it only changes its own copy | **yes**, through `*ptr` |
+| Syntax | `swap(a, b)` → `void swap(int x, int y)` | `swap(&a, &b)` → `void swap(int *x, int *y)` |
+| Cost | copies the data (expensive for a large struct) | copies only an address |
+
+**C is strictly call by value** — that is the exam answer. What people call "call by
+reference" in C is simply **passing a pointer by value**: the address is copied, but following
+that address reaches the caller's own variable. This is why the famous `swap(a, b)` written
+with plain `int` parameters **does nothing**, and `swap(&a, &b)` works.
+
+**The one exception that is really the same rule:** an **array name decays to a pointer to
+its first element**, so passing an array passes an address — and a function therefore *can*
+modify the caller's array. **Arrays behave as if passed by reference; everything else does
+not.**
+
+**Other function facts that get asked:** the **declaration (prototype)** tells the compiler
+the return type and parameter types and ends with a semicolon, while the **definition**
+contains the body; **actual parameters** are the values at the call site and **formal
+parameters** are the names in the definition; a function can **return at most one value**
+(use a pointer or a struct to return more); and **`main` returns `int`**, where **0 means
+success**.
 A function is called, does its job with its own copy of data, and control returns to the caller.
 
 ### Parts of a function (syntax in detail)
@@ -2013,10 +2046,9 @@ int main(int argc, char *argv[]) {
 - The `'\0'` is what tells string functions **where the string ends**; without it, functions like `strlen()` or `printf("%s", ...)` would keep reading into unrelated memory.
 - Real-life analogy: a sentence ends with a full stop. `'\0'` is the full stop of a C string.
 
-```mermaid
-flowchart LR
-    A["'G'"] --> B["'e'"] --> C["'e'"] --> D["'k'"] --> E["'s'"] --> F["'\\0'"]
-```
+![A string in C: char str[] = "Geeks" stored as the characters G, e, e, k, s at indexes 0 to 4 followed by the null character backslash-zero at index 5](images/c-string-gfg.webp)
+
+***A string in C is just a character array that ends with the null character `'\0'`.** Count the boxes: "Geeks" is **5 characters but occupies 6 bytes**, because the compiler adds `'\0'` at index 5. That one invisible byte explains almost every string question. **`strlen(str)` returns 5** — it counts characters up to but not including the null — while **`sizeof(str)` returns 6**, because it counts the whole array including it. Any array you intend to hold an n-character string must be declared with **at least n+1** slots. And every library function (`strcpy`, `strcat`, `printf("%s")`) finds the end of the string **only** by looking for that `'\0'` — remove it and they run off into neighbouring memory. The other classic trap: **you cannot compare or assign strings with `==` or `=`**, because those operate on the addresses; use **`strcmp`** (which returns 0 when equal) and **`strcpy`**. Note also that `char str[] = "Geeks"` is a **modifiable array**, while `char *str = "Geeks"` points at a **string literal, which must not be modified**. (Diagram: GeeksforGeeks, "Strings in C".)*
 The null character is the "stop sign" every string function looks for.
 
 ### Purpose of '\0' (written question)
@@ -2283,12 +2315,9 @@ Note: a string like `"1..2.3"` needs an extra check because `strtok` skips empty
 - Print an address with `%p` (hexadecimal); print the value with `%d`.
 - The address itself is a whole number, so MCQs say "the address stored in a pointer is of type **integer**" (an unsigned integer value).
 
-```mermaid
-flowchart LR
-    A["var = 10 (address 1000)"]
-    B["ptr (holds 1000)"] -->|"* dereference"| A
-    A -->|"& address-of"| B
-```
+![A pointer in C: the variable Var holds the value 10 at address 0x7ffa0757dd4, and the pointer ptr, itself stored at address 0x7fff98b499e8, holds that address 0x7ffa0757dd4 and an arrow runs from ptr back to Var](images/c-pointer-gfg.png)
+
+*Everything about pointers is in this picture. **`var` holds the value 10** and lives at some address; **`ptr` is itself a variable with its own address**, and what it *stores* is **var's address** — that is the whole idea, and the arrow is just that stored address being followed. Hence the two operators: **`&` (address-of)** gives you the address, so `ptr = &var`, and **`*` (dereference)** follows the arrow, so **`*ptr` is 10** and assigning `*ptr = 20` changes `var` itself. That is why pointers give you **call by reference** in a language that otherwise always passes by value. **Pointer arithmetic scales by the pointed-to type**: `ptr + 1` moves forward by **`sizeof(type)` bytes**, not one byte, which is what makes `*(arr + i)` identical to `arr[i]`. Three dangers to name: a **wild pointer** (declared but never initialised), a **dangling pointer** (pointing at memory already freed) and a **NULL pointer** — dereferencing any of them is undefined behaviour, so always initialise to `NULL` and check before use. Dynamic memory uses **`malloc`** (uninitialised), **`calloc`** (zeroed), **`realloc`** and **`free`**, and memory taken from the **heap is never released automatically** — forgetting `free` is a memory leak. (Diagram: GeeksforGeeks, "C Pointers".)*
 `ptr` does not hold `10`; it holds the *address* where `10` lives.
 
 ### How a pointer is used — step by step
@@ -2562,14 +2591,27 @@ for (int i = 0; i < 5; i++) printf("%d ", ptr[i]);   // 0 0 0 0 0
 - **Real-life analogy:** a cooking recipe in sentences = algorithm; the same recipe drawn as a chart with boxes and arrows = flowchart; the recipe written like "IF water boils THEN add rice" = pseudocode.
 - So the **three methods of expressing an algorithm** are: (1) natural language / step form, (2) flowchart, (3) pseudocode.
 
-```mermaid
-flowchart TD
-    A["Problem"] --> B["Algorithm: plain-English steps"]
-    B --> C["Flowchart: picture with shapes"]
-    B --> D["Pseudocode: code-like English"]
-    C --> E["Actual C program"]
-    D --> E
-```
+| | **Algorithm** | **Flowchart** | **Pseudocode** | **Program** |
+|---|---|---|---|---|
+| Form | numbered steps in plain language | a **diagram** of standard shapes | code-like English, no strict syntax | real C, compiled and run |
+| Strength | easy to state and check | **easiest to follow visually** | **closest to code**, easy to translate | it actually runs |
+| Weakness | vague for complex logic | **hard to draw and edit** for a large program | no standard notation | tied to one language |
+
+**The flowchart symbols are the examinable part:**
+
+| Shape | Name | Used for |
+|---|---|---|
+| **Oval / rounded** | **Terminal** | **Start** and **Stop** — every flowchart begins and ends with one |
+| **Parallelogram** | **Input / Output** | `Read N`, `Print sum` |
+| **Rectangle** | **Process** | a calculation or assignment, `sum = a + b` |
+| **Diamond** | **Decision** | a **yes/no question** — and it is the **only** shape with more than one exit |
+| **Circle** | **Connector** | joins parts of the chart on the same page |
+| **Arrow** | **Flow line** | the order of execution |
+
+**Three structures build every flowchart**, which is the Structured Programming Theorem:
+**sequence** (one box after another), **selection** (a diamond splitting into two paths that
+rejoin) and **iteration** (a path that loops back to a diamond above it). Any program
+whatever can be written with just those three — which is the argument against `goto`.
 All three are ways to *plan* a program before typing real C code.
 
 ### Properties of a good algorithm (not from GfG pages fetched; standard textbook list)
@@ -2664,18 +2706,32 @@ Any program can be built from three structures (structured programming).
 | **Selection** | Choose one path by a condition | `if`, `if-else`, `switch` |
 | **Iteration** | Repeat while a condition is true | `for`, `while`, `do-while` |
 
-```mermaid
-flowchart TD
-    S1["Statement 1"] --> S2["Statement 2"]
-    S2 --> C1{"Condition?"}
-    C1 -->|"True"| T1["Block 1"]
-    C1 -->|"False"| F1["Block 2"]
-    T1 --> L1{"Loop condition?"}
-    F1 --> L1
-    L1 -->|"True"| B1["Loop body"]
-    B1 --> L1
-    L1 -->|"False"| X1["Exit"]
 ```
+   SEQUENCE                SELECTION                    ITERATION
+
+  +-------------+        +-------------+          +-->+-------------+
+  | Statement 1 |        | Condition ? |          |   | Loop cond ? |
+  +------+------+        +--+-------+--+          |   +--+-------+--+
+         |                  |       |             |      |       |
+         v             True |       | False       | True |       | False
+  +------+------+           v       v             |      v       v
+  | Statement 2 |      +--------+ +--------+      | +---------+  +------+
+  +-------------+      | Block1 | | Block2 |      | |Loop body|  | Exit |
+                       +----+---+ +---+----+      | +----+----+  +------+
+                            |         |           |      |
+                            +----+----+           +------+
+                                 v                 (jumps back up)
+```
+
+*The **three control structures** every program is built from, and they are the answer to
+"what are the basic structures of structured programming?". **Sequence** — statements run
+one after another, top to bottom. **Selection** — a **diamond** asks a yes/no question and
+the two branches **rejoin afterwards** (this is `if-else`; `switch` is the multi-way version).
+**Iteration** — the flow **loops back above the condition**, so the body can run many times;
+if the test sits **before** the body it is entry-controlled (`for`, `while`), if **after**,
+exit-controlled (`do-while`). The **Structured Programming Theorem** says these three alone
+are enough to express any computable program — which is why `goto` is unnecessary and
+discouraged.*
 Top part = sequence, middle = selection, bottom = iteration (the arrow goes back up).
 
 ### Worked example 1 — Larger of two numbers (GfG)
@@ -2685,15 +2741,30 @@ Algorithm:
 3. If `num1 > num2`, display `num1`; else display `num2`.
 4. Stop.
 
-```mermaid
-flowchart TD
-    A(["Start"]) --> B[/"Input num1, num2"/]
-    B --> C{"num1 > num2?"}
-    C -->|"Yes"| D[/"Print num1"/]
-    C -->|"No"| E[/"Print num2"/]
-    D --> F(["Stop"])
-    E --> F
 ```
+              (  Start  )            <- terminal (oval)
+                   |
+                   v
+          / Input num1, num2 /       <- input (parallelogram)
+                   |
+                   v
+            < num1 > num2 ? >        <- decision (diamond)
+               |         |
+          Yes  |         | No
+               v         v
+      / Print num1 /  / Print num2 /
+               |         |
+               +----+----+
+                    v
+              (  Stop  )
+```
+
+*Find the larger of two numbers. Note the shapes doing their proper jobs: **ovals for Start
+and Stop**, **parallelograms for input and output**, and a **diamond for the only decision**.
+Both branches **rejoin before Stop**, so the chart has exactly **one entry and one exit** —
+the mark of a well-formed flowchart. (As written, equal numbers take the **No** branch and
+print num2, which is correct either way; a three-way version would add a second diamond for
+`num1 == num2`.)*
 
 ### Worked example 2 — Odd numbers from 1 to N
 Algorithm:
@@ -2703,16 +2774,35 @@ Algorithm:
 4. While `i <= N`: print `i`; set `i = i + 2`.
 5. Stop.
 
-```mermaid
-flowchart TD
-    A(["Start"]) --> B[/"Read N"/]
-    B --> C["i = 1"]
-    C --> D{"i <= N?"}
-    D -->|"Yes"| E[/"Print i"/]
-    E --> F["i = i + 2"]
-    F --> D
-    D -->|"No"| G(["Stop"])
 ```
+        (  Start  )
+             |
+             v
+       / Read N /
+             |
+             v
+       [  i = 1  ]            <- process: initialise
+             |
+             v
+  +---> < i <= N ? >          <- decision: the loop test
+  |       |        |
+  |  Yes  |        | No
+  |       v        v
+  |  / Print i /  (  Stop  )
+  |       |
+  |       v
+  |  [ i = i + 2 ]            <- process: step by 2, so only odd numbers
+  |       |
+  +-------+                   <- flow line back to the test
+```
+
+*Print all odd numbers from 1 to N. The three parts of a loop are each a separate box:
+**initialise (`i = 1`)**, **test (`i <= N?`)** and **update (`i = i + 2`)** — exactly the
+three parts a `for` loop packs onto one line, `for (i = 1; i <= N; i += 2)`. Two details
+carry the marks: the **arrow going back up to above the diamond** is what makes it a loop
+rather than a sequence, and **stepping by 2 rather than 1** is what selects the odd numbers,
+with no `if` needed inside. Because the test sits **before** the body, this is an
+**entry-controlled** loop — if N were 0, nothing would be printed at all.*
 - For "1 to 100" just set `N = 100` and step `i = i + 1`.
 - Another way: loop `i` from 1 to N and test `i % 2 != 0` in a decision box.
 
@@ -2760,21 +2850,42 @@ Algorithm:
 ### Worked example 8 — User login with 3 attempts
 Steps: Start → `count = 0` → input username, password → check database → if correct: grant access, stop → else `count = count + 1`, show "Access denied" → if `count == 3`: block account, stop → else go back to input.
 
-```mermaid
-flowchart TD
-    A(["Start"]) --> B["count = 0"]
-    B --> C[/"Input username, password"/]
-    C --> D["Check database"]
-    D --> E{"Correct?"}
-    E -->|"Yes"| F[/"Grant access"/]
-    F --> Z(["Stop"])
-    E -->|"No"| G["count = count + 1"]
-    G --> H[/"Access denied"/]
-    H --> I{"count == 3?"}
-    I -->|"Yes"| J["Block account"]
-    J --> Z
-    I -->|"No"| C
 ```
+            (  Start  )
+                 |
+                 v
+          [  count = 0  ]
+                 |
+  +------------> v
+  |   / Input username, password /
+  |              |
+  |              v
+  |     [ Check database ]
+  |              |
+  |              v
+  |       < Correct ? >--------- Yes ---> / Grant access / ---+
+  |              |                                            |
+  |              | No                                         |
+  |              v                                            |
+  |     [ count = count + 1 ]                                 |
+  |              |                                            |
+  |              v                                            |
+  |      / Access denied /                                    |
+  |              |                                            |
+  |              v                                            |
+  |      < count == 3 ? >------- Yes ---> [ Block account ] --+
+  |              |                                            |
+  |              | No                                         v
+  +--------------+                                      (  Stop  )
+```
+
+*A login with a three-attempt lockout — the standard exam flowchart. Three things make it
+work. **`count = 0` is initialised before the loop**, not inside it, or it would reset on
+every attempt and the account could never be blocked. There are **two decisions**: the first
+checks the credentials, the second checks the attempt counter — and only the **No** branch of
+the second loops back to the input box. And **both exits funnel into a single Stop**, keeping
+one entry and one exit. The counter is incremented **before** the comparison, so `count == 3`
+becomes true on the third failed attempt, which is exactly the required behaviour.*
 
 ### Pseudocode examples asked in exams
 **Factors of a positive number:**
@@ -2883,13 +2994,9 @@ PRINT result
 - C has **four** storage classes: `auto`, `static`, `register`, `extern`. (`typedef` is grouped with them only for syntax reasons; `volatile` and `const` are **type qualifiers**, not storage classes.)
 - Syntax: `storage_class data_type variable_name;` — e.g. `static int count = 0;`
 
-```mermaid
-flowchart TD
-    A["Storage classes"] --> B["auto: default, local, dies at end of block"]
-    A --> C["static: local scope, but lives for the WHOLE program"]
-    A --> D["register: like auto, hints CPU register for speed"]
-    A --> E["extern: global, defined in another file/place"]
-```
+![Storage classes in C compared in a table: auto stored on the stack with garbage initial value, block scope and block lifetime; extern in the data segment, zero-initialised, global across multiple files, living till the end of the program; static in the data segment, zero-initialised, block scope but program lifetime; register in a CPU register, garbage initial value, block scope and block lifetime](images/c-storage-classes-gfg.webp)
+
+*Four storage classes, and the table gives the four properties each question asks about — **where it is stored, its default value, its scope and its lifetime**. The row to study hardest is **`static`**, because it is the one that **splits scope from lifetime**: a static local variable is **visible only inside its block, yet it survives for the whole program**, so it keeps its value between calls and is **initialised only once**. (A static *global* or *function* means something different: it limits visibility to that one source file.) Note the **default-value column** too — `auto` and `register` start as **garbage**, while `static` and `extern` are **automatically zero**; relying on that difference is a common exam trick. **`auto`** is simply the default for every local variable, so the keyword is almost never written. **`register`** is only a **hint** to keep the variable in a CPU register for speed, and because a register has no memory address, **you cannot take `&` of a register variable** — modern compilers ignore the hint anyway. **`extern`** declares that a variable exists but is **defined elsewhere**, which is how several `.c` files share one global. (Diagram: GeeksforGeeks, "Storage Classes in C".)*
 `static` is the one that most often surprises students, because its **scope** is still local but its **lifetime** is global.
 
 ### The four storage classes (GfG properties)
@@ -3114,12 +3221,33 @@ struct Student {
 - The variables inside are called **members** (or fields). The declaration only creates a **type**; memory is used only when you create a variable: `struct Student s1;`.
 - Members are accessed with the **dot operator (`.`)** on a normal structure variable, and the **arrow operator (`->`)** when working through a **pointer** to a structure. (`ptr->age` is the same as `(*ptr).age`.)
 
-```mermaid
-flowchart LR
-    A["struct Student"] --> B["char name[50]"]
-    A --> C["int age"]
-    A --> D["float grade"]
+| | **struct** | **union** |
+|---|---|---|
+| Memory | **each member gets its own space** | **all members share one space** |
+| Total size | **sum of all members** (plus padding) | **size of the largest member** |
+| How many members are usable at once | **all of them** | **only one** — writing to one corrupts the others |
+| Use it for | grouping related data that must coexist | saving memory when only one field is valid at a time |
+
+```c
+struct Student { char name[50]; int age; float grade; };
+/* size ~ 50 + 4 + 4 = 58, rounded up by padding to 60 */
+
+union Value   { char name[50]; int age; float grade; };
+/* size = 50, the largest member - all three overlap */
 ```
+
+**That size difference is the single most asked question on this topic.** A `struct` lays
+its members out one after another, so `sizeof` is the **sum** (plus **padding**, which the
+compiler inserts so each member starts at an address suitable for its type — which is why a
+struct is often slightly larger than you expect, and why **reordering members by size can
+shrink it**). A `union` overlays them all at the **same address**, so `sizeof` is the
+**largest member alone**, and storing a value in one member **destroys** whatever another
+member held.
+
+**Access** uses **`.` on a variable** (`s.age`) and **`->` through a pointer** (`p->age`,
+which is `(*p).age`). A **nested structure** has another struct as a member
+(`struct Date dob;`, reached as `s.dob.year`). A **self-referential structure** holds a
+**pointer to its own type**, which is what makes linked lists and trees possible.
 One structure variable bundles several different-type fields together as one unit.
 
 ### Using a structure — step by step
@@ -3318,13 +3446,30 @@ printf("%d %s %d", marks[1], s.name, s.age);  // 75 Rahim 21
 - Main functions: `fopen()`, `fclose()`, `fread()`, `fwrite()`, `fprintf()`, `fscanf()`, `fseek()`, `fgets()`, `fputs()`. All are in **`<stdio.h>`**.
 - Every open file is handled through a **file pointer** of type `FILE *`.
 
-```mermaid
-flowchart LR
-    A["fopen: open file"] --> B["Read: fscanf/fgets/fread"]
-    A --> C["Write: fprintf/fputs/fwrite"]
-    B --> D["fclose: close file"]
-    C --> D
-```
+| Step | Function | Notes |
+|---|---|---|
+| **1. Open** | `FILE *fp = fopen("file.txt", "r");` | returns **`NULL` on failure — always check it** |
+| **2. Read** | `fscanf` (formatted) · `fgets` (a line) · `fgetc` (one char) · `fread` (binary block) | |
+| **3. Write** | `fprintf` · `fputs` · `fputc` · `fwrite` | |
+| **4. Position** | `fseek(fp, offset, origin)` · `ftell(fp)` · `rewind(fp)` | origin is `SEEK_SET`, `SEEK_CUR` or `SEEK_END` |
+| **5. Close** | `fclose(fp);` | **flushes the buffer** — skip it and the last writes may be lost |
+
+**The file modes are what most questions turn on:**
+
+| Mode | If the file exists | If it does not | Position |
+|---|---|---|---|
+| **`r`** | opens for reading | **fails, returns NULL** | start |
+| **`w`** | **erases all its contents** | creates it | start |
+| **`a`** | keeps the contents | creates it | **end** — appends |
+| **`r+`** | read **and** write | fails | start |
+| **`w+`** | read and write, **truncating it first** | creates it | start |
+| **`a+`** | read and append | creates it | end for writing |
+
+Add **`b`** (`rb`, `wb`) for **binary** files — the difference matters on Windows, where text
+mode translates line endings. **`w` silently destroys an existing file**, which is the trap
+in that table. Other points: **`EOF`** marks the end of input and is what `feof`/`fgetc`
+report; **`stdin`, `stdout` and `stderr`** are three `FILE *` streams opened automatically;
+and `fprintf(stderr, ...)` is used for errors because **stderr is unbuffered**.
 Every file operation follows the same pattern: open → work with it → close.
 
 ### Steps of file handling
@@ -3562,12 +3707,31 @@ def jpeg_to_png(folder, filename):
 - **Real-life analogy:** a TV remote button that you can re-program. Pressing the same button can run "volume up" today and "channel change" tomorrow, depending on what you stored in it.
 - Declaration: `return_type (*pointer_name)(parameter_types);` — the **parentheses around the name are essential**; without them, `int *f(int, int);` declares a **function that returns an `int*`**, not a pointer variable.
 
-```mermaid
-flowchart LR
-    A["Function pointer"] -->|"holds address of"| B["add function"]
-    A -->|"can be reassigned to"| C["subtract function"]
-    D["Caller"] -->|"calls through the pointer"| A
+```c
+int add(int a, int b)      { return a + b; }
+int subtract(int a, int b) { return a - b; }
+
+int (*op)(int, int);       /* a pointer to a function taking (int,int), returning int */
+
+op = add;        printf("%d", op(2, 3));   /* 5  - called through the pointer   */
+op = subtract;   printf("%d", op(2, 3));   /* -1 - same call site, new behaviour */
 ```
+
+| Point | Detail |
+|---|---|
+| **Declaration** | **`int (*op)(int, int);`** — the brackets around `*op` are essential; **`int *op(int,int)`** instead declares a *function returning an int pointer* |
+| **Assignment** | `op = add;` — a **function name is already its address**, so `&add` is the same thing |
+| **Calling** | `op(2, 3)` or the older explicit form `(*op)(2, 3)` |
+| **Why it exists** | it lets the **decision of which function to run be made at run time** |
+
+**A callback is simply a function pointer passed to another function**, so that the callee
+can call back into code the caller chose. The standard-library example everyone meets is
+**`qsort`**, whose last parameter is a comparison function — that is how one sorting routine
+sorts any type in any order. The other classic use is a **jump table**: an **array of function
+pointers** indexed by a menu choice or an opcode, which replaces a long `switch` and is how
+interrupt vectors and state machines are built. Function pointers are also how C programs
+achieve **polymorphism** — a struct holding function pointers is, in effect, a hand-built
+virtual table, which is exactly what C++ generates for you.
 The pointer can be pointed at any function with a **matching signature**, and the caller does not need to know which one until run time.
 
 ### Reading the declaration (very common MCQ style)
@@ -3763,13 +3927,9 @@ No previous question in this bank yet; likely patterns and how to answer them:
 - Every line starting with **`#`** is a **preprocessor directive**. Directives do **not** end with a semicolon.
 - It is the **first stage** of building a C program.
 
-```mermaid
-flowchart LR
-    A["Source code with # directives (.c)"] --> B["Preprocessor"]
-    B --> C["Expanded source, no # left (.i)"]
-    C --> D["Compiler (.s / .o)"]
-    D --> E["Linker (executable)"]
-```
+![The C compilation process: the source file goes to the preprocessor producing a .i file, then the compiler producing assembly .s, then the assembler producing object code .o, then the linker producing the executable](images/c-compilation-gfg.png)
+
+*Four stages, four intermediate files — and the preprocessor is the first of them, which is the point. **Preprocessor:** handles everything beginning with **`#`** before the compiler sees a single line of C. `#include` **pastes the header file's text in**; `#define` does **plain textual substitution** (it is **not** a variable and has **no type**); `#ifdef`/`#ifndef`/`#endif` include or discard whole blocks (**conditional compilation**, and the basis of include guards). The output `.i` file contains **no `#` lines at all**. **Compiler:** turns that into **assembly (`.s`)** and is where syntax and type errors appear. **Assembler:** turns assembly into **machine-code object files (`.o`)**. **Linker:** joins your object files with the **library code** and resolves every symbol — which is why calling an undefined function gives a **linker error, not a compiler error**, a standard exam distinction. On macro hygiene: because `#define` is textual, **always bracket the parameters** — `#define SQ(x) ((x)*(x))`, since `SQ(a+b)` would otherwise expand to `a+b*a+b`. Macros are **faster (no function call) but type-unsafe and debugged with difficulty**, unlike real functions. (Diagram: GeeksforGeeks, "Compiling a C Program: Behind the Scenes".)*
 The preprocessor is a **text substitution** stage — it does not understand C syntax or types the way the compiler does.
 
 ### Main kinds of directives
@@ -4006,10 +4166,36 @@ arr a3 = {10, 20, 30, 40};       // a3 is int[4]
 ```
 - Line-by-line: `ll` = `long long`; `stu` = `struct Students`; `ip` = `int *`; `arr` = "array of 4 ints".
 
-```mermaid
-flowchart LR
-    A["typedef struct {...} Student#59;"] --> B["Student s#59; (no need for 'struct' keyword)"]
+```c
+/* without typedef */            /* with typedef */
+struct Student { ... };          typedef struct { ... } Student;
+struct Student s1;               Student s1;      /* 'struct' no longer needed */
+
+typedef unsigned long ulong;     ulong x;
+typedef int* IntPtr;             IntPtr p, q;     /* careful: BOTH are pointers */
 ```
+
+| | **`typedef`** | **`enum`** | **`#define`** |
+|---|---|---|---|
+| What it does | gives an **existing type a new name** | creates a **new type of named integer constants** | **textual substitution** by the preprocessor |
+| Handled by | the **compiler** — so it is **type-checked** and respects scope | the compiler | the **preprocessor**, before compilation |
+| Creates a new type? | **no**, only an alias | **yes** | no |
+
+**`enum`:**
+
+```c
+enum Day { SUN, MON, TUE };          /* SUN=0, MON=1, TUE=2 automatically */
+enum Status { OK = 1, FAIL = 5, WARN };  /* WARN is 6 - counting resumes from FAIL */
+```
+
+The rules that get examined: **enumerator values start at 0 and increase by 1**; you may set
+any of them explicitly and **the next one continues from there**; the values are **`int`
+constants**, so they can be used in a `switch` and compared with integers; and **duplicate
+values are allowed** even though duplicate *names* are not.
+
+**Why prefer `typedef` and `enum` over `#define`:** both are **known to the compiler**, so
+they are type-checked, obey scope and are visible in a debugger, while `#define` is a blind
+text replacement that reports its mistakes as baffling errors elsewhere in the file.
 
 #### A complete program (GfG example)
 ```c
@@ -4225,12 +4411,18 @@ struct Good { int x; struct Good *p; };  // OK: pointer has fixed size (4 or 8 b
 ```
 - These pointers let separate structure instances **link together**, which is the foundation of linked lists, trees, and graphs.
 
-```mermaid
-flowchart LR
-    A["Node: data=10"] -->|"next"| B["Node: data=20"]
-    B -->|"next"| C["Node: data=30"]
-    C -->|"next"| D["NULL"]
+![A singly linked list: head points to node A, which points to B, then C, then D, whose next pointer is NULL, each node drawn as a data part and a next part](images/linked-list-singly.webp)
+
+*A **self-referential structure** is a struct containing a pointer **to its own type**, and that is what makes this chain possible:
+
+```c
+struct Node {
+    int data;
+    struct Node *next;   /* points to another Node */
+};
 ```
+
+Each box in the picture is one such node, split into its **data** field and its **next** pointer. Three facts the diagram makes concrete. **`head` is only a pointer to the first node, not a node itself** — lose it and the whole list is unreachable and leaked. **The last node's `next` is `NULL`**, which is how every traversal (`while (p != NULL) p = p->next;`) knows to stop. And the nodes are **not contiguous in memory** — each one is a separate `malloc`, linked only by the arrows, which is precisely why you **cannot jump to the 5th element** the way an array can: access is **O(n)**, but **insertion and deletion at a known position are O(1)**, because only pointers are rewritten and nothing has to be shifted. Note that the pointer must be declared as `struct Node *` and **not** as a `struct Node` member — a structure cannot contain an instance of itself, since its size would then be infinite. Use **`->`** to reach a member through a pointer (`p->data`), which is shorthand for `(*p).data`. (Diagram: GeeksforGeeks, "Linked List Data Structure".)*
 Each node knows only about the **next** node; there is no array-style direct indexing.
 
 ### Single-link vs multiple-link structures
@@ -4477,12 +4669,40 @@ No question in this topic's own list yet; likely patterns and how to answer them
 | 1 | 0 | 0 | 1 | 1 | 0 |
 | 1 | 1 | 1 | 1 | 0 | 0 |
 
-```mermaid
-flowchart TD
-    A["7 = 111"] --> B["7 & 4 = 100 = 4"]
-    A --> C["7 | 4 = 111 = 7"]
-    A --> D["7 ^ 4 = 011 = 3"]
 ```
+        7 = 0 1 1 1          4 = 0 1 0 0
+
+   7 & 4   0 1 1 1   AND    &  1 only when BOTH bits are 1
+           0 1 0 0
+           -------
+           0 1 0 0  =  4
+
+   7 | 4   0 1 1 1   OR     |  1 when EITHER bit is 1
+           0 1 0 0
+           -------
+           0 1 1 1  =  7
+
+   7 ^ 4   0 1 1 1   XOR    ^  1 only when the bits DIFFER
+           0 1 0 0
+           -------
+           0 0 1 1  =  3
+```
+
+| Operator | Meaning | Common use |
+|---|---|---|
+| **`&`** AND | 1 only if **both** bits are 1 | **masking** — `x & 1` tests whether x is odd; `x & mask` extracts bits |
+| **`\|`** OR | 1 if **either** is 1 | **setting** a bit — `x \| (1 << n)` |
+| **`^`** XOR | 1 if the bits **differ** | **toggling** a bit; **`x ^ x == 0`**, which is why XOR swaps and finds the non-repeating element |
+| **`~`** NOT | flips every bit | **`~x == -x-1`** in two's complement |
+| **`<<`** left shift | shifts left, filling with 0 | **`x << n` multiplies by 2ⁿ** |
+| **`>>`** right shift | shifts right | **`x >> n` divides by 2ⁿ** (integer division) |
+
+**The tricks worth memorising:** `x & 1` → **odd or even**; `x & (1 << n)` → **is bit n set**;
+`x | (1 << n)` → **set bit n**; `x & ~(1 << n)` → **clear bit n**; `x ^ (1 << n)` → **toggle
+bit n**; **`x & (x-1)` clears the lowest set bit**, so `x & (x-1) == 0` tests for a **power
+of 2**; and shifting is **much faster than `*` or `/`**. Two cautions: **`&` is bitwise while
+`&&` is logical** (`1 & 2` is 0, but `1 && 2` is true), and **shifting a negative number or
+by more than the type's width is undefined behaviour**.
 AND keeps only bits that are 1 in **both** numbers; OR keeps bits that are 1 in **either**; XOR keeps bits that **differ**.
 
 ### How to solve any bitwise question (steps)
@@ -4671,11 +4891,38 @@ No question in this topic's own list yet (related MCQs appear in Output Tracing 
 - Since functions already have external linkage by default, writing `extern` before a function declaration is **optional**.
 - GfG limit: "Only globally defined variables and functions can be accessed using extern. Local variables and objects with internal linkage (such as static variables) cannot be referenced using extern."
 
-```mermaid
-flowchart LR
-    A["src.c: int ext_var = 22#59;"] -.->|"declared as extern int ext_var in"| B["main.c: uses ext_var"]
-    B --> C["gcc main.c src.c -o main"]
+```c
+/* src.c  - the DEFINITION: allocates storage, exactly once in the program */
+int ext_var = 22;
+
+/* main.c - the DECLARATION: no storage, just a promise that it exists elsewhere */
+extern int ext_var;
+int main(void) { printf("%d", ext_var); }   /* prints 22 */
+
+/* build:  gcc main.c src.c -o main   <- the LINKER joins them */
 ```
+
+| | **Definition** | **Declaration (`extern`)** |
+|---|---|---|
+| Allocates memory | **yes** | **no** |
+| How many times allowed | **exactly once** in the whole program | **as many times as you like**, in any file |
+| Example | `int ext_var = 22;` | `extern int ext_var;` |
+
+**The three kinds of linkage** are the exam's framing of this:
+
+| Linkage | What it means | How to get it |
+|---|---|---|
+| **External** | the name is visible to **every file** in the program | a plain global variable or function — the default |
+| **Internal** | visible **only within its own source file** | prefix it with **`static`** |
+| **None** | visible only inside its block | any local variable |
+
+So **`static` at file scope means the opposite of what it means inside a function**: at file
+scope it **hides** the name from other files, while inside a function it **extends the
+lifetime** of a local. Two practical rules follow: put `extern` declarations in a **header
+file** and `#include` it, keeping the single definition in one `.c`; and **declaring a
+variable twice is fine, defining it twice is a linker error** ("multiple definition of").
+Functions are `extern` by default, which is why you can call a function defined in another
+file simply by declaring its prototype.
 `extern` tells the compiler "trust me, this exists elsewhere" — the **linker** then connects the two files.
 
 #### Example 1 — sharing a global variable (GfG)
@@ -4784,16 +5031,34 @@ gcc -o main firstFile.c secondFile.c
 ### The three build stages
 - Real compilation has **three stages** (GfG): **preprocessing** (comments removed, header code pasted, macros replaced) → **compiling** (source → machine code per file, function calls left unresolved) → **linking** (the linker matches each function call to its actual definition across all the compiled files, producing the final executable).
 
-```mermaid
-flowchart LR
-    A["main.c"] --> P1["Preprocess + Compile"]
-    B["src.c"] --> P2["Preprocess + Compile"]
-    P1 --> O1["main.o"]
-    P2 --> O2["src.o"]
-    O1 --> L["Linker"]
-    O2 --> L
-    L --> X["Executable: main"]
 ```
+   main.c ---> [ preprocess + compile + assemble ] ---> main.o  --+
+                                                                 |
+                                                                 +--> [ LINKER ] --> main
+                                                                 |                 (executable)
+    src.c ---> [ preprocess + compile + assemble ] ---> src.o  --+
+                                                                 |
+                            standard library (libc) -------------+
+```
+
+**Each `.c` file is compiled completely separately** — that is the key idea, and it is why a
+file can *use* `ext_var` while never seeing where it was defined. The compiler only needs
+the **declaration** to know the type; it leaves an unresolved reference in the `.o` file.
+The **linker** then matches every unresolved reference against the definitions in the other
+object files and the libraries, and only fails if a name is **missing or defined twice**.
+
+| Command | What it does |
+|---|---|
+| `gcc main.c src.c -o main` | compile both and link in one step |
+| `gcc -c main.c` | compile **only** — produces `main.o`, no linking |
+| `gcc main.o src.o -o main` | link the already-compiled objects |
+| `gcc -E main.c` / `-S` | stop after preprocessing / after generating assembly |
+
+**Why separate compilation matters:** change one file and only that file needs recompiling,
+which is what `make` automates. **Which errors come from where** is the standard question:
+a **missing semicolon or type mismatch is a compiler error**, while **"undefined reference
+to `foo`" is a linker error** — the call compiled fine, but no definition of `foo` was found
+anywhere. Forgetting `-lm` for `math.h` functions produces exactly that.
 - Separate compile commands (not from GfG): `gcc -c main.c` → `main.o`; `gcc -c src.c` → `src.o`; `gcc main.o src.o -o main`. Only changed files need recompiling.
 
 ### Header files tie it together
@@ -4872,11 +5137,31 @@ No question in this topic's own list yet; likely patterns and how to answer them
 - Syntax for explicit casting: `(target_type) value` — e.g. `float y = (float) x;`
 - Analogy: pouring water from a small glass (int) into a big jug (double) — nothing spills (safe). Pouring from the big jug into the small glass — some spills (data lost).
 
-```mermaid
-flowchart LR
-    A["int x = 15"] -->|"implicit: mixed with float"| B["becomes float for the calculation"]
-    A -->|"explicit: (float)x"| C["float y = 15.0"]
+| | **Implicit** (type promotion / coercion) | **Explicit** (type casting) |
+|---|---|---|
+| Who does it | the **compiler, automatically** | **you**, in the code |
+| Syntax | none — it just happens | **`(type) expression`**, e.g. `(float)x` |
+| Direction | normally **smaller type → larger type** (widening), so no data is lost | **either way**, including narrowing |
+| Risk | low | **data loss** — `(int)3.99` is **3**, truncated, not rounded |
+
+**The promotion order** the compiler follows when types are mixed in one expression:
+**`char`/`short` → `int` → `unsigned int` → `long` → `unsigned long` → `float` → `double`
+→ `long double`** — everything is converted up to the largest type present.
+
+```c
+int   a = 5, b = 2;
+float r1 = a / b;           /* 2.0  - BOTH are int, so int division happens FIRST */
+float r2 = (float)a / b;    /* 2.5  - a is cast first, so b is promoted too       */
+int   n  = (int)3.99;       /* 3    - truncates towards zero, never rounds        */
+char  c  = (char)321;       /* overflow - only the low byte survives              */
 ```
+
+**`r1` is the classic exam line.** The cast on the left of the `=` comes **too late**: `a / b`
+is evaluated as integer division giving 2, and only *that* is converted to 2.0. You must cast
+**inside** the expression, before the division. The other two traps: **casting a `float` to
+`int` truncates rather than rounds** (use `round()` if you want rounding), and casting into a
+**smaller type silently discards the high bits**, which can turn a large positive number
+negative.
 
 ### Two types at a glance
 | | Implicit (automatic) | Explicit (manual cast) |
@@ -5071,13 +5356,33 @@ No question in this topic's own list yet (related output questions sit under Ope
 - Both functions live in **`<stdio.h>`** (standard input/output header).
 - Analogy: a form with blanks — "Name: ____ Age: ____". The specifier tells what kind of answer fits each blank.
 
-```mermaid
-flowchart LR
-    A["printf / scanf"] --> B["%d int"]
-    A --> C["%f float"]
-    A --> D["%c char"]
-    A --> E["%s string"]
-```
+| Specifier | Type | Note |
+|---|---|---|
+| **`%d`** / `%i` | `int` | |
+| **`%u`** | `unsigned int` | |
+| **`%f`** | `float` **and** `double` in `printf` | but **`scanf` needs `%lf` for a `double`** |
+| **`%lf`** | `double` | |
+| **`%c`** | `char` | |
+| **`%s`** | string (`char[]`) | |
+| **`%p`** | pointer / address | |
+| **`%x`** / `%o` | hexadecimal / octal | |
+| **`%e`** | scientific notation | |
+| **`%%`** | a literal `%` | |
+| **`%ld`** / `%lld` | `long` / `long long` | |
+
+**Formatting:** `%5d` sets a **minimum width of 5**, right-aligned; **`%-5d`** left-aligns;
+**`%.2f` fixes 2 decimal places**; `%8.2f` combines width and precision; `%05d` pads with
+zeros.
+
+**The `scanf` rules that cost most marks.** **Every `scanf` argument needs `&`** —
+`scanf("%d", &x)` — **except a string**, because an array name is already an address:
+`scanf("%s", name)`. **`%s` stops at the first whitespace**, so it cannot read a full name
+with a space — use `fgets` or `scanf("%[^\n]", s)`. A leftover **newline in the input buffer**
+makes the next `%c` read `'\n'` instead of waiting, which is why `scanf(" %c")` with a
+**leading space** is written. And **mismatching the specifier to the type is undefined
+behaviour**: `%d` on a float prints garbage, and `scanf("%f", &someDouble)` silently corrupts
+memory. `printf` **returns the number of characters printed**; `scanf` returns **how many
+items it successfully read**, which is the correct way to detect bad input.
 
 ### Common specifiers (GfG table)
 | Specifier | Type |
@@ -5292,13 +5597,31 @@ a + b = c;                      // semantic error: lvalue required
 - C does **not** have built-in exception handling like `try`/`catch`. Instead, programs check **return values**, set/read the global `errno` variable, or use small helper functions.
 - GfG: error handling in C "relies on function return values, error codes, and the global `errno` variable".
 
-```mermaid
-flowchart LR
-    A["Library call fails"] --> B["Sets errno / returns -1 or NULL"]
-    B --> C{"Program checks it"}
-    C -->|"error found"| D["perror / strerror / exit"]
-    C -->|"no error"| E["Continue normally"]
+| Tool | Header | What it does |
+|---|---|---|
+| **`errno`** | `<errno.h>` | a global int that library functions **set to an error code** on failure (`ENOENT` no such file, `EACCES` permission denied, `ENOMEM` out of memory) |
+| **`perror("msg")`** | `<stdio.h>` | prints **`msg: <description of errno>`** to **stderr** |
+| **`strerror(errno)`** | `<string.h>` | **returns** that description as a string, so you can log or format it yourself |
+| **`exit(status)`** | `<stdlib.h>` | ends the program, **flushing buffers and closing files**; **`EXIT_SUCCESS` (0)** or **`EXIT_FAILURE`** |
+| **`assert(expr)`** | `<assert.h>` | if `expr` is false, **aborts with the file and line number** — for **programmer bugs**, and it is **removed entirely when `NDEBUG` is defined** |
+
+```c
+FILE *fp = fopen("data.txt", "r");
+if (fp == NULL) {                 /* ALWAYS check the return value first */
+    perror("Cannot open data.txt");    /* -> Cannot open data.txt: No such file... */
+    exit(EXIT_FAILURE);
+}
 ```
+
+**C has no exceptions** — that is the fact behind this whole topic. Every library function
+signals failure through its **return value** (`NULL` from `fopen`/`malloc`, `-1` from most
+system calls, `EOF` from input functions), and **the caller is responsible for checking it**;
+nothing is thrown and nothing stops automatically. Two rules follow. **Check `errno` only
+immediately after a call has already indicated failure** — a successful call may leave it
+holding an old value, so `errno` alone is not a reliable test. And keep the two mechanisms
+apart: **`errno`/`perror` are for expected runtime conditions** a user can cause (a missing
+file, a full disk), while **`assert` is for conditions that should be impossible** if the
+code is correct — which is why it is compiled out of release builds.
 
 #### Steps of error handling in C
 1. Call a library function (e.g. `fopen`, `malloc`).
@@ -5497,11 +5820,34 @@ int main(int argc, char *argv[]) { ... }
 - Arguments are separated by **spaces**; an argument that contains spaces must be put in **quotes** (GfG).
 - Every argument arrives as a **string** — even numbers. `"10"` must be converted with `atoi()`/`atof()` before doing arithmetic.
 
-```mermaid
-flowchart LR
-    A["./program hello world"] --> B["argc = 3"]
-    A --> C["argv 0 = program, argv 1 = hello, argv 2 = world"]
+```c
+int main(int argc, char *argv[])
+
+/*  $ ./program hello world                                        */
+/*                                                                 */
+/*    argc = 3          <- the COUNT, and it INCLUDES the program  */
+/*    argv[0] = "./program"   <- the program name itself           */
+/*    argv[1] = "hello"                                            */
+/*    argv[2] = "world"                                            */
+/*    argv[3] = NULL          <- the array is NULL-terminated      */
+*/
 ```
+
+| Item | Meaning |
+|---|---|
+| **`argc`** | **argument count** — **always at least 1**, because `argv[0]` is the program name |
+| **`argv`** | **argument vector** — an array of **strings**, ending with a `NULL` pointer |
+| **`argv[0]`** | the program's own name as typed |
+| **`getenv("PATH")`** | reads an **environment variable**, returning a string or **`NULL`** if it is not set (`<stdlib.h>`) |
+
+**The trap is that every argument arrives as a string, never as a number.** Running
+`./prog 25` gives you `argv[1] == "25"`, the two characters '2' and '5' — so you must convert
+it with **`atoi`** or, better, **`strtol`**, which can report a bad conversion. Two more
+points: **always check `argc` before touching `argv[1]`**, or a user who supplies no arguments
+walks you straight off the end of the array; and the shell has already **split the command
+line on whitespace and expanded wildcards** before your program starts, which is why
+`./prog *.txt` may arrive as many arguments, and why an argument containing a space must be
+quoted.
 
 #### Memory picture
 ```
