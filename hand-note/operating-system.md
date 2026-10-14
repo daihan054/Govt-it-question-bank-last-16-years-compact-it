@@ -459,16 +459,9 @@ Response time            = time of FIRST response - Arrival time
 - Long-term scheduler is almost absent in time-sharing systems like Windows/Unix (GfG).
 - The ready queue is usually stored as a **linked list** of PCBs (header points to first and last PCB) (not from GfG).
 
-```mermaid
-flowchart LR
-    J["Job queue (disk)"] -->|"long-term scheduler"| R["Ready queue (memory)"]
-    R -->|"short-term scheduler + dispatcher"| C["CPU"]
-    C -->|"time slice over"| R
-    C -->|"I/O request"| W["Waiting / I/O queue"]
-    W --> R
-    R -->|"medium-term: swap out"| D["Swapped out (disk)"]
-    D -->|"swap in"| R
-```
+![Process scheduling queues diagram: new processes enter the job queue, the long-term scheduler admits them to the ready queue, the short-term scheduler dispatches from the ready queue to the CPU, and processes that request I/O move to device queues before returning to the ready queue](images/scheduling-queues.webp)
+
+*Three schedulers, each at a different point and running at a different speed. The **long-term (job) scheduler** decides **which jobs enter the system at all**, so it controls the **degree of multiprogramming**; it runs rarely (seconds or minutes) and many modern time-sharing systems do not have one. The **short-term (CPU) scheduler** picks which ready process gets the CPU next; it runs **every few milliseconds**, so it must be fast. The **medium-term scheduler** does **swapping** — it removes a blocked or low-priority process from memory to disk and brings it back later, reducing the degree of multiprogramming temporarily. One distinction that gets asked: **the scheduler decides *who* runs next, the dispatcher is what actually hands over the CPU** (context switch, switch to user mode, jump to the right instruction), and the time that handover takes is the **dispatch latency**. (Diagram: GeeksforGeeks, "Process Schedulers in Operating System".)*
 
 ### Preemptive vs non-preemptive (GfG)
 | Aspect | Preemptive | Non-preemptive |
@@ -3578,12 +3571,9 @@ Container     : engine asks the ALREADY-RUNNING host kernel "start this process"
 | Best for | Different OSes, strong isolation, legacy apps, malware analysis | Microservices, CI/CD, fast deployment |
 | Host OS | Any | Mostly Linux-based containers (Windows/Mac run them via a small VM or WSL2) |
 
-```mermaid
-flowchart TD
-    K["Host OS Kernel"] --> C1["Container 1 - App A"]
-    K --> C2["Container 2 - App B"]
-    K --> C3["Container 3 - App C"]
-```
+![Side-by-side stack comparison. Virtual Machines: Infrastructure, then Host OS, then Hypervisor, then three stacks each containing a Guest OS, Bins/Lib and an App. Containers: Infrastructure, then OS, then Docking (Docker) Engine, then three stacks each containing only Bins/Lib and an App](images/vm-vs-container.png)
+
+*Compare the two towers and one row is the whole answer: **the VM side has a Guest OS in every stack; the container side has none**. Containers **share the host kernel** through the container engine and package only the application plus its libraries, which is why they are **megabytes and start in seconds**, while a VM carries a full operating system and is **gigabytes and starts in minutes**. The trade-off is **isolation**: a hypervisor gives each VM genuinely separate hardware-level isolation and lets you run a **different OS** in each, whereas containers share one kernel, so a kernel-level compromise reaches them all and you **cannot run Windows containers on a Linux kernel**. Rule of thumb: **containers for density and speed, VMs when you need strong isolation or a different OS**. (Diagram: GeeksforGeeks, "Difference between Virtual Machines and Containers".)*
 All containers share ONE kernel - that is exactly why they are lighter than VMs, each of which needs its own OS.
 
 ### Docker
