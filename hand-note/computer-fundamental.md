@@ -220,15 +220,20 @@ Example answer: **SMTP** — Simple Mail Transfer Protocol. It is an application
 - The 2026 Bengali written items ("RAIN, FRAME, NAME, HEART") are garbled in the question text; answer them as "write the expanded form" — if the words are not real computer acronyms, say so and expand any that are (verify).
 
 ### Most-asked families (memory map)
-```mermaid
-flowchart TD
-  A["Acronyms"] --> N["Network: HTTP, SMTP, DHCP, DNS"]
-  A --> H["Hardware: CPU, RAM, BIOS, USB"]
-  A --> F["Files: JPEG, PNG, ASCII"]
-  A --> S["Software: API, GUI, SQL"]
-  A --> M["Memory: ROM, PROM, EPROM, EEPROM"]
-  A --> B["Bangladesh / Telecom: BTRC, VSAT, LTE, WiMAX"]
-```
+| Group | Acronyms you must know cold |
+|---|---|
+| **Network** | **HTTP** HyperText Transfer Protocol · **SMTP** Simple Mail Transfer Protocol · **DHCP** Dynamic Host Configuration Protocol · **DNS** Domain Name System · **FTP**, **TCP/IP**, **ARP**, **ICMP**, **VPN** |
+| **Hardware** | **CPU** Central Processing Unit · **RAM** Random Access Memory · **BIOS** Basic Input Output System · **USB** Universal Serial Bus · **ALU**, **CU**, **SMPS**, **UPS**, **SSD**, **HDD** |
+| **File formats** | **JPEG** Joint Photographic Experts Group · **PNG** Portable Network Graphics · **ASCII** American Standard Code for Information Interchange · **PDF**, **GIF**, **MPEG** |
+| **Software** | **API** Application Programming Interface · **GUI** Graphical User Interface · **SQL** Structured Query Language · **OS**, **IDE**, **DBMS**, **CLI** |
+| **Memory family** | **ROM** Read Only Memory · **PROM** Programmable ROM · **EPROM** Erasable PROM (erased by **UV light**) · **EEPROM** Electrically Erasable PROM · **SRAM**, **DRAM**, **Cache** |
+| **Bangladesh / telecom** | **BTRC** Bangladesh Telecommunication Regulatory Commission · **BTCL** Bangladesh Telecommunications Company Limited · **BSCCL** Bangladesh Submarine Cable Company Limited · **VSAT** Very Small Aperture Terminal · **LTE** Long Term Evolution · **WiMAX** Worldwide Interoperability for Microwave Access |
+
+**The one that is asked most often is the ROM family in order** — **ROM → PROM → EPROM →
+EEPROM** — because each step makes it a little more rewritable: ROM is fixed at manufacture,
+PROM can be written **once** by the buyer, EPROM is erasable with **ultraviolet light**, and
+EEPROM is erasable **electrically, byte by byte, in place** (which is what flash memory and
+the modern BIOS chip are built on).
 Study in groups. Most exam full forms fall into these groups.
 
 ### Close-pair comparison tables (exam favourite)
@@ -358,12 +363,9 @@ Study in groups. Most exam full forms fall into these groups.
 4. The CPU processes it using memory.
 5. The result is sent to an output device (monitor, printer, speaker), which turns it back into something a human can see or hear.
 
-```mermaid
-flowchart LR
-  IN["Input: keyboard, scanner, OCR"] --> CPU["CPU"]
-  CPU --> OUT["Output: monitor, printer, plotter"]
-  IO["Input/Output: touchscreen, USB drive"] <--> CPU
-```
+![Input and output devices arranged in a ring: keyboard, mouse, scanner and joystick on the input side, microphone shown with them, and printer, speaker and monitor on the output side](images/io-devices-gfg.webp)
+
+*The rule that decides which side a device belongs on is simply **which way the data moves relative to the computer**. **Input devices send data in** — keyboard, mouse, scanner, joystick, microphone, OCR/OMR/MICR readers, barcode scanner, light pen, webcam. **Output devices send data out** — monitor, printer, plotter, speaker, projector. The ones exams like to catch you on are the **both/I-O devices**, which do each in turn: a **touchscreen** (you touch it and it displays), a **modem**, a **network card**, a **USB drive or hard disk**, and a **headset**. Remember also that **OMR reads marks** (filled bubbles on an answer sheet), **OCR reads printed or written characters** and converts them to text, and **MICR reads the magnetic ink numbers on a bank cheque** — that last one is the standard banking-exam question. (Diagram: GeeksforGeeks, "Input and Output Devices".)*
 Input devices send data in, output devices show results, and some devices do both.
 
 ### Input devices (GfG classification)
@@ -612,20 +614,24 @@ Worked example 4 — "pixel number 130": a single number is **not** a resolution
 - **Charles Babbage** = Father of the Computer. "Father of the **modern** computer": Alan Turing (theory, Turing machine) or John von Neumann (stored-program architecture) — both are seen in answer keys; write Babbage for "father of computer" and **Alan Turing** for "father of modern computer / computer science" (bank answer, not from GfG; verify the option list).
 - **Stored-program concept** = program and data kept in the same memory → von Neumann architecture (EDVAC/EDSAC).
 
-```mermaid
-timeline
-  title Key milestones
-  4000 BCE : Abacus
-  1642 : Pascaline
-  1830s : Analytical Engine (Babbage)
-  1890 : Hollerith tabulator
-  1944 : Harvard Mark I
-  1946 : ENIAC
-  1951 : UNIVAC I
-  1971 : Intel 4004 microprocessor
-  1981 : IBM PC
-  1989 : WWW proposed
-```
+| Year | Milestone | Who, and why it matters |
+|---|---|---|
+| **~4000 BCE** | **Abacus** | the **first counting device** |
+| **1642** | **Pascaline** | **Blaise Pascal** — first **mechanical calculator** (addition and subtraction) |
+| **1830s** | **Analytical Engine** | **Charles Babbage**, the **"Father of the Computer"** — the first design with input, store, mill and output; **Ada Lovelace** wrote its algorithm and is the **first programmer** |
+| **1890** | **Tabulating machine** | **Herman Hollerith** — **punched cards** for the US census; his company became **IBM** |
+| **1944** | **Harvard Mark I** | first large-scale **automatic digital** computer |
+| **1946** | **ENIAC** | **Eckert and Mauchly** — first general-purpose **electronic** computer, **18,000 vacuum tubes** |
+| **1949** | **EDSAC / EDVAC** | first **stored-program** computers — the **von Neumann architecture** |
+| **1951** | **UNIVAC I** | first **commercially sold** computer |
+| **1971** | **Intel 4004** | the **first microprocessor** — a whole CPU on one chip, which starts the 4th generation |
+| **1981** | **IBM PC** | the personal computer becomes a standard |
+| **1989** | **World Wide Web** | **Tim Berners-Lee** at **CERN** proposes HTTP, HTML and the URL |
+
+**The names examiners reuse:** **Charles Babbage** — Father of the Computer; **Ada Lovelace**
+— first programmer; **John von Neumann** — stored-program concept; **Tim Berners-Lee** — the
+WWW (not the Internet, which grew out of **ARPANET**, 1969); **Herman Hollerith** — punched
+cards and the origin of IBM.
 
 ### Five generations
 | Gen | Years | Technology | Language / features | Examples |
@@ -661,13 +667,9 @@ timeline
 | VLSI (very large) | 100,000–1 million+ | 4th |
 | ULSI (ultra large) | millions+ | 5th |
 
-```mermaid
-flowchart LR
-  G1["1st: Vacuum tube"] --> G2["2nd: Transistor"]
-  G2 --> G3["3rd: IC"]
-  G3 --> G4["4th: Microprocessor VLSI"]
-  G4 --> G5["5th: AI ULSI"]
-```
+![Evolution of computers across five generations: first 1940-1956 vacuum tubes, second 1956-1963 transistors, third 1964-1971 integrated circuits, fourth 1971-present microprocessors, and future generation using artificial intelligence](images/computer-generations-gfg.webp)
+
+***The one thing that defines each generation is its switching component** — memorise that and the dates follow. **1st (1940-56): vacuum tubes** — huge, hot, used machine language; ENIAC and UNIVAC I. **2nd (1956-63): transistors** — smaller and far more reliable, assembly and early COBOL/FORTRAN. **3rd (1964-71): integrated circuits (SSI/MSI)** — many transistors on one chip, keyboards and monitors arrive, high-level languages. **4th (1971-present): the microprocessor (LSI/VLSI)** — the whole CPU on one chip, starting with the **Intel 4004 in 1971**, which is what made the personal computer possible. **5th: ULSI and artificial intelligence** — parallel processing, natural-language interfaces, quantum research. Note the generation numbers are about **hardware technology, not speed**, which is why "4th generation" still covers today's machines. (Diagram: GeeksforGeeks, "Generations of Computer".)*
 Each generation makes computers smaller, faster and cheaper. Remember the four keywords: tube, transistor, IC, microprocessor.
 
 ### How to write "What is a computer generation? Describe the features" (written, step by step)
@@ -853,14 +855,11 @@ Expected output: `Hello`. If you write `printf("Hello\n")` without `;`, the comp
 | One mnemonic → one machine instruction | One statement → many machine instructions |
 | Simple, fast | Complex (lexical, syntax, semantic analysis, optimisation) |
 
-```mermaid
-flowchart TD
-  H["High-level code"] --> C["Compiler / Interpreter"]
-  A["Assembly code"] --> AS["Assembler"]
-  C --> M["Machine code"]
-  AS --> M
-  M --> CPU["CPU runs it"]
-```
+![A compiler takes high level language and produces machine language](images/compiler-flow-gfg.png)
+
+![An interpreter takes high level language and produces machine language](images/compiler-vs-interpreter-gfg.png)
+
+*There are **three language translators**, and the exam tests the differences between them. A **compiler** reads the **whole program at once** and produces a separate **object/executable file**; it reports **all the errors together**, and once compiled the program runs **fast and without the compiler present** (C, C++). An **interpreter** translates and executes **one statement at a time**, keeps **no executable file**, **stops at the first error** — which makes debugging easier — and is **slower**, because translation happens again every run (Python, older BASIC). An **assembler** is the third one, and it is different in kind: it converts **assembly language** (mnemonics like `MOV`, `ADD`) into **machine code**, one line to roughly one instruction. Java sits between the two models: `javac` **compiles to bytecode**, and the **JVM then interprets or JIT-compiles** it — which is exactly what makes Java platform-independent. In every case the final product is **machine code (0s and 1s), the only thing the CPU can actually run**. (Diagrams: GeeksforGeeks, "Difference between Compiler and Interpreter".)*
 Everything must end as machine code before the CPU can run it.
 
 ### Other MCQ facts
@@ -952,18 +951,25 @@ Everything must end as machine code before the CPU can run it.
 - They depend on each other: hardware is useless without software, and software needs hardware to run. (Table rows except the first are not from GfG.)
 
 ### Classification at a glance
-```mermaid
-flowchart TD
-  SW["Software"] --> SYS["System software"]
-  SW --> APP["Application software"]
-  SYS --> OS["Operating system"]
-  SYS --> LP["Language processors"]
-  SYS --> DD["Device drivers"]
-  SYS --> UT["Utility software"]
-  SYS --> FW["Firmware"]
-  APP --> GP["General purpose: Word, Excel, browser"]
-  APP --> CU["Customized: bank, railway, airline system"]
-```
+| | **System software** | **Application software** |
+|---|---|---|
+| Purpose | runs and manages the **computer itself** | does a **job for the user** |
+| Who it serves | the hardware and the other software | the person at the keyboard |
+| When it runs | **starts with the machine** and runs all the time | started by the user, when needed |
+| Written in | usually low-level / C | usually high-level languages |
+| Can you work without it? | **no** — the machine will not run | yes — it is optional |
+
+**System software** splits into: the **operating system** (Windows, Linux, Android — the
+master control program); **language processors** (compiler, interpreter, assembler);
+**device drivers** (which teach the OS to speak to one specific piece of hardware);
+**utility software** (antivirus, disk defragmenter, backup, compression — housekeeping tools);
+and **firmware** (software burned into ROM, such as the **BIOS/UEFI** — the thing that makes
+firmware special is that it lives **on the hardware itself**, not on the disk).
+
+**Application software** splits into **general purpose** (one package, many users — MS Word,
+Excel, a browser, Photoshop) and **customised / tailor-made** (written for one organisation —
+a bank's core banking system, a railway reservation system, an airline booking system).
+A third category worth naming is **utility**, which sits awkwardly between the two.
 
 ### System software
 - GfG: system software "operates directly on computer hardware and provides basic functionality to both users and other software". It is the **interface between hardware and applications**, because hardware understands only 0/1. MCQ: "programs that help the computer manage its tasks and devices" = **system software**.
@@ -1020,12 +1026,9 @@ flowchart TD
 - Functions: **process** (CPU scheduling), **memory**, **file**, **device (I/O)** management, **security** (login, permissions), **user interface** (GUI/CLI), error detection and job accounting. (See the OS topic in the future list.)
 - Examples by device: Windows/macOS/Linux (PC), Android/iOS (phone), Windows Server/Linux (server), RTOS (embedded).
 
-```mermaid
-flowchart TD
-  U["User"] --> A["Application software"]
-  A --> S["System software: OS, drivers"]
-  S --> H["Hardware"]
-```
+![Layered view of a computer: users at the top, then application programs such as a text editor, compiler and database system, then the Operating System, then Hardware at the bottom](images/os-diagram-gfg.webp)
+
+*The layers, top to bottom, and **each one only talks to its neighbours**. **Users** work with **application programs**; the applications never touch the hardware directly but ask the **operating system** through **system calls**; and only the OS, running in **privileged (kernel) mode**, actually drives the **hardware**. That separation is the whole reason an OS exists: a word processor does not need to know what brand of printer or disk you own, and one misbehaving application cannot crash the machine. It also explains the exam definition of an OS as **"an interface between the user and the hardware"** and as a **resource manager** for CPU, memory, files and devices. (Diagram: GeeksforGeeks, "Introduction of Operating System".)*
 Users work with apps. Apps work through system software. System software controls the hardware.
 
 ### Advantages and disadvantages
@@ -1133,14 +1136,21 @@ Users work with apps. Apps work through system software. System software control
 4. **Rank** — an algorithm orders matching pages by relevance (Google's original idea: **PageRank** — not from GfG).
 5. **Display** — results appear on the **SERP** (Search Engine Results Page).
 
-```mermaid
-flowchart LR
-  C["Crawler / spider"] --> I["Index (database)"]
-  Q["User query"] --> P["Parse query"]
-  P --> I
-  I --> R["Ranking algorithm"]
-  R --> S["SERP results"]
-```
+| Stage | What happens | When it happens |
+|---|---|---|
+| **1. Crawling** | a **crawler / spider / bot** follows links across the web and downloads pages | **continuously, in the background** |
+| **2. Indexing** | the words and metadata of each page are stored in a huge **inverted index** (word → list of pages) | background |
+| **3. Query parsing** | your typed words are cleaned, split and matched against that index | **the moment you press Enter** |
+| **4. Ranking** | a **ranking algorithm** orders the matches by relevance and authority (keywords, links, freshness, location, personalisation) | instantly |
+| **5. SERP** | the **Search Engine Results Page** is returned | instantly |
+
+**The point that explains why search feels instant:** steps 1 and 2 happen **long before you
+search**. The engine is **never searching the web when you query it — it is searching its own
+pre-built index**, which is why results come back in milliseconds. Related terms: **SEO**
+(Search Engine Optimization) is the practice of making a page rank higher; **PageRank** was
+Google's original idea of counting links as votes; the **deep web** is everything a crawler
+cannot reach (login-protected pages, databases); and a **meta search engine** has no index of
+its own and simply queries several other engines.
 
 #### History (GfG)
 | Year | Search engine |
@@ -1196,14 +1206,9 @@ flowchart LR
 | OCR and OMR | Text recognition / mark recognition |
 | Internet | Global network of networks using TCP/IP |
 
-```mermaid
-flowchart LR
-  U["User types URL / keyword"] --> B["Browser"]
-  B --> D["DNS"]
-  D --> S["Web server"]
-  S --> B
-  B --> P["Page shown"]
-```
+![DNS resolution in eight numbered steps: the client queries the DNS resolver, which asks the Root Server who handles .org, is told the TLD server, asks the TLD server where geeksforgeeks.org is, is told the authoritative name server, asks it for the IP address, and finally returns 185.199.209.253 to the client](images/dns-resolution-gfg.webp)
+
+*What really happens between typing an address and seeing a page. The browser cannot use a name — it needs an **IP address** — so it asks a **DNS resolver** (usually your ISP's). If the resolver has no cached answer it walks the hierarchy: **(2-3)** ask a **Root server**, which says which **TLD server** handles `.org`; **(4-5)** ask that **TLD server**, which names the domain's **authoritative name server**; **(6-7)** ask the authoritative server, which returns the real IP; **(8)** the resolver hands the address back. Only then does the browser open a **TCP connection to that IP on port 80/443**, send an **HTTP(S) request**, receive the HTML, and fetch the CSS, JS and images before rendering the page. Caching is why this is fast in practice — the browser, the OS and the resolver all keep answers until the **TTL** expires. DNS runs on **port 53**, and this name-to-IP lookup is exactly what **DNS spoofing/pharming** attacks. (Diagram: GeeksforGeeks, "Domain Name System (DNS)".)*
 The browser asks DNS for the address, the server replies, and the browser shows the page.
 
 ### Advantages and disadvantages of search engines (GfG)
@@ -1425,14 +1430,22 @@ Offline:  Mains --------------------------------------> Load   (normal)
 | Maintenance | Provider | Own staff |
 | Internet needed | Yes | Not necessarily |
 
-```mermaid
-flowchart TD
-  U["Utility power"] --> UPS["UPS + batteries"]
-  G["Generator"] --> UPS
-  UPS --> R["Racks: servers, storage, network"]
-  C["Cooling"] --> R
-  D["DCIM monitors all"] --> R
-```
+| Subsystem | What it provides | Key terms |
+|---|---|---|
+| **Power** | **utility mains** as the normal source, a **diesel generator** for long outages, and a **UPS with batteries** to bridge the gap while the generator starts | **N+1 redundancy**, dual feed, **PDU** (power distribution unit), **ATS** (automatic transfer switch) |
+| **Cooling** | keeps equipment at roughly **18-27 °C** and controlled humidity | **CRAC/CRAH** units, **hot aisle / cold aisle** layout, raised floor, in-row cooling |
+| **IT equipment** | **racks (42U standard)** holding rack/blade servers, storage arrays and network gear | **1U = 1.75 inches**, top-of-rack switch, structured cabling |
+| **Network** | redundant internet links and internal switching fabric | dual ISPs, core/distribution/access layers |
+| **Monitoring and management** | **DCIM** (Data Center Infrastructure Management) watches power, temperature, humidity and capacity | **PUE** (Power Usage Effectiveness) |
+| **Safety and security** | fire detection and gas suppression, CCTV, biometric access, 24x7 staffing | — |
+
+**Two numbers that get asked.** **PUE = total facility power ÷ IT equipment power** — a
+perfect data centre would be **1.0**, a good modern one is about **1.2-1.5**, and anything near
+2.0 means half the electricity is going to cooling and losses rather than computing. And the
+**Uptime Institute tiers**: **Tier I ~99.671%** uptime (no redundancy), **Tier II ~99.741%**,
+**Tier III ~99.982%** (concurrently maintainable — you can service any component without
+shutting down), **Tier IV ~99.995%** (fault tolerant). Banks and telecoms normally require
+**Tier III or above**, plus a geographically separate **DR (disaster recovery) site**.
 Power and cooling protect the racks, and DCIM watches everything.
 
 ### Common exam traps & quick MCQ facts
@@ -1526,15 +1539,9 @@ Power and cooling protect the racks, and DCIM watches everything.
 5. The block gets its **hash** and stores the **previous block's hash** → it is **linked** to the chain.
 6. Every node **updates its copy** of the ledger; the transaction is now permanent.
 
-```mermaid
-flowchart LR
-  T["1. Transaction requested"] --> BR["2. Broadcast to P2P nodes"]
-  BR --> V["3. Nodes verify"]
-  V --> BL["4. Put in a new block"]
-  BL --> C["5. Consensus: PoW or PoS"]
-  C --> L["6. Block linked by hash"]
-  L --> U["7. All copies updated"]
-```
+![Three network shapes compared: a centralized network with one hub, a decentralized network with several hubs, and a distributed network where every node connects to several others with no hub at all](images/blockchain-chain-gfg.png)
+
+*Start with the picture, because it explains *why* blockchain exists. A **centralized** network has **one authority** everyone must trust and **one point of failure**; a **distributed** network has **no centre at all** — every node holds a **full copy of the ledger**, so there is nothing to bribe, nothing to take down, and no single owner. Blockchain is that distributed shape plus a rule for agreeing. The transaction cycle on it runs: **(1)** a transaction is requested; **(2)** it is **broadcast to the P2P nodes**; **(3)** the nodes **verify** it; **(4)** it is bundled into a **new block**; **(5)** the network reaches **consensus** — **PoW** (solve a hard puzzle; costly in electricity) or **PoS** (stake your coins; far cheaper); **(6)** the block is **linked by storing the previous block's hash**; **(7)** every copy updates. That hash link is what makes it **immutable**: change one old transaction and that block's hash changes, which breaks every block after it, and the rest of the network simply rejects your copy. (Diagram: GeeksforGeeks, "Blockchain Technology Introduction".)*
 
 ### Consensus: Proof of Work vs Proof of Stake (GfG)
 - **Proof of Work (PoW):** miners compete to solve a hard math puzzle using computing power; first solver adds the block and gets a **block reward**. Bitcoin uses PoW with **SHA-256**.
@@ -1673,12 +1680,9 @@ flowchart LR
 - **Four key functions (MCQ):** **Input → Processing → Output → Storage** (IPOS cycle).
 - The word "computer" comes from "compute" = to calculate.
 
-```mermaid
-flowchart LR
-  I["Input: data in"] --> P["Processing: CPU"]
-  P --> O["Output: result"]
-  P <--> S["Storage: save for later"]
-```
+![Components of a computer: the Input Unit feeds the CPU, which contains the Control Unit, the ALU and internal memory (registers), connected by data paths and control paths to main memory and secondary storage, with results going to the Output Unit](images/computer-components-gfg.webp)
+
+*The **IPO cycle — Input, Process, Output, with Storage alongside** — drawn properly. The box in the middle is the **CPU**, and it has exactly three parts worth naming: the **ALU**, which does the **arithmetic and logic**; the **Control Unit**, which **fetches, decodes and directs** but computes nothing itself; and the **registers (internal memory)**, the fastest storage in the machine. Follow the two kinds of line: the **solid data path** carries the actual values, while the **dashed control path** carries the CU's instructions — that is the difference between data and control signals. Note also the two memory levels below: **main memory (RAM)** is volatile working space, **secondary storage** is the permanent copy. **CPU = ALU + CU + registers** is the single most asked fact in this topic. (Diagram: GeeksforGeeks, "Functional Components of a Computer".)*
 
 ### Computer vs computer system (written)
 | Point | Computer | Computer system |
@@ -1889,16 +1893,28 @@ flowchart LR
 5. **Smallest in a list (MCQ):** compare by the order above — e.g. among GB, TB, PB, EB the smallest is **GB**. Smallest unit of data overall = **bit**.
 6. **Convert 3 GB to KB (binary):** 3 × 1024 × 1024 = **3,145,728 KB**.
 
-```mermaid
-flowchart LR
-  B["Bit"] --> N["Nibble 4 bits"]
-  N --> BY["Byte 8 bits"]
-  BY --> KB["KB"]
-  KB --> MB["MB"]
-  MB --> GB["GB"]
-  GB --> TB["TB"]
-  TB --> PB["PB"]
-```
+| Unit | Size | Note |
+|---|---|---|
+| **Bit** | a single **0 or 1** | the smallest unit of data; the word is short for **bi**nary dig**it** |
+| **Nibble** | **4 bits** | exactly **one hexadecimal digit** |
+| **Byte** | **8 bits** | the smallest **addressable** unit — one character in ASCII |
+| **KB** | 1024 bytes = 2¹⁰ | |
+| **MB** | 1024 KB = 2²⁰ | |
+| **GB** | 1024 MB = 2³⁰ | |
+| **TB** | 1024 GB = 2⁴⁰ | |
+| **PB** | 1024 TB = 2⁵⁰ | then EB, ZB, YB |
+
+**Why a 1 TB disk shows as about 931 GB:** manufacturers count in **powers of 10**
+(1 TB = 10¹² bytes) while the operating system counts in **powers of 2** (1 TiB = 2⁴⁰ bytes).
+Both are "right"; the strictly correct names for the binary ones are **KiB, MiB, GiB**.
+
+**Character codes**, which are examined alongside this: **ASCII** is **7 bits = 128
+characters** (extended ASCII uses 8 bits for 256) and covers English only; **Unicode** uses
+**16 bits or more** and covers **every script including Bangla**, which is why Bangla text
+needs Unicode, not ASCII; **UTF-8** is the variable-length encoding of Unicode that the web
+uses, and it is **backward-compatible with ASCII**; **EBCDIC** is IBM's older 8-bit code;
+**BCD** stores each decimal digit in 4 bits. Finally, keep **data** (raw, unprocessed facts)
+apart from **information** (data that has been processed into something meaningful).
 Each step from byte upward is 1024 times bigger in the binary system.
 
 ### Character codes: how letters become numbers
@@ -2053,16 +2069,9 @@ Each step from byte upward is 1024 times bigger in the binary system.
 6. **System services/daemons start** — networking, printing, security, display manager.
 7. **User login and desktop** appear (Windows desktop, GNOME/KDE).
 
-```mermaid
-flowchart LR
-  P["Power on: PSU"] --> B["BIOS / UEFI from ROM"]
-  B --> POST["POST hardware test"]
-  POST --> BO["Boot order from CMOS"]
-  BO --> BL["Boot loader: MBR or ESP"]
-  BL --> K["OS kernel into RAM"]
-  K --> S["Services and login"]
-  S --> D["Desktop"]
-```
+![The boot sequence from power-up or reset down to operation: System Startup in BIOS or boot monitor, Stage 1 bootloader in the Master Boot Record, Stage 2 bootloader such as LILO or GRUB, then the kernel, then Init in user space](images/boot-process-gfg.webp)
+
+*The chain from pressing the power button to a usable desktop — each stage loads the next, which is why it is called **bootstrapping** ("pulling yourself up by your own bootstraps"). **Power on**: the PSU stabilises and the CPU jumps to a fixed address in **ROM**, where the **BIOS/UEFI** lives — this is **firmware**, which is why it survives with no disk present. **POST** then tests RAM, keyboard and essential hardware (beep codes report failures). The **boot order**, stored in **CMOS** and kept alive by the **CMOS battery**, decides which device to try. The **Stage 1 boot loader** sits in the **MBR** (first 512 bytes of the disk) or, on UEFI systems, in the **EFI System Partition**; it loads a **Stage 2 loader** such as **GRUB**, which loads the **OS kernel into RAM**. The kernel starts **init/systemd**, which brings up services and the login screen. Three distinctions to keep straight: **BIOS is 16-bit with MBR and a 2 TB disk limit; UEFI is modern, uses GPT, boots faster and supports Secure Boot**; and a **cold boot** is from power-off while a **warm boot** is a restart that skips most of POST. (Diagram: GeeksforGeeks, "What happens when we turn on a computer?".)*
 
 #### Functions of BIOS/UEFI during boot (GfG table)
 | Function | What it does |
@@ -2183,13 +2192,9 @@ flowchart LR
 - **Secondary memory** = permanent, large, cheap; the CPU **cannot access it directly** — data is first copied into RAM (GfG).
 - **Why the hierarchy? (GfG)** RAM access takes microseconds while the CPU works in nanoseconds → cache was added to bridge the gap; secondary storage is too slow, so the OS loads only the running programs into RAM.
 
-```mermaid
-flowchart TD
-  R["Registers: fastest, smallest"] --> C["Cache L1 L2 L3"]
-  C --> RAM["RAM: main memory"]
-  RAM --> D["SSD / HDD"]
-  D --> T["Tape / Cloud: slowest, biggest"]
-```
+![The memory hierarchy as a pyramid: level 0 CPU registers at the top, then level 1 cache memory (SRAM), level 2 main memory (DRAM), level 3 magnetic disk, level 4 optical disk and level 5 magnetic tape, with cost per bit rising towards the top and capacity and access time rising towards the bottom](images/memory-hierarchy-gfg.webp)
+
+*One pyramid, two arrows, and every fact in this topic. Going **up**: **faster and more expensive per bit**. Going **down**: **bigger and cheaper**. **Registers** sit inside the CPU and are measured in bytes; **cache (SRAM)** is small but very fast and comes in **L1, L2, L3** — L1 is smallest and closest to the core; **main memory (DRAM)** is your RAM, **volatile**, so it loses everything at power-off; then **disk (SSD/HDD)**, **optical** and **tape**, all **non-volatile**. Two terms from the picture are examined directly: **SRAM is faster, needs no refresh and is used for cache, while DRAM is denser, cheaper, must be refreshed and is used for main memory**; and the reason the whole pyramid works is **locality of reference** — programs keep reusing the same data and nearby addresses, so a small fast layer can serve most requests. Typical access times: register well under a nanosecond, cache a few ns, RAM ~50-100 ns, SSD tens of microseconds, HDD milliseconds. (Diagram: GeeksforGeeks, "Memory Hierarchy Design and its Characteristics".)*
 Higher = faster, smaller and costlier. Lower = slower, bigger and cheaper.
 
 ### Volatile vs non-volatile
@@ -2489,16 +2494,23 @@ Higher = faster, smaller and costlier. Lower = slower, bigger and cheaper.
 | Maker / year | IBM, 1984 | Intel, 1995 |
 - MCQ answer: **AT supplies use P8 & P9 connectors; ATX uses a single 20/24-pin connector and soft power.**
 
-```mermaid
-flowchart TD
-  MB["Motherboard"] --> CPU["CPU socket"]
-  MB --> RAM["RAM slots"]
-  MB --> NB["Northbridge: CPU RAM PCIe"]
-  MB --> SB["Southbridge: USB SATA BIOS"]
-  MB --> EX["Expansion slots: PCIe x16, x1"]
-  MB --> P["Back ports: USB, HDMI, LAN"]
-  MB --> PW["24-pin ATX power"]
-```
+| Part of the board | What plugs in or passes through it |
+|---|---|
+| **CPU socket** | the processor (LGA on Intel, PGA/AM4-AM5 on AMD) — socket type decides which CPUs fit |
+| **RAM slots (DIMM)** | memory modules, usually in **pairs for dual channel** |
+| **Northbridge** | the **fast** side: CPU ↔ **RAM** ↔ **PCIe x16 graphics** *(now built into the CPU on modern designs)* |
+| **Southbridge / chipset** | the **slow** side: **USB, SATA, audio, LAN, BIOS chip** |
+| **Expansion slots** | **PCIe x16** (graphics), **PCIe x1** (sound, capture, extra NIC); older boards had PCI and AGP |
+| **Storage connectors** | **SATA** ports and **M.2** slots for NVMe SSDs |
+| **Back-panel ports** | USB, **HDMI/DisplayPort/VGA**, RJ-45 LAN, audio jacks |
+| **Power connectors** | the **24-pin ATX** main connector plus a 4/8-pin CPU connector |
+| **CMOS battery (CR2032)** | keeps **BIOS settings and the clock** alive when the machine is unplugged |
+
+**The three buses that run across the board** are a standard question: the **data bus**
+carries the values and is **bidirectional**; the **address bus** carries *where* in memory and
+is **unidirectional**, and its width sets how much memory can be addressed (**32 lines → 4 GB**);
+and the **control bus** carries read/write and timing signals. Common form factors are
+**ATX**, **Micro-ATX** and **Mini-ITX**, largest to smallest.
 Everything plugs into the motherboard, which passes data and power between the parts.
 
 ### Common exam traps & quick MCQ facts
@@ -2561,14 +2573,22 @@ Everything plugs into the motherboard, which passes data and power between the p
 | **G2G** — Government to Government | Departments share databases and cooperate (local or international) | NID database shared with banks/passport office, **e-Nothi (e-file)** |
 | **G2E** — Government to Employee | Leave, salary, holiday balance, HR training | iBAS++ salary, PMIS, online leave |
 
-```mermaid
-flowchart LR
-  G["Government"] --> P["Portal / App / Union Digital Centre"]
-  P --> C["Citizen: G2C"]
-  P --> B["Business: G2B"]
-  G --> GG["Other offices: G2G"]
-  G --> E["Employee: G2E"]
-```
+| Model | Between | Everyday example in Bangladesh |
+|---|---|---|
+| **G2C** | Government → **Citizen** | NID services, online birth registration, passport application, **MyGov**, e-filing of taxes |
+| **G2B** | Government ↔ **Business** | trade licences, **e-GP** (electronic government procurement), VAT/tax online, import-export permits |
+| **G2G** | Government ↔ **Government** | file sharing between ministries, **e-Nothi (e-file)**, inter-agency databases |
+| **G2E** | Government → **Employee** | payroll, HR, training portals, **iBAS++** |
+
+**Terms and milestones that get asked.** **Digital Bangladesh** was declared in **2009** with
+the **Vision 2021** target; the current successor programme is **Smart Bangladesh 2041**,
+built on four pillars — **Smart Citizen, Smart Government, Smart Economy and Smart Society**.
+The delivery points at village level are the **Union Digital Centres (UDC)**, and the
+coordinating agencies are the **a2i programme** and the **ICT Division / BCC (Bangladesh
+Computer Council)**. Infrastructure to recognise: **Info-Sarkar** (connecting union
+parishads), the **National Data Centre at Kaliakoir (Bangabandhu Hi-Tech City)** and its
+**Tier IV** facility, plus the submarine cables **SEA-ME-WE-4 (2006, Cox's Bazar)**,
+**SEA-ME-WE-5 (2017, Kuakata)** and **SEA-ME-WE-6**, all operated by **BSCCL**.
 
 ### Advantages and disadvantages (GfG)
 | Advantages | Disadvantages |
@@ -2891,15 +2911,22 @@ flowchart LR
 - **Disruptive technology** = a new technology that **replaces** an old way of doing things and changes a whole market (e.g., smartphones replaced cameras/MP3 players). (not from GfG)
 - 3D printing, IoT, AI, blockchain and robotics are disruptive; an **executive dashboard** (just a reporting tool) is not.
 
-```mermaid
-flowchart TD
-  IR["Industry 4.0"] --> AI["AI / ML"]
-  IR --> IOT["IoT + RFID"]
-  IR --> BD["Big data + Cloud"]
-  IR --> RB["Robotics + 3D printing"]
-  IR --> BC["Blockchain + Web 3.0"]
-  IR --> XR["AR / VR"]
-```
+| Technology | What it is, in one line | The exam detail |
+|---|---|---|
+| **AI / ML** | machines that learn from data instead of being explicitly programmed | **ML is a subset of AI**, and **deep learning is a subset of ML** |
+| **IoT** | everyday objects given sensors and an internet connection | needs **IPv6** because of the sheer number of devices; **RFID** tags identify objects **without line of sight**, unlike a barcode |
+| **Big data** | datasets too large or fast for ordinary tools | the **5 Vs — Volume, Velocity, Variety, Veracity, Value** |
+| **Cloud** | computing rented as a service over the internet | **IaaS, PaaS, SaaS**; **pay-as-you-go** |
+| **Robotics / 3D printing** | automated physical production | 3D printing = **additive manufacturing** |
+| **Blockchain / Web 3.0** | a distributed, immutable ledger; a decentralised web | **Web 1.0 read-only → Web 2.0 read-write and social → Web 3.0 decentralised and semantic** |
+| **AR / VR** | **AR adds** digital objects to the real world; **VR replaces** the world entirely | AR = phone camera overlay; VR = headset |
+
+**The four industrial revolutions in order**, which is the question behind the name:
+**1st — steam and mechanisation (c. 1760)**; **2nd — electricity and mass production (c. 1870)**;
+**3rd — electronics, computers and automation (c. 1969)**; **4th — cyber-physical systems:
+AI, IoT, big data, robotics (now)**. The defining idea of the 4th is the **fusion of the
+physical, digital and biological worlds**, and a **5G** network is what the IoT and automation
+side of it depends on, because of its **low latency** and **massive device density**.
 Industry 4.0 is a bundle of smart technologies that work together.
 
 ### Common exam traps & quick MCQ facts
@@ -3076,14 +3103,21 @@ Industry 4.0 is a bundle of smart technologies that work together.
 | (v) List of a database's data files | **data dictionary** (system catalog) |
 (not from GfG)
 
-```mermaid
-flowchart LR
-  A["Application software"] --> W["Word processor"]
-  A --> X["Spreadsheet"]
-  A --> P["Presentation"]
-  A --> D["DTP"]
-  A --> G["Graphics: raster + vector"]
-```
+| Tool | What it is for | Examples | File types |
+|---|---|---|---|
+| **Word processor** | typing, formatting and printing **documents** | MS Word, Google Docs, LibreOffice Writer | `.docx`, `.odt`, `.pdf` |
+| **Spreadsheet** | **rows, columns, formulas and charts** — calculation and analysis | MS Excel, Google Sheets | `.xlsx`, `.csv` |
+| **Presentation** | **slides** for an audience | MS PowerPoint, Google Slides | `.pptx` |
+| **DTP (Desktop Publishing)** | **page layout** for print — books, newspapers, posters | Adobe InDesign, PageMaker, Scribus | `.indd`, `.pdf` |
+| **Graphics** | creating and editing images | **raster**: Photoshop, GIMP · **vector**: Illustrator, CorelDRAW, Inkscape | `.jpg`, `.png` · `.svg`, `.ai` |
+| **DBMS** | storing and querying structured data | MS Access, MySQL | `.accdb`, `.sql` |
+
+**The distinction that is actually examined is raster versus vector.** A **raster (bitmap)**
+image is a **grid of pixels**, so **enlarging it makes it blurry** — JPEG, PNG, GIF, BMP, and
+it is what photographs must be. A **vector** image is stored as **mathematical shapes**, so it
+**scales to any size with no loss of quality** — SVG, AI, EPS, and it is what a logo should
+be. The other pair worth keeping straight: **a word processor is for flowing text, while DTP
+is for precise page layout**, which is why newspapers are made in DTP software.
 Pick the right tool: text (Word), numbers (Excel), slides (PowerPoint), page layout (DTP), pictures (graphics).
 
 ### Common exam traps & quick MCQ facts
@@ -3243,13 +3277,21 @@ Execution time         = CPU clock cycles x Clock cycle time
 - **Simplifying the PC configuration** = removing unneeded drivers, services, startup programs and devices so fewer things can conflict.
 - **Recycling:** **toner/ink cartridges** are refilled and recycled easily; batteries and CRT monitors contain hazardous material (lead, mercury) and need special e-waste handling. (not from GfG)
 
-```mermaid
-flowchart LR
-  S["Slow / hot PC"] --> C["Check software: startup apps, temp files"]
-  C --> H["Check hardware: dust, fan, RAM"]
-  H --> U["Upgrade: RAM / SSD"]
-  U --> B["Backup regularly"]
-```
+| Symptom | Check first | Likely cause | Fix |
+|---|---|---|---|
+| **Slow PC** | startup programs, free disk space, malware | too many background apps, **full or fragmented disk**, virus | disable startup items, clear temp files, run antivirus, **add RAM or move to an SSD** |
+| **Overheating, fan loud** | dust in the fans and heatsink, airflow, thermal paste | blocked cooling | clean the dust, improve ventilation, repaste the CPU |
+| **Random restarts / blue screen** | RAM, PSU, temperature, drivers | **faulty RAM**, failing power supply, bad driver | reseat/replace the RAM (test with MemTest), update drivers |
+| **No display, beep codes** | RAM and graphics card seating | loose module | reseat RAM and GPU — **the beep pattern identifies which one** |
+| **Nothing at all on power** | wall socket, cable, **PSU**, CMOS battery | dead PSU, drained CMOS battery (clock resets) | swap the PSU; replace the **CR2032** CMOS battery |
+| **Disk noise, files disappearing** | **SMART** status of the drive | **drive failing** | **back up immediately**, then replace |
+
+**The order of work is the method itself:** reproduce the fault, change **one thing at a
+time**, and go from **software (free, reversible) to hardware (costly)**. The two upgrades
+that give the biggest real speed gain on an old machine are **more RAM** and **replacing an
+HDD with an SSD**. Preventive maintenance is the cheaper half: **regular backups (the 3-2-1
+rule — 3 copies, 2 media, 1 off-site)**, OS and driver updates, antivirus, disk cleanup, and
+a **UPS** to protect against power cuts and surges.
 Fix software first, then hardware. Always back up before big changes.
 
 ### Common exam traps & quick MCQ facts
@@ -3404,14 +3446,24 @@ Fix software first, then hardware. Always back up before big changes.
 - Steps: **crawling** (spiders/bots find pages) → **indexing** (store title, keywords, links in a huge database) → **ranking** (order results by relevance on the SERP).
 - **Examples:** Google, Bing, Yahoo, Baidu, Yandex, DuckDuckGo, Ask.
 
-```mermaid
-flowchart LR
-  C["Customer"] --> W["Website / App / Facebook page"]
-  W --> P["Payment gateway"]
-  P --> B["Bank"]
-  W --> D["Delivery"]
-  D --> C
-```
+| Step | What happens |
+|---|---|
+| 1 | The **customer** browses a **website, mobile app or Facebook page** and places an order |
+| 2 | Payment is taken through a **payment gateway** (SSLCommerz, bKash, Nagad, card) — or by **cash on delivery**, still the commonest method in Bangladesh |
+| 3 | The gateway routes the request to the **bank** for authorisation |
+| 4 | The order is picked, packed and handed to **delivery/logistics** |
+| 5 | Goods reach the customer; after-sales and returns close the loop |
+
+**The models, by who sells to whom:** **B2C** business to consumer (Daraz, Chaldal) ·
+**B2B** business to business (a manufacturer selling to a retailer, Alibaba) ·
+**C2C** consumer to consumer (Bikroy, eBay) · **C2B** consumer to business (a freelancer
+selling a service) · **G2C / B2G** involving government (e-GP).
+
+**Three terms kept apart:** **e-commerce** is **buying and selling** online;
+**e-business** is **wider** — every business process done electronically, including HR,
+supply chain and CRM, so **e-commerce is a subset of e-business**; and **f-commerce** is the
+Bangladesh-specific case of **selling through a Facebook page or group**, which matters here
+because thousands of small sellers trade that way with no website at all.
 The customer orders on a platform, pays through a gateway, and receives the goods.
 
 ### Common exam traps & quick MCQ facts
@@ -3573,14 +3625,23 @@ C:\Users\Rahim\Documents> copy report.docx D:\Backup\
 - **Uses of CLI:** system administration, server management, software build automation, cloud/VM management, network configuration.
 - **Advantages:** fast for experts, low resources, scripting, remote access (SSH). **Disadvantages:** hard to learn, typing errors, not visual.
 
-```mermaid
-flowchart LR
-  U["User"] --> C["CLI: type commands"]
-  U --> G["GUI: click icons"]
-  C --> S["Shell"]
-  G --> S
-  S --> OS["Operating system"]
-```
+| | **CLI** (Command Line Interface) | **GUI** (Graphical User Interface) |
+|---|---|---|
+| How you work | **type commands** | **click icons, menus, windows** |
+| Learning curve | **steep** — you must know the commands | **easy** — everything is visible |
+| Resource use | **very low** (no graphics to draw) | **higher** — needs RAM and a graphics stack |
+| Speed for an expert | **faster**, and **scriptable/automatable** | slower for repetitive work |
+| Precision and remote use | **exact**, works well over a slow SSH link | heavy over a remote link |
+| Examples | MS-DOS, **Linux bash**, Windows **PowerShell**, Cisco IOS | Windows, macOS, GNOME, Android |
+
+**Both interfaces reach the same place** — whichever you use, the request ends up at the
+**shell**, which passes it to the **OS kernel** through **system calls**, and only the kernel
+touches the hardware. That is why anything you can do by clicking you can also do by typing.
+The reason **servers, routers and switches are still administered by CLI** is the row about
+scripting and remote use: a command can be saved, repeated and run on a thousand machines,
+while a mouse click cannot. The acronym to recognise alongside these is **WIMP — Windows,
+Icons, Menus, Pointer** — the model every GUI follows; a **touch interface (NUI)** is the
+third generation after CLI and GUI.
 Both interfaces send your request to the operating system through a shell.
 
 ### Common exam traps & quick MCQ facts
@@ -3721,14 +3782,18 @@ Both interfaces send your request to the operating system through a shell.
 | Mental health | Online counselling |
 - **ICT support:** online education, telemedicine, e-commerce, digital payment, remote work, e-government services, data-driven planning. (Bangladesh app names not from GfG)
 
-```mermaid
-flowchart TD
-  I["ICT in society"] --> C["Copyright: protects creators"]
-  I --> M["Multimedia: mixed media"]
-  I --> G["GIS: map data"]
-  I --> E["Ergonomics: safe design"]
-  I --> V["Viral content"]
-```
+| Topic | What it means | The detail that gets asked |
+|---|---|---|
+| **Copyright** | the creator's **automatic legal right** over an original work | protects the **expression, not the idea**; **piracy** is using software without a licence; **open source** is licensed to be shared and modified (GPL, MIT); **freeware** is free to use but **not** open source; **shareware** is free to try then paid |
+| **Multimedia** | combining **text, image, audio, video and animation**, usually **interactively** | used in e-learning, advertising, games and simulation; the **five elements** are the examinable list |
+| **GIS** | **Geographic Information System** — storing and analysing data tied to **map locations** | used for town planning, disaster management, utility networks and **GPS**-based services; note **GPS locates you, GIS analyses the data** |
+| **Ergonomics** | designing equipment and workplaces so people can work **safely and comfortably** | monitor at **eye level and arm's length**, feet flat, wrists straight, a break every 20-30 minutes; prevents **RSI** (repetitive strain injury), **CVS** (computer vision syndrome) and back pain |
+| **Viral content** | material that spreads rapidly by sharing | raises the issues of **misinformation, privacy and cyberbullying** |
+
+Two further terms usually examined with these: the **digital divide** — the gap between those
+who have access to ICT and those who do not, which in Bangladesh is largely **urban versus
+rural**; and **e-waste** — discarded electronics, which contain **lead, mercury and cadmium**
+and so must be recycled rather than dumped.
 These are small but frequent ICT-awareness topics.
 
 ### Common exam traps & quick MCQ facts
@@ -3897,12 +3962,22 @@ These are small but frequent ICT-awareness topics.
   - **Limited flexibility** — standard processes may not suit fast market changes.
 - **ERP vs CRM (GfG):** ERP joins **internal** processes with one central database, needs heavy training and costly customisation; CRM manages **customer** data and interactions, simpler to customise.
 
-```mermaid
-flowchart TD
-  T["TPS: daily transactions"] --> M["MIS: reports"]
-  M --> D["DSS: analysis and models"]
-  D --> E["Executive decisions"]
-```
+| System | Who uses it | What it does | Example |
+|---|---|---|---|
+| **TPS** Transaction Processing System | **operational staff** | records the **day-to-day transactions** — the raw data everything else is built on | ATM withdrawals, sales entries, payroll runs |
+| **MIS** Management Information System | **middle management** | turns TPS data into **routine, summarised reports** for **structured** decisions | monthly branch sales report, stock levels |
+| **DSS** Decision Support System | **senior management / analysts** | **models and "what-if" analysis** for **semi-structured** problems | should we open a branch here? interactive, model-driven |
+| **EIS/ESS** Executive Support System | **top executives** | highly summarised **dashboards** and external data for **unstructured** strategic decisions | company-wide KPI dashboard |
+| **ERP** Enterprise Resource Planning | **the whole organisation** | **one integrated system and one database** across finance, HR, inventory, sales and production | SAP, Oracle ERP |
+
+**Read the table as a pyramid.** The **TPS at the bottom generates the data**; **MIS**
+summarises it into reports; **DSS** analyses it with models; **EIS** presents it to the board.
+The distinction examiners press on is **MIS versus DSS**: **MIS answers "what happened?"
+with fixed periodic reports for structured decisions, while DSS answers "what if?"
+interactively for semi-structured ones**. **ERP** is different in kind — its selling point is
+that **one shared database removes the duplicate, inconsistent data** that separate
+departmental systems create. **CRM** (customer relationship management) and **SCM** (supply
+chain management) are the two other names in the same family.
 Data flows upward: transactions become reports, then analysis, then decisions.
 
 ### Common exam traps & quick MCQ facts
@@ -4059,15 +4134,26 @@ Customer -> Merchant site -> Payment gateway -> Issuing bank
 ### Cashless payment types (GfG)
 - **Mobile banking, digital banking, payment gateways (PayPal, Paytm, RazorPay), UPI, digital wallets, Point of Sale (PoS).**
 
-```mermaid
-flowchart LR
-  C["Customer"] --> M["Merchant"]
-  M --> G["Payment gateway"]
-  G --> I["Issuing bank"]
-  I --> G
-  G --> A["Acquiring bank"]
-  A --> M
-```
+| Step | Who | What moves |
+|---|---|---|
+| 1 | **Customer → Merchant** | card or wallet details entered at checkout |
+| 2 | **Merchant → Payment gateway** | the encrypted authorisation request |
+| 3 | **Gateway → card network → Issuing bank** | "does this customer have the funds, and is this card valid?" |
+| 4 | **Issuing bank → Gateway** | **approved** or **declined** (this is the **authorisation**) |
+| 5 | **Gateway → Acquiring bank → Merchant** | the merchant is told, and the money is **settled** into their account later (usually T+1 to T+3) |
+
+**The two banks are the part people confuse:** the **issuing bank** is the **customer's**
+bank, which issued the card and actually holds the money; the **acquiring bank** is the
+**merchant's** bank, which receives it. Note also that **authorisation and settlement are
+separate events** — the approval is instant, the money moves later.
+
+**In Bangladesh:** **MFS (Mobile Financial Services)** — **bKash, Nagad, Rocket, Upay** —
+dominate retail payments; the interbank infrastructure run by **Bangladesh Bank** is
+**BACH** (cheque clearing), **BEFTN** (bulk electronic fund transfer, next-day), **RTGS**
+(real-time gross settlement, used for large-value and instant transfers) and **NPSB**
+(the National Payment Switch, which is what lets one bank's card work in another bank's ATM).
+Card security terms worth knowing: **EMV chip**, **3-D Secure / OTP**, **PCI-DSS** compliance,
+and **tokenisation**, which replaces the real card number with a substitute.
 The gateway carries the request to the customer's bank and brings back approval.
 
 ### RTGS (Real Time Gross Settlement) (Huo Academy)
@@ -4212,15 +4298,9 @@ The gateway carries the request to the customer's bank and brings back approval.
 5. **Protection and security** — access control, **authentication** (password, biometrics), resource protection, defence against malware, denial-of-service and data theft.
 6. **Additional (GfG):** **performance monitoring** (find bottlenecks), **job accounting** (record who used how much), **error detection** (logs, traces, dumps).
 
-```mermaid
-flowchart TD
-  U["User + Apps"] --> OS["Operating System"]
-  OS --> P["Process"]
-  OS --> M["Memory"]
-  OS --> F["Files"]
-  OS --> D["Devices"]
-  OS --> H["Hardware"]
-```
+![Functions of an operating system arranged around a centre: process management, memory management, file management, device management, command interpreter system, network management, security management and secondary storage management](images/os-functions-gfg.webp)
+
+*Everything the OS is responsible for, in one place — and this list *is* the standard exam answer to "functions of an operating system". **Process management**: creating, scheduling and ending processes, handling context switches and deadlocks. **Memory management**: allocating and freeing RAM, paging, segmentation, virtual memory. **File management**: directories, permissions, open/read/write/close. **Device management**: drivers, buffering and spooling, treating every device through one interface. **Secondary storage management**: free-space tracking and disk scheduling. **Security and protection**: authentication and access control, keeping one process out of another's memory. **Network management**: the protocol stack and connections. **Command interpreter (the shell)**: the layer that actually takes your commands. Underneath all of this the OS is doing one job — acting as a **resource manager** so that many programs can share one machine. (Diagram: GeeksforGeeks, "Introduction of Operating System".)*
 The OS is the manager of the computer. Every request goes through it.
 
 ### Types
@@ -4413,13 +4493,9 @@ Answer: (1010.01)2
 ### BCD (Binary Coded Decimal) quick note (not from GfG)
 - Each decimal digit is written as its own 4-bit group: **59₁₀ = 0101 1001 (BCD)**, while pure binary of 59 = 111011. Codes 1010–1111 are invalid in BCD.
 
-```mermaid
-flowchart LR
-  D["Decimal"] -->|"divide by 2"| B["Binary"]
-  B -->|"group 3 bits"| O["Octal"]
-  B -->|"group 4 bits"| H["Hexadecimal"]
-  B -->|"multiply by powers of 2"| D
-```
+![The four number systems with their bases: decimal base 10 using digits 0-9, binary base 2 using 0-1, octal base 8 using 0-7, and hexadecimal base 16 using 0-9 and A-F](images/number-system-gfg.webp)
+
+***The base is the number of distinct digits, and the largest digit is always base − 1** — which is why there is no digit 8 in octal and no 2 in binary. The conversions follow mechanically. **Decimal → any base: divide repeatedly by the base and read the remainders bottom-up.** **Any base → decimal: multiply each digit by its positional weight** (base⁰, base¹, base²…) and add. The shortcuts worth memorising, because they save time in the exam: **binary → octal, group the bits in 3s from the right**; **binary → hex, group them in 4s**; and back the other way, expand each octal digit to 3 bits and each hex digit to 4 bits. Octal and hexadecimal exist for exactly that reason — they are **compact shorthand for binary**, since 8 = 2³ and 16 = 2⁴. Worth knowing cold: **A=10, B=11, C=12, D=13, E=14, F=15**, and **(1010)₂ = (12)₈ = (10)₁₀ = (A)₁₆**. (Diagram: GeeksforGeeks, "Number System and Base Conversions".)*
 Binary is the base language. Octal and hex are short forms of it.
 
 ### Common exam traps & quick MCQ facts
@@ -4585,15 +4661,9 @@ Binary is the base language. Octal and hex are short forms of it.
   - **Apps:** download only from official sources; avoid suspicious pop-ups.
   - **Network:** protect Wi-Fi with a strong password; use a **firewall** (firewall not from GfG).
 
-```mermaid
-flowchart TD
-  M["Malware"] --> V["Virus"]
-  M --> W["Worm"]
-  M --> T["Trojan"]
-  M --> R["Ransomware"]
-  M --> S["Spyware / Adware"]
-  M --> B["Botnet / Rootkit"]
-```
+![Types of malware with one-line effects: botnets turn your PC into a zombie, spyware steals your data, adware spams you with ads, ransomware blackmails you, trojans sneak malware onto your PC, and worms spread across computers](images/malware-types-gfg.webp)
+
+*The whole malware family with the damage each one does. The distinctions that get asked: a **virus attaches to a host file and needs the user to run it**; a **worm is standalone and spreads by itself across the network**, needing no host and no click — which is why worms spread fastest; a **Trojan does not replicate at all**, it just disguises itself as something useful; **ransomware encrypts your files and demands payment**; **spyware watches silently**, **adware floods you with ads**; a **botnet** turns your machine into a remotely controlled **zombie**; and a **rootkit** hides in the OS kernel to conceal itself and other malware, which makes it the hardest to detect. On the defence side: an **antivirus** catches known malware by **signature** (so it needs constant updates and is **blind to a zero-day**) and unknown malware by **heuristic/behaviour analysis**, while a **sandbox** runs a suspicious file in isolation first. (Diagram: GeeksforGeeks, "Malware and its types".)*
 Virus is only one member of the malware family.
 
 ### Common exam traps & quick MCQ facts
@@ -4734,13 +4804,27 @@ Virus is only one member of the malware family.
 | **Write-through** | Write to cache **and** main memory at once (simple, slower) |
 | **Write-back** | Write only to cache; update memory when the block is removed (uses a **dirty bit**) |
 
-```mermaid
-flowchart LR
-  CPU["CPU"] --> C["Cache"]
-  C -->|"hit"| CPU
-  C -->|"miss"| RAM["RAM"]
-  RAM --> C
-```
+| Event | What happens | Cost |
+|---|---|---|
+| **Cache hit** | the CPU asks for data and **finds it in cache** — served immediately | a few nanoseconds |
+| **Cache miss** | **not in cache**, so the block is fetched **from RAM into cache**, then given to the CPU | **10-100x slower** |
+
+**Hit ratio = hits ÷ total accesses**, and real systems reach **90-99%**.
+**Average access time = (hit ratio x cache time) + (miss ratio x RAM time)** — that formula is
+a standard numerical question.
+
+**Why such a small cache works at all** is **locality of reference**, which comes in two
+forms: **temporal** (data just used is likely to be used again — a loop variable) and
+**spatial** (data near what was just used is likely to be needed — the next array element).
+That is also why a miss fetches a whole **block/line**, not one byte.
+
+**Levels:** **L1** is smallest and fastest and sits inside each core (often split into
+separate instruction and data caches); **L2** is larger and slower; **L3** is largest and
+usually **shared between all cores**. Cache is built from **SRAM**, main memory from **DRAM**.
+Two more terms get asked: **mapping** (direct, fully associative, set associative) decides
+where a block may sit, and the **write policy** is either **write-through** (update cache and
+RAM together — safe, slower) or **write-back** (update cache now, RAM later — faster, and
+data is lost on a crash).
 The CPU checks cache first. If the data is missing, it is fetched from RAM and kept in cache.
 
 ### Common exam traps & quick MCQ facts
@@ -4863,13 +4947,19 @@ Disk 0   Disk 1   Disk 2
 - **Hot spare:** an idle extra disk that automatically replaces a failed one and starts the rebuild.
 - **Hot swap:** replacing a failed disk without shutting the server down.
 
-```mermaid
-flowchart TD
-  R["RAID"] --> S["Striping: RAID 0"]
-  R --> M["Mirroring: RAID 1"]
-  R --> P["Parity: RAID 5, 6"]
-  R --> N["Nested: RAID 10, 50"]
-```
+![RAID striping: strips 1, 2 and 3 are read in parallel from three separate RAID disks through a RAID controller and presented to the I/O subsystem as one large-capacity disk](images/raid-parallel-gfg.png)
+
+*The idea behind every RAID level: **several physical disks are presented to the operating system as one logical drive** by the **RAID controller**, and because strips can be read from all of them **in parallel**, throughput multiplies. From there the levels differ only in what they do with the space:
+
+| Level | Technique | Minimum disks | Usable capacity | Fault tolerance |
+|---|---|---|---|---|
+| **RAID 0** | **striping only** | 2 | **100%** | **none** — one disk dies and *everything* is lost |
+| **RAID 1** | **mirroring** | 2 | **50%** | survives one disk per mirror |
+| **RAID 5** | striping + **distributed parity** | **3** | **(n-1)/n** | survives **1** disk failure |
+| **RAID 6** | striping + **double parity** | **4** | **(n-2)/n** | survives **2** disk failures |
+| **RAID 10** | **mirror then stripe** (nested) | **4** | **50%** | fast *and* redundant; the usual choice for databases |
+
+The two traps: **RAID 0 gives speed with no redundancy at all** despite being called RAID, and **RAID is not a backup** — it protects against a *disk* failing, not against deletion, ransomware or fire. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
 More redundancy means less usable space and more safety.
 
 ### Common exam traps & quick MCQ facts
@@ -5002,12 +5092,23 @@ Storage partition         (the actual drive area)
 - **Defragmentation** puts scattered pieces of a file together (useful on HDD, **not needed on SSD**) (not from GfG).
 - **Recycle Bin** keeps deleted files until emptied; Shift + Delete skips it (not from GfG).
 
-```mermaid
-flowchart LR
-  A["Old / small drives"] --> F["FAT32"]
-  F --> E["exFAT: big files, portable"]
-  F --> N["NTFS: secure, Windows"]
-```
+| | **FAT32** | **exFAT** | **NTFS** |
+|---|---|---|---|
+| Max **file** size | **4 GB** — the famous limit | essentially unlimited (16 EB) | essentially unlimited (16 EB) |
+| Max partition size | 2 TB (practical 32 GB in Windows format) | very large | very large |
+| Permissions / security | **none** | **none** | **yes** — ACLs, file **encryption (EFS)** |
+| Journaling (crash recovery) | no | no | **yes** |
+| Compression, quotas | no | no | **yes** |
+| Compatibility | **everything** — Windows, Mac, Linux, cameras, TVs | Windows, Mac, modern Linux | **Windows** (read-only on Mac without extra software) |
+| Use it for | small USB sticks, memory cards, devices | **large external drives and SD cards shared between Windows and Mac** | **the Windows system drive** |
+
+**The question is almost always the 4 GB limit:** a FAT32 stick cannot hold a single file
+larger than **4 GB**, which is why a 6 GB video refuses to copy — and why **exFAT** exists.
+Choose by what you need: **compatibility → FAT32**, **big files on a portable drive → exFAT**,
+**security, reliability and anything Windows boots from → NTFS**. Related names: **ext4** is
+the standard Linux file system, **APFS/HFS+** are Apple's, and **formatting** is what writes a
+file system onto a partition in the first place. Note too that **fragmentation** matters on an
+**HDD** (defragment it) but **should not be done on an SSD**, where it only wastes write cycles.
 Pick FAT32 for maximum compatibility, exFAT for big portable files, NTFS for Windows security.
 
 ### Common exam traps & quick MCQ facts
@@ -5127,13 +5228,9 @@ Pick FAT32 for maximum compatibility, exFAT for big portable files, NTFS for Win
 4. **Ring of 8 nodes:** **8** links; each node 2 ports.
 5. **Which topology?** Bank head office with 50 PCs → **star** (easy to manage); army/ATM backbone needing no single failure point → **mesh**; university with many departments → **tree/hybrid**.
 
-```mermaid
-flowchart TD
-  S["Switch"] --> A["PC 1"]
-  S --> B["PC 2"]
-  S --> C["PC 3"]
-  S --> D["Printer"]
-```
+![A hybrid network layout: several computers connect in a star to a central switch, a bus segment of two computers joins the same switch, and a ring of four computers attaches to it as well](images/star-topology-gfg.webp)
+
+*A real office network, which is usually a **hybrid** of the textbook topologies. In the middle is the **star**: every device has its **own cable to a central switch**, so **one cable failing takes down only that one machine** — this is what essentially every modern LAN uses, with the obvious weakness that the **switch is a single point of failure**. On the left is a **bus** segment, where all devices share one backbone cable (cheap, but a break kills the whole segment and only one device may transmit at a time). On the right is a **ring**, where each device connects to exactly two neighbours and data travels in one direction. The other two names to recognise: **mesh**, where every node connects to every other — most reliable, and needing **n(n-1)/2 links** — and **tree**, a hierarchy of stars, which is how a multi-floor building is wired. Remember that a **switch forwards a frame only to the port of the destination MAC**, unlike an old **hub**, which copied every frame to every port. (Diagram: GeeksforGeeks, "Types of Network Topology".)*
 This is a star topology: every device connects to one central switch.
 
 ### Common exam traps & quick MCQ facts
@@ -5258,13 +5355,9 @@ send: message + signature (+ certificate)   if digest A == digest B -> valid
 | Standard | DSS | X.509 |
 | Services | Integrity, authenticity, non-repudiation | Authentication and trust |
 
-```mermaid
-flowchart LR
-  M["Message"] --> H["Hash"]
-  H --> E["Encrypt with private key"]
-  E --> S["Signature"]
-  S --> V["Verify with public key"]
-```
+![Digital signature flow: the sender hashes the message into a digest, encrypts the digest with their private key to make the signature, sends message plus signature, and the receiver decrypts the signature with the sender's public key, recomputes the hash and compares the two digests](images/digital-signature-gfg.webp)
+
+***Sender side:** hash the message into a short **digest**, **encrypt that digest with your own private key** — the result *is* the signature — and send **message + signature**. **Receiver side:** **decrypt the signature with the sender's public key** to get the original digest, **hash the received message yourself**, and **compare**. A match proves three things at once: the message was **not altered (integrity)**, it came from the holder of that private key (**authentication**), and the sender **cannot deny sending it (non-repudiation)**. Two points that are nearly always examined. First, note the reversal: **ordinary encryption uses the receiver's public key, but a signature uses the sender's private key** — and that is the whole trick. Second, a digital signature provides **no confidentiality**; the message itself still travels in the clear unless you encrypt it separately. The sender's public key is trusted because a **Certificate Authority** vouches for it in a **digital certificate (X.509)**. (Diagram: GeeksforGeeks, "Digital Signatures and Certificates".)*
 The signature is a hash locked with the private key. Anyone with the public key can check it.
 
 ### Common exam traps & quick MCQ facts
@@ -5406,13 +5499,23 @@ Reduce       -> (bank,3)       (data,2)
 | Operational efficiency | Poor **data quality** (veracity) |
 | Risk and threat detection | Storage and integration of many formats |
 
-```mermaid
-flowchart LR
-  S["Sources: apps, sensors, web"] --> I["Integrate"]
-  I --> ST["Store: HDFS / S3"]
-  ST --> A["Analyse: Spark"]
-  A --> V["Visualise: dashboards"]
-```
+| Stage | What happens | Typical tools |
+|---|---|---|
+| **1. Sources** | data arrives from apps, **IoT sensors**, web logs, social media, transactions | — |
+| **2. Ingest / integrate** | collect and clean it (**ETL / ELT**) | Kafka, Flume, Sqoop, NiFi |
+| **3. Store** | keep it on **distributed storage** cheaply | **HDFS**, Amazon **S3**, NoSQL (**MongoDB**, **Cassandra**, HBase) |
+| **4. Process / analyse** | compute across the cluster | **MapReduce**, **Apache Spark**, Hive |
+| **5. Visualise** | dashboards and reports a human can act on | Tableau, Power BI, Grafana |
+
+**The 5 Vs define what counts as "big" data:** **Volume** (terabytes to petabytes),
+**Velocity** (arriving fast, often in real time), **Variety** (**structured, semi-structured
+and unstructured** together — tables, JSON, text, video), **Veracity** (how trustworthy it is)
+and **Value** (whether it is worth anything). The reason a traditional RDBMS cannot cope is
+variety and volume at once, which is why big data uses **distributed storage plus parallel
+processing across cheap commodity machines** — the **Hadoop** idea. Two contrasts that get
+asked: **Spark is far faster than MapReduce because it works in memory**, and a **data
+warehouse stores cleaned, structured data for known questions while a data lake stores raw
+data of every kind for questions not yet asked**.
 Big data goes from many sources to storage, analysis and finally decisions.
 
 ### Common exam traps & quick MCQ facts
@@ -5540,12 +5643,24 @@ Big data goes from many sources to storage, analysis and finally decisions.
 3. **Cost thinking:** buy a server for Tk 5,00,000 (used for 2 months) vs rent a cloud VM at Tk 10,000/month → Tk 20,000 for the campaign (illustrative numbers).
 4. **Bank choice:** core banking data → **private cloud**; public website and marketing → **public cloud** → together a **hybrid** cloud.
 
-```mermaid
-flowchart TD
-  C["Cloud"] --> I["IaaS: hardware"]
-  C --> P["PaaS: platform"]
-  C --> S["SaaS: apps"]
-```
+| Model | What the provider gives you | What **you** still manage | Example |
+|---|---|---|---|
+| **IaaS** Infrastructure as a Service | **virtual machines, storage, network** | **OS, runtime, applications, data** | AWS **EC2**, Azure VMs, Google Compute Engine |
+| **PaaS** Platform as a Service | **OS + runtime + database**, ready to deploy code onto | **your application and its data** only | Heroku, Google App Engine, Azure App Service |
+| **SaaS** Software as a Service | **the finished application** | **nothing but your own data and settings** | **Gmail**, Google Docs, Office 365, Dropbox, Salesforce |
+
+**The pattern is simply how much the provider takes over**: IaaS gives you the raw
+machinery and the most control; **SaaS gives you the least control and the least work**;
+PaaS sits between. The pizza analogy is the standard mnemonic — IaaS is the kitchen, PaaS is
+take-and-bake, SaaS is delivered.
+
+**The deployment models are a different axis** and are asked just as often: **public** (shared
+infrastructure, cheapest — AWS, Azure), **private** (dedicated to one organisation, most
+control, which is what **banks and government** usually require), **hybrid** (both, with
+sensitive data kept private) and **community** (shared by several organisations with common
+needs). The **five essential characteristics** of cloud computing from the NIST definition are
+**on-demand self-service, broad network access, resource pooling, rapid elasticity and
+measured service (pay-as-you-go)**.
 Each layer gives less work to the user and more to the provider.
 
 ### Common exam traps & quick MCQ facts
