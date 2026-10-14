@@ -53,14 +53,9 @@ A **tree** is a hierarchical, non-linear data structure that organizes data in a
 
 Example: in the tree below, Root = A; leaves = D, E, F; internal nodes = A, B, C; height = 2.
 
-```mermaid
-flowchart TD
-    A["A (root)"] --> B["B"]
-    A --> C["C"]
-    B --> D["D (leaf)"]
-    B --> E["E (leaf)"]
-    C --> F["F (leaf)"]
-```
+![A binary tree with root 15, internal nodes 35, 3, 40 and 5 shown in grey, and leaf nodes 9, 6, 1, 10, 8, 4, 41, 7 shown in green; arrows label the root and the left and right child of the root](images/tree-terminology-gfg.webp)
+
+*Every term in the list above is visible here. **15 is the root** (no parent); **35 and 40 are its left and right child**; the grey circles are **internal nodes** (they have at least one child) and the green ones are **leaves** (no children). Count them: 13 nodes and 12 edges — the rule **N nodes means exactly N - 1 edges**. The longest root-to-leaf path is 15-35-3-1, which is **3 edges, so height = 3** in the edge convention GfG uses. (Diagram: GeeksforGeeks, "Introduction to Tree Data Structure".)*
 
 **Height convention warning:** GfG counts height in **edges** (single node = 0, empty tree = -1). Some exam questions count in **nodes/levels** (single node = 1). Always read the question: "root is considered as height 0" means the edge convention.
 
@@ -178,15 +173,19 @@ Algorithm (GfG): the first element of preorder (or last of postorder) is the roo
 - Left preorder 5,7,6: root 5, left 7, right 6.
 - Right preorder 3,4,2: root 3, left 4, right 2.
 
-```mermaid
-flowchart TD
-    n1["1"] --> n5["5"]
-    n1 --> n3["3"]
-    n5 --> n7["7"]
-    n5 --> n6["6"]
-    n3 --> n4["4"]
-    n3 --> n2["2"]
 ```
+            1
+          /   \
+         5     3
+        / \   / \
+       7   6 4   2
+```
+
+*The answer tree for that question. No textbook picture can show it, because it is the
+reconstruction of **this** exam's traversals — so check it yourself: read it in-order
+(left, root, right) and you get 7, 5, 6, 1, 4, 3, 2, which is exactly the inorder given
+in the question; read it pre-order (root, left, right) and you get 1, 5, 7, 6, 3, 4, 2,
+the preorder given. Both match, so the reconstruction is correct.*
 
 **Example (postorder + inorder):** postorder 8,9,6,7,4,5,2,3,1 and inorder 8,6,9,4,7,2,5,1,3. Root = 1 (last of postorder). Right subtree = {3}. Left subtree root = 2; its left = {8,6,9,4,7} with root 4, whose left is {8,6,9} with root 6 (children 8 and 9) and right child 7; 2's right child is 5. Longest path 1-2-4-6-8, so height = 4 edges (5 levels).
 
@@ -498,17 +497,13 @@ Make **push costly**: to push x, enqueue x into empty queue q2; move all element
 | Problems solved | Expression evaluation, recursion, bracket check | BFS, scheduling, buffers |
 | Pointers | One (top) | Two (front, rear) |
 
-```mermaid
-flowchart TD
-    subgraph Stack ["Stack - LIFO"]
-    S3["Top: C"] --> S2["B"]
-    S2 --> S1["A"]
-    end
-    subgraph Queue ["Queue - FIFO"]
-    Q1["Front: A"] --> Q2["B"]
-    Q2 --> Q3["Rear: C"]
-    end
-```
+![Push operation in a stack: the value 40 enters at the top of a stack holding 30, 20, 10, and afterwards top points to 40](images/stack-push.webp)
+
+![Pop operation in a stack: 40 leaves from the top of a stack holding 40, 30, 20, 10, and afterwards top points to 30](images/stack-pop.webp)
+
+![A queue holding 1, 8, 3, 6, 2 with front marked at the left end on 1 and rear marked at the right end on 2; getFront() retrieves 1](images/queue-front-rear.webp)
+
+*The first two pictures are a stack: **push put 40 in at the top and pop took 40 back out of the same top** — one end does both jobs, which is why the last value in is the first value out (**LIFO**). The third is a queue: **front and rear sit at opposite ends**, you enqueue at the rear and dequeue at the front, so the first value in is the first out (**FIFO**). That single difference — one end versus two — is the whole stack-versus-queue table above. (Diagrams: GeeksforGeeks, "Stack Data Structure" and "Queue Data Structure".)*
 
 A stack's push/pop both happen at the same end, while a queue's enqueue and dequeue happen at opposite ends. This single difference causes every LIFO vs FIFO behaviour difference.
 
@@ -640,13 +635,9 @@ Circular linked list : the LAST node points back to the FIRST node instead of NU
 | Doubly | 3 (prev, data, next) | Forward and backward | Delete a node given its pointer in O(1); can traverse from tail |
 | Circular | 2 (or 3 if doubly) | Loops forever | No NULL; stop when you return to head; good for round robin, playlists |
 
-```mermaid
-flowchart LR
-    H["Head"] --> N1["A | next"]
-    N1 --> N2["B | next"]
-    N2 --> N3["C | next"]
-    N3 --> NL["NULL"]
-```
+![A singly linked list: head points to a node A, which points to B, then C, then D, whose next pointer is NULL; each node is drawn in two parts labelled Data and Next](images/linked-list-singly.webp)
+
+*Each box is one **node split into two fields — Data and Next**. `head` is only a pointer to the first node, not a node itself, and the **last node's Next is NULL**, which is how a traversal knows to stop. Nothing here is contiguous in memory: the arrows are the only thing holding the list together, which is exactly why you cannot jump to element 3 in O(1) the way an array can. (Diagram: GeeksforGeeks, "Linked List Data Structure".)*
 
 Doubly linked list:
 
@@ -818,23 +809,9 @@ A **data structure** is a way of organizing and storing data in a computer so th
 
 ### Classification overview
 
-```mermaid
-flowchart TD
-    DS["Data Structures"] --> P["Primitive"]
-    DS --> NP["Non-primitive"]
-    P --> P1["int, float, char, boolean, pointer"]
-    NP --> L["Linear"]
-    NP --> NL["Non-linear"]
-    L --> Arr["Array"]
-    L --> Str["String"]
-    L --> LL["Linked List"]
-    L --> St["Stack"]
-    L --> Qu["Queue"]
-    NL --> Tr["Tree"]
-    NL --> Gr["Graph"]
-    NL --> Hp["Heap"]
-    NL --> Ht["Hash Table"]
-```
+![Classification of data structures: Data Structure splits into Linear and Non-linear; Linear splits into Static (Array) and Dynamic (Queue, Stack, Linked list); Non-linear splits into Tree and Graph](images/ds-classification-gfg.jpg)
+
+*Read it top down. The first split is **Linear vs Non-linear** — in a linear structure every element has exactly one element before and one after it; in a non-linear one an element can have many. The second split inside Linear is **Static (Array — size fixed at creation) vs Dynamic (Stack, Queue, Linked list — size grows and shrinks at run time)**. Remember the extra pieces this picture leaves out: **Heap and Hash Table are also non-linear**, and the primitive types (int, float, char, boolean, pointer) sit above all of this. (Diagram: GeeksforGeeks, "What is Data Structure? Types, Classifications and Applications".)*
 
 - **Primitive:** basic types built into the language (int, float, char, boolean, pointer).
 - **Non-primitive:** built from primitives; divided into linear and non-linear.
@@ -1081,17 +1058,11 @@ Time for delete = O(h), where h is the height.
 
 Best case: the key is the root, O(1). The worst case happens when the BST is **skewed** (essentially a linked list), e.g. inserting already sorted data 1, 2, 3, 4, 5 one by one. This motivates self-balancing BSTs (AVL, Red-Black) which guarantee O(log n).
 
-```mermaid
-flowchart TD
-    N50(("50")) --> N30(("30"))
-    N50 --> N70(("70"))
-    N30 --> N20(("20"))
-    N30 --> N40(("40"))
-    N70 --> N60(("60"))
-    N70 --> N80(("80"))
-```
+![A binary search tree with root 50, left child 30 with children 20 and 40, and right child 70 with child 60](images/bst-50-30-70-gfg.webp)
 
-In-order of this tree: 20, 30, 40, 50, 60, 70, 80 (sorted).
+*Check the BST rule at every node: **everything in the left subtree is smaller, everything in the right subtree is larger**. At the root 50, the left side holds 30, 20, 40 (all < 50) and the right side holds 70, 60 (all > 50); at node 30, 20 is left and 40 is right. This is why search is just "go left if smaller, go right if bigger" and costs **O(h)**. (Diagram: GeeksforGeeks, "Deletion in Binary Search Tree".)*
+
+In-order of this tree: 20, 30, 40, 50, 60, 70 (sorted) — in-order of **any** BST comes out sorted.
 
 ### Worked examples (different styles)
 
@@ -1224,14 +1195,11 @@ For 1-indexed arrays: children 2i and 2i+1, parent i/2.
 
 Heap with array `[90, 80, 70, 40, 50, 45]`:
 
-```mermaid
-flowchart TD
-    A1["90"] --> A2["80"]
-    A1 --> A3["70"]
-    A2 --> A4["40"]
-    A2 --> A5["50"]
-    A3 --> A6["45"]
-```
+![Three valid max heaps: a tree with root 8 and children 7 and 6 (7 having children 5 and 4), a single node 8, and a complete tree with root 8, children 7 and 6, and leaves 5, 4, 3, 2](images/max-heap-gfg.webp)
+
+![Three valid min heaps: a tree with root 2 and children 3 and 4 (3 having children 5 and 7), a single node 2, and a complete tree with root 2, children 3 and 4, and leaves 5, 6, 7, 8](images/min-heap-gfg.webp)
+
+*Top row = **max heap**: every parent is **greater than or equal to** both children, so the **largest value is always at the root**. Bottom row = **min heap**: every parent is **less than or equal to** its children, so the **smallest value is at the root**. Two things worth noticing. First, a **single node is a valid heap** — the middle picture in each row. Second, the heap property says nothing about left versus right (in the max heap, 7 sits left of 6, but 3 sits left of 2 nowhere) — **a heap is only partially ordered, unlike a BST**, which is why an in-order traversal of a heap is not sorted. All of them are **complete binary trees**, filled left to right, which is what lets a heap live in a plain array. (Diagrams: GeeksforGeeks, "Heap Data Structure".)*
 
 Height of a heap with n nodes = floor(log2 n). Leaves are at indexes floor(n/2) to n-1.
 
@@ -1455,13 +1423,9 @@ Trace (capacity 5): enqueue 10, 20, 30 -> front=10, rear=30. dequeue -> front=20
 
 **Why a circular queue is preferred over a linear queue in operating systems (past question):** it reuses freed slots (no wasted memory), gives O(1) operations without shifting, and naturally models cyclic jobs. Example: **CPU round-robin scheduling or a keyboard/IO buffer**: processes or characters are enqueued at the rear; when the buffer end is reached it wraps around to reuse the early slots that were already consumed. A linear queue would report "full" even though the front is empty.
 
-```mermaid
-flowchart LR
-    F["Front"] --> A["A"]
-    A --> B["B"]
-    B --> C["C"]
-    C --> R["Rear"]
-```
+![A queue holding 1, 8, 3, 6, 2 with a front marker on the leftmost element 1 and a rear marker on the rightmost element 2; getFront() returns 1](images/queue-front-rear.webp)
+
+*The queue's **two ends have fixed jobs**: new elements are enqueued at the **rear** (right, next to 2) and elements leave at the **front** (left, at 1). `getFront()` only reads the front value without removing it. This is the exact opposite of a stack, where push and pop share one end — and it is why a queue needs **two pointers (front and rear)** while a stack needs only **one (top)**. (Diagram: GeeksforGeeks, "Queue Data Structure".)*
 
 A queue's two ends have fixed roles: insertion only at the rear and removal only at the front; this is the opposite of a stack.
 
@@ -1690,13 +1654,9 @@ Line by line: `k % M` is the hash; each bucket is a linked list; search looks on
 
 The worst case occurs only with a poor hash function or a very full table. Resizing (rehashing into a bigger table) keeps the load factor low.
 
-```mermaid
-flowchart LR
-    K1["Key: cat"] -->|"hash"| B2["Bucket 2"]
-    K2["Key: dog"] -->|"hash"| B5["Bucket 5"]
-    K3["Key: ant"] -->|"hash, collides with cat"| B2
-    B2 --> Chain["Chain: cat -> ant"]
-```
+![Separate chaining in a hash table of 5 slots: slot 0 holds 15 and chains to 25, slot 2 holds 12 and chains to 22, slots 1, 3 and 4 are empty](images/hash-separate-chaining-gfg.webp)
+
+*This is **separate chaining**, the commonest collision fix. The hash function here is `key % 5`, so 15 and 25 both land in **slot 0** — a **collision**. Instead of hunting for another slot, the table **hangs a linked list off that slot** and puts 25 behind 15; the same has happened in slot 2 with 12 and 22. Search then means "hash to the slot, then walk the short chain", which stays **O(1) on average while the load factor stays low** but degrades to **O(n) if every key collides into one chain**. (Diagram: GeeksforGeeks, "Collision Resolution Techniques".)*
 
 A hash table trades the guaranteed O(log n) of a balanced BST for a much faster average O(1), but only while collisions stay rare.
 
@@ -1889,15 +1849,10 @@ Both have **O(V + E)** time with adjacency list; with adjacency matrix they beco
 - **DFS:** cycle detection, topological sorting, strongly connected components, solving mazes/puzzles by backtracking, articulation points and bridges.
 - Other graph topics GfG groups here: shortest path (Dijkstra, Bellman-Ford, Floyd-Warshall), MST (Prim, Kruskal), maximum flow, graph colouring, Travelling Salesman.
 
-```mermaid
-flowchart TD
-    A["A"] --> B["B"]
-    A --> C["C"]
-    B --> D["D"]
-    C --> D
-    D --> A
-```
-This directed graph has a cycle (A -> B -> D -> A), the structure a tree can never have — the reason a visited array is needed.
+![Two graphs side by side: a cyclic graph where V1, V2, V5, V4 form a closed loop with V3 hanging off V1, and an acyclic graph with the same vertices but no closed loop](images/graph-cyclic-gfg.webp)
+
+*The left graph is **cyclic** — follow V1 to V2 to V5 to V4 and you arrive back at V1, a closed loop. The right graph has the same five vertices but **no path returns to its starting point**, so it is **acyclic**. A tree is exactly the second kind: **connected and acyclic with n - 1 edges**. The loop on the left is why every graph traversal needs a **visited array**: without it, BFS or DFS would walk V1-V2-V5-V4-V1 forever. (Diagram: GeeksforGeeks, "Graph Data Structure and Algorithms".)*
+A cycle is the structure a tree can never have — and the reason a visited array is needed.
 
 ### Common exam traps & quick MCQ facts
 - BFS uses a **queue**; DFS uses a **stack**.
@@ -2053,11 +2008,11 @@ Preorder = 30 20 10 25 40 50
 | Insert/Delete | More rotations | Fewer rotations |
 | Best when | Many searches, few updates | Many insert/delete |
 
-```mermaid
-flowchart TD
-    A["30 (BF +2)"] --> B["20"]
-    B --> C["10"]
-```
+![Step 1, left unbalanced tree: node 30 has balance factor +2 with child 20 at +1 and grandchild 10 at 0, forming a left-leaning chain](images/avl-right-rotation-gfg.webp)
+
+![Step 3, balanced tree: after a right rotation, 20 is the root with children 10 and 30, and every balance factor is 0](images/avl-right-rotation-3-gfg.webp)
+
+*This is the **LL (left-left) case**. In the first picture the nodes 30, 20, 10 form a straight left-leaning chain, so **node 30's balance factor is +2**, outside the allowed **-1, 0, +1**. One **right rotation** about 30 lifts the middle value 20 to the top and pushes 30 down to its right, giving the second picture where every balance factor is 0. Note that the in-order sequence 10, 20, 30 is identical before and after — **a rotation rebalances without breaking the BST ordering**, and it costs O(1). (Diagrams: GeeksforGeeks, "AVL Tree Data Structure".)*
 Left-heavy chain: this is the LL case, fixed by a single right rotation.
 
 ### Common exam traps & quick MCQ facts
@@ -2233,12 +2188,9 @@ Check with the formula: `m^(h+1) - 1 = 4³ - 1 = 64 - 1 = 63` — matches. This 
 
 **Applications:** database indexing, file systems, multilevel indexing, search engines, CAD data, servers.
 
-```mermaid
-flowchart TD
-    Root["Root: 30 | 60"] --> C1["Keys < 30"]
-    Root --> C2["Keys 30 to 60"]
-    Root --> C3["Keys > 60"]
-```
+![A B-Tree whose root node holds the keys 30, 50 and 70 and has four child nodes holding 10/15/20/28, 31/35/45/48, 51/58/65/68 and 71/85/90/92](images/btree-example-gfg.webp)
+
+*One node here is **one disk block holding several keys**, which is the whole point of a B-Tree — fewer, fatter nodes mean **fewer disk reads**. The root stores **3 keys (30, 50, 70) and therefore has 4 children**: the rule is **k keys means k + 1 children**. Those keys act as separators — everything under the first child is below 30, the second child holds 31 to 48 (between 30 and 50), the third 51 to 68 (between 50 and 70) and the fourth is above 70. Notice all the leaves sit on **the same level**: a B-Tree is always perfectly height-balanced, which is why search, insert and delete are all **O(log n)**. (Diagram: GeeksforGeeks, "Introduction of B-Tree".)*
 
 ### Common exam traps & quick MCQ facts
 - Order m: **max m children, max m - 1 keys** per node.
@@ -2372,15 +2324,9 @@ Time depends on the **word length L, not on the number of words n** stored. Tota
 3. **IP routing** — **longest prefix match** in routers.
 4. Dictionary / word games (Boggle), sorting strings, phone-book search, pattern searching with suffix tries.
 
-```mermaid
-flowchart TD
-    Root(("root")) --> A["a"]
-    A --> N["n"]
-    N --> D["d - word: and"]
-    N --> T["t - word: ant"]
-    Root --> D2["d"]
-    D2 --> O["o - word: do"]
-```
+![A trie storing the words and, ant, dad and do: the root has children a and d; a leads to n, which leads to d (end of "and") and t (end of "ant"); d leads to a then d (end of "dad") and to o (end of "do")](images/trie-structure-gfg.webp)
+
+*Four words — **and, ant, dad, do** — stored as paths from the root. Three facts to lock in. First, the **root holds no character**; the letter is on the edge/child, not the root. Second, **"and" and "ant" share the a-n path** and only split at the last letter — that prefix sharing is what makes autocomplete fast. Third, the grey nodes at the bottom are the **end-of-word flags**: without them the trie could not tell that "an" is merely a prefix and not a stored word. Searching costs **O(L)** where L is the word's length, no matter how many words the trie holds. (Diagram: GeeksforGeeks, "Trie Data Structure - Insert and Search".)*
 "and" and "ant" share the "a-n" nodes. This prefix sharing makes prefix operations so fast.
 
 ### Common exam traps & quick MCQ facts
@@ -2496,10 +2442,9 @@ No comparison-based sort can beat **O(n log n)** in the worst case (proved using
 ### Worked mini-question
 *Quick Sort where every partition is at least 1/5 : 4/5?* Recurrence `T(n) = T(n/5) + T(4n/5) + cn` -> it still solves to O(n log n), so the worst case is no longer O(n²).
 
-```mermaid
-flowchart LR
-    U["Unsorted: 5 2 8 1"] -->|"Merge Sort O(n log n)"| S["Sorted: 1 2 5 8"]
-```
+![Merge sort on the array 70, 30, 50, 10: the array is divided into 70/30 and 50/10, then into single elements, then merged back into 30/70 and 10/50 and finally into the sorted array 10, 30, 50, 70](images/merge-sort-gfg.webp)
+
+*Merge sort in one picture, and with it the reason for **O(n log n)**. The **Divide** half keeps halving the array until every piece is a single element — halving 4 elements takes 2 levels, halving n takes **log2 n levels**. The **Conquer & Merge** half then merges pairs back together in sorted order, and each full level touches all **n** elements once. n work per level times log n levels gives **O(n log n), in the best, average and worst case alike**. The cost is the scratch space used while merging: merge sort needs **O(n) extra memory**, unlike heap sort or quick sort. (Diagram: GeeksforGeeks, "Merge Sort".)*
 
 ### Common exam traps & quick MCQ facts
 - Best-case **O(n)** -> Bubble (with flag) and **Insertion** sort.
@@ -2649,10 +2594,13 @@ Dictionary / phone-book lookup, database indexing (B-trees), `git bisect` bug fi
 - **Jump search** O(sqrt n), **interpolation search** O(log log n) for uniform data, **exponential search** — all need sorted data (not from GfG's two pages above; standard textbook facts).
 - Searching a BST: O(log n) average, O(n) worst; hashing: O(1) average.
 
-```mermaid
-flowchart LR
-    Arr["1 3 5 7 9 11 13"] -->|"target 7, mid is 7"| Found["Found in 1 comparison"]
-```
+![The sorted array 2, 5, 8, 12, 16, 23, 38, 56, 72, 91 at indexes 0 to 9, with the key 23 to be found](images/binary-search-steps-gfg.webp)
+
+![Step 1: low = 0, high = 9, mid = 4 holding 16; the key 23 is greater than 16, so the search space moves to the right half](images/binary-search-step1-gfg.webp)
+
+![Step 2: low = 5, high = 9, mid = 7 holding 56; the key 23 is less than 56, so the search space moves to the left half](images/binary-search-step2-gfg.webp)
+
+*Binary search traced on a **sorted** array of 10 elements looking for 23. Step 1 takes `mid = (0 + 9) / 2 = 4`, compares 23 with `arr[4] = 16`, and because 23 is bigger **throws away indexes 0-4 in one comparison**. Step 2 takes `mid = (5 + 9) / 2 = 7`, compares 23 with 56, and because 23 is smaller throws away 7-9. Each comparison halves what is left, so the worst case is **log2 n comparisons = O(log n)** — about 11 for 1024 elements, against 1024 for a linear scan. Two conditions make this possible and are the usual exam trap: the data must be **sorted**, and access must be **random (O(1) indexing)**, which a linked list cannot give. (Diagrams: GeeksforGeeks, "Binary Search".)*
 
 ### Common exam traps & quick MCQ facts
 - Binary search needs **sorted** data and **random access**.
@@ -2770,10 +2718,9 @@ Triplet stores 3 x NNZ numbers vs m x n for the plain array. It saves memory onl
 ### Where sparse matrices appear
 Adjacency matrices of large sparse graphs (social networks), scientific/engineering simulations (finite-element), machine-learning feature matrices (one-hot encoded text), image processing, search-engine term-document matrices.
 
-```mermaid
-flowchart LR
-    M["5x5 matrix, mostly 0"] -->|"Triplet form"| T["(0,2,7) (2,4,3) (3,1,9)"]
-```
+![A 4 by 4 matrix with mostly zeros is converted into a triplet table with three rows labelled Row, Column and Value holding the six non-zero entries](images/sparse-matrix-triplet-gfg.png)
+
+*The matrix on the left has **16 cells but only 6 non-zero values** — that is what makes it **sparse**. The table on the right is the **triplet (Row, Column, Value)** form: read it column by column and the first entry says "row 0, column 2, value 3". Storing it this way costs **3 x K numbers for K non-zeros (here 3 x 6 = 18)** instead of **N x M (here 16)** — so the saving only appears when the zeros really dominate, which is the point of the one-third rule. Building the triplet form means scanning every cell once, **O(N x M)**. (Diagram: GeeksforGeeks, "Sparse Matrix and its representations".)*
 
 ### Common exam traps & quick MCQ facts
 - Array elements are stored in **contiguous** memory, accessed in **O(1)**.
@@ -2888,13 +2835,12 @@ With **both** optimizations, each operation takes **amortized O(alpha(n))** time
 - **BFS/DFS** for each query is O(V + E) every time. **Union-Find** is almost O(1) per query and handles edges arriving one by one (**dynamic connectivity** with only additions).
 - Union-Find cannot easily **split** a set (no "delete edge").
 
-```mermaid
-flowchart TD
-    N1(("1")) --> N2(("2"))
-    N1 --> N3(("3"))
-    N4(("4")) --> N5(("5"))
-```
-Two trees = two sets: {1, 2, 3} with representative 1 and {4, 5} with representative 4.
+![Step 3, after union(1,2): elements 0, 1 and 2 are linked in one circled set while element 3 stands alone as its own set](images/disjoint-set-two-sets-gfg.webp)
+
+![Step 4, after union(2,3): all four elements 0, 1, 2 and 3 are linked inside a single circled set](images/disjoint-set-union-gfg.webp)
+
+*In the first picture there are **two disjoint sets** — {0, 1, 2} and {3} — and no element appears in both, which is what "disjoint" means. Each set is stored as a **tree whose root is the set's representative**, the node satisfying `Parent[i] = i`. **Find(x)** walks up to that root, and two elements are in the same set exactly when **Find returns the same representative**. The second picture is `union(2, 3)`: one root is simply attached under the other, merging the two trees into one set. The chain shape you see here is the naive worst case (**Find becomes O(n)**); **union by rank** keeps the tree flat and **path compression** reattaches nodes straight to the root, bringing both operations down to an almost constant **O(alpha(n))**. (Diagrams: GeeksforGeeks, "Introduction to Disjoint Set (Union-Find)".)*
+Two trees = two sets, each identified by its own representative (root).
 
 ### Common exam traps & quick MCQ facts
 - Representative (root) satisfies **Parent[i] = i**.
@@ -3011,11 +2957,9 @@ Black-height check: root-to-NIL paths each contain 2 black nodes (20, 10 or 30) 
 - Database indexing, key-value stores, graph algorithms like Dijkstra and Prim (ordered structures).
 - Compiler symbol tables; functional-programming data structures (related to **2-4 trees**).
 
-```mermaid
-flowchart TD
-    B1["30 - Black"] --> R1["20 - Red"]
-    B1 --> R2["40 - Red"]
-```
+![Two valid red-black trees side by side, each with root 8 and children 7 and 6 ending in NIL leaves; in the left tree all nodes are black, in the right tree the two children are red](images/redblack-valid-gfg.webp)
+
+*Both trees are **valid**, and comparing them shows why. In both the **root 8 is black** and the **NIL leaves are black** — those two rules are never optional. In the right-hand tree the children 7 and 6 are **red, but no red node has a red parent or a red child**, so the no-adjacent-reds rule holds. And count the black nodes on every root-to-NIL path: in the left tree it is 3 on each path, in the right tree 2 on each path — equal within a tree, which is the **equal black-height rule**. Those three rules together force the longest path to be at most **twice** the shortest, giving **O(log n)** search, insert and delete. (Diagram: GeeksforGeeks, "Introduction to Red-Black Tree".)*
 
 ### Common exam traps & quick MCQ facts
 - Root is **always black**.
@@ -3153,15 +3097,9 @@ GfG example output: sum in range = 15, after range update = 45.
 ### Applications
 Range minimum/maximum/sum queries, interval scheduling, statistics over ranges (variance, percentiles), counting primes in a subarray, image processing (segmenting by colour/texture), computational geometry, competitive programming.
 
-```mermaid
-flowchart TD
-    Root["Sum 0-3 = 10"] --> L["Sum 0-1 = 4"]
-    Root --> R["Sum 2-3 = 6"]
-    L --> L1["a0 = 1"]
-    L --> L2["a1 = 3"]
-    R --> R1["a2 = 2"]
-    R --> R2["a3 = 4"]
-```
+![A sum segment tree for the array {0, 1, 3, 5, -2, 3}: the root covers 0 to 5 with sum 10, its children cover 0 to 2 with sum 4 and 3 to 5 with sum 6, and the leaves hold the individual array elements](images/segment-tree-gfg.jpg)
+
+*A **sum segment tree** over the array A = {0, 1, 3, 5, -2, 3}. Every node stores **a range and the answer for that range**: the **leaves are the single array elements**, and every **internal node is just the merge (here, the sum) of its two children** — 4 + 6 = 10 at the root. A query like "sum of 0 to 2" is answered by one node, 4, instead of adding three numbers; any range breaks into at most **O(log n)** such nodes, and updating one element only changes the **O(log n) nodes on its path to the root**. Swap the merge operation for min, max, GCD or XOR and the same tree works — it only needs the operation to be **associative**. (Diagram: GeeksforGeeks, "Introduction to Segment Trees".)*
 
 ### Common exam traps & quick MCQ facts
 - Used for **range queries with updates**.
