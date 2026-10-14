@@ -2168,12 +2168,9 @@ COMMIT;                          -- make the remaining work permanent
 - It is based on **set theory** and **predicate logic** — a relation is a *set* of tuples, so (in theory) there are no duplicate rows and row order does not matter.
 - **Analogy:** an Excel sheet with strict rules — every column has a fixed type, every cell has one value, and one column (the key) never repeats.
 
-```mermaid
-flowchart LR
-    A["Relation Schema: structure"] --> B["Relation Instance: actual rows now"]
-    B --> C["Tuple: one row"]
-    B --> D["Attribute: one column"]
-```
+![Relational model illustration showing a STUDENT relation laid out as a table with the attributes ROLL_NO, NAME, ADDRESS, PHONE and AGE as columns and student records as rows](images/relational-model.webp)
+
+*The relational model stores everything in **tables (relations)**, and the vocabulary is examined precisely. A **relation** is the table; a **tuple** is one row; an **attribute** is one column; the **degree** is the number of attributes and the **cardinality** is the number of tuples. The **domain** is the set of permitted values for an attribute. Keep two terms apart: the **relation schema** is the *structure* — the table name plus its attribute names and types, for example STUDENT(ROLL_NO, NAME, ADDRESS, PHONE, AGE) — and it rarely changes; the **relation instance** is the *actual set of rows present right now*, and it changes with every insert or delete. The model's rules are the **integrity constraints**: **domain** (values must come from the right domain), **entity integrity** (the primary key can never be NULL) and **referential integrity** (a foreign key must match some existing primary key, or be NULL). (Diagram: GeeksforGeeks, "Relational Model in DBMS".)*
 
 ### Key terminology
 | Term | Meaning |
@@ -4893,13 +4890,9 @@ T4:                    Start ......... (no commit)    crash
 - **Commit** → the current page table becomes the new shadow (one atomic pointer switch).
 - **Failure** → throw away current table, keep the shadow → **no undo, no redo** needed.
 
-```mermaid
-flowchart LR
-    S["Shadow page table"] --> P1["Page 1 old"]
-    S --> P2["Page 2 old"]
-    C["Current page table"] --> P1
-    C --> P2N["Page 2 new copy"]
-```
+![Shadow paging diagram: on the left the Current Page Table after updating pages 3 and 5, on the right the Shadow Page Table which is not updated, and in the middle the database disk blocks containing Page 3 (Old), Page 4, Page 1, Page 5 (Old), Page 2, Page 6, Page 3 (New) and Page 5 (New), with free blocks below](images/shadow-paging.png)
+
+*Shadow paging gives atomicity and durability **without a log**. Two page tables exist: the **shadow page table is frozen** at the state when the transaction began, and the **current page table** is the one being updated. Crucially, **a modified page is never overwritten in place** — the new version is written to a **free block** (see Page 3 New and Page 5 New) and only the *current* table's pointer is moved, while the shadow table still points at the old block. So **to abort, you simply discard the current table** and the old pages are still intact; **to commit, you make the current table the new shadow table** in one atomic write. The trade-off: recovery is instant and no undo is needed, but the database gets **fragmented** (pages scatter as they move), **garbage collection** is required for the orphaned old pages, and it does not handle **concurrent transactions** well — which is why real systems use **log-based recovery** instead. (Diagram: GeeksforGeeks, "Introduction of Shadow Paging".)*
 | Shadow paging advantages | Shadow paging disadvantages |
 |---|---|
 | No log overhead, no undo/redo | Data **fragmentation** (pages scattered) |
