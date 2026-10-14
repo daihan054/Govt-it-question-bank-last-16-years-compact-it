@@ -3418,12 +3418,9 @@ flowchart LR
 | Used in | Process/function modelling | Database design |
 | Key symbols | Process, flow, store, entity | Entity, attribute, relationship |
 
-```mermaid
-flowchart LR
-    E["External Entity"] -->|"data"| P(("Process"))
-    P -->|"data"| D[("Data Store")]
-    P -->|"result"| E2["External Entity"]
-```
+![Data Flow Diagram methods and symbols chart: four rows for External Entry, Process, Store and Flow, each shown in four different notations — Yourdon and De Marco, Gane and Sarson, SSADM and Unified](images/dfd-symbols.webp)
+
+*A DFD has only **four symbols**, and this chart shows how each is drawn in the competing notations — which is why textbooks disagree about the shapes. In the common **Yourdon and De Marco** style: an **external entity** is a rectangle (a source or sink outside the system), a **process** is a circle or bubble (something that transforms data), a **data store** is a pair of open horizontal lines, and a **data flow** is an arrow. **Gane and Sarson** uses a rounded rectangle for the process instead. Two rules to remember: a DFD shows **data movement, never control flow or timing** (that is what separates it from a flowchart), and every level must be **balanced** — the flows entering and leaving a parent process must reappear in its child diagram. **Level 0** is the single-bubble context diagram; **Level 1** breaks that into major processes, and so on. (Diagram: GeeksforGeeks, "Types and Components of Data Flow Diagram (DFD)".)*
 A DFD deliberately leaves out timing and decision logic — it answers only "where does this piece of data come from, and where does it go next."
 
 ### Advantages and disadvantages (GfG)
@@ -5036,12 +5033,9 @@ Write the **test before** the code — development is driven by a repeating **Re
 5. **Refactor** — improve structure without changing behaviour.
 6. **Repeat** for the next feature.
 
-```mermaid
-flowchart LR
-    R["Red - write a failing test"] --> G["Green - write minimum code to pass"]
-    G --> RF["Refactor - clean up, tests still pass"]
-    RF --> R
-```
+![Test Driven Development cycle diagram showing the three repeating phases: Red, write a failing test; Green, write just enough code to make it pass; and Refactor, improve the code structure while keeping the tests passing](images/tdd-cycle.webp)
+
+*TDD inverts the usual order — **the test is written before the code exists**. **Red:** write a test for behaviour that is not built yet; it must compile but **fail**, which proves the test can actually detect the absence. **Green:** write the **minimum** code to make it pass, nothing extra. **Refactor:** clean up the internal structure while the tests stand guard, so behaviour cannot change silently. Then repeat for the next small piece. The benefits are a test suite that grows with the code, a design pushed toward small testable units, and documentation that cannot go stale. Related terms: **BDD** writes the same cycle in business language (Given-When-Then) and **ATDD** starts from acceptance criteria. (Diagram: GeeksforGeeks, "What is Test Driven Development (TDD)?".)*
 The TDD cycle never lets code exist without a test proving it works — the test always comes first, even if it starts out red.
 
 #### Worked example — TDD in Java with JUnit (not from GfG)
@@ -5939,12 +5933,9 @@ Memory trick: **"C-S-F-C-R"** — *Can Simple Feedback Create Respect?*
 | Focus | Visualising & limiting work-in-progress | Project management framework | Code quality |
 | Best for | Steady, ongoing work (support, maintenance) | New product development with regular check-ins | Teams wanting strong technical discipline |
 
-```mermaid
-flowchart LR
-    Todo["To Do"] --> Prog["In Progress (WIP limit: 3)"]
-    Prog --> Test["Testing (WIP limit: 2)"]
-    Test --> Done["Done"]
-```
+![Example of a Kanban board laid out in columns such as Backlog, Ready for Development, In Progress, Code Review and Done, with work item cards moving left to right across the columns](images/kanban-board.webp)
+
+*A Kanban board makes work **visible**: every task is a card, every column is a stage, and cards move left to right. The feature that does the real work is the **WIP (Work In Progress) limit** — a cap on how many cards a column may hold. When a column is full nobody may start anything new, so the team is forced to **finish before starting**, and the bottleneck becomes obvious as cards pile up in front of it. Contrast with **Scrum**: Scrum works in **fixed time-boxed sprints** with a committed scope and defined roles, while **Kanban has no iterations at all** — work flows continuously and priorities can change any time. Kanban measures **lead time and cycle time** rather than velocity. (Diagram: GeeksforGeeks, "What is Kanban Board?".)*
 Kanban's whole discipline comes from that one WIP limit — a team physically cannot start new work until something already in progress is finished and moves on.
 
 ```mermaid
