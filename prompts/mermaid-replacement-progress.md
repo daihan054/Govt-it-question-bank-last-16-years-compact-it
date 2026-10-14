@@ -3,7 +3,7 @@
 *Regenerated from the repo by `progress.py` - never hand-edited, never
 remembered. If context was lost, trust this file over any recollection.*
 
-Last written: 2026-10-14 09:18
+Last written: 2026-10-14 17:01
 
 ## The task (user instruction, no exceptions)
 
@@ -19,15 +19,14 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 ## Progress
 
 - Started with **857** mermaid blocks.
-- Remaining now: **762**
-- Replaced so far: **95**
-- Image files in `hand-note/images/`: **112**
-- Last commit: `5de624c software-engineering.md`
+- Remaining now: **709**
+- Replaced so far: **148**
+- Image files in `hand-note/images/`: **174**
+- Last commit: `b6995b0 data-structure.md`
 - Working tree: **dirty - commit before stopping**
 
 | File | mermaid left | images placed |
 |---|---|---|
-| database.md | 40 | 0 |
 | bangla.md | 39 | 0 |
 | math.md | 39 | 0 |
 | algorithm.md | 37 | 0 |
@@ -37,24 +36,24 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 | english.md | 28 | 0 |
 | c-programming.md | 27 | 0 |
 | microprocessor-and-computer-architecture.md | 26 | 0 |
-| operating-system.md | 25 | 0 |
 | electrical-and-electronics.md | 24 | 0 |
 | oop.md | 24 | 0 |
+| database.md | 22 | 21 |
 | dld.md | 22 | 0 |
 | mechanical-engineering.md | 22 | 0 |
 | cloud-computing.md | 21 | 0 |
 | web-technology.md | 21 | 0 |
 | compiler-and-toc.md | 19 | 0 |
-| data-structure.md | 19 | 0 |
 | Petrobangla-short-suggestion-hand-note/computer-network-security.md | 19 | 0 |
 | Petrobangla-short-suggestion-hand-note/computer-networks.md | 19 | 0 |
 | gk.md | 17 | 0 |
 | image-processing.md | 17 | 0 |
 | Petrobangla-short-suggestion-hand-note/algorithm.md | 17 | 0 |
 | ms-office.md | 16 | 0 |
-| software-engineering.md | 16 | 29 |
 | programming-languages.md | 15 | 0 |
+| software-engineering.md | 14 | 31 |
 | Petrobangla-short-suggestion-hand-note/database.md | 13 | 0 |
+| operating-system.md | 11 | 14 |
 | Petrobangla-short-suggestion-hand-note/cloud-computing-and-ai.md | 11 | 0 |
 | Petrobangla-short-suggestion-hand-note/software-engineering.md | 11 | 0 |
 | Petrobangla-short-suggestion-hand-note/dld.md | 10 | 0 |
@@ -67,6 +66,7 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 | computer-networks.md | 2 | 80 |
 | Petrobangla-short-suggestion-hand-note/general-part-discussion.md | 2 | 0 |
 | Petrobangla-short-suggestion-hand-note/banking-related-topics.md | 1 | 0 |
+| data-structure.md | 0 | 25 |
 
 ## Method per diagram (what has been working)
 
@@ -97,4 +97,4 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 
 ## Where to pick up
 
-Work on **database.md** next - it has the most left (40).
+Work on **bangla.md** next - it has the most left (39).
