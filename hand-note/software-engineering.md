@@ -2084,12 +2084,9 @@ Fuller answer for the same question:
 | Example | "Users can reset their password" | "Password reset email arrives within 30 seconds" |
 | Tested by | Functional testing | Performance/security/usability testing |
 
-```mermaid
-flowchart LR
-    S["Stakeholders"] --> E["Elicit requirements"]
-    E --> D["Document as SRS"]
-    D --> V["Validate with stakeholders"]
-```
+![Types of software requirements chart showing functional requirements, non-functional requirements and domain requirements, with non-functional broken down into qualities such as performance, security, usability and reliability](images/requirement-types.webp)
+
+*Requirements come in three kinds and exams test the distinction constantly. **Functional requirements** state **what the system must do** — "the system shall let a user withdraw cash". **Non-functional requirements** state **how well** it must do it — performance, security, usability, reliability, portability, scalability; these are the ones that are hardest to test and most often missed, yet a system that meets every functional requirement can still be unusable if these fail. **Domain requirements** come from the application area itself, such as a banking regulation that constrains the design. Requirements are gathered through **interviews, questionnaires, observation, document study, brainstorming and prototyping**, then written into the **SRS** and validated before coding. (Diagram: GeeksforGeeks, "Classification of Software Requirements".)*
 Requirements engineering is really this cycle repeated until the SRS accurately reflects what every stakeholder actually needs — not just what they first said.
 
 ### Advantages and disadvantages of requirements engineering
@@ -5904,15 +5901,9 @@ Memory trick: **"C-S-F-C-R"** — *Can Simple Feedback Create Respect?*
 *A Kanban board makes work **visible**: every task is a card, every column is a stage, and cards move left to right. The feature that does the real work is the **WIP (Work In Progress) limit** — a cap on how many cards a column may hold. When a column is full nobody may start anything new, so the team is forced to **finish before starting**, and the bottleneck becomes obvious as cards pile up in front of it. Contrast with **Scrum**: Scrum works in **fixed time-boxed sprints** with a committed scope and defined roles, while **Kanban has no iterations at all** — work flows continuously and priorities can change any time. Kanban measures **lead time and cycle time** rather than velocity. (Diagram: GeeksforGeeks, "What is Kanban Board?".)*
 Kanban's whole discipline comes from that one WIP limit — a team physically cannot start new work until something already in progress is finished and moves on.
 
-```mermaid
-flowchart LR
-    U["User stories"] --> P["Planning game"]
-    P --> I["Iteration: TDD + pair programming + CI"]
-    I --> A["Acceptance tests"]
-    A --> R["Small release"]
-    R --> F["Customer feedback"]
-    F --> U
-```
+![Life Cycle of Extreme Programming (XP) listed as five steps: Step 01 Planning, Step 02 Design, Step 03 Coding, Step 04 Testing and Step 05 Listening](images/xp-lifecycle.webp)
+
+*XP is an **agile method built on very short cycles and constant customer contact**, and the fifth step is the one people forget. **Planning** — the customer writes **user stories** and the team estimates them in the **planning game**. **Design** — keep it simple, no speculative structure (the **YAGNI** principle). **Coding** — the trademark practices live here: **pair programming**, **collective code ownership**, **continuous integration**, **coding standards** and a **sustainable pace** (no heroics). **Testing** — **test-driven development**, writing the test first, plus automated acceptance tests. **Listening** — talk to the customer continuously, because requirements will change and XP treats that as normal rather than as failure. XP's values are **communication, simplicity, feedback, courage and respect**. (Diagram: GeeksforGeeks, "Extreme Programming (XP)".)*
 
 ### Common exam traps & quick MCQ facts
 
