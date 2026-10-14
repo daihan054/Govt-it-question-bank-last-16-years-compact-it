@@ -34,12 +34,13 @@ Source: `all-previous-year-answer/written-answers/dld.md` and `all-previous-year
 - Why binary? A digital circuit only knows **two voltage levels** — LOW (≈0 V → 0) and HIGH (≈5 V or 3.3 V → 1). Two levels are easy to tell apart even with noise, so binary is reliable and cheap.
 - Analogy: decimal is the language people speak, binary is the language the machine speaks, and hex/octal are short-hand notes that make binary easy for people to read.
 
-```mermaid
-flowchart LR
-    A["Decimal base-10"] <--> B["Binary base-2"]
-    B <--> C["Octal base-8"]
-    B <--> D["Hexadecimal base-16"]
-```
+![The four number systems with their bases: decimal base 10 using digits 0-9, binary base 2 using 0-1, octal base 8 using 0-7, and hexadecimal base 16 using 0-9 and A-F](images/number-system-gfg.webp)
+
+***The base is how many distinct digits exist, and the largest digit is always base − 1** — which is why octal has no 8 and binary no 2. The conversions: **decimal → any base, divide repeatedly by the base and read the remainders bottom-up**; **any base → decimal, multiply each digit by its positional weight and add**. The shortcuts that save time in an exam: **binary → octal, group the bits in 3s from the right**; **binary → hex, group them in 4s** — and expand back the same way, because 8 = 2³ and 16 = 2⁴. Know cold that **A=10 … F=15** and that **(1010)₂ = (12)₈ = (10)₁₀ = (A)₁₆**.
+
+**2's complement** is the other half of this section and the part that carries marks. To negate a number, **invert every bit (1's complement) and add 1**. Its virtues: **zero has exactly one representation** (unlike 1's complement, which has +0 and −0), and **subtraction becomes addition**, so one adder circuit serves both. An **n-bit 2's complement** number spans **−2ⁿ⁻¹ to +2ⁿ⁻¹ − 1** — so 8 bits give **−128 to +127**, an asymmetric range because of that single zero. **Overflow** is detected when the **carry into the sign bit differs from the carry out of it**.
+
+The codes to recognise: **BCD** stores each decimal digit in its own 4 bits (so 1001 is valid but 1010 is not), **Excess-3** is BCD plus 3 and is **self-complementing**, **Gray code** changes **only one bit between consecutive values** — which is why it is used on rotary encoders and in K-maps — and **ASCII** is 7 bits for 128 characters. (Diagram: GeeksforGeeks, "Number System and Base Conversions".)*
 Binary is the "hub": octal and hex both convert through binary because their bases (8, 16) are powers of 2.
 
 ### The four common bases
@@ -356,13 +357,23 @@ Timing diagram for the bit pattern 1 0 1 1 0
 - Analogy: a gate is like a door with a rule. AND door opens only if **both** keys are turned; OR door opens if **any** key is turned; NOT door does the opposite of what you ask.
 - Logic gates are found in phones, laptops, tablets and memory devices (GfG).
 
-```mermaid
-flowchart TD
-    A["Logic Gates"] --> B["Basic: AND, OR, NOT"]
-    A --> C["Derived: NAND, NOR"]
-    A --> D["Comparison: XOR, XNOR"]
-    C --> E["Universal: build ANY gate"]
-```
+![A two-input AND gate with its D-shaped symbol, inputs A and B, output A.B, its truth table showing output 1 only when both inputs are 1, and the Boolean expression F = x.y](images/logic-gates-gfg.webp)
+
+*Every gate is defined by its **truth table**, and with **n inputs there are 2ⁿ rows** — so the two-input gate shown has 4.
+
+| Gate | Output is 1 when | Expression |
+|---|---|---|
+| **AND** | **all** inputs are 1 | A·B |
+| **OR** | **any** input is 1 | A+B |
+| **NOT** | the input is 0 (the only **one-input** gate) | A′ |
+| **NAND** | **not all** inputs are 1 | (A·B)′ |
+| **NOR** | **all** inputs are 0 | (A+B)′ |
+| **XOR** | the inputs **differ** (odd number of 1s) | A⊕B |
+| **XNOR** | the inputs are **equal** | (A⊕B)′ |
+
+**NAND and NOR are the universal gates** — and the reason is worth stating rather than memorising: from NAND alone you can build **NOT** (tie both inputs together), then **AND** (NAND followed by NOT), then **OR** (De Morgan: invert both inputs into a NAND). Since AND, OR and NOT suffice for any Boolean function, **NAND alone suffices for everything**. The same argument works for NOR. That is why chip fabs mass-produce NAND gates: **one gate type can implement an entire design**, and NAND is cheaper and faster in CMOS than AND.
+
+Gate counts worth remembering: **NOT from NAND = 1**, **AND = 2**, **OR = 3**, and **XOR from NAND = 4** — which is exactly the four-gate circuit this section builds next. (Diagram: GeeksforGeeks, "Logic Gates".)*
 
 ### Why binary logic is used in digital systems
 - Only **two states** (ON/OFF, HIGH/LOW) → easy to build with transistors used as switches.
@@ -439,18 +450,41 @@ Y  = (G2·G3)'  = A'B + AB' = A XOR B
 ```
 Proof: G2·G3 = (A·G1)'·(B·G1)'; so Y = A·G1 + B·G1 = G1(A + B) = (A' + B')(A + B) = A'B + AB'. ✓
 
-```mermaid
-flowchart LR
-    A["A"] --> G1["G1 NAND"]
-    B["B"] --> G1
-    A --> G2["G2 NAND"]
-    G1 --> G2
-    B --> G3["G3 NAND"]
-    G1 --> G3
-    G2 --> G4["G4 NAND"]
-    G3 --> G4
-    G4 --> Y["Y = A XOR B"]
 ```
+   A ----+----------------+
+         |                |
+         |   +--------+   +--->|\
+         +-->|        |        | G2 )---+
+             |  G1    |    +-->|/       |      +--->|\
+             | NAND   |----+            +----->|     | G4 )---- Y = A XOR B
+         +-->|        |    |            +----->|    /
+         |   +--------+    |   +--->|\   |     |/
+   B ----+----------------+--->| G3 )---+
+                              +--->|/
+
+   G1 = (AB)'          G2 = (A . G1)'      G3 = (B . G1)'
+   G4 = (G2 . G3)' = A XOR B          <-- FOUR NAND gates, nothing else
+```
+
+**XOR built from NAND gates only** — the standard demonstration that **NAND is a universal
+gate**. Work it through: G1 gives **(AB)′**; G2 gives **(A·(AB)′)′ = A′ + AB**; G3 gives
+**(B·(AB)′)′ = B′ + AB**; and G4 NANDs those two together, which simplifies to
+**AB′ + A′B = A ⊕ B**.
+
+| Gate built | NAND gates needed | NOR gates needed |
+|---|---|---|
+| **NOT** | **1** (tie both inputs together) | **1** |
+| **AND** | **2** | 3 |
+| **OR** | 3 | **2** |
+| **XOR** | **4** | **5** |
+| **XNOR** | **5** | **4** |
+
+**Why universality matters in practice:** since AND, OR and NOT are enough to express any
+Boolean function, and all three can be built from NAND alone, **a whole chip can be
+fabricated from one repeated gate type**. That is cheaper to manufacture and easier to
+verify — and in CMOS, **NAND is actually faster and smaller than AND**, because AND is
+physically built as NAND followed by an inverter. **NOR is universal for the same reason**,
+by the mirror-image argument through De Morgan's theorems.
 
 #### Other "build X from Y" circuits
 - **3-input NAND from 2-input NANDs:** G1 = (AB)', G2 = (G1·G1)' = AB, Y = (G2·C)' = (ABC)' → **3 gates**.
@@ -654,11 +688,32 @@ A = 10110110, B = 11100000, C = 10100000 → A AND B = **10100000 = C**. (A OR B
 - Built only from logic gates; no clock, no feedback.
 - Analogy: a calculator key-press → answer appears at once and depends only on the keys pressed now. A sequential circuit is like a lift that also remembers which floor it is on.
 
-```mermaid
-flowchart LR
-    A["Inputs"] --> B["Combinational Circuit: gates only, no memory"]
-    B --> C["Output depends only on CURRENT inputs"]
-```
+| | **Combinational** | **Sequential** |
+|---|---|---|
+| Output depends on | **present inputs only** | present inputs **+ past state** |
+| Memory | **none** | **yes** — flip-flops / latches |
+| Clock | **not needed** | usually required |
+| Feedback | **none** | **yes** |
+| Examples | **adder, multiplexer, decoder, encoder, comparator, code converter** | **flip-flop, register, counter, shift register, RAM** |
+
+**The defining test:** give a combinational circuit the same inputs twice and it gives the
+same output both times — it has **no way to remember** that it has seen them before. That is
+why it needs **no clock and no feedback**, and why its behaviour is fully captured by a
+**truth table**.
+
+**The four building blocks and their sizes**, which is what most questions turn on:
+
+| Block | Function | Inputs → outputs |
+|---|---|---|
+| **Multiplexer (MUX)** | **many to one** — select one of several inputs | **2ⁿ data + n select → 1** |
+| **Demultiplexer (DEMUX)** | **one to many** — route one input to a chosen output | 1 + n select → 2ⁿ |
+| **Decoder** | activate **one** output line per input code | **n → 2ⁿ** |
+| **Encoder** | produce the binary code of the active input | **2ⁿ → n** |
+
+Two facts frequently examined: **a MUX is a universal logic element** — a 2ⁿ-to-1 MUX can
+implement **any** n-variable Boolean function by wiring the truth-table outputs to its data
+inputs; and **a decoder plus an OR gate** implements any SOP expression, since the decoder
+generates every minterm.
 
 | Point | Combinational | Sequential |
 |---|---|---|
@@ -688,15 +743,39 @@ flowchart LR
 - **Limitation**: cannot accept a carry-in from a previous stage, so it can only add the very first (least significant) bit pair.
 - Derivation: Sum = A'B + AB' = A ⊕ B; Carry = AB.
 
-```mermaid
-flowchart LR
-    A["A"] --> X["XOR"]
-    B["B"] --> X
-    A --> N["AND"]
-    B --> N
-    X --> S["Sum = A XOR B"]
-    N --> C["Carry = AB"]
 ```
+   A ---+------>|\
+        |       | XOR )------  Sum   = A XOR B
+   B --+|------>|/
+       ||
+       |+------>|\
+       |        | AND )------  Carry = A . B
+       +------->|/
+
+        A  B  |  Sum  Carry
+        ------+-------------
+        0  0  |   0     0
+        0  1  |   1     0
+        1  0  |   1     0
+        1  1  |   0     1      <-- 1+1 = 10 binary: sum 0, carry 1
+```
+
+**The half adder adds two single bits** and needs exactly **one XOR and one AND**:
+**Sum = A ⊕ B** and **Carry = A·B**. Read the last row of the truth table and the names
+explain themselves — 1 + 1 = **10** in binary, so the sum bit is 0 and the carry is 1.
+
+**Why XOR is the sum:** the sum bit is 1 exactly when the inputs **differ**, which is XOR's
+definition. **Why AND is the carry:** a carry is generated only when **both** bits are 1.
+
+**Why it is only "half" an adder** is the examined point: it has **two inputs and no way to
+accept a carry coming in from the previous column**, so it can serve only the **least
+significant bit** of a multi-bit addition. Adding a third input, C_in, gives the **full
+adder** — and a full adder is literally **two half adders plus an OR gate**, with the first
+half adder combining A and B and the second combining that result with C_in.
+
+The same circuit appears elsewhere under different names: **XOR alone is a 1-bit comparator
+for inequality** and a **parity generator**, and **AND alone is a 1-bit multiplier** — which
+is why a half adder is also the basic cell of an array multiplier.
 
 #### Half adder with a 2:4 decoder + OR gate (BTCL)
 - A 2:4 decoder with inputs A, B gives the four minterms D0 = A'B', D1 = A'B, D2 = AB', D3 = AB.
@@ -736,17 +815,18 @@ HA2: Sum = S1 XOR Cin, C2 = S1·Cin
 Cout = C1 + C2 = AB + Cin(A XOR B)
 ```
 
-```mermaid
-flowchart LR
-    A["A"] --> H1["Half Adder 1"]
-    B["B"] --> H1
-    H1 -->|"S1"| H2["Half Adder 2"]
-    Ci["Cin"] --> H2
-    H2 -->|"Sum"| S["Sum"]
-    H1 -->|"C1"| O["OR"]
-    H2 -->|"C2"| O
-    O --> Co["Cout"]
-```
+![Full adder gate-level circuit: inputs A and B enter an XOR gate whose output is XORed with C-IN to produce Sum, while two AND gates feed an OR gate to produce C-Out](images/full-adder-gfg.webp)
+
+*The **full adder** at gate level — and you can see the **two half adders** inside it. The first **XOR** computes A⊕B (half adder 1's sum); the second XORs that with **C-IN** to give the final **Sum = A ⊕ B ⊕ C_in**. The two **AND** gates produce the two carries, and the **OR** merges them: **C_out = AB + C_in(A ⊕ B)**.
+
+**Why a full adder is needed at all:** a **half adder has only two inputs** and cannot accept a carry from the previous column, so it can add only the **least significant bit**. The full adder's third input, C_in, is what lets adders be chained.
+
+| | Inputs | Outputs | Gates |
+|---|---|---|---|
+| **Half adder** | A, B | Sum = A⊕B, Carry = AB | 1 XOR + 1 AND |
+| **Full adder** | A, B, C_in | Sum = A⊕B⊕C_in, C_out = AB + C_in(A⊕B) | **2 XOR, 2 AND, 1 OR** |
+
+Chain **n full adders**, each one's C_out feeding the next one's C_in, and you have an **n-bit ripple-carry adder** — simple, but slow, because the carry must **ripple through every stage** before the top bit is valid, giving a delay proportional to **n**. A **carry look-ahead adder** computes the carries in parallel from **generate (G = AB)** and **propagate (P = A⊕B)** terms, cutting the delay to roughly **O(log n)** at the cost of more gates. Note also that **a full adder can be built from two half adders plus one OR gate**, and that **Sum has an odd number of 1s**, which is why it doubles as a 3-input parity generator. (Diagram: GeeksforGeeks, "Full Adder in Digital Logic".)*
 
 #### NAND-only full adder (9 gates)
 ```
@@ -956,13 +1036,45 @@ So I0 = A', I1 = A'B, I2 = A'B, I3 = A' with S1 = C, S0 = D. (If the exam means 
 | Speed | Faster (no storage) | Slower (clocked) |
 | Examples | Adder, MUX, Decoder | Flip-flop, Counter, Register |
 
-```mermaid
-flowchart LR
-    A["Input"] --> B["Sequential Circuit"]
-    C["Stored state / memory"] --> B
-    B --> D["Output"]
-    B --> C
 ```
+                 +---------------------------+
+   Inputs ------>|   Combinational  Logic    |-------> Outputs
+            +--->|                           |---+
+            |    +---------------------------+   |
+            |                                    |
+            |    +---------------------------+   |
+            +----|   Memory  (flip-flops)    |<--+
+   present       +---------------------------+     next
+    state               ^                          state
+                        |
+                      CLOCK
+```
+
+**A sequential circuit is combinational logic plus memory, with the memory's output fed
+back as an input.** That feedback loop is the whole difference: the output depends not only
+on what you apply now but on **what happened before**, which is what lets a circuit count,
+remember and sequence.
+
+| | **Synchronous** | **Asynchronous** |
+|---|---|---|
+| State changes | only on a **clock edge** | **as soon as an input changes** |
+| Design | **easy to design and verify** | hard — prone to **race conditions** |
+| Speed | limited by the slowest path | potentially **faster** |
+| Used in | **almost everything** | small, speed-critical blocks |
+
+**Latch vs flip-flop** is the other standard comparison: a **latch is level-triggered** — it
+follows its input the whole time the enable is high — while a **flip-flop is edge-triggered**
+and samples only at the instant of a clock transition. That makes flip-flops predictable
+enough to build clocked systems from.
+
+**The flip-flop types and their characteristic equations**, which get asked directly:
+**SR** (Q⁺ = S + R′Q; **S = R = 1 is forbidden**), **D** (**Q⁺ = D** — one input, no illegal
+state, used for storage), **JK** (**Q⁺ = JQ′ + K′Q**; it fixes SR by turning the forbidden
+state into a **toggle**) and **T** (**Q⁺ = T ⊕ Q** — a JK with its inputs tied together).
+
+The two models to name: a **Moore machine's output depends only on the state** (so it is
+glitch-free and delayed by one clock), while a **Mealy machine's output depends on the state
+*and* the current inputs** (faster, but it can glitch).
 The output feeds back to affect future behaviour — this feedback is what gives "memory."
 
 #### Synchronous vs asynchronous sequential circuits
@@ -1080,27 +1192,51 @@ D FF   : __________________|‾‾‾   (samples D only at rising edges)
 | 7 | 111 |
 | 8 | 000 |
 
-```mermaid
-flowchart LR
-    CLK["Clock"] --> F0["FF0 (J=K=1)"]
-    F0 -->|"Q0"| F1["FF1 (J=K=1)"]
-    F1 -->|"Q1"| F2["FF2 (J=K=1)"]
 ```
+   CLK --->[ FF0 ]---Q0--->[ FF1 ]---Q1--->[ FF2 ]---Q2
+            J=K=1          J=K=1          J=K=1
+          (toggles)      (clocked by     (clocked by
+                            Q0)              Q1)
+
+   Q0 toggles every clock pulse        -> divides by 2
+   Q1 toggles every 2 pulses           -> divides by 4
+   Q2 toggles every 4 pulses           -> divides by 8
+
+   count:  Q2 Q1 Q0  =  000, 001, 010, 011, 100, 101, 110, 111, back to 000
+```
+
+A **3-bit asynchronous (ripple) up-counter**. With **J = K = 1** every JK flip-flop is in
+**toggle** mode, and because each one is clocked by the **previous flip-flop's output**
+rather than by the system clock, the transition **ripples** along the chain — which is where
+the name comes from.
+
+**Each stage halves the frequency**, so a ripple counter is also a **frequency divider**: n
+flip-flops divide the clock by **2ⁿ** and count **0 to 2ⁿ − 1**, giving **8 states** here.
+To count down instead, clock each stage from the **Q′** of the previous one.
+
+| | **Asynchronous (ripple)** | **Synchronous** |
+|---|---|---|
+| Clocking | each FF clocked by the **previous FF's output** | **all FFs share the system clock** |
+| Speed | **slow** — delays **accumulate** down the chain | **fast** — all stages switch together |
+| Glitches | brief **invalid intermediate states** while the ripple propagates | **none** |
+| Circuit | **simplest**, fewest gates | needs extra AND gates to decide which FF toggles |
+
+**The cumulative delay is the reason real designs use synchronous counters:** with n stages
+the worst-case settling time is **n × t_pd**, so a wide ripple counter cannot be clocked fast,
+and decoding its output mid-ripple yields **decoding spikes**. The trade is simply gates
+against speed.
 
 #### MOD-6 and MOD-10 ripple counters
 - **MOD-6:** 3 flip-flops (2³ = 8 ≥ 6). Count 000 → 101; at **110** a 2-input NAND of Q2 and Q1 goes LOW and drives all CLR inputs → back to 000.
 - **MOD-10 (decade):** 4 flip-flops. Count 0000 → 1001; at **1010** a NAND of **Q3 and Q1** clears all flip-flops → 0000. Outputs show 0–9 (BCD counter).
 
-```mermaid
-flowchart LR
-    CLK["Clock"] --> A0["FF0"]
-    A0 -->|"Q0"| A1["FF1"]
-    A1 -->|"Q1"| A2["FF2"]
-    A2 -->|"Q2"| A3["FF3"]
-    A1 -->|"Q1"| N["NAND"]
-    A3 -->|"Q3"| N
-    N -->|"CLR to all FFs"| A0
-```
+![Decade counter circuit: four JK flip-flops with J and K tied to Vcc, clocked in ripple fashion, with outputs Q0 to Q3 and a NAND gate taking Q1 and Q3 whose output drives the CLR input of all four flip-flops](images/decade-counter-gfg.png)
+
+*A **decade (mod-10) counter**, and the NAND gate is the whole trick. Four flip-flops can count **0000 to 1111**, i.e. **16 states** — but a decade counter must stop at 9 and return to 0. So the NAND watches for the first unwanted state, **10 = 1010**, where **Q3 = 1 and Q1 = 1**. The moment both are high, the NAND output goes low and **clears every flip-flop at once**, snapping the count back to 0000. The count therefore runs **0 through 9**, ten states, and state 1010 exists only for a few nanoseconds.
+
+**The general rule this demonstrates:** for a **mod-N counter**, decode the binary value of **N** with a gate and feed it to the asynchronous **CLEAR**; the number of flip-flops needed is the smallest **n** with **2ⁿ ≥ N**, so mod-10 needs **4**.
+
+Notice that **J and K are tied to Vcc (both = 1)**, which puts every JK flip-flop in **toggle** mode — that is what makes it count at all. And because each flip-flop is clocked by the **previous one's output** rather than by the master clock, this is an **asynchronous (ripple)** counter: simple and few gates, but the delays **accumulate** down the chain, producing brief invalid intermediate states and limiting the speed. A **synchronous** counter clocks all flip-flops **together** from the common clock and uses extra gates to decide which should toggle — faster and glitch-free, which is why real designs use it. (Diagram: GeeksforGeeks, "Counters in Digital Logic".)*
 
 #### Ring counter and Johnson counter
 - **4-bit ring counter:** 4 D flip-flops in a loop (Q3 → D0), common clock. Preset to 1000. Sequence 1000 → 0100 → 0010 → 0001 → 1000. **n flip-flops → n states** (MOD-4 here). Used for sequencing/one-hot control.
@@ -1206,15 +1342,37 @@ MOD-12 → ⌈log₂ 12⌉ = 4; MOD-60 (seconds counter) → 6; MOD-100 → 7.
 - Introduced by **George Boole** (1854); applied to switching circuits by Claude Shannon (1938) (not from GfG).
 - Why it exists: to write what a circuit does as a formula, then **simplify** that formula so the circuit needs fewer gates, less power and less cost (GfG).
 
-```mermaid
-flowchart LR
-    A["Boolean Algebra"] --> B["NOT: negation"]
-    A --> C["AND: conjunction"]
-    A --> D["OR: disjunction"]
-    B --> E["Combine with laws to simplify"]
-    C --> E
-    D --> E
-```
+| Law | AND form | OR form |
+|---|---|---|
+| **Identity** | A·1 = A | A+0 = A |
+| **Null / Dominance** | A·0 = 0 | A+1 = 1 |
+| **Idempotent** | A·A = A | A+A = A |
+| **Complement** | **A·A′ = 0** | **A+A′ = 1** |
+| **Double negation** | (A′)′ = A | |
+| **Commutative** | AB = BA | A+B = B+A |
+| **Associative** | A(BC) = (AB)C | A+(B+C) = (A+B)+C |
+| **Distributive** | A(B+C) = AB + AC | **A + BC = (A+B)(A+C)** |
+| **Absorption** | **A(A+B) = A** | **A + AB = A** |
+| **Redundancy** | | **A + A′B = A + B** |
+| **De Morgan** | **(A·B)′ = A′ + B′** | **(A+B)′ = A′·B′** |
+
+**De Morgan's theorems are the ones that carry marks**, and the sentence to remember is:
+**break the bar and change the sign** — split the overbar and swap AND for OR, or OR for AND.
+They are what let any expression be rewritten in **NAND-only or NOR-only** form, which is why
+they underpin universal-gate questions. They extend to any number of variables:
+**(ABC)′ = A′ + B′ + C′**.
+
+**The second distributive law, A + BC = (A+B)(A+C), has no equivalent in ordinary algebra**
+— that is a favourite trap. So is the **dominance** law: **A + 1 = 1**, not 1+1=2, because
+there are only two values in this algebra.
+
+**Duality:** swap every **AND ↔ OR** and every **0 ↔ 1**, and a true statement stays true —
+which is why the table above has two symmetric columns, and why proving one form gives you
+the other free.
+
+The canonical forms to name: **SOP (sum of products)** is an OR of AND terms and is built
+from the **minterms where the function is 1**; **POS (product of sums)** is an AND of OR
+terms, built from the **maxterms where it is 0**.
 
 ### Key terms
 | Term | Meaning | Example |
@@ -1435,12 +1593,21 @@ So f = Σm(3, 4, 5, 6, 8, 9, 10, 12, 13, 14).
 - Think of a K-Map as a **truth table redrawn as a grid** so that neighbouring cells differ by only **one variable**. When two neighbours are both 1, that one variable can be thrown away. Doing this visually replaces long Boolean-algebra steps.
 - Technical name: **Karnaugh Map (K-Map)**, a graphical method to minimize a Boolean function in **SOP** (group 1s) or **POS** (group 0s) form.
 
-```mermaid
-flowchart TD
-    A["Write minterms as 1s in the grid"] --> B["Group adjacent 1s in sizes 1, 2, 4, 8, 16"]
-    B --> C["Each group gives one simplified product term"]
-    C --> D["OR all terms together = final SOP"]
-```
+![A four-variable Karnaugh map with AB down the side and CD across the top in the order 00, 01, 11, 10, where the entire AB=00 row and the entire AB=11 row contain 1s and are each circled as a group of four](images/kmap-gfg.webp)
+
+*A **4-variable K-map**, and the first thing to notice is the column order: **00, 01, 11, 10 — not 00, 01, 10, 11**. That is **Gray code**, and it is the reason the method works: **only one variable changes between neighbouring cells**, so adjacent 1s differ in exactly one variable and that variable can be eliminated.
+
+**The grouping rules, which is where the marks are:**
+
+- Groups must contain a **power of 2** cells — **1, 2, 4, 8, 16** — never 3 or 6.
+- Groups must be **rectangular** and contain **only 1s**.
+- **Make each group as large as possible** — a bigger group means a **shorter** term.
+- Groups **may overlap**, and every 1 must be covered **at least once**.
+- The map **wraps around**: the left and right edges are adjacent, and so are the top and bottom, so the four **corners** form a valid group of 4.
+
+**Each group of 2ⁿ cells eliminates n variables.** In the picture, the top row is AB = 00 across all four CD values, so **C and D both vanish** and the group of 4 reduces to just **A′B′**; the AB = 11 row likewise gives **AB**. The whole function simplifies to **A′B′ + AB**, which is **(A ⊙ B)** — XNOR.
+
+Other points examined: read **1s for SOP** (sum of products) and **0s for POS** (product of sums); a **don't-care (X)** may be treated as **1 or 0, whichever makes the group bigger**; and K-maps become unwieldy beyond **5-6 variables**, which is exactly where the **Quine-McCluskey** tabular method takes over. (Diagram: GeeksforGeeks, "Introduction of K-Map (Karnaugh Map)".)*
 
 ### Grid sizes
 | Variables | Cells | Layout | Row/column order |
@@ -1639,14 +1806,36 @@ Example (BPSC 2022): `F = ACD + AB + D' + ACD'`
 - Technical: "a group of compatible ICs with the same logic levels and supply voltages fabricated for performing various logical functions."
 - **Positive logic**: low voltage = 0, high voltage = 1. **Negative logic**: high voltage = 0, low voltage = 1.
 
-```mermaid
-flowchart TD
-    A["Logic Families"] --> B["Bipolar (BJT, diodes)"]
-    A --> C["Unipolar (MOSFET)"]
-    B --> D["Saturated: RTL, DTL, DCTL, HTL, TTL, I2L"]
-    B --> E["Non-saturated: Schottky TTL, ECL"]
-    C --> F["PMOS, NMOS, CMOS"]
-```
+| | **TTL** (bipolar) | **CMOS** (unipolar) |
+|---|---|---|
+| Built from | **BJTs** | **MOSFETs** (a complementary PMOS + NMOS pair) |
+| **Power consumption** | **high** — draws current even when idle | **very low when static**, rising with switching frequency |
+| **Speed** | traditionally **faster** | now comparable or better |
+| **Fan-out** | about **10** | **very high (~50)** — the gate input is capacitive, drawing almost no current |
+| **Noise margin** | lower | **higher** |
+| Supply voltage | **fixed 5 V** | **flexible, 3 V to 15 V** |
+| Packing density | lower | **high** — which is why VLSI uses it |
+| Weakness | power and heat | **static-electricity (ESD) damage** |
+
+**Why CMOS won and is used for essentially every modern chip:** it dissipates power almost
+**only while switching**, so millions of gates can share a die without melting — exactly what
+VLSI needs. TTL survives in older and interface logic.
+
+**The characteristics that get asked, with their definitions:**
+
+- **Fan-in** — the number of **inputs** a gate can accept.
+- **Fan-out** — the number of **similar gates one output can drive** without its logic levels
+  degrading. Exceed it and the voltage levels fall out of specification.
+- **Propagation delay (t_pd)** — the time from an input change to the output settling; it is
+  what limits the maximum clock frequency.
+- **Noise margin** — how much unwanted voltage a signal can pick up and still be read as the
+  correct logic level.
+- **Power dissipation** — and the figure of merit combining the two that matter is the
+  **speed-power product (delay × power)**, where lower is better.
+
+**ECL is the fastest family** because its transistors are kept **out of saturation**, so they
+never have to recover from it — at the cost of very high power. **I²L** gives the highest
+density among bipolar families.
 
 - **Bipolar** = both electrons and holes carry current. **Unipolar** = only one carrier type (MOS technology).
 - **Saturated** bipolar: transistors driven fully ON (saturation); fast to turn on, slower to turn off, more power. **Non-saturated**: transistors kept in the active region, so switching is faster, as in ECL and Schottky TTL.
@@ -1796,11 +1985,39 @@ Applications: radar, watches, computers, memories, amplifiers, voltage regulator
 - Think of a keypad with 8 buttons. Pressing one button must tell the computer "button number k was pressed" using only a few wires. An **encoder** does this: it **compresses** many input lines into a short **binary code**.
 - Technical: an **encoder** is a combinational circuit with **2^n inputs** (normally only **one active** at a time) and **n outputs**. It is the **reverse of a decoder**.
 
-```mermaid
-flowchart LR
-    A["8 input lines (1 active)"] --> B["Encoder"]
-    B --> C["3-bit binary code"]
 ```
+        D7 D6 D5 D4 D3 D2 D1 D0        (only ONE should be 1)
+         |  |  |  |  |  |  |  |
+        +---------------------+
+        |   8-to-3 ENCODER    |
+        +---------------------+
+              |   |   |
+             A2  A1  A0                 (3-bit binary code of the active line)
+
+        D5 = 1  ->  A2 A1 A0 = 101      2^n inputs  ->  n outputs
+```
+
+| | **Encoder** | **Decoder** |
+|---|---|---|
+| Inputs → outputs | **2ⁿ → n** | **n → 2ⁿ** |
+| Does | converts an active line into its **binary code** | activates **one** output line per input code |
+| Think of it as | **many → few** (compress) | **few → many** (expand) |
+
+**The two problems a plain encoder has** — and the reason priority encoders exist:
+
+1. **If two inputs are active at once, the output is meaningless** (D1 and D4 together would
+   produce 101, which is D5 — simply wrong).
+2. **An all-zero input and D0 active both give 000**, so the output cannot distinguish "line
+   0 is active" from "nothing is active".
+
+A **priority encoder** fixes the first by rule: **if several inputs are high, it encodes the
+highest-priority one** (normally the highest-numbered) and ignores the rest. It fixes the
+second by adding a **valid (V) output**, which is 1 only when at least one input is active.
+
+**Where it is actually used:** **interrupt controllers** — several devices may raise an
+interrupt simultaneously and the CPU must be told which to service first, which is exactly
+priority encoding, and is what the **8259 PIC** does. Keyboards use the same idea to resolve
+simultaneous key presses.
 
 | Circuit | Inputs | Outputs |
 |---|---|---|
@@ -1904,14 +2121,20 @@ flowchart LR
 - Imagine people standing in a queue where, at every whistle, each person passes a card to the next. A **shift register** is the same: a chain of flip-flops (usually **D flip-flops**) sharing **one clock**; at each clock pulse every bit moves one position.
 - Technical: "a group of flip-flops connected in series to store and shift multiple bits of data either left or right with clock pulses." An n-bit register needs **n flip-flops** and stores n bits.
 
-```mermaid
-flowchart LR
-    A["Serial In"] --> B["FF1"]
-    B --> C["FF2"]
-    C --> D["FF3"]
-    D --> E["FF4"]
-    E --> F["Serial Out"]
-```
+![A 4-bit SISO shift register: a serial input feeds D of flip-flop 1, whose Q feeds flip-flop 2, then 3, then 4, whose Q is the serial output, with a common clock driving all four](images/shift-register-gfg.png)
+
+*A **shift register** is a chain of flip-flops where **each one's output feeds the next one's input**, so on every clock pulse the whole pattern **shifts one position**. The picture shows **SISO** — serial in, serial out — with the bits `1 0 1 0` marching through. Two consequences follow directly: **n flip-flops store n bits**, and a bit entering the front needs **n clock pulses to reach the far end**, which is why a 4-bit SISO takes **4 clocks to load and 4 more to read out**.
+
+| Type | In | Out | Clocks to load / read |
+|---|---|---|---|
+| **SISO** | serial | serial | **n** / **n** |
+| **SIPO** | serial | **parallel** (all Q outputs tapped at once) | n / **1** |
+| **PISO** | **parallel** | serial | **1** / n |
+| **PIPO** | parallel | parallel | **1** / **1** — the fastest, and effectively just a register |
+
+**What they are actually used for:** **SIPO converts serial data to parallel** and **PISO converts parallel to serial** — which together are exactly how a **UART** talks to a serial line, and how a microcontroller drives many LEDs through few pins. Beyond conversion, shift registers provide **temporary storage**, **delay lines**, and — because shifting left multiplies by 2 and shifting right divides by 2 — the **arithmetic shift** operations inside an ALU.
+
+Two variants worth naming: a **ring counter** feeds the last output back to the first input, and a **Johnson (twisted-ring) counter** feeds back the **inverted** output, giving **2n states from n flip-flops**. (Diagram: GeeksforGeeks, "Shift Registers in Digital Logic".)*
 
 ### How a 4-bit serial shift works (worked example)
 Register starts at 0000 (Q0 Q1 Q2 Q3, input enters at Q0). Serial input stream: 1, 0, 1, 1.
@@ -2028,12 +2251,21 @@ Applications: serial-to-parallel and parallel-to-serial conversion (UART), delay
 - A normal logic chip does one fixed job (for example a 7400 is four NAND gates). A **Programmable Logic Device (PLD)** is a "blank" chip: the designer **programs** which connections to keep, so the same chip can implement many different Boolean functions.
 - Every PLD has the same skeleton: an **AND array** (makes product terms) followed by an **OR array** (adds product terms). That is exactly the **sum-of-products (SOP)** form.
 
-```mermaid
-flowchart LR
-    A["Inputs"] --> B["AND array (product terms)"]
-    B --> C["OR array (sum terms)"]
-    C --> D["Outputs"]
-```
+![PLA structure: n inputs pass through buffers and inverters into an array of n by k fuses feeding k product terms built from AND gates, whose k by m fuses feed m sum terms built from OR gates, producing m outputs](images/pla-gfg.webp)
+
+*A **PLA (Programmable Logic Array)** implements any Boolean function in **sum-of-products** form directly: the **AND array** builds the **product terms**, the **OR array** sums them, and the **fuses** (shown as dots) are what you blow to select which inputs reach which AND gate and which products reach which OR gate. The word **programmable** means exactly that — the chip is generic until the fuse pattern is burned in.
+
+**The three devices differ only in which array is programmable, and this is the examined table:**
+
+| Device | AND array | OR array | Flexibility / cost |
+|---|---|---|---|
+| **PROM** | **fixed** (a full decoder — all 2ⁿ minterms) | **programmable** | simplest; wasteful, since most minterms go unused |
+| **PLA** | **programmable** | **programmable** | **most flexible**, most expensive, slowest |
+| **PAL** | **programmable** | **fixed** | cheaper and faster than PLA; the usual industrial choice |
+
+**Why a PLA beats a PROM for most logic:** a PROM must decode **every one of the 2ⁿ minterms** whether you need them or not, so a 16-input function would need 65,536 rows. A PLA generates **only the product terms your function actually requires** — which is why the simplified expression from a K-map maps straight onto it.
+
+**ROM as logic** is the related idea: treat the **inputs as an address** and the **stored word as the output**, and any truth table can be stored directly in a ROM with no gates at all. Above these in complexity sit **CPLDs** and **FPGAs**, which are re-programmable rather than one-time, and are what modern designs use. (Diagram: GeeksforGeeks, "Programmable Logic Array".)*
 
 - "Programmable" means some connections can be burned or switched (fuse links, anti-fuse, EPROM cells). A cross mark (X) on the diagram marks a connection that is kept.
 
@@ -2152,13 +2384,15 @@ Q     :  ___|‾‾|__|‾‾|__|‾‾|__   (toggles several times, uncertain f
 - The Slave's outputs are fed back to the Master's inputs (to give toggle).
 - The final outputs Q and Q' are taken from the **Slave**.
 
-```mermaid
-flowchart LR
-    A["J, K inputs"] --> B["Master JK (active when CLK = 1)"]
-    B --> C["Slave JK (active when CLK = 0)"]
-    C --> D["Outputs Q, Q'"]
-    C -->|"feedback"| B
-```
+![Timing diagram of a master-slave JK flip-flop: the clock waveform on top, the master output Qm changing on the rising edge while the clock is high, and the slave output Qs changing only on the falling edge when the clock goes low](images/master-slave-jk-gfg.jpg)
+
+*Read the three waveforms together and the master-slave principle is obvious. **Qm (the master) changes while the clock is HIGH**; **Qs (the slave) changes only when the clock goes LOW**. Because the two stages are driven by **opposite clock phases**, they are **never enabled at the same time** — so the output can change **exactly once per clock cycle**, on the falling edge.
+
+**The problem this solves is the race-around condition.** In a simple level-triggered JK flip-flop with **J = K = 1** (toggle mode), the output feeds back to the input, so while the clock stays high the output **toggles over and over** — as many times as the pulse width allows — and which value you end up with depends on timing rather than logic. The condition appears whenever the **clock pulse width is greater than the propagation delay**.
+
+The cure is to make the flip-flop respond to an **edge rather than a level**, and the master-slave arrangement does that: the master captures the input on one edge, the slave releases it on the other, so **one clock pulse produces exactly one toggle**. (The alternative historical fix was simply to make the clock pulse narrower than the propagation delay, which is impractical.)
+
+Two related facts that get asked: this is why the **JK flip-flop removes the SR flip-flop's forbidden state (S = R = 1)** by turning it into a defined **toggle**; and a **T flip-flop** is just a JK with J and K tied together. The timing terms that belong with this diagram are **setup time** (how long the input must be stable **before** the clock edge) and **hold time** (how long it must stay stable **after**) — violate either and the flip-flop can enter **metastability**, an undefined state between 0 and 1. (Diagram: GeeksforGeeks, "Master-Slave JK Flip-Flop".)*
 
 #### Working, step by step
 1. **Clock = 1 (positive level):** the Master is enabled and reads J and K. The Slave is **isolated** (its clock is 0) and keeps the old output.
@@ -2236,10 +2470,43 @@ flowchart LR
   - **Another example:** a 2 m cable with signal speed 2 x 10^8 m/s gives PD = 2 / (2 x 10^8) = 10 ns.
 - **Inside a chip** the delay mainly comes from transistor switching and wire capacitance, not from distance.
 
-```mermaid
-flowchart LR
-    A["Input changes"] -->|"propagation delay"| B["Output finally changes"]
 ```
+            |<-- t_pd -->|
+            |            |
+   Input  __|------------|_______________
+            ^
+            | input changes here
+                         ____________
+   Output ______________|            |___
+                        ^
+                        | output responds only after t_pd
+
+        setup time ->|  |<- hold time
+                     |  |
+   Data    ----------+--+----------
+   Clock   ______________/|\________     <- data must be STABLE across both
+```
+
+| Term | Definition | What it limits |
+|---|---|---|
+| **Propagation delay (t_pd)** | time from an input change to the output settling | the **maximum clock frequency** |
+| **Setup time (t_su)** | how long data must be **stable BEFORE** the clock edge | |
+| **Hold time (t_h)** | how long data must stay **stable AFTER** the clock edge | |
+| **Clock skew** | the clock arriving at different flip-flops at **slightly different times** | |
+
+**Why the maximum clock frequency follows from these:** a signal must leave one flip-flop,
+cross the combinational logic, and arrive at the next flip-flop **with enough time to spare
+for its setup window**. So **T_clock ≥ t_pd(FF) + t_logic + t_setup**, and the **slowest path
+in the whole design — the critical path — sets the speed of everything**. That is why
+pipelining helps: it shortens the longest path by inserting registers.
+
+**Violating setup or hold time causes metastability** — the flip-flop's output hovers at an
+undefined level between 0 and 1 for an unpredictable time before settling randomly. It
+cannot be eliminated when sampling a genuinely asynchronous input, only made improbable, by
+passing the signal through **two flip-flops in series (a synchroniser)**.
+
+The related measure is **t_pd itself being different for rising and falling outputs**
+(**t_PLH** and **t_PHL**), and the usual quoted figure is their **average**.
 
 #### Gate-level definitions
 | Term | Meaning |
@@ -2338,14 +2605,35 @@ For a path from one flip-flop through combinational logic to another flip-flop:
 - A memory device is like a **cupboard with numbered drawers**. Each drawer (a **location** or **word**) holds a fixed number of bits, and the **address** is the drawer number.
 - Two big families: **RAM** (you can read and write quickly, but it forgets when the power goes off) and **ROM** (it keeps its data without power and is mostly read only).
 
-```mermaid
-flowchart LR
-    A["Memory"] --> B["RAM: volatile, read/write"]
-    A --> C["ROM: non-volatile, mostly read-only"]
-    B --> D["SRAM"]
-    B --> E["DRAM"]
-    C --> F["MROM, PROM, EPROM, EEPROM, Flash"]
-```
+| | **RAM** | **ROM** |
+|---|---|---|
+| Volatile? | **yes** — loses contents at power-off | **no** |
+| Access | **read and write** | mostly **read** |
+| Holds | the running program and its data | **firmware / BIOS**, boot code |
+| Speed | **fast** | slower |
+
+**The two RAM types — the most asked comparison in this section:**
+
+| | **SRAM** | **DRAM** |
+|---|---|---|
+| Cell | a **flip-flop (6 transistors)** | **1 transistor + 1 capacitor** |
+| Refresh | **not needed** | **must be refreshed** thousands of times a second, because the capacitor leaks |
+| Speed | **faster** | slower |
+| Density / cost | low density, **expensive** | **high density, cheap** |
+| Used for | **cache memory** | **main memory** |
+
+**The ROM family in order of how rewritable it is** — another standard list:
+
+| Type | Written | Erased |
+|---|---|---|
+| **MROM** (mask ROM) | **at manufacture** | never |
+| **PROM** | **once**, by the buyer, by blowing fuses | never |
+| **EPROM** | electrically | **ultraviolet light**, through a quartz window, all at once |
+| **EEPROM** | electrically | **electrically, byte by byte, in place** |
+| **Flash** | electrically | electrically, **in blocks** — faster than EEPROM, and the basis of SSDs, USB drives and the modern BIOS |
+
+**The modern BIOS is flash, not true ROM**, which is precisely what makes a firmware update
+possible — and also what makes a failed update able to brick a board.
 
 ### Memory size and addressing (formulas)
 - A memory chip with **k address lines** and **n data lines** has **2^k words**, each **n bits**, written **2^k x n**.
@@ -2452,11 +2740,40 @@ flowchart LR
 - A **code converter** is a combinational circuit that translates data from one binary code to another (e.g. plain binary to Gray code, or BCD to Excess-3).
 - Real-life idea: a language translator - same information, different "spelling".
 
-```mermaid
-flowchart LR
-    A["Binary code"] -->|"XOR chain"| B["Gray code"]
-    B -->|"XOR chain"| A
 ```
+   BINARY -> GRAY                     GRAY -> BINARY
+   G3 = B3            (copy MSB)      B3 = G3            (copy MSB)
+   G2 = B3 XOR B2                     B2 = B3 XOR G2     (use the BINARY bit
+   G1 = B2 XOR B1                     B1 = B2 XOR G1      just produced)
+   G0 = B1 XOR B0                     B0 = B1 XOR G0
+
+   Example:  binary 1011  ->  gray 1110
+     G3 = 1                G2 = 1 XOR 0 = 1
+     G1 = 0 XOR 1 = 1      G0 = 1 XOR 1 = 0
+
+   decimal  binary  gray      <- note: only ONE bit changes
+      0      000     000         between consecutive gray values
+      1      001     001
+      2      010     011
+      3      011     010
+      4      100     110
+```
+
+**The difference between the two directions is the trap.** Converting **binary → Gray**, each
+XOR uses **two binary bits**. Converting **Gray → binary**, each XOR uses the **binary bit you
+have just computed** and the next Gray bit — so it must be done **left to right, sequentially**.
+
+**Why Gray code exists:** only **one bit changes between consecutive values**, so there is
+never a moment when several bits are mid-transition. On a **rotary shaft encoder** reading
+plain binary, moving from 3 (011) to 4 (100) changes all three bits at once, and if they do
+not switch at exactly the same instant the reader can momentarily see 111 or 000 — a wildly
+wrong position. Gray code makes that impossible. It is also why **K-map rows and columns are
+labelled in Gray order**, which is what makes adjacent cells differ in one variable.
+
+**BCD and Excess-3** are the other converters in this section. **BCD** stores each decimal
+digit in its own 4 bits (so **1010 to 1111 are invalid**), and **Excess-3 = BCD + 3**, which
+makes it **self-complementing**: the 9's complement of a digit is its **1's complement**,
+which simplifies decimal subtraction in hardware.
 
 ### Binary code vs Gray code
 - **Binary**: weighted positional code, each bit has weight 2^i.
@@ -2577,14 +2894,41 @@ flowchart LR
 - The **Arithmetic Logic Unit (ALU)** is the digital circuit inside the CPU that performs all arithmetic and logic **operations** on data taken from registers. The result goes to a destination register or memory.
 - Analogy: the ALU is the "calculator" of the CPU; the control unit tells it which button (operation) to press.
 
-```mermaid
-flowchart LR
-    A["Operand 1"] --> C["ALU"]
-    B["Operand 2"] --> C
-    D["Function / opcode"] --> C
-    C --> E["Result"]
-    C --> F["Status flags"]
 ```
+        Operand A (n bits) ---->+-------------+
+                               |             |----> Result (n bits)
+        Operand B (n bits) ---->|     ALU     |
+                               |             |----> Flags: Z  C  S  V
+        Opcode / select ------->+-------------+
+                                                     Z = Zero      C = Carry
+                                                     S = Sign      V = Overflow
+```
+
+The **ALU** is the part of the CPU that actually computes. It takes **two operands** and a
+**function-select code (the opcode)**, and produces a **result plus status flags**.
+
+| It performs | Examples |
+|---|---|
+| **Arithmetic** | add, subtract, increment, decrement, (sometimes multiply/divide) |
+| **Logic** | AND, OR, NOT, XOR |
+| **Shift / rotate** | left, right, arithmetic shift |
+
+**The flags, and what each one means** — these are what conditional branches test:
+
+- **Z (Zero)** — the result was 0; set by a comparison that found equality.
+- **C (Carry)** — a carry out of the most significant bit; indicates **unsigned** overflow.
+- **S / N (Sign)** — copies the MSB, so the result is negative in 2's complement.
+- **V / O (Overflow)** — **signed** overflow: the carry **into** the sign bit differed from
+  the carry **out** of it.
+
+**The distinction between C and V is the examined one:** **carry signals unsigned overflow,
+while V signals signed overflow** — adding 127 + 1 in 8-bit 2's complement gives −128, which
+sets **V but not C**.
+
+**How subtraction is done** is the other standard question: the ALU does **not** contain a
+separate subtractor. It computes **A − B as A + (2's complement of B)** — invert B and add 1,
+the +1 supplied by feeding **1 into the adder's carry-in**. One adder, one control line,
+both operations.
 
 ### Five core functions
 | Category | Examples | Built from |
@@ -2661,14 +3005,31 @@ flowchart LR
 ### Why this method exists
 - **K-maps** are easy for 2-4 variables but hard for **5 or more**. The **Quine-McCluskey (QM) / tabulation method** solves the same simplification problem with a **systematic table** instead of a visual grid, so it scales to many variables and can be programmed.
 
-```mermaid
-flowchart TD
-    A["List minterms in binary, grouped by number of 1s"] --> B["Combine pairs that differ by 1 bit"]
-    B --> C["Repeat until no more combining is possible"]
-    C --> D["Leftover terms are Prime Implicants"]
-    D --> E["Build PI table and pick Essential PIs"]
-    E --> F["Write minimal expression"]
-```
+| Step | What you do |
+|---|---|
+| **1** | Write every minterm in **binary** and **group them by how many 1s** they contain |
+| **2** | Compare **adjacent groups only**; any pair differing in **exactly one bit** combines, with that bit replaced by a **dash (–)**. Tick both terms used |
+| **3** | **Repeat** on the new list until nothing more can be combined |
+| **4** | Every term **never ticked** is a **Prime Implicant** |
+| **5** | Build the **PI chart** — PIs down the side, minterms across the top |
+| **6** | A minterm covered by **only one PI** makes that PI **Essential** — it must be in the answer |
+| **7** | Cover any remaining minterms with the fewest extra PIs, and OR everything together |
+
+**Why it exists alongside the K-map** is the question usually asked. A **K-map is visual and
+fast but practically limited to about 4-6 variables**, because beyond that "adjacency" stops
+being something the eye can see. **Quine-McCluskey is a mechanical, tabular procedure with no
+such limit — and because every step is algorithmic, it can be programmed**, which a K-map
+cannot. It is therefore also called the **tabulation method**.
+
+**Its costs**, which belong in a full answer: it is **tedious by hand**, and the number of
+comparisons grows **exponentially** with the variable count — the minimisation problem is
+**NP-hard**, so even the tabular method becomes impractical for large functions, where
+heuristic tools such as **Espresso** are used instead.
+
+Two details that catch people out: **only adjacent groups need comparing**, since terms
+differing by one bit must differ by one in their 1-count; and **don't-care terms are included
+while forming prime implicants** (they help make bigger groups) but are **excluded from the
+PI chart**, because they do not have to be covered.
 
 ### Key terms
 | Term | Meaning |
@@ -2767,13 +3128,42 @@ Simplify `F(A,B,C,D) = Sum m(0,1,2,4,6,8,9,11,13,15)`.
 - A **hazard** is a **temporary, unwanted glitch** in the output of a combinational circuit. It happens because signals travel through different paths with **different propagation delays** (a race condition), so a change does not reach every gate at the same instant.
 - Hazards are about **timing**, not about wrong Boolean logic. The final (steady) output is still correct; only the transition is wrong.
 
-```mermaid
-flowchart LR
-    A["Input changes"] --> B["Path 1: short delay"]
-    A --> C["Path 2: longer delay"]
-    B --> D["Gate: output momentarily wrong"]
-    C --> D
 ```
+                 +---- path 1 (short delay) ----+
+   Input -------+                               +---->[ gate ]----> Output
+                 +---- path 2 (long delay) -----+                     |
+                                                                      v
+                                    output is momentarily WRONG while the
+                                    two paths disagree  --> a GLITCH
+
+   Output should stay 1 ...  ----\__/----   but dips to 0 for a few ns
+                                  ^^^^
+                              static-1 hazard
+```
+
+**A hazard is an unwanted momentary change at the output caused purely by unequal
+propagation delays** — the logic is correct, the timing is not. One input change reaches the
+final gate by two paths of different length, and for the few nanoseconds they disagree, the
+output is wrong.
+
+| Type | What happens |
+|---|---|
+| **Static-1 hazard** | the output **should stay 1** but **dips briefly to 0** |
+| **Static-0 hazard** | the output **should stay 0** but **spikes briefly to 1** |
+| **Dynamic hazard** | the output **should change once** but **changes three or more times** (1→0→1→0) before settling |
+
+**How to remove a static hazard:** on the K-map, a hazard occurs where **two adjacent groups
+touch but do not overlap** — the transition between them is the moment both terms are
+momentarily 0. The cure is to **add a redundant group that overlaps both**, giving a
+**redundant (consensus) term** in the expression. The term is logically unnecessary — it
+changes nothing in the truth table — but it holds the output steady during the switch.
+A **dynamic hazard** requires removing the multiple unequal paths themselves.
+
+**Why it matters:** in a purely combinational circuit a glitch may be harmless, since the
+output settles correctly. But if that output **clocks a flip-flop or drives an asynchronous
+input**, the spurious edge is latched as real data — which is one more reason synchronous
+design, where everything is sampled on a clock edge after the logic has settled, is
+standard practice.
 
 ### Static hazard
 - The output is **supposed to stay constant** but **briefly changes** and returns.
