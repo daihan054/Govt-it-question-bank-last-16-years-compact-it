@@ -2521,13 +2521,9 @@ Justify: it guarantees mutual exclusion, is simple, and works across independent
 
 - **Deadlock** (circular wait), **starvation** (a process waits forever), **priority inversion** (low-priority holder blocks a high-priority task), **busy waiting** in simple versions, and **programmer errors** (forgetting `signal`, wrong order).
 
-```mermaid
-flowchart LR
-    T1["Thread 1"] -->|"wait"| S{"Semaphore"}
-    T2["Thread 2"] -->|"wait"| S
-    S -->|"only one admitted"| CS["Critical Section"]
-    CS -->|"signal"| S
-```
+![Semaphore example diagram showing two processes contending for a critical section with a semaphore S initialised to 1, where wait decrements the value and blocks a process if it goes negative and signal increments it and wakes a waiting process](images/semaphore-example.webp)
+
+*A semaphore is just an **integer plus two atomic operations**. **wait(S)** (also called P or down) **decrements** S, and if S becomes negative the process is **blocked and put on the semaphore's queue**. **signal(S)** (V or up) **increments** S, and if a process is waiting it is **woken**. Both must be atomic, otherwise the semaphore itself becomes a race condition. Two kinds: a **binary semaphore** holds only 0 or 1 and enforces mutual exclusion; a **counting semaphore** can hold any value and is used when there are **N identical resources**. The exam distinction from a **mutex**: a **mutex has an owner — only the thread that locked it may unlock it** — while **any** process may signal a semaphore, which is what lets a semaphore be used for signalling between processes, not just locking. Misusing them causes **deadlock** (two processes waiting on each other's semaphore) or **priority inversion**. (Diagram: GeeksforGeeks, "Semaphores in Process Synchronization".)*
 Whichever thread's `wait()` succeeds enters; the other waits until `signal()`.
 
 ### Common exam traps & quick MCQ facts
@@ -2806,11 +2802,9 @@ Total = 642 tracks
 | C-SCAN | Uniform wait time | Extra jump, wasted time at light load |
 | LOOK / C-LOOK | No useless trip to the end | Slightly more complex; new requests may wait |
 
-```mermaid
-flowchart LR
-    H["Head at 50"] -->|"SCAN goes up"| E1["Highest request or end of disk"]
-    E1 -->|"reverses"| E2["Serves remaining requests going down"]
-```
+![SCAN disk scheduling diagram: the disk head starts at a track, sweeps in one direction servicing every request it passes until it reaches the end of the disk, then reverses and sweeps back servicing the remaining requests](images/disk-scan.jpg)
+
+***SCAN is the "elevator" algorithm** — the head sweeps to one end of the disk servicing every request it passes, then reverses and sweeps back, exactly like a lift that goes to the top floor before coming down. Compare the family. **FCFS** serves requests in arrival order, which causes wild head movement. **SSTF** always picks the nearest request, which is efficient but **starves** far-away requests. **SCAN** fixes starvation by guaranteeing every track is reached each sweep, but it travels all the way to the physical end even if no request is there — which is what **LOOK** corrects by turning around at the **last request** instead. **C-SCAN** and **C-LOOK** go one step further: after reaching the end they **jump straight back to the start without servicing on the return**, which gives a more **uniform wait time** for every track. (Diagram: GeeksforGeeks, "Disk Scheduling Algorithms".)*
 
 ### Common exam traps & quick MCQ facts
 
@@ -3191,13 +3185,9 @@ Linux Kernel          : drivers (display, camera, Bluetooth, audio), memory and 
 ```
 (The Hardware Abstraction Layer, HAL, sits between the kernel drivers and the upper layers and gives a standard hardware interface - a standard modern-Android fact.)
 
-```mermaid
-flowchart TD
-    App["Applications"] --> FW["Application Framework"]
-    FW --> ART["Android Runtime and Libraries"]
-    ART --> HAL["Hardware Abstraction Layer"]
-    HAL --> K["Linux Kernel"]
-```
+![Android architecture layers listed from the top down: Applications, Application Framework, Android Runtime, Platform Libraries and Linux Kernel](images/android-architecture.webp)
+
+*Five layers, top to bottom. **Applications** — the apps the user sees, including the built-in ones (dialer, contacts, browser). **Application Framework** — the Java APIs apps are written against: Activity Manager, Content Providers, Notification Manager, View System. **Android Runtime** — the **ART** virtual machine (which replaced Dalvik) plus the core Java libraries; ART uses **AOT compilation** where Dalvik used JIT. **Platform Libraries** — native C/C++ libraries such as SQLite, OpenGL, WebKit and the media framework. **Linux Kernel** at the bottom — the foundation providing process and memory management, security, and the **device drivers**; this is why Android is described as Linux-based. (The original diagram spells "Architecture" and "Kernel" incorrectly.) (Diagram: GeeksforGeeks, "Android Architecture".)*
 
 **Android app basics**: written in Java/Kotlin; compiled to bytecode; runs in ART; app components are **Activity** (a screen), **Service** (background work), **Broadcast Receiver**, **Content Provider**; apps are packaged as **APK** (or AAB) files; **Intent** is the message used to start components and talk to other apps; permissions are declared in `AndroidManifest.xml`.
 
