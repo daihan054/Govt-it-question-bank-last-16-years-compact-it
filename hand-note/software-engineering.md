@@ -3263,12 +3263,9 @@ Upgrade    : moving to a NEWER, more substantial VERSION of the software,
 
 **Semantic versioning (MAJOR.MINOR.PATCH, e.g. 2.4.1):** MAJOR = incompatible changes (upgrade), MINOR = new backward-compatible features, PATCH = bug fixes (GfG "Introduction to Semantic Versioning").
 
-```mermaid
-flowchart LR
-    C1["Commit 1"] --> C2["Commit 2"]
-    C2 --> B["Branch - feature work"]
-    B -->|"merge"| C3["Commit 3 - combined"]
-```
+![GitFlow branching diagram showing the main and develop branches running in parallel, with feature branches created from develop and merged back, plus release and hotfix branches](images/git-branching-gitflow.webp)
+
+*A **branch is just a movable pointer to a commit**, which is why creating one is instant and cheap. The workflow shown is **GitFlow**: a permanent **main** branch holding only released code, a permanent **develop** branch for integration, and short-lived **feature**, **release** and **hotfix** branches that are created, worked on, then **merged** back. Alternatives you should be able to name: **GitHub Flow** (just main plus short feature branches, deploy from main — simpler, suits continuous delivery), **GitLab Flow** (adds environment branches) and **Trunk Based Development** (everyone commits to one trunk behind feature flags). Two operations to keep apart: **merge** preserves the branch history and creates a merge commit, while **rebase** replays your commits on top of another branch to give a straight-line history. (Diagram: GeeksforGeeks, "Branching Strategies in Git".)*
 A branch lets a developer experiment freely without touching the main line of history, until they're ready to merge their finished work back in.
 
 ### Common exam traps & quick MCQ facts
@@ -4192,17 +4189,9 @@ Core principles (GfG): collaboration between Dev and Ops; **automation** of buil
 | 7 | **Operate** | Day-to-day running, uptime, reliability | Kubernetes, cloud consoles |
 | 8 | **Monitor** | Logs, metrics, alerts; feedback goes back to Plan | Prometheus, Grafana, ELK Stack, Datadog, New Relic |
 
-```mermaid
-flowchart LR
-    P1["Plan"] --> P2["Code"]
-    P2 --> P3["Build"]
-    P3 --> P4["Test"]
-    P4 --> P5["Release"]
-    P5 --> P6["Deploy"]
-    P6 --> P7["Operate"]
-    P7 --> P8["Monitor"]
-    P8 -->|"feedback"| P1
-```
+![DevOps lifecycle chart showing seven stages arranged around the centre: Continuous Development, Continuous Integration, Continuous Testing, Continuous Deployment, Continuous Monitoring, Continuous Feedback and Continuous Operations](images/devops-lifecycle.webp)
+
+*These are the **7 Cs of DevOps**, and the word that matters is **Continuous** in front of every one. The cycle never ends — it is usually drawn as an **infinity loop** precisely because **Dev** (plan, code, build, test) and **Ops** (release, deploy, operate, monitor) feed each other forever. **Continuous Monitoring and Continuous Feedback** are what close the loop, sending what production actually does back into the next round of development. DevOps is a **culture plus a toolchain**, not a tool: it exists to break the wall between developers who want change and operations who want stability. The practices that implement it are **CI/CD**, **Infrastructure as Code**, containers and automated monitoring. (Diagram: GeeksforGeeks, "DevOps Lifecycle".)*
 
 (The DevOps symbol is an **infinity loop** — Dev on the left half, Ops on the right half; not from GfG.)
 
