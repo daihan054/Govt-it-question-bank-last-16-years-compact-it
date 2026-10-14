@@ -2998,14 +2998,9 @@ Possible scenarios/threats the auditor will check (GfG payment-gateway testing a
 | Regulatory compliance | Models may be too complex |
 | Resilience and reputation protection | False sense of security; depends on human judgment; some risks cannot be predicted |
 
-```mermaid
-flowchart LR
-    I["Identify risks"] --> A["Analyse likelihood and impact"]
-    A --> P["Prioritise"]
-    P --> M["Mitigate"]
-    M --> Mo["Monitor continuously"]
-    Mo -->|"new risks"| I
-```
+![Risk management process lifecycle diagram showing the repeating stages of risk identification, risk analysis or assessment, risk planning and risk monitoring](images/risk-management-lifecycle.webp)
+
+*Four stages, and it is a **loop, not a line** — new risks appear throughout a project. **Identification:** list what could go wrong (people leaving, requirements changing, technology not working, schedule slipping). **Analysis:** score each on **likelihood x impact**, which is what a **risk matrix or heat map** plots, so you can rank them instead of worrying about everything equally. **Planning:** decide a response for the top risks — **avoid** it (change the plan so it cannot happen), **reduce/mitigate** it (lower the probability or the damage), **transfer** it (insurance, a third party) or **accept** it with a contingency reserve. **Monitoring:** track the known risks and watch for new ones. The classic distinction: a **risk** is something that *might* happen, an **issue** is a risk that already has. (Diagram: GeeksforGeeks, "Steps of Risk Management Process".)*
 Risk management is a cycle, not a one-time task — new risks appear and old ones change throughout a project's life, so monitoring feeds straight back into identifying risks again.
 
 ### Common exam traps & quick MCQ facts
@@ -5995,13 +5990,9 @@ Real users (GfG): **Amazon**, **Netflix** (step-by-step move to cloud microservi
 | Repurchase | Medium | Medium | Replaced by vendor product |
 | Strangler Pattern | Low (incremental) | Gradual | Yes, over time |
 
-```mermaid
-flowchart LR
-    U["Users"] --> F["Routing facade / API gateway"]
-    F -->|"old features"| L["Legacy system (shrinking)"]
-    F -->|"migrated features"| N["New services (growing)"]
-    L -.->|"retired at the end"| X["Switched off"]
-```
+![Strangler pattern in action: client requests arrive at a facade or API gateway which routes some calls to the remaining legacy monolith and others to the new microservices that have already replaced parts of it, with the monolith shrinking as more features are migrated](images/strangler-pattern.png)
+
+*Named after the strangler fig, which grows around a tree until the tree is gone. The trick is the **facade (API gateway) sitting in front**: clients always call the same address, and the facade decides whether each request goes to the **old monolith** or to a **new service**. You migrate **one feature at a time** — move it, flip the routing, verify, repeat — until nothing is left behind the facade and the monolith can be switched off. Why it is preferred over a rewrite: **a big-bang rewrite is high risk and delivers nothing until the end**, while this delivers continuously and every step is individually reversible. The related **Transform and Eliminate** pattern does the same for data stores. (Diagram: GeeksforGeeks, "Strangler Pattern in Microservices".)*
 The Strangler Pattern deliberately trades a single risky rewrite for many small, safe steps — the legacy system keeps running the whole time, shrinking piece by piece until nothing is left.
 
 ### Common exam traps & quick MCQ facts
