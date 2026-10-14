@@ -1485,11 +1485,9 @@ Rule: lower-case **b** = bit, upper-case **B** = byte (× 8).
 3. Required received power = −47 + (−8.3) = **−55.3 dBm**.
 4. Transmit power = received + path loss = −55.3 + 60 = **+4.7 dBm ≈ 3 mW** (not from GfG — standard dB method).
 
-```mermaid
-flowchart LR
-  S["Sender"] -->|"Transmission time = size / bandwidth"| L["Link"]
-  L -->|"Propagation time = distance / speed"| R["Receiver"]
-```
+![Bandwidth-delay product illustration: a Sender on the left and Receiver on the right with bandwidth 1 bps and delay 5 s, so bandwidth times delay equals 5 bits; five rows show the link after 1 s, 2 s, 3 s, 4 s and 5 s, with one more bit entering the link each second until five bits are in flight at once](images/bandwidth-delay-product.png)
+
+*Watch the bits fill the link row by row. With a **bandwidth of 1 bps and a propagation delay of 5 s**, five bits are **in flight** at the moment the first one arrives — that product, **bandwidth x delay = 5 bits**, is the **bandwidth-delay product**, the amount of data the link itself can hold. Keep the two delays apart: **transmission delay = packet size / bandwidth** (how long to push the bits out of the sender, so it depends on packet size) while **propagation delay = distance / propagation speed** (how long one bit takes to travel, so it depends only on distance and medium, never on packet size). Add **queuing delay** (waiting in a router's buffer, the only one that swings with traffic load) and **processing delay** (header check and next-hop lookup), and the four together make the **end-to-end delay**. (Diagram: GeeksforGeeks, "Performance of a Network".)*
 Transmission time is how long it takes to push all bits onto the link. Propagation time is how long one bit takes to cross it.
 
 ### Common exam traps & quick MCQ facts
