@@ -289,13 +289,9 @@ Memory can be classified by:
 - **Symptoms of a RAM problem:** random reboots, blue screen (BSOD), beeps at POST, programs freezing, files getting corrupted, computer not showing full RAM.
 - **Factors affecting processing speed:** clock speed, number of cores, cache size, RAM size/speed, bus width, word size. (Things like monitor size or keyboard type do **not** affect it.)
 
-```mermaid
-flowchart TD
-    A["CPU Registers"] --> B["Cache L1/L2/L3"]
-    B --> C["Main Memory - RAM"]
-    C --> D["Secondary Storage - SSD/HDD"]
-    D --> E["Tape / Optical Backup"]
-```
+![The memory hierarchy as a pyramid: level 0 CPU registers at the top, then level 1 cache memory SRAM, level 2 main memory DRAM, level 3 magnetic disk, level 4 optical disk and level 5 magnetic tape, with cost per bit increasing towards the top and capacity and access time increasing towards the bottom](images/memory-hierarchy-gfg.webp)
+
+*Two arrows carry the whole topic. Going **up** the pyramid: **faster, smaller, more expensive per bit**. Going **down**: **bigger, slower, cheaper**. **Registers** live inside the CPU and are measured in bytes, reached in well under a nanosecond; **cache (SRAM)** takes a few ns and comes as **L1, L2, L3** — L1 smallest and nearest the core; **main memory (DRAM)** is ~50-100 ns and **volatile**; then **disk** (SSD in microseconds, HDD in milliseconds), **optical** and **tape**, all **non-volatile**. The exam contrast is **SRAM vs DRAM**: SRAM is built from flip-flops, is **faster, needs no refresh**, is costlier and denser-to-make, and is used for **cache**; DRAM stores a charge in a capacitor, **must be refreshed thousands of times a second**, is cheaper per bit and is used for **main memory**. And the reason this layered trick works at all is **locality of reference** — programs keep touching the same and nearby addresses, so a tiny fast layer satisfies most requests. (Diagram: GeeksforGeeks, "Memory Hierarchy Design and its Characteristics".)*
 As the diagram shows, data drifts down this ladder when it is not needed soon, and is pulled back up whenever the CPU asks for it again.
 
 ### Advantages and disadvantages of a memory hierarchy (GfG)
@@ -920,15 +916,27 @@ A shorter laser wavelength focuses to a smaller spot, so more pits fit in the sa
 | Removable | Usually fixed | Removable |
 | Capacity | TB | MB–GB |
 
-```mermaid
-flowchart TD
-    A["Secondary Storage"] --> B["HDD - magnetic platters"]
-    A --> C["SSD - NAND flash"]
-    A --> D["Optical - CD/DVD/Blu-ray"]
-    B --> E["Cheap, large, slower"]
-    C --> F["Fast, durable, costlier"]
-    D --> G["Removable, low capacity"]
-```
+| | **HDD** | **SSD** | **Optical (CD/DVD/Blu-ray)** |
+|---|---|---|---|
+| Stores data on | **spinning magnetic platters** read by a moving head | **NAND flash** cells, no moving parts | a **laser** burning/reading pits on a disc |
+| Access time | **milliseconds** (seek + rotational latency) | **microseconds** | slowest |
+| Moving parts | **yes** — fragile, noisy, uses more power | **none** — shock-proof and silent | the disc spins |
+| Cost per GB | **cheapest** | costlier | cheap per disc, tiny capacity |
+| Capacity | very large (TBs) | large | **CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB** per layer |
+| Weakness | mechanical failure, slow seeks | **limited write cycles** (wear levelling spreads them) | removable, slow, easily scratched |
+
+**The numbers worth memorising** are the optical capacities above — they are asked directly.
+**HDD timing** is the other calculation: **access time = seek time + rotational latency +
+transfer time**, and **average rotational latency is half a revolution**, so a **7200 rpm**
+drive gives 60/7200 s per revolution ≈ 8.33 ms, hence **≈4.17 ms** average latency.
+
+**Why SSDs are faster is structural, not incremental**: an HDD must physically move a head
+to the right track and wait for the platter to bring the sector round, so **random access is
+far slower than sequential**; an SSD addresses any cell electronically, so **random and
+sequential speeds are close**. The HDD's geometry terms — **platter, track, sector, cylinder,
+head** — and the fact that a **sector is traditionally 512 bytes** (4 KB on modern drives)
+round out the topic. All three are **non-volatile**, which is what makes them secondary
+storage rather than memory.
 Each branch trades speed and durability against cost and capacity differently.
 
 ### Common exam traps & quick MCQ facts
@@ -1158,15 +1166,19 @@ There is no single best; it depends on the need:
 
 RAID is used in database and server storage mainly to **improve performance** (parallel disk access) and to **protect data** (mirroring or parity let a failed disk be replaced without losing anything) — not as a substitute for backups, since it does not protect against accidental deletion or a whole-array disaster.
 
-```mermaid
-flowchart LR
-    D1[Disk 1] --- R[RAID Controller]
-    D2[Disk 2] --- R
-    D3[Disk 3] --- R
-    R --> S[Striping - speed]
-    R --> M[Mirroring - redundancy]
-    R --> P[Parity - recoverable redundancy]
-```
+![RAID striping: strips 1, 2 and 3 are read in parallel from three separate RAID disks through a RAID controller and presented to the I/O subsystem as a single large-capacity disk](images/raid-parallel-gfg.png)
+
+*The idea under every RAID level: the **RAID controller presents several physical disks to the OS as one logical drive**, and because strips are read from all of them **in parallel**, throughput multiplies. The levels then differ only in what they do with the extra space:
+
+| Level | Technique | Min disks | Usable capacity | Survives |
+|---|---|---|---|---|
+| **RAID 0** | **striping only** | 2 | **100%** | **nothing** — one disk dies and all data is lost |
+| **RAID 1** | **mirroring** | 2 | **50%** | one disk per mirror |
+| **RAID 5** | striping + **distributed parity** | **3** | **(n−1)/n** | **1** disk |
+| **RAID 6** | striping + **double parity** | **4** | **(n−2)/n** | **2** disks |
+| **RAID 10** | **mirror then stripe** | **4** | **50%** | fast *and* redundant — the usual database choice |
+
+Two things get asked every time. **RAID 0 provides speed and no redundancy whatever**, despite the name. And **RAID is not a backup** — it protects against a *disk* failing, not against deletion, corruption, ransomware or fire. Parity works by XOR, which is how RAID 5 rebuilds a lost disk from the survivors; the cost is the **write penalty**, since every write must also update parity. (Diagram: GeeksforGeeks, "RAID (Redundant Arrays of Independent Disks)".)*
 The controller decides, level by level, whether to chase speed, safety, or a balance of both.
 
 ### Common exam traps & quick MCQ facts
@@ -1460,14 +1472,9 @@ When one processor writes to a Shared block, it broadcasts an invalidate signal,
 - **Advantages:** much faster than RAM, reduces program execution time, lower latency, keeps frequently used instructions/data near the CPU.
 - **Disadvantages:** costly, small, temporary (volatile), increases system cost; coherence complexity in multi-core.
 
-```mermaid
-flowchart TD
-    CPU -->|checks first| L1[L1 Cache]
-    L1 -->|miss| L2[L2 Cache]
-    L2 -->|miss| L3[L3 Cache]
-    L3 -->|miss| RAM[Main Memory]
-    RAM -->|data copied back up| L1
-```
+![How a main memory address is split for cache lookup: the main memory address divides into an index field of s bits and a block offset of n bits, and the cache address divides the index into a tag of s minus r bits and an index of r bits, keeping the same n-bit block offset](images/cache-memory-gfg.webp)
+
+*What actually happens on **"CPU checks L1 first"**. A memory address is not looked up whole — it is **split into three fields**. The **index** picks which cache **line** to look in, the **tag** is stored alongside the data and is compared to confirm this is the right block (many addresses map to the same line), and the **block offset** selects the byte inside the line. A **hit** means the tag matched; a **miss** means the whole **block** is fetched from the next level down and copied up — note it fetches a block, not one byte, which is **spatial locality** being exploited. The three **mapping** schemes differ only in how much freedom a block has: **direct mapped** (each block has exactly **one** permitted line — simplest and fastest, but two hot blocks fighting over one line cause repeated **conflict misses**), **fully associative** (a block may go **anywhere** — fewest misses, but every tag must be compared, which is expensive), and **set associative** (a compromise: **k lines per set**, so "4-way" means four choices — what real CPUs use). **Hit ratio = hits ÷ total accesses**, and **average access time = (h × cache time) + ((1−h) × memory time)**. Write policy is **write-through** (cache and RAM together — safe, slower) or **write-back** (RAM updated later — faster, but data is lost on a crash). (Diagram: GeeksforGeeks, "Cache Memory in Computer Organization".)*
 A request climbs down the levels only as far as it must, and the fetched data is copied back up so the next request is faster.
 
 ### Common exam traps & quick MCQ facts
@@ -1718,14 +1725,27 @@ Final: AX = 3, BX = 5, CX = 3. The trick: always track each register and each fl
 
 Choosing the right addressing mode matters for speed: immediate and register modes need no memory access and are fastest, while modes that touch memory are slower but essential for working with arrays, records and pointers.
 
-```mermaid
-flowchart LR
-    I["Instruction"] --> M{"Addressing mode"}
-    M --> R["Register - fastest"]
-    M --> Im["Immediate - constant in instruction"]
-    M --> D["Direct or Indirect - one memory access"]
-    M --> C["Based or Indexed - arrays and records"]
-```
+| Mode | Where the operand is | 8086 example | Speed |
+|---|---|---|---|
+| **Register** | **in a CPU register** | `MOV AX, BX` | **fastest** — no memory access at all |
+| **Immediate** | **inside the instruction itself** | `MOV AX, 5000H` | very fast, but the value is fixed at assembly time |
+| **Direct** | at an **address given in the instruction** | `MOV AX, [2000H]` | one memory access |
+| **Register indirect** | at the address **held in a register** | `MOV AX, [BX]` | one memory access; the address can change at run time |
+| **Based** | **base register + displacement** | `MOV AX, [BX+4]` | for **records/structs** — base points at the record, displacement picks the field |
+| **Indexed** | **index register + displacement** | `MOV AX, [SI+2]` | for **arrays** — displacement is the array start, index walks the elements |
+| **Based-indexed** | **base + index (+ displacement)** | `MOV AX, [BX+SI+4]` | for **2-D arrays and arrays of records** |
+
+**Why so many modes exist** is the real question: they let one instruction reach data whose
+location is **not known until the program runs**. Immediate and direct are fixed at assembly
+time; everything from register-indirect downwards computes the address **during execution**,
+which is what makes loops over arrays possible at all — increment the index register and the
+same instruction now reaches the next element.
+
+**The ordering by speed** is also examined: **register > immediate > direct > indirect >
+based/indexed**, because each step adds either a memory access or an address calculation.
+In the 8086, **BX, BP are the base registers and SI, DI the index registers**; the address
+the instruction computes is the **effective address (EA)**, which the BIU then turns into a
+**physical address** with `segment × 10H + EA`.
 Each mode is suited to a different kind of data: constants, registers, single variables, or structured data like arrays.
 
 ### Common exam traps & quick MCQ facts
@@ -1946,14 +1966,29 @@ SCSI       : an older bus for connecting drives and other peripherals
 - **AGP (Accelerated Graphics Port)** — a dedicated bus for the graphics card (and so the monitor) in older PCs; replaced by **PCIe x16** (not from GfG).
 - **Southbridge** controls USB, SATA, PCI and BIOS connections; **northbridge** handled CPU–RAM–graphics (GfG, North bridge vs South bridge).
 
-```mermaid
-flowchart LR
-    CPU["CPU"] -->|"Address Bus"| MEM["Memory"]
-    CPU <-->|"Data Bus"| MEM
-    CPU -->|"Control Bus"| MEM
-    CPU -->|"Control Bus"| IO["I/O Devices"]
-    CPU <-->|"Data Bus"| IO
-```
+| Bus | Carries | Direction | Width decides |
+|---|---|---|---|
+| **Address bus** | **where** in memory or which I/O port | **unidirectional** — CPU out only | **how much memory can be addressed: 2ⁿ** |
+| **Data bus** | the **actual value** being read or written | **bidirectional** | **how many bits move per transfer** (the "word size") |
+| **Control bus** | timing and command signals — **READ, WRITE, CLOCK, INTERRUPT, RESET, bus request/grant** | **mixed** | — |
+
+**The address-bus calculation is the standard numerical question:** **n address lines address
+2ⁿ locations**. So **16 lines → 64 KB**, **20 lines → 1 MB** (the 8086), **32 lines → 4 GB**,
+**64 lines → 16 EB**. And the direction column is the standard theory question: **the address
+bus is unidirectional because only the CPU ever says where; the data bus is bidirectional
+because values travel both ways.**
+
+**The 8086 specifically** has a **16-bit data bus and a 20-bit address bus**, and its lines
+**AD0-AD15 are multiplexed** — they carry the address first and the data afterwards, which
+saves pins but needs an external latch (the **8282**) and the **ALE** signal to separate them.
+
+**External interfaces** build on the same idea. **USB** — Universal Serial Bus — is serial,
+**hot-pluggable**, supplies power, and supports **127 devices** through hubs (USB 2.0 480
+Mbps, 3.0 5 Gbps, 3.1 10 Gbps). **PCIe** connects expansion cards over **serial lanes (x1,
+x4, x16)**, where more lanes means more bandwidth. **SATA** connects drives at up to **6
+Gbps (≈600 MB/s)**. Note the industry direction all three show: **parallel buses gave way to
+serial ones**, because at high clock speeds the skew between parallel wires becomes the
+limiting factor.
 The address bus says *where*, the data bus carries *what*, and the control bus says *when and how* — all three must act together for a single memory access to complete.
 
 ### Common exam traps & quick MCQ facts
@@ -2137,18 +2172,25 @@ GfG: a microcontroller is *"a small computer on a single integrated circuit that
 + 2 timers/counters + 1 serial port (UART) + interrupt controller + oscillator
 ```
 
-```mermaid
-flowchart TD
-    subgraph MP["Microprocessor"]
-    CPU1["CPU only"]
-    end
-    subgraph MC["Microcontroller"]
-    CPU2["CPU"] --- RAM2["RAM"]
-    CPU2 --- ROM2["ROM"]
-    CPU2 --- IO2["I/O ports"]
-    CPU2 --- TM2["Timers"]
-    end
-```
+| | **Microprocessor** | **Microcontroller** |
+|---|---|---|
+| What is on the chip | **the CPU only** — ALU, CU, registers | **a whole computer**: CPU **+ RAM + ROM/Flash + I/O ports + timers + ADC + serial** |
+| Needs external chips? | **yes** — RAM, ROM and I/O must be added | **no** — it is a **"system on a chip"** |
+| Designed for | **general-purpose computing**, high performance | **one dedicated embedded task**, real-time control |
+| Cost and power | higher, and it needs more board space | **cheap and very low power** |
+| Clock speed | GHz | typically MHz |
+| Architecture | usually **von Neumann** | usually **Harvard** (separate code and data memory) |
+| Examples | **Intel 8086, Core i7, AMD Ryzen** | **8051, AVR/Arduino, PIC, ARM Cortex-M, ESP32** |
+
+**The one-line answer:** a **microprocessor is the brain and needs a body built around it; a
+microcontroller already is the whole body.** That is why a PC uses a microprocessor — it must
+be general, fast and expandable — while a washing machine, a microwave, a car's engine
+controller, a TV remote and an IoT sensor use microcontrollers: the task is fixed, the
+budget is small, and the power envelope is tiny.
+
+The related word is **embedded system** — a computer built into a larger device to do one
+job, almost always built around a microcontroller, and usually with a **real-time**
+requirement, which is what the on-chip **timers** and interrupt lines exist for.
 The microprocessor needs everything else wired in separately; the microcontroller already has it built in — the core trade-off between flexibility and integration.
 
 ### Advantages and disadvantages
@@ -2375,13 +2417,9 @@ Example: 5 stages, 20% instructions are branches with 2-cycle penalty → stalls
 - **Two schemes to keep coherence** (not from GfG here; see Cache topic): **write-invalidate** (a write invalidates other copies — MESI) and **write-update / write-broadcast** (a write sends the new value to all copies).
 - **Snooping cache**: every cache controller **watches (snoops) the shared bus**; when it sees a write to a block it holds, it invalidates or updates its copy. Good for bus-based systems; large systems use **directory-based** coherence instead.
 
-```mermaid
-flowchart LR
-    IF["Fetch"] --> ID["Decode"]
-    ID --> EX["Execute"]
-    EX --> MEM["Memory"]
-    MEM --> WB["Write Back"]
-```
+![Pipelined versus non-pipelined execution compared on a grid of clock cycles: pipelined overlaps the fetch, decode, execute and write stages of consecutive instructions so instruction 2 starts at clock 2 and both finish by clock 5, while non-pipelined runs them one after another and needs 8 clocks](images/pipelining-gfg.webp)
+
+*Count the clock cycles along the bottom — that is the entire argument for pipelining. **Non-pipelined (right):** instruction 2 cannot start until instruction 1 has finished all four stages, so two instructions take **8 clocks**. **Pipelined (left):** as soon as instruction 1 leaves Fetch, instruction 2 enters it, so the stages **overlap** and the same two instructions finish in **5 clocks**. With a k-stage pipeline running n instructions the time is **k + (n−1)** cycles instead of **n × k**, giving an ideal **speed-up of k**. The crucial point for the exam: **pipelining does not make one instruction faster — it increases throughput**, the number of instructions completed per unit time. Three **hazards** stop the ideal being reached. **Structural** — two stages want the same hardware at once (fixed by separate instruction and data caches, i.e. a Harvard split). **Data** — an instruction needs a result not yet written back (fixed by **forwarding/bypassing**, or by stalling with a bubble). **Control** — a **branch** means the wrong instructions were already fetched (fixed by **branch prediction**; a wrong guess means flushing the pipeline). (Diagram: GeeksforGeeks, "Computer Organization and Architecture - Pipelining".)*
 Each stage hands its work to the next while starting on a new instruction itself, which is exactly what lets throughput rise even though each instruction's own journey stays the same length.
 
 ### Advantages and disadvantages
@@ -2585,12 +2623,29 @@ Other measures (not from GfG): **IPC = 1 / CPI**; **MFLOPS** = floating-point op
 
 GfG also lists modern challenges that raise real CPI above ideal: pipeline hazards, branch mispredictions, instruction-cache misses, ILP limits and resource contention. **Ideal CPI = 1** for a fully pipelined processor; real CPI is higher.
 
-```mermaid
-flowchart LR
-    F["Fetch"] --> D["Decode"]
-    D --> E["Execute"]
-    E -->|"next instruction"| F
-```
+| Phase | What happens | Registers involved |
+|---|---|---|
+| **1. Fetch** | the address in the **PC** is placed on the address bus and the instruction is read into the **IR**; the **PC is then incremented** to point at the next instruction | **PC → MAR**, memory → **MDR → IR**, **PC = PC + 1** |
+| **2. Decode** | the **Control Unit** works out what the opcode means and which operands are needed | **IR**, CU |
+| **3. Execute** | the **ALU** performs the operation and the result goes to a register or memory; **flags** are updated | ALU, registers, flags |
+| **(4. Store / Write-back)** | the result is written to its destination | |
+
+That loop — the **fetch-decode-execute cycle**, also called the **instruction cycle** or the
+**machine cycle** — repeats until the program halts, and it is the single most asked
+definition in this topic. Note where the **PC increments: during fetch, not after execute**,
+which is why a jump instruction works by *overwriting* the PC during execute.
+
+**The performance formulas that go with it:**
+
+- **CPU time = (instruction count × CPI) ÷ clock rate**
+- **CPI** = average **clocks per instruction**; **IPC = 1/CPI**
+- **MIPS = clock rate ÷ (CPI × 10⁶)**
+- **clock period = 1 ÷ frequency** — so **1 GHz means a 1 ns cycle**
+- **Speed-up (Amdahl's law) = 1 ÷ ((1 − p) + p/s)**, where p is the parallelisable fraction
+
+**Amdahl's law is the one with a lesson:** if **20%** of a program is strictly sequential,
+then **even with infinite processors the best possible speed-up is 5×**. The sequential part,
+not the parallel part, sets the ceiling — which is why adding cores stops helping.
 This fetch-decode-execute loop is the CPU's basic heartbeat, and CPU performance is fundamentally about doing this loop faster, or doing more useful work per loop.
 
 ### Common exam traps & quick MCQ facts
@@ -2759,13 +2814,30 @@ Intel code names by generation (not from GfG): 1st Nehalem/Westmere, 2nd Sandy B
 - **Heterogeneous cores (big.LITTLE / P-cores + E-cores)** — fast performance cores plus small efficient cores (Intel 12th gen, ARM phones) (not from GfG).
 - **Concurrency vs parallelism** — concurrency = tasks *interleave* on one core; parallelism = tasks *really run at the same time* on many cores.
 
-```mermaid
-flowchart LR
-    C1["Core 1"] --> T1["Thread 1"]
-    C1 --> T2["Thread 2"]
-    C2["Core 2"] --> T3["Thread 3"]
-    C2 --> T4["Thread 4"]
-```
+| Term | What it means |
+|---|---|
+| **Core** | a **complete independent processing unit** — its own ALU, control unit and L1 cache |
+| **Multi-core** | several cores on **one physical chip**, sharing L3 cache and the memory bus |
+| **Thread** | one **stream of instructions**; the OS schedules threads onto cores |
+| **Hyper-Threading (SMT)** | **one physical core presented to the OS as two logical cores** — it duplicates the *registers and state*, **not** the execution units |
+| **Logical processors** | **cores × threads per core** — so a 4-core CPU with HT shows **8** in Task Manager |
+
+**Why Hyper-Threading helps at all, and why it is not two cores**, is the examined point.
+A core often **stalls** — waiting on a cache miss, or unable to use every execution unit
+because the instruction stream has no independent work. SMT keeps a **second thread's state
+ready** so the core can switch to it instantly and fill those idle slots. The gain is real
+but partial: **typically 15-30%**, nowhere near the **~100%** a genuine extra core gives,
+because the **execution hardware is still shared**.
+
+**Why chips went wide instead of fast:** clock speeds stalled around 3-4 GHz because
+**power and heat rise far faster than frequency**, so manufacturers added **cores** instead.
+The catch is that **extra cores only help software written to use them** — a single-threaded
+program runs no faster on 16 cores than on 4, and by **Amdahl's law** the sequential fraction
+caps the benefit anyway.
+
+Related terms: **multiprocessor** means several **separate chips**; **multitasking** is the OS
+interleaving processes; **multithreading** is one process split into threads that **share its
+memory**, which is what makes communication cheap and **race conditions** possible.
 Two physical cores, each split into two logical threads by Hyper-Threading — four threads the OS can schedule work onto, but only two cores' worth of real execution hardware underneath.
 
 ### Common exam traps & quick MCQ facts
@@ -2935,13 +3007,9 @@ GfG's simpler example: adding two 8-bit numbers — CISC uses a single ADD that 
 
 - Modern reality: today's x86 chips **decode** CISC instructions internally into small RISC-like **micro-operations**, so they are CISC on the outside but RISC-like inside. RISC still wins decisively on **performance per watt**, which is why ARM (RISC) dominates phones and, via Apple's M-series, now laptops too.
 
-```mermaid
-flowchart LR
-    A["Instruction Set Philosophy"] --> R["RISC"]
-    A --> C["CISC"]
-    R --> R1["Simple, fixed, 1 cycle"]
-    C --> C1["Complex, variable, many cycles"]
-```
+![CISC and RISC controllers compared side by side: the CISC controller has a program counter, program memory, a micro-PC and a microprogram memory feeding the data path, while the RISC controller has a program counter, program memory, an instruction register and a decoder; captions note CISC allows complex instructions where one instruction equals n micro-instructions, while RISC has simple instructions and no micro-programming](images/risc-vs-cisc-gfg.webp)
+
+*The two philosophies, and the picture shows the mechanism rather than just the slogan. **CISC** carries a **microprogram memory**: one machine instruction is expanded by a **μPC** into **n micro-instructions**, which is how a single CISC instruction can do a complex job (fetch from memory, compute, store back) — so instructions are **variable length and take many cycles**, but programs are short and the compiler's job is easy. **RISC** has **no microprogram memory at all**; the instruction goes straight from the **IR into a hardwired decoder**, so instructions are **simple, fixed-length and ideally one cycle each** — which is also what makes RISC easy to **pipeline**. Note the trade-off written on the right: **RISC program memory = N × CISC program memory**, i.e. RISC needs *more* instructions to do the same work, trading code size for speed and simplicity. RISC is **load/store** (only those two instructions touch memory), has **many registers** and **few addressing modes**; CISC is the opposite on all three. Examples: **CISC — Intel x86, 8086**; **RISC — ARM, MIPS, SPARC, RISC-V, Apple M-series**. The same picture also answers "hardwired vs microprogrammed control unit": **hardwired = fixed logic circuits, fast but hard to modify (RISC); microprogrammed = a control-memory lookup, slower but flexible (CISC)**. (Diagram: GeeksforGeeks, "Computer Organization: RISC and CISC".)*
 The two philosophies made opposite bets about where to put the complexity — RISC puts it in the compiler, CISC puts it in the hardware.
 
 ### Common exam traps & quick MCQ facts
@@ -3152,12 +3220,9 @@ Advantages of SPI (GfG): high speed, simple hardware, full duplex, multiple slav
 
 SPI vs I2C vs UART (not from GfG except I2C 2-wire): SPI = 4 wires, full duplex, fastest; **I2C** = 2 wires (SDA, SCL), half duplex, addresses instead of SS lines; **UART** = asynchronous, no clock line (TX, RX).
 
-```mermaid
-flowchart LR
-    CPU["CPU"] -->|"sets up transfer"| DMA["DMA Controller"]
-    DMA -->|"direct access, bus granted"| MEM["Main Memory"]
-    IO["I/O Device"] <--> DMA
-```
+![DMA controller wiring: the CPU connects to memory by address, data and control buses, and a DMA controller sits on the same three buses, exchanging bus request BR and bus grant BG signals with the CPU and I/O data and I/O control signals with the I/O device](images/dma-gfg.webp)
+
+*Follow the two little signals between the CPU and the DMA controller — **BR (Bus Request)** and **BG (Bus Grant)** — because they are the whole mechanism. Without DMA, every byte from a disk would travel **device → CPU register → memory**, costing the CPU two operations per byte. With DMA, the CPU **programs the controller once** (source, destination, count), the controller raises **BR**, the CPU finishes its current cycle and replies **BG**, surrendering the buses, and the controller then moves the data **directly between the I/O device and memory** while the CPU gets on with other work. When the count reaches zero the controller raises an **interrupt** to say it is done. The CPU is therefore involved **only at the start and the end**, which is why DMA is used for disk, network and sound transfers. Three transfer modes get asked: **burst** (the controller holds the bus until the whole block is moved — fastest, but the CPU is locked out longest), **cycle stealing** (one word at a time, giving the bus back between words) and **transparent** (it uses only cycles when the CPU does not want the bus — no slowdown, but slowest). The term for the CPU pausing while the controller owns the bus is **bus arbitration**. (Diagram: GeeksforGeeks, "Direct Memory Access (DMA) Controller".)*
 Once the CPU hands over the bus, the DMA controller moves the whole block on its own — the CPU only gets interrupted again when the job is finished.
 
 ### Common exam traps & quick MCQ facts
@@ -3296,11 +3361,25 @@ GfG adds these rows for the OS comparison:
 
 **Advantages of 64-bit (GfG):** smooth multitasking, runs heavy software (modern games, Photoshop, CAD), and multi-core 64-bit chips do more calculations per second.
 
-```mermaid
-flowchart LR
-    A["32-bit CPU"] -->|"max"| B["4 GB RAM"]
-    C["64-bit CPU"] -->|"max"| D["Exabytes of RAM"]
-```
+| | **32-bit** | **64-bit** |
+|---|---|---|
+| Address space | **2³² = 4 GB** — and in practice ~3.2 GB is usable, the rest going to hardware | **2⁶⁴ = 16 EB** theoretically; current chips implement ~48 bits ≈ **256 TB** |
+| Register / word size | 32 bits | **64 bits** — larger integers handled in one operation |
+| General-purpose registers (x86) | **8** | **16** — fewer trips to memory |
+| Runs 32-bit software? | yes | **yes, backward compatible** |
+| Runs 64-bit software? | **no** | yes |
+
+**The 4 GB limit is the whole question.** With **n** address lines a CPU can address **2ⁿ**
+bytes, so 32 bits reaches exactly **4,294,967,296 bytes = 4 GB** — which is why a 32-bit
+Windows install shows about 3.2 GB even with 8 GB fitted: the top of the address space is
+reserved for the graphics card and other hardware, not for RAM.
+
+**Two things the bit-count does *not* mean.** It is **not automatically faster** — a 64-bit
+CPU only wins where the extra width is used (large memory, 64-bit arithmetic, encryption,
+video), and 64-bit pointers are **twice the size**, so some programs use slightly more memory.
+And it is **not only the CPU**: you need a **64-bit CPU, a 64-bit OS and 64-bit software**
+together before any of it counts — a 64-bit processor running a 32-bit OS is still capped
+at 4 GB.
 The width of the address bus, not the clock speed, is what actually sets the ceiling on how much memory a processor can ever use.
 
 ### Clock speed — what does "2.40 GHz" mean?
@@ -3499,13 +3578,9 @@ GfG memory guide: about **4 GB VRAM** for basic tasks, **8 GB or more** for vide
 
 **How they work together (GfG):** *"the CPU manages overall tasks, while the GPU handles heavy graphics and calculations, making the computer run faster and more efficiently."*
 
-```mermaid
-flowchart LR
-    C["CPU: few powerful cores"] -->|"sends commands and data via PCIe"| G["GPU: thousands of small cores"]
-    G -->|"reads and writes"| V["VRAM"]
-    G -->|"frame buffer output"| M["Monitor"]
-    G -->|"results for AI or science"| C
-```
+![A GPU drawn as a very large grid of many hundreds of small identical cores sitting above a wide DRAM block](images/gpu-cores-gfg.webp)
+
+*One picture, one lesson: a GPU is **hundreds or thousands of small, simple cores** laid out in a grid over a **very wide memory (VRAM/DRAM)** — whereas a CPU is **a few large, complex cores**. That single structural difference explains everything else. A **CPU optimises latency**: it makes *one* instruction stream finish as fast as possible, spending its transistor budget on big caches, branch prediction and out-of-order execution, so it is the right choice for **sequential, branchy, decision-heavy work** — running an operating system. A **GPU optimises throughput**: it runs **the same instruction over thousands of data items at once** (**SIMD**, or SIMT in GPU terms), so it is the right choice for work that is **massively parallel and arithmetic-heavy with few branches** — shading pixels, multiplying matrices, and therefore **training neural networks**, which is why the AI boom is a GPU boom. The GPU is a **co-processor**: it cannot run by itself, the **CPU sends it commands and data over PCIe**, and results come back the same way. **VRAM** is kept separate and very wide because thousands of cores starve without enormous memory bandwidth. Relevant terms: **CUDA cores / stream processors**, **frame buffer**, and **GPGPU** for using a GPU on non-graphics work. (Diagram: GeeksforGeeks, "Difference between CPU and GPU".)*
 Few strong workers versus a huge crowd of simple ones — the right choice depends entirely on whether the job is sequential logic or massively repeatable math.
 
 #### Worked example — why parallel wins
@@ -3704,12 +3779,9 @@ The **8088** is internally identical to the 8086 but has only an 8-bit *external
 | Pin 34 | BHE (Bus High Enable) (not from GfG) | SS0 (not from GfG) |
 | Famous use | — | Original IBM PC |
 
-```mermaid
-flowchart LR
-    BIU["Bus Interface Unit"] -->|"prefetch queue"| EU["Execution Unit"]
-    BIU -->|"address and data"| MEM["Memory"]
-    EU -->|"requests access"| BIU
-```
+![Block diagram of the 8086 microprocessor: the Bus Interface Unit contains the segment registers CS, SS, DS, ES and the IP, an adder computing the physical address as segment times 10H plus offset, and a 6-byte prefetch queue; the Execution Unit contains the general purpose registers AH/AL through DH/DL forming AX to DX, plus SP, BP, SI, DI, the ALU, operands and flags, with the control unit between them](images/8086-architecture-gfg.jpg)
+
+*The 8086 split into its **two independent units**, which is the point of the design. The **BIU (Bus Interface Unit)** talks to memory: it holds the **segment registers CS, SS, DS, ES** and the **IP**, computes the **physical address as `segment × 10H + offset`** (shown in the adder — that is the 20-bit address giving **1 MB** of addressable memory from a 16-bit processor), and keeps the **6-byte instruction prefetch queue** full. The **EU (Execution Unit)** decodes and executes: it holds the **general-purpose registers AX, BX, CX, DX** — each splittable into **AH/AL** high and low bytes — plus the pointers **SP, BP** and the index registers **SI, DI**, the **ALU** and the **flag register**. The reason for the split is the queue in the middle: **while the EU executes one instruction, the BIU is already fetching the next ones**, so fetching and executing overlap. That is **pipelining in its earliest form**, and it is why the 8086 was so much faster than the 8085. Facts that get asked: **8086 is 16-bit with a 16-bit data bus and 20-bit address bus (1 MB)**, while the **8088 is identical inside but has an 8-bit external data bus** (and a 4-byte queue), which is what IBM used in the first PC. The flag register has **9 flags — 6 status (CF, PF, AF, ZF, SF, OF) and 3 control (TF, IF, DF)**. (Diagram: GeeksforGeeks, "Architecture of 8086".)*
 The BIU works ahead of the EU, so fetching the next instruction overlaps with executing the current one instead of waiting for it to finish.
 
 ### Advantages and disadvantages (GfG)
@@ -3925,12 +3997,28 @@ Reasons to use it: **low latency** (a self-driving car cannot wait for a distant
 | Better privacy and compliance | Still needs the network for synchronisation |
 | Works with unstable/no internet | Many distributed devices = bigger attack surface |
 
-```mermaid
-flowchart LR
-    A["IoT device or sensor"] --> B["Edge node: local processing"]
-    B -->|"alerts and summaries only"| C["Cloud data centre"]
-    B -->|"instant decision"| A
-```
+| | **Cloud computing** | **Edge computing** |
+|---|---|---|
+| Where processing happens | a **distant data centre** | **on or beside the device** that produced the data |
+| Latency | **tens to hundreds of ms** — the round trip dominates | **a few ms** |
+| Bandwidth used | **high** — all raw data is shipped | **low** — only alerts and summaries go up |
+| Works offline? | **no** | **yes**, it keeps deciding locally |
+| Privacy | raw data leaves the site | **raw data can stay local** |
+| Best for | heavy analytics, long-term storage, model **training** | real-time control, model **inference** |
+
+**Why edge computing exists** is answered by one example: a self-driving car or an industrial
+safety cut-off **cannot wait 100 ms** for a server in another country to decide, and it must
+keep working when the link drops. A camera generating gigabytes an hour also cannot ship all
+of it — so the edge node analyses locally and sends only *"person detected at 14:32"*.
+
+**The two are partners, not rivals:** the usual pattern is **inference at the edge, training
+in the cloud** — the edge runs the model and acts instantly, while summaries flow up to the
+cloud where the model is retrained and pushed back down. **Fog computing** is the middle
+tier (a local gateway or on-premise server) between the two.
+
+This is also what **5G** is for: its **low latency (~1 ms)** and **massive device density**
+are precisely the properties edge/IoT deployments need, which is why 5G and edge computing
+are always discussed together.
 Most of the raw data never leaves the edge node — only the useful conclusions travel on to the cloud.
 
 ### Common exam traps & quick MCQ facts
@@ -4084,13 +4172,9 @@ Priority Resolver                : decides, among pending requests, which one
 
 Programming (not from GfG): the 8259 is set up with **ICWs** (Initialization Command Words, ICW1-ICW4) and run-time **OCWs** (Operation Command Words, OCW1-OCW3). Priority modes include fully nested (IR0 highest), rotating priority and special mask mode.
 
-```mermaid
-flowchart LR
-    D1["Device 1"] --> PIC["8259 PIC"]
-    D2["Device 2"] --> PIC
-    D3["Device 3"] --> PIC
-    PIC -->|"highest priority first"| CPU["CPU"]
-```
+![Types of interrupt: interrupts divide into hardware interrupts and software interrupts, and hardware interrupts divide further into maskable and spurious interrupts](images/interrupt-types-gfg.png)
+
+*The classification first, then what the **8259 PIC** is for. A **hardware interrupt** comes from a device outside the CPU (keyboard, disk, timer) and is **asynchronous** — it can arrive at any moment. A **software interrupt** is raised by an instruction in the program itself (`INT n`), so it is **synchronous and predictable**; this is how a program asks the operating system for a service (a **system call**), and an exception such as divide-by-zero is the involuntary version. Hardware interrupts split again into **maskable** — which the CPU may ignore by clearing the interrupt flag (`CLI` disables, `STI` enables) — and **non-maskable (NMI)**, which **cannot be refused** and is reserved for emergencies like a memory parity error or imminent power failure. The **8259 Programmable Interrupt Controller** exists because the 8086 has only **one INTR pin** but a PC has many devices. The PIC takes **8 interrupt lines (IR0-IR7)**, applies **priority** (IR0 highest), and presents only the winner to the CPU on that single pin, then supplies the **interrupt vector number** so the CPU can find the right handler. Two 8259s can be **cascaded** — one master plus slaves — to handle **64** lines; the PC-AT used **two, giving 15 usable IRQs**. The sequence on every interrupt is the same: **finish the current instruction → push the flags and the return address → fetch the vector from the Interrupt Vector Table → run the ISR → `IRET` restores everything**, so the interrupted program never notices. (Diagram: GeeksforGeeks, "Interrupts".)*
 The PIC's whole job is to take many devices' requests and hand the CPU only one, in the right priority order, so the CPU never has to watch every device itself.
 
 | 8259 advantages (GfG) | 8259 disadvantages (GfG) |
@@ -4218,12 +4302,9 @@ Modern desktop CPUs are **Von Neumann at main memory** (one RAM for both) but **
 
 The 8086 and most desktop CPUs are Von Neumann-style at the main-memory level, while a microcontroller (already a Group A topic in this bank) is usually Harvard-style internally — which is exactly why this comparison is a natural extension question.
 
-```mermaid
-flowchart LR
-    CPU1["CPU (Von Neumann)"] <-->|"one shared bus"| M1["Shared memory: code + data"]
-    CPU2["CPU (Harvard)"] <-->|"instruction bus"| I2["Instruction memory"]
-    CPU2 <-->|"data bus"| D2["Data memory"]
-```
+![Von Neumann architecture: input devices such as keyboard, mouse, scanner and joystick feed a central processing unit containing a control unit and an arithmetic/logic unit, which exchanges data with a single memory unit, and results go to output devices such as monitor, printer and speaker](images/von-neumann-gfg.webp)
+
+*The **von Neumann (stored-program) architecture**, and the thing to notice is the **single Memory Unit** with **one path to the CPU**. That is its defining feature: **instructions and data live in the same memory and share the same bus**. Three consequences. First, the great advantage — because a program is just data in memory, the machine is **general-purpose**: you change what it does by loading different bytes, not by rewiring it, which is what makes a computer a computer. Second, the great disadvantage — the CPU **cannot fetch an instruction and read data in the same cycle**, because both must cross one bus; this is the **von Neumann bottleneck**, and it is the reason cache exists. Third, **a program can modify itself**, since code is writable memory — the root of buffer-overflow exploits, which is why modern systems add **DEP/NX** to mark data pages non-executable. **Harvard architecture** is the alternative: **separate memories and separate buses for instructions and data**, so both can be accessed **simultaneously** — faster and safer, used in **microcontrollers and DSPs**. Most modern CPUs are a **modified Harvard**: von Neumann in main memory, but with **split L1 instruction and data caches**, which is how they get the speed without losing the flexibility. The parts named here — **CU, ALU, memory, input, output** — are also the standard "five components of von Neumann" answer. (Diagram: GeeksforGeeks, "Computer Organization: Von Neumann Architecture".)*
 One shared road versus two separate ones for the same two kinds of traffic — the entire trade-off in one picture.
 
 #### Worked example — cycle count
@@ -4329,15 +4410,32 @@ MIMD splits further into:
 | MISD | Many | 1 | Rare — fault-tolerant systems |
 | MIMD | Many | Many | Multi-core CPU, computer clusters |
 
-```mermaid
-flowchart TD
-    F["Flynn's Taxonomy"] --> S1["SISD: one at a time"]
-    F --> S2["SIMD: same op, many data"]
-    F --> M1["MISD: rare"]
-    F --> M2["MIMD: independent processors"]
-    M2 --> M3["Shared memory: tightly coupled"]
-    M2 --> M4["Distributed memory: loosely coupled"]
-```
+**Flynn classifies a machine on two axes — how many instruction streams and how many data
+streams it handles at once:**
+
+| | **Single Data** | **Multiple Data** |
+|---|---|---|
+| **Single Instruction** | **SISD** | **SIMD** |
+| **Multiple Instruction** | **MISD** | **MIMD** |
+
+| Class | Meaning | Real example |
+|---|---|---|
+| **SISD** | one instruction on one datum at a time | the **classic single-core von Neumann** machine |
+| **SIMD** | **one instruction applied to many data items simultaneously** | **GPUs**, vector processors, **MMX/SSE/AVX** instructions, array processors |
+| **MISD** | many instructions on the same datum | **almost never built** — cited for fault-tolerant systems that run the same input through different units and compare, e.g. flight controllers |
+| **MIMD** | **independent processors each running their own program on their own data** | **multi-core CPUs**, clusters, distributed systems |
+
+**SIMD vs MIMD is the comparison that matters.** SIMD is for **data parallelism** — the same
+operation over a big array, which is why image processing and neural networks map onto GPUs
+so well. MIMD is for **task parallelism** — genuinely different jobs at once, which is what
+a multi-core CPU running an OS does.
+
+**MIMD splits again by memory**, and this is the other examined pair: **shared memory
+(tightly coupled)** — all processors address one memory, so communication is just reading a
+variable, but the memory bus becomes the bottleneck and **cache coherence** must be enforced;
+versus **distributed memory (loosely coupled)** — each node has its own memory and they
+**exchange messages**, which scales to thousands of nodes but makes programming harder.
+Clusters and supercomputers are the second kind.
 This classification is simply asking two questions at once: how many things is the machine *doing*, and how many pieces of *data* is it doing them to.
 
 ### Amdahl's law — the limit of parallel speedup (GfG)
@@ -4521,13 +4619,27 @@ Speed ranking: Hardwired > Horizontal microprogrammed > Vertical microprogrammed
 
 Note: GfG's "Applications" note says microprogrammed CUs need extra control memory (larger chip area and cost), while the hardwired CU is costlier to design for complex sets — answer with context.
 
-```mermaid
-flowchart LR
-    I["Instruction in IR"] --> H["Hardwired CU"]
-    I --> M["Microprogrammed CU"]
-    H --> HS["Fast, fixed circuits"]
-    M --> MS["Flexible, control memory lookup"]
-```
+| | **Hardwired control unit** | **Microprogrammed control unit** |
+|---|---|---|
+| How control signals are produced | by **fixed logic circuits** — gates, decoders, flip-flops | by **reading microinstructions from a control memory** |
+| Speed | **fast** — signals come straight out of the logic | **slower** — every step costs a control-memory read |
+| Changing the instruction set | **requires redesigning the hardware** | **rewrite the microprogram** — no new silicon |
+| Design effort | hard and error-prone for a large instruction set | systematic and easy to extend |
+| Cost | cheaper to run, dearer to design | needs control memory on the chip |
+| Suits | **RISC** — few, simple, regular instructions | **CISC** — many complex, variable-length instructions |
+
+**The trade-off in one line: hardwired buys speed with inflexibility; microprogrammed buys
+flexibility with a memory lookup.** That is also why the two map onto RISC and CISC — a RISC
+instruction set is small and regular enough to wire directly, while a CISC set is far too
+large to wire sensibly, so each machine instruction is instead **expanded into a sequence of
+microinstructions**.
+
+The vocabulary: a **microinstruction** holds the control signals for **one clock cycle**; a
+**microprogram (microroutine)** is the sequence implementing **one machine instruction**; the
+**control memory (control store)** holds them all; and the **μPC / control address register**
+points at the next one. **Horizontal** microinstructions have one bit per control signal —
+wide, fast, highly parallel; **vertical** ones are encoded — narrow and compact but needing a
+decoder. **Maurice Wilkes** proposed microprogramming in 1951.
 Hardwired control is a circuit that *is* the logic; microprogrammed control is a circuit that *reads* the logic from memory — the same trade-off between speed and flexibility that shows up everywhere in computing.
 
 ### Common exam traps & quick MCQ facts
@@ -4690,12 +4802,9 @@ Extra GfG notes:
 
 (Gate counts are standard textbook values — not from GfG.)
 
-```mermaid
-flowchart LR
-    A(("A")) --> G{"AND / OR / NOT / ..."}
-    B(("B")) --> G
-    G --> O(("Output"))
-```
+![A two-input AND gate with its standard D-shaped symbol, inputs A and B and output A.B, beside its truth table showing output 1 only when both inputs are 1, and the Boolean expression F = x.y](images/logic-gates-gfg.webp)
+
+*A gate takes one or more binary inputs and produces one binary output, and a **truth table lists every possible input combination** — with **n inputs there are 2ⁿ rows**, so the two-input gate shown has 4. **AND** outputs 1 **only when all inputs are 1** (Boolean `A·B`, like multiplication); **OR** outputs 1 when **any** input is 1 (`A+B`); **NOT** inverts (`A'`), and it is the only one-input gate. **NAND** and **NOR** are their negations, and both are **universal gates** — any circuit whatever can be built from NAND alone or NOR alone, which is why chips are mass-produced from them. **XOR** outputs 1 when the inputs **differ**, which makes it the sum bit of a half-adder and the basis of parity checking and simple encryption; **XNOR** outputs 1 when they are **equal**, so it is a comparator. Laws worth having ready: **A + A' = 1**, **A · A' = 0**, **A + 0 = A**, **A · 1 = A**, and **De Morgan's theorems — (A·B)' = A' + B' and (A+B)' = A'·B'** — which are what let you convert any expression into NAND-only or NOR-only form. (Diagram: GeeksforGeeks, "Logic Gates".)*
 A logic gate is simply a tiny circuit that turns one or two binary inputs into one binary output according to a fixed rule — and stacking millions of these together builds an entire processor.
 
 ### How this connects to the microprocessor
@@ -4854,11 +4963,25 @@ Exam trap: **"M.2" does not mean NVMe.** An M.2 SATA SSD is still capped at ~600
 | Cost | Cheaper | Slightly costlier |
 | Heat | Low | Can need a heatsink |
 
-```mermaid
-flowchart LR
-    D["SSD"] -->|"SATA - up to 600 MB/s"| M1["Motherboard"]
-    D2["NVMe SSD"] -->|"PCIe / NVMe - 3000+ MB/s"| M2["Motherboard"]
-```
+| | **SATA** | **NVMe over PCIe** |
+|---|---|---|
+| Peak throughput | **6 Gbps ≈ 600 MB/s** | **PCIe 3.0 x4 ≈ 3,500 MB/s**; 4.0 x4 ≈ 7,000; 5.0 x4 ≈ 14,000 |
+| Protocol | **AHCI**, designed for **spinning disks** | **NVMe**, designed for **flash** |
+| Command queues | **1 queue, 32 commands** | **65,535 queues × 65,535 commands** |
+| Latency | higher | **far lower** |
+| Connector | SATA cable, or **M.2 (SATA keying)** | **M.2 (PCIe keying)**, U.2, or an add-in card |
+
+**The point that is actually examined:** the jump from SATA to NVMe is **not a faster cable
+— it is a different protocol**. **AHCI was written for mechanical drives**, where the queue
+depth hardly mattered because the head could only be in one place anyway. Flash can serve
+thousands of requests at once, and AHCI's single 32-command queue became the bottleneck.
+**NVMe was designed for flash from the start** and talks **straight over PCIe lanes to the
+CPU**, removing the storage controller from the path entirely.
+
+**The M.2 trap** is worth knowing: **M.2 is only a physical slot shape, not a speed**. An M.2
+drive may be **SATA** (600 MB/s) or **NVMe** (3,000+ MB/s), and they look nearly identical —
+the difference is the **key notch** and what the motherboard slot is wired to. Buying "an M.2
+SSD" guarantees nothing about its speed.
 The drive's own NAND flash may be identical — it is the interface underneath that decides whether that speed can actually reach the rest of the computer.
 
 ### Advantages and disadvantages
@@ -5029,13 +5152,29 @@ Note: GfG's table says ARM has "fewer registers"; most textbooks say ARM has *mo
 | Compact, scalable (sensor → supercomputer) | Performance depends a lot on the programmer/compiler |
 | Huge ecosystem support | Less efficient scheduling for very complex tasks |
 
-```mermaid
-flowchart LR
-    ARM["ARM RISC Core"] --> P["Phones"]
-    ARM --> T["Tablets"]
-    ARM --> E["Embedded devices"]
-    ARM --> L["Modern laptops - Apple M-series"]
-```
+| | **ARM** | **x86 (Intel / AMD)** |
+|---|---|---|
+| Instruction set | **RISC** — simple, fixed-length, load/store | **CISC** — complex, variable-length |
+| Power draw | **very low** — milliwatts to a few watts | tens to over a hundred watts |
+| Performance per watt | **excellent** | lower |
+| Business model | **ARM Holdings licenses the design**; Apple, Qualcomm, Samsung build their own chips | Intel and AMD **design and manufacture** their own |
+| Dominates | **phones, tablets, embedded, IoT**, and increasingly **laptops and servers** | desktops, traditional laptops, servers |
+| Examples | **Apple M-series and A-series, Qualcomm Snapdragon, ARM Cortex (A / R / M)**, Raspberry Pi | Core i3/i5/i7/i9, Ryzen, Xeon |
+
+**Why ARM won mobile** follows directly from the RISC row: **simple fixed-length instructions
+need far fewer transistors to decode**, so the chip is smaller, cooler and cheaper — and on a
+battery, **performance per watt matters more than peak performance**. x86's decoder alone
+costs power that a phone cannot spare.
+
+**Why it is now moving up-market:** Apple's **M-series** showed that the same efficiency
+advantage scales to laptops and desktops, and the same reasoning applies in data centres,
+where **electricity and cooling are the dominant cost** — hence ARM server chips such as AWS
+Graviton. The **Cortex families** are worth distinguishing: **Cortex-A** for applications
+(phones, laptops), **Cortex-R** for real-time, **Cortex-M** for microcontrollers.
+
+The historical note sometimes asked: **ARM originally stood for Acorn RISC Machine**, later
+Advanced RISC Machines, and the company **sells designs rather than chips** — which is why
+ARM processors are made by dozens of different manufacturers.
 The same simple, power-efficient core design scales from a tiny embedded sensor all the way up to a full laptop CPU.
 
 ### Common exam traps & quick MCQ facts
@@ -5197,14 +5336,9 @@ The 8086 uses a related idea: physical address = segment × 10H + offset (e.g. 2
 
 Modern systems often **combine** both (segmented paging) (GfG).
 
-```mermaid
-flowchart LR
-    CPU["CPU"] -->|"virtual address"| MMU["Memory Management Unit"]
-    MMU -->|"checks first"| TLB["TLB"]
-    TLB -->|"hit"| RAM["RAM"]
-    TLB -->|"miss, walk page table"| PT["Page Table"]
-    PT --> RAM
-```
+![Virtual memory: a long column of virtual memory pages 0 to v maps through a memory map to a much shorter column of physical memory frames, with arrows also running to and from a disk cylinder holding the pages that are not resident in RAM](images/virtual-memory-gfg.webp)
+
+*The picture shows the illusion and how it is maintained. The left column is the process's **virtual address space** — large, contiguous and **private to that process**. The right-hand cylinder is the **disk**. In between, **physical memory is far smaller**, and the **memory map (page table)** records, for each virtual page, either the **frame** it currently occupies or the fact that it is still on disk. So a program can be **larger than the installed RAM**, and every process can believe it owns the whole address space. The mechanics: memory is cut into fixed-size **pages** (virtual side) and equal-sized **frames** (physical side) — typically **4 KB** — and the **MMU** translates every address the CPU issues. If the page is not resident, the MMU raises a **page fault**, the OS fetches the page from disk, evicts another if necessary (by **FIFO, LRU or Optimal**) and restarts the instruction. Because walking the page table would itself cost memory accesses, the MMU caches recent translations in the **TLB (Translation Lookaside Buffer)**; a **TLB hit** needs one memory access, a **TLB miss** needs the page-table walk as well. The failure mode to name is **thrashing** — so little RAM per process that the system spends its time paging instead of executing. **Paging splits memory into equal-sized blocks and suffers internal fragmentation; segmentation splits it into variable-sized logical units (code, stack, data) and suffers external fragmentation.** (Diagram: GeeksforGeeks, "Virtual Memory in Operating System".)*
 The MMU's whole job is to make this translation invisible to the running program, which only ever sees its own clean virtual address space.
 
 ### Virtual vs physical memory (GfG)
@@ -5364,14 +5498,35 @@ This is exactly why a laptop can feel fast for a short burst of heavy work, then
 - Phones also use **big.LITTLE / hybrid cores** (fast big cores + efficient small cores); Intel 12th gen onward uses P-cores + E-cores (not from GfG).
 - **ACPI** (Advanced Configuration and Power Interface) is the standard that lets the OS control these states (not from GfG).
 
-```mermaid
-flowchart LR
-    W["Workload sensed"] --> S{"Scaling decision"}
-    S -->|"heavy"| Up["Raise voltage and frequency"]
-    S -->|"light/idle"| Down["Lower voltage and frequency"]
-    Up --> H["More heat/power"]
-    Down --> E["Power saved"]
-```
+**The formula the whole technique rests on:**
+
+> **P ≈ C × V² × f**  — dynamic power is proportional to **capacitance × voltage squared
+> × frequency**
+
+| Change | Effect on power |
+|---|---|
+| Halve the **frequency** | power roughly **halves** (linear) |
+| Halve the **voltage** | power drops to about **a quarter** (**squared**) |
+| Halve **both together** | power drops to about **one eighth** |
+
+**That squared term is the entire point of DVFS.** Frequency alone buys a linear saving, but
+a lower clock also permits a lower voltage — and because voltage enters squared, dropping
+both gives a **cubic** improvement. So when the CPU is idle or lightly loaded, the governor
+**lowers voltage and frequency together**; under load it raises both.
+
+| Mechanism | What it does |
+|---|---|
+| **DVFS** | continuously scales **voltage and frequency** to the current workload |
+| **Turbo Boost / Precision Boost** | the **opposite direction** — runs *above* base clock while thermal and power headroom allow |
+| **C-states** | progressively **shut down an idle core** (clocks, then caches, then power) |
+| **P-states** | the **performance levels** DVFS selects between while the core is active |
+| **Clock gating / power gating** | stop the clock to, or cut power from, unused blocks |
+| **big.LITTLE** | pair **fast power-hungry cores with slow efficient ones** and migrate work between them (ARM; Intel's P-cores and E-cores) |
+
+**Why it matters beyond battery life:** power becomes **heat**, heat forces **thermal
+throttling**, and in a data centre the electricity bill and the cooling bill are the dominant
+running costs — which is why **performance per watt**, not raw clock speed, is the figure
+modern chips are designed around.
 DVFS is the processor constantly re-answering one question: how much speed does this exact moment actually need?
 
 ### Why too much heat is dangerous (GfG reliability list)
@@ -5519,13 +5674,36 @@ Qubits are extremely sensitive to their environment — heat, vibration or stray
 - Cryogenic control: close to **0 K (−273.15 °C)** to reduce thermal noise and keep **quantum coherence** (GfG).
 - **Decoherence** = the qubit loses its quantum state because of the environment — the biggest practical problem.
 
-```mermaid
-flowchart TD
-    H["Host Processor - classical"] --> C["Control Processor"]
-    C --> M["Control and Measurement"]
-    M --> Q["Quantum Layer - qubits, near 0 Kelvin"]
-    Q -->|"measurement results"| M
-```
+| Layer | What it is | Runs at |
+|---|---|---|
+| **Host processor** | an ordinary **classical computer** — compiles the program, submits the job, post-processes the results | room temperature |
+| **Control processor** | turns the quantum circuit into a precise **pulse schedule** | room temperature |
+| **Control and measurement electronics** | generates the **microwave/laser pulses** that act as gates, and reads the qubits afterwards | room temperature |
+| **Quantum layer** | the **qubits** themselves | **near 0 K (≈15 millikelvin)** — colder than deep space |
+
+**Note what the stack implies: a quantum computer is a co-processor, not a replacement.** A
+classical machine drives it, and the quantum part runs only the small kernel of the problem
+that benefits — then hands the measured results back.
+
+**The three concepts behind the speed-up:**
+
+- **Superposition** — a classical bit is 0 **or** 1; a **qubit can be in a combination of
+  both**, so **n qubits represent 2ⁿ states at once**. 300 qubits exceed the number of atoms
+  in the observable universe.
+- **Entanglement** — two qubits can be correlated so that measuring one **instantly
+  determines** the other, however far apart.
+- **Measurement collapses** the superposition to a single classical value — which is why
+  quantum algorithms must be designed so the *wanted* answer interferes constructively.
+
+**Why near absolute zero:** qubits lose their quantum state through the slightest heat,
+vibration or stray field — **decoherence** — and extreme cold is what keeps them coherent
+long enough to compute. Error rates are still the limiting factor, hence **quantum error
+correction** and the term **NISQ** (Noisy Intermediate-Scale Quantum) for today's machines.
+
+**The two algorithms always named:** **Shor's**, which factors large integers in polynomial
+time and would therefore **break RSA** (the reason **post-quantum cryptography** is being
+standardised now), and **Grover's**, which searches an unsorted database in **O(√n)** instead
+of O(n).
 A quantum computer is really a classical computer with one very special, very cold co-processor bolted on for the parts that benefit from qubits.
 
 ### Famous algorithms (not from GfG)
