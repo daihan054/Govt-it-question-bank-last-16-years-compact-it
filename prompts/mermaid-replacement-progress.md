@@ -3,7 +3,7 @@
 *Regenerated from the repo by `progress.py` - never hand-edited, never
 remembered. If context was lost, trust this file over any recollection.*
 
-Last written: 2026-10-14 17:23
+Last written: 2026-10-14 17:32
 
 ## The task (user instruction, no exceptions)
 
@@ -19,17 +19,16 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 ## Progress
 
 - Started with **857** mermaid blocks.
-- Remaining now: **636**
-- Replaced so far: **221**
-- Image files in `hand-note/images/`: **237**
-- Last commit: `6522015 computer-network-security.md`
-- Working tree: **dirty - commit before stopping**
+- Remaining now: **601**
+- Replaced so far: **256**
+- Image files in `hand-note/images/`: **253**
+- Last commit: `5c63439 computer-fundamental.md`
+- Working tree: clean
 
 | File | mermaid left | images placed |
 |---|---|---|
 | bangla.md | 39 | 0 |
 | math.md | 39 | 0 |
-| computer-fundamental.md | 35 | 0 |
 | ai-and-ml.md | 33 | 0 |
 | english.md | 28 | 0 |
 | c-programming.md | 27 | 0 |
@@ -65,6 +64,7 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 | Petrobangla-short-suggestion-hand-note/general-part-discussion.md | 2 | 0 |
 | Petrobangla-short-suggestion-hand-note/banking-related-topics.md | 1 | 0 |
 | algorithm.md | 0 | 41 |
+| computer-fundamental.md | 0 | 16 |
 | computer-network-security.md | 0 | 24 |
 | data-structure.md | 0 | 25 |
 
