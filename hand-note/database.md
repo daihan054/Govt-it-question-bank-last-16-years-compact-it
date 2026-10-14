@@ -1121,13 +1121,9 @@ Department(10 'IT'), Employee(1, 'Rafi', dept_id 10).
 - **Why use an ER diagram?** It is a picture of the data that both users and developers can understand; it finds entities, keys and relationships early; it converts almost mechanically into tables; it reduces design mistakes and redundancy.
 - **Real-life analogy:** an ER diagram is the **architect's drawing** of a building; the tables are the building itself.
 
-```mermaid
-flowchart LR
-    A[("Student")] -- Enrolls --> B{{"Relationship"}}
-    B --> C[("Course")]
-    A --> D(("StudentID"))
-    A --> E(("Name"))
-```
+![Table of ER diagram symbols: Rectangle represents entities, Ellipse represents attributes, Diamond represents relationships among entities, Line connects attributes to entities and entity sets to relationship types, Double Ellipse represents multi-valued attributes, and Double Rectangle represents a weak entity](images/er-symbols.webp)
+
+*Six shapes, and questions are usually just "which shape means what". **Rectangle = entity**, **ellipse = attribute**, **diamond = relationship**, **line = the connection between them**. The doubled shapes are the ones students lose marks on: a **double ellipse is a multi-valued attribute** (a student with several phone numbers) and a **double rectangle is a weak entity** — one that cannot be identified by its own attributes alone and depends on an owner entity, joined through a **double diamond** identifying relationship. Two more worth adding: a **dashed ellipse is a derived attribute** (age, computed from date of birth) and an **underlined attribute is the key attribute**. (Diagram: GeeksforGeeks, "Introduction of ER Model".)*
 An entity (Student) links to another entity (Course) through a relationship (Enrolls), and each entity carries its own attributes.
 
 ### Core building blocks
@@ -2022,16 +2018,9 @@ T1:
 - If power fails after step 3, A has lost 100 but B never got it → atomicity says **roll back** step 3.
 
 ### Transaction states
-```mermaid
-flowchart LR
-    A["Active"] --> B["Partially Committed"]
-    B --> C["Committed"]
-    A --> D["Failed"]
-    B --> D
-    D --> E["Aborted"]
-    C --> F["Terminated"]
-    E --> F
-```
+![ACID properties diagram showing the four guarantees of a database transaction: Atomicity, Consistency, Isolation and Durability](images/acid-properties.webp)
+
+*The four guarantees every transaction must give, and you should be able to state each in one line. **Atomicity — all or nothing**: the transaction either completes fully or leaves no trace; a half-done money transfer is impossible. **Consistency**: the database moves from one valid state to another, with every constraint still satisfied. **Isolation**: concurrent transactions do not see each other's partial work, so the result equals some serial order. **Durability**: once committed, the change survives a crash or power failure, which is what the write-ahead log and checkpoints are for. A transaction passes through the states **Active -> Partially Committed -> Committed**, or **Active -> Failed -> Aborted** if something goes wrong. (Diagram: GeeksforGeeks, "ACID Properties in DBMS".)*
 
 | State | Meaning |
 |---|---|
@@ -3222,12 +3211,15 @@ END;
 - **Analogy:** two class lists — one with roll and name, one with roll and subject. To know "which name takes which subject", you match the roll numbers on both lists. That matching is a join.
 - "A data manipulation command that combines the records from one or more tables" = **JOIN**.
 
-```mermaid
-flowchart LR
-    A["Employee table"] --> C{"JOIN on dept_id"}
-    B["Department table"] --> C
-    C --> D["Combined result"]
-```
+![Venn diagram for INNER JOIN with only the overlapping middle region shaded](images/sql-join-inner.webp)
+
+![Venn diagram for LEFT JOIN with the whole left circle and the overlap shaded](images/sql-join-left.webp)
+
+![Venn diagram for RIGHT JOIN with the whole right circle and the overlap shaded](images/sql-join-right.webp)
+
+![Venn diagram for FULL JOIN with both circles entirely shaded](images/sql-join-full.webp)
+
+*The shaded area is exactly the rows you get back. **INNER JOIN** — only rows that match in **both** tables; an employee with no department disappears. **LEFT JOIN** — every row of the **left** table, plus matches from the right, with **NULLs** where there is no match; this is how you find "employees with no department". **RIGHT JOIN** — the mirror image. **FULL OUTER JOIN** — everything from both sides, NULL-padded wherever a match is missing. Two more to know: a **CROSS JOIN** has no condition at all and returns the **Cartesian product** (m x n rows), and a **SELF JOIN** joins a table to itself, which is how you link an employee to their manager in the same table. (Diagrams: GeeksforGeeks, "SQL JOIN - Inner, Left, Right and Full Joins".)*
 
 ### Sample tables used below
 **Student**
