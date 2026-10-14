@@ -2682,12 +2682,11 @@ A **white-box testing metric** counting the number of independent paths through 
 - Formula (McCabe): **V(G) = E − N + 2P** (E = edges, N = nodes, P = connected components), or **V(G) = number of decision points + 1** (not from GfG).
 - Example: a function with 2 `if` statements → V(G) = 3 independent paths.
 
-```mermaid
-flowchart LR
-    subgraph good ["High Cohesion, Low Coupling (GOOD)"]
-    M1["Module A - one clear job"] -.->|"loose"| M2["Module B - one clear job"]
-    end
-```
+![Cohesion diagram: elements E1, E2 and E3 drawn inside a single module circle with lines joining them, captioned that cohesion refers to the degree to which elements within a module work together to fulfil a single, well-defined purpose](images/cohesion.webp)
+
+![Coupling diagram showing the degree of interdependence between separate modules](images/coupling.webp)
+
+*These are two different measurements and students constantly swap them. **Cohesion looks INSIDE one module** — do its parts all serve one clear purpose? **Coupling looks BETWEEN modules** — how much does one depend on another? The design goal is **high cohesion and low coupling**, because a highly cohesive module is easy to understand and reuse, while loose coupling means you can change one module without breaking the rest. Learn the two ladders in order. **Coupling, worst to best: content > common > external > control > stamp > data.** **Cohesion, best to worst: functional > sequential > communicational > procedural > temporal > logical > coincidental.** Note they move together — **low coupling usually accompanies high cohesion**. (Diagrams: GeeksforGeeks, "Coupling and Cohesion - Software Engineering".)*
 Good design keeps every module focused on doing one thing well internally, while keeping the connections between different modules as thin and simple as possible.
 
 ### Common exam traps & quick MCQ facts
@@ -4227,14 +4226,9 @@ Full pipeline components (GfG):
 | 7 | Deliver build to staging | Deployed to a production-like environment for final checks |
 | 8 | Deploy to production | Released to end users |
 
-```mermaid
-flowchart LR
-    C["Code committed"] --> B["Automated Build"]
-    B --> T["Automated Test"]
-    T --> S["Deploy to staging"]
-    S -->|"manual approval: Continuous Delivery"| P["Production"]
-    S -->|"automatic: Continuous Deployment"| P
-```
+![Continuous Integration and Continuous Delivery process diagram: developers commit code to a shared repository, which triggers an automated build, then automated testing, then staging, and finally release to production](images/cicd-pipeline.png)
+
+*The pipeline runs **commit -> build -> test -> release**, and every step after the commit is automated. Keep the three terms apart, because the distinction is the usual exam question. **Continuous Integration (CI):** developers merge into the shared repository frequently, and each merge automatically triggers a build and the test suite, so integration bugs surface within minutes instead of at the end. **Continuous Delivery (CD):** every build that passes is automatically prepared and kept **ready to release**, but a human still presses the button. **Continuous Deployment:** that last manual approval is removed too, and every passing build goes straight to production. The payoff is small, frequent, low-risk releases and fast feedback; the cost is that you must have a trustworthy automated test suite. (Diagram: GeeksforGeeks, "CI/CD - Continuous Integration and Continuous Delivery".)*
 
 #### Example pipeline file (GitHub Actions, simplified — not from GfG)
 
@@ -5446,19 +5440,9 @@ Order Service creates order → Payment Service charges card → Inventory Servi
 | Communication | Often a central **ESB** (Enterprise Service Bus) | Lightweight APIs / simple brokers |
 | Data | Often shared database | Database per service |
 
-```mermaid
-flowchart TD
-    C["Client"] --> G["API Gateway"]
-    G --> R["Service Registry"]
-    G --> S1["Auth Service"]
-    G --> S2["Catalog Service"]
-    G --> S3["Payment Service"]
-    S1 --> D1[("Auth DB")]
-    S2 --> D2[("Catalog DB")]
-    S3 --> D3[("Payment DB")]
-    S3 --> MB["Message Broker"]
-    MB --> S4["Notification Service"]
-```
+![Microservice architecture example: one application split into separate independently deployable services, each owning its own database, communicating over the network](images/microservices-architecture.jpg)
+
+*Compare this with a **monolith**, where every module lives in one deployable unit and shares one database. Here each service is **small, independently deployable, and owns its own data**, which is what allows separate teams, separate scaling and separate technology choices. The supporting pieces you should be able to name: an **API gateway** as the single entry point that routes client requests, a **service registry and discovery** so services can find each other, a **load balancer**, and **fault tolerance** mechanisms such as the **circuit breaker** so one failing service does not cascade. The cost is real: more moving parts to operate, network latency between calls, and distributed transactions are hard. The standard migration route from a monolith is the **Strangler Pattern** — grow the new services around the old system and retire it piece by piece. (Diagram: GeeksforGeeks, "Microservice Architecture".)*
 Microservices trade the simplicity of one codebase for the flexibility of independently scaling and deploying each piece — a trade-off that pays off mainly at large scale.
 
 ### Advantages and disadvantages
