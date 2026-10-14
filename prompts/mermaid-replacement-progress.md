@@ -3,7 +3,7 @@
 *Regenerated from the repo by `progress.py` - never hand-edited, never
 remembered. If context was lost, trust this file over any recollection.*
 
-Last written: 2026-10-14 23:18
+Last written: 2026-10-14 23:23
 
 ## The task (user instruction, no exceptions)
 
@@ -19,11 +19,11 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 ## Progress
 
 - Started with **857** mermaid blocks.
-- Remaining now: **401**
-- Replaced so far: **456**
-- Image files in `hand-note/images/`: **317**
-- Last commit: `1329f48 mechanical-engineering.md`
-- Working tree: **dirty - commit before stopping**
+- Remaining now: **380**
+- Replaced so far: **477**
+- Image files in `hand-note/images/`: **319**
+- Last commit: `beca075 web-technology.md`
+- Working tree: clean
 
 | File | mermaid left | images placed |
 |---|---|---|
@@ -31,7 +31,6 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 | math.md | 39 | 0 |
 | english.md | 28 | 0 |
 | cloud-computing.md | 21 | 0 |
-| web-technology.md | 21 | 0 |
 | compiler-and-toc.md | 19 | 0 |
 | Petrobangla-short-suggestion-hand-note/computer-network-security.md | 19 | 0 |
 | Petrobangla-short-suggestion-hand-note/computer-networks.md | 19 | 0 |
@@ -66,6 +65,7 @@ topics, so many of its blocks are duplicates - reuse the already-downloaded imag
 | electrical-and-electronics.md | 0 | 3 |
 | microprocessor-and-computer-architecture.md | 0 | 12 |
 | oop.md | 0 | 12 |
+| web-technology.md | 0 | 2 |
 
 ## Method per diagram (what has been working)
 
