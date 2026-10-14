@@ -1586,53 +1586,9 @@ Exact answer: **aggregation** (hollow diamond on CarFleet) with multiplicity **1
 
 #### (b) E-commerce: Customer, Order, Payment (Credit Card, Mobile Banking / card or cash)
 
-```mermaid
-classDiagram
-    class Customer {
-        -int customerId
-        -String name
-        -String email
-        +browseProducts()
-        +placeOrder() Order
-    }
-    class Product {
-        -int productId
-        -String name
-        -double price
-        +getDetails()
-    }
-    class Order {
-        -int orderId
-        -Date date
-        -double total
-        +addItem(Product p)
-        +calculateTotal() double
-    }
-    class Payment {
-        <<abstract>>
-        -double amount
-        +pay()* boolean
-    }
-    class CreditCardPayment {
-        -String cardNo
-        -String expiry
-        +pay() boolean
-    }
-    class MobileBankingPayment {
-        -String walletNo
-        -String provider
-        +pay() boolean
-    }
-    class CashPayment {
-        +pay() boolean
-    }
-    Customer "1" --> "0..*" Order : places
-    Order "1" --> "1..*" Product : contains
-    Order "1" --> "1" Payment : paid by
-    Payment <|-- CreditCardPayment
-    Payment <|-- MobileBankingPayment
-    Payment <|-- CashPayment
-```
+![UML class notation: a box for the class Car divided into three compartments — the Name compartment at the top, an Attributes compartment listing -make: String, -model: String and -year: int, and an Operations compartment listing +start(): void, +stop(): void and +drive(in speed: int): void, with arrows pointing out the visibility notation](images/uml-class-notation.webp)
+
+*Every UML class box has the **same three compartments: Name, Attributes, Operations**, and that structure alone answers most class-diagram questions. The symbols in front of each member are the **visibility notation**: **`-` private**, **`+` public**, **`#` protected** and **`~` package**. Attributes are written **name : type** and operations **name(parameters) : returnType**. Note the `in` keyword in `drive(in speed: int)` — that is parameter directionality (`in`, `out`, `inout`). A **static** member is shown underlined, and an **abstract** class or method is shown in italics. (Diagram: GeeksforGeeks, "Unified Modeling Language (UML) Class Diagrams".)*
 
 - **Association:** Customer places Orders (1 to many); Order contains Products.
 - **Inheritance:** CreditCardPayment, MobileBankingPayment and CashPayment are kinds of Payment.
@@ -1684,38 +1640,9 @@ classDiagram
 
 Nouns → Node (name, next), Workstation, Server, Printer, Packet (originator, destination, content), LAN. "Workstations originate; servers and printers receive" → generalization from Node. "Refers to its next node" → self-association on Node. "LAN is a circular configuration of nodes" → LAN aggregates Nodes.
 
-```mermaid
-classDiagram
-    class LAN {
-        +sendPacket(Packet p)
-    }
-    class Node {
-        -String name
-        +accept(Packet p)
-        +send(Packet p)
-    }
-    class Workstation {
-        +originate(Packet p)
-    }
-    class Server {
-        +receive(Packet p)
-    }
-    class Printer {
-        +print(Packet p)
-    }
-    class Packet {
-        -Workstation originator
-        -Node destination
-        -String content
-    }
-    LAN "1" o-- "2..*" Node : circular
-    Node "1" --> "1" Node : nextNode
-    Node <|-- Workstation
-    Node <|-- Server
-    Node <|-- Printer
-    Workstation "1" --> "*" Packet : originates
-    Packet "*" --> "1" Node : destination
-```
+![UML class diagram relationships chart showing the notation for association, aggregation, composition, inheritance or generalisation, realisation and dependency, each drawn with its distinctive line and arrowhead](images/uml-class-relationships.webp)
+
+*The lines between classes carry as much meaning as the boxes, and exams test the arrowheads. **Association** — a plain line, meaning the two classes simply know each other. **Aggregation** — a **hollow diamond**, a "has-a" where the part can outlive the whole (a Department has Employees; delete the department and the employees still exist). **Composition** — a **filled diamond**, a stronger "owns-a" where the part dies with the whole (a House has Rooms). **Inheritance / Generalisation** — a **hollow triangle arrow** pointing at the parent, an "is-a". **Realisation** — a dashed line with a hollow triangle, a class implementing an interface. **Dependency** — a dashed arrow, a temporary "uses" relationship. The one to get right is **hollow diamond = aggregation, filled diamond = composition**. (Diagram: GeeksforGeeks, "UML Class Diagrams".)*
 
 ### Use case diagram
 
@@ -2048,14 +1975,9 @@ Deployment requirements     : what environment/infrastructure the system
 4. **Requirements verification and validation (V&V)** — check the requirements are right.
 5. **Requirements management** — handle changes for the whole life of the project.
 
-```mermaid
-flowchart LR
-    F["1. Feasibility study"] --> E["2. Elicitation"]
-    E --> S["3. Specification (SRS)"]
-    S --> V["4. Verification and validation"]
-    V --> M["5. Requirements management"]
-    M -->|"change request"| E
-```
+![Requirements engineering process diagram showing the stages: feasibility study, requirements elicitation and analysis, requirements specification, requirements validation and requirements management](images/requirements-engineering-process.webp)
+
+*Five stages, and the order matters. **Feasibility study** — is this worth building at all, technically, economically and operationally? **Elicitation and analysis** — gather needs from stakeholders through interviews, questionnaires, observation and prototypes, and resolve the conflicts between them. **Specification** — write it down formally, producing the **SRS (Software Requirements Specification)**. **Validation** — check the written requirements are correct, complete, consistent and testable *before* coding starts. **Management** — control the inevitable changes afterwards. Keep the two kinds apart: **functional requirements** say what the system must do, **non-functional requirements** say how well (performance, security, usability). The reason this phase gets so much attention is simple: **a requirements error found after release costs many times more to fix than one found here**. (Diagram: GeeksforGeeks, "Requirements Engineering Process".)*
 
 ### Feasibility analysis
 
