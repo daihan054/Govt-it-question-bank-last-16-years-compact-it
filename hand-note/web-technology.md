@@ -1739,11 +1739,9 @@ if ($stmt->fetch() && password_verify($pass, $hash)) {
 | Application/Logic | PHP, Java (Servlets), Node.js, Laravel, Django |
 | Data | MySQL, PostgreSQL, MongoDB |
 
-```mermaid
-flowchart LR
-    P["Presentation Tier - Browser UI"] <--> A["Application Tier - Server Logic"]
-    A <--> D[("Data Tier - Database")]
-```
+![Three-tier client server architecture: a laptop labelled Presentation (web server) reached over the Internet, connected to an Application tier, connected to a Database tier](images/three-tier-gfg.webp)
+
+*The standard **three-tier architecture**, and each tier has one job. **Presentation tier** — what the user sees and interacts with: HTML, CSS, JavaScript running in the **browser**. **Application (logic) tier** — the **business rules**: validation, calculation, authorisation, running on the server in PHP, Node, Java or Python. **Data tier** — the **database** that stores and retrieves. The rule that makes it work is that **each tier talks only to its neighbour**: the browser **never connects directly to the database**, which is both a security boundary (credentials never reach the client) and a maintenance one. The benefit is that any tier can be **changed or scaled independently** — swap MySQL for PostgreSQL without touching the UI, or put three application servers behind a load balancer while keeping one database. Compare with **two-tier (client-server)**, where a fat client talks straight to the database — simpler, but it does not scale and exposes the database; and **n-tier**, which splits the application tier further into services. **MVC** is a related but different idea: it organises code *inside* one tier, not deployment across machines. (Diagram: GeeksforGeeks, "Three-Tier Client Server Architecture".)*
 Splitting a web application into these three tiers is what lets a small site and a huge, high-traffic platform use the exact same basic architecture — just with more servers at whichever tier needs it.
 
 ### Common exam traps & quick MCQ facts
@@ -2384,13 +2382,9 @@ app.listen(3000);
 | Request handling | Often one thread/process per request | Single-threaded, non-blocking event loop |
 | Best for | Traditional page-rendering sites | Real-time apps, APIs, high-concurrency I/O |
 
-```mermaid
-flowchart LR
-    R1[Request 1] --> L[Node.js Event Loop]
-    R2[Request 2] --> L
-    R3[Request 3] --> L
-    L -->|handles all without blocking| Res[Responses sent back]
-```
+![Node.js server architecture: incoming requests enter an event queue, a single event loop processes them, long-running operations are handed to a thread pool which talks to the database, file system and networks, and completed operations return to the event queue](images/nodejs-eventloop-gfg.png)
+
+*How **one thread serves thousands of connections**. Requests pile into the **event queue**; the **single-threaded event loop** picks them up one at a time. If a request needs only CPU work it is handled immediately; if it needs **I/O** — database, file system, network — the loop **hands it to the thread pool and moves straight on to the next request instead of waiting**. When the I/O finishes, "operation completed" puts a **callback back on the event queue** to be run. That is what **non-blocking, asynchronous, event-driven** means, and it is why Node handles huge numbers of concurrent connections on modest hardware: a traditional server spawns **a thread per connection** (each costing memory and context switches), while Node keeps **one loop plus a small pool**. The consequence to remember is the flip side: because there is **only one thread running your JavaScript**, a **CPU-heavy task blocks everything** — the whole server stalls until it finishes. So **Node is excellent for I/O-bound work** (APIs, chat, streaming, real-time apps) and **poor for CPU-bound work** (video encoding, heavy computation), which should be moved to worker threads or another service. Callbacks, **Promises** and **async/await** are the three generations of syntax for writing this asynchronous code. (Diagram: GeeksforGeeks, "Node.js Event Loop".)*
 The event loop is Node's whole trick: instead of dedicating a thread to each connection and waiting, it juggles many connections on one thread, moving to the next as soon as one starts waiting on something slow.
 
 ### Advantages and disadvantages
