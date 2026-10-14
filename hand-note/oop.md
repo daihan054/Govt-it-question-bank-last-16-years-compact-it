@@ -96,18 +96,9 @@ class Hello {
 
 ### JVM architecture (how the JVM works)
 
-```mermaid
-flowchart TD
-    A["Java source (.java)"] -->|"javac"| B["Bytecode (.class)"]
-    B --> C["Class Loader Subsystem"]
-    C --> D["Runtime Data Areas"]
-    D --> E["Execution Engine"]
-    E --> F["Interpreter"]
-    E --> G["JIT Compiler"]
-    E --> H["Garbage Collector"]
-    E --> I["JNI - Java Native Interface"]
-    I --> J["Native Method Libraries (C/C++)"]
-```
+![JVM architecture: a JVM language class enters the Class Loader, which exchanges data with JVM Memory containing the Method Area, Heap, Stack, PC Register and Native Method Stack, while the Execution Engine connects to the Native Method Interface and on to the Native Method Libraries](images/jvm-architecture-gfg.webp)
+
+*The JVM in its three parts, and this is the diagram behind "**write once, run anywhere**". **`javac` compiles `.java` into platform-neutral bytecode (`.class`)** — the same `.class` file runs on any OS, because **only the JVM is platform-specific**. **(1) Class Loader** finds, verifies, prepares and resolves classes, in the order **Bootstrap → Extension → Application** loaders. **(2) JVM Memory (Runtime Data Areas)** — know which are shared and which are not: the **Method Area** (class metadata, static variables) and the **Heap** (all objects, where the **garbage collector** works) are **shared by every thread**; the **Stack** (one frame per method call, holding local variables), the **PC Register** and the **Native Method Stack** are **one per thread**. A `StackOverflowError` comes from the stack, an `OutOfMemoryError` from the heap. **(3) Execution Engine** runs the bytecode: the **interpreter** executes line by line (simple but slow), the **JIT compiler** spots hot code and compiles it to native machine code so it runs at full speed thereafter, and the **garbage collector** reclaims unreachable objects. The **JNI** and the **native method libraries** are the escape hatch to C/C++ code. The vocabulary question: **JDK = JRE + development tools (javac, debugger); JRE = JVM + core libraries; JVM is the engine itself.** (Diagram: GeeksforGeeks, "JVM Architecture".)*
 
 **1. Class Loader Subsystem** — three jobs:
 - **Loading:** finds the `.class` file and creates a `Class` object for it.
@@ -528,15 +519,9 @@ for (int i = 0; i < a.length; i++) {
 - **Exam wording to recognise:** "same message sent to objects of different classes, each responds in its own way", "same operation carried out differently depending on the object", "a routine uses variables of different types at different times", "a function having more than one distinct meaning" — all of these = **polymorphism**.
 - Polymorphism is one of the **four pillars** of OOP (with encapsulation, inheritance, abstraction).
 
-```mermaid
-flowchart TD
-    P["Polymorphism"] --> C["Compile-time / static / early binding"]
-    P --> R["Run-time / dynamic / late binding"]
-    C --> C1["Method (function) overloading"]
-    C --> C2["Operator overloading (C++)"]
-    R --> R1["Method overriding"]
-    R --> R2["Virtual functions (C++)"]
-```
+![Polymorphism splits into compile-time polymorphism, achieved by method overloading, and runtime polymorphism, achieved by method overriding](images/polymorphism-gfg.webp)
+
+***Polymorphism means "many forms" — one name, several behaviours** — and it comes in exactly two kinds, decided at two different moments. **Compile-time (static, early binding):** the **compiler** picks the method by looking at the **number, types and order of the arguments**. This is **method overloading** — several methods with the same name but **different parameter lists** in the same class. The rule that gets asked: **the return type alone cannot distinguish overloads**; changing only the return type is a compile error. C++ adds **operator overloading** to this category. **Run-time (dynamic, late binding):** the **JVM** picks the method **while the program is running**, based on the **actual object** the reference points at, not the reference's declared type. This is **method overriding** — a subclass redefining a method it inherited, with the **same name, same parameters and a compatible return type**. It **requires inheritance**, which overloading does not. The classic illustration: `Animal a = new Dog(); a.sound();` calls **Dog's** version, because the decision waits until run time. Note what **cannot** be overridden: **`static`, `final` and `private`** methods — a static method redefined in a subclass is **hidden, not overridden**, and resolves by reference type. (Diagram: GeeksforGeeks, "Polymorphism in Java".)*
 
 ### Compile-time (static) polymorphism — Overloading
 
@@ -793,13 +778,27 @@ int main() {
 
 It lets code written *today* work correctly with subclasses written *tomorrow* — the **open-closed principle**: a loop over a `Shape[]` array calling `area()` needs no change at all when a new `Triangle` subclass is added later.
 
-```mermaid
-flowchart LR
-    P["Polymorphism"] --> C["Compile-time"]
-    P --> R["Runtime"]
-    C --> O1["Overloading - compiler decides"]
-    R --> O2["Overriding - JVM decides, needs inheritance"]
-```
+| | **Overloading** (compile-time) | **Overriding** (runtime) |
+|---|---|---|
+| Who decides which method runs | the **compiler** | the **JVM**, at run time |
+| Based on | the **argument list** at the call site | the **actual object type** |
+| Binding | **static / early** | **dynamic / late** |
+| Where the methods live | **the same class** (or a subclass) | **superclass and subclass** |
+| Inheritance needed? | **no** | **yes** |
+| Parameters | **must differ** in number, type or order | **must be identical** |
+| Return type | may differ, but **cannot differ alone** | must be the same or a **covariant** subtype |
+| Access modifier | anything | **cannot be more restrictive** than the parent's |
+| `static` / `private` / `final` methods | can be overloaded | **cannot be overridden** |
+
+**The one-line test:** *same class, different parameters* → **overloading**;
+*parent and child, same signature* → **overriding**.
+
+**The classic trap:** `Animal a = new Dog();` — the **reference type is Animal** but the
+**object is a Dog**. Calling `a.sound()` runs **Dog's** version, because overriding is
+resolved by the object at run time. But if `sound()` were `static`, it would run
+**Animal's**, because static methods are **hidden, not overridden**, and resolve by the
+**reference** type instead. The same reference rule explains why `a.fetch()` will not
+compile at all when `fetch()` exists only in `Dog` — the compiler only sees `Animal`.
 The compiler resolves overloading purely from what it sees in the source code; overriding is only resolved once the program is actually running and the real object is known.
 
 ### Advantages and disadvantages (GfG)
@@ -990,17 +989,25 @@ for (Animal a : list) a.speak();   // Dog barks / Cat meows
 | Association | Relationship between classes — **aggregation** (weak has-a, parts live independently) and **composition** (strong, part dies with whole) |
 | Reusability | Through inheritance and composition |
 
-```mermaid
-flowchart TD
-    OOP["Object-Oriented Programming"] --> E["Encapsulation"]
-    OOP --> A["Abstraction"]
-    OOP --> I["Inheritance"]
-    OOP --> P["Polymorphism"]
-    E --> E1["Data hiding: private + getters/setters"]
-    A --> A1["Abstract class, interface"]
-    I --> I1["extends, is-a, reuse"]
-    P --> P1["Overloading, overriding"]
-```
+| Pillar | What it means | How it is done | What it buys you |
+|---|---|---|---|
+| **Encapsulation** | **bundle data and the methods on it into one class, and control access to the data** | `private` fields + `public` getters/setters | the object can **protect its own validity**; internals can change without breaking callers |
+| **Abstraction** | **show only the essential interface, hide the complexity** | `abstract` classes, interfaces | you can drive a car without knowing how the engine works |
+| **Inheritance** | a class **acquires the fields and methods of another** | `extends`, `implements` | **code reuse**, and the **is-a** hierarchy |
+| **Polymorphism** | **one name, many behaviours** | overloading (compile-time), overriding (runtime) | one piece of code works with many types |
+
+**Encapsulation vs abstraction** is the comparison examiners press on, because both are
+described as "hiding". Keep them apart like this: **abstraction hides complexity and is a
+design-level decision about *what* to expose; encapsulation hides data and is an
+implementation-level mechanism controlling *how* it is reached.** Abstraction is achieved
+with abstract classes and interfaces, encapsulation with access modifiers.
+
+**Why OOP at all**, versus procedural programming: procedural code organises around
+**functions operating on shared data**, which scales badly because any function can corrupt
+any data. OOP organises around **objects that own their data**, giving modularity, reuse,
+easier maintenance and a structure that mirrors the real-world problem. The cost is more
+up-front design and some runtime overhead. Some lists add a fifth item, **message passing**
+(objects communicating by calling each other's methods).
 These four pillars work together: encapsulation protects an object's data, abstraction simplifies what the user needs to know, inheritance shares behaviour, and polymorphism lets one interface serve many implementations.
 
 ### Encapsulation vs Abstraction (frequently confused)
@@ -1243,13 +1250,9 @@ C++ allows it directly: `class AmphibiousVehicle : public LandVehicle, public Wa
 
 **5. Hybrid** — mix, e.g. `Car` and `Bus` extend `Vehicle` (hierarchical) and `Bus` also implements `Fare` (multiple).
 
-```mermaid
-flowchart TD
-    A["Vehicle"] --> B["Car (single / hierarchical)"]
-    A --> C["Bus (hierarchical)"]
-    F["Fare (interface)"] --> C
-    B --> D["SportsCar (multilevel)"]
-```
+![Class Car extends class Vehicle and class Bus also extends Vehicle, while class Bus additionally implements the interface Fare](images/inheritance-types-gfg.webp)
+
+*Three relationships in one picture. **Car extends Vehicle** and **Bus extends Vehicle** — one parent with several children is **hierarchical inheritance**, and each child on its own is **single inheritance**. **Bus implements Fare** — an **interface**, which is a different relationship: `extends` inherits **implementation**, `implements` promises **behaviour**. Add `SportsCar extends Car` and you have **multilevel** (a chain of three), while a class inheriting from two parents at once would be **multiple inheritance**. The exam point: **Java does not allow multiple inheritance of classes**, precisely to avoid the **diamond problem** — if B and C both extend A and both override `show()`, then a class D extending both has **no way to decide which `show()` it inherits**. **C++ does allow it**, and solves the ambiguity with **virtual inheritance** or explicit scope resolution (`B::show()`). Java's answer is this picture: **one superclass, but as many interfaces as you like** — and since Java 8 interfaces may carry **default methods**, so if two interfaces supply the same default the class **must override it** to break the tie. Inheritance expresses an **is-a** relationship and exists for **code reuse**; the keyword **`super`** reaches the parent's constructor or an overridden method, and a **`final` class cannot be inherited from at all**. (Diagram: GeeksforGeeks, "Inheritance in Java".)*
 
 **Language support table:**
 
@@ -1659,12 +1662,9 @@ ANYWHERE in the program, with no controlling class and no validation at all.
 ```
 - Other things that do **not** achieve encapsulation: making fields `public`, using global/static public variables, exposing a mutable internal array by returning it directly.
 
-```mermaid
-flowchart LR
-    O["Outside code"] -->|"blocked"| F["private field"]
-    O -->|"allowed, validated"| M["public method"]
-    M --> F
-```
+![Encapsulation drawn as a single capsule containing two halves labelled Methods and Data, with the whole capsule labelled Class](images/encapsulation-gfg.webp)
+
+***Encapsulation is wrapping the data and the methods that operate on it into one unit — the class** — and then **controlling access to that data**. The practical recipe is always the same: **make the fields `private`** so no outside code can touch them, and **expose `public` getters and setters**. The payoff is in the setter: `setAge(int a)` can **reject a negative age**, where a public field could be assigned anything at all — so encapsulation is what makes an object able to **protect its own invariants**. It also means you can **change the internal representation later without breaking any caller**, because they only ever went through the methods. Two distinctions that are examined. **Encapsulation vs abstraction:** encapsulation **hides the data** (an implementation concern, done with access modifiers), abstraction **hides the complexity and shows only the essential interface** (a design concern, done with abstract classes and interfaces) — encapsulation is *how*, abstraction is *what*. And **encapsulation vs data hiding:** data hiding is the *result*, encapsulation is the *bundling* that achieves it. The four access modifiers, narrowest to widest: **`private` (same class only) → default/package-private (same package) → `protected` (same package **plus** subclasses anywhere) → `public` (everywhere)**. (Diagram: GeeksforGeeks, "Encapsulation in Java".)*
 The private field is walled off; the public method is the only door in, and that door can check every value before letting it through.
 
 ### Common exam traps & quick MCQ facts
@@ -1855,13 +1855,34 @@ class Circle {
 | | getters: `getX()`, `getY()`, `getRadius()` |
 
 **Data flow of the translation method:**
-```mermaid
-flowchart LR
-    I["Input: dx, dy"] --> T["translate(dx, dy)"]
-    S["Current state: x, y"] --> T
-    T --> N["x = x + dx, y = y + dy"]
-    N --> O["New state stored in object#59; radius unchanged"]
+```java
+class Circle {
+    private double x, y, radius;          // STATE - private, so only this class may change it
+
+    void translate(double dx, double dy) {  // BEHAVIOUR - moves the circle
+        this.x = this.x + dx;               // reads the current state, writes the new state
+        this.y = this.y + dy;               // radius is NOT touched - moving is not resizing
+    }
+}
 ```
+
+| | |
+|---|---|
+| **Input** | the parameters `dx, dy` — how far to move |
+| **Current state** | the object's own `x, y` — read through **`this`** |
+| **Operation** | `x = x + dx`, `y = y + dy` |
+| **New state** | stored **back into the same object**; `radius` is deliberately **unchanged** |
+
+**What this little method is really demonstrating:** a method **operates on the state of the
+object it was called on**. `c1.translate(2,3)` moves `c1` and leaves every other circle
+alone, because each object has **its own copy of the instance fields** — `this` is the hidden
+parameter that tells the method which object it is working for.
+
+Two design points worth stating in an answer. The fields are **`private`**, so the only way
+to move a circle is through this method — which is what lets the class **guarantee that
+`radius` is never corrupted by a move**. And `translate` **mutates** the object rather than
+returning a new one; the alternative (an **immutable** design, returning a brand-new `Circle`)
+is safer in concurrent code, which is why `String` in Java is immutable.
 - Worked numbers: circle at (2, 3), r = 1. `translate(4, -1)` → centre becomes (6, 2). Perimeter = 2 × 3.1416 × 1 = 6.283; area = 3.1416 — translation never changes perimeter or area.
 
 ### Getters, setters and constructors together
@@ -1970,14 +1991,9 @@ class ODAccount {
 
 Classes already provided by the language library: `Object` (root of all Java classes), `String`, `StringBuilder`, `Math`, `System`, `Integer`/`Double` (wrappers), `Scanner`, `ArrayList`, `HashMap`, `Thread`, `Exception`. `java.lang` classes are imported automatically.
 
-```mermaid
-flowchart TD
-    P["Problem statement (nouns and verbs)"] --> C["Class - blueprint"]
-    C -->|"new"| O1["Object 1"]
-    C -->|"new"| O2["Object 2"]
-    O1 --> D1["Its own data"]
-    O2 --> D2["Its own data"]
-```
+![One class named Car at the top with arrows down to three objects named BMW, Mercedes and Audi, labelled Class and Objects respectively](images/oop-class-object-gfg.webp)
+
+***A class is the blueprint; an object is a thing built from it.** `Car` defines what every car *has* (brand, colour, speed) and what it *can do* (start, accelerate, brake) — but **a class occupies no memory for its data until you instantiate it**. `new` creates an object, and **BMW, Mercedes and Audi each get their own copy of the instance fields**, which is why changing one's colour leaves the others untouched. That is the whole difference, and it is the most common definition question in the chapter. When designing from a problem statement the rule of thumb is: **nouns become classes and fields, verbs become methods** — "a *student* *enrols* in a *course*" suggests `Student` and `Course` classes with an `enrol()` method. Terms that belong with this: **instantiation** is creating the object; `new` allocates it on the **heap** and returns a **reference**; the **constructor** initialises it; **`this`** refers to the current object; and an object has **state** (its field values), **behaviour** (its methods) and **identity** (it is distinct from every other object even if its values are identical — which is exactly why **`==` compares references while `equals()` compares content**). (Diagram: GeeksforGeeks, "OOPs Concepts in Java".)*
 The same class blueprint produces many independent objects, each with its own copy of the instance data but sharing the same method definitions.
 
 ### Common exam traps & quick MCQ facts
@@ -2248,12 +2264,9 @@ public:
 | Not inherited | Inherited |
 | Compiler supplies a default | No default supplied |
 
-```mermaid
-flowchart LR
-    N["new Student()"] --> C["Constructor runs - initialise fields"]
-    C --> U["Object used"]
-    U --> D["Destructor runs - release resources"]
-```
+![Constructors in Java divided into default constructor, parameterized constructor, private constructor and copy constructor](images/constructor-gfg.webp)
+
+*A **constructor** is the method that runs **automatically when an object is created**, to put it into a valid initial state. Its rules are rigid and heavily examined: it has **the same name as the class**, it has **no return type at all — not even `void`** (write one and it silently becomes an ordinary method), it **cannot be `static`, `final` or `abstract`**, and it is **not inherited**. The four kinds shown: **default** — supplied by the compiler **only if you write no constructor at all**, and it zero-initialises every field; **parameterized** — takes arguments so each object starts with different values; **private** — blocks outside instantiation, which is how the **Singleton** pattern forces everyone through `getInstance()`; **copy** — builds a new object from an existing one (in Java usually written by hand, as C++ supplies one automatically). **Constructor overloading** is just method overloading applied here, and **`this()`** calls another constructor of the same class while **`super()`** calls the parent's — **either must be the first statement**, and if you write neither, the compiler inserts `super()` for you, so **the parent is always constructed before the child**. On the other end, **Java has no destructors**: the **garbage collector** reclaims unreachable objects automatically, `finalize()` is deprecated and unreliable, and resources should be released with **try-with-resources**. **C++ does have destructors** — `~ClassName()`, called automatically when the object goes out of scope, and essential there because memory is freed by hand. (Diagram: GeeksforGeeks, "Constructors in Java".)*
 The constructor is the object's "setup" step and the destructor is its "cleanup" step — C++ gives the programmer both; Java automates the cleanup half through garbage collection.
 
 ### Common exam traps & quick MCQ facts
@@ -2364,13 +2377,38 @@ finally   : ALWAYS executes, whether an exception occurred or not - used
 3. If a matching `catch` is found, control jumps there.
 4. If none is found, the **default handler** prints the stack trace and **terminates** the program.
 
-```mermaid
-flowchart LR
-    T["try block"] -->|"no problem"| OK["Continues normally"]
-    T -->|"exception thrown"| C["matching catch block runs"]
-    C --> F["finally block - always runs"]
-    OK --> F
+```java
+try {
+    // code that might fail
+} catch (ArithmeticException e) {     // most specific catch FIRST
+    // runs only if that exception was thrown
+} catch (Exception e) {               // general catch LAST
+} finally {
+    // ALWAYS runs - exception or not, even after a return
+}
 ```
+
+| Keyword | What it does |
+|---|---|
+| **`try`** | wraps the risky code |
+| **`catch`** | handles **one type** of exception; a block may have several, and the **most specific must come first** or the compiler rejects it as unreachable |
+| **`finally`** | **always executes** — used to release resources; it even runs after a `return` in the try |
+| **`throw`** | **raises** an exception explicitly: `throw new ...` — one object |
+| **`throws`** | **declares** in the method signature that it may raise one — passing the duty to the caller |
+
+**Checked vs unchecked is the heart of the topic.** **Checked** exceptions are checked **at
+compile time** and **must** be caught or declared with `throws` — `IOException`,
+`SQLException`, `ClassNotFoundException`; they represent conditions a correct program should
+anticipate. **Unchecked** exceptions extend **`RuntimeException`** and are **not** checked
+by the compiler — `NullPointerException`, `ArrayIndexOutOfBoundsException`,
+`ArithmeticException`, `NumberFormatException`; they usually indicate a **programming bug**.
+
+**The hierarchy:** `Throwable` splits into **`Exception`** (recoverable, catch it) and
+**`Error`** (**do not catch** — `OutOfMemoryError`, `StackOverflowError` mean the JVM itself
+is in trouble). Why handle exceptions at all: the program **continues in a controlled way
+instead of crashing**, and the error-handling code stays **separate from the normal logic**.
+Modern code prefers **try-with-resources**, which closes the resource automatically and
+removes most `finally` blocks.
 Whether or not something goes wrong inside `try`, the `finally` block is the one guaranteed to run — which is exactly why cleanup code belongs there.
 
 **Multiple catch example:**
@@ -2732,12 +2770,36 @@ Disadvantages : weakens encapsulation and data hiding if overused; creates
 | Flexible access without inheritance | Changing private members forces changes in friend code |
 | Can be declared anywhere in the class (public/private) | Not a member, so no `this`, cannot be virtual; must get object as argument |
 
-```mermaid
-flowchart LR
-    C["Class with private data"] -->|"declares as friend"| F["Friend function"]
-    F -->|"reads/writes private data"| C
-    O["Ordinary outside function"] -.->|"blocked"| C
+```cpp
+class Box {
+    int width;                               // private
+public:
+    friend void show(Box b);                 // GRANTED access by the class itself
+};
+
+void show(Box b) { cout << b.width; }        // legal - it is a friend
+void other(Box b) { cout << b.width; }       // ERROR - width is private
 ```
+
+| Point | Detail |
+|---|---|
+| What it is | a function that is **not a member** of the class but may access its **private and protected** members |
+| Who grants it | **the class itself**, with the `friend` keyword — access is **given, never taken** |
+| Is it a member? | **no** — it is not called with `obj.func()`, and it has **no `this` pointer** |
+| Inherited? | **no** |
+| Mutual? | **no** — friendship is **not symmetric and not transitive**: A's friend B does not make B's friend C a friend of A |
+| Also possible | a **friend class**, where every method of that class gets access |
+
+**Why it exists**, since it appears to break encapsulation: some operations are naturally
+**symmetric between two objects or two classes** and belong to neither. **Operator
+overloading** is the standard case — for `2 * myObject` the left operand is not an object,
+so a member function cannot work and a friend `operator*` is the only option. The same
+applies to `operator<<` for `cout`, whose left operand is an `ostream`.
+
+**The exam line:** friendship is a **deliberate, explicit exception** granted by the class
+itself, so it **bends encapsulation rather than breaking it** — nothing outside can seize
+access. Still, overusing `friend` increases coupling, so it should be rare. **Java has no
+`friend` keyword**; the nearest equivalent is **package-private** (default) access.
 Declaring a function a friend is an explicit, one-time exception the class grants — an ordinary outside function still cannot touch the private data at all.
 
 ### Common exam traps & quick MCQ facts
@@ -2910,12 +2972,20 @@ public:
 // Shape* p = new Square(4); cout << p->area();  -> 16
 ```
 
-```mermaid
-flowchart TD
-    I["Interface - pure behaviour contract"] --> C1["Class A implements it"]
-    I --> C2["Class B implements it"]
-    AB["Abstract class - partial implementation"] --> C3["Subclass fills in the rest"]
-```
+![Side by side: an abstract class Shape extended by Circle and Rectangle, and an interface Drawable implemented by Circle and Rectangle](images/abstract-class-gfg.webp)
+
+*Both let you program against a general type while the specifics vary — the difference is **`extends` versus `implements`**, and what each one is allowed to carry.
+
+| | **Abstract class** | **Interface** |
+|---|---|---|
+| Keyword | `extends` | `implements` |
+| How many per class | **only one** | **as many as you like** |
+| Can hold fields? | **yes**, any kind, including state | only **`public static final` constants** |
+| Method bodies | **yes** — abstract *and* concrete methods | abstract only (plus **`default` and `static`** since Java 8) |
+| Constructor | **yes** | **no** |
+| Access modifiers | any | members are implicitly **`public`** |
+
+**When to use which:** an **abstract class** is for classes that are genuinely **related and share code** — `Shape` can hold a `colour` field and a working `describe()` that every shape inherits. An **interface** is for a **capability that unrelated classes may have** — `Drawable`, `Comparable`, `Serializable`; a `Circle` and a `Button` share nothing but both can be drawn. The deciding rule is the "only one" row: since a class may implement **many** interfaces but extend **one** class, interfaces are how Java gets the benefit of multiple inheritance **without the diamond problem**. Note also that **neither can be instantiated** — `new Shape()` is a compile error — and a class that does not implement every abstract method **must itself be declared abstract**. (Diagram: GeeksforGeeks, "Difference between Abstract Class and Interface in Java".)*
 An interface promises *what* a class can do with no code of its own to share; an abstract class can promise the same thing while also sharing real, working code with its subclasses.
 
 ### Solved written question — abstract Player, Bowler, Batsman (Janata Bank)
@@ -3110,13 +3180,20 @@ class House {
 // new House().count()  -> Total Rooms: 4
 ```
 
-```mermaid
-flowchart LR
-    D["Dog"] -->|"is-a"| A["Animal"]
-    C["Car"] -->|"has-a (composition)"| E["Engine"]
-    L["Library"] -->|"has-a (aggregation)"| B["Book"]
-    T["Teacher"] -->|"uses-a (association)"| S["Student"]
-```
+![UML class diagram relationship arrows: composition drawn with a filled diamond, aggregation with a hollow diamond, directed association and association as plain arrows and lines, usage and dependency as dashed arrows, and generalization and realization as arrows with hollow triangle heads](images/uml-relationships-gfg.webp)
+
+*The arrowheads are the notation you are expected to read, and each one encodes a different strength of relationship.
+
+| Relationship | Arrow | Meaning | Example |
+|---|---|---|---|
+| **Generalization** (**is-a**) | hollow **triangle**, solid line | inheritance — `extends` | **Dog is-a Animal** |
+| **Realization** | hollow triangle, **dashed** line | `implements` an interface | `Circle` realizes `Drawable` |
+| **Composition** (**has-a**, strong) | **filled** diamond | the part **cannot exist without the whole** and dies with it | **Car has-a Engine**; House–Room |
+| **Aggregation** (**has-a**, weak) | **hollow** diamond | the part **can outlive the whole** | **Library has-a Book** — the books survive the library closing |
+| **Association** (**uses-a**) | plain line or arrow | the two simply interact | **Teacher–Student** |
+| **Dependency** | **dashed** arrow | one merely *uses* the other transiently, e.g. as a parameter | a class using a utility |
+
+**The design lesson is "favour composition over inheritance"**, and the reason is coupling. Inheritance is the **tightest** relationship: the subclass inherits everything, so a change in the parent can break children that never asked for it, and the binding is fixed at **compile time**. Composition holds another object as a **field**, so only the methods you deliberately expose are affected, and the component can be **swapped at run time**. The honest test is the sentence itself: use inheritance only when **"a B genuinely is an A"**; if you are tempted to inherit merely to reuse some code, that is a **has-a**, and the field is the right answer. (Diagram: GeeksforGeeks, "UML Class Diagrams".)*
 "Is-a" is a hierarchy relationship built with `extends`; "has-a" is a containment relationship built by simply storing one object inside another.
 
 ### Why composition is often preferred
@@ -3379,12 +3456,9 @@ class TVDisplay    implements Observer { public void update(String w) { System.o
 - **Advantages:** loose coupling, observers can be added/removed at run time, automatic consistent updates.
 - **Disadvantages:** slow with very many observers, harder to debug (indirect calls), unexpected/unnecessary updates.
 
-```mermaid
-flowchart LR
-    S["Subject"] -->|"notifies"| O1["Observer 1"]
-    S -->|"notifies"| O2["Observer 2"]
-    S -->|"notifies"| O3["Observer 3"]
-```
+![Observer pattern: clients A, B and C send changes to a Subject inside an application, and when the subject changes it calls notify() on Observer 1, Observer 2 and Observer 3](images/observer-pattern-gfg.webp)
+
+*The **Observer** pattern: **one Subject, many Observers**. Observers **subscribe** to the subject; when the subject's state **changes**, it **notifies every subscriber automatically** — a **one-to-many dependency**. The point is the direction of knowledge: **the subject knows only that it holds a list of observers, not who they are or what they will do**, so observers can be added and removed at run time without touching the subject at all. That is **loose coupling**, and it is why the pattern is everywhere: GUI event listeners, the publish/subscribe model, notification systems, spreadsheet cells recalculating when a referenced cell changes, and `java.util.Observer` / `PropertyChangeListener` in the JDK. It is a **behavioural** pattern. The other two patterns in this section belong to different families. **Singleton** (creational) guarantees a class has **exactly one instance** with a global access point — done with a **private constructor**, a **private static instance** and a **public static `getInstance()`**; used for logging, configuration, connection pools and device drivers, and the usual exam follow-up is that it must be made **thread-safe** (double-checked locking with `volatile`, or an enum). **Factory** (creational) moves object creation behind a method, so the **caller asks for a type and receives an object without using `new` or knowing the concrete class** — which is what lets you add a new product class without editing client code. (Diagram: GeeksforGeeks, "Observer Design Pattern".)*
 The Observer pattern's whole point is that the subject knows nothing about what each observer actually does with the notification — it just broadcasts a change.
 
 ### Quick look at other frequently named patterns
@@ -3611,14 +3685,19 @@ Fewer bugs on change  : the open/closed principle means adding a feature
 - GfG overall benefits: **maintainability, scalability, flexibility**; also better **testability** and **readability**.
 - Downsides if over-applied: too many tiny classes/interfaces, extra indirection for simple programs.
 
-```mermaid
-flowchart TD
-    SO["SOLID"] --> S["Single Responsibility"]
-    SO --> O["Open/Closed"]
-    SO --> L["Liskov Substitution"]
-    SO --> I["Interface Segregation"]
-    SO --> D["Dependency Inversion"]
-```
+![The five SOLID principles listed: S single responsibility, O open-closed principle, L Liskov substitution principle, I interface segregation principle, D dependency inversion principle](images/solid-gfg.webp)
+
+*Five design principles for classes that stay changeable.
+
+| | Principle | What it demands | Violated when |
+|---|---|---|---|
+| **S** | **Single Responsibility** | a class should have **one reason to change** | one class validates input, saves to the database *and* prints a report |
+| **O** | **Open/Closed** | **open for extension, closed for modification** — add behaviour by adding code, not editing working code | every new shape forces another `if` branch in `area()`; fix by overriding instead |
+| **L** | **Liskov Substitution** | a **subclass must be usable anywhere its parent is**, without surprising the caller | `Square extends Rectangle` — setting width changes height, breaking code that assumed otherwise |
+| **I** | **Interface Segregation** | **many small focused interfaces** beat one fat one; no class should be forced to implement methods it does not need | a `Machine` interface with `print`, `scan`, `fax` forces a simple printer to stub two of them |
+| **D** | **Dependency Inversion** | **depend on abstractions, not concrete classes** — high-level modules should not depend on low-level ones | `OrderService` creates `new MySQLDatabase()` itself; inject a `Database` interface instead |
+
+**What they are collectively for:** code that can absorb new requirements **without the change rippling outward**. **S** limits how much one change can touch, **O** and **D** let new behaviour be added without editing proven code, **L** keeps inheritance honest, and **I** stops interfaces becoming dumping grounds. The principles were gathered by **Robert C. Martin ("Uncle Bob")**, and **D** is the idea that **dependency injection** frameworks exist to implement. (Diagram: GeeksforGeeks, "SOLID Principles in Programming".)*
 Each SOLID letter is really its own guideline for keeping a class design flexible and hard to accidentally break — together they describe what a well-designed OOP system looks like.
 
 ### Related design principles (often in the same question)
@@ -3784,11 +3863,36 @@ System.out.println(Test.count);   // 3
 | Code reuse | Separate classes per type | One class works for every type |
 | Mixed types in one list | Allowed (dangerous) | Rejected |
 
-```mermaid
-flowchart LR
-    B["Box of T"] -->|"T = Integer"| B1["Box of Integer"]
-    B -->|"T = String"| B2["Box of String"]
+```java
+class Box<T> {                    // T is a TYPE PARAMETER
+    private T item;
+    void set(T item) { this.item = item; }
+    T get()          { return item; }
+}
+
+Box<Integer> b1 = new Box<>();    // T becomes Integer
+Box<String>  b2 = new Box<>();    // T becomes String
+b1.set("hello");                  // COMPILE ERROR - caught before the program ever runs
 ```
+
+| | |
+|---|---|
+| **What generics give you** | **type safety at compile time**, and **no casting** when reading values back |
+| **Without them** | `Box` would store `Object`, so anything could go in and every `get()` would need a **cast** that might throw `ClassCastException` **at run time** |
+| **Naming convention** | **T** type, **E** element, **K** key, **V** value, **N** number |
+| **Bounded type** | `<T extends Number>` — restricts T to Number and its subclasses, so you may call `intValue()` on it |
+| **Wildcards** | `<?>` unknown · `<? extends T>` T or a subtype (read) · `<? super T>` T or a supertype (write) |
+
+**Type erasure is the detail that gets asked.** Generics are a **compile-time** feature: the
+compiler checks the types, then **erases them**, so the bytecode holds plain `Object` with
+casts inserted. Consequences to remember: **`Box<Integer>` and `Box<String>` are the same
+class at run time**, you **cannot create an array of a generic type** (`new T[10]`), you
+cannot use primitives as type arguments (`Box<int>` is illegal — use `Box<Integer>`), and
+**`instanceof Box<String>` will not compile**.
+
+**Why it matters:** the error above is caught **by the compiler rather than by a user**,
+which is the entire argument for generics — and it is why the whole **Collections
+Framework** was retrofitted with them in Java 5.
 One generic class definition produces a whole family of type-safe variants, without writing a separate `IntegerBox`, `StringBox` class for each.
 
 ### Common exam traps & quick MCQ facts
@@ -3863,17 +3967,42 @@ System.out.println(ages);           // {Rahim=30}
 
 ### Hierarchy
 
-```mermaid
-flowchart TD
-    I["Iterable"] --> Coll["Collection"]
-    Coll --> L["List"]
-    Coll --> S["Set"]
-    Coll --> Q["Queue"]
-    Q --> D["Deque"]
-    L --> AL["ArrayList, LinkedList, Vector"]
-    S --> HS["HashSet, LinkedHashSet, TreeSet"]
-    M["Map - separate hierarchy"] --> HM["HashMap, LinkedHashMap, TreeMap"]
 ```
+        Iterable
+            |
+       Collection                         Map   <-- SEPARATE hierarchy
+       /    |     \                        |         (not a Collection)
+    List   Set    Queue                    +-- HashMap
+     |      |       |                      +-- LinkedHashMap
+     |      |     Deque                    +-- TreeMap
+     |      |                              +-- Hashtable
+     |      +-- HashSet / LinkedHashSet / TreeSet
+     +-- ArrayList / LinkedList / Vector
+```
+
+| Interface | Allows duplicates? | Ordered? | Main implementations |
+|---|---|---|---|
+| **List** | **yes** | **yes, by index** | `ArrayList`, `LinkedList`, `Vector` |
+| **Set** | **no** | depends | `HashSet` (no order), `LinkedHashSet` (insertion order), `TreeSet` (**sorted**) |
+| **Queue / Deque** | yes | FIFO / both ends | `ArrayDeque`, `PriorityQueue`, `LinkedList` |
+| **Map** | keys **no**, values yes | depends | `HashMap`, `LinkedHashMap`, `TreeMap`, `Hashtable` |
+
+**Map is not a Collection** — that is the structural point of the diagram and a standard
+question. A `Collection` holds **single elements**; a `Map` holds **key–value pairs**, so it
+sits outside the hierarchy entirely (you reach its contents through `keySet()`, `values()`
+or `entrySet()`).
+
+**The comparisons that get asked:**
+
+- **ArrayList vs LinkedList** — ArrayList is a **growable array**: **O(1) random access**,
+  but inserting or deleting in the middle is **O(n)** because elements shift. LinkedList is
+  a **doubly linked list**: **O(1) insert/delete** once positioned, but **O(n)** to reach an
+  index. **Use ArrayList unless you are inserting and deleting constantly.**
+- **ArrayList vs Vector** — Vector is **synchronised (thread-safe) and therefore slower**,
+  and is **legacy**; ArrayList is not synchronised.
+- **HashMap vs Hashtable** — HashMap is **unsynchronised** and allows **one null key and
+  many null values**; Hashtable is **synchronised** and allows **no nulls at all**, and is
+  legacy. For thread-safe modern code use **`ConcurrentHashMap`**.
 `Map` deliberately sits outside the main `Collection` family tree, since it stores paired keys and values rather than a simple group of single elements.
 
 ### The Collections utility class
@@ -4004,17 +4133,9 @@ Calling `start()` twice on the same thread throws `IllegalThreadStateException` 
 | TIMED_WAITING | Waits for a time: `sleep(ms)`, `wait(timeout)`, `join(timeout)` |
 | TERMINATED | `run()` has finished |
 
-```mermaid
-flowchart LR
-    N["NEW"] -->|"start()"| R["RUNNABLE"]
-    R -->|"lock busy"| B["BLOCKED"]
-    R -->|"wait or join"| W["WAITING"]
-    R -->|"sleep(ms)"| T["TIMED_WAITING"]
-    B --> R
-    W --> R
-    T --> R
-    R -->|"run() ends"| E["TERMINATED"]
-```
+![Java thread lifecycle: New goes via start() into the active state containing Runnable and Running, which can move to Blocked when acquiring a lock, to Waiting when waiting for notification, or to Time Waiting when waiting for a timeout, each returning to the active state, and finally to Terminated when the run method ends](images/thread-lifecycle-gfg.png)
+
+*The five states a Java thread can be in, and what moves it between them. **NEW** — the `Thread` object exists but **`start()` has not been called**. **RUNNABLE** — eligible to run; note it covers both *ready* and *actually running*, because **which runnable thread occupies the CPU is the scheduler's business, not the program's**. **BLOCKED** — waiting to acquire a **monitor lock** held by another thread (trying to enter a `synchronized` block). **WAITING** — waiting indefinitely for another thread to act: `wait()`, `join()`. **TIMED_WAITING** — the same, but with a deadline: `sleep(ms)`, `wait(ms)`, `join(ms)`. **TERMINATED** — `run()` has returned. Points that get asked. **`start()` versus `run()`**: `start()` creates a **new thread** and the JVM calls `run()` on it; calling `run()` directly just executes it **on the current thread**, with no concurrency at all. **`start()` can only be called once** — a terminated thread cannot be restarted. **`sleep()` keeps any locks it holds; `wait()` releases the lock** — which is the single most common exam contrast. And `wait()`, `notify()` and `notifyAll()` may only be called **inside a `synchronized` block**. A thread is created either by **extending `Thread`** or, preferably, by **implementing `Runnable`** — preferably because a class can implement many interfaces but extend only one class. (Diagram: GeeksforGeeks, "Lifecycle and States of a Thread in Java".)*
 `getState()` returns the current state. WAITING has no timeout; TIMED_WAITING has one.
 
 ### Common Thread methods
@@ -4071,13 +4192,37 @@ Thread synchronization has two parts: **mutual exclusion** (locking) and **coope
 
 `volatile` makes all threads see the latest value of a variable but does **not** make `count++` atomic.
 
-```mermaid
-flowchart LR
-    M["Main thread"] --> T1["Thread 1 runs concurrently"]
-    M --> T2["Thread 2 runs concurrently"]
-    T1 --> J["join - main waits here"]
-    T2 --> J
+```java
+Thread t1 = new Thread(task1);
+Thread t2 = new Thread(task2);
+t1.start();  t2.start();      // both now run CONCURRENTLY with main
+t1.join();   t2.join();       // main BLOCKS here until both have finished
+System.out.println("done");   // guaranteed to print last
 ```
+
+| Call | Effect |
+|---|---|
+| **`start()`** | creates a **new thread** and the JVM calls `run()` on it — the caller carries on immediately |
+| **`run()`** directly | just an ordinary method call **on the current thread** — **no concurrency at all** |
+| **`join()`** | the **calling** thread waits until that thread finishes |
+| **`sleep(ms)`** | pauses the current thread, **keeping any locks it holds** |
+| **`wait()`** | pauses **and releases the lock**; must be inside `synchronized`, and is woken by `notify()` / `notifyAll()` |
+
+**Why `join()` is needed:** without it, `main` would race ahead and print "done" **before
+the workers finished**, since the three threads are independent. `join()` is how results are
+collected safely.
+
+**The problem all of this exists to manage is the race condition:** two threads reading and
+writing **shared mutable data** at once, so the final value depends on timing — `count++`
+is not atomic, it is read, add, write. The fixes: **`synchronized`** methods or blocks (only
+one thread holds the monitor lock at a time), **`volatile`** (guarantees visibility of a
+variable across threads, but **not** atomicity), the **atomic classes**
+(`AtomicInteger`), and the **`java.util.concurrent`** locks and executors.
+
+**Deadlock** is the opposite failure — two threads each holding a lock the other wants, so
+both block forever; the standard prevention is to **acquire locks in a consistent global
+order**. And keep the terms apart: **concurrency** is tasks making progress by interleaving,
+**parallelism** is them literally running at the same instant on different cores.
 `join()` is how a main thread can wait for worker threads to finish before continuing.
 
 ### Advantages
@@ -4214,11 +4359,38 @@ Older interfaces that are also functional: `Runnable` (`void run()`), `Callable<
 | Write a whole anonymous inner class just to pass one method | One short line: `() -> ...` |
 | Verbose boilerplate | Cleaner, shorter code |
 
-```mermaid
-flowchart LR
-    I["Functional interface - 1 abstract method"] --> L["Lambda: (args) -> body"]
-    L --> C["Compiler generates the implementation"]
+```java
+// Before Java 8 - an anonymous inner class, 5 lines of ceremony
+Runnable r = new Runnable() {
+    public void run() { System.out.println("hi"); }
+};
+
+// With a lambda - the same thing
+Runnable r = () -> System.out.println("hi");
+
+list.forEach(s -> System.out.println(s));          // one parameter
+list.sort((a, b) -> a.compareTo(b));               // two parameters
+list.stream().filter(n -> n > 10).forEach(...);    // with streams
 ```
+
+| Term | Meaning |
+|---|---|
+| **Functional interface** | an interface with **exactly one abstract method** — marked `@FunctionalInterface`; it may still have `default` and `static` methods |
+| **Lambda expression** | **`(parameters) -> body`** — an anonymous implementation of that single method |
+| **Built-in examples** | `Runnable` (`run`), `Comparator` (`compare`), `Predicate` (`test`), `Function` (`apply`), `Consumer` (`accept`), `Supplier` (`get`) |
+| **Method reference** | shorter still: **`System.out::println`** instead of `s -> System.out.println(s)` |
+
+**Why the "exactly one abstract method" rule exists:** the lambda body has to implement
+**some** method, and with only one candidate the compiler knows which — no name is needed.
+Two abstract methods would make it ambiguous, which is why `@FunctionalInterface` makes the
+compiler enforce the count.
+
+**What it buys:** far less boilerplate, and code that can be **passed around as data** —
+which is what makes the **Streams API** possible (`filter`, `map`, `reduce`, `collect`).
+Lambdas arrived in **Java 8** and are the language's main step towards **functional
+programming**. Two restrictions worth knowing: a lambda may only use local variables that
+are **final or effectively final**, and **`this` inside a lambda refers to the enclosing
+object**, not to the lambda — unlike in an anonymous inner class.
 A lambda expression is really just a compact, inline way of implementing a functional interface's single method, without the ceremony of a separate named class.
 
 ### Advantages
@@ -4349,14 +4521,40 @@ System.out.println(a.s + " " + a.i);    // 2 1
 ```
 `s` is shared (incremented twice -> 2); each object's own `i` is 1.
 
-```mermaid
-flowchart TD
-    C["Class Counter"] -->|"shared"| S["static count = 3"]
-    O1["Object 1"] -->|"own copy"| I1["instance field"]
-    O2["Object 2"] -->|"own copy"| I2["instance field"]
-    O1 -.->|"reads and writes"| S
-    O2 -.->|"reads and writes"| S
+```java
+class Counter {
+    static int count = 0;      // ONE copy, shared by the whole class
+    int id;                    // every object gets its OWN copy
+
+    Counter() { count++; id = count; }
+}
+new Counter(); new Counter(); new Counter();
+// Counter.count == 3        <- one shared value, incremented three times
+// each object's id is 1, 2, 3  <- three independent values
 ```
+
+| | **static member** | **instance member** |
+|---|---|---|
+| How many copies | **one, per class** | **one per object** |
+| Created when | the **class is loaded** | the **object is created** |
+| Called as | **`ClassName.member`** | `object.member` |
+| Memory area | **Method Area** | **Heap**, inside the object |
+| Can it use `this`? | **no** — there is no object | yes |
+| Can a static method use instance fields directly? | **no** | a normal method can use both |
+
+**The rule that answers most questions: a static method cannot touch instance members
+directly, because it may run when no object exists at all.** That is also why `main` is
+`static` — the JVM must call it **before anything has been constructed**.
+
+**A counter is the classic use**, exactly as above: `count` must be shared to tally all
+objects, while `id` must be per-object. Other uses are **constants** (`static final`),
+**utility methods** (`Math.sqrt`) and the **Singleton** instance.
+
+Related items: a **static block** `static { ... }` runs **once, when the class is loaded**,
+before any constructor, and is used for one-time setup; **static methods cannot be
+overridden** (redefining one in a subclass **hides** it, and it resolves by **reference**
+type, not object type); and a **static nested class** can be instantiated without an
+instance of the outer class, unlike an inner class.
 Every object can see and change the one shared static value, while each object's instance fields remain completely separate from every other object's.
 
 ### Common exam traps & quick MCQ facts
@@ -4509,11 +4707,37 @@ These are tied closely to fundamental language operations and have fixed meaning
 | Stream I/O | `<<`, `>>` | Must be a friend or global function |
 | Increment/decrement | `++`, `--` | Member function, dummy `int` parameter for postfix |
 
-```mermaid
-flowchart LR
-    Op["a + b"] --> M["Member function: a.operator+(b)"]
-    Op --> F["Friend or global: operator+(a, b)"]
+```cpp
+class Complex {
+    int re, im;
+public:
+    // as a MEMBER: the left operand is the object itself
+    Complex operator+(const Complex& b) {
+        return Complex(re + b.re, im + b.im);     //  a + b  ->  a.operator+(b)
+    }
+    // as a FRIEND: both operands are parameters
+    friend Complex operator+(const Complex& a, const Complex& b);  // -> operator+(a, b)
+};
+Complex c = a + b;      // reads naturally instead of a.add(b)
 ```
+
+| | **Member function** | **Friend / global function** |
+|---|---|---|
+| Left operand | **must be an object of the class** (it becomes `this`) | may be **any type** |
+| Parameters | **one fewer** — the left operand is implicit | **both** operands are parameters |
+| Needed when | the left operand is always your class | the left operand is **not** your class — e.g. **`2 * obj`** or **`cout << obj`** |
+
+**That last row is the reason friend functions exist in this context.** `obj * 2` can be a
+member, because the left operand is the object — but **`2 * obj` cannot**, since you cannot
+add a member function to `int`. The same applies to `cout << obj`, whose left operand is an
+`ostream`. So those must be written as **global or friend** functions.
+
+**The rules that get asked:** operator overloading **gives a new meaning to an existing
+operator for user-defined types** — it is **compile-time polymorphism**. You **cannot invent
+new operators** (`**`), **cannot change precedence, associativity or arity**, and **cannot
+overload** `.` `.*` `::` `?:` or `sizeof`. The operators `=`, `()`, `[]` and `->` **must be
+member functions**. **Java does not support operator overloading at all** — the single
+exception being `+` for String concatenation, which is built into the language.
 Whichever form is used, the compiler translates `a + b` for a class type into a call to whatever `operator+` was defined for it — exactly as it already does for built-in types like `int`.
 
 ### Common exam traps & quick MCQ facts
@@ -4597,17 +4821,9 @@ Parameter direction can be shown as **in**, **out** or **inout**.
 
 ### Mermaid class diagram example
 
-```mermaid
-classDiagram
-    class Animal {
-      +String name
-      +eat()
-    }
-    class Dog {
-      +bark()
-    }
-    Dog --|> Animal
-```
+![A UML class diagram: a superclass Animal with attributes age Int and gender String and methods isMammal() and mate(), connected by a hollow triangle inheritance arrow to subclasses Duck, Fish and Zebra, each with their own attributes and methods](images/uml-class-animal-gfg.webp)
+
+*A **UML class diagram** and the notation it uses. Each class is a **three-compartment box: the class name, then its attributes, then its methods**. The symbol in front of each member is its **visibility — `+` public, `−` private, `#` protected, `~` package** — so `+age: Int` is a public attribute and `-Swim()` in `Fish` is a private method. Attributes are written **`name: type`** and methods **`name(parameters): returnType`**; *italics* mean **abstract**, and <u>underlined</u> members are **static**. The **hollow triangle pointing at `Animal`** is **generalization** — inheritance — so `Duck`, `Fish` and `Zebra` are subclasses, and notice `Duck` **overriding** the inherited `isMammal()` and `mate()`. A class diagram is a **structural** UML diagram: it shows what exists and how it is related, not what happens over time — the behavioural diagrams are **use case, sequence, activity and state**, of which the **sequence diagram** (objects on a timeline exchanging messages) is the one most often paired with this in exams. **Multiplicity** (`1`, `0..1`, `1..*`) is written at the ends of an association to say how many objects take part. The whole point of drawing one is to settle the design **before** writing code, which is what **OOAD** — object-oriented analysis and design — means. (Diagram: GeeksforGeeks, "UML Class Diagrams".)*
 The hollow-triangle arrow is UML's standard symbol for inheritance, pointing from the more specific subclass up to its more general superclass.
 
 ### Worked example — reading a diagram
@@ -4747,12 +4963,39 @@ print(P(3) == P(3))     # True
 ```
 "Dunder" = double underscore at both ends.
 
-```mermaid
-flowchart LR
-    D["class Student"] --> Init["__init__(self, ...)"]
-    Init --> Obj["Object created, self bound to it"]
-    Obj --> M["Other methods called as obj.method()"]
+```python
+class Student:
+    school = "BUET"                      # CLASS variable - shared by all students
+
+    def __init__(self, name, marks):     # the constructor
+        self.name  = name                # INSTANCE variables - one set per object
+        self.marks = marks
+
+    def show(self):                      # 'self' is EXPLICIT in every method
+        print(self.name, self.marks)
+
+s = Student("Rahim", 85)                 # __init__ runs automatically
+s.show()                                 # really Student.show(s)
 ```
+
+| Python | What it is | Java equivalent |
+|---|---|---|
+| **`__init__`** | the **constructor**, run automatically on creation | `ClassName()` constructor |
+| **`self`** | the current object — **written out explicitly as the first parameter of every method** | `this` (implicit) |
+| **`__str__`** | what `print(obj)` shows | `toString()` |
+| **`__del__`** | destructor, called when the object is garbage-collected | `finalize()` (deprecated) |
+| **`_name`** | convention meaning "internal, please don't touch" | `protected` |
+| **`__name`** | **name mangling** — becomes `_Class__name`, the nearest thing to private | `private` |
+
+**The differences from Java that get asked.** Python has **no `private` or `public`
+keywords** — access control is **by convention** (`_` and `__`), not enforced by the
+language. **`self` must be written explicitly** in every method definition, where Java's
+`this` is implicit. Python **does support multiple inheritance** (`class C(A, B):`),
+resolving the diamond problem with the **MRO — Method Resolution Order**, which Java avoids
+by forbidding it. And Python is **dynamically typed**, so there is **no method overloading**
+by signature — a second definition simply replaces the first; default arguments or
+`*args` are used instead. **Overriding works normally**, and `super().__init__()` calls the
+parent constructor.
 Every instance method in Python takes `self` as an explicit reminder of exactly which object's data the method is working on.
 
 ### Common exam traps & quick MCQ facts
