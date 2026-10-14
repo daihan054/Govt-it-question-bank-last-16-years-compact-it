@@ -1402,13 +1402,9 @@ A design tool showing a program broken down into a **hierarchy** of modules — 
         +--------+ +---------+    +----------+ +---------+
 ```
 
-```mermaid
-flowchart TD
-    U["User"] --> C["Controller"]
-    C --> M["Model - data & logic"]
-    M --> C
-    C --> V["View - UI"]
-```
+![MVC architecture diagram: the End User sends a Request to the Controller and gets a Response back; the Controller fetches data from the Model and fetches presentation from the View; the Model handles data logic and interacts with the Database, the View handles data presentation and is dynamically rendered, and the Controller handles request flow but never handles data logic](images/mvc-architecture.webp)
+
+*Read the labels inside each box — they are the exam answer. **Model: handles the data logic and talks to the database.** **View: handles presentation only, and is rendered dynamically.** **Controller: handles the request flow and never handles data logic.** Follow one request: the user hits the **Controller**, which asks the **Model** for data and the **View** for presentation, then returns the response. The payoff is **separation of concerns** — you can redesign the whole user interface without touching the business logic, and swap the database without touching the screens. Note the user never reaches the Model directly; everything goes through the Controller. (Diagram: GeeksforGeeks, "MVC Architecture - System Design".)*
 The Controller is the only part that talks to both the Model and the View directly, keeping the data logic and the display logic from ever depending on each other.
 
 ### Related design principles (GfG "advanced" list)
@@ -4684,12 +4680,9 @@ Development Time = 6.06237 Months
 Average Staff Required = 2 Persons
 ```
 
-```mermaid
-flowchart LR
-    K["Estimated KLOC + project type"] --> F["Effort = a x KLOC^b (x EAF)"]
-    F --> T["Time = c x Effort^d"]
-    T --> S["Staff = Effort / Time"]
-```
+![Types of COCOMO model diagram showing the three project classes — Organic, Semi-Detached and Embedded — with their differing size, team experience and complexity characteristics](images/cocomo-types.webp)
+
+*COCOMO estimates effort from size, and the **first decision is which of these three classes the project falls into**, because that choice sets the constants. **Organic** — small team, familiar problem, relaxed requirements (effort = 2.4 x KLOC^1.05). **Semi-Detached** — medium size, mixed experience, a blend of rigid and flexible requirements (3.0 x KLOC^1.12). **Embedded** — large, complex, tight hardware and regulatory constraints (3.6 x KLOC^1.20). Notice the **exponent is greater than 1 in every case**: doubling the code size more than doubles the effort, which is the mathematical statement of why big projects go wrong. Development time follows as **Tdev = c x Effort^d**. The three flavours of the model are **Basic** (size only), **Intermediate** (adds 15 cost drivers) and **Detailed** (cost drivers applied phase by phase). (Diagram: GeeksforGeeks, "Software Engineering - COCOMO Model".)*
 Everything else in a COCOMO estimate flows from that one starting number — how big, in lines of code, the finished project is expected to be.
 
 ### COCOMO II
