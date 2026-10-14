@@ -4968,11 +4968,9 @@ flowchart LR
 - **Analogy:** two cars meet on a one-lane bridge from opposite sides. Neither can move forward, neither will reverse → both stuck forever.
 - GfG example: T1 locks the **Student** table and needs **Grade**; T2 locks **Grade** and needs **Student**. Both wait forever.
 
-```mermaid
-flowchart LR
-    T1["T1 holds Student, wants Grade"] -->|"waits for"| T2["T2 holds Grade, wants Student"]
-    T2 -->|"waits for"| T1
-```
+![Deadlock in DBMS: Transaction T1 holds the Student resource and requests Grade, while Transaction T2 holds Grade and requests Student, so the two hold and request arrows cross](images/deadlock-dbms.png)
+
+*The crossing arrows are the deadlock. **T1 holds Student and wants Grade; T2 holds Grade and wants Student** — neither will release what it has until it gets what it wants, so both wait forever. A deadlock needs **all four Coffman conditions at once**: **mutual exclusion**, **hold and wait**, **no preemption** and **circular wait**; break any one and deadlock becomes impossible. Databases handle it three ways: **prevention** (ordering resources, or timestamp schemes such as **wait-die** and **wound-wait**), **avoidance** (banker's algorithm), or — what real DBMSs actually do — **detection and recovery**: let it happen, find the cycle, then **abort one transaction as the victim** and roll it back. (Diagram: GeeksforGeeks, "Deadlock in DBMS".)*
 
 ### Four conditions needed for deadlock (all must hold together)
 1. **Mutual exclusion** — a resource can be held by only one transaction at a time.
@@ -5004,12 +5002,9 @@ flowchart LR
 - Edges: T1 → T2 (B held by T2), T2 → T3 (C held by T3). **No cycle** → no deadlock; T3 finishes, then T2, then T1.
 - Now suppose T3 also asks for **A** → new edge T3 → T1 → cycle T1 → T2 → T3 → T1 → **deadlock**.
 
-```mermaid
-flowchart LR
-    n1["T1"] --> n2["T2"]
-    n2 --> n3["T3"]
-    n3 -->|"new request for A"| n1
-```
+![Wait-for graph showing a deadlock situation: node T1 has an arrow to T2 labelled Wait for Lock (R1), and T2 has an arrow back to T1 labelled Wait for Lock (R2), forming a cycle](images/wait-for-graph.png)
+
+*This is the **wait-for graph**, the structure a DBMS actually uses to *detect* deadlock. It is a simplification of the resource picture: **each node is a transaction**, and an edge **T1 -> T2** simply means "T1 is waiting for a lock that T2 holds". The rule is then purely graph-theoretic — **a cycle in the wait-for graph means deadlock**, and no cycle means no deadlock. The DBMS runs a cycle-detection pass periodically; when it finds one it picks a **victim** (usually the transaction with the least work done or the fewest locks held), **rolls it back** to break the cycle, and lets the others continue. A longer cycle works the same way: **T1 -> T2 -> T3 -> T1** is just as deadlocked as a two-node loop. (Diagram: GeeksforGeeks, "Deadlock in DBMS".)*
 - **Victim selection** (not from GfG): abort the transaction that is cheapest to roll back — e.g. the youngest, the one with fewest locks or least work done. Avoid always picking the same one (starvation).
 
 ### Timestamps — the base of prevention schemes
