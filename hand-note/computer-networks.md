@@ -11015,19 +11015,9 @@ This is the classic written question, and GfG's mobile-terminated call article g
 5. That MSC **pages all its BSCs**, and each BSC pages its BTSs.
 6. A **radio channel is established**, the phone replies, and it **rings**.
 
-```mermaid
-flowchart LR
-  IN["Incoming call from PSTN"] --> G["GMSC"]
-  G -->|"where is this subscriber?"| H["HLR (permanent record)"]
-  H -->|"he is in MSC-2 area"| G
-  H -->|"give me a routing number"| V["VLR of MSC-2 (temporary copy)"]
-  V -->|"MSRN"| H
-  G -->|"route using MSRN"| M["MSC-2"]
-  M -->|"page"| B["BSC and BTS"]
-  B --> P["Phone rings"]
-  A["AuC (secret keys)"] -.->|"authentication vectors"| V
-  E["EIR (IMEI lists)"] -.->|"is the handset allowed?"| M
-```
+![Mobile Terminated Call flow in GSM, numbered 1 to 11: the PSTN sends the MSISDN to the GMSC, the GMSC queries the HLR, the HLR asks the VLR and receives the MSRN, the MSRN is returned to the GMSC which routes the call to the MSC, the MSC pages through the BSC and BTS in the BSS, and the call reaches the MS](images/gsm-mt-call-flow.png)
+
+*Follow the numbers and the role of each database becomes obvious. The call arrives from the **PSTN carrying only the MSISDN** (the dialled number), which says nothing about where the subscriber physically is. The **GMSC** is the gateway that receives it and asks the **HLR**. The HLR knows only which **MSC/VLR area** the subscriber is in, so it asks that **VLR**, which issues a temporary **MSRN (Mobile Station Roaming Number)**. That MSRN is a routable number, so the GMSC can now forward the call to the correct **MSC**. The MSC then **pages** through the **BSC** and its **BTS** towers, the handset answers, a traffic channel is assigned and the phone rings. The two identifiers are the thing to remember: **MSISDN gets the call to the network, MSRN gets it to the right switch**. (Diagram: GeeksforGeeks, "How Incoming Calls to a Mobile Phone are Handled in GSM?".)*
 *No freely licensed diagram of this register interaction was available, so it is drawn here. The solid line is the call path; the dotted lines are the two checking registers.*
 
 ---
