@@ -474,12 +474,9 @@ Validation      : "Are we building the RIGHT product?" — checking the
 - **Formative evaluation (ফরম্যাটিভ মূল্যায়ন):** evaluation done **during** development (or during learning) to give feedback and improve the product while it is still being made — e.g. usability tests on prototypes (not from GfG).
 - **Summative evaluation:** done **at the end** to judge the final result — e.g. acceptance test, final exam.
 
-```mermaid
-flowchart LR
-    U[Unit Testing] --> I[Integration Testing]
-    I --> S[System Testing]
-    S --> A["Acceptance Testing (Alpha then Beta)"]
-```
+![The four levels of software testing stacked bottom to top with arrows pointing upward: Unit Testing at the bottom, then Integration Testing, then System Testing, then Acceptance Testing at the top](images/testing-levels.webp)
+
+*Read it bottom to top — that is the order in which testing actually happens, and each level tests something bigger than the one below. **Unit testing**: one function, method or class in isolation, normally written by the **developer**, often with stubs and drivers standing in for missing neighbours. **Integration testing**: whether modules talk to each other correctly (approaches: **big bang, top-down using stubs, bottom-up using drivers, sandwich**). **System testing**: the complete integrated product against the requirements, including non-functional checks like performance and security. **Acceptance testing**: the **customer or end user** confirms it meets the business need — this is where **alpha** (at the developer's site) and **beta** (at the user's site) testing sit. Do not confuse these **levels** (when you test) with testing **types** such as regression, smoke or security testing (what you test for). (Diagram: GeeksforGeeks, "Levels of Software Testing".)*
 Testing climbs a ladder from the smallest isolated piece up to the whole system being judged by real users — each level only makes sense once the level below it has already passed.
 
 ### Common exam traps & quick MCQ facts
@@ -3658,13 +3655,9 @@ These terms belong to **software maintenance**, close to refactoring.
 
 **Re-engineering (not from GfG):** reverse engineering + restructuring + forward engineering — understand an old system, then rebuild it in a better form.
 
-```mermaid
-flowchart LR
-    R1["Requirements"] -->|"forward engineering"| D1["Design"]
-    D1 -->|"forward engineering"| C1["Code / Product"]
-    C1 -->|"reverse engineering"| D2["Recovered design: UML, DFD"]
-    D2 -->|"reverse engineering"| R2["Recovered specification / SRS"]
-```
+![Reverse engineering process diagram: Raw Source Code flows down through Refine Code to Clear Source Code, then into Extraction which branches out to processing, Interface and Database, producing an Initial Specification which is then refined and simplified into a Final Specification](images/reverse-engineering.webp)
+
+*The two directions are opposites and the exam wants both. **Forward engineering** is the normal path — **requirements -> design -> code**, moving from abstract to concrete. **Reverse engineering**, drawn here, runs **upward**: start from existing **source code** and recover the design and specification that were never written down or have gone stale. Notice what the **Extraction** step pulls out: the **processing logic, the interface and the database structure** — the three views you need to understand a legacy system. The output is a specification, not a new program. When you then *use* that recovered design to rebuild the system in a better form, that is **re-engineering**, and improving the internal structure without changing behaviour is **refactoring**. (Diagram: GeeksforGeeks, "Software Engineering - Reverse Engineering".)*
 
 #### Objectives of reverse engineering (GfG)
 
