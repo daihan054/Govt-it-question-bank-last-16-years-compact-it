@@ -314,12 +314,9 @@ Shell   : the PROGRAM that reads what you type and asks the kernel to do it
 - The **shell is a user-facing interpreter on top of the kernel** — it is *not* the kernel itself, and a system can have several different shells (bash, zsh, sh) all talking to the same one kernel.
 - **bash** = **Bourne Again SHell**, the GNU replacement for the original Bourne shell (`sh`); default shell on most Linux distributions (not from GfG).
 
-```mermaid
-flowchart LR
-    U["User types a command"] --> S["Shell - e.g. bash"]
-    S -->|"system call"| K["Kernel"]
-    K --> H["Hardware"]
-```
+![Linux architecture drawn as concentric circles: Hardware at the centre, surrounded by the Kernel, then the Shell, then Applications on the outside, with Utilities around the whole](images/linux-architecture.webp)
+
+*The rings show **who may touch what**. **Hardware** is at the centre and only the **kernel** is allowed to reach it — the kernel manages processes, memory, devices and files, and runs in **kernel mode** with full privileges. The **shell** is the layer between you and the kernel: it reads your typed command, finds the program, and asks the kernel to run it through **system calls**. **Applications** sit outside that, in **user mode**, and can never touch hardware directly. So typing `ls` is really **shell -> system call -> kernel -> device driver -> disk**, and back out. Common shells to name: **bash** (the usual default), **sh**, **zsh**, **csh**, **ksh**. (Diagram: GeeksforGeeks, "Architecture of Linux Operating System".)*
 The shell is the middleman: it turns what you type into the low-level requests the kernel actually understands.
 
 ### Common exam traps & quick MCQ facts
@@ -2895,13 +2892,9 @@ Program 3 ┘
 | Efficiency | Less | More |
 | Example | Streaming video buffer, keyboard buffer | Print queue |
 
-```mermaid
-flowchart LR
-    P1["Print job 1"] --> Sp["Spool - disk queue"]
-    P2["Print job 2"] --> Sp
-    P3["Print job 3"] --> Sp
-    Sp -->|"one at a time"| Pr["Printer"]
-```
+![Spooling diagram: several processes send output to a spool area on disk, which holds the jobs in a queue, and a slow device such as a printer takes them from the queue one at a time](images/spooling.jpg)
+
+***SPOOL stands for Simultaneous Peripheral Operations On-Line.** The problem it solves: a printer is thousands of times slower than the CPU, so if a process waited for it the CPU would sit idle. Instead the output is written to a **spool area on disk** and the process carries on immediately; the printer then drains that queue at its own pace. This also lets **many processes share one device safely**, since each job is a separate file in the queue rather than interleaved characters. Compare with **buffering**, which is the usual exam pairing: **buffering overlaps I/O with computation for the *same* job and uses a small area of main memory**, while **spooling overlaps the I/O of one job with the computation of *another* job and uses the disk**. (Diagram: GeeksforGeeks, "Spooling in Operating System".)*
 Each program finishes "printing" instantly; the slow work happens later in the background.
 
 ### Device drivers and the layered I/O software
@@ -3345,13 +3338,9 @@ More hardware categories: **maskable** (can be disabled with the interrupt mask;
 7. CPU returns to the interrupted program (return from interrupt)
 ```
 
-```mermaid
-flowchart LR
-    D["Device raises IRQ"] --> S["CPU saves state"]
-    S --> V["Look up vector table"]
-    V --> I["Run ISR"]
-    I --> R["Restore state and resume"]
-```
+![System call diagram showing a user program in user mode making a request that traps into kernel mode, where the operating system executes the service and then returns the result to the user program](images/system-call.webp)
+
+*The key event here is the **mode switch**. A user program runs in **user mode** and cannot touch hardware; when it needs a service it issues a **system call**, which causes a **trap** — a software interrupt — and the CPU switches to **kernel mode** to run the handler. When the kernel finishes it switches back and returns the result. A **hardware interrupt (IRQ)** works the same way but is triggered **externally by a device** rather than by the program: the CPU **saves its state**, looks up the **interrupt vector table** to find the right **ISR (Interrupt Service Routine)**, runs it, then restores the state and resumes exactly where it left off. The three causes of a switch into the kernel are worth naming: **interrupt** (device), **trap/system call** (deliberate request) and **exception** (an error such as divide-by-zero). The main system-call categories are **process control, file management, device management, information maintenance and communication**. (Diagram: GeeksforGeeks, "Introduction of System Call".)*
 
 ### Handling many devices
 
