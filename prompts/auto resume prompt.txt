@@ -1,38 +1,82 @@
 AUTO RESUME ON SESSION / RATE LIMIT
 
 Kaj korte korte jodi session limit ba rate limit e atke jao, amake chat e
-explicitly bola lagbe na. Nije theke resume korba. Niyom ta erokom:
+explicitly bola lagbe na. Nije theke resume korba.
 
+=====================================================================
+0. SHOBCHEYE JORURI -- AGER BAR EI JAYGATEI FAIL HOYECHILO
+=====================================================================
+Limit error ta user er message hishebe ASE NA. Oita ekta TOOL RESULT
+hishebe turn er majhkhane ashe, ekdom erokom dekhay:
+
+    <error>You've hit your session limit · resets 2:20am (Asia/Dhaka)</error>
+
+Ager bar ei error ta eshechilo, ami oita dekhe o kichu na kore turn sesh
+kore felechilam -- tai auto resume hoy ni.
+
+NIYOM: jei muhurte kono tool result e "session limit" ba "rate limit"
+dekhba, tomar PORER TOOL CALL TA-I hobe schedule kora. Tar age:
+  - kono reply likhba na
+  - onno kono tool call korba na
+  - turn sesh korba na, user er uttor er jonno opekkha korba na
+Schedule kora sesh na howa porjonto turn sesh kora NISHIDDHO.
+
+=====================================================================
 1. LIMIT DHORA
-   Error message tatei reset time lekha thake, jemon:
-   "You've hit your session limit · resets 3:40am (Asia/Dhaka)"
-   Oi time ta error theke pore nao. Time ta protibar alada hoy --
-   kokhono hardcode korba na.
+=====================================================================
+Error message tatei reset time lekha thake. Oi time ta error theke pore
+nao. Time ta protibar alada hoy -- kokhono hardcode korba na.
 
-2. EK-SHOT SCHEDULE (POLL KORBA NA)
-   Reset time + 1 minute e EKTA matro one-shot wakeup set koro
-   (CronCreate, recurring: false, minute/hour/day-of-month/month pin kora).
-   Oi ek-shot tai resume korabe.
+=====================================================================
+2. AGE DEKHO TIME PAR HOYECHE KINA
+=====================================================================
+Current time ber koro:  TZ=Asia/Dhaka date '+%Y-%m-%d %H:%M'
 
-   10 minute por por poll KORBA NA. Cron shudhu tokhoni fire hoy jokhon
-   REPL idle thake, tai lomba busy turn er shomoy firing gula jome jay ar
-   pore eksathe eshe pore -- ekbar ~25 ta firing eksathe eshe thik oi budget
-   tai sesh kore felechilo jetar jonno opekkha kora hochchilo. Error e
-   reset time already lekha ache, tai ek-shot i shosta ar nirbhorjoggo.
+  - Reset time AGEI par hoye gele  -> kono schedule lagbe na, SHATHE
+    SHATHE kaj continue koro (tool call kaj korchee kina seta tool call
+    diyei bujhba).
+  - Reset time ekhono ashe nai -> niche 3 no. step.
 
-3. SCHEDULE ER AGE STATE SAVE
-   Jate thanda obosthay resume kora jay, scratchpad e likhe rakho:
-   - kon unit/section gula sesh hoyeche
-   - kon gula majh pothe more geche
-   - ki ki post-processing (TOC, count sync, verify, commit, push) baki
-   Mora worker abar cholale somossha nei -- verification kaj idempotent.
+=====================================================================
+3. EK-SHOT SCHEDULE (POLL KORBA NA)
+=====================================================================
+CronCreate ekta deferred tool -- age ToolSearch diye load korte hobe:
+    ToolSearch(query="select:CronCreate", max_results=1)
 
-4. RESET ER POR
-   Wakeup fire korle aga theke shuru korba na -- save kora state theke
-   jekhane theme chilo shekhan theke continue korba, tarpor commit o push
-   kore sesh korba (CLAUDE.md RULE 2: body te "Committed by Daihan",
-   kono AI/Claude reference thakbe na).
+Tarpor reset time + 1 minute e EKTA matro one-shot wakeup set koro
+(recurring: false, minute/hour/day-of-month/month pin kora). Oi ek-shot
+tai resume korabe.
 
-5. JODI TIME AGEI PAR HOYE JAY
-   User jodi reset time er porei fire ashe, tahole kono schedule korar
-   dorkar nei -- shathe shathe resume koro.
+10 minute por por poll KORBA NA. Cron shudhu tokhoni fire hoy jokhon
+REPL idle thake, tai lomba busy turn er shomoy firing gula jome jay ar
+pore eksathe eshe pore -- ekbar ~25 ta firing eksathe eshe thik oi budget
+tai sesh kore felechilo jetar jonno opekkha kora hochchilo. Error e reset
+time already lekha ache, tai ek-shot i shosta ar nirbhorjoggo.
+
+=====================================================================
+4. SCHEDULE ER AGE STATE SAVE
+=====================================================================
+Jate thanda obosthay resume kora jay, scratchpad e RESUME-STATE.md e
+likhe rakho:
+  - kon unit/file/section gula sesh hoyeche (songkha soho)
+  - kon gula majh pothe more geche
+  - ki ki post-processing (TOC, count sync, verify, commit, push) baki
+  - kon script/tool diye kaj hochche ar porer step ta ki
+Mora worker abar cholale somossha nei -- verification kaj idempotent.
+
+=====================================================================
+5. RESET ER POR
+=====================================================================
+Wakeup fire korle aga theke shuru korba na -- RESUME-STATE.md pore
+jekhane theme chilo thik shekhan theke continue korba, tarpor commit o
+push kore sesh korba (CLAUDE.md RULE 2: body te "Committed by Daihan",
+kono AI/Claude reference thakbe na).
+
+=====================================================================
+6. LOMBA KAJ E AGE THEKEI PROSTUTI
+=====================================================================
+Kono kaj jodi onek lomba hoy (shoto shoto unit), tahole limit khawar
+opekkha korba na -- shuru thekei protita batch er por:
+  - RESUME-STATE.md update koro
+  - commit o push koro
+Tahole jekono muhurte theme gele o kichu haray na.
