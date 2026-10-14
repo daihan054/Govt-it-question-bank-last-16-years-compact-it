@@ -3637,13 +3637,9 @@ Regular full + incremental/differential backups · transaction log backups · RA
 - **JDBC (Java Database Connectivity)** is a standard Java API that lets a Java program connect to, and run SQL against, a relational database (MySQL, Oracle, PostgreSQL, SQL Server...).
 - It lives in the `java.sql` package (plus `javax.sql`).
 
-```mermaid
-flowchart LR
-    A["Java Application"] --> B["JDBC API"]
-    B --> C["DriverManager"]
-    C --> D["JDBC Driver"]
-    D --> E[("Database")]
-```
+![JDBC architecture diagram: an Application such as a Java servlet or applet calls the JDBC API, which calls the JDBC Driver Manager, which in turn routes through JDBC Drivers to SQL Server, Oracle or another data source](images/jdbc-architecture.webp)
+
+*The point of this layering is **database independence**. The application only ever programs against the **JDBC API**; the **DriverManager** picks the right **driver** at runtime based on the connection URL, and the driver translates JDBC calls into whatever that particular database speaks. Swap Oracle for PostgreSQL and the application code does not change — only the driver and the URL do. The four driver types are examinable: **Type 1** JDBC-ODBC bridge (obsolete), **Type 2** native-API (needs native libraries on the client), **Type 3** network protocol (goes through a middleware server), **Type 4** **thin driver** — pure Java, talks the database's wire protocol directly, and is the one used in practice. The usual call sequence is **DriverManager.getConnection() -> createStatement() or prepareStatement() -> executeQuery() -> ResultSet -> close()**, and **PreparedStatement** is preferred because it is precompiled and prevents SQL injection. (Diagram: GeeksforGeeks, "JDBC Drivers".)*
 
 ### JDBC architecture
 | Part | Role |
@@ -3906,13 +3902,9 @@ try {
 - **DDBMS** = the software that manages the distributed database and hides the distribution from users.
 - **Analogy:** a bank keeps Dhaka customers' data in the Dhaka server and Chattogram customers' data in the Chattogram server, but a teller anywhere can query "all customers" as if it were one table.
 
-```mermaid
-flowchart TD
-    A["Site 1: Fragment A"] --- N["Network"]
-    B["Site 2: Fragment B"] --- N
-    C["Site 3: Fragment C"] --- N
-    N --> U["User sees ONE logical database"]
-```
+![Distributed database diagram showing clients connecting over a network to several database sites, each holding part of the overall data](images/distributed-db.webp)
+
+*A distributed database stores data across **several sites connected by a network**, yet presents itself to the user as **one logical database** — that illusion is called **transparency**, and it comes in three kinds: **location** (you need not know which site holds the data), **fragmentation** (you need not know it was split) and **replication** (you need not know how many copies exist). The two ways of splitting data are **fragmentation** — **horizontal** (rows split by some condition, for example by region) or **vertical** (columns split) — and **replication**, keeping copies at several sites for speed and fault tolerance, at the cost of keeping them consistent. Committing a transaction that touches several sites needs the **two-phase commit (2PC)** protocol: a coordinator first asks everyone to **prepare**, and only if all agree does it tell everyone to **commit**. (Diagram: GeeksforGeeks, "Distributed Database System".)*
 
 ### Centralized vs Distributed database
 | Aspect | Centralized | Distributed |
