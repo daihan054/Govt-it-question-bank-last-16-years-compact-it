@@ -41,15 +41,27 @@ Source: `all-previous-year-answer/written-answers/electrical-and-electronics.md`
 - **Active elements** (voltage source, current source) supply energy. **Passive elements** (resistor, inductor, capacitor) only consume or store it.
 - Real-life picture: a house is a network. The mains is the source, every lamp and fan is a branch, and each one needs the full mains voltage - so they are connected in **parallel**.
 
-```mermaid
-flowchart TD
-    A["Network Analysis"] --> B["Ohm's Law"]
-    A --> C["Kirchhoff's Laws KCL and KVL"]
-    A --> D["Superposition Theorem"]
-    A --> E["Thevenin's Theorem"]
-    A --> F["Norton's Theorem"]
-    A --> G["Maximum Power Transfer"]
-```
+| Law / theorem | Statement | Use it when |
+|---|---|---|
+| **Ohm's law** | **V = I × R** | one resistor, or an equivalent resistance |
+| **KCL** (current / junction) | the **sum of currents entering a node = sum leaving** — charge is conserved | solving by **node voltages** |
+| **KVL** (voltage / loop) | the **sum of EMFs and IR drops around any closed loop = 0** — energy is conserved | solving by **mesh currents** |
+| **Superposition** | with several sources, find the response to **one source at a time** (short other voltage sources, open other current sources) and **add** the results | **linear** circuits with multiple sources |
+| **Thevenin** | any linear network seen from two terminals = **one voltage source V_th in series with R_th** | you must re-analyse for **many different load values** |
+| **Norton** | the same network = **one current source I_N in parallel with R_N** | the dual of Thevenin; **R_N = R_th**, **I_N = V_th / R_th** |
+| **Maximum power transfer** | the load receives maximum power when **R_L = R_th** | matching a load to a source |
+
+**How to find the Thevenin equivalent** — the standard numerical:
+**V_th** = the **open-circuit voltage** across the two terminals with the load removed.
+**R_th** = the resistance looking back into those terminals with **every independent source
+deactivated** — **voltage sources replaced by a short, current sources by an open**.
+
+**The catch examiners test:** at maximum power transfer the **efficiency is only 50%**,
+because an equal amount is dissipated in R_th. That is acceptable in signal and
+communication circuits, where getting the *signal* across matters, but it is unacceptable in
+**power systems**, which are deliberately run with **R_L ≫ R_source** for high efficiency.
+Note also that **superposition applies only to linear circuits, and only to voltage and
+current — never to power**, since power depends on the square of the current.
 
 ### Basic quantities and formulas
 | Quantity | Symbol / Unit | Formula |
@@ -216,13 +228,13 @@ A DC supply gives 30 V at 400 mA and 28 V at 600 mA. The internal (Thevenin/Nort
 - It **transforms voltage and current** (not power, not frequency). It does **not work on DC** - a steady DC gives no changing flux, so no induced EMF. It also blocks DC and electrically isolates two circuits.
 - Real-life use: the phone charger and computer power supply (step-down + isolation), the pole-top transformer outside your house (11 kV → 400/230 V), the power-plant transformer (step-up for transmission).
 
-```mermaid
-flowchart LR
-    A["AC Primary Winding"] -->|"magnetic flux"| B["Iron Core"]
-    B --> C["Secondary Winding"]
-    C --> D["Step-up: Vs greater than Vp"]
-    C --> E["Step-down: Vs less than Vp"]
-```
+![A transformer: an AC supply Vp drives a current Ip through a primary coil of Np turns wound on a laminated iron core, the magnetic flux circulates round the core, and a secondary coil of Ns turns delivers Vs and Is to a lamp](images/transformer-working-gfg.jpg)
+
+*Follow the dashed arrows round the core — that circulating **magnetic flux** is the only connection between the two sides. The AC in the primary creates a **changing flux**, and by **Faraday's law of electromagnetic induction** a changing flux through the secondary induces a voltage there. Two consequences follow immediately. **A transformer works on AC only** — DC produces a steady flux, no change, no induced EMF — which is the single most asked fact about it. And **the two windings are electrically isolated**; power crosses as magnetism, not as current, which is why transformers also provide safety isolation. The governing relation is the **turns ratio**:
+
+> **Vs / Vp = Ns / Np = Ip / Is**
+
+So **more turns on the secondary steps the voltage up** and fewer steps it down — and because an ideal transformer conserves power (**Vp·Ip = Vs·Is**), **stepping voltage up steps current down** in the same proportion. A transformer changes voltage and current but **never the frequency, and never the power** (bar losses). The **core is laminated** to break up **eddy currents**, and the two loss mechanisms examined are **copper loss (I²R in the windings, varying with load)** and **iron loss (hysteresis + eddy currents, essentially constant)**. Efficiency is typically **95-99%**, the highest of any electrical machine, because there are **no moving parts**. (Diagram: GeeksforGeeks, "Transformer".)*
 
 ### How a transformer works (steps)
 1. AC voltage is applied to the **primary** winding.
@@ -402,13 +414,9 @@ flowchart LR
 - **Forward bias**: p-side to (+), n-side to (−). The barrier shrinks, the depletion region becomes thin; current flows easily once the barrier is overcome (~0.7 V silicon, ~0.3 V germanium).
 - **Reverse bias**: p-side to (−), n-side to (+). The barrier widens; almost no current flows (only a tiny leakage current of minority carriers) until **breakdown voltage**.
 
-```mermaid
-flowchart LR
-    A["PN Junction Diode"] --> B["Zero Bias: barrier blocks current"]
-    A --> C["Forward Bias: conducts"]
-    A --> D["Reverse Bias: blocks, tiny leakage"]
-    D --> E["Breakdown Voltage"]
-```
+![A full-wave bridge rectifier: an AC input feeds a bridge of four diodes A, B, C and D, whose output drives a smoothing capacitor in parallel with a load resistor RL](images/full-wave-rectifier-gfg.png)
+
+*A diode is a **one-way valve for current**, and this is what that property is used for. In **forward bias** (p-side positive) the barrier shrinks and the diode **conducts** once past the knee voltage — **0.7 V for silicon, 0.3 V for germanium**. In **reverse bias** it **blocks**, passing only a tiny leakage current, until the **breakdown voltage**. In the **bridge rectifier** shown, the four diodes conduct in **diagonal pairs**: on one half-cycle A and C conduct, on the other B and D — so **both halves of the AC waveform are steered through the load in the same direction**, giving full-wave rectification **without a centre-tapped transformer**. The **capacitor across R_L is the filter**, charging at the peaks and discharging between them to smooth the pulsating DC and reduce the **ripple**. Numbers to remember: **half-wave** uses **1 diode**, has ripple factor **1.21** and efficiency **40.6%**, with output frequency = **f**; **full-wave/bridge** uses **2 or 4 diodes**, ripple factor **0.48**, efficiency **81.2%**, and output frequency **2f** — the doubled frequency being why it is so much easier to smooth. **PIV** for a bridge is **Vm**, against **2Vm** for the centre-tapped type. The special diodes: a **Zener** is **designed to operate in reverse breakdown** and so acts as a **voltage regulator**, and an **LED** emits light when forward biased. (Diagram: GeeksforGeeks, "Full Wave Rectifier".)*
 
 | Bias | Depletion width | Current | Capacitance type |
 |---|---|---|---|
@@ -551,12 +559,36 @@ Full-wave:  output /\/\/\/\   (both halves positive)
 - Core rule: **I_C = β × I_B** - a small base current controls a much larger collector current (current-controlled device). Also **I_E = I_B + I_C**.
 - **Current flow**: in an NPN transistor, electrons flow from the **emitter to the collector** (conventional current flows collector → emitter); in a PNP, holes flow from emitter to collector. Normal operation: **emitter-base junction forward biased, collector-base junction reverse biased**.
 
-```mermaid
-flowchart TD
-    A["BJT Regions"] --> B["Active: amplifier, BE forward and CB reverse"]
-    A --> C["Saturation: switch ON, both forward"]
-    A --> D["Cut-off: switch OFF, both reverse"]
-```
+| Region | Emitter-Base junction | Collector-Base junction | Behaves as |
+|---|---|---|---|
+| **Active** | **forward** biased | **reverse** biased | an **amplifier** — Ic = β × Ib |
+| **Saturation** | **forward** | **forward** | a **closed switch** (ON) |
+| **Cut-off** | **reverse** | **reverse** | an **open switch** (OFF) |
+| **Reverse-active** | reverse | forward | rarely used, poor gain |
+
+**So a transistor used as a switch is driven between saturation and cut-off, while a
+transistor used as an amplifier is biased in the active region** — that one line answers
+most BJT questions.
+
+**The current relations:** **Ie = Ib + Ic**, **β = Ic / Ib** (current gain, typically
+50-300), **α = Ic / Ie** (slightly less than 1), and the two are linked by
+**β = α / (1 − α)** and **α = β / (β + 1)**. The **base is made very thin and lightly
+doped** so that most carriers injected from the emitter sweep straight through to the
+collector rather than recombining — which is precisely why Ic is so much larger than Ib.
+
+| | **BJT** | **FET** |
+|---|---|---|
+| Controlled by | **current** (Ib) | **voltage** (Vgs) |
+| Carriers | **bipolar** — both electrons and holes | **unipolar** — one type only |
+| Input impedance | **low** | **very high** |
+| Terminals | Emitter, Base, Collector | Source, Gate, Drain |
+| Noise, power | noisier, higher power | quieter, lower power, **denser on a chip** |
+
+That last row is why **MOSFETs**, not BJTs, are what modern ICs are built from. The three
+BJT configurations are **common emitter** (high voltage *and* current gain, **output phase
+inverted** — the usual amplifier), **common base** (high voltage gain, current gain < 1) and
+**common collector / emitter follower** (voltage gain ≈ 1, used as a **buffer** for impedance
+matching).
 
 ### BJT operating regions
 | Region | Junction bias | Use |
@@ -702,15 +734,29 @@ flowchart TD
 - A **signal** is a physical quantity (like voltage or current) that **varies with time** and carries information. Example: your voice turns into a changing voltage inside a microphone.
 - Three main characteristics: **Amplitude** (maximum displacement from the axis, tells strength), **Frequency** (cycles per second, unit hertz), **Time period** (duration of one cycle).
 
-```mermaid
-flowchart TD
-    A["Signal"] --> B["Analog: continuous values"]
-    A --> C["Digital: only 2 values"]
-    A --> D["Periodic: repeats"]
-    A --> E["Aperiodic: does not repeat"]
-    A --> F["Deterministic: predictable"]
-    A --> G["Random: unpredictable"]
-```
+| Pair | | |
+|---|---|---|
+| **Analog vs Digital** | **analog** takes **infinitely many values** and varies continuously (a sine wave, a microphone output) | **digital** takes only **discrete values**, in electronics just **0 and 1** (a square wave) |
+| **Periodic vs Aperiodic** | **periodic** repeats the same pattern every **T** seconds, so **f = 1/T** | **aperiodic** never repeats — speech, a single pulse |
+| **Deterministic vs Random** | **deterministic** can be written as a formula and predicted exactly | **random (stochastic)** can only be described statistically — **noise** |
+| **Continuous-time vs Discrete-time** | defined at **every instant** | defined only at **sampled instants** |
+| **Even vs Odd** | x(−t) = x(t) — symmetric about the vertical axis (**cosine**) | x(−t) = −x(t) — symmetric about the origin (**sine**) |
+
+**The quantities that describe a periodic wave:** **amplitude** (peak height), **period T**
+(seconds for one cycle), **frequency f = 1/T** (hertz), **phase** (where in the cycle it
+starts), and **wavelength λ = v/f**.
+
+**For a sine wave** the standard relations are **RMS = Vm / √2 ≈ 0.707 Vm**,
+**average = 2Vm / π ≈ 0.637 Vm**, **form factor = RMS/average ≈ 1.11** and
+**peak factor = Vm/RMS ≈ 1.414**. RMS is the value that matters because it is the
+**equivalent DC value that would deliver the same heating power** — so "230 V mains" is an
+RMS figure, and its actual peak is about **325 V**.
+
+**Why digital is preferred in practice:** it is **far more immune to noise** (a threshold
+restores a degraded 1 or 0 exactly, whereas analog noise accumulates irreversibly), it can
+be **stored, copied and error-corrected without loss**, and it can be processed by ordinary
+computers. **Sampling** converts analog to digital, and by the **Nyquist theorem the sampling
+rate must be at least twice the highest frequency present**, or **aliasing** results.
 
 ### Basic wave formulas
 | Quantity | Formula |
@@ -848,12 +894,40 @@ flowchart TD
 - **Distribution**: step-down substations reduce voltage in stages until it reaches safe levels for consumers (400 V three-phase / 230 V single-phase typical).
 - Real-life picture: like a water system - big river (generation), big pipeline (transmission), small street pipes (distribution), taps in the house (consumers).
 
-```mermaid
-flowchart LR
-    A["Power Plant: Generation 11-35kV"] -->|"Step-Up Transformer"| B["Transmission Lines 230kV+"]
-    B -->|"Step-Down Transformer"| C["Substation"]
-    C -->|"Distribution Feeders"| D["Consumers 230/400V"]
 ```
+  POWER PLANT          STEP-UP            TRANSMISSION           STEP-DOWN         DISTRIBUTION
+  generation            x1000               long distance         substation          to homes
+
+   [ G ]  11-25 kV  -->  [ |[ ]| ]  -->  ===== 132/230/400 kV ===== --> [ |[ ]| ] --> 11 kV
+  generator              transformer        towers, low current        transformer      feeders
+                                                                                           |
+                                                                                           v
+                                                                                   [ |[ ]| ] pole
+                                                                                           |
+                                                                                   230 V single phase
+                                                                                   400 V three phase
+```
+
+| Stage | Typical voltage in Bangladesh |
+|---|---|
+| **Generation** | **11 kV** (up to ~25 kV) |
+| **Transmission** | **132 kV, 230 kV, 400 kV** |
+| **Primary distribution** | **33 kV, 11 kV** |
+| **Secondary distribution (consumer)** | **230 V single-phase, 400 V three-phase, 50 Hz** |
+
+**Why the voltage is stepped up for transmission — the central exam point.** Power is
+**P = VI**, so for a fixed power, **raising V lowers I in proportion**. Line loss is
+**P_loss = I²R**, which depends on the **square** of the current — so **cutting the current
+to a tenth cuts the loss to a hundredth**. Lower current also allows **thinner, cheaper
+conductors**. The voltage is then stepped back down near the consumer because high voltage
+is lethal and needs large clearances.
+
+**Why AC rather than DC for distribution:** AC voltage can be **changed efficiently by a
+transformer**, which is simply not possible for DC with comparable simplicity. (**HVDC** is
+used for very long links and undersea cables, where it avoids reactive losses.)
+
+The organisations to name for Bangladesh: **PGCB** owns transmission, **BPDB, DPDC, DESCO,
+REB/PBS** handle distribution, and the grid runs at **50 Hz**.
 
 ### Why high voltage for transmission?
 - Power P = V × I. For the same P, a higher V means a smaller I, and I²R loss shrinks fast since it depends on the **square** of current. This is the main reason transmission uses very high voltages.
@@ -966,13 +1040,33 @@ flowchart LR
 - **Active components** (transistors, diodes, ICs) need external power and can amplify/generate signals.
 - Real-life analogy: a resistor is a narrow pipe, a capacitor is a water tank (stores charge), an inductor is a heavy flywheel (resists change in current).
 
-```mermaid
-flowchart TD
-    A["Passive Components"] --> B["Resistor: limits current"]
-    A --> C["Capacitor: stores electric field energy"]
-    A --> D["Inductor: stores magnetic field energy"]
-    A --> E["Transformer: transfers power, changes voltage"]
-```
+| Component | Symbol / unit | Stores energy as | Opposition to AC | In DC steady state |
+|---|---|---|---|---|
+| **Resistor** | R, **ohm (Ω)** | **none** — it dissipates as heat | **R**, independent of frequency | behaves normally |
+| **Capacitor** | C, **farad (F)** | an **electric field** between plates | **Xc = 1/(2πfC)** — **falls** as f rises | acts as an **open circuit** (blocks DC) |
+| **Inductor** | L, **henry (H)** | a **magnetic field** in the coil | **Xl = 2πfL** — **rises** as f rises | acts as a **short circuit** |
+| **Transformer** | — | transfers via mutual flux | — | **does nothing** — needs changing flux |
+
+**"Passive" means the component cannot supply net energy or provide gain** — it only
+dissipates or stores it. **Active** components (diodes, transistors, ICs, op-amps) need a
+power supply and **can amplify**.
+
+**Energy stored:** capacitor **E = ½CV²**, inductor **E = ½LI²**.
+
+**The frequency behaviour in that table is what makes filters possible:** since Xc falls
+and Xl rises with frequency, a capacitor **passes high frequencies and blocks low ones**,
+while an inductor does the opposite — which is the whole basis of low-pass and high-pass
+design, and of using a capacitor to couple signal while blocking DC.
+
+**Combination rules**, which are opposite for C and R:
+**series R: R = R₁ + R₂**; **parallel R: 1/R = 1/R₁ + 1/R₂**.
+**Series C: 1/C = 1/C₁ + 1/C₂**; **parallel C: C = C₁ + C₂**.
+Inductors combine like resistors.
+
+Materials: **conductors** have many free electrons (copper, aluminium, silver — the best
+conductor); **insulators** have none free (rubber, glass, mica); **semiconductors** sit
+between (silicon, germanium) and, unusually, their **resistance falls as temperature rises**
+— a **negative temperature coefficient**, the opposite of a metal.
 
 ### The four core passive components
 | Component | Stores/does | Formula | Unit | Typical use |
@@ -1101,14 +1195,31 @@ flowchart TD
 | CMRR | infinite | very high (≈ 90 dB) |
 | Slew rate | infinite | limited (≈ 0.5 V/µs) |
 
-```mermaid
-flowchart TD
-    A["Op-Amp"] --> B["Open Loop: no feedback, huge gain"]
-    A --> C["Closed Loop: negative feedback"]
-    C --> D["Inverting Amplifier"]
-    C --> E["Non-Inverting Amplifier"]
-    C --> F["Voltage Follower or Buffer"]
-```
+| Configuration | Gain | Input signal goes to | Output phase |
+|---|---|---|---|
+| **Open loop** | **enormous (≈ 10⁵-10⁶)** — so the output **saturates** to one supply rail; used as a **comparator** | either input | — |
+| **Inverting** | **A = − Rf / Rin** | the **−** input | **inverted (180°)** |
+| **Non-inverting** | **A = 1 + Rf / Rin** | the **+** input | in phase |
+| **Voltage follower (buffer)** | **A = 1** | the **+** input, output tied to **−** | in phase |
+
+**The ideal op-amp assumptions**, which is what most numericals rest on: **infinite open-loop
+gain**, **infinite input impedance** (so **no current flows into either input**), **zero
+output impedance**, **infinite bandwidth** and **zero offset**.
+
+**The "virtual short" is the trick that solves inverting-amplifier problems.** With negative
+feedback and enormous gain, the op-amp drives its output until the **two inputs are at
+practically the same voltage**. So in the inverting configuration, where the + input is
+grounded, the − input sits at **0 V — a "virtual ground"** — even though it is not connected
+to ground. From there the gain formula falls straight out of Ohm's law.
+
+**Why a buffer with a gain of 1 is useful at all:** its **very high input impedance and very
+low output impedance** let a weak, high-impedance source drive a heavy load **without being
+loaded down** — it isolates one stage from the next.
+
+Other standard configurations worth naming: **summing amplifier** (adds several inputs),
+**difference amplifier**, **integrator** (capacitor in the feedback path) and
+**differentiator** (capacitor at the input). The classic part number is the **741**; real
+limitations are **finite slew rate** and the **gain-bandwidth product**.
 
 ### Open loop vs closed loop
 - **Open loop**: no feedback path; gain is theoretically infinite (practically very large), so even a tiny input difference saturates the output at +Vsat or −Vsat. Here the op-amp works only as a **comparator**.
@@ -1208,14 +1319,27 @@ flowchart TD
 - A **circuit breaker** is a switch that **automatically opens** on overcurrent/short-circuit (a trip coil/relay acts) and can be **reset/reclosed** manually or automatically without replacing any part.
 - It also acts as a manual on/off switch.
 
-```mermaid
-flowchart TD
-    A["Protection Devices"] --> B["Fuse: one-time, melts"]
-    A --> C["MCB: low voltage, resettable"]
-    A --> D["RCCB: detects earth leakage"]
-    A --> E["ACB, VCB, SF6 CB: medium-high voltage"]
-    A --> F["Relay: senses fault and trips breaker"]
-```
+| Device | Protects against | How it acts | Reusable? |
+|---|---|---|---|
+| **Fuse** | **overcurrent and short circuit** | a thin wire **melts** and breaks the circuit | **no** — must be replaced |
+| **MCB** (Miniature Circuit Breaker) | overload (thermal, bimetallic strip) **and** short circuit (magnetic, instant) | trips mechanically | **yes** — just switch it back on |
+| **MCCB** (Moulded Case CB) | the same, at **higher current ratings** | trips, with adjustable settings | yes |
+| **RCCB / ELCB / RCD** | **earth leakage — i.e. electric shock** | detects an **imbalance between live and neutral current** (typically **30 mA**) and trips | yes |
+| **RCBO** | **both** overcurrent and earth leakage | combined MCB + RCCB | yes |
+| **ACB / VCB / SF6 CB** | faults at **medium and high voltage** | arc quenched in **air / vacuum / SF6 gas** | yes |
+| **Relay** | **senses** a fault condition | does not break the current itself — it **signals the breaker to trip** | yes |
+| **Surge arrester / SPD** | **lightning and switching surges** | diverts the surge to earth | yes |
+
+**The distinction that matters most for safety: an MCB does not protect a person, and an
+RCCB does not protect the wiring.** An MCB trips on **current magnitude**, which is about
+protecting the **cable** from overheating; a person can be electrocuted by a current far too
+small to trip it. An RCCB instead compares **live current against neutral current** — if
+they differ, the missing current is leaking to earth, possibly **through a human body**, and
+it trips in milliseconds. That is why modern installations fit **both**, or an RCBO.
+
+**Fuse vs MCB** is the other standard comparison: a fuse is **cheaper and faster-acting** but
+**single-use** and can be replaced with the wrong rating; an MCB is **resettable, more
+accurate and safer to operate**, and also serves as an isolating switch.
 
 ### Circuit breaker types
 | Type | Voltage range | Arc-quenching medium | Key feature |
@@ -1311,12 +1435,24 @@ flowchart TD
 - Real-life picture: a phone microphone → ADC → bits stored/processed → DAC → loudspeaker.
 - ADC history use: made VoIP, digital PBX, digital audio/video and instrument readouts possible.
 
-```mermaid
-flowchart LR
-    A["Analog Signal"] -->|"ADC"| B["Digital Data"]
-    B -->|"Processing"| C["Digital System"]
-    C -->|"DAC"| D["Analog Signal Output"]
-```
+| | **ADC** (Analog → Digital) | **DAC** (Digital → Analog) |
+|---|---|---|
+| Converts | a continuous voltage into a **binary number** | a binary number back into a **voltage** |
+| Steps | **sampling → quantisation → encoding** | weighted summing and smoothing |
+| Real example | microphone → sound card; sensor → Arduino | music player → speaker; digital control → motor drive |
+| Types | **flash** (fastest, most comparators), **SAR** (the usual compromise), **dual-slope** (slow, very accurate, noise-rejecting), **sigma-delta** (high resolution, audio) | **weighted resistor**, **R-2R ladder** (the practical one) |
+
+**The numbers that get asked.** An **n-bit converter has 2ⁿ levels**, so an 8-bit ADC
+resolves **256** levels and a 12-bit one **4096**. **Resolution (step size) = V_ref / 2ⁿ** —
+with a 5 V reference, an 8-bit ADC resolves to **5/256 ≈ 19.5 mV**. **Quantisation error**
+is at most **½** of one step, and it is **unavoidable** — it is the price of representing a
+continuous value with a finite number of bits, and the only way to reduce it is **more bits**.
+
+**The sampling rule is the other certainty: by the Nyquist-Shannon theorem, the sampling
+frequency must be at least twice the highest frequency in the signal** (**f_s ≥ 2f_max**).
+Sample more slowly and high frequencies are misread as low ones — **aliasing** — which is
+why an **anti-aliasing low-pass filter** is placed before every ADC. Audio CDs sample at
+**44.1 kHz** precisely because human hearing stops around 20 kHz.
 
 ### Resolution
 - **Resolution** = number of discrete steps a converter can represent, set by the number of bits **n**: total levels = 2ⁿ.
@@ -1420,15 +1556,32 @@ flowchart LR
 - **RMS value** = Vm/√2 ≈ 0.707 Vm. It is the "effective" value: the DC value that gives the same heating in a resistor.
 - **Average value** of a full sine cycle = 0; of a half cycle = 0.637 Vm. **Form factor** = RMS/average = 1.11. **Peak factor** = Vm/RMS = 1.414.
 
-```mermaid
-flowchart TD
-    A["AC Circuit Elements"] --> B["Resistor R: no phase shift"]
-    A --> C["Inductor L: current lags voltage by 90 deg"]
-    A --> D["Capacitor C: current leads voltage by 90 deg"]
-    B --> E["RLC Circuit: combined phase angle phi"]
-    C --> E
-    D --> E
-```
+| Element | Phase of current vs voltage | Opposition | Power consumed |
+|---|---|---|---|
+| **Resistor** | **in phase**, φ = 0° | **R** | **real power** — it is dissipated as heat |
+| **Inductor** | current **lags** by **90°** | **X_L = 2πfL** | **none on average** — energy is stored and returned |
+| **Capacitor** | current **leads** by **90°** | **X_C = 1/(2πfC)** | **none on average** |
+
+**The mnemonic is ELI the ICE man:** in an inductor (**L**) **E** leads **I**; in a capacitor
+(**C**) **I** leads **E**.
+
+**The RLC relations:**
+- **Impedance Z = √(R² + (X_L − X_C)²)**, and **V = I × Z**
+- **Phase angle φ = tan⁻¹((X_L − X_C) / R)**
+- **Power factor = cos φ = R / Z**
+- **Resonance** occurs when **X_L = X_C**, at **fᵣ = 1 / (2π√(LC))**
+
+**At resonance** the two reactances cancel exactly, so **Z = R, its minimum**, the **current
+is maximum**, and the **power factor is 1** — the circuit looks purely resistive. That is the
+principle behind tuning a radio to one station.
+
+**The three powers**, which form the **power triangle**:
+**Real power P = VI cosφ (watt)** — the power that actually does work;
+**Reactive power Q = VI sinφ (VAR)** — shuttled back and forth, doing none;
+**Apparent power S = VI (VA)** — the vector sum, **S² = P² + Q²**, and what the supply and
+cables must actually be rated for. This is why **transformers and generators are rated in
+kVA, not kW** — their limit is set by current and voltage, regardless of the load's
+power factor.
 
 Memory trick: **ELI the ICE man** - in an Inductor (L) the voltage (E) comes before current (I): **E leads I**. In a Capacitor (C) the current (I) leads voltage (E).
 
@@ -1572,13 +1725,37 @@ Disadvantage: very high voltage across L and C at series resonance can overheat 
 - Real-life analogy: your eye is a light sensor, your skin a temperature/pressure sensor, and your brain the controller that decides what to do.
 - A **transducer** converts one form of energy into another; a sensor is a transducer whose output is an electrical signal. An **actuator** does the reverse job: it takes a signal and makes something happen (motor turns, lamp glows, relay clicks).
 
-```mermaid
-flowchart LR
-    A["Physical Change"] --> B["Sensor"]
-    B --> C["Electrical Signal"]
-    C --> D["Controller e.g. Arduino"]
-    D --> E["Actuator e.g. Relay, Motor, LED"]
 ```
+   PHYSICAL      SENSOR        SIGNAL         CONTROLLER        ACTUATOR      PHYSICAL
+   quantity    (transducer)  conditioning                                      action
+
+   heat,    -->  [ LDR  ]  --> [ amplify  ] --> [ Arduino ] --> [ relay  ] --> lamp on,
+   light,        [ LM35 ]      [ filter   ]     [ compare ]     [ motor  ]     motor turns,
+   motion,       [ PIR  ]      [ ADC      ]     [ decide  ]     [ LED    ]     alarm sounds
+   distance      [ HC-SR04 ]                          |
+                                                      |
+                      <---------- FEEDBACK -----------+   (closed loop only)
+```
+
+| Stage | What it does | Examples |
+|---|---|---|
+| **Sensor / transducer** | converts a **physical quantity into an electrical signal** | **LDR** light · **LM35** temperature · **PIR** motion · **HC-SR04** ultrasonic distance · **thermistor**, strain gauge |
+| **Signal conditioning** | amplify, filter, and **digitise with an ADC** | op-amp, filter |
+| **Controller** | **decides** — compares the reading with a set point | Arduino, PLC, microcontroller |
+| **Actuator** | converts the decision **back into physical action** | **relay**, motor, solenoid, LED, buzzer |
+
+**Open loop vs closed loop is the examined distinction.** An **open-loop** system acts and
+**never checks the result** — a washing machine running a fixed timer, regardless of how
+clean the clothes are: simple and cheap, but it cannot correct for disturbances. A
+**closed-loop (feedback)** system **measures the output and feeds it back** to correct the
+error — an air conditioner with a thermostat, or **cruise control**: accurate and
+self-correcting, but more complex and capable of becoming **unstable** if badly tuned. The
+standard industrial controller is the **PID**, combining **Proportional, Integral and
+Derivative** terms.
+
+**Why a relay sits between the controller and a mains load:** an Arduino pin supplies only
+**5 V at a few milliamps**, so it cannot drive a 220 V lamp. The relay is an **electrically
+isolated switch** — a small coil current closes contacts that carry the large load current.
 
 ### Key sensor terms
 | Term | Meaning |
@@ -1633,15 +1810,41 @@ Example: echo time 5.8 ms, speed 340 m/s → d = 340 × 0.0058 / 2 = **0.986 m (
 
 **Block diagram:**
 
-```mermaid
-flowchart LR
-    A["Sunlight / Darkness"] --> B["LDR + 10k divider"]
-    B --> C["Arduino analog pin A0"]
-    C --> D["Compare with threshold"]
-    D --> E["Relay driver transistor"]
-    E --> F["Relay"]
-    F --> G["Street lamp 220 V"]
 ```
+       +5V
+        |
+      [LDR]          <- resistance HIGH in dark, LOW in light
+        |
+        +-----------> A0  (Arduino analog input, reads 0-1023)
+        |
+      [10k]          <- fixed resistor completes the voltage divider
+        |
+       GND
+
+   A0 value --> compare with threshold --> digital pin --> [ transistor ] --> [ RELAY ]
+                                                              + flyback          |
+                                                                diode            v
+                                                                          220 V STREET LAMP
+```
+
+**How the divider works:** the LDR and the 10 k resistor split the 5 V between them, and
+**A0 reads the voltage at their junction**. In **darkness the LDR's resistance is high**, so
+it drops most of the 5 V and **A0 reads low**; in bright light its resistance falls and **A0
+reads high**. The Arduino's 10-bit ADC reports this as **0-1023**, and the sketch simply
+compares that number with a chosen threshold.
+
+| Part | Why it is there |
+|---|---|
+| **LDR** | the sensor — light-dependent resistor |
+| **10 k resistor** | forms the **voltage divider**; without it there is no varying voltage to read, only a floating pin |
+| **Threshold comparison** | turns a continuous reading into an on/off decision |
+| **Transistor** | the Arduino pin supplies only ~20 mA, far too little for a relay coil, so the transistor **amplifies the current** |
+| **Flyback diode** | across the coil — absorbs the **back-EMF spike** when the coil switches off, which would otherwise destroy the transistor |
+| **Relay** | **isolates** the 5 V logic from the **220 V** mains and switches the lamp |
+
+**One practical refinement worth mentioning:** add **hysteresis** (switch on below one
+threshold, off above a slightly higher one), or the lamp will **flicker on and off** at dusk
+as the reading hovers around a single threshold.
 
 **Steps:**
 1. Connect LDR between 5 V and A0; connect 10 kΩ from A0 to GND.
@@ -1730,14 +1933,33 @@ void loop() {
 3. The large current blows the **fuse / trips the MCB / RCD** within a short time.
 4. Meanwhile the casing stays at nearly **0 V**, so touching it is safe.
 
-```mermaid
-flowchart TD
-    A["Earthing"] --> B["System or Neutral Earthing"]
-    A --> C["Equipment Earthing"]
-    C --> D["Pipe Earthing"]
-    C --> E["Plate Earthing"]
-    C --> F["Strip Earthing"]
-```
+| Type | What is connected to earth | Purpose |
+|---|---|---|
+| **System (neutral) earthing** | the **neutral point** of the supply/transformer | stabilises the system voltage and lets protection operate on a fault |
+| **Equipment earthing** | the **metal body** of every appliance | if a live wire touches the casing, the fault current flows to earth and **trips the breaker instead of electrocuting the user** |
+
+| Method | Construction |
+|---|---|
+| **Pipe earthing** | a **GI pipe** (about 38 mm × 2 m) driven vertically, surrounded by alternating layers of **charcoal and salt** — the commonest and cheapest |
+| **Plate earthing** | a **copper or GI plate** (e.g. 60×60 cm) buried ≈3 m deep, also packed with charcoal and salt |
+| **Strip / rod earthing** | strips or rods buried in trenches — used in rocky soil |
+
+**Why charcoal and salt:** they **retain moisture and lower the soil resistivity**, which is
+what keeps the earth resistance low. The target is typically **below 1 Ω for a substation
+and below 5 Ω for a domestic installation** — a high-resistance earth cannot pass enough
+fault current to trip the breaker, which makes the whole arrangement useless.
+
+**Earthing vs grounding vs bonding** is the terminology question: *earthing* and *grounding*
+mean the same thing (British and American usage), while **bonding** means joining all metal
+parts together so they sit at the **same potential**, whether or not they are earthed.
+
+**Shock protection in order of effectiveness:** proper **earthing**, an **RCCB/ELCB** (trips
+on a **30 mA** imbalance, fast enough to prevent fibrillation), **double insulation**, and
+correct **fuse/MCB** ratings. The severity of a shock depends on the **current through the
+body, not the voltage** — roughly **1 mA** is perceptible, **10-16 mA** causes "let-go"
+failure where the victim cannot release the conductor, and **above ~50 mA** risks
+**ventricular fibrillation**. The standard wire colours are **green/yellow for earth**,
+**blue for neutral**, **brown or red for live**.
 
 ### Types of earthing
 **By what is earthed**
@@ -1833,14 +2055,32 @@ flowchart TD
 3. Ions move inside the electrolyte to complete the loop.
 4. Reactants slowly get used up, so voltage drops. A primary cell is then "dead"; a secondary cell can be **recharged** by forcing current backward, reversing the reaction.
 
-```mermaid
-flowchart LR
-    A["Battery"] --> B["Primary cell: non-rechargeable"]
-    A --> C["Secondary cell: rechargeable"]
-    C --> D["Lead-Acid"]
-    C --> E["Lithium-Ion"]
-    C --> F["Nickel-Cadmium"]
-```
+| | **Primary cell** | **Secondary cell** |
+|---|---|---|
+| Rechargeable | **no** — the chemical reaction is **irreversible** | **yes** — the reaction is **reversible** |
+| Examples | dry cell (Zn-C), **alkaline**, lithium coin cells | **lead-acid, Li-ion, NiCd, NiMH** |
+| Internal resistance | **high** | **low**, so it can deliver large currents |
+| Use | low-drain, occasional — remotes, clocks | phones, vehicles, **UPS and backup** |
+
+| Type | Cell voltage | Strengths | Weaknesses |
+|---|---|---|---|
+| **Lead-acid** | **2 V** per cell (so a car battery is **6 cells = 12 V**) | **cheap**, delivers very high surge current | **heavy**, low energy density, needs ventilation |
+| **Li-ion** | **3.6-3.7 V** | **highest energy density**, light, **no memory effect**, slow self-discharge | costly, degrades with age, **fire risk if damaged or overcharged** — needs a **BMS** |
+| **NiCd** | **1.2 V** | tough, works in cold, many cycles | **memory effect**, and **cadmium is toxic** |
+| **NiMH** | **1.2 V** | more capacity than NiCd, less toxic | higher self-discharge |
+
+**Terms that get asked.** **Capacity in Ah** — a 100 Ah battery can in principle supply 5 A
+for 20 hours. **C-rate** — charging at 0.5C means at half the capacity figure in amps.
+**Depth of discharge (DoD)** — how far it is drained; **lead-acid life shortens sharply
+beyond about 50% DoD**, while Li-ion tolerates much deeper cycling. **Memory effect** — the
+NiCd fault where repeated partial discharges make the cell "forget" its full capacity.
+
+**Charging stages for lead-acid** are **bulk (constant current) → absorption (constant
+voltage) → float (maintenance)**; Li-ion uses the same **CC-CV** idea. **Overcharging a
+lead-acid cell electrolyses the water and releases hydrogen**, which is why battery rooms
+must be ventilated; overcharging Li-ion risks **thermal runaway**, which is why its BMS is
+not optional. **VRLA/SMF** batteries are the sealed, maintenance-free lead-acid type used in
+UPS and telecom plants.
 
 ### Key battery terms
 | Term | Meaning |
@@ -1960,14 +2200,32 @@ flowchart LR
 | **Separately excited** | field from separate source | best speed control | Ward-Leonard systems |
 | **PMDC** | permanent magnet | simple, small, no field loss | toys, small appliances, wipers |
 
-```mermaid
-flowchart TD
-    A["DC Motors"] --> B["Series"]
-    A --> C["Shunt"]
-    A --> D["Compound"]
-    A --> E["Separately excited"]
-    A --> F["PMDC"]
-```
+| Type | Field winding | Starting torque | Speed behaviour | Used for |
+|---|---|---|---|---|
+| **Series** | **in series** with the armature | **very high** | **varies greatly** with load; **must never be started off-load — it will run away and destroy itself** | traction, cranes, hoists, starter motors |
+| **Shunt** | **in parallel** with the armature | moderate | **almost constant** | lathes, fans, pumps, conveyors |
+| **Compound** | **both** series and shunt | **high** | reasonably steady | presses, lifts, rolling mills |
+| **Separately excited** | from its **own supply** | controllable | **very precisely controllable** | industrial drives needing accurate speed |
+| **PMDC** | a **permanent magnet**, no field winding | moderate | linear | toys, car accessories, small robotics |
+
+**Why a series motor must never run unloaded** is the classic question: its **speed is
+inversely related to the flux, and its flux is produced by the load current itself**. Remove
+the load and the current collapses, the flux collapses, and the speed rises without limit
+until the armature flies apart. The same relationship is why it develops enormous torque at
+standstill — exactly what a train or a crane needs.
+
+**The governing relations:** back EMF **E_b = (ΦZNP)/(60A)**, terminal voltage
+**V = E_b + I_a R_a**, torque **T ∝ Φ × I_a**, and speed **N ∝ E_b / Φ**.
+
+**The three speed-control methods follow from N ∝ E_b/Φ:** **flux control** (weaken the
+field to go **above** rated speed), **armature/rheostatic control** (drop voltage across a
+series resistance to go **below** rated speed — simple but wasteful) and **voltage control**
+(vary the supply, as a **Ward-Leonard** set or a modern chopper does — efficient and smooth).
+
+**Why a starter is needed:** at standstill there is **no back EMF**, so by V = E_b + I_aR_a
+the starting current is limited only by the **very small armature resistance** and would be
+enormous. A **3-point or 4-point starter** inserts resistance at start and cuts it out as the
+motor speeds up and generates its own back EMF.
 
 ### Characteristic comparison
 | Quantity | Series | Shunt | Compound |
@@ -2064,13 +2322,35 @@ flowchart TD
 - Industrial heating furnaces (arc/induction), arc lamps and discharge lamps (tube lights without capacitors).
 - Variable loads causing magnetising-current changes.
 
-```mermaid
-flowchart TD
-    A["Low lagging power factor"] --> B["Connect capacitor in parallel with load"]
-    B --> C["Capacitor supplies leading reactive current"]
-    C --> D["Cancels lagging reactive current"]
-    D --> E["Power factor closer to 1"]
-```
+**Power factor = cos φ = Real power (kW) ÷ Apparent power (kVA)** — the fraction of the
+current drawn that is actually doing useful work.
+
+| | |
+|---|---|
+| **Why it is low** | **inductive loads** — induction motors, transformers, fluorescent chokes, welding sets — draw a **lagging** reactive current |
+| **Why it matters** | for the same real power, a low PF means **more current**, hence **higher I²R losses**, **larger cables and transformers**, **greater voltage drop**, and a **utility penalty** on the bill |
+| **The fix** | connect a **capacitor bank in parallel** with the load |
+| **Why that works** | a capacitor draws a **leading** reactive current, which **cancels the motor's lagging reactive current**, so the reactive power circulates locally between capacitor and motor **instead of being drawn from the supply** |
+
+**Note what correction does and does not change: the real power (kW) stays exactly the
+same** — what falls is the **reactive power (kVAR)** and therefore the **apparent power
+(kVA) and the line current**.
+
+**The calculation**, which is the standard numerical:
+
+> **kVAR required = P × (tan φ₁ − tan φ₂)**
+
+where φ₁ is the original angle and φ₂ the target. For example, 100 kW at **PF 0.7**
+(φ₁ ≈ 45.6°) corrected to **PF 0.95** (φ₂ ≈ 18.2°) needs
+**100 × (1.02 − 0.33) ≈ 69 kVAR**.
+
+**Methods:** **static capacitor banks** (commonest, cheap, maintenance-free, switched in
+steps by an **APFC** relay as the load varies), **synchronous condensers** (an over-excited
+synchronous motor running on no load — used at large substations, giving smooth control) and
+**phase advancers** for induction motors.
+
+**Do not over-correct.** Pushing past unity makes the system **leading**, which causes
+**over-voltage** and can be as costly as a lagging PF; **0.95 lagging** is the usual target.
 
 ### How improvement works
 - The inductive load needs lagging reactive power Q. A **capacitor** (leading current, 90° ahead of voltage) supplies Q **locally**, so the supply does not have to carry it. **Real power P stays the same; only Q and S fall.**
@@ -2133,13 +2413,34 @@ flowchart TD
 - It uses the fact that **XL = 2πfL rises** with frequency and **XC = 1/(2πfC) falls** with frequency, so L and C treat low and high frequencies differently.
 - Why needed: remove **noise**, smooth **power-supply ripple**, shape audio (bass/treble), select a radio station, stop **aliasing** before an ADC.
 
-```mermaid
-flowchart LR
-    A["Filter Circuit"] --> B["Low-Pass: passes low f, blocks high f"]
-    A --> C["High-Pass: passes high f, blocks low f"]
-    A --> D["Band-Pass: passes a range"]
-    A --> E["Band-Stop or Notch: blocks a range"]
-```
+| Filter | Passes | Blocks | Simplest RC form | Typical use |
+|---|---|---|---|---|
+| **Low-pass (LPF)** | **below** f_c | above f_c | output taken **across C** | smoothing a rectifier, anti-aliasing before an ADC, bass |
+| **High-pass (HPF)** | **above** f_c | below f_c | output taken **across R** | blocking DC, coupling between amplifier stages, treble |
+| **Band-pass (BPF)** | a **range** between f₁ and f₂ | everything outside | LPF **+** HPF in series, or an RLC tuned circuit | radio tuning, selecting one channel |
+| **Band-stop / notch** | everything outside | a **narrow range** | LPF **+** HPF in parallel | removing **50 Hz mains hum** |
+
+**Cut-off frequency for a simple RC filter: f_c = 1 / (2πRC)** — the point where the output
+has fallen to **70.7% of the input (−3 dB)**, i.e. where **half the power** is left. For an
+RL filter, **f_c = R / (2πL)**.
+
+**Why the component choice gives the behaviour** is the understanding question, and it comes
+straight from reactance. **X_C = 1/(2πfC) falls as frequency rises**, so a capacitor across
+the output **shorts high frequencies to ground** — a low-pass. Put the capacitor in series
+instead and it **blocks the low frequencies** from getting through — a high-pass. Inductors
+behave the opposite way, since **X_L rises with frequency**.
+
+| | **Passive filter** | **Active filter** |
+|---|---|---|
+| Built from | **R, L, C only** | R, C **plus an op-amp** |
+| Power supply | **not needed** | **required** |
+| Gain | **≤ 1** — it always attenuates | **can amplify** |
+| Inductors | often needed — bulky and lossy at low frequency | **avoided entirely** |
+| Best at | **high frequencies**, high power | **low frequencies**, signal processing |
+
+A filter's sharpness is its **order** — a first-order filter rolls off at **20 dB/decade**, a
+second-order at 40, and so on; the named response shapes are **Butterworth** (flattest
+passband), **Chebyshev** (sharper, with ripple) and **Bessel** (best phase behaviour).
 
 ### Four basic filter types
 | Filter | Passes | Blocks | Key parameters |
@@ -2232,13 +2533,38 @@ flowchart LR
 - **Feedback** means sending part of the output back to the input. With amplifier gain A and feedback fraction β: the gain with positive feedback is **A/(1 − Aβ)**.
 - How does it start with no input? Tiny **thermal noise** in the circuit contains all frequencies; the circuit picks the right one and amplifies it until it settles.
 
-```mermaid
-flowchart LR
-    A["DC Power"] --> B["Amplifier gain A"]
-    B --> C["Output Signal"]
-    C --> D["Feedback Network beta"]
-    D --> B
 ```
+        DC power in
+             |
+             v
+   +--> [ AMPLIFIER  A ] -----+----> AC output (no AC input is ever applied)
+   |                          |
+   |                          v
+   +---- [ FEEDBACK  beta ] <-+      POSITIVE feedback: the output feeds its own input
+```
+
+**An oscillator converts DC into a continuous AC waveform with no AC input at all** — it is
+an amplifier that supplies its own input through **positive feedback**. Oscillation starts
+from circuit noise and sustains itself when the **Barkhausen criteria** are met:
+
+> **1. Loop gain |Aβ| = 1**    **2. Total phase shift around the loop = 0° (or 360°)**
+
+If **|Aβ| > 1** the amplitude grows until the amplifier clips; if **< 1** the oscillation
+dies out. Practical designs start with a gain slightly above 1 and rely on saturation or an
+AGC element to settle at exactly 1.
+
+| Type | Frequency-setting network | Typical range | Note |
+|---|---|---|---|
+| **RC** — phase shift, **Wien bridge** | **R and C** | **audio, low frequency** | the phase-shift type uses **three RC sections of 60°** to make up 180° |
+| **LC** — **Hartley** (tapped inductor), **Colpitts** (tapped capacitor) | **L and C** | **radio frequency** | **f = 1/(2π√(LC))** |
+| **Crystal** | a **quartz crystal** | fixed, very precise | **by far the most stable** |
+
+**Why a crystal oscillator is used for clocks** — the usual exam question: quartz is
+**piezoelectric** and has an extremely high **Q factor**, so its resonant frequency barely
+shifts with temperature, supply voltage or ageing. That stability is why every computer,
+watch and microcontroller takes its timing from a crystal rather than from an RC or LC
+circuit. **Hartley = tapped inductor, Colpitts = tapped capacitor** is the pair most often
+confused.
 
 ### Barkhausen criterion (the rule every oscillator must satisfy)
 1. **Phase:** total phase shift around the loop = **0° or 360°** (feedback is positive).
@@ -2330,13 +2656,32 @@ flowchart LR
 - Analogy: three people pushing a merry-go-round one after another - it never stops being pushed.
 - **Balanced load** = same impedance in all three phases; the three currents then sum to zero.
 
-```mermaid
-flowchart LR
-    A["Three-Phase System"] --> B["Star or Y: 4-wire, has neutral"]
-    A --> C["Delta: 3-wire, no neutral"]
-    B --> D["Line V = root3 x Phase V"]
-    C --> E["Line I = root3 x Phase I"]
-```
+| | **Star (Y / wye)** | **Delta (Δ / mesh)** |
+|---|---|---|
+| Wires | **4** — three lines **+ neutral** | **3** — **no neutral** |
+| Voltage | **V_L = √3 × V_ph** | **V_L = V_ph** |
+| Current | **I_L = I_ph** | **I_L = √3 × I_ph** |
+| Gives two voltages? | **yes** — 400 V between lines, **230 V line-to-neutral** | no, only one |
+| Typical use | **distribution to consumers**, and motor **starting** | **transmission**, and motor **running** |
+
+**Power is the same formula for both:** **P = √3 × V_L × I_L × cosφ**.
+
+**Why star is used for consumer distribution** is the key point: the **neutral gives two
+usable voltages from one supply** — **400 V** between any two lines for industrial
+three-phase motors, and **230 V** between any line and neutral for ordinary single-phase
+sockets. Delta cannot do this.
+
+**The star-delta starter** applies the same relationship to limit starting current. Started
+in **star**, each winding receives only **V_L/√3**, so the **starting current and torque are
+both cut to one third**; once the motor is up to speed it is switched to **delta** for full
+voltage and full torque. This is the standard way to start induction motors above about 5 kW.
+
+**Why three phases at all, rather than one:** the three waveforms are **120° apart**, so the
+**total instantaneous power is constant** rather than pulsating — giving smoother torque and
+less vibration. Three-phase also **transmits more power with less conductor material**, and
+it is **self-starting** in motors, where a single-phase motor needs an auxiliary winding. In
+a **balanced** star system the three line currents cancel, so the **neutral carries no
+current at all**; it only carries the imbalance.
 
 ### Star (Y) and Delta (Δ) connection
 - **Star:** one end of each of the three windings is joined at a common **neutral (star) point**; the other ends go to the lines. Either 3-wire or **4-wire** (with neutral).
@@ -2431,12 +2776,31 @@ flowchart LR
 | **Voltmeter** | potential difference | in **parallel** (across) | infinite (very high) | volt (V) | circle with V |
 | **Wattmeter** | power | CC in series + PC in parallel | CC low, PC high | watt (W) | W |
 
-```mermaid
-flowchart TD
-    A["Measuring Instruments"] --> B["Ammeter: series, low resistance"]
-    A --> C["Voltmeter: parallel, high resistance"]
-    A --> D["Wattmeter: Current Coil + Potential Coil"]
-```
+| Instrument | Measures | Connected | Ideal resistance | Why |
+|---|---|---|---|---|
+| **Ammeter** | current (A) | **in series** with the load | **zero** (very low) | it must carry the load current **without adding resistance** or altering what it measures |
+| **Voltmeter** | voltage (V) | **in parallel** across the load | **infinite** (very high) | it must draw **almost no current**, or it would load the circuit |
+| **Wattmeter** | real power (W) | **CC in series, PC in parallel** | — | it must sense current **and** voltage together |
+| **Energy meter** | energy (kWh) | in series with the supply | — | what the electricity bill is based on |
+| **Multimeter** | V, I, R (and more) | as appropriate | — | |
+
+**The two mistakes that destroy instruments**, and the standard exam question: connecting an
+**ammeter in parallel** across a supply puts its **near-zero resistance straight across the
+source** — effectively a short circuit, and it burns out. Connecting a **voltmeter in
+series** inserts a **huge resistance** into the circuit, so almost no current flows and the
+load simply stops working.
+
+**Extending the range** is the other standard calculation. An ammeter's range is extended
+with a **shunt — a low resistance in parallel** that diverts most of the current. A
+voltmeter's range is extended with a **multiplier — a high resistance in series** that drops
+most of the voltage.
+
+**Instrument types:** **PMMC (permanent magnet moving coil)** reads **DC only**, has a
+**uniform scale** and is very accurate — it responds to the average value, so on AC it reads
+zero. **Moving iron** works on **both AC and DC**, reads **RMS**, and has a **non-uniform**
+scale. **Digital** meters are the modern default. The error terms worth defining:
+**accuracy** is closeness to the true value, **precision** is repeatability, **sensitivity**
+is the smallest change detectable, and **resolution** is the smallest increment displayed.
 
 Why this connection: an ammeter must carry the whole circuit current, so it goes in series. A voltmeter must read the voltage across a component and draw almost no current, so it goes in parallel with it. A voltmeter wrongly put in series blocks the current (very high resistance); an ammeter wrongly put in parallel is a short circuit that can burn it out.
 
@@ -2542,15 +2906,9 @@ Why this connection: an ammeter must carry the whole circuit current, so it goes
 4. This separation creates a **photovoltage** (about 0.5-0.6 V per silicon cell, not from GfG).
 5. Connect a load and the electrons flow through the external circuit as **DC current**.
 
-```mermaid
-flowchart LR
-    A["Sunlight Photons"] --> B["PN Junction Solar Cell"]
-    B --> C["DC Electricity"]
-    C --> D["Charge Controller"]
-    D --> E["Battery Bank"]
-    C --> F["Inverter: DC to AC"]
-    F --> G["AC Load or Grid"]
-```
+![Solar cell construction: sunlight falls on a panel made of an anti-reflective cover glass over an N-type semiconductor layer above a P-type semiconductor layer](images/solar-cell-gfg.jpg)
+
+*A solar cell is **a large-area PN junction**, and the labels give its structure: **anti-reflective cover glass** on top (so light is absorbed rather than bounced away), then a thin **N-type** layer, then the **P-type** base. The physics is the **photovoltaic effect**: a photon with enough energy knocks an electron free, creating an **electron-hole pair**, and the junction's built-in electric field **sweeps electrons one way and holes the other** — that separation is the voltage, and connecting a load lets the current flow. Facts worth memorising: **one silicon cell gives about 0.5-0.6 V** regardless of its size (area sets the *current*, not the voltage), so cells are **wired in series into modules** to reach a useful voltage; commercial **efficiency is about 15-22%**; and the output is **DC**. The rest of the system follows from that: a **charge controller** protects the battery from overcharging, a **battery bank** stores energy for the night, and an **inverter converts DC to AC** for ordinary appliances or for export to the grid. **MPPT (Maximum Power Point Tracking)** controllers extract noticeably more energy than simple PWM ones. The cell types in order of efficiency and cost are **monocrystalline > polycrystalline > thin film**. (Diagram: GeeksforGeeks, "Solar Cell".)*
 
 - A solar cell works like a **diode that is lit up**: in the dark it behaves as a normal diode, in light its I-V curve shifts down into the fourth quadrant and it delivers power.
 - Cell → **module (panel)** (cells in series, e.g. 36-72 cells) → **string/array** (modules in series for voltage, parallel for current).
@@ -2634,14 +2992,37 @@ flowchart LR
 - **Inverter** = converts DC to AC. **Rectifier/charger** = converts AC to DC. **UPS = rectifier + battery + inverter + (static switch)**.
 - Difference between UPS and a plain **home inverter**: a UPS switches in a few ms (or zero) so computers do not reboot; a home inverter/IPS typically takes 10-20 ms or more to switch (not from GfG).
 
-```mermaid
-flowchart LR
-    A["AC Mains"] --> B["Rectifier: AC to DC"]
-    B --> C["Battery: stores DC"]
-    C --> D["Inverter: DC to AC"]
-    D --> E["Load e.g. Computer"]
-    A -.->|"bypass when mains OK"| E
 ```
+   AC mains ---> [ RECTIFIER ] ---> [ BATTERY ] ---> [ INVERTER ] ---> AC out ---> LOAD
+       |          AC to DC          stores DC         DC to AC                      ^
+       |                                                                            |
+       +------------------- STATIC BYPASS (while mains is healthy) -----------------+
+```
+
+| Block | Job |
+|---|---|
+| **Rectifier / charger** | converts incoming **AC to DC** and keeps the battery charged |
+| **Battery** | stores the **DC** energy that carries the load through an outage |
+| **Inverter** | converts **DC back to AC** for the load |
+| **Static bypass** | routes mains straight to the load when it is healthy, or during an inverter fault |
+
+| | **Offline / standby UPS** | **Line-interactive** | **Online / double-conversion** |
+|---|---|---|---|
+| Normal path | **mains straight to the load** | mains, with **AVR** regulating voltage | **always** through rectifier → inverter |
+| Transfer time | **~5-10 ms** | ~2-4 ms | **zero — no break at all** |
+| Protection | basic | good | **complete** — isolates the load from every mains disturbance |
+| Cost / efficiency | cheapest | middle | dearest, lowest efficiency |
+| Use | home PCs | small offices | **servers, data centres, medical and telecom** |
+
+**UPS vs generator** is the comparison to state: a **UPS switches over instantly but runs
+only for minutes**, while a **generator runs indefinitely but takes 10-30 seconds to start**.
+Serious installations therefore use **both** — the UPS carries the load through the gap
+until the generator comes up to speed.
+
+**Inverter output waveform** matters and is often asked: a **pure sine wave** is required for
+sensitive and inductive equipment, while a cheap **modified square wave** can cause buzzing,
+overheating in motors and problems for some power supplies. UPS capacity is rated in
+**kVA**, and the **backup time depends on the battery's Ah capacity against the load**.
 
 ### Working of an inverter (from GfG)
 1. **DC source** (battery or solar panel) feeds the inverter.
@@ -2747,25 +3128,51 @@ A telecom base-station or exchange power plant has five or six stages:
 
 **What the site actually powers:** the **BBU**, the **RRU**, transmission equipment, monitoring systems, and cooling and auxiliary devices. (Note that air-conditioning is usually an **AC** load, not a DC one, so it is normally *not* protected by the DC battery — a practical detail worth knowing.)
 
-```mermaid
-flowchart LR
-  G["AC mains grid"] --> ATS["ATS - automatic transfer switch"]
-  DG["Diesel generator"] --> ATS
-  SOL["Solar array (off-grid sites)"] -.-> CTRL["Charge controller"]
-  ATS --> ACD["AC input distribution: breakers, SPD, lightning protection"]
-  ACD --> R["SMPS rectifier modules (N+1, hot-swap, load sharing)"]
-  R --> BUS["minus 48 V DC bus"]
-  CTRL -.-> BUS
-  BUS --> BAT["Battery bank: 24 VRLA cells of 2 V"]
-  BUS --> BLVD["BLVD / LLVD low voltage disconnect"]
-  BLVD --> DCD["DC distribution: branch breakers and fuses"]
-  DCD --> L1["BBU and RRU"]
-  DCD --> L2["Transmission equipment"]
-  DCD --> L3["Monitoring and auxiliary"]
-  MON["Monitoring and control unit"] -.-> R
-  MON -.-> BAT
-  MON -.-> BLVD
 ```
+  AC mains grid ---+
+                   +--> [ ATS ] --> [ AC input distribution ] --> [ SMPS RECTIFIERS ]
+  Diesel generator-+   automatic      breakers, SPD,               N+1, hot-swap,
+                        transfer      lightning protection          load sharing
+                        switch                                            |
+                                                                          v
+  Solar array ....> [ charge controller ] ..................>  === -48 V DC BUS ===
+  (off-grid sites)                                              |        |
+                                                                |        v
+                                                                |   [ BATTERY BANK ]
+                                                                |   24 VRLA cells x 2 V
+                                                                v
+                                                        [ BLVD / LLVD ]
+                                                     low-voltage disconnect
+                                                                |
+                                                                v
+                                                   [ DC distribution: breakers ]
+                                                        |        |         |
+                                                        v        v         v
+                                                    BBU/RRU   transmission  monitoring
+                                                                            & auxiliary
+
+   [ MONITORING & CONTROL UNIT ] ....> rectifiers, battery bank, BLVD
+```
+
+| Block | What it does |
+|---|---|
+| **ATS** | switches automatically between **grid and diesel generator** |
+| **AC input distribution** | breakers, **SPD** and lightning protection before anything sensitive |
+| **SMPS rectifiers** | convert AC to the **−48 V DC** the equipment runs on; **N+1 redundant, hot-swappable, sharing load** |
+| **−48 V DC bus** | the common rail everything connects to |
+| **Battery bank** | **24 VRLA cells × 2 V = 48 V**, floating on the bus so there is **no break at all** when AC fails |
+| **BLVD / LLVD** | **Battery / Load Low-Voltage Disconnect** — sheds non-essential load first, then disconnects the battery before it is damaged by deep discharge |
+| **DC distribution** | branch breakers and fuses out to **BBU/RRU**, transmission gear and auxiliaries |
+| **Monitoring unit** | alarms, battery health, remote management |
+
+**Why telecom uses −48 V DC, negative with respect to earth** — the question BTCL and
+similar exams actually ask. **(1)** The positive terminal is earthed, so the metalwork sits
+at **−0 V and the copper conductors are negative**, which greatly **reduces electrolytic
+corrosion** of buried cables and connectors. **(2) 48 V is below the ~50 V safety threshold**
+for low-voltage wiring, so it is safe to work on. **(3)** It is a long-standing standard
+inherited from telephone exchanges, so all telecom equipment expects it. **(4)** The battery
+**floats directly across the bus**, giving a genuinely **uninterrupted** supply — no transfer
+time whatever, unlike an AC UPS.
 *No freely licensed block diagram of a −48 V plant could be found online (the good ones are inside vendor manuals from Vertiv, Eltek and Huawei), so this one is drawn from the written sources cited at the end. Note the key feature: the **battery hangs directly on the DC bus**, it is not switched in — that is what gives zero changeover time.*
 
 ### The three operating modes
