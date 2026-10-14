@@ -1072,13 +1072,9 @@ Simple two-process scenario:
 3. P2 now requests R1 (held by P1) so P2 waits.
 4. Neither can continue: **deadlock**.
 
-```mermaid
-flowchart LR
-    P1(("P1")) -->|"requests"| R2["R2"]
-    R2 -->|"held by"| P2(("P2"))
-    P2 -->|"requests"| R1["R1"]
-    R1 -->|"held by"| P1
-```
+![Resource allocation graph with deadlock: processes P1, P2 and P3 drawn as circles and resources R1, R2, R3 and R4 drawn as rectangles containing dots for their instances; request arrows run from processes to resources and assignment arrows from resource instances to processes, forming a cycle](images/resource-allocation-graph.webp)
+
+*Two shapes and two arrow directions, and the whole method follows. A **circle is a process**, a **rectangle is a resource**, and the **dots inside a rectangle are its instances**. An arrow **from a process to a resource is a request edge** ("P1 wants R1"); an arrow **from a resource to a process is an assignment edge** ("R1 is held by P2"). Now the rule, and note the important qualification: **if every resource has only one instance, a cycle means deadlock**. But if some resource has **multiple instances, a cycle is only a possibility of deadlock, not proof** — another holder may still release an instance and break it. That is exactly why the graph above needs checking rather than just eyeballing, and why detection algorithms reduce the graph instead of only looking for cycles. (Diagram: GeeksforGeeks, "Resource Allocation Graph (RAG) in Operating System".)*
 
 Two typical situations where deadlock occurs: (a) two processes each lock two files/printers in opposite order; (b) a database where transaction T1 locks row A and wants B while T2 locks B and wants A.
 
