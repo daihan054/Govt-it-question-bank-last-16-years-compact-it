@@ -202,23 +202,14 @@ print(km.labels_)                                # e.g. [1 0 1 0] (group ids)
 - Line 4–5: features and labels. Line 7: `fit(X, y)` — supervised training needs **both**. Line 8: predicts class 1 (diabetic).
 - Line 10: `fit(X)` — clustering gets **only X**. The output is group numbers, not names.
 
-```mermaid
-flowchart TD
-  ML["Machine Learning"] --> S["Supervised: labelled data"]
-  ML --> U["Unsupervised: no labels"]
-  ML --> R["Reinforcement: reward and penalty"]
-  S --> S1["Classification / Regression"]
-  U --> U1["Clustering / Association / Dim. reduction"]
-  R --> R1["Agent + Environment loop"]
-```
+![Types of machine learning: supervised learning splits into classification and regression, unsupervised learning splits into clustering, dimension reduction and association rule learning, and reinforcement learning stands on its own](images/ml-types-gfg.webp)
+
+*The three families, and **the thing that separates them is what the data looks like**. **Supervised** learning gets **labelled data** — every example comes with its right answer — and splits by what it predicts: **classification** for a category (spam / not spam) and **regression** for a number (tomorrow's price). **Unsupervised** learning gets **no labels at all** and must find structure by itself: **clustering** (group similar customers), **dimension reduction** (PCA — fewer features, same information) and **association rule learning** (people who buy bread also buy butter). **Reinforcement** learning has neither — an **agent learns by trial and error from rewards and penalties**, which is how game-playing and robotics work. Two exam traps live here: **clustering is unsupervised but classification is supervised** (both sort things into groups, but only one is told the groups in advance), and **semi-supervised** learning is the fourth case, with a few labels and a lot of unlabelled data. (Diagram: GeeksforGeeks, "Types of Machine Learning".)*
 ML has three main branches. The branch depends on what feedback the learner gets: answers, nothing, or rewards.
 
-```mermaid
-flowchart LR
-  A["Agent"] -->|"action"| E["Environment"]
-  E -->|"new state"| A
-  E -->|"reward or penalty"| A
-```
+![Reinforcement learning in ML: raw data feeds an environment, the agent and environment form a closed loop in which the agent acts and the environment returns a new state, and the output is the learned grouping](images/reinforcement-learning-gfg.webp)
+
+*The loop is the whole algorithm. The **agent** chooses an **action**; the **environment** returns a **new state** and a **reward or penalty**; the agent updates its **policy** and goes round again. Nobody ever tells it the correct action — it only ever learns from **consequences**, which is why RL is neither supervised nor unsupervised. The vocabulary to have ready: **agent, environment, state, action, reward, policy** (the strategy mapping state to action) and **value function** (expected future reward). The central difficulty is the **exploration vs exploitation trade-off** — try something new, or repeat what has worked? Delayed reward is the other hard part: in chess the only real reward comes at the end, so credit must be spread back over every earlier move. **Q-learning** is the classic algorithm and **Deep Q-Networks** the neural version; the famous demonstrations are **AlphaGo** and self-driving and robotic control. (Diagram: GeeksforGeeks, "What is Reinforcement Learning?".)*
 
 ### Common exam traps & quick MCQ facts
 - Labels unknown → **unsupervised** (clustering). Labels known → **supervised**.
@@ -301,15 +292,9 @@ An ANN is a computer model inspired by the human brain. It has many small units 
                        bias b
 ```
 
-```mermaid
-flowchart LR
-  X1["x1"] -->|"w1"| S["Sum: x1w1 + x2w2 + x3w3 + b"]
-  X2["x2"] -->|"w2"| S
-  X3["x3"] -->|"w3"| S
-  B["bias b"] --> S
-  S --> F["Activation f"]
-  F --> Y["Output y"]
-```
+![A perceptron: inputs x1, x2 up to xn each multiplied by a weight w1, w2, wn, summed at a weighted-sum node, passed through an activation function, and emitted as the output y-hat](images/perceptron-struct-gfg.webp)
+
+*One artificial neuron, which is the unit every neural network is built from. The computation is exactly two steps: **(1) a weighted sum, z = Σ(xᵢ·wᵢ) + b**, and **(2) an activation function, ŷ = f(z)**. The **weights** say how much each input matters and are what training actually changes; the **bias b** shifts the threshold so the neuron can fire even when all inputs are zero. The **activation function is the part that matters most conceptually** — without it the neuron is just a linear equation, and stacking a thousand linear layers still gives you a line, so a network with no activation **cannot learn anything non-linear**. The usual choices: **sigmoid** (squashes to 0-1, used for binary output probabilities), **tanh** (−1 to 1), **ReLU = max(0, x)** (the default in hidden layers, because it is fast and avoids the vanishing-gradient problem) and **softmax** (turns the final layer into probabilities over several classes). A single perceptron can only draw a **straight line**, which is why it famously **cannot solve XOR** — that limitation is what forced the move to multi-layer networks. (Diagram: GeeksforGeeks, "What is Perceptron, the Simplest Artificial Neural Network".)*
 
 #### Worked example — one neuron's output
 Inputs x = (1, 0, 1), weights w = (0.5, −0.6, 0.4), bias b = −0.2.
@@ -432,14 +417,11 @@ An RNN feeds its **hidden state** back into itself at the next time step: `h_t =
 - Bad: overfits, needs lots of data, slow and costly to train, hard to explain.
 - Applications: classification (spam, fraud, sentiment), regression (price, sales), healthcare diagnosis, recommendations.
 
-```mermaid
-flowchart LR
-  I["Input layer"] --> H1["Hidden layer 1"]
-  H1 --> H2["Hidden layer 2"]
-  H2 --> O["Output layer"]
-  O --> L["Loss"]
-  L -->|"backpropagation"| H2
-```
+![A fully connected neural network: an input layer of three nodes, two hidden layers of four nodes each, and a single output node, with every node joined to every node in the next layer](images/neural-network-gfg.webp)
+
+![A worked backpropagation example: inputs x1 = 0.35 and x2 = 0.7 with weights 0.2, 0.2, 0.3, 0.3 feed hidden nodes h1 and h2 producing 0.5522 and 0.5781, which feed the output node through weights 0.3 and 0.9 to give 0.665](images/backprop-gfg.webp)
+
+***Top:** the structure. An **input layer** (one node per feature), one or more **hidden layers**, and an **output layer**; every node connects to every node in the next layer, which is why it is called **fully connected**. The definition that gets asked: **"deep learning" simply means a network with more than one hidden layer** — nothing more exotic than that, and each extra layer lets the network learn a more abstract feature (edges → shapes → faces). **Bottom:** the same thing with real numbers, which is how training works. The **forward pass** pushes inputs through the weights to produce an output (here 0.665); the **loss function** measures how wrong that is against the true answer; then **backpropagation** uses the **chain rule** to push the error **backwards**, working out how much each individual weight contributed to it; and **gradient descent** nudges every weight in the direction that reduces the loss, by an amount set by the **learning rate**. Repeat for many **epochs** and the network learns. Two facts worth memorising: **backpropagation computes the gradients, gradient descent applies them** — they are different steps — and a **learning rate too large overshoots the minimum while one too small takes forever**. (Diagrams: GeeksforGeeks, "Introduction to Deep Learning" and "Backpropagation in Neural Network".)*
 Data goes forward to make a prediction. The error goes backward to fix the weights.
 
 ### Common exam traps & quick MCQ facts
@@ -559,15 +541,22 @@ AI is the technology that lets machines do tasks that normally need human intell
 - **It does not test whether a machine "thinks"** — only whether it can imitate human answers.
 - **Criticism:** measures conversational mimicry, not real understanding — **John Searle's "Chinese Room" argument** (a person following rule-books can answer in Chinese without understanding Chinese).
 
-```mermaid
-flowchart LR
-  J["Human judge (text only)"] --> H["Hidden human"]
-  J --> M["Hidden machine"]
-  H --> D{"Can the judge tell which is the machine?"}
-  M --> D
-  D -->|"No"| P["Machine passes"]
-  D -->|"Yes"| F["Machine fails"]
-```
+| Element of the test | Detail |
+|---|---|
+| **Who is in it** | a **human judge (interrogator)**, a **hidden human** and a **hidden machine** |
+| **How they communicate** | **text only** — so appearance and voice cannot give the machine away |
+| **The judge's task** | after conversing with both, decide **which one is the machine** |
+| **The machine passes if** | the judge **cannot reliably tell** — the machine is then called intelligent |
+| **Proposed by** | **Alan Turing, 1950**, in *"Computing Machinery and Intelligence"*; he called it the **Imitation Game** |
+
+**What the test actually claims, and its famous criticism.** Turing's move was to replace the
+unanswerable question "can a machine think?" with a **behavioural** one: can it *act*
+indistinguishably from a thinker? That is also the objection — **Searle's Chinese Room**
+argument says a system could manipulate symbols convincingly while **understanding nothing**,
+so passing the test shows **imitation, not comprehension**. The related names to recognise:
+**John McCarthy** coined the term **"Artificial Intelligence"** at the **Dartmouth
+Conference of 1956**, which is treated as the birth of the field, and **CAPTCHA** is
+literally a **reverse Turing test** — a machine judging whether the user is human.
 
 - **Intelligence T/F question:** intelligence has many sides (reasoning, language, creativity, emotion, social skill), and it is studied by psychology, neuroscience, philosophy and computer science. So the statement "Intelligence cannot be measured only by intelligence test because it is related to other subjects" is **True**. Even the Turing Test checks only one side (conversation).
 - **Enigma (not from GfG):** **Alan Turing** is the person credited for breaking the German Enigma codes in World War II (at Bletchley Park, with the "Bombe" machine). His ideas are seen as a base of modern computing and AI.
@@ -582,15 +571,9 @@ flowchart LR
 - **Knowledge** = facts, rules and experience about a subject that lets an agent decide. Hierarchy (not from GfG): **Data** (raw facts: "38.5") → **Information** (processed: "temperature is 38.5 °C") → **Knowledge** (rule: "above 38 °C means fever, give paracetamol").
 - Flow to put human knowledge into a computer: Human expert → **knowledge acquisition** (knowledge engineer interviews the expert) → choose a representation (rules, semantic network, frames, logic) → store in **knowledge base** → **inference engine** reasons on it → answer to user through the user interface.
 
-```mermaid
-flowchart LR
-  E["Human expert"] --> KA["Knowledge acquisition by knowledge engineer"]
-  KA --> R["Representation: rules, frames, semantic net, logic"]
-  R --> KB["Knowledge base"]
-  KB --> IE["Inference engine"]
-  IE --> UI["User interface"]
-  UI --> U["User gets answer"]
-```
+![An expert system in three stages: user input of fever, cough and fatigue; the expert system's reasoning, IF patient has fever AND cough THEN possible flu; and the system output, possibly flu, take medicines](images/expert-system-gfg.webp)
+
+*An expert system doing its job on a medical example, which shows exactly what the knowledge base contains. The **user input** is the facts; the middle box is **one rule from the knowledge base** in the standard **IF-THEN** form; the **output** is the conclusion plus a recommendation. Getting those rules in there is the hard part, and it has a name: **knowledge acquisition**, done by a **knowledge engineer** who interviews the human expert and encodes what they know — this is the famous **knowledge-acquisition bottleneck**, the main reason expert systems are expensive to build. The knowledge can be represented as **production rules** (as here), **frames**, **semantic networks** or **predicate logic**. The **inference engine** then applies the rules, either **forward-chaining** (start from the facts and see what follows — data-driven) or **backward-chaining** (start from a hypothesis and look for supporting facts — goal-driven). Classic systems: **MYCIN** (blood infections), **DENDRAL** (chemistry), **XCON** (computer configuration). The headline difference from machine learning: an expert system's knowledge is **hand-written by humans and fully explainable**, while an ML model **learns its own rules from data** and usually cannot explain them. (Diagram: GeeksforGeeks, "Expert Systems".)*
 
 - More on representation types is in the "Knowledge Representation" topic.
 
@@ -622,14 +605,9 @@ Lines 1–2 are **facts**. Line 3 is a **rule**: X is grandparent of Z if X is p
 - Uses: healthcare (diagnosis, imaging), retail (recommendations, inventory), customer service chatbots, manufacturing (predict machine failure), finance (fraud detection, risk).
 - Challenges: data privacy, **bias** from bad data, lack of transparency (black box), job loss, ethics/accountability.
 
-```mermaid
-flowchart TD
-  AI["Artificial Intelligence"] --> ML["Machine Learning"]
-  ML --> DL["Deep Learning"]
-  DL --> GEN["Generative AI / LLM"]
-  AI --> ES["Expert Systems"]
-  AI --> NLP["NLP, Vision, Robotics"]
-```
+![Nested circles: Artificial Intelligence contains Machine Learning, which contains Deep Learning, with a Data Science circle overlapping all three](images/ai-ml-dl-gfg.webp)
+
+*The nesting is the single most asked fact in this chapter: **AI ⊃ ML ⊃ DL**. **Artificial Intelligence** is the broadest — any technique that makes a machine behave intelligently, **including things with no learning at all**, such as rule-based expert systems, search algorithms and classical robotics. **Machine Learning** is the subset that **learns patterns from data instead of being explicitly programmed**. **Deep Learning** is the subset of ML that uses **multi-layer neural networks**, and its advantage is **automatic feature extraction** — traditional ML needs a human to decide which features matter, deep learning works them out itself, which is why it needs far more data and GPU power. **Data Science** is drawn overlapping rather than inside, because it is a different thing: a discipline about **extracting insight from data** using statistics, visualisation and ML together. Where to put the modern terms: **generative AI and LLMs sit inside deep learning**, as very large transformer networks. (Diagram: GeeksforGeeks, "Introduction to Deep Learning".)*
 Each inner box is a smaller part of the box that contains it.
 
 ### Common exam traps & quick MCQ facts
@@ -831,16 +809,28 @@ ROC plots **TPR (recall)** vs **FPR** for every threshold. **AUC** = area under 
 - **Step 4 — minimise** with **gradient descent**. Gradient: `∂L/∂wj = (1/n) Σ (pi − yi)·xij`, update `wj = wj − α·∂L/∂wj`. Add L1/L2 regularisation (`+ λΣwj²`) if needed.
 - Numeric check: true y = 1, predicted p = 0.9 → loss = −ln(0.9) = **0.105** (small). If p = 0.1 → −ln(0.1) = **2.303** (large penalty for a confident wrong answer).
 
-```mermaid
-flowchart LR
-  D["All data"] --> TR["Training set"]
-  D --> VA["Validation set"]
-  D --> TE["Test set"]
-  TR --> M["Train model"]
-  VA --> T["Tune hyperparameters"]
-  T --> M
-  M --> TE
-```
+| Split | Typical share | What it is for | How often the model sees it |
+|---|---|---|---|
+| **Training set** | ~60-70% | the model **learns its weights** from this | constantly |
+| **Validation set** | ~15-20% | **tuning hyperparameters** and choosing between models | repeatedly, but never trained on |
+| **Test set** | ~15-20% | the **final, honest estimate** of performance | **exactly once, at the very end** |
+
+**Why three and not two.** If you tune your settings against the test set, you have
+effectively **leaked information from it into the model** and its score is no longer an
+honest estimate of unseen performance. The validation set absorbs that tuning so the test
+set stays genuinely untouched.
+
+**Parameters vs hyperparameters** is the matching definition question: **parameters are
+learned by the model** (the weights and biases), while **hyperparameters are set by you
+before training** (learning rate, number of layers, K in KNN, C in SVM, tree depth, number
+of epochs). They are chosen by **grid search**, **random search** or **Bayesian
+optimisation**.
+
+**k-fold cross-validation** is the better alternative when data is scarce: split the data
+into **k folds**, train on **k-1** of them and validate on the remaining one, repeat **k
+times** so every fold serves as validation once, then **average the k scores**. It uses all
+the data and gives a far more stable estimate; **k = 5 or 10** is standard, and **stratified**
+k-fold keeps the class proportions in each fold, which matters on imbalanced data.
 Train to learn, validate to tune, test once to report the final score.
 
 ### Common exam traps & quick MCQ facts
@@ -985,24 +975,27 @@ Prompt: "The capital of Bangladesh is". The model gives probabilities: " Dhaka" 
 - **Bias checks** across regions, gender, language; regular evaluation.
 - **Clear disclaimer** that it is AI; data privacy (no personal data leakage; follow data-protection law).
 
-```mermaid
-flowchart LR
-  C["Citizen question"] --> R["Retriever searches official documents"]
-  R --> L["LLM writes answer from retrieved text"]
-  L --> X["XAI layer: sources, confidence, explanation"]
-  X --> H{"Confidence high?"}
-  H -->|"Yes"| A["Answer with citations"]
-  H -->|"No"| O["Human officer reviews"]
-```
+| Step | What happens | Why it is there |
+|---|---|---|
+| 1 | A **citizen asks a question** in plain Bangla or English | — |
+| 2 | A **retriever searches the official documents** (circulars, acts, forms) and pulls the relevant passages | this is the **R in RAG — Retrieval-Augmented Generation** |
+| 3 | The **LLM writes the answer using only the retrieved text** | stops the model **hallucinating** policy that does not exist |
+| 4 | An **XAI layer attaches the sources, a confidence score and an explanation** | the citizen can **check the answer against the actual circular** |
+| 5a | **High confidence → answer delivered with citations** | fast, and auditable |
+| 5b | **Low confidence → routed to a human officer** | the **human-in-the-loop** safeguard |
 
-```mermaid
-flowchart LR
-  P["User prompt"] --> T["Tokenise"]
-  T --> E["Embeddings"]
-  E --> X["Transformer blocks: self-attention"]
-  X --> N["Predict next token"]
-  N --> R["Reply text"]
-```
+**Why RAG rather than just asking the model.** A plain LLM answers from what it absorbed
+during training, so it is **frozen at its cut-off date** and will **invent plausible-sounding
+rules** when it does not know — unacceptable for a government service. RAG fixes both
+problems at once: the answer is **grounded in the current official document**, and because
+the passage is cited, a **wrong answer can be traced and corrected**. Updating the policy
+then means **updating the document store, not retraining the model**. The low-confidence
+branch matters just as much: for anything touching **legal rights, money or eligibility**,
+the design assumption should be that **AI drafts and a human decides**.
+
+![The transformer architecture: inputs are embedded and given positional encoding, pass through encoder layers of multi-head attention and feed-forward blocks each with add and norm, and the decoder layers use masked multi-head attention plus attention over the encoder output before a linear layer and softmax produce output probabilities](images/transformer-gfg.webp)
+
+*What is actually inside an LLM. Read it bottom to top. The prompt is **tokenised** and each token becomes an **embedding** — a vector whose position in space encodes meaning, so "king" and "queen" land near each other. Because the model sees all tokens at once rather than one by one, **positional encoding** is added to tell it the word order. Then come the **transformer blocks**, and the mechanism that makes them work is **self-attention**: every token looks at every other token and weighs how relevant it is, which is how the model resolves "it" in "the cup fell off the table because **it** was wet". **Multi-head** attention simply does that several times in parallel, each head learning a different kind of relationship. Finally a **linear layer and softmax turn the result into a probability for every possible next token**, and one is chosen. That is the key insight about GPT: it is **only ever predicting the next token**, repeatedly — everything else is emergent. Note the two halves: **encoder-only** models (BERT) are used for understanding, **decoder-only** models (GPT) for generation, and **encoder-decoder** for translation. The transformer comes from the 2017 paper **"Attention Is All You Need"**, and it replaced RNNs because **attention can be computed in parallel while recurrence cannot**. (Diagram: GeeksforGeeks, "Getting Started with Transformers".)*
 An LLM turns text to numbers, understands context with attention, and builds the reply one token at a time.
 
 ### Common exam traps & quick MCQ facts
@@ -1148,14 +1141,22 @@ Supervised, Unsupervised, Reinforcement (and semi-supervised, self-supervised). 
 | Group similar items | Unsupervised – clustering | K-Means |
 | Learn by reward | Reinforcement | Q-learning |
 
-```mermaid
-flowchart LR
-  A["Collect data"] --> B["Choose algorithm"]
-  B --> C["Train"]
-  C --> D["Model"]
-  D --> E["Predict on new data"]
-  E --> F["Evaluate"]
-```
+| # | Stage | What actually happens | Where the time goes |
+|---|---|---|---|
+| 1 | **Collect data** | gather it from databases, sensors, logs, surveys | |
+| 2 | **Prepare data** | clean missing values and outliers, encode categories, **scale features**, split into train/validation/test | **~70-80% of a real project** |
+| 3 | **Choose an algorithm** | by the task (classification, regression, clustering), data size and whether explainability is required | |
+| 4 | **Train** | the algorithm adjusts its **parameters** to minimise a loss function | |
+| 5 | **Evaluate** | accuracy, precision, recall, F1, confusion matrix — or MSE/R² for regression | |
+| 6 | **Tune** | adjust **hyperparameters** against the validation set and retrain | |
+| 7 | **Deploy and monitor** | serve predictions, then watch for **data drift** and retrain periodically | ongoing |
+
+**Two things this list is really teaching.** First, **the loop never ends** — evaluation
+feeds back into tuning, and deployment feeds back into collecting fresher data, because a
+model trained on last year's behaviour slowly stops matching this year's (**model drift**).
+Second, **the glamorous step is not the expensive one**: choosing and training the algorithm
+is a small fraction of the work, while **data preparation dominates** — which is the reason
+behind the oldest rule in the subject, **"garbage in, garbage out"**.
 Data goes through training to make a model. The model is then tested on new data.
 
 ### Common exam traps & quick MCQ facts
@@ -1311,13 +1312,17 @@ B = min(3,5,6) = 3; C = min(9,1,2) = 1; A = max(3,1) = **3**. Minimax looked at 
 | Extra values | None | α and β |
 | Depth reachable in same time | Less | About double (best case) |
 
-```mermaid
-flowchart TD
-  S["Search algorithms"] --> U["Uninformed: BFS, DFS, UCS, IDDFS"]
-  S --> I["Informed: A*, Greedy Best-First"]
-  S --> L["Local: Hill Climbing"]
-  S --> G["Game: Minimax + Alpha-Beta"]
-```
+| Family | Algorithms | How it chooses the next node | Key property |
+|---|---|---|---|
+| **Uninformed (blind)** | **BFS**, **DFS**, **Uniform Cost Search**, **IDDFS** | no knowledge of the goal's location — only the structure | **BFS is complete and optimal for equal step costs**; **DFS uses less memory but is not optimal**; **UCS is optimal for varying costs**; **IDDFS gets BFS's optimality with DFS's memory** |
+| **Informed (heuristic)** | **A\***, **Greedy Best-First** | uses a **heuristic h(n)** estimating the distance to the goal | **A\* uses f(n) = g(n) + h(n)** and is **optimal if h is admissible** (never overestimates); **Greedy uses h(n) alone — fast but not optimal** |
+| **Local** | **Hill Climbing**, Simulated Annealing, Genetic Algorithm | keeps only the current state and moves to a better neighbour | tiny memory, but **hill climbing gets stuck on local maxima, plateaus and ridges**; simulated annealing escapes them by sometimes accepting a worse move |
+| **Adversarial (game)** | **Minimax** + **Alpha-Beta pruning** | assumes an opponent playing to minimise your score | **alpha-beta gives the same answer as minimax while examining far fewer nodes** — with perfect move ordering it roughly **doubles the depth searchable**, from O(b^d) to O(b^(d/2)) |
+
+**The one-line distinction** that most questions reduce to: **uninformed search knows nothing
+about where the goal is and explores blindly; informed search uses a heuristic to aim at it.**
+And for games, remember that **alpha-beta pruning never changes the result** — it only skips
+branches that cannot affect it.
 Pick blind search when nothing is known, heuristic search when a distance estimate exists, local search for optimisation, and minimax for two-player games.
 
 ### Common exam traps & quick MCQ facts
@@ -1376,11 +1381,9 @@ Other classifications: **reactive** (responds to the present stimulus), **proact
 4. Actuators **execute** the action.
 5. The environment changes, and the loop repeats.
 
-```mermaid
-flowchart LR
-  ENV["Environment"] -->|"percepts via sensors"| AG["Agent (decides)"]
-  AG -->|"actions via actuators"| ENV
-```
+![A simple reflex agent: the environment supplies percepts to the agent's sensors, the agent works out what the world is like now, condition-action rules decide what action to do now, and actuators carry the action back out into the environment](images/ai-agent-gfg.webp)
+
+*An **intelligent agent** is anything that **perceives its environment through sensors and acts on it through actuators** — and the dashed box makes the boundary clear: everything inside is the agent, everything outside is the environment. The agent shown is the simplest kind, a **simple reflex agent**, which maps the current percept straight to an action through **condition-action rules** and keeps no memory; it fails whenever the right action depends on history. The ladder above it: a **model-based** agent keeps internal state about the parts of the world it cannot currently see; a **goal-based** agent considers whether an action gets it closer to a goal; a **utility-based** agent weighs *how good* each outcome is when several goals compete; and a **learning agent** improves from experience. For describing a task, use **PEAS — Performance measure, Environment, Actuators, Sensors**: for a self-driving car that is safety and speed; roads, traffic and pedestrians; steering, accelerator and brake; cameras, LIDAR and GPS. Environments are classified as **fully vs partially observable, deterministic vs stochastic, episodic vs sequential, static vs dynamic, discrete vs continuous, and single- vs multi-agent**. (Diagram: GeeksforGeeks, "Agents in Artificial Intelligence".)*
 The agent runs a loop: perceive, decide, act, and the environment changes.
 
 ### PEAS framework
@@ -1565,14 +1568,9 @@ Root: Outlook. Sunny → ask Humidity (High → Swimming, Normal → Hiking). Cl
 
 Another example (GfG): Income > 50k? → Age > 30? → Previous purchase? → Purchase / No purchase. (Income ≤ 50k → No purchase; Age ≤ 30 → No purchase.)
 
-```mermaid
-flowchart TD
-  R["Outlook?"] -->|"Sunny"| H["Humidity?"]
-  R -->|"Cloudy"| C["Hiking"]
-  R -->|"Rainy"| Y["Stay inside"]
-  H -->|"High"| S["Swimming"]
-  H -->|"Normal"| K["Hiking"]
-```
+![Working of a decision tree predicting whether a person likes computer games: the root tests Age under 15, the no branch tests whether the person is male, and the leaves carry prediction scores of plus 2, plus 0.1 and minus 1](images/decision-tree-gfg.webp)
+
+*A decision tree is a **flowchart of questions**, and this one shows every part. The **root node** holds the first test (`Age < 15`), each **internal node** is another test on one feature, each **branch** is an answer, and each **leaf** carries the **prediction** — a class for classification, a number for regression. Making one is a matter of choosing, at each node, **which feature splits the data best**, and that is measured by **information gain (based on entropy)** or **Gini impurity** — **the feature with the highest information gain / lowest Gini becomes the node**. **ID3, C4.5 and CART** are the standard algorithms. The great strength is that a decision tree is **completely explainable**: you can read the path and say exactly why it decided what it did, which is why banks like them for credit scoring. The great weakness is that a fully grown tree **overfits badly**, memorising the training data — which is fixed by **pruning** (cutting back branches that do not generalise) or by using many trees at once in a **Random Forest**. Note too that trees need **no feature scaling**, unlike KNN or SVM. (Diagram: GeeksforGeeks, "Decision Tree".)*
 Each question splits the data. Leaves hold the final decision.
 
 ### Overfitting and pruning (not from GfG)
@@ -1693,13 +1691,9 @@ Store shelf layout and promotions, e-commerce "bought together", food-delivery c
 - Good: simple, easy to understand, rules are readable.
 - Bad: many scans of the database, many candidate sets, slow on large data; low support threshold gives too many rules.
 
-```mermaid
-flowchart LR
-  T["Transactions"] --> F1["Frequent 1-itemsets"]
-  F1 --> F2["Frequent 2-itemsets"]
-  F2 --> FN["Larger itemsets"]
-  FN --> R["Rules: support, confidence, lift"]
-```
+![The Apriori lattice of itemsets: single items A, B, C and D at the top, then all pairs AB through CD, then triples ABC through BCD, then ABCD, with the frequent itemsets highlighted](images/apriori-gfg.webp)
+
+*The lattice shows **every possible itemset**, and the point of Apriori is that you never have to examine most of them. The algorithm works **level by level**, from single items up to larger sets, counting how often each appears; and it prunes using the **Apriori property**: **every subset of a frequent itemset must itself be frequent** — so if {A, B} is already too rare, then {A, B, C} cannot possibly be frequent and the whole branch below it is discarded uncounted. That single rule is the entire optimisation. Once the frequent itemsets are found, rules are generated and scored on three measures you must be able to define: **Support = how often the itemset appears in all transactions** (is this common enough to care about?); **Confidence = P(B | A), how often B appears when A does** (how reliable is the rule?); and **Lift = Confidence ÷ P(B)**, where **lift > 1 means a genuine positive association, lift = 1 means independence and lift < 1 means they repel** — lift is the one that corrects for B simply being popular on its own. The classic application is **market basket analysis**, and the usual drawback is that Apriori **scans the database repeatedly**, which **FP-Growth** avoids. (Diagram: GeeksforGeeks, "Apriori Algorithm".)*
 Apriori grows itemsets level by level and prunes the infrequent ones early.
 
 ### Common exam traps & quick MCQ facts
@@ -1812,13 +1806,9 @@ Recommendation systems, spam detection, customer segmentation, speech recognitio
 | Needs labels | Yes | No |
 | Training | None (lazy) | Iterative |
 
-```mermaid
-flowchart LR
-  N["New point"] --> D["Measure distance to all points"]
-  D --> K["Take K nearest"]
-  K --> V["Majority vote"]
-  V --> C["Predicted class"]
-```
+![KNN with K = 3: an unknown yellow point is surrounded by a dashed circle enclosing its three nearest neighbours, which are mostly triangles of Class B, so the new point is voted into that class](images/knn-gfg.webp)
+
+*KNN in one picture. To classify the **unknown yellow point**, measure its distance to **every** training point, keep the **K nearest** (here **K = 3**, the dashed circle) and take a **majority vote** of their labels. For regression, take their **average** instead. Three things follow directly. First, KNN is a **lazy learner** — there is **no training phase at all**; it simply stores the data and does all the work at prediction time, which makes it **slow to predict on large datasets, O(n) per query**. Second, **K matters**: a **small K is noisy and overfits** (K = 1 follows every outlier), a **large K oversmooths and underfits**, and **an odd K is chosen for two classes to avoid a tied vote**. Third, because everything depends on distance, **features must be scaled** — otherwise a feature measured in thousands will drown one measured in decimals. Distance is usually **Euclidean**, sometimes **Manhattan** or **Minkowski**. KNN also suffers from the **curse of dimensionality**: in very high dimensions all points become roughly equidistant and "nearest" stops meaning anything. (Diagram: GeeksforGeeks, "K-Nearest Neighbours".)*
 KNN just asks its closest neighbours and copies the majority.
 
 ### Common exam traps & quick MCQ facts
@@ -1898,15 +1888,25 @@ Travelling Salesman Problem, timetable and job scheduling, feature selection, tu
 ### GA vs hill climbing (not from GfG)
 Hill climbing keeps one solution and can get trapped in a local maximum. GA keeps many solutions and uses mutation to explore, so it is less likely to get trapped.
 
-```mermaid
-flowchart TD
-  P["Initial population"] --> F["Fitness"]
-  F --> S["Selection"]
-  S --> C["Crossover"]
-  C --> M["Mutation"]
-  M --> N["New generation"]
-  N --> F
-```
+| Step | What happens | The biology it copies |
+|---|---|---|
+| 1 | **Initial population** — generate many random candidate solutions, each encoded as a **chromosome** (often a bit string) | a starting gene pool |
+| 2 | **Fitness function** — score how good each candidate is | survival pressure |
+| 3 | **Selection** — pick parents, with fitter ones more likely to be chosen (roulette-wheel, tournament, rank) | survival of the fittest |
+| 4 | **Crossover** — combine two parents' chromosomes to make children (single-point, two-point, uniform) | reproduction |
+| 5 | **Mutation** — randomly flip a few bits, at a **low rate** | random genetic mutation |
+| 6 | **New generation** replaces the old, and the loop repeats until a fitness target or a generation limit is reached | evolution |
+
+**What the two operators are each for** is the examined point. **Crossover exploits** — it
+recombines good material that already exists. **Mutation explores** — it injects new material
+and is the only thing that can **rescue the search from a local optimum** once the population
+has converged. The mutation rate must stay **low** (typically ~0.1-1%), because a high rate
+degenerates the whole process into random search.
+
+A GA is a **population-based, stochastic, heuristic** search — so it **does not guarantee the
+optimal answer**, only a good one in reasonable time, and it is used where the search space
+is huge and gradient methods do not apply: scheduling, routing, timetabling, antenna design
+and neural-network architecture search.
 The loop repeats until a stop rule is met. Each generation is usually fitter.
 
 ### Common exam traps & quick MCQ facts
@@ -1996,14 +1996,9 @@ Text classification, image compression and retrieval, gene-expression analysis, 
 - Good: handles multicollinearity, reduces noise, compresses data, speeds up processing, can reveal outliers.
 - Bad: components are hard to interpret, **sensitive to scaling**, some information is lost, assumes **linear** relationships, costly on very large data, hard to choose k.
 
-```mermaid
-flowchart LR
-  H["High-dimensional data"] --> S["Standardise"]
-  S --> C["Covariance matrix"]
-  C --> E["Eigenvectors + eigenvalues"]
-  E --> P["Keep top-k components"]
-  P --> L["Low-dimensional data"]
-```
+![Two scatter plots side by side: before PCA the data is plotted on the first two original standardized features and the two classes overlap along a diagonal, and after PCA the same data is projected onto two principal components and the classes separate along the first component](images/pca-gfg.webp)
+
+*The same data before and after PCA. On the left the two classes lie along a **diagonal**, meaning the two original features are **correlated** — they are partly saying the same thing. On the right PCA has **rotated the axes** so the new axis, **Principal Component 1, points along the direction of greatest variance**, and the classes now separate neatly along it. That is all PCA does: find new, **uncorrelated (orthogonal)** axes ordered by how much variance each explains, then keep the top k and throw the rest away. The steps are **standardise → covariance matrix → eigenvectors and eigenvalues → keep the top-k eigenvectors → project**, and the key correspondence is that **each eigenvector is a principal component and its eigenvalue is the variance that component explains** — so you keep components until they account for, say, 95% of the total variance. Two cautions that get examined: PCA is **unsupervised** (it never looks at the labels) and the new components are **mathematical combinations of the originals, so they lose their real-world meaning** — you can no longer say "this axis is income". It is used to speed up training, to fight the curse of dimensionality, and to make high-dimensional data visualisable in 2-D. (Diagram: GeeksforGeeks, "Principal Component Analysis (PCA)".)*
 PCA rotates the axes to the directions with the most variance and drops the weak ones.
 
 ### Common exam traps & quick MCQ facts
@@ -2078,11 +2073,9 @@ GfG: underfitting = model too simple; overfitting = model captures noise and "es
 ### Bias–variance trade-off
 Raising complexity lowers bias but raises variance (overfit risk). Simplifying lowers variance but raises bias (underfit risk). Aim for the balance where total error is smallest.
 
-```mermaid
-flowchart LR
-  A["Too simple: underfit (high bias)"] --> B["Just right: good fit"]
-  B --> C["Too complex: overfit (high variance)"]
-```
+![Three scatter plots of two classes with a decision boundary drawn through each: under-fitting with a straight line that misclassifies many points, appropriate fitting with a smooth curve, and over-fitting with a wildly contorted boundary that wraps around individual points](images/overfitting-gfg.webp)
+
+*The same data, three boundaries. **Under-fitting (left):** the model is **too simple** to capture the pattern — a straight line where a curve is needed — so it performs **badly on both the training data and the test data**. That is **high bias**. **Appropriate fit (middle):** a smooth boundary that captures the real shape and ignores the noise. **Over-fitting (right):** the model is **too complex** and has bent itself around individual points, effectively **memorising the training set including its noise** — so it scores **excellently on training data and badly on test data**. That is **high variance**, and the gap between training and test accuracy is exactly how you detect it. The fixes differ: **under-fitting** needs a **more complex model, better features or longer training**; **over-fitting** needs **more training data, fewer features, regularisation (L1/L2), dropout in neural networks, pruning in trees, early stopping, or cross-validation**. The one-line summary examiners want: **under-fitting fails on both sets, over-fitting fails only on unseen data**. (Diagram: GeeksforGeeks, "Underfitting and Overfitting in Machine Learning".)*
 As model complexity grows, bias falls and variance rises. Aim for the balance point.
 
 ### Prevention checklist
@@ -2183,14 +2176,11 @@ Sample single-link distance check: P3–P4 = √((0.66−0.49)² + (0.89−0.64)
 | Learning | Unsupervised | Supervised |
 | Output | Groups discovered | Predefined classes |
 
-```mermaid
-flowchart TD
-  A["Each point is a cluster"] --> B["Find two closest clusters"]
-  B --> C["Merge them"]
-  C --> D{"One cluster left?"}
-  D -->|"No"| B
-  D -->|"Yes"| E["Dendrogram"]
-```
+![A dendrogram joining six items p, q, r, s, t and u into progressively larger clusters, with the height of each horizontal join showing the distance at which the two groups merged](images/dendrogram-gfg.webp)
+
+![K-means assigning points to the nearest centroid: three red crosses mark the centroids and every point is joined by a line to its nearest one, forming three clusters](images/kmeans-gfg.webp)
+
+*The two clustering families, and they work in opposite ways. **Top — hierarchical (agglomerative):** start with **every point as its own cluster**, repeatedly **merge the two closest clusters**, and stop when one cluster remains. The result is a **dendrogram**, and the **height of each horizontal bar is the distance at which that merge happened** — so you choose the number of clusters *afterwards*, by **cutting the dendrogram at a chosen height**, which is this method's big advantage: **k does not have to be decided in advance**. (Divisive hierarchical clustering is the same thing top-down.) **Bottom — K-means:** you **must choose k first**; the algorithm then places k **centroids**, assigns every point to its **nearest centroid**, recomputes each centroid as the **mean of its members**, and repeats until nothing moves. It is **much faster, O(n·k·i) against hierarchical's O(n³)**, which is why it is used on large data — but it is **sensitive to the initial centroid positions** (hence **k-means++**) and to outliers, and it **assumes roughly spherical, equal-sized clusters**. To pick k, use the **elbow method** (plot within-cluster sum of squares against k and look for the bend) or the **silhouette score**. Both are **unsupervised** — no labels anywhere. (Diagrams: GeeksforGeeks, "Hierarchical Clustering" and "K-Means Clustering".)*
 Agglomerative clustering keeps merging the closest pair until everything is one tree.
 
 ### Common exam traps & quick MCQ facts
@@ -2283,16 +2273,11 @@ Different model types (e.g. decision tree, logistic regression, neural network) 
 - Good: higher accuracy, less overfitting, more stable.
 - Bad: slower to train and run, harder to explain (less interpretable), more memory.
 
-```mermaid
-flowchart LR
-  D["Training data"] --> W1["Weak learner 1"]
-  D --> W2["Weak learner 2"]
-  D --> W3["Weak learner 3"]
-  W1 --> V["Vote / average"]
-  W2 --> V
-  W3 --> V
-  V --> S["Strong learner output"]
-```
+![Bagging: three different subsets of the training data each train their own base model in parallel, and their outputs are combined by most-frequent or average prediction](images/bagging-gfg.webp)
+
+![Boosting: a base model is trained and makes a prediction, the training data is then modified based on that prediction and fed to the next model, and so on in sequence](images/boosting-gfg.webp)
+
+***Ensemble learning** means combining several **weak learners** — models only slightly better than guessing — into one **strong learner**, and the two ways of doing it are genuinely different. **Bagging (top)** trains the models **in parallel**, each on a **different random subset of the data drawn with replacement (bootstrap)**, then combines them by **voting (classification) or averaging (regression)**. Because the models are independent and their errors cancel, bagging **reduces variance**, which is exactly what an overfitting model needs — **Random Forest** is bagging applied to decision trees, with the extra twist of also sampling features at each split. **Boosting (bottom)** trains them **sequentially**, and the arrow between stages is the point: **each new model is trained on data reweighted to emphasise what the previous model got wrong**. That **reduces bias** and usually gives higher accuracy, at the cost of being **slower (it cannot be parallelised) and more prone to overfitting noisy data** — **AdaBoost, Gradient Boosting and XGBoost** are the names. The exam contrast in one line: **bagging is parallel and fights variance; boosting is sequential and fights bias**. The third method, **stacking**, trains a meta-model to combine the others' outputs. (Diagrams: GeeksforGeeks, "A Comprehensive Guide to Ensemble Learning".)*
 Many small models vote together. The crowd is better than one member.
 
 ### Common exam traps & quick MCQ facts
@@ -2389,13 +2374,9 @@ GfG breast-cancer demo accuracy ≈ 96.49%.
 | Loss | MSE | Log loss (cross-entropy) |
 | Why not use linear for classes? | Output can go below 0 or above 1 | Sigmoid keeps it in 0–1 |
 
-```mermaid
-flowchart LR
-  X["Features X"] --> Z["z = w.X + b"]
-  Z --> S["Sigmoid"]
-  S --> P["Probability"]
-  P --> C["Class by threshold 0.5"]
-```
+![Linear regression versus logistic regression: linear regression predicts continuous values with a best-fit straight line and solves regression problems, while logistic regression predicts categorical classes with a sigmoid S-curve and solves classification problems](images/logistic-vs-linear-gfg.webp)
+
+*Despite the shared name, **only one of these is a regression algorithm**. **Linear regression** fits a **straight line, y = wX + b**, and predicts a **continuous number** — a house price, a temperature; it is judged by **MSE / RMSE / R²**. **Logistic regression** takes the same `z = w·X + b` but pushes it through the **sigmoid function σ(z) = 1/(1+e⁻ᶻ)**, which squashes any input into the **range 0 to 1** — so the output is a **probability**, and a **threshold (normally 0.5)** turns it into a class. **It is a classification algorithm**, judged by **accuracy, precision, recall and F1**, and trained with **log loss / cross-entropy**, not MSE. That naming trap is the single most common question on this topic. The reason the S-curve is needed is visible in the picture: a straight line would happily predict a probability of 1.4 or −0.2, which is meaningless. Logistic regression comes in **binary**, **multinomial** (three or more unordered classes, via softmax) and **ordinal** forms, and its own appeal is that the **coefficients remain interpretable** — you can say how much each feature pushes the odds up or down, which is why it is still standard in credit scoring and medical risk models. (Diagram: GeeksforGeeks, "Understanding Logistic Regression".)*
 Logistic regression is a linear model followed by a sigmoid that turns the score into a probability.
 
 ### Common exam traps & quick MCQ facts
@@ -2496,14 +2477,9 @@ User gives input → stored as facts in working memory → inference engine find
 - Uses: medical diagnosis, fraud and credit scoring, tech support, production planning, tutoring.
 - Weak: no automatic learning, needs regular knowledge updates, struggles outside its narrow domain (not from GfG).
 
-```mermaid
-flowchart LR
-  U["User"] --> UI["User interface"]
-  UI --> IE["Inference engine"]
-  KB["Knowledge base"] --> IE
-  IE --> EX["Explanation module"]
-  IE --> UI
-```
+![Expert system architecture: knowledge from an expert user feeds the knowledge base, which exchanges information with the inference engine, which communicates through the user interface with a non-expert user](images/expert-system-arch-gfg.webp)
+
+*The architecture, and the three boxes in the middle are the exam answer. The **knowledge base** stores the domain facts and **IF-THEN rules** — it is *what the system knows*. The **inference engine** is the **reasoning part**: it applies those rules to the user's facts to reach a conclusion, either by **forward chaining** (from the known facts towards a conclusion — data-driven, good for monitoring) or **backward chaining** (from a hypothesis back to the facts that would support it — goal-driven, good for diagnosis). The **user interface** lets a **non-expert** ask questions in ordinary terms. Two components not drawn here are regularly asked about: the **explanation module**, which answers "why did you conclude that?" by showing the chain of rules used — this is what makes expert systems **transparent, unlike a neural network** — and the **knowledge acquisition module**, through which the **knowledge engineer** loads what the human expert knows. Note the two different people in the picture: the **expert** supplies the knowledge **once**, while the **non-expert user** consults the system **many times** — capturing scarce expertise and making it reusable is the entire business case. (Diagram: GeeksforGeeks, "Expert Systems".)*
 The inference engine combines the user's facts with the knowledge base and can explain its answer.
 
 ### Common exam traps & quick MCQ facts
@@ -2591,14 +2567,24 @@ Voice assistants (Siri, Alexa, Google Assistant), chatbots, spam filters, auto-c
 ### Why NLP is hard
 Ambiguity (one word, many meanings: "bank"), context, sarcasm, grammar differences, many languages (general knowledge point, not from GfG).
 
-```mermaid
-flowchart LR
-  A["Raw text / speech"] --> B["Pre-processing"]
-  B --> C["Analysis: POS, NER"]
-  C --> D["Embeddings"]
-  D --> E["Model"]
-  E --> F["Output: translation, reply"]
-```
+| Stage | What it does | Terms you must know |
+|---|---|---|
+| **1. Pre-processing** | break the text up and normalise it | **tokenisation** (split into words/sub-words), **stop-word removal** (the, is, and), **stemming** (chop to a crude root: *studies → studi*) vs **lemmatisation** (reduce to a real dictionary word: *studies → study*), lower-casing |
+| **2. Linguistic analysis** | label what each token is and does | **POS tagging** (noun, verb, adjective), **NER** (Named Entity Recognition — person, place, organisation, date), **parsing** (sentence structure) |
+| **3. Representation** | turn words into numbers | **Bag of Words**, **TF-IDF**, and **word embeddings** (Word2Vec, GloVe, BERT) — embeddings are the advance, because they place **similar words near each other in vector space** |
+| **4. Model** | do the actual task | classification, sequence-to-sequence, transformer |
+| **5. Output** | translation, summary, sentiment, chatbot reply, speech | — |
+
+**The classical linguistic levels**, which exams ask for by name: **lexical** (words),
+**syntactic** (grammar and structure), **semantic** (meaning), **discourse** (how sentences
+relate) and **pragmatic** (meaning in context). **NLU** (understanding) and **NLG**
+(generation) are the two halves of NLP.
+
+**Why NLP is hard** is itself a question: human language is full of **ambiguity** — lexical
+(*bank* = riverbank or financial institution), syntactic (*I saw the man with the telescope*)
+and referential (what does *it* refer to?) — plus sarcasm, idiom and context. **Bangla adds
+its own difficulties**: a rich inflectional morphology, compound words and comparatively
+little annotated training data.
 Text is cleaned, understood, turned into numbers, processed by a model, and turned back into useful output.
 
 ### Common exam traps & quick MCQ facts
@@ -2700,13 +2686,32 @@ Loss and activation summary (GfG):
 | Neural network | Cross-entropy | ReLU + softmax |
 | SVM | Hinge loss | Linear |
 
-```mermaid
-flowchart LR
-  F["Forward pass"] --> L["Compute loss"]
-  L --> B["Backward pass: gradients"]
-  B --> U["Gradient descent: update weights"]
-  U --> F
-```
+| Step | What happens | The formula |
+|---|---|---|
+| **1. Forward pass** | inputs flow through the layers and produce a prediction | ŷ = f(W·x + b), layer by layer |
+| **2. Compute loss** | measure how wrong the prediction is | **MSE** for regression, **cross-entropy** for classification |
+| **3. Backward pass** | work out **how much each weight contributed to the error**, using the **chain rule** | ∂L/∂w for every weight |
+| **4. Update** | nudge every weight **against** its gradient | **w ← w − η · ∂L/∂w**, where **η is the learning rate** |
+| **5. Repeat** | one pass over all the training data is an **epoch**; repeat for many epochs | |
+
+**Keep the two names apart** — this is the usual trap: **backpropagation computes the
+gradients; gradient descent uses them to update the weights.** They are separate steps in
+the same loop.
+
+**The learning rate η is the hyperparameter that matters most.** Too **large** and the
+updates overshoot the minimum and the loss diverges; too **small** and training crawls or
+stalls in a local minimum.
+
+| Variant | How much data per update | Trade-off |
+|---|---|---|
+| **Batch GD** | the **whole dataset** | stable but slow, and needs all data in memory |
+| **Stochastic GD (SGD)** | **one sample** | very fast updates, very noisy path |
+| **Mini-batch GD** | a batch of **32-256** | **the practical standard** — stable enough and fast |
+
+**Adam, RMSProp and Momentum** are improved optimisers that adapt the step size as they go.
+The classic failure mode in deep networks is the **vanishing gradient** — with sigmoid or
+tanh activations the gradient shrinks towards zero as it is propagated back, so early layers
+stop learning; **ReLU**, **batch normalisation** and **residual connections** are the fixes.
 Every training loop does: predict, measure error, find gradients, update, repeat.
 
 ### Common exam traps & quick MCQ facts
@@ -2774,11 +2779,9 @@ Model B has the lowest total error → best generalisation.
 | High bias | More complex model, more features, less regularisation, train longer, boosting |
 | High variance | More data, simpler model, regularisation, bagging / random forest, dropout, early stopping |
 
-```mermaid
-flowchart LR
-  A["Simple model: high bias, low variance"] --> B["Balanced: lowest total error"]
-  B --> C["Complex model: low bias, high variance"]
-```
+![A graph of error against model complexity: bias squared falls as complexity rises, variance rises, and total error is a U-shaped curve whose minimum marks the optimal model complexity](images/bias-variance-gfg.webp)
+
+*Why you cannot simply keep making a model more complex. **Bias² falls** as complexity rises — a richer model can represent the true pattern better. **Variance rises** — a richer model reacts more to the particular training sample it happened to see. **Total error = Bias² + Variance + irreducible error**, and because one term falls while the other rises, the total is **U-shaped**, with a **minimum at the optimal complexity**. Everything left of that dip is **under-fitting (high bias)**: the model is too simple, and it is wrong in the same way every time. Everything right of it is **over-fitting (high variance)**: the model is too flexible, and it would give a noticeably different answer if trained on a different sample. The **irreducible error** is noise in the data itself and **no model can remove it**, which is why the curve never touches zero. How to recognise each from results: **high bias shows as poor accuracy on both training and test data; high variance shows as excellent training accuracy with poor test accuracy**. Typical high-bias models are linear and logistic regression; typical high-variance ones are deep decision trees, KNN with K = 1 and large neural networks. **Regularisation, bagging and more data pull variance down; a more complex model or better features pull bias down.** (Diagram: GeeksforGeeks, "Bias vs Variance in Machine Learning".)*
 Move along this line until the total error is minimum.
 
 ### Common exam traps & quick MCQ facts
@@ -2893,13 +2896,9 @@ print(svm.predict([[14.0, 20.0]]))   # predict the class of a new point
 - **Bad:** slow training on huge data; hard to tune kernel and C; weak with noise and heavily overlapping classes; hard to interpret; sensitive to feature scaling.
 - **Uses:** image classification, face detection, gene/protein classification, spam vs not spam, text categorisation, handwriting recognition.
 
-```mermaid
-flowchart LR
-    D["Labelled data"] --> H["Find hyperplane"]
-    H --> M["Maximise margin using support vectors"]
-    M --> K["Kernel for non-linear data"]
-    K --> P["Predict class"]
-```
+![Support Vector Machine: two classes of points separated by three parallel lines L1, L2 and L3, with arrows showing the margin measured from the central decision boundary out to the nearest points of each class](images/svm-gfg.webp)
+
+*Many lines can separate these two classes — **SVM picks the one with the widest gap**. The middle line (L2) is the **hyperplane**, the actual decision boundary; the two outer lines touch the **closest points of each class**, and those points are the **support vectors**. The distance between the outer lines is the **margin**, and SVM's whole objective is to **maximise it**, because the widest gap generalises best to unseen data. The crucial consequence: **only the support vectors determine the boundary** — move or delete any other point and nothing changes, which is why SVM is memory-efficient and robust to far-away outliers. Two more ideas complete the picture. A **soft margin** (controlled by **C**) allows a few points to sit inside the margin or on the wrong side, trading training accuracy for a better boundary — a **large C means a hard margin and risks overfitting, a small C means a wider, more tolerant margin**. And for data that **no straight line can split**, the **kernel trick** maps it into a higher-dimensional space where it becomes linearly separable, **without ever computing those coordinates** — **linear, polynomial and RBF** are the usual kernels. SVM is strong on **high-dimensional data with few samples** (text classification) but **slow on very large datasets**. (Diagram: GeeksforGeeks, "Support Vector Machine Algorithm".)*
 SVM draws the widest possible street between two classes.
 
 ### Common exam traps & quick MCQ facts
@@ -3039,13 +3038,29 @@ print(model.score(X_te, y_te))   # accuracy on test data
 | Needs independence | Yes | No | No |
 | Small data | Works well | Needs more | Overfits |
 
-```mermaid
-flowchart LR
-    F["Features X"] --> L["Likelihood P(X given y)"]
-    Pr["Prior P(y)"] --> Po["Posterior"]
-    L --> Po
-    Po --> C["Pick the highest class"]
-```
+| Term | Meaning | In the spam example |
+|---|---|---|
+| **Prior** P(y) | how common the class is **before looking at the evidence** | 40% of all mail is spam |
+| **Likelihood** P(X\|y) | how likely these features are **given** that class | how often "lottery" appears **in spam** |
+| **Evidence** P(X) | how likely the features are overall | how often "lottery" appears in any mail |
+| **Posterior** P(y\|X) | what we want: the probability of the class **given** the evidence | probability this mail is spam, given its words |
+
+**Bayes' theorem:** **P(y\|X) = P(X\|y) · P(y) ÷ P(X)**. Because P(X) is the same for every
+class, the classifier simply computes **P(X\|y) · P(y)** for each class and **picks the
+largest**.
+
+**Where the word "naive" comes from** — and this is the standard question: the algorithm
+assumes **all features are conditionally independent of each other given the class**, so that
+P(x₁, x₂, … \| y) can be computed as the simple product P(x₁\|y)·P(x₂\|y)… That assumption is
+**almost always false in real data** ("New" and "York" are hardly independent), yet the
+classifier **still works remarkably well in practice**, especially for text.
+
+**The zero-frequency problem** is the other examinable detail: if a word never appeared with
+a class in training, its probability is 0 and **the whole product collapses to zero** — fixed
+by **Laplace (add-one) smoothing**. Naive Bayes is **extremely fast, needs little training
+data and handles high dimensions well**, which is why it is the classic choice for **spam
+filtering, sentiment analysis and document classification**. The variants are **Multinomial**
+(word counts), **Bernoulli** (word present or absent) and **Gaussian** (continuous features).
 Multiply the prior with each feature's likelihood, then choose the most likely class.
 
 ### Common exam traps & quick MCQ facts
@@ -3163,12 +3178,21 @@ Line by line: train a random forest; build a LIME explainer with feature and cla
 - An explanation may be an approximation, not the true reasoning (not from GfG).
 - Trade-off: accuracy vs interpretability.
 
-```mermaid
-flowchart LR
-    M["Black-box model"] --> P["Prediction"]
-    M --> X["Explanation algorithm: LIME or SHAP"]
-    X --> U["Human-readable reason"]
-```
+| | What it gives you |
+|---|---|
+| **The black-box problem** | a deep model can be **highly accurate yet unable to say why** — millions of weights with no human-readable rule behind them |
+| **Why it matters** | in **credit scoring, medical diagnosis, hiring and criminal justice**, an unexplained decision is **legally and ethically unacceptable**; the EU **GDPR** carries a "right to explanation" |
+| **LIME** (Local Interpretable Model-agnostic Explanations) | explains **one prediction at a time** by fitting a **simple model around that single case** — "this loan was refused *mainly because* of income and existing debt" |
+| **SHAP** (SHapley Additive exPlanations) | uses **game theory** to assign each feature a **fair share of the credit** for the prediction; slower than LIME but **consistent, and works both per-case and overall** |
+| **Other approaches** | feature-importance scores, **partial dependence plots**, **attention maps / saliency maps** for images and text, **counterfactuals** ("had your income been X, the answer would have changed") |
+
+**The trade-off to state in an answer:** **accuracy and interpretability usually pull against
+each other.** Linear regression, logistic regression, decision trees and rule-based expert
+systems are **inherently interpretable** but less powerful; **deep neural networks, random
+forests and gradient-boosted ensembles** are more accurate but opaque. XAI is the attempt to
+get an explanation out of the second group **without giving up their accuracy** — either by
+wrapping them in a **post-hoc** explainer like LIME or SHAP, or by choosing a **glass-box**
+model where the law or the risk demands it.
 XAI adds a layer that tells the user why the model decided that way.
 
 ### Common exam traps & quick MCQ facts
@@ -3283,14 +3307,26 @@ FOL limits: expensive for large knowledge bases; cannot handle uncertainty witho
 
 ### Putting human knowledge in a computer (flow)
 
-```mermaid
-flowchart LR
-    H["Human expert knowledge"] --> A["Knowledge acquisition"]
-    A --> R["Representation: rules, frames, logic"]
-    R --> K["Knowledge base"]
-    K --> I["Inference engine"]
-    I --> O["Answer"]
-```
+| Representation scheme | What it looks like | Best for |
+|---|---|---|
+| **Production rules** | **IF condition THEN action** | expert systems, diagnosis — simple and very easy to explain |
+| **Semantic network** | a **graph of concepts joined by labelled relations** (*canary → is-a → bird → can → fly*) | taxonomies and **inheritance** of properties |
+| **Frames** | a record of **slots and values** for a stereotyped situation (a *Hotel Room* frame with slots for bed, price, floor), with **default values** | object-like, structured knowledge |
+| **Predicate / first-order logic** | `∀x Bird(x) → Flies(x)` | precise, **formally provable** reasoning; quantifiers let you say things propositional logic cannot |
+| **Scripts** | a stereotyped **sequence of events** (what happens when you visit a restaurant) | understanding narrative and context |
+
+**The pipeline is the same in every case:** a **knowledge engineer** extracts what the human
+expert knows (**knowledge acquisition** — the hardest and most expensive step, the famous
+**bottleneck**), encodes it in one of the schemes above into the **knowledge base**, and the
+**inference engine** then derives new facts from it — by **forward chaining** (facts →
+conclusion, data-driven) or **backward chaining** (goal → supporting facts, which is how
+**Prolog** works).
+
+**Propositional vs first-order logic** is a standard comparison: propositional logic deals
+only in whole statements that are true or false, while **first-order (predicate) logic adds
+objects, predicates and the quantifiers ∀ and ∃**, so it can express "*every* bird flies"
+rather than needing one proposition per bird. The practical requirements of any scheme are
+that it be **expressive, efficient to reason with, and easy to modify**.
 Knowledge is collected from experts, written in a formal form, stored in a knowledge base, and used by an inference engine to give answers.
 
 ### Properties of a good KR scheme (not from GfG)
@@ -3418,13 +3454,9 @@ Accuracy, **precision** (of predicted positives, how many are right), **recall**
 - **Good:** fast, tireless, consistent; high accuracy; handles large visual data; CNNs are GPU-friendly and robust to noise/variation; automates inspection.
 - **Limits:** bad light, shadows, glare; hidden (occluded) objects; cluttered backgrounds; needs **large labelled data**; fails when test images differ from training images; heavy computation; low interpretability (see XAI).
 
-```mermaid
-flowchart LR
-    I["Image"] --> P["Pre-process"]
-    P --> F["Convolution and Pooling"]
-    F --> D["Fully connected"]
-    D --> O["Class or objects"]
-```
+![A CNN pipeline: an input image passes through repeated convolution-plus-ReLU and pooling stages producing feature maps, is flattened, and goes through a fully connected layer to produce class probabilities](images/cnn-working-gfg.webp)
+
+*A CNN read left to right, in its two labelled halves. **Feature extraction** is the repeated pattern **convolution → ReLU → pooling**. A **convolution** slides a small **filter/kernel** over the image and produces a **feature map** that responds to one pattern — an edge, a corner, later a texture or a face part; the deeper you go, the more abstract the features become. **ReLU** adds the non-linearity. **Pooling (usually max pooling)** shrinks each feature map, which cuts computation and gives **translation invariance** — the object is recognised wherever it appears in the frame. Then **classification**: the final maps are **flattened** into a vector and passed through **fully connected layers** and a softmax to give a probability per class (0.3, 0.1, 0.2, 0.9 here). The reason CNNs beat plain neural networks on images is **parameter sharing** — the same filter is reused across the whole image, so a CNN needs **far fewer weights** than a fully connected network on the same pixels, which would need one weight per pixel per neuron. Terms that get asked: **stride** (how far the filter moves), **padding** (keeping the output size), **filter/kernel size**, and the fact that **CNNs are for spatial data (images) while RNNs/LSTMs are for sequential data (text, speech, time series)**. (Diagram: GeeksforGeeks, "Introduction to Convolution Neural Network".)*
 A CNN reads an image layer by layer, from edges to whole objects.
 
 ### Common exam traps & quick MCQ facts
@@ -3582,13 +3614,25 @@ Any imputer or scaler must be **fit only on the training data**, then applied un
 
 Featuretools (automatic feature creation), TPOT (pipeline search using genetic algorithms), DataRobot, Alteryx, H2O.ai; in Python: pandas, scikit-learn.
 
-```mermaid
-flowchart LR
-    R["Raw data"] --> C["Clean"]
-    C --> T["Transform and scale"]
-    T --> S["Select or extract"]
-    S --> M["Model"]
-```
+| Stage | What you do | Techniques |
+|---|---|---|
+| **1. Clean** | handle **missing values**, **outliers**, duplicates and inconsistent entries | drop rows, or **impute** with the mean/median/mode; detect outliers by **IQR** or **z-score** |
+| **2. Transform** | put every feature on a comparable footing and encode non-numeric ones | **normalisation (min-max, to 0-1)** vs **standardisation (z-score, mean 0 and SD 1)**; **one-hot encoding** for unordered categories, **label encoding** for ordered ones; log transforms for skewed data |
+| **3. Select or extract** | cut the feature count down | **selection keeps a subset of the original features** (filter, wrapper, embedded methods); **extraction builds new combined features** (**PCA**, LDA) |
+| **4. Engineer new features** | create features the raw data does not contain | date → day-of-week, price and quantity → total, text → TF-IDF |
+| **5. Model** | feed the prepared matrix to the algorithm | — |
+
+**The distinction that is actually examined is selection versus extraction**: selection
+**keeps original features and discards the rest**, so the result stays interpretable;
+extraction **creates new features as combinations of the old ones**, which is more powerful
+but **loses real-world meaning** — after PCA you can no longer point at an axis and call it
+"income".
+
+**Which models need scaling** is the other one: **distance- and gradient-based algorithms do
+— KNN, K-means, SVM, PCA and neural networks**; **tree-based ones do not — decision trees,
+random forest and gradient boosting are unaffected by feature scale.** And the step everyone
+forgets: **fit the scaler on the training set only**, then apply it to validation and test,
+or you have leaked information from data the model should not have seen.
 Good features make a simple model strong.
 
 ### Common exam traps & quick MCQ facts
@@ -3697,13 +3741,26 @@ Trustworthy and fair systems; fewer legal and regulatory problems; equal access 
 
 AI-based auditing tools that check fairness automatically; globally unified guidelines; better explainability research; ethical certification of products; real-time monitoring for violations; human-AI collaboration frameworks.
 
-```mermaid
-flowchart LR
-    D["Diverse data"] --> M["Model"]
-    M --> A["Audit and fairness check"]
-    A --> H["Human oversight"]
-    H --> U["Trusted AI"]
-```
+| Principle | What it demands | What goes wrong without it |
+|---|---|---|
+| **Fairness** | the model must not disadvantage people by **gender, race, religion or region** | Amazon's scrapped recruiting tool learned from ten years of mostly male CVs and **downgraded women's applications** |
+| **Transparency / explainability** | the reason for a decision must be **available to the person affected** | an unexplainable loan refusal cannot be appealed |
+| **Accountability** | a **named human or organisation** is answerable for the outcome | "the algorithm decided" is not a defence |
+| **Privacy** | training data must be collected and used lawfully, minimised and protected | models can **leak personal data** they memorised |
+| **Safety and reliability** | the system must behave predictably, and fail safely | medical and driving systems |
+| **Human oversight** | a person reviews or can override consequential decisions | **human-in-the-loop** for anything affecting rights, money or health |
+
+**Where bias actually comes from** — and the answer is almost never the algorithm itself:
+**historical bias** (the past data reflects past discrimination, and the model faithfully
+reproduces it), **representation bias** (a group is under-represented in the training set, so
+accuracy is worse for them — the documented cause of poor face recognition on darker skin),
+**measurement bias** (the chosen proxy does not measure what you think — using arrests as a
+proxy for crime), and **deployment bias** (a model used on a population it was not trained
+for). The remedies run the length of the pipeline: **diverse and representative data**,
+**fairness metrics** measured per group rather than only in aggregate, **regular audits**,
+**documentation** (model cards, datasheets) and **human oversight**. The underlying truth to
+state plainly: **a model learns the world as the data describes it, so biased data produces a
+biased model, and no amount of accuracy makes that acceptable.**
 Fair AI needs good data, checking, and humans in the loop.
 
 ### Common exam traps & quick MCQ facts
