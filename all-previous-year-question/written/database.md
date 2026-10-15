@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 20 subtopics · 308 questions
+**Table of Contents** — 20 subtopics · 310 questions
 
-- [SQL Queries (97)](#sql-queries-97)
-  - [SQL Query Writing Practice (83)](#sql-query-writing-practice-83)
+- [SQL Queries (98)](#sql-queries-98)
+  - [SQL Query Writing Practice (84)](#sql-query-writing-practice-84)
   - [SQL Output Analysis & Query Tracing (8)](#sql-output-analysis--query-tracing-8)
   - [Views, DDL & Relational Algebra Concepts (6)](#views-ddl--relational-algebra-concepts-6)
 - [Keys in DBMS (34)](#keys-in-dbms-34)
@@ -29,15 +29,15 @@
 - [Database Connectivity (JDBC) (2)](#database-connectivity-jdbc-2)
 - [Relational Keys (Candidate, Super, Primary, Foreign Key) (1)](#relational-keys-candidate-super-primary-foreign-key-1)
 - [Indexing in DBMS (1)](#indexing-in-dbms-1)
-- [Keys, Constraints & Database Objects (0)](#keys-constraints--database-objects-0)
+- [Keys, Constraints & Database Objects (1)](#keys-constraints--database-objects-1)
 
 <!-- TOC END -->
 
 ---
 
-## SQL Queries (97)
+## SQL Queries (98)
 
-### SQL Query Writing Practice (83)
+### SQL Query Writing Practice (84)
 
 1. Consider the following relation: **Employee(EmpID, Name, Department, Salary)**. Write an SQL query to retrieve the **Department**, the **total number of employees**, and the **average salary** for each department. The output should display one record for each department. [SO IT 25-07-2026]
 
@@ -404,6 +404,13 @@ i) Find first name of all customer whose order type is as ‘B’ on March 15, 2
 
 83. **Given the Student and Course tables:** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 a. Find student information. b. Find the courses and the number of students where enrollment is less than or equal to 30.
+
+84. **Consider a database table named Student with the following attributes: student_name (name of the student), gender (gender, M or F), class_code (class identifier) and test_score (marks obtained in the test).** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+(i) Retrieve all details of male students who were absent from the test. (ii) Retrieve the names and marks of all students who passed the examination, considering that a student passes if test_score > 40. (iii) Display the minimum, average and maximum test scores for each class.
+
+    ```
+       Student (student_name, gender, class_code, test_score)
+    ```
 
 ### SQL Output Analysis & Query Tracing (8)
 
@@ -1053,6 +1060,6 @@ SELECT *FROM students ORDER BY ID, NAME DESC
 
 1. **সূচকের ধরন কি? এখানে প্রশ্নের উত্তর বিষয়ভিত্তিক প্রকার লেখ।** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
 
-## Keys, Constraints & Database Objects (0)
+## Keys, Constraints & Database Objects (1)
 
-**(d) What are the purpose of Primary Key and Foreign Key in context with ‘Relational Database’? Write in short with examples. [5 marks]** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 334-335]]*
+1. **(d) What are the purpose of Primary Key and Foreign Key in context with ‘Relational Database’? Write in short with examples. [5 marks]** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 334-335]]*

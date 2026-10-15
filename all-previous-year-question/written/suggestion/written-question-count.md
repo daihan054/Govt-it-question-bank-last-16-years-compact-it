@@ -1,16 +1,16 @@
 # Written Question Count (Last 16 Years)
 
 Category and subcategory wise question count from every written paper in the [`written/`](../) folder.
-Sorted by count, highest first. Total **3443** questions.
+Sorted by count, highest first. Total **3458** questions.
 
 ## IT questions
 
-Total: **2874** questions.
+Total: **2889** questions.
 
 | Category | Subcategory | Questions |
 |---|---|---|
-| **Computer Networks** | **— all subcategories —** | **547** |
-| | Subnetting & IP Addressing | 120 |
+| **Computer Networks** | **— all subcategories —** | **549** |
+| | Subnetting & IP Addressing | 122 |
 | | OSI & TCP/IP Reference Model | 57 |
 | | Networking Fundamentals & Terminology | 32 |
 | | Networking Devices | 24 |
@@ -43,8 +43,8 @@ Total: **2874** questions.
 | | Address Resolution (ARP & RARP) | 2 |
 | | VLANs & Subnetting Comparison | 2 |
 | | High Availability & Redundancy Protocols (VRRP, HSRP) | 1 |
-| **Database** | **— all subcategories —** | **308** |
-| | SQL Queries | 97 |
+| **Database** | **— all subcategories —** | **310** |
+| | SQL Queries | 98 |
 | | Keys in DBMS | 34 |
 | | DBMS Architecture & Features | 26 |
 | | ER Diagram & Database Design | 26 |
@@ -63,7 +63,7 @@ Total: **2874** questions.
 | | Database Connectivity (JDBC) | 2 |
 | | Relational Keys (Candidate, Super, Primary, Foreign Key) | 1 |
 | | Indexing in DBMS | 1 |
-| | Keys, Constraints & Database Objects | 0 |
+| | Keys, Constraints & Database Objects | 1 |
 | **C Programming** | **— all subcategories —** | **302** |
 | | Basic Programs & Control Statements | 135 |
 | | Output Tracing & Control Flow | 57 |
@@ -75,9 +75,9 @@ Total: **2874** questions.
 | | File Handling | 4 |
 | | Pointers | 4 |
 | | Command Line Arguments & Basic Programs | 1 |
-| **Operating System** | **— all subcategories —** | **209** |
+| **Operating System** | **— all subcategories —** | **211** |
 | | Linux / Unix Commands & Administration | 48 |
-| | CPU Scheduling Algorithms | 26 |
+| | CPU Scheduling Algorithms | 27 |
 | | OS Concepts & System Software | 24 |
 | | Deadlock & Resource Allocation | 23 |
 | | Memory Management & Paging | 18 |
@@ -90,7 +90,7 @@ Total: **2874** questions.
 | | Windows & System Administration | 5 |
 | | Process Synchronization & Concurrency | 4 |
 | | Deadlock & Concurrency Control | 2 |
-| | Linux, Shell & System Commands | 0 |
+| | Linux, Shell & System Commands | 1 |
 | **Computer Fundamentals** | **— all subcategories —** | **208** |
 | | Computer Fundamentals & Acronyms | 114 |
 | | ICT in Society & Governance | 24 |
@@ -102,7 +102,7 @@ Total: **2874** questions.
 | | Quantum Computing & Emerging Technologies | 3 |
 | | Digital Banking & Financial Inclusion | 2 |
 | | User Interfaces (CLI vs GUI) | 1 |
-| **Computer & Network Security** | **— all subcategories —** | **199** |
+| **Computer & Network Security** | **— all subcategories —** | **200** |
 | | Social Engineering & Cyber Attacks | 33 |
 | | Cryptography | 31 |
 | | Firewalls & Network Defense | 20 |
@@ -112,7 +112,7 @@ Total: **2874** questions.
 | | Cryptography & Network Security | 14 |
 | | Security Protocols (SSL/TLS, HTTPS) | 12 |
 | | Cyber Crime & Security | 10 |
-| | Security Principles (CIA Triad) | 8 |
+| | Security Principles (CIA Triad) | 9 |
 | | VPN & Tunneling Protocols (IPsec, SSL VPN) | 6 |
 | | Critical Information Infrastructure (CII) & Cyber Governance | 3 |
 | | Cryptography & Network Security Scenarios | 3 |
@@ -129,9 +129,9 @@ Total: **2874** questions.
 | | 2's Complement & Binary Arithmetic | 4 |
 | | Number Systems & Codes | 3 |
 | | Finite State Machines (FSM) | 1 |
-| **Software Engineering** | **— all subcategories —** | **156** |
+| **Software Engineering** | **— all subcategories —** | **158** |
 | | SDLC Phases & Models | 48 |
-| | Software Testing & Evaluation | 41 |
+| | Software Testing & Evaluation | 42 |
 | | UML Diagrams (Class, Use Case, Sequence) | 14 |
 | | Software Architecture & Design Patterns (MVC) | 13 |
 | | Software Requirements Engineering | 10 |
@@ -144,7 +144,7 @@ Total: **2874** questions.
 | | Open Source Software & Licensing | 2 |
 | | CI/CD & DevOps Methodologies | 1 |
 | | UI/UX Design | 1 |
-| | Software Design, Architecture & Patterns | 0 |
+| | Software Design, Architecture & Patterns | 1 |
 | **Algorithm** | **— all subcategories —** | **146** |
 | | Sorting Algorithms & Complexity | 40 |
 | | Graph Traversal Algorithms (BFS & DFS) | 17 |
@@ -161,7 +161,7 @@ Total: **2874** questions.
 | | Heap & Priority Queue | 2 |
 | | Huffman Coding & Data Compression | 1 |
 | | NP-Completeness & Complexity Reduction | 1 |
-| **Microprocessor & Computer Architecture** | **— all subcategories —** | **139** |
+| **Microprocessor & Computer Architecture** | **— all subcategories —** | **140** |
 | | Microprocessor Architecture & Functions | 38 |
 | | Memory Hierarchy & Storage | 27 |
 | | RAID Architecture & Storage | 15 |
@@ -169,13 +169,13 @@ Total: **2874** questions.
 | | Secondary Storage (HDD vs SSD) | 10 |
 | | Instruction Pipelining & Hazards | 9 |
 | | Assembly Language & Addressing Modes | 8 |
-| | CPU Performance & Instruction Cycle | 6 |
+| | CPU Performance & Instruction Cycle | 7 |
 | | Multi-Core & Multi-Threading | 5 |
 | | RISC vs CISC Architecture | 4 |
 | | 8085 Microprocessor & Edge Computing | 3 |
-| **Object Oriented Programming (OOP)** | **— all subcategories —** | **129** |
+| **Object Oriented Programming (OOP)** | **— all subcategories —** | **130** |
 | | OOP Concepts (Inheritance & Polymorphism) | 55 |
-| | Java Programming & Methods | 18 |
+| | Java Programming & Methods | 19 |
 | | Class Design & Object-Oriented Modeling | 11 |
 | | OOP Concepts (Inheritance, Polymorphism, Encapsulation) | 11 |
 | | Output Tracing & Recursion | 10 |
@@ -184,8 +184,8 @@ Total: **2874** questions.
 | | Exception Handling | 4 |
 | | C++ OOP Concepts & Friend Functions | 3 |
 | | Interfaces & Abstract Classes | 2 |
-| **Data Structure** | **— all subcategories —** | **102** |
-| | Tree | 27 |
+| **Data Structure** | **— all subcategories —** | **103** |
+| | Tree | 28 |
 | | Stack | 20 |
 | | Linked List | 15 |
 | | Binary Search Tree (BST) | 9 |
@@ -203,7 +203,7 @@ Total: **2874** questions.
 | | Full Stack & Backend Web Development | 7 |
 | | CSS & Styling (Inline, Internal, External) | 4 |
 | | Web Security & Browser Same-Origin Policy (Iframe) | 2 |
-| **AI & Machine Learning** | **— all subcategories —** | **68** |
+| **AI & Machine Learning** | **— all subcategories —** | **69** |
 | | Artificial Intelligence & Machine Learning | 23 |
 | | Artificial Intelligence & Expert Systems | 8 |
 | | Deep Learning & Neural Networks (ANN, CNN, RNN) | 8 |
@@ -212,14 +212,14 @@ Total: **2874** questions.
 | | Generative AI & Explainable AI (XAI) | 5 |
 | | Supervised Learning (Decision Trees) | 4 |
 | | Advanced Machine Learning & Deep Learning (RL, DL, Federated Learning) | 3 |
+| | Overfitting, Underfitting & Model Generalization | 3 |
 | | Search Algorithms (Informed vs Uninformed Search) | 2 |
-| | Overfitting, Underfitting & Model Generalization | 2 |
 | | Association Rule Learning (Market Basket Analysis) | 1 |
 | | Clustering & Unsupervised Learning (K-Means, Hierarchical) | 1 |
-| **Electrical & Electronics** | **— all subcategories —** | **39** |
-| | Electrical Circuits & Protection Devices | 13 |
+| **Electrical & Electronics** | **— all subcategories —** | **41** |
+| | Electrical Circuits & Protection Devices | 14 |
 | | Transistors (BJT & FET) | 9 |
-| | Semiconductor Devices & Diodes | 4 |
+| | Semiconductor Devices & Diodes | 5 |
 | | Digital-to-Analog & Analog-to-Digital Converters (DAC/ADC) | 4 |
 | | AC Circuits & Power Analysis | 2 |
 | | Operational Amplifiers (Op-Amp) | 2 |

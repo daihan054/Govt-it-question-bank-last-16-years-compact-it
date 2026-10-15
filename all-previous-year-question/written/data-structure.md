@@ -1,7 +1,7 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 102 questions
+**Table of Contents** — 10 subtopics · 103 questions
 
-- [Tree (27)](#tree-27)
+- [Tree (28)](#tree-28)
 - [Stack (20)](#stack-20)
   - [Stack Operations & Expression Conversion (15)](#stack-operations--expression-conversion-15)
   - [Stack vs Queue / LIFO vs FIFO Comparison (5)](#stack-vs-queue--lifo-vs-fifo-comparison-5)
@@ -20,7 +20,7 @@
 
 ---
 
-## Tree (27)
+## Tree (28)
 
 1. Define the following terms used in tree data structures: (i) Tree, (ii) Leaf Node, (iii) Internal Node, and (iv) Height of a Tree. Provide a suitable example to illustrate each term. [SO IT 25-07-2026]
 
@@ -79,6 +79,8 @@
 26. **Making binary a tree from the given expression: 3 + ((5+9)*2)** *[BMA Signal Assistant Engineer (Computer) 2021 compact it 932 (ET: BUET)]*
 
 27. **Evaluate the prefix and postfix notation with binary tree evaluation and find out its final value.** *[DESCO Assistant Engineer (CSE) 2019 compact it 1119 (ET: BUET)]*
+
+28. **Given the following traversal sequences of a binary tree - Postorder: 4, 3, 5, 1, 7, 6, 2 and Reference (Inorder) Order: 4, 3, 1, 5, 2, 7, 6 - construct the binary tree using the given Postorder and Reference Order sequences.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
 
 ## Stack (20)
 

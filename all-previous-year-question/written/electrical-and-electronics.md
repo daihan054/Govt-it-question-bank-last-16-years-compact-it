@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 9 subtopics · 39 questions
+**Table of Contents** — 9 subtopics · 41 questions
 
-- [Electrical Circuits & Protection Devices (13)](#electrical-circuits--protection-devices-13)
-  - [Circuit Analysis & Theorems (R, I, Norton calculations) (4)](#circuit-analysis--theorems-r-i-norton-calculations-4)
-  - [Protection Devices (Fuse, MCB, Relay, Breaker) (2)](#protection-devices-fuse-mcb-relay-breaker-2)
+- [Electrical Circuits & Protection Devices (14)](#electrical-circuits--protection-devices-14)
+  - [Circuit Analysis & Theorems (R, I, Norton calculations) (5)](#circuit-analysis--theorems-r-i-norton-calculations-5)
   - [AC-DC Conversion & Transformers (3)](#ac-dc-conversion--transformers-3)
   - [Power Systems & Frequency (3)](#power-systems--frequency-3)
+  - [Protection Devices (Fuse, MCB, Relay, Breaker) (2)](#protection-devices-fuse-mcb-relay-breaker-2)
   - [Component Comparison (Battery vs Capacitor) (1)](#component-comparison-battery-vs-capacitor-1)
 - [Transistors (BJT & FET) (9)](#transistors-bjt--fet-9)
-- [Semiconductor Devices & Diodes (4)](#semiconductor-devices--diodes-4)
+- [Semiconductor Devices & Diodes (5)](#semiconductor-devices--diodes-5)
 - [Digital-to-Analog & Analog-to-Digital Converters (DAC/ADC) (4)](#digital-to-analog--analog-to-digital-converters-dacadc-4)
 - [AC Circuits & Power Analysis (2)](#ac-circuits--power-analysis-2)
 - [Operational Amplifiers (Op-Amp) (2)](#operational-amplifiers-op-amp-2)
@@ -20,9 +20,9 @@
 
 ---
 
-## Electrical Circuits & Protection Devices (13)
+## Electrical Circuits & Protection Devices (14)
 
-### Circuit Analysis & Theorems (R, I, Norton calculations) (4)
+### Circuit Analysis & Theorems (R, I, Norton calculations) (5)
 
 1. **Find the Norton equivalent circuit for a DC power supply that has a 30 V terminal voltage when delivering 400mA and a 28V terminal voltage. When delivering 600mA.** *[Dhaka WASA Assistant Maintenance Engineer (Network) 04.07.2025 compact it 1436 (ET: BUET)]*
 
@@ -32,11 +32,17 @@
 
 4. **নিচের সার্কিটের মোট রেজিস্ট্যান্স বের করে, I_3 এর কারেন্ট বের কর।** *[BREB Junior Assistant Manager (ICT) 2021 compact it 949 (ET: N/A)]*
 
-### Protection Devices (Fuse, MCB, Relay, Breaker) (2)
+5. **Consider the given multi-loop DC resistive circuit containing a 15 V source and six resistors.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+(i) Calculate the branch current I5. (ii) If the branch current I5 is measured to be 7 A, calculate the corresponding source current I0.
 
-1. Differentiate between a Fuse and a Miniature Circuit Breaker (MCB). Which one is more suitable for modern office electrical installations and why? *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
-
-2. **Write down the function of Relay, Fuse and Circuit Breaker.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 874 (ET: N/A)]*
+   ```
+         6 Ohm         2 Ohm         2 Ohm
+   +----/\/\/\----+---/\/\/\----+---/\/\/\----+
+   |              |             |             |
+ (15 V) ^ I0   [3 Ohm]       [6 Ohm]       [4 Ohm]  v I5
+   |              |             |             |
+   +--------------+-------------+-------------+--- GND
+   ```
 
 ### AC-DC Conversion & Transformers (3)
 
@@ -53,6 +59,12 @@
 2. **BREB power transmission interrupt related.** *[BREB Assistant General Manager (IT) 2021 compact it 935 (ET: N/A)]*
 
 3. **EEE related 3 math question.** *[BREB Assistant General Manager (IT) 2021 compact it 935 (ET: N/A)]*
+
+### Protection Devices (Fuse, MCB, Relay, Breaker) (2)
+
+1. Differentiate between a Fuse and a Miniature Circuit Breaker (MCB). Which one is more suitable for modern office electrical installations and why? *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
+
+2. **Write down the function of Relay, Fuse and Circuit Breaker.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 874 (ET: N/A)]*
 
 ### Component Comparison (Battery vs Capacitor) (1)
 
@@ -82,7 +94,7 @@
 
 9. **ইমিটার কারেন্টের মান 1 Amp, কালেক্টর কারেন্ট 0.95 A হলে বেইস (Base) কারেন্টের মান কত? একটি চিত্র দেওয়া ছিল!!** *[BREB Junior Assistant Manager (ICT) 2021 compact it 949 (ET: N/A)]*
 
-## Semiconductor Devices & Diodes (4)
+## Semiconductor Devices & Diodes (5)
 
 1. Explain the working principle of a PN junction diode. Draw its symbol and describe the difference between forward bias and reverse bias. *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
 
@@ -91,6 +103,19 @@
 3. **What is Diode and Inductor?** *[Bangladesh Livestock Research Institute Assistant Maintenance Engineer 20.05.2023 compact it 498 (ET: N/A)]*
 
 4. **How does LED differ from Laser Diod? What are the function of Diode?** *[BTRC Assistant Director (Technical) 2021 compact it 808 (ET: IBA)]*
+
+5. **Consider a circuit consisting of a 12 V DC source, a 330 Ohm resistor, and two parallel-connected diodes, as shown in the circuit diagram.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+(i) If the current through the diode branch is I0 = 20 mA, calculate the output voltage V0. (ii) Explain why two diodes are connected in parallel in this circuit.
+
+   ```
+       R = 330 Ohm     I0 = 20 mA
+                         ----->
+   +----/\/\/\-------+---------+---------o
+   |                 |         |
+ (12 V)             D1        D2        V0
+   |                 |         |
+   +-----------------+---------+---------o
+   ```
 
 ## Digital-to-Analog & Analog-to-Digital Converters (DAC/ADC) (4)
 

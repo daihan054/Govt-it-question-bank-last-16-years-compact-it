@@ -1,21 +1,21 @@
 <!-- TOC START -->
-**Table of Contents** — 33 subtopics · 547 questions
+**Table of Contents** — 33 subtopics · 549 questions
 
-- [Subnetting & IP Addressing (120)](#subnetting--ip-addressing-120)
-  - [Subnetting & CIDR Calculations (81)](#subnetting--cidr-calculations-81)
+- [Subnetting & IP Addressing (122)](#subnetting--ip-addressing-122)
+  - [Subnetting & CIDR Calculations (82)](#subnetting--cidr-calculations-82)
   - [IP Address Classes & Public/Private Ranges (28)](#ip-address-classes--publicprivate-ranges-28)
-  - [IP Addressing Fundamentals & Special Addresses (11)](#ip-addressing-fundamentals--special-addresses-11)
+  - [IP Addressing Fundamentals & Special Addresses (12)](#ip-addressing-fundamentals--special-addresses-12)
 - [OSI & TCP/IP Reference Model (57)](#osi--tcpip-reference-model-57)
   - [OSI Model (29)](#osi-model-29)
   - [TCP/IP Model (12)](#tcpip-model-12)
   - [OSI vs TCP/IP Comparison (7)](#osi-vs-tcpip-comparison-7)
-  - [Networking Protocols & PDU Concepts (4)](#networking-protocols--pdu-concepts-4)
   - [Off-topic / Misplaced Content (5)](#off-topic--misplaced-content-5)
+  - [Networking Protocols & PDU Concepts (4)](#networking-protocols--pdu-concepts-4)
 - [Networking Fundamentals & Terminology (32)](#networking-fundamentals--terminology-32)
 - [Networking Devices (24)](#networking-devices-24)
   - [Networking Devices (Hub, Switch, Router, Bridge, Gateway) (19)](#networking-devices-hub-switch-router-bridge-gateway-19)
-  - [Network Topology (1)](#network-topology-1)
   - [Off-topic / Misplaced (4)](#off-topic--misplaced-4)
+  - [Network Topology (1)](#network-topology-1)
 - [Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (23)](#application-layer-protocols--troubleshooting-dns-dhcp-https-23)
 - [Transport Layer (TCP & UDP) (22)](#transport-layer-tcp--udp-22)
 - [Physical Layer & Transmission Media (Cables & Wiring) (21)](#physical-layer--transmission-media-cables--wiring-21)
@@ -58,9 +58,9 @@
 
 ---
 
-## Subnetting & IP Addressing (120)
+## Subnetting & IP Addressing (122)
 
-### Subnetting & CIDR Calculations (81)
+### Subnetting & CIDR Calculations (82)
 
 1. An organization is granted the IPv4 network block 14.24.74.0/24 and needs to segment it into two subnets: Subnet A (requires 120 addresses) and Subnet B (requires 60 addresses). Allocating sequentially from the requirement first to maximize remaining address space, state only the Network Address (with its CIDR mask) and the Broadcast Address for both subnets. [SO IT 25-07-2026]
 
@@ -263,6 +263,16 @@ a) What will be the subnet mask and how many hosts belongs to every subnet. b) W
 
 81. **A /22 network is to be divided into five subnets for five departments with host requirements of 250, 250, 125, 120, and 60. Determine the network address, subnet mask, and usable host range for each subnet.** *[ICB Securities Trading Company Limited Assistant Programmer 27.06.2026 debug it (ET: N/A)]*
 
+82. **Given the base network address 192.168.10.0/24, perform Variable Length Subnet Masking (VLSM) to accommodate the following host requirements. Determine the network address and subnet mask for each subnet.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+
+    | Subnet | Required Hosts |
+    |---|---|
+    | A | 25 |
+    | B | 22 |
+    | C | 8 |
+    | D | 2 |
+    | E | 2 |
+
 ### IP Address Classes & Public/Private Ranges (28)
 
 1. (a) IP address এবং MAC/MU এর পার্থক্য লেখ।
@@ -331,7 +341,7 @@ ii) 211.10.15.4
 
 28. **Mention the public and private address ranges of IPv4 for class A, class B and class C.** *[National Skills Development Authority – NSDA Post: Assistant Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:100 GK:60, T:40 [bitbox it book 378]]*
 
-### IP Addressing Fundamentals & Special Addresses (11)
+### IP Addressing Fundamentals & Special Addresses (12)
 
 1. **Mapping between MAC to IP address?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
 
@@ -354,6 +364,24 @@ ii) 211.10.15.4
 10. **(c) What is loopback address of a computer?** *[BPSC Assistant Programmer (ICT) 2019 compact it 1143 (ET: N/A)]*
 
 11. **Define the states of the DNS (Domain Name System). How does DNS resolve a domain name into an IP address?** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 224-225]]*
+
+12. **Complete the following table by identifying the source IP address and destination IP address of each packet (P1-P5) based on the network diagram.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+
+    ```
+                                          [PC] 192.168.0.18
+                                                |
+                                           Process 4
+                                                v
+       [PC] 192.168.0.10 --- Process 1 --> [Switch] 192.168.0.15
+                         <-- Process 5 ---       |
+                                           Process 2
+                                                v
+                                        (Server) 192.168.0.17
+                                                |
+                                           Process 3
+                                                v
+                                          [PC] 192.168.0.19
+    ```
 
 ## OSI & TCP/IP Reference Model (57)
 
@@ -461,6 +489,19 @@ ii) 211.10.15.4
 
 **Explain Functionality of OSI reference model.** *[BRiCM Assistant Maintenance Engineer; Date: 24 Feburary, 2025 Exam Taker: BRiCM; Exam Type: Written [bitbox it book 40]]*
 
+### Off-topic / Misplaced Content (5)
+
+1. **(b) Given following values:** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 70]]*
+True Positive (TP) = 560 True Negative (TN) = 330 False Positive (FP) = 60 False Negative (FN) = 50 Calculate the following: (i) Accuracy (ii) Precision (iii) Recall (iv) F1 Score
+
+2. **Write a Java class named BankAccount having the following: Private fields: account_name, account_number, balance (encapsulation), Methods: deposit(), withdraw(), display(). Show code with access control and method implementation.** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 226-228]]*
+
+3. **Add suitable prepositions (২টি বাক্য দেওয়া হয়).** *[Bangladesh Computer Council (BCC) Post: AP/Technical Writer (TW), ANE Marks: 80; Date: 18 Oct 2025 [bitbox it book 238]]*
+
+4. **Given a positive integer N, return the \\text\{N\}^\\text\{th\} row of Pascal's triangle. (Pascal's triangle is a triangular array of the binomial coefficients formed by summing up the elements or previous row.** *[ICB - Standard Aptitude Test (SAT) Post: Assistant Programmer; Date: 01 January 2024 Exam taker: FBS, DU; Time: 1.00 Hours [bitbox it book 324]]*
+
+5. **Preposition:** *[National Skills Development Authority – NSDA Post: Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:90 GK:60, T:30 [bitbox it book 376]]*
+
 ### Networking Protocols & PDU Concepts (4)
 
 1. **Fill up the following protocol table by work at which layer?** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 452 (ET: BUET)]*
@@ -482,19 +523,6 @@ ii) 211.10.15.4
    c) Mail is transferred between various devices using \_\_\_\_\_\_\_\_ protocol.
    d) Data link layer responsible for convert IP address into \_\_\_\_\_\_\_\_?
    e) HTTP service provides using which protocol \_\_\_\_\_\_\_\_?
-
-### Off-topic / Misplaced Content (5)
-
-1. **(b) Given following values:** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 70]]*
-True Positive (TP) = 560 True Negative (TN) = 330 False Positive (FP) = 60 False Negative (FN) = 50 Calculate the following: (i) Accuracy (ii) Precision (iii) Recall (iv) F1 Score
-
-2. **Write a Java class named BankAccount having the following: Private fields: account_name, account_number, balance (encapsulation), Methods: deposit(), withdraw(), display(). Show code with access control and method implementation.** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 226-228]]*
-
-3. **Add suitable prepositions (২টি বাক্য দেওয়া হয়).** *[Bangladesh Computer Council (BCC) Post: AP/Technical Writer (TW), ANE Marks: 80; Date: 18 Oct 2025 [bitbox it book 238]]*
-
-4. **Given a positive integer N, return the \\text\{N\}^\\text\{th\} row of Pascal's triangle. (Pascal's triangle is a triangular array of the binomial coefficients formed by summing up the elements or previous row.** *[ICB - Standard Aptitude Test (SAT) Post: Assistant Programmer; Date: 01 January 2024 Exam taker: FBS, DU; Time: 1.00 Hours [bitbox it book 324]]*
-
-5. **Preposition:** *[National Skills Development Authority – NSDA Post: Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:90 GK:60, T:30 [bitbox it book 376]]*
 
 ## Networking Fundamentals & Terminology (32)
 
@@ -609,10 +637,6 @@ True Positive (TP) = 560 True Negative (TN) = 330 False Positive (FP) = 60 False
 
 **Two math from data communication (forget it)** *[BRiCM Assistant Maintenance Engineer; Date: 24 Feburary, 2025 Exam Taker: BRiCM; Exam Type: Written [bitbox it book 42]]*
 
-### Network Topology (1)
-
-1. **What is the topology in data communication? What are the differences between Bus, Ring, Tree & star topology?** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 515]]*
-
 ### Off-topic / Misplaced (4)
 
 1. **(c) Define context switch with proper example.** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 73]]*
@@ -639,6 +663,10 @@ True Positive (TP) = 560 True Negative (TN) = 330 False Positive (FP) = 60 False
 
 4. **(ক) থ্রি জিরো তত্ত্বের উদ্ভাবক কে? সংক্ষেপে লিখ।** *[Bangladesh Bridge Authority Post: Assistant Programmer; Date: 12 July, 2025 Exam Taker: IBA; Written: 80 Marks Tech: 3\*10=30, Non-Tech: Bangla 10, Math 10, English 15, GK 15 [bitbox it book 92]]*
 (খ) STP কত সালে প্রনয়ন করা হয়? এর সাথে মেট্রোরেলের সম্পর্ক কি? __(Bangladesh Bridge Authority Post: Assistant Programmer; Date: 12 July, 2025 Exam Taker: IBA; Written: 80 Marks Tech: 3\*10=30, Non-Tech: Bangla 10, Math 10, English 15, GK 15) [bitbox it book 92]__
+
+### Network Topology (1)
+
+1. **What is the topology in data communication? What are the differences between Bus, Ring, Tree & star topology?** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 515]]*
 
 ## Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (23)
 

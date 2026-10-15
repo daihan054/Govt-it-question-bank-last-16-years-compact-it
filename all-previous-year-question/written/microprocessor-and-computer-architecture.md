@@ -1,16 +1,16 @@
 <!-- TOC START -->
-**Table of Contents** — 11 subtopics · 139 questions
+**Table of Contents** — 11 subtopics · 140 questions
 
 - [Microprocessor Architecture & Functions (38)](#microprocessor-architecture--functions-38)
   - [Microprocessor vs Microcontroller (6)](#microprocessor-vs-microcontroller-6)
-  - [Microprocessor Definition & Functions (4)](#microprocessor-definition--functions-4)
-  - [CPU, ALU & Control Unit (5)](#cpu-alu--control-unit-5)
   - [Registers & Flag Register (6)](#registers--flag-register-6)
+  - [CPU, ALU & Control Unit (5)](#cpu-alu--control-unit-5)
+  - [Microprocessor Definition & Functions (4)](#microprocessor-definition--functions-4)
   - [Bus Architecture (System/Data/USB) (4)](#bus-architecture-systemdatausb-4)
   - [Bit-Width & Speed Comparisons (4)](#bit-width--speed-comparisons-4)
   - [GPU (3)](#gpu-3)
-  - [8086/8088 Architecture (2)](#80868088-architecture-2)
   - [I/O & Peripheral Interfacing (DMA, PPI, SPI) (3)](#io--peripheral-interfacing-dma-ppi-spi-3)
+  - [8086/8088 Architecture (2)](#80868088-architecture-2)
   - [Cache Memory (1)](#cache-memory-1)
 - [Memory Hierarchy & Storage (27)](#memory-hierarchy--storage-27)
 - [RAID Architecture & Storage (15)](#raid-architecture--storage-15)
@@ -18,7 +18,7 @@
 - [Secondary Storage (HDD vs SSD) (10)](#secondary-storage-hdd-vs-ssd-10)
 - [Instruction Pipelining & Hazards (9)](#instruction-pipelining--hazards-9)
 - [Assembly Language & Addressing Modes (8)](#assembly-language--addressing-modes-8)
-- [CPU Performance & Instruction Cycle (6)](#cpu-performance--instruction-cycle-6)
+- [CPU Performance & Instruction Cycle (7)](#cpu-performance--instruction-cycle-7)
 - [Multi-Core & Multi-Threading (5)](#multi-core--multi-threading-5)
 - [RISC vs CISC Architecture (4)](#risc-vs-cisc-architecture-4)
 - [8085 Microprocessor & Edge Computing (3)](#8085-microprocessor--edge-computing-3)
@@ -43,28 +43,6 @@
 
 6. **Differentiate between a microprocessor and a microcontroller.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
-### Microprocessor Definition & Functions (4)
-
-1. **ছোট প্রসেসরের (Microprocessor) কাজ এক নজরে এবং কী কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
-
-2. **What is Microprocessor?** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
-
-3. **Microprocessor কি? এর আবিষ্কারে তথ্য ও যোগাযোগ প্রযুক্তিতে কি ধরনের অগ্রগতি সাধিত হয়েছে ব্যাখ্যা করুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 827 (ET: N/A)]*
-
-4. **What is Microprocessor? Explain basic component of Microprocessor.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 868-869 (ET: N/A)]*
-
-### CPU, ALU & Control Unit (5)
-
-1. **ALU কী? এর কার্যপদ্ধতি চিত্রসহ বর্ণনা করুন।** *[18th NTRCA Assistant Teacher (ICT) 12.07.2024 compact it 405 (ET: N/A)]*
-
-2. **CPU এর অর্থ কি? এর কয়টি অংশ ও কি কি?** *[BPSC Computer Operator 2021 compact it 780 (ET: N/A)]*
-
-3. **Central Processing Unit (CPU) -এর প্রধান কাজ কী? একটি চিত্রের সাহায্যে CPU-এর বিভিন্ন অংশ বর্ণনা করুন?** *[41th BCS 2021 compact it 884 (ET: N/A)]*
-
-4. **Explain the functions of ALU and Control Unit of a Computer.** *[Multiple Ministry Assistant Programmer 2017 compact it 1229 (ET: N/A)]*
-
-5. **a) Describe the central processing parts of a computer with a diagram.** *[Ministry of Finance Programmer 2013 compact it 1270 (ET: N/A)]*
-
 ### Registers & Flag Register (6)
 
 1. **Flag Register কী? Intel 8086 Microprocessor-এর Control Flag গুলোর কাজ লিখুন।** *[DESCO Sub-Assistant Engineer (CSE) 16.09.2022 compact it 697 (ET: DPI)]*
@@ -78,6 +56,28 @@
 5. **What is Register? Write down the name of 5 CPU Register.** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1018 (ET: N/A)]*
 
 6. **In an arithmetic operation the result has even number of 1s and for another operation the result is zero. Now write the the present status of the flag register.** *[DESCO Sub-Assistant Engineer (CSE) 2019 compact it 1120-1121 (ET: BUET)]*
+
+### CPU, ALU & Control Unit (5)
+
+1. **ALU কী? এর কার্যপদ্ধতি চিত্রসহ বর্ণনা করুন।** *[18th NTRCA Assistant Teacher (ICT) 12.07.2024 compact it 405 (ET: N/A)]*
+
+2. **CPU এর অর্থ কি? এর কয়টি অংশ ও কি কি?** *[BPSC Computer Operator 2021 compact it 780 (ET: N/A)]*
+
+3. **Central Processing Unit (CPU) -এর প্রধান কাজ কী? একটি চিত্রের সাহায্যে CPU-এর বিভিন্ন অংশ বর্ণনা করুন?** *[41th BCS 2021 compact it 884 (ET: N/A)]*
+
+4. **Explain the functions of ALU and Control Unit of a Computer.** *[Multiple Ministry Assistant Programmer 2017 compact it 1229 (ET: N/A)]*
+
+5. **a) Describe the central processing parts of a computer with a diagram.** *[Ministry of Finance Programmer 2013 compact it 1270 (ET: N/A)]*
+
+### Microprocessor Definition & Functions (4)
+
+1. **ছোট প্রসেসরের (Microprocessor) কাজ এক নজরে এবং কী কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
+
+2. **What is Microprocessor?** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
+
+3. **Microprocessor কি? এর আবিষ্কারে তথ্য ও যোগাযোগ প্রযুক্তিতে কি ধরনের অগ্রগতি সাধিত হয়েছে ব্যাখ্যা করুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 827 (ET: N/A)]*
+
+4. **What is Microprocessor? Explain basic component of Microprocessor.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 868-869 (ET: N/A)]*
 
 ### Bus Architecture (System/Data/USB) (4)
 
@@ -115,12 +115,6 @@
 
 3. **What is the function of GPU?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 676 (ET: N/A)]*
 
-### 8086/8088 Architecture (2)
-
-1. **8086 microprocessor সম্বলিত একটি ডায়াগ্রাম বা ফিগার হতে ২টি পার্ট এর নাম উল্লেখ কর?** *[BTCL Junior Assistant Manager 2022 compact it 640 (ET: BUET)]*
-
-2. **What are the difference between 8086 and 8088 microprocessors? Mention the flags of 8086 micriprocessor.** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 1273-1275 (ET: N/A)]*
-
 ### I/O & Peripheral Interfacing (DMA, PPI, SPI) (3)
 
 1. **Explain the necessary steps to communicate through a programmable peripheral interfacing device (8255 Microprocessor).** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 672 (ET: N/A)]*
@@ -128,6 +122,12 @@
 2. **(b) What is DMA? Why it is used for high-speed I/O devices?** *[BPSC Assistant Maintenance Engineer (ICT) 2020 compact it 1025-1026 (ET: N/A)]*
 
 3. **What is SPI (Serial Peripheral Interface)? What are the advantages over parallel interface?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 1276 (ET: N/A)]*
+
+### 8086/8088 Architecture (2)
+
+1. **8086 microprocessor সম্বলিত একটি ডায়াগ্রাম বা ফিগার হতে ২টি পার্ট এর নাম উল্লেখ কর?** *[BTCL Junior Assistant Manager 2022 compact it 640 (ET: BUET)]*
+
+2. **What are the difference between 8086 and 8088 microprocessors? Mention the flags of 8086 micriprocessor.** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 1273-1275 (ET: N/A)]*
 
 ### Cache Memory (1)
 
@@ -320,7 +320,7 @@ MOV AX, A534H এবং MOV AX, [A534H]
 
 8. **Explain the instructions LDS, PUSHF, TEST and CLD.** *[Multiple Ministry Assistant Programmer 2017 compact it 1235 (ET: N/A)]*
 
-## CPU Performance & Instruction Cycle (6)
+## CPU Performance & Instruction Cycle (7)
 
 1. **There was a CPU cycle math** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 400 (ET: BUET)]*
 
@@ -333,6 +333,15 @@ MOV AX, A534H এবং MOV AX, [A534H]
 5. **Computer A has 3.2GHz processing speed and it has 2.0 clock speeds in a program and at the same program Computer B has 2.4 GHz processing speed with 1.2 clock speed. Which computer will run faster and how much faster?** *[DESCO Assistant Engineer (CSE) 2019 compact it 1118-1119 (ET: BUET)]*
 
 6. **Write down factor of microprocessor speed?** *[BREB Assistant Hardware & Network Engineer 2019 compact it 1124-1125 (ET: BREB)]*
+
+7. **A processor operates at a clock frequency of 500 MHz. The instruction mix for a benchmark program is given below. (i) Calculate the total CPU execution time. (ii) Calculate the processor performance in Million Instructions Per Second (MIPS).** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+
+   | Instruction Class | Instruction Count | Clock Cycles Per Instruction |
+   |---|---|---|
+   | A | 400 | 1 |
+   | B | 300 | 3 |
+   | C | 200 | 2 |
+   | D | 100 | 3 |
 
 ## Multi-Core & Multi-Threading (5)
 

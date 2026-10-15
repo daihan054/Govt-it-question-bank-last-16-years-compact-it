@@ -1,9 +1,9 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 129 questions
+**Table of Contents** — 10 subtopics · 130 questions
 
 - [OOP Concepts (Inheritance & Polymorphism) (55)](#oop-concepts-inheritance--polymorphism-55)
-- [Java Programming & Methods (18)](#java-programming--methods-18)
-  - [Java/C# Coding Exercises (11)](#javac-coding-exercises-11)
+- [Java Programming & Methods (19)](#java-programming--methods-19)
+  - [Java/C# Coding Exercises (12)](#javac-coding-exercises-12)
   - [Java Platform Concepts (JVM/JDK/JRE/GC) (7)](#java-platform-concepts-jvmjdkjregc-7)
 - [Class Design & Object-Oriented Modeling (11)](#class-design--object-oriented-modeling-11)
 - [OOP Concepts (Inheritance, Polymorphism, Encapsulation) (11)](#oop-concepts-inheritance-polymorphism-encapsulation-11)
@@ -168,9 +168,9 @@ public class main{
 
 55. **What is compile-time polymorphism in Object-Oriented Programming (OOP)? Explain how it is achieved and illustrate the concept with a suitable code example.** *[BUET Msc 03.10.2026 compact it 1465 (ET: BUET)]*
 
-## Java Programming & Methods (18)
+## Java Programming & Methods (19)
 
-### Java/C# Coding Exercises (11)
+### Java/C# Coding Exercises (12)
 
 1. **Write a Java Code which return a value.** *[Islami Bank PLC Quality Assurance (QA) Engineer 14.03.2025 compact it 1334 (ET: BUET)]*
 
@@ -215,6 +215,8 @@ Public class class B extends class A {
 ```
 
 11. **Write simple Java program to convert string into camel case and display camel case string.** *[Bangladesh Water Development Board Assistant Programmer 2018 compact it 1191-1192 (ET: N/A)]*
+
+12. **Write a program in C++ / Java using method overriding to calculate electricity bills for Residential and Commercial customers. Create a base class Customer with a method calculateBill(int units) and override it in the Residential class to charge 6 TK per unit and in the Commercial class to charge 10 TK per unit. In the main method, create objects of both classes, calculate the bills for given units, and display the results.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
 
 ### Java Platform Concepts (JVM/JDK/JRE/GC) (7)
 

@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 209 questions
+**Table of Contents** — 15 subtopics · 211 questions
 
 - [Linux / Unix Commands & Administration (48)](#linux--unix-commands--administration-48)
-- [CPU Scheduling Algorithms (26)](#cpu-scheduling-algorithms-26)
+- [CPU Scheduling Algorithms (27)](#cpu-scheduling-algorithms-27)
 - [OS Concepts & System Software (24)](#os-concepts--system-software-24)
 - [Deadlock & Resource Allocation (23)](#deadlock--resource-allocation-23)
 - [Memory Management & Paging (18)](#memory-management--paging-18)
@@ -18,7 +18,7 @@
 - [Windows & System Administration (5)](#windows--system-administration-5)
 - [Process Synchronization & Concurrency (4)](#process-synchronization--concurrency-4)
 - [Deadlock & Concurrency Control (2)](#deadlock--concurrency-control-2)
-- [Linux, Shell & System Commands (0)](#linux-shell--system-commands-0)
+- [Linux, Shell & System Commands (1)](#linux-shell--system-commands-1)
 
 <!-- TOC END -->
 
@@ -163,7 +163,7 @@
     (c) Terminate a running process.
     (d) Display the first 10 lines of a text file.
 
-## CPU Scheduling Algorithms (26)
+## CPU Scheduling Algorithms (27)
 
 1. A CPU scheduling algorithm must choose a process from the ready queue to execute. *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
 
@@ -259,6 +259,16 @@ ii) উপরের উভয় algorithm এর জন্য প্রত্�
 25. **What is turnaround time of a process? Difference between FAT32 and NTFS?** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 1279 (ET: N/A)]*
 
 26. **Write various types of CPU scheduling. Describes a CPU scheduling method which has best performance.** *[ICB Asset Management Company Ltd Assistant Programmer; Date: 01 January 2024 Exam taker: FBS, DU; Marks: Non:50 Tech:50 [bitbox it book 320]]*
+
+27. **Consider the following processes with their CPU burst times. Assume that all processes arrive at time t = 0 and are scheduled using the Non-Preemptive Shortest Job First (SJF) scheduling algorithm.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+(i) Calculate the completion time of each process (P1, P2, P3 and P4). (ii) Calculate the waiting time of each process and the average waiting time.
+
+    | Process | Burst Time |
+    |---|---|
+    | P1 | 4 |
+    | P2 | 2 |
+    | P3 | 8 |
+    | P4 | 6 |
 
 ## OS Concepts & System Software (24)
 
@@ -638,6 +648,6 @@ Using the First-Come, First-Served (FCFS) CPU scheduling algorithm calculate the
 
 2. **What are the four necessary conditions for a deadlock to occur?** *[Jamuna Oil Company Ltd Post: Junior Officer (MIS & IT); Date: 23 May, 2024 Exam Taker: JOCL [compact it 439]]*
 
-## Linux, Shell & System Commands (0)
+## Linux, Shell & System Commands (1)
 
-**Answer the following Linux Command.** *[BR-Powergen Post: Assistant Engineer Date: 29 March, 2024 Exam Taker: BUET Marks: GK:60; Written: 5\*8=40 [bitbox it book 386]]*
+1. **Answer the following Linux Command.** *[BR-Powergen Post: Assistant Engineer Date: 29 March, 2024 Exam Taker: BUET Marks: GK:60; Written: 5\*8=40 [bitbox it book 386]]*
