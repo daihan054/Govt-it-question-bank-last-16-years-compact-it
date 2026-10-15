@@ -162,12 +162,34 @@ Constructor rule       : must have NO return type at all — `public int
 | Built-in security (CAS, type safety) | Not ideal for low-level / high-performance work |
 | Automatic memory management | Learning curve for beginners |
 
-```mermaid
-flowchart TD
-    S["C# or VB.NET source"] -->|"compiler"| C["CIL + metadata (an Assembly)"]
-    C -->|"CLR loads, JIT compiles"| N["Native machine code"]
-    N -->|"managed by"| G["Garbage Collector"]
 ```
+   C# / VB.NET source
+          |  compiler (csc / vbc)
+          v
+   CIL + metadata  =  an ASSEMBLY (.exe or .dll)   <- platform-NEUTRAL
+          |
+          |  CLR loads it, JIT compiles on first call
+          v
+   native machine code  ---- managed by ----> GARBAGE COLLECTOR
+```
+
+| Term | Meaning |
+|---|---|
+| **CIL / MSIL** | **Common Intermediate Language** — the bytecode every .NET language compiles to |
+| **Assembly** | the deployable unit: **CIL + metadata**, as a `.exe` or `.dll` |
+| **CLR** | **Common Language Runtime** — the virtual machine: loads assemblies, **JIT compiles**, manages memory and security |
+| **JIT** | compiles CIL to **native code at run time**, the first time each method is called |
+| **GC** | reclaims unreachable objects automatically — **"managed code"** means memory is managed for you |
+| **CTS / CLS** | the shared type system and language rules that let C#, VB.NET and F# interoperate |
+
+**Why every .NET language compiles to the same CIL** is the point of the design: a VB.NET
+class can be inherited by a C# class, because by the time the CLR sees them **both are
+CIL**. The language is a front end; the runtime is common.
+
+**The parallel with Java is the standard comparison** — **source → bytecode → VM with JIT
+and GC** is the same architecture, with **CIL/CLR** in place of **bytecode/JVM**. The
+historic difference (.NET on Windows only, Java cross-platform) has gone with **.NET Core /
+.NET 5+**, which runs on Linux and macOS too.
 Whatever .NET language the source is written in, it all converges on the same intermediate CIL code, which the CLR then turns into native code and manages for the rest of the program's life.
 
 ### Common exam traps & quick MCQ facts
@@ -337,11 +359,36 @@ str(x)        : convert to string
 
 **Don't Repeat Yourself** — every piece of logic should exist in exactly one place, achieved through functions, classes and modules — making code **reusable** rather than **repetitive**. This is a general programming principle, but is especially natural to apply in Python given how easy functions are to write.
 
-```mermaid
-flowchart LR
-    S["Python source (.py)"] --> B["Compiled to bytecode"]
-    B --> I["Interpreted by the Python Virtual Machine (CPython)"]
 ```
+   hello.py  --compile--> hello.pyc (bytecode, cached in __pycache__)
+                               |
+                               v
+                     Python Virtual Machine (CPython)
+                          interprets the bytecode
+                               |
+                               v
+                            output
+```
+
+**Python is usually called “interpreted”, but it is really a hybrid** — and that is the
+exam point. Source is **compiled to bytecode** first (cached as `.pyc` in `__pycache__`, so
+the step is skipped next time), and the **PVM then interprets that bytecode**. The
+compilation is simply invisible because it is automatic.
+
+| Feature | Detail |
+|---|---|
+| Typing | **dynamically typed** (type checked at run time) but **strongly typed** (`"2" + 2` is an error) |
+| Blocks | defined by **indentation**, not braces — the language's signature feature |
+| Memory | automatic, by **reference counting plus a cycle collector** |
+| Paradigm | multi-paradigm: procedural, OOP and functional |
+| Implementations | **CPython** (the standard), PyPy (JIT, faster), Jython, IronPython |
+
+**The GIL (Global Interpreter Lock)** is the limitation most often asked about: in CPython
+**only one thread executes Python bytecode at a time**, so threads help with **I/O-bound**
+work but give **no speed-up for CPU-bound** work — for that you use `multiprocessing`.
+
+Python's appeal is **readability and a vast standard library**; its weakness is **speed**,
+which is why heavy numerical work is pushed into C extensions such as **NumPy**.
 Python's "interpreted" reputation is a bit of a simplification — under the hood, CPython compiles source to bytecode first, and only *that* bytecode is interpreted line by line.
 
 ### Common exam traps & quick MCQ facts
@@ -413,14 +460,9 @@ Google announced Kotlin as an official Android language in 2017 (Kotlin was publ
 | 4. Platform Libraries | Media, Surface Manager, OpenGL/SGL (graphics), SQLite (database), WebKit (browser), SSL (security) |
 | 5. Linux Kernel | Device drivers (display, camera, Bluetooth, audio), security, memory/process management, networking |
 
-```mermaid
-flowchart TD
-    A["Applications"] --> F["Application Framework"]
-    F --> R["Android Runtime (ART) + Core libraries"]
-    F --> P["Platform Libraries"]
-    R --> K["Linux Kernel"]
-    P --> K
-```
+![Android architecture layers listed from the top down: Applications, Application Framework, Android Runtime, Platform Libraries and Linux Kernel](../images/android-architecture.webp)
+
+*Five layers, top to bottom. **Applications** — the apps the user sees, including the built-in ones (dialer, contacts, browser). **Application Framework** — the Java APIs apps are written against: Activity Manager, Content Providers, Notification Manager, View System. **Android Runtime** — the **ART** virtual machine (which replaced Dalvik) plus the core Java libraries; ART uses **AOT compilation** where Dalvik used JIT. **Platform Libraries** — native C/C++ libraries such as SQLite, OpenGL, WebKit and the media framework. **Linux Kernel** at the bottom — the foundation providing process and memory management, security, and the **device drivers**; this is why Android is described as Linux-based. (The original diagram spells "Architecture" and "Kernel" incorrectly.) (Diagram: GeeksforGeeks, "Android Architecture".)*
 Every Android app ultimately sits on top of the same Linux kernel foundation, however different its own Java/Kotlin code might look.
 
 ### Architecture patterns for apps
@@ -651,13 +693,35 @@ for i in range(10):
     print(i)             # 1 3 5 7 9
 ```
 
-```mermaid
-flowchart TD
-    Start["Start"] --> Cond{"Condition?"}
-    Cond -->|"true"| Body["Run loop body"]
-    Body --> Cond
-    Cond -->|"false"| End["Exit loop"]
 ```
+   SEQUENCE            SELECTION                 ITERATION (loop)
+
+   statement 1       < condition ? >          +--> < condition ? >
+       |              /          \            |      |         |
+       v         true/            \false      |  true|         |false
+   statement 2    [block A]   [block B]       |      v         v
+                      \          /            |  [loop body]  exit
+                       +--------+             |      |
+                            |                 +------+
+```
+
+**Every program ever written is built from just these three structures** — that is the
+**Structured Programming Theorem**, and it is the reason `goto` is unnecessary.
+
+| Structure | In code |
+|---|---|
+| **Sequence** | statements executed one after another |
+| **Selection** | `if`, `if-else`, `else-if`, **`switch`** (multi-way) |
+| **Iteration** | **`for`** (count known), **`while`** (entry-controlled), **`do-while`** (exit-controlled) |
+
+**Entry- vs exit-controlled is the examined distinction:** `for` and `while` test the
+condition **before** the body, so the body may run **zero times**; `do-while` tests it
+**after**, so the body **always runs at least once**.
+
+**Jump statements:** **`break`** leaves the loop entirely, **`continue`** skips to the next
+iteration, and `return` exits the function. **`goto` exists but is avoided**, because it
+produces "spaghetti code" that cannot be reasoned about locally — and, by the theorem above,
+is never actually needed.
 Every loop, in every language, is really just this same shape: check a condition, run the body if it holds, and check again — the syntax differs, but the logic never does.
 
 ### Common exam traps & quick MCQ facts
@@ -772,13 +836,11 @@ Python  : CPython COMPILES source to bytecode internally, then INTERPRETS
 - **JIT (Just-In-Time) compiler:** compiles frequently used bytecode into native code at run time, giving near-compiled speed.
 - **Bytecode** is a portable, in-between code. This is how Java achieves "write once, run anywhere".
 
-```mermaid
-flowchart LR
-    S[Source code] --> C{Translator type}
-    C -->|Compiler| E[Executable machine code]
-    C -->|Interpreter| R[Direct execution, line by line]
-    C -->|Assembler| M["Machine code (from assembly input)"]
-```
+![A compiler takes high level language and produces machine language](../images/compiler-flow-gfg.png)
+
+![An interpreter takes high level language and produces machine language](../images/compiler-vs-interpreter-gfg.png)
+
+*There are **three language translators**, and the exam tests the differences between them. A **compiler** reads the **whole program at once** and produces a separate **object/executable file**; it reports **all the errors together**, and once compiled the program runs **fast and without the compiler present** (C, C++). An **interpreter** translates and executes **one statement at a time**, keeps **no executable file**, **stops at the first error** — which makes debugging easier — and is **slower**, because translation happens again every run (Python, older BASIC). An **assembler** is the third one, and it is different in kind: it converts **assembly language** (mnemonics like `MOV`, `ADD`) into **machine code**, one line to roughly one instruction. Java sits between the two models: `javac` **compiles to bytecode**, and the **JVM then interprets or JIT-compiles** it — which is exactly what makes Java platform-independent. In every case the final product is **machine code (0s and 1s), the only thing the CPU can actually run**. (Diagrams: GeeksforGeeks, "Difference between Compiler and Interpreter".)*
 The one thing all three share is turning something humans can read into something the CPU can actually execute — they just differ in *when* that translation happens and *what* they translate from.
 
 ### Small example: same program, different processing
@@ -868,13 +930,23 @@ Given this bank's mix of Python, .NET/VB and Android-language questions, a quest
 | 4GL | SQL, FoxPro | The problem domain |
 | 5GL | Prolog, AI constraint systems | The goal itself |
 
-```mermaid
-flowchart LR
-    G1["1GL - Machine code"] --> G2["2GL - Assembly"]
-    G2 --> G3["3GL - C, Pascal (procedural)"]
-    G3 --> G4["4GL - SQL (non-procedural)"]
-    G4 --> G5["5GL - AI/constraint-based"]
-```
+| Generation | What it is | Example | Human-friendly? |
+|---|---|---|---|
+| **1GL** | **machine code** — raw binary | `10110000 01100001` | **no** — machine-dependent, almost unwritable |
+| **2GL** | **assembly** — mnemonics, needs an **assembler** | `MOV AL, 61h` | slightly |
+| **3GL** | **high-level procedural** — says **HOW** | **C, C++, Java, Pascal, FORTRAN** | **yes**, and portable |
+| **4GL** | **non-procedural** — says **WHAT**, not how | **SQL**, report generators, MATLAB | very |
+| **5GL** | **constraint/AI-based** — state the problem and constraints | **Prolog**, Mercury | closest to natural language |
+
+**The 3GL vs 4GL distinction is the one examiners want:** a 3GL is **procedural** — you
+write the algorithm step by step. A 4GL is **declarative** — `SELECT name FROM students
+WHERE marks > 80` states **what** you want and leaves **how** to fetch it entirely to the
+database engine. You never write the loop.
+
+**The trend across the generations** is the other half of the answer: each one moves
+**further from the hardware and closer to human thinking**, trading **fine control and raw
+speed** for **productivity and portability**. 1GL and 2GL are **machine-dependent**; from
+3GL on, the same source runs on different machines after recompilation.
 Each generation moves further away from what the *hardware* needs to hear, and closer to how a *human* naturally describes the problem.
 
 ### Each generation in detail
@@ -1047,11 +1119,29 @@ make_it_quack(Duck())   # works
 make_it_quack(Dog())    # AttributeError - no quack()
 ```
 
-```mermaid
-flowchart LR
-    S["Statically typed"] --> C[Type checked at COMPILE time]
-    D["Dynamically typed"] --> R[Type checked at RUNTIME]
-```
+| | **Static typing** | **Dynamic typing** |
+|---|---|---|
+| Types checked | **at compile time** | **at run time** |
+| Declaration | usually explicit (`int x = 5;`) | inferred from the value (`x = 5`) |
+| Errors found | **before the program runs** | **only when that line executes** |
+| Speed | **faster** — the compiler knows the types | slower — types checked constantly |
+| Flexibility | less | **more** |
+| Tooling | **better autocomplete and refactoring** | weaker |
+| Examples | **C, C++, Java, C#, Go, Rust** | **Python, JavaScript, Ruby, PHP** |
+
+**The practical trade-off: static typing catches a whole class of bugs before the program
+ever runs, at the cost of ceremony; dynamic typing is quicker to write but lets a type
+error survive until that exact line is reached in production.**
+
+**Do not confuse static/dynamic with strong/weak** — the classic trap. They are
+**different axes**: *when* types are checked versus *how strictly* they are enforced.
+**Python is dynamically but strongly typed** (`"2" + 2` raises an error), while
+**JavaScript is dynamically and weakly typed** (`"2" + 2` silently gives `"22"`).
+**C is statically but relatively weakly typed**, since casts let you reinterpret anything.
+
+Modern languages blur the line: **type inference** (`var` in C#, `auto` in C++, `:=` in Go)
+keeps static checking without the verbosity, and **TypeScript** and **Python type hints**
+add optional static checking to dynamic languages.
 The same underlying question — "what type is this variable?" — is simply answered at a different stage of the program's life by the two approaches.
 
 ### Strong vs weak typing (do not confuse!)
@@ -1160,12 +1250,28 @@ C#         : compiled to CIL, then JIT-compiled to native code by the CLR
 - **Bytecode** is a portable intermediate code; **JIT** compiles hot parts to native code at run time.
 - Java's slogan: **"write once, run anywhere"** works because the same bytecode runs on any JVM.
 
-```mermaid
-flowchart LR
-    C["Compiled: C, C++"] --> E["Native executable - fast, platform-specific"]
-    I["Interpreted: classic BASIC, shells"] --> L["Run line by line - flexible, slower"]
-    H["Hybrid: Java, Python, C#"] --> B["Compile to bytecode, then interpret/JIT"]
-```
+| | **Compiled** | **Interpreted** | **Hybrid (bytecode)** |
+|---|---|---|---|
+| Translation | **whole program, once, ahead of time** | **line by line, every run** | **source → bytecode**, then interpreted or **JIT**ed |
+| Produces | a **native executable** | nothing | a **portable bytecode** file |
+| Speed | **fastest** | **slowest** | between |
+| Portability | **platform-specific binary** | portable (needs the interpreter) | **portable bytecode, platform-specific VM** |
+| Errors | **all reported at compile time** | **first error stops execution** | compile-time + runtime |
+| Needs at run time | nothing | **the interpreter** | **the VM** |
+| Examples | **C, C++, Go, Rust** | shells, classic BASIC | **Java, C#, Python** |
+
+**The hybrid column is where most modern languages actually sit, and it is the point of the
+question.** Java compiles to **bytecode** which the **JVM** runs — so the *same* `.class`
+file runs anywhere, and **only the VM is platform-specific**. That is precisely what “write
+once, run anywhere” means.
+
+**JIT compilation** blurs the line further: the VM watches which code runs hot and
+**compiles that to native machine code during execution**, so long-running programs
+approach compiled speed while keeping portability.
+
+**A language is not inherently compiled or interpreted** — that is a property of the
+**implementation**. There are C interpreters and Python compilers; the usual
+implementation is what the table describes.
 Most languages a student meets today — Java, Python, C# — actually live in that hybrid middle category, even though they're often casually labelled "compiled" or "interpreted" for simplicity.
 
 ### Advantages and disadvantages
@@ -1295,11 +1401,31 @@ for (let i = 0; i < 3; i++) { console.log(i); }   // 0 1 2
 - The **DOM** (Document Object Model) is the page as a tree of objects; JavaScript can read and change it.
 - Clicking the button changes the paragraph **instantly, with no reload**.
 
-```mermaid
-flowchart LR
-    U[User clicks a button] --> J[JavaScript event handler runs]
-    J --> D[DOM updates instantly - no page reload]
+```js
+document.getElementById("btn").addEventListener("click", function () {
+    document.getElementById("msg").textContent = "Updated!";   // DOM change
+});                                   // page does NOT reload
 ```
+
+**JavaScript makes a page interactive by changing the DOM in place** — the browser's
+object tree built from the HTML. Changing the DOM changes what the user sees immediately;
+the HTML file on disk is never touched, and **no reload happens**.
+
+| | |
+|---|---|
+| **Where it runs** | **in the browser** (client-side) — and, with **Node.js**, on the server too |
+| **Typing** | **dynamically and weakly** typed (`"2" + 2` gives `"22"`) |
+| **Model** | **single-threaded, event-driven**, with an **event loop** and callbacks |
+| **Async** | callbacks → **Promises** → **async/await** |
+| **Not related to Java** | the name was marketing; the languages are unrelated |
+
+**The three languages of a web page divide cleanly** and that division is examined:
+**HTML is structure, CSS is presentation, JavaScript is behaviour.**
+
+**The security rule that always appears: client-side validation is for user experience, not
+security.** Anyone can disable JavaScript or edit the request, so **the server must validate
+everything again**. And because scripts run in the user's browser, an attacker who can
+inject one gets **XSS** — which is why output must be escaped.
 JavaScript's defining trick is exactly this: reacting to a user action immediately, in the browser itself, without waiting on a trip back to the server.
 
 ### Advantages and limits
@@ -1438,12 +1564,30 @@ Used for: game engines, high-performance applications, competitive
     programming
 ```
 
-```mermaid
-flowchart LR
-    C[C - Procedural] --> CPP["C++ (superset of C)"]
-    CPP --> OOP[+ Classes, Inheritance, Polymorphism]
-    CPP --> STL[+ Standard Template Library]
-```
+| | **C** | **C++** |
+|---|---|---|
+| Paradigm | **procedural** | **multi-paradigm** — procedural **+ OOP** + generic |
+| Classes, inheritance, polymorphism | **no** | **yes** |
+| Standard library | small (`stdio.h`, `string.h`) | **+ the STL** — vector, map, algorithms |
+| Memory | `malloc` / `free` | **`new` / `delete`**, plus **smart pointers** and **RAII** |
+| Exceptions, templates, overloading | **no** | **yes** |
+| Relationship | — | **largely a superset** — most C compiles as C++ |
+
+**C++ was literally “C with Classes”**, and the family line is the examinable fact: C++
+keeps C's speed and direct hardware access while adding abstraction.
+
+**The STL is the practical difference day to day**: `vector`, `map`, `set`, `string` and the
+algorithm library replace hand-written arrays and linked lists, and they are **templated**,
+so one `vector` works for any type with no loss of type safety.
+
+**RAII — Resource Acquisition Is Initialization — is the idea C has no answer to:** a
+resource is tied to an object's lifetime, and the **destructor releases it automatically**
+when the object goes out of scope. That is what makes `std::vector` and `std::unique_ptr`
+leak-free without a garbage collector.
+
+**Where each is still chosen:** **C** for operating-system kernels, embedded firmware and
+device drivers, where a tiny predictable runtime matters; **C++** for game engines, browsers,
+trading systems and anything large that still needs raw performance.
 C++ was deliberately designed as "C with classes" — nearly all valid C code is also valid C++, with object-oriented and modern features layered on top.
 
 ### A tiny class (C++ only)
@@ -1595,11 +1739,37 @@ Languages that support it: **Haskell** (purely functional), plus functional *fea
 - WhatsApp used **Erlang** to serve about 900 million users with a very small engineering team (as reported by GfG; figure may be outdated, verify).
 - Facebook used **Haskell** in an anti-spam system.
 
-```mermaid
-flowchart LR
-    I["Input"] --> F["Pure function f(x)"]
-    F --> O["Output — always the same for the same input"]
 ```
+   PURE                                IMPURE
+
+   f(2) -> 5    always                 counter++; return counter;
+   f(2) -> 5    always                   -> 1, then 2, then 3 ...
+   f(2) -> 5    always
+                                       depends on and CHANGES outside state
+   no side effects, no outside state   (side effect)
+```
+
+| Concept | Meaning |
+|---|---|
+| **Pure function** | **same input → same output, always**, and **no side effects** |
+| **Side effect** | changing anything outside the function — a global, a file, the screen, a database |
+| **Immutability** | data is **never modified**; operations return **new** values |
+| **First-class functions** | functions can be **passed as arguments, returned and stored** |
+| **Higher-order function** | a function taking or returning a function — **`map`, `filter`, `reduce`** |
+| **Recursion** | used in place of loops, since loops need a mutable counter |
+
+**Why purity is worth the constraint — the exam answer:** a pure function is **trivially
+testable** (no setup, no mocks), **safely cacheable** (memoisation), and **safe to run in
+parallel**, because with no shared mutable state there can be **no race conditions**. That
+last point is why functional ideas spread as multi-core machines arrived.
+
+**Functional vs imperative in one line: imperative code describes *how* to compute, step by
+step with changing state; functional code describes *what* the result is, by composing
+functions.**
+
+Purely functional languages are **Haskell** and Erlang; **Scala, F# and Clojure** are
+functional-first; and **Java (lambdas, streams), Python, JavaScript and C#** have all
+absorbed the main ideas.
 A pure function is like a mathematical formula: give it the same input a thousand times, and it always returns exactly the same answer, with nothing else in the program affected.
 
 ### Common exam traps & quick MCQ facts
@@ -1715,11 +1885,29 @@ Best for          : teams with existing JavaScript/React web expertise
 | Cost/time | Higher | Lower |
 | Platform features | Full access | Via plugins/native modules |
 
-```mermaid
-flowchart TD
-    Code["One codebase (Dart or JavaScript)"] --> A[Compiles to Android app]
-    Code --> I[Compiles to iOS app]
-```
+| | **Flutter** | **React Native** | **Native (Kotlin / Swift)** |
+|---|---|---|---|
+| Language | **Dart** | **JavaScript / TypeScript** | Kotlin (Android), Swift (iOS) |
+| By | **Google** | **Meta** | Google / Apple |
+| How it draws the UI | **its own rendering engine (Skia)** — pixels drawn directly | **bridges to the real native widgets** | native widgets |
+| Look | **identical on both platforms** | **matches each platform** | fully native |
+| Performance | **near-native** (compiled AOT) | good, but the JS bridge adds overhead | **best** |
+| Codebase | **one** | **one** | **one per platform** |
+
+**The trade-off is the whole topic: one codebase halves the development and maintenance
+cost, at some price in performance and in access to the newest platform features.**
+A brand-new iOS API is usable natively on day one, but needs a plugin before Flutter or
+React Native can reach it.
+
+**The architectural difference between the two cross-platform options** is worth stating:
+**Flutter draws every pixel itself**, so a Flutter app looks the same everywhere and is
+immune to platform widget changes; **React Native actually instantiates the platform's own
+widgets**, so it feels more native but behaves slightly differently on each.
+
+**Hot reload** — seeing a code change in the running app in under a second — is a major
+reason both are popular. Choose **native** when performance, deep hardware access or
+platform-specific polish dominates; choose **cross-platform** when time to market and a
+small team dominate.
 The entire promise of these frameworks is exactly this: one codebase, maintained once, producing working apps on both major mobile platforms.
 
 ### Common exam traps & quick MCQ facts
@@ -1838,11 +2026,30 @@ The `go` keyword starts a goroutine (the goroutine may not print before `main` e
 - **Go:** concurrent servers, web APIs, microservices, teams that want readable code and rapid iteration.
 - **Rust:** operating systems, game engines, browsers, real-time systems, anything where memory safety and top speed matter.
 
-```mermaid
-flowchart LR
-    R[Rust] --> RM["Compile-time ownership - no GC needed"]
-    G[Go] --> GM["Garbage collected + goroutines"]
-```
+| | **Rust** | **Go** |
+|---|---|---|
+| Memory management | **ownership and borrowing, checked at compile time** — **no GC** | **garbage collected** |
+| Concurrency | ownership makes data races a **compile error** | **goroutines + channels**, very lightweight |
+| Learning curve | **steep** — the borrow checker | **deliberately small and simple** |
+| Performance | **C-level**, fully predictable | fast, with brief GC pauses |
+| Best for | OS, embedded, browsers, game engines, WASM | **network services, cloud tooling, APIs** |
+| Built by | Mozilla | **Google** |
+| Written in it | Firefox components, parts of Linux and Windows | **Docker, Kubernetes, Terraform** |
+
+**Rust's ownership model is the idea to be able to explain:** every value has exactly **one
+owner**; it may be **borrowed** immutably by many readers **or** mutably by exactly one
+writer, never both at once; and when the owner goes out of scope the value is freed. Because
+the **compiler** proves all this, Rust gets **memory safety with no garbage collector and no
+runtime cost** — and the same rule that prevents dangling pointers also makes **data races
+impossible to compile**, which is what “fearless concurrency” means.
+
+**Go's bet is the opposite:** accept a garbage collector and aim at **simplicity and fast
+compilation**. **Goroutines** are so cheap that tens of thousands can run at once, and
+**channels** pass data between them — “*share memory by communicating*” rather than locking
+shared state. That is why Go dominates cloud infrastructure.
+
+**Both exist because C and C++ are fast but unsafe, while Java and Python are safe but
+carry a heavy runtime.**
 Both languages target the same "C/C++ is too dangerous or too slow to use directly" problem, but solve it in opposite ways — Rust with strict compile-time rules, Go with runtime simplicity.
 
 ### Common exam traps & quick MCQ facts
@@ -1983,11 +2190,36 @@ HAVING COUNT(*) > 2;
 | Scalable | Dialects differ between systems |
 | Flexible, procedural extensions | Limited real-time processing |
 
-```mermaid
-flowchart LR
-    Q["SELECT ... WHERE ... GROUP BY ..."] --> E[Database engine plans HOW to fetch it]
-    E --> R[Result set returned]
 ```
+   You write WHAT you want:                The engine decides HOW:
+
+   SELECT name FROM students        -->    use the index on marks? or scan?
+   WHERE marks > 80                        which join algorithm?
+   ORDER BY name;                          what order to apply the filters?
+                                                      |
+                                                      v
+                                              result set returned
+```
+
+**SQL is a declarative 4GL — you state the result you want, not the algorithm to get it.**
+You never write a loop; the **query optimiser** chooses the access path, and the same query
+may be executed quite differently as the data grows or an index is added.
+
+| Category | Commands | Purpose |
+|---|---|---|
+| **DDL** | `CREATE`, `ALTER`, `DROP`, `TRUNCATE` | define the **structure** |
+| **DML** | `SELECT`, `INSERT`, `UPDATE`, `DELETE` | work with the **data** |
+| **DCL** | `GRANT`, `REVOKE` | **permissions** |
+| **TCL** | `COMMIT`, `ROLLBACK`, `SAVEPOINT` | **transactions** |
+
+**The logical order of evaluation** is the detail that explains most SQL confusion, and it
+is **not** the order you write the clauses:
+
+> **FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY**
+
+That is exactly why **`WHERE` cannot use a column alias defined in `SELECT`** (the alias
+does not exist yet) and why **`WHERE` filters rows while `HAVING` filters groups** — the
+single most asked SQL distinction.
 The programmer never says *how* to search the table — SQL is a perfect example of a 4GL: describe the destination, and let the engine choose the route.
 
 ### Common exam traps & quick MCQ facts
@@ -2114,11 +2346,32 @@ package.json / requirements.txt  : a file listing exactly which packages
 - Without pinning, a new release of a library can silently break your app ("dependency hell").
 - A **virtual environment** (`python -m venv`) keeps each Python project's packages separate.
 
-```mermaid
-flowchart LR
-    D["Dependency list (requirements.txt / package.json)"] --> M["Package manager"]
-    M --> R["Downloads exact packages/versions from the registry"]
-```
+| Ecosystem | Manager | Manifest | Lock file |
+|---|---|---|---|
+| **Python** | **pip** (+ venv, Poetry) | `requirements.txt` / `pyproject.toml` | `requirements.lock` |
+| **JavaScript / Node** | **npm**, yarn, pnpm | `package.json` | **`package-lock.json`** |
+| **.NET** | **NuGet** | `.csproj` | `packages.lock.json` |
+| **Java** | Maven, Gradle | `pom.xml`, `build.gradle` | — |
+| **PHP** | Composer | `composer.json` | `composer.lock` |
+
+**What a package manager actually does:** reads the manifest, **resolves the dependency
+tree** (including dependencies **of** dependencies), downloads the right versions from a
+registry, and installs them — so a new developer runs one command instead of hunting
+libraries by hand.
+
+**Semantic versioning (`MAJOR.MINOR.PATCH`)** is what makes resolution possible:
+**MAJOR** = breaking change, **MINOR** = new features, backward compatible, **PATCH** = bug
+fix. So `^1.2.3` means “any 1.x.y at or above 1.2.3” — safe updates only.
+
+**Why the lock file matters is the examinable point:** the manifest says *“any compatible
+1.x”*, so two installs a month apart could fetch different versions and behave differently.
+The **lock file records the exact resolved version of every package**, which is what makes
+a build **reproducible** across machines and over time. It should be **committed to version
+control**.
+
+The risks worth naming: **dependency hell** (two packages needing incompatible versions of
+a third), **supply-chain attacks** through a compromised or typo-squatted package, and
+abandoned transitive dependencies — which is why `npm audit` and lock files exist.
 Every one of these tools solves the same problem for its own language: turning a short list of "what this project needs" into the actual, correctly-versioned files sitting on disk.
 
 ### Common exam traps & quick MCQ facts
