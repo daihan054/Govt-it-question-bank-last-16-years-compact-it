@@ -543,14 +543,9 @@ F → ( E ) | id
 | Machine | Finite automaton | Pushdown automaton |
 | Handles nesting? | No | Yes |
 
-```mermaid
-flowchart TD
-  S["Start S"] --> A["Apply production"]
-  A --> B["Replace a variable"]
-  B --> C{"Only terminals left?"}
-  C -->|No| B
-  C -->|Yes| D["String derived"]
-```
+![A derivation tree for the expression 3 * 5 + 6 using the grammar E to T, with the root E branching to E, plus and T, the left E deriving T times F for 3 and 5, and the right T deriving F for 6](../images/derivation-tree-gfg.webp)
+
+*A **derivation (parse) tree** for `3 * 5 + 6`. Read it as a record of **how the start symbol was rewritten into the final string**: the **root is the start symbol E**, every **internal node is a variable (non-terminal)** replaced by one production, and the **leaves, read left to right, spell the input** — `3 * 5 + 6`. Two things this particular tree demonstrates. First, **precedence is built into the grammar's shape**: `3 * 5` sits lower in the tree than `+ 6`, so the multiplication is grouped first and will be evaluated first — the grammar, not the parser, decides that. Second, it illustrates the derivation process the steps describe: keep applying productions, replacing one variable at a time, until **only terminals are left**. A **leftmost derivation** always expands the leftmost variable, a **rightmost** the rightmost; both can produce the same tree. **Ambiguity** is the thing to watch for: a grammar is **ambiguous if some string has more than one distinct parse tree** (equivalently, more than one leftmost derivation) — the classic case being `a + b * c` under a grammar with no precedence rules, and the dangling-`else` problem. Ambiguity matters because a compiler would not know which meaning to compile, so grammars are rewritten to remove it. (Diagram: GeeksforGeeks, "Phases of a Compiler".)*
 You keep replacing variables until only terminals are left. The picture of these steps is the parse tree.
 
 

@@ -198,17 +198,13 @@ Make **push costly**: to push x, enqueue x into empty queue q2; move all element
 | Problems solved | Expression evaluation, recursion, bracket check | BFS, scheduling, buffers |
 | Pointers | One (top) | Two (front, rear) |
 
-```mermaid
-flowchart TD
-    subgraph Stack ["Stack - LIFO"]
-    S3["Top: C"] --> S2["B"]
-    S2 --> S1["A"]
-    end
-    subgraph Queue ["Queue - FIFO"]
-    Q1["Front: A"] --> Q2["B"]
-    Q2 --> Q3["Rear: C"]
-    end
-```
+![Push operation in a stack: the value 40 enters at the top of a stack holding 30, 20, 10, and afterwards top points to 40](../images/stack-push.webp)
+
+![Pop operation in a stack: 40 leaves from the top of a stack holding 40, 30, 20, 10, and afterwards top points to 30](../images/stack-pop.webp)
+
+![A queue holding 1, 8, 3, 6, 2 with front marked at the left end on 1 and rear marked at the right end on 2; getFront() retrieves 1](../images/queue-front-rear.webp)
+
+*The first two pictures are a stack: **push put 40 in at the top and pop took 40 back out of the same top** — one end does both jobs, which is why the last value in is the first value out (**LIFO**). The third is a queue: **front and rear sit at opposite ends**, you enqueue at the rear and dequeue at the front, so the first value in is the first out (**FIFO**). That single difference — one end versus two — is the whole stack-versus-queue table above. (Diagrams: GeeksforGeeks, "Stack Data Structure" and "Queue Data Structure".)*
 
 A stack's push/pop both happen at the same end, while a queue's enqueue and dequeue happen at opposite ends. This single difference causes every LIFO vs FIFO behaviour difference.
 
@@ -373,13 +369,9 @@ Trace (capacity 5): enqueue 10, 20, 30 -> front=10, rear=30. dequeue -> front=20
 
 **Why a circular queue is preferred over a linear queue in operating systems (past question):** it reuses freed slots (no wasted memory), gives O(1) operations without shifting, and naturally models cyclic jobs. Example: **CPU round-robin scheduling or a keyboard/IO buffer**: processes or characters are enqueued at the rear; when the buffer end is reached it wraps around to reuse the early slots that were already consumed. A linear queue would report "full" even though the front is empty.
 
-```mermaid
-flowchart LR
-    F["Front"] --> A["A"]
-    A --> B["B"]
-    B --> C["C"]
-    C --> R["Rear"]
-```
+![A queue holding 1, 8, 3, 6, 2 with front marked at the left end on 1 and rear marked at the right end on 2; getFront() retrieves 1](../images/queue-front-rear.webp)
+
+*The first two pictures are a stack: **push put 40 in at the top and pop took 40 back out of the same top** — one end does both jobs, which is why the last value in is the first value out (**LIFO**). The third is a queue: **front and rear sit at opposite ends**, you enqueue at the rear and dequeue at the front, so the first value in is the first out (**FIFO**). That single difference — one end versus two — is the whole stack-versus-queue table above. (Diagrams: GeeksforGeeks, "Stack Data Structure" and "Queue Data Structure".)*
 
 A queue's two ends have fixed roles: insertion only at the rear and removal only at the front; this is the opposite of a stack.
 
@@ -541,13 +533,9 @@ Circular linked list : the LAST node points back to the FIRST node instead of NU
 | Doubly | 3 (prev, data, next) | Forward and backward | Delete a node given its pointer in O(1); can traverse from tail |
 | Circular | 2 (or 3 if doubly) | Loops forever | No NULL; stop when you return to head; good for round robin, playlists |
 
-```mermaid
-flowchart LR
-    H["Head"] --> N1["A | next"]
-    N1 --> N2["B | next"]
-    N2 --> N3["C | next"]
-    N3 --> NL["NULL"]
-```
+![A singly linked list: head points to a node A, which points to B, then C, then D, whose next pointer is NULL; each node is drawn in two parts labelled Data and Next](../images/linked-list-singly.webp)
+
+*Each box is one **node split into two fields — Data and Next**. `head` is only a pointer to the first node, not a node itself, and the **last node's Next is NULL**, which is how a traversal knows to stop. Nothing here is contiguous in memory: the arrows are the only thing holding the list together, which is exactly why you cannot jump to element 3 in O(1) the way an array can. (Diagram: GeeksforGeeks, "Linked List Data Structure".)*
 
 Doubly linked list:
 
@@ -732,14 +720,9 @@ A **tree** is a hierarchical, non-linear data structure that organizes data in a
 
 Example: in the tree below, Root = A; leaves = D, E, F; internal nodes = A, B, C; height = 2.
 
-```mermaid
-flowchart TD
-    A["A (root)"] --> B["B"]
-    A --> C["C"]
-    B --> D["D (leaf)"]
-    B --> E["E (leaf)"]
-    C --> F["F (leaf)"]
-```
+![A binary tree with root 15, internal nodes 35, 3, 40 and 5 shown in grey, and leaf nodes 9, 6, 1, 10, 8, 4, 41, 7 shown in green; arrows label the root and the left and right child of the root](../images/tree-terminology-gfg.webp)
+
+*Every term in the list above is visible here. **15 is the root** (no parent); **35 and 40 are its left and right child**; the grey circles are **internal nodes** (they have at least one child) and the green ones are **leaves** (no children). Count them: 13 nodes and 12 edges — the rule **N nodes means exactly N - 1 edges**. The longest root-to-leaf path is 15-35-3-1, which is **3 edges, so height = 3** in the edge convention GfG uses. (Diagram: GeeksforGeeks, "Introduction to Tree Data Structure".)*
 
 **Height convention warning:** GfG counts height in **edges** (single node = 0, empty tree = -1). Some exam questions count in **nodes/levels** (single node = 1). Always read the question: "root is considered as height 0" means the edge convention.
 
@@ -1075,15 +1058,9 @@ Time for delete = O(h), where h is the height.
 
 Best case: the key is the root, O(1). The worst case happens when the BST is **skewed** (essentially a linked list), e.g. inserting already sorted data 1, 2, 3, 4, 5 one by one. This motivates self-balancing BSTs (AVL, Red-Black) which guarantee O(log n).
 
-```mermaid
-flowchart TD
-    N50(("50")) --> N30(("30"))
-    N50 --> N70(("70"))
-    N30 --> N20(("20"))
-    N30 --> N40(("40"))
-    N70 --> N60(("60"))
-    N70 --> N80(("80"))
-```
+![A binary search tree with root 50, left child 30 with children 20 and 40, and right child 70 with child 60](../images/bst-50-30-70-gfg.webp)
+
+*Check the BST rule at every node: **everything in the left subtree is smaller, everything in the right subtree is larger**. At the root 50, the left side holds 30, 20, 40 (all < 50) and the right side holds 70, 60 (all > 50); at node 30, 20 is left and 40 is right. This is why search is just "go left if smaller, go right if bigger" and costs **O(h)**. (Diagram: GeeksforGeeks, "Deletion in Binary Search Tree".)*
 
 In-order of this tree: 20, 30, 40, 50, 60, 70, 80 (sorted).
 
@@ -1220,14 +1197,11 @@ For 1-indexed arrays: children 2i and 2i+1, parent i/2.
 
 Heap with array `[90, 80, 70, 40, 50, 45]`:
 
-```mermaid
-flowchart TD
-    A1["90"] --> A2["80"]
-    A1 --> A3["70"]
-    A2 --> A4["40"]
-    A2 --> A5["50"]
-    A3 --> A6["45"]
-```
+![Three valid max heaps: a tree with root 8 and children 7 and 6 (7 having children 5 and 4), a single node 8, and a complete tree with root 8, children 7 and 6, and leaves 5, 4, 3, 2](../images/max-heap-gfg.webp)
+
+![Three valid min heaps: a tree with root 2 and children 3 and 4 (3 having children 5 and 7), a single node 2, and a complete tree with root 2, children 3 and 4, and leaves 5, 6, 7, 8](../images/min-heap-gfg.webp)
+
+*Top row = **max heap**: every parent is **greater than or equal to** both children, so the **largest value is always at the root**. Bottom row = **min heap**: every parent is **less than or equal to** its children, so the **smallest value is at the root**. Two things worth noticing. First, a **single node is a valid heap** — the middle picture in each row. Second, the heap property says nothing about left versus right (in the max heap, 7 sits left of 6, but 3 sits left of 2 nowhere) — **a heap is only partially ordered, unlike a BST**, which is why an in-order traversal of a heap is not sorted. All of them are **complete binary trees**, filled left to right, which is what lets a heap live in a plain array. (Diagrams: GeeksforGeeks, "Heap Data Structure".)*
 
 Height of a heap with n nodes = floor(log2 n). Leaves are at indexes floor(n/2) to n-1.
 
@@ -1491,13 +1465,9 @@ Line by line: `k % M` is the hash; each bucket is a linked list; search looks on
 
 The worst case occurs only with a poor hash function or a very full table. Resizing (rehashing into a bigger table) keeps the load factor low.
 
-```mermaid
-flowchart LR
-    K1["Key: cat"] -->|"hash"| B2["Bucket 2"]
-    K2["Key: dog"] -->|"hash"| B5["Bucket 5"]
-    K3["Key: ant"] -->|"hash, collides with cat"| B2
-    B2 --> Chain["Chain: cat -> ant"]
-```
+![Separate chaining in a hash table of 5 slots: slot 0 holds 15 and chains to 25, slot 2 holds 12 and chains to 22, slots 1, 3 and 4 are empty](../images/hash-separate-chaining-gfg.webp)
+
+*This is **separate chaining**, the commonest collision fix. The hash function here is `key % 5`, so 15 and 25 both land in **slot 0** — a **collision**. Instead of hunting for another slot, the table **hangs a linked list off that slot** and puts 25 behind 15; the same has happened in slot 2 with 12 and 22. Search then means "hash to the slot, then walk the short chain", which stays **O(1) on average while the load factor stays low** but degrades to **O(n) if every key collides into one chain**. (Diagram: GeeksforGeeks, "Collision Resolution Techniques".)*
 
 A hash table trades the guaranteed O(log n) of a balanced BST for a much faster average O(1), but only while collisions stay rare.
 
@@ -1692,14 +1662,9 @@ Both have **O(V + E)** time with adjacency list; with adjacency matrix they beco
 - **DFS:** cycle detection, topological sorting, strongly connected components, solving mazes/puzzles by backtracking, articulation points and bridges.
 - Other graph topics GfG groups here: shortest path (Dijkstra, Bellman-Ford, Floyd-Warshall), MST (Prim, Kruskal), maximum flow, graph colouring, Travelling Salesman.
 
-```mermaid
-flowchart TD
-    A["A"] --> B["B"]
-    A --> C["C"]
-    B --> D["D"]
-    C --> D
-    D --> A
-```
+![Two graphs side by side: a cyclic graph where V1, V2, V5, V4 form a closed loop with V3 hanging off V1, and an acyclic graph with the same vertices but no closed loop](../images/graph-cyclic-gfg.webp)
+
+*The left graph is **cyclic** — follow V1 to V2 to V5 to V4 and you arrive back at V1, a closed loop. The right graph has the same five vertices but **no path returns to its starting point**, so it is **acyclic**. A tree is exactly the second kind: **connected and acyclic with n - 1 edges**. The loop on the left is why every graph traversal needs a **visited array**: without it, BFS or DFS would walk V1-V2-V5-V4-V1 forever. (Diagram: GeeksforGeeks, "Graph Data Structure and Algorithms".)*
 This directed graph has a cycle (A -> B -> D -> A), the structure a tree can never have — the reason a visited array is needed.
 
 ### Common exam traps & quick MCQ facts

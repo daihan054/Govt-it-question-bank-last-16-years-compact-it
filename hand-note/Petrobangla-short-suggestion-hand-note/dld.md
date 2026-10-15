@@ -28,12 +28,7 @@
 - Why binary? A digital circuit only knows **two voltage levels** — LOW (≈0 V → 0) and HIGH (≈5 V or 3.3 V → 1). Two levels are easy to tell apart even with noise, so binary is reliable and cheap.
 - Analogy: decimal is the language people speak, binary is the language the machine speaks, and hex/octal are short-hand notes that make binary easy for people to read.
 
-```mermaid
-flowchart LR
-    A["Decimal base-10"] <--> B["Binary base-2"]
-    B <--> C["Octal base-8"]
-    B <--> D["Hexadecimal base-16"]
-```
+![The four number systems with their bases: decimal base 10 using digits 0-9, binary base 2 using 0-1, octal base 8 using 0-7, and hexadecimal base 16 using 0-9 and A-F](../images/number-system-gfg.webp)
 Binary is the "hub": octal and hex both convert through binary because their bases (8, 16) are powers of 2.
 
 ### The four common bases
@@ -352,13 +347,7 @@ Timing diagram for the bit pattern 1 0 1 1 0
 - Analogy: a gate is like a door with a rule. AND door opens only if **both** keys are turned; OR door opens if **any** key is turned; NOT door does the opposite of what you ask.
 - Logic gates are found in phones, laptops, tablets and memory devices (GfG).
 
-```mermaid
-flowchart TD
-    A["Logic Gates"] --> B["Basic: AND, OR, NOT"]
-    A --> C["Derived: NAND, NOR"]
-    A --> D["Comparison: XOR, XNOR"]
-    C --> E["Universal: build ANY gate"]
-```
+![A two-input AND gate with its D-shaped symbol, inputs A and B, output A.B, its truth table showing output 1 only when both inputs are 1, and the Boolean expression F = x.y](../images/logic-gates-gfg.webp)
 
 ### Why binary logic is used in digital systems
 - Only **two states** (ON/OFF, HIGH/LOW) → easy to build with transistors used as switches.
@@ -734,17 +723,7 @@ HA2: Sum = S1 XOR Cin, C2 = S1·Cin
 Cout = C1 + C2 = AB + Cin(A XOR B)
 ```
 
-```mermaid
-flowchart LR
-    A["A"] --> H1["Half Adder 1"]
-    B["B"] --> H1
-    H1 -->|"S1"| H2["Half Adder 2"]
-    Ci["Cin"] --> H2
-    H2 -->|"Sum"| S["Sum"]
-    H1 -->|"C1"| O["OR"]
-    H2 -->|"C2"| O
-    O --> Co["Cout"]
-```
+![Full adder gate-level circuit: inputs A and B enter an XOR gate whose output is XORed with C-IN to produce Sum, while two AND gates feed an OR gate to produce C-Out](../images/full-adder-gfg.webp)
 
 #### NAND-only full adder (9 gates)
 ```
@@ -944,12 +923,7 @@ So I0 = A', I1 = A'B, I2 = A'B, I3 = A' with S1 = C, S0 = D. (If the exam means 
 - Think of a K-Map as a **truth table redrawn as a grid** so that neighbouring cells differ by only **one variable**. When two neighbours are both 1, that one variable can be thrown away. Doing this visually replaces long Boolean-algebra steps.
 - Technical name: **Karnaugh Map (K-Map)**, a graphical method to minimize a Boolean function in **SOP** (group 1s) or **POS** (group 0s) form.
 
-```mermaid
-flowchart TD
-    A["Write minterms as 1s in the grid"] --> B["Group adjacent 1s in sizes 1, 2, 4, 8, 16"]
-    B --> C["Each group gives one simplified product term"]
-    C --> D["OR all terms together = final SOP"]
-```
+![A four-variable Karnaugh map with AB down the side and CD across the top in the order 00, 01, 11, 10, where the entire AB=00 row and the entire AB=11 row contain 1s and are each circled as a group of four](../images/kmap-gfg.webp)
 
 ### Grid sizes
 | Variables | Cells | Layout | Row/column order |
@@ -1261,12 +1235,7 @@ flowchart LR
 - A normal logic chip does one fixed job (for example a 7400 is four NAND gates). A **Programmable Logic Device (PLD)** is a "blank" chip: the designer **programs** which connections to keep, so the same chip can implement many different Boolean functions.
 - Every PLD has the same skeleton: an **AND array** (makes product terms) followed by an **OR array** (adds product terms). That is exactly the **sum-of-products (SOP)** form.
 
-```mermaid
-flowchart LR
-    A["Inputs"] --> B["AND array (product terms)"]
-    B --> C["OR array (sum terms)"]
-    C --> D["Outputs"]
-```
+![PLA structure: n inputs pass through buffers and inverters into an array of n by k fuses feeding k product terms built from AND gates, whose k by m fuses feed m sum terms built from OR gates, producing m outputs](../images/pla-gfg.webp)
 
 - "Programmable" means some connections can be burned or switched (fuse links, anti-fuse, EPROM cells). A cross mark (X) on the diagram marks a connection that is kept.
 

@@ -538,14 +538,9 @@ class ODAccount {
 
 Classes already provided by the language library: `Object` (root of all Java classes), `String`, `StringBuilder`, `Math`, `System`, `Integer`/`Double` (wrappers), `Scanner`, `ArrayList`, `HashMap`, `Thread`, `Exception`. `java.lang` classes are imported automatically.
 
-```mermaid
-flowchart TD
-    P["Problem statement (nouns and verbs)"] --> C["Class - blueprint"]
-    C -->|"new"| O1["Object 1"]
-    C -->|"new"| O2["Object 2"]
-    O1 --> D1["Its own data"]
-    O2 --> D2["Its own data"]
-```
+![One class named Car at the top with arrows down to three objects named BMW, Mercedes and Audi, labelled Class and Objects respectively](../images/oop-class-object-gfg.webp)
+
+***A class is the blueprint; an object is a thing built from it.** `Car` defines what every car *has* (brand, colour, speed) and what it *can do* (start, accelerate, brake) — but **a class occupies no memory for its data until you instantiate it**. `new` creates an object, and **BMW, Mercedes and Audi each get their own copy of the instance fields**, which is why changing one's colour leaves the others untouched. That is the whole difference, and it is the most common definition question in the chapter. When designing from a problem statement the rule of thumb is: **nouns become classes and fields, verbs become methods** — "a *student* *enrols* in a *course*" suggests `Student` and `Course` classes with an `enrol()` method. Terms that belong with this: **instantiation** is creating the object; `new` allocates it on the **heap** and returns a **reference**; the **constructor** initialises it; **`this`** refers to the current object; and an object has **state** (its field values), **behaviour** (its methods) and **identity** (it is distinct from every other object even if its values are identical — which is exactly why **`==` compares references while `equals()` compares content**). (Diagram: GeeksforGeeks, "OOPs Concepts in Java".)*
 The same class blueprint produces many independent objects, each with its own copy of the instance data but sharing the same method definitions.
 
 ### Common exam traps & quick MCQ facts
@@ -602,15 +597,9 @@ The same class blueprint produces many independent objects, each with its own co
 - **Exam wording to recognise:** "same message sent to objects of different classes, each responds in its own way", "same operation carried out differently depending on the object", "a routine uses variables of different types at different times", "a function having more than one distinct meaning" — all of these = **polymorphism**.
 - Polymorphism is one of the **four pillars** of OOP (with encapsulation, inheritance, abstraction).
 
-```mermaid
-flowchart TD
-    P["Polymorphism"] --> C["Compile-time / static / early binding"]
-    P --> R["Run-time / dynamic / late binding"]
-    C --> C1["Method (function) overloading"]
-    C --> C2["Operator overloading (C++)"]
-    R --> R1["Method overriding"]
-    R --> R2["Virtual functions (C++)"]
-```
+![Polymorphism splits into compile-time polymorphism, achieved by method overloading, and runtime polymorphism, achieved by method overriding](../images/polymorphism-gfg.webp)
+
+***Polymorphism means "many forms" — one name, several behaviours** — and it comes in exactly two kinds, decided at two different moments. **Compile-time (static, early binding):** the **compiler** picks the method by looking at the **number, types and order of the arguments**. This is **method overloading** — several methods with the same name but **different parameter lists** in the same class. The rule that gets asked: **the return type alone cannot distinguish overloads**; changing only the return type is a compile error. C++ adds **operator overloading** to this category. **Run-time (dynamic, late binding):** the **JVM** picks the method **while the program is running**, based on the **actual object** the reference points at, not the reference's declared type. This is **method overriding** — a subclass redefining a method it inherited, with the **same name, same parameters and a compatible return type**. It **requires inheritance**, which overloading does not. The classic illustration: `Animal a = new Dog(); a.sound();` calls **Dog's** version, because the decision waits until run time. Note what **cannot** be overridden: **`static`, `final` and `private`** methods — a static method redefined in a subclass is **hidden, not overridden**, and resolves by reference type. (Diagram: GeeksforGeeks, "Polymorphism in Java".)*
 
 ### Compile-time (static) polymorphism — Overloading
 
@@ -1059,13 +1048,9 @@ C++ allows it directly: `class AmphibiousVehicle : public LandVehicle, public Wa
 
 **5. Hybrid** — mix, e.g. `Car` and `Bus` extend `Vehicle` (hierarchical) and `Bus` also implements `Fare` (multiple).
 
-```mermaid
-flowchart TD
-    A["Vehicle"] --> B["Car (single / hierarchical)"]
-    A --> C["Bus (hierarchical)"]
-    F["Fare (interface)"] --> C
-    B --> D["SportsCar (multilevel)"]
-```
+![Class Car extends class Vehicle and class Bus also extends Vehicle, while class Bus additionally implements the interface Fare](../images/inheritance-types-gfg.webp)
+
+*Three relationships in one picture. **Car extends Vehicle** and **Bus extends Vehicle** — one parent with several children is **hierarchical inheritance**, and each child on its own is **single inheritance**. **Bus implements Fare** — an **interface**, which is a different relationship: `extends` inherits **implementation**, `implements` promises **behaviour**. Add `SportsCar extends Car` and you have **multilevel** (a chain of three), while a class inheriting from two parents at once would be **multiple inheritance**. The exam point: **Java does not allow multiple inheritance of classes**, precisely to avoid the **diamond problem** — if B and C both extend A and both override `show()`, then a class D extending both has **no way to decide which `show()` it inherits**. **C++ does allow it**, and solves the ambiguity with **virtual inheritance** or explicit scope resolution (`B::show()`). Java's answer is this picture: **one superclass, but as many interfaces as you like** — and since Java 8 interfaces may carry **default methods**, so if two interfaces supply the same default the class **must override it** to break the tie. Inheritance expresses an **is-a** relationship and exists for **code reuse**; the keyword **`super`** reaches the parent's constructor or an overridden method, and a **`final` class cannot be inherited from at all**. (Diagram: GeeksforGeeks, "Inheritance in Java".)*
 
 **Language support table:**
 
@@ -1477,12 +1462,9 @@ ANYWHERE in the program, with no controlling class and no validation at all.
 ```
 - Other things that do **not** achieve encapsulation: making fields `public`, using global/static public variables, exposing a mutable internal array by returning it directly.
 
-```mermaid
-flowchart LR
-    O["Outside code"] -->|"blocked"| F["private field"]
-    O -->|"allowed, validated"| M["public method"]
-    M --> F
-```
+![Encapsulation drawn as a single capsule containing two halves labelled Methods and Data, with the whole capsule labelled Class](../images/encapsulation-gfg.webp)
+
+***Encapsulation is wrapping the data and the methods that operate on it into one unit — the class** — and then **controlling access to that data**. The practical recipe is always the same: **make the fields `private`** so no outside code can touch them, and **expose `public` getters and setters**. The payoff is in the setter: `setAge(int a)` can **reject a negative age**, where a public field could be assigned anything at all — so encapsulation is what makes an object able to **protect its own invariants**. It also means you can **change the internal representation later without breaking any caller**, because they only ever went through the methods. Two distinctions that are examined. **Encapsulation vs abstraction:** encapsulation **hides the data** (an implementation concern, done with access modifiers), abstraction **hides the complexity and shows only the essential interface** (a design concern, done with abstract classes and interfaces) — encapsulation is *how*, abstraction is *what*. And **encapsulation vs data hiding:** data hiding is the *result*, encapsulation is the *bundling* that achieves it. The four access modifiers, narrowest to widest: **`private` (same class only) → default/package-private (same package) → `protected` (same package **plus** subclasses anywhere) → `public` (everywhere)**. (Diagram: GeeksforGeeks, "Encapsulation in Java".)*
 The private field is walled off; the public method is the only door in, and that door can check every value before letting it through.
 
 ### Common exam traps & quick MCQ facts
@@ -1756,12 +1738,9 @@ public:
 | Not inherited | Inherited |
 | Compiler supplies a default | No default supplied |
 
-```mermaid
-flowchart LR
-    N["new Student()"] --> C["Constructor runs - initialise fields"]
-    C --> U["Object used"]
-    U --> D["Destructor runs - release resources"]
-```
+![Constructors in Java divided into default constructor, parameterized constructor, private constructor and copy constructor](../images/constructor-gfg.webp)
+
+*A **constructor** is the method that runs **automatically when an object is created**, to put it into a valid initial state. Its rules are rigid and heavily examined: it has **the same name as the class**, it has **no return type at all — not even `void`** (write one and it silently becomes an ordinary method), it **cannot be `static`, `final` or `abstract`**, and it is **not inherited**. The four kinds shown: **default** — supplied by the compiler **only if you write no constructor at all**, and it zero-initialises every field; **parameterized** — takes arguments so each object starts with different values; **private** — blocks outside instantiation, which is how the **Singleton** pattern forces everyone through `getInstance()`; **copy** — builds a new object from an existing one (in Java usually written by hand, as C++ supplies one automatically). **Constructor overloading** is just method overloading applied here, and **`this()`** calls another constructor of the same class while **`super()`** calls the parent's — **either must be the first statement**, and if you write neither, the compiler inserts `super()` for you, so **the parent is always constructed before the child**. On the other end, **Java has no destructors**: the **garbage collector** reclaims unreachable objects automatically, `finalize()` is deprecated and unreliable, and resources should be released with **try-with-resources**. **C++ does have destructors** — `~ClassName()`, called automatically when the object goes out of scope, and essential there because memory is freed by hand. (Diagram: GeeksforGeeks, "Constructors in Java".)*
 The constructor is the object's "setup" step and the destructor is its "cleanup" step — C++ gives the programmer both; Java automates the cleanup half through garbage collection.
 
 ### Common exam traps & quick MCQ facts

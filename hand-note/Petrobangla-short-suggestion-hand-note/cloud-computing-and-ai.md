@@ -169,13 +169,7 @@ VM1  VM2  VM3             VM1  VM2  VM3
 - **"Max VMs on a server, find the limiting resource"** -> use worked example 1: answer 6 VMs, RAM is limiting.
 - **MCQ "sharing and pooling resources"** -> virtualization. **MCQ "software mostly used for virtualization"** -> VMware.
 
-```mermaid
-flowchart TD
-  HW["Physical Server (CPU, RAM, Disk)"] --> H["Hypervisor"]
-  H --> V1["VM 1: Linux + Web"]
-  H --> V2["VM 2: Windows + DB"]
-  H --> V3["VM 3: Linux + Mail"]
-```
+![Type 1 bare-metal virtualization: three guest VMs each with their own application and guest OS sit on top of a hypervisor (VMM), which sits directly on the physical computer hardware of CPU, RAM and storage](../images/hypervisor-type1-gfg.webp)
 The hypervisor splits one physical server into many isolated virtual machines.
 
 *Source (GfG): Virtualization in Cloud Computing and Types; What is a Hypervisor; Virtual Machines in Operating System; Server Virtualization; Pros and Cons of Virtualization — https://www.geeksforgeeks.org/cloud-computing/virtualization-cloud-computing-types/ ; https://www.geeksforgeeks.org/cloud-computing/what-is-a-hypervisor/ ; https://www.geeksforgeeks.org/operating-systems/virtual-machines-in-operating-system/ ; https://www.geeksforgeeks.org/computer-networks/server-virtualization/ ; https://www.geeksforgeeks.org/cloud-computing/pros-and-cons-of-virtualization-in-cloud-computing/. The VM-count calculation (both examples) is not from GfG. The "10-15 percent idle servers" remark is not from GfG.*
@@ -303,14 +297,9 @@ The five above plus: **multi-tenancy** (many organizations share one infrastruct
 - **Advantages:** (1) scalability, (2) low cost with pay-as-you-go, (3) access from anywhere, (4) backup and disaster recovery, (5) automatic updates.
 - **Threats:** (1) security and data leakage, (2) privacy and compliance, (3) downtime, (4) vendor lock-in, (5) internet dependency.
 
-```mermaid
-flowchart TD
-  U["User (Front End)"] --> I["Internet"]
-  I --> B["Back End (Provider)"]
-  B --> S["Servers + Virtualization"]
-  B --> ST["Storage + Database"]
-  B --> M["Management + Security"]
-```
+![Cloud computing architecture: the client infrastructure at the front end connects over the Internet to the back end, which contains application, service, cloud runtime, storage and infrastructure layers, with management down one side and security down the other](../images/cloud-architecture-gfg.png)
+
+*The two halves of every cloud system. The **front end** is whatever the user holds — a browser, a mobile app, a thin client — and it contains **only the interface**. The **back end** is the provider's side, and it stacks up as **infrastructure** (the physical servers, storage and network), **cloud runtime** (the virtualisation and hypervisors that carve that hardware into VMs and containers), **storage**, **service** and **application**. The two are joined **only by the Internet**, which is why a cloud service can be reached from anywhere and why **network connectivity is the single biggest dependency** — no link, no service. Notice **management and security run down the sides, spanning every layer**: management handles provisioning, scheduling and metering (which is what makes **pay-as-you-go** billing possible), while security covers encryption, identity and access control at every level rather than at one point. **NIST's five essential characteristics** map onto this picture: **on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service**. (Diagram: GeeksforGeeks, "Architecture of Cloud Computing".)*
 The user works on the front end. Everything else runs on the provider's back end and is reached through the internet.
 
 ### Common exam traps & quick MCQ facts
@@ -462,15 +451,69 @@ The user works on the front end. Everything else runs on the provider's back end
 | PaaS | Fast development, less admin work | Limited to provider's tools, lock-in |
 | SaaS | Easy, no maintenance, auto updates | Little customisation, depends on provider |
 
-```mermaid
-flowchart TD
-  C["Cloud Services"] --> I["IaaS: VMs, storage, network"]
-  C --> P["PaaS: runtime + dev tools"]
-  C --> S["SaaS: ready apps"]
-  I --> I1["AWS EC2"]
-  P --> P1["Google App Engine"]
-  S --> S1["Gmail / Google Docs"]
-```
+| Model | Provider gives you | **You** still manage | Examples |
+|---|---|---|---|
+| **IaaS** | **virtual machines, storage, network** | **OS, runtime, apps, data** | **AWS EC2**, Azure VM, Google Compute Engine |
+| **PaaS** | OS **+ runtime + database**, ready to deploy onto | **your app and its data** only | **Google App Engine**, Heroku, Azure App Service |
+| **SaaS** | **the finished application** | **nothing but your data and settings** | **Gmail, Google Docs**, Office 365, Salesforce |
+
+**Read the staircase: the further right you go, the more the provider takes over and the
+less control you keep.** IaaS gives the most control and the most work; SaaS the least of
+both. The pizza analogy is the standard mnemonic — **IaaS is the kitchen, PaaS is
+take-and-bake, SaaS is delivered**.
+
+**The newer models** worth naming: **FaaS/serverless** (you supply only a function; even the
+runtime is managed — AWS Lambda), **DaaS** (desktop), **STaaS** (storage), **DBaaS**
+(database — RDS).
+
+**The security line follows the same staircase** and is examined under the **shared
+responsibility model**: the **provider is responsible for security OF the cloud** (the
+hardware, the hypervisor, the data centre), while the **customer is responsible for security
+IN the cloud** (their data, access control, patching whatever they manage). Most real
+breaches are **customer-side misconfiguration**, not provider failure.
+Going from IaaS to SaaS, the provider does more and the user controls less.
+
+### Common exam traps & quick MCQ facts
+- IaaS = hardware-focused; user manages OS. PaaS = developers' platform. SaaS = end-user apps.
+- Only **IaaS** gives control of the operating system. In PaaS and SaaS the provider patches the OS.
+- Heroku and Google App Engine are **PaaS**, not IaaS.
+- AWS EC2 = IaaS; AWS Lambda = FaaS; Elastic Beanstalk = PaaS.
+- Azure is Microsoft's cloud platform (all questions with "Microsoft cloud" -> Azure).
+- Gmail, Google Docs, Dropbox, Zoom, Slack, Salesforce = SaaS.
+- GfG growth figures (approximate): IaaS ~12%, PaaS ~32%, SaaS ~27%.
+- SaaS needs the least technical knowledge; IaaS the most.
+- Three basic cloud service types = IaaS, PaaS, SaaS (written "three basic functions" question).
+- Serverless is not "no servers"; the provider simply manages them.
+- Hotel/house/land analogy: SaaS hotel, PaaS house, IaaS land.
+
+### How to answer the previous questions
+- **"Describe/Explain IaaS, PaaS, SaaS"** -> for each: definition, analogy, who manages what, 2 examples, one use case. Add the comparison table.
+- **"Startup, no hardware/OS/runtime -> which model + 2 examples"** -> PaaS; Google App Engine, Heroku; explain provider handles infrastructure and runtime.
+- **"Classify services in the table (BITAC)"** -> apply the rule: ready apps = SaaS; code platforms = PaaS; raw servers = IaaS; state your reasoning for mixed ones like Azure/AWS.
+- **"Write the cloud services / three types / three basic functions"** -> list IaaS, PaaS, SaaS with one line each.
+- **MCQ "not a layer of cloud computing"** -> pick the option that is not IaaS/PaaS/SaaS.
+- **MCQ "services related to cloud"** -> IaaS, PaaS, SaaS (choose "all").
+- **MCQ "hardware-focused model"** -> IaaS.
+- **MCQ "Microsoft cloud platform"** -> Azure.
+
+*Source (GfG): SaaS, PaaS and IaaS; Cloud Computing Service & Deployment Model; Introduction to Cloud Computing — https://www.geeksforgeeks.org/software-engineering/difference-between-iaas-paas-and-saas/ ; https://www.geeksforgeeks.org/cloud-computing/types-of-cloud/ ; https://www.geeksforgeeks.org/cloud-computing/cloud-computing/. The BITAC table classification is partly not from GfG.*
+
+**Previous MCQ questions:**
+- **Which one is not a layer of cloud computing?** *[Sonali, Janata & Rupali Bank Ltd. Senior Officer (AHE) / AE (IT)/ AME 25.10.2021 compact it 131 (ET: N/A)], [Sonali, Janata and RAKUB AE (IT)/ AHME/ AME 2020 compact it 177 (ET: N/A)]*
+- **Which one of the following is related to the services provided by cloud?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 22 (ET: BIBM)]*
+- **Service that generally focuses on the hardware following which one of the following services models?** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 compact it 24 (ET: BIBM)]*
+- **Which service(s) is/are related with Cloud Computing?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 259 (ET: N/A)]*
+- **Which of the following is Cloud Platform by Microsoft?** *[Janata Bank Limited Assistant Engineer (IT) 2015 compact it 261 (ET: N/A)]*
+
+**Previous Written questions:**
+- **A startup company wants to launch a new web application. They do not want to manage any underlying hardware, operating systems, or even the runtime environment; they only want to focus on writing and deploying their code. Based on your understanding of Cloud Service Models, which model (IaaS, PaaS, or SaaS) is most appropriate for them? Provide two real-world examples of platforms that provide this specific type of service.** [SO IT 25-07-2026]
+- **6.11 A startup company wants to launch a new web application. They do not want to manage any underlying hardware, operating systems, or even the runtime environment; they only want to focus on writing and deploying their code. Based on your understanding of Cloud Service Models, which model (IaaS, PaaS, or SaaS) is most appropriate for them? Provide two real-world examples of platforms that provide this specific type of service.** *[Bangladesh Bank Senior Officer (IT), Grade-9 (Job ID-25104) 2024 (ET: N/A)]*
+- **Describe SaaS, IaaS and PaaS.** *[Dhaka Mass Transit Company Limited (DMTCL) Assistant Engineer (ICT) 27.01.2023 compact it 476 (ET: N/A)]*
+- **Explain IaaS, PaaS, and SaaS with respect to cloud computing.** *[Bangladesh Bank Assistant Maintenance Engineer 04.02.2023 (ET: BIBM)]*
+- **(ক) Cloud Computing এর সার্ভিসগুলো লিখুন।** *[BPSC Assistant Programmer (ICT Ministry) 2021 compact it 770 (ET: N/A)]*
+- **Software as a Service is SaaS, Platform as a Service is PaaS and Infrastructure as a Service is IaaS. Those are three types of Cloud services. In the following table, there are some Cloud services. Write the category of those:** *[BITAC Assistant Maintenance Engineer (ICT) 2021 compact it 819-820 (ET: BUET)]*
+- **(c) What are the three types of services provided by the cloud?** *[BPSC (Security Services Division) Assistant Programmer 13.12.2021 compact it 888 (ET: N/A)]*
+- **Write the three basic function of cloud services?** *[BOF Assistant Engineer (EEE/ME/CSE) 2021 compact it 922 (ET: N/A)]*
 Going from IaaS to SaaS, the provider does more and the user controls less.
 
 ### Common exam traps & quick MCQ facts
@@ -616,15 +659,62 @@ Going from IaaS to SaaS, the provider does more and the user controls less.
 - MCQ: "Which is NOT a common reason to choose colocation for DR instead of building a new data center?" -> **Full control of hardware** (key answer; the exact colocation reasoning is **not from GfG** (verify)).
 - Cloud DR uses **geo-redundant** data centers; if one site fails, another continues. Geographic redundancy and replication keep data available after a regional disaster.
 
-```mermaid
-flowchart LR
-  U["User"] --> API["Storage API / App"]
-  API --> C["Control Layer"]
-  C --> O["Object Storage"]
-  C --> B["Block Storage"]
-  C --> F["File Storage"]
-  O --> R["Replicas in other data centers"]
-```
+| | **Object storage** | **Block storage** | **File storage** |
+|---|---|---|
+| Unit | an **object** = data + metadata + unique ID | fixed-size **blocks**, like a raw disk | **files in folders** |
+| Accessed by | **HTTP REST API** | attached to a VM as a **drive** | network protocol (**NFS, SMB**) |
+| Structure | **flat** — no real folders | none — the OS puts a filesystem on it | **hierarchical** |
+| Edit in place? | **no** — rewrite the whole object | **yes** | yes |
+| Scales to | **virtually unlimited** | limited by the volume | moderate |
+| Best for | **backups, media, static websites, data lakes** | **databases, VM boot disks** | **shared drives**, legacy apps |
+| Examples | **AWS S3**, Azure Blob | **AWS EBS**, Azure Disk | **AWS EFS**, Azure Files |
+
+**Choose by the access pattern, which is what exams ask:** a **database needs block
+storage**, because it must modify small pieces in place at low latency; **backups and media
+want object storage**, because they are written once, read many times and must scale
+without limit.
+
+**Replication across data centres** is what gives cloud storage its famous durability — S3
+quotes **99.999999999% (eleven nines)**, achieved by keeping copies in multiple
+**availability zones**, so losing a disk, a rack or a whole building loses nothing.
+**Durability** (will the data survive?) and **availability** (can I reach it right now?) are
+deliberately different numbers.
+
+**Storage classes** trade retrieval speed against price — **hot/standard** for frequent
+access, **cool/infrequent** cheaper to store but dearer to read, and **archive (Glacier)**
+cheapest of all but taking minutes to hours to restore.
+
+**Colocation** is the different thing in this section: **you own the servers, the provider
+rents you rack space, power, cooling and bandwidth.** It sits between on-premise and cloud —
+you keep full hardware control and avoid building a data centre, but you get **no elasticity
+and no pay-per-use**.
+Users reach storage through an API. Data is stored in different formats and copied to other data centers for safety.
+
+### Common exam traps & quick MCQ facts
+- Three storage types: **block, file, object**. Object storage = Amazon S3, accessed over HTTP.
+- File storage = NAS. Block storage = database volumes.
+- DBaaS = managed database; examples Amazon RDS, Cloud SQL, Azure SQL, MongoDB Atlas.
+- Cloud storage needs internet; traditional storage does not.
+- Free sizes: Google Drive 15 GB; OneDrive and iCloud 5 GB; Dropbox 2 GB.
+- Encryption at rest = stored data; in transit = moving data.
+- Colocation = your hardware in someone else's facility.
+- Geo-redundancy = copies in different regions.
+- CDN caches data close to users.
+- MFA and RBAC are the main access controls.
+
+### How to answer the previous questions
+- **"Colocation not a reason for DR" (MCQ)** -> pick the option about full control of hardware; the others (cost, ready facility, location, power) are valid reasons.
+- **"What is cloud computing? Why used? Cloud vs traditional storage"** -> definition + reasons (cost, scale, access) + the comparison table above.
+- **"Describe cloud-based database briefly"** -> definition, DBaaS, features, examples, pros/cons.
+
+*Source (GfG): What is Cloud Storage; Difference between Cloud Storage and Traditional Storage; Overview of Database as a Service; Top 10 Cloud Databases; Data Backup and Disaster Recovery — https://www.geeksforgeeks.org/devops/storage-systems-in-cloud/ ; https://www.geeksforgeeks.org/dbms/difference-between-cloud-storage-and-traditional-storage/ ; https://www.geeksforgeeks.org/software-engineering/overview-of-database-as-a-service/ ; https://www.geeksforgeeks.org/blogs/cloud-databases/ ; https://www.geeksforgeeks.org/cloud-computing/what-is-data-backup-and-disaster-recovery/. The colocation definition and reasoning are not from GfG (GfG has no colocation page; DR geo-redundancy idea from its failover/HA pages).*
+
+**Previous MCQ questions:**
+- **Which of these is not a common reason businesses choose to go with a data center colocation service for disaster recovery instead of building a new data center?** *[Sonali and Janata Bank Assistant Database Administrator 25-09-2021 compact it 114 (ET: N/A)]*
+
+**Previous Written questions:**
+- **What is cloud computing? Why is it used? State the difference between cloud storage and traditional storage.** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
+- **Describe the cloud base database briefly.** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 677 (ET: N/A)]*
 Users reach storage through an API. Data is stored in different formats and copied to other data centers for safety.
 
 ### Common exam traps & quick MCQ facts
@@ -746,17 +836,57 @@ def reducer(word, counts):
 ```
 - **Uses:** word count, log analysis, web indexing, ETL, recommendation and data mining. **Advantages:** simple abstraction, good for batch jobs, fault tolerant, scalable, works with HDFS. **Limits:** not real-time, hard to express complex flows, hard to debug, high disk latency in shuffle.
 
-```mermaid
-flowchart LR
-  D["Input data split"] --> M1["Mapper 1"]
-  D --> M2["Mapper 2"]
-  D --> M3["Mapper 3"]
-  M1 --> SH["Shuffle and Sort"]
-  M2 --> SH
-  M3 --> SH
-  SH --> R["Reducer"]
-  R --> O["Final output"]
-```
+| Phase | What happens | Runs |
+|---|---|---|
+| **Split** | the input is divided into blocks (HDFS default **128 MB**) | — |
+| **Map** | each mapper turns its block into **key-value pairs** | **in parallel**, on many machines |
+| **Shuffle & sort** | all values for the **same key** are gathered onto one reducer | across the **network** |
+| **Reduce** | each key's list is aggregated into the final value | in parallel, per key |
+
+**The idea that makes it work is "move the computation to the data, not the data to the
+computation".** Each mapper runs **on the machine that already holds its block**, so
+terabytes are never shipped across the network — only the much smaller intermediate pairs
+are, during shuffle. That is also why **shuffle is usually the bottleneck**.
+
+**Word count is the canonical example** because it shows both halves: mapping is trivially
+parallel, reducing needs all occurrences of a word in one place.
+
+**Related terms:** **Hadoop** is the framework, **HDFS** its distributed file system (with
+**3× replication** for fault tolerance), and **YARN** the resource manager. **Apache Spark**
+has largely replaced MapReduce because it keeps intermediate data **in memory** instead of
+writing it to disk between stages, making it far faster for iterative work.
+
+**Distributed vs cluster vs grid:** a **cluster** is tightly coupled, usually identical
+machines on **one LAN** under one administration; a **grid** is **geographically scattered,
+heterogeneous** machines across administrative domains; **distributed computing** is the
+umbrella term for both.
+Mappers work in parallel on parts of the data. Shuffle groups keys and the reducer gives the final answer.
+
+### Common exam traps & quick MCQ facts
+- Cluster = **homogeneous**, LAN, one location, central control. Grid = **heterogeneous allowed**, internet, spread out, decentralized.
+- Grid uses **unused** (idle) resources; cluster nodes are **dedicated**.
+- Cluster acts as a **single system**; grid nodes are **autonomous**.
+- Cluster examples: WebLogic, databases. Grid examples: simulations, prediction models.
+- MapReduce phases in order: **Map -> Shuffle & Sort -> Reduce** (Combine optional).
+- Map output = (k', v'); shuffle output = (k, v[]); reduce output = final aggregated result.
+- MapReduce is for **batch** big data, not real-time.
+- Centralized = single point of failure; distributed = fault tolerant.
+- Distributed scales **horizontally** (add nodes).
+- Hadoop (HDFS + MapReduce) is the common distributed big-data example.
+
+### How to answer the previous questions
+- **"Define distributed and centralized computing with example" (Bangla)** -> give both definitions, the comparison table, and examples (mainframe terminals vs web/cloud/Hadoop).
+- **"Difference between cluster and grid computing"** -> definitions, the 8-row table, one advantage/disadvantage line each.
+- **"Design a system with green/red/yellow/blue data using MapReduce on distributed servers"** -> draw the mapper -> shuffle -> reducer diagram, then show the (colour,1) emission and the counts result.
+- **"Distributed processing: features and benefits" (Bangla)** -> use the characteristics and benefits lists above (scalability, fault tolerance, resource sharing, cost, speed).
+
+*Source (GfG): Difference between Grid Computing and Cluster Computing; Distributed Computing vs Grid Computing; Map Reduce and its Phases; What is Distributed Computing; Advantages and Disadvantages of Distributed Systems — https://www.geeksforgeeks.org/computer-networks/difference-between-grid-computing-and-cluster-computing/ ; https://www.geeksforgeeks.org/system-design/distributed-computing-vs-grid-computing/ ; https://www.geeksforgeeks.org/big-data/mapreduce-understanding-with-real-life-example/ ; https://www.geeksforgeeks.org/devops/what-is-distributed-computing/ ; https://www.geeksforgeeks.org/computer-networks/advantages-and-disadvantages-of-distributed-systems/. Centralized computing, the colour-count design and the mini code are not from GfG.*
+
+**Previous Written questions:**
+- **(ক) উদাহরণসহ distributed এবং centralized computing -এর সংজ্ঞা লিখুন।** *[প্রাসঙ্গিক টেকনিক্যাল, বিষয় কোড: ১০৫, মান: ৮০ - পাসপোর্ট অফিস সহকারী প্রোগ্রামার এক্সাম: ২০২৪]*
+- **Difference between cluster computing and grid computing.** *[BDCCL Assistant Manager (Cloud) 14.10.2022 compact it 750 (ET: N/A)]*
+- **Imagine data in a system is green, red, yellow and blue in the system using distributed server in parallel. Design the system using reduce map.** *[BDCCL Assistant Manager (Cyber Security) 14.10.2022 compact it 755 (ET: N/A)]*
+- **(খ) Distributed processing কী? উহার বৈশিষ্ট্য ও সুবিধাগুলো লিখুন।** *[16th NTRCA Lecturer (ICT) (ICT): 2019 compact it 1094 (ET: N/A)]*
 Mappers work in parallel on parts of the data. Shuffle groups keys and the reducer gives the final answer.
 
 ### Common exam traps & quick MCQ facts
@@ -951,23 +1081,14 @@ print(km.labels_)                                # e.g. [1 0 1 0] (group ids)
 - Line 4–5: features and labels. Line 7: `fit(X, y)` — supervised training needs **both**. Line 8: predicts class 1 (diabetic).
 - Line 10: `fit(X)` — clustering gets **only X**. The output is group numbers, not names.
 
-```mermaid
-flowchart TD
-  ML["Machine Learning"] --> S["Supervised: labelled data"]
-  ML --> U["Unsupervised: no labels"]
-  ML --> R["Reinforcement: reward and penalty"]
-  S --> S1["Classification / Regression"]
-  U --> U1["Clustering / Association / Dim. reduction"]
-  R --> R1["Agent + Environment loop"]
-```
+![Types of machine learning: supervised learning splits into classification and regression, unsupervised learning splits into clustering, dimension reduction and association rule learning, and reinforcement learning stands on its own](../images/ml-types-gfg.webp)
+
+*The three families, and **the thing that separates them is what the data looks like**. **Supervised** learning gets **labelled data** — every example comes with its right answer — and splits by what it predicts: **classification** for a category (spam / not spam) and **regression** for a number (tomorrow's price). **Unsupervised** learning gets **no labels at all** and must find structure by itself: **clustering** (group similar customers), **dimension reduction** (PCA — fewer features, same information) and **association rule learning** (people who buy bread also buy butter). **Reinforcement** learning has neither — an **agent learns by trial and error from rewards and penalties**, which is how game-playing and robotics work. Two exam traps live here: **clustering is unsupervised but classification is supervised** (both sort things into groups, but only one is told the groups in advance), and **semi-supervised** learning is the fourth case, with a few labels and a lot of unlabelled data. (Diagram: GeeksforGeeks, "Types of Machine Learning".)*
 ML has three main branches. The branch depends on what feedback the learner gets: answers, nothing, or rewards.
 
-```mermaid
-flowchart LR
-  A["Agent"] -->|"action"| E["Environment"]
-  E -->|"new state"| A
-  E -->|"reward or penalty"| A
-```
+![Reinforcement learning in ML: raw data feeds an environment, the agent and environment form a closed loop in which the agent acts and the environment returns a new state, and the output is the learned grouping](../images/reinforcement-learning-gfg.webp)
+
+*The loop is the whole algorithm. The **agent** chooses an **action**; the **environment** returns a **new state** and a **reward or penalty**; the agent updates its **policy** and goes round again. Nobody ever tells it the correct action — it only ever learns from **consequences**, which is why RL is neither supervised nor unsupervised. The vocabulary to have ready: **agent, environment, state, action, reward, policy** (the strategy mapping state to action) and **value function** (expected future reward). The central difficulty is the **exploration vs exploitation trade-off** — try something new, or repeat what has worked? Delayed reward is the other hard part: in chess the only real reward comes at the end, so credit must be spread back over every earlier move. **Q-learning** is the classic algorithm and **Deep Q-Networks** the neural version; the famous demonstrations are **AlphaGo** and self-driving and robotic control. (Diagram: GeeksforGeeks, "What is Reinforcement Learning?".)*
 
 ### Common exam traps & quick MCQ facts
 - Labels unknown → **unsupervised** (clustering). Labels known → **supervised**.
@@ -1052,15 +1173,9 @@ An ANN is a computer model inspired by the human brain. It has many small units 
                        bias b
 ```
 
-```mermaid
-flowchart LR
-  X1["x1"] -->|"w1"| S["Sum: x1w1 + x2w2 + x3w3 + b"]
-  X2["x2"] -->|"w2"| S
-  X3["x3"] -->|"w3"| S
-  B["bias b"] --> S
-  S --> F["Activation f"]
-  F --> Y["Output y"]
-```
+![A perceptron: inputs x1, x2 up to xn each multiplied by a weight w1, w2, wn, summed at a weighted-sum node, passed through an activation function, and emitted as the output y-hat](../images/perceptron-struct-gfg.webp)
+
+*One artificial neuron, which is the unit every neural network is built from. The computation is exactly two steps: **(1) a weighted sum, z = Σ(xᵢ·wᵢ) + b**, and **(2) an activation function, ŷ = f(z)**. The **weights** say how much each input matters and are what training actually changes; the **bias b** shifts the threshold so the neuron can fire even when all inputs are zero. The **activation function is the part that matters most conceptually** — without it the neuron is just a linear equation, and stacking a thousand linear layers still gives you a line, so a network with no activation **cannot learn anything non-linear**. The usual choices: **sigmoid** (squashes to 0-1, used for binary output probabilities), **tanh** (−1 to 1), **ReLU = max(0, x)** (the default in hidden layers, because it is fast and avoids the vanishing-gradient problem) and **softmax** (turns the final layer into probabilities over several classes). A single perceptron can only draw a **straight line**, which is why it famously **cannot solve XOR** — that limitation is what forced the move to multi-layer networks. (Diagram: GeeksforGeeks, "What is Perceptron, the Simplest Artificial Neural Network".)*
 
 #### Worked example — one neuron's output
 Inputs x = (1, 0, 1), weights w = (0.5, −0.6, 0.4), bias b = −0.2.
@@ -1183,14 +1298,11 @@ An RNN feeds its **hidden state** back into itself at the next time step: `h_t =
 - Bad: overfits, needs lots of data, slow and costly to train, hard to explain.
 - Applications: classification (spam, fraud, sentiment), regression (price, sales), healthcare diagnosis, recommendations.
 
-```mermaid
-flowchart LR
-  I["Input layer"] --> H1["Hidden layer 1"]
-  H1 --> H2["Hidden layer 2"]
-  H2 --> O["Output layer"]
-  O --> L["Loss"]
-  L -->|"backpropagation"| H2
-```
+![A fully connected neural network: an input layer of three nodes, two hidden layers of four nodes each, and a single output node, with every node joined to every node in the next layer](../images/neural-network-gfg.webp)
+
+![A worked backpropagation example: inputs x1 = 0.35 and x2 = 0.7 with weights 0.2, 0.2, 0.3, 0.3 feed hidden nodes h1 and h2 producing 0.5522 and 0.5781, which feed the output node through weights 0.3 and 0.9 to give 0.665](../images/backprop-gfg.webp)
+
+***Top:** the structure. An **input layer** (one node per feature), one or more **hidden layers**, and an **output layer**; every node connects to every node in the next layer, which is why it is called **fully connected**. The definition that gets asked: **"deep learning" simply means a network with more than one hidden layer** — nothing more exotic than that, and each extra layer lets the network learn a more abstract feature (edges → shapes → faces). **Bottom:** the same thing with real numbers, which is how training works. The **forward pass** pushes inputs through the weights to produce an output (here 0.665); the **loss function** measures how wrong that is against the true answer; then **backpropagation** uses the **chain rule** to push the error **backwards**, working out how much each individual weight contributed to it; and **gradient descent** nudges every weight in the direction that reduces the loss, by an amount set by the **learning rate**. Repeat for many **epochs** and the network learns. Two facts worth memorising: **backpropagation computes the gradients, gradient descent applies them** — they are different steps — and a **learning rate too large overshoots the minimum while one too small takes forever**. (Diagrams: GeeksforGeeks, "Introduction to Deep Learning" and "Backpropagation in Neural Network".)*
 Data goes forward to make a prediction. The error goes backward to fix the weights.
 
 ### Common exam traps & quick MCQ facts
@@ -1345,14 +1457,53 @@ Supervised, Unsupervised, Reinforcement (and semi-supervised, self-supervised). 
 | Group similar items | Unsupervised – clustering | K-Means |
 | Learn by reward | Reinforcement | Q-learning |
 
-```mermaid
-flowchart LR
-  A["Collect data"] --> B["Choose algorithm"]
-  B --> C["Train"]
-  C --> D["Model"]
-  D --> E["Predict on new data"]
-  E --> F["Evaluate"]
-```
+| # | Stage | What actually happens | Where the time goes |
+|---|---|---|---|
+| 1 | **Collect data** | gather it from databases, sensors, logs, surveys | |
+| 2 | **Prepare data** | clean missing values and outliers, encode categories, **scale features**, split into train/validation/test | **~70-80% of a real project** |
+| 3 | **Choose an algorithm** | by the task (classification, regression, clustering), data size and whether explainability is required | |
+| 4 | **Train** | the algorithm adjusts its **parameters** to minimise a loss function | |
+| 5 | **Evaluate** | accuracy, precision, recall, F1, confusion matrix — or MSE/R² for regression | |
+| 6 | **Tune** | adjust **hyperparameters** against the validation set and retrain | |
+| 7 | **Deploy and monitor** | serve predictions, then watch for **data drift** and retrain periodically | ongoing |
+
+**Two things this list is really teaching.** First, **the loop never ends** — evaluation
+feeds back into tuning, and deployment feeds back into collecting fresher data, because a
+model trained on last year's behaviour slowly stops matching this year's (**model drift**).
+Second, **the glamorous step is not the expensive one**: choosing and training the algorithm
+is a small fraction of the work, while **data preparation dominates** — which is the reason
+behind the oldest rule in the subject, **"garbage in, garbage out"**.
+Data goes through training to make a model. The model is then tested on new data.
+
+### Common exam traps & quick MCQ facts
+- ML = learning from data **without explicit programming**.
+- Term "machine learning" coined by **Arthur Samuel (1959)** (not from GfG).
+- Tom Mitchell's definition uses **E, T, P** (experience, task, performance).
+- Learning by example with answers = **supervised learning**.
+- The **model** is the **output** of training, not a step of it.
+- ML is a subset of **AI**, not of cloud computing.
+- Traditional programming: data + rules → answers; ML: data + answers → rules.
+- Feature = input attribute; label = target output.
+- Overfitting = great on training data, poor on new data.
+- Spam filter, recommendation, face unlock, fraud detection = classic ML applications.
+
+### How to answer the previous questions
+- **"Teaching a computer by example rather than explicit programming"** (MCQ): **Machine learning (supervised learning)**.
+- **"Which is not part of the learning phase?"** (MCQ): **Model** (it is the result of learning).
+- **"ML is a subset of cloud computing (T/F)"**: **False** — ML is a subset of AI; cloud only provides infrastructure to run it.
+- **"What is ML? Name three daily-life applications"**: GfG definition + traditional vs ML table + spam filter, recommendations, maps (with one line each).
+- **"What is ML? Mention real-life applications"**: definition + learning steps + applications table.
+
+*Source (GfG): introduction-machine-learning, types-of-machine-learning, applications-of-machine-learning / real-life-applications-of-machine-learning — https://www.geeksforgeeks.org/machine-learning/introduction-machine-learning/, https://www.geeksforgeeks.org/machine-learning/real-life-applications-of-machine-learning/. Samuel and Mitchell definitions, traditional-vs-ML table, hours-marks example and code, cloud ML service names and the extended life-cycle note are (not from GfG).*
+
+**Previous MCQ questions:**
+- **Which AI application involves teaching a computer to perform a task by example,rather than through explicit programming?** *[Combined Bank Officer (IT) 04.10.2024 compact it 13 (ET: BIBM)]*
+- **Which one is not part of learning phase of machine learning?** *[Sonali & Janata Bank Ltd. Officer (IT) 2020 compact it 157 (ET: N/A)]*
+
+**Previous Written questions:**
+- **Machine learning is a subset of cloud computing that can be built AI-Based. (True or False).** *[BCC Assistant Programmer 11.11.2023 compact it 545 (ET: N/A)], [BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
+- **What do you mean by machine learning? Name three machine learning application in our daily life?** *[BPSC (Ministry of Agriculture) Assistant Programmer 15.02.2022 compact it 680 (ET: N/A)]*
+- **What is Machine Learning? Mention some real-life applications.** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
 Data goes through training to make a model. The model is then tested on new data.
 
 ### Common exam traps & quick MCQ facts
@@ -1501,13 +1652,47 @@ Reduce       -> (bank,3)       (data,2)
 | Operational efficiency | Poor **data quality** (veracity) |
 | Risk and threat detection | Storage and integration of many formats |
 
-```mermaid
-flowchart LR
-  S["Sources: apps, sensors, web"] --> I["Integrate"]
-  I --> ST["Store: HDFS / S3"]
-  ST --> A["Analyse: Spark"]
-  A --> V["Visualise: dashboards"]
-```
+| Stage | What happens | Typical tools |
+|---|---|---|
+| **1. Sources** | data arrives from apps, **IoT sensors**, web logs, social media, transactions | — |
+| **2. Ingest / integrate** | collect and clean it (**ETL / ELT**) | Kafka, Flume, Sqoop, NiFi |
+| **3. Store** | keep it on **distributed storage** cheaply | **HDFS**, Amazon **S3**, NoSQL (**MongoDB**, **Cassandra**, HBase) |
+| **4. Process / analyse** | compute across the cluster | **MapReduce**, **Apache Spark**, Hive |
+| **5. Visualise** | dashboards and reports a human can act on | Tableau, Power BI, Grafana |
+
+**The 5 Vs define what counts as "big" data:** **Volume** (terabytes to petabytes),
+**Velocity** (arriving fast, often in real time), **Variety** (**structured, semi-structured
+and unstructured** together — tables, JSON, text, video), **Veracity** (how trustworthy it is)
+and **Value** (whether it is worth anything). The reason a traditional RDBMS cannot cope is
+variety and volume at once, which is why big data uses **distributed storage plus parallel
+processing across cheap commodity machines** — the **Hadoop** idea. Two contrasts that get
+asked: **Spark is far faster than MapReduce because it works in memory**, and a **data
+warehouse stores cleaned, structured data for known questions while a data lake stores raw
+data of every kind for questions not yet asked**.
+Big data goes from many sources to storage, analysis and finally decisions.
+
+### Common exam traps & quick MCQ facts
+- Big data 5 V's = **Volume, Velocity, Variety, Veracity, Value**.
+- Original 3 V's = **Volume, Velocity, Variety**.
+- **Veracity** = accuracy/trustworthiness (not "speed").
+- **Velocity** = speed of data generation.
+- Email is an example of **semi-structured** data; video is **unstructured**; SQL table is **structured**.
+- **Hadoop** is open source from **Apache**; storage = **HDFS**, processing = **MapReduce**, resource manager = **YARN** (YARN not from GfG).
+- **Spark** processes data **in memory**; **Kafka** = streaming.
+- **NoSQL** examples: MongoDB, Cassandra, HBase.
+- **Data lake** keeps raw data; **data warehouse** keeps cleaned, structured data (warehouse note not from GfG).
+- Traditional data is **centralized**; big data is **distributed**.
+- 1 PB = 1024 TB; 1 ZB = 1024 EB.
+
+### How to answer the previous questions
+- No previous questions are attached to this topic yet. Likely patterns:
+- **"What is big data? Explain the 5 V's"** → GfG definition + each V with an example (YouTube volume).
+- **"Types of big data"** → structured / semi-structured / unstructured table.
+- **"Traditional data vs big data"** → the GfG comparison table.
+- **"Tools / Hadoop / MapReduce"** → core technologies table + MapReduce phases + word-count trace.
+- **"Applications of big data in banking"** → fraud detection, credit scoring, customer analytics, AML.
+
+*Source (GfG): What is Big Data?; Types of Big Data (search summary); Difference Between Traditional Data and Big Data; MapReduce Architecture — https://www.geeksforgeeks.org/big-data/what-is-big-data/ ; https://www.geeksforgeeks.org/dbms/types-of-big-data/ ; https://www.geeksforgeeks.org/dbms/difference-between-traditional-data-and-big-data/ ; https://www.geeksforgeeks.org/data-engineering/mapreduce-architecture/. The 80% unstructured figure, Doug Laney note, data-size ladder, word-count trace, Bangladesh examples, YARN and data-warehouse notes are the writer's own (not from GfG).*
 Big data goes from many sources to storage, analysis and finally decisions.
 
 ### Common exam traps & quick MCQ facts

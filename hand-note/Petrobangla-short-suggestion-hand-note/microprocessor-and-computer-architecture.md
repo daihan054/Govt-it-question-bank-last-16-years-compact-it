@@ -272,13 +272,9 @@ Memory can be classified by:
 - **Symptoms of a RAM problem:** random reboots, blue screen (BSOD), beeps at POST, programs freezing, files getting corrupted, computer not showing full RAM.
 - **Factors affecting processing speed:** clock speed, number of cores, cache size, RAM size/speed, bus width, word size. (Things like monitor size or keyboard type do **not** affect it.)
 
-```mermaid
-flowchart TD
-    A["CPU Registers"] --> B["Cache L1/L2/L3"]
-    B --> C["Main Memory - RAM"]
-    C --> D["Secondary Storage - SSD/HDD"]
-    D --> E["Tape / Optical Backup"]
-```
+![The memory hierarchy as a pyramid: level 0 CPU registers at the top, then level 1 cache memory SRAM, level 2 main memory DRAM, level 3 magnetic disk, level 4 optical disk and level 5 magnetic tape, with cost per bit increasing towards the top and capacity and access time increasing towards the bottom](../images/memory-hierarchy-gfg.webp)
+
+*Two arrows carry the whole topic. Going **up** the pyramid: **faster, smaller, more expensive per bit**. Going **down**: **bigger, slower, cheaper**. **Registers** live inside the CPU and are measured in bytes, reached in well under a nanosecond; **cache (SRAM)** takes a few ns and comes as **L1, L2, L3** — L1 smallest and nearest the core; **main memory (DRAM)** is ~50-100 ns and **volatile**; then **disk** (SSD in microseconds, HDD in milliseconds), **optical** and **tape**, all **non-volatile**. The exam contrast is **SRAM vs DRAM**: SRAM is built from flip-flops, is **faster, needs no refresh**, is costlier and denser-to-make, and is used for **cache**; DRAM stores a charge in a capacitor, **must be refreshed thousands of times a second**, is cheaper per bit and is used for **main memory**. And the reason this layered trick works at all is **locality of reference** — programs keep touching the same and nearby addresses, so a tiny fast layer satisfies most requests. (Diagram: GeeksforGeeks, "Memory Hierarchy Design and its Characteristics".)*
 As the diagram shows, data drifts down this ladder when it is not needed soon, and is pulled back up whenever the CPU asks for it again.
 
 ### Advantages and disadvantages of a memory hierarchy (GfG)
@@ -533,12 +529,9 @@ The **8088** is internally identical to the 8086 but has only an 8-bit *external
 | Pin 34 | BHE (Bus High Enable) (not from GfG) | SS0 (not from GfG) |
 | Famous use | — | Original IBM PC |
 
-```mermaid
-flowchart LR
-    BIU["Bus Interface Unit"] -->|"prefetch queue"| EU["Execution Unit"]
-    BIU -->|"address and data"| MEM["Memory"]
-    EU -->|"requests access"| BIU
-```
+![Block diagram of the 8086 microprocessor: the Bus Interface Unit contains the segment registers CS, SS, DS, ES and the IP, an adder computing the physical address as segment times 10H plus offset, and a 6-byte prefetch queue; the Execution Unit contains the general purpose registers AH/AL through DH/DL forming AX to DX, plus SP, BP, SI, DI, the ALU, operands and flags, with the control unit between them](../images/8086-architecture-gfg.jpg)
+
+*The 8086 split into its **two independent units**, which is the point of the design. The **BIU (Bus Interface Unit)** talks to memory: it holds the **segment registers CS, SS, DS, ES** and the **IP**, computes the **physical address as `segment × 10H + offset`** (shown in the adder — that is the 20-bit address giving **1 MB** of addressable memory from a 16-bit processor), and keeps the **6-byte instruction prefetch queue** full. The **EU (Execution Unit)** decodes and executes: it holds the **general-purpose registers AX, BX, CX, DX** — each splittable into **AH/AL** high and low bytes — plus the pointers **SP, BP** and the index registers **SI, DI**, the **ALU** and the **flag register**. The reason for the split is the queue in the middle: **while the EU executes one instruction, the BIU is already fetching the next ones**, so fetching and executing overlap. That is **pipelining in its earliest form**, and it is why the 8086 was so much faster than the 8085. Facts that get asked: **8086 is 16-bit with a 16-bit data bus and 20-bit address bus (1 MB)**, while the **8088 is identical inside but has an 8-bit external data bus** (and a 4-byte queue), which is what IBM used in the first PC. The flag register has **9 flags — 6 status (CF, PF, AF, ZF, SF, OF) and 3 control (TF, IF, DF)**. (Diagram: GeeksforGeeks, "Architecture of 8086".)*
 The BIU works ahead of the EU, so fetching the next instruction overlaps with executing the current one instead of waiting for it to finish.
 
 ### Advantages and disadvantages (GfG)
@@ -1019,13 +1012,9 @@ Example: 5 stages, 20% instructions are branches with 2-cycle penalty → stalls
 - **Two schemes to keep coherence** (not from GfG here; see Cache topic): **write-invalidate** (a write invalidates other copies — MESI) and **write-update / write-broadcast** (a write sends the new value to all copies).
 - **Snooping cache**: every cache controller **watches (snoops) the shared bus**; when it sees a write to a block it holds, it invalidates or updates its copy. Good for bus-based systems; large systems use **directory-based** coherence instead.
 
-```mermaid
-flowchart LR
-    IF["Fetch"] --> ID["Decode"]
-    ID --> EX["Execute"]
-    EX --> MEM["Memory"]
-    MEM --> WB["Write Back"]
-```
+![Pipelined versus non-pipelined execution compared on a grid of clock cycles: pipelined overlaps the fetch, decode, execute and write stages of consecutive instructions so instruction 2 starts at clock 2 and both finish by clock 5, while non-pipelined runs them one after another and needs 8 clocks](../images/pipelining-gfg.webp)
+
+*Count the clock cycles along the bottom — that is the entire argument for pipelining. **Non-pipelined (right):** instruction 2 cannot start until instruction 1 has finished all four stages, so two instructions take **8 clocks**. **Pipelined (left):** as soon as instruction 1 leaves Fetch, instruction 2 enters it, so the stages **overlap** and the same two instructions finish in **5 clocks**. With a k-stage pipeline running n instructions the time is **k + (n−1)** cycles instead of **n × k**, giving an ideal **speed-up of k**. The crucial point for the exam: **pipelining does not make one instruction faster — it increases throughput**, the number of instructions completed per unit time. Three **hazards** stop the ideal being reached. **Structural** — two stages want the same hardware at once (fixed by separate instruction and data caches, i.e. a Harvard split). **Data** — an instruction needs a result not yet written back (fixed by **forwarding/bypassing**, or by stalling with a bubble). **Control** — a **branch** means the wrong instructions were already fetched (fixed by **branch prediction**; a wrong guess means flushing the pipeline). (Diagram: GeeksforGeeks, "Computer Organization and Architecture - Pipelining".)*
 Each stage hands its work to the next while starting on a new instruction itself, which is exactly what lets throughput rise even though each instruction's own journey stays the same length.
 
 ### Advantages and disadvantages
@@ -1311,14 +1300,9 @@ When one processor writes to a Shared block, it broadcasts an invalidate signal,
 - **Advantages:** much faster than RAM, reduces program execution time, lower latency, keeps frequently used instructions/data near the CPU.
 - **Disadvantages:** costly, small, temporary (volatile), increases system cost; coherence complexity in multi-core.
 
-```mermaid
-flowchart TD
-    CPU -->|checks first| L1[L1 Cache]
-    L1 -->|miss| L2[L2 Cache]
-    L2 -->|miss| L3[L3 Cache]
-    L3 -->|miss| RAM[Main Memory]
-    RAM -->|data copied back up| L1
-```
+![How a main memory address is split for cache lookup: the main memory address divides into an index field of s bits and a block offset of n bits, and the cache address divides the index into a tag of s minus r bits and an index of r bits, keeping the same n-bit block offset](../images/cache-memory-gfg.webp)
+
+*What actually happens on **"CPU checks L1 first"**. A memory address is not looked up whole — it is **split into three fields**. The **index** picks which cache **line** to look in, the **tag** is stored alongside the data and is compared to confirm this is the right block (many addresses map to the same line), and the **block offset** selects the byte inside the line. A **hit** means the tag matched; a **miss** means the whole **block** is fetched from the next level down and copied up — note it fetches a block, not one byte, which is **spatial locality** being exploited. The three **mapping** schemes differ only in how much freedom a block has: **direct mapped** (each block has exactly **one** permitted line — simplest and fastest, but two hot blocks fighting over one line cause repeated **conflict misses**), **fully associative** (a block may go **anywhere** — fewest misses, but every tag must be compared, which is expensive), and **set associative** (a compromise: **k lines per set**, so "4-way" means four choices — what real CPUs use). **Hit ratio = hits ÷ total accesses**, and **average access time = (h × cache time) + ((1−h) × memory time)**. Write policy is **write-through** (cache and RAM together — safe, slower) or **write-back** (RAM updated later — faster, but data is lost on a crash). (Diagram: GeeksforGeeks, "Cache Memory in Computer Organization".)*
 A request climbs down the levels only as far as it must, and the fetched data is copied back up so the next request is faster.
 
 ### Common exam traps & quick MCQ facts

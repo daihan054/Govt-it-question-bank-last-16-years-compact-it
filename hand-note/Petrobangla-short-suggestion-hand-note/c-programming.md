@@ -55,12 +55,9 @@
 - **User-defined types**: `struct`, `union`, `enum` (also `typedef` names).
 - `sizeof()` returns the size of a type or variable in bytes, e.g. `sizeof(int)` is usually 4.
 
-```mermaid
-flowchart TD
-    A["Data types in C"] --> B["Primitive: int, char, float, double, void"]
-    A --> C["Derived: array, pointer, function"]
-    A --> D["User-defined: struct, union, enum"]
-```
+![Data types in C grouped into three columns: basic types int, float, double, char, bool and void; derived types array, pointer and function; and user-defined types union, structure and enum](../images/c-data-types-gfg.webp)
+
+*Three families, and the exam asks which type belongs where. **Basic (primitive)**: `int`, `float`, `double`, `char`, `bool`, `void`. **Derived** — built *from* other types: **array, pointer, function**. **User-defined** — you declare the shape yourself: **struct, union, enum** (and `typedef`, which renames rather than creates). Typical sizes on a 64-bit compiler: **char 1 byte, int 4, float 4, double 8, long 8** — and `sizeof` is the only reliable way to know, since the standard fixes only the **minimum** sizes. Remember that **`char` is an integer type in C** (it holds a small number that happens to be interpreted as a character), that **`void` means "no type"** and exists for functions returning nothing and for the generic `void*` pointer, and the **modifiers** `signed`, `unsigned`, `short` and `long` change range but not kind — an `unsigned int` cannot be negative, which is why a loop counting down with `unsigned` never terminates. (Diagram: GeeksforGeeks, "Data Types in C".)*
 Every C variable belongs to one of these three families.
 
 **Size, range and format specifier (typical 32/64-bit compiler, GfG table):**
@@ -670,12 +667,9 @@ int fun(int x, int y) {
 - Print an address with `%p` (hexadecimal); print the value with `%d`.
 - The address itself is a whole number, so MCQs say "the address stored in a pointer is of type **integer**" (an unsigned integer value).
 
-```mermaid
-flowchart LR
-    A["var = 10 (address 1000)"]
-    B["ptr (holds 1000)"] -->|"* dereference"| A
-    A -->|"& address-of"| B
-```
+![A pointer in C: the variable Var holds the value 10 at address 0x7ffa0757dd4, and the pointer ptr, itself stored at address 0x7fff98b499e8, holds that address 0x7ffa0757dd4 and an arrow runs from ptr back to Var](../images/c-pointer-gfg.png)
+
+*Everything about pointers is in this picture. **`var` holds the value 10** and lives at some address; **`ptr` is itself a variable with its own address**, and what it *stores* is **var's address** — that is the whole idea, and the arrow is just that stored address being followed. Hence the two operators: **`&` (address-of)** gives you the address, so `ptr = &var`, and **`*` (dereference)** follows the arrow, so **`*ptr` is 10** and assigning `*ptr = 20` changes `var` itself. That is why pointers give you **call by reference** in a language that otherwise always passes by value. **Pointer arithmetic scales by the pointed-to type**: `ptr + 1` moves forward by **`sizeof(type)` bytes**, not one byte, which is what makes `*(arr + i)` identical to `arr[i]`. Three dangers to name: a **wild pointer** (declared but never initialised), a **dangling pointer** (pointing at memory already freed) and a **NULL pointer** — dereferencing any of them is undefined behaviour, so always initialise to `NULL` and check before use. Dynamic memory uses **`malloc`** (uninitialised), **`calloc`** (zeroed), **`realloc`** and **`free`**, and memory taken from the **heap is never released automatically** — forgetting `free` is a memory leak. (Diagram: GeeksforGeeks, "C Pointers".)*
 `ptr` does not hold `10`; it holds the *address* where `10` lives.
 
 ### How a pointer is used — step by step
