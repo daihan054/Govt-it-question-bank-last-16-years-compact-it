@@ -140,15 +140,29 @@ The exam often adds this part to the vector/raster question. GfG's list:
 - **Vector** for scalable designs that must stay clear — logos, icons, text.
 - In real work both are mixed: an advertisement uses vector for the logo and text, raster for the photograph.
 
-```mermaid
-flowchart LR
-    A["Digital image"] --> B["Raster: grid of pixels"]
-    A --> C["Vector: maths paths"]
-    B --> D["Photos, scans, web"]
-    C --> E["Logos, CAD, text"]
-    B -.->|"enlarge"| F["Pixelation"]
-    C -.->|"enlarge"| G["Stays sharp"]
-```
+| | **Raster (bitmap)** | **Vector** |
+|---|---|---|
+| Stored as | a **grid of pixels**, each with a colour value | **mathematical paths** — points, lines, curves |
+| Enlarging it | **becomes blurry / pixelated** | **stays perfectly sharp at any size** |
+| File size | depends on **resolution** — large for big images | depends on **complexity** — usually small |
+| Good for | **photographs, scans, screenshots** | **logos, icons, fonts, CAD, maps** |
+| Editing | per pixel | per object |
+| Formats | **JPEG, PNG, GIF, BMP, TIFF** | **SVG, AI, EPS, PDF** |
+| Software | Photoshop, GIMP | Illustrator, CorelDRAW, Inkscape |
+
+**The scaling row is the whole answer to “raster vs vector”: a raster image has a fixed
+number of pixels, so enlarging it can only invent new ones (interpolation) and detail is
+lost; a vector image is a set of equations, so it is simply re-drawn at the new size.**
+That is why a company logo must be vector — it has to work on a business card and on a
+billboard — while a photograph can only be raster, because a photograph has no equations
+behind it.
+
+**Resolution terms:** **pixel** = picture element, the smallest unit; **resolution** =
+width × height in pixels; **PPI/DPI** = pixels or dots per inch, which matters for
+**printing** (300 DPI typical) far more than for screens (72-96 PPI).
+
+**Converting between them:** vector → raster is **rasterisation**, easy and lossless in
+effect; raster → vector is **tracing/vectorisation**, approximate and often disappointing.
 Raster keeps the picture, vector keeps the instructions — that one difference explains every other row of the table.
 
 ### Common exam traps & quick MCQ facts
@@ -252,14 +266,28 @@ A **colour model** is a way of writing a colour as a set of numbers, so a machin
 | HSV | Perceptual | Hue, Saturation, Value | Colour pickers, editing, histogram work |
 | YIQ / YCbCr | Luminance + chrominance | Y, I, Q | TV broadcast, JPEG/MPEG compression |
 
-```mermaid
-flowchart LR
-    S["Scene colour"] --> R["RGB (additive, screens)"]
-    S --> C["CMY / CMYK (subtractive, printers)"]
-    S --> H["HSV (how people see colour)"]
-    S --> Y["YIQ / YCbCr (TV, compression)"]
-    R -->|"C=1-R, M=1-G, Y=1-B"| C
-```
+| Model | Type | Primaries | Used by |
+|---|---|---|---|
+| **RGB** | **additive** — colours **add light** | Red, Green, Blue | **screens**, cameras, scanners |
+| **CMY / CMYK** | **subtractive** — inks **absorb light** | Cyan, Magenta, Yellow (+ **K** black) | **printers** |
+| **HSV / HSI** | perceptual | **Hue, Saturation, Value/Intensity** | **human-oriented** editing and segmentation |
+| **YIQ / YUV / YCbCr** | luminance + chrominance | **Y** = brightness, **I/Q** or **Cb/Cr** = colour | **TV broadcast and compression (JPEG, MPEG)** |
+
+**Additive vs subtractive is the core distinction.** On a screen, starting from black,
+**R + G + B = white**. On paper, starting from white, **C + M + Y = black** (in theory — in
+practice a muddy brown, which is exactly **why K, a separate black ink, is added**, and also
+why black text prints sharper and cheaper with it).
+
+**Why HSV exists:** RGB is how hardware works but not how people think. Nobody asks for
+“more red and less blue” — they ask for a **lighter** or **more vivid** version of the same
+colour, which is precisely **Value** and **Saturation** with **Hue** fixed. That makes HSV
+far better for **colour-based segmentation**, since hue stays roughly constant under
+changing illumination while R, G and B all shift together.
+
+**Why YCbCr matters for compression — the exam point:** the human eye is **much more
+sensitive to brightness (Y) than to colour (Cb, Cr)**, so JPEG and video codecs keep Y at
+full resolution and **subsample the chrominance (4:2:0)**, discarding colour detail nobody
+can see. Separating Y also made colour TV **backward-compatible** with black-and-white sets.
 Every model describes the same colour; the model is chosen by the *device* that has to reproduce it.
 
 **Exam facts worth keeping**
@@ -475,13 +503,32 @@ BHPF "is used for image sharpening in the frequency domain. It removes low-frequ
    8. Display the output - a sharpened image
 ```
 
-```mermaid
-flowchart LR
-    A["Input image f(x,y)"] --> B["2-D FFT -> F(u,v)"]
-    B --> C["Multiply by H(u,v)"]
-    C --> D["Inverse FFT"]
-    D --> E["Sharpened image g(x,y)"]
 ```
+   f(x,y)  --2-D FFT-->  F(u,v)  --× H(u,v)-->  G(u,v)  --inverse FFT-->  g(x,y)
+   spatial               frequency   filter      filtered            spatial
+   image                 domain                  spectrum            result
+```
+
+**The idea: convolution in the spatial domain equals simple multiplication in the frequency
+domain.** Instead of sliding a kernel over every pixel, transform once, **multiply** by the
+filter, and transform back — which for a large kernel is dramatically faster.
+
+| Filter | Keeps | Effect on the image |
+|---|---|---|
+| **Low-pass** | **low** frequencies | **smoothing / blurring** — removes noise and fine detail |
+| **High-pass** | **high** frequencies | **sharpening** — enhances **edges**, suppresses flat areas |
+| **Band-pass / band-reject** | a chosen band | isolates or removes **periodic noise** |
+
+| Filter shape | Behaviour |
+|---|---|
+| **Ideal** | a perfect cut-off — but produces **ringing (the Gibbs phenomenon)** |
+| **Butterworth** | a **smooth, adjustable** roll-off set by order **n** — the practical compromise |
+| **Gaussian** | the smoothest — **no ringing at all**, because the Gaussian's transform is also a Gaussian |
+
+**The link to make in an answer:** in an image, **edges and noise are high frequency**,
+while **smooth regions are low frequency**. So blurring and denoising are low-pass
+operations and sharpening is high-pass — and the ringing artefact of the ideal filter is
+the standard reason Butterworth or Gaussian is chosen instead.
 The whole method is: go to the frequency domain, multiply by a mask, come back.
 
 ### Gaussian high pass filter
@@ -699,15 +746,31 @@ A **multi-stage algorithm** "aimed at optimal edge finding with high accuracy an
       are discarded" - this keeps edge lines continuous.
 ```
 
-```mermaid
-flowchart LR
-    A["Input image"] --> B["1. Gaussian smoothing"]
-    B --> C["2. Gradient magnitude and direction"]
-    C --> D["3. Non-maximum suppression"]
-    D --> E["4. Double thresholding"]
-    E --> F["5. Hysteresis tracking"]
-    F --> G["Thin, connected edges"]
-```
+**The five steps of the Canny edge detector**, which is the most asked algorithm here:
+
+| # | Step | Why |
+|---|---|---|
+| 1 | **Gaussian smoothing** | **noise is high-frequency**, and so is an edge — smoothing first stops noise being detected as edges |
+| 2 | **Gradient magnitude and direction** | usually with **Sobel** masks, giving edge strength and orientation |
+| 3 | **Non-maximum suppression** | keep only **local maxima along the gradient direction** — this is what **thins** thick edges to one pixel |
+| 4 | **Double thresholding** | classify pixels as **strong**, **weak** or **suppressed** |
+| 5 | **Hysteresis / edge tracking** | keep a **weak** pixel only if it **connects to a strong** one — this links broken edges while rejecting isolated noise |
+
+**Why Canny is called optimal:** it is designed for **good detection** (few misses, few
+false edges), **good localisation** (the edge is reported where it really is) and a
+**single response** per edge — the last being exactly what step 3 enforces.
+
+| Operator | Mask | Note |
+|---|---|---|
+| **Sobel** | 3×3, with **weight 2** on the centre row/column | **smooths while differentiating** — less noise-sensitive |
+| **Prewitt** | 3×3, all weights 1 | simpler, slightly more noise-sensitive |
+| **Roberts** | 2×2 **diagonal** | fast, very noise-sensitive |
+| **Laplacian** | **second derivative**, isotropic | detects edges in all directions but **amplifies noise**, and gives **no direction** |
+| **LoG (Marr-Hildreth)** | **Gaussian then Laplacian** | smooths first; edges are the **zero crossings** |
+
+**First vs second derivative** is the companion distinction: the **first derivative peaks**
+at an edge (Sobel, Prewitt), while the **second derivative crosses zero** there (Laplacian,
+LoG) — which is why those are found by looking for **zero crossings**.
 Each step exists to serve one objective: smoothing serves detection, suppression serves localization and single response, hysteresis keeps the edges joined.
 
 **Good:** high accuracy, strong against noise, excellent localization, thin well-defined edges.
@@ -927,15 +990,29 @@ Erosion and dilation are **duals** — eroding the object is the same as dilatin
 | Opening | Erode then dilate | Roughly unchanged | Small objects, thin bridges, spikes |
 | Closing | Dilate then erode | Roughly unchanged | Small holes, narrow gaps |
 
-```mermaid
-flowchart LR
-    I["Binary image + structuring element"] --> E["Erosion: objects shrink"]
-    I --> D["Dilation: objects grow"]
-    E --> O["Opening = erode then dilate"]
-    D --> C["Closing = dilate then erode"]
-    O --> R1["Removes small objects"]
-    C --> R2["Fills small holes"]
-```
+| Operation | Definition | Effect |
+|---|---|---|
+| **Erosion** ⊖ | keep a pixel only where the **structuring element fits entirely** inside the object | objects **shrink**; small specks **disappear**; gaps widen |
+| **Dilation** ⊕ | set a pixel wherever the SE **touches** the object | objects **grow**; small holes **fill**; broken parts join |
+| **Opening** | **erosion then dilation** | **removes small objects and thin protrusions**, while keeping the main shape's size |
+| **Closing** | **dilation then erosion** | **fills small holes and gaps**, while keeping the main shape's size |
+
+**The order is the whole trick, and it is what gets examined.** Opening erodes first, so
+small noise specks vanish and **cannot come back** when dilation restores the surviving
+objects to roughly their original size. Closing dilates first, so small holes are sealed
+and **stay sealed** when erosion trims the outline back. Both are therefore **shape-
+preserving** in a way that erosion or dilation alone is not.
+
+**The structuring element (SE)** is the small shape — 3×3 square, cross, disc — that defines
+“neighbourhood”; **a larger SE means a stronger effect**, and its shape biases the result
+(a horizontal SE preserves horizontal features).
+
+Derived operations worth naming: **boundary extraction** = original − eroded;
+**morphological gradient** = dilated − eroded; **top-hat** = original − opened (reveals
+bright detail on an uneven background); **hit-or-miss** detects specific shapes; and
+**thinning/skeletonisation** reduces an object to a one-pixel-wide skeleton. Morphology is
+defined for **binary** images but extends to greyscale, where erosion becomes a local
+**minimum** and dilation a local **maximum**.
 Opening and closing are just erosion and dilation run one after the other, which is why object size comes back to roughly what it was.
 
 ### Applications
@@ -1120,13 +1197,29 @@ Sampling is always done **first**, quantization after.
 - **Down-sampling** = reduce the number of pixels. Detail is lost permanently.
 - **Up-sampling** = increase the number of pixels. No new detail is created; the new pixels are guessed by interpolation, so the picture looks blurred or blocky.
 
-```mermaid
-flowchart LR
-    A["Continuous scene f(x,y)"] --> B["Sensor: analog signal"]
-    B --> C["Sampling: grid of points"]
-    C --> D["Quantization: fixed grey levels"]
-    D --> E["Digital image (pixels)"]
-```
+| Step | What it discretises | Result |
+|---|---|---|
+| **Sampling** | the **spatial coordinates (x, y)** | how many **pixels** — the **resolution** |
+| **Quantization** | the **amplitude (intensity)** | how many **grey levels** — the **bit depth** |
+
+**That pairing is the definition question: sampling digitises space, quantization digitises
+brightness.** Both are needed — a continuous scene is continuous in both.
+
+**The arithmetic that follows:**
+> **grey levels L = 2^k** for k bits — so **8 bits gives 256 levels (0-255)**
+> **file size = rows × columns × k bits**, i.e. **M × N × k ÷ 8 bytes**
+
+**Worked example:** a **512 × 512** image at **8 bits** = 512×512×1 byte = **262,144 bytes
+≈ 256 KB**. In colour (**24-bit RGB**) it is three times that, **≈ 768 KB**.
+
+**The two degradations to name**, because they look quite different:
+**too few samples → pixelation / aliasing** (jagged edges, moiré patterns), and
+**too few grey levels → false contouring** (smooth gradients break into visible bands).
+
+**Bit depth conventions:** **1 bit = binary** (black and white only), **8 bit = 256 grey
+levels**, **24 bit = true colour** (8 each for R, G and B ≈ 16.7 million colours). And the
+sampling rate is governed by the **Nyquist criterion — sample at least twice the highest
+spatial frequency** — exactly as in signal processing.
 Sampling fixes *where* the values are taken, quantization fixes *how finely* each value is written down.
 
 ### Levels of processing
@@ -1283,18 +1376,31 @@ Isolating distinctive characteristics after segmentation. "Example of feature ex
 **10. Image Pattern Classification**
 Putting a label on the object from its features. "Classical methods for image pattern classification are minimum-distance, correlation and Bayes classifier. Modern methods for the same purpose use neural networks and deep learning models such as deep convolutional neural networks."
 
-```mermaid
-flowchart LR
-    A["1. Acquisition"] --> B["2. Enhancement"]
-    B --> C["3. Restoration"]
-    C --> D["4. Colour processing"]
-    D --> E["5. Wavelets"]
-    E --> F["6. Compression"]
-    F --> G["7. Morphology"]
-    G --> H["8. Segmentation"]
-    H --> I["9. Feature extraction"]
-    I --> J["10. Classification"]
-```
+| # | Step | What it does |
+|---|---|---|
+| 1 | **Image acquisition** | capture and digitise — camera, scanner, sensor |
+| 2 | **Image enhancement** | make it **look better for a human** — **subjective** |
+| 3 | **Image restoration** | **undo a known degradation** using a model — **objective** |
+| 4 | **Colour image processing** | work in RGB, HSV, CMYK |
+| 5 | **Wavelets and multiresolution** | represent the image at several scales; basis of **JPEG 2000** |
+| 6 | **Compression** | reduce storage and transmission size |
+| 7 | **Morphological processing** | extract **shape** — erosion, dilation, opening, closing |
+| 8 | **Segmentation** | **divide the image into objects/regions** — usually the hardest step |
+| 9 | **Representation and description** | turn regions into **features** (boundary, area, texture) |
+| 10 | **Object recognition** | **assign a label** to an object |
+
+Running alongside all of them is the **knowledge base**, which guides and constrains each
+stage.
+
+**The distinction examiners want is enhancement versus restoration.** **Enhancement is
+subjective** — you brighten or sharpen an image simply because it looks better, with no
+model of what went wrong. **Restoration is objective** — you model the degradation (motion
+blur, defocus, known noise) and **mathematically invert it**, so the result can be judged
+against the true original.
+
+**Note where the output stops being an image:** steps 1-8 take an image and give an image;
+from **description** onward the output is **attributes and labels**, which is the boundary
+between **image processing** and **computer vision / pattern recognition**.
 The first seven steps take an image in and give an image out; the last three turn an image into information.
 
 ### Enhancement vs restoration — the usual trick question
@@ -1479,14 +1585,33 @@ A 3-bit image (`L = 8`) with 64 pixels:
 
 The input used only levels 0–5; the output now reaches level 7, so the contrast is stretched.
 
-```mermaid
-flowchart LR
-    A["Input image"] --> B["Histogram h(r)"]
-    B --> C["Normalise -> p(r)"]
-    C --> D["CDF"]
-    D --> E["s = (L-1) x CDF"]
-    E --> F["Equalised image"]
-```
+**A histogram h(rₖ) counts how many pixels have each intensity** — it says nothing about
+*where* they are, which is why **two completely different images can share a histogram**.
+Its shape still tells you a great deal: bunched to the **left = dark**, to the **right =
+bright**, **narrow = low contrast**, **spread across the full range = good contrast**.
+
+**Histogram equalization** redistributes intensities so they span the whole range, using
+the **cumulative distribution function**:
+
+| Step | Formula |
+|---|---|
+| 1. Count | **h(rₖ) = nₖ** |
+| 2. Normalise | **p(rₖ) = nₖ / n** — the probability of each level |
+| 3. Cumulate | **CDF(rₖ) = Σ p(rⱼ)** for j = 0…k |
+| 4. Map | **sₖ = (L−1) × CDF(rₖ)**, rounded |
+
+**The effect is automatic contrast enhancement**, which is why it is the standard first
+move on a washed-out or underexposed image, and is widely used on **X-rays, satellite and
+thermal images**.
+
+**Its limitations are examinable too:** it is **global**, so it can **over-enhance and
+amplify noise** in flat regions, and it may wash out a locally good area while fixing a bad
+one. **AHE** applies it tile by tile, and **CLAHE** adds a contrast limit to stop noise
+being amplified — the version actually used in practice.
+
+**Histogram matching (specification)** is the generalisation: instead of a flat result, map
+the image to a **chosen target histogram**, which is how images from different sensors are
+made to look consistent.
 The CDF is the transformation function — that single fact is the whole method.
 
 ### Advantages
@@ -1677,13 +1802,30 @@ Smoothing uses averaging; **sharpening uses differences**. The Laplacian mask is
 ```
 Adding the Laplacian output back to the original image gives a sharpened picture. Other spatial sharpening options are **Gaussian blur** for denoising and **bilateral filtering**, which reduces noise while preserving edges.
 
-```mermaid
-flowchart LR
-    A["Image"] --> B["Slide a 3x3 kernel"]
-    B --> C["Averaging -> smoothing"]
-    B --> D["Median -> impulse noise removal"]
-    B --> E["Laplacian -> sharpening"]
-```
+**Spatial filtering slides a small kernel (mask) over the image, computing each output
+pixel from its neighbourhood** — the operation being **convolution**.
+
+| Filter | Kernel | Effect | Good against |
+|---|---|---|---|
+| **Averaging (mean/box)** | all **1/9** in a 3×3 | **smoothing** | general noise — but it **blurs edges** |
+| **Weighted / Gaussian** | centre-weighted | smoother, more natural blur | Gaussian noise |
+| **Median** | **non-linear** — take the **median** of the 9 values | smoothing | **salt-and-pepper (impulse) noise** — and it **preserves edges** |
+| **Laplacian** | second derivative, centre **−4** or **8** | **sharpening** | — |
+| **Unsharp masking / high-boost** | original + k × (original − blurred) | **sharpening** | — |
+
+**The median filter is the one always asked about, and the reason is in its definition: it
+is non-linear.** An averaging filter *includes* an extreme outlier in the mean, so one
+white speck smears across the whole neighbourhood; the median simply **discards** it as an
+extreme value and picks a middle one. That is why it removes salt-and-pepper noise almost
+perfectly while keeping edges crisp.
+
+**Smoothing vs sharpening in terms of calculus:** smoothing is an **averaging / integration**
+operation and attenuates high frequencies; sharpening is a **differentiation** operation
+and emphasises them — which is also why sharpening **amplifies noise**, and why you smooth
+before you sharpen.
+
+**Border handling** is the practical detail: at the image edge the kernel hangs over the
+boundary, so you **pad with zeros, replicate the edge pixels, or mirror** them.
 One mechanism, three results — everything depends on what the kernel computes.
 
 ### Applications, advantages, limitations
@@ -1842,13 +1984,34 @@ Without compression, storage and bandwidth simply do not work.
 - **Huffman coding** — short codes for frequent values, long codes for rare ones.
 - **Run-Length Encoding (RLE)** — writes a repeated run once, e.g. `(0, 12)` for twelve consecutive zeros.
 
-```mermaid
-flowchart LR
-    A["Original image"] --> B["Transform (DCT)"]
-    B --> C["Quantization (lossy)"]
-    C --> D["Symbol encoding (Huffman / RLE)"]
-    D --> E["Compressed file"]
-```
+**The JPEG pipeline**, which is the standard exam walk-through:
+
+| # | Step | Note |
+|---|---|---|
+| 1 | **Colour transform** RGB → **YCbCr**, then **subsample the chrominance (4:2:0)** | the eye barely notices — the **first lossy step** |
+| 2 | Split into **8×8 blocks** | |
+| 3 | **DCT** on each block | converts pixels into **frequency coefficients**; the top-left **DC** term is the block average |
+| 4 | **Quantization** — divide by a quantization table and round | **the main lossy step**, and where the quality setting acts |
+| 5 | **Zig-zag scan** | orders coefficients low → high frequency, so the many zeros end up together |
+| 6 | **Entropy coding** — **RLE + Huffman** | **lossless** |
+
+**Step 4 is where the information is actually thrown away.** High-frequency coefficients
+are divided by large numbers and round to **zero** — and because the eye is insensitive to
+fine detail, the loss is hard to see. Push the quality setting down and the **8×8 blocks
+become visible**, which is the characteristic JPEG artefact.
+
+| | **Lossy** | **Lossless** |
+|---|---|---|
+| Original recoverable? | **no** | **yes, exactly** |
+| Ratio | **high (10:1 to 100:1)** | modest (2:1 to 3:1) |
+| Methods | **JPEG, MPEG**, transform + quantization | **RLE, Huffman, LZW, arithmetic** |
+| Use for | photographs, video, audio | **text, medical and legal images, archives** |
+
+**The three redundancies compression exploits** are worth naming: **coding redundancy**
+(common symbols should get short codes — Huffman), **spatial/interpixel redundancy**
+(neighbouring pixels are similar — DCT, RLE) and **psychovisual redundancy** (detail the
+eye cannot see — the only one that is inherently lossy). **Compression ratio = original ÷
+compressed.**
 Only the middle box loses information; the first and third are reversible.
 
 ### JPEG in detail
@@ -2063,15 +2226,32 @@ where `sigma_xy` and `m_xy` are the standard deviation and mean of the neighbour
 ### Region growing
 Start from a set of **seed points** and grow each region by adding neighbouring pixels with similar intensity or colour. Growth stops when no more similar pixels can be added. It handles homogeneous regions well, but the result depends heavily on **seed choice** and on the similarity rule.
 
-```mermaid
-flowchart LR
-    A["Image"] --> B["Similarity based"]
-    A --> C["Discontinuity based"]
-    B --> D["Thresholding / Otsu"]
-    B --> E["Region growing, clustering"]
-    C --> F["Edge detection"]
-    C --> G["Watershed"]
-```
+**Segmentation divides an image into meaningful regions or objects**, and every method
+rests on one of two properties of intensity:
+
+| Approach | Based on | Methods |
+|---|---|---|
+| **Discontinuity** | **abrupt changes** | **point, line and edge detection** — Sobel, Canny, LoG |
+| **Similarity** | **regions that are alike** | **thresholding**, **region growing**, region splitting and merging, **clustering (k-means)**, **watershed** |
+
+| Method | How it works | Weakness |
+|---|---|---|
+| **Global thresholding** | one cut-off for the whole image | fails under **uneven illumination** |
+| **Otsu's method** | **chooses the threshold automatically** by maximising between-class variance | assumes a **bimodal** histogram |
+| **Adaptive / local thresholding** | a different threshold per region | handles uneven lighting |
+| **Region growing** | start from **seed points** and add similar neighbours | **seed-dependent**, and sensitive to noise |
+| **Watershed** | treat intensity as terrain and “flood” it from minima | **over-segments** badly unless markers are used |
+
+**Otsu is the one most often named**, and the reason to state is that it needs **no manual
+threshold** — it searches every possible value and picks the one that best separates the
+two intensity classes, which works beautifully when the histogram has two clear peaks
+(object and background) and poorly when it does not.
+
+**Why segmentation is called the hardest step:** everything after it — description,
+recognition — depends on the regions being right, and there is **no universally correct
+answer**, because what counts as “one object” depends on the application. Accuracy is judged
+against a **ground truth** with measures such as **IoU (Jaccard index)** and the **Dice
+coefficient**.
 Every segmentation method is either grouping pixels that are alike or cutting where they stop being alike.
 
 ### Deep-learning models
@@ -2277,17 +2457,32 @@ An 8-bit image can be split into 8 binary planes, one per bit.
 | Cost | Cheaper for simple point operations | Better for complex convolution work |
 | Example | Negative, gamma, histogram equalization | Butterworth / Gaussian filtering |
 
-```mermaid
-flowchart LR
-    R["Input intensity r"] --> N["Negative: s = L-1-r"]
-    R --> L["Log: s = c log(1+r)"]
-    R --> P["Power law: s = c r^gamma"]
-    R --> C["Contrast stretch / slicing"]
-    N --> O["Output intensity s"]
-    L --> O
-    P --> O
-    C --> O
-```
+**Gray-level (point) transformations map each pixel's intensity through a function
+s = T(r), independent of its neighbours** — which is what distinguishes them from spatial
+filtering.
+
+| Transformation | Formula | Effect | Used for |
+|---|---|---|---|
+| **Negative** | **s = L − 1 − r** | inverts black and white | **X-rays and mammograms** — white detail on black is easier to read |
+| **Log** | **s = c·log(1 + r)** | **expands dark** values, compresses bright ones | images with a **huge dynamic range**, e.g. a **Fourier spectrum** |
+| **Inverse log** | exponential | expands bright values | |
+| **Power law (gamma)** | **s = c·r^γ** | **γ < 1 brightens** dark regions; **γ > 1 darkens** | **gamma correction** for monitors, printers, cameras |
+| **Contrast stretching** | piecewise linear | spreads a narrow range over the full scale | low-contrast images |
+| **Intensity-level slicing** | highlight a chosen band | isolates a feature | flaw detection, water in satellite images |
+| **Bit-plane slicing** | view one bit plane | shows which bits carry the detail | compression analysis, **steganography** |
+
+**The gamma rule is the one to get the right way round: γ < 1 brightens, γ > 1 darkens.**
+Gamma correction exists because **display devices respond non-linearly** to input voltage,
+so an image must be pre-compensated to look correct — which is why the same file can look
+washed out on one screen and dark on another.
+
+**Why the log transform suits a Fourier spectrum:** the DC coefficient is enormous compared
+with everything else, so a linear display shows a single bright dot. Compressing the range
+logarithmically makes the whole spectrum visible — a standard illustration in exams.
+
+**Bit-plane slicing** shows that the **higher-order bits carry the visually significant
+detail** while the lower planes look like noise, which is exactly why they can be discarded
+in compression or quietly overwritten in steganography.
 Every gray level transformation is just a different curve mapping input intensity to output intensity.
 
 ### Advantages and disadvantages
@@ -2487,14 +2682,33 @@ Filtering formula: `G(u, v) = H(u, v) . F(u, v)`, where H is the filter and G is
 - **Phase spectrum** — carries orientation/position information. It is used less often in classical image processing, but it is what actually holds the structure of the picture.
 - **Centring:** the raw FFT puts low frequencies in the corners. `fftshift()` moves them to the centre so the spectrum looks like a bright dot in the middle with frequency rising outward.
 
-```mermaid
-flowchart LR
-    A["Image (spatial domain)"] --> B["Forward FFT"]
-    B --> C["F(u,v): magnitude + phase"]
-    C --> D["Multiply by filter H(u,v)"]
-    D --> E["Inverse FFT"]
-    E --> F["Processed image"]
-```
+**The Fourier transform re-expresses an image as a sum of sinusoids of different
+frequencies**, moving it from the **spatial domain** (where a value means a pixel's
+brightness) to the **frequency domain** (where a value means how much of that spatial
+frequency is present).
+
+| In the image | In the spectrum |
+|---|---|
+| **smooth, slowly varying regions** | **low** frequencies — near the centre |
+| **edges, fine texture, noise** | **high** frequencies — towards the outside |
+| overall average brightness | the **DC component** at the very centre |
+
+**The two components of F(u,v)** are both needed, and the exam point is which carries what:
+the **magnitude** says **how much** of each frequency is present, while the **phase** says
+**where** those components sit. **Phase carries most of the structural information** —
+reconstruct an image from magnitude alone and it is unrecognisable; from phase alone and
+the shapes are still visible.
+
+**Why it is worth transforming at all:** **convolution in the spatial domain becomes simple
+multiplication in the frequency domain**, so filtering a large kernel is far faster, and
+the filter can be designed directly in terms of which frequencies to keep. The **FFT** makes
+this practical, reducing the cost from **O(N²) to O(N log N)**.
+
+Practical details: the spectrum is usually **shifted so the DC term is centred**, and
+displayed with a **log transform** because the DC value dwarfs everything else. **Periodic
+noise** shows up as **isolated bright spots**, which can be removed with a **notch filter**
+— something very hard to do in the spatial domain. Related transforms: **DCT** (used by
+JPEG) and **wavelets** (JPEG 2000), which unlike Fourier give **both frequency and location**.
 Convolution in the spatial domain becomes simple multiplication in the frequency domain — that is why the detour is worth taking.
 
 ### The three filter families (GfG)
@@ -2642,14 +2856,36 @@ Better than the plain inverse, but still noise sensitive.
 | Pseudo inverse | Poorly | Divide by H only where H is not 0 |
 | Wiener | Yes (best) | Minimise mean square error |
 
-```mermaid
-flowchart LR
-    F["Original f(x,y)"] --> H["Degradation h(x,y)"]
-    H --> P["+ noise n(x,y)"]
-    P --> G["Degraded g(x,y)"]
-    G --> R["Restoration filter"]
-    R --> E["Estimate of f(x,y)"]
-```
+**The degradation model**, which every restoration question starts from:
+
+> **g(x,y) = h(x,y) ∗ f(x,y) + η(x,y)**
+> in the frequency domain: **G(u,v) = H(u,v)·F(u,v) + N(u,v)**
+
+The observed image **g** is the original **f** convolved with a **degradation function h**
+(motion blur, defocus, atmospheric turbulence) plus **additive noise η**. **Restoration is
+the attempt to estimate f**, which is why it is **objective** — unlike enhancement, there
+is a defined correct answer.
+
+| Noise model | Appearance | Best removed by |
+|---|---|---|
+| **Gaussian** | general grain, from sensors and poor light | **averaging / Gaussian** filter |
+| **Salt-and-pepper (impulse)** | random **black and white dots** | **median filter** |
+| **Uniform** | evenly distributed | averaging |
+| **Rayleigh / Gamma / Exponential** | range imaging, laser | specialised filters |
+| **Periodic** | repeating **stripes or patterns** | **notch filter in the frequency domain** |
+
+| Restoration filter | Note |
+|---|---|
+| **Inverse filter** | **F = G / H** — exact in theory, but **explodes wherever H is near zero**, massively amplifying noise |
+| **Wiener (minimum mean square error)** | balances **inverse filtering against noise suppression**; needs the signal-to-noise ratio |
+| **Constrained least squares** | needs only the noise variance |
+
+**The inverse filter's failure is the examinable point:** dividing by very small values of
+H multiplies the noise term enormously, so a mathematically perfect inverse produces a
+useless image — which is precisely the problem the **Wiener filter** was designed to solve.
+
+**Periodic noise is the one case where the frequency domain is clearly better**, because
+regular stripes appear as a few isolated bright spots that a notch filter can simply remove.
 Restoration runs the degradation model backwards — which is why you must know the model before you can restore.
 
 ### Limitations of these filters
@@ -2754,14 +2990,31 @@ Worked examples *(arithmetic worked out here, formula from GfG's example)*:
 ```
 Compression ratio (own working): `ratio = original size / compressed size`. If the 6.2 MB image becomes a 620 KB JPEG, the ratio is about 10 : 1.
 
-```mermaid
-flowchart LR
-    A["Raster image"] --> B["Lossy: JPEG, WebP, AVIF"]
-    A --> C["Lossless: PNG, GIF, TIFF, BMP"]
-    B --> D["Small file, detail lost"]
-    C --> E["Exact pixels, bigger file"]
-    F["Vector: SVG, EPS"] --> G["Scales with no loss"]
-```
+| Format | Type | Colours | Transparency | Animation | Best for |
+|---|---|---|---|---|---|
+| **JPEG/JPG** | **lossy** | 16.7 M | **no** | no | **photographs** |
+| **PNG** | **lossless** | 16.7 M | **yes (alpha)** | no | **logos, screenshots, graphics with text** |
+| **GIF** | lossless | **only 256** | yes (1-bit) | **yes** | simple animations, small icons |
+| **BMP** | **uncompressed** | 16.7 M | no | no | raw storage — **very large** |
+| **TIFF** | either | high | yes | multi-page | **printing, archiving, medical** |
+| **WebP / AVIF** | both | 16.7 M | yes | yes | **modern web** — smaller than JPEG at equal quality |
+| **SVG** | **vector** | — | yes | yes | logos, icons — **scales infinitely** |
+
+**The choice rule examiners want: JPEG for photographs, PNG for anything with sharp edges,
+text or transparency.** Saving a screenshot as JPEG produces visible ringing around the
+letters, because lossy compression is designed for smooth tonal variation, not hard edges.
+And **GIF's 256-colour limit** is why photographs look posterised in it.
+
+**The file-size calculation** is the standard numerical:
+> **size = width × height × bit depth ÷ 8 bytes** (uncompressed)
+
+**Worked example:** **1024 × 768** at **24-bit** colour =
+1024 × 768 × 3 bytes = **2,359,296 bytes ≈ 2.25 MB** uncompressed. As a JPEG at ordinary
+quality it might be **200-300 KB** — roughly a **10:1** ratio.
+
+**Compression ratio = original size ÷ compressed size**, and the repeated-save caution is
+worth stating: **every re-save of a JPEG re-quantizes and loses more**, so editing should be
+done in a lossless format and exported to JPEG once at the end.
 The first question about any format is always the same: does it throw information away, and does it keep an alpha channel?
 
 ### Quick exam rules
@@ -2868,16 +3121,39 @@ Nearest neighbour for the same point would simply copy one corner value (for exa
 | Edges | Smoothed | Stair-step effect |
 | Accuracy | Higher | Lower |
 
-```mermaid
-flowchart LR
-    A["Resize / rotate"] --> B["New pixel falls between old pixels"]
-    B --> C["Nearest neighbour: copy the closest"]
-    B --> D["Bilinear: weighted average of 4"]
-    B --> E["Bicubic: weighted average of 16"]
-    C --> F["Fast, blocky"]
-    D --> G["Balanced"]
-    E --> H["Smoothest, slowest"]
-```
+**When an image is resized or rotated, the new pixel positions almost never land exactly on
+old ones — so a value must be interpolated** from the neighbours.
+
+| Method | Uses | Speed | Quality |
+|---|---|---|---|
+| **Nearest neighbour** | the **1 closest** pixel | **fastest** | **blocky/jagged**, but **preserves exact values** |
+| **Bilinear** | a weighted average of the **4** surrounding pixels | medium | smooth, slightly soft |
+| **Bicubic** | a weighted average of the **16** surrounding pixels | slowest | **best** — sharpest and smoothest |
+
+**Nearest neighbour is not simply the worst option** — that nuance earns marks. Because it
+**copies values without inventing new ones**, it is the correct choice for **label maps,
+segmentation masks and categorical data**, where averaging two class numbers would produce
+a meaningless third class. It is also used deliberately for pixel art.
+
+**Geometric transformations** and what each preserves:
+
+| Transformation | Preserves |
+|---|---|
+| **Translation** (shift) | everything but position |
+| **Rotation** | shape and size |
+| **Scaling** | shape, not size |
+| **Shear** | area, not angles |
+| **Affine** (combination of the above) | **straight lines and parallelism** |
+| **Perspective / projective** | straight lines only — **not** parallelism |
+
+All are expressed as **matrix multiplications** using **homogeneous coordinates**, which is
+what lets translation — otherwise an addition — be folded into the same 3×3 matrix and
+several transformations be **composed into one**.
+
+**Forward vs inverse mapping** is the implementation detail: mapping source → destination
+leaves **holes**, so real code iterates over the **destination** pixels and maps **back** to
+the source, interpolating there. **Upsampling cannot restore detail that was never
+captured** — it only makes a smoother guess.
 Interpolation never adds real detail — it only decides how convincingly the missing values are invented.
 
 ### Code (OpenCV, GfG)
@@ -2981,15 +3257,9 @@ GfG's example uses the Laplacian-style kernel:
 ```
 Applied as a convolution (`tf.nn.conv2d`, stride 1, padding SAME), it highlights edges. Then ReLU keeps positive values, max pooling (2 × 2, stride 2) shrinks the map, Flatten gives a vector (in GfG's run on a 300 × 300 image: 22,500 values), and a Dense layer with 64 units and ReLU produces a (1, 64) output. This pipeline is the same one the diagram shows.
 
-```mermaid
-flowchart LR
-    A["Input image"] --> B["Convolution: feature maps"]
-    B --> C["ReLU activation"]
-    C --> D["Pooling: smaller maps"]
-    D --> E["Flatten"]
-    E --> F["Fully connected"]
-    F --> G["Softmax -> class"]
-```
+![A CNN pipeline: an input image passes through repeated convolution-plus-ReLU and pooling stages producing feature maps, is flattened, and goes through a fully connected layer to produce class probabilities](images/cnn-working-gfg.webp)
+
+*A CNN read left to right, in its two labelled halves. **Feature extraction** is the repeated pattern **convolution → ReLU → pooling**. A **convolution** slides a small **filter/kernel** over the image and produces a **feature map** that responds to one pattern — an edge, a corner, later a texture or a face part; the deeper you go, the more abstract the features become. **ReLU** adds the non-linearity. **Pooling (usually max pooling)** shrinks each feature map, which cuts computation and gives **translation invariance** — the object is recognised wherever it appears in the frame. Then **classification**: the final maps are **flattened** into a vector and passed through **fully connected layers** and a softmax to give a probability per class (0.3, 0.1, 0.2, 0.9 here). The reason CNNs beat plain neural networks on images is **parameter sharing** — the same filter is reused across the whole image, so a CNN needs **far fewer weights** than a fully connected network on the same pixels, which would need one weight per pixel per neuron. Terms that get asked: **stride** (how far the filter moves), **padding** (keeping the output size), **filter/kernel size**, and the fact that **CNNs are for spatial data (images) while RNNs/LSTMs are for sequential data (text, speech, time series)**. (Diagram: GeeksforGeeks, "Introduction to Convolution Neural Network".)*
 Convolution extracts features, pooling shrinks them, the dense layers decide what the picture is.
 
 ### Pooling example (own working, not from GfG)
