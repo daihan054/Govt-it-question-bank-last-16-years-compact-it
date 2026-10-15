@@ -256,7 +256,7 @@ A router only climbs up to Layer 3 to read the IP address; the end hosts use all
 - **Written: "OSI layers + one cyber threat at three layers"** → cyber-threat table (e.g., SYN flood at L4, ARP poisoning at L2, SQL injection at L7).
 - **Written: "Layer linking network support and user support layers"** → Transport (Layer 4). **"Numbers of network support and user support layers"** → network support = 1–3, user support = 5–7.
 - **Written: "Which layer for end-to-end encryption considering development time, maintainability, cost"** → Transport (TLS) with the reasons in the E2EE table; mention Application layer as the strongest but costliest.
-- **Written: "How two computers exchange information using OSI" / "draw hierarchy when data is transmitted or received"** → step list + encapsulation ASCII + two-host mermaid diagram.
+- **Written: "How two computers exchange information using OSI" / "draw hierarchy when data is transmitted or received"** → step list + encapsulation ASCII + two-host diagram.
 - **Written: "Which layers are important for data transfer and user interaction"** → see that section.
 - **Written: "Name the layer that turns bit stream into frames"** → Data Link.
 - **Written: "Fill up the protocol table by layer"** → protocol/device table.
@@ -1062,7 +1062,7 @@ DHCP gives IP settings to a device; DNS turns names into IPs. Both are Applicati
 - **"Reserved IPs in a DHCP scope assigned to"** → printers/servers (devices needing a fixed address).
 - **"Two offices with 192.168.0.0/24 ran out of addresses"** → change mask to /23 (or re-address one office) — the cheap fix.
 - **Written: "What is DHCP / DHCP in networking / DHCP কী"** → definition + 4 things it gives + ports.
-- **Written: "How does DHCP work" / "message flow with timing diagram"** → DORA steps + mermaid + ASCII timing diagram + lease renewal.
+- **Written: "How does DHCP work" / "message flow with timing diagram"** → DORA steps + diagram + ASCII timing diagram + lease renewal.
 - **Written: "Short notes on DHCP and SMTP"** → DHCP summary here + SMTP from the Email topic.
 - **Written: "Two services for dynamic IP and domain names"** → DHCP and DNS.
 - **Written: "DHCP server and why needed" / "benefits of a dedicated DHCP server"** → "Why needed" and "benefits" lists (IPv6 benefits → IPv6 topic).

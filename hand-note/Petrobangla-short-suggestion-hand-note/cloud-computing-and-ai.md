@@ -1327,7 +1327,7 @@ Data goes forward to make a prediction. The error goes backward to fix the weigh
 - **"What is deep learning?"**: many hidden layers, automatic feature learning, big data + GPU, examples.
 - **"What is ANN? Describe input & hidden layer, weight and activation"**: structure bullets + worked neuron example.
 - **"Write LSTM gate names"**: Forget gate, Input gate, Output gate (+ cell state), with one formula each.
-- **"Draw the single layer of ANN"**: draw the ASCII/mermaid perceptron with x, w, Σ, bias, activation, y.
+- **"Draw the single layer of ANN"**: draw the ASCII perceptron with x, w, Σ, bias, activation, y.
 
 *Source (GfG): artificial-neural-networks-and-its-applications, types-of-neural-networks, activation-functions-neural-networks, deep-learning-introduction-to-long-short-term-memory, difference-between-machine-learning-and-deep-learning, introduction-deep-learning, introduction-convolution-neural-network — https://www.geeksforgeeks.org/deep-learning/artificial-neural-networks-and-its-applications/, https://www.geeksforgeeks.org/machine-learning/activation-functions-neural-networks/, https://www.geeksforgeeks.org/deep-learning/introduction-convolution-neural-network/. Biological table, worked neuron/softmax/AND examples, conv output-size formula, RNN equation, GRU table and Rosenblatt credit are (not from GfG).*
 

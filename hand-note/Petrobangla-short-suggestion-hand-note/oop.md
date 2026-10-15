@@ -1083,7 +1083,7 @@ The compiler resolves overloading purely from what it sees in the source code; o
 ### How to answer the previous questions
 
 - **Define polymorphism / explain with example:** "many forms"; give overloading (`add`) and overriding (`Animal`/`Dog`) examples; mention both types.
-- **Types of polymorphism / compile-time vs runtime:** draw the mermaid tree and copy the GfG comparison table.
+- **Types of polymorphism / compile-time vs runtime:** draw the tree diagram and copy the GfG comparison table.
 - **Overloading vs overriding (difference):** use the 8-row comparison table + memory aid.
 - **Java program demonstrating overriding:** use the `Parent`/`Subclass1`/`Subclass2` program with output.
 - **Function overloading with example (C++ or Java):** `area()` or `Multiply()` example.
@@ -1172,7 +1172,7 @@ The compiler resolves overloading purely from what it sees in the source code; o
 ### How to answer the previous questions
 
 - **Define polymorphism / explain with example:** "many forms"; give overloading (`add`) and overriding (`Animal`/`Dog`) examples; mention both types.
-- **Types of polymorphism / compile-time vs runtime:** draw the mermaid tree and copy the GfG comparison table.
+- **Types of polymorphism / compile-time vs runtime:** draw the tree diagram and copy the GfG comparison table.
 - **Overloading vs overriding (difference):** use the 8-row comparison table + memory aid.
 - **Java program demonstrating overriding:** use the `Parent`/`Subclass1`/`Subclass2` program with output.
 - **Function overloading with example (C++ or Java):** `area()` or `Multiply()` example.

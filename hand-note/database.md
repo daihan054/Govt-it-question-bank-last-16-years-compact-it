@@ -753,7 +753,7 @@ REFRESH MATERIALIZED VIEW dept_total;   -- PostgreSQL syntax
 - **Data independence and its types** → definition + physical vs logical table + examples.
 - **DBA role / key person duties / functions of database administration / not a DBA function** → DBA duty table; query processing is not.
 - **Data Administrator vs DBA** → policy/business owner vs technical manager.
-- **Two-tier who controls UI and application; three application logic components; centralized vs client-server** → host (client) side; presentation, processing, storage; tier table + mermaid.
+- **Two-tier who controls UI and application; three application logic components; centralized vs client-server** → host (client) side; presentation, processing, storage; tier table + diagram.
 - **Oracle questions (LGWR, instance, DB_BLOCK_SIZE, snapshots)** → Oracle architecture section.
 - **Table vs view; view vs materialized view; usage** → the comparison table + SQL example.
 - **Schema, dangling tuple, descriptive attribute; smallest unit** → schema vs instance table; field.

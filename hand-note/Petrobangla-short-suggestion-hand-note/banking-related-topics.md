@@ -130,7 +130,7 @@ Customer -> Merchant site -> Payment gateway -> Issuing bank
 - **"Transformative power of ICT with ten innovative applications for online banking"** → 2-line intro (24/7, paperless, inclusion) + the 10-point list (mobile app, QR payment, e-KYC, chatbot, biometric login, instant transfer via NPSB, online loan, card controls, AI fraud detection, open APIs) + 2-line conclusion.
 - **"List banking software used in Bangladesh + essential features"** → names (Flora, T24, Finacle, FLEXCUBE, BankUltimus) + features list (security, availability, real-time, audit trail, reporting, integration, scalability, UI, backup).
 - **"What is digital banking? How does it differ from traditional? How does it promote financial inclusion?"** → GfG definition + 7 types table + the digital vs traditional table + the inclusion bullet (equity advantage).
-- **"Define EPS with diagram; name 5 types"** → definition + parties + the flow diagram (ASCII or mermaid) + the five types list; add the security line for extra marks.
+- **"Define EPS with diagram; name 5 types"** → definition + parties + the flow diagram (ASCII) + the five types list; add the security line for extra marks.
 
 ### Banking software and features (written)
 - **Software in Bangladesh (bank answer, not from GfG):** Flora Bank, Temenos T24, Finacle, Oracle FLEXCUBE, BankUltimus, local core-banking suites.

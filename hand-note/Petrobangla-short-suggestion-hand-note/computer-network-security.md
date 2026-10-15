@@ -183,7 +183,7 @@ Host A: data --hash--> H1 ----(data + H1)----> Host B: data --hash--> H2
 - **Attack that threatens integrity** → modification / falsification (alteration of data).
 - **Principle broken if computer no longer accessible** → **availability**.
 - **Cyber security triad means** → confidentiality, integrity, availability.
-- **What does CIA stand for / explain each component / what is CIA triad** → definition + 3 pillar sections (meaning, threats, controls) + summary table + mermaid diagram.
+- **What does CIA stand for / explain each component / what is CIA triad** → definition + 3 pillar sections (meaning, threats, controls) + summary table + diagram.
 - **Authentication and authorization + CIA triad, how it works** → comparison table, then CIA pillars and "how the three work together" bank example.
 - **How C, I, A work together + one real breach** → working-together paragraph + one breach row (e.g., Bangladesh Bank heist 2016 or WannaCry), naming which pillars failed and what would have prevented it.
 - **Relate C, I, A to falsification, interception, masquerade, DoS** → the "Attacks vs CIA" table.
@@ -443,10 +443,10 @@ interface g0/0
 - **IDS strategy for nuclear power plant** → the critical-site IDS paragraph above.
 - **Packet filter of firewall** → network-layer, header-based, stateless rule table + example.
 - **NGFW vs WAF; WPA (WAF) vs network firewall** → the two tables.
-- **Bangladesh Bank servers with firewall diagram / DMZ and firewall placement / DMZ in data center + devices / DMZ with figure** → DMZ mermaid diagram, list router, external firewall, DMZ servers, internal firewall, switch.
+- **Bangladesh Bank servers with firewall diagram / DMZ and firewall placement / DMZ in data center + devices / DMZ with figure** → DMZ diagram, list router, external firewall, DMZ servers, internal firewall, switch.
 - **DMZ and sandbox** → DMZ section + sandbox definition.
 - **Types of firewall; NGFW vs traditional** → type table + NGFW table.
-- **Draw LAN with firewall + why important + 5 types** → LAN mermaid diagram; functions; packet filter, stateful, proxy, circuit-level, NGFW.
+- **Draw LAN with firewall + why important + 5 types** → LAN diagram; functions; packet filter, stateful, proxy, circuit-level, NGFW.
 - **Blacklist vs whitelist; which more secure** → table + "whitelist, default deny".
 - **Antivirus vs firewall** → table.
 - **Proxy server** → steps + type table.
@@ -659,7 +659,7 @@ REMOTE ACCESS
 - **In which layer IPsec works?** → **Network layer (Layer 3)**.
 - **What is IPsec? Describe its components** → definition + AH, ESP, IKE, SA (+ DOI, key management) with the AH-vs-ESP table, then transport vs tunnel modes.
 - **Purpose of VPN in computer security / why use it** → the 6-point purpose list + the C-I-A mapping sentence.
-- **What is VPN, how it works** → definition, mermaid figure, 5 GfG steps, tunneling diagram.
+- **What is VPN, how it works** → definition, figure, 5 GfG steps, tunneling diagram.
 - **How VPN gives a secure platform + site-to-site and remote-access with figures** → "secure communication platform" list + both ASCII figures + comparison table.
 - **VPN, site-to-site vs remote access difference** → definition + the comparison table.
 
@@ -2248,7 +2248,7 @@ Key S1 = g^(ad)            Key S2 = g^(bc)
 - **"K = G^{xy} mod N … protocol"** → **Diffie-Hellman** key exchange.
 - **MITM on Diffie-Hellman with two key pairs** → write the 5 steps above + ASCII figure; say the attacker keeps two keys S1, S2 and relays; end with the fix (signed/authenticated DH).
 - **"Key used to decrypt a PKI message"** → the receiver's **private key**.
-- **Explain asymmetric encryption / public key cryptography কীভাবে কাজ করে** → definition, five elements, 5-step working, mermaid figure, HTTPS example, pros/cons.
+- **Explain asymmetric encryption / public key cryptography কীভাবে কাজ করে** → definition, five elements, 5-step working, figure, HTTPS example, pros/cons.
 - **Describe RSA and how it works** → 3 stages, 6 key-generation steps, two formulas, worked example 1 or 2, advantages/disadvantages.
 - **Private key vs public key with example / difference** → public-vs-private table + padlock analogy + Alice/Bob example.
 - **Secret key vs public key encryption** → symmetric-vs-asymmetric table with examples (AES vs RSA).
@@ -2426,7 +2426,7 @@ Receiver: Signature -> (decrypt with sender PUBLIC key) -> Digest D1
 - **Laili signs, Mojnu verifies — needs?** → **Laili's public key**.
 - **Role of CA in e-commerce** → issue/sign digital certificates that bind a public key to an identity (vouch for the key owner).
 - **"Digital signature ensures-"** → authentication, integrity and **non-repudiation**.
-- **What is a digital signature, why important / role in digital security / functionality (কার্যকারিতা)** → definition, 3 parts, 6 working steps, mermaid diagram, importance list, advantages.
+- **What is a digital signature, why important / role in digital security / functionality (কার্যকারিতা)** → definition, 3 parts, 6 working steps, diagram, importance list, advantages.
 - **What is digital signature, where used** → definition + applications list.
 - **Explain shortly** → 3-4 lines: hash, sign with private key, verify with public key, gives CIA-style guarantees.
 - **Digital signature vs digital certificate** → the comparison table above.

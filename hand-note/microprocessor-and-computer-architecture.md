@@ -2014,7 +2014,7 @@ The address bus says *where*, the data bus carries *what*, and the control bus s
 - **Bus used to connect the monitor (graphics) to CPU** → AGP (old) / PCIe; pick AGP if offered.
 - **"Maximum three words, complete the section"** (bus fill-in) → use short answers: "address bus", "data bus", "control bus", "unidirectional", "bidirectional".
 - **Buses in a microcomputer + connection of RAM, ROM, I/O** → draw the ASCII diagram, list the three buses with the table, and give the 5 read/write steps.
-- **System bus and its types with figure** → definition + three buses (detail sections) + mermaid/ASCII figure + width formulas.
+- **System bus and its types with figure** → definition + three buses (detail sections) + ASCII figure + width formulas.
 - **Components of a USB bus with block diagram** → host controller, root hub, hubs, devices (endpoints/interfaces), 4-wire cable; draw the tiered-star diagram.
 
 *Source (GfG): What is a Computer Bus?, What is USB (Universal Serial Bus)?, Understanding USB Communication in Android Apps, Difference between North bridge and South bridge — https://www.geeksforgeeks.org/computer-organization-architecture/what-is-a-computer-bus/, https://www.geeksforgeeks.org/computer-networks/universal-serial-bus-usb/, https://www.geeksforgeeks.org/android/understanding-usb-communication-in-android-apps/, https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-north-bridge-and-south-bridge/*

@@ -339,7 +339,7 @@ Waterfall walks this exact chain once, start to finish; Agile repeats a small ve
 - **Waterfall phase defining overall architecture:** system design.
 - **Not an SDLC phase / prototype model:** pick the non-engineering activity; prototyping model.
 - **Library system in phases (2026):** Incremental/Agile + two advantages (early feedback, easy change).
-- **Main phases / steps / 7 phases / SDLC with diagram / full meaning:** 7-stage table + mermaid chain; SDLC = Software Development Life Cycle.
+- **Main phases / steps / 7 phases / SDLC with diagram / full meaning:** 7-stage table + chain diagram; SDLC = Software Development Life Cycle.
 - **Limitations of Waterfall and how Agile solves them / why Agile is better / pros and cons / differences / preference with example / few months:** use the limitation→Agile-answer table, the Agile vs Waterfall tables, and the bKash vs payroll example.
 - **Which step assures user acceptance:** testing stage (UAT).
 - **Waterfall vs Incremental for fast deploy:** Incremental, with reasons.
@@ -1969,7 +1969,7 @@ The Controller is the only part that talks to both the Model and the View direct
 - **Design pattern for hierarchical structure:** Composite.
 - **Which is a design pattern? (MCQ):** choose the GoF name (Singleton, Factory, Observer, Adapter…) or MVC.
 - **Why maintain proper MVC structure in web apps:** separation, testability, security in one place, parallel work, easy maintenance (list above).
-- **What is MVC / write the MVC pattern / explain MVC with figure / MVC framework and advantages:** 3 components, 7-step flow, mermaid figure, advantages and limitations, example framework.
+- **What is MVC / write the MVC pattern / explain MVC with figure / MVC framework and advantages:** 3 components, 7-step flow, figure, advantages and limitations, example framework.
 - **Name a few architectures:** layered, client-server, MVC, microservices, event-driven, pipe-filter, broker, P2P, microkernel, master-slave.
 - **What is a design pattern + advantages:** GfG definition + advantages list.
 - **Define design pattern + singleton:** definition + 3 parts + Java code + uses.

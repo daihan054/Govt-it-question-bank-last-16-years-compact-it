@@ -828,7 +828,7 @@ The compiler resolves overloading purely from what it sees in the source code; o
 ### How to answer the previous questions
 
 - **Define polymorphism / explain with example:** "many forms"; give overloading (`add`) and overriding (`Animal`/`Dog`) examples; mention both types.
-- **Types of polymorphism / compile-time vs runtime:** draw the mermaid tree and copy the GfG comparison table.
+- **Types of polymorphism / compile-time vs runtime:** draw the tree diagram and copy the GfG comparison table.
 - **Overloading vs overriding (difference):** use the 8-row comparison table + memory aid.
 - **Java program demonstrating overriding:** use the `Parent`/`Subclass1`/`Subclass2` program with output.
 - **Function overloading with example (C++ or Java):** `area()` or `Multiply()` example.
@@ -4819,7 +4819,7 @@ Parameter direction can be shown as **in**, **out** or **inout**.
 | Diamond | Hollow | Filled |
 | Example | Department - Teacher | House - Room |
 
-### Mermaid class diagram example
+### UML class diagram example
 
 ![A UML class diagram: a superclass Animal with attributes age Int and gender String and methods isMammal() and mate(), connected by a hollow triangle inheritance arrow to subclasses Duck, Fish and Zebra, each with their own attributes and methods](images/uml-class-animal-gfg.webp)
 

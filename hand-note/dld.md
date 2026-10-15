@@ -1302,7 +1302,7 @@ MOD-12 → ⌈log₂ 12⌉ = 4; MOD-60 (seconds counter) → 6; MOD-100 → 7.
 - **"Cheapest clock"** → clock-choice section.
 - **"MOD-6 block diagram / MOD-10 ripple counter / 3-bit ripple counter"** → counter sections and diagrams.
 - **"What is synchronous; why synchronise"** → synchronous vs asynchronous bullets.
-- **"Combinational vs sequential (with diagram)"** → comparison table + mermaid.
+- **"Combinational vs sequential (with diagram)"** → comparison table + diagram.
 - **"Traffic-light FSM flip-flops"** → Example 2 (5 flip-flops).
 
 *Source (GfG): JK Flip Flop and SR Flip Flop, Latches in Digital Logic, Counters in Digital Logic — https://www.geeksforgeeks.org/digital-logic/jk-flip-flop-and-sr-flip-flop/ , https://www.geeksforgeeks.org/digital-logic/latches-in-digital-logic/ , https://www.geeksforgeeks.org/digital-logic/counters-in-digital-logic/. The FSM/traffic-light framing, ring/Johnson counter and excitation tables are standard textbook material (not from GfG in these exact pages).*

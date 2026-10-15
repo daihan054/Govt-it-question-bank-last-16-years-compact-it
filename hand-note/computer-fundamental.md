@@ -1463,7 +1463,7 @@ Power and cooling protect the racks, and DCIM watches everything.
 - **DR site** = Disaster Recovery site; **CIA** = Confidentiality, Integrity, Availability.
 
 ### How to answer the previous questions
-- **Elements / components of a data center:** draw the components table (IT load, racks/cabling, power, cooling, security, DCIM) + the mermaid diagram; 1 line each.
+- **Elements / components of a data center:** draw the components table (IT load, racks/cabling, power, cooling, security, DCIM) + the diagram; 1 line each.
 - **Important factors for a banking DC:** list the 5 factors (availability tier, security + Bangladesh Bank compliance, DR site, power/cooling, scalability/monitoring) with one line each.
 - **Energy-efficiency challenges:** cooling share, low utilisation, old equipment, density, cost; mention PUE formula and fixes (virtualization, containment).
 - **National data center:** central government DC hosting ministries' data; run by BCC; benefit = shared, secure, cheaper.
@@ -2147,7 +2147,7 @@ Each step from byte upward is 1024 times bigger in the binary system.
 - **Wrong statement for BIOS:** pick "provides storage / is stored on hard disk / is application software".
 - **First instructions on boot-up:** ROM BIOS.
 - **Performance of CMOS battery:** purpose, CR2032 3 V, ~5 years, failure symptoms, replacement.
-- **Role of BIOS + boot steps:** the 7-step list + mermaid diagram + GfG function table.
+- **Role of BIOS + boot steps:** the 7-step list + diagram + GfG function table.
 - **BIOS in server / booting configuration:** server BIOS settings list + effects + maintenance practice.
 - **UEFI vs BIOS / BIOS vs EFI:** GfG table.
 - **BIOS vs CMOS:** comparison table + "program vs notebook" line.
@@ -4124,7 +4124,7 @@ Customer -> Merchant site -> Payment gateway -> Issuing bank
 - **"Transformative power of ICT with ten innovative applications for online banking"** → 2-line intro (24/7, paperless, inclusion) + the 10-point list (mobile app, QR payment, e-KYC, chatbot, biometric login, instant transfer via NPSB, online loan, card controls, AI fraud detection, open APIs) + 2-line conclusion.
 - **"List banking software used in Bangladesh + essential features"** → names (Flora, T24, Finacle, FLEXCUBE, BankUltimus) + features list (security, availability, real-time, audit trail, reporting, integration, scalability, UI, backup).
 - **"What is digital banking? How does it differ from traditional? How does it promote financial inclusion?"** → GfG definition + 7 types table + the digital vs traditional table + the inclusion bullet (equity advantage).
-- **"Define EPS with diagram; name 5 types"** → definition + parties + the flow diagram (ASCII or mermaid) + the five types list; add the security line for extra marks.
+- **"Define EPS with diagram; name 5 types"** → definition + parties + the flow diagram (ASCII) + the five types list; add the security line for extra marks.
 
 ### Banking software and features (written)
 - **Software in Bangladesh (bank answer, not from GfG):** Flora Bank, Temenos T24, Finacle, Oracle FLEXCUBE, BankUltimus, local core-banking suites.
@@ -4373,7 +4373,7 @@ The OS is the manager of the computer. Every request goes through it.
 
 ### How to answer the previous questions
 - No previous questions are attached to this topic yet. Likely patterns:
-- **"What is an OS? Write its functions"** → GfG definition + the five-function list (process, memory, file, device, security) + additional functions + the mermaid diagram.
+- **"What is an OS? Write its functions"** → GfG definition + the five-function list (process, memory, file, device, security) + additional functions + the diagram.
 - **"Classify OS / types of OS with examples"** → the types table with one example each; add hard vs soft real-time.
 - **"Multiprogramming vs multitasking vs multiprocessing"** → the four-row comparison table.
 - **MCQ "Which is not an OS?" / "Android is based on?" / "What is spooling?"** → use the traps list.
@@ -5251,7 +5251,7 @@ This is a star topology: every device connects to one central switch.
 ### How to answer the previous questions
 - No previous questions are attached to this topic yet. Likely patterns:
 - **"Classify networks by area (PAN, LAN, MAN, WAN)"** → definitions with range + the comparison table + one example each.
-- **"What is network topology? Explain types with diagram"** → definition + each topology with pros/cons + star mermaid/ASCII drawing.
+- **"What is network topology? Explain types with diagram"** → definition + each topology with pros/cons + star ASCII drawing.
 - **"How many links for a full mesh of N nodes?"** → N(N − 1)/2 with a worked number.
 - **"Which topology is best for an office?"** → star, with reasons (easy fault isolation, easy expansion).
 

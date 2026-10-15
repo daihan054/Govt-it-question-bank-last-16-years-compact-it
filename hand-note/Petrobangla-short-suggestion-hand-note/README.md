@@ -30,4 +30,4 @@
 ### Tips for Fast Revision
 1. **Targeted Study:** Directly open the subject file you want to review. Every file starts with a table of contents mapped to the exact syllabus lectures.
 2. **Exam Math Coverage:** Math topics (Subnetting, Shannon/Nyquist, PCM, HDD Access Time, Cache Mapping, CPU Scheduling, Paging, Relational Algebra) are fully solved with step-by-step formulas and previous year examples.
-3. **Written & MCQ Ready:** Concepts contain clear bullet points, comparison tables, ASCII/Mermaid flowcharts, and typical trap questions.
+3. **Written & MCQ Ready:** Concepts contain clear bullet points, comparison tables, ASCII flowcharts, and typical trap questions.

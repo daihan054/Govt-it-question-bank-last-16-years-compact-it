@@ -923,7 +923,7 @@ Waterfall walks this exact chain once, start to finish; Agile repeats a small ve
 - **Waterfall phase defining overall architecture:** system design.
 - **Not an SDLC phase / prototype model:** pick the non-engineering activity; prototyping model.
 - **Library system in phases (2026):** Incremental/Agile + two advantages (early feedback, easy change).
-- **Main phases / steps / 7 phases / SDLC with diagram / full meaning:** 7-stage table + mermaid chain; SDLC = Software Development Life Cycle.
+- **Main phases / steps / 7 phases / SDLC with diagram / full meaning:** 7-stage table + chain diagram; SDLC = Software Development Life Cycle.
 - **Limitations of Waterfall and how Agile solves them / why Agile is better / pros and cons / differences / preference with example / few months:** use the limitation→Agile-answer table, the Agile vs Waterfall tables, and the bKash vs payroll example.
 - **Which step assures user acceptance:** testing stage (UAT).
 - **Waterfall vs Incremental for fast deploy:** Incremental, with reasons.
@@ -1442,7 +1442,7 @@ The Controller is the only part that talks to both the Model and the View direct
 - **Design pattern for hierarchical structure:** Composite.
 - **Which is a design pattern? (MCQ):** choose the GoF name (Singleton, Factory, Observer, Adapter…) or MVC.
 - **Why maintain proper MVC structure in web apps:** separation, testability, security in one place, parallel work, easy maintenance (list above).
-- **What is MVC / write the MVC pattern / explain MVC with figure / MVC framework and advantages:** 3 components, 7-step flow, mermaid figure, advantages and limitations, example framework.
+- **What is MVC / write the MVC pattern / explain MVC with figure / MVC framework and advantages:** 3 components, 7-step flow, figure, advantages and limitations, example framework.
 - **Name a few architectures:** layered, client-server, MVC, microservices, event-driven, pipe-filter, broker, P2P, microkernel, master-slave.
 - **What is a design pattern + advantages:** GfG definition + advantages list.
 - **Define design pattern + singleton:** definition + 3 parts + Java code + uses.
@@ -3398,7 +3398,7 @@ This traces exactly how data (the form, the approval, the deposit) flows between
 [Manager ] ---- signature/approval ----->  ( 0  Bank Account System )
 ```
 
-**Level 1 as a mermaid diagram:**
+**Level 1 as a diagram:**
 
 ```
    [Customer] --filled form--> ( 1.0 Receive Application )
@@ -3776,7 +3776,7 @@ Abstraction levels analysed: system, program, component, pattern, statement leve
 ### How to answer the previous questions
 
 - **"Give examples of the following code smells" (e.g., long method, duplicate code, large class, long parameter list, dead code, feature envy, data clumps, refused bequest, shotgun surgery):** for each one write a one-line meaning + a tiny example from the tables above + its refactoring fix. Mention that a smell is not a bug and that Kent Beck coined the term.
-- **"What is reverse engineering and forward engineering?":** give both definitions (requirements → code vs code → design/documentation), draw the mermaid arrow diagram, list the eight steps of reverse engineering briefly, and finish with 5–6 rows of the Forward vs Reverse table (prescriptive vs adaptive, initial vs maintenance stage, tools, output).
+- **"What is reverse engineering and forward engineering?":** give both definitions (requirements → code vs code → design/documentation), draw the arrow diagram, list the eight steps of reverse engineering briefly, and finish with 5–6 rows of the Forward vs Reverse table (prescriptive vs adaptive, initial vs maintenance stage, tools, output).
 - **If asked "What is refactoring / when to refactor":** GfG definition + the three "when" points + 3–4 techniques with the Extract Method example.
 
 *Source (GfG): Code Smells: A General Introduction and Their Types, Refactoring - Introduction and Its Techniques, Reverse Engineering - Software Engineering, Difference between Forward Engineering and Reverse Engineering — https://www.geeksforgeeks.org/blogs/code-smell-a-general-introduction-and-its-type/, https://www.geeksforgeeks.org/software-engineering/refactoring-introduction-and-its-techniques/, https://www.geeksforgeeks.org/software-engineering/software-engineering-reverse-engineering/, https://www.geeksforgeeks.org/software-engineering/difference-between-forward-engineering-and-reverse-engineering/. Feature Envy row, refactoring risks, safe-refactoring steps and re-engineering definition are (not from GfG).*
@@ -4535,7 +4535,7 @@ predictable schedules and costs
 ### How to answer the previous questions
 
 No previous questions yet. Likely patterns:
-- **"What is CMMI? Describe its maturity levels":** definition + SEI origin + 5-level list with one line each + mermaid ladder.
+- **"What is CMMI? Describe its maturity levels":** definition + SEI origin + 5-level list with one line each + ladder diagram.
 - **"Staged vs continuous / maturity vs capability levels":** use the two tables above.
 - **"ISO 9000 vs SEI-CMM":** draw the 6–8 row comparison table.
 - **MCQ "Which level has defect prevention / peer reviews?":** use the KPA table.
@@ -5862,7 +5862,7 @@ No previous questions yet. Likely patterns:
 - **"DevOps vs DevSecOps"**: the 6-row comparison table.
 - **"What is shift-left security?"**: the principle + timeline explanation + cost argument.
 - **"SAST vs DAST"**: the 10-row table, end with "they are complementary".
-- **"Explain security in each SDLC phase"**: the 6-step pipeline list + mermaid diagram.
+- **"Explain security in each SDLC phase"**: the 6-step pipeline list + diagram.
 
 *Source (GfG): What Is DevSecOps?, Difference between SAST and DAST — https://www.geeksforgeeks.org/devops/devsecops/, https://www.geeksforgeeks.org/software-engineering/difference-between-sast-and-dast/. House analogy, the "SCA" name and the challenges list are (not from GfG).*
 
@@ -6026,7 +6026,7 @@ Kanban's whole discipline comes from that one WIP limit — a team physically ca
 ### How to answer the previous questions
 
 No previous questions yet. Likely patterns:
-- **"What is Kanban? Explain WIP limits"**: definition + board steps + worked WIP example + mermaid board.
+- **"What is Kanban? Explain WIP limits"**: definition + board steps + worked WIP example + board diagram.
 - **"What is XP? List its values/practices"**: definition + 5 values table + practices list + lifecycle.
 - **"What is pair programming?"**: driver/navigator, real-time review, part of XP; benefit = fewer bugs, cost = two people.
 - **"Kanban vs Scrum" / "Scrum vs XP"**: use the 8-row comparison table.
@@ -6208,7 +6208,7 @@ No previous questions yet. Likely patterns:
 - **"What is a legacy system? Why modernise it?"**: GfG definition + characteristics + 5 drivers table.
 - **"What is software re-engineering? Explain its process"**: definition + 5 steps (or 6 activities) + formula line.
 - **"Reverse vs forward engineering"**: comparison table.
-- **"Migration strategies" / "What is the Strangler pattern?"**: strategy list + worked bank example + Strangler steps and mermaid.
+- **"Migration strategies" / "What is the Strangler pattern?"**: strategy list + worked bank example + Strangler steps and diagram.
 
 *Source (GfG): What is Legacy Software?, Strangler Pattern in Micro-services, Software Re-Engineering — https://www.geeksforgeeks.org/software-engineering/what-is-legacy-software/, https://www.geeksforgeeks.org/system-design/strangler-pattern-in-micro-services-system-design/, https://www.geeksforgeeks.org/software-engineering/software-re-engineering/. COBOL examples, the value/quality decision table, the 6/7 R's naming and the big-bang table are (not from GfG).*
 
