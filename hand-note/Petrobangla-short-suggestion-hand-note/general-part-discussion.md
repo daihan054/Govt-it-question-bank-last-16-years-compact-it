@@ -22,12 +22,21 @@
 - এই টপিক পাওয়ার-সেক্টর (BPDB, PGCB, DPDC, DESCO, NESCO, WZPDCL, BREB, EGCB, BCPCL ইত্যাদি) নিয়োগ পরীক্ষায় বিশেষভাবে জরুরি।
 - তিনটি স্তর মনে রাখুন: **উৎপাদন → সঞ্চালন → বিতরণ**।
 
-```mermaid
-flowchart LR
-    A["উৎপাদন: BPDB, APSCL, EGCB, NWPGCL, RPCL, IPP"] --> B["সঞ্চালন: PGCB"]
-    B --> C["বিতরণ: DPDC, DESCO, NESCO, WZPDCL, BREB, BPDB"]
-    C --> D["গ্রাহক"]
-```
+| ধাপ | কাজ | প্রতিষ্ঠান |
+|---|---|---|
+| **১. উৎপাদন (Generation)** | বিদ্যুৎ তৈরি করা হয় | **BPDB, APSCL, EGCB, NWPGCL, RPCL** ও বেসরকারি **IPP** |
+| **২. সঞ্চালন (Transmission)** | উচ্চ ভোল্টেজে (**132/230/400 kV**) দূরে পাঠানো হয় | **PGCB** (একটিমাত্র) |
+| **৩. বিতরণ (Distribution)** | গ্রাহক পর্যায়ে **230/400 V** এ পৌঁছানো হয় | **DPDC, DESCO, NESCO, WZPDCL, BREB (পল্লী বিদ্যুৎ), BPDB** |
+| **৪. গ্রাহক** | আবাসিক, শিল্প, বাণিজ্যিক | — |
+
+**পরীক্ষায় সবচেয়ে বেশি আসে এই প্রশ্নটি — সঞ্চালনে কেন উচ্চ ভোল্টেজ ব্যবহার হয়?**
+কারণ **P = VI**, তাই ভোল্টেজ বাড়ালে কারেন্ট কমে যায়; আর লাইন লস **I²R** — অর্থাৎ
+কারেন্ট দশ ভাগের এক হলে **লস একশ ভাগের এক** হয়ে যায়। এছাড়া পাতলা ও সস্তা তার
+ব্যবহার করা যায়। গ্রাহকের কাছে আবার ভোল্টেজ কমানো হয়, কারণ উচ্চ ভোল্টেজ মারাত্মক।
+
+**মনে রাখার মতো তথ্য:** বাংলাদেশে উৎপাদন **11 kV**, সঞ্চালন **132/230/400 kV**,
+প্রাথমিক বিতরণ **33/11 kV**, গ্রাহক পর্যায়ে **230 V (এক ফেজ) / 400 V (তিন ফেজ)**,
+ফ্রিকোয়েন্সি **50 Hz**। **সঞ্চালনের দায়িত্বে কেবল PGCB** — এটি প্রায়ই জিজ্ঞাসা করা হয়।
 
 ### বিদ্যুৎ খাতের কাঠামো (এক নজরে)
 | স্তর | প্রতিষ্ঠান | কাজ |
@@ -166,13 +175,19 @@ flowchart LR
 - শুধু "পূর্ণরূপ" মনে রাখার একটি টপিক: ব্যাংকিং, সরকারি ও আইসিটি সংক্ষিপ্তরূপ যা বাংলাদেশের ব্যাংক/আইটি-অফিসার পরীক্ষায় নিয়মিত আসে।
 - লিখিত পরীক্ষায় সাধারণত ৩–৫টি সংক্ষিপ্তরূপ একসাথে আসে (যেমন "ASEAN, SPARRSO, BERC" বা "a) DFQF b) THAAD c) BIMSTEC")।
 
-```mermaid
-flowchart LR
-    A["সংক্ষিপ্তরূপ"] --> B["ব্যাংকিং ও আর্থিক: NPSB, RTGS, SWIFT"]
-    A --> C["সরকারি ও নিয়ন্ত্রক: BERC, NBR"]
-    A --> D["আইসিটি ও নিরাপত্তা: OTP, VPN"]
-    A --> E["আঞ্চলিক ও আন্তর্জাতিক: ASEAN, BIMSTEC"]
-```
+| বিভাগ | সংক্ষিপ্তরূপ ও পূর্ণরূপ |
+|---|---|
+| **ব্যাংকিং ও আর্থিক** | **NPSB** — National Payment Switch Bangladesh · **RTGS** — Real Time Gross Settlement · **SWIFT** — Society for Worldwide Interbank Financial Telecommunication · **BEFTN** — Bangladesh Electronic Funds Transfer Network · **BACH** — Bangladesh Automated Clearing House |
+| **সরকারি ও নিয়ন্ত্রক** | **BERC** — Bangladesh Energy Regulatory Commission · **NBR** — National Board of Revenue · **BTRC** — Bangladesh Telecommunication Regulatory Commission · **BPC** — Bangladesh Petroleum Corporation |
+| **আইসিটি ও নিরাপত্তা** | **OTP** — One Time Password · **VPN** — Virtual Private Network · **SSL/TLS** — Secure Sockets Layer / Transport Layer Security · **CIRT** — Computer Incident Response Team |
+| **আঞ্চলিক ও আন্তর্জাতিক** | **ASEAN** — Association of Southeast Asian Nations · **BIMSTEC** — Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation · **SAARC** — South Asian Association for Regional Cooperation |
+
+**পরীক্ষায় যেগুলো গুলিয়ে ফেলা হয়:**
+**RTGS vs BEFTN** — RTGS তাৎক্ষণিক এবং **বড় অংকের** লেনদেনের জন্য, প্রতিটি লেনদেন
+**আলাদাভাবে (gross)** নিষ্পত্তি হয়; **BEFTN** একাধিক লেনদেন একসাথে **batch** আকারে
+পরের দিনে নিষ্পত্তি করে। **NPSB** এর কাজ হলো এক ব্যাংকের কার্ড অন্য ব্যাংকের **ATM/POS**
+এ ব্যবহার করতে দেওয়া, আর **SWIFT** হলো আন্তর্জাতিক বার্তা আদান-প্রদানের নেটওয়ার্ক —
+**SWIFT নিজে টাকা পাঠায় না, শুধু নিরাপদ বার্তা পাঠায়**।
 
 ### ব্যাংকিং ও আর্থিক সংক্ষিপ্তরূপ
 | সংক্ষিপ্তরূপ | পূর্ণরূপ | এক লাইনে কাজ |

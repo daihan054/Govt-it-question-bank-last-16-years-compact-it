@@ -7193,14 +7193,49 @@ Minimum = 22ms, Maximum = 27ms, Average = 24ms
 - **Loopback plug:** a small connector that sends a port's own signal back to itself to test the port.
 - Command to check LAN connection → `ping` (or `ipconfig` to see the settings).
 
-```mermaid
-flowchart TD
-  A["Check cable and lights"] --> B["ipconfig: IP OK?"]
-  B --> C["ping 127.0.0.1"]
-  C --> D["ping default gateway"]
-  D --> E["ping 8.8.8.8"]
-  E --> F["ping google.com (DNS test)"]
 ```
+   1. Check the cable and link lights        <- is it physically connected?
+            |
+            v
+   2. ipconfig  /  ifconfig                  <- do we even have an IP?
+            |
+            +--> 169.254.x.x ? --> APIPA: the DHCP server never answered
+            |
+            v
+   3. ping 127.0.0.1                         <- is the TCP/IP stack itself alive?
+            |                                   (fails => reinstall/repair the stack)
+            v
+   4. ping the DEFAULT GATEWAY               <- can we reach our own router?
+            |                                   (fails => LAN / cable / switch / IP config)
+            v
+   5. ping 8.8.8.8                           <- can we reach the internet BY IP?
+            |                                   (fails => gateway, ISP or routing)
+            v
+   6. ping google.com                        <- can we RESOLVE a name?
+            |
+            +--> 8.8.8.8 works but the name fails  ==>  DNS PROBLEM
+```
+
+**The method is to work upward through the layers, testing one thing at a time**, so
+that the first step which fails localises the fault:
+
+| Step tests | OSI layer | A failure here means |
+|---|---|---|
+| cable and link lights | **1 Physical** | cable, port or NIC |
+| `ipconfig` | **3 Network** | no address — **169.254.x.x means APIPA**, so DHCP failed |
+| `ping 127.0.0.1` | **3** (local stack) | the **TCP/IP stack on this machine** is broken |
+| `ping gateway` | **3** (LAN) | local network, switch or wrong subnet mask |
+| `ping 8.8.8.8` | **3** (internet) | gateway, ISP or routing |
+| `ping google.com` | **7** (DNS) | **DNS only** — everything else is fine |
+
+**The single most useful result is step 5 succeeding while step 6 fails: that isolates
+the fault to DNS**, because the network itself is demonstrably working. The fix is to
+check the configured DNS servers, or test with `nslookup`.
+
+Other tools worth naming: **`tracert`/`traceroute`** shows **where** along the path the
+packets stop, **`netstat`** lists active connections and listening ports, **`arp -a`**
+shows the MAC cache, and **`ipconfig /release`** then **`/renew`** forces a fresh DHCP
+lease.
 Test from the closest thing to the farthest. The first step that fails shows where the problem is.
 
 ### Common exam traps & quick MCQ facts
@@ -10221,31 +10256,50 @@ Because LTE removed the circuit-switched domain, voice needed a new answer:
 ### The LTE attach as a message ladder
 No freely licensed picture of this flow was available, so here it is drawn as a sequence. The three blocks match the three phases used in the standard references: **RRC connection establishment**, then **attach and authentication**, then **default bearer setup**.
 
-```mermaid
-sequenceDiagram
-  participant UE as UE (phone)
-  participant EN as eNodeB
-  participant MME as MME
-  participant HSS as HSS
-  participant SGW as S-GW
-  participant PGW as P-GW
-  UE->>EN: 1. RACH preamble (1 of 64)
-  EN->>UE: 2. Random Access Response + C-RNTI
-  UE->>EN: 3. RRC Connection Request / Setup
-  UE->>MME: 4. Attach Request (NAS, carries IMSI) via eNodeB
-  MME->>HSS: 5. Authentication Information Request (S6a, Diameter)
-  HSS->>MME: 6. Authentication vectors
-  MME->>UE: 7. Authentication + NAS Security Mode (EPS-AKA)
-  MME->>HSS: 8. Update Location, HSS returns subscription + QoS profile
-  MME->>SGW: 9. Create Session Request (S11, GTP-C)
-  SGW->>PGW: 10. Create Session Request (S5/S8)
-  PGW->>SGW: 11. Create Session Response + IP address + Charging Id
-  SGW->>MME: 12. Create Session Response
-  MME->>EN: 13. Initial Context Setup Request + Attach Accept + Activate Default Bearer (carries QCI, max bit rates)
-  EN->>UE: 14. RRC Connection Reconfiguration (radio resources set up)
-  UE->>MME: 15. Attach Complete
-  MME->>SGW: 16. Modify Bearer Request - user data now flows
 ```
+  UE        eNodeB       MME        HSS       S-GW       P-GW
+   |           |          |          |          |          |
+   |--1 RACH-->|          |          |          |          |   random access preamble
+   |<--2 RAR---|          |          |          |          |   + C-RNTI assigned
+   |--3 RRC--->|          |          |          |          |   RRC connection setup
+   |                      |          |          |          |
+   |--4 Attach Request--->|          |          |          |   NAS, carries IMSI
+   |                      |--5 Auth->|          |          |   S6a / Diameter
+   |                      |<-6 vectors          |          |
+   |<--7 Auth + NAS ------|          |          |          |   EPS-AKA, then ciphering
+   |     Security Mode    |          |          |          |
+   |                      |--8 Update Location->|          |   subscription + QoS profile
+   |                      |          |          |          |
+   |                      |--9 Create Session-->|          |   S11, GTP-C
+   |                      |          |          |--10 CS-->|   S5/S8
+   |                      |          |          |<-11 resp-|   IP address + Charging Id
+   |                      |<--12 Create Session Response---|
+   |           |<-13 Initial Context Setup + Attach Accept |   carries QCI, bit rates
+   |<-14 RRC---|          |          |          |          |   radio bearers configured
+   |  Reconfiguration     |          |          |          |
+   |--15 Attach Complete->|          |          |          |
+   |                      |--16 Modify Bearer-->|          |   USER DATA NOW FLOWS
+```
+
+**The four phases of an LTE attach**, which is how the 16 steps are remembered:
+
+| Steps | Phase | What is achieved |
+|---|---|---|
+| **1-3** | **Random access and RRC setup** | the UE gets a radio channel and a **C-RNTI** |
+| **4-8** | **Authentication and identification** | **EPS-AKA** mutual authentication against the **HSS**, then NAS security; the MME fetches the **subscription and QoS profile** |
+| **9-12** | **Session / bearer creation in the core** | the **S-GW and P-GW** build the GTP tunnels and the **P-GW allocates the UE its IP address** |
+| **13-16** | **Radio bearer setup and completion** | radio resources configured with the right **QCI**, then **user data flows** |
+
+**The elements to be able to name:** **eNodeB** is the base station; **MME** is the
+control-plane brain (authentication, mobility, bearer management) and **handles no user
+data at all**; **HSS** is the subscriber database holding the **IMSI** and keys; the
+**S-GW** anchors the user plane during handovers; and the **P-GW** is the gateway to the
+outside world, which **assigns the IP address** and applies charging and policy.
+
+**Note where the IP address appears — step 11, from the P-GW** — and that **user traffic
+only begins at step 16**; everything before it is signalling. In **5G** the same roles are
+renamed: **gNB**, **AMF** (mobility), **SMF** (session), **UPF** (user plane) and
+**UDM** (subscriber data).
 
 **Read it top to bottom once, then cover the right half and try to name the next message.** The three things to remember are: the **IMSI travels in step 4**, the **IP address is born in step 11 at the P-GW**, and **data cannot flow until step 16**.
 
