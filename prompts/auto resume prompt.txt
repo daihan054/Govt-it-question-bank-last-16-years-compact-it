@@ -1,26 +1,7 @@
 AUTO RESUME ON SESSION / RATE LIMIT
 
 =====================================================================
-EI PROBLEM TA KEN BARBAR HOYECHILO -- ASOL KARON
-=====================================================================
-Ager bar gula CronCreate diye schedule kora hoyechilo. Kintu CronCreate
-er nijer documentation e lekha ache:
-
-    "Jobs live only in this Claude session - nothing is written to disk,
-     and the job is gone when Claude exits."
-    `durable` flag: "Has no effect."
-    "Jobs only fire while the REPL is idle (not mid-query)."
-
-Mane: cron job ta Claude er MEMORY te thake, disk e na. Session limit
-khele sothik shomoy e schedule korleo, session ta mara gele oi job tao
-mure jay -- jei ghotonar jonno banano hoyechilo thik shei ghotonatei eta
-nosto hoye jay. Tai eta diye auto resume kokhonoi nirbhorjoggo chilo na.
-
-PROMAN: ei session e CronList cholale output ashe "No scheduled jobs" --
-ager session e ja schedule kora hoyechilo shob uriye gache.
-
-=====================================================================
-EKHON KI BOSANO ACHE (14 Oct 2026 theke chalu)
+EKHON KI BOSANO ACHE
 =====================================================================
 Windows Task Scheduler e ekta RECURRING task:
 
@@ -32,39 +13,81 @@ Windows Task Scheduler e ekta RECURRING task:
 Eta disk e thake, Windows nijei chalay. Tai Claude bondho hoye gele,
 VSCode bondho korle, emnki PC reboot dileo eta firte thake.
 
-Proti 30 minute e eta ja kore:
+ALGORITHM (proti 30 minute):
 
-    1. koto gula ```mermaid baki ache gone -- 0 hole task ta nije
-       unregister kore ney, ar kokhono chalbe na
-    2. last git commit 25 minute er kom purono hole SKIP kore
-       (mane ekta session ekhono kaj korche, duita Claude ek shathe
-        cholle conflict hobe)
-    3. na hole headless Claude chalu kore:
-         claude.exe --resume <session-id> -p "<resume prompt>"
-    4. output e "session limit / rate limit" dekhle KICHU KORE NA --
-       porer tick e 30 minute por abar try korbe
-    5. kaj hole log e likhe rakhe: "RESUMED - mermaid 541 -> 515"
+    jodi kaj sesh (0 ta mermaid baki)
+        -> task ta nije unregister kore ney, ar kokhono chalbe na
 
-Mane 10 bar limit khele 10 barei nije theke abar shuru hobe. Reset time
-porte vul hole o kono somossha nei -- eta shudhu abar try kore.
+    nahole jodi sesh 25 minute er modhdhe kaj EGIYECHE
+        -> ekta session ekhono cholche, KICHU KORBE NA, 30 min por abar
+
+    nahole jodi Claude bole "session limit / rate limit"
+        -> KICHU KORBE NA, 30 min por abar try korbe
+
+    nahole (age limited chilo, ekhon session reset hoye gache)
+        -> AUTO RESUME, jekhane themechilo shekhan theke
+
+Mane 10 bar limit khele 10 barei nije theke abar shuru hobe. Reset
+time porte vul hole o somossha nei -- eta shudhu abar try kore.
+
+=====================================================================
+JE DUITA BUG DHORA PORECHILO -- ABAR KORBA NA
+=====================================================================
+
+BUG 1 (ekdom shurur problem): CronCreate diye schedule kora hoyechilo.
+Kintu CronCreate er nijer doc e lekha:
+    "Jobs live only in this Claude session - nothing is written to
+     disk, and the job is gone when Claude exits."
+    `durable` flag: "Has no effect."
+Mane job ta Claude er MEMORY te thake, disk e na. Session limit khele
+session ta more jay, tai job tao mure jay -- jei ghotonar jonno banano
+hoyechilo thik shetatei nosto hoye jay. Tai Task Scheduler use kora
+hoyeche, CronCreate na.
+
+BUG 2 (14-15 Oct rathe 9 ghonta nosto korechilo): "already running"
+check ta lekha hoyechilo evabe --
+    jodi kono claude.exe process beche ache -> skip
+Kintu user er VSCode session ta IDLE obosthay boshe thakleo tar
+claude.exe beche thake. Tai 23:38 theke 08:38 porjonto 19 ta tick
+pore pore "ALREADY RUNNING (pid 16668)" bole skip kore gache, ar kaj
+ekdom bondho chilo.
+
+    SHIKKHA: process beche thaka != kaj cholche.
+
+Ekhon "actively running" mapa hoy PROGRESS diye -- sesh commit ar
+hand-note/ er sesh file write, duitar modhdhe jeta notun. 25 minute
+kichu na norle kaj STALLED dhora hoy, ar idle claude.exe thakleo
+resume kora hoy.
+
+BUG 3 (chhoto, kintu guard ta kokhono fire kortoi na): git er %ct holo
+UTC epoch, kintu PowerShell 5.1 e `Get-Date -UFormat %s` reliably UTC
+na -- +06 offset er jonno protita commit 6 ghonta purono mone hocchilo.
+Ekhon [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() use kora hoy.
+
+BUG 4 (test kortei dhora porechilo): scheduled task e
+`powershell -Command "..."` er vitore quote thakle task ta CHOLE kintu
+FAIL kore (LastResult: 1), chup chap. Tai sob somoy -File use korba,
+-Command na.
 
 =====================================================================
 TESTED, DHARONA NA
 =====================================================================
-Scheduler ta sotti kaj kore kina ta ekta test task diye jachai kora
-hoyeche: 22:07:34 e fire korar kotha chilo, thik 22:07:34 ei fire kore
-log likheche. Ekta bapar dhora porechilo -- powershell -Command er
-vitore quote thakle task ta chole kintu FAIL kore (LastResult: 1).
-Tai asol task ta -File diye chalano hoy, -Command diye na.
+- Scheduler sotti fire kore kina: ekta probe task 22:07:34 e fire korar
+  kotha chilo, thik 22:07:34 ei fire kore log likhechilo.
+- Puro jinish ta sotti kaj kore kina: 14 Oct 22:38 e task ta nije
+  Claude chalu kore dld.md sesh korechilo (491 -> 447 mermaid).
+- Fix er por decision logic dry-run kore milano hoyeche:
+      purono logic -> SKIP (claude.exe ache)   <-- 9 ghontar bug
+      notun logic  -> RESUME (489 min stalled) <-- thik
 
 =====================================================================
 COMMAND GULO
 =====================================================================
-dekho chalu ache kina:
+chalu ache kina dekho:
     Get-ScheduledTask -TaskName ClaudeAutoResume
-    Get-ScheduledTaskInfo -TaskName ClaudeAutoResume     # NextRunTime
+    Get-ScheduledTaskInfo -TaskName ClaudeAutoResume      # NextRunTime
 
-log dekho:
+log dekho (shob decision ekhane lekha thake):
     Get-Content "prompts\auto-resume.log" -Tail 30
 
 ekhoni ekbar chalao (opekkha na kore):
@@ -80,16 +103,18 @@ bondho koro:
 =====================================================================
 CLAUDE JA KORBE (ei session er vitore)
 =====================================================================
-0. Kono tool result e "session limit" ba "rate limit" dekhle -- ekhon ar
-   kichu schedule korar dorkar nei, ClaudeAutoResume agei boshano ache.
-   Shudhu RESUME-STATE / progress file ta update kore commit+push kore
-   dao, jate porer tick sothik jayga theke shuru korte pare.
+0. Tool result e "session limit" ba "rate limit" dekhle ekhon ar kichu
+   schedule korar dorkar nei -- ClaudeAutoResume agei boshano ache.
+   Shudhu progress file ta update kore commit + push kore dao.
 
-1. Lomba kaj e protita batch er por:
+1. Lomba kaj e protita file sesh howar por:
      - prompts\mermaid-replacement-progress.py cholao
      - commit o push koro (CLAUDE.md RULE 2: body te "Committed by
        Daihan", kono AI/Claude reference na)
-   Tahole jekhanei theme jak, porer tick repo theke poreই bujhe nebe.
+   Eta duita kaj kore: kaj haray na, ar commit er time dekhe poll ta
+   bujhe jay je ekta session ekhono cholche, tai duita Claude ek
+   shathe cholbe na.
 
-2. Progress file tai single source of truth. Nijer mone rakha kichur
-   upor nirvor korba na -- oi file ta repo theke regenerate hoy.
+2. prompts\mermaid-replacement-progress.md -i single source of truth.
+   Nijer mone rakha kichur upor nirvor korba na -- oi file ta repo
+   theke regenerate hoy.
