@@ -1,10 +1,10 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 199 questions
+**Table of Contents** — 15 subtopics · 200 questions
 
 - [Social Engineering & Cyber Attacks (33)](#social-engineering--cyber-attacks-33)
   - [Network & Infrastructure Attacks (MITM, Spoofing, DoS/DDoS, MAC/DNS/DHCP attacks) (19)](#network--infrastructure-attacks-mitm-spoofing-dosddos-macdnsdhcp-attacks-19)
-  - [Social Engineering Attacks (Phishing & Pharming) (4)](#social-engineering-attacks-phishing--pharming-4)
   - [Cyber Attack Overview & Classification (10)](#cyber-attack-overview--classification-10)
+  - [Social Engineering Attacks (Phishing & Pharming) (4)](#social-engineering-attacks-phishing--pharming-4)
 - [Cryptography (31)](#cryptography-31)
 - [Firewalls & Network Defense (20)](#firewalls--network-defense-20)
 - [Malware & Security Threats (20)](#malware--security-threats-20)
@@ -14,13 +14,13 @@
   - [Digital Signatures & Certificates (6)](#digital-signatures--certificates-6)
   - [Other (LDAP, Password Protection) (2)](#other-ldap-password-protection-2)
 - [Cryptography & Network Security (14)](#cryptography--network-security-14)
+  - [GK / English Essay Questions (Off-topic) (6)](#gk--english-essay-questions-off-topic-6)
   - [Cryptography & Network Security Core (5)](#cryptography--network-security-core-5)
   - [Operating System Questions (Misplaced) (2)](#operating-system-questions-misplaced-2)
   - [Software Release Security Practices (1)](#software-release-security-practices-1)
-  - [GK / English Essay Questions (Off-topic) (6)](#gk--english-essay-questions-off-topic-6)
 - [Security Protocols (SSL/TLS, HTTPS) (12)](#security-protocols-ssltls-https-12)
 - [Cyber Crime & Security (10)](#cyber-crime--security-10)
-- [Security Principles (CIA Triad) (8)](#security-principles-cia-triad-8)
+- [Security Principles (CIA Triad) (9)](#security-principles-cia-triad-9)
 - [VPN & Tunneling Protocols (IPsec, SSL VPN) (6)](#vpn--tunneling-protocols-ipsec-ssl-vpn-6)
 - [Critical Information Infrastructure (CII) & Cyber Governance (3)](#critical-information-infrastructure-cii--cyber-governance-3)
 - [Cryptography & Network Security Scenarios (3)](#cryptography--network-security-scenarios-3)
@@ -623,115 +623,6 @@ Answer: MAC flooding is an attack that overflows a switch's CAM (MAC address) ta
     - Port security — limit MAC addresses per port with a violation action of shutdown or restrict. This is the direct fix.
     - Sticky MAC binding, 802.1X authentication, VLAN segmentation, disabling unused ports, monitoring CAM table size, and encryption so that captured traffic is unreadable.
 
-### Social Engineering Attacks (Phishing & Pharming) (4)
-
-1. **What is a phishing attack? Explain its types and discuss methods to prevent it.** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
-
-Answer: Phishing is a social engineering attack in which the attacker impersonates a trusted entity — a bank, a colleague, a service provider — to trick the victim into revealing credentials, card details or installing malware.
-
-   Types of phishing
-   - Email phishing — a mass email pretending to be from a bank, asking the user to "verify" the account through a fake link.
-   - Spear phishing — targeted at one specific person, using details gathered about them so the message looks personal and credible.
-   - Whaling — spear phishing aimed at senior executives (CEO, CFO), usually to authorise a fraudulent payment.
-   - Smishing — phishing over SMS, common in Bangladesh with fake bKash and prize messages.
-   - Vishing — voice phishing over a phone call, the caller posing as bank security staff asking for an OTP.
-   - Clone phishing — a real email the victim received earlier is copied, with the attachment or link replaced by a malicious one.
-   - Pharming — DNS is poisoned so that even a correctly typed address leads to a fake site.
-   - Angler phishing — fake customer-support accounts on social media that intercept complaints.
-
-   Prevention methods
-
-   Technical
-   - Email filtering with SPF, DKIM and DMARC to block spoofed sender domains.
-   - Multi-factor authentication — a stolen password alone becomes useless.
-   - Web filtering and safe browsing to block known phishing URLs.
-   - Anti-malware and endpoint protection on every machine.
-   - HTTPS and certificate checking — verify the padlock and the actual domain name.
-
-   Human
-   - Regular awareness training and simulated phishing tests — the single most effective control, because phishing targets people, not systems.
-   - Verify through a second channel — never act on an email request for payment or credentials without calling the requester on a known number.
-   - Check the sender address and the link target carefully, not just the display text.
-   - Never share OTP, PIN or password — no genuine bank ever asks for these.
-
-   Organisational
-   - Clear reporting procedure, incident response plan, and least-privilege access so a compromised account causes limited damage.
-
-2. **Briefly explain phishing attack and denial-of-service (DoS) attack.** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1341 (ET: N/A)]*
-
-Answer:
-
-   Phishing attack
-   - A social engineering attack in which the attacker impersonates a trusted organisation to trick the victim into revealing credentials, card details or OTP, or into installing malware.
-   - Delivered by email, SMS (smishing), phone call (vishing) or social media.
-   - Typical form: an email appearing to come from a bank saying "your account will be suspended — click here to verify", leading to a fake login page that captures the password.
-   - Prevention: multi-factor authentication, email filtering with SPF/DKIM/DMARC, staff awareness training, verification through a second channel, and never sharing an OTP.
-
-   Denial of Service (DoS) attack
-   - An attack that makes a service unavailable to legitimate users by exhausting its bandwidth, CPU, memory or connection table.
-   - Methods: SYN flood (half-open connections fill the table), UDP flood, ICMP flood, Ping of Death, and application-layer HTTP floods.
-   - DDoS is the distributed form, launched from thousands of compromised machines forming a botnet, which makes it far harder to block.
-   - Prevention: rate limiting, firewall and IPS filtering, DDoS scrubbing services, CDN, SYN cookies, and over-provisioned bandwidth.
-
-   Key difference between them
-   - Phishing targets the PERSON to steal information; DoS targets the SYSTEM to deny availability. Phishing breaches confidentiality, DoS breaches availability — two different corners of the CIA triad.
-
-3. **(b) Distinguish between phishing and pharming. Give examples to explain.** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 801 (ET: N/A)]*
-
-Answer: Both send the victim to a fake website to steal credentials, but they differ in HOW the victim gets there.
-
-    | Point | Phishing | Pharming |
-    |---|---|---|
-    | Method | Tricks the user into clicking a malicious link | Redirects the user even when they type the correct address |
-    | User action required | Yes — the victim must click something | No — the victim does nothing wrong |
-    | Attack vector | Email, SMS, phone call, social media | DNS cache poisoning, compromised DNS server, altered hosts file |
-    | Scale | One message reaches one inbox at a time | One poisoned DNS server redirects thousands of users at once |
-    | URL in the address bar | Usually a slightly wrong domain, which a careful user may spot | The CORRECT domain, so nothing looks suspicious |
-    | Detection by the user | Possible, by checking the link and sender | Almost impossible without checking the certificate |
-    | Primary defence | Awareness, email filtering, MFA | DNSSEC, secure DNS, HTTPS certificate validation |
-    | Danger level | Lower — depends on the user falling for it | Higher — the user cannot detect it by care alone |
-
-    Examples
-
-    Phishing
-    - An email arrives appearing to come from a bank: "Your account will be suspended within 24 hours. Click here to verify." The link points to `www.dutch-bang1a.com` (with a digit "1" replacing the "l"). A careful user would notice the wrong domain.
-
-    Pharming
-    - The DNS resolver used by an office is poisoned. An employee correctly types `www.dutchbanglabank.com` in the browser, and the address bar shows exactly that — but the DNS answer points to the attacker's server, so a perfect replica of the login page appears. Nothing in the URL looks wrong.
-
-    - Common defence for both: always check for HTTPS and a valid certificate. A pharming site cannot produce a certificate that a browser will accept for the real domain, so a certificate warning is the last line of defence.
-
-4. **Phishing attack এর মাধ্যমে কীভাবে attack করা হয়। উহার কারণে কি ক্ষতি হতে পারে?** *[NESCO Junior Assistant Manager (ICT) 2021 compact it 913 (ET: BUET)]*
-
-Answer:
-
-    (a) How a phishing attack is carried out
-    - Step 1 — Preparation. The attacker registers a look-alike domain and builds a pixel-perfect copy of a real login page.
-    - Step 2 — Bait. A message is sent by email, SMS or social media, impersonating a bank, employer or service provider, and creating urgency: "Your account will be blocked", "You have won a prize", "Verify immediately".
-    - Step 3 — Hook. The victim clicks the link and reaches the fake page, or opens an attachment carrying malware.
-    - Step 4 — Harvest. The victim enters username, password, card number or OTP, which goes straight to the attacker.
-    - Step 5 — Exploit. The attacker logs into the real account, transfers money, or uses the credentials elsewhere because people reuse passwords.
-    - Often the fake page then redirects to the genuine site, so the victim suspects nothing.
-
-    (b) Damage it can cause
-
-    To an individual
-    - Direct financial loss from unauthorised transfers and card use.
-    - Identity theft — loans and accounts opened in the victim's name.
-    - Loss of personal data, photographs and private messages, sometimes leading to blackmail.
-    - Account takeover of email, which then unlocks every other account through password reset.
-
-    To an organisation
-    - Large financial fraud, especially through Business Email Compromise where a finance officer is tricked into paying a fake invoice.
-    - Data breach of customer records, with regulatory penalties.
-    - Ransomware entry — most ransomware infections begin with a phishing email.
-    - Reputational damage and loss of customer trust.
-    - Operational disruption and incident response cost.
-    - Legal liability under data protection rules.
-
-    Prevention
-    - Multi-factor authentication, staff awareness training with simulated phishing, email filtering with SPF/DKIM/DMARC, verifying any payment request through a second channel, and never sharing an OTP or PIN with anyone.
-
 ### Cyber Attack Overview & Classification (10)
 
 1. **Let you procure a microfinance application and host it in your office's data centre. What kind of cyber-security threats should you be aware of and what steps would you take to mitigate the threats?** *[Combined Bank Senior Officer (IT) 17.05.2024 compact it 332 (ET: BIBM)]*
@@ -1004,6 +895,115 @@ Answer: Internet attacks grouped by type.
     Answer: A zero-day attack exploits a software vulnerability that the vendor does not know about yet, so no patch or fix exists for it when the attack happens.
     - No defense is ready: signature-based antivirus, IDS/IPS and firewalls only catch known attack patterns, so a zero-day slips past them undetected until the vendor releases a patch — giving attackers a free window to act.
     - Direct financial and trust damage: ICB's trading platform handles live buy/sell orders and client financial data, so a successful zero-day could steal sensitive trading information, tamper with transactions, or take the system offline during market hours — causing monetary loss, regulatory trouble and loss of client confidence.
+
+### Social Engineering Attacks (Phishing & Pharming) (4)
+
+1. **What is a phishing attack? Explain its types and discuss methods to prevent it.** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
+
+Answer: Phishing is a social engineering attack in which the attacker impersonates a trusted entity — a bank, a colleague, a service provider — to trick the victim into revealing credentials, card details or installing malware.
+
+   Types of phishing
+   - Email phishing — a mass email pretending to be from a bank, asking the user to "verify" the account through a fake link.
+   - Spear phishing — targeted at one specific person, using details gathered about them so the message looks personal and credible.
+   - Whaling — spear phishing aimed at senior executives (CEO, CFO), usually to authorise a fraudulent payment.
+   - Smishing — phishing over SMS, common in Bangladesh with fake bKash and prize messages.
+   - Vishing — voice phishing over a phone call, the caller posing as bank security staff asking for an OTP.
+   - Clone phishing — a real email the victim received earlier is copied, with the attachment or link replaced by a malicious one.
+   - Pharming — DNS is poisoned so that even a correctly typed address leads to a fake site.
+   - Angler phishing — fake customer-support accounts on social media that intercept complaints.
+
+   Prevention methods
+
+   Technical
+   - Email filtering with SPF, DKIM and DMARC to block spoofed sender domains.
+   - Multi-factor authentication — a stolen password alone becomes useless.
+   - Web filtering and safe browsing to block known phishing URLs.
+   - Anti-malware and endpoint protection on every machine.
+   - HTTPS and certificate checking — verify the padlock and the actual domain name.
+
+   Human
+   - Regular awareness training and simulated phishing tests — the single most effective control, because phishing targets people, not systems.
+   - Verify through a second channel — never act on an email request for payment or credentials without calling the requester on a known number.
+   - Check the sender address and the link target carefully, not just the display text.
+   - Never share OTP, PIN or password — no genuine bank ever asks for these.
+
+   Organisational
+   - Clear reporting procedure, incident response plan, and least-privilege access so a compromised account causes limited damage.
+
+2. **Briefly explain phishing attack and denial-of-service (DoS) attack.** *[BPSC (Ministry of Food) Network/Website Manager (CSE) 21.05.2025 compact it 1341 (ET: N/A)]*
+
+Answer:
+
+   Phishing attack
+   - A social engineering attack in which the attacker impersonates a trusted organisation to trick the victim into revealing credentials, card details or OTP, or into installing malware.
+   - Delivered by email, SMS (smishing), phone call (vishing) or social media.
+   - Typical form: an email appearing to come from a bank saying "your account will be suspended — click here to verify", leading to a fake login page that captures the password.
+   - Prevention: multi-factor authentication, email filtering with SPF/DKIM/DMARC, staff awareness training, verification through a second channel, and never sharing an OTP.
+
+   Denial of Service (DoS) attack
+   - An attack that makes a service unavailable to legitimate users by exhausting its bandwidth, CPU, memory or connection table.
+   - Methods: SYN flood (half-open connections fill the table), UDP flood, ICMP flood, Ping of Death, and application-layer HTTP floods.
+   - DDoS is the distributed form, launched from thousands of compromised machines forming a botnet, which makes it far harder to block.
+   - Prevention: rate limiting, firewall and IPS filtering, DDoS scrubbing services, CDN, SYN cookies, and over-provisioned bandwidth.
+
+   Key difference between them
+   - Phishing targets the PERSON to steal information; DoS targets the SYSTEM to deny availability. Phishing breaches confidentiality, DoS breaches availability — two different corners of the CIA triad.
+
+3. **(b) Distinguish between phishing and pharming. Give examples to explain.** *[BPSC Sub-Assistant Engineer (Ministry of Agriculture) 2021 compact it 801 (ET: N/A)]*
+
+Answer: Both send the victim to a fake website to steal credentials, but they differ in HOW the victim gets there.
+
+    | Point | Phishing | Pharming |
+    |---|---|---|
+    | Method | Tricks the user into clicking a malicious link | Redirects the user even when they type the correct address |
+    | User action required | Yes — the victim must click something | No — the victim does nothing wrong |
+    | Attack vector | Email, SMS, phone call, social media | DNS cache poisoning, compromised DNS server, altered hosts file |
+    | Scale | One message reaches one inbox at a time | One poisoned DNS server redirects thousands of users at once |
+    | URL in the address bar | Usually a slightly wrong domain, which a careful user may spot | The CORRECT domain, so nothing looks suspicious |
+    | Detection by the user | Possible, by checking the link and sender | Almost impossible without checking the certificate |
+    | Primary defence | Awareness, email filtering, MFA | DNSSEC, secure DNS, HTTPS certificate validation |
+    | Danger level | Lower — depends on the user falling for it | Higher — the user cannot detect it by care alone |
+
+    Examples
+
+    Phishing
+    - An email arrives appearing to come from a bank: "Your account will be suspended within 24 hours. Click here to verify." The link points to `www.dutch-bang1a.com` (with a digit "1" replacing the "l"). A careful user would notice the wrong domain.
+
+    Pharming
+    - The DNS resolver used by an office is poisoned. An employee correctly types `www.dutchbanglabank.com` in the browser, and the address bar shows exactly that — but the DNS answer points to the attacker's server, so a perfect replica of the login page appears. Nothing in the URL looks wrong.
+
+    - Common defence for both: always check for HTTPS and a valid certificate. A pharming site cannot produce a certificate that a browser will accept for the real domain, so a certificate warning is the last line of defence.
+
+4. **Phishing attack এর মাধ্যমে কীভাবে attack করা হয়। উহার কারণে কি ক্ষতি হতে পারে?** *[NESCO Junior Assistant Manager (ICT) 2021 compact it 913 (ET: BUET)]*
+
+Answer:
+
+    (a) How a phishing attack is carried out
+    - Step 1 — Preparation. The attacker registers a look-alike domain and builds a pixel-perfect copy of a real login page.
+    - Step 2 — Bait. A message is sent by email, SMS or social media, impersonating a bank, employer or service provider, and creating urgency: "Your account will be blocked", "You have won a prize", "Verify immediately".
+    - Step 3 — Hook. The victim clicks the link and reaches the fake page, or opens an attachment carrying malware.
+    - Step 4 — Harvest. The victim enters username, password, card number or OTP, which goes straight to the attacker.
+    - Step 5 — Exploit. The attacker logs into the real account, transfers money, or uses the credentials elsewhere because people reuse passwords.
+    - Often the fake page then redirects to the genuine site, so the victim suspects nothing.
+
+    (b) Damage it can cause
+
+    To an individual
+    - Direct financial loss from unauthorised transfers and card use.
+    - Identity theft — loans and accounts opened in the victim's name.
+    - Loss of personal data, photographs and private messages, sometimes leading to blackmail.
+    - Account takeover of email, which then unlocks every other account through password reset.
+
+    To an organisation
+    - Large financial fraud, especially through Business Email Compromise where a finance officer is tricked into paying a fake invoice.
+    - Data breach of customer records, with regulatory penalties.
+    - Ransomware entry — most ransomware infections begin with a phishing email.
+    - Reputational damage and loss of customer trust.
+    - Operational disruption and incident response cost.
+    - Legal liability under data protection rules.
+
+    Prevention
+    - Multi-factor authentication, staff awareness training with simulated phishing, email filtering with SPF/DKIM/DMARC, verifying any payment request through a second channel, and never sharing an OTP or PIN with anyone.
 
 ## Cryptography (31)
 
@@ -4179,6 +4179,50 @@ Answer: The method used to protect passwords is hashing with a salt — commonly
 
 ## Cryptography & Network Security (14)
 
+### GK / English Essay Questions (Off-topic) (6)
+
+1. **Focus Witting: Banking Security (English) [Discuss the key security measures used in modern banking applications to protect customer data and prevent fraud.]** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 229]]*
+
+Answer: Modern banking applications operate under continuous cybersecurity threats, requiring robust defense mechanisms across data transmission, storage, and transaction processing. Core security measures include:
+
+    - End-to-End Encryption: Sensitive financial records and PINs are secured using AES-256 at rest and TLS 1.3 in transit to prevent sniffing and man-in-the-middle attacks.
+    - Multi-Factor Authentication (MFA): Financial portals mandate time-based OTPs, biometrics, or hardware tokens alongside passwords.
+    - Real-Time AI Fraud Detection: Machine learning algorithms analyze transaction anomalies, geolocation shifts, and velocity patterns to block fraudulent attempts immediately.
+    - Role-Based Access Control (RBAC): Strict least-privilege policies enforce separation of duties for bank employees and database administrators.
+    - Secure APIs and WAFs: Web Application Firewalls and signed API gateways protect core banking software from SQL injection, Cross-Site Scripting, and credential stuffing.
+    - Regular VAPT and Red Teaming: Routine vulnerability assessments and compliance audits ensure compliance with central bank cybersecurity mandates.
+
+2. **Write a paragraph on "Tourism Development in Bangladesh". (07)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 316]]*
+
+Answer: Bangladesh holds immense potential for tourism with its rich cultural heritage, historical landmarks, and diverse natural landscapes. The country is home to Cox's Bazar, the world's longest unbroken sea beach, the Sundarbans, the largest mangrove forest and royal Bengal tiger habitat, the scenic hill tracts of Bandarban and Sajek Valley, and archaeological treasures like Paharpur Buddhist Vihara. Strategic tourism development requires upgrading road, rail, and air connectivity, establishing modern eco-friendly resorts, and expanding online booking and digital payment facilities. Ensuring tourist safety, simplifying visa processes, and actively promoting community-based eco-tourism through international digital campaigns can significantly accelerate foreign exchange earnings and employment generation in Bangladesh.
+
+3. **Role of computer on education system in Bangladesh.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 357]]*
+
+Answer: Computers and information technology have transformed the education ecosystem in Bangladesh, democratizing learning and modernizing administrative workflows:
+
+    - Multimedia Classrooms: Digital content and smart boards simplify abstract concepts in science, technology, and mathematics for primary and secondary students.
+    - Distance Learning and MOOC Platforms: Platforms like Muktopaath, Shikkhok Batayon, and online university portals deliver courses to remote rural areas.
+    - Digital Examination and Administration: Automated student registration, result processing, e-admit cards, and digital transcripts streamline institutional management.
+    - Interactive E-Books: The National Curriculum and Textbook Board (NCTB) provides digital access to all school textbooks, ensuring uninterrupted availability.
+    - Research and Skill Development: Computer labs foster coding, software development, and freelance technical skills among tertiary students.
+
+4. **English: “50 years of bangladesh achievement and progress”** *[National Skills Development Authority – NSDA Post: Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:90 GK:60, T:30 [bitbox it book 376]]*
+
+Answer: Since gaining independence in 1971, Bangladesh has achieved remarkable socio-economic transformations across five decades. Emerging from war devastation and poverty, the nation has evolved into a rapidly growing developing economy. Key milestones include achieving food self-sufficiency, reducing maternal and infant mortality rates, and attaining near-universal primary school enrollment with gender parity. The ready-made garments (RMG) sector and remittance inflows from migrant workers serve as economic pillars. In infrastructure, mega-projects such as the Padma Multipurpose Bridge, Dhaka Metro Rail, Bangabandhu Tunnel, and Rooppur Nuclear Power Plant demonstrate growing self-reliance. In information technology, widespread mobile financial services (bKash, Nagad), submarine cable expansions, and nationwide digitisation have laid the foundation for an inclusive digital economy.
+
+5. **“Smart Bangladesh” সংক্ষেপে আলোচনা করুন।** *[National Skills Development Authority – NSDA Post: Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:90 GK:60, T:30 [bitbox it book 377]]*
+
+Answer: "স্মার্ট বাংলাদেশ" হলো ২০৪১ সালের মধ্যে বাংলাদেশকে একটি সাশ্রয়ী, টেকসই, জ্ঞানভিত্তিক ও উদ্ভাবনী উন্নত রাষ্ট্রে রূপান্তরের জাতীয় ভিশন। এটি মূলত চারটি মূল স্তম্ভের ওপর প্রতিষ্ঠিত:
+
+    - ১. স্মার্ট সিটিজেন (Smart Citizen): প্রতিটি নাগরিক প্রযুক্তি ব্যবহারে দক্ষ হবেন, ডিজিটাল সাক্ষরতা অর্জন করবেন এবং উদ্ভাবনী মানসিকতা ধারণ করবেন।
+    - ২. স্মার্ট গভর্নমেন্ট (Smart Government): সরকারি সব সেবা শতভাগ পেপারলেস, স্বয়ংক্রিয়, স্বচ্ছ ও ইন্টারঅপারেবল প্ল্যাটফর্মে রূপান্তর করা।
+    - ৩. স্মার্ট ইকোনমি (Smart Economy): ক্যাশলেস লেনদেন, ব্লকচেইন, এআই ও আইওটিভিত্তিক আধুনিক শিল্পায়ন, ফ্রিল্যান্সিং এবং স্টার্টআপ ইকোসিস্টেম গড়ে তোলা।
+    - ৪. স্মার্ট সোসাইটি (Smart Society): অন্তর্ভুক্তিমূলক ও বৈষম্যহীন সমাজ যেখানে নাগরিক অধিকার, সাইবার নিরাপত্তা এবং ডিজিটাল স্বাস্থ্যসেবা নিশ্চিত থাকবে।
+
+6. **Focus Writing in English “Technology and Banking Sector of Bangladesh”** *[compact it 523]*
+
+Answer: Technology has revolutionized the banking sector of Bangladesh, transitioning conventional branch-based banking into an agile, digital financial ecosystem. The widespread adoption of core banking solutions (CBS), automated teller machines (ATMs), and national payment switches (NPSB, BEFTN, RTGS) allows instant interbank clearing and electronic funds settlement. Moreover, Mobile Financial Services (MFS) platforms like bKash and Nagad, along with Agent Banking, have driven financial inclusion by connecting millions of unbanked rural citizens to formal financial systems. Bangladeshi commercial banks are actively deploying artificial intelligence for automated fraud detection, biometric e-KYC for instant paperless account opening, and mobile banking apps for 24/7 utility and retail payments. As digital transaction volume surges, strict adherence to cybersecurity guidelines, data privacy frameworks, and cloud infrastructure adoption remain imperative for maintaining long-term systemic stability.
+
 ### Cryptography & Network Security Core (5)
 
 1. **(a) What is 2-factor authentication? Describe it with an example.** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 65]]*
@@ -4287,50 +4331,6 @@ Answer: Before deploying software to production, a programmer must execute the f
     - Dependency and Vulnerability Scanning: Run Software Composition Analysis (SCA) to identify known CVEs in third-party libraries and execute Static/Dynamic Application Security Testing (SAST/DAST).
     - Cryptographic Implementation: Confirm that sensitive data at rest is encrypted with standard algorithms (AES-256) and passwords are hashed using salted functions like bcrypt or Argon2.
     - Error Handling and Logging: Ensure detailed system error traces and stack traces are suppressed in user responses while audit logs are securely recorded.
-
-### GK / English Essay Questions (Off-topic) (6)
-
-1. **Focus Witting: Banking Security (English) [Discuss the key security measures used in modern banking applications to protect customer data and prevent fraud.]** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 229]]*
-
-Answer: Modern banking applications operate under continuous cybersecurity threats, requiring robust defense mechanisms across data transmission, storage, and transaction processing. Core security measures include:
-
-    - End-to-End Encryption: Sensitive financial records and PINs are secured using AES-256 at rest and TLS 1.3 in transit to prevent sniffing and man-in-the-middle attacks.
-    - Multi-Factor Authentication (MFA): Financial portals mandate time-based OTPs, biometrics, or hardware tokens alongside passwords.
-    - Real-Time AI Fraud Detection: Machine learning algorithms analyze transaction anomalies, geolocation shifts, and velocity patterns to block fraudulent attempts immediately.
-    - Role-Based Access Control (RBAC): Strict least-privilege policies enforce separation of duties for bank employees and database administrators.
-    - Secure APIs and WAFs: Web Application Firewalls and signed API gateways protect core banking software from SQL injection, Cross-Site Scripting, and credential stuffing.
-    - Regular VAPT and Red Teaming: Routine vulnerability assessments and compliance audits ensure compliance with central bank cybersecurity mandates.
-
-2. **Write a paragraph on "Tourism Development in Bangladesh". (07)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 316]]*
-
-Answer: Bangladesh holds immense potential for tourism with its rich cultural heritage, historical landmarks, and diverse natural landscapes. The country is home to Cox's Bazar, the world's longest unbroken sea beach, the Sundarbans, the largest mangrove forest and royal Bengal tiger habitat, the scenic hill tracts of Bandarban and Sajek Valley, and archaeological treasures like Paharpur Buddhist Vihara. Strategic tourism development requires upgrading road, rail, and air connectivity, establishing modern eco-friendly resorts, and expanding online booking and digital payment facilities. Ensuring tourist safety, simplifying visa processes, and actively promoting community-based eco-tourism through international digital campaigns can significantly accelerate foreign exchange earnings and employment generation in Bangladesh.
-
-3. **Role of computer on education system in Bangladesh.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 357]]*
-
-Answer: Computers and information technology have transformed the education ecosystem in Bangladesh, democratizing learning and modernizing administrative workflows:
-
-    - Multimedia Classrooms: Digital content and smart boards simplify abstract concepts in science, technology, and mathematics for primary and secondary students.
-    - Distance Learning and MOOC Platforms: Platforms like Muktopaath, Shikkhok Batayon, and online university portals deliver courses to remote rural areas.
-    - Digital Examination and Administration: Automated student registration, result processing, e-admit cards, and digital transcripts streamline institutional management.
-    - Interactive E-Books: The National Curriculum and Textbook Board (NCTB) provides digital access to all school textbooks, ensuring uninterrupted availability.
-    - Research and Skill Development: Computer labs foster coding, software development, and freelance technical skills among tertiary students.
-
-4. **English: “50 years of bangladesh achievement and progress”** *[National Skills Development Authority – NSDA Post: Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:90 GK:60, T:30 [bitbox it book 376]]*
-
-Answer: Since gaining independence in 1971, Bangladesh has achieved remarkable socio-economic transformations across five decades. Emerging from war devastation and poverty, the nation has evolved into a rapidly growing developing economy. Key milestones include achieving food self-sufficiency, reducing maternal and infant mortality rates, and attaining near-universal primary school enrollment with gender parity. The ready-made garments (RMG) sector and remittance inflows from migrant workers serve as economic pillars. In infrastructure, mega-projects such as the Padma Multipurpose Bridge, Dhaka Metro Rail, Bangabandhu Tunnel, and Rooppur Nuclear Power Plant demonstrate growing self-reliance. In information technology, widespread mobile financial services (bKash, Nagad), submarine cable expansions, and nationwide digitisation have laid the foundation for an inclusive digital economy.
-
-5. **“Smart Bangladesh” সংক্ষেপে আলোচনা করুন।** *[National Skills Development Authority – NSDA Post: Programmer; Date: 10 March, 2024 Exam Taker: NSDA; Total:90 GK:60, T:30 [bitbox it book 377]]*
-
-Answer: "স্মার্ট বাংলাদেশ" হলো ২০৪১ সালের মধ্যে বাংলাদেশকে একটি সাশ্রয়ী, টেকসই, জ্ঞানভিত্তিক ও উদ্ভাবনী উন্নত রাষ্ট্রে রূপান্তরের জাতীয় ভিশন। এটি মূলত চারটি মূল স্তম্ভের ওপর প্রতিষ্ঠিত:
-
-    - ১. স্মার্ট সিটিজেন (Smart Citizen): প্রতিটি নাগরিক প্রযুক্তি ব্যবহারে দক্ষ হবেন, ডিজিটাল সাক্ষরতা অর্জন করবেন এবং উদ্ভাবনী মানসিকতা ধারণ করবেন।
-    - ২. স্মার্ট গভর্নমেন্ট (Smart Government): সরকারি সব সেবা শতভাগ পেপারলেস, স্বয়ংক্রিয়, স্বচ্ছ ও ইন্টারঅপারেবল প্ল্যাটফর্মে রূপান্তর করা।
-    - ৩. স্মার্ট ইকোনমি (Smart Economy): ক্যাশলেস লেনদেন, ব্লকচেইন, এআই ও আইওটিভিত্তিক আধুনিক শিল্পায়ন, ফ্রিল্যান্সিং এবং স্টার্টআপ ইকোসিস্টেম গড়ে তোলা।
-    - ৪. স্মার্ট সোসাইটি (Smart Society): অন্তর্ভুক্তিমূলক ও বৈষম্যহীন সমাজ যেখানে নাগরিক অধিকার, সাইবার নিরাপত্তা এবং ডিজিটাল স্বাস্থ্যসেবা নিশ্চিত থাকবে।
-
-6. **Focus Writing in English “Technology and Banking Sector of Bangladesh”** *[compact it 523]*
-
-Answer: Technology has revolutionized the banking sector of Bangladesh, transitioning conventional branch-based banking into an agile, digital financial ecosystem. The widespread adoption of core banking solutions (CBS), automated teller machines (ATMs), and national payment switches (NPSB, BEFTN, RTGS) allows instant interbank clearing and electronic funds settlement. Moreover, Mobile Financial Services (MFS) platforms like bKash and Nagad, along with Agent Banking, have driven financial inclusion by connecting millions of unbanked rural citizens to formal financial systems. Bangladeshi commercial banks are actively deploying artificial intelligence for automated fraud detection, biometric e-KYC for instant paperless account opening, and mobile banking apps for 24/7 utility and retail payments. As digital transaction volume surges, strict adherence to cybersecurity guidelines, data privacy frameworks, and cloud infrastructure adoption remain imperative for maintaining long-term systemic stability.
 
 ## Security Protocols (SSL/TLS, HTTPS) (12)
 
@@ -4986,7 +4986,7 @@ Answer: Broadly yes — but with a qualification: employees are the largest risk
 
     - Conclusion: agree the employee is the single greatest risk vector, but the fix is better control design and training, not distrust of staff.
 
-## Security Principles (CIA Triad) (8)
+## Security Principles (CIA Triad) (9)
 
 1. **What does CIA stand for in information security? Explain each component briefly.** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
 
@@ -5229,6 +5229,28 @@ Answer: Non-repudiation is the assurance that someone cannot later DENY having s
 
    Where non-repudiation sits
    - It is not part of the original CIA triad; it is added in the extended model alongside authenticity. It is the property that makes electronic contracts, e-tendering and digital banking legally workable, and it is why the ICT Act 2006 gives digital signatures legal recognition in Bangladesh.
+
+9. **Person A gives Person B access to an account. Person B discovers a weakness and subsequently sends an unauthorized or malicious request that appears to originate from Person A. Answer the following:** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+(i) Which property of the CIA triad is violated when an unauthorized person modifies data? (ii) What is the attack called when someone pretends to be another user? (iii) What security mechanism should be used to verify the identity of the person making a request? (iv) What security problem arises when multiple people share the same user account? (v) What measures should an organization implement to prevent this problem and maintain accountability?
+
+   Answer (i): Integrity. Integrity means data may be changed only by an authorized person in an authorized way, so an unauthorized modification breaks it. (Confidentiality = no unauthorized reading, Availability = the service stays usable.)
+
+   Answer (ii): Impersonation, also called a spoofing or masquerade attack. Here the request only looks as if it came from Person A, so it is identity spoofing; when a victim session is abused to send such a request it is called request forgery (CSRF).
+
+   Answer (iii): Authentication - proving that the requester really is who they claim to be.
+   - Multi-factor authentication: password (something you know) + OTP or hardware token (something you have) + biometric (something you are).
+   - Digital signature or certificate on the request, which also gives non-repudiation.
+   - After authentication, authorization (access control) decides what that identity is allowed to do.
+
+   Answer (iv): A shared account destroys accountability. Every action appears under one user ID, so the audit log cannot say who actually did it, non-repudiation is lost, forensic investigation after an incident fails, and access cannot be revoked for one person without disturbing all the others.
+
+   Answer (v): Measures that restore accountability
+   - Give every person a unique user ID and forbid credential sharing in the security policy.
+   - Enforce multi-factor authentication and a strong password policy with periodic change.
+   - Apply role-based access control with least privilege, so an ID holds only the rights its job needs.
+   - Keep tamper-proof audit logs (who, what, when, from where) and review them regularly.
+   - Use privileged access management for admin accounts: check-out, time limit and session recording.
+   - Revoke access on transfer or exit, and run periodic access reviews.
 
 ## VPN & Tunneling Protocols (IPsec, SSL VPN) (6)
 

@@ -1,14 +1,14 @@
 <!-- TOC START -->
-**Table of Contents** — 9 subtopics · 39 questions
+**Table of Contents** — 9 subtopics · 41 questions
 
-- [Electrical Circuits & Protection Devices (13)](#electrical-circuits--protection-devices-13)
-  - [Circuit Analysis & Theorems (R, I, Norton calculations) (4)](#circuit-analysis--theorems-r-i-norton-calculations-4)
-  - [Protection Devices (Fuse, MCB, Relay, Breaker) (2)](#protection-devices-fuse-mcb-relay-breaker-2)
+- [Electrical Circuits & Protection Devices (14)](#electrical-circuits--protection-devices-14)
+  - [Circuit Analysis & Theorems (R, I, Norton calculations) (5)](#circuit-analysis--theorems-r-i-norton-calculations-5)
   - [AC-DC Conversion & Transformers (3)](#ac-dc-conversion--transformers-3)
   - [Power Systems & Frequency (3)](#power-systems--frequency-3)
+  - [Protection Devices (Fuse, MCB, Relay, Breaker) (2)](#protection-devices-fuse-mcb-relay-breaker-2)
   - [Component Comparison (Battery vs Capacitor) (1)](#component-comparison-battery-vs-capacitor-1)
 - [Transistors (BJT & FET) (9)](#transistors-bjt--fet-9)
-- [Semiconductor Devices & Diodes (4)](#semiconductor-devices--diodes-4)
+- [Semiconductor Devices & Diodes (5)](#semiconductor-devices--diodes-5)
 - [Digital-to-Analog & Analog-to-Digital Converters (DAC/ADC) (4)](#digital-to-analog--analog-to-digital-converters-dacadc-4)
 - [AC Circuits & Power Analysis (2)](#ac-circuits--power-analysis-2)
 - [Operational Amplifiers (Op-Amp) (2)](#operational-amplifiers-op-amp-2)
@@ -20,9 +20,9 @@
 
 ---
 
-## Electrical Circuits & Protection Devices (13)
+## Electrical Circuits & Protection Devices (14)
 
-### Circuit Analysis & Theorems (R, I, Norton calculations) (4)
+### Circuit Analysis & Theorems (R, I, Norton calculations) (5)
 
 1. **Find the Norton equivalent circuit for a DC power supply that has a 30 V terminal voltage when delivering 400mA and a 28V terminal voltage. When delivering 600mA.** *[Dhaka WASA Assistant Maintenance Engineer (Network) 04.07.2025 compact it 1436 (ET: BUET)]*
 
@@ -251,63 +251,48 @@ Answer: (Answered in English, as required for IT topics.) The question is `incom
 
     - General procedure for any such network: redraw and mark every node, reduce the innermost series and parallel groups first working outward to a single resistance, find the total current from Ohm's law, then expand back outward using the voltage divider for series sections and the current divider for parallel ones — and verify with KCL, KVL and the power balance.
 
-### Protection Devices (Fuse, MCB, Relay, Breaker) (2)
+5. **Consider the given multi-loop DC resistive circuit containing a 15 V source and six resistors.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+(i) Calculate the branch current I5. (ii) If the branch current I5 is measured to be 7 A, calculate the corresponding source current I0.
 
-1. **Differentiate between a Fuse and a Miniature Circuit Breaker (MCB). Which one is more suitable for modern office electrical installations and why?** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
-
-Answer: Both protect a circuit from `overcurrent`, but differ in how they act and whether they survive the event.
-
-   - `Fuse` — a thin wire/strip that `melts` on overcurrent, breaking the circuit. A `one-time` device that must be replaced after it blows. Very fast on a large short-circuit current, cheap, no moving parts, but gives no indication of which circuit failed.
-   - `MCB` — an electromechanical switch that `trips` and is `reset` by hand. Has two sensing elements: thermal (bimetallic strip — sustained overload, with a delay) and magnetic (solenoid — short circuit, almost instant). The tripped handle shows which circuit faulted and the breaker also serves as an isolating switch.
-
-   | Point | Fuse | MCB |
-   |---|---|---|
-   | Operation | Wire melts | Mechanical contacts trip open |
-   | Reusable | No — replace after every fault | Yes — reset the handle |
-   | Reset time | Minutes; a spare must be at hand | Seconds |
-   | Fault indication | Poor; must be inspected | Clear — the handle drops |
-   | Sensing | One characteristic only | Separate thermal and magnetic |
-   | Acts as a switch | No | Yes, doubles as an isolator |
-   | Cost | Low initial, recurring replacement | Higher initial, one-time |
-   | Life | Single use | Thousands of operations |
-
-   Which suits a modern office — the `MCB`
-   - Resets in seconds, so work is not held up waiting for a spare fuse, and its rating cannot be tampered with by fitting a thicker wire.
-   - The tripped handle gives instant fault diagnosis and also isolates the circuit safely for maintenance.
-   - A type-C MCB tolerates the `inrush current` of computers/UPS at switch-on without nuisance tripping, and pairs with an RCCB/RCD for earth-leakage protection — the standard modern arrangement.
-   - Fuses (especially HRC types) remain the better choice in main incomers and high-fault-level industrial supplies, where their faster short-circuit clearing outperforms an MCB.
-
-2. **Write down the function of Relay, Fuse and Circuit Breaker.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 874 (ET: N/A)]*
-
-Answer: All three are protection or control devices, but each does a different job.
-
-   `Relay` — an electrically operated switch: a small coil current creates a magnetic field that closes (or opens) a separate set of contacts, switching a much larger current elsewhere.
    ```
-           control side              switched side
-      +-------------------+      +------------------+
-      |   coil  (low      |      |   contacts       |
-      |   current, 5-12 V)|~~~~~>|  (high current,  |
-      |                   |mag   |   220 V, motor)  |
-      +-------------------+      +------------------+
+         6 Ohm         2 Ohm         2 Ohm
+   +----/\/\/\----+---/\/\/\----+---/\/\/\----+
+   |              |             |             |
+ (15 V) ^ I0   [3 Ohm]       [6 Ohm]       [4 Ohm]  v I5
+   |              |             |             |
+   +--------------+-------------+-------------+--- GND
    ```
-   - Functions: isolation (5 V logic safely switches a 220 V load), amplification, remote control, protection (senses a fault and commands a breaker to trip), and logic (one input switches several contacts). It does `not` break the fault current itself — it detects and signals.
 
-   `Fuse` — a thin wire/strip that `melts` on overcurrent, permanently breaking the circuit.
-   - Functions: overcurrent protection, saves the wiring/appliance from burning, and prevents fire from an overheated cable. A `one-time` device that must be replaced; cheapest, and in HRC form the fastest against a large short-circuit current.
+   Answer (i): This is a ladder network, so the quickest exam method is the assumed-current (ladder) method: assume I5 = 1 A, work backwards to the source, then scale the answer for the real 15 V source.
 
-   `Circuit breaker` — an automatic switch that `trips` on a fault and is `reset` by hand, combining thermal (bimetallic strip — delayed overload trip) and magnetic (solenoid — instant short-circuit trip) sensing.
-   - Functions: overcurrent/short-circuit protection like a fuse, but reusable (reset, not replaced), also serves as a manual isolator, and its tripped handle indicates the faulted circuit.
+   Step 1 - assume I5 = 1 A in the 4 Ohm branch
+   ```
+      V across 4 Ohm          = 1 A x 4 Ohm = 4 V
+      V across the last 2 Ohm = 1 A x 2 Ohm = 2 V
+      Node voltage at 6 Ohm   = 4 + 2 = 6 V
+      Current in 6 Ohm        = 6 V / 6 Ohm = 1 A
+      Current in middle 2 Ohm = 1 + 1 = 2 A
+      V across middle 2 Ohm   = 2 A x 2 Ohm = 4 V
+      Node voltage at 3 Ohm   = 6 + 4 = 10 V
+      Current in 3 Ohm        = 10 V / 3 Ohm = 3.33 A
+      Source current I0       = 2 + 3.33 = 5.33 A      (= 16/3 A)
+      V across the 6 Ohm      = 5.33 A x 6 Ohm = 32 V
+      Source needed           = 32 + 10 = 42 V
+   ```
 
-   | Point | Relay | Fuse | Circuit breaker |
-   |---|---|---|---|
-   | Main job | Switch/sense, then command | Break circuit on overcurrent | Break circuit on overcurrent |
-   | Operation | Electromagnetic coil | Melting element | Thermal + magnetic trip |
-   | Reusable | Yes | No | Yes, reset by hand |
-   | Breaks fault current | No (signals only) | Yes | Yes |
-   | Acts as a switch | Yes | No | Yes |
-   | Cost | Low-moderate | Very low | Higher |
+   Step 2 - scale down for the actual 15 V source
+   ```
+      Scaling factor k = 15 / 42 = 0.357
+      I5 = 1 A x 0.357    = 0.357 A   (about 357 mA)
+      I0 = 5.33 A x 0.357 = 1.90 A
+   ```
 
-   - In practice: a `protective relay` detects the fault, a `circuit breaker` interrupts it, and a `fuse` gives simple backup protection on smaller branches.
+   Answer (ii): The network is linear, so every branch current is proportional to the source current. From Step 1 the ratio is fixed:
+   ```
+      I0 / I5 = 5.33 / 1 = 16 / 3
+      I0 = (16 / 3) x I5 = (16 / 3) x 7 A = 37.33 A
+   ```
+   So a branch current of I5 = 7 A needs a source current of I0 = 37.33 A (which would require a source of about 294 V).
 
 ### AC-DC Conversion & Transformers (3)
 
@@ -548,6 +533,64 @@ Answer: The question is `incomplete` — only "EEE related 3 math question" was 
        Machines : f=PN/120 , Ns=120f/P , s=(Ns-N)/Ns , a=V1/V2=N1/N2=I2/I1
     ```
     - The habit that earns marks: write the formula, substitute with units, compute, then verify — KCL/power balance for DC, P=I^2R for AC, ratio check for machines.
+
+### Protection Devices (Fuse, MCB, Relay, Breaker) (2)
+
+1. **Differentiate between a Fuse and a Miniature Circuit Breaker (MCB). Which one is more suitable for modern office electrical installations and why?** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
+
+Answer: Both protect a circuit from `overcurrent`, but differ in how they act and whether they survive the event.
+
+   - `Fuse` — a thin wire/strip that `melts` on overcurrent, breaking the circuit. A `one-time` device that must be replaced after it blows. Very fast on a large short-circuit current, cheap, no moving parts, but gives no indication of which circuit failed.
+   - `MCB` — an electromechanical switch that `trips` and is `reset` by hand. Has two sensing elements: thermal (bimetallic strip — sustained overload, with a delay) and magnetic (solenoid — short circuit, almost instant). The tripped handle shows which circuit faulted and the breaker also serves as an isolating switch.
+
+   | Point | Fuse | MCB |
+   |---|---|---|
+   | Operation | Wire melts | Mechanical contacts trip open |
+   | Reusable | No — replace after every fault | Yes — reset the handle |
+   | Reset time | Minutes; a spare must be at hand | Seconds |
+   | Fault indication | Poor; must be inspected | Clear — the handle drops |
+   | Sensing | One characteristic only | Separate thermal and magnetic |
+   | Acts as a switch | No | Yes, doubles as an isolator |
+   | Cost | Low initial, recurring replacement | Higher initial, one-time |
+   | Life | Single use | Thousands of operations |
+
+   Which suits a modern office — the `MCB`
+   - Resets in seconds, so work is not held up waiting for a spare fuse, and its rating cannot be tampered with by fitting a thicker wire.
+   - The tripped handle gives instant fault diagnosis and also isolates the circuit safely for maintenance.
+   - A type-C MCB tolerates the `inrush current` of computers/UPS at switch-on without nuisance tripping, and pairs with an RCCB/RCD for earth-leakage protection — the standard modern arrangement.
+   - Fuses (especially HRC types) remain the better choice in main incomers and high-fault-level industrial supplies, where their faster short-circuit clearing outperforms an MCB.
+
+2. **Write down the function of Relay, Fuse and Circuit Breaker.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 874 (ET: N/A)]*
+
+Answer: All three are protection or control devices, but each does a different job.
+
+   `Relay` — an electrically operated switch: a small coil current creates a magnetic field that closes (or opens) a separate set of contacts, switching a much larger current elsewhere.
+   ```
+           control side              switched side
+      +-------------------+      +------------------+
+      |   coil  (low      |      |   contacts       |
+      |   current, 5-12 V)|~~~~~>|  (high current,  |
+      |                   |mag   |   220 V, motor)  |
+      +-------------------+      +------------------+
+   ```
+   - Functions: isolation (5 V logic safely switches a 220 V load), amplification, remote control, protection (senses a fault and commands a breaker to trip), and logic (one input switches several contacts). It does `not` break the fault current itself — it detects and signals.
+
+   `Fuse` — a thin wire/strip that `melts` on overcurrent, permanently breaking the circuit.
+   - Functions: overcurrent protection, saves the wiring/appliance from burning, and prevents fire from an overheated cable. A `one-time` device that must be replaced; cheapest, and in HRC form the fastest against a large short-circuit current.
+
+   `Circuit breaker` — an automatic switch that `trips` on a fault and is `reset` by hand, combining thermal (bimetallic strip — delayed overload trip) and magnetic (solenoid — instant short-circuit trip) sensing.
+   - Functions: overcurrent/short-circuit protection like a fuse, but reusable (reset, not replaced), also serves as a manual isolator, and its tripped handle indicates the faulted circuit.
+
+   | Point | Relay | Fuse | Circuit breaker |
+   |---|---|---|---|
+   | Main job | Switch/sense, then command | Break circuit on overcurrent | Break circuit on overcurrent |
+   | Operation | Electromagnetic coil | Melting element | Thermal + magnetic trip |
+   | Reusable | Yes | No | Yes, reset by hand |
+   | Breaks fault current | No (signals only) | Yes | Yes |
+   | Acts as a switch | Yes | No | Yes |
+   | Cost | Low-moderate | Very low | Higher |
+
+   - In practice: a `protective relay` detects the fault, a `circuit breaker` interrupts it, and a `fuse` gives simple backup protection on smaller branches.
 
 ### Component Comparison (Battery vs Capacitor) (1)
 
@@ -979,7 +1022,7 @@ Answer: (Answered in English, as required for IT topics.) For a transistor, Kirc
    - Points worth noting: the base current is always the `smallest` of the three, typically 1 to 5 per cent of the emitter current, because the base is very thin and lightly doped so most carriers pass straight through to the collector.
    - `alpha` is always just under 1 (0.95 to 0.995), while `beta` is large (here 19, and 50 to 300 in a modern transistor). A low beta of 19 means this device is a power transistor rather than a small-signal one.
 
-## Semiconductor Devices & Diodes (4)
+## Semiconductor Devices & Diodes (5)
 
 1. **Explain the working principle of a PN junction diode. Draw its symbol and describe the difference between forward bias and reverse bias.** *[Officer (IT) 31 Jul 2026 bscs 02 (ET: N/A)]*
 
@@ -1154,6 +1197,36 @@ Answer: Both an `LED` and a `laser diode` are forward-biased PN junctions that e
    | Uses | Indicators, displays, lighting, short-haul fibre | Long-haul fibre, CD/DVD, barcode readers, surgery |
 
    Functions of a diode: `rectification` (AC to DC — the main use), `voltage regulation` (Zener, held in reverse breakdown), `clipping`/`clamping` (shaping a waveform), `protection` (blocks a reversed supply; a free-wheeling diode absorbs an inductive spike), `switching` (fast on/off element), `light emission/detection` (LED, laser diode, photodiode, solar cell), `tuning` (varactor as a voltage-controlled capacitor), and `demodulation` (recovering audio from an AM carrier).
+
+5. **Consider a circuit consisting of a 12 V DC source, a 330 Ohm resistor, and two parallel-connected diodes, as shown in the circuit diagram.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+(i) If the current through the diode branch is I0 = 20 mA, calculate the output voltage V0. (ii) Explain why two diodes are connected in parallel in this circuit.
+
+   ```
+       R = 330 Ohm     I0 = 20 mA
+                         ----->
+   +----/\/\/\-------+---------+---------o
+   |                 |         |
+ (12 V)             D1        D2        V0
+   |                 |         |
+   +-----------------+---------+---------o
+   ```
+
+   Answer (i): The source, the resistor and the parallel diode branch form one series loop, so apply KVL around that loop.
+   ```
+      E  = I0 x R + V0
+      V0 = E - I0 x R
+         = 12 V - (20 x 10^-3 A x 330 Ohm)
+         = 12 V - 6.6 V
+      V0 = 5.4 V
+   ```
+   The drop across the resistor is 6.6 V, so 5.4 V appears across the parallel diode branch as the output voltage.  <!-- verify -->
+
+   Answer (ii): Why two diodes are put in parallel
+   - Current sharing: the branch current splits between the two paths, so each diode carries only about 10 mA and stays well inside its maximum forward current rating.
+   - Higher current capacity: two ordinary diodes can pass more current than one of them alone, which is cheaper than buying a single high-power diode.
+   - Less heating: the power loss (V x I) is shared, so each diode runs cooler and lasts longer.
+   - Redundancy: if one diode fails open, the other keeps conducting and the circuit still works.
+   - Practical point: the two diodes must be matched (same type, same batch), otherwise the one with the lower forward voltage takes most of the current, heats up, and the imbalance grows.
 
 ## Digital-to-Analog & Analog-to-Digital Converters (DAC/ADC) (4)
 

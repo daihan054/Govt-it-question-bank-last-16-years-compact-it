@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 20 subtopics · 309 questions
+**Table of Contents** — 20 subtopics · 310 questions
 
-- [SQL Queries (97)](#sql-queries-97)
-  - [SQL Query Writing Practice (83)](#sql-query-writing-practice-83)
+- [SQL Queries (98)](#sql-queries-98)
+  - [SQL Query Writing Practice (84)](#sql-query-writing-practice-84)
   - [SQL Output Analysis & Query Tracing (8)](#sql-output-analysis--query-tracing-8)
   - [Views, DDL & Relational Algebra Concepts (6)](#views-ddl--relational-algebra-concepts-6)
 - [Keys in DBMS (34)](#keys-in-dbms-34)
@@ -21,9 +21,9 @@
 - [Indexing & Query Optimization (B-Tree, B+ Tree) (10)](#indexing--query-optimization-b-tree-b-tree-10)
 - [Data Warehousing, Data Mining & Business Intelligence (9)](#data-warehousing-data-mining--business-intelligence-9)
 - [Database Backup & Disaster Recovery (8)](#database-backup--disaster-recovery-8)
-- [Distributed & Parallel Databases (5)](#distributed--parallel-databases-5)
-- [SQL Joins & Operations (7)](#sql-joins--operations-7)
 - [PL/SQL & Database Triggers (7)](#plsql--database-triggers-7)
+- [SQL Joins & Operations (7)](#sql-joins--operations-7)
+- [Distributed & Parallel Databases (5)](#distributed--parallel-databases-5)
 - [Database Design & Data Types (3)](#database-design--data-types-3)
 - [NoSQL, NewSQL & Modern Databases (2)](#nosql-newsql--modern-databases-2)
 - [Database Connectivity (JDBC) (2)](#database-connectivity-jdbc-2)
@@ -35,9 +35,9 @@
 
 ---
 
-## SQL Queries (97)
+## SQL Queries (98)
 
-### SQL Query Writing Practice (83)
+### SQL Query Writing Practice (84)
 
 1. **Consider the following relation: **Employee(EmpID, Name, Department, Salary)**. Write an SQL query to retrieve the **Department**, the **total number of employees**, and the **average salary** for each department. The output should display one record for each department.** [SO IT 25-07-2026]
 
@@ -5920,6 +5920,41 @@ a. Find student information. b. Find the courses and the number of students wher
     HAVING COUNT(s.student_id) <= 30;
     ```
 
+84. **Consider a database table named Student with the following attributes: student_name (name of the student), gender (gender, M or F), class_code (class identifier) and test_score (marks obtained in the test).** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+(i) Retrieve all details of male students who were absent from the test. (ii) Retrieve the names and marks of all students who passed the examination, considering that a student passes if test_score > 40. (iii) Display the minimum, average and maximum test scores for each class.
+
+    ```
+       Student (student_name, gender, class_code, test_score)
+    ```
+
+    Answer (i): A student who was absent has no mark recorded, so test_score is NULL. A NULL must be tested with IS NULL, never with = NULL.
+    ```sql
+    SELECT *
+    FROM   Student
+    WHERE  gender = 'M'
+      AND  test_score IS NULL;
+    ```
+
+    Answer (ii): Passed means test_score > 40. Rows holding NULL drop out automatically, because any comparison with NULL is unknown.
+    ```sql
+    SELECT student_name, test_score
+    FROM   Student
+    WHERE  test_score > 40;
+    ```
+
+    Answer (iii): For each class means GROUP BY class_code, with the aggregate functions applied inside every group.
+    ```sql
+    SELECT class_code,
+           MIN(test_score) AS Minimum_Score,
+           AVG(test_score) AS Average_Score,
+           MAX(test_score) AS Maximum_Score
+    FROM   Student
+    GROUP  BY class_code;
+    ```
+
+    - In query (iii) every column of the SELECT list is either in the GROUP BY clause or inside an aggregate function, which is the rule for a valid grouped query.
+    - MIN, AVG and MAX skip NULL values, so absent students do not pull the class average down.
+
 ### SQL Output Analysis & Query Tracing (8)
 
 1. **Given the following two tables (Students and Marks) in a database, write down the output of the given SQL queries and write down the SQL queries for the outputs:** *[BPSC (Ministry of Food) Network/Website Manager (ICT) 21.05.2025 compact it 1344 (ET: N/A)]*
@@ -11414,167 +11449,6 @@ Answer:
    - Uninterruptible Power Supply (UPS) and generator backup to survive power failures gracefully instead of crashing mid-write.
    - Regular testing of the backup and restore process itself — an untested backup is not a guarantee.
 
-## Distributed & Parallel Databases (5)
-
-1. **(খ) Speedup এবং Scaleup চিত্রসহ ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 613 (ET: N/A)]*
-
-   Answer: Speedup and scaleup are the two standard measures used to judge how well a parallel or distributed database performs as resources are added.
-
-   Speedup
-   - Fixed problem size, increasing the number of processors. Ideal (linear) speedup means doubling the processors halves the execution time.
-   - `Speedup = Time on 1 processor / Time on N processors`
-   ```
-   Time
-    |\
-    | \
-    |  \___
-    |      \______
-    +------------------ Number of processors
-   ```
-   - In practice speedup flattens out (sub-linear) because of coordination and communication overhead between nodes.
-
-   Scaleup
-   - The problem size grows in proportion to the number of processors added, and the goal is to keep the response time constant.
-   - `Scaleup = Time on 1 processor for size S / Time on N processors for size N*S`
-   ```
-   Time
-    |______________
-    |
-    +------------------ Number of processors (and proportional data size)
-   ```
-   - A flat line means perfect (linear) scaleup: the system handles N times the data in the same time using N times the processors.
-
-2. **(ক) Data Fragmentation কী? ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 613 (ET: N/A)]*
-
-   Answer: Data fragmentation is the process of splitting a relation into smaller pieces (fragments) and storing them at different sites of a distributed database, so each site keeps only the data it actually needs.
-
-   Types of fragmentation
-   - Horizontal fragmentation - splits a table by rows, using a condition (e.g., customers of the Dhaka branch go to the Dhaka server, Chittagong customers to the Chittagong server).
-   - Vertical fragmentation - splits a table by columns, grouping attributes that are used together (e.g., basic employee info at one site, salary details at another), keeping the primary key in every fragment so the rows can be rejoined.
-   - Mixed (hybrid) fragmentation - applies horizontal and vertical fragmentation together.
-   - Fragments may also be replicated at more than one site for availability.
-
-   - Goal: keep data close to where it is used most, which reduces network traffic and improves local query performance.
-
-3. **What is distributed database?** *[Sonali & Janata Bank Ltd. Assistant Database Administrator 2022 compact it 660 (ET: N/A)]*
-
-   Answer: A distributed database is a single logical database whose data is actually stored across multiple physical sites (computers), connected by a network, but which appears to the user as one unified database.
-
-   - Each site can process local queries independently, and the system coordinates queries that need data from more than one site.
-   - Key properties: data independence from location, no reliance on one central site, and continued operation even if one site fails.
-   - Example: a bank's core database with each branch holding its own local data while all branches can also query the whole bank's data through the network.
-
-4. **Which of the following distributed database system over centralized database system? (a) Software cost (b) Software complexity (c) Slow response (d) Modular growth** *[BCC Assistant Programmer 12.02.2021 compact it 812 (ET: BUET)]*
-
-   Answer: (d) Modular growth.
-
-   - A distributed database can grow modularly — a new site or server is simply added to the network without redesigning the whole system, which is a genuine advantage over a centralized system.
-   - The other three (higher software cost, higher software complexity, and potentially slower response over the network) are drawbacks of distributed databases compared to a centralized one, not advantages.
-
-5. **Explain the concept distributed DBMS. What are the features of DBMS?** *[Bangladesh Bank Assistant Maintenance Engineer 2019 compact it 1054 (ET: BUET)]*
-
-   Answer: A Distributed DBMS (DDBMS) manages a database that is spread across multiple sites while giving users a single, unified view of the data, handling the fragmentation, replication and network communication transparently.
-
-   Concept
-   - Data is fragmented and/or replicated across sites connected by a network.
-   - A global schema describes the whole database; each site also has its own local schema.
-   - The DDBMS translates a global query into sub-queries that run at the relevant local sites, then merges the results.
-
-   Features of a (D)DBMS
-   - Data independence — the physical location and storage details are hidden from the user.
-   - Concurrent access control and transaction management across sites.
-   - Query processing and optimisation that considers network cost, not just local cost.
-   - Fault tolerance — the system can keep working even if one site goes down, especially when data is replicated.
-   - Security and access control enforced consistently across all sites.
-
-## SQL Joins & Operations (7)
-
-1. **What are the different types of join in SQL?** *[DESCO Assistant Engineer 20.05.2023 compact it 580 (ET: DESCO)]*
-
-   Answer: A join combines rows from two or more tables based on a related column.
-
-   | Join type | What it returns |
-   |---|---|
-   | INNER JOIN | Only rows that match in both tables |
-   | LEFT (OUTER) JOIN | All rows from the left table, plus matching rows from the right (NULLs where there is no match) |
-   | RIGHT (OUTER) JOIN | All rows from the right table, plus matching rows from the left |
-   | FULL (OUTER) JOIN | All rows from both tables, matched where possible, NULLs elsewhere |
-   | CROSS JOIN | The Cartesian product — every row of one table paired with every row of the other |
-   | SELF JOIN | A table joined with itself, using aliases, to compare rows within the same table |
-
-2. **Left joning and inner joining of a table.** *[BTCL Assistant Manager (Technical) 2023 compact it 594 (ET: BUET)]*
-
-   Answer:
-
-   ```sql
-   -- INNER JOIN: only rows with a match in both tables
-   SELECT e.name, d.dept_name
-   FROM Employee e
-   INNER JOIN Department d ON e.dept_id = d.dept_id;
-
-   -- LEFT JOIN: every employee, department is NULL if not assigned
-   SELECT e.name, d.dept_name
-   FROM Employee e
-   LEFT JOIN Department d ON e.dept_id = d.dept_id;
-   ```
-   - INNER JOIN drops an employee row entirely if `dept_id` does not match any department.
-   - LEFT JOIN keeps every employee row regardless, filling `dept_name` with `NULL` when there is no matching department — useful for finding unassigned employees.
-
-3. **Which join is used for including not matching all records with output?** *[BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
-
-   Answer: A FULL OUTER JOIN, since it returns every row from both tables, matched where possible and padded with `NULL` where there is no match on either side.
-
-   - If only the unmatched rows from one specific side are needed, a LEFT JOIN or RIGHT JOIN is used instead.
-
-4. **What is inner join? Explain with syntax and example.** *[Bangladesh Television Assistant Programmer 2019 compact it 1065 (ET: N/A)]*
-
-   Answer: An inner join returns only the rows that have a matching value in both joined tables; non-matching rows from either table are dropped.
-
-   Syntax
-   ```sql
-   SELECT columns
-   FROM TableA
-   INNER JOIN TableB ON TableA.key = TableB.key;
-   ```
-
-   Example
-   ```sql
-   SELECT Employee.name, Department.dept_name
-   FROM Employee
-   INNER JOIN Department ON Employee.dept_id = Department.dept_id;
-   ```
-   - If an employee's `dept_id` does not exist in the `Department` table, that employee simply does not appear in the result.
-
-5. **(b) Explain JOIN and INNER-JOIN procedure.** *[BPSC Assistant Programmer (ICT) 2019 compact it 1143 (ET: N/A)]*
-
-   Answer: JOIN is the general SQL clause for combining rows from two or more tables using a related column; INNER JOIN is its most common form.
-
-   - Procedure: the database scans matching rows between the two tables (often via an index or a hash/merge join internally), and for every pair of rows where the join condition is true, it produces one combined output row.
-   - Only rows satisfying the condition appear in the output — a row from either table with no match is excluded entirely.
-   - Writing `JOIN` alone in most SQL dialects defaults to `INNER JOIN`.
-
-6. **Define: (i) Left outer join (ii) Right outer join (iii) Full outer join (iv) One to many and (v) Many to many** *[Dutch Bangla Bank Ltd. Probationary Officer (Software) 2018 compact it 1199 (ET: N/A)]*
-
-   Answer:
-
-   - (i) Left outer join — returns all rows of the left table plus matching rows of the right table; unmatched right-side columns are `NULL`.
-   - (ii) Right outer join — returns all rows of the right table plus matching rows of the left table; unmatched left-side columns are `NULL`.
-   - (iii) Full outer join — returns all rows from both tables, matched where possible and `NULL`-padded elsewhere.
-   - (iv) One-to-many — one row in table A can relate to many rows in table B, but each row in B relates to only one row in A (e.g., one Department has many Employees).
-   - (v) Many-to-many — a row in table A can relate to many rows in table B and vice versa (e.g., Students and Courses); implemented using a junction/bridge table holding the foreign keys of both sides.
-
-7. **What join should use when there is no match between two tables?** *[DESCO Assistant Engineer (CSE) 2016 compact it 1266 (ET: N/A)]*
-
-   Answer: To find rows that exist in one table but have no matching row in the other, use an OUTER JOIN (LEFT or RIGHT) and filter for `NULL` on the side that should have matched.
-
-   ```sql
-   SELECT e.*
-   FROM Employee e
-   LEFT JOIN Department d ON e.dept_id = d.dept_id
-   WHERE d.dept_id IS NULL;
-   ```
-   - This returns every employee who has no matching department — a classic "anti-join" pattern built on top of a LEFT JOIN.
-
 ## PL/SQL & Database Triggers (7)
 
 1. **Explain Database Trigger with example.** *[DPDC Assistant Engineer (CSE) 17.10.2025 compact it 1453 (ET: N/A)]*
@@ -11700,6 +11574,167 @@ Answer:
    END;
    ```
    - `MAX(salary)` first finds the top salary value, then the `INSERT ... SELECT` copies every employee who earns that amount (handles ties automatically) into `HighestPaidEmp`.
+
+## SQL Joins & Operations (7)
+
+1. **What are the different types of join in SQL?** *[DESCO Assistant Engineer 20.05.2023 compact it 580 (ET: DESCO)]*
+
+   Answer: A join combines rows from two or more tables based on a related column.
+
+   | Join type | What it returns |
+   |---|---|
+   | INNER JOIN | Only rows that match in both tables |
+   | LEFT (OUTER) JOIN | All rows from the left table, plus matching rows from the right (NULLs where there is no match) |
+   | RIGHT (OUTER) JOIN | All rows from the right table, plus matching rows from the left |
+   | FULL (OUTER) JOIN | All rows from both tables, matched where possible, NULLs elsewhere |
+   | CROSS JOIN | The Cartesian product — every row of one table paired with every row of the other |
+   | SELF JOIN | A table joined with itself, using aliases, to compare rows within the same table |
+
+2. **Left joning and inner joining of a table.** *[BTCL Assistant Manager (Technical) 2023 compact it 594 (ET: BUET)]*
+
+   Answer:
+
+   ```sql
+   -- INNER JOIN: only rows with a match in both tables
+   SELECT e.name, d.dept_name
+   FROM Employee e
+   INNER JOIN Department d ON e.dept_id = d.dept_id;
+
+   -- LEFT JOIN: every employee, department is NULL if not assigned
+   SELECT e.name, d.dept_name
+   FROM Employee e
+   LEFT JOIN Department d ON e.dept_id = d.dept_id;
+   ```
+   - INNER JOIN drops an employee row entirely if `dept_id` does not match any department.
+   - LEFT JOIN keeps every employee row regardless, filling `dept_name` with `NULL` when there is no matching department — useful for finding unassigned employees.
+
+3. **Which join is used for including not matching all records with output?** *[BCC Assistant Programmer 11.11.2023 compact it 548 (ET: N/A)]*
+
+   Answer: A FULL OUTER JOIN, since it returns every row from both tables, matched where possible and padded with `NULL` where there is no match on either side.
+
+   - If only the unmatched rows from one specific side are needed, a LEFT JOIN or RIGHT JOIN is used instead.
+
+4. **What is inner join? Explain with syntax and example.** *[Bangladesh Television Assistant Programmer 2019 compact it 1065 (ET: N/A)]*
+
+   Answer: An inner join returns only the rows that have a matching value in both joined tables; non-matching rows from either table are dropped.
+
+   Syntax
+   ```sql
+   SELECT columns
+   FROM TableA
+   INNER JOIN TableB ON TableA.key = TableB.key;
+   ```
+
+   Example
+   ```sql
+   SELECT Employee.name, Department.dept_name
+   FROM Employee
+   INNER JOIN Department ON Employee.dept_id = Department.dept_id;
+   ```
+   - If an employee's `dept_id` does not exist in the `Department` table, that employee simply does not appear in the result.
+
+5. **(b) Explain JOIN and INNER-JOIN procedure.** *[BPSC Assistant Programmer (ICT) 2019 compact it 1143 (ET: N/A)]*
+
+   Answer: JOIN is the general SQL clause for combining rows from two or more tables using a related column; INNER JOIN is its most common form.
+
+   - Procedure: the database scans matching rows between the two tables (often via an index or a hash/merge join internally), and for every pair of rows where the join condition is true, it produces one combined output row.
+   - Only rows satisfying the condition appear in the output — a row from either table with no match is excluded entirely.
+   - Writing `JOIN` alone in most SQL dialects defaults to `INNER JOIN`.
+
+6. **Define: (i) Left outer join (ii) Right outer join (iii) Full outer join (iv) One to many and (v) Many to many** *[Dutch Bangla Bank Ltd. Probationary Officer (Software) 2018 compact it 1199 (ET: N/A)]*
+
+   Answer:
+
+   - (i) Left outer join — returns all rows of the left table plus matching rows of the right table; unmatched right-side columns are `NULL`.
+   - (ii) Right outer join — returns all rows of the right table plus matching rows of the left table; unmatched left-side columns are `NULL`.
+   - (iii) Full outer join — returns all rows from both tables, matched where possible and `NULL`-padded elsewhere.
+   - (iv) One-to-many — one row in table A can relate to many rows in table B, but each row in B relates to only one row in A (e.g., one Department has many Employees).
+   - (v) Many-to-many — a row in table A can relate to many rows in table B and vice versa (e.g., Students and Courses); implemented using a junction/bridge table holding the foreign keys of both sides.
+
+7. **What join should use when there is no match between two tables?** *[DESCO Assistant Engineer (CSE) 2016 compact it 1266 (ET: N/A)]*
+
+   Answer: To find rows that exist in one table but have no matching row in the other, use an OUTER JOIN (LEFT or RIGHT) and filter for `NULL` on the side that should have matched.
+
+   ```sql
+   SELECT e.*
+   FROM Employee e
+   LEFT JOIN Department d ON e.dept_id = d.dept_id
+   WHERE d.dept_id IS NULL;
+   ```
+   - This returns every employee who has no matching department — a classic "anti-join" pattern built on top of a LEFT JOIN.
+
+## Distributed & Parallel Databases (5)
+
+1. **(খ) Speedup এবং Scaleup চিত্রসহ ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 613 (ET: N/A)]*
+
+   Answer: Speedup and scaleup are the two standard measures used to judge how well a parallel or distributed database performs as resources are added.
+
+   Speedup
+   - Fixed problem size, increasing the number of processors. Ideal (linear) speedup means doubling the processors halves the execution time.
+   - `Speedup = Time on 1 processor / Time on N processors`
+   ```
+   Time
+    |\
+    | \
+    |  \___
+    |      \______
+    +------------------ Number of processors
+   ```
+   - In practice speedup flattens out (sub-linear) because of coordination and communication overhead between nodes.
+
+   Scaleup
+   - The problem size grows in proportion to the number of processors added, and the goal is to keep the response time constant.
+   - `Scaleup = Time on 1 processor for size S / Time on N processors for size N*S`
+   ```
+   Time
+    |______________
+    |
+    +------------------ Number of processors (and proportional data size)
+   ```
+   - A flat line means perfect (linear) scaleup: the system handles N times the data in the same time using N times the processors.
+
+2. **(ক) Data Fragmentation কী? ব্যাখ্যা করুন।** *[17th NTRCA Lecturer (ICT) (CSE): 2023 compact it 613 (ET: N/A)]*
+
+   Answer: Data fragmentation is the process of splitting a relation into smaller pieces (fragments) and storing them at different sites of a distributed database, so each site keeps only the data it actually needs.
+
+   Types of fragmentation
+   - Horizontal fragmentation - splits a table by rows, using a condition (e.g., customers of the Dhaka branch go to the Dhaka server, Chittagong customers to the Chittagong server).
+   - Vertical fragmentation - splits a table by columns, grouping attributes that are used together (e.g., basic employee info at one site, salary details at another), keeping the primary key in every fragment so the rows can be rejoined.
+   - Mixed (hybrid) fragmentation - applies horizontal and vertical fragmentation together.
+   - Fragments may also be replicated at more than one site for availability.
+
+   - Goal: keep data close to where it is used most, which reduces network traffic and improves local query performance.
+
+3. **What is distributed database?** *[Sonali & Janata Bank Ltd. Assistant Database Administrator 2022 compact it 660 (ET: N/A)]*
+
+   Answer: A distributed database is a single logical database whose data is actually stored across multiple physical sites (computers), connected by a network, but which appears to the user as one unified database.
+
+   - Each site can process local queries independently, and the system coordinates queries that need data from more than one site.
+   - Key properties: data independence from location, no reliance on one central site, and continued operation even if one site fails.
+   - Example: a bank's core database with each branch holding its own local data while all branches can also query the whole bank's data through the network.
+
+4. **Which of the following distributed database system over centralized database system? (a) Software cost (b) Software complexity (c) Slow response (d) Modular growth** *[BCC Assistant Programmer 12.02.2021 compact it 812 (ET: BUET)]*
+
+   Answer: (d) Modular growth.
+
+   - A distributed database can grow modularly — a new site or server is simply added to the network without redesigning the whole system, which is a genuine advantage over a centralized system.
+   - The other three (higher software cost, higher software complexity, and potentially slower response over the network) are drawbacks of distributed databases compared to a centralized one, not advantages.
+
+5. **Explain the concept distributed DBMS. What are the features of DBMS?** *[Bangladesh Bank Assistant Maintenance Engineer 2019 compact it 1054 (ET: BUET)]*
+
+   Answer: A Distributed DBMS (DDBMS) manages a database that is spread across multiple sites while giving users a single, unified view of the data, handling the fragmentation, replication and network communication transparently.
+
+   Concept
+   - Data is fragmented and/or replicated across sites connected by a network.
+   - A global schema describes the whole database; each site also has its own local schema.
+   - The DDBMS translates a global query into sub-queries that run at the relevant local sites, then merges the results.
+
+   Features of a (D)DBMS
+   - Data independence — the physical location and storage details are hidden from the user.
+   - Concurrent access control and transaction management across sites.
+   - Query processing and optimisation that considers network cost, not just local cost.
+   - Fault tolerance — the system can keep working even if one site goes down, especially when data is replicated.
+   - Security and access control enforced consistently across all sites.
 
 ## Database Design & Data Types (3)
 

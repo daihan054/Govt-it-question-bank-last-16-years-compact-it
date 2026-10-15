@@ -1,7 +1,7 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 102 questions
+**Table of Contents** — 10 subtopics · 103 questions
 
-- [Tree (27)](#tree-27)
+- [Tree (28)](#tree-28)
 - [Stack (20)](#stack-20)
   - [Stack Operations & Expression Conversion (15)](#stack-operations--expression-conversion-15)
   - [Stack vs Queue / LIFO vs FIFO Comparison (5)](#stack-vs-queue--lifo-vs-fifo-comparison-5)
@@ -11,16 +11,16 @@
 - [Binary Search Tree (BST) (9)](#binary-search-tree-bst-9)
 - [Priority Queues & Heaps (Min/Max Heap) (8)](#priority-queues--heaps-minmax-heap-8)
 - [Hashing & Hash Tables (7)](#hashing--hash-tables-7)
-- [Tree Data Structures (BST, AVL, B-Tree, Heaps) (2)](#tree-data-structures-bst-avl-b-tree-heaps-2)
-- [Linear Data Structures (Arrays, Stacks, Queues, Linked Lists) (2)](#linear-data-structures-arrays-stacks-queues-linked-lists-2)
 - [Queue (6)](#queue-6)
 - [Data Structure Fundamentals (6)](#data-structure-fundamentals-6)
+- [Tree Data Structures (BST, AVL, B-Tree, Heaps) (2)](#tree-data-structures-bst-avl-b-tree-heaps-2)
+- [Linear Data Structures (Arrays, Stacks, Queues, Linked Lists) (2)](#linear-data-structures-arrays-stacks-queues-linked-lists-2)
 
 <!-- TOC END -->
 
 ---
 
-## Tree (27)
+## Tree (28)
 
 1. **Define the following terms used in tree data structures: (i) Tree, (ii) Leaf Node, (iii) Internal Node, and (iv) Height of a Tree. Provide a suitable example to illustrate each term.** [SO IT 25-07-2026]
 
@@ -1691,6 +1691,47 @@ Answer: An expression tree is evaluated by `postorder` recursion: compute both o
 
     Why prefix and postfix are used
     - Neither needs brackets or precedence rules — the notation itself fixes the order, which is why compilers convert infix to postfix. Postfix is the postorder traversal (evaluated left to right); prefix is the preorder traversal (evaluated right to left).
+
+28. **Given the following traversal sequences of a binary tree - Postorder: 4, 3, 5, 1, 7, 6, 2 and Reference (Inorder) Order: 4, 3, 1, 5, 2, 7, 6 - construct the binary tree using the given Postorder and Reference Order sequences.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+
+    Answer: Rule used: in postorder the LAST element is the root; in inorder everything to the left of the root belongs to the left subtree and everything to the right belongs to the right subtree. The same rule is then applied to each subtree.
+
+    Step 1 - find the root
+    ```
+       Postorder : 4 3 5 1 7 6 | 2      -> the last element 2 is the ROOT
+       Inorder   : 4 3 1 5 | 2 | 7 6
+                   left subtree  right subtree
+    ```
+
+    Step 2 - left subtree (inorder 4 3 1 5, postorder 4 3 5 1)
+    ```
+       Postorder 4 3 5 | 1    -> root of the left subtree is 1
+       Inorder   4 3 | 1 | 5  -> left of 1 = {4, 3}, right of 1 = {5}
+       {4, 3} : postorder 4 | 3 -> root 3 ; inorder 4 | 3 -> 4 is the left child of 3
+    ```
+
+    Step 3 - right subtree (inorder 7 6, postorder 7 6)
+    ```
+       Postorder 7 | 6 -> root is 6
+       Inorder   7 | 6 -> 7 is the left child of 6
+    ```
+
+    Final binary tree
+    ```
+                 2
+               /   \
+              1     6
+             / \    /
+            3   5  7
+           /
+          4
+    ```
+
+    Verification
+    ```
+       Inorder   : 4, 3, 1, 5, 2, 7, 6    (matches the given sequence)
+       Postorder : 4, 3, 5, 1, 7, 6, 2    (matches the given sequence)
+    ```
 
 ## Stack (20)
 
@@ -5624,86 +5665,6 @@ Answer:
     - Flexible Capacity: Can dynamically resize and rehash entries to maintain a low load factor ($lpha \le 0.75$) for optimal performance.
     - Effective Collision Resolution: Handles hash collisions systematically using Chaining (Linked Lists/Trees) or Open Addressing (Linear Probing, Quadratic Probing, Double Hashing).
 
-## Tree Data Structures (BST, AVL, B-Tree, Heaps) (2)
-
-1. **Explain Abstraction with a simple code example.** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 228-229]]*
-
-Answer:
-    Data Abstraction is a core Object-Oriented Programming concept where the internal implementation details and complex logic are hidden from the user, exposing only essential functionalities through clean interfaces.
-
-    Key Benefits:
-    - Reduces system complexity by isolating interface from implementation.
-    - Enhances security and maintainability since internal changes do not affect client code.
-
-    Code Example (Java):
-    ```java
-    // Abstract Class defining interface
-    abstract class Vehicle {
-        abstract void startEngine(); // Abstract method (no implementation)
-        
-        void fuelStatus() {        // Concrete method
-            System.out.println("Fuel level is normal.");
-        }
-    }
-
-    // Concrete Subclass providing implementation
-    class Car extends Vehicle {
-        @Override
-        void startEngine() {
-            System.out.println("Car engine started via push-button ignition.");
-        }
-    }
-
-    public class Main {
-        public static void main(String[] args) {
-            Vehicle myCar = new Car();
-            myCar.startEngine(); // User calls method without needing to know engine mechanics
-            myCar.fuelStatus();
-        }
-    }
-    ```
-
-2. **Compare an Interface and an Abstract Class in OOP. (05)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 314]]*
-
-Answer:
-
-    | Feature | Abstract Class | Interface |
-    |---|---|---|
-    | Definition | A class declared with the `abstract` keyword that cannot be instantiated directly | A complete abstraction contract defining a set of method prototypes |
-    | Multiple Inheritance | Does not support multiple inheritance; a class can extend only one abstract class | Fully supports multiple inheritance; a class can implement multiple interfaces |
-    | Method Implementation | Can contain both abstract methods (without body) and concrete methods (with body) | Primarily contains abstract methods (Java 8+ allows `default` and `static` methods) |
-    | Variables & Fields | Can have instance variables, constants, static, and non-static fields with any access modifier | Can only have `public static final` constants |
-    | Constructors | Can declare constructors invoked by subclasses via `super()` | Cannot declare constructors or maintain state |
-    | Speed & Performance | Slightly faster execution than interfaces | Slightly slower due to dynamic method lookup and indirection |
-
-## Linear Data Structures (Arrays, Stacks, Queues, Linked Lists) (2)
-
-1. **(a) Compare Stack and Queue in context with data structure. [5 marks]** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 333-334]]*
-
-Answer:
-
-    | Feature | Stack | Queue |
-    |---|---|---|
-    | Working Principle | LIFO (Last-In, First-Out) or FILO | FIFO (First-In, First-Out) or LILO |
-    | Insertion Operation | `Push` — Adds element at the TOP end | `Enqueue` — Adds element at the REAR end |
-    | Deletion Operation | `Pop` — Removes element from the TOP end | `Dequeue` — Removes element from the FRONT end |
-    | Pointer Pointers | Uses a single pointer: `Top` | Uses two separate pointers: `Front` and `Rear` |
-    | Inspection Operation | `Peek` / `Top` examines the most recent element | `Front` / `Peek` examines the oldest element |
-    | Key Applications | Function call stack, recursion, expression evaluation (Infix to Postfix), undo/redo | CPU scheduling (Round Robin), printer spooling, BFS graph traversal, IO buffering |
-
-2. **Different data structures are used based on how data needs to be accessed and processed. Compare Stack and Queue in terms of how they handle data. Then, provide two real-life scenarios — one where a Stack is the most appropriate solution, and one where a Queue would be more effective.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 355]]*
-
-Answer:
-    How They Handle Data:
-    - Stack handles data in a Last-In, First-Out (LIFO) order. Both insertion and removal occur at a single designated end called `Top`. The most recently added item is always processed first.
-    - Queue handles data in a First-In, First-Out (FIFO) order. Insertion occurs at the `Rear` while extraction occurs at the `Front`, preserving the exact arrival sequence.
-
-    Real-Life Scenarios:
-    - 1. Stack Scenario — Web Browser History & Text Editor Undo:
-      - When a user navigates from Page A $\to$ Page B $\to$ Page C, each URL is pushed onto a navigation stack. When the user clicks the "Back" button, the browser pops the most recently visited URL (Page C) to return to Page B. A stack is essential because the most recent operation must be reversed first.
-    - 2. Queue Scenario — Shared Printer Spooling & Customer Service Ticket System:
-      - In an office network where 20 employees submit print jobs to a shared printer simultaneously, the print requests are placed in a FIFO print queue. The document submitted first is printed first. A queue ensures fairness and prevents job starvation.
-
 ## Queue (6)
 
 1. **Why is a Circular Queue preferred over a Linear Queue in many operating systems? Explain with one example.** [SO IT 25-07-2026]
@@ -5983,3 +5944,83 @@ Answer:
    | Time efficiency | Less efficient for complex relationships | More efficient for hierarchical/networked data |
    | Examples | Array, Stack, Queue, Linked List | Tree, Graph, Heap |
    | Use cases | Sequential processing, undo-redo, print queue | File systems, social networks, routing algorithms |
+
+## Tree Data Structures (BST, AVL, B-Tree, Heaps) (2)
+
+1. **Explain Abstraction with a simple code example.** *[Senior Officer (IT) Date: 17 October 2015 Full Marks: 200 Time: 2 hours [bitbox it book 228-229]]*
+
+Answer:
+    Data Abstraction is a core Object-Oriented Programming concept where the internal implementation details and complex logic are hidden from the user, exposing only essential functionalities through clean interfaces.
+
+    Key Benefits:
+    - Reduces system complexity by isolating interface from implementation.
+    - Enhances security and maintainability since internal changes do not affect client code.
+
+    Code Example (Java):
+    ```java
+    // Abstract Class defining interface
+    abstract class Vehicle {
+        abstract void startEngine(); // Abstract method (no implementation)
+        
+        void fuelStatus() {        // Concrete method
+            System.out.println("Fuel level is normal.");
+        }
+    }
+
+    // Concrete Subclass providing implementation
+    class Car extends Vehicle {
+        @Override
+        void startEngine() {
+            System.out.println("Car engine started via push-button ignition.");
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Vehicle myCar = new Car();
+            myCar.startEngine(); // User calls method without needing to know engine mechanics
+            myCar.fuelStatus();
+        }
+    }
+    ```
+
+2. **Compare an Interface and an Abstract Class in OOP. (05)** *[বাংলাদেশ পল্লী বিদ্যুতায়ন বোর্ড (BREB) তারিখ: ২১/১২/২০২৫ পূর্ণমান: ১০০ সময়: ২.০০ ঘণ্টা পদের নাম: সহকারী প্রোগ্রামার [bitbox it book 314]]*
+
+Answer:
+
+    | Feature | Abstract Class | Interface |
+    |---|---|---|
+    | Definition | A class declared with the `abstract` keyword that cannot be instantiated directly | A complete abstraction contract defining a set of method prototypes |
+    | Multiple Inheritance | Does not support multiple inheritance; a class can extend only one abstract class | Fully supports multiple inheritance; a class can implement multiple interfaces |
+    | Method Implementation | Can contain both abstract methods (without body) and concrete methods (with body) | Primarily contains abstract methods (Java 8+ allows `default` and `static` methods) |
+    | Variables & Fields | Can have instance variables, constants, static, and non-static fields with any access modifier | Can only have `public static final` constants |
+    | Constructors | Can declare constructors invoked by subclasses via `super()` | Cannot declare constructors or maintain state |
+    | Speed & Performance | Slightly faster execution than interfaces | Slightly slower due to dynamic method lookup and indirection |
+
+## Linear Data Structures (Arrays, Stacks, Queues, Linked Lists) (2)
+
+1. **(a) Compare Stack and Queue in context with data structure. [5 marks]** *[Bangladesh Public Service Commission Assistant Maintenance Engineer; Date: 09 February, 2024 Exam Taker: BPSC; Written [bitbox it book 333-334]]*
+
+Answer:
+
+    | Feature | Stack | Queue |
+    |---|---|---|
+    | Working Principle | LIFO (Last-In, First-Out) or FILO | FIFO (First-In, First-Out) or LILO |
+    | Insertion Operation | `Push` — Adds element at the TOP end | `Enqueue` — Adds element at the REAR end |
+    | Deletion Operation | `Pop` — Removes element from the TOP end | `Dequeue` — Removes element from the FRONT end |
+    | Pointer Pointers | Uses a single pointer: `Top` | Uses two separate pointers: `Front` and `Rear` |
+    | Inspection Operation | `Peek` / `Top` examines the most recent element | `Front` / `Peek` examines the oldest element |
+    | Key Applications | Function call stack, recursion, expression evaluation (Infix to Postfix), undo/redo | CPU scheduling (Round Robin), printer spooling, BFS graph traversal, IO buffering |
+
+2. **Different data structures are used based on how data needs to be accessed and processed. Compare Stack and Queue in terms of how they handle data. Then, provide two real-life scenarios — one where a Stack is the most appropriate solution, and one where a Queue would be more effective.** *[Bankers' Selection Committee Secretariat Post: Assistant Programmer; Date: 15 Feb, 2024 Exam Taker: ANZA; Post: 35 [bitbox it book 355]]*
+
+Answer:
+    How They Handle Data:
+    - Stack handles data in a Last-In, First-Out (LIFO) order. Both insertion and removal occur at a single designated end called `Top`. The most recently added item is always processed first.
+    - Queue handles data in a First-In, First-Out (FIFO) order. Insertion occurs at the `Rear` while extraction occurs at the `Front`, preserving the exact arrival sequence.
+
+    Real-Life Scenarios:
+    - 1. Stack Scenario — Web Browser History & Text Editor Undo:
+      - When a user navigates from Page A $\to$ Page B $\to$ Page C, each URL is pushed onto a navigation stack. When the user clicks the "Back" button, the browser pops the most recently visited URL (Page C) to return to Page B. A stack is essential because the most recent operation must be reversed first.
+    - 2. Queue Scenario — Shared Printer Spooling & Customer Service Ticket System:
+      - In an office network where 20 employees submit print jobs to a shared printer simultaneously, the print requests are placed in a FIFO print queue. The document submitted first is printed first. A queue ensures fairness and prevents job starvation.

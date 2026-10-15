@@ -1,9 +1,9 @@
 <!-- TOC START -->
-**Table of Contents** — 10 subtopics · 129 questions
+**Table of Contents** — 10 subtopics · 130 questions
 
 - [OOP Concepts (Inheritance & Polymorphism) (55)](#oop-concepts-inheritance--polymorphism-55)
-- [Java Programming & Methods (18)](#java-programming--methods-18)
-  - [Java/C# Coding Exercises (11)](#javac-coding-exercises-11)
+- [Java Programming & Methods (19)](#java-programming--methods-19)
+  - [Java/C# Coding Exercises (12)](#javac-coding-exercises-12)
   - [Java Platform Concepts (JVM/JDK/JRE/GC) (7)](#java-platform-concepts-jvmjdkjregc-7)
 - [Class Design & Object-Oriented Modeling (11)](#class-design--object-oriented-modeling-11)
 - [OOP Concepts (Inheritance, Polymorphism, Encapsulation) (11)](#oop-concepts-inheritance-polymorphism-encapsulation-11)
@@ -4938,9 +4938,9 @@ Answer: What polymorphism is
     ```
     - The compiler picks the version from the argument list, so it is fast. Run-time polymorphism (method overriding) is decided at run time instead.
 
-## Java Programming & Methods (18)
+## Java Programming & Methods (19)
 
-### Java/C# Coding Exercises (11)
+### Java/C# Coding Exercises (12)
 
 1. **Write a Java Code which return a value.** *[Islami Bank PLC Quality Assurance (QA) Engineer 14.03.2025 compact it 1334 (ET: BUET)]*
 
@@ -6342,6 +6342,53 @@ Answer: `Camel case` writes the first word in lower case and capitalises the fir
             (ElectricityBill), which is why this conversion is a common
             interview question.
     ```
+
+12. **Write a program in C++ / Java using method overriding to calculate electricity bills for Residential and Commercial customers. Create a base class Customer with a method calculateBill(int units) and override it in the Residential class to charge 6 TK per unit and in the Commercial class to charge 10 TK per unit. In the main method, create objects of both classes, calculate the bills for given units, and display the results.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+
+    Answer: Method overriding means a child class redefines a method it inherited, keeping the same name and the same parameter list. The call is resolved at run time from the actual object, which is runtime polymorphism.
+
+    Java program
+    ```java
+    class Customer {
+        public int calculateBill(int units) {
+            return 0;                        // base version, overridden below
+        }
+    }
+
+    class Residential extends Customer {
+        @Override
+        public int calculateBill(int units) {
+            return units * 6;                // 6 TK per unit
+        }
+    }
+
+    class Commercial extends Customer {
+        @Override
+        public int calculateBill(int units) {
+            return units * 10;               // 10 TK per unit
+        }
+    }
+
+    public class ElectricityBill {
+        public static void main(String[] args) {
+            Customer r = new Residential();  // base reference, child object
+            Customer c = new Commercial();
+            int units = 100;
+
+            System.out.println("Residential bill : " + r.calculateBill(units) + " TK");
+            System.out.println("Commercial bill  : " + c.calculateBill(units) + " TK");
+        }
+    }
+    ```
+
+    Output
+    ```
+       Residential bill : 600 TK
+       Commercial bill  : 1000 TK
+    ```
+
+    - The reference type is Customer, but the object type decides which calculateBill() actually runs; this is dynamic (late) binding.
+    - The same design works in C++ if the base method is declared virtual: virtual int calculateBill(int units); without virtual, a base pointer always calls the base version.
 
 ### Java Platform Concepts (JVM/JDK/JRE/GC) (7)
 

@@ -1,21 +1,21 @@
 <!-- TOC START -->
-**Table of Contents** — 33 subtopics · 547 questions
+**Table of Contents** — 33 subtopics · 549 questions
 
-- [Subnetting & IP Addressing (120)](#subnetting--ip-addressing-120)
-  - [Subnetting & CIDR Calculations (81)](#subnetting--cidr-calculations-81)
+- [Subnetting & IP Addressing (122)](#subnetting--ip-addressing-122)
+  - [Subnetting & CIDR Calculations (82)](#subnetting--cidr-calculations-82)
   - [IP Address Classes & Public/Private Ranges (28)](#ip-address-classes--publicprivate-ranges-28)
-  - [IP Addressing Fundamentals & Special Addresses (11)](#ip-addressing-fundamentals--special-addresses-11)
+  - [IP Addressing Fundamentals & Special Addresses (12)](#ip-addressing-fundamentals--special-addresses-12)
 - [OSI & TCP/IP Reference Model (57)](#osi--tcpip-reference-model-57)
   - [OSI Model (29)](#osi-model-29)
   - [TCP/IP Model (12)](#tcpip-model-12)
   - [OSI vs TCP/IP Comparison (7)](#osi-vs-tcpip-comparison-7)
-  - [Networking Protocols & PDU Concepts (4)](#networking-protocols--pdu-concepts-4)
   - [Off-topic / Misplaced Content (5)](#off-topic--misplaced-content-5)
+  - [Networking Protocols & PDU Concepts (4)](#networking-protocols--pdu-concepts-4)
 - [Networking Fundamentals & Terminology (32)](#networking-fundamentals--terminology-32)
 - [Networking Devices (24)](#networking-devices-24)
   - [Networking Devices (Hub, Switch, Router, Bridge, Gateway) (19)](#networking-devices-hub-switch-router-bridge-gateway-19)
-  - [Network Topology (1)](#network-topology-1)
   - [Off-topic / Misplaced (4)](#off-topic--misplaced-4)
+  - [Network Topology (1)](#network-topology-1)
 - [Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (23)](#application-layer-protocols--troubleshooting-dns-dhcp-https-23)
 - [Transport Layer (TCP & UDP) (22)](#transport-layer-tcp--udp-22)
 - [Physical Layer & Transmission Media (Cables & Wiring) (21)](#physical-layer--transmission-media-cables--wiring-21)
@@ -58,9 +58,9 @@
 
 ---
 
-## Subnetting & IP Addressing (120)
+## Subnetting & IP Addressing (122)
 
-### Subnetting & CIDR Calculations (81)
+### Subnetting & CIDR Calculations (82)
 
 1. **An organization is granted the IPv4 network block 14.24.74.0/24 and needs to segment it into two subnets: Subnet A (requires 120 addresses) and Subnet B (requires 60 addresses). Allocating sequentially from the requirement first to maximize remaining address space, state only the Network Address (with its CIDR mask) and the Broadcast Address for both subnets.** [SO IT 25-07-2026]
 
@@ -1697,6 +1697,40 @@ Answer:
 
     - Addresses used = 256 + 256 + 128 + 128 + 64 = 832, leaving 192 addresses (192.168.3.64/26 and 192.168.3.128/25) spare for future growth.
 
+82. **Given the base network address 192.168.10.0/24, perform Variable Length Subnet Masking (VLSM) to accommodate the following host requirements. Determine the network address and subnet mask for each subnet.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+
+    | Subnet | Required Hosts |
+    |---|---|
+    | A | 25 |
+    | B | 22 |
+    | C | 8 |
+    | D | 2 |
+    | E | 2 |
+
+    Answer: In VLSM each subnet gets only the block size it needs, allocated from the largest requirement down to the smallest, so no address space is wasted.
+
+    Step 1 - block size for each requirement (usable hosts = 2^h - 2)
+    ```
+       A : 25 hosts -> needs 27 addresses -> 32 (2^5) -> /27 -> 255.255.255.224
+       B : 22 hosts -> needs 24 addresses -> 32 (2^5) -> /27 -> 255.255.255.224
+       C :  8 hosts -> needs 10 addresses -> 16 (2^4) -> /28 -> 255.255.255.240
+       D :  2 hosts -> needs  4 addresses ->  4 (2^2) -> /30 -> 255.255.255.252
+       E :  2 hosts -> needs  4 addresses ->  4 (2^2) -> /30 -> 255.255.255.252
+    ```
+
+    Step 2 - allocate the blocks in descending order, starting at 192.168.10.0
+
+    | Subnet | Hosts needed | Network address | Subnet mask | Usable host range | Broadcast |
+    |---|---|---|---|---|---|
+    | A | 25 | 192.168.10.0/27 | 255.255.255.224 | 192.168.10.1 - .30 | 192.168.10.31 |
+    | B | 22 | 192.168.10.32/27 | 255.255.255.224 | 192.168.10.33 - .62 | 192.168.10.63 |
+    | C | 8 | 192.168.10.64/28 | 255.255.255.240 | 192.168.10.65 - .78 | 192.168.10.79 |
+    | D | 2 | 192.168.10.80/30 | 255.255.255.252 | 192.168.10.81 - .82 | 192.168.10.83 |
+    | E | 2 | 192.168.10.84/30 | 255.255.255.252 | 192.168.10.85 - .86 | 192.168.10.87 |
+
+    - Addresses 192.168.10.88 to 192.168.10.255 stay free for future growth.
+    - The /30 blocks for D and E are the standard choice for point-to-point links, where exactly two usable addresses are needed.
+
 ### IP Address Classes & Public/Private Ranges (28)
 
 1. **(a) IP address এবং MAC/MU এর পার্থক্য লেখ।**
@@ -2205,7 +2239,7 @@ Answer:
 | Class B | 128.0.0.0 – 191.255.255.255 | 172.16.0.0 – 172.31.255.255 (172.16.0.0/12) | 128.0.0.0 – 172.15.255.255 and 172.32.0.0 – 191.255.255.255 |
 | Class C | 192.0.0.0 – 223.255.255.255 | 192.168.0.0 – 192.168.255.255 (192.168.0.0/16) | 192.0.0.0 – 192.167.255.255 and 192.169.0.0 – 223.255.255.255 |
 
-### IP Addressing Fundamentals & Special Addresses (11)
+### IP Addressing Fundamentals & Special Addresses (12)
 
 1. **Mapping between MAC to IP address?** *[BARI Assistant Maintenance Engineer 15.11.2025 compact it 1451 (ET: N/A)]*
 
@@ -2406,6 +2440,37 @@ Answer: The Domain Name System (DNS) is a hierarchical, decentralized naming sys
    - Step 4: The resolver queries the `.com` TLD server, which returns the Authoritative Name Server IP for `example.com`.
    - Step 5: The resolver queries the Authoritative Name Server, which returns the A-record (IP address).
    - Step 6: The recursive resolver caches the result and returns the IP address to the browser, enabling HTTP connection establishment.
+
+12. **Complete the following table by identifying the source IP address and destination IP address of each packet (P1-P5) based on the network diagram.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+
+    ```
+                                          [PC] 192.168.0.18
+                                                |
+                                           Process 4
+                                                v
+       [PC] 192.168.0.10 --- Process 1 --> [Switch] 192.168.0.15
+                         <-- Process 5 ---       |
+                                           Process 2
+                                                v
+                                        (Server) 192.168.0.17
+                                                |
+                                           Process 3
+                                                v
+                                          [PC] 192.168.0.19
+    ```
+
+    Answer: Each packet carries the IP of the device where the arrow starts as the source address, and the IP of the device the arrowhead points to as the destination address. Reading the five arrows of the diagram:  <!-- verify -->
+
+    | Packet | Source IP | Destination IP |
+    |---|---|---|
+    | P1 | 192.168.0.10 | 192.168.0.15 |
+    | P2 | 192.168.0.15 | 192.168.0.17 |
+    | P3 | 192.168.0.17 | 192.168.0.19 |
+    | P4 | 192.168.0.18 | 192.168.0.15 |
+    | P5 | 192.168.0.15 | 192.168.0.10 |
+
+    - All five devices are inside the same 192.168.0.0/24 private network, so the packets are delivered directly, without a router or NAT.
+    - The source and destination IP addresses sit in the IP (network layer) header and do not change while the packet stays in this LAN; only the MAC addresses change at each hop.
 
 ## OSI & TCP/IP Reference Model (57)
 
@@ -3588,94 +3653,6 @@ Mapping and comparison
 | Design order | Model first | Protocols first |
 | In use | Reference only | The whole internet |
 
-### Networking Protocols & PDU Concepts (4)
-
-1. **Fill up the following protocol table by work at which layer?** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 452 (ET: BUET)]*
-
-| Protocol Name | Layer |
-|---|---|
-| Carrier-Sense Multiple Access (CSMA) |  |
-| Open Shortest Path First (OSPF) |  |
-| Transmission Control Protocol (TCP) |  |
-| Routing Information Protocol (RIP) |  |
-| User datagram protocol (UDP) |  |
-
-   Answer: Completed protocol table.
-
-| Protocol Name | Layer |
-|---|---|
-| Carrier-Sense Multiple Access (CSMA) | Data Link layer (Layer 2), MAC sub-layer |
-| Open Shortest Path First (OSPF) | Network layer (Layer 3) |
-| Transmission Control Protocol (TCP) | Transport layer (Layer 4) |
-| Routing Information Protocol (RIP) | Network layer (Layer 3) |
-| User Datagram Protocol (UDP) | Transport layer (Layer 4) |
-
-   Reasons
-   - CSMA is a media-access method — it decides who may transmit on a shared medium — so it belongs to the MAC sub-layer of the Data Link layer. Variants: CSMA/CD on wired Ethernet, CSMA/CA on Wi-Fi.
-   - OSPF is a link-state routing protocol that builds the IP routing table, so it is a Network layer function. It runs directly over IP as protocol number 89.
-   - TCP provides end-to-end reliable delivery with ports, sequence numbers and acknowledgements — Transport layer.
-   - RIP is a distance-vector routing protocol, also a Network layer function. Note that RIP messages are carried inside UDP port 520, but the job it performs is routing.
-   - UDP provides connectionless transport with ports and a checksum — Transport layer.
-
-2. **What is PDU?** *[BARC Data Entry Officer 10.09.2022 compact it 702 (ET: N/A)]*
-
-Answer: PDU stands for `Protocol Data Unit` — the name given to a unit of data at a particular layer of the network model.
-
-   - At each layer the data carries a different header, so it is given a different name.
-
-| OSI layer | PDU name | What is added |
-|---|---|---|
-| 7, 6, 5 | Data (or Message) | Application information |
-| 4 Transport | Segment (TCP) / Datagram (UDP) | Ports, sequence and acknowledgement numbers |
-| 3 Network | Packet | Source and destination IP addresses |
-| 2 Data Link | Frame | Source and destination MAC addresses + FCS |
-| 1 Physical | Bit | Nothing — raw electrical, optical or radio signal |
-
-   Structure of a PDU
-   - A PDU generally has three parts: the header (control information written by that layer), the payload (the PDU handed down from the layer above, called the SDU or Service Data Unit), and sometimes a trailer, such as the Ethernet FCS.
-   - Memory aid: Data, Segment, Packet, Frame, Bits.
-
-3. **Which layer data packet receive port from sender to destination? (a) Data link layer (b) Network layer (c) Transport layer (d) None** *[BCC Assistant Programmer 12.02.2021 compact it 812 (ET: BUET)]*
-
-Answer: The correct option is `(c) Transport layer`.
-
-   - Port numbers live in the TCP and UDP headers, which are added at the Transport layer. A port identifies which application process on the destination host should receive the data — HTTP 80, HTTPS 443, SSH 22, DNS 53.
-   - Without a port, the receiving machine would know which host the data is for (from the IP address) but not which program.
-
-Why the others are wrong
-
-| Option | Uses which address |
-|---|---|
-| Data Link layer | MAC (physical) address — no ports |
-| Network layer | IP (logical) address — no ports |
-| Transport layer | `Port number` — correct |
-
-   - Complete addressing chain: MAC address finds the machine on the local link, IP address finds the host across networks, port number finds the process inside that host, and the combination of IP and port is called a socket.
-
-4. **Give answer of the following question:** *[Dutch Bangla Bank Assistant Network/Hardware Engineer 2019 compact it 1161 (ET: BUET)]*
-   a) IP address converted into physical address \_\_\_\_\_\_\_\_?
-   b) Name are converted into domain name \_\_\_\_\_\_\_\_?
-   c) Mail is transferred between various devices using \_\_\_\_\_\_\_\_ protocol.
-   d) Data link layer responsible for convert IP address into \_\_\_\_\_\_\_\_?
-   e) HTTP service provides using which protocol \_\_\_\_\_\_\_\_?
-
-   Answer:
-
-| # | Blank | Answer |
-|---|---|---|
-| a | IP address converted into physical address | `ARP` (Address Resolution Protocol) |
-| b | Names are converted into domain name / IP address | `DNS` (Domain Name System) |
-| c | Mail is transferred between devices using | `SMTP` (Simple Mail Transfer Protocol) |
-| d | Data link layer converts IP address into | `MAC address` (physical address), through ARP |
-| e | HTTP service is provided using which protocol | `TCP` (port 80; HTTPS uses TCP port 443) |
-
-   Short notes
-   - ARP broadcasts "who has this IP?" on the LAN and caches the MAC address that replies. RARP does the reverse and is now replaced by DHCP.
-   - DNS resolves a hostname such as www.google.com into an IP address, using UDP port 53 for queries and TCP port 53 for zone transfers.
-   - SMTP (port 25, or 587 with TLS) pushes mail from client to server and between servers. POP3 (110) and IMAP (143) are used to retrieve mail.
-   - The Data Link layer works with MAC addresses only; ARP supplies the mapping so the frame can be addressed.
-   - HTTP is an application-layer protocol that runs over TCP, because a web page must arrive complete and in order.
-
 ### Off-topic / Misplaced Content (5)
 
 1. **(b) Given following values:** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 70]]*
@@ -3790,6 +3767,94 @@ Answer:
      - In (months/years/large cities): in 2024, in Dhaka
      - On (days/dates): on Sunday, on 26th March
      - At (specific clock time/small location): at 10:00 AM, at Dhanmondi
+
+### Networking Protocols & PDU Concepts (4)
+
+1. **Fill up the following protocol table by work at which layer?** *[BPDB Assistant Engineer (CSE) 24.02.2023 compact it 452 (ET: BUET)]*
+
+| Protocol Name | Layer |
+|---|---|
+| Carrier-Sense Multiple Access (CSMA) |  |
+| Open Shortest Path First (OSPF) |  |
+| Transmission Control Protocol (TCP) |  |
+| Routing Information Protocol (RIP) |  |
+| User datagram protocol (UDP) |  |
+
+   Answer: Completed protocol table.
+
+| Protocol Name | Layer |
+|---|---|
+| Carrier-Sense Multiple Access (CSMA) | Data Link layer (Layer 2), MAC sub-layer |
+| Open Shortest Path First (OSPF) | Network layer (Layer 3) |
+| Transmission Control Protocol (TCP) | Transport layer (Layer 4) |
+| Routing Information Protocol (RIP) | Network layer (Layer 3) |
+| User Datagram Protocol (UDP) | Transport layer (Layer 4) |
+
+   Reasons
+   - CSMA is a media-access method — it decides who may transmit on a shared medium — so it belongs to the MAC sub-layer of the Data Link layer. Variants: CSMA/CD on wired Ethernet, CSMA/CA on Wi-Fi.
+   - OSPF is a link-state routing protocol that builds the IP routing table, so it is a Network layer function. It runs directly over IP as protocol number 89.
+   - TCP provides end-to-end reliable delivery with ports, sequence numbers and acknowledgements — Transport layer.
+   - RIP is a distance-vector routing protocol, also a Network layer function. Note that RIP messages are carried inside UDP port 520, but the job it performs is routing.
+   - UDP provides connectionless transport with ports and a checksum — Transport layer.
+
+2. **What is PDU?** *[BARC Data Entry Officer 10.09.2022 compact it 702 (ET: N/A)]*
+
+Answer: PDU stands for `Protocol Data Unit` — the name given to a unit of data at a particular layer of the network model.
+
+   - At each layer the data carries a different header, so it is given a different name.
+
+| OSI layer | PDU name | What is added |
+|---|---|---|
+| 7, 6, 5 | Data (or Message) | Application information |
+| 4 Transport | Segment (TCP) / Datagram (UDP) | Ports, sequence and acknowledgement numbers |
+| 3 Network | Packet | Source and destination IP addresses |
+| 2 Data Link | Frame | Source and destination MAC addresses + FCS |
+| 1 Physical | Bit | Nothing — raw electrical, optical or radio signal |
+
+   Structure of a PDU
+   - A PDU generally has three parts: the header (control information written by that layer), the payload (the PDU handed down from the layer above, called the SDU or Service Data Unit), and sometimes a trailer, such as the Ethernet FCS.
+   - Memory aid: Data, Segment, Packet, Frame, Bits.
+
+3. **Which layer data packet receive port from sender to destination? (a) Data link layer (b) Network layer (c) Transport layer (d) None** *[BCC Assistant Programmer 12.02.2021 compact it 812 (ET: BUET)]*
+
+Answer: The correct option is `(c) Transport layer`.
+
+   - Port numbers live in the TCP and UDP headers, which are added at the Transport layer. A port identifies which application process on the destination host should receive the data — HTTP 80, HTTPS 443, SSH 22, DNS 53.
+   - Without a port, the receiving machine would know which host the data is for (from the IP address) but not which program.
+
+Why the others are wrong
+
+| Option | Uses which address |
+|---|---|
+| Data Link layer | MAC (physical) address — no ports |
+| Network layer | IP (logical) address — no ports |
+| Transport layer | `Port number` — correct |
+
+   - Complete addressing chain: MAC address finds the machine on the local link, IP address finds the host across networks, port number finds the process inside that host, and the combination of IP and port is called a socket.
+
+4. **Give answer of the following question:** *[Dutch Bangla Bank Assistant Network/Hardware Engineer 2019 compact it 1161 (ET: BUET)]*
+   a) IP address converted into physical address \_\_\_\_\_\_\_\_?
+   b) Name are converted into domain name \_\_\_\_\_\_\_\_?
+   c) Mail is transferred between various devices using \_\_\_\_\_\_\_\_ protocol.
+   d) Data link layer responsible for convert IP address into \_\_\_\_\_\_\_\_?
+   e) HTTP service provides using which protocol \_\_\_\_\_\_\_\_?
+
+   Answer:
+
+| # | Blank | Answer |
+|---|---|---|
+| a | IP address converted into physical address | `ARP` (Address Resolution Protocol) |
+| b | Names are converted into domain name / IP address | `DNS` (Domain Name System) |
+| c | Mail is transferred between devices using | `SMTP` (Simple Mail Transfer Protocol) |
+| d | Data link layer converts IP address into | `MAC address` (physical address), through ARP |
+| e | HTTP service is provided using which protocol | `TCP` (port 80; HTTPS uses TCP port 443) |
+
+   Short notes
+   - ARP broadcasts "who has this IP?" on the LAN and caches the MAC address that replies. RARP does the reverse and is now replaced by DHCP.
+   - DNS resolves a hostname such as www.google.com into an IP address, using UDP port 53 for queries and TCP port 53 for zone transfers.
+   - SMTP (port 25, or 587 with TLS) pushes mail from client to server and between servers. POP3 (110) and IMAP (143) are used to retrieve mail.
+   - The Data Link layer works with MAC addresses only; ARP supplies the mapping so the frame can be addressed.
+   - HTTP is an application-layer protocol that runs over TCP, because a web page must arrive complete and in order.
 
 ## Networking Fundamentals & Terminology (32)
 
@@ -4870,23 +4935,6 @@ Answer:
                 IP, NAT       MAC, VLAN
    ```
 
-### Network Topology (1)
-
-1. **What is the topology in data communication? What are the differences between Bus, Ring, Tree & star topology?** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 515]]*
-
-Answer:
-   Network Topology refers to the schematic layout and geometric arrangement of connected nodes (computers, printers) and communication links in a data communication network.
-
-Comparison of Network Topologies:
-
-| Feature | Bus Topology | Ring Topology | Star Topology | Tree Topology |
-|---|---|---|---|---|
-| Architecture | Nodes connected along a single linear central backbone cable | Nodes connected in a closed circular loop with unidirectional/bidirectional flow | All nodes connected individually to a central hub/switch | Hierarchical tree-like structure combining multiple star topologies on a bus backbone |
-| Central Device | None (uses terminators at cable ends) | None (uses token passing) | Central Switch / Hub | Root switch / Concentrator |
-| Single Point of Failure | Backbone cable failure brings down entire network | Single node or link failure breaks the whole loop | Central switch failure downs the network; individual cable fault affects only that node | Root node or backbone failure isolates entire branch subtrees |
-| Scalability & Installation | Easy to install; difficult to troubleshoot when scaled | Easy to install; reconfiguration disrupts network | Very easy to add/remove devices without affecting others | Highly scalable for large corporate networks |
-| Data Collision | High collision risk; uses CSMA/CD | No collisions due to token-based transmission | Minimal collision (switches manage collision domains) | Low collision within switched branch segments |
-
 ### Off-topic / Misplaced (4)
 
 1. **(c) Define context switch with proper example.** *[Bangladesh Public Service Commission Ministry of Power, Energy and Mineral Resources Assistant Maintenance Engineer; Date: 30 May, 2025 Exam Taker: BPSC; Written [bitbox it book 73]]*
@@ -4959,6 +5007,23 @@ Answer:
      3. Zero Net Carbon Emission (শূন্য কার্বন নিঃসরণ - পরিবেশবান্ধব টেকসই পৃথিবী গঠন)।
    - (খ) স্ট্র্যাটেজিক ট্রান্সপোর্ট প্ল্যান (STP) ২০০৫ সালে ২০ বছর মেয়াদে প্রণয়ন করা হয় (পরবর্তীতে ২০১৫ সালে RSTP সংশোধিত হয়)।
      সম্পর্ক: ঢাকা মহানগরীর তীব্র যানজট নিরসনে STP-এর সুপারিশের ভিত্তিতেই কৌশলগত গণপরিবহন ব্যবস্থা হিসেবে ম্যাস র‍্যাপিড ট্রানজিট (MRT বা মেট্রোরেল নেটওয়ার্কের ৫টি রুট) নির্মাণের মহাপরিকল্পনা গৃহীত ও বাস্তবায়ন করা হয়।
+
+### Network Topology (1)
+
+1. **What is the topology in data communication? What are the differences between Bus, Ring, Tree & star topology?** *[Bankers' Selection Committee Secretariat Post: Senior Office (IT); Date: 04 October, 2024 Exam Taker: ANZA; Post: 222 [bitbox it book 515]]*
+
+Answer:
+   Network Topology refers to the schematic layout and geometric arrangement of connected nodes (computers, printers) and communication links in a data communication network.
+
+Comparison of Network Topologies:
+
+| Feature | Bus Topology | Ring Topology | Star Topology | Tree Topology |
+|---|---|---|---|---|
+| Architecture | Nodes connected along a single linear central backbone cable | Nodes connected in a closed circular loop with unidirectional/bidirectional flow | All nodes connected individually to a central hub/switch | Hierarchical tree-like structure combining multiple star topologies on a bus backbone |
+| Central Device | None (uses terminators at cable ends) | None (uses token passing) | Central Switch / Hub | Root switch / Concentrator |
+| Single Point of Failure | Backbone cable failure brings down entire network | Single node or link failure breaks the whole loop | Central switch failure downs the network; individual cable fault affects only that node | Root node or backbone failure isolates entire branch subtrees |
+| Scalability & Installation | Easy to install; difficult to troubleshoot when scaled | Easy to install; reconfiguration disrupts network | Very easy to add/remove devices without affecting others | Highly scalable for large corporate networks |
+| Data Collision | High collision risk; uses CSMA/CD | No collisions due to token-based transmission | Minimal collision (switches manage collision domains) | Low collision within switched branch segments |
 
 ## Application Layer Protocols & Troubleshooting (DNS, DHCP, HTTPS) (23)
 

@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 210 questions
+**Table of Contents** — 15 subtopics · 211 questions
 
 - [Linux / Unix Commands & Administration (48)](#linux--unix-commands--administration-48)
-- [CPU Scheduling Algorithms (26)](#cpu-scheduling-algorithms-26)
+- [CPU Scheduling Algorithms (27)](#cpu-scheduling-algorithms-27)
 - [OS Concepts & System Software (24)](#os-concepts--system-software-24)
 - [Deadlock & Resource Allocation (23)](#deadlock--resource-allocation-23)
 - [Memory Management & Paging (18)](#memory-management--paging-18)
@@ -3677,7 +3677,7 @@ Answer: (Answered in English, as required for IT topics.) Several commands creat
        head -n 10 file.txt       # same, written explicitly
     ```
 
-## CPU Scheduling Algorithms (26)
+## CPU Scheduling Algorithms (27)
 
 1. **A CPU scheduling algorithm must choose a process from the ready queue to execute.** *[Combined Bank Officer (IT) 09.05.2026 debug it (ET: N/A)]*
 
@@ -5735,6 +5735,44 @@ Answer:
     - Shortest Job First (SJF) / SRTF is provably optimal for minimizing average waiting time for a given set of processes.
     - How it works: By executing shortest jobs first, shorter processes release resources rapidly, drastically lowering the queue waiting time for all subsequent processes.
     - For interactive time-sharing systems, Round Robin (with an optimal time quantum where 80% of bursts are shorter than $q$) provides the best interactive responsiveness and fairness.
+
+27. **Consider the following processes with their CPU burst times. Assume that all processes arrive at time t = 0 and are scheduled using the Non-Preemptive Shortest Job First (SJF) scheduling algorithm.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+(i) Calculate the completion time of each process (P1, P2, P3 and P4). (ii) Calculate the waiting time of each process and the average waiting time.
+
+    | Process | Burst Time |
+    |---|---|
+    | P1 | 4 |
+    | P2 | 2 |
+    | P3 | 8 |
+    | P4 | 6 |
+
+    Answer: In non-preemptive SJF the scheduler picks the process with the smallest burst time among the arrived processes and runs it to completion. All four arrive at t = 0, so the execution order is simply the burst times in increasing order: P2 (2), P1 (4), P4 (6), P3 (8).
+
+    Gantt chart
+    ```
+       | P2 |  P1  |   P4   |    P3    |
+       0    2      6       12         20
+    ```
+
+    Formulas used (arrival time = 0 for all)
+    ```
+       Completion time (CT)  = time at which the process finishes
+       Turnaround time (TAT) = CT - Arrival time = CT
+       Waiting time (WT)     = TAT - Burst time
+    ```
+
+    (i) and (ii) Result table
+
+    | Process | Burst | Completion (CT) | Turnaround (TAT) | Waiting (WT) |
+    |---|---|---|---|---|
+    | P2 | 2 | 2 | 2 | 0 |
+    | P1 | 4 | 6 | 6 | 2 |
+    | P4 | 6 | 12 | 12 | 6 |
+    | P3 | 8 | 20 | 20 | 12 |
+
+    - Average waiting time = (0 + 2 + 6 + 12) / 4 = 20 / 4 = 5 ms
+    - Average turnaround time = (2 + 6 + 12 + 20) / 4 = 40 / 4 = 10 ms
+    - SJF gives the minimum possible average waiting time for this set, which is why it is called optimal; the cost is that a long job like P3 can starve if short jobs keep arriving.
 
 ## OS Concepts & System Software (24)
 

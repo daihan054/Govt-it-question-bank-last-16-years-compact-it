@@ -1,16 +1,16 @@
 <!-- TOC START -->
-**Table of Contents** — 11 subtopics · 139 questions
+**Table of Contents** — 11 subtopics · 140 questions
 
 - [Microprocessor Architecture & Functions (38)](#microprocessor-architecture--functions-38)
   - [Microprocessor vs Microcontroller (6)](#microprocessor-vs-microcontroller-6)
-  - [Microprocessor Definition & Functions (4)](#microprocessor-definition--functions-4)
-  - [CPU, ALU & Control Unit (5)](#cpu-alu--control-unit-5)
   - [Registers & Flag Register (6)](#registers--flag-register-6)
+  - [CPU, ALU & Control Unit (5)](#cpu-alu--control-unit-5)
+  - [Microprocessor Definition & Functions (4)](#microprocessor-definition--functions-4)
   - [Bus Architecture (System/Data/USB) (4)](#bus-architecture-systemdatausb-4)
   - [Bit-Width & Speed Comparisons (4)](#bit-width--speed-comparisons-4)
   - [GPU (3)](#gpu-3)
-  - [8086/8088 Architecture (2)](#80868088-architecture-2)
   - [I/O & Peripheral Interfacing (DMA, PPI, SPI) (3)](#io--peripheral-interfacing-dma-ppi-spi-3)
+  - [8086/8088 Architecture (2)](#80868088-architecture-2)
   - [Cache Memory (1)](#cache-memory-1)
 - [Memory Hierarchy & Storage (27)](#memory-hierarchy--storage-27)
 - [RAID Architecture & Storage (15)](#raid-architecture--storage-15)
@@ -18,7 +18,7 @@
 - [Secondary Storage (HDD vs SSD) (10)](#secondary-storage-hdd-vs-ssd-10)
 - [Instruction Pipelining & Hazards (9)](#instruction-pipelining--hazards-9)
 - [Assembly Language & Addressing Modes (8)](#assembly-language--addressing-modes-8)
-- [CPU Performance & Instruction Cycle (6)](#cpu-performance--instruction-cycle-6)
+- [CPU Performance & Instruction Cycle (7)](#cpu-performance--instruction-cycle-7)
 - [Multi-Core & Multi-Threading (5)](#multi-core--multi-threading-5)
 - [RISC vs CISC Architecture (4)](#risc-vs-cisc-architecture-4)
 - [8085 Microprocessor & Edge Computing (3)](#8085-microprocessor--edge-computing-3)
@@ -313,212 +313,326 @@ Answer: A `microprocessor` contains only the CPU — the ALU, control unit and r
    | Architecture | Usually Von Neumann | Usually Harvard |
    | Example | Intel Core i7, in a laptop | 8051, AVR, in a washing machine |
 
-### Microprocessor Definition & Functions (4)
+### Registers & Flag Register (6)
 
-1. **ছোট প্রসেসরের (Microprocessor) কাজ এক নজরে এবং কী কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
+1. **Flag Register কী? Intel 8086 Microprocessor-এর Control Flag গুলোর কাজ লিখুন।** *[DESCO Sub-Assistant Engineer (CSE) 16.09.2022 compact it 697 (ET: DPI)]*
 
-Answer: (Answered in English, as required for IT topics.) A `microprocessor` is a single integrated circuit that contains the entire central processing unit of a computer — the ALU, the control unit and the registers. It fetches instructions from memory, decodes them and executes them.
+Answer: (Answered in English, as required for IT topics.) A `flag register` is a special register in which each bit is a single-bit indicator that records something about the result of the last operation, or controls how the processor behaves. Later instructions test these bits to make decisions, which is how conditional jumps and loops work.
 
-   Main functions
-   - `Fetch` — read the next instruction from memory, using the address held in the program counter.
-   - `Decode` — work out what the instruction means and which units are needed.
-   - `Execute` — perform the operation, then store the result.
-   - `Write back / store` — put the result into a register or into memory.
-   ```
-      Fetch -> Decode -> Execute -> Store , repeated for every instruction.
-      This is the INSTRUCTION CYCLE (also called the machine cycle).
-   ```
-
-   Detailed functions
-   - `Arithmetic operations` — addition, subtraction, multiplication, division, increment, decrement, performed by the ALU.
-   - `Logical operations` — AND, OR, NOT, XOR, and comparison, also in the ALU.
-   - `Data transfer` — moving data between registers, memory and I/O devices.
-   - `Control and timing` — the control unit generates the signals that tell every other part when to act, all synchronised to the clock.
-   - `Program flow control` — jumps, branches, loops, procedure calls and returns, by changing the program counter.
-   - `Interrupt handling` — suspending the current program to service an urgent event, then resuming it exactly where it left off.
-   - `Bus control` — driving the address bus, data bus and control bus to reach memory and peripherals.
-   - `Status reporting` — setting the flags (zero, carry, sign, overflow, parity) that later instructions test.
-   - `I/O coordination` — reading from and writing to peripherals, and granting the bus to a DMA controller when a fast device needs it.
-
-   Main parts
-   ```
-           +---------------------------------------+
-           |            MICROPROCESSOR             |
-           |                                       |
-           |   +----------+     +-------------+    |
-           |   |   ALU    |     |  Registers  |    |
-           |   +----------+     +-------------+    |
-           |            \        /                 |
-           |          +--------------+             |
-           |          | Control Unit |             |
-           |          +--------------+             |
-           +---------------|-----------------------+
-                           |
-           Address bus  ---+---  Data bus  ---  Control bus
-                           |
-                     Memory and I/O
-   ```
-
-   - `ALU` does the arithmetic and logic. `Registers` hold data and addresses temporarily — PC, IR, accumulator, MAR, MDR, flags. `Control unit` decodes instructions and issues timing signals.
-   - Examples: Intel 8085, 8086, Pentium, Core i7; AMD Ryzen; ARM Cortex.
-
-2. **What is Microprocessor?** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
-
-Answer: A `microprocessor` is a single integrated circuit that contains the complete central processing unit of a computer — the arithmetic logic unit, the control unit and the registers. It fetches instructions from memory, decodes them and executes them, and it is often called the `brain` of the computer.
-
-    - The first one was the `Intel 4004` (1971), a 4-bit chip. Modern examples are the Intel Core i7, AMD Ryzen and the ARM Cortex family.
-
-    Main parts
+    The 8086 flag register is `16 bits` wide, of which `9 bits` are used — `6 status flags` and `3 control flags`. The rest are undefined.
     ```
-            +---------------------------------------+
-            |            MICROPROCESSOR             |
-            |                                       |
-            |   +----------+     +-------------+    |
-            |   |   ALU    |     |  Registers  |    |
-            |   +----------+     +-------------+    |
-            |            \        /                 |
-            |          +--------------+             |
-            |          | Control Unit |             |
-            |          +--------------+             |
-            +---------------|-----------------------+
-                            |
-            Address bus  ---+---  Data bus  ---  Control bus
-    ```
-    - `ALU` — performs arithmetic (add, subtract, multiply, divide) and logic (AND, OR, NOT, XOR, compare).
-    - `Control unit` — decodes each instruction and generates the timing and control signals that make every other part act at the right moment.
-    - `Registers` — very fast internal storage: program counter, instruction register, accumulator, general-purpose registers and the flag register.
-
-    How it works — the instruction cycle
-    ```
-       FETCH   : read the instruction at the address in the program counter
-       DECODE  : work out what it means
-       EXECUTE : perform the operation
-       STORE   : write the result back
-
-       ... and repeat, millions of times per second.
+       15 14 13 12 11 10  9  8  7  6  5  4  3  2  1  0
+        -  -  -  -  OF DF IF TF SF ZF  - AF  - PF  - CF
+                    |  |  |  |
+                    |  +--+--+---- control flags
+                    +------------- status (overflow)
     ```
 
-    Characteristics that describe a microprocessor
+    Status flags — set by the ALU after an operation
     ```
-       Word size   : 8, 16, 32 or 64 bits - how much data it handles at once
-       Clock speed : in MHz or GHz - how many cycles per second
-       Address bus width : decides how much memory it can address
-       Instruction set   : RISC or CISC
-       Number of cores   : how many independent execution units
-       Cache size        : the fast memory built into the chip
-    ```
-
-    - It is `general purpose`: it runs an operating system and any program loaded into it, which is why RAM, ROM and I/O chips must be added around it. A `microcontroller`, by contrast, has all of those already on the same chip and runs one fixed embedded program.
-
-3. **Microprocessor কি? এর আবিষ্কারে তথ্য ও যোগাযোগ প্রযুক্তিতে কি ধরনের অগ্রগতি সাধিত হয়েছে ব্যাখ্যা করুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 827 (ET: N/A)]*
-
-Answer: (Answered in English, as required for IT topics.) What a microprocessor is
-    - A `microprocessor` is a single integrated circuit containing the complete CPU — ALU, control unit and registers — that fetches, decodes and executes instructions.
-    - The first was the `Intel 4004` (1971): a 4-bit chip with 2,300 transistors at 740 kHz; a modern processor has tens of billions of transistors at several GHz.
-    ```
-       ALU           : arithmetic and logic operations
-       Control unit  : decodes instructions, generates timing signals
-       Registers     : PC, IR, accumulator, flags, general purpose
+       CF (Carry)     : a carry out of, or borrow into, the most significant bit
+       PF (Parity)    : 1 if the low byte of the result has an EVEN number of 1s
+       AF (Auxiliary) : a carry from bit 3 to bit 4, used in BCD arithmetic
+       ZF (Zero)      : 1 if the result is zero
+       SF (Sign)      : copies the MSB; 1 means a negative result
+       OF (Overflow)  : 1 if a signed result is out of range
     ```
 
-    Advances it brought to ICT
-    - Miniaturisation and the PC: putting the whole CPU on one chip moved computing from room-sized institutional machines to every desk and home.
-    - Falling cost, rising power: Moore's law (transistors doubling roughly every 2 years) made computing cheap enough for ordinary people — the single biggest driver of ICT's spread.
-    - Telecom and the Internet: routers, switches, modems and digital exchanges are all microprocessor-based, making packet switching and the Internet practical.
-    - Mobile and embedded computing: a smartphone is a microprocessor with a radio (mobile banking, bKash/Nagad, video calling); microcontrollers now run washing machines, cars, medical devices and industrial plants — most processors made today go into embedded systems, not PCs.
-    - Automation, new services and AI: PLCs, CNC and robots raised manufacturing productivity; e-governance, online banking, e-commerce and telemedicine emerged; in Bangladesh this underpins Digital Bangladesh (NID, e-passport, mobile financial services); modern processors/GPUs also made machine learning and big data practical.
+    Control flags — set and cleared by the programmer to control the CPU
+    - These three do not report a result; they change how the processor behaves.
 
-    Cost of the advance
-    - New risks: cybercrime, privacy loss, the digital divide, e-waste, and dependence on foreign chip supply chains.
-
-    - Summary: the microprocessor turned computing from a rare institutional resource into a cheap component usable anywhere — the PC, the Internet, mobile phones, embedded automation and AI all followed from that one change.
-
-4. **What is Microprocessor? Explain basic component of Microprocessor.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 868-869 (ET: N/A)]*
-
-Answer: A `microprocessor` is a single integrated circuit containing the complete central processing unit of a computer — the arithmetic logic unit, the control unit and the registers. It fetches instructions from memory, decodes them and executes them, and it is often called the brain of the computer.
-
-    Basic components
-
-    1. Arithmetic Logic Unit (ALU)
-    - Performs every calculation and comparison.
+    `TF — Trap Flag (bit 8)`
     ```
-       Arithmetic : ADD, SUB, MUL, DIV, INC, DEC
-       Logical    : AND, OR, NOT, XOR
-       Comparison and shift operations
+       TF = 1  ->  the CPU executes ONE instruction and then generates
+                   an internal type-1 interrupt (single-step mode)
+       TF = 0  ->  normal continuous execution
     ```
-    - It is purely combinational — it holds nothing itself; operands come from registers and results go back to them.
-    - It also produces the `flags` (zero, carry, sign, overflow, parity) that later instructions test.
+    - Purpose: `debugging`. With TF set, a debugger regains control after every single instruction, so the programmer can inspect the registers step by step. This is exactly how a single-step debugger works.
+    - It cannot be set by a direct instruction; it is changed by pushing the flags, modifying the bit and popping them back.
 
-    2. Control Unit (CU)
-    - Directs every other part but computes nothing itself.
+    `IF — Interrupt Flag (bit 9)`
     ```
-       Fetches the instruction pointed to by the program counter
-       Decodes it to determine the operation and the operands
-       Generates the timing and control signals for the ALU, the registers,
-           memory and I/O
-       Manages the buses and handles interrupts
-    ```
-    - It may be `hardwired` (fast, used in RISC) or `microprogrammed` (flexible, used in CISC).
+       IF = 1  ->  the CPU RECOGNISES maskable interrupts on the INTR pin
+       IF = 0  ->  maskable interrupts are IGNORED
 
-    3. Registers
-    - Very fast internal storage — one clock cycle to access, against hundreds for main memory.
+       Instructions :  STI  sets IF = 1     CLI  clears IF = 0
     ```
-       Program Counter (PC)      : address of the next instruction
-       Instruction Register (IR) : the instruction currently being decoded
-       Accumulator (AC)          : main working register for the ALU
-       MAR / MDR                 : memory address and data buffers
-       General-purpose registers : AX, BX, CX, DX
-       Stack Pointer (SP)        : top of the stack
-       Flag register             : status and control bits
+    - Purpose: to protect a `critical section` of code from being interrupted. A routine that is updating a shared data structure clears IF, finishes the update and sets it again.
+    - It has no effect on the `NMI` (non-maskable interrupt) or on software interrupts — those always get through.
+
+    `DF — Direction Flag (bit 10)`
     ```
+       DF = 0  ->  string operations move FORWARD; SI and DI are AUTO-INCREMENTED
+       DF = 1  ->  string operations move BACKWARD; SI and DI are AUTO-DECREMENTED
 
-    4. Buses (the internal and external interconnect)
+       Instructions :  CLD  clears DF = 0     STD  sets DF = 1
     ```
-       Address bus : unidirectional, carries the location
-       Data bus    : bidirectional, carries the information
-       Control bus : carries read, write, clock, interrupt and reset signals
+    - Purpose: it controls the direction of the string instructions `MOVS, LODS, STOS, CMPS, SCAS`.
+    - It matters when copying `overlapping` memory blocks: copying forward would overwrite bytes that have not yet been read, so the copy is made backward instead.
+
+    Summary of the three control flags
+
+    | Flag | Bit | Set / clear by | Purpose |
+    |---|---|---|---|
+    | TF (Trap) | 8 | Via the stack | Single-step execution for debugging |
+    | IF (Interrupt) | 9 | `STI` / `CLI` | Enable or disable maskable interrupts |
+    | DF (Direction) | 10 | `STD` / `CLD` | Direction of string operations |
+
+    - The essential distinction to state: `status flags are set BY the processor to report a result; control flags are set BY the programmer to control the processor.`
+
+2. **Explain four type of register.** *[Microcredit Regulatory Authority (MRA) Assistant Maintenance Engineer 2022 compact it 719 (ET: N/A)]*
+
+Answer: A `register` is a very small, very fast storage location inside the CPU, used to hold data, addresses and instructions while they are being processed. Registers are the fastest storage in the whole machine, faster even than cache.
+
+    Four main types
+
+    1. Data registers (general-purpose registers)
+    - Hold the operands and the results of arithmetic and logical operations.
+    - The `accumulator (AX)` is the principal one: the ALU takes one operand from it and usually places the result back in it.
+    - In the 8086 these are `AX, BX, CX, DX`, each of which can be used as two 8-bit halves (AH/AL, BH/BL and so on).
     ```
-
-    5. Clock and timing circuit
-    - Supplies the pulse that synchronises every operation. Its frequency, in GHz, is the clock speed.
-
-    6. Instruction decoder
-    - Part of the control unit; translates the opcode into the specific set of control signals needed.
-
-    7. Cache memory (in modern processors)
-    - Small, very fast memory built onto the chip, holding recently used instructions and data so the CPU is not forced to wait for main memory.
-
-    Block diagram
-    ```
-         +-------------------------------------------------+
-         |                 MICROPROCESSOR                  |
-         |                                                 |
-         |  +----------+   +-------------+   +----------+  |
-         |  |   ALU    |<->|  Registers  |<->|  Cache   |  |
-         |  +----------+   +-------------+   +----------+  |
-         |        ^               ^                        |
-         |        |               |                        |
-         |  +-----+---------------+---------------------+  |
-         |  |  Control Unit  +  Instruction Decoder     |  |
-         |  +--------------------------------------------+ |
-         |                     ^                           |
-         |                  Clock                          |
-         +---------------------|---------------------------+
-                               |
-         Address bus  ---------+------- Data bus ------- Control bus
-                               |
-                        Memory and I/O devices
+       AX : accumulator, used in arithmetic and I/O
+       BX : base register, holds a base address
+       CX : counter, used automatically by loops and string instructions
+       DX : data register, holds the high word in multiply and divide
     ```
 
-    Working — the instruction cycle
+    2. Address registers
+    - Hold memory addresses rather than data.
     ```
-       FETCH   : the CU uses the PC to read the next instruction into the IR
-       DECODE  : the instruction decoder works out what is required
-       EXECUTE : the ALU performs the operation on register data
-       STORE   : the result is written back, and the PC advances
+       Program Counter (PC) / Instruction Pointer (IP)
+            holds the address of the NEXT instruction to be fetched;
+            incremented automatically, changed by a jump or a call
+
+       Memory Address Register (MAR)
+            holds the address currently placed on the address bus
+
+       Stack Pointer (SP)
+            points to the top of the stack, used by PUSH, POP, CALL and RET
+
+       Base Pointer (BP), Source Index (SI), Destination Index (DI)
+            used for indexed and based addressing, and by string instructions
+
+       Segment registers (CS, DS, SS, ES in the 8086)
+            hold the base of the code, data, stack and extra segments
     ```
 
-    - Characteristics used to describe a microprocessor: `word size` (8, 16, 32, 64 bits), `clock speed`, `address bus width`, `instruction set` (RISC or CISC), `number of cores` and `cache size`.
+    3. Instruction register (IR)
+    - Holds the instruction that has just been fetched, while the control unit decodes it. The programmer cannot access it.
+    - The `Memory Data Register (MDR)` or Memory Buffer Register works with it, holding the data being read from or written to memory.
+
+    4. Status register (flag register / PSW)
+    - Each bit records a fact about the last operation, or controls the processor.
+    ```
+       Status flags : Z (zero) , C (carry) , S (sign) , O (overflow) ,
+                      P (parity) , A (auxiliary carry)
+
+       Control flags: I (interrupt enable) , D (direction) , T (trap)
+    ```
+    - Conditional jumps test these bits, which is how `if` statements and loops are implemented in machine code.
+
+    Summary
+
+    | Type | Purpose | Examples |
+    |---|---|---|
+    | Data register | Hold operands and results | AX, BX, CX, DX, accumulator |
+    | Address register | Hold memory addresses | PC/IP, MAR, SP, BP, SI, DI |
+    | Instruction register | Hold the instruction being decoded | IR, MDR |
+    | Status register | Record flags and control the CPU | Flag register, PSW |
+
+    - Why registers matter to speed: a register access takes about `one clock cycle`, an L1 cache hit about 4, and a main-memory access more than 200. That is why compilers work so hard to keep the values a program uses most often in registers.
+
+3. **When does the parity bit occur in the microprocessors? What does it do?** *[SGFL Assistant General Engineer 2021 compact it 937 (ET: BUET)]*
+
+Answer: The `parity bit` (PF) is one of the status flags in the flag register. It reports whether the result of the last operation contains an `even` or an `odd` number of 1 bits.
+
+    When it is set
+    - After every `arithmetic or logical` operation performed by the ALU — ADD, SUB, AND, OR, XOR, CMP, INC, DEC and so on. It is not set by data-move instructions such as `MOV`.
+    ```
+       PF = 1  ->  the result has an EVEN number of 1 bits    (even parity)
+       PF = 0  ->  the result has an ODD  number of 1 bits    (odd parity)
+    ```
+    - In the Intel 8086 and 8085, the parity flag looks only at the `low-order 8 bits` of the result, even when the operation is 16-bit. This is a detail examiners like.
+
+    Examples
+    ```
+       Result = 0000 0011   ->  two 1s   -> even -> PF = 1
+       Result = 0000 0111   ->  three 1s -> odd  -> PF = 0
+       Result = 1010 1010   ->  four 1s  -> even -> PF = 1
+       Result = 0000 0000   ->  zero 1s  -> even -> PF = 1  (and ZF = 1 too)
+    ```
+
+    What it does
+    - `Error detection in data communication.` The processor computes the parity of a byte and appends it as a ninth bit before transmitting. The receiver recomputes it; a mismatch means the byte was corrupted in transit. This is the classic use, in serial ports and modems.
+    - `Memory error checking.` Parity RAM stores one extra bit per byte, and the memory controller checks it on every read. A parity error signals corrupted memory.
+    - `Conditional branching.` The programmer can test it directly:
+    ```
+       JP  / JPE   jump if parity even  (PF = 1)
+       JNP / JPO   jump if parity odd   (PF = 0)
+    ```
+    - `Counting bits` — used in some algorithms as a fast way to know the parity of a byte without counting manually.
+
+    How it is generated in hardware
+    - By XOR-ing all the bits of the result together. An even number of 1s gives 0 from the XOR chain, which is inverted to give PF = 1.
+    ```
+       D7 --|\
+            | ))--+
+       D6 --|/    |
+                  +--|\
+       D5 --|\    |  | ))o--- PF
+            | ))--+  |/
+       D4 --|/       (chain of XOR gates, then an inverter)
+       ...
+    ```
+
+    Limitation
+    - Parity detects `any odd number` of bit errors but misses an `even` number. If two bits flip, the parity is unchanged and the error goes unnoticed. It also cannot say `which` bit was wrong, so it cannot correct anything.
+    - Stronger schemes are used where that matters: `CRC` for communication and `Hamming code` or `ECC` for memory, which can correct a single-bit error and detect a double-bit one.
+
+    - The other status flags for comparison: `ZF` (result is zero), `CF` (carry out of the MSB), `SF` (sign, copies the MSB), `OF` (signed overflow) and `AF` (auxiliary carry, used in BCD arithmetic).
+
+4. **১২. 8086 মাইক্রোপ্রসেসর এর Flag Register কত বিটের?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
+
+Answer: (Answered in English, as required for IT topics.) The flag register of the Intel 8086 is `16 bits` wide.
+
+    - Of those 16 bits, only `9` are actually used — `6 status flags` and `3 control flags`. The remaining 7 bits are undefined and reserved.
+    ```
+       Bit  15 14 13 12 11 10  9  8  7  6  5  4  3  2  1  0
+             -  -  -  -  OF DF IF TF SF ZF  - AF  - PF  - CF
+    ```
+
+    Status flags — set by the ALU to report the result
+    ```
+       CF (bit 0)  Carry     : a carry out of, or borrow into, the MSB
+       PF (bit 2)  Parity    : 1 if the low byte has an EVEN number of 1s
+       AF (bit 4)  Auxiliary : carry from bit 3 to bit 4, used in BCD arithmetic
+       ZF (bit 6)  Zero      : 1 if the result is zero
+       SF (bit 7)  Sign      : copies the MSB; 1 means negative
+       OF (bit 11) Overflow  : 1 if a signed result is out of range
+    ```
+
+    Control flags — set by the programmer to control the CPU
+    ```
+       TF (bit 8)  Trap      : 1 puts the CPU in single-step mode, for debugging
+       IF (bit 9)  Interrupt : 1 enables maskable interrupts (STI / CLI)
+       DF (bit 10) Direction : 0 = forward, 1 = backward for string instructions
+                               (CLD / STD)
+    ```
+
+    - The register is also called the `PSW` (Program Status Word). It is saved on the stack by `PUSHF` and restored by `POPF`, and it is pushed automatically whenever an interrupt occurs, so the flags survive the interrupt service routine.
+    - For comparison, the `8085` has an 8-bit flag register with only 5 flags: S, Z, AC, P and CY.
+
+5. **What is Register? Write down the name of 5 CPU Register.** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1018 (ET: N/A)]*
+
+Answer: A `register` is a very small, very fast storage location inside the CPU, used to hold data, addresses and instructions while they are being processed. A register access takes about one clock cycle, against hundreds for main memory, which is why registers exist at all.
+
+    Names of five CPU registers
+
+    1. Program Counter (PC), also called the Instruction Pointer (IP)
+    - Holds the `address of the next instruction` to be fetched.
+    - It is incremented automatically after each fetch, and loaded with a new value by a jump, branch, call or interrupt.
+
+    2. Instruction Register (IR)
+    - Holds the `instruction that has just been fetched`, while the control unit decodes it.
+    - Not accessible to the programmer; it is used only inside the fetch-decode cycle.
+
+    3. Accumulator (AC / AX)
+    - The main `working register` for the ALU. One operand is usually taken from it and the result is usually placed back in it.
+    - Used heavily in arithmetic, logic and I/O operations.
+
+    4. Memory Address Register (MAR) and Memory Data Register (MDR)
+    - `MAR` holds the address currently placed on the address bus.
+    - `MDR` (also called the Memory Buffer Register) holds the data being read from or written to that address.
+    - Together they are the CPU's interface to memory.
+
+    5. Flag Register (Status register / PSW)
+    - Each bit records a fact about the last operation, or controls the processor.
+    ```
+       Status : Z (zero) , C (carry) , S (sign) , O (overflow) ,
+                P (parity) , A (auxiliary carry)
+       Control: I (interrupt enable) , D (direction) , T (trap)
+    ```
+    - Conditional jumps test these bits, which is how `if` statements and loops are implemented in machine code.
+
+    Others worth naming
+    ```
+       Stack Pointer (SP)     : points to the top of the stack, used by
+                                PUSH, POP, CALL and RET
+       Base Pointer (BP)      : points to the current stack frame
+       General-purpose (BX, CX, DX) : hold operands, counters and addresses
+       Index registers (SI, DI)     : used by string and array operations
+       Segment registers (CS, DS, SS, ES) : segment base addresses in the 8086
+    ```
+
+    Classification
+
+    | Type | Purpose | Examples |
+    |---|---|---|
+    | Data register | Hold operands and results | Accumulator, AX, BX, CX, DX |
+    | Address register | Hold memory addresses | PC, MAR, SP, BP, SI, DI |
+    | Instruction register | Hold the current instruction | IR |
+    | Status register | Record flags | Flag register, PSW |
+
+    - Why they matter to performance: register access is roughly `200 times` faster than a main-memory access, which is why a compiler's most important optimisation is keeping the values a program uses most often in registers rather than in memory.
+
+6. **In an arithmetic operation the result has even number of 1s and for another operation the result is zero. Now write the the present status of the flag register.** *[DESCO Sub-Assistant Engineer (CSE) 2019 compact it 1120-1121 (ET: BUET)]*
+
+Answer: The question describes `two separate operations`, so the flags must be read for each. The flag register concerned is the 8085/8086 status set.
+    ```
+       Z  (Zero)     = 1 if the result is zero
+       P  (Parity)   = 1 if the result has an EVEN number of 1 bits
+       S  (Sign)     = 1 if the result is negative (MSB = 1)
+       CY (Carry)    = 1 if a carry came out of the MSB
+       AC (Auxiliary): carry from bit 3 to bit 4
+       OV (Overflow) : signed overflow
+    ```
+
+    Operation 1 — the result has an even number of 1s
+    ```
+       Parity flag  P  = 1        even number of 1s -> parity EVEN -> PF = 1
+
+       Zero flag    Z  = 0        the result is non-zero (it contains some 1s)
+       Sign flag    S  = depends on the MSB of that result
+       Carry flag   CY = depends on the operation
+    ```
+    - Example: result `0000 0011` has two 1s.
+    ```
+       P = 1  ,  Z = 0  ,  S = 0
+    ```
+
+    Operation 2 — the result is zero
+    ```
+       Result = 0000 0000
+
+       Zero flag    Z  = 1        the result is zero
+       Parity flag  P  = 1        zero has NO 1 bits, and 0 counts as EVEN
+       Sign flag    S  = 0        MSB is 0, so the result is positive
+       Carry flag   CY = 0        (unless the operation itself produced a carry,
+                                   for example FFH + 01H = 00H with CY = 1)
+       Auxiliary AC = 0
+    ```
+
+    Combined status
+
+    | Flag | Operation 1 (even number of 1s) | Operation 2 (result is zero) |
+    |---|---|---|
+    | Z (Zero) | 0 | `1` |
+    | P (Parity) | `1` | `1` |
+    | S (Sign) | 0 (assuming a positive result) | 0 |
+    | CY (Carry) | 0 | 0 |
+    | AC (Auxiliary) | 0 | 0 |
+
+    Flag register content for operation 2, in the 8085 layout
+    ```
+       Bit  7  6  5  4  3  2  1  0
+            S  Z  -  AC -  P  -  CY
+            0  1  0  0  0  1  0  0     = 44H
+    ```
+
+    Points worth stating
+    - A zero result always sets `both Z and P`, because zero contains no 1 bits and zero is an even count. This is the key observation the question is testing.
+    - The carry flag is the one exception that can still be 1 with a zero result: `FFH + 01H = 00H` sets `Z = 1` and `CY = 1` together.
+    - These flags are what conditional jumps test — `JZ` (jump if zero), `JNZ`, `JPE` (jump if parity even), `JPO`, `JC`, `JNC` — which is how loops and `if` statements are built in machine code.
 
 ### CPU, ALU & Control Unit (5)
 
@@ -893,326 +1007,212 @@ Answer: The `central processing unit (CPU)` executes the instructions of a progr
 
     - CPU performance depends on `clock speed x instructions per cycle x number of cores`, and on how well the cache hides the latency of main memory.
 
-### Registers & Flag Register (6)
+### Microprocessor Definition & Functions (4)
 
-1. **Flag Register কী? Intel 8086 Microprocessor-এর Control Flag গুলোর কাজ লিখুন।** *[DESCO Sub-Assistant Engineer (CSE) 16.09.2022 compact it 697 (ET: DPI)]*
+1. **ছোট প্রসেসরের (Microprocessor) কাজ এক নজরে এবং কী কী?** *[Assistant Programmer - Department of Immigration & Passports 15.07.2026 compact it 1464 (ET: N/A)]*
 
-Answer: (Answered in English, as required for IT topics.) A `flag register` is a special register in which each bit is a single-bit indicator that records something about the result of the last operation, or controls how the processor behaves. Later instructions test these bits to make decisions, which is how conditional jumps and loops work.
+Answer: (Answered in English, as required for IT topics.) A `microprocessor` is a single integrated circuit that contains the entire central processing unit of a computer — the ALU, the control unit and the registers. It fetches instructions from memory, decodes them and executes them.
 
-    The 8086 flag register is `16 bits` wide, of which `9 bits` are used — `6 status flags` and `3 control flags`. The rest are undefined.
+   Main functions
+   - `Fetch` — read the next instruction from memory, using the address held in the program counter.
+   - `Decode` — work out what the instruction means and which units are needed.
+   - `Execute` — perform the operation, then store the result.
+   - `Write back / store` — put the result into a register or into memory.
+   ```
+      Fetch -> Decode -> Execute -> Store , repeated for every instruction.
+      This is the INSTRUCTION CYCLE (also called the machine cycle).
+   ```
+
+   Detailed functions
+   - `Arithmetic operations` — addition, subtraction, multiplication, division, increment, decrement, performed by the ALU.
+   - `Logical operations` — AND, OR, NOT, XOR, and comparison, also in the ALU.
+   - `Data transfer` — moving data between registers, memory and I/O devices.
+   - `Control and timing` — the control unit generates the signals that tell every other part when to act, all synchronised to the clock.
+   - `Program flow control` — jumps, branches, loops, procedure calls and returns, by changing the program counter.
+   - `Interrupt handling` — suspending the current program to service an urgent event, then resuming it exactly where it left off.
+   - `Bus control` — driving the address bus, data bus and control bus to reach memory and peripherals.
+   - `Status reporting` — setting the flags (zero, carry, sign, overflow, parity) that later instructions test.
+   - `I/O coordination` — reading from and writing to peripherals, and granting the bus to a DMA controller when a fast device needs it.
+
+   Main parts
+   ```
+           +---------------------------------------+
+           |            MICROPROCESSOR             |
+           |                                       |
+           |   +----------+     +-------------+    |
+           |   |   ALU    |     |  Registers  |    |
+           |   +----------+     +-------------+    |
+           |            \        /                 |
+           |          +--------------+             |
+           |          | Control Unit |             |
+           |          +--------------+             |
+           +---------------|-----------------------+
+                           |
+           Address bus  ---+---  Data bus  ---  Control bus
+                           |
+                     Memory and I/O
+   ```
+
+   - `ALU` does the arithmetic and logic. `Registers` hold data and addresses temporarily — PC, IR, accumulator, MAR, MDR, flags. `Control unit` decodes instructions and issues timing signals.
+   - Examples: Intel 8085, 8086, Pentium, Core i7; AMD Ryzen; ARM Cortex.
+
+2. **What is Microprocessor?** *[BARI Assistant Maintenance Engineer 26.08.2022 compact it 702 (ET: N/A)]*
+
+Answer: A `microprocessor` is a single integrated circuit that contains the complete central processing unit of a computer — the arithmetic logic unit, the control unit and the registers. It fetches instructions from memory, decodes them and executes them, and it is often called the `brain` of the computer.
+
+    - The first one was the `Intel 4004` (1971), a 4-bit chip. Modern examples are the Intel Core i7, AMD Ryzen and the ARM Cortex family.
+
+    Main parts
     ```
-       15 14 13 12 11 10  9  8  7  6  5  4  3  2  1  0
-        -  -  -  -  OF DF IF TF SF ZF  - AF  - PF  - CF
-                    |  |  |  |
-                    |  +--+--+---- control flags
-                    +------------- status (overflow)
+            +---------------------------------------+
+            |            MICROPROCESSOR             |
+            |                                       |
+            |   +----------+     +-------------+    |
+            |   |   ALU    |     |  Registers  |    |
+            |   +----------+     +-------------+    |
+            |            \        /                 |
+            |          +--------------+             |
+            |          | Control Unit |             |
+            |          +--------------+             |
+            +---------------|-----------------------+
+                            |
+            Address bus  ---+---  Data bus  ---  Control bus
     ```
+    - `ALU` — performs arithmetic (add, subtract, multiply, divide) and logic (AND, OR, NOT, XOR, compare).
+    - `Control unit` — decodes each instruction and generates the timing and control signals that make every other part act at the right moment.
+    - `Registers` — very fast internal storage: program counter, instruction register, accumulator, general-purpose registers and the flag register.
 
-    Status flags — set by the ALU after an operation
+    How it works — the instruction cycle
     ```
-       CF (Carry)     : a carry out of, or borrow into, the most significant bit
-       PF (Parity)    : 1 if the low byte of the result has an EVEN number of 1s
-       AF (Auxiliary) : a carry from bit 3 to bit 4, used in BCD arithmetic
-       ZF (Zero)      : 1 if the result is zero
-       SF (Sign)      : copies the MSB; 1 means a negative result
-       OF (Overflow)  : 1 if a signed result is out of range
-    ```
+       FETCH   : read the instruction at the address in the program counter
+       DECODE  : work out what it means
+       EXECUTE : perform the operation
+       STORE   : write the result back
 
-    Control flags — set and cleared by the programmer to control the CPU
-    - These three do not report a result; they change how the processor behaves.
-
-    `TF — Trap Flag (bit 8)`
-    ```
-       TF = 1  ->  the CPU executes ONE instruction and then generates
-                   an internal type-1 interrupt (single-step mode)
-       TF = 0  ->  normal continuous execution
-    ```
-    - Purpose: `debugging`. With TF set, a debugger regains control after every single instruction, so the programmer can inspect the registers step by step. This is exactly how a single-step debugger works.
-    - It cannot be set by a direct instruction; it is changed by pushing the flags, modifying the bit and popping them back.
-
-    `IF — Interrupt Flag (bit 9)`
-    ```
-       IF = 1  ->  the CPU RECOGNISES maskable interrupts on the INTR pin
-       IF = 0  ->  maskable interrupts are IGNORED
-
-       Instructions :  STI  sets IF = 1     CLI  clears IF = 0
-    ```
-    - Purpose: to protect a `critical section` of code from being interrupted. A routine that is updating a shared data structure clears IF, finishes the update and sets it again.
-    - It has no effect on the `NMI` (non-maskable interrupt) or on software interrupts — those always get through.
-
-    `DF — Direction Flag (bit 10)`
-    ```
-       DF = 0  ->  string operations move FORWARD; SI and DI are AUTO-INCREMENTED
-       DF = 1  ->  string operations move BACKWARD; SI and DI are AUTO-DECREMENTED
-
-       Instructions :  CLD  clears DF = 0     STD  sets DF = 1
-    ```
-    - Purpose: it controls the direction of the string instructions `MOVS, LODS, STOS, CMPS, SCAS`.
-    - It matters when copying `overlapping` memory blocks: copying forward would overwrite bytes that have not yet been read, so the copy is made backward instead.
-
-    Summary of the three control flags
-
-    | Flag | Bit | Set / clear by | Purpose |
-    |---|---|---|---|
-    | TF (Trap) | 8 | Via the stack | Single-step execution for debugging |
-    | IF (Interrupt) | 9 | `STI` / `CLI` | Enable or disable maskable interrupts |
-    | DF (Direction) | 10 | `STD` / `CLD` | Direction of string operations |
-
-    - The essential distinction to state: `status flags are set BY the processor to report a result; control flags are set BY the programmer to control the processor.`
-
-2. **Explain four type of register.** *[Microcredit Regulatory Authority (MRA) Assistant Maintenance Engineer 2022 compact it 719 (ET: N/A)]*
-
-Answer: A `register` is a very small, very fast storage location inside the CPU, used to hold data, addresses and instructions while they are being processed. Registers are the fastest storage in the whole machine, faster even than cache.
-
-    Four main types
-
-    1. Data registers (general-purpose registers)
-    - Hold the operands and the results of arithmetic and logical operations.
-    - The `accumulator (AX)` is the principal one: the ALU takes one operand from it and usually places the result back in it.
-    - In the 8086 these are `AX, BX, CX, DX`, each of which can be used as two 8-bit halves (AH/AL, BH/BL and so on).
-    ```
-       AX : accumulator, used in arithmetic and I/O
-       BX : base register, holds a base address
-       CX : counter, used automatically by loops and string instructions
-       DX : data register, holds the high word in multiply and divide
-    ```
-
-    2. Address registers
-    - Hold memory addresses rather than data.
-    ```
-       Program Counter (PC) / Instruction Pointer (IP)
-            holds the address of the NEXT instruction to be fetched;
-            incremented automatically, changed by a jump or a call
-
-       Memory Address Register (MAR)
-            holds the address currently placed on the address bus
-
-       Stack Pointer (SP)
-            points to the top of the stack, used by PUSH, POP, CALL and RET
-
-       Base Pointer (BP), Source Index (SI), Destination Index (DI)
-            used for indexed and based addressing, and by string instructions
-
-       Segment registers (CS, DS, SS, ES in the 8086)
-            hold the base of the code, data, stack and extra segments
+       ... and repeat, millions of times per second.
     ```
 
-    3. Instruction register (IR)
-    - Holds the instruction that has just been fetched, while the control unit decodes it. The programmer cannot access it.
-    - The `Memory Data Register (MDR)` or Memory Buffer Register works with it, holding the data being read from or written to memory.
-
-    4. Status register (flag register / PSW)
-    - Each bit records a fact about the last operation, or controls the processor.
+    Characteristics that describe a microprocessor
     ```
-       Status flags : Z (zero) , C (carry) , S (sign) , O (overflow) ,
-                      P (parity) , A (auxiliary carry)
-
-       Control flags: I (interrupt enable) , D (direction) , T (trap)
-    ```
-    - Conditional jumps test these bits, which is how `if` statements and loops are implemented in machine code.
-
-    Summary
-
-    | Type | Purpose | Examples |
-    |---|---|---|
-    | Data register | Hold operands and results | AX, BX, CX, DX, accumulator |
-    | Address register | Hold memory addresses | PC/IP, MAR, SP, BP, SI, DI |
-    | Instruction register | Hold the instruction being decoded | IR, MDR |
-    | Status register | Record flags and control the CPU | Flag register, PSW |
-
-    - Why registers matter to speed: a register access takes about `one clock cycle`, an L1 cache hit about 4, and a main-memory access more than 200. That is why compilers work so hard to keep the values a program uses most often in registers.
-
-3. **When does the parity bit occur in the microprocessors? What does it do?** *[SGFL Assistant General Engineer 2021 compact it 937 (ET: BUET)]*
-
-Answer: The `parity bit` (PF) is one of the status flags in the flag register. It reports whether the result of the last operation contains an `even` or an `odd` number of 1 bits.
-
-    When it is set
-    - After every `arithmetic or logical` operation performed by the ALU — ADD, SUB, AND, OR, XOR, CMP, INC, DEC and so on. It is not set by data-move instructions such as `MOV`.
-    ```
-       PF = 1  ->  the result has an EVEN number of 1 bits    (even parity)
-       PF = 0  ->  the result has an ODD  number of 1 bits    (odd parity)
-    ```
-    - In the Intel 8086 and 8085, the parity flag looks only at the `low-order 8 bits` of the result, even when the operation is 16-bit. This is a detail examiners like.
-
-    Examples
-    ```
-       Result = 0000 0011   ->  two 1s   -> even -> PF = 1
-       Result = 0000 0111   ->  three 1s -> odd  -> PF = 0
-       Result = 1010 1010   ->  four 1s  -> even -> PF = 1
-       Result = 0000 0000   ->  zero 1s  -> even -> PF = 1  (and ZF = 1 too)
+       Word size   : 8, 16, 32 or 64 bits - how much data it handles at once
+       Clock speed : in MHz or GHz - how many cycles per second
+       Address bus width : decides how much memory it can address
+       Instruction set   : RISC or CISC
+       Number of cores   : how many independent execution units
+       Cache size        : the fast memory built into the chip
     ```
 
-    What it does
-    - `Error detection in data communication.` The processor computes the parity of a byte and appends it as a ninth bit before transmitting. The receiver recomputes it; a mismatch means the byte was corrupted in transit. This is the classic use, in serial ports and modems.
-    - `Memory error checking.` Parity RAM stores one extra bit per byte, and the memory controller checks it on every read. A parity error signals corrupted memory.
-    - `Conditional branching.` The programmer can test it directly:
-    ```
-       JP  / JPE   jump if parity even  (PF = 1)
-       JNP / JPO   jump if parity odd   (PF = 0)
-    ```
-    - `Counting bits` — used in some algorithms as a fast way to know the parity of a byte without counting manually.
+    - It is `general purpose`: it runs an operating system and any program loaded into it, which is why RAM, ROM and I/O chips must be added around it. A `microcontroller`, by contrast, has all of those already on the same chip and runs one fixed embedded program.
 
-    How it is generated in hardware
-    - By XOR-ing all the bits of the result together. An even number of 1s gives 0 from the XOR chain, which is inverted to give PF = 1.
+3. **Microprocessor কি? এর আবিষ্কারে তথ্য ও যোগাযোগ প্রযুক্তিতে কি ধরনের অগ্রগতি সাধিত হয়েছে ব্যাখ্যা করুন।** *[DMLC Assistant Teacher (ICT) 2021 compact it 827 (ET: N/A)]*
+
+Answer: (Answered in English, as required for IT topics.) What a microprocessor is
+    - A `microprocessor` is a single integrated circuit containing the complete CPU — ALU, control unit and registers — that fetches, decodes and executes instructions.
+    - The first was the `Intel 4004` (1971): a 4-bit chip with 2,300 transistors at 740 kHz; a modern processor has tens of billions of transistors at several GHz.
     ```
-       D7 --|\
-            | ))--+
-       D6 --|/    |
-                  +--|\
-       D5 --|\    |  | ))o--- PF
-            | ))--+  |/
-       D4 --|/       (chain of XOR gates, then an inverter)
-       ...
+       ALU           : arithmetic and logic operations
+       Control unit  : decodes instructions, generates timing signals
+       Registers     : PC, IR, accumulator, flags, general purpose
     ```
 
-    Limitation
-    - Parity detects `any odd number` of bit errors but misses an `even` number. If two bits flip, the parity is unchanged and the error goes unnoticed. It also cannot say `which` bit was wrong, so it cannot correct anything.
-    - Stronger schemes are used where that matters: `CRC` for communication and `Hamming code` or `ECC` for memory, which can correct a single-bit error and detect a double-bit one.
+    Advances it brought to ICT
+    - Miniaturisation and the PC: putting the whole CPU on one chip moved computing from room-sized institutional machines to every desk and home.
+    - Falling cost, rising power: Moore's law (transistors doubling roughly every 2 years) made computing cheap enough for ordinary people — the single biggest driver of ICT's spread.
+    - Telecom and the Internet: routers, switches, modems and digital exchanges are all microprocessor-based, making packet switching and the Internet practical.
+    - Mobile and embedded computing: a smartphone is a microprocessor with a radio (mobile banking, bKash/Nagad, video calling); microcontrollers now run washing machines, cars, medical devices and industrial plants — most processors made today go into embedded systems, not PCs.
+    - Automation, new services and AI: PLCs, CNC and robots raised manufacturing productivity; e-governance, online banking, e-commerce and telemedicine emerged; in Bangladesh this underpins Digital Bangladesh (NID, e-passport, mobile financial services); modern processors/GPUs also made machine learning and big data practical.
 
-    - The other status flags for comparison: `ZF` (result is zero), `CF` (carry out of the MSB), `SF` (sign, copies the MSB), `OF` (signed overflow) and `AF` (auxiliary carry, used in BCD arithmetic).
+    Cost of the advance
+    - New risks: cybercrime, privacy loss, the digital divide, e-waste, and dependence on foreign chip supply chains.
 
-4. **১২. 8086 মাইক্রোপ্রসেসর এর Flag Register কত বিটের?** *[BPSC Ministry of Women and Children Affairs Assistant Programmer (CSE) 2021 compact it 942 (ET: N/A)]*
+    - Summary: the microprocessor turned computing from a rare institutional resource into a cheap component usable anywhere — the PC, the Internet, mobile phones, embedded automation and AI all followed from that one change.
 
-Answer: (Answered in English, as required for IT topics.) The flag register of the Intel 8086 is `16 bits` wide.
+4. **What is Microprocessor? Explain basic component of Microprocessor.** *[SPCBL Assistant Maintenance Engineer 20.11.2021 compact it 868-869 (ET: N/A)]*
 
-    - Of those 16 bits, only `9` are actually used — `6 status flags` and `3 control flags`. The remaining 7 bits are undefined and reserved.
+Answer: A `microprocessor` is a single integrated circuit containing the complete central processing unit of a computer — the arithmetic logic unit, the control unit and the registers. It fetches instructions from memory, decodes them and executes them, and it is often called the brain of the computer.
+
+    Basic components
+
+    1. Arithmetic Logic Unit (ALU)
+    - Performs every calculation and comparison.
     ```
-       Bit  15 14 13 12 11 10  9  8  7  6  5  4  3  2  1  0
-             -  -  -  -  OF DF IF TF SF ZF  - AF  - PF  - CF
+       Arithmetic : ADD, SUB, MUL, DIV, INC, DEC
+       Logical    : AND, OR, NOT, XOR
+       Comparison and shift operations
     ```
+    - It is purely combinational — it holds nothing itself; operands come from registers and results go back to them.
+    - It also produces the `flags` (zero, carry, sign, overflow, parity) that later instructions test.
 
-    Status flags — set by the ALU to report the result
+    2. Control Unit (CU)
+    - Directs every other part but computes nothing itself.
     ```
-       CF (bit 0)  Carry     : a carry out of, or borrow into, the MSB
-       PF (bit 2)  Parity    : 1 if the low byte has an EVEN number of 1s
-       AF (bit 4)  Auxiliary : carry from bit 3 to bit 4, used in BCD arithmetic
-       ZF (bit 6)  Zero      : 1 if the result is zero
-       SF (bit 7)  Sign      : copies the MSB; 1 means negative
-       OF (bit 11) Overflow  : 1 if a signed result is out of range
+       Fetches the instruction pointed to by the program counter
+       Decodes it to determine the operation and the operands
+       Generates the timing and control signals for the ALU, the registers,
+           memory and I/O
+       Manages the buses and handles interrupts
     ```
+    - It may be `hardwired` (fast, used in RISC) or `microprogrammed` (flexible, used in CISC).
 
-    Control flags — set by the programmer to control the CPU
+    3. Registers
+    - Very fast internal storage — one clock cycle to access, against hundreds for main memory.
     ```
-       TF (bit 8)  Trap      : 1 puts the CPU in single-step mode, for debugging
-       IF (bit 9)  Interrupt : 1 enables maskable interrupts (STI / CLI)
-       DF (bit 10) Direction : 0 = forward, 1 = backward for string instructions
-                               (CLD / STD)
-    ```
-
-    - The register is also called the `PSW` (Program Status Word). It is saved on the stack by `PUSHF` and restored by `POPF`, and it is pushed automatically whenever an interrupt occurs, so the flags survive the interrupt service routine.
-    - For comparison, the `8085` has an 8-bit flag register with only 5 flags: S, Z, AC, P and CY.
-
-5. **What is Register? Write down the name of 5 CPU Register.** *[BPSC Assistant Maintenance Engineer (CSE) 2020 compact it 1018 (ET: N/A)]*
-
-Answer: A `register` is a very small, very fast storage location inside the CPU, used to hold data, addresses and instructions while they are being processed. A register access takes about one clock cycle, against hundreds for main memory, which is why registers exist at all.
-
-    Names of five CPU registers
-
-    1. Program Counter (PC), also called the Instruction Pointer (IP)
-    - Holds the `address of the next instruction` to be fetched.
-    - It is incremented automatically after each fetch, and loaded with a new value by a jump, branch, call or interrupt.
-
-    2. Instruction Register (IR)
-    - Holds the `instruction that has just been fetched`, while the control unit decodes it.
-    - Not accessible to the programmer; it is used only inside the fetch-decode cycle.
-
-    3. Accumulator (AC / AX)
-    - The main `working register` for the ALU. One operand is usually taken from it and the result is usually placed back in it.
-    - Used heavily in arithmetic, logic and I/O operations.
-
-    4. Memory Address Register (MAR) and Memory Data Register (MDR)
-    - `MAR` holds the address currently placed on the address bus.
-    - `MDR` (also called the Memory Buffer Register) holds the data being read from or written to that address.
-    - Together they are the CPU's interface to memory.
-
-    5. Flag Register (Status register / PSW)
-    - Each bit records a fact about the last operation, or controls the processor.
-    ```
-       Status : Z (zero) , C (carry) , S (sign) , O (overflow) ,
-                P (parity) , A (auxiliary carry)
-       Control: I (interrupt enable) , D (direction) , T (trap)
-    ```
-    - Conditional jumps test these bits, which is how `if` statements and loops are implemented in machine code.
-
-    Others worth naming
-    ```
-       Stack Pointer (SP)     : points to the top of the stack, used by
-                                PUSH, POP, CALL and RET
-       Base Pointer (BP)      : points to the current stack frame
-       General-purpose (BX, CX, DX) : hold operands, counters and addresses
-       Index registers (SI, DI)     : used by string and array operations
-       Segment registers (CS, DS, SS, ES) : segment base addresses in the 8086
+       Program Counter (PC)      : address of the next instruction
+       Instruction Register (IR) : the instruction currently being decoded
+       Accumulator (AC)          : main working register for the ALU
+       MAR / MDR                 : memory address and data buffers
+       General-purpose registers : AX, BX, CX, DX
+       Stack Pointer (SP)        : top of the stack
+       Flag register             : status and control bits
     ```
 
-    Classification
-
-    | Type | Purpose | Examples |
-    |---|---|---|
-    | Data register | Hold operands and results | Accumulator, AX, BX, CX, DX |
-    | Address register | Hold memory addresses | PC, MAR, SP, BP, SI, DI |
-    | Instruction register | Hold the current instruction | IR |
-    | Status register | Record flags | Flag register, PSW |
-
-    - Why they matter to performance: register access is roughly `200 times` faster than a main-memory access, which is why a compiler's most important optimisation is keeping the values a program uses most often in registers rather than in memory.
-
-6. **In an arithmetic operation the result has even number of 1s and for another operation the result is zero. Now write the the present status of the flag register.** *[DESCO Sub-Assistant Engineer (CSE) 2019 compact it 1120-1121 (ET: BUET)]*
-
-Answer: The question describes `two separate operations`, so the flags must be read for each. The flag register concerned is the 8085/8086 status set.
+    4. Buses (the internal and external interconnect)
     ```
-       Z  (Zero)     = 1 if the result is zero
-       P  (Parity)   = 1 if the result has an EVEN number of 1 bits
-       S  (Sign)     = 1 if the result is negative (MSB = 1)
-       CY (Carry)    = 1 if a carry came out of the MSB
-       AC (Auxiliary): carry from bit 3 to bit 4
-       OV (Overflow) : signed overflow
+       Address bus : unidirectional, carries the location
+       Data bus    : bidirectional, carries the information
+       Control bus : carries read, write, clock, interrupt and reset signals
     ```
 
-    Operation 1 — the result has an even number of 1s
-    ```
-       Parity flag  P  = 1        even number of 1s -> parity EVEN -> PF = 1
+    5. Clock and timing circuit
+    - Supplies the pulse that synchronises every operation. Its frequency, in GHz, is the clock speed.
 
-       Zero flag    Z  = 0        the result is non-zero (it contains some 1s)
-       Sign flag    S  = depends on the MSB of that result
-       Carry flag   CY = depends on the operation
-    ```
-    - Example: result `0000 0011` has two 1s.
-    ```
-       P = 1  ,  Z = 0  ,  S = 0
-    ```
+    6. Instruction decoder
+    - Part of the control unit; translates the opcode into the specific set of control signals needed.
 
-    Operation 2 — the result is zero
+    7. Cache memory (in modern processors)
+    - Small, very fast memory built onto the chip, holding recently used instructions and data so the CPU is not forced to wait for main memory.
+
+    Block diagram
     ```
-       Result = 0000 0000
-
-       Zero flag    Z  = 1        the result is zero
-       Parity flag  P  = 1        zero has NO 1 bits, and 0 counts as EVEN
-       Sign flag    S  = 0        MSB is 0, so the result is positive
-       Carry flag   CY = 0        (unless the operation itself produced a carry,
-                                   for example FFH + 01H = 00H with CY = 1)
-       Auxiliary AC = 0
-    ```
-
-    Combined status
-
-    | Flag | Operation 1 (even number of 1s) | Operation 2 (result is zero) |
-    |---|---|---|
-    | Z (Zero) | 0 | `1` |
-    | P (Parity) | `1` | `1` |
-    | S (Sign) | 0 (assuming a positive result) | 0 |
-    | CY (Carry) | 0 | 0 |
-    | AC (Auxiliary) | 0 | 0 |
-
-    Flag register content for operation 2, in the 8085 layout
-    ```
-       Bit  7  6  5  4  3  2  1  0
-            S  Z  -  AC -  P  -  CY
-            0  1  0  0  0  1  0  0     = 44H
+         +-------------------------------------------------+
+         |                 MICROPROCESSOR                  |
+         |                                                 |
+         |  +----------+   +-------------+   +----------+  |
+         |  |   ALU    |<->|  Registers  |<->|  Cache   |  |
+         |  +----------+   +-------------+   +----------+  |
+         |        ^               ^                        |
+         |        |               |                        |
+         |  +-----+---------------+---------------------+  |
+         |  |  Control Unit  +  Instruction Decoder     |  |
+         |  +--------------------------------------------+ |
+         |                     ^                           |
+         |                  Clock                          |
+         +---------------------|---------------------------+
+                               |
+         Address bus  ---------+------- Data bus ------- Control bus
+                               |
+                        Memory and I/O devices
     ```
 
-    Points worth stating
-    - A zero result always sets `both Z and P`, because zero contains no 1 bits and zero is an even count. This is the key observation the question is testing.
-    - The carry flag is the one exception that can still be 1 with a zero result: `FFH + 01H = 00H` sets `Z = 1` and `CY = 1` together.
-    - These flags are what conditional jumps test — `JZ` (jump if zero), `JNZ`, `JPE` (jump if parity even), `JPO`, `JC`, `JNC` — which is how loops and `if` statements are built in machine code.
+    Working — the instruction cycle
+    ```
+       FETCH   : the CU uses the PC to read the next instruction into the IR
+       DECODE  : the instruction decoder works out what is required
+       EXECUTE : the ALU performs the operation on register data
+       STORE   : the result is written back, and the PC advances
+    ```
+
+    - Characteristics used to describe a microprocessor: `word size` (8, 16, 32, 64 bits), `clock speed`, `address bus width`, `instruction set` (RISC or CISC), `number of cores` and `cache size`.
 
 ### Bus Architecture (System/Data/USB) (4)
 
@@ -1787,120 +1787,6 @@ Answer: A `GPU (Graphics Processing Unit)` is a specialised processor with thous
 
     - The CPU and GPU work `together`: the CPU runs the operating system and decides what to do, then hands the large uniform number-crunching to the GPU.
 
-### 8086/8088 Architecture (2)
-
-1. **8086 microprocessor সম্বলিত একটি ডায়াগ্রাম বা ফিগার হতে ২টি পার্ট এর নাম উল্লেখ কর?** *[BTCL Junior Assistant Manager 2022 compact it 640 (ET: BUET)]*
-
-Answer: (Answered in English, as required for IT topics.) The 8086 architecture is divided into `two independent units`. Naming these two parts is what the question asks for.
-
-    The two main parts
-    ```
-       1. BIU  -  Bus Interface Unit
-       2. EU   -  Execution Unit
-    ```
-
-    ```
-       +--------------------------------------------------+
-       |                    8086 CPU                      |
-       |                                                  |
-       |   BUS INTERFACE UNIT (BIU)                       |
-       |   +------------------------------------------+   |
-       |   | Segment registers : CS  DS  SS  ES       |   |
-       |   | Instruction Pointer (IP)                 |   |
-       |   | Address adder (segment x 16 + offset)    |   |
-       |   | 6-byte instruction QUEUE                 |   |
-       |   +------------------------------------------+   |
-       |                    |                             |
-       |         instruction queue passes bytes down      |
-       |                    v                             |
-       |   EXECUTION UNIT (EU)                            |
-       |   +------------------------------------------+   |
-       |   | General registers : AX BX CX DX          |   |
-       |   | Pointer / index   : SP BP SI DI          |   |
-       |   | ALU (16-bit)                             |   |
-       |   | Flag register                            |   |
-       |   | Control unit / instruction decoder        |   |
-       |   +------------------------------------------+   |
-       +--------------------------------------------------+
-    ```
-
-    Bus Interface Unit (BIU)
-    - Handles all communication with memory and I/O — it drives the address, data and control buses.
-    - Contains the four `segment registers` (CS, DS, SS, ES) and the `instruction pointer (IP)`.
-    - Calculates the 20-bit physical address:
-    ```
-       Physical address = segment register x 16 + offset
-    ```
-    - Holds a `6-byte instruction queue`. While the EU is busy executing, the BIU fetches the next instructions in advance and fills this queue. This is `pipelining`, and it is the main reason the 8086 was faster than the 8085.
-
-    Execution Unit (EU)
-    - Takes instructions from the queue, decodes them and executes them.
-    - Contains the four general-purpose registers `AX, BX, CX, DX`, the pointer and index registers `SP, BP, SI, DI`, the `16-bit ALU`, the `flag register` and the control unit.
-    - It has no connection to the outside buses at all; whenever it needs data it asks the BIU.
-
-    Why the split matters
-    ```
-       Without the split : fetch, decode, execute, fetch, decode, execute ...
-       With the split    : the BIU fetches the NEXT instruction while the EU
-                           executes the CURRENT one -> the two overlap
-
-       Result : the bus is kept busy, idle time falls, and throughput rises.
-    ```
-    - The queue is flushed whenever a jump, call or interrupt changes the flow, because the prefetched bytes are then no longer the right ones.
-
-    - Short answer for the exam: the two parts are the `Bus Interface Unit (BIU)` and the `Execution Unit (EU)`.
-
-2. **What are the difference between 8086 and 8088 microprocessors? Mention the flags of 8086 micriprocessor.** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 1273-1275 (ET: N/A)]*
-
-Answer: Differences between the 8086 and 8088
-
-    Both were released by Intel in 1978-79 and are `software compatible` — the same machine code runs on either. The differences are all in the hardware interface.
-
-    | Point | 8086 | 8088 |
-    |---|---|---|
-    | External data bus | 16 bits (D0-D15) | `8 bits` (D0-D7) |
-    | Internal architecture | 16-bit | 16-bit (identical) |
-    | Instruction queue | `6 bytes` | `4 bytes` |
-    | Memory access | One 16-bit word per cycle | Two cycles needed for a 16-bit word |
-    | Speed | Faster | Slower, because of the narrow bus |
-    | Address bus | 20 bits, 1 MB | 20 bits, 1 MB (same) |
-    | Address/data multiplexing | AD0-AD15 | AD0-AD7; A8-A15 are address only |
-    | Memory organisation | Two banks, even and odd, selected by `BHE'` and A0 | A single bank; no BHE' pin |
-    | Pin 28 | `M/IO'` (high for memory) | `IO/M'` (inverted sense) |
-    | Pin 34 | `BHE'` (bank high enable) | `SSO` (status line) |
-    | Hardware cost | Higher — needs a 16-bit board | Lower — 8-bit peripherals could be reused |
-    | Used in | Later PCs and clones | The original IBM PC (1981) |
-
-    - IBM chose the 8088 for the first PC because its 8-bit external bus let them reuse cheap, widely available 8-bit support chips and memory boards, accepting the performance loss for lower cost; its queue is only 4 bytes because an 8-bit bus can't fill a 6-byte queue fast enough to justify one.
-
-    Flags of the 8086
-
-    The flag register is `16 bits` wide, of which `9` are used — 6 status flags and 3 control flags.
-    ```
-       Bit  15 14 13 12 11 10  9  8  7  6  5  4  3  2  1  0
-             -  -  -  -  OF DF IF TF SF ZF  - AF  - PF  - CF
-    ```
-
-    Status flags — set by the ALU to report the result
-    ```
-       CF (bit 0)  Carry     : carry out of, or borrow into, the MSB
-       PF (bit 2)  Parity    : 1 if the low byte has an EVEN number of 1s
-       AF (bit 4)  Auxiliary : carry from bit 3 to bit 4, used in BCD arithmetic
-       ZF (bit 6)  Zero      : 1 if the result is zero
-       SF (bit 7)  Sign      : copies the MSB; 1 means negative
-       OF (bit 11) Overflow  : 1 if a signed result is out of range
-    ```
-
-    Control flags — set by the programmer to control the CPU
-    ```
-       TF (bit 8)  Trap      : 1 = single-step mode, used by debuggers
-       IF (bit 9)  Interrupt : 1 enables maskable interrupts (STI / CLI)
-       DF (bit 10) Direction : 0 = forward, 1 = backward for string
-                               instructions (CLD / STD)
-    ```
-
-    - The register is saved/restored by `PUSHF`/`POPF` and pushed automatically on an interrupt, so flags survive an ISR; `status flags are set BY the processor to report a result, control flags are set BY the programmer to control it`.
-
 ### I/O & Peripheral Interfacing (DMA, PPI, SPI) (3)
 
 1. **Explain the necessary steps to communicate through a programmable peripheral interfacing device (8255 Microprocessor).** *[BPSC (Ministry of Home Affairs) Assistant Database Administrator (ICT) 2022 compact it 672 (ET: N/A)]*
@@ -2107,6 +1993,120 @@ Answer: What SPI is
     ```
 
     - Compared with `I2C`: SPI is faster and full duplex but needs more pins; I2C needs only 2 wires and addresses up to 127 devices, but is slower and half duplex. SPI is used for SD cards, displays, ADCs and flash memory; I2C for slow sensors and EEPROMs.
+
+### 8086/8088 Architecture (2)
+
+1. **8086 microprocessor সম্বলিত একটি ডায়াগ্রাম বা ফিগার হতে ২টি পার্ট এর নাম উল্লেখ কর?** *[BTCL Junior Assistant Manager 2022 compact it 640 (ET: BUET)]*
+
+Answer: (Answered in English, as required for IT topics.) The 8086 architecture is divided into `two independent units`. Naming these two parts is what the question asks for.
+
+    The two main parts
+    ```
+       1. BIU  -  Bus Interface Unit
+       2. EU   -  Execution Unit
+    ```
+
+    ```
+       +--------------------------------------------------+
+       |                    8086 CPU                      |
+       |                                                  |
+       |   BUS INTERFACE UNIT (BIU)                       |
+       |   +------------------------------------------+   |
+       |   | Segment registers : CS  DS  SS  ES       |   |
+       |   | Instruction Pointer (IP)                 |   |
+       |   | Address adder (segment x 16 + offset)    |   |
+       |   | 6-byte instruction QUEUE                 |   |
+       |   +------------------------------------------+   |
+       |                    |                             |
+       |         instruction queue passes bytes down      |
+       |                    v                             |
+       |   EXECUTION UNIT (EU)                            |
+       |   +------------------------------------------+   |
+       |   | General registers : AX BX CX DX          |   |
+       |   | Pointer / index   : SP BP SI DI          |   |
+       |   | ALU (16-bit)                             |   |
+       |   | Flag register                            |   |
+       |   | Control unit / instruction decoder        |   |
+       |   +------------------------------------------+   |
+       +--------------------------------------------------+
+    ```
+
+    Bus Interface Unit (BIU)
+    - Handles all communication with memory and I/O — it drives the address, data and control buses.
+    - Contains the four `segment registers` (CS, DS, SS, ES) and the `instruction pointer (IP)`.
+    - Calculates the 20-bit physical address:
+    ```
+       Physical address = segment register x 16 + offset
+    ```
+    - Holds a `6-byte instruction queue`. While the EU is busy executing, the BIU fetches the next instructions in advance and fills this queue. This is `pipelining`, and it is the main reason the 8086 was faster than the 8085.
+
+    Execution Unit (EU)
+    - Takes instructions from the queue, decodes them and executes them.
+    - Contains the four general-purpose registers `AX, BX, CX, DX`, the pointer and index registers `SP, BP, SI, DI`, the `16-bit ALU`, the `flag register` and the control unit.
+    - It has no connection to the outside buses at all; whenever it needs data it asks the BIU.
+
+    Why the split matters
+    ```
+       Without the split : fetch, decode, execute, fetch, decode, execute ...
+       With the split    : the BIU fetches the NEXT instruction while the EU
+                           executes the CURRENT one -> the two overlap
+
+       Result : the bus is kept busy, idle time falls, and throughput rises.
+    ```
+    - The queue is flushed whenever a jump, call or interrupt changes the flow, because the prefetched bytes are then no longer the right ones.
+
+    - Short answer for the exam: the two parts are the `Bus Interface Unit (BIU)` and the `Execution Unit (EU)`.
+
+2. **What are the difference between 8086 and 8088 microprocessors? Mention the flags of 8086 micriprocessor.** *[Bangladesh Bank Assistant Maintenance Engineer 2011 compact it 1273-1275 (ET: N/A)]*
+
+Answer: Differences between the 8086 and 8088
+
+    Both were released by Intel in 1978-79 and are `software compatible` — the same machine code runs on either. The differences are all in the hardware interface.
+
+    | Point | 8086 | 8088 |
+    |---|---|---|
+    | External data bus | 16 bits (D0-D15) | `8 bits` (D0-D7) |
+    | Internal architecture | 16-bit | 16-bit (identical) |
+    | Instruction queue | `6 bytes` | `4 bytes` |
+    | Memory access | One 16-bit word per cycle | Two cycles needed for a 16-bit word |
+    | Speed | Faster | Slower, because of the narrow bus |
+    | Address bus | 20 bits, 1 MB | 20 bits, 1 MB (same) |
+    | Address/data multiplexing | AD0-AD15 | AD0-AD7; A8-A15 are address only |
+    | Memory organisation | Two banks, even and odd, selected by `BHE'` and A0 | A single bank; no BHE' pin |
+    | Pin 28 | `M/IO'` (high for memory) | `IO/M'` (inverted sense) |
+    | Pin 34 | `BHE'` (bank high enable) | `SSO` (status line) |
+    | Hardware cost | Higher — needs a 16-bit board | Lower — 8-bit peripherals could be reused |
+    | Used in | Later PCs and clones | The original IBM PC (1981) |
+
+    - IBM chose the 8088 for the first PC because its 8-bit external bus let them reuse cheap, widely available 8-bit support chips and memory boards, accepting the performance loss for lower cost; its queue is only 4 bytes because an 8-bit bus can't fill a 6-byte queue fast enough to justify one.
+
+    Flags of the 8086
+
+    The flag register is `16 bits` wide, of which `9` are used — 6 status flags and 3 control flags.
+    ```
+       Bit  15 14 13 12 11 10  9  8  7  6  5  4  3  2  1  0
+             -  -  -  -  OF DF IF TF SF ZF  - AF  - PF  - CF
+    ```
+
+    Status flags — set by the ALU to report the result
+    ```
+       CF (bit 0)  Carry     : carry out of, or borrow into, the MSB
+       PF (bit 2)  Parity    : 1 if the low byte has an EVEN number of 1s
+       AF (bit 4)  Auxiliary : carry from bit 3 to bit 4, used in BCD arithmetic
+       ZF (bit 6)  Zero      : 1 if the result is zero
+       SF (bit 7)  Sign      : copies the MSB; 1 means negative
+       OF (bit 11) Overflow  : 1 if a signed result is out of range
+    ```
+
+    Control flags — set by the programmer to control the CPU
+    ```
+       TF (bit 8)  Trap      : 1 = single-step mode, used by debuggers
+       IF (bit 9)  Interrupt : 1 enables maskable interrupts (STI / CLI)
+       DF (bit 10) Direction : 0 = forward, 1 = backward for string
+                               instructions (CLD / STD)
+    ```
+
+    - The register is saved/restored by `PUSHF`/`POPF` and pushed automatically on an interrupt, so flags survive an ISR; `status flags are set BY the processor to report a result, control flags are set BY the programmer to control it`.
 
 ### Cache Memory (1)
 
@@ -6819,7 +6819,7 @@ Answer: LDS — Load pointer using DS
    | `TEST` | Logical compare | dest AND src, result discarded | SF, ZF, PF set; CF, OF cleared |
    | `CLD` | Clear direction flag | DF <- 0, string ops go forward | DF only |
 
-## CPU Performance & Instruction Cycle (6)
+## CPU Performance & Instruction Cycle (7)
 
 1. **There was a CPU cycle math** *[PGCB Assistant Engineer (CSE) 17.05.2024 compact it 400 (ET: BUET)]*
 
@@ -7255,6 +7255,52 @@ Answer: Microprocessor speed depends on several factors together, not clock freq
    11. Software - well-optimised, multi-threaded code uses the hardware far better than poor code; background processes steal cycles.
 
    - Summary: `Speed = clock x IPC x cores`, all bounded by how fast the cache/memory can feed the processor.
+
+7. **A processor operates at a clock frequency of 500 MHz. The instruction mix for a benchmark program is given below. (i) Calculate the total CPU execution time. (ii) Calculate the processor performance in Million Instructions Per Second (MIPS).** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+
+   | Instruction Class | Instruction Count | Clock Cycles Per Instruction |
+   |---|---|---|
+   | A | 400 | 1 |
+   | B | 300 | 3 |
+   | C | 200 | 2 |
+   | D | 100 | 3 |
+
+   Answer: Use the CPU performance equation.
+   ```
+      Total clock cycles = SUM (Instruction count x CPI)
+      CPU time = Total clock cycles / Clock rate
+      MIPS     = Instruction count / (CPU time x 10^6)
+   ```
+
+   Step 1 - total clock cycles
+
+   | Class | Count | CPI | Cycles |
+   |---|---|---|---|
+   | A | 400 | 1 | 400 |
+   | B | 300 | 3 | 900 |
+   | C | 200 | 2 | 400 |
+   | D | 100 | 3 | 300 |
+   | Total | 1000 | - | 2000 |
+
+   Step 2 - (i) CPU execution time
+   ```
+      Clock rate   = 500 MHz = 500 x 10^6 Hz
+      Clock period = 1 / (500 x 10^6) = 2 ns
+      CPU time = 2000 cycles x 2 ns = 4000 ns
+               = 4 x 10^-6 s = 4 microseconds
+   ```
+
+   Step 3 - (ii) MIPS rating
+   ```
+      Average CPI = 2000 / 1000 = 2
+      MIPS = Instruction count / (CPU time x 10^6)
+           = 1000 / (4 x 10^-6 x 10^6)
+           = 1000 / 4 = 250 MIPS
+
+      Check : MIPS = Clock rate / (CPI x 10^6)
+                   = (500 x 10^6) / (2 x 10^6) = 250 MIPS
+   ```
+   - CPU execution time = 4 microseconds and the processor performance = 250 MIPS.
 
 ## Multi-Core & Multi-Threading (5)
 

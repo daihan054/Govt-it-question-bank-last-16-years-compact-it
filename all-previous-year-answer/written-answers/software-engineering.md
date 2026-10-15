@@ -1,8 +1,8 @@
 <!-- TOC START -->
-**Table of Contents** — 15 subtopics · 157 questions
+**Table of Contents** — 15 subtopics · 158 questions
 
 - [SDLC Phases & Models (48)](#sdlc-phases--models-48)
-- [Software Testing & Evaluation (41)](#software-testing--evaluation-41)
+- [Software Testing & Evaluation (42)](#software-testing--evaluation-42)
 - [UML Diagrams (Class, Use Case, Sequence) (14)](#uml-diagrams-class-use-case-sequence-14)
 - [Software Architecture & Design Patterns (MVC) (13)](#software-architecture--design-patterns-mvc-13)
 - [Software Requirements Engineering (10)](#software-requirements-engineering-10)
@@ -1951,7 +1951,7 @@ Answer:
     - 3. Rapid Feedback & Adaptability: Short sprint reviews allow immediate course correction based on client feedback, eliminating the risk of building unwanted features.
     - 4. Continuous QA: Testing occurs alongside coding in every sprint, preventing bug accumulation and last-minute release bottlenecks.
 
-## Software Testing & Evaluation (41)
+## Software Testing & Evaluation (42)
 
 1. **Explain the difference between Unit Testing and Integration Testing.** [SO IT 25-07-2026]
 
@@ -4838,6 +4838,39 @@ Answer: The test program below drives the sorting function and checks `two prope
 
 Answer:
     Penetration Testing (Ethical Hacking / Pen Testing) for a network service is an authorized simulated cyberattack performed on computer systems, network devices, and service ports to identify, safely exploit, and report security vulnerabilities (such as open ports, misconfigurations, and outdated protocols) before malicious attackers can exploit them.
+
+42. **Match each testing scenario in the following table with the appropriate testing type from the options given below. (A) Unit Testing (B) Integration Testing (C) Acceptance Testing (D) System Testing (E) Regression Testing** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+
+    | Scenario Description | Type |
+    |---|---|
+    | Testing individual components or modules independently. | |
+    | Testing the software with real-world scenarios to verify whether it satisfies end-user needs before final release. | |
+    | Re-testing modified software to ensure that existing functionality remains unaffected. | |
+    | Validating whether the complete system meets user requirements. | |
+    | Verifying interactions between integrated components or modules. | |
+
+    Answer: Matching
+
+    | Scenario Description | Type |
+    |---|---|
+    | Testing individual components or modules independently. | (A) Unit Testing |
+    | Testing the software with real-world scenarios to verify whether it satisfies end-user needs before final release. | (C) Acceptance Testing |
+    | Re-testing modified software to ensure that existing functionality remains unaffected. | (E) Regression Testing |
+    | Validating whether the complete system meets user requirements. | (D) System Testing |
+    | Verifying interactions between integrated components or modules. | (B) Integration Testing |
+
+    Reason, one line each
+    - Unit testing: the smallest testable part (a function or a class) is tested alone by the developer, using stubs and drivers.
+    - Integration testing: modules that already passed unit testing are joined and the interfaces between them are checked.
+    - System testing: the complete integrated product is tested as a whole against the specified requirements, in an environment close to production.
+    - Acceptance testing: the customer or end user runs real business scenarios (UAT) and decides whether the software can be released.
+    - Regression testing: after any change or bug fix, the old test cases are run again to confirm that nothing which used to work has broken.
+
+    Order of execution
+    ```
+       Unit -> Integration -> System -> Acceptance
+       (Regression runs again after every change, at any level)
+    ```
 
 ## UML Diagrams (Class, Use Case, Sequence) (14)
 

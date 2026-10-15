@@ -1,5 +1,5 @@
 <!-- TOC START -->
-**Table of Contents** — 12 subtopics · 68 questions
+**Table of Contents** — 12 subtopics · 69 questions
 
 - [Artificial Intelligence & Machine Learning (23)](#artificial-intelligence--machine-learning-23)
   - [Cybersecurity & Information Security (6)](#cybersecurity--information-security-6)
@@ -18,8 +18,8 @@
 - [Generative AI & Explainable AI (XAI) (5)](#generative-ai--explainable-ai-xai-5)
 - [Supervised Learning (Decision Trees) (4)](#supervised-learning-decision-trees-4)
 - [Advanced Machine Learning & Deep Learning (RL, DL, Federated Learning) (3)](#advanced-machine-learning--deep-learning-rl-dl-federated-learning-3)
+- [Overfitting, Underfitting & Model Generalization (3)](#overfitting-underfitting--model-generalization-3)
 - [Search Algorithms (Informed vs Uninformed Search) (2)](#search-algorithms-informed-vs-uninformed-search-2)
-- [Overfitting, Underfitting & Model Generalization (2)](#overfitting-underfitting--model-generalization-2)
 - [Association Rule Learning (Market Basket Analysis) (1)](#association-rule-learning-market-basket-analysis-1)
 - [Clustering & Unsupervised Learning (K-Means, Hierarchical) (1)](#clustering--unsupervised-learning-k-means-hierarchical-1)
 
@@ -1193,45 +1193,7 @@ Answer: Ensemble learning combines several base models so that the group perform
    - Why it works: individual weak learners make different mistakes, so combining them cancels much of that error out.
    - Trade-off: an ensemble is slower to train and harder to interpret than a single model.
 
-## Search Algorithms (Informed vs Uninformed Search) (2)
-
-1. **Write down the difference between informed and uninformed search algorithm.** *[DPDC Junior Assistant Manager (JAM) 27.06.2025 compact it 1440 (ET: BUET)]*
-
-Answer: Uninformed search explores the state space blindly using only the problem definition, while informed search uses extra domain knowledge — a heuristic — to move towards the goal faster.
-
-   | Point | Uninformed (Blind) Search | Informed (Heuristic) Search |
-   |---|---|---|
-   | Domain knowledge | None beyond the problem definition | Uses a heuristic function `h(n)` |
-   | Direction | Explores in a fixed pattern | Explores towards the goal |
-   | Efficiency | Slow, expands many nodes | Faster, expands far fewer nodes |
-   | Time and space cost | High | Comparatively low |
-   | Optimality | BFS and UCS give an optimal path | A* is optimal if `h(n)` is admissible |
-   | Examples | BFS, DFS, Uniform Cost Search, Depth Limited Search, Iterative Deepening | Greedy Best First Search, A*, AO* |
-
-   - In A*, `f(n) = g(n) + h(n)`, where `g(n)` is the cost already spent and `h(n)` is the estimated cost still to go.
-   - A heuristic is admissible when it never overestimates the true remaining cost. Only then is A* guaranteed optimal.
-   - Example: finding a route from Dhaka to Chittagong. BFS checks roads in every direction blindly; A* uses straight-line distance as `h(n)` and heads south-east from the start.
-
-2. **How $\alpha$-$\beta$ pruning is better than minimax search in game planning?** *[ICT Ministry Assistant Programmer 2017 compact it 1243 (ET: N/A)]*
-
-Answer: Alpha-beta pruning is minimax with a cut-off rule. It returns exactly the same move as minimax but skips branches that cannot change the result.
-
-   How it works
-   - Alpha (α) — the best score the Maximizer can guarantee so far. Starts at `−∞`.
-   - Beta (β) — the best score the Minimizer can guarantee so far. Starts at `+∞`.
-   - When `α ≥ β` at a node, the remaining children of that node are pruned, because neither player would ever allow that line to be reached.
-   - A cut at a MAX node is a beta-cutoff; a cut at a MIN node is an alpha-cutoff.
-
-   Why it is better than plain minimax
-   - Minimax must evaluate every node of the game tree; alpha-beta skips large parts of it.
-   - Time complexity drops from `O(b^d)` to `O(b^(d/2))` in the best case, where `b` is the branching factor and `d` the depth.
-   - That effectively doubles the search depth reachable in the same time, so the engine looks further ahead and plays stronger.
-   - Fewer nodes are stored, so memory use also falls.
-   - Accuracy is not lost — the chosen move is identical to plain minimax, since only branches that cannot affect the decision are removed.
-
-   - Its gain depends on move ordering. If the best move is examined first, pruning is maximum; with the worst ordering it degrades to plain minimax. Engines therefore use heuristics to try promising moves first.
-
-## Overfitting, Underfitting & Model Generalization (2)
+## Overfitting, Underfitting & Model Generalization (3)
 
 1. **In machine learning. What will happen, when a machine is highly trained up a slight trained up?** *[BPDB Assistant Engineer (CSE) 10.05.2024 compact it 395 (ET: BUET)]*
 
@@ -1272,6 +1234,73 @@ Answer: Training a model too much causes overfitting, and training it too little
      - Dropout (neural networks)
      - Early stopping when validation error starts to rise
      - k-fold cross-validation to check generalization
+
+3. **Define overfitting in machine learning. Explain the ways of reducing training dataset in prediction model.** *[BPDB Assistant Engineer (CSE) 09.10.2026 (ET: N/A)]*
+
+   Answer: Overfitting happens when a model learns the training data too well. It memorises the noise and the random details instead of the general pattern, so it gives very high training accuracy but poor accuracy on new (test) data.
+
+   How to spot it
+   ```
+      Error
+        |  \                       validation error (rises again)
+        |   \                  ___/
+        |    \________________/
+        |             \_________   training error (keeps falling)
+        +------------------------------- model complexity
+                  best fit point
+   ```
+
+   Ways of reducing / reshaping the training data
+   - Feature selection: keep only the relevant attributes and drop the noisy ones, so the model has fewer things to memorise.
+   - Dimensionality reduction (PCA): compress many correlated features into a few principal components; the dataset becomes smaller but keeps most of the information.
+   - Sampling: train on a representative sample (random or stratified) instead of the full dataset when it is very large.
+   - Data cleaning: remove duplicate rows, outliers and mislabelled records, because these are exactly what the model memorises.
+   - Train-validation-test split or k-fold cross-validation: part of the data is held back, so the model is always judged on unseen data.
+
+   Other ways to control overfitting
+   - More or augmented data: add real samples, or create new ones by rotation, flip, crop or adding noise.
+   - Regularization: L1 (Lasso) pushes weak weights to zero, L2 (Ridge) shrinks them, so the model stays simple.
+   - Early stopping: stop training as soon as the validation error starts rising.
+   - Pruning in decision trees and Dropout in neural networks: cut branches or switch off neurons to reduce model complexity.
+   - Ensemble methods (bagging, random forest): average many models so individual errors cancel out.
+
+## Search Algorithms (Informed vs Uninformed Search) (2)
+
+1. **Write down the difference between informed and uninformed search algorithm.** *[DPDC Junior Assistant Manager (JAM) 27.06.2025 compact it 1440 (ET: BUET)]*
+
+Answer: Uninformed search explores the state space blindly using only the problem definition, while informed search uses extra domain knowledge — a heuristic — to move towards the goal faster.
+
+   | Point | Uninformed (Blind) Search | Informed (Heuristic) Search |
+   |---|---|---|
+   | Domain knowledge | None beyond the problem definition | Uses a heuristic function `h(n)` |
+   | Direction | Explores in a fixed pattern | Explores towards the goal |
+   | Efficiency | Slow, expands many nodes | Faster, expands far fewer nodes |
+   | Time and space cost | High | Comparatively low |
+   | Optimality | BFS and UCS give an optimal path | A* is optimal if `h(n)` is admissible |
+   | Examples | BFS, DFS, Uniform Cost Search, Depth Limited Search, Iterative Deepening | Greedy Best First Search, A*, AO* |
+
+   - In A*, `f(n) = g(n) + h(n)`, where `g(n)` is the cost already spent and `h(n)` is the estimated cost still to go.
+   - A heuristic is admissible when it never overestimates the true remaining cost. Only then is A* guaranteed optimal.
+   - Example: finding a route from Dhaka to Chittagong. BFS checks roads in every direction blindly; A* uses straight-line distance as `h(n)` and heads south-east from the start.
+
+2. **How $\alpha$-$\beta$ pruning is better than minimax search in game planning?** *[ICT Ministry Assistant Programmer 2017 compact it 1243 (ET: N/A)]*
+
+Answer: Alpha-beta pruning is minimax with a cut-off rule. It returns exactly the same move as minimax but skips branches that cannot change the result.
+
+   How it works
+   - Alpha (α) — the best score the Maximizer can guarantee so far. Starts at `−∞`.
+   - Beta (β) — the best score the Minimizer can guarantee so far. Starts at `+∞`.
+   - When `α ≥ β` at a node, the remaining children of that node are pruned, because neither player would ever allow that line to be reached.
+   - A cut at a MAX node is a beta-cutoff; a cut at a MIN node is an alpha-cutoff.
+
+   Why it is better than plain minimax
+   - Minimax must evaluate every node of the game tree; alpha-beta skips large parts of it.
+   - Time complexity drops from `O(b^d)` to `O(b^(d/2))` in the best case, where `b` is the branching factor and `d` the depth.
+   - That effectively doubles the search depth reachable in the same time, so the engine looks further ahead and plays stronger.
+   - Fewer nodes are stored, so memory use also falls.
+   - Accuracy is not lost — the chosen move is identical to plain minimax, since only branches that cannot affect the decision are removed.
+
+   - Its gain depends on move ordering. If the best move is examined first, pruning is maximum; with the worst ordering it degrades to plain minimax. Engines therefore use heuristics to try promising moves first.
 
 ## Association Rule Learning (Market Basket Analysis) (1)
 
