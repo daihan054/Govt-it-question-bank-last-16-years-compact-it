@@ -257,14 +257,27 @@ Cost is proportional to area, and the length is the same, so cost ∝ width:
    0.24p + 0.76(12 - p) = 6.52  ->  9.12 - 0.52p = 6.52  ->  p = 5 potatoes
 ```
 
-```mermaid
-flowchart LR
-    A["Word problem"] --> B["Let unknown = x"]
-    B --> C["Write equations"]
-    C --> D["Use an identity if possible"]
-    D --> E["Solve"]
-    E --> F["Check in the original sentence"]
-```
+| Step | What to do |
+|---|---|
+| 1 | **Let the unknown = x** — and write down in words exactly what x stands for |
+| 2 | **Translate each sentence into an equation** |
+| 3 | **Solve** — substitution or elimination for two unknowns |
+| 4 | **Check the answer against the original wording**, not against your own equation |
+
+**Identities worth knowing by heart**, because they turn long factorisations into one line:
+- **(a + b)² = a² + 2ab + b²** · **(a − b)² = a² − 2ab + b²**
+- **a² − b² = (a + b)(a − b)**
+- **a³ + b³ = (a + b)(a² − ab + b²)** · **a³ − b³ = (a − b)(a² + ab + b²)**
+- **a² + b² = (a + b)² − 2ab = (a − b)² + 2ab**
+- **(a + b)³ = a³ + b³ + 3ab(a + b)**
+
+**The substitution questions that recur:** given **a + 1/a = k**, then
+**a² + 1/a² = k² − 2** and **a³ + 1/a³ = k³ − 3k**.
+
+**Quadratic equation ax² + bx + c = 0:**
+**x = [−b ± √(b² − 4ac)] / 2a**, with **sum of roots = −b/a** and **product = c/a**.
+The **discriminant b² − 4ac** decides the nature: **> 0** two real distinct roots,
+**= 0** equal roots, **< 0** complex roots.
 Most exam algebra is one identity plus one equation — spotting the identity is the whole trick.
 
 ### Shortcuts & tricks
@@ -533,14 +546,31 @@ Shortcut for x% increase of each side: area change = `2x + x^2/100` %. For 10%: 
    V = (1/2)(a)(2a)(10) = 10a^2 = 40  ->  a = 2 mm, so the sides are 2 and 4 mm
 ```
 
-```mermaid
-flowchart LR
-    G["Geometry question"] --> A["Is it 2-D?"]
-    A -->|"Yes"| B["Triangle / quad / circle formula"]
-    A -->|"No"| C["Solid: volume or surface area"]
-    B --> D["Check: right angle? use Pythagoras"]
-    B --> E["Check: percentage change? area scales by k^2"]
-```
+| Shape | Area | Perimeter / other |
+|---|---|---|
+| **Triangle** | **½ × base × height**; **Heron: √[s(s−a)(s−b)(s−c)]** | sum of angles **180°** |
+| **Equilateral triangle** | **(√3/4)a²** | height = **(√3/2)a** |
+| **Rectangle** | **l × b** | **2(l + b)**; diagonal **√(l²+b²)** |
+| **Square** | **a²** | **4a**; diagonal **a√2** |
+| **Circle** | **πr²** | circumference **2πr** |
+| **Parallelogram** | **base × height** | |
+| **Trapezium** | **½(a + b) × h** | |
+
+| Solid | Volume | Surface area |
+|---|---|---|
+| **Cube** | **a³** | **6a²**; diagonal **a√3** |
+| **Cuboid** | **lbh** | **2(lb + bh + hl)**; diagonal **√(l²+b²+h²)** |
+| **Cylinder** | **πr²h** | curved **2πrh**, total **2πr(r + h)** |
+| **Cone** | **⅓πr²h** | curved **πrl**, with **l = √(r²+h²)** |
+| **Sphere** | **⁴⁄₃πr³** | **4πr²** |
+| **Hemisphere** | **⅔πr³** | curved **2πr²**, total **3πr²** |
+
+**The scaling rule answers a whole family of questions:** if every length is multiplied by
+**k**, then **area is multiplied by k²** and **volume by k³**. So doubling the radius of a
+sphere makes the surface **4×** and the volume **8×**.
+
+**Pythagoras — a² + b² = c²** — and the triples worth recognising instantly:
+**3-4-5, 5-12-13, 8-15-17, 7-24-25**.
 Almost every geometry MCQ is one formula plus one of these two checks.
 
 ### Figure-based questions (no picture in the paper copy)
@@ -788,13 +818,29 @@ A scored 30% and failed by 15 marks; B scored 40% and got 35 more than the pass 
    More wins needed = 108 - 15 = 93
 ```
 
-```mermaid
-flowchart LR
-    P["Profit / loss question"] --> C["Fix CP = 100"]
-    C --> D["Apply profit% to get SP"]
-    D --> E["Apply discount% to get MP"]
-    E --> F["Read off the answer as a percentage"]
-```
+| Quantity | Formula |
+|---|---|
+| **Profit** | **SP − CP** |
+| **Profit %** | **(Profit / CP) × 100** — **always on the cost price** |
+| **SP from profit%** | **SP = CP × (100 + P%)/100** |
+| **CP from SP** | **CP = SP × 100/(100 + P%)** |
+| **Discount** | on the **marked price**: **SP = MP × (100 − d%)/100** |
+
+**The technique that makes these fast is to assume CP = 100**, because every figure then
+reads directly as a percentage.
+
+**The traps that are deliberately planted:**
+- **Profit % is calculated on CP, discount % on MP** — mixing the bases is the commonest
+  error.
+- **Selling two articles at the same price, one at +x% and one at −x%, always gives a NET
+  LOSS of x²/100 %**, never break-even.
+- **Successive discounts do not add:** 20% then 10% is **not** 30% but
+  **20 + 10 − (20×10)/100 = 28%**.
+- A **false weight** gives **gain % = (error / (true value − error)) × 100**.
+
+**Percentage change in general:** **increase then decrease by the same x%** leaves a **net
+decrease of x²/100 %**. And if a quantity rises by x%, to bring it back the reduction
+needed is **(100x)/(100 + x) %** — not x%.
 Assuming CP = 100 turns almost every profit–loss word problem into simple arithmetic.
 
 ### Shortcuts & tricks
@@ -924,13 +970,33 @@ Assuming CP = 100 turns almost every profit–loss word problem into simple arit
 ```
 **Example.** `A = {1,2,3}`, `B = {1,2,5}` → `A − B = {3}`, `B − A = {5}`, `A ∪ B = {1,2,3,5}`, `A ∩ B = {1,2}`.
 
-```mermaid
-flowchart TB
-    U["Universal set U"] --> O1["Only A = n(A) - n(AnB)"]
-    U --> O2["Both = n(AnB)"]
-    U --> O3["Only B = n(B) - n(AnB)"]
-    U --> O4["Neither = Total - n(AUB)"]
 ```
+        +-----------------------------------+  U
+        |   +-----------+                   |
+        |   |   A       |                   |
+        |   |      +----+------+            |
+        |   | only |  both     |  only      |
+        |   |  A   | A and B   |   B        |
+        |   +------+----+------+            |
+        |          |     B     |            |
+        |          +-----------+            |
+        |                     neither       |
+        +-----------------------------------+
+
+   only A = n(A) - n(A∩B)        only B = n(B) - n(A∩B)
+   n(A∪B) = n(A) + n(B) - n(A∩B)
+   neither = n(U) - n(A∪B)
+```
+
+**The subtraction in the union formula exists because the overlap would otherwise be
+counted twice** — that is the whole idea of inclusion-exclusion.
+
+**For three sets:**
+> **n(A∪B∪C) = n(A) + n(B) + n(C) − n(A∩B) − n(B∩C) − n(C∩A) + n(A∩B∩C)**
+
+**Other results that get asked:** a set with **n elements has 2ⁿ subsets** and
+**2ⁿ − 1 proper subsets**; **De Morgan: (A∪B)′ = A′∩B′** and **(A∩B)′ = A′∪B′**;
+two sets are **disjoint** when **n(A∩B) = 0**, in which case n(A∪B) = n(A) + n(B).
 A two-set Venn diagram has exactly these four regions; every two-set question asks for one of them.
 
 ### The counting formulas — the heart of exam questions
@@ -1049,13 +1115,30 @@ Steps to make any membership table:
 3. Union = 1 if either is 1; intersection = 1 only if both are 1; complement flips.
 4. Compare the two final columns.
 
-```mermaid
-flowchart LR
-    Q["Word problem with two groups"] --> T["Write n(A), n(B), n(A n B)"]
-    T --> U["n(AUB) = n(A) + n(B) - n(AnB)"]
-    U --> N["Neither = Total - n(AUB)"]
-    N --> R["Answer"]
-```
+| Step | What to do |
+|---|---|
+| 1 | **Write down n(A), n(B) and n(A∩B)** from the wording |
+| 2 | Apply **n(A∪B) = n(A) + n(B) − n(A∩B)** |
+| 3 | **Neither = n(U) − n(A∪B)** |
+| 4 | For “**only A**” use **n(A) − n(A∩B)**, not n(A) |
+
+**Reading the wording correctly is where marks are won or lost:**
+
+| The question says | It means |
+|---|---|
+| “both A and B” | **n(A∩B)** |
+| “A or B”, “at least one” | **n(A∪B)** |
+| “**only** A”, “A but not B” | **n(A) − n(A∩B)** |
+| “neither” | **n(U) − n(A∪B)** |
+| “exactly one” | **n(A) + n(B) − 2·n(A∩B)** |
+
+**Worked example:** in a class of **100**, **60** play cricket, **45** football and **25**
+both. Then **n(A∪B) = 60 + 45 − 25 = 80**, so **neither = 100 − 80 = 20**,
+**only cricket = 60 − 25 = 35**, **only football = 45 − 25 = 20**, and
+**exactly one = 35 + 20 = 55**.
+
+**A quick check:** only-A + both + only-B + neither must equal n(U) — here
+35 + 25 + 20 + 20 = 100. ✓
 Nearly every set question in these papers is this one chain, in some order.
 
 ### Common mistakes
@@ -1254,14 +1337,29 @@ This "the common members cancel" idea is the fastest route in every mixed-group 
 ### Ordering / inequality age questions
 "M is older than N but younger than O" → `n < m < o`, i.e. **o > m > n**. Translate each phrase into `<` or `>` and chain them. Any option that breaks the chain is false.
 
-```mermaid
-flowchart LR
-    A["Average given"] --> B["Convert to a TOTAL: sum = avg x count"]
-    B --> C["Add or remove members"]
-    C --> D["Divide again for the new average"]
-    E["Age problem"] --> F["Add or subtract the same t from everyone"]
-    F --> G["One equation per sentence"]
-```
+| Step | Why |
+|---|---|
+| 1 | **Turn every average into a total: sum = average × count** |
+| 2 | **Add or remove the members** the question describes |
+| 3 | **Divide by the new count** to get the new average |
+
+**Averages cannot be added or averaged directly — totals can.** That single idea solves
+almost every question in this topic.
+
+**The standard results:**
+- If a new member changes the average of **n** members by **d**, the new member’s value is
+  **old average + (n + 1)d**.
+- If replacing one member changes the average by **d**, the difference between the two
+  members is **n × d**.
+- Average of the first **n** natural numbers = **(n + 1)/2**.
+- Average speed for equal **distances** is the **harmonic mean**: **2ab/(a + b)** —
+  **not** (a + b)/2, which applies only to equal **times**.
+
+**Age problems** follow one rule: **every person ages by the same amount**, so if the
+difference between two ages is **d** now, it was **d** ten years ago and will be **d** in
+ten years — **the difference never changes**, only the ratio does. Let the present age be
+**x**, write the past as **x − t** and the future as **x + t**, and form the equation from
+the ratio given.
 Averages are handled through totals; ages are handled by shifting everyone equally.
 
 ### Common mistakes
@@ -1450,13 +1548,27 @@ Always work from the **inside out** — find `b` first.
    Count of n-digit numbers = 9 × 10^(n-1)    (3-digit: 900)
 ```
 
-```mermaid
-flowchart LR
-    A["Divisibility / remainder question"] --> B["Same remainder each time?"]
-    B -->|"Yes"| C["Answer = LCM + r"]
-    B -->|"No"| D["Set up n = dq + r and solve"]
-    E["Two numbers"] --> F["GCD x LCM = product"]
-```
+| Case | Answer |
+|---|---|
+| **Same remainder r each time** | **LCM(divisors) × k + r** |
+| **Divisor − remainder is the same each time** | **LCM(divisors) × k − (that common difference)** |
+| Largest number dividing a, b, c leaving the **same remainder** | **HCF of the differences** (a−b, b−c, c−a) |
+| Largest number dividing a, b, c **exactly** | **HCF(a, b, c)** |
+| Smallest number divisible by a, b, c | **LCM(a, b, c)** |
+
+**The key identity: HCF × LCM = product of the two numbers** (for two numbers only).
+
+**Divisibility tests worth memorising:**
+**2** last digit even · **3** digit sum divisible by 3 · **4** last **two** digits ·
+**5** ends in 0 or 5 · **6** by 2 **and** 3 · **8** last **three** digits ·
+**9** digit sum divisible by 9 · **11** difference of alternate digit sums divisible by 11.
+
+**Number of factors:** if **N = p^a × q^b × r^c**, the number of factors is
+**(a+1)(b+1)(c+1)**; their **sum** is **(p^(a+1)−1)/(p−1) × …**
+
+**Primes:** **1 is not prime**; **2 is the only even prime**; to test whether n is prime it
+is enough to divide by primes up to **√n**. **Unit-digit (cyclicity) questions** use the
+repeating pattern of the last digit, which has a cycle of length **4** for most digits.
 Almost every number-theory MCQ is either the LCM rule or the GCD×LCM product rule.
 
 ### Common mistakes
@@ -1651,14 +1763,26 @@ A system of independent parts, each working with probability R:
 ```
 Example: two parts with R = 0.9. Series → 0.81. Parallel → `1 − 0.1 × 0.1 = 0.99`. "At least one works" is the same complement idea as above.
 
-```mermaid
-flowchart LR
-    Q["Counting question"] --> O["Does the ORDER matter?"]
-    O -->|"Yes"| P["Permutation: nPr, n!"]
-    O -->|"No"| C["Combination: nCr"]
-    P --> T["Group together? -> block method"]
-    C --> A["At least one? -> total minus none"]
-```
+| Question | Use | Formula |
+|---|---|---|
+| **Does order matter?** → **yes** | **Permutation** | **nPr = n! / (n − r)!** |
+| **Does order matter?** → **no** | **Combination** | **nCr = n! / [r!(n − r)!]** |
+
+**The one-line test: an arrangement, a ranking, a seating or a password is a PERMUTATION;
+a selection, a committee, a team or a handshake is a COMBINATION.**
+
+**Standard results:**
+- **nCr = nC(n−r)** · **nC0 = nCn = 1** · **nPr = nCr × r!**
+- Arrangements of **n** distinct items = **n!**
+- With **repeated** items (like MISSISSIPPI): **n! / (p! q! r!)**
+- **Circular** arrangements = **(n − 1)!** — and **(n − 1)!/2** if clockwise and
+  anticlockwise count as the same (e.g. a necklace).
+- Items that **must stay together**: treat the block as **one item**, then multiply by the
+  arrangements **within** the block.
+- **“At least one”** is almost always easiest as **total − none**.
+
+**Worked example:** a committee of 3 from 5 men and 4 women with **at least one woman** =
+**9C3 − 5C3 = 84 − 10 = 74** — far quicker than adding the three separate cases.
 Deciding "order or not" first removes almost all the confusion.
 
 ### Permutation vs combination — comparison
@@ -1896,13 +2020,33 @@ Read it as: for every person x, if x is female and x is a parent, then there is 
 
 **Classic example to write in exams.** "All men are mortal. Socrates is a man. So Socrates is mortal." Propositional logic sees three unrelated letters p, q, r and cannot prove r. Predicate logic writes `∀x (Man(x) → Mortal(x))`, `Man(Socrates)` and derives `Mortal(Socrates)`.
 
-```mermaid
-flowchart LR
-    S["Statement"] --> P["Propositional: p, q and connectives"]
-    P --> T["Truth table: 2^n rows"]
-    T --> R["All T = tautology, all F = contradiction"]
-    S --> Q["Predicate: P(x) with for-all / there-exists"]
-```
+| Connective | Symbol | True when |
+|---|---|---|
+| **NOT** | **¬p** | p is false |
+| **AND** | **p ∧ q** | **both** are true |
+| **OR** | **p ∨ q** | **at least one** is true |
+| **IMPLIES** | **p → q** | **false ONLY when p is true and q is false** |
+| **IFF** | **p ↔ q** | both have the **same** truth value |
+
+**The implication row is the one that catches people: p → q is TRUE whenever p is false**,
+whatever q is — a false premise implies anything.
+
+**A truth table with n variables has 2ⁿ rows.**
+
+**The three forms derived from p → q:**
+
+| Name | Form | Equivalent to the original? |
+|---|---|---|
+| **Converse** | q → p | **no** |
+| **Inverse** | ¬p → ¬q | **no** |
+| **Contrapositive** | **¬q → ¬p** | **YES — always logically equivalent** |
+
+**Key equivalences:** **p → q ≡ ¬p ∨ q**; **De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q** and
+**¬(p ∨ q) ≡ ¬p ∧ ¬q**.
+
+**Terms:** a **tautology** is always true, a **contradiction** always false, a
+**contingency** neither. In **predicate logic**, **∀** is “for all” and **∃** is “there
+exists”, and negation swaps them: **¬∀x P(x) ≡ ∃x ¬P(x)**.
 A truth table with `2^n` rows settles any propositional question; quantifiers are needed only when the sentence talks about "all" or "some".
 
 ### Common mistakes
@@ -2069,13 +2213,29 @@ Symbols: `a` = base; `x` = the number; `log` with no base = base 10 (common log)
 ```
 **Number of digits using log.** Digits in `2^100` = `floor(100 × 0.3010) + 1 = 30 + 1 = 31`.
 
-```mermaid
-flowchart LR
-    E["Index / log expression"] --> B["Write everything to the SAME base"]
-    B --> L["Apply the law: add for x, subtract for /"]
-    L --> S["Simplify to a single power"]
-    S --> A["Read off the answer"]
-```
+| Law | Indices | Logarithms |
+|---|---|---|
+| product | **a^m × a^n = a^(m+n)** | **log(xy) = log x + log y** |
+| quotient | **a^m ÷ a^n = a^(m−n)** | **log(x/y) = log x − log y** |
+| power | **(a^m)^n = a^(mn)** | **log(x^n) = n log x** |
+| zero | **a⁰ = 1** | **logₐ 1 = 0** |
+| identity | **a¹ = a** | **logₐ a = 1** |
+| negative | **a^(−n) = 1/aⁿ** | — |
+| root | **a^(1/n) = ⁿ√a** | — |
+
+**The definition linking them: logₐ x = y means a^y = x** — a logarithm is just an index
+written the other way round, which is why the two columns mirror each other.
+
+**Change of base: logₐ b = log b / log a = 1 / log_b a.**
+
+**The first move in almost every question is to write everything to the same base** — once
+the bases match, the indices can be equated directly.
+
+**Surds:** rationalise a denominator by multiplying by the **conjugate** —
+**1/(√a + √b) × (√a − √b)/(√a − √b) = (√a − √b)/(a − b)**.
+
+**Common log (base 10)** is used for digit-counting: the number of digits in **N** is
+**⌊log₁₀ N⌋ + 1**. **Natural log (base e)** appears in growth and compound interest.
 Getting every term onto a common base is the single move that solves nearly all of these.
 
 ### Comparison: index vs log
@@ -2271,14 +2431,28 @@ Numeric example: L = Tk 10,000, yearly interest I = Tk 520.
 ```
 This single equation solves every "two rates, one total" question.
 
-```mermaid
-flowchart LR
-    Q["Interest question"] --> S["Is interest paid on the ORIGINAL amount only?"]
-    S -->|"Yes"| A["Simple: I = Prt"]
-    S -->|"No"| B["Compound: A = P(1+r)^t"]
-    A --> C["Interest is equal every year"]
-    B --> D["Interest grows every year"]
-```
+| | **Simple interest** | **Compound interest** |
+|---|---|---|
+| Interest is paid on | **the original principal only** | **principal + accumulated interest** |
+| Formula | **I = P·r·t / 100** | **A = P(1 + r/100)^t**, and **CI = A − P** |
+| Growth | **linear** | **exponential** |
+
+**The decision question is simply whether interest earns interest.** If it does, it is
+compound.
+
+**Compounded more than once a year:** divide the rate and multiply the time —
+**A = P(1 + r/(100n))^(nt)**, where n = 2 for half-yearly and 4 for quarterly.
+
+**Results worth memorising:**
+- **CI − SI for 2 years = P(r/100)²** — this single formula answers a whole class of
+  questions.
+- For **3 years**, **CI − SI = P(r/100)² × (3 + r/100)**.
+- Money **doubles** under simple interest when **rt = 100**.
+- Under compound interest, the **doubling time ≈ 72/r years** (the rule of 72).
+
+**Note that CI is always greater than SI for the same P, r and t beyond the first period**,
+and that for **one year compounded annually the two are equal** — a detail examiners use to
+catch careless candidates.
 Deciding simple vs compound first is the only real decision in these questions.
 
 ### Common mistakes
@@ -2445,14 +2619,25 @@ Common "missing number" patterns:
 | 3, 5, 9, 17, 33 | `×2 − 1` | 65 |
 | 1, 3, 2, 6, 3, 9 | two series alternate | 4 |
 
-```mermaid
-flowchart LR
-    S["Series"] --> D["Find the differences"]
-    D -->|"Constant"| AP["AP: a + (n-1)d"]
-    D -->|"Not constant"| R["Find the ratios"]
-    R -->|"Constant"| GP["GP: a r^(n-1)"]
-    R -->|"Not constant"| Q["Check squares, cubes, primes"]
-```
+| Pattern in the series | Type | Formula |
+|---|---|---|
+| **constant difference** | **AP** | **aₙ = a + (n−1)d**; **Sₙ = n/2[2a + (n−1)d] = n/2(a + l)** |
+| **constant ratio** | **GP** | **aₙ = ar^(n−1)**; **Sₙ = a(rⁿ−1)/(r−1)**; **S∞ = a/(1−r)** for \|r\| < 1 |
+| reciprocals form an AP | **HP** | work with the reciprocals as an AP |
+| differences of differences constant | quadratic | fit **an² + bn + c** |
+
+**The method is mechanical: take the differences. Constant → AP. Not constant → take the
+ratios. Constant → GP. Neither → take the second differences, or look for squares, cubes,
+primes or an alternating pattern.**
+
+**Standard sums worth knowing:**
+- **1 + 2 + … + n = n(n+1)/2**
+- **1² + 2² + … + n² = n(n+1)(2n+1)/6**
+- **1³ + 2³ + … + n³ = [n(n+1)/2]²** — the square of the first sum
+- sum of the first n **odd** numbers = **n²**; first n **even** = **n(n+1)**
+
+**Means:** **AM = (a+b)/2**, **GM = √(ab)**, **HM = 2ab/(a+b)**, and always
+**AM ≥ GM ≥ HM**, with **GM² = AM × HM**.
 Differences first, ratios second — that order identifies almost every exam series.
 
 ### Common mistakes
@@ -2640,15 +2825,29 @@ Usual (scheduled) speed = **750 km/h**; speed actually flown during the journey 
 - Two runners on a circular track of length L, speeds u and v.
 - Same direction: they meet every `L/(u − v)`; opposite direction: every `L/(u + v)`.
 
-```mermaid
-flowchart LR
-    Q["Motion question"] --> T["Train? add both lengths"]
-    Q --> B["Boat? use b+s and b-s"]
-    Q --> R["Two movers? use relative speed"]
-    T --> F["d = s x t, in consistent units"]
-    B --> F
-    R --> F
-```
+| Situation | Rule |
+|---|---|
+| basic | **Distance = Speed × Time** |
+| unit change | **1 km/h = 5/18 m/s**; **1 m/s = 18/5 km/h** |
+| train passing a **pole** | distance = **length of the train** |
+| train passing a **platform/bridge** | distance = **train length + platform length** |
+| two trains **opposite** directions | relative speed = **a + b** |
+| two trains **same** direction | relative speed = **a − b** |
+| boat **downstream** | **b + s** |
+| boat **upstream** | **b − s** |
+
+**From the two boat speeds:** **boat speed = (down + up)/2** and
+**stream speed = (down − up)/2**.
+
+**Average speed over equal DISTANCES is the harmonic mean: 2ab/(a + b)** — the single most
+common trap in this topic, since (a + b)/2 applies only when the **times** are equal.
+
+**Other standard results:** if the speed ratio is **a : b** over the same distance, the
+**time ratio is b : a** (inverse). If two bodies start from A and B towards each other and
+after meeting take **t₁** and **t₂** to finish, then **speed ratio = √t₂ : √t₁**.
+
+**Always convert units first** — mixing km/h with metres and seconds is the most frequent
+arithmetic error here.
 Convert units first, then pick the right distance — that is where most marks are lost.
 
 ### Comparison of situations
@@ -2723,13 +2922,30 @@ Convert units first, then pick the right distance — that is where most marks a
 5. Delete any case that breaks a condition.
 6. Check the final answer against **every** condition again.
 
-```mermaid
-flowchart LR
-    P["Puzzle"] --> D["Draw it: path, circle, grid"]
-    D --> F["Fix the most constrained item first"]
-    F --> A["Apply each condition one at a time"]
-    A --> C["Check the answer against EVERY condition"]
-```
+| Step | What to do |
+|---|---|
+| 1 | **Draw it** — a path, a circle for seating, a grid for matching |
+| 2 | **Fix the most constrained item first** — the clue with the fewest possibilities |
+| 3 | Use a **grid of ✓ and ✗** for matching puzzles, filling in what is ruled **out** |
+| 4 | **Re-read every clue after each deduction** — a clue that gave nothing before may now resolve |
+
+**Starting from the most restrictive clue is what turns a long puzzle into a short one** —
+beginning with a vague clue forces you to branch into many cases.
+
+**Direction sense:** facing **north**, a right turn faces **east**, then **south**, then
+**west**. The net displacement is found with **Pythagoras**. Remember that at **sunrise the
+shadow falls west** and at **sunset it falls east**.
+
+**Blood relations:** draw a family tree with **□ for male, ○ for female**, a horizontal
+line for marriage and a vertical line for a child. Work **from the speaker outwards**,
+and note that “*X’s father’s only son*” means X himself when X is male.
+
+**Magic square:** every row, column and diagonal sums to the same **magic constant**
+**= n(n² + 1)/2**. For a **3×3** square of 1-9 the constant is **15**, and the **centre
+must be 5** — which is the fastest way to start one.
+
+**Seating in a circle:** decide first whether people face **inward** (then left/right are
+reversed from your view) or **outward**.
 Drawing and fixing the most-constrained element first turns reasoning puzzles into bookkeeping.
 
 ### Direction sense
@@ -3177,15 +3393,29 @@ The key: the **unchanged** parts keep the same multiplier `k`.
 
 **Group-comparison type (boys and girls).** When a question gives "a out of the girls and b out of the boys" have some property, convert each to a fraction or a count, add, and compare the two groups (with the property vs without). Always write: total with property = (girls × their fraction) + (boys × their fraction), and compare with the remaining total.
 
-```mermaid
-flowchart LR
-    R["Ratio a : b"] --> K["Write a = 2k, b = 3k"]
-    K --> C["Something added or removed?"]
-    C -->|"Yes"| U["Keep the UNCHANGED part fixed, solve for k"]
-    C -->|"No"| T["Use the total to find k"]
-    U --> A["Answer"]
-    T --> A
-```
+| Step | What to do |
+|---|---|
+| 1 | **Introduce k**: a : b = 2 : 3 becomes **a = 2k, b = 3k** |
+| 2 | Apply whatever is **added or removed** |
+| 3 | **Equate to the new ratio** and solve for k |
+| 4 | Put k back to get the actual values |
+
+**Introducing k is what turns a ratio into an equation** — without it there is nothing to
+solve.
+
+**Proportion:** if **a : b = c : d** then **ad = bc** (product of the means = product of
+the extremes). The **mean proportional** between a and b is **√(ab)**, and the **third
+proportional** to a and b is **b²/a**.
+
+**Mixture and alligation** — the rule that saves the most time:
+> **(cheaper quantity) : (dearer quantity) = (dearer price − mean) : (mean − cheaper price)**
+
+**The repeated-replacement formula:** if **x** units are removed from **a** units of pure
+liquid and replaced by water, **n** times over, the liquid left is
+> **a × (1 − x/a)ⁿ**
+
+**Worked check:** from 100 litres of milk, 20 litres are replaced by water twice. Milk left
+= 100 × (0.8)² = **64 litres**, so the ratio of milk to water is **64 : 36 = 16 : 9**.
 Turning a ratio into `k` converts every such question into one linear equation.
 
 ### Ratio vs proportion vs fraction
@@ -3418,13 +3648,31 @@ A ladder against a wall makes a right triangle with the ground.
 ```
 A 10 m ladder making 60° with the ground reaches `10 sin 60 = 5√3 ≈ 8.66 m` up the wall, and its foot is `10 cos 60 = 5 m` away.
 
-```mermaid
-flowchart LR
-    Q["Height / distance question"] --> D["Draw the right triangle"]
-    D --> M["Mark the angle, the height and the base"]
-    M --> T["Use tan if base and height#59; sin/cos if hypotenuse"]
-    T --> A["Substitute the standard value"]
-```
+| Step | What to do |
+|---|---|
+| 1 | **Draw the right-angled triangle** |
+| 2 | Mark the **angle**, the **height (opposite)** and the **base (adjacent)** |
+| 3 | Choose the ratio that uses **what you know and what you want** |
+| 4 | Solve, and check the answer is physically sensible |
+
+**SOH-CAH-TOA:** **sin = opposite/hypotenuse**, **cos = adjacent/hypotenuse**,
+**tan = opposite/adjacent**. For heights and distances **tan is used most often**, because
+the height and the ground distance are the two sides usually involved.
+
+| θ | 0° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|
+| **sin** | 0 | **1/2** | **1/√2** | **√3/2** | 1 |
+| **cos** | 1 | **√3/2** | **1/√2** | **1/2** | 0 |
+| **tan** | 0 | **1/√3** | **1** | **√3** | ∞ |
+
+**Identities:** **sin²θ + cos²θ = 1** · **1 + tan²θ = sec²θ** · **1 + cot²θ = cosec²θ**.
+
+**Angle of elevation vs depression** is the definition that must be right: elevation is
+measured **upward from the horizontal** when looking **up**; depression is measured
+**downward from the horizontal** when looking **down**. The two are **equal** between the
+same pair of points (alternate angles), which is the step most solutions depend on.
+
+**A useful shortcut:** at **45° the height equals the base**, since tan 45° = 1.
 Drawing the triangle and labelling which side is which decides the ratio for you.
 
 ### Which ratio to use
@@ -3601,13 +3849,30 @@ General method:
 ```
 The whole trick is the **last climb**, which never slips. Naive answer `22/3 × 2 ≈ 15` is wrong.
 
-```mermaid
-flowchart LR
-    W["Work question"] --> R["Convert every time into a RATE"]
-    R --> L["Or set total work = LCM of the times"]
-    L --> N["Add rates (subtract for an emptying pipe)"]
-    N --> T["Time = total work / net rate"]
-```
+| Step | What to do |
+|---|---|
+| 1 | **Turn every time into a rate**: if A finishes in **n** days, A does **1/n** per day |
+| 2 | **Add the rates** for people working together |
+| 3 | **Time = 1 ÷ combined rate** |
+| *or* | **Set total work = LCM of the times** and work in whole units |
+
+**Rates add; times do not.** That is the whole topic in one line — adding the days is the
+classic wrong answer.
+
+**The LCM method is usually faster and avoids fractions.** If A takes 10 days and B takes
+15, let the total work be **LCM(10,15) = 30 units**. Then A does **3 units/day**, B does
+**2 units/day**, together **5 units/day**, so they finish in **30/5 = 6 days**.
+
+**Standard results:**
+- Together: **T = ab/(a + b)** for two workers.
+- If A is **n times** as fast as B, the time ratio is **1 : n**.
+- **Pipes and cisterns is the same topic with signs:** an inlet is **positive**, an
+  **outlet (leak) is negative**, so the net rate is the sum.
+- If a full tank empties in b hours while filling in a hours, the net time is
+  **ab/(b − a)** — and if **b < a** the tank never fills.
+
+**Man-days:** **M₁D₁H₁ / W₁ = M₂D₂H₂ / W₂** handles questions mixing the number of workers,
+days, hours per day and amount of work.
 Rates add; times do not. That one sentence prevents most errors here.
 
 ### Work vs speed-distance (same maths)
@@ -3801,14 +4066,30 @@ Use it when the question gives you the effect and asks for the probability of th
    Fair die: E = (1+2+3+4+5+6)/6 = 3.5
 ```
 
-```mermaid
-flowchart LR
-    Q["Probability question"] --> C["Count total outcomes"]
-    C --> F["Count favourable outcomes"]
-    F --> D["Divide"]
-    Q --> A["At least one? use 1 - P(none)"]
-    Q --> W["Without replacement? denominator shrinks"]
-```
+> **P(E) = favourable outcomes / total outcomes**, and **0 ≤ P(E) ≤ 1**
+
+| Rule | Formula |
+|---|---|
+| **Complement** | **P(not E) = 1 − P(E)** |
+| **Addition** | **P(A∪B) = P(A) + P(B) − P(A∩B)** |
+| **Mutually exclusive** | P(A∩B) = 0, so **P(A∪B) = P(A) + P(B)** |
+| **Independent events** | **P(A∩B) = P(A) × P(B)** |
+| **Conditional** | **P(A\|B) = P(A∩B) / P(B)** |
+
+**“At least one” is nearly always solved as 1 − P(none)** — the single most useful
+shortcut in the topic.
+
+**The counts you need constantly:** a **die** has 6 outcomes and **two dice** have **36**;
+a **coin** has 2 and **n coins** have **2ⁿ**; a **pack of cards** has **52 = 4 suits × 13**,
+with **26 red and 26 black**, **12 face cards** (J, Q, K) and **4 aces**.
+
+**Mutually exclusive vs independent is the distinction examiners test:** *mutually
+exclusive* means they **cannot happen together** (P(A∩B) = 0); *independent* means **one
+does not affect the other**. Two events with non-zero probability **cannot be both** — if
+they are mutually exclusive, knowing A happened tells you B did not, so they are dependent.
+
+**With replacement → independent; without replacement → dependent**, and the second draw’s
+denominator falls by one.
 Counting correctly is the whole job; the division is trivial.
 
 ### Mutually exclusive vs independent
@@ -4006,13 +4287,37 @@ Multiplication and division rank equally, left to right; so do addition and subt
 **Example 6.** `8 + 4 × 3 − 6 ÷ 2 = 8 + 12 − 3 = 17` (not 33).
 Brackets order: `( )` first, then `{ }`, then `[ ]`; a bar (vinculum) over numbers is solved before everything.
 
-```mermaid
-flowchart LR
-    N["Number"] --> R["Rational? a/b form"]
-    R -->|"Yes"| D["Terminating or recurring decimal"]
-    R -->|"No"| I["Irrational: sqrt2, pi"]
-    N --> U["Unit change? square for area, cube for volume"]
 ```
+                        REAL NUMBERS
+                   /                    \
+            RATIONAL (a/b)            IRRATIONAL
+           /          \               √2, π, e
+     INTEGERS      fractions          (non-terminating,
+     /     \       1/2, 0.75           non-recurring)
+  WHOLE   negative
+  0,1,2..
+    |
+ NATURAL 1,2,3..
+```
+
+| Type | Definition | Decimal form |
+|---|---|---|
+| **Rational** | can be written **a/b** with b ≠ 0 | **terminating or recurring** |
+| **Irrational** | cannot | **non-terminating, non-recurring** |
+
+**The decimal test is the practical one: terminating or repeating → rational; endless
+without a pattern → irrational.**
+
+**A fraction a/b in lowest terms gives a terminating decimal exactly when b has no prime
+factors other than 2 and 5** — which is why 1/8 terminates but 1/3 does not.
+
+**Converting a recurring decimal:** let x = 0.333…, then 10x = 3.333…, so **9x = 3** and
+**x = 1/3**. The general shortcut: **0.̅a̅b̅ = ab/99**, and **0.a̅b̅ = (ab − a)/90**.
+
+**Fraction arithmetic reminders:** to add, use the **LCM** of the denominators; to divide,
+**multiply by the reciprocal**. To compare fractions quickly, **cross-multiply**. And the
+**BODMAS/BIDMAS** order — Brackets, Orders, Division/Multiplication, Addition/Subtraction —
+decides every mixed-operation question.
 Classifying the number and fixing the units first removes most of the difficulty.
 
 ### Common mistakes
@@ -4214,14 +4519,31 @@ A negative dot product means the angle between them is more than 90°.
 ```
 - `|a × b|` = area of the parallelogram made by `a` and `b`; half of it = triangle area.
 
-```mermaid
-flowchart LR
-    M["Square matrix A"] --> D["Compute det(A)"]
-    D -->|"det = 0"| S["Singular: no inverse"]
-    D -->|"det != 0"| I["Invertible: A^-1 exists"]
-    V["Two vectors"] --> P["Dot product gives a number"]
-    V --> C["Cross product gives a vector"]
-```
+| Result | Meaning |
+|---|---|
+| **det(A) = 0** | **singular** — **no inverse exists** |
+| **det(A) ≠ 0** | **non-singular** — the inverse exists |
+| **A⁻¹ = adj(A) / det(A)** | the inverse formula |
+
+**For a 2×2 matrix [[a, b], [c, d]]:** **det = ad − bc**, and the inverse is
+**1/(ad−bc) × [[d, −b], [−c, a]]** — swap a and d, negate b and c, divide by the
+determinant.
+
+**Matrix rules that are examined:**
+- **Multiplication is NOT commutative: AB ≠ BA** in general.
+- AB is defined only when the **columns of A equal the rows of B**; the result is
+  **rows(A) × cols(B)**.
+- **(AB)⁻¹ = B⁻¹A⁻¹** and **(AB)ᵀ = BᵀAᵀ** — note the **reversed order**.
+- **det(AB) = det(A) × det(B)**.
+
+**Types:** **symmetric** (Aᵀ = A), **skew-symmetric** (Aᵀ = −A, so the diagonal is all
+zero), **identity**, **diagonal**, **orthogonal** (Aᵀ = A⁻¹).
+
+**Functions:** a function is **one-one (injective)** if different inputs give different
+outputs, **onto (surjective)** if every element of the codomain is reached, and
+**bijective** if both — which is exactly the condition for an **inverse function** to exist.
+**Vectors:** **dot product a·b = \|a\|\|b\|cosθ** (a scalar, **zero when perpendicular**);
+**cross product** gives a vector perpendicular to both, **zero when parallel**.
 For a matrix the determinant decides everything; for vectors, "dot gives a number, cross gives a vector" is the whole distinction.
 
 ### Dot vs cross product
@@ -4406,14 +4728,28 @@ That `Δⱼ = 0` line is the standard exam point: a zero `Δⱼ` on a non-basic 
    Maximum Z = 11 at x = 3, y = 1
 ```
 
-```mermaid
-flowchart LR
-    E["f(x) = 0"] --> B["Bracket a root: f(a).f(b) < 0"]
-    B --> M["Bisection: halve the interval"]
-    E --> N["Newton-Raphson: x - f/f'"]
-    M --> S["Slow but safe"]
-    N --> F["Fast but can diverge"]
-```
+| Method | Idea | Convergence |
+|---|---|---|
+| **Bisection** | **bracket a root with f(a)·f(b) < 0**, then halve the interval repeatedly | **slow but guaranteed** |
+| **False position (Regula Falsi)** | like bisection but uses the chord | slow, guaranteed |
+| **Newton-Raphson** | **xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)** | **fast (quadratic)** but **can fail** |
+| **Secant** | Newton without needing f′ | fast, not guaranteed |
+
+**The bracketing condition f(a)·f(b) < 0 means the function changes sign, so by the
+intermediate value theorem a root must lie between** — that is why bisection can never fail.
+
+**Newton-Raphson is the fastest and the most often asked**, but its failure modes are
+examinable: it **breaks down when f′(x) = 0** (division by zero), it can **diverge** from a
+poor starting guess, and it may **oscillate** between two values.
+
+**Numerical integration:**
+- **Trapezoidal rule:** **h/2 [y₀ + 2(y₁+…+yₙ₋₁) + yₙ]**
+- **Simpson’s 1/3 rule:** **h/3 [y₀ + 4(odd) + 2(even) + yₙ]** — needs an **even number of
+  intervals**, and is **more accurate** than the trapezoidal rule.
+
+**Errors:** **absolute error = \|true − approximate\|**; **relative error = absolute/true**;
+**round-off** error comes from limited precision, **truncation** error from cutting an
+infinite process short.
 Bisection trades speed for safety; Newton–Raphson trades safety for speed.
 
 ### Errors (short)
@@ -4572,14 +4908,27 @@ The same idea applies to any rotating object.
 ```
 Other units: 1 degree = 60 minutes (′), 1 minute = 60 seconds (″). A **grade (gon)**: right angle = 100 grades.
 
-```mermaid
-flowchart LR
-    T["Time H:M"] --> H["Hour hand = 30H + 0.5M"]
-    T --> N["Minute hand = 6M"]
-    H --> D["Angle = difference"]
-    N --> D
-    D --> C["If more than 180, use 360 minus angle"]
-```
+| Hand | Speed | Position at H:M |
+|---|---|---|
+| **Minute hand** | **6° per minute** (360° ÷ 60) | **6M** |
+| **Hour hand** | **0.5° per minute** (30° per hour) | **30H + 0.5M** |
+
+> **Angle = \|30H − 5.5M\|**, and if the result exceeds 180°, subtract it from 360°
+
+**That formula comes straight from the two rows:** (30H + 0.5M) − 6M = 30H − 5.5M. The
+**relative speed of the minute hand over the hour hand is 5.5° per minute**, which is the
+number every clock question turns on.
+
+**Standard results:**
+- The hands **coincide 11 times in 12 hours** (22 times a day), every **65µ₁₁ minutes**.
+- They are **opposite (180°) 11 times in 12 hours**.
+- They are at **right angles 22 times in 12 hours** (44 times a day).
+
+**Worked example — the angle at 3:40:** |30×3 − 5.5×40| = |90 − 220| = **130°**.
+
+**Faulty clocks:** if a clock gains or loses time, compare it against the **true elapsed
+time** and scale proportionally — a clock gaining 5 minutes a day covers 24 h 5 min of
+“clock time” in 24 h of real time.
 The hour hand keeps moving during the hour — remembering that solves almost every clock question.
 
 ### Quick angle table (exact hours)
@@ -4776,14 +5125,26 @@ Checking the worked example with `a = b = 1` gives `eˣ(cos x + sin x)/2`. ✔
 If the curve dips below the axis, split the integral at the crossing points and take the absolute value of each piece, otherwise the parts cancel.
 Example: area under `y = x²` from 0 to 3 = `[x³/3]₀³ = 9` square units.
 
-```mermaid
-flowchart LR
-    F["Function f(x)"] --> D["Differentiate: rate of change / slope"]
-    F --> I["Integrate: area / total"]
-    D --> M["f' = 0 gives max and min"]
-    I --> A["Definite: F(b) - F(a)"]
-    I --> P["Product of two types? integrate by parts"]
-```
+| | **Differentiation** | **Integration** |
+|---|---|---|
+| Gives | **rate of change / slope of the tangent** | **area under the curve / total** |
+| Power rule | **d/dx(xⁿ) = n·xⁿ⁻¹** | **∫xⁿ dx = xⁿ⁺¹/(n+1) + C** |
+
+**The two are inverse operations** — the fundamental theorem of calculus — which is why the
+power rule reverses so neatly. **Never omit the constant C** in an indefinite integral.
+
+**Standard derivatives:** **d/dx(sin x) = cos x** · **d/dx(cos x) = −sin x** ·
+**d/dx(eˣ) = eˣ** · **d/dx(ln x) = 1/x** · constant → **0**.
+
+**Rules:** **product (uv)′ = u′v + uv′** · **quotient (u/v)′ = (u′v − uv′)/v²** ·
+**chain dy/dx = dy/du × du/dx**.
+
+**Maxima and minima — the standard application:** set **f′(x) = 0** to find the critical
+points, then use the second derivative: **f″(x) < 0 → maximum**, **f″(x) > 0 → minimum**,
+**f″(x) = 0 → possible point of inflection**.
+
+**Definite integral:** **∫ₐᵇ f(x)dx = F(b) − F(a)**, which gives the **area between the
+curve and the x-axis** — counting area below the axis as negative.
 Differentiation breaks a total into a rate; integration builds a rate back into a total.
 
 ### Differentiation vs integration
@@ -4956,14 +5317,30 @@ Check: centre (2, −3) to (5, 1) has slope 4/3; tangent slope −3/4 ✔.
 - A line touches a circle (is a tangent) when the distance from the centre to the line **equals** the radius.
 - Length of the tangent from an outside point `(x₁, y₁)` = `√(x₁² + y₁² + 2gx₁ + 2fy₁ + c)`.
 
-```mermaid
-flowchart LR
-    P["Two points"] --> D["Distance formula"]
-    P --> S["Slope m"]
-    S --> L["Line: y - y1 = m(x - x1)"]
-    L --> Q["Perpendicular? m1 x m2 = -1"]
-    C["Circle equation"] --> T["Tangent at a point: use the T = 0 rule"]
-```
+| Quantity | Formula |
+|---|---|
+| **Distance** | **√[(x₂−x₁)² + (y₂−y₁)²]** |
+| **Midpoint** | **((x₁+x₂)/2, (y₁+y₂)/2)** |
+| **Slope** | **m = (y₂−y₁)/(x₂−x₁)** |
+| **Section (ratio m:n)** | **((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n))** |
+| **Area of a triangle** | **½\|x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂)\|** |
+
+**Forms of a straight line:**
+**slope-intercept y = mx + c** · **point-slope y − y₁ = m(x − x₁)** ·
+**two-point** · **intercept x/a + y/b = 1** · **general ax + by + c = 0**, whose slope is
+**−a/b**.
+
+**The two conditions that answer most questions:**
+**parallel → m₁ = m₂**; **perpendicular → m₁ × m₂ = −1**.
+
+**Distance from a point to a line:** **\|ax₁ + by₁ + c\| / √(a² + b²)**.
+
+**Circle:** centre (h, k) and radius r gives **(x−h)² + (y−k)² = r²**. In the general form
+**x² + y² + 2gx + 2fy + c = 0**, the centre is **(−g, −f)** and the radius
+**√(g² + f² − c)**.
+
+**Collinearity:** three points are collinear when the **area of the triangle is zero**, or
+equivalently when the slopes between pairs are equal.
 Coordinate geometry converts a picture into algebra; picking the right formula is the only real step.
 
 ### Centre points of a triangle (compare)
@@ -5144,13 +5521,30 @@ Some papers do not name a topic at all. They simply say "Math: 15 marks" or "5 m
 
 **6. Probability.** Two coins tossed; P(at least one head) = `1 − 1/4 = 3/4`.
 
-```mermaid
-flowchart LR
-    P["Unnamed math paper"] --> S["Scan all questions first"]
-    S --> E["Solve the easy, certain ones"]
-    E --> H["Return to the harder ones"]
-    H --> C["Check units and re-read what was asked"]
-```
+| Step | Why it matters |
+|---|---|
+| 1 | **Scan the whole paper first** — you cannot plan time for questions you have not seen |
+| 2 | **Solve the easy, certain ones first** — bank the marks |
+| 3 | **Mark the medium ones** to return to |
+| 4 | **Leave the long or unfamiliar ones last** |
+| 5 | **Keep the last few minutes for checking** units, signs and transcription |
+
+**The commonest avoidable loss of marks is spending too long on one hard question**, which
+costs several easy ones later. In an MCQ with negative marking, the matching rule is to
+**guess only after eliminating at least one option**.
+
+**The formulas most worth having at instant recall across the whole paper:**
+- **Profit% on CP**, **discount% on MP**; net of successive changes **= a + b + ab/100**
+- **Average speed (equal distances) = 2ab/(a+b)**
+- **Work: rates add**; total work = **LCM** of the times
+- **n(A∪B) = n(A) + n(B) − n(A∩B)**
+- **SI = Prt/100**; **CI: A = P(1 + r/100)ᵗ**; **CI − SI (2 yr) = P(r/100)²**
+- **AP: a + (n−1)d**, **Sₙ = n/2(a + l)**; **GP: arⁿ⁻¹**, **S∞ = a/(1−r)**
+- **nPr = n!/(n−r)!**, **nCr = n!/[r!(n−r)!]**
+- **Clock angle = \|30H − 5.5M\|**
+- **1 km/h = 5/18 m/s**
+
+**Always write the unit with the answer** — marks are routinely deducted for a bare number.
 In a mixed paper, marks come from finishing the certain questions first — never start at question 1 by default.
 
 ### Exam strategy for these sets
@@ -5350,15 +5744,30 @@ For `a_n = c₁a_(n−1) + c₂a_(n−2)`:
    a_n = 2 . 3^n - 2^n      (check a_2 = 18 - 4 = 14 = 5x4 - 6x1 ✔)
 ```
 
-```mermaid
-flowchart LR
-    I["Claim about all n"] --> B["Base case n = 1"]
-    B --> H["Assume true for n = k"]
-    H --> S["Prove for n = k+1"]
-    S --> C["True for all n"]
-    R["Counting problem"] --> L["Look at the LAST item"]
-    L --> E["Write a_n from a_(n-1), a_(n-2)"]
-```
+| Step | What you must write |
+|---|---|
+| **1. Base case** | show the statement is **true for n = 1** (or the stated starting value) |
+| **2. Inductive hypothesis** | **assume** it is true for **n = k** |
+| **3. Inductive step** | **prove** it then holds for **n = k + 1**, using the assumption |
+| **4. Conclusion** | therefore it is true **for all n** by the principle of induction |
+
+**All four steps must be written out** — marks are given for the structure, not only the
+algebra. Omitting the **base case** is the classic failure, and it matters: without it, a
+false statement can appear to “induct” perfectly.
+
+**Worked example — prove 1 + 2 + … + n = n(n+1)/2:**
+**Base:** n = 1 gives LHS = 1 and RHS = 1(2)/2 = 1. ✓
+**Assume:** 1 + … + k = k(k+1)/2.
+**Step:** 1 + … + k + (k+1) = k(k+1)/2 + (k+1) = (k+1)(k+2)/2, which is the formula with
+n = k+1. ✓
+
+**Strong induction** assumes the statement for **all values up to k**, not just k, and is
+used where the recurrence looks back more than one step.
+
+**Recurrence relations:** solve a **linear homogeneous** relation by forming the
+**characteristic equation** — for **aₙ = c₁aₙ₋₁ + c₂aₙ₋₂** it is **r² = c₁r + c₂**, and the
+general solution is **A·r₁ⁿ + B·r₂ⁿ** (with **(A + Bn)rⁿ** for a repeated root), fixing
+A and B from the initial conditions. **Fibonacci** is the standard example.
 Induction proves a formula; a recurrence discovers one by looking at the last element.
 
 ### Induction vs recursion vs iteration
@@ -5517,14 +5926,30 @@ The IQR describes the middle half of the data and ignores outliers entirely.
    Modal class 20-30: Mode = 20 + (12 - 8)/(24 - 8 - 5) x 10 = 20 + 3.64 = 23.64
 ```
 
-```mermaid
-flowchart LR
-    D["Data set"] --> S["Sort it"]
-    S --> ME["Mean: add and divide"]
-    S --> MD["Median: middle value"]
-    S --> MO["Mode: most frequent"]
-    MD --> O["Outliers present? prefer the median"]
-```
+| Measure | How | Note |
+|---|---|---|
+| **Mean** | **Σx / n** | uses every value, but is **distorted by outliers** |
+| **Median** | **sort**, then the middle value (the **average of the two middle** if n is even) | **unaffected by outliers** |
+| **Mode** | the **most frequent** value | a data set may have **none, one or several** |
+
+**Sorting first is compulsory for the median** — forgetting to sort is the most common
+error in this topic.
+
+**Which to use, and why it is asked:** for **income or house prices the median is
+preferred**, because a few very large values pull the mean upwards and misrepresent the
+typical case. The mode is the only measure usable for **categorical** data (the most common
+blood group).
+
+**For grouped data:**
+**Mean = Σfx / Σf** ·
+**Median = L + [(n/2 − cf)/f] × h** ·
+**Mode = L + [(f₁−f₀)/(2f₁−f₀−f₂)] × h**
+
+**The empirical relation** worth memorising: **Mode ≈ 3 × Median − 2 × Mean**.
+
+**In a symmetric distribution mean = median = mode.** In a **positively skewed** one
+**mean > median > mode**; in a **negatively skewed** one the order reverses — which is a
+standard one-mark question.
 Sorting first makes the median and mode immediate and prevents most slips.
 
 ### Mean vs median vs mode
@@ -5710,13 +6135,29 @@ Subtraction is done by adding the 2's complement, which is why computers need on
    Largest n-digit number in base b = b^n - 1   (3-digit octal: 511)
 ```
 
-```mermaid
-flowchart LR
-    D["Decimal"] -->|"divide by base, read remainders up"| B["Binary"]
-    B -->|"multiply place values"| D
-    B -->|"group 3 bits"| O["Octal"]
-    B -->|"group 4 bits"| H["Hex"]
-```
+| Conversion | Method |
+|---|---|
+| **Decimal → any base** | **divide repeatedly by the base; read the remainders UPWARDS** |
+| **Any base → decimal** | **multiply each digit by its place value** (base⁰, base¹, …) and add |
+| **Binary → octal** | group the bits in **3s** from the right |
+| **Binary → hex** | group the bits in **4s** from the right |
+| **Octal/hex → binary** | expand each digit to **3** or **4** bits |
+
+**Octal and hexadecimal exist precisely because 8 = 2³ and 16 = 2⁴**, which is why the
+grouping shortcuts work and why no arithmetic is needed in either direction.
+
+**The base is the number of digits available, so the largest digit is always base − 1** —
+there is no 8 in octal and no 2 in binary. In hex, **A = 10, B = 11, C = 12, D = 13,
+E = 14, F = 15**.
+
+**Worth knowing by sight:** **(1010)₂ = (12)₈ = (10)₁₀ = (A)₁₆**.
+
+**For the fractional part, multiply by the base instead of dividing, and read the integer
+parts downwards.**
+
+**Binary arithmetic:** 1 + 1 = **10** (carry 1). Negative numbers use **two’s complement** —
+invert all bits and add 1 — which is why subtraction can be done by addition. With **n
+bits**, two’s complement represents **−2ⁿ⁻¹ to +2ⁿ⁻¹ − 1**.
 Binary is the hub — convert into binary first, then regroup the bits.
 
 ### Base-x equation type
@@ -5943,14 +6384,34 @@ Rule: **lower CV = more consistent / more uniform / less variable**.
 | Can be negative? | Yes | No | No |
 | Changes when a constant is added? | Yes | No | No |
 
-```mermaid
-flowchart LR
-    D["Data"] --> M["Mean"]
-    M --> V["Deviations x - mean"]
-    V --> S["Square and average -> variance"]
-    S --> SD["Square root -> standard deviation"]
-    SD --> CV["Divide by mean -> coefficient of variation"]
-```
+| Step | Formula |
+|---|---|
+| 1. Mean | **x̄ = Σx / n** |
+| 2. Deviations | **x − x̄** for each value |
+| 3. Square and average | **Variance σ² = Σ(x − x̄)² / n** |
+| 4. Square root | **Standard deviation σ = √(variance)** |
+
+**The deviations are squared because they would otherwise always sum to zero** — the
+positive and negative differences cancel exactly. Squaring also penalises large deviations
+more heavily.
+
+**Why the square root is taken at the end:** the variance is in **squared units** (taka
+squared, marks squared), which is meaningless to interpret; **σ is back in the original
+units**, so it can be compared with the mean.
+
+**The shortcut formula** is faster in an exam: **σ² = (Σx²/n) − x̄²**.
+
+**Sample vs population** is examinable: divide by **n** for a population, by **n − 1** for
+a **sample** (Bessel’s correction).
+
+**Measures of dispersion, in order of usefulness:** **range** (max − min — simplest, but
+uses only two values), **quartile deviation**, **mean deviation**, and **standard
+deviation**, which is the most reliable. **Coefficient of variation = (σ/x̄) × 100** is used
+to **compare the variability of two data sets with different units or very different**
+**means**.
+
+**Useful properties:** adding a constant to every value **leaves σ unchanged**; multiplying
+every value by k **multiplies σ by k**.
 Deviation, square, average, root — the four steps never change.
 
 ### Applications
@@ -6116,14 +6577,31 @@ If a share rises from 20% to 25%, that is a **5 percentage point** rise but a **
    Successive growth a% then b% : a + b + ab/100
 ```
 
-```mermaid
-flowchart LR
-    C["Chart or table"] --> U["Check the units and the title"]
-    U --> Q["Read ONE question"]
-    Q --> P["Pick only the needed cells"]
-    P --> A["Percentage / ratio / average"]
-    A --> N["Next question"]
-```
+| Step | Why |
+|---|---|
+| 1 | **Read the title, the units and the scale first** — figures may be in thousands, lakhs or percentages |
+| 2 | **Read ONE question at a time** and go back to the chart for it |
+| 3 | **Do only the arithmetic the question needs** — do not compute the whole table |
+| 4 | **Approximate where options are far apart**; compute exactly where they are close |
+
+**Misreading the unit is the single biggest source of wrong answers here** — a value
+“in lakh taka” read as taka is wrong by a factor of 100,000, and the wrong answer will
+usually be among the options.
+
+**The formulas these questions rely on:**
+- **Percentage = (part / whole) × 100**
+- **Percentage change = (new − old)/old × 100**
+- **Ratio = a : b**; **average = total / count**
+- **Pie chart: 1% = 3.6°**, so a sector of x° is **x/3.6 %**
+
+**Chart types and what each is for:** a **bar chart compares categories**, a **line graph
+shows a trend over time**, a **pie chart shows composition of one whole**, and a **table
+gives exact values**.
+
+**Two traps to watch:** a **percentage increase on a small base can look dramatic while the
+absolute change is tiny** — always check whether the question asks for the percentage or
+the actual amount; and the question **“by what percent is A more than B”** divides by **B**,
+not by A.
 Reading the units first and computing only on demand is what turns DI into easy marks.
 
 ### Data sufficiency inside DI
@@ -6275,14 +6753,29 @@ And 61 days **ago**? `61 mod 7 = 5` → Wednesday − 5 = **Friday**.
 ```
 Check 2025 → 2031: odd days from 2025..2030 = 1+1+1+2+1+1 = 7 ✔.
 
-```mermaid
-flowchart LR
-    D["A date"] --> C["Count years, then odd days"]
-    C --> M["Add month odd days"]
-    M --> Y["Add the day of the month"]
-    Y --> R["Take the total mod 7"]
-    R --> W["0=Sun, 1=Mon, ... 6=Sat"]
-```
+| Step | Rule |
+|---|---|
+| 1 | Count the **odd days** — the **remainder when the total days are divided by 7** |
+| 2 | An **ordinary year = 365 days = 1 odd day**; a **leap year = 366 = 2 odd days** |
+| 3 | Add the **month** odd days, then the date |
+| 4 | Map the total to the day: **0 = Sunday, 1 = Monday, … 6 = Saturday** |
+
+**“Odd days” simply means days left over after whole weeks**, which is why the whole topic
+reduces to arithmetic modulo 7.
+
+**Leap-year rule:** divisible by **4**, **except** century years, which must be divisible
+by **400**. So **1900 was not a leap year but 2000 was** — the detail most often tested.
+
+**Odd days in a century — memorise these:**
+**100 years = 5 odd days** · **200 = 3** · **300 = 1** · **400 = 0**.
+Because 400 years give 0 odd days, **the calendar repeats every 400 years**.
+
+**Month odd days (ordinary year):** Jan 3, Feb 0, Mar 3, Apr 2, May 3, Jun 2, Jul 3,
+Aug 3, Sep 2, Oct 3, Nov 2, Dec 3.
+
+**A calendar repeats** for an ordinary year after **6, 11 or 11 years** depending on leap
+placement, and the same **date falls on the same day again** when the accumulated odd days
+total a multiple of 7.
 Everything reduces to one remainder — that is the whole subject.
 
 ### Clock vs calendar (twin topics)
@@ -6443,13 +6936,27 @@ General shortcut: `time ratio = (profit ratio) ÷ (capital ratio)` → `(9/3) : 
 | Sharing basis | Capital ratio | Capital × time ratio |
 | Typical clue | "for a year", "together" | "joined after", "withdrew", "left after" |
 
-```mermaid
-flowchart LR
-    P["Each partner"] --> M["Capital x Months"]
-    M --> R["Form the ratio"]
-    R --> S["Salary or bonus taken out first?"]
-    S --> D["Divide the remaining profit by the ratio"]
-```
+| Case | Profit is divided in the ratio of |
+|---|---|
+| **Same time period** | the **capitals** — **C₁ : C₂** |
+| **Different time periods** | **capital × time** — **C₁T₁ : C₂T₂** |
+
+**The product capital × time is the whole idea** — it measures how much money was working
+for how long, and is sometimes called the **monthly equivalent investment**.
+
+**Worked example:** A invests **৳15,000 for 8 months** and B **৳12,000 for 10 months**.
+Ratio = 15,000×8 : 12,000×10 = 120,000 : 120,000 = **1 : 1** — so despite the different
+capitals and periods they share the profit **equally**, which is exactly the kind of result
+that makes the question worth setting.
+
+**Types of partner:** an **active (working) partner** manages the business and may take a
+**salary or commission before the profit is divided**; a **sleeping partner** only invests.
+When a salary is mentioned, **deduct it first** and divide only the remainder in the ratio.
+
+**If capital changes during the year**, break the year into periods and **sum the
+capital × time products** for each partner.
+
+**Losses are shared in the same ratio as profits** unless the question says otherwise.
 Capital times months, then share — nothing else is needed.
 
 ### Common mistakes
@@ -6629,15 +7136,30 @@ Why: line the n objects up as stars and place `r − 1` bars to cut them into r 
 | Stars and bars | identical items, distribution, integer solutions | Exact count |
 | Derangement | "none in its correct place" | Exact count |
 
-```mermaid
-flowchart LR
-    Q["Counting question"] --> P["Guarantee wanted? -> pigeonhole, worst case"]
-    Q --> O["Overlapping groups? -> inclusion-exclusion"]
-    Q --> I["Identical objects? -> stars and bars"]
-    P --> A["Answer"]
-    O --> A
-    I --> A
-```
+| The question asks | Use |
+|---|---|
+| “how many to **guarantee**…”, “**at least**… must…” | **Pigeonhole principle** — think of the **worst case** |
+| overlapping groups, “**how many in A or B**” | **Inclusion-exclusion** |
+
+**Pigeonhole principle:** if **n items** go into **m containers** and **n > m**, some
+container holds **at least two**. More generally, some container holds at least
+**⌈n/m⌉** items.
+
+**The method is always to construct the worst case deliberately**, then add one.
+**Worked example:** a drawer holds 10 red and 10 blue socks; how many must be drawn in the
+dark to **guarantee a matching pair**? Worst case: 1 red and 1 blue — still no pair. One
+more **must** match, so the answer is **3**.
+
+**A second example:** to guarantee **two people share a birth month**, you need **13**
+people (12 months + 1).
+
+**Inclusion-exclusion:**
+> **n(A∪B) = n(A) + n(B) − n(A∩B)**
+> **n(A∪B∪C) = n(A)+n(B)+n(C) − n(A∩B) − n(B∩C) − n(C∩A) + n(A∩B∩C)**
+
+**The two other counting rules** that underpin permutations and combinations: the
+**multiplication principle** (if a task has m ways then n ways, together **m × n**) and the
+**addition principle** (either-or, mutually exclusive, **m + n**).
 The wording tells you the tool: "must be", "at least", "guarantee" → pigeonhole; "or", "either", "neither" → inclusion–exclusion.
 
 ### Applications in IT
@@ -6840,14 +7362,30 @@ Rules: denominator ≠ 0; expression under an even root ≥ 0; argument of a log
 | Every relation is a function? | No | — |
 | Inverse always exists? | Yes (reverse the pairs) | Only if bijective |
 
-```mermaid
-flowchart LR
-    R["Relation on a set"] --> A["Reflexive?"]
-    A --> B["Symmetric?"]
-    B --> C["Transitive?"]
-    C -->|"all three"| E["Equivalence relation"]
-    B -->|"antisymmetric instead"| P["Partial order"]
-```
+| Property | Holds when | Example |
+|---|---|---|
+| **Reflexive** | **(a, a) ∈ R for every a** | “is equal to”, “divides” |
+| **Symmetric** | **(a,b) ∈ R ⇒ (b,a) ∈ R** | “is a sibling of” |
+| **Anti-symmetric** | (a,b) and (b,a) ∈ R ⇒ **a = b** | **“≤”**, “is a subset of” |
+| **Transitive** | (a,b) and (b,c) ∈ R ⇒ **(a,c) ∈ R** | “is less than” |
+
+**An EQUIVALENCE relation is reflexive + symmetric + transitive** — and it **partitions the
+set into disjoint equivalence classes**, which is the result usually being tested.
+
+**A PARTIAL ORDER is reflexive + anti-symmetric + transitive** — “≤” on numbers and “⊆” on
+sets are the standard examples.
+
+**Symmetric and anti-symmetric are not opposites** — a common misconception. A relation can
+be **both** (for instance equality) or **neither**.
+
+**Functions:** a relation is a **function** when **every element of the domain maps to
+exactly one element** of the codomain. It is **one-one (injective)** if distinct inputs give
+distinct outputs, **onto (surjective)** if every codomain element is hit, and
+**bijective** if both — which is exactly when an **inverse function exists**.
+
+**Counting:** the number of functions from a set of size m to one of size n is **nᵐ**;
+the number of **relations** on a set of size n is **2^(n²)**, since a relation is any subset
+of the n² ordered pairs.
 Test the three properties in order — that single check answers most relation questions.
 
 ### Common mistakes
@@ -7028,14 +7566,30 @@ Example for the triangle A–B–C plus pendant D on C:
 ### Isomorphism (quick test)
 Two graphs are **isomorphic** if they are the same graph drawn differently. Necessary checks: same number of vertices, same number of edges, same degree sequence. Matching these does not prove isomorphism, but any mismatch disproves it.
 
-```mermaid
-flowchart LR
-    G["Graph"] --> D["Count the degrees"]
-    D --> E["All even? -> Euler circuit"]
-    D --> P["Exactly 2 odd? -> Euler path"]
-    G --> C["No cycle and connected? -> Tree, n-1 edges"]
-    G --> H["Every vertex once? -> Hamiltonian (hard to test)"]
-```
+| Property | Condition |
+|---|---|
+| **Euler circuit** (every **edge** once, returning to start) | **connected** and **every vertex has even degree** |
+| **Euler path** (every edge once, not returning) | connected and **exactly two** vertices of odd degree |
+| **Hamiltonian circuit** (every **vertex** once) | **no simple test exists** — an NP-complete problem |
+
+**The Euler-vs-Hamiltonian distinction is the heart of the topic: Euler is about EDGES,
+Hamiltonian is about VERTICES** — and while Euler has a trivial degree test, deciding
+Hamiltonicity is computationally hard.
+
+**Handshaking lemma:** **Σ degrees = 2 × number of edges**, from which it follows that the
+**number of odd-degree vertices is always even**.
+
+**Counts worth remembering:** a **complete graph Kₙ** has **n(n−1)/2** edges; a **tree** with
+n vertices has exactly **n − 1** edges and **no cycle**; a **bipartite** graph has no
+**odd-length** cycle.
+
+**Planar graphs:** **Euler’s formula V − E + F = 2**. **K₅** and **K₃,₃** are the two
+non-planar graphs at the heart of Kuratowski’s theorem. The **four-colour theorem** says
+every planar graph can be coloured with at most **4** colours.
+
+**Representation:** an **adjacency matrix** costs **O(V²)** space with **O(1)** edge
+lookup; an **adjacency list** costs **O(V + E)** and is better for sparse graphs — which is
+also why **BFS/DFS run in O(V + E)** with a list.
 Counting degrees answers every Euler question instantly; Hamiltonian questions have no such shortcut.
 
 ### Common mistakes
@@ -7249,14 +7803,32 @@ XOR is the basis of parity checking, binary addition (half adder: Sum = A⊕B, C
 | A + BC = (A+B)(A+C)? | False | True |
 | Subtraction / division | Yes | Not defined |
 
-```mermaid
-flowchart LR
-    E["Boolean expression"] --> D["Apply De Morgan to remove bars"]
-    D --> X["Expand with the distributive law"]
-    X --> A["Absorb: A + AB = A"]
-    A --> R["Minimal form"]
-    E --> K["Or: draw a K-map and group the 1s"]
-```
+| Law | Form |
+|---|---|
+| **De Morgan** | **(A·B)′ = A′ + B′** and **(A + B)′ = A′·B′** |
+| **Identity** | A + 0 = A · A·1 = A |
+| **Null** | A + 1 = 1 · A·0 = 0 |
+| **Idempotent** | A + A = A · A·A = A |
+| **Complement** | **A + A′ = 1** · **A·A′ = 0** |
+| **Absorption** | **A + A·B = A** · **A·(A + B) = A** |
+| **Distributive** | A(B + C) = AB + AC · **A + BC = (A+B)(A+C)** |
+
+**De Morgan’s laws in words: break the bar and change the sign** — an AND under a bar
+becomes an OR of the complements, and vice versa. That is the first move in almost every
+simplification.
+
+**The second distributive law, A + BC = (A+B)(A+C), has no equivalent in ordinary algebra**
+and is the one students most often forget.
+
+**Duality:** swap **AND ↔ OR** and **0 ↔ 1**, and any valid identity remains valid — which
+is why the laws above come in pairs.
+
+**Canonical forms:** **SOP (sum of products)** is built from the **minterms** where the
+output is **1**; **POS (product of sums)** from the **maxterms** where it is **0**.
+
+**A K-map is the systematic way to simplify**: group adjacent 1s in blocks of **1, 2, 4, 8
+or 16**, using **Gray-code ordering (00, 01, 11, 10)** so that neighbouring cells differ by
+one variable — which is exactly what allows a variable to be eliminated.
 Algebraic laws and the K-map reach the same minimal expression — the K-map is faster and less error-prone by hand.
 
 ### Common mistakes
@@ -7435,14 +8007,31 @@ Plot `a` on the x-axis and `b` on the y-axis. Then:
 | Polar | `r(cos θ + i sin θ)` | Multiplying, powers, roots |
 | Exponential | `r e^(iθ)` | Calculus, engineering |
 
-```mermaid
-flowchart LR
-    Z["z = a + bi"] --> R["Real part a"]
-    Z --> I["Imaginary part b"]
-    Z --> M["Modulus = sqrt(a^2 + b^2)"]
-    Z --> C["Conjugate = a - bi"]
-    C --> D["Use it to divide"]
-```
+| Term | Meaning |
+|---|---|
+| **z = a + bi** | **a** is the **real part**, **b** the **imaginary part**, **i = √−1** |
+| **Conjugate z̄** | **a − bi** |
+| **Modulus \|z\|** | **√(a² + b²)** |
+| **Argument θ** | **tan⁻¹(b/a)** |
+| **Polar form** | **r(cosθ + i sinθ) = re^(iθ)** |
+
+**Powers of i cycle with period 4:** **i¹ = i, i² = −1, i³ = −i, i⁴ = 1** — so any power
+reduces by taking the **exponent modulo 4**.
+
+**Arithmetic:** add and subtract the real and imaginary parts separately; multiply as
+ordinary binomials and replace **i² with −1**. **To divide, multiply numerator and
+denominator by the conjugate of the denominator** — which works because
+**z · z̄ = a² + b²**, a real number.
+
+**Useful results:** **\|z₁z₂\| = \|z₁\|\|z₂\|** · **arg(z₁z₂) = arg z₁ + arg z₂**.
+
+**De Moivre’s theorem:** **(cosθ + i sinθ)ⁿ = cos nθ + i sin nθ**, which is how powers and
+**n-th roots** of complex numbers are found — the n roots being equally spaced around a
+circle of radius **\|z\|^(1/n)**.
+
+**Why complex numbers are needed:** they make **every** polynomial equation solvable — the
+**fundamental theorem of algebra** — and for a real-coefficient equation, **complex roots
+always occur in conjugate pairs**.
 Every operation is ordinary algebra with the single extra rule `i² = −1`.
 
 ### Common mistakes
@@ -7647,14 +8236,31 @@ For yes/no questions with variables, try **two or three different numbers** that
 | Extra unknowns | Must be solved | Only matter if they block a unique answer |
 | Typical time | Long | Short, if the method is fixed |
 
-```mermaid
-flowchart LR
-    Q["Question + two statements"] --> S1["Test (1) alone"]
-    S1 --> S2["Test (2) alone"]
-    S2 --> B["Both alone sufficient? -> D"]
-    S2 --> O["Only one works? -> A or B"]
-    S2 --> T["Neither alone -> test together -> C or E"]
-```
+| Step | What to decide |
+|---|---|
+| 1 | Can the question be answered using **statement (1) ALONE**? |
+| 2 | Can it be answered using **statement (2) ALONE**? |
+| 3 | If neither alone works, do they work **TOGETHER**? |
+| 4 | If not even together, the data is **insufficient** |
+
+**The standard answer options:**
+**(A)** (1) alone is sufficient, (2) alone is not ·
+**(B)** (2) alone is sufficient, (1) alone is not ·
+**(C)** **both together** are sufficient, but **neither alone** ·
+**(D)** **each alone** is sufficient ·
+**(E)** even together they are **not** sufficient.
+
+**The golden rule: you must decide whether the question CAN be answered — not actually
+answer it.** Doing the full calculation wastes the time the format is designed to save.
+
+**Test each statement in complete isolation first.** The commonest error is letting
+information from statement (1) influence your judgement of statement (2) — cover it up
+mentally before assessing the other.
+
+**A statement is sufficient only if it gives a UNIQUE answer.** If it narrows the
+possibilities to two values, it is **not** sufficient. Conversely, for a yes/no question, a
+**definite “no” is just as sufficient as a definite “yes”** — a point candidates
+frequently miss.
 Judge sufficiency, never compute the answer — that is what saves the time this section is designed to test.
 
 ### Common mistakes
@@ -7851,14 +8457,29 @@ This one equation covers population growth, radioactive decay, Newton's law of c
 | `dy/dx = kN` | Exponential growth/decay formula |
 | `ay'' + by' + cy = 0` | Auxiliary equation |
 
-```mermaid
-flowchart LR
-    D["Differential equation"] --> S["Can the variables separate?"]
-    S -->|"Yes"| I["Integrate both sides"]
-    S -->|"No"| L["Linear form y' + Py = Q?"]
-    L --> F["Integrating factor e^(int P dx)"]
-    F --> A["Solve for y"]
-```
+| Type | Form | Method |
+|---|---|---|
+| **Separable** | **dy/dx = f(x)g(y)** | separate to **dy/g(y) = f(x)dx** and **integrate both sides** |
+| **Linear first order** | **dy/dx + Py = Q** | multiply by the **integrating factor I = e^∫P dx**, then **y·I = ∫Q·I dx** |
+| **Homogeneous** | dy/dx = f(y/x) | substitute **y = vx** |
+| **Exact** | M dx + N dy = 0 with **∂M/∂y = ∂N/∂x** | find F with dF = M dx + N dy |
+
+**Always test for separability first** — it is by far the quickest route, and many exam
+equations are separable even when they do not look it at a glance.
+
+**Order and degree** are definition questions: the **order** is the **highest derivative**
+present; the **degree** is the **power of that highest derivative**, once the equation is
+free of radicals and fractions in the derivatives.
+
+**General vs particular solution:** the **general** solution contains the arbitrary
+constants (**as many as the order**); a **particular** solution fixes them from the
+**initial conditions**.
+
+**Applications of integration** that accompany this topic:
+- **Area under a curve** = **∫ₐᵇ f(x)dx**; between two curves, **∫(upper − lower)dx**
+- **Volume of revolution about the x-axis** = **π∫ₐᵇ y² dx**
+- **Growth and decay: dN/dt = kN** gives **N = N₀e^(kt)** — with **k > 0** growth and
+  **k < 0** decay, which models population, radioactivity and compound interest.
 Separable first, integrating factor second — those two methods cover almost every first-order equation in these papers.
 
 ### Common mistakes
