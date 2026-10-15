@@ -34,12 +34,9 @@
 - **C = Confidentiality**, **I = Integrity**, **A = Availability**. (Not the American agency!)
 - "Cyber security triad" in MCQ = **Confidentiality, Integrity, Availability**.
 
-```mermaid
-flowchart TD
-    A["CIA Triad"] --> B["Confidentiality: only authorised people see data"]
-    A --> C["Integrity: data stays correct and unchanged"]
-    A --> D["Availability: data ready when needed"]
-```
+![The CIA triad drawn as a triangle with three labelled sides: 01 Confidentiality, 02 Integrity and 03 Availability](../images/cia-triad-gfg.webp)
+
+*The three goals every security control serves. **Confidentiality** — only authorised people can read the data; broken by sniffing or a leak, defended by **encryption and access control**. **Integrity** — the data is correct and unaltered; broken by tampering or a MITM, defended by **hashing, digital signatures and checksums**. **Availability** — the data and service are there when needed; broken by **DDoS**, hardware failure or ransomware, defended by **redundancy, backups and failover**. Note how often they pull against each other: tighter confidentiality (more authentication steps, more encryption) tends to cost availability, which is the trade-off every security design argues about. Two more properties are usually examined alongside the triad but are **not part of it**: **authentication** (proving who you are) and **non-repudiation** (you cannot deny having done it) — and **authorisation** is what you are allowed to do *after* authentication succeeds. (Diagram: GeeksforGeeks, "The CIA Triad in Cryptography".)*
 All three must work together for a system to be secure.
 
 ### 1. Confidentiality
@@ -221,12 +218,9 @@ Host A: data --hash--> H1 ----(data + H1)----> Host B: data --hash--> H2
 - Each packet gets one decision: **Accept** (allow), **Reject** (block and send an error back), **Drop** (block silently, no reply).
 - A **default policy** handles packets that match no rule; best to set it to drop/reject ("default deny").
 
-```mermaid
-flowchart LR
-    A["Internet"] --> B["Firewall"]
-    B -->|Allowed| C["Internal LAN"]
-    B -->|Blocked| D["Log / Alert"]
-```
+![A firewall drawn as a brick wall sitting between the internal network of two laptops on the LAN side and the Internet or WAN on the other side](../images/firewall-gfg.webp)
+
+*A firewall is simply a **checkpoint between the trusted inside (LAN) and the untrusted outside (WAN/Internet)**, and **every packet in either direction must pass through it**. It compares each packet against an ordered **rule set / ACL** — source and destination IP, port and protocol — and either **permits** it, **denies** it silently (drop) or **rejects** it with a message, **logging** what it blocked. Two rules worth memorising: most firewalls apply the rules **top to bottom and stop at the first match**, so rule order changes behaviour; and the list ends with an **implicit deny-all**, meaning anything not explicitly allowed is blocked. A **packet-filter** firewall judges each packet alone (layer 3/4), a **stateful** firewall also remembers existing connections, and an **application/proxy** firewall inspects the content itself (layer 7). (Diagram: GeeksforGeeks, "Introduction of Firewall in Computer Network".)*
 The firewall sits between the internet and the LAN and checks every packet.
 
 ### How it works
@@ -252,15 +246,9 @@ The firewall sits between the internet and the LAN and checks every packet.
 - Hides internal network details (with NAT/proxy), enforces security policy in one place, logs and audits traffic.
 - Where to put it in a LAN diagram: **between the router/internet and the internal switch**; servers for the public go in a DMZ.
 
-```mermaid
-flowchart LR
-    I(("Internet")) --> R["Router"]
-    R --> FW["Firewall"]
-    FW --> SW["Switch"]
-    SW --> P1["PC 1"]
-    SW --> P2["PC 2"]
-    SW --> S["File / DB server"]
-```
+![Network layout: the Internet connects to a router, then to a firewall, then to a LAN switch which feeds four workstations, with an IDS box attached alongside the LAN switch](../images/ids-gfg.webp)
+
+*Where the firewall actually sits. Traffic from the **Internet** reaches the **router** first, then the **firewall**, and only then the **LAN switch** that feeds the workstations and servers — so the firewall is on the **single choke point** every packet must cross. Put it anywhere else and traffic can simply go around it. Notice the **IDS hanging off the side rather than in the line**: that is the difference between the two devices — a **firewall is inline and blocks**, an **IDS watches a copy of the traffic and only alerts** (an **IPS** is the inline version that can block). A real deployment usually adds a **DMZ** between two firewalls for the public servers, so the Internet never needs a path into this inner LAN at all. (Diagram: GeeksforGeeks, "Intrusion Detection System (IDS)".)*
 
 ### Advantages and disadvantages (GfG)
 | Advantages | Disadvantages |
@@ -363,14 +351,9 @@ flowchart LR
 - **Parts / devices (GfG):** perimeter router (basic filtering), external firewall (allows only needed protocols like HTTP/HTTPS to the DMZ), DMZ servers, internal firewall (blocks DMZ → LAN). Also switches; often IDS/IPS (not from GfG).
 - **How it works:** an outside user asks for the web server → external firewall allows it → the internal firewall **blocks** any attempt to go further into the LAN.
 
-```mermaid
-flowchart LR
-    I(("Internet")) --> PR["Perimeter router"]
-    PR --> EF["External firewall"]
-    EF --> DMZ["DMZ: Web, Mail, DNS servers"]
-    DMZ --> IF["Internal firewall"]
-    IF --> LAN["Internal LAN: clients, core banking, DB"]
-```
+![A DMZ architecture: the private network on the left is separated by a firewall from a middle zone holding the mail server, web server and a router, which is separated by a second firewall from the Internet on the right](../images/dmz-architecture.png)
+
+*The **two-firewall (screened subnet) DMZ**, the layout a bank or a telco actually uses. The **public-facing servers — web, mail, DNS — live in the middle zone**, reachable from the Internet through the **external firewall**. The **internal firewall** then stands between that zone and the private LAN, and its rules are the whole point: **a session may be opened from the Internet into the DMZ, and from the LAN into the DMZ, but never from the DMZ into the LAN**. So if an attacker fully compromises the web server, they have taken a machine that **cannot start a connection to the core banking system or the database** behind it. Use **two different vendors' firewalls** if you can, so one vulnerability does not open both. (Diagram: GeeksforGeeks, "What is Demilitarized Zone?".)*
 - **Bank scenario diagram (Bangladesh Bank):** Internet → router → external firewall → DMZ (Mail server, DNS server, Web server) → internal firewall → internal switch → client PCs and core servers. Rules: Internet may reach only ports 25/53/80/443 in the DMZ; DMZ may not start connections into the LAN; clients reach DMZ servers through the internal firewall.
 - **DMZ in a data center:** same idea — public-facing load balancers, web and reverse-proxy servers in the DMZ; app and database tiers behind the internal firewall.
 - **Advantages:** protects the internal network, safe public services, shows only intended public data, works with firewalls/routers.
@@ -510,11 +493,9 @@ interface g0/0
 - Technical definition (GfG): a **Virtual Private Network** creates an **encrypted tunnel between your device and a VPN server**. Your traffic becomes private and your **real IP address is hidden** (the server's IP is shown instead).
 - "Virtual" = it uses the public Internet, not a dedicated leased line; "Private" = encryption + authentication make it behave like a private network.
 
-```mermaid
-flowchart LR
-    A["User device with VPN client"] -->|"Encrypted tunnel"| B["VPN server or gateway"]
-    B --> C["Internet or company network"]
-```
+![A VPN tunnel: a user's device connects over an encrypted tunnel through the public Internet to a VPN server, which then reaches the private network](../images/vpn-tunnel.webp)
+
+*A **VPN** builds an **encrypted tunnel across the public Internet** so that a remote user behaves as if plugged into the office LAN. Two things happen inside that tunnel: the traffic is **encrypted**, so an ISP or a Wi-Fi snooper sees only ciphertext, and it is **encapsulated** — the original packet is wrapped in a new one addressed to the VPN gateway, which also **hides the user's real IP** from the destination. Know the two topologies: **remote-access VPN** (one user's device to the company gateway, the picture here) and **site-to-site VPN** (two office routers permanently tunnelled to each other). The usual protocols are **IPsec** (layer 3, the classic for site-to-site), **SSL/TLS VPN** (works through a browser, friendlier through firewalls), **L2TP/IPsec** and **OpenVPN/WireGuard**; **PPTP is obsolete and insecure**. A VPN protects the data **in transit only** — it does nothing about malware already on the device. (Diagram: GeeksforGeeks, "Virtual Private Network (VPN)".)*
 All traffic goes through the tunnel, so outsiders (Wi-Fi owner, ISP, hacker) see only unreadable data.
 
 ### Purpose / why we use a VPN (GfG benefits)
@@ -633,12 +614,11 @@ REMOTE ACCESS
 - **Phase 1 – IKE tunnel:** **Main mode** = 6 messages, protects identities, more secure; **Aggressive mode** = 3 messages, faster, less secure.
 - **Phase 2 – IPsec tunnel:** negotiate the IPsec SAs (Quick mode) for actual data.
 
-```mermaid
-flowchart LR
-    P1["Phase 1: IKE SA (main or aggressive mode)"] --> P2["Phase 2: IPsec SA (quick mode)"]
-    P2 --> D["Data sent with AH or ESP"]
-    D --> X["Tunnel closed"]
-```
+![An IPsec encrypted tunnel: a device behind router R1 reaches a device behind router R2 through an IPsec encrypted tunnel across the Internet](../images/ipsec-tunnel-gfg.webp)
+
+![IPsec architecture: the architecture splits into the ESP protocol and the AH protocol, ESP using an encryption algorithm and both using an authentication algorithm, both feeding the DOI, which feeds Key Management](../images/ipsec-architecture-gfg.webp)
+
+***Top picture:** the finished product — a **site-to-site IPsec tunnel** between routers R1 and R2, so the two private networks talk as if directly connected while the Internet in between sees only encrypted packets. **Bottom picture:** what is inside IPsec. The two protocols are the exam's favourite comparison: **AH (protocol 51)** gives **authentication and integrity only — no encryption**, while **ESP (protocol 50)** gives **encryption plus authentication**, which is why ESP is what is actually used. Both come in **transport mode** (only the payload is protected, for host-to-host) and **tunnel mode** (the **entire original packet including its header** is encrypted and re-wrapped, which is what a VPN gateway uses). Getting there takes **IKE in two phases**: **Phase 1** builds a secure management channel (the IKE SA, in main or aggressive mode) and authenticates the peers; **Phase 2** (quick mode) negotiates the actual **IPsec SA** that the data will use. Data then flows under AH or ESP until the tunnel is torn down. An **SA is one-way**, so a two-way conversation needs **two SAs**, each identified by its **SPI**. (Diagrams: GeeksforGeeks, "IP Security (IPsec)".)*
 
 #### Transport vs tunnel mode (GfG)
 | Aspect | Tunnel mode | Transport mode |
@@ -709,13 +689,25 @@ flowchart LR
 - **IPS (Intrusion Prevention System)** = detects **and prevents** attacks in real time. It sits **inline** (traffic must pass through it), so it can drop packets or block connections.
 - **Intrusion** = any action that tries to break confidentiality, integrity or availability (CIA) of a system, e.g. port scanning, malware, brute-force login, DoS/DDoS.
 
-```mermaid
-flowchart LR
-    A["Traffic"] --> B{"IDS or IPS"}
-    B -->|"IDS"| C["Alert admin"]
-    B -->|"IPS"| D["Block / drop packet"]
-    B --> E["Clean traffic passes"]
-```
+| | **IDS** (Intrusion **Detection** System) | **IPS** (Intrusion **Prevention** System) |
+|---|---|---|
+| Where it sits | **out of band** — beside the link, reading a **copy** of the traffic | **inline** — every packet passes through it |
+| On a match | **raises an alert / logs** | **drops or blocks the packet** |
+| Effect on traffic | **none** — it cannot stop anything | it **stops the attack in progress** |
+| Risk | the attack is recorded but still succeeds | a **false positive blocks real users**; it is also a latency and failure point |
+| Think of it as | a **CCTV camera** | a **security guard at the door** |
+
+**Both detect the same two ways**, and the contrast is a standard question:
+**signature-based** matches known attack patterns — accurate, few false positives, but
+**blind to a zero-day**; **anomaly-based** learns a baseline of normal behaviour and flags
+deviations — **can catch unknown attacks**, but produces **many false positives**.
+
+By placement they split into **NIDS** (watches a network segment) and **HIDS** (runs on one
+host, watching its files and logs).
+
+**Against a firewall:** a **firewall decides by rule whether traffic is allowed at all**,
+while an **IDS/IPS inspects traffic that is already allowed, looking for attacks inside
+it** — which is why both are deployed together, not one instead of the other.
 IDS only warns; IPS also stops the bad packet.
 
 ### Why do we need IDS/IPS if we have a firewall?
@@ -855,17 +847,21 @@ Internet --> [Router] --> [Firewall] --> [IPS inline] --> Switch --> Servers
 - **Analogy:** a passive attacker is someone who quietly reads your letters at the post office; an active attacker opens the letters, changes them, or burns the whole post office.
 - Most layer-2 attacks (ARP, MAC, DHCP) work **only inside the same LAN**. DNS, DoS and IP spoofing work across the Internet.
 
-```mermaid
-flowchart TD
-    A["Network attacks"] --> B["Passive"]
-    A --> C["Active"]
-    B --> D["Sniffing / Eavesdropping"]
-    B --> D2["Traffic analysis"]
-    C --> E["MITM, ARP, DNS spoofing"]
-    C --> F["DoS / DDoS"]
-    C --> G["DHCP starvation / MAC flooding"]
-    C --> H["Session hijacking, Replay"]
-```
+| | **Passive attack** | **Active attack** |
+|---|---|---|
+| What the attacker does | **only listens** — nothing is changed | **changes, injects or blocks** traffic |
+| Examples | **sniffing / eavesdropping**, **traffic analysis** | **MITM**, **ARP / DNS / IP spoofing**, **DoS and DDoS**, **DHCP starvation**, **MAC flooding**, **session hijacking**, **replay** |
+| CIA goal broken | **confidentiality** | **integrity** and **availability** |
+| Detectable? | **very hard — it leaves no trace** | usually yes — something visibly misbehaves |
+| Main defence | **prevention: encrypt everything** | **detection and recovery**: IDS/IPS, filtering, rate limiting |
+
+**The sentence that answers most MCQs: a passive attack is hard to detect but easy to
+prevent** (encryption makes the captured traffic worthless), **while an active attack is
+easy to detect but hard to prevent**.
+
+Note that **traffic analysis counts as passive even when the traffic is encrypted** — who
+talks to whom, how often and how much already leaks information, which is why padding and
+cover traffic exist.
 The tree shows that sniffing only watches, while all other attacks change or block traffic.
 
 ### Which layer does each attack hit?
@@ -897,16 +893,9 @@ The tree shows that sniffing only watches, while all other attacks change or blo
 - **Definition:** the attacker secretly sits **between two parties**, reads the messages and may change them. Both sides think they are talking directly to each other.
 - **Analogy:** a postman who opens every letter, reads it, maybe edits it, then seals it again and delivers it.
 
-```mermaid
-sequenceDiagram
-    participant A as Client (Alice)
-    participant M as Attacker
-    participant B as Server (Bob)
-    A->>M: "Hello Bob" (thinks it goes to Bob)
-    M->>B: "Hello Bob" (forwarded / changed)
-    B->>M: Reply + session cookie
-    M->>A: Reply (attacker kept a copy)
-```
+![A man-in-the-middle attack: Alice on the left and Bob on the right each exchange messages with Eve in the middle, who relays them while keeping a copy](../images/mitm-attack-gfg.jpg)
+
+***Alice ↔ Eve ↔ Bob.** Alice believes she is talking to Bob and Bob believes he is talking to Alice, but every message passes through **Eve**, who can **read it, keep a copy, or change it before forwarding**. Note what makes this dangerous: nothing looks broken to either end — the conversation works normally, so there is no error to notice. In practice Eve gets into the middle by **ARP spoofing on a LAN**, a **rogue Wi-Fi hotspot**, or **DNS spoofing**. The defences follow from the picture: **encryption (HTTPS/TLS) stops Eve reading it**, and **certificate checking stops Eve impersonating Bob** — which is why ignoring a browser certificate warning is precisely how a MITM succeeds. (Diagram: GeeksforGeeks, "Man in the Middle Attack".)*
 - **How it happens (steps):**
   1. **Interception** — attacker puts himself in the path (ARP poisoning, rogue Wi-Fi, DNS spoofing).
   2. **Decryption / reading** — attacker reads traffic; with SSL stripping he downgrades HTTPS to HTTP.
@@ -950,16 +939,9 @@ Poisoned:   Attacker says "10.0.0.1 is at AA:AA" (his own MAC)
   3. On command, all bots send requests to the victim at the same time.
   4. The victim's bandwidth, CPU or memory is used up → real users cannot connect.
 
-```mermaid
-flowchart LR
-    AT["Attacker"] --> CC["C&C server"]
-    CC --> B1["Bot 1"]
-    CC --> B2["Bot 2"]
-    CC --> B3["Bot 3 ... N"]
-    B1 --> V["Victim server"]
-    B2 --> V
-    B3 --> V
-```
+![A botnet: a single hacker in the centre surrounded by nine compromised machines each labelled Bot](../images/ddos-botnet-gfg.png)
+
+*One hacker, many machines — and that is the entire difference between DoS and **DDoS**. Each "Bot" is an ordinary infected computer (a **zombie**) whose owner has no idea; together they are a **botnet**. The attacker does not usually contact them directly but through a **C&C (Command and Control) server**, which relays the order to flood a chosen **victim server** with traffic at a signal. Two consequences the exam wants: because the flood arrives from **thousands of different, genuine IP addresses**, blocking one source achieves nothing and the traffic is hard to tell from real users; and because the attacker is hidden behind the C&C and the bots, **tracing the real origin is very hard**. Defences are rate limiting, traffic scrubbing/CDN services, and blackhole routing. (Diagram: GeeksforGeeks, "DDoS Full Form".)*
 
 | Aspect | DoS | DDoS |
 |---|---|---|
@@ -994,18 +976,9 @@ flowchart LR
   4. Attacker now runs a **rogue DHCP server**, answering real clients.
   5. **Result 2 – MITM:** the rogue server gives the attacker's IP as **default gateway** and **DNS server**, so all traffic passes through the attacker.
 
-```mermaid
-sequenceDiagram
-    participant AT as Attacker
-    participant DS as Real DHCP server
-    participant V as Victim PC
-    AT->>DS: 1000s of DISCOVER (fake MACs)
-    DS-->>AT: OFFERs until pool empty
-    V->>DS: DISCOVER
-    DS--xV: no free IP
-    AT->>V: Rogue OFFER (gateway = attacker)
-    V->>AT: All traffic now via attacker
-```
+![DHCP starvation attack: an attacker machine sends a first DHCP Discover packet through to an Nth DHCP Discover packet at a DHCP server on 10.10.10.1/24](../images/dhcp-starvation-gfg.jpg)
+
+*A **DHCP starvation attack**. The attacker sends **thousands of DHCP DISCOVER packets, each with a different forged MAC address**, so the server hands out a lease for every one of them until the **address pool is completely empty**. From then on a genuine PC that asks for an address **gets nothing and cannot join the network** — that part is a plain denial of service. The dangerous follow-up is what usually comes next: the attacker starts a **rogue DHCP server** of their own and answers the victim's request with a lease whose **default gateway and DNS point at the attacker**, turning the starvation into a full **man-in-the-middle**. The standard defence is **DHCP snooping** on the switch, which trusts DHCP replies only from the port the real server is on, with **port security** limiting MAC addresses per port. (Diagram: GeeksforGeeks, "DHCP Starvation Attack".)*
 - **Defence:** **port security** on switches (limit MAC addresses per port); **DHCP snooping** (trusted ports only may send OFFER) (not from GfG).
 - Tool: **Yersinia** (layer-2 attack tool), packets seen in Wireshark.
 
@@ -1166,15 +1139,9 @@ Set-Cookie: SESSIONID=8f3a...e1; Secure; HttpOnly; SameSite=Strict
 
 **Infection signs:** slow system, less free memory, full disk, browser redirects, fake "your PC is infected — buy now" warnings, many pop-ups, start-up / shut-down problems, boot failure, distorted screen.
 
-```mermaid
-flowchart TD
-    A["Malware"] --> B["Virus"]
-    A --> C["Worm"]
-    A --> D["Trojan"]
-    A --> E["Ransomware"]
-    A --> F["Spyware / Adware"]
-    A --> G["Rootkit / Botnet"]
-```
+![Types of malware listed with one-line effects: Botnets turn your PC into a zombie, Spyware steals your data, Adware spams you with ads, Ransomware blackmails you, Trojans sneak malware onto your PC, and Worms spread across computers](../images/malware-types-gfg.webp)
+
+*The malware family in one place, each with the damage it does. Fix the distinctions that exams always ask for: a **virus needs a host file and a user action** to spread; a **worm is standalone and spreads by itself over the network** (no host, no click); a **Trojan does not replicate at all** — it simply pretends to be something useful so you install it; **ransomware encrypts your files and demands payment**; **spyware watches silently** while **adware floods you with ads**; and a **botnet** is your machine turned into a remote-controlled "zombie" in someone else's army. Not shown here but equally examinable: a **rootkit**, which hides itself and other malware by burrowing into the OS kernel, and that is exactly why it is the hardest kind to detect. (Diagram: GeeksforGeeks, "Malware and its types".)*
 The tree shows the main malware families; each has a different way to spread or hide.
 
 ### Computer virus
@@ -1407,13 +1374,9 @@ A common 4-phase textbook model (not from GfG): **Dormant → Propagation → Tr
 - The attacker uses **urgency, fear and trust**. Stolen data leads to identity theft, money fraud and account takeover.
 - MCQ: "an email sent with web links that direct users to malicious websites" = **phishing**.
 
-```mermaid
-flowchart LR
-    A["Attacker sends fake message"] --> B["Victim clicks link"]
-    B --> C["Fake login page"]
-    C --> D["Credentials stolen"]
-    D --> E["Fraud or account takeover"]
-```
+![Phishing methods listed: a malicious file carries fake attachment malware risk, free Wi-Fi allows data interception through a fake hotspot, a fake social profile gains trust to collect information, and a fake link leads to a phishing website for credential theft](../images/phishing-gfg.webp)
+
+*The four doors phishing comes through. The chain is always the same — **a message that looks genuine → the victim clicks or opens → a fake login page or a malicious file → credentials or malware → fraud and account takeover** — only the bait changes. Learn the variants by target: **phishing** is mass email; **spear phishing** is aimed at one named person using real details about them; **whaling** targets an executive; **vishing** is by phone call and **smishing** by SMS; **pharming** skips the message entirely and poisons DNS so even a correctly typed address lands on the fake site. The detection habits are the exam answer: **check the real sender domain and hover the link before clicking**, distrust **urgency and threats**, never give an **OTP** to anyone, and remember that **2FA limits the damage even when the password is already gone**. (Diagram: GeeksforGeeks, "What is Phishing?".)*
 The flow shows how one click on a fake link can end in stolen accounts.
 
 #### How a phishing attack is carried out (step by step)
@@ -1581,12 +1544,9 @@ The flow shows how one click on a fake link can end in stolen accounts.
 - **No key** is needed (unlike encryption).
 - GfG: hashing is used for **integrity verification** without revealing the original content.
 
-```mermaid
-flowchart LR
-    A["Message of any size"] --> B["Hash function"]
-    B --> C["Fixed-size digest"]
-    C --> D["Compare digests to detect change"]
-```
+![A cryptographic hash function table: the input Fox and four nearly identical sentences each produce a completely different fixed-length digest, even when only one or two letters differ between inputs](../images/hash-function-gfg.webp)
+
+*Everything about hashing is visible here. **Any input length gives the same fixed-length digest** — the one-word "Fox" and the full sentence both produce the same size output. Now compare the last four rows: they differ by **one or two letters** ("over" vs "ouer", "over" vs "oevr"), yet their digests share **nothing at all**. That is the **avalanche effect**, and it is why a hash detects even a one-bit change. A cryptographic hash must be **one-way** (you cannot work backwards from the digest to the message) and **collision-resistant** (two different messages must not share a digest). Sizes to memorise: **MD5 = 128 bits, SHA-1 = 160 bits, SHA-256 = 256 bits** — and **MD5 and SHA-1 are both broken by collision attacks, so only SHA-2/SHA-3 are acceptable now**. The key contrast: **encryption is two-way and needs a key; hashing is one-way and needs none** — which is exactly why passwords are **hashed (with a salt), never encrypted**. (Diagram: GeeksforGeeks, "The CIA Triad in Cryptography".)*
 The flow shows that the same input always gives the same digest, so any change is easy to spot.
 
 ### How hashing is used to check integrity (step by step)
@@ -1751,11 +1711,9 @@ print(hashlib.sha256(b"abd").hexdigest())   # one letter changed
 | **Decryption** | Ciphertext → plaintext | `D(K, C) = P` |
 | **Cryptanalysis** | Breaking ciphers without the key (not from GfG) | brute force |
 
-```mermaid
-flowchart LR
-    A["Plaintext"] -->|"Encrypt with key"| B["Ciphertext"]
-    B -->|"Decrypt with key"| C["Plaintext"]
-```
+![Symmetric encryption: Bob's message Hello Alice is encrypted into the ciphertext 6EB6957008E03CE4 and decrypted back to Hello Alice by Alice, with one secret key feeding both the encrypt and the decrypt box](../images/confidentiality-gfg.webp)
+
+***Symmetric encryption**, and the single arrow that defines it: **the same secret key feeds both the encrypt box and the decrypt box**. Bob's plaintext "Hello Alice!" becomes the ciphertext `6EB6957008E03CE4`, and only someone holding that key can turn it back. Everything else follows from this picture. It is **fast**, so it is what actually encrypts bulk data (AES in TLS, in disk encryption, in VPNs). But the key has to **reach Alice somehow without being intercepted** — the **key-distribution problem** — and because every pair of people needs their own key, **n users need n(n-1)/2 keys**, which does not scale. Asymmetric cryptography exists to solve exactly those two problems, which is why real systems use **asymmetric to exchange the key and symmetric to carry the data**. (Diagram: GeeksforGeeks, "The CIA Triad in Cryptography".)*
 The diagram shows the two-way process; the key controls both steps.
 
 #### Plaintext vs ciphertext (NTRCA favourite)
@@ -1913,18 +1871,11 @@ int main(void) {
 ### DES (Data Encryption Standard) — high-level method
 - Symmetric **block cipher**, **64-bit block**, **64-bit key of which 56 bits are used** (every 8th bit = parity), **16 rounds**, each round uses a **48-bit subkey**, **Feistel structure**.
 
-```mermaid
-flowchart TD
-    A["64-bit plaintext"] --> B["Initial Permutation IP"]
-    B --> C["Split into L0 and R0, 32 bits each"]
-    C --> D["16 Feistel rounds with subkeys K1 to K16"]
-    D --> E["32-bit swap"]
-    E --> F["Final Permutation, IP inverse"]
-    F --> G["64-bit ciphertext"]
-    K["64-bit key"] --> K1["PC-1: drop parity bits, 56 bits"]
-    K1 --> K2["Left shift + PC-2: 48-bit subkey per round"]
-    K2 --> D
-```
+![DES structure: 64-bit plaintext goes through an Initial Permutation, then 16 rounds each fed a 48-bit subkey K1 to K16, then a 32-bit swap and the Inverse Initial Permutation to give the 64-bit ciphertext, while the 64-bit key passes through Permuted Choice 1, left circular shifts and Permuted Choice 2 to produce each subkey](../images/des-overview-gfg.webp)
+
+![One DES round in detail: the right half goes through an Expansion Permutation from 32 to 48 bits, is XORed with the 48-bit round key, passes through 8 S-boxes back down to 32 bits and a P-box transposition, and is then XORed with the left half; the key halves are left-shifted and passed through a Contraction Permutation to make the round key](../images/des-rounds-gfg.webp)
+
+***Top picture — the whole of DES.** A **64-bit plaintext block** enters, gets an **Initial Permutation**, passes through **16 rounds** each using its own **48-bit subkey K1…K16**, then a **32-bit swap** and the **Inverse Initial Permutation** produce the 64-bit ciphertext. Down the right-hand side is the **key schedule**: the 64-bit key loses its 8 parity bits at **PC-1 (so the real key is only 56 bits)**, and a **left circular shift plus PC-2** squeezes out a different 48-bit subkey for every round. **Bottom picture — one round.** The right half is **expanded 32 → 48 bits**, **XORed with the round key**, pushed through the **8 S-boxes** (back to 32 bits — the S-boxes are the only non-linear part and so the real source of DES's strength), **permuted by the P-box**, and finally **XORed with the left half**; the halves then swap. That shape is a **Feistel network**, and its beauty is that **decryption is the identical circuit with the subkeys applied in reverse order**. DES is now **broken by brute force** because 56 bits is only 2⁵⁶ keys — hence 3DES (112/168-bit effective) and then **AES** (128-bit blocks, 128/192/256-bit keys, 10/12/14 rounds, not a Feistel network). (Diagrams: GeeksforGeeks, "Data Encryption Standard (DES)".)*
 
 **Steps (GfG):**
 1. **Initial Permutation (IP)** rearranges the 64 bits (first output bit = input bit 58).
@@ -2104,11 +2055,11 @@ flowchart TD
 4. Ciphertext travels over the open Internet. An attacker who copies it cannot read it.
 5. **Decryption:** Bob uses **his own private key** to recover the plain text.
 
-```mermaid
-flowchart LR
-    A["Sender Alice"] -->|"Encrypt with Bob public key"| B["Ciphertext"]
-    B -->|"Decrypt with Bob private key"| C["Receiver Bob"]
-```
+![Public key encryption: plain text enters an encryption algorithm together with the public key (A,B,C,D) to give cipher text, which enters a decryption algorithm together with the private key (C) to give back the plain text](../images/public-key-encryption-gfg.jpg)
+
+![An RSA worked example: the decryption formula M = C^d mod n applied with private key (33, 3) gives M = 7^3 mod 33 = 343 mod 33 = 13, recovering the original message](../images/rsa-example-gfg.webp)
+
+***Top picture — the idea.** Two *different* keys: the message is **encrypted with the receiver's public key** (which everybody may have) and can only be **decrypted with the receiver's private key** (which nobody else has). That single asymmetry removes the key-distribution problem symmetric crypto suffers from, and **n users need only 2n keys, not n(n-1)/2**. **Bottom picture — RSA actually doing it**: `M = C^d mod n`, here `7³ mod 33 = 343 mod 33 = 13`. RSA's security rests on the fact that **multiplying two large primes is easy but factoring n back into them is not**; the key sizes are therefore large (**2048 bits or more**) and the maths is **slow**, which is why asymmetric crypto is used to **exchange a key or sign**, never to encrypt bulk data. Note the mirror image used for signing: **encrypt with your own private key**, and anyone can verify it with your public key — that gives authentication and non-repudiation instead of confidentiality. **Diffie-Hellman** is the other classic: it lets two parties derive a shared secret over an open channel, but it provides **no authentication**, which is exactly why it is vulnerable to a man-in-the-middle unless combined with certificates. (Diagrams: GeeksforGeeks, "Public Key Encryption" and "RSA Algorithm in Cryptography".)*
 The picture shows that only the receiver's private key can open the message.
 
 #### Two directions of use
@@ -2352,18 +2303,9 @@ Key S1 = g^(ad)            Key S2 = g^(bc)
 5. Receiver hashes the received message → digest D2.
 6. If **D1 = D2** → message is genuine and unchanged. If not → forged or modified.
 
-```mermaid
-flowchart LR
-    A["Message"] --> B["Hash function"]
-    B --> C["Message digest"]
-    C --> D["Encrypt with sender private key"]
-    D --> E["Digital signature"]
-    E --> F["Send message plus signature"]
-    F --> G["Receiver decrypts with sender public key"]
-    G --> H{"Digests equal?"}
-    H -->|"yes"| I["Valid signature"]
-    H -->|"no"| J["Reject"]
-```
+![Digital signature flow: on the sender side the message is hashed into a message digest which is encrypted with the private key to form the digital signature, the message and signature are sent together, and on the receiver side the signature is decrypted with the public key, the hash is recomputed, and the two digests are compared](../images/digital-signature-gfg.webp)
+
+*Read the two columns. **Sender:** hash the message into a short **message digest**, then **encrypt that digest with the sender's private key** — the result *is* the digital signature — and send **message + signature** together. **Receiver:** **decrypt the signature with the sender's public key** to recover the original digest, independently **hash the received message**, and **compare the two**. If they match, three things are proved at once: the message was **not altered (integrity)**, it really came from the holder of that private key (**authentication**), and the sender **cannot later deny sending it (non-repudiation)**. Two points exams love. First, **only the digest is signed, not the whole message** — hashing first is what makes signing fast and keeps the signature a fixed size. Second, a digital signature gives **no confidentiality at all**; the message still travels in the clear unless you also encrypt it. The sender's public key itself is trusted because a **Certificate Authority** vouches for it in a **digital certificate**. (Diagram: GeeksforGeeks, "Digital Signatures and Certificates".)*
 The sender signs the hash with a private key; the receiver checks it with the public key.
 
 ASCII view (GfG style):
@@ -2555,15 +2497,9 @@ Receiver: Signature -> (decrypt with sender PUBLIC key) -> Digest D1
 5. The block gets its **hash** and stores the **previous block's hash** → it is **linked** to the chain.
 6. Every node **updates its copy** of the ledger; the transaction is now permanent.
 
-```mermaid
-flowchart LR
-  T["1. Transaction requested"] --> BR["2. Broadcast to P2P nodes"]
-  BR --> V["3. Nodes verify"]
-  V --> BL["4. Put in a new block"]
-  BL --> C["5. Consensus: PoW or PoS"]
-  C --> L["6. Block linked by hash"]
-  L --> U["7. All copies updated"]
-```
+![Three network shapes compared: a centralized network with one hub, a decentralized network with several hubs, and a distributed network where every node connects to several others with no hub at all](../images/blockchain-chain-gfg.png)
+
+*Start with the picture, because it explains *why* blockchain exists. A **centralized** network has **one authority** everyone must trust and **one point of failure**; a **distributed** network has **no centre at all** — every node holds a **full copy of the ledger**, so there is nothing to bribe, nothing to take down, and no single owner. Blockchain is that distributed shape plus a rule for agreeing. The transaction cycle on it runs: **(1)** a transaction is requested; **(2)** it is **broadcast to the P2P nodes**; **(3)** the nodes **verify** it; **(4)** it is bundled into a **new block**; **(5)** the network reaches **consensus** — **PoW** (solve a hard puzzle; costly in electricity) or **PoS** (stake your coins; far cheaper); **(6)** the block is **linked by storing the previous block's hash**; **(7)** every copy updates. That hash link is what makes it **immutable**: change one old transaction and that block's hash changes, which breaks every block after it, and the rest of the network simply rejects your copy. (Diagram: GeeksforGeeks, "Blockchain Technology Introduction".)*
 
 ### Consensus: Proof of Work vs Proof of Stake (GfG)
 - **Proof of Work (PoW):** miners compete to solve a hard math puzzle using computing power; first solver adds the block and gets a **block reward**. Bitcoin uses PoW with **SHA-256**.
