@@ -125,14 +125,39 @@ print("C"        # missing bracket
 ### Open source software (asked together in one question)
 - (This part is **not from GfG**.) **Advantages:** free or cheap, source code visible so people can check and fix bugs, community support, easy to customise, no vendor lock-in. **Disadvantages:** may lack official support, can be hard to use, security depends on how well it is maintained, compatibility issues, uneven documentation.
 
-```mermaid
-flowchart LR
-  S["Source Program"] --> C["Compiler"]
-  C --> O["Executable File"]
-  O --> R["Run and get output"]
-  S --> I["Interpreter"]
-  I --> R2["Run line by line and get output"]
 ```
+  COMPILER                               INTERPRETER
+
+  source  --> [compiler] --> EXE file    source --> [interpreter] --> output
+                                |                      (line by line,
+                                v                       no file kept)
+                           run the EXE --> output
+
+  translate ONCE, run many times         translate EVERY time it runs
+```
+
+| | **Compiler** | **Interpreter** |
+|---|---|---|
+| Translates | the **whole program at once** | **one statement at a time** |
+| Produces | a separate **executable / object file** | **nothing** — it executes directly |
+| Errors reported | **all together**, after scanning everything | **stops at the first error** |
+| Debugging | harder | **easier** |
+| Execution speed | **fast** — already machine code | **slow** — re-translated each run |
+| Needed at run time? | **no** | **yes** |
+| Examples | **C, C++, Go, Rust** | **Python, Ruby, older BASIC** |
+
+**The third translator is the assembler**, which is different in kind: it converts
+**assembly language** (mnemonics like `MOV`, `ADD`) into **machine code**, roughly one line
+to one instruction.
+
+**Java is the hybrid that gets asked about:** `javac` **compiles to bytecode**, and the
+**JVM then interprets it or JIT-compiles** the hot parts to native code. That is exactly
+what makes Java **platform-independent** — the bytecode is the same everywhere, only the
+JVM differs. A **JIT (Just-In-Time) compiler** is the general name for compiling during
+execution, giving interpreter flexibility with compiler speed.
+
+**Whatever the route, the destination is the same: machine code, the only thing the CPU can
+actually execute.**
 A compiler translates first and runs later. An interpreter translates and runs together.
 
 ### Common exam traps & quick MCQ facts
@@ -232,13 +257,36 @@ A compiler translates first and runs later. An interpreter translates and runs t
 - **Emptiness:** remove unreachable states; if no final state is left → empty.
 - **Finiteness:** remove unreachable and dead states; a loop means infinite.
 
-```mermaid
-flowchart LR
-  RE["Regular Expression"] --> N["NFA"]
-  N --> D["DFA"]
-  D --> M["Minimal DFA"]
-  D --> L["Regular Language"]
 ```
+   Regular Expression  --Thompson's-->  NFA  --subset--> DFA  --partition--> Minimal DFA
+                                                  construction      & merge
+        ^                                                                       |
+        |                                                                       v
+        +------------------- all describe the SAME ---------------------> REGULAR LANGUAGE
+```
+
+**The whole diagram says one thing: regular expressions, NFAs, DFAs and minimal DFAs are
+four notations for exactly the same class of languages** — the **regular languages**. Each
+can be mechanically converted into the next, which is why a tool like **lex** can take a
+regular expression and emit a working scanner.
+
+| Operator | Meaning | Example |
+|---|---|---|
+| **`*`** (Kleene star) | **zero or more** | `a*` = ε, a, aa, aaa… |
+| **`+`** | **one or more** | `a+` = a, aa, aaa… |
+| **`\|`** | **or** | `a\|b` = a or b |
+| **concatenation** | one after another | `ab` |
+| **`?`** | optional | `a?` |
+
+**Closure properties** (a standard question): regular languages are **closed under union,
+concatenation, Kleene star, intersection and complement** — combine two regular languages
+any of those ways and the result is still regular.
+
+**Where regular expressions are used in a compiler:** the **lexical analyser**. Every token
+class is defined by one — an identifier as `letter(letter\|digit)*`, a number as `digit+`.
+That is why the scanner can be generated automatically while the parser needs a grammar: a
+**regular expression cannot count**, so it can describe tokens but **cannot match balanced
+brackets** — which is precisely the job of the context-free grammar one level up.
 A regular expression, an NFA and a DFA all describe the same class of languages.
 
 
@@ -386,14 +434,9 @@ F → ( E ) | id
 | Machine | Finite automaton | Pushdown automaton |
 | Handles nesting? | No | Yes |
 
-```mermaid
-flowchart TD
-  S["Start S"] --> A["Apply production"]
-  A --> B["Replace a variable"]
-  B --> C{"Only terminals left?"}
-  C -->|No| B
-  C -->|Yes| D["String derived"]
-```
+![A derivation tree for the expression 3 * 5 + 6 using the grammar E to T, with the root E branching to E, plus and T, the left E deriving T times F for 3 and 5, and the right T deriving F for 6](images/derivation-tree-gfg.webp)
+
+*A **derivation (parse) tree** for `3 * 5 + 6`. Read it as a record of **how the start symbol was rewritten into the final string**: the **root is the start symbol E**, every **internal node is a variable (non-terminal)** replaced by one production, and the **leaves, read left to right, spell the input** — `3 * 5 + 6`. Two things this particular tree demonstrates. First, **precedence is built into the grammar's shape**: `3 * 5` sits lower in the tree than `+ 6`, so the multiplication is grouped first and will be evaluated first — the grammar, not the parser, decides that. Second, it illustrates the derivation process the steps describe: keep applying productions, replacing one variable at a time, until **only terminals are left**. A **leftmost derivation** always expands the leftmost variable, a **rightmost** the rightmost; both can produce the same tree. **Ambiguity** is the thing to watch for: a grammar is **ambiguous if some string has more than one distinct parse tree** (equivalently, more than one leftmost derivation) — the classic case being `a + b * c` under a grammar with no precedence rules, and the dangling-`else` problem. Ambiguity matters because a compiler would not know which meaning to compile, so grammars are rewritten to remove it. (Diagram: GeeksforGeeks, "Phases of a Compiler".)*
 You keep replacing variables until only terminals are left. The picture of these steps is the parse tree.
 
 
@@ -559,16 +602,45 @@ Example with `E → E+T | T`, `T → T*F | F`, `F → (E) | id` for `id + id * i
 - **Even number of a's:** 2 states. **Strings ending in a:** 2 states. **Divisible-by-k count (aᵏⁿ):** k states.
 - **Regular expression for even a's:** `(b|ab*ab*)*`.
 
-```mermaid
-stateDiagram-v2
-  [*] --> A
-  A --> B: 0
-  B --> C: 0
-  C --> A: 0
-  A --> A: 1
-  B --> B: 1
-  C --> C: 1
 ```
+            0            0
+   -->((A)) ---> (B) ---> (C)
+        ^                  |
+        |        0         |
+        +------------------+
+
+    1 loops on A      1 loops on B      1 loops on C
+
+   ((A)) = start AND accepting state
+```
+
+| Current state | on **0** | on **1** | Meaning |
+|---|---|---|---|
+| **A** (start, accepting) | **B** | A | number of 0s ≡ **0** mod 3 |
+| **B** | **C** | B | number of 0s ≡ **1** mod 3 |
+| **C** | **A** | C | number of 0s ≡ **2** mod 3 |
+
+**What this DFA accepts: strings in which the number of 0s is divisible by 3** — the 1s are
+ignored, which is why each state simply loops back to itself on a 1. The **three states are
+the three possible remainders**, and that is the standard design trick for every "divisible
+by n" automaton: **use n states, one per remainder**.
+
+| | **DFA** | **NFA** |
+|---|---|---|
+| Moves per (state, symbol) | **exactly one** | **zero, one or many** |
+| ε (empty) moves | **not allowed** | **allowed** |
+| Backtracking when running | none — **deterministic** | may explore several paths |
+| Easier to **design** | no | **yes** |
+| Easier to **implement** | **yes** | no |
+| Number of states | often **more** (up to **2ⁿ**) | usually fewer |
+
+**The key theorem: DFAs and NFAs are equally powerful** — both recognise exactly the
+regular languages — so an NFA is never *able* to do more, it is only more convenient to
+write. Every NFA can be converted to a DFA by **subset construction**, at a worst-case cost
+of **2ⁿ** states.
+
+A DFA is formally the 5-tuple **(Q, Σ, δ, q₀, F)** — states, alphabet, transition function,
+start state, accepting states.
 This DFA counts zeros modulo 3. State A (start and final) means the number of zeros is a multiple of 3.
 
 
@@ -707,15 +779,24 @@ Input `1100` (12): q0 -1-> q1 -1-> q3 -0-> q2 -0-> q0 (final) → accepted. Inpu
 | Optimization | Redundancy | Unreachable code |
 | Code generation | Machine limits | Not enough registers |
 
-```mermaid
-flowchart LR
-  A["Source Code"] --> B["Lexical Analyzer"]
-  B --> C["Syntax Analyzer"]
-  C --> D["Semantic Analyzer"]
-  D --> E["Intermediate Code"]
-  E --> F["Code Optimizer"]
-  F --> G["Code Generator"]
-```
+![The phases of a compiler: source code passes through lexical analysis, syntax analysis, semantic analysis, intermediate code generation, code optimization and code generation to produce machine language code, with a symbol table on the left and error handling on the right both connected to every phase](images/compiler-phases-gfg.webp)
+
+*All six phases, plus the two things that **span every one of them**.
+
+| Phase | Input → output | Catches |
+|---|---|---|
+| **Lexical analysis (scanner)** | characters → **tokens** | illegal characters, bad identifiers |
+| **Syntax analysis (parser)** | tokens → **parse tree** | **grammar errors** — a missing semicolon or bracket |
+| **Semantic analysis** | parse tree → **annotated tree** | **type mismatches**, undeclared variables |
+| **Intermediate code generation** | → **three-address code** | — |
+| **Code optimization** | → better intermediate code | — |
+| **Code generation** | → **target machine code** | — |
+
+**The first three are the "analysis" (front end) and the last three the "synthesis" (back end)**, and that split is what lets one compiler support several target machines: keep the front end, swap the back end.
+
+**The symbol table and error handling are drawn alongside rather than inside the chain because every phase uses them.** The symbol table accumulates each identifier's name, type, scope and memory location — the scanner inserts, the parser and semantic analyser enrich, the code generator reads. **Error handling** likewise receives errors from all six.
+
+**Which phase reports which error** is the standard exam question: a **missing semicolon is syntax**, while **adding an int to a string is semantic**. (Diagram: GeeksforGeeks, "Phases of a Compiler".)*
 Source code goes through six phases. Each phase passes its output to the next one.
 
 
@@ -844,12 +925,46 @@ Source code goes through six phases. Each phase passes its output to the next on
 | Memory | None | Stack |
 | Language | Regular | Context-free |
 
-```mermaid
-flowchart LR
-  IN["Input tape"] --> CU["Finite control"]
-  CU --> ST["Stack (push / pop)"]
-  CU --> AR["Accept / Reject"]
 ```
+   input tape:  a  a  a  b  b  b  ...
+                      ^
+                      | reads (one way, left to right)
+              +---------------+
+              | FINITE CONTROL|
+              +---------------+
+                   |      ^
+            push   |      |  pop / read TOP only
+                   v      |
+                 +-----------+
+                 |     a     |  <-- top
+                 |     a     |
+                 |     a     |      THE STACK: unbounded, but only the
+                 |     Z0    |      top is ever visible
+                 +-----------+
+```
+
+**A PDA is a finite automaton plus a stack**, and that single addition is what lifts it from
+regular to **context-free** languages. It is formally a 7-tuple **(Q, Σ, Γ, δ, q₀, Z₀, F)**,
+where Γ is the stack alphabet and Z₀ the initial stack symbol.
+
+**Why the stack matters — the standard example.** A DFA **cannot** accept **aⁿbⁿ**, because
+it would need to remember an unbounded count with finitely many states. A PDA can: **push
+one symbol for every a, then pop one for every b**, and accept if the stack empties exactly
+as the input ends. The stack *is* the counter.
+
+**But one stack only counts one thing**, which is why **aⁿbⁿcⁿ is not context-free** — after
+matching the b's the stack is empty and the information about n is gone. That needs a
+**linear bounded automaton**.
+
+| | **Deterministic PDA (DPDA)** | **Non-deterministic PDA (NPDA)** |
+|---|---|---|
+| Power | **strictly weaker** | **full context-free languages** |
+| Example it cannot do | **wwᴿ (even-length palindromes)** | handles it |
+
+**That inequality is the examinable contrast with finite automata:** for FAs, deterministic
+and non-deterministic are **equally powerful**; for PDAs they are **not** — NPDA is strictly
+stronger. A PDA may accept either **by final state or by empty stack**, and the two
+conventions are equivalent in power.
 The control unit reads input and uses the stack as memory. This extra memory lets it accept context-free languages.
 
 
@@ -943,15 +1058,37 @@ The control unit reads input and uses the stack as memory. This extra memory let
   - **Top-down:** S ⇒ aSb ⇒ aabb (expand from the start).
   - **Bottom-up:** shift a, a, b; reduce `ab` → S; shift b; reduce `aSb` → S (reduce back to the start). (Example is the writer's own, **not from GfG**.)
 
-```mermaid
-flowchart TD
-  P["Parsing"] --> TD["Top-Down"]
-  P --> BU["Bottom-Up"]
-  TD --> RD["Recursive Descent"]
-  TD --> LL["LL(1) Predictive"]
-  BU --> LR["LR family: SLR, LALR, CLR"]
-  BU --> OP["Operator Precedence"]
-```
+| | **Top-down** | **Bottom-up** |
+|---|---|---|
+| Builds the tree | from the **root down to the leaves** | from the **leaves up to the root** |
+| Starts from | the **start symbol**, trying to reach the input | the **input**, trying to reach the start symbol |
+| Derivation it traces | **leftmost** | **rightmost, in reverse** |
+| Techniques | **Recursive descent**, **LL(1) predictive** | **Shift-reduce**: SLR, LALR, CLR, operator precedence |
+| Handles **left recursion**? | **no — infinite loop**, must be removed first | **yes** |
+| Power | weaker | **stronger** — accepts more grammars |
+| Written by | often **by hand** | almost always **generated** (yacc, bison) |
+
+**The left-recursion row is the practical difference that matters.** A rule like
+**A → Aα** makes a top-down parser call itself on the same symbol with no input consumed —
+an infinite loop — so left recursion **must be eliminated** before LL parsing. Bottom-up
+parsers have no such problem, which is a large part of why real compilers use them.
+
+**Reading the names:** in **LL(1)** the first L is **scan Left to right**, the second is
+**Leftmost derivation**, and **(1)** is **one token of lookahead**. In **LR(1)** the R means
+**Rightmost derivation (in reverse)**.
+
+| Parser | Power | Table size |
+|---|---|---|
+| **LR(0)** | weakest | small |
+| **SLR(1)** | stronger | small |
+| **LALR(1)** | **stronger still** | **small** — merged states |
+| **CLR(1)** | **strongest** | **large** |
+
+**LALR(1) is what yacc and bison actually generate**, because it is the sweet spot: nearly
+the power of CLR(1) with the compact table size of SLR(1). A **shift-reduce** parser does
+exactly two things — **shift** the next token onto the stack, or **reduce** a matched
+right-hand side back to its non-terminal — and a grammar that leaves the choice unclear has
+a **shift-reduce conflict**.
 Top-down starts at the start symbol. Bottom-up starts at the input tokens.
 
 
@@ -1060,14 +1197,29 @@ Grammar `E → E + T | T`, `T → id`; input `id + id`:
 
 - Also **peephole optimization**: check a small window of instructions and replace them with a shorter or faster sequence.
 
-```mermaid
-flowchart LR
-  IC["Intermediate Code"] --> OP["Optimizer"]
-  OP --> C1["Constant folding"]
-  OP --> C2["Dead code removal"]
-  OP --> C3["Loop optimization"]
-  OP --> OC["Optimized Code"]
-```
+| Technique | What it does | Before → after |
+|---|---|---|
+| **Constant folding** | evaluate constant expressions **at compile time** | `x = 3 * 4;` → `x = 12;` |
+| **Constant propagation** | replace a variable by its known constant value | `x=5; y=x+2;` → `y=7;` |
+| **Dead code elimination** | delete code whose result is **never used** or can never run | `if(false){...}` removed |
+| **Common sub-expression elimination** | compute a repeated expression **once** | `a=b*c; d=b*c;` → compute `b*c` once |
+| **Code motion (loop invariant)** | move a computation that **does not change** **out of the loop** | `for(..){x=a*b; ...}` → hoist `x=a*b` above |
+| **Strength reduction** | replace an expensive operation with a cheaper one | `x*2` → `x<<1`; multiplication → addition in a loop |
+| **Loop unrolling** | repeat the body to cut loop-control overhead | 4 iterations → one body of 4 copies |
+
+**The one unbreakable rule: optimization must never change what the program does.** It may
+only make it **faster or smaller** — any transformation that could alter the output is
+invalid, however clever.
+
+**Machine-independent vs machine-dependent** is the standard classification: the techniques
+above work on the **intermediate code** and apply to any target (**machine-independent**),
+while **register allocation, instruction selection and peephole optimization** exploit the
+specific CPU (**machine-dependent**) and happen during or after code generation.
+
+**Local vs global vs loop:** **local** optimization works inside one **basic block** (a
+straight-line run of code with one entry and one exit), **global** across the whole
+function using the **flow graph**, and **loop** optimization targets loops — which is where
+the biggest wins are, since **that is where programs spend most of their time**.
 The optimizer rewrites the intermediate code so it does the same work in less time and space.
 
 
@@ -1178,13 +1330,35 @@ Result: fewer operations, same output.
   3. Loader puts `prog` in RAM, adjusts addresses, and the CPU starts it.
 - (The a.c/b.c example is the writer's own, **not from GfG**.)
 
-```mermaid
-flowchart LR
-  A["Object files + libraries"] --> L["Linker"]
-  L --> E["Executable file"]
-  E --> LD["Loader"]
-  LD --> M["Main memory: program runs"]
-```
+| | **Linker** | **Loader** |
+|---|---|---|
+| When it runs | **after compilation**, before execution | **at execution time** |
+| Input | **object files (.o) + libraries** | the **executable file** |
+| Output | a single **executable** | the program **loaded in memory, running** |
+| Main job | **resolve external references** — match every call to its definition | **allocate memory** and load the code into it |
+| Part of | the build toolchain | the **operating system** |
+
+**The linker is why "undefined reference to `foo`" is a linker error, not a compiler one** —
+each `.c` file compiles happily on its own, leaving an unresolved reference; only the linker
+discovers that no definition of `foo` exists anywhere. That distinction is the most common
+exam question here.
+
+| | **Static linking** | **Dynamic linking** |
+|---|---|---|
+| Library code is | **copied into the executable** | **loaded at run time** from a shared file |
+| File size | **large** | **small** |
+| Memory with many programs | each has **its own copy** | **one copy shared** by all |
+| Updating the library | **recompile and relink** everything | **replace the .dll/.so** — programs pick it up |
+| Run-time dependency | **none** | the library **must be present** |
+| File extension | `.a`, `.lib` | **`.dll`** (Windows), **`.so`** (Linux) |
+
+**The trade-off is self-contained-but-bloated versus small-but-dependent**, and the
+"DLL hell" problem is the failure mode of the second: a program breaking because the shared
+library on the machine is the wrong version.
+
+**Loader types:** an **absolute loader** places the program at a fixed address; a
+**relocating loader** adjusts addresses to wherever it is loaded; a **dynamic loader**
+brings routines in **only when they are first called**.
 The linker builds the executable. The loader puts it into memory and starts it.
 
 
@@ -1259,12 +1433,20 @@ The linker builds the executable. The loader puts it into memory and starts it.
 - **Context-sensitive:** rules that depend on surrounding symbols.
 - **Recursively enumerable:** anything a Turing machine can accept.
 
-```mermaid
-flowchart TD
-  T0["Type 0: Turing Machine"] --> T1["Type 1: LBA"]
-  T1 --> T2["Type 2: PDA"]
-  T2 --> T3["Type 3: Finite Automaton"]
-```
+![The Chomsky hierarchy drawn as four nested circles: Type-0 unrestricted grammar containing Type-1 context sensitive, containing Type-2 context free, containing Type-3 regular grammar](images/chomsky-hierarchy-gfg.webp)
+
+***The nesting is the point: every regular language is context-free, every context-free language is context-sensitive, and so on outward** — the inner classes are strict subsets of the outer ones.
+
+| Type | Grammar | Production form | Accepted by | Example language |
+|---|---|---|---|---|
+| **3** | **Regular** | A → aB or A → a (one variable, on one side) | **Finite Automaton (DFA/NFA)** | `a*b*` |
+| **2** | **Context-free** | **A → γ** (single variable on the left) | **Pushdown Automaton** | **aⁿbⁿ** |
+| **1** | **Context-sensitive** | αAβ → αγβ, with **\|LHS\| ≤ \|RHS\|** | **Linear Bounded Automaton** | **aⁿbⁿcⁿ** |
+| **0** | **Unrestricted** | α → β, no restriction | **Turing Machine** | any recursively enumerable language |
+
+**The machine column is what the hierarchy is really about — each level needs more memory than the one inside it.** A finite automaton has **only its states**, so it cannot count arbitrarily; adding a **stack** gives a PDA, which is exactly enough to match **aⁿbⁿ** (push the a's, pop on the b's) but not **aⁿbⁿcⁿ**; a **bounded tape** gives an LBA; an **infinite tape** gives a Turing machine.
+
+**So the standard exam facts follow directly:** `aⁿbⁿ` is **not regular** (a DFA cannot remember an unbounded count) but **is** context-free; `aⁿbⁿcⁿ` is **not even context-free**, because one stack cannot check two counts. (Diagram: GeeksforGeeks, "Chomsky Hierarchy in Theory of Computation".)*
 Each machine on the way down is weaker. Compilers use Type 3 for lexing and Type 2 for parsing.
 
 
@@ -1355,13 +1537,35 @@ Worked examples:
 | Advantages | Less memory, faster, same language |
 | Disadvantages | Costly to compute; merged states are harder to read; only for DFAs |
 
-```mermaid
-flowchart LR
-  N["NFA"] --> S["Subset construction"]
-  S --> D["DFA"]
-  D --> M["Partition and merge"]
-  M --> MD["Minimal DFA"]
-```
+**Step 1 — NFA to DFA, by subset construction.** The idea: **one DFA state represents the
+SET of NFA states the machine could currently be in.**
+
+| Step | What you do |
+|---|---|
+| 1 | the DFA's start state = **ε-closure(NFA start state)** |
+| 2 | for each new set and each input symbol, compute where the NFA could go, then take the **ε-closure** of that |
+| 3 | repeat until **no new sets appear** |
+| 4 | a DFA state is **accepting if the set contains any NFA accepting state** |
+
+**ε-closure(S)** = S itself plus every state reachable from it by ε-moves alone.
+
+**The cost:** an NFA with **n** states can need up to **2ⁿ** DFA states, since every subset
+is possible — the standard theoretical answer, even though real cases are usually far
+smaller.
+
+**Step 2 — DFA minimisation, by partitioning.** The idea: **merge states that no input can
+ever tell apart.**
+
+| Step | What you do |
+|---|---|
+| 1 | **remove unreachable states** |
+| 2 | split into two groups: **accepting** and **non-accepting** |
+| 3 | **split any group** whose members go to *different* groups on the same symbol |
+| 4 | repeat until no group splits — each remaining group becomes **one state** |
+
+Two states are **equivalent (indistinguishable)** if, for **every** input string, both either
+accept or both reject. The result is the **unique minimal DFA** for that language —
+uniqueness being the fact exams ask for.
 First make the automaton deterministic. Then merge states that behave the same.
 
 
@@ -1475,12 +1679,15 @@ DFA states q0..q5, finals q1, q2, q4. P0 = {q1,q2,q4}, {q0,q3,q5}.
 | PDA | Stack | Context-free |
 | Turing machine | Infinite tape | Recursively enumerable |
 
-```mermaid
-flowchart LR
-  T["Infinite tape"] <--> H["Read/Write head"]
-  H --> C["Finite control (states)"]
-  C --> A["Accept / Reject / Loop"]
-```
+![A Turing machine: an infinite tape of cells holding a1, a2 up to an followed by blanks, a read/write head that can move left or right, and a finite control below it](images/turing-machine-gfg.webp)
+
+*The **most powerful model of computation**, and its three parts are all visible. An **infinite tape** divided into cells (the input, then **blanks** forever); a **read/write head** that can **both read and write, and move left or right**; and a **finite control** holding the states. One move does three things at once: **read the current symbol, write a symbol, and move the head one cell left or right**, changing state — formally **δ(q, a) = (p, b, L/R)**.
+
+**Compare it with the weaker machines to see why it is stronger**: a **finite automaton** has no memory beyond its states and its head only moves right; a **PDA** adds a stack, but can only reach the top of it; a Turing machine's **head moves both ways over unbounded, rewritable storage**, which is what lets it do anything a real computer can.
+
+**The Church-Turing thesis** is the claim that goes with it: **anything effectively computable can be computed by a Turing machine**. It is a thesis, not a theorem, because "effectively computable" is an informal idea.
+
+**The two language classes defined by it** are the examinable pair: a language is **recursive (decidable)** if a TM always **halts** with yes or no; it is **recursively enumerable** if a TM **halts and accepts** strings in the language but **may loop forever** on strings outside it. Hence **every recursive language is RE, but not the reverse** — and the **Halting Problem** is the classic language that is RE but **undecidable**. (Diagram: GeeksforGeeks, "Turing Machine in TOC".)*
 The head reads and writes the tape under the control of states. It can even loop forever.
 
 
@@ -1575,14 +1782,33 @@ States q0..q3, tape symbols {0, 1, X, Y, B}, final q3.
 - For long strings write **x = uvwxy** with `|vwx| ≤ n`, `|vx| ≥ 1`, and `uvⁱwxⁱy ∈ L` for all i ≥ 0.
 - Example: {0ⁿ1ⁿ2ⁿ} is **not context-free** — pumping changes at most two of the three counts.
 
-```mermaid
-flowchart TD
-  A["Assume L is regular"] --> B["Pick a long string x"]
-  B --> C["Split x = uvw"]
-  C --> D["Pump v: i = 0 or 2"]
-  D --> E{"uv^i w in L?"}
-  E -->|No| F["Contradiction: L not regular"]
-```
+**The pumping lemma for regular languages.** If L is regular, there is a **pumping length
+p** such that **every** string x in L with **\|x\| ≥ p** can be split as **x = uvw** where:
+
+> **1. \|v\| > 0** (v is not empty)   **2. \|uv\| ≤ p**   **3. uvⁱw ∈ L for every i ≥ 0**
+
+**Why it must be true:** a DFA with p states reading a string of length ≥ p must **visit
+some state twice** (the pigeonhole principle), so the piece between those two visits is a
+**loop** — and a loop can be gone round any number of times, including zero.
+
+**How to use it — it is a proof by contradiction, and the order of the moves matters:**
+
+| Step | Who chooses | What |
+|---|---|---|
+| 1 | **you** | assume L **is** regular |
+| 2 | **the adversary** | gives you some pumping length **p** (unknown) |
+| 3 | **you** | **pick a specific string** x ∈ L with \|x\| ≥ p — choose it cleverly |
+| 4 | **the adversary** | splits it as uvw, any way satisfying \|v\|>0 and \|uv\| ≤ p |
+| 5 | **you** | **pick an i** (usually **i = 0** or **2**) making uvⁱw **∉ L** |
+| 6 | — | contradiction → **L is not regular** |
+
+**Worked example — L = aⁿbⁿ.** Take **x = aᵖbᵖ**. Because **\|uv\| ≤ p**, both u and v lie
+entirely within the **a's**. Pumping with **i = 2** adds more a's **without adding any b's**,
+so the counts no longer match and the string leaves L. Contradiction — **aⁿbⁿ is not
+regular** (though it *is* context-free).
+
+**The critical caution:** the lemma can only **prove a language is NOT regular**. Passing it
+**does not prove a language IS regular** — it is a necessary, not a sufficient, condition.
 If pumping breaks membership, the language cannot be regular.
 
 
@@ -1670,13 +1896,35 @@ For this C code: a constant `pi`, a function `calculateArea`, parameter `radius`
 | Code optimization | Uses scope and type data for memory/register decisions |
 | Target code generation | Uses addresses and offsets to emit machine instructions |
 
-```mermaid
-flowchart TD
-  L["Lexical Analyzer"] --> ST["Symbol Table"]
-  P["Parser"] --> ST
-  S["Semantic Analyzer"] --> ST
-  ST --> G["Code Generator"]
-```
+**The symbol table is a data structure holding every identifier in the program together
+with everything the compiler knows about it** — and, as the compiler-phases diagram showed,
+**almost every phase reads or writes it**.
+
+| Phase | What it does with the table |
+|---|---|
+| **Lexical analyser** | **inserts** each new identifier as it is first seen |
+| **Parser** | adds **scope and structural** information |
+| **Semantic analyser** | adds and checks **types**; detects **undeclared** and **doubly declared** names |
+| **Code generator** | reads **memory locations and sizes** to emit addresses |
+
+| Attribute stored | Example |
+|---|---|
+| **Name** | `count` |
+| **Type** | `int` |
+| **Scope** | global, or local to function `f` |
+| **Memory location / offset** | where it lives at run time |
+| **Size** | 4 bytes |
+| For a function | **number and types of parameters**, return type |
+
+**How it is implemented:** usually a **hash table**, because lookup happens constantly and
+must be **O(1) on average**; alternatives are a linear list (simple, **O(n)** — too slow),
+a binary search tree (**O(log n)**) or a self-organising list.
+
+**Handling scope** is the part that gets examined: nested scopes are kept as a **stack of
+tables** — entering a block **pushes** a new table, leaving it **pops** that table. A lookup
+searches the innermost table first and works outward, which is exactly how an inner
+declaration **shadows** an outer one of the same name, and why a local variable disappears
+when its block ends.
 Every phase reads or writes the symbol table. It is the compiler's shared notebook.
 
 ### Operations
@@ -1838,13 +2086,36 @@ a = t5
 
 **Indirect triples**: keep a separate list `35->(0), 36->(1), ...` of pointers; the order of execution is changed by reordering the pointer list, not the triples.
 
-```mermaid
-flowchart LR
-  A["Source"] --> B["AST"]
-  B --> C["Three-Address Code"]
-  C --> D["Optimizer"]
-  D --> E["Target Code"]
+```c
+/* source */                /* three-address code: at most ONE operator per line,
+a = b * c + d;                 and at most THREE addresses (x = y op z)        */
+
+                            t1 = b * c
+                            t2 = t1 + d
+                            a  = t2
 ```
+
+| Form | What it looks like |
+|---|---|
+| **Three-address code** | `x = y op z` — the usual intermediate form, easy to optimise and to translate |
+| **Quadruples** | **(op, arg1, arg2, result)** — `(*, b, c, t1)`; results are named, so instructions can be **moved freely** |
+| **Triples** | **(op, arg1, arg2)**, referring to results **by instruction number** — saves space but **hard to reorder** |
+| **Postfix / AST / DAG** | other intermediate representations |
+
+**Why have an intermediate representation at all** — the question behind the whole topic.
+With **m** source languages and **n** target machines, writing a direct translator for each
+pair needs **m × n** compilers. With a common IR you need only **m front ends + n back
+ends**. So adding a new language, or supporting a new CPU, costs **one** component rather
+than n. It also means **all the machine-independent optimisation can be written once**,
+against the IR.
+
+**The `t1`, `t2` names are temporaries** the compiler invents to break a complex expression
+into single operations — which is exactly what makes the code easy to optimise and to map
+onto real machine instructions and registers.
+
+**Quadruples vs triples** is the examined pair: **quadruples store the result name**, so an
+optimiser can reorder or delete instructions freely; **triples refer to earlier results by
+position**, so moving an instruction breaks every reference to it.
 TAC sits between the front end and the back end. It hides the target machine from the earlier phases.
 
 ### Advantages of TAC
@@ -1954,13 +2225,30 @@ Stack (top at right) starts as `$ E`; input `id + id $`.
 - Simple table-driven implementation; predictable.
 - Limitation: cannot handle left-recursive or ambiguous grammars; weaker than LR parsers.
 
-```mermaid
-flowchart LR
-  G["Grammar"] --> R["Remove left recursion + left factor"]
-  R --> FF["Compute FIRST and FOLLOW"]
-  FF --> T["Fill LL(1) table"]
-  T --> P["Predictive parsing"]
-```
+| Step | What you do |
+|---|---|
+| **1. Clean the grammar** | **remove left recursion** and **left factor** — an LL parser cannot handle either |
+| **2. FIRST(X)** | the set of **terminals that can begin** a string derived from X (include **ε** if X can derive ε) |
+| **3. FOLLOW(A)** | the set of **terminals that can appear immediately after A**; **`$`** is in FOLLOW(start) |
+| **4. Build the table** | for each production **A → α**: put it in **M[A, a]** for every **a ∈ FIRST(α)**; if **ε ∈ FIRST(α)**, also for every **a ∈ FOLLOW(A)** |
+| **5. Parse** | use a stack: **expand** with the table entry for (top non-terminal, lookahead), **match** terminals |
+
+**The test that defines LL(1):** the grammar is LL(1) **if and only if no cell of the table
+holds more than one production.** A cell with two entries means the parser cannot decide
+with one token of lookahead — a **conflict** — and the grammar is not LL(1).
+
+**Two things make a grammar fail immediately**, which is why step 1 exists:
+
+**Left recursion** — `A → Aα \| β` sends a top-down parser into infinite recursion. Remove it:
+> **A → βA'** and **A' → αA' \| ε**
+
+**A common prefix** — `A → αβ₁ \| αβ₂` leaves the parser unable to choose after seeing only
+α. Left factor it:
+> **A → αA'** and **A' → β₁ \| β₂**
+
+**Note also that an ambiguous grammar can never be LL(1)** — ambiguity always produces a
+conflict in the table. "Predictive" is the name for this parser because it **predicts which
+production to use from the lookahead alone, and never backtracks**.
 Fix the grammar first, compute the two sets, then fill the table cell by cell.
 
 ### Common exam traps & quick MCQ facts
@@ -2037,12 +2325,35 @@ Fix the grammar first, compute the two sets, then fill the table cell by cell.
 | Power | Smaller set of grammars | Larger set |
 | Backtracking | None | None |
 
-```mermaid
-flowchart LR
-  LR0["LR(0)"] --> SLR["SLR(1)"]
-  SLR --> LALR["LALR(1)"]
-  LALR --> CLR["CLR(1)"]
-```
+| Parser | Lookahead used for reductions | States | Power | Note |
+|---|---|---|---|---|
+| **LR(0)** | **none** | fewest | weakest | reduces whenever it can — conflicts easily |
+| **SLR(1)** | **FOLLOW(A)** | **same as LR(0)** | stronger | simplest useful one |
+| **LALR(1)** | **merged lookaheads** | **same as LR(0)** | **stronger still** | **what yacc/bison generate** |
+| **CLR(1)** | **exact lookahead per item** | **most** (can be several times more) | **strongest** | correct but large tables |
+
+**Power ordering: LR(0) < SLR(1) < LALR(1) < CLR(1)** — every grammar one can parse, the
+next can too.
+
+**The practical point is that LALR(1) is the sweet spot**, and that is why real tools use
+it: it is built by **merging CLR(1) states that have the same core**, which brings the table
+back down to SLR size while keeping nearly all of CLR's power. The price is that merging can
+introduce a **reduce-reduce conflict** that CLR(1) would not have had — but **never a new
+shift-reduce conflict**, which is the detail examiners ask for.
+
+**All of them are shift-reduce parsers** driven by a stack and two tables (**ACTION** and
+**GOTO**), performing four possible moves: **shift** a token, **reduce** by a production,
+**accept**, or **error**.
+
+**The two conflict types:**
+- **Shift-reduce** — the parser could either shift or reduce; the classic case is the
+  **dangling else**, conventionally resolved by **preferring shift**.
+- **Reduce-reduce** — two different productions could be reduced; this always indicates a
+  genuine problem with the grammar.
+
+**LL vs LR in one line: LL is top-down, builds a leftmost derivation and cannot take left
+recursion; LR is bottom-up, builds a rightmost derivation in reverse, and handles strictly
+more grammars.**
 Moving right: more power, bigger tables. LALR is the usual practical choice.
 
 ### Common exam traps & quick MCQ facts
@@ -2140,12 +2451,45 @@ A' -> beta1 | beta2
 - **Bottom-up (LR) parsers** handle left recursion directly - no removal needed (left recursion is even preferred there).
 - After both transformations the grammar becomes parseable by a recursive descent parser (this does not guarantee LL(1) by itself).
 
-```mermaid
-flowchart LR
-  A["Grammar with left recursion / common prefix"] --> B["Remove left recursion"]
-  B --> C["Left factor"]
-  C --> D["Top-down parsable grammar"]
+**Both transformations exist for one reason: to make a grammar usable by a top-down (LL)
+parser.** Neither changes the language — only the shape of the rules.
+
+**1. Left recursion** — a rule whose right side **begins with the same non-terminal**.
+
 ```
+   PROBLEM:  A -> Aα | β
+             a top-down parser expands A -> A... -> A... forever,
+             consuming no input: INFINITE RECURSION
+
+   FIX:      A  -> βA'
+             A' -> αA' | ε          (now right-recursive)
+
+   example:  E -> E + T | T    becomes    E  -> T E'
+                                          E' -> + T E' | ε
+```
+
+**Indirect left recursion** (A → Bα, B → Aβ) must be made direct first by substitution,
+then removed the same way.
+
+**2. Left factoring** — two alternatives **starting with the same symbols**.
+
+```
+   PROBLEM:  A -> αβ₁ | β₂... sharing prefix α
+             after seeing α the parser cannot tell which rule it is in
+
+   FIX:      A  -> αA'
+             A' -> β₁ | β₂          (defer the decision until after α)
+
+   example:  S -> if E then S | if E then S else S
+             becomes
+             S  -> if E then S S'
+             S' -> else S | ε
+```
+
+**The common idea behind both fixes is "postpone the decision":** rewrite the grammar so
+the parser only has to choose **after** it has seen enough input to choose correctly.
+**Bottom-up (LR) parsers need neither transformation** — they handle left recursion
+naturally, and in fact **prefer** it, because it keeps the parsing stack shallow.
 Two small rewrites make a grammar safe for top-down parsers.
 
 ### Common exam traps & quick MCQ facts
@@ -2187,12 +2531,50 @@ Two small rewrites make a grammar safe for top-down parsers.
 - If a language is not even RE, no Turing machine can recognise it.
 - A language is recursive **iff both it and its complement are RE**.
 
-```mermaid
-flowchart TD
-  A["All languages"] --> B["Recursively enumerable (RE)"]
-  B --> C["Recursive (decidable)"]
-  C --> D["Context-sensitive, CFL, Regular ..."]
 ```
+   +---------------------------------------------------+
+   |  ALL LANGUAGES                                    |
+   |   +-------------------------------------------+   |
+   |   |  RECURSIVELY ENUMERABLE (RE)              |   |
+   |   |  a TM accepts, but may LOOP on non-members|   |
+   |   |   +-----------------------------------+   |   |
+   |   |   |  RECURSIVE (DECIDABLE)            |   |   |
+   |   |   |  a TM ALWAYS halts: yes or no     |   |   |
+   |   |   |   +---------------------------+   |   |   |
+   |   |   |   | context-sensitive         |   |   |   |
+   |   |   |   |   context-free            |   |   |   |
+   |   |   |   |     regular               |   |   |   |
+   |   |   |   +---------------------------+   |   |   |
+   |   |   +-----------------------------------+   |   |
+   |   |      ^ the HALTING PROBLEM lives HERE:    |   |
+   |   |        RE but NOT recursive               |   |
+   |   +-------------------------------------------+   |
+   +---------------------------------------------------+
+```
+
+| Class | A Turing machine… |
+|---|---|
+| **Recursive (decidable)** | **always halts**, answering **yes or no** |
+| **Recursively enumerable** | **halts and accepts** members, but **may run forever** on non-members |
+| **Not RE** | no TM even recognises it |
+
+**Every recursive language is RE; the reverse is false** — and the gap between the two is
+exactly where the undecidable problems sit.
+
+**The Halting Problem:** *given a program and an input, decide whether it will halt.*
+**Turing proved this undecidable.** The proof is by contradiction: suppose a decider `H`
+exists; build `D(p)` which asks `H` whether `p` halts on itself and then **does the
+opposite** — looping if `H` says halt, halting if `H` says loop. Now ask what **D(D)** does:
+either answer contradicts itself. So **H cannot exist**.
+
+**Other undecidable problems** worth naming: whether two grammars generate the same
+language, whether a CFG is ambiguous, whether a TM accepts any string at all (Rice's
+theorem generalises this — **every non-trivial semantic property of programs is
+undecidable**), and the **Post Correspondence Problem**.
+
+**Keep "undecidable" and "intractable" apart:** undecidable means **no algorithm exists at
+all**; **NP-complete** merely means no *efficient* algorithm is known — those problems are
+perfectly decidable, just slow.
 Regular and context-free languages are inside the decidable class; RE is the bigger circle that includes everything a TM can accept.
 
 ### Decidable examples
