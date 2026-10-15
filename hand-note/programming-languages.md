@@ -460,7 +460,7 @@ Google announced Kotlin as an official Android language in 2017 (Kotlin was publ
 | 4. Platform Libraries | Media, Surface Manager, OpenGL/SGL (graphics), SQLite (database), WebKit (browser), SSL (security) |
 | 5. Linux Kernel | Device drivers (display, camera, Bluetooth, audio), security, memory/process management, networking |
 
-![Android architecture layers listed from the top down: Applications, Application Framework, Android Runtime, Platform Libraries and Linux Kernel](../images/android-architecture.webp)
+![Android architecture layers listed from the top down: Applications, Application Framework, Android Runtime, Platform Libraries and Linux Kernel](images/android-architecture.webp)
 
 *Five layers, top to bottom. **Applications** — the apps the user sees, including the built-in ones (dialer, contacts, browser). **Application Framework** — the Java APIs apps are written against: Activity Manager, Content Providers, Notification Manager, View System. **Android Runtime** — the **ART** virtual machine (which replaced Dalvik) plus the core Java libraries; ART uses **AOT compilation** where Dalvik used JIT. **Platform Libraries** — native C/C++ libraries such as SQLite, OpenGL, WebKit and the media framework. **Linux Kernel** at the bottom — the foundation providing process and memory management, security, and the **device drivers**; this is why Android is described as Linux-based. (The original diagram spells "Architecture" and "Kernel" incorrectly.) (Diagram: GeeksforGeeks, "Android Architecture".)*
 Every Android app ultimately sits on top of the same Linux kernel foundation, however different its own Java/Kotlin code might look.
@@ -836,9 +836,9 @@ Python  : CPython COMPILES source to bytecode internally, then INTERPRETS
 - **JIT (Just-In-Time) compiler:** compiles frequently used bytecode into native code at run time, giving near-compiled speed.
 - **Bytecode** is a portable, in-between code. This is how Java achieves "write once, run anywhere".
 
-![A compiler takes high level language and produces machine language](../images/compiler-flow-gfg.png)
+![A compiler takes high level language and produces machine language](images/compiler-flow-gfg.png)
 
-![An interpreter takes high level language and produces machine language](../images/compiler-vs-interpreter-gfg.png)
+![An interpreter takes high level language and produces machine language](images/compiler-vs-interpreter-gfg.png)
 
 *There are **three language translators**, and the exam tests the differences between them. A **compiler** reads the **whole program at once** and produces a separate **object/executable file**; it reports **all the errors together**, and once compiled the program runs **fast and without the compiler present** (C, C++). An **interpreter** translates and executes **one statement at a time**, keeps **no executable file**, **stops at the first error** — which makes debugging easier — and is **slower**, because translation happens again every run (Python, older BASIC). An **assembler** is the third one, and it is different in kind: it converts **assembly language** (mnemonics like `MOV`, `ADD`) into **machine code**, one line to roughly one instruction. Java sits between the two models: `javac` **compiles to bytecode**, and the **JVM then interprets or JIT-compiles** it — which is exactly what makes Java platform-independent. In every case the final product is **machine code (0s and 1s), the only thing the CPU can actually run**. (Diagrams: GeeksforGeeks, "Difference between Compiler and Interpreter".)*
 The one thing all three share is turning something humans can read into something the CPU can actually execute — they just differ in *when* that translation happens and *what* they translate from.
