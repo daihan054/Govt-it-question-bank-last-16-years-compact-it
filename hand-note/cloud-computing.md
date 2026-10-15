@@ -138,14 +138,9 @@ The five above plus: **multi-tenancy** (many organizations share one infrastruct
 - **Advantages:** (1) scalability, (2) low cost with pay-as-you-go, (3) access from anywhere, (4) backup and disaster recovery, (5) automatic updates.
 - **Threats:** (1) security and data leakage, (2) privacy and compliance, (3) downtime, (4) vendor lock-in, (5) internet dependency.
 
-```mermaid
-flowchart TD
-  U["User (Front End)"] --> I["Internet"]
-  I --> B["Back End (Provider)"]
-  B --> S["Servers + Virtualization"]
-  B --> ST["Storage + Database"]
-  B --> M["Management + Security"]
-```
+![Cloud computing architecture: the client infrastructure at the front end connects over the Internet to the back end, which contains application, service, cloud runtime, storage and infrastructure layers, with management down one side and security down the other](images/cloud-architecture-gfg.png)
+
+*The two halves of every cloud system. The **front end** is whatever the user holds — a browser, a mobile app, a thin client — and it contains **only the interface**. The **back end** is the provider's side, and it stacks up as **infrastructure** (the physical servers, storage and network), **cloud runtime** (the virtualisation and hypervisors that carve that hardware into VMs and containers), **storage**, **service** and **application**. The two are joined **only by the Internet**, which is why a cloud service can be reached from anywhere and why **network connectivity is the single biggest dependency** — no link, no service. Notice **management and security run down the sides, spanning every layer**: management handles provisioning, scheduling and metering (which is what makes **pay-as-you-go** billing possible), while security covers encryption, identity and access control at every level rather than at one point. **NIST's five essential characteristics** map onto this picture: **on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service**. (Diagram: GeeksforGeeks, "Architecture of Cloud Computing".)*
 The user works on the front end. Everything else runs on the provider's back end and is reached through the internet.
 
 ### Common exam traps & quick MCQ facts
@@ -295,15 +290,42 @@ The user works on the front end. Everything else runs on the provider's back end
 | PaaS | Fast development, less admin work | Limited to provider's tools, lock-in |
 | SaaS | Easy, no maintenance, auto updates | Little customisation, depends on provider |
 
-```mermaid
-flowchart TD
-  C["Cloud Services"] --> I["IaaS: VMs, storage, network"]
-  C --> P["PaaS: runtime + dev tools"]
-  C --> S["SaaS: ready apps"]
-  I --> I1["AWS EC2"]
-  P --> P1["Google App Engine"]
-  S --> S1["Gmail / Google Docs"]
 ```
+   what YOU manage                              what the PROVIDER manages
+
+   On-premise   IaaS        PaaS        SaaS
+   +---------+  +---------+ +---------+ +---------+
+   | apps    |  | apps    | | apps    | |/////////|
+   | data    |  | data    | | data    | |/////////|
+   | runtime |  | runtime | |/////////| |/////////|
+   | OS      |  | OS      | |/////////| |/////////|
+   | servers |  |/////////| |/////////| |/////////|
+   | storage |  |/////////| |/////////| |/////////|
+   | network |  |/////////| |/////////| |/////////|
+   +---------+  +---------+ +---------+ +---------+
+                      ///// = provider's responsibility
+```
+
+| Model | Provider gives you | **You** still manage | Examples |
+|---|---|---|---|
+| **IaaS** | **virtual machines, storage, network** | **OS, runtime, apps, data** | **AWS EC2**, Azure VM, Google Compute Engine |
+| **PaaS** | OS **+ runtime + database**, ready to deploy onto | **your app and its data** only | **Google App Engine**, Heroku, Azure App Service |
+| **SaaS** | **the finished application** | **nothing but your data and settings** | **Gmail, Google Docs**, Office 365, Salesforce |
+
+**Read the staircase: the further right you go, the more the provider takes over and the
+less control you keep.** IaaS gives the most control and the most work; SaaS the least of
+both. The pizza analogy is the standard mnemonic — **IaaS is the kitchen, PaaS is
+take-and-bake, SaaS is delivered**.
+
+**The newer models** worth naming: **FaaS/serverless** (you supply only a function; even the
+runtime is managed — AWS Lambda), **DaaS** (desktop), **STaaS** (storage), **DBaaS**
+(database — RDS).
+
+**The security line follows the same staircase** and is examined under the **shared
+responsibility model**: the **provider is responsible for security OF the cloud** (the
+hardware, the hypervisor, the data centre), while the **customer is responsible for security
+IN the cloud** (their data, access control, patching whatever they manage). Most real
+breaches are **customer-side misconfiguration**, not provider failure.
 Going from IaaS to SaaS, the provider does more and the user controls less.
 
 ### Common exam traps & quick MCQ facts
@@ -495,13 +517,18 @@ VM1  VM2  VM3             VM1  VM2  VM3
 - **"Max VMs on a server, find the limiting resource"** -> use worked example 1: answer 6 VMs, RAM is limiting.
 - **MCQ "sharing and pooling resources"** -> virtualization. **MCQ "software mostly used for virtualization"** -> VMware.
 
-```mermaid
-flowchart TD
-  HW["Physical Server (CPU, RAM, Disk)"] --> H["Hypervisor"]
-  H --> V1["VM 1: Linux + Web"]
-  H --> V2["VM 2: Windows + DB"]
-  H --> V3["VM 3: Linux + Mail"]
-```
+![Type 1 bare-metal virtualization: three guest VMs each with their own application and guest OS sit on top of a hypervisor (VMM), which sits directly on the physical computer hardware of CPU, RAM and storage](images/hypervisor-type1-gfg.webp)
+
+***Virtualization lets one physical machine run several complete, isolated operating systems at once**, and the **hypervisor (VMM — Virtual Machine Monitor)** is the layer that makes it possible: it **allocates the real CPU, RAM and disk among the guests and keeps them isolated**, so a crash or a compromise in Guest 1 cannot reach Guest 2. Each VM carries its **own full guest OS**, which is why VMs are heavy — gigabytes in size, and tens of seconds to boot.
+
+| | **Type 1 (bare-metal)** | **Type 2 (hosted)** |
+|---|---|---|
+| Runs on | **the hardware directly** (shown here) | **on top of a host OS** |
+| Performance | **better** — no host OS in the path | lower |
+| Used in | **data centres and cloud providers** | desktops, testing, learning |
+| Examples | **VMware ESXi, Microsoft Hyper-V, Xen, KVM** | **VirtualBox, VMware Workstation** |
+
+**Why cloud providers depend on it:** virtualization is what turns one expensive, mostly idle server into many rentable units — giving **high hardware utilisation, isolation between customers, and the ability to create, move, snapshot or destroy a server in seconds**. Without it, the on-demand, pay-per-use model could not exist. (Diagram: GeeksforGeeks, "Virtualization in Cloud Computing and Types".)*
 The hypervisor splits one physical server into many isolated virtual machines.
 
 *Source (GfG): Virtualization in Cloud Computing and Types; What is a Hypervisor; Virtual Machines in Operating System; Server Virtualization; Pros and Cons of Virtualization — https://www.geeksforgeeks.org/cloud-computing/virtualization-cloud-computing-types/ ; https://www.geeksforgeeks.org/cloud-computing/what-is-a-hypervisor/ ; https://www.geeksforgeeks.org/operating-systems/virtual-machines-in-operating-system/ ; https://www.geeksforgeeks.org/computer-networks/server-virtualization/ ; https://www.geeksforgeeks.org/cloud-computing/pros-and-cons-of-virtualization-in-cloud-computing/. The VM-count calculation (both examples) is not from GfG. The "10-15 percent idle servers" remark is not from GfG.*
@@ -611,17 +638,42 @@ def reducer(word, counts):
 ```
 - **Uses:** word count, log analysis, web indexing, ETL, recommendation and data mining. **Advantages:** simple abstraction, good for batch jobs, fault tolerant, scalable, works with HDFS. **Limits:** not real-time, hard to express complex flows, hard to debug, high disk latency in shuffle.
 
-```mermaid
-flowchart LR
-  D["Input data split"] --> M1["Mapper 1"]
-  D --> M2["Mapper 2"]
-  D --> M3["Mapper 3"]
-  M1 --> SH["Shuffle and Sort"]
-  M2 --> SH
-  M3 --> SH
-  SH --> R["Reducer"]
-  R --> O["Final output"]
 ```
+  INPUT          MAP               SHUFFLE & SORT         REDUCE        OUTPUT
+
+  "cat dog"  ->  (cat,1)(dog,1)  \
+  "dog cat"  ->  (dog,1)(cat,1)   >  cat -> [1,1,1]  ->  cat,3     ->  cat 3
+  "cat"      ->  (cat,1)         /   dog -> [1,1]    ->  dog,2     ->  dog 2
+
+  split across      each mapper      group all values     sum each
+  many machines     works in         for the same key     key's list
+                    PARALLEL         (the network step)
+```
+
+| Phase | What happens | Runs |
+|---|---|---|
+| **Split** | the input is divided into blocks (HDFS default **128 MB**) | — |
+| **Map** | each mapper turns its block into **key-value pairs** | **in parallel**, on many machines |
+| **Shuffle & sort** | all values for the **same key** are gathered onto one reducer | across the **network** |
+| **Reduce** | each key's list is aggregated into the final value | in parallel, per key |
+
+**The idea that makes it work is "move the computation to the data, not the data to the
+computation".** Each mapper runs **on the machine that already holds its block**, so
+terabytes are never shipped across the network — only the much smaller intermediate pairs
+are, during shuffle. That is also why **shuffle is usually the bottleneck**.
+
+**Word count is the canonical example** because it shows both halves: mapping is trivially
+parallel, reducing needs all occurrences of a word in one place.
+
+**Related terms:** **Hadoop** is the framework, **HDFS** its distributed file system (with
+**3× replication** for fault tolerance), and **YARN** the resource manager. **Apache Spark**
+has largely replaced MapReduce because it keeps intermediate data **in memory** instead of
+writing it to disk between stages, making it far faster for iterative work.
+
+**Distributed vs cluster vs grid:** a **cluster** is tightly coupled, usually identical
+machines on **one LAN** under one administration; a **grid** is **geographically scattered,
+heterogeneous** machines across administrative domains; **distributed computing** is the
+umbrella term for both.
 Mappers work in parallel on parts of the data. Shuffle groups keys and the reducer gives the final answer.
 
 ### Common exam traps & quick MCQ facts
@@ -752,19 +804,20 @@ CMD ["python", "app.py"]
   - Approach B: **containers** on one host OS: light, fast start, less RAM, easy scaling and updates, but a shared kernel (a kernel flaw hits all).
   - Recommendation: containers for DNS, web, monitoring and management tools; **VM** (or separate VM) for the **database** and security-critical or different-OS services. A mix gives isolation where needed and efficiency elsewhere. Mention backup and high availability for a critical national facility.
 
-```mermaid
-flowchart TD
-  subgraph VMS["Virtual Machines"]
-    A1["App + Guest OS"] --> H["Hypervisor"]
-    A2["App + Guest OS"] --> H
-  end
-  subgraph CONT["Containers"]
-    B1["App"] --> DE["Docker Engine"]
-    B2["App"] --> DE
-  end
-  H --> HW["Host hardware"]
-  DE --> OS["Host OS + kernel"]
-```
+![Containerization architecture: four containers each holding a service and its binaries sit on a shared container engine, which sits on a single host OS, which sits on the hardware](images/containerization-gfg.webp)
+
+*Compare this stack with the VM diagram earlier and the whole topic falls out. Each container holds **only the application and its binaries/libraries — no guest OS**. All of them **share the host OS kernel** through the **container engine (Docker)**, and isolation comes from kernel features (**namespaces** for what a process can see, **cgroups** for how much it can use) rather than from emulating a whole machine.
+
+| | **Virtual Machine** | **Container** |
+|---|---|---|
+| Includes a guest OS? | **yes, a full one** | **no** — shares the host kernel |
+| Size | **GBs** | **MBs** |
+| Start-up | **minutes** | **seconds or less** |
+| Isolation | **stronger** — hardware-level | process-level, weaker |
+| Density per host | fewer | **many more** |
+| Can run a different OS? | **yes** — Windows guest on a Linux host | **no** — the kernel is shared |
+
+**So the trade-off is isolation versus efficiency**, and that is the exam answer. Containers also solve the "**it works on my machine**" problem, because the **image** packages the application *with* its dependencies, so it runs identically on a laptop, a test server and in production. Key Docker vocabulary: a **Dockerfile** is the recipe, an **image** is the built read-only template, a **container** is a running instance of an image, and **Docker Hub** is the public registry. (Diagram: GeeksforGeeks, "Containerization Architecture".)*
 VMs carry their own OS on top of a hypervisor. Containers share one host OS through Docker Engine, so they are lighter.
 
 ### Common exam traps & quick MCQ facts
@@ -893,15 +946,35 @@ VMs carry their own OS on top of a hypervisor. Containers share one host OS thro
 - MCQ: "Which is NOT a common reason to choose colocation for DR instead of building a new data center?" -> **Full control of hardware** (key answer; the exact colocation reasoning is **not from GfG** (verify)).
 - Cloud DR uses **geo-redundant** data centers; if one site fails, another continues. Geographic redundancy and replication keep data available after a regional disaster.
 
-```mermaid
-flowchart LR
-  U["User"] --> API["Storage API / App"]
-  API --> C["Control Layer"]
-  C --> O["Object Storage"]
-  C --> B["Block Storage"]
-  C --> F["File Storage"]
-  O --> R["Replicas in other data centers"]
-```
+| | **Object storage** | **Block storage** | **File storage** |
+|---|---|---|
+| Unit | an **object** = data + metadata + unique ID | fixed-size **blocks**, like a raw disk | **files in folders** |
+| Accessed by | **HTTP REST API** | attached to a VM as a **drive** | network protocol (**NFS, SMB**) |
+| Structure | **flat** — no real folders | none — the OS puts a filesystem on it | **hierarchical** |
+| Edit in place? | **no** — rewrite the whole object | **yes** | yes |
+| Scales to | **virtually unlimited** | limited by the volume | moderate |
+| Best for | **backups, media, static websites, data lakes** | **databases, VM boot disks** | **shared drives**, legacy apps |
+| Examples | **AWS S3**, Azure Blob | **AWS EBS**, Azure Disk | **AWS EFS**, Azure Files |
+
+**Choose by the access pattern, which is what exams ask:** a **database needs block
+storage**, because it must modify small pieces in place at low latency; **backups and media
+want object storage**, because they are written once, read many times and must scale
+without limit.
+
+**Replication across data centres** is what gives cloud storage its famous durability — S3
+quotes **99.999999999% (eleven nines)**, achieved by keeping copies in multiple
+**availability zones**, so losing a disk, a rack or a whole building loses nothing.
+**Durability** (will the data survive?) and **availability** (can I reach it right now?) are
+deliberately different numbers.
+
+**Storage classes** trade retrieval speed against price — **hot/standard** for frequent
+access, **cool/infrequent** cheaper to store but dearer to read, and **archive (Glacier)**
+cheapest of all but taking minutes to hours to restore.
+
+**Colocation** is the different thing in this section: **you own the servers, the provider
+rents you rack space, power, cooling and bandwidth.** It sits between on-premise and cloud —
+you keep full hardware control and avoid building a data centre, but you get **no elasticity
+and no pay-per-use**.
 Users reach storage through an API. Data is stored in different formats and copied to other data centers for safety.
 
 ### Common exam traps & quick MCQ facts
@@ -1004,15 +1077,35 @@ Users reach storage through an API. Data is stored in different formats and copi
 - **Separate database per vendor:** strong isolation and easy per-vendor backup/restore and compliance; but costly and hard to manage for thousands of vendors.
 - **Recommended answer:** start with a **shared database and shared (or separate) schema** with strict tenant-ID rules, row-level security and access control; give **large or regulated vendors** their own database (a **hybrid** model). Reason: cost, easy scaling, quick onboarding, while protecting sensitive data.
 
-```mermaid
-flowchart TD
-  T1["Tenant A"] --> APP["One shared SaaS app"]
-  T2["Tenant B"] --> APP
-  T3["Tenant C"] --> APP
-  APP --> DB1["Data A (isolated)"]
-  APP --> DB2["Data B (isolated)"]
-  APP --> DB3["Data C (isolated)"]
-```
+**Multi-tenancy: one running instance of the application serves many customers
+("tenants"), while each tenant's data stays strictly isolated from the others.**
+
+| | **Multi-tenant** | **Single-tenant** |
+|---|---|---|
+| Instances | **one, shared** | **one per customer** |
+| Cost per customer | **low** — infrastructure is shared | high |
+| Updates | **once, everyone gets it** | per customer |
+| Customisation | limited (configuration, not code) | **extensive** |
+| Isolation | **logical** — enforced by software | **physical** — strongest |
+| Noisy-neighbour risk | **yes** — one heavy tenant can affect others | no |
+
+**The three isolation designs**, in order of isolation and cost:
+
+| Design | How | Trade-off |
+|---|---|---|
+| **Shared database, shared schema** | one table holds every tenant's rows, separated by a **`tenant_id` column** | **cheapest and most scalable**, but one missing `WHERE tenant_id = ?` leaks another customer's data |
+| **Shared database, separate schemas** | one database, a schema per tenant | middle ground |
+| **Separate databases** | one database per tenant | **strongest isolation**, easiest per-tenant backup and restore, most expensive |
+
+**That first row is the security point worth stating:** in the shared-schema design,
+**isolation depends entirely on application code getting every query right**, so it is
+enforced with row-level security and a mandatory tenant filter rather than trusted to
+developers.
+
+**Why SaaS economics depend on it:** running one instance for ten thousand customers instead
+of ten thousand instances is what makes a low monthly subscription viable — along with
+**patching and upgrading once for everybody**, which is why SaaS users are always on the
+current version.
 All tenants use the same app. Their data stays logically separate.
 
 ### Common exam traps & quick MCQ facts
@@ -1119,13 +1212,33 @@ VERTICAL (scale up)                     HORIZONTAL (scale out)
 ```
 - Draw: vertical = one rack slot where the same server becomes bigger; horizontal = several servers side by side joined to a load balancer.
 
-```mermaid
-flowchart TD
-  L["Load grows"] --> V["Vertical: bigger server"]
-  L --> H["Horizontal: more servers"]
-  H --> LB["Load balancer"]
-  L --> E["Elasticity: auto add/remove"]
-```
+| | **Vertical scaling (scale up)** | **Horizontal scaling (scale out)** |
+|---|---|---|
+| What you do | make **one server bigger** — more CPU, RAM, disk | **add more servers** to the pool |
+| Limit | **a hard ceiling** — you cannot buy an infinitely large machine | **effectively unlimited** |
+| Downtime | usually **needs a restart** | **none** — add nodes live |
+| Single point of failure | **yes** — one machine | **no** — others carry on |
+| Needs | nothing extra | a **load balancer**, and **stateless** application design |
+| Complexity | **simple** | higher — distributed state, sessions, consistency |
+| Suits | **relational databases** | **web and application servers** |
+
+**The reason horizontal scaling needs stateless servers** is the practical point: if a user's
+session lives in one server's memory, the next request landing on a different server loses
+it. So sessions go into a **shared store (Redis)** or a token, and then **any** server can
+serve **any** request.
+
+**Scalability vs elasticity** is the definition pair examiners press on:
+
+| | Means |
+|---|---|
+| **Scalability** | the **ability** to handle growth — a design property, usually planned and deliberate |
+| **Elasticity** | **automatically adding and removing** resources as demand changes, **in both directions**, in minutes |
+
+So **scalability is the capability; elasticity is doing it automatically and giving the
+resources back.** Elasticity is what makes **pay-as-you-go** actually save money — a site
+that scales out for Eid traffic and **scales back in afterwards** stops paying for the extra
+capacity. **Auto-scaling groups** implement it, driven by metrics such as CPU utilisation or
+request count, with a minimum and maximum instance count.
 When load grows, you either upgrade one server, add more servers, or let the cloud do it automatically.
 
 ### Common exam traps & quick MCQ facts
@@ -1206,12 +1319,41 @@ When load grows, you either upgrade one server, add more servers, or let the clo
 - Tesla-style self-driving car: sensors detect an obstacle. A delay could be dangerous (a cloud round trip is too slow), so processing happens on the car (edge). Fog nodes along the road can combine traffic data; the cloud stores history and trains models.
 - Another: a factory with 1000 sensors. Edge gateways react to a machine fault at once; a fog node sums data for the plant; the cloud keeps monthly reports.
 
-```mermaid
-flowchart LR
-  D["IoT Devices / Sensors"] --> E["Edge Device / Gateway"]
-  E --> F["Fog Nodes (filter)"]
-  F --> C["Cloud (store, analyse)"]
 ```
+   DEVICE layer        EDGE layer          FOG layer           CLOUD
+   sensors, cameras    gateway at the      local servers /     distant data
+   IoT devices         device itself       LAN aggregation     centre
+
+   raw data   ---->    decide in ms  ----> filter, aggregate -> store, train models,
+   (huge volume)       act locally         over a site          long-term analytics
+
+   latency:            ~1-5 ms             ~10-50 ms            ~100 ms+
+```
+
+| | **Edge** | **Fog** | **Cloud** |
+|---|---|---|---|
+| Where | **on or beside the device** | a **local node / gateway for a whole site or LAN** | a **distant data centre** |
+| Latency | **lowest** | low | **highest** |
+| Compute power | small | moderate | **effectively unlimited** |
+| Works offline | **yes** | partly | **no** |
+| Best at | instant decisions, **inference** | aggregating many devices, local analytics | **storage, training, heavy analytics** |
+
+**Why the layers exist at all:** a self-driving car or an industrial safety cut-off **cannot
+wait 100 ms** for a distant server, and must keep working when the link drops. A camera
+generating gigabytes an hour also cannot ship everything — so the edge analyses locally and
+sends only *"person detected at 14:32"*. That saves **latency, bandwidth and privacy** at
+once, since raw footage never leaves the site.
+
+**Edge vs fog** is the distinction asked: **edge computing happens at the device itself**,
+while **fog computing is an intermediate layer between the edge and the cloud**, typically a
+gateway or local server serving many devices. Fog is effectively "edge, but one level up and
+shared".
+
+**They complement the cloud rather than replace it:** the normal pattern is **inference at
+the edge, training in the cloud** — the edge runs the model and acts instantly, summaries
+flow upward, the model is retrained centrally and pushed back down. **5G** matters here
+because its **~1 ms latency and massive device density** are exactly what this architecture
+needs.
 Data moves outward in steps. Each step is farther from the device but more powerful.
 
 ### Common exam traps & quick MCQ facts
@@ -1313,14 +1455,38 @@ Data moves outward in steps. Each step is farther from the device but more power
   - Place servers in **different racks or sites**.
 - **Summary:** VM/container = protects against **server** failure. Network redundancy = protects against **link/device** failure. You need both.
 
-```mermaid
-flowchart TD
-  C["Clients"] --> LB["Load Balancer / Anycast"]
-  LB --> S1["DNS on Server 1"]
-  LB --> S2["DNS on Server 2"]
-  S1 --> N1["Network path A"]
-  S2 --> N2["Network path B"]
-```
+**High availability means eliminating every single point of failure by having a second of
+everything** — and the diagram's point is that redundancy must be applied at **each layer**:
+two servers are useless if they share one network path, one power feed or one data centre.
+
+| Term | Meaning |
+|---|---|
+| **Redundancy** | a **spare component** ready to take over |
+| **Failover** | **switching to the spare** when the primary fails |
+| **Failback** | returning to the primary once it is repaired |
+| **N+1** | one spare beyond what is needed |
+| **2N** | a **complete duplicate** of everything |
+| **Anycast** | one IP advertised from **many locations**; the network routes each client to the nearest healthy one |
+
+| Cluster mode | How it works |
+|---|---|
+| **Active-passive** | the standby sits idle until the primary fails — simpler, but half the hardware does nothing |
+| **Active-active** | **all nodes serve traffic**; losing one just reduces capacity — better utilisation, and no failover delay |
+
+**The availability numbers ("nines") are the examinable figures**, because the downtime they
+allow is strikingly different:
+
+| Availability | Downtime per year |
+|---|---|
+| **99%** (two nines) | **~3.65 days** |
+| **99.9%** (three nines) | **~8.8 hours** |
+| **99.99%** (four nines) | **~52 minutes** |
+| **99.999%** (five nines) | **~5 minutes** |
+
+**Availability vs reliability vs durability:** **availability** is whether the service is
+reachable now, **reliability** is how seldom it fails (**MTBF**, and **MTTR** for repair
+time), and **durability** is whether the stored data survives. A system can be highly
+durable yet unavailable — the data is safe, you just cannot reach it.
 Two DNS instances on two servers and two network paths mean one failure does not stop the service.
 
 ### Common exam traps & quick MCQ facts
@@ -1423,14 +1589,33 @@ Two DNS instances on two servers and two network paths mean one failure does not
 | Ransomware | Offline backups, patching, EDR |
 - Others: DoS attacks, data loss, shared-resource risk. See also the "Cloud Security Threats & Privacy Risks" topic.
 
-```mermaid
-flowchart LR
-  A["Vulnerability scan"] --> B["Audit and assessment report"]
-  B --> C["Fix priority list"]
-  C --> D["Remediation"]
-  D --> E["Compliance evidence"]
-  E --> A
-```
+| Step | What happens | Output |
+|---|---|---|
+| **1. Vulnerability scan** | automated tools probe for weaknesses, missing patches and misconfigurations | raw findings |
+| **2. Audit & assessment** | findings are verified, false positives removed, **risk rated** | an audit report |
+| **3. Prioritise** | rank by **risk = likelihood × impact**, not by count | a fix list |
+| **4. Remediate** | patch, reconfigure, tighten access | closed findings |
+| **5. Evidence** | document what was done, for auditors and regulators | compliance evidence |
+| **→ repeat** | the cycle runs **continuously**, not once a year | |
+
+**It is drawn as a loop because new vulnerabilities appear constantly** — a system certified
+today is not certified against next month's CVE. **Continuous compliance** is the goal, not
+an annual certificate.
+
+**The shared responsibility model decides who audits what**, and it is the question most
+often asked: the **provider is responsible for security OF the cloud** — physical data
+centres, hardware, the hypervisor, the network backbone — while the **customer is
+responsible for security IN the cloud** — their data, **identity and access management**,
+encryption keys, OS patching and, above all, **configuration**. The great majority of real
+cloud breaches are **customer-side misconfiguration** (a public S3 bucket, an open security
+group), not a provider failure.
+
+**Standards and certifications** to recognise: **ISO/IEC 27001** (information security
+management), **ISO 27017/27018** (cloud-specific and cloud privacy), **SOC 1/2/3** audit
+reports, **PCI-DSS** for card data, **HIPAA** for health data and **GDPR** for EU personal
+data. **Data sovereignty / residency** is the related legal issue: some data is **legally
+required to stay inside the country**, which is why providers offer regional data centres —
+and why Bangladesh Bank requires banking data to remain onshore.
 Assess, report, fix, prove compliance, then repeat. This loop keeps the cloud secure.
 
 ### Why cloud security architecture matters
@@ -1531,14 +1716,30 @@ Assess, report, fix, prove compliance, then repeat. This loop keeps the cloud se
 |---|---|
 | IaaS, PaaS, SaaS, FaaS | Public, private, hybrid, community, multi-cloud |
 
-```mermaid
-flowchart TD
-  D["Deployment models"] --> P["Public"]
-  D --> Pr["Private"]
-  D --> H["Hybrid = Public + Private"]
-  D --> C["Community"]
-  D --> M["Multi-cloud"]
-```
+| Model | Infrastructure | Control | Cost | Suits |
+|---|---|---|---|---|
+| **Public** | **shared**, owned by the provider | least | **cheapest** — pure pay-as-you-go | startups, websites, variable workloads |
+| **Private** | **dedicated to one organisation** (on-premise or hosted) | **most** | highest | **banks, government, defence** — strict compliance |
+| **Hybrid** | **public + private, connected** | mixed | balanced | sensitive data kept private, bursting to public |
+| **Community** | **shared by several organisations with common needs** | shared | shared | a group of hospitals, universities, government agencies |
+| **Multi-cloud** | **several public providers at once** | mixed | varies | avoiding **vendor lock-in**, best-of-breed services |
+
+**Hybrid vs multi-cloud is the pair that gets confused:** **hybrid mixes private and public**
+(different *kinds*), while **multi-cloud uses more than one public provider** (same kind,
+different vendors — AWS *and* Azure). A deployment can be both.
+
+**Cloud bursting** is the classic hybrid pattern worth naming: run normally on your private
+cloud, and **spill over into the public cloud only at peak** — you pay for the surge
+capacity only while you use it, but keep steady-state workloads and sensitive data in-house.
+
+**Why banks and government choose private or hybrid** is the usual exam reasoning: **data
+sovereignty and regulation**. If the rules require customer data to stay within the country
+and under direct control, a shared public region may not be permissible — so the sensitive
+database stays private while the public-facing website runs on public cloud.
+
+**Vendor lock-in** is the risk driving multi-cloud: once an application depends on one
+provider's proprietary services, moving costs are high — mitigated by using **containers,
+Kubernetes and open standards**, which run anywhere.
 Pick a model based on cost, control, security and how much you need to scale.
 
 ### Common exam traps & quick MCQ facts
@@ -1670,14 +1871,21 @@ They work together: Docker (or another runtime) runs containers; Kubernetes mana
 | Rolling updates and rollbacks | Overkill for a tiny app |
 | Efficient resource use | Security needs careful configuration |
 
-```mermaid
-flowchart TD
-  U["kubectl / User"] --> API["API Server"]
-  API --> S["Scheduler"]
-  API --> CM["Controller Manager"]
-  API --> E["etcd"]
-  API --> N["Worker Node: kubelet + pods"]
-```
+![Kubernetes architecture: a master node containing the API server, controller manager, scheduler and etcd, connected to worker nodes each running a kubelet, kube-proxy, pods and a container runtime](images/kubernetes-arch-gfg.webp)
+
+*Running one container is easy; running hundreds across many machines is what **Kubernetes (K8s)** is for — **container orchestration**: scheduling, scaling, healing and networking them automatically.
+
+| Component | Where | Job |
+|---|---|---|
+| **API Server** | master | the **front door** — every command and component talks through it |
+| **etcd** | master | a **key-value store holding the entire cluster state** — the one thing that must be backed up |
+| **Scheduler** | master | decides **which worker node** each new pod should run on |
+| **Controller Manager** | master | watches the actual state and **drives it towards the desired state** |
+| **kubelet** | worker | the agent that **starts and supervises the containers** on its node |
+| **kube-proxy** | worker | handles **networking and load balancing** to the pods |
+| **Pod** | worker | **the smallest deployable unit** — one or more containers sharing a network and storage |
+
+**The idea that explains all of it is "declarative, desired state":** you do not tell Kubernetes *how* to do anything — you declare **"I want 3 replicas of this"**, and the controllers continuously compare reality with that declaration and correct the difference. Kill a pod and one is recreated; a node dies and its pods are rescheduled elsewhere. That is **self-healing**, and it is why **the pod, not the container, is the unit of scheduling**. (Diagram: GeeksforGeeks, "Kubernetes Architecture".)*
 The control plane decides; worker nodes run the pods.
 
 ### Common exam traps & quick MCQ facts
@@ -1786,12 +1994,40 @@ def lambda_handler(event, context):
 ### Use cases
 - Image/video processing on upload, REST APIs behind API Gateway, scheduled jobs, chat bots, IoT event handling, data pipelines.
 
-```mermaid
-flowchart LR
-  EV["Event: upload / request"] --> F["Function (Lambda)"]
-  F --> DB["DynamoDB / S3"]
-  F --> R["Response"]
 ```
+   EVENT                  FUNCTION                 RESULT
+
+   file uploaded to S3 -\
+   HTTP API call       --> [ your code runs ] --> write to DB / return response
+   message on a queue  -/   (cold start, then
+   scheduled timer     -/    runs, then DIES)
+
+   no event = NO instance running = NO charge
+```
+
+| | **Serverless / FaaS** | **Traditional server or VM** |
+|---|---|---|
+| Running when idle | **nothing runs** | always running |
+| Billing | **per invocation and per ms of execution** | **per hour, even when idle** |
+| Scaling | **automatic, to zero and to thousands** | you configure it |
+| Server management | **none** | OS, patching, capacity |
+| State | **stateless** — nothing survives between invocations | can hold state |
+| Max runtime | **limited** (AWS Lambda: 15 minutes) | unlimited |
+
+**"Serverless" does not mean there is no server** — that is the definition trap. It means
+**you never see or manage one**: the provider runs your function on demand and bills only
+for actual execution.
+
+**The cold start is the main drawback and the usual exam point:** when a function has not
+run recently there is no warm instance, so the platform must allocate one and load your code
+— adding **hundreds of milliseconds to a few seconds** to that first request. Subsequent
+calls reuse the warm instance and are fast.
+
+**Good for:** event-driven and bursty work — image or video processing on upload, scheduled
+jobs, webhooks, lightweight APIs, IoT ingestion. **Poor for:** long-running jobs (the
+timeout), steady high-volume traffic (an always-on server becomes cheaper), and anything
+needing in-memory state between requests. **AWS Lambda, Azure Functions and Google Cloud
+Functions** are the implementations.
 An event triggers a short function. It saves data outside and finishes.
 
 ### Common exam traps & quick MCQ facts
@@ -1891,13 +2127,19 @@ An event triggers a short function. It saves data outside and finishes.
 
 - **Fixing the load balancer's own SPOF:** run two load balancers (active-passive or active-active) or use a cloud-managed one.
 
-```mermaid
-flowchart TD
-  C["Clients"] --> LB["Load Balancer"]
-  LB --> S1["Server 1"]
-  LB --> S2["Server 2"]
-  LB --> S3["Server 3"]
-```
+![With load balancing: five client machines all send their requests to a central load balancer, which distributes them across four backend servers](images/load-balancer-gfg.webp)
+
+*A **load balancer** sits in front of a pool of servers and **spreads incoming requests across them**, so no single machine is overwhelmed while others idle. It gives three things at once: **better performance** (work shared), **high availability** (it **health-checks the servers and stops sending traffic to a dead one**) and **scalability** (add a server to the pool and capacity rises immediately — which is exactly what makes **horizontal scaling** practical).
+
+| Algorithm | How it chooses |
+|---|---|
+| **Round robin** | each server in turn — simplest |
+| **Weighted round robin** | proportionally more to the **more powerful** servers |
+| **Least connections** | the server **currently handling the fewest** requests |
+| **Least response time** | the fastest-responding server |
+| **IP hash** | hashes the client IP, so **one client always reaches the same server** |
+
+**That last one exists because of state**, which is the subtle point: if sessions are held in each server's memory, a user bounced to a different server appears logged out. The fixes are **sticky sessions (session affinity)** or, better, keeping sessions in a **shared store like Redis** so **any** server can serve **any** request. **Layer 4** balancing decides on IP and port alone (fast); **Layer 7** can read the HTTP request and route by URL or cookie (smarter). And the load balancer itself must not become the **single point of failure** — production deployments run it in an active-passive or active-active pair. (Diagram: GeeksforGeeks, "What is a Load Balancer?".)*
 The load balancer picks a healthy server for each request.
 
 ### Common exam traps & quick MCQ facts
@@ -1991,12 +2233,34 @@ Service range, scalability, performance and reliability (uptime), security and c
 ### Mobile app fact (from the note's MCQ)
 - **iAWSManager** is an iPhone app that controls AWS services (EC2, S3 and more) from the phone (**not from GfG**; question-bank fact).
 
-```mermaid
-flowchart LR
-  P["Providers"] --> A["AWS: widest services"]
-  P --> Z["Azure: hybrid + Microsoft"]
-  P --> G["GCP: AI, data analytics"]
-```
+| | **AWS** | **Azure** | **Google Cloud (GCP)** |
+|---|---|---|---|
+| Launched | **2006** — first mover | 2010 | 2008 |
+| Market position | **largest share** | **second**, strong in enterprise | third |
+| Strength | **widest service catalogue**, most mature | **hybrid** and deep **Microsoft integration** (AD, Office 365, Windows Server) | **AI/ML, data analytics, Kubernetes** (which Google created) |
+| Compute | **EC2** | **Virtual Machines** | **Compute Engine** |
+| Object storage | **S3** | **Blob Storage** | **Cloud Storage** |
+| Serverless | **Lambda** | **Azure Functions** | **Cloud Functions** |
+| Managed Kubernetes | **EKS** | **AKS** | **GKE** |
+| Relational DB | **RDS** | **Azure SQL** | **Cloud SQL** |
+| Data warehouse | **Redshift** | **Synapse** | **BigQuery** |
+| CDN | **CloudFront** | **Azure CDN** | **Cloud CDN** |
+
+**The equivalents row by row are what gets asked** — EC2 / VM / Compute Engine, and
+S3 / Blob / Cloud Storage, are the two most common.
+
+**Why each is chosen:** **AWS** for breadth and maturity, and because most tooling targets
+it first; **Azure** when the organisation already runs Microsoft — Active Directory
+integration and hybrid support with Azure Arc and Stack are genuinely hard to match;
+**GCP** for data and machine learning, where **BigQuery** and **Vertex AI** lead, and for
+Kubernetes, since Google originated it.
+
+**Terms that apply to all three:** a **region** is a geographic location, and an
+**availability zone (AZ)** is an isolated data centre within a region — deploying across
+**multiple AZs** is the standard way to survive a data-centre failure. Pricing models are
+**on-demand** (flexible, dearest), **reserved/committed** (1-3 years, much cheaper) and
+**spot/preemptible** (spare capacity, up to ~90% off, but **can be reclaimed at any moment**
+— so only for interruptible work).
 Each provider is strong in a different area. Match the provider to your need.
 
 ### Common exam traps & quick MCQ facts
@@ -2097,13 +2361,33 @@ Each provider is strong in a different area. Match the provider to your need.
 ### Benefits of cloud BDR
 - Protection across multiple locations, scalable storage without new hardware, pay-as-you-use cost, access from any device, automation, business continuity, no secondary physical data center needed.
 
-```mermaid
-flowchart LR
-  P["Primary site"] -->|"replicate"| B["Backup / DR site"]
-  P -->|"failure"| F["Failover"]
-  F --> B
-  B -->|"recovered"| FB["Failback to primary"]
-```
+| Term | Question it answers | Measured in |
+|---|---|---|
+| **RPO** — Recovery **Point** Objective | **how much DATA can we afford to lose?** | time **before** the failure — it sets the **backup frequency** |
+| **RTO** — Recovery **Time** Objective | **how long can we afford to be down?** | time **after** the failure — it sets the **recovery method** |
+
+**The one-line way to keep them apart: RPO looks backwards (data loss), RTO looks forwards
+(downtime).** If backups run hourly, the RPO is one hour — a crash just before the next
+backup loses up to an hour of transactions. If restoring takes four hours, the RTO is four
+hours, regardless of how good the backup is.
+
+| DR strategy | Standby | **RTO** | Cost |
+|---|---|---|---|
+| **Backup & restore** | backups only | **hours to days** | **cheapest** |
+| **Pilot light** | core systems minimal, scaled up on demand | tens of minutes | low |
+| **Warm standby** | a scaled-down but running copy | **minutes** | medium |
+| **Hot standby / multi-site** | a full running duplicate, often active-active | **near zero** | **highest** |
+
+**The trade-off is explicit: a lower RTO and RPO always cost more**, so the business decides
+what the downtime is actually worth — a bank's core transaction system and an internal
+notice board do not get the same answer.
+
+**Backup types:** **full** (everything, slow but a single restore), **incremental** (only
+what changed since the **last backup** — fastest to write, slowest to restore because every
+increment must be replayed) and **differential** (everything since the **last full** —
+middle ground). The **3-2-1 rule** is the standard practice: **3 copies, on 2 different
+media, with 1 off-site.** And the point every answer should make: **an untested backup is
+not a backup** — restores must be rehearsed, or RTO is a guess.
 Data is copied to a second site. On failure you fail over, then fail back after recovery.
 
 ### Common exam traps & quick MCQ facts
@@ -2153,15 +2437,34 @@ Data is copied to a second site. On failure you fail over, then fail back after 
 6. **Security** checks identity and permission; **management** monitors resources.
 7. The result returns over the internet and the front end shows it.
 
-```mermaid
-flowchart LR
-  FE["Front End: browser, app, mobile"] --> NET["Internet"]
-  NET --> BE["Back End"]
-  BE --> A["Application + Service"]
-  BE --> R["Runtime cloud (VM, container)"]
-  BE --> B["Storage + Database"]
-  BE --> C["Security + Management"]
-```
+| Layer | Contains | Job |
+|---|---|---|
+| **Front end** | browser, mobile app, thin client | the **user interface only** |
+| **Internet / network** | the public network | the **only link** between the two halves |
+| **Application** | the actual software the user came for | business logic |
+| **Service** | the reusable capabilities it calls (auth, payment, messaging, storage API) | shared functions |
+| **Runtime cloud** | **hypervisors, VMs and containers** | provides the execution environment |
+| **Storage & database** | object, block, file storage; SQL and NoSQL | persistence |
+| **Security & management** | IAM, encryption, monitoring, metering | **spans every layer** |
+
+**Service-Oriented Architecture (SOA)** is the design idea underneath: build the system as
+**independent services that communicate over a network through well-defined interfaces**,
+rather than as one monolith. Each can be developed, deployed, scaled and replaced on its own.
+
+| | **Monolith** | **Microservices** |
+|---|---|---|
+| Structure | **one large deployable unit** | **many small independent services** |
+| Deploy | redeploy **everything** for any change | deploy **one service** |
+| Scaling | scale the **whole application** | scale **only the busy service** |
+| Failure | a bug can take **everything** down | **isolated** to one service |
+| Complexity | simple to start | **distributed systems problems** — networking, tracing, consistency |
+| Suits | small teams, early products | large systems and teams |
+
+**The honest trade-off**, which a good answer states: microservices do not remove complexity
+— they **move it from inside the codebase into the network**, where you now have service
+discovery, retries, partial failure and distributed debugging to handle. That is why the
+common advice is to **start with a monolith and split it when the pain justifies it**.
+**Containers and Kubernetes** are what made microservices practical to operate.
 The front end asks; the back end does the work and returns the result.
 
 ### Back-end components (exam favourite)
@@ -2276,13 +2579,36 @@ Formula: **Availability % = (Total time - Downtime) / Total time x 100**. Allowe
 5. **Terminate** the SLA if objectives are not met.
 6. **Enforce** penalties.
 
-```mermaid
-flowchart LR
-  D["Define SLA"] --> M["Monitor"]
-  M --> V{"Target missed?"}
-  V -->|"Yes"| P["Penalty / credit"]
-  V -->|"No"| OK["Continue service"]
-```
+| Step | What happens |
+|---|---|
+| **1. Define** | the contract fixes measurable targets — **uptime %, response time, support response, RTO/RPO** |
+| **2. Monitor** | the provider (and ideally the customer) **measures continuously** |
+| **3. Compare** | was the target met over the billing period? |
+| **4a. Missed** | the customer claims a **service credit** — usually a percentage off the next bill |
+| **4b. Met** | service continues normally |
+
+**The limitation of an SLA that a good answer makes explicit: the remedy is a service
+credit, not compensation for your actual business loss.** If an outage costs you far more
+than a few percent of one month's bill, the SLA does not cover that — which is precisely
+why critical systems are designed with **multi-AZ or multi-region redundancy** rather than
+relying on the provider's promise.
+
+| Term | Meaning |
+|---|---|
+| **SLA** | the **contract**, with penalties |
+| **SLO** | the **internal target** the provider aims at (usually stricter than the SLA) |
+| **SLI** | the **measured indicator** itself (actual uptime, actual latency) |
+
+**Typical commitments:** **99.9%** for a single VM, **99.95-99.99%** for multi-AZ,
+**99.999999999% durability** for object storage. Note that **credits are usually not
+automatic — the customer must claim them**, and **scheduled maintenance is normally excluded**
+from the uptime calculation.
+
+**Pricing models:** **pay-as-you-go** (per hour or per second, most flexible, dearest),
+**reserved/committed use** (1-3 years for a large discount), **spot/preemptible** (spare
+capacity, up to ~90% cheaper, **reclaimable at any moment**) and **free tiers**. The hidden
+cost to watch for is **egress — data transfer OUT of the cloud is charged, while transfer in
+is usually free**, which is a major component of both cloud bills and vendor lock-in.
 The SLA sets targets. Monitoring checks them and penalties follow if they are missed.
 
 ### Advantages and disadvantages
@@ -2365,13 +2691,30 @@ The SLA sets targets. Monitoring checks them and penalties follow if they are mi
 | **Operate** | Monitor and manage performance |
 | **Optimize** | Reduce cost; improve performance, security, compliance |
 
-```mermaid
-flowchart LR
-  A["Prepare"] --> B["Plan"]
-  B --> C["Migrate"]
-  C --> D["Operate"]
-  D --> E["Optimize"]
-```
+**The 6 Rs — the six strategies for moving an existing application to the cloud:**
+
+| Strategy | What you do | Effort | Cloud benefit gained |
+|---|---|---|---|
+| **Rehost** ("lift and shift") | move the VM **as it is**, unchanged | **lowest** | **least** — you are renting a server |
+| **Replatform** ("lift and reshape") | small optimisations — e.g. move the database to a **managed service** | low | moderate |
+| **Refactor / Re-architect** | **rewrite** for cloud-native — microservices, serverless | **highest** | **most** — full elasticity |
+| **Repurchase** | **replace it with a SaaS product** — drop your CRM, buy Salesforce | low | high, but you lose customisation |
+| **Retire** | **switch it off** — it turns out nobody uses it | none | saves cost outright |
+| **Retain** | **leave it where it is** for now — too risky, or regulation forbids moving | none | none |
+
+**The point of listing Retire and Retain as strategies** is the one students miss: a
+migration audit routinely finds applications nobody uses any more, and others that legally
+cannot move — so **not migrating is a legitimate outcome**, not a failure.
+
+**The phased process** around them is: **Prepare** (inventory and assess every application,
+with its dependencies) → **Plan** (choose one of the 6 Rs per application, sequence the
+waves, start with low-risk ones) → **Migrate** (move and validate) → **Operate** (monitor,
+secure, support) → **Optimize** (right-size instances, use reserved pricing, remove waste).
+
+**Optimisation is where the savings actually appear**, and it is the stage most often
+skipped: a pure lift-and-shift frequently costs **more** than the old data centre, because
+the VMs are sized as generously as the physical servers were and nothing scales down. Cloud
+saves money only when capacity follows demand.
 Migration is a cycle. After optimizing, you keep improving.
 
 ### Choosing a strategy (decision hints)
@@ -2465,14 +2808,30 @@ Law/hardware forbids cloud?         -> Retain
 | **Review provider certifications and SLA** | Check vendor security level |
 | **DDoS protection and rate limiting** | Reduce effect of floods |
 
-```mermaid
-flowchart TD
-  T["Threats"] --> D["Data loss / leakage"]
-  T --> A["Account hijacking"]
-  T --> P["DoS attacks"]
-  T --> M["Misconfiguration"]
-  T --> I["Insider misuse"]
-```
+| Threat | What it looks like | Defence |
+|---|---|---|
+| **Misconfiguration** | a **public S3 bucket**, an open security group, default credentials | **the single commonest cause of real cloud breaches** — least privilege, config scanning, infrastructure as code |
+| **Data loss / leakage** | data exposed, stolen or deleted without backup | **encryption at rest and in transit**, backups, DLP |
+| **Account hijacking** | stolen credentials or keys, often phished or committed to a public repo | **MFA**, short-lived credentials, **never hard-code keys**, secret scanning |
+| **Insecure APIs** | the cloud's own management API, weakly protected | authentication, rate limiting, input validation |
+| **DoS / DDoS** | the service is flooded until it is unreachable | CDN, auto-scaling, WAF, scrubbing services |
+| **Insider misuse** | a legitimate user abuses their access | **least privilege**, separation of duties, **audit logging** |
+| **Shared technology / multi-tenancy** | a flaw in the hypervisor or an isolation bug | provider's responsibility; patching, strong isolation |
+| **Account/service hijack via lock-in** | no exit plan when a provider fails or prices change | multi-cloud, portable formats |
+
+**The row to emphasise is misconfiguration**, because it reframes the whole topic: the
+large publicised "cloud breaches" have overwhelmingly **not** been the provider being
+hacked — they were customers leaving storage public or credentials exposed. Under the
+**shared responsibility model** that is squarely the customer's side of the line.
+
+**Privacy risks** form the other half of this section: **data residency** (where the data
+physically sits, and whose law applies), **government access** to data held by a foreign
+provider, **subcontractors** processing the data, and **incomplete deletion** — once data
+has been replicated across regions, proving it is fully erased is genuinely hard.
+
+**The practical controls** that answer most of the table: **IAM with least privilege**,
+**MFA everywhere**, **encryption with customer-managed keys**, **network segmentation**,
+**centralised logging and monitoring**, **regular audits** and an **incident response plan**.
 Most cloud incidents come from people and settings, not from the cloud technology itself.
 
 ### Threat to defense map
