@@ -1317,26 +1317,38 @@ Roll No:15UCS157
 
 #### Login system communication in MVC
 
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant V as LoginView
-    participant C as LoginController
-    participant M as UserModel
-    participant DB as Database
-    U->>V: enter username + password, click Login
-    V->>C: submit(username, password)
-    C->>C: validate input (not empty, format)
-    C->>M: authenticate(username, password)
-    M->>DB: SELECT hash FROM users WHERE username=?
-    DB-->>M: stored hash
-    M-->>C: true / false
-    alt valid
-        C->>V: redirect to DashboardView
-    else invalid
-        C->>V: show "Invalid credentials"
-    end
 ```
+   User         LoginView      LoginController     UserModel        Database
+    |            (VIEW)         (CONTROLLER)        (MODEL)             |
+    |--username+-->|                 |                |                |
+    |  password    |--submit(u,p)--->|                |                |
+    |              |     [validate input: not empty, format]  (self)    |
+    |              |                 |--authenticate->|                |
+    |              |                 |                |--SELECT hash-->|
+    |              |                 |                |<--stored hash--|
+    |              |                 |<--true/false---|                |
+    |   == alt: VALID ============================================     |
+    |              |<--redirect to   |                |                |
+    |              |   DashboardView |                |                |
+    |   == alt: INVALID ==========================================     |
+    |              |<--show "Invalid |                |                |
+    |              |   credentials"  |                |                |
+```
+
+| Component | Responsibility | What it must NOT do |
+|---|---|---|
+| **View** | **display** the form and the result; collect input | no business logic, no database access |
+| **Controller** | **receive input, validate format, decide what happens next**, pick the view | hold data or persistence rules |
+| **Model** | **data and business rules** — authenticate against the store | know anything about the UI |
+
+**Notice the View never speaks to the Model or the Database directly** — every arrow from
+the View goes to the Controller first. That is the discipline MVC enforces, and it is why
+the same Model can serve a web page, a mobile app and an API unchanged.
+
+**Input validation sits in the Controller** (is the field empty, is the format sensible),
+while the **credential check sits in the Model** (is this actually the right password) — a
+split examiners like to probe. Related patterns: **MVP** replaces the controller with a
+presenter that updates the view directly, and **MVVM** adds two-way data binding.
 
 ### A worked example — the Facade pattern
 
@@ -1758,25 +1770,41 @@ LoginPage --> Customer : show result
 
 ### UML of the composite design pattern
 
-```mermaid
-classDiagram
-    class Component {
-        <<interface>>
-        +operation()
-    }
-    class Leaf {
-        +operation()
-    }
-    class Composite {
-        -List~Component~ children
-        +add(Component c)
-        +remove(Component c)
-        +operation()
-    }
-    Component <|.. Leaf
-    Component <|.. Composite
-    Composite o-- "0..*" Component : children
 ```
+              +---------------------------+
+              |  <<interface>> Component  |
+              |  + operation()            |
+              +-------------+-------------+
+                           /_\
+              +-------------+-------------+
+              |                           |
+     +-----------------+        +---------------------------+
+     |      Leaf       |        |       Composite           |
+     | + operation()   |        | - children : Component[]  |
+     +-----------------+        | + add(Component c)        |
+      a single object           | + remove(Component c)     |
+      with no children          | + operation()  <-- calls  |
+                                |     operation() on each   |
+                                |     child, recursively    |
+                                +-------------+-------------+
+                                              |  0..*
+                                              +------> Component  (back to the top)
+```
+
+**This is the Composite pattern**, and the loop at the bottom is its whole idea: a
+**Composite holds a collection of Components — which may themselves be Composites** — so
+the structure nests to any depth.
+
+**Why it matters: the client treats a single object and a whole tree identically.** Calling
+`operation()` on a Leaf does one thing; calling it on a Composite quietly recurses through
+every child. The caller never needs to ask "is this one item or a group?", which removes
+whole branches of conditional code.
+
+The everyday examples are **files and folders** (a folder's `size()` is the sum of its
+contents), **UI containers holding widgets**, and **menus containing sub-menus**. It is a
+**structural** pattern — the three GoF families being **creational** (Singleton, Factory,
+Builder), **structural** (Composite, Adapter, Decorator, Facade) and **behavioural**
+(Observer, Strategy, Command).
 
 The Composite holds a list of Components (aggregation) and is itself a Component, so trees of any depth can be built (e.g. Folder contains Files and Folders).
 
@@ -2103,14 +2131,27 @@ GfG defines project management as "the discipline of planning, executing, and ov
 
 A shorter 4-stage view from GfG: feasibility study → project planning → project execution → project termination.
 
-```mermaid
-flowchart LR
-    I["Initiation"] --> P["Planning"]
-    P --> E["Execution"]
-    E --> C["Closure"]
-    M["Monitoring and control"] -.-> P
-    M -.-> E
-```
+| Phase | What happens | Key output |
+|---|---|---|
+| **1. Initiation** | define the problem, scope and feasibility; identify stakeholders | **project charter** |
+| **2. Planning** | schedule, budget, resources, risks, quality plan | **project plan**, WBS, Gantt chart |
+| **3. Execution** | build the product; coordinate the team | the deliverables |
+| **4. Monitoring & control** | **runs alongside planning and execution**, not after them | status reports, change requests |
+| **5. Closure** | hand over, final documentation, **lessons learned** | signed-off product |
+
+**Monitoring and control is drawn as a dashed feedback loop rather than a step in the line,
+and that is the examinable point:** it happens **continuously and in parallel**, feeding
+corrections back into planning and execution. A project is not monitored once at the end.
+
+**The triple constraint (iron triangle)** governs all of it: **scope, time and cost**, with
+**quality** in the middle. Change any one and at least one other must move — add features
+without adding time or money and quality is what gives way. **Scope creep** is the name for
+uncontrolled growth of requirements.
+
+**Tools:** a **WBS** breaks the work into manageable packages, a **Gantt chart** shows the
+schedule, and **PERT/CPM** find the **critical path** — the longest chain of dependent
+tasks, which is therefore the **shortest possible project duration**, and where any delay
+delays the whole project.
 
 ### Areas (knowledge areas) of project management
 
@@ -2270,14 +2311,31 @@ Why not democratic: the problem is not new, so the long group discussions are no
 | Code quality/morale | Can suffer | Usually higher |
 | Best for | Well-understood, time-critical projects | Novel, creative, exploratory projects |
 
-```mermaid
-flowchart TD
-    PM["Project Manager"] --> T1["Developer"]
-    PM --> T2["Tester"]
-    PM --> T3["Designer"]
-    PO["Product Owner"] --> B["Product Backlog"]
-    B --> Sp["Sprint Backlog"]
-```
+| Structure | How it works | Suits |
+|---|---|---|
+| **Hierarchical / functional** | a **project manager** directs specialists — developer, tester, designer | large, stable, well-understood projects |
+| **Chief programmer team** | one senior developer makes the technical decisions, supported by a small team | small teams needing consistency |
+| **Democratic / egalitarian** | decisions by **consensus**, no fixed leader | research and innovative work; poor at scale |
+| **Agile / Scrum** | a **self-organising cross-functional team** — no manager assigning tasks | changing requirements |
+
+**The Scrum roles**, which is what the second half of the diagram showed:
+
+| Role | Owns |
+|---|---|
+| **Product Owner** | the **Product Backlog** — decides **what** is built and in what priority |
+| **Scrum Master** | the **process** — removes impediments; **not a manager**, and does not assign work |
+| **Development Team** | **how** the work is done; **self-organising**, typically 5-9 people |
+
+**The backlog flow is the part examiners ask about:** the **Product Backlog** is the
+prioritised list of everything wanted; at **sprint planning** the team pulls the top items
+into the **Sprint Backlog**, which is **frozen for the sprint** — that stability is what
+lets a team actually finish something. A sprint is usually **2-4 weeks** and ends in a
+**potentially shippable increment**.
+
+The ceremonies are **sprint planning, the daily stand-up** (15 minutes: what I did, what I
+will do, what blocks me), the **sprint review** (demo to stakeholders) and the **sprint
+retrospective** (how the **team** can improve). **Velocity** measures how much the team
+completes per sprint, and a **burndown chart** tracks work remaining.
 Whatever the team's shape, someone must own the schedule and risk (the Project Manager) and someone must own *what* gets built and in what order (the Product Owner) — these are always separate concerns.
 
 ### Qualities of a good team leader
@@ -2675,15 +2733,27 @@ Classic textbook example (Pressman; numbers not from GfG):
 
 Lowest expected cost = **Buy ($267K)**. But also weigh delivery date, support, licence, and how well the product fits.
 
-```mermaid
-flowchart LR
-    D{"Make or buy?"} --> B1["Build"]
-    D --> B2["Reuse"]
-    D --> B3["Buy and modify"]
-    D --> B4["Contract out"]
-    B1 --> R1["simple 0.3: 380K / difficult 0.7: 450K"]
-    B3 --> R3["minor 0.7: 210K / major 0.3: 400K"]
-```
+**A decision-tree analysis.** Each branch has a cost and a probability, and the rule is to
+compute the **expected value** of each option and pick the cheapest:
+
+> **Expected cost = Σ (probability × cost of that outcome)**
+
+| Option | Outcomes | Expected cost |
+|---|---|---|
+| **Build** | simple **0.3 × 380K** + difficult **0.7 × 450K** | 114K + 315K = **429K** |
+| **Buy and modify** | minor **0.7 × 210K** + major **0.3 × 400K** | 147K + 120K = **267K** |
+| **Reuse** | existing components adapted | usually lowest, if a fit exists |
+| **Contract out** | a third party builds it | fixed price, but least control |
+
+**On these numbers “buy and modify” wins at 267K against 429K to build**, and that is how
+the question is marked — show the multiplication for every branch, then compare.
+
+**What the numbers do not capture, and a good answer mentions:** expected value assumes the
+probabilities are honest and ignores everything unquantified — **vendor lock-in**, whether
+the bought product actually fits the business process, **long-term maintenance and licence
+renewals**, data migration, and whether the capability is **strategic enough to want
+in-house**. A core banking engine is usually built or heavily customised for exactly that
+reason, even when buying is cheaper on paper.
 
 ### Function Point Analysis (FPA)
 
@@ -2803,12 +2873,23 @@ Risk and complexity of the project
 
 GfG pricing factors also include: **customer perception** of value (quality, brand), **market demand**, **distribution channel** (direct sale vs reseller mark-up), and **maintenance effort** (larger, more complex, frequently changing systems cost more to maintain). Sommerville's textbook list adds market opportunity, cost-estimate uncertainty, contractual terms, requirements volatility and financial health of the company (not from GfG).
 
-```mermaid
-flowchart LR
-    D{"Build, Buy, or Modify?"} --> B1["Build: full control, slow, costly"]
-    D --> B2["Buy: fast, may not fit"]
-    D --> B3["Modify: middle ground"]
-```
+| | **Build (in-house)** | **Buy (COTS)** | **Modify (customise a package)** |
+|---|---|---|---|
+| Time to deliver | **slowest** | **fastest** | middle |
+| Initial cost | **highest** | **lowest** | middle |
+| Fit to requirements | **exact** | **may not fit** — you adapt the process to the software | good |
+| Control & IP | **full** | **none** — dependent on the vendor | partial |
+| Maintenance | **yours**, forever | **vendor's**, but you pay licences | shared, and **upgrades get harder** |
+| Competitive advantage | **possible** — nobody else has it | **none** — competitors can buy the same | limited |
+
+**The deciding question is whether the software is a core differentiator or a commodity.**
+**Build** what makes you distinctive; **buy** what everybody needs in the same form —
+payroll, email, accounting. Nobody gains an advantage from a bespoke payroll system.
+
+**The hidden trap in "Modify"** is worth stating: every customisation must be **re-applied
+and re-tested at every vendor upgrade**, so a heavily modified package can end up costing
+more over its life than building would have. Keeping customisation shallow — configuration
+rather than code changes — is the standard advice.
 The same decision — build, buy or modify — trades control and fit against speed and cost, and the right answer depends entirely on how unique the organisation's actual needs really are.
 
 ### Common exam traps & quick MCQ facts
@@ -3319,18 +3400,40 @@ This traces exactly how data (the form, the approval, the deposit) flows between
 
 **Level 1 as a mermaid diagram:**
 
-```mermaid
-flowchart LR
-    C["Customer"] -->|"filled form"| P1(("1.0 Receive Application"))
-    P1 -->|"form"| P2(("2.0 Manager Approval"))
-    M["Manager"] -->|"signature"| P2
-    P2 -->|"approved form"| P3(("3.0 Open Account"))
-    P3 -->|"new record"| D1[("D1 Account Database")]
-    C -->|"deposit money"| P4(("4.0 Process Deposit"))
-    P4 -->|"update balance"| D1
-    P4 -->|"activation"| P5(("5.0 Activate Account"))
-    P5 -->|"account active notice"| C
 ```
+   [Customer] --filled form--> ( 1.0 Receive Application )
+    external                            |
+     entity                             | form
+                                        v
+   [Manager] --signature-----> ( 2.0 Manager Approval )
+                                        |
+                                        | approved form
+                                        v
+                              ( 3.0 Open Account ) --new record--> || D1 Account Database ||
+
+   [Customer] --deposit money-> ( 4.0 Process Deposit ) --update--> || D1 Account Database ||
+
+   SYMBOLS:  [ ] external entity      ( ) process      || || data store      --> data flow
+```
+
+**The four DFD symbols are the marks**, and the shapes are fixed by convention:
+
+| Symbol | Means | Example here |
+|---|---|---|
+| **Rectangle** | **external entity** — a source or sink **outside** the system | Customer, Manager |
+| **Circle / rounded box** | **process** — something the system **does**, numbered 1.0, 2.0… | Receive Application |
+| **Open rectangle / parallel lines** | **data store** | D1 Account Database |
+| **Arrow** | **data flow**, labelled with **what data** moves | "approved form" |
+
+**The rules that get tested.** A DFD shows **data flow, never control flow** — there are
+**no decisions, loops or timing** in it; it answers *what data moves where*, not *in what
+order*. Every process must have **both an input and an output** (a process with only inputs
+is a "black hole", one with only outputs a "miracle"). **Data cannot flow directly from one
+store to another, or from one external entity to another** — a process must sit in between.
+
+**Levels:** a **Level 0 (context) diagram** shows the **entire system as one process** with
+its external entities; **Level 1** explodes that into the major processes shown above;
+deeper levels refine further. The data itself is defined in a **data dictionary**.
 
 | Point | DFD | Flowchart |
 |---|---|---|
@@ -3571,11 +3674,28 @@ Often done as a routine part of Agile/Extreme Programming workflows
 4. **Refactor frequently** — do not let smells pile up.
 5. Prefer **composition over inheritance**.
 
-```mermaid
-flowchart LR
-    S["Code smell spotted"] --> R["Refactor - restructure internally"]
-    R --> B["Same behaviour, cleaner code"]
-```
+**Refactoring is changing the internal structure of code without changing what it does.**
+That definition is the whole point: the behaviour is **identical before and after** — which
+is why a solid test suite is a precondition, since the tests must pass unchanged.
+
+| Code smell | What it looks like | Typical refactoring |
+|---|---|---|
+| **Long method** | a function doing several jobs | **Extract Method** |
+| **Large class (God object)** | one class knowing everything | **Extract Class** |
+| **Duplicate code** | the same logic in several places | **Extract Method**, pull up to a superclass |
+| **Long parameter list** | six parameters to one call | **Introduce Parameter Object** |
+| **Feature envy** | a method using another class's data more than its own | **Move Method** |
+| **Switch statements** on type | repeated type checks | **replace with polymorphism** |
+| **Magic numbers** | unexplained literals | **named constants** |
+
+**A smell is not a bug** — the code works. It is a **symptom suggesting a deeper design
+problem** that will make future change expensive, which is why smells are the trigger for
+refactoring rather than something to fix in a panic.
+
+**The discipline:** refactor in **small steps, running the tests after each one**, and
+**never mix refactoring with adding a feature** in the same commit — if something breaks
+you need to know which of the two caused it. This is exactly why refactoring and **TDD**
+belong together: the **red-green-refactor** cycle makes the third step safe.
 
 ### Reverse engineering, forward engineering and re-engineering
 
@@ -3775,13 +3895,27 @@ Copyleft licences   : modified/extended versions MUST stay free/open under
 | **BSD License** | Berkeley Software Distribution | Minimal restrictions; free use, redistribution and relicensing |
 | **Apache 2.0** | Apache Software Foundation | Keep copyright notice + disclaimer; include a copy of the licence; document modifications; no royalty |
 
-```mermaid
-flowchart TD
-    L["Software licence"] --> P1["Proprietary licence - paid, closed"]
-    L --> O1["Open-source licence"]
-    O1 --> PM["Permissive: MIT, BSD, Apache 2.0"]
-    O1 --> CL["Copyleft: GPL, MPL"]
-```
+| | **Permissive** (MIT, BSD, Apache 2.0) | **Copyleft** (GPL, MPL, AGPL) |
+|---|---|---|
+| Use in a closed-source product? | **yes** | **no** — for GPL, your work must also be GPL |
+| Must you publish your changes? | **no** | **yes**, under the same licence |
+| Obligation | keep the **copyright notice** | **"viral"** — the licence propagates to derived work |
+| Used by | React, .NET Core, Kubernetes (Apache 2.0) | **Linux kernel**, GCC, WordPress (GPL) |
+
+**The copyleft rule is the one that matters commercially**, and it is the usual exam
+question: **link GPL code into your product and your product must be released under the GPL
+too**, source included. That is why companies audit their dependencies carefully and often
+prefer **MIT or Apache 2.0**. **Apache 2.0** additionally grants an explicit **patent**
+licence, which MIT does not — the reason large companies favour it.
+
+**LGPL** is the middle ground: you may **link** to the library from closed source, but
+changes **to the library itself** must be published. **AGPL** closes the "software as a
+service" gap — running modified AGPL code on a server counts as distribution, so the source
+must be offered to users.
+
+**"Free software" means free as in freedom, not price** — the four freedoms being to **run,
+study, redistribute and improve**. Open source can absolutely be sold; what cannot be done
+is restricting those freedoms downstream.
 
 Other licensing terms (not from GfG): **Shareware** (try free, pay later), **Freeware** (free, closed), **Public domain** (no copyright at all), **EULA** (End User License Agreement, the proprietary licence you click "I agree" on).
 
@@ -3794,13 +3928,27 @@ Other licensing terms (not from GfG): **Shareware** (try free, pay later), **Fre
 | Source code | Available (kernel on the internet) | Hidden |
 | Customisation | Can change kernel, desktop | Only settings the vendor allows |
 
-```mermaid
-flowchart LR
-    O["Open Source"] --> P1["Free, public code"]
-    O --> P2["Community-driven fixes"]
-    C["Proprietary/Closed"] --> P3["Paid licence"]
-    C --> P4["Official vendor support"]
-```
+| | **Open source** | **Proprietary / closed source** |
+|---|---|---|
+| Source code | **public, readable, modifiable** | **secret** |
+| Cost | usually **free**; you may pay for support | **licence fee** |
+| Fixes and features | **community-driven** — anyone may contribute | **vendor only** |
+| Support | forums, community, or paid third parties | **official vendor support and SLA** |
+| Security | **"many eyes"** can audit it — but only if people actually look | security by the vendor; **flaws stay hidden** |
+| Vendor lock-in | **low** — you hold the code | **high** |
+| Accountability | **no single party responsible** | **a contract and someone to sue** |
+| Examples | Linux, Apache, MySQL, Python, Firefox | Windows, Oracle, MS Office, Photoshop |
+
+**The argument cuts both ways on security, and a good answer says so.** Open source lets
+**anyone** audit the code — but Heartbleed sat unnoticed in OpenSSL for years, so "many
+eyes" only helps when someone is actually looking. Closed source hides flaws from attackers
+**and** from defenders.
+
+**Why organisations still pay for proprietary software** is usually the accountability row:
+a government or bank often needs **a contract, a guaranteed SLA and someone legally
+responsible** — which is also why companies such as **Red Hat** profit by selling **support
+for free software**. The common real-world answer is a **mix**: Linux servers running a
+proprietary core banking application.
 
 The core trade-off is transparency and community power versus guaranteed, official support — neither model is universally "better," and many organisations use a mix of both.
 
@@ -3911,14 +4059,28 @@ UX WITHOUT good UI    : a perfectly logical flow presented in an ugly,
 6. **Visual design / mockup** — colours, fonts, icons (UI).
 7. **Usability testing** and **feedback**, then iterate (GfG: keep iterating after production too).
 
-```mermaid
-flowchart LR
-    R["User research"] --> W["Wireframe"]
-    W --> P["Prototype and test"]
-    P --> V["Visual UI design"]
-    V --> T["Usability test and feedback"]
-    T -->|"iterate"| W
-```
+| Stage | What you produce | Fidelity |
+|---|---|---|
+| **1. User research** | personas, user needs, competitor analysis | — |
+| **2. Wireframe** | **layout and structure only** — boxes and labels, **no colour or images** | **low** |
+| **3. Prototype** | a **clickable** model you can walk through | medium |
+| **4. Visual UI design** | colours, typography, icons, spacing | **high** |
+| **5. Usability testing** | real users attempting real tasks | — |
+| **→ iterate** | findings feed **back to the wireframe** | |
+
+**The loop is the method, not a decoration.** Design is deliberately iterative because
+**fixing a problem in a wireframe costs minutes, while fixing it after release costs weeks**
+— which is exactly why wireframes are kept deliberately crude: nobody argues about a
+colour when the drawing is plainly a sketch, so the discussion stays on **structure**.
+
+**Usability testing with real users** is the step most often skipped and most often asked
+about. **Five users typically reveal most usability problems**, and the designer's own
+opinion is not evidence — watching someone fail to find a button is.
+
+**Nielsen's heuristics** worth naming: visibility of system status, match with the real
+world, **user control and freedom (undo)**, consistency, **error prevention**, recognition
+rather than recall, flexibility, minimalist design, **good error messages**, and help.
+Accessibility (**WCAG**) belongs here too — contrast, keyboard access, alt text.
 
 ### Best practices for UI/UX in web design (GfG)
 
@@ -3951,11 +4113,26 @@ flowchart LR
 - Bad UI: grey text on grey background, tiny "Login" link, no message after wrong password, page does not fit on mobile.
 - Good UI/UX: high-contrast fields, big "Login" button (clear CTA), "Wrong password — 2 tries left" message (feedback), responsive layout, "Forgot password?" link visible (findable).
 
-```mermaid
-flowchart LR
-    UX["UX - plans the experience"] --> UI["UI - designs the visuals"]
-    UI --> PR["The finished product"]
-```
+| | **UX — User Experience** | **UI — User Interface** |
+|---|---|---|
+| Concerned with | **how it feels and works** | **how it looks** |
+| Asks | *Can the user achieve their goal easily?* | *Is it clear, consistent and attractive?* |
+| Deliverables | research, personas, user flows, **wireframes**, information architecture | colours, typography, icons, spacing, components |
+| Skills | research, psychology, analysis | visual and graphic design |
+| Comes | **first** — structure before surface | **after** the structure is settled |
+
+**The standard analogy: UX is the layout of the house — where the rooms go and whether you
+can reach the kitchen from the dining room; UI is the paint, the furniture and the light
+fittings.**
+
+**Why both are needed, and why the order matters:** a **beautiful interface over a confusing
+flow is still unusable**, and a well-structured flow that looks amateurish loses user trust.
+But doing UI first means decorating a layout that may have to be torn up — which is the
+reason wireframes are intentionally grey and plain.
+
+The term covering both is **product design**, and the measures of success are different:
+**UX is judged by task completion rate, time on task and error rate**, while **UI is judged
+by clarity, consistency and visual appeal**.
 UX decides the *shape* of the experience before UI paints the final visual layer on top of it — skipping either step produces a product that is either ugly or confusing.
 
 ### Related terms (not from GfG)
@@ -4263,13 +4440,29 @@ Note: in the **old CMM**, Level 2 is called **Repeatable** and Level 4 is called
 | 4 | **Managed** | Software quality management, quantitative management |
 | 5 | Optimizing | Process change management, technology change management, **defect prevention** |
 
-```mermaid
-flowchart LR
-    L1["1 Initial"] --> L2["2 Managed / Repeatable"]
-    L2 --> L3["3 Defined"]
-    L3 --> L4["4 Quantitatively Managed"]
-    L4 --> L5["5 Optimizing"]
-```
+| Level | Name | Characteristic |
+|---|---|---|
+| **1** | **Initial** | **chaotic and ad hoc**; success depends on individual heroics and is **not repeatable** |
+| **2** | **Managed / Repeatable** | basic project management exists; **successes can be repeated on similar projects** |
+| **3** | **Defined** | processes are **documented and standardised across the organisation**, not just per project |
+| **4** | **Quantitatively Managed** | processes are **measured and controlled with statistics** |
+| **5** | **Optimizing** | focus on **continuous process improvement** from the measurements |
+
+**CMMI — Capability Maturity Model Integration**, from the **SEI at Carnegie Mellon** —
+rates **how mature and repeatable an organisation's processes are**, not how good a single
+product is. That distinction is the usual exam point: a level-1 organisation can still ship
+excellent software, but **only by luck and individual effort**, and it cannot promise to do
+it again.
+
+**The progression to remember: ad hoc → repeatable → standardised → measured →
+improving.** Note that **measurement does not appear until level 4** — you cannot control
+statistically what you have not yet standardised, which is why the levels must be climbed
+in order.
+
+**Against ISO 9001:** CMMI is a **maturity model with five graded levels**, specific to
+software and systems engineering; **ISO 9001** is a **pass/fail certification** of a quality
+management system, applicable to any industry. **Six Sigma** targets defect reduction
+(**3.4 per million**) through DMAIC.
 Each level builds on the one before it — an organisation cannot skip straight to "continuously optimising" a process it has not even standardised yet.
 
 | Level | Focus | Analogy |
@@ -6167,13 +6360,42 @@ Maintain documentation      : a knowledge base helps future developers
 | Technical debt | The **overall accumulated cost** of shortcuts — smells are often evidence of it |
 | Refactoring | The main way to **repay** technical debt, without changing behaviour |
 
-```mermaid
-flowchart LR
-    S["Shortcut taken now"] --> D["Technical debt accrued"]
-    D -->|"unpaid, compounds"| H["Harder and slower future changes"]
-    D -->|"refactored, repaid"| C["Clean, maintainable code"]
-    H --> M["Low morale and productivity"]
 ```
+   shortcut taken now  -->  TECHNICAL DEBT
+   (skip the tests,              |
+    copy-paste,         +--------+--------+
+    hard-code it)       |                 |
+                     UNPAID            REPAID
+                   (interest)        (refactoring)
+                        |                 |
+                        v                 v
+            every change gets        clean, maintainable
+            slower and riskier       code; velocity holds
+                        |
+                        v
+            low morale, falling productivity,
+            eventually a rewrite
+```
+
+**The metaphor is financial and it is exact: you borrow time now and pay interest later.**
+The "interest" is that **every future change in that area takes longer and carries more
+risk** — and like financial interest, it **compounds**.
+
+| Kind of debt | Example |
+|---|---|
+| **Deliberate and prudent** | “ship now for the deadline, refactor next sprint” — **a legitimate engineering decision**, if it is recorded and repaid |
+| **Deliberate and reckless** | “we have no time for design” |
+| **Inadvertent and prudent** | “now that it works, we see how it should have been done” |
+| **Inadvertent and reckless** | the team did not know better |
+
+**Taking on debt is not automatically wrong** — that is the nuance worth stating. Shipping
+early can be the right business call. What makes it damaging is **borrowing without ever
+repaying**: debt that is never refactored eventually makes the system so slow to change
+that a **rewrite** looks cheaper than another fix.
+
+**Managing it:** keep a **visible register** of known debt, allocate a **fixed share of each
+sprint** (commonly ~20%) to repaying it, follow the **boy-scout rule** (leave the code
+cleaner than you found it), and track it with **static analysis** tools such as SonarQube.
 Like financial debt, a little technical debt taken on deliberately and repaid promptly is manageable — the danger is debt that accumulates silently and is never repaid.
 
 ### Common exam traps & quick MCQ facts
