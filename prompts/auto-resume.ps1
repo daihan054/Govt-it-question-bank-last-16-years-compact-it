@@ -13,11 +13,16 @@
 # on parsing that time correctly. Every 30 minutes it simply tries again:
 #
 #   every 30 minutes:
-#       if the work is finished            -> unregister the task, stop for good
-#       else if claude is ALREADY RUNNING  -> do nothing, retry in 30 min
-#       else if claude says it is LIMITED  -> do nothing, retry in 30 min
+#       if the work is finished              -> unregister the task, stop for good
+#       else if work MOVED in the last 25 min-> a session is actively running,
+#                                               do nothing, retry in 30 min
+#       else if claude says it is LIMITED    -> do nothing, retry in 30 min
 #       else (it was limited and the session has since reset)
-#                                          -> AUTO RESUME where it paused
+#                                            -> AUTO RESUME where it paused
+#
+# "Actively running" is measured as PROGRESS (last commit / last file write),
+# never as "a claude.exe exists" - see the note at step 2a for why that
+# distinction cost 9 hours.
 #
 # So ten limits in a row means ten automatic restarts, with nothing to get wrong.
 #
@@ -55,37 +60,46 @@ try {
         exit 0
     }
 
-    # --- 2a. is Claude ALREADY RUNNING? then do nothing this tick -------------
-    # The direct signal, checked before the commit-time proxy below: if any
-    # claude.exe is alive (the user's interactive session, or a child of an
-    # earlier tick that outlived its lock), a second one on the same repo would
-    # fight it for the same files. Nothing to do but wait for the next tick.
-    $running = @(Get-Process -Name 'claude' -ErrorAction SilentlyContinue)
-    if ($running.Count -gt 0) {
-        Log ("skip - claude is ALREADY RUNNING ({0} process(es), pid {1}) - retry in 30 min" -f `
-             $running.Count, ($running.Id -join ','))
-        exit 0
-    }
+    # --- 2a. is work ACTIVELY PROGRESSING? then do nothing this tick ----------
+    #
+    # BUG THIS REPLACES (cost 9 hours on 14-15 Oct): the test used to be simply
+    # "does a claude.exe process exist?". But the user's interactive VSCode
+    # session leaves a claude.exe alive while it sits IDLE waiting for input, so
+    # 19 consecutive ticks logged "ALREADY RUNNING (pid 16668)" and skipped all
+    # night. A live process does NOT mean work is happening.
+    #
+    # So measure PROGRESS, not liveness: the most recent of the last commit and
+    # the last write anywhere under hand-note/. If nothing has moved for
+    # $StallMins, the work is stalled - even if an idle claude.exe is sitting
+    # there - and we resume.
+    $StallMins = 25
 
-    # --- 2b. is a live session already working? then stay out of its way ------
-    # Second line of defence, in case Claude runs under another process name:
-    # if a commit landed recently, work is plainly still moving, so launching a
-    # second Claude on the same repo would only cause conflicting edits.
     Push-Location $Repo
     $lastCommit = & git log -1 --format=%ct 2>$null
     Pop-Location
-    if ($lastCommit) {
-        # git's %ct is a UTC epoch. Get-Date -UFormat %s is NOT reliably UTC on
-        # PowerShell 5.1, which made this read ~6 h (the +06 offset) too old and
-        # stopped the guard ever firing. DateTimeOffset is unambiguous.
-        $nowEpoch = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-        $mins = ($nowEpoch - [int64]$lastCommit) / 60
-        if ($mins -lt 25) {
-            Log ("skip - last commit was {0:N0} min ago, a session is still working" -f $mins)
-            exit 0
-        }
-        Log ("last commit {0:N0} min ago - work looks stalled, resuming" -f $mins)
+
+    # git's %ct is a UTC epoch. Get-Date -UFormat %s is NOT reliably UTC on
+    # PowerShell 5.1, which read ~6 h (the +06 offset) too old. DateTimeOffset
+    # is unambiguous.
+    $nowEpoch  = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    $commitMin = if ($lastCommit) { ($nowEpoch - [int64]$lastCommit) / 60 } else { [double]::MaxValue }
+
+    # Uncommitted work counts as progress too, so look at file timestamps.
+    $lastWrite = Get-ChildItem (Join-Path $Repo 'hand-note') -Recurse -File -ErrorAction SilentlyContinue |
+                 Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    $writeMin  = if ($lastWrite) { ((Get-Date) - $lastWrite.LastWriteTime).TotalMinutes } else { [double]::MaxValue }
+
+    $idleMin   = [Math]::Min($commitMin, $writeMin)
+    $running   = @(Get-Process -Name 'claude' -ErrorAction SilentlyContinue)
+
+    Log ("progress check: last commit {0:N0} min, last file write {1:N0} min, claude processes {2}" -f `
+         $commitMin, $writeMin, $running.Count)
+
+    if ($idleMin -lt $StallMins) {
+        Log ("skip - work moved {0:N0} min ago, a session is ACTIVELY RUNNING - retry in 30 min" -f $idleMin)
+        exit 0
     }
+    Log ("STALLED - nothing has changed for {0:N0} min, so resuming (any live claude.exe is idle)" -f $idleMin)
 
     # --- 3. locate the bundled claude.exe (folder name changes on update) -----
     $exe = Get-ChildItem (Join-Path $env:USERPROFILE '.vscode\extensions') -Directory -ErrorAction SilentlyContinue |
